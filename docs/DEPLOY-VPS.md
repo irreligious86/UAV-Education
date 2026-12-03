@@ -24,7 +24,7 @@ do not touch this work; steps here run only when Alex is available (several need
 | Swap | 582 MiB, unused | enough as a safety margin; no new swap needed |
 | Disk | 9.2 GB, 6.1 GB free | ample for the site (~70 MB per language) and a database of a few hundred MB |
 | Docker | not installed | stays uninstalled: its daemon alone would take 80–100 MB |
-| Web | Caddy 2.6.2 on the host, one site `koss.voron-cloud.uk`, Cloudflare proxied, Origin CA certificate in `/etc/ssl/cloudflare/` | the course becomes a second site block, e.g. `uav.voron-cloud.uk` |
+| Web | Caddy 2.6.2 on the host, one site `koss.voron-cloud.uk`, Cloudflare proxied, Origin CA certificate in `/etc/ssl/cloudflare/` | the course becomes a second site block, `learn.voron-cloud.uk` (chosen by Alex 2026-12-03) |
 | Ports | 22, 80, 443 public; 2019 (Caddy admin) and 8080 (Koss) on localhost | new services take other localhost ports |
 | User | `sudev`, member of `sudo`, sudo needs a password | every install step needs that password |
 | Host key | `SHA256:mRfJQSA5XN5j8vAh0LpNjgEttHPhnDSRdZzSw1Ffmks` (ED25519), verified from the server | |
@@ -40,7 +40,7 @@ later upgraded to 2 GB or more, nothing changes in the course code.
 |---|---|---|
 | Site | static files from `main`, served by the existing host Caddy as a second site block | the build already commits the site; no build on the server |
 | Updates | pull-based: a systemd timer on the VPS runs `git pull` of `main` every 10 min | SSH stays closed to the internet; same pattern as Koss `vps-auto-update.sh` |
-| Address | `uav.<domain>` (or `learn.<domain>`), Cloudflare proxied, Origin CA certificate | Koss already has `Caddyfile.host.cloudflare.example` for exactly this |
+| Address | `learn.voron-cloud.uk`, Cloudflare proxied, Origin CA certificate | Koss already has `Caddyfile.host.cloudflare.example` for exactly this |
 | Accounts backend | Supabase core only: PostgreSQL + GoTrue (auth) + PostgREST, native under systemd (see the survey), bound to 127.0.0.1, Caddy routes `/auth/v1` and `/rest/v1` | the site's client (supabase-js) and all migrations, RLS and tests stay unchanged; ~0.5 GB RAM instead of ~4 GB for the full Supabase stack |
 | Email | SMTP from a transactional provider (Brevo, Resend or similar) for confirmation and password reset | GoTrue needs SMTP; a home-grown mail server would land in spam |
 | Backups | nightly `pg_dump`, kept 14 days on the VPS plus a weekly copy off the server | the database becomes the only copy of students' progress |
