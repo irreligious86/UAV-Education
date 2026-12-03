@@ -7,7 +7,7 @@ with a verdict, and every later check adds its findings here (plan rule 7, `docs
 **Severity** (brief, section 7): `critical` dangerous or fundamentally wrong advice · `high` significant
 technical error · `medium` incompleteness or an incorrect simplification · `low` editorial or interface.
 
-**Status**: `open` confirmed, not fixed · `planned` confirmed, scheduled in the plan (slot named) ·
+**Status**: `open` confirmed, not fixed · `planned` confirmed, scheduled in the plan (slot or queue item named) ·
 `fixed` (commit named) · `rejected` the claim does not hold (evidence named) · `outdated` was true, is no
 longer · `decision` needs Alex (D-number in the plan) · `accepted` true, kept on purpose (reason named).
 
@@ -56,6 +56,12 @@ R4 repository review B (all in `docs/reviews/2026-12-03/`), or `slot N` for a fi
 | A-034 | platform | Grader results are imported by hand | platform | low | R3 | Accepted for now: no server existed; the accounts backend makes server-side re-verification possible (`docs/MULTIUSER-PLAN.md`) | — | accepted (until accounts go live) |
 | A-035 | repo | Python build is one more language in the stack | repository | low | R3 | Rejected: a design choice, not a defect | — | rejected |
 | A-036 | docs | Stale-site check fails on manual edits of generated HTML | docs | low | R4 | Accepted: generated files must not be edited; now stated in CONTRIBUTING | — | accepted (documented) |
+| A-037 | platform | Auth rate limits behind Caddy and Cloudflare | security | medium | P5 | To confirm on the live server: Auth runs on 127.0.0.1 behind Caddy, and `GOTRUE_RATE_LIMIT_HEADER` is not set, so per-address limits on `/token` likely count every visitor as one address (one person guessing passwords could lock everyone out of logging in). The Auth README says the header must come from a trusted proxy, `x-forwarded-for` is spoofable. `tools/vps/review-backend.sh` section 3 shows which address Auth sees | Caddy passes the Cloudflare client address in a header of its own, Auth limits on it; origin reachable only through Cloudflare | open |
+| A-038 | platform | API CORS allowed any origin | security | low | P5 | Confirmed in `tools/vps/learn.caddy`: `Access-Control-Allow-Origin *` for `/auth/v1` and `/rest/v1`, kept for the GitHub Pages copy, which now forwards to the server before any API call. Tokens are in headers, so no cookie leak, but any site could drive login attempts from its visitors' browsers | only `https://learn.voron-cloud.uk` | fixed 3df16e89 (Caddy block, live after refresh-web.sh) |
+| A-039 | platform | No HSTS, no framing protection, no permissions policy | security | low | P5 | Confirmed in `tools/vps/learn.caddy`: only `nosniff` and `Referrer-Policy`; the account and admin pages could be framed by another site | `Strict-Transport-Security`, `frame-ancestors 'self'`, `X-Frame-Options`, `Permissions-Policy` | fixed 3df16e89 (Caddy block, live after refresh-web.sh) |
+| A-040 | platform | What the anon key can reach | security | high | P5 | Rejected on a replica (PostgreSQL 16, Supabase stub with the same default grants as `tools/vps/backend/bootstrap.sql`, migrations 0001–0009): anon has no table or view privilege and no function in `public`; authenticated has 10 functions, each checking the caller. Live check: `review-backend.sh` section 4 | — | rejected (replica; live check pending) |
+| A-041 | platform | Password policy | security | low | P5 | Minimum 10 characters (`GOTRUE_PASSWORD_MIN_LENGTH`), no character classes, no leaked-password check in self-hosted Auth. Length is the main factor; sign-up is closed until SMTP | keep 10, revisit with SMTP | accepted (length is the main factor; sign-up closed until SMTP, queue P8) |
+| A-042 | platform | Auth redirect allow list still lists the GitHub Pages copy | security | low | P5 | Confirmed: `GOTRUE_URI_ALLOW_LIST` in `install-backend.sh` includes `irreligious86.github.io/UAV-Education/**`; harmless while that copy only forwards, but a redirect target outside the server | drop it with the SMTP step | planned queue P8 |
 
 ## Audit log
 
