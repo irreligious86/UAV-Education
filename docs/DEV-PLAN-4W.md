@@ -36,7 +36,8 @@ the primary-source rule and have not been checked against sources.
 0. Before anything else, read `docs/PLAN-INBOX.md`. Notes from Alex there override this plan:
    apply open notes aimed at this run (or "next run"), follow every standing note, and move
    applied one-off notes to "Done" with the slot number.
-1. One slot, one step. Open this file, take the step whose time has come. If earlier
+1. One slot, one step. Open this file, take the first open item of the priority queue
+   ("Plan correction"), then the step whose time has come. If earlier
    steps are open, do the earliest open one first; the buffers in week 4 absorb the slip.
 2. English first, from primary sources; then Russian. Ukrainian stays frozen.
 3. Facts are changed only with a verified source. A doubt goes to the audit register,
@@ -49,6 +50,49 @@ the primary-source rule and have not been checked against sources.
    decision are applied only after Alex approves; without an answer the safe default holds.
 9. The last slot of each week writes the weekly report and a summary to Alex.
 10. Before the step, keep the schedule armed (section "Schedule").
+
+## Plan correction, 2026-12-03 evening
+
+Alex's requests during the first day changed what matters next. Analysis of the state at commit `1fb091cd`:
+
+| Area | State | What is missing |
+|---|---|---|
+| Site on the VPS (`learn.voron-cloud.uk`) | live; pulls `main` every 10 min; GitHub Pages forwards there with the visitor's progress | migrations are applied only by hand (`refresh-web.sh`); no backups yet |
+| Accounts | backend live, superadmin exists, login works, avatar and themes sync | public sign-up closed until SMTP (Brevo key needs Alex's phone); migration 0009 waits for one `refresh-web.sh` run |
+| Settings | theme and study options sit on the account page, language is a separate header button | Alex: settings must not live under "Sign in"; guests need them too |
+| Look and feel | 10 themes, calmer hover, 2 x 2 path cards, wide overview pages | no light theme; responsiveness was checked by hand on 12 page types, nothing guards it in CI |
+| Lessons | slots 1-6 done; one high finding left (A-010, ArduPilot and PX4 failsafe labs) | slot 7 |
+| Documents | `DEPLOY-VPS.md` current | `MULTIUSER-PLAN.md` go-live section, README and CONTRIBUTING still describe the pre-server state |
+
+Lessons from today, now rules: a published change must reach the visitor (the service worker served stale
+scripts; fixed, network first); anything the server needs after a push must happen without Alex typing a command.
+
+### Priority queue
+
+Runs take the first open item here before the slot tables. Items marked *Alex* wait for him and are skipped
+without blocking the rest.
+
+| # | Done | Step |
+|---|---|---|
+| P1 | [ ] | Slot 7 first (the only high-severity finding): ArduPilot and PX4 failsafe labs follow the staged method. Tick slot 7 in its table too. |
+| P2 | [ ] | Settings for everyone. A gear button in the header opens a settings panel for guests and signed-in users: language, colour theme, ready-only modules, resume on open, notes panel, firmware path. Stored in the browser, synced after sign-in. The separate language button goes into this panel. The account page keeps only the account: sign in, profile picture, name, email, password, sync, groups, materials, feedback. End-to-end tests for guest and signed-in use; phone width. |
+| P3 | [ ] | Responsive guard in CI: one browser test that opens every page type on phone, tablet and desktop sizes in two themes and fails on horizontal scroll or script errors. |
+| P4 | [ ] | Server upkeep without manual commands: after each pull the server applies pending database migrations (root-owned unit triggered by the update); nightly `pg_dump` kept 14 days with a tested restore; a check that reports low disk or memory. One install script; *Alex* runs it once. |
+| P5 | [ ] | Review of the live backend: Auth rate limits and password policy, which functions and tables an anonymous key can reach (checked against the API, not only the tests), CORS scope, response headers. Findings go to the audit register; fixes in the same step where small. |
+| P6 | [ ] | Documents catch up: `MULTIUSER-PLAN.md` go-live section, README and CONTRIBUTING (the site lives on the VPS, GitHub Pages forwards), audit-register entries for today's defects (stale service worker, missing CORS, step-format mismatch). |
+| P7 | [ ] | Light theme: one light palette, with every diagram, section colour and tag checked for contrast; added only if all pass. |
+| P8 | [ ] | *Alex*: Brevo SMTP key, then `set-smtp.sh`. After it: `signupOpen: true`, sign-up, confirmation mail and password reset tested end to end on the live site. |
+
+### Effects on the slot tables
+
+- Slots 39-41 (progress statuses): the schema is live now, so the change ships as a migration with a data
+  migration for existing rows, not as a design on paper.
+- Slot 91 (progress backup): accounts cover most of it; the slot keeps the export round-trip test for guests.
+- Slot 92 (badges in static HTML) and slot 89 (error reports): unchanged.
+- Slots 97-98 (decision D2): the question is now "build in CI and let the VPS pull a built branch" instead of
+  committing generated pages; GitHub Pages only forwards, so its source setting no longer matters.
+- Slots 99-100 (decision D3, English at the root): redirects must also cover `learn.voron-cloud.uk` links
+  that friends already have.
 
 ## Schedule
 
