@@ -112,30 +112,26 @@ carry the grader's JSON (`uav-lab-result/1`) that a server can re-verify.
 | 1 ✅ | Schema, roles, RLS, superadmin rules — `supabase/migrations/`, tests in CI against Postgres 16 | policy tests pass for every cell of the access table |
 | 2 ✅ | Account page (register/login/logout/reset), server progress store with merge, admin page (grades table, per-student detail), superadmin role management — behind the feature flag | Playwright tests with a fake backend pass; site unchanged with the flag off |
 | 3 ✅ | Exams with private banks graded in the database (section 11) | an exam score cannot be written or answers read from the browser |
-| 4 | Groups/cohorts (admin sees own group), CSV export, deadlines | — |
+| 4 | Groups/cohorts (admin sees own group, section 12), CSV export, deadlines | cohorts done; CSV export and deadlines open |
 
-## 8. Going live (what Alex does, ~20 minutes)
+## 8. Going live (done 2026-12-03, self-hosted)
 
-Order matters: the superadmin is created **before** the anon key is published, so nobody can race the
-owner's registration (the database also refuses unconfirmed or mismatched accounts).
+The accounts run on Alex's VPS, not on supabase.com: PostgreSQL 17, Supabase Auth (GoTrue) and PostgREST
+under systemd on `127.0.0.1`, behind Caddy at `https://learn.voron-cloud.uk` (`/auth/v1`, `/rest/v1`).
+The full record, scripts and checks are in `docs/DEPLOY-VPS.md`; this section keeps only what matters
+for the access rules.
 
-1. Create a project at supabase.com (free tier), region close to students.
-2. SQL editor → run every file in `supabase/migrations/` in order: `0001_accounts_roles_progress.sql`,
-   `0002_exams.sql`, `0003_cohorts.sql`, `0004_exam_hardening.sql`, `0005_profile_language.sql`, `0006_language_codes.sql`,
-   `0007_notes_bookmarks_feedback_settings.sql` (each is one transaction; a later one needs the earlier ones).
-3. Authentication → Providers → Email: keep "Confirm email" on; minimum password length ≥ 10.
-   Authentication → Emails → SMTP: set a custom SMTP sender — the built-in sender only delivers to the
-   project team and is heavily rate-limited, students would never get the confirmation mail.
-4. Authentication → URL configuration: Site URL `https://irreligious86.github.io/UAV-Education/`;
-   Redirect URLs exactly `https://irreligious86.github.io/UAV-Education/pages/account.html` and, for
-   step 5 only, `http://localhost:8765/pages/account.html` (no wildcards).
-5. Locally, **without committing**: put the Project URL and the **anon** key into
-   `assets/backend-config.js` with `enabled: true`, run `python3 -m http.server 8765`, open
-   `http://localhost:8765/pages/account.html`, register with `irreligious86@gmail.com` and your username,
-   confirm the email, log in and check the username shown.
-6. SQL editor → `select public.bootstrap_superadmin('irreligious86@gmail.com', '<your username>');`
-7. Remove the localhost redirect URL, commit `assets/backend-config.js`, run `python scripts/publish.py`, push.
-   Never put the `service_role` key in the repository.
+1. The order was kept: the superadmin was created through the Auth admin API on localhost and
+   promoted with `bootstrap_superadmin` **before** the API routes were added to Caddy and the anon key was
+   published in `assets/backend-config.js` (`tools/vps/backend/setup-superadmin.sh`).
+2. Migrations `0001`–`0009` are applied by `tools/vps/backend/apply-migrations.sh`; after the upkeep
+   install (`tools/vps/install-upkeep.sh`) new files are applied automatically after each site update.
+3. Public sign-up is off (`GOTRUE_DISABLE_SIGNUP=true`, `signupOpen: false` in the site config) until SMTP
+   works: confirmation mail cannot be sent yet. Minimum password length 10.
+4. Secrets (JWT secret, database passwords, SMTP key) exist only in `/etc/uav-backend` on the server.
+   The repository holds only the public anon key. Never put the `service_role` key in the repository.
+5. Live review of the deployed backend: `tools/vps/review-backend.sh`, findings A-037…A-042 in
+   `docs/audit/REGISTER.md`.
 
 Known limits: sign-up requires a username, so dashboard invites, magic links and OAuth sign-ups are
 rejected by the profile trigger (by design for now). Usernames can be probed through rename errors —
@@ -145,7 +141,7 @@ accepted: it reveals who is enrolled, not emails or grades.
 
 | Piece | File |
 |---|---|
-| Schema, roles, RLS | `supabase/migrations/0001_accounts_roles_progress.sql` … `0007_notes_bookmarks_feedback_settings.sql` |
+| Schema, roles, RLS | `supabase/migrations/0001_accounts_roles_progress.sql` … `0009_profile_avatar.sql` |
 | Policy tests (Postgres 16, CI job `database-access-rules`) | `supabase/tests/test_rls.py`, `test_exams.py`, `test_cohorts.py`, `test_language.py`, `test_notes_bookmarks_feedback.py`, `test_zz_concurrency.py` (races, several connections), `supabase_stub.sql` |
 | Notes, bookmarks, settings, history: local store and sync | `assets/user-data.js` (merge rules tested in `tests/js/userdata.test.js`) |
 | Lesson-page bar, heading buttons, notes panel, feedback dialog, lists | `assets/notes.js`; lists on `pages/progress.html`, `pages/account.html`; feedback panel on `pages/admin.html` |

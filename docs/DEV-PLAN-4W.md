@@ -79,7 +79,7 @@ without blocking the rest.
 | P3 | [x] | Responsive guard in CI: one browser test that opens every page type on phone, tablet and desktop sizes in two themes and fails on horizontal scroll or script errors. |
 | P4 | [x] (script; Alex runs it once) | Server upkeep without manual commands: after each pull the server applies pending database migrations (root-owned unit triggered by the update); nightly `pg_dump` kept 14 days with a tested restore; a check that reports low disk or memory. One install script; *Alex* runs it once. |
 | P5 | [~] static part done 3df16e89; live part waits for `review-backend.sh` output | Review of the live backend: Auth rate limits and password policy, which functions and tables an anonymous key can reach (checked against the API, not only the tests), CORS scope, response headers. Findings go to the audit register; fixes in the same step where small. |
-| P6 | [ ] | Documents catch up: `MULTIUSER-PLAN.md` go-live section, README and CONTRIBUTING (the site lives on the VPS, GitHub Pages forwards), audit-register entries for today's defects (stale service worker, missing CORS, step-format mismatch). |
+| P6 | [x] | Documents catch up: `MULTIUSER-PLAN.md` go-live section, README and CONTRIBUTING (the site lives on the VPS, GitHub Pages forwards), audit-register entries for today's defects (stale service worker, missing CORS, step-format mismatch). |
 | P7 | [ ] | Light theme: one light palette, with every diagram, section colour and tag checked for contrast; added only if all pass. |
 | P8 | [ ] | *Alex*: Brevo SMTP key, then `set-smtp.sh`. After it: `signupOpen: true`, sign-up, confirmation mail and password reset tested end to end on the live site. |
 
