@@ -15,7 +15,7 @@ related:
 next:
   - f-power
 source: content/foundation/f-physics.md
-source_hash: 769a92e070fb
+source_hash: 05a45a7f3631
 ---
 
 ## summary
@@ -53,6 +53,8 @@ The arithmetic for T/W 2.5: f = 1 / 2.5 = 0.40; by the square law u = √0.40 = 
 | 10 | 0.10 | 21 % | 32 % |
 
 With e = 0.55 the throttle is 2–3 percentage points lower than on the 0.65 curve (T/W 4: 38 % instead of 41 %).
+
+**Where the estimate stops.** The table assumes a T/W measured on a thrust stand at full charge with the same propeller, and a thrust curve that does not change during the flight. Three things move the real hover throttle away from it. Battery voltage: in the u·U model the motor receives the average voltage u·U, so at the same thrust u grows as 1/U; a 6S pack that sags under load from 4.2 to 3.6 V per cell needs about 17 % more throttle (56 % becomes about 65 %). Betaflight can compensate this with `vbat_sag_compensation` (0–150 %, default 0), ArduPilot scales thrust by voltage between `MOT_BAT_VOLT_MIN` and `MOT_BAT_VOLT_MAX` and learns `MOT_THST_HOVER` in flight (`MOT_HOVER_LEARN` = 2 by default: learn and save), PX4 estimates hover thrust in flight (module `mc_hover_thrust_estimator`; `MPC_THR_HOVER` is only the starting value). Propeller, motor and ESC: the curve exponent e belongs to one combination; change any of the three and e has to be measured again (`des-thrust-stand`). Air density: in thin or hot air thrust at the same RPM is lower, and the hover throttle rises. The table is an estimate for choosing components; what counts is the number from your own log in a steady hover (Betaflight: the average of `motor[0..3]`; ArduPilot: `CTUN.ThO` or the learned `MOT_THST_HOVER`; PX4: topic `hover_thrust_estimate`).
 
 {{diagram:chart-hover-throttle|The hover throttle lies between the thrust fraction f and the square law: at T/W 4.1 that is 24–49 %, on the 0.65 curve — 40 %; 60 % throttle is already T/W 2.25–2.8, which for a 5–7" is a stop.}}
 
