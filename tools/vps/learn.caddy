@@ -10,15 +10,22 @@ learn.voron-cloud.uk {
 	header {
 		X-Content-Type-Options nosniff
 		Referrer-Policy strict-origin-when-cross-origin
+		# HTTPS only for this host (not its siblings); no framing by other sites (clickjacking on the
+		# account and admin pages); no camera, microphone or location for any page
+		Strict-Transport-Security "max-age=31536000"
+		Content-Security-Policy "frame-ancestors 'self'"
+		X-Frame-Options SAMEORIGIN
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
 		-Server
 	}
 
 	# accounts API: Supabase Auth and PostgREST on localhost (docs/DEPLOY-VPS.md).
-	# CORS is answered here, not by the services, so the GitHub Pages copy of the site can call the API:
-	# tokens travel in headers (no cookies), so any origin is allowed, as on Supabase's own hosting.
+	# CORS is answered here, not by the services. Only this site may call the API from a browser: the
+	# GitHub Pages copy forwards its visitors here before any API call (SITE_MOVE in build_site.py).
 	handle_path /auth/v1/* {
 		header {
-			Access-Control-Allow-Origin "*"
+			Access-Control-Allow-Origin "https://learn.voron-cloud.uk"
+			Vary Origin
 			Access-Control-Allow-Headers "authorization, apikey, content-type, accept, x-client-info, x-supabase-api-version, prefer, range, accept-profile, content-profile"
 			Access-Control-Allow-Methods "GET, POST, PUT, PATCH, DELETE, OPTIONS"
 			Access-Control-Expose-Headers "content-range, range-unit, x-total-count"
@@ -38,7 +45,8 @@ learn.voron-cloud.uk {
 	}
 	handle_path /rest/v1/* {
 		header {
-			Access-Control-Allow-Origin "*"
+			Access-Control-Allow-Origin "https://learn.voron-cloud.uk"
+			Vary Origin
 			Access-Control-Allow-Headers "authorization, apikey, content-type, accept, x-client-info, x-supabase-api-version, prefer, range, accept-profile, content-profile"
 			Access-Control-Allow-Methods "GET, POST, PUT, PATCH, DELETE, OPTIONS"
 			Access-Control-Expose-Headers "content-range, range-unit, x-total-count"

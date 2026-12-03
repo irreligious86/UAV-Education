@@ -37,7 +37,7 @@ fi
 sleep 2
 c() { curl -sk -o /dev/null -w '%{http_code}' --resolve learn.voron-cloud.uk:443:127.0.0.1 "$@"; }
 echo "config enabled:    $(curl -sk --resolve learn.voron-cloud.uk:443:127.0.0.1 https://learn.voron-cloud.uk/assets/backend-config.js | grep -c 'enabled: true') (must be 1)"
-echo "CORS preflight:    $(c -X OPTIONS -H 'Origin: https://irreligious86.github.io' -H 'Access-Control-Request-Method: POST' https://learn.voron-cloud.uk/auth/v1/token) (must be 204)"
+echo "CORS preflight:    $(c -X OPTIONS -H 'Origin: https://learn.voron-cloud.uk' -H 'Access-Control-Request-Method: POST' https://learn.voron-cloud.uk/auth/v1/token) (must be 204)"
 echo "auth /health:      $(c https://learn.voron-cloud.uk/auth/v1/health)"
 echo "koss /health:      $(curl -sk -o /dev/null -w '%{http_code}' --resolve koss.voron-cloud.uk:443:127.0.0.1 https://koss.voron-cloud.uk/health)"
 if [ -x /opt/uav-backend/bin/health.sh ]; then

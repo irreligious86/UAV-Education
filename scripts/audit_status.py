@@ -65,7 +65,7 @@ def main() -> int:
             errors.append(f"{fid}: status '{status}' not in {STATUS}")
         if word == "fixed" and not re.search(r"\b[0-9a-f]{7,}\b", status):
             errors.append(f"{fid}: fixed without a commit")
-        if word == "planned" and not re.search(r"slots? \d+", status):
+        if word == "planned" and not re.search(r"slots? \d+|queue P\d", status):
             errors.append(f"{fid}: planned without a slot")
         if word == "decision" and not re.search(r"\bD[1-5]\b", status):
             errors.append(f"{fid}: decision without D1-D5")
