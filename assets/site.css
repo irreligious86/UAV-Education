@@ -279,6 +279,10 @@ body.ready-only .track-module--planned, body.ready-only .gc-card[data-state="pen
 .uav-tasks__unit { font-family: var(--gc-font-mono); font-size: 13px; }
 .uav-tasks__feedback { font-size: 14px; line-height: 20px; }
 .uav-tasks__feedback:empty { display: none; }
+.uav-tasks__solution { margin-top: var(--gc-space-3); padding: var(--gc-space-3); border-left: 3px solid var(--gc-signal-cyan); background: var(--gc-surface-100); border-radius: var(--gc-radius-md); font-size: 14px; line-height: 21px; }
+.uav-tasks__solution > * + * { margin-top: var(--gc-space-2); }
+.uav-tasks__solution code { white-space: normal; overflow-wrap: anywhere; }
+.uav-tasks__solution-cond { color: var(--gc-ink-muted); }
 .uav-tasks__feedback[data-state="ok"] { color: var(--gc-accent-hud); }
 .uav-tasks__feedback[data-state="danger"] { color: var(--gc-signal-red); }
 .uav-tasks__feedback[data-state="caution"] { color: var(--gc-signal-amber); }

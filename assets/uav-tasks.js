@@ -65,8 +65,9 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
 
     store() { return window.UAVProgress || null; }
 
-    pickVariant(t) {
-      var i = Math.floor(Math.random() * t.variants.length);
+    pickVariant(t, avoid) {
+      var n = t.variants.length, i = Math.floor(Math.random() * n);
+      if (avoid && avoid.length < n) while (avoid.indexOf(i) >= 0) i = (i + 1) % n;   // never hand back a variant already explained
       this._variant[t.id] = i;
       return t.variants[i];
     }
@@ -127,12 +128,28 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
 
       var btnCheck = h("gc-button", { variant: "primary", text: T("Проверить"), onclick: check });
       var btnNew = h("gc-button", { variant: "secondary", text: T("Новый вариант"), onclick: function () {
-        revealed = false; v = self.pickVariant(t); statement.innerHTML = v.statement; input.value = ""; feedback.textContent = ""; feedback.removeAttribute("data-state");
+        revealed = false; v = self.pickVariant(t, explained); statement.innerHTML = v.statement; input.value = ""; feedback.textContent = ""; feedback.removeAttribute("data-state");
       } });
+      // «Показать решение»: explain how this kind of task is solved on the current numbers, then hand over a fresh
+      // variant. The explained variant never counts; the new one does when solved without help.
+      var explained = [];
+      var worked = h("div", { class: "uav-tasks__solution", hidden: "" });
       var btnShow = h("gc-button", { variant: "secondary", text: T("Показать решение"), onclick: function () {
-        revealed = true;
-        feedback.innerHTML = T("Ответ для этого варианта: <strong>") + fmt(v.answer) + (t.unit ? " " + t.unit : "") + "</strong>. " + (t.solution || "") + T(" Решите новый вариант, чтобы задача засчиталась.");
+        explained.push(self._variant[t.id]);
+        var unit = t.unit ? " " + t.unit : "";
+        worked.innerHTML =
+          "<p class=\"gc-label gc-muted\">" + T("Разбор варианта (в зачёт не идёт)") + "</p>" +
+          "<p class=\"uav-tasks__solution-cond\">" + v.statement + "</p>" +
+          (t.solution ? "<p><strong>" + T("Как решается.") + "</strong> " + t.solution + "</p>" : "") +
+          (v.work ? "<p><strong>" + T("Подставляем числа:") + "</strong> <code>" + v.work + "</code> = <strong>" + fmt(v.answer) + unit + "</strong></p>"
+                  : "<p><strong>" + T("Ответ:") + "</strong> " + fmt(v.answer) + unit + "</p>") +
+          "<p class=\"gc-muted\">" + T("Теперь твой вариант выше: числа новые, тот же способ. Реши его сам — он пойдёт в зачёт.") + "</p>";
+        worked.hidden = false;
+        revealed = false;
+        v = self.pickVariant(t, explained); statement.innerHTML = v.statement; input.value = "";
+        feedback.textContent = T("Новый вариант: реши его тем же способом.");
         feedback.setAttribute("data-state", "info");
+        input.focus();
       } });
       input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); check(); } });
 
@@ -140,6 +157,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       card.appendChild(statement);
       card.appendChild(h("div", { class: "uav-tasks__row" }, [input, t.unit ? h("span", { class: "gc-muted uav-tasks__unit", text: t.unit }) : null, btnCheck, btnNew, btnShow]));
       card.appendChild(feedback);
+      card.appendChild(worked);
       return card;
     }
   }

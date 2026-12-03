@@ -1443,6 +1443,28 @@ def _fmt_num(v) -> str:
     return f"{v:.4g}".rstrip("0").rstrip(".")
 
 
+def task_working(expr: str, vals: dict) -> str:
+    """The answer formula with this variant's numbers in it, in readable notation, for «Показать решение»."""
+    def num(mm):
+        name = mm.group(0)
+        if name in vals:
+            if isinstance(vals[name], str):
+                return f"«{vals[name]}»"
+            v = _fmt_num(vals[name])
+            return f"({v})" if v.startswith("-") else v
+        return name
+    out = re.sub(r"\s*[+-]\s*1e-\d+", "", expr)   # rounding guards (floor/ceil) are not part of the method
+    out = re.sub(r"(?<![\w.])[A-Za-z_][A-Za-z0-9_]*(?![\w(])", num, out)
+    for a, b in (("math.sqrt(", "√("), ("math.pi", "π"), ("math.log10(", "lg("), ("math.log(", "ln("), ("math.exp(", "exp("),
+                 ("math.atan(", "atan("), ("math.sin(", "sin("), ("math.cos(", "cos("), ("math.tan(", "tan("),
+                 ("math.radians(", "rad("), ("math.degrees(", "deg("), ("math.floor(", "floor("), ("math.ceil(", "ceil("),
+                 ("**", "^"), ("*", " · "), ("/", " / ")):
+        out = out.replace(a, b)
+    out = re.sub(r"math\.([a-z0-9_]+)\(", r"\1(", out)
+    out = re.sub(r"\s+", " ", out).replace("( ", "(").replace(" )", ")").strip()
+    return html.escape(out)
+
+
 def build_task_variants(bank: dict) -> dict:
     """Expand a parametrised bank into concrete variants with precomputed answers.
     Deterministic (seeded by module/task id) so the published JSON is stable between builds."""
@@ -1476,7 +1498,8 @@ def build_task_variants(bank: dict) -> dict:
             labels = t.get("labels", {})
             statement = re.sub(r"\{([a-z0-9_]+)\}",
                                lambda mm: labels.get(mm.group(1), {}).get(str(vals[mm.group(1)]), _fmt_num(vals[mm.group(1)])), t["statement"])
-            variants.append({"values": vals, "statement": format_inline(statement), "answer": round(float(ans), 6)})
+            variants.append({"values": vals, "statement": format_inline(statement), "answer": round(float(ans), 6),
+                             "work": task_working(t["answer"], vals)})
         if not variants:
             raise SystemExit(f"task {bank['module']}/{t['id']}: no finite variants")
         out["tasks"].append({"id": t["id"], "title": t["title"], "unit": t.get("unit", ""), "tol": t.get("tol", 0.03),
