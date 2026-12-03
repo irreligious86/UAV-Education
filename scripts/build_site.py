@@ -157,6 +157,13 @@ THEMES = (
     ("dark", "Ground Control — зелёная, по умолчанию", "#0b0f0c"),
     ("blue-horizon", "Blue Horizon — сине-голубая", "#070d16"),
     ("contrast", "Высокий контраст", "#000000"),
+    ("dracula", "Dracula", "#21222c"),
+    ("nord", "Nord", "#2e3440"),
+    ("tokyo-night", "Tokyo Night", "#16161e"),
+    ("catppuccin-mocha", "Catppuccin Mocha", "#181825"),
+    ("one-dark", "One Dark", "#21252b"),
+    ("solarized-dark", "Solarized Dark", "#002b36"),
+    ("github-dark", "GitHub Dark", "#0d1117"),
 )
 # set the chosen theme before anything paints (assets/account-page.js writes it)
 THEME_BOOT = ("<script>/* colour theme before first paint (account settings, assets/account-page.js) */"

@@ -544,22 +544,22 @@ body[data-section] .module-body a { color: var(--sec); }
    Linked cards lift, glow in their section colour (or the accent) and sweep a light edge on hover and
    keyboard focus. Everything is off for people who ask the system for reduced motion. */
 a.gc-card, .track-module a, .gc-nav a, gc-button, .gc-tag {
-  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background-color .18s ease, color .18s ease;
+  transition: transform .3s cubic-bezier(.2, .6, .3, 1), box-shadow .3s ease, border-color .3s ease, background-color .3s ease, color .3s ease;
 }
 a.gc-card { position: relative; overflow: hidden; --glow: var(--sec, var(--gc-accent-hud)); }
 a.gc-card::after {               /* light sweep across the card */
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--glow) 16%, transparent) 50%, transparent 65%);
-  transform: translateX(-120%); transition: transform .55s ease;
+  background: linear-gradient(105deg, transparent 40%, color-mix(in srgb, var(--glow) 7%, transparent) 50%, transparent 60%);
+  transform: translateX(-120%); transition: transform .9s cubic-bezier(.2, .6, .3, 1);
 }
 a.gc-card:hover, a.gc-card:focus-visible {
-  transform: translateY(-3px);
-  border-color: var(--glow);
-  box-shadow: 0 8px 22px -10px color-mix(in srgb, var(--glow) 70%, transparent), 0 0 0 1px color-mix(in srgb, var(--glow) 35%, transparent);
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--glow) 60%, var(--gc-line));
+  box-shadow: 0 6px 18px -12px color-mix(in srgb, var(--glow) 45%, transparent);
 }
 a.gc-card:hover::after, a.gc-card:focus-visible::after { transform: translateX(120%); }
-a.gc-card:active { transform: translateY(-1px); }
-a.gc-card:hover strong { color: var(--glow); }
+a.gc-card:active { transform: none; }
+a.gc-card:hover strong { color: color-mix(in srgb, var(--glow) 70%, var(--gc-ink)); }
 .track-module a:hover { color: var(--sec, var(--gc-accent-hud)); }
 .gc-nav a:hover { color: var(--gc-ink); background: color-mix(in srgb, var(--gc-ink) 6%, transparent); }
 .gc-progress { transition: --gc-value .6s ease; }
@@ -567,4 +567,92 @@ a.gc-card:hover strong { color: var(--glow); }
   a.gc-card, a.gc-card::after, .track-module a, .gc-nav a, gc-button, .gc-tag { transition: none; }
   a.gc-card:hover, a.gc-card:focus-visible { transform: none; }
   a.gc-card::after { display: none; }
+}
+
+/* ---------------------------------------------------------------- editor-classic themes
+   Colour palettes of popular VS Code themes, mapped onto the Ground Control tokens. Palettes and
+   names belong to their projects (all MIT licensed); credited per block. */
+:root[data-theme="dracula"] {   /* Dracula: Dracula Theme, MIT, draculatheme.com */
+  --gc-surface-000: #21222c;
+  --gc-surface-100: #282a36;
+  --gc-surface-200: #343746;
+  --gc-line: #44475a;
+  --gc-ink: #f8f8f2;
+  --gc-ink-muted: #a9aecd;
+  --gc-accent-hud: #bd93f9;
+  --gc-signal-cyan: #8be9fd;
+  --gc-signal-amber: #ffb86c;
+  --gc-signal-red: #ff5555;
+}
+:root[data-theme="nord"] {   /* Nord: Nord by Arctic Ice Studio, MIT, nordtheme.com */
+  --gc-surface-000: #2e3440;
+  --gc-surface-100: #3b4252;
+  --gc-surface-200: #434c5e;
+  --gc-line: #4c566a;
+  --gc-ink: #eceff4;
+  --gc-ink-muted: #aeb7c6;
+  --gc-accent-hud: #88c0d0;
+  --gc-signal-cyan: #8fbcbb;
+  --gc-signal-amber: #ebcb8b;
+  --gc-signal-red: #bf616a;
+}
+:root[data-theme="tokyo-night"] {   /* Tokyo Night: Tokyo Night by enkia, MIT */
+  --gc-surface-000: #16161e;
+  --gc-surface-100: #1a1b26;
+  --gc-surface-200: #24283b;
+  --gc-line: #3b4261;
+  --gc-ink: #c0caf5;
+  --gc-ink-muted: #9aa5ce;
+  --gc-accent-hud: #7aa2f7;
+  --gc-signal-cyan: #7dcfff;
+  --gc-signal-amber: #e0af68;
+  --gc-signal-red: #f7768e;
+}
+:root[data-theme="catppuccin-mocha"] {   /* Catppuccin Mocha: Catppuccin, MIT, catppuccin.com */
+  --gc-surface-000: #181825;
+  --gc-surface-100: #1e1e2e;
+  --gc-surface-200: #313244;
+  --gc-line: #45475a;
+  --gc-ink: #cdd6f4;
+  --gc-ink-muted: #a6adc8;
+  --gc-accent-hud: #cba6f7;
+  --gc-signal-cyan: #89dceb;
+  --gc-signal-amber: #fab387;
+  --gc-signal-red: #f38ba8;
+}
+:root[data-theme="one-dark"] {   /* One Dark: Atom One Dark, MIT */
+  --gc-surface-000: #21252b;
+  --gc-surface-100: #282c34;
+  --gc-surface-200: #2c313a;
+  --gc-line: #3e4451;
+  --gc-ink: #d7dae0;
+  --gc-ink-muted: #9da5b4;
+  --gc-accent-hud: #61afef;
+  --gc-signal-cyan: #56b6c2;
+  --gc-signal-amber: #e5c07b;
+  --gc-signal-red: #e06c75;
+}
+:root[data-theme="solarized-dark"] {   /* Solarized Dark: Solarized by Ethan Schoonover, MIT */
+  --gc-surface-000: #002b36;
+  --gc-surface-100: #073642;
+  --gc-surface-200: #0b4352;
+  --gc-line: #586e75;
+  --gc-ink: #eee8d5;
+  --gc-ink-muted: #93a1a1;
+  --gc-accent-hud: #268bd2;
+  --gc-signal-cyan: #2aa198;
+  --gc-signal-amber: #b58900;
+  --gc-signal-red: #dc322f;
+}
+:root[data-theme="github-dark"] {   /* GitHub Dark: GitHub Primer, MIT */
+  --gc-surface-000: #0d1117;
+  --gc-surface-100: #161b22;
+  --gc-surface-200: #21262d;
+  --gc-line: #30363d;
+  --gc-ink: #e6edf3;
+  --gc-ink-muted: #9198a1;
+  --gc-accent-hud: #4493f8;
+  --gc-signal-cyan: #56d4dd;
+  --gc-signal-amber: #d29922;
+  --gc-signal-red: #f85149;
 }

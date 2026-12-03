@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-03T20:44:46+00:00",
- "head": "6880cda9",
+ "generated_at": "2026-12-03T20:48:20+00:00",
+ "head": "9403cd05",
  "totals": {
   "day": "2026-12-03",
   "date": "2026-12-03T23:59:59Z",
-  "commits": 32,
+  "commits": 33,
   "modules_added": 0,
   "modules_touched": 2,
   "content_lines_added": 12,
@@ -15,7 +15,7 @@
   "modules_total": 176,
   "words_total": 702618,
   "diagrams_total": 383,
-  "commits_total": 349,
+  "commits_total": 350,
   "fc_errors_total": 239,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -309,7 +309,7 @@
   {
    "day": "2026-12-03",
    "date": "2026-12-03T23:59:59Z",
-   "commits": 32,
+   "commits": 33,
    "modules_added": 0,
    "modules_touched": 2,
    "content_lines_added": 12,
@@ -4094,7 +4094,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "px4",
+   "section": "inav",
    "modules": [
     "inav-gps",
     "inav-intro",
@@ -5306,7 +5306,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "px4",
    "modules": [
     "ap-logs",
     "data-python",
@@ -5332,7 +5332,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "px4",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -5384,7 +5384,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "px4",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -6409,7 +6409,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "foundation",
+   "section": "px4",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -7734,7 +7734,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "betaflight",
    "modules": [
     "ap-intro",
     "bf-intro",
@@ -11492,6 +11492,27 @@
    "date": "2026-12-03T20:42:32+00:00",
    "day": "2026-12-03",
    "subject": "Home: firmware path cards as a symmetric 2 x 2 block (Alex)",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "infra"
+  },
+  {
+   "sha": "9403cd05",
+   "date": "2026-12-03T20:45:02+00:00",
+   "day": "2026-12-03",
+   "subject": "Path cards: one internal layout, rows line up exactly",
    "modules_touched": 0,
    "content_lines_added": 0,
    "content_lines_removed": 0,
