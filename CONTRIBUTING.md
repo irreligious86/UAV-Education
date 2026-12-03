@@ -76,6 +76,7 @@ node --test tests/js/*.test.js
 |---|---|
 | `docs/DEV-PLAN-4W.md` | current four-week plan, one step every 6 hours |
 | `docs/PLAN-INBOX.md` | Alex's corrections to the plan, read before every step |
+| `docs/audit/REGISTER.md` | every audit finding with severity, evidence and status (`scripts/audit_status.py`) |
 | `docs/DEPLOY-VPS.md` | VPS deployment and the accounts backend |
 | `docs/I18N.md` | languages and translation workflow |
 | `docs/MULTIUSER-PLAN.md` | accounts, roles and access rules |
