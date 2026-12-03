@@ -48,6 +48,13 @@ later upgraded to 2 GB or more, nothing changes in the course code.
 
 Full self-hosted Supabase stays an option if the VPS has 4 GB RAM or more.
 
+## Backend install result, 2026-12-03
+
+Auth applied 54 migrations (16 tables in `auth`), the 7 course migrations applied, all five API
+checks passed and the repository's 163 access-rule tests passed against PostgreSQL 17.12 on the
+server. Memory (cgroup, includes page cache): PostgreSQL 88 MB, Auth 9 MB, PostgREST 8 MB; with
+Koss and Caddy running, 512 MiB of 967 MiB stayed available.
+
 ## Steps
 
 | # | Step | Who |
@@ -56,7 +63,7 @@ Full self-hosted Supabase stays an option if the VPS has 4 GB RAM or more.
 | 2 ✅ | Subdomain `learn`; the Koss Origin CA certificate covers `*.voron-cloud.uk` (checked 2026-12-03); Alex adds the DNS record in Cloudflare; Origin CA certificate | Alex, guided |
 | 3 | Swap file and memory limits so a new service cannot OOM-kill Koss | script by Claude, Alex runs |
 | 4 ✅ | Static site (`tools/vps/install-site.sh`, run with sudo): clone to `/opt/uav-education`, Caddy block, pull timer; site live on the subdomain with accounts still disabled | script by Claude, Alex runs |
-| 5 | Backend (`tools/vps/backend/install-backend.sh`, run with sudo; nothing exposed): PostgreSQL + Supabase Auth v2.177.0 + PostgREST v12.2.12 under systemd, secrets generated on the server only (never in the repo), migrations `0001`–`0007` applied, policy tests run against it | script by Claude, Alex runs |
+| 5 ✅ | Backend (`tools/vps/backend/install-backend.sh`, run with sudo; nothing exposed): PostgreSQL + Supabase Auth v2.177.0 + PostgREST v12.2.12 under systemd, secrets generated on the server only (never in the repo), migrations `0001`–`0007` applied, policy tests run against it | script by Claude, Alex runs |
 | 6 | SMTP account and test mail; sign-up, confirmation, password reset tested end to end | Alex creates the account |
 | 7 | Expose `/auth/v1` and `/rest/v1` through Caddy; sign up the superadmin account through the API on the server, confirm the email, bootstrap the superadmin in the database **before** the anon key is published | Alex runs, guided |
 | 8 | Switch `assets/backend-config.js` to `enabled: true` with the public URL and the *anon* key; publish; full account test | Claude |
