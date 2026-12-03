@@ -385,9 +385,15 @@ def render_group(g: dict, model: dict, base: str) -> str:
       </section>"""
 
 
+def path_step_count(p: dict) -> int:
+    """The one place a path's step count comes from: home cards, path pages, lesson pagers and app.js all agree."""
+    return len(p["moduleIds"])
+
+
 def path_steps_attr(p: dict, model: dict) -> str:
-    """id|title pairs of published steps, in path order — read by app.js for «Продолжить»."""
-    return esc(";;".join(f"{m['id']}|{m['title']}" for m in (model["modules"][i] for i in p["moduleIds"]) if m["status"] == "published"))
+    """id|published|title of every step, in path order — read by app.js for «Продолжить». All steps are listed so
+    the position and total match the path page («шаг i из n»); only published steps can be the next one."""
+    return esc(";;".join(f"{m['id']}|{1 if m['status'] == 'published' else 0}|{m['title']}" for m in (model["modules"][i] for i in p["moduleIds"])))
 
 
 def render_path_card(p: dict, model: dict, base: str) -> str:
@@ -398,7 +404,7 @@ def render_path_card(p: dict, model: dict, base: str) -> str:
           <strong>{esc(p['title'])}</strong>
           <div class="gc-muted">{esc(p['subtitle'])}</div>
           <div class="path-card__continue gc-muted" data-path-continue="{esc(p['id'])}" data-path-steps="{path_steps_attr(p, model)}" hidden></div>
-          <div class="gc-card__meta"><span class="gc-tag">{_("{n} шагов", n=len(mods))}</span><span class="gc-tag" data-state="ok">{_("написано {n}", n=len(pub))}</span><span class="gc-tag" data-progress-label="{esc(','.join(pub))}"></span></div>
+          <div class="gc-card__meta"><span class="gc-tag" data-path-total="{path_step_count(p)}">{_("{n} шагов", n=path_step_count(p))}</span><span class="gc-tag" data-state="ok">{_("написано {n}", n=len(pub))}</span><span class="gc-tag" data-progress-label="{esc(','.join(pub))}"></span></div>
           <div class="gc-progress" role="progressbar" aria-label="{_("Прогресс по пути {t}", t=esc(p['title']))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(pub))}" style="--gc-value: 0%"></div>
         </a>"""
 
@@ -445,7 +451,7 @@ def render_path(p: dict, model: dict) -> str:
     <section class="home-hero">
       <h1 class="gc-display">{esc(p['title'])}</h1>
       <p class="home-hero__lead">{esc(p['goal'])}</p>
-      <div class="home-hero__stats"><span class="gc-tag">{_("{n} шагов", n=len(mods))}</span><span class="gc-tag" data-state="ok">{_("написано {n}", n=len(pub))}</span><span class="gc-tag" data-state="caution">{_("в работе {n}", n=len(mods) - len(pub))}</span></div>
+      <div class="home-hero__stats"><span class="gc-tag" data-path-total="{path_step_count(p)}">{_("{n} шагов", n=path_step_count(p))}</span><span class="gc-tag" data-state="ok">{_("написано {n}", n=len(pub))}</span><span class="gc-tag" data-state="caution">{_("в работе {n}", n=len(mods) - len(pub))}</span></div>
       <p class="gc-label gc-muted">{_("Твой прогресс")} <span data-progress-label="{esc(','.join(pub))}"></span></p>
       <div class="gc-progress" role="progressbar" aria-label="{_("Прогресс по пути")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(pub))}" style="--gc-value: 0%"></div>
       <p class="ready-filter"><label class="gc-muted"><input type="checkbox" data-ready-only> {_("Показывать только готовые модули")}</label></p>
@@ -494,7 +500,7 @@ def render_home(model: dict) -> str:
       </div>
       <a class="gc-card choose__tracks" href="#tracks">
         <p class="gc-label gc-muted">{_("По навыкам")}</p>
-        <strong>{_("Инженерный путь: 5 треков от физики до своего кода")}</strong>
+        <strong data-track-total="{len(tracks)}">{_("Инженерный путь: {n} треков от физики до своего кода", n=len(tracks))}</strong>
         <div class="gc-muted">{_("Все прошивки вперемешку, по росту сложности. Для тех, кто хочет понимать, а не только настраивать.")}</div>
       </a>
       <a class="gc-card choose__tracks" href="projects/index.html">
@@ -753,12 +759,12 @@ def render_module(m: dict, model: dict) -> str:
             prev_id = p["moduleIds"][i - 1] if i > 0 else None
             q = f"?path={esc(p['id'])}"
             nxt_html = f' → <a href="{esc(nxt_id)}.html{q}">{esc(model["modules"][nxt_id]["title"])}</a>' if nxt_id else " · " + _("последний шаг")
-            path_nav.append(f'<li data-path-pos="{esc(p["id"])}"><a href="{base}path/{esc(p["id"])}.html">{esc(p["title"])}</a>: {_("шаг {i} из {n}", i=i + 1, n=len(p["moduleIds"]))}{nxt_html}</li>')
+            path_nav.append(f'<li data-path-pos="{esc(p["id"])}"><a href="{base}path/{esc(p["id"])}.html">{esc(p["title"])}</a>: {_("шаг {i} из {n}", i=i + 1, n=path_step_count(p))}{nxt_html}</li>')
             pg = []
             if prev_id:
                 pg.append(f'<a class="gc-card pager__prev" href="{esc(prev_id)}.html{q}"><span class="gc-label gc-muted">{_("Назад · путь {t}", t=esc(p["title"]))}</span><br>{esc(model["modules"][prev_id]["title"])}</a>')
             if nxt_id:
-                pg.append(f'<a class="gc-card pager__next" href="{esc(nxt_id)}.html{q}"><span class="gc-label gc-muted">{_("Дальше · шаг {i} из {n}", i=i + 2, n=len(p["moduleIds"]))}</span><br>{esc(model["modules"][nxt_id]["title"])}</a>')
+                pg.append(f'<a class="gc-card pager__next" href="{esc(nxt_id)}.html{q}"><span class="gc-label gc-muted">{_("Дальше · шаг {i} из {n}", i=i + 2, n=path_step_count(p))}</span><br>{esc(model["modules"][nxt_id]["title"])}</a>')
             else:
                 pg.append(f'<a class="gc-card pager__next" href="{base}path/{esc(p["id"])}.html"><span class="gc-label gc-muted">{_("Путь пройден")}</span><br>{_("К итоговым проектам пути {t}", t=esc(p["title"]))}</a>')
             path_pagers.append(f'<nav class="pager" aria-label="{_("Соседние шаги пути {t}", t=esc(p["title"]))}" data-path-pager="{esc(p["id"])}" hidden>{"".join(pg)}</nav>')

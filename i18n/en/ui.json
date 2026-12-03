@@ -359,7 +359,7 @@
  "Индекс поиска недоступен.": "Search index unavailable.",
  "Инженерный курс по БПЛА": "UAV engineering course",
  "Инженерный курс по БПЛА: от физики полёта до своих прошивок и бортовых компьютеров.": "UAV engineering course: from flight physics to your own firmware and companion computers.",
- "Инженерный путь: 5 треков от физики до своего кода": "Engineering path: 5 tracks from physics to your own code",
+ "Инженерный путь: {n} треков от физики до своего кода": "Engineering path: {n} tracks from physics to your own code",
  "Исправление:": "Fix:",
  "История": "History",
  "История пуста: открой любой урок, и он появится здесь.": "History is empty: open any lesson and it will appear here.",

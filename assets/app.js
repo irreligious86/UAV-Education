@@ -20,7 +20,11 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     try { return localStorage.getItem(PATH_KEY) || ""; } catch (e) { return ""; }
   }
   function steps(attr) {
-    return (attr || "").split(";;").filter(Boolean).map(function (s) { var i = s.indexOf("|"); return { id: s.slice(0, i), title: s.slice(i + 1) }; });
+    // id|published|title (scripts/build_site.py path_steps_attr): every step of the path, so positions match the path page
+    return (attr || "").split(";;").filter(Boolean).map(function (s) {
+      var i = s.indexOf("|"), j = s.indexOf("|", i + 1);
+      return { id: s.slice(0, i), ready: s.slice(i + 1, j) === "1", title: s.slice(j + 1) };
+    });
   }
   function renderPaths(G) {
     var grades = G.grades;
@@ -28,9 +32,11 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       var pid = el.getAttribute("data-path-continue"), list = steps(el.getAttribute("data-path-steps"));
       if (!list.length) return;
       var passed = 0, next = null;
-      list.forEach(function (s) { var g = grades[s.id]; if (g && g.status === "passed") passed++; else if (!next) next = s; });
+      list.forEach(function (s) { var g = grades[s.id]; if (g && g.status === "passed") passed++; else if (!next && s.ready) next = s; });
       var isCard = el.tagName === "A";
-      var href = base + "m/" + (next ? next.id : list[list.length - 1].id) + ".html?path=" + pid;
+      var ready = list.filter(function (s) { return s.ready; });
+      if (!ready.length) return;
+      var href = base + "m/" + (next || ready[ready.length - 1]).id + ".html?path=" + pid;
       el.hidden = false;
       if (isCard) {
         el.setAttribute("href", href);
