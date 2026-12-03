@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-03T15:20:28+00:00",
- "head": "6c337881",
+ "generated_at": "2026-12-03T15:22:16+00:00",
+ "head": "a2edb489",
  "totals": {
-  "day": "2026-11-28",
-  "date": "2026-11-28T23:59:59Z",
-  "commits": 8,
+  "day": "2026-12-03",
+  "date": "2026-12-03T23:59:59Z",
+  "commits": 1,
   "modules_added": 0,
-  "modules_touched": 76,
-  "content_lines_added": 432,
-  "content_lines_removed": 398,
-  "fc_errors": 29,
-  "fc_imprecise": 60,
-  "fc_nits": 65,
+  "modules_touched": 0,
+  "content_lines_added": 0,
+  "content_lines_removed": 0,
+  "fc_errors": 0,
+  "fc_imprecise": 0,
+  "fc_nits": 0,
   "modules_total": 176,
   "words_total": 701965,
   "diagrams_total": 383,
-  "commits_total": 317,
+  "commits_total": 318,
   "fc_errors_total": 239,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -302,6 +302,21 @@
    "fc_errors": 29,
    "fc_imprecise": 60,
    "fc_nits": 65,
+   "modules_total": 176,
+   "words_total": 701965,
+   "diagrams_total": 383
+  },
+  {
+   "day": "2026-12-03",
+   "date": "2026-12-03T23:59:59Z",
+   "commits": 1,
+   "modules_added": 0,
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
    "modules_total": 176,
    "words_total": 701965,
    "diagrams_total": 383
@@ -1847,6 +1862,97 @@
    "title": "Инструменты",
    "modules": 7,
    "words": 18873
+  },
+  {
+   "day": "2026-12-03",
+   "section": "ardupilot",
+   "title": "ArduPilot",
+   "modules": 24,
+   "words": 111117
+  },
+  {
+   "day": "2026-12-03",
+   "section": "betaflight",
+   "title": "Betaflight",
+   "modules": 23,
+   "words": 124990
+  },
+  {
+   "day": "2026-12-03",
+   "section": "companion",
+   "title": "Companion",
+   "modules": 30,
+   "words": 86627
+  },
+  {
+   "day": "2026-12-03",
+   "section": "design",
+   "title": "Конструктор",
+   "modules": 4,
+   "words": 16856
+  },
+  {
+   "day": "2026-12-03",
+   "section": "electronics",
+   "title": "Электроника и радио",
+   "modules": 11,
+   "words": 32801
+  },
+  {
+   "day": "2026-12-03",
+   "section": "estimation",
+   "title": "Навигация и оценка состояния",
+   "modules": 9,
+   "words": 32408
+  },
+  {
+   "day": "2026-12-03",
+   "section": "foundation",
+   "title": "Фундамент",
+   "modules": 23,
+   "words": 77183
+  },
+  {
+   "day": "2026-12-03",
+   "section": "inav",
+   "title": "INAV",
+   "modules": 16,
+   "words": 71394
+  },
+  {
+   "day": "2026-12-03",
+   "section": "link",
+   "title": "Радиолинк",
+   "modules": 7,
+   "words": 30863
+  },
+  {
+   "day": "2026-12-03",
+   "section": "math",
+   "title": "Математика",
+   "modules": 3,
+   "words": 7667
+  },
+  {
+   "day": "2026-12-03",
+   "section": "px4",
+   "title": "PX4",
+   "modules": 13,
+   "words": 68587
+  },
+  {
+   "day": "2026-12-03",
+   "section": "ros2",
+   "title": "ROS 2",
+   "modules": 6,
+   "words": 22599
+  },
+  {
+   "day": "2026-12-03",
+   "section": "tools",
+   "title": "Инструменты",
+   "modules": 7,
+   "words": 18873
   }
  ],
  "commits": [
@@ -2696,7 +2802,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 6,
-   "section": "electronics",
+   "section": "tools",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -5174,7 +5280,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "ardupilot",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -5200,7 +5306,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "ardupilot",
    "modules": [
     "ap-logs",
     "data-python",
@@ -5226,7 +5332,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "ardupilot",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -5278,7 +5384,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "estimation",
+   "section": "companion",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -5358,7 +5464,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "ardupilot",
    "modules": [
     "ap-companion",
     "ap-ekf",
@@ -6268,7 +6374,7 @@
    "diagram_scripts": 0,
    "task_banks": 3,
    "quiz_banks": 4,
-   "section": "electronics",
+   "section": "foundation",
    "modules": [
     "diag-troubleshooting",
     "el-measure",
@@ -6303,7 +6409,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "math",
+   "section": "px4",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -7153,7 +7259,7 @@
    "diagram_scripts": 6,
    "task_banks": 6,
    "quiz_banks": 6,
-   "section": "estimation",
+   "section": "companion",
    "modules": [
     "comp-jetson-nano",
     "nav-indoor",
@@ -7628,7 +7734,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "betaflight",
    "modules": [
     "ap-intro",
     "bf-intro",
@@ -8122,7 +8228,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "estimation",
+   "section": "math",
    "modules": [
     "est-kalman",
     "math-ode-dyn"
@@ -8638,7 +8744,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "link",
    "modules": [
     "el-wiring",
     "est-sensors",
@@ -9747,7 +9853,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "ardupilot",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -9772,7 +9878,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 3,
-   "section": "estimation",
+   "section": "companion",
    "modules": [
     "est-gnss",
     "per-visual-nav",
@@ -10725,6 +10831,27 @@
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "deepen"
+  },
+  {
+   "sha": "a2edb489",
+   "date": "2026-12-03T15:20:28+00:00",
+   "day": "2026-12-03",
+   "subject": "Add four-week development plan and the external reviews it answers",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "infra"
   }
  ]
 }

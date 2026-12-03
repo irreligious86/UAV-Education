@@ -45,6 +45,24 @@ the primary-source rule and have not been checked against sources.
 8. Nothing is deleted or restructured outside the step's scope. Steps marked with a
    decision are applied only after Alex approves; without an answer the safe default holds.
 9. The last slot of each week writes the weekly report and a summary to Alex.
+10. Before the step, keep the schedule armed (section "Schedule").
+
+## Schedule
+
+Slot *n* starts at 2026-12-03 19:20 UTC + 6 h × (*n* − 1); the tables below list every start time.
+Each slot is a one-shot scheduled task that sends a message into the working session
+(`send_later`, name `UAV plan: slot n`). The scheduler accepts about ten new tasks per minute,
+so slots are armed in a rolling window:
+
+- At the start of every slot, list the scheduled tasks and arm the missing ones among the
+  next 8 slots whose time has not passed. Message text:
+  `Слот n/112: выполни шаг по /home/claude/uav-education/docs/DEV-PLAN-4W.md (правила и расписание — в плане; сначала самый ранний невыполненный шаг).`
+- If several slots arrive at once after a pause (usage limits, a sleeping session), run them
+  in order, one step at a time, and re-arm the window first.
+- If the repository is missing from the container, restore it (attach
+  `irreligious86/UAV-Education` with push access, clone, `git submodule update --init`)
+  before the step. Firmware source trees under `/tmp` are re-cloned on demand.
+- Slot 112 arms nothing.
 
 ## Decisions waiting for Alex
 
