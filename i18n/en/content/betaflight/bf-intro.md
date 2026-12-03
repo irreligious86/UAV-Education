@@ -46,7 +46,7 @@ related:
 next:
   - bf-ports
 source: content/betaflight/bf-intro.md
-source_hash: a13ea98f5580
+source_hash: b664de123bc6
 ---
 
 ## summary
@@ -296,7 +296,7 @@ For every mode: **Add Range** → select the channel and the range of the switch
 
 - **ARM without props** — the motors spin at low RPM.
 - **A forward tilt** — the front motors briefly add throttle (stabilization reacts).
-- **Failsafe** — turn the radio off; the expected behavior (landing / **GPS Rescue**).
+- **Failsafe** — on the table without props: arm, turn the radio off; the motors stop (DROP) or the chosen procedure runs (landing / **GPS Rescue**). A flight test is done only by the stages in `f-safety`.
 - **OSD** — voltage, timer, mode (if you use a video link).
 
 ### An exercise without hardware: carrying a `diff` from 4.5.3 to 2025.12

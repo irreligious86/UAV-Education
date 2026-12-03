@@ -22,7 +22,7 @@ related:
 next:
   - inav-missions
 source: content/inav/inav-setup-scratch.md
-source_hash: 5ba46e457bdc
+source_hash: 9dfa7434b9c5
 ---
 
 ## summary
@@ -232,7 +232,7 @@ Safety: the props stay off until the “First hover” step. Apply power for the
 
 **6. Battery.** A voltmeter on the balance lead → `vbat_scale` by the formula, tolerance 50 mV per cell. The idle current on the ammeter of a bench supply → `current_meter_offset`. A flight that uses more than 50 % of the capacity → charge → `current_meter_scale`. A check flight: the difference between INAV's mAh and the charger's is less than 5 %. Then `bat_cells`, `battery_capacity`, warning and critical — 30 % and 20 % of the capacity.
 
-**7. Failsafe on the bench.** Props off, battery connected, radio on. Turn the radio off: on the Receiver tab the channels freeze, the `RX` flag appears in `status`, and the OSD shows a failsafe warning. Turn the radio on — the flag clears. There is no need to arm on the bench for this test; the RTH procedure is tested in the field.
+**7. Failsafe on the bench.** Props off, battery connected, radio on. Turn the radio off: on the Receiver tab the channels freeze, the `RX` flag appears in `status`, and the OSD shows a failsafe warning. Turn the radio on — the flag clears. There is no need to arm on the bench for this test. The RTH procedure is tested in the field, first with a switch rather than by switching the radio off, following the stages, site conditions and abort rules in `f-safety` («Testing failsafe: four stages»).
 
 **8. OSD and video.** Analog: `osd_video_system = AUTO` or PAL. HD: the MSP_OSD function (DisplayPort, 115200) on the UART of the air unit, and `osd_video_system` by system: HDZero — `HDZERO` (a 50×18 grid); Walksnail Avatar — `AVATAR` (53×20); DJI O4 and Goggles 2/3/N3/Integra on firmware with the INAV font — `DJI_NATIVE` (53×20), with the OSD type “INAV” in the goggles menu; DJI O3 on stock firmware — `BFHDCOMPAT` (53×20, the Betaflight font: some symbols will be “?”, enable the HD canvas in the goggles); old Air Unit/Vista with V1/V2 goggles on WTFOS — `DJIWTF` (60×22). A value for another system gives a shifted or empty OSD. If an O4 on old firmware does not see the arm state — update the goggles or `set enable_broken_o4_workaround = ON`. The values and grids are the same in 9.1.0 and 8.0.1; 9.1 only removed the automatic HDZero 30×16 sub-mode. The minimum set of elements: voltage, mAh, satellites, the distance and arrow to home, the flight mode, LQ/RSSI. In detail — bf-modes-osd and link-vtx.
 

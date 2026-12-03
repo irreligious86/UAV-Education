@@ -16,7 +16,7 @@ related:
 next:
   - bf-rpm-filter
 source: content/betaflight/bf-failsafe.md
-source_hash: 554332ef17f6
+source_hash: fe2883195fd2
 ---
 
 ## summary
@@ -149,6 +149,8 @@ Then, in the Modes tab, put FAILSAFE on a switch, and in Stage 1 - Channel Fallb
 3. Set `failsafe_throttle` slightly below hover — the target is a descent of about 1 m/s. For a heavy 10" that may be 1350, for a light 7" — 1250: the value is individual.
 
 ### Step 4. The test
+The order is the four stages from `f-safety` («Testing failsafe: four stages»): item 1 is the bench, items 2–3 are the controlled flight test. Move on to flying only once item 1 has passed on this aircraft; the site has the safe radius along the whole flight path, an observer, wind within your limits and a full battery. **Abort** — release the switch and take control, or disarm — if the reaction has not started within 2 × `failsafe_delay`, the aircraft heads toward people or obstacles, or the battery reaches its reserve. With `failsafe_procedure = DROP` items 2–3 are not done: DROP in the air is a fall.
+
 1. Without props: arm, flip the failsafe switch, make sure the OSD shows `RXLOSS` and, once `failsafe_delay` has passed, `!FS!` in the flight-mode element (read from the source, not bench-verified), the motors behave as expected, and control returns after the switch is released.
 2. With props, at an altitude of 5–10 m over a soft surface: in ANGLE turn the switch on for about 1 s (shorter than `failsafe_delay`), release. Repeat, holding it longer than `failsafe_delay`.
 3. The descent rate: at 10 m hold the switch for 5 s longer than `failsafe_delay`, release, take over control. From the log (`baroAlt` or `GPS_altitude`) or from the OSD calculate v = Δh / Δt and recalculate `failsafe_landing_time` = h_max / v × 1.5 (subsection “AUTO-LAND time”). If you let the aircraft land in Stage 2, release the switch after touchdown and disarm: without a baro the motors spin at `failsafe_throttle` until the time runs out.
