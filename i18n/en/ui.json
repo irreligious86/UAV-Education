@@ -241,6 +241,7 @@
  "Администрация": "Staff",
  "Админка": "Admin page",
  "Аккаунт": "Account",
+ "Регистрация новых аккаунтов откроется в ближайшие дни. Сейчас вход только для уже созданных аккаунтов.": "Sign-up for new accounts opens in the next few days. For now only existing accounts can sign in.",
  "Аккаунт создан.": "Account created.",
  "Аккаунты ещё не включены: прогресс хранится только в этом браузере —": "Accounts aren't enabled yet: progress is stored only in this browser —",
  "Аккаунты ещё не подключены к серверу — как только заработают, кнопка начнёт отправлять.": "Accounts are not connected to the server yet — as soon as they work, this button will send.",

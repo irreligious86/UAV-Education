@@ -15,9 +15,11 @@ const LOCAL = "uav-student:progress:v1";
   const watch = (p) => { p.on("pageerror", (e) => errors.push(e.message)); p.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); }); };
   let n = 0; const ok = (name) => console.log(`ok ${++n} - ${name}`);
 
-  // 1. flag off: nothing changes
+  // 1. flag off: nothing changes (the live config has accounts on, so switch them off for this block)
   {
-    const ctx = await browser.newContext(); const p = await ctx.newPage(); watch(p);
+    const ctx = await browser.newContext();
+    await ctx.addInitScript(() => { window.UAV_BACKEND = { enabled: false, url: "", anonKey: "" }; });
+    const p = await ctx.newPage(); watch(p);
     await p.goto(`${BASE}/pages/account.html`, { waitUntil: "networkidle" });
     assert.strictEqual(await p.isVisible("[data-acc-preview]"), true);           // preview of the account page
     assert.strictEqual(await p.textContent("#nav-account"), "Войти");             // the entry is shown, it leads to the preview
@@ -25,6 +27,20 @@ const LOCAL = "uav-student:progress:v1";
     await p.goto(`${BASE}/index.html`, { waitUntil: "networkidle" });
     assert.strictEqual(await p.evaluate(() => [...document.scripts].some((s) => /vendor\/supabase/.test(s.src))), false);
     await ctx.close(); ok("flag off: account page shows the preview, supabase not loaded");
+  }
+
+  // 1b. sign-up closed (signupOpen: false while the server cannot send mail): no register tab, a note instead
+  {
+    const ctx = await browser.newContext();
+    await ctx.addInitScript(FAKE);
+    await ctx.addInitScript(() => { window.UAV_BACKEND.signupOpen = false; });
+    const p = await ctx.newPage(); watch(p);
+    await p.goto(`${BASE}/pages/account.html`, { waitUntil: "networkidle" });
+    assert.strictEqual(await p.isVisible('[data-tab="register"]'), false);
+    assert.strictEqual(await p.isVisible('[data-form="register"]'), false);
+    assert.strictEqual(await p.isVisible("[data-signup-closed]"), true);
+    assert.strictEqual(await p.isVisible('[data-form="login"]'), true);
+    await ctx.close(); ok("sign-up closed: register tab hidden, note shown, login stays");
   }
 
   const ctx = await browser.newContext({ viewport: { width: 390, height: 860 } });

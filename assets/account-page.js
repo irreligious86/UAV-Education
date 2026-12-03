@@ -174,6 +174,18 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     if (!A || !A.enabled) return preview();
     show("loading");
     wireTabs();
+    // assets/backend-config.js signupOpen: false while the server cannot send confirmation mail yet
+    if ((window.UAV_BACKEND || {}).signupOpen === false) {
+      var rt = $('[data-tab="register"]'), rf = $('[data-form="register"]');
+      if (rt) rt.hidden = true;
+      if (rf) {
+        rf.hidden = true;
+        var note = document.createElement("p");
+        note.className = "gc-muted"; note.setAttribute("data-signup-closed", "");
+        note.textContent = T("Регистрация новых аккаунтов откроется в ближайшие дни. Сейчас вход только для уже созданных аккаунтов.");
+        rf.parentNode.insertBefore(note, rf);
+      }
+    }
     wireSubmit($('[data-form="login"]'), function (d) { return A.signIn(d.email, d.password).then(function () { return ""; }); });
     wireSubmit($('[data-form="register"]'), function (d) {
       return A.signUp(d.email, d.username, d.password).then(function (r) {

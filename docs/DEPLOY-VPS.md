@@ -55,6 +55,14 @@ checks passed and the repository's 163 access-rule tests passed against PostgreS
 server. Memory (cgroup, includes page cache): PostgreSQL 88 MB, Auth 9 MB, PostgREST 8 MB; with
 Koss and Caddy running, 512 MiB of 967 MiB stayed available.
 
+## Accounts live, 2026-12-03
+
+`setup-superadmin.sh` passed every check: account `alex_voron` created and confirmed through the Auth
+admin API, `bootstrap_superadmin` done, password login -> token -> `my_role()` = superadmin through
+PostgREST, own profile visible; Caddy now routes `/auth/v1` and `/rest/v1`; public sign-up answers
+422 while SMTP is missing; Koss unaffected. `assets/backend-config.js` is switched on with the public
+anon key and `signupOpen: false`, which hides the sign-up form until `set-smtp.sh` has run.
+
 ## Steps
 
 | # | Step | Who |
@@ -65,8 +73,8 @@ Koss and Caddy running, 512 MiB of 967 MiB stayed available.
 | 4 ✅ | Static site (`tools/vps/install-site.sh`, run with sudo): clone to `/opt/uav-education`, Caddy block, pull timer; site live on the subdomain with accounts still disabled | script by Claude, Alex runs |
 | 5 ✅ | Backend (`tools/vps/backend/install-backend.sh`, run with sudo; nothing exposed): PostgreSQL + Supabase Auth v2.177.0 + PostgREST v12.2.12 under systemd, secrets generated on the server only (never in the repo), migrations `0001`–`0007` applied, policy tests run against it | script by Claude, Alex runs |
 | 6 | SMTP (Brevo; domain `voron-cloud.uk` authenticated 2026-12-03 with brevo-code TXT, two DKIM CNAMEs (DNS only) and DMARC `p=none`; key entered with `tools/vps/backend/set-smtp.sh`) and test mail; sign-up, confirmation, password reset tested end to end | Alex creates the account |
-| 7 | `tools/vps/backend/setup-superadmin.sh`: public sign-up off until SMTP works; superadmin account created through the Auth admin API on localhost (email marked confirmed, since SMTP is not ready), `bootstrap_superadmin`, end-to-end login check; then `/auth/v1` and `/rest/v1` exposed through Caddy in the database **before** the anon key is published | Alex runs, guided |
-| 8 | Switch `assets/backend-config.js` to `enabled: true` with the public URL and the *anon* key; publish; full account test | Claude |
+| 7 ✅ | `tools/vps/backend/setup-superadmin.sh`: public sign-up off until SMTP works; superadmin account created through the Auth admin API on localhost (email marked confirmed, since SMTP is not ready), `bootstrap_superadmin`, end-to-end login check; then `/auth/v1` and `/rest/v1` exposed through Caddy in the database **before** the anon key is published | Alex runs, guided |
+| 8 ✅ (sign-up hidden until SMTP: `signupOpen: false`) | Switch `assets/backend-config.js` to `enabled: true` with the public URL and the *anon* key; publish; full account test | Claude |
 | 9 | Backups and restore test; monitoring of disk and memory | script by Claude, Alex runs |
 
 Never in the repository: the service-role key, the JWT secret, database passwords, SMTP credentials.
