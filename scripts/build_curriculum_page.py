@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "curriculum" / "curriculum.html"
-SITE = "https://irreligious86.github.io/UAV-Education/"
+SITE = "https://learn.voron-cloud.uk/"
 
 
 def e(s) -> str:

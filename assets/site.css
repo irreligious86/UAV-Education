@@ -44,12 +44,17 @@
 .site-footer { padding-bottom: var(--gc-space-8); font-size: 13px; }
 .section-title { margin-top: var(--gc-space-8); }
 
-@media (max-width: 560px) {
-  /* phone: brand and the settings button share the first row, the section links get their own row below */
+@media (max-width: 960px) {
+  /* phone and tablet: brand and the settings button share the first row, the section links get their
+     own row below and wrap instead of scrolling, so the account entry at the end is never hidden */
   .site-header__inner { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 var(--gc-space-3); padding-top: var(--gc-space-2); }
   .site-brand { grid-column: 1; grid-row: 1; }
   .lang-switch { grid-column: 2; grid-row: 1; position: relative; }
-  .site-header .gc-nav { grid-column: 1 / -1; grid-row: 2; }
+  .site-header .gc-nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; overflow: visible; }
+}
+@media (max-width: 560px) {
+  .site-header .gc-nav { gap: 0; }
+  .site-header .gc-nav a { padding: var(--gc-space-2) 10px; min-height: 40px; }
   .gc-display { font-size: 30px; line-height: 36px; }
 }
 
