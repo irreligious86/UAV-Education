@@ -9,6 +9,7 @@
 # Idempotent. Stops at the first failed check. Secrets are generated here and kept in
 # /etc/uav-backend (root only); they never leave the server and never go into the repository.
 set -euo pipefail
+umask 022
 AUTH_VER=v2.177.0
 PGRST_VER=v12.2.12
 SITE=/opt/uav-education/site
@@ -54,8 +55,7 @@ sudo -u postgres psql -X -tAc "select 1" >/dev/null || die "PostgreSQL does not 
 step "3/8 secrets"
 install -d -m 750 -o root -g root $ETC
 if [ ! -f $ETC/secrets.env ]; then
-  umask 077
-  cat > $ETC/secrets.env <<S
+  ( umask 077; cat > $ETC/secrets.env ) <<S
 AUTH_DB_PASSWORD=$(openssl rand -hex 24)
 API_DB_PASSWORD=$(openssl rand -hex 24)
 JWT_SECRET=$(openssl rand -hex 32)
@@ -74,12 +74,10 @@ grep -q '^ANON_KEY=' $ETC/secrets.env || echo "ANON_KEY=$ANON_KEY" >> $ETC/secre
 step "4/8 database, roles, schemas"
 sudo -u postgres psql -X -tAc "select 1 from pg_database where datname='uav'" | grep -q 1 \
   || sudo -u postgres createdb uav
-curl -fsSL "$RAW/bootstrap.sql" -o /tmp/uav-bootstrap.sql
-sudo -u postgres psql -X -q -v ON_ERROR_STOP=1 -d uav -f /tmp/uav-bootstrap.sql
+curl -fsSL "$RAW/bootstrap.sql" | sudo -u postgres psql -X -q -v ON_ERROR_STOP=1 -d uav -f -
 sudo -u postgres psql -X -q -v ON_ERROR_STOP=1 -d uav \
   -c "alter role supabase_auth_admin password '$AUTH_DB_PASSWORD'" \
   -c "alter role authenticator password '$API_DB_PASSWORD'"
-rm -f /tmp/uav-bootstrap.sql
 
 step "5/8 Supabase Auth $AUTH_VER and PostgREST $PGRST_VER"
 id uavapi >/dev/null 2>&1 || useradd --system --home-dir $B --shell /usr/sbin/nologin uavapi
