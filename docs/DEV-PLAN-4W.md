@@ -74,7 +74,7 @@ without blocking the rest.
 
 | # | Done | Step |
 |---|---|---|
-| P1 | [ ] | Slot 7 first (the only high-severity finding): ArduPilot and PX4 failsafe labs follow the staged method. Tick slot 7 in its table too. |
+| P1 | [x] | Slot 7 first (the only high-severity finding): ArduPilot and PX4 failsafe labs follow the staged method. Tick slot 7 in its table too. |
 | P2 | [x] | Settings for everyone. A gear button in the header opens a settings panel for guests and signed-in users: language, colour theme, ready-only modules, resume on open, notes panel, firmware path. Stored in the browser, synced after sign-in. The separate language button goes into this panel. The account page keeps only the account: sign in, profile picture, name, email, password, sync, groups, materials, feedback. End-to-end tests for guest and signed-in use; phone width. |
 | P3 | [ ] | Responsive guard in CI: one browser test that opens every page type on phone, tablet and desktop sizes in two themes and fails on horizontal scroll or script errors. |
 | P4 | [ ] | Server upkeep without manual commands: after each pull the server applies pending database migrations (root-owned unit triggered by the update); nightly `pg_dump` kept 14 days with a tested restore; a check that reports low disk or memory. One install script; *Alex* runs it once. |
@@ -143,7 +143,7 @@ Slots 1–28, 03 Dec 19:20 to 10 Dec 13:20 UTC.
 | 4 | Fri 04 Dec 13:20 | [x] | Brief 4.2, hover throttle from T/W (`f-physics`). State the limits of the estimate (voltage sag, ESC, propeller, thrust curve), separate the theoretical estimate from the measured value, check the quiz and task bank agree. |
 | 5 | Fri 04 Dec 19:20 | [x] | Brief 4.3, failsafe test method, part 1. Write the standard sequence once: simulator, bench without propellers, ground test, controlled flight test; pass criteria, test-area requirements, abort conditions, simulated failsafe vs real link loss. Place it in the safety lesson so labs can link to it. |
 | 6 | Sat 05 Dec 01:20 | [x] | Brief 4.3, part 2. Apply the method to every Betaflight and INAV lab that tests failsafe. No lab may present an in-air test as the first step. |
-| 7 | Sat 05 Dec 07:20 | [ ] | Brief 4.3, part 3. Apply the method to the ArduPilot and PX4 labs (`px4-setup-scratch` step 14, `px4-safety-return`, ArduPilot failsafe labs). |
+| 7 | Sat 05 Dec 07:20 | [x] | Brief 4.3, part 3. Apply the method to the ArduPilot and PX4 labs (`px4-setup-scratch` step 14, `px4-safety-return`, ArduPilot failsafe labs). |
 | 8 | Sat 05 Dec 13:20 | [ ] | Brief 4.4, Kalman filter (`est-kalman`). State where the scalar model stops being valid. Add the two-state model (height and vertical speed): transition matrix, covariance, predict and update steps. Run the code example and quote the real output. |
 | 9 | Sat 05 Dec 19:20 | [ ] | Independent check of slot 8 against primary sources; fix findings; add a quiz question and a task on the two-state model. |
 | 10 | Sun 06 Dec 01:20 | [ ] | Brief 4.5, SITL limits. One table in the SITL lesson: what SITL proves, what needs a hardware bench, what needs real sensors, what only a controlled flight confirms (vibration, latency, EMI, power, temperature). Link it from every SITL lab. |
