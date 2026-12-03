@@ -180,8 +180,11 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   function uid() { return st.session && st.session.user ? st.session.user.id : null; }
 
   function loadProfile() {
-    return st.client.from("profiles").select("id,username,email,role,created_at,lang,avatar").eq("id", uid()).single()
-      .then(check).then(function (p) { st.profile = p; applyLanguage(); });
+    var get = function (cols) { return st.client.from("profiles").select(cols).eq("id", uid()).single().then(check); };
+    // a server that has not applied a newer migration yet (no avatar column) must not lose the whole profile
+    return get("id,username,email,role,created_at,lang,avatar")
+      .catch(function () { return get("id,username,email,role,created_at,lang"); })
+      .then(function (p) { st.profile = p; applyLanguage(); });
   }
 
   var pushTimer = null;

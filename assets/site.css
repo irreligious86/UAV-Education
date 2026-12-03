@@ -45,10 +45,11 @@
 .section-title { margin-top: var(--gc-space-8); }
 
 @media (max-width: 560px) {
-  .site-header__inner { flex-direction: column; align-items: stretch; gap: 0; }
-  .site-brand { padding-top: var(--gc-space-3); }
-  .lang-switch { position: absolute; top: var(--gc-space-3); right: var(--gc-space-4); }
-  .site-header__inner { position: relative; }
+  /* phone: brand and the settings button share the first row, the section links get their own row below */
+  .site-header__inner { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 var(--gc-space-3); padding-top: var(--gc-space-2); }
+  .site-brand { grid-column: 1; grid-row: 1; }
+  .lang-switch { grid-column: 2; grid-row: 1; position: relative; }
+  .site-header .gc-nav { grid-column: 1 / -1; grid-row: 2; }
   .gc-display { font-size: 30px; line-height: 36px; }
 }
 
@@ -702,3 +703,5 @@ select, input, textarea { max-width: 100%; }
 }
 .site-settings select:focus-visible, .acc-form select:focus-visible { outline: 2px solid var(--gc-accent-hud); outline-offset: 1px; }
 .acc-check input[type=checkbox] { flex: none; }
+
+.acc-avatar-actions button.gc-tag { background: transparent; color: var(--gc-ink-muted); }
