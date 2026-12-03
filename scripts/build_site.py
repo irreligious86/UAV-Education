@@ -151,6 +151,21 @@ LANG_REDIRECT = ("<script>/* go to the visitor's chosen language before anything
                  "if(l)location.replace(l.href+location.search+location.hash)}catch(e){}})();</script>")
 
 
+# Colour themes (assets/site.css, [data-theme=...]). The first is the default. Adding one: an entry here,
+# a block in site.css, the id in supabase user_settings (pattern, no migration needed) and its label in i18n.
+THEMES = (
+    ("dark", "Ground Control — зелёная, по умолчанию", "#0b0f0c"),
+    ("blue-horizon", "Blue Horizon — сине-голубая", "#070d16"),
+    ("contrast", "Высокий контраст", "#000000"),
+)
+# set the chosen theme before anything paints (assets/account-page.js writes it)
+THEME_BOOT = ("<script>/* colour theme before first paint (account settings, assets/account-page.js) */"
+              "(function(){try{var t=(JSON.parse(localStorage.getItem('uav-student:settings')||'{}')||{}).theme,"
+              "ok=" + json.dumps({t[0]: t[2] for t in THEMES}, separators=(",", ":")) + ";"
+              "if(t&&ok[t]){document.documentElement.setAttribute('data-theme',t);"
+              "var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',ok[t])}}catch(e){}})();</script>")
+
+
 def alternates_for(rel: str) -> dict[str, str]:
     """Relative URL of the same page in every language, as seen from the current language's page `rel`."""
     depth = rel.count("/")
@@ -271,7 +286,8 @@ def layout(*, title: str, base: str, body: str, active: str, description: str = 
   <meta name="description" content="{esc(description or _('Инженерный курс по БПЛА: от физики полёта до своих прошивок и бортовых компьютеров.'))}">
   <link rel="icon" href="{a}assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="{a}manifest.webmanifest">
-  <meta name="theme-color" content="#0b0f14">{lang_head(a)}
+  <meta name="theme-color" content="#0b0f14">
+  {THEME_BOOT}{lang_head(a)}
   <link rel="stylesheet" href="{a}{GC}/ground-control.css">
   <link rel="stylesheet" href="{a}assets/site.css">
   <script src="{a}{GC}/ground-control.js" defer></script>{i18n_script(a)}
@@ -1198,6 +1214,7 @@ def render_account(model: dict) -> str:
           <option value="ardupilot">ArduPilot</option>
           <option value="px4">PX4</option>
         </select></label>
+      <label class="acc-form acc-form--inline"><span>Оформление</span> THEME_SELECT</label>
       <p class="gc-muted acc-saved" data-setting-saved aria-live="polite"></p>
     </section>
     <section class="gc-panel acc-block">
@@ -1222,7 +1239,8 @@ def render_account(model: dict) -> str:
     <p class="acc-msg" data-acc-msg aria-live="polite"></p>"""
     options = "".join(f'<option value="{l["code"]}"' + (" selected" if l["code"] == i18n.lang() else "") + f'>{esc(l["name"])}</option>'
                       for l in i18n.LANGS)
-    body = tr_html(body).replace("LANG_SELECT", f'<select data-acc-lang aria-describedby="acc-lang-note">{options}</select>'
+    themes = "".join(f'<option value="{tid}">{esc(_(label))}</option>' for tid, label, _c in THEMES)
+    body = tr_html(body).replace("THEME_SELECT", f'<select data-setting="theme">{themes}</select>').replace("LANG_SELECT", f'<select data-acc-lang aria-describedby="acc-lang-note">{options}</select>'
                                   f'<small class="gc-muted" id="acc-lang-note">{_("Закреплён за аккаунтом: после входа курс откроется на этом языке на любом устройстве.")}</small>')
     return layout(title=_("Аккаунт"), base=base, body=body + module_map_tag(model), active="account",
                   extra_head=f'\n  <script src="{base}{up()}assets/account-page.js" defer></script>')

@@ -73,7 +73,7 @@
         for (var pi = 0; pi < list.length; pi++) {
           var nr = list[pi];
           if (!u || nr.user_id !== u.id) return fail("new row violates row-level security policy");
-          if (table === "user_settings" && Object.keys(nr.data || {}).some(function (k) { return ["readyOnly", "resumeOnOpen", "notesPanel", "firmwarePath"].indexOf(k) < 0; }))
+          if (table === "user_settings" && Object.keys(nr.data || {}).some(function (k) { return ["readyOnly", "resumeOnOpen", "notesPanel", "firmwarePath", "theme"].indexOf(k) < 0; }))
             return fail('new row violates check constraint "user_settings_shape"');
           if (table === "user_notes" && !(nr.body && nr.body.length <= 8000)) return fail('new row violates check constraint "user_notes_body_check"');
           var same = function (r) { return r.user_id === nr.user_id && keys.every(function (k) { return r[k] === (nr[k] || ""); }); };

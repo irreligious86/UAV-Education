@@ -121,7 +121,8 @@ def test_settings_known_keys_only(db, users):
     db.execute("""insert into public.user_settings (user_id, data) values (auth.uid(), '{"firmwarePath": ""}')
                   on conflict (user_id) do update set data = excluded.data""")
     assert db.execute("select data from public.user_settings").fetchone() == ({"firmwarePath": ""},)
-    for bad in ({"theme": "dark"}, {"readyOnly": "yes"}, {"notesPanel": 1}, {"firmwarePath": "Betaflight; drop"},
+    db.execute("""update public.user_settings set data = '{"theme": "blue-horizon"}' where user_id = auth.uid()""")
+    for bad in ({"theme": "Dark Mode!"}, {"theme": ""}, {"fontSize": 3}, {"readyOnly": "yes"}, {"notesPanel": 1}, {"firmwarePath": "Betaflight; drop"},
                 {"firmwarePath": True}, {"resumeOnOpen": None}, ["readyOnly"], {"firmwarePath": "x" * 65}):
         savepoint_raises(db, errors.CheckViolation, "update public.user_settings set data = %s", (json.dumps(bad),))
 

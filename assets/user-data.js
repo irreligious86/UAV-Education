@@ -122,6 +122,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     s = isRow(s) ? s : {};
     ["readyOnly", "resumeOnOpen", "notesPanel"].forEach(function (k) { if (typeof s[k] === "boolean") o[k] = s[k]; });
     if (typeof s.firmwarePath === "string" && /^[a-z0-9-]{0,64}$/.test(s.firmwarePath)) o.firmwarePath = s.firmwarePath;
+    if (typeof s.theme === "string" && /^[a-z0-9-]{1,32}$/.test(s.theme)) o.theme = s.theme;
     return o;
   }
 
@@ -259,7 +260,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   function applySettings(s) {
     var cur = get(SETTINGS, {});
     if (!isRow(cur)) cur = {};
-    ["resumeOnOpen", "notesPanel", "firmwarePath"].forEach(function (k) { if (k in s) cur[k] = s[k]; else delete cur[k]; });
+    ["resumeOnOpen", "notesPanel", "firmwarePath", "theme"].forEach(function (k) { if (k in s) cur[k] = s[k]; else delete cur[k]; });
     put(SETTINGS, cur);
     var ready = !!s.readyOnly;
     try { localStorage.setItem(READY, ready ? "1" : "0"); } catch (e) { /* storage off */ }
@@ -269,6 +270,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       var k = el.getAttribute("data-setting");
       if (el.type === "checkbox") el.checked = !!s[k]; else el.value = s[k] != null ? s[k] : "";
     });
+    if (s.theme && document.querySelector('[data-setting="theme"] option[value="' + s.theme + '"]')) document.documentElement.setAttribute("data-theme", s.theme);
     emit("settings");
   }
 

@@ -101,7 +101,8 @@ test("history: newest at per lesson, newest first, at most 30", () => {
 });
 
 test("settings: only known keys with the right types reach the server", () => {
-  assert.deepStrictEqual(cleanSettings({ readyOnly: true, notesPanel: false, firmwarePath: "inav", theme: "x" }), { readyOnly: true, notesPanel: false, firmwarePath: "inav" });
+  assert.deepStrictEqual(cleanSettings({ readyOnly: true, notesPanel: false, firmwarePath: "inav", theme: "blue-horizon", fontSize: 3 }), { readyOnly: true, notesPanel: false, firmwarePath: "inav", theme: "blue-horizon" });
+  assert.deepStrictEqual(cleanSettings({ theme: "Blue Horizon!" }), {});
   assert.deepStrictEqual(cleanSettings({ readyOnly: "no", notesPanel: 1 }), {});   // no coercion
   assert.deepStrictEqual(cleanSettings({ firmwarePath: "Bad Path" }), {});
 });

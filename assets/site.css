@@ -482,3 +482,34 @@ body[data-section] .module-body a { color: var(--sec); }
 .nb-list__tools { margin-bottom: var(--gc-space-2); }
 .acc-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--gc-space-3); margin-top: var(--gc-space-3); }
 .adm-fb select { font: inherit; color: var(--gc-ink); background: var(--gc-surface-000); border: 1px solid var(--gc-line); border-radius: 6px; padding: 0.4rem; }
+
+/* ---------------------------------------------------------------- colour themes
+   Chosen in account settings (scripts/build_site.py THEMES); the default is Ground Control's own dark
+   tokens. A theme only overrides the Ground Control colour tokens (and may soften radii), so every
+   component follows. */
+:root[data-theme="blue-horizon"] {          /* cool sky blue with cyan signals, softer corners */
+  --gc-surface-000: #070d16;
+  --gc-surface-100: #0d1624;
+  --gc-surface-200: #142034;
+  --gc-line: #24344d;
+  --gc-ink: #e4eef9;
+  --gc-ink-muted: #8ea3bd;
+  --gc-accent-hud: #38bdf8;
+  --gc-signal-cyan: #2ee6d6;
+  --gc-signal-amber: #ffb020;
+  --gc-signal-red: #ff5a4f;
+  --gc-radius-md: 6px;
+  --gc-radius-lg: 12px;
+}
+:root[data-theme="contrast"] {              /* maximum contrast for bright light or weak eyesight */
+  --gc-surface-000: #000000;
+  --gc-surface-100: #0a0a0a;
+  --gc-surface-200: #161616;
+  --gc-line: #6b6b6b;
+  --gc-ink: #ffffff;
+  --gc-ink-muted: #d0d0d0;
+  --gc-accent-hud: #b6ff6e;
+  --gc-signal-cyan: #6fe3ff;
+  --gc-signal-amber: #ffc94d;
+  --gc-signal-red: #ff7a70;
+}

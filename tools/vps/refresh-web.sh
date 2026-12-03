@@ -12,6 +12,12 @@ echo "== update now"
 curl -fsSL "$RAW/update-site.sh" -o /opt/uav-education/update-site.sh && chmod 755 /opt/uav-education/update-site.sh
 systemctl start uav-site-update && echo "update service: ok" || { echo "update service FAILED:"; journalctl -u uav-site-update --no-pager -n 20 | tail -20; }
 sudo -u uaved git -C /opt/uav-education/site log -1 --format='site now at %h %cd %s' --date=iso
+echo "== database migrations"
+if [ -x /opt/uav-backend/bin/apply-migrations.sh ]; then
+  /opt/uav-backend/bin/apply-migrations.sh /opt/uav-education/site/supabase/migrations
+else
+  echo "backend not installed: skipped"
+fi
 echo "== caddy block"
 cp -a /etc/caddy/sites/learn.caddy "/etc/caddy/learn.caddy.bak-$(date +%Y%m%d-%H%M%S)"
 curl -fsSL "$RAW/learn.caddy" -o /etc/caddy/sites/learn.caddy
