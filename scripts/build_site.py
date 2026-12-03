@@ -303,7 +303,7 @@ def layout(*, title: str, base: str, body: str, active: str, description: str = 
   <script src="{a}assets/user-data.js" defer></script>
   <script src="{a}assets/notes.js" defer></script>{extra_head}
 </head>
-<body class="gc-root" data-base="{base}" data-root="{a}"{sec_attr(section)}>
+<body class="gc-root{'' if '<article class="module"' in body else ' page-wide'}" data-base="{base}" data-root="{a}"{sec_attr(section)}>
   <header class="site-header">
     <div class="gc-container site-header__inner">
       <a class="site-brand" href="{base}index.html"><span class="site-brand__mark" aria-hidden="true">◆</span> {SITE_TITLE}</a>

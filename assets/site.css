@@ -519,21 +519,19 @@ body[data-section] .module-body a { color: var(--sec); }
 }
 
 /* ---------------------------------------------------------------- layout across screen sizes
-   Lessons keep a reading width (Ground Control's 880 px container); overview pages (home, paths,
-   reference, projects, progress) use more of a wide screen. Header and footer follow the page. */
-@media (min-width: 1200px) {
-  .site-main:not(:has(article.module)),
-  body:not(:has(.site-main article.module)) .site-header .gc-container,
-  body:not(:has(.site-main article.module)) .site-footer.gc-container,
-  body:not(:has(.site-main article.module)) .site-footer .gc-container { max-width: 1160px; }
-}
-/* firmware path cards: 4 paths -> 1, 2 or 4 columns, never a row with gaps */
+   Lessons keep a reading width (Ground Control's 880 px container); overview pages (body.page-wide:
+   home, paths, reference, projects, progress, account) use more of a wide screen. */
+@media (min-width: 1200px) { .page-wide .gc-container { max-width: 1160px; } }
+/* firmware path cards: 4 paths -> 1, 2 or 4 per row by the width actually available (container query),
+   never 3 + 1, never squeezed */
+.choose { container-type: inline-size; }
 .path-grid { grid-template-columns: 1fr; }
-@media (min-width: 560px) { .path-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1200px) { .site-main:not(:has(article.module)) .path-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.path-card { display: flex; flex-direction: column; }
+@container (min-width: 520px) { .path-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 1080px) { .path-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.path-card { display: flex; flex-direction: column; gap: var(--gc-space-1); }
 .path-card .gc-progress { margin-top: auto; }
-.path-card .gc-card__meta { flex-wrap: wrap; }
+.path-card .gc-card__meta { flex-wrap: wrap; row-gap: var(--gc-space-1); }
+.path-card .gc-tag { white-space: normal; height: auto; line-height: 1.35; padding-top: 3px; padding-bottom: 3px; max-width: 100%; }
 /* active page in the header: Ground Control underlines it; make it unmistakable */
 .site-header .gc-nav a[aria-current="page"] { color: var(--gc-accent-hud); border-bottom-color: var(--gc-accent-hud); background: color-mix(in srgb, var(--gc-accent-hud) 10%, transparent); }
 
