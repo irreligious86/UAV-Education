@@ -87,7 +87,14 @@
     </section>
     <section class="gc-panel" data-acc="user" hidden>
       <p class="gc-muted" data-acc-demo-note hidden><span class="gc-tag" data-state="caution">Пример</span> Так будет выглядеть твой кабинет после входа. Данные ниже придуманы.</p>
-      <p class="progress-headline"><span data-acc-username></span> <span class="gc-tag" data-acc-role></span></p>
+      <div class="acc-id">
+        <img class="acc-avatar" data-acc-avatar alt="" width="72" height="72">
+        <div>
+          <p class="progress-headline"><span data-acc-username></span> <span class="gc-tag" data-acc-role></span></p>
+          <p class="acc-avatar-actions"><button type="button" class="gc-tag" data-acc-avatar-pick>Загрузить фото</button> <button type="button" class="gc-tag" data-acc-avatar-remove hidden>Убрать фото</button>
+            <input type="file" accept="image/*" data-acc-avatar-file hidden></p>
+        </div>
+      </div>
       <p class="gc-muted">Почта: <span data-acc-email></span> · синхронизация: <span class="gc-tag" data-acc-sync></span></p>
       <p class="gc-muted" data-acc-groups hidden>Группы: <span data-acc-group-names></span></p>
       <label class="acc-form acc-form--inline"><span>Язык интерфейса</span> <select data-acc-lang aria-describedby="acc-lang-note"><option value="ru" selected>Русский</option><option value="uk">Українська</option><option value="en">English</option></select><small class="gc-muted" id="acc-lang-note">Закреплён за аккаунтом: после входа курс откроется на этом языке на любом устройстве.</small></label>

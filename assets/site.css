@@ -656,3 +656,26 @@ a.gc-card:hover strong { color: color-mix(in srgb, var(--glow) 70%, var(--gc-ink
   --gc-signal-amber: #d29922;
   --gc-signal-red: #f85149;
 }
+
+/* profile picture (account page, header) */
+.acc-id { display: flex; align-items: center; gap: var(--gc-space-4); }
+.acc-id .progress-headline { margin: 0; }
+.acc-avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid var(--gc-line); background: var(--gc-surface-200); }
+.acc-avatar-actions { margin: var(--gc-space-2) 0 0; display: flex; gap: var(--gc-space-2); flex-wrap: wrap; }
+.acc-avatar-actions button { cursor: pointer; font: inherit; }
+.acc-avatar-actions button:hover { border-color: var(--gc-accent-hud); color: var(--gc-accent-hud); }
+.nav-avatar { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; margin-right: 6px; vertical-align: middle; }
+
+/* ---------------------------------------------------------------- phones and tablets
+   Long tags (firmware versions on lesson pages) wrap instead of pushing the page sideways; form controls never
+   grow past their column; on touch screens tag-buttons get a finger-sized target. */
+.gc-tag { max-width: 100%; }
+.module-tags .gc-tag, .acc-form .gc-tag { white-space: normal; height: auto; line-height: 1.35; padding-top: 3px; padding-bottom: 3px; overflow-wrap: anywhere; }
+select, input, textarea { max-width: 100%; }
+.acc-form, .acc-form > *, .acc-form--inline > * { min-width: 0; }
+.acc-form--inline select { width: 100%; }
+@media (pointer: coarse) {
+  button.gc-tag, a.gc-tag, [data-tab], .lang-switch > summary { min-height: 36px; display: inline-flex; align-items: center; }
+  .gc-checklist label, .acc-check { min-height: 36px; }
+  .acc-check input[type=checkbox], .gc-checklist input[type=checkbox] { width: 20px; height: 20px; }
+}

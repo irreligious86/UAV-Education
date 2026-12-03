@@ -72,7 +72,18 @@ const LOCAL = "uav-student:progress:v1";
   await p.waitForSelector('[data-acc="user"]:not([hidden])');
   await p.waitForFunction(() => document.querySelector("[data-acc-sync]").textContent === "сохранено");
   assert.strictEqual(await p.textContent("[data-acc-username]"), "alice");
-  assert.strictEqual(await p.textContent("#nav-account"), "👤 alice");
+  assert.strictEqual(await p.textContent("#nav-account"), "alice");
+  assert.ok(/^data:image\/svg\+xml/.test(await p.getAttribute("#nav-account img.nav-avatar", "src")));   // initials until a photo is set
+  // profile picture: a real file goes through the canvas, lands in the profile and in the header
+  if (!/account\.html/.test(p.url())) await p.goto(`${BASE}/pages/account.html`, { waitUntil: "networkidle" });
+  await p.setInputFiles("[data-acc-avatar-file]", { name: "me.png", mimeType: "image/png",
+    buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFklEQVR42mP8z8DwnwEJMDGgASwCAKyIAgK0F0dnAAAAAElFTkSuQmCC", "base64") });
+  await p.waitForFunction(() => /^data:image\/(webp|jpeg)/.test(document.querySelector("[data-acc-avatar]").src));
+  await p.waitForFunction(() => /^data:image\/(webp|jpeg)/.test((document.querySelector("#nav-account img") || {}).src || ""));
+  assert.strictEqual(await p.isVisible("[data-acc-avatar-remove]"), true);
+  await p.click("[data-acc-avatar-remove]");
+  await p.waitForFunction(() => /^data:image\/svg/.test(document.querySelector("[data-acc-avatar]").src));
+  ok("profile picture: upload, shown in the header, removed back to initials");
   const server = await p.evaluate(() => { const db = JSON.parse(localStorage.getItem("fake-supabase-db")); const u = db.users.find((x) => x.username === "alice"); return db.progress[u.id].data; });
   assert.deepStrictEqual(server.done, ["f-mechanics"]);
   assert.strictEqual(server.quiz["f-mechanics"].correct, 7);

@@ -31,7 +31,7 @@
     if (table === "feedback") return (db.feedback || []).filter(function (f) { return u && (f.user_id === u.id || staff(u)); })
       .map(function (f) { var o = Object.assign({}, f); delete o.staff_note; return o; });
     if (table === "profiles") return db.users.filter(function (x) { return staff(u) || (u && x.id === u.id); })
-      .map(function (x) { return { id: x.id, username: x.username, email: x.email, role: x.role, created_at: x.created_at, lang: x.lang || null }; });
+      .map(function (x) { return { id: x.id, username: x.username, email: x.email, role: x.role, created_at: x.created_at, lang: x.lang || null, avatar: x.avatar || null }; });
     if (table === "progress") return Object.keys(db.progress).filter(function (k) { return staff(u) || (u && k === u.id); })
       .map(function (k) { return { user_id: k, data: db.progress[k].data, updated_at: db.progress[k].updated_at }; });
     if (table === "student_progress") return rowsFor("profiles", db, u).map(function (p) {
@@ -153,6 +153,10 @@
       if (mode === "update") {
         var id = (filters.filter(function (f) { return f[0] === "id"; })[0] || [])[1];
         if (!u || id !== u.id) return ok(null);
+        if ("avatar" in payload) {
+          if (payload.avatar !== null && (!/^data:image\/(webp|jpeg|png);base64,/.test(payload.avatar) || payload.avatar.length > 120000)) return fail('new row violates check constraint "profiles_avatar_check"');
+          u.avatar = payload.avatar; save(db); return ok(null);
+        }
         if ("lang" in payload) {
           if (!/^[a-z]{2,3}(-[A-Z]{2})?(-[a-z0-9]{5,8})?$/.test(payload.lang)) return fail('new row violates check constraint "profiles_lang_check"');
           u.lang = payload.lang; save(db); return ok(null);

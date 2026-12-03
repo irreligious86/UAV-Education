@@ -88,7 +88,14 @@
     </section>
     <section class="gc-panel" data-acc="user" hidden>
       <p class="gc-muted" data-acc-demo-note hidden><span class="gc-tag" data-state="caution">Sample</span> This is how your account will look after signing in. The data below is made up.</p>
-      <p class="progress-headline"><span data-acc-username></span> <span class="gc-tag" data-acc-role></span></p>
+      <div class="acc-id">
+        <img class="acc-avatar" data-acc-avatar alt="" width="72" height="72">
+        <div>
+          <p class="progress-headline"><span data-acc-username></span> <span class="gc-tag" data-acc-role></span></p>
+          <p class="acc-avatar-actions"><button type="button" class="gc-tag" data-acc-avatar-pick>Upload photo</button> <button type="button" class="gc-tag" data-acc-avatar-remove hidden>Remove photo</button>
+            <input type="file" accept="image/*" data-acc-avatar-file hidden></p>
+        </div>
+      </div>
       <p class="gc-muted">Email: <span data-acc-email></span> · sync: <span class="gc-tag" data-acc-sync></span></p>
       <p class="gc-muted" data-acc-groups hidden>Groups: <span data-acc-group-names></span></p>
       <label class="acc-form acc-form--inline"><span>Interface language</span> <select data-acc-lang aria-describedby="acc-lang-note"><option value="ru">Русский</option><option value="uk">Українська</option><option value="en" selected>English</option></select><small class="gc-muted" id="acc-lang-note">Saved to your account: after you sign in, the course opens in this language on any device.</small></label>

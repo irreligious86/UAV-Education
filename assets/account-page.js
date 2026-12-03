@@ -88,6 +88,8 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     show("user");
     var p = s.profile || {};
     $("[data-acc-username]").textContent = p.username || "…";
+    var av = $("[data-acc-avatar]"); if (av) av.src = window.UAVAccount.avatarUrl(p);
+    var rm = $("[data-acc-avatar-remove]"); if (rm) rm.hidden = !p.avatar;
     $("[data-acc-email]").textContent = p.email || (s.user && s.user.email) || "";
     var role = $("[data-acc-role]");
     role.textContent = ROLE[p.role] || "";
@@ -175,6 +177,42 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     if (rename) rename.addEventListener("submit", function (e) { e.preventDefault(); msg(T("Это пример: в предпросмотре имя не меняется."), "caution"); });
   }
 
+  // profile picture: crop to a square, shrink to 128 x 128 in a canvas, store as WebP (JPEG where WebP is missing)
+  function shrinkImage(file) {
+    return new Promise(function (resolve, reject) {
+      if (!/^image\//.test(file.type)) return reject(new Error(T("Это не картинка.")));
+      if (file.size > 15 * 1024 * 1024) return reject(new Error(T("Файл больше 15 МБ.")));
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var n = 128, side = Math.min(img.naturalWidth, img.naturalHeight), c = document.createElement("canvas");
+        c.width = c.height = n;
+        c.getContext("2d").drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, n, n);
+        URL.revokeObjectURL(url);
+        var out = c.toDataURL("image/webp", 0.85);
+        if (!/^data:image\/webp/.test(out)) out = c.toDataURL("image/jpeg", 0.85);
+        resolve(out);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error(T("Картинку не удалось прочитать."))); };
+      img.src = url;
+    });
+  }
+  function wireAvatar(A) {
+    var input = $("[data-acc-avatar-file]"), pick = $("[data-acc-avatar-pick]"), rm = $("[data-acc-avatar-remove]");
+    if (!input || !pick) return;
+    pick.addEventListener("click", function () { input.click(); });
+    input.addEventListener("change", function () {
+      var f = input.files && input.files[0]; if (!f) return;
+      msg(T("Загружаю фото…"));
+      shrinkImage(f).then(function (d) { return A.setAvatar(d); })
+        .then(function () { msg(T("Фото обновлено."), "ok"); })
+        .catch(function (e) { msg(A.humanError(e), "critical"); })
+        .then(function () { input.value = ""; });
+    });
+    if (rm) rm.addEventListener("click", function () {
+      A.setAvatar(null).then(function () { msg(T("Фото убрано."), "ok"); }).catch(function (e) { msg(A.humanError(e), "critical"); });
+    });
+  }
+
   function start() {
     var A = window.UAVAccount;
     wireSettings();
@@ -204,6 +242,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     });
     wireSubmit($('[data-form="newpass"]'), function (d) { return A.updatePassword(d.password).then(function () { return T("Пароль обновлён."); }); });
     wireSubmit($('[data-form="rename"]'), function (d) { return A.rename(d.username).then(function () { return T("Имя сохранено."); }); });
+    wireAvatar(A);
     var armed = false;   // second click forces logout when progress is not synced
     $("[data-acc-logout]").addEventListener("click", function () {
       A.signOut(armed).then(function () { armed = false; msg(T("Вышел. Копия прогресса в этом браузере стёрта."), "ok"); })

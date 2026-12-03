@@ -129,6 +129,17 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   }
 
   // ------------------------------------------------------------------ errors in plain Russian
+  // the profile picture, or a generated one: initials on a colour taken from the username
+  function avatarUrl(p) {
+    if (p && p.avatar) return p.avatar;
+    var name = (p && p.username) || "?", h = 0;
+    for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360;
+    var ini = name.replace(/[^a-z0-9]/gi, "").slice(0, 2).toUpperCase() || "?";
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="hsl(' + h + ',45%,32%)"/>' +
+      '<text x="32" y="41" text-anchor="middle" font-family="system-ui,sans-serif" font-size="26" font-weight="600" fill="hsl(' + h + ',70%,88%)">' + ini + '</text></svg>';
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
   function humanError(err) {
     var m = (err && (err.message || err.error_description || String(err))) || T("неизвестная ошибка");
     if (/invalid login credentials/i.test(m)) return T("Неверная почта или пароль.");
@@ -169,7 +180,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   function uid() { return st.session && st.session.user ? st.session.user.id : null; }
 
   function loadProfile() {
-    return st.client.from("profiles").select("id,username,email,role,created_at,lang").eq("id", uid()).single()
+    return st.client.from("profiles").select("id,username,email,role,created_at,lang,avatar").eq("id", uid()).single()
       .then(check).then(function (p) { st.profile = p; applyLanguage(); });
   }
 
@@ -249,7 +260,11 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     var a = document.getElementById("nav-account");
     if (!a) { a = document.createElement("a"); a.id = "nav-account"; nav.appendChild(a); }
     a.href = base() + "pages/account.html";
-    a.textContent = st.profile ? "👤 " + st.profile.username : T("Войти");
+    a.textContent = st.profile ? st.profile.username : T("Войти");
+    if (st.profile) {
+      var img = document.createElement("img"); img.className = "nav-avatar"; img.alt = ""; img.src = avatarUrl(st.profile);
+      a.insertBefore(img, a.firstChild);
+    }
     var here = function (el, page) { if (new RegExp("/pages/" + page + "\\.html$").test(location.pathname)) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current"); };
     here(a, "account");
     var ex = document.getElementById("nav-exams");
@@ -338,6 +353,14 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       return st.client.auth.updateUser({ password: password }).then(check).then(function () { st.recovery = false; notify(); });
     },
     setLanguage: setLanguage,
+    // profile picture: a 128 x 128 data URL made in the browser (assets/account-page.js), or null to remove it
+    setAvatar: function (dataUrl) {
+      need();
+      if (dataUrl !== null && !/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+\/]+={0,2}$/.test(dataUrl || "")) return Promise.reject(new Error(T("Картинка не подошла: нужен JPEG, PNG или WebP.")));
+      if (dataUrl && dataUrl.length > 120000) return Promise.reject(new Error(T("Картинка слишком большая даже после сжатия.")));
+      return st.client.from("profiles").update({ avatar: dataUrl }).eq("id", uid()).then(check).then(loadProfile).then(notify);
+    },
+    avatarUrl: avatarUrl,
     rename: function (username) {
       need();
       username = String(username || "").trim().toLowerCase();
