@@ -527,9 +527,15 @@ body[data-section] .module-body a { color: var(--sec); }
 .choose { container-type: inline-size; }
 .path-grid { grid-template-columns: 1fr; }
 @container (min-width: 520px) { .path-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.path-card { display: flex; flex-direction: column; gap: var(--gc-space-1); }
-.path-card .gc-progress { margin-top: auto; }
-.path-card .gc-card__meta { flex-wrap: wrap; row-gap: var(--gc-space-1); }
+/* one internal layout for every path card: label, title, subtitle (grows, at least two lines), then the
+   continue line, tags and progress bar pinned to the bottom, so cards in a row line up exactly */
+.path-card { display: flex; flex-direction: column; gap: var(--gc-space-2); }
+.path-card > .gc-label { margin: 0; }
+.path-card > strong { font-size: 17px; line-height: 24px; }
+.path-card > .gc-muted:not(.path-card__continue) { flex: 1 0 auto; min-height: calc(2 * 1.5em); line-height: 1.5; }
+.path-card .path-card__continue { min-height: 1.5em; }
+.path-card .gc-card__meta { flex-wrap: wrap; gap: var(--gc-space-2); margin-top: 0; }
+.path-card .gc-progress { margin-top: var(--gc-space-2); }
 .path-card .gc-tag { white-space: normal; height: auto; line-height: 1.35; padding-top: 3px; padding-bottom: 3px; max-width: 100%; }
 /* active page in the header: Ground Control underlines it; make it unmistakable */
 .site-header .gc-nav a[aria-current="page"] { color: var(--gc-accent-hud); border-bottom-color: var(--gc-accent-hud); background: color-mix(in srgb, var(--gc-accent-hud) 10%, transparent); }
