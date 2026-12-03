@@ -1,0 +1,23 @@
+# UAV-Education static site. Installed by tools/vps/install-site.sh as /etc/caddy/sites/learn.caddy.
+# Cloudflare proxied (orange cloud), SSL mode Full (strict); the Koss Origin CA certificate
+# already covers *.voron-cloud.uk.
+learn.voron-cloud.uk {
+	encode zstd gzip
+
+	tls /etc/ssl/cloudflare/koss-origin.pem /etc/ssl/cloudflare/koss-origin-key.pem
+
+	root * /opt/uav-education/site
+
+	# never serve .git or other dot-files
+	@hidden path_regexp hidden /\.
+	respond @hidden 404
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	header /sw.js Cache-Control "no-cache"
+
+	file_server
+}

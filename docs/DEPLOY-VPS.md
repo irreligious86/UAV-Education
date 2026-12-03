@@ -53,9 +53,9 @@ Full self-hosted Supabase stays an option if the VPS has 4 GB RAM or more.
 | # | Step | Who |
 |---|---|---|
 | 1 ✅ | Server survey: Alex runs one read-only command block over PuTTY and pastes the output (OS, RAM, swap, disk, Docker, Caddy config, ports) | Alex runs, Claude reads |
-| 2 | Choose the subdomain; Alex adds the DNS record in Cloudflare; Origin CA certificate | Alex, guided |
+| 2 ✅ | Subdomain `learn`; the Koss Origin CA certificate covers `*.voron-cloud.uk` (checked 2026-12-03); Alex adds the DNS record in Cloudflare; Origin CA certificate | Alex, guided |
 | 3 | Swap file and memory limits so a new service cannot OOM-kill Koss | script by Claude, Alex runs |
-| 4 | Static site: clone to `/opt/uav-education`, Caddy block, pull timer; site live on the subdomain with accounts still disabled | script by Claude, Alex runs |
+| 4 | Static site (`tools/vps/install-site.sh`, run with sudo): clone to `/opt/uav-education`, Caddy block, pull timer; site live on the subdomain with accounts still disabled | script by Claude, Alex runs |
 | 5 | Backend: `docker-compose` for Postgres + GoTrue + PostgREST, secrets generated on the server only (never in the repo), migrations `0001`–`0007` applied, policy tests run against it | script by Claude, Alex runs |
 | 6 | SMTP account and test mail; sign-up, confirmation, password reset tested end to end | Alex creates the account |
 | 7 | Bootstrap the superadmin in the database **before** the anon key is published | Alex runs, guided |
