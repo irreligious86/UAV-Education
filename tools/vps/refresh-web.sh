@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Pull the site now, report why the 10-minute timer did not, and install the current Caddy block.
+# Run on the VPS:  curl -sL https://irreligious86.github.io/UAV-Education/tools/vps/refresh-web.sh | sudo bash
+set -euo pipefail
+RAW=https://raw.githubusercontent.com/irreligious86/UAV-Education/main/tools/vps
+echo "== timer"
+systemctl is-enabled uav-site-update.timer || true
+systemctl list-timers uav-site-update.timer --no-pager | sed -n 1,2p
+echo "== last runs of the update service"
+journalctl -u uav-site-update --no-pager -n 12 | tail -12 || true
+echo "== update now"
+curl -fsSL "$RAW/update-site.sh" -o /opt/uav-education/update-site.sh && chmod 755 /opt/uav-education/update-site.sh
+systemctl start uav-site-update && echo "update service: ok" || { echo "update service FAILED:"; journalctl -u uav-site-update --no-pager -n 20 | tail -20; }
+sudo -u uaved git -C /opt/uav-education/site log -1 --format='site now at %h %cd %s' --date=iso
+echo "== caddy block"
+cp -a /etc/caddy/sites/learn.caddy "/etc/caddy/learn.caddy.bak-$(date +%Y%m%d-%H%M%S)"
+curl -fsSL "$RAW/learn.caddy" -o /etc/caddy/sites/learn.caddy
+if caddy validate --adapter caddyfile --config /etc/caddy/Caddyfile >/tmp/caddy-validate.log 2>&1; then
+  systemctl reload caddy; echo "caddy reloaded"
+else
+  cat /tmp/caddy-validate.log; cp -a "$(ls -1t /etc/caddy/learn.caddy.bak-* | head -1)" /etc/caddy/sites/learn.caddy
+  echo "STOP: new Caddy config invalid, previous restored"; exit 1
+fi
+sleep 2
+c() { curl -sk -o /dev/null -w '%{http_code}' --resolve learn.voron-cloud.uk:443:127.0.0.1 "$@"; }
+echo "config enabled:    $(curl -sk --resolve learn.voron-cloud.uk:443:127.0.0.1 https://learn.voron-cloud.uk/assets/backend-config.js | grep -c 'enabled: true') (must be 1)"
+echo "CORS preflight:    $(c -X OPTIONS -H 'Origin: https://irreligious86.github.io' -H 'Access-Control-Request-Method: POST' https://learn.voron-cloud.uk/auth/v1/token) (must be 204)"
+echo "auth /health:      $(c https://learn.voron-cloud.uk/auth/v1/health)"
+echo "koss /health:      $(curl -sk -o /dev/null -w '%{http_code}' --resolve koss.voron-cloud.uk:443:127.0.0.1 https://koss.voron-cloud.uk/health)"

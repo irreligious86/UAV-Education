@@ -13,14 +13,48 @@ learn.voron-cloud.uk {
 		-Server
 	}
 
-	# accounts API: Supabase Auth and PostgREST on localhost (docs/DEPLOY-VPS.md)
+	# accounts API: Supabase Auth and PostgREST on localhost (docs/DEPLOY-VPS.md).
+	# CORS is answered here, not by the services, so the GitHub Pages copy of the site can call the API:
+	# tokens travel in headers (no cookies), so any origin is allowed, as on Supabase's own hosting.
 	handle_path /auth/v1/* {
-		header Cache-Control "no-store"
-		reverse_proxy 127.0.0.1:9999
+		header {
+			Access-Control-Allow-Origin "*"
+			Access-Control-Allow-Headers "authorization, apikey, content-type, accept, x-client-info, x-supabase-api-version, prefer, range, accept-profile, content-profile"
+			Access-Control-Allow-Methods "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+			Access-Control-Expose-Headers "content-range, range-unit, x-total-count"
+			Access-Control-Max-Age "86400"
+			Cache-Control "no-store"
+		}
+		@preflight method OPTIONS
+		respond @preflight 204
+		reverse_proxy 127.0.0.1:9999 {
+			header_down -Access-Control-Allow-Origin
+			header_down -Access-Control-Allow-Credentials
+			header_down -Access-Control-Allow-Headers
+			header_down -Access-Control-Allow-Methods
+			header_down -Access-Control-Expose-Headers
+			header_down -Access-Control-Max-Age
+		}
 	}
 	handle_path /rest/v1/* {
-		header Cache-Control "no-store"
-		reverse_proxy 127.0.0.1:3000
+		header {
+			Access-Control-Allow-Origin "*"
+			Access-Control-Allow-Headers "authorization, apikey, content-type, accept, x-client-info, x-supabase-api-version, prefer, range, accept-profile, content-profile"
+			Access-Control-Allow-Methods "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+			Access-Control-Expose-Headers "content-range, range-unit, x-total-count"
+			Access-Control-Max-Age "86400"
+			Cache-Control "no-store"
+		}
+		@preflight method OPTIONS
+		respond @preflight 204
+		reverse_proxy 127.0.0.1:3000 {
+			header_down -Access-Control-Allow-Origin
+			header_down -Access-Control-Allow-Credentials
+			header_down -Access-Control-Allow-Headers
+			header_down -Access-Control-Allow-Methods
+			header_down -Access-Control-Expose-Headers
+			header_down -Access-Control-Max-Age
+		}
 	}
 
 	handle {
