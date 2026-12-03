@@ -272,6 +272,7 @@
  "Картинку не удалось прочитать.": "The image could not be read.",
  "Картинка не подошла: нужен JPEG, PNG или WebP.": "The image did not fit: JPEG, PNG or WebP is needed.",
  "Картинка слишком большая даже после сжатия.": "The image is too large even after shrinking.",
+ "Хранятся в этом браузере; после входа — в аккаунте, на всех устройствах.": "Kept in this browser; after sign-in, in your account on every device.",
  "Аккаунт создан.": "Account created.",
  "Аккаунты ещё не включены: прогресс хранится только в этом браузере —": "Accounts aren't enabled yet: progress is stored only in this browser —",
  "Аккаунты ещё не подключены к серверу — как только заработают, кнопка начнёт отправлять.": "Accounts are not connected to the server yet — as soon as they work, this button will send.",

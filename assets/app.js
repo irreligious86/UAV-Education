@@ -147,6 +147,25 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     return window.UAVGrading.load(base).then(render).catch(function () { /* no grading meta (offline/file://): page stays readable */ });
   }
 
+  // settings panel in the header (scripts/build_site.py lang_switch): this browser first, the account after sign-in
+  var SETTINGS_KEY = "uav-student:settings";
+  function readSettings() { try { var v = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}"); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; } }
+  function initSettings() {
+    var cur = readSettings(), note = document.querySelector("[data-setting-saved]");
+    document.querySelectorAll("[data-setting]").forEach(function (el) {
+      var key = el.getAttribute("data-setting");
+      if (el.type === "checkbox") el.checked = !!cur[key]; else if (cur[key] != null) el.value = cur[key];
+      el.addEventListener("change", function () {
+        var next = readSettings();
+        next[key] = el.type === "checkbox" ? el.checked : el.value;
+        if (key === "theme") document.documentElement.setAttribute("data-theme", el.querySelector('option[value="' + el.value + '"]') ? el.value : "dark");
+        var acc = window.UAVUserData && window.UAVUserData.signedIn();
+        try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(next)); if (note) note.textContent = acc ? T("Сохранено; уходит в аккаунт.") : T("Сохранено в этом браузере."); }
+        catch (e) { if (note) note.textContent = T("Браузер не даёт сохранить настройки (приватный режим?)."); }
+      });
+    });
+  }
+
   var READY_KEY = "uav-student:ready-only";
   function initReadyFilter() {
     var boxes = document.querySelectorAll("[data-ready-only]");
@@ -164,6 +183,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
 
   function init() {
     initReadyFilter();
+    initSettings();
     applyPathContext();
     if (!window.UAVProgress || !window.UAVGrading) return;
 

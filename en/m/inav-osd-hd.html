@@ -43,7 +43,19 @@
         <a href="../pages/search.html">Search</a>
         <a href="../pages/progress.html">My progress</a>
       </nav>
-      <details class="lang-switch"><summary class="gc-tag" data-state="ok" aria-label="Language">EN ▾</summary><nav class="lang-switch__menu" aria-label="Language"><a href="../../m/inav-osd-hd.html" data-lang-to="ru" hreflang="ru" lang="ru"><span class="gc-tag">RU</span> Русский</a><a href="../../uk/m/inav-osd-hd.html" data-lang-to="uk" hreflang="uk" lang="uk"><span class="gc-tag">UK</span> Українська</a><a href="../../en/m/inav-osd-hd.html" data-lang-to="en" hreflang="en" lang="en" aria-current="true"><span class="gc-tag" data-state="ok">EN</span> English</a></nav></details>
+      <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="Settings"><span aria-hidden="true">⚙</span> EN</summary>
+        <div class="site-settings__panel">
+          <p class="gc-label gc-muted">Language</p>
+          <nav class="lang-switch__menu" aria-label="Language"><a href="../../m/inav-osd-hd.html" data-lang-to="ru" hreflang="ru" lang="ru"><span class="gc-tag">RU</span> Русский</a><a href="../../uk/m/inav-osd-hd.html" data-lang-to="uk" hreflang="uk" lang="uk"><span class="gc-tag">UK</span> Українська</a><a href="../../en/m/inav-osd-hd.html" data-lang-to="en" hreflang="en" lang="en" aria-current="true"><span class="gc-tag" data-state="ok">EN</span> English</a></nav>
+          <label class="site-settings__row"><span class="gc-label gc-muted">Appearance</span><select data-setting="theme"><option value="dark">Ground Control — green, default</option><option value="blue-horizon">Blue Horizon — blue and cyan</option><option value="contrast">High contrast</option><option value="dracula">Dracula</option><option value="nord">Nord</option><option value="tokyo-night">Tokyo Night</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="one-dark">One Dark</option><option value="solarized-dark">Solarized Dark</option><option value="github-dark">GitHub Dark</option></select></label>
+          <label class="site-settings__row"><span class="gc-label gc-muted">My firmware path</span><select data-setting="firmwarePath"><option value="">not chosen</option><option value="betaflight">Betaflight</option><option value="inav">INAV</option><option value="ardupilot">ArduPilot</option><option value="px4">PX4</option></select></label>
+          <label class="acc-check"><input type="checkbox" data-ready-only> Show only ready modules</label>
+          <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> Open the course straight at the lesson where I stopped</label>
+          <label class="acc-check"><input type="checkbox" data-setting="notesPanel"> Open the notes panel on lesson pages</label>
+          <p class="gc-muted site-settings__note" data-setting-saved aria-live="polite">Kept in this browser; after sign-in, in your account on every device.</p>
+          <a class="gc-tag" href="../pages/account.html">Account</a>
+        </div>
+      </details>
     </div>
   </header>
   <main class="gc-container site-main">

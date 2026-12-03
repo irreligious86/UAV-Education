@@ -124,6 +124,7 @@ const NOTES = "uav-student:notes:v1", MARKS = "uav-student:bookmarks:v1";
     assert.strictEqual(await p.locator('[data-nb-list="notes"] .nb-item').count(), 2);
     assert.strictEqual(await p.locator('[data-nb-list="bookmarks"] .nb-item').count(), 1);
     assert.ok(await p.isVisible("[data-acc-feedback-empty]"));
+    if (!(await p.evaluate(() => document.querySelector("details.site-settings").open))) await p.click(".site-settings > summary");
     await p.check('[data-setting="notesPanel"]');
     assert.strictEqual((await ls(p, "uav-student:settings")).notesPanel, true);
     await noSideScroll(p, width, "account page");
@@ -324,6 +325,7 @@ const NOTES = "uav-student:notes:v1", MARKS = "uav-student:bookmarks:v1";
     await login("nina@example.org", "ninapassword1");
     await p.waitForFunction(() => JSON.parse(localStorage.getItem("fake-supabase-db")).tables.user_notes.some((r) => r.anchor === "praktika" && r.body === "typed offline"), null, { timeout: 8000 });
     // … and another account never gets them; nina's settings do not leak into it either
+    if (!(await p.evaluate(() => document.querySelector("details.site-settings").open))) await p.click(".site-settings > summary");
     await p.check('[data-setting="notesPanel"]');
     await p.waitForFunction(() => { const d = JSON.parse(localStorage.getItem("fake-supabase-db")); return (d.tables.user_settings || []).some((r) => r.data.notesPanel === true); }, null, { timeout: 8000 });
     await editLocal((l) => { l["bf-pid#diagnostika"] = { m: "bf-pid", a: "diagnostika", body: "nina's secret", at: 4, dirty: true, srv: null, label: "" }; });

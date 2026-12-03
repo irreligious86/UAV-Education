@@ -205,16 +205,33 @@ def i18n_script(a: str) -> str:
     return f'{cat}\n  <script src="{a}assets/i18n.js"></script>'
 
 
-def lang_switch() -> str:
-    """Language picker in the header; hrefs are filled by write(). assets/i18n.js remembers the choice."""
+def lang_switch(base: str = "") -> str:
+    """Settings for everyone, signed in or not (gear button in the header): language, colour theme and study options.
+    The language links' hrefs are filled by write(); assets/i18n.js remembers the language, assets/app.js wires the
+    rest, assets/user-data.js syncs it with the account."""
     cur = next(l for l in i18n.LANGS if l["code"] == i18n.lang())
     links = "".join(
         f'<a href="#lang-{l["code"]}" data-lang-to="{l["code"]}" hreflang="{l["htmlLang"]}" lang="{l["htmlLang"]}"'
         + (' aria-current="true"' if l is cur else "")
         + f'><span class="gc-tag"{" data-state=\"ok\"" if l is cur else ""}>{esc(l["short"])}</span> {esc(l["name"])}</a>'
         for l in i18n.LANGS)
-    return (f'\n      <details class="lang-switch"><summary class="gc-tag" data-state="ok" aria-label="{_("Язык")}">'
-            f'{esc(cur["short"])} ▾</summary><nav class="lang-switch__menu" aria-label="{_("Язык")}">{links}</nav></details>')
+    themes = "".join(f'<option value="{tid}">{esc(_(label))}</option>' for tid, label, _c in THEMES)
+    paths = "".join(f'<option value="{v}">{t}</option>' for v, t in
+                    (("", esc(_("не выбран"))), ("betaflight", "Betaflight"), ("inav", "INAV"), ("ardupilot", "ArduPilot"), ("px4", "PX4")))
+    return f"""
+      <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="{_("Настройки")}"><span aria-hidden="true">⚙</span> {esc(cur["short"])}</summary>
+        <div class="site-settings__panel">
+          <p class="gc-label gc-muted">{_("Язык")}</p>
+          <nav class="lang-switch__menu" aria-label="{_("Язык")}">{links}</nav>
+          <label class="site-settings__row"><span class="gc-label gc-muted">{_("Оформление")}</span><select data-setting="theme">{themes}</select></label>
+          <label class="site-settings__row"><span class="gc-label gc-muted">{_("Мой путь по прошивке")}</span><select data-setting="firmwarePath">{paths}</select></label>
+          <label class="acc-check"><input type="checkbox" data-ready-only> {_("Показывать только готовые модули")}</label>
+          <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> {_("Открывать курс сразу на уроке, где я остановился")}</label>
+          <label class="acc-check"><input type="checkbox" data-setting="notesPanel"> {_("Открывать панель конспекта на странице урока")}</label>
+          <p class="gc-muted site-settings__note" data-setting-saved aria-live="polite">{_("Хранятся в этом браузере; после входа — в аккаунте, на всех устройствах.")}</p>
+          <a class="gc-tag" href="{base}pages/account.html">{_("Аккаунт")}</a>
+        </div>
+      </details>"""
 
 
 def load_curriculum() -> dict:
@@ -337,7 +354,7 @@ def layout(*, title: str, base: str, body: str, active: str, description: str = 
       <a class="site-brand" href="{base}index.html"><span class="site-brand__mark" aria-hidden="true">◆</span> {SITE_TITLE}</a>
       <nav class="gc-nav" aria-label="{_('Разделы сайта')}">
 {nav}
-      </nav>{lang_switch()}
+      </nav>{lang_switch(base)}
     </div>
   </header>
   <main class="gc-container site-main">
@@ -1236,23 +1253,6 @@ def render_account(model: dict) -> str:
       </div>
       <p class="gc-muted">При выходе копия прогресса в этом браузере стирается — на сервере он остаётся.</p>
     </section>
-    <section class="gc-panel acc-block" data-acc-settings>
-      <h2 class="acc-h">Настройки</h2>
-      <p class="gc-muted">Работают уже сейчас и хранятся в этом браузере; после входа поедут вместе с аккаунтом на все устройства.</p>
-      <label class="acc-check"><input type="checkbox" data-ready-only> Показывать только готовые модули</label>
-      <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> Открывать курс сразу на уроке, где я остановился</label>
-      <label class="acc-check"><input type="checkbox" data-setting="notesPanel"> Открывать панель конспекта на странице урока</label>
-      <label class="acc-form acc-form--inline"><span>Мой путь по прошивке</span>
-        <select data-setting="firmwarePath">
-          <option value="">не выбран</option>
-          <option value="betaflight">Betaflight</option>
-          <option value="inav">INAV</option>
-          <option value="ardupilot">ArduPilot</option>
-          <option value="px4">PX4</option>
-        </select></label>
-      <label class="acc-form acc-form--inline"><span>Оформление</span> THEME_SELECT</label>
-      <p class="gc-muted acc-saved" data-setting-saved aria-live="polite"></p>
-    </section>
     <section class="gc-panel acc-block">
       <h2 class="acc-h">Мои материалы</h2>
       <div class="acc-tiles">
@@ -1275,8 +1275,7 @@ def render_account(model: dict) -> str:
 """
     options = "".join(f'<option value="{l["code"]}"' + (" selected" if l["code"] == i18n.lang() else "") + f'>{esc(l["name"])}</option>'
                       for l in i18n.LANGS)
-    themes = "".join(f'<option value="{tid}">{esc(_(label))}</option>' for tid, label, _c in THEMES)
-    body = tr_html(body).replace("THEME_SELECT", f'<select data-setting="theme">{themes}</select>').replace("LANG_SELECT", f'<select data-acc-lang aria-describedby="acc-lang-note">{options}</select>'
+    body = tr_html(body).replace("LANG_SELECT", f'<select data-acc-lang aria-describedby="acc-lang-note">{options}</select>'
                                   f'<small class="gc-muted" id="acc-lang-note">{_("Закреплён за аккаунтом: после входа курс откроется на этом языке на любом устройстве.")}</small>')
     return layout(title=_("Аккаунт"), base=base, body=body + module_map_tag(model), active="account",
                   extra_head=f'\n  <script src="{base}{up()}assets/account-page.js" defer></script>')

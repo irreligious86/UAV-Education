@@ -115,31 +115,6 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     });
   }
 
-  // ------------------------------------------------------------------ settings (this browser; synced once accounts are on)
-  var SETTINGS = "uav-student:settings";
-  function readSettings() { try { var v = JSON.parse(localStorage.getItem(SETTINGS) || "{}"); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; } }
-  // colour theme: the same attribute the head script sets before first paint (scripts/build_site.py THEME_BOOT)
-  function applyTheme(t) {
-    var opt = document.querySelector('[data-setting="theme"] option[value="' + t + '"]');
-    document.documentElement.setAttribute("data-theme", opt ? t : "dark");
-  }
-  function wireSettings() {
-    var cur = readSettings();
-    var note = $("[data-setting-saved]");
-    document.querySelectorAll("[data-setting]").forEach(function (el) {
-      var key = el.getAttribute("data-setting");
-      if (el.type === "checkbox") el.checked = !!cur[key]; else if (cur[key] != null) el.value = cur[key];
-      el.addEventListener("change", function () {
-        var next = readSettings();
-        next[key] = el.type === "checkbox" ? el.checked : el.value;
-        if (key === "theme") applyTheme(el.value);
-        var acc = window.UAVUserData && window.UAVUserData.signedIn();
-        try { localStorage.setItem(SETTINGS, JSON.stringify(next)); if (note) note.textContent = acc ? T("Сохранено; уходит в аккаунт.") : T("Сохранено в этом браузере."); }
-        catch (e) { if (note) note.textContent = T("Браузер не даёт сохранить настройки (приватный режим?)."); }
-      });
-    });
-  }
-
   // ------------------------------------------------------------------ preview: the server is not connected yet
   function preview() {
     show("guest");
@@ -215,7 +190,6 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
 
   function start() {
     var A = window.UAVAccount;
-    wireSettings();
     if (!A || !A.enabled) return preview();
     show("loading");
     wireTabs();

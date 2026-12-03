@@ -679,3 +679,26 @@ select, input, textarea { max-width: 100%; }
   .gc-checklist label, .acc-check { min-height: 36px; }
   .acc-check input[type=checkbox], .gc-checklist input[type=checkbox] { width: 20px; height: 20px; }
 }
+
+/* settings panel under the gear button in the header (everyone, signed in or not) */
+.site-settings > summary { white-space: nowrap; }
+.site-settings__panel {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: min(21rem, calc(100vw - 2 * var(--gc-space-4)));
+  display: grid; gap: var(--gc-space-2); padding: var(--gc-space-3);
+  background: var(--gc-surface-100); border: 1px solid var(--gc-line); border-radius: var(--gc-radius-lg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .45); max-height: calc(100vh - 80px); overflow-y: auto;
+}
+.site-settings__panel > .gc-label { margin: 0; }
+.site-settings .lang-switch__menu { position: static; min-width: 0; padding: 0; border: 0; box-shadow: none; background: none; flex-direction: row; flex-wrap: wrap; }
+.site-settings__row { display: grid; gap: 4px; }
+.site-settings__row select { width: 100%; }
+.site-settings__note { font-size: 12px; line-height: 17px; margin: 0; }
+.site-settings .acc-check { margin-top: 0; font-size: 14px; }
+.site-settings__panel { box-sizing: border-box; }
+.site-settings__panel > a.gc-tag { justify-self: start; }
+.site-settings select, .acc-form select {
+  background: var(--gc-surface-200); color: var(--gc-ink); border: 1px solid var(--gc-line); border-radius: var(--gc-radius-md);
+  padding: 6px 8px; font: inherit; min-height: 36px;
+}
+.site-settings select:focus-visible, .acc-form select:focus-visible { outline: 2px solid var(--gc-accent-hud); outline-offset: 1px; }
+.acc-check input[type=checkbox] { flex: none; }
