@@ -13,6 +13,13 @@ curl -fsSL "$RAW/update-site.sh" -o /opt/uav-education/update-site.sh && chmod 7
 systemctl start uav-site-update && echo "update service: ok" || { echo "update service FAILED:"; journalctl -u uav-site-update --no-pager -n 20 | tail -20; }
 sudo -u uaved git -C /opt/uav-education/site log -1 --format='site now at %h %cd %s' --date=iso
 echo "== database migrations"
+if [ -x /opt/uav-backend/bin/health.sh ]; then
+  # upkeep installed (install-upkeep.sh): bring its scripts up to date as well
+  for f in backend/apply-migrations.sh upkeep/backup.sh upkeep/health.sh; do
+    curl -fsSL "$RAW/$f" -o "/opt/uav-backend/bin/$(basename "$f").new" && bash -n "/opt/uav-backend/bin/$(basename "$f").new" \
+      && chmod 755 "/opt/uav-backend/bin/$(basename "$f").new" && mv "/opt/uav-backend/bin/$(basename "$f").new" "/opt/uav-backend/bin/$(basename "$f")"
+  done
+fi
 if [ -x /opt/uav-backend/bin/apply-migrations.sh ]; then
   /opt/uav-backend/bin/apply-migrations.sh /opt/uav-education/site/supabase/migrations
 else
@@ -33,3 +40,8 @@ echo "config enabled:    $(curl -sk --resolve learn.voron-cloud.uk:443:127.0.0.1
 echo "CORS preflight:    $(c -X OPTIONS -H 'Origin: https://irreligious86.github.io' -H 'Access-Control-Request-Method: POST' https://learn.voron-cloud.uk/auth/v1/token) (must be 204)"
 echo "auth /health:      $(c https://learn.voron-cloud.uk/auth/v1/health)"
 echo "koss /health:      $(curl -sk -o /dev/null -w '%{http_code}' --resolve koss.voron-cloud.uk:443:127.0.0.1 https://koss.voron-cloud.uk/health)"
+if [ -x /opt/uav-backend/bin/health.sh ]; then
+  echo "== health"; /opt/uav-backend/bin/health.sh || true
+else
+  echo "== upkeep not installed yet: curl -sL $RAW/install-upkeep.sh | sudo bash"
+fi

@@ -72,6 +72,30 @@ visitor's study data from Pages' storage (keys `uav-*`: progress, notes, bookmar
 language; not account ownership or sync state) in the URL fragment; the server-side page stores each key
 only where it has none and removes the fragment. Tested in Chromium with both hosts routed to the build.
 
+## Upkeep (plan queue P4)
+
+One command on the server, once:
+
+```bash
+curl -sL https://raw.githubusercontent.com/irreligious86/UAV-Education/main/tools/vps/install-upkeep.sh | sudo bash
+```
+
+It ends with `UPKEEP READY` or with a report to send back. What it sets up:
+
+| What | How | Where to look |
+|---|---|---|
+| Database migrations | a root-owned drop-in on `uav-site-update.service` runs `apply-migrations.sh` after every pull; new files in `supabase/migrations` are applied within 10 minutes of reaching `main`, each in its own transaction, the first failure stops and marks the update failed | `journalctl -u uav-site-update` |
+| Backups | `uav-backup.timer`, nightly about 01:40 UTC: `pg_dump -Fc` of database `uav` into `/var/backups/uav` (root and postgres only), kept 14 days; every dump is restored into a scratch database and the counts of users, profiles and migrations must match | `journalctl -u uav-backup`, `/var/backups/uav/last-ok` |
+| Health | `uav-health.timer`, every 30 minutes: free disk (15 % and 1.5 GB), available memory (80 MB), swap, Caddy, PostgreSQL, Auth, PostgREST, the timers, the last runs of update and backup, backup age (26 h), the home page and Auth `/health` | `/var/lib/uav-health/report.txt`, `journalctl -p err -t uav-health` |
+
+`refresh-web.sh` also refreshes these scripts and prints the health report. Limits: the dumps live on the
+same disk as the database, so a lost VM loses them too; copy one off the server now and then (for
+example `scp` from the laptop) until off-site storage is chosen. Reports are not mailed yet: that needs
+SMTP (step 6). Automatic migrations mean whatever reaches `main` in `supabase/migrations` runs as the
+database superuser without a person in between, and the server does not wait for CI. The gate is the
+rule in `CONTRIBUTING.md`: run `supabase/tests` locally before a migration is pushed, never edit an
+applied migration.
+
 ## Steps
 
 | # | Step | Who |
@@ -84,7 +108,7 @@ only where it has none and removes the fragment. Tested in Chromium with both ho
 | 6 | SMTP (Brevo; domain `voron-cloud.uk` authenticated 2026-12-03 with brevo-code TXT, two DKIM CNAMEs (DNS only) and DMARC `p=none`; key entered with `tools/vps/backend/set-smtp.sh`) and test mail; sign-up, confirmation, password reset tested end to end | Alex creates the account |
 | 7 ✅ | `tools/vps/backend/setup-superadmin.sh`: public sign-up off until SMTP works; superadmin account created through the Auth admin API on localhost (email marked confirmed, since SMTP is not ready), `bootstrap_superadmin`, end-to-end login check; then `/auth/v1` and `/rest/v1` exposed through Caddy in the database **before** the anon key is published | Alex runs, guided |
 | 8 ✅ (sign-up hidden until SMTP: `signupOpen: false`) | Switch `assets/backend-config.js` to `enabled: true` with the public URL and the *anon* key; publish; full account test | Claude |
-| 9 | Backups and restore test; monitoring of disk and memory | script by Claude, Alex runs |
+| 9 (script ready, waits for Alex) | Upkeep (`tools/vps/install-upkeep.sh`, run once with sudo): migrations applied after every site update, nightly verified backups kept 14 days, health check every 30 minutes. See "Upkeep" below | script by Claude, Alex runs |
 
 Never in the repository: the service-role key, the JWT secret, database passwords, SMTP credentials.
 

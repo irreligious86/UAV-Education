@@ -5,8 +5,8 @@ by hand, and how a change gets from an idea to the published site.
 
 ## Source and generated files
 
-The site is static and committed to `main`; GitHub Pages and the VPS (`learn.voron-cloud.uk`)
-serve the repository as it is. Edit sources only. The build overwrites everything generated,
+The site is static and committed to `main`; the VPS (`learn.voron-cloud.uk`) pulls it every 10
+minutes and serves it as it is. The GitHub Pages copy only forwards visitors to the VPS. Edit sources only. The build overwrites everything generated,
 and CI fails when generated files differ from what the sources produce.
 
 | Kind | Paths | Edit by hand? |
@@ -17,7 +17,7 @@ and CI fails when generated files differ from what the sources produce.
 | Site code and styles | `assets/` (except `assets/diagrams/`, `assets/i18n/` which are generated), `scripts/` | yes |
 | Diagrams | sources in `scripts/diagrams/`; SVG output in `assets/diagrams/` | sources only |
 | Lab starters, graders, tools | `examples/`, `tools/` | yes |
-| Database | `supabase/migrations/` (append only, never edit an applied migration), `supabase/tests/` | yes |
+| Database | `supabase/migrations/` (append only, never edit an applied migration; the server applies new files within 10 minutes of `main`, so run `supabase/tests` locally first), `supabase/tests/` | yes |
 | Tests | `tests/` | yes |
 | Generated site | `index.html`, `m/`, `ref/`, `pages/`, `cap/`, `path/`, `projects/`, `quiz/`, `tasks/`, `api/`, `en/`, `uk/`, `ua/` (redirects for old links), `curriculum/`, `sw.js`, `manifest.webmanifest`, `docs/activity/` | **no** |
 | Design system | `lib/ground-control-ui` (git submodule pinned to a release tag) | no; update the pin |
@@ -74,7 +74,7 @@ node --test tests/js/*.test.js
 
 | File | What |
 |---|---|
-| `docs/DEV-PLAN-4W.md` | current four-week plan, one step every 6 hours |
+| `docs/DEV-PLAN-4W.md` | current four-week plan, one step every hour (since 2026-12-03 evening) |
 | `docs/PLAN-INBOX.md` | Alex's corrections to the plan, read before every step |
 | `docs/audit/REGISTER.md` | every audit finding with severity, evidence and status (`scripts/audit_status.py`) |
 | `docs/DEPLOY-VPS.md` | VPS deployment and the accounts backend |
