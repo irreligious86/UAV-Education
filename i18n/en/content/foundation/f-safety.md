@@ -19,7 +19,7 @@ related:
 next:
   - f-regulations
 source: content/foundation/f-safety.md
-source_hash: 9dececcbbc89
+source_hash: 250ef891d2a9
 ---
 
 ## summary
@@ -137,6 +137,16 @@ These flags are a safeguard, not a nuisance. The rule: fix the cause, don't disa
 The radius of the safe zone around the takeoff point is at least 10–15 m for a 5", 30 m for a 7" and larger and for an X8 (course guideline; the boundary is the same as for PREARM: from 7" the prop's energy in hover is 10 J and above, “The hazard in numbers”); nobody stands in the plane of the props at arming; take off away from yourself. Regulations and zones — the “Regulations” module, team organization — “Field operations”.
 
 The procedure at the site relies on voice and order, not on memory. Before arming, the pilot asks “Aircraft 1, arm?” and arms only after the reply “Clear to arm” — these are the team's radio exchange phrases from `ops-field`; without an observer, the pilot inspects the 360° zone themselves before arming. Batteries in the field lie in a fireproof box or bag, in the shade: in the sun a dark pack heats up, and a hot pack is not charged until it is back in the 10–45 °C window. Charging in the field is done only under supervision, on a non-flammable surface, never in a car with nobody in it. After a crash the order is: disarm with the switch (if the aircraft hasn't disarmed by itself), approach only after making sure the motors have stopped, disconnect the battery first, inspect the pack and send it into quarantine on a non-flammable surface for at least 15 minutes (`ops-maintenance`); a damaged pack is not charged and not put into another aircraft. The radio is switched off last: with the radio off and the battery connected, it is the failsafe that decides, not the pilot.
+
+### Testing failsafe: four stages, in this order
+A failsafe test checks a chain of three links: the receiver really stops sending control when the link is gone, the flight controller notices it within the set time, and the chosen action is what this vehicle should do where it flies. Each stage below tests more of that chain, with more at stake, so a stage starts only after the previous one passed on this vehicle, with this firmware and this receiver configuration.
+
+1. **Configuration on paper.** Write down the action and why it fits (Betaflight `failsafe_procedure`, ArduPilot `FS_THR_ENABLE`, PX4 `NAV_RCL_ACT`) and what the receiver does on link loss: over CRSF an ELRS receiver stops sending frames; a PWM or SBUS output has to be set to «No Pulses», never to «hold last values». Pass: both are written in the vehicle log.
+2. **Simulator, where the firmware has one.** ArduPilot SITL: `SIM_RC_FAIL = 1` (no RC pulses) on the ground and in the air, as in Lab 1 below; `SIM_RC_FAIL = 2` (all channels neutral, throttle 950 µs) shows a receiver that keeps sending values. PX4 SITL: `param set SYS_FAILURE_EN 1`, then `failure rc_signal off` (`px4-safety-return`). Betaflight has no simulator in this course, so it starts at stage 3. Pass: the action and its timing match what stage 1 says.
+3. **Bench, propellers off.** Transmitter off with the vehicle armed on the table, as in «Moving to real hardware» in the practice section. This is the first stage that involves your real receiver. Pass: the criteria there (Betaflight with DROP: motors stop within about 1.5 s; ArduPilot with throttle at zero: disarm in about 1 s).
+4. **Controlled flight test, only for an action that keeps flying** (Betaflight GPS-RESCUE or AUTO-LAND, ArduPilot RTL or LAND, PX4 Return or Land). Site: the safe radius from «The site and people» kept clear along the whole flight path, not only around take-off; line of sight; an observer; wind within your limits; a full battery. Trigger it first with a switch you can release (Betaflight `failsafe_switch_mode` STAGE1 or STAGE2), and only then by switching the transmitter off: a switch is released in a moment, a transmitter needs seconds to boot. Height and distance come from the lesson for your firmware (`bf-failsafe`, `ap-safety-fs`, `px4-safety-return`). **Abort** — take control back (release the switch, or switch the transmitter on and change mode) or disarm — if the reaction has not started within twice the expected time, the vehicle heads toward people or obstacles, or the battery reaches its landing reserve.
+
+**What each stage does not prove.** A failsafe switch runs the flight controller's procedure while the radio link is still up: it tests the action, not the receiver. Switching the transmitter off tests the «no frames» path, but at close range and in a single step. A real loss at range is gradual: packets drop, link quality falls, control lags, and a weak link can be worse than none because failsafe has not triggered yet; that part is checked by a range test with telemetry (`link-elrs`), not by a failsafe test. DROP is never tested in flight: it is proven on the bench, and in the air it ends in a fall.
 
 ### Place in the system
 
