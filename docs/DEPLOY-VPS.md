@@ -64,7 +64,7 @@ Koss and Caddy running, 512 MiB of 967 MiB stayed available.
 | 3 | Swap file and memory limits so a new service cannot OOM-kill Koss | script by Claude, Alex runs |
 | 4 ✅ | Static site (`tools/vps/install-site.sh`, run with sudo): clone to `/opt/uav-education`, Caddy block, pull timer; site live on the subdomain with accounts still disabled | script by Claude, Alex runs |
 | 5 ✅ | Backend (`tools/vps/backend/install-backend.sh`, run with sudo; nothing exposed): PostgreSQL + Supabase Auth v2.177.0 + PostgREST v12.2.12 under systemd, secrets generated on the server only (never in the repo), migrations `0001`–`0007` applied, policy tests run against it | script by Claude, Alex runs |
-| 6 | SMTP account and test mail; sign-up, confirmation, password reset tested end to end | Alex creates the account |
+| 6 | SMTP (Brevo; domain `voron-cloud.uk` authenticated 2026-12-03 with brevo-code TXT, two DKIM CNAMEs (DNS only) and DMARC `p=none`; key entered with `tools/vps/backend/set-smtp.sh`) and test mail; sign-up, confirmation, password reset tested end to end | Alex creates the account |
 | 7 | Expose `/auth/v1` and `/rest/v1` through Caddy; sign up the superadmin account through the API on the server, confirm the email, bootstrap the superadmin in the database **before** the anon key is published | Alex runs, guided |
 | 8 | Switch `assets/backend-config.js` to `enabled: true` with the public URL and the *anon* key; publish; full account test | Claude |
 | 9 | Backups and restore test; monitoring of disk and memory | script by Claude, Alex runs |
