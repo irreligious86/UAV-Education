@@ -1,0 +1,55 @@
+# Deploying UAV-Education to Alex's VPS
+
+Started 2026-12-03 as a stream separate from `docs/DEV-PLAN-4W.md`. The scheduled slots
+do not touch this work; steps here run only when Alex is available (several need him).
+
+## What is known
+
+- Host: ukr.host VPS (Proxmox VM, Ubuntu), the same machine that runs Koss GPS
+  (`irreligious86/koss-lora-gps`, `/opt/koss`, systemd + Caddy on the host, SQLite).
+- SSH is whitelisted to Alex's home IP (iptables + `hosts.allow`); Alex connects with PuTTY.
+  Neither this cloud session nor GitHub Actions runners can reach port 22.
+- The machine is small: the Koss runbook records out-of-memory kills of `sshd` with no swap.
+- The domain is registered at Cloudflare Registrar; DNS is on Cloudflare.
+
+## Design
+
+| Part | Choice | Why |
+|---|---|---|
+| Site | static files from `main`, served by the existing host Caddy as a second site block | the build already commits the site; no build on the server |
+| Updates | pull-based: a systemd timer on the VPS runs `git pull` of `main` every 10 min | SSH stays closed to the internet; same pattern as Koss `vps-auto-update.sh` |
+| Address | `uav.<domain>` (or `learn.<domain>`), Cloudflare proxied, Origin CA certificate | Koss already has `Caddyfile.host.cloudflare.example` for exactly this |
+| Accounts backend | Supabase core only: Postgres 16 + GoTrue (auth) + PostgREST, in Docker, bound to 127.0.0.1, Caddy routes `/auth/v1` and `/rest/v1` | the site's client (supabase-js) and all migrations, RLS and tests stay unchanged; ~0.5 GB RAM instead of ~4 GB for the full Supabase stack |
+| Email | SMTP from a transactional provider (Brevo, Resend or similar) for confirmation and password reset | GoTrue needs SMTP; a home-grown mail server would land in spam |
+| Backups | nightly `pg_dump`, kept 14 days on the VPS plus a weekly copy off the server | the database becomes the only copy of students' progress |
+| Isolation from Koss | own directory `/opt/uav-education`, own Docker network, own Caddy block; Koss files untouched | a mistake here must not take Koss down |
+
+Full self-hosted Supabase stays an option if the VPS has 4 GB RAM or more.
+
+## Steps
+
+| # | Step | Who |
+|---|---|---|
+| 1 | Server survey: Alex runs one read-only command block over PuTTY and pastes the output (OS, RAM, swap, disk, Docker, Caddy config, ports) | Alex runs, Claude reads |
+| 2 | Choose the subdomain; Alex adds the DNS record in Cloudflare; Origin CA certificate | Alex, guided |
+| 3 | Swap file and memory limits so a new service cannot OOM-kill Koss | script by Claude, Alex runs |
+| 4 | Static site: clone to `/opt/uav-education`, Caddy block, pull timer; site live on the subdomain with accounts still disabled | script by Claude, Alex runs |
+| 5 | Backend: `docker-compose` for Postgres + GoTrue + PostgREST, secrets generated on the server only (never in the repo), migrations `0001`–`0007` applied, policy tests run against it | script by Claude, Alex runs |
+| 6 | SMTP account and test mail; sign-up, confirmation, password reset tested end to end | Alex creates the account |
+| 7 | Bootstrap the superadmin in the database **before** the anon key is published | Alex runs, guided |
+| 8 | Switch `assets/backend-config.js` to `enabled: true` with the public URL and the *anon* key; publish; full account test | Claude |
+| 9 | Backups and restore test; monitoring of disk and memory | script by Claude, Alex runs |
+
+Never in the repository: the service-role key, the JWT secret, database passwords, SMTP credentials.
+
+## Step 1: server survey (read-only)
+
+```bash
+echo "== os"; . /etc/os-release; echo "$PRETTY_NAME"; uname -r
+echo "== cpu/ram"; nproc; free -h; swapon --show
+echo "== disk"; df -h / /opt 2>/dev/null
+echo "== docker"; docker --version 2>&1; docker compose version 2>&1; docker ps --format '{{.Names}} {{.Image}} {{.Status}}' 2>&1
+echo "== caddy"; caddy version 2>&1; systemctl is-active caddy; sed -n '1,80p' /etc/caddy/Caddyfile
+echo "== ports"; ss -ltnp | awk 'NR==1 || /LISTEN/'
+echo "== koss"; systemctl is-active koss-backend; ls /opt
+```
