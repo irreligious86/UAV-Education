@@ -1,0 +1,197 @@
+# Four-week development plan, 3–31 December 2026
+
+Requested by Alex on 2026-12-03. The plan answers four external reviews saved in
+`docs/reviews/2026-12-03/` and an analysis of the repository made the same day.
+Work runs in 112 slots, one every 6 hours (01:20, 07:20, 13:20, 19:20 UTC), each started
+by a scheduled task without a reminder from Alex.
+
+## Analysis: what the reviews got right and wrong
+
+Checked against the repository at commit `6c337881`.
+
+| Claim in the reviews | Verdict | Evidence |
+|---|---|---|
+| Stray files in the repository root | Confirmed | `0` (shell redirect leftover), `a.json`, `b.json` (firmware dumps), `sec11.png`; none is used by the build |
+| "5 tracks" on the home page, 9 tracks below | Confirmed | hard-coded string in `scripts/build_site.py`; `data/curriculum.json` has 9 tracks |
+| Path step counts differ between home and path pages (44/20/54/19 vs 60/35/87/53) | To verify in a browser (slot 2) | the built home page carries 60/35/87/53; the other numbers may come from script-side rendering |
+| "Passed" badges pre-filled for a new visitor | Not a bug for people, a defect for text readers | badges are in static HTML with `hidden`; a text scraper reads them (slot 92) |
+| Progress lives only in the browser, no export | Outdated | export, import and accounts already exist; the round trip gets a test (slot 91) |
+| Zip backup inside `archive/` | Outdated | no zip in the tree |
+| `ua/` duplicates `uk/` | Rejected | `ua/` holds redirect pages for old links (`oldDirs` in `i18n/languages.json`) |
+| No `CONTRIBUTING.md`; two documents disagree on structure | Confirmed | slot 1 and slot 95 |
+| Generated site committed to `main`; one CI job | Confirmed, a cost and not a fault | `.git` is 248 MB; changing deployment needs Alex (decision D2) |
+| NC licence unsuitable for code | Open question for Alex | decision D1 |
+| Hover throttle from T/W lacks limits | Partly addressed already | `f-physics` separates thrust share from throttle; applicability note still missing (slot 4) |
+| Battery rules (1.5C, 0.6 of rated current) read as universal | Confirmed | `el-battery-packs`, `f-power` (slot 11) |
+| In-air failsafe test without a staged method | Partly confirmed | ground steps exist, abort criteria and test-area rules do not (slots 5–7) |
+| A checkbox counts as a passed lab | Confirmed | statuses are redesigned in week 2 |
+| No external review of learners' work | Confirmed, by design | rubrics in week 2, instructor design in slot 101 |
+
+Not raised by the reviews, found here: 33 lessons lack the `added` date; lessons carry no
+`updated` date or change history; 19 foundation lessons were translated from Russian before
+the primary-source rule and have not been checked against sources.
+
+## Rules for every slot
+
+1. One slot, one step. Open this file, take the step whose time has come. If earlier
+   steps are open, do the earliest open one first; the buffers in week 4 absorb the slip.
+2. English first, from primary sources; then Russian. Ukrainian stays frozen.
+3. Facts are changed only with a verified source. A doubt goes to the audit register,
+   not into the lesson.
+4. New lessons are added only where the gap analysis (slot 57) shows a section is not enough.
+5. Commit only verified work: `python3 scripts/publish.py` with no errors, then push.
+6. Subagents run one at a time; authored content is checked by a separate checker.
+7. After the step: tick the box in this file, add findings to `docs/audit/REGISTER.md`.
+8. Nothing is deleted or restructured outside the step's scope. Steps marked with a
+   decision are applied only after Alex approves; without an answer the safe default holds.
+9. The last slot of each week writes the weekly report and a summary to Alex.
+
+## Decisions waiting for Alex
+
+| | Decision | Needed by | Default without an answer |
+|---|---|---|---|
+| D1 | MIT licence for code, CC BY-NC-SA for course text | slot 96, 27 Dec | licence unchanged |
+| D2 | Deploy the site from CI instead of committing generated pages | slot 97, 27 Dec | deployment unchanged |
+| D3 | English at the site root, Russian under `/ru/` | slot 99, 28 Dec | Russian stays at the root |
+| D4 | Supabase go-live steps (accounts) | any time | accounts stay disabled |
+| D5 | Russian term for "tuning" (about 200 uses) | slot 53, 16 Dec | current wording stays |
+
+## Week 1 — Stage 1: fix what exists
+
+Slots 1–28, 03 Dec 19:20 to 10 Dec 13:20 UTC.
+
+| Slot | Starts (UTC) | Done | Step |
+|---|---|---|---|
+| 1 | Thu 03 Dec 19:20 | [ ] | Housekeeping. Delete stray root files (`0`, `a.json`, `b.json`, `sec11.png`). Add `CONTRIBUTING.md`: repository layout, source vs generated directories (never edit `m/`, `en/`, `uk/`, `ref/`, `pages/` by hand), lesson lifecycle, how to run `scripts/publish.py`. Save this plan and the four external reviews. |
+| 2 | Fri 04 Dec 01:20 | [ ] | Home page counters. Replace the hard-coded "5 tracks" string with a computed count (9 tracks today). Render the home page and the four firmware path pages in a browser and compare the step counts (review reported 44/20/54/19 on the home page against 60/35/87/53 inside). Make one function the only source of these numbers; add a test. |
+| 3 | Fri 04 Dec 07:20 | [ ] | Audit register. Create `docs/audit/REGISTER.md` (module, fragment, problem type, severity Critical/High/Medium/Low, rationale, verified source, proposed fix, status) and `scripts/audit_status.py` (per-module audit state, open findings by severity). Enter every claim from the four reviews with a verdict: confirmed, outdated or rejected, with evidence. |
+| 4 | Fri 04 Dec 13:20 | [ ] | Brief 4.2, hover throttle from T/W (`f-physics`). State the limits of the estimate (voltage sag, ESC, propeller, thrust curve), separate the theoretical estimate from the measured value, check the quiz and task bank agree. |
+| 5 | Fri 04 Dec 19:20 | [ ] | Brief 4.3, failsafe test method, part 1. Write the standard sequence once: simulator, bench without propellers, ground test, controlled flight test; pass criteria, test-area requirements, abort conditions, simulated failsafe vs real link loss. Place it in the safety lesson so labs can link to it. |
+| 6 | Sat 05 Dec 01:20 | [ ] | Brief 4.3, part 2. Apply the method to every Betaflight and INAV lab that tests failsafe. No lab may present an in-air test as the first step. |
+| 7 | Sat 05 Dec 07:20 | [ ] | Brief 4.3, part 3. Apply the method to the ArduPilot and PX4 labs (`px4-setup-scratch` step 14, `px4-safety-return`, ArduPilot failsafe labs). |
+| 8 | Sat 05 Dec 13:20 | [ ] | Brief 4.4, Kalman filter (`est-kalman`). State where the scalar model stops being valid. Add the two-state model (height and vertical speed): transition matrix, covariance, predict and update steps. Run the code example and quote the real output. |
+| 9 | Sat 05 Dec 19:20 | [ ] | Independent check of slot 8 against primary sources; fix findings; add a quiz question and a task on the two-state model. |
+| 10 | Sun 06 Dec 01:20 | [ ] | Brief 4.5, SITL limits. One table in the SITL lesson: what SITL proves, what needs a hardware bench, what needs real sensors, what only a controlled flight confirms (vibration, latency, EMI, power, temperature). Link it from every SITL lab. |
+| 11 | Sun 06 Dec 07:20 | [ ] | Brief 4.6, batteries (`el-battery-packs`, `f-power`, `f-components-choice`). Every numeric rule (1.5C for Li-Ion, 0.6 of rated continuous current, the 0.8 capacity factor) gets its origin and the conditions under which it holds; verify against cell datasheets. |
+| 12 | Sun 06 Dec 13:20 | [ ] | Independent fact-check of slots 10 and 11; fix findings. |
+| 13 | Sun 06 Dec 19:20 | [ ] | Foundation re-check, batch A (7 of the 19 modules translated before the primary-source rule): check against primary sources, write findings to the register. |
+| 14 | Mon 07 Dec 01:20 | [ ] | Foundation batch A: apply fixes (English first, then Russian), publish. |
+| 15 | Mon 07 Dec 07:20 | [ ] | Foundation re-check, batch B (6 modules): check against primary sources. |
+| 16 | Mon 07 Dec 13:20 | [ ] | Foundation batch B: apply fixes, publish. |
+| 17 | Mon 07 Dec 19:20 | [ ] | Foundation re-check, batch C (6 modules): check against primary sources. |
+| 18 | Tue 08 Dec 01:20 | [ ] | Foundation batch C: apply fixes, publish. |
+| 19 | Tue 08 Dec 07:20 | [ ] | Lab safety sweep, Betaflight (23 modules): propellers on, live battery, in-air steps, missing stop conditions. Critical findings are fixed in the same slot, the rest go to the register. |
+| 20 | Tue 08 Dec 13:20 | [ ] | Lab safety sweep, INAV and radio link (23 modules). |
+| 21 | Tue 08 Dec 19:20 | [ ] | Lab safety sweep, ArduPilot (24 modules). |
+| 22 | Wed 09 Dec 01:20 | [ ] | Lab safety sweep, PX4 and ROS 2 (19 modules). |
+| 23 | Wed 09 Dec 07:20 | [ ] | Lab safety sweep, companion computer (30 modules). |
+| 24 | Wed 09 Dec 13:20 | [ ] | Lab safety sweep, electronics, design, estimation, tools and math (34 modules). |
+| 25 | Wed 09 Dec 19:20 | [ ] | Numeric recommendations sweep in foundation, electronics and design: list every rule-of-thumb number without a stated origin; fix High findings, register the rest. |
+| 26 | Thu 10 Dec 01:20 | [ ] | Sources. Move PX4 documentation links from v1.17 to v1.18 where the text states 1.18 facts; run the external link check and replace dead links; fill the missing `added` field in 33 modules. |
+| 27 | Thu 10 Dec 07:20 | [ ] | Close remaining Critical and High findings of week 1. Check English/Russian parity of every week-1 fix (source hashes, line alignment). |
+| 28 | Thu 10 Dec 13:20 | [ ] | Week 1 report: `docs/reports/week-1.md` (checked, fixed, tests run, still open) and a summary to Alex. |
+
+## Week 2 — Stage 2: knowledge control
+
+Slots 29–56, 10 Dec 19:20 to 17 Dec 13:20 UTC.
+
+| Slot | Starts (UTC) | Done | Step |
+|---|---|---|---|
+| 29 | Thu 10 Dec 19:20 | [ ] | Lab standard. Define the eight mandatory lab fields (goal, equipment and software, input data, steps, expected result, pass criteria, typical errors, safety) in `docs/LABS.md` and the article template. Add a validator rule in warning mode; produce the baseline gap list per module. |
+| 30 | Fri 11 Dec 01:20 | [ ] | Bring labs to the standard: foundation (23 modules). |
+| 31 | Fri 11 Dec 07:20 | [ ] | Bring labs to the standard: Betaflight (23). |
+| 32 | Fri 11 Dec 13:20 | [ ] | Bring labs to the standard: INAV and radio link (23). |
+| 33 | Fri 11 Dec 19:20 | [ ] | Bring labs to the standard: ArduPilot (24). |
+| 34 | Sat 12 Dec 01:20 | [ ] | Bring labs to the standard: PX4 and ROS 2 (19). |
+| 35 | Sat 12 Dec 07:20 | [ ] | Bring labs to the standard: companion computer, first 15 modules. |
+| 36 | Sat 12 Dec 13:20 | [ ] | Bring labs to the standard: companion computer, remaining 15 modules. |
+| 37 | Sat 12 Dec 19:20 | [ ] | Bring labs to the standard: electronics, design, estimation, tools and math (34). |
+| 38 | Sun 13 Dec 01:20 | [ ] | Switch the lab validator rule from warning to error. Independent spot check of 15 random labs; fix findings. |
+| 39 | Sun 13 Dec 07:20 | [ ] | Progress statuses, design only: studied, performed, verified, credited. Data model, migration of existing local progress, effect on the Supabase schema. Written to `docs/`; no code. |
+| 40 | Sun 13 Dec 13:20 | [ ] | Implement the four statuses in the grading and progress code and UI. A lab becomes credited only from a grader result or entered pass criteria, never from a checkbox alone. |
+| 41 | Sun 13 Dec 19:20 | [ ] | Tests for the statuses: end-to-end tests, migration test with old stored progress, export and import carry the new fields. |
+| 42 | Mon 14 Dec 01:20 | [ ] | Block control tests, specification. Inventory the existing quizzes and the exam page; define a control test per track (pool drawn from module quizzes plus new find-the-error items), pass threshold, retake rule. |
+| 43 | Mon 14 Dec 07:20 | [ ] | Find-the-error and config-check items: Betaflight and INAV (broken `diff` fragments). |
+| 44 | Mon 14 Dec 13:20 | [ ] | Find-the-error and config-check items: ArduPilot and PX4 (parameter files). |
+| 45 | Mon 14 Dec 19:20 | [ ] | Find-the-error items: electronics and power (schematics, calculations). |
+| 46 | Tue 15 Dec 01:20 | [ ] | Find-the-error items: estimation, navigation and companion computer. |
+| 47 | Tue 15 Dec 07:20 | [ ] | Configuration checker: paste a `diff all` or parameter file and get it checked against the lesson criteria, for the four setup-from-scratch labs where this is technically possible. |
+| 48 | Tue 15 Dec 13:20 | [ ] | Tests for the configuration checker and an independent check with real configuration files. |
+| 49 | Tue 15 Dec 19:20 | [ ] | Final exams for each major direction (four firmware paths and the engineering path): composition, threshold, wiring into the exam page. |
+| 50 | Wed 16 Dec 01:20 | [ ] | Practical qualification tasks per direction: required artifacts and an acceptance rubric usable for self-review, peer review or an instructor. |
+| 51 | Wed 16 Dec 07:20 | [ ] | Competence map, data: `data/competencies.json` linking each skill to the modules, labs and exams that confirm it. |
+| 52 | Wed 16 Dec 13:20 | [ ] | Competence map, page: progress shows confirmed skills, not only a percentage. |
+| 53 | Wed 16 Dec 19:20 | [ ] | English style pass, Betaflight (23 modules): copular dashes and calques from Russian. No change of facts. |
+| 54 | Thu 17 Dec 01:20 | [ ] | English style pass, INAV (16 modules). |
+| 55 | Thu 17 Dec 07:20 | [ ] | Independent check of week 2 content (quiz validity, answer balance, English/Russian parity); fix findings. |
+| 56 | Thu 17 Dec 13:20 | [ ] | Week 2 report: `docs/reports/week-2.md` and a summary to Alex. |
+
+## Week 3 — Stage 3: engineering practice
+
+Slots 57–84, 17 Dec 19:20 to 24 Dec 13:20 UTC.
+
+| Slot | Starts (UTC) | Done | Step |
+|---|---|---|---|
+| 57 | Thu 17 Dec 19:20 | [ ] | Gap analysis. Map the brief's topics (end-to-end project, documentation, electronics, hardware diagnostics, reliability, navigation accuracy) onto existing modules. Decide per topic: already covered, add a section, or a new module. Output `docs/audit/GAPS.md` with a hard cap on new modules. |
+| 58 | Fri 18 Dec 01:20 | [ ] | End-to-end engineering project, specification: the 16 stages from requirements to compliance check, the artifact required at each stage, requirement traceability. |
+| 59 | Fri 18 Dec 07:20 | [ ] | End-to-end project, templates in `examples/capstone/`: requirements, bill of materials, power budget, wiring table, test protocol, technical report. |
+| 60 | Fri 18 Dec 13:20 | [ ] | End-to-end project, worked reference example, part 1: requirements, architecture, component choice, propulsion and energy calculations. |
+| 61 | Fri 18 Dec 19:20 | [ ] | End-to-end project, worked example, part 2: bench test protocols, compliance matrix against the requirements; build the project page. |
+| 62 | Sat 19 Dec 01:20 | [ ] | Independent check of every number in the reference example; fix findings. |
+| 63 | Sat 19 Dec 07:20 | [ ] | Engineering documentation, part 1: schematics, block diagrams, connection and pinout tables, bill of materials. |
+| 64 | Sat 19 Dec 13:20 | [ ] | Engineering documentation, part 2: bench test protocols, fault logs, technical reports, document versioning, Git and change control. |
+| 65 | Sat 19 Dec 19:20 | [ ] | Fact-check of the documentation block; quiz and task bank. |
+| 66 | Sun 20 Dec 01:20 | [ ] | Electronics, audit of the 11 existing modules against the brief's list; exact list of sections to add. |
+| 67 | Sun 20 Dec 07:20 | [ ] | Electronics: reverse-polarity, over-voltage and short-circuit protection; linear regulators against DC-DC converters; thermal calculation. |
+| 68 | Sun 20 Dec 13:20 | [ ] | Electronics: supply filtering and ripple, oscilloscope measurement lab, electronic-load lab, lab power supply lab. |
+| 69 | Sun 20 Dec 19:20 | [ ] | Electronics: connectors, contact quality, assembly quality, choosing components by ratings. |
+| 70 | Mon 21 Dec 01:20 | [ ] | Fact-check of the electronics additions against datasheets and application notes; fix findings. |
+| 71 | Mon 21 Dec 07:20 | [ ] | Hardware diagnostics: supply under load, current measurement, voltage sag lab. |
+| 72 | Mon 21 Dec 13:20 | [ ] | Hardware diagnostics: component temperature, vibration analysis, sensor checks. |
+| 73 | Mon 21 Dec 19:20 | [ ] | Hardware diagnostics: connection faults, assembly quality control, safe fault-finding method, comparing simulation with bench measurements. |
+| 74 | Tue 22 Dec 01:20 | [ ] | Fact-check of the hardware diagnostics block; fix findings. |
+| 75 | Tue 22 Dec 07:20 | [ ] | Reliability: extend the FMEA material with fault tree analysis and single-point-of-failure analysis. |
+| 76 | Tue 22 Dec 13:20 | [ ] | Reliability: acceptance criteria, change management, repeatability of tests, remaining service life of components. |
+| 77 | Tue 22 Dec 19:20 | [ ] | Fact-check of the reliability block; fix findings. |
+| 78 | Wed 23 Dec 01:20 | [ ] | Navigation: positioning accuracy lab from logs (error statistics, dilution of precision). |
+| 79 | Wed 23 Dec 07:20 | [ ] | Navigation: GNSS against RTK comparison and an error budget. |
+| 80 | Wed 23 Dec 13:20 | [ ] | Navigation: influence of sensor errors, comparing sources (estimator innovations), limits of each navigation system. |
+| 81 | Wed 23 Dec 19:20 | [ ] | Fact-check of the navigation practicals with SITL runs; fix findings. |
+| 82 | Thu 24 Dec 01:20 | [ ] | Russian text for all week-3 English material; source hashes; quizzes and task banks in both languages. |
+| 83 | Thu 24 Dec 07:20 | [ ] | Curriculum update, cross-links for the new material, publish; close remaining High findings. |
+| 84 | Thu 24 Dec 13:20 | [ ] | Week 3 report: `docs/reports/week-3.md` and a summary to Alex. |
+
+## Week 4 — Stage 4: platform
+
+Slots 85–112, 24 Dec 19:20 to 31 Dec 13:20 UTC.
+
+| Slot | Starts (UTC) | Done | Step |
+|---|---|---|---|
+| 85 | Thu 24 Dec 19:20 | [ ] | Dependency map, data and page: module prerequisites as a visual graph, built from existing `related`, `next` and prerequisite data, without heavy libraries. |
+| 86 | Fri 25 Dec 01:20 | [ ] | Dependency map: three languages, links to lessons, phone-width check, end-to-end test. |
+| 87 | Fri 25 Dec 07:20 | [ ] | Material versioning: `updated` date and a per-lesson change history generated from Git at build time, shown on the lesson page. |
+| 88 | Fri 25 Dec 13:20 | [ ] | Firmware compatibility: a badge per lesson from the `firmware` field and a central versions table; validator warning for lessons pinned to an outdated version. |
+| 89 | Fri 25 Dec 19:20 | [ ] | Error reports: guests get a pre-filled GitHub issue link, signed-in users keep the existing feedback form; add an issue template. |
+| 90 | Sat 26 Dec 01:20 | [ ] | Navigation between related topics: find lessons with no inbound links and dead ends; fix. |
+| 91 | Sat 26 Dec 07:20 | [ ] | Progress backup: end-to-end test of the export and import round trip, a reminder to back up, a short guide. |
+| 92 | Sat 26 Dec 13:20 | [ ] | Status badges ("passed", "submitted") are present in static HTML and visible to crawlers and text readers; render them only when earned. |
+| 93 | Sat 26 Dec 19:20 | [ ] | CI: split the single job into separate jobs (content, site, browser tests, database rules) with caching; the set of checks stays the same. |
+| 94 | Sun 27 Dec 01:20 | [ ] | CI: verify the split on a branch, compare run times, merge. |
+| 95 | Sun 27 Dec 07:20 | [ ] | Documentation: one source of truth for the repository structure; correct the outdated architecture section in `PROJECT-DIRECTIVES.md`; review `archive/stubs`. |
+| 96 | Sun 27 Dec 13:20 | [ ] | Licence (decision D1). Prepare the split: course text stays CC BY-NC-SA, code in `examples/`, `tools/` and `scripts/` moves to MIT. Applied only with Alex's approval; otherwise the proposal stays as a document. |
+| 97 | Sun 27 Dec 19:20 | [ ] | Deployment (decision D2), design: build the site in CI and deploy to Pages without committing generated pages; migration and rollback plan. Needs Alex to switch the Pages source. |
+| 98 | Mon 28 Dec 01:20 | [ ] | Deployment: with approval, implement on a branch and dry-run; without approval, skip and use the slot for open findings. |
+| 99 | Mon 28 Dec 07:20 | [ ] | Language flip (decision D3), preparation: English at the site root, Russian under `/ru/`; redirect map, heading-id stability test, dry run in a separate worktree. |
+| 100 | Mon 28 Dec 13:20 | [ ] | Language flip: apply with approval; otherwise skip and use the slot for open findings. |
+| 101 | Mon 28 Dec 19:20 | [ ] | Instructor control, design only: how lab review and cohort statistics extend the existing Supabase schema. |
+| 102 | Tue 29 Dec 01:20 | [ ] | Full regression, part 1: all browser tests, link and rendering checks in three languages; phone-width pass over 20 pages. |
+| 103 | Tue 29 Dec 07:20 | [ ] | Audit register: every open finding is closed or reclassified with a reason. |
+| 104 | Tue 29 Dec 13:20 | [ ] | Independent audit of 20 randomly chosen modules by a fresh checker. |
+| 105 | Tue 29 Dec 19:20 | [ ] | Fixes from the random audit. |
+| 106 | Wed 30 Dec 01:20 | [ ] | Ukrainian (frozen): fix the invalid quiz, publish the list of stale lessons. No translation work. |
+| 107 | Wed 30 Dec 07:20 | [ ] | Acceptance check against section 9 of the brief, item by item, with links to evidence. |
+| 108 | Wed 30 Dec 13:20 | [ ] | Buffer for steps that slipped. |
+| 109 | Wed 30 Dec 19:20 | [ ] | Buffer for steps that slipped. |
+| 110 | Thu 31 Dec 01:20 | [ ] | Final documentation: changelog, roadmap, closing this plan. |
+| 111 | Thu 31 Dec 07:20 | [ ] | Final report draft: `docs/reports/final.md`. |
+| 112 | Thu 31 Dec 13:20 | [ ] | Final report to Alex and a proposal for the next cycle. The schedule ends here. |

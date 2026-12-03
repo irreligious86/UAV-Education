@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-11-28T08:13:57+00:00",
- "head": "27b5d888",
+ "generated_at": "2026-12-03T15:20:28+00:00",
+ "head": "6c337881",
  "totals": {
   "day": "2026-11-28",
   "date": "2026-11-28T23:59:59Z",
-  "commits": 7,
+  "commits": 8,
   "modules_added": 0,
-  "modules_touched": 67,
-  "content_lines_added": 353,
-  "content_lines_removed": 339,
+  "modules_touched": 76,
+  "content_lines_added": 432,
+  "content_lines_removed": 398,
   "fc_errors": 29,
   "fc_imprecise": 60,
   "fc_nits": 65,
   "modules_total": 176,
-  "words_total": 701320,
+  "words_total": 701965,
   "diagrams_total": 383,
-  "commits_total": 316,
+  "commits_total": 317,
   "fc_errors_total": 239,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -294,16 +294,16 @@
   {
    "day": "2026-11-28",
    "date": "2026-11-28T23:59:59Z",
-   "commits": 7,
+   "commits": 8,
    "modules_added": 0,
-   "modules_touched": 67,
-   "content_lines_added": 353,
-   "content_lines_removed": 339,
+   "modules_touched": 76,
+   "content_lines_added": 432,
+   "content_lines_removed": 398,
    "fc_errors": 29,
    "fc_imprecise": 60,
    "fc_nits": 65,
    "modules_total": 176,
-   "words_total": 701320,
+   "words_total": 701965,
    "diagrams_total": 383
   }
  ],
@@ -1783,7 +1783,7 @@
    "section": "design",
    "title": "Конструктор",
    "modules": 4,
-   "words": 16374
+   "words": 16856
   },
   {
    "day": "2026-11-28",
@@ -1839,7 +1839,7 @@
    "section": "ros2",
    "title": "ROS 2",
    "modules": 6,
-   "words": 22436
+   "words": 22599
   },
   {
    "day": "2026-11-28",
@@ -2696,7 +2696,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 6,
-   "section": "tools",
+   "section": "electronics",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -3988,7 +3988,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "px4",
+   "section": "inav",
    "modules": [
     "inav-gps",
     "inav-intro",
@@ -5084,7 +5084,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "betaflight",
    "modules": [
     "bf-blackbox",
     "bf-pid",
@@ -5278,7 +5278,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "estimation",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -5358,7 +5358,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "electronics",
    "modules": [
     "ap-companion",
     "ap-ekf",
@@ -6303,7 +6303,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "px4",
+   "section": "math",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -7153,7 +7153,7 @@
    "diagram_scripts": 6,
    "task_banks": 6,
    "quiz_banks": 6,
-   "section": "companion",
+   "section": "estimation",
    "modules": [
     "comp-jetson-nano",
     "nav-indoor",
@@ -7628,7 +7628,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "px4",
    "modules": [
     "ap-intro",
     "bf-intro",
@@ -8122,7 +8122,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "math",
+   "section": "estimation",
    "modules": [
     "est-kalman",
     "math-ode-dyn"
@@ -8638,7 +8638,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "electronics",
    "modules": [
     "el-wiring",
     "est-sensors",
@@ -9772,7 +9772,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 3,
-   "section": "ros2",
+   "section": "estimation",
    "modules": [
     "est-gnss",
     "per-visual-nav",
@@ -10691,6 +10691,37 @@
    "fc_errors": 5,
    "fc_imprecise": 9,
    "fc_nits": 12,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "deepen"
+  },
+  {
+   "sha": "6c337881",
+   "date": "2026-11-28T08:14:04+00:00",
+   "day": "2026-11-28",
+   "subject": "English source text: ROS 2 and design sections (10 modules)",
+   "modules_touched": 9,
+   "content_lines_added": 79,
+   "content_lines_removed": 59,
+   "i18n_files": 35,
+   "diagram_scripts": 0,
+   "task_banks": 2,
+   "quiz_banks": 3,
+   "section": "ros2",
+   "modules": [
+    "ctl-allocation",
+    "des-sizing",
+    "des-thrust-stand",
+    "ros2-app-arch",
+    "ros2-ardupilot",
+    "ros2-basics",
+    "ros2-from-ros1",
+    "ros2-nav",
+    "ros2-px4"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "deepen"
