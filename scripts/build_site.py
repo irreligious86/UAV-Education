@@ -1679,9 +1679,23 @@ self.addEventListener("fetch", (event) => {{
   if (url.origin !== scopeUrl.origin) return;              // CDN/external: leave to the network
   event.respondWith((async () => {{
     const cache = await caches.open(VERSION);
+    // pages, scripts, styles and data: network first (revalidated past the HTTP cache), the cache only offline,
+    // so a published change (such as assets/backend-config.js) is never hidden behind a stale copy
+    if (req.mode === "navigate" || /\.(html|js|css|json|webmanifest)$/.test(url.pathname) || url.pathname.endsWith("/")) {{
+      try {{
+        const res = await fetch(req, {{ cache: "no-cache" }});
+        if (res && res.ok && url.pathname.startsWith(scopeUrl.pathname)) cache.put(req, res.clone());
+        return res;
+      }} catch (e) {{
+        const hit = await cache.match(req, {{ ignoreSearch: true }});
+        if (hit) return hit;
+        const fallback = await cache.match(toUrl("index.html"));
+        return fallback || new Response("Offline", {{ status: 503 }});
+      }}
+    }}
     const cached = await cache.match(req, {{ ignoreSearch: true }});
     if (cached) {{
-      // stale-while-revalidate: serve cache, refresh in background
+      // fonts, images, diagrams: stale-while-revalidate, serve cache, refresh in background
       event.waitUntil(fetch(req).then((res) => {{ if (res && res.ok) cache.put(req, res.clone()); }}).catch(() => {{}}));
       return cached;
     }}
