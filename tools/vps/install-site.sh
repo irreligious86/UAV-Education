@@ -20,7 +20,7 @@ if [ ! -d "$BASE/site/.git" ]; then
 fi
 curl -fsSL "$RAW/update-site.sh" -o "$BASE/update-site.sh"
 chown root:root "$BASE/update-site.sh"; chmod 755 "$BASE/update-site.sh"
-echo "site at $(git -C "$BASE/site" log -1 --format='%h %cd' --date=short)"
+echo "site at $(sudo -u uaved git -C "$BASE/site" log -1 --format='%h %cd' --date=short)"
 
 echo "== update timer"
 cat > /etc/systemd/system/uav-site-update.service <<'U'
