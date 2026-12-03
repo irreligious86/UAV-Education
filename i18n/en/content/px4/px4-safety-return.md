@@ -1,7 +1,7 @@
 ---
 id: px4-safety-return
 source: content/px4/px4-safety-return.md
-source_hash: 8b0e2ad643de
+source_hash: 89b6e4c02b4a
 title: "PX4: arming, failsafe, Return and geofence, the full matrix"
 level: L2
 readingTime: 60 min
@@ -297,7 +297,7 @@ Propellers off, the vehicle on the bench, powered from the battery.
 1. `commander check` in the QGC console prints `Preflight check: OK`, and a second call is OK too; there are no `Preflight Fail` messages in QGC and in `dmesg`, or each one is explained by the checks table.
 2. Disarmed, switch the transmitter off: after 0.5 s QGC shows a manual control loss message, and `listener failsafe_flags` shows `manual_control_signal_lost: True`; switch the transmitter on and the flag clears.
 3. Arm without props, kill switch: the motors stop at once; flip it back within 5 s and they spin again; hold it longer and it disarms. You have 11 s for all of this before the no-takeoff auto-disarm.
-4. In the field, with props, at 10 m in Position: switch the transmitter off → Hold 5 s → Return; switch the transmitter on, change the mode, and control is yours. Criterion: the times match the step 3 calculation within 1 s.
+4. Only after items 2–3 and a SITL run (`failure rc_signal off`), following the stages and site conditions in `f-safety` («Testing failsafe: four stages»). In the field, with props, at 10 m in Position: switch the transmitter off → Hold 5 s → Return; switch the transmitter on, change the mode, and control is yours. Criterion: the times match the step 3 calculation within 1 s. **Abort** — switch the transmitter on and change the mode, or Land — if Hold has not started within 2 × `COM_RC_LOSS_T` (1 s), the vehicle heads toward people or obstacles, or the battery reaches its reserve.
 
 Self-check: the lab is done when:
 - **Calculation:** the three battery threshold times match step 2 (90, 234 and 270 s, tolerance 1 s); the step 3 table was filled in without the hint, and all its actions and two times, 200.5 and 205.5 s, match (tolerance 0.2 s); the six step 4 altitudes match within 0.1 m.
