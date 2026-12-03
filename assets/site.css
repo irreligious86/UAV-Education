@@ -522,12 +522,11 @@ body[data-section] .module-body a { color: var(--sec); }
    Lessons keep a reading width (Ground Control's 880 px container); overview pages (body.page-wide:
    home, paths, reference, projects, progress, account) use more of a wide screen. */
 @media (min-width: 1200px) { .page-wide .gc-container { max-width: 1160px; } }
-/* firmware path cards: 4 paths -> 1, 2 or 4 per row by the width actually available (container query),
-   never 3 + 1, never squeezed */
+/* firmware path cards: a symmetric 2 x 2 block (Alex, 2026-12-03), one column when the available width
+   is under 520 px (container query, so it follows the real space, not the window) */
 .choose { container-type: inline-size; }
 .path-grid { grid-template-columns: 1fr; }
 @container (min-width: 520px) { .path-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@container (min-width: 1080px) { .path-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .path-card { display: flex; flex-direction: column; gap: var(--gc-space-1); }
 .path-card .gc-progress { margin-top: auto; }
 .path-card .gc-card__meta { flex-wrap: wrap; row-gap: var(--gc-space-1); }
