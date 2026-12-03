@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-03T20:17:50+00:00",
- "head": "9a1be8df",
+ "generated_at": "2026-12-03T20:25:15+00:00",
+ "head": "9779807f",
  "totals": {
   "day": "2026-12-03",
   "date": "2026-12-03T23:59:59Z",
-  "commits": 25,
+  "commits": 26,
   "modules_added": 0,
   "modules_touched": 2,
   "content_lines_added": 12,
@@ -15,7 +15,7 @@
   "modules_total": 176,
   "words_total": 702618,
   "diagrams_total": 383,
-  "commits_total": 342,
+  "commits_total": 343,
   "fc_errors_total": 239,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -309,7 +309,7 @@
   {
    "day": "2026-12-03",
    "date": "2026-12-03T23:59:59Z",
-   "commits": 25,
+   "commits": 26,
    "modules_added": 0,
    "modules_touched": 2,
    "content_lines_added": 12,
@@ -2165,7 +2165,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-cli-automation",
     "bf-failsafe",
@@ -2611,7 +2611,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-filters",
     "link-elrs"
@@ -2802,7 +2802,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 6,
-   "section": "electronics",
+   "section": "tools",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -4094,7 +4094,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "inav",
+   "section": "px4",
    "modules": [
     "inav-gps",
     "inav-intro",
@@ -4226,7 +4226,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "foundation",
    "modules": [
     "comp-esp32",
     "comp-raspberry",
@@ -4846,7 +4846,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "companion",
+   "section": "link",
    "modules": [
     "link-telemetry-radios",
     "mav-multi-vehicle"
@@ -5306,7 +5306,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "px4",
    "modules": [
     "ap-logs",
     "data-python",
@@ -5332,7 +5332,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "px4",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -6374,7 +6374,7 @@
    "diagram_scripts": 0,
    "task_banks": 3,
    "quiz_banks": 4,
-   "section": "electronics",
+   "section": "foundation",
    "modules": [
     "diag-troubleshooting",
     "el-measure",
@@ -6409,7 +6409,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "foundation",
+   "section": "math",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -7734,7 +7734,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "px4",
    "modules": [
     "ap-intro",
     "bf-intro",
@@ -8228,7 +8228,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "math",
+   "section": "estimation",
    "modules": [
     "est-kalman",
     "math-ode-dyn"
@@ -8744,7 +8744,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "link",
    "modules": [
     "el-wiring",
     "est-sensors",
@@ -9359,7 +9359,7 @@
    "diagram_scripts": 2,
    "task_banks": 2,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-custom",
     "link-elrs"
@@ -9853,7 +9853,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "companion",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -11360,6 +11360,27 @@
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "infra"
+  },
+  {
+   "sha": "9779807f",
+   "date": "2026-12-03T20:19:44+00:00",
+   "day": "2026-12-03",
+   "subject": "Settings: colour themes (Ground Control, Blue Horizon, High contrast)",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 2,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "i18n"
   }
  ]
 }

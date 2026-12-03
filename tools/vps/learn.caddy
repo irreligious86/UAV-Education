@@ -62,7 +62,10 @@ learn.voron-cloud.uk {
 		# never serve .git or other dot-files
 		@hidden path_regexp hidden /\.
 		respond @hidden 404
-		header /sw.js Cache-Control "no-cache"
+		# pages, scripts and data change with every publish: browsers and Cloudflare revalidate them,
+		# so a new page never runs with an old script (fonts and images may be cached)
+		@revalidate path / *.html *.js *.css *.json *.webmanifest
+		header @revalidate Cache-Control "no-cache"
 		file_server
 	}
 }

@@ -22,8 +22,9 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   function steps(attr) {
     // id|published|title (scripts/build_site.py path_steps_attr): every step of the path, so positions match the path page
     return (attr || "").split(";;").filter(Boolean).map(function (s) {
-      var i = s.indexOf("|"), j = s.indexOf("|", i + 1);
-      return { id: s.slice(0, i), ready: s.slice(i + 1, j) === "1", title: s.slice(j + 1) };
+      var i = s.indexOf("|"), j = s.indexOf("|", i + 1), flag = s.slice(i + 1, j);
+      if (j < 0 || (flag !== "0" && flag !== "1")) return { id: s.slice(0, i), ready: true, title: s.slice(i + 1) };   // older page: id|title
+      return { id: s.slice(0, i), ready: flag === "1", title: s.slice(j + 1) };
     });
   }
   function renderPaths(G) {

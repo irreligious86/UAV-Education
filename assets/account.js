@@ -132,6 +132,8 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   function humanError(err) {
     var m = (err && (err.message || err.error_description || String(err))) || T("неизвестная ошибка");
     if (/invalid login credentials/i.test(m)) return T("Неверная почта или пароль.");
+    if (/failed to fetch|networkerror|load failed|fetch/i.test(m)) return T("Нет связи с сервером аккаунтов. Проверь интернет и попробуй ещё раз через минуту.");
+    if (/signups? not allowed|signup.*disabled/i.test(m)) return T("Регистрация новых аккаунтов пока закрыта.");
     if (/already registered|already exists/i.test(m)) return T("Эта почта уже зарегистрирована. Войди или восстанови пароль.");
     if (/email not confirmed/i.test(m)) return T("Почта не подтверждена: открой ссылку из письма.");
     if (/database error saving new user|username/i.test(m)) return T("Имя пользователя занято или не подходит (3–32 символа: a-z, 0-9, _).");
@@ -248,12 +250,16 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     if (!a) { a = document.createElement("a"); a.id = "nav-account"; nav.appendChild(a); }
     a.href = base() + "pages/account.html";
     a.textContent = st.profile ? "👤 " + st.profile.username : T("Войти");
+    var here = function (el, page) { if (new RegExp("/pages/" + page + "\\.html$").test(location.pathname)) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current"); };
+    here(a, "account");
     var ex = document.getElementById("nav-exams");
     if (st.profile && !ex) { ex = document.createElement("a"); ex.id = "nav-exams"; ex.textContent = T("Экзамены"); ex.href = base() + "pages/exam.html"; nav.appendChild(ex); }
+    if (ex) here(ex, "exam");
     if (!st.profile && ex) ex.remove();
     var adm = document.getElementById("nav-admin");
     var staff = snapshot().isStaff;
     if (staff && !adm) { adm = document.createElement("a"); adm.id = "nav-admin"; adm.textContent = T("Админка"); adm.href = base() + "pages/admin.html"; nav.appendChild(adm); }
+    if (adm) here(adm, "admin");
     if (!staff && adm) adm.remove();
   }
 

@@ -14,6 +14,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     var el = $("[data-acc-msg]");
     el.textContent = text || "";
     el.setAttribute("data-state", state || "");
+    if (text && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
   function busy(form, on) { form.querySelectorAll("gc-button, input").forEach(function (b) { b.toggleAttribute("disabled", on); }); }
 
@@ -23,7 +24,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       e.preventDefault();
       if (!form.reportValidity()) return;
       var data = Object.fromEntries(new FormData(form).entries());
-      busy(form, true); msg("");
+      busy(form, true); msg(T("Связываюсь с сервером…"));
       Promise.resolve().then(function () { return handler(data); })
         .then(function (text) { if (text) msg(text, "ok"); })
         .catch(function (err) { msg(window.UAVAccount.humanError(err), "critical"); })

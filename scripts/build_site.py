@@ -511,7 +511,7 @@ def render_home(model: dict) -> str:
       <h2 class="gc-title" id="choose-title">{_("Как учиться")}</h2>
       <p>{_("Курс рассчитан на самостоятельное прохождение: наставника и проверяющего нет, весь процесс — на этих страницах. Цикл одного модуля: теория → практика по шагам → самопроверка по критериям в конце практики (число, лог или тест, которые ты получаешь сам) → квиз → расчётные задачи → чек-лист. Модуль отмечаешь пройденным ты сам, когда сошлись критерии и пройдены квиз и задачи. Итоговый проект пути проверяешь по его критериям готовности, автотестам и рубрике самооценки.")}</p>
       <p class="gc-muted">{_("Пути по прошивкам независимы: можно идти по нескольким параллельно в своём темпе — у каждого свой прогресс и своя кнопка «Продолжить». Общие модули засчитываются во всех путях сразу.")}</p>
-      <div class="gc-grid ref-grid">
+      <div class="gc-grid path-grid">
 {chr(10).join(render_path_card(p, model, base) for p in model["paths"])}
       </div>
       <a class="gc-card choose__tracks" href="#tracks">
@@ -1146,6 +1146,7 @@ def module_map_tag(model: dict) -> str:
 def render_account(model: dict) -> str:
     base = "../"
     body = """    <h1 class="gc-display">Аккаунт</h1>
+    <p class="acc-msg" data-acc-msg aria-live="polite"></p>
     <section class="gc-panel acc-preview" data-acc-preview hidden>
       <p><span class="gc-tag" data-state="caution">Предпросмотр</span> Аккаунты скоро заработают. Пока сервер не подключён, войти нельзя: прогресс, настройки и заметки хранятся в этом браузере и перейдут в аккаунт после регистрации.</p>
       <div class="progress-actions"><gc-button variant="secondary" data-acc-demo>Показать пример кабинета</gc-button></div>
@@ -1236,7 +1237,7 @@ def render_account(model: dict) -> str:
       <ul class="nb-list" data-acc-feedback hidden></ul>
       <p class="gc-muted" data-acc-feedback-empty>Сообщений пока нет.</p>
     </section>
-    <p class="acc-msg" data-acc-msg aria-live="polite"></p>"""
+"""
     options = "".join(f'<option value="{l["code"]}"' + (" selected" if l["code"] == i18n.lang() else "") + f'>{esc(l["name"])}</option>'
                       for l in i18n.LANGS)
     themes = "".join(f'<option value="{tid}">{esc(_(label))}</option>' for tid, label, _c in THEMES)
