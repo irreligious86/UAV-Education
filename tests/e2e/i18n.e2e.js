@@ -11,6 +11,20 @@ const FAKE = fs.readFileSync(path.join(__dirname, "fake-supabase.js"), "utf8");
 const LANGS = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "i18n", "languages.json"), "utf8")).languages;
 const tree = (code) => { const l = LANGS.find((x) => x.code === code); return l.dir ? l.dir + "/" : ""; };
 
+// a navigation started by the page's own script can be aborted and replaced by the next one
+// (language redirect); Playwright then throws ERR_ABORTED although the page ends where expected
+async function waitURL(page, want, opts) {
+  const ok = () => { const u = new URL(page.url()); return typeof want === "function" ? want(u) : want.test(page.url()); };
+  for (let i = 0; i < 4; i++) {
+    try { await page.waitForURL(want, opts); return; } catch (e) {
+      if (!/ERR_ABORTED|frame was detached/.test(e.message)) throw e;
+      await page.waitForTimeout(250);
+      if (ok()) { await page.waitForLoadState("load").catch(() => {}); return; }
+    }
+  }
+  await page.waitForURL(want, opts);
+}
+
 (async () => {
   const browser = await chromium.launch();
   const errors = [];
@@ -31,14 +45,14 @@ const tree = (code) => { const l = LANGS.find((x) => x.code === code); return l.
 
   await g.goto(`${BASE}/m/f-power.html`, { waitUntil: "networkidle" });
   const target = LANGS[1].code;
-  await Promise.all([g.waitForURL(new RegExp(`/${tree(target)}m/f-power\\.html$`)), (async () => { await g.click(".lang-switch > summary"); await g.click(`[data-lang-to="${target}"]`, { noWaitAfter: true }); })()]);
+  await Promise.all([waitURL(g, new RegExp(`/${tree(target)}m/f-power\\.html$`)), (async () => { await g.click(".lang-switch > summary"); await g.click(`[data-lang-to="${target}"]`, { noWaitAfter: true }); })()]);
   await g.goto(`${BASE}/index.html`);
-  await g.waitForURL(new RegExp(`/${tree(target)}index\\.html$`));
+  await waitURL(g, new RegExp(`/${tree(target)}index\\.html$`));
   await g.goto(`${BASE}/pages/glossary.html#top`);
-  await g.waitForURL(new RegExp(`/${tree(target)}pages/glossary\\.html#top$`));
+  await waitURL(g, new RegExp(`/${tree(target)}pages/glossary\\.html#top$`));
   ok(`a chosen language (${target}) sticks: later links to the source tree open in ${target}`);
 
-  await Promise.all([g.waitForURL((u) => !u.pathname.includes(`/${LANGS[1].dir}/`), { waitUntil: "commit" }), (async () => { await g.click(".lang-switch > summary"); await g.click(`[data-lang-to="${LANGS[0].code}"]`, { noWaitAfter: true }); })()]);
+  await Promise.all([waitURL(g, (u) => !u.pathname.includes(`/${LANGS[1].dir}/`), { waitUntil: "commit" }), (async () => { await g.click(".lang-switch > summary"); await g.click(`[data-lang-to="${LANGS[0].code}"]`, { noWaitAfter: true }); })()]);
   assert.ok(!g.url().includes(`/${LANGS[1].dir}/`), g.url());
   ok("switching back to the source language works and is remembered");
 
@@ -63,7 +77,7 @@ const tree = (code) => { const l = LANGS.find((x) => x.code === code); return l.
   await a.waitForSelector('[data-acc="user"]:not([hidden])');
   // the first login stores the language in use (the source one); now pick another in the account settings
   await a.waitForFunction(() => JSON.parse(localStorage.getItem("fake-supabase-db")).users[0].lang === "ru");
-  await Promise.all([a.waitForURL(new RegExp(`/${tree(target)}pages/account\\.html`)), a.selectOption("[data-acc-lang]", target)]);
+  await Promise.all([waitURL(a, new RegExp(`/${tree(target)}pages/account\\.html`)), a.selectOption("[data-acc-lang]", target)]);
   const stored = await a.evaluate(() => JSON.parse(localStorage.getItem("fake-supabase-db")).users[0].lang);
   assert.strictEqual(stored, target);
   ok("the account settings save the language in the profile and move the page to it");
@@ -77,9 +91,9 @@ const tree = (code) => { const l = LANGS.find((x) => x.code === code); return l.
   assert.ok(!b.url().includes(`/${LANGS[1].dir}/`), "a guest on a new device starts in the source language");
   await b.fill('[data-form="login"] [name=email]', "ola@example.org");
   await b.fill('[data-form="login"] [name=password]', "studentpass1");
-  await Promise.all([b.waitForURL(new RegExp(`/${tree(target)}pages/account\\.html`)), b.click('[data-form="login"] gc-button[type=submit]')]);
+  await Promise.all([waitURL(b, new RegExp(`/${tree(target)}pages/account\\.html`)), b.click('[data-form="login"] gc-button[type=submit]')]);
   await b.goto(`${BASE}/m/f-power.html`);
-  await b.waitForURL(new RegExp(`/${tree(target)}m/f-power\\.html`));
+  await waitURL(b, new RegExp(`/${tree(target)}m/f-power\\.html`));
   ok("on a new device the account's language is applied right after login and sticks");
 
   assert.deepStrictEqual(errors, [], "console errors: " + errors.join(" | "));
