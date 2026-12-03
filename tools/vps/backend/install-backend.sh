@@ -99,6 +99,8 @@ echo "auth: $($B/auth/auth version 2>/dev/null || cat $B/auth/VERSION)"
 echo "postgrest: $($B/bin/postgrest --version | head -1)"
 
 step "6/8 configuration and services"
+# public sign-up stays off until SMTP is configured (set-smtp.sh), so re-running this keeps that state
+SIGNUP_OFF=true; grep -q '^GOTRUE_SMTP_HOST=.\+' $ETC/smtp.env 2>/dev/null && SIGNUP_OFF=false
 cat > $ETC/auth.env <<C
 GOTRUE_API_HOST=127.0.0.1
 PORT=9999
@@ -109,7 +111,7 @@ GOTRUE_DB_MIGRATIONS_PATH=$B/auth/migrations
 GOTRUE_DB_MAX_POOL_SIZE=5
 GOTRUE_SITE_URL=https://learn.voron-cloud.uk
 GOTRUE_URI_ALLOW_LIST=https://learn.voron-cloud.uk/**,https://irreligious86.github.io/UAV-Education/**
-GOTRUE_DISABLE_SIGNUP=false
+GOTRUE_DISABLE_SIGNUP=$SIGNUP_OFF
 GOTRUE_JWT_SECRET=$JWT_SECRET
 GOTRUE_JWT_EXP=3600
 GOTRUE_JWT_AUD=authenticated

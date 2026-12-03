@@ -36,5 +36,6 @@ env = dict(l.split("=", 1) for l in open("/etc/uav-backend/smtp.env").read().spl
 s = smtplib.SMTP(sys.argv[1], int(sys.argv[2]), timeout=20); s.starttls(); s.login(env["GOTRUE_SMTP_USER"], env["GOTRUE_SMTP_PASS"]); s.quit()
 print("SMTP login ok")
 P
+sed -i 's/^GOTRUE_DISABLE_SIGNUP=.*/GOTRUE_DISABLE_SIGNUP=false/' $ETC/auth.env   # sign-up opens once mail works
 systemctl restart uav-auth; sleep 2
-systemctl is-active --quiet uav-auth && curl -fsS http://127.0.0.1:9999/health >/dev/null && echo "Auth restarted with SMTP: ok"
+systemctl is-active --quiet uav-auth && curl -fsS http://127.0.0.1:9999/health >/dev/null && echo "Auth restarted with SMTP: ok, public sign-up: on"
