@@ -33,6 +33,9 @@ the primary-source rule and have not been checked against sources.
 
 ## Rules for every slot
 
+0. Before anything else, read `docs/PLAN-INBOX.md`. Notes from Alex there override this plan:
+   apply open notes aimed at this run (or "next run"), follow every standing note, and move
+   applied one-off notes to "Done" with the slot number.
 1. One slot, one step. Open this file, take the step whose time has come. If earlier
    steps are open, do the earliest open one first; the buffers in week 4 absorb the slip.
 2. English first, from primary sources; then Russian. Ukrainian stays frozen.
