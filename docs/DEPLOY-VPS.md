@@ -11,6 +11,9 @@ do not touch this work; steps here run only when Alex is available (several need
   Neither this cloud session nor GitHub Actions runners can reach port 22.
 - The machine is small: the Koss runbook records out-of-memory kills of `sshd` with no swap.
 - The domain is registered at Cloudflare Registrar; DNS is on Cloudflare.
+- Sizing target (Alex, 2026-12-03): start with up to 200 registered users. Load is small
+  (progress sync, notes, bookmarks: a few requests per lesson); the limits are RAM next to Koss,
+  the daily mail quota of the SMTP provider and backups, not CPU or database size.
 
 ## Design
 
