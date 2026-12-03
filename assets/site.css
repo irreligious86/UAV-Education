@@ -532,3 +532,32 @@ body[data-section] .module-body a { color: var(--sec); }
 .path-card .gc-card__meta { flex-wrap: wrap; }
 /* active page in the header: Ground Control underlines it; make it unmistakable */
 .site-header .gc-nav a[aria-current="page"] { color: var(--gc-accent-hud); border-bottom-color: var(--gc-accent-hud); background: color-mix(in srgb, var(--gc-accent-hud) 10%, transparent); }
+
+/* ---------------------------------------------------------------- motion: livelier cards and links
+   Linked cards lift, glow in their section colour (or the accent) and sweep a light edge on hover and
+   keyboard focus. Everything is off for people who ask the system for reduced motion. */
+a.gc-card, .track-module a, .gc-nav a, gc-button, .gc-tag {
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background-color .18s ease, color .18s ease;
+}
+a.gc-card { position: relative; overflow: hidden; --glow: var(--sec, var(--gc-accent-hud)); }
+a.gc-card::after {               /* light sweep across the card */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--glow) 16%, transparent) 50%, transparent 65%);
+  transform: translateX(-120%); transition: transform .55s ease;
+}
+a.gc-card:hover, a.gc-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--glow);
+  box-shadow: 0 8px 22px -10px color-mix(in srgb, var(--glow) 70%, transparent), 0 0 0 1px color-mix(in srgb, var(--glow) 35%, transparent);
+}
+a.gc-card:hover::after, a.gc-card:focus-visible::after { transform: translateX(120%); }
+a.gc-card:active { transform: translateY(-1px); }
+a.gc-card:hover strong { color: var(--glow); }
+.track-module a:hover { color: var(--sec, var(--gc-accent-hud)); }
+.gc-nav a:hover { color: var(--gc-ink); background: color-mix(in srgb, var(--gc-ink) 6%, transparent); }
+.gc-progress { transition: --gc-value .6s ease; }
+@media (prefers-reduced-motion: reduce) {
+  a.gc-card, a.gc-card::after, .track-module a, .gc-nav a, gc-button, .gc-tag { transition: none; }
+  a.gc-card:hover, a.gc-card:focus-visible { transform: none; }
+  a.gc-card::after { display: none; }
+}
