@@ -52,6 +52,16 @@ the primary-source rule and have not been checked against sources.
 
 ## Schedule
 
+**Changed 2026-12-03 20:10 UTC (Alex): one step every hour instead of every 6 hours.** The slot
+numbers and the order of steps stay; the start times in the tables below are no longer binding.
+Each run first keeps the chain alive: `list_triggers` must show a "UAV plan: hourly step" task at
+about +1 h and +2 h; the run arms whichever is missing (`send_later`, same message), then does the
+earliest open step. At this pace the plan finishes in about five days; the decisions D1–D5 come up
+correspondingly earlier, and a run that reaches a decision step without an answer does the safe
+default and moves on. If usage limits pause the runs, the chain resumes from the earliest open step.
+
+Original six-hour schedule, kept for reference:
+
 Slot *n* starts at 2026-12-03 19:20 UTC + 6 h × (*n* − 1); the tables below list every start time.
 Each slot is a one-shot scheduled task that sends a message into the working session
 (`send_later`, name `UAV plan: slot n`). The scheduler accepts about ten new tasks per minute,

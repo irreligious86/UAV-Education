@@ -11,7 +11,7 @@ with the slot number and commit; standing notes stay in "Standing".
 
 ## Standing
 
-(none)
+- 2026-12-03 (Alex): run one plan step every hour, not every 6 hours. Keep the hourly chain armed (two tasks ahead) at the start of each run.
 
 ## Done
 
