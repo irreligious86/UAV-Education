@@ -165,6 +165,26 @@ THEMES = (
     ("solarized-dark", "Solarized Dark", "#002b36"),
     ("github-dark", "GitHub Dark", "#0d1117"),
 )
+# The GitHub Pages copy forwards every visitor to the server, same page, and carries this browser's study data
+# (progress, notes, bookmarks, settings, history, language) along once, in the URL fragment; the server side
+# takes it in only where it has nothing yet. Runs before anything paints.
+SITE_HOME = "https://learn.voron-cloud.uk"
+MOVE_SKIP = ["uav-student:owner", "uav-student:settings-owner", "uav-student:sync-pending", "uav-student:userdata-sync",
+             "uav-student:resumed"]
+SITE_MOVE = ("<script>/* GitHub Pages copy -> " + SITE_HOME + " (docs/DEPLOY-VPS.md) */"
+             "(function(){try{if(location.hostname!=='irreligious86.github.io')return;"
+             "var to='" + SITE_HOME + "'+location.pathname.replace(/^\\/UAV-Education/,'')+location.search,h=location.hash,"
+             "skip=" + json.dumps(MOVE_SKIP, separators=(",", ":")) + ",d={},n=0;"
+             "if(!localStorage.getItem('uav-moved')){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);"
+             "if(/^uav-/.test(k)&&skip.indexOf(k)<0&&k.indexOf('exam-draft')<0){d[k]=localStorage.getItem(k);n++}}"
+             "if(n){var p=btoa(unescape(encodeURIComponent(JSON.stringify(d))));if(p.length<1500000)h='#uav-import='+p}"
+             "localStorage.setItem('uav-moved','1')}"
+             "location.replace(to+h)}catch(e){}})();"
+             "(function(){try{var m=/^#uav-import=(.+)$/.exec(location.hash);if(!m)return;"
+             "var d=JSON.parse(decodeURIComponent(escape(atob(m[1]))));"
+             "Object.keys(d).forEach(function(k){if(/^uav-/.test(k)&&localStorage.getItem(k)===null)localStorage.setItem(k,d[k])});"
+             "history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();</script>")
+
 # set the chosen theme before anything paints (assets/account-page.js writes it)
 THEME_BOOT = ("<script>/* colour theme before first paint (account settings, assets/account-page.js) */"
               "(function(){try{var t=(JSON.parse(localStorage.getItem('uav-student:settings')||'{}')||{}).theme,"
@@ -294,6 +314,7 @@ def layout(*, title: str, base: str, body: str, active: str, description: str = 
   <link rel="icon" href="{a}assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="{a}manifest.webmanifest">
   <meta name="theme-color" content="#0b0f14">
+  {SITE_MOVE}
   {THEME_BOOT}{lang_head(a)}
   <link rel="stylesheet" href="{a}{GC}/ground-control.css">
   <link rel="stylesheet" href="{a}assets/site.css">

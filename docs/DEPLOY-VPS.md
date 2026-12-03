@@ -63,6 +63,15 @@ PostgREST, own profile visible; Caddy now routes `/auth/v1` and `/rest/v1`; publ
 422 while SMTP is missing; Koss unaffected. `assets/backend-config.js` is switched on with the public
 anon key and `signupOpen: false`, which hides the sign-up form until `set-smtp.sh` has run.
 
+## GitHub Pages forwards to the server, 2026-12-03
+
+Alex had shared the GitHub Pages address. Every page now carries a small head script (`SITE_MOVE` in
+`scripts/build_site.py`): on `irreligious86.github.io` it replaces the location with the same path on
+`https://learn.voron-cloud.uk` (query kept). On the first forward from a browser it also carries the
+visitor's study data from Pages' storage (keys `uav-*`: progress, notes, bookmarks, settings, history,
+language; not account ownership or sync state) in the URL fragment; the server-side page stores each key
+only where it has none and removes the fragment. Tested in Chromium with both hosts routed to the build.
+
 ## Steps
 
 | # | Step | Who |
