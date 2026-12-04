@@ -35,7 +35,7 @@ const SIZES = [
   { name: "tablet", width: 768, height: 1024 },
   { name: "desktop", width: 1280, height: 800 },
 ];
-const THEMES = ["dark", "solarized-dark"];
+const THEMES = ["dark", "github-light"];
 // the curriculum overview is a stand-alone page for staff with its own stylesheet, no site themes
 const NO_THEMES = new Set(["curriculum/curriculum.html"]);
 

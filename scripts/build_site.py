@@ -164,6 +164,7 @@ THEMES = (
     ("one-dark", "One Dark", "#21252b"),
     ("solarized-dark", "Solarized Dark", "#002b36"),
     ("github-dark", "GitHub Dark", "#0d1117"),
+    ("github-light", "GitHub Light — светлая", "#ffffff"),
 )
 # The GitHub Pages copy forwards every visitor to the server, same page, and carries this browser's study data
 # (progress, notes, bookmarks, settings, history, language) along once, in the URL fragment; the server side

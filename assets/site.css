@@ -589,6 +589,8 @@ a.gc-card:hover strong { color: color-mix(in srgb, var(--glow) 70%, var(--gc-ink
   --gc-signal-cyan: #8be9fd;
   --gc-signal-amber: #ffb86c;
   --gc-signal-red: #ff5555;
+  --gc-danger: #ea6b6f;
+  /* colours above adjusted from the original palette to reach 4.5:1 text contrast (scripts/check_contrast.py) */
 }
 :root[data-theme="nord"] {   /* Nord: Nord by Arctic Ice Studio, MIT, nordtheme.com */
   --gc-surface-000: #2e3440;
@@ -596,11 +598,19 @@ a.gc-card:hover strong { color: color-mix(in srgb, var(--glow) 70%, var(--gc-ink
   --gc-surface-200: #434c5e;
   --gc-line: #4c566a;
   --gc-ink: #eceff4;
-  --gc-ink-muted: #aeb7c6;
+  --gc-ink-muted: #b6becc;
   --gc-accent-hud: #88c0d0;
   --gc-signal-cyan: #8fbcbb;
   --gc-signal-amber: #ebcb8b;
-  --gc-signal-red: #bf616a;
+  --gc-signal-red: #d9a2a7;
+  --gc-danger: #f0999b;
+  --gc-success: #70c09a;
+  --uav-sec-ardupilot: #74b3ff;
+  --uav-sec-px4: #b9a1ff;
+  --uav-sec-companion: #ff8ac1;
+  --uav-sec-tools: #a3b1c9;
+  --uav-sec-ros2: #ff9275;
+  /* colours above adjusted from the original palette to reach 4.5:1 text contrast (scripts/check_contrast.py) */
 }
 :root[data-theme="tokyo-night"] {   /* Tokyo Night: Tokyo Night by enkia, MIT */
   --gc-surface-000: #16161e;
@@ -613,6 +623,8 @@ a.gc-card:hover strong { color: color-mix(in srgb, var(--glow) 70%, var(--gc-ink
   --gc-signal-cyan: #7dcfff;
   --gc-signal-amber: #e0af68;
   --gc-signal-red: #f7768e;
+  --gc-danger: #e65156;
+  /* colours above adjusted from the original palette to reach 4.5:1 text contrast (scripts/check_contrast.py) */
 }
 :root[data-theme="catppuccin-mocha"] {   /* Catppuccin Mocha: Catppuccin, MIT, catppuccin.com */
   --gc-surface-000: #181825;
@@ -625,6 +637,8 @@ a.gc-card:hover strong { color: color-mix(in srgb, var(--glow) 70%, var(--gc-ink
   --gc-signal-cyan: #89dceb;
   --gc-signal-amber: #fab387;
   --gc-signal-red: #f38ba8;
+  --gc-danger: #e7575b;
+  /* colours above adjusted from the original palette to reach 4.5:1 text contrast (scripts/check_contrast.py) */
 }
 :root[data-theme="one-dark"] {   /* One Dark: Atom One Dark, MIT */
   --gc-surface-000: #21252b;
@@ -636,7 +650,10 @@ a.gc-card:hover strong { color: color-mix(in srgb, var(--glow) 70%, var(--gc-ink
   --gc-accent-hud: #61afef;
   --gc-signal-cyan: #56b6c2;
   --gc-signal-amber: #e5c07b;
-  --gc-signal-red: #e06c75;
+  --gc-signal-red: #e2737c;
+  --gc-danger: #ea6d71;
+  --gc-success: #36a770;
+  /* colours above adjusted from the original palette to reach 4.5:1 text contrast (scripts/check_contrast.py) */
 }
 :root[data-theme="solarized-dark"] {   /* Solarized Dark: Solarized by Ethan Schoonover, MIT */
   --gc-surface-000: #002b36;
@@ -644,11 +661,14 @@ a.gc-card:hover strong { color: color-mix(in srgb, var(--glow) 70%, var(--gc-ink
   --gc-surface-200: #0b4352;
   --gc-line: #586e75;
   --gc-ink: #eee8d5;
-  --gc-ink-muted: #93a1a1;
-  --gc-accent-hud: #268bd2;
-  --gc-signal-cyan: #2aa198;
-  --gc-signal-amber: #b58900;
-  --gc-signal-red: #dc322f;
+  --gc-ink-muted: #a0acac;
+  --gc-accent-hud: #4fa1db;
+  --gc-signal-cyan: #3faaa2;
+  --gc-signal-amber: #bc951a;
+  --gc-signal-red: #e87a78;
+  --gc-danger: #ec767a;
+  --gc-success: #45ad7b;
+  /* colours above adjusted from the original palette to reach 4.5:1 text contrast (scripts/check_contrast.py) */
 }
 :root[data-theme="github-dark"] {   /* GitHub Dark: GitHub Primer, MIT */
   --gc-surface-000: #0d1117;
@@ -661,7 +681,48 @@ a.gc-card:hover strong { color: color-mix(in srgb, var(--glow) 70%, var(--gc-ink
   --gc-signal-cyan: #56d4dd;
   --gc-signal-amber: #d29922;
   --gc-signal-red: #f85149;
+  --gc-danger: #e64f54;
+  /* colours above adjusted from the original palette to reach 4.5:1 text contrast (scripts/check_contrast.py) */
 }
+
+/* ---------------------------------------------------------------- light theme (plan queue P7)
+   GitHub Light (GitHub Primer, MIT). Every text colour passes 4.5:1 on the surfaces it sits on
+   (scripts/check_contrast.py, run by publish.py); section hues are the dark-theme hues darkened just enough.
+   Rules below the token block replace the few places that assume a dark page (white overlays, heavy shadows). */
+:root[data-theme="github-light"] {
+  color-scheme: light;
+  --gc-surface-000: #ffffff;
+  --gc-surface-100: #f6f8fa;
+  --gc-surface-200: #eaeef2;
+  --gc-surface-2: #f6f8fa;
+  --gc-line: #d0d7de;
+  --gc-ink: #1f2328;
+  --gc-ink-muted: #59636e;
+  --gc-accent-hud: #0969da;
+  --gc-signal-cyan: #1b7c83;
+  --gc-signal-amber: #9a6700;
+  --gc-signal-red: #d1242f;
+  --gc-danger: #d1242f;
+  --gc-success: #1a7f37;
+  --uav-sec-foundation: #816c56;
+  --uav-sec-betaflight: #a16126;
+  --uav-sec-inav: #297c5b;
+  --uav-sec-ardupilot: #4172ad;
+  --uav-sec-px4: #7863b5;
+  --uav-sec-companion: #ab527b;
+  --uav-sec-link: #257c82;
+  --uav-sec-tools: #677183;
+  --uav-sec-electronics: #806e27;
+  --uav-sec-estimation: #47748f;
+  --uav-sec-math: #86639a;
+  --uav-sec-ros2: #a85b47;
+  --uav-sec-design: #657632;
+}
+:root[data-theme="github-light"] .lang-switch__menu a:hover,
+:root[data-theme="github-light"] .lang-switch__menu a:focus-visible { background: rgba(31, 35, 40, .06); }
+:root[data-theme="github-light"] .site-settings__panel { box-shadow: 0 8px 24px rgba(31, 35, 40, .14); }
+:root[data-theme="github-light"] .nb-panel { box-shadow: -8px 0 24px rgba(31, 35, 40, .12); }
+:root[data-theme="github-light"] .nb-dialog::backdrop { background: rgba(31, 35, 40, .35); }
 
 /* profile picture (account page, header) */
 .acc-id { display: flex; align-items: center; gap: var(--gc-space-4); }
