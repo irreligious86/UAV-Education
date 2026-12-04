@@ -50,7 +50,8 @@
           <label class="acc-check"><input type="checkbox" data-ready-only> Show only ready modules</label>
           <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> Open the course straight at the lesson where I stopped</label>
           <label class="acc-check"><input type="checkbox" data-setting="notesPanel"> Open the notes panel on lesson pages</label>
-          <p class="gc-muted site-settings__note" data-setting-saved aria-live="polite">Kept in this browser; after sign-in, in your account on every device.</p>
+          <p class="gc-muted site-settings__note guest-only">You are not signed in: settings and language are kept only in this browser. Sign in to your account and they follow you to any device.</p>
+          <p class="gc-muted site-settings__note user-only-note" data-setting-saved aria-live="polite">Settings and language are kept in your account and applied on any device after you sign in.</p>
         </div>
       </details>
     </div>
@@ -71,7 +72,7 @@
 <p>What matters is not “the best processor” but whether the firmware you need supports the board: each firmware has its own list of targets.</p>
 <h4 id="sensory" class="md-subheading">Sensors</h4>
 <ul><li><strong>Gyroscope (gyro)</strong> — angular rate on three axes. The main sensor: stabilization runs on it. It is read thousands of times a second and is sensitive to vibration.</li><li><strong>Accelerometer (accel)</strong> — acceleration; at rest it shows the direction of gravity. Needed for self-leveling modes (ANGLE) and navigation.</li><li><strong>Barometer (baro)</strong> — pressure, from which altitude. Sensitive to prop airflow and to light — it is covered with foam.</li><li><strong>Magnetometer (mag, compass)</strong> — heading. It is afraid of power wires: it is mounted on a mast together with the GPS, away from the current.</li><li><strong>GPS</strong> — position and velocity. Needed for position hold, return to home and missions.</li></ul>
-<p>Combining these sensors is the job of the state estimation filter: in ArduPilot it is the EKF (extended Kalman filter: it fuses the gyro, accelerometer, compass, GPS and baro into a single estimate of attitude, velocity and position, module <code>ap-ekf</code>), in Betaflight a simplified scheme without navigation.</p>
+<p>Combining these sensors is the job of the state estimation filter: in ArduPilot it is the EKF (extended Kalman filter: it fuses the gyro, accelerometer, compass, GPS and baro into a single estimate of attitude, velocity and position, module <code>ap-ekf</code>), in Betaflight a complementary (Mahony) attitude filter: there is no navigation EKF, although 2025.12 has altitude hold, position hold and GPS Rescue built on simpler estimators.</p>
 <h4 id="shiny" class="md-subheading">Buses</h4>
 <ul><li><strong>UART</strong> — a serial port: receiver, GPS, VTX, telemetry, companion. The wires cross over (TX → RX).</li><li><strong>I2C</strong> — a bus for several sensors (compass, external baro, display) over two wires, SDA/SCL.</li><li><strong>SPI</strong> — a fast bus inside the board: gyro, OSD, flash for logs.</li></ul>
 <h4 id="pady-na-plate" class="md-subheading">Pads on the board</h4>

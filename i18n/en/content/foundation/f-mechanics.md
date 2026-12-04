@@ -18,7 +18,7 @@ related:
 next:
   - f-aero-props
 source: content/foundation/f-mechanics.md
-source_hash: 36fb26239dd9
+source_hash: 792fc2f82bb0
 ---
 
 ## summary
@@ -44,7 +44,7 @@ This is why in Angle mode with a 60° tilt limit a drone with T/W 2:1 sinks in s
 |---|---|---|---|
 | Betaflight 2025.12.5 | `thr_corr_value` 0 (off), range 0–150; `thr_corr_angle` 800 (tenths of a degree, 1–900) | only in Angle and Horizon while armed: adds to the throttle command (scale 0–1000, 1 = 0.1 % of travel) `thr_corr_value` × the sine of the tilt relative to `thr_corr_angle` (`flight/imu.c`); the addition does not depend on throttle, and per the code at `thr_corr_angle` it is about 0.6 × `thr_corr_value` | the comment in `fc/core.c`: “40 for FPV” at an angle of 45.0° — clearly too little: at a hover throttle of 40 % a 30° bank needs about +4 % of travel, and 40 gives 1.6 %; closer — about 100 with `thr_corr_angle` 450 (course estimate: 100 × 0.41 ≈ 41 units = 4.1 %) |
 | INAV 9.1.0 | `throttle_tilt_comp_str` 0 (off), 0–100 % | in Angle and Horizon the throttle above idle is multiplied by 1 + (1/cos φ − 1) × str/100, cos φ is limited to 0.6 (about 53°) (`fc/fc_core.c`); in navigation modes the firmware enables 100 % by itself | course estimate: 50 — str 100 multiplies throttle, not thrust, and because thrust is nonlinear it overcompensates: at a hover throttle of 40 % and a 30° bank you need about 44 % throttle (curve 0.65, `f-physics`), str 100 gives 46 %, str 50 — 43 % |
-| ArduPilot 4.7 | `ATC_ANGLE_BOOST` 1 (on) | throttle × 1/cos of the **current** body tilt (`_thrust_angle_rad` from `thrust_vector_rotation_angles()`, `AC_AttitudeControl.cpp`), cos is limited from below to 0.1; above 60° the addition smoothly decreases to zero at 90° (`inverted_factor`); in Stabilize and in altitude-holding modes, not in Acro (`AC_AttitudeControl_Multi.cpp`) | leave the default |
+| ArduPilot 4.7 | `ATC_ANGLE_BOOST` 1 (on) | throttle × 1/cos of the **current** body tilt (`_thrust_angle_rad` from `thrust_vector_rotation_angles()`, `AC_AttitudeControl.cpp`), cos is limited from below to 0.1; above about 84° (cos of the tilt below 0.1) the addition is faded to zero at 90° (`inverted_factor`, `AC_AttitudeControl_Multi.cpp`); in Stabilize and in altitude-holding modes, not in Acro (the `apply_angle_boost` argument of `set_throttle_out()` in `ArduCopter/mode_stabilize.cpp` and `mode_acro.cpp`) | leave the default |
 
 Course rule: Acro 5" — don't touch it (it has no effect); Angle for a beginner, cinewhoop and filming in Angle — enable it from the starting value; ArduPilot — leave it at 1. Check: in Angle, a 30° bank with the throttle stick held still — the altitude in the log (baro or GPS) or against an object of known height holds; the aircraft sinks — raise the value (in Betaflight the addition is small: 40 at a 30° bank with `thr_corr_angle` 450 gives about 1.6 % of travel, at 45° and steeper — 2.4 %, while a 30° bank at a 40 % hover throttle needs about +4 %; hence the starting point of about 100), it climbs — lower it.
 
@@ -106,7 +106,7 @@ A table of modes and moments of inertia for your own build, cross-checked with t
   - What to do: reweigh, check against the table for your voltage, inspect the props.
 
 ## references
-- Multicopter Dynamics (equations of motion) — PX4 Autopilot documentation | https://docs.px4.io/v1.17/en/flight_stack/controller_diagrams.html | primary | A
+- Controller Diagrams (multicopter control architecture) — PX4 Autopilot documentation | https://docs.px4.io/v1.17/en/flight_stack/controller_diagrams.html | primary | A
 - Quadrotor dynamics — Beard, "Quadrotor Dynamics and Control", BYU (PDF) | https://scholarsarchive.byu.edu/facpub/1325/ | primary | A
 - Newton's laws and drag — NASA Glenn Beginner's Guide to Aeronautics | https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ | secondary | B
 - Betaflight 2025.12.5: flight/imu.c, fc/core.c (`thr_corr_value`, `thr_corr_angle`) | https://github.com/betaflight/betaflight/blob/2025.12.5/src/main/flight/imu.c | primary | A

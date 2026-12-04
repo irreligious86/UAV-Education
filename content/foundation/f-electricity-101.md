@@ -55,7 +55,7 @@ next:
 - **Диодный тест**: проверка диодов и переходов — пригодится позже.
 
 ### LiPo: правила, которые не обсуждаются
-- Напряжения на элемент: полный 4.20 В (HV — 4.35), номинал 3.7, хранение около 3.8 (3.80–3.90 по паспорту производителя, f-power), под нагрузкой предупреждение 3.5 и критический порог 3.3 (умолчания Betaflight для 4–6S; для 1S и Li-Ion пороги другие — таблица в `f-power`), ниже 3.0 — повреждение.
+- Напряжения на элемент: полный 4.20 В (HV — 4.35), номинал 3.7, хранение около 3.8 (3.80–3.90 по паспорту производителя, f-power), под нагрузкой предупреждение 3.5 и критический порог 3.3 (умолчания Betaflight `vbat_warning_cell_voltage` и `vbat_min_cell_voltage`, на банку при любом числе банок; для 1S и Li-Ion пороги другие — таблица в `f-power`), ниже 3.0 — повреждение.
 - **Заряд**: только балансным зарядником, ток ≤ 1C (4 А·ч → 4 А) если производитель не разрешает больше; в LiPo-пакете или на негорючей поверхности; не оставлять без присмотра; не заряжать холодную и горячую: порог — по паспорту пакета (у Gens Ace заряд разрешён при 10–45 °C, f-power).
 - **Хранение**: при напряжении хранения, в прохладе, не полными дольше суток — теряет ёмкость и вздувается.
 - **Повреждения**: вздутие, прокол, запах — АКБ больше не летает. Разрядить до 0 через нагрузку (разрядник или резистор; не солёная вода — процедура в `f-power`) и утилизировать по правилам. Упавший дрон → АКБ на открытое негорючее место на 30 минут.
@@ -117,7 +117,7 @@ next:
   - Что сделать: заменить мотор; проверить, не греется ли он сильнее других.
 
 ## references
-- Battery Safety — INAV documentation | https://github.com/iNavFlight/inav/blob/master/docs/Battery.md | primary | A
+- Battery Monitoring (voltage and current sensing, calibration) — INAV documentation | https://github.com/iNavFlight/inav/blob/master/docs/Battery.md | primary | A
 - LiPo Battery Basics: Safe Use — Academy of Model Aeronautics (Model Aviation) | https://www.modelaviation.com/lipo1 | secondary | B
 - Battery Monitor configuration and calibration — ArduPilot | https://ardupilot.org/copter/docs/common-power-module-configuration-in-mission-planner.html | primary | A
 

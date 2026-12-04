@@ -16,7 +16,7 @@ related:
 next:
   - bf-pid-reg-in-bf
 source: content/foundation/f-fc-sensors.md
-source_hash: 2a787a49bfe6
+source_hash: 971844100b53
 ---
 
 ## summary
@@ -39,7 +39,7 @@ What matters is not “the best processor” but whether the firmware you need s
 - **Magnetometer (mag, compass)** — heading. It is afraid of power wires: it is mounted on a mast together with the GPS, away from the current.
 - **GPS** — position and velocity. Needed for position hold, return to home and missions.
 
-Combining these sensors is the job of the state estimation filter: in ArduPilot it is the EKF (extended Kalman filter: it fuses the gyro, accelerometer, compass, GPS and baro into a single estimate of attitude, velocity and position, module `ap-ekf`), in Betaflight a simplified scheme without navigation.
+Combining these sensors is the job of the state estimation filter: in ArduPilot it is the EKF (extended Kalman filter: it fuses the gyro, accelerometer, compass, GPS and baro into a single estimate of attitude, velocity and position, module `ap-ekf`), in Betaflight a complementary (Mahony) attitude filter: there is no navigation EKF, although 2025.12 has altitude hold, position hold and GPS Rescue built on simpler estimators.
 
 ### Buses
 - **UART** — a serial port: receiver, GPS, VTX, telemetry, companion. The wires cross over (TX → RX).
@@ -70,7 +70,7 @@ Two gyros on a board (dual gyro) — averaging or selection; ArduPilot on H7 —
 - **Softserial** — a UART emulated on GPIO: up to 19200 baud, loads the processor; for SmartAudio (VTX control over a single wire, `link-vtx`)/telemetry, not for the receiver.
 
 ### What limits the choice of board
-The number of UARTs (receiver + GPS + VTX + companion = 4 minimum), a baro and compass (mandatory for INAV/ArduPilot), BEC current for the load, support of the target by the firmware you need **and its version** (ArduPilot — `hwdef`, the board description file in the source tree; Betaflight — unified target: one firmware per MCU type plus a configuration file for the specific board), size and weight, 30.5/20 mm mounting, CAN (DroneCAN — a peripheral protocol on the CAN bus: GPS, compass, ESCs; on large craft, `el-dronecan`), the number of motor/servo outputs (VTOL — 8+).
+The number of UARTs (receiver + GPS + VTX + companion = 4 minimum), a baro (needed for altitude modes) and a compass (strongly recommended for GPS navigation in INAV and ArduPilot; ArduPilot can also fly without one, taking yaw from GPS velocity), BEC current for the load, support of the target by the firmware you need **and its version** (ArduPilot — `hwdef`, the board description file in the source tree; Betaflight — unified target: one firmware per MCU type plus a configuration file for the specific board), size and weight, 30.5/20 mm mounting, CAN (DroneCAN — a peripheral protocol on the CAN bus: GPS, compass, ESCs; on large craft, `el-dronecan`), the number of motor/servo outputs (VTOL — 8+).
 
 {{diagram:fc-board-choice-tree|Board selection starts from the firmware: navigation needs a baro, a compass and at least 4 UARTs, while VTOL and large aircraft need an H7 with CAN and 8+ outputs.}}
 

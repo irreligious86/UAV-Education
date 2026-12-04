@@ -37,7 +37,7 @@ next:
 ### Двунаправленный DShot и EDT
 - **DShot** — цифровой протокол команд полётник → ESC: DShot300/600 — скорость в кбит/с; без калибровки диапазона газа, с контрольной суммой.
 - **Двунаправленный DShot (bidir)** — по тому же проводу ESC отвечает электрическими оборотами (eRPM). Это вход RPM-фильтра Betaflight и гармонического notch в ArduPilot. Обороты механические = eRPM / (число полюсов / 2), поэтому число полюсов мотора (обычно 14 для 22xx–28xx) должно быть задано в полётнике.
-- **EDT (Extended DShot Telemetry)** — в те же ответы добавляются температура, напряжение, ток и статус ESC — без отдельного провода телеметрии. Поддерживается Bluejay и AM32; включается в полётнике.
+- **EDT (Extended DShot Telemetry)** — в те же ответы могут добавляться кадры температуры, напряжения, тока, метрики нагрузки (demag) и статуса — без отдельного провода телеметрии. Что передаётся на деле, зависит от прошивки ESC: Bluejay v0.21 шлёт температуру, метрику demag и статус, но не напряжение и ток (`Modules/Scheduler.asm`); AM32 v2.22 шлёт температуру, напряжение и ток (`Src/dshot.c`). Включается в полётнике.
 
 {{lesson:bf-rpm-filter|Что Betaflight делает с eRPM: notch на гармониках, нижняя граница `rpm_filter_min_hz` для больших пропов и диагностика ошибок телеметрии.}}
 
@@ -122,7 +122,7 @@ ESC меняет напряжение на обмотке не плавно, а 
 |---|---|---|---|
 | BLHeli_S | всегда 24 кГц | нет | руководство BLHeli_S Rev16.x |
 | Bluejay 0.21 | 24, 48 или 96 кГц; задаётся при сборке — на каждую частоту свой hex, смена частоты = перепрошивка | нет: в описании 0.21 авторы называют опыты с динамической частотой «не вполне удовлетворительными», а режим 96 кГц — «практически бесполезным» | исходник v0.21.0 (`PWM_FREQ`), описание выпуска, wiki |
-| AM32 2.x | 8–144 кГц с шагом 1 кГц, по умолчанию 24 | `variable_pwm` = 1: от заданной f до 2·f — f до примерно 100 000 eRPM, 2·f выше примерно 208 000 eRPM; = 2: автоматически, около 27–29 периодов на электрический оборот в пределах примерно 36–96 кГц | исходник v2.22 (`main.c`, параметры DroneCAN); пределы — расчёт по коду |
+| AM32 2.x | 8–144 кГц с шагом 1 кГц, по умолчанию 24 | `variable_pwm` = 1: от заданной f до 2·f — f до примерно 100 000 eRPM, 2·f выше примерно 208 000 eRPM; = 2: автоматически, около 27–29 периодов на электрический оборот в пределах примерно 36–90 кГц | исходник v2.22 (`main.c`, параметры DroneCAN); пределы — расчёт по коду |
 | BLHeli_32 | диапазон задаёт производитель ESC (по Oscar Liang — от 16 до 128 кГц) | с 32.8 — нижняя и верхняя частота, рост по газу; с 32.9 — «By RPM» (верхнюю поставить на максимум); в синусном режиме отключена | руководство BLHeli_32 Rev32.x |
 
 **Разобранный пример: два мотора.** Значения L, тока и времени переключения — условные, выбраны для счёта; у своих моторов L измеряется LCR-метром между двумя фазами. Мотор А, «малый»: 1S, U = 4 В, L = 10 мкГн, ток висения 1.5 А. Мотор Б, «большой»: 6S, U = 24 В, L = 50 мкГн, ток висения 8 А. Заполнение D = 0.5, время переключения ключа 50 нс.
@@ -136,7 +136,7 @@ ESC меняет напряжение на обмотке не плавно, а 
 Проверка одной клетки: ΔI = 4 · 0.5 · 0.5 / (10·10⁻⁶ · 24 000) = 4.17 А; добавка = 4.17² / (12 · 1.5²) = 0.64. Мотору А переход 24 → 48 кГц снижает потери в меди с 1.64 до 1.16 от I²·R, то есть на 29 %, ценой 3 мВт в ключах — выигрыш очевиден. Переход 48 → 96 кГц снимает ещё 0.12 от I²·R, но мёртвое время при этом удваивается: для layout с dead time 30 (30 · 20.4 нс = 0.61 мкс) его доля растёт с 2.9 % до 5.9 % периода, а шагов газа остаётся 256. Поэтому для вупа 48 кГц — разумный предел. Мотору Б переход 24 → 48 кГц экономит 2.5 % от I²·R и добавляет 0.12 Вт в ключах. При сопротивлении обмотки в десятки мОм (`f-motors-esc`), например 50 мОм, I²·R = 8² · 0.05 = 3.2 Вт, и 2.5 % от них — 0.08 Вт: меньше, чем добавилось в ключах, поднимать частоту незачем. На полном газу D стремится к 1, пульсация исчезает, а потери переключения с ростом тока только растут.
 
 ### Настройки Bluejay: таблица по исходнику
-Значения ниже — байты EEPROM в том виде, в каком их хранит и разбирает Bluejay v0.21 (layout EEPROM 208): умолчания из `Settings/BluejaySettings.asm`, разбор — `Modules/Settings.asm`, применение — модули `Timing`, `Power`, `Scheduler`. ESC Configurator показывает те же параметры (settings), иногда в своих единицах; если число в конфигураторе не совпадает с таблицей — смотри смысл, а не цифру. Градусы тайминга — электрические.
+Значения ниже — байты EEPROM в том виде, в каком их хранит и разбирает Bluejay v0.21 (layout EEPROM 208): умолчания — `DEFAULT_PGM_*` в `src/Bluejay.asm`, разбор — `Modules/Settings.asm`, применение — модули `Timing`, `Power`, `Scheduler`. ESC Configurator показывает те же параметры (settings), иногда в своих единицах; если число в конфигураторе не совпадает с таблицей — смотри смысл, а не цифру. Градусы тайминга — электрические.
 
 | Настройка | Умолчание | Значения | Что делает по коду | Когда менять |
 |---|---|---|---|---|
@@ -230,14 +230,14 @@ AM32 2.22 хранит 192 байта настроек (`Inc/eeprom.h`) и пе�
 
 ### Полётник: что включить
 - Betaflight: `set motor_pwm_protocol = DSHOT600` (или 300 — по циклу PID и MCU, правило в `f-motors-esc`; на F405/F411/G47x с bidir прошивка сама ставит 300), `set dshot_bidir = ON`, `set motor_poles = 14`; проверка — вкладка Motors показывает RPM, ошибки DShot ≤ 1 % (`bf-rpm-filter`).
-- ArduPilot: `MOT_PWM_TYPE` — DShot300/600; `SERVO_DSHOT_ESC` — тип ESC: 1 BLHeli32/Kiss/AM32, 2 BLHeli_S/Bluejay, 3 и 4 — те же с EDT (температура, напряжение, ток в обратном канале; только если прошивка ESC умеет EDT), 0 — команды DShot (разворот, писк) не посылаются; `SERVO_BLH_BDMASK` — маска выходов с двунаправленным DShot (есть только в сборке с bidir DShot, у части плат — вариант `-bdshot`), `SERVO_BLH_POLES` — число полюсов; ESC-телеметрия видна в логе (`ESC`) и используется гармоническим notch (`INS_HNTCH_MODE = 3` — по ESC-телеметрии).
+- ArduPilot: `MOT_PWM_TYPE` — DShot300/600; `SERVO_DSHOT_ESC` — тип ESC: 1 BLHeli32/Kiss/AM32, 2 BLHeli_S/Bluejay, 3 и 4 — те же с EDT (температура, а напряжение и ток — если прошивка ESC их шлёт, в обратном канале; только если прошивка ESC умеет EDT), 0 — команды DShot (разворот, писк) не посылаются; `SERVO_BLH_BDMASK` — маска выходов с двунаправленным DShot (есть только в сборке с bidir DShot, у части плат — вариант `-bdshot`), `SERVO_BLH_POLES` — число полюсов; ESC-телеметрия видна в логе (`ESC`) и используется гармоническим notch (`INS_HNTCH_MODE = 3` — по ESC-телеметрии).
 
 {{diagram:esc-firmware-choice|Выбор прошивки ESC: 8-битный регулятор на BB21/BB51 — Bluejay вместо BLHeli_S, 32-битный — AM32 при наличии таргета, работающий BLHeli_32 можно оставить, без таргета — не прошивать.}}
 
 ### Место в системе
 
 - **Получает:** кадры DShot и запрос телеметрии от полётника (`f-motors-esc`); число полюсов мотора; таргет (layout) конкретной платы ESC.
-- **Отдаёт:** eRPM — RPM-фильтру Betaflight и гармоническому notch ArduPilot (`bf-rpm-filter`, `ap-tuning`); по EDT — температуру, напряжение и ток; частотой ШИМ и таймингом — нагрев и отклик мотора.
+- **Отдаёт:** eRPM — RPM-фильтру Betaflight и гармоническому notch ArduPilot (`bf-rpm-filter`, `ap-tuning`); по EDT — температуру (а с AM32 — ещё напряжение и ток; Bluejay их не шлёт); частотой ШИМ и таймингом — нагрев и отклик мотора.
 - **Если ошибиться здесь:** RPM-фильтр включён, а прошивка ESC не отвечает по двунаправленному DShot → флаг `DSHOT_TELEM`, аппарат не армится (`bf-arming-safety`, дерево 1 в `diag-troubleshooting`). Компенсация демагнитизации мала для большого мотора → десинк на резкой перекладке газа: мотор останавливается, срабатывает детектор аварии — а причина в настройке ESC (дерево 6 в `diag-troubleshooting`).
 
 ## practice
@@ -311,10 +311,10 @@ AM32 2.22 хранит 192 байта настроек (`Inc/eeprom.h`) и пе�
 - BLHeli_32 manual ARM Rev32.x (PWM frequency, By RPM) | https://github.com/bitdump/BLHeli/blob/master/BLHeli_32%20ARM/BLHeli_32%20manual%20ARM%20Rev32.x.pdf | primary | A
 - BLHeli_S manual SiLabs Rev16.x (motor PWM 24 kHz) | https://github.com/bitdump/BLHeli/blob/master/BLHeli_S%20SiLabs/BLHeli_S%20manual%20SiLabs%20Rev16.x.pdf | primary | A
 - Gyroflow — Supported cameras: DJI (O3/O4: ШИМ ESC 24 кГц интерферирует с опросом IMU, 48 кГц и выше) | https://docs.gyroflow.xyz/app/getting-started/supported-cameras/dji.md | primary | A
-- Bluejay source — default settings (BluejaySettings.asm) | https://github.com/bird-sanctuary/bluejay/blob/v0.21.0/src/Settings/BluejaySettings.asm | primary | A
+- Bluejay source — default settings (DEFAULT_PGM_* in src/Bluejay.asm) | https://github.com/bird-sanctuary/bluejay/blob/v0.21.0/src/Bluejay.asm | primary | A
 - Bluejay source — decode of settings (Modules/Settings.asm) | https://github.com/bird-sanctuary/bluejay/blob/v0.21.0/src/Modules/Settings.asm | primary | A
-- AM32 source — settings scaling, loadEEpromSettings (Src/main.c) | https://github.com/am32-firmware/AM32/blob/main/Src/main.c | primary | A
-- AM32 source — default_settings[] image and DroneCAN parameter table (Src/DroneCAN/DroneCAN.c) | https://github.com/am32-firmware/AM32/blob/main/Src/DroneCAN/DroneCAN.c | primary | A
+- AM32 source — settings scaling, loadEEpromSettings (Src/main.c) | https://github.com/am32-firmware/AM32/blob/v2.22/Src/main.c | primary | A
+- AM32 source — default_settings[] image and DroneCAN parameter table (Src/DroneCAN/DroneCAN.c) | https://github.com/am32-firmware/AM32/blob/v2.22/Src/DroneCAN/DroneCAN.c | primary | A
 - Betaflight 4.5 — beeper.c (DShot beacon conditions) | https://github.com/betaflight/betaflight/blob/4.5-maintenance/src/main/io/beeper.c | primary | A
 - Oscar Liang — Best BLHeli_32 settings (PWM frequency by use) | https://oscarliang.com/best-blheli-32-settings | secondary | B
 - Oscar Liang — Bluejay firmware and best settings | https://oscarliang.com/bluejay-blheli-s/ | secondary | B

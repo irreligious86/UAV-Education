@@ -19,7 +19,7 @@ related:
 next:
   - bf-rpm-filter
 source: content/foundation/f-esc-firmware.md
-source_hash: ec36721b9533
+source_hash: 98714beaaaee
 ---
 
 ## summary
@@ -39,7 +39,7 @@ The firmware name on the box tells you about the ESC's microcontroller: “BLHel
 ### Bidirectional DShot and EDT
 - **DShot** — a digital command protocol from the flight controller → ESC: DShot300/600 — the speed in kbit/s; no throttle range calibration, with a checksum.
 - **Bidirectional DShot (bidir)** — over the same wire the ESC replies with the electrical RPM (eRPM). This is the input of the Betaflight RPM filter and the ArduPilot harmonic notch. Mechanical RPM = eRPM / (number of poles / 2), so the motor's number of poles (usually 14 for 22xx–28xx) must be set in the flight controller.
-- **EDT (Extended DShot Telemetry)** — the same replies additionally carry the ESC's temperature, voltage, current and status — without a separate telemetry wire. Supported by Bluejay and AM32; enabled in the flight controller.
+- **EDT (Extended DShot Telemetry)** — the same replies can additionally carry temperature, voltage, current, a stress (demag) metric and status frames — without a separate telemetry wire. What is actually sent depends on the ESC firmware: Bluejay v0.21 sends temperature, the demag metric and status, but no voltage or current (`Modules/Scheduler.asm`); AM32 v2.22 sends temperature, voltage and current (`Src/dshot.c`). Enabled in the flight controller.
 
 {{lesson:bf-rpm-filter|What Betaflight does with eRPM: notches on the harmonics, the lower limit `rpm_filter_min_hz` for large props, and diagnosing telemetry errors.}}
 
@@ -124,7 +124,7 @@ The bottom line: a high frequency improves smoothness, a low one — the sharpne
 |---|---|---|---|
 | BLHeli_S | always 24 kHz | no | BLHeli_S manual Rev16.x |
 | Bluejay 0.21 | 24, 48 or 96 kHz; set at build time — a separate hex for each frequency, changing the frequency = reflashing | no: in the 0.21 description the authors call their experiments with a dynamic frequency “not entirely satisfactory”, and the 96 kHz mode “practically useless” | source v0.21.0 (`PWM_FREQ`), release notes, wiki |
-| AM32 2.x | 8–144 kHz in 1 kHz steps, default 24 | `variable_pwm` = 1: from the set f to 2·f — f up to about 100,000 eRPM, 2·f above about 208,000 eRPM; = 2: automatic, about 27–29 periods per electrical revolution within about 36–96 kHz | source v2.22 (`main.c`, DroneCAN parameters); the limits — calculated from the code |
+| AM32 2.x | 8–144 kHz in 1 kHz steps, default 24 | `variable_pwm` = 1: from the set f to 2·f — f up to about 100,000 eRPM, 2·f above about 208,000 eRPM; = 2: automatic, about 27–29 periods per electrical revolution within about 36–90 kHz | source v2.22 (`main.c`, DroneCAN parameters); the limits — calculated from the code |
 | BLHeli_32 | the range is set by the ESC manufacturer (per Oscar Liang — from 16 to 128 kHz) | from 32.8 — a low and a high frequency, rising with throttle; from 32.9 — “By RPM” (set the high one to maximum); disabled in sine mode | BLHeli_32 manual Rev32.x |
 
 **Worked example: two motors.** The values of L, current and switching time are illustrative, chosen for the calculation; for your own motors L is measured with an LCR meter between two phases. Motor A, “small”: 1S, U = 4 V, L = 10 µH, hover current 1.5 A. Motor B, “large”: 6S, U = 24 V, L = 50 µH, hover current 8 A. Duty cycle D = 0.5, switch transition time 50 ns.
@@ -138,7 +138,7 @@ The bottom line: a high frequency improves smoothness, a low one — the sharpne
 Checking one cell: ΔI = 4 · 0.5 · 0.5 / (10·10⁻⁶ · 24,000) = 4.17 A; the addition = 4.17² / (12 · 1.5²) = 0.64. For motor A, going 24 → 48 kHz reduces the copper losses from 1.64 to 1.16 of I²·R, i.e. by 29 %, at the cost of 3 mW in the switches — the gain is obvious. Going 48 → 96 kHz removes another 0.12 of I²·R, but the dead time doubles: for a layout with dead time 30 (30 · 20.4 ns = 0.61 µs) its share grows from 2.9 % to 5.9 % of the period, and 256 throttle steps remain. That is why 48 kHz is a sensible limit for a whoop. For motor B, going 24 → 48 kHz saves 2.5 % of I²·R and adds 0.12 W in the switches. With a winding resistance of tens of mΩ (`f-motors-esc`), for example 50 mΩ, I²·R = 8² · 0.05 = 3.2 W, and 2.5 % of that is 0.08 W: less than was added in the switches, so there is no point in raising the frequency. At full throttle D tends to 1, the ripple disappears, and the switching losses only grow with current.
 
 ### Bluejay settings: a table from the source code
-The values below are the EEPROM bytes as Bluejay v0.21 (EEPROM layout 208) stores and parses them: the defaults from `Settings/BluejaySettings.asm`, the parsing — `Modules/Settings.asm`, the application — the `Timing`, `Power`, `Scheduler` modules. ESC Configurator shows the same parameters (settings), sometimes in its own units; if a number in the configurator does not match the table — look at the meaning, not the digit. Timing degrees are electrical.
+The values below are the EEPROM bytes as Bluejay v0.21 (EEPROM layout 208) stores and parses them: the defaults are `DEFAULT_PGM_*` in `src/Bluejay.asm`, the parsing — `Modules/Settings.asm`, the application — the `Timing`, `Power`, `Scheduler` modules. ESC Configurator shows the same parameters (settings), sometimes in its own units; if a number in the configurator does not match the table — look at the meaning, not the digit. Timing degrees are electrical.
 
 | Setting | Default | Values | What it does per the code | When to change |
 |---|---|---|---|---|
@@ -232,14 +232,14 @@ If the battery flew off or came unclipped, everything goes silent: the ESC has n
 
 ### The flight controller: what to enable
 - Betaflight: `set motor_pwm_protocol = DSHOT600` (or 300 — depending on the PID loop and the MCU, the rule is in `f-motors-esc`; on F405/F411/G47x with bidir the firmware itself sets 300), `set dshot_bidir = ON`, `set motor_poles = 14`; check — the Motors tab shows RPM, DShot errors ≤ 1 % (`bf-rpm-filter`).
-- ArduPilot: `MOT_PWM_TYPE` — DShot300/600; `SERVO_DSHOT_ESC` — the ESC type: 1 BLHeli32/Kiss/AM32, 2 BLHeli_S/Bluejay, 3 and 4 — the same with EDT (temperature, voltage, current in the return channel; only if the ESC firmware supports EDT), 0 — DShot commands (reversal, beeping) are not sent; `SERVO_BLH_BDMASK` — the mask of outputs with bidirectional DShot (it exists only in a build with bidir DShot, for some boards — the `-bdshot` variant), `SERVO_BLH_POLES` — the number of poles; ESC telemetry is visible in the log (`ESC`) and is used by the harmonic notch (`INS_HNTCH_MODE = 3` — by ESC telemetry).
+- ArduPilot: `MOT_PWM_TYPE` — DShot300/600; `SERVO_DSHOT_ESC` — the ESC type: 1 BLHeli32/Kiss/AM32, 2 BLHeli_S/Bluejay, 3 and 4 — the same with EDT (temperature, and voltage and current where the ESC firmware sends them, in the return channel; only if the ESC firmware supports EDT), 0 — DShot commands (reversal, beeping) are not sent; `SERVO_BLH_BDMASK` — the mask of outputs with bidirectional DShot (it exists only in a build with bidir DShot, for some boards — the `-bdshot` variant), `SERVO_BLH_POLES` — the number of poles; ESC telemetry is visible in the log (`ESC`) and is used by the harmonic notch (`INS_HNTCH_MODE = 3` — by ESC telemetry).
 
 {{diagram:esc-firmware-choice|Choosing ESC firmware: an 8-bit ESC on BB21/BB51 — Bluejay instead of BLHeli_S, a 32-bit one — AM32 if there is a target, a working BLHeli_32 can be left as it is, with no target — don't flash.}}
 
 ### Place in the system
 
 - **Receives:** DShot frames and the telemetry request from the flight controller (`f-motors-esc`); the motor's number of poles; the target (layout) of the specific ESC board.
-- **Provides:** eRPM — to the Betaflight RPM filter and the ArduPilot harmonic notch (`bf-rpm-filter`, `ap-tuning`); via EDT — temperature, voltage and current; via the PWM frequency and timing — the motor's heating and response.
+- **Provides:** eRPM — to the Betaflight RPM filter and the ArduPilot harmonic notch (`bf-rpm-filter`, `ap-tuning`); via EDT — temperature (and, with AM32, voltage and current; Bluejay sends none); via the PWM frequency and timing — the motor's heating and response.
 - **If you get it wrong here:** the RPM filter is enabled, but the ESC firmware does not reply over bidirectional DShot → the `DSHOT_TELEM` flag, the aircraft won't arm (`bf-arming-safety`, tree 1 in `diag-troubleshooting`). The demagnetization compensation is too small for a large motor → a desync on a sharp throttle change: the motor stops, the crash detector triggers — while the cause is in the ESC settings (tree 6 in `diag-troubleshooting`).
 
 ## practice
@@ -313,10 +313,10 @@ Self-check: the lab is done when the ESC table is filled in for every ESC (firmw
 - BLHeli_32 manual ARM Rev32.x (PWM frequency, By RPM) | https://github.com/bitdump/BLHeli/blob/master/BLHeli_32%20ARM/BLHeli_32%20manual%20ARM%20Rev32.x.pdf | primary | A
 - BLHeli_S manual SiLabs Rev16.x (motor PWM 24 kHz) | https://github.com/bitdump/BLHeli/blob/master/BLHeli_S%20SiLabs/BLHeli_S%20manual%20SiLabs%20Rev16.x.pdf | primary | A
 - Gyroflow — Supported cameras: DJI (O3/O4: a 24 kHz ESC PWM interferes with IMU sampling, 48 kHz and higher) | https://docs.gyroflow.xyz/app/getting-started/supported-cameras/dji.md | primary | A
-- Bluejay source — default settings (BluejaySettings.asm) | https://github.com/bird-sanctuary/bluejay/blob/v0.21.0/src/Settings/BluejaySettings.asm | primary | A
+- Bluejay source — default settings (DEFAULT_PGM_* in src/Bluejay.asm) | https://github.com/bird-sanctuary/bluejay/blob/v0.21.0/src/Bluejay.asm | primary | A
 - Bluejay source — decode of settings (Modules/Settings.asm) | https://github.com/bird-sanctuary/bluejay/blob/v0.21.0/src/Modules/Settings.asm | primary | A
-- AM32 source — settings scaling, loadEEpromSettings (Src/main.c) | https://github.com/am32-firmware/AM32/blob/main/Src/main.c | primary | A
-- AM32 source — default_settings[] image and DroneCAN parameter table (Src/DroneCAN/DroneCAN.c) | https://github.com/am32-firmware/AM32/blob/main/Src/DroneCAN/DroneCAN.c | primary | A
+- AM32 source — settings scaling, loadEEpromSettings (Src/main.c) | https://github.com/am32-firmware/AM32/blob/v2.22/Src/main.c | primary | A
+- AM32 source — default_settings[] image and DroneCAN parameter table (Src/DroneCAN/DroneCAN.c) | https://github.com/am32-firmware/AM32/blob/v2.22/Src/DroneCAN/DroneCAN.c | primary | A
 - Betaflight 4.5 — beeper.c (DShot beacon conditions) | https://github.com/betaflight/betaflight/blob/4.5-maintenance/src/main/io/beeper.c | primary | A
 - Oscar Liang — Best BLHeli_32 settings (PWM frequency by use) | https://oscarliang.com/best-blheli-32-settings | secondary | B
 - Oscar Liang — Bluejay firmware and best settings | https://oscarliang.com/bluejay-blheli-s/ | secondary | B

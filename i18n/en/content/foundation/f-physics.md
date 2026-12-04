@@ -15,7 +15,7 @@ related:
 next:
   - f-power
 source: content/foundation/f-physics.md
-source_hash: 05a45a7f3631
+source_hash: b3a288b7a634
 ---
 
 ## summary
@@ -40,7 +40,7 @@ At T/W 2:1 hover takes half the thrust — that is about 65–71 % throttle (sub
 
 The arithmetic for T/W 2.5: f = 1 / 2.5 = 0.40; by the square law u = √0.40 = 0.63; by the 0.65 curve: u = (−0.35 + √(0.35² + 4 · 0.65 · 0.40)) / (2 · 0.65) = (−0.35 + √1.1625) / 1.3 = (−0.35 + 1.078) / 1.3 = 0.56. The hover throttle is 56–63 %, even though only 40 % of the thrust is needed.
 
-**What number the firmware shows.** Betaflight and INAV show the throttle u (`rcCommand[3]`, the average `motor`). ArduPilot (`MOT_THST_HOVER`, `CTUN.ThO`) and PX4 (`MPC_THR_HOVER`) show the thrust fraction f before linearization, i.e. ≈ 1 / (T/W) (`ap-setup-scratch`, `px4-setup-scratch`). 0.40 in ArduPilot and 40 % in Betaflight are different quantities.
+**What number the firmware shows.** Betaflight and INAV show the throttle u (`rcCommand[3]`, the average `motor`). ArduPilot (`MOT_THST_HOVER`, `CTUN.ThO`) shows the thrust fraction f before linearization, i.e. ≈ 1 / (T/W) (`ap-setup-scratch`). PX4's `MPC_THR_HOVER` is that fraction only when the thrust curve `THR_MDL_FAC` is calibrated; with the default `THR_MDL_FAC` = 0 the mapping is linear and the value is close to the throttle u (`px4-setup-scratch`). 0.40 in ArduPilot and 40 % in Betaflight are different quantities.
 
 | T/W | Thrust fraction f (ArduPilot, PX4) | Throttle on the 0.65 curve | Throttle by the square law |
 |---|---|---|---|

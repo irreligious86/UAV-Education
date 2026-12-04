@@ -812,3 +812,4 @@ html[data-auth="guest"] [data-path-continue] { display: none !important; }
 .acc-avatar-preset { width: 44px; height: 44px; padding: 0; border: 2px solid var(--gc-line); border-radius: 50%; overflow: hidden; cursor: pointer; background: none; }
 .acc-avatar-preset canvas { display: block; width: 100%; height: 100%; }
 .acc-avatar-preset:hover, .acc-avatar-preset:focus-visible { border-color: var(--gc-accent-hud); outline: none; }
+html[data-auth="guest"] .user-only-note { display: none !important; }

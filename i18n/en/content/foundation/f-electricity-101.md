@@ -18,7 +18,7 @@ related:
 next:
   - f-power
 source: content/foundation/f-electricity-101.md
-source_hash: 2cf7c6692e0b
+source_hash: f8101267bd07
 ---
 
 ## summary
@@ -57,7 +57,7 @@ Capacity in Ah (or mAh) — how much current for how many hours. Energy Wh = Ah 
 - **Diode test**: checks diodes and junctions — will be useful later.
 
 ### LiPo: rules that are not up for discussion
-- Per-cell voltages: full 4.20 V (HV — 4.35), nominal 3.7, storage about 3.8 (3.80–3.90 per the manufacturer's datasheet, f-power), under load warning at 3.5 and critical threshold at 3.3 (Betaflight defaults for 4–6S; for 1S and Li-Ion the thresholds differ — table in `f-power`), below 3.0 — damage.
+- Per-cell voltages: full 4.20 V (HV — 4.35), nominal 3.7, storage about 3.8 (3.80–3.90 per the manufacturer's datasheet, f-power), under load warning at 3.5 and critical threshold at 3.3 (Betaflight defaults `vbat_warning_cell_voltage` and `vbat_min_cell_voltage`, per cell for any cell count; for 1S and Li-Ion the thresholds differ — table in `f-power`), below 3.0 — damage.
 - **Charging**: only with a balance charger, current ≤ 1C (4 Ah → 4 A) unless the manufacturer allows more; in a LiPo bag or on a non-flammable surface; never leave it unattended; do not charge it cold or hot: the limit is per the pack's datasheet (Gens Ace allows charging at 10–45 °C, f-power).
 - **Storage**: at storage voltage, somewhere cool, not full for longer than a day — it loses capacity and swells.
 - **Damage**: swelling, a puncture, a smell — the battery never flies again. Discharge it to 0 through a load (a discharger or a resistor; not salt water — procedure in `f-power`) and dispose of it properly. A crashed drone → the battery goes to an open, non-flammable spot for 30 minutes.
@@ -119,7 +119,7 @@ Self-check: the lab is done when the voltages of each cell and of the BEC output
   - What to do: replace the motor; check whether it heats up more than the others.
 
 ## references
-- Battery Safety — INAV documentation | https://github.com/iNavFlight/inav/blob/master/docs/Battery.md | primary | A
+- Battery Monitoring (voltage and current sensing, calibration) — INAV documentation | https://github.com/iNavFlight/inav/blob/master/docs/Battery.md | primary | A
 - LiPo Battery Basics: Safe Use — Academy of Model Aeronautics (Model Aviation) | https://www.modelaviation.com/lipo1 | secondary | B
 - Battery Monitor configuration and calibration — ArduPilot | https://ardupilot.org/copter/docs/common-power-module-configuration-in-mission-planner.html | primary | A
 

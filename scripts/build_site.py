@@ -232,7 +232,8 @@ def lang_switch(base: str = "") -> str:
           <label class="acc-check"><input type="checkbox" data-ready-only> {_("Показывать только готовые модули")}</label>
           <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> {_("Открывать курс сразу на уроке, где я остановился")}</label>
           <label class="acc-check"><input type="checkbox" data-setting="notesPanel"> {_("Открывать панель конспекта на странице урока")}</label>
-          <p class="gc-muted site-settings__note" data-setting-saved aria-live="polite">{_("Хранятся в этом браузере; после входа — в аккаунте, на всех устройствах.")}</p>
+          <p class="gc-muted site-settings__note guest-only">{_("Ты без аккаунта: настройки и язык хранятся только в этом браузере. Войди в кабинет — и они будут с тобой на любом устройстве.")}</p>
+          <p class="gc-muted site-settings__note user-only-note" data-setting-saved aria-live="polite">{_("Настройки и язык хранятся в твоём аккаунте и применяются на любом устройстве после входа.")}</p>
         </div>
       </details>"""
 
