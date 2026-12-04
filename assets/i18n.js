@@ -29,6 +29,8 @@
   // Switch: remember, tell the account (if signed in), go to the same page in that language.
   function switchTo(code) {
     remember(code);
+    // signed in, the profile may not be loaded yet: leave the choice for assets/account.js to save (applyLanguage)
+    try { localStorage.setItem("uav-lang-pending", code + "|" + Date.now()); } catch (e) { /* storage off */ }
     var go = function () { var u = urlFor(code); if (u && code !== lang) location.href = u + location.search.replace(/[?&]lang=keep\b/, "") + location.hash; };
     if (window.UAVAccount && window.UAVAccount.setLanguage) {
       window.UAVAccount.setLanguage(code).then(go, go);

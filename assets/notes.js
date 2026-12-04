@@ -342,10 +342,47 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       if (!shown.length) {
         list.append(el("li", { class: "gc-muted" }, rows.length ? T("Ничего не нашлось.") : kind === "notes"
           ? T("Конспектов пока нет: на странице урока нажми «✎ Конспект» или ✎ у заголовка раздела.")
-          : T("Закладок пока нет: на странице урока нажми «☆ В закладки» или ☆ у заголовка раздела.")));
+          : T("Закладок пока нет: на странице урока нажми «☆ В закладки»; раздел урока отмечается звёздочкой, которая появляется у его заголовка при наведении.")));
+        return;
+      }
+      if (kind === "bookmarks") {   // one row per lesson; its bookmarked sections sit inside the row
+        var groups = [], by = {};
+        shown.forEach(function (r) { if (!by[r.m]) { by[r.m] = []; groups.push(by[r.m]); } by[r.m].push(r); });
+        groups.forEach(function (g) { list.append(lessonItem(g, info(g[0]))); });
         return;
       }
       shown.forEach(function (r) { list.append(item(r, info(r))); });
+    }
+
+    function lessonItem(rows, i) {
+      var li = el("li", { class: "nb-item" });
+      if (i.s) li.setAttribute("data-section", i.s);
+      var head = el("div", { class: "nb-item__head" });
+      head.append(el("a", { href: base() + i.u }, i.t));
+      if (i.st && !compact) head.append(el("span", { class: "gc-tag sec-chip" }, i.st));
+      head.append(el("span", { class: "gc-muted nb-when" }, when(Math.max.apply(null, rows.map(function (r) { return r.at || 0; })))));
+      li.append(head);
+      var secs = rows.filter(function (r) { return r.a; });
+      if (secs.length) {
+        var line = el("div", { class: "nb-item__secs" });
+        secs.forEach(function (r) {
+          var chip = el("span", { class: "nb-sec" });
+          chip.append(el("a", { href: base() + i.u + "#" + encodeURIComponent(r.a) }, r.label || r.a));
+          if (!compact) {
+            var x = el("button", { type: "button", class: "nb-sec__x", "aria-label": T("Убрать закладку") + " «" + (r.label || r.a) + "» — " + i.t }, "×");
+            x.addEventListener("click", function () { store.remove(r.m, r.a); draw(); });
+            chip.append(x);
+          }
+          line.append(chip);
+        });
+        li.append(line);
+      }
+      if (compact) return li;
+      var row = el("div", { class: "nb-item__tools" });
+      var del = el("button", { type: "button", class: "gc-tag", "aria-label": T("Убрать закладку") + " — " + i.t }, T("убрать"));
+      del.addEventListener("click", function () { rows.forEach(function (r) { store.remove(r.m, r.a); }); draw(); });
+      row.append(del); li.append(row);
+      return li;
     }
 
     function item(r, i) {

@@ -43,11 +43,13 @@ const NOTES = "uav-student:notes:v1", MARKS = "uav-student:bookmarks:v1";
     // bookmarks: lesson + one section
     await p.click(".nb-mark");
     assert.strictEqual(await p.getAttribute(".nb-mark", "aria-pressed"), "true");
-    const secBtn = p.locator(".module-body h2 [data-nb-mark]").nth(1);
+    assert.strictEqual(await p.locator(".module-body h2 [data-nb-mark]:visible").count(), 0, "part headings (h2) carry no star: the lesson button covers them");
+    await p.locator(".module-body h4.md-subheading").nth(1).hover();   // the star of a section shows on hover or focus
+    const secBtn = p.locator(".module-body h4.md-subheading [data-nb-mark]").nth(1);
     await secBtn.click();
     assert.strictEqual(await secBtn.getAttribute("aria-pressed"), "true");
     const marks = await ls(p, MARKS);
-    assert.deepStrictEqual(Object.keys(marks).sort(), ["bf-pid#", "bf-pid#" + (await p.locator(".module-body h2").nth(1).getAttribute("id"))].sort());
+    assert.deepStrictEqual(Object.keys(marks).sort(), ["bf-pid#", "bf-pid#" + (await p.locator(".module-body h4.md-subheading").nth(1).getAttribute("id"))].sort());
     ok(`${width}px: bookmark the lesson and a section`);
 
     // notes panel: whole lesson, autosave, counter near the limit, Escape returns focus
@@ -68,7 +70,7 @@ const NOTES = "uav-student:notes:v1", MARKS = "uav-student:bookmarks:v1";
     assert.strictEqual(await p.evaluate(() => document.activeElement.getAttribute("aria-controls")), "nb-panel");
     assert.strictEqual((await ls(p, NOTES))["bf-pid#"].body, "PID: P first, then D.", "closing flushes the pending save");
     // headings carry only a bookmark button; the note marker appears only on a section that already has a note
-    assert.strictEqual(await p.locator(".module-body h2 .nb-tools button:visible").count(), await p.locator(".module-body h2").count(), "one visible button per heading");
+    assert.strictEqual(await p.locator(".module-body h4.md-subheading .nb-tools button:visible").count(), await p.locator(".module-body h4.md-subheading").count(), "one button per section heading");
     const noteBtn = p.locator(".module-body h2 [data-nb-note]").nth(2);
     const anchor = await p.locator(".module-body h2").nth(2).getAttribute("id");
     assert.ok(await noteBtn.isHidden(), "no note marker without a note");
@@ -98,7 +100,8 @@ const NOTES = "uav-student:notes:v1", MARKS = "uav-student:bookmarks:v1";
 
     // progress page: lists, search, section filter, edit in place, delete, export
     await p.goto(`${BASE}/pages/progress.html#notes`, { waitUntil: "networkidle" });
-    assert.strictEqual(await p.locator('[data-nb-list="bookmarks"] .nb-item').count(), 2);
+    assert.strictEqual(await p.locator('[data-nb-list="bookmarks"] .nb-item').count(), 1, "one row per lesson");
+    assert.strictEqual(await p.locator('[data-nb-list="bookmarks"] .nb-item .nb-sec').count(), 1, "its bookmarked section sits inside the row");
     assert.strictEqual(await p.locator('[data-nb-list="notes"] .nb-item').count(), 2);
     assert.ok((await p.locator('[data-nb-list="notes"] select option').count()) >= 2, "section filter lists the sections present");
     await p.fill('[data-nb-list="notes"] input[type=search]', "temperature");
@@ -114,7 +117,8 @@ const NOTES = "uav-student:notes:v1", MARKS = "uav-student:bookmarks:v1";
     assert.match(dl.suggestedFilename(), /^uav-notes-\d{4}-\d\d-\d\d\.md$/);
     assert.match(text, /### .+\nPID: P first, then D, then I\./);
     assert.ok(!/^#{1,2} /m.test(text), "only ### headings in the export");
-    await p.locator('[data-nb-list="bookmarks"] .nb-item button', { hasText: "убрать" }).first().click();
+    await p.locator('[data-nb-list="bookmarks"] .nb-sec__x').first().click();
+    assert.strictEqual(await p.locator('[data-nb-list="bookmarks"] .nb-item .nb-sec').count(), 0, "× removes the section bookmark only");
     assert.strictEqual(await p.locator('[data-nb-list="bookmarks"] .nb-item').count(), 1);
     await noSideScroll(p, width, "progress page");
     await p.screenshot({ path: path.join(process.env.SHOTS || "/tmp", `notes-progress-${width}.png`), fullPage: false });

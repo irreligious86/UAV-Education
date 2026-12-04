@@ -438,9 +438,18 @@ body[data-section] .module-body a { color: var(--sec); }
 .nb-bar button.gc-tag { cursor: pointer; }
 .nb-mark[aria-pressed="true"] { color: var(--sec, var(--gc-accent-hud)); border-color: var(--sec, var(--gc-accent-hud)); }
 .nb-bar__msg { flex-basis: 100%; min-height: 0; }
-.nb-tools { display: inline-flex; gap: 2px; margin-left: var(--gc-space-2); vertical-align: middle; opacity: .35; transition: opacity .15s; }
-:is(h2, h3, h4):hover > .nb-tools, .nb-tools:focus-within { opacity: 1; }
-@media (hover: none) { .nb-tools { opacity: .75; } }
+/* section bookmark: no star until the pointer or the keyboard is on the heading; a set bookmark stays visible.
+   The lesson itself is bookmarked with the button under its title, so the big part headings (h2) carry no star. */
+.nb-tools { display: inline-flex; gap: 2px; margin-left: var(--gc-space-2); vertical-align: middle; opacity: 0; transition: opacity .15s; }
+:is(h2, h3, h4):hover > .nb-tools, .nb-tools:focus-within, .nb-tools:has([aria-pressed="true"], [data-nb-note]:not([hidden])) { opacity: 1; }
+@media (hover: none) { .nb-tools { opacity: .45; } }
+h2 > .nb-tools [data-nb-mark]:not([aria-pressed="true"]) { display: none; }
+.nb-item__secs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.nb-sec { display: inline-flex; align-items: center; gap: 2px; font-size: 13px; padding: 1px 4px 1px 8px; border: 1px solid var(--gc-line); border-radius: 999px; }
+.nb-sec a { text-decoration: none; }
+.nb-sec a:hover { text-decoration: underline; }
+.nb-sec__x { border: 0; background: none; color: var(--gc-ink-muted); cursor: pointer; font: 15px/1 var(--gc-font-sans); padding: 2px 4px; border-radius: 50%; }
+.nb-sec__x:hover, .nb-sec__x:focus-visible { color: var(--gc-signal-red); outline: none; }
 .nb-tool { font: 14px/1 var(--gc-font-sans); color: var(--gc-ink-muted); background: none; border: 1px solid transparent;
   border-radius: var(--gc-radius-sm); min-width: 30px; min-height: 30px; padding: 0 4px; cursor: pointer; }
 .nb-tool:hover, .nb-tool:focus-visible { border-color: var(--gc-line); color: var(--gc-ink); }

@@ -103,6 +103,16 @@ async function waitURL(page, want, opts) {
   assert.strictEqual(await b.getAttribute("html", "data-theme"), "github-light", "the account's colour theme follows to the new device");
   ok("on a new device the account's language and colour theme are applied right after login and stick");
 
+  // a language picked in the header before the profile has loaded must win, not bounce back (Alex, 2026-12-04):
+  // the page arrives in the new language with the choice still unsaved in the profile
+  const other = LANGS.find((l) => l.code !== target).code;
+  await b.evaluate((c) => { localStorage.setItem("uav-lang", c); localStorage.setItem("uav-lang-pending", c + "|" + Date.now()); }, other);
+  await b.goto(`${BASE}/${tree(other)}m/f-power.html`, { waitUntil: "networkidle" });
+  await b.waitForFunction((c) => JSON.parse(localStorage.getItem("fake-supabase-db")).users[0].lang === c, other, { timeout: 10000 });
+  await b.waitForTimeout(500);
+  assert.strictEqual(await b.getAttribute("html", "data-lang"), other, "the page stays in the language just chosen");
+  ok("a language chosen before the profile loads is saved to the account instead of being reverted");
+
   assert.deepStrictEqual(errors, [], "console errors: " + errors.join(" | "));
   ok("no console errors");
   await browser.close();

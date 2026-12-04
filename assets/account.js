@@ -225,6 +225,14 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   function applyLanguage() {
     var I = window.UAVI18N, p = st.profile;
     if (!I || !p) return;
+    // a language picked in the header while the profile was still loading (or while signed out a moment ago)
+    // is the newest wish: save it to the profile instead of jumping back to the stored one
+    var pending = null;
+    try {
+      var raw = (localStorage.getItem("uav-lang-pending") || "").split("|"); localStorage.removeItem("uav-lang-pending");
+      if (raw[0] && Date.now() - Number(raw[1]) < 120000) pending = raw[0];   // only a choice made just now
+    } catch (e) { /* storage off */ }
+    if (pending && pending !== p.lang && I.urlFor(pending)) { I.remember(pending); setLanguage(pending); if (pending === I.lang) return; p = st.profile; }
     if (!p.lang) { setLanguage(I.chosen() || I.lang); return; }
     I.remember(p.lang);
     if (p.lang !== I.lang) { var u = I.urlFor(p.lang); if (u) location.replace(u + location.search + location.hash); }

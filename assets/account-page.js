@@ -97,6 +97,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     var sync = $("[data-acc-sync]");
     sync.textContent = SYNC[s.sync] || s.sync;
     sync.setAttribute("data-state", s.sync === "saved" ? "ok" : s.sync === "offline" ? "caution" : "");
+    var again = $("[data-acc-sync-now]"); if (again) again.hidden = !(s.sync === "offline" || s.sync === "error");   // saving is automatic; the button appears only when it failed
     $("[data-acc-admin]").hidden = !s.isStaff;
     loadGroups(s);
     loadFeedback(s);

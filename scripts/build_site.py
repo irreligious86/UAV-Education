@@ -1270,7 +1270,7 @@ def render_account(model: dict) -> str:
           <div class="acc-avatar-presets" data-acc-avatar-presets role="group" aria-label="Готовые картинки"></div>
         </div>
       </div>
-      <p class="gc-muted">Почта: <span data-acc-email></span> · синхронизация: <span class="gc-tag" data-acc-sync></span></p>
+      <p class="gc-muted">Почта: <span data-acc-email></span> · данные в аккаунте: <span class="gc-tag" data-acc-sync></span> <button type="button" class="gc-tag" data-acc-sync-now hidden>Повторить сохранение</button></p>
       <p class="gc-muted" data-acc-groups hidden>Группы: <span data-acc-group-names></span></p>
       <form class="acc-form acc-form--inline" data-form="rename">
         <label>Сменить имя <input type="text" name="username" pattern="[a-z0-9_]{3,32}" required></label>
@@ -1278,10 +1278,9 @@ def render_account(model: dict) -> str:
       </form>
       <div class="progress-actions">
         <a class="gc-tag" href="progress.html">Моя ведомость</a>
-        <gc-button variant="secondary" data-acc-sync-now>Синхронизировать</gc-button>
         <gc-button variant="secondary" data-acc-logout>Выйти</gc-button>
       </div>
-      <p class="gc-muted">При выходе копия прогресса в этом браузере стирается — на сервере он остаётся.</p>
+      <p class="gc-muted">Прогресс, закладки, конспекты и настройки сохраняются в аккаунте сами. При выходе их копия в этом браузере стирается — в аккаунте всё остаётся.</p>
     </section>
     <section class="gc-panel acc-block" data-acc="user" hidden>
       <h2 class="acc-h">Мои материалы</h2>
