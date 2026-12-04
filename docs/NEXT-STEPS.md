@@ -25,7 +25,7 @@ a finished step is still ticked there.
 
 | # | Step | From | Why now |
 |---|---|---|---|
-| 1 | Lab safety sweep, Betaflight (23 modules): propellers on, live battery, in-air steps, missing stop conditions; critical findings fixed in the same step | slot 19 | |
+| 1 | Betaflight safety, second part: the 13 medium findings of A-070 (bf-failsafe stages 1 and 3 with the transmitter off and the bench test before the flight; PREARM and 30 m for 7″+; site rules in seven lessons; second props check before a full-throttle calibration; Motors-tab check after a remap; smoke stopper on the first battery; read-back of rates) and the lows | slot 19 | safety findings are fixed before the next sweep; the reviewer's exact insertions are in the slot 19 report |
 | 2 | Lab safety sweep, INAV and radio link (23 modules) | slot 20 | |
 | 3 | Lab safety sweep, ArduPilot (24 modules) | slot 21 | |
 | 4 | Lab safety sweep, PX4 and ROS 2 (19 modules) | slot 22 | |
@@ -49,6 +49,7 @@ Then: slot 25 (numeric recommendations sweep); Liu 2018 and Tattu sources when A
 
 | When (UTC) | After | Change and reason |
 |---|---|---|
+| 2026-12-04 12:40 | slot 19 (Betaflight safety sweep) | 3 critical (zero-throttle drops with no minimum height in two lessons; a tether weight a 7″ can lift) and 7 high (no props-off and no site/stop rules in the tuning labs) fixed in the same step, as the plan requires. The 13 medium findings become row 1 of the next run rather than waiting behind the other sweeps. |
 | 2026-12-04 11:30 | slot 18 (batch C fixes) | A-062…A-067 fixed in both languages; the foundation section (19 pre-rule lessons) is now fully checked against primary sources. Lab safety sweeps move to the top; the last one enters as row 6. |
 | 2026-12-04 10:40 | slot 17 (batch C check) | 2 high (PX4 disarm reasons wrong; scheduled replacement argued from a constant failure rate), 3 medium, 10 low registered (A-062…A-067). All three case studies hold against the SUST and AAIB reports. Fixes next; companion-computer sweep enters as row 6. |
 | 2026-12-04 09:30 | slot 16 (batch B fixes) | A-058…A-061 fixed in both languages (FCC dates first). Only Liu 2018 and two Tattu figures stay unverified until Alex can answer fetch prompts. Queue moves up; PX4 and ROS 2 sweep enters as row 6. |

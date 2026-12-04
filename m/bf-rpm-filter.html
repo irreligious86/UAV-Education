@@ -114,7 +114,7 @@
 
 <h2 id="praktika">Практика</h2>
 <h4 id="shag-1-vklyuchit-i-proverit-telemetriyu" class="md-subheading">Шаг 1. Включить и проверить телеметрию</h4>
-<p>Подключи АКБ (без неё вкладка Motors покажет <code>E: 100%</code>) и выполни в CLI:</p>
+<p>Сними пропы, затем подключи АКБ (без неё вкладка Motors покажет <code>E: 100%</code>) и выполни в CLI:</p>
 <pre class="cli-block"><code>set dshot_bidir = ON
 set motor_poles = 14
 save</code></pre>
@@ -124,7 +124,7 @@ get motor_pwm_protocol
 status</code></pre>
 <p>Команда <code>dshot_telemetry_info</code> должна показать телеметрию по всем моторам с почти нулевыми ошибками (<code>status</code> её не выводит).</p>
 <h4 id="shag-2-uznat-realnyy-diapazon-chastot-motorov" class="md-subheading">Шаг 2. Узнать реальный диапазон частот моторов</h4>
-<ol><li>Включи Blackbox с частотой логирования не ниже 1 кГц и сделай обычный полёт с висением.</li><li>В Blackbox Explorer или PID Toolbox посмотри поле <code>eRPM</code> (или спектр gyro) и найди минимальную частоту на висении и на сбросе газа.</li><li>Сырое поле <code>eRPM[n]</code> (blackbox_decode/orangebox) хранится в единицах по 100 eRPM: <code>Гц = eRPM × 100 / (motor_poles / 2) / 60</code>; Blackbox Explorer сам показывает rpm и Гц.</li></ol>
+<ol><li>Включи Blackbox с частотой логирования не ниже 1 кГц и сделай обычный полёт с висением (открытое место, никого ближе 15 м, для 7″+ — 30 м; при осцилляциях или горячих моторах — посадка).</li><li>В Blackbox Explorer или PID Toolbox посмотри поле <code>eRPM</code> (или спектр gyro) и найди минимальную частоту на висении и на сбросе газа.</li><li>Сырое поле <code>eRPM[n]</code> (blackbox_decode/orangebox) хранится в единицах по 100 eRPM: <code>Гц = eRPM × 100 / (motor_poles / 2) / 60</code>; Blackbox Explorer сам показывает rpm и Гц.</li></ol>
 <h4 id="shag-3-podognat-nizhnyuyu-granitsu" class="md-subheading">Шаг 3. Подогнать нижнюю границу</h4>
 <p>Поставь <code>rpm_filter_min_hz</code> ниже минимальной рабочей частоты мотора с запасом:</p>
 <pre class="cli-block"><code>get rpm_filter

@@ -115,7 +115,7 @@
 
 <h2 id="praktika">Practice</h2>
 <h4 id="shag-1-vklyuchit-i-proverit-telemetriyu" class="md-subheading">Step 1. Enable and check telemetry</h4>
-<p>Connect the battery (without it the Motors tab will show <code>E: 100%</code>) and run in the CLI:</p>
+<p>Remove the props, then connect the battery (without it the Motors tab will show <code>E: 100%</code>) and run in the CLI:</p>
 <pre class="cli-block"><code>set dshot_bidir = ON
 set motor_poles = 14
 save</code></pre>
@@ -125,7 +125,7 @@ get motor_pwm_protocol
 status</code></pre>
 <p>The <code>dshot_telemetry_info</code> command should show telemetry for all the motors with almost zero errors (<code>status</code> does not print it).</p>
 <h4 id="shag-2-uznat-realnyy-diapazon-chastot-motorov" class="md-subheading">Step 2. Find the real range of motor frequencies</h4>
-<ol><li>Enable Blackbox with a logging rate of at least 1 kHz and make an ordinary flight with a hover.</li><li>In Blackbox Explorer or PID Toolbox look at the <code>eRPM</code> field (or the gyro spectrum) and find the minimum frequency in hover and on a throttle chop.</li><li>The raw field <code>eRPM[n]</code> (blackbox_decode/orangebox) is stored in units of 100 eRPM: <code>Hz = eRPM × 100 / (motor_poles / 2) / 60</code>; Blackbox Explorer shows rpm and Hz by itself.</li></ol>
+<ol><li>Enable Blackbox with a logging rate of at least 1 kHz and make an ordinary flight with a hover (open area, nobody within 15 m, 30 m for 7″+; land on oscillation or hot motors).</li><li>In Blackbox Explorer or PID Toolbox look at the <code>eRPM</code> field (or the gyro spectrum) and find the minimum frequency in hover and on a throttle chop.</li><li>The raw field <code>eRPM[n]</code> (blackbox_decode/orangebox) is stored in units of 100 eRPM: <code>Hz = eRPM × 100 / (motor_poles / 2) / 60</code>; Blackbox Explorer shows rpm and Hz by itself.</li></ol>
 <h4 id="shag-3-podognat-nizhnyuyu-granitsu" class="md-subheading">Step 3. Adjust the lower limit</h4>
 <p>Set <code>rpm_filter_min_hz</code> below the minimum working frequency of the motor, with a margin:</p>
 <pre class="cli-block"><code>get rpm_filter

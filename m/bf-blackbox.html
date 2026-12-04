@@ -109,7 +109,7 @@
 <p>Настройка:</p>
 <ul><li>включить <code>BLACKBOX</code>,</li><li>выставить <code>logging rate</code> (обычно 2 kHz),</li><li>для шумового анализа оставить включённым поле <code>gyroUnfilt</code> (в 4.5 — либо оно, либо <code>debug_mode = GYRO_SCALED</code>; в 2025.12 этого режима нет),</li><li>включить RPM-фильтр.</li></ul>
 <h4 id="zapis-loga-i-manevry" class="md-subheading">Запись лога и манёвры</h4>
-<p>Blackbox обычно стартует при арме и останавливается при дизарме. Для качественного анализа выполняйте:</p>
+<p>Blackbox обычно стартует при арме и останавливается при дизарме. Только после первого висения (<code>bf-setup-scratch</code>, пункт 13). Открытое место, никого ближе 30 м, резкие стики, панчи и падения — не ниже 15 м. Посадка и дизарм, возврат к последней рабочей настройке — если слышны осцилляции, мотор «спотыкается» (desync) или мотор после посадки нельзя удержать пальцем 5 с. Для качественного анализа выполняйте:</p>
 <ul><li>hover и ровный полёт,</li><li>throttle sweep <code>20% -&gt; 100%</code>,</li><li>резкие roll/flip,</li><li>throttle pump,</li><li>резкие развороты (проверка propwash).</li></ul>
 <h4 id="rabota-s-blackbox-explorer" class="md-subheading">Работа с Blackbox Explorer</h4>
 <ol><li>Выгрузите <code>.bbl</code> (Mass Storage Mode).</li><li>Откройте лог в Blackbox Explorer.</li><li>Проверьте header (<code>i</code>) — там все параметры прошивки.</li><li>Для анализа выберите <code>Gyro</code>, <code>Setpoint</code>, <code>P/I/D</code>, <code>Motor</code>, <code>Debug</code>.</li><li>Используйте <code>I/O</code> для выделения участков одинаковой длины.</li></ol>
@@ -119,7 +119,7 @@
 <h4 id="poshagovaya-nastroyka-filtrov" class="md-subheading">Пошаговая настройка фильтров</h4>
 <ol><li>Запишите лог с полем <code>gyroUnfilt</code> (в 4.5 — можно <code>debug_mode = GYRO_SCALED</code>) и <code>throttle sweep</code>.</li><li>Оцените спектр:</li></ol>
 <ul><li><code>&lt;100 Гц</code> чаще решается механикой/PID,</li><li><code>100–250 Гц</code> — зона динамического режектора,</li><li><code>&gt;250 Гц</code> — зона RPM-фильтра.</li></ul>
-<ol><li>Убедитесь, что bidirectional DShot работает (<code>E = 0%</code> в Motors).</li><li>Настройте lowpass по результату спектра.</li><li>Делайте изменения итеративно: один параметр -&gt; новый лог -&gt; сравнение.</li></ol>
+<ol><li>Убедитесь, что bidirectional DShot работает: пропы сняты, АКБ подключена, вкладка Motors → I understand the risks → ползунки около 1100, смотрите <code>E = 0%</code>.</li><li>Настройте lowpass по результату спектра.</li><li>Делайте изменения итеративно: один параметр -&gt; новый лог -&gt; сравнение.</li></ol>
 <h4 id="avtoproverka-loga" class="md-subheading">Автопроверка лога</h4>
 <p>Расшифруйте лог <code>blackbox_decode</code> и прогоните грейдер курса: <code>python examples/blackbox-grader/check_bf_log.py LOG.01.csv --lab all --motor-range &lt;motorOutput из заголовка лога&gt;</code>. Он выдаёт PASS/FAIL по каждой проверке (tracking, motors) со значением, порогом и объяснением; пороги — ориентиры для 5&quot;, их можно переопределить через <code>--set</code>, записав причину. Потренироваться до своих логов можно на синтетике: <code>python examples/blackbox-grader/make_bf_fixture.py noisy.csv --kind noisy</code> (или <code>sluggish</code>, <code>oscillating</code>, <code>saturated</code>, <code>imbalanced</code>, <code>no_rpm</code>).</p>
 <h4 id="uprazhnenie-bez-zheleza-chastota-flash-i-progon-greydera" class="md-subheading">Упражнение без железа: частота, flash и прогон грейдера</h4>
