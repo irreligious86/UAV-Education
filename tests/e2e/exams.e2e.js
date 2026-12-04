@@ -56,7 +56,7 @@ const FAKE = fs.readFileSync(path.join(__dirname, "fake-supabase.js"), "utf8");
 
   // 2. student takes the exam: questions arrive without answers
   await login("bob@example.org", "studentpass1");
-  await p.waitForSelector("#nav-exams");
+  await p.waitForSelector("[data-acc-exams]");
   await p.goto(`${BASE}/pages/exam.html`, { waitUntil: "networkidle" });
   await p.waitForSelector("[data-start]");
   const before = await p.evaluate(() => document.body.innerHTML);

@@ -263,22 +263,15 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     var a = document.getElementById("nav-account");
     if (!a) { a = document.createElement("a"); a.id = "nav-account"; nav.appendChild(a); }
     a.href = base() + "pages/account.html";
-    a.textContent = st.profile ? st.profile.username : T("Войти");
+    // one entry for both states (Alex, 2026-12-04): "Кабинет"; signed in, the avatar replaces the icon
+    a.textContent = T("Кабинет");
     if (st.profile) {
       var img = document.createElement("img"); img.className = "nav-avatar"; img.alt = ""; img.src = avatarUrl(st.profile);
       a.insertBefore(img, a.firstChild);
-    }
-    var here = function (el, page) { if (new RegExp("/pages/" + page + "\\.html$").test(location.pathname)) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current"); };
-    here(a, "account");
-    var ex = document.getElementById("nav-exams");
-    if (st.profile && !ex) { ex = document.createElement("a"); ex.id = "nav-exams"; ex.textContent = T("Экзамены"); ex.href = base() + "pages/exam.html"; nav.appendChild(ex); }
-    if (ex) here(ex, "exam");
-    if (!st.profile && ex) ex.remove();
-    var adm = document.getElementById("nav-admin");
-    var staff = snapshot().isStaff;
-    if (staff && !adm) { adm = document.createElement("a"); adm.id = "nav-admin"; adm.textContent = T("Админка"); adm.href = base() + "pages/admin.html"; nav.appendChild(adm); }
-    if (adm) here(adm, "admin");
-    if (!staff && adm) adm.remove();
+      a.title = st.profile.username || "";
+    } else a.removeAttribute("title");
+    // the account area: the account page and what it leads to (progress, exams, admin)
+    if (/\/pages\/(account|progress|exam|admin)\.html$/.test(location.pathname)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   }
 
   // ------------------------------------------------------------------ public API
@@ -513,8 +506,8 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     var addEntry = function () {
       var nav = document.querySelector(".site-header .gc-nav");
       if (!nav || document.getElementById("nav-account")) return;
-      var a = document.createElement("a"); a.id = "nav-account"; a.href = base() + "pages/account.html"; a.textContent = T("Войти");
-      if (/\/pages\/account\.html$/.test(location.pathname)) a.setAttribute("aria-current", "page");
+      var a = document.createElement("a"); a.id = "nav-account"; a.href = base() + "pages/account.html"; a.textContent = T("Кабинет");
+      if (/\/pages\/(account|progress|exam|admin)\.html$/.test(location.pathname)) a.setAttribute("aria-current", "page");
       nav.appendChild(a);
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addEntry); else addEntry();

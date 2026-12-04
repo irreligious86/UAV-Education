@@ -207,23 +207,21 @@ def i18n_script(a: str) -> str:
 
 
 def lang_switch(base: str = "") -> str:
-    """Settings for everyone, signed in or not (gear button in the header): language, colour theme and study options.
-    The language links' hrefs are filled by write(); assets/i18n.js remembers the language, assets/app.js wires the
-    rest, assets/user-data.js syncs it with the account."""
+    """Header controls for everyone, signed in or not: the language list (its own dropdown, Alex 2026-12-04) and the
+    gear button with the colour theme and study options. assets/i18n.js switches and remembers the language,
+    assets/app.js wires the settings, assets/user-data.js syncs them with the account."""
     cur = next(l for l in i18n.LANGS if l["code"] == i18n.lang())
-    links = "".join(
-        f'<a href="#lang-{l["code"]}" data-lang-to="{l["code"]}" hreflang="{l["htmlLang"]}" lang="{l["htmlLang"]}"'
-        + (' aria-current="true"' if l is cur else "")
-        + f'><span class="gc-tag"{" data-state=\"ok\"" if l is cur else ""}>{esc(l["short"])}</span> {esc(l["name"])}</a>'
+    langs = "".join(
+        f'<option value="{l["code"]}" lang="{l["htmlLang"]}"' + (" selected" if l is cur else "")
+        + f'>{esc(l["short"])} · {esc(l["name"])}</option>'
         for l in i18n.LANGS)
     themes = "".join(f'<option value="{tid}">{esc(_(label))}</option>' for tid, label, _c in THEMES)
     paths = "".join(f'<option value="{v}">{t}</option>' for v, t in
                     (("", esc(_("не выбран"))), ("betaflight", "Betaflight"), ("inav", "INAV"), ("ardupilot", "ArduPilot"), ("px4", "PX4")))
     return f"""
-      <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="{_("Настройки")}"><span aria-hidden="true">⚙</span> {esc(cur["short"])}</summary>
+      <label class="site-lang"><span class="visually-hidden">{_("Язык")}</span><select data-lang-select aria-label="{_("Язык")}">{langs}</select></label>
+      <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="{_("Настройки")}" title="{_("Настройки")}"><span aria-hidden="true">⚙</span></summary>
         <div class="site-settings__panel">
-          <p class="gc-label gc-muted">{_("Язык")}</p>
-          <nav class="lang-switch__menu" aria-label="{_("Язык")}">{links}</nav>
           <label class="site-settings__row"><span class="gc-label gc-muted">{_("Оформление")}</span><select data-setting="theme">{themes}</select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">{_("Мой путь по прошивке")}</span><select data-setting="firmwarePath">{paths}</select></label>
           <label class="acc-check"><input type="checkbox" data-ready-only> {_("Показывать только готовые модули")}</label>
@@ -311,8 +309,7 @@ def layout(*, title: str, base: str, body: str, active: str, description: str = 
         ("glossary", f"{base}pages/glossary.html", _("Глоссарий")),
         ("fails", f"{base}pages/fails.html", _("Фейлы")),
         ("search", f"{base}pages/search.html", _("Поиск")),
-        ("progress", f"{base}pages/progress.html", _("Мой прогресс")),
-    ]
+    ]   # progress, exams and the admin page live in the account area ("Кабинет", added by assets/account.js)
     current = ' aria-current="page"'
     nav = "\n".join(
         f'        <a href="{href}"{current if key == active else ""}>{label}</a>'
@@ -1217,7 +1214,7 @@ def module_map_tag(model: dict) -> str:
 
 def render_account(model: dict) -> str:
     base = "../"
-    body = """    <h1 class="gc-display">Аккаунт</h1>
+    body = """    <h1 class="gc-display">Кабинет</h1>
     <p class="acc-msg" data-acc-msg aria-live="polite"></p>
     <section class="gc-panel acc-preview" data-acc-preview hidden>
       <p><span class="gc-tag" data-state="caution">Предпросмотр</span> Аккаунты скоро заработают. Пока сервер не подключён, войти нельзя: прогресс, настройки и заметки хранятся в этом браузере и перейдут в аккаунт после регистрации.</p>
@@ -1267,44 +1264,41 @@ def render_account(model: dict) -> str:
       </div>
       <p class="gc-muted">Почта: <span data-acc-email></span> · синхронизация: <span class="gc-tag" data-acc-sync></span></p>
       <p class="gc-muted" data-acc-groups hidden>Группы: <span data-acc-group-names></span></p>
-      <label class="acc-form acc-form--inline"><span>Язык интерфейса</span> LANG_SELECT</label>
       <form class="acc-form acc-form--inline" data-form="rename">
         <label>Сменить имя <input type="text" name="username" pattern="[a-z0-9_]{3,32}" required></label>
         <gc-button type="submit" variant="secondary">Сохранить</gc-button>
       </form>
       <div class="progress-actions">
         <a class="gc-tag" href="progress.html">Моя ведомость</a>
-        <a class="gc-tag" href="admin.html" data-acc-admin hidden>Админка</a>
         <gc-button variant="secondary" data-acc-sync-now>Синхронизировать</gc-button>
         <gc-button variant="secondary" data-acc-logout>Выйти</gc-button>
       </div>
       <p class="gc-muted">При выходе копия прогресса в этом браузере стирается — на сервере он остаётся.</p>
     </section>
-    <section class="gc-panel acc-block">
+    <section class="gc-panel acc-block" data-acc="user" hidden>
       <h2 class="acc-h">Мои материалы</h2>
       <div class="acc-tiles">
         <a class="gc-card" href="progress.html"><strong>Ведомость</strong><div class="gc-muted">пройденные модули, квизы, лабораторные</div></a>
         <a class="gc-card" href="progress.html#history"><strong>История</strong><div class="gc-muted">последние открытые уроки и место, где остановился</div></a>
         <a class="gc-card" href="progress.html#bookmarks"><strong>Закладки</strong><div class="gc-muted">модули и разделы, к которым хочешь вернуться</div></a>
         <a class="gc-card" href="progress.html#notes"><strong>Конспекты</strong><div class="gc-muted">твои заметки к урокам и разделам, поиск и выгрузка</div></a>
+        <a class="gc-card" href="exam.html" data-acc-exams><strong>Экзамены</strong><div class="gc-muted">экзамены курса: начать, сдать, посмотреть результат</div></a>
+        <a class="gc-card" href="admin.html" data-acc-admin hidden><strong>Админка</strong><div class="gc-muted">роли, группы, экзамены, обратная связь</div></a>
       </div>
       <div class="acc-lists">
         <div><p class="gc-label gc-muted">Последние закладки</p><div data-nb-list="bookmarks" data-nb-compact="5"></div></div>
         <div><p class="gc-label gc-muted">Последние конспекты</p><div data-nb-list="notes" data-nb-compact="5"></div></div>
       </div>
     </section>
-    <section class="gc-panel acc-block">
+    <section class="gc-panel acc-block" data-acc="user" hidden>
       <h2 class="acc-h">Обратная связь</h2>
       <p class="gc-muted">Ошибка, непонятное место или пожелание — кнопка «⚑ Сообщить разработчику» есть у каждого урока и у каждого раздела урока. Отправлять можно после входа с подтверждённой почтой; здесь видно твои сообщения и их статус.</p>
       <ul class="nb-list" data-acc-feedback hidden></ul>
       <p class="gc-muted" data-acc-feedback-empty>Сообщений пока нет.</p>
     </section>
 """
-    options = "".join(f'<option value="{l["code"]}"' + (" selected" if l["code"] == i18n.lang() else "") + f'>{esc(l["name"])}</option>'
-                      for l in i18n.LANGS)
-    body = tr_html(body).replace("LANG_SELECT", f'<select data-acc-lang aria-describedby="acc-lang-note">{options}</select>'
-                                  f'<small class="gc-muted" id="acc-lang-note">{_("Закреплён за аккаунтом: после входа курс откроется на этом языке на любом устройстве.")}</small>')
-    return layout(title=_("Аккаунт"), base=base, body=body + module_map_tag(model), active="account",
+    body = tr_html(body)
+    return layout(title=_("Кабинет"), base=base, body=body + module_map_tag(model), active="account",
                   extra_head=f'\n  <script src="{base}{up()}assets/account-page.js" defer></script>')
 
 

@@ -223,9 +223,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
         .catch(function (e) { if (e.unsynced) { armed = true; msg(e.message + T(" Нажми «Выйти» ещё раз, чтобы выйти всё равно."), "critical"); } else msg(A.humanError(e), "critical"); });
     });
     $("[data-acc-sync-now]").addEventListener("click", function () { A.syncNow(); });
-    // language of the account: saved in the profile, then the page moves to that language
-    var langSel = $("[data-acc-lang]");
-    if (langSel && window.UAVI18N) langSel.addEventListener("change", function () { window.UAVI18N.switchTo(langSel.value); });
+    // the language is chosen only in the header dropdown; when signed in, assets/i18n.js saves it in the profile too
     A.onChange(render);
     A.init().then(render);
   }

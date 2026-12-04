@@ -75,7 +75,7 @@ const NO_THEMES = new Set(["curriculum/curriculum.html"]);
             }
           }
           // header controls must not overlap each other
-          const hdr = [...document.querySelectorAll(".site-header .site-brand, .site-header .site-settings > summary, .site-header .gc-nav a")]
+          const hdr = [...document.querySelectorAll(".site-header .site-brand, .site-header .site-lang, .site-header .site-settings > summary, .site-header .gc-nav a")]
             .filter((e) => e.offsetParent).map((e) => ({ e: (e.textContent || "").trim().slice(0, 20), b: e.getBoundingClientRect() }));
           const overlaps = [];
           for (let i = 0; i < hdr.length; i++) for (let j = i + 1; j < hdr.length; j++) {

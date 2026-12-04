@@ -119,11 +119,11 @@ const NOTES = "uav-student:notes:v1", MARKS = "uav-student:bookmarks:v1";
     await p.screenshot({ path: path.join(process.env.SHOTS || "/tmp", `notes-progress-${width}.png`), fullPage: false });
     ok(`${width}px: progress page — bookmarks and notes lists, search, filter, edit in place, delete, .md export`);
 
-    // account page (accounts off): compact lists, settings, feedback block
+    // account page (accounts off): a guest, so no lists or feedback block; settings still work
     await p.goto(`${BASE}/pages/account.html`, { waitUntil: "networkidle" });
-    assert.strictEqual(await p.locator('[data-nb-list="notes"] .nb-item').count(), 2);
-    assert.strictEqual(await p.locator('[data-nb-list="bookmarks"] .nb-item').count(), 1);
-    assert.ok(await p.isVisible("[data-acc-feedback-empty]"));
+    // a guest's account page shows only the sign-in: lists, materials and feedback appear after login (Alex, 2026-12-04)
+    assert.strictEqual(await p.isVisible('[data-nb-list="notes"]'), false);
+    assert.strictEqual(await p.isVisible("[data-acc-feedback-empty]"), false);
     if (!(await p.evaluate(() => document.querySelector("details.site-settings").open))) await p.click(".site-settings > summary");
     await p.check('[data-setting="notesPanel"]');
     assert.strictEqual((await ls(p, "uav-student:settings")).notesPanel, true);
@@ -132,7 +132,7 @@ const NOTES = "uav-student:notes:v1", MARKS = "uav-student:bookmarks:v1";
     await p.goto(`${BASE}/${LESSON}`, { waitUntil: "networkidle" });
     assert.strictEqual(await p.isVisible("#nb-panel"), width >= 1100, "notesPanel opens the panel on wide screens only");
     await p.screenshot({ path: path.join(process.env.SHOTS || "/tmp", `notes-lesson-${width}.png`) });
-    ok(`${width}px: account page — compact lists, settings; notesPanel setting opens the panel`);
+    ok(`${width}px: account page — guest sees no lists; settings; notesPanel setting opens the panel`);
     await ctx.close();
   }
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Акаунт — UAV Student</title>
+  <title>Кабінет — UAV Student</title>
   <meta name="description" content="Інженерний курс з БпЛА: від фізики польоту до власних прошивок і бортових комп&#x27;ютерів.">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="../../manifest.webmanifest">
@@ -42,12 +42,10 @@
         <a href="../pages/glossary.html">Глосарій</a>
         <a href="../pages/fails.html">Фейли</a>
         <a href="../pages/search.html">Пошук</a>
-        <a href="../pages/progress.html">Мій прогрес</a>
       </nav>
-      <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="Налаштування"><span aria-hidden="true">⚙</span> UK</summary>
+      <label class="site-lang"><span class="visually-hidden">Мова</span><select data-lang-select aria-label="Мова"><option value="ru" lang="ru">RU · Русский</option><option value="uk" lang="uk" selected>UK · Українська</option><option value="en" lang="en">EN · English</option></select></label>
+      <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="Налаштування" title="Налаштування"><span aria-hidden="true">⚙</span></summary>
         <div class="site-settings__panel">
-          <p class="gc-label gc-muted">Мова</p>
-          <nav class="lang-switch__menu" aria-label="Мова"><a href="../../pages/account.html" data-lang-to="ru" hreflang="ru" lang="ru"><span class="gc-tag">RU</span> Русский</a><a href="../../uk/pages/account.html" data-lang-to="uk" hreflang="uk" lang="uk" aria-current="true"><span class="gc-tag" data-state="ok">UK</span> Українська</a><a href="../../en/pages/account.html" data-lang-to="en" hreflang="en" lang="en"><span class="gc-tag">EN</span> English</a></nav>
           <label class="site-settings__row"><span class="gc-label gc-muted">Оформлення</span><select data-setting="theme"><option value="dark">Ground Control — зелена, типова</option><option value="blue-horizon">Blue Horizon — синьо-блакитна</option><option value="contrast">Високий контраст</option><option value="dracula">Dracula</option><option value="nord">Nord</option><option value="tokyo-night">Tokyo Night</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="one-dark">One Dark</option><option value="solarized-dark">Solarized Dark</option><option value="github-dark">GitHub Dark</option><option value="github-light">GitHub Light — світла</option></select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">Мій шлях за прошивкою</span><select data-setting="firmwarePath"><option value="">не вибрано</option><option value="betaflight">Betaflight</option><option value="inav">INAV</option><option value="ardupilot">ArduPilot</option><option value="px4">PX4</option></select></label>
           <label class="acc-check"><input type="checkbox" data-ready-only> Показувати тільки готові модулі</label>
@@ -59,7 +57,7 @@
     </div>
   </header>
   <main class="gc-container site-main">
-    <h1 class="gc-display">Акаунт</h1>
+    <h1 class="gc-display">Кабінет</h1>
     <p class="acc-msg" data-acc-msg aria-live="polite"></p>
     <section class="gc-panel acc-preview" data-acc-preview hidden>
       <p><span class="gc-tag" data-state="caution">Попередній перегляд</span> Акаунти скоро запрацюють. Поки сервер не підключено, увійти не можна: прогрес, налаштування й нотатки зберігаються в цьому браузері й перейдуть в акаунт після реєстрації.</p>
@@ -109,33 +107,33 @@
       </div>
       <p class="gc-muted">Пошта: <span data-acc-email></span> · синхронізація: <span class="gc-tag" data-acc-sync></span></p>
       <p class="gc-muted" data-acc-groups hidden>Групи: <span data-acc-group-names></span></p>
-      <label class="acc-form acc-form--inline"><span>Мова інтерфейсу</span> <select data-acc-lang aria-describedby="acc-lang-note"><option value="ru">Русский</option><option value="uk" selected>Українська</option><option value="en">English</option></select><small class="gc-muted" id="acc-lang-note">Закріплено за акаунтом: після входу курс відкриється цією мовою на будь-якому пристрої.</small></label>
       <form class="acc-form acc-form--inline" data-form="rename">
         <label>Змінити ім'я <input type="text" name="username" pattern="[a-z0-9_]{3,32}" required></label>
         <gc-button type="submit" variant="secondary">Зберегти</gc-button>
       </form>
       <div class="progress-actions">
         <a class="gc-tag" href="progress.html">Моя відомість</a>
-        <a class="gc-tag" href="admin.html" data-acc-admin hidden>Адмінка</a>
         <gc-button variant="secondary" data-acc-sync-now>Синхронізувати</gc-button>
         <gc-button variant="secondary" data-acc-logout>Вийти</gc-button>
       </div>
       <p class="gc-muted">Під час виходу копія прогресу в цьому браузері стирається — на сервері він лишається.</p>
     </section>
-    <section class="gc-panel acc-block">
+    <section class="gc-panel acc-block" data-acc="user" hidden>
       <h2 class="acc-h">Мої матеріали</h2>
       <div class="acc-tiles">
         <a class="gc-card" href="progress.html"><strong>Відомість</strong><div class="gc-muted">пройдені модулі, квізи, лабораторні</div></a>
         <a class="gc-card" href="progress.html#history"><strong>Історія</strong><div class="gc-muted">останні відкриті уроки й місце, де зупинився</div></a>
         <a class="gc-card" href="progress.html#bookmarks"><strong>Закладки</strong><div class="gc-muted">модулі й розділи, до яких хочеш повернутися</div></a>
         <a class="gc-card" href="progress.html#notes"><strong>Конспекти</strong><div class="gc-muted">твої нотатки до уроків і розділів, пошук і вивантаження</div></a>
+        <a class="gc-card" href="exam.html" data-acc-exams><strong>Іспити</strong><div class="gc-muted">іспити курсу: почати, здати, подивитися результат</div></a>
+        <a class="gc-card" href="admin.html" data-acc-admin hidden><strong>Адмінка</strong><div class="gc-muted">ролі, групи, іспити, зворотний зв'язок</div></a>
       </div>
       <div class="acc-lists">
         <div><p class="gc-label gc-muted">Останні закладки</p><div data-nb-list="bookmarks" data-nb-compact="5"></div></div>
         <div><p class="gc-label gc-muted">Останні конспекти</p><div data-nb-list="notes" data-nb-compact="5"></div></div>
       </div>
     </section>
-    <section class="gc-panel acc-block">
+    <section class="gc-panel acc-block" data-acc="user" hidden>
       <h2 class="acc-h">Зворотний зв’язок</h2>
       <p class="gc-muted">Помилка, незрозуміле місце чи побажання — кнопка «⚑ Повідомити розробника» є в кожного уроку й у кожного розділу уроку. Надсилати можна після входу з підтвердженою поштою; тут видно твої повідомлення та їхній статус.</p>
       <ul class="nb-list" data-acc-feedback hidden></ul>

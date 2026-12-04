@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-04T05:55:30+00:00",
- "head": "d3286010",
+ "generated_at": "2026-12-04T06:07:21+00:00",
+ "head": "8ee98783",
  "totals": {
   "day": "2026-12-04",
   "date": "2026-12-04T23:59:59Z",
-  "commits": 12,
+  "commits": 13,
   "modules_added": 0,
   "modules_touched": 5,
   "content_lines_added": 89,
@@ -15,7 +15,7 @@
   "modules_total": 176,
   "words_total": 705175,
   "diagrams_total": 383,
-  "commits_total": 379,
+  "commits_total": 380,
   "fc_errors_total": 239,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -324,7 +324,7 @@
   {
    "day": "2026-12-04",
    "date": "2026-12-04T23:59:59Z",
-   "commits": 12,
+   "commits": 13,
    "modules_added": 0,
    "modules_touched": 5,
    "content_lines_added": 89,
@@ -4200,7 +4200,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "inav",
+   "section": "px4",
    "modules": [
     "inav-gps",
     "inav-intro",
@@ -4332,7 +4332,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "foundation",
    "modules": [
     "comp-esp32",
     "comp-raspberry",
@@ -4952,7 +4952,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "companion",
+   "section": "link",
    "modules": [
     "link-telemetry-radios",
     "mav-multi-vehicle"
@@ -5296,7 +5296,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "betaflight",
    "modules": [
     "bf-blackbox",
     "bf-pid",
@@ -5386,7 +5386,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "betaflight",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -5412,7 +5412,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "foundation",
    "modules": [
     "ap-logs",
     "data-python",
@@ -5438,7 +5438,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "foundation",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -5490,7 +5490,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "estimation",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -5543,7 +5543,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "foundation",
    "modules": [
     "comp-intro",
     "eng-systems",
@@ -5570,7 +5570,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "ardupilot",
    "modules": [
     "ap-companion",
     "ap-ekf",
@@ -6480,7 +6480,7 @@
    "diagram_scripts": 0,
    "task_banks": 3,
    "quiz_banks": 4,
-   "section": "electronics",
+   "section": "foundation",
    "modules": [
     "diag-troubleshooting",
     "el-measure",
@@ -6515,7 +6515,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "estimation",
+   "section": "foundation",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -7365,7 +7365,7 @@
    "diagram_scripts": 6,
    "task_banks": 6,
    "quiz_banks": 6,
-   "section": "companion",
+   "section": "estimation",
    "modules": [
     "comp-jetson-nano",
     "nav-indoor",
@@ -7840,7 +7840,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "betaflight",
    "modules": [
     "ap-intro",
     "bf-intro",
@@ -8334,7 +8334,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "math",
+   "section": "estimation",
    "modules": [
     "est-kalman",
     "math-ode-dyn"
@@ -8850,7 +8850,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "link",
    "modules": [
     "el-wiring",
     "est-sensors",
@@ -9959,7 +9959,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "ardupilot",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -9984,7 +9984,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 3,
-   "section": "companion",
+   "section": "estimation",
    "modules": [
     "est-gnss",
     "per-visual-nav",
@@ -12250,6 +12250,27 @@
    "date": "2026-12-04T05:41:38+00:00",
    "day": "2026-12-04",
    "subject": "Rolling plan: every hourly run executes the top of NEXT-STEPS.md and re-plans it",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "infra"
+  },
+  {
+   "sha": "8ee98783",
+   "date": "2026-12-04T05:55:31+00:00",
+   "day": "2026-12-04",
+   "subject": "Plan slot 13: foundation batch A checked against primary sources; re-plan",
    "modules_touched": 0,
    "content_lines_added": 0,
    "content_lines_removed": 0,

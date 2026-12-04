@@ -22,7 +22,7 @@ const LOCAL = "uav-student:progress:v1";
     const p = await ctx.newPage(); watch(p);
     await p.goto(`${BASE}/pages/account.html`, { waitUntil: "networkidle" });
     assert.strictEqual(await p.isVisible("[data-acc-preview]"), true);           // preview of the account page
-    assert.strictEqual(await p.textContent("#nav-account"), "Войти");             // the entry is shown, it leads to the preview
+    assert.strictEqual(await p.textContent("#nav-account"), "Кабинет");           // the entry is shown, it leads to the preview
     assert.strictEqual(await p.evaluate(() => window.UAVAccount.enabled), false);
     await p.goto(`${BASE}/index.html`, { waitUntil: "networkidle" });
     assert.strictEqual(await p.evaluate(() => [...document.scripts].some((s) => /vendor\/supabase/.test(s.src))), false);
@@ -55,8 +55,12 @@ const LOCAL = "uav-student:progress:v1";
   // anonymous study before registering
   await p.evaluate((k) => localStorage.setItem(k, JSON.stringify({ done: ["f-mechanics"], quiz: { "f-mechanics": { correct: 7, total: 8, ts: 2 } } })), LOCAL);
   assert.ok(await p.isVisible("#nav-account"));
-  assert.strictEqual(await p.textContent("#nav-account"), "Войти");
-  ok("flag on: nav shows the login link");
+  assert.strictEqual(await p.textContent("#nav-account"), "Кабинет");
+  assert.strictEqual(await p.$('.site-header .gc-nav a[href$="progress.html"]'), null, "progress lives in the account area, not in the header");
+  await p.goto(`${BASE}/pages/account.html`, { waitUntil: "networkidle" });
+  assert.strictEqual(await p.isVisible('[data-acc="user"]'), false, "a guest sees only the sign-in, not progress, bookmarks or notes");
+  await p.goto(`${BASE}/index.html`, { waitUntil: "networkidle" });
+  ok("flag on: one header entry «Кабинет»; a guest's account page shows only the sign-in");
 
   // 2. registration merges anonymous progress into the account
   await p.goto(`${BASE}/pages/account.html`, { waitUntil: "networkidle" });
@@ -72,7 +76,9 @@ const LOCAL = "uav-student:progress:v1";
   await p.waitForSelector('[data-acc="user"]:not([hidden])');
   await p.waitForFunction(() => document.querySelector("[data-acc-sync]").textContent === "сохранено");
   assert.strictEqual(await p.textContent("[data-acc-username]"), "alice");
-  assert.strictEqual(await p.textContent("#nav-account"), "alice");
+  assert.strictEqual(await p.textContent("#nav-account"), "Кабинет");
+  assert.strictEqual(await p.getAttribute("#nav-account", "title"), "alice");
+  assert.ok(await p.isVisible('[data-acc-exams]'), "signed in: exams tile in the account area");
   assert.ok(/^data:image\/svg\+xml/.test(await p.getAttribute("#nav-account img.nav-avatar", "src")));   // initials until a photo is set
   // profile picture: a real file goes through the canvas, lands in the profile and in the header
   if (!/account\.html/.test(p.url())) await p.goto(`${BASE}/pages/account.html`, { waitUntil: "networkidle" });
@@ -123,8 +129,8 @@ const LOCAL = "uav-student:progress:v1";
   // 6. a student does not get the admin page
   await p.goto(`${BASE}/pages/admin.html`, { waitUntil: "networkidle" });
   assert.strictEqual(await p.isVisible('[data-adm="on"]'), false);
-  assert.strictEqual(await p.$("#nav-admin"), null);
   await p.goto(`${BASE}/pages/account.html`, { waitUntil: "networkidle" });
+  assert.strictEqual(await p.isVisible("[data-acc-admin]"), false, "a student gets no admin tile");
   await p.click("[data-acc-logout]");
   await p.waitForSelector('[data-acc="guest"]:not([hidden])');
   ok("student: no admin page, no admin link");
@@ -147,7 +153,7 @@ const LOCAL = "uav-student:progress:v1";
   await p.fill('[data-form="login"] [name=email]', "adam@example.org");
   await p.fill('[data-form="login"] [name=password]', "adminpassword1");
   await p.click('[data-form="login"] gc-button[type=submit]');
-  await p.waitForSelector("#nav-admin");
+  await p.waitForSelector("[data-acc-admin]:not([hidden])");
   await p.goto(`${BASE}/pages/admin.html`, { waitUntil: "networkidle" });
   await p.waitForSelector("[data-adm-rows] tr td");
   const rows = await p.$$eval("[data-adm-rows] tr", (trs) => trs.map((t) => t.innerText));
@@ -170,7 +176,7 @@ const LOCAL = "uav-student:progress:v1";
   await p.fill('[data-form="login"] [name=email]', "boss@example.org");
   await p.fill('[data-form="login"] [name=password]', "superpassword1");
   await p.click('[data-form="login"] gc-button[type=submit]');
-  await p.waitForSelector("#nav-admin");
+  await p.waitForSelector("[data-acc-admin]:not([hidden])");
   await p.goto(`${BASE}/pages/admin.html`, { waitUntil: "networkidle" });
   await p.waitForSelector("[data-role-of]");
   assert.strictEqual(await p.$('[data-role-of="u-boss"]'), null);

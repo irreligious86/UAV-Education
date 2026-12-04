@@ -35,6 +35,12 @@
     } else go();
   }
 
+  // the language dropdown in the header
+  document.addEventListener("change", function (e) {
+    var sel = e.target.closest && e.target.closest("[data-lang-select]");
+    if (sel && sel.value && sel.value !== lang) switchTo(sel.value);
+  });
+
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("[data-lang-to]");
     if (!a) {   // a click outside the picker closes it

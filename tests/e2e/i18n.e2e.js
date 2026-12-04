@@ -37,22 +37,23 @@ async function waitURL(page, want, opts) {
   for (const l of LANGS) {
     await g.goto(`${BASE}/${tree(l.code)}m/f-power.html?lang=keep`, { waitUntil: "networkidle" });
     assert.strictEqual(await g.getAttribute("html", "lang"), l.htmlLang);
-    assert.strictEqual(await g.getAttribute(`[data-lang-to="${l.code}"]`, "aria-current"), "true");
+    assert.strictEqual(await g.$eval("[data-lang-select]", (s) => s.value), l.code);
+    assert.strictEqual(await g.$("details.site-settings [data-lang-to], details.site-settings [data-lang-select]"), null, "language lives outside the gear panel");
     const sw = await g.evaluate(() => document.documentElement.scrollWidth);
     assert.ok(sw <= 390, `${l.code}: scrollWidth ${sw}`);
   }
-  ok("every language tree renders the module page, marks its language, no horizontal scroll at 390 px");
+  ok("every language tree renders the module page, the header dropdown shows its language (outside the gear panel), no horizontal scroll at 390 px");
 
   await g.goto(`${BASE}/m/f-power.html`, { waitUntil: "networkidle" });
   const target = LANGS[1].code;
-  await Promise.all([waitURL(g, new RegExp(`/${tree(target)}m/f-power\\.html$`)), (async () => { await g.click(".lang-switch > summary"); await g.click(`[data-lang-to="${target}"]`, { noWaitAfter: true }); })()]);
+  await Promise.all([waitURL(g, new RegExp(`/${tree(target)}m/f-power\\.html$`)), g.selectOption("[data-lang-select]", target, { noWaitAfter: true })]);
   await g.goto(`${BASE}/index.html`);
   await waitURL(g, new RegExp(`/${tree(target)}index\\.html$`));
   await g.goto(`${BASE}/pages/glossary.html#top`);
   await waitURL(g, new RegExp(`/${tree(target)}pages/glossary\\.html#top$`));
   ok(`a chosen language (${target}) sticks: later links to the source tree open in ${target}`);
 
-  await Promise.all([waitURL(g, (u) => !u.pathname.includes(`/${LANGS[1].dir}/`), { waitUntil: "commit" }), (async () => { await g.click(".lang-switch > summary"); await g.click(`[data-lang-to="${LANGS[0].code}"]`, { noWaitAfter: true }); })()]);
+  await Promise.all([waitURL(g, (u) => !u.pathname.includes(`/${LANGS[1].dir}/`), { waitUntil: "commit" }), g.selectOption("[data-lang-select]", LANGS[0].code, { noWaitAfter: true })]);
   assert.ok(!g.url().includes(`/${LANGS[1].dir}/`), g.url());
   ok("switching back to the source language works and is remembered");
 
@@ -75,12 +76,17 @@ async function waitURL(page, want, opts) {
   await a.fill('[data-form="login"] [name=password]', "studentpass1");
   await a.click('[data-form="login"] gc-button[type=submit]');
   await a.waitForSelector('[data-acc="user"]:not([hidden])');
-  // the first login stores the language in use (the source one); now pick another in the account settings
+  // the first login stores the language in use (the source one); now pick another in the header dropdown (the only language control)
   await a.waitForFunction(() => JSON.parse(localStorage.getItem("fake-supabase-db")).users[0].lang === "ru");
-  await Promise.all([waitURL(a, new RegExp(`/${tree(target)}pages/account\\.html`)), a.selectOption("[data-acc-lang]", target)]);
+  await Promise.all([waitURL(a, new RegExp(`/${tree(target)}pages/account\\.html`)), a.selectOption("[data-lang-select]", target)]);
   const stored = await a.evaluate(() => JSON.parse(localStorage.getItem("fake-supabase-db")).users[0].lang);
   assert.strictEqual(stored, target);
-  ok("the account settings save the language in the profile and move the page to it");
+  ok("signed in, the header dropdown saves the language in the profile and moves the page to it");
+
+  // the colour theme chosen in the gear panel goes to the account too
+  await a.click(".site-settings > summary");
+  await a.selectOption('[data-setting="theme"]', "github-light");
+  await a.waitForFunction(() => { const d = JSON.parse(localStorage.getItem("fake-supabase-db")); return JSON.stringify(d).includes("github-light"); }, null, { timeout: 10000 });
 
   // "another device": a fresh browser without a stored choice, same backend data
   const db = await a.evaluate(() => localStorage.getItem("fake-supabase-db"));
@@ -94,7 +100,8 @@ async function waitURL(page, want, opts) {
   await Promise.all([waitURL(b, new RegExp(`/${tree(target)}pages/account\\.html`)), b.click('[data-form="login"] gc-button[type=submit]')]);
   await b.goto(`${BASE}/m/f-power.html`);
   await waitURL(b, new RegExp(`/${tree(target)}m/f-power\\.html`));
-  ok("on a new device the account's language is applied right after login and sticks");
+  assert.strictEqual(await b.getAttribute("html", "data-theme"), "github-light", "the account's colour theme follows to the new device");
+  ok("on a new device the account's language and colour theme are applied right after login and stick");
 
   assert.deepStrictEqual(errors, [], "console errors: " + errors.join(" | "));
   ok("no console errors");

@@ -49,7 +49,9 @@
      own row below and wrap instead of scrolling, so the account entry at the end is never hidden */
   .site-header__inner { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 var(--gc-space-3); padding-top: var(--gc-space-2); }
   .site-brand { grid-column: 1; grid-row: 1; }
-  .lang-switch { grid-column: 2; grid-row: 1; position: relative; }
+  .site-header__inner { grid-template-columns: 1fr auto auto; }
+  .site-lang { grid-column: 2; grid-row: 1; }
+  .lang-switch { grid-column: 3; grid-row: 1; position: relative; }
   .site-header .gc-nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; overflow: visible; }
 }
 @media (max-width: 560px) {
@@ -748,7 +750,16 @@ select, input, textarea { max-width: 100%; }
 }
 
 /* settings panel under the gear button in the header (everyone, signed in or not) */
-.site-settings > summary { white-space: nowrap; }
+.site-settings > summary { white-space: nowrap; min-width: 0; width: 36px; min-height: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; line-height: 1; }
+/* language dropdown next to the gear (header) */
+.site-lang { flex: none; display: inline-flex; }
+.site-lang select {
+  background: var(--gc-surface-200); color: var(--gc-ink); border: 1px solid var(--gc-line); border-radius: var(--gc-radius-md);
+  font: 600 13px/1 var(--gc-font-mono); padding: 6px 8px; min-height: 32px; cursor: pointer; max-width: 11rem;
+}
+.site-lang select:hover { border-color: var(--gc-accent-hud); }
+.site-lang select:focus-visible { outline: 2px solid var(--gc-accent-hud); outline-offset: 1px; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .site-settings__panel {
   position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: min(21rem, calc(100vw - 2 * var(--gc-space-4)));
   display: grid; gap: var(--gc-space-2); padding: var(--gc-space-3);
