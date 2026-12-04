@@ -120,6 +120,7 @@ return update()</code></pre>
 <ul><li><strong>Получает:</strong> положение тумблера через <code>RCx_OPTION = 300…315</code>; состояние аппарата через API — <code>ahrs</code>, <code>battery</code>, <code>esc_telem</code> (телеметрия ESC — <code>f-motors-esc</code>); ресурсы платы: флеш больше 1 МБ и память <code>SCR_HEAP_SIZE</code> (<code>ap-intro</code>).</li><li><strong>Отдаёт:</strong> fault injection — остановку моторов для проверки X8 (<code>ap-heavy</code>) и сценариев в <code>ap-sitl</code>; свои защиты вроде температуры ESC — как меру в FMEA (<code>ap-safety-fs</code>); QuikTune — шагу 5 тюнинга (<code>ap-tuning</code>).</li><li><strong>Если ошибиться здесь:</strong> завысил <code>SCR_HEAP_SIZE</code> → может не инициализироваться EKF → аппарат не армится, и причину ищут в навигации (<code>ap-ekf</code>). Занизил → скрипт падает, и защита, записанная в FMEA как мера, в момент отказа не работает (<code>ap-safety-fs</code>).</li></ul>
 
 <h2 id="praktika">Практика</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Эта практика идёт в SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">Что прогон в симуляторе доказывает, а что требует стенда, настоящих датчиков или полёта</a>.</p></div>
 <h4 id="shag-1-vklyuchit-skripting-v-sitl" class="md-subheading">Шаг 1. Включить скриптинг в SITL</h4>
 <pre class="cli-block"><code>param set SCR_ENABLE 1
 reboot</code></pre>

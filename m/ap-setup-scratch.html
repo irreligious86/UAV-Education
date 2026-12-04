@@ -92,6 +92,7 @@
 <ul><li><strong>Получает:</strong> тягу мотора с пропом → T/W → ожидаемый <code>MOT_THST_HOVER</code> (<code>f-aero-props</code>); протокол моторов (<code>f-motors-esc</code>); приёмник и bind (<code>link-elrs</code>); имена параметров 4.7 (<code>ap-intro</code>).</li><li><strong>Отдаёт:</strong> откалиброванные акселерометр, компас и датчик АКБ — EKF и failsafe (<code>ap-ekf</code>, <code>ap-safety-fs</code>); обученный газ висения — старту тюнинга (<code>ap-tuning</code>); первый лог и <code>.param</code> «до/после» (<code>ap-logs</code>).</li><li><strong>Если ошибиться здесь:</strong> подобрал масштаб тока при неверном нуле → датчик верен в одной точке → израсходованные мА·ч врут → failsafe по <code>BATT_LOW_MAH</code> срабатывает не вовремя (<code>ap-safety-fs</code>). Плохая калибровка компаса → «EKF variance» при арме и в Loiter (<code>ap-ekf</code>).</li></ul>
 
 <h2 id="praktika">Практика</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Эта практика идёт в SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">Что прогон в симуляторе доказывает, а что требует стенда, настоящих датчиков или полёта</a>.</p></div>
 <p>Запуск SITL для всего раздела (модуль ap-sitl объясняет установку). Рама <code>-f X</code> — это Quad X; <code>-f quad</code> даёт Plus (<code>FRAME_TYPE = 0</code>), не перепутай.</p>
 <pre class="cli-block"><code>sim_vehicle.py -v ArduCopter -f X --console --map -w
 # Mission Planner / QGC: UDP 14550 (MAVProxy отдаёт туда сам)

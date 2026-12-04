@@ -87,6 +87,7 @@
 <ul><li><strong>Получает:</strong> язык передаточных функций и запасов (<code>ctl-theory</code>); запись чирпа в логе — <code>SIDD</code> и <code>SIDS</code> (<code>ap-logs</code>); спектральные оценки (<code>ctl-signals</code>); безопасный первый прогон в <code>ap-sitl</code>.</li><li><strong>Отдаёт:</strong> модель с K, T и τ — расчёту коэффициентов и запаса по фазе вместо перебора (<code>ap-tuning</code>, <code>bf-pid</code>); цену фильтра в градусах фазы (<code>bf-filters</code>).</li><li><strong>Если ошибиться здесь:</strong> завысил амплитуду чирпа → моторы в насыщении → модель описывает нелинейность, а рассчитанные по ней коэффициенты дают осцилляции в полёте (<code>ap-tuning</code>). Взял «входом» задание, а не сигнал на входе объекта → получилась характеристика с регулятором внутри → запас по фазе посчитан неверно (<code>ctl-theory</code>).</li></ul>
 
 <h2 id="praktika">Практика</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Эта практика идёт в SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">Что прогон в симуляторе доказывает, а что требует стенда, настоящих датчиков или полёта</a>.</p></div>
 <h4 id="shag-1-sinteticheskaya-proverka" class="md-subheading">Шаг 1. Синтетическая проверка</h4>
 <p>Код идентификации и подгонки; сначала — на данных с известным ответом:</p>
 <pre class="cli-block"><code>import numpy as np

@@ -668,6 +668,32 @@ def render_related(m: dict, model: dict) -> str:
     return f'<section class="related" aria-label="{_("Смежные модули")}"><p class="gc-label gc-muted">{_("Смежные модули")}</p><div class="gc-grid ref-grid">{links}</div></section>'
 
 
+SITL_MARKS = re.compile(r"SITL|sim_vehicle|make px4_sitl|gz sim|jmavsim")
+SITL_TABLE = ("ap-sitl", "chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh")
+# practices that mention SITL without running it: the course audit's own measurement (ap-aux-tune), "SITL cannot
+# do this here" (bf-led-buzzer, bf-servos-pwm), a skills matrix (eng-career)
+SITL_NOT_A_LAB = {"ap-aux-tune", "bf-led-buzzer", "bf-servos-pwm", "eng-career"}
+
+
+def sitl_note(m: dict) -> str:
+    """A pointer to the SITL limits table (plan slot 10) at the top of every practice that runs in SITL.
+    Decided on the source text, so every language shows it on the same lessons."""
+    if m["id"] == SITL_TABLE[0] or m["id"] in SITL_NOT_A_LAB:
+        return ""
+    src = strip_front_matter((ROOT / m["articleMeta"]["sourceFile"]).read_text(encoding="utf-8"))
+    if len(SITL_MARKS.findall(extract_section(src, "practice") or "")) < 2:
+        return ""
+    href = f"{SITL_TABLE[0]}.html#{SITL_TABLE[1]}"
+    if i18n.lang() != i18n.SOURCE:   # a stale translation of the target lesson may not have the table yet
+        target = ROOT / "content" / "ardupilot" / f"{SITL_TABLE[0]}.md"
+        t = i18n.translated_path(target)
+        h = re.search(r"^source_hash:\s*([0-9a-f]+)", parse_front_matter(t.read_text(encoding="utf-8")) or "", flags=re.M) if t.is_file() else None
+        if t.is_file() and not (h and h.group(1) == i18n.source_hash(target.read_text(encoding="utf-8"))):
+            href = f"{SITL_TABLE[0]}.html"
+    return (f'<div class="gc-callout" data-state="info" data-sitl-limits><p>{_("Эта практика идёт в SITL.")} '
+            f'<a href="{href}">{_("Что прогон в симуляторе доказывает, а что требует стенда, настоящих датчиков или полёта")}</a>.</p></div>\n')
+
+
 def article_sections(m: dict) -> tuple[str, str]:
     """Return (summary_html, body_html) for a published article."""
     art = m["articleMeta"]
@@ -684,7 +710,8 @@ def article_sections(m: dict) -> tuple[str, str]:
     for key, heading in (("theory", _("Теория")), ("practice", _("Практика"))):
         block = extract_section(body, key)
         if block:
-            parts.append(f"<h2>{heading}</h2>\n{block_to_paragraphs(block)}")
+            note = sitl_note(m) if key == "practice" else ""
+            parts.append(f"<h2>{heading}</h2>\n{note}{block_to_paragraphs(block)}")
     diag = extract_section(body, "diagnostics")
     if diag:
         parts.append(f"<h2>{_('Диагностика')}</h2>\n{diagnostics_to_html(diag)}")

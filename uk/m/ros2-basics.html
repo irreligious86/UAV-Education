@@ -88,6 +88,7 @@
 <p><code>ros2 bag record -o run1 /topic1 /topic2</code> пише трафік у файл (у Jazzy за замовчуванням MCAP, у Humble — SQLite3; формат задається ключем <code>-s</code>); <code>ros2 bag play run1</code> відтворює його, і твої вузли не відрізнять повтор від польоту. Це головний інструмент налагодження: записали політ із помилкою — відтворюй й лагодь вузол на столі скільки завгодно разів. Запис усіх топіків із камерами на борту швидко з&#x27;їдає диск і CPU: пиши стиснені зображення або зі зниженою частотою.</p>
 
 <h2 id="praktika">Практика</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Ця практика йде в SITL. <a href="ap-sitl.html">Що прогін у симуляторі доводить, а що потребує стенда, справжніх датчиків або польоту</a>.</p></div>
 <h4 id="krok-1-otochennya" class="md-subheading">Крок 1. Оточення</h4>
 <pre class="cli-block"><code>cd examples/ros2-docker
 docker compose build ros

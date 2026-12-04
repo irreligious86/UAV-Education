@@ -108,6 +108,7 @@ vibe = df_of(&quot;flight.bin&quot;, &quot;VIBE&quot;); print(&quot;VibeZ p95:&q
 <ul><li><strong>Получает:</strong> сообщения от всех подсистем: <code>XKF1…XKF4</code> от EKF (<code>ap-ekf</code>), <code>BAT</code> от датчика АКБ, откалиброванного в <code>ap-setup-scratch</code>, <code>RATE</code> и <code>PIDx</code> от контуров (<code>ap-tuning</code>); состав и частоту записи задаёт <code>LOG_BITMASK</code>.</li><li><strong>Отдаёт:</strong> факты для разбора: кто сменил режим, упёрся ли газ, просело ли питание; данные для своих метрик и спектров (<code>data-python</code>); критерий «до/после» для тюнинга (<code>ap-tuning</code>) и журнала тестов (<code>ap-safety-fs</code>).</li><li><strong>Если ошибиться здесь:</strong> начал разбор с навигации, пропустив <code>VIBE</code> → лечишь GPS и EKF, когда причина в механике (<code>f-frame-mech</code>). Не включил батч-сэмплинг и Fast Attitude перед тюнингом → <code>PIDx</code> на 10 Гц, спектра нет → notch и D настраиваются вслепую (<code>ap-tuning</code>).</li></ul>
 
 <h2 id="praktika">Практика</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Эта практика идёт в SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">Что прогон в симуляторе доказывает, а что требует стенда, настоящих датчиков или полёта</a>.</p></div>
 <h4 id="skript-vibratsii-i-klipping-po-logu" class="md-subheading">Скрипт: вибрации и клиппинг по логу</h4>
 <pre class="cli-block"><code>import sys
 from pymavlink import DFReader

@@ -96,6 +96,7 @@
 <ul><li><strong>Takes in:</strong> frames and field types (<code>mav-protocol</code>); the target&#x27;s heartbeat, before which no addressed commands go out; the link budget for streams (<code>link-telemetry-radios</code>).</li><li><strong>Puts out:</strong> acknowledged commands and parameters to the autopilot; missions (<code>ap-missions</code>); telemetry stream intervals; the <code>TIMESYNC</code> clock offset for fusing camera frames with telemetry (<code>per-geometry</code>).</li><li><strong>If you get this wrong:</strong> <code>PARAM_SET</code> without an echo check → the parameter is &quot;written&quot;, but the old value stays on board; for a failsafe threshold this surfaces only in a crash (<code>ap-safety-fs</code>). A mission upload cut off before <code>MISSION_ACK</code> → the mission on board is not the one in the planner, and in AUTO you find out in the air (<code>ap-missions</code>); verify by downloading.</li></ul>
 
 <h2 id="praktika">Practice</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>This practice runs in SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">What a simulator run proves, and what needs a bench, real sensors or a flight</a>.</p></div>
 <h4 id="shag-1-testy-bez-sitl" class="md-subheading">Step 1. Tests without SITL</h4>
 <p><code>examples/mavlink/mav_client.py</code> is the reference implementation; <code>fake_vehicle.py</code> is a vehicle that can drop packets.</p>
 <pre class="cli-block"><code>cd examples/mavlink

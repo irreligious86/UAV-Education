@@ -91,6 +91,7 @@
 <p><code>XKF4.SM</code> = 1.3 зі зростанням при газі, <code>MAG.MagZ</code> корелює з <code>CTUN.ThO</code>, <code>GPS.NSats</code> 14, <code>SP</code> 0.2 → компас під впливом силових проводів (метал парковки — вторинно). Рішення: compassmot/перенесення компаса на щоглу (модуль «Завади»), <code>EK3_SRC1_YAW = 3</code> (GPS з відкатом на компас) як страховка; <code>FS_EKF_THRESH</code> не чіпати.</p>
 
 <h2 id="praktika">Практика</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Ця практика йде в SITL. <a href="ap-sitl.html">Що прогін у симуляторі доводить, а що потребує стенда, справжніх датчиків або польоту</a>.</p></div>
 <h4 id="perevirka-stanu-ekf" class="md-subheading">Перевірка стану EKF</h4>
 <ol><li>У Mission Planner — вікно EKF (кнопка на HUD): стовпчики дисперсій мають бути зеленими й низькими.</li><li>У MAVProxy: повідомлення <code>EKF3 IMU0 ...</code> під час старту — очікування «using GPS» перед армом у режимах із позицією.</li><li>Pre-arm «EKF compass variance» чи «EKF velocity variance» — шукати причину в компасі (завади, калібрування) або GPS (мало супутників, HDOP).</li></ol>
 <h4 id="laboratorna-v-sitl-gps-glitch" class="md-subheading">Лабораторна в SITL: GPS-глітч</h4>

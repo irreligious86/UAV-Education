@@ -88,6 +88,7 @@
 <ul><li><strong>Получает:</strong> точки и сплайны миссии (<code>ap-missions</code>); ограничения <code>WP_SPD</code>, <code>WP_ACC</code>, <code>WP_JERK</code>; позицию и скорость от оценщика (<code>ap-ekf</code>); предел крена <code>ROLL_LIMIT_DEG</code> (<code>ap-plane-tuning</code>).</li><li><strong>Отдаёт:</strong> команду ускорения, крена или скорости — регулятору позиции и каскаду под ним (<code>ctl-theory</code>); формулу L1 — настройке <code>NAVL1_PERIOD</code> (<code>ap-plane-tuning</code>); цели с feedforward через <code>SET_POSITION_TARGET_LOCAL_NED</code> (<code>ap-companion</code>).</li><li><strong>Если ошибиться здесь:</strong> слишком малое упреждение (<code>NAVL1_PERIOD</code>) → перелёт линии и чувствительность к шуму позиции, самолёт виляет после поворотов (<code>ap-plane-tuning</code>). Companion шлёт только позицию без скорости и ускорения → регулятор узнаёт о разгоне по уже накопленной ошибке → аппарат отстаёт на поворотах (<code>ap-companion</code>).</li></ul>
 
 <h2 id="praktika">Практика</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Эта практика идёт в SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">Что прогон в симуляторе доказывает, а что требует стенда, настоящих датчиков или полёта</a>.</p></div>
 <h4 id="shag-1-pure-pursuit-v-simulyatsii" class="md-subheading">Шаг 1. Pure pursuit в симуляции</h4>
 <p>Скрипт воспроизводит график модуля и считает перелёт и расстояние до входа в коридор ±1 м:</p>
 <pre class="cli-block"><code>import math

@@ -96,6 +96,7 @@
 <p>«Чому не армиться?» — <code>ARMING_SKIPCHK</code> повідомляє причину текстом (компас, GPS, INS, параметри, RC не відкалібровано); «чому не тримає висоту в Stabilize?» — бо Stabilize = Betaflight Angle, висоту тримає AltHold; «де rates?» — <code>ACRO_RP_RATE</code>/<code>ACRO_Y_RATE</code>, <code>ACRO_RP_EXPO</code>; «де PID?» — <code>ATC_RAT_RLL_P/I/D/FF/FLTD/FLTE/FLTT</code> (rate) і <code>ATC_ANG_RLL_P</code> (angle); «де фільтри?» — <code>INS_GYRO_FILTER</code>, <code>INS_HNTCH_*</code>; «де Blackbox?» — DataFlash на SD, Review a Log; «де diff all?» — Full Parameter List → Save to file / Compare Params, або <code>param save</code> у MAVProxy.</p>
 
 <h2 id="praktika">Практика</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Ця практика йде в SITL. <a href="ap-sitl.html">Що прогін у симуляторі доводить, а що потребує стенда, справжніх датчиків або польоту</a>.</p></div>
 <h4 id="pershe-znayomstvo-bez-riziku" class="md-subheading">Перше знайомство без ризику</h4>
 <ol><li>Пройди модуль про SITL: усе нижче можна зробити на симуляторі.</li><li>Відкрий повний список параметрів у GCS і знайди <code>FRAME_CLASS</code>, <code>FRAME_TYPE</code>, <code>ARMING_SKIPCHK</code>, <code>FS_THR_ENABLE</code>.</li><li>Збережи параметри у файл із датою в імені.</li><li>Перемкни режими STABILIZE → ALT_HOLD → LOITER у SITL і подивись, які потребують GPS.</li></ol>
 <h4 id="chek-pered-pershim-realnim-polotom" class="md-subheading">Чек перед першим реальним польотом</h4>

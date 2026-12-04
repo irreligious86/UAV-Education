@@ -96,6 +96,7 @@
 <ul><li><strong>Получает:</strong> данные IMU, GPS, баро и магнитометра от драйверов (ошибки датчиков — <code>est-sensors</code>); геометрию рамы <code>CA_*</code> из airframe (<code>px4-setup-scratch</code>); параметры контуров (<code>px4-control</code>).</li><li><strong>Отдаёт:</strong> топики uORB — в лог ULog для Flight Review (<code>px4-intro</code>) и наружу в ROS 2 через uXRCE-DDS (<code>px4-ros2</code>); метод отладки «топик → модуль → параметр» — тюнингу (<code>px4-control</code>).</li><li><strong>Если ошибиться здесь:</strong> свой модуль или драйвер перегрузил процессор → <code>vehicle_angular_velocity</code> идёт реже <code>IMU_GYRO_RATEMAX</code> → аппарат качает, и причину ищут в PID (<code>px4-control</code>). Прошивка и <code>px4_msgs</code> разных версий → определения сообщений не совпадают → узлы ROS 2 не читают топики (<code>ros2-px4</code>).</li></ul>
 
 <h2 id="praktika">Практика</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Эта практика идёт в SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">Что прогон в симуляторе доказывает, а что требует стенда, настоящих датчиков или полёта</a>.</p></div>
 <h4 id="shag-1-zaglyanut-vnutr-sitl" class="md-subheading">Шаг 1. Заглянуть внутрь SITL</h4>
 <pre class="cli-block"><code>make px4_sitl gz_x500
 pxh&gt; work_queue status

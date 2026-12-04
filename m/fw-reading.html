@@ -85,6 +85,7 @@
 <ul><li><strong>Получает:</strong> модель планировщика, прерываний и DMA (<code>emb-basics</code>); теорию, с которой сверяют код (<code>ctl-theory</code>); SITL для проверки патча (<code>ap-sitl</code>).</li><li><strong>Отдаёт:</strong> порядок фильтров и место D-составляющей в коде — тюнингу (<code>bf-filters</code>, <code>ap-tuning</code>); логику миксера и приоритет осей — распределению управления (<code>ctl-allocation</code>); основу для своей сборки (<code>bf-custom</code>).</li><li><strong>Если ошибиться здесь:</strong> вывод «D считается от гироскопа» перенесён с Betaflight на ArduPilot, где D берётся от ошибки через <code>FLTD</code> → неверно читаешь действие фильтров при тюнинге (<code>ap-tuning</code>). Патч проверен только сборкой, без полёта в SITL → регресс всплывает в воздухе; автотест на каждый PR — <code>eng-ci-configs</code>.</li></ul>
 
 <h2 id="praktika">Практика</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Эта практика идёт в SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">Что прогон в симуляторе доказывает, а что требует стенда, настоящих датчиков или полёта</a>.</p></div>
 <h4 id="shag-1-karta-vyzovov" class="md-subheading">Шаг 1. Карта вызовов</h4>
 <p>Для одной прошивки — список файлов и функций пути gyro → фильтры → PID → mixer → output со ссылками (путь + строка/функция на текущем master). Для второй — только файлы.</p>
 <h4 id="shag-2-sverka-s-teoriey" class="md-subheading">Шаг 2. Сверка с теорией</h4>

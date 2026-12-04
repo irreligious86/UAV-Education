@@ -111,6 +111,7 @@
 <ul><li><strong>Takes in:</strong> a Pixhawk-compatible H7 flight controller (<code>f-fc-sensors</code>); sensor calibration results (<code>est-sensors</code>); ArduPilot habits for comparison (<code>ap-intro</code>).</li><li><strong>Hands on:</strong> the order of QGC pages to the step-by-step setup (<code>px4-setup-scratch</code>); the 1.15 → 1.17 and 1.17 → 1.18 upgrade tables to tuning, failsafes and the ROS 2 bridge (<code>px4-control</code>, <code>px4-safety-return</code>, <code>px4-ros2</code>); the ULog log to Flight Review and <code>data-python</code>.</li><li><strong>If you get it wrong here:</strong> you upgrade the firmware without checking the table → values that matched the old default silently take the new one → the vehicle flies differently and the tune must be checked again (<code>px4-control</code>). You keep an old <code>px4_msgs</code> → topics with the <code>_v1</code> suffix are not found → the offboard node cannot see the vehicle status (<code>ros2-px4</code>).</li></ul>
 
 <h2 id="praktika">Practice</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>This practice runs in SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">What a simulator run proves, and what needs a bench, real sensors or a flight</a>.</p></div>
 <h4 id="shag-1-sitl-i-qgc" class="md-subheading">Step 1. SITL and QGC</h4>
 <pre class="cli-block"><code>git clone https://github.com/PX4/PX4-Autopilot.git --recursive
 cd PX4-Autopilot

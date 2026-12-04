@@ -103,6 +103,7 @@
 <ul><li><strong>Получает:</strong> байты от транспорта — UART, UDP, радиомодем (<code>mav-routing</code>, <code>link-telemetry-radios</code>); определения сообщений из XML-диалекта, одинаковые на обеих сторонах (<code>mav-protocol</code>).</li><li><strong>Отдаёт:</strong> телеметрию (<code>ATTITUDE</code>, <code>GLOBAL_POSITION_INT</code>, <code>STATUSTEXT</code>) скриптам и GCS; команды, параметры и уставки GUIDED автопилоту (<code>ap-companion</code>); диалог загрузки миссий (<code>ap-missions</code>).</li><li><strong>Если ошибиться здесь:</strong> команда без проверки <code>COMMAND_ACK</code> → скрипт считает, что арм или взлёт прошёл, а автопилот отказал по pre-arm; причина лежит в <code>STATUSTEXT</code>, диалог разобран в <code>mav-services</code>. Потоки выше 5–10 Гц на 57600 → радиомодем захлёбывается, наземка теряет пакеты (<code>link-telemetry-radios</code>).</li></ul>
 
 <h2 id="praktika">Практика</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Эта практика идёт в SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">Что прогон в симуляторе доказывает, а что требует стенда, настоящих датчиков или полёта</a>.</p></div>
 <h4 id="shag-1-slushat-telemetriyu" class="md-subheading">Шаг 1. Слушать телеметрию</h4>
 <pre class="cli-block"><code>from pymavlink import mavutil
 

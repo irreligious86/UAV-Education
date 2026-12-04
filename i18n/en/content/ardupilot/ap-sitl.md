@@ -16,7 +16,7 @@ related:
 next:
   - ap-missions
 source: content/ardupilot/ap-sitl.md
-source_hash: cbf268837ab4
+source_hash: 031cbb3d76c7
 ---
 
 ## summary
@@ -127,6 +127,23 @@ Logs are written to `logs/` in the working folder (`.BIN`) and are read with the
 
 ### Where SITL lies
 There is no vibration or motor noise until you enable it through `SIM_VIB_*`, and even then it is a sine wave at a set frequency, not the spectrum of your frame (you cannot tune filters in SITL); the mechanics are ideal, the ESCs have no delay, the GPS has the noise you specify, and the compass sees no interference except what is modeled. PID tuning parameters from SITL do **not carry over** to a real vehicle; logic, missions, scripts, failsafes, and analysis skills do.
+
+### What SITL proves, and what needs a bench, real sensors or a flight
+A SITL run proves that the firmware decides correctly on the inputs it was given: the same code as on the flight controller, fed by a physics model and by whatever you set in the `SIM_*` parameters. Everything that depends on real hardware, real air or a real environment has to be confirmed again, step by step. The same limits hold for PX4, INAV and Betaflight SITL and for SITL with Gazebo: a better physics model moves some rows to the left, never all the way. Every lab in the course that runs in SITL links to this table.
+
+| What you are checking | SITL proves | What SITL cannot show | Where it is confirmed |
+|---|---|---|---|
+| Missions, modes, failsafe logic, Lua scripts, MAVLink clients | the decision chain and its timing on the firmware clock: which mode, after which trigger, after how long | whether the real trigger reaches the flight controller (receiver failsafe setting, battery monitor calibration, link loss as the radio actually reports it) | bench, props off: switch the transmitter off, lower the battery voltage, watch the mode change; then the staged flight test (`f-safety`) |
+| Outputs and wiring | the output functions (`SERVOn_FUNCTION`, mixer) as configured | motor order and direction, ESC protocol and range, a swapped signal wire, servo travel and direction | bench, props off: motor test, servo test, a check against the frame diagram |
+| Sensors (compass, GPS, baro, rangefinder, flow) | the behaviour with the noise, glitches and failures you inject (GPS noise and glitches, sensor failure) | interference from motor current on the compass, multipath and jamming, prop wash on the baro, real surface texture for flow | real sensors on the vehicle: compass-motor calibration, logs with motors running, a hover with logging |
+| Vibration and filters | nothing beyond the sine you set with `SIM_VIB_*` | the frame's vibration spectrum, motor noise, resonances; filters cannot be tuned in SITL | flight logs (FFT of the gyro, `VIBE`), `bf-filters`, `ap-tuning` |
+| Control loop tuning (PID, rates) | that the loop structure and the parameters load and run | inertia, motor and ESC response, prop efficiency, aerodynamics; SITL PIDs do not carry over | controlled flight with logging, tuning from real logs |
+| Latency (link, video, companion computer, control chain) | timing on the simulation computer, MAVLink routing | radio link latency and loss, companion CPU load, serial buffering, video delay | bench with the real radio and companion hardware, then flight logs |
+| EMI (video transmitter, ESC noise, power wiring) | nothing | a VTX next to the GPS, ESC switching noise on the compass and receiver, ground loops | bench with everything powered and motors spinning, then a flight with the logs checked |
+| Power (voltage sag, brownout, BEC margin, endurance) | the failsafe reaction to the voltage you feed it | real sag under load, BEC dropout, connector heating, the capacity you actually get | thrust stand or bench under load, then flight logs (`BAT`, `POWR`) |
+| Temperature (IMU drift, cold battery, ESC heat) | nothing | gyro and baro drift with temperature, a cold pack's lower voltage, ESC and motor heating | ground warm-up with logging, flights in the real conditions |
+
+The rule this gives: SITL answers "does the logic do what I meant?"; the bench answers "does the hardware do what the logic commands?"; only a controlled flight answers "does the vehicle behave as intended in real air?". A failsafe that worked in SITL counts as tested only after the bench and the staged flight test.
 
 {{diagram:sitl-arch|SITL: the same ArduCopter code gets its sensors from a physics model; MAVProxy forwards MAVLink to the GCS and to scripts, and logs are written as in flight.}}
 

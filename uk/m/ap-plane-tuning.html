@@ -88,6 +88,7 @@
 <p>Крен і тангаж — <code>FW_RR_*</code>, <code>FW_PR_*</code> і автотюн fixed-wing; TECS — <code>FW_T_*</code> (<code>FW_T_CLMB_MAX</code>, <code>FW_T_SINK_MIN</code>, <code>FW_T_SINK_MAX</code> тощо); навігація — NPFG (<code>NPFG_PERIOD</code>, <code>NPFG_DAMPING</code>), ідея та сама, що в L1; посадка — <code>FW_LND_*</code>. Набір параметрів залежить від версії — звіряйся з Fixed-wing tuning своєї версії.</p>
 
 <h2 id="praktika">Практика</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Ця практика йде в SITL. <a href="ap-sitl.html">Що прогін у симуляторі доводить, а що потребує стенда, справжніх датчиків або польоту</a>.</p></div>
 <h4 id="krok-1-sitl-litak" class="md-subheading">Крок 1. SITL-літак</h4>
 <p><code>sim_vehicle.py -v ArduPlane --map --console</code>. Зліт в AUTO за стандартною місією, перемкнутися в FBWA, перевірити, що рулі працюють у потрібний бік (у SITL — за графіком <code>RCOU</code>). Записати стартові <code>RLL2SRV_TCONST</code>, <code>PTCH2SRV_TCONST</code>, <code>NAVL1_PERIOD</code>, <code>TECS_*</code>.</p>
 <h4 id="krok-2-autotune" class="md-subheading">Крок 2. AUTOTUNE</h4>

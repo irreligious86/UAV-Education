@@ -90,6 +90,7 @@
 <ul><li><strong>Получает:</strong> координаты, высоту и скорость от автопилота по MAVLink или DroneCAN (<code>comp-mavlink</code>, <code>el-dronecan</code>); положение пилота от наземки; требование идентификации для своей страны (<code>f-regulations</code>).</li><li><strong>Отдаёт:</strong> широковещательный Remote ID; подпись MAVLink 2 на радиопортах (кадр — <code>mav-protocol</code>); правила сети для companion (<code>comp-raspberry</code>); эталонный файл параметров в git (<code>eng-ci-configs</code>).</li><li><strong>Если ошибиться здесь:</strong> радиопорт остался на MAVLink 1 или без подписи → чужая команда меняет режим или дизармит; в логе это выглядит как дизарм «сам по себе» (дерево 6 в <code>diag-troubleshooting</code>, поле <code>MODE.Rsn</code>). На сборке с обязательным Remote ID модуль не работает → аппарат не армится, и искать надо не в моторах, а в PreArm (<code>ap-safety-fs</code>).</li></ul>
 
 <h2 id="praktika">Практика</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Эта практика идёт в SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">Что прогон в симуляторе доказывает, а что требует стенда, настоящих датчиков или полёта</a>.</p></div>
 <h4 id="shag-1-karta-svoego-apparata" class="md-subheading">Шаг 1. Карта своего аппарата</h4>
 <p>Таблица из теории для своего аппарата: какие каналы есть, что сейчас открыто (порт, протокол, пароль, адрес). Отметить три самых опасных пункта.</p>
 <h4 id="shag-2-podpis-v-sitl" class="md-subheading">Шаг 2. Подпись в SITL</h4>

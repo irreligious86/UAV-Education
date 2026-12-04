@@ -92,6 +92,7 @@ sudo tc qdisc del dev lo root</code></pre>
 <p>Підпис MAVLink захищає від підміни команд, VPN — від прослуховування й підміни на IP-сегменті, стрибки частоти й AES у радіомодемі — на радіосегменті. Ніщо з цього не захищає від глушіння — від нього захищають failsafe-процедури й автономність (модуль nav-resilience).</p>
 
 <h2 id="praktika">Практика</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Ця практика йде в SITL. <a href="ap-sitl.html">Що прогін у симуляторі доводить, а що потребує стенда, справжніх датчиків або польоту</a>.</p></div>
 <h4 id="krok-1-router-iz-troma-kliyentami" class="md-subheading">Крок 1. Роутер із трьома клієнтами</h4>
 <p>На своїй машині: ArduPilot SITL (або <code>examples/mavlink/fake_vehicle.py</code>) → <code>mavlink-routerd</code> (або <code>mavproxy.py --out</code>) → три клієнти: QGC на 14550, твій скрипт на 14551, логер tlog на 14552. Перевір: скрипт без власного heartbeat не отримує адресованих йому <code>COMMAND_ACK</code>, з heartbeat — отримує.</p>
 <h4 id="krok-2-rtt-i-vtrati-pid-netem" class="md-subheading">Крок 2. RTT і втрати під netem</h4>

@@ -88,6 +88,7 @@
 <ul><li><strong>Получает:</strong> топики от моста автопилота: <code>/fmu/out/*</code> в NED с BEST_EFFORT (<code>ros2-px4</code>) или <code>/ap/*</code> в ENU (<code>ros2-ardupilot</code>); время <code>/clock</code> в симуляции (<code>tools-gazebo</code>); соглашения об осях (<code>math-linalg-rot</code>).</li><li><strong>Отдаёт:</strong> граф узлов, QoS, <code>tf2</code> и bag — архитектуре приложения (<code>ros2-app-arch</code>) и навигации (<code>ros2-nav</code>); статическое преобразование <code>base_link → camera_link</code> — геометрии камеры (<code>per-geometry</code>).</li><li><strong>Если ошибиться здесь:</strong> подписчик RELIABLE на <code>/fmu/out/*</code> → связи нет и ошибки нет → узел не получает статус, и автомат не стартует (<code>ros2-px4</code>). Не выставлен <code>use_sim_time</code> → <code>tf2</code> отказывает в преобразованиях → планировщик остаётся без позы (<code>ros2-nav</code>).</li></ul>
 
 <h2 id="praktika">Практика</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Эта практика идёт в SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">Что прогон в симуляторе доказывает, а что требует стенда, настоящих датчиков или полёта</a>.</p></div>
 <h4 id="shag-1-okruzhenie" class="md-subheading">Шаг 1. Окружение</h4>
 <pre class="cli-block"><code>cd examples/ros2-docker
 docker compose build ros

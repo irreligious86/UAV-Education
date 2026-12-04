@@ -97,6 +97,7 @@
 <ul><li><strong>Takes in:</strong> IMU, GPS, barometer and magnetometer data from the drivers (sensor errors: <code>est-sensors</code>); the frame geometry <code>CA_*</code> from the airframe (<code>px4-setup-scratch</code>); the loop parameters (<code>px4-control</code>).</li><li><strong>Hands on:</strong> uORB topics to the ULog log for Flight Review (<code>px4-intro</code>) and out to ROS 2 through uXRCE-DDS (<code>px4-ros2</code>); the &quot;topic → module → parameter&quot; debugging method to tuning (<code>px4-control</code>).</li><li><strong>If you get it wrong here:</strong> your own module or driver overloads the CPU → <code>vehicle_angular_velocity</code> arrives slower than <code>IMU_GYRO_RATEMAX</code> → the vehicle oscillates and the cause gets hunted in the PIDs (<code>px4-control</code>). Firmware and <code>px4_msgs</code> of different versions → the message definitions do not match → ROS 2 nodes cannot read the topics (<code>ros2-px4</code>).</li></ul>
 
 <h2 id="praktika">Practice</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>This practice runs in SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">What a simulator run proves, and what needs a bench, real sensors or a flight</a>.</p></div>
 <h4 id="shag-1-zaglyanut-vnutr-sitl" class="md-subheading">Step 1. Look inside SITL</h4>
 <pre class="cli-block"><code>make px4_sitl gz_x500
 pxh&gt; work_queue status

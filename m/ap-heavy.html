@@ -94,6 +94,7 @@
 <ul><li><strong>Получает:</strong> тягу и ток на мотор из тяговой таблицы (<code>f-aero-props</code>) — из них оценка <code>MOT_THST_HOVER</code>; сечения проводов и разъёмы лучей (<code>el-redundancy</code>); порядок настройки фильтров и notch (<code>ap-tuning</code>).</li><li><strong>Отдаёт:</strong> газ висения и <code>MOT_THST_EXPO</code> — удержанию высоты; частоту основной гармоники моторов — в <code>INS_HNTCH_*</code> (<code>ap-tuning</code>); сценарий отказа мотора — в applet <code>motor_failure_test.lua</code> (<code>ap-lua</code>) и в SITL (<code>ap-sitl</code>).</li><li><strong>Если ошибиться здесь:</strong> несбалансированные большие пропы → низкочастотные вибрации → рост <code>VIBE</code> и клиппинг → EKF «плывёт», аппарат теряет высоту (<code>ap-logs</code>, <code>ap-ekf</code>). Перегрузил аппарат → газ висения вырос → запаса на отказ мотора не остаётся; проверяется тестом отказа до полёта с грузом (<code>ap-lua</code>).</li></ul>
 
 <h2 id="praktika">Практика</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Эта практика идёт в SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">Что прогон в симуляторе доказывает, а что требует стенда, настоящих датчиков или полёта</a>.</p></div>
 <h4 id="shag-1-snachala-sitl" class="md-subheading">Шаг 1. Сначала SITL</h4>
 <pre class="cli-block"><code>sim_vehicle.py -v ArduCopter -f octa-quad --console --map</code></pre>
 <p>Отработай взлёт, LOITER, RTL и отказ мотора до того, как трогать железо.</p>

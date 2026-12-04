@@ -85,6 +85,7 @@
 <p>Мінімальна зміна для лабораторної (безпечна, перевірювана): додати GCS-повідомлення/поле логу (ArduPilot <code>gcs().send_text(MAV_SEVERITY_INFO, ...)</code> під час події; Betaflight — новий режим <code>DEBUG_</code> зі своїм значенням) або змінити обмеження/значення за замовчуванням параметра й побачити ефект у SITL.</p>
 
 <h2 id="praktika">Практика</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Ця практика йде в SITL. <a href="ap-sitl.html">Що прогін у симуляторі доводить, а що потребує стенда, справжніх датчиків або польоту</a>.</p></div>
 <h4 id="krok-1-karta-viklikiv" class="md-subheading">Крок 1. Карта викликів</h4>
 <p>Для однієї прошивки — список файлів і функцій шляху gyro → фільтри → PID → mixer → output із посиланнями (шлях + рядок/функція на поточному master). Для другої — лише файли.</p>
 <h4 id="krok-2-zvirka-z-teoriyeyu" class="md-subheading">Крок 2. Звірка з теорією</h4>

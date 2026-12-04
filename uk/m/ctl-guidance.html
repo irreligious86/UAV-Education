@@ -88,6 +88,7 @@
 <p>Якщо companion надсилає лише позицію, регулятор дізнається, що треба розганятися, коли помилка вже є, — апарат відстає на поворотах. <code>SET_POSITION_TARGET_LOCAL_NED</code> дає змогу передати позицію, швидкість і прискорення одночасно (маска <code>type_mask</code>): регулятор позиції доганяє лише залишок помилки.</p>
 
 <h2 id="praktika">Практика</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Ця практика йде в SITL. <a href="ap-sitl.html">Що прогін у симуляторі доводить, а що потребує стенда, справжніх датчиків або польоту</a>.</p></div>
 <h4 id="krok-1-pure-pursuit-u-simulyatsiyi" class="md-subheading">Крок 1. Pure pursuit у симуляції</h4>
 <p>Скрипт відтворює графік модуля і рахує переліт і відстань до входу в коридор ±1 м:</p>
 <pre class="cli-block"><code>import math

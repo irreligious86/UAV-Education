@@ -110,6 +110,7 @@
 <ul><li><strong>Получает:</strong> Pixhawk-совместимый полётник с H7 (<code>f-fc-sensors</code>); результаты калибровок датчиков (<code>est-sensors</code>); привычки ArduPilot для сравнения (<code>ap-intro</code>).</li><li><strong>Отдаёт:</strong> порядок экранов QGC — пошаговой настройке (<code>px4-setup-scratch</code>); таблицы перехода 1.15 → 1.17 и 1.17 → 1.18 — тюнингу, failsafe и мосту ROS 2 (<code>px4-control</code>, <code>px4-safety-return</code>, <code>px4-ros2</code>); лог ULog — Flight Review и <code>data-python</code>.</li><li><strong>Если ошибиться здесь:</strong> обновил прошивку, не сверив таблицу → значения, совпадавшие со старым умолчанием, молча получили новое → аппарат летит иначе, тюн проверять заново (<code>px4-control</code>). Оставил старый <code>px4_msgs</code> → топики с суффиксом <code>_v1</code> не находятся → offboard-узел не видит статус (<code>ros2-px4</code>).</li></ul>
 
 <h2 id="praktika">Практика</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Эта практика идёт в SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">Что прогон в симуляторе доказывает, а что требует стенда, настоящих датчиков или полёта</a>.</p></div>
 <h4 id="shag-1-sitl-i-qgc" class="md-subheading">Шаг 1. SITL и QGC</h4>
 <pre class="cli-block"><code>git clone https://github.com/PX4/PX4-Autopilot.git --recursive
 cd PX4-Autopilot

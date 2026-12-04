@@ -88,6 +88,7 @@
 <p><code>ap_dds_square.py</code> використовує той самий <code>OffboardFSM</code>, що й вузол PX4. Відмінності лише в обгортці: спостереження з <code>/ap/status</code> і <code>/ap/pose/filtered</code> (ENU → NED для автомата), «режим зовнішнього керування» = GUIDED, запит арму перетворюється на «спочатку GUIDED, потім arm», для виходу на висоту після арму — сервіс takeoff (у стані TAKEOFF), уставки позиції автомата перетворюються на швидкість (П-регулятор з обмеженням 3 м/с) на <code>/ap/cmd_vel</code> у фреймі <code>map</code>. Логіка захистів і всі тести автомата залишаються чинними.</p>
 
 <h2 id="praktika">Практика</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Ця практика йде в SITL. <a href="ap-sitl.html">Що прогін у симуляторі доводить, а що потребує стенда, справжніх датчиків або польоту</a>.</p></div>
 <h4 id="krok-1-sitl-z-dds" class="md-subheading">Крок 1. SITL з DDS</h4>
 <pre class="cli-block"><code>mkdir -p ~/ardu_ws/src &amp;&amp; cd ~/ardu_ws
 vcs import --recursive --input https://raw.githubusercontent.com/ArduPilot/ardupilot/master/Tools/ros2/ros2.repos src

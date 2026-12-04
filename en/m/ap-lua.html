@@ -121,6 +121,7 @@ return update()</code></pre>
 <ul><li><strong>Receives:</strong> the switch position through <code>RCx_OPTION = 300…315</code>; the vehicle state through the API: <code>ahrs</code>, <code>battery</code>, <code>esc_telem</code> (ESC telemetry is covered in <code>f-motors-esc</code>); board resources: more than 1 MB of flash and the <code>SCR_HEAP_SIZE</code> memory (<code>ap-intro</code>).</li><li><strong>Provides:</strong> fault injection, that is, stopping motors to test an X8 (<code>ap-heavy</code>) and scenarios in <code>ap-sitl</code>; your own guards, such as ESC temperature, as a mitigation in the FMEA (<code>ap-safety-fs</code>); QuikTune to step 5 of tuning (<code>ap-tuning</code>).</li><li><strong>If you get it wrong here:</strong> <code>SCR_HEAP_SIZE</code> too high → the EKF may fail to initialize → the vehicle does not arm, and people look for the cause in navigation (<code>ap-ekf</code>). Too low → the script fails, and the guard entered in the FMEA as a mitigation is not running at the moment of the failure (<code>ap-safety-fs</code>).</li></ul>
 
 <h2 id="praktika">Practice</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>This practice runs in SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">What a simulator run proves, and what needs a bench, real sensors or a flight</a>.</p></div>
 <h4 id="shag-1-vklyuchit-skripting-v-sitl" class="md-subheading">Step 1. Enable scripting in SITL</h4>
 <pre class="cli-block"><code>param set SCR_ENABLE 1
 reboot</code></pre>

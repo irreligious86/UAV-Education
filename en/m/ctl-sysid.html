@@ -88,6 +88,7 @@
 <ul><li><strong>Takes in:</strong> the language of transfer functions and margins (<code>ctl-theory</code>); the chirp recording in the log, <code>SIDD</code> and <code>SIDS</code> (<code>ap-logs</code>); spectral estimates (<code>ctl-signals</code>); a safe first run in <code>ap-sitl</code>.</li><li><strong>Hands off:</strong> a model with K, T and τ for computing gains and phase margin instead of trial and error (<code>ap-tuning</code>, <code>bf-pid</code>); the cost of a filter in degrees of phase (<code>bf-filters</code>).</li><li><strong>If you get this wrong:</strong> you set the chirp amplitude too high → the motors saturate → the model describes the nonlinearity, and gains computed from it cause oscillations in flight (<code>ap-tuning</code>). You took the setpoint as the &quot;input&quot; instead of the signal at the plant input → you got a response with the controller inside it → the phase margin is computed wrong (<code>ctl-theory</code>).</li></ul>
 
 <h2 id="praktika">Practice</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>This practice runs in SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">What a simulator run proves, and what needs a bench, real sensors or a flight</a>.</p></div>
 <h4 id="shag-1-sinteticheskaya-proverka" class="md-subheading">Step 1. Synthetic check</h4>
 <p>The identification and fitting code; first on data with a known answer:</p>
 <pre class="cli-block"><code>import numpy as np

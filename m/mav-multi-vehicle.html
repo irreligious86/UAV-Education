@@ -85,6 +85,7 @@
 <ul><li><strong>Получает:</strong> уникальный sysid и свой линк на каждый аппарат (<code>mav-routing</code>); позицию GNSS с её ошибкой (<code>est-gnss</code>); собственные failsafe каждого борта (<code>ap-safety-fs</code>).</li><li><strong>Отдаёт:</strong> цели GUIDED каждому аппарату (<code>ap-companion</code>); команды супервизора LOITER/BRAKE младшему по приоритету; слои высоты и точки возврата — в документацию системы (<code>eng-systems</code>).</li><li><strong>Если ошибиться здесь:</strong> два аппарата с одним sysid → наземка видит один «прыгающий» борт, команда уходит обоим (<code>mav-routing</code>). Аппарат не знает «свою» наземку → heartbeat чужой станции держит его «на связи», и GCS-failsafe не срабатывает (<code>ap-safety-fs</code>).</li></ul>
 
 <h2 id="praktika">Практика</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Эта практика идёт в SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">Что прогон в симуляторе доказывает, а что требует стенда, настоящих датчиков или полёта</a>.</p></div>
 <h4 id="shag-1-tri-apparata-v-sitl" class="md-subheading">Шаг 1. Три аппарата в SITL</h4>
 <p>Запустить три коптера командой из теории. В MAVProxy (<code>vehicle 1</code>, <code>vehicle 2</code>, …) или в наземке убедиться, что видны три sysid. Каждому — свой <code>RTL_ALT_M</code> (30/40/50 м) и свой слой высоты.</p>
 <h4 id="shag-2-marshrutizatsiya" class="md-subheading">Шаг 2. Маршрутизация</h4>

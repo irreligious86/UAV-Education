@@ -98,6 +98,7 @@
 <ul><li><strong>Получает:</strong> дальности от лидара или камеры глубины (<code>per-depth-avoid</code>); позу в <code>map</code> от моста (<code>ros2-ardupilot</code>, <code>ros2-px4</code>); геозону и собственный avoidance автопилота как последний рубеж (<code>ap-safety-fs</code>).</li><li><strong>Отдаёт:</strong> уставки: <code>TrajectorySetpoint</code> в NED для PX4 или <code>/ap/cmd_vel</code> в ENU для ArduPilot; предел скорости у препятствий по тормозному пути; путь — генерации траектории с ограничениями динамики (<code>ctl-guidance</code>).</li><li><strong>Если ошибиться здесь:</strong> считал неизвестные ячейки свободными → путь проложен «сквозь стену», которую ещё не видели → столкновение; остаётся только рубеж автопилота (<code>per-depth-avoid</code>). Отправил путь из ENU в PX4 без перевода в NED → аппарат летит не туда и не на той высоте (<code>px4-ros2</code>).</li></ul>
 
 <h2 id="praktika">Практика</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Эта практика идёт в SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">Что прогон в симуляторе доказывает, а что требует стенда, настоящих датчиков или полёта</a>.</p></div>
 <h4 id="shag-1-a-s-testami" class="md-subheading">Шаг 1. A* с тестами</h4>
 <pre class="cli-block"><code>cd examples/ros2-docker/ws/src/uav_ros2_labs
 python -m pytest -q test/test_grid_planner.py</code></pre>
