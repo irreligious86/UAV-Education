@@ -16,7 +16,7 @@ related:
 next:
   - inav-missions
 source: content/inav/inav-gps.md
-source_hash: cbf644c667f3
+source_hash: 270881bd1da7
 ---
 
 ## summary
@@ -138,7 +138,7 @@ The altitude is in centimeters: 5000 = 50 m. For landing — `nav_rth_allow_land
 
 ### Step 4. Test
 1. Wait for a 3D fix, note home in the OSD.
-2. Fly 30–50 m away, activate RTH from the switch. The aircraft should climb, return and land (multirotor).
+2. Only after the ground check of heading and home (`inav-intro`, step 3b) has passed, the aircraft has flown in ANGLE and held POSHOLD within ±2 m at 5–10 m, and the failsafe procedure and `nav_rth_altitude` are set. Nobody within 15 m of the flight path and of home (30 m for 7″+); home is where it lands, so stand at least 15 m from it. Finger on the mode switch: if within 3 s the aircraft does not turn toward home, the distance to home grows, or it circles (toilet bowl), switch to ANGLE and land by hand. Then fly 30–50 m away and activate RTH from the switch. The aircraft should climb, return and land (multirotor).
 3. Repeat with a safehome if you use one.
 4. Record HDOP, the satellites and the behavior in the log.
 

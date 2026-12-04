@@ -16,7 +16,7 @@ related:
 next:
   - inav-ipf
 source: content/inav/inav-wing.md
-source_hash: 6267680dba1b
+source_hash: 20e97d312a81
 ---
 
 ## summary
@@ -85,7 +85,7 @@ MANUAL on a switch; the CG as calculated; `platform_type = AIRPLANE`, the Flying
 ## practice
 ### Step 1. Mixer and reverses
 1. `platform_type = AIRPLANE`, the Flying Wing preset, save.
-2. The Outputs tab: the motor on S1, the elevons on servos. Check: stick right — the right elevon up, the left down; stick back — both up.
+2. Prop off for the whole of step 1; connect the battery only with the wing held. The Outputs tab: the motor on S1, the elevons on servos. Check: stick right — the right elevon up, the left down; stick back — both up.
 3. In ANGLE tilt the wing by hand: the surfaces must oppose the tilt. If they help it — reverse in the mixer, not on the radio.
 4. Trim the servos so that in MANUAL the surfaces sit at neutral.
 
@@ -96,14 +96,14 @@ MANUAL — a separate switch. ARM — a separate one. On a three-position switch
 
 ### Step 3. First flight
 1. The CG per the wing's manual (usually checked with fingers under the wing).
-2. Activate NAV LAUNCH, arm, throw level and firmly.
+2. Before the first flight: the bench failsafe test with the prop off (`inav-setup-wing`, B6), surfaces checked per step 1, nobody within 30 m and nobody in the throw direction. Arm only once you hold the wing ready to throw, gripping it ahead of the prop arc with fingers and wrist clear of it; do not swing or shake the armed wing (a sharp movement starts the motor); if you do not throw, disarm before lowering it. Abort per `inav-setup-wing` F2: a bank over 45° or a dive means MANUAL and throttle to zero. Activate NAV LAUNCH, arm, throw level and firmly.
 3. After the climb — ANGLE, assess the trim: if the wing drifts, adjust the servo trims, not the stick.
-4. A short CRUISE, a short RTH at a small distance.
+4. Only after a stable circuit at 50 m or more in ANGLE: a short CRUISE, then RTH from 150–200 m, finger on MANUAL.
 
 **An exercise without hardware: throttle in the climb and the autolaunch numbers.** Calculate with the throttle formula from the section “The default numbers and how to set them”: (1) the throttle in a climb with `nav_fw_climb_angle` 20° and in a dive with `nav_fw_dive_angle` 15° at the defaults; (2) the same with `nav_fw_pitch2thr = 20`; (3) the throttle in a 20° climb if `nav_fw_cruise_thr` is lowered to 1300, the rest at the defaults. Convert: the radius `nav_fw_loiter_radius` to meters and the length of one circle; `nav_fw_launch_velocity` to m/s; `nav_fw_launch_motor_delay` and `nav_fw_launch_timeout` to seconds. And answer from the Autotune section: which settings it changes in ANGLE, which in ACRO, what happens in MANUAL and what you must do after landing.
 
 ### Step 4. Autotune
-On the next flight: activate AUTO TUNE in ANGLE or ACRO, 3–5 minutes of sharp inputs in roll, pitch and yaw (yaw is often forgotten). Disarm on the ground, then the save stick command. Check `fw_ff_roll`, `fw_ff_pitch` before and after.
+On the next flight: at 50 m or more, with nobody within 30 m, activate AUTO TUNE in ANGLE or ACRO (if a surface oscillates or the wing loses height, switch AUTO TUNE off and fly in MANUAL or ANGLE), 3–5 minutes of sharp inputs in roll, pitch and yaw (yaw is often forgotten). Disarm on the ground, then the save stick command. Check `fw_ff_roll`, `fw_ff_pitch` before and after.
 
 Self-check: the lab is done when:
 - the elevons (right / left): stick right — up / down; left — down / up; back — up / up; forward — down / down; ANGLE, rolled right — down / up; rolled left — up / down; nose lowered — up / up; nose raised — down / down;

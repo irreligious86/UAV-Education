@@ -29,7 +29,7 @@ related:
 next:
   - inav-missions
 source: content/inav/inav-mc-tuning.md
-source_hash: 29b517b79e06
+source_hash: 0228475ec808
 ---
 
 ## summary
@@ -316,7 +316,7 @@ set ez_response = 80
 ```
 
 ### Moving to real hardware
-The order is the same as in the table “The tuning order for a GPS copter”. The props come off for the whole time you work with the CLI and go on only before the flight. Before the first flight after changing PIDs or filters: a `diff all` backup (`inav-cli-backup`), the ANGLE switch in a known position, an altitude of no more than 3 m, after 30 seconds of hover — land and check the motors by hand. Hot motors mean that the filters let noise through: restore the previous cutoff. Change one group of settings per flight. The criteria for hardware: in the hover log `gyroADC` follows `axisRate` without oscillation; in ALTHOLD the altitude holds within ±0.5 m; after the stick is released in POSHOLD the aircraft does not come back by more than 1 m.
+The order is the same as in the table “The tuning order for a GPS copter”. The props come off for the whole time you work with the CLI and go on only before the flight. Before the first flight after changing PIDs or filters: a `diff all` backup (`inav-cli-backup`), the ANGLE switch in a known position, an altitude of no more than 3 m for the manual-mode flights; navigation-mode checks (ALTHOLD, POSHOLD, stops from speed) at 5–10 m, nobody within 15 m (30 m for 7″+), PREARM on 7″+; if it oscillates or drifts, switch to ANGLE and land, after 30 seconds of hover — land and check the motors by hand. Hot motors mean that the filters let noise through: restore the previous cutoff. Change one group of settings per flight. The criteria for hardware: in the hover log `gyroADC` follows `axisRate` without oscillation; in ALTHOLD the altitude holds within ±0.5 m; after the stick is released in POSHOLD the aircraft does not come back by more than 1 m.
 
 Self-check: the lab is done when:
 - step 1: kP, kI, kD, kCD of roll and pitch match the reference to the third significant digit; the rate at 60 % stick is 133 °/s (±1); the TPA factor is 0.90; the ANGLE setpoint is 39.6 °/s (±0.2);

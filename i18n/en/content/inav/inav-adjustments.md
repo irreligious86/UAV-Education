@@ -25,7 +25,7 @@ related:
 next:
   - inav-mc-tuning
 source: content/inav/inav-adjustments.md
-source_hash: 12aaa4db3adc
+source_hash: 7c491e1085b7
 ---
 
 ## summary
@@ -292,7 +292,7 @@ The propellers stay off until item 4.
 1. Save a `diff all`. Enter the lines from step 1 for your channels, `save`.
 2. On the bench: the selector in the position of a function, press the adjustment switch — two beeps up, one down; `get` in the CLI shows the new value.
 3. Reboot without saving — the value is back. Repeat the adjustment and give the Save stick command: the OSD shows “** SETTINGS SAVED **”, and after a reboot the value is the new one.
-4. Flight: a fixed wing at an altitude of at least 50 m in CRUISE or a multirotor in a hover. One function, one step at a time. The check: in the `diff all` after landing and saving one line has changed.
+4. Flight: a fixed wing at an altitude of at least 50 m in CRUISE or a multirotor in a hover; nobody within 15 m (30 m for wings and 7″+). Write down the starting value; if oscillation appears, step the value back at once, switch to ANGLE or MANUAL, land and restore from `diff all`. One function, one step at a time. The check: in the `diff all` after landing and saving one line has changed.
 
 Self-check: the lab is done when:
 - step 1: the decoding of the five lines matches the answer, line 4 is written as 1300…1675, the two lines you wrote match character for character (calculation);

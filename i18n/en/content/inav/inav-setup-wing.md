@@ -22,7 +22,7 @@ next:
   - inav-wing
   - inav-missions
 source: content/inav/inav-setup-wing.md
-source_hash: 27c6edf8e6e6
+source_hash: fbf1e22f0ba8
 ---
 
 ## summary
@@ -232,10 +232,10 @@ Safety: the prop stays off until F2. Connect the battery only while holding the 
 
 **Field**
 - **F1. Preflight check.** Control surfaces per the table (MANUAL and ANGLE), the battery full, the CG, the prop tight, the failsafe procedure in the OSD, wind ≤ 5 m/s, the throw into the wind, a site with no people in the direction of the throw.
-- **F2. First throw.** The prop goes on now. ANGLE + NAV LAUNCH, arm, a firm level throw with the nose slightly up. Abort criteria: in the first 2 s the wing banks more than 45° or dives — MANUAL at once, throttle to zero, glide straight ahead. It does not climb within 5 s at full throttle — throttle to zero, land and check the CG and the throws. After climbing 30–50 m — a circuit in ANGLE at a quarter throttle.
+- **F2. First throw.** The prop goes on now. Arm only once you hold the wing ready to throw, gripping it ahead of the prop arc with fingers and wrist clear of it; do not swing or shake the armed wing (a sharp movement starts the motor); if you do not throw, disarm before lowering it. ANGLE + NAV LAUNCH, arm, a firm level throw with the nose slightly up. Abort criteria: in the first 2 s the wing banks more than 45° or dives — MANUAL at once, throttle to zero, glide straight ahead. It does not climb within 5 s at full throttle — throttle to zero, land and check the CG and the throws. After climbing 30–50 m — a circuit in ANGLE at a quarter throttle.
 - **F3. Servo autotrim.** Straight and level flight in ANGLE. Activate SERVO AUTOTRIM and hold for 2 s (the firmware averages the servo outputs, per `servos.c`), leave the switch on, land, disarm — the new `mid` values are saved. If you turn the switch off before disarming, the old centers come back. The alternative is `feature FW_AUTOTRIM`: continuous trimming in level flight outside MANUAL, saved on disarm; in 9.1 it moves the center only while the I-term is stable (it does not trim in turbulence or in a turn).
 - **F4. Autotune.** At an altitude of ≥ 50 m activate AUTO TUNE on top of ANGLE and for 3–5 minutes give sharp full deflections on one axis at a time. Do not land in AUTO TUNE. The source `pid_autotune.c` 9.1.0 changes only FF and the rates and does not touch P and I (the code is the same in 8.0.1, but the documentation still promised PIFF; it was corrected in 9.1). The rates change only in ACRO/HORIZON and only if `fw_autotune_rate_adjustment` is not FIXED; in ANGLE only FF is tuned. Save after disarming with the stick command (throttle low, yaw left, pitch down, roll right). Write down `fw_ff_roll`, `fw_ff_pitch` and the rates before and after.
-- **F5. RTH and the loiter.** Fly 200–300 m away at an altitude of 40 m and activate NAV RTH: the wing climbs to 50 m, turns around and loiters over home. Measure the radius on the OSD (the distance to home oscillates around 60 m). Then once — a failsafe by turning the radio off at 300 m: RTH must activate by itself.
+- **F5. RTH and the loiter.** Fly 200–300 m away at an altitude of 40 m and activate NAV RTH: the wing climbs to 50 m, turns around and loiters over home. Measure the radius on the OSD (the distance to home oscillates around 60 m). Then the failsafe test per `f-safety` stage 4: first trigger the FAILSAFE mode from a switch and confirm RTH, then turn the radio off at 150–300 m with the flight path clear of people; RTH must activate by itself. Abort: if RTH has not started within 2 s, or the wing heads away or toward people, turn the radio on and take MANUAL.
 - **F6. Backup.** Download the blackbox log, take a `diff all` after autotune and autotrim, and save both next to the servo table.
 
 What you should get: a servo table without a single reversal in the result column; the CG within 126–138 mm; a voltage error < 0.05 V/cell; mAh within 5 % of the charger; the launch log shows the throw, the 0.5 s delay and the throttle going to 1700; an RTH loiter with a radius of 60 ± 15 m.

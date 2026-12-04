@@ -15,7 +15,7 @@ related:
 next:
   - inav-wing
 source: content/inav/inav-missions.md
-source_hash: a20cffcc9f5c
+source_hash: ef6f2bf609a6
 ---
 
 ## summary
@@ -131,7 +131,7 @@ Paste the output into the CLI, then compare it with what the Mission Control tab
 
 ### Step 3. Flight
 1. A 3D fix, home recorded, the mission loaded (`wp` shows the list).
-2. Arm, ANGLE, take off by hand to a safe altitude.
+2. Only after RTH and failsafe have been tested (`inav-gps`, `inav-setup-scratch`), with `nav_rth_altitude` above every obstacle on the route, `failsafe_mission_delay` written down, the whole route in line of sight and nobody within 15 m of any leg: arm, ANGLE, take off by hand to a safe altitude.
 3. Activate NAV WP with the switch. Watch the waypoints being passed in the OSD.
 4. At any moment — turn NAV WP off and take control.
 

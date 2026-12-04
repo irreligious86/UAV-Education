@@ -15,7 +15,7 @@ related:
 next:
   - inav-gps
 source: content/inav/inav-intro.md
-source_hash: d0914c88e729
+source_hash: 62a7946e584d
 ---
 
 ## summary
@@ -193,8 +193,8 @@ INAV flies where it thinks it is flying; you can check that without props:
 ### Step 4. First flight
 1. In an open area wait for a 3D fix (the satellite count in the OSD).
 2. Arm, ANGLE, a short hover / a circuit.
-3. Switch to ALTHOLD, then POSHOLD. Watch how it holds.
-4. RTH at a short distance and low altitude, ready to take over.
+3. Only after step 3b has passed and `failsafe_procedure` and `nav_rth_altitude` are set; nobody within 15 m (30 m for 7″+). Switch to ALTHOLD, then POSHOLD at 5–10 m, finger on the ANGLE position. Watch how it holds.
+4. RTH from 30–50 m (it climbs to `nav_rth_altitude`), standing 15 m from home, ready to take over: any drift or circling means ANGLE and land.
 
 ## diagnostics
 - **Symptom:** it does not arm although everything is configured
