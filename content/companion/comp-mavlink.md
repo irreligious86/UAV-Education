@@ -103,6 +103,7 @@ for _ in range(20):
 ```
 
 ### Шаг 2. Команда с подтверждением
+Только SITL: этот код армит моторы и набирает 15 м. На реальном аппарате — только на столе со снятыми пропеллерами и без строки `MAV_CMD_NAV_TAKEOFF` (успешный арм крутит моторы на холостых). Полёт с companion на железе — по шагу 3 из `ap-companion`: пилот армит и взлетает вручную, код сам никогда не армит.
 ```python
 def command(m, cmd, *params):
     m.mav.command_long_send(m.target_system, m.target_component, cmd, 0, *params)

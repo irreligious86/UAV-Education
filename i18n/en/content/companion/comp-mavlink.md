@@ -16,7 +16,7 @@ related:
 next:
   - comp-esp32
 source: content/companion/comp-mavlink.md
-source_hash: 9b5ca1e47bc0
+source_hash: ba4d07d3bb1d
 ---
 
 ## summary
@@ -105,6 +105,7 @@ for _ in range(20):
 ```
 
 ### Step 2. An acknowledged command
+SITL only: this code arms the motors and climbs to 15 m. On a real vehicle run it only on the bench with the props off and without the `MAV_CMD_NAV_TAKEOFF` line (a successful arm spins the motors at idle). A companion flight on hardware follows `ap-companion` step 3: the pilot arms and takes off by hand, and the code never arms by itself.
 ```python
 def command(m, cmd, *params):
     m.mav.command_long_send(m.target_system, m.target_component, cmd, 0, *params)

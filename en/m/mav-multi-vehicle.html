@@ -120,7 +120,7 @@ while True:
                 m.mav.command_long_send(b, 1, mavutil.mavlink.MAV_CMD_DO_SET_MODE, 0,
                     mavutil.mavlink.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, LOITER, 0, 0, 0, 0, 0)
                 held.add(b)</code></pre>
-<p>Set up a conflict: two vehicles in GUIDED flying head-on at the same altitude. Check that the supervisor triggers, and write down the distance at the moment it triggers and the minimum distance after that.</p>
+<p>Set up a conflict: two vehicles in GUIDED flying head-on at the same altitude. Check that the supervisor triggers, and write down the distance at the moment it triggers and the minimum distance after that. This lab is SITL only: the supervisor commands every vehicle whose telemetry reaches port 14560, so it is never started on a machine or router that also carries a real vehicle; before starting it, check in the GCS that the only sysids visible are the three SITL instances.</p>
 <h4 id="shag-4-follow" class="md-subheading">Step 4. FOLLOW</h4>
 <p>Vehicle 3: <code>FOLL_ENABLE = 1</code> (refresh the parameters), <code>FOLL_SYSID = 2</code>, <code>FOLL_OFS_X = -10</code>, <code>FOLL_OFS_Z = -5</code> (5 m above), <code>FOLL_OFS_TYPE = 1</code>. Vehicle 2 flies a mission, vehicle 3 is in FOLLOW mode. Record the follower&#x27;s lag from the log on straight legs and in turns. Then shut down vehicle 2 (or its link) and describe how the follower behaves.</p>
 <h4 id="shag-5-raschet-distantsii" class="md-subheading">Step 5. The distance calculation</h4>

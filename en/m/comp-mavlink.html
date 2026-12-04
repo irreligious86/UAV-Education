@@ -124,6 +124,7 @@ for _ in range(20):
     else:
         print(&quot;FC says:&quot;, msg.text)</code></pre>
 <h4 id="shag-2-komanda-s-podtverzhdeniem" class="md-subheading">Step 2. An acknowledged command</h4>
+<p>SITL only: this code arms the motors and climbs to 15 m. On a real vehicle run it only on the bench with the props off and without the <code>MAV_CMD_NAV_TAKEOFF</code> line (a successful arm spins the motors at idle). A companion flight on hardware follows <code>ap-companion</code> step 3: the pilot arms and takes off by hand, and the code never arms by itself.</p>
 <pre class="cli-block"><code>def command(m, cmd, *params):
     m.mav.command_long_send(m.target_system, m.target_component, cmd, 0, *params)
     ack = m.recv_match(type=&quot;COMMAND_ACK&quot;, blocking=True, timeout=3)

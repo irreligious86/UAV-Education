@@ -22,7 +22,7 @@ related:
 next:
   - per-mapping
 source: content/companion/nav-vtrn.md
-source_hash: 8412fa43e4e3
+source_hash: 60fe813ec1b8
 ---
 
 ## summary
@@ -223,7 +223,7 @@ on GPS2 (vision) from t = 127.7 s: 1498 XKF4 samples, SP max 8.13, SP median 0.0
 2. **Bench, props off.** A quadcopter with the camera pointing straight down (a global shutter or an exposure ≤ 1/1000 s), a calibration with a reprojection error ≤ 0.5 px (per-geometry), AGL from a rangefinder (`RNGFND1_ORIENT = 25`), not the barometer over the takeoff point; the frame timestamps converted to the autopilot's clock (`TIMESYNC`). The node on the desk sends `GPS_INPUT` at 5 Hz with the parking position; `GPS2_TYPE = 14`, the GCS shows a 3D Fix for GPS2, `PreArm` is clean.
 3. **Recording, vision not in the loop** (`GPS2_TYPE = 0`, the node only records): Loiter and a manual flight at 60–120 m, 5–10 min, including a stretch without landmarks. Save the frames with timestamps, `ATTITUDE`, the rangefinder, `GPS_RAW_INT`.
 4. **An offline replay** of the recording with the same code. Acceptance: median fix error against GNSS ≤ 3 m, p95 ≤ 10 m; no accepted fix with an error > 5σ; after more than 2 s without VO the node reports `fix_type = 1`; the longest stretch without fixes ≤ 30 s; the heading correction from the map within ±5° of the compass.
-5. **Shadow mode in flight**: `GPS2_TYPE = 14`, GNSS primary (vision reports 8 "satellites"). Acceptance from the log: `GPS[1]` within 5 m of `GPS[0]` 95 % of the time, message interval 200 ± 45 ms.
+5. **Shadow mode in flight**: `GPS2_TYPE = 14`, GNSS primary and locked (`GPS_AUTO_SWITCH = 0`, `GPS_PRIMARY = 0`, so the EKF never selects the vision receiver; vision reports 8 "satellites"). Loiter at 60–120 m, within line of sight, nobody within 15 m (30 m for 7″ and larger) of the flight path. Abort: switch to AltHold and land by hand on `EKF variance` or a `GPS Glitch`. Acceptance from the log: `GPS[1]` within 5 m of `GPS[0]` 95 % of the time, message interval 200 ± 45 ms.
 6. **Live mode**, only after items 4 and 5, props on: altitude ≥ 60 m over a field with no people, a geofence, `FS_EKF_ACTION = 1`, the pilot ready to switch to AltHold. Do not jam the GNSS: `GPS_AUTO_SWITCH = 0` and `GPS_PRIMARY = 1` move the EKF onto vision, while the real receiver stays in the log as the reference. Abort on `EKF variance`, a `GPS Glitch` lasting more than 10 s, or a disagreement with GNSS of > 10 m.
 
 Self-check: the lab is done when (SITL path): you have your own VO error table for the three runs that agrees with the step 2 table (at the end of the route, on the order of 6, 28 and 293 m), and an "error vs distance" plot with the causes of drift named (the AGL error: scale; the integrated heading: a failure in a turn; the lake: VO failures); the median fix error is ≤ 0.5 m, and a fix with an error > 3σ has been found; arming with `GPS2_TYPE = 14` succeeded, and after `SIM_GPS_DISABLE = 1` (4.6.3; `SIM_GPS1_ENABLE = 0` from 4.7) the route and RTL were completed with an EKF error against the truth of ≤ 3 m at working altitude; the false +60 m fix was rejected (`GPS Glitch`, `XKF4.SP` > 1 in the log), and at least one failure from step 7 has been reproduced. (Hardware): the offline replay of the recording meets the criteria of item 4, and shadow mode meets those of item 5; live mode is optional.

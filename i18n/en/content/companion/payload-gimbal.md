@@ -19,7 +19,7 @@ related:
 next:
   - per-mapping
 source: content/companion/payload-gimbal.md
-source_hash: 003ae597c284
+source_hash: d16bd844169c
 ---
 
 ## summary
@@ -122,7 +122,7 @@ Check that `COMMAND_ACK` = ACCEPTED and the orientation in `GIMBAL_DEVICE_ATTITU
 Mission: takeoff → `DO_SET_ROI_LOCATION` on the object → three waypoints around the object → `DO_SET_CAM_TRIGG_DIST` 5 m on the straight leg (param3 = 1: first shot immediately) → `DO_SET_ROI_NONE` → RTL. After the flight (SITL) find the `CAM` messages in the log and count whether the number of shots matches ⌈leg length / 5 m⌉: the first shot is on the command, then every 5 m with a small overshoot, so a shot exactly at the end of the leg already falls past it. Without param3 = 1 there is no first shot: the firmware only remembers the point (`ap-payload`).
 
 ### Step 5. Center of gravity with the payload
-On a real vehicle (or by calculation from the masses): hover without the payload and with it, compare the average motor outputs (`RCOU`) front and rear. Record the spread in percent and the decision (move the payload/battery).
+On a real vehicle (or by calculation from the masses): first, on the bench with the props off, secure the payload and its cable and check that the vehicle balances level when lifted at the frame center; then hover at 2–3 m in AltHold or Loiter, nobody within 15 m (30 m for 7″ and larger), without the payload and with it (abort: land at once if the vehicle drifts or yaws against the sticks, oscillates, or any motor output in `RCOU` stays above 85 % of its range, a course guideline); compare the average motor outputs (`RCOU`) front and rear. Record the spread in percent and the decision (move the payload/battery).
 
 Self-check: the lab is done when the gimbal status (`GIMBAL_DEVICE_ATTITUDE_STATUS`) is visible in the GCS and its rate is recorded, the transmitter stick sets the angle with `MNT1_RC_RATE = 0` and the rate with 30 while respecting the limits, the code gets `COMMAND_ACK` = ACCEPTED (on PX4 after `DO_GIMBAL_MANAGER_CONFIGURE`) and the orientation in `GIMBAL_DEVICE_ATTITUDE_STATUS` matches the command, the number of `CAM` records in the mission log equals ⌈leg length / 5 m⌉ (or one or two fewer on a long leg, because the overshoot of the 50 Hz check accumulates), and the spread of the average `RCOU` of the front and rear motors with the payload is computed in percent (more than ~10 %: move the payload or the battery).
 

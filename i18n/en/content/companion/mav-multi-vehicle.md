@@ -18,7 +18,7 @@ related:
 next:
   - eng-systems
 source: content/companion/mav-multi-vehicle.md
-source_hash: 969d56a0e0a5
+source_hash: 9bf79c106176
 ---
 
 ## summary
@@ -107,7 +107,7 @@ while True:
                     mavutil.mavlink.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, LOITER, 0, 0, 0, 0, 0)
                 held.add(b)
 ```
-Set up a conflict: two vehicles in GUIDED flying head-on at the same altitude. Check that the supervisor triggers, and write down the distance at the moment it triggers and the minimum distance after that.
+Set up a conflict: two vehicles in GUIDED flying head-on at the same altitude. Check that the supervisor triggers, and write down the distance at the moment it triggers and the minimum distance after that. This lab is SITL only: the supervisor commands every vehicle whose telemetry reaches port 14560, so it is never started on a machine or router that also carries a real vehicle; before starting it, check in the GCS that the only sysids visible are the three SITL instances.
 
 ### Step 4. FOLLOW
 Vehicle 3: `FOLL_ENABLE = 1` (refresh the parameters), `FOLL_SYSID = 2`, `FOLL_OFS_X = -10`, `FOLL_OFS_Z = -5` (5 m above), `FOLL_OFS_TYPE = 1`. Vehicle 2 flies a mission, vehicle 3 is in FOLLOW mode. Record the follower's lag from the log on straight legs and in turns. Then shut down vehicle 2 (or its link) and describe how the follower behaves.
