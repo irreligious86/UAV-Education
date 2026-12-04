@@ -89,6 +89,17 @@
       ],
       "answer": 3,
       "explain": "The filter matches the measurement with the state at the time of measurement; otherwise it introduces an error."
+    },
+    {
+      "q": "A filter with state [height, vertical speed] gets only baro readings (H = [1, 0]). Why does a baro reading change the speed estimate?",
+      "options": [
+        "The prediction step creates a covariance between height and speed, so the gain K has a speed component",
+        "H = [1, 0] measures speed as well",
+        "It does not: with H = [1, 0] the speed comes from the model only",
+        "Because Q = 0"
+      ],
+      "answer": 0,
+      "explain": "P⁻ = F·P·Fᵀ + Q puts p_v·Δt off the diagonal; K = P⁻·Hᵀ/S is the first column of P⁻ divided by S, so its speed component is not zero. Speed is observable from a series of heights."
     }
   ]
 }

@@ -73,6 +73,43 @@
    "unit": "",
    "tol": 0.01,
    "solution": "K = P/(P + R). With a noisy measurement (R ≫ P) the filter barely listens to the sensor; with a confident measurement K → 1."
+  },
+  {
+   "id": "speed-from-baro",
+   "title": "Speed correction from a baro reading",
+   "statement": "A height and vertical speed filter, Δt = **{dt} s**. Before the step P = diag(**{ph}** m², **{pv}** (m/s)²), no covariance, Q = 0. The baro (R = **{r}** m²) gives an innovation y = **{y} m**. By how much does the speed estimate change (m/s)?",
+   "params": {
+    "dt": [
+     0.1,
+     0.2,
+     0.5,
+     1
+    ],
+    "ph": {
+     "min": 0.1,
+     "max": 2,
+     "step": 0.1
+    },
+    "pv": {
+     "min": 0.1,
+     "max": 4,
+     "step": 0.1
+    },
+    "r": {
+     "min": 0.05,
+     "max": 1,
+     "step": 0.05
+    },
+    "y": {
+     "min": 0.2,
+     "max": 2,
+     "step": 0.1
+    }
+   },
+   "answer": "pv*dt/(ph+pv*dt**2+r)*y",
+   "unit": "m/s",
+   "tol": 0.01,
+   "solution": "Prediction: P⁻ = F·P·Fᵀ = [[p_h + p_v·Δt², p_v·Δt], [p_v·Δt, p_v]]. S = p_h + p_v·Δt² + R, the speed component of the gain K_v = p_v·Δt / S, Δv = K_v·y. The baro does not measure speed: the correction goes through the covariance p_v·Δt that the prediction created."
   }
  ]
 }
