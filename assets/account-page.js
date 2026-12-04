@@ -26,7 +26,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       var data = Object.fromEntries(new FormData(form).entries());
       busy(form, true); msg(T("Связываюсь с сервером…"));
       Promise.resolve().then(function () { return handler(data); })
-        .then(function (text) { if (text) msg(text, "ok"); })
+        .then(function (text) { msg(text || "", text ? "ok" : ""); })   // no text: clear «Связываюсь с сервером…»
         .catch(function (err) { msg(window.UAVAccount.humanError(err), "critical"); })
         .then(function () { busy(form, false); });
     });

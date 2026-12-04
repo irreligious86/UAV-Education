@@ -1627,7 +1627,7 @@ def render_progress(model: dict) -> str:
     </section>
     <section class="gc-panel" id="history">
       <h2 class="gc-title">{_("История")}</h2>
-      <p class="gc-muted">{_("Последние открытые уроки и раздел, на котором ты остановился. Хранится в этом браузере, после входа — и в аккаунте.")}</p>
+      <p class="gc-muted">{_("Последние открытые уроки и раздел, на котором ты остановился. Хранится в твоём аккаунте.")}</p>
       <div data-history-list></div>
     </section>
     <section class="gc-panel" id="bookmarks">
@@ -1646,7 +1646,7 @@ def render_progress(model: dict) -> str:
 {tracks}
 """ + tr_html("""    <section class="gc-panel">
       <p class="gc-label gc-muted">Данные</p>
-      <p class="gc-muted">Прогресс хранится в этом браузере. Экспортируй, чтобы перенести на другое устройство или сохранить копию.</p>
+      <p class="gc-muted">Прогресс хранится в твоём аккаунте и виден на любом устройстве после входа. Экспорт — это копия в файле на всякий случай.</p>
       <div class="progress-actions">
         <gc-button variant="secondary" data-export>Скачать JSON</gc-button>
         <label class="gc-tag" style="cursor:pointer">Импорт JSON <input type="file" accept="application/json" data-import hidden></label>
