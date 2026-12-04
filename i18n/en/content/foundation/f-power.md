@@ -16,7 +16,7 @@ related:
 next:
   - f-motors-esc
 source: content/foundation/f-power.md
-source_hash: 995f6feaaa1a
+source_hash: 6327e2433e7c
 ---
 
 ## summary
@@ -51,7 +51,7 @@ Log of a heavy 10" on 6S (battery at 23.8 V at the start of the flight): median 
 t ≈ (capacity × usable fraction) / average current. Fraction: 0.8 for LiPo (landing at 3.5 V/cell), 0.85 for Li-Ion (down to 3.0 V/cell). Average current — from the log (`BAT.Curr`/`amperageLatest`), not from hover: 5" freestyle — 25–40 A average with 60–100 A peaks; 7" long range cruise — 8–12 A; X8 15" hover ~30 A. Example: 6S 4000 mAh Li-Ion on a 7" at 10 A: 0.85 × 4 / 10 × 60 ≈ 20 min. Check after the flight: the mAh put back by the charger must match `CurrTot`/mAh drawn in the log within ±10% — otherwise the current sensor is calibrated wrong (`BATT_AMP_PERVLT`, `ibata_scale`).
 
 ### Sag and internal resistance in numbers
-U under load = E − I·R. A “fresh” LiPo 6S 1300 mAh 100C: R ≈ 2 mΩ/cell → 12 mΩ/pack; at 80 A the sag is 1 V (4.0 → 3.84 V/cell). The same pack after 150 cycles — 6 mΩ/cell → 36 mΩ → 2.9 V of sag: this is why “old” packs trigger the OSD warning on the very first punch. Li-Ion 6S4P P42A ≈ 40–50 mΩ/pack: at 60 A — 2.4–3 V, one cell's worth is “lost”; that is why warning thresholds are set by voltage **under load** or by mAh (the rule and numbers — next subsection). Heat: 60 A × 60 A × 0.045 Ω = 160 W in the pack — Li-Ion heats up noticeably; LiPo 100C — 80 × 80 × 0.012 = 77 W. In detail (chemistries, packs, BMS) — the “Li-Ion packs” module.
+U under load = E − I·R. A “fresh” LiPo 6S 1300 mAh 100C: R ≈ 2 mΩ/cell → 12 mΩ/pack; at 80 A the sag is 1 V (4.0 → 3.84 V/cell). The same pack after 150 cycles — 6 mΩ/cell → 36 mΩ → 2.9 V of sag: this is why “old” packs trigger the OSD warning on the very first punch. Li-Ion 6S4P P42A ≈ 38–58 mΩ/pack (cells plus strip and joints, `el-battery-packs`): at 60 A — 2.3–3.5 V, one cell's worth is “lost”; that is why warning thresholds are set by voltage **under load** or by mAh (the rule and numbers — next subsection). Heat: 60 A × 60 A × 0.045 Ω = 160 W in the pack — Li-Ion heats up noticeably; LiPo 100C — 80 × 80 × 0.012 = 77 W. In detail (chemistries, packs, BMS) — the “Li-Ion packs” module.
 
 ### Voltage thresholds: warning and landing
 **Two different voltages.** The rest voltage E is what a cell shows with no current, 1–2 minutes after landing (estimate): it tells you the state of charge. The voltage under load U = E − I·R is what the flight controller sees in flight, and alarms trigger on it. The difference is the sag: at the same state of charge it is larger the higher the current and the older the pack (above: 2 → 6 mΩ/cell over 150 cycles). Hence two rules:

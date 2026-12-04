@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-04T04:13:16+00:00",
- "head": "aad168be",
+ "generated_at": "2026-12-04T05:16:23+00:00",
+ "head": "d2b82abb",
  "totals": {
   "day": "2026-12-04",
   "date": "2026-12-04T23:59:59Z",
-  "commits": 8,
+  "commits": 9,
   "modules_added": 0,
-  "modules_touched": 2,
-  "content_lines_added": 70,
+  "modules_touched": 3,
+  "content_lines_added": 77,
   "content_lines_removed": 9,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 176,
-  "words_total": 704489,
+  "words_total": 704992,
   "diagrams_total": 383,
-  "commits_total": 375,
+  "commits_total": 376,
   "fc_errors_total": 239,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -324,16 +324,16 @@
   {
    "day": "2026-12-04",
    "date": "2026-12-04T23:59:59Z",
-   "commits": 8,
+   "commits": 9,
    "modules_added": 0,
-   "modules_touched": 2,
-   "content_lines_added": 70,
+   "modules_touched": 3,
+   "content_lines_added": 77,
    "content_lines_removed": 9,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 176,
-   "words_total": 704489,
+   "words_total": 704992,
    "diagrams_total": 383
   }
  ],
@@ -2002,7 +2002,7 @@
    "section": "electronics",
    "title": "Электроника и радио",
    "modules": 11,
-   "words": 32801
+   "words": 33304
   },
   {
    "day": "2026-12-04",
@@ -5386,7 +5386,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "companion",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -5412,7 +5412,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-logs",
     "data-python",
@@ -5438,7 +5438,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -6480,7 +6480,7 @@
    "diagram_scripts": 0,
    "task_banks": 3,
    "quiz_banks": 4,
-   "section": "electronics",
+   "section": "foundation",
    "modules": [
     "diag-troubleshooting",
     "el-measure",
@@ -7840,7 +7840,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "px4",
    "modules": [
     "ap-intro",
     "bf-intro",
@@ -8334,7 +8334,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "math",
+   "section": "estimation",
    "modules": [
     "est-kalman",
     "math-ode-dyn"
@@ -9959,7 +9959,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "companion",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -12168,6 +12168,29 @@
    "quiz_banks": 0,
    "section": "",
    "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "d2b82abb",
+   "date": "2026-12-04T04:13:23+00:00",
+   "day": "2026-12-04",
+   "subject": "Plan slot 11: where the battery rules come from and when they hold",
+   "modules_touched": 1,
+   "content_lines_added": 7,
+   "content_lines_removed": 0,
+   "i18n_files": 1,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "electronics",
+   "modules": [
+    "el-battery-packs"
+   ],
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,

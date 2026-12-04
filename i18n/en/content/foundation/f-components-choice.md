@@ -19,7 +19,7 @@ related:
 next:
   - eng-method-101
 source: content/foundation/f-components-choice.md
-source_hash: e57d7f6d3be3
+source_hash: 9b468c7c1eca
 ---
 
 ## summary
@@ -92,7 +92,7 @@ The calculator below computes T/W, hover current and flight time from your numbe
 
 - **Receives:** g/W and the thrust table for the chosen prop (`f-aero-props`); thrust and current by mode (`f-mechanics`); battery chemistry properties (`f-power`); the board's number of UARTs and BEC current (`f-fc-sensors`).
 - **Provides:** a specification with a mass budget, T/W and flight time — to the requirements with IDs (`eng-method-101`); currents per rail — to the power circuit (`el-power-design`); the same loop as a calculation from a statement of work — `des-sizing`.
-- **If you get it wrong here:** T/W less than 2 at full load → hovering on most of the throttle range, no margin in wind (`f-physics`, `ops-weather`). Li-Ion chosen for an average current above 1.5C per cell → the sag “eats” a cell, the voltage warning triggers earlier than calculated (`el-battery-packs`). Fewer UARTs than consumers → nowhere to connect the GPS or VTX (`bf-ports`).
+- **If you get it wrong here:** T/W less than 2 at full load → hovering on most of the throttle range, no margin in wind (`f-physics`, `ops-weather`). Li-Ion chosen for an average current above 1.5C per cell → the cells overheat over a long flight, and the cells age faster, so their resistance and sag grow pack by pack (`el-battery-packs`). Fewer UARTs than consumers → nowhere to connect the GPS or VTX (`bf-ports`).
 
 ## practice
 {{widget:tw-calc}}
