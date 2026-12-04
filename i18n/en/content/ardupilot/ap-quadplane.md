@@ -18,7 +18,7 @@ related:
 next:
   - ap-vtol-modes
 source: content/ardupilot/ap-quadplane.md
-source_hash: 85e82cf5f5b4
+source_hash: 878a6b29d6af
 ---
 
 ## summary
@@ -112,12 +112,12 @@ The ArduPilot documentation does not compare the layouts, so the table below is 
 5. Check the servo directions (`SERVOn_REVERSED`): in MANUAL the motors point forward, in QSTABILIZE they point up.
 6. On the ground switch MANUAL ↔ QSTABILIZE and check that the tilt is smooth and the servos are trimmed.
 7. Check the response of the surfaces and the tilt to roll, pitch, and yaw in both modes.
-8. Arming only from the switch; check the failsafe.
+8. Arming only from the switch. Failsafe: SITL first (`SIM_RC_FAIL = 1`); then on the bench with props off: arm in QSTABILIZE, throttle at zero, transmitter off, and the throttle-failsafe message and the configured action appear (`ap-setup-plane`, item 5); in flight only after the first transitions, at 60 m or more, first RTL from a switch, then the transmitter off (`f-safety`).
 
 ### First flight
-1. QSTABILIZE: a short, low hover; assess the yaw from vectored yaw.
+1. QSTABILIZE: a 30 s hover at 1–2 m, nobody within 30 m; abort: a jerk, a spin or oscillation means throttle to zero and disarm; assess the yaw from vectored yaw.
 2. QLAND from a low altitude.
-3. Transition to a fixed-wing mode only after a confident hover, at high altitude, and with a plan ready for going back to a Q mode.
+3. Transition to a fixed-wing mode only after a confident hover, at 60 m or more, into the wind, with a clear straight corridor of at least 200 m ahead and nobody within 30 m of it, and QHOVER on a switch. Abort: if 'Transition airspeed reached' has not appeared within `Q_TRANS_FAIL`, or the bank exceeds 30°, switch to QHOVER and land in QLAND (`ap-vtol-modes`).
 
 ### What you should get and what to record
 - **The output map** is a table made before you assign functions: "output → what is connected → expected function → protocol (PWM/DShot) → timer group". You fill it in by driving one output at a time (Motor Test, a servo tester, or `SERVOn_*` by hand), not from memory.

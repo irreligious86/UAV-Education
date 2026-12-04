@@ -16,7 +16,7 @@ related:
 next:
   - ap-sitl
 source: content/ardupilot/ap-intro.md
-source_hash: 0c7049106c92
+source_hash: 5fb242851241
 ---
 
 ## summary
@@ -221,10 +221,10 @@ You choose a board by features, not by price. There is one threshold in the sour
 
 ### Check before the first real flight
 1. The frame type and the motor order are verified with the props off (Motor Test).
-2. The calibrations are done: accelerometer, compass (if there is one), radio, ESCs.
-3. The radio and battery failsafes are configured.
+2. The calibrations are done: accelerometer, compass (if there is one), radio, ESCs (props off: an ESC calibration runs the motors at full throttle).
+3. The radio and battery failsafes are configured and tested: in SITL (`SIM_RC_FAIL = 1`), then on the bench with props off: STABILIZE, throttle at zero, transmitter off, disarm in about 1 s.
 4. There are no `PreArm` messages.
-5. The first flight is low in STABILIZE, then ALT_HOLD.
+5. The first flight: nobody within 15 m (30 m for 7″ and larger), a 30 s hover at 1–2 m in STABILIZE, then ALT_HOLD. Abort: a jerk or a spin means throttle to zero and disarm; oscillation means land.
 
 **Automatic check of the first hover:** `examples/sitl-pymavlink/check_lab_log.py <log.bin> --lab hover` checks vibration p95 < 30, no clipping, `CTUN.ThO` in hover of 0.2–0.6 (this is a fraction of maximum thrust before the `MOT_THST_EXPO` curve, not a stick position: ThO ≈ 1/(T/W), that is, T/W from ~1.7 to 5), attitude tracking p99 < 10°, and battery sag < 15%.
 

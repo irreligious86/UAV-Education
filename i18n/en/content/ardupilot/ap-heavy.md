@@ -16,7 +16,7 @@ related:
 next:
   - ap-quadplane
 source: content/ardupilot/ap-heavy.md
-source_hash: d97c3812a8b4
+source_hash: 77373a3ba366
 ---
 
 ## summary
@@ -87,15 +87,16 @@ Practice takeoff, LOITER, RTL, and a motor failure before you touch the hardware
 ### Step 2. Configuring the real frame
 1. `FRAME_CLASS = 4`, `FRAME_TYPE = 1`, reboot.
 2. With the props off, run Motor Test on every motor: order and direction per the OctaQuad X diagram.
-3. Calibrate the ESCs (for PWM) or select DShot.
+3. Props off: calibrate the ESCs (for PWM; the calibration runs the motors at full throttle) or select DShot.
 4. Run Initial Tune Parameter with the prop size and the cell count.
 5. Check: all props are the same model, with the correct direction and tightness.
+6. Failsafe before the first flight: in SITL (step 1, `SIM_RC_FAIL = 1`), then props off on the bench: arm in STABILIZE, throttle at zero, transmitter off, disarm within about 1 s (`f-safety`).
 
 ### Step 3. First flights
-1. Hover low in STABILIZE, then ALT_HOLD, with logging.
+1. Nobody within 30 m; arming only from a switch (`RCx_OPTION = 153`); failsafe passed on the bench (item 6). Hover 60 s at 2–3 m in STABILIZE, then ALT_HOLD, with logging. Abort: a jerk, a spin or oscillation means throttle to zero and disarm; clipping in `VIBE` or a hover throttle above 0.5 means land.
 2. Analyze the log: `VIBE` (vibration and clipping), the actual hover throttle, current and battery sag.
-3. Only then AutoTune, one axis at a time, in calm weather.
-4. The motor failure test: at altitude, with no payload, ready to take over control.
+3. Only then AutoTune, one axis per flight, under the `ap-tuning` conditions: wind < 3 m/s, 20 m or more, a full battery, notch set, nobody within 30 m. Abort: AutoTune switch low and land.
+4. The motor failure test: octo only, at 20 m or more, in LOITER, with no payload, nobody within 30 m and a spotter, using the `motor_failure_test.lua` switch with one motor in `MOT_STOP_BITMASK`. Abort: if the roll exceeds 20° or the vehicle loses more than 5 m, set the Scripting1 switch low and land at once.
 
 ### What you should get and what to record
 - **SITL.** The `octa-quad` frame in SITL is the same OctaQuad: eight motors, four coaxial pairs. An octo survives one motor failure (`SIM_ENGINE_FAIL` is the motor mask, `SIM_ENGINE_MUL = 0`): the vehicle rolls, the remaining motors make up the thrust, and the position holds. Record the maximum roll and the `RCOU` motor outputs before and after the failure.

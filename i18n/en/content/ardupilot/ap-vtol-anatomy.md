@@ -24,7 +24,7 @@ related:
 next:
   - ap-quadplane
 source: content/ardupilot/ap-vtol-anatomy.md
-source_hash: b2eaa56a0f74
+source_hash: 77b56c50ff7b
 ---
 
 ## summary
@@ -268,7 +268,7 @@ On a real aircraft the steps are the same, but with the rule "propellers off unt
 2. `Q_ENABLE = 1`, reboot, Refresh Params. Check Servo Output: Motor1…Motor4 are where you expected, and those outputs physically have ESCs, not servos.
 3. Motor Test with the props off: the order and rotation of every lift motor per the `Q_FRAME_CLASS`/`Q_FRAME_TYPE` frame diagram.
 4. In QSTABILIZE on the bench, tilt the aircraft by hand: the motors on the side that went down speed up, and the surfaces oppose the tilt as well. In MANUAL the lift motors of a 4+1 do not spin at all, and on a tilt-rotor the tilting motors point forward.
-5. Only after that, props on and a short hover in QSTABILIZE at 1–2 m.
+5. Only after that, props on and a short hover in QSTABILIZE at 1–2 m. Nobody within 30 m. Abort: a jerk, a spin or oscillation means throttle to zero and disarm.
 
 Criteria for hardware: every output with a Motor1…Motor8 function is connected to an ESC; Motor Test spins the motors in the frame order; in MANUAL with the throttle raised the lift motors of a 4+1 are stopped (on a tilt-rotor they point forward); arming passes without "Q_ASSIST_SPEED is not set" and "setup not complete".
 

@@ -18,7 +18,7 @@ related:
 next:
   - ap-safety-fs
 source: content/ardupilot/ap-plane-tuning.md
-source_hash: 2c29a175d397
+source_hash: b08e7939a7c1
 ---
 
 ## summary
@@ -100,13 +100,13 @@ Roll and pitch: `FW_RR_*`, `FW_PR_*`, and the fixed-wing autotune; TECS: `FW_T_*
 `sim_vehicle.py -v ArduPlane --map --console`. Take off in AUTO with the standard mission, switch to FBWA, and check that the surfaces move the right way (in SITL, from the `RCOU` plot). Record the starting `RLL2SRV_TCONST`, `PTCH2SRV_TCONST`, `NAVL1_PERIOD`, and `TECS_*`.
 
 ### Step 2. AUTOTUNE
-In SITL or in the field (at altitude, in light wind): AUTOTUNE mode, `AUTOTUNE_LEVEL = 6`, roll reversals, then pitch, until the completion message. Compare `RLL_RATE_*`/`PTCH_RATE_*` before and after; in the log (`PIDR`, `PIDP`) compare the target and actual rate before and after.
+In SITL or in the field (at least 50 m above obstacles, wind ≤ 5 m/s, within line of sight, nobody within 30 m of the flight path; abort: switch to FBWA, or to MANUAL if FBWA misbehaves, and land): AUTOTUNE mode, `AUTOTUNE_LEVEL = 6`, roll reversals, then pitch, until the completion message. Compare `RLL_RATE_*`/`PTCH_RATE_*` before and after; in the log (`PIDR`, `PIDP`) compare the target and actual rate before and after.
 
 ### Step 3. TECS
-Fly the five tests from the theory in FBWA and record the measured numbers: level-flight throttle, climb rate, sink rate at idle. Set the parameters, then in AUTO climb and descend 50 m and check throttle, pitch, and airspeed in the `TECS` log (`h`, `dh`, `sp`, `th`). Record what you changed and why.
+Fly the five tests from the theory in FBWA and record the measured numbers: level-flight throttle, climb rate, sink rate at idle. Set the parameters. AUTO is the plane's first automatic flight: fly it only after AUTOTUNE and an RTL from the switch have passed (`ap-setup-plane`), at a mission altitude of 50 m or more, all of it within line of sight, with nobody within 30 m of any leg; abort: switch to FBWA and fly home by hand if the plane leaves the track by more than 30 m, drops below 30 m or its airspeed falls below `AIRSPEED_MIN`. Then in AUTO climb and descend 50 m and check throttle, pitch, and airspeed in the `TECS` log (`h`, `dh`, `sp`, `th`). Record what you changed and why.
 
 ### Step 4. L1
-A rectangular mission. Three values of `NAVL1_PERIOD` (default, −5, −8). In the `NTUN` log look at the crosstrack error (XT) after the turns. Choose a value and justify it with a plot.
+A rectangular mission. Three values of `NAVL1_PERIOD` (default, −5, −8). In the `NTUN` log look at the crosstrack error (XT) after the turns. Fly at 50 m or more within line of sight, nobody within 30 m of any leg; change `NAVL1_PERIOD` on the ground between flights; abort as in the AUTO step (FBWA). Choose a value and justify it with a plot.
 
 ### Step 5. Landing (SITL)
 `NAV_LAND` with an approach; experiment with `LAND_FLARE_ALT` and `TECS_LAND_SINK`. Record the vertical speed at touchdown and the ground roll.

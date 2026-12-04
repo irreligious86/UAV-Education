@@ -28,7 +28,7 @@ related:
 next:
   - ap-plane-tuning
 source: content/ardupilot/ap-setup-plane.md
-source_hash: 9b2e650f6973
+source_hash: bf34c13a480e
 ---
 
 ## summary
@@ -502,10 +502,10 @@ The propeller stays off until item 8. The servos are powered from a separate BEC
 2. Assign `SERVOn_FUNCTION` from the table and reboot. Set the linkages so that the surfaces are neutral at `SERVOn_TRIM = 1500`; limit the end points with `SERVOn_MIN/MAX` so that no servo binds.
 3. Check 2 (FBWA, tilting by hand), then check 1 (MANUAL, sticks). Write a table "surface, expected, observed" for all six rows of your layout; fix things only with `SERVOn_REVERSED` and `RCn_REVERSED`.
 4. Throttle: `THR_FS_VALUE` 40–50 µs below idle; calibrate a PWM ESC.
-5. Failsafe on the ground: arm in FBWA and switch off the transmitter; the messages show "Throttle failsafe on" and "RC Short Failsafe: switched to Circle", and in the sixth second RTL. On a stationary plane the throttle in CIRCLE and RTL stays at zero: the firmware keeps it suppressed while the altitude differs from home by less than 10 m and the GPS speed is below 5 m/s (with an airspeed sensor in use, releasing the suppression also needs an airspeed of 5 m/s). A jump in GPS speed or a 10 m barometer drift releases the suppression without warning, and the motor immediately gets the throttle of the automatic mode, which is why the propeller is off. Switch the transmitter on and move the mode switch.
+5. First the same scenario in SITL (`sim_vehicle.py -v ArduPlane`, `SIM_RC_FAIL = 1`): CIRCLE, then RTL in the sixth second. Failsafe on the ground: arm in FBWA and switch off the transmitter; the messages show "Throttle failsafe on" and "RC Short Failsafe: switched to Circle", and in the sixth second RTL. On a stationary plane the throttle in CIRCLE and RTL stays at zero: the firmware keeps it suppressed while the altitude differs from home by less than 10 m and the GPS speed is below 5 m/s (with an airspeed sensor in use, releasing the suppression also needs an airspeed of 5 m/s). A jump in GPS speed or a 10 m barometer drift releases the suppression without warning, and the motor immediately gets the throttle of the automatic mode, which is why the propeller is off. Switch the transmitter on and move the mode switch.
 6. Airspeed sensor: cover the tube, power up, wait for the calibration; blow into it and the reading goes above 6 m/s; set `ARSPD_USE = 1` only after that.
 7. CG per `aero-stability`; weigh the plane and recalculate V_s.
-8. Propeller on. The first flight follows the plan from the theory, with the abort criteria written down on paper.
+8. Propeller on. The first flight follows the plan from the theory, with the abort criteria written down on paper. After the RTL from the switch has passed, at 100 m or more and within line of sight, switch the transmitter off (stage 4 of `f-safety`); abort: if CIRCLE has not started within 3 s, or the plane heads toward people, transmitter on, FBWA, land.
 9. After the flight: the `.BIN`, `01_after_setup.param`, a comparison with the original.
 
 Hardware acceptance: the six rows of the surface table matched in FBWA and in MANUAL; the failsafe on the ground gave CIRCLE and then RTL; in the log of the first flight `ARSP.Airspeed` differs from the mean `GPS.Spd` over two opposite legs by less than 10 %; in RTL the plane entered a loiter over home at `RTL_ALTITUDE` ± 15 m.

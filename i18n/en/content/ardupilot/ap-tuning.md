@@ -20,7 +20,7 @@ related:
 next:
   - ap-safety-fs
 source: content/ardupilot/ap-tuning.md
-source_hash: d7f4eb0a386a
+source_hash: c2281e5b8169
 ---
 
 ## summary
@@ -70,10 +70,10 @@ What it does: in AltHold or Loiter it commands a series of short twitches on one
 Pre-filter batch sampling → spectrum → frequency in hover → `INS_HNTCH_*` (ESC telemetry mode if you have telemetry) → post-filter batch sampling → before/after spectra with numbers in dB.
 
 ### Step 3. QuikTune or manual
-Roll and pitch up to the first oscillation, then back off; check with the `RATE` log.
+Roll and pitch up to the first oscillation, then back off; check with the `RATE` log. Change one gain on the ground between flights, by no more than 10 % per step; fly in AltHold at 5–10 m with nobody within 15 m (30 m for 7″ and larger); at the first oscillation land at once and go back to the last value that did not oscillate.
 
 ### Step 4. AutoTune in the field
-One axis per flight; save; a check flight with a log; compare `RATE.RDes/R` before and after.
+Only after steps 2–3, wind < 3 m/s, a full battery, AltHold steady for 1 min. Nobody within 15 m (30 m for 7″ and larger); 20 m or more of altitude. One axis per flight. Abort: on oscillation, a drift toward people or 'Failed to level', set the AutoTune switch low (the original gains return) and land in AltHold. Save; a check flight with a log; compare `RATE.RDes/R` before and after.
 
 ### What you should get and what to record
 - **Step 1 (SITL).** AutoTune is switched on with an RC switch (`RCx_OPTION = 17`) in AltHold. The vehicle twitches the selected axis by itself until it finishes, and the result is saved if you land and disarm with the switch in the on position. Record `ATC_RAT_RLL_P/I/D` and `ATC_ANG_RLL_P` before and after. `AUTOTUNE_AGGR` is the bounce back accepted during the search (0.05–0.10, default 0.075; 0.1 in 4.5 and earlier): with 0.05 the tune is softer and the D gains are lower. Compare the two pairs of numbers and describe the difference in behavior.

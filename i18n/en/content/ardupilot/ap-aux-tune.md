@@ -25,7 +25,7 @@ related:
 next:
   - ap-tuning
 source: content/ardupilot/ap-aux-tune.md
-source_hash: e18d3186e4e0
+source_hash: 95e6af650887
 ---
 
 ## summary
@@ -296,7 +296,7 @@ The propellers are off until item 4.
 1. On the ground station's radio page, write down the value of every switch in every position: LOW must be below 1200 and HIGH above 1800 µs. For the knob, write its end values to `RCx_MIN` and `RCx_MAX` (the radio calibration).
 2. Assign the functions and reboot. Messages must not contain `PreArm` failures about `OPTION`.
 3. Flick every switch and check the line in Messages or the `AUXF` record in the log. Power up with the arming switch in HIGH: it must not arm.
-4. Tuning: follow the procedure from the theory, a ±20% range, the knob in the middle before applying power. Hover at 2–3 m in a mode that uses the gain; after landing, `PTUN.TunVal` in the log changes only within `TunMin…TunMax`.
+4. Tuning: follow the procedure from the theory, a ±20% range, the knob in the middle before applying power. Props go on only now; nobody within 15 m (30 m for 7″ and larger). Hover at 2–3 m in a mode that uses the gain and turn the knob slowly (abort: at the first oscillation or sluggish response, turn the knob back to the middle, the original value, and land); after landing, `PTUN.TunVal` in the log changes only within `TunMin…TunMax`.
 
 On hardware the work is done when every switch gives the expected `AUXF` record with the right position, powering up with the arming switch in HIGH does not arm, and the gain you found reads the same after being written and a reboot.
 
