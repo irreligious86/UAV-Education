@@ -18,7 +18,7 @@ related:
 next:
   - ops-field
 source: content/link/link-digital-video.md
-source_hash: 8e8f6b579768
+source_hash: bbf0a2ed7067
 ---
 
 ## summary
@@ -103,7 +103,7 @@ Connect the air unit to a flight controller UART and set up MSP DisplayPort (Bet
 The method from the "Cameras and video streams on a companion computer" module: a stopwatch with milliseconds on a phone screen, the aircraft's camera pointed at it, and the goggles (or their output/recording) filmed with a second phone together with the original screen. 10 measurements in each mode (for example 60 and 100 fps, or two bitrate modes), median and maximum. Record the table.
 
 ### Step 4. Edge of range on the ground
-The aircraft on a stand; the pilot walks away or blocks line of sight (a building corner, trees), at reduced power so you do not have to walk far. Record at what RSSI/link quality the bitrate drops, latency grows, blocks appear, and the picture freezes. For analog (if you have it), the same for comparison. Conclusion: how much link-quality margin you need in flight to never reach the freeze. A starting point for the OSD threshold (a course guideline): the link-quality value at which the bitrate dropped **first** in this test, not the one at which it froze; turn back at that threshold.
+The aircraft on a stand, props off, antennas on before power, a fan on the air unit; the pilot walks away or blocks line of sight (a building corner, trees), at reduced power so you do not have to walk far. Record at what RSSI/link quality the bitrate drops, latency grows, blocks appear, and the picture freezes. For analog (if you have it), the same for comparison. Conclusion: how much link-quality margin you need in flight to never reach the freeze. A starting point for the OSD threshold (a course guideline): the link-quality value at which the bitrate dropped **first** in this test, not the one at which it froze; turn back at that threshold.
 
 Self-check: the lab is done when the HD OSD is visible in the goggles and does not cover the center of the frame, the aircraft's logbook has a latency table for two modes (10 measurements each, median and maximum), and the behavior at the edge is recorded step by step with link-quality numbers: at what value the bitrate drops, latency grows, blocks appear, and the freeze comes.
 

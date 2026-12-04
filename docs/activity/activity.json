@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-04T14:20:11+00:00",
- "head": "fc3178d9",
+ "generated_at": "2026-12-04T15:13:49+00:00",
+ "head": "2ae06380",
  "totals": {
   "day": "2026-12-04",
   "date": "2026-12-04T23:59:59Z",
-  "commits": 39,
+  "commits": 41,
   "modules_added": 0,
-  "modules_touched": 42,
-  "content_lines_added": 192,
-  "content_lines_removed": 121,
+  "modules_touched": 51,
+  "content_lines_added": 206,
+  "content_lines_removed": 135,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 176,
-  "words_total": 706247,
+  "words_total": 706746,
   "diagrams_total": 383,
-  "commits_total": 406,
+  "commits_total": 408,
   "fc_errors_total": 239,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -324,16 +324,16 @@
   {
    "day": "2026-12-04",
    "date": "2026-12-04T23:59:59Z",
-   "commits": 39,
+   "commits": 41,
    "modules_added": 0,
-   "modules_touched": 42,
-   "content_lines_added": 192,
-   "content_lines_removed": 121,
+   "modules_touched": 51,
+   "content_lines_added": 206,
+   "content_lines_removed": 135,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 176,
-   "words_total": 706247,
+   "words_total": 706746,
    "diagrams_total": 383
   }
  ],
@@ -2023,7 +2023,7 @@
    "section": "inav",
    "title": "INAV",
    "modules": 16,
-   "words": 71415
+   "words": 71914
   },
   {
    "day": "2026-12-04",
@@ -2908,7 +2908,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 6,
-   "section": "electronics",
+   "section": "tools",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -4200,7 +4200,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "px4",
+   "section": "inav",
    "modules": [
     "inav-gps",
     "inav-intro",
@@ -4332,7 +4332,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "comp-esp32",
     "comp-raspberry",
@@ -5296,7 +5296,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "companion",
    "modules": [
     "bf-blackbox",
     "bf-pid",
@@ -5386,7 +5386,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "ardupilot",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -5412,7 +5412,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "ardupilot",
    "modules": [
     "ap-logs",
     "data-python",
@@ -5438,7 +5438,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "ardupilot",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -5490,7 +5490,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "estimation",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -5543,7 +5543,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "comp-intro",
     "eng-systems",
@@ -5570,7 +5570,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "ardupilot",
    "modules": [
     "ap-companion",
     "ap-ekf",
@@ -6480,7 +6480,7 @@
    "diagram_scripts": 0,
    "task_banks": 3,
    "quiz_banks": 4,
-   "section": "electronics",
+   "section": "foundation",
    "modules": [
     "diag-troubleshooting",
     "el-measure",
@@ -8850,7 +8850,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "link",
    "modules": [
     "el-wiring",
     "est-sensors",
@@ -9959,7 +9959,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "ardupilot",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -9984,7 +9984,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 3,
-   "section": "ros2",
+   "section": "estimation",
    "modules": [
     "est-gnss",
     "per-visual-nav",
@@ -12891,6 +12891,58 @@
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "fix"
+  },
+  {
+   "sha": "719722eb",
+   "date": "2026-12-04T14:20:20+00:00",
+   "day": "2026-12-04",
+   "subject": "INAV labs: safety preconditions for first RTH, hand launch, failsafe and nav tests",
+   "modules_touched": 9,
+   "content_lines_added": 14,
+   "content_lines_removed": 14,
+   "i18n_files": 9,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "inav",
+   "modules": [
+    "inav-adjustments",
+    "inav-gps",
+    "inav-intro",
+    "inav-ipf",
+    "inav-mc-tuning",
+    "inav-missions",
+    "inav-setup-scratch",
+    "inav-setup-wing",
+    "inav-wing"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "2ae06380",
+   "date": "2026-12-04T14:23:50+00:00",
+   "day": "2026-12-04",
+   "subject": "Register A-071..A-073, keep the slot 20 review, re-plan",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "infra"
   }
  ]
 }

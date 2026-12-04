@@ -23,7 +23,7 @@ related:
 next:
   - inav-mixer-vtol
 source: content/inav/inav-cli-backup.md
-source_hash: e56c6ad29699
+source_hash: 8d6d6dd2879a
 ---
 
 ## summary
@@ -380,7 +380,7 @@ Arming disabled flags: ANGLE NAV COMPASS ACC RX CLI
 ```
 
 ### Moving to real hardware
-The props stay off the whole time. On your board: `version`, then `diff all` → a file; count the profile blocks (there should be 3 + 2 + 3, on an F411 — 3 + 1 + 3). Prove the backup by doing: `defaults`, paste the file, `save`, `diff all` again — the files must match line by line, except `stats_*`. When moving to 9.1 run the converter or the Configurator migration, paste, get an output without `### ERROR`, compare `diff all`, check the outputs on the Outputs tab and the flags in `status`. The criterion on hardware: after leaving the CLI `status` has no flags other than those expected on the bench (`NAV` without a fix indoors, `RX` with the radio off).
+The props stay off the whole time. On your board: `version`, then `diff all` → a file; count the profile blocks (there should be 3 + 2 + 3, on an F411 — 3 + 1 + 3). Prove the backup by doing: `defaults`, paste the file, `save`, `diff all` again — the files must match line by line, except `stats_*`. When moving to 9.1 run the converter or the Configurator migration, paste, get an output without `### ERROR`, compare `diff all`, check the outputs on the Outputs tab and the flags in `status`. Before the first flight on a restored or migrated config: surface and motor directions (props off) and the bench failsafe test. The criterion on hardware: after leaving the CLI `status` has no flags other than those expected on the bench (`NAV` without a fix indoors, `RX` with the radio off).
 
 Self-check: the lab is done when:
 - step 1: you got 63 / 4 / 1 / 1 (as is / rename / delete / review), all four new names are given, the resulting file has 68 command lines, and the three “silent” defaults are listed (8, ON, 30);

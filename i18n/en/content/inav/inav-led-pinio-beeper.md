@@ -27,7 +27,7 @@ related:
 next:
   - inav-ipf
 source: content/inav/inav-led-pinio-beeper.md
-source_hash: 428d54e97363
+source_hash: 7b468ade9d73
 ---
 
 ## summary
@@ -350,7 +350,7 @@ Answer. (a) `timer_output_mode 2 LED`: index 2 on an F7 is TIM3; both of its cha
 ### Moving to real hardware
 The propellers stay off for all items.
 1. Save a `diff all`. Check with `get pinio_box` what the board set by itself.
-2. PINIO: a multimeter on the pad, the switch in both positions — write down the level in each and after a reboot. Only then connect the VTX.
+2. PINIO: a multimeter on the pad, the switch in both positions — write down the level in each and after a reboot. Only then connect the VTX, with its antenna attached before PINIO powers it.
 3. The strip: `feature LED_STRIP`, one line `led 0 0,0::C:2`, `save` — the first LED is red. The Outputs tab shows the same motors and servos as before enabling it; `status` does not contain `PWMOUT`.
 4. Current: an ammeter in series with the 5 V of the strip, everything white (`C:1`) — compare with 0.06 A × the number of LEDs.
 5. The beeper: turn the radio off after an arm and a disarm on the bench — RX_LOST and motor beeps once a second; the `BEEPER` switch — the satellite count.

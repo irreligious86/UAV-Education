@@ -21,7 +21,7 @@ related:
 next:
   - link-elrs
 source: content/link/link-edgetx.md
-source_hash: 6ac1c354eabc
+source_hash: 8aa796711fd5
 ---
 
 ## summary
@@ -262,7 +262,7 @@ The calculation: `L02`: 6 cells × 3.5 V = 21.0 V; the 2 s delay filters out sag
 Recompute the table for your own aircraft (cell count, capacity, link mode) and add a fourth Special functions line: `SD Logs` at a 1.0 s interval on `SA↓`.
 
 ### Moving to real hardware
-Props stay off until the last item. Create the model on the radio, run `Discover new` with the aircraft powered, open the Receiver tab in Betaflight Configurator and compare: center 1499–1500, endpoints 988–989 and 2012, AETR order, CH5 jumping between the extreme values. Check arm and disarm with the switch, turn the radio off and make sure the flight controller went into failsafe (`bf-failsafe`). Record a log (`SD Logs`), open the CSV in Companion or a spreadsheet and find the `RQly`, `RxBt`, `CH5(us)` columns. Criteria: the stick values (CH1–CH4) match the calculation within ±2 µs; in the Hybrid and Wide switch modes (`link-elrs`) the receiver outputs switch channels as 1000 / 1500 / 2000 µs (arm 1000 / 2000), which is ELRS packing, not a model error; the `L02` alarm fires when a battery discharged to the threshold is connected, or with a temporarily raised threshold; the log has all three sensors.
+Props stay off for every check below; record the log on the bench, or on a normal flight only after the failsafe test has passed. Create the model on the radio, run `Discover new` with the aircraft powered, open the Receiver tab in Betaflight Configurator and compare: center 1499–1500, endpoints 988–989 and 2012, AETR order, CH5 jumping between the extreme values. Check arm and disarm with the switch, turn the radio off and make sure the flight controller went into failsafe (`bf-failsafe`). Record a log (`SD Logs`), open the CSV in Companion or a spreadsheet and find the `RQly`, `RxBt`, `CH5(us)` columns. Criteria: the stick values (CH1–CH4) match the calculation within ±2 µs; in the Hybrid and Wide switch modes (`link-elrs`) the receiver outputs switch channels as 1000 / 1500 / 2000 µs (arm 1000 / 2000), which is ELRS packing, not a model error; the `L02` alarm fires when a battery discharged to the threshold is connected, or with a temporarily raised threshold; the log has all three sensors.
 
 Self-check: the lab is done when: (1) the three model tables are filled in and match the expected result of step 1 (Inputs 100 / 0 / `OFF`, Mixes weight 100 and offset 0, Outputs at the defaults), and every difference has its reason written down; (2) the values in µs and CRSF units have been computed by hand for all positions from step 2 and agree with the table within 1 unit, and your answers to questions (a)–(c) match the ones given: 335 → 235 deg/s, a margin of 0 units, a margin of 209 µs; (3) the three logical switches have been recomputed for your aircraft: the `L02` threshold equals the cell count × 3.5 V, the `L03` threshold is 80 % of battery capacity, and for each delay you wrote down what it filters out; (4) for the hardware path, your records contain a screenshot of the Receiver tab and a CSV log with `RQly`, `RxBt` and `CH5(us)`, and they pass the criteria from the "Moving to real hardware" section. Items 1–3 are the calculation path, item 4 only if you have a radio and an aircraft.
 

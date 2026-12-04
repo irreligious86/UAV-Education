@@ -14,7 +14,7 @@ related:
   - bf-modes-osd
 next: []
 source: content/link/link-vtx.md
-source_hash: e4ec3a594414
+source_hash: 4c60e9f9fd70
 ---
 
 ## summary
@@ -95,9 +95,10 @@ Analog, Raceband (37 MHz step: R1 5658 … R8 5917), 200 mW. Four aircraft on R1
 
 ## practice
 ### Procedure for changing channel when yours is taken
+0. Power the VTX only with the antenna on, and in pit mode or at the lowest power until your channel is confirmed free: a full-power VTX on a taken channel can black out a pilot in the air.
 1. Find out which frequencies are taken: your neighbors, other pilots at the field, a crashed aircraft still "transmitting".
 2. Convert every taken channel to MHz using the table of its VTX, not by letter.
-3. Pick a free frequency with the largest possible spacing from the neighbors. A guideline for analog: no less than ~37 MHz, as between neighboring Raceband channels; closer channels interfere noticeably.
+3. Pick a free frequency permitted in your country, at a power within your EIRP limit, with the largest possible spacing from the neighbors. A guideline for analog: no less than ~37 MHz, as between neighboring Raceband channels; closer channels interfere noticeably.
 4. Find that frequency in your table and write down the band and channel.
 5. Change it on one or two transmitters/drones first, check the picture and interference to neighbors.
 6. Only after a successful test, on all the other aircraft.

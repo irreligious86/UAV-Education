@@ -18,7 +18,7 @@ related:
 next:
   - mav-routing
 source: content/link/link-telemetry-radios.md
-source_hash: 3331c85ab268
+source_hash: 6e1b528795dc
 ---
 
 ## summary
@@ -125,7 +125,7 @@ Redundancy: two independent telemetry links (for example SiK + LTE) on different
 
 ## practice
 ### Step 1. Setting up a SiK pair
-Connect the radio to a computer (USB-UART or through Mission Planner). Read `ATI5` of the local radio and `RTI5` of the remote one. Write down the parameter table; set a `NETID` unique to your aircraft and the frequency range per your country's rules. `AT&W`, `ATZ` on both (the remote first: `RT&W`, `RTZ`).
+Attach the antennas before powering either radio. Connect the radio to a computer (USB-UART or through Mission Planner). Read `ATI5` of the local radio and `RTI5` of the remote one. Write down the parameter table; set a `NETID` unique to your aircraft and the frequency range per your country's rules. `AT&W`, `ATZ` on both (the remote first: `RT&W`, `RTZ`).
 
 ### Step 2. The 1 m test and RADIO_STATUS
 Radios one meter apart: RSSI on both sides. Connect to the flight controller (or SITL through the radio), find `RADIO_STATUS` in the MAVLink inspector, record `rssi`, `remrssi`, `noise`, `txbuf`. Convert RSSI to dBm and compute the fade margin.

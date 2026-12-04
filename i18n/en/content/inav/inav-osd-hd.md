@@ -21,7 +21,7 @@ related:
 next:
   - inav-ipf
 source: content/inav/inav-osd-hd.md
-source_hash: f641bed9df8b
+source_hash: ba1708b6a729
 ---
 
 ## summary
@@ -234,7 +234,7 @@ A fixed wing, the pilot thinks in feet and km/h, the screen has `osd_units = IMP
 The conversion: 400 · 0.3048 = 121.92 m → `osd_alt_alarm = 121` (round an upper threshold down: 122 m is already 400.3 feet); 1.5 · 1609.344 = 2414 m → `osd_dist_alarm = 2414`; `osd_time_alarm = 18`; `osd_esc_temp_alarm_max = 800`; 40 / 3.6 · 100 = 1111 cm/s → `osd_airspeed_alarm_min = 1112` (a lower threshold — up), 110 / 3.6 · 100 = 3055.6 → `osd_airspeed_alarm_max = 3055`; `osd_current_alarm = 45`; `osd_msp_displayport_fullframe_interval = 25`.
 
 ### Moving to real hardware
-The propellers stay off for the whole check; cool the air unit with a fan — on the bench it overheats (`bf-hd-osd-video`).
+The propellers stay off for the whole check; never power the air unit without its antenna attached; cool it with a fan — on the bench it overheats (`bf-hd-osd-video`).
 
 1. Save a `diff all`. On the Ports tab enable MSP DisplayPort on the UART of the air unit, select the system in OSD, `save`.
 2. In the goggles enable the custom OSD (on DJI — Canvas Mode / the “INAV” type). The INAV splash screen with the version should appear.

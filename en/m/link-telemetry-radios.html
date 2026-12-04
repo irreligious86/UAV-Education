@@ -100,7 +100,7 @@
 
 <h2 id="praktika">Practice</h2>
 <h4 id="shag-1-nastroyka-pary-sik" class="md-subheading">Step 1. Setting up a SiK pair</h4>
-<p>Connect the radio to a computer (USB-UART or through Mission Planner). Read <code>ATI5</code> of the local radio and <code>RTI5</code> of the remote one. Write down the parameter table; set a <code>NETID</code> unique to your aircraft and the frequency range per your country&#x27;s rules. <code>AT&amp;W</code>, <code>ATZ</code> on both (the remote first: <code>RT&amp;W</code>, <code>RTZ</code>).</p>
+<p>Attach the antennas before powering either radio. Connect the radio to a computer (USB-UART or through Mission Planner). Read <code>ATI5</code> of the local radio and <code>RTI5</code> of the remote one. Write down the parameter table; set a <code>NETID</code> unique to your aircraft and the frequency range per your country&#x27;s rules. <code>AT&amp;W</code>, <code>ATZ</code> on both (the remote first: <code>RT&amp;W</code>, <code>RTZ</code>).</p>
 <h4 id="shag-2-test-na-1-m-i-radio-status" class="md-subheading">Step 2. The 1 m test and RADIO_STATUS</h4>
 <p>Radios one meter apart: RSSI on both sides. Connect to the flight controller (or SITL through the radio), find <code>RADIO_STATUS</code> in the MAVLink inspector, record <code>rssi</code>, <code>remrssi</code>, <code>noise</code>, <code>txbuf</code>. Convert RSSI to dBm and compute the fade margin.</p>
 <h4 id="shag-3-zapas-po-dalnosti" class="md-subheading">Step 3. Range margin</h4>

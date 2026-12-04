@@ -28,7 +28,7 @@ related:
 next:
   - inav-ipf
 source: content/inav/inav-sensors-extra.md
-source_hash: f3cd9787f2b2
+source_hash: c80e3be4fd29
 ---
 
 ## summary
@@ -316,7 +316,7 @@ The order, if you have the sensors. The propellers stay off until item 5.
 2. Flow: the calibration button, 30 seconds of rocking above a contrasting floor; `opflow_scale` changed and on a repeat differs by no more than 10 %.
 3. Pitot: power up with the probe covered, wait for the zero to be taken — Air Speed shows 0–2 m/s. Blow into the tube: the speed rises. Swapped tubes cannot be found this way (there is an absolute value in the formula) — check the hoses by eye.
 4. Temperature: `temp_sensor` shows the detected sensors; warm one with your fingers — its OSD element rises.
-5. The first flight in SURFACE: above a level matte floor, ALTHOLD, throttle in the middle, `nav_max_terrain_follow_alt` no more than half of `inav_max_surface_altitude`. Keep a finger on the SURFACE switch: a loss of AGL means a descent.
+5. Nobody in the flight area (indoors: nets or an empty hall); start at 0.5–1 m; legs with the pitot at 50 m or more under the wing site rule (nobody within 30 m). The first flight in SURFACE: above a level matte floor, ALTHOLD, throttle in the middle, `nav_max_terrain_follow_alt` no more than half of `inav_max_surface_altitude`. Keep a finger on the SURFACE switch: a loss of AGL means a descent.
 6. Pitot in the air: in calm air fly a straight leg there and back, compare the average ground speed with the indicated airspeed, correct `pitot_scale`. Only after that enable `apa_pow`.
 
 The criteria on hardware: the distance in the OSD matched the tape measure within 5 cm; two flow calibration results agreed within 10 %; after correcting `pitot_scale` the airspeed in calm air differs from the average ground speed by no more than 1 m/s.

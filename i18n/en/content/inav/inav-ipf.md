@@ -15,7 +15,7 @@ related:
   - ap-lua
 next: []
 source: content/inav/inav-ipf.md
-source_hash: 94cefea55348
+source_hash: 3d8ef558a474
 ---
 
 ## summary
@@ -181,7 +181,7 @@ The format: `logic <rule> <enabled> <activator> <operation> <A type> <A value> <
 A rule: on a switch event increase GVAR 1 by 1; another rule — if GVAR 1 is even, turn the light on, otherwise off. That is a state machine in two lines.
 
 ### Step 4. A truth table before the flight
-For the protection from the worked example write out all the input combinations and the expected output, then check every row on the bench (without props), replacing the real operands with GVARs that are changed with a switch:
+For the protection from the worked example write out all the input combinations and the expected output, then check every row on the bench (without props), replacing the real operands with GVARs that are changed with a switch (afterwards put the real operands back and re-check the Programming tab before any flight):
 
 | Voltage < 3.5 V for ≥ 3 s | Home > 300 m | Latch set before | Expected |
 |---|---|---|---|

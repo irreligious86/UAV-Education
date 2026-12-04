@@ -24,7 +24,7 @@ related:
 next:
   - inav-ipf
 source: content/inav/inav-geozones-landing.md
-source_hash: fa58660992d3
+source_hash: be22f618ff15
 ---
 
 ## summary
@@ -285,7 +285,7 @@ The order, if you have a wing. The propeller stays off until item 4.
 1. `status` on the bench with a GPS fix: there is no `GEOZONE` flag inside the FZ; move the zone in the editor so that home ends up outside, reboot — the flag appears. Put the zone back.
 2. `geozone` and `geozone vertex`: the sum of the last numbers of the zones equals the number of vertex lines with zone id ≥ 0; the CLI prints `# N vertices free (Used M of 126)`.
 3. After arming without the propeller the OSD shows, under the ARMED text, a blinking line `⌂ SAFEHOME n @ <distance>` (the first character is the home symbol from the OSD font; with `safehome_usage_mode = OFF` it is `SAFEHOME FOUND; MODE OFF` instead); n matches the index of the filled-in `fwapproach`. `docs/Safehomes.md` gives a different line — it is not in the 9.1.0 code.
-4. The first flight: an altitude from 80 m, but no closer than 20 m to the FZ ceiling, ANGLE, approach the FZ border at a 45° angle; expect the turn no closer than 1.5 loiter radii. Keep a finger on the MANUAL switch: a geozone action takes control away. Do not enter ANGLE or HORIZON above the FZ ceiling: in the 10-meter layer above the ceiling the code flies the wing down toward altitude 0.
+4. Only after manual flights and a tested RTH and failsafe on this wing, with nobody within 30 m of the path and the altitude within your legal ceiling. The first flight: an altitude from 80 m, but no closer than 20 m to the FZ ceiling, ANGLE, approach the FZ border at a 45° angle; expect the turn no closer than 1.5 loiter radii. Keep a finger on the MANUAL switch: a geozone action takes control away. Do not enter ANGLE or HORIZON above the FZ ceiling: in the 10-meter layer above the ceiling the code flies the wing down toward altitude 0.
 5. Autoland: the first time with a field length margin of at least L on both sides of the safehome and with no people on the axis; be ready to deflect a stick by more than `nav_fw_launch_land_abort_deadband` — after an abort the wing loiters and will not land by itself.
 
 The criteria on hardware: the `GEOZONE` flag changes together with the position of the zone; the safehome number in the OSD matches the distance calculation; logic operand 41 went through the values 1 → 2 → 3 → 4 → 5. The operand itself is not visible on the screen: write it with a logic rule (operation 18, Set GVAR) to a global variable and put the element of that variable (GVAR 0…3) on the OSD; how to write rules is in `inav-ipf`.

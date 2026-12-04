@@ -99,7 +99,7 @@
 
 <h2 id="praktika">Практика</h2>
 <h4 id="shag-1-nastroyka-pary-sik" class="md-subheading">Шаг 1. Настройка пары SiK</h4>
-<p>Подключить модем к компьютеру (USB-UART или через Mission Planner). Прочитать <code>ATI5</code> локального и <code>RTI5</code> удалённого. Записать таблицу параметров; выставить <code>NETID</code>, уникальный для своего аппарата, и диапазон частот по правилам своей страны. <code>AT&amp;W</code>, <code>ATZ</code> на обоих (сначала удалённый: <code>RT&amp;W</code>, <code>RTZ</code>).</p>
+<p>Прикрутить антенны до подачи питания на любой из модемов. Подключить модем к компьютеру (USB-UART или через Mission Planner). Прочитать <code>ATI5</code> локального и <code>RTI5</code> удалённого. Записать таблицу параметров; выставить <code>NETID</code>, уникальный для своего аппарата, и диапазон частот по правилам своей страны. <code>AT&amp;W</code>, <code>ATZ</code> на обоих (сначала удалённый: <code>RT&amp;W</code>, <code>RTZ</code>).</p>
 <h4 id="shag-2-test-na-1-m-i-radio-status" class="md-subheading">Шаг 2. Тест на 1 м и RADIO_STATUS</h4>
 <p>Модемы в метре друг от друга: RSSI обеих сторон. Подключиться к полётнику (или SITL через модем), в инспекторе MAVLink найти <code>RADIO_STATUS</code>, записать <code>rssi</code>, <code>remrssi</code>, <code>noise</code>, <code>txbuf</code>. Перевести RSSI в дБм, посчитать запас по замиранию.</p>
 <h4 id="shag-3-zapas-po-dalnosti" class="md-subheading">Шаг 3. Запас по дальности</h4>

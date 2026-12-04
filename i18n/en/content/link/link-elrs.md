@@ -19,7 +19,7 @@ related:
 next:
   - link-vtx
 source: content/link/link-elrs.md
-source_hash: 3751daba3989
+source_hash: 5699c9fd114a
 ---
 
 ## summary
@@ -347,8 +347,8 @@ Where the radio link sits in the "stick → motor" chain and how much it really 
 3. Wing, long routes, forest: 900 MHz, 50–100 Hz.
 
 ### Setup on the radio (ELRS Lua)
-1. Tools → ExpressLRS (`elrs.lua`; in 3.x the script was called `elrsV3.lua`): on a dual-band module first `RF Band`, then Packet Rate and Telem Ratio. Change them only on the ground: changing the mode drops the link.
-2. TX Power: for flights close in, do not set the maximum: the module heats up, and you light up your neighbors. Dynamic Power will raise the power by itself when LQ drops. The `Max Power` ceiling: no higher than your country's permitted power (EIRP) including antenna gain (`f-regulations`, `rf-link-budget`), and within that limit, the power at which the link budget gives a 12 dB margin at the farthest point of the route (`rf-link-budget`); more only adds heat and light-up.
+1. Tools → ExpressLRS (`elrs.lua`; in 3.x the script was called `elrsV3.lua`): on a dual-band module first `RF Band`, then Packet Rate and Telem Ratio. Change them only on the ground: changing the mode drops the link. After any change of the mode, Switch Mode or Model Match, repeat the props-off bench failsafe test and confirm the channels on the correct model.
+2. TX Power: for flights close in, do not set the maximum: the module heats up, and you light up your neighbors; never power the module without its antenna. Dynamic Power will raise the power by itself when LQ drops. The `Max Power` ceiling: no higher than your country's permitted power (EIRP) including antenna gain (`f-regulations`, `rf-link-budget`), and within that limit, the power at which the link budget gives a 12 dB margin at the farthest point of the route (`rf-link-budget`); more only adds heat and light-up.
 3. After a mode change, check that the receiver is connected again (`C` in the top right corner of the Lua script) and that the version line of the module and the receiver starts with the same digit (4.x).
 
 ### Analyzing the link from a Blackbox log

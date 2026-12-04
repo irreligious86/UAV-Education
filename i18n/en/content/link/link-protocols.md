@@ -16,7 +16,7 @@ related:
 next:
   - link-elrs
 source: content/link/link-protocols.md
-source_hash: 5f1611e6151c
+source_hash: 4eb0123d0e6e
 ---
 
 ## summary
@@ -131,7 +131,7 @@ Receiver tab: the channels move with the sticks, the channel order matches (AETR
 ### What you should get and what to record
 - **CLI.** `get serialrx` prints every receiver setting with `serialrx` in its name. For CRSF expect `serialrx_provider = CRSF`, `serialrx_inverted = OFF`, `serialrx_halfduplex = OFF`. Record the output before and after the change.
 - **Receiver tab.** The channels move with the sticks and in the right order: roll, pitch, throttle, yaw (AETR). With CRSF/ELRS the endpoints are about 988–2012, with SBUS about 988–2012 (FrSky ±100 %), depending on the radio's endpoints. Stick center is 1500 ± a few units; otherwise you need a calibration or subtrim on the radio.
-- **Failsafe.** Switch the radio off: in Receiver the channels go to their failsafe values, and `status` shows the `RXLOSS` flag. Switch it back on and the channels return. This checks that the link really is monitored.
+- **Failsafe.** Props off whenever the battery is connected. Switch the radio off: in Receiver the channels go to their failsafe values, and `status` shows the `RXLOSS` flag. Switch it back on and the channels return. This checks that the link really is monitored.
 - **CRSF telemetry.** On the radio (EdgeTX: Model → Telemetry → Discover new) link-quality sensors (RSSI, LQ) and the aircraft's battery voltage appear. If LQ is there but voltage is not, check that telemetry is enabled in Betaflight and that the voltage sensor is connected.
 - **SBUS on F4.** If the channels do not move at all, the signal is almost always on a UART without a hardware inverter. Move the wire to the SBUS pad shown in the board's schematic.
 

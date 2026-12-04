@@ -27,7 +27,7 @@ related:
 next:
   - inav-ipf
 source: content/inav/inav-mixer-vtol.md
-source_hash: 0c7150d10285
+source_hash: dd0999d7a53a
 ---
 
 ## summary
@@ -310,7 +310,7 @@ smix 2 3 0 50 0 -1
 First, for the **correct** config from the theory, fill in the table: what motors 0–3, motor 4, servo 1 (with a pitch `axisPID` of +200) and servo 4 output in three states — hover, transition (MIXER TRANSITION active), the airplane profile. Then find three errors in the config above. The owner wanted: a 4 s acceleration with the pusher motor at 30 % and its own PIDs in each profile.
 
 ### Moving to real hardware
-On the bench, props off. Save a `diff all`. On the Mixer tab compare the timer colors with your table from the `target.c` of your board and assign `timer_output_mode`; after a reboot `status` must not contain `PWM output init error`, and the `PWMOUT` flag must be absent. Turn on “Enable motor and servo output” and on the Outputs tab check every servo: center, endpoints without stalling or buzzing, direction by the rule from inav-setup-wing. Power the servos from a separate BEC (bf-servos-pwm). For a VTOL: flip the three-position switch and watch in Outputs that the pusher motor shows exactly `−throttle × 1000` in the transition and that the hover motors are stopped after the profile change. Abort if: any motor spins in an unexpected switch state, a servo buzzes at its stop, the flight controller reboots when the servos move.
+On the bench, props off. Save a `diff all`. On the Mixer tab compare the timer colors with your table from the `target.c` of your board and assign `timer_output_mode`; after a reboot `status` must not contain `PWM output init error`, and the `PWMOUT` flag must be absent. Turn on “Enable motor and servo output” and on the Outputs tab check every servo: center, endpoints without stalling or buzzing, direction by the rule from inav-setup-wing. Power the servos from a separate BEC (bf-servos-pwm). For a VTOL: flip the three-position switch and watch in Outputs that the pusher motor shows exactly `−throttle × 1000` in the transition and that the hover motors are stopped after the profile change. Abort if: any motor spins in an unexpected switch state, a servo buzzes at its stop, the flight controller reboots when the servos move. The first transition in the air comes only after each profile has flown on its own, at a height above the measured transition height loss with margin, with nobody within 30 m; the abort is switching back to the hover profile.
 
 Self-check: the lab is done when:
 - step 1: the six `mmix` lines match the reference to the third decimal place, and the six motor values to ±1;
