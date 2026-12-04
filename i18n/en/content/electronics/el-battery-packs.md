@@ -18,7 +18,7 @@ related:
 next:
   - el-measure
 source: content/electronics/el-battery-packs.md
-source_hash: 1f5cf0350208
+source_hash: 6568d46dfac3
 ---
 
 ## summary
@@ -48,6 +48,12 @@ Rule: Li-Ion wins when the average current per cell is ≤ 1.5C (the thermal lim
 - **Mass budget**: 6S4P 21700 ≈ 24 × 70 g = 1.7 kg, plus strip and enclosure ≈ 1.85 kg for 363 Wh (≈ 195 Wh/kg including the hardware).
 
 The P rule from practice step 2 for the P42A: 0.6 × 45 A = 27 A per cell, so 2P handles up to 54 A, 3P up to 81 A, 4P up to 108 A. For 60 A the rule requires P ≥ 60 / 27 ≈ 2.2, that is 3P (50 mΩ, 3.0 V of sag); the 4P from the example has current margin (up to 108 A) and less sag: 2.3 V from the cells alone versus 3.0 V for 3P.
+
+### Where the three numbers come from, and when they hold
+None of the three is printed in a datasheet; they are course guidelines derived from it, and each holds under stated conditions. The reference cell is the Molicel INR21700-P42A (datasheet V4): capacity 4200 mAh typical, 4000 mAh minimum (2.5 V cut-off, 23 °C), continuous discharge 45 A typical with no temperature condition stated, DC resistance 16 mΩ typical at 10 A for 1 s, AC 10 mΩ at 1 kHz, discharge temperature range −40 to 60 °C. The heat estimates below assume the worst case of an inner cell in a tight pack with no airflow (no heat leaves the cell), a cell of about 70 g and a heat capacity of about 1 J/(g·K), typical for cylindrical Li-Ion cells.
+- **Average current ≤ 1.5C (Li-Ion, heat).** At 1.5C a P42A carries 6.3 A: I²·R = 6.3² × 0.016 ≈ 0.64 W, or about 1.0 W at the course's aged 25 mΩ. Over a 25-minute flight that is 950–1500 J, a rise of about 14–21 K with no cooling. From a warm start (30–35 °C on a summer field or after a previous flight) the cell ends near 50–55 °C, under the datasheet's 60 °C discharge limit. The 1 s DC resistance understates heating in a long discharge (polarization adds to it), so treat the number as a starting point and measure: step 4 logs the pack temperature. The rule stops holding for flights much longer than 25 minutes, for packs that start hot, and for cells with a higher resistance; it is looser for outer cells and packs with airflow.
+- **Peak per cell ≤ 0.6 × the rated continuous current (Li-Ion, peaks).** The 45 A rating carries no conditions in the datasheet; at 45 A a cell dissipates 45² × 0.016 ≈ 32 W, heating at about 0.5 K per second with no cooling, and drains the cell in under 6 minutes. At 0.6 × 45 = 27 A the cell dissipates about 12 W: a 20 s punch adds 3–5 K, and the sag is 27 × 0.016 ≈ 0.43 V per cell new, about 0.68 V at 25 mΩ. The 0.6 factor therefore limits sag and heat for peaks of tens of seconds; it is not permission to cruise at 27 A per cell (a full discharge at 27 A takes about 9 minutes and would overheat a packed cell).
+- **Usable capacity 0.8 (LiPo) and 0.85 (Li-Ion).** These are landing reserves, not cell properties: 0.8 corresponds to landing LiPo at about 3.5 V per cell under load (rest voltage recovering to 3.5–3.6 V, `f-power`), 0.85 to landing Li-Ion at 3.0 V per cell, half a volt above the P42A's 2.5 V test cut-off. They hold for a healthy pack at room temperature; cold and age reduce the capacity you actually get, so the fraction applies to the capacity you measured (step 4), and the charger check in `f-power` (no more than 0.8 of the capacity put back) shows whether your thresholds really leave that reserve.
 
 {{diagram:chart-pack-sag-sp|Sag grows linearly with current and inversely with P; each curve ends at the 0.6-rule limit, and the example 4P at 60 A loses 2.3–3.5 V, almost a whole cell.}}
 
@@ -116,6 +122,7 @@ Drawing: cell layout, strip direction, run cross-section for the group current, 
 
 ## references
 - ArduPilot — Battery Monitors (voltage/current, failsafe context) | https://ardupilot.org/copter/docs/common-powermodule-landingpage.html | primary | A
+- Molicel — INR21700-P42A product data sheet (V4) | https://www.rcscomponents.kiev.ua/datasheets/INR21700P42A-V4-80092.pdf | primary | A
 - Battery University — Types of Lithium-ion | https://batteryuniversity.com/article/types-of-lithium-ion | secondary | B
 - Battery University — BU-302: Series and Parallel Battery Configurations | https://batteryuniversity.com/article/serial-and-parallel-battery-configurations | secondary | B
 
