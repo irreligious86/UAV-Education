@@ -159,7 +159,7 @@ Slots 1–28, 03 Dec 19:20 to 10 Dec 13:20 UTC.
 | 15 | Mon 07 Dec 07:20 | [x] | Foundation re-check, batch B (6 modules): check against primary sources. |
 | 16 | Mon 07 Dec 13:20 | [x] | Foundation batch B: apply fixes, publish. |
 | 17 | Mon 07 Dec 19:20 | [x] | Foundation re-check, batch C (6 modules): check against primary sources. |
-| 18 | Tue 08 Dec 01:20 | [ ] | Foundation batch C: apply fixes, publish. |
+| 18 | Tue 08 Dec 01:20 | [x] | Foundation batch C: apply fixes, publish. |
 | 19 | Tue 08 Dec 07:20 | [ ] | Lab safety sweep, Betaflight (23 modules): propellers on, live battery, in-air steps, missing stop conditions. Critical findings are fixed in the same slot, the rest go to the register. |
 | 20 | Tue 08 Dec 13:20 | [ ] | Lab safety sweep, INAV and radio link (23 modules). |
 | 21 | Tue 08 Dec 19:20 | [ ] | Lab safety sweep, ArduPilot (24 modules). |
