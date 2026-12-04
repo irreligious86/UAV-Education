@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-04T08:24:21+00:00",
- "head": "f0d30493",
+ "generated_at": "2026-12-04T09:14:58+00:00",
+ "head": "fd048157",
  "totals": {
   "day": "2026-12-04",
   "date": "2026-12-04T23:59:59Z",
-  "commits": 29,
+  "commits": 31,
   "modules_added": 0,
-  "modules_touched": 14,
-  "content_lines_added": 125,
-  "content_lines_removed": 56,
+  "modules_touched": 17,
+  "content_lines_added": 143,
+  "content_lines_removed": 72,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 176,
-  "words_total": 705441,
+  "words_total": 705577,
   "diagrams_total": 383,
-  "commits_total": 396,
+  "commits_total": 398,
   "fc_errors_total": 239,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -324,16 +324,16 @@
   {
    "day": "2026-12-04",
    "date": "2026-12-04T23:59:59Z",
-   "commits": 29,
+   "commits": 31,
    "modules_added": 0,
-   "modules_touched": 14,
-   "content_lines_added": 125,
-   "content_lines_removed": 56,
+   "modules_touched": 17,
+   "content_lines_added": 143,
+   "content_lines_removed": 72,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 176,
-   "words_total": 705441,
+   "words_total": 705577,
    "diagrams_total": 383
   }
  ],
@@ -2016,7 +2016,7 @@
    "section": "foundation",
    "title": "Фундамент",
    "modules": 23,
-   "words": 78121
+   "words": 78257
   },
   {
    "day": "2026-12-04",
@@ -2271,7 +2271,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "betaflight",
    "modules": [
     "bf-cli-automation",
     "bf-failsafe",
@@ -2717,7 +2717,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "betaflight",
    "modules": [
     "bf-filters",
     "link-elrs"
@@ -4200,7 +4200,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "px4",
+   "section": "inav",
    "modules": [
     "inav-gps",
     "inav-intro",
@@ -4332,7 +4332,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "comp-esp32",
     "comp-raspberry",
@@ -4952,7 +4952,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "link",
+   "section": "companion",
    "modules": [
     "link-telemetry-radios",
     "mav-multi-vehicle"
@@ -5386,7 +5386,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "betaflight",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -5412,7 +5412,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "tools",
    "modules": [
     "ap-logs",
     "data-python",
@@ -5438,7 +5438,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "tools",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -5490,7 +5490,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -5543,7 +5543,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "comp-intro",
     "eng-systems",
@@ -6515,7 +6515,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "math",
+   "section": "estimation",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -7365,7 +7365,7 @@
    "diagram_scripts": 6,
    "task_banks": 6,
    "quiz_banks": 6,
-   "section": "estimation",
+   "section": "companion",
    "modules": [
     "comp-jetson-nano",
     "nav-indoor",
@@ -7840,7 +7840,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "betaflight",
    "modules": [
     "ap-intro",
     "bf-intro",
@@ -8334,7 +8334,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "math",
+   "section": "estimation",
    "modules": [
     "est-kalman",
     "math-ode-dyn"
@@ -9465,7 +9465,7 @@
    "diagram_scripts": 2,
    "task_banks": 2,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "betaflight",
    "modules": [
     "bf-custom",
     "link-elrs"
@@ -9959,7 +9959,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "companion",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -9984,7 +9984,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 3,
-   "section": "ros2",
+   "section": "companion",
    "modules": [
     "est-gnss",
     "per-visual-nav",
@@ -12643,6 +12643,55 @@
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "infra"
+  },
+  {
+   "sha": "e24ed0a1",
+   "date": "2026-12-04T08:24:22+00:00",
+   "day": "2026-12-04",
+   "subject": "Plan slot 15: foundation batch B checked against primary sources; re-plan",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "infra"
+  },
+  {
+   "sha": "fd048157",
+   "date": "2026-12-04T09:14:03+00:00",
+   "day": "2026-12-04",
+   "subject": "Plan slot 16: foundation batch B fixes from the source check",
+   "modules_touched": 6,
+   "content_lines_added": 18,
+   "content_lines_removed": 16,
+   "i18n_files": 6,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "foundation",
+   "modules": [
+    "f-components-choice",
+    "f-frame-mech",
+    "f-power",
+    "f-regulations",
+    "f-remote-id-security",
+    "f-safety"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
   }
  ]
 }

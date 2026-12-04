@@ -157,7 +157,7 @@ Slots 1–28, 03 Dec 19:20 to 10 Dec 13:20 UTC.
 | 13 | Sun 06 Dec 19:20 | [x] | Foundation re-check, batch A (7 of the 19 modules translated before the primary-source rule): check against primary sources, write findings to the register. |
 | 14 | Mon 07 Dec 01:20 | [x] | Foundation batch A: apply fixes (English first, then Russian), publish. |
 | 15 | Mon 07 Dec 07:20 | [x] | Foundation re-check, batch B (6 modules): check against primary sources. |
-| 16 | Mon 07 Dec 13:20 | [ ] | Foundation batch B: apply fixes, publish. |
+| 16 | Mon 07 Dec 13:20 | [x] | Foundation batch B: apply fixes, publish. |
 | 17 | Mon 07 Dec 19:20 | [ ] | Foundation re-check, batch C (6 modules): check against primary sources. |
 | 18 | Tue 08 Dec 01:20 | [ ] | Foundation batch C: apply fixes, publish. |
 | 19 | Tue 08 Dec 07:20 | [ ] | Lab safety sweep, Betaflight (23 modules): propellers on, live battery, in-air steps, missing stop conditions. Critical findings are fixed in the same slot, the rest go to the register. |
