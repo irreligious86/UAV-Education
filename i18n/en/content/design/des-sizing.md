@@ -21,7 +21,7 @@ related:
 next:
   - des-thrust-stand
 source: content/design/des-sizing.md
-source_hash: f110fab647a3
+source_hash: 4bf3fc1ad9f2
 ---
 
 ## summary
@@ -241,7 +241,7 @@ The goal is to check the model on an assembled vehicle with a known motor table.
 
 1. **Weighing.** Without props, on a scale with 1–2 g resolution: every group from the budget (frame, motors, ESCs, avionics, battery, payload). Record the actual frame fraction and the Wh/kg of your pack, plug them into the script and recompute the prediction.
 2. **Current calibration on the bench.** Props removed. Check `BATT_VOLT_MULT` against a multimeter and `BATT_AMP_PERVLT` against a clamp meter (the load is Motor Test without props, or a resistor): a current error > 5 % makes the comparison meaningless.
-3. **Hover.** Fit the props only now, in an open area, with people no closer than 30 m, and the RC and battery failsafes checked. Wind < 3 m/s, a full battery, 60–90 s of hover at 3–5 m in AltHold or Loiter with logging enabled.
+3. **Hover.** Fit the props only now, in an open area, with people no closer than 30 m, and the RC and battery failsafes checked. Wind < 3 m/s, a full battery, 60–90 s of hover at 3–5 m in AltHold or Loiter with logging enabled. Abort: land at once if the vehicle drifts or yaws with centered sticks, oscillates, or the battery failsafe warning appears.
 4. **The log.** Averages over the hover segment: `BAT.Volt`, `BAT.Curr` (power P = U·I), `CTUN.ThO`; after landing, the learned `MOT_THST_HOVER` (`MOT_HOVER_LEARN` = 2 by default). Per its description in the source it is the "Motor thrust needed to hover expressed as a number from 0 to 1", so the actual T/W ≈ 1 / `MOT_THST_HOVER` (taking into account the voltage compensation `MOT_BAT_VOLT_MAX`/`MOT_BAT_VOLT_MIN`). For the example the prediction is ≈ 0.4–0.5.
 5. **Comparison.** Compute the system FM of your vehicle: FM = P_ideal(m) / (P_log − 10 W). If it differs from the datasheet value by more than 15 %, look for the cause in the troubleshooting below.
 

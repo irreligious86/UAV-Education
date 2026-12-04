@@ -22,7 +22,7 @@ related:
 next:
   - per-visual-nav
 source: content/estimation/nav-indoor.md
-source_hash: 8d5b24715f0e
+source_hash: bef509e7a6f8
 ---
 
 ## summary
@@ -236,7 +236,7 @@ Flow in SITL (`FLOW_TYPE = 10`, `RNGFND1_TYPE = 100`) is step 3 of the est-alt-s
 1. **Props off.** `LOG_DISARMED = 1`. In the GCS, `opt_m_x`, `opt_m_y`, `opt_qua` are nonzero; the rangefinder on the floor shows `RNGFND1_GNDCLR` ± 0.1 m (before 4.7, `RNGFND1_GNDCLEAR`, in cm), and held at 1 m it shows 1.0 ± 0.05 m.
 2. **Scale calibration, props off.** Vehicle at eye level, roll ±15° back and forth within a second, 5–10 times; the same in pitch. In the log, `OF.flowX` against `OF.bodyX` and `IMU.GyrX`: the shapes match, and the scale is equalized with `FLOW_FXSCALER = (body/flow − 1) · 1000`. An inverted sign or no correlation means `FLOW_ORIENT_YAW` is wrong or the sensor does not face down.
 3. **Hand walk, props off.** `EK3_SRC1_VELXY = 5`, `POSXY = 0`, `POSZ = 1`, `YAW = 1`, origin set from the GCS. Carry the vehicle at 1 m height in a straight line for 3 m and back: on the map it should move 3 ± 0.3 m the same way and come back within ±0.3 m.
-4. **Props go on only here.** The first hover is in AltHold with `EK3_SRC1_VELXY = 0`: 30 s at 0.5–1.5 m; in the log `XKF5.rng` follows the height, and `OF.bodyX/Y` repeat the gyro. Then `VELXY = 5`, take off in Loiter to 1 m, finger on the AltHold switch, free space all around: on bad flow the vehicle reaches maximum tilt without warning. Abort on: drift over 1 m, wobbling, any `EKF variance`.
+4. **Props go on only here.** The first hover is in AltHold with `EK3_SRC1_VELXY = 0`: 30 s at 0.5–1.5 m; in the log `XKF5.rng` follows the height, and `OF.bodyX/Y` repeat the gyro. Then `VELXY = 5`, take off in Loiter to 1 m, finger on the AltHold switch, free space all around (a netted cage with everyone outside the net, or nobody within 15 m (30 m for 7″ and larger)): on bad flow the vehicle reaches maximum tilt without warning. Abort on: drift over 1 m, wobbling, any `EKF variance`.
 
 Acceptance: Loiter for 60 s at 1 m without sticks, drift no more than 0.5 m; `XKF5.FIX/FIY` without a systematic offset; after a 2 × 2 m square, return within ±0.5 m.
 

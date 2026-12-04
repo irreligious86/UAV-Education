@@ -22,7 +22,7 @@ related:
 next:
   - el-emi
 source: content/electronics/el-measure.md
-source_hash: b7d074ab05f5
+source_hash: b9e7e660d45c
 ---
 
 ## summary
@@ -132,7 +132,7 @@ On the aircraft diagram, mark: the power bus, the 5 V output, the 9 V output, th
 Without props the measurement is meaningless: use the log (VBAT in hover) or a scope on a test stand with a real load (the aircraft clamped or strapped to a bench that cannot tip or slide, straps rated for at least 2 × the maximum thrust; props on; safety glasses; a ring, mesh or solid screen in the prop plane and nobody in the prop plane; nobody within 15 m (30 m for 7″ and larger) except the operator behind the screen; the disarm switch under the operator's finger; throttle pulses of at most 2 s; the current within the rating of the ESC and of the clamp meter; abort: disarm if the aircraft or a strap moves, a prop touches anything, or a motor sounds different). Record: U at no load, U at maximum, the duration of the dip.
 
 ### Step 3. BEC ripple
-AC coupling, 5 V under the receiver/GPS load. Record p-p and frequency. Compare with and without the capacitor on the power bus.
+AC coupling, 5 V under the receiver/GPS load. Props off: the battery is connected and the aircraft can be armed. Clip the scope ground only to GND: on any other point it is shorted to earth through the scope and the USB cable. Record p-p and frequency. Compare with and without the capacitor on the power bus.
 
 ### Step 4. DShot and UART with the analyzer
 Capture a DShot frame at low throttle without props: decode the 16 bits by hand, calculate the throttle value (DShot 48–2047) and check the CRC. Capture CRSF between the receiver and the FC at 420000 baud: find the channels frame (type 0x16).
@@ -226,7 +226,7 @@ Throttle value 1046, telemetry bit 0. Twelve bits: `10000010110 0`. CRC = (v ⊕
 - **Table:** point, instrument, value, normal range, conclusion: one row per measurement. Without the "normal range" column a measurement tells you nothing.
 
 ### Moving to real hardware
-Props are off for every calibration step. The sequence for current calibration: (1) multimeter on the XT60, the flight controller on the battery: correct the voltage to an error of < 0.05 V per cell (a course guideline); (2) motors stopped, electronics current only (0.2–0.5 A on the clamp, a course guideline): check the zero; (3) a 5–30 A load: a bank of power resistors or a motor test without props in short 3–5 s pulses, the clamp on one power wire (on both at once the clamp reads zero), recording the flight controller reading at the same moment; (4) calculation with the step 5 script; (5) after a flight, compare the mAh with the charger. Abort the test if the wires or connector get noticeably hotter than usual or the current rises without a command: disconnect the battery. Criteria: voltage within 0.05 V per cell; current at the three points within 3 % of the clamp (a course guideline: the combined error of the clamp and the reading); mAh after a flight within 5 % of the charger.
+Props are off for every calibration step. The sequence for current calibration: (1) multimeter on the XT60, the flight controller on the battery: correct the voltage to an error of < 0.05 V per cell (a course guideline); (2) motors stopped, electronics current only (0.2–0.5 A on the clamp, a course guideline): check the zero; (3) a 5–30 A load: a bank of power resistors rated for the pack voltage × 30 A, on a non-flammable surface and away from the wires, or a motor test without props, in short 3–5 s pulses, with the clamp meter's DC range above 30 A, the clamp on one power wire (on both at once the clamp reads zero), recording the flight controller reading at the same moment; (4) calculation with the step 5 script; (5) after a flight, compare the mAh with the charger. Abort the test if the wires or connector get noticeably hotter than usual or the current rises without a command: disconnect the battery. Criteria: voltage within 0.05 V per cell; current at the three points within 3 % of the clamp (a course guideline: the combined error of the clamp and the reading); mAh after a flight within 5 % of the charger.
 
 Self-check: the lab is done when (calculation path) the step 5 script produced output matching the one shown: `vbat_scale` 112, `BATT_VOLT_MULT` 11.190, `BAT1_V_DIV` 18.413, `ibata_scale` 275 and `ibata_offset` −1827 mA, `A_PER_V` 36.364 / 36.368 and an offset of 0.0500 V, scale-only 302 with a +74.1 % error at 2 A; you can explain without the script why `ibata_scale` went down while `BATT_AMP_PERVLT` for the same sensor became 36.4, and calculate f_alias = |24000 − 2·10000| = 4000 Hz; (hardware) the sag under load has been measured and related to the internal resistance, a DShot frame has been captured with the analyzer and decoded by hand, with the calculated CRC matching the last four bits of the frame and the throttle value matching what you set (check the formula on the decoded frame first: 1046 → CRC 6, 0x82C6), or in a CRSF frame you found `0xC8`, the length `0x18` and the type `0x16`; the BEC ripple has been measured with and without the capacitor and recorded in the table with the normal ranges (tens of millivolts p-p is a good BEC, hundreds a bad one); after calibration the current at the three points is within 3 % of the clamp, and the flight's mAh are within 5 % of the charger.
 

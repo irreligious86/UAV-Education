@@ -19,7 +19,7 @@ related:
 next:
   - bf-pid
 source: content/tools/ctl-theory.md
-source_hash: 196319d45252
+source_hash: 2964dcc50e37
 ---
 
 ## summary
@@ -86,7 +86,7 @@ In the interactive PID simulator (the "PID controller in Betaflight" module): wi
 From the log (`data-python` → `step_metrics`): overshoot → ζ by the formula; settling time → ωₙ. Compare two axes.
 
 ### Step 3. Bounce-back ↔ D
-Take logs before/after changing D by 20%: the median bounce-back and the motor noise. Explain it through ζ and delay.
+Take logs before/after changing D by 20% (if you fly them: after the change, a first 30 s hover at 2–3 m with nobody within 15 m (30 m for 7″ and larger), then land and check the motor temperature by hand before the stick-snap flight; abort: land on oscillation or a new motor sound): the median bounce-back and the motor noise. Explain it through ζ and delay.
 
 ### Step 4. Cascade
 ArduPilot SITL: raise `ATC_ANG_RLL_P` from 4.5 to 15 (deliberately above the documented 3–12 range) with a stock rate tune and watch the angle oscillate; explain it through the ratio of bandwidths.

@@ -22,7 +22,7 @@ related:
 next:
   - est-kalman
 source: content/estimation/est-attitude.md
-source_hash: 1239196e3b30
+source_hash: db75731a89fc
 ---
 
 ## summary
@@ -333,7 +333,7 @@ Change one argument at a time in `cases` and record the RMS in a table:
 - `BIAS = [0.0, 0.0, 0.0]`: the constant Mahony error in hover should drop almost to zero; that is how gyro calibration at power-on works.
 
 ### Moving to real hardware
-Props off for every step except the flight recording; fly in an open area, in Angle/Stabilize, for 2–3 minutes with tilts and hover.
+Props off for every step except the flight recording; fly in an open area, nobody within 15 m (30 m for 7″ and larger), in Angle/Stabilize, for 2–3 minutes with tilts and hover at 2–5 m; abort: land if the vehicle drifts or oscillates.
 
 **1. Recording the IMU.** ArduPilot: a log with `IMU` (gyro, accel) and `ATT`; `LOG_BITMASK` with IMU_RAW is not needed, 50–400 Hz IMU is enough (a course guideline). Betaflight 2025.12: the `imuQuaternion` field in the normal log (or `debug_mode = ATTITUDE` for angles) plus gyro and acc. Keep the vehicle still for 5 s after power-on, otherwise the gyro calibration will record the rotation as bias.
 **2. Your own filter on the recording.** For arrays from a log, the same logic in numpy is convenient:

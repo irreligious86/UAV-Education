@@ -100,7 +100,7 @@
 <h4 id="shag-2-po-overshoot" class="md-subheading">Step 2. ζ from overshoot</h4>
 <p>From the log (<code>data-python</code> → <code>step_metrics</code>): overshoot → ζ by the formula; settling time → ωₙ. Compare two axes.</p>
 <h4 id="shag-3-bounce-back-d" class="md-subheading">Step 3. Bounce-back ↔ D</h4>
-<p>Take logs before/after changing D by 20%: the median bounce-back and the motor noise. Explain it through ζ and delay.</p>
+<p>Take logs before/after changing D by 20% (if you fly them: after the change, a first 30 s hover at 2–3 m with nobody within 15 m (30 m for 7″ and larger), then land and check the motor temperature by hand before the stick-snap flight; abort: land on oscillation or a new motor sound): the median bounce-back and the motor noise. Explain it through ζ and delay.</p>
 <h4 id="shag-4-kaskad" class="md-subheading">Step 4. Cascade</h4>
 <p>ArduPilot SITL: raise <code>ATC_ANG_RLL_P</code> from 4.5 to 15 (deliberately above the documented 3–12 range) with a stock rate tune and watch the angle oscillate; explain it through the ratio of bandwidths.</p>
 <h4 id="chisla-dlya-samoproverki" class="md-subheading">Numbers for self-check</h4>

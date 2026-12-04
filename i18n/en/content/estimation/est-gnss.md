@@ -20,7 +20,7 @@ related:
 next:
   - ap-ekf
 source: content/estimation/est-gnss.md
-source_hash: 750f5951a895
+source_hash: e8b7a98cab16
 ---
 
 ## summary
@@ -260,7 +260,7 @@ What you should get and what to record:
 - **Under trees:** the signal is attenuated, the fix is lost more often (`Status` drops), and `HAcc` in `GPA` grows.
 - **Settings:** record the actual values of the GNSS parameters for your ArduPilot version (in 4.6+ some receiver parameters have the `GPS1_` prefix, for example `GPS1_TYPE`; check against the table in the theory).
 
-Abort conditions and safety: everything on the ground without props; if the vehicle must fly for the comparison, the first flight is in AltHold, and switch to Loiter only when HDOP ≤ 1.4 and there is no "GPS glitch".
+Abort conditions and safety: everything on the ground without props; if the vehicle must fly for the comparison, nobody within 15 m (30 m for 7″ and larger) of the flight path, at least 10 m horizontally from the wall and the trees, and the first flight is in AltHold, and switch to Loiter only when HDOP ≤ 1.4 and there is no "GPS glitch".
 
 Self-check: the lab is done when (calculation and SITL) the step 1 script gave HDOP 0.82 / 3.48 / 3.98 for the three skies and the spread of 2000 solutions matched HDOP·σ within 5%; in step 2 all six rows of the table were reproduced: 5 satellites and hAcc 6 m do not arm, with "waiting for home", 6 satellites and hAcc 4.5 m arm, and `GPS_HDOP_GOOD 110` gives "High GPS HDOP"; (hardware) HDOP, the satellite count and the position spread (median, p95 and max from the script) are recorded for three conditions, and in the open field they fall within the reference above: HDOP around 1 or lower, at least 12 satellites (20–30 is typical for a multi-constellation receiver, but the self-check threshold is 12), a spread in place of a meter or two; multipath is shown as a number: next to the wall p95 and max grew several times over relative to the field; the receiver settings are recorded in the passport; and the RTK decision follows from comparing the required accuracy with the measured spread: if ~2 m is enough for the task (waypoint flying, FPV), you do not need RTK; if you need centimeters (precision landing, surveying, dual-GPS heading), you do, and you have noted that it does not fix multipath or satellite loss.
 

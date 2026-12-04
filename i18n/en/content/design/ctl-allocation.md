@@ -21,7 +21,7 @@ related:
 next:
   - ctl-sysid
 source: content/design/ctl-allocation.md
-source_hash: 10ce1e2fc6f0
+source_hash: b6b0e4684d6b
 ---
 
 ## summary
@@ -292,7 +292,7 @@ motors:set_frame_string("deadcat 7")
 1. **Props removed**, battery through a smoke stopper. PX4: Actuators → Enable sliders (or Identify & Assign Motors for PWM); ArduPilot: Motor Test, order A-B-C-D = testing order; Betaflight: the Motors tab. The PX4 documentation says it plainly: "Remove the propellers from motors before assigning outputs or any testing".
 2. For each motor: its place on the frame matches the diagram, the spin direction matches `KM` / the yaw sign (tape on the bell), the motor does not spin when disarmed, and at minimum it spins steadily.
 3. Signs without props: arm in Stabilize/Acro, tilt the frame to the right by hand, and the right motors should spin up; turn it in yaw, and the pair that counters the turn should speed up. Otherwise a column sign is wrong.
-4. **Fit the props only now.** Hover for 30–60 s at 1–2 m, in an open area, with people at least 10 m away. Abort criterion: the vehicle drifts with centered sticks, or any motor is above 90 % → land.
+4. **Fit the props only now.** Hover for 30–60 s at 1–2 m, in an open area, with nobody within 15 m (30 m for 7″ and larger). Abort criterion: the vehicle drifts with centered sticks, or any motor is above 90 % → land.
 5. The hover log: PX4 `actuator_motors`, ArduPilot `RCOU.C1…C4`, Betaflight `motor[0..3]`. On a dead cat the ratio of the mean front outputs to the rear ones should match step 2 within ±5 %: in PX4 `actuator_motors` this is thrust (1.15; `THR_MDL_FAC` is applied later, in the output driver), while in the ArduPilot and Betaflight commands it is about √1.15 ≈ 1.07, if thrust grows as the square of the command. The mean outputs of the CW pair and the CCW pair differ by no more than 5 %, or else a motor is misaligned or `KM` is wrong.
 
 Self-check: the lab is done when: (SITL/calculation) the mix columns and the load ratio of your frame are computed in Python and explained by the geometry (first reproduce the dead cat from step 2: the front motors are loaded 15.4 % more, and that is the arm ratio 0.15/0.13); the saturation table from step 3 is repeated for your frame, with a conclusion on which axis gives way first; in the SIH hexacopter after `failure motor off -i 1` the log has a nonzero `motor_stop_mask`, you have recorded whether the removal from the matrix fired (`handled_motor_failure_mask`), and the motor outputs are compared with the step 4 prediction; (hardware) the motor test without props matches the diagram in the place and direction of every motor, and the hover log shows an output ratio within ±5 % of the calculation and no motor above 90 %.

@@ -18,7 +18,7 @@ related:
 next:
   - rf-link-budget
 source: content/electronics/rf-antennas.md
-source_hash: f8f086e9bf22
+source_hash: 2180d478457e
 ---
 
 ## summary
@@ -114,10 +114,10 @@ NanoVNA (if you have one):
 3. Connect the antenna, display the SWR plot: record the SWR minimum and the frequency of the minimum, and the SWR on your channel.
 4. Normal: the minimum inside the operating band, SWR ≤ 1.5 on the channel (a course guideline). This is stricter than range requires (1.5 is −0.18 dB, 2.0 is −0.5 dB, see the theory above): it leaves margin for the SWR rising on the aircraft, with carbon nearby or the antenna bent or hit; a new antenna at 1.5 leaves room up to 2, beyond which the VTX heats up noticeably. A minimum at 5.4 GHz when operating at 5.8 means the antenna is "the wrong one" (or for another band).
 
-Without an instrument, indirectly: RSSI at a fixed distance with two antennas in turn.
+Without an instrument, indirectly: RSSI at a fixed distance with two antennas in turn. Swap antennas only with the VTX or transmitter powered off: a VTX running without an antenna can burn out.
 
 ### Step 4. Ground range test
-The aircraft on a 1.5 m stand, the operator walks away to 50, 100, 200 m (line of sight). Record RSSI/LQ and the video quality; turn the aircraft by 90° and 180° and record the dips. Self-check: the lab is done when the distance × orientation × RSSI table is filled in for 50, 100 and 200 m and three orientations (0°, 90°, 180°), the polarizations match in every link, and, if you have a NanoVNA, the SWR minimum lies inside the operating band and the SWR on your channel is ≤ 1.5.
+The aircraft on a 1.5 m stand, the operator walks away to 50, 100, 200 m (line of sight). Props off: the battery is connected and the aircraft can be armed from the radio. Record RSSI/LQ and the video quality; turn the aircraft by 90° and 180° and record the dips. Self-check: the lab is done when the distance × orientation × RSSI table is filled in for 50, 100 and 200 m and three orientations (0°, 90°, 180°), the polarizations match in every link, and, if you have a NanoVNA, the SWR minimum lies inside the operating band and the SWR on your channel is ≤ 1.5.
 
 **Reference answer for self-check.** In line of sight the RSSI falls smoothly with distance: +6 dB is ×2 range, so from 50 to 100 m and from 100 to 200 m you lose roughly 6 dB each. Turning the aircraft gives a dip where the antenna points its axis at the operator (the dipole null) or where the frame and battery end up between the antennas; with linear antennas a 90° polarization mismatch is 10–20 dB in practice. Common wrong results: 15–20 dB of loss in the video at any orientation means RHCP and LHCP are mixed; the SWR minimum outside the operating band (5.4 GHz when operating at 5.8) means an antenna for another band; a high SWR at all frequencies means the calibration was not done at the end of the cable, or there is no contact in the connector (SMA versus RP-SMA "screwed on" but did not connect).
 

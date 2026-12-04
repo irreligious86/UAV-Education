@@ -18,7 +18,7 @@ related:
 next:
   - ap-heavy
 source: content/electronics/el-kicad.md
-source_hash: 7687ded27739
+source_hash: dd563299c1f5
 ---
 
 ## summary
@@ -84,7 +84,7 @@ A two-layer board: the shunt power pads on both sides with vias, a Kelvin pair t
 Gerbers and drill file, BOM, placement file. Open the Gerbers in KiCad's built-in viewer (Gerber Viewer) and check every layer: outline, mask, silkscreen, holes. Ordering the board is optional.
 
 ### Step 5. Testing the finished board (if assembled)
-Before connecting a battery: check for shorts, and test the supply from a bench power supply with current limiting. Connect it to the flight controller, find the device on the I²C bus, set up the battery monitor, compare the current with a clamp meter at three loads. Record the error.
+Before connecting a battery: check for shorts, and test the supply from a bench power supply with current limiting. Connect it to the flight controller, find the device on the I²C bus, set up the battery monitor, compare the current with a clamp meter at three loads. The first connection to the flight battery goes through a smoke stopper; the loads are a resistor bank or electronic load rated for the pack voltage × the current, or a motor test with the props off; the highest load stays within the shunt's power rating and the clamp meter's DC range. Record the error.
 
 Self-check: the lab is done when the shunt, calibration and trace calculation, with the inputs from the example plugged in, gives its numbers (100 A and 0.5 mΩ → 50 mV, 5 W, a 5 mA step, CAL = 2048), and for your aircraft the shunt drop at maximum current is below 81.92 mV; the schematic passes ERC with no errors, the board passes DRC with no errors under the loaded fab rules, and every layer of the output files has been checked in the Gerber Viewer; if the board is assembled, the current error against the clamp meter has been measured at three loads and recorded.
 

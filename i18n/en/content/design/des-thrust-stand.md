@@ -20,7 +20,7 @@ related:
 next:
   - aero-stability
 source: content/design/des-thrust-stand.md
-source_hash: e41928b9dc5e
+source_hash: 6d949acee804
 ---
 
 ## summary
@@ -421,7 +421,7 @@ Safety (HX711 not ready the whole time, PC commands at 5 Hz):
 The sign is extended correctly at the scale limits, the ramp holds 20 %/s, and all of this with a dead HX711: 500 ms of silence cuts the throttle and disarms the stand, and it starts again only after `t0`, `arm` and a fresh `tNN`; a line cut off without `\n` holds `loop()` for at most 10 ms and does not extend the timeout (with the default 1000 ms `Stream` timeout and a timeout refreshed by any line, the same test gave a 1000 ms freeze, the stand stayed armed and the throttle went to 0 only 1.8 s after the last valid command); 17 A, −17 A (a reversed shunt) and a lost INA226 all trip.
 
 ### Moving to real hardware
-Hardware: an ESP32 DevKit, a 5 kg bar (a 2.2× margin over 2228 g; the rule (course guideline): the smallest standard bar capacity ≥ 2 × the maximum thrust, a margin for throttle jerks and vibration, and check the permissible overload in the bar's datasheet; a larger-capacity bar gives fewer counts per gram, 10 kg instead of 5 halves it to about 215 counts/g, so there is no point in a margin beyond 2×), an HX711 with RATE = 0, an INA226 with a 2 mΩ shunt in the negative lead, an optical sensor, an ESC with a PWM input, a 20 A fuse, a 24 V power supply with a current limit, or 6S. The tip of a 15" blade at 6177 RPM moves at π·0.381·103 ≈ 123 m/s: a broken prop piece is a bullet.
+Hardware: an ESP32 DevKit, a 5 kg bar (a 2.2× margin over 2228 g; the rule (course guideline): the smallest standard bar capacity ≥ 2 × the maximum thrust, a margin for throttle jerks and vibration, and check the permissible overload in the bar's datasheet; a larger-capacity bar gives fewer counts per gram, 10 kg instead of 5 halves it to about 215 counts/g, so there is no point in a margin beyond 2×), an HX711 with RATE = 0, an INA226 with a 2 mΩ shunt in the negative lead, an optical sensor, an ESC with a PWM input rated for 6S and at least 30 A continuous (1.5 × the 20 A fuse), a 20 A fuse, a 24 V power supply with a current limit, or a 6S pack in a fireproof bag on the floor, outside the plane of rotation and outside the airflow. The tip of a 15" blade at 6177 RPM moves at π·0.381·103 ≈ 123 m/s: a broken prop piece is a bullet.
 
 1. **Mechanics, no prop.** The stand on two clamps, airflow away from the bar and away from people, at least 1–2 prop diameters from walls, floor and ceiling (closer, recirculation changes the thrust). A ring or mesh around the disc. The plane of rotation is a no-go zone, and you work with safety glasses.
 2. **Electrics, no prop.** The first power-up through a smoke stopper or a power supply limited to 2 A. Check that the INA226 shows the supply voltage within ±0.05 V of a multimeter, and that the current rises with throttle rather than falling (shunt polarity). Check the spin direction and the RPM at 20 % throttle with the optical sensor and with a tachometer.

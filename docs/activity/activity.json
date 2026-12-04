@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-04T22:16:55+00:00",
- "head": "f401bd22",
+ "generated_at": "2026-12-04T23:12:15+00:00",
+ "head": "bb37c4c6",
  "totals": {
   "day": "2026-12-04",
   "date": "2026-12-04T23:59:59Z",
-  "commits": 56,
+  "commits": 58,
   "modules_added": 0,
-  "modules_touched": 110,
-  "content_lines_added": 309,
-  "content_lines_removed": 235,
+  "modules_touched": 119,
+  "content_lines_added": 324,
+  "content_lines_removed": 250,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 176,
-  "words_total": 709858,
+  "words_total": 710545,
   "diagrams_total": 383,
-  "commits_total": 423,
+  "commits_total": 425,
   "fc_errors_total": 239,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -324,16 +324,16 @@
   {
    "day": "2026-12-04",
    "date": "2026-12-04T23:59:59Z",
-   "commits": 56,
+   "commits": 58,
    "modules_added": 0,
-   "modules_touched": 110,
-   "content_lines_added": 309,
-   "content_lines_removed": 235,
+   "modules_touched": 119,
+   "content_lines_added": 324,
+   "content_lines_removed": 250,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 176,
-   "words_total": 709858,
+   "words_total": 710545,
    "diagrams_total": 383
   }
  ],
@@ -1995,21 +1995,21 @@
    "section": "design",
    "title": "Конструктор",
    "modules": 4,
-   "words": 16856
+   "words": 16921
   },
   {
    "day": "2026-12-04",
    "section": "electronics",
    "title": "Электроника и радио",
    "modules": 11,
-   "words": 33386
+   "words": 33867
   },
   {
    "day": "2026-12-04",
    "section": "estimation",
    "title": "Навигация и оценка состояния",
    "modules": 9,
-   "words": 33481
+   "words": 33622
   },
   {
    "day": "2026-12-04",
@@ -2271,7 +2271,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-cli-automation",
     "bf-failsafe",
@@ -2717,7 +2717,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-filters",
     "link-elrs"
@@ -2908,7 +2908,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 6,
-   "section": "tools",
+   "section": "electronics",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -4952,7 +4952,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "companion",
+   "section": "link",
    "modules": [
     "link-telemetry-radios",
     "mav-multi-vehicle"
@@ -5296,7 +5296,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "betaflight",
    "modules": [
     "bf-blackbox",
     "bf-pid",
@@ -5386,7 +5386,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -5412,7 +5412,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "px4",
    "modules": [
     "ap-logs",
     "data-python",
@@ -5438,7 +5438,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "px4",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -5490,7 +5490,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "foundation",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -6515,7 +6515,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "estimation",
+   "section": "px4",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -7365,7 +7365,7 @@
    "diagram_scripts": 6,
    "task_banks": 6,
    "quiz_banks": 6,
-   "section": "companion",
+   "section": "estimation",
    "modules": [
     "comp-jetson-nano",
     "nav-indoor",
@@ -8334,7 +8334,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "estimation",
+   "section": "math",
    "modules": [
     "est-kalman",
     "math-ode-dyn"
@@ -8850,7 +8850,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "link",
    "modules": [
     "el-wiring",
     "est-sensors",
@@ -9465,7 +9465,7 @@
    "diagram_scripts": 2,
    "task_banks": 2,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-custom",
     "link-elrs"
@@ -13337,6 +13337,59 @@
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "fix"
+  },
+  {
+   "sha": "d77f53f0",
+   "date": "2026-12-04T22:17:11+00:00",
+   "day": "2026-12-04",
+   "subject": "Electronics, design and estimation labs: props-on stand, battery charge and discharge, first-flight safety",
+   "modules_touched": 10,
+   "content_lines_added": 15,
+   "content_lines_removed": 15,
+   "i18n_files": 10,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "electronics",
+   "modules": [
+    "aero-stability",
+    "el-battery-packs",
+    "el-dronecan",
+    "el-emi",
+    "el-measure",
+    "el-power-design",
+    "el-redundancy",
+    "est-alt-sources",
+    "nav-indoor",
+    "nav-resilience"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "bb37c4c6",
+   "date": "2026-12-04T22:17:14+00:00",
+   "day": "2026-12-04",
+   "subject": "Register A-082..A-084, re-plan: slot 24 mediums next, bilingual numbers check added",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "infra"
   }
  ]
 }

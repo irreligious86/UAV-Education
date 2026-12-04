@@ -18,7 +18,7 @@ related:
 next:
   - rf-antennas
 source: content/electronics/el-emi.md
-source_hash: 49112add15f0
+source_hash: 89095090d820
 ---
 
 ## summary
@@ -83,7 +83,7 @@ One change at a time, with a before/after measurement:
 On the aircraft diagram, mark the sources (ESCs, power wires, buck, VTX, companion, USB) and the victims (compass, GPS, RX antennas, camera) with distances.
 
 ### Step 2. Compass
-The safe path is through the log: a 30 s hover at 2–3 m with smooth throttle changes, nobody within 15 m (30 m for 7″ and larger) (abort: land if the heading drifts or the vehicle circles in place), a plot of `MAG.MagX/Y/Z` and the vector magnitude |B| against `BAT.Curr` (or `CTUN.ThO`). Correlation means interference; estimate its size as a percentage of |B| on the ground. Run `compassmot` only with the aircraft firmly secured, following the ArduPilot instructions, with props on and nobody in the plane of the props. INAV/Betaflight with a compass: compare the heading on the ground and in hover.
+The safe path is through the log: a 30 s hover at 2–3 m with smooth throttle changes, nobody within 15 m (30 m for 7″ and larger) (abort: land if the heading drifts or the vehicle circles in place), a plot of `MAG.MagX/Y/Z` and the vector magnitude |B| against `BAT.Curr` (or `CTUN.ThO`). Correlation means interference; estimate its size as a percentage of |B| on the ground. Run `compassmot` only with the aircraft clamped or strapped to a bench that cannot tip or slide, following the ArduPilot instructions, with props on, safety glasses, nobody in the plane of the props and nobody within 15 m (30 m for 7″ and larger) except the operator behind the aircraft, the throttle raised slowly and back to zero within 10 s. Abort: throttle to zero and disarm if the aircraft or a strap moves, a prop touches anything, or a motor sounds different. INAV/Betaflight with a compass: compare the heading on the ground and in hover.
 
 Calculate it in Python (log → CSV):
 ```python
@@ -97,7 +97,7 @@ print(f"|B| at rest {b[cur < 2].mean():.0f} mGauss, slope {k:.2f} mGauss/A, "
 ```
 
 ### Step 3. GPS
-5 minutes on the ground: NSats and HDOP with everything off except FC+GPS → +VTX → +companion → +camera. Make a table. The culprit is the one at which NSats drops by ≥ 2 or HDOP rises noticeably. If you have u-center: the same steps, but record the average C/N0 over the visible satellites; the difference shows up already at 3–5 dB.
+5 minutes on the ground: NSats and HDOP with everything off except FC+GPS → +VTX → +companion → +camera. Props off: the flight battery is connected and the aircraft can be armed. The VTX antenna is fitted before the VTX is powered. Make a table. The culprit is the one at which NSats drops by ≥ 2 or HDOP rises noticeably. If you have u-center: the same steps, but record the average C/N0 over the visible satellites; the difference shows up already at 3–5 dB.
 
 ### Step 4. Fix and repeat
 Apply one remedy (separation, shield, ferrite), repeat the measurement, record the difference. Self-check: the lab is done when the source has been found by measurement (compass: interference as a percentage of |B| on the ground; GPS: a drop in NSats of ≥ 2 or in average C/N0 of 3–5 dB when a specific load is switched on), and after the fix the same measurement under the same conditions gave a smaller number, with both numbers recorded side by side.

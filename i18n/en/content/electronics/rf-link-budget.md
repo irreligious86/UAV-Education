@@ -18,7 +18,7 @@ related:
 next:
   - el-wiring
 source: content/electronics/rf-link-budget.md
-source_hash: c45d9d5ff944
+source_hash: d475d96da163
 ---
 
 ## summary
@@ -268,7 +268,7 @@ How to read the output. Item 2 is free space: the 12 dB margin runs out at 7.8 k
 Set the RSSI dBm warning = S + 10 and the LQ warning on the transmitter; record them in the aircraft's logbook. The failsafe in the firmware has been tested.
 
 ### Step 5. Field test
-A straight-line flight recording RSSI/LQ in the transmitter or FC log at 500 m, 1, 2 km (within the permitted limits and area). Compare the measured RSSI with the calculated P_rx for the same distances: the difference is your "reality correction", usually 5–10 dB.
+A straight-line flight recording RSSI/LQ in the transmitter or FC log at 500 m, 1, 2 km (within the permitted limits and area). Nobody within 15 m (30 m for 7″ and larger) of the flight path; before the first leg the return action has passed stage 4 of the `f-safety` failsafe test on this aircraft (a switch first, then the transmitter off); beyond visual line of sight only where the rules for your area allow it, and with an observer. Compare the measured RSSI with the calculated P_rx for the same distances: the difference is your "reality correction", usually 5–10 dB.
 
 Procedure and abort. Before the flight: the failsafe has been tested on the ground (transmitter off → return or land mode in the log), the S + 10 and LQ < 70 % warnings sound on the transmitter, the power is at the maximum configured, the flight altitude is constant and recorded (item 6 of the script depends on it). Abort: at the first RSSI or LQ voice warning, turn back, with no "just a little more". If the RSSI at 500 m is already 15 dB or more worse than calculated, land and find the cause (antenna, connector, polarization), instead of flying the next leg.
 
