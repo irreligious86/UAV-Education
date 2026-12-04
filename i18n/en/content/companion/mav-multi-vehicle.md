@@ -18,7 +18,7 @@ related:
 next:
   - eng-systems
 source: content/companion/mav-multi-vehicle.md
-source_hash: 9bf79c106176
+source_hash: 85734a08c5fd
 ---
 
 ## summary
@@ -110,7 +110,7 @@ while True:
 Set up a conflict: two vehicles in GUIDED flying head-on at the same altitude. Check that the supervisor triggers, and write down the distance at the moment it triggers and the minimum distance after that. This lab is SITL only: the supervisor commands every vehicle whose telemetry reaches port 14560, so it is never started on a machine or router that also carries a real vehicle; before starting it, check in the GCS that the only sysids visible are the three SITL instances.
 
 ### Step 4. FOLLOW
-Vehicle 3: `FOLL_ENABLE = 1` (refresh the parameters), `FOLL_SYSID = 2`, `FOLL_OFS_X = -10`, `FOLL_OFS_Z = -5` (5 m above), `FOLL_OFS_TYPE = 1`. Vehicle 2 flies a mission, vehicle 3 is in FOLLOW mode. Record the follower's lag from the log on straight legs and in turns. Then shut down vehicle 2 (or its link) and describe how the follower behaves.
+Vehicle 3: `FOLL_ENABLE = 1` (refresh the parameters), `FOLL_SYSID = 2`, `FOLL_OFS_X = -10`, `FOLL_OFS_Z = -5` (5 m above), `FOLL_OFS_TYPE = 1`. Vehicle 2 flies a mission, vehicle 3 is in FOLLOW mode. Record the follower's lag from the log on straight legs and in turns. Then shut down vehicle 2 (or its link) and describe how the follower behaves. SITL only: on hardware the follower flies by itself next to another aircraft, and a lost leader or a wrong offset sign brings the two together; a real FOLLOW flight is not part of this module.
 
 ### Step 5. The distance calculation
 For your own speeds and telemetry delay, compute the supervisor's minimum trigger distance (as in the theory section) and compare it with the result of step 3.

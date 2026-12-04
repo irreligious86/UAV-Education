@@ -20,7 +20,7 @@ related:
 next:
   - eng-systems
 source: content/companion/per-tracking.md
-source_hash: fbb0a322b297
+source_hash: 8f63ef01170b
 ---
 
 ## summary
@@ -75,7 +75,7 @@ SITL + a simulated target (a point moving according to a known law, projected in
 Script: the target moves in a circle with R = 10 m at 0.5 m/s; a downward "camera" with a 90° FOV: the error in the frame = (target − vehicle position)/(h·tan45°), clipped to [−1, 1]; the detection is "lost" with a 5% probability per frame plus a 3 s "blind" window once a minute. 20 Hz.
 
 ### Step 2. The gain limit: calculation and simulation
-Before flying, do the math. A one-dimensional loop model: the error from the frame with a delay T_d → a velocity command K_p·e → the autopilot tracks the velocity with a time constant τ and limits:
+Before flying, do the math. In this module "flying" means SITL: the tracking loop is not flown on hardware here. A real flight follows the hardware passes of `per-vision-pipeline` (bench with the props off, then a tether or a 3 m hover, the pilot arming by hand and holding the Loiter switch). A one-dimensional loop model: the error from the frame with a delay T_d → a velocity command K_p·e → the autopilot tracks the velocity with a time constant τ and limits:
 
 ```python
 import math

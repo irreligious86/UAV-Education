@@ -105,7 +105,7 @@ while n &lt; 300:
 print(f&quot;{n / (time.perf_counter() - t0):.1f} FPS&quot;)</code></pre>
 <p>HSV-детектор цветного объекта: пороги подобраны по гистограмме, площадь/форма фильтруют; FPS и ложные срабатывания при смене света.</p>
 <h4 id="shag-2-dannye-i-doobuchenie" class="md-subheading">Шаг 2. Данные и дообучение</h4>
-<p>Снять 300+ кадров с борта/с руки объекта в разных условиях; разметить (CVAT/LabelImg/Roboflow); обучить nano-модель (Ultralytics/NanoDet) на ПК; экспорт ONNX. Отложенный набор — 20%.</p>
+<p>Снять 300+ кадров объекта с борта (ручной полёт, никого ближе 15 м (для 7″ и крупнее — 30 м), объект на подставке или шесте, не в руках) или с руки в разных условиях; разметить (CVAT/LabelImg/Roboflow); обучить nano-модель (Ultralytics/NanoDet) на ПК; экспорт ONNX. Отложенный набор — 20%.</p>
 <h4 id="shag-3-na-bortu" class="md-subheading">Шаг 3. На борту</h4>
 <p>Jetson: ONNX → TensorRT FP16 (<code>trtexec</code>), инференс в Python; Pi: NCNN/ONNX Runtime или Coral/Hailo. Профиль по стадиям, FPS с камерой (не с файла!).</p>
 <h4 id="shag-4-otsenka" class="md-subheading">Шаг 4. Оценка</h4>

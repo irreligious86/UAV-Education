@@ -16,7 +16,7 @@ related:
 next:
   - comp-raspberry
 source: content/companion/comp-esp32.md
-source_hash: bea4214de241
+source_hash: 2afc5fa4f98b
 ---
 
 ## summary
@@ -190,7 +190,7 @@ The source of truth for "arm" is the switch plus the heartbeat, not the state fr
 ### What you should end up with and what to record
 - **Echo test.** 200+ characters go out and come back without loss or corruption. If they get lost, the culprit is almost always the baud rate or the ground. Get a clean echo with the USB-UART first and only then connect the ESP32; otherwise you cannot tell whose fault it is.
 - **The S-line stream.** In the ESP32 debug output (the USB port, `Serial`), `S,…` lines arrive every 500 ms ± 50 ms, and whether the widget is visible on the radio screen makes no difference: `tick()` is called from both `refresh()` and `background()`.
-- **Transitions.** Record the time of each transition from `millis()` debug timestamps. Disarm: after 3 s, GROUND and the Wi-Fi access point. Arm: FLIGHT at once, Wi-Fi off. The cable from the radio pulled out in GROUND: FLIGHT after 2 s. A garbage line does not change the state.
+- **Transitions.** Record the time of each transition from `millis()` debug timestamps. Disarm: after 3 s, GROUND and the Wi-Fi access point. Arm: FLIGHT at once, Wi-Fi off. The cable from the radio pulled out in GROUND: FLIGHT after 2 s. A garbage line does not change the state. Flip the arm switch only when no vehicle bound to this radio is powered, or with the vehicle's props off: the same switch arms the aircraft.
 - **Testing on a PC without the radio.** The same scenarios are checked with an emulator: a PC script sends S-lines to the USB-UART at the right pace and with dropouts. That is faster and more repeatable than flipping a switch.
 
 ### docs/protocol.md

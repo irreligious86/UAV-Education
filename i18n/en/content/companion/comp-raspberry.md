@@ -16,7 +16,7 @@ related:
 next:
   - ap-companion
 source: content/companion/comp-raspberry.md
-source_hash: bf1adb58b2fe
+source_hash: ceed09c4fc7e
 ---
 
 ## summary
@@ -107,7 +107,7 @@ Address=127.0.0.1
 Port=14551
 ```
 
-The GCS on the laptop receives the stream on 14550; local scripts connect to `udpout:127.0.0.1:14551` or `tcp:127.0.0.1:5760`.
+The GCS on the laptop receives the stream on 14550; local scripts connect to `udpout:127.0.0.1:14551` or `tcp:127.0.0.1:5760`. `TcpServerPort=5760` listens on every network interface of the Pi, not only on 127.0.0.1: any device on the same Wi-Fi can connect as a second GCS and command the vehicle. Protect the Wi-Fi with a password, set `TcpServerPort=0` if local scripts use 14551 only, and before each flight check with `ss -tn` that only the expected clients are connected.
 
 ### Step 3. Your own service with a watchdog
 `/opt/uav/telemetry_logger.py` writes position and battery data to a CSV and tells systemd it is alive once per loop:
@@ -172,7 +172,7 @@ journalctl -u uav-telemetry -f
 `pilot` is a placeholder: since 2022 Raspberry Pi OS has no default `pi` user, so put the user you created in Raspberry Pi Imager into `User=` and the `ExecStart=` path. `LogsDirectory=uav` makes systemd create `/var/log/uav` owned by that user; without it the script, running without root, cannot create the directory in `/var/log` and the service crash-loops. Testing the watchdog: `sudo kill -STOP $(systemctl show -p MainPID --value uav-telemetry)` freezes the process; after 10 s the journal shows `Watchdog timeout`, and systemd restarts the service.
 
 ### Step 4. Power and temperature under load
-Load the CPU (`stress-ng --cpu 4 --timeout 300s` or your own vision algorithm) and record `vcgencmd measure_temp` and `vcgencmd get_throttled` every 10 s. Write down after how many seconds throttling started (if it did) and whether there was undervoltage. Repeat with a heatsink or a fan, and with a different BEC.
+Load the CPU (`stress-ng --cpu 4 --timeout 300s` or your own vision algorithm) and record `vcgencmd measure_temp` and `vcgencmd get_throttled` every 10 s. Write down after how many seconds throttling started (if it did) and whether there was undervoltage. Repeat with a heatsink or a fan, and with a different BEC. If the Pi is powered from the vehicle's BEC on the flight battery, props off for the whole test.
 
 ### Step 5. Rehearse the failure
 Pull the Pi's power on the bench (the FC on the table with the props off): the FC keeps running, the GCS loses the stream, and after the Pi powers back up the service starts by itself. Repeat 10 times in a row: does the system boot every time? With Overlay File System, repeat once more and make sure the logs are written where they survive a reboot. This is the responsibility boundary from the introductory module.

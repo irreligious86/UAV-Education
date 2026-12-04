@@ -24,7 +24,7 @@ related:
 next:
   - per-edge-ml
 source: content/companion/comp-jetson-nano.md
-source_hash: c9effb4774e6
+source_hash: 721b2b08423d
 ---
 
 ## summary
@@ -426,7 +426,7 @@ Props off until the last item; the flight controller on the desk, the Jetson pow
 3. **UART loopback.** Flight controller disconnected, a jumper between pins 8 and 10, `nvgetty` disabled: a line sent to `/dev/ttyTHS1` at 921600 baud must come back (the loopback script is in the "PX4 + Jetson Orin" module, step 2).
 4. **MAVLink to the flight controller.** TX→RX, RX→TX, GND; do not connect the 5 V from TELEM. `SERIAL2_PROTOCOL = 2`, `SERIAL2_BAUD = 921`, reboot the flight controller. `python3 cc_health.py --link /dev/ttyTHS1 --baud 921600 --count 60`, this time with the real `tegrastats`; then mavlink-router and the unit from step 4.
 5. **Failures.** Freeze the service (`sudo kill -STOP <PID>`): a restart after 10 s. Pull the Jetson's power: the flight controller keeps working, and the ground station sees the heartbeat of component 191 disappear. Ten cold starts in a row: the service comes up by itself every time.
-6. **With props**: only a tethered or netted hover, 5 minutes, with the detector under load; afterwards, check `NVAL` in the log.
+6. **With props**: only a tethered or netted hover at 1–2 m, 5 minutes, with the detector under load, nobody within 15 m (30 m for 7″ and larger) or everyone outside the net. Abort: land if the vehicle oscillates or drifts, a `CC hot` STATUSTEXT appears, or the battery reaches its landing reserve. Afterwards, check `NVAL` in the log.
 
 Hardware criteria: the board voltage ≥ 4.75 V at peak (Nano); the maximum temperature over 20 minutes at least 10 °C below software throttling (≤ 87 °C Nano, ≤ 89 °C Orin Nano); fps in the twentieth minute no lower than 90 % of the first; the GPU clock at ≥ 90 % load in the twentieth minute no lower than in the first; the UART loopback 100 out of 100 lines; `NVAL` with `SCom = 191` in the flight controller's log arrives at 1 Hz with no gaps longer than 3 s.
 

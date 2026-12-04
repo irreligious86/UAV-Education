@@ -20,7 +20,7 @@ related:
 next:
   - eng-ci-configs
 source: content/companion/eng-systems.md
-source_hash: dda28b6087e0
+source_hash: 1f208636449f
 ---
 
 ## summary
@@ -297,7 +297,7 @@ Assemble the package (items 1–9), put it aside for a week, then go through it 
 
 ### Worked example: requirement, test, traceability
 - **Requirement:** `R-SAF-01`: when the RC signal is lost for more than 1 s, the vehicle performs RTL; verification by test. Source: FMEA row `F-07` "RC link loss".
-- **Test:** `T-12`: SITL: the RC input switched off in LOITER 50 m from home; expected: RTL mode within 1.5 s, landing within 3 m of home. Stage 2 is a field test at 20 m altitude with an observer.
+- **Test:** `T-12`: SITL: the RC input switched off in LOITER 50 m from home; expected: RTL mode within 1.5 s, landing within 3 m of home. Stage 2 is a field test after the bench stage with the props off: at 20 m altitude with an observer, nobody within 15 m (30 m for 7″ and larger) of the flight path, RTL first from a switch, then the transmitter off. Abort: switch the transmitter on and take control if RTL has not started within 2 s.
 - **Traceability** (a fragment of the matrix):
 
 | Requirement | Source | Test | Result |

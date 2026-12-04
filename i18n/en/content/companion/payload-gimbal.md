@@ -19,7 +19,7 @@ related:
 next:
   - per-mapping
 source: content/companion/payload-gimbal.md
-source_hash: d16bd844169c
+source_hash: 30dd36339884
 ---
 
 ## summary
@@ -96,7 +96,7 @@ The order for PX4 1.18 (checked against v1.18.0; the full walkthrough with the "
 
 ## practice
 ### Step 1. Connection and component
-Connect a gimbal (SITL will do: ArduPilot SITL has a simulated gimbal, `MNT1_TYPE = 1` with servos, or a MAVLink gimbal as described in the SITL documentation). Set `MNT1_TYPE` and the limits, reboot. In the MAVLink inspector find `GIMBAL_DEVICE_ATTITUDE_STATUS` (for servo and serial gimbals the autopilot itself sends it as component 1; a separate component 154 appears only with a MAVLink gimbal). Record the message rate.
+Connect a gimbal (SITL will do: ArduPilot SITL has a simulated gimbal, `MNT1_TYPE = 1` with servos, or a MAVLink gimbal as described in the SITL documentation). Set `MNT1_TYPE` and the limits, reboot. In the MAVLink inspector find `GIMBAL_DEVICE_ATTITUDE_STATUS` (for servo and serial gimbals the autopilot itself sends it as component 1; a separate component 154 appears only with a MAVLink gimbal). Record the message rate. On a real vehicle, steps 1–3 are done with the props off: the flight battery is connected, and the vehicle can be armed from the transmitter.
 
 ### Step 2. Transmitter
 `RC6_OPTION = 213` (pitch), `RC8_OPTION = 214` (yaw), `MNT1_RC_RATE = 0`. Check that the stick sets the angle and the limits are respected. Switch to `MNT1_RC_RATE = 30`: now the stick sets the rate. Decide which is more convenient for the operator and write it down.

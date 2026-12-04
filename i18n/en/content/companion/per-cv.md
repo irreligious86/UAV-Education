@@ -19,7 +19,7 @@ related:
 next:
   - per-visual-nav
 source: content/companion/per-cv.md
-source_hash: c3792ac1957a
+source_hash: 6564eac3f3d9
 ---
 
 ## summary
@@ -92,7 +92,7 @@ print(f"{n / (time.perf_counter() - t0):.1f} FPS")
 An HSV detector for a colored object: thresholds picked from the histogram, area/shape filtering; measure FPS and false positives when the light changes.
 
 ### Step 2. Data and fine-tuning
-Shoot 300+ frames of the object from the aircraft or by hand in different conditions; label them (CVAT/LabelImg/Roboflow); train a nano model (Ultralytics/NanoDet) on a PC; export to ONNX. The held-out set is 20%.
+Shoot 300+ frames of the object from the aircraft (a manual flight, nobody within 15 m (30 m for 7″ and larger), the object on a stand or a pole, not held by a person) or by hand in different conditions; label them (CVAT/LabelImg/Roboflow); train a nano model (Ultralytics/NanoDet) on a PC; export to ONNX. The held-out set is 20%.
 
 ### Step 3. On board
 Jetson: ONNX → TensorRT FP16 (`trtexec`), inference from Python; Pi: NCNN/ONNX Runtime or Coral/Hailo. Profile per stage, and measure FPS with the camera (not from a file!).

@@ -27,7 +27,7 @@ related:
 next:
   - ops-field
 source: content/companion/per-fpv-footage.md
-source_hash: a0b59a81d180
+source_hash: d0a1bd674226
 ---
 
 ## summary
@@ -170,7 +170,7 @@ For each description, name the cause and the fix:
 4. The video was shot with ND32 at 180° and run through Gyroflow with heavy smoothing: the picture is steady, but the trees "shake" with blur.
 
 ### Moving to real hardware
-Props off while you fit the camera and check the mount and the power. Weigh the aircraft with and without the camera, record the difference and the hover-time share from t ∝ m^−1.5. The first flight with the camera is a hover and a smooth circle with Blackbox, then compare the `gyroUnfilt` spectrum and the motor outputs with the previous log (`bf-blackbox`). Turn the camera and its recording on before arming; format the card in the camera. The hardware criterion: the log entry has the mass, the camera tilt, the filter and the shutter speed, and in Gyroflow the video from this flight is synchronized with 2–3 points with similar offsets.
+Props off while you fit the camera and check the mount and the power. If the camera is also the video transmitter (an air unit), its antennas go on before power-up, and on the bench it does not run for long without airflow. Weigh the aircraft with and without the camera, record the difference and the hover-time share from t ∝ m^−1.5. The first flight with the camera is a hover at 1–2 m and a smooth circle with Blackbox, nobody within 15 m (30 m for 7″ and larger); abort: land if the hover throttle or the motor sound differs from the previous flight or the camera mount moves; then compare the `gyroUnfilt` spectrum and the motor outputs with the previous log (`bf-blackbox`). Turn the camera and its recording on before arming; format the card in the camera. The hardware criterion: the log entry has the mass, the camera tilt, the filter and the shutter speed, and in Gyroflow the video from this flight is synchronized with 2–3 points with similar offsets.
 
 Self-check: the lab is done when: (1) in step 1 for A–E you get t, n and the filter from the table, and for F t = 1/60 s, n = 4.45 ± 0.02, ND32, ISO 146 ± 2; (2) in step 2: 3.6 GB per flight, 21.6 GB per session, class V30, 4.1 ± 0.1 minutes in the O4 Pro's built-in memory, and 2.37 ± 0.02 h for 128 GB; (3) in step 3: θ(30 m/s) = 52.4 ± 0.2°, and the horizon at 25 m/s with a 30° tilt is 12.1 ± 0.2° above center; (4) in step 4, each of the four situations is matched with a cause and a fix that agree with the reference below. Items 1–4 need no hardware; the hardware path adds a log entry for the first flight with the camera.
 

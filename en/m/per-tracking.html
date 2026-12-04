@@ -91,7 +91,7 @@
 <h4 id="shag-1-simulirovannaya-tsel-v-sitl" class="md-subheading">Step 1. A simulated target in SITL</h4>
 <p>Script: the target moves in a circle with R = 10 m at 0.5 m/s; a downward &quot;camera&quot; with a 90° FOV: the error in the frame = (target − vehicle position)/(h·tan45°), clipped to [−1, 1]; the detection is &quot;lost&quot; with a 5% probability per frame plus a 3 s &quot;blind&quot; window once a minute. 20 Hz.</p>
 <h4 id="shag-2-predel-usileniya-raschet-i-simulyatsiya" class="md-subheading">Step 2. The gain limit: calculation and simulation</h4>
-<p>Before flying, do the math. A one-dimensional loop model: the error from the frame with a delay T_d → a velocity command K_p·e → the autopilot tracks the velocity with a time constant τ and limits:</p>
+<p>Before flying, do the math. In this module &quot;flying&quot; means SITL: the tracking loop is not flown on hardware here. A real flight follows the hardware passes of <code>per-vision-pipeline</code> (bench with the props off, then a tether or a 3 m hover, the pilot arming by hand and holding the Loiter switch). A one-dimensional loop model: the error from the frame with a delay T_d → a velocity command K_p·e → the autopilot tracks the velocity with a time constant τ and limits:</p>
 <pre class="cli-block"><code>import math
 
 def run(kp, delay, tau_v=0.4, v_max=3.0, a_max=3.0, dt=0.01, T=30.0):

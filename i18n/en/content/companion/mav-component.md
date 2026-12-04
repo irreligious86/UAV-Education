@@ -19,7 +19,7 @@ related:
 next:
   - mav-sdk
 source: content/companion/mav-component.md
-source_hash: 10aaf8b2314e
+source_hash: e170d480459b
 ---
 
 ## summary
@@ -96,7 +96,7 @@ Start SITL (the ap-sitl module), set `RNGFND1_TYPE = 10`, `RNGFND1_ORIENT = 25`,
 Give the component a parameter `RF_OFFSET_CM` (the mounting offset): answers to `PARAM_REQUEST_LIST`/`READ`/`SET` for its own compid, storage in a JSON file. Check that QGC shows it in the component's group and that changing it from QGC changes `DISTANCE_SENSOR` right away. Note: by the MAVLink definition, `MAV_COMP_ID_PERIPHERAL` (158) is for devices without a parameter service; once the component has parameters, give it another free compid (for example `MAV_COMP_ID_USER1`…, or `MAV_COMP_ID_ONBOARD_COMPUTER2` (192) on a companion).
 
 ### Step 4. ESP32
-Port the component to an ESP32: a UART to the SITL TELEM port through a USB-UART adapter (or to a real FC), heartbeat + `DISTANCE_SENSOR` with a sine wave instead of a sensor; then connect a real rangefinder (a VL53L1X over I2C or a TFmini over UART). Compare `RFND` in the log with the readings.
+Port the component to an ESP32: a UART to the SITL TELEM port through a USB-UART adapter (or to a real FC), heartbeat + `DISTANCE_SENSOR` with a sine wave instead of a sensor; then connect a real rangefinder (a VL53L1X over I2C or a TFmini over UART). Compare `RFND` in the log with the readings. On a real FC: on the bench, props off. A synthetic sine-wave rangefinder is never in the air: before any flight set `RNGFND1_TYPE = 0`, or connect the real sensor and check its reading against a tape measure.
 
 Self-check: the lab is done when the `tests/test_component.py` tests pass, SITL uses the virtual rangefinder (at 10 m `rangefinder1` shows ~10 m minus the "terrain", the log has `RFND`, and after the script stops, the autopilot stops treating the rangefinder as healthy within a few hundred milliseconds), the `RF_OFFSET_CM` parameter shows in QGC in the component's group and changing it changes `DISTANCE_SENSOR` right away, and there is an ESP32 version, at least with synthetic data, whose sine wave shows in `RFND`.
 
