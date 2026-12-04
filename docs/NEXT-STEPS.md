@@ -25,12 +25,12 @@ a finished step is still ticked there.
 
 | # | Step | From | Why now |
 |---|---|---|---|
-| 1 | Lab safety sweep, ArduPilot (24 modules); the reviewer saves its full report to `docs/audit/reviews/`, critical and high fixed in the same run | slot 21 | |
-| 2 | ArduPilot safety, second part: medium and low findings from that report (only if the sweep finds them) | slot 21 | Betaflight and INAV each needed a second run |
-| 3 | Lab safety sweep, PX4 and ROS 2 (19 modules) | slot 22 | |
-| 4 | Lab safety sweep, companion computer (30 modules) | slot 23 | |
-| 5 | Lab safety sweep, electronics, design, estimation, tools and math (34 modules) | slot 24 | |
-| 6 | Numeric recommendations sweep in foundation, electronics and design: every rule-of-thumb number without a stated origin | slot 25 | |
+| 1 | ArduPilot safety, second part: the 14 medium and 2 low findings (A-076), fixes as written in `docs/audit/reviews/2026-12-04-slot21-ardupilot-safety.md`; then tick slot 21 | slot 21 | half-done step stays on top |
+| 2 | Lab safety sweep, PX4 and ROS 2 (19 modules); report saved to `docs/audit/reviews/`, critical and high fixed in the same run | slot 22 | |
+| 3 | Lab safety sweep, companion computer (30 modules) | slot 23 | |
+| 4 | Lab safety sweep, electronics, design, estimation, tools and math (34 modules) | slot 24 | |
+| 5 | Numeric recommendations sweep in foundation, electronics and design: every rule-of-thumb number without a stated origin | slot 25 | |
+| 6 | Lab safety, a fresh-eyes check of this week's safety edits: 10 random fixed rows from A-068…A-076 read in context by a new reviewer (wording consistent, numbers not contradicting the lesson's theory) | check step | content steps that change facts get a check step; two of the ArduPilot findings were contradictions with the lesson's own theory |
 
 Then: slot 26 onward; Liu 2018 and Tattu sources when Alex can answer fetch prompts.
 
@@ -49,6 +49,7 @@ Then: slot 26 onward; Liu 2018 and Tattu sources when Alex can answer fetch prom
 
 | When (UTC) | After | Change and reason |
 |---|---|---|
+| 2026-12-04 16:40 | slot 21, first part (ArduPilot safety) | 5 critical and 16 high findings fixed in 10 lessons (A-074, A-075): first AutoTune, first AUTO, first transition, heavy-lifter first flight and motor-cut test now carry conditions, heights, site radii and abort actions; all four failsafe stages before first flights. The 14 medium and 2 low (A-076) become row 1. A check step for this week's safety edits enters as row 6, because several findings contradicted numbers already in the lessons' theory. |
 | 2026-12-04 15:30 | slot 20, second part | A-073 applied in 16 lessons (17 medium, 2 low): 30 m launch radius, AUTO TUNE exit, armed bench failsafe, operands restored in IPF, first VTOL transition, antenna before power on VTX, air units and modems, ELRS re-test after mode changes, VTX in the legal band. INAV and radio sweep closed, slot 20 ticked. ArduPilot sweep next; a placeholder second part follows it, because both earlier sweeps needed one. |
 | 2026-12-04 14:40 | slot 20, first part (INAV and radio safety) | 2 critical and 10 high findings fixed in nine INAV lessons (A-071, A-072): preconditions and abort for the first RTH, hand-launch grip and disarm rule, switch test before radio-off failsafe, site distances for nav tests and missions. The 17 medium and 2 low (A-073) become row 1. The reviewer's full report is now kept in `docs/audit/reviews/` so the next run applies it without re-reviewing; later sweeps do the same. |
 | 2026-12-04 13:30 | Betaflight safety, second part | A-070 applied (failsafe stages 1 and 3, PREARM and 30 m on 7″+, site rules in seven lessons, props checks); only the rates read-back script is left. Betaflight sweep closed (slot 19 ticked); the INAV and radio sweep is next. Lesson for the next sweeps: tuning labs are where safety text was missing, so the reviewer's brief now names them first. |
@@ -60,4 +61,3 @@ Then: slot 26 onward; Liu 2018 and Tattu sources when Alex can answer fetch prom
 | 2026-12-04 07:50 | batch A leftovers (out of turn, Alex) | Batch A closed: four lows fixed, the web-only sources fetched (Alex present to answer prompts) and seven citations corrected (A-057). Lesson for the queue: web-dependent checks go when Alex is likely awake; batch B's checker gets web access in the same run. Queue moves up; INAV sweep enters as row 6. |
 | 2026-12-04 07:20 | account area, second pass | Done: section names in the page's language, tabs and picture picker checked at 360 px, wording about where progress lives, the stuck «Связываюсь с сервером…» after login cleared. No new findings, so the queue moves up and the first lab safety sweep enters as row 6. New standing rules from Alex: «автозапуск вне очереди» command, midnight audit with an email summary. |
 | 2026-12-04 07:00 | guest mode on lessons; Alex's third round of notes | Done: a guest's lesson page has no bookmark, notes or «done» controls and says what an account gives (quiz and tasks stay usable, the result moves to the account at sign-in); account tabs on all four pages, folded rename, portraits only while choosing. The hub-polish step shrinks to what is left (labels' language, phone check, wording) and goes first; content checks follow unchanged. |
-| 2026-12-04 09:30 | slot 14 and Alex's second round of notes | Slot 14 done (A-047…A-055 fixed, six lows left for step 3). Done at once from the notes: language bounce fixed, bookmarks one row per lesson with fewer stars, sync button removed, settings note per state. Queue: guest mode on lessons stays first (the rule must hold everywhere), hub polish second, batch A leftovers merged into one step. IndexedDB considered and declined, reason recorded above. |
