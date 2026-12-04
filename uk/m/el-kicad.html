@@ -49,7 +49,7 @@
           <label class="site-settings__row"><span class="gc-label gc-muted">Мій шлях за прошивкою</span><select data-setting="firmwarePath"><option value="">не вибрано</option><option value="betaflight">Betaflight</option><option value="inav">INAV</option><option value="ardupilot">ArduPilot</option><option value="px4">PX4</option></select></label>
           <label class="acc-check"><input type="checkbox" data-ready-only> Показувати тільки готові модулі</label>
           <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> Відкривати курс одразу на уроці, де я зупинився</label>
-          <label class="acc-check"><input type="checkbox" data-setting="notesPanel"> Відкривати панель конспекту на сторінці уроку</label>
+          <label class="acc-check user-only"><input type="checkbox" data-setting="notesPanel"> Відкривати панель конспекту на сторінці уроку</label>
           <p class="gc-muted site-settings__note guest-only">Ти без акаунта: налаштування й мова зберігаються лише в цьому браузері. Увійди в кабінет — і вони будуть з тобою на будь-якому пристрої.</p>
           <p class="gc-muted site-settings__note user-only-note" data-setting-saved aria-live="polite">Налаштування й мова зберігаються у твоєму акаунті й застосовуються на будь-якому пристрої після входу.</p>
         </div>
@@ -110,7 +110,7 @@
 <h2 id="prover-sebya">Перевір себе</h2>
 <uav-quiz src="../quiz/el-kicad.json" module="el-kicad"></uav-quiz>
       </div>
-      <div class="module-done"><gc-button variant="secondary" data-done-toggle="el-kicad">Позначити як пройдений</gc-button></div>
+      <div class="module-done"><gc-button variant="secondary" data-done-toggle="el-kicad">Позначити як пройдений</gc-button></div><p class="gc-muted guest-only guest-note"><a href="../pages/account.html">Увійди в кабінет</a>: прогрес, закладки та конспект видно і вони зберігаються лише в акаунті. Без входу квіз і задачі можна розв'язувати: результат залишиться в цьому браузері й перейде в акаунт, коли увійдеш.</p>
       <section class="related" aria-label="Суміжні модулі"><p class="gc-label gc-muted">Суміжні модулі</p><div class="gc-grid ref-grid"><a class="gc-card" href="el-power-design.html"><strong>Схемотехніка живлення борту</strong><div class="gc-card__meta"><span class="gc-tag" title="L2 — Інтегратор">L2</span></div></a><a class="gc-card" href="el-emi.html"><strong>Завади та електромагнітна сумісність</strong><div class="gc-card__meta"><span class="gc-tag" title="L2 — Інтегратор">L2</span></div></a><a class="gc-card" href="el-measure.html"><strong>Вимірювання: мультиметр, осцилограф, логічний аналізатор</strong><div class="gc-card__meta"><span class="gc-tag" title="L2 — Інтегратор">L2</span></div></a><a class="gc-card" href="emb-protocols.html"><strong>UART, I2C, SPI, CAN на рівні сигналів і драйверів</strong><div class="gc-card__meta"><span class="gc-tag" title="L3 — Спеціаліст">L3</span></div></a></div></section>
       <nav class="pager" aria-label="Сусідні модулі" data-track-pager><a class="gc-card pager__prev" href="el-redundancy.html"><span class="gc-label gc-muted">Назад · трек</span><br>Резервування на борту: X8, гекса, живлення та сигнали</a></nav>
     </article>

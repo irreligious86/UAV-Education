@@ -266,6 +266,7 @@
  "Профиль": "Profile",
  "Прогресс": "Progress",
  "Разделы кабинета": "Account sections",
+ ": прогресс, закладки и конспект видны и сохраняются только в аккаунте. Без входа квиз и задачи можно решать: результат останется в этом браузере и перейдёт в аккаунт, когда войдёшь.": ": progress, bookmarks and notes are shown and kept only in an account. Without signing in you can still do the quiz and the tasks: the result stays in this browser and moves to your account when you sign in.",
  "Blue Horizon — сине-голубая": "Blue Horizon — blue and cyan",
  "Высокий контраст": "High contrast",
  "Нет связи с сервером аккаунтов. Проверь интернет и попробуй ещё раз через минуту.": "No connection to the accounts server. Check your internet and try again in a minute.",

@@ -25,14 +25,14 @@ a finished step is still ticked there.
 
 | # | Step | From | Why now |
 |---|---|---|---|
-| 1 | Guest mode on lesson pages (Alex 2026-12-04: nothing personal for a visitor without an account). A guest still sees ☆ bookmark, ✎ notes, "mark as done" and stored quiz and task results: hide what stores personal data, keep quizzes and tasks usable with one line "sign in to keep the result"; e2e for guest and signed-in states | Alex's notes, taken together | header, account page, home and progress already follow the rule; lessons do not, so the site is inconsistent |
-| 2 | Account hub polish: breadcrumbs back to «Кабинет» on progress, exam and admin pages; bookmark and note labels shown in the page's language (they keep the language they were saved in); photo upload checked at phone width; remaining "хранится в этом браузере" wording reviewed | Alex's notes | finishes the move of personal things into the account area |
-| 3 | Batch A leftovers: six lows of A-056 and the web-only claims the checker could not fetch (Oscar Liang KV table, BLHeli manuals, T-Motor MN4006, Gens Ace datasheet, PX4 diagrams page, Beard paper) | slots 13–14 | completes batch A; needs web fetches |
-| 4 | Foundation re-check, batch B (`f-power`, `f-frame-mech`, `f-components-choice`, `f-safety`, `f-regulations`, `f-remote-id-security`) | slot 15 | |
-| 5 | Foundation batch B: apply fixes, publish | slot 16 | |
-| 6 | Foundation re-check, batch C (`diag-troubleshooting`, `eng-method-101`, `ops-maintenance`, `ops-weather`, `ops-case-studies`, `ops-field`) | slot 17 | |
+| 1 | Account area, second pass: bookmark and note labels shown in the page's language (they keep the language they were saved in); the account tabs and the photo picker checked at phone width with screenshots; every remaining "хранится в этом браузере" wording reviewed against the new rule; the admin and exam pages read once more as a signed-in student and as staff | Alex's notes of 2026-12-04 | the structure is in place (tabs, guest mode); this pass removes what still contradicts it |
+| 2 | Batch A leftovers: six lows of A-056 and the web-only claims the checker could not fetch (Oscar Liang KV table, BLHeli manuals, T-Motor MN4006, Gens Ace datasheet, PX4 diagrams page, Beard paper) | slots 13–14 | completes batch A; needs web fetches |
+| 3 | Foundation re-check, batch B (`f-power`, `f-frame-mech`, `f-components-choice`, `f-safety`, `f-regulations`, `f-remote-id-security`) | slot 15 | |
+| 4 | Foundation batch B: apply fixes, publish | slot 16 | |
+| 5 | Foundation re-check, batch C (`diag-troubleshooting`, `eng-method-101`, `ops-maintenance`, `ops-weather`, `ops-case-studies`, `ops-field`) | slot 17 | |
+| 6 | Foundation batch C: apply fixes, publish | slot 18 | |
 
-Then: batch C fixes (slot 18), lab safety sweeps (slots 19–24).
+Then: lab safety sweeps (slots 19–24).
 
 **Decision recorded (settings storage, Alex asked about IndexedDB):** signed in, settings, language, theme, progress, bookmarks and notes live in the account database and are applied on any device after login; a guest's settings and language live in the browser. The browser store stays `localStorage`, not IndexedDB: the theme and the language must be read synchronously before the first paint (IndexedDB is asynchronous and would flash the default theme), the data is a few hundred bytes, and both stores are cleared together when a visitor clears site data, so IndexedDB would not survive longer. Revisit only if guests ever need large offline data.
 
@@ -49,6 +49,7 @@ Then: batch C fixes (slot 18), lab safety sweeps (slots 19–24).
 
 | When (UTC) | After | Change and reason |
 |---|---|---|
+| 2026-12-04 07:00 | guest mode on lessons; Alex's third round of notes | Done: a guest's lesson page has no bookmark, notes or «done» controls and says what an account gives (quiz and tasks stay usable, the result moves to the account at sign-in); account tabs on all four pages, folded rename, portraits only while choosing. The hub-polish step shrinks to what is left (labels' language, phone check, wording) and goes first; content checks follow unchanged. |
 | 2026-12-04 09:30 | slot 14 and Alex's second round of notes | Slot 14 done (A-047…A-055 fixed, six lows left for step 3). Done at once from the notes: language bounce fixed, bookmarks one row per lesson with fewer stars, sync button removed, settings note per state. Queue: guest mode on lessons stays first (the rule must hold everywhere), hub polish second, batch A leftovers merged into one step. IndexedDB considered and declined, reason recorded above. |
 | 2026-12-04 08:00 | Alex's interface notes | Done at once: language dropdown outside the gear (the only language control), one header entry «Кабинет», progress/exams/admin moved into it, guest sees no progress, account language and theme follow to any device, six ready-made profile pictures and click/drop upload. Re-plan: two new steps (2, 3) finish the same rule on lesson pages and in the account hub; they go right after the high finding of slot 13 and before more content checks. SMTP is now the main blocker for students, spelled out under "Waiting for Alex". |
 | 2026-12-04 06:30 | slot 13 (batch A check) | 9 medium-or-higher findings (A-047…A-055, one high) and 11 lows registered; the checker read firmware source but could not fetch 7 web sources, so a new step 2 verifies them right after the fixes instead of leaving the batch half-checked. Batches B and C move down one place. |

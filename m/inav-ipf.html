@@ -48,7 +48,7 @@
           <label class="site-settings__row"><span class="gc-label gc-muted">Мой путь по прошивке</span><select data-setting="firmwarePath"><option value="">не выбран</option><option value="betaflight">Betaflight</option><option value="inav">INAV</option><option value="ardupilot">ArduPilot</option><option value="px4">PX4</option></select></label>
           <label class="acc-check"><input type="checkbox" data-ready-only> Показывать только готовые модули</label>
           <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> Открывать курс сразу на уроке, где я остановился</label>
-          <label class="acc-check"><input type="checkbox" data-setting="notesPanel"> Открывать панель конспекта на странице урока</label>
+          <label class="acc-check user-only"><input type="checkbox" data-setting="notesPanel"> Открывать панель конспекта на странице урока</label>
           <p class="gc-muted site-settings__note guest-only">Ты без аккаунта: настройки и язык хранятся только в этом браузере. Войди в кабинет — и они будут с тобой на любом устройстве.</p>
           <p class="gc-muted site-settings__note user-only-note" data-setting-saved aria-live="polite">Настройки и язык хранятся в твоём аккаунте и применяются на любом устройстве после входа.</p>
         </div>
@@ -140,7 +140,7 @@ save</code></pre>
 <h2 id="prover-sebya">Проверь себя</h2>
 <uav-quiz src="../quiz/inav-ipf.json" module="inav-ipf"></uav-quiz>
       </div>
-      <div class="module-done"><gc-button variant="secondary" data-done-toggle="inav-ipf">Отметить как пройденный</gc-button></div>
+      <div class="module-done"><gc-button variant="secondary" data-done-toggle="inav-ipf">Отметить как пройденный</gc-button></div><p class="gc-muted guest-only guest-note"><a href="../pages/account.html">Войди в кабинет</a>: прогресс, закладки и конспект видны и сохраняются только в аккаунте. Без входа квиз и задачи можно решать: результат останется в этом браузере и перейдёт в аккаунт, когда войдёшь.</p>
       <section class="related" aria-label="Смежные модули"><p class="gc-label gc-muted">Смежные модули</p><div class="gc-grid ref-grid"><a class="gc-card" href="inav-missions.html"><strong>Миссии INAV: waypoints и CLI wp</strong><div class="gc-card__meta"><span class="gc-tag" title="L2 — Интегратор">L2</span></div></a><a class="gc-card" href="ap-lua.html"><strong>Lua: сценарии и fault injection</strong><div class="gc-card__meta"><span class="gc-tag" title="L3 — Специалист">L3</span></div></a></div></section>
       <nav class="pager" aria-label="Соседние модули" data-track-pager><a class="gc-card pager__prev" href="inav-mixer-vtol.html"><span class="gc-label gc-muted">Назад · трек</span><br>Миксер INAV целиком: mmix/smix, выходы и таймеры, флапероны, подвесы, mixer profiles и VTOL</a><a class="gc-card pager__next" href="inav-led-pinio-beeper.html"><span class="gc-label gc-muted">Дальше · трек</span><br>Свет, PINIO, пищалка и триггер камеры в INAV</a></nav><nav class="pager" aria-label="Соседние шаги пути INAV" data-path-pager="inav" hidden><a class="gc-card pager__prev" href="inav-mixer-vtol.html?path=inav"><span class="gc-label gc-muted">Назад · путь INAV</span><br>Миксер INAV целиком: mmix/smix, выходы и таймеры, флапероны, подвесы, mixer profiles и VTOL</a><a class="gc-card pager__next" href="inav-led-pinio-beeper.html?path=inav"><span class="gc-label gc-muted">Дальше · шаг 34 из 35</span><br>Свет, PINIO, пищалка и триггер камеры в INAV</a></nav>
     </article>

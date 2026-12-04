@@ -824,3 +824,12 @@ html[data-auth="guest"] .user-only-note { display: none !important; }
 .acc-subnav a[hidden] { display: none; }
 .acc-subnav a:hover { color: var(--gc-ink); background: color-mix(in srgb, var(--gc-ink) 7%, transparent); }
 .acc-subnav a[aria-current="page"] { color: var(--gc-accent-hud); background: color-mix(in srgb, var(--gc-accent-hud) 12%, transparent); }
+
+/* guest on a lesson page: no bookmark, notes or "done" controls (nothing personal without an account) */
+html[data-auth="guest"] .nb-bar .nb-mark,
+html[data-auth="guest"] .nb-bar [aria-controls="nb-panel"],
+html[data-auth="guest"] .nb-tools,
+html[data-auth="guest"] #nb-panel,
+html[data-auth="guest"] .module-done { display: none !important; }
+html[data-auth="guest"] body.nb-panel-open { margin-right: 0; }
+.guest-note { margin-top: var(--gc-space-3); }

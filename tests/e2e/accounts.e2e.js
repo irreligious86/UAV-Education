@@ -62,6 +62,11 @@ const LOCAL = "uav-student:progress:v1";
   await p.goto(`${BASE}/index.html`, { waitUntil: "networkidle" });
   assert.strictEqual(await p.getAttribute("html", "data-auth"), "guest");
   assert.strictEqual(await p.isVisible("[data-progress-of]"), false, "a guest sees no progress bars");
+  await p.goto(`${BASE}/m/f-power.html`, { waitUntil: "networkidle" });
+  assert.strictEqual(await p.isVisible(".nb-mark"), false, "guest on a lesson: no bookmark button");
+  assert.strictEqual(await p.isVisible(".module-done"), false, "guest on a lesson: no «mark as done»");
+  assert.ok(await p.isVisible(".guest-note"), "guest on a lesson: a line says what an account gives");
+  assert.ok(await p.isVisible("uav-quiz"), "the quiz stays usable");
   await p.goto(`${BASE}/pages/progress.html`, { waitUntil: "networkidle" });
   assert.strictEqual(await p.isVisible(".user-only"), false, "a guest's progress page only invites to sign in");
   assert.ok(await p.isVisible(".site-main .guest-only"));
@@ -86,6 +91,11 @@ const LOCAL = "uav-student:progress:v1";
   assert.strictEqual(await p.getAttribute("#nav-account", "title"), "alice");
   assert.ok(await p.isVisible('[data-acc-exams]'), "signed in: exams tile in the account area");
   assert.strictEqual(await p.getAttribute("html", "data-auth"), "user");
+  await p.goto(`${BASE}/m/f-power.html`, { waitUntil: "networkidle" });
+  assert.ok(await p.isVisible(".nb-mark"), "signed in on a lesson: bookmark button is there");
+  assert.strictEqual(await p.isVisible(".guest-note"), false);
+  await p.goto(`${BASE}/pages/account.html`, { waitUntil: "networkidle" });
+  await p.waitForSelector('[data-acc="user"]:not([hidden])');
   assert.ok(/^data:image\/svg\+xml/.test(await p.getAttribute("#nav-account img.nav-avatar", "src")));   // initials until a photo is set
   // profile picture: a real file goes through the canvas, lands in the profile and in the header
   if (!/account\.html/.test(p.url())) await p.goto(`${BASE}/pages/account.html`, { waitUntil: "networkidle" });

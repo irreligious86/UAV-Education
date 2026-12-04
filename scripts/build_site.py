@@ -231,7 +231,7 @@ def lang_switch(base: str = "") -> str:
           <label class="site-settings__row"><span class="gc-label gc-muted">{_("Мой путь по прошивке")}</span><select data-setting="firmwarePath">{paths}</select></label>
           <label class="acc-check"><input type="checkbox" data-ready-only> {_("Показывать только готовые модули")}</label>
           <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> {_("Открывать курс сразу на уроке, где я остановился")}</label>
-          <label class="acc-check"><input type="checkbox" data-setting="notesPanel"> {_("Открывать панель конспекта на странице урока")}</label>
+          <label class="acc-check user-only"><input type="checkbox" data-setting="notesPanel"> {_("Открывать панель конспекта на странице урока")}</label>
           <p class="gc-muted site-settings__note guest-only">{_("Ты без аккаунта: настройки и язык хранятся только в этом браузере. Войди в кабинет — и они будут с тобой на любом устройстве.")}</p>
           <p class="gc-muted site-settings__note user-only-note" data-setting-saved aria-live="polite">{_("Настройки и язык хранятся в твоём аккаунте и применяются на любом устройстве после входа.")}</p>
         </div>
@@ -840,6 +840,8 @@ def render_module(m: dict, model: dict) -> str:
         done_toggle = (
             f'<div class="module-done"><gc-button variant="secondary" data-done-toggle="{esc(m["id"])}">'
             f'{_("Отметить как пройденный")}</gc-button></div>'
+            f'<p class="gc-muted guest-only guest-note"><a href="{base}pages/account.html">{_("Войди в кабинет")}</a>'
+            f'{_(": прогресс, закладки и конспект видны и сохраняются только в аккаунте. Без входа квиз и задачи можно решать: результат останется в этом браузере и перейдёт в аккаунт, когда войдёшь.")}</p>'
         )
 
     path_nav = []

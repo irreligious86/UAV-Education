@@ -212,11 +212,13 @@ const NOTES = "uav-student:notes:v1", MARKS = "uav-student:bookmarks:v1";
     const db = () => p.evaluate(() => JSON.parse(localStorage.getItem("fake-supabase-db") || "{}"));
     await p.goto(`${BASE}/${LESSON}`, { waitUntil: "networkidle" });
     await p.evaluate(() => window.__fakeSeed([{ id: "u-adam", email: "adam@example.org", username: "adam", password: "adminpassword1", role: "admin", created_at: "2026-11-01T00:00:00Z" }]));
-    // guest work before registering
-    await p.click(".nb-mark");
-    await p.click(".nb-bar button[aria-controls=nb-panel]");
-    await p.fill('#nb-panel .nb-note[data-anchor=""] textarea', "written as a guest");
-    await p.keyboard.press("Escape");
+    // a guest has no bookmark or notes controls (Alex, 2026-12-04); data left in this browser from before
+    // (local mode, an older visit) still goes up at registration
+    assert.strictEqual(await p.isVisible(".nb-mark"), false, "guest: no bookmark button on a lesson");
+    await p.evaluate(() => {
+      window.UAVUserData.bookmarks.set("bf-pid", "", { label: "", title: "PID", path: "m/bf-pid.html" });
+      window.UAVUserData.notes.set("bf-pid", "", { body: "written as a guest", label: "", title: "PID", path: "m/bf-pid.html" });
+    });
     await p.goto(`${BASE}/pages/account.html`, { waitUntil: "networkidle" });
     await p.click('[data-tab="register"]');
     await p.fill('[data-form="register"] [name=email]', "nina@example.org");
