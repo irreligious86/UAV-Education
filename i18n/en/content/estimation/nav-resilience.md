@@ -21,7 +21,7 @@ related:
 next:
   - ap-ekf
 source: content/estimation/nav-resilience.md
-source_hash: 6bd43359dbe0
+source_hash: 37b760a0af55
 ---
 
 ## summary
@@ -86,7 +86,7 @@ Record a table: scenario → signs → firmware response → time to the respons
 `FS_EKF_ACTION`, `FS_EKF_THRESH`, `EK3_SRC1_YAW = 3`, `EK3_SRC2_*` with flow (if you have it), `GPS_AUTO_SWITCH`. Repeat the scenarios and compare the behavior. In PX4: `COM_POS_LOW_ACT` with the `COM_POS_LOW_EPH` threshold, `EKF2_GPS_CHECK` (before 1.17, also `COM_POSCTL_NAVL`).
 
 ### Step 3. Field check (civilian)
-At a site where GPS is known to be poor (under a canopy, next to a building): on the ground, log NSats/HDOP/innovations; in flight, only AltHold/Stabilize, and watch the EKF status in the GCS. Practice the manual switch from Loiter to AltHold on an EKF message.
+At a site where GPS is known to be poor (under a canopy, next to a building): on the ground, log NSats/HDOP/innovations; in flight, AltHold/Stabilize at 3–5 m, at least 10 m horizontally from the canopy or the building, nobody within 15 m (30 m for 7″ and larger) of the flight path, and watch the EKF status in the GCS; abort: land by hand if the vehicle drifts with centered sticks. Practice the manual switch from Loiter to AltHold on an EKF message first in SITL, then in open sky with HDOP ≤ 1.4 (`est-gnss`), never in Loiter under the canopy.
 
 ### Step 4. The site frequency plan
 A table of participants: RC band, video channel, power, telemetry. Check the link budget for your power. Self-check: the lab is done when, for three SITL degradation scenarios, the table holds the log signs matching the signatures in the theory table, the firmware response and the time to it in seconds, and the chosen `FS_EKF_ACTION` and `EK3_SRC*` sources are recorded together with the flying site they follow from (over a field, AltHold and a manual landing; over people, Land).

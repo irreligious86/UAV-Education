@@ -18,7 +18,7 @@ related:
 next:
   - el-measure
 source: content/electronics/el-battery-packs.md
-source_hash: 383deed51659
+source_hash: cb26d519bf9d
 ---
 
 ## summary
@@ -93,11 +93,11 @@ For your aircraft: average hover/cruise current from the log, the desired flight
 Choose a cell (datasheet: capacity, continuous current, IR). P ≥ maximum current / (0.6 × cell current), a 40% margin for heat and sag. Calculate the pack R, the sag at maximum current and in hover, the heat, the mass and Wh/kg. Compare with LiPo.
 
 ### Step 3. Welding design
-Drawing: cell layout, strip direction, run cross-section for the group current, balance lead points, connector (XT60/XT90 for the current), a fuse on the output. For the lab, "designed" without building it is acceptable.
+Drawing: cell layout, strip direction, run cross-section for the group current, balance lead points, connector (XT60/XT90 for the current), a fuse on the output. For the lab, "designed" without building it is acceptable. If you build it, follow "Spot welding" → Safety above: insulator rings on every positive terminal before any strip goes on, one connection at a time, no metal tools, rings or watches over the assembled part, safety glasses, sand, a non-flammable box and a bucket of water within reach; after each series link, check the group voltages with a multimeter; the output leads are heat-shrunk one at a time, and the fuse is in place before the pack is connected to anything.
 
 ### Step 4. Test the pack
-1. Full balance charge, record the group voltages.
-2. Discharge at a constant load (a discharger, a resistor, or a flight with a current log) to 3.0 V per cell: the integral of I·dt is the real capacity. Compare with datasheet × P: ≥ 90% is normal.
+1. Full balance charge, supervised the whole time, with the pack in a fireproof bag or box on a non-flammable surface, at no more than the cell datasheet's standard charge current; a pack with a dented cell, a torn wrap, a hot weld or a group voltage that does not match the others is not charged. Record the group voltages.
+2. Discharge at a constant load to 3.0 V per cell: a discharger with a voltage cut-off, or a resistor rated for the pack voltage × the test current, on a non-flammable surface, with the pack in a fireproof bag or box and supervised the whole time; a thermometer probe taped to the middle of the pack, and the discharge stops at once if the pack passes 60 °C (a course guideline) or smells, hisses or swells. Or a flight with a current log, with nobody within 15 m (30 m for 7″ and larger) of the flight path, landed at 3.0 V per cell under load. the integral of I·dt is the real capacity. Compare with datasheet × P: ≥ 90% is normal.
 3. Sag: voltage at no load and under 1C after 10 s; pack R = ΔU/I. Compare with the calculation.
 4. Pack temperature after the discharge ≤ 45 °C.
 

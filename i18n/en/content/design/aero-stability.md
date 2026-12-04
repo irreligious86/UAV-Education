@@ -20,7 +20,7 @@ related:
 next:
   - ap-plane-tuning
 source: content/design/aero-stability.md
-source_hash: 892906493a4a
+source_hash: 19683d1813ec
 ---
 
 ## summary
@@ -198,7 +198,7 @@ The polar: (L/D)max = 11.3 at 10.8 m/s, but that is only 1.15·V_s. Set `AIRSPEE
 1. **Propeller removed** for the whole time you balance and check the control surfaces. Weigh the airplane in full flying configuration: battery, camera, VTX, antennas.
 2. Mark the calculated point on the underside of the wing next to the fuselage (for the Skywalker 1830, 92 mm from the leading edge) and balance the airplane on two fingers or a balancing stand. The nose should be slightly below the horizon. Move the battery rather than adding lead. Record the final CG position and the mass.
 3. Check that the elevator is neutral at `SERVOn_TRIM`, and on a wing that the elevons are raised by the specified reflex.
-4. **Fit the propeller only at the field**, just before the launch, after checking the modes. The first flight is in FBWA, climb to 80–100 m. Dive test: in level flight, release the stick in a shallow dive, and the airplane should pull out smoothly by itself.
+4. **Fit the propeller only at the field**, just before the launch, after checking the modes. The first flight is in FBWA, climb to 80–100 m. Nobody within 30 m of the launch point and the flight path; arm only with the airplane in the launcher's hand and nobody beside or behind the propeller disc; for a pusher, hold the fuselage ahead of the wing so that the hand never moves toward the propeller. Abort: if after the launch the airplane does not hold level flight with the stick centered, climbs or dives against the stick, or rolls off, bring the throttle to zero and land straight ahead. Dive test: in level flight, release the stick in a shallow dive, and the airplane should pull out smoothly by itself.
 5. **Glide test:** at 100 m, in calm air or into the wind, throttle to zero, hold a constant speed for 15–20 s. Repeat for 10, 12 and 14 m/s. L/D = V/w (airspeed from `CTUN.As`, sink rate from the barometric altitude `BARO.Alt`). Plug the L/D into `cd0_from_glide()` and recompute the polar with the real C_D0. Keep in mind that in FBWA, with the throttle below `TRIM_THROTTLE`, `STAB_PITCH_DOWN` (2° by default) is added to the pitch, so hold the speed with the stick, not by pitch angle.
 6. **Log:** a stretch of steady cruise of ≥ 30 s in FBWA. The mean `PIDP.I` and the offset of the elevator output in `RCOU` from `SERVOn_TRIM` (on INAV, the pitch I term in Blackbox).
 

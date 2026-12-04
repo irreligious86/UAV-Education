@@ -95,9 +95,9 @@
 <h2 id="praktika">Practice</h2>
 <div class="gc-callout" data-state="info" data-sitl-limits><p>This practice runs in SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">What a simulator run proves, and what needs a bench, real sensors or a flight</a>.</p></div>
 <h4 id="shag-1-baro" class="md-subheading">Step 1. Baro</h4>
-<p>Log 10 minutes on the ground after power-on: <code>BARO.Alt</code> shows the warm-up drift. Then hover at 2 m over a flat pad: <code>BARO.Alt</code> against <code>RFND.Dist</code>, to see the prop-wash effect on takeoff.</p>
+<p>Log 10 minutes on the ground after power-on: <code>BARO.Alt</code> shows the warm-up drift. Then hover at 2 m over a flat pad, nobody within 15 m (30 m for 7″ and larger) (abort: land if the vehicle drifts with centered sticks or its height pumps by more than 1 m): <code>BARO.Alt</code> against <code>RFND.Dist</code>, to see the prop-wash effect on takeoff.</p>
 <h4 id="shag-2-dalnomer" class="md-subheading">Step 2. Rangefinder</h4>
-<p>Connect it, set <code>RNGFND1_*</code>, and check that the GCS shows <code>RNGFND1_GNDCLR</code> while landed. Fly: is <code>RFND.Dist</code> smooth, without spikes over grass? Write it down.</p>
+<p>Connect it, set <code>RNGFND1_*</code>, and check that the GCS shows <code>RNGFND1_GNDCLR</code> while landed. Fly in AltHold at 1–5 m over grass, nobody within 15 m (30 m for 7″ and larger); abort: land if the height jumps or the vehicle climbs or sinks with the throttle centered. Is <code>RFND.Dist</code> smooth, without spikes over grass? Write it down.</p>
 <h4 id="shag-3-sitl-bez-gps" class="md-subheading">Step 3. SITL without GPS</h4>
 <p>ArduPilot SITL <code>--add-param-file</code> with: <code>SIM_GPS1_ENABLE = 0</code> (before 4.7, <code>SIM_GPS_DISABLE = 1</code>), <code>FLOW_TYPE = 10</code> (SITL), <code>RNGFND1_TYPE = 100</code> (SITL), <code>EK3_SRC1_POSXY = 0</code>, <code>EK3_SRC1_VELXY = 5</code>, <code>EK3_SRC1_POSZ = 2</code>, <code>EK3_SRC1_YAW = 1</code>. Take off in Loiter, hold position for 60 s, then move with the sticks: record the position drift (<code>XKF1.PN/PE</code>). Repeat with <code>SRC1_POSZ = 1</code> to see the altitude difference.</p>
 <h4 id="shag-4-stend-polet" class="md-subheading">Step 4. Bench/flight</h4>

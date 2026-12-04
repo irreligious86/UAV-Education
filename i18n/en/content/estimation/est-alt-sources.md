@@ -19,7 +19,7 @@ related:
 next:
   - nav-resilience
 source: content/estimation/est-alt-sources.md
-source_hash: eb202e1c618f
+source_hash: 56ab19a7ff89
 ---
 
 ## summary
@@ -83,10 +83,10 @@ A "flow + lidar" board over MSP: one UART with the MSP function, `rangefinder_ha
 
 ## practice
 ### Step 1. Baro
-Log 10 minutes on the ground after power-on: `BARO.Alt` shows the warm-up drift. Then hover at 2 m over a flat pad: `BARO.Alt` against `RFND.Dist`, to see the prop-wash effect on takeoff.
+Log 10 minutes on the ground after power-on: `BARO.Alt` shows the warm-up drift. Then hover at 2 m over a flat pad, nobody within 15 m (30 m for 7″ and larger) (abort: land if the vehicle drifts with centered sticks or its height pumps by more than 1 m): `BARO.Alt` against `RFND.Dist`, to see the prop-wash effect on takeoff.
 
 ### Step 2. Rangefinder
-Connect it, set `RNGFND1_*`, and check that the GCS shows `RNGFND1_GNDCLR` while landed. Fly: is `RFND.Dist` smooth, without spikes over grass? Write it down.
+Connect it, set `RNGFND1_*`, and check that the GCS shows `RNGFND1_GNDCLR` while landed. Fly in AltHold at 1–5 m over grass, nobody within 15 m (30 m for 7″ and larger); abort: land if the height jumps or the vehicle climbs or sinks with the throttle centered. Is `RFND.Dist` smooth, without spikes over grass? Write it down.
 
 ### Step 3. SITL without GPS
 ArduPilot SITL `--add-param-file` with: `SIM_GPS1_ENABLE = 0` (before 4.7, `SIM_GPS_DISABLE = 1`), `FLOW_TYPE = 10` (SITL), `RNGFND1_TYPE = 100` (SITL), `EK3_SRC1_POSXY = 0`, `EK3_SRC1_VELXY = 5`, `EK3_SRC1_POSZ = 2`, `EK3_SRC1_YAW = 1`. Take off in Loiter, hold position for 60 s, then move with the sticks: record the position drift (`XKF1.PN/PE`). Repeat with `SRC1_POSZ = 1` to see the altitude difference.

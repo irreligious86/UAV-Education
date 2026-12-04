@@ -94,9 +94,9 @@
 <h2 id="praktika">Практика</h2>
 <div class="gc-callout" data-state="info" data-sitl-limits><p>Эта практика идёт в SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">Что прогон в симуляторе доказывает, а что требует стенда, настоящих датчиков или полёта</a>.</p></div>
 <h4 id="shag-1-baro" class="md-subheading">Шаг 1. Баро</h4>
-<p>Лог на земле 10 минут после включения: <code>BARO.Alt</code> — уход от прогрева. Затем висение на 2 м над ровной площадкой: <code>BARO.Alt</code> против <code>RFND.Dist</code> — увидеть пропвош-эффект на взлёте.</p>
+<p>Лог на земле 10 минут после включения: <code>BARO.Alt</code> — уход от прогрева. Затем висение на 2 м над ровной площадкой, никого ближе 15 м (для 7″ и крупнее — 30 м) (прерывание: посадка, если аппарат сносит при отпущенных стиках или высота качается больше чем на 1 м): <code>BARO.Alt</code> против <code>RFND.Dist</code> — увидеть пропвош-эффект на взлёте.</p>
 <h4 id="shag-2-dalnomer" class="md-subheading">Шаг 2. Дальномер</h4>
-<p>Подключить, настроить <code>RNGFND1_*</code>, проверить в GCS значение на стоянке = <code>RNGFND1_GNDCLR</code>. Полёт: <code>RFND.Dist</code> ровный, без выбросов над травой? Записать.</p>
+<p>Подключить, настроить <code>RNGFND1_*</code>, проверить в GCS значение на стоянке = <code>RNGFND1_GNDCLR</code>. Полёт в AltHold на 1–5 м над травой, никого ближе 15 м (для 7″ и крупнее — 30 м); прерывание: посадка, если высота прыгает или аппарат набирает или теряет высоту при газе в центре. <code>RFND.Dist</code> ровный, без выбросов над травой? Записать.</p>
 <h4 id="shag-3-sitl-bez-gps" class="md-subheading">Шаг 3. SITL без GPS</h4>
 <p>ArduPilot SITL <code>--add-param-file</code> с: <code>SIM_GPS1_ENABLE = 0</code> (до 4.7 — <code>SIM_GPS_DISABLE = 1</code>), <code>FLOW_TYPE = 10</code> (SITL), <code>RNGFND1_TYPE = 100</code> (SITL), <code>EK3_SRC1_POSXY = 0</code>, <code>EK3_SRC1_VELXY = 5</code>, <code>EK3_SRC1_POSZ = 2</code>, <code>EK3_SRC1_YAW = 1</code>. Взлёт в Loiter, удержание на месте 60 с, затем движение стиками: записать дрейф позиции (<code>XKF1.PN/PE</code>). Повторить с <code>SRC1_POSZ = 1</code> — увидеть разницу высоты.</p>
 <h4 id="shag-4-stend-polet" class="md-subheading">Шаг 4. Стенд/полёт</h4>

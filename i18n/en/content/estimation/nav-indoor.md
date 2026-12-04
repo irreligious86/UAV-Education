@@ -22,7 +22,7 @@ related:
 next:
   - per-visual-nav
 source: content/estimation/nav-indoor.md
-source_hash: 8249c6935450
+source_hash: 8d5b24715f0e
 ---
 
 ## summary
@@ -241,7 +241,7 @@ Flow in SITL (`FLOW_TYPE = 10`, `RNGFND1_TYPE = 100`) is step 3 of the est-alt-s
 Acceptance: Loiter for 60 s at 1 m without sticks, drift no more than 0.5 m; `XKF5.FIX/FIY` without a systematic offset; after a 2 × 2 m square, return within ±0.5 m.
 
 **B. UWB or mocap: what counts as ready.**
-- UWB (4 anchors, a tag on UART): on the ground, within a minute the position jumps to `BCN_LATITUDE/LONGITUDE` and stays within ±0.3 m; `BCN.D0…D3` agree with a tape measure to 0.2 m at four points of the area; a hand walk around the perimeter reproduces the shape on the map; `XKF4.SP < 0.5`. Flight: AltHold → Loiter, hold within ±0.5 m.
+- UWB (4 anchors, a tag on UART): on the ground, within a minute the position jumps to `BCN_LATITUDE/LONGITUDE` and stays within ±0.3 m; `BCN.D0…D3` agree with a tape measure to 0.2 m at four points of the area; a hand walk around the perimeter reproduces the shape on the map; `XKF4.SP < 0.5`. Flight: tethered or in a net with everyone outside it, AltHold → Loiter at 1–1.5 m, finger on the AltHold switch, hold within ±0.5 m. Abort: switch to AltHold and land on a drift over 1 m, wobbling or any `EKF variance`.
 - Mocap: the pose reaches the flight controller at ≥ 30 Hz with no gaps longer than 100 ms (`VISP` in the log, `LOG_DISARMED = 1`); the hand axis check from trap 1 has passed; `VISO_DELAY_MS` is tuned, `|XKF3.IPN/IPE| < 0.1 m` during jerks; covering the markers with a hand for 2 s gives `VisOdom: not healthy`, not a frozen pose; recalibrating the volume increments `reset_counter`. The first flight is tethered or in a net, Stabilize → AltHold → Loiter → Guided, with the Stabilize switch under your finger. Acceptance: a 60 s hover within ±5 cm of the point according to the mocap data.
 
 Self-check: the lab is done when (SITL): the `AHRS: waiting for home` failure is reproduced, and arming in Loiter succeeds after `SET_GPS_GLOBAL_ORIGIN` without skipping checks (`ARMING_SKIPCHK = 0`; in the 4.6.3 run, `ARMING_CHECK = 1`); the baseline flight gave an `XKF1` error against the truth with p95 ≤ 0.05 m and `XKF4.SP < 0.2`; you built a sweep table of at least five points with Δτ, p95, max innovation and `SP`, and its rows land close to the step 3 table (a compensated 250 / 250 is indistinguishable from 50 / 50, and at Δτ = 200 ms p95 is about 0.5 m), you named the Δτ at which `SP > 1` appears (in the module's run, only at 550 ms) and wrote down why control breaks first (compare with the step 3 conclusion: the 5σ gate, about 1.5 m wide, lets through a lag of tens of centimeters); you have both logs of the 2 m jump: without `reset_counter`, rejection (`SP > 1` for about 1.7 s) and a lurch of the vehicle; with `reset_counter`, the estimate moved in one step and `SP` stayed near zero. (Hardware, if you have it): a table of `OF.flowX` / `OF.bodyX` before and after `FLOW_FXSCALER`; a log of the 3 m hand walk with an error ≤ 0.3 m; a 60 s Loiter on flow with drift ≤ 0.5 m; for UWB or mocap, the criteria of section B are met.

@@ -23,7 +23,7 @@ related:
 next:
   - el-measure
 source: content/electronics/el-power-design.md
-source_hash: e9d1f023bf64
+source_hash: a2d3081b041d
 ---
 
 ## summary
@@ -247,11 +247,11 @@ Then decide for your build: which power lead gauge passes the ≤ 1 % criterion 
 ### Moving to real hardware
 Props are off for every step; until the first successful power-up the battery is connected only through a smoke stopper.
 
-**1. Capacitor.** Choose the capacitance and voltage and solder it to the ESC/PDB pads with leads no longer than 10–15 mm. Record a hover log before and after: the gyro noise in the band above 300 Hz (spectrum) should drop.
+**1. Capacitor.** Choose the capacitance and voltage and solder it to the ESC/PDB pads with leads no longer than 10–15 mm. Record a hover log before and after: the gyro noise in the band above 300 Hz (spectrum) should drop. These hovers are the only props-on steps: props go on at the field, a 30–60 s hover at 1–2 m with nobody within 15 m (30 m for 7″ and larger). Abort: land on oscillation, a new motor sound or a drift with centered sticks. After landing, check the capacitor, ESC and motor temperature by hand before the next flight.
 
 **2. Protection.** A smoke stopper at every first power-up after soldering. Check with a multimeter that there is no short between + and − before connecting the battery (the resistance should not be below hundreds of ohms (a course guideline); on a capacitor it rises at first).
 
-**3. Measure (tie-in with the measurements module).** Sag under load: the battery voltage at no load and in hover (from the log). 5 V ripple with a scope on AC coupling: typically < 50–100 mV p-p. Heat: after a flight (or a tethered test with props, or a bench load of 20–30 A through the connection), the connector feels no warmer than the wire next to it; throttle without props will not show it, the current is only a few amps (`el-wiring`).
+**3. Measure (tie-in with the measurements module).** Sag under load: the battery voltage at no load and in hover (from the log). 5 V ripple with a scope on AC coupling: typically < 50–100 mV p-p. Heat: after a flight (or a bench load of 20–30 A through the connection: a resistor bank or electronic load rated for the pack voltage × 30 A, on a non-flammable surface, in pulses of at most 30 s; a props-on load only on a clamped stand under the rules of `des-thrust-stand`: a ring or mesh around the disc, nobody in the prop plane, safety glasses, the emergency switch in hand), the connector feels no warmer than the wire next to it; throttle without props will not show it, the current is only a few amps (`el-wiring`).
 
 Abort if the smoke stopper stays brightly lit (a short), the BEC or the capacitor heats up with no load, or the 5 V ripple is above 200 mV p-p: find the cause first. Hardware criteria: 5 V ripple < 100 mV p-p under load (a course guideline), sag from the log within the calculation U = E − I·R plus the wire drop, gyro noise above 300 Hz lower after fitting the capacitor than before.
 

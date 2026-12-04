@@ -18,7 +18,7 @@ related:
 next:
   - el-redundancy
 source: content/electronics/el-dronecan.md
-source_hash: 71f82072f9b0
+source_hash: dcff101e08e5
 ---
 
 ## summary
@@ -96,7 +96,7 @@ AP_Periph is ArduPilot firmware that turns an STM32 board (your own or an off-th
 Build the bus: flight controller → splitter → GPS/compass → current sensor (or any two nodes). Multimeter between CAN_H and CAN_L with the power off: record the resistance. Expect 55–65 Ω. Deliberately remove one terminator: 120 Ω; this is the most common cause of "the node comes and goes".
 
 ### Step 2. Setup and nodes
-ArduPilot: `CAN_P1_DRIVER = 1`, `CAN_D1_PROTOCOL = 1`, `GPS1_TYPE = 9`, reboot. In Mission Planner (DroneCAN/UAVCAN): the list of nodes with node ID, name, mode and health. Record the node table. In the log: the GPS and compass messages from the node, `BAT` from the current sensor.
+ArduPilot: `CAN_P1_DRIVER = 1`, `CAN_D1_PROTOCOL = 1`, `GPS1_TYPE = 9`, reboot. In Mission Planner (DroneCAN/UAVCAN): the list of nodes with node ID, name, mode and health. Record the node table. In the log: the GPS and compass messages from the node, `BAT` from the current sensor. Props off for the whole lab: the current sensor is powered from the flight battery, the flight controller can be armed, and step 4 deliberately runs into the arming check.
 
 PX4: `UAVCAN_ENABLE` = 2, plus `UAVCAN_SUB_BAT` = 1 for the current sensor, reboot. In the MAVLink Console, `uavcan status` shows the nodes with their IDs and state; the data comes from `listener sensor_gps` and `listener battery_status`. A node in `uavcan status` but no topic means its `UAVCAN_SUB_*` subscription is off.
 

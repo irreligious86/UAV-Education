@@ -22,7 +22,7 @@ related:
 next:
   - el-emi
 source: content/electronics/el-measure.md
-source_hash: c8e63aea0d35
+source_hash: b7d074ab05f5
 ---
 
 ## summary
@@ -129,7 +129,7 @@ Records digital levels on many channels and decodes protocols. A cheap 8-channel
 On the aircraft diagram, mark: the power bus, the 5 V output, the 9 V output, the receiver UART, DShot on one motor, the compass I2C. Find convenient pads.
 
 ### Step 2. Sag under load
-Without props the measurement is meaningless: use the log (VBAT in hover) or a scope on a test stand with a real load (the aircraft tied down, props on, short throttle pulses, with extreme care and an observer). Record: U at no load, U at maximum, the duration of the dip.
+Without props the measurement is meaningless: use the log (VBAT in hover) or a scope on a test stand with a real load (the aircraft clamped or strapped to a bench that cannot tip or slide, straps rated for at least 2 × the maximum thrust; props on; safety glasses; a ring, mesh or solid screen in the prop plane and nobody in the prop plane; nobody within 15 m (30 m for 7″ and larger) except the operator behind the screen; the disarm switch under the operator's finger; throttle pulses of at most 2 s; the current within the rating of the ESC and of the clamp meter; abort: disarm if the aircraft or a strap moves, a prop touches anything, or a motor sounds different). Record: U at no load, U at maximum, the duration of the dip.
 
 ### Step 3. BEC ripple
 AC coupling, 5 V under the receiver/GPS load. Record p-p and frequency. Compare with and without the capacitor on the power bus.
@@ -220,7 +220,7 @@ Table: point, instrument, value, normal range, conclusion.
 Throttle value 1046, telemetry bit 0. Twelve bits: `10000010110 0`. CRC = (v ⊕ v>>4 ⊕ v>>8) & 0xF = 6 (`0110`), where v is these 12 bits. The frame is the 16 bits `1000001011000110` (0x82C6). On the scope each DShot600 bit lasts ≈ 1.67 µs: a "1" is a long high pulse, a "0" a short one. From your captured frame, calculate the value and CRC and compare them with the throttle you set.
 
 ### What you should get and what to record
-- **Sag under load:** VBAT in the log in hover and during a short full-throttle punch: the difference and how it relates to the internal resistance from the "Electricity" module.
+- **Sag under load:** VBAT in the log in hover and during a short full-throttle punch (at the field, nobody within 15 m (30 m for 7″ and larger) of the flight path, the punch straight up from a 3–5 m hover for at most 2 s; abort: land on oscillation or a new motor sound, and check the motor and ESC temperature by hand after landing): the difference and how it relates to the internal resistance from the "Electricity" module.
 - **BEC ripple:** the peak-to-peak (p-p) amplitude on 5 V under load is tens of millivolts for a good BEC (a course guideline). Hundreds of millivolts mean interference in the video and sensor glitches. Record p-p and frequency with and without the capacitor on the power bus.
 - **CRSF:** the channels frame starts with the address byte `0xC8`, then the length `0x18` (24) and the type `0x16` (RC channels packed): 16 channels of 11 bits each.
 - **Table:** point, instrument, value, normal range, conclusion: one row per measurement. Without the "normal range" column a measurement tells you nothing.

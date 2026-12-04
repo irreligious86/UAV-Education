@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-04T21:12:21+00:00",
- "head": "0d4d8d29",
+ "generated_at": "2026-12-04T22:16:55+00:00",
+ "head": "f401bd22",
  "totals": {
   "day": "2026-12-04",
   "date": "2026-12-04T23:59:59Z",
-  "commits": 53,
+  "commits": 56,
   "modules_added": 0,
-  "modules_touched": 100,
-  "content_lines_added": 294,
-  "content_lines_removed": 220,
+  "modules_touched": 110,
+  "content_lines_added": 309,
+  "content_lines_removed": 235,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 176,
-  "words_total": 709400,
+  "words_total": 709858,
   "diagrams_total": 383,
-  "commits_total": 420,
+  "commits_total": 423,
   "fc_errors_total": 239,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -324,16 +324,16 @@
   {
    "day": "2026-12-04",
    "date": "2026-12-04T23:59:59Z",
-   "commits": 53,
+   "commits": 56,
    "modules_added": 0,
-   "modules_touched": 100,
-   "content_lines_added": 294,
-   "content_lines_removed": 220,
+   "modules_touched": 110,
+   "content_lines_added": 309,
+   "content_lines_removed": 235,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 176,
-   "words_total": 709400,
+   "words_total": 709858,
    "diagrams_total": 383
   }
  ],
@@ -1988,7 +1988,7 @@
    "section": "companion",
    "title": "Companion",
    "modules": 30,
-   "words": 87048
+   "words": 87506
   },
   {
    "day": "2026-12-04",
@@ -4200,7 +4200,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "px4",
+   "section": "inav",
    "modules": [
     "inav-gps",
     "inav-intro",
@@ -4332,7 +4332,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "foundation",
    "modules": [
     "comp-esp32",
     "comp-raspberry",
@@ -4952,7 +4952,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "link",
+   "section": "companion",
    "modules": [
     "link-telemetry-radios",
     "mav-multi-vehicle"
@@ -5296,7 +5296,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "companion",
    "modules": [
     "bf-blackbox",
     "bf-pid",
@@ -5386,7 +5386,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "ardupilot",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -5412,7 +5412,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "ardupilot",
    "modules": [
     "ap-logs",
     "data-python",
@@ -5438,7 +5438,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "ardupilot",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -5543,7 +5543,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "foundation",
    "modules": [
     "comp-intro",
     "eng-systems",
@@ -5570,7 +5570,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "ardupilot",
    "modules": [
     "ap-companion",
     "ap-ekf",
@@ -6480,7 +6480,7 @@
    "diagram_scripts": 0,
    "task_banks": 3,
    "quiz_banks": 4,
-   "section": "electronics",
+   "section": "foundation",
    "modules": [
     "diag-troubleshooting",
     "el-measure",
@@ -6515,7 +6515,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "math",
+   "section": "estimation",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -7840,7 +7840,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "px4",
    "modules": [
     "ap-intro",
     "bf-intro",
@@ -8334,7 +8334,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "math",
+   "section": "estimation",
    "modules": [
     "est-kalman",
     "math-ode-dyn"
@@ -8850,7 +8850,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "electronics",
    "modules": [
     "el-wiring",
     "est-sensors",
@@ -9959,7 +9959,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "ardupilot",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -9984,7 +9984,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 3,
-   "section": "companion",
+   "section": "ros2",
    "modules": [
     "est-gnss",
     "per-visual-nav",
@@ -13260,6 +13260,83 @@
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "infra"
+  },
+  {
+   "sha": "d78d2f8e",
+   "date": "2026-12-04T21:12:34+00:00",
+   "day": "2026-12-04",
+   "subject": "Companion labs: medium and low safety fixes (A-081)",
+   "modules_touched": 13,
+   "content_lines_added": 15,
+   "content_lines_removed": 15,
+   "i18n_files": 13,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "companion",
+   "modules": [
+    "comp-esp32",
+    "comp-jetson-nano",
+    "comp-raspberry",
+    "eng-systems",
+    "mav-component",
+    "mav-multi-vehicle",
+    "nav-vtrn",
+    "payload-gimbal",
+    "per-cv",
+    "per-fpv-footage",
+    "per-geometry",
+    "per-tracking",
+    "per-visual-nav"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "b96c3b26",
+   "date": "2026-12-04T21:12:34+00:00",
+   "day": "2026-12-04",
+   "subject": "Close slot 23, re-plan: slot 24 sweep next",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "infra"
+  },
+  {
+   "sha": "f401bd22",
+   "date": "2026-12-04T22:01:30+00:00",
+   "day": "2026-12-04",
+   "subject": "Midnight audit 2026-12-04: daily report, queue re-ordered",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
   }
  ]
 }

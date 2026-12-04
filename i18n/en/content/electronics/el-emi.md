@@ -18,7 +18,7 @@ related:
 next:
   - rf-antennas
 source: content/electronics/el-emi.md
-source_hash: 6b8284688b55
+source_hash: 49112add15f0
 ---
 
 ## summary
@@ -83,7 +83,7 @@ One change at a time, with a before/after measurement:
 On the aircraft diagram, mark the sources (ESCs, power wires, buck, VTX, companion, USB) and the victims (compass, GPS, RX antennas, camera) with distances.
 
 ### Step 2. Compass
-The safe path is through the log: a 30 s hover with smooth throttle changes, a plot of `MAG.MagX/Y/Z` and the vector magnitude |B| against `BAT.Curr` (or `CTUN.ThO`). Correlation means interference; estimate its size as a percentage of |B| on the ground. Run `compassmot` only with the aircraft firmly secured, following the ArduPilot instructions, with props on and nobody in the plane of the props. INAV/Betaflight with a compass: compare the heading on the ground and in hover.
+The safe path is through the log: a 30 s hover at 2–3 m with smooth throttle changes, nobody within 15 m (30 m for 7″ and larger) (abort: land if the heading drifts or the vehicle circles in place), a plot of `MAG.MagX/Y/Z` and the vector magnitude |B| against `BAT.Curr` (or `CTUN.ThO`). Correlation means interference; estimate its size as a percentage of |B| on the ground. Run `compassmot` only with the aircraft firmly secured, following the ArduPilot instructions, with props on and nobody in the plane of the props. INAV/Betaflight with a compass: compare the heading on the ground and in hover.
 
 Calculate it in Python (log → CSV):
 ```python
