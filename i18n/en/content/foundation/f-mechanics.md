@@ -18,7 +18,7 @@ related:
 next:
   - f-aero-props
 source: content/foundation/f-mechanics.md
-source_hash: cb318ce7f5a3
+source_hash: e1d5d1ffbd21
 ---
 
 ## summary
@@ -106,8 +106,8 @@ A table of modes and moments of inertia for your own build, cross-checked with t
   - What to do: reweigh, check against the table for your voltage, inspect the props.
 
 ## references
-- Controller Diagrams (multicopter control architecture) — PX4 Autopilot documentation | https://docs.px4.io/v1.17/en/flight_stack/controller_diagrams.html | primary | A
-- Quadrotor dynamics — Beard, "Quadrotor Dynamics and Control", BYU (PDF) | https://scholarsarchive.byu.edu/facpub/1325/ | primary | A
+- Controller Diagrams — PX4 Autopilot documentation (further reading: how the flight stack turns these forces into cascaded control loops; not a source for the equations here) | https://docs.px4.io/v1.17/en/flight_stack/controller_diagrams.html | primary | A
+- Beard, R. W., "Quadrotor Dynamics and Control, Rev 0.1", BYU Faculty Publications 1325, 2008 (lecture notes; Newton–Euler dynamics) | https://scholarsarchive.byu.edu/facpub/1325/ | primary | A
 - Newton's laws and drag — NASA Glenn Beginner's Guide to Aeronautics | https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ | secondary | B
 - Betaflight 2025.12.5: flight/imu.c, fc/core.c (`thr_corr_value`, `thr_corr_angle`) | https://github.com/betaflight/betaflight/blob/2025.12.5/src/main/flight/imu.c | primary | A
 - INAV 9.1.0: fc/fc_core.c, fc/settings.yaml (`throttle_tilt_comp_str`) | https://github.com/iNavFlight/inav/blob/9.1.0/src/main/fc/fc_core.c | primary | A

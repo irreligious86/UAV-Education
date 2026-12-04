@@ -17,7 +17,7 @@ related:
 next:
   - f-frame-mech
 source: content/foundation/f-aero-props.md
-source_hash: d4c4801cdc68
+source_hash: 3638eee76a34
 ---
 
 ## summary
@@ -123,10 +123,10 @@ In an X8 the lower prop works in the swirled, accelerated flow of the upper one:
 - From the table for a 2806.5 1300KV motor with a 7×3.5 prop on 6S: maximum ~1200 g at ~22 A → it fits. At 350 g — about 2.5–3 A and ~55–65 W per motor (≈6 g/W; the exact number only from your motor's table).
 - Hover current: 4 × 3 + 1 A for the electronics = 13 A. A 6S 4000 mAh Li-Ion battery: 0.8 × 4 / 13 × 60 ≈ 15 min of pure hover; with maneuvers and wind — 20–40% less. If that's not enough — a 7×4 prop (higher g/W on this motor) or more capacity, recalculating the weight.
 
-### Step 3. An X8 on 4008/4006-class 380KV motors (MN4006 table)
+### Step 3. An X8 on 4008/4006-class 380KV motors (MN4006 Antigravity table)
 - Mass 6 kg, eight motors, but coaxial losses of ~15%: take the effective thrust of a pair as 1.7 of a single one.
 - Needed in hover: 6000 g / (4 pairs × 1.7) ≈ 880 g per motor.
-- From the T-Motor MN4006 380KV table with a 15×5 CF prop at 24 V: 805 g at 3.1 A (74 W), 959 g at 4.1 A (98 W), maximum 2228 g at 15 A (T/W ≈ 2228 × 1.7 × 4 / 6000 ≈ 2.5 — enough for cargo). Interpolating to 880 g: ~3.6 A, ~86 W, ≈10 g/W, ~52% of the test-stand throttle, ~3900 rpm.
+- From the T-Motor MN4006 Antigravity KV380 table (the MN4006 EVO table differs) with a 15×5 CF prop at 24 V: 805 g at 3.1 A (74 W), 959 g at 4.1 A (98 W), maximum 2228 g at 15 A (T/W ≈ 2228 × 1.7 × 4 / 6000 ≈ 2.5 — enough for cargo). Interpolating to 880 g: ~3.6 A, ~86 W, ≈10 g/W, ~52% of the test-stand throttle, ~3900 rpm.
 - The table was measured at 24 V, while 6S Li-Ion is 22.2 V nominal: the power for the same thrust is almost the same, the current is higher by 24 / 22.2 ≈ 1.08 times → ~3.9 A per motor.
 - Hover current ≈ 8 × 3.6–3.9 ≈ 29–31 A, take ~30 A with the electronics. Li-Ion 6S 20 Ah → 0.8 × 20 / 30 × 60 ≈ 32 min.
 - Self-check by g/W: 880 g / 86 W ≈ 10 — the lower end for a 15". If you got 5–6 g/W on a 15" — there is an error in the current or in the table.

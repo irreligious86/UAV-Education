@@ -19,7 +19,7 @@ related:
 next:
   - f-regulations
 source: content/foundation/f-safety.md
-source_hash: 250ef891d2a9
+source_hash: ecc5ea848e24
 ---
 
 ## summary
@@ -41,7 +41,7 @@ A LiPo or Li-Ion cell is a graphite anode, an oxide cathode (in drone LiPos usua
 3. **At ~135 °C** a polyethylene separator melts, **at ~165 °C** — a polypropylene one. The anode and cathode touch, an internal short circuit begins, and the cell's entire energy is released inside it.
 4. **At 180–250 °C** (the review gives both figures for LiCoO2) the cathode decomposes and releases oxygen. Now the electrolyte no longer needs air to burn: smothering the flame does not mean putting it out.
 
-Three practical conclusions follow from the mechanism. First: you fight the temperature, not the flame. An ABC extinguisher or sand knock down the open burning, but as long as the cells are hotter than ~80 °C the reactions continue, so next comes a lot of water for cooling, or a non-flammable container outdoors and letting it burn out. Second: mechanical damage starts the same chain from step 3 — a crushed separator gives an internal short circuit without any overheating, which is why a pack can catch fire minutes after an impact (hence the post-crash quarantine in `ops-maintenance`). Third: the charging “window”, 10–45 °C per the Gens Ace datasheet (`f-power`), is only 35 °C away from the onset of self-heating. A pack is sometimes hot to the touch after an aggressive flight; charging it without letting it cool into the window means cutting into an already small 35 °C margin.
+Three practical conclusions follow from the mechanism. First: you fight the temperature, not the flame. An ABC extinguisher or sand knock down the open burning, but as long as the cells are hotter than ~80 °C the reactions continue, so next comes a lot of water for cooling, or a non-flammable container outdoors and letting it burn out. Second: mechanical damage starts the same chain from step 3 — a crushed separator gives an internal short circuit without any overheating, which is why a pack can catch fire minutes after an impact (hence the post-crash quarantine in `ops-maintenance`). Third: the charging “window”, 10–45 °C per the Gens Ace safety manual (`f-power`), is only 35 °C away from the onset of self-heating. A pack is sometimes hot to the touch after an aggressive flight; charging it without letting it cool into the window means cutting into an already small 35 °C margin.
 
 {{diagram:safety-thermal-ladder|The 10–45 °C charging window and the runaway steps on one scale: from the top of the window to self-heating is only 35 °C, and from 180 °C the cathode supplies its own oxygen.}}
 
@@ -50,9 +50,9 @@ The numbers below are already adopted in the course (an audit of the selection r
 
 | What | Number | Source |
 |---|---|---|
-| Charge current | 1C for LiPo, 0.5–1C for Li-Ion (Gens Ace allows up to 2C but recommends 0.5–1C for service life) | Gens Ace datasheet, `f-power` |
+| Charge current | 1C for LiPo, 0.5–1C for Li-Ion (Gens Ace allows up to 2C but recommends 0.5–1C for service life) | Gens Ace safety manual, `f-power` |
 | End of charge | 4.20 V/cell (Gens Ace's limit is 4.22 V); LiHV — 4.35 V/cell, only where permitted | Tattu, Gens Ace, `f-power` |
-| Pack temperature when charging | 10–45 °C | Gens Ace datasheet, `f-power` |
+| Pack temperature when charging | 10–45 °C | Gens Ace safety manual, `f-power` |
 | Storage | LiPo 3.80–3.90 V/cell (Storage mode), Li-Ion 3.6–3.7 V/cell | Gens Ace, Team Associated, `f-power` |
 | Full charge without flying | no longer than a day | course guideline (`f-power`, `ops-maintenance`) |
 | Cell spread | ≤ 0.02 V after charging, ≤ 0.05 V after a flight; from 0.03 V after charging and resting — watch it, more than 0.05 V — retire it | course guideline (`f-power`, `ops-maintenance`) |
@@ -394,7 +394,7 @@ Self-check: the lab is done when:
   - Possible cause: `auto_disarm_delay` works only with `MOTOR_STOP`, stick arming and no Airmode; with switch arming Betaflight only beeps, while the motors spin at `motor_idle`.
   - What to do: disarm with the switch; on the bench — only without props.
 - **Symptom:** the pack is hot after a flight, the charger won't start charging or complains about the temperature
-  - Possible cause: the pack is outside the 10–45 °C window (Gens Ace datasheet), the charger's temperature sensor tripped.
+  - Possible cause: the pack is outside the 10–45 °C window (Gens Ace safety manual), the charger's temperature sensor tripped.
   - What to do: let it cool in the shade on a non-flammable surface; do not cool it with water or put it in a fridge (condensation).
 - **Symptom:** the VTX is hot, no video
   - Possible cause: it was powered without an antenna.

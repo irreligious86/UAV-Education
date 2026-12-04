@@ -19,7 +19,7 @@ related:
 next:
   - diag-troubleshooting
 source: content/foundation/ops-maintenance.md
-source_hash: 45c69b8629e5
+source_hash: b4a3bdce3efd
 ---
 
 ## summary
@@ -34,7 +34,7 @@ A hobbyist repairs the aircraft after a crash; an operator doesn't let it get to
 ### Battery life
 - **Internal resistance (IR)** of each cell is the main indicator. It is measured with a charger that has an IR function (compare with the same instrument at the same temperature). Growing IR — less output under load, more heating.
 - **Retirement criteria** (guidelines, check with the manufacturer): a cell's IR has grown about 1.5–2 times from new; cell imbalance after charging and resting of more than 0.05 V (from 0.03 V — watch it; the script below flags from 0.04 V); swelling; capacity below ~80 % of the rating; mechanical damage after a crash. A swollen or damaged battery — do not fly it and do not charge it, dispose of it by the procedure from the “Power” module (discharge to ~0 V through a load outdoors, insulate the terminals, collection point).
-- **Storage**: 3.80–3.90 V per cell (storage; Gens Ace datasheet, `f-power`), somewhere cool, in a fireproof bag or box; do not keep them fully charged for longer than a day (course guideline).
+- **Storage**: 3.80–3.90 V per cell (storage; Gens Ace safety manual, `f-power`), somewhere cool, in a fireproof bag or box; do not keep them fully charged for longer than a day (course guideline).
 - **Operating regime**: do not discharge below the landing threshold (the “Power” module), do not charge them hot or cold, balance charging.
 
 ### Inspection schedule

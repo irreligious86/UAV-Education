@@ -19,7 +19,7 @@ related:
 next:
   - bf-rpm-filter
 source: content/foundation/f-esc-firmware.md
-source_hash: 98714beaaaee
+source_hash: e46c9890d4fc
 ---
 
 ## summary
@@ -93,13 +93,13 @@ The bottom line: a high frequency improves smoothness, a low one — the sharpne
 | 7" long range, 6S | 24 kHz or variable 24–48 kHz; 48 kHz is acceptable on Bluejay | hover at 110–130 Hz (the 7" LR from the `bf-rpm-filter` example; the whole 7" class — 110–200 Hz, `f-frame-mech`) is about 50,000 eRPM: at 24 kHz N ≈ 4.8, there is already margin | Oscar Liang: Bluejay — 48, BLHeli_32 — low 24 and “By RPM”; the N number — a calculation | hover current, ESC temperature, interference in the video |
 | 10" and larger, heavy lift, X8, low-KV motors | 24 kHz, fixed | high L, high U·I: the ripple is small, while the switching losses are the highest | an estimate: there is no source with a number for this class; Oscar Liang does not recommend AM32 below 16 kHz — the current grows | ESC temperature under full load, desync on a sharp throttle input, N in hover |
 | Plane (one or two motors) | 24 kHz | throttle changes slowly, motor braking is not needed, the ESC works at a high current for a long time | an estimate | ESC temperature in a climb, a confident motor start |
-| A constraint for any class: a DJI O3/O4 on board, footage stabilized in Gyroflow | 48 kHz and higher, even if the class gives 24 | per the Gyroflow documentation, the default 24 kHz PWM interferes with the module's IMU sampling rate, and the gyro data in the file gets corrupted; 48 kHz and higher avoid this | Gyroflow docs, DJI (O3/O4 Air Unit); the same source — a soft camera mount or Optical correction | after Gyroflow there is no “jello” or shaking from the module's gyro; then — as per the class: ESC temperature, the bottom of the throttle (`per-fpv-footage`) |
+| A constraint for any class: a DJI O3/O4 on board, footage stabilized in Gyroflow | 48 kHz and higher, even if the class gives 24 | per the Gyroflow documentation, a 24 kHz PWM can interfere with the module's IMU sampling rate, and motor noise in the recorded gyro data makes the stabilized footage shakier; 48 kHz and higher avoid this | Gyroflow docs, DJI (O3/O4 Air Unit); the same source — a soft camera mount or Optical correction | after Gyroflow there is no “jello” or shaking from the module's gyro; then — as per the class: ESC temperature, the bottom of the throttle (`per-fpv-footage`) |
 
 {{diagram:esc-pwm-class-map|The smaller the aircraft, the higher the starting frequency; a DJI O3/O4 with Gyroflow moves all classes that start at 24 kHz to 48, and the final value is checked by N = 10·f/eRPM in hover.}}
 
 **The selection procedure for any aircraft.**
 1. Take the starting value for the class.
-2. Read the eRPM in hover (the Motors tab, the OSD or the log) and calculate N = 10·f/eRPM. Guideline: N around 3–5 and above (an estimate; AM32's automatic mode keeps about 4.6 periods per step, and the BLHeli_32 manual calls 48 kHz sufficient up to about 100,000 eRPM — that is 4.8). N below 3 — an argument for raising the frequency one step. N above 10 with a hot ESC — an argument for lowering it.
+2. Read the eRPM in hover (the Motors tab, the OSD or the log) and calculate N = 10·f/eRPM. Guideline: N around 3–5 and above (an estimate; AM32's automatic mode keeps about 4.6 periods per step, and the BLHeli_32 manual notes that even at 48 kHz, sine-mode modulation stays accurate only up to about 100,000 eRPM — that is N ≈ 4.8). N below 3 — an argument for raising the frequency one step. N above 10 with a hot ESC — an argument for lowering it.
 3. Fly and watch the symptoms:
 
 | Symptom | Which way to move | Why |

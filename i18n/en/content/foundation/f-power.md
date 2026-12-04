@@ -16,7 +16,7 @@ related:
 next:
   - f-motors-esc
 source: content/foundation/f-power.md
-source_hash: 6327e2433e7c
+source_hash: 202ef97fc5f2
 ---
 
 ## summary
@@ -140,7 +140,7 @@ A retired battery is dangerous as long as there is energy in it. The goal is to 
 **Why not salt water.** It is not a discharge but a slow current leak through the brine. The terminals corrode, and the current may stop while the battery is still charged — and you cannot see this from outside (Oscar Liang's review: “slow and ineffective”). The manufacturers who describe this method differ by two orders of magnitude: the Gens Ace instructions say 2 hours in a 1:20 solution, the Thunder Power instructions — at least 2 weeks. The conclusion is the same: whatever way the battery was discharged, the criterion is about 0 V on a multimeter, and only a load reliably gets you there.
 
 ### Charger and parallel charging
-**Charger.** You need a balance charger: it sees every cell and does not let any of them go above 4.2 V (Gens Ace's limit is 4.22 V). Current: manufacturers allow up to 2C, but recommend 0.5–1C for service life (Gens Ace); that is why the course uses 1C everywhere. Charge at 10–45 °C (Gens Ace datasheet; another manufacturer's limit — in your pack's datasheet). Storage — 3.80–3.90 V/cell (Gens Ace), about 3.8 V/cell (Team Associated): the Storage mode on the charger. Work out the charger power in advance: P = U × I. One 6S 1300 mAh at 1C — 25.2 V × 1.3 A ≈ 33 W; six of them in parallel — 7.8 A and almost 200 W. If the charger is weaker, it will simply lower the current, and the charge will take more than an hour.
+**Charger.** You need a balance charger: it sees every cell and does not let any of them go above 4.2 V (Gens Ace's limit is 4.22 V). Current: manufacturers allow up to 2C, but recommend 0.5–1C for service life (Gens Ace); that is why the course uses 1C everywhere. Charge at 10–45 °C (Gens Ace safety manual; another manufacturer's limit — in your pack's datasheet). Storage — 3.80–3.90 V/cell (Gens Ace), about 3.8 V/cell (Team Associated): the Storage mode on the charger. Work out the charger power in advance: P = U × I. One 6S 1300 mAh at 1C — 25.2 V × 1.3 A ≈ 33 W; six of them in parallel — 7.8 A and almost 200 W. If the charger is weaker, it will simply lower the current, and the charge will take more than an hour.
 
 **Parallel charging** — several batteries on one board, and the charger sees them as one big battery. The power leads and the corresponding cells are connected directly, so at the moment of connection the batteries equalize with each other at a current limited only by their internal resistance: a 0.5 V difference per cell on 6S is 3 V across tens of milliohms, i.e. tens to hundreds of amps. Hence the rules:
 
