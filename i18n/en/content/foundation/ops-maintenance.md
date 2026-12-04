@@ -19,7 +19,7 @@ related:
 next:
   - diag-troubleshooting
 source: content/foundation/ops-maintenance.md
-source_hash: b4a3bdce3efd
+source_hash: c988bb92baff
 ---
 
 ## summary
@@ -33,7 +33,7 @@ A hobbyist repairs the aircraft after a crash; an operator doesn't let it get to
 
 ### Battery life
 - **Internal resistance (IR)** of each cell is the main indicator. It is measured with a charger that has an IR function (compare with the same instrument at the same temperature). Growing IR — less output under load, more heating.
-- **Retirement criteria** (guidelines, check with the manufacturer): a cell's IR has grown about 1.5–2 times from new; cell imbalance after charging and resting of more than 0.05 V (from 0.03 V — watch it; the script below flags from 0.04 V); swelling; capacity below ~80 % of the rating; mechanical damage after a crash. A swollen or damaged battery — do not fly it and do not charge it, dispose of it by the procedure from the “Power” module (discharge to ~0 V through a load outdoors, insulate the terminals, collection point).
+- **Retirement criteria** (guidelines, check with the manufacturer): a cell's IR has grown about 1.5–2 times from new; cell imbalance after charging and resting of more than 0.05 V (from 0.03 V — watch it; the script below flags above 0.04 V); swelling; capacity below ~80 % of the rating; mechanical damage after a crash. A swollen or damaged battery — do not fly it and do not charge it, dispose of it by the procedure from the “Power” module (discharge to ~0 V through a load outdoors, insulate the terminals, collection point).
 - **Storage**: 3.80–3.90 V per cell (storage; Gens Ace safety manual, `f-power`), somewhere cool, in a fireproof bag or box; do not keep them fully charged for longer than a day (course guideline).
 - **Operating regime**: do not discharge below the landing threshold (the “Power” module), do not charge them hot or cold, balance charging.
 
@@ -91,7 +91,7 @@ The trend matters more than a single value: one point is noise, five points are 
 - **The “bathtub” curve**: at first — early failures (defects, cold solder joints) → normal operation → wear-out. Hence acceptance of new aircraft (a ground test, the first flights low and close) and replacement by service life before the wear-out zone.
 - **A series system** — a failure of any component = a failure of the system: R = R₁·R₂·…·Rₙ. For its motors, a quadcopter is a series system of four: R = r⁴.
 - **Redundancy** — the system works as long as at least one of the duplicates is alive: R = 1 − (1 − r)². A hexacopter able to fly home on five motors is “5 out of 6 needed”: R = r⁶ + 6·r⁵·(1 − r). But the ability to survive a motor failure depends on the frame, the thrust-to-weight ratio and the firmware — it is tested, not assumed (the “Redundancy” module).
-- **Example**: motor λ = 1/1000 h (illustrative). Over 100 h of flight time without replacement: quad R = e^(−0.4) ≈ 0.67, a hexa that survives one failure ≈ 0.90. The same calculation shows why replacing motors by service life raises reliability more than it seems.
+- **Example**: motor λ = 1/1000 h (illustrative). Over 100 h of flight time without replacement: quad R = e^(−0.4) ≈ 0.67, a hexa that survives one failure ≈ 0.90. Replacing motors by service life helps only in the wear-out zone, where the failure rate grows with time (Weibull β > 1); with the constant rate assumed above failures are memoryless, so this calculation cannot show that benefit.
 
 {{diagram:chart-reliability|The probability of avoiding a loss due to a motor failure versus flight time: a quad (all four needed) versus a hexa that survives one failure.}}
 

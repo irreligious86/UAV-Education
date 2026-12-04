@@ -17,7 +17,7 @@ related:
 next:
   - bf-blackbox
 source: content/foundation/ops-field.md
-source_hash: 65453287f3a5
+source_hash: 2bababd70e56
 ---
 
 ## summary
@@ -69,7 +69,7 @@ The search starts before the sortie: without coordinates and a buzzer, an aircra
 3. Stop the DVR recording and do not overwrite it; look at the last seconds: coordinates in the OSD, heading, altitude, what was under the aircraft.
 4. The lead records the time of the crash and the remaining battery from the OSD — the time budget is counted from that.
 
-**Where to get the last point (in decreasing order of accuracy).** Telemetry coordinates on the radio or in the CSV log → coordinates in the OSD on the last DVR frames → the last position in the ground station's tlog → without GPS: the direction of the last frame, the heading and the flight time from a known point. A correction for momentum: an aircraft that lost power at a height h at a speed v travels beyond the last point by about v × √(2h/g). At 20 m/s and 30 m that is about 50 m forward along the heading.
+**Where to get the last point (in decreasing order of accuracy).** Telemetry coordinates on the radio or in the CSV log → coordinates in the OSD on the last DVR frames → the last position in the ground station's tlog → without GPS: the direction of the last frame, the heading and the flight time from a known point. A correction for momentum: an aircraft that lost power at a height h at a speed v travels beyond the last point by about v × √(2h/g) (an upper bound: drag shortens it). At 20 m/s and 30 m that is about 50 m forward along the heading.
 
 **Search pattern.**
 1. Walk to the last point using a phone's navigator, start recording your own track — it will show what has already been covered.
@@ -91,7 +91,7 @@ The search starts before the sortie: without coordinates and a buzzer, an aircra
 - **Not found.** A logbook entry: coordinates, time, what is on board (battery, data storage); if the aircraft is registered and has Remote ID — act according to your country's rules.
 
 ### Case
-The working channel E5 (5885 MHz) turned out to be occupied by a crashed aircraft that kept transmitting until the end of the session. Solution: F1 (5740 MHz) was chosen as the nearest free frequency taking into account the two neighbors' channels, the change was made first on two transmitters and a few drones as a test, then on all of them. The main lesson: a table of the occupied frequencies at the site must exist before an incident.
+The working channel E5 (5885 MHz, outside the licence-free 5725–5875 MHz band in many countries; check local rules) turned out to be occupied by a crashed aircraft that kept transmitting until the end of the session. Solution: F1 (5740 MHz) was chosen as the nearest free frequency taking into account the two neighbors' channels, the change was made first on two transmitters and a few drones as a test, then on all of them. The main lesson: a table of the occupied frequencies at the site must exist before an incident.
 
 ### Standard radio exchange protocol (a team of 2–4 people)
 | Event | Phrase | Reply |

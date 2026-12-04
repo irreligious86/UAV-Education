@@ -18,11 +18,11 @@ related:
 next:
   - ops-field
 source: content/foundation/ops-weather.md
-source_hash: 012a9dd35b24
+source_hash: 1f320738e374
 ---
 
 ## summary
-Half of all “unexplained” aircraft losses are weather that nobody calculated: the wind at 100 m is twice as strong as at the ground, heat in the mountains ate the thrust margin, a cold battery sagged on takeoff, fog coated the propellers with ice. The module gives you the calculations you do before leaving for the field: the wind profile with height and gusts, the wind limit for your aircraft, density altitude and what it does to thrust and flight time, the battery in the cold, icing conditions, reading METAR/TAF aviation reports — and brings them together into a “go / no-go” sheet with numbers.
+Many “unexplained” aircraft losses are weather that nobody calculated: the wind at 100 m is often 1.4 times the 10 m value and more over rough terrain, heat in the mountains ate the thrust margin, a cold battery sagged on takeoff, fog coated the propellers with ice. The module gives you the calculations you do before leaving for the field: the wind profile with height and gusts, the wind limit for your aircraft, density altitude and what it does to thrust and flight time, the battery in the cold, icing conditions, reading METAR/TAF aviation reports — and brings them together into a “go / no-go” sheet with numbers.
 
 ## theory
 ### Wind: one thing at the ground, another aloft
@@ -32,7 +32,7 @@ Half of all “unexplained” aircraft losses are weather that nobody calculated
 - **Thermals.** During the day, rising currents over heated ground; for light aircraft and mapping, morning and evening are better.
 
 ### The wind limit for your aircraft
-- **Multicopter.** Flying into the wind, the aircraft is tilted; the stronger the wind, the greater the tilt and throttle. Rule of thumb (course guideline): gusts no more than ~50–60 % of the aircraft's maximum horizontal speed in a position-holding mode — the rest is margin for maneuvering and the return. Where the number comes from: returning into the wind needs an airspeed of about 1.5 × the wind (the same margin as in `des-sizing`), i.e. wind no more than 1 / 1.5 ≈ 67 % of maximum speed; 50–60 % leaves extra margin for a gust stronger than forecast. Check against the log: the mean tilt and throttle when hovering in wind; throttle above 65–71 % means T/W below 2, no margin for any class, and for a 5–7" 60 % is already a reason to be wary (the bands by class — in `f-physics`, “Hover throttle”).
+- **Multicopter.** Flying into the wind, the aircraft is tilted; the stronger the wind, the greater the tilt and throttle. Rule of thumb (course guideline): gusts no more than ~50–60 % of the aircraft's maximum horizontal speed in a position-holding mode — the rest is margin for maneuvering and the return. Where the number comes from: returning into the wind needs an airspeed of about 1.5 × the wind (the same margin as in `des-sizing`), i.e. wind no more than 1 / 1.5 ≈ 67 % of maximum speed; 50–60 % leaves extra margin for a gust stronger than forecast. Check against the log: the mean tilt and throttle when hovering in wind; throttle above 64–71 % means T/W below 2, no margin for any class, and for a 5–7" 60 % is already a reason to be wary (the bands by class — in `f-physics`, “Hover throttle”).
 - **Plane.** The wind must be noticeably below the cruise speed: with 15 m/s of wind and an 18 m/s cruise, the ground speed into the wind is 3 m/s, and the return will take six times longer.
 - **Route planning.** Fly out into the wind, come back downwind: on the way back, when the battery is weaker, the wind helps. Calculate the return time from the ground speed into the wind if the route is the reverse.
 
@@ -41,7 +41,7 @@ Half of all “unexplained” aircraft losses are weather that nobody calculated
 ### Density altitude
 A propeller's thrust is proportional to the air density ρ, and the power needed to hover at the same thrust — to 1/√ρ (from the momentum theory of the propeller, the “Propeller aerodynamics” module). Density falls with altitude and with temperature.
 - **Density altitude** — the altitude in the standard atmosphere (ISA: 15 °C and 1013.25 hPa at sea level, −6.5 °C per km) at which the density is the same as now. Estimate: density altitude ≈ pressure altitude + ~36 m for every °C above the ISA temperature at that altitude.
-- **Example.** A site at 2000 m, +30 °C. The ISA temperature at 2000 m is +2 °C, a deviation of +28 °C → density altitude ≈ 2000 + 28·36 ≈ 3000 m. Density is ~74 % of sea level: maximum thrust drops to ~74 %, hover power grows by ~16 %, flight time drops by about the same, and a 2:1 thrust-to-weight ratio turns into ~1.5:1.
+- **Example.** A site at 2000 m, +30 °C. The ISA temperature at 2000 m is +2 °C, a deviation of +28 °C → density altitude ≈ 2000 + 28·36 ≈ 3000 m. Density is ~74 % of sea level: thrust at the same RPM drops to ~74 % (maximum thrust a little less, since the unloaded prop spins faster), hover power grows by ~16 %, flight time drops by about the same, and a 2:1 thrust-to-weight ratio turns into ~1.5:1.
 - **What to do.** Recalculate the thrust-to-weight ratio and flight time, less payload, props with more pitch or diameter (if the motors and ESCs allow it current-wise), a larger battery margin.
 
 {{diagram:chart-density-altitude|Maximum thrust and hover power versus density altitude (ISA): at 3000 m thrust is ~74 %, hover power ~116 %.}}
@@ -53,7 +53,7 @@ A propeller's thrust is proportional to the air density ρ, and the power needed
 - Mechanics and electronics: thickened grease, brittle plastic, condensation when you bring a cold aircraft into the warmth — let it warm up in a closed case before powering it on.
 
 ### Icing
-- Conditions: visible moisture (fog, drizzle, clouds, wet snow) and a temperature from roughly +2 to −10 °C; the most dangerous is supercooled drizzle and fog around 0 °C.
+- Conditions: visible moisture (fog, drizzle, clouds, wet snow) and a temperature from roughly +2 to −20 °C, most severe from 0 to −10 °C; the most dangerous is supercooled drizzle and fog around 0 °C.
 - Ice on the props builds up within minutes: thrust drops, vibration grows, the props become unbalanced; on a plane — the stall speed rises. Small UAVs without anti-icing systems do not fly in such conditions.
 - The sign in a report: a temperature/dew point spread of 0–2 °C at a negative or near-zero temperature — fog and icing are likely.
 

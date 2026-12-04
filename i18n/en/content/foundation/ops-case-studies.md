@@ -19,7 +19,7 @@ related:
 next:
   - diag-troubleshooting
 source: content/foundation/ops-case-studies.md
-source_hash: 40ce13f89b55
+source_hash: e900c848f107
 ---
 
 ## summary
@@ -49,7 +49,7 @@ Distinguish three types of cause: **hardware failure** (a part broke), **configu
 
 **Consequences.** Impact energy ≈ 118 J without cargo (above the 80 J accepted as the threshold of serious injury). The delivery program was suspended. Seven safety recommendations.
 
-**Fixes (actual).** `EK2_IMU_MASK = 3` (two healthy IMUs + the ability to isolate), a check of both EKF lanes at arming, a second safety line and a redesigned attachment, a 100 dB siren, a log analysis tool, a parachute compliant with ASTM F3322, maximum speed reduced from 20 to 16 m/s. Board recommendation No. 591: pursue a redundant propulsion concept (the analysis noted that configurations with 6 or more motors have a significantly lower probability of failure).
+**Fixes (actual).** `EK2_IMU_MASK = 3` (IMU1 and IMU2, the default; Matternet changed it from 5, which excludes the IMU that diverged; the manufacturer's service bulletin recommended 7, three lanes), a check of both EKF lanes at arming, a second safety line and a redesigned attachment, a 100 dB siren, a log analysis tool, a parachute compliant with ASTM F3322, maximum speed reduced from 20 to 16 m/s. Board recommendation No. 591: pursue a redundant propulsion concept (the analysis noted that configurations with 6 or more motors have a significantly lower probability of failure).
 
 **Line for your checklist:** “Vibration on each IMU in the log is checked after every mechanical change; the behavior on an EKF failsafe is known and tested in SITL”.
 
@@ -67,7 +67,7 @@ Distinguish three types of cause: **hardware failure** (a part broke), **configu
 **Line for your checklist:** “The failsafe is tested by switching off the radio on the ground without props before the first flight of every new configuration; the black box is enabled”.
 
 ### Case 3. Freefly Alta X, Henley-on-Thames, 29 June 2022 (AAIB, bulletin 01/2023)
-**Context.** Commercial video filming of a regatta, a 28 kg multirotor (MTOW 34.9) on two 12S LiPos, full charge 50.4 V. The 21st flight of the day, the 6th on this battery set, while the intention was to change them every three flights.
+**Context.** Commercial video filming of a regatta, a 28 kg multirotor (MTOW 34.9 kg) on two 12S LiPos, full charge 50.4 V. The 21st flight of the day, the 6th on this battery set, while the intention was to change them every three flights.
 
 **Sequence.** At ~50 m the low-voltage warning triggered. During the return the voltage kept falling, controlled flight was lost; the aircraft, almost in free fall (≈ 30 m/s), hit a boat on the river. No one was hurt; impact energy ≈ 13,700 J (AAIB estimate; ½·28·30² ≈ 12,600 J, 13,700 J corresponds to ~31 m/s — a free fall from 50 m) — the board noted that an impact on a person would have been fatal. **No logs** — the aircraft was not recovered.
 

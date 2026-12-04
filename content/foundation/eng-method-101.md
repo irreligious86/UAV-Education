@@ -41,7 +41,7 @@ next:
 | R-04 | Видео и RC не теряются до 1 км на высоте 50 м | LQ > 70%, видео без срывов | Полевой тест с записью |
 | R-05 | Взлётная масса ≤ 900 г | весы | Взвешивание |
 
-Почему у R-02 такой критерий: при T/W 2.5 доля тяги на висении — 1 / 2.5 = 0.40, а газ из-за нелинейности тяги — 56–63 % (кривая 0.65 и квадрат, таблица «Газ висения» в `f-physics`). Критерий «газ ≤ 40 %» требовал бы T/W 4.1–6.25 и проваливался бы при выполненном требовании; 63 % = √(1 / 2.5) — верхняя граница для T/W 2.5.
+Почему у R-02 такой критерий: при T/W 2.5 доля тяги на висении — 1 / 2.5 = 0.40, а газ из-за нелинейности тяги — 55–63 % (кривая 0.65 и квадрат, таблица «Газ висения» в `f-physics`). Критерий «газ ≤ 40 %» требовал бы T/W 4.1–6.25 и проваливался бы при выполненном требовании; 63 % = √(1 / 2.5) — верхняя граница для T/W 2.5.
 
 Правила: измеримо («быстрый» — не требование, «разгон до 15 м/с за 3 с» — требование); одно требование — одна проверка; требования безопасности и законности — отдельной группой (S-xx); источник каждого числа указан.
 
@@ -323,7 +323,7 @@ next experiment: all four motors AND at 14.0 V          -> U(k=2) = 0.079, lower
 - JCGM 100:2008 — Evaluation of measurement data: Guide to the expression of uncertainty in measurement (GUM) | https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf | primary | A
 - JCGM 106:2012 — The role of measurement uncertainty in conformity assessment (guard bands) | https://www.bipm.org/documents/20126/2071204/JCGM_106_2012_E.pdf | primary | A
 - NIST Technical Note 1297 — Guidelines for evaluating and expressing the uncertainty of NIST measurement results | https://www.nist.gov/pml/nist-technical-note-1297 | primary | A
-- Log Analysis and Tuning Workflow — ArduPilot (example of evidence-based tuning) | https://ardupilot.org/copter/docs/common-diagnosing-problems-using-logs.html | primary | A
+- Diagnosing problems using logs — ArduPilot (example of evidence-based diagnosis) | https://ardupilot.org/copter/docs/common-diagnosing-problems-using-logs.html | primary | A
 
 ## checklist
 - Репозиторий инженерной папки создан

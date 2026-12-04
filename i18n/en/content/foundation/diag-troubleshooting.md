@@ -19,7 +19,7 @@ related:
 next:
   - bf-blackbox
 source: content/foundation/diag-troubleshooting.md
-source_hash: 2ad6a45d8ff4
+source_hash: 9ea99e3e6c29
 ---
 
 ## summary
@@ -38,7 +38,7 @@ Read the reason: Betaflight CLI → `status` → `Arming disable flags: ...`. Th
 - **RXLOSS / RX_FAILSAFE** — the receiver provides no channels. → The port and protocol (UART, CRSF/SBUS, inversion for SBUS on F4), the bind, receiver power (5 V with a multimeter), the Receiver tab — do the channels move.
 - **THROTTLE** — throttle above minimum. → Stick calibration in the radio, `min_check`, channel reversal.
 - **ANGLE** — the aircraft is tilted more than `small_angle`. → The surface, accelerometer calibration.
-- **CALIBRATING / ACC_CALIBRATION / NOGYRO** — the gyro is not calibrated or not found. → Keep it still at power-up; NOGYRO — a hardware problem or the wrong firmware target.
+- **CALIB / NO_ACC_CAL / NOGYRO** — three different causes. CALIB: the gyro is calibrating → keep it still at power-up. NO_ACC_CAL: the accelerometer was never calibrated → calibrate it on a level surface. NOGYRO: the gyro is not found → a hardware problem or the wrong firmware target.
 - **ARM_SWITCH** — the arm switch was on when power was applied. → Switch it off, then on.
 - **MSP / CLI / CMS_MENU** — the configurator is connected or the OSD menu is open. → Disconnect USB, exit the menu.
 - **NOPREARM** — a prearm mode is configured but not activated.
@@ -72,7 +72,7 @@ Disconnect immediately. From then on — only through a smoke stopper (a bulb/li
 - **The bulb glows dimly, the aircraft works** — normal (the capacitor charging current and the BEC running).
 - **A smell, but the bulb did not light up** — a component burned earlier; check the BEC voltages (5 V at the output?), the chip temperatures with a finger after a short power-up, visible damage under a magnifier.
 - **The ESC burned on the first connection** → polarity, a voltage above the rating (6S on a 4S ESC), phases shorted to ground (a screw), a solder bridge between a phase and power.
-- **It burned after reflashing the ESC** → wrong target/settings, a rare case; but 90% of “it burned after flashing” is a coincidence with new soldering.
+- **It burned after reflashing the ESC** → wrong target/settings, a rare case; but most cases of “it burned after flashing” coincide with new soldering (course observation).
 
 ### Tree 5. Loses link or video
 - **Failsafe at short range** → LQ and RSSI in the OSD: low RSSI — the antenna (soldering, the U.FL connector, under carbon), TX power, the binding phrase; low LQ with normal RSSI — interference near the receiver (VTX, buck converter, companion). → A range test on the ground (see antennas).
@@ -100,18 +100,18 @@ The aircraft disarmed, switched off or flew the wrong way. In the air the recove
 | Betaflight 2025.12 | Blackbox: the disarm event carries a reason code (`flightLogDisarmReason_e` in `fc/core.h`): 0 ARMING_DISABLED, 1 FAILSAFE, 2 THROTTLE_TIMEOUT, 3 STICKS, 4 SWITCH, 5 CRASH_PROTECTION, 6 RUNAWAY_TAKEOFF, 7 GPS_RESCUE, 8 SERIAL_COMMAND, 9 LANDING, 10 CRASHFLIP | `failsafePhase`, `rssi`, `vbatLatest`, `eRPM[n]`, `motor[n]` in the last seconds |
 | ArduPilot 4.7 | DataFlash: `ARM` with `ArmState` = 0 and the `Method` field (2 switch, 7 battery failsafe, 12 crash check, 13 landing, 16 radio failsafe, 17 the `DISARM_DELAY` delay, 24 EKF failsafe); `ERR` with `Subsys`/`ECode` | `MODE.Rsn` (who changed the mode), `EV`, `MSG`, `POWR.VCC`, `BAT`, `XKF4`, `VIBE` |
 | INAV 9.1 | the OSD statistics screen after disarming: the `DISARMED BY` line (TIMEOUT, STICKS, SWITCH, FAILSAFE, NAV SYS, LANDING); the Blackbox ends with the line `End of log (disarm reason:N)` — 1 TIMEOUT, 2 STICKS, 4 SWITCH, 6 FAILSAFE, 7 NAVIGATION, 8 LANDING | voltage, RSSI, navigation state before the end of the log |
-| PX4 1.17 | ULog, the `vehicle_status` topic: `latest_disarming_reason` (1 sticks, 2 switch, 7 auto-disarm after landing, 8 auto-disarm before takeoff, 9 kill switch, 10 lockdown, 11 failure detector), the `failsafe` flag, `failure_detector_status` | Flight Review: power, vibration, position estimate |
+| PX4 1.18 | ULog, the `vehicle_status` topic: `latest_disarming_reason` (1 stick gesture, 2 RC switch, 3/4 command, 5 mission start, 6 landing, 7 preflight inaction, 8 kill switch, 13 RC button, 14 failsafe), the `failsafe` flag, `failure_detector_status` | Flight Review: power, vibration, position estimate |
 
 **Step 2. The log cuts off in the air without a disarm event** → the firmware did not disarm; power was lost or the flight controller rebooted (brownout). → The battery connector and its soldering, a sag in `vbatLatest`/`BAT.Volt` before the cutoff, `POWR.VCC` (ArduPilot), the BEC and the capacitor — the power branch from tree 3. A battery that came off gives the same picture: check the strap and the battery pad.
 
 **Step 3. The reason is recorded — branches by reason.**
 - **Failsafe** (Betaflight 1 FAILSAFE; ArduPilot `ERR` Subsys 5 and `Method` 16; INAV FAILSAFE). → The aircraft did what it was configured to do: `failsafe_procedure = DROP` in Betaflight means a fall; in PX4 `NAV_RCL_ACT` = 6 — disarm, 5 — flight termination (default 2, return). Why the link was lost — tree 5; what should happen on loss — the failsafe modules for your firmware.
-- **Switch or sticks** (Betaflight 4 SWITCH / 3 STICKS; ArduPilot `Method` 2; INAV SWITCH; PX4 2 or 9). → The arm or kill switch was bumped. In PX4, after the kill switch is engaged, disarm follows after 5 s (hard-coded in 1.18; before 1.18 — `COM_KILL_DISARM`). → Move the arm switch to a two-position switch with a lock, check in `RCIN`/`rcCommand` whether the channel “chatters”.
-- **Runaway takeoff protection and the crash detector.** Betaflight 6 RUNAWAY_TAKEOFF — in the first seconds after liftoff: motor order and direction, props, board orientation (tree 2, the `bf-arming-safety` module); 5 CRASH_PROTECTION — `crash_recovery = DISARM` triggered, or the impact detector during GPS Rescue. ArduPilot `ERR` Subsys 12 (`ECode` 1 — crash, 2 — loss of control) and `Method` 12: crash check disarms when the angle error stays above 30° for about 2 s (enabled by `FS_CRASH_CHECK`); Subsys 25 — the thrust loss check. PX4 11 FAILURE_DETECTOR / 10 LOCKDOWN: roll or pitch greater than `FD_FAIL_R`/`FD_FAIL_P` (60°) for longer than `FD_FAIL_R_TTRI`/`FD_FAIL_P_TTRI` (0.3 s); in the first 3 s after takeoff (hard-coded in 1.18; before 1.18 — `COM_LKDOWN_TKO`) this is a disarm (in Acro this check is not performed), after that — flight termination if `CBRK_FLIGHTTERM` = 0. → The detector is a consequence. The cause is earlier in the log: a motor or ESC failure, desync, a thrown prop, motor saturation.
+- **Switch or sticks** (Betaflight 4 SWITCH / 3 STICKS; ArduPilot `Method` 2; INAV SWITCH; PX4 2 or 8). → The arm or kill switch was bumped. In PX4, after the kill switch is engaged, disarm follows after 5 s (hard-coded in 1.18; before 1.18 — `COM_KILL_DISARM`). → Move the arm switch to a two-position switch with a lock, check in `RCIN`/`rcCommand` whether the channel “chatters”.
+- **Runaway takeoff protection and the crash detector.** Betaflight 6 RUNAWAY_TAKEOFF — in the first seconds after liftoff: motor order and direction, props, board orientation (tree 2, the `bf-arming-safety` module); 5 CRASH_PROTECTION — `crash_recovery = DISARM` triggered, or the impact detector during GPS Rescue. ArduPilot `ERR` Subsys 12 (`ECode` 1 — crash, 2 — loss of control) and `Method` 12: crash check disarms when the angle error stays above 30° for about 2 s (enabled by `FS_CRASH_CHECK`); Subsys 25 — the thrust loss check. PX4 14 FAILSAFE with roll or pitch flags set in `failure_detector_status` (there is no separate failure-detector disarm reason): roll or pitch greater than `FD_FAIL_R`/`FD_FAIL_P` (60°) for longer than `FD_FAIL_R_TTRI`/`FD_FAIL_P_TTRI` (0.3 s); in the first 3 s after arming plus the spool-up time (hard-coded in 1.18; before 1.18 — `COM_LKDOWN_TKO`) this is a disarm (in Acro this check is not performed), after that — flight termination if `CBRK_FLIGHTTERM` = 0. → The detector is a consequence. The cause is earlier in the log: a motor or ESC failure, desync, a thrown prop, motor saturation.
 - **Desync or motor failure** → an `eRPM` dip on one motor, that motor's output going to maximum, a flip. The desync branch from tree 3.
 - **EKF failsafe (ArduPilot)** → `ERR` Subsys 16 with `ECode` 2 (bad variance), then Subsys 17. The action is set by `FS_EKF_ACTION` (1 — Land if the mode requires position; 2 — AltHold; 3 — Land from any mode), the threshold — `FS_EKF_THRESH` (0.8 by default). → `XKF4`: which variance grew — compass (`SM`), position/velocity (`SP`, `SV`) or height (`SH`); `VIBE` and clipping.
 - **GPS glitch and flyaway** → ArduPilot `ERR` Subsys 11 with `ECode` 2; “toilet bowling” in Loiter/PosHold — the compass: interference from power wires or a wrong orientation. Betaflight 7 GPS_RESCUE — Rescue disarmed by itself on hitting the ground. INAV NAV SYS — a disarm from navigation. → The satellite count and HDOP before the event, the position of the GPS module and compass, the module's power.
-- **Auto-disarm** (Betaflight 2 THROTTLE_TIMEOUT — `MOTOR_STOP` with `auto_disarm_delay`, 9 LANDING — a disarm on the jolt of touchdown, threshold `landing_disarm_threshold`; ArduPilot `Method` 17 or 13; PX4 7 or 8 — `COM_DISARM_LAND` 2 s, `COM_DISARM_PRFLT` 10 s). → The firmware decided the aircraft was on the ground: zero throttle during a descent, a hard touchdown, a long pause after arming.
+- **Auto-disarm** (Betaflight 2 THROTTLE_TIMEOUT — `MOTOR_STOP` with `auto_disarm_delay`, 9 LANDING — a disarm on the jolt of touchdown, threshold `landing_disarm_threshold`; ArduPilot `Method` 17 or 13; PX4 6 or 7 — `COM_DISARM_LAND` 2 s, `COM_DISARM_PRFLT` 10 s). → The firmware decided the aircraft was on the ground: zero throttle during a descent, a hard touchdown, a long pause after arming.
 
 {{diagram:inair-disarm-tree|Tree 6 as a diagram: first — is there a disarm event in the log; if not — look at power, if yes — follow the branch for the reason, and treat a triggered crash detector as a consequence.}}
 
@@ -206,8 +206,8 @@ Self-check: the lab is done when each of the three faults has a table of steps, 
 - ArduPilot Copter-4.7.2 — AP_Arming.h, the Method field of the ARM message (accessed 2026-11-17) | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.2/libraries/AP_Arming/AP_Arming.h | primary | A
 - ArduPilot Copter-4.7.2 — crash_check.cpp, crash check conditions (accessed 2026-11-17) | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.2/ArduCopter/crash_check.cpp | primary | A
 - INAV 9.1.0 — fc/fc_core.h, disarmReason_t (accessed 2026-11-17) | https://raw.githubusercontent.com/iNavFlight/inav/9.1.0/src/main/fc/fc_core.h | primary | A
-- PX4 v1.17.0 — VehicleStatus.msg, disarm reasons (accessed 2026-11-17) | https://raw.githubusercontent.com/PX4/PX4-Autopilot/v1.17.0/msg/versioned/VehicleStatus.msg | primary | A
-- PX4 v1.17.0 — Failure Detector parameters (accessed 2026-11-17) | https://raw.githubusercontent.com/PX4/PX4-Autopilot/v1.17.0/src/modules/commander/failure_detector/failure_detector_params.c | primary | A
+- PX4 v1.18.0 — VehicleStatus.msg, disarm reasons (accessed 2026-12-04) | https://raw.githubusercontent.com/PX4/PX4-Autopilot/v1.18.0/msg/versioned/VehicleStatus.msg | primary | A
+- PX4 v1.18.0 — Failure Detector parameters (accessed 2026-12-04) | https://raw.githubusercontent.com/PX4/PX4-Autopilot/v1.18.0/src/modules/commander/failure_detector/failure_detector_params.yaml | primary | A
 - DJI O4 Air Unit Series — User Manual v1.0 (binding, firmware, overheating, power; accessed 2026-11-17) | https://hobbydrone.cz/user/related_files/dji_o4_air_unit_series_user_manual_v1_en.pdf | primary | B
 
 ## checklist

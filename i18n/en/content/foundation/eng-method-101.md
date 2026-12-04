@@ -22,7 +22,7 @@ related:
 next:
   - tools-overview
 source: content/foundation/eng-method-101.md
-source_hash: 04169a629f66
+source_hash: cb4b78c43497
 ---
 
 ## summary
@@ -43,7 +43,7 @@ A requirement is a statement of what the aircraft must do that can be **verified
 | R-04 | Video and RC are not lost up to 1 km at an altitude of 50 m | LQ > 70%, video without dropouts | A field test with recording |
 | R-05 | Takeoff mass ≤ 900 g | scales | Weighing |
 
-Why R-02 has this criterion: at T/W 2.5 the thrust fraction in hover is 1 / 2.5 = 0.40, while the throttle, because thrust is nonlinear, is 56–63 % (the 0.65 curve and the square law, the “Hover throttle” table in `f-physics`). A “throttle ≤ 40 %” criterion would require T/W 4.1–6.25 and would fail even when the requirement is met; 63 % = √(1 / 2.5) is the upper bound for T/W 2.5.
+Why R-02 has this criterion: at T/W 2.5 the thrust fraction in hover is 1 / 2.5 = 0.40, while the throttle, because thrust is nonlinear, is 55–63 % (the 0.65 curve and the square law, the “Hover throttle” table in `f-physics`). A “throttle ≤ 40 %” criterion would require T/W 4.1–6.25 and would fail even when the requirement is met; 63 % = √(1 / 2.5) is the upper bound for T/W 2.5.
 
 Rules: measurable (“fast” is not a requirement, “accelerates to 15 m/s in 3 s” is); one requirement — one verification; safety and legal requirements — in a separate group (S-xx); the source of every number is stated.
 
@@ -325,7 +325,7 @@ Self-check: the lab is done when git holds requirements with IDs (8 or more), an
 - JCGM 100:2008 — Evaluation of measurement data: Guide to the expression of uncertainty in measurement (GUM) | https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf | primary | A
 - JCGM 106:2012 — The role of measurement uncertainty in conformity assessment (guard bands) | https://www.bipm.org/documents/20126/2071204/JCGM_106_2012_E.pdf | primary | A
 - NIST Technical Note 1297 — Guidelines for evaluating and expressing the uncertainty of NIST measurement results | https://www.nist.gov/pml/nist-technical-note-1297 | primary | A
-- Log Analysis and Tuning Workflow — ArduPilot (example of evidence-based tuning) | https://ardupilot.org/copter/docs/common-diagnosing-problems-using-logs.html | primary | A
+- Diagnosing problems using logs — ArduPilot (example of evidence-based diagnosis) | https://ardupilot.org/copter/docs/common-diagnosing-problems-using-logs.html | primary | A
 
 ## checklist
 - The engineering folder repository is created
