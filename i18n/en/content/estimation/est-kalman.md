@@ -18,7 +18,7 @@ related:
 next:
   - est-gnss
 source: content/estimation/est-kalman.md
-source_hash: 347d5b0ab327
+source_hash: a286551774ec
 ---
 
 ## summary
@@ -47,20 +47,20 @@ The altitude is unknown: x = 0 m, P = 4 m² (σ = 2 m, "roughly, give or take tw
 The point: K dropped from 0.8 to 0.47 by itself, because the estimate became more precise. After a dozen measurements K will be ~0.1–0.3 and will stop falling: Q "pumps up" the uncertainty every step and R keeps it from reaching zero, so an equilibrium sets in. You can see this in the chart below.
 
 ### Where the scalar model stops working
-The scalar filter is exact only when one number describes the state, the model predicts that number by itself, and the sensor measures it directly with white noise of known variance. Each of these breaks in a vehicle:
-- **The state changes through a quantity you do not measure.** Altitude changes through vertical speed, and the baro sees only altitude. A scalar filter can only declare the change as process noise Q: a small Q makes it lag every climb, a large Q makes it repeat the baro noise. The fix is to put the speed into the state.
+The scalar filter is optimal only when one number describes the state, the model predicts that number by itself (or gets what drives it as a known input), the model and the sensor are linear, and the sensor measures the state directly with white Gaussian noise of known variance. Each of these breaks in a vehicle:
+- **The state changes through a quantity you do not measure.** Altitude changes through vertical speed, and the baro sees only altitude. Unless the speed comes in as a known input (as in the worked example above, x + v·Δt), a scalar filter can only declare the change as process noise Q: a small Q makes it lag every climb, a large Q makes it repeat the baro noise. The fix is to put the speed into the state.
 - **Errors are correlated.** After a prediction, an altitude error and a speed error are linked (too high a speed now means too high an altitude later). A single variance P cannot store that link; a covariance matrix can, and that link is what lets a measurement of one quantity correct the other.
-- **The sensor has a bias or a nonlinear relation to the state.** A bias that is not a state shows up as a constant innovation (the filter "argues" with the sensor forever); a nonlinear f or h (attitude, a GPS position from a rotating body) needs linearization, which is the EKF.
+- **The sensor has a bias or a nonlinear relation to the state.** A bias that is not a state either goes unnoticed (one sensor and nothing else: the estimate simply inherits it) or, when another source disagrees, shows up as innovations of one sign (the filter "argues" with the sensor forever); a nonlinear f or h (attitude, a GPS position from a rotating body) needs linearization, which is the EKF.
 - **Noise is not white.** Vibration and prop wash are correlated in time; the filter treats them as independent samples and becomes overconfident. This is handled by a larger R, by notch filtering before the filter, or by modelling the disturbance as a state.
 
 ### Two states: height and vertical speed
 State x = [h, v]ᵀ, covariance P is a 2×2 matrix: the variances of h and v on the diagonal, their covariance off it. Model "constant speed plus an unknown acceleration a with variance σa²", time step Δt:
-- **Transition matrix** F = [[1, Δt], [0, 1]]: h⁻ = h + v·Δt, v⁻ = v. If the accelerometer is used as an input u, add B·u with B = [Δt²/2, Δt]ᵀ (practice step 1 does this, with a bias as a third state).
-- **Process noise** Q = G·Gᵀ·σa² with G = [Δt²/2, Δt]ᵀ, that is Q = σa²·[[Δt⁴/4, Δt³/2], [Δt³/2, Δt²]]: an unknown constant acceleration during one step moves h by a·Δt²/2 and v by a·Δt, so the noise enters both states, correlated (the discrete white-noise acceleration model).
+- **Transition matrix** F = [[1, Δt], [0, 1]]: h⁻ = h + v·Δt, v⁻ = v. If the accelerometer is used as an input u, add B·u with B = [Δt²/2, Δt]ᵀ (practice step 1 uses this B, with a simpler diagonal Q and a bias as a third state).
+- **Process noise** Q = G·Gᵀ·σa² with G = [Δt²/2, Δt]ᵀ, that is Q = σa²·[[Δt⁴/4, Δt³/2], [Δt³/2, Δt²]]: an unknown constant acceleration during one step moves h by a·Δt²/2 and v by a·Δt, so the noise enters both states, correlated (the discrete white-noise acceleration model, also called piecewise white noise; the continuous-time model gives a different Q).
 - **Measurement matrix** H = [1, 0]: the baro measures h and nothing else.
 - **Predict:** x⁻ = F·x, P⁻ = F·P·Fᵀ + Q. **Update:** y = z − H·x⁻, S = H·P⁻·Hᵀ + R, K = P⁻·Hᵀ / S (now a 2-vector), x = x⁻ + K·y, P = (I − K·H)·P⁻.
 
-One step by hand, Δt = 1 s, Q = 0, R = 1 m²: x = [0, 0], P = diag(1, 1). Prediction: P⁻ = F·P·Fᵀ = [[2, 1], [1, 1]]; the off-diagonal 1 appeared by itself, because an unknown speed has already moved the altitude. A baro reading z = 2 m arrives: S = 2 + 1 = 3, K = [2/3, 1/3], y = 2, x = [**1.33 m**, **0.67 m/s**], P = [[0.67, 0.33], [0.33, 0.67]]. The speed was never measured, yet its estimate moved and its variance fell from 1 to 0.67: the baro corrected it through the covariance. This is observability at work (speed is observable from a series of altitude readings), and in EKF3 the same mechanism lets GPS position correct velocity and the baro correct the Z accelerometer bias.
+One step by hand, Δt = 1 s, Q = 0, R = 1 m²: x = [0, 0], P = diag(1, 1). Prediction: P⁻ = F·P·Fᵀ = [[2, 1], [1, 1]]; the off-diagonal 1 appeared by itself, because an unknown speed has already moved the altitude. A baro reading z = 2 m arrives: S = 2 + 1 = 3, K = [2/3, 1/3], y = 2, x = [**1.33 m**, **0.67 m/s**], P = [[0.67, 0.33], [0.33, 0.67]]. The speed was never measured, yet its estimate moved and its variance fell from 1 to 0.67: the baro corrected it through the covariance. This is observability at work (speed is observable from a series of altitude readings), and in EKF3 the same mechanism lets GPS position correct velocity (EKF3 also fuses GPS velocity directly) and the baro correct the Z accelerometer bias.
 
 The same filter on a synthetic 10 Hz baro (σ = 0.3 m) during a climb at 2 m/s, a hover and a descent, σa = 1 m/s², with no accelerometer at all:
 ```python
@@ -86,7 +86,7 @@ print("climb 3-10 s: v estimate mean", est[w, 1].mean().round(2), "m/s, rms v er
 print("rms h error:", np.sqrt(np.mean((est[:, 0] - h_true) ** 2)).round(3), "m (baro noise 0.3 m)")
 print("after the stop at 10 s, v estimate falls below 1 m/s after", round(t[(t >= 10) & (est[:, 1] < 1.0)][0] - 10, 1), "s")
 ```
-Output (NumPy, `seed=0`): `steady gain K: [0.227 0.293]`, `climb 3-10 s: v estimate mean 2.01 m/s, rms v error 0.15`, `rms h error: 0.134 m (baro noise 0.3 m)`, `after the stop at 10 s, v estimate falls below 1 m/s after 0.6 s`. The gain settles at a constant pair: 0.23 of each altitude innovation goes into h, and v changes by 0.29 m/s per meter of innovation. The speed comes out of a sensor that does not measure speed, and the altitude error is less than half the baro noise. The 0.6 s lag after the stop is the price of σa = 1: the model does not know about the stop and learns it only from the following baro readings. With an accelerometer as an input (practice step 1) this lag almost disappears.
+Output (NumPy, `seed=0`): `steady gain K: [0.227 0.293]`, `climb 3-10 s: v estimate mean 2.01 m/s, rms v error 0.15`, `rms h error: 0.134 m (baro noise 0.3 m)`, `after the stop at 10 s, v estimate falls below 1 m/s after 0.6 s`. The gain settles at a constant pair that depends only on σa, R and Δt, not on the data: 0.23 of each altitude innovation goes into h, and v changes by 0.29 m/s per meter of innovation. The speed comes out of a sensor that does not measure speed, and the altitude error is less than half the baro noise. The 0.6 s lag after the stop (0.6–0.8 s with other seeds; the altitude error briefly reaches about 0.4 m) is the price of σa = 1: the model does not know about the stop and learns it only from the following baro readings. With an accelerometer as an input (practice step 1) this lag almost disappears.
 
 ### Q and R: what they mean and how to tune them
 - **R** is the rated measurement noise: the barometer variance at rest, the σ² of the GPS position (it grows with HDOP). You can **measure** it: log on the ground, take the signal variance.
@@ -220,7 +220,7 @@ Take an ArduPilot log: `XKF4.SH` (the normalized height innovation) and `XKF3.IP
 - ArduPilot — EKF overview and lanes | https://ardupilot.org/copter/docs/common-apm-navigation-extended-kalman-filter-overview.html | primary | A
 - ArduPilot — EKF3 source (AP_NavEKF3, state vector and fusion) | https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_NavEKF3 | primary | A
 - PX4 — ECL EKF tuning (innovations, gates, noise parameters) | https://docs.px4.io/v1.17/en/advanced_config/tuning_the_ecl_ekf.html | primary | A
-- R. E. Kalman — A New Approach to Linear Filtering and Prediction Problems, Trans. ASME J. Basic Engineering 82(1), 1960 | https://doi.org/10.1115/1.3662552 | primary | A
+- R. E. Kalman — A New Approach to Linear Filtering and Prediction Problems, Trans. ASME J. Basic Engineering 82(1):35–45, 1960 | https://doi.org/10.1115/1.3662552 | primary | A
 - Welch, Bishop — An Introduction to the Kalman Filter (UNC TR 95-041) | https://www.cs.unc.edu/~welch/media/pdf/kalman_intro.pdf | secondary | A
 - R. Labbe — Kalman and Bayesian Filters in Python (open book, notebooks) | https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python | secondary | A
 
