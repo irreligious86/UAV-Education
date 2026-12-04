@@ -1,0 +1,20 @@
+# Briefing an agent
+
+Every agent gets a brief with these five parts. A vague brief costs more tokens than it saves.
+
+1. **Goal**: one sentence, the end result ("a list of wrong facts in these 6 lessons", not "look at the lessons").
+2. **Inputs**: exact file paths and line ranges; the sources to use (firmware tags, datasheets, URLs).
+3. **Limits**: read-only or not; what is out of scope; if a web fetch is blocked, report it, never work around it.
+4. **Output format**: a table (line, fragment, type, severity, evidence URL or file:line, exact fix), and a word limit.
+5. **Done when**: the condition that ends the work (every listed claim has a verdict).
+
+## Model and effort
+
+| Work | Model | Effort |
+|---|---|---|
+| Fact-check against firmware source, physics, datasheets; safety sweeps | the strongest available | high |
+| Fetch and compare a few web sources with given claims | a mid model (sonnet) | medium |
+| Mechanical edits from an exact list, counting, formatting | do it in the main run with a script | low |
+| Searching where something lives in the repository | Explore agent or grep | low |
+
+The main run itself lowers its effort for mechanical steps (publishing, ticking the plan, re-planning).

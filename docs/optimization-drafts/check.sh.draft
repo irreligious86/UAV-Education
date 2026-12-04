@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# One command for the checks every run needs (CLAUDE.md "Each run" step 3), so no run retypes them.
+#   tools/dev/check.sh        build + all checks + the browser end-to-end suites
+#   tools/dev/check.sh fast   build + all checks only
+# Prints one line per stage; full logs go to /tmp/uav-check/.
+set -uo pipefail
+cd "$(dirname "$0")/../.."
+L=/tmp/uav-check; mkdir -p "$L"; fail=0
+run() { local name=$1; shift; if "$@" > "$L/$name.log" 2>&1; then echo "ok   $name"; else echo "FAIL $name (see $L/$name.log)"; grep -m3 -E "::error|not ok|Error" "$L/$name.log"; fail=1; fi; }
+run publish python3 scripts/publish.py
+run pytest python3 -m pytest -q -p no:cacheprovider tests/py
+if [ "${1:-}" != "fast" ]; then
+  run node-unit node --test tests/js
+  pgrep -f "http.server 8765" > /dev/null || { python3 -m http.server 8765 > /dev/null 2>&1 & sleep 1; }
+  export NODE_PATH="$(npm root -g)"
+  for t in tests/e2e/*.e2e.js; do run "$(basename "$t" .e2e.js)" node "$t" http://localhost:8765; done
+fi
+[ $fail -eq 0 ] && echo "ALL CHECKS PASS" || { echo "SOME CHECKS FAILED"; exit 1; }

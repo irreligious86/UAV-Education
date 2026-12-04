@@ -1,0 +1,23 @@
+# UAV-Education: rules for every Claude run
+
+Kept short on purpose (Alex, 2026-12-04: «держи CLAUDE.md коротким»). Details live in the files named here;
+read them only when the step needs them.
+
+## Each run
+1. `git pull`. Read `docs/PLAN-INBOX.md` (Alex's notes win), then the top row of the queue in `docs/NEXT-STEPS.md`.
+2. Do that row and nothing else. Its "Done when" column is the end goal; stop when it holds.
+3. Check: `tools/dev/check.sh` (build, all checks, e2e) or `tools/dev/check.sh fast` (build and checks only).
+4. Commit and push only verified work. End by rewriting the queue in `NEXT-STEPS.md` (rules there).
+
+## Hard rules
+- Project files in English. Content: English from primary sources first, then Russian in the same change
+  (`CONTRIBUTING.md`). Ukrainian is frozen.
+- No secrets in the repository (service-role key, JWT secret, passwords, SMTP key). Never ask Alex to paste them in chat.
+- Do not touch Koss on the VPS. «Главное не поломать систему»: a server change ships as a script Alex runs.
+- No unrequested work: no refactors, renames or new features outside the row being done.
+- Agents one at a time; brief them with `docs/AGENT-BRIEF.md`.
+
+## Cheap first
+- A script before a model: build, checks, counts, diffs and recomputation go through `scripts/` and `tools/dev/`.
+- Pick the smallest model and effort that fits (`docs/AGENT-BRIEF.md`, "Model and effort").
+- Read the part of a file you need (grep, line ranges), not the whole file.

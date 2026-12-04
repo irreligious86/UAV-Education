@@ -7,7 +7,7 @@ with the slot number and commit; standing notes stay in "Standing".
 
 ## Open
 
-(none)
+- 2026-12-04 (Alex): token and workflow optimization plan saved in `docs/OPTIMIZATION-PLAN.md`; **do not adopt any item until Alex says which**.
 
 ## Standing
 
