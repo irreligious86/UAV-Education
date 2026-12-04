@@ -64,7 +64,7 @@ const LOCAL = "uav-student:progress:v1";
   assert.strictEqual(await p.isVisible("[data-progress-of]"), false, "a guest sees no progress bars");
   await p.goto(`${BASE}/pages/progress.html`, { waitUntil: "networkidle" });
   assert.strictEqual(await p.isVisible(".user-only"), false, "a guest's progress page only invites to sign in");
-  assert.ok(await p.isVisible(".guest-only"));
+  assert.ok(await p.isVisible(".site-main .guest-only"));
   await p.goto(`${BASE}/index.html`, { waitUntil: "networkidle" });
   ok("flag on: one header entry «Кабинет»; a guest sees no progress, the account page shows only the sign-in");
 
