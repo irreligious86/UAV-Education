@@ -102,6 +102,10 @@ const NOTES = "uav-student:notes:v1", MARKS = "uav-student:bookmarks:v1";
     await p.goto(`${BASE}/pages/progress.html#notes`, { waitUntil: "networkidle" });
     assert.strictEqual(await p.locator('[data-nb-list="bookmarks"] .nb-item').count(), 1, "one row per lesson");
     assert.strictEqual(await p.locator('[data-nb-list="bookmarks"] .nb-item .nb-sec').count(), 1, "its bookmarked section sits inside the row");
+    // the section is named as the lesson names it now, in the page's language, whatever text was saved with it
+    const secId = Object.keys(await ls(p, MARKS)).find((k) => !k.endsWith("#")).split("#")[1];
+    const nowName = await p.evaluate(async (id) => (await (await fetch("../api/v1/headings.json")).json())["bf-pid"][id], secId);
+    await p.waitForFunction((n) => document.querySelector('[data-nb-list="bookmarks"] .nb-sec a').textContent === n, nowName);
     assert.strictEqual(await p.locator('[data-nb-list="notes"] .nb-item').count(), 2);
     assert.ok((await p.locator('[data-nb-list="notes"] select option').count()) >= 2, "section filter lists the sections present");
     await p.fill('[data-nb-list="notes"] input[type=search]', "temperature");

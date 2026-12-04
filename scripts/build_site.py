@@ -1221,6 +1221,10 @@ def module_map_tag(model: dict) -> str:
     return f'\n    <script type="application/json" id="nb-modules">{data}</script>'
 
 
+HEADING_ID_RE = re.compile(r'<h[2-4] id="([^"]+)"[^>]*>(.*?)</h[2-4]>', re.S)
+HEADINGS: dict[str, dict[str, str]] = {}   # module id -> heading id -> text, for the language being built
+
+
 def acc_subnav(active: str) -> str:
     """Tabs of the account area («Кабинет»): the same row on the account, progress, exam and admin pages, so it is
     always clear where you are and how to get to the other parts (Alex, 2026-12-04). The admin tab is shown to
@@ -1813,6 +1817,7 @@ def write(path: Path, text: str) -> None:
 def build_language(code: str) -> dict:
     """Build one language tree: the source language at the repository root, others under /<dir>/."""
     i18n.set_lang(code)
+    HEADINGS.clear()
     out = ROOT / i18n.lang_dir() if i18n.lang_dir() else ROOT
     model = build_model()
     if out == ROOT:
@@ -1823,7 +1828,11 @@ def build_language(code: str) -> dict:
 
     write(out / "index.html", render_home(model))
     for m in model["modules"].values():
-        write(out / "m" / f"{m['id']}.html", render_module(m, model))
+        page = render_module(m, model)
+        write(out / "m" / f"{m['id']}.html", page)
+        heads = {i: re.sub(r"<[^>]+>", "", t).strip() for i, t in HEADING_ID_RE.findall(page)}
+        if heads:
+            HEADINGS[m["id"]] = heads
     for p in model["paths"]:
         write(out / "path" / f"{p['id']}.html", render_path(p, model))
     for g in model["groups"]:
@@ -1859,6 +1868,9 @@ def build_language(code: str) -> dict:
     write(out / "pages" / "exam.html", render_exam())
     write(out / "api" / "v1" / "grading.json", json.dumps(grading_meta(model), ensure_ascii=False, indent=2) + "\n")
     write(out / "api" / "v1" / "search.json", json.dumps(search_index(model), ensure_ascii=False) + "\n")
+    # section headings of every lesson in this language: lists of bookmarks and notes show a section by its
+    # current name in the page's language, not by the text saved with the bookmark (assets/notes.js)
+    write(out / "api" / "v1" / "headings.json", json.dumps(HEADINGS, ensure_ascii=False, separators=(",", ":")) + "\n")
     write(out / "api" / "v1" / "curriculum.json", json.dumps(api_payload(model), ensure_ascii=False, indent=2) + "\n")
     return model
 

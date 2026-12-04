@@ -293,6 +293,16 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     try { return JSON.parse(node.textContent) || {}; } catch (e) { return {}; }
   }
 
+  // section names in the page's language (api/v1/headings.json, built per language): a bookmark or a note keeps
+  // the heading text it was saved with, which may be in another language or outdated
+  var headings = null, headingsWait = null;
+  function loadHeadings() {
+    if (!headingsWait) headingsWait = fetch(base() + "api/v1/headings.json").then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (d) { headings = d || {}; }, function () { headings = {}; });
+    return headingsWait;
+  }
+  function sectionName(r) { return (headings && headings[r.m] && headings[r.m][r.a]) || r.label || r.a; }
+
   function renderList(box) {
     var kind = box.getAttribute("data-nb-list");
     var store = kind === "notes" ? UD.notes : UD.bookmarks;
@@ -367,9 +377,9 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
         var line = el("div", { class: "nb-item__secs" });
         secs.forEach(function (r) {
           var chip = el("span", { class: "nb-sec" });
-          chip.append(el("a", { href: base() + i.u + "#" + encodeURIComponent(r.a) }, r.label || r.a));
+          chip.append(el("a", { href: base() + i.u + "#" + encodeURIComponent(r.a) }, sectionName(r)));
           if (!compact) {
-            var x = el("button", { type: "button", class: "nb-sec__x", "aria-label": T("Убрать закладку") + " «" + (r.label || r.a) + "» — " + i.t }, "×");
+            var x = el("button", { type: "button", class: "nb-sec__x", "aria-label": T("Убрать закладку") + " «" + sectionName(r) + "» — " + i.t }, "×");
             x.addEventListener("click", function () { store.remove(r.m, r.a); draw(); });
             chip.append(x);
           }
@@ -391,7 +401,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       var head = el("div", { class: "nb-item__head" });
       var a = el("a", { href: base() + i.u + (r.a ? "#" + encodeURIComponent(r.a) : "") }, i.t);
       head.append(a);
-      if (r.a) head.append(el("span", { class: "gc-muted" }, " · " + (r.label || r.a)));
+      if (r.a) head.append(el("span", { class: "gc-muted" }, " · " + sectionName(r)));
       if (i.st && !compact) head.append(el("span", { class: "gc-tag sec-chip" }, i.st));
       head.append(el("span", { class: "gc-muted nb-when" }, when(r.at)));
       if (r.err && !compact) head.append(el("span", { class: "gc-tag", "data-state": "caution", title: r.err }, T("не на сервере")));
@@ -442,6 +452,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       return li;
     }
     draw();
+    if (store.list().some(function (r) { return r.a; })) loadHeadings().then(draw);
     document.addEventListener("uav-userdata", function (e) {
       if (e.detail && e.detail.what === "pulled" && !box.contains(document.activeElement)) draw();
     });

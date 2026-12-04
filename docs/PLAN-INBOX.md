@@ -13,6 +13,9 @@ with the slot number and commit; standing notes stay in "Standing".
 
 - 2026-12-03 (Alex): run one plan step every hour, not every 6 hours. Keep the hourly chain armed (two tasks ahead) at the start of each run.
 - 2026-12-04 (Alex): after every hourly step, re-plan the next hourly runs from the results so far and from these notes. The run executes the top row of `docs/NEXT-STEPS.md` and ends by rewriting that file (rules there).
+- 2026-12-04 (Alex): the command «автозапуск вне очереди» in chat means: run the top row of `docs/NEXT-STEPS.md` now, as an hourly run would (including the re-plan at the end); the hourly chain is not shifted.
+- 2026-12-04 (Alex): every midnight (Europe/Kyiv) an audit run: what was done in the day, what is planned, what lags; report in `docs/daily/YYYY-MM-DD.md`, NEXT-STEPS updated. Each audit run arms the next one («UAV plan: midnight audit»).
+- 2026-12-04 (Alex): the midnight audit is also sent to Alex by email (irreligious86@gmail.com, Gmail connector): a short summary in Russian with the link to the day's report in the repository. Nothing else is ever mailed without a new request.
 
 ## Done
 
