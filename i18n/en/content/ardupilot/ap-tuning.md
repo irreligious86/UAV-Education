@@ -20,7 +20,7 @@ related:
 next:
   - ap-safety-fs
 source: content/ardupilot/ap-tuning.md
-source_hash: c2281e5b8169
+source_hash: eebf33d16ce7
 ---
 
 ## summary
@@ -67,7 +67,7 @@ What it does: in AltHold or Loiter it commands a series of short twitches on one
 `sim_vehicle.py -v ArduCopter -f quad`: set the starting parameters for 10" props, run AutoTune on roll (`AUTOTUNE_AXES = 1`) in AltHold; look at `ATUN` in the log and at the final `ATC_RAT_RLL_*`. Repeat with `AUTOTUNE_AGGR = 0.05` and compare.
 
 ### Step 2. Notch in the field
-Pre-filter batch sampling → spectrum → frequency in hover → `INS_HNTCH_*` (ESC telemetry mode if you have telemetry) → post-filter batch sampling → before/after spectra with numbers in dB.
+Hover 30 s at 2–3 m in AltHold, nobody within 15 m (30 m for 7″ and larger): pre-filter batch sampling → spectrum → frequency in hover → `INS_HNTCH_*` (ESC telemetry mode if you have telemetry) → post-filter batch sampling → before/after spectra with numbers in dB.
 
 ### Step 3. QuikTune or manual
 Roll and pitch up to the first oscillation, then back off; check with the `RATE` log. Change one gain on the ground between flights, by no more than 10 % per step; fly in AltHold at 5–10 m with nobody within 15 m (30 m for 7″ and larger); at the first oscillation land at once and go back to the last value that did not oscillate.

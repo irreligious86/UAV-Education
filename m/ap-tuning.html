@@ -89,7 +89,7 @@
 <h4 id="shag-1-sitl" class="md-subheading">Шаг 1. SITL</h4>
 <p><code>sim_vehicle.py -v ArduCopter -f quad</code>: выставить стартовые параметры под 10&quot;, AUTOTUNE roll (<code>AUTOTUNE_AXES = 1</code>) в AltHold; посмотреть <code>ATUN</code> в логе, итоговые <code>ATC_RAT_RLL_*</code>. Повторить с <code>AUTOTUNE_AGGR = 0.05</code> — сравнить.</p>
 <h4 id="shag-2-notch-v-pole" class="md-subheading">Шаг 2. Notch в поле</h4>
-<p>Батч-сэмплинг до фильтров → спектр → частота на висении → <code>INS_HNTCH_*</code> (ESC-режим если есть телеметрия) → батч после фильтров → спектр до/после с числами в дБ.</p>
+<p>Висение 30 с на 2–3 м в AltHold, никого ближе 15 м (для 7″ и крупнее — 30 м): батч-сэмплинг до фильтров → спектр → частота на висении → <code>INS_HNTCH_*</code> (ESC-режим если есть телеметрия) → батч после фильтров → спектр до/после с числами в дБ.</p>
 <h4 id="shag-3-quiktune-ruchnoy" class="md-subheading">Шаг 3. QuikTune/ручной</h4>
 <p>Roll-pitch до первого звона, откат; лог <code>RATE</code> — проверка. Один коэффициент меняется на земле между полётами, не больше чем на 10 % за шаг; полёт в AltHold на 5–10 м, никого ближе 15 м (для 7″ и крупнее — 30 м); при первом звоне — сразу посадка и возврат к последнему значению без звона.</p>
 <h4 id="shag-4-autotune-v-pole" class="md-subheading">Шаг 4. AUTOTUNE в поле</h4>

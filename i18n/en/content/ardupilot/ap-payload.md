@@ -28,7 +28,7 @@ related:
 next:
   - per-mapping
 source: content/ardupilot/ap-payload.md
-source_hash: dea5e4a3d8b3
+source_hash: 6aabd948cef6
 ---
 
 ## summary
@@ -390,7 +390,7 @@ The propellers are off for the whole check. The servos and loads are powered fro
 4. Power-cycle the flight controller with the transmitter in both switch positions: write down what the gripper does at boot and on the first receiver frame.
 5. The gimbal: measure the pulse on the output at two angles and compare it with the formula of step 1; tilt the vehicle and make sure the compensation goes the right way.
 6. The camera: ten triggers from switch 9, and record a short log. Without a feedback pin it has 10 `CAM` records; with the pin, 10 `TRIG` and 10 `CAM`. Compare with the number of files on the card.
-7. The first release in flight is from a height of 2–3 m over soft ground, in a mode with altitude hold, with no people nearby.
+7. The first release in flight is from a height of 2–3 m over soft ground, in a mode with altitude hold, with nobody within 15 m (30 m for 7″ and larger) and nobody under the drop point, released only after a 10 s steady hover. Abort: if the load does not come off or swings, do not try again in the air; land and check the gripper.
 
 On hardware the work is done when the gimbal pulse matches the calculation within 5 µs, the number of `CAM` records equals the number of files on the card, and the gripper behavior at boot and on the first receiver frame matches the safety section.
 

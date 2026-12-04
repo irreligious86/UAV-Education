@@ -30,7 +30,7 @@ related:
 next:
   - est-alt-sources
 source: content/ardupilot/ap-ahrs-choice.md
-source_hash: 6e0b036af001
+source_hash: b66703804800
 ---
 
 ## summary
@@ -454,7 +454,7 @@ ARSPD_USE = 1                                         ARSPD_USE = 0
 ### Moving to real hardware
 1. **Props off, on the bench.** Connect the GCS and wait for `EKF3 IMU0 is using GPS` (outdoors). Check `AHRS_EKF_TYPE = 3`, `EK3_IMU_MASK` against the number of IMUs (`INS_*` in the sensor list), and set 1. Compare `ATT.Yaw` and `AHR2.Yaw` in a short log taken with `LOG_DISARMED = 1`: a difference of more than 20° points to the compass or its orientation. Turn the vehicle through a full circle: `XKF4.SM` must stay < 0.3.
 2. **The source set switch.** If you have flow or VIO: `RCx_OPTION = 90`, and on the ground flip it to the middle position: `Using EKF Source Set 2`, then `fusing optical flow` or `is using external nav data`. Without that line do not go airborne on set 2.
-3. **First flight with props.** Altitude 5–10 m, AltHold on a switch. Switch to set 2 only over a level, textured surface within rangefinder range; keep a finger on AltHold. A compass-less copter: take off in AltHold, fly straight for 5–10 s at 3–5 m/s until `yaw aligned using GPS`, and only then use Loiter.
+3. **First flight with props.** Altitude 5–10 m, AltHold on a switch, nobody within 15 m (30 m for 7″ and larger). Switch to set 2 only over a level, textured surface within rangefinder range; keep a finger on AltHold. A compass-less copter: take off in AltHold, fly straight for 5–10 s at 3–5 m/s until `yaw aligned using GPS`, and only then use Loiter.
 4. **Plane.** Before flying without GPS check `ARSPD_USE = 1` and that `XKF4.SS` bit 17 (rejecting airspeed) does not come up in straight flight; the wind estimate `XKF2.VWN/VWE` over the first 2–3 turns should agree in direction with the weather forecast. Do not switch GPS off in the air on a real vehicle; use the log of a real loss if you have had one.
 
 Hardware acceptance criteria: `EKF3 IMU0 is using GPS` before every arming in position-controlled modes; `XKF4.SV/SP/SM` < 0.5 in a calm hover; not a single `lane switch` in 10 flights; on a compass-less copter the yaw aligns in less than 10 s of straight flight; on a plane the `XKF2` wind differs from the forecast by no more than 3 m/s.

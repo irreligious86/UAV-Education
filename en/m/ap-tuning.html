@@ -90,7 +90,7 @@
 <h4 id="shag-1-sitl" class="md-subheading">Step 1. SITL</h4>
 <p><code>sim_vehicle.py -v ArduCopter -f quad</code>: set the starting parameters for 10&quot; props, run AutoTune on roll (<code>AUTOTUNE_AXES = 1</code>) in AltHold; look at <code>ATUN</code> in the log and at the final <code>ATC_RAT_RLL_*</code>. Repeat with <code>AUTOTUNE_AGGR = 0.05</code> and compare.</p>
 <h4 id="shag-2-notch-v-pole" class="md-subheading">Step 2. Notch in the field</h4>
-<p>Pre-filter batch sampling → spectrum → frequency in hover → <code>INS_HNTCH_*</code> (ESC telemetry mode if you have telemetry) → post-filter batch sampling → before/after spectra with numbers in dB.</p>
+<p>Hover 30 s at 2–3 m in AltHold, nobody within 15 m (30 m for 7″ and larger): pre-filter batch sampling → spectrum → frequency in hover → <code>INS_HNTCH_*</code> (ESC telemetry mode if you have telemetry) → post-filter batch sampling → before/after spectra with numbers in dB.</p>
 <h4 id="shag-3-quiktune-ruchnoy" class="md-subheading">Step 3. QuikTune or manual</h4>
 <p>Roll and pitch up to the first oscillation, then back off; check with the <code>RATE</code> log. Change one gain on the ground between flights, by no more than 10 % per step; fly in AltHold at 5–10 m with nobody within 15 m (30 m for 7″ and larger); at the first oscillation land at once and go back to the last value that did not oscillate.</p>
 <h4 id="shag-4-autotune-v-pole" class="md-subheading">Step 4. AutoTune in the field</h4>

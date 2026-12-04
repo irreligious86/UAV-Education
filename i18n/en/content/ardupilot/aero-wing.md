@@ -20,7 +20,7 @@ related:
 next:
   - ap-heavy
 source: content/ardupilot/aero-wing.md
-source_hash: 5a4747987a5a
+source_hash: b14b75b39064
 ---
 
 ## summary
@@ -237,7 +237,7 @@ ArduPlane: `AIRSPEED_MIN/CRUISE/MAX`, `AIRSPEED_STALL` (after step 5, the measur
 ### Step 5. Checking against a flight
 A first flight in FBWA at altitude: slowly reduce the airspeed until the stall begins (wing rocking, a nose drop) and record the speed from the airspeed sensor or GPS; compare it with the calculated V_s (the difference is usually 10–20% because of C_Lmax and measurement errors). Do a dive test for the CG. Log: `TECS`, `ARSP`, `CTUN.NavPitch`.
 
-Procedure and abort. Altitude at least 50 m above obstacles (a margin for the stall and the recovery), `STALL_PREVENTION` = 1, a spotter next to you. Reduce the airspeed smoothly, 1 m/s every few seconds, wings level. Abort: at the first sign of a stall (rocking, a nose drop, a wing dropping) apply throttle and push the stick forward until you are back at cruise speed. If the wing rolls off sharply (one wing panel stalling), stop testing this aircraft until the CG and its symmetry are checked. Acceptance criterion: two runs gave stall onset speeds that differ by no more than 1 m/s; their mean, with a small margin on top, is your `AIRSPEED_STALL`.
+Procedure and abort. Altitude at least 50 m above obstacles (a margin for the stall and the recovery), `STALL_PREVENTION` = 1, a spotter next to you, nobody within 30 m of the flight path. Reduce the airspeed smoothly, 1 m/s every few seconds, wings level. Abort: at the first sign of a stall (rocking, a nose drop, a wing dropping) apply throttle and push the stick forward until you are back at cruise speed. If the wing rolls off sharply (one wing panel stalling), stop testing this aircraft until the CG and its symmetry are checked. Acceptance criterion: two runs gave stall onset speeds that differ by no more than 1 m/s; their mean, with a small margin on top, is your `AIRSPEED_STALL`.
 
 ### Worked calculation for the self-check
 A wing with an area of 0.4 m² and a takeoff mass of 2 kg: the wing loading is 5 kg/m². Stall speed V_s = √(2·m·g / (ρ·S·C_Lmax)) = √(2·2·9.81 / (1.225·0.4·1.1)) ≈ 8.5 m/s. Cruise ≈ 1.4·V_s ≈ 12 m/s. In a turn at 45° of bank the stall speed grows by a factor of 1/√cos45° ≈ 1.19, to ≈ 10.1 m/s. That is why `AIRSPEED_MIN` is set no lower than ~1.2·V_s ≈ 10 m/s: in straight flight that is still a margin, in a steep turn it is already the limit.

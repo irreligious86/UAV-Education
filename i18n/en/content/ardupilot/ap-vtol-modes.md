@@ -25,7 +25,7 @@ related:
 next:
   - ap-tuning
 source: content/ardupilot/ap-vtol-modes.md
-source_hash: 74070508296e
+source_hash: fed551a7da80
 ---
 
 ## summary
@@ -325,7 +325,7 @@ The order on a real vehicle, after the bring-up and a confident hover per `ap-qu
 
 1. On the ground, props off, armed in QSTABILIZE: switch to FBWA; the log shows "Transition started" and the VTOL motors keep running. In MANUAL, on a 4+1 they stop.
 2. Check the parameters before the flight: `Q_ASSIST_SPEED` = `AIRSPEED_MIN` − 3 m/s (not below V_s), `Q_TRANS_FAIL` ≈ 2 × the expected time to the threshold (course rule) and longer than the longest Q-assist episode, `Q_TRANS_FAIL_ACT` = 0 or 1, `ARSPD_WIND_MAX` set, `Q_RTL_MODE` = 1 and `RTL_AUTOLAND` = 0.
-3. The first transition: at ≥ 60 m altitude, into the wind, throttle > 50 % in FBWA; the fallback plan is QHOVER.
+3. The first transition: at ≥ 60 m altitude, into the wind, throttle > 50 % in FBWA; the fallback plan is QHOVER. A clear straight corridor of at least 200 m into the wind, nobody within 30 m of it. Switch to QHOVER if 'Transition airspeed reached' has not appeared within `Q_TRANS_FAIL` or the bank exceeds 30°.
 4. After the flight, in the log: `QTUN.Trn` 0 → 1 → 2, the times 0 → 1 and 1 → 2, `ARSP.Airspeed` against `GPS.Spd` over the whole transition, and `QTUN.Ast` all zeros outside the transition.
 
 Hardware criteria: the transition completed (`Trn = 2`) no later than `Q_TRANS_FAIL`; the timer time matched `Q_TRANSITION_MS` ±0.2 s; after "Transition done" the airspeed did not drop below `AIRSPEED_MIN`; `QTUN.Ast` = 0 in cruise; the back transition into QHOVER was started with at least 20 m of altitude to spare below the ceiling.

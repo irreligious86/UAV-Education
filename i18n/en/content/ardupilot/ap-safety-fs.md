@@ -20,7 +20,7 @@ related:
 next:
   - ap-heavy
 source: content/ardupilot/ap-safety-fs.md
-source_hash: 535da3e1aa27
+source_hash: 73ba8c49b791
 ---
 
 ## summary
@@ -104,7 +104,7 @@ A table of ≥ 10 failures on the template with RPN; for every row with RPN ≥ 
 For every failsafe: scenario → expected → observed → log. Mandatory: RC loss in Loiter and in Auto; GCS loss in Guided; low battery during RTL; EKF failsafe on GPS loss; geofence by altitude and by radius; motor failure on a hexa or an X8 (if that is your platform).
 
 ### Step 4. Field test
-Only after SITL: RC failsafe on the ground with the props off (switch off the transmitter → motors disarm or a message appears), then, only once the ground test has passed, at 5 m over a clear area an RC failsafe with a spotter, following the stages, site conditions and abort rules in `f-safety` («Testing failsafe: four stages»): if the mode has not changed to RTL or LAND within 2 × `RC_FS_TIMEOUT` (2 s), switch the transmitter on, change the mode and land by hand; for the geofence, approach the boundary at low speed. Self-check: the lab is done when the FMEA has at least 10 failures, each with S, P, and D within 1–5 and RPN = S·P·D (from 1 to 125), every failure with RPN ≥ 27 or S = 5 has a mitigation and the RPN recalculated after it (lower than the original through P or D), every mandatory scenario of step 3 has all four columns filled in the SITL test log (scenario → expected → observed → log) with the observed result matching the expected one, and the geofence has been tested both by altitude and by radius.
+Only after SITL: RC failsafe on the ground with the props off (STABILIZE, throttle at zero, switch off the transmitter → disarm within about 1 s), then, only once the ground test has passed, at 5 m with nobody within 15 m (30 m for 7″ and larger), first RTL from a switch (`RCx_OPTION = 4`), then an RC failsafe by switching the transmitter off, with a spotter, following the stages, site conditions and abort rules in `f-safety` («Testing failsafe: four stages»): if the mode has not changed to RTL or LAND within 2 × `RC_FS_TIMEOUT` (2 s), switch the transmitter on, change the mode and land by hand; for the geofence, approach the boundary in LOITER at 2 m/s or less and 10 m altitude; abort: if RTL has not started within 2 m past the boundary, switch to LOITER and fly back by hand. Self-check: the lab is done when the FMEA has at least 10 failures, each with S, P, and D within 1–5 and RPN = S·P·D (from 1 to 125), every failure with RPN ≥ 27 or S = 5 has a mitigation and the RPN recalculated after it (lower than the original through P or D), every mandatory scenario of step 3 has all four columns filled in the SITL test log (scenario → expected → observed → log) with the observed result matching the expected one, and the geofence has been tested both by altitude and by radius.
 
 **Automatic log check:** `python3 examples/sitl-pymavlink/check_lab_log.py <log.bin> --lab failsafe` (from the course repository) prints PASS/FAIL against the criteria: a failsafe triggered (`ERR` Subsys 5), the mode changed to RTL/LAND, and the reaction took ≤ 5 s. Put the output in the test log.
 

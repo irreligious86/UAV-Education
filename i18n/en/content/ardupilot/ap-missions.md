@@ -16,7 +16,7 @@ related:
 next:
   - ap-ekf
 source: content/ardupilot/ap-missions.md
-source_hash: 26d4647a0ac2
+source_hash: 99b7eea831dc
 ---
 
 ## summary
@@ -156,7 +156,7 @@ print("mission upload:", ack.type)  # 0 = MAV_MISSION_ACCEPTED
 A mission upload is a dialog: the vehicle requests every item by number itself, so you cannot send them in one batch.
 
 ### Step 3. Scenarios on top of a route
-Write three scenarios that take the route as a parameter: "fly it", "fly it and take a photo at every waypoint" (`DO_DIGICAM_CONTROL`), "fly it with a motor failure at the second waypoint" (the switch from the Lua module). One route, three scenarios, and no coordinate edits.
+Write three scenarios that take the route as a parameter: "fly it", "fly it and take a photo at every waypoint" (`DO_DIGICAM_CONTROL`), "fly it with a motor failure at the second waypoint" (the switch from the Lua module). One route, three scenarios, and no coordinate edits. Run the motor-failure scenario in SITL only (a hexa or an X8 frame); on a real vehicle only per `ap-heavy`: 20 m or more, no payload, nobody within 30 m, a spotter.
 
 ### Step 4. DO_JUMP, DO_CHANGE_SPEED, and the end of the list: a SITL run
 This step was run on ArduCopter 4.7.2 SITL (the `+` frame, `--speedup 10`, pymavlink 2.4.50) with no MAVProxy and no GCS. The route is a 100 × 100 m square at 20 m, the `ROUTE` dictionary (data); the plan is a list of commands (the scenario): takeoff, a speed of 5 m/s, waypoints A and B, a `DO_JUMP` to A with a repeat count of 1, a speed of 10 m/s, waypoints C and D. There is deliberately **no** RTL at the end, so you can see what Copter does when the list runs out. The script uploads the mission, downloads it back into a `QGC WPL 110` file, flies it, and prints the time of every leg and the top speed on it. Run it with `mkdir run && cd run && python3 ../mission_lab.py ~/ardupilot`; it takes about 1 min of real time.
