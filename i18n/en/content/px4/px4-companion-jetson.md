@@ -18,7 +18,7 @@ related:
 next:
   - per-cv
 source: content/px4/px4-companion-jetson.md
-source_hash: 601397b0c346
+source_hash: 0e0000d5148f
 ---
 
 ## summary
@@ -246,7 +246,7 @@ WantedBy=multi-user.target
 Run the detector (the "Computer vision" module) for 20 minutes in the case, logging `tegrastats --interval 1000 --logfile tegra.log`. Find the moment throttling starts (the GPU clock drops, the temperature is at the limit) and the detection latency before and after.
 
 ### Moving to real hardware: abort and acceptance
-Steps 1–6 are the hardware; the safety order is as follows. Propellers stay off until the end of step 6. Abort and investigate if: the voltage at the Jetson input sags more than 5 % below the DC-DC nominal under detector load (a course guideline), the Jetson reboots under motor load on the bench, `Payload tx` stays above 50 % of capacity (a course guideline), the agent session drops (the agent log shows the session being created again) or `timesync converged: false`. Acceptance for flight: 20 minutes of the detector in the case without throttling, or with throttling that keeps the chain latency within the budget of the "Tracking" module; the agent comes back by itself after `kill` and after a cold start.
+Steps 1–6 are the hardware; the safety order is as follows. Propellers stay off until the end of step 6. Abort and investigate if: the voltage at the Jetson input sags more than 5 % below the DC-DC nominal under detector load (a course guideline), the Jetson reboots under motor load on the bench, `Payload tx` stays above 50 % of capacity (a course guideline), the agent session drops (the agent log shows the session being created again) or `timesync converged: false`. Acceptance for flight: 20 minutes of the detector in the case without throttling, or with throttling that keeps the chain latency within the budget of the "Tracking" module; the agent comes back by itself after `kill` and after a cold start. This accepts the link and the computer only. Before the first flight with a node that sends setpoints, set `COM_OBL_RC_ACT` (0 Position or 4 Land): an agent restart of about 10 s always ends Offboard after `COM_OF_LOSS_T` = 1 s. Then fly per pass 3 of `px4-ros2`.
 
 Self-check: the lab is done when (calculation) your step 0 run gave 92160 B/s and 46080 B/s for 921600, 117 % / 72 % / 36 % for the three speeds, −1062731518 for 192.168.1.2 and 2.53 A for 25 W on 4S; (hardware) the loopback on pins 8/10 answered OK on exactly one port, the MAVLink link delivers ATTITUDE and LOCAL_POSITION_NED with their rates written down, `vehicle_attitude` shows over uXRCE-DDS and its rate is written next to ATTITUDE from step 3, `Payload tx` is written down and below 50 % of the chosen speed's capacity, after `sudo kill` of the agent the topics come back on their own (time written down, the course guideline is up to ~10 s), and in the 20-minute `tegra.log` you found the moment throttling starts (or saw that it did not) and wrote down the detection latency before and after.
 

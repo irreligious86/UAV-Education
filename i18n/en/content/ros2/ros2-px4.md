@@ -19,7 +19,7 @@ related:
 next:
   - ros2-ardupilot
 source: content/ros2/ros2-px4.md
-source_hash: 872b39963888
+source_hash: c6d92c8e0cbb
 ---
 
 ## summary
@@ -84,13 +84,13 @@ Add your own test: battery (a new field `battery_low` in `Obs`) → ABORT. Test 
 docker compose --profile px4 up        # or natively: MicroXRCEAgent + make px4_sitl gz_x500
 ros2 launch uav_ros2_labs px4_square.launch.py
 ```
-The node log shows the state transitions; QGC shows the mode changes; `/tmp/px4_flight.csv` holds the trajectory. Plot it: a 10 × 10 m square at 5 m.
+The node log shows the state transitions; QGC shows the mode changes; `/tmp/px4_flight.csv` holds the trajectory. Plot it: a 10 × 10 m square at 5 m. This node arms and flies by itself, so it runs in SITL only. Taking it to a real vehicle follows the three passes of `px4-ros2` («Moving to real hardware»): props off on the bench, the arm command removed, the pilot arms and holds the mode switch, nobody within 15 m (30 m for 7″ and larger).
 
 ### Step 3. Safeguards in the simulator
 During SQUARE: (a) switch the mode to Hold in QGC: the node should go to DONE and stop sending commands; (b) stop the node (Ctrl+C): PX4 should leave Offboard after `COM_OF_LOSS_T` and execute the configured action (write down which); (c) stop the agent: the node will see a stale status and go to ABORT, but its commands will no longer get through. What will PX4 do?
 
 ### Step 4. Replay from a bag
-Record a bag of a flight (`/fmu/out/vehicle_status_v1` (in 1.18, `vehicle_status_v4`), `/fmu/out/vehicle_local_position_v1` (in PX4 v1.16 without the suffix; take the name from `MESSAGE_VERSION`) and your `/fmu/in/*`), then replay only `/fmu/out/*` and run the node: it should go through the same transitions (its commands go "nowhere"). This is how you debug logic on the bench.
+Record a bag of a flight (`/fmu/out/vehicle_status_v1` (in 1.18, `vehicle_status_v4`), `/fmu/out/vehicle_local_position_v1` (in PX4 v1.16 without the suffix; take the name from `MESSAGE_VERSION`) and your `/fmu/in/*`), then replay only `/fmu/out/*` and run the node: it should go through the same transitions (its commands go "nowhere"). This is how you debug logic on the bench. Replay only with the agent stopped: if an agent connected to a real flight controller is running, the node's arm and mode commands reach the vehicle; on a bench vehicle, props off.
 
 Self-check: the lab is done when your state machine test passes (`battery_low` → ABORT, the test written before the code), the trajectory from `/tmp/px4_flight.csv` is a 10 × 10 m square at 5 m altitude, for the three safeguard scenarios you have written down what you observed and it matches the reference below, and when `/fmu/out/*` is replayed from the bag the node goes through the same state transitions as in flight.
 

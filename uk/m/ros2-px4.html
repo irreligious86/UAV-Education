@@ -88,6 +88,7 @@
 <p><code>make px4_sitl gz_x500</code> — квадрокоптер x500 у Gazebo Harmonic; Документація PX4 (main) рекомендує ROS 2 Jazzy на Ubuntu 24.04; на Ubuntu 22.04 — Humble (документація релізів v1.16–v1.18 рекомендує саме Humble на Ubuntu 22.04). Агент: <code>MicroXRCEAgent udp4 -p 8888</code>. Для повторюваних тестів — headless (<code>HEADLESS=1</code>) і фіксований світ. QGroundControl підключається по UDP 14550 паралельно — ним зручно спостерігати режими й переривати політ.</p>
 
 <h2 id="praktika">Практика</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Ця практика йде в SITL. <a href="ap-sitl.html">Що прогін у симуляторі доводить, а що потребує стенда, справжніх датчиків або польоту</a>.</p></div>
 <h4 id="krok-1-test-avtomata" class="md-subheading">Крок 1. Тест автомата</h4>
 <pre class="cli-block"><code>cd examples/ros2-docker/ws/src/uav_ros2_labs
 python -m pytest -q test/test_offboard_fsm.py</code></pre>

@@ -1,7 +1,7 @@
 ---
 id: px4-hardware-peripherals
 source: content/px4/px4-hardware-peripherals.md
-source_hash: 0bd75d8faa23
+source_hash: 6cfc4df263d8
 title: "PX4 peripherals: GPS/compass, rangefinder, airspeed, telemetry, DroneCAN, OSD, LED and buzzer"
 level: L2
 readingTime: 60 min
@@ -391,7 +391,7 @@ CAL_MAG1_ROT        -1
 ### Moving to real hardware
 Only after all four steps check out. The propellers stay off until the end of the procedure.
 
-1. Connect one device at a time: parameter, reboot, `<driver> status`, `listener <topic>`. Two devices at once and you will not know which one failed to start.
+1. Connect one device at a time: parameter, reboot, `<driver> status`, `listener <topic>`. Two devices at once and you will not know which one failed to start. Radios (the SiK modem, the video transmitter, the receiver) are powered only with their antennas fitted: without a load the output stage can burn out.
 2. GPS: `gps status` shows the protocol and the port baud rate; `listener sensor_gps` and `listener sensor_gps -i 1` show both receivers, `listener vehicle_gps_position` the combined solution.
 3. Compass: calibrate in QGC away from metal; afterwards the external compass has `CAL_MAGn_PRIO` = 75 and `CAL_MAGn_ROT` ≥ 0.
 4. TFmini: `listener distance_sensor` at three heights above the floor; check the readings with a tape measure.

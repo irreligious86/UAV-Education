@@ -19,7 +19,7 @@ related:
 next:
   - f-regulations
 source: content/foundation/f-safety.md
-source_hash: db5311c22f6f
+source_hash: ceebf9d30199
 ---
 
 ## summary
@@ -142,7 +142,7 @@ The procedure at the site relies on voice and order, not on memory. Before armin
 A failsafe test checks a chain of three links: the receiver really stops sending control when the link is gone, the flight controller notices it within the set time, and the chosen action is what this vehicle should do where it flies. Each stage below tests more of that chain, with more at stake, so a stage starts only after the previous one passed on this vehicle, with this firmware and this receiver configuration.
 
 1. **Configuration on paper.** Write down the action and why it fits (Betaflight `failsafe_procedure`, ArduPilot `FS_THR_ENABLE`, PX4 `NAV_RCL_ACT`) and what the receiver does on link loss: over CRSF an ELRS receiver stops sending frames; a PWM or SBUS output has to be set to “No Pulses”, never to “hold last values”. Pass: both are written in the vehicle log.
-2. **Simulator, where the firmware has one.** ArduPilot SITL: `SIM_RC_FAIL = 1` (no RC pulses) on the ground and in the air, as in Lab 1 below; `SIM_RC_FAIL = 2` (all channels neutral, throttle 950 µs) shows a receiver that keeps sending values. PX4 SITL: `param set SYS_FAILURE_EN 1`, then `failure rc_signal off` (`px4-safety-return`). Betaflight has no simulator in this course, so it starts at stage 3. Pass: the action and its timing match what stage 1 says.
+2. **Simulator, where the firmware has one.** ArduPilot SITL: `SIM_RC_FAIL = 1` (no RC pulses) on the ground and in the air, as in Lab 1 below; `SIM_RC_FAIL = 2` (all channels neutral, throttle 950 µs) shows a receiver that keeps sending values. PX4 SITL: stop sending `MANUAL_CONTROL` from a joystick script in flight (`px4-setup-scratch`, step 6); `failure rc_signal off` is not implemented in SIH and PX4 1.18 rejects it. Betaflight has no simulator in this course, so it starts at stage 3. Pass: the action and its timing match what stage 1 says.
 3. **Bench, propellers off.** Transmitter off with the vehicle armed on the table, as in “Moving to real hardware” in the practice section. This is the first stage that involves your real receiver. Pass: the criteria there (Betaflight with DROP: motors stop within about 1.5 s; ArduPilot with throttle at zero: disarm in about 1 s).
 4. **Controlled flight test, only for an action that keeps flying** (Betaflight GPS-RESCUE or AUTO-LAND, ArduPilot RTL or LAND, PX4 Return or Land). Site: the safe radius from “The site and people” kept clear along the whole flight path, not only around take-off; line of sight; an observer; wind within your limits; a full battery. Trigger it first with a switch you can release (Betaflight `failsafe_switch_mode` STAGE1 or STAGE2), and only then by switching the transmitter off: a switch is released in a moment, a transmitter needs seconds to boot. Height and distance come from the lesson for your firmware (`bf-failsafe`, `ap-safety-fs`, `px4-safety-return`). **Abort** — take control back (release the switch, or switch the transmitter on and change mode) or disarm — if the reaction has not started within twice the expected time, the vehicle heads toward people or obstacles, or the battery reaches its landing reserve.
 
