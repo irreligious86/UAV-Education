@@ -16,7 +16,7 @@ related:
 next:
   - bf-pid-reg-in-bf
 source: content/foundation/f-frame-mech.md
-source_hash: 7d6028282ae8
+source_hash: a3ef50a98752
 ---
 
 ## summary
@@ -50,7 +50,7 @@ An arm as a cantilever beam: f₁ ≈ 0.56·√(E·I/(μ·L⁴)) (E — modulus 
 ### FC damping: how to choose
 A rubber grommet is a spring with a damper: the natural frequency of the “board on grommets” system is f₀ = (1/2π)·√(k/m). You want f₀ 3–5 times below the lowest motor harmonic, but above the control bandwidth (≥ 50–80 Hz): for a 5" (motors 250+ Hz) — f₀ ≈ 50–83 Hz (250 / 5 … 250 / 3); for an X8 (motors 55 Hz) dampers with an f₀ of 15–20 Hz are already “soft” and add lag — there you rely on balancing and notches, not on softness. Manufacturers usually do not publish the grommet stiffness k, so f₀ is not calculated but measured with the same tap as the arm: `blackbox_mode = ALWAYS`, a tap on the frame next to the stack, and the peak of the decaying oscillations in the gyro spectrum is the f₀ of the mount (course method). The target for a 5" is 50–83 Hz (the window in the diagram below); higher — the grommets are too stiff for this stack, lower — too soft. The sign of a mount that is too soft: a low-frequency peak in the spectrum (tens of hertz, below the motor frequency) and a “mushy” feel. Wires and ribbon cables bypass the dampers if they are taut.
 
-{{diagram:chart-fc-damper-window|A soft-mount window (f₀ 3–5 times below the motor harmonic, but not below 50–80 Hz) exists only for harmonics from 150–240 Hz: for a 5" (250 Hz) it is 50–83 Hz; the 7" from the example (125 Hz), the 10" and the X8 have no window — there it is balancing and notches.}}
+{{diagram:chart-fc-damper-window|A soft-mount window (f₀ 3–5 times below the motor harmonic, but not below 50–80 Hz) exists only for harmonics of at least 150–240 Hz (depending on the 50 or 80 Hz floor): for a 5" (250 Hz) it is 50–83 Hz; the 7" from the example (125 Hz), the 10" and the X8 have no window — there it is balancing and notches.}}
 
 ### Worked example: a 7" with a 180 Hz peak
 Spectrogram: a horizontal line at 180 Hz regardless of throttle, 25 dB above the noise floor; the motor harmonic in hover is 125 Hz, the 2nd is 250 Hz (when throttling up it passes through 180 Hz — the resonance “rings”). Tap test on the arm — 182 Hz: it's the arm. Options: a 6 mm arm instead of 5 (f ↑ ~20% → 215 Hz, moves away from the 1st harmonic, but the 2nd still passes through) — not a solution; a dynamic notch at 180 (helps, but adds delay) — a temporary fix; the real fix — change the motor mounting point / shorten the arm (f ↑ by 1.3–1.5 times) or accept it and set a static notch `gyro_notch1_hz = 180`, `cutoff = 150`. Why not the `bf-filters` rule “`cutoff` = frequency × 0.7”: `cutoff` is the lower edge of the notch, Q = f·f_c / (f² − f_c²) (`filterGetNotchQ` in Betaflight 2025.12.5). 0.7 × 180 = 126 Hz gives Q ≈ 1.4, and the edge of the notch would land on the 125 Hz 1st hover harmonic — extra delay where the RPM filter is already working. 150 / 180 = 0.83 gives Q ≈ 2.7 — the notch is narrower, but it still covers the narrow resonance line. Rule: 0.7 — when there is no motor line next to the resonance, closer to 1 — when there is. Write it in the build's spec sheet: “arm resonance 180 Hz, notch”. Without a spectrum all of this would have looked like “need to lower D”.
@@ -66,7 +66,7 @@ Spectrogram: a horizontal line at 180 Hz regardless of throttle, 25 dB above the
 ## practice
 ### Step 1. Inspection
 1. Props: cracks, chips, the same model and pitch on all motors.
-2. Motors: up-and-down play of the bell, bearing crunch when spinning by hand, screw tightness (no longer than needed — a screw in the winding = a short circuit).
+2. Motors: up-and-down play of the bell, bearing crunch when spinning by hand, screw tightness and screw length (a motor screw no longer than needed — a screw touching the winding shorts it).
 3. Frame: cracks around holes, standoff tightness, no contact between wires and props.
 
 ### Step 2. Balancing

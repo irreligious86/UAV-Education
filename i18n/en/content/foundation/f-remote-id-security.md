@@ -3,7 +3,7 @@ id: f-remote-id-security
 title: "Remote ID and Aircraft Security: Broadcast, MAVLink Signing, Firmware Protection"
 level: L3
 readingTime: 35 min
-firmware: ArduPilot 4.5+ · PX4 1.15+ · MAVLink 2
+firmware: ArduPilot 4.7 · PX4 1.18 · MAVLink 2
 status: published
 tags:
   - Remote ID
@@ -19,7 +19,7 @@ related:
 next:
   - mav-component
 source: content/foundation/f-remote-id-security.md
-source_hash: 91c2d66964de
+source_hash: 44fbb56a3073
 ---
 
 ## summary
@@ -42,7 +42,7 @@ Checked against the regulators' pages on 2026-11-17; the rules change, check the
 |---|---|---|---|
 | USA (FAA, Part 89) | every aircraft that must be registered: any flight under Part 107 and recreational flights with an aircraft heavier than 250 g | built-in Remote ID, an external broadcast module, or flying only in designated FRIA zones | in force (mandatory for most flights since March 2024) |
 | USA, exception | an aircraft of no more than 0.55 lb (250 g) that flies only recreationally is not registered (14 CFR 48.15) — Remote ID is not required | — | — |
-| EU (EASA) | direct Remote ID is part of the requirements for classes C1–C3 and for the specific category; the operator registration number is uploaded to the aircraft's Remote ID system | built-in or a module | in force |
+| EU (EASA) | direct Remote ID is part of the requirements for classes C1–C3, C5, C6 and for the specific category; the operator registration number is uploaded to the aircraft's Remote ID system | built-in or a module | in force |
 | United Kingdom (CAA) | UK1, UK2, UK3, UK5, UK6 | the built-in Direct Remote ID function: enter your Remote ID and enable it before the flight | from 1 January 2026 |
 | United Kingdom, second stage | UK0 from 100 g with a camera; UK4 (models), unless exempt; home-built and legacy aircraft from 100 g with a camera | built-in or a module | from 1 January 2028 |
 

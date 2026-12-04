@@ -268,7 +268,7 @@
           "level": "L3",
           "order": 17,
           "readingTime": "35 мин",
-          "firmware": "ArduPilot 4.5+ · PX4 1.15+ · MAVLink 2",
+          "firmware": "ArduPilot 4.7 · PX4 1.18 · MAVLink 2",
           "status": "published",
           "tags": [
             "Remote ID",

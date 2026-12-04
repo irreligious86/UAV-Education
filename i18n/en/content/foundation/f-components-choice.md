@@ -19,7 +19,7 @@ related:
 next:
   - eng-method-101
 source: content/foundation/f-components-choice.md
-source_hash: 9b468c7c1eca
+source_hash: 45088caf71fb
 ---
 
 ## summary
@@ -37,7 +37,7 @@ As long as the mission sounds like “I want to fly far”, there is nothing to 
 | Cruise speed | 15–20 m/s | 8 m/s |
 | Conditions | wind up to 8 m/s | wind up to 6 m/s |
 | Budget | €400 | €700 |
-| Constraints | mass < 1 kg (category) | foldable |
+| Constraints | mass < 900 g (C1/UK1 class limit) | foldable |
 
 Each number will become a requirement with an ID in the engineering folder (next module).
 
@@ -52,10 +52,10 @@ From the manufacturer's thrust table for the chosen prop and voltage: the hover 
 {{diagram:component-choice-tree|Powertrain guidelines for typical aircraft classes.}}
 
 ### Step 3: ESC
-ESC continuous current ≥ 1.3 × the maximum motor current from the table (course guideline: the thrust table is measured on a test stand with a fresh battery and a short run, while an ESC in the frame heats up and runs on a sagging battery; a smaller margin, like 45 A at a 38 A peak in the f-motors-esc example, only works because the peak lasts seconds, and counts as “cutting it close”); voltage with margin (6S → an ESC rated for 6S, not “up to 6S” at the limit). 4-in-1 — compact, but one crash = replacing everything; individual ESCs — repairable, but you need to route the power. What to take (course guideline): up to and including 7" — a 4-in-1 (AIO or stack, Step 5a); individual ESCs on the arms — on 10" and larger and on an X8, where the prop airflow cools them and replacing one channel is cheaper than a board. The firmware (BLHeli_32/AM32/BLHeli_S) determines telemetry and the RPM filter.
+ESC continuous current ≥ 1.3 × the maximum motor current from the table (course guideline: the thrust table is measured on a test stand with a fresh battery and a short run, while an ESC in the frame heats up and runs on a sagging battery; a smaller margin, like 45 A at a 38 A peak in the f-motors-esc example, only works because the peak lasts seconds, and counts as “cutting it close”); voltage with margin (6S → an ESC rated for 6S, not “up to 6S” at the limit). 4-in-1 — compact, but one crash = replacing everything; individual ESCs — repairable, but you need to route the power. What to take (course guideline): up to and including 7" — a 4-in-1 (AIO or stack, Step 5a); individual ESCs on the arms — on 10" and larger and on an X8, where the prop airflow cools them and replacing one channel is cheaper than a board. The firmware (AM32/Bluejay (BLHeli_32/BLHeli_S on older ESCs)) determines telemetry and the RPM filter.
 
 ### Step 4: battery
-Capacity from current: I_avg (from the table for cruise/hover × number of motors + electronics) × t / 0.8. Chemistry: LiPo — current, Li-Ion — energy per kilogram (but low current capability: the rated continuous current of a 21700 is 3–10C per cell, and for heat the average current is kept no higher than 1.5C, `el-battery-packs`). LiPo for current (the rule — `f-power`, “Capacity and C rating”): capacity — by the average current, as above; label C × Q ≥ peak current — only a filter; the cell resistance decides: R_cell ≤ 0.5 V / I_peak. Check: does the battery mass fit the mass budget? Otherwise — iterate: heavier battery → more current → even more battery. This loop does not always converge; if it doesn't — change the class.
+Capacity from current: I_avg (from the table for cruise/hover × number of motors + electronics) × t / 0.8. Chemistry: LiPo — current, Li-Ion — energy per kilogram (but low current capability: the rated continuous current of a 21700 is 3–11C per cell, and for heat the average current is kept no higher than 1.5C, `el-battery-packs`). LiPo for current (the rule — `f-power`, “Capacity and C rating”): capacity — by the average current, as above; label C × Q ≥ peak current — only a filter; the cell resistance decides: R_cell ≤ 0.5 V / I_peak. Check: does the battery mass fit the mass budget? Otherwise — iterate: heavier battery → more current → even more battery. This loop does not always converge; if it doesn't — change the class.
 
 ### Step 5: FC, receiver, video, GPS
 FC: an F4 is enough for Betaflight without extras. INAV 9.1.0 works in full on an F405 (1 MB of flash; it is the most common MCU among INAV targets — 117 build targets in 88 board directories); on boards with ≤ 512 KB of flash (F411, F722) some features are disabled at build time, including geozones, and on F411 also the second mixer profile (`target/common.h`). ArduPilot 4.7.3 — H7: for 65 of 82 flight controllers on F4 (AP_Periph boards not counted) the build is trimmed by `minimize_*.inc` files (no built-in FFT, some GPS and telemetry drivers missing), for H7 — 2 of 118 (`hwdef`). With GPS, compass and logs, the number of UARTs ≥ consumers + 1; a black box (flash/SD) for log-based tuning. Receiver: ELRS, the band — by the mission (`link-elrs`, “Choosing a mode for the mission”): freestyle, racing, line of sight — 2.4 GHz; wing, forest, long routes — 900 MHz (the longer wavelength diffracts around obstacles and penetrates foliage better; the price is a longer antenna and the regulatory domain for your country, `link-elrs`, “Regulatory domains”); long-range 7–10" — 2.4 GHz 150 Hz or 900 MHz 100 Hz. Video — by the mission (`link-digital-video`, “How to choose”): racing and flying in a crowd — analog or HDZero (constant low latency, many channels), freestyle and filming — DJI or Walksnail (image and recording), long range on autopilot — digital plus a separate RC link and OSD. GPS: with a compass on a mast for INAV/ArduPilot.
