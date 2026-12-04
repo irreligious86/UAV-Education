@@ -163,7 +163,7 @@ Slots 1–28, 03 Dec 19:20 to 10 Dec 13:20 UTC.
 | 19 | Tue 08 Dec 07:20 | [x] | Lab safety sweep, Betaflight (23 modules): propellers on, live battery, in-air steps, missing stop conditions. Critical findings are fixed in the same slot, the rest go to the register. |
 | 20 | Tue 08 Dec 13:20 | [x] | Lab safety sweep, INAV and radio link (23 modules). |
 | 21 | Tue 08 Dec 19:20 | [x] | Lab safety sweep, ArduPilot (24 modules). |
-| 22 | Wed 09 Dec 01:20 | [ ] | Lab safety sweep, PX4 and ROS 2 (19 modules). |
+| 22 | Wed 09 Dec 01:20 | [x] | Lab safety sweep, PX4 and ROS 2 (19 modules). |
 | 23 | Wed 09 Dec 07:20 | [ ] | Lab safety sweep, companion computer (30 modules). |
 | 24 | Wed 09 Dec 13:20 | [ ] | Lab safety sweep, electronics, design, estimation, tools and math (34 modules). |
 | 25 | Wed 09 Dec 19:20 | [ ] | Numeric recommendations sweep in foundation, electronics and design: list every rule-of-thumb number without a stated origin; fix High findings, register the rest. |

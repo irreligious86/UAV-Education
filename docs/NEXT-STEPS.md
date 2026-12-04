@@ -25,12 +25,12 @@ a finished step is still ticked there.
 
 | # | Step | From | Why now |
 |---|---|---|---|
-| 1 | PX4 and ROS 2 safety, second part: the 10 medium and 2 low findings (A-079), fixes as written in `docs/audit/reviews/2026-12-04-slot22-px4-ros2-safety.md`; check the PX4 SITL RC-loss method (`failure rc_signal off` vs SIH, 1.18) against PX4 source and fix f-safety and px4-safety-return to match; then tick slot 22 | slot 22 | half-done step stays on top; a wrong SITL command in the course's safety standard affects every PX4 lab |
-| 2 | Lab safety sweep, companion computer (30 modules) | slot 23 | |
-| 3 | Lab safety sweep, second part for the companion computer: medium and low findings from its report | slot 23 | every sweep so far needed a second run |
-| 4 | Lab safety sweep, electronics, design, estimation, tools and math (34 modules) | slot 24 | |
-| 5 | Numeric recommendations sweep in foundation, electronics and design: every rule-of-thumb number without a stated origin | slot 25 | |
-| 6 | Lab safety, a fresh-eyes check of this week's safety edits: 10 random fixed rows from A-068…A-076 read in context by a new reviewer (wording consistent, numbers not contradicting the lesson's theory) | check step | content steps that change facts get a check step; two of the ArduPilot findings were contradictions with the lesson's own theory |
+| 1 | Lab safety sweep, companion computer (30 modules) | slot 23 | |
+| 2 | Lab safety sweep, second part for the companion computer: medium and low findings from its report | slot 23 | every sweep so far needed a second run |
+| 3 | Lab safety sweep, electronics, design, estimation, tools and math (34 modules) | slot 24 | |
+| 4 | Numeric recommendations sweep in foundation, electronics and design: every rule-of-thumb number without a stated origin | slot 25 | |
+| 5 | Lab safety, a fresh-eyes check of this week's safety edits: 10 random fixed rows from A-068…A-076 read in context by a new reviewer (wording consistent, numbers not contradicting the lesson's theory) | check step | content steps that change facts get a check step; two of the ArduPilot findings were contradictions with the lesson's own theory |
+| 6 | Midnight audit follow-ups: whatever tonight's audit (00:00 Kyiv) moves up | audit | the audit re-orders the queue; the hourly run after it starts from its top row |
 
 Then: slot 26 onward; Liu 2018 and Tattu sources when Alex can answer fetch prompts.
 
@@ -49,6 +49,7 @@ Then: slot 26 onward; Liu 2018 and Tattu sources when Alex can answer fetch prom
 
 | When (UTC) | After | Change and reason |
 |---|---|---|
+| 2026-12-04 19:30 | slot 22, second part | A-079 applied in 9 lessons: armed bench failsafe stage before the in-air test (px4-setup-scratch, px4-safety-return), step-back for manual K/D changes, SITL-only rule for the self-arming square node and agent-off replay, offboard-loss action before companion flights, inclusion fence and BendyRuler abort, antennas. The course safety standard (f-safety) no longer names `failure rc_signal off` for PX4 SITL; it points to the joystick-stop script already proven in px4-setup-scratch. PX4/ROS 2 sweep closed, slot 22 ticked; companion sweep next. |
 | 2026-12-04 18:40 | slot 22, first part (PX4 and ROS 2 safety) | 2 critical and 13 high findings fixed in 9 lessons (A-077, A-078): first VTOL transition moved from 20 m (the default quad-chute altitude) to 60 m with a 200 m corridor; autotune, first Offboard and first companion-app flights carry conditions, site, geofence, offboard-loss action and abort; switch-first failsafe; the companion decision node no longer arms on boot. The 12 medium/low (A-079) become row 1, together with a check of the PX4 SITL RC-loss command the reviewer found inconsistent between f-safety and px4-setup-scratch. Companion sweep second part reserved as row 6. |
 | 2026-12-04 17:30 | slot 21, second part | A-076 applied in 11 lessons (14 medium, 2 low): 15/30 m site radii instead of a 20 × 20 m site, payload release and fence-breach abort rules, motor-cut scenarios limited to SITL or a hexa/X8, first real flight of a Lua guard, battery-failsafe threshold restored after the test, antennas before power. ArduPilot sweep closed, slot 21 ticked. PX4 and ROS 2 next, with its second part reserved as row 6. |
 | 2026-12-04 16:40 | slot 21, first part (ArduPilot safety) | 5 critical and 16 high findings fixed in 10 lessons (A-074, A-075): first AutoTune, first AUTO, first transition, heavy-lifter first flight and motor-cut test now carry conditions, heights, site radii and abort actions; all four failsafe stages before first flights. The 14 medium and 2 low (A-076) become row 1. A check step for this week's safety edits enters as row 6, because several findings contradicted numbers already in the lessons' theory. |
@@ -60,4 +61,3 @@ Then: slot 26 onward; Liu 2018 and Tattu sources when Alex can answer fetch prom
 | 2026-12-04 10:40 | slot 17 (batch C check) | 2 high (PX4 disarm reasons wrong; scheduled replacement argued from a constant failure rate), 3 medium, 10 low registered (A-062…A-067). All three case studies hold against the SUST and AAIB reports. Fixes next; companion-computer sweep enters as row 6. |
 | 2026-12-04 09:30 | slot 16 (batch B fixes) | A-058…A-061 fixed in both languages (FCC dates first). Only Liu 2018 and two Tattu figures stay unverified until Alex can answer fetch prompts. Queue moves up; PX4 and ROS 2 sweep enters as row 6. |
 | 2026-12-04 08:40 | slot 15 (batch B check) | 1 high (FCC Covered List dates outdated: now 2028/2029), 2 medium, 11 low registered (A-058…A-061); the high one confirmed by a direct search of docs.fcc.gov. This week's f-power and f-safety edits checked and sound. Fixes go next while the evidence is fresh; ArduPilot safety sweep enters as row 6. |
-| 2026-12-04 07:50 | batch A leftovers (out of turn, Alex) | Batch A closed: four lows fixed, the web-only sources fetched (Alex present to answer prompts) and seven citations corrected (A-057). Lesson for the queue: web-dependent checks go when Alex is likely awake; batch B's checker gets web access in the same run. Queue moves up; INAV sweep enters as row 6. |
