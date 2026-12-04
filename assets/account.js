@@ -256,7 +256,14 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   }
 
   // ------------------------------------------------------------------ nav link
+  function markAuth() {
+    var r = document.documentElement;
+    if (!CFG.enabled) r.removeAttribute("data-auth");
+    else r.setAttribute("data-auth", st.profile || uid() ? "user" : "guest");
+  }
+
   function renderNav() {
+    markAuth();
     if (!CFG.enabled) return;
     var nav = document.querySelector(".site-header .gc-nav");
     if (!nav) return;
@@ -503,6 +510,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   window.UAVAccount = api;
   // accounts off: still show where the sign-in will be, so the account page (preview) is reachable
   if (!CFG.enabled && typeof document !== "undefined") {
+    document.documentElement.removeAttribute("data-auth");   // accounts off: the local progress is all there is
     var addEntry = function () {
       var nav = document.querySelector(".site-header .gc-nav");
       if (!nav || document.getElementById("nav-account")) return;

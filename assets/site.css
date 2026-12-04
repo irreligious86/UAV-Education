@@ -782,3 +782,15 @@ select, input, textarea { max-width: 100%; }
 .acc-check input[type=checkbox] { flex: none; }
 
 .acc-avatar-actions button.gc-tag { background: transparent; color: var(--gc-ink-muted); }
+
+/* ---------------------------------------------------------------- progress for signed-in users only (Alex, 2026-12-04)
+   data-auth on <html>: set before first paint (AUTH_BOOT in build_site.py), kept current by assets/account.js;
+   absent when accounts are off. */
+html:not([data-auth="guest"]) .guest-only { display: none !important; }
+html[data-auth="guest"] .user-only,
+html[data-auth="guest"] .progress-ui,
+html[data-auth="guest"] [data-progress-of],
+html[data-auth="guest"] [data-progress-label],
+html[data-auth="guest"] [data-module-score],
+html[data-auth="guest"] [data-resume],
+html[data-auth="guest"] [data-path-continue] { display: none !important; }

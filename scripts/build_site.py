@@ -187,6 +187,11 @@ SITE_MOVE = ("<script>/* GitHub Pages copy -> " + SITE_HOME + " (docs/DEPLOY-VPS
              "history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();</script>")
 
 # set the chosen theme before anything paints (assets/account-page.js writes it)
+# Progress is shown to signed-in users only (Alex, 2026-12-04): before first paint, a page without a stored
+# session is marked data-auth="guest" (CSS hides the progress UI); assets/account.js corrects it once it knows.
+AUTH_BOOT = ("<script>/* guest or signed in, before first paint (assets/account.js keeps it current) */"
+             "(function(){try{var u=false;for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i))){u=true;break}}"
+             "document.documentElement.setAttribute('data-auth',u?'user':'guest')}catch(e){}})();</script>")
 THEME_BOOT = ("<script>/* colour theme before first paint (account settings, assets/account-page.js) */"
               "(function(){try{var t=(JSON.parse(localStorage.getItem('uav-student:settings')||'{}')||{}).theme,"
               "ok=" + json.dumps({t[0]: t[2] for t in THEMES}, separators=(",", ":")) + ";"
@@ -329,7 +334,7 @@ def layout(*, title: str, base: str, body: str, active: str, description: str = 
   <link rel="manifest" href="{a}manifest.webmanifest">
   <meta name="theme-color" content="#0b0f14">
   {SITE_MOVE}
-  {THEME_BOOT}{lang_head(a)}
+  {THEME_BOOT}{AUTH_BOOT}{lang_head(a)}
   <link rel="stylesheet" href="{a}{GC}/ground-control.css">
   <link rel="stylesheet" href="{a}assets/site.css">
   <script src="{a}{GC}/ground-control.js" defer></script>{i18n_script(a)}
@@ -510,7 +515,7 @@ def render_path(p: dict, model: dict) -> str:
       <h1 class="gc-display">{esc(p['title'])}</h1>
       <p class="home-hero__lead">{esc(p['goal'])}</p>
       <div class="home-hero__stats"><span class="gc-tag" data-path-total="{path_step_count(p)}">{_("{n} шагов", n=path_step_count(p))}</span><span class="gc-tag" data-state="ok">{_("написано {n}", n=len(pub))}</span><span class="gc-tag" data-state="caution">{_("в работе {n}", n=len(mods) - len(pub))}</span></div>
-      <p class="gc-label gc-muted">{_("Твой прогресс")} <span data-progress-label="{esc(','.join(pub))}"></span></p>
+      <p class="gc-label gc-muted progress-ui">{_("Твой прогресс")} <span data-progress-label="{esc(','.join(pub))}"></span></p>
       <div class="gc-progress" role="progressbar" aria-label="{_("Прогресс по пути")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(pub))}" style="--gc-value: 0%"></div>
       <p class="ready-filter"><label class="gc-muted"><input type="checkbox" data-ready-only> {_("Показывать только готовые модули")}</label></p>
       <p class="path-continue"><a class="gc-card" data-path-continue="{esc(p['id'])}" data-path-steps="{path_steps_attr(p, model)}" hidden></a></p>
@@ -543,9 +548,10 @@ def render_home(model: dict) -> str:
         <span class="gc-tag" data-state="ok">{_("написано {n}", n=core_written)}</span>
         <span class="gc-tag" data-state="caution">{_("в работе {n}", n=len(core) - core_written)}</span>
       </div>
-      <p class="gc-label gc-muted">{_("Твой прогресс")} <span data-progress-label="{esc(','.join(all_published))}"></span></p>
+      <p class="gc-label gc-muted progress-ui">{_("Твой прогресс")} <span data-progress-label="{esc(','.join(all_published))}"></span></p>
       <div class="gc-progress" role="progressbar" aria-label="{_("Твой прогресс по курсу")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(all_published))}" style="--gc-value: 0%"></div>
-      <p class="gc-muted home-hero__note">{_("Прогресс хранится в этом браузере")} · <a href="pages/progress.html">{_("подробная ведомость")}</a></p>
+      <p class="gc-muted home-hero__note progress-ui">{_("Прогресс хранится в аккаунте")} · <a href="pages/progress.html">{_("подробная ведомость")}</a></p>
+      <p class="gc-muted home-hero__note guest-only"><a href="pages/account.html">{_("Войди в кабинет")}</a>{_(", чтобы видеть свой прогресс, закладки и конспекты на любом устройстве.")}</p>
       <p class="ready-filter"><label class="gc-muted"><input type="checkbox" data-ready-only> {_("Показывать только готовые модули")}</label></p>
     </section>
 
@@ -1589,6 +1595,8 @@ def render_progress(model: dict) -> str:
     projs_html = (f'<p class="gc-label gc-muted">{_("Проекты «ПО для БАС»")}</p><ul class="progress-caps">{projs}</ul>' if projs else "")
     all_pub = [m["id"] for m in model["modules"].values() if m["status"] == "published"]
     body = f"""    <h1 class="gc-display">{_("Мой прогресс")}</h1>
+    <div class="gc-callout guest-only" data-state="info"><a href="account.html">{_("Войди в кабинет")}</a>{_(", чтобы видеть свой прогресс, закладки и конспекты на любом устройстве.")}</div>
+    <div class="user-only">
     <p class="gc-muted">{_("Балл модуля = 40% квиз (лучшая попытка) + 60% лабораторная; в модулях с задачами — 30% квиз + 30% задачи + 40% лабораторная. «Освоен» — квиз ≥ 80%, все задачи решены и все пункты лабораторной. Ручная отметка видна как «отмечен», это честно другое.")}</p>
     <section class="gc-panel">
       <p class="gc-label gc-muted">{_("Весь курс")}</p>
@@ -1634,7 +1642,7 @@ def render_progress(model: dict) -> str:
         <span class="gc-muted" data-lab-msg aria-live="polite"></span>
       </div>
       <ul class="progress-labs" data-lab-results></ul>
-    </section>""")
+    </section>""") + "\n    </div>"
     return layout(title=_("Мой прогресс"), base=base, body=body + module_map_tag(model), active="progress",
                   extra_head=f'\n  <script src="{base}{up()}assets/progress-page.js" defer></script>')
 

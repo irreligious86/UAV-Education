@@ -60,7 +60,13 @@ const LOCAL = "uav-student:progress:v1";
   await p.goto(`${BASE}/pages/account.html`, { waitUntil: "networkidle" });
   assert.strictEqual(await p.isVisible('[data-acc="user"]'), false, "a guest sees only the sign-in, not progress, bookmarks or notes");
   await p.goto(`${BASE}/index.html`, { waitUntil: "networkidle" });
-  ok("flag on: one header entry «Кабинет»; a guest's account page shows only the sign-in");
+  assert.strictEqual(await p.getAttribute("html", "data-auth"), "guest");
+  assert.strictEqual(await p.isVisible("[data-progress-of]"), false, "a guest sees no progress bars");
+  await p.goto(`${BASE}/pages/progress.html`, { waitUntil: "networkidle" });
+  assert.strictEqual(await p.isVisible(".user-only"), false, "a guest's progress page only invites to sign in");
+  assert.ok(await p.isVisible(".guest-only"));
+  await p.goto(`${BASE}/index.html`, { waitUntil: "networkidle" });
+  ok("flag on: one header entry «Кабинет»; a guest sees no progress, the account page shows only the sign-in");
 
   // 2. registration merges anonymous progress into the account
   await p.goto(`${BASE}/pages/account.html`, { waitUntil: "networkidle" });
@@ -79,6 +85,7 @@ const LOCAL = "uav-student:progress:v1";
   assert.strictEqual(await p.textContent("#nav-account"), "Кабинет");
   assert.strictEqual(await p.getAttribute("#nav-account", "title"), "alice");
   assert.ok(await p.isVisible('[data-acc-exams]'), "signed in: exams tile in the account area");
+  assert.strictEqual(await p.getAttribute("html", "data-auth"), "user");
   assert.ok(/^data:image\/svg\+xml/.test(await p.getAttribute("#nav-account img.nav-avatar", "src")));   // initials until a photo is set
   // profile picture: a real file goes through the canvas, lands in the profile and in the header
   if (!/account\.html/.test(p.url())) await p.goto(`${BASE}/pages/account.html`, { waitUntil: "networkidle" });

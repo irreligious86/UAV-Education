@@ -23,6 +23,7 @@ const NOTES = "uav-student:notes:v1", MARKS = "uav-student:bookmarks:v1";
 
   for (const width of [1280, 400]) {
     const ctx = await browser.newContext({ viewport: { width, height: 900 }, acceptDownloads: true });
+    await ctx.addInitScript(() => { window.UAV_BACKEND = { enabled: false, url: "", anonKey: "" }; });   // local mode: accounts off
     const p = await ctx.newPage(); watch(p);
     await p.goto(`${BASE}/${LESSON}`, { waitUntil: "networkidle" });
 
@@ -139,6 +140,7 @@ const NOTES = "uav-student:notes:v1", MARKS = "uav-student:bookmarks:v1";
   // ------------------------------------------------------------------ old positional anchors ("sec-N", before build ids)
   {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await ctx.addInitScript(() => { window.UAV_BACKEND = { enabled: false, url: "", anonKey: "" }; });   // local mode: accounts off
     const p = await ctx.newPage(); watch(p);
     await p.goto(`${BASE}/${LESSON}`, { waitUntil: "networkidle" });
     const H = await p.$$eval(".module-body h2, .module-body h3, .module-body h4.md-subheading",
