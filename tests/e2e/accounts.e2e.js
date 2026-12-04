@@ -96,6 +96,13 @@ const LOCAL = "uav-student:progress:v1";
   assert.strictEqual(await p.isVisible("[data-acc-avatar-remove]"), true);
   await p.click("[data-acc-avatar-remove]");
   await p.waitForFunction(() => /^data:image\/svg/.test(document.querySelector("[data-acc-avatar]").src));
+  // ready-made pictures: six presets, one click saves it like a photo
+  assert.strictEqual(await p.locator("[data-acc-avatar-presets] button").count(), 6);
+  await p.click('[data-preset="quad"]');
+  await p.waitForFunction(() => /^data:image\/(webp|jpeg)/.test(document.querySelector("[data-acc-avatar]").src));
+  assert.ok((await p.getAttribute("[data-acc-avatar]", "src")).length < 120000, "preset fits the profile limit");
+  await p.click("[data-acc-avatar-remove]");
+  await p.waitForFunction(() => /^data:image\/svg/.test(document.querySelector("[data-acc-avatar]").src));
   ok("profile picture: upload, shown in the header, removed back to initials");
   const server = await p.evaluate(() => { const db = JSON.parse(localStorage.getItem("fake-supabase-db")); const u = db.users.find((x) => x.username === "alice"); return db.progress[u.id].data; });
   assert.deepStrictEqual(server.done, ["f-mechanics"]);

@@ -794,3 +794,12 @@ html[data-auth="guest"] [data-progress-label],
 html[data-auth="guest"] [data-module-score],
 html[data-auth="guest"] [data-resume],
 html[data-auth="guest"] [data-path-continue] { display: none !important; }
+
+/* profile picture: click or drop on the picture, ready-made pictures */
+.acc-avatar[role="button"] { cursor: pointer; transition: border-color .2s ease, box-shadow .2s ease; }
+.acc-avatar[role="button"]:hover, .acc-avatar[role="button"]:focus-visible, .acc-avatar[data-drop] { border-color: var(--gc-accent-hud); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gc-accent-hud) 30%, transparent); outline: none; }
+.acc-avatar-hint { font-size: 12px; line-height: 17px; margin: 6px 0 0; }
+.acc-avatar-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.acc-avatar-preset { width: 44px; height: 44px; padding: 0; border: 2px solid var(--gc-line); border-radius: 50%; overflow: hidden; cursor: pointer; background: none; }
+.acc-avatar-preset canvas { display: block; width: 100%; height: 100%; }
+.acc-avatar-preset:hover, .acc-avatar-preset:focus-visible { border-color: var(--gc-accent-hud); outline: none; }

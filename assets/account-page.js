@@ -171,20 +171,58 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       img.src = url;
     });
   }
+  // ready-made pictures: drawn on a canvas, saved the same way as an uploaded photo (a small webp/jpeg data URL)
+  var PRESETS = [
+    { id: "quad", bg: "#16324f", fg: "#7fd0ff" }, { id: "wing", bg: "#1f3d2b", fg: "#9be564" },
+    { id: "prop", bg: "#3d2a14", fg: "#ffb020" }, { id: "target", bg: "#3a1820", fg: "#ff7a70" },
+    { id: "sat", bg: "#2a2145", fg: "#b9a1ff" }, { id: "cell", bg: "#12383a", fg: "#3fd5e0" }
+  ];
+  function drawPreset(pr, n) {
+    var c = document.createElement("canvas"); c.width = c.height = n;
+    var g = c.getContext("2d"), u = n / 128;
+    g.fillStyle = pr.bg; g.fillRect(0, 0, n, n);
+    g.strokeStyle = pr.fg; g.fillStyle = pr.fg; g.lineWidth = 7 * u; g.lineCap = "round"; g.lineJoin = "round";
+    var line = function (x1, y1, x2, y2) { g.beginPath(); g.moveTo(x1 * u, y1 * u); g.lineTo(x2 * u, y2 * u); g.stroke(); };
+    var ring = function (x, y, r) { g.beginPath(); g.arc(x * u, y * u, r * u, 0, 6.2832); g.stroke(); };
+    var dot = function (x, y, r) { g.beginPath(); g.arc(x * u, y * u, r * u, 0, 6.2832); g.fill(); };
+    if (pr.id === "quad") { line(40, 40, 88, 88); line(88, 40, 40, 88); [[36, 36], [92, 36], [36, 92], [92, 92]].forEach(function (p) { ring(p[0], p[1], 15); }); dot(64, 64, 9); }
+    else if (pr.id === "wing") { g.beginPath(); g.moveTo(64 * u, 26 * u); g.lineTo(108 * u, 92 * u); g.lineTo(64 * u, 78 * u); g.lineTo(20 * u, 92 * u); g.closePath(); g.stroke(); line(64, 78, 64, 104); }
+    else if (pr.id === "prop") { g.beginPath(); g.ellipse(64 * u, 40 * u, 11 * u, 26 * u, 0, 0, 6.2832); g.stroke(); g.beginPath(); g.ellipse(64 * u, 88 * u, 11 * u, 26 * u, 0, 0, 6.2832); g.stroke(); dot(64, 64, 8); }
+    else if (pr.id === "target") { ring(64, 64, 34); line(64, 18, 64, 44); line(64, 84, 64, 110); line(18, 64, 44, 64); line(84, 64, 110, 64); dot(64, 64, 5); }
+    else if (pr.id === "sat") { g.strokeRect(50 * u, 50 * u, 28 * u, 28 * u); g.strokeRect(14 * u, 54 * u, 26 * u, 20 * u); g.strokeRect(88 * u, 54 * u, 26 * u, 20 * u); line(40, 64, 50, 64); line(78, 64, 88, 64); line(64, 50, 64, 30); dot(64, 26, 6); }
+    else { g.strokeRect(26 * u, 44 * u, 70 * u, 44 * u); line(102, 56, 102, 76); g.fillRect(36 * u, 54 * u, 14 * u, 24 * u); g.fillRect(56 * u, 54 * u, 14 * u, 24 * u); }
+    return c;
+  }
+  function toDataUrl(c) {
+    var out = c.toDataURL("image/webp", 0.9);
+    return /^data:image\/webp/.test(out) ? out : c.toDataURL("image/jpeg", 0.9);
+  }
   function wireAvatar(A) {
-    var input = $("[data-acc-avatar-file]"), pick = $("[data-acc-avatar-pick]"), rm = $("[data-acc-avatar-remove]");
+    var input = $("[data-acc-avatar-file]"), pick = $("[data-acc-avatar-pick]"), rm = $("[data-acc-avatar-remove]"), pic = $("[data-acc-avatar]");
     if (!input || !pick) return;
+    var save = function (dataUrl, done) {
+      msg(T("Сохраняю картинку…"));
+      return A.setAvatar(dataUrl).then(function () { msg(done, "ok"); }).catch(function (e) { msg(A.humanError(e), "critical"); });
+    };
+    var take = function (f) { if (f) shrinkImage(f).then(function (d) { return save(d, T("Фото обновлено.")); }, function (e) { msg(A.humanError(e), "critical"); }); };
     pick.addEventListener("click", function () { input.click(); });
-    input.addEventListener("change", function () {
-      var f = input.files && input.files[0]; if (!f) return;
-      msg(T("Загружаю фото…"));
-      shrinkImage(f).then(function (d) { return A.setAvatar(d); })
-        .then(function () { msg(T("Фото обновлено."), "ok"); })
-        .catch(function (e) { msg(A.humanError(e), "critical"); })
-        .then(function () { input.value = ""; });
-    });
-    if (rm) rm.addEventListener("click", function () {
-      A.setAvatar(null).then(function () { msg(T("Фото убрано."), "ok"); }).catch(function (e) { msg(A.humanError(e), "critical"); });
+    input.addEventListener("change", function () { take(input.files && input.files[0]); input.value = ""; });
+    if (pic) {
+      pic.setAttribute("role", "button"); pic.setAttribute("tabindex", "0"); pic.title = T("Загрузить фото");
+      pic.addEventListener("click", function () { input.click(); });
+      pic.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); } });
+      ["dragenter", "dragover"].forEach(function (ev) { pic.addEventListener(ev, function (e) { e.preventDefault(); pic.setAttribute("data-drop", ""); }); });
+      ["dragleave", "drop"].forEach(function (ev) { pic.addEventListener(ev, function (e) { e.preventDefault(); pic.removeAttribute("data-drop"); }); });
+      pic.addEventListener("drop", function (e) { take(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]); });
+    }
+    if (rm) rm.addEventListener("click", function () { save(null, T("Фото убрано.")); });
+    var box = $("[data-acc-avatar-presets]");
+    if (box && !box.firstChild) PRESETS.forEach(function (pr) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "acc-avatar-preset"; b.setAttribute("data-preset", pr.id);
+      b.setAttribute("aria-label", T("Готовая картинка") + " " + pr.id);
+      b.appendChild(drawPreset(pr, 44));
+      b.addEventListener("click", function () { save(toDataUrl(drawPreset(pr, 128)), T("Картинка выбрана.")); });
+      box.appendChild(b);
     });
   }
 
