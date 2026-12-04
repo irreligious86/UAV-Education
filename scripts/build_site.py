@@ -1219,6 +1219,19 @@ def module_map_tag(model: dict) -> str:
     return f'\n    <script type="application/json" id="nb-modules">{data}</script>'
 
 
+def acc_subnav(active: str) -> str:
+    """Tabs of the account area («Кабинет»): the same row on the account, progress, exam and admin pages, so it is
+    always clear where you are and how to get to the other parts (Alex, 2026-12-04). The admin tab is shown to
+    staff by assets/account.js."""
+    items = (("account", "account.html", _("Профиль")), ("progress", "progress.html", _("Прогресс")),
+             ("bookmarks", "progress.html#bookmarks", _("Закладки")), ("notes", "progress.html#notes", _("Конспекты")),
+             ("exam", "exam.html", _("Экзамены")), ("admin", "admin.html", _("Админка")))
+    links = "".join(
+        f'<a href="{href}"' + (' aria-current="page"' if key == active else "") + (' data-acc-admin-tab hidden' if key == "admin" else "")
+        + f'>{label}</a>' for key, href, label in items)
+    return f'    <nav class="acc-subnav user-only" aria-label="{_("Разделы кабинета")}"><span class="acc-subnav__title">{_("Кабинет")}</span>{links}</nav>\n'
+
+
 def render_account(model: dict) -> str:
     base = "../"
     body = """    <h1 class="gc-display">Кабинет</h1>
@@ -1264,21 +1277,19 @@ def render_account(model: dict) -> str:
       <div class="acc-id">
         <img class="acc-avatar" data-acc-avatar alt="" width="72" height="72">
         <div>
-          <p class="progress-headline"><span data-acc-username></span> <span class="gc-tag" data-acc-role></span></p>
-          <p class="acc-avatar-actions"><button type="button" class="gc-tag" data-acc-avatar-pick>Загрузить фото</button> <button type="button" class="gc-tag" data-acc-avatar-remove hidden>Убрать фото</button>
+          <p class="progress-headline"><span data-acc-username></span> <button type="button" class="nb-tool acc-rename-open" data-acc-rename-open aria-expanded="false" aria-label="Сменить имя" title="Сменить имя">✎</button> <span class="gc-tag" data-acc-role></span></p>
+          <p class="acc-avatar-actions"><button type="button" class="gc-tag" data-acc-avatar-pick>Загрузить фото</button> <button type="button" class="gc-tag" data-acc-avatar-choose aria-expanded="false">Выбрать картинку</button> <button type="button" class="gc-tag" data-acc-avatar-remove hidden>Убрать фото</button>
             <input type="file" accept="image/*" data-acc-avatar-file hidden></p>
-          <p class="gc-muted acc-avatar-hint">Нажми на картинку или перетащи на неё файл. Фото обрезается до квадрата и уменьшается до 128 px.</p>
-          <div class="acc-avatar-presets" data-acc-avatar-presets role="group" aria-label="Готовые картинки"></div>
+          <div class="acc-avatar-presets" data-acc-avatar-presets role="group" aria-label="Готовые картинки" hidden></div>
         </div>
       </div>
       <p class="gc-muted">Почта: <span data-acc-email></span> · данные в аккаунте: <span class="gc-tag" data-acc-sync></span> <button type="button" class="gc-tag" data-acc-sync-now hidden>Повторить сохранение</button></p>
       <p class="gc-muted" data-acc-groups hidden>Группы: <span data-acc-group-names></span></p>
-      <form class="acc-form acc-form--inline" data-form="rename">
+      <form class="acc-form acc-form--inline" data-form="rename" hidden>
         <label>Сменить имя <input type="text" name="username" pattern="[a-z0-9_]{3,32}" required></label>
         <gc-button type="submit" variant="secondary">Сохранить</gc-button>
       </form>
       <div class="progress-actions">
-        <a class="gc-tag" href="progress.html">Моя ведомость</a>
         <gc-button variant="secondary" data-acc-logout>Выйти</gc-button>
       </div>
       <p class="gc-muted">Прогресс, закладки, конспекты и настройки сохраняются в аккаунте сами. При выходе их копия в этом браузере стирается — в аккаунте всё остаётся.</p>
@@ -1286,7 +1297,7 @@ def render_account(model: dict) -> str:
     <section class="gc-panel acc-block" data-acc="user" hidden>
       <h2 class="acc-h">Мои материалы</h2>
       <div class="acc-tiles">
-        <a class="gc-card" href="progress.html"><strong>Ведомость</strong><div class="gc-muted">пройденные модули, квизы, лабораторные</div></a>
+        <a class="gc-card" href="progress.html"><strong>Прогресс</strong><div class="gc-muted">пройденные модули, квизы, лабораторные</div></a>
         <a class="gc-card" href="progress.html#history"><strong>История</strong><div class="gc-muted">последние открытые уроки и место, где остановился</div></a>
         <a class="gc-card" href="progress.html#bookmarks"><strong>Закладки</strong><div class="gc-muted">модули и разделы, к которым хочешь вернуться</div></a>
         <a class="gc-card" href="progress.html#notes"><strong>Конспекты</strong><div class="gc-muted">твои заметки к урокам и разделам, поиск и выгрузка</div></a>
@@ -1305,7 +1316,7 @@ def render_account(model: dict) -> str:
       <p class="gc-muted" data-acc-feedback-empty>Сообщений пока нет.</p>
     </section>
 """
-    body = tr_html(body)
+    body = acc_subnav("account") + tr_html(body.replace('    <h1 class="gc-display">Кабинет</h1>', '    <h1 class="gc-display">Профиль</h1>', 1))
     return layout(title=_("Кабинет"), base=base, body=body + module_map_tag(model), active="account",
                   extra_head=f'\n  <script src="{base}{up()}assets/account-page.js" defer></script>')
 
@@ -1330,7 +1341,7 @@ def render_exam() -> str:
       <gc-button variant="secondary" data-ex-back>К списку экзаменов</gc-button>
     </section>
     <p class="acc-msg" data-acc-msg aria-live="polite"></p>"""
-    return layout(title=_("Экзамены"), base=base, body=tr_html(body), active="progress",
+    return layout(title=_("Экзамены"), base=base, body=acc_subnav("exam") + tr_html(body), active="progress",
                   extra_head=f'\n  <script src="{base}{up()}assets/exam-page.js" defer></script>')
 
 
@@ -1396,7 +1407,7 @@ def render_admin(model: dict) -> str:
       </div>
     </section>
     <p class="acc-msg" data-acc-msg aria-live="polite"></p>"""
-    return layout(title=_("Администрация"), base=base, body=tr_html(body) + module_map_tag(model), active="progress",
+    return layout(title=_("Администрация"), base=base, body=acc_subnav("admin") + tr_html(body) + module_map_tag(model), active="progress",
                   extra_head=f'\n  <script src="{base}{up()}assets/admin-page.js" defer></script>')
 
 
@@ -1645,7 +1656,7 @@ def render_progress(model: dict) -> str:
       </div>
       <ul class="progress-labs" data-lab-results></ul>
     </section>""") + "\n    </div>"
-    return layout(title=_("Мой прогресс"), base=base, body=body + module_map_tag(model), active="progress",
+    return layout(title=_("Мой прогресс"), base=base, body=acc_subnav("progress") + body + module_map_tag(model), active="progress",
                   extra_head=f'\n  <script src="{base}{up()}assets/progress-page.js" defer></script>')
 
 

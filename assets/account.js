@@ -285,6 +285,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       a.insertBefore(img, a.firstChild);
       a.title = st.profile.username || "";
     } else a.removeAttribute("title");
+    var tab = document.querySelector("[data-acc-admin-tab]"); if (tab) tab.hidden = !snapshot().isStaff;
     // the account area: the account page and what it leads to (progress, exams, admin)
     if (/\/pages\/(account|progress|exam|admin)\.html$/.test(location.pathname)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   }

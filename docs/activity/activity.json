@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-04T06:28:48+00:00",
- "head": "284829fa",
+ "generated_at": "2026-12-04T06:39:21+00:00",
+ "head": "e2abd356",
  "totals": {
   "day": "2026-12-04",
   "date": "2026-12-04T23:59:59Z",
-  "commits": 18,
+  "commits": 20,
   "modules_added": 0,
   "modules_touched": 12,
   "content_lines_added": 107,
@@ -15,7 +15,7 @@
   "modules_total": 176,
   "words_total": 705336,
   "diagrams_total": 383,
-  "commits_total": 385,
+  "commits_total": 387,
   "fc_errors_total": 239,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -324,7 +324,7 @@
   {
    "day": "2026-12-04",
    "date": "2026-12-04T23:59:59Z",
-   "commits": 18,
+   "commits": 20,
    "modules_added": 0,
    "modules_touched": 12,
    "content_lines_added": 107,
@@ -4200,7 +4200,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "px4",
+   "section": "inav",
    "modules": [
     "inav-gps",
     "inav-intro",
@@ -5412,7 +5412,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "tools",
    "modules": [
     "ap-logs",
     "data-python",
@@ -5438,7 +5438,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "tools",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -5490,7 +5490,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "estimation",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -6480,7 +6480,7 @@
    "diagram_scripts": 0,
    "task_banks": 3,
    "quiz_banks": 4,
-   "section": "foundation",
+   "section": "electronics",
    "modules": [
     "diag-troubleshooting",
     "el-measure",
@@ -6515,7 +6515,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "math",
+   "section": "estimation",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -7365,7 +7365,7 @@
    "diagram_scripts": 6,
    "task_banks": 6,
    "quiz_banks": 6,
-   "section": "companion",
+   "section": "estimation",
    "modules": [
     "comp-jetson-nano",
     "nav-indoor",
@@ -8334,7 +8334,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "math",
+   "section": "estimation",
    "modules": [
     "est-kalman",
     "math-ode-dyn"
@@ -9959,7 +9959,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "electronics",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -9984,7 +9984,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 3,
-   "section": "companion",
+   "section": "estimation",
    "modules": [
     "est-gnss",
     "per-visual-nav",
@@ -12399,6 +12399,48 @@
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "fix"
+  },
+  {
+   "sha": "51488e54",
+   "date": "2026-12-04T06:30:51+00:00",
+   "day": "2026-12-04",
+   "subject": "Slot 14 published; register A-047 to A-055 fixed; re-plan",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "e2abd356",
+   "date": "2026-12-04T06:31:18+00:00",
+   "day": "2026-12-04",
+   "subject": "Account e2e: look for the guest notice in the page body",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "infra"
   }
  ]
 }

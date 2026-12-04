@@ -57,7 +57,8 @@
     </div>
   </header>
   <main class="gc-container site-main">
-    <h1 class="gc-display">Кабинет</h1>
+    <nav class="acc-subnav user-only" aria-label="Разделы кабинета"><span class="acc-subnav__title">Кабинет</span><a href="account.html" aria-current="page">Профиль</a><a href="progress.html">Прогресс</a><a href="progress.html#bookmarks">Закладки</a><a href="progress.html#notes">Конспекты</a><a href="exam.html">Экзамены</a><a href="admin.html" data-acc-admin-tab hidden>Админка</a></nav>
+    <h1 class="gc-display">Профиль</h1>
     <p class="acc-msg" data-acc-msg aria-live="polite"></p>
     <section class="gc-panel acc-preview" data-acc-preview hidden>
       <p><span class="gc-tag" data-state="caution">Предпросмотр</span> Аккаунты скоро заработают. Пока сервер не подключён, войти нельзя: прогресс, настройки и заметки хранятся в этом браузере и перейдут в аккаунт после регистрации.</p>
@@ -100,21 +101,19 @@
       <div class="acc-id">
         <img class="acc-avatar" data-acc-avatar alt="" width="72" height="72">
         <div>
-          <p class="progress-headline"><span data-acc-username></span> <span class="gc-tag" data-acc-role></span></p>
-          <p class="acc-avatar-actions"><button type="button" class="gc-tag" data-acc-avatar-pick>Загрузить фото</button> <button type="button" class="gc-tag" data-acc-avatar-remove hidden>Убрать фото</button>
+          <p class="progress-headline"><span data-acc-username></span> <button type="button" class="nb-tool acc-rename-open" data-acc-rename-open aria-expanded="false" aria-label="Сменить имя" title="Сменить имя">✎</button> <span class="gc-tag" data-acc-role></span></p>
+          <p class="acc-avatar-actions"><button type="button" class="gc-tag" data-acc-avatar-pick>Загрузить фото</button> <button type="button" class="gc-tag" data-acc-avatar-choose aria-expanded="false">Выбрать картинку</button> <button type="button" class="gc-tag" data-acc-avatar-remove hidden>Убрать фото</button>
             <input type="file" accept="image/*" data-acc-avatar-file hidden></p>
-          <p class="gc-muted acc-avatar-hint">Нажми на картинку или перетащи на неё файл. Фото обрезается до квадрата и уменьшается до 128 px.</p>
-          <div class="acc-avatar-presets" data-acc-avatar-presets role="group" aria-label="Готовые картинки"></div>
+          <div class="acc-avatar-presets" data-acc-avatar-presets role="group" aria-label="Готовые картинки" hidden></div>
         </div>
       </div>
       <p class="gc-muted">Почта: <span data-acc-email></span> · данные в аккаунте: <span class="gc-tag" data-acc-sync></span> <button type="button" class="gc-tag" data-acc-sync-now hidden>Повторить сохранение</button></p>
       <p class="gc-muted" data-acc-groups hidden>Группы: <span data-acc-group-names></span></p>
-      <form class="acc-form acc-form--inline" data-form="rename">
+      <form class="acc-form acc-form--inline" data-form="rename" hidden>
         <label>Сменить имя <input type="text" name="username" pattern="[a-z0-9_]{3,32}" required></label>
         <gc-button type="submit" variant="secondary">Сохранить</gc-button>
       </form>
       <div class="progress-actions">
-        <a class="gc-tag" href="progress.html">Моя ведомость</a>
         <gc-button variant="secondary" data-acc-logout>Выйти</gc-button>
       </div>
       <p class="gc-muted">Прогресс, закладки, конспекты и настройки сохраняются в аккаунте сами. При выходе их копия в этом браузере стирается — в аккаунте всё остаётся.</p>
@@ -122,7 +121,7 @@
     <section class="gc-panel acc-block" data-acc="user" hidden>
       <h2 class="acc-h">Мои материалы</h2>
       <div class="acc-tiles">
-        <a class="gc-card" href="progress.html"><strong>Ведомость</strong><div class="gc-muted">пройденные модули, квизы, лабораторные</div></a>
+        <a class="gc-card" href="progress.html"><strong>Прогресс</strong><div class="gc-muted">пройденные модули, квизы, лабораторные</div></a>
         <a class="gc-card" href="progress.html#history"><strong>История</strong><div class="gc-muted">последние открытые уроки и место, где остановился</div></a>
         <a class="gc-card" href="progress.html#bookmarks"><strong>Закладки</strong><div class="gc-muted">модули и разделы, к которым хочешь вернуться</div></a>
         <a class="gc-card" href="progress.html#notes"><strong>Конспекты</strong><div class="gc-muted">твои заметки к урокам и разделам, поиск и выгрузка</div></a>

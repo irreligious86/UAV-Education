@@ -172,26 +172,37 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       img.src = url;
     });
   }
-  // ready-made pictures: drawn on a canvas, saved the same way as an uploaded photo (a small webp/jpeg data URL)
+  // ready-made pictures: minimal portraits of different people, drawn on a canvas and saved the same way as an
+  // uploaded photo (a small webp/jpeg data URL). Shown only while choosing (Alex, 2026-12-04).
   var PRESETS = [
-    { id: "quad", bg: "#16324f", fg: "#7fd0ff" }, { id: "wing", bg: "#1f3d2b", fg: "#9be564" },
-    { id: "prop", bg: "#3d2a14", fg: "#ffb020" }, { id: "target", bg: "#3a1820", fg: "#ff7a70" },
-    { id: "sat", bg: "#2a2145", fg: "#b9a1ff" }, { id: "cell", bg: "#12383a", fg: "#3fd5e0" }
+    { id: "p1", bg: "#1d3557", skin: "#f1c9a5", hair: "#3b2a20", top: "#457b9d", style: "short" },
+    { id: "p2", bg: "#3c2a4d", skin: "#e0ac86", hair: "#1c1c1c", top: "#9d4edd", style: "long" },
+    { id: "p3", bg: "#1f4037", skin: "#8d5a3b", hair: "#111111", top: "#52b788", style: "curly" },
+    { id: "p4", bg: "#4a2c2a", skin: "#f6d5b8", hair: "#b5651d", top: "#e76f51", style: "bun" },
+    { id: "p5", bg: "#22333b", skin: "#c68b63", hair: "#2b2b2b", top: "#e9c46a", style: "beard" },
+    { id: "p6", bg: "#2b2d42", skin: "#f1c9a5", hair: "#9a9a9a", top: "#8d99ae", style: "bald" },
+    { id: "p7", bg: "#14342b", skin: "#a9714b", hair: "#0d5c63", top: "#2a9d8f", style: "scarf" },
+    { id: "p8", bg: "#3a2e1f", skin: "#e0ac86", hair: "#5a3825", top: "#bc6c25", style: "cap" }
   ];
   function drawPreset(pr, n) {
     var c = document.createElement("canvas"); c.width = c.height = n;
-    var g = c.getContext("2d"), u = n / 128;
+    var g = c.getContext("2d"), u = n / 128, TAU = 6.2832;
+    var circle = function (x, y, r, col) { g.fillStyle = col; g.beginPath(); g.arc(x * u, y * u, r * u, 0, TAU); g.fill(); };
+    var ell = function (x, y, rx, ry, col, a0, a1) { g.fillStyle = col; g.beginPath(); g.ellipse(x * u, y * u, rx * u, ry * u, 0, a0 || 0, a1 === undefined ? TAU : a1); g.fill(); };
     g.fillStyle = pr.bg; g.fillRect(0, 0, n, n);
-    g.strokeStyle = pr.fg; g.fillStyle = pr.fg; g.lineWidth = 7 * u; g.lineCap = "round"; g.lineJoin = "round";
-    var line = function (x1, y1, x2, y2) { g.beginPath(); g.moveTo(x1 * u, y1 * u); g.lineTo(x2 * u, y2 * u); g.stroke(); };
-    var ring = function (x, y, r) { g.beginPath(); g.arc(x * u, y * u, r * u, 0, 6.2832); g.stroke(); };
-    var dot = function (x, y, r) { g.beginPath(); g.arc(x * u, y * u, r * u, 0, 6.2832); g.fill(); };
-    if (pr.id === "quad") { line(40, 40, 88, 88); line(88, 40, 40, 88); [[36, 36], [92, 36], [36, 92], [92, 92]].forEach(function (p) { ring(p[0], p[1], 15); }); dot(64, 64, 9); }
-    else if (pr.id === "wing") { g.beginPath(); g.moveTo(64 * u, 26 * u); g.lineTo(108 * u, 92 * u); g.lineTo(64 * u, 78 * u); g.lineTo(20 * u, 92 * u); g.closePath(); g.stroke(); line(64, 78, 64, 104); }
-    else if (pr.id === "prop") { g.beginPath(); g.ellipse(64 * u, 40 * u, 11 * u, 26 * u, 0, 0, 6.2832); g.stroke(); g.beginPath(); g.ellipse(64 * u, 88 * u, 11 * u, 26 * u, 0, 0, 6.2832); g.stroke(); dot(64, 64, 8); }
-    else if (pr.id === "target") { ring(64, 64, 34); line(64, 18, 64, 44); line(64, 84, 64, 110); line(18, 64, 44, 64); line(84, 64, 110, 64); dot(64, 64, 5); }
-    else if (pr.id === "sat") { g.strokeRect(50 * u, 50 * u, 28 * u, 28 * u); g.strokeRect(14 * u, 54 * u, 26 * u, 20 * u); g.strokeRect(88 * u, 54 * u, 26 * u, 20 * u); line(40, 64, 50, 64); line(78, 64, 88, 64); line(64, 50, 64, 30); dot(64, 26, 6); }
-    else { g.strokeRect(26 * u, 44 * u, 70 * u, 44 * u); line(102, 56, 102, 76); g.fillRect(36 * u, 54 * u, 14 * u, 24 * u); g.fillRect(56 * u, 54 * u, 14 * u, 24 * u); }
+    if (pr.style === "long") ell(64, 66, 34, 44, pr.hair);                       // hair behind the shoulders
+    if (pr.style === "scarf") ell(64, 62, 33, 40, pr.hair);                      // head covering
+    ell(64, 132, 46, 44, pr.top);                                                // shoulders
+    g.fillStyle = pr.skin; g.fillRect(55 * u, 78 * u, 18 * u, 16 * u);           // neck
+    circle(64, 56, 25, pr.skin);                                                 // head
+    if (pr.style === "short") { ell(64, 46, 26, 20, pr.hair, Math.PI, TAU); }
+    else if (pr.style === "long") { ell(64, 46, 27, 22, pr.hair, Math.PI, TAU); }
+    else if (pr.style === "curly") { [[44, 42], [54, 32], [66, 29], [78, 33], [86, 43], [40, 54], [89, 55]].forEach(function (p) { circle(p[0], p[1], 10, pr.hair); }); }
+    else if (pr.style === "bun") { circle(64, 24, 11, pr.hair); ell(64, 46, 26, 20, pr.hair, Math.PI, TAU); }
+    else if (pr.style === "beard") { ell(64, 45, 26, 19, pr.hair, Math.PI, TAU); ell(64, 64, 22, 20, pr.hair, 0.15, Math.PI - 0.15); circle(64, 60, 13, pr.skin); }
+    else if (pr.style === "bald") { ell(64, 60, 27, 12, pr.hair, Math.PI * 0.9, Math.PI * 1.1); ell(64, 60, 27, 12, pr.hair, -0.1 * Math.PI, 0.1 * Math.PI); }
+    else if (pr.style === "scarf") { ell(64, 44, 27, 20, pr.hair, Math.PI, TAU); }
+    else if (pr.style === "cap") { ell(64, 44, 27, 19, pr.top, Math.PI, TAU); g.fillStyle = pr.top; g.fillRect(60 * u, 40 * u, 38 * u, 7 * u); }
     return c;
   }
   function toDataUrl(c) {
@@ -217,12 +228,18 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       pic.addEventListener("drop", function (e) { take(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]); });
     }
     if (rm) rm.addEventListener("click", function () { save(null, T("Фото убрано.")); });
-    var box = $("[data-acc-avatar-presets]");
+    var box = $("[data-acc-avatar-presets]"), choose = $("[data-acc-avatar-choose]");
+    if (choose && box) choose.addEventListener("click", function () {
+      box.hidden = !box.hidden; choose.setAttribute("aria-expanded", String(!box.hidden));
+    });
     if (box && !box.firstChild) PRESETS.forEach(function (pr) {
       var b = document.createElement("button"); b.type = "button"; b.className = "acc-avatar-preset"; b.setAttribute("data-preset", pr.id);
       b.setAttribute("aria-label", T("Готовая картинка") + " " + pr.id);
       b.appendChild(drawPreset(pr, 44));
-      b.addEventListener("click", function () { save(toDataUrl(drawPreset(pr, 128)), T("Картинка выбрана.")); });
+      b.addEventListener("click", function () {
+        save(toDataUrl(drawPreset(pr, 128)), T("Картинка выбрана."));
+        box.hidden = true; if (choose) choose.setAttribute("aria-expanded", "false");   // the row is needed only while choosing
+      });
       box.appendChild(b);
     });
   }
@@ -254,7 +271,13 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       return A.resetPassword(d.email).then(function () { return T("Если такая почта есть, ссылка для смены пароля уже в пути."); });
     });
     wireSubmit($('[data-form="newpass"]'), function (d) { return A.updatePassword(d.password).then(function () { return T("Пароль обновлён."); }); });
-    wireSubmit($('[data-form="rename"]'), function (d) { return A.rename(d.username).then(function () { return T("Имя сохранено."); }); });
+    // the name is set once; the form stays folded behind the pencil next to it
+    var rf = $('[data-form="rename"]'), ro = $("[data-acc-rename-open]");
+    if (ro && rf) ro.addEventListener("click", function () {
+      rf.hidden = !rf.hidden; ro.setAttribute("aria-expanded", String(!rf.hidden));
+      if (!rf.hidden) { var inp = rf.querySelector("input"); inp.value = $("[data-acc-username]").textContent; inp.focus(); inp.select(); }
+    });
+    wireSubmit(rf, function (d) { return A.rename(d.username).then(function () { rf.hidden = true; if (ro) ro.setAttribute("aria-expanded", "false"); return T("Имя сохранено."); }); });
     wireAvatar(A);
     var armed = false;   // second click forces logout when progress is not synced
     $("[data-acc-logout]").addEventListener("click", function () {

@@ -97,8 +97,12 @@ const LOCAL = "uav-student:progress:v1";
   await p.click("[data-acc-avatar-remove]");
   await p.waitForFunction(() => /^data:image\/svg/.test(document.querySelector("[data-acc-avatar]").src));
   // ready-made pictures: six presets, one click saves it like a photo
-  assert.strictEqual(await p.locator("[data-acc-avatar-presets] button").count(), 6);
-  await p.click('[data-preset="quad"]');
+  assert.strictEqual(await p.isVisible("[data-acc-avatar-presets]"), false, "the pictures show only while choosing");
+  await p.click("[data-acc-avatar-choose]");
+  assert.strictEqual(await p.locator("[data-acc-avatar-presets] button:visible").count(), 8);
+  await p.click('[data-preset="p3"]');
+  assert.strictEqual(await p.isVisible("[data-acc-avatar-presets]"), false, "the row folds after a choice");
+  assert.strictEqual(await p.isVisible('[data-form="rename"]'), false, "the rename form is folded until asked for");
   await p.waitForFunction(() => /^data:image\/(webp|jpeg)/.test(document.querySelector("[data-acc-avatar]").src));
   assert.ok((await p.getAttribute("[data-acc-avatar]", "src")).length < 120000, "preset fits the profile limit");
   await p.click("[data-acc-avatar-remove]");
