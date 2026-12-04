@@ -26,7 +26,7 @@ related:
   - bf-custom
 next: []
 source: content/betaflight/bf-hd-osd-video.md
-source_hash: 56302fe92b18
+source_hash: 32d2c6b4a26a
 ---
 
 ## summary
@@ -426,7 +426,7 @@ Propellers are off in all steps. Flying is needed only in step 6.
 3. **The first link and the OSD.** Linking per the system's manual. After boot: `status` shows `OSD: MSP (… x …)`, `get osd_canvas` — the size from the goggles (HDZero 50×18). On HDZero the blue LED blinked 3 times. The voltage, LQ and mode are visible in the goggles. Arming without propellers checks that the warnings (`ARMING_DISABLED`) are drawn, and that on HDZero/an MSP VTX the power leaves LP.
 4. **Power.** In CE mode set 25 mW. On HDZero check the Video Transmitter tab: type MSP, power from the table.
 5. **Recording.** 60 s of recording on the bench. The file opens on a PC, and the OSD (if it is recorded) and the time are visible in it. Note where the recording goes: the air unit or the goggles.
-6. **Flight.** A 60 s hover, then a circuit of 2–3 minutes. The OSD warnings are visible, and recording started by itself (`Auto Record on Takeoff` on DJI). Latency is measured by the method from `link-digital-video`.
+6. **Flight.** Open area, nobody within 15 m; on any abort sign land and disarm. A 60 s hover, then a circuit of 2–3 minutes. The OSD warnings are visible, and recording started by itself (`Auto Record on Takeoff` on DJI). Latency is measured by the method from `link-digital-video`.
 
 Abort: a smell, the overheat protection blinking, the receiver disappearing after saving Ports (a sign of a config reset), the OSD blinking or disappearing in flight.
 

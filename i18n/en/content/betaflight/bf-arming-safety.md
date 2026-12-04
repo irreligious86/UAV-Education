@@ -26,7 +26,7 @@ related:
 next:
   - bf-filters
 source: content/betaflight/bf-arming-safety.md
-source_hash: 36dd11d5d1f9
+source_hash: 2d09bafafab8
 ---
 
 ## summary
@@ -392,7 +392,7 @@ Take the last `status` through an MSP bridge without the app or look at the OSD:
 
 **2. Motor order and direction.** The Motors tab, “I understand the risks”. Raise each slider in turn to ~1100. Motor 1 should spin — rear right CW, 2 — front right CCW, 3 — rear left CCW, 4 — front left CW (props in). The direction is visible from the strip of tape on the bell. The fix is Reorder motors and Motor direction (bf-setup-scratch, step 7). Then a check without the app, with the aircraft armed on the bench. Tilt it by hand 10–15° to the right: the right motors should speed up and the left ones slow down. If it is the other way around — this is the “flip on takeoff”, do not go any further. Tilt it forward: the front ones should speed up. Yaw with the stick to the right: the motors that rotate counterclockwise should speed up (2 and 3 with props in). Hold the tilt for no longer than 1–2 s: a long tilt by hand is scenario D, and it will end with a `RUNAWAY` disarm.
 
-**3. The first arm without props.** Betaflight App is disconnected (otherwise `MSP`), ARM is on a switch. Expected: the `ARMING` signal, the motors idling evenly. Check the switch disarm, then a repeat arm. If GPS Rescue is configured — check that `GPS` stays set without satellites. If PREARM is set — check that a repeat arm without toggling PREARM is blocked (`NOPREARM`).
+**3. The first arm without props.** Betaflight App is disconnected (otherwise `MSP`), ARM is on a switch. Expected: the `ARMING` signal, the motors idling evenly. Check the switch disarm, then a repeat arm. If GPS Rescue is configured — check that `GPS` stays set without satellites. On 7″+ props PREARM is mandatory and the radius is 30 m. If PREARM is set — check that a repeat arm without toggling PREARM is blocked (`NOPREARM`).
 
 **4. The first low hover — the props go on here.** Check the props against the props in diagram and their tightness. The site is grass, people no closer than 10 m, you 5 m behind the aircraft. Arm in ANGLE, smoothly throttle up to liftoff. A hover at 0.3–0.5 m, 10–20 s, landing, disarm. For a large or heavy aircraft (7″+), a tether instead of a free hover: 1.5–2 m of cord from the center of the frame underneath to a ground stake or to a weight heavier than the summed maximum thrust of all motors from the datasheet with a 1.5× margin (never less than 3 times the aircraft's weight: a 7″ often has a thrust-to-weight ratio of 4–8, and a lighter weight becomes a flail on the cord); nobody within 30 m. The cord must not reach the props. **Immediate disarm** on any of these signs:
 - on liftoff the aircraft rolls more than 20° or spins in yaw;

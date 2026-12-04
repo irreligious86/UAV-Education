@@ -46,7 +46,7 @@ related:
 next:
   - bf-ports
 source: content/betaflight/bf-intro.md
-source_hash: b664de123bc6
+source_hash: 3369e684b688
 ---
 
 ## summary
@@ -287,7 +287,7 @@ For every mode: **Add Range** → select the channel and the range of the switch
 
 **Danger:** always **remove the propellers** before testing the motors.
 
-1. **Motors** — enable **I understand the risks**.
+1. **Motors** — enable **I understand the risks** (props off; the first battery connection after soldering goes through a smoke stopper, `f-safety`).
 2. **Motor 1** — check that it corresponds to the physical motor (in Betaflight Quad X: Motor 1 — rear right, 2 — front right, 3 — rear left, 4 — front left).
 3. The rotation direction — per the frame diagram; fix it with the wires or in **BLHeli / Bluejay**.
 4. A mismatch in order/direction is the typical cause of a flip on takeoff.

@@ -25,7 +25,7 @@ related:
 next:
   - bf-pid
 source: content/betaflight/bf-motor-balance.md
-source_hash: d39ec3bf241d
+source_hash: bdd072813e46
 ---
 
 ## summary
@@ -377,7 +377,7 @@ Decode the log: `blackbox_decode LOG00001.BFL`. Without `--index` all the logs o
 3. Tilt: put a straightedge or a level against the shaft axis of each motor relative to the plane of the frame. If a tilt is visible by eye, the arm or the mount is corrected before flight: by the estimate in the theory, 1° on a 10" is already about 7 % in yaw.
 4. The CG: the aircraft with the battery and the full payload on two fingers under the line of motors 1–3, then 2–4. If it tips — move the battery and record the position (a mark on the frame).
 
-**The field; the props go on here.** Calm air or wind of no more than 3–4 m/s (a course guideline), a height of 2–3 m, Blackbox ≥ 1 kHz, ANGLE or ACRO as you prefer, one mode in all the flights. The program: 20 s of hover, 15 s of level straight flight, landing. Repeat on a second battery. If I_yaw or I_pitch is above 5 % in both logs — the swap test. First swap the props of the suspect corner and its diagonal partner: motors 1 and 4 (and 2 and 3) have the same rotation, so the props are interchangeable. A flight, a log. If the imbalance did not move with the prop — swap the motors (the ESCs stay on their pads). **Right after swapping the motors, check the direction in the Motors tab without props:** the rotation is set by the ESC setting and the phase order at the pad, not by the motor itself, and the swapped motor may spin the other way. Then a flight, a log. It moved with the motor — the motor; it stayed in place even after that — the ESC, the arm or the mount.
+**The field; the props go on here.** Calm air or wind of no more than 3–4 m/s (a course guideline), a height of 2–3 m, an open area with nobody within 15 m (30 m for 7″+), Blackbox ≥ 1 kHz, ANGLE or ACRO as you prefer, one mode in all the flights. The program: 20 s of hover, 15 s of level straight flight, landing. Repeat on a second battery. If I_yaw or I_pitch is above 5 % in both logs — the swap test. First swap the props of the suspect corner and its diagonal partner: motors 1 and 4 (and 2 and 3) have the same rotation, so the props are interchangeable. A flight, a log. If the imbalance did not move with the prop — swap the motors (the ESCs stay on their pads). **Right after swapping the motors, check the direction in the Motors tab without props:** the rotation is set by the ESC setting and the phase order at the pad, not by the motor itself, and the swapped motor may spin the other way. Then a flight, a log. It moved with the motor — the motor; it stayed in place even after that — the ESC, the arm or the mount.
 
 **Abort the flight and land if:** the aircraft drifts or spins and the stick cannot hold it; the hover throttle is above 60 % (a course guideline: a mistake in the mass or the props); you hear rattling or a new sound; after landing you cannot keep a finger on a motor for 5 s; one motor in the hover log is above 80 % of travel (the numbers are course guidelines). After a swap test the first takeoff is a short hop to 1 m: it is easy to get a prop direction wrong during the swap.
 

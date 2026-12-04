@@ -25,7 +25,7 @@ related:
 next:
   - bf-hd-osd-video
 source: content/betaflight/bf-led-buzzer.md
-source_hash: 9531b0bab2f5
+source_hash: 076352dd0c72
 ---
 
 ## summary
@@ -387,7 +387,7 @@ The layout is the same as in the theory and in `bf-modes-osd`. The other `led` l
 
 **Abort:** a smell, a hot strip or BEC, an FC reboot on white, 5 V under load below 4.75 V (a course guideline), a motor twitched from the beacon, hot motors after the beacon, another mode turned on during the rxfail test. Remove power; separate the timers or the strip's power; fix `aux`.
 
-**Flight** (optional, at night, brightness 30 %): 2 min of hover; the voltage sag in the OSD is no more than without the strip + 0.1 V (a course guideline).
+**Flight** (optional, at night, brightness 30 %; only where night flight is allowed, `f-regulations`, at a site known in daylight, nobody within 30 m, with an observer; land on any warning): 2 min of hover; the voltage sag in the OSD is no more than without the strip + 0.1 V (a course guideline).
 
 Self-check: the lab is complete when:
 - (calculation) the first script has been run on the source (write down the version), the output of steps 1–5 is saved in your notes and matches the output in the module (on 4.5-maintenance: `strip length = 10`, `total 380 mA`, `beeper_off_flags = 0x00020013`), and you have written down in your own words why “SE” gave violet and why `0,0::C:0` cuts the strip short (compare with the reference below);

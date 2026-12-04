@@ -19,7 +19,7 @@ related:
 next:
   - bf-failsafe
 source: content/betaflight/bf-modes-osd.md
-source_hash: cd31db6b65a3
+source_hash: 48345f59c711
 ---
 
 ## summary
@@ -209,7 +209,7 @@ The same layout as in the example above, with ranges: AUX1 ARM (1700–2100); AU
 ### Step 1. The switch layout
 1. On the radio: assign the switches to channels AUX1…AUX8 (CH5…CH12).
 2. In Modes: ARM — AUX1, the range on the upper position only.
-3. ANGLE — a separate switch; FAILSAFE — STAGE1 on a three-position switch; BEEPER; PREARM, if needed.
+3. ANGLE — a separate switch; FAILSAFE — STAGE1 on a three-position switch; BEEPER; PREARM (mandatory on 7″+ props).
 4. In the tab — check that every switch turns on only its own mode.
 5. `diff all` — save it. Write the layout into the drone's log and repeat it on the others.
 

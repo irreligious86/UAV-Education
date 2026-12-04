@@ -25,7 +25,7 @@ related:
 next:
   - payload-gimbal
 source: content/betaflight/bf-servos-pwm.md
-source_hash: f1dd9d0d69ac
+source_hash: 25480c76d499
 ---
 
 ## summary
@@ -274,7 +274,7 @@ The chain is: the rule → clipping to the rule's min/max → the sum → × the
 
 **Abort:** a smell, a hot BEC or servo, a flight controller reboot when the servo moves, the motors twitch or do not arm after `resource`, the servo hums at rest for longer than 2 s — remove power and restore the “before” `diff all`.
 
-**Flight (optional):** a hover at 1–2 m in ANGLE, CAMSTAB on. Abort: the picture shakes more than without stabilization (enable `servo_lowpass_hz` 20–40), a flight controller reset, a 5 V sag in the OSD.
+**Flight (optional):** a hover at 1–2 m in ANGLE, CAMSTAB on; an open area, nobody within 15 m. Abort: the picture shakes more than without stabilization (enable `servo_lowpass_hz` 20–40), a flight controller reset, a 5 V sag in the OSD.
 
 Self-check: the lab is complete when:
 - (model) the script has been run on the config of your own or the teaching board and the source (write down the version); the timer table is saved in your notes (for SPEEDYBEEF405V4 it matches step 1), and a servo pad is chosen for which the “shares timer with” column contains no motor, LED_STRIP, CAMERA_CONTROL or bitbang pacer;

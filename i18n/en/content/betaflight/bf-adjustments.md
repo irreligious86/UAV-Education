@@ -25,7 +25,7 @@ related:
 next:
   - bf-blackbox
 source: content/betaflight/bf-adjustments.md
-source_hash: 8080b48198ee
+source_hash: d1878f960424
 ---
 
 ## summary
@@ -290,8 +290,8 @@ Selector down — ROLL_P on AUX4, middle — ROLL_D, up — nothing (there is no
 5. AUX6 through its three positions: the OSD profile changes, a “position + 1” beep on the rate profile change. AUX7: `get vtx_power` in the CLI gives 1 → 2 → 3, but with `UNTIL_FIRST_ARM` the transmitter stays at 25 mW until the first arm — that is by design. To see the real switching, arm without props (or temporarily `set vtx_low_power_disarm = OFF` without `save`) and check by the goggles' RSSI at a fixed distance or with a power meter; write down the difference in dB (25 → 400 mW is +12 dB). Do not hold 400 mW on the bench for longer than 30 s without airflow.
 
 **Hover (an open area, Blackbox enabled, wind < 5 m/s).**
-6. Takeoff, hover at 1.5–2 m in ANGLE or ACRO. Selector at “nothing”. Record 20 s of baseline.
-7. Selector to ROLL_D, +2 taps (`d_roll` 30 → 32 — in 2025.12 this is the base D; on 4.5 it would be 40 → 42, where it is the peak), 15 s of hover and a couple of roll flips. Another +2 — only if the response is better.
+6. Takeoff, hover at 1.5–2 m in ANGLE or ACRO; nobody within 15 m (30 m for 7″+). Selector at “nothing”. Record 20 s of baseline.
+7. Selector to ROLL_D, +2 taps (`d_roll` 30 → 32 — in 2025.12 this is the base D; on 4.5 it would be 40 → 42, where it is the peak), 15 s of hover and a couple of roll flips, only after climbing to at least 10 m. Another +2 — only if the response is better.
 8. **Abort** (selector to “nothing” at once, land, no saving): oscillations or ringing, hot motors after 30 s, the OSD does not show the adjustment, the value went further than intended by more than 2 steps.
 9. Landing, disarm, sticks “throttle down, yaw left, pitch down, roll right” → one beep. `diff all` “after” — the only difference is in `d_roll`. In Blackbox Explorer find the adjustment events and match the time against the steps.
 

@@ -27,7 +27,7 @@ related:
   - link-vtx
 next: []
 source: content/betaflight/bf-gps-setup.md
-source_hash: e924417871b3
+source_hash: 117f39499861
 ---
 
 ## summary
@@ -507,7 +507,7 @@ Propellers are off for steps 1–5. GPS Rescue is enabled only after this proced
 3. **VTX off/on.** After a stable fix, the VTX at minimum power, then at the working power levels (25 / 200 / 400 mW or the modes of the digital air unit), 2 minutes per level: satellites, PDOP, the average C/N0 from NAV-SAT (u-center). Then a cold start with the VTX on. The criterion: at working power no more than 2 satellites fewer, C/N0 no more than 3 dB lower, a cold start no longer than 90 s. Otherwise move the module and repeat.
 4. **Tilt.** Tilt the aircraft 45° forward, back and sideways. The number of satellites in the fix does not drop by more than 2.
 5. **Home.** Arm without propellers (`bf-arming-safety`): “short-long” twice, the arrow and 0 m in the OSD. Disarm, carry it 20 m: with `gps_set_home_point_once = OFF` the arrow shows `-`, and after a new arm home is at the new point. The coordinates are visible in the OSD.
-6. **The first flight with GPS** (Rescue off): takeoff, a straight 50 m pass at more than 2 m/s. The arrow points home within the sector of the symbol (the documentation: within 5–10 s or 50–80 m), and on the way back the distance decreases. Abort the flight if the arrow has not settled after 80 m, there are fewer than 8 satellites, `RESCUE N/A` appeared, or the speed in a hover in calm air is more than 1 m/s.
+6. **The first flight with GPS** (Rescue off): an open area with nobody along the 100 m path, height 5–10 m: takeoff, a straight 50 m pass at more than 2 m/s. The arrow points home within the sector of the symbol (the documentation: within 5–10 s or 50–80 m), and on the way back the distance decreases. Abort the flight if the arrow has not settled after 80 m, there are fewer than 8 satellites, `RESCUE N/A` appeared, or the speed in a hover in calm air is more than 1 m/s; abort means turn back and land.
 
 Self-check: the lab is complete when:
 - **Calculation (without hardware):** `gps_lab.py` has been run. The real M8030 recording gave a DOP match with NAV-DOP no worse than 0.03 (the “single clock” model). The table of the six synthetic scenarios is reproduced, and for each one you wrote down how it differs from the default M10 and checked your note against the analysis below the table. A UART baud rate with a load below 50 % is chosen (by the output of step 3 that is 38400 and above).

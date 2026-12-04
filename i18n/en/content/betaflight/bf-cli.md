@@ -34,7 +34,7 @@ related:
 next:
   - bf-custom
 source: content/betaflight/bf-cli.md
-source_hash: 6da8547fb07e
+source_hash: 65943465b575
 ---
 
 ## summary
@@ -320,7 +320,7 @@ resource MOTOR 4 A11
 save
 ```
 
-After `save` the controller reboots with the new layout.
+After `save` the controller reboots with the new layout. Then, props off and battery connected, check the motor order and direction in the Motors tab before any flight: a wrong remap flips the aircraft on takeoff.
 
 **An exercise without hardware: the same aircraft, other rotations.** The initial assignments are the same: `A06` — MOTOR 1, `A07` — MOTOR 2, `A11` — MOTOR 3, `A12` — MOTOR 4. A motor number is tied to a position on the frame (the layout in step 2): 1 — rear right, 2 — front right, 3 — rear left, 4 — front left. On paper, write the `resource` block for two other board installations: (a) the FC is rotated 90° **counterclockwise**; (b) the FC is rotated 180°. The technique is the same as in steps 2–4: draw which position on the frame each pad has moved to, and assign the pad the motor number of that position.
 

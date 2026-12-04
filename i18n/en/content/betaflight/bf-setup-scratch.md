@@ -30,7 +30,7 @@ next:
   - bf-filters
   - bf-blackbox
 source: content/betaflight/bf-setup-scratch.md
-source_hash: 8a39ca98fae1
+source_hash: e1f4d65de8d6
 ---
 
 ## summary
@@ -310,7 +310,7 @@ Props off until item 13. The first power-up after soldering is through a smoke s
 
 **5. Order and direction (step 7).** Connect the battery, the Motors tab → “I understand the risks”. Raise each slider in turn to ~1100 and note which motor spins and which way (a strip of tape on the bell). An example: slider 1 spins the front right, slider 2 — the rear right, 3 and 4 are in place. So pad M2 is connected to the rear right and M1 to the front right: `set motor_output_reordering = 1,0,2,3,4,5,6,7` or the Reorder motors dialog. If motor 3 spins CW instead of CCW: the Motor direction dialog or `dshotprog 2 8 12` in the CLI. If it got worse — `dshotprog 2 7 12`. Repeat the check of all four and save (`save`).
 
-**6. ESC calibration (step 8, PWM/OneShot/Multishot only).** The battery is disconnected, the motor test is enabled, the master slider is at 2000. Connect the battery. After the “maximum” tone lower the slider to 1000, wait for the confirmation and disconnect the battery. The check: all the motors start at the same slider value (a difference of ≤ 10 µs). DShot ESCs are not calibrated.
+**6. ESC calibration (step 8, PWM/OneShot/Multishot only).** The battery is disconnected, the motor test is enabled, the master slider is at 2000. Check again that all props are off: if calibration fails, the motors spin at full throttle. Connect the battery. After the “maximum” tone lower the slider to 1000, wait for the confirmation and disconnect the battery. The check: all the motors start at the same slider value (a difference of ≤ 10 µs). DShot ESCs are not calibrated.
 
 **7. Accelerometer (step 9).** Calibrate Accelerometer on a level table. The `ANGLE` flag disappears from `status` when the aircraft sits level.
 

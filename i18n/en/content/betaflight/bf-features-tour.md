@@ -31,7 +31,7 @@ related:
 next:
   - bf-blackbox
 source: content/betaflight/bf-features-tour.md
-source_hash: 6dec0f9d2af4
+source_hash: bd6015746a53
 ---
 
 ## summary
@@ -530,7 +530,7 @@ Props are off until item 3. The battery on the bench goes through a smoke stoppe
 
 **2. 3D — only without props, with a separate configuration.** The ESC in Bidirectional, `feature 3D`, `save`. Throttle to center, ARM. Up — the motors run forward, down — in reverse, center — idle in the direction the stick came from. Every motor in both directions, by number. ARM off — the motors stop instantly at any throttle. Symmetrical 3D props go on only after this.
 
-**3. Turtle on grass, props on.** The aircraft on its back in the grass, people farther than 10 m. Turtle, ARM, roll toward the flip in bursts of 0.5–1 s; once it has flipped — disarm, turtle off, ARM. Abort: it has not flipped in three bursts (walk); a burning smell or a motor hot to the touch; after the flip the motors spin in reverse (the switch was forgotten — disarm).
+**3. Turtle on grass, props on.** The aircraft on its back in the grass, people farther than 10 m (30 m for 7″+). Turtle, ARM, roll toward the flip in bursts of 0.5–1 s; once it has flipped — disarm, turtle off, ARM. Abort: it has not flipped in three bursts (walk); a burning smell or a motor hot to the touch; after the flip the motors spin in reverse (the switch was forgotten — disarm).
 
 **4. Launch control on a level area.** Nobody within 30 m and nobody along a 100 m lane ahead of the aircraft; after the launch level off and land; disarm if it tumbles. ACRO, the LAUNCH CONTROL switch, ARM — the OSD shows `LAUNCH 0`. With the pitch stick, tilt the aircraft onto its battery by 20–30° and release: the angle holds within ±5° for 5 s, and the motors do not spin up (if they do — `launch_control_gain` is too high). Smoothly add throttle: within 10 % of the threshold the OSD blinks, and above 20 % the aircraft leaves forward in ACRO. Abort: a tumble over the nose (a smaller angle or `launch_angle_limit`), the aircraft creeps along the ground, there is no `LAUNCH` in the OSD (see the conditions in the theory).
 
