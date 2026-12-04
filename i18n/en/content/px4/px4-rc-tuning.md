@@ -1,7 +1,7 @@
 ---
 id: px4-rc-tuning
 source: content/px4/px4-rc-tuning.md
-source_hash: a328681be4c5
+source_hash: 52ab341fafad
 title: "PX4: modes on switches, AUX channels and in-flight tuning (RC_MAP_PARAM)"
 level: L2
 readingTime: 55 min
@@ -408,7 +408,7 @@ The propellers stay off until the last item.
 2. Fill in the layout from task A. Go through the five checks from the end of the "Switch layout" section.
 3. Capture the mode switch pulses with `listener input_rc` and compute the slots with the formula: they must match `mode_slot`.
 4. Knob: assign `RC_MAP_PARAM1`, center the knob, bind `MC_ROLLRATE_K` with min and max, turn it and check `param show MC_ROLLRATE_K` once a second. Reboot: the value stayed, the knob does nothing.
-5. With propellers only after kill has been checked twice. The first arming in an open area, the vehicle 5 m from people. In-flight tuning: hover in Altitude at 3–5 m, move the knob slowly, and at any oscillation, knob to center and land.
+5. With propellers only after kill has been checked twice. The first arming in an open area, nobody within 15 m (30 m for 7″ and larger), take off away from yourself. In-flight tuning: hover in Altitude at 3–5 m, move the knob slowly, and at any oscillation, knob to center and land.
 
 Hardware criteria: `mode_slot` matched the calculation in every position; after a reboot with the arm switch on there is no arming; the value under the knob changes no more than once a second and does not go beyond min and max.
 

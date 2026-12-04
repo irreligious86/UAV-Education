@@ -1,7 +1,7 @@
 ---
 id: px4-setup-vtol
 source: content/px4/px4-setup-vtol.md
-source_hash: ac557d93ac22
+source_hash: cf1158c442f4
 title: "PX4 from scratch: plane and VTOL"
 level: L3
 readingTime: 75 min
@@ -415,13 +415,13 @@ Self-check: the lab is done when:
 ### Moving to real hardware
 Propellers stay off until item 7. Servos are powered from a separate BEC.
 
-1. Steps 1–5, 8–10 and 13 as in `px4-setup-scratch`; the airframe from this module's table; a backup `00_defaults.params`.
+1. Steps 1–5, 8–11 and 13 as in `px4-setup-scratch`, plus failsafe stages 1–3 of `f-safety` before item 7: on paper `NAV_RCL_ACT` and `COM_QC_ACT`; in SITL (`make px4_sitl gz_standard_vtol`, the RC-loss script from `px4-setup-scratch` step 6) once in hover and once in fixed-wing flight; on the bench, props off, armed, throttle at zero, transmitter off: within about 1 s QGC shows the manual control loss and the motors do not rise above idle; the airframe from this module's table; a backup `00_defaults.params`.
 2. Outputs and timer groups as in `px4-outputs-servos`; motors one at a time with a slider at 10 %, order and direction against the Actuators geometry. Pusher motor: propeller off, ESC calibrated, throttle from QGC; make sure the slider really drives the pusher motor.
 3. Surfaces: transition to FW without arming (switch), `COM_PREARM_MODE` = 2 for the duration of the check; the step 3 table for your layout in Manual and Stabilized; fix only with `PWM_*_REV`. Restore `COM_PREARM_MODE`.
 4. Airspeed sensor: calibrate as in `px4-hardware-peripherals`; blow into the tube, and the airspeed in `listener airspeed_validated` goes up.
 5. Transition check on the bench: without arming, flip the switch FW ↔ MC; the messages and `vtol_vehicle_status` change, and the surfaces lock in MC with `VT_ELEV_MC_LOCK` = 1.
 6. Envelope and thresholds from the first values table, with your vehicle's numbers; the `.params` go into the repository.
-7. Field: propellers back on; hover in Position for 2 min (tuning per `px4-control`); transition at 20 m or higher, into the wind; 2–3 circuits as a fixed-wing in Hold; back transition on a straight leg.
+7. Field: propellers back on; nobody within 30 m, arming only from the arm switch (`RC_MAP_ARM_SW`); hover in Position for 2 min at 2–3 m (tuning per `px4-control`; abort: a jerk, a spin or oscillation means throttle down and kill). Transition only at 60 m or more (20 m is the default quad-chute altitude, `VT_QC_T_ALT_LOSS`), into the wind, wind below a third of cruise airspeed, with a clear straight corridor of at least 200 m ahead and nobody within 30 m of it. Abort: flip the transition switch back to MC (the vehicle returns to hover at once with the pusher off) if the airspeed has not reached `VT_ARSP_BLEND` within `VT_F_TR_OL_TM`, the bank exceeds 30° or the altitude drops by more than 10 m; then Position and land; 2–3 circuits as a fixed-wing in Hold; back transition on a straight leg.
 8. After the flight: the ULog, the checks from the first values table, `01_after_first_transition.params`.
 
 Hardware criteria: the surface table matched in Manual and Stabilized; the transition completed without quad-chute, and the altitude dropped by less than half of `VT_QC_T_ALT_LOSS` during it; the maximum absolute roll and pitch are 10° below the thresholds; airspeed after the transition never dropped below `FW_AIRSPD_MIN`. These criteria are for the bench and the field and are not part of the self-check above.

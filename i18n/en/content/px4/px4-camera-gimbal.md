@@ -1,7 +1,7 @@
 ---
 id: px4-camera-gimbal
 source: content/px4/px4-camera-gimbal.md
-source_hash: ef0eb7764fe5
+source_hash: 4491e496b582
 title: "PX4: gimbal, camera trigger and geotags"
 level: L2
 readingTime: 55 min
@@ -394,7 +394,7 @@ Only after all four steps check out. The propellers stay off until the end of th
 3. Zero with `PWM_AUX_CENTn` (the pulse at which the camera looks ahead), end stops with the output's `MIN` / `MAX`; then `MNT_MIN_PITCH` / `MNT_MAX_PITCH` (and `MNT_RANGE_ROLL` / `_YAW`) from the measured travel from zero to the end stops. Check that on the ground the camera does not reach the dirt; otherwise set `MNT_LND_P_MIN` / `MNT_LND_P_MAX`.
 4. Trigger: before connecting the camera, measure the idle level on the pin with a multimeter. `TRIG_MODE` = 4, reboot, `camera_trigger test`: one frame.
 5. Feedback: `CAM_CAP_FBACK` = 1, function 2032, reboot; after ten test frames `camera_capture status` shows "Frame sequence : 10".
-6. Fly one leg: the number of files on the memory card equals the number of `camera_capture` records in the log.
+6. Fly one leg only after the vehicle has passed `px4-setup-scratch` items 13–14: within line of sight, at the survey altitude from your plan, nobody within 15 m (30 m for 7″ and larger) of the leg, geofence on. Abort: switch to Position (or Return) if the vehicle leaves the leg by more than 10 m, heads toward people or the battery reaches its reserve. Check: the number of files on the memory card equals the number of `camera_capture` records in the log.
 
 Hardware criteria: the pulse on `gimbal test` matches the calculation ±10 µs; `gimbal status` shows the expected input, output and control owner; the number of frames on the card equals the number of `camera_capture` records; the interval between neighboring records is no less than the camera cycle.
 

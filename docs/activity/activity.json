@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-04T17:13:16+00:00",
- "head": "d09a9d62",
+ "generated_at": "2026-12-04T18:21:03+00:00",
+ "head": "c4d8dd1d",
  "totals": {
   "day": "2026-12-04",
   "date": "2026-12-04T23:59:59Z",
-  "commits": 45,
+  "commits": 47,
   "modules_added": 0,
-  "modules_touched": 72,
-  "content_lines_added": 247,
-  "content_lines_removed": 174,
+  "modules_touched": 80,
+  "content_lines_added": 261,
+  "content_lines_removed": 188,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 176,
-  "words_total": 707717,
+  "words_total": 708039,
   "diagrams_total": 383,
-  "commits_total": 412,
+  "commits_total": 414,
   "fc_errors_total": 239,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -324,16 +324,16 @@
   {
    "day": "2026-12-04",
    "date": "2026-12-04T23:59:59Z",
-   "commits": 45,
+   "commits": 47,
    "modules_added": 0,
-   "modules_touched": 72,
-   "content_lines_added": 247,
-   "content_lines_removed": 174,
+   "modules_touched": 80,
+   "content_lines_added": 261,
+   "content_lines_removed": 188,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 176,
-   "words_total": 707717,
+   "words_total": 708039,
    "diagrams_total": 383
   }
  ],
@@ -1974,7 +1974,7 @@
    "section": "ardupilot",
    "title": "ArduPilot",
    "modules": 24,
-   "words": 112423
+   "words": 112745
   },
   {
    "day": "2026-12-04",
@@ -2271,7 +2271,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-cli-automation",
     "bf-failsafe",
@@ -2717,7 +2717,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-filters",
     "link-elrs"
@@ -4332,7 +4332,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "foundation",
    "modules": [
     "comp-esp32",
     "comp-raspberry",
@@ -5386,7 +5386,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "ardupilot",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -5543,7 +5543,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "foundation",
    "modules": [
     "comp-intro",
     "eng-systems",
@@ -5570,7 +5570,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "ardupilot",
    "modules": [
     "ap-companion",
     "ap-ekf",
@@ -6480,7 +6480,7 @@
    "diagram_scripts": 0,
    "task_banks": 3,
    "quiz_banks": 4,
-   "section": "electronics",
+   "section": "foundation",
    "modules": [
     "diag-troubleshooting",
     "el-measure",
@@ -8334,7 +8334,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "estimation",
+   "section": "math",
    "modules": [
     "est-kalman",
     "math-ode-dyn"
@@ -8850,7 +8850,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "link",
    "modules": [
     "el-wiring",
     "est-sensors",
@@ -9465,7 +9465,7 @@
    "diagram_scripts": 2,
    "task_banks": 2,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-custom",
     "link-elrs"
@@ -9959,7 +9959,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "ardupilot",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -9984,7 +9984,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 3,
-   "section": "estimation",
+   "section": "ros2",
    "modules": [
     "est-gnss",
     "per-visual-nav",
@@ -13038,6 +13038,59 @@
    "date": "2026-12-04T16:20:30+00:00",
    "day": "2026-12-04",
    "subject": "Register A-074..A-076, re-plan: ArduPilot mediums next, safety check step added",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "infra"
+  },
+  {
+   "sha": "e8425118",
+   "date": "2026-12-04T17:13:28+00:00",
+   "day": "2026-12-04",
+   "subject": "ArduPilot labs: medium and low safety fixes (A-076)",
+   "modules_touched": 10,
+   "content_lines_added": 14,
+   "content_lines_removed": 14,
+   "i18n_files": 10,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "ardupilot",
+   "modules": [
+    "aero-wing",
+    "ap-ahrs-choice",
+    "ap-companion",
+    "ap-lua",
+    "ap-missions",
+    "ap-payload",
+    "ap-safety-fs",
+    "ap-setup-scratch",
+    "ap-tuning",
+    "ap-vtol-modes"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "c4d8dd1d",
+   "date": "2026-12-04T17:13:35+00:00",
+   "day": "2026-12-04",
+   "subject": "Close slot 21, re-plan: PX4 and ROS 2 sweep next",
    "modules_touched": 0,
    "content_lines_added": 0,
    "content_lines_removed": 0,
