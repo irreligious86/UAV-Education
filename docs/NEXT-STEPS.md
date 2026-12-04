@@ -25,14 +25,14 @@ a finished step is still ticked there.
 
 | # | Step | From | Why now |
 |---|---|---|---|
-| 1 | Foundation re-check, batch B (`f-power`, `f-frame-mech`, `f-components-choice`, `f-safety`, `f-regulations`, `f-remote-id-security`) | slot 15 | |
-| 2 | Foundation batch B: apply fixes, publish | slot 16 | |
-| 3 | Foundation re-check, batch C (`diag-troubleshooting`, `eng-method-101`, `ops-maintenance`, `ops-weather`, `ops-case-studies`, `ops-field`) | slot 17 | |
-| 4 | Foundation batch C: apply fixes, publish | slot 18 | |
-| 5 | Lab safety sweep, Betaflight (23 modules): propellers on, live battery, in-air steps, missing stop conditions; critical findings fixed in the same step | slot 19 | |
-| 6 | Lab safety sweep, INAV and radio link (23 modules) | slot 20 | |
+| 1 | Foundation batch B: apply A-058 (high: FCC dates moved to 2028/2029), A-059, A-060 and the 11 lows of A-061, English first, then Russian; publish | slot 16 | one high finding; regulation dates are what a student acts on |
+| 2 | Foundation re-check, batch C (`diag-troubleshooting`, `eng-method-101`, `ops-maintenance`, `ops-weather`, `ops-case-studies`, `ops-field`) | slot 17 | |
+| 3 | Foundation batch C: apply fixes, publish | slot 18 | |
+| 4 | Lab safety sweep, Betaflight (23 modules): propellers on, live battery, in-air steps, missing stop conditions; critical findings fixed in the same step | slot 19 | |
+| 5 | Lab safety sweep, INAV and radio link (23 modules) | slot 20 | |
+| 6 | Lab safety sweep, ArduPilot (24 modules) | slot 21 | |
 
-Then: lab safety sweeps (slots 21–24).
+Then: lab safety sweeps (slots 22–24); Liu 2018 and Tattu sources when Alex can answer fetch prompts.
 
 **Decision recorded (settings storage, Alex asked about IndexedDB):** signed in, settings, language, theme, progress, bookmarks and notes live in the account database and are applied on any device after login; a guest's settings and language live in the browser. The browser store stays `localStorage`, not IndexedDB: the theme and the language must be read synchronously before the first paint (IndexedDB is asynchronous and would flash the default theme), the data is a few hundred bytes, and both stores are cleared together when a visitor clears site data, so IndexedDB would not survive longer. Revisit only if guests ever need large offline data.
 
@@ -49,6 +49,7 @@ Then: lab safety sweeps (slots 21–24).
 
 | When (UTC) | After | Change and reason |
 |---|---|---|
+| 2026-12-04 08:40 | slot 15 (batch B check) | 1 high (FCC Covered List dates outdated: now 2028/2029), 2 medium, 11 low registered (A-058…A-061); the high one confirmed by a direct search of docs.fcc.gov. This week's f-power and f-safety edits checked and sound. Fixes go next while the evidence is fresh; ArduPilot safety sweep enters as row 6. |
 | 2026-12-04 07:50 | batch A leftovers (out of turn, Alex) | Batch A closed: four lows fixed, the web-only sources fetched (Alex present to answer prompts) and seven citations corrected (A-057). Lesson for the queue: web-dependent checks go when Alex is likely awake; batch B's checker gets web access in the same run. Queue moves up; INAV sweep enters as row 6. |
 | 2026-12-04 07:20 | account area, second pass | Done: section names in the page's language, tabs and picture picker checked at 360 px, wording about where progress lives, the stuck «Связываюсь с сервером…» after login cleared. No new findings, so the queue moves up and the first lab safety sweep enters as row 6. New standing rules from Alex: «автозапуск вне очереди» command, midnight audit with an email summary. |
 | 2026-12-04 07:00 | guest mode on lessons; Alex's third round of notes | Done: a guest's lesson page has no bookmark, notes or «done» controls and says what an account gives (quiz and tasks stay usable, the result moves to the account at sign-in); account tabs on all four pages, folded rename, portraits only while choosing. The hub-polish step shrinks to what is left (labels' language, phone check, wording) and goes first; content checks follow unchanged. |
