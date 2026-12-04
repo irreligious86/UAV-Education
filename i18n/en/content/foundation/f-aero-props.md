@@ -17,7 +17,7 @@ related:
 next:
   - f-frame-mech
 source: content/foundation/f-aero-props.md
-source_hash: 6939ea52edc2
+source_hash: d4c4801cdc68
 ---
 
 ## summary
@@ -99,7 +99,7 @@ What the table shows. For 7" and 10", KV × S at different voltages matches — 
 The static efficiency in g/W is the key indicator for flight time. Typically (course estimate; the exact number is in your motor's table): a 5" racer ~4–6 g/W in hover, 7" ~6–9, 10–15" ~10–14 (up to 15–20 at a small fraction of maximum thrust; why a 10" sometimes gets 12–15 — `f-components-choice`). The higher the g/W, the longer the hover on the same battery.
 
 ### Coaxial pairs and wings
-In an X8 the lower prop works in the swirled, accelerated flow of the upper one: the total thrust of the pair is lower than twice a single prop (a guideline for the losses is 10–20%). On a wing the prop works at J > 0, and it must be chosen for the cruise speed, not for hover: the static efficiency hardly matters there. Procedure (course estimate): calculate J = V/(n·D) at cruise (V — cruise speed, n — cruise RPM from the motor table); choose a prop whose maximum η per the UIUC data falls near this J; a quick check — the pitch speed n·P is noticeably higher than V, because at J around P/D the blade's angle of attack is close to zero and thrust disappears. The check after a flight — throttle and current at cruise from the log: the better prop is the one with the lower current at the same speed.
+In an X8 the lower prop works in the swirled, accelerated flow of the upper one: the total thrust of the pair is lower than twice a single prop (a guideline for the losses is 10–20%). On a wing the prop works at J > 0, and it must be chosen for the cruise speed, not for hover: the static efficiency hardly matters there. Procedure (course estimate): calculate J = V/(n·D) at cruise (V — cruise speed, n — cruise RPM from the motor table); choose a prop whose maximum η per the UIUC data falls near this J; a quick check — the pitch speed n·P is noticeably higher than V, because near the zero-thrust advance ratio (for a cambered blade somewhat above J = P/D) the blade's angle of attack is close to zero and thrust disappears. The check after a flight — throttle and current at cruise from the log: the better prop is the one with the lower current at the same speed.
 
 {{diagram:chart-thrust-current|Thrust grows as the square of RPM, current as the cube: at half throttle 375 g at 5 A (3.4 g/W), at full — 1500 g at 40 A (1.7 g/W). Model T ∝ n², I ∝ n³; for a real motor — the manufacturer's thrust table.}}
 

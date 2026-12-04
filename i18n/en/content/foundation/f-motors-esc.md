@@ -18,7 +18,7 @@ related:
 next:
   - f-fc-sensors
 source: content/foundation/f-motors-esc.md
-source_hash: 1c9c2d16a6c8
+source_hash: f5ab50e554f1
 ---
 
 ## summary
@@ -36,7 +36,7 @@ Selection rule: a big prop needs a lot of torque and a low KV, a small prop — 
 A brushless motor is three-phase. The ESC energizes the phases in turn, creating a rotating magnetic field. It determines the rotor position without sensors — from the EMF induced in the unpowered phase (sensorless). Hence desync: on a sharp throttle change the ESC can “lose” the rotor, and the motor will twitch or stop.
 
 ### Control protocols
-- **PWM** — a 1000–2000 µs pulse at about 50 Hz. Analog, slow, requires range calibration. Still found on servos and heavy-lift ESCs.
+- **PWM** — a 1000–2000 µs pulse at about 50 Hz. Not digital (the command is a pulse width, sensitive to timing and noise), slow, requires range calibration. Still found on servos and heavy-lift ESCs.
 - **OneShot, Multishot** — the same pulses, only shorter and more frequent. A historical stage.
 - **DShot150/300/600** — a digital protocol: a 16-bit packet with a checksum, no calibration needed, noise does not shift the throttle. The number is the speed in kilobits.
 - **Bidirectional DShot** — the ESC sends back the motor's eRPM. The RPM filter is built on this.

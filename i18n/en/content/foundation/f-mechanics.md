@@ -18,7 +18,7 @@ related:
 next:
   - f-aero-props
 source: content/foundation/f-mechanics.md
-source_hash: 792fc2f82bb0
+source_hash: cb318ce7f5a3
 ---
 
 ## summary
@@ -63,7 +63,7 @@ Rotation about an axis is set by the **moment M = ΔT·L**: the thrust differenc
 ### Equations as a tool
 Putting it all together: for any maneuver you can estimate the thrust needed (→ current from the motor table), the acceleration and the radius. Good practice is a mode table for your own aircraft: hover / climb / 30° bank / 45° bank / maximum speed — with thrust, current and the margin to T_max. A margin of < 20% in the heaviest mode means: in a gust or on a voltage drop the aircraft will sink. Why 20 % (course guideline): thrust grows as the square of RPM, and RPM is proportional to voltage, so a 10 % pack sag under load already takes away about 19 % of the maximum thrust (0.9² = 0.81). This is a different measure from T/W ≥ 2 in `f-components-choice`: T/W is relative to the weight in hover, while the margin is relative to the thrust of the heaviest mode in the table.
 
-{{diagram:forces-moments|Translational motion is set by forces (thrust, weight, drag), rotational motion by moments and the inertia J.}}
+{{diagram:forces-moments|Translational motion is set by forces (thrust, weight, drag), rotational motion by moments and the moment of inertia I.}}
 
 {{diagram:chart-tilt-thrust|The thrust needed to hold altitude in a tilt grows as 1/cos φ: at 30° you need +15.5 %, at 60° twice the weight. An aircraft with T/W = 2 physically cannot hold altitude steeper than 60°.}}
 
