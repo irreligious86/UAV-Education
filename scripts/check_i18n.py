@@ -80,9 +80,12 @@ def check_module(t: Path, src: Path, errors: list[str]) -> str:
         errors.append(f"{rel}: sections {SECTION.findall(tb)} differ from the source {SECTION.findall(sb)}")
     if DIRECTIVE.findall(tb) != DIRECTIVE.findall(sb):
         errors.append(f"{rel}: diagram/widget directives differ from the source")
-    if len(FENCE.findall(tb)) != len(FENCE.findall(sb)):
+    state = "ok" if h and h.group(1) == i18n.source_hash(so) else "stale"
+    # a stale translation is shown with a notice and is expected to lag the source (a new code example in
+    # the source, say); code fences must match only once the translation claims to be current
+    if state == "ok" and len(FENCE.findall(tb)) != len(FENCE.findall(sb)):
         errors.append(f"{rel}: number of code fences differs from the source")
-    return "ok" if h and h.group(1) == i18n.source_hash(so) else "stale"
+    return state
 
 
 def check_quiz(t: Path, src: Path, errors: list[str]) -> None:
