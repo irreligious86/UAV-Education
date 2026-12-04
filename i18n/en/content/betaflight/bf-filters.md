@@ -35,7 +35,7 @@ related:
 next:
   - bf-rpm-filter
 source: content/betaflight/bf-filters.md
-source_hash: 05f2c29e13a6
+source_hash: 9cf74333cc3c
 ---
 
 ## summary
@@ -110,7 +110,7 @@ A peak that does not go away after balancing and the RPM filter is mechanical (t
 ## practice
 
 ### Step 0. Preparation
-ESCs with bidirectional DShot (BLHeli_32/Bluejay/AM32), `dshot_bidir = ON`, `motor_poles` per the number of magnets, the Motors tab: RPM from every motor, `E` errors ≤ 1 % (a course guideline, `bf-rpm-filter`). The mechanics per the checklist. Blackbox at 2 kHz or higher, the `gyroUnfilt` field enabled (`blackbox_disable_gyrounfilt = OFF`; in 4.5 `debug_mode = GYRO_SCALED` gave the same, 2025.12 does not have this mode). `diff all` is saved.
+ESCs with bidirectional DShot (BLHeli_32/Bluejay/AM32), `dshot_bidir = ON`, `motor_poles` per the number of magnets, the Motors tab (props off, battery connected): RPM from every motor, `E` errors ≤ 1 % (a course guideline, `bf-rpm-filter`). The mechanics per the checklist. Blackbox at 2 kHz or higher, the `gyroUnfilt` field enabled (`blackbox_disable_gyrounfilt = OFF`; in 4.5 `debug_mode = GYRO_SCALED` gave the same, 2025.12 does not have this mode). `diff all` is saved.
 
 What the firmware changes by itself on an F4. The STM32F405, STM32F411 and STM32G47X targets (in 2025.12 also APM32F405/F407) have `USE_PID_DENOM_CHECK` enabled. If bidir DShot is enabled there, `validateAndFixGyroConfig()` in `config/config.c` rewrites `motor_pwm_protocol` DSHOT600 → **DSHOT300** when the configuration is loaded and sets `pid_process_denom` to no less than 2 if the gyro runs faster than 4 kHz (an 8 kHz gyro → a 4 kHz PID). On an F405 this does not happen with `cpu_overclock` from 216 MHz up. In `diff all` this shows up as “corrected” values that you did not enter. For the filters there is one consequence: at 1/4 of the PID rate Blackbox now logs at 1 kHz, not 2, and the spectrum above 500 Hz is not visible — for noise analysis set `blackbox_sample_rate = 1/2`. Look at the load in `status` (the `CPU:…%` line): the `LOAD` arming flag is set when, over one second, more than 1 % of the scheduler's task runs (except serial) started late (`cpu_late_limit_permille` = 10 ‰, `scheduler/scheduler.c`). The `CPU` percentage itself is not an arming threshold.
 
@@ -126,7 +126,7 @@ set dyn_notch_count = 2
 set dyn_notch_q = 300
 save
 ```
-The log: 30 s of hover + slow passes + 3–4 sharp stick inputs with a stop + a smooth throttle sweep 20→100%.
+The log: 30 s of hover + slow passes + 3–4 sharp stick inputs with a stop + a smooth throttle sweep 20→100%. Open area, nobody within 30 m, at least 15 m up for sharp inputs, punch-outs and drops. Raising the filter multipliers (less filtering) is how motors get burned: after every change a 30 s first flight and a touch of the motors. Land and disarm, and go back to the last working setting, if you hear oscillation, a motor stutters (desync), or a motor is too hot to hold a finger on for 5 s after landing.
 
 ### Step 2. Reading the spectrum
 Blackbox Explorer → the gyro spectrogram (before and after the filters) for roll/pitch; PID Toolbox or your own Python (`data-python`). Note: the frequency of the fundamental in hover and its attenuation after the RPM filter; the remaining peaks; the D term noise.

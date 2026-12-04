@@ -26,7 +26,7 @@ related:
 next:
   - bf-filters
 source: content/betaflight/bf-arming-safety.md
-source_hash: 941c888a08b7
+source_hash: 36dd11d5d1f9
 ---
 
 ## summary
@@ -394,7 +394,7 @@ Take the last `status` through an MSP bridge without the app or look at the OSD:
 
 **3. The first arm without props.** Betaflight App is disconnected (otherwise `MSP`), ARM is on a switch. Expected: the `ARMING` signal, the motors idling evenly. Check the switch disarm, then a repeat arm. If GPS Rescue is configured — check that `GPS` stays set without satellites. If PREARM is set — check that a repeat arm without toggling PREARM is blocked (`NOPREARM`).
 
-**4. The first low hover — the props go on here.** Check the props against the props in diagram and their tightness. The site is grass, people no closer than 10 m, you 5 m behind the aircraft. Arm in ANGLE, smoothly throttle up to liftoff. A hover at 0.3–0.5 m, 10–20 s, landing, disarm. For a large or heavy aircraft (7″+), a tether instead of a free hover: 1.5–2 m of cord from the center of the frame underneath to a weight of no less than 3 times the aircraft's weight. The cord must not reach the props. **Immediate disarm** on any of these signs:
+**4. The first low hover — the props go on here.** Check the props against the props in diagram and their tightness. The site is grass, people no closer than 10 m, you 5 m behind the aircraft. Arm in ANGLE, smoothly throttle up to liftoff. A hover at 0.3–0.5 m, 10–20 s, landing, disarm. For a large or heavy aircraft (7″+), a tether instead of a free hover: 1.5–2 m of cord from the center of the frame underneath to a ground stake or to a weight heavier than the summed maximum thrust of all motors from the datasheet with a 1.5× margin (never less than 3 times the aircraft's weight: a 7″ often has a thrust-to-weight ratio of 4–8, and a lighter weight becomes a flail on the cord); nobody within 30 m. The cord must not reach the props. **Immediate disarm** on any of these signs:
 - on liftoff the aircraft rolls more than 20° or spins in yaw;
 - the beeper gives RUNAWAY (1 long + 1 short);
 - the liftoff throttle is above 60 % or below 12 %;

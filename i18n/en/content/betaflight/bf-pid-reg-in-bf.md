@@ -29,7 +29,7 @@ related:
 next:
   - bf-cli
 source: content/betaflight/bf-pid-reg-in-bf.md
-source_hash: e69d91cbd6cd
+source_hash: 4d327d78a89c
 ---
 
 ## summary
@@ -275,7 +275,7 @@ The rest of what is useful in this module:
 - TPA: `tpa_mode` = D (only D is attenuated), `tpa_rate` 65, `tpa_breakpoint` 1350. Low-throttle TPA (introduced in 4.5; unchanged on a multirotor in 2025.12): `tpa_low_rate` = 20, `tpa_low_breakpoint` = 1050, `tpa_low_always` = OFF. Below `tpa_low_breakpoint` D is attenuated linearly: at zero throttle — by 20 % (a factor of 0.8). With `tpa_low_always = OFF` this works only until the throttle first passes above the point after power-up (that is, on the first takeoff, or earlier — if the throttle was moved before arming), and from then on — until a reboot — the ordinary TPA applies (`pidUpdateTpaFactor()`).
 - Dynamic idle: `dyn_idle_min_rpm` = 0 (off; the unit is 100 RPM, 30 → 3000 RPM), `dyn_idle_p_gain`/`_i_gain`/`_d_gain` = 50, `dyn_idle_max_increase` = 150 (up to +15 % of the motor range in the air); until the throttle is first raised above `airmode_start_throttle_percent` after arming, the limit of the increase is `motor_idle` (2025.12, `wasThrottleRaised()`). In 4.5 the limit before airmode activation was set by a separate `dyn_idle_start_increase` = 50, that is, +5 %, and without airmode enabled it held for the whole flight; the variable is removed in 2025.12. It works only with DShot telemetry (bidirectional DShot): the controller raises the lower throttle limit so that the slowest motor does not fall below the set RPM, and with `dyn_idle_min_rpm` > 0 `motor_idle` no longer sets the floor in the air (`mixerInitProfile()`, `flight/mixer_init.c`). It helps against propwash and desyncs on a throttle chop; it is tuned from a log (`debug_mode = DYN_IDLE`), not from a table.
 
-2. Tuning the P term: make a sharp stick snap and return. In Blackbox look at the gyro trace (blue) and the setpoint (green). If after the stick stops the gyro crosses zero in the opposite direction (bounce-back), this is not “too little P”: check D/Damping (underdamping), I-term relax and the delay of the D filters, as in the worked example; raising P alone usually makes the bounce worse. If the gyro oscillates around the setpoint — P is high, reduce it by 5.
+2. Tuning the P term (Open area, nobody within 30 m, at least 15 m up for sharp inputs, punch-outs and drops. After every change a 30 s flight and a motor temperature check; land at once on audible oscillation and go back to the previous value): make a sharp stick snap and return. In Blackbox look at the gyro trace (blue) and the setpoint (green). If after the stick stops the gyro crosses zero in the opposite direction (bounce-back), this is not “too little P”: check D/Damping (underdamping), I-term relax and the delay of the D filters, as in the worked example; raising P alone usually makes the bounce worse. If the gyro oscillates around the setpoint — P is high, reduce it by 5.
 
 3. Tuning the D term: after tuning P make the same movement. Add the D-term trace. If the D term shakes with high-frequency noise — reduce D by 3–5. If after the movement the gyro shows decaying oscillations — increase D by 3.
 
@@ -382,7 +382,7 @@ Frequent mistakes:
 Props off, the battery connected, the aircraft secured.
 1. `get dshot_bidir` = ON, and `dshot_telemetry_info` shows eRPM for all the motors.
 2. `set dyn_idle_min_rpm = 30`, `save`. Arm on the bench, throttle at zero: the motors spin. A 10 s Blackbox capture; check for `motorOutput:48,2047` in the header.
-3. The props go on only for the flight. 30 s of hover, then 2–3 s of a flat fall at zero throttle. If the aircraft “drops out” in the fall or the motors squeal — land immediately.
+3. The props go on only for the flight. Open area, nobody within 30 m: climb to at least 40 m, then 30 s of hover and 2 s of a flat fall at zero throttle; catch at the latest when the height drops below 20 m, whatever the timer says. If the aircraft “drops out” in the fall or the motors squeal — land immediately.
 
 The criteria: in the `debug_mode = DYN_IDLE` log channel [3] (the minimum RPM, rev/s × 10) is no lower than 450 in the fall (a course guideline: −10 % of the target 500). After the flight the motors are no hotter than before the change.
 

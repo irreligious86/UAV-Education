@@ -41,7 +41,7 @@ related:
 next:
   - bf-custom
 source: content/betaflight/bf-blackbox.md
-source_hash: 614c270c5287
+source_hash: 12effd75f938
 ---
 
 ## summary
@@ -168,7 +168,7 @@ Setup:
 
 ### Recording a log and the maneuvers
 
-Blackbox normally starts on arming and stops on disarming. For a good analysis, fly:
+Blackbox normally starts on arming and stops on disarming. Only after a first hover (`bf-setup-scratch`, item 13). Open area, nobody within 30 m, at least 15 m up for sharp inputs, punch-outs and drops. Land and disarm, and go back to the last working setting, if you hear oscillation, a motor stutters (desync), or a motor is too hot to hold a finger on for 5 s after landing. For a good analysis, fly:
 - a hover and straight-and-level flight,
 - a throttle sweep `20% -> 100%`,
 - sharp rolls/flips,
@@ -197,7 +197,7 @@ Since 2024 PIDtoolbox has been distributed as a paid subscription product; the o
    - `<100 Hz` is more often solved by mechanics/PID,
    - `100–250 Hz` — the dynamic notch zone,
    - `>250 Hz` — the RPM filter zone.
-3. Make sure bidirectional DShot works (`E = 0%` in Motors).
+3. Make sure bidirectional DShot works: props off, battery connected, Motors tab → I understand the risks → sliders at about 1100, read `E = 0%`.
 4. Set the lowpass from the result of the spectrum.
 5. Make changes iteratively: one parameter -> a new log -> a comparison.
 

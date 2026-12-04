@@ -18,7 +18,7 @@ related:
 next:
   - bf-cli-automation
 source: content/betaflight/bf-rpm-filter.md
-source_hash: 8d7a6bb8a28b
+source_hash: bc3afae5de1c
 ---
 
 ## summary
@@ -127,7 +127,7 @@ A teaching example (an illustration, not a real log). BLHeli_S ESCs → flash Bl
 
 ## practice
 ### Step 1. Enable and check telemetry
-Connect the battery (without it the Motors tab will show `E: 100%`) and run in the CLI:
+Remove the props, then connect the battery (without it the Motors tab will show `E: 100%`) and run in the CLI:
 
 ```
 set dshot_bidir = ON
@@ -146,7 +146,7 @@ status
 The `dshot_telemetry_info` command should show telemetry for all the motors with almost zero errors (`status` does not print it).
 
 ### Step 2. Find the real range of motor frequencies
-1. Enable Blackbox with a logging rate of at least 1 kHz and make an ordinary flight with a hover.
+1. Enable Blackbox with a logging rate of at least 1 kHz and make an ordinary flight with a hover (open area, nobody within 15 m, 30 m for 7″+; land on oscillation or hot motors).
 2. In Blackbox Explorer or PID Toolbox look at the `eRPM` field (or the gyro spectrum) and find the minimum frequency in hover and on a throttle chop.
 3. The raw field `eRPM[n]` (blackbox_decode/orangebox) is stored in units of 100 eRPM: `Hz = eRPM × 100 / (motor_poles / 2) / 60`; Blackbox Explorer shows rpm and Hz by itself.
 

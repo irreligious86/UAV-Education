@@ -23,7 +23,7 @@ related:
 next:
   - bf-adjustments
 source: content/betaflight/bf-tuning-method.md
-source_hash: abcc07355f28
+source_hash: 27f60baa1a91
 ---
 
 ## summary
@@ -511,7 +511,7 @@ The analysis. **One pair**: propwash −13.2 %, which looks like the truth, but 
 ### Moving to real hardware
 **At home, props off.** `diff all` to a file with the date; the mechanics (`bf-motor-balance`) and the spectrum (`bf-filters`) are in order; the hypothesis, the metric, the threshold and the plan n are written in the log. Separate flights: B in the neighboring PID profile, `profile_name` “A” and “B”, the profile name in the OSD. A switch: the two `adjrange` slots from the theory, endpoints of 1000/2000 in the Receiver tab, `get d_roll` in both positions (40 and 46), `debug_mode = D_MIN`. A log at no less than 1 kHz, the flash erased.
 
-**The field.** Wind up to 5 m/s, one batch of batteries, one set of props. The order ABBA ABBA AB, 5 flights per arm, the same pause (5 min), landing at the same voltage (for example, 3.6 V per cell under load, a course guideline). Before takeoff — the profile in the OSD (if a helper sets it, the pilot does not look). After every flight — a line in the log:
+**The field.** Open area, nobody within 30 m, punch-outs and dives started at least 15 m up. Wind up to 5 m/s, one batch of batteries, one set of props. The order ABBA ABBA AB, 5 flights per arm, the same pause (5 min), landing at the same voltage (for example, 3.6 V per cell under load, a course guideline). Before takeoff — the profile in the OSD (if a helper sets it, the pilot does not look). After every flight — a line in the log:
 
 | No. | Time | Arm | Profile / value | Battery no. and resting V after | Wind, m/s | Motor T, °C | Pilot rating 1–5 | Log | Notes |
 |---|---|---|---|---|---|---|---|---|---|

@@ -31,7 +31,7 @@ related:
 next:
   - bf-blackbox
 source: content/betaflight/bf-features-tour.md
-source_hash: a328442fe3a9
+source_hash: 6dec0f9d2af4
 ---
 
 ## summary
@@ -532,9 +532,9 @@ Props are off until item 3. The battery on the bench goes through a smoke stoppe
 
 **3. Turtle on grass, props on.** The aircraft on its back in the grass, people farther than 10 m. Turtle, ARM, roll toward the flip in bursts of 0.5–1 s; once it has flipped — disarm, turtle off, ARM. Abort: it has not flipped in three bursts (walk); a burning smell or a motor hot to the touch; after the flip the motors spin in reverse (the switch was forgotten — disarm).
 
-**4. Launch control on a level area.** ACRO, the LAUNCH CONTROL switch, ARM — the OSD shows `LAUNCH 0`. With the pitch stick, tilt the aircraft onto its battery by 20–30° and release: the angle holds within ±5° for 5 s, and the motors do not spin up (if they do — `launch_control_gain` is too high). Smoothly add throttle: within 10 % of the threshold the OSD blinks, and above 20 % the aircraft leaves forward in ACRO. Abort: a tumble over the nose (a smaller angle or `launch_angle_limit`), the aircraft creeps along the ground, there is no `LAUNCH` in the OSD (see the conditions in the theory).
+**4. Launch control on a level area.** Nobody within 30 m and nobody along a 100 m lane ahead of the aircraft; after the launch level off and land; disarm if it tumbles. ACRO, the LAUNCH CONTROL switch, ARM — the OSD shows `LAUNCH 0`. With the pitch stick, tilt the aircraft onto its battery by 20–30° and release: the angle holds within ±5° for 5 s, and the motors do not spin up (if they do — `launch_control_gain` is too high). Smoothly add throttle: within 10 % of the threshold the OSD blinks, and above 20 % the aircraft leaves forward in ACRO. Abort: a tumble over the nose (a smaller angle or `launch_angle_limit`), the aircraft creeps along the ground, there is no `LAUNCH` in the OSD (see the conditions in the theory).
 
-**5. Dynamic idle in flight.** `set dyn_idle_min_rpm = 30`, `debug_mode = DYN_IDLE`, Blackbox. Straight up, throttle to zero, a flat drop of 2–3 s. In the log debug[3] (the minimum RPM, rev/s ×10) is no lower than 450 (−10 % of 500), and the sum debug[0] + debug[1] + debug[2] (the P, I and D parts of the increase, ×10000) is less than 1500. There are no pops or dropouts on the exit from the drop.
+**5. Dynamic idle in flight.** `set dyn_idle_min_rpm = 30`, `debug_mode = DYN_IDLE`, Blackbox. Only after items 1–4, in an open area with nobody within 30 m and wind under 5 m/s: climb to at least 40 m, cut the throttle for no more than 2 s, then catch at 50 %. Never start a drop below 40 m. Abort (throttle up at once, then land and disarm) if the aircraft tumbles, a motor stutters or the OSD shows a warning. In the log debug[3] (the minimum RPM, rev/s ×10) is no lower than 450 (−10 % of 500), and the sum debug[0] + debug[1] + debug[2] (the P, I and D parts of the increase, ×10000) is less than 1500. There are no pops or dropouts on the exit from the drop.
 
 **Self-check of the hardware part:** turtle on the bench spins the right motors in reverse, and after a disarm the direction is restored; on grass the flip takes ≤ 3 bursts without overheating. Launch control holds the angle for 5 s and starts at the throttle threshold. 3D is checked without props at four points (forward, reverse, center, disarm). The dynamic idle log shows the target being held in a flat drop: debug[3] no lower than 450, the sum debug[0] + debug[1] + debug[2] less than 1500.
 
