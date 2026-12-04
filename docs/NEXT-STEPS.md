@@ -25,9 +25,9 @@ a finished step is still ticked there.
 
 | # | Step | From | Why now |
 |---|---|---|---|
-| 1 | Foundation re-check, batch A (7 modules: `f-electricity-101`, `f-mechanics`, `f-physics`, `f-aero-props`, `f-motors-esc`, `f-esc-firmware`, `f-fc-sensors`): independent check against primary sources; findings to the register | slot 13 | earliest open slot; these 7 carry the physics and electrics every later lesson builds on |
-| 2 | Foundation batch A: apply the findings, English first, then Russian; publish | slot 14 | fixes right after the check, while the evidence is fresh |
-| 3 | Foundation re-check, batch B (`f-power`, `f-frame-mech`, `f-components-choice`, `f-safety`, `f-regulations`, `f-remote-id-security`) | slot 15 | next batch; `f-power`, `f-safety` and `f-components-choice` were edited this week, so the check also covers those edits |
+| 1 | Foundation batch A: apply the slot 13 findings, English first, then Russian; publish. Order: A-047 (high, EDT frames per ESC firmware), then A-048…A-055 (medium), then the 11 lows (A-056) | slot 14 | the checker's evidence is fresh; one high finding |
+| 2 | Batch A web-only claims the checker could not reach (fetches timed out): Oscar Liang KV table, BLHeli_32 and BLHeli_S manuals, T-Motor MN4006 data, Gens Ace datasheet, PX4 controller-diagrams page, Beard BYU paper; fix what does not hold | new, from slot 13 | the check is incomplete without them; needs web fetches, so it runs while Alex may answer permission prompts |
+| 3 | Foundation re-check, batch B (`f-power`, `f-frame-mech`, `f-components-choice`, `f-safety`, `f-regulations`, `f-remote-id-security`) | slot 15 | next batch; covers this week's edits of `f-power`, `f-safety`, `f-components-choice` |
 | 4 | Foundation batch B: apply fixes, publish | slot 16 | |
 | 5 | Foundation re-check, batch C (`diag-troubleshooting`, `eng-method-101`, `ops-maintenance`, `ops-weather`, `ops-case-studies`, `ops-field`) | slot 17 | |
 | 6 | Foundation batch C: apply fixes, publish | slot 18 | |
@@ -45,4 +45,5 @@ a finished step is still ticked there.
 
 | When (UTC) | After | Change and reason |
 |---|---|---|
+| 2026-12-04 06:30 | slot 13 (batch A check) | 9 medium-or-higher findings (A-047…A-055, one high) and 11 lows registered; the checker read firmware source but could not fetch 7 web sources, so a new step 2 verifies them right after the fixes instead of leaving the batch half-checked. Batches B and C move down one place. |
 | 2026-12-04 06:00 | system set up | Rolling plan introduced on Alex's request; first queue built from the open slots 13–18; four items moved to "Waiting for Alex" so they do not stall the hourly runs. |
