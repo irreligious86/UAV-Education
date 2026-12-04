@@ -25,14 +25,14 @@ a finished step is still ticked there.
 
 | # | Step | From | Why now |
 |---|---|---|---|
-| 1 | Foundation re-check, batch C (`diag-troubleshooting`, `eng-method-101`, `ops-maintenance`, `ops-weather`, `ops-case-studies`, `ops-field`) | slot 17 | |
-| 2 | Foundation batch C: apply fixes, publish | slot 18 | |
-| 3 | Lab safety sweep, Betaflight (23 modules): propellers on, live battery, in-air steps, missing stop conditions; critical findings fixed in the same step | slot 19 | |
-| 4 | Lab safety sweep, INAV and radio link (23 modules) | slot 20 | |
-| 5 | Lab safety sweep, ArduPilot (24 modules) | slot 21 | |
-| 6 | Lab safety sweep, PX4 and ROS 2 (19 modules) | slot 22 | |
+| 1 | Foundation batch C: apply A-062 and A-063 (high: PX4 disarm reasons, the replacement-by-life argument), A-064…A-066 (medium) and the lows of A-067, English first, then Russian; publish | slot 18 | two high findings; the foundation section is then fully checked |
+| 2 | Lab safety sweep, Betaflight (23 modules): propellers on, live battery, in-air steps, missing stop conditions; critical findings fixed in the same step | slot 19 | |
+| 3 | Lab safety sweep, INAV and radio link (23 modules) | slot 20 | |
+| 4 | Lab safety sweep, ArduPilot (24 modules) | slot 21 | |
+| 5 | Lab safety sweep, PX4 and ROS 2 (19 modules) | slot 22 | |
+| 6 | Lab safety sweep, companion computer (30 modules) | slot 23 | |
 
-Then: lab safety sweeps (slots 23–24); Liu 2018 and Tattu sources when Alex can answer fetch prompts.
+Then: lab safety sweep slot 24; Liu 2018 and Tattu sources when Alex can answer fetch prompts.
 
 **Decision recorded (settings storage, Alex asked about IndexedDB):** signed in, settings, language, theme, progress, bookmarks and notes live in the account database and are applied on any device after login; a guest's settings and language live in the browser. The browser store stays `localStorage`, not IndexedDB: the theme and the language must be read synchronously before the first paint (IndexedDB is asynchronous and would flash the default theme), the data is a few hundred bytes, and both stores are cleared together when a visitor clears site data, so IndexedDB would not survive longer. Revisit only if guests ever need large offline data.
 
@@ -49,6 +49,7 @@ Then: lab safety sweeps (slots 23–24); Liu 2018 and Tattu sources when Alex ca
 
 | When (UTC) | After | Change and reason |
 |---|---|---|
+| 2026-12-04 10:40 | slot 17 (batch C check) | 2 high (PX4 disarm reasons wrong; scheduled replacement argued from a constant failure rate), 3 medium, 10 low registered (A-062…A-067). All three case studies hold against the SUST and AAIB reports. Fixes next; companion-computer sweep enters as row 6. |
 | 2026-12-04 09:30 | slot 16 (batch B fixes) | A-058…A-061 fixed in both languages (FCC dates first). Only Liu 2018 and two Tattu figures stay unverified until Alex can answer fetch prompts. Queue moves up; PX4 and ROS 2 sweep enters as row 6. |
 | 2026-12-04 08:40 | slot 15 (batch B check) | 1 high (FCC Covered List dates outdated: now 2028/2029), 2 medium, 11 low registered (A-058…A-061); the high one confirmed by a direct search of docs.fcc.gov. This week's f-power and f-safety edits checked and sound. Fixes go next while the evidence is fresh; ArduPilot safety sweep enters as row 6. |
 | 2026-12-04 07:50 | batch A leftovers (out of turn, Alex) | Batch A closed: four lows fixed, the web-only sources fetched (Alex present to answer prompts) and seven citations corrected (A-057). Lesson for the queue: web-dependent checks go when Alex is likely awake; batch B's checker gets web access in the same run. Queue moves up; INAV sweep enters as row 6. |
