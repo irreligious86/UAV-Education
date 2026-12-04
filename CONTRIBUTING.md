@@ -75,6 +75,7 @@ node --test tests/js/*.test.js
 | File | What |
 |---|---|
 | `docs/DEV-PLAN-4W.md` | current four-week plan, one step every hour (since 2026-12-03 evening) |
+| `docs/NEXT-STEPS.md` | rolling plan: the next hourly runs, rewritten at the end of every run |
 | `docs/PLAN-INBOX.md` | Alex's corrections to the plan, read before every step |
 | `docs/audit/REGISTER.md` | every audit finding with severity, evidence and status (`scripts/audit_status.py`) |
 | `docs/DEPLOY-VPS.md` | VPS deployment and the accounts backend |

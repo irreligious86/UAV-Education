@@ -96,6 +96,11 @@ without blocking the rest.
 
 ## Schedule
 
+**Changed 2026-12-04 (Alex): rolling plan.** The step a run executes is the top row of the queue in
+`docs/NEXT-STEPS.md`, and every run ends by re-planning that queue from its own results, Alex's notes
+in `PLAN-INBOX.md`, the audit register, CI and this backlog (rules in `NEXT-STEPS.md`). "The earliest
+open step" in a run's message means that top row. This file stays the backlog and the record.
+
 **Changed 2026-12-03 20:10 UTC (Alex): one step every hour instead of every 6 hours.** The slot
 numbers and the order of steps stay; the start times in the tables below are no longer binding.
 Each run first keeps the chain alive: `list_triggers` must show a "UAV plan: hourly step" task at
