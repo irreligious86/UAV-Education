@@ -25,7 +25,7 @@ a finished step is still ticked there.
 
 | # | Step | From | Why now |
 |---|---|---|---|
-| 1 | Lab safety sweep, INAV and radio link (23 modules) | slot 20 | |
+| 1 | INAV and radio link safety, second part: the 17 medium and 2 low findings (A-073), fixes as written in `docs/audit/reviews/2026-12-04-slot20-inav-link-safety.md`; then tick slot 20 | slot 20 | half-done step stays on top |
 | 2 | Lab safety sweep, ArduPilot (24 modules) | slot 21 | |
 | 3 | Lab safety sweep, PX4 and ROS 2 (19 modules) | slot 22 | |
 | 4 | Lab safety sweep, companion computer (30 modules) | slot 23 | |
@@ -49,6 +49,7 @@ Then: slot 26 onward; Liu 2018 and Tattu sources when Alex can answer fetch prom
 
 | When (UTC) | After | Change and reason |
 |---|---|---|
+| 2026-12-04 14:40 | slot 20, first part (INAV and radio safety) | 2 critical and 10 high findings fixed in nine INAV lessons (A-071, A-072): preconditions and abort for the first RTH, hand-launch grip and disarm rule, switch test before radio-off failsafe, site distances for nav tests and missions. The 17 medium and 2 low (A-073) become row 1. The reviewer's full report is now kept in `docs/audit/reviews/` so the next run applies it without re-reviewing; later sweeps do the same. |
 | 2026-12-04 13:30 | Betaflight safety, second part | A-070 applied (failsafe stages 1 and 3, PREARM and 30 m on 7″+, site rules in seven lessons, props checks); only the rates read-back script is left. Betaflight sweep closed (slot 19 ticked); the INAV and radio sweep is next. Lesson for the next sweeps: tuning labs are where safety text was missing, so the reviewer's brief now names them first. |
 | 2026-12-04 12:40 | slot 19 (Betaflight safety sweep) | 3 critical (zero-throttle drops with no minimum height in two lessons; a tether weight a 7″ can lift) and 7 high (no props-off and no site/stop rules in the tuning labs) fixed in the same step, as the plan requires. The 13 medium findings become row 1 of the next run rather than waiting behind the other sweeps. |
 | 2026-12-04 11:30 | slot 18 (batch C fixes) | A-062…A-067 fixed in both languages; the foundation section (19 pre-rule lessons) is now fully checked against primary sources. Lab safety sweeps move to the top; the last one enters as row 6. |
@@ -60,5 +61,3 @@ Then: slot 26 onward; Liu 2018 and Tattu sources when Alex can answer fetch prom
 | 2026-12-04 07:00 | guest mode on lessons; Alex's third round of notes | Done: a guest's lesson page has no bookmark, notes or «done» controls and says what an account gives (quiz and tasks stay usable, the result moves to the account at sign-in); account tabs on all four pages, folded rename, portraits only while choosing. The hub-polish step shrinks to what is left (labels' language, phone check, wording) and goes first; content checks follow unchanged. |
 | 2026-12-04 09:30 | slot 14 and Alex's second round of notes | Slot 14 done (A-047…A-055 fixed, six lows left for step 3). Done at once from the notes: language bounce fixed, bookmarks one row per lesson with fewer stars, sync button removed, settings note per state. Queue: guest mode on lessons stays first (the rule must hold everywhere), hub polish second, batch A leftovers merged into one step. IndexedDB considered and declined, reason recorded above. |
 | 2026-12-04 08:00 | Alex's interface notes | Done at once: language dropdown outside the gear (the only language control), one header entry «Кабинет», progress/exams/admin moved into it, guest sees no progress, account language and theme follow to any device, six ready-made profile pictures and click/drop upload. Re-plan: two new steps (2, 3) finish the same rule on lesson pages and in the account hub; they go right after the high finding of slot 13 and before more content checks. SMTP is now the main blocker for students, spelled out under "Waiting for Alex". |
-| 2026-12-04 06:30 | slot 13 (batch A check) | 9 medium-or-higher findings (A-047…A-055, one high) and 11 lows registered; the checker read firmware source but could not fetch 7 web sources, so a new step 2 verifies them right after the fixes instead of leaving the batch half-checked. Batches B and C move down one place. |
-| 2026-12-04 06:00 | system set up | Rolling plan introduced on Alex's request; first queue built from the open slots 13–18; four items moved to "Waiting for Alex" so they do not stall the hourly runs. |
