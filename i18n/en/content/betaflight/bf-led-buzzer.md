@@ -25,7 +25,7 @@ related:
 next:
   - bf-hd-osd-video
 source: content/betaflight/bf-led-buzzer.md
-source_hash: 076352dd0c72
+source_hash: d6b9db8e7ea9
 ---
 
 ## summary
@@ -224,6 +224,16 @@ The search procedure:
 - **If you get it wrong here:** the LED on the same timer as a motor → the strip overrides the prescaler, DShot runs at the wrong rate, the ESC does not start; it looks like a faulty ESC, and it is found through `timer show` (`bf-cli`, `bf-servos-pwm`). A long strip in white from the flight controller's 5 V → the rail sags, and the receiver and the FC itself suffer (`el-power-design`). `rxfail … s` on a channel that carries another mode as well will turn that mode on at every link loss (`bf-modes-osd`).
 
 ## practice
+> **Lab card**
+> - **Goal:** use ports of the firmware logic to take apart `led` lines, colors, the current budget, beeper masks and the RX_LOST and beacon timeline, build a strip and beeper config and check it on the bench
+> - **Equipment and software:** Python (`bf-led-buzzer.led_lab.py`, `bf-led-buzzer.lab2.py`), the 4.5 and 2025.12 sources; your aircraft with a strip and a beeper, a multimeter, an ammeter, a separate BEC if short
+> - **Input data:** the `led` lines of the layout from the theory; the example BEC of 2 A and 0.9 A of other loads; the “20 mA per channel at 255” model; `failsafe_delay` = 15
+> - **Steps:** 1–6 — calculation in Python (`led`, grid, current, masks, timeline, `rxfail`); 7 — config; hardware: 1–7 — bench without props (continuity, timers, current, beeper, beacon, `rxfail`, profiles); flight — optional, at night
+> - **Expected result:** the script output in your notes; the worst-case current and BEC margin for your layout; `timer show` / `dma show`; current measured at 100 and 30 %; the RX_LOST, beacon, BEEPER MUTE and `rxfail` signals written down
+> - **Pass criteria:** `strip length = 10`, `total 380 mA`, `beeper_off_flags = 0x00020013`; the mask `0x00020082`; 5 V under load no lower than 4.75 V; the beacon no sooner than 1.2 s after the disarm; in full in the self-check at the end
+> - **Typical errors:** “SE” gives violet — `F` takes the first direction bit; `0,0::C:0` cuts the strip short; `beeper -RX` disabled the needed signal; the LED on a motor timer — the ESC beeps “no signal”; 5 V sag — a reboot on white
+> - **Safety:** props off, battery through a current limiter; continuity checks before power; abort — smell, hot strip or BEC, FC reboot, 5 V below 4.75 V, a motor twitch; flight — at night, only where allowed, nobody within 30 m, with an observer
+
 Betaflight SITL cannot be built here, and SITL has no strip or beeper anyway. The main path is two scripts (the course working folder, stage 6): `bf-led-buzzer.led_lab.py` (steps 1–5) and `bf-led-buzzer.lab2.py` (step 6). The tables are taken from the source, and the logic repeats the firmware. The current is the model “20 mA per channel at 255”; on hardware it is checked with an ammeter.
 
 The output of steps 1–5 was captured on the source of the `4.5-maintenance` branch (commit `7dcc851`). Its `version.h` already says 4.5.6, but there is no such release: the latest release of the branch is 4.5.5. The `src/` code matches it except for the version number in `version.h`; apart from that only build files differ. From here on in the module this tree is called “4.5-maintenance”. The second argument of the script — the 2025.12 tree — is needed only for the comparison line in step 4. The parsing of `led`, the palette and the masks are computed the same way in 2025.12; what differs is the table of beeper conditions, the three new base functions of the strip (`P`, `E`, `U`), and the beacon timing and the RX_LOST condition in step 5 (covered in the theory). Step 6 was captured on 4.5.3 and 2025.12.5: the script reads `io/beeper.h`, `io/beeper.c`, `cli/cli.c`, `rx/rx.h`, and ports the logic of `flight/failsafe.c` and `rx/rx.c` by hand; beeper.c/.h, failsafe.c, rx.c/.h are the same in 4.5.3 and 4.5.5 (cli.c differs, but not in the `rxfail` code).

@@ -18,7 +18,7 @@ related:
 next:
   - bf-cli-automation
 source: content/betaflight/bf-rpm-filter.md
-source_hash: bc3afae5de1c
+source_hash: 5e5b1d79f375
 ---
 
 ## summary
@@ -126,6 +126,16 @@ A teaching example (an illustration, not a real log). BLHeli_S ESCs → flash Bl
 - **If you get it wrong here:** `rpm_filter_min_hz` is above the real motor frequency (large props) → the notch sits beside the noise, the D term amplifies it, and the motors “whistle”; it looks like bad PID and is found from the spectrum (`bf-blackbox`, `bf-pid`). An ESC does not send telemetry with `dshot_bidir = ON` → the `DSHOT_TELEM` flag, arming is blocked (`bf-arming-safety`).
 
 ## practice
+> **Lab card**
+> - **Goal:** enable bidirectional DShot and check telemetry, find the real range of motor frequencies from a log, choose `rpm_filter_min_hz` and check the harmonic coverage by calculation
+> - **Equipment and software:** an aircraft with bidir-firmware ESCs (Bluejay/AM32/BLHeli_32), CLI, Blackbox ≥ 1 kHz, Blackbox Explorer or PID Toolbox, Python, the `check_bf_log.py` grader
+> - **Input data:** the number of magnets (`motor_poles = 14`); hover and minimum RPM from your own log; the case from the theory — a hover at 84–96 Hz
+> - **Steps:** 1 — telemetry on the bench without props, battery connected; 2 — a flight with a log in the field; 3–4 — `rpm_filter_min_hz` and removing static notches; 5 — Python calculation without hardware
+> - **Expected result:** `dshot_telemetry_info` for all motors; the minimum motor frequency in hover and on a throttle chop; the weights of three harmonics for your RPM; a log with `debug_mode = DSHOT_RPM_ERRORS`
+> - **Pass criteria:** script output matched; theory case — 30 Hz with fade 50 or 50 Hz with fade 30; `Invalid` ≤ 1 %, error channels ≤ 100; motor peaks down ≥ 20 dB; in full in the self-check at the end
+> - **Typical errors:** “min_hz 80 is enough” — the fade was forgotten, the weight at 84 Hz is only 0.08; frequency from raw eRPM without multiplying by 100; `motor_poles` = 9 from the stator teeth; bidir silently back to OFF after a reboot
+> - **Safety:** remove the props before connecting the battery; the log flight — an open area, nobody within 15 m (30 m for 7″+), land on oscillation or hot motors; the calculation — no hardware, no physical risk
+
 ### Step 1. Enable and check telemetry
 Remove the props, then connect the battery (without it the Motors tab will show `E: 100%`) and run in the CLI:
 

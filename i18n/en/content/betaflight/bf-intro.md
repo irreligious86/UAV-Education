@@ -47,7 +47,7 @@ related:
 next:
   - bf-ports
 source: content/betaflight/bf-intro.md
-source_hash: 7208c48330f9
+source_hash: 29b62361fae5
 ---
 
 ## summary
@@ -204,6 +204,16 @@ Not affected and carried over as is: `aux`, `adjrange` (function numbers 0–30)
 - **If you get it wrong here:** an old `diff all` was pasted whole after the update → lines with a surviving name (`d_roll`, `iterm_windup`, `beeper`) silently get a different meaning; it shows up as a changed tune (`bf-pid-reg-in-bf`) and different beeper signals (`bf-led-buzzer`). CPU overload on an F4 at 8 kHz → skipped tasks and the `LOAD` flag, arming is blocked (`bf-arming-safety`).
 
 ## practice
+> **Lab card**
+> - **Goal:** connect the FC to Betaflight App, make a backup, flash and set up the main tabs, and in the exercise without hardware decide how to carry 13 `diff` lines from 4.5.3 to 2025.12
+> - **Equipment and software:** Betaflight App (web or PWA; for 4.5 — Configurator 10.10), a USB cable with data lines, an FC with ESCs and motors; for the exercise — the transition table from the theory
+> - **Input data:** 13 backup lines of an aircraft on 4.5.3 (a training example); two firmware architecture questions: an 8 kHz gyro with `pid_process_denom = 2`, and an F405 with `dshot_bidir = ON` and DSHOT600
+> - **Steps:** install, connect, backup, flash, the Configuration/Ports/Receiver/Modes tabs, calibration — on the bench over USB; motors and the preflight check — bench without propellers; the exercise — paper
+> - **Expected result:** a `diff all` file; a flashed and configured FC; a decision and a new line for each of the 13 lines; answers to questions (a) and (b)
+> - **Pass criteria:** all 13 decisions match the reference; 7 lines give `INVALID NAME`, 3 silently change meaning, 3 carry over unchanged; (a) 4 kHz and 250 µs; (b) a 4 kHz PID and DSHOT300; in full in the self-check at the end
+> - **Typical errors:** line 1 kept — base D becomes 44, not 33; line 6 kept as 50 — a 50 s landing, not 5; line 11 as `serial UART2 …` — port numbers count from zero
+> - **Safety:** propellers off before any motor test, the first battery connection after soldering through a smoke stopper; failsafe — on the table without props, flight tests only by the stages in `f-safety`; the exercise — no hardware, no physical risk
+
 
 ### Installing Betaflight App (the configurator)
 

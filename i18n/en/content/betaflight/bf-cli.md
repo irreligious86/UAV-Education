@@ -35,7 +35,7 @@ related:
 next:
   - bf-custom
 source: content/betaflight/bf-cli.md
-source_hash: 9a009f678977
+source_hash: 5087a3cc64b3
 ---
 
 ## summary
@@ -209,6 +209,16 @@ An F405 board, the M2 pad came off. `resource show all` — the free timer pads:
 - **If you get it wrong here:** a backup was made with `diff` without `all` → three PID profiles and three rate profiles out of four are lost, and the profile the tuning was done for will not come back after a restore (`bf-pid`, `bf-rates-rc`). A motor was moved to a pad whose timer or DMA conflicts with the DShot of the others → the motors do not work or the `DSHOT_BBANG` flag stays set (`bf-arming-safety`).
 
 ## practice
+> **Lab card**
+> - **Goal:** make a full backup through the CLI, remap the motors with `resource` commands for a rotated FC, write the blocks for other rotations on paper and find the errors in someone else's sequence
+> - **Equipment and software:** an FC over USB, Betaflight App (for 4.5 — Configurator 10.10) or a terminal at `115200`; for the exercise — paper only
+> - **Input data:** assignments `A06` — MOTOR 1, `A07` — MOTOR 2, `A11` — MOTOR 3, `A12` — MOTOR 4; a five-row table with errors; the `diff`/`dump` scopes table
+> - **Steps:** CLI access, backup, `get`/`set`, remapping (steps 1–4) — on the board over USB, the motor check — bench without props; the exercise without hardware — paper (90° counterclockwise and 180° rotations, errors, profiles)
+> - **Expected result:** a backup file (`diff all`, `resource show`, `timer show`); two `resource` blocks on paper; four errors found with their consequences; the profile counts for four kinds of `diff`
+> - **Pass criteria:** 90° counterclockwise — `MOTOR 1 A11`, 180° — `MOTOR 1 A12`; 9 lines in each block, each pad exactly once; exactly four errors; `diff all` — 4 and 4 profiles; in full in the self-check at the end
+> - **Typical errors:** assignments without a prior `resource MOTOR N none` — `also used by MOTOR` errors; a clockwise rotation instead of counterclockwise; a front ↔ rear mirror instead of a rotation; a `diff` backup without `all` — profiles are lost
+> - **Safety:** the exercise — no hardware, no physical risk; after remapping check motor order and direction in the Motors tab with props off before any flight — a wrong remap flips the aircraft on takeoff
+
 
 ### Getting to the CLI
 

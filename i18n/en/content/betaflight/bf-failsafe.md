@@ -16,7 +16,7 @@ related:
 next:
   - bf-rpm-filter
 source: content/betaflight/bf-failsafe.md
-source_hash: 9e9b233753df
+source_hash: bf427e8f344f
 ---
 
 ## summary
@@ -119,6 +119,16 @@ A GPS with a fix of ≥ `gps_rescue_min_sats` (8 by default) **before arming** (
 - **If you get it wrong here:** you chose GPS-RESCUE but home is not recorded (an arm without a fix) → on link loss Rescue is useless; the cause is looked for in `bf-gps-setup` and `bf-arming-safety`. You left the FAILSAFE switch in KILL mode → one glitch of the AUX channel gives an immediate disarm in the air; in the log it is the disarm event and `failsafePhase` (`bf-blackbox`).
 
 ## practice
+> **Lab card**
+> - **Goal:** set up AUTO-LAND with a switch test, choose `failsafe_throttle` from a log, measure the descent rate and recalculate `failsafe_landing_time`
+> - **Equipment and software:** your aircraft (the example is a 7", the failsafe switch on AUX6) with a calibrated accelerometer, CLI, the Modes tab, Blackbox, OSD
+> - **Input data:** current values from `get failsafe` and `rxfail`; the step 2 config (`failsafe_delay = 15`, `failsafe_throttle = 1250`, `failsafe_landing_time = 45`); a working altitude of up to 30 m
+> - **Steps:** 1–2 — CLI and the Modes tab (values, AUTO-LAND); 3 — a flight with a log in the field; 4 — the test: item 1 — bench without props, items 2–3 — controlled field test, item 4 — the log entry
+> - **Expected result:** the hover throttle from the log; the measured descent rate v; the recalculated `failsafe_landing_time`; a log entry: date, settings, h_max and v
+> - **Pass criteria:** under `failsafe_delay` (1.5 s) — only Stage 1, `RXLOSS`; longer — `!FS!`, about 1 m/s descent, disarm after 45 s; time ≥ h_max / v × 1.5; in full in the self-check reference at the end
+> - **Typical errors:** a time shorter than h_max / v — a disarm in the air; the drone climbs — `failsafe_throttle` is not below hover; it tumbles or drifts sideways — the accelerometer is disabled or not calibrated
+> - **Safety:** item 1 — no props; fly only after item 1, nobody within 30 m, an observer, a full battery, 5–10 m over a soft surface; abort if the reaction has not started within 2 × `failsafe_delay`; with DROP skip items 2–3
+
 ### Step 1. Look at the current values
 Do not memorize the defaults — read them from the specific controller:
 

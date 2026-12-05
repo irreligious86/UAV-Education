@@ -30,7 +30,7 @@ next:
   - bf-filters
   - bf-blackbox
 source: content/betaflight/bf-setup-scratch.md
-source_hash: b486d8135b81
+source_hash: 4b37a6107d8d
 ---
 
 ## summary
@@ -97,6 +97,16 @@ Thrust is roughly proportional to the square of the RPM, and the RPM to the thro
 - **If you get it wrong here:** the motor order or direction is mixed up → a flip at liftoff, RUNAWAY triggers; the symptom table is in `bf-arming-safety`. `ibata_scale` is not calibrated → the mAh in the OSD is wrong, and the capacity warning comes at the wrong time (`bf-modes-osd`).
 
 ## practice
+> **Lab card**
+> - **Goal:** go through a from-scratch Betaflight setup in SITL (modes, arming, failsafe, backup and restore), compute the battery calibration, then repeat it on your aircraft up to the first hover
+> - **Equipment and software:** Betaflight 4.5.5 or 2025.12.5 SITL, Betaflight App 2025.12 via websockify, Python; your Quad X, an ELRS radio, a multimeter, an ammeter, a charger, Blackbox
+> - **Input data:** a 6S 1300 mAh example: multimeter 24.42 V vs 24.04 V on the FC, quiescent 0.42 A vs 0.19 A, 905 mAh in the OSD vs 1032 mAh from the charger; `vbat_scale` 110, `ibata_scale` 400
+> - **Steps:** 1–7 — SITL and Python calculation; hardware: 1–12 — bench without props (firmware, ports, channels, motors, calibrations, modes, failsafe, OSD, GPS Rescue), 13 — first hover in the field, 14 — first tuning and backup
+> - **Expected result:** a SITL `diff all` in your repository; the arming and failsafe script log; the channel table; the voltage error at two points; Stage 2 failsafe recorded; a 60 s hover log and the hover throttle in the aircraft log
+> - **Pass criteria:** arm with motors 0.07, `THROTTLE` block, `FAILSAFE`/`BOXFAILSAFE`, then `ARMSWITCH`; calibration 112, 230 mA, 351; voltage error under 0.05 V per cell; mAh within 5 %; hover throttle 12–60 %; in full in the self-check at the end
+> - **Typical errors:** the `ANGLE` flag in SITL — the script is not feeding FDM; failsafe does not disarm at once — no `failsafe_switch_mode = STAGE2`; the aircraft flips at takeoff — motor order or direction
+> - **Safety:** props off until item 13, first power-up through a smoke stopper; first hover — grass, people no closer than 10 m, pilot 5 m behind; disarm immediately on a roll or spin at liftoff; GPS Rescue only after the bench test
+
 ### Step 1. Build SITL, connect Betaflight App, save the initial config
 Step 1 of 17. The commands and the output were captured on the 4.5-maintenance branch (commit 7dcc851). The branch moves, so clone the tag `-b 4.5.5`: it has the same `src/` code except for the version number, and SITL will call itself 4.5.5. For 2025.12 take `-b 2025.12.5`; the ELF size will be different. The build on gcc 13.3 took about a minute:
 

@@ -27,7 +27,7 @@ related:
 next:
   - bf-filters
 source: content/betaflight/bf-arming-safety.md
-source_hash: 9fa81b5179cd
+source_hash: 118794f92925
 ---
 
 ## summary
@@ -163,6 +163,16 @@ In QUADX motor 1 is rear right (CW with props in), 2 is front right (CCW), 3 is 
 - **If you get it wrong here:** you allowed arming without a fix (`gps_rescue_allow_arming_without_fix = ON`) → home is not recorded → on link loss GPS Rescue is unavailable; this is covered in `bf-failsafe` and `bf-gps-setup`. You did not disarm right after touchdown with airmode latched → the PID pushes the props into the ground, the aircraft bounces and flips over; the fix is a disarm, not PID tuning (`bf-pid`).
 
 ## practice
+> **Lab card**
+> - **Goal:** decode an arming-disable flag mask, reproduce the runaway takeoff logic and the yaw spin recovery threshold, then clear the flags one at a time and make the first hover on your aircraft
+> - **Equipment and software:** Python (mask decoder, the `Runaway` model from `fc/core.c`); your aircraft on Betaflight 4.5 or 2025.12, Betaflight App, `status`, a radio with ARM on a switch
+> - **Input data:** five masks from practice and the 2025.12 mask `0x10000080`; the runaway constants from `fc/core.c`; a rate profile for the AUTO threshold; your own mask from `status`
+> - **Steps:** 1–3 — calculation in Python (decoder, runaway scenarios A–E, yaw spin threshold); hardware: 1–3 — bench without props (flags, motors, first arm), 4 — the first low hover with props
+> - **Expected result:** decoder output for your mask (flags, beeper code, OSD line); results of the scenarios and your own scenario; the flag-clearing table; three beeper codes; the liftoff throttle
+> - **Pass criteria:** scenario B — disarm (217 → 292 ms), scenario A — protection deactivated at 1171 ms; AUTO threshold within 500…1950 °/s, 670 °/s gives 870; a 10–20 s hover without abort criteria met; in full in the self-check at the end
+> - **Typical errors:** the mask read with the wrong version's table — `BIT28?` or `THROTTLE FLIP_SWITCH`; the `MSP` flag while Betaflight App is connected; a RUNAWAY disarm on the bench — the armed aircraft was moved by hand
+> - **Safety:** props off until item 4, smoke stopper; hand tilt no longer than 1–2 s; hover over grass, people beyond 10 m; 7″+: tether, PREARM, nobody within 30 m; immediate disarm on roll over 20° or RUNAWAY
+
 ### Step 1. The flag mask decoder
 You will see the mask as hex (a stripped-down `status`, a raw `MSP_STATUS_EX`, the log of your own script) or as a list of names. The script converts the mask into names using the table of the right version, computes the beeper code (from the lowest bit) and shows what the OSD will write. Five masks are taken from practice: the SITL config from bf-setup-scratch, the bench with the app connected, power-up with the throttle raised and ARM on, a disarm after runaway, an ESC without bidir. The sixth mask is the same “throttle + switch” situation in 2025.12, decoded first with the 4.5 table and then by the number of flags from the MSP response. The first five masks and the “5 fast” string in the output were captured for 4.5-maintenance; in 2025.12 the same situations give `ARM_SWITCH` on bit 28 (masks `0x10000080`, `0x10000020`, `0x10100000`) and 4 fast beeps in the beeper preamble.
 

@@ -17,7 +17,7 @@ related:
   - eng-ci-configs
 next: []
 source: content/betaflight/bf-cli-automation.md
-source_hash: 9c82534af3b3
+source_hash: 03a700abe745
 ---
 
 ## summary
@@ -138,6 +138,16 @@ Worth it: a `diff all` backup before every flying day; checking invariants (fail
 - **If you get it wrong here:** you did not re-read with `get` after `save` → the firmware silently zeroed `d_max` or put failsafe back to `DROP` → the aircraft does not have what your records say; it surfaces in flight as a different tune (`bf-pid`) or as a drop instead of a return (`bf-failsafe`). You pasted a `diff all` from 4.5 into 2025.12 line by line and “fixed” the names → `d_roll` is accepted, but it now means the base D, not the peak → a different tune; the table is in `bf-intro`.
 
 ## practice
+> **Lab card**
+> - **Goal:** write a script that finds the FC by `MSP_NAME`, writes a batch of `set` with `save`, re-reads every key and compares the `diff all` of two firmware versions by key
+> - **Equipment and software:** Betaflight 4.5.3 and 2025.12.5 SITL (TCP port 5761), Python and pyserial, the `bf_cli_lab.py` script; for hardware — two boards over USB, `find_craft.py`
+> - **Input data:** the `4.5.3` and `2025.12.5` tags of the betaflight/betaflight repository; the `CHANGES` dict (five keys: `craft_name`, `failsafe_delay`, `failsafe_procedure`, `d_roll`, `d_min_roll`)
+> - **Steps:** 1–4 — SITL (build, script, reading the output, configs as code); moving to hardware — two boards over USB on the bench, props off and no battery
+> - **Expected result:** the script output for its six stages; the `diff all` files of both versions; the comparison by key; on hardware — both boards found by name, keys re-read
+> - **Pass criteria:** API 1.46 and `4.5.3`, API 1.47 and `25.12.5`; after `save` exit code 0 and five keys `OK`; one error `INVALID NAME: d_min_roll = 20`; exactly two `FAIL` lines; the comparison prints 4 lines; in full in the self-check at the end
+> - **Typical errors:** the `get` reply parsed without an anchor — `align_board_roll` matched; a leftover SITL answered on port 5761; the COM port number changed and the script “lost” the drone; a cut-off backup — reading “until `# `” fired on a comment
+> - **Safety:** propellers off the whole time, no battery needed; abort — the board not found within 10 s after `save` (do not repeat the write, reconnect USB, start from the backup) or any `###ERROR` line in the batch (do not send `save`)
+
 The main path needs no board: Betaflight 4.5.3 and 2025.12.5 build under Linux as SITL (a program that runs the real firmware code), and its UART1 is available as TCP port 5761. pyserial opens it with the same function as a USB port (`serial.serial_for_url("socket://127.0.0.1:5761")`), so the script differs from the “hardware” one by a single line. In SITL `save` calls `systemReset()`, which calls `exit(0)` (`target/SITL/sitl.c`): a reboot looks like the process exiting, and the script restarts it in the same folder, where `eeprom.bin` lives — exactly as a board boots from its flash.
 
 ### Step 1. Build SITL for the two versions

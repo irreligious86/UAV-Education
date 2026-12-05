@@ -42,7 +42,7 @@ related:
 next:
   - bf-custom
 source: content/betaflight/bf-blackbox.md
-source_hash: 67e2735d4e87
+source_hash: 02bf8e47784a
 ---
 
 ## summary
@@ -153,6 +153,16 @@ In the log `motor[2]` is 8% above the others in hover and `eRPM[2]` is lower —
 - **If you get it wrong here:** the `gyroUnfilt` or `eRPM` field is disabled → there is nothing to compare the filtered gyro against and no way to check whether the RPM filter covers the real RPM; the filter decision is made blind (`bf-filters`, `bf-rpm-filter`). The log is recorded at 1 kHz instead of 2 kHz → it is enough for basic PID analysis but not for a detailed look at noise and filters (`bf-filters`).
 
 ## practice
+> **Lab card**
+> - **Goal:** calculate the log rate, the time to fill the flash and the frame contents, assign spectrum peaks to bands and run the course grader on synthetic logs and, with hardware, on your own
+> - **Equipment and software:** Python 3 and `numpy`, the grader in `examples/blackbox-grader/`, Blackbox Explorer, PIDscope; for hardware — an FC with flash or SD, ESCs with Bidirectional DShot
+> - **Input data:** PID rates and `blackbox_sample_rate`, flash sizes of 16, 8 and 2 MB; peaks at 15, 60, 180 and 320 Hz; `make_bf_fixture.py` synthetic logs (`good`, `noisy`, `imbalanced`, `saturated`, `no_rpm`)
+> - **Steps:** part 1 (1–5) — paper calculation; part 2 — the grader on synthetic data; hardware: the `E = 0%` check — bench without props, recording a log with maneuvers — field, analysis in Blackbox Explorer
+> - **Expected result:** rate, flash-time and frame-value calculations; the `imbalanced` prediction written before the run; grader output on five logs; your own log with `RESULT: PASS` or analysed `[FAIL]` lines
+> - **Pass criteria:** log rates 1000, 2000 and 1600 Hz; 16 MB — 273, 205 and 164 s; a 40-value frame, 33 after disabling `acc` and `rc`; grader: one PASS, four FAIL; in full in the self-check at the end
+> - **Typical errors:** 41 or 48 values — yaw `axisD` or the `debug` fields counted; flash time 60 times too long — seconds written as minutes; the grader exits with an import error — `numpy` is not installed
+> - **Safety:** calculation and grader — no hardware, no physical risk; fly only after a first hover, nobody within 30 m, sharp maneuvers at least 15 m up; land on oscillation, desync or a hot motor
+
 
 ### Preparing the hardware and software
 

@@ -25,7 +25,7 @@ related:
 next:
   - bf-pid
 source: content/betaflight/bf-motor-balance.md
-source_hash: bdd072813e46
+source_hash: 4a78da03b64e
 ---
 
 ## summary
@@ -143,6 +143,16 @@ In 2025.12 `mixerQuadX[]`, the sign of `yaw_motors_reversed`, the `motor[]` fiel
 - **If you get it wrong here:** the imbalance is left in, and PID holds it with the I term. In a punch-out one motor hits 100 %, the heading drifts in a turn, and that motor runs hot. The pilot “treats” this by raising I or D (`bf-pid`) and gets hot motors and noise, which is then taken for a filter problem (`bf-filters`).
 
 ## practice
+> **Lab card**
+> - **Goal:** compute imbalance indices from motor medians in steady flight, tell a CG offset from a weak motor with a swap test and confirm the repair with a log
+> - **Equipment and software:** Python 3 (`motor_balance.py`, `numpy` optional), `blackbox_decode`, Blackbox Explorer; your Quad X with Blackbox ≥ 1 kHz, a straightedge or a level
+> - **Input data:** the `motorOutput` range from the log header (`158,2047`, `48,2047`); three synthetic logs A, B, C with known defects; your own hover and level-flight log
+> - **Steps:** 1–3 — paper and Python calculation (range, script, synthetic data); 4 — your own log; hardware: bench without props (Motors, play, tilt, CG), then field — two flights and the swap test
+> - **Expected result:** percentages for three ranges; the `--demo` output; an explanation of the “normal” I_pitch in log A; the indices of your two logs; the cause of every index above 5 % and a log after the fix
+> - **Pass criteria:** 876 gives 38.01, 41.42 and 48.22 %; log A +1.03/+3.09/+2.95 %; motor 4 FL confirmed (0.3 %), 1 RR rejected (12.3 %); your indices ≤ 2 %; in full in the self-check at the end
+> - **Typical errors:** “CG is fine, I_pitch is 1 %” — indices add up; a cause from one log — indistinguishable without a swap test; 40–45 % instead of 38 — wrong `--motor-range`; `no steady segment >= 10 s` — no level segment
+> - **Safety:** bench: props off, battery out for the hand check; field: wind ≤ 3–4 m/s, 2–3 m high, nobody within 15 m (30 m for 7″+); after a swap: direction without props, a 1 m hop; abort — hover throttle above 60 %
+
 The main path needs no hardware. The script reads the CSV from `blackbox_decode`, finds the steady segment by itself, and computes the medians, the indices and the “CG + one motor” hypotheses. There is no log of your own yet, so the script generates three synthetic logs with known defects and checks that the method finds them. Only Python 3 is needed; `numpy` is optional: without it the medians are computed by `statistics` with the same result.
 
 ### Step 1. The range and percent

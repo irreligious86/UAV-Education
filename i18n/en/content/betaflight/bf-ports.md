@@ -39,7 +39,7 @@ related:
 next:
   - bf-modes-osd
 source: content/betaflight/bf-ports.md
-source_hash: 270d7569b2df
+source_hash: 0c9cff024744
 ---
 
 ## summary
@@ -139,6 +139,16 @@ The devices: ELRS (CRSF), GPS, a digital VTX (DisplayPort), ESC telemetry, a Sma
 - **If you get it wrong here:** MSP is enabled on a fourth port → at boot the whole port configuration is reset to defaults, the receiver disappears, and arming is blocked by the `RXLOSS` flag (`bf-arming-safety`). SBUS is fed to a UART of an F4 board without an inverter → garbage instead of frames, no channels; the electrical side of the signal is covered in `link-protocols`.
 
 ## practice
+> **Lab card**
+> - **Goal:** find the UARTs on the board, connect the receiver, assign Serial Rx and the provider, see the channels move in Receiver and learn to read and fix `serial` masks
+> - **Equipment and software:** an FC with its pinout, a receiver (CRSF/ELRS, SBUS, FPort, IBUS or Spektrum), a soldering iron, USB, Betaflight App (for 4.5 — Configurator 10.10); for the exercise — paper
+> - **Input data:** the board pinout; part A — the five devices of the F405 example and USB VCP; part B — a seven-row table of `serial` lines with masks and the list of what is actually connected
+> - **Steps:** 1–2 — board and soldering with power removed; 3–5 — Ports, Receiver and the channel check on the bench over USB; 6 — Channel Map, endpoints, telemetry; the mask exercise — paper
+> - **Expected result:** the receiver on a free UART, channel bars moving within ~1000–2000; the masks of parts A and B; the corrected masks; `diff all` with one `serial` line per port
+> - **Pass criteria:** part A: UART1 = 64, UART2 = 2, HD system = 131073, logger = 128; part B: four MSP ports against a limit of three, exactly four violations; UART6 = 131073; in full in the self-check at the end
+> - **Typical errors:** VCP not counted among the MSP ports; an HD-system mask of 131072 without the MSP bit — no OSD; 2050 read as one function; an extra MSP on a port — settings “roll back” after the reboot
+> - **Safety:** remove power from the FC before soldering or plugging a connector, check the joints and that neighboring pins are not shorted; the exercise — no hardware, no physical risk
+
 
 ### Step 1. Identifying the UARTs on the FC
 

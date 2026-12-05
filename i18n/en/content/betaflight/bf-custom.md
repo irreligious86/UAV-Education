@@ -17,7 +17,7 @@ related:
   - bf-led-buzzer
 next: []
 source: content/betaflight/bf-custom.md
-source_hash: 48ca1cd5b0ba
+source_hash: c067d9d25b53
 ---
 
 ## summary
@@ -175,6 +175,16 @@ The checklist goes into the aircraft log together with the commit hash and the `
 - **If you get it wrong here:** you did not select the receiver protocol → the receiver is “silent” however it is wired, and it looks like a wiring or port fault (`bf-ports`). You built without HD OSD → there is video in the goggles but no OSD with any port mask (`bf-hd-osd-video`). You built without SERVOS → the CLI has no `servo` and `smix` commands (`bf-servos-pwm`).
 
 ## practice
+> **Lab card**
+> - **Goal:** predict which lines of an old `diff all` a reduced build accepts and whether the config is saved, calculate the flash budget and confirm on hardware that the disabled subsystem is gone
+> - **Equipment and software:** Betaflight Cloud Build (Firmware Flasher), ArduPilot `waf`, the `bf-custom.lab.py` lab (the `cli.c` 4.5.3 logic); your board on the bench, git
+> - **Input data:** ten lines of an old 4.5.3 `diff all` for an F405 (with GPS, a strip, DShot) and a build without `GPS`, `LED_STRIP` and `SERVOS`; `FLASH1` sizes: F411 — 480 KB, F405 — 992 KB
+> - **Steps:** 1 — exercise without hardware (moving a `diff all`), 2 — flash budget calculation, 3 — hardware: two builds on the board on the bench, propellers off
+> - **Expected result:** a prediction for every line; the flash fill calculation; the sizes of the two builds; `version`/`status` output with the BUILD KEY; proof the subsystem is gone; the build configuration in git
+> - **Pass criteria:** all ten predictions match, “saved: no, after a second `save` — yes”; 450 KB on an F411 — 93.8 % ± 0.1 %, 30 KB free (470 KB — 97.9 %, 10 KB); in full in the self-check at the end
+> - **Typical errors:** expecting `feature LED_STRIP` to fail — it is enabled silently; expecting the non-error lines to be saved — an error blocks `save`; two builds of equal size — the flag missed the build
+> - **Safety:** propellers off in all steps — only the CLI and the tabs are checked; the exercise and the calculation — no hardware, no physical risk
+
 ### Betaflight: a build for a specific aircraft
 1. Firmware Flasher → the board target → the version. If the board is connected, the Configurator fills in the options of its current build — start from them.
 2. Options: the receiver (CRSF), Motor Protocol (DShot — mandatory, a cloud build does not enable it automatically), OSD (`OSD_SD` for analog, `OSD_HD` for digital, both if you are not sure), telemetry, GPS only if you have one.

@@ -31,7 +31,7 @@ related:
 next:
   - bf-blackbox
 source: content/betaflight/bf-features-tour.md
-source_hash: bd6015746a53
+source_hash: 5cd3657ad600
 ---
 
 ## summary
@@ -214,6 +214,16 @@ Features: `feature 3D`, `feature MOTOR_STOP`, `feature ANTI_GRAVITY` (on), `feat
 - **If you get it wrong here:** you enabled dynamic idle without `dshot_bidir` → the target is silently zeroed: no error, and no feature either; it is checked with telemetry — `dshot_telemetry_info` (`bf-cli`), and bidir setup is in `bf-rpm-filter`. You left the turtle switch on → after arming the motors spin in reverse and the aircraft does not take off; it looks like the motor direction error from `bf-setup-scratch`.
 
 ## practice
+> **Lab card**
+> - **Goal:** use a Python port of the firmware to compute the Angle law and Horizon strength, dynamic idle and turtle motor outputs, write the `aux` lines and check turtle, 3D, launch control and dynamic idle on hardware
+> - **Equipment and software:** Python (`lab.py`, Betaflight 4.5 math from the source), CLI; your aircraft with DShot and bidir ESCs, Blackbox, OSD
+> - **Input data:** 4.5 defaults (rates 7/67, `angle_limit` 60, `angle_p_gain` 50, `dyn_idle_min_rpm` 30, `crashflip_expo` 35); a synthetic motor and flight scenario; the `permanentId` mode table
+> - **Steps:** 1–3 — calculation in Python (Angle/Horizon, dynamic idle, turtle); 4 — CLI configuration; hardware: 1–2 — bench without props (Modes, turtle, 3D), 3 — turtle on grass, 4 — launch control, 5 — dynamic idle in the field
+> - **Expected result:** the output of the three script parts; calculations for your rates, `dyn_idle_min_rpm` and `crashflip_expo`; `aux` lines for your layout; a dynamic idle log with `debug_mode = DYN_IDLE`
+> - **Pass criteria:** Angle at 25/50/75 % stick — 4.9° / 16.6° / 34.9°, Horizon at 45° and 30 % — 0.300; turtle flips in ≤ 3 bursts; debug[3] no lower than 450; in full in the self-check at the end
+> - **Typical errors:** 30° at half stick — a linear Angle was calculated, not your rates; no eRPM — the dynamic idle target is silently zeroed; turtle switched on after ARM — the motors spin forward
+> - **Safety:** props off until item 3, smoke stopper; turtle — people beyond 10 m (30 m for 7″+); launch control — nobody along 100 m ahead; dynamic idle — never below 40 m, wind under 5 m/s; abort on each item's signs
+
 The main path is Python that repeats the firmware math line by line: the same formulas, constants and 4.5 defaults (Betaflight SITL is not built here). What of this holds for 2025.12: step 1 (Angle, Horizon) — the formulas did not change in 2025.12; step 2 (dynamic idle) — the controller is the same, but the limit before takeoff there is `motor_idle` (5.5 %), not `dyn_idle_start_increase` (5 %); step 3 (turtle) — the 4.5 algorithm, which was replaced in 2025.12 (there is no `crashflip_expo` curve and no subtraction of 20 DShot units). The aircraft and motor models are teaching stand-ins, and they are marked as such. The three blocks below are pasted together into a single file, `lab.py`.
 
 ### Step 1. The Angle law and Horizon strength from `pidLevel()`

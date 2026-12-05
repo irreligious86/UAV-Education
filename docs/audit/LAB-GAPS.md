@@ -5,7 +5,7 @@ lab card; "already in the lab" lists material that exists elsewhere in the pract
 summarised into the card (steps headings, the self-check line, safety rules, expected records, a
 `## diagnostics` section for typical errors).
 
-**23 of 176 lessons meet the standard; 153 have no card.**
+**46 of 176 lessons meet the standard; 130 have no card.**
 
 | Section | Lesson | Card | Already in the lab |
 |---|---|---|---|
@@ -33,29 +33,29 @@ summarised into the card (steps headings, the self-check line, safety rules, exp
 | ardupilot | ap-tuning | none | steps, pass, safety, expect, errors |
 | ardupilot | ap-vtol-anatomy | none | steps, pass, expect, errors |
 | ardupilot | ap-vtol-modes | none | steps, pass, safety, expect, errors |
-| betaflight | bf-adjustments | none | steps, pass, safety, expect, errors |
-| betaflight | bf-arming-safety | none | steps, pass, safety, expect, errors |
-| betaflight | bf-blackbox | none | pass, safety, expect, errors |
-| betaflight | bf-cli-automation | none | steps, pass, safety, expect, errors |
-| betaflight | bf-cli | none | pass, safety, expect, errors |
-| betaflight | bf-custom | none | steps, pass, safety, expect, errors |
-| betaflight | bf-failsafe | none | steps, safety, expect, errors |
-| betaflight | bf-features-tour | none | steps, pass, safety, errors |
-| betaflight | bf-filters | none | steps, safety, errors |
-| betaflight | bf-gps-setup | none | steps, pass, safety, expect, errors |
-| betaflight | bf-hd-osd-video | none | steps, pass, safety, expect, errors |
-| betaflight | bf-intro | none | pass, safety, expect, errors |
-| betaflight | bf-led-buzzer | none | steps, pass, safety, expect, errors |
-| betaflight | bf-modes-osd | none | steps, pass, expect, errors |
-| betaflight | bf-motor-balance | none | steps, pass, safety, expect, errors |
-| betaflight | bf-pid-reg-in-bf | none | pass, safety, errors |
-| betaflight | bf-pid | none | steps, safety, errors |
-| betaflight | bf-ports | none | steps, pass, expect, errors |
-| betaflight | bf-rates-rc | none | steps, pass, safety, expect, errors |
-| betaflight | bf-rpm-filter | none | steps, pass, safety, errors |
-| betaflight | bf-servos-pwm | none | steps, pass, safety, expect, errors |
-| betaflight | bf-setup-scratch | none | steps, pass, safety, expect, errors |
-| betaflight | bf-tuning-method | none | steps, pass, safety, errors |
+| betaflight | bf-adjustments | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| betaflight | bf-arming-safety | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| betaflight | bf-blackbox | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
+| betaflight | bf-cli-automation | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| betaflight | bf-cli | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
+| betaflight | bf-custom | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| betaflight | bf-failsafe | goal, equip, input, steps, expect, pass, errors, safety | steps, safety, expect, errors |
+| betaflight | bf-features-tour | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| betaflight | bf-filters | goal, equip, input, steps, expect, pass, errors, safety | steps, safety, expect, errors |
+| betaflight | bf-gps-setup | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| betaflight | bf-hd-osd-video | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| betaflight | bf-intro | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
+| betaflight | bf-led-buzzer | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| betaflight | bf-modes-osd | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| betaflight | bf-motor-balance | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| betaflight | bf-pid-reg-in-bf | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
+| betaflight | bf-pid | goal, equip, input, steps, expect, pass, errors, safety | steps, safety, expect, errors |
+| betaflight | bf-ports | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| betaflight | bf-rates-rc | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| betaflight | bf-rpm-filter | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| betaflight | bf-servos-pwm | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| betaflight | bf-setup-scratch | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| betaflight | bf-tuning-method | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | companion | comp-esp32 | none | steps, pass, expect, errors |
 | companion | comp-intro | none | pass, expect, errors |
 | companion | comp-jetson-nano | none | steps, pass, safety, expect, errors |

@@ -19,7 +19,7 @@ related:
 next:
   - bf-failsafe
 source: content/betaflight/bf-modes-osd.md
-source_hash: 48345f59c711
+source_hash: b72816319e18
 ---
 
 ## summary
@@ -206,6 +206,16 @@ The same layout as in the example above, with ranges: AUX1 ARM (1700–2100); AU
 - **If you get it wrong here:** the LINK_QUALITY and RSSI_DBM warnings are not enabled in `osd_warn_bitmask` (they are off by default) → the thresholds are set, but the goggles show nothing right up to failsafe; the link margin is in `link-elrs`. ELRS takes the arm state from CH5, while in Modes ARM is on another channel → the module considers the aircraft disarmed and in flight keeps the reduced Dynamic Power level (`link-elrs`).
 
 ## practice
+> **Lab card**
+> - **Goal:** lay out the modes on switches, read and check `aux` lines, set up the OSD with thresholds, calculate element positions and masks per `osd.h` and check it all on the ground
+> - **Equipment and software:** a radio with AUX1…AUX8, Betaflight App (Modes, OSD), goggles; Python (`osd_pos`/`osd_decode`, `bf-modes-osd.pos_lab.py`); the `permanentId` table from the theory
+> - **Input data:** two tables of `aux` lines (the worked-example layout and a variant with five mistakes); three questions on thresholds and stick commands; tasks (a)–(d) on positions, `osd_warn_bitmask` and `adjrange`
+> - **Steps:** 1 — layout in Modes and the `aux` exercise (paper); 2 — OSD on the bench without props and questions (paper); 3 — calculation of positions and masks in Python; 4 — ground test without props
+> - **Expected result:** the first table decoded and the AUX3 state at 1000/1500/2000 µs; five mistakes found; answers to the questions of steps 2 and 3; `diff all` with the layout in the drone's log
+> - **Pass criteria:** AUX3: 1000 µs — ACRO, 1500 — ANGLE, 2000 — HORIZON; exactly five mistakes (indices 1, 3, 4, 5, 6); (a) 5710; (c) 421887; OVER_CAP on 5000 mAh — after 2200 mAh; in full in the self-check at the end
+> - **Typical errors:** the AUX channel read without the offset (channel 2 is AUX3); the mode id taken by list order, not `permanentId`; x > 31 written without splitting into bits; `osd_warn_bitmask` carried from 4.5 as a number
+> - **Safety:** OSD check and ground test without props (arm/disarm, ANGLE, beeper, failsafe switch), only then the field; PREARM is mandatory on 7″+ props; the exercises — no hardware, no physical risk
+
 ### Step 1. The switch layout
 1. On the radio: assign the switches to channels AUX1…AUX8 (CH5…CH12).
 2. In Modes: ARM — AUX1, the range on the upper position only.

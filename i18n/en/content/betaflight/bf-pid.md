@@ -19,7 +19,7 @@ related:
 next:
   - bf-cli
 source: content/betaflight/bf-pid.md
-source_hash: 6a1c15a93941
+source_hash: b3cb75a58417
 ---
 
 ## summary
@@ -120,6 +120,16 @@ Do not tune in wind > 5 m/s (I and the position metrics lie); do not change PID 
 - **If you get it wrong here:** you raised Tracking for sharpness → the noise of the motor commands grew (by 45 % in the case), and the motors run hot; the right path turned out to be through the filters (`bf-filters`). You set Damping too high → hot motors and a mushy response; the check is the temperature after a short flight and `axisD` in the log (`bf-blackbox`). You changed PID and the filters in one flight → the log is useless, and the cause of the change cannot be found.
 
 ## practice
+> **Lab card**
+> - **Goal:** compare four PID profiles with one flight program by log metrics and pick the winner, then change one step at a time
+> - **Equipment and software:** a tuned aircraft with a working RPM filter, Blackbox, Betaflight App or CLI, Python (`orangebox`, `scipy`), batteries from one batch
+> - **Input data:** the control profile — sliders at 1.00, a dated `diff all`; the “Metric guidelines for a 5" 6S” table from the theory
+> - **Steps:** 1–2 — preparation on the ground (baseline, four profiles, switching only while disarmed); 3 — a series of four flights in the field; 4 — metrics at the computer; 5 — the next step
+> - **Expected result:** four logs of one program; entries in `session_notes.md` (order, wind, impressions, motor temperature); metric medians per profile
+> - **Pass criteria:** a profile wins if the target metric improved, the others did not get worse and the motors are no hotter; bounce-back < 8%, overshoot 3–10%; a difference within the noise is no win; in full in step 4
+> - **Typical errors:** the step response “jumps” between maneuvers — a short log, a smooth style, ANGLE; hot motors after a high-D profile; identical drones give different numbers — a de facto different flight program
+> - **Safety:** nobody within 30 m, sharp inputs, punch-outs and drops at least 15 m up; land and drop the profile on oscillation, a stuttering motor or a motor too hot to hold for 5 s; check the profile number before every takeoff
+
 ### Step 1. The baseline
 The filters are clean, the RPM filter is working, the sliders are at 1.00, `diff all` is saved with the date. This is the control profile.
 

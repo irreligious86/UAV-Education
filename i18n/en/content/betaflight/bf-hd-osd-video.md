@@ -26,7 +26,7 @@ related:
   - bf-custom
 next: []
 source: content/betaflight/bf-hd-osd-video.md
-source_hash: 32d2c6b4a26a
+source_hash: fe440df2fa1f
 ---
 
 ## summary
@@ -151,6 +151,16 @@ The names and ranges of all the variables in the reference are the same in 4.5 a
 - **If you get it wrong here:** the port has the VTX_MSP bit alone without MSP, or MSP ended up on a fourth port → the firmware resets the whole port config to defaults, and the receiver “disappears” together with the OSD: arming is blocked by the `RXLOSS` flag (`bf-ports`, `bf-arming-safety`). An air unit with a 13 V limit is powered directly from 4S → voltage spikes kill it; the calculation of the branch is in `el-power-design`.
 
 ## practice
+> **Lab card**
+> - **Goal:** decompose a port mask, check a port config the way the firmware does, move an OSD layout to your system's canvas and connect a digital air unit with OSD and recording
+> - **Equipment and software:** Python (`hd_osd_calc.py`), the 4.5 branch `serial.h`; your aircraft with a digital air unit (O3/O4, Walksnail, HDZero, DJI V1 with WTFOS), goggles, a multimeter, a fan
+> - **Input data:** the table of 17 function bits; five `serial` configs (A–E) for a 5″ 6S; an analog PAL 30×16 layout from profile 1
+> - **Steps:** 1–3 — calculation in Python (masks, port configs, canvas); 4 — a config for three systems; hardware: 1–5 — bench without propellers (continuity, airflow, link and OSD, power, recording), 6 — flight
+> - **Expected result:** your aircraft's `serial` line with the mask decomposed and the `validate()` verdict; a `set osd_*_pos` table for your canvas; the wiring table; `status` and `get osd_canvas`; a 60-second recording; `diff all`
+> - **Pass criteria:** `17 bits OK`; bits sum to the mask (131073 = MSP + VTX_MSP); VALID, DisplayPort on the right UART; a position recalculated by hand like (46, 1) → 3118; OSD in the goggles; in full in the self-check at the end
+> - **Typical errors:** mask 131072 (VTX_MSP without MSP) or a fourth MSP port — all ports reset, the receiver disappears; an MSP-only mask — video but no OSD; a 53×20 layout on 50×18 — the voltage lands on mAh
+> - **Safety:** propellers off except in flight; pad voltage via a smoke stopper with the air unit disconnected; airflow (O4 at most 2.5 min without it); flight — nobody within 15 m; abort — smell, overheat, receiver gone
+
 ### Step 1. Port masks from the source
 Everything in the lab is Python that repeats the firmware logic. The script and the output were captured on the 4.5.x source (branch `4.5-maintenance`, commit `7dcc851`: `version.h` says 4.5.6, but there is no such release; the latest release is 4.5.5, and the `src/` code matches it except for the version number in `version.h`); `isSerialConfigValid()`, the search for the DisplayPort port, `telemetryCheckRxPortShared()` and the `OSD_POS` macros did not change in 2025.12 (only GIMBAL = 1 << 18 was added to the bit table, and MAVLINK to the list of receivers with telemetry on their own port), and the `serial` lines in the scenarios are written with port numbers, as in a 4.5 `diff`. SITL does not help here: it has no OSD and no VTX. The file `hd_osd_calc.py` consists of three blocks: this one, the block of step 3 and the `__main__` at the end of step 3. The first block decomposes a mask and validates a port config. On startup the bit table is checked against `src/main/io/serial.h`.
 

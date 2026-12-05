@@ -25,7 +25,7 @@ related:
 next:
   - bf-blackbox
 source: content/betaflight/bf-adjustments.md
-source_hash: d1878f960424
+source_hash: 828b650e604b
 ---
 
 ## summary
@@ -159,6 +159,16 @@ Legality: power and frequencies are limited by the country's rules (in the EU wi
 - **If you get it wrong here:** you did not save the adjustment with the sticks → after power-off the value is gone, the next flight runs on the old D although the tuning table has the new one written down (`bf-pid`; the check is `get` in `bf-cli`). A step switch off center → P grows every 500 ms, and oscillations appear that look like a bad tune; the adjustment events in the log give the cause away (`bf-blackbox`).
 
 ## practice
+> **Lab card**
+> - **Goal:** take apart the step, absolute and select adjustment modes and the VTX on a switch on a firmware model, then build your own `adjrange`/`vtx` config and check it on the bench and in a hover
+> - **Equipment and software:** Python and the Betaflight 4.5 or 2025.12 source (`bf-adjustments.adj_lab.py`); for hardware — your aircraft, a radio with a selector, a momentary switch and a pot, goggles, Blackbox
+> - **Input data:** the `rc_adjustments.c` source (`enum adjustmentFunction_e`, `defaultAdjustmentConfigs[]`); the ready `adjrange` and `vtx` lines from steps 2–7
+> - **Steps:** 1–7 — calculation on the Python model (function table, step, absolute and select modes, VTX, save sticks, your own config); hardware: 1–5 — bench without props, 6–9 — hover in the field
+> - **Expected result:** the output of steps 1–6 in your notes; selector and pot positions calculated for your config; “before” and “after” `diff all`; adjustment events in Blackbox matched to the tap times
+> - **Pass criteria:** the model output matches line by line (`35 names`, step 2 ends at `d_pitch=50 d_roll=44`); `get p_roll` 45 → 47 → 45 after a reboot without `save`; `get vtx_power` 1 → 2 → 3; in full in the self-check at the end
+> - **Typical errors:** the function number taken from the enum — the wrong parameter changes; the switch off center — the value grows every half second; the pot off center when the slot is enabled — the value jumps; not saved — settings came back
+> - **Safety:** bench: props off, battery through a current limiter; 400 mW no longer than 30 s without airflow; hover at 1.5–2 m, nobody within 15 m (30 m for 7″+), flips only above 10 m; abort — selector to “nothing”, land
+
 The main path is a Python model that repeats the firmware logic. Betaflight SITL cannot be built in this environment (the session permission policy), so the script reads the source and reproduces `processStepwiseAdjustments()`, `processContinuosAdjustments()`, `vtxUpdateActivatedChannel()` and the stick parsing. Everything in the output below is a real run on the 4.5-maintenance source. The logic of these functions has not changed in 2025.12 (the diff of `rc_adjustments.c` between 4.5.3 and 2025.12.5 is only LED_DIMMER and the labels), but `d_roll`/`d_pitch` in 2025.12 are the base D with defaults of 30/34, not the peak 40/46: the same run of step 2 would start there from 30/34.
 
 ### Step 1. The function table from the source

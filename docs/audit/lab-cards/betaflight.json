@@ -1,0 +1,554 @@
+{
+  "bf-adjustments": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** на модели прошивки разобрать шаговый, абсолютный и выборный режимы подстроек и VTX на тумблере, затем собрать свой конфиг `adjrange`/`vtx` и проверить его на столе и в висении",
+      "> - **Оборудование и ПО:** Python и исходник Betaflight 4.5 или 2025.12 (`bf-adjustments.adj_lab.py`); для железа — свой аппарат, пульт с селектором, самовозвратным тумблером и крутилкой, очки, Blackbox",
+      "> - **Исходные данные:** исходник `rc_adjustments.c` (`enum adjustmentFunction_e`, `defaultAdjustmentConfigs[]`); готовые строки `adjrange` и `vtx` из шагов 2–7",
+      "> - **Шаги:** 1–7 — расчёт на Python-модели (таблица функций, шаговый, абсолютный и выборный режимы, VTX, стики сохранения, свой конфиг); железо: 1–5 — стол без пропов, 6–9 — висение в поле",
+      "> - **Ожидаемый результат:** вывод шагов 1–6 в заметках; расчёт позиций селектора и крутилки для своего конфига; `diff all` «до» и «после»; события подстройки в Blackbox, сверенные со временем тапов",
+      "> - **Критерии зачёта:** вывод модели совпадает построчно (`35 names`, шаг 2 заканчивается на `d_pitch=50 d_roll=44`); `get p_roll` 45 → 47 → 45 после перезагрузки без `save`; `get vtx_power` 1 → 2 → 3; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** номер функции взят из enum — меняется не тот параметр; тумблер не в центре — значение растёт каждые полсекунды; крутилка не в центре при включении слота — значение прыгает; не сохранено — настройки вернулись",
+      "> - **Безопасность:** стол — пропы сняты, АКБ через ограничитель тока; 400 мВт без обдува не дольше 30 с; висение 1.5–2 м, никого ближе 15 м (для 7″+ — 30 м), флипы — после 10 м; прерывание — селектор в «ничего», посадка"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** take apart the step, absolute and select adjustment modes and the VTX on a switch on a firmware model, then build your own `adjrange`/`vtx` config and check it on the bench and in a hover",
+      "> - **Equipment and software:** Python and the Betaflight 4.5 or 2025.12 source (`bf-adjustments.adj_lab.py`); for hardware — your aircraft, a radio with a selector, a momentary switch and a pot, goggles, Blackbox",
+      "> - **Input data:** the `rc_adjustments.c` source (`enum adjustmentFunction_e`, `defaultAdjustmentConfigs[]`); the ready `adjrange` and `vtx` lines from steps 2–7",
+      "> - **Steps:** 1–7 — calculation on the Python model (function table, step, absolute and select modes, VTX, save sticks, your own config); hardware: 1–5 — bench without props, 6–9 — hover in the field",
+      "> - **Expected result:** the output of steps 1–6 in your notes; selector and pot positions calculated for your config; “before” and “after” `diff all`; adjustment events in Blackbox matched to the tap times",
+      "> - **Pass criteria:** the model output matches line by line (`35 names`, step 2 ends at `d_pitch=50 d_roll=44`); `get p_roll` 45 → 47 → 45 after a reboot without `save`; `get vtx_power` 1 → 2 → 3; in full in the self-check at the end",
+      "> - **Typical errors:** the function number taken from the enum — the wrong parameter changes; the switch off center — the value grows every half second; the pot off center when the slot is enabled — the value jumps; not saved — settings came back",
+      "> - **Safety:** bench: props off, battery through a current limiter; 400 mW no longer than 30 s without airflow; hover at 1.5–2 m, nobody within 15 m (30 m for 7″+), flips only above 10 m; abort — selector to “nothing”, land"
+    ]
+  },
+  "bf-arming-safety": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** расшифровать маску флагов запрета арма, воспроизвести логику runaway takeoff и порог yaw spin recovery, затем снять флаги по одному и выполнить первое висение на своём аппарате",
+      "> - **Оборудование и ПО:** Python (декодер маски, модель `Runaway` по `fc/core.c`); свой аппарат на Betaflight 4.5 или 2025.12, Betaflight App, `status`, пульт с ARM на тумблере",
+      "> - **Исходные данные:** пять масок из практики и маска 2025.12 `0x10000080`; константы runaway из `fc/core.c`; профиль рейтов для порога AUTO; своя маска из `status`",
+      "> - **Шаги:** 1–3 — расчёт на Python (декодер, сценарии A–E runaway, порог yaw spin); железо: 1–3 — стол без пропов (флаги, моторы, первый арм), 4 — первое низкое висение с пропами",
+      "> - **Ожидаемый результат:** вывод декодера для своей маски (флаги, код пищалки, строка OSD); результаты сценариев и своего сценария; таблица снятия флагов; три кода пищалки; газ отрыва",
+      "> - **Критерии зачёта:** сценарий B — дизарм (217 → 292 мс), сценарий A — отключение защиты на 1171 мс; порог AUTO в пределах 500…1950 °/с, 670 °/с дают 870; висение 10–20 с без критериев прерывания; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** маска прочитана по таблице не той версии — `BIT28?` или `THROTTLE FLIP_SWITCH`; флаг `MSP` при подключённом Betaflight App; дизарм RUNAWAY на столе — аппарат двигали рукой при арме",
+      "> - **Безопасность:** пропы сняты до пункта 4, АКБ через «дымоуловитель»; наклон рукой не дольше 1–2 с; висение на траве, люди не ближе 10 м, 7″+ — привязь и никого ближе 30 м, PREARM; немедленный дизарм при крене больше 20° или RUNAWAY"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** decode an arming-disable flag mask, reproduce the runaway takeoff logic and the yaw spin recovery threshold, then clear the flags one at a time and make the first hover on your aircraft",
+      "> - **Equipment and software:** Python (mask decoder, the `Runaway` model from `fc/core.c`); your aircraft on Betaflight 4.5 or 2025.12, Betaflight App, `status`, a radio with ARM on a switch",
+      "> - **Input data:** five masks from practice and the 2025.12 mask `0x10000080`; the runaway constants from `fc/core.c`; a rate profile for the AUTO threshold; your own mask from `status`",
+      "> - **Steps:** 1–3 — calculation in Python (decoder, runaway scenarios A–E, yaw spin threshold); hardware: 1–3 — bench without props (flags, motors, first arm), 4 — the first low hover with props",
+      "> - **Expected result:** decoder output for your mask (flags, beeper code, OSD line); results of the scenarios and your own scenario; the flag-clearing table; three beeper codes; the liftoff throttle",
+      "> - **Pass criteria:** scenario B — disarm (217 → 292 ms), scenario A — protection deactivated at 1171 ms; AUTO threshold within 500…1950 °/s, 670 °/s gives 870; a 10–20 s hover without abort criteria met; in full in the self-check at the end",
+      "> - **Typical errors:** the mask read with the wrong version's table — `BIT28?` or `THROTTLE FLIP_SWITCH`; the `MSP` flag while Betaflight App is connected; a RUNAWAY disarm on the bench — the armed aircraft was moved by hand",
+      "> - **Safety:** props off until item 4, smoke stopper; hand tilt no longer than 1–2 s; hover over grass, people beyond 10 m; 7″+: tether, PREARM, nobody within 30 m; immediate disarm on roll over 20° or RUNAWAY"
+    ]
+  },
+  "bf-blackbox": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** посчитать частоту лога, время заполнения flash и состав кадра, разнести пики спектра по полосам и прогнать грейдер курса на синтетических логах, а при наличии железа — на своём",
+      "> - **Оборудование и ПО:** Python 3 и `numpy`, грейдер `examples/blackbox-grader/`, Blackbox Explorer, PIDscope; для железа — FC с flash или SD, ESC с Bidirectional DShot",
+      "> - **Исходные данные:** частоты PID и `blackbox_sample_rate`, объёмы flash 16, 8 и 2 МБ; пики 15, 60, 180 и 320 Гц; синтетика `make_bf_fixture.py` (`good`, `noisy`, `imbalanced`, `saturated`, `no_rpm`)",
+      "> - **Шаги:** часть 1 (1–5) — расчёт на бумаге; часть 2 — грейдер на синтетике; железо: проверка `E = 0%` — стол без пропов, запись лога с манёврами — поле, разбор в Blackbox Explorer",
+      "> - **Ожидаемый результат:** расчёты частот, времени flash и числа значений в кадре; прогноз для `imbalanced`, записанный до прогона; вывод грейдера на пяти логах; свой лог с `RESULT: PASS` или разобранными `[FAIL]`",
+      "> - **Критерии зачёта:** частоты лога 1000, 2000 и 1600 Гц; 16 МБ — 273, 205 и 164 с; кадр 40 значений, 33 после отключения `acc` и `rc`; грейдер: один PASS, четыре FAIL; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** 41 или 48 значений — посчитан `axisD` по yaw или поля `debug`; время flash в 60 раз больше — секунды записаны как минуты; грейдер падает с ошибкой импорта — не установлен `numpy`",
+      "> - **Безопасность:** расчёт и грейдер — работа без железа, рисков нет; полёт — только после первого висения, никого ближе 30 м, резкие манёвры не ниже 15 м; посадка при осцилляциях, desync или горячем моторе"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** calculate the log rate, the time to fill the flash and the frame contents, assign spectrum peaks to bands and run the course grader on synthetic logs and, with hardware, on your own",
+      "> - **Equipment and software:** Python 3 and `numpy`, the grader in `examples/blackbox-grader/`, Blackbox Explorer, PIDscope; for hardware — an FC with flash or SD, ESCs with Bidirectional DShot",
+      "> - **Input data:** PID rates and `blackbox_sample_rate`, flash sizes of 16, 8 and 2 MB; peaks at 15, 60, 180 and 320 Hz; `make_bf_fixture.py` synthetic logs (`good`, `noisy`, `imbalanced`, `saturated`, `no_rpm`)",
+      "> - **Steps:** part 1 (1–5) — paper calculation; part 2 — the grader on synthetic data; hardware: the `E = 0%` check — bench without props, recording a log with maneuvers — field, analysis in Blackbox Explorer",
+      "> - **Expected result:** rate, flash-time and frame-value calculations; the `imbalanced` prediction written before the run; grader output on five logs; your own log with `RESULT: PASS` or analysed `[FAIL]` lines",
+      "> - **Pass criteria:** log rates 1000, 2000 and 1600 Hz; 16 MB — 273, 205 and 164 s; a 40-value frame, 33 after disabling `acc` and `rc`; grader: one PASS, four FAIL; in full in the self-check at the end",
+      "> - **Typical errors:** 41 or 48 values — yaw `axisD` or the `debug` fields counted; flash time 60 times too long — seconds written as minutes; the grader exits with an import error — `numpy` is not installed",
+      "> - **Safety:** calculation and grader — no hardware, no physical risk; fly only after a first hover, nobody within 30 m, sharp maneuvers at least 15 m up; land on oscillation, desync or a hot motor"
+    ]
+  },
+  "bf-cli": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** сделать полный бэкап через CLI, переназначить моторы командами `resource` под поворот FC и на бумаге составить блоки для других поворотов, найти ошибки в чужой последовательности",
+      "> - **Оборудование и ПО:** FC по USB, Betaflight App (для 4.5 — Configurator 10.10) или терминал на `115200`; для упражнения — только бумага",
+      "> - **Исходные данные:** назначения `A06` — MOTOR 1, `A07` — MOTOR 2, `A11` — MOTOR 3, `A12` — MOTOR 4; таблица из пяти строк с ошибками; таблица областей `diff`/`dump`",
+      "> - **Шаги:** доступ к CLI, бэкап, `get`/`set`, ремаппинг (шаги 1–4) — на плате по USB, проверка моторов — стол без пропов; упражнение без железа — бумага (повороты на 90° против часовой и 180°, ошибки, профили)",
+      "> - **Ожидаемый результат:** файл бэкапа (`diff all`, `resource show`, `timer show`); два блока `resource` на бумаге; четыре найденные ошибки с последствиями; число профилей для четырёх видов `diff`",
+      "> - **Критерии зачёта:** 90° против часовой — `MOTOR 1 A11`, 180° — `MOTOR 1 A12`; в каждом блоке 9 строк, каждый пад ровно один раз; ровно четыре ошибки; `diff all` — 4 и 4 профиля; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** назначения без предварительного `resource MOTOR N none` — ошибки `also used by MOTOR`; поворот по часовой вместо против; зеркало «перед ↔ зад» вместо поворота; бэкап `diff` без `all` — теряются профили",
+      "> - **Безопасность:** упражнение — работа без железа, рисков нет; после ремаппинга порядок и направление моторов проверять во вкладке Motors при снятых пропах до любого полёта — неверная перестановка переворачивает аппарат на взлёте"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** make a full backup through the CLI, remap the motors with `resource` commands for a rotated FC, write the blocks for other rotations on paper and find the errors in someone else's sequence",
+      "> - **Equipment and software:** an FC over USB, Betaflight App (for 4.5 — Configurator 10.10) or a terminal at `115200`; for the exercise — paper only",
+      "> - **Input data:** assignments `A06` — MOTOR 1, `A07` — MOTOR 2, `A11` — MOTOR 3, `A12` — MOTOR 4; a five-row table with errors; the `diff`/`dump` scopes table",
+      "> - **Steps:** CLI access, backup, `get`/`set`, remapping (steps 1–4) — on the board over USB, the motor check — bench without props; the exercise without hardware — paper (90° counterclockwise and 180° rotations, errors, profiles)",
+      "> - **Expected result:** a backup file (`diff all`, `resource show`, `timer show`); two `resource` blocks on paper; four errors found with their consequences; the profile counts for four kinds of `diff`",
+      "> - **Pass criteria:** 90° counterclockwise — `MOTOR 1 A11`, 180° — `MOTOR 1 A12`; 9 lines in each block, each pad exactly once; exactly four errors; `diff all` — 4 and 4 profiles; in full in the self-check at the end",
+      "> - **Typical errors:** assignments without a prior `resource MOTOR N none` — `also used by MOTOR` errors; a clockwise rotation instead of counterclockwise; a front ↔ rear mirror instead of a rotation; a `diff` backup without `all` — profiles are lost",
+      "> - **Safety:** the exercise — no hardware, no physical risk; after remapping check motor order and direction in the Motors tab with props off before any flight — a wrong remap flips the aircraft on takeoff"
+    ]
+  },
+  "bf-cli-automation": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** написать скрипт, который находит FC по `MSP_NAME`, пишет пакет `set` с `save`, перечитывает каждый ключ и сравнивает `diff all` двух версий прошивки по ключам",
+      "> - **Оборудование и ПО:** SITL Betaflight 4.5.3 и 2025.12.5 (TCP-порт 5761), Python и pyserial, скрипт `bf_cli_lab.py`; для железа — две платы по USB, `find_craft.py`",
+      "> - **Исходные данные:** теги `4.5.3` и `2025.12.5` репозитория betaflight/betaflight; словарь `CHANGES` (пять ключей: `craft_name`, `failsafe_delay`, `failsafe_procedure`, `d_roll`, `d_min_roll`)",
+      "> - **Шаги:** 1–4 — SITL (сборка, скрипт, разбор вывода, конфиги как код); переход на железо — две платы по USB на столе без пропов и без АКБ",
+      "> - **Ожидаемый результат:** вывод скрипта по шести этапам; файлы `diff all` обеих версий; сравнение по ключам; на железе — обе платы найдены по имени, ключи перечитаны",
+      "> - **Критерии зачёта:** API 1.46 и `4.5.3`, API 1.47 и `25.12.5`; после `save` код выхода 0 и пять ключей `OK`; одна ошибка `INVALID NAME: d_min_roll = 20`; ровно два `FAIL`; сравнение — 4 строки; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** ответ `get` разобран без якоря — совпала `align_board_roll`; на порту 5761 ответил оставшийся SITL; после смены номера COM-порта скрипт «потерял» дрон; бэкап оборван — чтение «до `# `» сработало на комментарии",
+      "> - **Безопасность:** пропеллеры сняты на всё время работы, батарея не нужна; прерывание — плата не найдена за 10 с после `save` (не повторять запись, переподключить USB, начать с бэкапа) или строка `###ERROR` в пакете (не отправлять `save`)"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** write a script that finds the FC by `MSP_NAME`, writes a batch of `set` with `save`, re-reads every key and compares the `diff all` of two firmware versions by key",
+      "> - **Equipment and software:** Betaflight 4.5.3 and 2025.12.5 SITL (TCP port 5761), Python and pyserial, the `bf_cli_lab.py` script; for hardware — two boards over USB, `find_craft.py`",
+      "> - **Input data:** the `4.5.3` and `2025.12.5` tags of the betaflight/betaflight repository; the `CHANGES` dict (five keys: `craft_name`, `failsafe_delay`, `failsafe_procedure`, `d_roll`, `d_min_roll`)",
+      "> - **Steps:** 1–4 — SITL (build, script, reading the output, configs as code); moving to hardware — two boards over USB on the bench, props off and no battery",
+      "> - **Expected result:** the script output for its six stages; the `diff all` files of both versions; the comparison by key; on hardware — both boards found by name, keys re-read",
+      "> - **Pass criteria:** API 1.46 and `4.5.3`, API 1.47 and `25.12.5`; after `save` exit code 0 and five keys `OK`; one error `INVALID NAME: d_min_roll = 20`; exactly two `FAIL` lines; the comparison prints 4 lines; in full in the self-check at the end",
+      "> - **Typical errors:** the `get` reply parsed without an anchor — `align_board_roll` matched; a leftover SITL answered on port 5761; the COM port number changed and the script “lost” the drone; a cut-off backup — reading “until `# `” fired on a comment",
+      "> - **Safety:** propellers off the whole time, no battery needed; abort — the board not found within 10 s after `save` (do not repeat the write, reconnect USB, start from the backup) or any `###ERROR` line in the batch (do not send `save`)"
+    ]
+  },
+  "bf-custom": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** предсказать, какие строки старого `diff all` примет урезанная сборка и сохранится ли конфиг, посчитать бюджет флеша и на железе подтвердить исчезновение отключённой подсистемы",
+      "> - **Оборудование и ПО:** Betaflight Cloud Build (Firmware Flasher), ArduPilot `waf`, лабораторная `bf-custom.lab.py` (логика `cli.c` 4.5.3); своя плата на столе, git",
+      "> - **Исходные данные:** десять строк старого `diff all` сборки 4.5.3 для F405 (с GPS, лентой, DShot) и сборка без `GPS`, `LED_STRIP` и `SERVOS`; размеры `FLASH1`: F411 — 480 КБ, F405 — 992 КБ",
+      "> - **Шаги:** 1 — упражнение без железа (перенос `diff all`), 2 — расчёт бюджета флеша, 3 — железо: две сборки на плате на столе, пропеллеры сняты",
+      "> - **Ожидаемый результат:** прогноз по каждой строке; расчёт заполнения флеша; размеры двух сборок; вывод `version`/`status` с BUILD KEY; подтверждение исчезновения подсистемы; конфигурация сборки в git",
+      "> - **Критерии зачёта:** все десять прогнозов совпали, «сохранено: нет, после второго `save` — да»; 450 КБ на F411 — 93.8 % ± 0.1 %, 30 КБ свободно (470 КБ — 97.9 %, 10 КБ); полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** ждать ошибки от `feature LED_STRIP` — она включается молча; ждать сохранения строк без ошибок — ошибка блокирует `save`; сборки одного размера — флаг не попал в сборку",
+      "> - **Безопасность:** пропеллеры сняты на всех шагах — проверяются только CLI и вкладки; упражнение и расчёт — работа без железа, рисков нет"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** predict which lines of an old `diff all` a reduced build accepts and whether the config is saved, calculate the flash budget and confirm on hardware that the disabled subsystem is gone",
+      "> - **Equipment and software:** Betaflight Cloud Build (Firmware Flasher), ArduPilot `waf`, the `bf-custom.lab.py` lab (the `cli.c` 4.5.3 logic); your board on the bench, git",
+      "> - **Input data:** ten lines of an old 4.5.3 `diff all` for an F405 (with GPS, a strip, DShot) and a build without `GPS`, `LED_STRIP` and `SERVOS`; `FLASH1` sizes: F411 — 480 KB, F405 — 992 KB",
+      "> - **Steps:** 1 — exercise without hardware (moving a `diff all`), 2 — flash budget calculation, 3 — hardware: two builds on the board on the bench, propellers off",
+      "> - **Expected result:** a prediction for every line; the flash fill calculation; the sizes of the two builds; `version`/`status` output with the BUILD KEY; proof the subsystem is gone; the build configuration in git",
+      "> - **Pass criteria:** all ten predictions match, “saved: no, after a second `save` — yes”; 450 KB on an F411 — 93.8 % ± 0.1 %, 30 KB free (470 KB — 97.9 %, 10 KB); in full in the self-check at the end",
+      "> - **Typical errors:** expecting `feature LED_STRIP` to fail — it is enabled silently; expecting the non-error lines to be saved — an error blocks `save`; two builds of equal size — the flag missed the build",
+      "> - **Safety:** propellers off in all steps — only the CLI and the tabs are checked; the exercise and the calculation — no hardware, no physical risk"
+    ]
+  },
+  "bf-failsafe": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** настроить AUTO-LAND с тестом по тумблеру, подобрать `failsafe_throttle` по логу, измерить скорость снижения и пересчитать `failsafe_landing_time`",
+      "> - **Оборудование и ПО:** свой аппарат (пример — 7\", тумблер failsafe на AUX6) с откалиброванным акселерометром, CLI, вкладка Modes, Blackbox, OSD",
+      "> - **Исходные данные:** текущие значения из `get failsafe` и `rxfail`; конфиг шага 2 (`failsafe_delay = 15`, `failsafe_throttle = 1250`, `failsafe_landing_time = 45`); рабочая высота до 30 м",
+      "> - **Шаги:** 1–2 — CLI и вкладка Modes (значения, AUTO-LAND); 3 — полёт с логом в поле; 4 — тест: пункт 1 — стол без пропов, пункты 2–3 — контролируемый тест в поле, пункт 4 — запись в журнал",
+      "> - **Ожидаемый результат:** газ висения из лога; измеренная скорость снижения v; пересчитанное `failsafe_landing_time`; запись в журнале: дата, настройки, h_max и v",
+      "> - **Критерии зачёта:** короче `failsafe_delay` (1.5 с) — только Stage 1, `RXLOSS`; дольше — `!FS!`, снижение около 1 м/с, дизарм через 45 с; время ≥ h_max / v × 1.5; полностью — в «Эталоне для самопроверки» в конце",
+      "> - **Типичные ошибки:** время меньше h_max / v — дизарм в воздухе; аппарат набирает высоту — `failsafe_throttle` не ниже газа висения; кувыркается или уходит вбок — акселерометр выключен или не откалиброван",
+      "> - **Безопасность:** пункт 1 — без пропов; полёт только после пункта 1, никого ближе 30 м, наблюдатель, полная АКБ, 5–10 м над мягким покрытием; прерывание, если реакция не началась за 2 × `failsafe_delay`; с DROP пункты 2–3 не делают"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** set up AUTO-LAND with a switch test, choose `failsafe_throttle` from a log, measure the descent rate and recalculate `failsafe_landing_time`",
+      "> - **Equipment and software:** your aircraft (the example is a 7\", the failsafe switch on AUX6) with a calibrated accelerometer, CLI, the Modes tab, Blackbox, OSD",
+      "> - **Input data:** current values from `get failsafe` and `rxfail`; the step 2 config (`failsafe_delay = 15`, `failsafe_throttle = 1250`, `failsafe_landing_time = 45`); a working altitude of up to 30 m",
+      "> - **Steps:** 1–2 — CLI and the Modes tab (values, AUTO-LAND); 3 — a flight with a log in the field; 4 — the test: item 1 — bench without props, items 2–3 — controlled field test, item 4 — the log entry",
+      "> - **Expected result:** the hover throttle from the log; the measured descent rate v; the recalculated `failsafe_landing_time`; a log entry: date, settings, h_max and v",
+      "> - **Pass criteria:** under `failsafe_delay` (1.5 s) — only Stage 1, `RXLOSS`; longer — `!FS!`, about 1 m/s descent, disarm after 45 s; time ≥ h_max / v × 1.5; in full in the self-check reference at the end",
+      "> - **Typical errors:** a time shorter than h_max / v — a disarm in the air; the drone climbs — `failsafe_throttle` is not below hover; it tumbles or drifts sideways — the accelerometer is disabled or not calibrated",
+      "> - **Safety:** item 1 — no props; fly only after item 1, nobody within 30 m, an observer, a full battery, 5–10 m over a soft surface; abort if the reaction has not started within 2 × `failsafe_delay`; with DROP skip items 2–3"
+    ]
+  },
+  "bf-features-tour": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** на Python-порте прошивки посчитать закон Angle и силу Horizon, работу dynamic idle и выходы моторов в turtle, собрать строки `aux` и проверить turtle, 3D, launch control и dynamic idle на железе",
+      "> - **Оборудование и ПО:** Python (`lab.py`, математика Betaflight 4.5 по исходнику), CLI; свой аппарат с DShot и bidir-ESC, Blackbox, OSD",
+      "> - **Исходные данные:** умолчания 4.5 (рейты 7/67, `angle_limit` 60, `angle_p_gain` 50, `dyn_idle_min_rpm` 30, `crashflip_expo` 35); синтетический мотор и сценарий полёта; таблица режимов `permanentId`",
+      "> - **Шаги:** 1–3 — расчёт на Python (Angle/Horizon, dynamic idle, turtle); 4 — конфигурация в CLI; железо: 1–2 — стол без пропов (Modes, turtle, 3D), 3 — turtle на траве, 4 — launch control, 5 — dynamic idle в поле",
+      "> - **Ожидаемый результат:** вывод трёх частей скрипта; расчёты для своих рейтов, `dyn_idle_min_rpm` и `crashflip_expo`; строки `aux` своей раскладки; лог dynamic idle с `debug_mode = DYN_IDLE`",
+      "> - **Критерии зачёта:** Angle при 25/50/75 % стика — 4.9° / 16.6° / 34.9°, Horizon при 45° и 30 % — 0.300; turtle — переворот за ≤ 3 толчка; debug[3] не ниже 450; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** 30° на половине стика — посчитан линейный Angle, а не свои рейты; нет eRPM — цель dynamic idle молча обнулена; turtle включён после ARM — моторы крутятся вперёд",
+      "> - **Безопасность:** пропы сняты до пункта 3, АКБ через «дымоуловитель»; turtle — люди дальше 10 м (7″+ — 30 м); launch control — никого на 100 м по курсу; dynamic idle — не ниже 40 м, ветер до 5 м/с; прерывание по признакам пункта"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** use a Python port of the firmware to compute the Angle law and Horizon strength, dynamic idle and turtle motor outputs, write the `aux` lines and check turtle, 3D, launch control and dynamic idle on hardware",
+      "> - **Equipment and software:** Python (`lab.py`, Betaflight 4.5 math from the source), CLI; your aircraft with DShot and bidir ESCs, Blackbox, OSD",
+      "> - **Input data:** 4.5 defaults (rates 7/67, `angle_limit` 60, `angle_p_gain` 50, `dyn_idle_min_rpm` 30, `crashflip_expo` 35); a synthetic motor and flight scenario; the `permanentId` mode table",
+      "> - **Steps:** 1–3 — calculation in Python (Angle/Horizon, dynamic idle, turtle); 4 — CLI configuration; hardware: 1–2 — bench without props (Modes, turtle, 3D), 3 — turtle on grass, 4 — launch control, 5 — dynamic idle in the field",
+      "> - **Expected result:** the output of the three script parts; calculations for your rates, `dyn_idle_min_rpm` and `crashflip_expo`; `aux` lines for your layout; a dynamic idle log with `debug_mode = DYN_IDLE`",
+      "> - **Pass criteria:** Angle at 25/50/75 % stick — 4.9° / 16.6° / 34.9°, Horizon at 45° and 30 % — 0.300; turtle flips in ≤ 3 bursts; debug[3] no lower than 450; in full in the self-check at the end",
+      "> - **Typical errors:** 30° at half stick — a linear Angle was calculated, not your rates; no eRPM — the dynamic idle target is silently zeroed; turtle switched on after ARM — the motors spin forward",
+      "> - **Safety:** props off until item 3, smoke stopper; turtle — people beyond 10 m (30 m for 7″+); launch control — nobody along 100 m ahead; dynamic idle — never below 40 m, wind under 5 m/s; abort on each item's signs"
+    ]
+  },
+  "bf-filters": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** записать базовый лог, прочитать спектр гироскопа и D до и после фильтров, принять решения по таблице и показать эффект в дБ, температуре моторов и bounce-back",
+      "> - **Оборудование и ПО:** 5\" аппарат, ESC с bidirectional DShot (BLHeli_32/Bluejay/AM32), Blackbox на 2 кГц и выше с полем `gyroUnfilt`, Blackbox Explorer, PID Toolbox или Python, грейдер `check_bf_log.py`",
+      "> - **Исходные данные:** сохранённый `diff all`; базовая точка шага 1 (`simplified_gyro_filter_multiplier = 100`, `dyn_notch_count = 2`, `dyn_notch_q = 300`)",
+      "> - **Шаги:** 0 — подготовка, проверка `E` во вкладке Motors — стол без пропов; 1 — базовая точка и лог в поле; 2–3 — разбор спектра и решения на компьютере; 4 — фиксация результата",
+      "> - **Ожидаемый результат:** спектры до/после с подписанными частотами и ослаблением в дБ; таблица «параметр — было — стало — почему — эффект»; температура моторов до/после; `diff all` в репозитории",
+      "> - **Критерии зачёта:** пики моторов после RPM-фильтра ослаблены на ≥ 20 дБ; в полосе 100–300 Гц нет пиков выше 10 дБ; моторы < 50–60 °C; bounce-back < 10–15 %; все три группы вместе; полностью — в «Эталоне для самопроверки» в конце",
+      "> - **Типичные ошибки:** пики моторов почти не ослаблены — RPM-фильтр не получает верные eRPM (`dshot_bidir`, `motor_poles`); стало «ватно», bounce-back вырос — избыток фильтрации; моторы горячие — шумит D",
+      "> - **Безопасность:** вкладка Motors — пропы сняты; никого ближе 30 м, резкие стики не ниже 15 м; после подъёма множителей — полёт 30 с и проверка моторов; посадка при осцилляциях, desync или моторе, который нельзя держать 5 с"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** record a baseline log, read the gyro and D spectrum before and after the filters, make decisions by the table and show the effect in dB, motor temperature and bounce-back",
+      "> - **Equipment and software:** a 5\" aircraft, ESCs with bidirectional DShot (BLHeli_32/Bluejay/AM32), Blackbox at 2 kHz or higher with the `gyroUnfilt` field, Blackbox Explorer, PID Toolbox or Python, the `check_bf_log.py` grader",
+      "> - **Input data:** a saved `diff all`; the step 1 baseline (`simplified_gyro_filter_multiplier = 100`, `dyn_notch_count = 2`, `dyn_notch_q = 300`)",
+      "> - **Steps:** 0 — preparation, the `E` check in the Motors tab — bench without props; 1 — baseline and log in the field; 2–3 — reading the spectrum and decisions at the computer; 4 — recording the result",
+      "> - **Expected result:** before/after spectra with frequencies and attenuation in dB labeled; a “parameter — was — now — why — effect” table; motor temperature before/after; `diff all` in the repository",
+      "> - **Pass criteria:** motor peaks after the RPM filter attenuated by ≥ 20 dB; no peaks above 10 dB in the 100–300 Hz band; motors < 50–60 °C; bounce-back < 10–15 %; all three groups together; in full in the self-check reference at the end",
+      "> - **Typical errors:** motor peaks hardly attenuated — the RPM filter is not getting correct eRPM (`dshot_bidir`, `motor_poles`); it became “mushy”, bounce-back grew — too much filtering; hot motors — noisy D",
+      "> - **Safety:** Motors tab — props off; nobody within 30 m, sharp inputs above 15 m; after each multiplier raise a 30 s flight and a motor touch; land on oscillation, desync or a motor too hot to hold 5 s"
+    ]
+  },
+  "bf-gps-setup": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** прочитать UBX так, как его читает Betaflight, сравнить созвездия, шум VTX и старты на синтетике, выбрать скорость UART и проверить свой GPS-модуль на холодный старт, помехи VTX и дом",
+      "> - **Оборудование и ПО:** Python и `numpy` (`gps_lab.py`), u-center через `gpspassthrough`; свой аппарат с модулем u-blox M8 или M10, Betaflight App, OSD",
+      "> - **Исходные данные:** реальная запись M8030 `pygpsdata-MIXED.log` из тестов pyubx2; шесть синтетических сценариев блока 2; своя 10-минутная запись `.ubx`",
+      "> - **Шаги:** 1–3 — расчёт на Python (парсер, синтетика, нагрузка UART); 4 — конфигурация; железо: 1–5 — стол без пропеллеров (проводка, холодный старт, VTX, наклон, дом), 6 — первый полёт с GPS",
+      "> - **Ожидаемый результат:** таблица шести сценариев с заметками; выбранная скорость UART; `status` с версией модуля; время до фикса и до 8 спутников; таблица «VTX выкл./по мощностям»; `diff all` рядом с записью `.ubx`",
+      "> - **Критерии зачёта:** DOP с NAV-DOP — до 0.03; UART ниже 50 %; фикс за 60 с; PDOP ≤ 1.5, v95 ≤ 20 см/с, R95 ≤ 3 м; VTX отнимает ≤ 2 спутников, ≤ 3 дБ C/N0; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** DOP отличается от NAV-DOP на 5–23 % — посчитаны часы по каждой системе; R95 короткой записи лучше 1 м — не точность; помехи VTX — мало спутников при холодном старте; `NOT CONNECTED` — TX/RX не перекрещены",
+      "> - **Безопасность:** пропеллеры сняты на пунктах 1–5, GPS Rescue — только после процедуры; первый полёт — никого на 100 м по маршруту, высота 5–10 м; прерывание (разворот, посадка) — стрелка не встала после 80 м, меньше 8 спутников, `RESCUE N/A`"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** read UBX the way Betaflight reads it, compare constellations, VTX noise and starts on synthetic data, choose the UART baud rate and test your GPS module for cold start, VTX interference and home",
+      "> - **Equipment and software:** Python and `numpy` (`gps_lab.py`), u-center through `gpspassthrough`; your aircraft with a u-blox M8 or M10 module, Betaflight App, OSD",
+      "> - **Input data:** the real M8030 recording `pygpsdata-MIXED.log` from the pyubx2 tests; the six synthetic scenarios of block 2; your own 10-minute `.ubx` recording",
+      "> - **Steps:** 1–3 — calculation in Python (parser, synthetic logs, UART load); 4 — configuration; hardware: 1–5 — bench without propellers (wiring, cold start, VTX, tilt, home), 6 — the first flight with GPS",
+      "> - **Expected result:** the six-scenario table with notes; the chosen UART baud rate; `status` with the module version; time to fix and to 8 satellites; the “VTX off/by power level” table; `diff all` next to the `.ubx` recording",
+      "> - **Pass criteria:** DOP vs NAV-DOP within 0.03; UART below 50 %; fix within 60 s; PDOP ≤ 1.5, v95 ≤ 20 cm/s, R95 ≤ 3 m; VTX costs ≤ 2 satellites, ≤ 3 dB C/N0; in full in the self-check at the end",
+      "> - **Typical errors:** DOP 5–23 % off NAV-DOP — a clock per system computed; R95 under 1 m from a short recording is not accuracy; VTX noise — few satellites on cold start; `NOT CONNECTED` — TX/RX uncrossed",
+      "> - **Safety:** propellers off for items 1–5, GPS Rescue only after this procedure; first flight — nobody along the 100 m path, 5–10 m high; abort (turn back, land) — arrow unsettled after 80 m, under 8 satellites, `RESCUE N/A`"
+    ]
+  },
+  "bf-hd-osd-video": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** разложить маску порта, проверить конфиг портов так, как это делает прошивка, перенести раскладку OSD на канву своей системы и подключить цифровой модуль с OSD и записью",
+      "> - **Оборудование и ПО:** Python (`hd_osd_calc.py`), исходник `serial.h` ветки 4.5; свой аппарат с цифровым модулем (O3/O4, Walksnail, HDZero, DJI V1 с WTFOS), очки, мультиметр, вентилятор",
+      "> - **Исходные данные:** таблица 17 битов функций; пять конфигов `serial` (A–E) для 5″ 6S; аналоговая раскладка PAL 30×16 профиля 1",
+      "> - **Шаги:** 1–3 — расчёт на Python (маски, конфиги портов, канва); 4 — конфиг для трёх систем; железо: 1–5 — стол без пропеллеров (прозвонка, обдув, линк и OSD, мощность, запись), 6 — полёт",
+      "> - **Ожидаемый результат:** строка `serial` своего аппарата с разложенной маской и вердиктом `validate()`; таблица `set osd_*_pos` для своей канвы; таблица проводки; `status` и `get osd_canvas`; 60-секундная запись; `diff all`",
+      "> - **Критерии зачёта:** `17 bits OK`; сумма битов равна маске (131073 = MSP + VTX_MSP); VALID, DisplayPort на нужном UART; позиция пересчитана вручную, как (46, 1) → 3118; OSD в очках; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** маска 131072 (VTX_MSP без MSP) или четвёртый порт с MSP — сброс всех портов, приёмник пропал; маска только MSP — видео есть, OSD нет; раскладка 53×20 на 50×18 — напряжение ложится на mAh",
+      "> - **Безопасность:** пропеллеры сняты везде, кроме полёта; напряжение пада — через «дымоуловитель» при отключённом модуле; обдув (O4 без него не дольше 2.5 мин); полёт — никого ближе 15 м; прерывание — запах, перегрев, пропал приёмник"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** decompose a port mask, check a port config the way the firmware does, move an OSD layout to your system's canvas and connect a digital air unit with OSD and recording",
+      "> - **Equipment and software:** Python (`hd_osd_calc.py`), the 4.5 branch `serial.h`; your aircraft with a digital air unit (O3/O4, Walksnail, HDZero, DJI V1 with WTFOS), goggles, a multimeter, a fan",
+      "> - **Input data:** the table of 17 function bits; five `serial` configs (A–E) for a 5″ 6S; an analog PAL 30×16 layout from profile 1",
+      "> - **Steps:** 1–3 — calculation in Python (masks, port configs, canvas); 4 — a config for three systems; hardware: 1–5 — bench without propellers (continuity, airflow, link and OSD, power, recording), 6 — flight",
+      "> - **Expected result:** your aircraft's `serial` line with the mask decomposed and the `validate()` verdict; a `set osd_*_pos` table for your canvas; the wiring table; `status` and `get osd_canvas`; a 60-second recording; `diff all`",
+      "> - **Pass criteria:** `17 bits OK`; bits sum to the mask (131073 = MSP + VTX_MSP); VALID, DisplayPort on the right UART; a position recalculated by hand like (46, 1) → 3118; OSD in the goggles; in full in the self-check at the end",
+      "> - **Typical errors:** mask 131072 (VTX_MSP without MSP) or a fourth MSP port — all ports reset, the receiver disappears; an MSP-only mask — video but no OSD; a 53×20 layout on 50×18 — the voltage lands on mAh",
+      "> - **Safety:** propellers off except in flight; pad voltage via a smoke stopper with the air unit disconnected; airflow (O4 at most 2.5 min without it); flight — nobody within 15 m; abort — smell, overheat, receiver gone"
+    ]
+  },
+  "bf-intro": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** подключить FC к Betaflight App, сделать бэкап, прошить и настроить основные вкладки, а в упражнении без железа решить, как перенести 13 строк `diff` с 4.5.3 на 2025.12",
+      "> - **Оборудование и ПО:** Betaflight App (веб или PWA; для 4.5 — Configurator 10.10), USB-кабель с линиями данных, FC с ESC и моторами; для упражнения — таблица перехода из теории",
+      "> - **Исходные данные:** 13 строк бэкапа аппарата на 4.5.3 (учебный пример); два вопроса по архитектуре прошивки: гироскоп 8 кГц с `pid_process_denom = 2` и F405 с `dshot_bidir = ON` и DSHOT600",
+      "> - **Шаги:** установка, подключение, бэкап, прошивка, вкладки Configuration/Ports/Receiver/Modes, калибровка — на столе по USB; моторы и предполётная проверка — стол без пропеллеров; упражнение — бумага",
+      "> - **Ожидаемый результат:** файл `diff all`; прошитый и настроенный FC; решение и новая строка для каждой из 13 строк; ответы на вопросы (a) и (b)",
+      "> - **Критерии зачёта:** все 13 решений совпали с эталоном; 7 строк дают `INVALID NAME`, 3 молча меняют смысл, 3 переносятся без изменений; (a) 4 кГц и 250 мкс; (b) PID 4 кГц и DSHOT300; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** строка 1 оставлена — базовый D станет 44, а не 33; строка 6 перенесена числом 50 — посадка 50 с, а не 5; строка 11 как `serial UART2 …` — номера портов с нуля",
+      "> - **Безопасность:** пропеллеры сняты перед любым тестом моторов, первое подключение АКБ после пайки — через «дымоуловитель»; failsafe — на столе без пропов, полёт — только по этапам из `f-safety`; упражнение — без железа, рисков нет"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** connect the FC to Betaflight App, make a backup, flash and set up the main tabs, and in the exercise without hardware decide how to carry 13 `diff` lines from 4.5.3 to 2025.12",
+      "> - **Equipment and software:** Betaflight App (web or PWA; for 4.5 — Configurator 10.10), a USB cable with data lines, an FC with ESCs and motors; for the exercise — the transition table from the theory",
+      "> - **Input data:** 13 backup lines of an aircraft on 4.5.3 (a training example); two firmware architecture questions: an 8 kHz gyro with `pid_process_denom = 2`, and an F405 with `dshot_bidir = ON` and DSHOT600",
+      "> - **Steps:** install, connect, backup, flash, the Configuration/Ports/Receiver/Modes tabs, calibration — on the bench over USB; motors and the preflight check — bench without propellers; the exercise — paper",
+      "> - **Expected result:** a `diff all` file; a flashed and configured FC; a decision and a new line for each of the 13 lines; answers to questions (a) and (b)",
+      "> - **Pass criteria:** all 13 decisions match the reference; 7 lines give `INVALID NAME`, 3 silently change meaning, 3 carry over unchanged; (a) 4 kHz and 250 µs; (b) a 4 kHz PID and DSHOT300; in full in the self-check at the end",
+      "> - **Typical errors:** line 1 kept — base D becomes 44, not 33; line 6 kept as 50 — a 50 s landing, not 5; line 11 as `serial UART2 …` — port numbers count from zero",
+      "> - **Safety:** propellers off before any motor test, the first battery connection after soldering through a smoke stopper; failsafe — on the table without props, flight tests only by the stages in `f-safety`; the exercise — no hardware, no physical risk"
+    ]
+  },
+  "bf-led-buzzer": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** на портах логики прошивки разобрать строки `led`, цвета, бюджет тока, маски бипера и таймлайн RX_LOST и маяка, собрать конфиг ленты и бипера и проверить его на столе",
+      "> - **Оборудование и ПО:** Python (`bf-led-buzzer.led_lab.py`, `bf-led-buzzer.lab2.py`), исходники 4.5 и 2025.12; свой аппарат с лентой и бипером, мультиметр, амперметр, отдельный BEC при нехватке",
+      "> - **Исходные данные:** строки `led` раскладки из теории; пример BEC 2 A и 0.9 A прочих нагрузок; модель «20 мА на канал при 255»; `failsafe_delay` = 15",
+      "> - **Шаги:** 1–6 — расчёт на Python (`led`, сетка, ток, маски, таймлайн, `rxfail`); 7 — конфиг; железо: 1–7 — стол без пропов (прозвонка, таймеры, ток, бипер, маяк, `rxfail`, профили); полёт — по желанию, ночью",
+      "> - **Ожидаемый результат:** вывод скриптов в заметках; ток худшего случая и запас BEC для своей раскладки; `timer show` / `dma show`; замеры тока при 100 и 30 %; записанные сигналы RX_LOST, маяка, BEEPER MUTE и `rxfail`",
+      "> - **Критерии зачёта:** `strip length = 10`, `total 380 mA`, `beeper_off_flags = 0x00020013`; маска `0x00020082`; 5 В под нагрузкой не ниже 4.75 В; маяк не раньше 1.2 с после дизарма; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** «SE» даёт фиолетовый — `F` берёт первый бит направления; `0,0::C:0` обрезает ленту; `beeper -RX` отключил нужный сигнал; LED на таймере мотора — ESC пищит «нет сигнала»; просадка 5 В — перезагрузка на белом",
+      "> - **Безопасность:** пропы сняты, АКБ через ограничитель тока; прозвонка до питания; прерывание — запах, горячая лента или BEC, перезагрузка FC, 5 В ниже 4.75 В, дёрнулся мотор; полёт — ночью, только где разрешено, никого ближе 30 м, с наблюдателем"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** use ports of the firmware logic to take apart `led` lines, colors, the current budget, beeper masks and the RX_LOST and beacon timeline, build a strip and beeper config and check it on the bench",
+      "> - **Equipment and software:** Python (`bf-led-buzzer.led_lab.py`, `bf-led-buzzer.lab2.py`), the 4.5 and 2025.12 sources; your aircraft with a strip and a beeper, a multimeter, an ammeter, a separate BEC if short",
+      "> - **Input data:** the `led` lines of the layout from the theory; the example BEC of 2 A and 0.9 A of other loads; the “20 mA per channel at 255” model; `failsafe_delay` = 15",
+      "> - **Steps:** 1–6 — calculation in Python (`led`, grid, current, masks, timeline, `rxfail`); 7 — config; hardware: 1–7 — bench without props (continuity, timers, current, beeper, beacon, `rxfail`, profiles); flight — optional, at night",
+      "> - **Expected result:** the script output in your notes; the worst-case current and BEC margin for your layout; `timer show` / `dma show`; current measured at 100 and 30 %; the RX_LOST, beacon, BEEPER MUTE and `rxfail` signals written down",
+      "> - **Pass criteria:** `strip length = 10`, `total 380 mA`, `beeper_off_flags = 0x00020013`; the mask `0x00020082`; 5 V under load no lower than 4.75 V; the beacon no sooner than 1.2 s after the disarm; in full in the self-check at the end",
+      "> - **Typical errors:** “SE” gives violet — `F` takes the first direction bit; `0,0::C:0` cuts the strip short; `beeper -RX` disabled the needed signal; the LED on a motor timer — the ESC beeps “no signal”; 5 V sag — a reboot on white",
+      "> - **Safety:** props off, battery through a current limiter; continuity checks before power; abort — smell, hot strip or BEC, FC reboot, 5 V below 4.75 V, a motor twitch; flight — at night, only where allowed, nobody within 30 m, with an observer"
+    ]
+  },
+  "bf-modes-osd": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** разложить режимы по тумблерам, прочитать и проверить строки `aux`, настроить OSD с порогами, посчитать позиции и маски элементов по `osd.h` и проверить всё на земле",
+      "> - **Оборудование и ПО:** пульт с AUX1…AUX8, Betaflight App (Modes, OSD), очки; Python (`osd_pos`/`osd_decode`, `bf-modes-osd.pos_lab.py`); таблица `permanentId` из теории",
+      "> - **Исходные данные:** две таблицы строк `aux` (раскладка из примера и вариант с пятью ошибками); три вопроса по порогам и стик-командам; задачи (a)–(d) по позициям, `osd_warn_bitmask` и `adjrange`",
+      "> - **Шаги:** 1 — раскладка в Modes и упражнение по `aux` (бумага); 2 — OSD на столе без пропов и вопросы (бумага); 3 — расчёт позиций и масок на Python; 4 — тест на земле без пропов",
+      "> - **Ожидаемый результат:** расшифровка первой таблицы и состояние AUX3 при 1000/1500/2000 мкс; пять найденных ошибок; ответы на вопросы шагов 2 и 3; `diff all` с раскладкой в журнале дрона",
+      "> - **Критерии зачёта:** AUX3: 1000 мкс — ACRO, 1500 — ANGLE, 2000 — HORIZON; ровно пять ошибок (индексы 1, 3, 4, 5, 6); (a) 5710; (c) 421887; OVER_CAP на 5000 мАч — после 2200 мАч; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** канал AUX прочитан без сдвига (канал 2 — это AUX3); id режима взят по порядку в списке, а не `permanentId`; x > 31 записан без разбиения на биты; `osd_warn_bitmask` перенесён с 4.5 числом",
+      "> - **Безопасность:** проверка OSD и тест на земле — без пропов (arm/disarm, ANGLE, бипер, тумблер failsafe), только потом — поле; PREARM обязателен на пропах 7″+; упражнения — без железа, рисков нет"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** lay out the modes on switches, read and check `aux` lines, set up the OSD with thresholds, calculate element positions and masks per `osd.h` and check it all on the ground",
+      "> - **Equipment and software:** a radio with AUX1…AUX8, Betaflight App (Modes, OSD), goggles; Python (`osd_pos`/`osd_decode`, `bf-modes-osd.pos_lab.py`); the `permanentId` table from the theory",
+      "> - **Input data:** two tables of `aux` lines (the worked-example layout and a variant with five mistakes); three questions on thresholds and stick commands; tasks (a)–(d) on positions, `osd_warn_bitmask` and `adjrange`",
+      "> - **Steps:** 1 — layout in Modes and the `aux` exercise (paper); 2 — OSD on the bench without props and questions (paper); 3 — calculation of positions and masks in Python; 4 — ground test without props",
+      "> - **Expected result:** the first table decoded and the AUX3 state at 1000/1500/2000 µs; five mistakes found; answers to the questions of steps 2 and 3; `diff all` with the layout in the drone's log",
+      "> - **Pass criteria:** AUX3: 1000 µs — ACRO, 1500 — ANGLE, 2000 — HORIZON; exactly five mistakes (indices 1, 3, 4, 5, 6); (a) 5710; (c) 421887; OVER_CAP on 5000 mAh — after 2200 mAh; in full in the self-check at the end",
+      "> - **Typical errors:** the AUX channel read without the offset (channel 2 is AUX3); the mode id taken by list order, not `permanentId`; x > 31 written without splitting into bits; `osd_warn_bitmask` carried from 4.5 as a number",
+      "> - **Safety:** OSD check and ground test without props (arm/disarm, ANGLE, beeper, failsafe switch), only then the field; PREARM is mandatory on 7″+ props; the exercises — no hardware, no physical risk"
+    ]
+  },
+  "bf-motor-balance": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** по медианам моторов в установившемся полёте посчитать индексы дисбаланса, отличить смещение ЦТ от слабого мотора свап-тестом и подтвердить ремонт логом",
+      "> - **Оборудование и ПО:** Python 3 (`motor_balance.py`, `numpy` по желанию), `blackbox_decode`, Blackbox Explorer; свой аппарат Quad X с Blackbox ≥ 1 кГц, линейка или уровень",
+      "> - **Исходные данные:** диапазон `motorOutput` из заголовка лога (`158,2047`, `48,2047`); три синтетических лога A, B, C с известными дефектами; свой лог висения и прямого полёта",
+      "> - **Шаги:** 1–3 — расчёт на бумаге и Python (диапазон, скрипт, синтетика); 4 — свой лог; железо: стол без пропов (Motors, люфты, перекос, ЦТ), затем поле — два полёта и свап-тест",
+      "> - **Ожидаемый результат:** проценты для трёх диапазонов; вывод `--demo`; объяснение «нормального» I_pitch в логе A; индексы двух своих логов; причина каждого индекса выше 5 % и лог после ремонта",
+      "> - **Критерии зачёта:** 876 даёт 38.01, 41.42 и 48.22 %; лог A +1.03/+3.09/+2.95 %; мотор 4 FL подтверждён (0.3 %), 1 RR отвергнут (12.3 %); свои индексы ≤ 2 %; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** «ЦТ в норме, раз I_pitch 1 %» — индексы складываются; причина по одному логу — гипотезы неразличимы без свап-теста; проценты 40–45 вместо 38 — неверный `--motor-range`; `no steady segment >= 10 s` — нет ровного участка",
+      "> - **Безопасность:** стол: пропы сняты, АКБ отключена при проверке рукой; поле: ветер ≤ 3–4 м/с, высота 2–3 м, никого ближе 15 м (7″+ — 30 м); после свапа: направление без пропов, подскок на 1 м; прерывание — газ висения выше 60 %"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** compute imbalance indices from motor medians in steady flight, tell a CG offset from a weak motor with a swap test and confirm the repair with a log",
+      "> - **Equipment and software:** Python 3 (`motor_balance.py`, `numpy` optional), `blackbox_decode`, Blackbox Explorer; your Quad X with Blackbox ≥ 1 kHz, a straightedge or a level",
+      "> - **Input data:** the `motorOutput` range from the log header (`158,2047`, `48,2047`); three synthetic logs A, B, C with known defects; your own hover and level-flight log",
+      "> - **Steps:** 1–3 — paper and Python calculation (range, script, synthetic data); 4 — your own log; hardware: bench without props (Motors, play, tilt, CG), then field — two flights and the swap test",
+      "> - **Expected result:** percentages for three ranges; the `--demo` output; an explanation of the “normal” I_pitch in log A; the indices of your two logs; the cause of every index above 5 % and a log after the fix",
+      "> - **Pass criteria:** 876 gives 38.01, 41.42 and 48.22 %; log A +1.03/+3.09/+2.95 %; motor 4 FL confirmed (0.3 %), 1 RR rejected (12.3 %); your indices ≤ 2 %; in full in the self-check at the end",
+      "> - **Typical errors:** “CG is fine, I_pitch is 1 %” — indices add up; a cause from one log — indistinguishable without a swap test; 40–45 % instead of 38 — wrong `--motor-range`; `no steady segment >= 10 s` — no level segment",
+      "> - **Safety:** bench: props off, battery out for the hand check; field: wind ≤ 3–4 m/s, 2–3 m high, nobody within 15 m (30 m for 7″+); after a swap: direction without props, a 1 m hop; abort — hover throttle above 60 %"
+    ]
+  },
+  "bf-pid": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** сравнить четыре PID-профиля одной программой полёта по метрикам лога и выбрать победителя, меняя дальше по одному шагу",
+      "> - **Оборудование и ПО:** настроенный аппарат с работающим RPM-фильтром, Blackbox, Betaflight App или CLI, Python (`orangebox`, `scipy`), АКБ одной партии",
+      "> - **Исходные данные:** контрольный профиль — ползунки на 1.00, `diff all` с датой; таблица «Ориентиры метрик для 5\" 6S» из теории",
+      "> - **Шаги:** 1–2 — подготовка на земле (базис, четыре профиля, переключение только при дизарме); 3 — серия из четырёх полётов в поле; 4 — метрики на компьютере; 5 — следующий шаг",
+      "> - **Ожидаемый результат:** четыре лога одной программы; записи в `session_notes.md` (порядок, ветер, впечатления, температура моторов); медианы метрик по профилям",
+      "> - **Критерии зачёта:** профиль побеждает, если целевая метрика улучшилась, остальные не ухудшились и моторы не горячее; bounce-back < 8%, overshoot 3–10%; разница в пределах шума не победа; полностью — в шаге 4",
+      "> - **Типичные ошибки:** step response «прыгает» между манёврами — короткий лог, плавный стиль, ANGLE; моторы горячие после профиля с высоким D; разные числа у одинаковых дронов — фактически разная программа полёта",
+      "> - **Безопасность:** никого ближе 30 м, резкие стики, панчи и падения — не ниже 15 м; посадка и отказ от профиля при осцилляциях, «спотыкании» мотора или моторе, который нельзя держать 5 с; номер профиля проверять перед каждым взлётом"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** compare four PID profiles with one flight program by log metrics and pick the winner, then change one step at a time",
+      "> - **Equipment and software:** a tuned aircraft with a working RPM filter, Blackbox, Betaflight App or CLI, Python (`orangebox`, `scipy`), batteries from one batch",
+      "> - **Input data:** the control profile — sliders at 1.00, a dated `diff all`; the “Metric guidelines for a 5\" 6S” table from the theory",
+      "> - **Steps:** 1–2 — preparation on the ground (baseline, four profiles, switching only while disarmed); 3 — a series of four flights in the field; 4 — metrics at the computer; 5 — the next step",
+      "> - **Expected result:** four logs of one program; entries in `session_notes.md` (order, wind, impressions, motor temperature); metric medians per profile",
+      "> - **Pass criteria:** a profile wins if the target metric improved, the others did not get worse and the motors are no hotter; bounce-back < 8%, overshoot 3–10%; a difference within the noise is no win; in full in step 4",
+      "> - **Typical errors:** the step response “jumps” between maneuvers — a short log, a smooth style, ANGLE; hot motors after a high-D profile; identical drones give different numbers — a de facto different flight program",
+      "> - **Safety:** nobody within 30 m, sharp inputs, punch-outs and drops at least 15 m up; land and drop the profile on oscillation, a stuttering motor or a motor too hot to hold for 5 s; check the profile number before every takeoff"
+    ]
+  },
+  "bf-pid-reg-in-bf": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** настроить P, D, I, feedforward и TPA по логам Blackbox, вручную посчитать члены PID по умолчаниям 2025.12 и пройти тракт газа в цифрах, проверив dynamic idle на железе",
+      "> - **Оборудование и ПО:** ESC с RPM-фильтрацией (BLHeli_32 или Bluejay), FC F7/H7, SD-карта для Blackbox; Betaflight App 2025.12 (для 4.5 — Configurator 10.10), Blackbox Explorer; Python",
+      "> - **Исходные данные:** умолчания 2025.12 по крену (`p_roll` = 45, `i_roll` = 80, `d_roll` = 30, `d_max_roll` = 40, `f_roll` = 120, `pidsum_limit` = 500); формулы 4.5.3 тракта газа",
+      "> - **Шаги:** подготовка и шаги 1–6 тюнинга — полёты с логом в поле; упражнение 1 — бумага; упражнение 2 (шаги 1–2) — Python; железо: 1–2 — стол без пропов, 3 — полёт с падением",
+      "> - **Ожидаемый результат:** `diff all` с итоговыми параметрами; расчёт P, I, D, FF и суммы; ответы на четыре вопроса о тракте газа; заголовок `motorOutput:48,2047` и лог `DYN_IDLE`",
+      "> - **Критерии зачёта:** до 1 %: P = 72, I = 97.6, D = −31.8, FF = 111, сумма 13.8 %; TPA 0.600 и 0.467; 28.6 %; 158 и 48; канал [3] ≥ 450; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** FF без деления `f_roll` на 100; I = 195.2 — не умножено на время; D со знаком плюс; блок с 4.5 вставлен в 2025.12 — `d_min_roll` даёт `INVALID NAME`; bidir DShot не работает — цель dynamic idle обнулена",
+      "> - **Безопасность:** никого ближе 30 м, резкие стики не ниже 15 м, после изменения — полёт 30 с и проверка температуры моторов, при осцилляциях — посадка; стол — пропы сняты, аппарат закреплён; падение — с 40 м, подхват не ниже 20 м"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** tune P, D, I, feedforward and TPA from Blackbox logs, compute the PID terms by hand from the 2025.12 defaults and walk the throttle path in numbers, checking dynamic idle on hardware",
+      "> - **Equipment and software:** ESCs with RPM filtering (BLHeli_32 or Bluejay), an F7/H7 FC, an SD card for Blackbox; Betaflight App 2025.12 (for 4.5 — Configurator 10.10), Blackbox Explorer; Python",
+      "> - **Input data:** the 2025.12 roll defaults (`p_roll` = 45, `i_roll` = 80, `d_roll` = 30, `d_max_roll` = 40, `f_roll` = 120, `pidsum_limit` = 500); the 4.5.3 throttle-path formulas",
+      "> - **Steps:** preparation and tuning steps 1–6 — flights with a log in the field; exercise 1 — paper; exercise 2 (steps 1–2) — Python; hardware: 1–2 — bench without props, 3 — a flight with a fall",
+      "> - **Expected result:** `diff all` with the final parameters; P, I, D, FF and the sum computed; answers to the four throttle-path questions; the `motorOutput:48,2047` header and a `DYN_IDLE` log",
+      "> - **Pass criteria:** within 1 %: P = 72, I = 97.6, D = −31.8, FF = 111, sum 13.8 %; TPA 0.600 and 0.467; 28.6 %; 158 and 48; channel [3] ≥ 450; in full in the self-check at the end",
+      "> - **Typical errors:** FF without dividing `f_roll` by 100; I = 195.2 — not multiplied by time; D with a plus sign; a 4.5 block pasted into 2025.12 — `d_min_roll` gives `INVALID NAME`; bidir DShot not working — the dynamic idle target is zeroed",
+      "> - **Safety:** nobody within 30 m, sharp inputs at least 15 m up, after each change a 30 s flight and a motor temperature check, land on oscillation; bench — props off, aircraft secured; the fall — from 40 m, catch before 20 m"
+    ]
+  },
+  "bf-ports": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** найти UART на плате, подключить приёмник, назначить Serial Rx и провайдера, увидеть движение каналов в Receiver и научиться читать и исправлять маски `serial`",
+      "> - **Оборудование и ПО:** FC с распиновкой, приёмник (CRSF/ELRS, SBUS, FPort, IBUS или Spektrum), паяльник, USB, Betaflight App (для 4.5 — Configurator 10.10); для упражнения — бумага",
+      "> - **Исходные данные:** распиновка платы; часть A — пять устройств примера на F405 и USB VCP; часть B — таблица из семи строк `serial` с масками и список реально подключённого",
+      "> - **Шаги:** 1–2 — плата и пайка без питания; 3–5 — Ports, Receiver и проверка каналов на столе по USB; 6 — Channel Map, endpoints, телеметрия; упражнение с масками — бумага",
+      "> - **Ожидаемый результат:** приёмник на свободном UART, полосы каналов двигаются в диапазоне ~1000–2000; маски частей A и B; исправленные маски; `diff all` с одной строкой `serial` на порт",
+      "> - **Критерии зачёта:** часть A: UART1 = 64, UART2 = 2, HD-система = 131073, логгер = 128; часть B: четыре порта с MSP при пределе три, ровно четыре нарушения; UART6 = 131073; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** VCP не посчитан среди портов с MSP; маска HD-системы 131072 без бита MSP — OSD не будет; 2050 прочитано как одна функция; лишний MSP на порту — настройки «откатываются» после перезагрузки",
+      "> - **Безопасность:** снять питание с FC перед пайкой или подключением разъёма, проверить пайку и отсутствие замыканий между соседними пинами; упражнение — без железа, рисков нет"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** find the UARTs on the board, connect the receiver, assign Serial Rx and the provider, see the channels move in Receiver and learn to read and fix `serial` masks",
+      "> - **Equipment and software:** an FC with its pinout, a receiver (CRSF/ELRS, SBUS, FPort, IBUS or Spektrum), a soldering iron, USB, Betaflight App (for 4.5 — Configurator 10.10); for the exercise — paper",
+      "> - **Input data:** the board pinout; part A — the five devices of the F405 example and USB VCP; part B — a seven-row table of `serial` lines with masks and the list of what is actually connected",
+      "> - **Steps:** 1–2 — board and soldering with power removed; 3–5 — Ports, Receiver and the channel check on the bench over USB; 6 — Channel Map, endpoints, telemetry; the mask exercise — paper",
+      "> - **Expected result:** the receiver on a free UART, channel bars moving within ~1000–2000; the masks of parts A and B; the corrected masks; `diff all` with one `serial` line per port",
+      "> - **Pass criteria:** part A: UART1 = 64, UART2 = 2, HD system = 131073, logger = 128; part B: four MSP ports against a limit of three, exactly four violations; UART6 = 131073; in full in the self-check at the end",
+      "> - **Typical errors:** VCP not counted among the MSP ports; an HD-system mask of 131072 without the MSP bit — no OSD; 2050 read as one function; an extra MSP on a port — settings “roll back” after the reboot",
+      "> - **Safety:** remove power from the FC before soldering or plugging a connector, check the joints and that neighboring pins are not shorted; the exercise — no hardware, no physical risk"
+    ]
+  },
+  "bf-rates-rc": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** на порте `fc/rc.c` сравнить модели рейтов и конвертер, посчитать RC smoothing, jitter-фильтр и feedforward 4.5.3, затем настроить `rxrange`, проверить `rc_smoothing_info` и вслепую сравнить три профиля в полёте",
+      "> - **Оборудование и ПО:** Python (`rates_lab.py`, `ff_lab.py`), Blackbox Explorer; свой аппарат с ELRS или CRSF, пульт на EdgeTX, Blackbox ≥ 1 кГц, OSD; скрипт `cli(port, cmds)` из `bf-cli-automation`",
+      "> - **Исходные данные:** профили Actual 200/670/0.54 и 7/67/0; частоты пакетов 50/150/250/500/1000 Гц; `rc_smoothing_auto_factor` 30; три набора рейтов (20/67/54, 101/70/1, 7/67/0)",
+      "> - **Шаги:** 1–4 — расчёт на Python (конвертер, PT3, jitter и газ, FF 4.5.3); железо: 1–3 и 5 — стол без пропов (`rxrange`, `rc_smoothing_info`, профили, debug FEEDFORWARD), 4 — слепой полёт в поле",
+      "> - **Ожидаемый результат:** вывод обоих скриптов; письменное объяснение ошибки конвертера; сохранённые выводы `rc_smoothing_info`; лог debug FEEDFORWARD; лог Blackbox и заметки слепого сравнения",
+      "> - **Критерии зачёта:** конвертер — RMS 2.5 и 95.4 °/с; частоты среза 18/56/93/187/375 Гц; jitter 0.673 при 500 Гц; упоры 1000/2000 ± 2; `setpoint[0]` 670 ± 1 % во всех профилях; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** RMS около 2.5 для 7/67/0 — в конвертер дан не тот профиль; jitter 0.500 вместо 0.673 — линейная формула 2025.12; после смены `rates_type` числа не пересчитаны; моторы дёргаются при неподвижном стике — шум в FF",
+      "> - **Безопасность:** пропы сняты до пункта 4; полёт — поле с запасом 50 × 50 м без людей, ACRO, высота от 5 м; профиль переключать в горизонтальном полёте; прерывание — не держит горизонт, LQ ниже 70 %, флип не выходит в горизонт"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** use a port of `fc/rc.c` to compare rate models and the converter, compute RC smoothing, the jitter filter and 4.5.3 feedforward, then set `rxrange`, check `rc_smoothing_info` and blind-compare three profiles in flight",
+      "> - **Equipment and software:** Python (`rates_lab.py`, `ff_lab.py`), Blackbox Explorer; your aircraft with ELRS or CRSF, an EdgeTX radio, Blackbox ≥ 1 kHz, OSD; the `cli(port, cmds)` script from `bf-cli-automation`",
+      "> - **Input data:** Actual profiles 200/670/0.54 and 7/67/0; packet rates 50/150/250/500/1000 Hz; `rc_smoothing_auto_factor` 30; three rate sets (20/67/54, 101/70/1, 7/67/0)",
+      "> - **Steps:** 1–4 — calculation in Python (converter, PT3, jitter and throttle, 4.5.3 FF); hardware: 1–3 and 5 — bench without props (`rxrange`, `rc_smoothing_info`, profiles, debug FEEDFORWARD), 4 — blind flight in the field",
+      "> - **Expected result:** the output of both scripts; a written explanation of the converter error; saved `rc_smoothing_info` outputs; a debug FEEDFORWARD log; the Blackbox log and notes of the blind comparison",
+      "> - **Pass criteria:** converter RMS 2.5 and 95.4 °/s; cutoffs 18/56/93/187/375 Hz; jitter 0.673 at 500 Hz; stops at 1000/2000 ± 2; `setpoint[0]` 670 ± 1 % in all profiles; in full in the self-check at the end",
+      "> - **Typical errors:** RMS about 2.5 for 7/67/0 — the wrong profile was given to the converter; jitter 0.500 instead of 0.673 — the linear 2025.12 formula; numbers not converted after changing `rates_type`; motors twitching with a still stick — noise in FF",
+      "> - **Safety:** props off until item 4; flight — a 50 × 50 m margin with nobody inside, ACRO, from 5 m up; switch profiles in level flight; abort — no level hold, LQ below 70 %, a flip not exiting level"
+    ]
+  },
+  "bf-rpm-filter": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** включить bidirectional DShot и проверить телеметрию, найти по логу реальный диапазон частот моторов, подобрать `rpm_filter_min_hz` и расчётом проверить покрытие гармоник",
+      "> - **Оборудование и ПО:** аппарат с ESC с bidir-прошивкой (Bluejay/AM32/BLHeli_32), CLI, Blackbox ≥ 1 кГц, Blackbox Explorer или PID Toolbox, Python, грейдер `check_bf_log.py`",
+      "> - **Исходные данные:** число магнитов (`motor_poles = 14`); обороты висения и минимальные обороты из своего лога; случай из теории — висение 84–96 Гц",
+      "> - **Шаги:** 1 — телеметрия на столе без пропов с АКБ; 2 — полёт с логом в поле; 3–4 — `rpm_filter_min_hz` и удаление статических режекторов; 5 — расчёт на Python без железа",
+      "> - **Ожидаемый результат:** `dshot_telemetry_info` для всех моторов; минимальная частота моторов в висении и на сбросе газа; веса трёх гармоник для своих оборотов; лог с `debug_mode = DSHOT_RPM_ERRORS`",
+      "> - **Критерии зачёта:** вывод скрипта совпал; случай теории — 30 Гц при fade 50 или 50 Гц при fade 30; `Invalid` ≤ 1 %, каналы ошибок ≤ 100; пики моторов ослаблены ≥ 20 дБ; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** «min_hz 80 хватит» — забыт fade, вес при 84 Гц всего 0.08; частота из сырого eRPM без умножения на 100; `motor_poles` = 9 по числу зубцов статора; bidir молча вернулся в OFF после перезагрузки",
+      "> - **Безопасность:** пропы снять до подключения АКБ; полёт с логом — открытое место, никого ближе 15 м (для 7″+ — 30 м), посадка при осцилляциях или горячих моторах; расчёт — без железа, рисков нет"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** enable bidirectional DShot and check telemetry, find the real range of motor frequencies from a log, choose `rpm_filter_min_hz` and check the harmonic coverage by calculation",
+      "> - **Equipment and software:** an aircraft with bidir-firmware ESCs (Bluejay/AM32/BLHeli_32), CLI, Blackbox ≥ 1 kHz, Blackbox Explorer or PID Toolbox, Python, the `check_bf_log.py` grader",
+      "> - **Input data:** the number of magnets (`motor_poles = 14`); hover and minimum RPM from your own log; the case from the theory — a hover at 84–96 Hz",
+      "> - **Steps:** 1 — telemetry on the bench without props, battery connected; 2 — a flight with a log in the field; 3–4 — `rpm_filter_min_hz` and removing static notches; 5 — Python calculation without hardware",
+      "> - **Expected result:** `dshot_telemetry_info` for all motors; the minimum motor frequency in hover and on a throttle chop; the weights of three harmonics for your RPM; a log with `debug_mode = DSHOT_RPM_ERRORS`",
+      "> - **Pass criteria:** script output matched; theory case — 30 Hz with fade 50 or 50 Hz with fade 30; `Invalid` ≤ 1 %, error channels ≤ 100; motor peaks down ≥ 20 dB; in full in the self-check at the end",
+      "> - **Typical errors:** “min_hz 80 is enough” — the fade was forgotten, the weight at 84 Hz is only 0.08; frequency from raw eRPM without multiplying by 100; `motor_poles` = 9 from the stator teeth; bidir silently back to OFF after a reboot",
+      "> - **Safety:** remove the props before connecting the battery; the log flight — an open area, nobody within 15 m (30 m for 7″+), land on oscillation or hot motors; the calculation — no hardware, no physical risk"
+    ]
+  },
+  "bf-servos-pwm": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** по карте таймеров выбрать пад для сервы, не ломающий DShot, рассчитать импульс подвеса и `smix`, затем подключить серву от отдельного BEC и проверить стабилизацию камеры",
+      "> - **Оборудование и ПО:** Python (`bf-servos-pwm.servo_lab.py`), конфиг платы из `betaflight/config` и исходник 4.5; плата (пример — SPEEDYBEEF405V4), серва, отдельный BEC 5–6 В, конденсатор, мультиметр, сервотестер или осциллограф",
+      "> - **Исходные данные:** таблица `fullTimerHardware[]` и константы `servos.h`; даташит сервы (мкс/°); правила `smix` элевонов летающего крыла",
+      "> - **Шаги:** 1–6 — расчёт на Python-модели (таймеры, пады, выходы, CAMSTAB, `smix`, частота кадров); железо: 1–7 — стол без пропов (сборка, `resource`, питание, импульс, Servos, моторы, подвес); полёт — по желанию",
+      "> - **Ожидаемый результат:** таблица таймеров в заметках; выбранный пад; расчёт `rate` и импульса при 10° и 20°; `timer show` после `save`; ток сервы при упоре; угол камеры при наклоне рамы",
+      "> - **Критерии зачёта:** серва 11.11 мкс/° даёт `rate` 56, 1612 и 1724 мкс; период 20 мс и 1500 ± 5 мкс; моторы без ошибок; наклон рамы на 20° компенсирован с ошибкой ≤ 3°; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** пад сервы на канале таймера моторов — два мотора не крутятся или дёргаются; M5 при включённом `dshot_bitbang`; `rate` оставлен 100 — камера уходит на 36°; серва от 5 В полётника — перезагрузка",
+      "> - **Безопасность:** стол — пропы сняты, АКБ через «дымоуловитель»; прерывание — запах, горячий BEC или серва, перезагрузка полётника, моторы дёргаются, серва гудит дольше 2 с; полёт — 1–2 м в ANGLE, никого ближе 15 м"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** use the timer map to choose a servo pad that does not break DShot, compute the gimbal pulse and `smix`, then power the servo from a separate BEC and check camera stabilization",
+      "> - **Equipment and software:** Python (`bf-servos-pwm.servo_lab.py`), the board config from `betaflight/config` and the 4.5 source; a board (example — SPEEDYBEEF405V4), a servo, a separate 5–6 V BEC, a capacitor, a multimeter, a servo tester or oscilloscope",
+      "> - **Input data:** the `fullTimerHardware[]` table and the `servos.h` constants; the servo datasheet (µs/°); the `smix` rules for flying-wing elevons",
+      "> - **Steps:** 1–6 — calculation on the Python model (timers, pads, outputs, CAMSTAB, `smix`, frame rate); hardware: 1–7 — bench without props (build, `resource`, power, pulse, Servos, motors, gimbal); flight — optional",
+      "> - **Expected result:** the timer table in your notes; the chosen pad; `rate` and the pulse at 10° and 20° computed; `timer show` after `save`; the servo stall current; the camera angle when the frame is tilted",
+      "> - **Pass criteria:** an 11.11 µs/° servo gives a `rate` of 56, 1612 and 1724 µs; a 20 ms period and 1500 ± 5 µs; motors without errors; a 20° frame tilt compensated within ≤ 3°; in full in the self-check at the end",
+      "> - **Typical errors:** the servo pad on a motor timer channel — two motors do not spin or twitch; M5 with `dshot_bitbang` enabled; `rate` left at 100 — the camera goes to 36°; the servo on the flight controller's 5 V — a reboot",
+      "> - **Safety:** bench — props off, battery through a current limiter; abort — smell, hot BEC or servo, flight controller reboot, motors twitch, servo hums for over 2 s; flight — 1–2 m in ANGLE, nobody within 15 m"
+    ]
+  },
+  "bf-setup-scratch": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** пройти настройку Betaflight с нуля в SITL (режимы, арм, failsafe, бэкап и восстановление), посчитать калибровку АКБ, затем повторить её на своём аппарате до первого висения",
+      "> - **Оборудование и ПО:** SITL Betaflight 4.5.5 или 2025.12.5, Betaflight App 2025.12 через websockify, Python; свой аппарат Quad X, пульт с ELRS, мультиметр, амперметр, зарядник, Blackbox",
+      "> - **Исходные данные:** пример 6S 1300 мАч: мультиметр 24.42 В при 24.04 В на FC, ток покоя 0.42 А при 0.19 А, 905 мАч в OSD против 1032 мАч от зарядника; `vbat_scale` 110, `ibata_scale` 400",
+      "> - **Шаги:** 1–7 — SITL и расчёт на Python; железо: 1–12 — стол без пропов (прошивка, порты, каналы, моторы, калибровки, режимы, failsafe, OSD, GPS Rescue), 13 — первое висение в поле, 14 — первая настройка и бэкап",
+      "> - **Ожидаемый результат:** `diff all` из SITL в репозитории; лог скрипта арма и failsafe; таблица каналов; ошибка напряжения в двух точках; Stage 2 failsafe на записи; лог висения 60 с и газ висения в журнале",
+      "> - **Критерии зачёта:** арм с моторами 0.07, блок `THROTTLE`, `FAILSAFE`/`BOXFAILSAFE`, затем `ARMSWITCH`; калибровка 112, 230 мА, 351; ошибка меньше 0.05 В на банку; мА·ч в пределах 5 %; газ висения 12–60 %; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** флаг `ANGLE` в SITL — скрипт не подаёт FDM; failsafe не дизармит сразу — нет `failsafe_switch_mode = STAGE2`; аппарат переворачивается на взлёте — порядок или направление моторов",
+      "> - **Безопасность:** пропы сняты до пункта 13, первое питание через «дымоуловитель»; первое висение — трава, люди не ближе 10 м, пилот в 5 м позади; немедленный дизарм при крене или вращении на отрыве; GPS Rescue — только после стола"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** go through a from-scratch Betaflight setup in SITL (modes, arming, failsafe, backup and restore), compute the battery calibration, then repeat it on your aircraft up to the first hover",
+      "> - **Equipment and software:** Betaflight 4.5.5 or 2025.12.5 SITL, Betaflight App 2025.12 via websockify, Python; your Quad X, an ELRS radio, a multimeter, an ammeter, a charger, Blackbox",
+      "> - **Input data:** a 6S 1300 mAh example: multimeter 24.42 V vs 24.04 V on the FC, quiescent 0.42 A vs 0.19 A, 905 mAh in the OSD vs 1032 mAh from the charger; `vbat_scale` 110, `ibata_scale` 400",
+      "> - **Steps:** 1–7 — SITL and Python calculation; hardware: 1–12 — bench without props (firmware, ports, channels, motors, calibrations, modes, failsafe, OSD, GPS Rescue), 13 — first hover in the field, 14 — first tuning and backup",
+      "> - **Expected result:** a SITL `diff all` in your repository; the arming and failsafe script log; the channel table; the voltage error at two points; Stage 2 failsafe recorded; a 60 s hover log and the hover throttle in the aircraft log",
+      "> - **Pass criteria:** arm with motors 0.07, `THROTTLE` block, `FAILSAFE`/`BOXFAILSAFE`, then `ARMSWITCH`; calibration 112, 230 mA, 351; voltage error under 0.05 V per cell; mAh within 5 %; hover throttle 12–60 %; in full in the self-check at the end",
+      "> - **Typical errors:** the `ANGLE` flag in SITL — the script is not feeding FDM; failsafe does not disarm at once — no `failsafe_switch_mode = STAGE2`; the aircraft flips at takeoff — motor order or direction",
+      "> - **Safety:** props off until item 13, first power-up through a smoke stopper; first hover — grass, people no closer than 10 m, pilot 5 m behind; disarm immediately on a roll or spin at liftoff; GPS Rescue only after the bench test"
+    ]
+  },
+  "bf-tuning-method": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** спланировать A/B-сравнение двух настроек, прогнать скрипт на синтетике с известной истиной и на своей сессии 5 + 5 полётов в порядке ABBA принять или отвергнуть изменение по |Δ|/SE и p",
+      "> - **Оборудование и ПО:** Python 3.8+ (`ab_compare.py`, только стандартная библиотека), `blackbox_decode`; свой аппарат с двумя PID-профилями или слотами `adjrange`, Blackbox ≥ 1 кГц, OSD, АКБ одной партии",
+      "> - **Исходные данные:** синтетика: B снижает пропвош на 15 % и поднимает шум на 6 %; гипотеза, метрика, порог и план n; свои логи с полями `setpoint` и `motor`",
+      "> - **Шаги:** 1 — расчёт предела теста и плана на бумаге; 2–3 — скрипт и прогон на синтетике; 4 — свои логи; железо: подготовка дома без пропов, затем сессия ABBA в поле",
+      "> - **Ожидаемый результат:** минимальные p и план n; вывод `--demo`; объяснение, почему блоки потеряли эффект; журнал сессии по каждому полёту; вердикт скрипта с |Δ|/SE и p",
+      "> - **Критерии зачёта:** p при n = 3, 4, 5 — 0.100, 0.0286, 0.0079; план — 5 полётов; ABBA — пропвош −20.5 %, p = 0.016; блоки — p = 0.595; мощность 67.2 % и 92.5 %; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** решение по одной паре — разница была шумом или ветром; «три полёта, p = 0.10, почти значимо» — это предел теста; `nan` — манёвр не распознан; профиль сменился сам — `auto_profile_cell_count` ≠ 0",
+      "> - **Безопасность:** дома пропы сняты; поле — никого ближе 30 м, панчи и пике не ниже 15 м, ветер до 5 м/с; прерывание — новые осцилляции, не тот профиль в OSD, мотор нельзя держать 5 с; после удара — сессия заново"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** plan an A/B comparison of two tunes, run the script on synthetic data with a known truth and, on your own 5 + 5 flight session in ABBA order, accept or reject the change by |Δ|/SE and p",
+      "> - **Equipment and software:** Python 3.8+ (`ab_compare.py`, standard library only), `blackbox_decode`; your aircraft with two PID profiles or `adjrange` slots, Blackbox ≥ 1 kHz, OSD, batteries from one batch",
+      "> - **Input data:** synthetic data: B cuts propwash by 15 % and raises noise by 6 %; the hypothesis, metric, threshold and plan n; your own logs with the `setpoint` and `motor` fields",
+      "> - **Steps:** 1 — the test limit and the plan on paper; 2–3 — the script and the synthetic run; 4 — your own logs; hardware: preparation at home without props, then the ABBA session in the field",
+      "> - **Expected result:** minimum p values and the plan n; the `--demo` output; an explanation of why blocks lost the effect; the session log for every flight; the script verdict with |Δ|/SE and p",
+      "> - **Pass criteria:** p for n = 3, 4, 5 — 0.100, 0.0286, 0.0079; plan — 5 flights; ABBA — propwash −20.5 %, p = 0.016; blocks — p = 0.595; power 67.2 % and 92.5 %; in full in the self-check at the end",
+      "> - **Typical errors:** deciding on one pair — the difference was noise or wind; “three flights, p = 0.10, almost significant” — the test limit; `nan` — a maneuver not recognized; the profile changed itself — `auto_profile_cell_count` ≠ 0",
+      "> - **Safety:** home: props off; field: nobody within 30 m, punch-outs and dives from 15 m up, wind up to 5 m/s; abort — new oscillation, wrong OSD profile, a motor too hot to hold 5 s; after a hit — restart the session"
+    ]
+  }
+}

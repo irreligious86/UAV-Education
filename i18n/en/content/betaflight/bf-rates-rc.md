@@ -26,7 +26,7 @@ related:
 next:
   - bf-pid
 source: content/betaflight/bf-rates-rc.md
-source_hash: ef0e274743b6
+source_hash: 950aa4c2e5fe
 ---
 
 ## summary
@@ -257,6 +257,16 @@ ELRS packet rate and FF. The intervals from `common.cpp` (ELRS 4.1.0, the same i
 - **If you get it wrong here:** you turned `rc_smoothing` off → the setpoint steps pass into D and feedforward, and the motors get spikes at the link rate and heat up; in the spectrum it looks like noise that people then try to cure with filters (`bf-filters`, `bf-blackbox`). You changed `rates_type` without converting the numbers → 7/67/0 in the Betaflight type gives 14 °/s at the center: the aircraft is sluggish, as with a low P from `bf-pid`.
 
 ## practice
+> **Lab card**
+> - **Goal:** use a port of `fc/rc.c` to compare rate models and the converter, compute RC smoothing, the jitter filter and 4.5.3 feedforward, then set `rxrange`, check `rc_smoothing_info` and blind-compare three profiles in flight
+> - **Equipment and software:** Python (`rates_lab.py`, `ff_lab.py`), Blackbox Explorer; your aircraft with ELRS or CRSF, an EdgeTX radio, Blackbox ≥ 1 kHz, OSD; the `cli(port, cmds)` script from `bf-cli-automation`
+> - **Input data:** Actual profiles 200/670/0.54 and 7/67/0; packet rates 50/150/250/500/1000 Hz; `rc_smoothing_auto_factor` 30; three rate sets (20/67/54, 101/70/1, 7/67/0)
+> - **Steps:** 1–4 — calculation in Python (converter, PT3, jitter and throttle, 4.5.3 FF); hardware: 1–3 and 5 — bench without props (`rxrange`, `rc_smoothing_info`, profiles, debug FEEDFORWARD), 4 — blind flight in the field
+> - **Expected result:** the output of both scripts; a written explanation of the converter error; saved `rc_smoothing_info` outputs; a debug FEEDFORWARD log; the Blackbox log and notes of the blind comparison
+> - **Pass criteria:** converter RMS 2.5 and 95.4 °/s; cutoffs 18/56/93/187/375 Hz; jitter 0.673 at 500 Hz; stops at 1000/2000 ± 2; `setpoint[0]` 670 ± 1 % in all profiles; in full in the self-check at the end
+> - **Typical errors:** RMS about 2.5 for 7/67/0 — the wrong profile was given to the converter; jitter 0.500 instead of 0.673 — the linear 2025.12 formula; numbers not converted after changing `rates_type`; motors twitching with a still stick — noise in FF
+> - **Safety:** props off until item 4; flight — a 50 × 50 m margin with nobody inside, ACRO, from 5 m up; switch profiles in level flight; abort — no level hold, LQ below 70 %, a flip not exiting level
+
 ### Step 1. A port of the formulas and a rate converter
 The rate functions are ported from `fc/rc.c` 4.5 line by line; the formula did not change in 2025.12 (the diff of the `apply*Rates()` functions between 4.5.3 and 2025.12.5 is empty). The converter keeps the center (the slope at zero) and the maximum of the target Actual profile. It finds the remaining shape parameter (expo for Betaflight and Quick) by a search over 0…100, minimizing the RMS difference over 101 stick points. The values are rounded to integers, as the firmware stores them. The full script is 189 lines; the core is below:
 

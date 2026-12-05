@@ -36,7 +36,7 @@ related:
 next:
   - bf-rpm-filter
 source: content/betaflight/bf-filters.md
-source_hash: 812712b7de1e
+source_hash: 40bfd695d9a6
 ---
 
 ## summary
@@ -109,6 +109,16 @@ A peak that does not go away after balancing and the RPM filter is mechanical (t
 - **If you get it wrong here:** too little filtering → the D term amplifies noise, the motors buzz and heat up; in `bf-pid` this looks like “D is too high” although D was not touched. Too much filtering (the LPF lowered to hide the mechanics) → the delay grows, the response is “mushy”, bounce-back increases, and the tune no longer holds its previous P and D (`bf-pid`); the real cause is in `f-frame-mech`.
 
 ## practice
+> **Lab card**
+> - **Goal:** record a baseline log, read the gyro and D spectrum before and after the filters, make decisions by the table and show the effect in dB, motor temperature and bounce-back
+> - **Equipment and software:** a 5" aircraft, ESCs with bidirectional DShot (BLHeli_32/Bluejay/AM32), Blackbox at 2 kHz or higher with the `gyroUnfilt` field, Blackbox Explorer, PID Toolbox or Python, the `check_bf_log.py` grader
+> - **Input data:** a saved `diff all`; the step 1 baseline (`simplified_gyro_filter_multiplier = 100`, `dyn_notch_count = 2`, `dyn_notch_q = 300`)
+> - **Steps:** 0 — preparation, the `E` check in the Motors tab — bench without props; 1 — baseline and log in the field; 2–3 — reading the spectrum and decisions at the computer; 4 — recording the result
+> - **Expected result:** before/after spectra with frequencies and attenuation in dB labeled; a “parameter — was — now — why — effect” table; motor temperature before/after; `diff all` in the repository
+> - **Pass criteria:** motor peaks after the RPM filter attenuated by ≥ 20 dB; no peaks above 10 dB in the 100–300 Hz band; motors < 50–60 °C; bounce-back < 10–15 %; all three groups together; in full in the self-check reference at the end
+> - **Typical errors:** motor peaks hardly attenuated — the RPM filter is not getting correct eRPM (`dshot_bidir`, `motor_poles`); it became “mushy”, bounce-back grew — too much filtering; hot motors — noisy D
+> - **Safety:** Motors tab — props off; nobody within 30 m, sharp inputs above 15 m; after each multiplier raise a 30 s flight and a motor touch; land on oscillation, desync or a motor too hot to hold 5 s
+
 
 ### Step 0. Preparation
 ESCs with bidirectional DShot (BLHeli_32/Bluejay/AM32), `dshot_bidir = ON`, `motor_poles` per the number of magnets, the Motors tab (props off, battery connected): RPM from every motor, `E` errors ≤ 1 % (a course guideline, `bf-rpm-filter`). The mechanics per the checklist. Blackbox at 2 kHz or higher, the `gyroUnfilt` field enabled (`blackbox_disable_gyrounfilt = OFF`; in 4.5 `debug_mode = GYRO_SCALED` gave the same, 2025.12 does not have this mode). `diff all` is saved.

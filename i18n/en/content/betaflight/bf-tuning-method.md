@@ -23,7 +23,7 @@ related:
 next:
   - bf-adjustments
 source: content/betaflight/bf-tuning-method.md
-source_hash: 27f60baa1a91
+source_hash: c8efb08485a5
 ---
 
 ## summary
@@ -159,6 +159,16 @@ The correct design is a crossover: each aircraft flies both profiles in its own 
 - **If you get it wrong here:** a profile “won” on one pair of flights, although the difference was noise. A week later it “stopped working”, and the pilot keeps turning PID (`bf-pid`), taking the wind for an effect every time. Or the profile was copied to a second aircraft, which has a different CG, and there B is worse than A (`bf-motor-balance`).
 
 ## practice
+> **Lab card**
+> - **Goal:** plan an A/B comparison of two tunes, run the script on synthetic data with a known truth and, on your own 5 + 5 flight session in ABBA order, accept or reject the change by |Δ|/SE and p
+> - **Equipment and software:** Python 3.8+ (`ab_compare.py`, standard library only), `blackbox_decode`; your aircraft with two PID profiles or `adjrange` slots, Blackbox ≥ 1 kHz, OSD, batteries from one batch
+> - **Input data:** synthetic data: B cuts propwash by 15 % and raises noise by 6 %; the hypothesis, metric, threshold and plan n; your own logs with the `setpoint` and `motor` fields
+> - **Steps:** 1 — the test limit and the plan on paper; 2–3 — the script and the synthetic run; 4 — your own logs; hardware: preparation at home without props, then the ABBA session in the field
+> - **Expected result:** minimum p values and the plan n; the `--demo` output; an explanation of why blocks lost the effect; the session log for every flight; the script verdict with |Δ|/SE and p
+> - **Pass criteria:** p for n = 3, 4, 5 — 0.100, 0.0286, 0.0079; plan — 5 flights; ABBA — propwash −20.5 %, p = 0.016; blocks — p = 0.595; power 67.2 % and 92.5 %; in full in the self-check at the end
+> - **Typical errors:** deciding on one pair — the difference was noise or wind; “three flights, p = 0.10, almost significant” — the test limit; `nan` — a maneuver not recognized; the profile changed itself — `auto_profile_cell_count` ≠ 0
+> - **Safety:** home: props off; field: nobody within 30 m, punch-outs and dives from 15 m up, wind up to 5 m/s; abort — new oscillation, wrong OSD profile, a motor too hot to hold 5 s; after a hit — restart the session
+
 The main path needs no hardware. The script cuts the CSV from `blackbox_decode` into maneuvers by the rules from the program table, computes the metrics and prints a verdict. Without logs of your own it generates synthetic flights with a known truth: B reduces the propwash amplitude by 15 % and raises the gyro noise by 6 %. The spread: the propwash of a flight ×e^N(0, 0.05), of each descent ×e^N(0, 0.08), the noise ×e^N(0, 0.08); in the sessions the wind adds +3 % of propwash for every subsequent flight. Python 3.8+ is needed (`math.comb`), the standard library only.
 
 ### Step 1. The limit of the test and the plan

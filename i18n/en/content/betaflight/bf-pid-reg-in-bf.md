@@ -30,7 +30,7 @@ related:
 next:
   - bf-cli
 source: content/betaflight/bf-pid-reg-in-bf.md
-source_hash: da1d90b34b09
+source_hash: 9e2d0bc9f9f3
 ---
 
 ## summary
@@ -211,6 +211,16 @@ Sources: `cli/settings.c` 4.5.3 (lines 786, 851, 900, 912, 1111–1116, 1142–1
 - **If you get it wrong here:** D is raised with a noisy gyro → the derivative amplifies the noise and the motors overheat; the fix is not here but in the filters and the mechanics (`bf-filters`, `f-frame-mech`). `iterm_windup` is carried over from 4.5 without recalculation → in 2025.12 it is the I limit, not the motor saturation threshold, and the I-term behavior changes silently; the migration table is in `bf-intro`.
 
 ## practice
+> **Lab card**
+> - **Goal:** tune P, D, I, feedforward and TPA from Blackbox logs, compute the PID terms by hand from the 2025.12 defaults and walk the throttle path in numbers, checking dynamic idle on hardware
+> - **Equipment and software:** ESCs with RPM filtering (BLHeli_32 or Bluejay), an F7/H7 FC, an SD card for Blackbox; Betaflight App 2025.12 (for 4.5 — Configurator 10.10), Blackbox Explorer; Python
+> - **Input data:** the 2025.12 roll defaults (`p_roll` = 45, `i_roll` = 80, `d_roll` = 30, `d_max_roll` = 40, `f_roll` = 120, `pidsum_limit` = 500); the 4.5.3 throttle-path formulas
+> - **Steps:** preparation and tuning steps 1–6 — flights with a log in the field; exercise 1 — paper; exercise 2 (steps 1–2) — Python; hardware: 1–2 — bench without props, 3 — a flight with a fall
+> - **Expected result:** `diff all` with the final parameters; P, I, D, FF and the sum computed; answers to the four throttle-path questions; the `motorOutput:48,2047` header and a `DYN_IDLE` log
+> - **Pass criteria:** within 1 %: P = 72, I = 97.6, D = −31.8, FF = 111, sum 13.8 %; TPA 0.600 and 0.467; 28.6 %; 158 and 48; channel [3] ≥ 450; in full in the self-check at the end
+> - **Typical errors:** FF without dividing `f_roll` by 100; I = 195.2 — not multiplied by time; D with a plus sign; a 4.5 block pasted into 2025.12 — `d_min_roll` gives `INVALID NAME`; bidir DShot not working — the dynamic idle target is zeroed
+> - **Safety:** nobody within 30 m, sharp inputs at least 15 m up, after each change a 30 s flight and a motor temperature check, land on oscillation; bench — props off, aircraft secured; the fall — from 40 m, catch before 20 m
+
 
 {{widget:pid-sim}}
 
