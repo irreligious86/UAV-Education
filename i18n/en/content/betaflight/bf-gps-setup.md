@@ -27,7 +27,7 @@ related:
   - link-vtx
 next: []
 source: content/betaflight/bf-gps-setup.md
-source_hash: 57f36a79afc7
+source_hash: 7ce1043cbd3b
 ---
 
 ## summary
@@ -160,7 +160,7 @@ The `gps_*` variables are the same in 4.5 and 2025.12 (by `cli/settings.c` only 
 > - **Expected result:** the six-scenario table with notes; the chosen UART baud rate; `status` with the module version; time to fix and to 8 satellites; the “VTX off/by power level” table; `diff all` next to the `.ubx` recording
 > - **Pass criteria:** DOP vs NAV-DOP within 0.03; UART below 50 %; fix within 60 s; PDOP ≤ 1.5, v95 ≤ 20 cm/s, R95 ≤ 3 m; VTX costs ≤ 2 satellites, ≤ 3 dB C/N0; in full in the self-check at the end
 > - **Typical errors:** DOP 5–23 % off NAV-DOP — a clock per system computed; R95 under 1 m from a short recording is not accuracy; VTX noise — few satellites on cold start; `NOT CONNECTED` — TX/RX uncrossed
-> - **Safety:** propellers off for items 1–5, GPS Rescue only after this procedure; first flight — nobody along the 100 m path, 5–10 m high; abort (turn back, land) — arrow unsettled after 80 m, under 8 satellites, `RESCUE N/A`
+> - **Safety:** propellers off for items 1–5, GPS Rescue only after this procedure; first flight with Rescue off — nobody along the 100 m path, 5–10 m high; abort (turn back, land) — arrow unsettled after 80 m, under 8 satellites, `RESCUE N/A`, hover speed over 1 m/s in calm air
 
 ### Step 1. A UBX parser following the 4.5 rules and a check on a real recording
 The script and the output of the whole lab were captured from `io/gps.c` of 4.5-maintenance; the frame parsing in 2025.12 was not re-checked line by line (phase 2 will rerun the lab). The Betaflight 4.5 SITL has no GPS (2025.12 has a virtual one), so the lab is Python that reads UBX the same way as `UBLOX_parse_gps()`. The file `gps_lab.py` is the four blocks of this module one after another. Block 1: frames with the checksum, the NAV-PVT and NAV-SAT fields, DOP from the geometry.

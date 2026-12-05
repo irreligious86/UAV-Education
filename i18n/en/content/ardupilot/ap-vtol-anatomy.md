@@ -24,7 +24,7 @@ related:
 next:
   - ap-quadplane
 source: content/ardupilot/ap-vtol-anatomy.md
-source_hash: 41b38d808ae5
+source_hash: b67e7a72aa55
 ---
 
 ## summary
@@ -188,7 +188,7 @@ Worked example: m = 6 kg, four 15″ propellers (D = 0.381 m, A = 0.456 m²), FM
 > - **Input data:** `Tools/autotest/default_params/quadplane.parm`; `plane-4.7.2.pdef.json`; the eight symptoms of step 3; the 4+1 aircraft file fragment of step 4
 > - **Steps:** 1–2 — SITL and script (assigned outputs, prefix map), 3–4 — paper (symptoms, errors in the file); moving to hardware: 1–4 — bench without props, 5 — field (hover)
 > - **Expected result:** outputs 5–8 with functions 33–36 and output 3 with function 70; the prefix counts; the side and first parameter for each symptom; three errors and one inapplicable line
-> - **Pass criteria:** 231 `Q_*`, 61 `Q_A_`, 32 `Q_P_`, 25 `Q_M_`; eight symptoms assigned as in the reference; exactly three errors and one inapplicable line; hardware — separate criteria; in full in the self-check at the end
+> - **Pass criteria:** 231 `Q_*`, 61 `Q_A_`, 32 `Q_P_`, 25 `Q_M_`; eight symptoms assigned as in the reference; exactly three errors and one inapplicable line; hardware — every Motor output on an ESC, Motor Test in frame order, 4+1 lift motors stopped in MANUAL (tilt-rotor: pointing forward), arming without "Q_ASSIST_SPEED is not set" and "setup not complete"; in full in the self-check at the end
 > - **Typical errors:** symptom 2 assigned to the copter — at cruise the lift motors are stopped and there is no `QTUN`; symptom 7 "fixed" by reversing the surfaces — it is normal stabilization; `SCHED_LOOP_RATE,300` taken for an error
 > - **Safety:** SITL and source — no physical risk; on hardware props off until step 5 (a motor on a servo channel injures on the bench); hover in QSTABILIZE at 1–2 m, nobody within 30 m; jerk or oscillation — zero throttle, disarm
 

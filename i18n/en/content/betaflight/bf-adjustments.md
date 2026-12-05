@@ -25,7 +25,7 @@ related:
 next:
   - bf-blackbox
 source: content/betaflight/bf-adjustments.md
-source_hash: 828b650e604b
+source_hash: f55b2968171b
 ---
 
 ## summary
@@ -165,9 +165,9 @@ Legality: power and frequencies are limited by the country's rules (in the EU wi
 > - **Input data:** the `rc_adjustments.c` source (`enum adjustmentFunction_e`, `defaultAdjustmentConfigs[]`); the ready `adjrange` and `vtx` lines from steps 2–7
 > - **Steps:** 1–7 — calculation on the Python model (function table, step, absolute and select modes, VTX, save sticks, your own config); hardware: 1–5 — bench without props, 6–9 — hover in the field
 > - **Expected result:** the output of steps 1–6 in your notes; selector and pot positions calculated for your config; “before” and “after” `diff all`; adjustment events in Blackbox matched to the tap times
-> - **Pass criteria:** the model output matches line by line (`35 names`, step 2 ends at `d_pitch=50 d_roll=44`); `get p_roll` 45 → 47 → 45 after a reboot without `save`; `get vtx_power` 1 → 2 → 3; in full in the self-check at the end
+> - **Pass criteria:** the model output matches line by line (`35 names`, step 2 ends at `d_pitch=50 d_roll=44`); `get p_roll` 45 → 47 → 45 after a reboot without `save`; `get vtx_power` 1 → 2 → 3; after the hover the “before” and “after” `diff all` differ only in `d_roll`, a Blackbox adjustment event matches the taps; in full in the self-check at the end
 > - **Typical errors:** the function number taken from the enum — the wrong parameter changes; the switch off center — the value grows every half second; the pot off center when the slot is enabled — the value jumps; not saved — settings came back
-> - **Safety:** bench: props off, battery through a current limiter; 400 mW no longer than 30 s without airflow; hover at 1.5–2 m, nobody within 15 m (30 m for 7″+), flips only above 10 m; abort — selector to “nothing”, land
+> - **Safety:** bench: props off, battery through a current limiter; 400 mW no longer than 30 s without airflow; hover at 1.5–2 m, wind < 5 m/s, nobody within 15 m (30 m for 7″+), flips only above 10 m; abort (oscillation or ringing, hot motors after 30 s, no adjustment in the OSD, value off by more than 2 steps) — selector to “nothing”, land, no saving
 
 The main path is a Python model that repeats the firmware logic. Betaflight SITL cannot be built in this environment (the session permission policy), so the script reads the source and reproduces `processStepwiseAdjustments()`, `processContinuosAdjustments()`, `vtxUpdateActivatedChannel()` and the stick parsing. Everything in the output below is a real run on the 4.5-maintenance source. The logic of these functions has not changed in 2025.12 (the diff of `rc_adjustments.c` between 4.5.3 and 2025.12.5 is only LED_DIMMER and the labels), but `d_roll`/`d_pitch` in 2025.12 are the base D with defaults of 30/34, not the peak 40/46: the same run of step 2 would start there from 30/34.
 

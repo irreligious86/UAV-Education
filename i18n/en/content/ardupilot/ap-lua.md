@@ -16,7 +16,7 @@ related:
 next:
   - ap-heavy
 source: content/ardupilot/ap-lua.md
-source_hash: 799befd5a498
+source_hash: 108884ace73f
 ---
 
 ## summary
@@ -130,7 +130,7 @@ Selection rule (a course guideline). Lua suits logic that can live with a reacti
 > - **Expected result:** `Scripting2 -> …` lines; `MOT_STOP_BITMASK` appearing; a third guard with its own test; the step 6 output: arming refusal, cut altitude, call period, PWM
 > - **Pass criteria:** one line per switch flick; pytest passes before and after the change; run 1 — result 4, run 2 — cut at 13–16 m, motor 1 at 1950 µs, motor 2 below 1400 µs; in full in the self-check at the end
 > - **Typical errors:** `switch_report: no channel with RCx_OPTION=301` — switch not assigned or SITL not restarted; arming rejected again — `bad.lua` still in `scripts/`; `FLT_DELAY` back to 5 — the second run started with `-w`
-> - **Safety:** `SIM_*` scripts — SITL only; the applet on hardware only on an octocopter per `ap-heavy`, never a quad; guard — own `POLY`, LOITER at 10 m, nobody within 15 m (30 m for 7″+); abort — LOITER, land, `SCR_ENABLE = 0`
+> - **Safety:** `SIM_*` scripts — SITL only; the applet on hardware only on an octocopter per `ap-heavy`, never a quad; guard — only after SITL acceptance, own `POLY`, `GRD_POLY_M` smaller than the distance to the polygon edge, LOITER at 10 m with the mode switch in hand, nobody within 15 m (30 m for 7″+); abort — LOITER, land, `SCR_ENABLE = 0`
 
 ### Step 1. Enable scripting in SITL
 ```

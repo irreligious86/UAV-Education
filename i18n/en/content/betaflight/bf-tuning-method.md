@@ -23,7 +23,7 @@ related:
 next:
   - bf-adjustments
 source: content/betaflight/bf-tuning-method.md
-source_hash: c8efb08485a5
+source_hash: 2cdacaa81bad
 ---
 
 ## summary
@@ -165,7 +165,7 @@ The correct design is a crossover: each aircraft flies both profiles in its own 
 > - **Input data:** synthetic data: B cuts propwash by 15 % and raises noise by 6 %; the hypothesis, metric, threshold and plan n; your own logs with the `setpoint` and `motor` fields
 > - **Steps:** 1 — the test limit and the plan on paper; 2–3 — the script and the synthetic run; 4 — your own logs; hardware: preparation at home without props, then the ABBA session in the field
 > - **Expected result:** minimum p values and the plan n; the `--demo` output; an explanation of why blocks lost the effect; the session log for every flight; the script verdict with |Δ|/SE and p
-> - **Pass criteria:** p for n = 3, 4, 5 — 0.100, 0.0286, 0.0079; plan — 5 flights; ABBA — propwash −20.5 %, p = 0.016; blocks — p = 0.595; power 67.2 % and 92.5 %; in full in the self-check at the end
+> - **Pass criteria:** p for n = 3, 4, 5 — 0.100, 0.0286, 0.0079; plan — 5 flights; ABBA — propwash −20.5 %, p = 0.016; blocks — p = 0.595; power 67.2 % and 92.5 %; hardware — a 5 + 5 ABBA session logged, every segment found, the verdict with |Δ|/SE and p, motor temperature in B no higher than in A; in full in the self-check at the end
 > - **Typical errors:** deciding on one pair — the difference was noise or wind; “three flights, p = 0.10, almost significant” — the test limit; `nan` — a maneuver not recognized; the profile changed itself — `auto_profile_cell_count` ≠ 0
 > - **Safety:** home: props off; field: nobody within 30 m, punch-outs and dives from 15 m up, wind up to 5 m/s; abort — new oscillation, wrong OSD profile, a motor too hot to hold 5 s; after a hit — restart the session
 

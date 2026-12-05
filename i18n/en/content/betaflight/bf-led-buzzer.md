@@ -25,7 +25,7 @@ related:
 next:
   - bf-hd-osd-video
 source: content/betaflight/bf-led-buzzer.md
-source_hash: d6b9db8e7ea9
+source_hash: 96a53b64feb7
 ---
 
 ## summary
@@ -232,7 +232,7 @@ The search procedure:
 > - **Expected result:** the script output in your notes; the worst-case current and BEC margin for your layout; `timer show` / `dma show`; current measured at 100 and 30 %; the RX_LOST, beacon, BEEPER MUTE and `rxfail` signals written down
 > - **Pass criteria:** `strip length = 10`, `total 380 mA`, `beeper_off_flags = 0x00020013`; the mask `0x00020082`; 5 V under load no lower than 4.75 V; the beacon no sooner than 1.2 s after the disarm; in full in the self-check at the end
 > - **Typical errors:** “SE” gives violet — `F` takes the first direction bit; `0,0::C:0` cuts the strip short; `beeper -RX` disabled the needed signal; the LED on a motor timer — the ESC beeps “no signal”; 5 V sag — a reboot on white
-> - **Safety:** props off, battery through a current limiter; continuity checks before power; abort — smell, hot strip or BEC, FC reboot, 5 V below 4.75 V, a motor twitch; flight — at night, only where allowed, nobody within 30 m, with an observer
+> - **Safety:** props off, battery through a current limiter; continuity checks before power; abort — smell, hot strip or BEC, FC reboot, 5 V below 4.75 V, a motor twitch or hot motors after the beacon, another mode on in the rxfail test; flight — at night at 30 % brightness, only where allowed, a site known in daylight, nobody within 30 m, an observer, land on any warning
 
 Betaflight SITL cannot be built here, and SITL has no strip or beeper anyway. The main path is two scripts (the course working folder, stage 6): `bf-led-buzzer.led_lab.py` (steps 1–5) and `bf-led-buzzer.lab2.py` (step 6). The tables are taken from the source, and the logic repeats the firmware. The current is the model “20 mA per channel at 255”; on hardware it is checked with an ammeter.
 

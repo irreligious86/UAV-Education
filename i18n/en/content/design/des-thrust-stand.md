@@ -21,7 +21,7 @@ related:
 next:
   - aero-stability
 source: content/design/des-thrust-stand.md
-source_hash: 070c4ad8974a
+source_hash: f4c04fab28b2
 ---
 
 ## summary
@@ -76,7 +76,7 @@ In terms of coefficients based on n and D: FM = C_T^1.5 / (√(π/2)·C_P). The 
 > - **Expected result:** k, zero drift and the point table; the uncertainty budget for one point; a conclusion from C_T and g/W; FM from the rated torque; with hardware — calibration, emergency path check and a 7-step run
 > - **Pass criteria:** k, drift and the point table match; calibration residual ≤ 3 g, zero drift ≤ 5 g and corrected, ≥ 5 throttle points, C_T constant within ±5 %, g/W difference explained with U (k = 2); in full in the self-check at the end
 > - **Typical errors:** huge jumps or ±8388608 — an interrupt stretched the PD_SCK pulse; zero after the run differs — creep and zero drift, a 15 min warm-up is needed; comparing with the datasheet at equal throttle instead of equal thrust
-> - **Safety:** stand on two clamps, a ring or mesh around the disc, the rotation plane is a no-go zone, glasses; the prop only in item 5, the ESC power kill switch in hand; battery in a fireproof bag on the floor
+> - **Safety:** stand on two clamps, ring or mesh around the disc, rotation plane no-go, glasses; first power-up via smoke stopper or 2 A limit, 20 A fuse; prop only in item 5, once emergency paths cut throttle within 0.6 s; commands ≥ 5 Hz, top step ≤ 10 s, ESC kill switch in hand; battery in a fireproof bag on the floor, out of the rotation plane
 
 ### Step 1. The data set
 The basis is the T-Motor MN4006 KV380 table with a 15×5 CF prop at 24 V: seven throttle points from 50 to 100 %, current, RPM, torque, thrust. The generator builds a "stand" log from it with the errors from the theory: HX711 noise, nonlinearity, 0.8 g hysteresis, 1.2 g creep, +4 g zero drift, vibration of 0.8 % of thrust, INA226 quantization. The motor specimen is made "slightly worse than the datasheet": RPM 1.5 % lower (same C_T) and current 5 % higher (a different ESC). The job of the processing is to find this.

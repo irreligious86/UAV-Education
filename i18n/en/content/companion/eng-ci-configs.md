@@ -20,7 +20,7 @@ related:
 next:
   - eng-systems
 source: content/companion/eng-ci-configs.md
-source_hash: 7aef85f543d2
+source_hash: dae892463030
 ---
 
 ## summary
@@ -122,7 +122,7 @@ A tag `viking7-v12` on the commit you flew with; `CHANGELOG.md` by version; a Gi
 > - **Input data:** `viking2/betaflight/diff-all.txt` — a `diff all` from Betaflight 4.5.3 SITL; `hex1/ardupilot/params.param` — 1015 ArduCopter 4.7.2 parameters; the manifest, schema and scripts are in the step text
 > - **Steps:** 1–4 — local (repository, export, `check_configs.py` and the workflow, `bash run_ci_lab.sh` on cases A–E); 5 — SITL (`sitl_fs_test.py` on the fixed config and the mutant, a PR); moving to hardware — bench without props, then field
 > - **Expected result:** the output of five cases with error counts and exit codes; the `PASS: mode RTL` / `FAIL: mode still GUIDED` pair; a PR with change, reason and evidence; an empty “aircraft − tag” difference
-> - **Pass criteria:** A — `1 ERROR(S)` for `viking2` and `5 ERROR(S)` for `hex1`, exit code 1; B — `OK`, exit code 0; C — one `FS_THR_ENABLE` error; D — two for `viking2`; E — two schema errors; in full in the self-check at the end
+> - **Pass criteria:** A — `1 ERROR(S)` for `viking2` and `5 ERROR(S)` for `hex1`, exit code 1; B — `OK`, exit code 0; C — one `FS_THR_ENABLE` error; D — two for `viking2`; E — two schema errors; hardware — empty “aircraft − tag” difference for both stacks, the tag on a commit with green CI, the field failsafe gives the mode SITL checked; in full in the self-check at the end
 > - **Typical errors:** the mutant also gives PASS — the test sets `FS_THR_ENABLE` itself or SITL started without `-w`; no `RTL_ALT_M` error for `hex1` — threshold 15 m instead of the manifest's 25 m; `yamllint` complains about `on:` — no `check-keys: false` in `.yamllint`
 > - **Safety:** props off on the bench; field: 5 m, nobody within 15 m (30 m for 7″ and larger), a spotter, switch RTL first; no mode change in 2 × `RC_FS_TIMEOUT` — transmitter on, land by hand; never test DROP in flight; file ≠ tag — no flying
 

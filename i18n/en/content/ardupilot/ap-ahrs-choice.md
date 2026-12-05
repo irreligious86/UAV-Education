@@ -30,7 +30,7 @@ related:
 next:
   - est-alt-sources
 source: content/ardupilot/ap-ahrs-choice.md
-source_hash: 218e879ea23c
+source_hash: 4c3bc4d630b3
 ---
 
 ## summary
@@ -202,9 +202,9 @@ The threshold in sigmas is `FS_EKF_THRESH` · G/100: 0.8 with velocity and posit
 > - **Input data:** `flow.parm` for step 4; `Tools/autotest/models/plane.parm` with `SIM_WIND_SPD 8` and `SIM_WIND_DIR 270` for step 7
 > - **Steps:** 1–7 — SITL (boot, `AHRS_EKF_TYPE = 0`, GPS loss, set 2, IMU failure, no compass, plane without GPS); moving to hardware: 1–2 — bench without props, 3 — first flight, 4 — plane
 > - **Expected result:** messages and event times, `EKF_STATUS_REPORT` flags, conversion to σ, yaw alignment time, position error with and without an airspeed sensor
-> - **Pass criteria:** LAND after 8.1 ± 0.5 s (log), 0x033f → 0x0025; LOITER 35 s, 0x016f; lane switch 0.75 ± 0.3 s, 2.2σ; yaw in 4–6 s; 11.5 ± 2 m, 96 ± 10 m; in full in the self-check at the end
+> - **Pass criteria:** LAND after 8.1 ± 0.5 s (log), 0x033f → 0x0025; LOITER 35 s, 0x016f; lane switch 0.75 ± 0.3 s, 2.2σ; yaw in 4–6 s; 11.5 ± 2 m, 96 ± 10 m; hardware — `XKF4.SV/SP/SM` < 0.5 in hover, no `lane switch` in 10 flights, yaw < 10 s, `XKF2` wind within 3 m/s of the forecast; in full in the self-check at the end
 > - **Typical errors:** no failsafe — `FS_EKF_ACTION = 0` or a mode without position; 0x0025 and LAND in step 4 — switch not in the middle or `RC7_OPTION 90` missing; 0.44σ — normalization by the gate forgotten; same numbers — `ARSPD_USE` without a restart
-> - **Safety:** SITL — no physical risk; hardware: bench with props off first; first flight at 5–10 m, AltHold on a switch, nobody within 15 m (30 m for 7″+); set 2 only over level textured ground; never switch GPS off in the air
+> - **Safety:** SITL — no physical risk; hardware: bench with props off first; first flight at 5–10 m, AltHold on a switch, nobody within 15 m (30 m for 7″+); set 2 only after `Using EKF Source Set 2`, over level textured ground in rangefinder range; no compass: AltHold takeoff, 5–10 s straight at 3–5 m/s, then Loiter; never switch GPS off in the air
 
 The main path is SITL ArduCopter and ArduPlane 4.7.2 (built with `./waf configure --board sitl && ./waf copter plane`, as in `ap-sitl`). The time in the output is seconds since boot; with the same parameters, event times in SITL repeat to within 0.1–0.5 s, and the drift from `SIM` to within about a meter (SITL is not fully deterministic).
 

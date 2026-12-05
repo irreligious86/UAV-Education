@@ -20,7 +20,7 @@ related:
 next:
   - bf-custom
 source: content/ardupilot/ap-companion.md
-source_hash: 6ce6577b278c
+source_hash: 31d7cda40924
 ---
 
 ## summary
@@ -192,9 +192,9 @@ The checks, in order: (1) the mode is GUIDED (`HEARTBEAT.custom_mode`); (2) `typ
 > - **Input data:** `copter.parm`; the step 2 script; the `examples/sitl-pymavlink` starter; the field script `examples/ap-companion/companion_field.py`
 > - **Steps:** 1–3 — SITL (bench, companion script, reading the output), 4 — tests on a fake connection, 5 — framework in SITL; moving to hardware: 1–2 — bench without props, 3 — field
 > - **Expected result:** the 15-parameter table; `guided_timeout_trace.csv`; the count of targets after the mode change; extensions — position target and geofence
-> - **Pass criteria:** `GUID_TIMEOUT = 3.0`, `SYSID_THISMAV` None; every ACK = 0; speed no lower than 1.9 m/s until 3.0 s and below 0.2 m/s by 5.0 s; 0 targets after LOITER; both tests pass; in full in the self-check at the end
+> - **Pass criteria:** `GUID_TIMEOUT = 3.0`, `SYSID_THISMAV` None; every ACK = 0; speed no lower than 1.9 m/s until 3.0 s and below 0.2 m/s by 5.0 s; 0 targets after LOITER; both tests pass; hardware — 10 Hz ± 1 Hz, braking after `GUID_TIMEOUT` ± 0.5 s, no targets after the pilot's LOITER; in full in the self-check at the end
 > - **Typical errors:** ~4 Hz instead of 10 Hz — MAVProxy without `--streamrate=-1`; the vehicle jerks and hovers — pause between targets over `GUID_TIMEOUT` (3 s), keep 2 Hz or higher; wrong way in altitude — Z sign (10 m altitude is z = −10)
-> - **Safety:** SITL — no physical risk; bench with props off (arming spins the motors to idle); field — a pilot, geofence 50 m and 20 m, nobody within 15 m (30 m for 7″+), only `examples/ap-companion/companion_field.py`; wrong-way movement — pilot takes over
+> - **Safety:** SITL — no physical risk; bench with props off (arming spins the motors to idle), ACK ≠ 0 — read PreArm, do not work around it; field — a pilot with LOITER/RTL, geofence 50 m and 20 m, nobody within 15 m (30 m for 7″+); the pilot takes off in Loiter to 10 m and switches to GUIDED, then only `examples/ap-companion/companion_field.py` (5–15 m); wrong-way movement — pilot takes over
 
 ### Step 1. Test bench: SITL → router → companion
 ArduCopter 4.7.2 SITL (instance `-I 8`, so the SERIAL0 TCP port = 5760 + 80 = 5840, with the `copter.parm` parameters), MAVProxy 1.8.75 as a router with two UDP outputs, and the companion script on the first of them. The second output stands in for the ground station: in step 3 the "pilot" changes the mode from it. The `--streamrate=-1` flag is mandatory: without it MAVProxy itself requests 4 Hz streams on its input (REQUEST_DATA_STREAM), and every such request resets the message intervals of the group (`initialise_message_intervals_for_stream`, `GCS_Param.cpp` / `GCS_Common.cpp`), so the 10 Hz the companion requested with `SET_MESSAGE_INTERVAL` turns into 4 Hz. This is how it was run:

@@ -25,7 +25,7 @@ related:
 next:
   - ap-tuning
 source: content/ardupilot/ap-aux-tune.md
-source_hash: 142ef130a0ab
+source_hash: 61dfdf751c7d
 ---
 
 ## summary
@@ -202,9 +202,9 @@ The log is the `PRTN` message: `Set`, `Parm`, `Value`, `CenterValue`. Tuning the
 > - **Input data:** the training parameter file (`TUNE = 4`, CH6 as the knob); the step 1 switch table (polled every 100 ms); the step 3 training layout
 > - **Steps:** 1–3 — calculation on paper (timeline, value from the knob, three errors); moving to hardware: 1–3 — bench without props, 4 — hover
 > - **Expected result:** the call list with time, function and position; six `ATC_RAT_RLL_P` values and the position for 0.135; three errors with fixes
-> - **Pass criteria:** nine calls at 200, 200, 200, 1300, 2300, 3300, 5300, 6300, 7300 ms; 0.25, 0.05, 0.15, 0.2125, 0.10, 0.0875 (±0.0001), 1440 ± 1 µs; `RC_OPTIONS = 160`, 1316 ± 1 µs; in full in the self-check at the end
+> - **Pass criteria:** nine calls at 200, 200, 200, 1300, 2300, 3300, 5300, 6300, 7300 ms; 0.25, 0.05, 0.15, 0.2125, 0.10, 0.0875 (±0.0001), 1440 ± 1 µs; `RC_OPTIONS = 160`, 1316 ± 1 µs; hardware — every switch gives its `AUXF` record, HIGH at power-up does not arm, the gain reads the same after a reboot; in full in the self-check at the end
 > - **Typical errors:** times 1230, 2250, 3220 — 200 ms added without rounding up to a polling mark; 1200 and 1800 µs taken as LOW/HIGH — the thresholds are strict; 0.20 for 1750 µs — 1000…2000 used instead of `RC6_MIN…RC6_MAX`
-> - **Safety:** calculation — no physical risk; on hardware props off until item 4; nobody within 15 m (30 m for 7″+), hover at 2–3 m; on oscillation knob to the middle and land; power-up with the arming switch in HIGH must not arm
+> - **Safety:** calculation — no physical risk; on hardware props off until item 4; power-up with the arming switch in HIGH must not arm; knob in the middle before power, ±20 % range; nobody within 15 m (30 m for 7″+), hover at 2–3 m in a mode that uses the gain; on oscillation or sluggish response knob to the middle and land
 
 The lab is a calculation exercise: you need neither a flight controller nor a simulator. All parameter files below are a training example assembled by hand; they are not a dump from a real vehicle. Every answer follows from the tables and formulas in the theory. An assumption for the timing: aux is read exactly at the 0, 100, 200 ms marks and so on, with mark 0 being the first receiver frame; in the real firmware the tick drifts by a few milliseconds.
 

@@ -32,7 +32,7 @@ related:
 next:
   - ap-ekf
 source: content/ardupilot/ap-sensors.md
-source_hash: 9bd2ef05b33d
+source_hash: f0c6ac9b072e
 ---
 
 ## summary
@@ -305,7 +305,7 @@ The rule: put first the monitor that describes **the whole power circuit**, beca
 > - **Input data:** the training parameter excerpts and the step 1 `MAG` table; the step 2 field model data; the step 3 octocopter with two 6S and avionics; vehicles A, B, C and the step 4 excerpt
 > - **Steps:** 1–4 — calculation on paper (current interference, Large Vehicle MagCal, sensors and failsafe, method choice and three mistakes); moving to hardware: 1–6 — bench without props, except CompassMot
 > - **Expected result:** the MOT vector, `COMPASS_MOTCT`, interference percentage and vector lengths; offsets for 60° and 52°; multipliers, mask, four case decisions, time to threshold; methods and three mistakes
-> - **Pass criteria:** MOT = (−1.8, 0.6, −3.1) mG/A, interference 27.4 ± 0.2 %; offsets (−184.8, −65.3, 206.8) ± 0.3; 11.21, 10.89, 43.18, 38.01; mask 6; 10.0 min; exactly three mistakes; in full in the self-check at the end
+> - **Pass criteria:** MOT = (−1.8, 0.6, −3.1) mG/A, interference 27.4 ± 0.2 %; offsets (−184.8, −65.3, 206.8) ± 0.3; 11.21, 10.89, 43.18, 38.01; mask 6; 10.0 min; exactly three mistakes; hardware — `COMPASS_OFS*` below `COMPASS_OFFS_MAX`, field 185–875 mG, `XKF4.SM` < 1 in hover, each monitor within 0.1 V of the multimeter, `Battery n is low` from each; in full in the self-check at the end
 > - **Typical errors:** the minus in MOT forgotten — the compensation doubles the interference; offsets as "measured − expected"; multipliers 10.79 and 37.05 — the fraction upside down; mask 3 instead of 6 — bits counted from one
 > - **Safety:** calculation — no physical risk; on hardware props off everywhere except CompassMot: 50–75 % throttle, props flipped, vehicle tied down, people behind the operator; over 5 kg — MagFit from a log; battery failsafe on the ground with props off
 

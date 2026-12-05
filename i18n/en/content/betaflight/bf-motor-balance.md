@@ -25,7 +25,7 @@ related:
 next:
   - bf-pid
 source: content/betaflight/bf-motor-balance.md
-source_hash: 4a78da03b64e
+source_hash: b3dd2fcdbcf4
 ---
 
 ## summary
@@ -151,7 +151,7 @@ In 2025.12 `mixerQuadX[]`, the sign of `yaw_motors_reversed`, the `motor[]` fiel
 > - **Expected result:** percentages for three ranges; the `--demo` output; an explanation of the “normal” I_pitch in log A; the indices of your two logs; the cause of every index above 5 % and a log after the fix
 > - **Pass criteria:** 876 gives 38.01, 41.42 and 48.22 %; log A +1.03/+3.09/+2.95 %; motor 4 FL confirmed (0.3 %), 1 RR rejected (12.3 %); your indices ≤ 2 %; in full in the self-check at the end
 > - **Typical errors:** “CG is fine, I_pitch is 1 %” — indices add up; a cause from one log — indistinguishable without a swap test; 40–45 % instead of 38 — wrong `--motor-range`; `no steady segment >= 10 s` — no level segment
-> - **Safety:** bench: props off, battery out for the hand check; field: wind ≤ 3–4 m/s, 2–3 m high, nobody within 15 m (30 m for 7″+); after a swap: direction without props, a 1 m hop; abort — hover throttle above 60 %
+> - **Safety:** bench: props off, battery out for the hand check, a visible shaft tilt fixed before flight; field: wind ≤ 3–4 m/s, 2–3 m high, nobody within 15 m (30 m for 7″+); after a swap: direction without props, a 1 m hop; abort — drift or spin not held, hover throttle above 60 %, a motor above 80 %, rattling, a motor too hot to hold for 5 s
 
 The main path needs no hardware. The script reads the CSV from `blackbox_decode`, finds the steady segment by itself, and computes the medians, the indices and the “CG + one motor” hypotheses. There is no log of your own yet, so the script generates three synthetic logs with known defects and checks that the method finds them. Only Python 3 is needed; `numpy` is optional: without it the medians are computed by `statistics` with the same result.
 

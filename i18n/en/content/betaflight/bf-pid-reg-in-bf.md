@@ -30,7 +30,7 @@ related:
 next:
   - bf-cli
 source: content/betaflight/bf-pid-reg-in-bf.md
-source_hash: 9e2d0bc9f9f3
+source_hash: c4c72bfdcc6d
 ---
 
 ## summary
@@ -219,7 +219,7 @@ Sources: `cli/settings.c` 4.5.3 (lines 786, 851, 900, 912, 1111–1116, 1142–1
 > - **Expected result:** `diff all` with the final parameters; P, I, D, FF and the sum computed; answers to the four throttle-path questions; the `motorOutput:48,2047` header and a `DYN_IDLE` log
 > - **Pass criteria:** within 1 %: P = 72, I = 97.6, D = −31.8, FF = 111, sum 13.8 %; TPA 0.600 and 0.467; 28.6 %; 158 and 48; channel [3] ≥ 450; in full in the self-check at the end
 > - **Typical errors:** FF without dividing `f_roll` by 100; I = 195.2 — not multiplied by time; D with a plus sign; a 4.5 block pasted into 2025.12 — `d_min_roll` gives `INVALID NAME`; bidir DShot not working — the dynamic idle target is zeroed
-> - **Safety:** nobody within 30 m, sharp inputs at least 15 m up, after each change a 30 s flight and a motor temperature check, land on oscillation; bench — props off, aircraft secured; the fall — from 40 m, catch before 20 m
+> - **Safety:** nobody within 30 m, sharp inputs at least 15 m up, after each change a 30 s flight and a motor temperature check, land on oscillation; bench — props off, battery connected, aircraft secured; the fall — climb to 40 m, 30 s hover, 2 s flat fall, catch before 20 m; it drops out or the motors squeal — land at once
 
 
 {{widget:pid-sim}}

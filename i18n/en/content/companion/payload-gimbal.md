@@ -20,7 +20,7 @@ related:
 next:
   - per-mapping
 source: content/companion/payload-gimbal.md
-source_hash: 105c4f7994f3
+source_hash: ecc2481ba461
 ---
 
 ## summary
@@ -104,7 +104,7 @@ The order for PX4 1.18 (checked against v1.18.0; the full walkthrough with the "
 > - **Expected result:** the `GIMBAL_DEVICE_ATTITUDE_STATUS` rate; the chosen stick mode; `COMMAND_ACK` and the difference between yaw modes; the `CAM` count in the mission log; the front/rear spread of mean `RCOU` in percent and the decision
 > - **Pass criteria:** `MNT1_RC_RATE = 0` — stick sets angle, 30 — rate; `COMMAND_ACK` = ACCEPTED; `CAM` count = ⌈leg length / 5 m⌉ (or one or two fewer); `RCOU` spread over ~10 % — move the payload or battery; in full in the self-check at the end
 > - **Typical errors:** the gimbal behaves the same in both modes — the flag did not arrive, check param5 and `COMMAND_ACK`; `DENIED` on PX4 — no `MAV_CMD_DO_GIMBAL_MANAGER_CONFIGURE` first; no first frame — param3 = 1 missing
-> - **Safety:** real vehicle: gimbal work with props off — the battery is connected and it can be armed; hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger); land at once on drift, oscillation or any `RCOU` motor output above 85 %
+> - **Safety:** real vehicle: gimbal work with props off — the battery is connected and it can be armed; payload and cable secured, level balance checked on the bench; hover at 2–3 m in AltHold or Loiter, without then with the payload, nobody within 15 m (30 m for 7″+); land at once on drift, yaw against the sticks, oscillation or any `RCOU` output above 85 %
 
 ### Step 1. Connection and component
 Connect a gimbal (SITL will do: ArduPilot SITL has a simulated gimbal, `MNT1_TYPE = 1` with servos, or a MAVLink gimbal as described in the SITL documentation). Set `MNT1_TYPE` and the limits, reboot. In the MAVLink inspector find `GIMBAL_DEVICE_ATTITUDE_STATUS` (for servo and serial gimbals the autopilot itself sends it as component 1; a separate component 154 appears only with a MAVLink gimbal). Record the message rate. On a real vehicle, steps 1–3 are done with the props off: the flight battery is connected, and the vehicle can be armed from the transmitter.

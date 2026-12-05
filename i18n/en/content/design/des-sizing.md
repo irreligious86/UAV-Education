@@ -21,7 +21,7 @@ related:
 next:
   - des-thrust-stand
 source: content/design/des-sizing.md
-source_hash: 5f51c18ffbd4
+source_hash: 6968162a35fd
 ---
 
 ## summary
@@ -106,7 +106,7 @@ For a coaxial pair momentum theory gives an induced power factor κ_int ≈ 1.28
 > - **Expected result:** the script output and the chosen variant with numbers; a sensitivity table; mass by group; hover power from the log, `MOT_THST_HOVER` and the system FM of your vehicle
 > - **Pass criteria:** output matches step 3 (mass 3.0 → 3.73 → 4.29 kg; 17″ quad — 28.8 min and T/W 2.05); model and motor table differ by no more than 10 %; hover power and `MOT_THST_HOVER` within ±15 % of the prediction; in full in the self-check at the end
 > - **Typical errors:** loop jumps between 6S3P and 6S4P — fix `n_p`; hover current 20–30 % above prediction — mass over budget or uncalibrated sensor; `MOT_THST_HOVER` above 0.5 — T/W below 2
-> - **Safety:** weighing and current calibration without props; props go on only for the hover on an open site, people no closer than 30 m, radio and battery failsafe checked, wind < 3 m/s; land at once on drift, yaw, oscillation or a battery failsafe
+> - **Safety:** weighing and current calibration without props; props go on only for a 60–90 s hover at 3–5 m in AltHold or Loiter on an open site, a full battery, people no closer than 30 m, radio and battery failsafe checked, wind < 3 m/s; land at once on drift, yaw, oscillation or a battery failsafe
 
 ### Step 1. Fix the requirements and the assumptions
 The requirements come from the table in the theory. The assumptions are written down explicitly, because they are exactly what the hardware will check later: motor 171 g with leads (MN4014 datasheet), prop 20 g and ESC 30 g per motor (an estimate, weigh your own), avionics 250 g, frame 18 % of the takeoff mass, a 6S·nP battery of P45B with a 10 % allowance for the pack build, DoD 85 %, reserve 20 %, CdA = 0.06 m², voltage under load 20.4 V.

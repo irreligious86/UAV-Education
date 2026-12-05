@@ -30,7 +30,7 @@ next:
   - bf-filters
   - bf-blackbox
 source: content/betaflight/bf-setup-scratch.md
-source_hash: 4b37a6107d8d
+source_hash: 0fb6922f85b7
 ---
 
 ## summary
@@ -105,7 +105,7 @@ Thrust is roughly proportional to the square of the RPM, and the RPM to the thro
 > - **Expected result:** a SITL `diff all` in your repository; the arming and failsafe script log; the channel table; the voltage error at two points; Stage 2 failsafe recorded; a 60 s hover log and the hover throttle in the aircraft log
 > - **Pass criteria:** arm with motors 0.07, `THROTTLE` block, `FAILSAFE`/`BOXFAILSAFE`, then `ARMSWITCH`; calibration 112, 230 mA, 351; voltage error under 0.05 V per cell; mAh within 5 %; hover throttle 12–60 %; in full in the self-check at the end
 > - **Typical errors:** the `ANGLE` flag in SITL — the script is not feeding FDM; failsafe does not disarm at once — no `failsafe_switch_mode = STAGE2`; the aircraft flips at takeoff — motor order or direction
-> - **Safety:** props off until item 13, first power-up through a smoke stopper; first hover — grass, people no closer than 10 m, pilot 5 m behind; disarm immediately on a roll or spin at liftoff; GPS Rescue only after the bench test
+> - **Safety:** props off until item 13, first power-up through a smoke stopper; ESC calibration only with all props off; first hover — grass, people beyond 10 m, pilot 5 m behind, 1–1.5 m for 60 s; disarm on a roll or spin at liftoff; land on oscillation, throttle above 60 % or below 12 %, a hot motor; GPS Rescue — after item 13, from a switch at 30–50 m
 
 ### Step 1. Build SITL, connect Betaflight App, save the initial config
 Step 1 of 17. The commands and the output were captured on the 4.5-maintenance branch (commit 7dcc851). The branch moves, so clone the tag `-b 4.5.5`: it has the same `src/` code except for the version number, and SITL will call itself 4.5.5. For 2025.12 take `-b 2025.12.5`; the ELF size will be different. The build on gcc 13.3 took about a minute:

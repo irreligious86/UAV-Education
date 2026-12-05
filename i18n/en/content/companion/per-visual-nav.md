@@ -20,7 +20,7 @@ related:
 next:
   - per-tracking
 source: content/companion/per-visual-nav.md
-source_hash: 128ceefa1258
+source_hash: 4555af34ee5a
 ---
 
 ## summary
@@ -118,9 +118,9 @@ The course rule for the companion: a freeze detector is mandatory. A live VIO po
 > - **Input data:** none; the `vio_fault_feed.py` and `logsum.py` scripts are in `examples/sitl-nav-labs/`; a 3 m/s wind from the south, 2 cm noise and a 50 ms delay are set by the script
 > - **Steps:** 1–6 — SITL (launch, baseline hover, frozen pose, stopped stream, jump, detector); moving to hardware: calibration and VIO on the bench, then without props carried by hand, then an indoor takeoff to 1–1.5 m
 > - **Expected result:** run output with `gap`, `drift` and `ratio`; `XKF4.SP` maxima from the log; time to failsafe and drift to touchdown for each failure; on hardware — VIO loop-closure error and the recorded failures
-> - **Pass criteria:** hover — discrepancy and ratio ≤ 0.05; frozen pose — ratio no more than 0.05, drift 5–12 m; stopped stream — Land within 5–10 s; jump — discrepancy 5 ± 0.3 m; detector fires after 0.5 s; in full in the self-check at the end
+> - **Pass criteria:** hover — discrepancy and ratio ≤ 0.05; frozen pose — ratio no more than 0.05, drift 5–12 m; stopped stream — Land within 5–10 s; jump — discrepancy 5 ± 0.3 m; detector fires after 0.5 s; hardware — reprojection < 0.5 px, 60 s Loiter drift ≤ 0.3 m, bridge stopped — EKF message and Land/AltHold in 5–10 s; in full in the self-check at the end
 > - **Typical errors:** `SP` above 1 at once with a frozen pose — a jump was sent or the timestamp is not updated; no Land — `FS_EKF_ACTION = 0`; jump accepted instantly — `reset_counter` changed; more than 0.1 m in the baseline hover — a delay or axis error
-> - **Safety:** frozen pose and jump — SITL only, on hardware only the stopped stream; props off first, takeoff to 1–1.5 m, pilot on AltHold, nobody within 15 m (30 m for 7″ and larger) or a cage; over 0.5 m off in 5 s — AltHold, land
+> - **Safety:** frozen pose and jump — SITL only; on hardware only the stopped stream, at 1 m on AltHold; first props off, hand-carried 3 × 3 m square, `XKF1` error below 0.3 m; indoor takeoff over textured floor to 1–1.5 m, pilot on AltHold, nobody within 15 m (30 m for 7″+) or a cage; over 0.5 m off in 5 s or EKF variance — AltHold, land
 
 ### Step 1. SITL on external navigation
 The scripts are in `examples/sitl-nav-labs/` (with a README). `run_lab.sh` starts ArduCopter 4.7.2 SITL (`arducopter -w -S --model + --speedup 1`) with `Tools/autotest/default_params/copter.parm` plus the lab file and saves a run folder with the log. The `extnav.parm` file: GPS off, all EKF3 sources on ExternalNav, a 3 m/s wind from the south so that the estimate error turns into real drift:

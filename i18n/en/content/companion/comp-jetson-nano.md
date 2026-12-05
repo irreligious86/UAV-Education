@@ -24,7 +24,7 @@ related:
 next:
   - per-edge-ml
 source: content/companion/comp-jetson-nano.md
-source_hash: 8d403d03e137
+source_hash: ecb72d9dbaa5
 ---
 
 ## summary
@@ -164,9 +164,9 @@ The Pi 5: 5 V 5 A, a current OS, a CPU detector up to ~15 fps, and no hardware H
 > - **Input data:** `tegrastats_sample.txt` (lines 1–2 real, 3 synthetic with throttling); `cc_health.py` and `sitl_tools.py` are in the text of the second and third steps
 > - **Steps:** 1–3 — SITL and the sample (format, parser, bridge in SITL, `gcs_out.txt`, DataFlash); 4 — the `cc-health.service` unit; moving to hardware: items 1–5 — bench without props, 6 — tethered or netted hover
 > - **Expected result:** parser values for the three lines with `ram_pct` and `cpu_pct` recomputed by hand; `NVAL` with `SCom = 191` in DataFlash and the `NVAL` count explained; a power budget; on hardware — a table of `nvpmodel` modes
-> - **Pass criteria:** parser matches the sample (1698 / 3965 = 42.8 %, mean 85.8 %); 34 = 6 cycles × 6 fields − 2; hardware: ≥ 4.75 V peak, fps at minute twenty ≥ 90 %, UART loop 100/100; in full in the self-check at the end
+> - **Pass criteria:** parser matches the sample (1698 / 3965 = 42.8 %, mean 85.8 %); 34 = 6 cycles × 6 fields − 2; hardware: ≥ 4.75 V peak, max temperature at least 10 °C below throttling, fps at minute twenty ≥ 90 %, UART loop 100/100, `NVAL` with `SCom = 191` at 1 Hz, no gaps over 3 s; in full in the self-check at the end
 > - **Typical errors:** the Nano reboots when inference starts — power via micro-USB or a thin wire, below 4.75 V; fps drops after 5–10 minutes — software throttling; no `NVAL` in the log — `LOG_DISARMED = 0` or a foreign sysid
-> - **Safety:** props off until the last item; do not connect 5 V from TELEM; with props — only a tethered or netted hover at 1–2 m, nobody within 15 m (30 m for 7″ and larger); land on oscillation, drift or `CC hot`
+> - **Safety:** props off until the last item; do not connect 5 V from TELEM; with props — only a 5-minute tethered or netted hover at 1–2 m, nobody within 15 m (30 m for 7″ and larger) or everyone outside the net; land on oscillation, drift, `CC hot` or the battery landing reserve
 
 The main path needs no Jetson: real `tegrastats` lines, ArduCopter 4.6.3 SITL (`-I 5`), pymavlink 2.4.50. Everything below was run, and the output is real.
 

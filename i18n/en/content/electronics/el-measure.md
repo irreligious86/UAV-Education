@@ -22,7 +22,7 @@ related:
 next:
   - el-emi
 source: content/electronics/el-measure.md
-source_hash: c4791b59923e
+source_hash: 916609599f4f
 ---
 
 ## summary
@@ -133,7 +133,7 @@ Records digital levels on many channels and decodes protocols. A cheap 8-channel
 > - **Expected result:** U unloaded and at maximum, dip duration; ripple p-p and frequency with and without the capacitor; a decoded DShot or CRSF frame; new calibration coefficients; a table of point, instrument, value, norm, conclusion
 > - **Pass criteria:** script output matches (`vbat_scale` 112, `ibata_scale` 275, `ibata_offset` −1827 mA, `A_PER_V` 36.364 / 36.368); DShot CRC matches; after calibration current at three points within 3 % of the clamp, mAh within 5 % of the charger; in full in the self-check at the end
 > - **Typical errors:** `ibata_scale` 400 × 1.4548 = 582 — proportion inverted; mAh calibration without a second point — current wrong on the ground; clamp reads zero — both power wires enclosed; huge ripple — long probe ground lead
-> - **Safety:** props-on stand — vehicle clamped, glasses, shield, disarm switch, throttle pulses no longer than 2 s, nobody closer than 15 m (30 m for 7″ and larger); probe ground only on GND; calibration without props, resistors on a non-flammable surface, remove power if wires heat up
+> - **Safety:** stand — vehicle strapped (≥ 2 × max thrust), glasses, screen in the prop plane, operator behind it at the disarm switch, pulses ≤ 2 s, nobody within 15 m (30 m for 7″+); disarm if a strap moves or a prop touches; punch — from a 3–5 m hover, ≤ 2 s; probe ground only on GND; calibration without props, 3–5 s pulses; hot wires or uncommanded current — disconnect the battery
 
 ### Step 1. Map of measurement points
 On the aircraft diagram, mark: the power bus, the 5 V output, the 9 V output, the receiver UART, DShot on one motor, the compass I2C. Find convenient pads.

@@ -18,7 +18,7 @@ related:
 next:
   - rf-antennas
 source: content/electronics/el-emi.md
-source_hash: bb479d17aec0
+source_hash: 57c868c1d01d
 ---
 
 ## summary
@@ -87,7 +87,7 @@ One change at a time, with a before/after measurement:
 > - **Expected result:** a source map with distances; |B| at rest, slope in mGauss/A and interference in percent at maximum current; a NSats/HDOP (or C/N0) table per consumer; the numbers before and after the fix side by side
 > - **Pass criteria:** source found by measurement: compass interference below 30 % of the field — fine, above 60 % — move the compass; GPS — NSats drop ≥ 2 or C/N0 drop of 3–5 dB; the number is smaller after the fix; in full in the self-check at the end
 > - **Typical errors:** |B| at rest is NaN — the log has no segment with current below 2 A; a consumer blamed although C/N0 dropped only on some satellites — that is the sky; heading drifts with throttle — power-wire field at the compass
-> - **Safety:** hover — nobody closer than 15 m (30 m for 7″ and larger), land if the heading drifts; `compassmot` — vehicle clamped, glasses, nobody in the prop plane, throttle to zero within 10 s; GPS test — props off, VTX antenna on before power
+> - **Safety:** hover — 30 s at 2–3 m, nobody within 15 m (30 m for 7″+), land if the heading drifts or it circles; `compassmot` — clamped to a bench that cannot tip, glasses, nobody in the prop plane, operator behind, throttle to zero within 10 s; disarm if a strap moves, a prop touches, a motor sounds different; GPS test — props off, VTX antenna on before power
 
 ### Step 1. Map of sources and victims
 On the aircraft diagram, mark the sources (ESCs, power wires, buck, VTX, companion, USB) and the victims (compass, GPS, RX antennas, camera) with distances.

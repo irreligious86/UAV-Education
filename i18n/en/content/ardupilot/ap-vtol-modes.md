@@ -25,7 +25,7 @@ related:
 next:
   - ap-tuning
 source: content/ardupilot/ap-vtol-modes.md
-source_hash: 6c15238797d5
+source_hash: db7f35462b91
 ---
 
 ## summary
@@ -195,9 +195,9 @@ If instead the sensor reads too **high** (the pitot tube sits in the wash of the
 > - **Input data:** SITL defaults: `AIRSPEED_MIN` 13, `AIRSPEED_CRUISE` 25, `Q_ASSIST_SPEED` 18, `Q_TRANSITION_MS` 5000, `Q_TRANS_DECEL` 2; the step 4 mission
 > - **Steps:** 1–6 — SITL (forward transition, Q-assist, back transition, mission landing, airspeed sensor failure, RTL); moving to hardware: 1–2 — ground with props off, 3 — field (first transition), 4 — log review
 > - **Expected result:** threshold, time and distance of the transition; explanation of the Q-assist cycle; altitude gain and braking distance; the airbrake calculation; time and action of `Q_TRANS_FAIL`; the QRTL distance
-> - **Pass criteria:** 18.3 m/s, 9.2 s, 159 ± 10 m; the rule `Q_ASSIST_SPEED` < `AIRSPEED_MIN`; 19.5 ± 1 m and 91 ± 5 m; 130.6 against 130 m; 8 s and QLAND; 158.8 m; in full in the self-check at the end
+> - **Pass criteria:** 18.3 m/s, 9.2 s, 159 ± 10 m; the rule `Q_ASSIST_SPEED` < `AIRSPEED_MIN`; 19.5 ± 1 m and 91 ± 5 m; 130.6 against 130 m; 8 s and QLAND; 158.8 m; hardware — `Trn = 2` within `Q_TRANS_FAIL`, `Q_TRANSITION_MS` ± 0.2 s, airspeed not below `AIRSPEED_MIN`, `QTUN.Ast` = 0 in cruise, back transition at least 20 m below the ceiling; in full in the self-check at the end
 > - **Typical errors:** "the transition takes 5 s" — the AIRSPEED_WAIT phase (4.2 s) forgotten; airbrake 92 m — the 2V allowance forgotten; "QLOITER decelerates at `Q_TRANS_DECEL`" — with the switch braking is set by `Q_BACKTRANS_MS` and `Q_A_ANGLE_MAX`
-> - **Safety:** SITL — no physical risk; on hardware props on only for the flight step; first transition from 60 m, into the wind, a 200 m corridor, nobody within 30 m; no "Transition airspeed reached" within `Q_TRANS_FAIL` or bank over 30° — QHOVER
+> - **Safety:** SITL — no physical risk; on hardware only after a confident hover per `ap-quadplane`, props on only for the flight step; before it `Q_TRANS_FAIL` ≈ 2 × the expected time, `Q_TRANS_FAIL_ACT` 0 or 1, `Q_RTL_MODE` = 1; first transition from 60 m, into the wind, throttle > 50 % in FBWA, a 200 m corridor, nobody within 30 m; no "Transition airspeed reached" within `Q_TRANS_FAIL` or bank over 30° — QHOVER
 
 All outputs below are real SITL runs of ArduPlane 4.7.2 (`./waf plane`, `arduplane --model quadplane --defaults Tools/autotest/default_params/quadplane.parm`, speedup 4×). A pymavlink script changed modes and sent RC overrides; the time comes from `time_boot_ms`, so it is simulator time. The columns: mode, airspeed `asp`, ground speed `gs`, altitude `alt`, forward-motor throttle `thr` in %, the mean PWM of the VTOL motors (outputs 5–8) `vtol_pwm`, pitch. The SITL default parameters: `AIRSPEED_MIN` 13, `AIRSPEED_CRUISE` 25, `Q_ASSIST_SPEED` 18, `Q_TRANSITION_MS` 5000, `Q_TRANS_DECEL` 2. The key fragment of the script for steps 1–3:
 

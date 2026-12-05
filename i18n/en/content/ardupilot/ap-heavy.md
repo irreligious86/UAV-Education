@@ -16,7 +16,7 @@ related:
 next:
   - ap-quadplane
 source: content/ardupilot/ap-heavy.md
-source_hash: e82b2f2c0e2e
+source_hash: 52823e2107ee
 ---
 
 ## summary
@@ -85,7 +85,7 @@ Verification: in hover with a full payload the magnitude of the `MAG` field chan
 > - **Expected result:** maximum roll and `RCOU` before and after the failure; a "letter → motor → direction → OK" table; T/W with a loss of about 15%; vibration, hover throttle, sag, hover current against the calculation
 > - **Pass criteria:** the octo holds position in SITL; no empty rows in the table; ≈ 20.4 kg and T/W ≈ 2.3 for the example; `VIBE` median below 30 m/s², clipping 0, hover throttle below 0.5; in full in the self-check at the end
 > - **Typical errors:** T/W ≈ 2.7 — coaxial correction forgotten (24 kg instead of 20.4); hover throttle above 0.5 — small thrust margin, recheck T/W; constant yaw rotation — a tilted motor or different props in the pairs
-> - **Safety:** props off for Motor Test, ESCs and the bench failsafe; nobody within 30 m, hover 60 s at 2–3 m, jerk or oscillation — zero throttle; failure test from 20 m: roll over 20° or 5 m lost — Scripting1 low, land
+> - **Safety:** props off for Motor Test, ESCs and the bench failsafe, passed before flight; arming only from a switch; nobody within 30 m; hover 60 s at 2–3 m, STABILIZE then ALT_HOLD; jerk or oscillation — zero throttle; clipping or hover throttle above 0.5 — land; failure test in LOITER from 20 m, no payload, a spotter: roll over 20° or 5 m lost — Scripting1 low, land
 
 ### Step 1. SITL first
 ```

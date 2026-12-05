@@ -19,7 +19,7 @@ related:
 next:
   - per-tracking
 source: content/companion/mav-sdk.md
-source_hash: d34db4d9abcc
+source_hash: 860452cfbcf9
 ---
 
 ## summary
@@ -169,9 +169,9 @@ Design it so that safety is provided by the lower level (the autopilot), and the
 > - **Input data:** none; the script and the reference run output (MAVSDK 4.2.1, ArduCopter 4.7.2 SITL) are in the text of the second step, route points 40/80/120 m at 20 m
 > - **Steps:** 1 — install and check the version; 2–3 — SITL (script to `landed and disarmed`, raw mission analysis); 4 — SITL on your machine (offboard, `kill -9`, `tc netem loss 100%`); moving to hardware — bench without props, then field
 > - **Expected result:** the package version; a run with no TimeoutError; raw mission items with the offsets recomputed; progress and MISSION_CURRENT; the position sample rate; on hardware — the downloaded mission and progress
-> - **Pass criteria:** `mavsdk.__version__` = 4.2.1, no `mavsdk_server`; 2·N items, seq 0 — home with `frame=0`; offsets 40/80/120 m ±0.5 m; position rate = requested ±10 %; in full in the self-check at the end
+> - **Pass criteria:** `mavsdk.__version__` = 4.2.1, no `mavsdk_server`; 2·N items, seq 0 — home with `frame=0`; offsets 40/80/120 m ±0.5 m; position rate = requested ±10 %; hardware — the downloaded mission within 0.5 m of the uploaded one, progress N/N, disarm on its own after RTL; in full in the self-check at the end
 > - **Typical errors:** `TimeoutError: health: no result in 120 s` — `set_rate_health`/`set_rate_position` not called; two of three points flown — no placeholder item; progress `-1/0` — the plan “forgotten” after a failed `download_mission()`
-> - **Safety:** props on only after the script passed in SITL; no `act.arm()` or `act.takeoff()`: the pilot takes off in LOITER to 10 m; nobody within 15 m (30 m for 7″ and larger), 150 m geofence, 30 m ceiling; over 10 m off the line — LOITER
+> - **Safety:** bench run up to `arm()` with props off; props on only after the script passed in SITL; the pilot arms and takes off in LOITER to 10 m, holds LOITER/RTL; nobody within 15 m (30 m for 7″ and larger), 150 m geofence, 30 m ceiling, action RTL, battery failsafe set; LOITER if over 10 m off the line, toward people, uncommanded mode change, landing reserve
 
 ### Step 1. Install MAVSDK 4 and make sure it is the right version
 A separate virtual environment, so it does not mix with `mavsdk<4` from other projects. Check the version, and that the old `System()` call gives a hint rather than a cryptic error:

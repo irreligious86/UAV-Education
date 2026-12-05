@@ -18,7 +18,7 @@ related:
 next:
   - ap-vtol-modes
 source: content/ardupilot/ap-quadplane.md
-source_hash: 52025ef2ac4a
+source_hash: 265a6178d960
 ---
 
 ## summary
@@ -112,7 +112,7 @@ The ArduPilot documentation does not compare the layouts, so the table below is 
 > - **Expected result:** an "output → device → function → protocol → timer group" table; end positions `SERVOn_MIN/MAX/TRIM`; a "stick → what responds → which way" table for both modes
 > - **Pass criteria:** every `SERVOn_FUNCTION` matches the map; DShot motors and PWM servos share no timer group; motors forward in MANUAL, up in QSTABILIZE, no jerks or hum; arming only from the switch; ground failsafe triggers; in full in the self-check at the end
 > - **Typical errors:** a motor spins with no command or a servo drives against the mechanism — function on the wrong output (check the map); motors tilt the wrong way — no `SERVOn_REVERSED`; servo hums at power-up — output on a motor protocol
-> - **Safety:** props off for the whole protocol, failsafe first in SITL; hover 30 s at 1–2 m, nobody within 30 m, jerk or oscillation — zero throttle, disarm; transition from 60 m, 200 m corridor, bank over 30° — QHOVER, QLAND
+> - **Safety:** props off for the whole protocol; failsafe first in SITL, in flight only after the first transitions, RTL from a switch first; hover 30 s at 1–2 m, nobody within 30 m, jerk or oscillation — zero throttle, disarm; transition from 60 m into the wind, 200 m corridor, QHOVER on a switch; no 'Transition airspeed reached' within `Q_TRANS_FAIL` or bank over 30° — QHOVER, QLAND
 
 ### Bring-up protocol (props off!)
 1. Save the parameters to a file.

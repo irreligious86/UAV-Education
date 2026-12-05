@@ -26,7 +26,7 @@ related:
 next:
   - bf-pid
 source: content/betaflight/bf-rates-rc.md
-source_hash: 950aa4c2e5fe
+source_hash: f4454bfc232a
 ---
 
 ## summary
@@ -263,9 +263,9 @@ ELRS packet rate and FF. The intervals from `common.cpp` (ELRS 4.1.0, the same i
 > - **Input data:** Actual profiles 200/670/0.54 and 7/67/0; packet rates 50/150/250/500/1000 Hz; `rc_smoothing_auto_factor` 30; three rate sets (20/67/54, 101/70/1, 7/67/0)
 > - **Steps:** 1–4 — calculation in Python (converter, PT3, jitter and throttle, 4.5.3 FF); hardware: 1–3 and 5 — bench without props (`rxrange`, `rc_smoothing_info`, profiles, debug FEEDFORWARD), 4 — blind flight in the field
 > - **Expected result:** the output of both scripts; a written explanation of the converter error; saved `rc_smoothing_info` outputs; a debug FEEDFORWARD log; the Blackbox log and notes of the blind comparison
-> - **Pass criteria:** converter RMS 2.5 and 95.4 °/s; cutoffs 18/56/93/187/375 Hz; jitter 0.673 at 500 Hz; stops at 1000/2000 ± 2; `setpoint[0]` 670 ± 1 % in all profiles; in full in the self-check at the end
+> - **Pass criteria:** converter RMS 2.5 and 95.4 °/s; cutoffs 18/56/93/187/375 Hz; jitter 0.673 at 500 Hz; stops at 1000/2000 ± 2; `rc_smoothing_info` rate within ±3 %, cutoff ⌊0.375·f⌋ ± 1 Hz; `setpoint[0]` 670 ± 1 % in all profiles, the “same” ones within 10 °/s at half stick; in full in the self-check at the end
 > - **Typical errors:** RMS about 2.5 for 7/67/0 — the wrong profile was given to the converter; jitter 0.500 instead of 0.673 — the linear 2025.12 formula; numbers not converted after changing `rates_type`; motors twitching with a still stick — noise in FF
-> - **Safety:** props off until item 4; flight — a 50 × 50 m margin with nobody inside, ACRO, from 5 m up; switch profiles in level flight; abort — no level hold, LQ below 70 %, a flip not exiting level
+> - **Safety:** props off until item 4; a `rxrange` stop outside 885…2115 means failsafe after 300 ms — radio limits back to 100 %; flight — a 50 × 50 m margin with nobody inside, ACRO, from 5 m up; switch profiles in level flight; abort (switch back to position 1) — no level hold, LQ below 70 %, a flip not exiting level
 
 ### Step 1. A port of the formulas and a rate converter
 The rate functions are ported from `fc/rc.c` 4.5 line by line; the formula did not change in 2025.12 (the diff of the `apply*Rates()` functions between 4.5.3 and 2025.12.5 is empty). The converter keeps the center (the slope at zero) and the maximum of the target Actual profile. It finds the remaining shape parameter (expo for Betaflight and Quick) by a search over 0…100, minimizing the RMS difference over 101 stick points. The values are rounded to integers, as the firmware stores them. The full script is 189 lines; the core is below:

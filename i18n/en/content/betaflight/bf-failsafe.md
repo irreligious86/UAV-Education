@@ -16,7 +16,7 @@ related:
 next:
   - bf-rpm-filter
 source: content/betaflight/bf-failsafe.md
-source_hash: bf427e8f344f
+source_hash: af4df93b1048
 ---
 
 ## summary
@@ -127,7 +127,7 @@ A GPS with a fix of ≥ `gps_rescue_min_sats` (8 by default) **before arming** (
 > - **Expected result:** the hover throttle from the log; the measured descent rate v; the recalculated `failsafe_landing_time`; a log entry: date, settings, h_max and v
 > - **Pass criteria:** under `failsafe_delay` (1.5 s) — only Stage 1, `RXLOSS`; longer — `!FS!`, about 1 m/s descent, disarm after 45 s; time ≥ h_max / v × 1.5; in full in the self-check reference at the end
 > - **Typical errors:** a time shorter than h_max / v — a disarm in the air; the drone climbs — `failsafe_throttle` is not below hover; it tumbles or drifts sideways — the accelerometer is disabled or not calibrated
-> - **Safety:** item 1 — no props; fly only after item 1, nobody within 30 m, an observer, a full battery, 5–10 m over a soft surface; abort if the reaction has not started within 2 × `failsafe_delay`; with DROP skip items 2–3
+> - **Safety:** item 1 — no props, receiver on No Pulses; fly only after item 1, nobody within 30 m, an observer, a full battery, 5–10 m over a soft surface, descent test at 10 m; abort if no reaction within 2 × `failsafe_delay`, heading toward people or obstacles, or battery at reserve; after a Stage 2 touchdown release the switch, disarm; with DROP skip items 2–3
 
 ### Step 1. Look at the current values
 Do not memorize the defaults — read them from the specific controller:
