@@ -27,14 +27,14 @@ a finished step is still ticked there.
 
 | # | Step | From | Why now |
 |---|---|---|---|
-| 1 | Slot 34: lab cards for PX4 (13) and ROS 2 (6): agent drafts `docs/audit/lab-cards/px4-ros2.json` with the same brief and checks (no meta-text about missing headings in student-facing lines), `apply_lab_cards.py` inserts | slot 34 | same pipeline |
-| 2 | Slot 35: bring companion labs to the standard | slot 35 | |
-| 3 | Slot 36: lab cards for electronics, design, estimation, tools and math | slot 36 | |
-| 4 | Slot 37: a self-check line for the labs that lack one (bf-pid, inav-intro, inav-missions, and the lessons with only a reference block); numbered step headings for link-protocols, ap-intro, ap-ekf, ap-logs, ap-quadplane so every card can point to the same place | slot 30–31 findings | the cards exposed them |
-| 5 | Slot 38: lab grading statuses (a checkbox no longer counts as a passed lab) | slot 38 | |
-| 6 | Slot 39 from the four-week plan | slot 39 | backlog |
+| 1 | Slot 35: lab cards for the 30 companion lessons: agent drafts `docs/audit/lab-cards/companion.json` with the same brief and checks, `apply_lab_cards.py` inserts | slot 35 | same pipeline |
+| 2 | Slot 36: lab cards for electronics, design, estimation, tools and math | slot 36 | |
+| 3 | Slot 37: a self-check line for the labs that lack one (bf-pid, inav-intro, inav-missions, and the lessons with only a reference block); numbered step headings for link-protocols, ap-intro, ap-ekf, ap-logs, ap-quadplane so every card can point to the same place | slot 30–31 findings | the cards exposed them |
+| 4 | Slot 38: lab grading statuses (a checkbox no longer counts as a passed lab) | slot 38 | |
+| 5 | Slot 39 from the four-week plan | slot 39 | backlog |
+| 6 | Slot 40 from the four-week plan | slot 40 | backlog |
 
-Then: slot 40 onward; the ROS 2 square nodes' field mode against SITL inside the course Docker image (needs DDS and SITL in one job; the FSM and source guards are tested in CI); Liu 2018 and Tattu sources, and four links (OpenCV calib3d 5.x → 4.x, QGC video settings Stable_V5.0 → master, FETtec spike-absorber article, WMO 35713 → community.wmo.int/volume-i1) when Alex can answer fetch prompts: each replacement must be opened before it goes in.
+Then: slot 41 onward; the ROS 2 square nodes' field mode against SITL inside the course Docker image (needs DDS and SITL in one job; the FSM and source guards are tested in CI); Liu 2018 and Tattu sources, and four links (OpenCV calib3d 5.x → 4.x, QGC video settings Stable_V5.0 → master, FETtec spike-absorber article, WMO 35713 → community.wmo.int/volume-i1) when Alex can answer fetch prompts: each replacement must be opened before it goes in.
 
 **Decision recorded (settings storage, Alex asked about IndexedDB):** signed in, settings, language, theme, progress, bookmarks and notes live in the account database and are applied on any device after login; a guest's settings and language live in the browser. The browser store stays `localStorage`, not IndexedDB: the theme and the language must be read synchronously before the first paint (IndexedDB is asynchronous and would flash the default theme), the data is a few hundred bytes, and both stores are cleared together when a visitor clears site data, so IndexedDB would not survive longer. Revisit only if guests ever need large offline data.
 
@@ -51,6 +51,7 @@ Then: slot 40 onward; the ROS 2 square nodes' field mode against SITL inside the
 
 | When (UTC) | After | Change and reason |
 |---|---|---|
+| 2026-12-05 15:40 | slot 34 (PX4 and ROS 2 lab cards) | 19 cards, numbers checked, no meta-text; 112/176. Companion (30) next. |
 | 2026-12-05 14:40 | slot 33 (ArduPilot lab cards) | 24 cards, numbers checked; two drafts carried meta-text about missing step headings, removed before insertion (brief tightened for the next sections). 93/176. PX4 and ROS 2 next. |
 | 2026-12-05 13:40 | slot 32 (INAV and link lab cards) | 23 cards, numbers and code spans checked; 69/176. Two more labs without a self-check line (inav-intro, inav-missions) and one without numbered steps (link-protocols) join the slot 37 row. ArduPilot next. |
 | 2026-12-05 12:30 | slot 31 (Betaflight lab cards) | 23 cards, numbers checked; 46/176 meet the standard. bf-pid has no self-check line (its card points to step 4); a step to add self-check lines where missing enters as row 6. INAV and link next. |
@@ -62,4 +63,3 @@ Then: slot 40 onward; the ROS 2 square nodes' field mode against SITL inside the
 | 2026-12-05 07:20 | three runs out of turn (Alex) | Foundation lab safety sweep: 15 high, 19 medium, 3 low fixed (A-088), f-safety made consistent with its own 15/30 m rule; lab-safety coverage now 176/176. Slot 26: 66 PX4 references moved to v1.18 docs, `added` in 33 modules, link check run (7 dead replaced, 5 false alarms, 6 left as row 2). Slot 27: no open critical/high; `check_number_parity.py` found no RU/EN number mismatch in week-1 edits; slot 27 ticked. Week-1 report next. |
 | 2026-12-05 06:30 | audit-log rows | 153 "lab safety only" rows; audit_status prints two coverage numbers (19/176 against all criteria, 153/176 lab sections). The 23 foundation lessons were never lab-safety swept: that sweep goes first. |
 | 2026-12-05 05:30 | slot 25 (numeric sweep) | 38 lessons: 32 unsourced numbers, none wrong or unsafe; all given an origin or a course-guideline label in both languages, one internal contradiction fixed (A-087). Slot 25 ticked. Next: audit-log rows so coverage is honest, then slot 26 (PX4 links to v1.18). |
-| 2026-12-05 04:30 | last field variant | `hold_s` in the field mode; px4-ros2 pass 3 runs the course node instead of a hand-edited circle node. A-086 follow-up closed: no lesson tells students to edit flight code before a real flight. A SITL run of all four field variants enters as row 6 (they are tested as logic and source only). Numeric sweep is next. |
