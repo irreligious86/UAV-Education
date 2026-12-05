@@ -16,7 +16,7 @@ related:
 next:
   - f-motors-esc
 source: content/foundation/f-power.md
-source_hash: aada74517d44
+source_hash: b6df2e46cda4
 ---
 
 ## summary
@@ -169,7 +169,7 @@ A retired battery is dangerous as long as there is energy in it. The goal is to 
 > - **Goal:** estimate the flight time from capacity and average current, check it against the log, explain the minimum per-cell voltage and set up voltage monitoring
 > - **Equipment and software:** an aircraft with voltage and current sensors, a Blackbox or DataFlash log, a multimeter, a charger, a fireproof bag or box
 > - **Input data:** the battery capacity and the average current from your flight log
-> - **Steps:** 1–4 — calculation from the log (time estimate, comparison, minimum per-cell voltage); then bench — sensor scales and thresholds in Betaflight
+> - **Steps:** 1 (items 1–4) — calculation from the log (time estimate, comparison, minimum per-cell voltage); 2 — bench: sensor scales and thresholds in Betaflight
 > - **Expected result:** the estimate t ≈ 0.8 × capacity, Ah / average current × 60, the real time until the warning, the minimum per-cell voltage explained by I·R sag
 > - **Pass criteria:** formula uses the whole flight's average current, not hover current; minimum divided by cell count and explained by sag; after landing on the warning the charger put back ≤ 0.8 of capacity, rest voltage not below 3.5–3.6 V/cell; current scale within ±10 % of the charger; in full in the self-check at the end
 > - **Typical errors:** time to warning shorter than estimate — aged pack, warning triggered by sag; ~2.7 V per cell minimum on peaks — battery at its limit, fix the pack or flight profile, not the threshold
@@ -182,7 +182,7 @@ A retired battery is dangerous as long as there is energy in it. The goal is to 
 4. Transport — in a fireproof bag or box.
 5. After a hard crash, disconnect the battery and quarantine it outdoors or in a fireproof box on a non-flammable surface for at least 15 minutes (`ops-maintenance`); a damaged pack is not charged.
 
-### Lab: calculate the flight time and compare with the log
+### Step 1. Calculate the flight time and compare with the log
 1. Take the battery capacity and the average current from a Blackbox or DataFlash log.
 2. Calculate the estimate: 0.8 × capacity, Ah / current × 60.
 3. Compare with the real flight time until the voltage warning.
@@ -190,7 +190,7 @@ A retired battery is dangerous as long as there is energy in it. The goal is to 
 
 **Reference for self-check.** Estimate: t ≈ 0.8 × capacity, Ah / average current × 60 (for Li-Ion the fraction is 0.85). A correct result: the formula uses the average current of the whole flight from the log, not the hover current; the minimum voltage is divided by the number of cells and explained by the I·R sag — for comparison, a fresh 6S 1300 mAh at 80 A loses about 1 V (4.0 → 3.84 V/cell), the same pack after 150 cycles — 2.9 V. Common wrong results: the real time until the warning is noticeably shorter than the estimate at the same average current — the pack has aged, and the warning triggers on sag rather than on capacity; a per-cell minimum of about 2.7 V on peaks, as in the 10" case, — the battery is working at its limit, and the cure is a different pack or flight profile, not a lower warning threshold.
 
-### Setting up voltage monitoring
+### Step 2. Setting up voltage monitoring
 In Betaflight, check the voltage and current sensor scale (Power & Battery) against a multimeter (the `vbat_scale` and `ibata_scale` formulas — `el-measure`): voltage — against a multimeter at the battery connector, current — against the mAh the charger put back (±10 %, subsection “Calculating flight time honestly”). Thresholds — from the “Per-cell thresholds” table for your chemistry and class, with a delay: for LiPo 4–6S `set vbat_warning_cell_voltage = 350`, `set vbat_min_cell_voltage = 330`, `set vbat_duration_for_warning = 20`. Verification — step 4 of the setup order: after landing on the warning, the charger put back no more than 0.8 of capacity, and the rest voltage is not below 3.5–3.6 V/cell.
 
 Self-check: the lab is done when the flight time is estimated as 0.8 × capacity, Ah / average current × 60 with the average current of the whole flight from the log, not the hover current, and compared with the real time until the voltage warning; the minimum voltage under load is divided by the number of cells and explained by the I·R sag; the current scale matches the mAh the charger put back within ±10 %; after landing on the warning the charger put back no more than 0.8 of capacity, and the rest voltage is not below 3.5–3.6 V/cell.

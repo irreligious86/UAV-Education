@@ -2,7 +2,9 @@
 """Lab standard check (docs/LABS.md): the lab card at the top of `## practice` with eight fields.
 
 Error mode since 2026-12-05 (every lesson has a card): a missing or incomplete card in the Russian original, or a
-missing English card, fails the build. --verbose prints one line per lesson. --report rewrites docs/audit/LAB-GAPS.md with the per-lesson
+missing English card, fails the build. Since 2026-12-06 the practice must also have numbered step headings
+(`### Шаг N.` / `### Step N.`, the same numbers in both languages) and the closing self-check line
+(«Самопроверка: лабораторная выполнена, когда …» / "Self-check: the lab is done (or complete) when …"). --verbose prints one line per lesson. --report rewrites docs/audit/LAB-GAPS.md with the per-lesson
 table: card fields present, and hints of material that already exists elsewhere in the lab (steps, self-check line,
 safety rules) and can be summarised into the card.
 """
@@ -48,6 +50,30 @@ def en_card_ok(ru_path):
     return bool(m) and all(re.search(r"^> - \*\*" + re.escape(f) + r":\*\*\s*\S", m.group(1), re.M) for f in EN_FIELDS)
 
 
+RU_STEP = re.compile(r"^### Шаг (\d+)\.", re.M)
+EN_STEP = re.compile(r"^### Step (\d+)\.", re.M)
+RU_SELF = re.compile(r"^Самопроверка: лабораторная выполнена", re.M)
+EN_SELF = re.compile(r"^Self-check: the lab is (done|complete) when", re.M)
+
+
+def structure_problems(ru_path, prac):
+    """Step headings and the self-check line, RU and EN (docs/LABS.md)."""
+    out = []
+    ru_steps = RU_STEP.findall(prac)
+    if not ru_steps:
+        out.append("no `### Шаг N.` step headings in the practice")
+    if not RU_SELF.search(prac):
+        out.append("no «Самопроверка: лабораторная выполнена» line in the practice")
+    en = ROOT / "i18n/en/content" / ru_path.relative_to(ROOT / "content")
+    if en.exists():
+        eprac = practice(en.read_text(encoding="utf-8")) or ""
+        if EN_STEP.findall(eprac) != ru_steps:
+            out.append("English step headings differ from the Russian ones")
+        if not EN_SELF.search(eprac):
+            out.append("no \"Self-check: the lab is done when\" line in the English practice")
+    return out
+
+
 def scan():
     rows = []
     for p in sorted((ROOT / "content").glob("*/*.md")):
@@ -59,7 +85,7 @@ def scan():
             continue
         have = card_fields(prac)
         hints = [k for k, rx in HINTS.items() if rx.search(text if k == "errors" else prac)]
-        rows.append((p.parent.name, p.stem, have, hints, en_card_ok(p)))
+        rows.append((p.parent.name, p.stem, have, hints, en_card_ok(p), structure_problems(p, prac)))
     return rows
 
 
@@ -68,13 +94,15 @@ def main():
     full = sum(1 for r in rows if r[2] is not None and len(r[2]) == len(FIELDS))
     missing_card = sum(1 for r in rows if r[2] is None)
     bad = 0
-    for sec, lid, have, _, en_ok in rows:
+    for sec, lid, have, _, en_ok, struct in rows:
         if have is None:
             print(f"::error::{sec}/{lid}: no lab card (docs/LABS.md)"); bad += 1
         elif len(have) < len(FIELDS):
             print(f"::error::{sec}/{lid}: lab card misses " + ", ".join(f for f in FIELDS if f not in have)); bad += 1
         if not en_ok:
             print(f"::error::{sec}/{lid}: English lab card missing or incomplete"); bad += 1
+        for msg in struct:
+            print(f"::error::{sec}/{lid}: {msg}"); bad += 1
     print(f"labs: {full}/{len(rows)} lessons meet the lab standard, {missing_card} without a card")
     if "--report" in sys.argv:
         out = ["# Lab standard gaps", "",
@@ -84,7 +112,7 @@ def main():
                "`## diagnostics` section for typical errors).", "",
                f"**{full} of {len(rows)} lessons meet the standard; {missing_card} have no card.**", "",
                "| Section | Lesson | Card | Already in the lab |", "|---|---|---|---|"]
-        for sec, lid, have, hints, _ in rows:
+        for sec, lid, have, hints, _, _ in rows:
             card = "none" if have is None else (", ".join(SHORT[FIELDS.index(f)] for f in have) or "empty")
             out.append(f"| {sec} | {lid} | {card} | {', '.join(hints) or '—'} |")
         (ROOT / "docs/audit/LAB-GAPS.md").write_text("\n".join(out) + "\n", encoding="utf-8")

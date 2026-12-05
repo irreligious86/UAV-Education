@@ -16,7 +16,7 @@ related:
 next:
   - bf-pid-reg-in-bf
 source: content/foundation/f-fc-sensors.md
-source_hash: 04921a85dd56
+source_hash: 3f44c4efe952
 ---
 
 ## summary
@@ -88,26 +88,26 @@ A typical H743 board (30.5 mm): `UART1` — RX with an inverter (labeled SBUS), 
 > - **Goal:** map your board (UARTs, power pads, BEC current, inverter) and check the sensors in the configurator after the build
 > - **Equipment and software:** your FC and aircraft, USB, a configurator (Betaflight App, Mission Planner or QGroundControl), a smoke stopper for the first battery connection
 > - **Input data:** the manufacturer's wiring diagram of your FC and a photo of the board
-> - **Steps:** 1–5 — paper (board map from the diagram); sensor check 1–4 — bench without props
+> - **Steps:** 1 (items 1–5) — paper (board map from the diagram); 2 (items 1–4) — sensor check — bench without props; 3 — writing down the board map
 > - **Expected result:** a “resource — purpose — note” table with sources in the build log; the recorded result of every sensor check
 > - **Pass criteria:** all UARTs assigned; power pads and BEC current with a source; inverter pad found or marked unneeded; model follows tilts on three axes, horizon level, barometer reads about a meter per meter lifted; in full in the self-check at the end
 > - **Typical errors:** the model turns the wrong way — board rotation not set (`align_board_*`, `AHRS_ORIENTATION`); a receiver on a UART does not work on an F4 — SBUS on a port without an inverter; FC reboots when GPS+VTX+camera are connected — BEC current exceeded
 > - **Safety:** propellers off; with a battery connected, do not fit props until the check is over; the first battery connection to a new build goes through a smoke stopper (`f-safety`)
 
-### Lab: read your board's diagram
+### Step 1. Read your board's diagram
 1. Find the wiring diagram of your FC from the manufacturer.
 2. Write down which UART is free for the receiver, which for the GPS, which for the VTX.
 3. Find which pad powers the VTX and camera and what current that BEC provides.
 4. Note whether there is a pad with an inverter (for SBUS on F4) and where to solder the LED and buzzer.
 5. Save the result in the build log next to a photo of the board.
 
-### Checking the sensors after assembly
+### Step 2. Checking the sensors after assembly
 1. Props off. Connect the FC to the configurator (Betaflight App, Mission Planner or QGroundControl) by USB; if a battery is connected too, keep the props off to the end of the check; the first battery connection of a new build goes through a smoke stopper (`f-safety`, bench rule 2).
 2. Tilt the drone: the model on the screen should repeat the movements on all three axes without delay.
 3. Calibrate the accelerometer on a level surface.
 4. Check that the barometer shows a change in altitude when you lift the drone by hand, and that the compass shows the heading.
 
-### What to write down: the board map
+### Step 3. What to write down: the board map
 | Resource | Purpose | Note |
 |---|---|---|
 | UART1 | receiver (CRSF) | RX1/TX1 pads next to 5 V |

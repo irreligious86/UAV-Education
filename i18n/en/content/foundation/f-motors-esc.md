@@ -18,7 +18,7 @@ related:
 next:
   - f-fc-sensors
 source: content/foundation/f-motors-esc.md
-source_hash: 40ea768128d9
+source_hash: 47c1cff962cc
 ---
 
 ## summary
@@ -88,23 +88,23 @@ A 5" freestyle 6S, 700 g: you need T/W ≥ 6 (the freestyle band in `f-physics`)
 > - **Goal:** safely do the build's first power-up and check every motor and ESC on the bench: direction, smoothness, RPM and telemetry errors
 > - **Equipment and software:** a new build on Betaflight or ArduPilot, a current limiter (bulb or smoke stopper), ESCs with BLHeli_S, Bluejay, BLHeli_32 or AM32 firmware
 > - **Input data:** your firmware's frame diagram; no other data
-> - **Steps:** 1–5 — bench without props (current limiter, Motors tab, bidir DShot telemetry, hand inspection); the DShot protocol is chosen by the PID loop
+> - **Steps:** 1 (items 1–5) — bench without props (current limiter, Motors tab, bidir DShot telemetry, hand inspection); 2 — the DShot protocol is chosen by the PID loop; 3 — the motor table
 > - **Expected result:** a motor table: direction, sound and smoothness, play and grinding, eRPM at 10 % throttle, DShot errors; the ESC firmware and its bidir DShot support
 > - **Pass criteria:** the limiter bulb flashed briefly and went out; every motor's direction matches the frame diagram; no growling, play or grinding; DShot telemetry errors no higher than 1 % with the battery connected; in full in the self-check at the end
 > - **Typical errors:** the bulb stays brightly lit — a short circuit, disconnect the battery and search; `E%` above zero — signal wire soldering and ground, DShot300 instead of 600; the RPM filter does not enable — ESC firmware without bidir DShot or a wrong `motor_poles`
 > - **Safety:** props off; the first power-up of a new build only through a current limiter; if the bulb stays brightly lit — disconnect the battery and look for the short
 
-### Checking motors and ESCs on the bench
+### Step 1. Checking motors and ESCs on the bench
 1. Remove the props.
 2. Connect the battery through a current limiter (smoke stopper) at the first power-up of a new build.
 3. On the Motors tab, spin each motor at low throttle: check the direction and smoothness.
 4. With bidirectional DShot, make sure each motor reports RPM and telemetry errors are no higher than 1 % (course guideline, `bf-rpm-filter`).
 5. Check by hand: the bell spins without play or crunching, the magnets are intact, the screws do not touch the winding.
 
-### Choosing the protocol
+### Step 2. Choosing the protocol
 For Betaflight the DShot speed is chosen by the PID loop (the rule from `config/config.c` 2025.12.5): the frame together with the bidir DShot reply must fit into the loop, so DShot300 with bidir allows a PID loop of up to 4 kHz with an 8 kHz gyro (the firmware will raise `pid_process_denom` itself), DShot600 — up to 8 kHz. On F405, F411 and G47x (and APM32F405/F407) with `dshot_bidir = ON` the firmware itself rewrites DSHOT600 to DSHOT300 and the PID loop to 4 kHz, except for an F405 with `cpu_overclock` from 216 MHz (`bf-filters`, “What the firmware will change by itself”; `f-micro-whoop`). On F7, H7 and AT32F435 there is no such limitation: DSHOT600 at an 8 kHz PID loop, DSHOT300 — at a PID loop of 4 kHz and below, or if DShot errors exceed 1 % (course guideline: slower — more robust against interference). Check — `status` in the CLI (loop and CPU load) and DShot errors on the Motors tab. For ArduPilot — DShot where the ESC supports it, otherwise PWM with calibration.
 
-### What to write down: the motor table
+### Step 3. What to write down: the motor table
 | Motor | Direction | Sound and smoothness | Play, crunch | eRPM at 10 % throttle | DShot errors |
 |---|---|---|---|---|---|
 | 1 | ✓ / ✗ | smooth / growls | none / present | … | … % |

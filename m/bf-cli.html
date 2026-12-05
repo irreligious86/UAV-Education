@@ -109,12 +109,12 @@ resource MOTOR 5 NONE</code></pre>
 
 <h2 id="praktika">Практика</h2>
 <div class="gc-callout lab-card" data-state="info"><p><strong>Паспорт лабораторной</strong></p>
-<ul><li><strong>Цель:</strong> сделать полный бэкап через CLI, переназначить моторы командами <code>resource</code> под поворот FC и на бумаге составить блоки для других поворотов, найти ошибки в чужой последовательности</li><li><strong>Оборудование и ПО:</strong> FC по USB, Betaflight App (для 4.5 — Configurator 10.10) или терминал на <code>115200</code>; для упражнения — только бумага</li><li><strong>Исходные данные:</strong> назначения <code>A06</code> — MOTOR 1, <code>A07</code> — MOTOR 2, <code>A11</code> — MOTOR 3, <code>A12</code> — MOTOR 4; таблица из пяти строк с ошибками; таблица областей <code>diff</code>/<code>dump</code></li><li><strong>Шаги:</strong> доступ к CLI, бэкап, <code>get</code>/<code>set</code>, ремаппинг (шаги 1–4) — на плате по USB, проверка моторов — стол без пропов; упражнение без железа — бумага (повороты на 90° против часовой и 180°, ошибки, профили)</li><li><strong>Ожидаемый результат:</strong> файл бэкапа (<code>diff all</code>, <code>resource show</code>, <code>timer show</code>); два блока <code>resource</code> на бумаге; четыре найденные ошибки с последствиями; число профилей для четырёх видов <code>diff</code></li><li><strong>Критерии зачёта:</strong> 90° против часовой — <code>MOTOR 1 A11</code>, 180° — <code>MOTOR 1 A12</code>; в каждом блоке 9 строк, каждый пад ровно один раз; ровно четыре ошибки; <code>diff all</code> — 4 и 4 профиля; полностью — в «Самопроверке» в конце</li><li><strong>Типичные ошибки:</strong> назначения без предварительного <code>resource MOTOR N none</code> — ошибки <code>also used by MOTOR</code>; поворот по часовой вместо против; зеркало «перед ↔ зад» вместо поворота; бэкап <code>diff</code> без <code>all</code> — теряются профили</li><li><strong>Безопасность:</strong> упражнение — работа без железа, рисков нет; после ремаппинга порядок и направление моторов проверять во вкладке Motors при снятых пропах до любого полёта — неверная перестановка переворачивает аппарат на взлёте</li></ul></div>
-<h4 id="dostup-k-cli" class="md-subheading">Доступ к CLI</h4>
+<ul><li><strong>Цель:</strong> сделать полный бэкап через CLI, переназначить моторы командами <code>resource</code> под поворот FC и на бумаге составить блоки для других поворотов, найти ошибки в чужой последовательности</li><li><strong>Оборудование и ПО:</strong> FC по USB, Betaflight App (для 4.5 — Configurator 10.10) или терминал на <code>115200</code>; для упражнения — только бумага</li><li><strong>Исходные данные:</strong> назначения <code>A06</code> — MOTOR 1, <code>A07</code> — MOTOR 2, <code>A11</code> — MOTOR 3, <code>A12</code> — MOTOR 4; таблица из пяти строк с ошибками; таблица областей <code>diff</code>/<code>dump</code></li><li><strong>Шаги:</strong> 1–4 — доступ к CLI, бэкап, <code>get</code>/<code>set</code>, ремаппинг (4.1–4.4) — на плате по USB, проверка моторов — стол без пропов; упражнение без железа в шаге 4 — бумага (повороты на 90° против часовой и 180°, ошибки, профили); 5–6 — BUILD KEY и восстановление из бэкапа — на плате по USB</li><li><strong>Ожидаемый результат:</strong> файл бэкапа (<code>diff all</code>, <code>resource show</code>, <code>timer show</code>); два блока <code>resource</code> на бумаге; четыре найденные ошибки с последствиями; число профилей для четырёх видов <code>diff</code></li><li><strong>Критерии зачёта:</strong> 90° против часовой — <code>MOTOR 1 A11</code>, 180° — <code>MOTOR 1 A12</code>; в каждом блоке 9 строк, каждый пад ровно один раз; ровно четыре ошибки; <code>diff all</code> — 4 и 4 профиля; полностью — в «Самопроверке» в конце</li><li><strong>Типичные ошибки:</strong> назначения без предварительного <code>resource MOTOR N none</code> — ошибки <code>also used by MOTOR</code>; поворот по часовой вместо против; зеркало «перед ↔ зад» вместо поворота; бэкап <code>diff</code> без <code>all</code> — теряются профили</li><li><strong>Безопасность:</strong> упражнение — работа без железа, рисков нет; после ремаппинга порядок и направление моторов проверять во вкладке Motors при снятых пропах до любого полёта — неверная перестановка переворачивает аппарат на взлёте</li></ul></div>
+<h4 id="shag-1-dostup-k-cli" class="md-subheading">Шаг 1. Доступ к CLI</h4>
 <ol><li>Подключите полётный контроллер по USB и откройте Betaflight App (для 4.5 — Configurator 10.10).</li><li>Перейдите на вкладку CLI.</li><li>Нажмите <code>Connect</code>, если соединение не поднялось автоматически.</li></ol>
 <p>Альтернатива через терминал:</p>
 <ul><li>подключитесь к порту (<code>/dev/ttyACM0</code> в Linux или <code>COMx</code> в Windows);</li><li>установите скорость <code>115200</code>;</li><li>отправьте символ <code>#</code>.</li></ul>
-<h4 id="sozdanie-polnoy-rezervnoy-kopii" class="md-subheading">Создание полной резервной копии</h4>
+<h4 id="shag-2-sozdanie-polnoy-rezervnoy-kopii" class="md-subheading">Шаг 2. Создание полной резервной копии</h4>
 <p>Перед любыми изменениями сохраните состояние:</p>
 <pre class="cli-block"><code>status
 version
@@ -123,7 +123,7 @@ resource show
 timer show</code></pre>
 <p>Сохраните вывод в файл — это даст:</p>
 <ul><li>версию и сборку;</li><li>список изменённых параметров;</li><li>назначения ресурсов;</li><li>конфигурацию таймеров.</li></ul>
-<h4 id="prosmotr-i-izmenenie-parametrov" class="md-subheading">Просмотр и изменение параметров</h4>
+<h4 id="shag-3-prosmotr-i-izmenenie-parametrov" class="md-subheading">Шаг 3. Просмотр и изменение параметров</h4>
 <p>Просмотр:</p>
 <pre class="cli-block"><code>get gyro_
 get acc
@@ -139,28 +139,28 @@ set gyro_lpf2_static_hz = 300
 set dterm_lpf2_static_hz = 150
 batch end
 save</code></pre>
-<h4 id="remapping-motorov-polnyy-primer" class="md-subheading">Ремаппинг моторов: полный пример</h4>
+<h4 id="shag-4-remapping-motorov-polnyy-primer" class="md-subheading">Шаг 4. Ремаппинг моторов: полный пример</h4>
 <p>Сценарий: поворот FC на 90° по часовой стрелке без изменения ориентации в прошивке.</p>
-<p>Шаг 1. Проверить текущие назначения:</p>
+<p>Шаг 4.1. Проверить текущие назначения:</p>
 <pre class="cli-block"><code>resource show</code></pre>
 <p>Пример вывода:</p>
 <pre class="cli-block"><code>A06: MOTOR 1
 A07: MOTOR 2
 A11: MOTOR 3
 A12: MOTOR 4</code></pre>
-<p>Шаг 2. Текущая схема:</p>
+<p>Шаг 4.2. Текущая схема:</p>
 <pre class="cli-block"><code>         FRONT
 4 (A12)        2 (A07)
 
 3 (A11)        1 (A06)
          BACK</code></pre>
-<p>Шаг 3. После поворота FC целевая схема:</p>
+<p>Шаг 4.3. После поворота FC целевая схема:</p>
 <pre class="cli-block"><code>         FRONT
 3 (A11)        4 (A12)
 
 1 (A06)        2 (A07)
          BACK</code></pre>
-<p>Шаг 4. Назначить новые соответствия:</p>
+<p>Шаг 4.4. Назначить новые соответствия:</p>
 <pre class="cli-block"><code>resource MOTOR 1 none
 resource MOTOR 2 none
 resource MOTOR 3 none
@@ -172,10 +172,10 @@ resource MOTOR 4 A11
 save</code></pre>
 <p>После <code>save</code> контроллер перезагрузится с новой схемой. Затем, пропы сняты и АКБ подключена, проверь порядок и направление моторов во вкладке Motors до любого полёта: неверная перестановка переворачивает аппарат на взлёте.</p>
 <p><strong>Упражнение без железа: тот же аппарат, другие повороты.</strong> Исходные назначения те же: <code>A06</code> — MOTOR 1, <code>A07</code> — MOTOR 2, <code>A11</code> — MOTOR 3, <code>A12</code> — MOTOR 4. Номер мотора привязан к месту на раме (схема шага 2): 1 — задний правый, 2 — передний правый, 3 — задний левый, 4 — передний левый. На бумаге составьте блок <code>resource</code> для двух других установок платы: (а) FC повёрнут на 90° <strong>против</strong> часовой стрелки; (б) FC повёрнут на 180°. Приём тот же, что в шагах 2–4: нарисовать, на какое место рамы уехал каждый пад, и назначить паду номер мотора этого места.</p>
-<p>Затем найдите четыре ошибки в последовательности из таблицы. Её автор решал ту же задачу, что и шаги 1–4 (поворот на 90° по часовой стрелке), и закончил бэкапом (учебный пример, собран вручную):</p>
+<p>Затем найдите четыре ошибки в последовательности из таблицы. Её автор решал ту же задачу, что и шаги 4.1–4.4 (поворот на 90° по часовой стрелке), и закончил бэкапом (учебный пример, собран вручную):</p>
 <div class="table-wrap md-table-wrap" tabindex="0"><table class="md-table"><thead><tr><th>№</th><th>Что введено в CLI</th></tr></thead><tbody><tr><td data-label="№">1</td><td data-label="Что введено в CLI"><code>resource MOTOR 1 A07</code></td></tr><tr><td data-label="№">2</td><td data-label="Что введено в CLI"><code>resource MOTOR 2 A12</code></td></tr><tr><td data-label="№">3</td><td data-label="Что введено в CLI"><code>resource MOTOR 3 A06</code></td></tr><tr><td data-label="№">4</td><td data-label="Что введено в CLI"><code>resource MOTOR 4 A12</code></td></tr><tr><td data-label="№">5</td><td data-label="Что введено в CLI"><code>diff</code> — вывод сохранён в файл как бэкап</td></tr></tbody></table></div>
 <p>И последнее: по таблице «Области <code>diff</code>/<code>dump</code> и флаги» запишите, сколько PID-профилей и сколько рейт-профилей попадёт в файл после <code>diff</code>, <code>diff all</code>, <code>diff profile</code> и <code>diff hardware</code>.</p>
-<h4 id="proverka-build-optsiy-cherez-build-key" class="md-subheading">Проверка build-опций через BUILD KEY</h4>
+<h4 id="shag-5-proverka-build-optsiy-cherez-build-key" class="md-subheading">Шаг 5. Проверка build-опций через BUILD KEY</h4>
 <pre class="cli-block"><code>status</code></pre>
 <p>Далее откройте:</p>
 <pre class="cli-block"><code>https://build.betaflight.com/api/builds/&lt;BUILD_KEY&gt;/json</code></pre>
@@ -190,12 +190,12 @@ save</code></pre>
   &quot;USE_TELEMETRY&quot;,
   &quot;USE_VTX&quot;
 ]</code></pre>
-<h4 id="vosstanovlenie-konfiguratsii-iz-bekapa" class="md-subheading">Восстановление конфигурации из бэкапа</h4>
+<h4 id="shag-6-vosstanovlenie-konfiguratsii-iz-bekapa" class="md-subheading">Шаг 6. Восстановление конфигурации из бэкапа</h4>
 <ol><li>Выполните сброс:</li></ol>
 <pre class="cli-block"><code>defaults</code></pre>
 <ol><li>После перезагрузки снова войдите в CLI.</li><li>Вставьте команды из бэкапа частями (не одним огромным блоком).</li><li>Проверьте критичные параметры для вашей версии прошивки.</li><li>Выполните <code>save</code>.</li></ol>
 <p>Самопроверка: лабораторная выполнена, когда:</p>
-<ul><li>блок для поворота на 90° против часовой стрелки даёт <code>MOTOR 1 A11</code>, <code>MOTOR 2 A06</code>, <code>MOTOR 3 A12</code>, <code>MOTOR 4 A07</code>;</li><li>блок для 180° даёт <code>MOTOR 1 A12</code>, <code>MOTOR 2 A11</code>, <code>MOTOR 3 A07</code>, <code>MOTOR 4 A06</code>;</li><li>в каждом блоке 9 строк, как в шаге 4: четыре <code>resource MOTOR N none</code>, четыре назначения, <code>save</code>; каждый из четырёх падов встречается в назначениях ровно один раз;</li><li>в последовательности из таблицы найдены ровно четыре ошибки, и для каждой записано следствие (эталон ниже);</li><li>по профилям получилось: <code>diff</code> — 1 PID и 1 рейт; <code>diff all</code> — 4 и 4; <code>diff profile</code> — 1 и 0; <code>diff hardware</code> — 0 и 0.</li></ul>
+<ul><li>блок для поворота на 90° против часовой стрелки даёт <code>MOTOR 1 A11</code>, <code>MOTOR 2 A06</code>, <code>MOTOR 3 A12</code>, <code>MOTOR 4 A07</code>;</li><li>блок для 180° даёт <code>MOTOR 1 A12</code>, <code>MOTOR 2 A11</code>, <code>MOTOR 3 A07</code>, <code>MOTOR 4 A06</code>;</li><li>в каждом блоке 9 строк, как в шаге 4.4: четыре <code>resource MOTOR N none</code>, четыре назначения, <code>save</code>; каждый из четырёх падов встречается в назначениях ровно один раз;</li><li>в последовательности из таблицы найдены ровно четыре ошибки, и для каждой записано следствие (эталон ниже);</li><li>по профилям получилось: <code>diff</code> — 1 PID и 1 рейт; <code>diff all</code> — 4 и 4; <code>diff profile</code> — 1 и 0; <code>diff hardware</code> — 0 и 0.</li></ul>
 <p><strong>Эталон для самопроверки.</strong> Проверка поворотов без подсказки: после 180° каждый мотор получает пад диагонального соседа (1 ↔ 4, 2 ↔ 3), а поворот на 90° против часовой, применённый к собственному результату ещё раз, обязан дать блок для 180°. Четыре ошибки таблицы: нет строк <code>resource MOTOR N none</code> перед назначениями — при вводе появятся сообщения <code>also used by MOTOR</code>; в строке 4 пад <code>A12</code> назначен второй раз, а <code>A11</code> не назначен никому (должно быть <code>resource MOTOR 4 A11</code>); нет <code>save</code> — после перезагрузки схема останется старой; бэкап снят <code>diff</code> без <code>all</code> — в файле один PID-профиль и один рейт-профиль из четырёх. Частые неверные ответы: в задании (а) получился блок шага 4 (<code>A07</code>, <code>A12</code>, <code>A06</code>, <code>A11</code>) — плата повёрнута по часовой стрелке, а не против; в задании (б) получилось <code>A07</code>, <code>A06</code>, <code>A12</code>, <code>A11</code> — это зеркало «перед ↔ зад», а не поворот: левый и правый борт остались на месте; в ответе про <code>diff hardware</code> записаны профили — эта область содержит только resource, timer, dma, feature, serial и «железные» <code>set</code>.</p>
 
 <h2 id="diagnostika">Диагностика</h2>

@@ -27,12 +27,12 @@ a finished step is still ticked there.
 
 | # | Step | From | Why now |
 |---|---|---|---|
-| 1 | Step headings for the other labs without `### Шаг N`: bf-blackbox, bf-cli, bf-intro, bf-pid-reg-in-bf, f-fc-sensors, f-motors-esc, f-physics, f-power, f-safety, link-elrs, link-vtx (same method as docs/audit/reviews/2026-12-05-selfcheck-steps.md); then add a `check_labs.py` rule: a practice section has step headings and a self-check line | lab-card findings | found while fixing the first seven |
-| 2 | Slot 39: progress statuses, design only (studied, performed, verified, credited): data model, migration of local progress, Supabase schema effect, written to `docs/` | slot 39 | |
-| 3 | Slot 40: implement the four statuses; a lab is credited only from a grader result or entered pass criteria | slot 40 | |
-| 4 | Slot 41: tests for the statuses (e2e, migration, export/import) | slot 41 | |
-| 5 | Slot 42: block control tests, specification | slot 42 | |
-| 6 | Slot 43: find-the-error and config-check items, Betaflight and INAV | slot 43 | |
+| 1 | Slot 39: progress statuses, design only (studied, performed, verified, credited): data model, migration of local progress, Supabase schema effect, written to `docs/` | slot 39 | |
+| 2 | Slot 40: implement the four statuses; a lab is credited only from a grader result or entered pass criteria | slot 40 | |
+| 3 | Slot 41: tests for the statuses (e2e, migration, export/import) | slot 41 | |
+| 4 | Slot 42: block control tests, specification | slot 42 | |
+| 5 | Slot 43: find-the-error and config-check items, Betaflight and INAV | slot 43 | |
+| 6 | Slot 44: find-the-error and config-check items, ArduPilot and PX4 (parameter files) | slot 44 | |
 
 Then: slot 44 onward; the ROS 2 square nodes' field mode against SITL inside the course Docker image (needs DDS and SITL in one job; the FSM and source guards are tested in CI); Liu 2018 and Tattu sources, and four links (OpenCV calib3d 5.x → 4.x, QGC video settings Stable_V5.0 → master, FETtec spike-absorber article, WMO 35713 → community.wmo.int/volume-i1) when Alex can answer fetch prompts: each replacement must be opened before it goes in.
 
@@ -51,6 +51,7 @@ Then: slot 44 onward; the ROS 2 square nodes' field mode against SITL inside the
 
 | When (UTC) | After | Change and reason |
 |---|---|---|
+| 2026-12-05 22:25 | step headings for 11 labs, check rule | 11 labs got `### Шаг N.` / `### Step N.` headings and rewritten Steps fields (inner sub-steps renamed 4.1–4.4 in bf-cli, parts 1–2 in bf-pid-reg-in-bf); 10 labs had the self-check sentence inline and now have it on its own line. `check_labs.py` now fails a practice without step headings (same numbers RU/EN) or the self-check line; all 176 pass. Week-2 statuses next. |
 | 2026-12-05 22:05 | midnight audit | Report `docs/daily/2026-12-05.md`: 57 commits, slots 25–38 (26 partial), about eight days ahead, 0 open Critical/High. Standing lesson: every drafted batch gets an independent check, and repeated patterns become check rules. Queue order unchanged. |
 | 2026-12-05 21:40 | self-check lines and step headings | 13 labs got a self-check line and their cards point to it; 7 labs got step headings. The agent found 11 more labs without step headings: row 1, followed by a check rule so it does not recur. Week-2 statuses after that. |
 | 2026-12-05 20:50 | A-090 part B | 63 cards: 47 with findings, 75 fixes including the four single-stage cards; with part A, 131 fixes in 85 lessons. Every lab card now names every stage's safety rules and the hardware acceptance. Next: the self-check lines and step headings the cards exposed, then week-2 statuses. |
@@ -62,4 +63,3 @@ Then: slot 44 onward; the ROS 2 square nodes' field mode against SITL inside the
 | 2026-12-05 14:40 | slot 33 (ArduPilot lab cards) | 24 cards, numbers checked; two drafts carried meta-text about missing step headings, removed before insertion (brief tightened for the next sections). 93/176. PX4 and ROS 2 next. |
 | 2026-12-05 13:40 | slot 32 (INAV and link lab cards) | 23 cards, numbers and code spans checked; 69/176. Two more labs without a self-check line (inav-intro, inav-missions) and one without numbered steps (link-protocols) join the slot 37 row. ArduPilot next. |
 | 2026-12-05 12:30 | slot 31 (Betaflight lab cards) | 23 cards, numbers checked; 46/176 meet the standard. bf-pid has no self-check line (its card points to step 4); a step to add self-check lines where missing enters as row 6. INAV and link next. |
-| 2026-12-05 11:40 | slot 30 (foundation lab cards) | 23 cards in RU and EN from the labs' own text, numbers checked by script (card vs lesson, RU vs EN); rendered and checked at 1280/360 px. 23/176 meet the standard. Same pipeline for Betaflight next. |

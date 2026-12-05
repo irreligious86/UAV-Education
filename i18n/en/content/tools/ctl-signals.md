@@ -19,7 +19,7 @@ related:
 next:
   - bf-blackbox
 source: content/tools/ctl-signals.md
-source_hash: c8f5f190d147
+source_hash: 637177790973
 ---
 
 ## summary
@@ -103,7 +103,9 @@ Take `eRPM[0..3]` at 5 moments in time, compute f₁ = eRPM·100/(poles/2)/60 (t
 Find a horizontal peak. If there is one: frequency, width, amplitude; relate it to the mechanics (the "Frame and vibration" module). If not, make sure all peaks are sloped.
 
 ### Step 4. The filter, numerically
-Model a 100 Hz PT1 and a 250 Hz notch with Q=5 in Python (`scipy.signal.butter`/`iirnotch`), plot the magnitude response and group delay; apply them to gyro data from the log (`lfilter`) and plot the spectrum before/after. Self-check: the lab is done when the step 0 code on synthetic data prints `peaks (Hz): [179, 218, 500]`, the motor lines on the spectrogram are sloped and the 180 Hz line is horizontal; the f₁ = eRPM·100/(poles/2)/60 dots at five moments land on the sloped lines of the log spectrogram and 2f₁ is found; the horizontal peak is described by frequency, width and amplitude, or you have noted that all peaks are sloped; the magnitude response and group delay of the 100 Hz PT1 and the 250 Hz Q=5 notch are plotted, and the gyro spectrum after the filters is lower than the original around 250 Hz and above 100 Hz.
+Model a 100 Hz PT1 and a 250 Hz notch with Q=5 in Python (`scipy.signal.butter`/`iirnotch`), plot the magnitude response and group delay; apply them to gyro data from the log (`lfilter`) and plot the spectrum before/after.
+
+Self-check: the lab is done when the step 0 code on synthetic data prints `peaks (Hz): [179, 218, 500]`, the motor lines on the spectrogram are sloped and the 180 Hz line is horizontal; the f₁ = eRPM·100/(poles/2)/60 dots at five moments land on the sloped lines of the log spectrogram and 2f₁ is found; the horizontal peak is described by frequency, width and amplitude, or you have noted that all peaks are sloped; the magnitude response and group delay of the 100 Hz PT1 and the 250 Hz Q=5 notch are plotted, and the gyro spectrum after the filters is lower than the original around 250 Hz and above 100 Hz.
 
 **Reference answer for self-check.** Correct result: the sloped lines follow the RPM (motors), the horizontal ones do not depend on RPM (frame resonance). Typical wrong results: (1) on synthetic data the peaks are not where expected: the bug is in the code, not in the drone; (2) the f₁ dots are off the lines by the same factor every time: the eRPM conversion used the wrong number of poles, or the raw eRPM was not multiplied by 100 (a factor of exactly 100).
 

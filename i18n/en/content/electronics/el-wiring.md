@@ -16,7 +16,7 @@ related:
 next:
   - el-emi
 source: content/electronics/el-wiring.md
-source_hash: aefe85caaba6
+source_hash: 961745e27a62
 ---
 
 ## summary
@@ -127,7 +127,9 @@ A multimeter cannot measure fractions of a milliohm, but a current plus a milliv
 R = U / I. Example: 1.2 mV at 5 A → 0.24 mΩ, good. 8 mV → 1.6 mΩ, redo it: at 50 A that is 4 W in the connector. Measure three connections: your best joint, an old connector from the parts box, and a deliberately bad (cold) joint, and record a table.
 
 ### Step 4. Routing and securing
-Photos of the build from above and below: nothing in the prop zone, no contact with sharp edges, harnesses not under tension. Self-check: the lab is done when the power joint has been tested under load (after a flight or under a 20–30 A bench load: to the touch or on a thermal camera the connection is no warmer than the wire 3–5 cm from it; a warm connector with cold wires is a candidate for replacement) and measured by the voltage-drop method: less than 5 mV across the connection at 5 A, i.e. R = U / I below 1 mΩ (fractions of a milliohm; 1 mΩ at 50 A is already 2.5 W in one spot), the power wire gauge is justified by a calculation of the drop and heating at peak current, and the harness is secured 3–5 cm from the joint and not under tension.
+Photos of the build from above and below: nothing in the prop zone, no contact with sharp edges, harnesses not under tension.
+
+Self-check: the lab is done when the power joint has been tested under load (after a flight or under a 20–30 A bench load: to the touch or on a thermal camera the connection is no warmer than the wire 3–5 cm from it; a warm connector with cold wires is a candidate for replacement) and measured by the voltage-drop method: less than 5 mV across the connection at 5 A, i.e. R = U / I below 1 mΩ (fractions of a milliohm; 1 mΩ at 50 A is already 2.5 W in one spot), the power wire gauge is justified by a calculation of the drop and heating at peak current, and the harness is secured 3–5 cm from the joint and not under tension.
 
 **Reference answer for self-check.** A good power connection is a fraction of a milliohm: 1.2 mV at 5 A → 0.24 mΩ; 8 mV → 1.6 mΩ means redo it. In the table of three connections the best joint gives the lowest R and the deliberately cold one the highest (a bad joint or an old connector is 1–5 mΩ). Check the gauge calculation against the worked example: a 0.3 m loop of 14 AWG at 60 A is 2.5 mΩ, 0.15 V and 9 W; 18 AWG is 0.38 V and 23 W. The cross-section of the practice joint: the solder filled the whole section without voids. Common wrong results: all three connections showed almost the same value, because the probes were not right at the connection and you measured the wire, not the contact; a cold joint is electrically "no worse" than a good one: it conducts today and breaks from vibration tomorrow, so the measurement does not replace the pull test.
 

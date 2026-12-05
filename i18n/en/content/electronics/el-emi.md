@@ -18,7 +18,7 @@ related:
 next:
   - rf-antennas
 source: content/electronics/el-emi.md
-source_hash: 57c868c1d01d
+source_hash: 501cf4a96a42
 ---
 
 ## summary
@@ -110,7 +110,9 @@ print(f"|B| at rest {b[cur < 2].mean():.0f} mGauss, slope {k:.2f} mGauss/A, "
 5 minutes on the ground: NSats and HDOP with everything off except FC+GPS → +VTX → +companion → +camera. Props off: the flight battery is connected and the aircraft can be armed. The VTX antenna is fitted before the VTX is powered. Make a table. The culprit is the one at which NSats drops by ≥ 2 or HDOP rises noticeably. If you have u-center: the same steps, but record the average C/N0 over the visible satellites; the difference shows up already at 3–5 dB.
 
 ### Step 4. Fix and repeat
-Apply one remedy (separation, shield, ferrite), repeat the measurement, record the difference. Self-check: the lab is done when the source has been found by measurement (compass: interference as a percentage of |B| on the ground; GPS: a drop in NSats of ≥ 2 or in average C/N0 of 3–5 dB when a specific load is switched on), and after the fix the same measurement under the same conditions gave a smaller number, with both numbers recorded side by side.
+Apply one remedy (separation, shield, ferrite), repeat the measurement, record the difference.
+
+Self-check: the lab is done when the source has been found by measurement (compass: interference as a percentage of |B| on the ground; GPS: a drop in NSats of ≥ 2 or in average C/N0 of 3–5 dB when a specific load is switched on), and after the fix the same measurement under the same conditions gave a smaller number, with both numbers recorded side by side.
 
 **Reference answer for self-check.** The step 2 script prints three numbers: |B| at rest, the slope in mGauss/A and the interference in percent at maximum current. A usable result is interference below 30 % of the field; 31–60 % is the gray zone, separate if you can; above 60 % the compass has to be moved, and compensation will not save it. Check the order of magnitude against the worked example: a single wire with 60 A at 10 cm gives 120 µT with the Earth's field at ~50 µT, a twisted pair at the same distance gives 3.6 µT, so twisting and separation should change the number several times over, not by a few percent. Common wrong results: |B| at rest came out as NaN, meaning the log has no segment with current below 2 A (you need a recording on the ground before takeoff); in step 3 a load was named the "culprit" although C/N0 dropped for only some of the satellites: onboard interference lowers the C/N0 of all satellites at once, and anything else is the sky.
 

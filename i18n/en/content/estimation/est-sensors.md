@@ -19,7 +19,7 @@ related:
 next:
   - est-attitude
 source: content/estimation/est-sensors.md
-source_hash: b69717d182c5
+source_hash: 3ce37f6b35dc
 ---
 
 ## summary
@@ -108,7 +108,9 @@ The same log right after powering a cold board and after 10 minutes of warm-up: 
 6-position through Mission Planner / QGC (ArduPilot), or level + calibration in Betaflight. Check: level (a spirit level on the frame!) gives `AHRS` roll/pitch ≤ 0.5°; on its side, 90 ± 1°.
 
 ### Step 4. Compass: hard iron
-Before calibration: record `MAG.MagX/Y/Z` during a slow 360° rotation while level → a circle on the MagX–MagY plot; the center of the circle is the hard-iron offset. After calibration `COMPASS_OFS_*` should roughly match the center you found. Record the field magnitude |B|: it should be constant ±5% at any orientation. Self-check: the lab is done when the IMU passport records, within the expected values: gyro |bias| < 0.1 °/s and std 0.05–0.3 °/s on each axis, a mean shift after warm-up of no more than 0.2 °/s, a horizon after accelerometer calibration of ≤ 0.5° and 90 ± 1° on the side, the center of the MagX–MagY circle roughly matching `COMPASS_OFS_*`, and a field magnitude |B| constant within ±5% during rotation.
+Before calibration: record `MAG.MagX/Y/Z` during a slow 360° rotation while level → a circle on the MagX–MagY plot; the center of the circle is the hard-iron offset. After calibration `COMPASS_OFS_*` should roughly match the center you found. Record the field magnitude |B|: it should be constant ±5% at any orientation.
+
+Self-check: the lab is done when the IMU passport records, within the expected values: gyro |bias| < 0.1 °/s and std 0.05–0.3 °/s on each axis, a mean shift after warm-up of no more than 0.2 °/s, a horizon after accelerometer calibration of ≤ 0.5° and 90 ± 1° on the side, the center of the MagX–MagY circle roughly matching `COMPASS_OFS_*`, and a field magnitude |B| constant within ±5% during rotation.
 
 **Reference for the self-check.** Before calibration the MagX–MagY circle is shifted from the origin; that is the hard iron; after calibration its center is near zero. Common wrong results: a gyro bias of several °/s is the "out of the box" value, meaning the zero calibration at power-on did not happen; a 1–3° horizon error means the accelerometer bias is not calibrated or the level was not resting on the frame; an ellipse instead of a circle with |B| wandering by more than ±5% is soft iron or current interference, which an offset alone does not fix; a mean shift after warm-up above 0.2 °/s is temperature drift (0.005–0.05 °/s per °C over a 20 °C warm-up), and you need temperature calibration or heating.
 

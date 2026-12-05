@@ -19,7 +19,7 @@ related:
 next:
   - nav-resilience
 source: content/estimation/est-alt-sources.md
-source_hash: 35f0a1d9d9ef
+source_hash: 0ebe059b8f4e
 ---
 
 ## summary
@@ -102,7 +102,9 @@ Connect it, set `RNGFND1_*`, and check that the GCS shows `RNGFND1_GNDCLR` while
 ArduPilot SITL `--add-param-file` with: `SIM_GPS1_ENABLE = 0` (before 4.7, `SIM_GPS_DISABLE = 1`), `FLOW_TYPE = 10` (SITL), `RNGFND1_TYPE = 100` (SITL), `EK3_SRC1_POSXY = 0`, `EK3_SRC1_VELXY = 5`, `EK3_SRC1_POSZ = 2`, `EK3_SRC1_YAW = 1`. Take off in Loiter, hold position for 60 s, then move with the sticks: record the position drift (`XKF1.PN/PE`). Repeat with `SRC1_POSZ = 1` to see the altitude difference.
 
 ### Step 4. Bench/flight
-With a real flow sensor and rangefinder: hold in Loiter without GPS over a textured floor at 1–1.5 m, with a spotter and a net or tether; everyone outside the net, or nobody within 15 m (30 m for 7″ and larger); the pilot keeps a finger on the AltHold switch; abort: switch to AltHold and land on a drift over 1 m, wobbling or an EKF variance message (as in `nav-indoor`). Self-check: the lab is done when the rangefinder shows a value equal to `RNGFND1_GNDCLR` in the GCS while landed, the hold without GPS is recorded as a number (the `XKF1.PN/PE` drift over 60 s in Loiter with `SRC1_POSZ = 2` and with `SRC1_POSZ = 1`), and every `EK3_SRC1_*` you set matches the row of the scenario table for your case.
+With a real flow sensor and rangefinder: hold in Loiter without GPS over a textured floor at 1–1.5 m, with a spotter and a net or tether; everyone outside the net, or nobody within 15 m (30 m for 7″ and larger); the pilot keeps a finger on the AltHold switch; abort: switch to AltHold and land on a drift over 1 m, wobbling or an EKF variance message (as in `nav-indoor`).
+
+Self-check: the lab is done when the rangefinder shows a value equal to `RNGFND1_GNDCLR` in the GCS while landed, the hold without GPS is recorded as a number (the `XKF1.PN/PE` drift over 60 s in Loiter with `SRC1_POSZ = 2` and with `SRC1_POSZ = 1`), and every `EK3_SRC1_*` you set matches the row of the scenario table for your case.
 
 **Reference for the self-check.** Baro: over 10 minutes on the ground `BARO.Alt` drifts by meters from warm-up; on takeoff near the ground you see prop wash, a false −1…−3 m that is absent from `RFND.Dist`; unfiltered baro noise in flight is 0.2–0.5 m RMS. The no-GPS set for indoors over a textured floor: POSXY 0, VELXY 5, POSZ 2, YAW 1 (or 0 if the compass is wrong indoors). Common wrong results: Loiter will not engage and you get "PreArm: Need Position Estimate", which means the EKF has neither GPS nor flow (check `FLOW_TYPE` and `EK3_SRC1_VELXY = 5`); flow works but the position wanders off, which means there is no height from the rangefinder (v = (flow − ω) × h) or the surface has no texture; `RFND.Dist` jumps over grass, which is the rangefinder honestly seeing "terrain", not a sensor fault.
 

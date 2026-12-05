@@ -42,7 +42,7 @@ related:
 next:
   - bf-custom
 source: content/betaflight/bf-blackbox.md
-source_hash: 4b79b3124dac
+source_hash: 1965d67ddfa3
 ---
 
 ## summary
@@ -157,14 +157,14 @@ In the log `motor[2]` is 8% above the others in hover and `eRPM[2]` is lower —
 > - **Goal:** calculate the log rate, the time to fill the flash and the frame contents, assign spectrum peaks to bands and run the course grader on synthetic logs and, with hardware, on your own
 > - **Equipment and software:** Python 3 and `numpy`, the grader in `examples/blackbox-grader/`, Blackbox Explorer, PIDscope; for hardware — an FC with flash or SD, ESCs with Bidirectional DShot
 > - **Input data:** PID rates and `blackbox_sample_rate`, flash sizes of 16, 8 and 2 MB; peaks at 15, 60, 180 and 320 Hz; `make_bf_fixture.py` synthetic logs (`good`, `noisy`, `imbalanced`, `saturated`, `no_rpm`)
-> - **Steps:** part 1 (1–5) — paper calculation; part 2 — the grader on synthetic data; hardware: the `E = 0%` check — bench without props, recording a log with maneuvers — field, analysis in Blackbox Explorer
+> - **Steps:** 1 — preparing the FC and the logging settings; 2 — recording a log with maneuvers — field; 3–4 — analysis in Blackbox Explorer and PIDscope; 5 — filter tuning, with the `E = 0%` check — bench without props; 6 — the grader on your own log; 7 — without hardware: part 1 (1–5) — paper calculation, part 2 — the grader on synthetic data
 > - **Expected result:** rate, flash-time and frame-value calculations; the `imbalanced` prediction written before the run; grader output on five logs; your own log with `RESULT: PASS` or analysed `[FAIL]` lines
 > - **Pass criteria:** log rates 1000, 2000 and 1600 Hz; 16 MB — 273, 205 and 164 s; a 40-value frame, 33 after disabling `acc` and `rc`; grader: one PASS, four FAIL; hardware — your own log gives `RESULT: PASS`, or every `[FAIL]` line has its value, limit and cause written down; in full in the self-check at the end
 > - **Typical errors:** 41 or 48 values — yaw `axisD` or the `debug` fields counted; flash time 60 times too long — seconds written as minutes; the grader exits with an import error — `numpy` is not installed
 > - **Safety:** calculation and grader — no hardware, no physical risk; the `E = 0%` check on the bench — props off, battery connected; fly only after a first hover, nobody within 30 m, sharp maneuvers at least 15 m up; on oscillation, desync or a motor too hot to hold for 5 s — land, disarm, go back to the last working setting
 
 
-### Preparing the hardware and software
+### Step 1. Preparing the hardware and software
 
 Hardware:
 - an FC with flash or an SD slot,
@@ -177,7 +177,7 @@ Setup:
 - for noise analysis leave the `gyroUnfilt` field enabled (in 4.5 — either that or `debug_mode = GYRO_SCALED`; 2025.12 does not have this mode),
 - enable the RPM filter.
 
-### Recording a log and the maneuvers
+### Step 2. Recording a log and the maneuvers
 
 Blackbox normally starts on arming and stops on disarming. Only after a first hover (`bf-setup-scratch`, item 13). Open area, nobody within 30 m, at least 15 m up for sharp inputs, punch-outs and drops. Land and disarm, and go back to the last working setting, if you hear oscillation, a motor stutters (desync), or a motor is too hot to hold a finger on for 5 s after landing. For a good analysis, fly:
 - a hover and straight-and-level flight,
@@ -186,7 +186,7 @@ Blackbox normally starts on arming and stops on disarming. Only after a first ho
 - throttle pumps,
 - sharp turns (a propwash check).
 
-### Working with Blackbox Explorer
+### Step 3. Working with Blackbox Explorer
 
 1. Download the `.bbl` (Mass Storage Mode).
 2. Open the log in Blackbox Explorer.
@@ -194,14 +194,14 @@ Blackbox normally starts on arming and stops on disarming. Only after a first ho
 4. For analysis select `Gyro`, `Setpoint`, `P/I/D`, `Motor`, `Debug`.
 5. Use `I/O` to mark sections of equal length.
 
-### PIDscope (formerly PIDtoolbox)
+### Step 4. PIDscope (formerly PIDtoolbox)
 
 Since 2024 PIDtoolbox has been distributed as a paid subscription product; the open-source continuation is **PIDscope** (GPL-3.0, runs in the free GNU Octave, supports Betaflight 4.x and 2025.12 logs). It is useful for:
 - estimating filter delay,
 - comparing spectra in dB,
 - step response analysis.
 
-### Step-by-step filter tuning
+### Step 5. Step-by-step filter tuning
 
 1. Record a log with the `gyroUnfilt` field (in 4.5 — `debug_mode = GYRO_SCALED` also works) and a `throttle sweep`.
 2. Assess the spectrum:
@@ -212,10 +212,10 @@ Since 2024 PIDtoolbox has been distributed as a paid subscription product; the o
 4. Set the lowpass from the result of the spectrum.
 5. Make changes iteratively: one parameter -> a new log -> a comparison.
 
-### Automatic log check
+### Step 6. Automatic log check
 Decode the log with `blackbox_decode` and run the course grader: `python examples/blackbox-grader/check_bf_log.py LOG.01.csv --lab all --motor-range <motorOutput from the log header>`. It prints PASS/FAIL for every check (tracking, motors) with the value, the threshold and an explanation; the thresholds are reference values for a 5", and they can be overridden with `--set` if you write down the reason. You can practice on synthetic data before using your own logs: `python examples/blackbox-grader/make_bf_fixture.py noisy.csv --kind noisy` (or `sluggish`, `oscillating`, `saturated`, `imbalanced`, `no_rpm`).
 
-### An exercise without hardware: rate, flash and a grader run
+### Step 7. An exercise without hardware: rate, flash and a grader run
 You do not need a log of your own for this: the first part is arithmetic from the section “Recording parameters”, the second is running the course grader on synthetic logs with a defect known in advance.
 
 **Part 1. Calculation.**

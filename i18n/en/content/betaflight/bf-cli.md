@@ -35,7 +35,7 @@ related:
 next:
   - bf-custom
 source: content/betaflight/bf-cli.md
-source_hash: 5087a3cc64b3
+source_hash: 1ea7c3ef9fa7
 ---
 
 ## summary
@@ -213,14 +213,14 @@ An F405 board, the M2 pad came off. `resource show all` — the free timer pads:
 > - **Goal:** make a full backup through the CLI, remap the motors with `resource` commands for a rotated FC, write the blocks for other rotations on paper and find the errors in someone else's sequence
 > - **Equipment and software:** an FC over USB, Betaflight App (for 4.5 — Configurator 10.10) or a terminal at `115200`; for the exercise — paper only
 > - **Input data:** assignments `A06` — MOTOR 1, `A07` — MOTOR 2, `A11` — MOTOR 3, `A12` — MOTOR 4; a five-row table with errors; the `diff`/`dump` scopes table
-> - **Steps:** CLI access, backup, `get`/`set`, remapping (steps 1–4) — on the board over USB, the motor check — bench without props; the exercise without hardware — paper (90° counterclockwise and 180° rotations, errors, profiles)
+> - **Steps:** 1–4 — CLI access, backup, `get`/`set`, remapping (4.1–4.4) — on the board over USB, the motor check — bench without props; the exercise without hardware in step 4 — paper (90° counterclockwise and 180° rotations, errors, profiles); 5–6 — the BUILD KEY and restoring from the backup — on the board over USB
 > - **Expected result:** a backup file (`diff all`, `resource show`, `timer show`); two `resource` blocks on paper; four errors found with their consequences; the profile counts for four kinds of `diff`
 > - **Pass criteria:** 90° counterclockwise — `MOTOR 1 A11`, 180° — `MOTOR 1 A12`; 9 lines in each block, each pad exactly once; exactly four errors; `diff all` — 4 and 4 profiles; in full in the self-check at the end
 > - **Typical errors:** assignments without a prior `resource MOTOR N none` — `also used by MOTOR` errors; a clockwise rotation instead of counterclockwise; a front ↔ rear mirror instead of a rotation; a `diff` backup without `all` — profiles are lost
 > - **Safety:** the exercise — no hardware, no physical risk; after remapping check motor order and direction in the Motors tab with props off before any flight — a wrong remap flips the aircraft on takeoff
 
 
-### Getting to the CLI
+### Step 1. Getting to the CLI
 
 1. Connect the flight controller over USB and open Betaflight App (for 4.5 — Configurator 10.10).
 2. Go to the CLI tab.
@@ -231,7 +231,7 @@ The alternative through a terminal:
 - set the baud rate to `115200`;
 - send the `#` character.
 
-### Making a full backup
+### Step 2. Making a full backup
 
 Before any changes, save the state:
 
@@ -249,7 +249,7 @@ Save the output to a file — it gives you:
 - the resource assignments;
 - the timer configuration.
 
-### Viewing and changing settings
+### Step 3. Viewing and changing settings
 
 Viewing:
 
@@ -278,11 +278,11 @@ batch end
 save
 ```
 
-### Motor remapping: a complete example
+### Step 4. Motor remapping: a complete example
 
 The scenario: the FC is rotated 90° clockwise without changing the orientation in the firmware.
 
-Step 1. Check the current assignments:
+Step 4.1. Check the current assignments:
 
 ```text
 resource show
@@ -297,7 +297,7 @@ A11: MOTOR 3
 A12: MOTOR 4
 ```
 
-Step 2. The current layout:
+Step 4.2. The current layout:
 
 ```text
          FRONT
@@ -307,7 +307,7 @@ Step 2. The current layout:
          BACK
 ```
 
-Step 3. The target layout after rotating the FC:
+Step 4.3. The target layout after rotating the FC:
 
 ```text
          FRONT
@@ -317,7 +317,7 @@ Step 3. The target layout after rotating the FC:
          BACK
 ```
 
-Step 4. Assign the new mapping:
+Step 4.4. Assign the new mapping:
 
 ```text
 resource MOTOR 1 none
@@ -335,7 +335,7 @@ After `save` the controller reboots with the new layout. Then, props off and bat
 
 **An exercise without hardware: the same aircraft, other rotations.** The initial assignments are the same: `A06` — MOTOR 1, `A07` — MOTOR 2, `A11` — MOTOR 3, `A12` — MOTOR 4. A motor number is tied to a position on the frame (the layout in step 2): 1 — rear right, 2 — front right, 3 — rear left, 4 — front left. On paper, write the `resource` block for two other board installations: (a) the FC is rotated 90° **counterclockwise**; (b) the FC is rotated 180°. The technique is the same as in steps 2–4: draw which position on the frame each pad has moved to, and assign the pad the motor number of that position.
 
-Then find four errors in the sequence in the table. Its author was solving the same task as steps 1–4 (a 90° clockwise rotation) and finished with a backup (a training example, put together by hand):
+Then find four errors in the sequence in the table. Its author was solving the same task as steps 4.1–4.4 (a 90° clockwise rotation) and finished with a backup (a training example, put together by hand):
 
 | No. | What was entered in the CLI |
 |---|---|
@@ -347,7 +347,7 @@ Then find four errors in the sequence in the table. Its author was solving the s
 
 And lastly: using the table “`diff`/`dump` scopes and flags”, write down how many PID profiles and how many rate profiles end up in the file after `diff`, `diff all`, `diff profile` and `diff hardware`.
 
-### Checking build options with the BUILD KEY
+### Step 5. Checking build options with the BUILD KEY
 
 ```text
 status
@@ -374,7 +374,7 @@ An example of the options section:
 ]
 ```
 
-### Restoring a configuration from a backup
+### Step 6. Restoring a configuration from a backup
 
 1. Do a reset:
 
@@ -390,7 +390,7 @@ defaults
 Self-check: the lab is complete when:
 - the block for the 90° counterclockwise rotation gives `MOTOR 1 A11`, `MOTOR 2 A06`, `MOTOR 3 A12`, `MOTOR 4 A07`;
 - the block for 180° gives `MOTOR 1 A12`, `MOTOR 2 A11`, `MOTOR 3 A07`, `MOTOR 4 A06`;
-- each block has 9 lines, as in step 4: four `resource MOTOR N none` lines, four assignments, `save`; each of the four pads appears in the assignments exactly once;
+- each block has 9 lines, as in step 4.4: four `resource MOTOR N none` lines, four assignments, `save`; each of the four pads appears in the assignments exactly once;
 - exactly four errors are found in the sequence from the table, and the consequence of each is written down (the reference is below);
 - for the profiles you got: `diff` — 1 PID and 1 rate; `diff all` — 4 and 4; `diff profile` — 1 and 0; `diff hardware` — 0 and 0.
 

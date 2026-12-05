@@ -30,7 +30,7 @@ related:
 next:
   - bf-cli
 source: content/betaflight/bf-pid-reg-in-bf.md
-source_hash: c4c72bfdcc6d
+source_hash: 3d70d97c8a28
 ---
 
 ## summary
@@ -215,7 +215,7 @@ Sources: `cli/settings.c` 4.5.3 (lines 786, 851, 900, 912, 1111–1116, 1142–1
 > - **Goal:** tune P, D, I, feedforward and TPA from Blackbox logs, compute the PID terms by hand from the 2025.12 defaults and walk the throttle path in numbers, checking dynamic idle on hardware
 > - **Equipment and software:** ESCs with RPM filtering (BLHeli_32 or Bluejay), an F7/H7 FC, an SD card for Blackbox; Betaflight App 2025.12 (for 4.5 — Configurator 10.10), Blackbox Explorer; Python
 > - **Input data:** the 2025.12 roll defaults (`p_roll` = 45, `i_roll` = 80, `d_roll` = 30, `d_max_roll` = 40, `f_roll` = 120, `pidsum_limit` = 500); the 4.5.3 throttle-path formulas
-> - **Steps:** preparation and tuning steps 1–6 — flights with a log in the field; exercise 1 — paper; exercise 2 (steps 1–2) — Python; hardware: 1–2 — bench without props, 3 — a flight with a fall
+> - **Steps:** 1–2 — preparation and the setup before tuning — on the bench; 3 — tuning items 1–6 and 4 — the final flight — flights with a log in the field; 5 — exercise 1 — paper; 6 — exercise 2 (parts 1–2) — Python; 7 — hardware: 1–2 — bench without props, 3 — a flight with a fall
 > - **Expected result:** `diff all` with the final parameters; P, I, D, FF and the sum computed; answers to the four throttle-path questions; the `motorOutput:48,2047` header and a `DYN_IDLE` log
 > - **Pass criteria:** within 1 %: P = 72, I = 97.6, D = −31.8, FF = 111, sum 13.8 %; TPA 0.600 and 0.467; 28.6 %; 158 and 48; channel [3] ≥ 450; in full in the self-check at the end
 > - **Typical errors:** FF without dividing `f_roll` by 100; I = 195.2 — not multiplied by time; D with a plus sign; a 4.5 block pasted into 2025.12 — `d_min_roll` gives `INVALID NAME`; bidir DShot not working — the dynamic idle target is zeroed
@@ -225,13 +225,13 @@ Sources: `cli/settings.c` 4.5.3 (lines 786, 851, 900, 912, 1111–1116, 1142–1
 {{widget:pid-sim}}
 
 
-**Preparation**
+### Step 1. Preparation
 
 Hardware requirements: ESCs that support RPM filtering (BLHeli_32 or Bluejay), an F7/H7 flight controller, an SD card for Blackbox (at least 4 GB).
 
 Software requirements: Betaflight App 2025.12 (for 4.5 firmware — Configurator 10.10), Blackbox Explorer.
 
-**Setup before tuning**
+### Step 2. Setup before tuning
 
 1. Enable RPM filtering: in the Motors tab enable **Bidirectional DShot** and set Motor poles (the RPM filter turns on by itself); `rpm_filter_q = 500` is the default (CLI).
 2. Set up Blackbox: select a logging rate of 2 kHz. The gyro, PID, setpoint and motor fields are logged by default — check that the corresponding `blackbox_disable_*` = OFF. `GYRO_SCALED` from old instructions is a `debug_mode` value in 4.5 (it does not exist in 2025.12, where the raw gyro is written to the `gyroUnfilt` field); it is not needed for this tuning.
@@ -249,7 +249,7 @@ save
 
 {{lesson:bf-tuning-method|So that the steps below give a conclusion and not an impression: one variable per flight, a control flight, one maneuver program and a comparison of two logs by a script.}}
 
-**Step-by-step tuning**
+### Step 3. Step-by-step tuning
 
 1. Determine the starting values (for a 5" frame with 2207–2306 motors): start from the 2025.12 defaults (`flight/pid.h`) — such a 5" already flies on them, and lowered numbers borrowed from someone else only take you away from the baseline for no reason. The CLI accepts one `name = value` pair per `set` command, one per line:
 
@@ -296,11 +296,11 @@ The rest of what is useful in this module:
 
 6. Tuning TPA: do a punch-out (20% → 80% throttle). If a motor reaches 100% without backing off — check `tpa_rate`. With high-frequency ripple increase `tpa_rate` (percent, 0–100; 65 by default) to 70–80, and lower `tpa_breakpoint` below the default 1350 (for example, to 1250) so that TPA starts earlier.
 
-**Final steps**
+### Step 4. Final steps
 
 Save the final parameters: `diff all`. Make a short flight (2–3 minutes) and check the motor temperature. If the motors are hot, reduce the D term by 10–15%.
 
-### Exercise without hardware: compute the PID terms by hand
+### Step 5. Exercise without hardware: compute the PID terms by hand
 The roll axis, the 2025.12 defaults from the table above: `p_roll` = 45, `i_roll` = 80, `d_roll` = 30, `d_max_roll` = 40, `f_roll` = 120; `pidsum_limit` = 500, `iterm_windup` = 80. The scale factors are from the section “The formula as implemented”: 0.032, 0.244, 0.00053 and 0.0138 (for FF there is also the division by 100). TPA and the filters take no part in the calculation. Compute on paper or in a spreadsheet:
 
 1. P at an error of 50 °/s.
@@ -321,10 +321,10 @@ Self-check: the lab is complete when your numbers match these to within 1 %:
 
 **Reference for self-check.** The calculation: gain = the number from the configurator × the scale factor, then P = Kp·e, I = Ki·e·t, D = −Kd·(the rate of change of the gyro), FF = Kff·(the rate of change of the setpoint); the I limit = `iterm_windup`/100 × `pidsum_limit` = 0.8 × 500. The sign of D is negative: the term opposes the acceleration. Frequent wrong answers: FF = 11,095 — the division of `f_roll` by 100 was forgotten; I = 195.2 — the error was multiplied by Ki but not by the time 0.5 s; P = 2250 — the number from the configurator was taken without the scale factor 0.032; D = +31.8 — the minus was lost, the derivative is taken of the gyro and subtracted; in item 6 the answer “D will return to 30 in calm flight” — in 2025.12 `d_roll` is already the base D, while `d_max_roll` stayed at 40, so there is no D max range any more and the noise and motor heating are higher.
 
-### Exercise 2: the throttle path in numbers
+### Step 6. Exercise 2: the throttle path in numbers
 No hardware is needed: Python repeats the 4.5.3 formulas from the section “The throttle path” (`thrust_linear` — `pid.c:328–342`, TPA — `pid.c:280–296` and `pid_init.c:427–434`, `vbat_sag` — `mixer.c:248–256`, the lower limit — `drivers/dshot.c:68` and `mixer_init.c:343`). The full version with dynamic idle, throttle boost and anti-gravity is in the module's lab; here is its core.
 
-**Step 1.** Run the script:
+**Part 1.** Run the script:
 
 ```python
 # Betaflight 4.5.3 throttle path: flight/pid.c, pid_init.c, mixer.c, mixer_init.c
@@ -370,7 +370,7 @@ sag 100, warn 3.00: 4.20 V -> 28.6 %, 3.80 V -> 19.0 %, 3.30 V -> 7.1 %
 dyn idle 30 -> 50.0 rev/s; DShot lower limit: 157.9 -> 48
 ```
 
-**Step 2.** Substitute your own values and answer four questions:
+**Part 2.** Substitute your own values and answer four questions:
 1. By what factor does `thrust_linear` = 40 increase the command at x = 0.10 and at x = 0.50?
 2. What will the D factor be at a throttle of 1750 with the TPA defaults and with `tpa_rate` 80 / `tpa_breakpoint` 1250?
 3. What fraction of the top will `vbat_sag_compensation` = 100 cut on a fresh Li-Ion (4.20 V), if `vbat_warning_cell_voltage` = 300?
@@ -389,7 +389,7 @@ Frequent mistakes:
 - In item 3 the default range 4.20 − 3.50 is taken, giving 16.7 %.
 - In item 4 the answer is “158 and 158”, treating `dshot_idle_value` as the floor with dynamic idle too. That happens only if telemetry is not working: then dynamic idle is silently off.
 
-### Moving to real hardware: checking the throttle path
+### Step 7. Moving to real hardware: checking the throttle path
 Props off, the battery connected, the aircraft secured.
 1. `get dshot_bidir` = ON, and `dshot_telemetry_info` shows eRPM for all the motors.
 2. `set dyn_idle_min_rpm = 30`, `save`. Arm on the bench, throttle at zero: the motors spin. A 10 s Blackbox capture; check for `motorOutput:48,2047` in the header.

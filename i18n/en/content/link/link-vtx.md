@@ -14,7 +14,7 @@ related:
   - bf-modes-osd
 next: []
 source: content/link/link-vtx.md
-source_hash: 91caa9939858
+source_hash: 60fe204c6228
 ---
 
 ## summary
@@ -98,13 +98,13 @@ Analog, Raceband (37 MHz step: R1 5658 … R8 5917), 200 mW. Four aircraft on R1
 > - **Goal:** choose and change a VTX channel by a frequency plan, convert `vtxtable` power levels, pick a channel for a fifth pilot with intermodulation in mind and work out a crashed aircraft's behaviour
 > - **Equipment and software:** a VTX with SmartAudio/Tramp on a UART, Betaflight CLI, goggles; the exercise needs no hardware, only the tables from the theory
 > - **Input data:** `powervalues 14 20 26` and `powerlabels 25 100 400`; R1, R3, R5, R7 taken; candidates R2, R8, A2, A6 and F2 (5760 MHz)
-> - **Steps:** 0–6 — the channel change algorithm at the field; change via CLI and check — bench and field; exercise 1–4 — paper (power, fifth pilot, intermodulation, crashed aircraft)
+> - **Steps:** 1 (items 0–6) — the channel change algorithm at the field; 2–3 — change via CLI and check — bench and field; 4 (tasks 1–4) — paper (power, fifth pilot, intermodulation, crashed aircraft)
 > - **Expected result:** the new frequency in the OSD, the drone log and the shared table; power conversions; candidate spacings; 2f₁ − f₂ products landing on taken channels
 > - **Pass criteria:** 26 dBm = 398 mW; level 3 on the other VTX — 501 mW; +6 dB ×2, +12 dB ×4 range; R8 chosen (5917 MHz); four of 12 products hit taken channels; hardware — the OSD or goggles show the planned frequency, `get vtx` matches the band, channel and power level in the log; in full in the self-check at the end
 > - **Typical errors:** F2 taken as free — only 28 MHz to R3; `vtx_power = 3` read as 400 mW — it is a level number; 26 dBm converted as 260 mW; only 6 pairs computed — each pair has two products
 > - **Safety:** power the VTX only with an antenna and in pit mode or at minimum power until the channel is checked; power within the EIRP limit; test on one or two aircraft first
 
-### Procedure for changing channel when yours is taken
+### Step 1. Procedure for changing channel when yours is taken
 0. Power the VTX only with the antenna on, and in pit mode or at the lowest power until your channel is confirmed free: a full-power VTX on a taken channel can black out a pilot in the air.
 1. Find out which frequencies are taken: your neighbors, other pilots at the field, a crashed aircraft still "transmitting".
 2. Convert every taken channel to MHz using the table of its VTX, not by letter.
@@ -113,7 +113,7 @@ Analog, Raceband (37 MHz step: R1 5658 … R8 5917), 200 mW. Four aircraft on R1
 5. Change it on one or two transmitters/drones first, check the picture and interference to neighbors.
 6. Only after a successful test, on all the other aircraft.
 
-### Changing it in the CLI
+### Step 2. Changing it in the CLI
 ```
 get vtx
 set vtx_band = 4
@@ -125,12 +125,12 @@ save
 
 `ON` in the example is for group flying; alone at the field, `UNTIL_FIRST_ARM` (the rule is in the theory). Switch the video receiver (goggles, ground station) to the same frequency. For digital systems (Walksnail, DJI, HDZero) the channel is changed in their menu; the selection logic is the same.
 
-### Check
+### Step 3. Check
 1. The OSD or the goggles show the new frequency.
 2. The neighbors confirm there is no interference.
 3. Write the new frequency in the drone's log and in the shared channel allocation table.
 
-### Exercise without hardware: power and a frequency plan
+### Step 4. Exercise without hardware: power and a frequency plan
 No transmitter needed, only the tables from the theory.
 
 **1. Power.** In the `vtxtable` from the "Syntax" section, the line `powervalues 14 20 26` sets the levels in dBm and `powerlabels 25 100 400` the labels in mW. Check the labels by converting: mW = 10 to the power (dBm / 10); the rule from the "Radio link budget and range" module is 0 dBm = 1 mW, 20 dBm = 100 mW. Then answer: what power does `set vtx_power = 2` set; what happens with `set vtx_power = 4` and this table; what the power becomes with `set vtx_power = 3` if the config is moved to another VTX with the table `powervalues 14 23 27 29` and `powerlabels 25 200 500 800` (a teaching example, assembled by hand); by how many dB and by what factor in range 25 and 100 mW differ, and 25 and 400 mW.

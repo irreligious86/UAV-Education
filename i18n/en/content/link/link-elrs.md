@@ -19,7 +19,7 @@ related:
 next:
   - link-vtx
 source: content/link/link-elrs.md
-source_hash: 4791f64d13b4
+source_hash: ff26f9cc6147
 ---
 
 ## summary
@@ -338,7 +338,7 @@ A known conflict: built-in SPI receivers. On all-in-one whoop boards the ELRS ra
 > - **Goal:** choose an ELRS mode for the task, calculate telemetry, margin and range, predict 3.x/4.x compatibility, UID and Model Match, then check the link on the radio and in a log
 > - **Equipment and software:** the mode table and Python 3 (`examples/elrs-uid/uid_lab.py`); for hardware — a radio with `elrs.lua`, an ELRS module and receiver, Betaflight with Blackbox
 > - **Input data:** the three aircraft of task 1; RSSI = −96 dBm in the log; the table of eight transmitter/receiver pairs; the phrase `my-quad-2026`; RSSI = −86 dBm at 0.8 km
-> - **Steps:** tasks 1–6 — calculation without hardware (mode and telemetry, margin, compatibility, Telem Ratio, UID, range); hardware: setup on the radio on the ground, then Blackbox log analysis after a flight
+> - **Steps:** 1 — choosing a mode for the job — paper; 2 — setup on the radio on the ground; 3 — Blackbox log analysis after a flight; 4 — tasks 1–6 without hardware (mode and telemetry, margin, compatibility, Telem Ratio, UID, range)
 > - **Expected result:** intervals and thresholds for three aircraft; margins and range multipliers; outcomes of eight pairs; UID and the SYNC byte; on hardware — Lua versions, `C` in the corner, OSD RSSI threshold
 > - **Pass criteria:** (a) 4 ms, −108 dBm, 256 ms; margin 12, 16, 9, 19 dB; link in rows 2, 5, 6; SYNC byte 28; range 4.0 km ± 0.1 (2.0 km corrected); hardware — module and receiver versions start with the same digit, `C` in the corner, the RSSI warning within the exercise 1 range for your mode; in full in the self-check at the end
 > - **Typical errors:** margin counted from −108 dBm for every mode — each mode has its own threshold; range by 10^(Δ/10) — the exponent must be Δ/20; row 3 “rebind with the phrase” — the version is built into the FC firmware
@@ -351,22 +351,22 @@ Where the radio link sits in the "stick → motor" chain and how much it really 
 
 {{widget:link-latency}}
 
-### Choosing a mode for the job
+### Step 1. Choosing a mode for the job
 1. Freestyle, racing, flights within line of sight: 2.4 GHz, 250–500 Hz or F500.
 2. 7–10" for long-range flights: 2.4 GHz 150 Hz or 900 MHz 100 Hz.
 3. Wing, long routes, forest: 900 MHz, 50–100 Hz.
 
-### Setup on the radio (ELRS Lua)
+### Step 2. Setup on the radio (ELRS Lua)
 1. Tools → ExpressLRS (`elrs.lua`; in 3.x the script was called `elrsV3.lua`): on a dual-band module first `RF Band`, then Packet Rate and Telem Ratio. Change them only on the ground: changing the mode drops the link. After any change of the mode, Switch Mode or Model Match, repeat the props-off bench failsafe test and confirm the channels on the correct model.
 2. TX Power: for flights close in, do not set the maximum: the module heats up, and you light up your neighbors; never power the module without its antenna. Dynamic Power will raise the power by itself when LQ drops. The `Max Power` ceiling: no higher than your country's permitted power (EIRP) including antenna gain (`f-regulations`, `rf-link-budget`), and within that limit, the power at which the link budget gives a 12 dB margin at the farthest point of the route (`rf-link-budget`); more only adds heat and light-up.
 3. After a mode change, check that the receiver is connected again (`C` in the top right corner of the Lua script) and that the version line of the module and the receiver starts with the same digit (4.x).
 
-### Analyzing the link from a Blackbox log
+### Step 3. Analyzing the link from a Blackbox log
 1. Enable RSSI/LQ logging in Betaflight (the `rssi` and link quality fields).
 2. After the flight, find the stretches where LQ falls below ~70% or RSSI approaches the threshold.
 3. Match them with the RXLOSS moments in the OSD and with the drone's attitude. A real-world example: on a 10" quad RSSI hovered around 26–52%, dropped below 30% for tens of seconds, and that is exactly where the RXLOSS events happened. The culprit was the receiver antenna, not the PID settings.
 
-### Exercise without hardware: mode, telemetry, margin and versions
+### Step 4. Exercise without hardware: mode, telemetry, margin and versions
 No radio or receiver needed, only the mode table and the section on moving 3.x → 4.x from the theory.
 
 **1. Three aircraft.** For each, take the packet interval, the sensitivity threshold and the `Std` telemetry ratio from the mode table, then compute the telemetry interval (ratio × 1000 / packet rate) and the range for the RSSI warning in the OSD (5–10 dB above the threshold): (a) a 5" freestyle quad, 2.4 GHz 250Hz; (b) a 7" for long-range flights, 2.4 GHz 150Hz; (c) a wing, 900 MHz 50Hz.

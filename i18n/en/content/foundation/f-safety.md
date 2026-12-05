@@ -19,7 +19,7 @@ related:
 next:
   - f-regulations
 source: content/foundation/f-safety.md
-source_hash: cf2000af7c93
+source_hash: bd8677a52dc2
 ---
 
 ## summary
@@ -159,7 +159,7 @@ A failsafe test checks a chain of three links: the receiver really stops sending
 > - **Goal:** show in SITL what “armed” means and what an RC loss does, calculate battery and prop energy, name the arming-block flags and run a failsafe test without props
 > - **Equipment and software:** ArduCopter 4.7.2 SITL and `pymavlink`, Python 3; for hardware — your aircraft on Betaflight or ArduPilot with a radio, the printed preflight checklist
 > - **Input data:** the lab 1 and 2 scripts (`fs_bench.py`), the twelve-situation table; for hardware — the firmware version and `diff all` / `.param` in the log
-> - **Steps:** lab 1 — SITL, lab 2 — calculation, exercise 1–3 — paper; moving to hardware 1–6 — bench without props
+> - **Steps:** 1 — lab 1, SITL; 2 — lab 2, calculation; 3 (items 1–6) — moving to hardware, bench without props; 4 (tasks 1–3) — the exercise, paper
 > - **Expected result:** SITL output (PWM after arming, failsafe on the ground and in the air), Wh and IATA categories, flags and actions for twelve situations, a failsafe test entry in the aircraft log
 > - **Pass criteria:** at least 10 of 12 flags from memory; PWM after 2 s — 1100 ± 10; failsafe after 1.0 ± 0.3 s; 6S4P — 363 Wh; Betaflight DROP — motors stopped within ~1.5 s, ArduPilot with zero throttle disarms after ~1 s with “Radio Failsafe - Disarming”, re-arm only after ARM is switched off; in full in the self-check at the end
 > - **Typical errors:** row 2 only `ARM_SWITCH`, not `NOT_DISARMED`; 7980 m/s — rpm not converted to rev/s; PWM 1000 after arming — old message or `DISARM_DELAY` disarm; 6S 1300 = 32.8 Wh — 4.2 V used instead of 3.7 V
@@ -194,7 +194,7 @@ A failsafe test checks a chain of three links: the receiver really stops sending
 2. Motor and ESC temperature by hand; inspection of the props and frame.
 3. An entry in the aircraft logbook: what you changed, how it flew, what you noticed; the log — if it was a test flight.
 
-### Lab 1 (done in SITL): what “armed” means and what an RC loss does
+### Step 1. Lab 1 (done in SITL): what “armed” means and what an RC loss does
 No hardware needed: ArduCopter 4.7.2 SITL and `pymavlink`. The script arms the aircraft on the ground in STABILIZE with the throttle at 1000 µs and reads the motor PWM, then “switches off the receiver” (`SIM_RC_FAIL = 1`, frames stop arriving) — first on the ground, then in GUIDED at 10 m — and prints the mode change with timestamps. Launch: `arducopter -S --model + -I 6 -w --defaults Tools/autotest/default_params/copter.parm --home -35.363261,149.165230,584,353`, in another terminal — `python3 fs_bench.py tcp:127.0.0.1:5820` (port 5760 + 10 × the instance number).
 
 ```python
@@ -298,7 +298,7 @@ t=  58.0s     armed=True mode=RTL
 
 What this shows. A second after arming the PWM is ≈ 1020–1030 (depending on when during spool-up it is read; in this run 1026), after two seconds — 1100: the motors have spun up to `MOT_SPIN_ARM` = 0.1 with the throttle stick at zero — with props on, that is already cutting rotation. An RC loss on the ground produced “Radio Failsafe - Disarming” after about 1 s (`RC_FS_TIMEOUT`), and until the link returns arming is blocked (“PreArm: Radio failsafe on”). In the air RTL engaged after 0.99 s, and after the link returned (“Radio Failsafe Cleared”) the aircraft stayed in RTL: control comes back only by switching the mode.
 
-### Lab 2 (done): battery energy, transport, charging, prop energy
+### Step 2. Lab 2 (done): battery energy, transport, charging, prop energy
 The numbers in the theory were calculated with this script (Python 3, no libraries): Wh and the IATA category, the 1C current and the charging power, the prop's energy in the rod model, the temperature gate before charging.
 
 ```python
@@ -341,16 +341,16 @@ pack 25 C: charge
 pack 52 C: do not charge: wait/warm up to 10-45 C
 ```
 
-### Moving to real hardware: a failsafe test without props
+### Step 3. Moving to real hardware: a failsafe test without props
 This step was not performed in the author's environment (it needs your own aircraft); the order follows `bf-failsafe` and `ap-safety-fs`.
 1. Props removed, the aircraft secured or lying on the bench, the battery charged, the firmware version and `diff all` / `.param` recorded in the logbook, plus stage 1 of “Testing failsafe”: the chosen failsafe action and what the receiver outputs on link loss (CRSF: no frames; PWM/SBUS: “No Pulses”).
 2. The radio on, arm with the switch. Betaflight: the motors at idle; ArduPilot: PWM ≈ `MOT_PWM_MIN` + 0.1 × range, as in lab 1.
 3. Betaflight: raise the throttle to ~30 %, switch off the radio and time it with a stopwatch or from the log. ArduPilot: throttle at zero (as in lab 1), STABILIZE mode, switch off the radio. With the throttle raised, Copter assumes it has taken off: in STABILIZE/ACRO it disarms on RC loss only at zero throttle or after landing (`should_disarm_on_failsafe()` in `events.cpp`), otherwise it performs the `FS_THR_ENABLE` action (RTL or LAND) with the motors running — that scenario is tested only in SITL, as in lab 1.
 4. **Acceptance criteria:** Betaflight with DROP — the motors stopped no later than ~1.5 s (`failsafe_delay` = 15) and the OSD shows `FAILSAFE`/`RXLOSS`; ArduPilot with zero throttle — a disarm after ~1 s and “Radio Failsafe - Disarming” in the messages; in Betaflight, after the radio is switched back on, re-arming is possible only after the ARM switch is returned to “off” (the `ARM_SWITCH` flag).
-5. **Abort and disconnect the battery** if, while performing step 3 as written, the motors keep spinning for longer than 3 s after the radio is switched off, or the aircraft arms with the ARM switch raised. A common cause is the receiver holding the last values: over CRSF an ELRS receiver stops sending frames on loss of link, and the flight controller sees this; on PWM/SBUS outputs set “No Pulses”. If in ArduPilot the motors keep spinning with the throttle raised, that is not a failsafe failure but the RTL/LAND action: it means step 3 was performed incorrectly. Do not fly until the cause is found.
+5. **Abort and disconnect the battery** if, while performing item 3 as written, the motors keep spinning for longer than 3 s after the radio is switched off, or the aircraft arms with the ARM switch raised. A common cause is the receiver holding the last values: over CRSF an ELRS receiver stops sending frames on loss of link, and the flight controller sees this; on PWM/SBUS outputs set “No Pulses”. If in ArduPilot the motors keep spinning with the throttle raised, that is not a failsafe failure but the RTL/LAND action: it means step 3 was performed incorrectly. Do not fly until the cause is found.
 6. Write the test date, the reaction time and the action into the aircraft logbook.
 
-### An exercise without hardware: flag, cause, action
+### Step 4. An exercise without hardware: flag, cause, action
 No aircraft needed — only the flag table and the rules of this module. First close the flag table and answer from memory, then check.
 
 **1. Twelve situations.** For each one, write down the arming disable flag that `status` or the OSD will show, and the correct action.

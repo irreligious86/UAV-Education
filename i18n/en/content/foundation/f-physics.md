@@ -15,7 +15,7 @@ related:
 next:
   - f-power
 source: content/foundation/f-physics.md
-source_hash: 9a09e8160b0d
+source_hash: 9a98adeb82b0
 ---
 
 ## summary
@@ -128,20 +128,20 @@ Angular acceleration = moment / moment of inertia J (for a 5" J in roll ≈ 0.00
 > - **Goal:** calculate your build's T/W from the thrust table and the scale and check the hover throttle from the log against the calculated band
 > - **Equipment and software:** your drone, a scale, the motor datasheet with a thrust table, Betaflight (Motors, Blackbox) or ArduPilot (Motor Test, `CTUN.ThO`)
 > - **Input data:** the thrust table for your prop and voltage; the worked example: 1500 g per motor, 6S, 1450 g, T/W ≈ 4.1
-> - **Steps:** 1–4 — calculation and weighing; direction check 1–3 — bench without props; 5 — field (hover, throttle from the log)
+> - **Steps:** 1, items 1–4 — calculation and weighing, item 5 — field (hover, throttle from the log); 2 (items 1–3) — direction check — bench without props; 3 — writing down the results
 > - **Expected result:** mass with the battery, maximum thrust with its source, T/W in the drone log, hover throttle from the log, a motor table marked “ok”
 > - **Pass criteria:** the hover throttle from the log falls between 1/(T/W) and √(1/(T/W)) (24–49 % in the example); order and direction of all motors checked without props, each marked “ok”; in full in the self-check at the end
 > - **Typical errors:** hover throttle outside the band — thrust table not for your voltage or mass not weighed with everything that flies; the drone flips right on take-off — motor order, spin direction or props mixed up
 > - **Safety:** hover only after the direction check without props; hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger)
 
-### Lab: calculate the T/W of your build
+### Step 1. Calculate the T/W of your build
 1. Find the thrust table for your prop and voltage in the motor's datasheet: the maximum thrust of one motor, g.
 2. Multiply by the number of motors — that is the maximum thrust.
 3. Weigh the drone with the battery, camera and everything it carries in flight.
 4. T/W = maximum thrust / takeoff weight. Write it in the drone's logbook.
 5. Check against the log (the hover only after the direction check without props below; a hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger)): the average hover throttle lies between `1 / (T/W)` and `√(1 / (T/W))` — thrust grows faster than throttle; more precisely — by the “Hover throttle” table in the theory.
 
-### Checking directions without props
+### Step 2. Checking directions without props
 1. Remove the props.
 2. On the Motors tab (Betaflight) or Motor Test (ArduPilot), spin each motor in turn at low throttle.
 3. Check the number and spin direction against your firmware's frame diagram.
@@ -151,7 +151,7 @@ According to the manufacturer's table, a motor gives 1500 g on the chosen prop a
 
 The “1 / (T/W)” estimate of the hover throttle would give ~24 %. But thrust grows faster than throttle (roughly as the square of RPM), so the real hover throttle is higher. If thrust went strictly as the square of throttle, it would be √(1 / 4.1) ≈ 49 %. In practice the hover throttle lies between these two estimates — for this example 24–49 %. On the 0.65 curve from the theory — 40 %. In Betaflight the throttle is visible in Blackbox (the average `motor` in hover); in ArduPilot `CTUN.ThO` and the learned `MOT_THST_HOVER` are the thrust fraction, for this example about 1 / 4.1 = 0.24.
 
-### What to write down
+### Step 3. What to write down
 - The source of the maximum thrust: motor model, prop, voltage, the table row. Thrust on 4S and on 6S differs severalfold, so the table must be for your voltage.
 - The mass — on scales, with everything that flies: battery, camera, antennas, strap.
 - T/W and the hover throttle from the log, compared with the band for your class (the “Bands by class” table). Above 65–71 % (T/W below 2) there is no margin for any class; for a 5–7" even 60 % is a reason to reweigh the aircraft and check the thrust table; below 20 % — the aircraft is very twitchy, and tuning at low throttle will be harder.

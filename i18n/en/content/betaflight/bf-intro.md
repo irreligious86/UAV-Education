@@ -47,7 +47,7 @@ related:
 next:
   - bf-ports
 source: content/betaflight/bf-intro.md
-source_hash: 29b62361fae5
+source_hash: e5dc71e17aa1
 ---
 
 ## summary
@@ -208,14 +208,14 @@ Not affected and carried over as is: `aux`, `adjrange` (function numbers 0–30)
 > - **Goal:** connect the FC to Betaflight App, make a backup, flash and set up the main tabs, and in the exercise without hardware decide how to carry 13 `diff` lines from 4.5.3 to 2025.12
 > - **Equipment and software:** Betaflight App (web or PWA; for 4.5 — Configurator 10.10), a USB cable with data lines, an FC with ESCs and motors; for the exercise — the transition table from the theory
 > - **Input data:** 13 backup lines of an aircraft on 4.5.3 (a training example); two firmware architecture questions: an 8 kHz gyro with `pid_process_denom = 2`, and an F405 with `dshot_bidir = ON` and DSHOT600
-> - **Steps:** install, connect, backup, flash, the Configuration/Ports/Receiver/Modes tabs, calibration — on the bench over USB; motors and the preflight check — bench without propellers; the exercise — paper
+> - **Steps:** 1–9 — install, connect, backup, flash, the Configuration/Ports/Receiver/Modes tabs, calibration — on the bench over USB; 10–11 — motors and the preflight check — bench without propellers; 12 — the exercise — paper
 > - **Expected result:** a `diff all` file; a flashed and configured FC; a decision and a new line for each of the 13 lines; answers to questions (a) and (b)
 > - **Pass criteria:** all 13 decisions match the reference; 7 lines give `INVALID NAME`, 3 silently change meaning, 3 carry over unchanged; (a) 4 kHz and 250 µs; (b) a 4 kHz PID and DSHOT300; in full in the self-check at the end
 > - **Typical errors:** line 1 kept — base D becomes 44, not 33; line 6 kept as 50 — a 50 s landing, not 5; line 11 as `serial UART2 …` — port numbers count from zero
 > - **Safety:** propellers off before any motor test, the first battery connection after soldering through a smoke stopper; failsafe — on the table without props, flight tests only by the stages in `f-safety`; the exercise — no hardware, no physical risk
 
 
-### Installing Betaflight App (the configurator)
+### Step 1. Installing Betaflight App (the configurator)
 
 **Option A — web (recommended for a PC):**
 
@@ -228,7 +228,7 @@ Not affected and carried over as is: `aux`, `adjrange` (function numbers 0–30)
 - install Betaflight App as a PWA from the same address (the install button in the browser's address bar); the app updates itself from the network;
 - for boards that stayed on 4.5.x — Configurator 10.10 from GitHub Releases: `https://github.com/betaflight/betaflight-configurator/releases` (Windows / macOS / Linux).
 
-### Connecting the flight controller
+### Step 2. Connecting the flight controller
 
 1. A USB cable **with data lines** (not “charge only”).
 2. In the configurator: the port (**COM*** / `/dev/ttyACM*`) → **Connect**.
@@ -236,7 +236,7 @@ Not affected and carried over as is: `aux`, `adjrange` (function numbers 0–30)
 
 **The check:** the **Setup** tab — the 3D model follows the tilts. No reaction — the accelerometer or the connection.
 
-### Backup (CLI)
+### Step 3. Backup (CLI)
 
 Before any changes: the **CLI** tab → enter the command below → **Save to File**.
 
@@ -246,7 +246,7 @@ diff all
 
 `diff all` saves only the **differences from the defaults** — convenient for restoring. `dump all` is for deep diagnostics; it is not recommended for carrying a config **between major versions**.
 
-### Updating the firmware (Firmware Flasher)
+### Step 4. Updating the firmware (Firmware Flasher)
 
 1. **Firmware Flasher** — the target board (often detected over USB).
 2. The version — the latest of the **2025.12.x** branch (the course is checked against 2025.12.5); in Cloud Build select the receiver protocol, the OSD type, GPS and the other options you need.
@@ -254,7 +254,7 @@ diff all
 4. **Load Firmware [Online]** → **Flash Firmware**; do not disconnect USB until it is finished.
 5. After the reboot — set everything up again or carry the config over from the backup section by section; do not paste a 4.5 backup whole (the section “The 4.5.3 → 2025.12 transition” in the theory).
 
-### The Configuration tab
+### Step 5. The Configuration tab
 
 - **Mixer** — the frame type (**Quad X** for a typical FPV quad).
 - **Board Alignment** — **Yaw Degrees** (App 2025.12 labels), if the FC is rotated on the frame.
@@ -262,13 +262,13 @@ diff all
 - **ESC/Motor Features** — in the current app the DShot protocol, **Bidirectional DShot** and Motor Idle are set in the **Motors** tab.
 - **MOTOR_STOP** (“Don't spin the motors when armed”) — if the motors must not spin at zero throttle after arming.
 
-### The Ports tab
+### Step 6. The Ports tab
 
 - **USB VCP** — a separate row in Ports (not UART1), and MSP is mandatory on it; UART1 is an ordinary hardware port.
 - **UART2/3/4** — **Serial Rx** on the port the receiver is soldered to.
 - **UART5** (an example) — **GPS**, at **57600** or **115200** baud.
 
-### The Receiver tab
+### Step 7. The Receiver tab
 
 - **Serial (via UART)** receiver mode for CRSF / SBUS / FPORT.
 - **Provider:** **CRSF** (ELRS, TBS), **SBUS** (FrSky, DJI and others).
@@ -276,7 +276,7 @@ diff all
 - The range is **1000–2000** (center **1500**); otherwise **rxrange** in the CLI or the endpoints on the radio.
 - **Channel Map** (for example **AETR**, **TAER**) if the channels are mixed up.
 
-### The Modes tab
+### Step 8. The Modes tab
 
 Assign **AUX** channels to modes. Briefly, what they mean:
 
@@ -289,12 +289,12 @@ Assign **AUX** channels to modes. Briefly, what they mean:
 
 For every mode: **Add Range** → select the channel and the range of the switch position.
 
-### Sensor calibration
+### Step 9. Sensor calibration
 
 - **Accelerometer:** **Setup**, a level surface → **Calibrate Accelerometer**.
 - **Magnetometer:** **Calibrate Magnetometer** (the App 2025.12 label), ~30 s of rotation about the axes; check that it agrees with the real heading.
 
-### ESCs and motors (without propellers!)
+### Step 10. ESCs and motors (without propellers!)
 
 **Danger:** always **remove the propellers** before testing the motors.
 
@@ -303,14 +303,14 @@ For every mode: **Add Range** → select the channel and the range of the switch
 3. The rotation direction — per the frame diagram; fix it with the wires or in **BLHeli / Bluejay**.
 4. A mismatch in order/direction is the typical cause of a flip on takeoff.
 
-### Preflight check
+### Step 11. Preflight check
 
 - **ARM without props** — the motors spin at low RPM.
 - **A forward tilt** — the front motors briefly add throttle (stabilization reacts).
 - **Failsafe** — on the table without props: arm, turn the radio off; the motors stop (DROP) or the chosen procedure runs (landing / **GPS Rescue**). A flight test is done only by the stages in `f-safety`.
 - **OSD** — voltage, timer, mode (if you use a video link).
 
-### An exercise without hardware: carrying a `diff` from 4.5.3 to 2025.12
+### Step 12. An exercise without hardware: carrying a `diff` from 4.5.3 to 2025.12
 No board is needed — only the table “The 4.5.3 → 2025.12 transition” from the theory. Below are 13 lines from the backup of an aircraft on 4.5.3 (a training example, put together by hand). For every line write down one of four decisions and, where needed, the new line for 2025.12: **as is**; **rename**; **convert**; **do not carry over** (with the reason). Then count how many lines would give `INVALID NAME` if the block were pasted whole, and how many would silently get a different meaning.
 
 | No. | Line from `diff all` on 4.5.3 |
