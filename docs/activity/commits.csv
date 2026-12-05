@@ -1,4 +1,6 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-05T02:12:54+00:00,91c8a91c,infra,,Re-plan: field variants for the remaining script-driven labs,0,0,0,0,0,0,0,
+2026-12-05T02:12:54+00:00,f8a974c9,fix,companion,Vision pipeline: tested field variant follow_field.py; the follow lab points to it,1,0,1,1,0,0,0,per-vision-pipeline
 2026-12-05T01:24:48+00:00,be42e8f8,fix,,Register A-086 fixed; rule for code claims; re-plan: field variants of example scripts first,0,0,0,0,0,0,0,
 2026-12-05T01:24:39+00:00,1fcc8a4d,fix,ardupilot,Targeted re-check (A-086): lab text now matches what the scripts actually do; switch aborts assigned,14,0,17,17,0,0,0,ap-companion ap-heavy ap-lua ap-missions ap-quadplane eng-systems inav-mixer-vtol inav-setup-scratch per-vision-pipeline px4-control px4-ros2 ros2-app-arch ros2-nav ros2-px4
 2026-12-05T00:22:21+00:00,4f6cb0d7,infra,,"Register A-085, A-086, re-plan: targeted re-check of script-driven flights and switch aborts",0,0,0,0,0,0,0,
@@ -256,8 +258,8 @@ date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,
 2026-11-10T07:20:31+00:00,99fc7f0e,i18n,,i18n: back to the ISO 639 code: Ukrainian is UK at /uk/; /ua/ links redirect,0,0,0,0,0,0,0,
 2026-11-10T06:41:20+00:00,49040590,i18n,,i18n: Ukrainian is UA in the picker and at /ua/; old /uk/ links redirect,0,0,0,0,0,0,0,
 2026-11-10T06:23:35+00:00,2be334d4,i18n,,"i18n: apply the translation review (Ukrainian register, terminology, Galician flourishes)",0,0,0,0,0,0,0,
-2026-11-10T06:15:12+00:00,2686b78a,fix,estimation,"Source fixes from the translators' notes in all four languages (36 fixed, 9 not errors)",16,0,22,22,0,0,0,ctl-signals ctl-theory est-attitude est-sensors f-electricity-101 f-frame-mech inav-ipf link-vtx math-linalg-rot math-ode-dyn math-prob-est nav-resilience ops-case-studies px4-architecture px4-control px4-ros2
-2026-11-10T06:01:39+00:00,08a2b413,fix,foundation,Source fixes from translator notes (in progress; translations being synced),13,0,14,14,0,0,0,diag-troubleshooting el-measure el-peripherals el-power-design el-redundancy el-wiring est-alt-sources est-kalman f-aero-props f-components-choice f-esc-firmware f-fc-sensors per-mapping
+2026-11-10T06:15:12+00:00,2686b78a,fix,foundation,"Source fixes from the translators' notes in all four languages (36 fixed, 9 not errors)",16,0,22,22,0,0,0,ctl-signals ctl-theory est-attitude est-sensors f-electricity-101 f-frame-mech inav-ipf link-vtx math-linalg-rot math-ode-dyn math-prob-est nav-resilience ops-case-studies px4-architecture px4-control px4-ros2
+2026-11-10T06:01:39+00:00,08a2b413,fix,electronics,Source fixes from translator notes (in progress; translations being synced),13,0,14,14,0,0,0,diag-troubleshooting el-measure el-peripherals el-power-design el-redundancy el-wiring est-alt-sources est-kalman f-aero-props f-components-choice f-esc-firmware f-fc-sensors per-mapping
 2026-11-10T05:48:26+00:00,e4832c3f,i18n,,"i18n: Galician dialect complete — all 117 modules, quizzes and task banks",0,0,0,0,0,0,0,
 2026-11-10T05:45:59+00:00,1a618033,i18n,,"i18n: Galician dialect foundation, ops, INAV and link modules",0,0,0,0,0,0,0,
 2026-11-10T05:45:34+00:00,2e1a4aa5,i18n,,"i18n: Galician dialect foundation, estimation and safety modules",0,0,0,0,0,0,0,
@@ -302,15 +304,15 @@ date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,
 2026-11-09T00:04:51+00:00,b57a6f8e,deepen,electronics,"Practice depth, batch 8: ap-companion, ap-ekf, eng-method-101, ros2-ardupilot, el-peripherals, el-measure",6,0,59,3,0,0,0,ap-companion ap-ekf el-measure el-peripherals eng-method-101 ros2-ardupilot
 2026-11-08T23:56:31+00:00,ff827772,deepen,foundation,"Practice depth, batch 7: comp-intro, eng-systems, f-electricity-101, est-attitude, f-regulations",5,0,87,1,0,0,0,comp-intro eng-systems est-attitude f-electricity-101 f-regulations
 2026-11-08T23:55:10+00:00,fc6fe51d,deepen,ardupilot,"Practice depth, batch 6: ap-intro, ctl-theory, ap-heavy, ap-quadplane, rf-link-budget",5,0,47,2,0,0,0,ap-heavy ap-intro ap-quadplane ctl-theory rf-link-budget
-2026-11-08T23:54:00+00:00,2239578e,deepen,foundation,"Practice depth, batch 5: px4-control, est-gnss, comp-esp32, f-fc-sensors",4,0,104,14,0,0,0,comp-esp32 est-gnss f-fc-sensors px4-control
+2026-11-08T23:54:00+00:00,2239578e,deepen,px4,"Practice depth, batch 5: px4-control, est-gnss, comp-esp32, f-fc-sensors",4,0,104,14,0,0,0,comp-esp32 est-gnss f-fc-sensors px4-control
 2026-11-08T23:51:57+00:00,306cbdbe,deepen,foundation,"Practice depth, batch 4: diag-troubleshooting, link-protocols, f-physics, fw-reading",4,0,58,1,0,0,0,diag-troubleshooting f-physics fw-reading link-protocols
-2026-11-08T23:50:35+00:00,67f6d7db,deepen,foundation,"Practice depth, batch 3: f-components-choice, px4-architecture, tools-overview, ap-tuning",4,0,49,1,0,0,0,ap-tuning f-components-choice px4-architecture tools-overview
-2026-11-08T23:49:35+00:00,33415431,deepen,foundation,"Practice depth, batch 2: px4-intro, data-python, f-motors-esc, ap-logs",4,0,55,1,0,0,0,ap-logs data-python f-motors-esc px4-intro
-2026-11-08T23:48:05+00:00,8d07102b,deepen,foundation,"Practice depth, batch 1: comp-mavlink, bf-cli-automation, ap-sitl, ops-field",4,0,59,0,0,0,0,ap-sitl bf-cli-automation comp-mavlink ops-field
+2026-11-08T23:50:35+00:00,67f6d7db,deepen,tools,"Practice depth, batch 3: f-components-choice, px4-architecture, tools-overview, ap-tuning",4,0,49,1,0,0,0,ap-tuning f-components-choice px4-architecture tools-overview
+2026-11-08T23:49:35+00:00,33415431,deepen,tools,"Practice depth, batch 2: px4-intro, data-python, f-motors-esc, ap-logs",4,0,55,1,0,0,0,ap-logs data-python f-motors-esc px4-intro
+2026-11-08T23:48:05+00:00,8d07102b,deepen,betaflight,"Practice depth, batch 1: comp-mavlink, bf-cli-automation, ap-sitl, ops-field",4,0,59,0,0,0,0,ap-sitl bf-cli-automation comp-mavlink ops-field
 2026-11-08T23:46:07+00:00,3da479cb,infra,,Accounts are self-created only; superadmin makes admins from registered users,0,0,0,0,0,0,0,
 2026-11-08T23:41:00+00:00,e8bbb718,fix,,Fix findings of the multi-user security review,0,0,0,0,0,0,0,
 2026-11-08T23:38:43+00:00,e154c40f,infra,,"Stage 5 plan: accounts go-live, server grading, practice depth pass",0,0,0,0,0,0,0,
-2026-11-08T23:37:59+00:00,499fbf6f,deepen,betaflight,Deepen comp-raspberry and per-tracking; PIDscope instead of PIDtoolbox,5,0,135,67,0,0,0,bf-blackbox bf-pid comp-raspberry per-tracking tools-overview
+2026-11-08T23:37:59+00:00,499fbf6f,deepen,companion,Deepen comp-raspberry and per-tracking; PIDscope instead of PIDtoolbox,5,0,135,67,0,0,0,bf-blackbox bf-pid comp-raspberry per-tracking tools-overview
 2026-11-08T23:32:24+00:00,b5fb2a35,infra,,"Multi-user system, phase 2: accounts UI, server sync, admin page",0,0,0,0,0,0,0,
 2026-11-08T23:23:08+00:00,e36d8959,infra,,"Multi-user backend, phase 1: accounts, roles and RLS",0,0,0,0,0,0,0,
 2026-11-08T22:45:45+00:00,086b1a02,infra,,Rebuild curriculum page after plan update,0,0,0,0,0,0,0,
@@ -349,12 +351,12 @@ date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,
 2026-11-08T20:19:17+00:00,8c793227,fix,betaflight,Remove dead PIDtoolbox repository links found by the link check,2,0,0,6,0,0,0,bf-blackbox bf-filters
 2026-11-08T20:18:08+00:00,ee68769a,fix,,"Stage 4 plan: coverage audit (depth, missing topics, graphics, links)",0,0,0,0,0,0,0,
 2026-11-08T20:17:04+00:00,52255a43,fix,betaflight,Replace stale documentation links; validate reference format,14,0,24,44,0,0,0,bf-blackbox bf-cli bf-failsafe bf-filters bf-intro bf-pid-reg-in-bf emb-basics eng-ci-configs link-protocols per-camera px4-companion-jetson ros2-app-arch ros2-basics ros2-from-ros1
-2026-11-08T19:49:10+00:00,1eebf41c,fix,foundation,"Fact-check backlog: Pi 5 UART, lithium fire guidance, VTC6 rating, stator claim, ESP32 protocol",6,0,14,12,0,0,0,comp-esp32 comp-raspberry el-battery-packs f-motors-esc f-safety tools-overview
+2026-11-08T19:49:10+00:00,1eebf41c,fix,companion,"Fact-check backlog: Pi 5 UART, lithium fire guidance, VTC6 rating, stator claim, ESP32 protocol",6,0,14,12,0,0,0,comp-esp32 comp-raspberry el-battery-packs f-motors-esc f-safety tools-overview
 2026-11-08T19:46:26+00:00,69aa4a83,infra,,"Project rubric, per-milestone checks and stretch tasks (Stage 3, iteration 5)",0,0,0,0,0,0,0,
 2026-11-08T19:44:03+00:00,759cc1b2,infra,,"Numeric tasks in 10 more modules (Stage 3, iteration 4)",0,0,0,0,0,0,0,
 2026-11-08T17:12:57+00:00,0c44f3cd,fix,,Fact-check summary and plan status; failsafe quiz aligned with the corrected module,0,0,0,0,125,83,0,
 2026-11-08T17:12:06+00:00,901b2698,fix,betaflight,Fact-check: Betaflight modules (82 fixes),12,0,78,78,0,0,0,bf-blackbox bf-cli bf-cli-automation bf-custom bf-failsafe bf-filters bf-intro bf-modes-osd bf-pid bf-pid-reg-in-bf bf-ports bf-rpm-filter
-2026-11-08T17:08:04+00:00,ca991abc,fix,inav,"Fact-check: INAV, radio link/VTX and PX4 modules (39 fixes)",13,0,38,38,0,0,0,inav-gps inav-intro inav-ipf inav-missions inav-wing link-elrs link-protocols link-vtx px4-architecture px4-companion-jetson px4-control px4-intro px4-ros2
+2026-11-08T17:08:04+00:00,ca991abc,fix,px4,"Fact-check: INAV, radio link/VTX and PX4 modules (39 fixes)",13,0,38,38,0,0,0,inav-gps inav-intro inav-ipf inav-missions inav-wing link-elrs link-protocols link-vtx px4-architecture px4-companion-jetson px4-control px4-intro px4-ros2
 2026-11-08T17:07:10+00:00,cf174820,fix,companion,"Fact-check: companion, MAVLink and embedded modules (30 fixes)",11,0,23,23,0,0,0,comp-esp32 comp-intro comp-mavlink comp-raspberry emb-basics emb-protocols eng-ci-configs fw-reading mav-component mav-protocol mav-services
 2026-11-08T17:06:44+00:00,d5896f48,fix,foundation,"Fact-check: foundation, electronics, estimation, math, tools (41 fixes)",23,0,39,39,0,0,0,ctl-theory data-python diag-troubleshooting el-emi el-peripherals el-power-design el-redundancy est-alt-sources est-attitude est-gnss est-kalman est-sensors f-fc-sensors f-mechanics f-physics f-regulations f-safety math-linalg-rot math-ode-dyn math-prob-est nav-resilience ops-case-studies ops-field
 2026-11-08T17:05:57+00:00,b5c25d54,fix,ardupilot,Fact-check: ArduPilot modules (48 fixes) and Copter 4.7 parameter renames across the course,17,0,59,56,0,0,0,aero-wing ap-companion ap-ekf ap-heavy ap-intro ap-lua ap-missions ap-quadplane ap-safety-fs ap-sitl ap-tuning diag-troubleshooting eng-ci-configs est-alt-sources est-gnss f-safety per-tracking

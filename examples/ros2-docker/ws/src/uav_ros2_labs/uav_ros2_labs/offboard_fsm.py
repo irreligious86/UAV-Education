@@ -6,6 +6,14 @@ and reused for PX4 (Offboard) and ArduPilot (GUIDED).
 
 States:  WAIT_READY -> STREAM_SETPOINTS -> ARMING -> OFFBOARD -> TAKEOFF -> SQUARE -> LAND -> DONE
 Any state  -> ABORT (land) on: lost position, stale vehicle status, operator took over, timeout.
+
+Field mode (field_mode=True), for a real vehicle after the SITL runs:
+  * never requests arming and never lands by itself: the pilot arms, takes off and holds the mode switch;
+  * leaves WAIT_READY only on an explicit start (Obs.start) while the vehicle is already armed;
+  * the square is flown at the altitude where it was started plus `alt` (use alt=0 for the first flight);
+  * at the end, or on any abort, it asks once for the pilot's hold mode (request_release: PX4 Position,
+    ArduPilot LOITER) and goes to DONE; it never repeats a command over the pilot's mode switch;
+  * the pilot switching out of Offboard/GUIDED, or disarming, ends it at once (DONE, nothing more is sent).
 """
 from __future__ import annotations
 
@@ -35,6 +43,7 @@ class Obs:
     offboard: bool                # vehicle reports the external-control mode (PX4 Offboard / AP GUIDED)
     pos: tuple = (0.0, 0.0, 0.0)  # local NED, metres
     landed: bool = False
+    start: bool = True            # field mode: explicit start from the operator (service call or switch)
 
 
 @dataclass
@@ -43,6 +52,7 @@ class Action:
     request_arm: bool = False
     request_offboard: bool = False
     request_land: bool = False
+    request_release: bool = False      # field mode: hand back once (PX4 Position / ArduPilot LOITER)
     note: str = ""
 
 
@@ -54,6 +64,7 @@ class OffboardFSM:
     prestream_s: float = 1.0           # PX4 needs setpoints before switching to Offboard
     step_timeout_s: float = 30.0
     status_timeout_s: float = 1.0
+    field_mode: bool = False
     state: S = S.WAIT_READY
     _t_state: float = 0.0
     _start: tuple = (0.0, 0.0, 0.0)
@@ -77,6 +88,8 @@ class OffboardFSM:
     def step(self, o: Obs) -> Action:
         if self.state in (S.DONE,):
             return Action()
+        if self.field_mode:
+            return self._field_step(o)
         # safety checks first: they apply in every active state
         if self.state not in (S.WAIT_READY, S.ABORT, S.LAND):
             if o.status_age > self.status_timeout_s:
@@ -131,6 +144,58 @@ class OffboardFSM:
                 self._go(S.DONE, o.t, "landed")
                 return Action()
             return Action(request_land=True)
+        return Action()
+
+
+    def _release(self, t: float, why: str) -> Action:
+        self._go(S.DONE, t, why)
+        return Action(request_release=True, note=why)
+
+    def _field_step(self, o: Obs) -> Action:
+        st = self.state
+        if st != S.WAIT_READY:
+            if not o.armed:
+                self._go(S.DONE, o.t, "disarmed by the pilot")
+                return Action(note="released")
+            if self._was_offboard and not o.offboard:
+                self._go(S.DONE, o.t, "operator took over: stop sending commands")
+                return Action(note="released")
+            if o.status_age > self.status_timeout_s:
+                return self._release(o.t, "vehicle status stale")
+            if not o.pos_valid:
+                return self._release(o.t, "position invalid")
+            if o.t - self._t_state > self.step_timeout_s:
+                return self._release(o.t, f"timeout in {st.name}")
+        if o.offboard:
+            self._was_offboard = True
+        if st == S.WAIT_READY:
+            if o.start and o.armed and o.pos_valid and o.status_age <= self.status_timeout_s:
+                self._start = o.pos
+                self._go(S.STREAM_SETPOINTS, o.t, "explicit start while armed")
+            return Action()
+        if st == S.STREAM_SETPOINTS:
+            if o.t - self._t_state >= self.prestream_s:
+                self._go(S.OFFBOARD, o.t)
+            return Action(setpoint=self._start)
+        if st == S.OFFBOARD:
+            if o.offboard:
+                self._go(S.TAKEOFF, o.t, "offboard active")
+                return Action(setpoint=self._hold())
+            return Action(setpoint=self._start, request_offboard=True)
+        if st == S.TAKEOFF:
+            target = self._hold()
+            if _dist(o.pos, target) < self.tol:
+                self._wp = 1
+                self._go(S.SQUARE, o.t, "at altitude")
+            return Action(setpoint=target)
+        if st == S.SQUARE:
+            wps = self.waypoints()
+            if _dist(o.pos, wps[self._wp]) < self.tol:
+                self._wp += 1
+                self._t_state = o.t
+                if self._wp >= len(wps):
+                    return self._release(o.t, "square complete")
+            return Action(setpoint=wps[min(self._wp, len(wps) - 1)])
         return Action()
 
 

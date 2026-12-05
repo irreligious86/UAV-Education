@@ -19,7 +19,7 @@ related:
 next:
   - ros2-ardupilot
 source: content/ros2/ros2-px4.md
-source_hash: ff2cf67bc989
+source_hash: 6f9ec9f9c011
 ---
 
 ## summary
@@ -84,7 +84,7 @@ Add your own test: battery (a new field `battery_low` in `Obs`) → ABORT. Test 
 docker compose --profile px4 up        # or natively: MicroXRCEAgent + make px4_sitl gz_x500
 ros2 launch uav_ros2_labs px4_square.launch.py
 ```
-The node log shows the state transitions; QGC shows the mode changes; `/tmp/px4_flight.csv` holds the trajectory. Plot it: a 10 × 10 m square at 5 m. This node arms and flies by itself, so it runs in SITL only. Taking it to a real vehicle follows the three passes of `px4-ros2` («Moving to real hardware»): props off on the bench, the arm command removed; even without it, once the pilot arms, the node requests Offboard by itself, climbs `alt` above the point where it was started, flies the `side` square and sends Land, and in LAND and ABORT it repeats Land every 0.5 s and overrides the mode switch. So start the node only after the pilot has armed and taken off in Position to 2 m, for the first flight with `-p alt:=1.0 -p side:=5.0`, and to take control after "square complete", stop the node first (Ctrl+C); the pilot holds the mode switch, nobody within 15 m (30 m for 7″ and larger).
+The node log shows the state transitions; QGC shows the mode changes; `/tmp/px4_flight.csv` holds the trajectory. Plot it: a 10 × 10 m square at 5 m. This node arms and flies by itself, so it runs in SITL only. Taking it to a real vehicle follows the three passes of `px4-ros2` («Moving to real hardware») and uses the node's field mode, not the SITL mode: `-p field:=true -p alt:=0.0 -p side:=5.0`. In field mode the state machine (`OffboardFSM(field_mode=True)`, tested in `test/test_offboard_fsm_field.py`) never requests arming and never lands by itself, waits for an explicit start (`ros2 service call /px4_offboard_square/start std_srvs/srv/Trigger`) while the vehicle is already armed, flies the square at the altitude where it was started, and at the end or on any abort asks once for Position and stops; if the pilot switches out of Offboard or disarms, it stops at once without another command. In SITL mode it arms, climbs `alt`, lands and repeats Land over the mode switch, so the SITL mode never goes on a real vehicle. Order on hardware: props off on the bench first; then the pilot arms and takes off in Position to 2 m, holds the mode switch, and only then calls the start service; nobody within 15 m (30 m for 7″ and larger).
 
 ### Step 3. Safeguards in the simulator
 During SQUARE: (a) switch the mode to Hold in QGC: the node should go to DONE and stop sending commands; (b) stop the node (Ctrl+C): PX4 should leave Offboard after `COM_OF_LOSS_T` and execute the configured action (write down which); (c) stop the agent: the node will see a stale status and go to ABORT, but its commands will no longer get through. What will PX4 do?

@@ -1,6 +1,12 @@
 """ArduPilot GUIDED square via AP_DDS (native DDS, no MAVROS).
 
-  ros2 run uav_ros2_labs ap_dds_square
+  ros2 run uav_ros2_labs ap_dds_square                       # SITL: switches to GUIDED, arms and takes off itself
+
+Real vehicle (field mode, after the SITL runs): the node never arms, takes off or lands; the pilot arms and takes
+off in LOITER to 5 m, then calls the start service; the node switches to GUIDED, flies the square at that
+altitude at 1 m/s and hands back in LOITER.
+  ros2 run uav_ros2_labs ap_dds_square --ros-args -p field:=true -p side:=5.0
+  ros2 service call /ap_dds_square/start std_srvs/srv/Trigger
 
 Uses /ap/mode_switch and /ap/arm_motors services, /ap/experimental/takeoff, and velocity commands on
 /ap/cmd_vel (TwistStamped, frame_id "map" = ENU). The vehicle state comes from /ap/pose/filtered and
@@ -15,20 +21,29 @@ from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 
 from geometry_msgs.msg import PoseStamped, TwistStamped
+from std_srvs.srv import Trigger
 from ardupilot_msgs.msg import Status
 from ardupilot_msgs.srv import ArmMotors, ModeSwitch, Takeoff
 
 from .frames import enu_to_ned, ned_to_enu
 from .offboard_fsm import Obs, OffboardFSM, S
 
-COPTER_GUIDED, COPTER_LAND = 4, 9
+COPTER_LOITER, COPTER_GUIDED, COPTER_LAND = 5, 4, 9
 KP, VMAX = 0.8, 3.0
+FIELD_VMAX = 1.0
 
 
 class ApDdsSquare(Node):
     def __init__(self):
         super().__init__("ap_dds_square")
-        self.fsm = OffboardFSM(alt=5.0, side=10.0, prestream_s=0.0)
+        self.declare_parameter("field", False)
+        self.declare_parameter("side", 10.0)
+        self.field = bool(self.get_parameter("field").value)
+        self.vmax = FIELD_VMAX if self.field else VMAX
+        self.fsm = OffboardFSM(alt=0.0 if self.field else 5.0, side=float(self.get_parameter("side").value),
+                               prestream_s=0.0, field_mode=self.field)
+        self.started = not self.field
+        self.create_service(Trigger, "~/start", self.on_start)
         self.pose: PoseStamped | None = None
         self.status: Status | None = None
         self.t_status = None
@@ -45,6 +60,11 @@ class ApDdsSquare(Node):
     def now_s(self):
         return self.get_clock().now().nanoseconds / 1e9
 
+    def on_start(self, req, res):
+        self.started = True
+        res.success, res.message = True, "start accepted; the FSM still requires the vehicle to be armed"
+        return res
+
     def on_pose(self, m):
         self.pose = m
 
@@ -59,7 +79,7 @@ class ApDdsSquare(Node):
 
     def send_velocity_towards(self, target_ned, pos_ned):
         d = [t - p for t, p in zip(target_ned, pos_ned)]
-        v = [max(-VMAX, min(VMAX, KP * x)) for x in d]
+        v = [max(-self.vmax, min(self.vmax, KP * x)) for x in d]
         e, n, u = ned_to_enu(v)
         m = TwistStamped()
         m.header.stamp = self.get_clock().now().to_msg()
@@ -74,25 +94,29 @@ class ApDdsSquare(Node):
         armed = bool(st and st.armed)
         guided = bool(st and st.mode == COPTER_GUIDED)
         obs = Obs(t=t, status_age=(t - self.t_status) if self.t_status else 1e9, pos_valid=ps is not None,
-                  armed=armed, offboard=guided, pos=pos, landed=bool(st and not st.armed and self.fsm.state in (S.LAND, S.ABORT)))
+                  armed=armed, offboard=guided, pos=pos, landed=bool(st and not st.armed and self.fsm.state in (S.LAND, S.ABORT)),
+                  start=self.started)
         prev = self.fsm.state
         a = self.fsm.step(obs)
         if self.fsm.state != prev:
             self.get_logger().info(f"{prev.name} -> {self.fsm.state.name}: {self.fsm.log[-1][3]}")
         # ArduPilot arms only in a mode that allows it: switch to GUIDED first, then arm, then take off
-        if a.request_arm:
+        if a.request_release:                                   # field mode, once: hand back in LOITER
+            if self.cli_mode.service_is_ready():                # not queued behind another request: it is sent only once
+                self.cli_mode.call_async(ModeSwitch.Request(mode=COPTER_LOITER))
+        elif a.request_arm and not self.field:
             if not guided:
                 self.call(self.cli_mode, ModeSwitch.Request(mode=COPTER_GUIDED))
             else:
                 self.call(self.cli_arm, ArmMotors.Request(arm=True))
         elif a.request_offboard and not guided:
             self.call(self.cli_mode, ModeSwitch.Request(mode=COPTER_GUIDED))
-        elif self.fsm.state == S.TAKEOFF and not self._took_off:
+        elif self.fsm.state == S.TAKEOFF and not self._took_off and not self.field:
             self.call(self.cli_takeoff, Takeoff.Request(alt=float(self.fsm.alt)))
             self._took_off = True
-        elif a.request_land:
+        elif a.request_land and not self.field:
             self.call(self.cli_mode, ModeSwitch.Request(mode=COPTER_LAND))
-        elif a.setpoint is not None and guided and self.fsm.state == S.SQUARE:
+        elif a.setpoint is not None and guided and self.fsm.state in ((S.TAKEOFF, S.SQUARE) if self.field else (S.SQUARE,)):
             self.send_velocity_towards(a.setpoint, pos)
         if self.fsm.state == S.DONE:
             self.get_logger().info("done")
