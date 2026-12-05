@@ -1,0 +1,36 @@
+# The field variants of the example flight scripts against ArduCopter SITL with a scripted pilot.
+name: field-sitl
+
+on:
+  push:
+    paths:
+      - "examples/ap-companion/**"
+      - "examples/vision-pipeline/follow_*.py"
+      - "tests/sitl/**"
+      - ".github/workflows/field-sitl.yml"
+  workflow_dispatch:
+
+jobs:
+  sitl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: ArduCopter SITL (published binary)
+        run: |
+          pip install --quiet pymavlink
+          mkdir -p sitl && cd sitl
+          curl -fsSL -o arducopter https://firmware.ardupilot.org/Copter/stable/SITL_x86_64_linux_gnu/arducopter
+          chmod +x arducopter
+          curl -fsSL -o copter.parm https://raw.githubusercontent.com/ArduPilot/ardupilot/master/Tools/autotest/default_params/copter.parm
+          ./arducopter --version 2>&1 | head -3 || true
+          nohup ./arducopter -w -S --model + --speedup 1 --home -35.363261,149.165230,584,353 --defaults copter.parm > sitl.log 2>&1 &
+          sleep 5
+      - name: Field scripts against SITL
+        run: python tests/sitl/field_scripts_sitl.py
+      - name: SITL log on failure
+        if: failure()
+        run: tail -50 sitl/sitl.log
