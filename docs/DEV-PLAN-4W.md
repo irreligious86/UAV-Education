@@ -187,7 +187,7 @@ Slots 29–56, 10 Dec 19:20 to 17 Dec 13:20 UTC.
 | 36 | Sat 12 Dec 13:20 | [x] | Bring labs to the standard: companion computer, remaining 15 modules. |
 | 37 | Sat 12 Dec 19:20 | [x] | Bring labs to the standard: electronics, design, estimation, tools and math (34). |
 | 38 | Sun 13 Dec 01:20 | [x] | Switch the lab validator rule from warning to error. Independent spot check of 15 random labs; fix findings. |
-| 39 | Sun 13 Dec 07:20 | [ ] | Progress statuses, design only: studied, performed, verified, credited. Data model, migration of existing local progress, effect on the Supabase schema. Written to `docs/`; no code. |
+| 39 | Sun 13 Dec 07:20 | [x] | Progress statuses, design only: studied, performed, verified, credited. Data model, migration of existing local progress, effect on the Supabase schema. Written to `docs/`; no code. |
 | 40 | Sun 13 Dec 13:20 | [ ] | Implement the four statuses in the grading and progress code and UI. A lab becomes credited only from a grader result or entered pass criteria, never from a checkbox alone. |
 | 41 | Sun 13 Dec 19:20 | [ ] | Tests for the statuses: end-to-end tests, migration test with old stored progress, export and import carry the new fields. |
 | 42 | Mon 14 Dec 01:20 | [ ] | Block control tests, specification. Inventory the existing quizzes and the exam page; define a control test per track (pool drawn from module quizzes plus new find-the-error items), pass threshold, retake rule. |
