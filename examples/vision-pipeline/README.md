@@ -12,6 +12,9 @@ python3 pipeline.py data --undistort frame       # the failing configuration dis
 python3 pipeline.py data --undistort point --att-offset-ms 100
 # SITL (ArduCopter 4.6.3, instance 4 -> tcp 5800), see the header of sitl_follow.py
 python3 sitl_follow.py tcp:127.0.0.1:5800 data/targets.csv
+# field, first step with props (pilot arms, takes off in Loiter, switches to GUIDED at 2-6 m):
+python3 follow_field.py udpin:0.0.0.0:14551 /run/vision/targets_live.csv   # never arms or writes parameters
+python -m pytest -q tests                        # interlock and field pre-flight checks
 # optional YOLO path
 python3 make_dataset.py data yolo/ds
 yolo detect train data=yolo/ds/data.yaml model=yolo11n.pt epochs=8 imgsz=320 project=yolo/runs name=target
