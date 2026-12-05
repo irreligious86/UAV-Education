@@ -20,7 +20,7 @@ related:
 next:
   - diag-troubleshooting
 source: content/foundation/ops-maintenance.md
-source_hash: 2d9d13921a48
+source_hash: 41664142fe37
 ---
 
 ## summary
@@ -110,7 +110,7 @@ For each component: how it can fail → what the pilot will see → what the air
 Start an aircraft logbook and a battery logbook (CSV or a table): the fields from the theory. Number the batteries with stickers. Enter the recent flights that can be reconstructed from the logs.
 
 ### Step 2. Batteries
-For each battery — the IR of each cell (a charger with an IR function, at room temperature), the cell voltages after charging and 30 min of rest. Mark the batteries on the verge of retirement by the criteria. A script for the logbook:
+For each battery — the IR of each cell (a charger with an IR function, at room temperature), the cell voltages after charging (balance charge at 1C in a fireproof bag on a non-flammable surface, under supervision, at 10–45 °C; a swollen or damaged pack is not charged but retired) and 30 min of rest. Mark the batteries on the verge of retirement by the criteria. A script for the logbook:
 ```python
 import csv
 LIMIT_IR_RATIO, LIMIT_DV = 1.5, 0.04

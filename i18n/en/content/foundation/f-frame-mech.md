@@ -16,7 +16,7 @@ related:
 next:
   - bf-pid-reg-in-bf
 source: content/foundation/f-frame-mech.md
-source_hash: 94f426046123
+source_hash: 517b65ec0903
 ---
 
 ## summary
@@ -74,7 +74,7 @@ Spectrogram: a horizontal line at 180 Hz regardless of throttle, 25 dB above the
 2. Motors — run them without props at low throttle and touch the standoff: a vibrating motor can be felt. More precisely — the spectrum of a log without props.
 
 ### Step 3. Measure, don't feel
-1. A hover log before any changes, the gyro spectrum (Blackbox Explorer / PID Toolbox / your own Python).
+1. A hover log before any changes (a hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger); abort: land and disarm on any new vibration or oscillation; the same rules for the flight after balancing or the damper), the gyro spectrum (Blackbox Explorer / PID Toolbox / your own Python).
 2. Find the peaks: they follow throttle → motors; they stay put → resonance.
 3. After balancing/the damper — the same flight, the same spectrum, the difference in dB in the peak's band.
 

@@ -17,7 +17,7 @@ related:
 next:
   - bf-blackbox
 source: content/foundation/ops-field.md
-source_hash: 2bababd70e56
+source_hash: 96628dd24f66
 ---
 
 ## summary
@@ -138,9 +138,9 @@ Take a real or a training incident (loss of link, a crash), analyze it from the 
 
 ### Search readiness check (before the first sortie)
 1. On the bench, props removed: the BEEPER switch — the buzzer is audible; switch off the radio — the buzzer (and the motor beacon, if `beacon RX_LOST` is enabled) triggers by itself; in 4.5 — only if the craft was armed before that, in 2025.12 — if the FC is not connected to USB. Write down from what distance it can be heard at the site.
-2. Turn on SD Logs on the radio, do a short flight, open the CSV from the `LOGS` folder: are there GPS columns, and does the last row match the landing spot according to your phone? A discrepancy of more than 10–15 m — sort it out before long-range flights.
+2. Turn on SD Logs on the radio, do a short flight (nobody within 15 m (30 m for 7″ and larger), by the step 2 protocol), open the CSV from the `LOGS` folder: are there GPS columns, and does the last row match the landing spot according to your phone? A discrepancy of more than 10–15 m — sort it out before long-range flights.
 3. Check that the goggles' DVR records and the OSD coordinates are readable in the recording.
-4. A training search: one participant hides the aircraft with a connected battery in grass 100–150 m away, the second searches using the last row of the log and by sound. Write down the search time and what got in the way. A solo variant: after the flight from item 2, leave the aircraft with a connected battery where it landed, 100–150 m from the start, go back to the takeoff point, enter the coordinates from the last row of the CSV into your phone's navigator and walk only by them, with track recording on. The result is checked with numbers: the point the navigator led you to is no farther than 10–15 m from the aircraft (the same tolerance as in item 2), the buzzer becomes audible from roughly the distance written down in item 1; write down both distances and the time from the start until your hand touches the aircraft. In addition — the momentum correction for a point you don't have: an aircraft lost power at a height of 40 m at a speed of 15 m/s — search v × √(2h/g) ≈ 43 m forward along the heading from the last point (for the 20 m/s and 30 m from the theory — about 50 m).
+4. A training search: one participant hides the aircraft — disarmed, with the radio off and a connected battery — on short green grass (not dry grass; the VTX in pit mode or at its lowest power) 100–150 m away, the second searches using the last row of the log and by sound. Write down the search time and what got in the way. A solo variant: after the flight from item 2, leave the aircraft disarmed with a connected battery where it landed, 100–150 m from the start (the radio off for the walk so that it cannot be armed — the buzzer then sounds on RX loss; not in dry grass; the VTX in pit mode or at its lowest power; disconnect the battery as soon as you reach it), go back to the takeoff point, enter the coordinates from the last row of the CSV into your phone's navigator and walk only by them, with track recording on. The result is checked with numbers: the point the navigator led you to is no farther than 10–15 m from the aircraft (the same tolerance as in item 2), the buzzer becomes audible from roughly the distance written down in item 1; write down both distances and the time from the start until your hand touches the aircraft. In addition — the momentum correction for a point you don't have: an aircraft lost power at a height of 40 m at a speed of 15 m/s — search v × √(2h/g) ≈ 43 m forward along the heading from the last point (for the 20 m/s and 30 m from the theory — about 50 m).
 
 ### Worked example: a one-page protocol
 - **Site:** takeoff point — level dirt ground, no grass in the props; flight zone — a 120° sector to the north, up to 150 m; prohibited direction — the road to the east; a power line 300 m to the west, 25 m high.

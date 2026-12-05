@@ -18,7 +18,7 @@ related:
 next:
   - f-power
 source: content/foundation/f-electricity-101.md
-source_hash: 1c1517f0c39d
+source_hash: 7fcebf3c83a7
 ---
 
 ## summary
@@ -76,13 +76,13 @@ Capacity in Ah (or mAh) — how much current for how many hours. Energy Wh = Ah 
 {{widget:wire-drop}}
 
 ### Step 1. Electrical spec sheet
-A table: battery open-circuit voltage, the voltage of each cell, the 5 V and 9 V BEC outputs (with no load and with the on-board equipment connected), the resistance of the three phases of each motor.
+Props off while the battery is connected (`f-safety`, bench rules). A table: battery open-circuit voltage, the voltage of each cell, the 5 V and 9 V BEC outputs (with no load and with the on-board equipment connected), the resistance of the three phases of each motor.
 
 ### Step 2. Calculating the hover current
-From the motor's table: thrust per motor in hover → current → ×4 + 1 A for the on-board equipment. Write it down. Battery R_int: from the datasheet or measure it: U_open − U under a known current load, divided by the current.
+From the motor's table: thrust per motor in hover → current → ×4 + 1 A for the on-board equipment. Write it down. Battery R_int: from the datasheet or measure it: U_open − U under a known current load, divided by the current. The load is an electronic load or a power resistor rated for the current (never a short), the pack lies on a non-flammable surface under supervision with a fireproof bag at hand, and the load stays on only for the few seconds of the reading.
 
 ### Step 3. Cross-check
-After hovering — the average current from the log (the current sensor must be calibrated against a wattmeter). The discrepancy and its cause go into the spec sheet.
+After hovering (a hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger); abort: land and disarm on any oscillation) — the average current from the log (the current sensor must be calibrated against a wattmeter). The discrepancy and its cause go into the spec sheet.
 
 ### Step 4. LiPo checklist
 Your own one-page checklist: charging, storage, inspection, what to do after a crash, where the sand is. Pin it at the charging spot.

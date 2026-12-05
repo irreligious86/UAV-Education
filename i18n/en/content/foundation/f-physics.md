@@ -15,7 +15,7 @@ related:
 next:
   - f-power
 source: content/foundation/f-physics.md
-source_hash: 1bb6c3e05363
+source_hash: b09179a5529f
 ---
 
 ## summary
@@ -129,7 +129,7 @@ Angular acceleration = moment / moment of inertia J (for a 5" J in roll ≈ 0.00
 2. Multiply by the number of motors — that is the maximum thrust.
 3. Weigh the drone with the battery, camera and everything it carries in flight.
 4. T/W = maximum thrust / takeoff weight. Write it in the drone's logbook.
-5. Check against the log: the average hover throttle lies between `1 / (T/W)` and `√(1 / (T/W))` — thrust grows faster than throttle; more precisely — by the “Hover throttle” table in the theory.
+5. Check against the log (the hover only after the direction check without props below; a hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger)): the average hover throttle lies between `1 / (T/W)` and `√(1 / (T/W))` — thrust grows faster than throttle; more precisely — by the “Hover throttle” table in the theory.
 
 ### Checking directions without props
 1. Remove the props.

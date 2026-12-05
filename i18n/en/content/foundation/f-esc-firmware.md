@@ -20,7 +20,7 @@ related:
 next:
   - bf-rpm-filter
 source: content/foundation/f-esc-firmware.md
-source_hash: e8164d1f97ad
+source_hash: 27fcff3e85ae
 ---
 
 ## summary
@@ -245,16 +245,16 @@ If the battery flew off or came unclipped, everything goes silent: the ESC has n
 
 ## practice
 ### Step 1. Inventory
-Through passthrough, read each ESC: firmware and version, layout/target, PWM frequency, timing, direction. Write the table into the aircraft's spec sheet.
+Props off: passthrough needs the battery connected, and ESC Configurator can spin the motors. Through passthrough, read each ESC: firmware and version, layout/target, PWM frequency, timing, direction. Write the table into the aircraft's spec sheet.
 
 ### Step 2. Bidir DShot and RPM
 If the firmware supports it — enable bidirectional DShot and the number of poles in the flight controller. Betaflight: the Motors tab, with the motors spun up (without props) — RPM and the error percentage. Write down the eRPM and the mechanical RPM at 10 % throttle, check the conversion formula with your number of poles.
 
 ### Step 3. Flashing (if there is a benefit)
-Only if you need bidir DShot or EDT and they are not there: BLHeli_S → Bluejay (only on BB21/BB51 MCUs) or BLHeli_32 → AM32 if there is a target. First save the settings; the target — from the layout you read. After flashing — restore the direction and check the motor order and direction.
+Only if you need bidir DShot or EDT and they are not there: BLHeli_S → Bluejay (only on BB21/BB51 MCUs) or BLHeli_32 → AM32 if there is a target. First save the settings; the target — from the layout you read. After flashing — props off, restore the direction and check the motor order and direction.
 
 ### Step 4. PWM frequency: a comparison in flight
-Do not measure without props — you need the real operating mode. First, the calculation: from the eRPM in hover (from the OSD or a flight log with props on, not from the bench) calculate N = 10·f/eRPM for 24 and 48 kHz and write down which frequency the class table recommends. Then three flights on the same charged pack along the same route (30 s of hover, a pass, a few sharp throttle chops): 24 kHz, 48 kHz and 24 kHz again. In Bluejay changing the frequency means flashing a different hex with the same layout, after which you check the motor direction; in AM32 — a parameter. The third flight is needed to find out the spread between identical flights. For each flight write down: the average hover current, the ESC temperature at the end (EDT), the motor temperature by touch or with a pyrometer, the gyro noise at mid throttle in Blackbox, the behavior on throttle chops (prop wash), whether all motors start on arming.
+Do not measure without props — you need the real operating mode. First, the calculation: from the eRPM in hover (from the OSD or a flight log with props on, not from the bench) calculate N = 10·f/eRPM for 24 and 48 kHz and write down which frequency the class table recommends. Then three flights on the same charged pack along the same route (30 s of hover, a pass, a few sharp throttle chops; nobody within 15 m (30 m for 7″ and larger), a PREARM switch on 7″+; abort: land at once and disarm on any desync, motor stutter or ESC overheat warning): 24 kHz, 48 kHz and 24 kHz again. In Bluejay changing the frequency means flashing a different hex with the same layout, after which you remove the props and check the motor direction; in AM32 — a parameter. The third flight is needed to find out the spread between identical flights. For each flight write down: the average hover current, the ESC temperature at the end (EDT), the motor temperature by touch (after disarming and disconnecting the battery) or with a pyrometer, the gyro noise at mid throttle in Blackbox, the behavior on throttle chops (prop wash), whether all motors start on arming.
 
 | Flight | Frequency | N in hover | Hover current, A | ESC t, °C | Motors | Gyro noise | Throttle chop |
 |---|---|---|---|---|---|---|---|

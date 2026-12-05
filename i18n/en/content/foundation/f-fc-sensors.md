@@ -16,7 +16,7 @@ related:
 next:
   - bf-pid-reg-in-bf
 source: content/foundation/f-fc-sensors.md
-source_hash: 7f141fd4a8bd
+source_hash: 9515f1450d4f
 ---
 
 ## summary
@@ -92,7 +92,7 @@ A typical H743 board (30.5 mm): `UART1` — RX with an inverter (labeled SBUS), 
 5. Save the result in the build log next to a photo of the board.
 
 ### Checking the sensors after assembly
-1. Props off. Connect the FC to the configurator (Betaflight App, Mission Planner or QGroundControl) by USB; if a battery is connected too, keep the props off to the end of the check.
+1. Props off. Connect the FC to the configurator (Betaflight App, Mission Planner or QGroundControl) by USB; if a battery is connected too, keep the props off to the end of the check; the first battery connection of a new build goes through a smoke stopper (`f-safety`, bench rule 2).
 2. Tilt the drone: the model on the screen should repeat the movements on all three axes without delay.
 3. Calibrate the accelerometer on a level surface.
 4. Check that the barometer shows a change in altitude when you lift the drone by hand, and that the compass shows the heading.

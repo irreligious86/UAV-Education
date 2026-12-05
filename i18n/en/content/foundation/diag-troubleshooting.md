@@ -19,7 +19,7 @@ related:
 next:
   - bf-blackbox
 source: content/foundation/diag-troubleshooting.md
-source_hash: 9ea99e3e6c29
+source_hash: 9e7d203e6634
 ---
 
 ## summary
@@ -132,7 +132,7 @@ Each case of your own: symptom → steps (with facts) → cause → which branch
 
 ## practice
 ### Step 1. Analyze three faults
-Three faults — your own, training ones (create them: disconnect a motor signal wire, switch off the receiver, set `min_check` wrong) or from a forum with a log. Follow the tree strictly, writing down every step and fact.
+Three faults — your own, training ones (create them: disconnect a motor signal wire, switch off the receiver, set `min_check` wrong) or from a forum with a log. Follow the tree strictly, writing down every step and fact. Props off for the whole lab whenever a battery is connected: the checks use the Motors tab and arming (`f-safety`, bench rules).
 
 ### Step 2. A fact at every step
 The record of each step contains what was measured/read: “status: RXLOSS”, “5 V on RX: 4.98 V”, “phase A–B 0.08 Ω, B–C 0.08, A–C open”. Redo any step without a fact.
@@ -161,7 +161,7 @@ Each row is a fact that can be repeated. A row “probably the ESC” without a 
 The reflex from tree 6 works only if your hand has made this movement before. Three stages:
 1. **Bench, props off.** Flip the “manual” mode switch and confirm in the OSD or GCS that the mode really changed (Stabilize, ANGLE, Stabilized). Write the channel number, switch position and mode into the aircraft's spec sheet. Check that it is the same switch on all your models on the radio.
 2. **SITL** (ArduPilot, INAV or PX4 — the “from scratch” modules for your firmware). Hover in a position-holding mode at 10 m → switch to manual → hold altitude within a ±2 m corridor for 30 s → back again. Five repetitions in a row without losing altitude. Write down where the throttle stick was at the moment of switching.
-3. **Field.** Hover at 3–5 m over a soft area, an observer next to you, no people around. The same five switches. Then the same on an unexpected “mode!” call from the observer — the time from the call to the click must be within 2 seconds.
+3. **Field.** Hover at 3–5 m over a soft area, an observer next to you, nobody within 15 m (30 m for 7″ and larger). Abort: the same switch back to the position-holding mode, then land. The same five switches. Then the same on an unexpected “mode!” call from the observer — the time from the call to the click must be within 2 seconds.
 
 After each stage — a line in the logbook: date, aircraft, how many repetitions, maximum altitude loss. Repeat after every change of radio, model or switch layout.
 

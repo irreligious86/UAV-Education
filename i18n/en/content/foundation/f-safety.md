@@ -19,7 +19,7 @@ related:
 next:
   - f-regulations
 source: content/foundation/f-safety.md
-source_hash: ceebf9d30199
+source_hash: 694ae82fe53c
 ---
 
 ## summary
@@ -134,7 +134,7 @@ These flags are a safeguard, not a nuisance. The rule: fix the cause, don't disa
 - **A low-battery buzzer, a timer** — so you don't fly away on a depleted battery.
 
 ### The site and people
-The radius of the safe zone around the takeoff point is at least 10–15 m for a 5", 30 m for a 7" and larger and for an X8 (course guideline; the boundary is the same as for PREARM: from 7" the prop's energy in hover is 10 J and above, “The hazard in numbers”); nobody stands in the plane of the props at arming; take off away from yourself. Regulations and zones — the “Regulations” module, team organization — “Field operations”.
+The radius of the safe zone around the takeoff point and along the whole flight path is 15 m for a 5", 30 m for a 7" and larger and for an X8 (course guideline; the boundary is the same as for PREARM: from 7" the prop's energy in hover is 10 J and above, “The hazard in numbers”); nobody stands in the plane of the props at arming; take off away from yourself. Regulations and zones — the “Regulations” module, team organization — “Field operations”.
 
 The procedure at the site relies on voice and order, not on memory. Before arming, the pilot asks “Aircraft 1, arm?” and arms only after the reply “Clear to arm” — these are the team's radio exchange phrases from `ops-field`; without an observer, the pilot inspects the 360° zone themselves before arming. Batteries in the field lie in a fireproof box or bag, in the shade: in the sun a dark pack heats up, and a hot pack is not charged until it is back in the 10–45 °C window. Charging in the field is done only under supervision, on a non-flammable surface, never in a car with nobody in it. After a crash the order is: disarm with the switch (if the aircraft hasn't disarmed by itself), approach only after making sure the motors have stopped, disconnect the battery first, inspect the pack and send it into quarantine on a non-flammable surface for at least 15 minutes (`ops-maintenance`); a damaged pack is not charged and not put into another aircraft. The radio is switched off last: with the radio off and the battery connected, it is the failsafe that decides, not the pilot.
 
@@ -161,17 +161,17 @@ A failsafe test checks a chain of three links: the receiver really stops sending
 3. RC and VTX antennas: in place, intact, not in the prop plane; the VTX with its antenna on (without it the VTX can burn out — a guideline).
 4. Radio: the correct model, charged, the ARM/PREARM switches off, a failsafe test done on this aircraft.
 5. Video/OSD: voltage, LQ/RSSI (LQ — the share of control packets that arrived, %, normal near home — 100; RSSI — the signal level, dBm; in detail — `link-protocols`, `link-elrs`), warnings — no flags.
-6. Zone: people and animals outside the radius, take off away from yourself, obstacles accounted for, the site's rules.
+6. Zone: people and animals outside the radius: nobody within 15 m (30 m for 7″ and larger and for an X8) of the take-off point and the flight path, take off away from yourself, obstacles accounted for, the site's rules.
 7. After arming: 2–3 s of hover at 0.5–1 m — the response, the sound, no jitter; at any oddity — land.
 
 {{diagram:preflight-go-nogo|The pre-flight checklist as a “yes/no” chain: any item not passed stops the sortie, and an oddity in the first hover ends with a landing.}}
 
 ### Bench rules
 1. Props are removed before connecting the battery. Always. Including “for a second”.
-2. The first power-up of a new/resoldered build — through a smoke stopper, with a multimeter check before that (the “Electricity 101” module).
+2. The first power-up of a new/resoldered build — through a smoke stopper, with a multimeter check before that (the “Electricity 101” module). Soldering — in safety glasses, with fume extraction or an open window.
 3. Motor test — only without props, with limited throttle, with your hand next to the battery connector.
 4. Configurator connected → the `MSP` flag → arming impossible. Do not bypass it.
-5. Charging LiPo — in a fireproof bag/box, under supervision, with a balance charge, not on a flammable surface; storage at 3.8 V/cell.
+5. Charging LiPo — in a fireproof bag/box, under supervision, with a balance charge, not on a flammable surface, at a pack temperature of 10–45 °C; a swollen, punctured or crash-damaged pack is never charged; storage at 3.8 V/cell; the leads of a loose pack stay insulated so they cannot short.
 
 ### In a battery fire
 1. Do not touch it with your hands, do not blow on it. Step back, let people step back (the smoke is toxic).
@@ -180,7 +180,7 @@ A failsafe test checks a chain of three links: the receiver really stops sending
 4. Afterwards — do not leave it unattended for an hour (course guideline); the remains go into a metal container.
 
 ### After the flight
-1. Disarm, switch off the radio last (not first!), disconnect the battery.
+1. Disarm, disconnect the battery, and only then switch off the radio (last, not first!).
 2. Motor and ESC temperature by hand; inspection of the props and frame.
 3. An entry in the aircraft logbook: what you changed, how it flew, what you noticed; the log — if it was a test flight.
 
@@ -333,7 +333,7 @@ pack 52 C: do not charge: wait/warm up to 10-45 C
 
 ### Moving to real hardware: a failsafe test without props
 This step was not performed in the author's environment (it needs your own aircraft); the order follows `bf-failsafe` and `ap-safety-fs`.
-1. Props removed, the aircraft secured or lying on the bench, the battery charged, the firmware version and `diff all` / `.param` recorded in the logbook.
+1. Props removed, the aircraft secured or lying on the bench, the battery charged, the firmware version and `diff all` / `.param` recorded in the logbook, plus stage 1 of “Testing failsafe”: the chosen failsafe action and what the receiver outputs on link loss (CRSF: no frames; PWM/SBUS: “No Pulses”).
 2. The radio on, arm with the switch. Betaflight: the motors at idle; ArduPilot: PWM ≈ `MOT_PWM_MIN` + 0.1 × range, as in lab 1.
 3. Betaflight: raise the throttle to ~30 %, switch off the radio and time it with a stopwatch or from the log. ArduPilot: throttle at zero (as in lab 1), STABILIZE mode, switch off the radio. With the throttle raised, Copter assumes it has taken off: in STABILIZE/ACRO it disarms on RC loss only at zero throttle or after landing (`should_disarm_on_failsafe()` in `events.cpp`), otherwise it performs the `FS_THR_ENABLE` action (RTL or LAND) with the motors running — that scenario is tested only in SITL, as in lab 1.
 4. **Acceptance criteria:** Betaflight with DROP — the motors stopped no later than ~1.5 s (`failsafe_delay` = 15) and the OSD shows `FAILSAFE`/`RXLOSS`; ArduPilot with zero throttle — a disarm after ~1 s and “Radio Failsafe - Disarming” in the messages; in Betaflight, after the radio is switched back on, re-arming is possible only after the ARM switch is returned to “off” (the `ARM_SWITCH` flag).

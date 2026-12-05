@@ -22,7 +22,7 @@ related:
 next:
   - tools-overview
 source: content/foundation/eng-method-101.md
-source_hash: cb4b78c43497
+source_hash: 386fe59a12b8
 ---
 
 ## summary
@@ -187,7 +187,7 @@ A commit with a message saying what was done; the first line of the CHANGELOG.
 | REQ-01 | Hover for no less than 12 minutes on a 6S 4000 mAh battery | test | T-01: hover down to 3.5 V per cell, a timer |
 | REQ-02 | T/W of no less than 3 with all flight equipment | calculation + weighing | T-02 |
 | REQ-03 | Takeoff mass no more than 900 g | weighing | T-03 |
-| REQ-06 | On RC loss longer than 1 s — a failsafe landing or RTH | test | T-06: switching off the radio on the bench without props, then in the field |
+| REQ-06 | On RC loss longer than 1 s — a failsafe landing or RTH | test | T-06: the four stages of `f-safety` (configuration on paper, SITL, switching off the radio on the bench without props, then in the field — first with the failsafe switch, only then with the radio off) |
 | REQ-07 | Flights only outside restricted zones | map check | T-07: the site map in the folder |
 
 “The aircraft must be reliable” is not a requirement: it cannot be verified. “Not a single failure over 20 flights in a row” already can be.
@@ -281,7 +281,7 @@ next experiment: all four motors AND at 14.0 V          -> U(k=2) = 0.079, lower
 How to read this. The mean of 2.610 is 4 % above the limit, while the lower bound of 2.43 is below it: the decision is “not proven”. Monte Carlo matched the linear model to the hundredth (95 %: 2.44…2.79 versus 2.43…2.79), so linear combination is sufficient here. More than half of the variance comes from the unit-to-unit spread. Measuring all four motors removes it and raises the lower bound to 2.496 — almost, but not quite to the limit. A measurement at 14.0 V on its own gives 2.452, precise scales — 2.433. The first two experiments together give 2.530, and that is already “met”. If T₁ had been the batch mean over many measurements, the spread would contribute only 1.5 % (σ/√4) — check it by changing the line in `rows`.
 
 ### Step 7. Decision and a log entry
-Write down the decision in the format of section 7: “2026-11-26 — R-02: T/W = 2.61 ± 0.18 (k = 2) at 14.0 V and +35 °C → not proven; hypothesis: after measuring the four motors and a stand run at 14.0 V the lower bound is ≥ 2.5; verification: stand, logs 0051–0055; no rollback needed (config not changed)”. Then plug in your own data: the thrust from a stand or from the manufacturer's table, your mass, the end-of-flight voltage. If the thrust is taken from the datasheet rather than from a stand, replace the “stand calibration” row with the discrepancy between the datasheet and your combination. According to `des-thrust-stand`, a combination is usually 5–15 % weaker than the datasheet. Such a one-sided discrepancy is a known systematic effect: apply a −10 % correction to the thrust and an uncertainty of ±5 % (u = 5/√3 ≈ 2.9 %). If the sign of the discrepancy is unknown, take a half-width of 15 % (u = 15/√3 ≈ 8.7 %; course guideline). See how the decision changed.
+Write down the decision in the format of section 7: “2026-11-26 — R-02: T/W = 2.61 ± 0.18 (k = 2) at 14.0 V and +35 °C → not proven; hypothesis: after measuring the four motors and a stand run at 14.0 V the lower bound is ≥ 2.5; verification: stand, logs 0051–0055; no rollback needed (config not changed)”. Then plug in your own data: the thrust from a stand (the motor clamped to the stand, a prop guard, safety glasses, nobody in the prop plane, armed and disarmed with a switch from a distance — `des-thrust-stand`) or from the manufacturer's table, your mass, the end-of-flight voltage. If the thrust is taken from the datasheet rather than from a stand, replace the “stand calibration” row with the discrepancy between the datasheet and your combination. According to `des-thrust-stand`, a combination is usually 5–15 % weaker than the datasheet. Such a one-sided discrepancy is a known systematic effect: apply a −10 % correction to the thrust and an uncertainty of ±5 % (u = 5/√3 ≈ 2.9 %). If the sign of the discrepancy is unknown, take a half-width of 15 % (u = 15/√3 ≈ 8.7 %; course guideline). See how the decision changed.
 
 ### What you should end up with
 - The repository contains `README.md`, `requirements.md`, `architecture.jpg` (a photo of the diagram will do), `tests.md`, `CHANGELOG.md`.

@@ -18,7 +18,7 @@ related:
 next:
   - f-aero-props
 source: content/foundation/f-mechanics.md
-source_hash: e1d5d1ffbd21
+source_hash: 6f405f06cbde
 ---
 
 ## summary
@@ -84,7 +84,7 @@ For hover, a 3 m/s² upward acceleration, a 30° and a 45° bank: T = m·g·k (k
 I in roll/pitch: motors+props at L, battery and FC near the center, the frame — roughly as a ring of mass m_frame at a radius of 0.6·L. Write down I_roll, I_pitch, I_yaw (for yaw all the masses are in the horizontal plane: motors at L, battery — at the center).
 
 ### Step 4. Cross-check with the log
-From the hover log: hover throttle and current. Compare the current with the calculated one from step 2 (a discrepancy > 20% — an error in mass, the table, or strong wind). From a roll log: the maximum angular acceleration from the gyro (derivative of gyro) against the estimate α = ΔT_max·L / I — the order of magnitude should match.
+From the hover log: hover throttle and current (the hover and roll flights for this step: nobody within 15 m (30 m for 7″ and larger); abort: level the aircraft and land on any oscillation). Compare the current with the calculated one from step 2 (a discrepancy > 20% — an error in mass, the table, or strong wind). From a roll log: the maximum angular acceleration from the gyro (derivative of gyro) against the estimate α = ΔT_max·L / I — the order of magnitude should match.
 
 ### Lab
 A table of modes and moments of inertia for your own build, cross-checked with the log on two numbers (hover current, angular acceleration). Keep it in the build's spec sheet.

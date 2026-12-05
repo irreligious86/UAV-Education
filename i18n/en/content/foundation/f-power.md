@@ -16,7 +16,7 @@ related:
 next:
   - f-motors-esc
 source: content/foundation/f-power.md
-source_hash: 199d1c3797ff
+source_hash: fed93ab4353f
 ---
 
 ## summary
@@ -166,11 +166,11 @@ A retired battery is dangerous as long as there is energy in it. The goal is to 
 
 ## practice
 ### Safe LiPo handling
-1. Charge at 1C, on a non-flammable surface, under supervision, with balancing.
+1. Charge at 1C, in a fireproof bag or box on a non-flammable surface, under supervision, with balancing, at a pack temperature of 10–45 °C.
 2. Storage — about 3.8 V/cell (the Storage mode on the charger). A full battery left on a shelf for weeks degrades and swells.
 3. A swollen, punctured battery or one with a damaged wrap is taken out of service and disposed of: discharge to ~0 V through a load outdoors, insulate the terminals, collection point (procedure — in the theory). Not salt water and not the trash can.
 4. Transport — in a fireproof bag or box.
-5. After a hard crash, set the battery aside and watch it before charging.
+5. After a hard crash, disconnect the battery and quarantine it outdoors or in a fireproof box on a non-flammable surface for at least 15 minutes (`ops-maintenance`); a damaged pack is not charged.
 
 ### Lab: calculate the flight time and compare with the log
 1. Take the battery capacity and the average current from a Blackbox or DataFlash log.

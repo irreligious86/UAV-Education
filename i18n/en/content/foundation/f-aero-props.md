@@ -17,7 +17,7 @@ related:
 next:
   - f-frame-mech
 source: content/foundation/f-aero-props.md
-source_hash: cbef71a72e24
+source_hash: c744c251259d
 ---
 
 ## summary
@@ -133,10 +133,10 @@ In an X8 the lower prop works in the swirled, accelerated flow of the upper one:
 - Cross-check with the real log `CTUN.ThH` and `BAT.Curr` after the first hover: a discrepancy > 20% — an error in the weight or the table.
 
 ### Step 4. Overheating check
-The motor's continuous current in hover must be noticeably below its continuous rating (guideline ≤ 40 %, as in `des-sizing` and `f-components-choice`; if the manufacturer does not give a continuous current — compare with the maximum from the table, which is stricter). The check after 5 minutes of hover: the motor is warm, not hot.
+The motor's continuous current in hover must be noticeably below its continuous rating (guideline ≤ 40 %, as in `des-sizing` and `f-components-choice`; if the manufacturer does not give a continuous current — compare with the maximum from the table, which is stricter). The check after 5 minutes of hover, once landed, disarmed and with the battery disconnected: the motor is warm, not hot.
 
 ### Lab
-Do steps 1–3 for your own build with two prop options, choose and justify the choice with numbers; after a flight, compare the calculated hover current with the log.
+Do steps 1–3 for your own build with two prop options, choose and justify the choice with numbers; after a flight (a hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger and for an X8), a PREARM switch on 7″+; abort: land and disarm on any oscillation or a motor that runs hot), compare the calculated hover current with the log.
 
 **Reference for self-check.** First run your table on the 7" example from step 2: 350 g per motor in hover, a maximum of 1050 g at T/W 3:1, a hover current of 13 A, about 15 minutes on 6S 4000 mAh. If it matches — calculate your own build. A correct result: the motor's maximum thrust with the chosen prop is no less than required by the T/W, the motor current in hover is no higher than ~40 % of the continuous rating (or of the maximum from the table, if the continuous one is not given), g/W is close to the typical value for the size (5" ~4–6, 7" ~6–9, 10–15" ~10–14) or the difference is explained by your motor's table, the calculated hover current differs from the log by no more than 20 %. Common wrong results: g/W half the typical value (5–6 on a 15") — an error in the current or the wrong row of the table was taken; a discrepancy with the log of more than 20 % — a wrong weight, or the table was measured at a different voltage and the current was not recalculated (in the example — by 24 / 22.2 ≈ 1.08 times); the prop choice is “justified” by maximum thrust alone — you have to compare g/W at hover thrust, flight time depends on it.
 

@@ -22,7 +22,7 @@ related:
 next:
   - bf-intro
 source: content/foundation/ops-pilot-training.md
-source_hash: f9f59576be99
+source_hash: d3d7b7200969
 ---
 
 ## summary
@@ -239,8 +239,8 @@ In your own plan state: the hours per week, the simulator, the rate profile from
 ### Moving to real hardware
 1. Radio: a model for the simulator, USB Mode `Ask`, a cable with data lines. In the simulator after calibration all four axes reach their endpoints, and arm is assigned to the same switch as on the aircraft.
 2. Aircraft, **propellers off**: the Rateprofile Settings sub-tab of the PID Tuning tab in Betaflight App (Rate Profile Settings in App builds after 2025.12) shows the same six numbers as in the simulator; the arm switch is checked in the Modes tab.
-3. Whoop: the first battery — only hovering and landings, disarm right after touchdown.
-4. Field: the propellers are fitted at the site, the spotter is named, exercise 9 has been done once on the ground before the first takeoff.
+3. Whoop: the first battery — in a room with no people or pets (`f-micro-whoop`), only hovering at 0.5–1 m and landings, disarm right after touchdown.
+4. Field: nobody within 15 m (30 m for 7″ and larger); the propellers are fitted at the site, the spotter is named, exercise 9 has been done once on the ground before the first takeoff.
 
 The criterion for hardware: a log line with the date, the number of batteries, the exercise and the result in the units of the criterion.
 
