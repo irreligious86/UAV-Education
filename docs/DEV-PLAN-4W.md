@@ -169,7 +169,7 @@ Slots 1–28, 03 Dec 19:20 to 10 Dec 13:20 UTC.
 | 25 | Wed 09 Dec 19:20 | [x] | Numeric recommendations sweep in foundation, electronics and design: list every rule-of-thumb number without a stated origin; fix High findings, register the rest. |
 | 26 | Thu 10 Dec 01:20 | [~] | Sources. Move PX4 documentation links from v1.17 to v1.18 where the text states 1.18 facts; run the external link check and replace dead links; fill the missing `added` field in 33 modules. |
 | 27 | Thu 10 Dec 07:20 | [x] | Close remaining Critical and High findings of week 1. Check English/Russian parity of every week-1 fix (source hashes, line alignment). |
-| 28 | Thu 10 Dec 13:20 | [ ] | Week 1 report: `docs/reports/week-1.md` (checked, fixed, tests run, still open) and a summary to Alex. |
+| 28 | Thu 10 Dec 13:20 | [x] | Week 1 report: `docs/reports/week-1.md` (checked, fixed, tests run, still open) and a summary to Alex. |
 
 ## Week 2 — Stage 2: knowledge control
 
