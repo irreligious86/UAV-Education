@@ -27,14 +27,14 @@ a finished step is still ticked there.
 
 | # | Step | From | Why now |
 |---|---|---|---|
-| 1 | Slot 32: lab cards for INAV (16) and radio link (7): agent drafts `docs/audit/lab-cards/inav-link.json` with the foundation brief and number checks, `apply_lab_cards.py` inserts | slot 32 | same pipeline |
-| 2 | Slot 33: bring ArduPilot labs to the standard | slot 33 | |
-| 3 | Slot 34: bring PX4 and ROS 2 labs to the standard | slot 34 | |
-| 4 | Slot 35: bring companion labs to the standard | slot 35 | |
-| 5 | Slot 36: lab cards for electronics, design, estimation, tools and math | slot 36 | |
-| 6 | Slot 37: a self-check line for the labs that lack one (bf-pid, and the lessons with only a reference block) so every card can point to the same place | slot 30–31 findings | the cards exposed them |
+| 1 | Slot 33: lab cards for ArduPilot (24): agent drafts `docs/audit/lab-cards/ardupilot.json` with the same brief and checks, `apply_lab_cards.py` inserts | slot 33 | same pipeline |
+| 2 | Slot 34: bring PX4 and ROS 2 labs to the standard | slot 34 | |
+| 3 | Slot 35: bring companion labs to the standard | slot 35 | |
+| 4 | Slot 36: lab cards for electronics, design, estimation, tools and math | slot 36 | |
+| 5 | Slot 37: a self-check line for the labs that lack one (bf-pid, inav-intro, inav-missions, and the lessons with only a reference block); numbered steps for link-protocols so every card can point to the same place | slot 30–31 findings | the cards exposed them |
+| 6 | Slot 38: lab grading statuses (a checkbox no longer counts as a passed lab) | slot 38 | |
 
-Then: slot 37 onward; the ROS 2 square nodes' field mode against SITL inside the course Docker image (needs DDS and SITL in one job; the FSM and source guards are tested in CI); Liu 2018 and Tattu sources, and four links (OpenCV calib3d 5.x → 4.x, QGC video settings Stable_V5.0 → master, FETtec spike-absorber article, WMO 35713 → community.wmo.int/volume-i1) when Alex can answer fetch prompts: each replacement must be opened before it goes in.
+Then: slot 39 onward; the ROS 2 square nodes' field mode against SITL inside the course Docker image (needs DDS and SITL in one job; the FSM and source guards are tested in CI); Liu 2018 and Tattu sources, and four links (OpenCV calib3d 5.x → 4.x, QGC video settings Stable_V5.0 → master, FETtec spike-absorber article, WMO 35713 → community.wmo.int/volume-i1) when Alex can answer fetch prompts: each replacement must be opened before it goes in.
 
 **Decision recorded (settings storage, Alex asked about IndexedDB):** signed in, settings, language, theme, progress, bookmarks and notes live in the account database and are applied on any device after login; a guest's settings and language live in the browser. The browser store stays `localStorage`, not IndexedDB: the theme and the language must be read synchronously before the first paint (IndexedDB is asynchronous and would flash the default theme), the data is a few hundred bytes, and both stores are cleared together when a visitor clears site data, so IndexedDB would not survive longer. Revisit only if guests ever need large offline data.
 
@@ -51,6 +51,7 @@ Then: slot 37 onward; the ROS 2 square nodes' field mode against SITL inside the
 
 | When (UTC) | After | Change and reason |
 |---|---|---|
+| 2026-12-05 13:40 | slot 32 (INAV and link lab cards) | 23 cards, numbers and code spans checked; 69/176. Two more labs without a self-check line (inav-intro, inav-missions) and one without numbered steps (link-protocols) join the slot 37 row. ArduPilot next. |
 | 2026-12-05 12:30 | slot 31 (Betaflight lab cards) | 23 cards, numbers checked; 46/176 meet the standard. bf-pid has no self-check line (its card points to step 4); a step to add self-check lines where missing enters as row 6. INAV and link next. |
 | 2026-12-05 11:40 | slot 30 (foundation lab cards) | 23 cards in RU and EN from the labs' own text, numbers checked by script (card vs lesson, RU vs EN); rendered and checked at 1280/360 px. 23/176 meet the standard. Same pipeline for Betaflight next. |
 | 2026-12-05 10:30 | slot 29 (lab standard) | `docs/LABS.md`: eight fields in a lab card at the top of `## practice`; article template updated; `check_labs.py` in publish (warning mode) and `docs/audit/LAB-GAPS.md` baseline: 0/176 have a card, but 164 already have a self-check line, 158 step headings, 143 expected records, 123 safety rules to summarise. Quoted blocks now render as call-outs. Slot 29 ticked; foundation cards next. |
@@ -62,4 +63,3 @@ Then: slot 37 onward; the ROS 2 square nodes' field mode against SITL inside the
 | 2026-12-05 05:30 | slot 25 (numeric sweep) | 38 lessons: 32 unsourced numbers, none wrong or unsafe; all given an origin or a course-guideline label in both languages, one internal contradiction fixed (A-087). Slot 25 ticked. Next: audit-log rows so coverage is honest, then slot 26 (PX4 links to v1.18). |
 | 2026-12-05 04:30 | last field variant | `hold_s` in the field mode; px4-ros2 pass 3 runs the course node instead of a hand-edited circle node. A-086 follow-up closed: no lesson tells students to edit flight code before a real flight. A SITL run of all four field variants enters as row 6 (they are tested as logic and source only). Numeric sweep is next. |
 | 2026-12-05 03:40 | Alex: language bounce; field variant for ap-companion | Language switch now moves the page at once and keeps the choice pending until the server confirms it (cause: a second profile load overwrote the unsaved choice); theme pushes after 200 ms; e2e test that fails on the old code. `companion_field.py` with 3 tests; ap-companion points to it. One field variant left (px4-ros2). |
-| 2026-12-05 03:30 | out of turn (Alex), field variants continued | `OffboardFSM(field_mode=True)` plus `field` parameter and `~/start` service in both ROS 2 square nodes; 7 new tests in CI; ros2-px4 and ros2-app-arch now use the field mode instead of describing deletions. Two lessons with code inside the lesson (ap-companion, px4-ros2 circle) remain as row 1. The session was linked to Alex's computer, which cancelled the scheduled hourly reminders; re-arming waits for Alex's answer. |
