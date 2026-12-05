@@ -33,12 +33,13 @@ def check(ok, what):
         fails.append(what)
 
 
-pilot = mavutil.mavlink_connection("tcp:127.0.0.1:5760", source_system=255, source_component=190)
+pilot = mavutil.mavlink_connection("tcp:127.0.0.1:5760", source_system=255, source_component=190, autoreconnect=True)
 pilot.wait_heartbeat(timeout=60)
 L = mavutil.mavlink
 st = {"mode": "", "armed": False, "alt": 0.0, "vn": 0.0, "v": 0.0}
 modes_seen = []
 lock = threading.Lock()
+seen_types = set()
 
 
 def reader():
@@ -46,6 +47,9 @@ def reader():
         m = pilot.recv_match(blocking=True, timeout=1)
         if m is None or m.get_srcSystem() != 1:
             continue
+        if not seen_types:
+            print(f"     first message from the vehicle: {m.get_type()} sysid {m.get_srcSystem()} compid {m.get_srcComponent()}", flush=True)
+        seen_types.add(m.get_type())
         t = m.get_type()
         with lock:
             if t == "HEARTBEAT" and m.get_srcComponent() == 1:
