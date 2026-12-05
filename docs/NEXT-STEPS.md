@@ -27,14 +27,14 @@ a finished step is still ticked there.
 
 | # | Step | From | Why now |
 |---|---|---|---|
-| 1 | Slot 30: lab cards for the 23 foundation lessons (RU «Паспорт лабораторной», EN «Lab card», format `docs/LABS.md`), each field summarised from the lab itself, nothing invented; re-run `check_labs.py --report`; check one page in the browser | slot 30 | the card renders as a call-out (content_pipeline quoted blocks) |
-| 2 | Slot 31: bring Betaflight labs to the standard | slot 31 | |
-| 3 | Slot 32: bring INAV labs to the standard | slot 32 | |
-| 4 | Slot 33: bring ArduPilot labs to the standard | slot 33 | |
-| 5 | Slot 34: bring PX4 and ROS 2 labs to the standard | slot 34 | |
-| 6 | Slot 35: bring companion labs to the standard | slot 35 | |
+| 1 | Slot 31: lab cards for the 23 Betaflight lessons: an agent drafts `docs/audit/lab-cards/betaflight.json` (same brief and number checks as foundation), `scripts/apply_lab_cards.py` inserts it | slot 31 | same pipeline as slot 30 |
+| 2 | Slot 32: bring INAV labs to the standard | slot 32 | |
+| 3 | Slot 33: bring ArduPilot labs to the standard | slot 33 | |
+| 4 | Slot 34: bring PX4 and ROS 2 labs to the standard | slot 34 | |
+| 5 | Slot 35: bring companion labs to the standard | slot 35 | |
+| 6 | Slot 36: lab cards for electronics, design, estimation, tools and math | slot 36 | |
 
-Then: slot 36 onward; the ROS 2 square nodes' field mode against SITL inside the course Docker image (needs DDS and SITL in one job; the FSM and source guards are tested in CI); Liu 2018 and Tattu sources, and four links (OpenCV calib3d 5.x → 4.x, QGC video settings Stable_V5.0 → master, FETtec spike-absorber article, WMO 35713 → community.wmo.int/volume-i1) when Alex can answer fetch prompts: each replacement must be opened before it goes in.
+Then: slot 37 onward; the ROS 2 square nodes' field mode against SITL inside the course Docker image (needs DDS and SITL in one job; the FSM and source guards are tested in CI); Liu 2018 and Tattu sources, and four links (OpenCV calib3d 5.x → 4.x, QGC video settings Stable_V5.0 → master, FETtec spike-absorber article, WMO 35713 → community.wmo.int/volume-i1) when Alex can answer fetch prompts: each replacement must be opened before it goes in.
 
 **Decision recorded (settings storage, Alex asked about IndexedDB):** signed in, settings, language, theme, progress, bookmarks and notes live in the account database and are applied on any device after login; a guest's settings and language live in the browser. The browser store stays `localStorage`, not IndexedDB: the theme and the language must be read synchronously before the first paint (IndexedDB is asynchronous and would flash the default theme), the data is a few hundred bytes, and both stores are cleared together when a visitor clears site data, so IndexedDB would not survive longer. Revisit only if guests ever need large offline data.
 
@@ -51,6 +51,7 @@ Then: slot 36 onward; the ROS 2 square nodes' field mode against SITL inside the
 
 | When (UTC) | After | Change and reason |
 |---|---|---|
+| 2026-12-05 11:40 | slot 30 (foundation lab cards) | 23 cards in RU and EN from the labs' own text, numbers checked by script (card vs lesson, RU vs EN); rendered and checked at 1280/360 px. 23/176 meet the standard. Same pipeline for Betaflight next. |
 | 2026-12-05 10:30 | slot 29 (lab standard) | `docs/LABS.md`: eight fields in a lab card at the top of `## practice`; article template updated; `check_labs.py` in publish (warning mode) and `docs/audit/LAB-GAPS.md` baseline: 0/176 have a card, but 164 already have a self-check line, 158 step headings, 143 expected records, 123 safety rules to summarise. Quoted blocks now render as call-outs. Slot 29 ticked; foundation cards next. |
 | 2026-12-05 09:50 | field scripts against SITL | New CI job `field-sitl` (ArduCopter published SITL binary, scripted pilot): `companion_field.py` refuses before handover, moves the vehicle at 0.99 m/s, the vehicle stops 3.9 s after the last setpoint with GUID_TIMEOUT 3 s; `follow_field.py` refuses at 10 m and with the wider fence, follows at 1.03 m/s peak, hands back with one LOITER; neither script armed, disarmed or changed the mode otherwise. All 16 checks pass. ROS 2 nodes in SITL stay in the backlog; week 2 (lab standard) next. |
 | 2026-12-05 08:20 | six dead links | Web search shows aiag.org/FMEA and the Gens ace safety page still published (the GitHub runner was blocked, not the pages): kept. The other four have likely replacements, but opening a page now needs Alex's approval and he is away; by the rule "open each before replacing" they wait for him (listed under Then). Slot 26 stays partial; the SITL run of the field scripts moves up. |
@@ -62,4 +63,3 @@ Then: slot 36 onward; the ROS 2 square nodes' field mode against SITL inside the
 | 2026-12-05 03:40 | Alex: language bounce; field variant for ap-companion | Language switch now moves the page at once and keeps the choice pending until the server confirms it (cause: a second profile load overwrote the unsaved choice); theme pushes after 200 ms; e2e test that fails on the old code. `companion_field.py` with 3 tests; ap-companion points to it. One field variant left (px4-ros2). |
 | 2026-12-05 03:30 | out of turn (Alex), field variants continued | `OffboardFSM(field_mode=True)` plus `field` parameter and `~/start` service in both ROS 2 square nodes; 7 new tests in CI; ros2-px4 and ros2-app-arch now use the field mode instead of describing deletions. Two lessons with code inside the lesson (ap-companion, px4-ros2 circle) remain as row 1. The session was linked to Alex's computer, which cancelled the scheduled hourly reminders; re-arming waits for Alex's answer. |
 | 2026-12-05 02:40 | field variant, first script | `follow_field.py` + `follow_core.py` with 7 tests in CI (including an AST check that the field script never arms, overrides sticks or writes parameters); per-vision-pipeline now points to it in both languages. The other three script-driven labs stay as row 1 (ROS 2 / PX4 / companion scripts need a ROS-free core to test in CI). |
-| 2026-12-05 01:50 | targeted re-check (A-086) | All lessons checked for the two patterns: 7 high (lab text described follow, companion, offboard, ROS 2 square and Lua guard scripts as safer than the code: recorded targets, RC override taking the sticks, auto-land, a setpoint 5 m away, a node that arms by itself, a guard polygon at the SITL site), 6 medium and 4 low (abort switches not assigned), all fixed in both languages. New standing rule above. Follow-up row 6: field variants of the example scripts with tests, so lessons stop describing hand edits. |
