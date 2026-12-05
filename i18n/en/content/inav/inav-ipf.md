@@ -15,7 +15,7 @@ related:
   - ap-lua
 next: []
 source: content/inav/inav-ipf.md
-source_hash: 3d8ef558a474
+source_hash: ef4f136451c6
 ---
 
 ## summary
@@ -194,7 +194,7 @@ For the protection from the worked example write out all the input combinations 
 A row that behaves differently is an error in the rules found on the bench, not in the field.
 
 ### Lab
-Build the protection: if the voltage is below the threshold for longer than 3 s (DELAY) **and** the distance is greater than 50 m — latch (STICKY) and override the mode channel to the RTH position (`Override RC Channel`). Go through the truth table on the bench, test in INAV SITL, then in the field at a short distance. Before the field test confirm on the bench that the reset switch clears the latch and returns the mode channel to the pilot; in the field: nobody within 15 m, failsafe already tested, the reset switch is your abort. Save in your repository: the `logic`/`gvar` dump, the filled-in table, an OSD video with the GVAR state. The work is done when all five rows of the truth table gave the expected output on the bench (with a 50 m threshold instead of 300 m), and the Programming tab shows the same rule states as written in the table.
+Build the protection: if the voltage is below the threshold for longer than 3 s (DELAY) **and** the distance is greater than 50 m — latch (STICKY) and override the mode channel to the RTH position (`Override RC Channel`). Go through the truth table on the bench, test in INAV SITL, then in the field at a short distance. Before the field test confirm on the bench that the reset switch clears the latch and returns the mode channel to the pilot; in the field: nobody within 15 m (30 m for 7″ and larger), failsafe already tested, the reset switch is your abort. Save in your repository: the `logic`/`gvar` dump, the filled-in table, an OSD video with the GVAR state. The work is done when all five rows of the truth table gave the expected output on the bench (with a 50 m threshold instead of 300 m), and the Programming tab shows the same rule states as written in the table.
 
 **Reference for the self-check.** The correct build: DELAY(3000) on top of “voltage < threshold”, AND with the distance, STICKY set by the AND and reset by a switch — and only the latch result activates `Override RC Channel`. RTH is activated by a short sag on a throttle punch — the protection was built without DELAY. RTH turns off by itself as soon as the voltage recovers (the fifth row of the table fails) — there is no STICKY, the override hangs directly on the AND. The rule does not trigger at all — the activator is false or the operand type is mixed up (value 1 instead of GVAR 1): look at the live state on the Programming tab.
 
