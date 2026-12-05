@@ -23,7 +23,7 @@ related:
 next:
   - des-sizing
 source: content/foundation/ops-applications.md
-source_hash: def640eb401a
+source_hash: f3c3b3fe33fe
 ---
 
 ## summary
@@ -134,6 +134,16 @@ A weight from 25 kg takes you out of Open in the EU and the United Kingdom; in t
 - **If you get it wrong here:** you did not calculate pump saturation → under-application at speed, visible only as stripes on the field and not in the log (`ap-payload`); you took a quad for a 56 min mission → a landing on reserve in the middle of the field (`ops-weather`); a show without RTK → aircraft close in by the GNSS error, analysis — `mav-multi-vehicle`.
 
 ## practice
+> **Lab card**
+> - **Goal:** calculate four applied missions — mapping, thermal, a show and delivery — and choose the aircraft class and regulatory corridor; with a sprayer, check the dosing with water
+> - **Equipment and software:** calculation path — no hardware (a calculator or the `calc.py` script); for hardware — an ArduCopter with a sprayer, a measuring container, water
+> - **Input data:** the mission conditions of steps 1–4 (a 120 ha field, GSD 5 cm; a 10 cm target, 12 µm pixel; a 60 × 30 m picture; 2 kg over 8 km) and the module script output
+> - **Steps:** 1–4 — calculation; moving to hardware — bench without props (pump check with water)
+> - **Expected result:** altitude, GSD, line spacing and time; D_max and camera type; number of aircraft, observers and wind at 120 m; required endurance and radius; for hardware — test flow over 60 s
+> - **Pass criteria:** H = 109.6 m, GSD 4.56 cm/px, 56 min; D_max = 36.1 m, radiometric camera; 231 aircraft, RTK required; 28.3 min and 8.55 km; pump within ±5 % of the calculated flow; in full in the self-check at the end
+> - **Typical errors:** 17 min — line spacing equal to the frame width, side overlap forgotten; 108 m — the factor of 3 forgotten; 200 aircraft — the edge rows lost; 17.1 km — the radius not divided by 2
+> - **Safety:** calculation — no hardware; pump check — propellers off the whole time, with water before the first flight with chemicals; the test is off after arming
+
 ### Step 1. Mapping: from GSD to class
 The mission: an NDVI map of a 120 ha field with a GSD no worse than 5 cm; the camera as in the walkthrough (field of view 61.2° × 48.1°, 2592 px across), overlaps of 80 % forward and 70 % side, speed 10 m/s, a multirotor ceiling of 40 min. Calculate: the maximum height for 5 cm (H = 5/GSD₁₀₀·100), the GSD at 100 m, the line spacing, the frame interval, the productivity and the time on the lines alone. Compare the time with 40 min and choose the class by step 3 of the rule.
 

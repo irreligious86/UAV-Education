@@ -5,7 +5,7 @@ lab card; "already in the lab" lists material that exists elsewhere in the pract
 summarised into the card (steps headings, the self-check line, safety rules, expected records, a
 `## diagnostics` section for typical errors).
 
-**0 of 176 lessons meet the standard; 176 have no card.**
+**23 of 176 lessons meet the standard; 153 have no card.**
 
 | Section | Lesson | Card | Already in the lab |
 |---|---|---|---|
@@ -110,29 +110,29 @@ summarised into the card (steps headings, the self-check line, safety rules, exp
 | estimation | nav-resilience | none | steps, pass, safety, expect, errors |
 | estimation | nav-rtk | none | steps, pass, safety, expect, errors |
 | estimation | nav-terrain | none | steps, pass, safety, expect, errors |
-| foundation | diag-troubleshooting | none | steps, pass, safety, expect, errors |
-| foundation | eng-method-101 | none | steps, pass, safety, expect, errors |
-| foundation | f-aero-props | none | steps, safety, errors |
-| foundation | f-components-choice | none | steps, pass, expect, errors |
-| foundation | f-electricity-101 | none | steps, pass, safety, expect, errors |
-| foundation | f-esc-firmware | none | steps, pass, safety, expect, errors |
-| foundation | f-fc-sensors | none | pass, safety, expect, errors |
-| foundation | f-frame-mech | none | steps, safety, expect, errors |
-| foundation | f-mechanics | none | steps, safety, expect, errors |
-| foundation | f-micro-whoop | none | steps, pass, safety, expect, errors |
-| foundation | f-motors-esc | none | pass, expect, errors |
-| foundation | f-physics | none | pass, safety, expect, errors |
-| foundation | f-power | none | errors |
-| foundation | f-regulations | none | steps, pass, expect, errors |
-| foundation | f-remote-id-security | none | steps, pass, expect, errors |
-| foundation | f-safety | none | pass, safety, expect, errors |
-| foundation | f-starter-kit | none | steps, pass, expect, errors |
-| foundation | ops-applications | none | steps, pass, safety, expect, errors |
-| foundation | ops-case-studies | none | steps, pass, expect, errors |
-| foundation | ops-field | none | steps, pass, safety, expect, errors |
-| foundation | ops-maintenance | none | steps, pass, errors |
-| foundation | ops-pilot-training | none | steps, pass, safety, expect, errors |
-| foundation | ops-weather | none | steps, pass, safety, expect, errors |
+| foundation | diag-troubleshooting | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| foundation | eng-method-101 | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| foundation | f-aero-props | goal, equip, input, steps, expect, pass, errors, safety | steps, safety, expect, errors |
+| foundation | f-components-choice | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| foundation | f-electricity-101 | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| foundation | f-esc-firmware | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| foundation | f-fc-sensors | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
+| foundation | f-frame-mech | goal, equip, input, steps, expect, pass, errors, safety | steps, safety, expect, errors |
+| foundation | f-mechanics | goal, equip, input, steps, expect, pass, errors, safety | steps, safety, expect, errors |
+| foundation | f-micro-whoop | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| foundation | f-motors-esc | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
+| foundation | f-physics | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
+| foundation | f-power | goal, equip, input, steps, expect, pass, errors, safety | safety, expect, errors |
+| foundation | f-regulations | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| foundation | f-remote-id-security | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| foundation | f-safety | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
+| foundation | f-starter-kit | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| foundation | ops-applications | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| foundation | ops-case-studies | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| foundation | ops-field | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| foundation | ops-maintenance | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| foundation | ops-pilot-training | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| foundation | ops-weather | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | inav | inav-adjustments | none | steps, pass, safety, expect, errors |
 | inav | inav-cli-backup | none | steps, pass, safety, expect, errors |
 | inav | inav-geozones-landing | none | steps, pass, safety, expect, errors |

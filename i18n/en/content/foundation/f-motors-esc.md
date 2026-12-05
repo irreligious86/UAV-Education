@@ -18,7 +18,7 @@ related:
 next:
   - f-fc-sensors
 source: content/foundation/f-motors-esc.md
-source_hash: f5ab50e554f1
+source_hash: 40ea768128d9
 ---
 
 ## summary
@@ -84,6 +84,16 @@ A 5" freestyle 6S, 700 g: you need T/W ≥ 6 (the freestyle band in `f-physics`)
 - **If you get it wrong here:** `motor_poles` is not equal to the number of magnets → RPM from eRPM is converted wrongly, the RPM filter places the notch in the wrong place, motor noise goes into the PID (`bf-rpm-filter`). A prop too big for the KV or weak demag compensation → desync: in the log, an eRPM dip of one motor, the aircraft twitches or flips over (tree 3 in `diag-troubleshooting`, settings — `f-esc-firmware`).
 
 ## practice
+> **Lab card**
+> - **Goal:** safely do the build's first power-up and check every motor and ESC on the bench: direction, smoothness, RPM and telemetry errors
+> - **Equipment and software:** a new build on Betaflight or ArduPilot, a current limiter (bulb or smoke stopper), ESCs with BLHeli_S, Bluejay, BLHeli_32 or AM32 firmware
+> - **Input data:** your firmware's frame diagram; no other data
+> - **Steps:** 1–5 — bench without props (current limiter, Motors tab, bidir DShot telemetry, hand inspection); the DShot protocol is chosen by the PID loop
+> - **Expected result:** a motor table: direction, sound and smoothness, play and grinding, eRPM at 10 % throttle, DShot errors; the ESC firmware and its bidir DShot support
+> - **Pass criteria:** the limiter bulb flashed briefly and went out; every motor's direction matches the frame diagram; no growling, play or grinding; DShot telemetry errors no higher than 1 % with the battery connected; in full in the self-check at the end
+> - **Typical errors:** the bulb stays brightly lit — a short circuit, disconnect the battery and search; `E%` above zero — signal wire soldering and ground, DShot300 instead of 600; the RPM filter does not enable — ESC firmware without bidir DShot or a wrong `motor_poles`
+> - **Safety:** props off; the first power-up of a new build only through a current limiter; if the bulb stays brightly lit — disconnect the battery and look for the short
+
 ### Checking motors and ESCs on the bench
 1. Remove the props.
 2. Connect the battery through a current limiter (smoke stopper) at the first power-up of a new build.

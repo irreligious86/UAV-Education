@@ -22,7 +22,7 @@ related:
 next:
   - tools-overview
 source: content/foundation/eng-method-101.md
-source_hash: 386fe59a12b8
+source_hash: abad0170c313
 ---
 
 ## summary
@@ -166,6 +166,16 @@ Do not confuse two concepts. **Repeatability**: a new flight gives a different n
 - **If you get it wrong here:** there is no loss-of-link requirement and no test for it → the failsafe triggers for the first time in the air and does something nobody chose (`bf-failsafe`). The configuration was changed without a line in the log → after an accident it is impossible to reconstruct which change caused it: the analysis ends with the words “not established” (`ops-case-studies`).
 
 ## practice
+> **Lab card**
+> - **Goal:** set up the `my-drone` engineering folder with testable requirements, tests and a log, and decide on R-02 with an error budget and a guard band
+> - **Equipment and software:** git, Python 3.13 and NumPy 2.5 (`tw_budget.py`), a scale; for your own data — a thrust stand (`des-thrust-stand`) or the manufacturer's table
+> - **Input data:** example data: thrust 750 g at 16.0 V and +20 °C, mass 860 g on a ±2 g scale, 3 % spread, stand 0.61 % (k = 2); then your own thrust, mass and end-of-flight voltage
+> - **Steps:** 1–5 — paper and git (repository, requirements, architecture, tests, commit); 6–7 — calculation (budget script, decision in the log)
+> - **Expected result:** `README.md`, `requirements.md`, `architecture.jpg`, `tests.md`, `CHANGELOG.md`; in `tests.md` for R-02 — T/W ± U (k = 2), the conditions and a decision: “met”, “not met” or “not proven”
+> - **Pass criteria:** 8+ requirements with number, unit and verification method; no requirement without a test; script gives T/W = 2.610, U = 0.177, interval 2.43…2.79, “NOT PROVEN”, P(T/W < 2.5) = 10.3 % (seed 42); in full in the self-check at the end
+> - **Typical errors:** T/W = 3.49 and “met” — voltage and temperature corrections forgotten; U ≈ 0.09 — the k = 2 factor forgotten; “met because 2.61 > 2.5” — the mean compared without a guard band
+> - **Safety:** the main work is paper and calculation; when measuring thrust on a stand — motor clamped, prop guard, safety glasses, nobody in the prop plane, arm and disarm by a switch from a distance (`des-thrust-stand`)
+
 ### Step 1. Repository
 Create a `my-drone` repository with files following the template above. In the README — three paragraphs: what the aircraft is, what it is for, its current state.
 

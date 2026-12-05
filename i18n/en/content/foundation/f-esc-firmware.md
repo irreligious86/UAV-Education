@@ -20,7 +20,7 @@ related:
 next:
   - bf-rpm-filter
 source: content/foundation/f-esc-firmware.md
-source_hash: 27fcff3e85ae
+source_hash: 74187d1a8c0d
 ---
 
 ## summary
@@ -244,6 +244,16 @@ If the battery flew off or came unclipped, everything goes silent: the ESC has n
 - **If you get it wrong here:** the RPM filter is enabled, but the ESC firmware does not reply over bidirectional DShot → the `DSHOT_TELEM` flag, the aircraft won't arm (`bf-arming-safety`, tree 1 in `diag-troubleshooting`). The demagnetization compensation is too small for a large motor → a desync on a sharp throttle change: the motor stops, the crash detector triggers — while the cause is in the ESC settings (tree 6 in `diag-troubleshooting`).
 
 ## practice
+> **Lab card**
+> - **Goal:** read and record your ESC settings, enable bidir DShot and check the RPM, choose the PWM frequency from three flights and convert setting dumps to units
+> - **Equipment and software:** an aircraft with ESCs on BLHeli_S/Bluejay or BLHeli_32/AM32, Betaflight (Motors tab, Blackbox), ESC Configurator via passthrough, an optional pyrometer
+> - **Input data:** your own ESC settings; for step 5 — dumps of two ESCs (Bluejay and AM32), a 6S battery at 22.0 V
+> - **Steps:** 1–3 — bench without props (inventory, bidir DShot, flashing), 4 — calculation and field (three flights), 5 — paper (conversion to units)
+> - **Expected result:** an ESC table in the aircraft passport; eRPM and mechanical RPM at 10 % throttle; a three-flight table (N, hover current, ESC t, motors, gyro noise, throttle chop) with a conclusion; step 5 values with units
+> - **Pass criteria:** RPM errors near 0 %; RPM = eRPM / (pole count / 2); PWM frequency by the decision rule from three flights (24, 48, 24 kHz); step 5 matches the reference: angles to 0.01°, thresholds to 0.1 V; in full in the self-check at the end
+> - **Typical errors:** a conclusion from two flights without the repeat; RPM off from the real value by the same factor — wrong pole count; after reflashing a motor spins the wrong way — direction not restored; 30° instead of 18.75° in step 5
+> - **Safety:** props off for passthrough and after flashing; in flight nobody within 15 m (30 m for 7″ and larger), PREARM on 7″+; abort — land and disarm on desync, motor twitch, ESC overheat; touch motors only after disconnecting the battery
+
 ### Step 1. Inventory
 Props off: passthrough needs the battery connected, and ESC Configurator can spin the motors. Through passthrough, read each ESC: firmware and version, layout/target, PWM frequency, timing, direction. Write the table into the aircraft's spec sheet.
 

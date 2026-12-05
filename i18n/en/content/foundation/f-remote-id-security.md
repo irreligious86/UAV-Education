@@ -20,7 +20,7 @@ related:
 next:
   - mav-component
 source: content/foundation/f-remote-id-security.md
-source_hash: c60ea4b06818
+source_hash: 1e1fc8b0b811
 ---
 
 ## summary
@@ -92,6 +92,16 @@ For a home-built FPV aircraft this means: in the US — a broadcast module (or a
 - **If you get it wrong here:** a radio port was left on MAVLink 1 or without signing → a foreign command changes the mode or disarms; in the log it looks like a disarm “by itself” (tree 6 in `diag-troubleshooting`, the `MODE.Rsn` field). On a build with mandatory Remote ID the module is not working → the aircraft won't arm, and you need to look not at the motors but at PreArm (`ap-safety-fs`).
 
 ## practice
+> **Lab card**
+> - **Goal:** map your aircraft's channels, check MAVLink signing in SITL, close unneeded companion ports and check Remote ID
+> - **Equipment and software:** ArduPilot SITL with MAVProxy, Python with pymavlink; a companion or a virtual machine; if available — a Remote ID module (ArduRemoteID on an ESP32-S3) and a phone with OpenDroneID
+> - **Input data:** the channel table from the theory; the step 2 scripts; the SITL port `tcp:127.0.0.1:5763`
+> - **Steps:** 1 — paper (channel map), 2 — SITL (signing), 3 — companion or virtual machine, 4 — Remote ID module or paper (list of requirements)
+> - **Expected result:** a channel map with the three most dangerous items; three SITL results; `ss -tulpn` output before and after; an OpenDroneID check or your country's list of requirements
+> - **Pass criteria:** without the key the mode stays, with it the mode changes, downlink telemetry readable both ways; second `ss -tulpn` shows only needed ports on specific addresses; OpenDroneID shows ID, aircraft and pilot positions; in full in the self-check at the end
+> - **Typical errors:** mode changed without key — script goes via MAVProxy and channel 0, not straight to SITL; commands fail — GCS key differs from the autopilot's; companion telemetry visible to all — broadcast address, network-wide ROS 2 discovery
+> - **Safety:** no hardware — no physical risk (SITL and a computer; the Remote ID module is optional)
+
 ### Step 1. A map of your aircraft
 The table from the theory for your own aircraft: which channels exist, what is currently open (port, protocol, password, address). Mark the three most dangerous items.
 

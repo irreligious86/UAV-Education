@@ -22,7 +22,7 @@ related:
 next:
   - bf-intro
 source: content/foundation/ops-pilot-training.md
-source_hash: d3d7b7200969
+source_hash: 7dfc556db690
 ---
 
 ## summary
@@ -185,6 +185,16 @@ One line per session: the date; simulator or aircraft; minutes or number of batt
 - **If you get it wrong here:** different rates in the simulator and on the aircraft look like “bad PIDs” and lead to needless retuning; the ANGLE habit and abrupt throttle give crashes that are searched for in failsafe and the link (`bf-failsafe`), although the cause is in the hands.
 
 ## practice
+> **Lab card**
+> - **Goal:** convert rates from the configuration to °/s, find the matching simulator profile, calculate an orbit and draw up a four-week training plan with criteria
+> - **Equipment and software:** a calculator; for hardware — a radio with a data cable, a simulator, Betaflight App, a whoop and an aircraft for the field
+> - **Input data:** the step 1 configuration fragment (`rates_type = ACTUAL`, 15/60/40 for roll and pitch, 12/50/30 for yaw); the three simulator profiles of step 3
+> - **Steps:** 1–5 — calculation and paper; moving to hardware: 1 — simulator, 2 — bench without props, 3 — whoop indoors, 4 — field
+> - **Expected result:** six profile numbers in the log; °/s at half and full stick; the chosen simulator profile; orbit parameters; a four-week plan; for hardware — a log line for the first session
+> - **Pass criteria:** profile 150 / 600 / 0.40 and 120 / 500 / 0.30; 145.3 °/s, 600 °/s and 128.3 °/s within 1 °/s; profile A chosen; orbit r = 4.4 m, ω = 65 °/s, n = 1.15; in full in the self-check at the end
+> - **Typical errors:** B chosen — same digits, but the rate type ignored; 70.3 °/s instead of 145.3 — the C·x term lost; “flew 5 hours” instead of a weekly criterion in exercise units
+> - **Safety:** propellers off on the bench; whoop indoors with no people or animals, hover at 0.5–1 m, disarm right after touchdown; field — nobody within 15 m (30 m for 7″ and larger), spotter named
+
 The practice is a calculation: no simulator or aircraft is needed, only a calculator. The configuration fragment below was composed for the exercise — it is not a dump from a specific aircraft.
 
 ### Step 1. Read the rates from the configuration

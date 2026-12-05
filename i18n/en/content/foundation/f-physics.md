@@ -15,7 +15,7 @@ related:
 next:
   - f-power
 source: content/foundation/f-physics.md
-source_hash: b09179a5529f
+source_hash: 9a09e8160b0d
 ---
 
 ## summary
@@ -124,6 +124,16 @@ Angular acceleration = moment / moment of inertia J (for a 5" J in roll ≈ 0.00
 - **If you get it wrong here:** the motor order or direction in the firmware does not match the build → a flip on takeoff, Betaflight disarms with the reason RUNAWAY (`bf-arming-safety`, tree 2 in `diag-troubleshooting`). T/W around 2:1 → in a gust a motor hits 100 %, the mixer cannot execute the command, and yaw is lost first (`ctl-allocation`).
 
 ## practice
+> **Lab card**
+> - **Goal:** calculate your build's T/W from the thrust table and the scale and check the hover throttle from the log against the calculated band
+> - **Equipment and software:** your drone, a scale, the motor datasheet with a thrust table, Betaflight (Motors, Blackbox) or ArduPilot (Motor Test, `CTUN.ThO`)
+> - **Input data:** the thrust table for your prop and voltage; the worked example: 1500 g per motor, 6S, 1450 g, T/W ≈ 4.1
+> - **Steps:** 1–4 — calculation and weighing; direction check 1–3 — bench without props; 5 — field (hover, throttle from the log)
+> - **Expected result:** mass with the battery, maximum thrust with its source, T/W in the drone log, hover throttle from the log, a motor table marked “ok”
+> - **Pass criteria:** the hover throttle from the log falls between 1/(T/W) and √(1/(T/W)) (24–49 % in the example); order and direction of all motors checked without props, each marked “ok”; in full in the self-check at the end
+> - **Typical errors:** hover throttle outside the band — thrust table not for your voltage or mass not weighed with everything that flies; the drone flips right on take-off — motor order, spin direction or props mixed up
+> - **Safety:** hover only after the direction check without props; hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger)
+
 ### Lab: calculate the T/W of your build
 1. Find the thrust table for your prop and voltage in the motor's datasheet: the maximum thrust of one motor, g.
 2. Multiply by the number of motors — that is the maximum thrust.

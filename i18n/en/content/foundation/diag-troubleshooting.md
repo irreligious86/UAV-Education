@@ -19,7 +19,7 @@ related:
 next:
   - bf-blackbox
 source: content/foundation/diag-troubleshooting.md
-source_hash: 9e7d203e6634
+source_hash: 99be61031f45
 ---
 
 ## summary
@@ -131,6 +131,16 @@ Each case of your own: symptom → steps (with facts) → cause → which branch
 - **If you get it wrong here:** the aircraft was powered on or reflashed before the log was copied → the disarm reason is lost, the analysis ends with “not established” (`ops-case-studies`). A triggered crash detector was taken for the cause → the real failure (desync, a thrown prop) remains and will repeat on the next flight (`f-esc-firmware`). Two parameters changed at once → it is unclear what helped and what broke (`eng-method-101`).
 
 ## practice
+> **Lab card**
+> - **Goal:** find three faults by the tree, confirming every step with a fact, add your own case to the tree and rehearse the switch to the manual mode
+> - **Equipment and software:** your aircraft on Betaflight (Motors tab, CLI, `status`), a multimeter, a magnifier; ArduPilot, INAV or PX4 SITL; a radio with a manual-mode switch
+> - **Input data:** three faults: training ones (a disconnected motor signal wire, a receiver switched off, a wrong `min_check`) or from a forum with a log; the trees from the theory
+> - **Steps:** 1–3 — bench without props (search by the tree, facts, your own branch); reflex rehearsal: 1 — bench without props, 2 — SITL, 3 — field
+> - **Expected result:** three “check — fact — conclusion” tables with the search time; your own branch in `troubleshooting.md`; rehearsal log lines: date, aircraft, number of repeats, maximum height loss
+> - **Pass criteria:** every “Fact” cell holds a number or verbatim firmware message, the last row is the post-repair check; training-fault causes matched; five switches in a row within a ±2 m corridor; in full in the self-check at the end
+> - **Typical errors:** a step without a check (“probably the ESC”) is a guess — redo it; “reflashed and it works” with no cause found — the case stays open; the symptom remains after a part swap — go back to the last confirmed fact
+> - **Safety:** props off whenever a battery is connected; disconnect the signal wire unpowered; field hover at 3–5 m over soft ground, observer beside you, nobody within 15 m (30 m for 7″ and larger); abort — switch to position hold, land
+
 ### Step 1. Analyze three faults
 Three faults — your own, training ones (create them: disconnect a motor signal wire, switch off the receiver, set `min_check` wrong) or from a forum with a log. Follow the tree strictly, writing down every step and fact. Props off for the whole lab whenever a battery is connected: the checks use the Motors tab and arming (`f-safety`, bench rules).
 

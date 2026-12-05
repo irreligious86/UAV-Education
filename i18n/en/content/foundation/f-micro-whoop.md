@@ -30,7 +30,7 @@ related:
 next:
   - bf-setup-scratch
 source: content/foundation/f-micro-whoop.md
-source_hash: 7e39853106ee
+source_hash: 23c591294017
 ---
 
 ## summary
@@ -189,6 +189,16 @@ Why train on a whoop in particular. The cost of a mistake is a bent prop. Six ce
 - **If you get it wrong here:** PH2.0 or an old cell → sag → a false LAND NOW and a VTX reboot, which will surface in `bf-modes-osd` and `link-vtx`. A radio on ELRS 4.x with an SPI receiver → “won't bind”, and people look for it in `link-elrs`. `motor_poles = 14` on a 12-pole motor → notches off the frequency, noise and hot motors in `bf-rpm-filter`.
 
 ## practice
+> **Lab card**
+> - **Goal:** calculate the connector drop and the whoop's flight time, find three errors in the training `diff` and, with hardware, check the findings on your own board
+> - **Equipment and software:** calculation path — no hardware (theory formulas, script output); for hardware — a 65 mm 1S LiHV whoop on Betaflight, a charger that measures resistance, a radio
+> - **Input data:** step 1: a 1S 300 mAh LiHV cell, E = 3.90 V, 60 mOhm, PH2.0 (10 and 20 mOhm per contact) and A30 (1.6 mOhm); the training `diff` of step 4; for hardware — your board's `diff all`
+> - **Steps:** 1–4 — calculation (data, connector drop, flight time, errors in the `diff`); moving to hardware: 1–5 — bench without props, 6 — first flight indoors
+> - **Expected result:** drops and board voltages at 3.5 and 10 A; flight time for 5 A; three errors with what the pilot will see; for hardware — entries in the aircraft log next to the criteria
+> - **Pass criteria:** hand calculation = script to 0.01 V; for 5 A — 2.9 min; notch 667 Hz instead of 500 Hz; thresholds 7.00 and 6.60 V with 2.17 V in the OSD; WARNING only at 3.29 V; in full in the self-check at the end
+> - **Typical errors:** `motor_pwm_protocol = DSHOT300` or `vbat_max_cell_voltage = 440` listed as errors; `motor_poles` corrected to 14 instead of 12; connector drop half the script's — the second contact forgotten
+> - **Safety:** no hardware for the calculation; on hardware: props off until the last item, cells on a non-flammable surface, supervised, never swollen; motors spin over 3 s after radio off — disconnect battery; fly indoors, no people or animals; abort — disarm ARM
+
 No hardware is needed. All the numbers are calculated with the formulas from the theory. The check script was run, and its output is given in step 2.
 
 ### Step 1. Input data

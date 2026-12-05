@@ -19,7 +19,7 @@ related:
 next:
   - eng-method-101
 source: content/foundation/f-components-choice.md
-source_hash: b62c5a172c97
+source_hash: 9c80696e8a6e
 ---
 
 ## summary
@@ -95,6 +95,16 @@ The calculator below computes T/W, hover current and flight time from your numbe
 - **If you get it wrong here:** T/W less than 2 at full load → hovering on most of the throttle range, no margin in wind (`f-physics`, `ops-weather`). Li-Ion chosen for an average current above 1.5C per cell → the cells overheat over a long flight, and the cells age faster, so their resistance and sag grow pack by pack (`el-battery-packs`). Fewer UARTs than consumers → nowhere to connect the GPS or VTX (`bf-ports`).
 
 ## practice
+> **Lab card**
+> - **Goal:** draw up an aircraft specification with numeric requirements, a T/W and flight-time calculation and a justified choice between two alternatives
+> - **Equipment and software:** paper and the `tw-calc` calculator only; manufacturers' thrust tables, datasheets, a scale for weighing components
+> - **Input data:** your own aircraft idea; the calculator defaults: 1400 g, 4 motors of 1200 g, 6.5 g/W, 6S 4000 mAh, 0.8 A for the electronics
+> - **Steps:** 1–4 — paper and calculation (requirements, specification, calculation, alternatives)
+> - **Expected result:** an 8–12 row requirements table, a specification with mass, price and data source, a calculation of T/W, hover throttle, current and time, a table of two alternatives with weighted criteria
+> - **Pass criteria:** worked calculation reproduced (T/W 3.43, ≈ 10.5 A, ≈ 18 min; with 400 g load — 2.67, 13.3 A, ≈ 14.5 min); wire and hardware mass added (5–10 %); T/W ≥ 2; 4–6 weighted criteria; in full in the self-check at the end
+> - **Typical errors:** a requirement without a number (“flies a long time”); mass without wires, connectors and hardware is understated; T/W 3 on paper but hover above 60 % throttle — thrust table for another voltage or prop, real mass higher
+> - **Safety:** no hardware — no physical risk
+
 {{widget:tw-calc}}
 
 ### Step 1. Requirements

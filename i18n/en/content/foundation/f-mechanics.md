@@ -18,7 +18,7 @@ related:
 next:
   - f-aero-props
 source: content/foundation/f-mechanics.md
-source_hash: 6f405f06cbde
+source_hash: 3f799c3945a2
 ---
 
 ## summary
@@ -74,6 +74,16 @@ Putting it all together: for any maneuver you can estimate the thrust needed (�
 - **If you get it wrong here:** the thrust margin in the heaviest mode is less than 20 % → in a gust or a voltage sag the aircraft loses altitude in a bank; at the field this shows up as a hover throttle in wind above 65–71 %, i.e. T/W below 2 (the “Hover throttle” table in `f-physics`, `ops-weather`). The current is calculated only for hover → the battery capacity and flight time are overestimated (`f-power`).
 
 ## practice
+> **Lab card**
+> - **Goal:** calculate the thrust and current in flight modes and the moments of inertia of your build, and check them against the log by hover current and angular acceleration
+> - **Equipment and software:** your aircraft, a scale, the motor thrust table (thrust → current), hover and roll logs with gyro data
+> - **Input data:** mass m with the battery, arm L, masses of large parts and their distances from the center; reference — the 1.4 kg example from the theory
+> - **Steps:** 1–3 — calculation (data, mode table, moments of inertia), 4 — field (hover and roll flights, check against the log)
+> - **Expected result:** a mode table (hover, 3 m/s² climb, 30° and 45° bank) with thrust, current and margin; I_roll, I_pitch, I_yaw; hover current and angular acceleration from the log — in the build passport
+> - **Pass criteria:** the 1.4 kg example matches (1400 gf, 1830 gf, I ≈ 0.0032 kg·m²); thrust margin in the heaviest mode ≥ 20 %; hover current within 20 % of the log; angular acceleration same order of magnitude; in full in the self-check reference at the end
+> - **Typical errors:** I orders of magnitude above the reference — masses in grams, arms in centimeters; I_yaw smaller than I_roll — that cannot happen; hover current far above calculated — wrong mass, table for another voltage, damaged props, wind
+> - **Safety:** in the hover and roll flights nobody within 15 m (30 m for 7″ and larger); abort: level the aircraft and land on any oscillation
+
 ### Step 1. Data
 Mass m with the battery (scales), lever arm L (center → motor axis), the masses of the large parts and their distances to the center, the motor's thrust table (thrust → current).
 

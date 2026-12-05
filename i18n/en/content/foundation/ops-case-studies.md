@@ -19,7 +19,7 @@ related:
 next:
   - diag-troubleshooting
 source: content/foundation/ops-case-studies.md
-source_hash: e900c848f107
+source_hash: db1df63a6b8e
 ---
 
 ## summary
@@ -96,6 +96,16 @@ Distinguish three types of cause: **hardware failure** (a part broke), **configu
 - **If you get it wrong here:** the analysis is done without a log → the cause is “not established”, the fix is chosen at random; so log recording is a requirement, not an option (`bf-blackbox`, `ap-logs`). The accident is blamed on a “part failure” and the configuration and procedure are not checked → the battery threshold or failsafe stay the same, and the scenario repeats (`ap-safety-fs`, `ops-maintenance`).
 
 ## practice
+> **Lab card**
+> - **Goal:** analyze three public incidents and one of your own with the six-point scheme and turn every conclusion into a checklist or configuration change
+> - **Equipment and software:** no hardware: primary reports (AAIB and others), a viewer for your Blackbox or DataFlash log, the engineering folder with its CHANGELOG
+> - **Input data:** one of the three reports linked in the module, two public cases, your own log or a training log from a forum
+> - **Steps:** 1–4 — paper (primary source, two incidents, your own incident from the log, changes)
+> - **Expected result:** an incident analysis table with links to primary reports; changes in the checklist or config; CHANGELOG entries; your own incident analyzed from the log
+> - **Pass criteria:** every row has all six points and a primary-report link; root cause is a process, not a person; each case has a visible checklist or config change and a CHANGELOG entry; in full in the self-check at the end
+> - **Typical errors:** analysis ends “don't know why” — no onboard log, first fix is enabling logging; “be more careful” instead of a line, parameter or rule; “pilot error” as root — that is the immediate cause
+> - **Safety:** no hardware — no physical risk
+
 ### Step 1. Read the primary source
 Open one of the three reports (links below) and read the section with the sequence of events and the conclusions. Compare with the analysis above: what the report has that is not here.
 

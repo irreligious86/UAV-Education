@@ -16,7 +16,7 @@ related:
 next:
   - f-motors-esc
 source: content/foundation/f-power.md
-source_hash: fed93ab4353f
+source_hash: a4d48a7d1ce4
 ---
 
 ## summary
@@ -165,6 +165,16 @@ A retired battery is dangerous as long as there is energy in it. The goal is to 
 - **If you get it wrong here:** the threshold is set by the no-load voltage or lowered “for an extra minute” → the warning comes when only seconds are left, as in the Alta X case (`ops-case-studies`). An old pack with grown resistance → on a punch the voltage drops below the BEC threshold, and the log cuts off without a disarm event (tree 6 in `diag-troubleshooting`).
 
 ## practice
+> **Lab card**
+> - **Goal:** estimate the flight time from capacity and average current, check it against the log, explain the minimum per-cell voltage and set up voltage monitoring
+> - **Equipment and software:** an aircraft with voltage and current sensors, a Blackbox or DataFlash log, a multimeter, a charger, a fireproof bag or box
+> - **Input data:** the battery capacity and the average current from your flight log
+> - **Steps:** 1–4 — calculation from the log (time estimate, comparison, minimum per-cell voltage); then bench — sensor scales and thresholds in Betaflight
+> - **Expected result:** the estimate t ≈ 0.8 × capacity, Ah / average current × 60, the real time until the warning, the minimum per-cell voltage explained by I·R sag
+> - **Pass criteria:** formula uses the whole flight's average current, not hover current; minimum divided by cell count and explained by sag; after landing on the warning the charger put back ≤ 0.8 of capacity; in full in the self-check reference at the end
+> - **Typical errors:** time to warning shorter than estimate — aged pack, warning triggered by sag; ~2.7 V per cell minimum on peaks — battery at its limit, fix the pack or flight profile, not the threshold
+> - **Safety:** charge at 1C in a fireproof bag or box on a non-flammable surface, under supervision, at 10–45 °C; retire a swollen or damaged pack; after a hard crash — quarantine for at least 15 minutes
+
 ### Safe LiPo handling
 1. Charge at 1C, in a fireproof bag or box on a non-flammable surface, under supervision, with balancing, at a pack temperature of 10–45 °C.
 2. Storage — about 3.8 V/cell (the Storage mode on the charger). A full battery left on a shelf for weeks degrades and swells.

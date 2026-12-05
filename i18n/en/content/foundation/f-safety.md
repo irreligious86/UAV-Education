@@ -19,7 +19,7 @@ related:
 next:
   - f-regulations
 source: content/foundation/f-safety.md
-source_hash: 694ae82fe53c
+source_hash: 30d0260d123e
 ---
 
 ## summary
@@ -155,6 +155,16 @@ A failsafe test checks a chain of three links: the receiver really stops sending
 - **If you get it wrong here:** the arming check was disabled instead of fixing the cause → the first flight with a swapped motor or prop ends with a flip (tree 2 in `diag-troubleshooting`). The failsafe was not tested on the ground → on loss of link the aircraft does something nobody chose; the Airspeeder case (`ops-case-studies`): the controller held the last throttle, the kill switch did not work; the setup — `bf-failsafe`.
 
 ## practice
+> **Lab card**
+> - **Goal:** show in SITL what “armed” means and what an RC loss does, calculate battery and prop energy, name the arming-block flags and run a failsafe test without props
+> - **Equipment and software:** ArduCopter 4.7.2 SITL and `pymavlink`, Python 3; for hardware — your aircraft on Betaflight or ArduPilot with a radio, the printed preflight checklist
+> - **Input data:** the lab 1 and 2 scripts (`fs_bench.py`), the twelve-situation table; for hardware — the firmware version and `diff all` / `.param` in the log
+> - **Steps:** lab 1 — SITL, lab 2 — calculation, exercise 1–3 — paper; moving to hardware 1–6 — bench without props
+> - **Expected result:** SITL output (PWM after arming, failsafe on the ground and in the air), Wh and IATA categories, flags and actions for twelve situations, a failsafe test entry in the aircraft log
+> - **Pass criteria:** at least 10 of 12 flags from memory; PWM after 2 s — 1100 ± 10; failsafe after 1.0 ± 0.3 s; 6S4P — 363 Wh; Betaflight DROP — motors stopped within ~1.5 s; in full in the self-check at the end
+> - **Typical errors:** row 2 only `ARM_SWITCH`, not `NOT_DISARMED`; 7980 m/s — rpm not converted to rev/s; PWM 1000 after arming — old message or `DISARM_DELAY` disarm; 6S 1300 = 32.8 Wh — 4.2 V used instead of 3.7 V
+> - **Safety:** props off before connecting the battery, aircraft secured or on the bench; abort and disconnect the battery if motors spin over 3 s after radio off or it arms with ARM raised; no flying until the cause is found
+
 ### Pre-flight checklist (print it)
 1. Props: intact, tightened, direction per the motor diagram, no foreign objects in the prop plane.
 2. Battery: no swelling or damage, per-cell voltage normal (4.1–4.2 V/cell when full, a guideline), secured with a strap, the XT connector not melted.

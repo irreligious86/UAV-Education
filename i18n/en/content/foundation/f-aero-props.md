@@ -17,7 +17,7 @@ related:
 next:
   - f-frame-mech
 source: content/foundation/f-aero-props.md
-source_hash: c744c251259d
+source_hash: d53fc6c6e264
 ---
 
 ## summary
@@ -110,6 +110,16 @@ In an X8 the lower prop works in the swirled, accelerated flow of the upper one:
 - **If you get it wrong here:** a KV too high for the chosen prop → current and heating of the winding and ESC grow, the ESC reduces power — in the log this is a “thrust drop” (`f-motors-esc`). Thrust taken from the manufacturer's table without verification → the real combination differs, T/W and flight time don't match the calculation; verified on a test stand (`des-thrust-stand`).
 
 ## practice
+> **Lab card**
+> - **Goal:** choose a motor and prop for your build by T/W and g/W for two prop options, justify the choice with numbers and check the calculated hover current against the log
+> - **Equipment and software:** your build (a PREARM switch on 7″+), the `tw-calc` calculator, the motor-and-prop thrust table at your voltage, a flight log (`CTUN.ThH`, `BAT.Curr`)
+> - **Input data:** take-off mass, target T/W, the candidates' thrust tables; reference — the 7" 1.4 kg example on 6S 4000 mAh from step 2
+> - **Steps:** 1–3 — calculation (data, example, two prop options), 4 — motor overheating check after a hover; then field — hover and current check against the log
+> - **Expected result:** a table for two props: thrust, current and g/W in hover, flight time; the chosen prop with its justification; calculated hover current versus the log
+> - **Pass criteria:** step 2 example matches (350 g, 1050 g, 13 A, about 15 minutes); max thrust ≥ what T/W requires; hover current ≤ ~40 % of continuous; log discrepancy ≤ 20 %; in full in the self-check reference at the end
+> - **Typical errors:** g/W half the typical value (5–6 on a 15") — an error in the current or the wrong table row; discrepancy with the log over 20 % — wrong weight or current not recalculated for the voltage; prop chosen by maximum thrust alone
+> - **Safety:** hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger and for an X8); abort: land and disarm on any oscillation or motor overheating; touch the motor only after landing, disarming and disconnecting the battery
+
 {{widget:tw-calc}}
 
 ### Step 1. What you need for the calculation

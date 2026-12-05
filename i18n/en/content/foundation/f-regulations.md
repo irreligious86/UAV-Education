@@ -16,7 +16,7 @@ related:
 next:
   - tools-overview
 source: content/foundation/f-regulations.md
-source_hash: 5190652bbd6b
+source_hash: 24db134c5ad6
 ---
 
 ## summary
@@ -115,6 +115,16 @@ An aircraft of 1.4 kg, home-built (no C class), with a camera. EU: Open A3 — �
 - **If you get it wrong here:** the link budget was calculated for 1 W where the general rules allow 25 mW EIRP → either the flight is outside the rules, or the range is shorter than calculated and the failsafe comes earlier (`rf-link-budget`). A home-built aircraft became heavier than 250 g after modifications → a different subcategory, registration and Remote ID (`f-remote-id-security`).
 
 ## practice
+> **Lab card**
+> - **Goal:** compile a summary of your country's rules with references, check the zones around your site, start the logs and assess the site's risk
+> - **Equipment and software:** no hardware: the regulator's official website, the official zone map, the drone repository
+> - **Input data:** none; sources are your country's official regulator documents
+> - **Steps:** 1–4 — paper (rules, zone map, logs, site risk assessment)
+> - **Expected result:** a `regs.md` summary from the eight-row template; `operator-log.md` and `<drone>/log.md` with a first entry; a site risk assessment sheet
+> - **Pass criteria:** all eight rows: rule, regulator document clause, check date; zones checked on the official map with airfield distance, height and conclusion; risk sheet answers all six items of step 4; in full in the self-check at the end
+> - **Typical errors:** “under 250 g — rules don't apply” — the 250 g threshold covers only some requirements; citing a chat retelling instead of the regulator's document; “site seems free” near an airfield — official zone map unchecked
+> - **Safety:** no hardware — no physical risk
+
 ### Step 1. Find your country's rules
 1. Your country's civil aviation regulator — the official website, the section on drones.
 2. Write down, with links: registration (from what mass), categories, altitude, zones, VLOS/BVLOS, insurance.

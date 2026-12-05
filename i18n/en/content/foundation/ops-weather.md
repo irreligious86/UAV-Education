@@ -19,7 +19,7 @@ related:
 next:
   - ops-field
 source: content/foundation/ops-weather.md
-source_hash: 84304a7b81f2
+source_hash: b10764efe8d5
 ---
 
 ## summary
@@ -80,6 +80,16 @@ Numbers in advance, not on site: the gust limit for the aircraft, the minimum ba
 - **If you get it wrong here:** the wind at the ground is taken for the wind at flight altitude → the return into the wind takes longer than calculated, the battery margin runs out before home; visible through the voltage thresholds and the battery failsafe (`f-power`, `ap-safety-fs`). A cold battery → sag on takeoff and an early “low voltage” (`f-power`). Heat in the mountains → T/W 2:1 turns into ~1.5:1, no margin for maneuvering (`f-physics`).
 
 ## practice
+> **Lab card**
+> - **Goal:** calculate wind by height and density altitude, derive your aircraft's gust limit, decode a METAR/TAF and draw up a “go / no-go” sheet
+> - **Equipment and software:** your aircraft and a flight log in wind; Python for the density-altitude script; the nearest airfield's METAR and TAF; for the tether — a fan and a heavy base
+> - **Input data:** wind at 10 m and gusts from the weather station; your site's elevation and summer temperature; the reference case 2000 m and +30 °C
+> - **Steps:** 1 — calculation, 2 — field (log in wind or tether), 3–4 — calculation and paper, 5 — paper (“go / no-go” sheet)
+> - **Expected result:** a wind and gust table at 30, 60, 100 m for α = 1/7 and 0.25; the gust limit; density altitude and thrust loss for two cases; the decoded report; a sheet with numbers
+> - **Pass criteria:** 7 m/s at 10 m → ≈ 9.7 m/s at 100 m; gust limit 50–60 % of max speed, hover throttle below ~70 %; script prints `DA 3025 m, ρ/ρ0 0.74, thrust 74%, hover power 116%`; a number in every sheet line; in full in the self-check at the end
+> - **Typical errors:** calm at the ground but the aircraft cannot return at height — the limit was taken from ground wind; sluggish in the mountains — density altitude ignored; voltage warning right after take-off in winter — a cold battery
+> - **Safety:** tether anchored to a heavy base, pilot in safety glasses; nobody within 15 m (30 m for 7″ and larger) of the whole path; abort: on the tether — disarm with the ARM switch, in flight — sticks centered and land
+
 ### Step 1. Wind profile
 For the nearest weather station, take the wind at 10 m and the gusts. Calculate the wind and gusts at heights of 30, 60, 100 m for open terrain (α = 1/7) and over forest (α = 0.25). Write down a table.
 

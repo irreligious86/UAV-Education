@@ -20,7 +20,7 @@ related:
 next:
   - diag-troubleshooting
 source: content/foundation/ops-maintenance.md
-source_hash: 41664142fe37
+source_hash: 80d172c499b4
 ---
 
 ## summary
@@ -106,6 +106,16 @@ For each component: how it can fail → what the pilot will see → what the air
 - **If you get it wrong here:** a prop was left in service after a strike → imbalance, gyro vibration grows from flight to flight (`f-frame-mech`). After an impact the compass position was not checked → interference and a wrong heading, “toilet bowling” in Loiter (`el-emi`, `nav-resilience`). The battery did not go through quarantine after an impact → a fire during charging (`f-power`).
 
 ## practice
+> **Lab card**
+> - **Goal:** start the aircraft and battery logbooks, assess batteries by IR and imbalance, plot a vibration trend from logs and draw up a maintenance schedule and FMEA
+> - **Equipment and software:** a charger with an IR function, a fireproof bag, stickers; Python (the step 2 script, pandas/matplotlib); ArduPilot `.bin` or Blackbox logs
+> - **Input data:** `batteries.csv` with cell IR and rest voltages; 5+ logs of one aircraft; the logbook fields from the theory
+> - **Steps:** 1 — paper (logbooks), 2 — bench (battery IR and voltages, script), 3 — calculation from logs (trend), 4 — paper (schedule, FMEA, reliability)
+> - **Expected result:** aircraft and battery logbooks; `OK` or `CHECK: …` for each battery; a trend plot with a conclusion; a schedule, an FMEA on 5 components, R for λ = 1/1000 and 1/3000 h
+> - **Pass criteria:** decision recorded for each flagged battery (cell IR up 1.5–2 times, imbalance over ~0.03–0.05 V, swelling); trend from 5+ logs with a conclusion; theory example: quad R ≈ 0.67, hexa ≈ 0.90; in full in the self-check at the end
+> - **Typical errors:** a “sudden” failure — no logbook or trends, the warnings were not recorded; one battery drains faster — IR growth of one cell or imbalance; a conclusion from one point — one point is noise, five are wear
+> - **Safety:** balance charge at 1C in a fireproof bag on a non-flammable surface, under supervision, at 10–45 °C; a swollen or damaged pack is not charged but retired
+
 ### Step 1. Logbooks
 Start an aircraft logbook and a battery logbook (CSV or a table): the fields from the theory. Number the batteries with stickers. Enter the recent flights that can be reconstructed from the logs.
 

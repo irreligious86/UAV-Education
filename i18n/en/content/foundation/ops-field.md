@@ -17,7 +17,7 @@ related:
 next:
   - bf-blackbox
 source: content/foundation/ops-field.md
-source_hash: 96628dd24f66
+source_hash: bf8ae5db5b81
 ---
 
 ## summary
@@ -124,6 +124,16 @@ Briefing: the goal — test RTH on a 7" at 100 m from home; pilot — A, observe
 - **If you get it wrong here:** two ELRS radios with the same binding phrase or a video channel without a frequency table → interference for a neighbor, loss of video or link in the air (`link-elrs`, `link-vtx`). Coordinates are not recorded, the beacon and buzzer are not configured → a crashed aircraft is searched for for hours while the flight battery goes into deep discharge (`bf-led-buzzer`, `ops-maintenance`).
 
 ## practice
+> **Lab card**
+> - **Goal:** prepare a site map and a one-page protocol, run a flight by the protocol, check readiness to search for a crashed aircraft and analyze an incident
+> - **Equipment and software:** your aircraft with a buzzer (BEEPER, `beacon RX_LOST`), a radio with SD Logs, goggles with DVR, a phone with navigation; the printed protocol, a timer and a log
+> - **Input data:** your own site; a real or training incident with a log; for the inertia correction — 40 m and 15 m/s
+> - **Steps:** 1–2 — paper (map, protocol), 3 — field (run-through), 4 — analysis from the log; search check: 1 — bench without props, 2–4 — field
+> - **Expected result:** a site map with a frequency table, a dated protocol version, a flight log line, the distance the buzzer is heard from, the CSV-to-landing discrepancy, the search time, the incident analysis
+> - **Pass criteria:** map has all step 1 elements with distances and obstacle heights; log line in the example format; radio log's last row within 10–15 m of the landing spot; “why” chain reaches a process; in full in the self-check at the end
+> - **Typical errors:** a crashed aircraft not found — no last coordinates, buzzer not set up; video interference — a neighbor on an adjacent frequency, no frequency table; the pilot lost sight of the aircraft — no division of roles
+> - **Safety:** buzzer check on the bench, props off; in flight nobody within 15 m (30 m for 7″ and larger); hidden aircraft disarmed, radio off, not in dry grass, VTX in pit mode or lowest power
+
 ### Step 1. Site map
 A diagram: the takeoff/landing point, the flight zone, prohibited directions (people, a road, wires), the team's position, the landing approach. The neighbors' frequencies in a table.
 

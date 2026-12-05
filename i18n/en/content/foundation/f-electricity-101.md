@@ -18,7 +18,7 @@ related:
 next:
   - f-power
 source: content/foundation/f-electricity-101.md
-source_hash: 7fcebf3c83a7
+source_hash: d611784a17cf
 ---
 
 ## summary
@@ -73,6 +73,16 @@ Capacity in Ah (or mAh) — how much current for how many hours. Energy Wh = Ah 
 - **If you get it wrong here:** the milliohms of the wires and connector are left out of the calculation → the real sag is larger, and on a sharp throttle input the BEC reboots the flight controller or the ESCs go into protection (tree 3 in `diag-troubleshooting`). A cell imbalance of more than 0.05 V missed during the check → the weak cell sags first, and the battery gets retired (`ops-maintenance`).
 
 ## practice
+> **Lab card**
+> - **Goal:** build an electrical passport of the aircraft, calculate the hover current and the battery's internal resistance, check the current against the log and write a LiPo checklist
+> - **Equipment and software:** your aircraft with a battery, a multimeter, a wattmeter for calibrating the current sensor, an electronic load or a power resistor, a fireproof bag; the `wire-drop` widget; a flight log
+> - **Input data:** the motor table; the battery datasheet; the worked internal-resistance example: 25.2 V with no load and 24.4 V at 20 A
+> - **Steps:** 1 — bench without props (electrical passport), 2 — calculation and internal-resistance measurement, 3 — field (hover, check against the log), 4 — paper (LiPo checklist)
+> - **Expected result:** passport: open-circuit voltage, cell voltages, 5 V and 9 V BEC outputs, phase resistances; pack internal resistance; calculated and average hover current with the reason for the discrepancy; LiPo checklist at the charging spot
+> - **Pass criteria:** cells differ ≤ 0.02 V after balancing; 5 V under load 4.75–5.25 V; example resistance 0.04 Ω; log discrepancy 10–20 %, over 30 % — cause found; each motor's three phases match; in full in the self-check at the end
+> - **Typical errors:** probe in the A socket while measuring voltage — multimeter fuse blown; discrepancy with the log over 30 % — current sensor not calibrated or wrong mass; phase resistances differ — shorted turns or a damaged wire
+> - **Safety:** props off while a battery is connected; measure resistance with a load, never a short, battery on a non-flammable surface, supervised, fireproof bag nearby; hover 2–3 m, nobody within 15 m (30 m for 7″ and larger); abort — land, disarm
+
 {{widget:wire-drop}}
 
 ### Step 1. Electrical spec sheet

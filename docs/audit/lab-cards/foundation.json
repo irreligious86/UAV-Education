@@ -1,0 +1,554 @@
+{
+  "diag-troubleshooting": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** найти три неисправности по дереву, подтверждая каждый шаг фактом, дополнить дерево своим случаем и отрепетировать переключение в ручной режим",
+      "> - **Оборудование и ПО:** свой аппарат на Betaflight (вкладка Motors, CLI, `status`), мультиметр, лупа; SITL ArduPilot, INAV или PX4; пульт с тумблером ручного режима",
+      "> - **Исходные данные:** три неисправности: учебные (отсоединённый сигнальный провод мотора, выключенный приёмник, неверный `min_check`) или с форума с логом; деревья из теории",
+      "> - **Шаги:** 1–3 — стол без пропов (поиск по дереву, факты, своя ветка); репетиция рефлекса: 1 — стол без пропов, 2 — SITL, 3 — поле",
+      "> - **Ожидаемый результат:** три таблицы «проверка — факт — вывод» со временем поиска; своя ветка в `troubleshooting.md`; строки журнала репетиции: дата, аппарат, число повторов, максимальная потеря высоты",
+      "> - **Критерии зачёта:** в каждой строке «Факт» — число или дословное сообщение прошивки, последняя строка — проверка после ремонта; причины учебных неисправностей совпали; пять переключений подряд в коридоре ±2 м; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** шаг без проверки («наверное, ESC») — догадка, переделать; «перепрошил — заработало» без найденной причины — случай остаётся открытым; симптом остался после замены детали — вернуться к последнему подтверждённому факту",
+      "> - **Безопасность:** пропы сняты всё время, пока подключена АКБ; сигнальный провод отсоединять без питания; в поле висение на 3–5 м над мягкой площадкой, наблюдатель рядом, никого ближе 15 м (для 7″ и крупнее — 30 м); прерывание — тумблером в удержание позиции и посадка"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** find three faults by the tree, confirming every step with a fact, add your own case to the tree and rehearse the switch to the manual mode",
+      "> - **Equipment and software:** your aircraft on Betaflight (Motors tab, CLI, `status`), a multimeter, a magnifier; ArduPilot, INAV or PX4 SITL; a radio with a manual-mode switch",
+      "> - **Input data:** three faults: training ones (a disconnected motor signal wire, a receiver switched off, a wrong `min_check`) or from a forum with a log; the trees from the theory",
+      "> - **Steps:** 1–3 — bench without props (search by the tree, facts, your own branch); reflex rehearsal: 1 — bench without props, 2 — SITL, 3 — field",
+      "> - **Expected result:** three “check — fact — conclusion” tables with the search time; your own branch in `troubleshooting.md`; rehearsal log lines: date, aircraft, number of repeats, maximum height loss",
+      "> - **Pass criteria:** every “Fact” cell holds a number or verbatim firmware message, the last row is the post-repair check; training-fault causes matched; five switches in a row within a ±2 m corridor; in full in the self-check at the end",
+      "> - **Typical errors:** a step without a check (“probably the ESC”) is a guess — redo it; “reflashed and it works” with no cause found — the case stays open; the symptom remains after a part swap — go back to the last confirmed fact",
+      "> - **Safety:** props off whenever a battery is connected; disconnect the signal wire unpowered; field hover at 3–5 m over soft ground, observer beside you, nobody within 15 m (30 m for 7″ and larger); abort — switch to position hold, land"
+    ]
+  },
+  "eng-method-101": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** завести инженерную папку `my-drone` с проверяемыми требованиями, тестами и журналом и принять решение по R-02 с бюджетом ошибок и защитной полосой",
+      "> - **Оборудование и ПО:** git, Python 3.13 и NumPy 2.5 (`tw_budget.py`), весы; для своих данных — стенд тяги (`des-thrust-stand`) или таблица производителя",
+      "> - **Исходные данные:** данные примера: тяга 750 г при 16.0 В и +20 °C, масса 860 г на весах ±2 г, разброс 3 %, стенд 0.61 % (k = 2); затем свои тяга, масса и напряжение конца полёта",
+      "> - **Шаги:** 1–5 — бумага и git (репозиторий, требования, архитектура, тесты, коммит); 6–7 — расчёт (скрипт бюджета, решение в журнал)",
+      "> - **Ожидаемый результат:** `README.md`, `requirements.md`, `architecture.jpg`, `tests.md`, `CHANGELOG.md`; в `tests.md` для R-02 — T/W ± U (k = 2), условия и решение «выполнено», «не выполнено» или «не доказано»",
+      "> - **Критерии зачёта:** 8+ требований с числом, единицей и способом проверки; нет требования без теста; скрипт выдаёт T/W = 2.610, U = 0.177, интервал 2.43…2.79, «NOT PROVEN», P(T/W < 2.5) = 10.3 % (зерно 42); полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** T/W = 3.49 и «выполнено» — забыты поправки на напряжение и температуру; U ≈ 0.09 — забыт множитель k = 2; «выполнено, потому что 2.61 > 2.5» — среднее без защитной полосы",
+      "> - **Безопасность:** основная работа — бумага и расчёт; при замере тяги на стенде — мотор зажат, защита винта, защитные очки, никого в плоскости винта, арм и дизарм тумблером на расстоянии (`des-thrust-stand`)"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** set up the `my-drone` engineering folder with testable requirements, tests and a log, and decide on R-02 with an error budget and a guard band",
+      "> - **Equipment and software:** git, Python 3.13 and NumPy 2.5 (`tw_budget.py`), a scale; for your own data — a thrust stand (`des-thrust-stand`) or the manufacturer's table",
+      "> - **Input data:** example data: thrust 750 g at 16.0 V and +20 °C, mass 860 g on a ±2 g scale, 3 % spread, stand 0.61 % (k = 2); then your own thrust, mass and end-of-flight voltage",
+      "> - **Steps:** 1–5 — paper and git (repository, requirements, architecture, tests, commit); 6–7 — calculation (budget script, decision in the log)",
+      "> - **Expected result:** `README.md`, `requirements.md`, `architecture.jpg`, `tests.md`, `CHANGELOG.md`; in `tests.md` for R-02 — T/W ± U (k = 2), the conditions and a decision: “met”, “not met” or “not proven”",
+      "> - **Pass criteria:** 8+ requirements with number, unit and verification method; no requirement without a test; script gives T/W = 2.610, U = 0.177, interval 2.43…2.79, “NOT PROVEN”, P(T/W < 2.5) = 10.3 % (seed 42); in full in the self-check at the end",
+      "> - **Typical errors:** T/W = 3.49 and “met” — voltage and temperature corrections forgotten; U ≈ 0.09 — the k = 2 factor forgotten; “met because 2.61 > 2.5” — the mean compared without a guard band",
+      "> - **Safety:** the main work is paper and calculation; when measuring thrust on a stand — motor clamped, prop guard, safety glasses, nobody in the prop plane, arm and disarm by a switch from a distance (`des-thrust-stand`)"
+    ]
+  },
+  "f-aero-props": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** подобрать мотор и проп под свою сборку по T/W и г/Вт для двух вариантов пропов, обосновать выбор числами и сверить расчётный ток висения с логом",
+      "> - **Оборудование и ПО:** своя сборка (на 7″+ назначен тумблер PREARM), калькулятор `tw-calc`, таблица тяги мотора с пропом при своём напряжении, лог полёта (`CTUN.ThH`, `BAT.Curr`)",
+      "> - **Исходные данные:** взлётная масса, целевое T/W, таблицы тяги кандидатов; эталон — пример 7\" 1.4 кг на 6S 4000 мА·ч из шага 2",
+      "> - **Шаги:** 1–3 — расчёт (данные, пример, два варианта пропов), 4 — проверка мотора на перегрев после висения; затем поле — висение и сверка тока с логом",
+      "> - **Ожидаемый результат:** таблица для двух пропов: тяга, ток и г/Вт на висении, время полёта; выбранный проп с обоснованием; расчётный ток висения против лога",
+      "> - **Критерии зачёта:** пример шага 2 сходится (350 г, 1050 г, 13 А, около 15 минут); максимум тяги не меньше требуемого по T/W; ток висения не выше ~40 % длительного; расхождение с логом не больше 20 %; полностью — в «Эталоне для самопроверки» в конце",
+      "> - **Типичные ошибки:** г/Вт вдвое ниже типичного (5–6 на 15\") — ошибка в токе или не та строка таблицы; расхождение с логом больше 20 % — неверный вес или ток не пересчитан на напряжение; проп выбран по одной максимальной тяге",
+      "> - **Безопасность:** висение на 2–3 м, никого ближе 15 м (для 7″ и крупнее и для X8 — 30 м); прерывание: посадка и дизарм при любых осцилляциях или перегреве мотора; мотор трогать после посадки, дизарма и отключения АКБ"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** choose a motor and prop for your build by T/W and g/W for two prop options, justify the choice with numbers and check the calculated hover current against the log",
+      "> - **Equipment and software:** your build (a PREARM switch on 7″+), the `tw-calc` calculator, the motor-and-prop thrust table at your voltage, a flight log (`CTUN.ThH`, `BAT.Curr`)",
+      "> - **Input data:** take-off mass, target T/W, the candidates' thrust tables; reference — the 7\" 1.4 kg example on 6S 4000 mAh from step 2",
+      "> - **Steps:** 1–3 — calculation (data, example, two prop options), 4 — motor overheating check after a hover; then field — hover and current check against the log",
+      "> - **Expected result:** a table for two props: thrust, current and g/W in hover, flight time; the chosen prop with its justification; calculated hover current versus the log",
+      "> - **Pass criteria:** step 2 example matches (350 g, 1050 g, 13 A, about 15 minutes); max thrust ≥ what T/W requires; hover current ≤ ~40 % of continuous; log discrepancy ≤ 20 %; in full in the self-check reference at the end",
+      "> - **Typical errors:** g/W half the typical value (5–6 on a 15\") — an error in the current or the wrong table row; discrepancy with the log over 20 % — wrong weight or current not recalculated for the voltage; prop chosen by maximum thrust alone",
+      "> - **Safety:** hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger and for an X8); abort: land and disarm on any oscillation or motor overheating; touch the motor only after landing, disarming and disconnecting the battery"
+    ]
+  },
+  "f-components-choice": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** составить спецификацию аппарата с требованиями в числах, расчётом T/W и времени полёта и обоснованным выбором между двумя альтернативами",
+      "> - **Оборудование и ПО:** только бумага и калькулятор `tw-calc`; таблицы тяги производителей, даташиты, весы для взвешивания компонентов",
+      "> - **Исходные данные:** своя идея аппарата; значения калькулятора по умолчанию: 1400 г, 4 мотора по 1200 г, 6.5 г/Вт, 6S 4000 мА·ч, борт 0.8 А",
+      "> - **Шаги:** 1–4 — бумага и расчёт (требования, спецификация, расчёт, альтернативы)",
+      "> - **Ожидаемый результат:** таблица требований на 8–12 строк, спецификация с массой, ценой и источником данных, расчёт T/W, газа висения, тока и времени, таблица двух альтернатив с весами критериев",
+      "> - **Критерии зачёта:** разобранный расчёт повторён (T/W 3.43, ≈ 10.5 А, ≈ 18 минут; с грузом 400 г — 2.67, 13.3 А, ≈ 14.5 минуты); масса проводов и крепежа добавлена (5–10 %); T/W не ниже 2; 4–6 критериев с весами; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** требование без числа («летает долго»); масса без проводов, разъёмов и крепежа занижена; T/W 3 на бумаге, а висение выше 60 % газа — таблица тяги для другого напряжения или пропа, реальная масса выше",
+      "> - **Безопасность:** работа без железа — рисков нет"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** draw up an aircraft specification with numeric requirements, a T/W and flight-time calculation and a justified choice between two alternatives",
+      "> - **Equipment and software:** paper and the `tw-calc` calculator only; manufacturers' thrust tables, datasheets, a scale for weighing components",
+      "> - **Input data:** your own aircraft idea; the calculator defaults: 1400 g, 4 motors of 1200 g, 6.5 g/W, 6S 4000 mAh, 0.8 A for the electronics",
+      "> - **Steps:** 1–4 — paper and calculation (requirements, specification, calculation, alternatives)",
+      "> - **Expected result:** an 8–12 row requirements table, a specification with mass, price and data source, a calculation of T/W, hover throttle, current and time, a table of two alternatives with weighted criteria",
+      "> - **Pass criteria:** worked calculation reproduced (T/W 3.43, ≈ 10.5 A, ≈ 18 min; with 400 g load — 2.67, 13.3 A, ≈ 14.5 min); wire and hardware mass added (5–10 %); T/W ≥ 2; 4–6 weighted criteria; in full in the self-check at the end",
+      "> - **Typical errors:** a requirement without a number (“flies a long time”); mass without wires, connectors and hardware is understated; T/W 3 on paper but hover above 60 % throttle — thrust table for another voltage or prop, real mass higher",
+      "> - **Safety:** no hardware — no physical risk"
+    ]
+  },
+  "f-electricity-101": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** составить паспорт электрики борта, посчитать ток висения и Rвн АКБ, сверить ток с логом и написать чек-лист LiPo",
+      "> - **Оборудование и ПО:** свой аппарат с АКБ, мультиметр, ваттметр для калибровки датчика тока, электронная нагрузка или мощный резистор, несгораемый мешок; виджет `wire-drop`; лог полёта",
+      "> - **Исходные данные:** таблица мотора; паспорт АКБ; разобранный пример Rвн: 25.2 В без нагрузки и 24.4 В под током 20 А",
+      "> - **Шаги:** 1 — стол без пропов (паспорт электрики), 2 — расчёт и замер Rвн, 3 — поле (висение, сверка с логом), 4 — бумага (чек-лист LiPo)",
+      "> - **Ожидаемый результат:** паспорт: U_хх, напряжения элементов, выходы 5 В и 9 В BEC, сопротивления фаз; Rвн пакета; расчётный и средний ток висения с причиной расхождения; чек-лист LiPo у места зарядки",
+      "> - **Критерии зачёта:** разница элементов после балансировки не больше 0.02 В; 5 В с бортом — 4.75–5.25 В; Rвн примера = 0.04 Ом; расхождение тока с логом 10–20 %, больше 30 % — причина найдена; три фазы каждого мотора совпадают; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** щуп в гнезде A при измерении напряжения — перегорел предохранитель мультиметра; расхождение с логом больше 30 % — датчик тока не откалиброван или неверная масса; фазы мотора различаются — межвитковое замыкание или повреждённый провод",
+      "> - **Безопасность:** пропы сняты, пока подключена АКБ; Rвн — на нагрузке, никогда не коротким замыканием, АКБ на негорючей поверхности под присмотром, несгораемый мешок рядом; висение на 2–3 м, никого ближе 15 м (для 7″ и крупнее — 30 м); прерывание — посадка и дизарм"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** build an electrical passport of the aircraft, calculate the hover current and the battery's internal resistance, check the current against the log and write a LiPo checklist",
+      "> - **Equipment and software:** your aircraft with a battery, a multimeter, a wattmeter for calibrating the current sensor, an electronic load or a power resistor, a fireproof bag; the `wire-drop` widget; a flight log",
+      "> - **Input data:** the motor table; the battery datasheet; the worked internal-resistance example: 25.2 V with no load and 24.4 V at 20 A",
+      "> - **Steps:** 1 — bench without props (electrical passport), 2 — calculation and internal-resistance measurement, 3 — field (hover, check against the log), 4 — paper (LiPo checklist)",
+      "> - **Expected result:** passport: open-circuit voltage, cell voltages, 5 V and 9 V BEC outputs, phase resistances; pack internal resistance; calculated and average hover current with the reason for the discrepancy; LiPo checklist at the charging spot",
+      "> - **Pass criteria:** cells differ ≤ 0.02 V after balancing; 5 V under load 4.75–5.25 V; example resistance 0.04 Ω; log discrepancy 10–20 %, over 30 % — cause found; each motor's three phases match; in full in the self-check at the end",
+      "> - **Typical errors:** probe in the A socket while measuring voltage — multimeter fuse blown; discrepancy with the log over 30 % — current sensor not calibrated or wrong mass; phase resistances differ — shorted turns or a damaged wire",
+      "> - **Safety:** props off while a battery is connected; measure resistance with a load, never a short, battery on a non-flammable surface, supervised, fireproof bag nearby; hover 2–3 m, nobody within 15 m (30 m for 7″ and larger); abort — land, disarm"
+    ]
+  },
+  "f-esc-firmware": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** прочитать и записать настройки своих ESC, включить bidir DShot с проверкой оборотов, выбрать частоту ШИМ по трём полётам и перевести дампы настроек в единицы",
+      "> - **Оборудование и ПО:** аппарат с ESC на BLHeli_S/Bluejay или BLHeli_32/AM32, Betaflight (вкладка Motors, Blackbox), ESC Configurator через passthrough, пирометр по желанию",
+      "> - **Исходные данные:** настройки своих ESC; для шага 5 — дампы двух ESC (Bluejay и AM32), батарея 6S при 22.0 В",
+      "> - **Шаги:** 1–3 — стол без пропов (инвентаризация, bidir DShot, прошивка), 4 — расчёт и поле (три полёта), 5 — бумага (перевод в единицы)",
+      "> - **Ожидаемый результат:** таблица ESC в паспорте аппарата; eRPM и механические обороты при 10 % газа; таблица трёх полётов (N, ток висения, t ESC, моторы, шум гироскопа, сброс газа) с выводом; величины шага 5 с единицами",
+      "> - **Критерии зачёта:** ошибки RPM около 0 %; обороты = eRPM / (число полюсов / 2); частота ШИМ — по правилу решения из трёх полётов (24, 48, 24 кГц); шаг 5 — как эталон: углы до 0.01°, пороги до 0.1 В; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** вывод по двум полётам без повторного; обороты отличаются от реальных в одно и то же число раз — неверно число полюсов; после перепрошивки мотор крутится не туда — не возвращено направление; 30° вместо 18.75° в шаге 5",
+      "> - **Безопасность:** пропы сняты при passthrough и после прошивки; в полёте никого ближе 15 м (для 7″ и крупнее — 30 м), на 7″+ PREARM; прерывание — посадка и дизарм при десинке, подёргивании мотора, перегреве ESC; моторы трогать после отключения АКБ"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** read and record your ESC settings, enable bidir DShot and check the RPM, choose the PWM frequency from three flights and convert setting dumps to units",
+      "> - **Equipment and software:** an aircraft with ESCs on BLHeli_S/Bluejay or BLHeli_32/AM32, Betaflight (Motors tab, Blackbox), ESC Configurator via passthrough, an optional pyrometer",
+      "> - **Input data:** your own ESC settings; for step 5 — dumps of two ESCs (Bluejay and AM32), a 6S battery at 22.0 V",
+      "> - **Steps:** 1–3 — bench without props (inventory, bidir DShot, flashing), 4 — calculation and field (three flights), 5 — paper (conversion to units)",
+      "> - **Expected result:** an ESC table in the aircraft passport; eRPM and mechanical RPM at 10 % throttle; a three-flight table (N, hover current, ESC t, motors, gyro noise, throttle chop) with a conclusion; step 5 values with units",
+      "> - **Pass criteria:** RPM errors near 0 %; RPM = eRPM / (pole count / 2); PWM frequency by the decision rule from three flights (24, 48, 24 kHz); step 5 matches the reference: angles to 0.01°, thresholds to 0.1 V; in full in the self-check at the end",
+      "> - **Typical errors:** a conclusion from two flights without the repeat; RPM off from the real value by the same factor — wrong pole count; after reflashing a motor spins the wrong way — direction not restored; 30° instead of 18.75° in step 5",
+      "> - **Safety:** props off for passthrough and after flashing; in flight nobody within 15 m (30 m for 7″ and larger), PREARM on 7″+; abort — land and disarm on desync, motor twitch, ESC overheat; touch motors only after disconnecting the battery"
+    ]
+  },
+  "f-fc-sensors": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** составить карту своей платы (UART, пады питания, ток BEC, инвертор) и проверить датчики в конфигураторе после сборки",
+      "> - **Оборудование и ПО:** свой FC и аппарат, USB, конфигуратор (Betaflight App, Mission Planner или QGroundControl), smoke stopper для первого подключения батареи",
+      "> - **Исходные данные:** схема подключения (wiring diagram) своего FC от производителя и фото платы",
+      "> - **Шаги:** 1–5 — бумага (карта платы по схеме); проверка сенсоров 1–4 — стол без пропов",
+      "> - **Ожидаемый результат:** таблица «ресурс — назначение — примечание» с источником в журнале сборки; записанный результат каждой проверки датчиков",
+      "> - **Критерии зачёта:** все UART расписаны; пады питания и ток BEC — с источником; пад с инвертором найден или отмечен как ненужный; модель повторяет наклоны по трём осям, горизонт ровный, барометр на подъём в метр даёт около метра; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** модель крутится не в ту сторону — не задан поворот платы (`align_board_*`, `AHRS_ORIENTATION`); приёмник на UART не работает на F4 — SBUS на порту без инвертора; FC перезагружается при подключении GPS+VTX+камеры — превышен ток BEC",
+      "> - **Безопасность:** пропеллеры сняты; при подключённой батарее винты не ставить до конца проверки; первое подключение батареи к новой сборке — через smoke stopper (`f-safety`)"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** map your board (UARTs, power pads, BEC current, inverter) and check the sensors in the configurator after the build",
+      "> - **Equipment and software:** your FC and aircraft, USB, a configurator (Betaflight App, Mission Planner or QGroundControl), a smoke stopper for the first battery connection",
+      "> - **Input data:** the manufacturer's wiring diagram of your FC and a photo of the board",
+      "> - **Steps:** 1–5 — paper (board map from the diagram); sensor check 1–4 — bench without props",
+      "> - **Expected result:** a “resource — purpose — note” table with sources in the build log; the recorded result of every sensor check",
+      "> - **Pass criteria:** all UARTs assigned; power pads and BEC current with a source; inverter pad found or marked unneeded; model follows tilts on three axes, horizon level, barometer reads about a meter per meter lifted; in full in the self-check at the end",
+      "> - **Typical errors:** the model turns the wrong way — board rotation not set (`align_board_*`, `AHRS_ORIENTATION`); a receiver on a UART does not work on an F4 — SBUS on a port without an inverter; FC reboots when GPS+VTX+camera are connected — BEC current exceeded",
+      "> - **Safety:** propellers off; with a battery connected, do not fit props until the check is over; the first battery connection to a new build goes through a smoke stopper (`f-safety`)"
+    ]
+  },
+  "f-frame-mech": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** осмотреть и сбалансировать пропы и моторы и измерить эффект балансировки по спектру гироскопа до и после",
+      "> - **Оборудование и ПО:** свой аппарат, балансир пропов, наждачка, лак или скотч; Blackbox и Blackbox Explorer / PID Toolbox / свой Python",
+      "> - **Исходные данные:** лог висения до изменений; других данных нет",
+      "> - **Шаги:** 1–2 — стол (осмотр, балансировка, моторы без пропа), 3 — поле (логи висения до и после, спектр), 4 — стол (провода)",
+      "> - **Ожидаемый результат:** два спектра висения до и после балансировки; частота основного пика, его природа (моторы или резонанс) и изменение амплитуды в дБ",
+      "> - **Критерии зачёта:** оба спектра сняты в одном режиме (висение) на одном газу; пик моторов следит за газом и стоит на RPM/60, резонанс стоит на месте; разница записана в дБ в полосе пика; полностью — в «Эталоне для самопроверки» в конце",
+      "> - **Типичные ошибки:** пик не изменился — это резонанс рамы, балансировка его не лечит; «до» и «после» сняты на разном газу — пик моторов переехал по частоте; вырос пик 20–40 Гц — слишком мягкое крепление полётника",
+      "> - **Безопасность:** висение на 2–3 м, никого ближе 15 м (для 7″ и крупнее — 30 м); прерывание: посадка и дизарм при новой вибрации или осцилляциях; те же правила для полёта после балансировки или демпфера"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** inspect and balance the props and motors and measure the effect of balancing on the gyro spectrum before and after",
+      "> - **Equipment and software:** your aircraft, a prop balancer, sandpaper, lacquer or tape; Blackbox and Blackbox Explorer / PID Toolbox / your own Python",
+      "> - **Input data:** a hover log before any changes; no other data",
+      "> - **Steps:** 1–2 — bench (inspection, balancing, motors without props), 3 — field (hover logs before and after, spectrum), 4 — bench (wiring)",
+      "> - **Expected result:** two hover spectra before and after balancing; the main peak's frequency, its nature (motors or resonance) and the amplitude change in dB",
+      "> - **Pass criteria:** both spectra in the same mode (hover) at the same throttle; motor peak follows throttle at RPM/60, resonance stays put; difference recorded in dB in the peak's band; in full in the self-check reference at the end",
+      "> - **Typical errors:** the peak did not change — it is a frame resonance that balancing does not cure; “before” and “after” at different throttle — the motor peak moved in frequency; a 20–40 Hz peak grew — the flight-controller mount is too soft",
+      "> - **Safety:** hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger); abort: land and disarm on any new vibration or oscillation; the same rules for the flight after balancing or the damper"
+    ]
+  },
+  "f-mechanics": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** посчитать тягу и ток в режимах полёта и моменты инерции своей сборки и сверить их с логом по току висения и угловому ускорению",
+      "> - **Оборудование и ПО:** свой аппарат, весы, таблица тяги мотора (тяга → ток), логи висения и крена с гироскопом",
+      "> - **Исходные данные:** масса m с АКБ, плечо L, массы крупных деталей и их расстояния до центра; эталон — пример 1.4 кг из теории",
+      "> - **Шаги:** 1–3 — расчёт (данные, таблица режимов, моменты инерции), 4 — поле (полёты на висение и крен, сверка с логом)",
+      "> - **Ожидаемый результат:** таблица режимов (висение, разгон вверх 3 м/с², крен 30° и 45°) с тягой, током и запасом; I_roll, I_pitch, I_yaw; ток висения и угловое ускорение из лога — в паспорте сборки",
+      "> - **Критерии зачёта:** пример 1.4 кг сходится (1400 гс, 1830 гс, I ≈ 0.0032 кг·м²); запас тяги в самом тяжёлом режиме не меньше 20 %; ток висения против лога — не больше 20 %; угловое ускорение совпадает по порядку; полностью — в «Эталоне для самопроверки» в конце",
+      "> - **Типичные ошибки:** I на порядки больше ориентиров — массы в граммах, плечи в сантиметрах; I_yaw меньше I_roll — так не бывает; ток висения сильно выше расчётного — неверная масса, таблица для другого напряжения, повреждённые пропы, ветер",
+      "> - **Безопасность:** в полётах на висение и крен никого ближе 15 м (для 7″ и крупнее — 30 м); прерывание: выровнять аппарат и сесть при любых осцилляциях"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** calculate the thrust and current in flight modes and the moments of inertia of your build, and check them against the log by hover current and angular acceleration",
+      "> - **Equipment and software:** your aircraft, a scale, the motor thrust table (thrust → current), hover and roll logs with gyro data",
+      "> - **Input data:** mass m with the battery, arm L, masses of large parts and their distances from the center; reference — the 1.4 kg example from the theory",
+      "> - **Steps:** 1–3 — calculation (data, mode table, moments of inertia), 4 — field (hover and roll flights, check against the log)",
+      "> - **Expected result:** a mode table (hover, 3 m/s² climb, 30° and 45° bank) with thrust, current and margin; I_roll, I_pitch, I_yaw; hover current and angular acceleration from the log — in the build passport",
+      "> - **Pass criteria:** the 1.4 kg example matches (1400 gf, 1830 gf, I ≈ 0.0032 kg·m²); thrust margin in the heaviest mode ≥ 20 %; hover current within 20 % of the log; angular acceleration same order of magnitude; in full in the self-check reference at the end",
+      "> - **Typical errors:** I orders of magnitude above the reference — masses in grams, arms in centimeters; I_yaw smaller than I_roll — that cannot happen; hover current far above calculated — wrong mass, table for another voltage, damaged props, wind",
+      "> - **Safety:** in the hover and roll flights nobody within 15 m (30 m for 7″ and larger); abort: level the aircraft and land on any oscillation"
+    ]
+  },
+  "f-micro-whoop": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** посчитать падение на разъёме и время полёта вупа, найти три ошибки в учебном `diff` и при наличии железа проверить выводы на своей плате",
+      "> - **Оборудование и ПО:** расчётный путь — без железа (формулы теории, вывод скрипта); для железа — вуп 65 мм 1S LiHV на Betaflight, зарядка с замером сопротивления, пульт",
+      "> - **Исходные данные:** шаг 1: банка 1S 300 мА·ч LiHV, E = 3.90 В, 60 мОм, PH2.0 (10 и 20 мОм на контакт) и A30 (1.6 мОм); учебный `diff` шага 4; для железа — `diff all` своей платы",
+      "> - **Шаги:** 1–4 — расчёт (данные, падение на разъёме, время полёта, ошибки в `diff`); переход на железо: 1–5 — стол без пропов, 6 — первый полёт в комнате",
+      "> - **Ожидаемый результат:** падения и напряжения на плате при 3.5 и 10 А; время полёта для 5 А; три ошибки с тем, что увидит пилот; для железа — записи в журнале аппарата рядом с критериями",
+      "> - **Критерии зачёта:** ручной расчёт = скрипт до 0.01 В; для 5 А — 2.9 мин; режектор 667 Гц вместо 500 Гц; пороги 7.00 и 6.60 В при 2.17 В в OSD; WARNING только на 3.29 В; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** в ошибки записаны `motor_pwm_protocol = DSHOT300` или `vbat_max_cell_voltage = 440`; `motor_poles` исправлен на 14 вместо 12; падение на разъёме вдвое меньше, чем у скрипта, — забыт второй контакт",
+      "> - **Безопасность:** расчёт — без железа; на железе: пропы сняты до последнего пункта, банки на негорючей поверхности под присмотром, вздутые не подключать; моторы крутятся дольше 3 с после выключения пульта — отключить АКБ; полёт в комнате без людей и животных, прерывание — дизарм ARM"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** calculate the connector drop and the whoop's flight time, find three errors in the training `diff` and, with hardware, check the findings on your own board",
+      "> - **Equipment and software:** calculation path — no hardware (theory formulas, script output); for hardware — a 65 mm 1S LiHV whoop on Betaflight, a charger that measures resistance, a radio",
+      "> - **Input data:** step 1: a 1S 300 mAh LiHV cell, E = 3.90 V, 60 mOhm, PH2.0 (10 and 20 mOhm per contact) and A30 (1.6 mOhm); the training `diff` of step 4; for hardware — your board's `diff all`",
+      "> - **Steps:** 1–4 — calculation (data, connector drop, flight time, errors in the `diff`); moving to hardware: 1–5 — bench without props, 6 — first flight indoors",
+      "> - **Expected result:** drops and board voltages at 3.5 and 10 A; flight time for 5 A; three errors with what the pilot will see; for hardware — entries in the aircraft log next to the criteria",
+      "> - **Pass criteria:** hand calculation = script to 0.01 V; for 5 A — 2.9 min; notch 667 Hz instead of 500 Hz; thresholds 7.00 and 6.60 V with 2.17 V in the OSD; WARNING only at 3.29 V; in full in the self-check at the end",
+      "> - **Typical errors:** `motor_pwm_protocol = DSHOT300` or `vbat_max_cell_voltage = 440` listed as errors; `motor_poles` corrected to 14 instead of 12; connector drop half the script's — the second contact forgotten",
+      "> - **Safety:** no hardware for the calculation; on hardware: props off until the last item, cells on a non-flammable surface, supervised, never swollen; motors spin over 3 s after radio off — disconnect battery; fly indoors, no people or animals; abort — disarm ARM"
+    ]
+  },
+  "f-motors-esc": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** безопасно провести первое включение сборки и проверить на столе каждый мотор и ESC: направление, плавность, обороты и ошибки телеметрии",
+      "> - **Оборудование и ПО:** новая сборка на Betaflight или ArduPilot, ограничитель тока (лампа или smoke stopper), ESC с прошивкой BLHeli_S, Bluejay, BLHeli_32 или AM32",
+      "> - **Исходные данные:** схема рамы своей прошивки; других данных нет",
+      "> - **Шаги:** 1–5 — стол без пропов (ограничитель тока, вкладка Motors, телеметрия bidir DShot, осмотр руками); выбор протокола DShot — по циклу PID",
+      "> - **Ожидаемый результат:** таблица моторов: направление, звук и плавность, люфт и хруст, eRPM на 10 % газа, ошибки DShot; прошивка ESC и поддержка bidir DShot",
+      "> - **Критерии зачёта:** лампа ограничителя коротко вспыхнула и погасла; направление каждого мотора совпало со схемой рамы; нет рычания, люфта и хруста; ошибки DShot-телеметрии не выше 1 % при подключённой батарее; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** лампа горит ярко постоянно — КЗ, батарею отключить и искать; `E%` выше нуля — пайка сигнальных проводов и земля, DShot300 вместо 600; RPM-фильтр не включается — прошивка ESC без bidir DShot или неверный `motor_poles`",
+      "> - **Безопасность:** пропы сняты; первое включение новой сборки — только через ограничитель тока; при постоянном ярком свечении лампы — отключить батарею и искать КЗ"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** safely do the build's first power-up and check every motor and ESC on the bench: direction, smoothness, RPM and telemetry errors",
+      "> - **Equipment and software:** a new build on Betaflight or ArduPilot, a current limiter (bulb or smoke stopper), ESCs with BLHeli_S, Bluejay, BLHeli_32 or AM32 firmware",
+      "> - **Input data:** your firmware's frame diagram; no other data",
+      "> - **Steps:** 1–5 — bench without props (current limiter, Motors tab, bidir DShot telemetry, hand inspection); the DShot protocol is chosen by the PID loop",
+      "> - **Expected result:** a motor table: direction, sound and smoothness, play and grinding, eRPM at 10 % throttle, DShot errors; the ESC firmware and its bidir DShot support",
+      "> - **Pass criteria:** the limiter bulb flashed briefly and went out; every motor's direction matches the frame diagram; no growling, play or grinding; DShot telemetry errors no higher than 1 % with the battery connected; in full in the self-check at the end",
+      "> - **Typical errors:** the bulb stays brightly lit — a short circuit, disconnect the battery and search; `E%` above zero — signal wire soldering and ground, DShot300 instead of 600; the RPM filter does not enable — ESC firmware without bidir DShot or a wrong `motor_poles`",
+      "> - **Safety:** props off; the first power-up of a new build only through a current limiter; if the bulb stays brightly lit — disconnect the battery and look for the short"
+    ]
+  },
+  "f-physics": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** посчитать T/W своей сборки по таблице тяги и весам и сверить газ висения из лога с расчётной полосой",
+      "> - **Оборудование и ПО:** свой дрон, весы, даташит мотора с таблицей тяги, Betaflight (Motors, Blackbox) или ArduPilot (Motor Test, `CTUN.ThO`)",
+      "> - **Исходные данные:** таблица тяги для своего пропа и напряжения; разобранный пример: 1500 г на мотор, 6S, 1450 г, T/W ≈ 4.1",
+      "> - **Шаги:** 1–4 — расчёт и взвешивание; проверка направлений 1–3 — стол без пропов; 5 — поле (висение, газ из лога)",
+      "> - **Ожидаемый результат:** масса с батареей, максимальная тяга с источником, T/W в журнале дрона, газ висения из лога, таблица моторов с отметкой «ок»",
+      "> - **Критерии зачёта:** газ висения из лога попал между 1/(T/W) и √(1/(T/W)) (в примере — 24–49 %); порядок и направление всех моторов проверены без пропов, у каждого «ок»; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** газ висения не попал в полосу — таблица тяги не для своего напряжения или масса взвешена не со всем, что летает; дрон переворачивается сразу на взлёте — перепутан порядок моторов, направление вращения или пропы",
+      "> - **Безопасность:** висение — только после проверки направлений без пропов; висение на 2–3 м, никого ближе 15 м (для 7″ и крупнее — 30 м)"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** calculate your build's T/W from the thrust table and the scale and check the hover throttle from the log against the calculated band",
+      "> - **Equipment and software:** your drone, a scale, the motor datasheet with a thrust table, Betaflight (Motors, Blackbox) or ArduPilot (Motor Test, `CTUN.ThO`)",
+      "> - **Input data:** the thrust table for your prop and voltage; the worked example: 1500 g per motor, 6S, 1450 g, T/W ≈ 4.1",
+      "> - **Steps:** 1–4 — calculation and weighing; direction check 1–3 — bench without props; 5 — field (hover, throttle from the log)",
+      "> - **Expected result:** mass with the battery, maximum thrust with its source, T/W in the drone log, hover throttle from the log, a motor table marked “ok”",
+      "> - **Pass criteria:** the hover throttle from the log falls between 1/(T/W) and √(1/(T/W)) (24–49 % in the example); order and direction of all motors checked without props, each marked “ok”; in full in the self-check at the end",
+      "> - **Typical errors:** hover throttle outside the band — thrust table not for your voltage or mass not weighed with everything that flies; the drone flips right on take-off — motor order, spin direction or props mixed up",
+      "> - **Safety:** hover only after the direction check without props; hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger)"
+    ]
+  },
+  "f-power": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** оценить время полёта по ёмкости и среднему току, сверить с логом, объяснить минимальное напряжение на банку и настроить контроль напряжения",
+      "> - **Оборудование и ПО:** аппарат с датчиками напряжения и тока, лог Blackbox или DataFlash, мультиметр, зарядка, несгораемый мешок или ящик",
+      "> - **Исходные данные:** ёмкость АКБ и средний ток из лога своего полёта",
+      "> - **Шаги:** 1–4 — расчёт по логу (оценка времени, сравнение, минимальное напряжение на банку); затем стол — масштаб датчиков и пороги в Betaflight",
+      "> - **Ожидаемый результат:** оценка t ≈ 0.8 × ёмкость, А·ч / средний ток × 60, реальное время до предупреждения, минимальное напряжение на банку с объяснением просадки I·R",
+      "> - **Критерии зачёта:** в формулу подставлен средний ток всего полёта, а не ток висения; минимум поделён на число банок и объяснён просадкой; после посадки по предупреждению зарядка вернула не больше 0.8 ёмкости; полностью — в «Эталоне для самопроверки» в конце",
+      "> - **Типичные ошибки:** время до предупреждения короче оценки — пакет состарился, предупреждение срабатывает на просадке; минимум около 2.7 В на банку на пиках — АКБ на пределе, лечится пакетом или профилем полёта, а не снижением порога",
+      "> - **Безопасность:** заряд током 1C в несгораемом мешке или ящике на негорючей поверхности, под присмотром, при 10–45 °C; вздутую или повреждённую АКБ вывести из эксплуатации; после жёсткого падения — карантин не меньше 15 минут"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** estimate the flight time from capacity and average current, check it against the log, explain the minimum per-cell voltage and set up voltage monitoring",
+      "> - **Equipment and software:** an aircraft with voltage and current sensors, a Blackbox or DataFlash log, a multimeter, a charger, a fireproof bag or box",
+      "> - **Input data:** the battery capacity and the average current from your flight log",
+      "> - **Steps:** 1–4 — calculation from the log (time estimate, comparison, minimum per-cell voltage); then bench — sensor scales and thresholds in Betaflight",
+      "> - **Expected result:** the estimate t ≈ 0.8 × capacity, Ah / average current × 60, the real time until the warning, the minimum per-cell voltage explained by I·R sag",
+      "> - **Pass criteria:** formula uses the whole flight's average current, not hover current; minimum divided by cell count and explained by sag; after landing on the warning the charger put back ≤ 0.8 of capacity; in full in the self-check reference at the end",
+      "> - **Typical errors:** time to warning shorter than estimate — aged pack, warning triggered by sag; ~2.7 V per cell minimum on peaks — battery at its limit, fix the pack or flight profile, not the threshold",
+      "> - **Safety:** charge at 1C in a fireproof bag or box on a non-flammable surface, under supervision, at 10–45 °C; retire a swollen or damaged pack; after a hard crash — quarantine for at least 15 minutes"
+    ]
+  },
+  "f-regulations": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** собрать конспект правил своей страны со ссылками, проверить зоны вокруг своей площадки, завести журналы и оценить риск площадки",
+      "> - **Оборудование и ПО:** без железа: официальный сайт регулятора, официальная карта зон, репозиторий дронов",
+      "> - **Исходные данные:** нет; источники — официальные документы регулятора своей страны",
+      "> - **Шаги:** 1–4 — бумага (правила, карта зон, журналы, оценка риска площадки)",
+      "> - **Ожидаемый результат:** конспект `regs.md` по шаблону из восьми строк; `operator-log.md` и `<дрон>/log.md` с первой записью; лист оценки риска площадки",
+      "> - **Критерии зачёта:** все восемь строк с правилом, ссылкой на пункт документа регулятора и датой проверки; зоны проверены по официальной карте, записаны расстояние до аэродрома, высота и вывод; лист риска отвечает на все шесть пунктов шага 4; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** «легче 250 г — правила не касаются» — порог 250 г относится только к части требований; ссылка на пересказ в чате вместо документа регулятора; «площадка вроде свободна», а рядом аэродром — не проверена официальная карта зон",
+      "> - **Безопасность:** работа без железа — рисков нет"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** compile a summary of your country's rules with references, check the zones around your site, start the logs and assess the site's risk",
+      "> - **Equipment and software:** no hardware: the regulator's official website, the official zone map, the drone repository",
+      "> - **Input data:** none; sources are your country's official regulator documents",
+      "> - **Steps:** 1–4 — paper (rules, zone map, logs, site risk assessment)",
+      "> - **Expected result:** a `regs.md` summary from the eight-row template; `operator-log.md` and `<drone>/log.md` with a first entry; a site risk assessment sheet",
+      "> - **Pass criteria:** all eight rows: rule, regulator document clause, check date; zones checked on the official map with airfield distance, height and conclusion; risk sheet answers all six items of step 4; in full in the self-check at the end",
+      "> - **Typical errors:** “under 250 g — rules don't apply” — the 250 g threshold covers only some requirements; citing a chat retelling instead of the regulator's document; “site seems free” near an airfield — official zone map unchecked",
+      "> - **Safety:** no hardware — no physical risk"
+    ]
+  },
+  "f-remote-id-security": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** составить карту каналов своего аппарата, проверить подпись MAVLink в SITL, закрыть лишние порты companion и проверить Remote ID",
+      "> - **Оборудование и ПО:** ArduPilot SITL с MAVProxy, Python с pymavlink; companion или виртуальная машина; при наличии — модуль Remote ID (ArduRemoteID на ESP32-S3) и смартфон с OpenDroneID",
+      "> - **Исходные данные:** таблица каналов из теории; скрипты шага 2; порт SITL `tcp:127.0.0.1:5763`",
+      "> - **Шаги:** 1 — бумага (карта каналов), 2 — SITL (подпись), 3 — companion или виртуальная машина, 4 — модуль Remote ID или бумага (список требований)",
+      "> - **Ожидаемый результат:** карта каналов с тремя самыми опасными пунктами; три результата SITL; вывод `ss -tulpn` до и после; проверка в OpenDroneID или список требований своей страны",
+      "> - **Критерии зачёта:** без ключа режим не меняется, с ключом меняется, телеметрия вниз читается в обоих случаях; во втором выводе `ss -tulpn` только нужные порты на конкретных адресах; в OpenDroneID видны идентификатор и координаты аппарата и пилота; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** режим сменился без ключа — скрипт идёт через MAVProxy и канал 0, а не к порту SITL напрямую; команды не проходят — ключ наземки не совпадает с ключом автопилота; телеметрию companion видно всем — broadcast-адрес, discovery ROS 2 по всей сети",
+      "> - **Безопасность:** работа без железа — рисков нет (SITL и компьютер; модуль Remote ID — по желанию)"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** map your aircraft's channels, check MAVLink signing in SITL, close unneeded companion ports and check Remote ID",
+      "> - **Equipment and software:** ArduPilot SITL with MAVProxy, Python with pymavlink; a companion or a virtual machine; if available — a Remote ID module (ArduRemoteID on an ESP32-S3) and a phone with OpenDroneID",
+      "> - **Input data:** the channel table from the theory; the step 2 scripts; the SITL port `tcp:127.0.0.1:5763`",
+      "> - **Steps:** 1 — paper (channel map), 2 — SITL (signing), 3 — companion or virtual machine, 4 — Remote ID module or paper (list of requirements)",
+      "> - **Expected result:** a channel map with the three most dangerous items; three SITL results; `ss -tulpn` output before and after; an OpenDroneID check or your country's list of requirements",
+      "> - **Pass criteria:** without the key the mode stays, with it the mode changes, downlink telemetry readable both ways; second `ss -tulpn` shows only needed ports on specific addresses; OpenDroneID shows ID, aircraft and pilot positions; in full in the self-check at the end",
+      "> - **Typical errors:** mode changed without key — script goes via MAVProxy and channel 0, not straight to SITL; commands fail — GCS key differs from the autopilot's; companion telemetry visible to all — broadcast address, network-wide ROS 2 discovery",
+      "> - **Safety:** no hardware — no physical risk (SITL and a computer; the Remote ID module is optional)"
+    ]
+  },
+  "f-safety": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** показать в SITL, что значит «заармлен» и что делает потеря RC, посчитать энергию АКБ и пропа, назвать флаги запрета арма и провести failsafe-тест без пропов",
+      "> - **Оборудование и ПО:** ArduCopter 4.7.2 SITL и `pymavlink`, Python 3; для железа — свой аппарат на Betaflight или ArduPilot с пультом, распечатанный предполётный чек-лист",
+      "> - **Исходные данные:** скрипты лабораторных 1 и 2 (`fs_bench.py`), таблица двенадцати ситуаций; для железа — версия прошивки и `diff all` / `.param` в журнале",
+      "> - **Шаги:** лабораторная 1 — SITL, лабораторная 2 — расчёт, упражнение 1–3 — бумага; переход на железо 1–6 — стол без пропов",
+      "> - **Ожидаемый результат:** вывод SITL (PWM после арма, failsafe на земле и в воздухе), Вт·ч и категории IATA, флаги и действия для двенадцати ситуаций, запись failsafe-теста в журнале аппарата",
+      "> - **Критерии зачёта:** не меньше 10 из 12 флагов по памяти; PWM через 2 с — 1100 ± 10; failsafe через 1.0 ± 0.3 с; 6S4P — 363 Вт·ч; Betaflight DROP — моторы остановились не позже ~1.5 с; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** в строке 2 только `ARM_SWITCH` вместо `NOT_DISARMED`; скорость 7980 м/с — обороты в минуту не переведены в секунды; PWM после арма 1000 — старое сообщение или дизарм по `DISARM_DELAY`; 6S 1300 = 32.8 Вт·ч — взято 4.2 В вместо 3.7 В",
+      "> - **Безопасность:** пропы сняты до подключения АКБ, аппарат закреплён или лежит на столе; прервать и отключить АКБ, если моторы крутятся дольше 3 с после выключения пульта или аппарат армится при поднятом ARM; не летать, пока причина не найдена"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** show in SITL what “armed” means and what an RC loss does, calculate battery and prop energy, name the arming-block flags and run a failsafe test without props",
+      "> - **Equipment and software:** ArduCopter 4.7.2 SITL and `pymavlink`, Python 3; for hardware — your aircraft on Betaflight or ArduPilot with a radio, the printed preflight checklist",
+      "> - **Input data:** the lab 1 and 2 scripts (`fs_bench.py`), the twelve-situation table; for hardware — the firmware version and `diff all` / `.param` in the log",
+      "> - **Steps:** lab 1 — SITL, lab 2 — calculation, exercise 1–3 — paper; moving to hardware 1–6 — bench without props",
+      "> - **Expected result:** SITL output (PWM after arming, failsafe on the ground and in the air), Wh and IATA categories, flags and actions for twelve situations, a failsafe test entry in the aircraft log",
+      "> - **Pass criteria:** at least 10 of 12 flags from memory; PWM after 2 s — 1100 ± 10; failsafe after 1.0 ± 0.3 s; 6S4P — 363 Wh; Betaflight DROP — motors stopped within ~1.5 s; in full in the self-check at the end",
+      "> - **Typical errors:** row 2 only `ARM_SWITCH`, not `NOT_DISARMED`; 7980 m/s — rpm not converted to rev/s; PWM 1000 after arming — old message or `DISARM_DELAY` disarm; 6S 1300 = 32.8 Wh — 4.2 V used instead of 3.7 V",
+      "> - **Safety:** props off before connecting the battery, aircraft secured or on the bench; abort and disconnect the battery if motors spin over 3 s after radio off or it arms with ARM raised; no flying until the cause is found"
+    ]
+  },
+  "f-starter-kit": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** собрать стартовый комплект под задачу и бюджет: порядок выбора, таблица совместимости, масса и категория, минуты в воздухе, зарядка и итог по бюджету",
+      "> - **Оборудование и ПО:** только бумага и калькулятор; таблицы цен и совместимости из теории, два магазина для своих цен",
+      "> - **Исходные данные:** задание: бюджет 700 $, ЕС, легче 250 г, не меньше 15 минут; аппарат 158 г, АКБ 4S 850 мА·ч — 98 г, 650 мА·ч — 76 г, средний ток 10 А",
+      "> - **Шаги:** 1–5 — бумага и расчёт (порядок выбора, совместимость, масса, минуты и зарядка, бюджет); затем 1–5 для своей задачи",
+      "> - **Ожидаемый результат:** комплект с причиной каждого выбора, таблица совместимости из семи строк, масса с АКБ, время и число АКБ, мощность зарядки, итог с датой и магазином у каждой цены",
+      "> - **Критерии зачёта:** 256 г и 234 г, 3.1 мин на АКБ, 5 АКБ под 15 минут, 54.6 Вт, итог 716 $ (расхождение не больше 2 %); в совместимости нет «не знаю»; итог в бюджете или записано, что урезано; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** взята АКБ 850 мА·ч — 256 г нарушают условие; забыт множитель 0.8 — 3.9 мин на АКБ, и кажется, что хватит четырёх; бюджет сведён отказом от тестера банок, предохранителей или балансировки",
+      "> - **Безопасность:** работа без железа — рисков нет"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** put together a starter kit for a task and budget: choice order, compatibility table, mass and category, minutes in the air, charging and the budget total",
+      "> - **Equipment and software:** paper and a calculator only; price and compatibility tables from the theory, two shops for your own prices",
+      "> - **Input data:** the assignment: $700 budget, EU, under 250 g, at least 15 minutes; aircraft 158 g, 4S 850 mAh battery — 98 g, 650 mAh — 76 g, average current 10 A",
+      "> - **Steps:** 1–5 — paper and calculation (choice order, compatibility, mass, minutes and charging, budget); then 1–5 for your own task",
+      "> - **Expected result:** a kit with the reason for each choice, a seven-row compatibility table, mass with the battery, time and battery count, charger power, a total with a date and shop for every price",
+      "> - **Pass criteria:** 256 g and 234 g, 3.1 min per battery, 5 batteries for 15 minutes, 54.6 W, total $716 (within 2 %); no “don't know” in compatibility; total within budget or cuts recorded; in full in the self-check at the end",
+      "> - **Typical errors:** the 850 mAh battery chosen — 256 g breaks the condition; the 0.8 factor forgotten — 3.9 min per battery, and four seem enough; the budget balanced by dropping the cell checker, fuses or balancing",
+      "> - **Safety:** no hardware — no physical risk"
+    ]
+  },
+  "ops-applications": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** посчитать четыре прикладные миссии — картографию, тепловизор, шоу и доставку — и выбрать класс аппарата и регуляторный коридор; при наличии опрыскивателя проверить дозирование водой",
+      "> - **Оборудование и ПО:** расчётный путь — без железа (калькулятор или скрипт `calc.py`); для железа — ArduCopter с опрыскивателем, мерная ёмкость, вода",
+      "> - **Исходные данные:** условия миссий шагов 1–4 (поле 120 га, GSD 5 см; цель 10 см, пиксель 12 мкм; картинка 60 × 30 м; 2 кг на 8 км) и вывод скрипта модуля",
+      "> - **Шаги:** 1–4 — расчёт; переход на железо — стол без пропов (проверка насоса водой)",
+      "> - **Ожидаемый результат:** высота, GSD, шаг галсов и время; D_max и тип камеры; число аппаратов, наблюдателей и ветер на 120 м; требуемое время и радиус; для железа — расход теста за 60 с",
+      "> - **Критерии зачёта:** H = 109.6 м, GSD 4.56 см/px, 56 мин; D_max = 36.1 м, камера радиометрическая; 231 аппарат, нужен RTK; 28.3 мин и 8.55 км; насос — в пределах ±5 % от расчётного расхода; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** 17 мин — шаг галсов равен ширине кадра, боковое перекрытие забыто; 108 м — забыт множитель 3; 200 аппаратов — потеряны крайние ряды; 17.1 км — радиус не поделён на 2",
+      "> - **Безопасность:** расчёт — без железа; проверка насоса — пропеллеры сняты на всё время проверки, водой до первого вылета с препаратом; после арминга тест выключен"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** calculate four applied missions — mapping, thermal, a show and delivery — and choose the aircraft class and regulatory corridor; with a sprayer, check the dosing with water",
+      "> - **Equipment and software:** calculation path — no hardware (a calculator or the `calc.py` script); for hardware — an ArduCopter with a sprayer, a measuring container, water",
+      "> - **Input data:** the mission conditions of steps 1–4 (a 120 ha field, GSD 5 cm; a 10 cm target, 12 µm pixel; a 60 × 30 m picture; 2 kg over 8 km) and the module script output",
+      "> - **Steps:** 1–4 — calculation; moving to hardware — bench without props (pump check with water)",
+      "> - **Expected result:** altitude, GSD, line spacing and time; D_max and camera type; number of aircraft, observers and wind at 120 m; required endurance and radius; for hardware — test flow over 60 s",
+      "> - **Pass criteria:** H = 109.6 m, GSD 4.56 cm/px, 56 min; D_max = 36.1 m, radiometric camera; 231 aircraft, RTK required; 28.3 min and 8.55 km; pump within ±5 % of the calculated flow; in full in the self-check at the end",
+      "> - **Typical errors:** 17 min — line spacing equal to the frame width, side overlap forgotten; 108 m — the factor of 3 forgotten; 200 aircraft — the edge rows lost; 17.1 km — the radius not divided by 2",
+      "> - **Safety:** calculation — no hardware; pump check — propellers off the whole time, with water before the first flight with chemicals; the test is off after arming"
+    ]
+  },
+  "ops-case-studies": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** разобрать три публичных и один свой инцидент по схеме из шести пунктов и превратить каждый вывод в изменение чек-листа или конфигурации",
+      "> - **Оборудование и ПО:** без железа: первичные отчёты (AAIB и другие), просмотрщик своего лога Blackbox или DataFlash, инженерная папка с CHANGELOG",
+      "> - **Исходные данные:** один из трёх отчётов по ссылкам модуля, два публичных случая, свой лог или учебный лог с форума",
+      "> - **Шаги:** 1–4 — бумага (первоисточник, два инцидента, свой инцидент по логу, изменения)",
+      "> - **Ожидаемый результат:** таблица разбора инцидентов со ссылками на первичные отчёты; изменения в чек-листе или конфиге; записи в CHANGELOG; разбор своего инцидента по логу",
+      "> - **Критерии зачёта:** в каждой строке заполнены все шесть пунктов и стоит ссылка на первичный отчёт; корневая причина — процесс, а не человек; у каждого случая есть изменение в чек-листе или конфиге и запись в CHANGELOG; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** разбор заканчивается «не знаю почему» — не было бортовой записи, первая мера — включить логи; вывод «быть внимательнее» вместо строки, параметра или правила; «пилот ошибся» записано как корень — это непосредственная причина",
+      "> - **Безопасность:** работа без железа — рисков нет"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** analyze three public incidents and one of your own with the six-point scheme and turn every conclusion into a checklist or configuration change",
+      "> - **Equipment and software:** no hardware: primary reports (AAIB and others), a viewer for your Blackbox or DataFlash log, the engineering folder with its CHANGELOG",
+      "> - **Input data:** one of the three reports linked in the module, two public cases, your own log or a training log from a forum",
+      "> - **Steps:** 1–4 — paper (primary source, two incidents, your own incident from the log, changes)",
+      "> - **Expected result:** an incident analysis table with links to primary reports; changes in the checklist or config; CHANGELOG entries; your own incident analyzed from the log",
+      "> - **Pass criteria:** every row has all six points and a primary-report link; root cause is a process, not a person; each case has a visible checklist or config change and a CHANGELOG entry; in full in the self-check at the end",
+      "> - **Typical errors:** analysis ends “don't know why” — no onboard log, first fix is enabling logging; “be more careful” instead of a line, parameter or rule; “pilot error” as root — that is the immediate cause",
+      "> - **Safety:** no hardware — no physical risk"
+    ]
+  },
+  "ops-field": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** подготовить карту площадки и протокол на одной странице, прогнать вылет по протоколу, проверить готовность к поиску упавшего аппарата и разобрать инцидент",
+      "> - **Оборудование и ПО:** свой аппарат с пищалкой (BEEPER, `beacon RX_LOST`), пульт с SD Logs, очки с DVR, телефон с навигатором; распечатанный протокол, таймер и журнал",
+      "> - **Исходные данные:** своя площадка; реальный или учебный инцидент с логом; для поправки на инерцию — 40 м и 15 м/с",
+      "> - **Шаги:** 1–2 — бумага (карта, протокол), 3 — поле (прогон), 4 — разбор по логу; проверка поиска: 1 — стол без пропов, 2–4 — поле",
+      "> - **Ожидаемый результат:** карта площадки с таблицей частот, протокол с датой версии, строка журнала вылета, расстояние слышимости пищалки, расхождение CSV с местом посадки, время поиска, разбор инцидента",
+      "> - **Критерии зачёта:** на карте все элементы шага 1 с расстояниями и высотами препятствий; строка журнала в формате примера; последняя строка лога пульта не дальше 10–15 м от места посадки; цепочка «почему» доведена до процесса; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** упавший аппарат не найден — нет последних координат, пищалка не настроена; помехи в видео — сосед на соседней частоте, нет таблицы частот; пилот потерял аппарат из виду — нет распределения ролей",
+      "> - **Безопасность:** пищалку проверять на столе, пропы сняты; при вылете никого ближе 15 м (для 7″ и крупнее — 30 м); спрятанный аппарат — в дизарме, пульт выключен, не в сухой траве, VTX в pit mode или на минимальной мощности"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** prepare a site map and a one-page protocol, run a flight by the protocol, check readiness to search for a crashed aircraft and analyze an incident",
+      "> - **Equipment and software:** your aircraft with a buzzer (BEEPER, `beacon RX_LOST`), a radio with SD Logs, goggles with DVR, a phone with navigation; the printed protocol, a timer and a log",
+      "> - **Input data:** your own site; a real or training incident with a log; for the inertia correction — 40 m and 15 m/s",
+      "> - **Steps:** 1–2 — paper (map, protocol), 3 — field (run-through), 4 — analysis from the log; search check: 1 — bench without props, 2–4 — field",
+      "> - **Expected result:** a site map with a frequency table, a dated protocol version, a flight log line, the distance the buzzer is heard from, the CSV-to-landing discrepancy, the search time, the incident analysis",
+      "> - **Pass criteria:** map has all step 1 elements with distances and obstacle heights; log line in the example format; radio log's last row within 10–15 m of the landing spot; “why” chain reaches a process; in full in the self-check at the end",
+      "> - **Typical errors:** a crashed aircraft not found — no last coordinates, buzzer not set up; video interference — a neighbor on an adjacent frequency, no frequency table; the pilot lost sight of the aircraft — no division of roles",
+      "> - **Safety:** buzzer check on the bench, props off; in flight nobody within 15 m (30 m for 7″ and larger); hidden aircraft disarmed, radio off, not in dry grass, VTX in pit mode or lowest power"
+    ]
+  },
+  "ops-maintenance": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** завести журналы аппарата и батарей, оценить батареи по IR и дисбалансу, построить тренд вибраций по логам и составить регламент и FMEA",
+      "> - **Оборудование и ПО:** зарядное с функцией IR, несгораемый мешок, наклейки; Python (скрипт шага 2, pandas/matplotlib); логи ArduPilot `.bin` или Blackbox",
+      "> - **Исходные данные:** `batteries.csv` с IR банок и напряжениями после отдыха; 5+ логов одного аппарата; поля журналов из теории",
+      "> - **Шаги:** 1 — бумага (журналы), 2 — стол (IR и напряжения батарей, скрипт), 3 — расчёт по логам (тренд), 4 — бумага (регламент, FMEA, надёжность)",
+      "> - **Ожидаемый результат:** журналы аппарата и батарей; `OK` или `ПРОВЕРИТЬ: …` по каждой батарее; график тренда с выводом; регламент, FMEA на 5 узлов, R для λ = 1/1000 и 1/3000 ч",
+      "> - **Критерии зачёта:** по каждой батарее с флагом записано решение (IR банки выросло в 1.5–2 раза, разбаланс больше ~0.03–0.05 В, вздутие); тренд по 5+ логам с выводом; пример теории: квадро R ≈ 0.67, гекса ≈ 0.90; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** «внезапный» отказ — нет журнала и трендов, предупреждения не записывали; одна батарея садится быстрее — рост IR одной банки или дисбаланс; вывод по одной точке — одна точка — шум, пять — износ",
+      "> - **Безопасность:** балансирный заряд 1C в несгораемом мешке на негорючей поверхности, под присмотром, при 10–45 °C; вздутую или повреждённую АКБ не заряжают, а списывают"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** start the aircraft and battery logbooks, assess batteries by IR and imbalance, plot a vibration trend from logs and draw up a maintenance schedule and FMEA",
+      "> - **Equipment and software:** a charger with an IR function, a fireproof bag, stickers; Python (the step 2 script, pandas/matplotlib); ArduPilot `.bin` or Blackbox logs",
+      "> - **Input data:** `batteries.csv` with cell IR and rest voltages; 5+ logs of one aircraft; the logbook fields from the theory",
+      "> - **Steps:** 1 — paper (logbooks), 2 — bench (battery IR and voltages, script), 3 — calculation from logs (trend), 4 — paper (schedule, FMEA, reliability)",
+      "> - **Expected result:** aircraft and battery logbooks; `OK` or `CHECK: …` for each battery; a trend plot with a conclusion; a schedule, an FMEA on 5 components, R for λ = 1/1000 and 1/3000 h",
+      "> - **Pass criteria:** decision recorded for each flagged battery (cell IR up 1.5–2 times, imbalance over ~0.03–0.05 V, swelling); trend from 5+ logs with a conclusion; theory example: quad R ≈ 0.67, hexa ≈ 0.90; in full in the self-check at the end",
+      "> - **Typical errors:** a “sudden” failure — no logbook or trends, the warnings were not recorded; one battery drains faster — IR growth of one cell or imbalance; a conclusion from one point — one point is noise, five are wear",
+      "> - **Safety:** balance charge at 1C in a fireproof bag on a non-flammable surface, under supervision, at 10–45 °C; a swollen or damaged pack is not charged but retired"
+    ]
+  },
+  "ops-pilot-training": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** перевести рейты из конфигурации в °/с, найти совпадающий профиль симулятора, посчитать орбиту и составить план обучения на четыре недели с критериями",
+      "> - **Оборудование и ПО:** калькулятор; для железа — пульт с кабелем с данными, симулятор, Betaflight App, вуп и аппарат для поля",
+      "> - **Исходные данные:** фрагмент конфигурации шага 1 (`rates_type = ACTUAL`, 15/60/40 для крена и тангажа, 12/50/30 для рыскания); три профиля симулятора шага 3",
+      "> - **Шаги:** 1–5 — расчёт и бумага; переход на железо: 1 — симулятор, 2 — стол без пропов, 3 — вуп в комнате, 4 — поле",
+      "> - **Ожидаемый результат:** шесть чисел профиля в журнале; °/с на половине и полном стике; выбранный профиль симулятора; параметры орбиты; план на четыре недели; для железа — строка журнала по первой сессии",
+      "> - **Критерии зачёта:** профиль 150 / 600 / 0.40 и 120 / 500 / 0.30; 145.3 °/с, 600 °/с и 128.3 °/с с расхождением не больше 1 °/с; выбран профиль A; орбита r = 4.4 м, ω = 65 °/с, n = 1.15; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** выбран B — цифры те же, но не учтён тип рейтов; 70.3 °/с вместо 145.3 — потеряно слагаемое C·x; «налетал 5 часов» вместо критерия недели в единицах упражнений",
+      "> - **Безопасность:** на столе пропеллеры сняты; вуп — в комнате без людей и животных, висение на 0.5–1 м, дизарм сразу после касания; поле — никого ближе 15 м (для 7″ и крупнее — 30 м), наблюдатель назван"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** convert rates from the configuration to °/s, find the matching simulator profile, calculate an orbit and draw up a four-week training plan with criteria",
+      "> - **Equipment and software:** a calculator; for hardware — a radio with a data cable, a simulator, Betaflight App, a whoop and an aircraft for the field",
+      "> - **Input data:** the step 1 configuration fragment (`rates_type = ACTUAL`, 15/60/40 for roll and pitch, 12/50/30 for yaw); the three simulator profiles of step 3",
+      "> - **Steps:** 1–5 — calculation and paper; moving to hardware: 1 — simulator, 2 — bench without props, 3 — whoop indoors, 4 — field",
+      "> - **Expected result:** six profile numbers in the log; °/s at half and full stick; the chosen simulator profile; orbit parameters; a four-week plan; for hardware — a log line for the first session",
+      "> - **Pass criteria:** profile 150 / 600 / 0.40 and 120 / 500 / 0.30; 145.3 °/s, 600 °/s and 128.3 °/s within 1 °/s; profile A chosen; orbit r = 4.4 m, ω = 65 °/s, n = 1.15; in full in the self-check at the end",
+      "> - **Typical errors:** B chosen — same digits, but the rate type ignored; 70.3 °/s instead of 145.3 — the C·x term lost; “flew 5 hours” instead of a weekly criterion in exercise units",
+      "> - **Safety:** propellers off on the bench; whoop indoors with no people or animals, hover at 0.5–1 m, disarm right after touchdown; field — nobody within 15 m (30 m for 7″ and larger), spotter named"
+    ]
+  },
+  "ops-weather": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** посчитать ветер по высотам и плотностную высоту, вывести предел порывов своего аппарата, расшифровать METAR/TAF и составить лист «летим / не летим»",
+      "> - **Оборудование и ПО:** свой аппарат и лог полёта на ветру; Python для скрипта плотностной высоты; METAR и TAF ближайшего аэродрома; для привязи — вентилятор и тяжёлое основание",
+      "> - **Исходные данные:** ветер на 10 м и порывы с метеостанции; высота и летняя температура своей площадки; контрольный случай 2000 м и +30 °C",
+      "> - **Шаги:** 1 — расчёт, 2 — поле (лог на ветру или привязь), 3–4 — расчёт и бумага, 5 — бумага (лист «летим / не летим»)",
+      "> - **Ожидаемый результат:** таблица ветра и порывов на 30, 60, 100 м для α = 1/7 и 0.25; предел порывов; плотностная высота и падение тяги для двух случаев; расшифровка сводки; лист с числами",
+      "> - **Критерии зачёта:** 7 м/с на 10 м → ≈ 9.7 м/с на 100 м; предел порывов — 50–60 % максимальной скорости, газ висения ниже ~70 %; скрипт печатает `DA 3025 м, ρ/ρ0 0.74, тяга 74%, мощность висения 116%`; в каждой строке листа число; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** у земли тихо, а на высоте аппарат не может вернуться — предел считали по ветру у земли; в горах аппарат вялый — не учтена плотностная высота; зимой предупреждение сразу после взлёта — холодная батарея",
+      "> - **Безопасность:** привязь к тяжёлому основанию, пилот в защитных очках; никого ближе 15 м (для 7″ и крупнее — 30 м) от всей траектории; прерывание: на привязи — дизарм тумблером ARM, в полёте — стики в центр и посадка"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** calculate wind by height and density altitude, derive your aircraft's gust limit, decode a METAR/TAF and draw up a “go / no-go” sheet",
+      "> - **Equipment and software:** your aircraft and a flight log in wind; Python for the density-altitude script; the nearest airfield's METAR and TAF; for the tether — a fan and a heavy base",
+      "> - **Input data:** wind at 10 m and gusts from the weather station; your site's elevation and summer temperature; the reference case 2000 m and +30 °C",
+      "> - **Steps:** 1 — calculation, 2 — field (log in wind or tether), 3–4 — calculation and paper, 5 — paper (“go / no-go” sheet)",
+      "> - **Expected result:** a wind and gust table at 30, 60, 100 m for α = 1/7 and 0.25; the gust limit; density altitude and thrust loss for two cases; the decoded report; a sheet with numbers",
+      "> - **Pass criteria:** 7 m/s at 10 m → ≈ 9.7 m/s at 100 m; gust limit 50–60 % of max speed, hover throttle below ~70 %; script prints `DA 3025 m, ρ/ρ0 0.74, thrust 74%, hover power 116%`; a number in every sheet line; in full in the self-check at the end",
+      "> - **Typical errors:** calm at the ground but the aircraft cannot return at height — the limit was taken from ground wind; sluggish in the mountains — density altitude ignored; voltage warning right after take-off in winter — a cold battery",
+      "> - **Safety:** tether anchored to a heavy base, pilot in safety glasses; nobody within 15 m (30 m for 7″ and larger) of the whole path; abort: on the tether — disarm with the ARM switch, in flight — sticks centered and land"
+    ]
+  }
+}

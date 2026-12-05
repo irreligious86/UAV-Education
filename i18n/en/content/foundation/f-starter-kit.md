@@ -24,7 +24,7 @@ related:
 next:
   - f-components-choice
 source: content/foundation/f-starter-kit.md
-source_hash: ffb118b5a9be
+source_hash: aaa824c4920b
 ---
 
 ## summary
@@ -197,6 +197,16 @@ Before buying a whoop, ask the seller: is the receiver SPI or UART? How an SPI r
 - **If you get it wrong here:** a radio on ELRS 4.x and an SPI whoop on ELRS 3 → `RXLOSS`, arming blocked (`bf-arming-safety`); goggles of the wrong generation → a black screen with a working air unit (`link-digital-video`); a battery heavier than calculated → the aircraft went over 250 g and landed in another category (`f-regulations`).
 
 ## practice
+> **Lab card**
+> - **Goal:** put together a starter kit for a task and budget: choice order, compatibility table, mass and category, minutes in the air, charging and the budget total
+> - **Equipment and software:** paper and a calculator only; price and compatibility tables from the theory, two shops for your own prices
+> - **Input data:** the assignment: $700 budget, EU, under 250 g, at least 15 minutes; aircraft 158 g, 4S 850 mAh battery — 98 g, 650 mAh — 76 g, average current 10 A
+> - **Steps:** 1–5 — paper and calculation (choice order, compatibility, mass, minutes and charging, budget); then 1–5 for your own task
+> - **Expected result:** a kit with the reason for each choice, a seven-row compatibility table, mass with the battery, time and battery count, charger power, a total with a date and shop for every price
+> - **Pass criteria:** 256 g and 234 g, 3.1 min per battery, 5 batteries for 15 minutes, 54.6 W, total $716 (within 2 %); no “don't know” in compatibility; total within budget or cuts recorded; in full in the self-check at the end
+> - **Typical errors:** the 850 mAh battery chosen — 256 g breaks the condition; the 0.8 factor forgotten — 3.9 min per battery, and four seem enough; the budget balanced by dropping the cell checker, fuses or balancing
+> - **Safety:** no hardware — no physical risk
+
 A lab without hardware: a decision from given input data, with the answer checked by arithmetic. Prices are from the theory tables (November 2026, estimates); the weights and the average current are **notional input data of the assignment** — for your own aircraft substitute numbers from the scales and from the OSD.
 
 **Assignment.** A budget of $700. The job: freestyle in a park, EU, and you want to stay under 250 g. There is a PC for the simulator, there are no tools. The goal is at least 15 minutes in the air per session.

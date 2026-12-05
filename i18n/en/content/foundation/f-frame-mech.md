@@ -16,7 +16,7 @@ related:
 next:
   - bf-pid-reg-in-bf
 source: content/foundation/f-frame-mech.md
-source_hash: 517b65ec0903
+source_hash: 3d8c0410840a
 ---
 
 ## summary
@@ -64,6 +64,16 @@ Spectrogram: a horizontal line at 180 Hz regardless of throttle, 25 dB above the
 - **If you get it wrong here:** an arm resonance coincides with a motor harmonic → the PID works off movement that doesn't exist, the motors are hot; without a spectrum this looks like “need to lower D” (`bf-blackbox`, `bf-filters`). Vibration clips the accelerometer → the ArduPilot EKF loses its altitude and position estimate, `VIBE` and `Clip` grow in the log (`ap-logs`, `ap-ekf`).
 
 ## practice
+> **Lab card**
+> - **Goal:** inspect and balance the props and motors and measure the effect of balancing on the gyro spectrum before and after
+> - **Equipment and software:** your aircraft, a prop balancer, sandpaper, lacquer or tape; Blackbox and Blackbox Explorer / PID Toolbox / your own Python
+> - **Input data:** a hover log before any changes; no other data
+> - **Steps:** 1–2 — bench (inspection, balancing, motors without props), 3 — field (hover logs before and after, spectrum), 4 — bench (wiring)
+> - **Expected result:** two hover spectra before and after balancing; the main peak's frequency, its nature (motors or resonance) and the amplitude change in dB
+> - **Pass criteria:** both spectra in the same mode (hover) at the same throttle; motor peak follows throttle at RPM/60, resonance stays put; difference recorded in dB in the peak's band; in full in the self-check reference at the end
+> - **Typical errors:** the peak did not change — it is a frame resonance that balancing does not cure; “before” and “after” at different throttle — the motor peak moved in frequency; a 20–40 Hz peak grew — the flight-controller mount is too soft
+> - **Safety:** hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger); abort: land and disarm on any new vibration or oscillation; the same rules for the flight after balancing or the damper
+
 ### Step 1. Inspection
 1. Props: cracks, chips, the same model and pitch on all motors.
 2. Motors: up-and-down play of the bell, bearing crunch when spinning by hand, screw tightness and screw length (a motor screw no longer than needed — a screw touching the winding shorts it).

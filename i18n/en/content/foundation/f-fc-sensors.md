@@ -16,7 +16,7 @@ related:
 next:
   - bf-pid-reg-in-bf
 source: content/foundation/f-fc-sensors.md
-source_hash: 9515f1450d4f
+source_hash: 04921a85dd56
 ---
 
 ## summary
@@ -84,6 +84,16 @@ A typical H743 board (30.5 mm): `UART1` — RX with an inverter (labeled SBUS), 
 - **If you get it wrong here:** the board was rotated but board alignment was not set → stabilization responds on the wrong axis, an uncontrolled takeoff (tree 6 in `diag-troubleshooting`). The compass was left next to the power wires → the heading drifts with throttle, “toilet bowling” in Loiter (`el-emi`). SBUS on an F4 port without an inverter → no channels, the RXLOSS flag (`link-protocols`).
 
 ## practice
+> **Lab card**
+> - **Goal:** map your board (UARTs, power pads, BEC current, inverter) and check the sensors in the configurator after the build
+> - **Equipment and software:** your FC and aircraft, USB, a configurator (Betaflight App, Mission Planner or QGroundControl), a smoke stopper for the first battery connection
+> - **Input data:** the manufacturer's wiring diagram of your FC and a photo of the board
+> - **Steps:** 1–5 — paper (board map from the diagram); sensor check 1–4 — bench without props
+> - **Expected result:** a “resource — purpose — note” table with sources in the build log; the recorded result of every sensor check
+> - **Pass criteria:** all UARTs assigned; power pads and BEC current with a source; inverter pad found or marked unneeded; model follows tilts on three axes, horizon level, barometer reads about a meter per meter lifted; in full in the self-check at the end
+> - **Typical errors:** the model turns the wrong way — board rotation not set (`align_board_*`, `AHRS_ORIENTATION`); a receiver on a UART does not work on an F4 — SBUS on a port without an inverter; FC reboots when GPS+VTX+camera are connected — BEC current exceeded
+> - **Safety:** propellers off; with a battery connected, do not fit props until the check is over; the first battery connection to a new build goes through a smoke stopper (`f-safety`)
+
 ### Lab: read your board's diagram
 1. Find the wiring diagram of your FC from the manufacturer.
 2. Write down which UART is free for the receiver, which for the GPS, which for the VTX.
