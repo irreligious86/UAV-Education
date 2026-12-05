@@ -27,7 +27,7 @@ a finished step is still ticked there.
 
 | # | Step | From | Why now |
 |---|---|---|---|
-| 1 | A self-check line for the labs that lack one (bf-pid, inav-intro, inav-missions, emb-basics, per-tracking (inline only), el-battery-packs, and the lessons with only a reference block); numbered step headings for link-protocols, comp-intro, tools-overview, ap-intro, ap-ekf, ap-logs, ap-quadplane so every card can point to the same place | lab-card findings | the cards exposed them |
+| 1 | Step headings for the other labs without `### Шаг N`: bf-blackbox, bf-cli, bf-intro, bf-pid-reg-in-bf, f-fc-sensors, f-motors-esc, f-physics, f-power, f-safety, link-elrs, link-vtx (same method as docs/audit/reviews/2026-12-05-selfcheck-steps.md); then add a `check_labs.py` rule: a practice section has step headings and a self-check line | lab-card findings | found while fixing the first seven |
 | 2 | Slot 39: progress statuses, design only (studied, performed, verified, credited): data model, migration of local progress, Supabase schema effect, written to `docs/` | slot 39 | |
 | 3 | Slot 40: implement the four statuses; a lab is credited only from a grader result or entered pass criteria | slot 40 | |
 | 4 | Slot 41: tests for the statuses (e2e, migration, export/import) | slot 41 | |
@@ -51,6 +51,7 @@ Then: slot 44 onward; the ROS 2 square nodes' field mode against SITL inside the
 
 | When (UTC) | After | Change and reason |
 |---|---|---|
+| 2026-12-05 21:40 | self-check lines and step headings | 13 labs got a self-check line and their cards point to it; 7 labs got step headings. The agent found 11 more labs without step headings: row 1, followed by a check rule so it does not recur. Week-2 statuses after that. |
 | 2026-12-05 20:50 | A-090 part B | 63 cards: 47 with findings, 75 fixes including the four single-stage cards; with part A, 131 fixes in 85 lessons. Every lab card now names every stage's safety rules and the hardware acceptance. Next: the self-check lines and step headings the cards exposed, then week-2 statuses. |
 | 2026-12-05 19:50 | A-090 part A | 63 multi-stage cards checked: 38 with findings, 56 fixed (34 missing stage safety rules, 22 missing hardware acceptance), 25 clean. The pattern is common (60 %), so part B covers the remaining 63 before anything builds on the cards. |
 | 2026-12-05 18:40 | slot 38 (spot check of lab cards) | 15 random cards: 10 of 30 clean, 16 fixed (5 high); no wrong numbers or stage labels, but multi-stage labs lost the other stages' safety rules and the hardware acceptance (A-089). Targeted re-check of all multi-stage labs first (A-090). Slot 38 ticked. |
@@ -62,4 +63,3 @@ Then: slot 44 onward; the ROS 2 square nodes' field mode against SITL inside the
 | 2026-12-05 12:30 | slot 31 (Betaflight lab cards) | 23 cards, numbers checked; 46/176 meet the standard. bf-pid has no self-check line (its card points to step 4); a step to add self-check lines where missing enters as row 6. INAV and link next. |
 | 2026-12-05 11:40 | slot 30 (foundation lab cards) | 23 cards in RU and EN from the labs' own text, numbers checked by script (card vs lesson, RU vs EN); rendered and checked at 1280/360 px. 23/176 meet the standard. Same pipeline for Betaflight next. |
 | 2026-12-05 10:30 | slot 29 (lab standard) | `docs/LABS.md`: eight fields in a lab card at the top of `## practice`; article template updated; `check_labs.py` in publish (warning mode) and `docs/audit/LAB-GAPS.md` baseline: 0/176 have a card, but 164 already have a self-check line, 158 step headings, 143 expected records, 123 safety rules to summarise. Quoted blocks now render as call-outs. Slot 29 ticked; foundation cards next. |
-| 2026-12-05 09:50 | field scripts against SITL | New CI job `field-sitl` (ArduCopter published SITL binary, scripted pilot): `companion_field.py` refuses before handover, moves the vehicle at 0.99 m/s, the vehicle stops 3.9 s after the last setpoint with GUID_TIMEOUT 3 s; `follow_field.py` refuses at 10 m and with the wider fence, follows at 1.03 m/s peak, hands back with one LOITER; neither script armed, disarmed or changed the mode otherwise. All 16 checks pass. ROS 2 nodes in SITL stay in the backlog; week 2 (lab standard) next. |
