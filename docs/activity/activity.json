@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-05T05:18:24+00:00",
- "head": "f2f1199f",
+ "generated_at": "2026-12-05T06:12:14+00:00",
+ "head": "2535fa3d",
  "totals": {
   "day": "2026-12-05",
   "date": "2026-12-05T23:59:59Z",
-  "commits": 13,
+  "commits": 15,
   "modules_added": 0,
-  "modules_touched": 18,
-  "content_lines_added": 29,
-  "content_lines_removed": 29,
+  "modules_touched": 37,
+  "content_lines_added": 61,
+  "content_lines_removed": 61,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 176,
-  "words_total": 711887,
+  "words_total": 712546,
   "diagrams_total": 383,
-  "commits_total": 440,
+  "commits_total": 442,
   "fc_errors_total": 239,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -339,16 +339,16 @@
   {
    "day": "2026-12-05",
    "date": "2026-12-05T23:59:59Z",
-   "commits": 13,
+   "commits": 15,
    "modules_added": 0,
-   "modules_touched": 18,
-   "content_lines_added": 29,
-   "content_lines_removed": 29,
+   "modules_touched": 37,
+   "content_lines_added": 61,
+   "content_lines_removed": 61,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 176,
-   "words_total": 711887,
+   "words_total": 712546,
    "diagrams_total": 383
   }
  ],
@@ -2101,14 +2101,14 @@
    "section": "design",
    "title": "Конструктор",
    "modules": 4,
-   "words": 16971
+   "words": 17051
   },
   {
    "day": "2026-12-05",
    "section": "electronics",
    "title": "Электроника и радио",
    "modules": 11,
-   "words": 34164
+   "words": 34420
   },
   {
    "day": "2026-12-05",
@@ -2122,7 +2122,7 @@
    "section": "foundation",
    "title": "Фундамент",
    "modules": 23,
-   "words": 78395
+   "words": 78718
   },
   {
    "day": "2026-12-05",
@@ -2377,7 +2377,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-cli-automation",
     "bf-failsafe",
@@ -2823,7 +2823,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-filters",
     "link-elrs"
@@ -4306,7 +4306,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "inav",
+   "section": "px4",
    "modules": [
     "inav-gps",
     "inav-intro",
@@ -4438,7 +4438,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "comp-esp32",
     "comp-raspberry",
@@ -5402,7 +5402,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "companion",
    "modules": [
     "bf-blackbox",
     "bf-pid",
@@ -5518,7 +5518,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "px4",
    "modules": [
     "ap-logs",
     "data-python",
@@ -5544,7 +5544,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "px4",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -5596,7 +5596,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "px4",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -5649,7 +5649,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "comp-intro",
     "eng-systems",
@@ -5676,7 +5676,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "electronics",
    "modules": [
     "ap-companion",
     "ap-ekf",
@@ -6586,7 +6586,7 @@
    "diagram_scripts": 0,
    "task_banks": 3,
    "quiz_banks": 4,
-   "section": "foundation",
+   "section": "electronics",
    "modules": [
     "diag-troubleshooting",
     "el-measure",
@@ -6621,7 +6621,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "foundation",
+   "section": "px4",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -8440,7 +8440,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "math",
+   "section": "estimation",
    "modules": [
     "est-kalman",
     "math-ode-dyn"
@@ -8956,7 +8956,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "link",
    "modules": [
     "el-wiring",
     "est-sensors",
@@ -9571,7 +9571,7 @@
    "diagram_scripts": 2,
    "task_banks": 2,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-custom",
     "link-elrs"
@@ -10065,7 +10065,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "electronics",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -13844,6 +13844,68 @@
    "date": "2026-12-05T04:12:06+00:00",
    "day": "2026-12-05",
    "subject": "Re-plan: field variants done; numeric sweep next, SITL run of the field scripts queued",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "infra"
+  },
+  {
+   "sha": "a74fb470",
+   "date": "2026-12-05T05:18:37+00:00",
+   "day": "2026-12-05",
+   "subject": "Numeric sweep (slot 25): 32 unsourced numbers get an origin or a course-guideline label",
+   "modules_touched": 19,
+   "content_lines_added": 32,
+   "content_lines_removed": 32,
+   "i18n_files": 19,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "foundation",
+   "modules": [
+    "aero-stability",
+    "des-sizing",
+    "el-battery-packs",
+    "el-dronecan",
+    "el-emi",
+    "el-measure",
+    "el-redundancy",
+    "el-wiring",
+    "f-aero-props",
+    "f-components-choice",
+    "f-electricity-101",
+    "f-frame-mech",
+    "f-micro-whoop",
+    "f-physics",
+    "f-power",
+    "f-starter-kit",
+    "ops-weather",
+    "rf-antennas",
+    "rf-link-budget"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "2535fa3d",
+   "date": "2026-12-05T05:18:38+00:00",
+   "day": "2026-12-05",
+   "subject": "Register A-087, tick slot 25, re-plan",
    "modules_touched": 0,
    "content_lines_added": 0,
    "content_lines_removed": 0,

@@ -72,7 +72,8 @@ def main() -> int:
         if word == "accepted" and "(" not in status:
             errors.append(f"{fid}: accepted without a reason in parentheses")
     log = table(text, "Audit log")
-    audited = {r[0] for r in log if r and r[0] in lessons}
+    audited = {r[0] for r in log if r and r[0] in lessons and not (len(r) > 2 and r[2].startswith("lab safety only"))}
+    safety = {r[0] for r in log if r and r[0] in lessons and len(r) > 2 and "lab safety" in r[2]}
     for r in log:
         if r and r[0] not in lessons:
             errors.append(f"audit log: unknown lesson '{r[0]}'")
@@ -85,7 +86,8 @@ def main() -> int:
     print(f"audit register: {len(findings)} findings, {len(errors)} errors")
     print("  status:   " + ", ".join(f"{s} {by_status[s]}" for s in STATUS if by_status[s]))
     print("  to do:    " + ", ".join(f"{s} {by_sev[s]}" for s in SEVERITY) + " (open + planned + decision)")
-    print(f"  coverage: {len(audited)}/{len(lessons)} lessons audited")
+    print(f"  coverage: {len(audited)}/{len(lessons)} lessons audited against all criteria; "
+          f"{len(safety)}/{len(lessons)} lab sections safety-reviewed")
     if "--open" in sys.argv:
         for r in sorted(active, key=lambda r: SEVERITY.index(r[4]) if r[4] in SEVERITY else 9):
             print(f"  {r[0]} [{r[4]}] {r[1]}: {r[2][:70]} -> {r[8]}")
