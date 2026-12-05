@@ -27,14 +27,14 @@ a finished step is still ticked there.
 
 | # | Step | From | Why now |
 |---|---|---|---|
-| 1 | Lab safety sweep, foundation (23 lessons): the only section the sweeps skipped (its labs include the first hovers, battery and bench work); report to `docs/audit/reviews/`, critical and high fixed in the same run, audit-log rows with scope "lab safety only" | audit 2026-12-05 | the new coverage numbers show the gap: 153/176 |
-| 2 | Slot 26 from the four-week plan (next open slot after the sweeps) | slot 26 | backlog |
-| 3 | Slot 27 check: English/Russian parity of every week-1 safety fix (a script comparing the inserted sentences' numbers in both languages) | slot 27 | the sweeps inserted ~200 bilingual sentences by hand |
-| 4 | Week-1 report (slot 28) if not already done with row 3; else slot 29 (lab standard) | slot 28/29 | backlog |
-| 5 | Field-script check in SITL: run `follow_field.py`, `companion_field.py` and both ROS 2 nodes in field mode against ArduPilot/PX4 SITL in the course Docker image (pilot actions scripted), and record that each refuses before handover and hands back as designed | check step | the field variants are tested as logic and source, not yet against a simulator |
-| 6 | Slot 29: the lab standard (eight mandatory lab fields) | slot 29 | backlog; week 1 slots are done after rows 1–5 |
+| 1 | Week-1 report `docs/reports/week-1.md` (checked, fixed, tests run, still open) and a summary to Alex | slot 28 | week 1 (slots 1–27) is done apart from six dead links |
+| 2 | Six dead external links left from the slot 26 run: AIAG FMEA, OpenCV 5.x calib3d, QGC video settings, FETtec spike absorber, Gens ace LiPo safety, WMO 35713; find current pages, open each before replacing; then tick slot 26 | slot 26 | |
+| 3 | Field-script check in SITL: run `follow_field.py`, `companion_field.py` and both ROS 2 nodes in field mode against ArduPilot/PX4 SITL in the course Docker image (pilot actions scripted) | check step | the field variants are tested as logic and source only |
+| 4 | Slot 29: the lab standard (eight mandatory lab fields) | slot 29 | |
+| 5 | Slot 30: bring foundation labs to the standard | slot 30 | |
+| 6 | Slot 31: bring Betaflight labs to the standard | slot 31 | |
 
-Then: slot 28 onward; Liu 2018 and Tattu sources when Alex can answer fetch prompts.
+Then: slot 32 onward; Liu 2018 and Tattu sources when Alex can answer fetch prompts.
 
 **Decision recorded (settings storage, Alex asked about IndexedDB):** signed in, settings, language, theme, progress, bookmarks and notes live in the account database and are applied on any device after login; a guest's settings and language live in the browser. The browser store stays `localStorage`, not IndexedDB: the theme and the language must be read synchronously before the first paint (IndexedDB is asynchronous and would flash the default theme), the data is a few hundred bytes, and both stores are cleared together when a visitor clears site data, so IndexedDB would not survive longer. Revisit only if guests ever need large offline data.
 
@@ -51,6 +51,7 @@ Then: slot 28 onward; Liu 2018 and Tattu sources when Alex can answer fetch prom
 
 | When (UTC) | After | Change and reason |
 |---|---|---|
+| 2026-12-05 07:20 | three runs out of turn (Alex) | Foundation lab safety sweep: 15 high, 19 medium, 3 low fixed (A-088), f-safety made consistent with its own 15/30 m rule; lab-safety coverage now 176/176. Slot 26: 66 PX4 references moved to v1.18 docs, `added` in 33 modules, link check run (7 dead replaced, 5 false alarms, 6 left as row 2). Slot 27: no open critical/high; `check_number_parity.py` found no RU/EN number mismatch in week-1 edits; slot 27 ticked. Week-1 report next. |
 | 2026-12-05 06:30 | audit-log rows | 153 "lab safety only" rows; audit_status prints two coverage numbers (19/176 against all criteria, 153/176 lab sections). The 23 foundation lessons were never lab-safety swept: that sweep goes first. |
 | 2026-12-05 05:30 | slot 25 (numeric sweep) | 38 lessons: 32 unsourced numbers, none wrong or unsafe; all given an origin or a course-guideline label in both languages, one internal contradiction fixed (A-087). Slot 25 ticked. Next: audit-log rows so coverage is honest, then slot 26 (PX4 links to v1.18). |
 | 2026-12-05 04:30 | last field variant | `hold_s` in the field mode; px4-ros2 pass 3 runs the course node instead of a hand-edited circle node. A-086 follow-up closed: no lesson tells students to edit flight code before a real flight. A SITL run of all four field variants enters as row 6 (they are tested as logic and source only). Numeric sweep is next. |
@@ -62,4 +63,3 @@ Then: slot 28 onward; Liu 2018 and Tattu sources when Alex can answer fetch prom
 | 2026-12-04 23:30 | slot 24, second part | A-084 applied in 17 lessons (19 medium, 2 low): `compassmot` on a clamped stand with glasses and a 10 s limit, smoke stopper and rated loads for current calibration, scope ground only to GND, thrust-stand ESC rated above the fuse, site radii and abort for every log and tuning flight, soldering fumes, antennas. All six lab safety sweeps closed (slots 19–24, about 160 lessons); slot 24 ticked. Next: the fresh-eyes check of the week's safety edits. |
 | 2026-12-04 22:40 | slot 24, first part (electronics, design, estimation safety) | 5 critical and 10 high fixed in 10 lessons (A-082, A-083): props-on measurements now on a clamped stand with a guard, glasses, 2 s pulses and a disarm switch; battery charging and discharging supervised in a fireproof bag with a 60 °C cut-off; pack building per the spot-welding rules; site and abort for log flights and the first wing launch. The 21 medium/low (A-084) become row 1. A numbers-parity check of the bilingual safety inserts enters as row 6 (slot 27). |
 | 2026-12-04 22:05 | midnight audit | Report in `docs/daily/2026-12-04.md`. 66 commits, slots 7–23 closed, about four and a half days ahead of the dated schedule, 0 open Critical/High. Fresh-eyes check moved ahead of the numeric sweep; audit-log rows for the swept lessons plus the week-1 report pulled forward as row 5 (the coverage metric reads 19/176 although 126 more lessons were reviewed). The four server/SMTP items still wait for Alex. |
-| 2026-12-04 21:30 | slot 23, second part | A-081 applied in 15 lessons (15 medium, 1 low): site radii for camera, mapping, vision and payload flights; follow and tracking loops marked SITL-only; the mavlink-router TCP port that listens on every interface (any device on the Wi-Fi could command the vehicle) explained with the fix; props off when a Pi or ESP32 runs on the flight battery; a synthetic rangefinder never flown. Companion sweep closed, slot 23 ticked. Slot 24 sweep next; the midnight audit runs before the following hourly step. |
