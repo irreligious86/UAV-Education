@@ -25,7 +25,7 @@ related:
 next:
   - inav-mc-tuning
 source: content/inav/inav-adjustments.md
-source_hash: eb357d59025b
+source_hash: 01f22d8c59dd
 ---
 
 ## summary
@@ -236,7 +236,7 @@ The details of the Betaflight side are in `bf-adjustments`.
 > - **Input data:** the training `adjrange` lines of steps 1 and 4; `nav_fw_cruise_thr = 1400`, `fw_level_pitch_trim = 0`, `nav_fw_pitch2thr = 10`; the step 3 case table
 > - **Steps:** 1–4 — calculation on paper (decoding, series of presses, reboot, three errors); hardware: 1–3 — bench without props, 4 — flight
 > - **Expected result:** decoded lines and your two own lines; the step 2 values; eight step 3 answers; the errors found with their times; `diff all` before and after
-> - **Pass criteria:** line 4 as 1300…1675; step 2 — 1430, −0.3°, 0 after 4.5 s, 8 s; step 4 — 4.3 s, 11 s, 115.5 s (±0.5 s); `diff all` differs by one line; in full in the self-check at the end
+> - **Pass criteria:** line 4 as 1300…1675; step 2 — 1430, −0.3°, 0 after 4.5 s, 8 s; step 4 — 4.3 s, 11 s, 115.5 s (±0.5 s); hardware — after a reboot without saving the value is the original one, after Save the new one, `diff all` differs by one line; in full in the self-check at the end
 > - **Typical errors:** the first step at the press forgotten — 1440 or −0.2°; range left as 1310…1690 — the firmware stores steps of 25; cases 6 and 7 marked “1400” — any EEPROM write saves the whole config
 > - **Safety:** props off until item 4; flight: wing ≥ 50 m in CRUISE or multirotor hovering, nobody within 15 m (30 m for wings and 7″+); oscillations — step back, ANGLE or MANUAL, land, restore `diff all`
 

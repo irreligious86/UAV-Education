@@ -28,7 +28,7 @@ related:
 next:
   - ap-tuning
 source: content/ardupilot/ap-outputs.md
-source_hash: 1b866d702619
+source_hash: 8be1fecdab2c
 ---
 
 ## summary
@@ -211,7 +211,7 @@ Nothing in this area was renamed between 4.6.3 and 4.7.2 (the general table is i
 > - **Input data:** the MatekH743 output table from `libraries/AP_HAL_ChibiOS/hwdef/MatekH743/hwdef.dat`; the step 1 task (four DShot600 motors, two 50 Hz servos, a strip, a relay); the training files of steps 1 and 4
 > - **Steps:** 1–4 — calculation on paper (plan and conflicts, masks, servo pulse, three errors); moving to hardware: 1–6 — bench without props
 > - **Expected result:** groups and a working plan, three conflicts with messages; mask values and decodings; six pulses; three errors, RPM and frequency
-> - **Pass criteria:** groups {1, 2}, {3, 4, 5, 6}, {7, 8, 9, 10}, {11, 12}, {13}; 15, 207, 768, 4288; 1646, 1347, 1347, 1900, 1380, 1669 µs with no tolerance; 21000 RPM and 350 Hz; in full in the self-check at the end
+> - **Pass criteria:** groups {1, 2}, {3, 4, 5, 6}, {7, 8, 9, 10}, {11, 12}, {13}; 15, 207, 768, 4288; 1646, 1347, 1347, 1900, 1380, 1669 µs with no tolerance; 21000 RPM and 350 Hz; hardware — `RCOut:` matches the plan, no `Chan … failed` or output `PreArm` failures, every motor reports RPM, the relay changes the pad level; in full in the self-check at the end
 > - **Typical errors:** 1647 and 1381 — the fraction rounded, the firmware truncates; servos left on outputs 5 and 6 — the mode is set per timer; 1536 — weight 2^n instead of 2^(n − 1); 10500 RPM — divided by poles, not pole pairs
 > - **Safety:** calculation — no physical risk; on hardware props off for the whole check; servos and strip from a separate BEC, not the flight controller's 5 V; Motor Test at 5–10%; passthrough disarmed, with the battery
 

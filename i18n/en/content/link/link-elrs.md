@@ -19,7 +19,7 @@ related:
 next:
   - link-vtx
 source: content/link/link-elrs.md
-source_hash: f960c1b2f8e7
+source_hash: 4791f64d13b4
 ---
 
 ## summary
@@ -340,7 +340,7 @@ A known conflict: built-in SPI receivers. On all-in-one whoop boards the ELRS ra
 > - **Input data:** the three aircraft of task 1; RSSI = −96 dBm in the log; the table of eight transmitter/receiver pairs; the phrase `my-quad-2026`; RSSI = −86 dBm at 0.8 km
 > - **Steps:** tasks 1–6 — calculation without hardware (mode and telemetry, margin, compatibility, Telem Ratio, UID, range); hardware: setup on the radio on the ground, then Blackbox log analysis after a flight
 > - **Expected result:** intervals and thresholds for three aircraft; margins and range multipliers; outcomes of eight pairs; UID and the SYNC byte; on hardware — Lua versions, `C` in the corner, OSD RSSI threshold
-> - **Pass criteria:** (a) 4 ms, −108 dBm, 256 ms; margin 12, 16, 9, 19 dB; link in rows 2, 5, 6; SYNC byte 28; range 4.0 km ± 0.1 (2.0 km corrected); in full in the self-check at the end
+> - **Pass criteria:** (a) 4 ms, −108 dBm, 256 ms; margin 12, 16, 9, 19 dB; link in rows 2, 5, 6; SYNC byte 28; range 4.0 km ± 0.1 (2.0 km corrected); hardware — module and receiver versions start with the same digit, `C` in the corner, the RSSI warning within the exercise 1 range for your mode; in full in the self-check at the end
 > - **Typical errors:** margin counted from −108 dBm for every mode — each mode has its own threshold; range by 10^(Δ/10) — the exponent must be Δ/20; row 3 “rebind with the phrase” — the version is built into the FC firmware
 > - **Safety:** change the mode only on the ground; after a mode, Switch Mode or Model Match change — failsafe check on the bench without props; never power the module without an antenna; `Max Power` no higher than your country's EIRP
 

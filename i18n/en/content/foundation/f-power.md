@@ -16,7 +16,7 @@ related:
 next:
   - f-motors-esc
 source: content/foundation/f-power.md
-source_hash: a4d48a7d1ce4
+source_hash: 2f54c579e4b3
 ---
 
 ## summary
@@ -171,7 +171,7 @@ A retired battery is dangerous as long as there is energy in it. The goal is to 
 > - **Input data:** the battery capacity and the average current from your flight log
 > - **Steps:** 1–4 — calculation from the log (time estimate, comparison, minimum per-cell voltage); then bench — sensor scales and thresholds in Betaflight
 > - **Expected result:** the estimate t ≈ 0.8 × capacity, Ah / average current × 60, the real time until the warning, the minimum per-cell voltage explained by I·R sag
-> - **Pass criteria:** formula uses the whole flight's average current, not hover current; minimum divided by cell count and explained by sag; after landing on the warning the charger put back ≤ 0.8 of capacity; in full in the self-check reference at the end
+> - **Pass criteria:** formula uses the whole flight's average current, not hover current; minimum divided by cell count and explained by sag; after landing on the warning the charger put back ≤ 0.8 of capacity, rest voltage not below 3.5–3.6 V/cell; current scale within ±10 % of the charger; in full in the self-check reference at the end
 > - **Typical errors:** time to warning shorter than estimate — aged pack, warning triggered by sag; ~2.7 V per cell minimum on peaks — battery at its limit, fix the pack or flight profile, not the threshold
 > - **Safety:** charge at 1C in a fireproof bag or box on a non-flammable surface, under supervision, at 10–45 °C; retire a swollen or damaged pack; after a hard crash — quarantine for at least 15 minutes
 

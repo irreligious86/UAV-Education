@@ -22,7 +22,7 @@ related:
 next:
   - ros2-nav
 source: content/ros2/ros2-app-arch.md
-source_hash: 0a5d20c15fd8
+source_hash: 4b24407cdc7e
 ---
 
 ## summary
@@ -212,7 +212,7 @@ The dates follow the Distributions page of the ROS 2 documentation and REP 2000;
 > - **Expected result:** an explanation of `test_hysteresis_on_flapping_input`; the QoS matrix of your graph; the executor model output; logs of both failures in SITL; all four nodes in `ros2 node list` after a reboot
 > - **Pass criteria:** QoS example — exactly four NO, your graph — none; model — gap 402 / 402 / 50 ms, 115 / 115 / 0 skipped ticks, 45 frames; on hardware setpoints under load no lower than 18 Hz; in full in the self-check at the end
 > - **Typical errors:** setpoints break during inference despite MultiThreadedExecutor — callbacks in the default group (MutuallyExclusive); restarted decision node misses FAILSAFE — level publisher VOLATILE, TRANSIENT_LOCAL needed on both sides; no start after reboot — service before network or port (`After=`, `BindsTo=`)
-> - **Safety:** hardware checks — props removed; `decision_node` only in field mode (`OffboardFSM(field_mode=True)`), no arm requests; flight — tethered or hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger), geofence, the pilot takes off; abort — Position/LOITER
+> - **Safety:** props off on hardware; stop if setpoints outlive FAILSAFE, a loss goes unnoticed or a node is missing; `decision_node` only in field mode (`OffboardFSM(field_mode=True)`), no arm requests; fly after the four checks and SITL with the offboard-loss action set: tethered or 2–3 m hover, nobody within 15 m (30 m for 7″+), geofence, pilot takes off first; setpoint jump, uncommanded mode, FAILSAFE or height error > 0.5 m — Position/LOITER
 
 Steps 1–3 are plain Python; they were run in the course sandbox and the output is pasted unedited. Steps 4–6 need ROS 2 Jazzy and SITL (`examples/ros2-docker`): the sandbox where this module was written has no ROS 2, so their result is described as expected, and the criteria are given for checking on your own machine.
 

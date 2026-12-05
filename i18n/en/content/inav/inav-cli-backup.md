@@ -23,7 +23,7 @@ related:
 next:
   - inav-mixer-vtol
 source: content/inav/inav-cli-backup.md
-source_hash: 58869e776506
+source_hash: 420b6de5d9b0
 ---
 
 ## summary
@@ -207,7 +207,7 @@ And the main thing that is in no file: a diff stores only the differences from t
 > - **Input data:** the training `diff all` of the “4+1” VTOL from `inav-mixer-vtol` (91 lines, 69 command lines); `8_to_9.json`; flag lines in the `cliStatus()` format
 > - **Steps:** 1–4 — calculation on paper and with the converter (markup, `diff` versus `diff all`, restore order, flags); moving to hardware — bench, props off the whole time
 > - **Expected result:** the line markup and the resulting file; the `diff` line count; the step order and three errors; the `armingFlags` bits and mask; on hardware — `diff all` files matching line by line
-> - **Pass criteria:** 63 / 4 / 1 / 1, 68 command lines in the resulting file; `diff all` — 69, `diff` — 38, 32 lost; order D → F → C → B → G → A → E; mask 1325312 = 0x143900; in full in the self-check at the end
+> - **Pass criteria:** 63 / 4 / 1 / 1, 68 command lines in the resulting file; `diff all` — 69, `diff` — 38, 32 lost; order D → F → C → B → G → A → E; mask 1325312 = 0x143900; hardware — the restored `diff all` matches line by line except `stats_*`, `status` shows only the expected bench flags (`NAV`, `RX`); in full in the self-check at the end
 > - **Typical errors:** backup taken with `diff`, not `diff all` — the VTOL has no hover mode; `save` over `### ERROR: Invalid name` — settings stayed at defaults; bit mixed up (`ACC` — 13, `COMPASS` — 12) — mask 0x142900
 > - **Safety:** props off the whole time; before the first flight on a restored or moved config — control surface and motor directions without props and a failsafe check on the bench
 

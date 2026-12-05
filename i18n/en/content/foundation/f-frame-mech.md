@@ -16,7 +16,7 @@ related:
 next:
   - bf-pid-reg-in-bf
 source: content/foundation/f-frame-mech.md
-source_hash: 3d8c0410840a
+source_hash: 5000c926724e
 ---
 
 ## summary
@@ -72,7 +72,7 @@ Spectrogram: a horizontal line at 180 Hz regardless of throttle, 25 dB above the
 > - **Expected result:** two hover spectra before and after balancing; the main peak's frequency, its nature (motors or resonance) and the amplitude change in dB
 > - **Pass criteria:** both spectra in the same mode (hover) at the same throttle; motor peak follows throttle at RPM/60, resonance stays put; difference recorded in dB in the peak's band; in full in the self-check reference at the end
 > - **Typical errors:** the peak did not change — it is a frame resonance that balancing does not cure; “before” and “after” at different throttle — the motor peak moved in frequency; a 20–40 Hz peak grew — the flight-controller mount is too soft
-> - **Safety:** hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger); abort: land and disarm on any new vibration or oscillation; the same rules for the flight after balancing or the damper
+> - **Safety:** motor check without props at low throttle; hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger); abort: land and disarm on any new vibration or oscillation; the same rules for the flight after balancing or the damper
 
 ### Step 1. Inspection
 1. Props: cracks, chips, the same model and pitch on all motors.

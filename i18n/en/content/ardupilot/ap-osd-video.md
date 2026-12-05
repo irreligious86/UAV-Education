@@ -25,7 +25,7 @@ related:
 next:
   - ap-safety-fs
 source: content/ardupilot/ap-osd-video.md
-source_hash: 2fc70316f5fc
+source_hash: 73ebada467cd
 ---
 
 ## summary
@@ -185,7 +185,7 @@ The names, values, and defaults of the `OSD*`, `MSP_*`, and `VTX_*` parameters i
 > - **Input data:** the training files of vehicles A and B; the screen 2 layout for WTFOS; the four video systems of step 3; `VTX_POWER = 300`
 > - **Steps:** 1–5 — calculation on paper (screens, grid, port and type, three errors, VTX power); moving to hardware: 1–6 — bench without props
 > - **Expected result:** screen sequences; items off the 50×18 and 30×16 grids; four parameter triples and the mask; three errors; mW, dBm, dB and `VTX_OPTIONS`
-> - **Pass criteria:** method 1 — 1, 1, 2, 3, 3; triples (42, 5, 0), (42, 5, 4), (33, 3, 0); mask 49; 200 mW, 23.0 dBm, 6.0 dB, `VTX_OPTIONS = 7`; in full in the self-check at the end
+> - **Pass criteria:** method 1 — 1, 1, 2, 3, 3; triples (42, 5, 0), (42, 5, 4), (33, 3, 0); mask 49; 200 mW, 23.0 dBm, 6.0 dB, `VTX_OPTIONS = 7`; hardware — four corner items visible, the screen changes with the switch, the test warning flashes, `VTX:` shows the set band, channel and power; in full in the self-check at the end
 > - **Typical errors:** bounds taken as "min < PWM ≤ max" — the firmware uses "min ≤ PWM < max"; row 18 treated as valid in an 18-row grid; `VTX_POWER` "rounded" to 400 — the firmware only rounds down
 > - **Safety:** calculation — no physical risk; on hardware props off for the whole check; cool a digital air unit on the bench with a fan; screw on the VTX antenna before applying power
 

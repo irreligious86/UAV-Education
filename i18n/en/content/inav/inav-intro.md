@@ -15,7 +15,7 @@ related:
 next:
   - inav-gps
 source: content/inav/inav-intro.md
-source_hash: 561bc043385e
+source_hash: 8b0a04debfe8
 ---
 
 ## summary
@@ -172,7 +172,7 @@ Unchanged between 8.0.1 and 9.1.0 are all the settings the course names in the o
 > - **Expected result:** checked motor and servo directions; the step 3b table (heading, distance to home, altitude, satellites); notes on behaviour in POSHOLD and RTH
 > - **Pass criteria:** heading ±10° on all four sides; distance to home ±2 m over 20 m; altitude 2 ± 0.5 m; 3D fix, ≥ 10 satellites, HDOP ≤ 1.5–2; no self-check — norms in the step 3b table
 > - **Typical errors:** compass not calibrated or wrong `align_mag` — POSHOLD “circles”; home recorded in the wrong place — RTH goes the wrong way; wing uncontrollable in MANUAL — servo reversal or wrong mixer preset
-> - **Safety:** outputs are checked without props; fly only after step 3b with `failsafe_procedure` and `nav_rth_altitude` set, nobody within 15 m (30 m for 7″+); finger on ANGLE; any drift or circling — ANGLE and land
+> - **Safety:** outputs are checked without props; fly only after step 3b with `failsafe_procedure` and `nav_rth_altitude` set, nobody within 15 m (30 m for 7″+); ANGLE, then ALTHOLD, then POSHOLD at 5–10 m, finger on ANGLE; RTH from 30–50 m, standing 15 m from home; any drift or circling — ANGLE and land
 
 ### Step 1. Platform and mixer
 1. Flash the board with INAV for the right target.

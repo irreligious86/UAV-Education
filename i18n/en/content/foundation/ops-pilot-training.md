@@ -22,7 +22,7 @@ related:
 next:
   - bf-intro
 source: content/foundation/ops-pilot-training.md
-source_hash: 7dfc556db690
+source_hash: dec956b3ff18
 ---
 
 ## summary
@@ -191,9 +191,9 @@ One line per session: the date; simulator or aircraft; minutes or number of batt
 > - **Input data:** the step 1 configuration fragment (`rates_type = ACTUAL`, 15/60/40 for roll and pitch, 12/50/30 for yaw); the three simulator profiles of step 3
 > - **Steps:** 1–5 — calculation and paper; moving to hardware: 1 — simulator, 2 — bench without props, 3 — whoop indoors, 4 — field
 > - **Expected result:** six profile numbers in the log; °/s at half and full stick; the chosen simulator profile; orbit parameters; a four-week plan; for hardware — a log line for the first session
-> - **Pass criteria:** profile 150 / 600 / 0.40 and 120 / 500 / 0.30; 145.3 °/s, 600 °/s and 128.3 °/s within 1 °/s; profile A chosen; orbit r = 4.4 m, ω = 65 °/s, n = 1.15; in full in the self-check at the end
+> - **Pass criteria:** profile 150 / 600 / 0.40 and 120 / 500 / 0.30; 145.3 °/s, 600 °/s and 128.3 °/s within 1 °/s; profile A chosen; orbit r = 4.4 m, ω = 65 °/s, n = 1.15; hardware — a log line with the date, number of batteries, exercise and result in the criterion's units; in full in the self-check at the end
 > - **Typical errors:** B chosen — same digits, but the rate type ignored; 70.3 °/s instead of 145.3 — the C·x term lost; “flew 5 hours” instead of a weekly criterion in exercise units
-> - **Safety:** propellers off on the bench; whoop indoors with no people or animals, hover at 0.5–1 m, disarm right after touchdown; field — nobody within 15 m (30 m for 7″ and larger), spotter named
+> - **Safety:** propellers off on the bench; whoop indoors with no people or animals, hover at 0.5–1 m, disarm right after touchdown; field — nobody within 15 m (30 m for 7″ and larger), spotter named, props fitted at the site, exercise 9 done once on the ground before the first takeoff
 
 The practice is a calculation: no simulator or aircraft is needed, only a calculator. The configuration fragment below was composed for the exercise — it is not a dump from a specific aircraft.
 

@@ -21,7 +21,7 @@ related:
 next:
   - nav-resilience
 source: content/estimation/nav-terrain.md
-source_hash: d59f090ac2b7
+source_hash: 46b7b0a76930
 ---
 
 ## summary
@@ -82,9 +82,9 @@ Before 4.7 the same parameters had other names: `WPNAV_RFND_USE`, `WPNAV_SPEED`,
 > - **Input data:** the theory mission: `NAV_TAKEOFF` 40 m, three `NAV_WAYPOINT` in frame 10 and `NAV_RETURN_TO_LAUNCH`; home at Mount Majura; for hardware — your own mission and tiles
 > - **Steps:** 1–4 — SITL: arming without terrain data, mission on the database, the same mission with the rangefinder, rangefinder loss; then hardware: tiles at home, rangefinder on the bench without props, first Loiter flight over a slope
 > - **Expected result:** block count and load time; three logs (database, rangefinder, rangefinder loss); a true AGL plot with the climb minimum; the chosen `RTL_ALT_M`; on hardware — a rangefinder vs tape table and a Loiter log over the slope
-> - **Pass criteria:** climb minimum close to the run (around 24 m on the database, around 20 m with the rangefinder); the RTL strike reproduced and fixed with `RTL_ALT_M`; on hardware rangefinder error ≤ 3 %, `SAlt` within ±2 m of `DSAlt`; in full in the self-check at the end
+> - **Pass criteria:** climb minimum close to the run (around 24 m on the database, around 20 m with the rangefinder); the RTL strike reproduced and fixed with `RTL_ALT_M`; on hardware `TERRAIN_REPORT.pending = 0` in the field, rangefinder error ≤ 3 %, `SAlt` within ±2 m of `DSAlt`, no abort criterion triggered; in full in the self-check at the end
 > - **Typical errors:** `PreArm: waiting for terrain data` and `pending` not decreasing — GCS without internet or wrong `TERRAIN_SPACING`; disarm right after arming — rangefinder on the ground below `RNGFND1_MIN`; RTL into the ridge — `RTL_ALT_TYPE = 0` and `RTL_ALT_M` below the ridge
-> - **Safety:** rangefinder on the bench — props off; first flight with an observer, nobody closer than 15 m (30 m for 7″ and larger), no faster than 3 m/s; AltHold and return if `SAlt` is off by more than 5 m, rangefinder status not 4 for over 2 s, or any `Failsafe`
+> - **Safety:** rangefinder bench — props off; first flight with an observer, nobody within 15 m (30 m for 7″+), Loiter at 15–20 m, ≤ 3 m/s, `RTL_ALT_M` ridge + 30 m, battery for a full return; AltHold and return if `SAlt` is off > 5 m, rangefinder status not 4 for > 2 s, any `Failsafe` or < 10 m above ground; only then AUTO at 60 m
 
 SITL from the Copter-4.6.3 tag (build: the ap-sitl module), ArduCopter launched directly: `arducopter -S -I 2 --model + --speedup 8 --defaults copter.parm -w --home -35.238,149.150,588,90`. Home is at the western foot of Mount Majura (Canberra), 588 m by SRTM; the summit, 876 m, is 2.9 km to the east; the eastern valley, 625 m, is 4.5 km away. The mission: `NAV_TAKEOFF` to 40 m (frame 3), three `NAV_WAYPOINT` items in frame 10 at 40 m (the slope (1.4 km), the summit, the valley), and `NAV_RETURN_TO_LAUNCH`.
 

@@ -28,7 +28,7 @@ related:
 next:
   - ap-osd-video
 source: content/ardupilot/ap-notify.md
-source_hash: e600ac645e40
+source_hash: 6f610564401d
 ---
 
 ## summary
@@ -270,7 +270,7 @@ A comparison of the `libraries/AP_Notify` directories and the metadata files of 
 > - **Input data:** the training parameter file; MatekH743 timer groups from `ap-outputs`; a 2 A BEC with other loads of 0.9 A; motors on DShot600
 > - **Steps:** 1–4 — calculation on paper (masks, patterns, strip, three mistakes); moving to hardware: 1–6 — bench without props with the main battery
 > - **Expected result:** mask values and decodings; state and action for six patterns and descriptions of four reverse ones; output, parameters, LED count, current; three mistakes
-> - **Pass criteria:** 257, 97, 263169, 3, 7; output 13 and function 120; 7 LEDs, 2.07 A for 8, 2.43 A for 12; current 0.159 A (±0.002 A); mistakes `NTF_LED_LEN`, `NTF_LED_OVERRIDE`, `NTF_BUZZ_TYPES`; in full in the self-check at the end
+> - **Pass criteria:** 257, 97, 263169, 3, 7; output 13 and function 120; 7 LEDs, 2.07 A for 8, 2.43 A for 12; current 0.159 A (±0.002 A); mistakes `NTF_LED_LEN`, `NTF_LED_OVERRIDE`, `NTF_BUZZ_TYPES`; hardware — `RCOut:` mode as planned, the item 3 patterns match, current ≤ the calculated one, the switch toggles sound when disarmed; in full in the self-check at the end
 > - **Typical errors:** strip as 256 or 8 — bit 0 forgotten or bit number written instead of weight; blinking taken for "armed" — blinking means disarmed; 22 LEDs — other loads and the 1.5 margin ignored; 0.32 A — byte 127 ignored
 > - **Safety:** calculation — no physical risk; on hardware props off for the whole check; with the main battery the arming switch off, throttle at zero; strip powered from the step 3 BEC; strip in a motor timer group — do not take off
 

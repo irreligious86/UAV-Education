@@ -19,7 +19,7 @@ related:
 next:
   - per-tracking
 source: content/ros2/ros2-ardupilot.md
-source_hash: 825aa3b67999
+source_hash: a49296f5e3b0
 ---
 
 ## summary
@@ -114,9 +114,9 @@ When MAVROS is better than AP_DDS: you need functionality that AP_DDS does not h
 > - **Input data:** the `build/sitl/bin/arducopter` binary; for the calculation — DDS at second 2, `DDS_TIMEOUT_MS = 1000`, `DDS_MAX_RETRY = 10`, agent ready at second 35
 > - **Steps:** 1–3 — without ROS (build check, conversion script, boot race calculation), 4–7 — SITL with DDS (agent, square through AP_DDS, through MAVROS, comparison); moving to hardware — bench without props, then field
 > - **Expected result:** whether AP_DDS is in the build; the conversion script output; the number of “exiting” messages; the trajectory from `/tmp/ap_flight.csv`; stop time against `GUID_TIMEOUT`; a latency and CPU load table for AP_DDS and MAVROS
-> - **Pass criteria:** ENU pose (5, 10, 20), headings 90.0° and 0.0°, NED velocity (2, 1, −0.5); 3 “exiting” messages, 1.5–2 s to detect agent loss; stop after `GUID_TIMEOUT` (3 s) ± 0.5 s; latency over 20+ setpoints; in full in the self-check at the end
+> - **Pass criteria:** ENU pose (5, 10, 20), headings 90.0° and 0.0°, NED velocity (2, 1, −0.5); 3 “exiting” messages, 1.5–2 s to detect agent loss; stop after `GUID_TIMEOUT` (3 s) ± 0.5 s; latency over 20+ setpoints; bench — `DDS: Initialization passed`, `/ap/pose/filtered` ≈ 30 Hz, `mode_switch` and `arm_motors` succeed, `cmd_vel` ignored while disarmed; in full in the self-check at the end
 > - **Typical errors:** three “DDS: No ping response, exiting” — a boot race, the client connects by itself; a sideways command in `base_link` goes right — 4.7.2 code behaviour, send in `map`; `cmd_vel` ignored on the ground — no takeoff in GUIDED or not armed
-> - **Safety:** bench: props off (`arm_motors` spins the motors); field only after SITL, nobody within 15 m (30 m for 7″ and larger), pilot with a LOITER/RTL switch, geofence 50 m and ceiling 20 m; LOITER if no stop within `GUID_TIMEOUT` + 1 s
+> - **Safety:** bench: props off (`arm_motors` spins the motors); field only after SITL, nobody within 15 m (30 m for 7″ and larger), pilot with a LOITER/RTL switch, geofence 50 m and ceiling 20 m; takeoff by the service to 5 m, `cmd_vel` 1 m/s north for 3 s; LOITER on motion in the wrong direction, no stop within `GUID_TIMEOUT` + 1 s or `/ap/status` lost
 
 Steps 1–3 were run in the author's environment (ArduPilot 4.7.2, Python 3); steps 4–7 need ROS 2 Humble and a SITL build with `--enable-DDS`, which that environment did not have, so their commands are taken from the ArduPilot dev wiki and `libraries/AP_DDS/README.md` 4.7.2 and marked as not run. The self-check criteria below are split the same way.
 

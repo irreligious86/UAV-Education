@@ -19,7 +19,7 @@ related:
 next:
   - ros2-ardupilot
 source: content/ros2/ros2-px4.md
-source_hash: c5d66c18301f
+source_hash: 1ce9c5c5c8f2
 ---
 
 ## summary
@@ -80,7 +80,7 @@ The ROS node only does I/O: it builds `Obs` from the latest messages on a 20 Hz 
 > - **Expected result:** a passing `battery_low` → ABORT test; the trajectory from `/tmp/px4_flight.csv`; what you observed in the three protection scenarios, including PX4's action after `COM_OF_LOSS_T`
 > - **Pass criteria:** the test written before the code and passing; a 10 × 10 m square at 5 m; the three protection scenarios match the reference; from the bag the node goes through the same transitions; in full in the self-check at the end
 > - **Typical errors:** the vehicle “jerks” back into Offboard — the node keeps sending the mode request; altitude goes “the wrong way” — altitude positive in NED, use z = −altitude; the node does not see `/fmu/out/vehicle_status` — version suffix or RELIABLE QoS
-> - **Safety:** SITL mode arms and lands itself — simulator only; on hardware `-p field:=true -p alt:=0.0 -p side:=5.0`, service start after the pilot takes off in Position to 2 m, bench without props first; nobody within 15 m (30 m for 7″ and larger)
+> - **Safety:** SITL mode arms and lands itself — simulator only; on hardware `-p field:=true -p alt:=0.0 -p side:=5.0`, service start after the pilot takes off in Position to 2 m, holding the mode switch, bench without props first; bag replay only with the agent stopped; nobody within 15 m (30 m for 7″ and larger)
 
 ### Step 1. State machine test
 ```bash

@@ -1,7 +1,7 @@
 ---
 id: px4-safety-return
 source: content/px4/px4-safety-return.md
-source_hash: d97653f1f252
+source_hash: c8e01f519ff5
 title: "PX4: arming, failsafe, Return and geofence, the full matrix"
 level: L2
 readingTime: 60 min
@@ -240,9 +240,9 @@ The main difference: PX4 has a shared Hold delay and a single "most severe actio
 > - **Input data:** the parameter set and timeline in the lab text: 10000 mAh battery, 20 A current, 0.20 remaining, `MPC_XY_CRUISE` = 5 m/s, `MPC_Z_V_AUTO_UP` = 3 m/s, altitude 25 m
 > - **Steps:** 1–5 — paper (input data, battery thresholds, PX4 actions, cone altitude, three errors); moving to hardware: items 1–3 — bench without props, 4 — field
 > - **Expected result:** the battery threshold times; a table of PX4 actions by moment with reasons; six return altitudes; three errors with the parameter and new value
-> - **Pass criteria:** thresholds at 90, 234 and 270 s (±1 s); Hold and Return at 200.5 and 205.5 s (±0.2 s); six altitudes within 0.1 m; on the bench the RC loss flag after 0.5 s; in full in the self-check at the end
+> - **Pass criteria:** thresholds at 90, 234 and 270 s (±1 s); Hold and Return at 200.5 and 205.5 s (±0.2 s); six altitudes within 0.1 m; on the bench the RC loss flag after 0.5 s, kill disarm after 5 s (±1 s); in full in the self-check at the end
 > - **Typical errors:** “Hold after 5 s at second 60” — the delay applies only to RTL, Land and Descend; “Hold 5 s first at second 270” — already in failsafe; “40 m at 25 m” — cone forgotten or default `RTL_MIN_DIST` used
-> - **Safety:** bench: props off, first unarmed; field only after the bench and SITL, 10 m in Position, Return from `RC_MAP_RETURN_SW` first; abort (transmitter on and mode change, or Land) if Hold does not start within 1 s or it heads for people
+> - **Safety:** bench: props off, first unarmed, then armed with throttle at zero, the kill test within 11 s; field only after the bench and SITL, 10 m in Position, Return from `RC_MAP_RETURN_SW` first; abort (transmitter on and mode change, or Land) if Hold does not start within 1 s it heads for people or obstacles, or the battery reaches reserve
 
 An exercise on paper: no simulator or hardware needed, all answers follow from the theory above. The numbers are computed with the same formulas as in the module.
 

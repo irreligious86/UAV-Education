@@ -22,7 +22,7 @@ related:
 next:
   - est-kalman
 source: content/estimation/est-attitude.md
-source_hash: a51c24205533
+source_hash: ea359d4b1929
 ---
 
 ## summary
@@ -122,9 +122,9 @@ Gravity carries no heading information: without a compass or GPS course, yaw dri
 > - **Input data:** none; the step 1 script builds a 120 s flight at 250 Hz with bias (0.5, −0.3, 0.2) °/s; for hardware — your own IMU recording
 > - **Steps:** 1–2 — calculation: model and run; 3 — hand check against the formulas; 4 — experiments with `cases`; then hardware: a 2–3 minute flight recording in Angle/Stabilize, your filter on it, kp and ki, yaw drift
 > - **Expected result:** the `att_lab.py` output; four hand-computed numbers; an RMS table of the experiments; on the recording — your filter's roll/pitch against `ATT.Roll/Pitch`, RMS difference, gyro Z drift per minute
-> - **Pass criteria:** output matches to the hundredths, hand checks give 2.33°, 1.17°, 22.2° and 1.155 g, 11.7°; with `BIAS = [0.0, 0.0, 0.0]` the hover error is below 0.5°; yaw drift matches bias × 60 s within 30 %; in full in the self-check at the end
+> - **Pass criteria:** output matches to the hundredths, hand checks give 2.33°, 1.17°, 22.2° and 1.155 g, 11.7°; with `BIAS = [0.0, 0.0, 0.0]` the hover error is below 0.5°; hardware — RMS difference from `ATT.Roll`/`ATT.Pitch` a few degrees, no systematic drift, yaw drift matches bias × 60 s within 30 %; in full in the self-check at the end
 > - **Typical errors:** roll or pitch mirrored or off by tens of degrees — gyro in °/s instead of rad/s or accelerometer missing the minus sign; "gyro only" does not drift — bias not added; filter with Ki runs off by tens of degrees — integrator windup
-> - **Safety:** props off on every step except the flight recording; nobody closer than 15 m (30 m for 7″ and larger), land on drift or oscillation; if the Angle horizon is off by more than 5° on the ground — calibrate the accelerometer first
+> - **Safety:** props off on every step except the flight recording; flight in Angle/Stabilize, hover at 2–5 m, nobody closer than 15 m (30 m for 7″ and larger), land on drift or oscillation; if the Angle horizon is off by more than 5° on the ground — calibrate the accelerometer first
 
 The main path is a calculation without hardware: a Python IMU model with a known true attitude, in which every mechanism from the theory is visible. Then the same filter runs on your own recording.
 

@@ -23,7 +23,7 @@ related:
 next:
   - el-measure
 source: content/electronics/el-power-design.md
-source_hash: cfed3ebe9cf4
+source_hash: 3f0babd125c9
 ---
 
 ## summary
@@ -140,9 +140,9 @@ Where the numbers come from. Wire resistance R = ρ·L / A, with copper ρ = 1.7
 > - **Input data:** a consumer table and datasheets; the script holds the worked 7″ 6S (your consumers go in `B5` and `B12`, with wire length and currents)
 > - **Steps:** 1–2 — paper: power tree, BECs and gauges; 3–4 — script calculation and hand check; then hardware without props (capacitor, protection, measurements), the only props-on steps are field hovers before and after the capacitor
 > - **Expected result:** a power tree with currents; the script output and four hand-computed numbers; chosen gauge, BEC and ESR for your build; 5 V ripple, sag from the log, gyro noise spectrum before and after the capacitor
-> - **Pass criteria:** hand calculation matches (0.27 A, 0.199 V, 1565 Hz and Q 3.6, 10.4 ms and 2.5 A); gauge by the ≤ 1 % at peak rule; 5 V ripple < 100 mV p-p, gyro noise above 300 Hz dropped; in full in the self-check at the end
+> - **Pass criteria:** hand calculation matches (0.27 A, 0.199 V, 1565 Hz and Q 3.6, 10.4 ms and 2.5 A); gauge by the ≤ 1 % at peak rule; 5 V ripple < 100 mV p-p, sag from the log agrees with the calculation, gyro noise above 300 Hz dropped; in full in the self-check at the end
 > - **Typical errors:** gyro noise did not drop — capacitor leads longer than 10–15 mm; sag above calculation — oxidised XT60; buck input current computed at full charge (0.19 A); drop on one 0.15 m conductor instead of the 0.3 m loop
-> - **Safety:** props off, battery through a smoke stopper until the first successful power-up, short check before the battery; hovers 30–60 s at 1–2 m, nobody closer than 15 m (30 m for 7″ and larger); abort if the smoke stopper stays lit
+> - **Safety:** props off, smoke stopper until the first good power-up, short check first; bench load on a non-flammable surface, pulses ≤ 30 s, props only on a clamped stand; hovers 30–60 s at 1–2 m, nobody within 15 m (30 m for 7″+), land on oscillation, new motor sound or drift; abort if the smoke stopper stays lit, BEC or capacitor heats unloaded, ripple > 200 mV p-p
 
 ### Step 1. Power tree
 Draw the tree for your build with the currents on each branch (from the table and datasheets). The 5 V total and the 9–12 V total separately.

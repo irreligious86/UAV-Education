@@ -28,7 +28,7 @@ related:
 next:
   - inav-ipf
 source: content/inav/inav-sensors-extra.md
-source_hash: 7bdb1c3aa11f
+source_hash: 3adbabf6c28a
 ---
 
 ## summary
@@ -254,7 +254,7 @@ The lists `rangefinder_hardware`, `opflow_hardware`, `baro_hardware`, the values
 > - **Expected result:** the sample table with cos θ, altitude and reliability; speeds and multipliers; `opflow_scale`; the three aircraft errors; on hardware — a tape-measure check and an out-and-back pass
 > - **Pass criteria:** threshold 0.9724; rows 1, 2, 5, 7 accepted; reliability 0.723 (±0.005), quality MID; `pitot_scale` = 1.08; `opflow_scale` = 9.535 (±0.01); on hardware — 5 cm, 10 %, 1 m/s; in full in the self-check at the end
 > - **Typical errors:** angles compared separately instead of cos roll × cos pitch — row 3 “accepted”; the wind vector taken as “where it blows from” — 13 m/s; rows 5 and 6 in the sums — scale 9.82
-> - **Safety:** props off until item 5; nobody in the flight area (indoors — nets or an empty hall), start at 0.5–1 m; pitot flights at 50 m and higher, nobody within 30 m; finger on the SURFACE switch
+> - **Safety:** props off until item 5; nobody in the flight area (indoors — nets or an empty hall), start at 0.5–1 m; SURFACE first over a level matte floor, ALTHOLD, throttle in the middle, `nav_max_terrain_follow_alt` ≤ half of `inav_max_surface_altitude`; pitot flights at 50 m and higher, nobody within 30 m, calm air, `apa_pow` only after correcting `pitot_scale`; finger on the SURFACE switch
 
 The lab needs no hardware and no simulator: all the answers are derived from the formulas and rules of the theory. The sets of settings and the tables of readings are a **teaching example assembled by hand** from the 9.1.0 names and constants. You need a calculator with cosine and square root.
 

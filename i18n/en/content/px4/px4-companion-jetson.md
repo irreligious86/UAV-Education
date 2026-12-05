@@ -19,7 +19,7 @@ related:
 next:
   - per-cv
 source: content/px4/px4-companion-jetson.md
-source_hash: 5667124e8b6e
+source_hash: 7bd29be109ad
 ---
 
 ## summary
@@ -104,9 +104,9 @@ CSI camera at 60 fps (up to 16 ms until a frame is ready) → TensorRT YOLO-nano
 > - **Input data:** results of the `px4-ros2` lab for PX4 1.17.0 in the script: `DDS_ALL_CAPS` = 107495 B/s and `DDS_TYPICAL`
 > - **Steps:** 0 — calculation (link and power budget), 1–6 — bench without props (Jetson preparation, UART loopback, MAVLink, uXRCE-DDS, agent autostart, heat under load)
 > - **Expected result:** the `link_lab.py` output; the power mode; “your” port; ATTITUDE and LOCAL_POSITION_NED rates; the `vehicle_attitude` rate and `Payload tx`; the agent recovery time; a `tegra.log` with the throttling moment and detection latency before and after
-> - **Pass criteria:** 92160 and 46080 B/s for 921600; 117 % / 72 % / 36 %; −1062731518 for 192.168.1.2; 2.53 A for 25 W on 4S; loopback OK on one port; `Payload tx` under 50 %; the agent recovers itself; in full in the self-check at the end
+> - **Pass criteria:** 92160 and 46080 B/s for 921600; 117 % / 72 % / 36 %; −1062731518 for 192.168.1.2; 2.53 A for 25 W on 4S; loopback OK on one port; `Payload tx` under 50 %; the agent recovers itself; 20 min of the detector in the case — throttling onset found or absent, latency before and after written down; in full in the self-check at the end
 > - **Typical errors:** no port answers OK — wrong pins or UART disabled in the device tree; MAVLink works, DDS does not — `MAV_1_CONFIG` not Disabled, another baud rate or agent v3.x; detection latency doubled — throttling in a case without airflow
-> - **Safety:** props off for the whole bench; the Jetson on its own DC-DC; stop on a Jetson input sag over 5 %, a Jetson reboot, `Payload tx` over 50 % or `timesync converged: false`; before flight set `COM_OBL_RC_ACT` (0 Position or 4 Land)
+> - **Safety:** props off for the whole bench; the Jetson on its own DC-DC; stop on a Jetson input sag over 5 %, a Jetson reboot, `Payload tx` over 50 %, the agent session drops or `timesync converged: false`; before flight set `COM_OBL_RC_ACT` (0 Position or 4 Land), then fly per pass 3 of `px4-ros2`
 
 ### Step 0. Link and power budget (calculation, no hardware)
 Before soldering, work out exactly what will go over the wire and how much current the Jetson will draw. The script below runs on any computer with Python 3; the `DDS_ALL_CAPS` and `DDS_TYPICAL` numbers are the result of the `px4-ros2` lab for PX4 1.17.0. Save it as `link_lab.py`:

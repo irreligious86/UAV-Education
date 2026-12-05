@@ -18,7 +18,7 @@ related:
 next:
   - rf-antennas
 source: content/electronics/el-redundancy.md
-source_hash: 972d33aadf71
+source_hash: f72bacba2300
 ---
 
 ## summary
@@ -73,7 +73,7 @@ The drop across a 30 cm 12 AWG arm wire at 32 A: R = 0.0172 × 0.6 / 3.31 ≈ 3.
 > - **Expected result:** a failure table with a remedy column; a power layout with currents, gauges and drops; the SITL motor failure in numbers: altitude loss, yaw rotation rate, `RCOU` outputs; a log for `check_lab_log.py`
 > - **Pass criteria:** every row has a remedy; drops calculated; hexa and X8 hold altitude (loss < 5 m), on `-f quad` the vehicle falls; log check — roll tracking p99 < 15°; in full in the self-check at the end
 > - **Typical errors:** failure not visible — `SIM_ENGINE_FAIL` holds the motor number instead of the mask (motor 3 is 4); the hexa loses altitude or spins — T/W on the remaining motors < 2, a conclusion about thrust margin, not a tuning error
-> - **Safety:** stand — frame clamped, props off, disconnect the signal with an insulated tool; with props — only on the stand, a ring or mesh, glasses, a disarm switch, nobody closer than 15 m (30 m for 7″ and larger) except the operator behind a shield
+> - **Safety:** stand — frame clamped, props off, throttle at idle, signal off at a plug with an insulated tool; props only on the stand: ring or mesh, glasses, nobody in the prop plane, throttle ≤ hover, disarm switch, nobody within 15 m (30 m for 7″+) except the operator behind a shield; disarm if the frame or a clamp moves, a prop touches anything or a motor sounds different
 
 ### Step 1. Failure table
 For your layout: failure of a motor (in each position), ESC, battery/connector, BEC, receiver, GPS, compass, IMU → survives or not / what is noticeable / what to do. A "remedy" column: redundancy, detection, failsafe.

@@ -20,7 +20,7 @@ related:
 next:
   - ops-field
 source: content/link/tx-lua-widgets.md
-source_hash: 3c737d3e8a2d
+source_hash: f2b63f5d1467
 ---
 
 ## summary
@@ -176,7 +176,7 @@ What each sensor means and which thresholds people set is in the CRSF telemetry 
 > - **Input data:** the `tools/lua/LinkBox/main.lua` code; widget requirements (LQ thresholds 80 and 50, `RxBt` per cell, `FM`, `1RSS` / `RSNR` / `TPWR`); harness zone 225 × 122
 > - **Steps:** 1–4 — computer (sensors and options, code, `luac5.3 -p`, test harness); 5 — Companion simulator, optional; moving to hardware: 1–6 — bench, props off
 > - **Expected result:** your own `main.lua`; the `luac5.3 -p` output; the harness log for 14 frames; on hardware — six widget values checked against the telemetry screen
-> - **Pass criteria:** the harness passes 14 frames without Lua errors: frame 2 — `4.10V/c 6S`, frame 9 — `3.23V/c 4S`, frame 13 — `per cell`; ≤ 2000 instructions per call (reference 393); in full in the self-check at the end
+> - **Pass criteria:** the harness passes 14 frames without Lua errors: frame 2 — `4.10V/c 6S`, frame 9 — `3.23V/c 4S`, frame 13 — `per cell`; ≤ 2000 instructions per call (reference 393); hardware — six values match the telemetry screen, link up → down → up as in frames 2, 6 and 7, compact two-line view in a top-bar zone; in full in the self-check at the end
 > - **Typical errors:** `getValue` without `isCurrent` — `0` in frame 6; cell count reset in `update` — `3S` in frame 9; the “≤ 4.5 V” check after the `Cells` option — `0.65V/c 6S`; a fraction in `drawNumber` — a Lua error
 > - **Safety:** props off, bench check; first back up the whole SD card; `ERROR in …` on screen or the radio slow to respond — delete the `LinkBox` folder and restore the backup
 

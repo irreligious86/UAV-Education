@@ -24,7 +24,7 @@ related:
 next:
   - inav-ipf
 source: content/inav/inav-geozones-landing.md
-source_hash: 476c93911f12
+source_hash: 0f9d493b5159
 ---
 
 ## summary
@@ -212,9 +212,9 @@ A comparison of the 8.0.1 and 9.1.0 trees: `navigation_geozone.c`, the settings 
 > - **Input data:** arming point `500000000`, `300000000`; the `geozone`, `safehome` configs, `fwapproach 3 5000 0 1 270 -180 0`; `nav_fw_land_approach_length = 40000`, `nav_fw_loiter_radius = 7500`
 > - **Steps:** 1–5 — calculation on paper (zones, eight positions, safehome, approach, three errors); moving to hardware: 1–3 — bench without the prop, 4–5 — field (approaching the FZ border, autolanding)
 > - **Expected result:** zones in local metres; the eight-position table; safehome distances; approach points and altitudes, γ; on hardware — the `GEOZONE` flag, the safehome number in the OSD, operand 41
-> - **Pass criteria:** distances 208.6, 175.9, 70.8, 172.4 m, safehome 3 chosen; heading 90°, h_fa = 3332 cm, γ = 5.29°, motor off at 338.4 m; the eight reference-table rows; in full in the self-check at the end
+> - **Pass criteria:** distances 208.6, 175.9, 70.8, 172.4 m, safehome 3 chosen; heading 90°, h_fa = 3332 cm, γ = 5.29°, motor off at 338.4 m; the eight reference-table rows; hardware — `GEOZONE` follows the zone, the OSD safehome number matches the calculation, operand 41 goes 1 → 2 → 3 → 4 → 5; in full in the self-check at the end
 > - **Typical errors:** east computed without cos 50° — 467.5 m instead of 300.5; zone 0 taken for a rectangle — errors in positions 4 and 5; at 125 m answered “descent to 105 m” — the altitude-limit branch is checked first
-> - **Safety:** prop off until item 4; fly after manual flights, checked RTH and failsafe; nobody within 30 m of the path; from 80 m, at least 20 m below the FZ ceiling; finger on MANUAL; landing axis clear
+> - **Safety:** prop off until item 4; fly after manual flights, checked RTH and failsafe; nobody within 30 m of the path; from 80 m, ≥ 20 m below the FZ ceiling, ANGLE, FZ border at 45°, no ANGLE or HORIZON above the ceiling; finger on MANUAL; first autoland with ≥ L of field each side of the safehome, nobody on the axis, ready to abort with the stick
 
 The lab needs no hardware and no simulator: all the answers are derived from the formulas and rules of the theory. The configs below are a **teaching example assembled by hand** from the 9.1.0 names and formats. You need a calculator and a sheet of graph paper.
 

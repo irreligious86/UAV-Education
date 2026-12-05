@@ -16,7 +16,7 @@ related:
 next:
   - inav-ipf
 source: content/inav/inav-wing.md
-source_hash: 973e211c1940
+source_hash: d7b0cb3ba346
 ---
 
 ## summary
@@ -89,9 +89,9 @@ MANUAL on a switch; the CG as calculated; `platform_type = AIRPLANE`, the Flying
 > - **Input data:** the throttle formula and defaults from the “Default numbers and how to set them” section; `nav_fw_climb_angle` 20°, `nav_fw_dive_angle` 15°, `nav_fw_pitch2thr = 20`, `nav_fw_cruise_thr` 1300
 > - **Steps:** 1 — bench without the prop (mixer, reversals, trims) and the elevon table on paper; 2 — modes; 3 — throttle calculation and field (throw, ANGLE, CRUISE, RTH); 4 — Autotune in the field
 > - **Expected result:** the elevon table for eight cases; throttle calculation and unit conversions; `fw_ff_roll` and `fw_ff_pitch` before and after Autotune
-> - **Pass criteria:** throttle 1600 climb, 1250 descent; with `pitch2thr` = 20 limited to 1700 and 1200; (3) 1500; radius 75 m, circle 471 m; 3 m/s; 0.5 s and 5 s; in full in the self-check at the end
+> - **Pass criteria:** throttle 1600 climb, 1250 descent; with `pitch2thr` = 20 limited to 1700 and 1200; (3) 1500; radius 75 m, circle 471 m; 3 m/s; 0.5 s and 5 s; hardware — in ANGLE on the ground the surfaces match the four bottom rows of the table, `fw_ff_roll` and `fw_ff_pitch` changed after autotune and saving; in full in the self-check at the end
 > - **Typical errors:** in ANGLE the surfaces help the bank — a reversal, fixed in the mixer, not on the radio; descent throttle written as 1550 — pitch sign forgotten; circle computed from 7500 m — the radius is in centimetres
-> - **Safety:** step 1 prop off, battery only holding the wing; nobody within 30 m or in the throw line; arm with wing in hand, fingers clear of prop; no throw — disarm; bank over 45° or dive — MANUAL, throttle zero
+> - **Safety:** step 1 prop off, battery only holding the wing; bench failsafe before the first flight; nobody within 30 m or in the throw line; arm with wing in hand, fingers clear of prop; no throw — disarm; bank over 45° or dive — MANUAL, throttle zero; CRUISE and RTH from 150–200 m only after a stable ANGLE circuit at ≥ 50 m; autotune at ≥ 50 m, oscillation — off
 
 ### Step 1. Mixer and reverses
 1. `platform_type = AIRPLANE`, the Flying Wing preset, save.

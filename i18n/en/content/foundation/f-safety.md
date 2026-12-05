@@ -19,7 +19,7 @@ related:
 next:
   - f-regulations
 source: content/foundation/f-safety.md
-source_hash: 30d0260d123e
+source_hash: cf2000af7c93
 ---
 
 ## summary
@@ -161,9 +161,9 @@ A failsafe test checks a chain of three links: the receiver really stops sending
 > - **Input data:** the lab 1 and 2 scripts (`fs_bench.py`), the twelve-situation table; for hardware — the firmware version and `diff all` / `.param` in the log
 > - **Steps:** lab 1 — SITL, lab 2 — calculation, exercise 1–3 — paper; moving to hardware 1–6 — bench without props
 > - **Expected result:** SITL output (PWM after arming, failsafe on the ground and in the air), Wh and IATA categories, flags and actions for twelve situations, a failsafe test entry in the aircraft log
-> - **Pass criteria:** at least 10 of 12 flags from memory; PWM after 2 s — 1100 ± 10; failsafe after 1.0 ± 0.3 s; 6S4P — 363 Wh; Betaflight DROP — motors stopped within ~1.5 s; in full in the self-check at the end
+> - **Pass criteria:** at least 10 of 12 flags from memory; PWM after 2 s — 1100 ± 10; failsafe after 1.0 ± 0.3 s; 6S4P — 363 Wh; Betaflight DROP — motors stopped within ~1.5 s, ArduPilot with zero throttle disarms after ~1 s with “Radio Failsafe - Disarming”, re-arm only after ARM is switched off; in full in the self-check at the end
 > - **Typical errors:** row 2 only `ARM_SWITCH`, not `NOT_DISARMED`; 7980 m/s — rpm not converted to rev/s; PWM 1000 after arming — old message or `DISARM_DELAY` disarm; 6S 1300 = 32.8 Wh — 4.2 V used instead of 3.7 V
-> - **Safety:** props off before connecting the battery, aircraft secured or on the bench; abort and disconnect the battery if motors spin over 3 s after radio off or it arms with ARM raised; no flying until the cause is found
+> - **Safety:** props off before connecting the battery, aircraft secured or on the bench; ArduPilot — throttle at zero in STABILIZE, the raised-throttle case only in SITL; abort and disconnect the battery if motors spin over 3 s after radio off or it arms with ARM raised; no flying until the cause is found
 
 ### Pre-flight checklist (print it)
 1. Props: intact, tightened, direction per the motor diagram, no foreign objects in the prop plane.

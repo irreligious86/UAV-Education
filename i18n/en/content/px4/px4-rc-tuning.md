@@ -1,7 +1,7 @@
 ---
 id: px4-rc-tuning
 source: content/px4/px4-rc-tuning.md
-source_hash: f2ed67a49328
+source_hash: 36c57cd745d4
 title: "PX4: modes on switches, AUX channels and in-flight tuning (RC_MAP_PARAM)"
 level: L2
 readingTime: 55 min
@@ -326,9 +326,9 @@ What to check afterwards, without propellers:
 > - **Input data:** in the lab text: a parameter excerpt and channel pulses at moments A, B, C; the knob binding to `MC_ROLLRATE_K`; `MC_ACRO_R_MAX` = 720, `MC_ACRO_EXPO` = 0.6, `MC_ACRO_SUPEXPO` = 0.7
 > - **Steps:** 1–4 — paper (normalisation and switches, knob parameter, Acro rate, layout and three errors); moving to hardware: items 1–4 — bench without props, 5 — field
 > - **Expected result:** normalised values, slots, modes and arm, kill and Return states at three moments; four knob parameter values; Acro rates; the task A layout and the three task B errors
-> - **Pass criteria:** normalisation ±0.005, slots and switches — exact; parameter ±0.005; rates ±0.5 °/s; the same three assignments in task B; on hardware `mode_slot` matches the calculation; in full in the self-check at the end
+> - **Pass criteria:** normalisation ±0.005, slots and switches — exact; parameter ±0.005; rates ±0.5 °/s; the same three assignments in task B; on hardware `mode_slot` matches the calculation, no arming after a reboot with the arm switch on, the knob value changes at most once a second within min and max; in full in the self-check at the end
 > - **Typical errors:** slot 3 at moment B — the range split into six parts, but the centre always gives slot 4; Return “off” at moment C — threshold sign or reverse lost; 0.71 instead of 0.708 — the knob computed from 1500, not its `TRIM` = 1480
-> - **Safety:** props off until the last item; with props — only after kill is checked twice, nobody within 15 m (30 m for 7″ and larger); knob tuning in Altitude at 3–5 m, on any oscillation — knob to centre and land
+> - **Safety:** props off until the last item; with props — only after kill is checked twice, first arming in an open area, nobody within 15 m (30 m for 7″ and larger), take off away from yourself; knob tuning in Altitude at 3–5 m, on any oscillation — knob to centre and land
 
 An exercise without hardware or a simulator: paper or an editor and a calculator. All answers follow from the theory formulas, and you check them against the reference at the end.
 

@@ -22,7 +22,7 @@ next:
   - inav-wing
   - inav-missions
 source: content/inav/inav-setup-wing.md
-source_hash: 4ea6adf2ba58
+source_hash: 6ca42ef26f73
 ---
 
 ## summary
@@ -88,7 +88,7 @@ Over home a wing does not hover but loiters with the radius `nav_fw_loiter_radiu
 > - **Expected result:** the servo table; CG and throws in mm; `inav-wing-sitl.txt` with `diff all`; launch and RTH logs; the final `diff all` after autotune and autotrim
 > - **Pass criteria:** no reversals in the servo table; CG 126–138 mm; voltage < 0.05 V/cell, mAh < 5 %; FAILSAFE after 0.7–0.8 s; 0.5 s delay and throttle 1700; radius 60 ± 15 m; in full in the self-check at the end
 > - **Typical errors:** reversal done on the radio — stabilisation deflects the surface the wrong way; `failsafe_throttle_low_delay` not 0 — disarm in the air while gliding; the ESC does not understand `ONESHOT125` — the motor will not spin
-> - **Safety:** prop off until F2; battery only holding the wing; glasses; wind ≤ 5 m/s; nobody within 30 m; bank over 45° or nose drop in first 2 s — MANUAL, throttle zero; no RTH in 2 s — MANUAL
+> - **Safety:** prop off until F2; battery only holding the wing; glasses; wind ≤ 5 m/s; nobody within 30 m; arm ready to throw, fingers clear of the prop; bank > 45° or nose drop in first 2 s — MANUAL, throttle zero; no climb in 5 s — land; autotune at ≥ 50 m; failsafe switch first, then radio off at 150–300 m; no RTH in 2 s, heading to people — MANUAL
 
 ### Step 1. Firmware, backup and starting SITL
 On hardware: before flashing save the `diff all` of the old firmware to a file (if it ran INAV or Betaflight), flash the target of your board with Full chip erase, with a Configurator of the same major version as the firmware. In SITL: the SITL tab → the profile “[Standard] Configurator” (in Configurator 8.x its name had a typo — “Confgurator”) → Start → Connect. The console message from the SITL.md documentation (not run here):

@@ -1,7 +1,7 @@
 ---
 id: px4-outputs-servos
 source: content/px4/px4-outputs-servos.md
-source_hash: 51636a9934d0
+source_hash: 000f452b5ceb
 title: "PX4 outputs: functions, timers, servos, control surfaces, relays"
 level: L2
 readingTime: 50 min
@@ -212,7 +212,7 @@ While a test is running the other outputs sit at `DIS`; the servo's trim is adde
 > - **Input data:** `boards/px4/fmu-v6x/src/timer_config.cpp` (v1.17.0); airframe files `3000_generic_wing`, `2100_standard_plane`, `13100_generic_vtol_tiltrotor`; parameter excerpts and servo data in the lab text
 > - **Steps:** 1–4 — paper (output plan, servo pulse, `CA_SV_CSn_TRQ_*` signs, `REV` mask and three errors); moving to hardware: items 1–5 — bench without props
 > - **Expected result:** the group table and output plan; the four conflicts of the “wrong” plan; servo pulses for every case; a table of ten signs; the outputs of mask 48 and the mask for outputs 2, 3 and 5
-> - **Pass criteria:** three FMU groups 4 + 2 + 2 and CAP1, DShot on two; pulses ±1 µs; all ten signs match the airframe files; mask — outputs 5 and 6, inverse task — 22; three errors with rules; in full in the self-check at the end
+> - **Pass criteria:** three FMU groups 4 + 2 + 2 and CAP1, DShot on two; pulses ±1 µs; all ten signs match the airframe files; mask — outputs 5 and 6, inverse task — 22; three errors with rules; bench — the planned protocol on each output, surfaces deflect per the rule, no binding, `DIS` neutral when disarmed; in full in the self-check at the end
 > - **Typical errors:** 1475 at u = 0 — trim forgotten; 48 → outputs 4 and 5 — bit n−1 is output n; a surface moves the wrong way — fix with the `REV` bit, not the `TRQ` sign
 > - **Safety:** props off until the end of the procedure; servos on a separate BEC, ground shared with the flight controller; test motors one at a time with `actuator_test`
 

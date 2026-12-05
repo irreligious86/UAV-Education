@@ -22,7 +22,7 @@ related:
 next:
   - per-landing
 source: content/estimation/nav-rtk.md
-source_hash: 4748df2bffd5
+source_hash: 6788bdcf1bf6
 ---
 
 ## summary
@@ -96,7 +96,7 @@ ArduPilot 4.7 (the names with a receiver index date from 4.6; before 4.6 they ha
 > - **Input data:** `Tools/autotest/default_params/copter-gps-for-yaw.parm`; `rtk_fixlog.csv` (or your own CSV from u-center or from a `GPS`+`GPA` log); scripts and README in `examples/sitl-nav-labs/`
 > - **Steps:** 1–4 — SITL: parameters, fix 6 and heading, broken baseline, accuracy and log; 5 — recorded data: fix type against accuracy from the CSV; then bench and cart without props: single RTK, own base, moving baseline, log criteria
 > - **Expected result:** `GPS2_RAW.fix_type`, `yaw` and `h_acc` over time; the switch to 65535; a log with `GPS.Status` and `XKF3.IYAW`; a "fix type → hAcc mean/p95" table, fixed share, time to fixed, worst correction age; on hardware — degradation times on NTRIP loss and heading against the markings
-> - **Pass criteria:** in SITL `GPS2_RAW.fix_type = 6` and `yaw` within ±1° of the home heading, the switch to 65535 shown; on hardware fix 6 with `h_acc` ≤ 30 mm, heading within 2° of the markings and 3° of the compass; in full in the self-check at the end
+> - **Pass criteria:** in SITL `GPS2_RAW.fix_type = 6` and `yaw` within ±1° of the home heading, the switch to 65535 shown; on hardware fix 6 with `h_acc` ≤ 30 mm, heading within 2° of the markings and 3° of the compass, own base fixed for 10 min, log criteria of item 4 met; in full in the self-check at the end
 > - **Typical errors:** fix stuck at 5 — base too far, no 1230 or antenna without a ground plane; `GPS2_RAW.yaw = 65535` — baseline length from `GPSx_POS` differs from the measured one by > 20 %; heading differs from the compass by 90° or 180° — `GPS1_POS_Y`/`GPS2_POS_Y` signs swapped
 > - **Safety:** props off on every step — heading and RTK are checked on a bench and a cart, no flight is needed
 

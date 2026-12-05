@@ -27,7 +27,7 @@ related:
 next:
   - inav-ipf
 source: content/inav/inav-led-pinio-beeper.md
-source_hash: a0a6d85c5ea4
+source_hash: 2711d12afd8b
 ---
 
 ## summary
@@ -242,7 +242,7 @@ The Betaflight names are from `bf-led-buzzer` and the 2025.12 tree.
 > - **Input data:** step 1 `led`, `mode_color`, `color` lines; L = 800 m, d₀ = 1248 m, 12 m/s; a 24-LED strip, a 5 V 2 A BEC, other loads 0.55 A
 > - **Steps:** 1–4 — calculation on paper (strip, PINIO and shutter, beeper, current and three errors); moving to hardware: 1–6 — bench, props off
 > - **Expected result:** the answers and lines of steps 1–4; PINIO levels in both switch positions and after a reboot; the measured current of the white strip
-> - **Pass criteria:** 27 frames, 12 m, 792 m, 2.5 s, 0.25 s, 32 and 20 frames; 1.9 s, 1.45 s, 360 ms; 1.44 A, 2.98 A, 13 LEDs, 2.16 A (±0.02 A); in full in the self-check at the end
+> - **Pass criteria:** 27 frames, 12 m, 792 m, 2.5 s, 0.25 s, 32 and 20 frames; 1.9 s, 1.45 s, 360 ms; 1.44 A, 2.98 A, 13 LEDs, 2.16 A (±0.02 A); hardware — PINIO levels for both positions, same after a reboot; white strip ≤ 0.06 A per LED; beeps with the radio off after an arm; in full in the self-check at the end
 > - **Typical errors:** 26 frames — d₀ ignored; 49 in `pinio_box2` or 38 in `aux` — internal `boxId` instead of USER; in a rule with operation 38 operand A is channel 1…4 or ARM: throttle or arming without the pilot
 > - **Safety:** props off at every item; screw the VTX antenna on before PINIO powers it; on the Receiver tab make sure the rule changes only CH12 and leaves channels 1…4 and ARM alone
 

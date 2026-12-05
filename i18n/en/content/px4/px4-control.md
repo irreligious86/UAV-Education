@@ -16,7 +16,7 @@ related:
 next:
   - px4-ros2
 source: content/px4/px4-control.md
-source_hash: 689988e63735
+source_hash: b715d27f04ee
 ---
 
 ## summary
@@ -109,7 +109,7 @@ Start: Generic Quad airframe, `CA_ROTOR_COUNT` = 4, check `IMU_GYRO_RATEMAX` = 8
 > - **Expected result:** the motor band frequency in hover and `IMU_GYRO_CUTOFF` before and after; `MC_ROLLRATE_*`, `MC_PITCHRATE_*` before and after autotune; overshoot (%) and settling time (ms) before and after
 > - **Pass criteria:** the frame diagram matches, each motor spins the right one and in the right direction without props; with doubled `MC_ROLLRATE_K` on identical sharp steps the response is faster, overshoot larger, oscillations longer and faster; in full in the self-check at the end
 > - **Typical errors:** almost no difference between recordings — steps were smooth or different; less overshoot with doubled K — recordings swapped or the wrong parameter changed; fast oscillations after autotune — noise not filtered, filters first
-> - **Safety:** motor test without props; nobody within 15 m (30 m for 7″ and larger); autotune in wind < 3 m/s, full battery, at 5–20 m; oscillation — land, flip or divergence — kill with the `RC_MAP_KILL_SW` switch
+> - **Safety:** motor test without props, kill switch tested with props off; nobody within 15 m (30 m for 7″+); log flight — 60 s hover at 2–3 m in Position; autotune only after the filter step, wind < 3 m/s, full battery, Altitude at 5–20 m, stick or mode change aborts, land in Position; K/D one parameter per flight; oscillation — land, flip or divergence — kill `RC_MAP_KILL_SW`
 
 ### Step 1. Allocation first
 Props off: in QGC Actuators, the geometry matches the frame and each motor spins in the right direction in the test.

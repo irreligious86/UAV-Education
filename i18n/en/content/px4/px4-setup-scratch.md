@@ -1,7 +1,7 @@
 ---
 id: px4-setup-scratch
 source: content/px4/px4-setup-scratch.md
-source_hash: 042089329d1c
+source_hash: da7331dc3f40
 title: "PX4 from scratch: Vehicle Setup in QGroundControl"
 level: L2
 readingTime: 55 min
@@ -105,9 +105,9 @@ The input is an instruction or a `.params` file for 1.15; the decision is from t
 > - **Input data:** for SITL — `SIH_MASS` 1 kg, `SIH_T_MAX` 5 N, thresholds `COM_LOW_BAT_ACT 3`, `BAT_CRIT_THR 0.12`, `BAT_LOW_THR 0.20`; on hardware — the old configuration saved to `.params` before flashing
 > - **Steps:** 1–7 — SITL (build, airframe and geometry, ports, motor test, modes, failsafe with failure injection, hover and autotune); moving to hardware: items 1–12 — bench without props, 13–16 — field
 > - **Expected result:** the motor table; RC loss and battery logs with times; HTE against the calculation; the autotune before/after table; the `param show-for-airframe` output; on hardware — `.params`, `BAT1_V_DIV` and `BAT1_A_PER_V` calibrations, the Flight Review report of the hover
-> - **Pass criteria:** the motor table matches `CA_ROTOR*`; HTE matches 1/(T/W) within 0.01; voltage error < 0.05 V/cell; mAh from the log within 5 % of the charger; RC loss and low battery visible in the ULog; in full in the self-check at the end
+> - **Pass criteria:** the motor table matches `CA_ROTOR*`; HTE matches 1/(T/W) within 0.01; voltage error < 0.05 V/cell; mAh from the log within 5 % of the charger; RC loss and low battery visible in the ULog; `.params` exported, Flight Review of the first 60 s hover in Position; in full in the self-check at the end
 > - **Typical errors:** `failure rc_signal off` answers “Timeout waiting for ack” or “Result: 3” — not handled, stop `MANUAL_CONTROL` instead; channels still in QGC Radio — RC IN through IO, port taken by MAVLink or TX/RX swapped; flip on takeoff — motors not per `CA_ROTOR*`
-> - **Safety:** props off until item 13; bench failsafe — throttle at zero; hover — nobody within 30 m (9–10″ props), kill switch under the finger, arming only from `RC_MAP_ARM_SW`; abort on oscillation over ±5° or drift over 1 m
+> - **Safety:** props off until item 13; bench failsafe at zero throttle; nobody within 30 m (9–10″ props), kill under the finger, arm only from `RC_MAP_ARM_SW`; Position hover 2–3 m, 60 s; abort on oscillation > ±5°, drift > 1 m, toilet bowling, throttle > 0.7; in-air failsafe after bench and SITL at 10 m, Return switch first; autotune in Altitude at 4–20 m, wind < 3 m/s
 
 ### Step 1. Firmware → SITL build (step 1 of 17)
 Instead of flashing, a SITL build. I built v1.15.4 in a container (2 cores, 7 GB): `make px4_sitl_default` is 1024 targets. I installed the Python dependencies in a venv from `Tools/setup/requirements.txt`, not with the `ubuntu.sh` script. There is no Gazebo in the container, so the main path here is SIH: the physics is computed inside PX4 itself. With Gazebo the command is the same as in px4-intro: `make px4_sitl gz_x500`.

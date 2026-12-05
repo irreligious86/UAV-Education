@@ -27,7 +27,7 @@ related:
 next:
   - inav-ipf
 source: content/inav/inav-mixer-vtol.md
-source_hash: 4981cd76834a
+source_hash: aa5223f87a91
 ---
 
 ## summary
@@ -239,9 +239,9 @@ There are no settings with the prefix `mixer_vtol_` in 9.1.0: the whole of VTOL 
 > - **Input data:** the hex X azimuths and prop rotation; the step 2 `servo`/`smix` lines, `flaperon_throw_offset = 200`; the timer table from `target.c`; the 4+1 VTOL hover profile
 > - **Steps:** 1–4 — calculation on paper or in Python; moving to hardware — bench without props (timers, servos, VTOL transition in the Outputs tab), then the transition in the air
 > - **Expected result:** six `mmix` lines and motor values; the servo pulse table; the output layout and `timer_output_mode` commands; the VTOL state table and three errors
-> - **Pass criteria:** `mmix` to three decimals, motors ±1; ten pulses ±1 µs, clipping in one case only, deployment 1.0 s; 7 servo outputs for 4 motors; `status` without `PWM output init error`; in full in the self-check at the end
+> - **Pass criteria:** `mmix` to three decimals, motors ±1; ten pulses ±1 µs, clipping in one case only, deployment 1.0 s; 7 servo outputs for 4 motors; `status` without `PWM output init error`, the pusher motor shows the calculated value in the transition; in full in the self-check at the end
 > - **Typical errors:** `+sin φ` used — all roll signs reversed; servo ends taken as 1000/2000 — 1820 instead of 1748; `mixer_switch_trans_timer = 4` is 0.4 s, not 4 s: a stall on RTH
-> - **Safety:** bench, props off, servos on a separate BEC; abort if a motor spins unexpectedly, a servo buzzes at its stop or the controller reboots; first transition — each profile flown alone, nobody within 30 m, ANGLE or ACRO only
+> - **Safety:** bench, props off, servos on a separate BEC; abort if a motor spins unexpectedly, a servo buzzes at its stop or the controller reboots; first transition — each profile flown alone, height above the measured transition height loss with margin, nobody within 30 m, ANGLE or ACRO only; abort — back to the hover profile
 
 All four steps are solved on paper or in twenty lines of Python; the answers are fully determined by the formulas and tables of this module. The reference numbers were produced by a script that repeats the integer arithmetic of `servos.c` and the algorithm of `pwm_mapping.c` of the 9.1.0 tree.
 

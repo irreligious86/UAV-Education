@@ -1,7 +1,7 @@
 ---
 id: px4-hardware-peripherals
 source: content/px4/px4-hardware-peripherals.md
-source_hash: c6e5bb327b73
+source_hash: 71ac79182523
 title: "PX4 peripherals: GPS/compass, rangefinder, airspeed, telemetry, DroneCAN, OSD, LED and buzzer"
 level: L2
 readingTime: 60 min
@@ -293,7 +293,7 @@ RPM and current from the ESCs arrive three ways: over UART (`DSHOT_TEL_CFG`, ano
 > - **Input data:** in the lab text: the device list, parameter excerpts, a table of eleven Normal-mode streams; `SER_TEL1_BAUD` = 57600, `MAV_0_RATE` = 1200
 > - **Steps:** 1–4 — paper (port layout, MAVLink budget, indication, masks and three errors); moving to hardware: items 1–6 — bench without props, one device at a time
 > - **Expected result:** a “device — port — parameter — speed” table; stream sums, `mult` factors and rates; state and action for nine observations; two masks and three errors
-> - **Pass criteria:** six UART devices on different ports; sums — exact, factors ±0.01, rates ±0.1 Hz; nine states match; masks 13 and 5906 — exact; exactly three errors and no “traps”; in full in the self-check at the end
+> - **Pass criteria:** six UART devices on different ports; sums — exact, factors ±0.01, rates ±0.1 Hz; nine states match; masks 13 and 5906 — exact; exactly three errors and no “traps”; bench — every driver answers `status`, every topic updates, no `Conflicting config` in `dmesg`, LED breathes green outdoors with a 3D fix; in full in the self-check at the end
 > - **Typical errors:** `MAV_0_RATE` = 57600 — baud taken for bytes, while the port passes 5760 B/s; 0.51 instead of 0.50 — `HEARTBEAT` not subtracted; 21 → “GPS, SBAS, BeiDou” — forgetting that bits are numbered from zero
 > - **Safety:** props off until the end of the procedure; connect devices one at a time; switch radio devices (SiK, video transmitter, receiver) on only with antennas fitted
 

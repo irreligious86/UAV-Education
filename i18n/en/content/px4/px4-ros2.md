@@ -16,7 +16,7 @@ related:
 next:
   - px4-companion-jetson
 source: content/px4/px4-ros2.md
-source_hash: 0cd4d5794bcf
+source_hash: fc137b54307b
 ---
 
 ## summary
@@ -153,9 +153,9 @@ The safeguards from the "Tracking" module (limits, watchdog, the `COM_OF_LOSS_T`
 > - **Input data:** `dds_topics.yaml` and `.msg` files of tags v1.17.0 and v1.18.0 from GitHub (the script downloads them); the offboard example from `px4_ros_com`; the `rclpy` node skeleton from the lesson
 > - **Steps:** 1 — paper (bridge script), 2–3 — ROS 2 environment and SITL with the client, 4–5 — SITL (offboard example, your node); moving to hardware — bench without props in two passes, then field
 > - **Expected result:** script output for v1.17.0 and v1.18.0; `uxrce_dds_client status` with `Payload tx`; the `.ulg` with `trajectory_setpoint` and `vehicle_local_position`; the mode PX4 switched to after `Ctrl+C` on the node
-> - **Pass criteria:** “out 27, in 38”, 107495 B/s, 5.9 and 5.5 s; 5 m circle at 3 m, target every 10 s, catch-up 2–4 s, overshoot to 0.5 m; Offboard exit in 1.0 ± 0.1 s; in full in the self-check at the end
+> - **Pass criteria:** “out 27, in 38”, 107495 B/s, 5.9 and 5.5 s; 5 m circle at 3 m, target every 10 s, catch-up 2–4 s, overshoot to 0.5 m; Offboard exit in 1.0 ± 0.1 s; hardware — `connected`, odometry ≤ 100 Hz, `Payload tx` below 50 %, the three passes without any abort; in full in the self-check at the end
 > - **Typical errors:** PX4 does not enter Offboard — no stream before the command, past timestamps or no local position; flies up instead of down — z sign in NED (3 m — z = −3); `ros2 topic list` empty — agent not on 8888 or branch v3.x
-> - **Safety:** bench: props off, Offboard unarmed; flight — 2 m hover, nobody within 15 m (30 m for 7″ and larger), geofence; course node with `-p field:=true`, not the circle node, started after the pilot's takeoff in Position; abort — height error over 0.5 m
+> - **Safety:** bench: props off, Offboard unarmed; flight — 2 m hover, nobody within 15 m (30 m for 7″ and larger), geofence 30 m / 10 m with Return, `COM_OBL_RC_ACT` checked, mode-switch abort tested before takeoff; course node with `-p field:=true`, not the circle node, started after the pilot's takeoff in Position; abort — height error over 0.5 m, a mode change nobody commanded, `timesync converged: false`
 
 ### Step 1. The bridge on paper: names, rates, load, timeout
 This step runs on any computer with Python 3 and internet access, with no ROS and no simulator. The script downloads `dds_topics.yaml` and the `.msg` files it needs for the chosen PX4 tag from GitHub, builds the ROS names with suffixes, computes the CDR message sizes with the same field walk as the PX4 generator, the rate cap from `rate_limit` and the UART load, and then the moment the Offboard signal is lost under the `offboardCheck.cpp` rule. Save it as `px4_dds_lab.py`:

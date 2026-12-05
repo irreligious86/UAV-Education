@@ -18,7 +18,7 @@ related:
 next:
   - f-power
 source: content/foundation/f-electricity-101.md
-source_hash: d611784a17cf
+source_hash: 51f334b40881
 ---
 
 ## summary
@@ -81,7 +81,7 @@ Capacity in Ah (or mAh) — how much current for how many hours. Energy Wh = Ah 
 > - **Expected result:** passport: open-circuit voltage, cell voltages, 5 V and 9 V BEC outputs, phase resistances; pack internal resistance; calculated and average hover current with the reason for the discrepancy; LiPo checklist at the charging spot
 > - **Pass criteria:** cells differ ≤ 0.02 V after balancing; 5 V under load 4.75–5.25 V; example resistance 0.04 Ω; log discrepancy 10–20 %, over 30 % — cause found; each motor's three phases match; in full in the self-check at the end
 > - **Typical errors:** probe in the A socket while measuring voltage — multimeter fuse blown; discrepancy with the log over 30 % — current sensor not calibrated or wrong mass; phase resistances differ — shorted turns or a damaged wire
-> - **Safety:** props off while a battery is connected; measure resistance with a load, never a short, battery on a non-flammable surface, supervised, fireproof bag nearby; hover 2–3 m, nobody within 15 m (30 m for 7″ and larger); abort — land, disarm
+> - **Safety:** props off while a battery is connected; measure resistance with a load, never a short, battery on a non-flammable surface, supervised, fireproof bag nearby, the load on only for the few seconds of the reading; hover 2–3 m, nobody within 15 m (30 m for 7″ and larger); abort on any oscillation — land, disarm
 
 {{widget:wire-drop}}
 

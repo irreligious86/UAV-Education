@@ -23,7 +23,7 @@ related:
 next:
   - per-visual-nav
 source: content/estimation/nav-indoor.md
-source_hash: dde6399d25f5
+source_hash: 7439292419a0
 ---
 
 ## summary
@@ -114,9 +114,9 @@ If a `SENS_EN_*` parameter is missing in QGC, the driver is not in the board's b
 > - **Input data:** none; the parameters on top of `copter.parm` and the launch commands are in the text and the README of `examples/sitl-nav-labs/` (with `indoor.parm`)
 > - **Steps:** 1–5 — SITL: arming without origin, baseline flight, delay sweep, source jump, swapped axes; then hardware: A — flow in a room (items 1–3 without props, 4 — flight), B — UWB or mocap
 > - **Expected result:** the arming failure and success; `XKF1` error to truth and `XKF4.SP`; a sweep table of Δτ, p95, max innovation and `SP`; two logs of the 2 m jump; on hardware — `OF.flowX` / `OF.bodyX` before and after `FLOW_FXSCALER`, the hand walk, a 60 s Loiter
-> - **Pass criteria:** baseline flight p95 ≤ 0.05 m and `XKF4.SP < 0.2`; a sweep of at least five points, at Δτ = 200 ms p95 around 0.5 m; on hardware a 3 m walk with error ≤ 0.3 m and Loiter drift ≤ 0.5 m; in full in the self-check at the end
+> - **Pass criteria:** baseline flight p95 ≤ 0.05 m and `XKF4.SP < 0.2`; a sweep of at least five points, at Δτ = 200 ms p95 around 0.5 m; on hardware a 3 m walk with error ≤ 0.3 m and Loiter drift ≤ 0.5 m, return within ±0.5 m after a 2 × 2 m square; UWB or mocap — section B criteria; in full in the self-check at the end
 > - **Typical errors:** `PreArm: AHRS: waiting for home` — origin not set; a diverging spiral with `XKF4.SP` 5–7 and a silent failsafe — ENU and NED axes swapped; oscillation with normal `SP` — delay larger than `VISO_DELAY_MS`; a lurch mid-hover — a jump without `reset_counter`
-> - **Safety:** calibration and the hand walk with props off; props only for flight; a net cage with everyone outside, or nobody closer than 15 m (30 m for 7″ and larger); a finger on the AltHold switch; drift above 1 m or `EKF variance` — AltHold and land
+> - **Safety:** calibration and hand walk with props off; first hover in AltHold, 30 s at 0.5–1.5 m, then Loiter at 1 m; UWB or mocap — tethered or in a net, mocap Stabilize → AltHold → Loiter → Guided; net cage with everyone outside, or nobody within 15 m (30 m for 7″+); finger on AltHold (mocap: Stabilize); drift > 1 m, wobbling or `EKF variance` — AltHold, land
 
 The bench: ArduCopter from the Copter-4.6.3 tag (build: ap-sitl), launched directly, as its own instance `-I 1` (MAVLink on TCP 5770): `arducopter -w -S -I 1 --model + --speedup 1 --home -35.363261,149.165230,584,353 --defaults defaults.parm`. Parameters on top of `copter.parm`:
 

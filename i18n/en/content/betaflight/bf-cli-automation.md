@@ -17,7 +17,7 @@ related:
   - eng-ci-configs
 next: []
 source: content/betaflight/bf-cli-automation.md
-source_hash: 03a700abe745
+source_hash: 133ab7d6fcb3
 ---
 
 ## summary
@@ -144,7 +144,7 @@ Worth it: a `diff all` backup before every flying day; checking invariants (fail
 > - **Input data:** the `4.5.3` and `2025.12.5` tags of the betaflight/betaflight repository; the `CHANGES` dict (five keys: `craft_name`, `failsafe_delay`, `failsafe_procedure`, `d_roll`, `d_min_roll`)
 > - **Steps:** 1–4 — SITL (build, script, reading the output, configs as code); moving to hardware — two boards over USB on the bench, props off and no battery
 > - **Expected result:** the script output for its six stages; the `diff all` files of both versions; the comparison by key; on hardware — both boards found by name, keys re-read
-> - **Pass criteria:** API 1.46 and `4.5.3`, API 1.47 and `25.12.5`; after `save` exit code 0 and five keys `OK`; one error `INVALID NAME: d_min_roll = 20`; exactly two `FAIL` lines; the comparison prints 4 lines; in full in the self-check at the end
+> - **Pass criteria:** API 1.46 and `4.5.3`, API 1.47 and `25.12.5`; after `save` exit code 0 and five keys `OK`; one error `INVALID NAME: d_min_roll = 20`; exactly two `FAIL` lines; the comparison prints 4 lines; hardware — boards found by name, each `CHANGES` key re-read `OK` or explained `FAIL`, `diff all` differs only in `CHANGES` lines, second board with only `craft_name` changed; in full in the self-check at the end
 > - **Typical errors:** the `get` reply parsed without an anchor — `align_board_roll` matched; a leftover SITL answered on port 5761; the COM port number changed and the script “lost” the drone; a cut-off backup — reading “until `# `” fired on a comment
 > - **Safety:** propellers off the whole time, no battery needed; abort — the board not found within 10 s after `save` (do not repeat the write, reconnect USB, start from the backup) or any `###ERROR` line in the batch (do not send `save`)
 
