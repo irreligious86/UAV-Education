@@ -18,7 +18,7 @@ related:
 next:
   - rf-antennas
 source: content/electronics/el-emi.md
-source_hash: 89095090d820
+source_hash: 2f99bf5f9c3e
 ---
 
 ## summary
@@ -47,7 +47,7 @@ The field of a pair with opposing currents is the difference of the two wires' f
 If you cannot separate them, ArduPilot can subtract the interference: `compassmot` (with props on, the aircraft firmly secured) measures the onboard field as a function of current and writes the coefficients to `COMPASS_MOT_X/Y/Z`; the mode is `COMPASS_MOTCT` (1 = Use Throttle, 2 = Use Current, which needs a current sensor). This compensates the linear part of the interference, not the nonlinear part (saturation, eddy currents). The ArduPilot wiki thresholds apply to the interference `compassmot` shows (the measured interference extrapolated to full throttle, before compensation): below 30 % of the Earth's field (≈ 15 µT at ~50 µT) it is acceptable; 31–60 % is the ArduPilot "gray zone" (it may or may not fly well); above 60 % compensating the linear part will not save you, and the compass has to be moved (`ap-sensors`). The course treats anything above 30 % as a reason to separate first.
 
 ### GPS: watch C/N0, not just the satellite count
-Satellite count and HDOP drop late. The first thing to react to interference is the signal-to-noise ratio of each satellite (C/N0, dB-Hz): 35–45 dB-Hz for visible satellites under open sky. If switching on the VTX or companion lowers the C/N0 of all satellites by 5–10 dB at the same time, that is onboard interference, not the sky. To see it: u-center through flight controller passthrough (`SERIAL_PASS1`/`SERIAL_PASS2` and `SERIAL_PASSTIMO` in ArduPilot, the `serialpassthrough` command in Betaflight/INAV), the Satellite Level view.
+Satellite count and HDOP drop late. The first thing to react to interference is the signal-to-noise ratio of each satellite (C/N0, dB-Hz): 35–45 dB-Hz for visible satellites under open sky (a course guideline for a patch antenna on a ground plane; record your own clean-sky baseline first, the same applies to the 5–10 dB below). If switching on the VTX or companion lowers the C/N0 of all satellites by 5–10 dB at the same time, that is onboard interference, not the sky. To see it: u-center through flight controller passthrough (`SERIAL_PASS1`/`SERIAL_PASS2` and `SERIAL_PASSTIMO` in ArduPilot, the `serialpassthrough` command in Betaflight/INAV), the Satellite Level view.
 
 ### Victims and their symptoms
 - **Compass**: heading changes with throttle; in ArduPilot `compassmot` shows the interference in %; in the log `MAG.MagX/Y/Z` correlate with `CTUN.ThO`. Above 30 % is the gray zone, above 60 % separation is mandatory.

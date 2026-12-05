@@ -16,7 +16,7 @@ related:
 next:
   - el-emi
 source: content/electronics/el-wiring.md
-source_hash: 01f1116deebd
+source_hash: d002fe6395cc
 ---
 
 ## summary
@@ -57,7 +57,7 @@ Worked example: a 10" on 6S, peak current 60 A, 15 cm each of plus and minus (a 
 A bad solder joint or an old connector is 1–5 mΩ instead of a fraction of a mΩ. At 50 A every extra milliohm is 2.5 W of heat in a spot the size of a pea; the connector plastic melts before anything is noticeable in flight. Per the Amass datasheet an XT60 is 30 A continuous (60 A instantaneous); an XT90 is 45–55 A continuous depending on the wire (12–8 AWG), an AS150 75 A on 8 AWG (the rule and the table are in `el-power-design`). A connector that is warm after a flight while the wires are cold is a candidate for replacement.
 
 ### Crimping versus soldering
-A crimp made with the right tool is a gas-tight connection that does not fear vibration; soldering a crimp makes the strands stiff at the edge, and the wire breaks next to it. Signs of a bad crimp: strands sticking out of the barrel, the insulation not gripped by the second pair of tabs, the wire rotates. Test: pull with 2–3 kg of force for 26–28 AWG; it must not come out.
+A crimp made with the right tool is a gas-tight connection that does not fear vibration; soldering a crimp makes the strands stiff at the edge, and the wire breaks next to it. Signs of a bad crimp: strands sticking out of the barrel, the insulation not gripped by the second pair of tabs, the wire rotates. Test: pull with 2–3 kg of force for 26–28 AWG (a course guideline; it must stay below the crimp tensile strength that the terminal maker's specification gives for that gauge — check it there); it must not come out.
 
 ### Connectors
 Soldering an XT30/XT60: keep the connector mated (so that the plastic does not warp), heat the pads until the solder flows, insert the wire, add solder. JST-SH/GH pins are crimped, not soldered; crimp them with the right tool or buy ready-made harnesses. Secure connectors exposed to vibration (a drop of hot glue on the housing, not on the pins).

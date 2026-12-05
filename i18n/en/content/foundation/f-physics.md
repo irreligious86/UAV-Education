@@ -15,7 +15,7 @@ related:
 next:
   - f-power
 source: content/foundation/f-physics.md
-source_hash: b3a288b7a634
+source_hash: 1bb6c3e05363
 ---
 
 ## summary
@@ -27,7 +27,7 @@ A propeller throws air downward and gets thrust upward. To hover, the total thru
 
 The thrust-to-weight ratio (T/W) is the maximum thrust of all the motors divided by the takeoff weight:
 
-- about 2:1 — the minimum for controlled flight: heavy platforms, cargo octocopters;
+- about 2:1 — the minimum for controlled flight (the bands in this list are course guidelines, not a standard; the 2:1 floor follows from the hover-throttle table below: at 65–71 % throttle there is no margin left): heavy platforms, cargo octocopters;
 - 3:1–4:1 — calm long-range 7–10";
 - 6:1 and above — freestyle and racing.
 

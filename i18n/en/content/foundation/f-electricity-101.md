@@ -18,7 +18,7 @@ related:
 next:
   - f-power
 source: content/foundation/f-electricity-101.md
-source_hash: 86a258e677f3
+source_hash: 1c1517f0c39d
 ---
 
 ## summary
@@ -89,12 +89,12 @@ Your own one-page checklist: charging, storage, inspection, what to do after a c
 
 ### Reference values and a worked example
 - **LiPo cells:** 4.20 V — full charge, 3.80–3.90 V — storage (Gens Ace safety manual, `f-power`). After balancing the difference between cells is ≤ 0.02 V; after charging and resting, from 0.03 V — watch it, more than 0.05 V — retire it (course guideline, `f-power` and the “Maintenance” module).
-- **BEC:** 5 V should be within about ±5 % (4.75–5.25 V) with the on-board equipment connected. If the voltage sags noticeably under load, the BEC is too small for the current.
+- **BEC:** 5 V should be within about ±5 % (4.75–5.25 V; the USB 2.0 VBUS tolerance, used here as a course guideline; the exact range is in the datasheets of the loads) with the on-board equipment connected. If the voltage sags noticeably under load, the BEC is too small for the current.
 - **Pack internal resistance:** 25.2 V with no load, 24.4 V under a 20 A current → R = (25.2 − 24.4) / 20 = 0.04 Ω for a 6S pack, ≈ 6.7 mΩ per cell. At hover current the sag will be proportionally smaller.
 - **Motor windings:** phase resistance is tenths and hundredths of an ohm, and an ordinary multimeter measures it poorly: the probes and the contact give a comparable error. Compare the three phases of one motor with each other: they must match. A bad solder joint on a lead raises the two pairs that include that lead; one pair that stands out from the other two — a damaged winding (inter-turn short); “open” — a broken winding or lead. More precisely — pass a known current from a bench supply (for example, 1 A) and measure the voltage drop.
 
 ### What the cross-check should give
-The calculated hover current and the average current from the log differ by 10–20 % — that is normal: the motor table was measured with a different prop, at a different temperature and voltage. More than 30 % — check the current sensor calibration against a wattmeter and the weight of the aircraft.
+The calculated hover current and the average current from the log differ by 10–20 % — that is normal (10–20 % and the 30 % below are course guidelines; the spread depends on how closely your prop, voltage and temperature match the table's): the motor table was measured with a different prop, at a different temperature and voltage. More than 30 % — check the current sensor calibration against a wattmeter and the weight of the aircraft.
 
 ### Lab
 The craft's electrical spec sheet (step 1), the hover current calculation with a cross-check (steps 2–3), the LiPo checklist (step 4).

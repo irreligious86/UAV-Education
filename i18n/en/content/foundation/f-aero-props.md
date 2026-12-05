@@ -17,7 +17,7 @@ related:
 next:
   - f-frame-mech
 source: content/foundation/f-aero-props.md
-source_hash: 3638eee76a34
+source_hash: cbef71a72e24
 ---
 
 ## summary
@@ -121,10 +121,10 @@ In an X8 the lower prop works in the swirled, accelerated flow of the upper one:
 - Required hover thrust: 1400 g / 4 motors = 350 g per motor.
 - T/W 3:1 → a maximum of 1050 g per motor.
 - From the table for a 2806.5 1300KV motor with a 7×3.5 prop on 6S: maximum ~1200 g at ~22 A → it fits. At 350 g — about 2.5–3 A and ~55–65 W per motor (≈6 g/W; the exact number only from your motor's table).
-- Hover current: 4 × 3 + 1 A for the electronics = 13 A. A 6S 4000 mAh Li-Ion battery: 0.8 × 4 / 13 × 60 ≈ 15 min of pure hover; with maneuvers and wind — 20–40% less. If that's not enough — a 7×4 prop (higher g/W on this motor) or more capacity, recalculating the weight.
+- Hover current: 4 × 3 + 1 A for the electronics = 13 A. A 6S 4000 mAh Li-Ion battery: 0.8 × 4 / 13 × 60 ≈ 15 min of pure hover; with maneuvers and wind — 20–40% less (a course guideline; it depends on the flying style and the wind: the real figure comes from the average current in your log, `f-power`). If that's not enough — a 7×4 prop (higher g/W on this motor) or more capacity, recalculating the weight.
 
 ### Step 3. An X8 on 4008/4006-class 380KV motors (MN4006 Antigravity table)
-- Mass 6 kg, eight motors, but coaxial losses of ~15%: take the effective thrust of a pair as 1.7 of a single one.
+- Mass 6 kg, eight motors, but coaxial losses of ~15% (momentum-theory estimate: a coaxial pair needs about 1.28 × the induced power of two isolated rotors, Leishman, Principles of Helicopter Aerodynamics, i.e. about 15 % less thrust at the same power; the measured loss depends on prop spacing and size, check it on a stand, `des-thrust-stand`): take the effective thrust of a pair as 1.7 of a single one.
 - Needed in hover: 6000 g / (4 pairs × 1.7) ≈ 880 g per motor.
 - From the T-Motor MN4006 Antigravity KV380 table (the MN4006 EVO table differs) with a 15×5 CF prop at 24 V: 805 g at 3.1 A (74 W), 959 g at 4.1 A (98 W), maximum 2228 g at 15 A (T/W ≈ 2228 × 1.7 × 4 / 6000 ≈ 2.5 — enough for cargo). Interpolating to 880 g: ~3.6 A, ~86 W, ≈10 g/W, ~52% of the test-stand throttle, ~3900 rpm.
 - The table was measured at 24 V, while 6S Li-Ion is 22.2 V nominal: the power for the same thrust is almost the same, the current is higher by 24 / 22.2 ≈ 1.08 times → ~3.9 A per motor.

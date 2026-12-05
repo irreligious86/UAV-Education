@@ -18,7 +18,7 @@ related:
 next:
   - el-measure
 source: content/electronics/el-battery-packs.md
-source_hash: cb26d519bf9d
+source_hash: c8b3009374f1
 ---
 
 ## summary
@@ -31,12 +31,12 @@ LiPo is the norm for 5" quads and anything that needs 20C or more, but long-rang
 | Nominal cell voltage | 3.7 V (4.2 full; under load: warning 3.5, critical 3.3, never below 3.0; `f-power`) | 3.6 V (4.2 full; under load: warning 3.3, land at 3.0; 2.5 is the P42A datasheet discharge cut-off, `f-power`) | 3.2 V (3.65 full; land at 2.8–3.0 under load; 2.5 is the cut-off) |
 | Specific energy | 150–200 Wh/kg | 220–270 Wh/kg (high-capacity 21700) | 90–140 Wh/kg |
 | Continuous current | 20–100C on the label (a 1300 mAh 75C pack ≈ 100 A); labels are inflated, so choose by IR: R_cell ≤ 0.5 V / I_peak (`f-power`) | 3–10C per cell (P42A: 45 A at 4.2 Ah; 40T: 35 A at 4 Ah; VTC6: 15 A per the datasheet, 30 A only with an 80 °C temperature cut, at 3 Ah) | 1–3C, high-drain cells up to 10C |
-| Cycle life | 150–300 cycles to 80% | 300–500 | 2000–4000 |
+| Cycle life | 150–300 cycles to 80% (typical values for the whole row, a course estimate; cycle life depends on C rate, depth of discharge and temperature — the cell datasheet gives it at its test conditions) | 300–500 | 2000–4000 |
 | Internal resistance | 1–5 mΩ per cell | 15–40 mΩ per cell | 5–20 mΩ (26650) |
 | Safety | catches fire easily, puffs | the steel can resists puncture but does not stop thermal runaway: the cell vents violently and burns; CID/PTC in "protected" versions | the most thermally stable (thermal runaway ≈270 °C vs ≈150–210 °C for NCA/NMC); tolerates only mild overcharge: still charge CC/CV to 3.65 V per cell with balancing/BMS |
 | Where it fits | racing, freestyle, anything with T/W > 3 | long range, wings, heavy lifters, companion power | ground equipment, heavy slow platforms, stationary use |
 
-Rule: Li-Ion wins when the average current per cell is ≤ 1.5C (the thermal limit, see "Heat" below), the peak stays within the 0.6 rule (practice step 2), and the flight is longer than 15 minutes. Between 1.5C and 3C, add more P if the mass still passes the flight-time calculation (`des-sizing`); otherwise use LiPo. If hover needs > 3C, use LiPo.
+Rule: Li-Ion wins when the average current per cell is ≤ 1.5C (the thermal limit, see "Heat" below), the peak stays within the 0.6 rule (practice step 2), and the flight is longer than 15 minutes (1.5C, 3C and 15 min are course guidelines; 1.5C is explained in `f-power`; all three shift with cooling airflow and the cell). Between 1.5C and 3C, add more P if the mass still passes the flight-time calculation (`des-sizing`); otherwise use LiPo. If hover needs > 3C, use LiPo.
 
 **Sizing LiPo for current is covered by the rule in `f-power` ("Capacity and C rating: how to choose").** Capacity follows the average current: Q ≥ I_avg × t / (60 × 0.8). C rating and resistance follow the peak: label C × Q ≥ I_peak is only a filter; the deciding check is that the cell sag at the peak, I_peak × R_cell, stays within 0.5 V on a fresh pack. The example from there: a 5" 6S 1300 mAh pack with a 100 A peak needs C ≥ 77 on the label and R_cell ≤ 5 mΩ; a fresh pack at 2 mΩ per cell sags 0.2 V per cell. For Li-Ion the same problem is solved by the S/P rule with the 0.6 factor (practice step 2).
 
@@ -75,7 +75,7 @@ A BMS protects against overcharge, overdischarge, overcurrent and overtemperatur
 An active balancer (moves energy between groups) is needed for large capacities and infrequent full charges; a passive one (burns off the excess in resistors) is enough for 4–6S flight packs that are balanced regularly.
 
 ### Internal resistance and health
-The charger shows IR per cell: a new 21700 is ≈ 15–25 mΩ; a rise to 50+ is the end of its life for high-current work. A difference between groups of > 30% means a weak group: check the welds and the cells. LiPo: 1–3 mΩ new, 10+ means it is time for ground duty. The deciding criterion is the ratio to the same pack's value when new: a rise of 1.5–2 times (`ops-maintenance`, a course guideline); the absolute 50+ and 10+ mΩ are the fallback when the initial IR was not recorded (for 21700 that is ×2–3 the typical new value).
+The charger shows IR per cell: a new 21700 is ≈ 15–25 mΩ; a rise to 50+ is the end of its life for high-current work. A difference between groups of > 30% (a course guideline; compare groups measured at the same temperature and state of charge) means a weak group: check the welds and the cells. LiPo: 1–3 mΩ new, 10+ means it is time for ground duty. The deciding criterion is the ratio to the same pack's value when new: a rise of 1.5–2 times (`ops-maintenance`, a course guideline); the absolute 50+ and 10+ mΩ are the fallback when the initial IR was not recorded (for 21700 that is ×2–3 the typical new value).
 
 {{diagram:chemistry-choice|Choosing the chemistry: LiPo when you need current, Li-Ion when you need energy, LiFePO4 when you need cycle life and safety.}}
 

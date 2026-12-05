@@ -18,7 +18,7 @@ related:
 next:
   - rf-antennas
 source: content/electronics/el-redundancy.md
-source_hash: ee92ec3f617b
+source_hash: b629876f63b3
 ---
 
 ## summary
@@ -28,7 +28,7 @@ A quadcopter with a failed motor is a falling object; a hexa and an X8 can keep 
 ### What each layout survives
 - **Quad**: the failure of any motor means loss of yaw and roll control; a controlled fall at best. Redundancy is geometrically impossible.
 - **Hexa (6 arms)**: on a single motor failure the remaining five can hold altitude and roll/pitch, but yaw is held poorly (the CW/CCW balance is broken): the aircraft slowly rotates and lands. You need T/W ≥ 2 on the remaining motors. Without special settings, ArduPilot and PX4 simply "give more throttle" to the rest through the mixer; this works if there is thrust margin.
-- **X8 (coaxial octo)**: on a single motor failure, the coaxial partner and the opposite pair compensate both thrust and torque: the most survivable layout with 8 motors on 4 arms. The price is a 10–20% efficiency loss of the coaxial pair.
+- **X8 (coaxial octo)**: on a single motor failure, the coaxial partner and the opposite pair compensate both thrust and torque: the most survivable layout with 8 motors on 4 arms. The price is a 10–20% efficiency loss of the coaxial pair (momentum theory: about 1.28 × the induced power of two isolated rotors, i.e. about 15 % less thrust at the same power, Leishman, Principles of Helicopter Aerodynamics; the same ~15 % as in `f-aero-props`; measured losses depend on prop spacing).
 - **Flat octo**: like a hexa, but with more margin; it survives two failures in lucky positions.
 - **VTOL**: a lift motor failure in vertical mode is like a quad; in forward flight the lift motors are not needed, so a different failure logic applies.
 

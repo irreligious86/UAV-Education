@@ -18,7 +18,7 @@ related:
 next:
   - ops-field
 source: content/foundation/ops-weather.md
-source_hash: 1f320738e374
+source_hash: 2e2348d14c21
 ---
 
 ## summary
@@ -27,7 +27,7 @@ Many “unexplained” aircraft losses are weather that nobody calculated: the w
 ## theory
 ### Wind: one thing at the ground, another aloft
 - **Profile.** Friction with the ground slows the air: wind grows with height. A simple model is the power law v(h) = v₁₀·(h/10)^α, where v₁₀ is the wind at 10 m (that is how weather stations measure it), α ≈ 1/7 for open terrain, more (0.2–0.3) over forest and buildings. Example: 7 m/s at 10 m → at 100 m 7·10^(1/7) ≈ 9.7 m/s.
-- **Gusts.** The mean wind is not the maximum. Reports give gusts separately (G in METAR); if there are none, allow a factor of 1.3–1.5 over the mean.
+- **Gusts.** The mean wind is not the maximum. Reports give gusts separately (G in METAR); if there are none, allow a factor of 1.3–1.5 over the mean (a course guideline; the gust factor grows with terrain roughness and behind obstacles — compare with the gusts in the nearest METAR).
 - **Mechanical turbulence.** Behind buildings, a tree line, a hill — eddies at a distance of several obstacle heights downwind. Taking off and landing on the lee side of an obstacle is the bumpiest place.
 - **Thermals.** During the day, rising currents over heated ground; for light aircraft and mapping, morning and evening are better.
 
@@ -48,7 +48,7 @@ A propeller's thrust is proportional to the air density ρ, and the power needed
 
 ### Cold and batteries
 - The internal resistance of lithium cells grows several times in the cold: under load the voltage sags more, the flight controller sees “low voltage” sooner, and the capacity actually delivered falls.
-- Rules: keep batteries warm (an inside pocket, an insulated bag, a heat pack) at 20–25 °C before takeoff; the first 30–60 s — hover at low throttle while the cells warm up from their own current; do not lower the voltage warning threshold “so it stops beeping”; plan the flight time 20–30 % shorter than in summer.
+- Rules: keep batteries warm (an inside pocket, an insulated bag, a heat pack) at 20–25 °C before takeoff; the first 30–60 s — hover at low throttle while the cells warm up from their own current; do not lower the voltage warning threshold “so it stops beeping”; plan the flight time 20–30 % shorter than in summer (the 30–60 s and 20–30 % are course guidelines; the loss depends on the cell temperature and chemistry — check the mAh the charger puts back after a winter flight).
 - **Do not charge** LiPo when cold (below ~5–10 °C: the threshold depends on the manufacturer, Gens Ace — 10 °C, see f-power) — lithium plates on the anode, the cell degrades and becomes dangerous.
 - Mechanics and electronics: thickened grease, brittle plastic, condensation when you bring a cold aircraft into the warmth — let it warm up in a closed case before powering it on.
 

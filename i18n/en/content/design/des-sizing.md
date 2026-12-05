@@ -21,7 +21,7 @@ related:
 next:
   - des-thrust-stand
 source: content/design/des-sizing.md
-source_hash: 4bf3fc1ad9f2
+source_hash: 9bc40500c584
 ---
 
 ## summary
@@ -70,13 +70,13 @@ An example from the T-Motor MN4014 KV330 table (22.2 V): a 15×5 prop at 75 % th
 ### Prop, motor, KV
 1. **Diameter**: the largest that fits the frame with clearance between the props (a large disc = low DL).
 2. **KV**: so that at full throttle the motor spins the prop up to the required thrust: loaded RPM ≈ 0.75–0.85 × KV × U. For the MN4014: 330 × 22.2 = 7326 RPM unloaded, and per the table 6000 RPM with the 15×5 (0.82) and 5400 with the 17×5.8 (0.74). The tip speed of a 17″ blade at 5400 RPM is π·0.432·90 ≈ 122 m/s (M ≈ 0.36), far from the noisy transonic regimes.
-3. **Hover current**: no more than ~40 % of the motor's continuous current: the MN4014 is rated 25 A continuous (180 s), and hovering 1073 g with the 17×5.8 takes about 4.8 A.
+3. **Hover current**: no more than ~40 % of the motor's continuous current (a course guideline: with current ∝ thrust^1.5 the T/W 2 point then takes about 2^1.5 × 40 % ≈ 1.1 × the continuous rating, acceptable only in short bursts): the MN4014 is rated 25 A continuous (180 s), and hovering 1073 g with the 17×5.8 takes about 4.8 A.
 4. **T/W on a sagged battery**: the table was taken at 22.2 V, while Li-ion under load in the second half of the discharge gives about 3.4 V/cell (20.4 V). Thrust ∝ U², so the maximum drops by a factor of (20.4/22.2)² = 0.84.
 
 ### Wind and thrust margin
 In a wind V the vehicle tilts by an angle θ = atan(D / mg), where D = ½·ρ·V²·CdA. To return against the wind you need an airspeed with a margin; we take 1.5 × wind (course guideline: then the ground speed against the wind is half the wind speed, and the return does not drag on). The thrust in steady flight, √((mg)² + D²), must leave a margin for control: no more than 80 % of the maximum (course guideline: the same 20 % margin as in `f-mechanics`, which a 10 % voltage sag eats up). The same 1.5 × wind is behind the gust rule in `ops-weather` (gusts ≤ 50–60 % of the maximum speed). T/W ≥ 2 is budgeted separately: that is the margin for maneuvering and stabilization. CdA is the weakest point of the model (in the example 0.06 m² is assumed, not measured); on hardware you refine it from the tilt angle in a known wind. The tilt limit in ArduPilot: `ATC_ANGLE_MAX` in degrees (default 30; before Copter 4.7, `ANGLE_MAX` in centidegrees, 3000).
 
-We compute the energy from hover: at 8–12 m/s the induced power drops, so this is conservative. Manufacturer tables are taken on a new motor indoors and are usually optimistic by 5–10 %.
+We compute the energy from hover: at 8–12 m/s the induced power drops, so this is conservative. Manufacturer tables are taken on a new motor indoors and are usually optimistic by 5–10 % (a course estimate; the `des-thrust-stand` run gave g/W 8–9 % below the T-Motor table — measure your own combination).
 
 ### Vehicle configuration
 | Configuration | Pro | Con | When |

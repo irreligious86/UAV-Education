@@ -16,7 +16,7 @@ related:
 next:
   - f-motors-esc
 source: content/foundation/f-power.md
-source_hash: 6823b7a351d9
+source_hash: 199d1c3797ff
 ---
 
 ## summary
@@ -48,7 +48,7 @@ The flight controller, receiver, camera and VTX run on 5, 9 or 12 V, not on 6S. 
 Log of a heavy 10" on 6S (battery at 23.8 V at the start of the flight): median current 14–16 A, but p95 on the aggressive profile is 124 A, peak 147 A. On those peaks the voltage dropped to 16.2 V, i.e. 2.7 V per cell. Conclusion: at such currents the battery is working at its limit, and the ESC must be checked for a continuous current of about 125 A. No label would have told you this — the log did.
 
 ### Calculating flight time honestly
-t ≈ (capacity × usable fraction) / average current. Fraction: 0.8 for LiPo (landing at 3.5 V/cell), 0.85 for Li-Ion (down to 3.0 V/cell). Average current — from the log (`BAT.Curr`/`amperageLatest`), not from hover: 5" freestyle — 25–40 A average with 60–100 A peaks; 7" long range cruise — 8–12 A; X8 15" hover ~30 A. Example: 6S 4000 mAh Li-Ion on a 7" at 10 A: 0.85 × 4 / 10 × 60 ≈ 20 min. Check after the flight: the mAh put back by the charger must match `CurrTot`/mAh drawn in the log within ±10% — otherwise the current sensor is calibrated wrong (`BATT_AMP_PERVLT`, `ibata_scale`).
+t ≈ (capacity × usable fraction) / average current. Fraction: 0.8 for LiPo (landing at 3.5 V/cell), 0.85 for Li-Ion (down to 3.0 V/cell). Average current — from the log (`BAT.Curr`/`amperageLatest`), not from hover: 5" freestyle — 25–40 A average with 60–100 A peaks; 7" long range cruise — 8–12 A (the 5" and 7" figures are course estimates for typical builds, not measurements; X8 — the `f-aero-props` calculation); X8 15" hover ~30 A. Example: 6S 4000 mAh Li-Ion on a 7" at 10 A: 0.85 × 4 / 10 × 60 ≈ 20 min. Check after the flight: the mAh put back by the charger must match `CurrTot`/mAh drawn in the log within ±10% — otherwise the current sensor is calibrated wrong (`BATT_AMP_PERVLT`, `ibata_scale`).
 
 ### Sag and internal resistance in numbers
 U under load = E − I·R. A “fresh” LiPo 6S 1300 mAh 100C: R ≈ 2 mΩ/cell → 12 mΩ/pack; at 80 A the sag is 1 V (4.0 → 3.84 V/cell). The same pack after 150 cycles — 6 mΩ/cell → 36 mΩ → 2.9 V of sag: this is why “old” packs trigger the OSD warning on the very first punch. Li-Ion 6S4P P42A ≈ 38–58 mΩ/pack (cells plus strip and joints, `el-battery-packs`): at 60 A — 2.3–3.5 V, one cell's worth is “lost”; that is why warning thresholds are set by voltage **under load** or by mAh (the rule and numbers — next subsection). Heat: 60 A × 60 A × 0.045 Ω = 160 W in the pack — Li-Ion heats up noticeably; LiPo 100C — 80 × 80 × 0.012 = 77 W. In detail (chemistries, packs, BMS) — the “Li-Ion packs” module.

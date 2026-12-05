@@ -18,7 +18,7 @@ related:
 next:
   - el-wiring
 source: content/electronics/rf-link-budget.md
-source_hash: d475d96da163
+source_hash: e14a1d0ce000
 ---
 
 ## summary
@@ -68,7 +68,7 @@ P_tx = 24 dBm, G_tx = 2 (transmitter dipole), G_rx = 2 (onboard dipole, but coun
 P_rx at 10 km = 24 + 2 + 0 − 1 − 120 − 3 = −98 dBm. S(250 Hz) = −108 → a 10 dB margin. Switching to 50 Hz (−115) gives 17 dB, or the same reliability at ~22 km. Raising the power to 1 W (+6 dB) is the same as doubling the range.
 
 ### Video example: analog 5.8 GHz 800 mW
-P_tx = 29 dBm, onboard cloverleaf 2, ground patch 8, cables −1.5, S of a typical analog receiver ≈ −90 dBm (the video starts getting noisy long before it is lost). At 5 km: 29 + 2 + 8 − 1.5 − 121.7 = −84 dBm → a 6 dB margin, and the picture will have interference. Digital systems work down to −100…−105 dBm, but break up abruptly at the threshold. Video almost always limits range before RC; hence 900 MHz/1.2–1.3 GHz video for long-range flights and directional antennas on the ground.
+P_tx = 29 dBm, onboard cloverleaf 2, ground patch 8, cables −1.5, S of a typical analog receiver ≈ −90 dBm (the video starts getting noisy long before it is lost). At 5 km: 29 + 2 + 8 − 1.5 − 121.7 = −84 dBm → a 6 dB margin, and the picture will have interference. Digital systems work down to −100…−105 dBm (a course estimate; use your system's published sensitivity for the mode if there is one, otherwise the threshold from your own range test), but break up abruptly at the threshold. Video almost always limits range before RC; hence 900 MHz/1.2–1.3 GHz video for long-range flights and directional antennas on the ground.
 
 ### Turning the budget into an RSSI threshold
 Per the ELRS documentation, the RSSI warning is set 5–10 dB above the mode's sensitivity (`link-elrs`); the critical failsafe threshold is at the sensitivity. The course guideline is a single number, S + 10 dB (table below, `link-elrs`, `link-edgetx`). For 2.4 GHz 250 Hz: the warning at −98 dBm, turn back no lower than −103 dBm (S + 5, the low end of the documented range), as in `link-elrs`. In EdgeTX, a voice warning on RSSI dBm and on LQ (<70% is a reason to worry, 50 % is critical, `link-edgetx`; the threshold is the same for any packet rate, because LQ is the share of packets that arrived, not their number; the margin is read from RSSI: LQ falls "off a cliff", `link-elrs`).
@@ -93,12 +93,12 @@ For the module's example this changes everything. In free space the margin at 10
 
 {{diagram:chart-link-two-ray|The module's example at 2.4 GHz: flying at 10 m, the ground reflection eats 10 dB at 5 km, and the −98 dBm warning comes at 3.9 km instead of 10 km; at 120 m the breakpoint moves beyond 5.9 km, and only short nulls remain.}}
 
-**The Fresnel zone.** The radius of the first zone is r₁ = √(λ·d₁·d₂/d); at mid-path r₁ = 17.32·√(d/(4f)) m, with d in km and f in GHz (17.32 = √300). At 2.44 GHz that is 5.5 m at 1 km, 12.4 m at 5 km, 17.5 m at 10 km. The rule: keep at least 60 % of the first zone clear, preferably 80 %. On a 5 km path nothing at mid-path should rise above the line of sight minus 7.4 m. Example: the transmitter antenna at 2 m, the aircraft at 20 m: the line of sight at mid-path is at a height of ≈ 11 m. A 15 m forest there blocks not the Fresnel zone but the line of sight itself; for 60 % of the zone to be clear, the treetops must be below ≈ 11 − 7.4 ≈ 3.6 m.
+**The Fresnel zone.** The radius of the first zone is r₁ = √(λ·d₁·d₂/d); at mid-path r₁ = 17.32·√(d/(4f)) m, with d in km and f in GHz (17.32 = √300). At 2.44 GHz that is 5.5 m at 1 km, 12.4 m at 5 km, 17.5 m at 10 km. The rule (the usual 0.6 F1 clearance criterion of point-to-point radio-link planning; 80 % is a course guideline for extra margin): keep at least 60 % of the first zone clear, preferably 80 %. On a 5 km path nothing at mid-path should rise above the line of sight minus 7.4 m. Example: the transmitter antenna at 2 m, the aircraft at 20 m: the line of sight at mid-path is at a height of ≈ 11 m. A 15 m forest there blocks not the Fresnel zone but the line of sight itself; for 60 % of the zone to be clear, the treetops must be below ≈ 11 − 7.4 ≈ 3.6 m.
 
 **The radio horizon.** d = √(2kRh₁) + √(2kRh₂), where R = 6371 km and k = 4/3 is the standard refraction; in convenient units d ≈ 4.12·(√h₁ + √h₂) km with h in meters. A transmitter at 2 m and an aircraft at 30 m see each other out to 28.4 km, at 120 m out to 51 km. If the aircraft has gone beyond the horizon or behind a hill, the link drops abruptly while FSPL still shows margin.
 
 ### Why the calculation does not match the field
-Multipath (ground reflections adding out of phase), obstacles in the Fresnel zone (the first-zone radius at 2.4 GHz at 5 km is ~12 m: flying low near the ground costs 6–20 dB), onboard interference (lowers the effective sensitivity), the real orientation of the antennas. That is why a range test is mandatory and a 10–15 dB margin is the minimum.
+Multipath (ground reflections adding out of phase), obstacles in the Fresnel zone (the first-zone radius at 2.4 GHz at 5 km is ~12 m: flying low near the ground costs 6–20 dB), onboard interference (lowers the effective sensitivity), the real orientation of the antennas. That is why a range test is mandatory and a 10–15 dB margin is the minimum (a course guideline: field RSSI comes out 5–10 dB below the calculation, practice step 4, plus fading on banks and turns).
 
 ### Reference: formulas, constants, thresholds
 

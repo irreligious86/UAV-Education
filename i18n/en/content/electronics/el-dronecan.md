@@ -18,7 +18,7 @@ related:
 next:
   - el-redundancy
 source: content/electronics/el-dronecan.md
-source_hash: dcff101e08e5
+source_hash: 8da2a2b5d398
 ---
 
 ## summary
@@ -78,7 +78,7 @@ PX4 1.18 (checked against `uavcan_params.yaml` and `module.yaml` v1.18.0). By de
 The rest needs a reboot after each change: `UAVCAN_NODE_ID` = 1 (the flight controller's ID), `UAVCAN_BITRATE` = 1 000 000 bit/s, which must match the bit rate of the nodes. Default subscriptions: only `UAVCAN_SUB_GPS`, `UAVCAN_SUB_GPS_R` and `UAVCAN_SUB_MAG` are enabled (= 1); the current sensor (`UAVCAN_SUB_BAT`), baro, rangefinder, airspeed, flow and the rest are 0 and must be enabled by hand, otherwise the node is visible but no data comes from it. The flight controller forwards RTK corrections to a CAN GPS only with `UAVCAN_PUB_RTCM` = 1 (default 0; RTK is covered in `nav-rtk`). With value 3 the Actuators screen shows the `UAVCAN_EC_FUNCn` outputs (ESC 1…12, command 1…8191) and `UAVCAN_SV_FUNCn` (servos 1…15, 0…1000, disarmed 500); functions are assigned the same way as for PWM outputs. Check in the console: `uavcan status` lists the nodes and the error counters. The full `UAVCAN_*` table and the "node not visible" troubleshooting are in `px4-hardware-peripherals`.
 
 ### ESCs over CAN and bus load
-The ESC command (`esc.RawCommand`) carries 14 bits per motor: for 8 motors that is 14 bytes of payload, a multi-frame transfer of ~3 frames. At 400 Hz that is ~1200 frames/s. A CAN frame with 8 data bytes and an extended identifier is ~130–150 bits with bit stuffing, so at 1 Mbit/s the bus carries ~7000 frames/s. The ESC commands take ~15–20 %, plus the ESC telemetry coming back, the GPS, the compass and the current sensor. Rule: keep bus load below ~50 %, and put the ESCs and the navigation sensors on different buses if there are many nodes.
+The ESC command (`esc.RawCommand`) carries 14 bits per motor: for 8 motors that is 14 bytes of payload, a multi-frame transfer of ~3 frames. At 400 Hz that is ~1200 frames/s. A CAN frame with 8 data bytes and an extended identifier is ~130–150 bits with bit stuffing, so at 1 Mbit/s the bus carries ~7000 frames/s. The ESC commands take ~15–20 %, plus the ESC telemetry coming back, the GPS, the compass and the current sensor. Rule (a course guideline: headroom for retransmissions, telemetry bursts and added nodes; check the real load against the frame count calculated above): keep bus load below ~50 %, and put the ESCs and the navigation sensors on different buses if there are many nodes.
 
 ### AP_Periph: your own node
 AP_Periph is ArduPilot firmware that turns an STM32 board (your own or an off-the-shelf one: GPS modules, "CAN adapters") into a DroneCAN node. It uses the same hwdef as flight controllers, and the node runs ArduPilot drivers: GPS, compass, baro, rangefinders, airspeed, LEDs, up to an ESC bridge from CAN to PWM/DShot (the node receives ESC commands from the bus and outputs them to ordinary ESCs). This is the path when you need a CAN sensor that you cannot buy.

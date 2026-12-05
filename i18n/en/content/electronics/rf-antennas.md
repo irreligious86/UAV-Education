@@ -18,7 +18,7 @@ related:
 next:
   - rf-link-budget
 source: content/electronics/rf-antennas.md
-source_hash: 2180d478457e
+source_hash: 18ecce6df5a9
 ---
 
 ## summary
@@ -50,7 +50,7 @@ The conclusion: at range the dipole works perfectly, and the null happens close 
 
 ### Polarization
 - **Linear** (dipole, "T", monopole): the field oscillates in one plane. The receiving antenna must be in the same plane: a 90° rotation in theory gives unlimited loss (cos² 90° = 0); real antennas give 20–30 dB, and in flight reflections reduce it to 10–20 dB. When the aircraft banks, the polarizations become misaligned.
-- **Circular** (cloverleaf, helical, circularly polarized patch): the field rotates, right-hand (RHCP) or left-hand (LHCP). Antenna orientation hardly matters; reflections reverse the direction of rotation and are attenuated (less multipath, cleaner video). You pay ~3 dB when a linear antenna receives circular polarization and vice versa. RHCP↔LHCP costs 15–20 dB: do not mix them.
+- **Circular** (cloverleaf, helical, circularly polarized patch): the field rotates, right-hand (RHCP) or left-hand (LHCP). Antenna orientation hardly matters; reflections reverse the direction of rotation and are attenuated (less multipath, cleaner video). You pay ~3 dB when a linear antenna receives circular polarization and vice versa. RHCP↔LHCP costs 15–20 dB or more (in theory unlimited; the real figure depends on the antennas' axial ratio — a course estimate): do not mix them.
 - For 5.8 GHz video, circular at both ends; for 900 MHz/2.4 GHz RC, linear dipoles mounted orthogonally.
 - The video antenna type for the job (a course guideline): on the aircraft, an omnidirectional circular one (cloverleaf, pagoda, lollipop): the aircraft spins around, and a narrow beam would keep losing the receiver; a stubby (shortened) one on whoops and wherever the antenna gets hit often, at the cost of gain. On the goggles, an omni plus a directional patch if the flight stays in one sector (beamwidth: see "Ground antennas and trackers" below). Check by flying a circle at the working distance: there should be no picture dropouts in any one direction.
 
@@ -62,7 +62,7 @@ SWR shows what share of the power reflects from the antenna back into the transm
 - Receiver: two antennas at 90°, away from the VTX and power wires; tail-mounted "whiskers" down and back at 45°.
 - Video: the antenna on top or underneath so that no frame or battery is between it and the ground/pilot; when flying far and low, underneath.
 - GPS: on top, the ceramic patch horizontal, with a ground plane underneath.
-- Keep the pigtail cable as short as possible: thin RG178 coax loses ~1 dB per 30 cm at 5.8 GHz.
+- Keep the pigtail cable as short as possible: thin RG178 coax loses ~1 dB per 30 cm at 5.8 GHz (L-com RG178 datasheet: 2.57 dB/m at 3 GHz; scaled as √f, about 3.6 dB/m at 5.8 GHz).
 
 ### Connectors: the quiet cause of a "bad antenna"
 SMA and RP-SMA look the same, but one has the pin in the plug and the other in the jack: "it screwed on" does not mean "it connected", and the center contact may not touch. U.FL/IPEX is rated for tens of mating cycles and comes off from vibration unless secured: a drop of glue or heat-shrink on the cable. MMCX holds better, but also needs cable strain relief.

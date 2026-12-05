@@ -29,7 +29,7 @@ related:
 next:
   - bf-setup-scratch
 source: content/foundation/f-micro-whoop.md
-source_hash: f60ad75f3c42
+source_hash: accd5d5fd344
 ---
 
 ## summary
@@ -83,7 +83,7 @@ The answer to “BT2.0 or PH2.0”: get BT2.0 or A30 and do not mix standards wi
 - Parallel chargers with 4–6 ports and a separate channel per cell. The simple and safe option, current usually up to 1 A per port.
 - Series charging boards: 4–6 1S cells are connected into a 4S–6S “pack” with a balance connector, and an ordinary balance charger charges them. Fast, but the cells must be of the same capacity and in the same condition, and the charger must support LiHV. An empty slot without a jumper means an open circuit or the wrong cell count. Check that the charger has detected as many S as there are cells inserted.
 
-A 1C current (300 mA for 300 mAh) is a safe reference point. The remaining LiPo rules are in `f-power` and `f-safety`.
+A 1C current (300 mA for 300 mAh) is a safe reference point (Gens Ace: up to 2C allowed, 0.5–1C recommended for service life, `f-power`; for a specific cell — its maker's figure). The remaining LiPo rules are in `f-power` and `f-safety`.
 
 ### The “5-in-1” AIO: what is on the board and what you pay for it
 A whoop board combines the flight controller, four ESCs, the receiver and an analog transmitter (FC + ESC + RX + VTX; the OSD or the current sensor is counted as the separate fifth element). It weighs 3–5 g versus 15–20 g for a 20×20 stack. The answer to “stack or AIO”: up to 3" there is almost no choice — AIO; from 5" up — a stack, because it can be repaired part by part and the currents there are higher.

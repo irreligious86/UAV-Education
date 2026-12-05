@@ -20,7 +20,7 @@ related:
 next:
   - ap-plane-tuning
 source: content/design/aero-stability.md
-source_hash: 19683d1813ec
+source_hash: 3436ccbdfec0
 ---
 
 ## summary
@@ -66,8 +66,8 @@ The drag polar: C_D = C_D0 + k·C_L², k = 1/(π·e·AR). C_D0 is the parasite d
 {{diagram:chart-stability-polar|For 2.7 kg and C_D0 0.040 the maximum L/D of 11.3 is at 10.8 m/s, and the minimum power speed (8.2 m/s) lies below the 9.4 m/s stall: endurance is limited by AIRSPEED_MIN, not by the polar. The L/D peak is flat: 12 m/s costs only 2.3 % more energy per kilometer.}}
 
 ### What a wrong CG does in flight and in the log
-- **Aft CG (SM < 5 %)**: the airplane is "twitchy", overshoots in pitch, holds speed poorly, tends to tip stalls and spins; AUTOTUNE produces small gains. At SM < 0, after the launch the nose pitches up and the elevator hits its stop.
-- **Forward CG (SM > 20 %)**: it needs constant up elevator, trim drag grows, there is not enough elevator to flare on landing, and the airplane is reluctant to leave the ground.
+- **Aft CG (SM < 5 %; this edge and the 20 % below are course guidelines around the 5–15 % band of `aero-wing`; the real limit depends on the airframe)**: the airplane is "twitchy", overshoots in pitch, holds speed poorly, tends to tip stalls and spins; AUTOTUNE produces small gains. At SM < 0, after the launch the nose pitches up and the elevator hits its stop.
+- **Forward CG (SM > 20 %, a course guideline; where the elevator runs out for the flare depends on the airframe — the `PIDP.I` check below shows it)**: it needs constant up elevator, trim drag grows, there is not enough elevator to flare on landing, and the airplane is reluctant to leave the ground.
 - **ArduPlane**: the CG documentation suggests looking at the pitch integrator `PIDP.I` after the first flight. Consistently above zero means the airplane needed up elevator (nose heavy, or the elevator trim is wrong); below zero means it is tail heavy. Also look at `CTUN.Pitch` against `CTUN.NavPitch` (oscillation means a small margin) and at the elevator output in `RCOU` against `SERVOn_TRIM`. `SERVO_AUTO_TRIM = 1` adjusts the servo trims in flight, but no more than 20 % away from center, and `PTCH_TRIM_DEG` sets the pitch angle of level flight. Both parameters fix the trim, not the CG.
 - **INAV**: `fw_level_pitch_trim` (degrees) is the level-flight pitch in self-leveling modes, `feature FW_AUTOTRIM` auto-trims the servo midpoints. The sign is the same: a persistent nonzero pitch I term in Blackbox.
 

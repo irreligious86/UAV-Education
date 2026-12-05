@@ -19,7 +19,7 @@ related:
 next:
   - eng-method-101
 source: content/foundation/f-components-choice.md
-source_hash: 45088caf71fb
+source_hash: b62c5a172c97
 ---
 
 ## summary
@@ -83,7 +83,7 @@ A table: part, mass, price. Result: takeoff mass → T/W from the motor table �
 ### Trade-offs
 - **Price vs mass**: cheap components are heavier; mass is flight time and current.
 - **Repairability**: an aircraft built from small, available parts lives longer than an exotic one.
-- **Margin**: 20% on current and thrust pays for itself on the first windy day.
+- **Margin**: 30 % on ESC current (ESC ≥ 1.3 × the motor's I_max, a course guideline, Step 5) and at least 20 % to maximum thrust in the heaviest mode (a course guideline, `f-mechanics`) pay for themselves on the first windy day.
 - **Availability**: a part that is out of stock six months later is a problem at the first repair.
 
 The calculator below computes T/W, hover current and flight time from your numbers — use it in step 6.
@@ -113,7 +113,7 @@ Two options (for example, 7" Li-Ion vs 7" LiPo; or a 10" quad vs a 7" with less 
 The calculator's default values: mass 1400 g, 4 motors with 1200 g of maximum thrust each, 6.5 g/W in hover, 6S 4000 mAh, electronics 0.8 A.
 - T/W = 4 · 1200 / 1400 = 3.43, hover throttle ≈ 1 / 3.43 ≈ 29 % — in the linear “thrust ∝ throttle” approximation; thrust grows faster than throttle (T ∝ n²), so the real hover throttle is higher: with the `MOT_THST_EXPO = 0.65` curve — about 45 %.
 - Motor power in hover: 1400 g / 6.5 g/W ≈ 215 W; current 215 / (6 · 3.7) + 0.8 ≈ 10.5 A.
-- Hover on 80 % of the capacity: 4 · 0.8 / 10.5 · 60 ≈ 18 minutes. In flight with maneuvers and wind — 20–40 % less.
+- Hover on 80 % of the capacity: 4 · 0.8 / 10.5 · 60 ≈ 18 minutes. In flight with maneuvers and wind — 20–40 % less (a course guideline; it depends on the flying style and the wind: the real figure comes from the average current in your log, `f-power`).
 - Added 400 g of cargo (1800 g): T/W 2.67, throttle ≈ 54 % on the same curve (38 % — in the linear approximation; the calculator shows exactly that, i.e. the fraction of thrust, not the throttle), current 13.3 A, hover ≈ 14.5 minutes. That is the price of every gram in minutes of flight; 54 % is already the cargo band, and there is little margin left to the 65–71 % limit (T/W 2).
 
 ### What to write down and how to check yourself

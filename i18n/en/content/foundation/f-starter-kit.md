@@ -24,7 +24,7 @@ related:
 next:
   - f-components-choice
 source: content/foundation/f-starter-kit.md
-source_hash: 2fa3a320c768
+source_hash: ffb118b5a9be
 ---
 
 ## summary
@@ -93,7 +93,7 @@ The DJI matrix (the O4 specification on dji.com, opened 2026-11-18):
 Traps:
 
 - **The DJI radio is tied to the goggles generation** (RC 3 ↔ Goggles 3/N3, RC 2 ↔ Goggles 2/Integra) and requires the S.Bus protocol on the flight controller. With an EdgeTX radio you need a separate ELRS receiver — that is what almost everyone does.
-- **The O4 (small)** is powered only from a 5 V BEC ≥ 10 W; it does not run directly from 4S–6S. Power and heat — `bf-hd-osd-video`.
+- **The O4 (small)** takes 3.7–13.2 V (DJI O4 Air Unit specs, the table above): 2S–3S directly or a 5 V BEC rated ≥ 10 W (a course guideline: about 6 W at 700 mW, `f-micro-whoop`, plus margin); on 1S a step-up BEC; it does not run directly from 4S–6S. Power and heat — `bf-hd-osd-video`.
 - **The N3 has no IPD or diopter adjustment**, but prescription glasses fit under them. The Goggles 3 have an IPD of 56–72 mm and from −6 to +2 D. Try them on before buying.
 - **Analog goggles:** a “box” is one screen, cheap, usable with prescription glasses; binoculars are two screens, and IPD and focus matter. Diversity (two receivers) noticeably improves the picture.
 - **USA.** Since December 22, 2025, new foreign models of drones and components do not receive FCC authorization; previously approved ones are sold, what has been bought remains legal, and exemptions are in effect until January 1, 2027. Details and links — `f-regulations`, section “FCC Covered List”. Before buying in the USA, check whether the model is on sale and whether spare parts are available for it.
@@ -173,7 +173,7 @@ Oscar Liang's ready-made bundles (October 2026) give the same orders of magnitud
 - **Radio:** the gimbals return to center, the values on the calibration screen do not jitter; all the switches; which built-in module (ELRS or CC2500); the MCU (STM32F2 — EdgeTX 2.11 only); USB is detected by the PC as a joystick; the battery bay contacts.
 - **Goggles:** dead pixels, lens scratches, the fan, the antenna connectors, the power cable. DJI — power them on and link them with your own or the seller's air unit when buying; check the generation against the matrix above.
 - **Aircraft:** cracks in the arms, play and grinding in the bearings, a burnt smell at the ESC, the flight controller is detected over USB and returns `diff all`, the receiver type and version, the video transmitter warms up and gives a picture.
-- **Do not buy used batteries.** If you get them as part of a kit: no puffing, cell spread at rest within 0.03–0.05 V, and charge them one at a time under watch right away.
+- **Do not buy used batteries.** If you get them as part of a kit: no puffing, cell spread at rest within 0.03–0.05 V (a course guideline, `f-power`: from 0.03 V — watch it, above 0.05 V — retire it), and charge them one at a time under watch right away.
 - **Charger:** compare the cell voltage readings with a multimeter.
 
 ### 250 g and the rules

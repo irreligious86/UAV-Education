@@ -22,7 +22,7 @@ related:
 next:
   - el-emi
 source: content/electronics/el-measure.md
-source_hash: b9e7e660d45c
+source_hash: 0fa997111124
 ---
 
 ## summary
@@ -104,7 +104,7 @@ A DShot frame is 16 bits: 11 throttle bits, 1 telemetry bit, 4 CRC bits. Each bi
 {{diagram:dshot600-pulse-train|Frame 0x82C6 over time: the bit is carried by the pulse width; a "1" stays high for ~75 % of the bit, a "0" for ~37 %, and the 16 bits of DShot600 take ≈ 27 µs.}}
 
 ### Logic analyzer
-Records digital levels on many channels and decodes protocols. A cheap 8-channel 24 MHz unit with software such as PulseView/sigrok is enough for UART up to 1 Mbaud, I2C at 400 kHz, SPI up to a few MHz and DShot600 (you need ≥ 4–5 samples per bit, preferably 12–24 MHz).
+Records digital levels on many channels and decodes protocols. A cheap 8-channel 24 MHz unit with software such as PulseView/sigrok is enough for UART up to 1 Mbaud, I2C at 400 kHz, SPI up to a few MHz and DShot600 (you need ≥ 4–5 samples per bit (a course guideline: enough to tell a 37 % pulse from a 75 % one), preferably 12–24 MHz).
 
 - **UART**: connect to the TX line and GND, set the baud rate (115200 for MSP, 420000 for CRSF!), and the decoder shows the bytes. What you can see: the wrong baud rate (garbage), inversion (SBUS is an inverted UART at 100000 8E2).
 - **I2C**: SDA and SCL; the decoder shows addresses and ACK/NACK. A NACK on the address means the sensor is absent or has a different address; no pull-up means the lines do not go high.
