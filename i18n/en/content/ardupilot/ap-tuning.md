@@ -20,7 +20,7 @@ related:
 next:
   - ap-safety-fs
 source: content/ardupilot/ap-tuning.md
-source_hash: eebf33d16ce7
+source_hash: a54b86288e16
 ---
 
 ## summary
@@ -63,6 +63,16 @@ What it does: in AltHold or Loiter it commands a series of short twitches on one
 - **If you get it wrong here:** you lowered the low-pass filter instead of adding a notch → the delay ate the phase margin → oscillation at the same P (`ctl-theory`). You ran AutoTune without a notch → noise in the D term → an aborted tune or D stuck at `AUTOTUNE_MIN_D` × (1 − `AUTOTUNE_GMBK`), hot motors; you can see it in `ATUN` and `PIDR` (`ap-logs`).
 
 ## practice
+> **Lab card**
+> - **Goal:** tune a copter: AutoTune in SITL with two `AUTOTUNE_AGGR` values, a notch from spectra, a manual tune and a field AutoTune with a before/after comparison
+> - **Equipment and software:** SITL (`sim_vehicle.py -v ArduCopter -f quad`); a copter with 10" props, an AutoTune switch (`RCx_OPTION = 17`), the batch sampler, ESC telemetry if available
+> - **Input data:** starting parameters for 10" props; `AUTOTUNE_AXES = 1`, `AUTOTUNE_AGGR = 0.05`; `INS_LOG_BAT_MASK = 1`
+> - **Steps:** 1 — SITL (AutoTune on roll twice), 2 — field (notch from hover spectra), 3 — field (QuikTune or manual), 4 — field (AutoTune)
+> - **Expected result:** `ATC_RAT_RLL_P/I/D` and `ATC_ANG_RLL_P` before and after; frequency, peak in dB before and after, `INS_HNTCH_MODE`; oscillation onset value and the chosen one; maximum overshoot before and after
+> - **Pass criteria:** D lower with 0.05; peak lower after the notch; chosen value 20–30% below the onset; `RATE.R` follows `RATE.RDes` without oscillation and with no more than 10–15% overshoot; in full in the self-check at the end
+> - **Typical errors:** gains unchanged after AutoTune — not landed and disarmed with the switch on; peak remains — frame resonance or a harmonic outside `INS_HNTCH_HMNCS`; AutoTune won't start or "Failed to level" — wind, vibration, poor initial tune
+> - **Safety:** nobody within 15 m (30 m for 7″+); manual — steps up to 10 %, 5–10 m, land on oscillation; AutoTune — wind < 3 m/s, from 20 m, one axis per flight; abort — AutoTune switch low, land in AltHold
+
 ### Step 1. SITL
 `sim_vehicle.py -v ArduCopter -f quad`: set the starting parameters for 10" props, run AutoTune on roll (`AUTOTUNE_AXES = 1`) in AltHold; look at `ATUN` in the log and at the final `ATC_RAT_RLL_*`. Repeat with `AUTOTUNE_AGGR = 0.05` and compare.
 

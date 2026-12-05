@@ -16,7 +16,7 @@ related:
 next:
   - ap-lua
 source: content/ardupilot/ap-logs.md
-source_hash: 221a6f84498a
+source_hash: f6ea336dbf94
 ---
 
 ## summary
@@ -139,6 +139,16 @@ Apply suggested changes one at a time, with a log before and after. Never load a
 - **If you get it wrong here:** you started the analysis with navigation and skipped `VIBE` → you are fixing GPS and the EKF when the cause is mechanical (`f-frame-mech`). You did not enable batch sampling and Fast Attitude before tuning → `PIDx` at 10 Hz and no spectrum → the notch and D are set blind (`ap-tuning`).
 
 ## practice
+> **Lab card**
+> - **Goal:** compute vibration and clipping from a log with a DFReader script, find and analyse a motor failure in SITL, and repeat the analysis on a real hover log
+> - **Equipment and software:** SITL, Python with pymavlink, the lesson's script (`python vibe_report.py 00000012.BIN`)
+> - **Input data:** a SITL log from the `logs/` folder; a motor failure set by `SIM_ENGINE_FAIL` and `SIM_ENGINE_MUL` (0.5–0.6 or a hexa/octa); a real hover log
+> - **Steps:** lab 1–4 — SITL (mission with a failure on a switch, log, failure moment from `RCIN`, five-line analysis); real log — the same analysis on an existing hover log
+> - **Expected result:** `VIBE` median and p95 for three axes and clipping; every `ERR` decoded; time to stabilization and maximum roll deviation; the five-line analysis next to the log; `CTUN.ThH` against `MOT_THST_HOVER`, sag in `BAT`
+> - **Pass criteria:** in SITL a few m/s² and 0 clipping events; every `ERR` decoded; failure found from `PARM`/`RCIN` with `ATT.DesRoll`/`ATT.Roll` diverging and `RCOU` spreading; five items in the analysis; in full in the self-check at the end
+> - **Typical errors:** in SITL the median is tens of m/s² or clipping is nonzero — the script reads the wrong field or IMU; the quad crashed — a complete failure was set (`SIM_ENGINE_MUL = 0`); log ends in the air — board power lost
+> - **Safety:** no hardware (SITL and existing logs) — no physical risk
+
 ### Script: vibration and clipping from a log
 ```python
 import sys

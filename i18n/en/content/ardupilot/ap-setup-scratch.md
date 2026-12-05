@@ -24,7 +24,7 @@ related:
 next:
   - ap-tuning
 source: content/ardupilot/ap-setup-scratch.md
-source_hash: 68dc5999be44
+source_hash: 6fee2b769211
 ---
 
 ## summary
@@ -136,6 +136,16 @@ Self-check: from the message text you find the table row and the bit; if there i
 - **If you get it wrong here:** you fit the current scale with a wrong zero → the sensor is correct at one point → the consumed mAh are wrong → the `BATT_LOW_MAH` failsafe triggers at the wrong time (`ap-safety-fs`). A poor compass calibration → "EKF variance" at arming and in Loiter (`ap-ekf`).
 
 ## practice
+> **Lab card**
+> - **Goal:** set up a copter from scratch, first in SITL and then on hardware: backup, frame, ports, receiver, motor protocol and order, idle, battery monitor, modes, arming, failsafe, hover and log
+> - **Equipment and software:** SITL ArduCopter (the `-f X` frame), Mission Planner or QGC, pymavlink; for hardware — a board with `arducopter_with_bl.hex`, an ELRS receiver, DShot or PWM ESCs, a 6S battery, a multimeter, a clamp meter
+> - **Input data:** the full parameter list at the first connection (`00_defaults.param`); SITL parameters from `copter.parm`; the SITL battery sensor model
+> - **Steps:** 1–17 — SITL (1–14 setup, 15 hover, 16 tune — hardware only, 17 log); moving to hardware: 1–10 — bench without props, 11–14 — field (preflight check, first hover, first tune, log)
+> - **Expected result:** `00_defaults.param` and `01_after_setup.param` compared; the Motor Test table; the `BATT_VOLT_MULT` calculation and check; three arming refusals; a log with failsafes and `MOT_THST_HOVER`
+> - **Pass criteria:** A→1, B→4, C→2, D→3; three arming refusals with the output texts; `ERR Subsys=5` and `Subsys=6` with RTL; `MOT_THST_HOVER` 0.2–0.5; hardware `VIBE` p95 < 30 m/s², < 0.02 V per cell, mAh within 5 %; in full in the self-check at the end
+> - **Typical errors:** jerk or spin at liftoff — a motor in the wrong position or direction; `SIM_RC_FAIL = 1` ignored in SITL — an RC override counts as live RC; descent in AltHold — throttle below the deadband (override timed out)
+> - **Safety:** props off until item 11; nobody within 15 m (30 m for 7″+), wind < 5 m/s; jerk or spin — zero throttle, disarm; oscillation — land; toilet bowling — AltHold, land; no mode change in 2 s — transmitter on, Loiter
+
 Starting SITL for the whole section (module ap-sitl explains the installation). The frame `-f X` is Quad X; `-f quad` gives Plus (`FRAME_TYPE = 0`), so do not mix them up.
 
 ```bash

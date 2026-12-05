@@ -28,7 +28,7 @@ related:
 next:
   - ap-osd-video
 source: content/ardupilot/ap-notify.md
-source_hash: 8601ace304cf
+source_hash: e600ac645e40
 ---
 
 ## summary
@@ -264,6 +264,16 @@ A comparison of the `libraries/AP_Notify` directories and the metadata files of 
 - **If you get it wrong here:** a strip in one group with a servo disables the servo, and `PreArm … on disabled channel` blocks arming (`ap-outputs`); a strip with no power budget pulls the 5 V rail down and the receiver or GPS reboots (`el-power-design`); flashing yellow taken for "no GPS" is a missed failsafe (`ap-safety-fs`); relying on motor beeps after a lost link leaves the vehicle silent in the grass.
 
 ## practice
+> **Lab card**
+> - **Goal:** build and decode the `NTF_LED_TYPES` and `NTF_BUZZ_TYPES` masks, read LED patterns, choose an output and size the BEC for a NeoPixel strip, find three mistakes in a file, then check on hardware
+> - **Equipment and software:** calculation without a flight controller or simulator, with the tables from the theory; for hardware — a flight controller with a WS2812B strip, a BEC, a multimeter, the main battery
+> - **Input data:** the training parameter file; MatekH743 timer groups from `ap-outputs`; a 2 A BEC with other loads of 0.9 A; motors on DShot600
+> - **Steps:** 1–4 — calculation on paper (masks, patterns, strip, three mistakes); moving to hardware: 1–6 — bench without props with the main battery
+> - **Expected result:** mask values and decodings; state and action for six patterns and descriptions of four reverse ones; output, parameters, LED count, current; three mistakes
+> - **Pass criteria:** 257, 97, 263169, 3, 7; output 13 and function 120; 7 LEDs, 2.07 A for 8, 2.43 A for 12; current 0.159 A (±0.002 A); mistakes `NTF_LED_LEN`, `NTF_LED_OVERRIDE`, `NTF_BUZZ_TYPES`; in full in the self-check at the end
+> - **Typical errors:** strip as 256 or 8 — bit 0 forgotten or bit number written instead of weight; blinking taken for "armed" — blinking means disarmed; 22 LEDs — other loads and the 1.5 margin ignored; 0.32 A — byte 127 ignored
+> - **Safety:** calculation — no physical risk; on hardware props off for the whole check; with the main battery the arming switch off, throttle at zero; strip powered from the step 3 BEC; strip in a motor timer group — do not take off
+
 The lab is a calculation exercise: you need neither a flight controller nor a simulator, and no firmware was built or run for this work. All parameter files below are a training example assembled by hand; they are not an export from a real vehicle. Every answer follows from the tables of the theory.
 
 ### Step 1. The `NTF_LED_TYPES` and `NTF_BUZZ_TYPES` masks

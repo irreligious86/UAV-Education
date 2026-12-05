@@ -28,7 +28,7 @@ related:
 next:
   - per-mapping
 source: content/ardupilot/ap-payload.md
-source_hash: 6aabd948cef6
+source_hash: 4441b8a9b163
 ---
 
 ## summary
@@ -271,6 +271,16 @@ The `CAM1_*`, `MNT1_*`, `GRIP_*` and `WINCH_*` names, their defaults and the `mo
 - **If you get it wrong here:** `RELAYn_FUNCTION = 1` instead of 4 gives a full set of `CAM` records in the log and an empty memory card, which you find out at home in `per-mapping`; type 1 on a gimbal with its own controller tilts the horizon by twice the angle; bit 5 of `FS_OPTIONS` or a forgotten `BRD_SAFETY_MASK` lets the payload go on a failsafe or in the parking area (`ap-safety-fs`).
 
 ## practice
+> **Lab card**
+> - **Goal:** calculate the servo gimbal pulse and distance-triggered survey parameters with the georeferencing error, plan outputs and a mission for a camera, gimbal and gripper, find three mistakes, then check on hardware
+> - **Equipment and software:** calculation without a flight controller, simulator or hardware; for hardware — a vehicle with a servo gimbal, a camera with a hot shoe, a servo gripper, a separate BEC, a transmitter
+> - **Input data:** the step 1 gimbal parameters; survey data from `per-mapping` (100 m, 180 × 120 m footprint, 80 % overlap, 12 m/s); MatekH743 groups from `ap-outputs`; the step 4 training file
+> - **Steps:** 1–4 — calculation on paper (gimbal, distance triggering, plan and mission, three mistakes); moving to hardware: 1–6 — bench without props, 7 — field (first release)
+> - **Expected result:** pulses and the angle; picture spacing, picture count, intervals and georeferencing errors; output plan, mask, mission; three mistakes
+> - **Pass criteria:** 1100, 1754, 1427, 1572, 1900, 1500, 1900 µs (±1), −35°; 24 m, 25 and 26 pictures, 77.5 %, 2.88 m; mask 16368, 128 for the gimbal; exactly three mistakes; in full in the self-check at the end
+> - **Typical errors:** 1500 for 0° — calculated from `SERVO8_TRIM`; 1755 and 1573 — the fraction rounded, the firmware truncates; 96 m — overlap taken instead of its complement; `DO_GRIPPER` before the release point — executes at the start of the flight toward it
+> - **Safety:** calculation — no physical risk; on hardware props off, no payload until items 1–4; release from 2–3 m over soft ground after a 10 s hover, nobody within 15 m (30 m for 7″+) or below; failure — land, no retry
+
 The lab is a calculation exercise: you need no flight controller, simulator or hardware. The parameter files below are a training example assembled by hand; they are not an export from a real vehicle. Every answer follows from the formulas and tables of the theory.
 
 ### Step 1. Servo gimbal: angle to microseconds

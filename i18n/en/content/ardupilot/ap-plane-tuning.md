@@ -19,7 +19,7 @@ related:
 next:
   - ap-safety-fs
 source: content/ardupilot/ap-plane-tuning.md
-source_hash: 186a5ee5b8df
+source_hash: 649351f9b48e
 ---
 
 ## summary
@@ -97,6 +97,16 @@ Roll and pitch: `FW_RR_*`, `FW_PR_*`, and the fixed-wing autotune; TECS: `FW_T_*
 - **If you get it wrong here:** you tuned TECS or L1 before roll and pitch → in a mission "TECS oscillates in altitude" and "L1 weaves", although the cause is in the inner loops (`ap-missions`). `TECS_CLMB_MAX` was measured on a fresh battery → at the end of the flight the plane hits `THR_MAX` and loses airspeed toward `AIRSPEED_MIN`, that is, toward a stall (`aero-wing`).
 
 ## practice
+> **Lab card**
+> - **Goal:** tune a plane: AUTOTUNE of roll and pitch, TECS from five FBWA measurements, choose `NAVL1_PERIOD` from the crosstrack error, and the landing in SITL
+> - **Equipment and software:** SITL (`sim_vehicle.py -v ArduPlane --map --console`); a plane after `ap-setup-plane` for the field; logs `PIDR`, `PIDP`, `TECS`, `NTUN`
+> - **Input data:** the standard SITL mission; starting `RLL2SRV_TCONST`, `PTCH2SRV_TCONST`, `NAVL1_PERIOD`, `TECS_*`; `AUTOTUNE_LEVEL = 6`; a rectangular mission
+> - **Steps:** 1 — SITL (surfaces, starting values), 2 — SITL or field (AUTOTUNE), 3 — field (five TECS tests in FBWA, then AUTO), 4 — field (L1, three periods), 5 — SITL (landing)
+> - **Expected result:** `RLL_RATE_*`/`PTCH_RATE_*` before and after; measured throttle, climb and sink rates and what was changed; the `NTUN` XT plot; vertical speed at touchdown and ground roll
+> - **Pass criteria:** error e in `PIDR`/`PIDP` went down (under 10% difference — the tune changed nothing); on a 50 m climb throttle around 80% of `THR_MAX`, pitch 5° below the limit, altitude within ~10 m; in full in the self-check at the end
+> - **Typical errors:** sluggish turns overshooting the track — period too long, `NAVL1_PERIOD` −5; weaving after a turn — too short, +1…2; airspeed lost in a climb — `TECS_CLMB_MAX` too high; altitude oscillation — check pitch first
+> - **Safety:** 50 m or more, wind ≤ 5 m/s, line of sight, nobody within 30 m of the path; AUTO only after AUTOTUNE and switch RTL; over 30 m off track, below 30 m or below `AIRSPEED_MIN` — FBWA, home by hand
+
 ### Step 1. SITL plane
 `sim_vehicle.py -v ArduPlane --map --console`. Take off in AUTO with the standard mission, switch to FBWA, and check that the surfaces move the right way (in SITL, from the `RCOU` plot). Record the starting `RLL2SRV_TCONST`, `PTCH2SRV_TCONST`, `NAVL1_PERIOD`, and `TECS_*`.
 

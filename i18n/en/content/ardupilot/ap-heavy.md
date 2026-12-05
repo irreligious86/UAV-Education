@@ -16,7 +16,7 @@ related:
 next:
   - ap-quadplane
 source: content/ardupilot/ap-heavy.md
-source_hash: 150ce3c4534d
+source_hash: e82b2f2c0e2e
 ---
 
 ## summary
@@ -77,6 +77,16 @@ Verification: in hover with a full payload the magnitude of the `MAG` field chan
 - **If you get it wrong here:** unbalanced large props → low-frequency vibration → rising `VIBE` and clipping → the EKF drifts and the vehicle loses altitude (`ap-logs`, `ap-ekf`). An overloaded vehicle → higher hover throttle → no margin left for a motor failure; you check that with the failure test before flying with a payload (`ap-lua`).
 
 ## practice
+> **Lab card**
+> - **Goal:** set up a heavy OctaQuad X: a motor failure in SITL, frame and Motor Test with props off, T/W with the coaxial correction, first flights with log analysis, AutoTune and the motor failure test
+> - **Equipment and software:** SITL with the `octa-quad` frame; an OctaQuad X octocopter, Motor Test, Initial Tune Parameter, a transmitter with an arming switch, `motor_failure_test.lua`
+> - **Input data:** `FRAME_CLASS = 4`, `FRAME_TYPE = 1`; prop size and cell count; the module's example — 8 motors at 3000 g, 9 kg
+> - **Steps:** 1 — SITL (takeoff, LOITER, RTL, motor failure); 2 — bench without props (frame, Motor Test, ESCs, Initial Tune, failsafe); 3 — field (hover, log, AutoTune, failure test)
+> - **Expected result:** maximum roll and `RCOU` before and after the failure; a "letter → motor → direction → OK" table; T/W with a loss of about 15%; vibration, hover throttle, sag, hover current against the calculation
+> - **Pass criteria:** the octo holds position in SITL; no empty rows in the table; ≈ 20.4 kg and T/W ≈ 2.3 for the example; `VIBE` median below 30 m/s², clipping 0, hover throttle below 0.5; in full in the self-check at the end
+> - **Typical errors:** T/W ≈ 2.7 — coaxial correction forgotten (24 kg instead of 20.4); hover throttle above 0.5 — small thrust margin, recheck T/W; constant yaw rotation — a tilted motor or different props in the pairs
+> - **Safety:** props off for Motor Test, ESCs and the bench failsafe; nobody within 30 m, hover 60 s at 2–3 m, jerk or oscillation — zero throttle; failure test from 20 m: roll over 20° or 5 m lost — Scripting1 low, land
+
 ### Step 1. SITL first
 ```
 sim_vehicle.py -v ArduCopter -f octa-quad --console --map

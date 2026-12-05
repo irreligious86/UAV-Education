@@ -1,0 +1,578 @@
+{
+ "aero-wing": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** рассчитать крыло (S, САХ, нагрузка, V_s, крейсер, вираж), найти ЦТ, прогнать формулы ArduPlane скриптом, обосновать параметры и сверить V_s с полётом",
+   "> - **Оборудование и ПО:** Python 3 (`wing_lab.py`), калькулятор нейтральной точки; для поля — крыло с датчиком скорости или GPS, логи `TECS`, `ARSP`, `CTUN.NavPitch`",
+   "> - **Исходные данные:** размах, корневая и концевая хорды, стреловидность и масса своего крыла; пример модуля — 0.4 м², 2 кг, C_Lmax 1.1",
+   "> - **Шаги:** 1–2 — бумага (расчёт крыла, ЦТ), 3 — расчёт скриптом, 4 — бумага (параметры), 5 — поле (начало сваливания в FBWA, тест пикированием)",
+   "> - **Ожидаемый результат:** таблица расчёта; точка ЦТ с запасом 10% САХ; измеренная и расчётная скорость сваливания; строка обоснования для каждого параметра скорости и TECS",
+   "> - **Критерии зачёта:** на примере ≈ 8.5, 12 и 10.1 м/с; полёт отличается от расчёта не больше чем на 10–20%; `AIRSPEED_MIN` не ниже ~1.2·V_s; скрипт: 8.53, 34.3° при 11 м/с, 11.89 м/с, 2.24 м; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** расхождение заметно больше 20% — ошибка в C_Lmax или в измерении скорости, верить замеру; `AIRSPEED_MIN` равен V_s прямого полёта — в вираже 45° запаса нет; в блоке 3 скрипта 45° при любой скорости — коэффициент перегрузки как cos φ",
+   "> - **Безопасность:** не ниже 50 м над препятствиями, `STALL_PREVENTION` = 1, наблюдатель, никого ближе 30 м от трассы; скорость снижать по 1 м/с; при первом признаке сваливания — газ и ручку от себя; резкое сваливание на крыло — прекратить испытания"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** calculate the wing (S, MAC, loading, V_s, cruise, turn), find the CG, run ArduPlane's formulas in a script, justify the parameters and check V_s against a flight",
+   "> - **Equipment and software:** Python 3 (`wing_lab.py`), a neutral point calculator; for the field — the wing with an airspeed sensor or GPS, logs `TECS`, `ARSP`, `CTUN.NavPitch`",
+   "> - **Input data:** span, root and tip chords, sweep and mass of your wing; the module's example — 0.4 m², 2 kg, C_Lmax 1.1",
+   "> - **Steps:** 1–2 — paper (wing calculation, CG), 3 — calculation by script, 4 — paper (parameters), 5 — field (stall onset in FBWA, dive test)",
+   "> - **Expected result:** the calculation table; the CG point with a 10% MAC margin; measured and calculated stall speed; a line of justification for every airspeed and TECS parameter",
+   "> - **Pass criteria:** ≈ 8.5, 12 and 10.1 m/s on the example; flight differs from the calculation by no more than 10–20%; `AIRSPEED_MIN` no lower than ~1.2·V_s; script: 8.53, 34.3° at 11 m/s, 11.89 m/s, 2.24 m; in full in the self-check at the end",
+   "> - **Typical errors:** difference well above 20% — an error in C_Lmax or the airspeed measurement, trust the measurement; `AIRSPEED_MIN` equal to straight-flight V_s — no margin in a 45° turn; 45° at any airspeed in script block 3 — load factor as cos φ",
+   "> - **Safety:** at least 50 m above obstacles, `STALL_PREVENTION` = 1, a spotter, nobody within 30 m of the path; slow down 1 m/s at a time; first sign of a stall — throttle and stick forward; a sharp wing drop — stop testing"
+  ]
+ },
+ "ap-ahrs-choice": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** показать в SITL, кто активен при загрузке, почему коптер не армится на DCM, как EKF3 ведёт себя при потере GPS, смене набора источников, отказе IMU и без компаса и сколько уходит самолёт без GPS",
+   "> - **Оборудование и ПО:** SITL ArduCopter и ArduPlane 4.7.2, Python с pymavlink, скрипты шагов 1 и 7; для железа — аппарат, наземная станция, при наличии оптический поток или VIO",
+   "> - **Исходные данные:** `flow.parm` для шага 4; `Tools/autotest/models/plane.parm` с `SIM_WIND_SPD 8` и `SIM_WIND_DIR 270` для шага 7",
+   "> - **Шаги:** 1–7 — SITL (загрузка, `AHRS_EKF_TYPE = 0`, потеря GPS, набор 2, отказ IMU, без компаса, самолёт без GPS); переход на железо: 1–2 — стол без пропов, 3 — первый полёт, 4 — самолёт",
+   "> - **Ожидаемый результат:** сообщения и время событий, флаги `EKF_STATUS_REPORT`, пересчёт в σ, время выравнивания курса, ошибка позиции с датчиком скорости и без",
+   "> - **Критерии зачёта:** LAND через 8.1 ± 0.5 с по логу, 0x033f → 0x0025; LOITER 35 с, 0x016f; смена ядра через 0.75 ± 0.3 с, 2.2σ; курс за 4–6 с; 11.5 ± 2 м, 96 ± 10 м; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** фейлсейф не пришёл — `FS_EKF_ACTION = 0` или режим без позиции; в шаге 4 0x0025 и LAND — переключатель не в середине или нет `RC7_OPTION 90`; 0.44σ — забыта нормировка на ворота; одинаковые числа — `ARSPD_USE` без перезапуска",
+   "> - **Безопасность:** SITL — рисков нет; на железе сначала стол без пропов; первый полёт на 5–10 м, AltHold на тумблере, никого ближе 15 м (для 7″+ — 30 м); набор 2 — только над ровной текстурной поверхностью; GPS в воздухе не выключать"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** show in SITL who is active at boot, why a copter will not arm on DCM, how EKF3 behaves on GPS loss, a source set switch, an IMU failure and with no compass, and how far a plane drifts without GPS",
+   "> - **Equipment and software:** SITL ArduCopter and ArduPlane 4.7.2, Python with pymavlink, the step 1 and step 7 scripts; for hardware — a vehicle, a ground station, optical flow or VIO if available",
+   "> - **Input data:** `flow.parm` for step 4; `Tools/autotest/models/plane.parm` with `SIM_WIND_SPD 8` and `SIM_WIND_DIR 270` for step 7",
+   "> - **Steps:** 1–7 — SITL (boot, `AHRS_EKF_TYPE = 0`, GPS loss, set 2, IMU failure, no compass, plane without GPS); moving to hardware: 1–2 — bench without props, 3 — first flight, 4 — plane",
+   "> - **Expected result:** messages and event times, `EKF_STATUS_REPORT` flags, conversion to σ, yaw alignment time, position error with and without an airspeed sensor",
+   "> - **Pass criteria:** LAND after 8.1 ± 0.5 s (log), 0x033f → 0x0025; LOITER 35 s, 0x016f; lane switch 0.75 ± 0.3 s, 2.2σ; yaw in 4–6 s; 11.5 ± 2 m, 96 ± 10 m; in full in the self-check at the end",
+   "> - **Typical errors:** no failsafe — `FS_EKF_ACTION = 0` or a mode without position; 0x0025 and LAND in step 4 — switch not in the middle or `RC7_OPTION 90` missing; 0.44σ — normalization by the gate forgotten; same numbers — `ARSPD_USE` without a restart",
+   "> - **Safety:** SITL — no physical risk; hardware: bench with props off first; first flight at 5–10 m, AltHold on a switch, nobody within 15 m (30 m for 7″+); set 2 only over level textured ground; never switch GPS off in the air"
+  ]
+ },
+ "ap-aux-tune": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** составить хронологию вызовов aux-функций как в `AUXF`, рассчитать значение коэффициента с крутилки и найти три ошибки в раскладке тумблеров, затем проверить раскладку на железе",
+   "> - **Оборудование и ПО:** расчёт без полётника и симулятора по формулам теории; для железа — аппарат, пульт, страница радио наземной станции, лог (`AUXF`, `PTUN`)",
+   "> - **Исходные данные:** учебный файл параметров (`TUNE = 4`, CH6 — крутилка); таблица переключений шага 1 (опрос каждые 100 мс); учебная раскладка шага 3",
+   "> - **Шаги:** 1–3 — расчёт на бумаге (хронология, значение с крутилки, три ошибки); переход на железо: 1–3 — стол без пропов, 4 — висение",
+   "> - **Ожидаемый результат:** список вызовов со временем, функцией и положением; шесть значений `ATC_RAT_RLL_P` и положение для 0.135; три ошибки с исправлениями",
+   "> - **Критерии зачёта:** девять вызовов на 200, 200, 200, 1300, 2300, 3300, 5300, 6300, 7300 мс; 0.25, 0.05, 0.15, 0.2125, 0.10, 0.0875 (±0.0001), 1440 ± 1 мкс; `RC_OPTIONS = 160`, 1316 ± 1 мкс; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** времена 1230, 2250, 3220 — 200 мс прибавлены без округления до метки опроса; 1200 и 1800 мкс сочтены LOW/HIGH — пороги строгие; 0.20 для 1750 мкс — взят диапазон 1000…2000 вместо `RC6_MIN…RC6_MAX`",
+   "> - **Безопасность:** расчёт — рисков нет; на железе пропеллеры сняты до пункта 4; никого ближе 15 м (для 7″+ — 30 м), висение на 2–3 м; при раскачке крутилку в середину и посадка; включение с тумблером арма в HIGH не должно армить"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** build the timeline of aux function calls as in `AUXF`, calculate the gain from the knob and find three errors in a switch layout, then check the layout on hardware",
+   "> - **Equipment and software:** calculation without a flight controller or simulator, with the formulas from the theory; for hardware — a vehicle, a transmitter, the ground station radio page, a log (`AUXF`, `PTUN`)",
+   "> - **Input data:** the training parameter file (`TUNE = 4`, CH6 as the knob); the step 1 switch table (polled every 100 ms); the step 3 training layout",
+   "> - **Steps:** 1–3 — calculation on paper (timeline, value from the knob, three errors); moving to hardware: 1–3 — bench without props, 4 — hover",
+   "> - **Expected result:** the call list with time, function and position; six `ATC_RAT_RLL_P` values and the position for 0.135; three errors with fixes",
+   "> - **Pass criteria:** nine calls at 200, 200, 200, 1300, 2300, 3300, 5300, 6300, 7300 ms; 0.25, 0.05, 0.15, 0.2125, 0.10, 0.0875 (±0.0001), 1440 ± 1 µs; `RC_OPTIONS = 160`, 1316 ± 1 µs; in full in the self-check at the end",
+   "> - **Typical errors:** times 1230, 2250, 3220 — 200 ms added without rounding up to a polling mark; 1200 and 1800 µs taken as LOW/HIGH — the thresholds are strict; 0.20 for 1750 µs — 1000…2000 used instead of `RC6_MIN…RC6_MAX`",
+   "> - **Safety:** calculation — no physical risk; on hardware props off until item 4; nobody within 15 m (30 m for 7″+), hover at 2–3 m; on oscillation knob to the middle and land; power-up with the arming switch in HIGH must not arm"
+  ]
+ },
+ "ap-companion": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** собрать стенд SITL → роутер → компаньон, проверить параметры, управлять GUIDED целями по скорости, измерить остановку по `GUID_TIMEOUT` и перехват пилотом, проверить автомат состояний тестами",
+   "> - **Оборудование и ПО:** ArduCopter 4.7.2 SITL (`-I 8`), MAVProxy 1.8.75 с `--streamrate=-1`, Python с pymavlink; для железа — компаньон на TELEM2 со своим BEC 5 В, пульт с LOITER/RTL",
+   "> - **Исходные данные:** `copter.parm`; скрипт шага 2; стартер `examples/sitl-pymavlink`; полевой скрипт `examples/ap-companion/companion_field.py`",
+   "> - **Шаги:** 1–3 — SITL (стенд, скрипт компаньона, разбор вывода), 4 — тесты на поддельном соединении, 5 — каркас в SITL; переход на железо: 1–2 — стол без пропов, 3 — поле",
+   "> - **Ожидаемый результат:** таблица из 15 параметров; `guided_timeout_trace.csv`; счётчик целей после смены режима; расширения — цель по позиции и геозабор",
+   "> - **Критерии зачёта:** `GUID_TIMEOUT = 3.0`, `SYSID_THISMAV` — None; все ACK = 0; скорость не ниже 1.9 м/с до 3.0 с и ниже 0.2 м/с не позже 5.0 с; после LOITER — 0 целей; оба теста проходят; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** ~4 Гц вместо 10 Гц — MAVProxy запущен без `--streamrate=-1`; аппарат дёргается и зависает — пауза между целями больше `GUID_TIMEOUT` (3 с), держать от 2 Гц; уход по высоте не туда — знак Z (высота 10 м — z = −10)",
+   "> - **Безопасность:** SITL — рисков нет; на столе пропеллеры сняты (при арме моторы на холостом ходу); в поле — пилот, геозабор 50 м и 20 м, никого ближе 15 м (для 7″+ — 30 м), только `examples/ap-companion/companion_field.py`; движение не туда — пилот берёт управление"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** build the SITL → router → companion bench, audit parameters, control GUIDED with velocity targets, measure the `GUID_TIMEOUT` stop and the pilot takeover, and test the state machine",
+   "> - **Equipment and software:** ArduCopter 4.7.2 SITL (`-I 8`), MAVProxy 1.8.75 with `--streamrate=-1`, Python with pymavlink; for hardware — a companion on TELEM2 with its own 5 V BEC, a transmitter with LOITER/RTL",
+   "> - **Input data:** `copter.parm`; the step 2 script; the `examples/sitl-pymavlink` starter; the field script `examples/ap-companion/companion_field.py`",
+   "> - **Steps:** 1–3 — SITL (bench, companion script, reading the output), 4 — tests on a fake connection, 5 — framework in SITL; moving to hardware: 1–2 — bench without props, 3 — field",
+   "> - **Expected result:** the 15-parameter table; `guided_timeout_trace.csv`; the count of targets after the mode change; extensions — position target and geofence",
+   "> - **Pass criteria:** `GUID_TIMEOUT = 3.0`, `SYSID_THISMAV` None; every ACK = 0; speed no lower than 1.9 m/s until 3.0 s and below 0.2 m/s by 5.0 s; 0 targets after LOITER; both tests pass; in full in the self-check at the end",
+   "> - **Typical errors:** ~4 Hz instead of 10 Hz — MAVProxy without `--streamrate=-1`; the vehicle jerks and hovers — pause between targets over `GUID_TIMEOUT` (3 s), keep 2 Hz or higher; wrong way in altitude — Z sign (10 m altitude is z = −10)",
+   "> - **Safety:** SITL — no physical risk; bench with props off (arming spins the motors to idle); field — a pilot, geofence 50 m and 20 m, nobody within 15 m (30 m for 7″+), only `examples/ap-companion/companion_field.py`; wrong-way movement — pilot takes over"
+  ]
+ },
+ "ap-ekf": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** проверить здоровье EKF, ввести в SITL сбой GPS вплоть до EKF-фейлсейфа и сравнить курс от компаса и от GSF",
+   "> - **Оборудование и ПО:** SITL (ArduCopter), Mission Planner или MAVProxy",
+   "> - **Исходные данные:** нет: сбой задаётся параметрами симулятора `SIM_GPS*` (имена — `param show SIM_GPS*`); проверяются `FS_EKF_ACTION` и `EK3_SRC1_YAW` (1 и 8)",
+   "> - **Шаги:** здоровье EKF 1–3 — наземная станция; сбой GPS 1–4 — SITL (взлёт в LOITER на 20 м, сбой, фейлсейф); источники — SITL",
+   "> - **Ожидаемый результат:** `ERR` 11/2 и смещение позиции в `POS` числом; время от начала сбоя до фейлсейфа и действие аппарата; секунды и метры полёта до сходимости курса GSF",
+   "> - **Критерии зачёта:** `ERR` с `Subsys` 11, `ECode` 2 (после восстановления — 0); фейлсейф вызван намеренно (`ERR` подсистемы 17, действие ровно по `FS_EKF_ACTION`); сходимость GSF записана; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** дисперсии выросли, а ничего не произошло — выбрано 1 или 2, а режим не требует позиции (с любого режима садит только 3); курс на земле при `EK3_SRC1_YAW = 8` неопределён — это не ошибка; слепое поднятие `FS_EKF_THRESH`",
+   "> - **Безопасность:** работа без железа (SITL) — рисков нет"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** check EKF health, inject a GPS glitch in SITL up to the EKF failsafe and compare yaw from the compass and from GSF",
+   "> - **Equipment and software:** SITL (ArduCopter), Mission Planner or MAVProxy",
+   "> - **Input data:** none: the glitch is set by the simulator's `SIM_GPS*` parameters (names via `param show SIM_GPS*`); `FS_EKF_ACTION` and `EK3_SRC1_YAW` (1 and 8) are checked",
+   "> - **Steps:** EKF health 1–3 — ground station; GPS glitch 1–4 — SITL (LOITER takeoff to 20 m, glitch, failsafe); sources — SITL",
+   "> - **Expected result:** `ERR` 11/2 and the `POS` deviation as a number; the time from glitch start to the failsafe and what the vehicle did; seconds and meters of flight for GSF yaw to converge",
+   "> - **Pass criteria:** `ERR` with `Subsys` 11, `ECode` 2 (after recovery, 0); failsafe triggered deliberately (`ERR` for subsystem 17, action exactly per `FS_EKF_ACTION`); GSF convergence recorded; in full in the self-check at the end",
+   "> - **Typical errors:** variances rose but nothing happened — 1 or 2 selected and the mode does not require position (only 3 lands from any mode); yaw undefined on the ground with `EK3_SRC1_YAW = 8` — not an error; raising `FS_EKF_THRESH` blindly",
+   "> - **Safety:** no hardware (SITL) — no physical risk"
+  ]
+ },
+ "ap-heavy": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** настроить тяжёлый OctaQuad X: отказ мотора в SITL, рама и Motor Test без пропов, T/W с коаксиальной поправкой, первые полёты с разбором лога, AutoTune и тест отказа мотора",
+   "> - **Оборудование и ПО:** SITL с рамой `octa-quad`; октокоптер OctaQuad X, Motor Test, Initial Tune Parameter, пульт с тумблером арма, `motor_failure_test.lua`",
+   "> - **Исходные данные:** `FRAME_CLASS = 4`, `FRAME_TYPE = 1`; размер пропеллеров и число банок; пример модуля — 8 моторов по 3000 г, 9 кг",
+   "> - **Шаги:** 1 — SITL (взлёт, LOITER, RTL, отказ мотора); 2 — стол без пропов (рама, Motor Test, ESC, Initial Tune, фейлсейф); 3 — поле (висение, лог, AutoTune, тест отказа)",
+   "> - **Ожидаемый результат:** максимальный крен и `RCOU` до и после отказа; таблица «буква → мотор → направление → OK»; T/W с потерей около 15%; вибрации, газ висения, просадка, ток висения против расчёта",
+   "> - **Критерии зачёта:** в SITL октокоптер держит позицию; таблица без пустых строк; для примера ≈ 20.4 кг и T/W ≈ 2.3; медиана `VIBE` ниже 30 м/с², клиппинг 0, газ висения ниже 0.5; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** T/W ≈ 2.7 — забыта коаксиальная поправка (24 кг вместо 20.4); газ висения выше 0.5 — мал запас тяги, пересчитать T/W; постоянное вращение по рысканию — перекошен мотор или разные пропеллеры в парах",
+   "> - **Безопасность:** без пропов — Motor Test, ESC, фейлсейф; никого ближе 30 м, висение 60 с на 2–3 м, рывок или раскачка — газ в ноль; тест отказа от 20 м: крен больше 20° или потеря 5 м — Scripting1 вниз, посадка"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** set up a heavy OctaQuad X: a motor failure in SITL, frame and Motor Test with props off, T/W with the coaxial correction, first flights with log analysis, AutoTune and the motor failure test",
+   "> - **Equipment and software:** SITL with the `octa-quad` frame; an OctaQuad X octocopter, Motor Test, Initial Tune Parameter, a transmitter with an arming switch, `motor_failure_test.lua`",
+   "> - **Input data:** `FRAME_CLASS = 4`, `FRAME_TYPE = 1`; prop size and cell count; the module's example — 8 motors at 3000 g, 9 kg",
+   "> - **Steps:** 1 — SITL (takeoff, LOITER, RTL, motor failure); 2 — bench without props (frame, Motor Test, ESCs, Initial Tune, failsafe); 3 — field (hover, log, AutoTune, failure test)",
+   "> - **Expected result:** maximum roll and `RCOU` before and after the failure; a \"letter → motor → direction → OK\" table; T/W with a loss of about 15%; vibration, hover throttle, sag, hover current against the calculation",
+   "> - **Pass criteria:** the octo holds position in SITL; no empty rows in the table; ≈ 20.4 kg and T/W ≈ 2.3 for the example; `VIBE` median below 30 m/s², clipping 0, hover throttle below 0.5; in full in the self-check at the end",
+   "> - **Typical errors:** T/W ≈ 2.7 — coaxial correction forgotten (24 kg instead of 20.4); hover throttle above 0.5 — small thrust margin, recheck T/W; constant yaw rotation — a tilted motor or different props in the pairs",
+   "> - **Safety:** props off for Motor Test, ESCs and the bench failsafe; nobody within 30 m, hover 60 s at 2–3 m, jerk or oscillation — zero throttle; failure test from 20 m: roll over 20° or 5 m lost — Scripting1 low, land"
+  ]
+ },
+ "ap-intro": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** найти в SITL ключевые параметры рамы, арма и фейлсейфа, сохранить их в файл с датой, сравнить режимы STABILIZE, ALT_HOLD и LOITER и проверить первое висение скриптом по логу",
+   "> - **Оборудование и ПО:** SITL (ArduCopter 4.6.3), наземная станция, `check_lab_log.py --lab hover`; для проверки перед полётом — свой коптер, Motor Test, пульт",
+   "> - **Исходные данные:** SITL с рамой по умолчанию (без `-f`); параметры `FRAME_CLASS`, `FRAME_TYPE`, `ARMING_SKIPCHK` (в SITL — `ARMING_CHECK`), `FS_THR_ENABLE`; лог висения",
+   "> - **Шаги:** первый список 1–4 — SITL (параметры, файл, режимы); проверка перед полётом: 1–4 — стол без пропов (Motor Test, калибровки, фейлсейф: SITL, затем стол, `PreArm`), 5 — поле (висение)",
+   "> - **Ожидаемый результат:** значения четырёх параметров с фразой о каждом; файл `2026-11-09_sitl-quad.param`; что держит каждый режим и сообщение отказа LOITER; вывод `check_lab_log.py --lab hover` рядом с логом",
+   "> - **Критерии зачёта:** файл сохранён до изменений; `FRAME_CLASS = 1`, `FRAME_TYPE = 0`; записи о режимах совпадают с эталоном; `check_lab_log.py --lab hover` проходит все пункты (вибрации p95 < 30, тяга 0.2–0.6, сок < 15%); полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** LOITER «не включается» до фикса GPS — это ожидаемый отказ, а не неисправность; `FRAME_TYPE = 1` — SITL запущен с `-f X`; `PreArm` — читать сообщение и устранять причину, а не отключать проверки",
+   "> - **Безопасность:** пропеллеры сняты для Motor Test, калибровок (ESC — полный газ) и фейлсейфа; первый полёт — никого ближе 15 м (для 7″+ — 30 м), 30 с на 1–2 м; рывок или вращение — газ в ноль и дизарм, раскачка — посадка"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** find the key frame, arming and failsafe parameters in SITL, save them to a dated file, compare STABILIZE, ALT_HOLD and LOITER and check the first hover with a log script",
+   "> - **Equipment and software:** SITL (ArduCopter 4.6.3), a ground station, `check_lab_log.py --lab hover`; for the pre-flight check — your own copter, Motor Test, a transmitter",
+   "> - **Input data:** SITL with the default frame (no `-f`); the parameters `FRAME_CLASS`, `FRAME_TYPE`, `ARMING_SKIPCHK` (`ARMING_CHECK` in SITL), `FS_THR_ENABLE`; a hover log",
+   "> - **Steps:** first list 1–4 — SITL (parameters, file, modes); pre-flight check: 1–4 — bench without props (Motor Test, calibrations, failsafe: SITL then bench, `PreArm`), 5 — field (hover)",
+   "> - **Expected result:** the values of the four parameters with a sentence on each; the file `2026-11-09_sitl-quad.param`; what each mode holds and the LOITER refusal message; the `check_lab_log.py --lab hover` output next to the log",
+   "> - **Pass criteria:** file saved before changes; `FRAME_CLASS = 1`, `FRAME_TYPE = 0`; mode notes match the reference; `check_lab_log.py --lab hover` passes every item (vibration p95 < 30, thrust 0.2–0.6, sag < 15%); in full in the self-check at the end",
+   "> - **Typical errors:** LOITER \"does not engage\" before a GPS fix — an expected refusal, not a fault; `FRAME_TYPE = 1` — SITL started with `-f X`; `PreArm` — read the message and remove the cause, do not disable the checks",
+   "> - **Safety:** props off for Motor Test, calibrations (ESC — full throttle) and failsafe; first flight — nobody within 15 m (30 m for 7″+), 30 s at 1–2 m; jerk or spin — throttle to zero and disarm, oscillation — land"
+  ]
+ },
+ "ap-logs": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** посчитать по логу вибрации и клиппинг скриптом на DFReader, найти и разобрать отказ мотора в SITL и повторить разбор на логе реального висения",
+   "> - **Оборудование и ПО:** SITL, Python с pymavlink, скрипт из урока (`python vibe_report.py 00000012.BIN`)",
+   "> - **Исходные данные:** лог SITL из папки `logs/`; отказ мотора параметрами `SIM_ENGINE_FAIL` и `SIM_ENGINE_MUL` (0.5–0.6 или гекса/окта); лог реального висения",
+   "> - **Шаги:** лабораторная 1–4 — SITL (миссия с отказом на тумблере, лог, момент отказа по `RCIN`, разбор в пять строк); реальный лог — тот же разбор на готовом логе висения",
+   "> - **Ожидаемый результат:** медиана и p95 `VIBE` по трём осям и клиппинг; расшифровка каждой `ERR`; время стабилизации и максимум отклонения крена; разбор в пять строк рядом с логом; `CTUN.ThH` против `MOT_THST_HOVER`, просадка в `BAT`",
+   "> - **Критерии зачёта:** в SITL — несколько м/с² и 0 событий клиппинга; все `ERR` расшифрованы; отказ найден по `PARM`/`RCIN` с расхождением `ATT.DesRoll`/`ATT.Roll` и разбросом `RCOU`; в разборе пять пунктов; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** в SITL медиана — десятки м/с² или клиппинг не ноль — скрипт читает не то поле или не тот IMU; квадрокоптер упал — задан полный отказ (`SIM_ENGINE_MUL = 0`); лог обрывается в воздухе — пропало питание платы",
+   "> - **Безопасность:** работа без железа (SITL и готовые логи) — рисков нет"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** compute vibration and clipping from a log with a DFReader script, find and analyse a motor failure in SITL, and repeat the analysis on a real hover log",
+   "> - **Equipment and software:** SITL, Python with pymavlink, the lesson's script (`python vibe_report.py 00000012.BIN`)",
+   "> - **Input data:** a SITL log from the `logs/` folder; a motor failure set by `SIM_ENGINE_FAIL` and `SIM_ENGINE_MUL` (0.5–0.6 or a hexa/octa); a real hover log",
+   "> - **Steps:** lab 1–4 — SITL (mission with a failure on a switch, log, failure moment from `RCIN`, five-line analysis); real log — the same analysis on an existing hover log",
+   "> - **Expected result:** `VIBE` median and p95 for three axes and clipping; every `ERR` decoded; time to stabilization and maximum roll deviation; the five-line analysis next to the log; `CTUN.ThH` against `MOT_THST_HOVER`, sag in `BAT`",
+   "> - **Pass criteria:** in SITL a few m/s² and 0 clipping events; every `ERR` decoded; failure found from `PARM`/`RCIN` with `ATT.DesRoll`/`ATT.Roll` diverging and `RCOU` spreading; five items in the analysis; in full in the self-check at the end",
+   "> - **Typical errors:** in SITL the median is tens of m/s² or clipping is nonzero — the script reads the wrong field or IMU; the quad crashed — a complete failure was set (`SIM_ENGINE_MUL = 0`); log ends in the air — board power lost",
+   "> - **Safety:** no hardware (SITL and existing logs) — no physical risk"
+  ]
+ },
+ "ap-lua": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** включить скрипты в SITL, написать скрипт-индикатор на тумблере, запустить отказ мотора и «хаос»-скрипты, проверить защиту тестами и ввести отказ по таймеру с разбором влияния ошибки скрипта на арм",
+   "> - **Оборудование и ПО:** SITL (ArduCopter 4.7.2, рамы `octa-quad` и `hexa`), Lua, Python с pymavlink, `lupa` и pytest; апплет `motor_failure_test.lua`",
+   "> - **Исходные данные:** `examples/lua-protection` (`guard.lua` и тесты); скрипты шагов 2 и 6 (`fault_inject.lua`); слой `lua.parm`",
+   "> - **Шаги:** 1–4 — SITL (скрипты, индикатор, отказ мотора, набор «хаоса»), 5 — тесты pytest, затем приёмка в SITL, 6 — SITL (отказ по таймеру, два прогона)",
+   "> - **Ожидаемый результат:** строки `Scripting2 -> …`; появившийся `MOT_STOP_BITMASK`; третья защита со своим тестом; вывод шага 6: отказ арма, высота отключения, период вызова, PWM",
+   "> - **Критерии зачёта:** по строке на каждое переключение; pytest проходит до и после правки; прогон 1 — результат 4, прогон 2 — отключение на 13–16 м, мотор 1 — 1950 мкс, мотор 2 — ниже 1400 мкс; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** `switch_report: no channel with RCx_OPTION=301` — тумблер не назначен или SITL не перезапущен; арм снова отклонён — `bad.lua` остался в `scripts/`; `FLT_DELAY` вернулся к 5 — второй прогон запущен с `-w`",
+   "> - **Безопасность:** скрипты `SIM_*` — только SITL; апплет на железе — только октокоптер по `ap-heavy`, не квадрокоптер; защита — свой `POLY`, LOITER на 10 м, никого ближе 15 м (для 7″+ — 30 м); прерывание — LOITER, посадка, `SCR_ENABLE = 0`"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** enable scripting in SITL, write a switch indicator script, run the motor failure applet and chaos scripts, test a guard and inject a timed fault, including what a script error does to arming",
+   "> - **Equipment and software:** SITL (ArduCopter 4.7.2, the `octa-quad` and `hexa` frames), Lua, Python with pymavlink, `lupa` and pytest; the `motor_failure_test.lua` applet",
+   "> - **Input data:** `examples/lua-protection` (`guard.lua` and tests); the scripts of steps 2 and 6 (`fault_inject.lua`); the `lua.parm` layer",
+   "> - **Steps:** 1–4 — SITL (scripting, indicator, motor failure, chaos set), 5 — pytest tests, then SITL acceptance, 6 — SITL (timed fault, two runs)",
+   "> - **Expected result:** `Scripting2 -> …` lines; `MOT_STOP_BITMASK` appearing; a third guard with its own test; the step 6 output: arming refusal, cut altitude, call period, PWM",
+   "> - **Pass criteria:** one line per switch flick; pytest passes before and after the change; run 1 — result 4, run 2 — cut at 13–16 m, motor 1 at 1950 µs, motor 2 below 1400 µs; in full in the self-check at the end",
+   "> - **Typical errors:** `switch_report: no channel with RCx_OPTION=301` — switch not assigned or SITL not restarted; arming rejected again — `bad.lua` still in `scripts/`; `FLT_DELAY` back to 5 — the second run started with `-w`",
+   "> - **Safety:** `SIM_*` scripts — SITL only; the applet on hardware only on an octocopter per `ap-heavy`, never a quad; guard — own `POLY`, LOITER at 10 m, nobody within 15 m (30 m for 7″+); abort — LOITER, land, `SCR_ENABLE = 0`"
+  ]
+ },
+ "ap-missions": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** построить миссию в SITL через наземную станцию и из кода, прогнать три сценария на одном маршруте и проверить в SITL `DO_JUMP`, `DO_CHANGE_SPEED` и конец списка",
+   "> - **Оборудование и ПО:** SITL (ArduCopter 4.7.2), Mission Planner или QGC, Python с pymavlink, `check_lab_log.py <лог.bin> --lab mission`",
+   "> - **Исходные данные:** маршрут `ROUTE` как данные; план шага 4 — квадрат 100 × 100 м на 20 м, скорости 5 и 10 м/с, без RTL в конце",
+   "> - **Шаги:** 1 — SITL через наземную станцию, 2 — SITL из кода (загрузка миссии), 3 — SITL (три сценария на одном маршруте), 4 — SITL (переход, скорость, конец списка)",
+   "> - **Ожидаемый результат:** файл `.waypoints`; результат загрузки; три сценария без координат в коде; скачанный файл миссии, порядок `Reached`, время и скорость на участках",
+   "> - **Критерии зачёта:** `Reached` 3, 4, 3, 4, 7, 8; 5.0 ± 0.2 и 10 ± 0.3 м/с; участки 20–23 с и 13.5–15.5 с; через 20 с после точки 8 — AUTO на 20 ± 0.5 м; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** загрузка висит — пункты отправлены пачкой, без ответа на запросы; ответ 13 — `seq` не совпадает с позицией; участок пройден трижды — `param2` равен 2; 10 м/с на первом участке — `DO_CHANGE_SPEED` стоит после точки A",
+   "> - **Безопасность:** работа в SITL — рисков нет; сценарий с отказом мотора — только в SITL (гекса или X8), на реальном аппарате — только октокоптер по `ap-heavy`: от 20 м, без груза, никого ближе 30 м, наблюдатель"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** build a mission in SITL through the ground station and from code, run three scenarios on one route and check `DO_JUMP`, `DO_CHANGE_SPEED` and the end of the list in SITL",
+   "> - **Equipment and software:** SITL (ArduCopter 4.7.2), Mission Planner or QGC, Python with pymavlink, `check_lab_log.py <log.bin> --lab mission`",
+   "> - **Input data:** the `ROUTE` route as data; the step 4 plan — a 100 × 100 m square at 20 m, speeds 5 and 10 m/s, no RTL at the end",
+   "> - **Steps:** 1 — SITL through the ground station, 2 — SITL from code (mission upload), 3 — SITL (three scenarios on one route), 4 — SITL (jump, speed, end of list)",
+   "> - **Expected result:** the `.waypoints` file; the upload result; three scenarios with no coordinates in the code; the downloaded mission file, the order of `Reached`, leg times and speeds",
+   "> - **Pass criteria:** `Reached` 3, 4, 3, 4, 7, 8; 5.0 ± 0.2 and 10 ± 0.3 m/s; legs 20–23 s and 13.5–15.5 s; 20 s after waypoint 8 — AUTO at 20 ± 0.5 m; in full in the self-check at the end",
+   "> - **Typical errors:** upload hangs — items sent in one batch without waiting for requests; reply 13 — `seq` does not match the position; a leg flown three times — `param2` is 2; 10 m/s on the first leg — `DO_CHANGE_SPEED` after waypoint A",
+   "> - **Safety:** SITL work — no physical risk; the motor-failure scenario only in SITL (hexa or X8), on a real vehicle only an octocopter per `ap-heavy`: 20 m or more, no payload, nobody within 30 m, a spotter"
+  ]
+ },
+ "ap-notify": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** собрать и расшифровать маски `NTF_LED_TYPES` и `NTF_BUZZ_TYPES`, читать сигналы светодиода, выбрать выход и посчитать BEC для ленты NeoPixel, найти три ошибки в файле, затем проверить на железе",
+   "> - **Оборудование и ПО:** расчёт без полётника и симулятора по таблицам теории; для железа — полётник с лентой WS2812B, BEC, мультиметр, основной аккумулятор",
+   "> - **Исходные данные:** учебный файл параметров; группы таймеров MatekH743 из `ap-outputs`; BEC на 2 А при других нагрузках 0.9 А; моторы на DShot600",
+   "> - **Шаги:** 1–4 — расчёт на бумаге (маски, сигналы, лента, три ошибки); переход на железо: 1–6 — стол без пропов с основным аккумулятором",
+   "> - **Ожидаемый результат:** значения и расшифровки масок; состояние и действие для шести сигналов и описание четырёх обратных; выход, параметры, число светодиодов, ток; три ошибки",
+   "> - **Критерии зачёта:** 257, 97, 263169, 3, 7; выход 13 и функция 120; 7 светодиодов, для 8 — 2.07 А, для 12 — 2.43 А; ток 0.159 А (±0.002 А); ошибки `NTF_LED_LEN`, `NTF_LED_OVERRIDE`, `NTF_BUZZ_TYPES`; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** лента вышла 256 или 8 — забыт бит 0 или записан номер бита вместо веса; мигание принято за «армлен» — мигает дизарм; 22 светодиода — не вычтены другие нагрузки и запас 1.5; 0.32 А — проигнорирован байт 127",
+   "> - **Безопасность:** расчёт — рисков нет; на железе пропеллеры сняты на всю проверку; с основным аккумулятором тумблер арма выключен, газ в ноль; лента — от BEC из шага 3; лента в группе таймеров моторов — не взлетать"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** build and decode the `NTF_LED_TYPES` and `NTF_BUZZ_TYPES` masks, read LED patterns, choose an output and size the BEC for a NeoPixel strip, find three mistakes in a file, then check on hardware",
+   "> - **Equipment and software:** calculation without a flight controller or simulator, with the tables from the theory; for hardware — a flight controller with a WS2812B strip, a BEC, a multimeter, the main battery",
+   "> - **Input data:** the training parameter file; MatekH743 timer groups from `ap-outputs`; a 2 A BEC with other loads of 0.9 A; motors on DShot600",
+   "> - **Steps:** 1–4 — calculation on paper (masks, patterns, strip, three mistakes); moving to hardware: 1–6 — bench without props with the main battery",
+   "> - **Expected result:** mask values and decodings; state and action for six patterns and descriptions of four reverse ones; output, parameters, LED count, current; three mistakes",
+   "> - **Pass criteria:** 257, 97, 263169, 3, 7; output 13 and function 120; 7 LEDs, 2.07 A for 8, 2.43 A for 12; current 0.159 A (±0.002 A); mistakes `NTF_LED_LEN`, `NTF_LED_OVERRIDE`, `NTF_BUZZ_TYPES`; in full in the self-check at the end",
+   "> - **Typical errors:** strip as 256 or 8 — bit 0 forgotten or bit number written instead of weight; blinking taken for \"armed\" — blinking means disarmed; 22 LEDs — other loads and the 1.5 margin ignored; 0.32 A — byte 127 ignored",
+   "> - **Safety:** calculation — no physical risk; on hardware props off for the whole check; with the main battery the arming switch off, throttle at zero; strip powered from the step 3 BEC; strip in a motor timer group — do not take off"
+  ]
+ },
+ "ap-osd-video": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** определить активный экран OSD для трёх способов переключения, проверить раскладку на сетках, выбрать порт, тип OSD и опции для четырёх видеосистем, найти три ошибки и рассчитать мощность VTX, затем проверить на железе",
+   "> - **Оборудование и ПО:** расчёт без полётника и симулятора по таблицам теории; для железа — полётник с цифровым эйр-юнитом или аналоговым VTX, очки, вентилятор",
+   "> - **Исходные данные:** учебные файлы аппаратов A и B; раскладка экрана 2 под WTFOS; четыре видеосистемы шага 3; `VTX_POWER = 300`",
+   "> - **Шаги:** 1–5 — расчёт на бумаге (экраны, сетка, порт и тип, три ошибки, мощность VTX); переход на железо: 1–6 — стол без пропов",
+   "> - **Ожидаемый результат:** последовательности экранов; элементы за сеткой 50×18 и 30×16; четыре тройки параметров и маска; три ошибки; мВт, дБм, дБ и `VTX_OPTIONS`",
+   "> - **Критерии зачёта:** способ 1 — 1, 1, 2, 3, 3; тройки (42, 5, 0), (42, 5, 4), (33, 3, 0); маска 49; 200 мВт, 23.0 дБм, 6.0 дБ, `VTX_OPTIONS = 7`; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** границы взяты как «min < PWM ≤ max» — в прошивке «min ≤ PWM < max»; строка 18 сочтена допустимой в сетке из 18 строк; `VTX_POWER` «округлён» до 400 — прошивка округляет только вниз",
+   "> - **Безопасность:** расчёт — рисков нет; на железе пропеллеры сняты на всю проверку; цифровой эйр-юнит на столе охлаждать вентилятором; антенну VTX прикрутить до подачи питания"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** determine the active OSD screen for three switch methods, check a layout against grids, choose port, OSD type and options for four video systems, find three errors and calculate VTX power, then check on hardware",
+   "> - **Equipment and software:** calculation without a flight controller or simulator, with the tables from the theory; for hardware — a flight controller with a digital air unit or an analog VTX, goggles, a fan",
+   "> - **Input data:** the training files of vehicles A and B; the screen 2 layout for WTFOS; the four video systems of step 3; `VTX_POWER = 300`",
+   "> - **Steps:** 1–5 — calculation on paper (screens, grid, port and type, three errors, VTX power); moving to hardware: 1–6 — bench without props",
+   "> - **Expected result:** screen sequences; items off the 50×18 and 30×16 grids; four parameter triples and the mask; three errors; mW, dBm, dB and `VTX_OPTIONS`",
+   "> - **Pass criteria:** method 1 — 1, 1, 2, 3, 3; triples (42, 5, 0), (42, 5, 4), (33, 3, 0); mask 49; 200 mW, 23.0 dBm, 6.0 dB, `VTX_OPTIONS = 7`; in full in the self-check at the end",
+   "> - **Typical errors:** bounds taken as \"min < PWM ≤ max\" — the firmware uses \"min ≤ PWM < max\"; row 18 treated as valid in an 18-row grid; `VTX_POWER` \"rounded\" to 400 — the firmware only rounds down",
+   "> - **Safety:** calculation — no physical risk; on hardware props off for the whole check; cool a digital air unit on the bench with a fan; screw on the VTX antenna before applying power"
+  ]
+ },
+ "ap-outputs": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** составить план выходов по группам таймеров и найти конфликты, собрать и расшифровать маски, посчитать импульс сервы в арифметике прошивки, найти три ошибки и пересчитать eRPM в обороты, затем проверить на железе",
+   "> - **Оборудование и ПО:** расчёт без полётника и симулятора; для железа — своя плата и её `hwdef.dat`, отдельный BEC для серв и ленты, MAVFTP, программа настройки ESC",
+   "> - **Исходные данные:** таблица выходов MatekH743 из `libraries/AP_HAL_ChibiOS/hwdef/MatekH743/hwdef.dat`; задача шага 1 (четыре мотора DShot600, две сервы 50 Гц, лента, реле); учебные файлы шагов 1 и 4",
+   "> - **Шаги:** 1–4 — расчёт на бумаге (план и конфликты, маски, импульс сервы, три ошибки); переход на железо: 1–6 — стол без пропов",
+   "> - **Ожидаемый результат:** группы и рабочий план, три конфликта с сообщениями; значения и расшифровки масок; шесть импульсов; три ошибки, обороты и частота",
+   "> - **Критерии зачёта:** группы {1, 2}, {3, 4, 5, 6}, {7, 8, 9, 10}, {11, 12}, {13}; 15, 207, 768, 4288; 1646, 1347, 1347, 1900, 1380, 1669 мкс без допуска; 21000 об/мин и 350 Гц; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** 1647 и 1381 — дробь округлена, а прошивка её отбрасывает; сервы оставлены на выходах 5 и 6 — режим задаётся на таймер; 1536 — вес 2^n вместо 2^(n − 1); 10500 об/мин — деление на число полюсов, а не пар",
+   "> - **Безопасность:** расчёт — рисков нет; на железе пропеллеры сняты на всю проверку; сервы и лента — от отдельного BEC, не от 5 В полётника; Motor Test на 5–10%; passthrough — в дизарме, с аккумулятором"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** build an output plan by timer groups and find conflicts, build and decode masks, calculate a servo pulse in the firmware's arithmetic, find three errors and convert eRPM to RPM, then check on hardware",
+   "> - **Equipment and software:** calculation without a flight controller or simulator; for hardware — your board and its `hwdef.dat`, a separate BEC for servos and the strip, MAVFTP, the ESC configuration program",
+   "> - **Input data:** the MatekH743 output table from `libraries/AP_HAL_ChibiOS/hwdef/MatekH743/hwdef.dat`; the step 1 task (four DShot600 motors, two 50 Hz servos, a strip, a relay); the training files of steps 1 and 4",
+   "> - **Steps:** 1–4 — calculation on paper (plan and conflicts, masks, servo pulse, three errors); moving to hardware: 1–6 — bench without props",
+   "> - **Expected result:** groups and a working plan, three conflicts with messages; mask values and decodings; six pulses; three errors, RPM and frequency",
+   "> - **Pass criteria:** groups {1, 2}, {3, 4, 5, 6}, {7, 8, 9, 10}, {11, 12}, {13}; 15, 207, 768, 4288; 1646, 1347, 1347, 1900, 1380, 1669 µs with no tolerance; 21000 RPM and 350 Hz; in full in the self-check at the end",
+   "> - **Typical errors:** 1647 and 1381 — the fraction rounded, the firmware truncates; servos left on outputs 5 and 6 — the mode is set per timer; 1536 — weight 2^n instead of 2^(n − 1); 10500 RPM — divided by poles, not pole pairs",
+   "> - **Safety:** calculation — no physical risk; on hardware props off for the whole check; servos and strip from a separate BEC, not the flight controller's 5 V; Motor Test at 5–10%; passthrough disarmed, with the battery"
+  ]
+ },
+ "ap-payload": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** рассчитать импульс сервоподвеса и параметры съёмки по дистанции с ошибкой привязки, спланировать выходы и миссию для камеры, подвеса и захвата, найти три ошибки, затем проверить на железе",
+   "> - **Оборудование и ПО:** расчёт без полётника, симулятора и железа; для железа — аппарат с сервоподвесом, камера с горячим башмаком, захват на серве, отдельный BEC, пульт",
+   "> - **Исходные данные:** параметры подвеса шага 1; данные съёмки из `per-mapping` (100 м, кадр 180 × 120 м, перекрытие 80 %, 12 м/с); группы MatekH743 из `ap-outputs`; учебный файл шага 4",
+   "> - **Шаги:** 1–4 — расчёт на бумаге (подвес, срабатывание по дистанции, план и миссия, три ошибки); переход на железо: 1–6 — стол без пропов, 7 — поле (первый сброс)",
+   "> - **Ожидаемый результат:** импульсы и угол; шаг съёмки, число кадров, интервалы и ошибки привязки; план выходов, маска, миссия; три ошибки",
+   "> - **Критерии зачёта:** 1100, 1754, 1427, 1572, 1900, 1500, 1900 мкс (±1), −35°; 24 м, 25 и 26 кадров, 77.5 %, 2.88 м; маска 16368, для подвеса 128; ровно три ошибки; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** 1500 для 0° — счёт от `SERVO8_TRIM`; 1755 и 1573 — дробь округлена, а прошивка её отбрасывает; 96 м — взято перекрытие вместо его дополнения; `DO_GRIPPER` до точки сброса — сработает в начале полёта к ней",
+   "> - **Безопасность:** расчёт — рисков нет; на железе пропеллеры сняты, груз — только после пунктов 1–4; сброс с 2–3 м над мягким грунтом после 10 с висения, никого ближе 15 м (для 7″+ — 30 м) и под точкой; сбой — сесть, не повторять"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** calculate the servo gimbal pulse and distance-triggered survey parameters with the georeferencing error, plan outputs and a mission for a camera, gimbal and gripper, find three mistakes, then check on hardware",
+   "> - **Equipment and software:** calculation without a flight controller, simulator or hardware; for hardware — a vehicle with a servo gimbal, a camera with a hot shoe, a servo gripper, a separate BEC, a transmitter",
+   "> - **Input data:** the step 1 gimbal parameters; survey data from `per-mapping` (100 m, 180 × 120 m footprint, 80 % overlap, 12 m/s); MatekH743 groups from `ap-outputs`; the step 4 training file",
+   "> - **Steps:** 1–4 — calculation on paper (gimbal, distance triggering, plan and mission, three mistakes); moving to hardware: 1–6 — bench without props, 7 — field (first release)",
+   "> - **Expected result:** pulses and the angle; picture spacing, picture count, intervals and georeferencing errors; output plan, mask, mission; three mistakes",
+   "> - **Pass criteria:** 1100, 1754, 1427, 1572, 1900, 1500, 1900 µs (±1), −35°; 24 m, 25 and 26 pictures, 77.5 %, 2.88 m; mask 16368, 128 for the gimbal; exactly three mistakes; in full in the self-check at the end",
+   "> - **Typical errors:** 1500 for 0° — calculated from `SERVO8_TRIM`; 1755 and 1573 — the fraction rounded, the firmware truncates; 96 m — overlap taken instead of its complement; `DO_GRIPPER` before the release point — executes at the start of the flight toward it",
+   "> - **Safety:** calculation — no physical risk; on hardware props off, no payload until items 1–4; release from 2–3 m over soft ground after a 10 s hover, nobody within 15 m (30 m for 7″+) or below; failure — land, no retry"
+  ]
+ },
+ "ap-plane-tuning": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** настроить самолёт: AUTOTUNE крена и тангажа, TECS по пяти замерам в FBWA, выбор `NAVL1_PERIOD` по ошибке трека и посадка в SITL",
+   "> - **Оборудование и ПО:** SITL (`sim_vehicle.py -v ArduPlane --map --console`); самолёт после `ap-setup-plane` для поля; логи `PIDR`, `PIDP`, `TECS`, `NTUN`",
+   "> - **Исходные данные:** стандартная миссия SITL; исходные `RLL2SRV_TCONST`, `PTCH2SRV_TCONST`, `NAVL1_PERIOD`, `TECS_*`; `AUTOTUNE_LEVEL = 6`; прямоугольная миссия",
+   "> - **Шаги:** 1 — SITL (поверхности, исходные значения), 2 — SITL или поле (AUTOTUNE), 3 — поле (пять тестов TECS в FBWA, затем AUTO), 4 — поле (L1, три периода), 5 — SITL (посадка)",
+   "> - **Ожидаемый результат:** `RLL_RATE_*`/`PTCH_RATE_*` до и после; замеры газа, скороподъёмности, снижения и что изменено; график XT из `NTUN`; вертикальная скорость касания и пробег",
+   "> - **Критерии зачёта:** ошибка e в `PIDR`/`PIDP` уменьшилась (разница меньше 10% — настройка ничего не дала); на подъёме 50 м газ около 80% `THR_MAX`, тангаж на 5° ниже предела, высота в пределах ~10 м; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** вялые развороты с перелётом трека — период велик, `NAVL1_PERIOD` −5; «змейка» после разворота — мал, +1…2; потеря скорости в наборе — завышен `TECS_CLMB_MAX`; колебания высоты — сначала проверить тангаж",
+   "> - **Безопасность:** от 50 м, ветер ≤ 5 м/с, прямая видимость, никого ближе 30 м от трассы; AUTO — после AUTOTUNE и RTL с тумблера; уход с трека больше 30 м, ниже 30 м или ниже `AIRSPEED_MIN` — FBWA, домой вручную"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** tune a plane: AUTOTUNE of roll and pitch, TECS from five FBWA measurements, choose `NAVL1_PERIOD` from the crosstrack error, and the landing in SITL",
+   "> - **Equipment and software:** SITL (`sim_vehicle.py -v ArduPlane --map --console`); a plane after `ap-setup-plane` for the field; logs `PIDR`, `PIDP`, `TECS`, `NTUN`",
+   "> - **Input data:** the standard SITL mission; starting `RLL2SRV_TCONST`, `PTCH2SRV_TCONST`, `NAVL1_PERIOD`, `TECS_*`; `AUTOTUNE_LEVEL = 6`; a rectangular mission",
+   "> - **Steps:** 1 — SITL (surfaces, starting values), 2 — SITL or field (AUTOTUNE), 3 — field (five TECS tests in FBWA, then AUTO), 4 — field (L1, three periods), 5 — SITL (landing)",
+   "> - **Expected result:** `RLL_RATE_*`/`PTCH_RATE_*` before and after; measured throttle, climb and sink rates and what was changed; the `NTUN` XT plot; vertical speed at touchdown and ground roll",
+   "> - **Pass criteria:** error e in `PIDR`/`PIDP` went down (under 10% difference — the tune changed nothing); on a 50 m climb throttle around 80% of `THR_MAX`, pitch 5° below the limit, altitude within ~10 m; in full in the self-check at the end",
+   "> - **Typical errors:** sluggish turns overshooting the track — period too long, `NAVL1_PERIOD` −5; weaving after a turn — too short, +1…2; airspeed lost in a climb — `TECS_CLMB_MAX` too high; altitude oscillation — check pitch first",
+   "> - **Safety:** 50 m or more, wind ≤ 5 m/s, line of sight, nobody within 30 m of the path; AUTO only after AUTOTUNE and switch RTL; over 30 m off track, below 30 m or below `AIRSPEED_MIN` — FBWA, home by hand"
+  ]
+ },
+ "ap-quadplane": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** поднять tilt-QuadPlane со снятыми пропеллерами: карта выходов, `SERVOn_FUNCTION`, наклон и отклик в MANUAL и QSTABILIZE, арм и фейлсейф — и выполнить первое висение и переход",
+   "> - **Оборудование и ПО:** QuadPlane с наклоняемыми моторами на ArduPlane, наземная станция, Motor Test или сервотестер, пульт с тумблером арма; SITL для фейлсейфа",
+   "> - **Исходные данные:** файл параметров, сохранённый до изменений; карта «выход → устройство», составленная вручную; `Q_ENABLE`, `Q_FRAME_CLASS`, `Q_TILT_*`",
+   "> - **Шаги:** протокол 1–7 — стол без пропов, 8 — арм и фейлсейф (SITL, стол, затем полёт); первый полёт 1–3 — поле (висение, QLAND, переход)",
+   "> - **Ожидаемый результат:** таблица «выход → устройство → функция → протокол → группа таймеров»; крайние положения `SERVOn_MIN/MAX/TRIM`; таблица «стик → что отвечает → куда» для обоих режимов",
+   "> - **Критерии зачёта:** каждая `SERVOn_FUNCTION` совпадает с картой; моторы на DShot и сервы на PWM не делят группу таймеров; в MANUAL моторы вперёд, в QSTABILIZE вверх, без рывков и гула; арм только тумблером; фейлсейф на земле срабатывает; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** мотор раскручивается без команды или серва давит в упор — функция не на том выходе (сверить с картой); моторы наклоняются не туда — нет `SERVOn_REVERSED`; серва гудит при включении — выход на моторном протоколе",
+   "> - **Безопасность:** пропеллеры сняты на весь протокол, фейлсейф сначала в SITL; висение 30 с на 1–2 м, никого ближе 30 м, рывок или раскачка — газ в ноль, дизарм; переход от 60 м, коридор 200 м, крен больше 30° — QHOVER и QLAND"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** bring up a tilt QuadPlane with the props off: output map, `SERVOn_FUNCTION`, tilt and response in MANUAL and QSTABILIZE, arming and failsafe — then fly the first hover and transition",
+   "> - **Equipment and software:** a tilt-rotor QuadPlane on ArduPlane, a ground station, Motor Test or a servo tester, a transmitter with an arming switch; SITL for the failsafe",
+   "> - **Input data:** a parameter file saved before changes; the \"output → device\" map built by hand; `Q_ENABLE`, `Q_FRAME_CLASS`, `Q_TILT_*`",
+   "> - **Steps:** protocol 1–7 — bench without props, 8 — arming and failsafe (SITL, bench, then flight); first flight 1–3 — field (hover, QLAND, transition)",
+   "> - **Expected result:** an \"output → device → function → protocol → timer group\" table; end positions `SERVOn_MIN/MAX/TRIM`; a \"stick → what responds → which way\" table for both modes",
+   "> - **Pass criteria:** every `SERVOn_FUNCTION` matches the map; DShot motors and PWM servos share no timer group; motors forward in MANUAL, up in QSTABILIZE, no jerks or hum; arming only from the switch; ground failsafe triggers; in full in the self-check at the end",
+   "> - **Typical errors:** a motor spins with no command or a servo drives against the mechanism — function on the wrong output (check the map); motors tilt the wrong way — no `SERVOn_REVERSED`; servo hums at power-up — output on a motor protocol",
+   "> - **Safety:** props off for the whole protocol, failsafe first in SITL; hover 30 s at 1–2 m, nobody within 30 m, jerk or oscillation — zero throttle, disarm; transition from 60 m, 200 m corridor, bank over 30° — QHOVER, QLAND"
+  ]
+ },
+ "ap-safety-fs": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** обосновать параметры фейлсейфов, составить FMEA и проверить каждый фейлсейф в SITL, а затем по этапам в поле",
+   "> - **Оборудование и ПО:** SITL (ArduCopter), `python3 examples/sitl-pymavlink/check_lab_log.py <лог.bin> --lab failsafe`; для поля — свой аппарат, пульт, наблюдатель",
+   "> - **Исходные данные:** таблица параметров из теории; шаблон FMEA; лог SITL для проверки скриптом",
+   "> - **Шаги:** 1 — бумага (параметры с обоснованием), 2 — бумага (FMEA), 3 — SITL (тесты фейлсейфов), 4 — стол без пропов, затем поле",
+   "> - **Ожидаемый результат:** обоснованные значения параметров; FMEA с RPN и мерами; журнал SITL «сценарий → ожидалось → получено → лог»; вывод проверки PASS/FAIL в журнале испытаний",
+   "> - **Критерии зачёта:** FMEA — от 10 отказов, S, P, D в 1–5; RPN ≥ 27 или S = 5 — мера; сценарии шага 3 совпали; забор по высоте и радиусу; `ERR` Subsys 5, RTL/LAND за ≤ 5 с; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** при выключении пульта ничего не происходит — приёмник держит последние значения или `FS_THR_ENABLE = 0`; фейлсейф батареи сразу после взлёта — порог без учёта просадки; RTL посреди миссии в Auto — не ошибка (бит 0 `FS_OPTIONS`)",
+   "> - **Безопасность:** сначала фейлсейф на земле без пропов; затем 5 м, никого ближе 15 м (для 7″+ — 30 м), наблюдатель, RTL тумблером; нет RTL/LAND за 2 с — пульт включить, сесть вручную; 2 м за забором — LOITER"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** justify the failsafe parameters, build an FMEA and test every failsafe in SITL and then in stages in the field",
+   "> - **Equipment and software:** SITL (ArduCopter), `python3 examples/sitl-pymavlink/check_lab_log.py <log.bin> --lab failsafe`; for the field — your own vehicle, a transmitter, a spotter",
+   "> - **Input data:** the parameter table from the theory; the FMEA template; a SITL log for the script check",
+   "> - **Steps:** 1 — paper (parameters with justification), 2 — paper (FMEA), 3 — SITL (failsafe tests), 4 — bench without props, then field",
+   "> - **Expected result:** justified parameter values; an FMEA with RPN and mitigations; a SITL log \"scenario → expected → observed → log\"; the PASS/FAIL checker output in the test log",
+   "> - **Pass criteria:** FMEA — 10+ failures, S, P, D in 1–5; RPN ≥ 27 or S = 5 — mitigation; step 3 scenarios match; altitude and radius fence; `ERR` Subsys 5, RTL/LAND in ≤ 5 s; in full in the self-check at the end",
+   "> - **Typical errors:** nothing happens when the transmitter is off — receiver holds last values or `FS_THR_ENABLE = 0`; low battery failsafe right after takeoff — threshold ignores sag; RTL mid-mission in Auto — not an error (bit 0 of `FS_OPTIONS`)",
+   "> - **Safety:** first the ground failsafe with props off; then 5 m, nobody within 15 m (30 m for 7″+), a spotter, RTL from a switch; no RTL/LAND within 2 s — transmitter on, land by hand; 2 m past the fence — LOITER"
+  ]
+ },
+ "ap-sensors": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** рассчитать компенсацию помехи по току и проверки калибровки компаса, Large Vehicle MagCal вручную, множители, сумму и фейлсейф батарей, выбрать методы и найти три ошибки, затем проверить на железе",
+   "> - **Оборудование и ПО:** расчёт без полётника и симулятора по формулам теории; для железа — аппарат, компас, трубка Пито, мультиметр, зарядное устройство, наземная станция",
+   "> - **Исходные данные:** учебные выдержки параметров и таблица `MAG` шага 1; данные модели поля шага 2; октокоптер с двумя 6S и авионикой шага 3; аппараты A, B, C и выдержка шага 4",
+   "> - **Шаги:** 1–4 — расчёт на бумаге (помеха по току, Large Vehicle MagCal, датчики и фейлсейф, выбор метода и три ошибки); переход на железо: 1–6 — стол без пропов, кроме CompassMot",
+   "> - **Ожидаемый результат:** вектор MOT, `COMPASS_MOTCT`, процент помехи и длины векторов; смещения для 60° и 52°; множители, маска, решения четырёх случаев, время до порога; методы и три ошибки",
+   "> - **Критерии зачёта:** MOT = (−1.8, 0.6, −3.1) мГс/А, помеха 27.4 ± 0.2 %; смещения (−184.8, −65.3, 206.8) ± 0.3; 11.21, 10.89, 43.18, 38.01; маска 6; 10.0 мин; ровно три ошибки; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** забыт минус в MOT — компенсация удваивает помеху; смещения как «измерено − ожидается»; множители 10.79 и 37.05 — дробь перевёрнута; маска 3 вместо 6 — биты считались с единицы",
+   "> - **Безопасность:** расчёт — рисков нет; на железе пропеллеры сняты везде, кроме CompassMot: там 50–75 % газа, пропеллеры перевёрнуты, аппарат привязан, люди за оператором; тяжелее 5 кг — MagFit по логу; фейлсейф батарей — на земле без пропов"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** calculate current interference compensation and compass calibration checks, Large Vehicle MagCal by hand, battery multipliers, sum and failsafe, choose methods and find three mistakes, then check on hardware",
+   "> - **Equipment and software:** calculation without a flight controller or simulator, with the formulas from the theory; for hardware — a vehicle, a compass, a pitot tube, a multimeter, a charger, a ground station",
+   "> - **Input data:** the training parameter excerpts and the step 1 `MAG` table; the step 2 field model data; the step 3 octocopter with two 6S and avionics; vehicles A, B, C and the step 4 excerpt",
+   "> - **Steps:** 1–4 — calculation on paper (current interference, Large Vehicle MagCal, sensors and failsafe, method choice and three mistakes); moving to hardware: 1–6 — bench without props, except CompassMot",
+   "> - **Expected result:** the MOT vector, `COMPASS_MOTCT`, interference percentage and vector lengths; offsets for 60° and 52°; multipliers, mask, four case decisions, time to threshold; methods and three mistakes",
+   "> - **Pass criteria:** MOT = (−1.8, 0.6, −3.1) mG/A, interference 27.4 ± 0.2 %; offsets (−184.8, −65.3, 206.8) ± 0.3; 11.21, 10.89, 43.18, 38.01; mask 6; 10.0 min; exactly three mistakes; in full in the self-check at the end",
+   "> - **Typical errors:** the minus in MOT forgotten — the compensation doubles the interference; offsets as \"measured − expected\"; multipliers 10.79 and 37.05 — the fraction upside down; mask 3 instead of 6 — bits counted from one",
+   "> - **Safety:** calculation — no physical risk; on hardware props off everywhere except CompassMot: 50–75 % throttle, props flipped, vehicle tied down, people behind the operator; over 5 kg — MagFit from a log; battery failsafe on the ground with props off"
+  ]
+ },
+ "ap-setup-plane": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** рассчитать импульсы поверхностей трёх самолётов, найти неверные реверсы, построить хронологию фейлсейфа, откалибровать датчик скорости и пределы крена, найти три ошибки в файле, затем настроить самолёт на железе",
+   "> - **Оборудование и ПО:** расчёт без полётника и симулятора (арифметика прошивки 4.7.2); для железа — самолёт, сервы от отдельного BEC, пульт, датчик скорости, SITL (`sim_vehicle.py -v ArduPlane`) для фейлсейфа",
+   "> - **Исходные данные:** учебные файлы самолётов A, B, C и D; параметры фейлсейфа шага 3; крыло 2 кг, 0.4 м², V_s = 8.5 м/с; учебный файл шага 5",
+   "> - **Шаги:** 1–5 — расчёт на бумаге (импульсы, реверсы, фейлсейф, скорость и крен, три ошибки); переход на железо: 1–7 — стол без пропеллера (фейлсейф сначала в SITL), 8 — поле, 9 — разбор после полёта",
+   "> - **Ожидаемый результат:** шестнадцать импульсов с направлениями; верные реверсы; моменты событий фейлсейфа; Δp, `ARSPD_RATIO`, крены, радиус; три строки с ошибками",
+   "> - **Критерии зачёта:** шестнадцать импульсов точно; реверсы 1, 1, 0; короткое событие на 1.2 с (±0.05), длинное на 5.0–5.4 с; 131.2 Па, 2.47, 32.8°, 18.4°, 20 м; ровно три строки; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** 1710 вместо 1310 — забыт `SERVO5_REVERSED = 1`; 1450 и 1050 для элевонов — пропущен `MIXING_GAIN = 0.5`; 2.22 вместо 2.47 — отношение скоростей не возведено в квадрат; в сценарии 4 «миссия продолжается» — действие берётся по режиму в момент потери связи",
+   "> - **Безопасность:** пропеллер снят до пункта 8, сервы от отдельного BEC; фейлсейф на земле — подавление газа может сняться без предупреждения; тест выключением пульта — от 100 м в прямой видимости; нет CIRCLE за 3 с или курс на людей — пульт, FBWA, посадка"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** calculate surface pulses for three planes, find wrong reverses, build the failsafe timeline, calibrate the airspeed sensor and bank limits, find three mistakes in a file, then set up the plane on hardware",
+   "> - **Equipment and software:** calculation without a flight controller or simulator (the arithmetic of firmware 4.7.2); for hardware — a plane, servos on a separate BEC, a transmitter, an airspeed sensor, SITL (`sim_vehicle.py -v ArduPlane`) for the failsafe",
+   "> - **Input data:** the training files of planes A, B, C and D; the step 3 failsafe parameters; a 2 kg wing, 0.4 m², V_s = 8.5 m/s; the step 5 training file",
+   "> - **Steps:** 1–5 — calculation on paper (pulses, reverses, failsafe, airspeed and bank, three mistakes); moving to hardware: 1–7 — bench without the prop (failsafe first in SITL), 8 — field, 9 — post-flight review",
+   "> - **Expected result:** sixteen pulses with directions; correct reverses; failsafe event times; Δp, `ARSPD_RATIO`, banks, radius; three faulty lines",
+   "> - **Pass criteria:** sixteen pulses exactly; reverses 1, 1, 0; short event at 1.2 s (±0.05), long at 5.0–5.4 s; 131.2 Pa, 2.47, 32.8°, 18.4°, 20 m; exactly three lines; in full in the self-check at the end",
+   "> - **Typical errors:** 1710 instead of 1310 — `SERVO5_REVERSED = 1` forgotten; 1450 and 1050 for the elevons — `MIXING_GAIN = 0.5` skipped; 2.22 instead of 2.47 — speed ratio not squared; scenario 4 \"mission continues\" — the action follows the mode at link loss",
+   "> - **Safety:** prop off until item 8, servos from a separate BEC; ground failsafe — throttle suppression can release without warning; transmitter-off test from 100 m within line of sight; no CIRCLE within 3 s or heading toward people — transmitter on, FBWA, land"
+  ]
+ },
+ "ap-setup-scratch": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** настроить коптер с нуля сначала в SITL, затем на железе: резервная копия, рама, порты, приёмник, протокол и порядок моторов, холостой ход, датчик батареи, режимы, арм, фейлсейф, висение и лог",
+   "> - **Оборудование и ПО:** SITL ArduCopter (рама `-f X`), Mission Planner или QGC, pymavlink; для железа — плата с `arducopter_with_bl.hex`, приёмник ELRS, ESC на DShot или PWM, батарея 6S, мультиметр, токовые клещи",
+   "> - **Исходные данные:** полный список параметров при первом подключении (`00_defaults.param`); параметры SITL из `copter.parm`; модель датчика батареи SITL",
+   "> - **Шаги:** 1–17 — SITL (1–14 настройка, 15 висение, 16 настройка — только на железе, 17 лог); переход на железо: 1–10 — стол без пропов, 11–14 — поле (предполётная проверка, первое висение, первая настройка, лог)",
+   "> - **Ожидаемый результат:** `00_defaults.param` и `01_after_setup.param` со сравнением; таблица Motor Test; расчёт и проверка `BATT_VOLT_MULT`; три отказа арма; лог с фейлсейфами и `MOT_THST_HOVER`",
+   "> - **Критерии зачёта:** A→1, B→4, C→2, D→3; три отказа арма с текстами вывода; `ERR Subsys=5` и `Subsys=6` с RTL; `MOT_THST_HOVER` 0.2–0.5; на железе `VIBE` p95 < 30 м/с², ошибка < 0.02 В на банку, мА·ч в пределах 5 %; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** рывок или вращение при отрыве — мотор не на своём месте или крутится не туда; в SITL `SIM_RC_FAIL = 1` не срабатывает — RC override считается живым пультом; в AltHold коптер садится сам — газ ниже мёртвой зоны (истёк override)",
+   "> - **Безопасность:** пропеллеры сняты до пункта 11; никого ближе 15 м (для 7″+ — 30 м), ветер < 5 м/с; рывок или вращение — газ в ноль, дизарм; раскачка — посадка; «унитаз» — AltHold, посадка; режим не сменился за 2 с — пульт, Loiter"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** set up a copter from scratch, first in SITL and then on hardware: backup, frame, ports, receiver, motor protocol and order, idle, battery monitor, modes, arming, failsafe, hover and log",
+   "> - **Equipment and software:** SITL ArduCopter (the `-f X` frame), Mission Planner or QGC, pymavlink; for hardware — a board with `arducopter_with_bl.hex`, an ELRS receiver, DShot or PWM ESCs, a 6S battery, a multimeter, a clamp meter",
+   "> - **Input data:** the full parameter list at the first connection (`00_defaults.param`); SITL parameters from `copter.parm`; the SITL battery sensor model",
+   "> - **Steps:** 1–17 — SITL (1–14 setup, 15 hover, 16 tune — hardware only, 17 log); moving to hardware: 1–10 — bench without props, 11–14 — field (preflight check, first hover, first tune, log)",
+   "> - **Expected result:** `00_defaults.param` and `01_after_setup.param` compared; the Motor Test table; the `BATT_VOLT_MULT` calculation and check; three arming refusals; a log with failsafes and `MOT_THST_HOVER`",
+   "> - **Pass criteria:** A→1, B→4, C→2, D→3; three arming refusals with the output texts; `ERR Subsys=5` and `Subsys=6` with RTL; `MOT_THST_HOVER` 0.2–0.5; hardware `VIBE` p95 < 30 m/s², < 0.02 V per cell, mAh within 5 %; in full in the self-check at the end",
+   "> - **Typical errors:** jerk or spin at liftoff — a motor in the wrong position or direction; `SIM_RC_FAIL = 1` ignored in SITL — an RC override counts as live RC; descent in AltHold — throttle below the deadband (override timed out)",
+   "> - **Safety:** props off until item 11; nobody within 15 m (30 m for 7″+), wind < 5 m/s; jerk or spin — zero throttle, disarm; oscillation — land; toilet bowling — AltHold, land; no mode change in 2 s — transmitter on, Loiter"
+  ]
+ },
+ "ap-sitl": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** установить SITL, выполнить взлёт и RTL из консоли и скриптом pymavlink, проверить слои параметров, ускорение, ветер и потерю пульта и написать сценарий, читающий маршрут из файла",
+   "> - **Оборудование и ПО:** Ubuntu, исходники ArduPilot на теге `Copter-4.7.2` (или `git checkout Copter-4.7.3`), MAVProxy, Python с pymavlink; только SITL",
+   "> - **Исходные данные:** слой `lab.parm` поверх `copter.parm` (`RTL_ALT_M` = 20); маршруты в `routes/` в формате `north_m,east_m,alt_m`, пример `routes/square_20m.csv`",
+   "> - **Шаги:** 1–5 — SITL (установка, первый запуск, скрипт pymavlink, структура проекта, слои параметров, ускорение, ветер и `SIM_RC_FAIL = 1`); лабораторная — сценарий «взлёт → круг → посадка» на двух маршрутах в SITL",
+   "> - **Ожидаемый результат:** высоты и время набора 10 м для RTL над домом и в 40 м от него; время набора по часам прошивки; вывод шага 5; время прохождения двух маршрутов",
+   "> - **Критерии зачёта:** ускорение 10× ± 1; наклон в ветер 8 м/с — 5–8°; случай A ≤ 10.5 м, B — 20 ± 0.5 м, RTL через 1–1.5 с; скрипт — 9.5 м за 5–9 с; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** скрипт висит на `recv_match` — выброшен запрос `MAV_CMD_SET_MESSAGE_INTERVAL`; `PreArm` — EKF ещё не использует GPS, ждать 10–20 с; случай B набрал 15 м — старый `eeprom.bin` без `-w` или `lab.parm` не последний в `--defaults`",
+   "> - **Безопасность:** работа без железа (SITL) — рисков нет"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** install SITL, fly a takeoff and RTL from the console and a pymavlink script, check parameter layers, speedup, wind and transmitter loss, and write a scenario that reads its route from a file",
+   "> - **Equipment and software:** Ubuntu, ArduPilot source on the `Copter-4.7.2` tag (or `git checkout Copter-4.7.3`), MAVProxy, Python with pymavlink; SITL only",
+   "> - **Input data:** the `lab.parm` layer on top of `copter.parm` (`RTL_ALT_M` = 20); routes in `routes/` in the `north_m,east_m,alt_m` format, example `routes/square_20m.csv`",
+   "> - **Steps:** 1–5 — SITL (installation, first start, pymavlink script, project structure, parameter layers, speedup, wind and `SIM_RC_FAIL = 1`); lab — a \"takeoff → circuit → landing\" scenario on two routes in SITL",
+   "> - **Expected result:** altitudes and time to climb 10 m for RTL above home and 40 m from it; the climb time on the firmware clock; the step 5 output; the time for each of two routes",
+   "> - **Pass criteria:** speedup 10× ± 1; tilt 5–8° in 8 m/s wind; case A ≤ 10.5 m, B 20 ± 0.5 m, RTL after 1–1.5 s; script — 9.5 m in 5–9 s; in full in the self-check at the end",
+   "> - **Typical errors:** the script hangs on `recv_match` — the `MAV_CMD_SET_MESSAGE_INTERVAL` request dropped; `PreArm` — the EKF is not using GPS yet, wait 10–20 s; case B climbed to 15 m — old `eeprom.bin` without `-w` or `lab.parm` not last in `--defaults`",
+   "> - **Safety:** no hardware (SITL) — no physical risk"
+  ]
+ },
+ "ap-tuning": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** настроить коптер: AutoTune в SITL с двумя `AUTOTUNE_AGGR`, notch по спектрам, ручная подстройка и AutoTune в поле со сравнением «до и после»",
+   "> - **Оборудование и ПО:** SITL (`sim_vehicle.py -v ArduCopter -f quad`); коптер с пропеллерами 10\", тумблер AutoTune (`RCx_OPTION = 17`), batch sampler, телеметрия ESC при наличии",
+   "> - **Исходные данные:** стартовые параметры под 10\" пропеллеры; `AUTOTUNE_AXES = 1`, `AUTOTUNE_AGGR = 0.05`; `INS_LOG_BAT_MASK = 1`",
+   "> - **Шаги:** 1 — SITL (AutoTune по крену дважды), 2 — поле (notch по спектрам висения), 3 — поле (QuikTune или вручную), 4 — поле (AutoTune)",
+   "> - **Ожидаемый результат:** `ATC_RAT_RLL_P/I/D` и `ATC_ANG_RLL_P` до и после; частота, пик в дБ до и после, `INS_HNTCH_MODE`; значение начала раскачки и выбранное; максимальный перелёт до и после",
+   "> - **Критерии зачёта:** с 0.05 D ниже; пик после notch ниже; выбранное значение на 20–30% ниже начала раскачки; `RATE.R` следует `RATE.RDes` без раскачки, перелёт не больше 10–15%; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** после AutoTune коэффициенты не изменились — не сели и не дизармились с включённым тумблером; пик остался — резонанс рамы или гармоника вне `INS_HNTCH_HMNCS`; AutoTune не стартует или «Failed to level» — ветер, вибрации, плохая исходная настройка",
+   "> - **Безопасность:** никого ближе 15 м (для 7″+ — 30 м); вручную — шаг до 10 %, 5–10 м, при раскачке посадка; AutoTune — ветер < 3 м/с, от 20 м, одна ось за полёт; прерывание — тумблер AutoTune вниз, посадка в AltHold"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** tune a copter: AutoTune in SITL with two `AUTOTUNE_AGGR` values, a notch from spectra, a manual tune and a field AutoTune with a before/after comparison",
+   "> - **Equipment and software:** SITL (`sim_vehicle.py -v ArduCopter -f quad`); a copter with 10\" props, an AutoTune switch (`RCx_OPTION = 17`), the batch sampler, ESC telemetry if available",
+   "> - **Input data:** starting parameters for 10\" props; `AUTOTUNE_AXES = 1`, `AUTOTUNE_AGGR = 0.05`; `INS_LOG_BAT_MASK = 1`",
+   "> - **Steps:** 1 — SITL (AutoTune on roll twice), 2 — field (notch from hover spectra), 3 — field (QuikTune or manual), 4 — field (AutoTune)",
+   "> - **Expected result:** `ATC_RAT_RLL_P/I/D` and `ATC_ANG_RLL_P` before and after; frequency, peak in dB before and after, `INS_HNTCH_MODE`; oscillation onset value and the chosen one; maximum overshoot before and after",
+   "> - **Pass criteria:** D lower with 0.05; peak lower after the notch; chosen value 20–30% below the onset; `RATE.R` follows `RATE.RDes` without oscillation and with no more than 10–15% overshoot; in full in the self-check at the end",
+   "> - **Typical errors:** gains unchanged after AutoTune — not landed and disarmed with the switch on; peak remains — frame resonance or a harmonic outside `INS_HNTCH_HMNCS`; AutoTune won't start or \"Failed to level\" — wind, vibration, poor initial tune",
+   "> - **Safety:** nobody within 15 m (30 m for 7″+); manual — steps up to 10 %, 5–10 m, land on oscillation; AutoTune — wind < 3 m/s, from 20 m, one axis per flight; abort — AutoTune switch low, land in AltHold"
+  ]
+ },
+ "ap-vtol-anatomy": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** выяснить, что прошивка назначила сама после `Q_ENABLE`, посчитать параметры по префиксам, отнести восемь симптомов к стороне коптера, самолёта или VTOL и найти ошибки в файле параметров",
+   "> - **Оборудование и ПО:** ArduPlane 4.7.2 SITL (модель `quadplane`, `sim_vehicle.py -v ArduPlane -f quadplane`), Python, исходники; для железа — QuadPlane, Motor Test",
+   "> - **Исходные данные:** `Tools/autotest/default_params/quadplane.parm`; `plane-4.7.2.pdef.json`; восемь симптомов шага 3; фрагмент файла аппарата 4+1 шага 4",
+   "> - **Шаги:** 1–2 — SITL и скрипт (назначенные выходы, карта префиксов), 3–4 — бумага (симптомы, ошибки в файле); переход на железо: 1–4 — стол без пропов, 5 — поле (висение)",
+   "> - **Ожидаемый результат:** выходы 5–8 с функциями 33–36 и выход 3 с функцией 70; числа по префиксам; сторона и первый параметр для каждого симптома; три ошибки и одна неприменимая строка",
+   "> - **Критерии зачёта:** 231 `Q_*`, 61 `Q_A_`, 32 `Q_P_`, 25 `Q_M_`; восемь симптомов распределены как в эталоне; ровно три ошибки и одна неприменимая строка; для железа — отдельные критерии; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** симптом 2 отнесён к коптеру — на крейсере подъёмные моторы стоят и `QTUN` нет; симптом 7 «исправлен» реверсом поверхностей — это нормальная стабилизация; `SCHED_LOOP_RATE,300` принят за ошибку",
+   "> - **Безопасность:** SITL и исходники — рисков нет; на железе пропеллеры сняты до шага 5 (мотор на канале сервы — травма на столе); висение в QSTABILIZE на 1–2 м, никого ближе 30 м; рывок или раскачка — газ в ноль и дизарм"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** find what the firmware assigned by itself after `Q_ENABLE`, count parameters by prefix, assign eight symptoms to the copter, plane or VTOL side and find the errors in a parameter file",
+   "> - **Equipment and software:** ArduPlane 4.7.2 SITL (the `quadplane` model, `sim_vehicle.py -v ArduPlane -f quadplane`), Python, the source; for hardware — a QuadPlane, Motor Test",
+   "> - **Input data:** `Tools/autotest/default_params/quadplane.parm`; `plane-4.7.2.pdef.json`; the eight symptoms of step 3; the 4+1 aircraft file fragment of step 4",
+   "> - **Steps:** 1–2 — SITL and script (assigned outputs, prefix map), 3–4 — paper (symptoms, errors in the file); moving to hardware: 1–4 — bench without props, 5 — field (hover)",
+   "> - **Expected result:** outputs 5–8 with functions 33–36 and output 3 with function 70; the prefix counts; the side and first parameter for each symptom; three errors and one inapplicable line",
+   "> - **Pass criteria:** 231 `Q_*`, 61 `Q_A_`, 32 `Q_P_`, 25 `Q_M_`; eight symptoms assigned as in the reference; exactly three errors and one inapplicable line; hardware — separate criteria; in full in the self-check at the end",
+   "> - **Typical errors:** symptom 2 assigned to the copter — at cruise the lift motors are stopped and there is no `QTUN`; symptom 7 \"fixed\" by reversing the surfaces — it is normal stabilization; `SCHED_LOOP_RATE,300` taken for an error",
+   "> - **Safety:** SITL and source — no physical risk; on hardware props off until step 5 (a motor on a servo channel injures on the bench); hover in QSTABILIZE at 1–2 m, nobody within 30 m; jerk or oscillation — zero throttle, disarm"
+  ]
+ },
+ "ap-vtol-modes": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** разобрать прогоны SITL QuadPlane: прямой переход, Q-assist в CRUISE, обратный переход, этапы посадки в миссии, залипший датчик скорости и QRTL, проверить формулы и затем выполнить переход на железе",
+   "> - **Оборудование и ПО:** SITL ArduPlane 4.7.2 (модель quadplane, ускорение 4×), скрипт pymavlink; для железа — QuadPlane после `ap-quadplane`, лог с `QTUN.Trn`",
+   "> - **Исходные данные:** параметры SITL по умолчанию: `AIRSPEED_MIN` 13, `AIRSPEED_CRUISE` 25, `Q_ASSIST_SPEED` 18, `Q_TRANSITION_MS` 5000, `Q_TRANS_DECEL` 2; миссия шага 4",
+   "> - **Шаги:** 1–6 — SITL (прямой переход, Q-assist, обратный переход, посадка в миссии, отказ датчика скорости, RTL); переход на железо: 1–2 — земля без пропов, 3 — поле (первый переход), 4 — разбор лога",
+   "> - **Ожидаемый результат:** порог, время и дистанция перехода; объяснение цикла Q-assist; набор высоты и путь торможения; расчёт airbrake; время и действие `Q_TRANS_FAIL`; дистанция QRTL",
+   "> - **Критерии зачёта:** 18.3 м/с, 9.2 с, 159 ± 10 м; правило `Q_ASSIST_SPEED` < `AIRSPEED_MIN`; 19.5 ± 1 м и 91 ± 5 м; 130.6 против 130 м; 8 с и QLAND; 158.8 м; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** «переход длится 5 с» — забыта фаза AIRSPEED_WAIT (4.2 с); airbrake 92 м — забыта добавка 2V; «QLOITER тормозит с `Q_TRANS_DECEL`» — с тумблера торможение задают `Q_BACKTRANS_MS` и `Q_A_ANGLE_MAX`",
+   "> - **Безопасность:** SITL — рисков нет; на железе пропеллеры только на полётном шаге; первый переход от 60 м, против ветра, коридор не меньше 200 м, никого ближе 30 м; нет «Transition airspeed reached» за `Q_TRANS_FAIL` или крен больше 30° — QHOVER"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** analyse SITL QuadPlane runs: forward transition, Q-assist in CRUISE, back transition, mission landing stages, a stuck airspeed sensor and QRTL, check the formulas, then fly a transition on hardware",
+   "> - **Equipment and software:** SITL ArduPlane 4.7.2 (quadplane model, 4× speedup), a pymavlink script; for hardware — a QuadPlane after `ap-quadplane`, a log with `QTUN.Trn`",
+   "> - **Input data:** SITL defaults: `AIRSPEED_MIN` 13, `AIRSPEED_CRUISE` 25, `Q_ASSIST_SPEED` 18, `Q_TRANSITION_MS` 5000, `Q_TRANS_DECEL` 2; the step 4 mission",
+   "> - **Steps:** 1–6 — SITL (forward transition, Q-assist, back transition, mission landing, airspeed sensor failure, RTL); moving to hardware: 1–2 — ground with props off, 3 — field (first transition), 4 — log review",
+   "> - **Expected result:** threshold, time and distance of the transition; explanation of the Q-assist cycle; altitude gain and braking distance; the airbrake calculation; time and action of `Q_TRANS_FAIL`; the QRTL distance",
+   "> - **Pass criteria:** 18.3 m/s, 9.2 s, 159 ± 10 m; the rule `Q_ASSIST_SPEED` < `AIRSPEED_MIN`; 19.5 ± 1 m and 91 ± 5 m; 130.6 against 130 m; 8 s and QLAND; 158.8 m; in full in the self-check at the end",
+   "> - **Typical errors:** \"the transition takes 5 s\" — the AIRSPEED_WAIT phase (4.2 s) forgotten; airbrake 92 m — the 2V allowance forgotten; \"QLOITER decelerates at `Q_TRANS_DECEL`\" — with the switch braking is set by `Q_BACKTRANS_MS` and `Q_A_ANGLE_MAX`",
+   "> - **Safety:** SITL — no physical risk; on hardware props on only for the flight step; first transition from 60 m, into the wind, a 200 m corridor, nobody within 30 m; no \"Transition airspeed reached\" within `Q_TRANS_FAIL` or bank over 30° — QHOVER"
+  ]
+ }
+}

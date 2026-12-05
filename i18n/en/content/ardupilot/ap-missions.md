@@ -16,7 +16,7 @@ related:
 next:
   - ap-ekf
 source: content/ardupilot/ap-missions.md
-source_hash: 36103c7f2db3
+source_hash: 3fe6dfaac2a5
 ---
 
 ## summary
@@ -113,6 +113,16 @@ Mission Planner → Survey (Grid): camera (sensor, focal length), altitude 80 m,
 - **If you get it wrong here:** absolute altitudes in a mission planned for a different site → the vehicle heads underground or into the sky; you catch that with the elevation profile and a run in `ap-sitl`. A mission time longer than the battery capacity allows → the battery failsafe overrides the mission in the middle of the route (`ap-safety-fs`); where the sag comes from is in `f-power`.
 
 ## practice
+> **Lab card**
+> - **Goal:** build a mission in SITL through the ground station and from code, run three scenarios on one route and check `DO_JUMP`, `DO_CHANGE_SPEED` and the end of the list in SITL
+> - **Equipment and software:** SITL (ArduCopter 4.7.2), Mission Planner or QGC, Python with pymavlink, `check_lab_log.py <log.bin> --lab mission`
+> - **Input data:** the `ROUTE` route as data; the step 4 plan — a 100 × 100 m square at 20 m, speeds 5 and 10 m/s, no RTL at the end
+> - **Steps:** 1 — SITL through the ground station, 2 — SITL from code (mission upload), 3 — SITL (three scenarios on one route), 4 — SITL (jump, speed, end of list)
+> - **Expected result:** the `.waypoints` file; the upload result; three scenarios with no coordinates in the code; the downloaded mission file, the order of `Reached`, leg times and speeds
+> - **Pass criteria:** `Reached` 3, 4, 3, 4, 7, 8; 5.0 ± 0.2 and 10 ± 0.3 m/s; legs 20–23 s and 13.5–15.5 s; 20 s after waypoint 8 — AUTO at 20 ± 0.5 m; in full in the self-check at the end
+> - **Typical errors:** upload hangs — items sent in one batch without waiting for requests; reply 13 — `seq` does not match the position; a leg flown three times — `param2` is 2; 10 m/s on the first leg — `DO_CHANGE_SPEED` after waypoint A
+> - **Safety:** SITL work — no physical risk; the motor-failure scenario only in SITL (hexa or X8), on a real vehicle only an octocopter per `ap-heavy`: 20 m or more, no payload, nobody within 30 m, a spotter
+
 ### Step 1. A mission in SITL through the GCS
 1. Start SITL: `sim_vehicle.py -v ArduCopter --console --map`.
 2. In Mission Planner (Plan) or QGC (Plan) place a TAKEOFF to 20 m, three waypoints, and an RTL.

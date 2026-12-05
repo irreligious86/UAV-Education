@@ -16,7 +16,7 @@ related:
 next:
   - ap-missions
 source: content/ardupilot/ap-sitl.md
-source_hash: 79bbf0cb5d2a
+source_hash: d5abd0ba64bc
 ---
 
 ## summary
@@ -154,6 +154,16 @@ The rule this gives: SITL answers "does the logic do what I meant?"; the bench a
 - **If you get it wrong here:** you carried PIDs and filters from SITL over to a real vehicle → the simulation has no vibration or motor noise, so the values do not fit; tuning is done from real logs (`ap-tuning`). You did not degrade the GPS and the link yourself → the failsafe "passed" on ideal sensors, while in the field degradation looks different (`nav-resilience`).
 
 ## practice
+> **Lab card**
+> - **Goal:** install SITL, fly a takeoff and RTL from the console and a pymavlink script, check parameter layers, speedup, wind and transmitter loss, and write a scenario that reads its route from a file
+> - **Equipment and software:** Ubuntu, ArduPilot source on the `Copter-4.7.2` tag (or `git checkout Copter-4.7.3`), MAVProxy, Python with pymavlink; SITL only
+> - **Input data:** the `lab.parm` layer on top of `copter.parm` (`RTL_ALT_M` = 20); routes in `routes/` in the `north_m,east_m,alt_m` format, example `routes/square_20m.csv`
+> - **Steps:** 1–5 — SITL (installation, first start, pymavlink script, project structure, parameter layers, speedup, wind and `SIM_RC_FAIL = 1`); lab — a "takeoff → circuit → landing" scenario on two routes in SITL
+> - **Expected result:** altitudes and time to climb 10 m for RTL above home and 40 m from it; the climb time on the firmware clock; the step 5 output; the time for each of two routes
+> - **Pass criteria:** speedup 10× ± 1; tilt 5–8° in 8 m/s wind; case A ≤ 10.5 m, B 20 ± 0.5 m, RTL after 1–1.5 s; script — 9.5 m in 5–9 s; in full in the self-check at the end
+> - **Typical errors:** the script hangs on `recv_match` — the `MAV_CMD_SET_MESSAGE_INTERVAL` request dropped; `PreArm` — the EKF is not using GPS yet, wait 10–20 s; case B climbed to 15 m — old `eeprom.bin` without `-w` or `lab.parm` not last in `--defaults`
+> - **Safety:** no hardware (SITL) — no physical risk
+
 ### Step 1. Installation (Ubuntu)
 ```
 git clone --recurse-submodules https://github.com/ArduPilot/ardupilot.git

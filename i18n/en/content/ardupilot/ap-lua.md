@@ -16,7 +16,7 @@ related:
 next:
   - ap-heavy
 source: content/ardupilot/ap-lua.md
-source_hash: 75b5dbaafb3c
+source_hash: 799befd5a498
 ---
 
 ## summary
@@ -122,6 +122,16 @@ Selection rule (a course guideline). Lua suits logic that can live with a reacti
 - **If you get it wrong here:** `SCR_HEAP_SIZE` too high → the EKF may fail to initialize → the vehicle does not arm, and people look for the cause in navigation (`ap-ekf`). Too low → the script fails, and the guard entered in the FMEA as a mitigation is not running at the moment of the failure (`ap-safety-fs`).
 
 ## practice
+> **Lab card**
+> - **Goal:** enable scripting in SITL, write a switch indicator script, run the motor failure applet and chaos scripts, test a guard and inject a timed fault, including what a script error does to arming
+> - **Equipment and software:** SITL (ArduCopter 4.7.2, the `octa-quad` and `hexa` frames), Lua, Python with pymavlink, `lupa` and pytest; the `motor_failure_test.lua` applet
+> - **Input data:** `examples/lua-protection` (`guard.lua` and tests); the scripts of steps 2 and 6 (`fault_inject.lua`); the `lua.parm` layer
+> - **Steps:** 1–4 — SITL (scripting, indicator, motor failure, chaos set), 5 — pytest tests, then SITL acceptance, 6 — SITL (timed fault, two runs)
+> - **Expected result:** `Scripting2 -> …` lines; `MOT_STOP_BITMASK` appearing; a third guard with its own test; the step 6 output: arming refusal, cut altitude, call period, PWM
+> - **Pass criteria:** one line per switch flick; pytest passes before and after the change; run 1 — result 4, run 2 — cut at 13–16 m, motor 1 at 1950 µs, motor 2 below 1400 µs; in full in the self-check at the end
+> - **Typical errors:** `switch_report: no channel with RCx_OPTION=301` — switch not assigned or SITL not restarted; arming rejected again — `bad.lua` still in `scripts/`; `FLT_DELAY` back to 5 — the second run started with `-w`
+> - **Safety:** `SIM_*` scripts — SITL only; the applet on hardware only on an octocopter per `ap-heavy`, never a quad; guard — own `POLY`, LOITER at 10 m, nobody within 15 m (30 m for 7″+); abort — LOITER, land, `SCR_ENABLE = 0`
+
 ### Step 1. Enable scripting in SITL
 ```
 param set SCR_ENABLE 1

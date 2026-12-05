@@ -32,7 +32,7 @@ related:
 next:
   - ap-ekf
 source: content/ardupilot/ap-sensors.md
-source_hash: fd6b2485475e
+source_hash: 9bd2ef05b33d
 ---
 
 ## summary
@@ -299,6 +299,16 @@ The rule: put first the monitor that describes **the whole power circuit**, beca
 - **If you get it wrong here:** a heading from wrong offsets gives toilet bowling in Loiter and an `EKF variance` failure (`nav-resilience`, `ap-ekf`); a sum missing one battery understates consumption, and the `BATT_LOW_MAH` threshold triggers late (`ap-safety-fs`); a tube zero taken in wind understates the airspeed all the way to a stall (`ap-setup-plane`).
 
 ## practice
+> **Lab card**
+> - **Goal:** calculate current interference compensation and compass calibration checks, Large Vehicle MagCal by hand, battery multipliers, sum and failsafe, choose methods and find three mistakes, then check on hardware
+> - **Equipment and software:** calculation without a flight controller or simulator, with the formulas from the theory; for hardware — a vehicle, a compass, a pitot tube, a multimeter, a charger, a ground station
+> - **Input data:** the training parameter excerpts and the step 1 `MAG` table; the step 2 field model data; the step 3 octocopter with two 6S and avionics; vehicles A, B, C and the step 4 excerpt
+> - **Steps:** 1–4 — calculation on paper (current interference, Large Vehicle MagCal, sensors and failsafe, method choice and three mistakes); moving to hardware: 1–6 — bench without props, except CompassMot
+> - **Expected result:** the MOT vector, `COMPASS_MOTCT`, interference percentage and vector lengths; offsets for 60° and 52°; multipliers, mask, four case decisions, time to threshold; methods and three mistakes
+> - **Pass criteria:** MOT = (−1.8, 0.6, −3.1) mG/A, interference 27.4 ± 0.2 %; offsets (−184.8, −65.3, 206.8) ± 0.3; 11.21, 10.89, 43.18, 38.01; mask 6; 10.0 min; exactly three mistakes; in full in the self-check at the end
+> - **Typical errors:** the minus in MOT forgotten — the compensation doubles the interference; offsets as "measured − expected"; multipliers 10.79 and 37.05 — the fraction upside down; mask 3 instead of 6 — bits counted from one
+> - **Safety:** calculation — no physical risk; on hardware props off everywhere except CompassMot: 50–75 % throttle, props flipped, vehicle tied down, people behind the operator; over 5 kg — MagFit from a log; battery failsafe on the ground with props off
+
 The lab is a calculation exercise: you need neither a flight controller nor a simulator. All parameter excerpts and tables of readings are a training example assembled by hand; they are not exports from a vehicle. The answers are fully determined by the formulas of the theory.
 
 ### Step 1. Current interference and a calibration check

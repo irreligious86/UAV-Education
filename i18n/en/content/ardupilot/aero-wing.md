@@ -20,7 +20,7 @@ related:
 next:
   - ap-heavy
 source: content/ardupilot/aero-wing.md
-source_hash: b14b75b39064
+source_hash: c91a51118e81
 ---
 
 ## summary
@@ -109,6 +109,16 @@ The defaults come from the source of the 4.7.2 tag (`ArduPlane/Parameters.cpp`, 
 - **If you get it wrong here:** you underestimated V_s → `AIRSPEED_MIN` is too low → a stall right after the transition to the wing (`ap-quadplane`). An aft CG → sharp, twitchy pitch responses on the very first launch, which is why the CG is checked before AUTOTUNE (`ap-plane-tuning`).
 
 ## practice
+> **Lab card**
+> - **Goal:** calculate the wing (S, MAC, loading, V_s, cruise, turn), find the CG, run ArduPlane's formulas in a script, justify the parameters and check V_s against a flight
+> - **Equipment and software:** Python 3 (`wing_lab.py`), a neutral point calculator; for the field — the wing with an airspeed sensor or GPS, logs `TECS`, `ARSP`, `CTUN.NavPitch`
+> - **Input data:** span, root and tip chords, sweep and mass of your wing; the module's example — 0.4 m², 2 kg, C_Lmax 1.1
+> - **Steps:** 1–2 — paper (wing calculation, CG), 3 — calculation by script, 4 — paper (parameters), 5 — field (stall onset in FBWA, dive test)
+> - **Expected result:** the calculation table; the CG point with a 10% MAC margin; measured and calculated stall speed; a line of justification for every airspeed and TECS parameter
+> - **Pass criteria:** ≈ 8.5, 12 and 10.1 m/s on the example; flight differs from the calculation by no more than 10–20%; `AIRSPEED_MIN` no lower than ~1.2·V_s; script: 8.53, 34.3° at 11 m/s, 11.89 m/s, 2.24 m; in full in the self-check at the end
+> - **Typical errors:** difference well above 20% — an error in C_Lmax or the airspeed measurement, trust the measurement; `AIRSPEED_MIN` equal to straight-flight V_s — no margin in a 45° turn; 45° at any airspeed in script block 3 — load factor as cos φ
+> - **Safety:** at least 50 m above obstacles, `STALL_PREVENTION` = 1, a spotter, nobody within 30 m of the path; slow down 1 m/s at a time; first sign of a stall — throttle and stick forward; a sharp wing drop — stop testing
+
 ### Step 1. Wing calculation
 Measure the span, the root and tip chords, and the sweep; calculate S, MAC, wing loading, V_s (C_Lmax 1.1 for an airfoil without high-lift devices), a cruise speed of 1.4 V_s, and V_s in a 45° turn.
 

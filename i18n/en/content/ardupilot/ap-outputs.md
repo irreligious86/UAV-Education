@@ -28,7 +28,7 @@ related:
 next:
   - ap-tuning
 source: content/ardupilot/ap-outputs.md
-source_hash: 0fa054c654b3
+source_hash: 1b866d702619
 ---
 
 ## summary
@@ -205,6 +205,16 @@ Nothing in this area was renamed between 4.6.3 and 4.7.2 (the general table is i
 - **If you get it wrong here:** a servo in a group with DShot blocks arming, and in a group with PWM motors it silently burns out at 400 Hz; a wrong `SERVO_BLH_POLES` or BDShot mask moves the filter off the noise, and the vibration comes back in `ap-tuning`; an error in the motor numbers flips the vehicle on takeoff (`ap-setup-scratch`, `ap-quadplane`); counting on the safety switch to hold all outputs lets you down: a gripper or a parachute servo moves with safety on until 0 is written to `BRD_SAFETY_MASK`.
 
 ## practice
+> **Lab card**
+> - **Goal:** build an output plan by timer groups and find conflicts, build and decode masks, calculate a servo pulse in the firmware's arithmetic, find three errors and convert eRPM to RPM, then check on hardware
+> - **Equipment and software:** calculation without a flight controller or simulator; for hardware — your board and its `hwdef.dat`, a separate BEC for servos and the strip, MAVFTP, the ESC configuration program
+> - **Input data:** the MatekH743 output table from `libraries/AP_HAL_ChibiOS/hwdef/MatekH743/hwdef.dat`; the step 1 task (four DShot600 motors, two 50 Hz servos, a strip, a relay); the training files of steps 1 and 4
+> - **Steps:** 1–4 — calculation on paper (plan and conflicts, masks, servo pulse, three errors); moving to hardware: 1–6 — bench without props
+> - **Expected result:** groups and a working plan, three conflicts with messages; mask values and decodings; six pulses; three errors, RPM and frequency
+> - **Pass criteria:** groups {1, 2}, {3, 4, 5, 6}, {7, 8, 9, 10}, {11, 12}, {13}; 15, 207, 768, 4288; 1646, 1347, 1347, 1900, 1380, 1669 µs with no tolerance; 21000 RPM and 350 Hz; in full in the self-check at the end
+> - **Typical errors:** 1647 and 1381 — the fraction rounded, the firmware truncates; servos left on outputs 5 and 6 — the mode is set per timer; 1536 — weight 2^n instead of 2^(n − 1); 10500 RPM — divided by poles, not pole pairs
+> - **Safety:** calculation — no physical risk; on hardware props off for the whole check; servos and strip from a separate BEC, not the flight controller's 5 V; Motor Test at 5–10%; passthrough disarmed, with the battery
+
 The lab is a calculation exercise: you need neither a flight controller nor a simulator. All parameter files below are a training example assembled by hand; they are not a dump from a real vehicle. Every answer follows from the tables and formulas in the theory.
 
 The input data is the output table of the MatekH743 board from the Copter-4.7.2 source, the file `libraries/AP_HAL_ChibiOS/hwdef/MatekH743/hwdef.dat`, lines 145–157:

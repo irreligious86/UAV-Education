@@ -18,7 +18,7 @@ related:
 next:
   - ap-vtol-modes
 source: content/ardupilot/ap-quadplane.md
-source_hash: 51e73ba5470d
+source_hash: 52025ef2ac4a
 ---
 
 ## summary
@@ -104,6 +104,16 @@ The ArduPilot documentation does not compare the layouts, so the table below is 
 - **If you get it wrong here:** a motor function is assigned to an output that is physically wired to a servo, and the other way around → the ESC receives a servo signal → the motor spins up with no command: that is an injury on the bench, so check with the props off only (`f-safety`). `AIRSPEED_MIN` too low relative to V_s → a stall right after the transition (`aero-wing`).
 
 ## practice
+> **Lab card**
+> - **Goal:** bring up a tilt QuadPlane with the props off: output map, `SERVOn_FUNCTION`, tilt and response in MANUAL and QSTABILIZE, arming and failsafe — then fly the first hover and transition
+> - **Equipment and software:** a tilt-rotor QuadPlane on ArduPlane, a ground station, Motor Test or a servo tester, a transmitter with an arming switch; SITL for the failsafe
+> - **Input data:** a parameter file saved before changes; the "output → device" map built by hand; `Q_ENABLE`, `Q_FRAME_CLASS`, `Q_TILT_*`
+> - **Steps:** protocol 1–7 — bench without props, 8 — arming and failsafe (SITL, bench, then flight); first flight 1–3 — field (hover, QLAND, transition)
+> - **Expected result:** an "output → device → function → protocol → timer group" table; end positions `SERVOn_MIN/MAX/TRIM`; a "stick → what responds → which way" table for both modes
+> - **Pass criteria:** every `SERVOn_FUNCTION` matches the map; DShot motors and PWM servos share no timer group; motors forward in MANUAL, up in QSTABILIZE, no jerks or hum; arming only from the switch; ground failsafe triggers; in full in the self-check at the end
+> - **Typical errors:** a motor spins with no command or a servo drives against the mechanism — function on the wrong output (check the map); motors tilt the wrong way — no `SERVOn_REVERSED`; servo hums at power-up — output on a motor protocol
+> - **Safety:** props off for the whole protocol, failsafe first in SITL; hover 30 s at 1–2 m, nobody within 30 m, jerk or oscillation — zero throttle, disarm; transition from 60 m, 200 m corridor, bank over 30° — QHOVER, QLAND
+
 ### Bring-up protocol (props off!)
 1. Save the parameters to a file.
 2. Build the "output → physical device" map by hand, one output at a time.

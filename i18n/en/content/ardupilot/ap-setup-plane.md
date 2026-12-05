@@ -29,7 +29,7 @@ related:
 next:
   - ap-plane-tuning
 source: content/ardupilot/ap-setup-plane.md
-source_hash: ffe615c54a47
+source_hash: b15baf0d8e55
 ---
 
 ## summary
@@ -315,6 +315,16 @@ In the log after the flight (`ap-logs`): `ATT` has the demanded and actual roll 
 - **If you get it wrong here:** a reversed output with a correct stick shows only in FBWA and breaks AUTOTUNE and RTL (`ap-plane-tuning`); an `AIRSPEED_MIN` that is too low gives a stall in the RTL turn and in a QuadPlane transition (`ap-quadplane`); `ARSPD_USE = 0` leaves TECS without airspeed, and people look for the "bad altitude tune" in the wrong place.
 
 ## practice
+> **Lab card**
+> - **Goal:** calculate surface pulses for three planes, find wrong reverses, build the failsafe timeline, calibrate the airspeed sensor and bank limits, find three mistakes in a file, then set up the plane on hardware
+> - **Equipment and software:** calculation without a flight controller or simulator (the arithmetic of firmware 4.7.2); for hardware — a plane, servos on a separate BEC, a transmitter, an airspeed sensor, SITL (`sim_vehicle.py -v ArduPlane`) for the failsafe
+> - **Input data:** the training files of planes A, B, C and D; the step 3 failsafe parameters; a 2 kg wing, 0.4 m², V_s = 8.5 m/s; the step 5 training file
+> - **Steps:** 1–5 — calculation on paper (pulses, reverses, failsafe, airspeed and bank, three mistakes); moving to hardware: 1–7 — bench without the prop (failsafe first in SITL), 8 — field, 9 — post-flight review
+> - **Expected result:** sixteen pulses with directions; correct reverses; failsafe event times; Δp, `ARSPD_RATIO`, banks, radius; three faulty lines
+> - **Pass criteria:** sixteen pulses exactly; reverses 1, 1, 0; short event at 1.2 s (±0.05), long at 5.0–5.4 s; 131.2 Pa, 2.47, 32.8°, 18.4°, 20 m; exactly three lines; in full in the self-check at the end
+> - **Typical errors:** 1710 instead of 1310 — `SERVO5_REVERSED = 1` forgotten; 1450 and 1050 for the elevons — `MIXING_GAIN = 0.5` skipped; 2.22 instead of 2.47 — speed ratio not squared; scenario 4 "mission continues" — the action follows the mode at link loss
+> - **Safety:** prop off until item 8, servos from a separate BEC; ground failsafe — throttle suppression can release without warning; transmitter-off test from 100 m within line of sight; no CIRCLE within 3 s or heading toward people — transmitter on, FBWA, land
+
 The lab is a calculation exercise: you need neither a flight controller nor a simulator. All parameter files below are a training example assembled by hand; they are not an export from a real vehicle. Every answer follows from the formulas and tables of the theory; the numbers were checked with a script that reproduces the arithmetic of firmware 4.7.2.
 
 Common data for steps 1 and 2. RC inputs: `RCn_MIN = 1000`, `RCn_MAX = 2000`, `RCn_TRIM = 1500`, not reversed, expo `MAN_EXPO_*` = 0. In MANUAL the demand = 4500 × (pulse − 1500) / 500, that is 9 units per microsecond. The "mechanics" note says where the surface goes as the pulse width rises: that is a property of the servo installation, and you can only see it by eye.

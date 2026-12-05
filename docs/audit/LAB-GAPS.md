@@ -5,34 +5,34 @@ lab card; "already in the lab" lists material that exists elsewhere in the pract
 summarised into the card (steps headings, the self-check line, safety rules, expected records, a
 `## diagnostics` section for typical errors).
 
-**69 of 176 lessons meet the standard; 107 have no card.**
+**93 of 176 lessons meet the standard; 83 have no card.**
 
 | Section | Lesson | Card | Already in the lab |
 |---|---|---|---|
-| ardupilot | aero-wing | none | steps, pass, safety, expect, errors |
-| ardupilot | ap-ahrs-choice | none | steps, pass, safety, errors |
-| ardupilot | ap-aux-tune | none | steps, pass, safety, expect, errors |
-| ardupilot | ap-companion | none | steps, pass, safety, expect, errors |
-| ardupilot | ap-ekf | none | pass, expect, errors |
-| ardupilot | ap-heavy | none | steps, pass, safety, expect, errors |
-| ardupilot | ap-intro | none | pass, safety, expect, errors |
-| ardupilot | ap-logs | none | pass, expect, errors |
-| ardupilot | ap-lua | none | steps, pass, safety, errors |
-| ardupilot | ap-missions | none | steps, pass, safety, expect, errors |
-| ardupilot | ap-notify | none | steps, pass, safety, expect, errors |
-| ardupilot | ap-osd-video | none | steps, pass, safety, expect, errors |
-| ardupilot | ap-outputs | none | steps, pass, safety, expect, errors |
-| ardupilot | ap-payload | none | steps, pass, safety, expect, errors |
-| ardupilot | ap-plane-tuning | none | steps, pass, safety, expect, errors |
-| ardupilot | ap-quadplane | none | pass, safety, expect, errors |
-| ardupilot | ap-safety-fs | none | steps, pass, safety, expect, errors |
-| ardupilot | ap-sensors | none | steps, pass, safety, expect, errors |
-| ardupilot | ap-setup-plane | none | steps, pass, expect, errors |
-| ardupilot | ap-setup-scratch | none | steps, pass, safety, expect, errors |
-| ardupilot | ap-sitl | none | steps, pass, expect, errors |
-| ardupilot | ap-tuning | none | steps, pass, safety, expect, errors |
-| ardupilot | ap-vtol-anatomy | none | steps, pass, expect, errors |
-| ardupilot | ap-vtol-modes | none | steps, pass, safety, expect, errors |
+| ardupilot | aero-wing | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ardupilot | ap-ahrs-choice | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ardupilot | ap-aux-tune | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ardupilot | ap-companion | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ardupilot | ap-ekf | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
+| ardupilot | ap-heavy | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ardupilot | ap-intro | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
+| ardupilot | ap-logs | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
+| ardupilot | ap-lua | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ardupilot | ap-missions | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ardupilot | ap-notify | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ardupilot | ap-osd-video | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ardupilot | ap-outputs | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ardupilot | ap-payload | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ardupilot | ap-plane-tuning | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ardupilot | ap-quadplane | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
+| ardupilot | ap-safety-fs | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ardupilot | ap-sensors | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ardupilot | ap-setup-plane | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ardupilot | ap-setup-scratch | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ardupilot | ap-sitl | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ardupilot | ap-tuning | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ardupilot | ap-vtol-anatomy | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ardupilot | ap-vtol-modes | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | betaflight | bf-adjustments | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | betaflight | bf-arming-safety | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | betaflight | bf-blackbox | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |

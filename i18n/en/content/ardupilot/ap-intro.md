@@ -16,7 +16,7 @@ related:
 next:
   - ap-sitl
 source: content/ardupilot/ap-intro.md
-source_hash: 5fb242851241
+source_hash: d0c93170712b
 ---
 
 ## summary
@@ -213,6 +213,16 @@ You choose a board by features, not by price. There is one threshold in the sour
 - **If you get it wrong here:** after an update you loaded an old `.param` file or a script with 4.6 names → the write silently does nothing → failsafe and RTL run on defaults, not on your values (`ap-safety-fs`). `ARMING_SKIPCHK` is not 0 → some pre-arm checks are skipped → a bad compass or GPS surfaces in flight as "EKF variance" (`ap-ekf`).
 
 ## practice
+> **Lab card**
+> - **Goal:** find the key frame, arming and failsafe parameters in SITL, save them to a dated file, compare STABILIZE, ALT_HOLD and LOITER and check the first hover with a log script
+> - **Equipment and software:** SITL (ArduCopter 4.6.3), a ground station, `check_lab_log.py --lab hover`; for the pre-flight check — your own copter, Motor Test, a transmitter
+> - **Input data:** SITL with the default frame (no `-f`); the parameters `FRAME_CLASS`, `FRAME_TYPE`, `ARMING_SKIPCHK` (`ARMING_CHECK` in SITL), `FS_THR_ENABLE`; a hover log
+> - **Steps:** first list 1–4 — SITL (parameters, file, modes); pre-flight check: 1–4 — bench without props (Motor Test, calibrations, failsafe: SITL then bench, `PreArm`), 5 — field (hover)
+> - **Expected result:** the values of the four parameters with a sentence on each; the file `2026-11-09_sitl-quad.param`; what each mode holds and the LOITER refusal message; the `check_lab_log.py --lab hover` output next to the log
+> - **Pass criteria:** file saved before changes; `FRAME_CLASS = 1`, `FRAME_TYPE = 0`; mode notes match the reference; `check_lab_log.py --lab hover` passes every item (vibration p95 < 30, thrust 0.2–0.6, sag < 15%); in full in the self-check at the end
+> - **Typical errors:** LOITER "does not engage" before a GPS fix — an expected refusal, not a fault; `FRAME_TYPE = 1` — SITL started with `-f X`; `PreArm` — read the message and remove the cause, do not disable the checks
+> - **Safety:** props off for Motor Test, calibrations (ESC — full throttle) and failsafe; first flight — nobody within 15 m (30 m for 7″+), 30 s at 1–2 m; jerk or spin — throttle to zero and disarm, oscillation — land
+
 ### A first look with no risk
 1. Go through the SITL module: everything below can be done in the simulator.
 2. Open the full parameter list in the GCS and find `FRAME_CLASS`, `FRAME_TYPE`, `ARMING_SKIPCHK`, and `FS_THR_ENABLE` (in SITL 4.6.3 you will see `ARMING_CHECK` instead of `ARMING_SKIPCHK`).

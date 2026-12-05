@@ -25,7 +25,7 @@ related:
 next:
   - ap-safety-fs
 source: content/ardupilot/ap-osd-video.md
-source_hash: bfe8055b20aa
+source_hash: 2fc70316f5fc
 ---
 
 ## summary
@@ -179,6 +179,16 @@ The names, values, and defaults of the `OSD*`, `MSP_*`, and `VTX_*` parameters i
 - **If you get it wrong here:** the pilot does not see a low battery or a failsafe and learns about them from the crash (`ap-safety-fs`); a wrong VTX power causes interference for others and overheating (`link-vtx`); an open parameter screen blocks arming.
 
 ## practice
+> **Lab card**
+> - **Goal:** determine the active OSD screen for three switch methods, check a layout against grids, choose port, OSD type and options for four video systems, find three errors and calculate VTX power, then check on hardware
+> - **Equipment and software:** calculation without a flight controller or simulator, with the tables from the theory; for hardware — a flight controller with a digital air unit or an analog VTX, goggles, a fan
+> - **Input data:** the training files of vehicles A and B; the screen 2 layout for WTFOS; the four video systems of step 3; `VTX_POWER = 300`
+> - **Steps:** 1–5 — calculation on paper (screens, grid, port and type, three errors, VTX power); moving to hardware: 1–6 — bench without props
+> - **Expected result:** screen sequences; items off the 50×18 and 30×16 grids; four parameter triples and the mask; three errors; mW, dBm, dB and `VTX_OPTIONS`
+> - **Pass criteria:** method 1 — 1, 1, 2, 3, 3; triples (42, 5, 0), (42, 5, 4), (33, 3, 0); mask 49; 200 mW, 23.0 dBm, 6.0 dB, `VTX_OPTIONS = 7`; in full in the self-check at the end
+> - **Typical errors:** bounds taken as "min < PWM ≤ max" — the firmware uses "min ≤ PWM < max"; row 18 treated as valid in an 18-row grid; `VTX_POWER` "rounded" to 400 — the firmware only rounds down
+> - **Safety:** calculation — no physical risk; on hardware props off for the whole check; cool a digital air unit on the bench with a fan; screw on the VTX antenna before applying power
+
 The lab is a calculation exercise: you need neither a flight controller nor a simulator. The parameter files below are a training example assembled by hand; they are not a dump from a real vehicle. Every answer follows from the tables in the theory.
 
 ```

@@ -17,7 +17,7 @@ related:
 next:
   - ap-ahrs-choice
 source: content/ardupilot/ap-ekf.md
-source_hash: 117eb1e892ce
+source_hash: 78e32884366b
 ---
 
 ## summary
@@ -73,6 +73,16 @@ A HeeWing T1 on its stock F405: there is no compass on board at all, and the GPS
 - **If you get it wrong here:** a compass next to the power wiring → `XKF4.SM` rises with throttle → "EKF variance" in Loiter; you fix it by moving the compass (`el-emi`), not with the `FS_EKF_THRESH` threshold. No healthy position → RTL on radio loss degrades to Land or AltHold (`ap-safety-fs`).
 
 ## practice
+> **Lab card**
+> - **Goal:** check EKF health, inject a GPS glitch in SITL up to the EKF failsafe and compare yaw from the compass and from GSF
+> - **Equipment and software:** SITL (ArduCopter), Mission Planner or MAVProxy
+> - **Input data:** none: the glitch is set by the simulator's `SIM_GPS*` parameters (names via `param show SIM_GPS*`); `FS_EKF_ACTION` and `EK3_SRC1_YAW` (1 and 8) are checked
+> - **Steps:** EKF health 1–3 — ground station; GPS glitch 1–4 — SITL (LOITER takeoff to 20 m, glitch, failsafe); sources — SITL
+> - **Expected result:** `ERR` 11/2 and the `POS` deviation as a number; the time from glitch start to the failsafe and what the vehicle did; seconds and meters of flight for GSF yaw to converge
+> - **Pass criteria:** `ERR` with `Subsys` 11, `ECode` 2 (after recovery, 0); failsafe triggered deliberately (`ERR` for subsystem 17, action exactly per `FS_EKF_ACTION`); GSF convergence recorded; in full in the self-check at the end
+> - **Typical errors:** variances rose but nothing happened — 1 or 2 selected and the mode does not require position (only 3 lands from any mode); yaw undefined on the ground with `EK3_SRC1_YAW = 8` — not an error; raising `FS_EKF_THRESH` blindly
+> - **Safety:** no hardware (SITL) — no physical risk
+
 ### Checking EKF health
 1. In Mission Planner, open the EKF status window from the HUD: the variance bars should be green and low.
 2. In MAVProxy: watch the `EKF3 IMU0 ...` messages at startup and wait for "is using GPS" before arming in a mode that requires position.
