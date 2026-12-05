@@ -181,7 +181,7 @@ Slots 29–56, 10 Dec 19:20 to 17 Dec 13:20 UTC.
 | 30 | Fri 11 Dec 01:20 | [x] | Bring labs to the standard: foundation (23 modules). |
 | 31 | Fri 11 Dec 07:20 | [x] | Bring labs to the standard: Betaflight (23). |
 | 32 | Fri 11 Dec 13:20 | [x] | Bring labs to the standard: INAV and radio link (23). |
-| 33 | Fri 11 Dec 19:20 | [ ] | Bring labs to the standard: ArduPilot (24). |
+| 33 | Fri 11 Dec 19:20 | [x] | Bring labs to the standard: ArduPilot (24). |
 | 34 | Sat 12 Dec 01:20 | [ ] | Bring labs to the standard: PX4 and ROS 2 (19). |
 | 35 | Sat 12 Dec 07:20 | [ ] | Bring labs to the standard: companion computer, first 15 modules. |
 | 36 | Sat 12 Dec 13:20 | [ ] | Bring labs to the standard: companion computer, remaining 15 modules. |
