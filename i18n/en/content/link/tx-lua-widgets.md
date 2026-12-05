@@ -20,7 +20,7 @@ related:
 next:
   - ops-field
 source: content/link/tx-lua-widgets.md
-source_hash: 7fd626782f06
+source_hash: 3c737d3e8a2d
 ---
 
 ## summary
@@ -170,6 +170,16 @@ What each sensor means and which thresholds people set is in the CRSF telemetry 
 - **If you get this wrong:** a wrong cell count shows 4.2 V/cell on a pack that is really at 3.5 V/cell, and the pilot drains the battery to zero (`f-power`); a blank screen from `ERROR in refresh()` is something the pilot notices only at the field; a mix script instead of a widget disables a control channel when it crashes (`link-edgetx`, Mixer Scripts).
 
 ## practice
+> **Lab card**
+> - **Goal:** build the LinkBox Lua widget for EdgeTX, check its syntax, run it through a 14-frame test harness and compare it with the telemetry screen on the radio
+> - **Equipment and software:** a computer with Lua 5.3 (WSL on Windows), `tools/lua/harness.lua`, optionally the Companion simulator; for hardware — a colour EdgeTX 2.11 or newer radio, an aircraft with ELRS and telemetry
+> - **Input data:** the `tools/lua/LinkBox/main.lua` code; widget requirements (LQ thresholds 80 and 50, `RxBt` per cell, `FM`, `1RSS` / `RSNR` / `TPWR`); harness zone 225 × 122
+> - **Steps:** 1–4 — computer (sensors and options, code, `luac5.3 -p`, test harness); 5 — Companion simulator, optional; moving to hardware: 1–6 — bench, props off
+> - **Expected result:** your own `main.lua`; the `luac5.3 -p` output; the harness log for 14 frames; on hardware — six widget values checked against the telemetry screen
+> - **Pass criteria:** the harness passes 14 frames without Lua errors: frame 2 — `4.10V/c 6S`, frame 9 — `3.23V/c 4S`, frame 13 — `per cell`; ≤ 2000 instructions per call (reference 393); in full in the self-check at the end
+> - **Typical errors:** `getValue` without `isCurrent` — `0` in frame 6; cell count reset in `update` — `3S` in frame 9; the “≤ 4.5 V” check after the `Cells` option — `0.65V/c 6S`; a fraction in `drawNumber` — a Lua error
+> - **Safety:** props off, bench check; first back up the whole SD card; `ERROR in …` on screen or the radio slow to respond — delete the `LinkBox` folder and restore the backup
+
 A lab without hardware: build the LinkBox widget, check its syntax and run it on the test harness. You need a computer with Lua 5.3 (`apt install lua5.3` on Debian/Ubuntu; WSL on Windows). Widget requirements: LQ in large digits colored by thresholds (a course guideline: 80 and up green, 50–79 yellow, below 50 red; the thresholds are options), `RxBt` with per-cell voltage, `FM`, a `1RSS` / `RSNR` / `TPWR` line, after a link loss the last values in gray and a seconds counter, and a compact view for a small zone (the large layout from 180 × 100 pixels, a course guideline).
 
 ### Step 1. Sensors and options

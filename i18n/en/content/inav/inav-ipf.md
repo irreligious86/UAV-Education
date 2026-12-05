@@ -15,7 +15,7 @@ related:
   - ap-lua
 next: []
 source: content/inav/inav-ipf.md
-source_hash: ef4f136451c6
+source_hash: b4797f2f0b92
 ---
 
 ## summary
@@ -165,6 +165,16 @@ The rules are executed in a fixed order at ~10 Hz; there are no loops, functions
 - **If you get it wrong here:** a voltage protection without DELAY → the sag on a throttle punch drops the voltage below the threshold for a second, and RTH activates by itself in the middle of the flight; the cause is then looked for in failsafe (`inav-setup-scratch`), not in the rules. Override RC on a channel the pilot controls → the rule conflicts with the real stick; modes need a separate “virtual” channel.
 
 ## practice
+> **Lab card**
+> - **Goal:** build an IPF protection “voltage below threshold for more than 3 s and home farther than 50 m → latch and RTH via `Override RC Channel`” and check it with a truth table
+> - **Equipment and software:** INAV 9.1.0 (operation numbers are the same in 8.0.1), the configurator (Programming tab), CLI, INAV SITL; an aircraft with OSD and a reset switch
+> - **Input data:** the `logic` line format and the numbers from `programming/logic_condition.h`; the step 2 CLI lines; the step 4 truth table
+> - **Steps:** 1–3 — rules in the configurator and CLI, GVAR as state (bench); 4 — truth table on the bench without props; the lab — bench, INAV SITL, then the field at a short distance
+> - **Expected result:** in your repository: the `logic`/`gvar` dump, the filled-in truth table, an OSD video with the GVAR state
+> - **Pass criteria:** all five truth-table rows give the expected output on the bench (50 m threshold instead of 300 m), the Programming tab shows the same rule states; in full in the self-check reference at the end
+> - **Typical errors:** no DELAY — RTH on a short sag under hard throttle; no STICKY — RTH drops out once voltage recovers; activator false or operand type mixed up (value 1 vs GVAR 1) — rule never fires
+> - **Safety:** truth table on the bench without props; restore real operands and recheck Programming; check the reset switch clears the latch; field: nobody within 15 m (30 m for 7″ and larger), failsafe checked, reset switch is the abort
+
 ### Step 1. The first pair of rules in the configurator
 The Programming tab: rule 0 — `Flight` > `Home distance [m]` greater than `100`; rule 1 — activator 0, the operation `Set VTx Power Level`, value 3. Save and check the tab: the state of the conditions is shown live.
 

@@ -27,7 +27,7 @@ related:
 next:
   - inav-ipf
 source: content/inav/inav-led-pinio-beeper.md
-source_hash: 7b468ade9d73
+source_hash: a0a6d85c5ea4
 ---
 
 ## summary
@@ -236,6 +236,16 @@ The Betaflight names are from `bf-led-buzzer` and the 2025.12 tree.
 - **If you get it wrong here:** `timer_output_mode … LED` on the servo timer → the servos are gone, arming is blocked by `PWMOUT`, and you end up looking for the cause in the mixer (`inav-mixer-vtol`). The `boxId` number 37 instead of 47 in `pinio_box1` → the VTX switches on SERVO AUTOTRIM. A strip of 24 LEDs on the flight controller's BEC → a 5 V sag, reboots of the receiver and the GPS (`el-power-design`).
 
 ## practice
+> **Lab card**
+> - **Goal:** decode and write `led` lines, build PINIO and a distance-based camera shutter in logic, predict beeper sounds, calculate strip current and find three errors in a config
+> - **Equipment and software:** calculation without a flight controller or simulator; for hardware — an INAV board with PINIO, an LED strip, a beeper, a multimeter and an ammeter
+> - **Input data:** step 1 `led`, `mode_color`, `color` lines; L = 800 m, d₀ = 1248 m, 12 m/s; a 24-LED strip, a 5 V 2 A BEC, other loads 0.55 A
+> - **Steps:** 1–4 — calculation on paper (strip, PINIO and shutter, beeper, current and three errors); moving to hardware: 1–6 — bench, props off
+> - **Expected result:** the answers and lines of steps 1–4; PINIO levels in both switch positions and after a reboot; the measured current of the white strip
+> - **Pass criteria:** 27 frames, 12 m, 792 m, 2.5 s, 0.25 s, 32 and 20 frames; 1.9 s, 1.45 s, 360 ms; 1.44 A, 2.98 A, 13 LEDs, 2.16 A (±0.02 A); in full in the self-check at the end
+> - **Typical errors:** 26 frames — d₀ ignored; 49 in `pinio_box2` or 38 in `aux` — internal `boxId` instead of USER; in a rule with operation 38 operand A is channel 1…4 or ARM: throttle or arming without the pilot
+> - **Safety:** props off at every item; screw the VTX antenna on before PINIO powers it; on the Receiver tab make sure the rule changes only CH12 and leaves channels 1…4 and ARM alone
+
 The lab is a calculation exercise: no flight controller and no simulator. All the configurations below are a teaching example assembled by hand, not the output of a real aircraft. The numbers were computed with a script using the formulas of the module.
 
 ### Step 1. The strip: decode and write

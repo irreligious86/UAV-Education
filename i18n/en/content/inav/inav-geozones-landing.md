@@ -24,7 +24,7 @@ related:
 next:
   - inav-ipf
 source: content/inav/inav-geozones-landing.md
-source_hash: be22f618ff15
+source_hash: 476c93911f12
 ---
 
 ## summary
@@ -206,6 +206,16 @@ A comparison of the 8.0.1 and 9.1.0 trees: `navigation_geozone.c`, the settings 
 - **If you get it wrong here:** a `vertex count` mismatch silently turns off all the zones, and RTH flies through the forbidden area; a `fwapproach` that is not in the slot of the selected safehome gives a spiral instead of an approach (`inav-wing`); `geozone_no_way_home_action = EMRG_LAND` puts the aircraft down far from home at the first dead end.
 
 ## practice
+> **Lab card**
+> - **Goal:** decode geozones, work out what INAV does in eight positions, choose a safehome, calculate a wing landing approach and find three errors in a config
+> - **Equipment and software:** no hardware or simulator — a calculator and squared paper, 9.1.0 names and formats; for moving to hardware — a wing with GPS and OSD
+> - **Input data:** arming point `500000000`, `300000000`; the `geozone`, `safehome` configs, `fwapproach 3 5000 0 1 270 -180 0`; `nav_fw_land_approach_length = 40000`, `nav_fw_loiter_radius = 7500`
+> - **Steps:** 1–5 — calculation on paper (zones, eight positions, safehome, approach, three errors); moving to hardware: 1–3 — bench without the prop, 4–5 — field (approaching the FZ border, autolanding)
+> - **Expected result:** zones in local metres; the eight-position table; safehome distances; approach points and altitudes, γ; on hardware — the `GEOZONE` flag, the safehome number in the OSD, operand 41
+> - **Pass criteria:** distances 208.6, 175.9, 70.8, 172.4 m, safehome 3 chosen; heading 90°, h_fa = 3332 cm, γ = 5.29°, motor off at 338.4 m; the eight reference-table rows; in full in the self-check at the end
+> - **Typical errors:** east computed without cos 50° — 467.5 m instead of 300.5; zone 0 taken for a rectangle — errors in positions 4 and 5; at 125 m answered “descent to 105 m” — the altitude-limit branch is checked first
+> - **Safety:** prop off until item 4; fly after manual flights, checked RTH and failsafe; nobody within 30 m of the path; from 80 m, at least 20 m below the FZ ceiling; finger on MANUAL; landing axis clear
+
 The lab needs no hardware and no simulator: all the answers are derived from the formulas and rules of the theory. The configs below are a **teaching example assembled by hand** from the 9.1.0 names and formats. You need a calculator and a sheet of graph paper.
 
 The arming point and the origin of the local coordinates: 50.0000000° N, 30.0000000° E (`500000000`, `300000000`). cos 50° = 0.64279, so north N = Δlat × 0.01113195 m, east E = Δlon × 0.0071555 m.

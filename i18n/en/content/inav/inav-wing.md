@@ -16,7 +16,7 @@ related:
 next:
   - inav-ipf
 source: content/inav/inav-wing.md
-source_hash: 20e97d312a81
+source_hash: 973e211c1940
 ---
 
 ## summary
@@ -83,6 +83,16 @@ MANUAL on a switch; the CG as calculated; `platform_type = AIRPLANE`, the Flying
 - **If you get it wrong here:** `nav_fw_cruise_thr` too low → the wing stalls while climbing in RTH or on a mission (`aero-wing`, `inav-missions`). The autotune result was not saved with the stick command after disarm → the next flight runs on the old values. Failsafe LAND on a fixed wing without a checked `failsafe_throttle` is a downward spiral, that is, a controlled impact (`inav-setup-scratch`).
 
 ## practice
+> **Lab card**
+> - **Goal:** set up the mixer and reversals of a flying wing, calculate throttle and launch numbers, launch the wing with NAV LAUNCH and run Autotune
+> - **Equipment and software:** a flying wing with INAV (`platform_type = AIRPLANE`, Flying Wing preset), motor on S1, elevons on servos, the configurator (Outputs tab); the exercises need no hardware
+> - **Input data:** the throttle formula and defaults from the “Default numbers and how to set them” section; `nav_fw_climb_angle` 20°, `nav_fw_dive_angle` 15°, `nav_fw_pitch2thr = 20`, `nav_fw_cruise_thr` 1300
+> - **Steps:** 1 — bench without the prop (mixer, reversals, trims) and the elevon table on paper; 2 — modes; 3 — throttle calculation and field (throw, ANGLE, CRUISE, RTH); 4 — Autotune in the field
+> - **Expected result:** the elevon table for eight cases; throttle calculation and unit conversions; `fw_ff_roll` and `fw_ff_pitch` before and after Autotune
+> - **Pass criteria:** throttle 1600 climb, 1250 descent; with `pitch2thr` = 20 limited to 1700 and 1200; (3) 1500; radius 75 m, circle 471 m; 3 m/s; 0.5 s and 5 s; in full in the self-check at the end
+> - **Typical errors:** in ANGLE the surfaces help the bank — a reversal, fixed in the mixer, not on the radio; descent throttle written as 1550 — pitch sign forgotten; circle computed from 7500 m — the radius is in centimetres
+> - **Safety:** step 1 prop off, battery only holding the wing; nobody within 30 m or in the throw line; arm with wing in hand, fingers clear of prop; no throw — disarm; bank over 45° or dive — MANUAL, throttle zero
+
 ### Step 1. Mixer and reverses
 1. `platform_type = AIRPLANE`, the Flying Wing preset, save.
 2. Prop off for the whole of step 1; connect the battery only with the wing held. The Outputs tab: the motor on S1, the elevons on servos. Check: stick right — the right elevon up, the left down; stick back — both up.

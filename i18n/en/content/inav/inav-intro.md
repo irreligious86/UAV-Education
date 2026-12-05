@@ -15,7 +15,7 @@ related:
 next:
   - inav-gps
 source: content/inav/inav-intro.md
-source_hash: 62a7946e584d
+source_hash: 561bc043385e
 ---
 
 ## summary
@@ -164,6 +164,16 @@ Unchanged between 8.0.1 and 9.1.0 are all the settings the course names in the o
 - **If you get it wrong here:** raised `nav_mc_pos_z_p` or `nav_mc_vel_z_p` left in place after the upgrade to 9.x → the estimator relies more on the accelerometer, and the throttle oscillates in altitude hold, in RTH and on a mission (`inav-gps`). You bypassed the arming block without a GPS fix → home — the arming point — is recorded without a fix, and RTH as the failsafe procedure has nothing to rely on (`inav-setup-scratch`).
 
 ## practice
+> **Lab card**
+> - **Goal:** build a basic INAV configuration (platform, sensors, modes), check the estimator on the ground without props and fly a first flight with ALTHOLD, POSHOLD and RTH
+> - **Equipment and software:** a flight controller with INAV and the right target, a compass, GPS on a UART, OSD; Configurator 9.1 (Mixer, Ports, GPS tabs); a phone compass
+> - **Input data:** none; the modes and parameters (`platform_type`, `align_mag`, `failsafe_procedure`, `nav_rth_altitude`) are set along the way
+> - **Steps:** 1–3 — bench without props (flashing and mixer, sensor calibration, modes on switches); 3b — estimator check on the ground without props; 4 — field (ANGLE, ALTHOLD, POSHOLD, RTH)
+> - **Expected result:** checked motor and servo directions; the step 3b table (heading, distance to home, altitude, satellites); notes on behaviour in POSHOLD and RTH
+> - **Pass criteria:** heading ±10° on all four sides; distance to home ±2 m over 20 m; altitude 2 ± 0.5 m; 3D fix, ≥ 10 satellites, HDOP ≤ 1.5–2; no self-check — norms in the step 3b table
+> - **Typical errors:** compass not calibrated or wrong `align_mag` — POSHOLD “circles”; home recorded in the wrong place — RTH goes the wrong way; wing uncontrollable in MANUAL — servo reversal or wrong mixer preset
+> - **Safety:** outputs are checked without props; fly only after step 3b with `failsafe_procedure` and `nav_rth_altitude` set, nobody within 15 m (30 m for 7″+); finger on ANGLE; any drift or circling — ANGLE and land
+
 ### Step 1. Platform and mixer
 1. Flash the board with INAV for the right target.
 2. The Mixer tab: select `platform_type` and a preset (Quad X, Flying Wing…), apply, save.

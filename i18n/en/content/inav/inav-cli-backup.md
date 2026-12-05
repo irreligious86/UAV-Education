@@ -23,7 +23,7 @@ related:
 next:
   - inav-mixer-vtol
 source: content/inav/inav-cli-backup.md
-source_hash: 8d6d6dd2879a
+source_hash: 58869e776506
 ---
 
 ## summary
@@ -201,6 +201,16 @@ And the main thing that is in no file: a diff stores only the differences from t
 - **If you get it wrong here:** a backup from `diff` instead of `diff all` — after a restore the VTOL has no second mixer profile (`inav-mixer-vtol`); a missed red line — the profile linking is off, and the PIDs do not follow the mode; someone else's `acczero_*` — the horizon and navigation are wrong (`inav-gps`).
 
 ## practice
+> **Lab card**
+> - **Goal:** mark up an 8.0.1 `diff all` for the move to 9.1, count what `diff` would lose, order the restore steps and decode the arming flags
+> - **Equipment and software:** no hardware or simulator needed; Python for the converter; for the hardware part — your own board with INAV, Configurator, CLI
+> - **Input data:** the training `diff all` of the “4+1” VTOL from `inav-mixer-vtol` (91 lines, 69 command lines); `8_to_9.json`; flag lines in the `cliStatus()` format
+> - **Steps:** 1–4 — calculation on paper and with the converter (markup, `diff` versus `diff all`, restore order, flags); moving to hardware — bench, props off the whole time
+> - **Expected result:** the line markup and the resulting file; the `diff` line count; the step order and three errors; the `armingFlags` bits and mask; on hardware — `diff all` files matching line by line
+> - **Pass criteria:** 63 / 4 / 1 / 1, 68 command lines in the resulting file; `diff all` — 69, `diff` — 38, 32 lost; order D → F → C → B → G → A → E; mask 1325312 = 0x143900; in full in the self-check at the end
+> - **Typical errors:** backup taken with `diff`, not `diff all` — the VTOL has no hover mode; `save` over `### ERROR: Invalid name` — settings stayed at defaults; bit mixed up (`ACC` — 13, `COMPASS` — 12) — mask 0x142900
+> - **Safety:** props off the whole time; before the first flight on a restored or moved config — control surface and motor directions without props and a failsafe check on the bench
+
 No hardware or simulator is needed: everything is solved from the tables of this module. The fragment below is a **teaching example assembled by hand** following the format of `printConfig()` and `settings.yaml` 8.0.1 (all the setting names were checked with a script against the 8.0.1 tree and sit in their own sections); it is not the output of a real aircraft. The aircraft is the “4+1” VTOL from `inav-mixer-vtol`: three control profiles, two mixer profiles, profiles 1/1/1 active.
 
 ### Step 1. Mark up the 69 lines for 9.1

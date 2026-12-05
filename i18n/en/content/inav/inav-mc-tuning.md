@@ -29,7 +29,7 @@ related:
 next:
   - inav-missions
 source: content/inav/inav-mc-tuning.md
-source_hash: 806badb7b453
+source_hash: e148ae950512
 ---
 
 ## summary
@@ -238,6 +238,16 @@ A spiral in POSHOLD with a growing radius (toilet bowl) is not a PID problem. Th
 - **If you get it wrong here:** a raised `nav_mc_vel_z_p` shows up as throttle oscillation in RTH and a mission; an RPM filter without an ESC telemetry port — as hot motors with the filter “enabled”; `nav_mc_bank_angle` greater than `max_angle_inclination_*` — as drifting off the point in wind; a rate carried over from Betaflight without conversion is rejected by the CLI or makes the aircraft uncontrollably sharp.
 
 ## practice
+> **Lab card**
+> - **Goal:** from a `diff`, calculate PID coefficients, rate, TPA and ANGLE, repeat the EZ Tune arithmetic, map navigation symptoms to settings and find three errors in a config
+> - **Equipment and software:** no hardware or simulator — a calculator (`ez_tune.c`, `rc_curves.c`, `pid.c` arithmetic, 9.1.0 names); for moving to hardware — your own GPS quad and a hover log
+> - **Input data:** the training `diff` fragment of step 1; EZ Tune slider sets A, B, C; the four cases of step 3; the 7-inch quad config of step 4
+> - **Steps:** 1–4 — calculation on paper (coefficients and rate, EZ Tune, symptom → setting, three errors); moving to hardware — CLI without props, then the field
+> - **Expected result:** roll and pitch kP, kI, kD, kCD; the EZ Tune table for A, B, C; setting and direction for four cases; three errors with consequences; a hover log
+> - **Pass criteria:** rate at 60 % stick 133 °/s (±1); TPA 0.90; ANGLE setpoint 39.6 °/s (±0.2); tables B and C (`smith_predictor_delay` ±0.01 ms); 5.66 m/s² (±0.05); in full in the self-check at the end
+> - **Typical errors:** kI = 1.06 — I divided by 31 like P; 216 °/s at 60 % — expo forgotten; in case 1 `nav_mc_pos_xy_p` raised — the target stays at 12 m; missing `dshot_bidir` named as an error — no such setting
+> - **Safety:** props off while in the CLI; a `diff all` backup; nobody within 15 m (30 m for 7″+), PREARM switch on 7″+; manual modes up to 3 m, navigation at 5–10 m; oscillation or drift — ANGLE, land
+
 No hardware or simulator is needed: a calculator is enough. All the numbers below were produced by a script that repeats the arithmetic of `ez_tune.c`, `rc_curves.c` and `pid.c`; the config fragments are teaching examples assembled by hand from the 9.1.0 names, not the output of a real aircraft.
 
 ### Step 1. Gains and the rate from a `diff` fragment

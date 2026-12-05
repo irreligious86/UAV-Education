@@ -22,7 +22,7 @@ related:
 next:
   - inav-missions
 source: content/inav/inav-setup-scratch.md
-source_hash: 3b00b7298ea1
+source_hash: 4d39efd5af9e
 ---
 
 ## summary
@@ -84,6 +84,16 @@ On link loss the receiver must tell the flight controller about it: stop sending
 - **If you get it wrong here:** on link loss the receiver silently holds the last values (PWM/PPM without “no pulses”, SBUS without the failsafe flag) → failsafe does not trigger and RTH will not start (`link-elrs`, `bf-failsafe`). At the moment of failsafe there is no GPS, compass or baro → instead of RTH an emergency landing starts immediately wherever the aircraft is; the sensors are checked per `inav-gps`.
 
 ## practice
+> **Lab card**
+> - **Goal:** set up an INAV multirotor from scratch: in SITL — mixer, ports, channel map, battery calculation and `diff all`; on hardware — bench, sensors, first hover, POSHOLD, RTH and failsafe
+> - **Equipment and software:** INAV 9.1 SITL (the SITL tab of Configurator 9.1 or a gcc 13 build), Python; for hardware — a Quad X with ELRS, DShot ESCs, GPS and compass, a multimeter, a smoke stopper or bench supply, Blackbox
+> - **Input data:** the 4S 1500 mAh battery example: 16.42 V versus 15.95 V at `vbat_scale` = 1100, 1120 versus 1030 mAh, idle current 0.45 versus 0.69 A; the `aux` and failsafe config of steps 11–12, 14
+> - **Steps:** 1–17 — SITL and calculation (build, mixer, ports, receiver, protocol, battery, modes, `diff all`); hardware: 1–8 — bench without props, 9–10 — field (hover, POSHOLD, RTH, failsafe), 11–12 — tuning and backup
+> - **Expected result:** `diff all` from SITL and from the real aircraft; a CLI log with the `RX` flag; the channel table; new `vbat_scale`, `current_meter_scale`, `current_meter_offset`; Blackbox of a 60-second hover
+> - **Pass criteria:** throttle 1000 in `MSP_RC` with `map AETR`; battery 1132, 435, 104; voltage error < 50 mV/cell, mAh within 5 %; RTH from 100 m lands within 5 m of home; in full in the self-check at the end
+> - **Typical errors:** `map TAER` — throttle 1500 and the `THR` flag; the fraction inverted — `current_meter_scale` below 400; motors in the wrong order or direction — flips on first arm; a SITL diff with `*_hardware = FAKE` moved to the board
+> - **Safety:** props off until the first hover; smoke stopper or 1–2 A supply; nobody within 15 m (30 m for 7″+), PREARM on 7″+; shaking, drift over 1 m/s, throttle over 60 % — land; no RTH in 1.5 s — ANGLE
+
 ### Step 1. Build and run SITL, save the initial config
 The fastest way is the SITL tab in Configurator 9.1: Start, then Connect through “SITL”. To see what happens inside, build SITL yourself: with gcc 13.3 the 8.0.1 build took 19 seconds.
 

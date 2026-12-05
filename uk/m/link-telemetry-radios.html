@@ -85,6 +85,7 @@
 <p>Резервування: два незалежні канали телеметрії (наприклад, SiK + LTE) на різних портах польотного контролера — наземка бачить апарат через будь-який.</p>
 
 <h2 id="praktika">Практика</h2>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Ця практика йде в SITL. <a href="ap-sitl.html">Що прогін у симуляторі доводить, а що потребує стенда, справжніх датчиків або польоту</a>.</p></div>
 <h4 id="krok-1-nalashtuvannya-pari-sik" class="md-subheading">Крок 1. Налаштування пари SiK</h4>
 <p>Підключити модем до комп&#x27;ютера (USB-UART або через Mission Planner). Прочитати <code>ATI5</code> локального і <code>RTI5</code> віддаленого. Записати таблицю параметрів; виставити <code>NETID</code>, унікальний для свого апарата, і діапазон частот за правилами своєї країни. <code>AT&amp;W</code>, <code>ATZ</code> на обох (спочатку віддалений: <code>RT&amp;W</code>, <code>RTZ</code>).</p>
 <h4 id="krok-2-test-na-1-m-i-radio-status" class="md-subheading">Крок 2. Тест на 1 м і RADIO_STATUS</h4>

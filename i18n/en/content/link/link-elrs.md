@@ -19,7 +19,7 @@ related:
 next:
   - link-vtx
 source: content/link/link-elrs.md
-source_hash: 5699c9fd114a
+source_hash: f960c1b2f8e7
 ---
 
 ## summary
@@ -334,6 +334,16 @@ A known conflict: built-in SPI receivers. On all-in-one whoop boards the ELRS ra
 - **If you get this wrong:** the TX module is updated to 4.x, but a receiver or an SPI board on Betaflight 2025.12 stays on 3.x → no link, `RXLOSS` on the flight controller, arming blocked (`bf-arming-safety`, `bf-ports`). The packet rate is too high for the distance → a small RSSI margin, LQ drops "off a cliff", failsafe triggers (`bf-failsafe`, `rf-link-budget`).
 
 ## practice
+> **Lab card**
+> - **Goal:** choose an ELRS mode for the task, calculate telemetry, margin and range, predict 3.x/4.x compatibility, UID and Model Match, then check the link on the radio and in a log
+> - **Equipment and software:** the mode table and Python 3 (`examples/elrs-uid/uid_lab.py`); for hardware — a radio with `elrs.lua`, an ELRS module and receiver, Betaflight with Blackbox
+> - **Input data:** the three aircraft of task 1; RSSI = −96 dBm in the log; the table of eight transmitter/receiver pairs; the phrase `my-quad-2026`; RSSI = −86 dBm at 0.8 km
+> - **Steps:** tasks 1–6 — calculation without hardware (mode and telemetry, margin, compatibility, Telem Ratio, UID, range); hardware: setup on the radio on the ground, then Blackbox log analysis after a flight
+> - **Expected result:** intervals and thresholds for three aircraft; margins and range multipliers; outcomes of eight pairs; UID and the SYNC byte; on hardware — Lua versions, `C` in the corner, OSD RSSI threshold
+> - **Pass criteria:** (a) 4 ms, −108 dBm, 256 ms; margin 12, 16, 9, 19 dB; link in rows 2, 5, 6; SYNC byte 28; range 4.0 km ± 0.1 (2.0 km corrected); in full in the self-check at the end
+> - **Typical errors:** margin counted from −108 dBm for every mode — each mode has its own threshold; range by 10^(Δ/10) — the exponent must be Δ/20; row 3 “rebind with the phrase” — the version is built into the FC firmware
+> - **Safety:** change the mode only on the ground; after a mode, Switch Mode or Model Match change — failsafe check on the bench without props; never power the module without an antenna; `Max Power` no higher than your country's EIRP
+
 
 {{widget:elrs-calc}}
 

@@ -21,7 +21,7 @@ related:
 next:
   - inav-ipf
 source: content/inav/inav-osd-hd.md
-source_hash: ba1708b6a729
+source_hash: 6066e1892e92
 ---
 
 ## summary
@@ -191,6 +191,16 @@ A servo of 1000–2000 µs, center 1500, value 18: at 1750 µs the camera is tur
 - **If you get it wrong here:** a wrong `osd_video_system` — the elements at the edge are not visible, and the pilot misses an alarm; a threshold in the “wrong” units — altitude or distance blink too late (`inav-gps`); an MSP DisplayPort port on a board with an analog OSD — the MAX7456 is silent, and the cause is looked for in the camera and the VTX (`link-vtx`).
 
 ## practice
+> **Lab card**
+> - **Goal:** choose the HD OSD port and grid for four systems, check `osd_layout` lines against the grid, pack positions and convert alarm thresholds into firmware units
+> - **Equipment and software:** calculation without a flight controller or simulator; for hardware — an INAV flight controller, an HD air unit (HDZero, Walksnail or DJI) with antenna and fan, goggles
+> - **Input data:** air unit on UART4 (identifier 3); the ten `osd_layout` lines of step 2 and the `osd_custom_elements` line; thresholds in feet and km/h from step 4
+> - **Steps:** 1–4 — calculation on paper (port and grid, `osd_layout`, position packing, thresholds); moving to hardware: 1–5 — bench, props off
+> - **Expected result:** the `serial` and `osd_video_system` lines; elements dropped for three grids; 16-bit words; threshold values; on hardware — corner elements, layouts on a switch, a test alarm
+> - **Pass criteria:** mask 33554432; outside 50×18 — 14, 30, 12, outside 30×16 — six elements; words 8258, 9388, 194; thresholds 121, 2414, 18, 800, 1112, 3055, 45, 25 (±1); in full in the self-check at the end
+> - **Typical errors:** “≤” instead of “<” — nothing drops out of 50×18; the five-bit formula `x | (y << 5)` — words 8226 and 8812; `osd_alt_alarm = 400` or `osd_esc_temp_alarm_max = 80` — threshold in display units
+> - **Safety:** props off for the whole check; never power the air unit without an antenna, cool it with a fan; test alarm — lift the aircraft by hand to 1.5 m
+
 The lab is a calculation exercise, without a flight controller or a simulator. The configuration lines below were written for the exercise; they are not the output of a real aircraft.
 
 ### Step 1. The port and the grid for four systems

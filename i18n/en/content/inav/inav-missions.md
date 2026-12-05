@@ -15,7 +15,7 @@ related:
 next:
   - inav-wing
 source: content/inav/inav-missions.md
-source_hash: ef6f2bf609a6
+source_hash: 40b2bea082c5
 ---
 
 ## summary
@@ -94,6 +94,16 @@ Altitude 60 m, 70% side overlap with a camera horizontal FOV of 84° (the swath 
 - **If you get it wrong here:** the route is planned without regard to the RTH altitude → on RC loss the mission does not continue, failsafe triggers, and the aircraft returns below the obstacles (`inav-gps`, `inav-setup-scratch`). You arrived at a different field with yesterday's mission → arming is blocked, and the reason can be read in the OSD and `status` (`inav-intro`); the yaw stick bypass removes the protection, not the error.
 
 ## practice
+> **Lab card**
+> - **Goal:** record one mission in the configurator and in the CLI via a generator, compare the `wp` output and fly it with POSHOLD_TIME and RTH
+> - **Equipment and software:** INAV, the configurator (Mission Control tab), CLI, Python; an aircraft with GPS, checked RTH and failsafe, OSD
+> - **Input data:** 3–4 points at 30 m relative to home; the step 2 CLI lines; the generator coordinates from step 2b
+> - **Steps:** 1–2b — the mission in the configurator, in the CLI and via the Python generator (bench); 3 — field, flying the mission with NAV WP; the lab — comparing both methods and working out RC and GPS loss per point
+> - **Expected result:** two records of the mission with matching `wp` output; for each point, the RTH altitude above obstacles and the emergency landing place on RC and GPS loss
+> - **Pass criteria:** both methods give the same `wp`; generator first line `wp 0 1 504500000 305200000 3000 0 0 0 0`, last point `wp 3 4 0 0 0 1 0 0 165`; no self-check — criteria in the “Lab” section
+> - **Typical errors:** first point beyond `nav_wp_max_safe_distance` — will not arm; `wp save` not run — empty list after a reboot; lat/lon swapped — the point moves already in the 1st–2nd digit
+> - **Safety:** only after checked RTH and failsafe; `nav_rth_altitude` above obstacles, `failsafe_mission_delay` set, the whole route in line of sight, nobody within 15 m of any leg; manual takeoff in ANGLE; abort — switch NAV WP off
+
 ### Step 1. A mission in the configurator
 1. The Mission Control tab: place 3–4 waypoints, altitude 30 m relative to home.
 2. The last one is RTH with landing (or without, for a fixed wing).

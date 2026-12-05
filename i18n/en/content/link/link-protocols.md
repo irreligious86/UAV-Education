@@ -16,7 +16,7 @@ related:
 next:
   - link-elrs
 source: content/link/link-protocols.md
-source_hash: 4eb0123d0e6e
+source_hash: 1e187a6aa448
 ---
 
 ## summary
@@ -106,6 +106,16 @@ How to check a receiver swap: in Receiver the channels are AETR with endpoints a
 - **If you get this wrong:** inverted SBUS on a normal UART of an F4 board → garbage instead of frames, no channels, arming blocked by the `RXLOSS` flag (`bf-ports`, `bf-arming-safety`). Endpoints of 988…2012 not mapped to 1000…2000 → about 1.2 % of stick travel at each end (2.3 % in total) is dead; the `rxrange` command fixes it (`bf-rates-rc`).
 
 ## practice
+> **Lab card**
+> - **Goal:** connect a CRSF/ExpressLRS or SBUS receiver to Betaflight and check the protocol, channels, failsafe and telemetry
+> - **Equipment and software:** a flight controller with Betaflight (F4 or F7/H7/G4), a CRSF/ELRS or SBUS receiver, an EdgeTX radio, Betaflight Configurator and CLI
+> - **Input data:** none; the `get serialrx` output before the change
+> - **Steps:** no numbered steps: the “Connecting CRSF / ExpressLRS”, “Connecting SBUS”, “Check” sections and the failsafe and telemetry checks — all on the bench, failsafe without props
+> - **Expected result:** `get serialrx` output before and after the change; channel order and endpoints on the Receiver tab; the `RXLOSS` flag with the radio off; LQ and voltage sensors on the radio
+> - **Pass criteria:** `serialrx_provider = CRSF`, `serialrx_inverted = OFF`, `serialrx_halfduplex = OFF`; channels AETR, endpoints about 988–2012, centre 1500 ± a few units; `RXLOSS` with the radio off; in full in the self-check at the end
+> - **Typical errors:** SBUS on F4 wired to a UART without an inverter — channels do not move; the receiver holds last values — no `RXLOSS`; no controller TX → receiver RX wire or half-duplex on — no telemetry
+> - **Safety:** props off while the battery is connected; check the FC's reaction to switching the radio off on the ground without props
+
 ### Connecting CRSF / ExpressLRS to Betaflight
 1. Cross the wires: receiver TX → flight controller RX, receiver RX → flight controller TX. Plus 5 V and GND.
 2. Ports: enable Serial Rx on that UART.

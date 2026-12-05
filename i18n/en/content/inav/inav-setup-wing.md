@@ -22,7 +22,7 @@ next:
   - inav-wing
   - inav-missions
 source: content/inav/inav-setup-wing.md
-source_hash: b63e099dd375
+source_hash: 4ea6adf2ba58
 ---
 
 ## summary
@@ -80,6 +80,16 @@ Over home a wing does not hover but loiters with the radius `nav_fw_loiter_radiu
 - **If you get it wrong here:** a servo is reversed on the radio and not in `servo` or `smix` → the stick works correctly, but stabilization deflects the surface the opposite way: a reversed elevon ends the flight in the first second of the launch (`inav-wing`); the same rule and the same two checks for ArduPlane are in `ap-setup-plane`. A loiter radius smaller than `nav_fw_bank_angle` allows at this speed → the circle over home comes out wider than set (`inav-gps`).
 
 ## practice
+> **Lab card**
+> - **Goal:** set up an INAV flying wing from scratch: in SITL — mixer, ports, modes, failsafe, RTH and launch, CG and throw calculation; on hardware — bench, throw, autotrim, Autotune and RTH
+> - **Equipment and software:** INAV SITL (Configurator, RealFlight or X-Plane with “AR Wing”); for hardware — a 1.2 m, 1.6 kg wing, ELRS, ESC, servos, GPS and compass, a multimeter, a ruler, glasses
+> - **Input data:** the “Flying Wing” preset from `js/model.js`; the wing: span 1.20 m, chords 280 and 170 mm, tip sweep 200 mm; a 4S2P 6000 mAh pack; the failsafe, RTH and launch configs of steps 10–12
+> - **Steps:** 1–13 — SITL and calculation (mixer, ports, servos, CG, battery, modes, failsafe, RTH, launch, backup); hardware: B1–B8 — bench without the prop, F1–F6 — field
+> - **Expected result:** the servo table; CG and throws in mm; `inav-wing-sitl.txt` with `diff all`; launch and RTH logs; the final `diff all` after autotune and autotrim
+> - **Pass criteria:** no reversals in the servo table; CG 126–138 mm; voltage < 0.05 V/cell, mAh < 5 %; FAILSAFE after 0.7–0.8 s; 0.5 s delay and throttle 1700; radius 60 ± 15 m; in full in the self-check at the end
+> - **Typical errors:** reversal done on the radio — stabilisation deflects the surface the wrong way; `failsafe_throttle_low_delay` not 0 — disarm in the air while gliding; the ESC does not understand `ONESHOT125` — the motor will not spin
+> - **Safety:** prop off until F2; battery only holding the wing; glasses; wind ≤ 5 m/s; nobody within 30 m; bank over 45° or nose drop in first 2 s — MANUAL, throttle zero; no RTH in 2 s — MANUAL
+
 ### Step 1. Firmware, backup and starting SITL
 On hardware: before flashing save the `diff all` of the old firmware to a file (if it ran INAV or Betaflight), flash the target of your board with Full chip erase, with a Configurator of the same major version as the firmware. In SITL: the SITL tab → the profile “[Standard] Configurator” (in Configurator 8.x its name had a typo — “Confgurator”) → Start → Connect. The console message from the SITL.md documentation (not run here):
 

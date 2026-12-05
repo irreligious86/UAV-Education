@@ -21,7 +21,7 @@ related:
 next:
   - link-elrs
 source: content/link/link-edgetx.md
-source_hash: 8aa796711fd5
+source_hash: 3fe14dc532fc
 ---
 
 ## summary
@@ -221,6 +221,16 @@ The radio reports `Receiver No.` (0–63) to the module as the model number; Edg
 - **If you get this wrong:** expo or weight in the radio distort the rates and `rxrange` in `bf-rates-rc`; an arm that does not use the full travel of CH5 leaves ELRS in the "disarmed" state, so Dynamic Power will not raise the power to maximum on telemetry loss (`link-elrs`); trims left on cause drift in Acro; a model copy with the same receiver number breaks the failsafe check from `bf-failsafe` on someone else's aircraft.
 
 ## practice
+> **Lab card**
+> - **Goal:** build an EdgeTX model on paper or in Companion, calculate channel values in µs and CRSF units and design three voice alarms on logical switches
+> - **Equipment and software:** paper or EdgeTX Companion; for moving to hardware — an EdgeTX radio with ELRS, a 5" quad with Betaflight, Betaflight Configurator
+> - **Input data:** the example aircraft: 5" quad, Betaflight, ELRS 250 Hz, 6S 1300 mAh battery; switches `SA`, `SB`, `SC`, `SD`; the formulas and the reference table of step 2
+> - **Steps:** 1–3 — calculation on paper (model table, channel values, three logical switches); moving to hardware — bench without props, a log in a normal flight after the failsafe check
+> - **Expected result:** the Inputs, Mixes, Outputs tables; values in µs and CRSF; the alarm table with Special functions; on hardware — a Receiver tab screenshot and a CSV log with `RQly`, `RxBt`, `CH5(us)`
+> - **Pass criteria:** values within 1 unit of the table; 335 → 235 °/s, margin 0 units, margin 209 µs; `L02` threshold = cells × 3.5 V, `L03` — 80 % of capacity; on hardware sticks ±2 µs; in full in the self-check at the end
+> - **Typical errors:** no delay on `L02` — an alarm on every punch; the `L02` threshold not in the units `RxBt` arrives in — the alarm always or never sounds; relying on `L01` for a total link loss — without telemetry it is false
+> - **Safety:** props off for every check; the log on the bench or in a normal flight, only after the failsafe check has passed
+
 The lab is pen-and-paper: build a model on paper (or in Companion), compute what goes over the air, and design the alarms. No hardware needed. The example aircraft: a 5" quadcopter, Betaflight, ELRS 250 Hz, a 6S 1300 mAh battery; the switch layout as in the theory (`SA` 2-pos., `SB` 3-pos., `SC` 3-pos., `SD` 2-pos.).
 
 ### Step 1. The model table

@@ -28,7 +28,7 @@ related:
 next:
   - inav-ipf
 source: content/inav/inav-sensors-extra.md
-source_hash: c80e3be4fd29
+source_hash: 7bdb1c3aa11f
 ---
 
 ## summary
@@ -246,6 +246,16 @@ The lists `rangefinder_hardware`, `opflow_hardware`, `baro_hardware`, the values
 - **If you get it wrong here:** a sensor that is selected but not connected gives `HWFAIL` and an arming block (`inav-intro`); SURFACE with the rangefinder beyond its range lowers the aircraft by itself; an airspeed that reads high with `apa_pow` > 0 weakens the fixed-wing PIDs, and the error looks like a bad tune from `inav-setup-wing`.
 
 ## practice
+> **Lab card**
+> - **Goal:** decide whether a rangefinder sample is accepted, calculate pitot and virtual airspeed, calibrate optical flow from a sample table and find errors in the settings of three aircraft
+> - **Equipment and software:** no hardware or simulator — a calculator with cosine and square root, 9.1.0 names and constants; for hardware — a rangefinder, a flow sensor, a pitot, temperature sensors, a tape measure
+> - **Input data:** eight VL53L1X samples (`inav_max_surface_altitude = 200`); MS4525, `fw_reference_airspeed = 1500`, `apa_pow = 120`; seven flow packets of step 3; the three-aircraft table of step 4
+> - **Steps:** 1–4 — calculation on paper (rangefinder, airspeed, flow calibration, three errors); moving to hardware: 1–4 — bench without props, 5–6 — flight
+> - **Expected result:** the sample table with cos θ, altitude and reliability; speeds and multipliers; `opflow_scale`; the three aircraft errors; on hardware — a tape-measure check and an out-and-back pass
+> - **Pass criteria:** threshold 0.9724; rows 1, 2, 5, 7 accepted; reliability 0.723 (±0.005), quality MID; `pitot_scale` = 1.08; `opflow_scale` = 9.535 (±0.01); on hardware — 5 cm, 10 %, 1 m/s; in full in the self-check at the end
+> - **Typical errors:** angles compared separately instead of cos roll × cos pitch — row 3 “accepted”; the wind vector taken as “where it blows from” — 13 m/s; rows 5 and 6 in the sums — scale 9.82
+> - **Safety:** props off until item 5; nobody in the flight area (indoors — nets or an empty hall), start at 0.5–1 m; pitot flights at 50 m and higher, nobody within 30 m; finger on the SURFACE switch
+
 The lab needs no hardware and no simulator: all the answers are derived from the formulas and rules of the theory. The sets of settings and the tables of readings are a **teaching example assembled by hand** from the 9.1.0 names and constants. You need a calculator with cosine and square root.
 
 ### Step 1. Rangefinder: is the reading accepted or not

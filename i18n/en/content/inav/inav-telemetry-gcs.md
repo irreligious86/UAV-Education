@@ -30,7 +30,7 @@ related:
 next:
   - inav-missions
 source: content/inav/inav-telemetry-gcs.md
-source_hash: b984dd3865b4
+source_hash: 640c0c2781bb
 ---
 
 ## summary
@@ -252,6 +252,16 @@ Two more 9.1 commands for a ground station and a companion: `MSP2_INAV_SET_WP_IN
 - **If you get it wrong here:** an invalid pair of functions on one UART resets the whole port table — the receiver and the GPS are gone, and you end up looking for the cause in them; a fourth MSP port for Bluetooth has the same effect; a safety mode on CH13…CH32 can be latched by any MSP device with the command `MSP2_INAV_SET_AUX_RC`; an override mask with throttle and a permanently enabled mode hand the motor to a script — the consequences show up in `inav-mc-tuning` and failsafe.
 
 ## practice
+> **Lab card**
+> - **Goal:** decode a port dump and fix violations, calculate a MAVLink budget for SiK and ELRS, work out an MSP RC Override mask and choose a telemetry protocol for four aircraft
+> - **Equipment and software:** calculation without a flight controller or simulator; for hardware — an INAV flight controller, a CRSF radio, a USB-UART adapter and a MAVLink ground station
+> - **Input data:** the `serial` dump of an F405 wing (six UARTs); MAVLink rate sets A, B, C; SiK 57600 and ELRS 1:2; `failsafe_delay = 5`; the step 4 config with three errors
+> - **Steps:** 1–4 — calculation on paper (ports, MAVLink budget, override mask, four aircraft and three errors); moving to hardware: 1–4 — bench, props off
+> - **Expected result:** decoded ports and corrected lines; budgets and the “yes / no” table; masks and times; settings for four aircraft; on hardware — the `serial` table after a reboot
+> - **Pass criteria:** three violations (UART4, UART5, four MSP ports); 719, 1447, 402 bytes/s; bandwidths 365, 615, 1240 bytes/s; mask 263, effective 63; 900 and 700 ms; in full in the self-check at the end
+> - **Typical errors:** UART3 (MSP + LTM) called a violation — the pair is allowed; ELRS bandwidth 375, 625, 1250 — the burst / (burst + 1) factor forgotten; mask 526 — bits counted from one, not zero
+> - **Safety:** props off at every item; MSP RC Override mask without bit 3 (throttle), the mode on a switch
+
 The lab is a calculation exercise: no flight controller and no simulator. All the configurations below are a teaching example assembled by hand, not the output of a real aircraft. The numbers were recomputed with a script using the formulas from the theory.
 
 ### Step 1. Decode the port dump

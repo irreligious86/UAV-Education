@@ -5,7 +5,7 @@ lab card; "already in the lab" lists material that exists elsewhere in the pract
 summarised into the card (steps headings, the self-check line, safety rules, expected records, a
 `## diagnostics` section for typical errors).
 
-**46 of 176 lessons meet the standard; 130 have no card.**
+**69 of 176 lessons meet the standard; 107 have no card.**
 
 | Section | Lesson | Card | Already in the lab |
 |---|---|---|---|
@@ -133,29 +133,29 @@ summarised into the card (steps headings, the self-check line, safety rules, exp
 | foundation | ops-maintenance | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | foundation | ops-pilot-training | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | foundation | ops-weather | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
-| inav | inav-adjustments | none | steps, pass, safety, expect, errors |
-| inav | inav-cli-backup | none | steps, pass, safety, expect, errors |
-| inav | inav-geozones-landing | none | steps, pass, safety, expect, errors |
-| inav | inav-gps | none | steps, pass, expect, errors |
-| inav | inav-intro | none | steps, safety, errors |
-| inav | inav-ipf | none | steps, safety, expect, errors |
-| inav | inav-led-pinio-beeper | none | steps, pass, safety, expect, errors |
-| inav | inav-mc-tuning | none | steps, pass, safety, errors |
-| inav | inav-missions | none | steps, safety, expect, errors |
-| inav | inav-mixer-vtol | none | steps, pass, safety, expect, errors |
-| inav | inav-osd-hd | none | steps, pass, safety, expect, errors |
-| inav | inav-sensors-extra | none | steps, pass, safety, errors |
-| inav | inav-setup-scratch | none | steps, pass, safety, expect, errors |
-| inav | inav-setup-wing | none | steps, pass, safety, expect, errors |
-| inav | inav-telemetry-gcs | none | steps, pass, safety, expect, errors |
-| inav | inav-wing | none | steps, pass, safety, errors |
-| link | link-digital-video | none | steps, pass, safety, expect, errors |
-| link | link-edgetx | none | steps, pass, safety, expect, errors |
-| link | link-elrs | none | pass, expect, errors |
-| link | link-protocols | none | pass, safety, expect, errors |
-| link | link-telemetry-radios | none | steps, pass, expect, errors |
-| link | link-vtx | none | pass, expect, errors |
-| link | tx-lua-widgets | none | steps, pass, safety, errors |
+| inav | inav-adjustments | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| inav | inav-cli-backup | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| inav | inav-geozones-landing | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| inav | inav-gps | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| inav | inav-intro | goal, equip, input, steps, expect, pass, errors, safety | steps, safety, expect, errors |
+| inav | inav-ipf | goal, equip, input, steps, expect, pass, errors, safety | steps, safety, expect, errors |
+| inav | inav-led-pinio-beeper | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| inav | inav-mc-tuning | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| inav | inav-missions | goal, equip, input, steps, expect, pass, errors, safety | steps, safety, expect, errors |
+| inav | inav-mixer-vtol | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| inav | inav-osd-hd | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| inav | inav-sensors-extra | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| inav | inav-setup-scratch | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| inav | inav-setup-wing | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| inav | inav-telemetry-gcs | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| inav | inav-wing | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| link | link-digital-video | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| link | link-edgetx | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| link | link-elrs | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
+| link | link-protocols | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
+| link | link-telemetry-radios | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| link | link-vtx | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
+| link | tx-lua-widgets | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | math | math-linalg-rot | none | steps, pass, errors |
 | math | math-ode-dyn | none | steps, pass, expect, errors |
 | math | math-prob-est | none | steps, pass, expect, errors |

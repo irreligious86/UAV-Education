@@ -19,7 +19,7 @@ related:
 next:
   - mav-routing
 source: content/link/link-telemetry-radios.md
-source_hash: 32eef33ae4a0
+source_hash: b560f3b8fe1c
 ---
 
 ## summary
@@ -125,6 +125,16 @@ Redundancy: two independent telemetry links (for example SiK + LTE) on different
 - **If you get this wrong:** `AIR_SPEED`, `NETID` or the frequency range differ between the two radios → no link, and it looks like a misconfigured flight controller port. `AIR_SPEED` lowered for range without regard to the traffic → the air link cannot keep up, `txbuf` drops, the streams get trimmed. A powerful RFD900x without antenna separation from the GNSS → interference with the satellite receiver (`el-emi`, `est-gnss`).
 
 ## practice
+> **Lab card**
+> - **Goal:** set up a SiK modem pair, read `RADIO_STATUS`, estimate range margin at two `AIR_SPEED` values and measure MAVLink channel load
+> - **Equipment and software:** a pair of SiK modems with antennas, a USB-UART or Mission Planner, a flight controller or SITL, Python with pymavlink
+> - **Input data:** none; the `ATI5`/`RTI5` parameters of your pair and your country's frequency rules
+> - **Steps:** 1–2 — bench (pairing, the 1 m test and `RADIO_STATUS`); 3 — ground, modems 100–200 m apart; 4 — channel load with a pymavlink script
+> - **Expected result:** the parameter table of both modems; RSSI in dBm and fade margin; results at two `AIR_SPEED` values; the stream in KB/s next to the air bandwidth
+> - **Pass criteria:** `ATI5` and `RTI5` match on `AIR_SPEED`, `NETID`, `ECC`; dBm = RSSI / 1.9 − 127, margin (RSSI − noise) / 2; RSSI above ~190 at 1 m; `AIR_SPEED` 32 adds about +3 dB; in full in the self-check at the end
+> - **Typical errors:** `NETID`, `AIR_SPEED`, `ECC` or frequencies differ — modems will not link; local modem changed first — the remote no longer answers `RTI5`; the same `NETID` — someone else's telemetry
+> - **Safety:** screw the antennas on before powering either modem; the frequency range per your country's rules
+
 ### Step 1. Setting up a SiK pair
 Attach the antennas before powering either radio. Connect the radio to a computer (USB-UART or through Mission Planner). Read `ATI5` of the local radio and `RTI5` of the remote one. Write down the parameter table; set a `NETID` unique to your aircraft and the frequency range per your country's rules. `AT&W`, `ATZ` on both (the remote first: `RT&W`, `RTZ`).
 

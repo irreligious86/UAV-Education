@@ -14,7 +14,7 @@ related:
   - bf-modes-osd
 next: []
 source: content/link/link-vtx.md
-source_hash: 42814975736c
+source_hash: 0374f512d24f
 ---
 
 ## summary
@@ -94,6 +94,16 @@ Analog, Raceband (37 MHz step: R1 5658 … R8 5917), 200 mW. Four aircraft on R1
 - **If you get this wrong:** the FACTORY table frequencies do not match the VTX's own table → the OSD shows one channel, the transmitter works on another and interferes with a neighbor; sorted out by comparing in MHz and with the field's table (`ops-field`). You carried `set vtx_power = 3` over to a VTX with a different table → that is a different power: overheating on the ground or not enough range (`rf-link-budget`).
 
 ## practice
+> **Lab card**
+> - **Goal:** choose and change a VTX channel by a frequency plan, convert `vtxtable` power levels, pick a channel for a fifth pilot with intermodulation in mind and work out a crashed aircraft's behaviour
+> - **Equipment and software:** a VTX with SmartAudio/Tramp on a UART, Betaflight CLI, goggles; the exercise needs no hardware, only the tables from the theory
+> - **Input data:** `powervalues 14 20 26` and `powerlabels 25 100 400`; R1, R3, R5, R7 taken; candidates R2, R8, A2, A6 and F2 (5760 MHz)
+> - **Steps:** 0–6 — the channel change algorithm at the field; change via CLI and check — bench and field; exercise 1–4 — paper (power, fifth pilot, intermodulation, crashed aircraft)
+> - **Expected result:** the new frequency in the OSD, the drone log and the shared table; power conversions; candidate spacings; 2f₁ − f₂ products landing on taken channels
+> - **Pass criteria:** 26 dBm = 398 mW; level 3 on the other VTX — 501 mW; +6 dB ×2, +12 dB ×4 range; R8 chosen (5917 MHz); four of 12 products hit taken channels; in full in the self-check at the end
+> - **Typical errors:** F2 taken as free — only 28 MHz to R3; `vtx_power = 3` read as 400 mW — it is a level number; 26 dBm converted as 260 mW; only 6 pairs computed — each pair has two products
+> - **Safety:** power the VTX only with an antenna and in pit mode or at minimum power until the channel is checked; power within the EIRP limit; test on one or two aircraft first
+
 ### Procedure for changing channel when yours is taken
 0. Power the VTX only with the antenna on, and in pit mode or at the lowest power until your channel is confirmed free: a full-power VTX on a taken channel can black out a pilot in the air.
 1. Find out which frequencies are taken: your neighbors, other pilots at the field, a crashed aircraft still "transmitting".

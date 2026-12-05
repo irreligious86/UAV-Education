@@ -16,7 +16,7 @@ related:
 next:
   - inav-missions
 source: content/inav/inav-gps.md
-source_hash: 270881bd1da7
+source_hash: dca073d7a93e
 ---
 
 ## summary
@@ -111,6 +111,16 @@ The hover throttle for the altitude controller is `nav_mc_hover_thr` (1300): set
 - **If you get it wrong here:** an RTH altitude below the obstacles or `nav_rth_climb_first = OFF` in a forest → on a link loss during a mission the aircraft heads home into the trees (`inav-missions`). A wrong home or compass → the distance to home grows and RTH aborts into an emergency landing. `nav_mc_hover_thr` not set from the real hover → ALTHOLD sags when it is enabled (`inav-setup-scratch`).
 
 ## practice
+> **Lab card**
+> - **Goal:** connect GPS and compass, set up RTH, predict RTH altitude, safehome choice and heading availability on paper, then check RTH in the field
+> - **Equipment and software:** INAV and Configurator 9.1 (Ports, GPS tabs), a UBLOX GPS (M8, M9 or M10), an I2C compass on a mast; the step 3 exercise needs no hardware
+> - **Input data:** the step 3 RTH lines (`nav_rth_altitude = 5000`); defaults `nav_min_rth_distance` = 500, `nav_auto_speed` = 500, `nav_rth_abort_threshold` = 50000, `inav_max_eph_epv` = 1000
+> - **Steps:** 1–2 — bench (connecting GPS and compass, compass calibration in the open); 3 — RTH in the CLI and the paper exercise; 4 — field, RTH and safehome test
+> - **Expected result:** the 2 × 5 altitude table, unit conversions, safehome and heading answers; HDOP, satellites and RTH behaviour in the log
+> - **Pass criteria:** from 30 m — CURRENT 30, EXTRA 80, FIXED 50, MAX 95, AT_LEAST 50; from 70 m — 70, 120, 50, 95, 70; 600 m — 120 s; modes off above 10 m; in full in the self-check at the end
+> - **Typical errors:** AT_LEAST from 70 m written as 50 — that is FIXED; EXTRA computed as 50 m — RTH climbs “into the sky”; `nav_rth_altitude = 5000` read as 5000 m — the unit is centimetres; compass heading error — POSHOLD drifts in a spiral
+> - **Safety:** only after the heading and home check (`inav-intro`, step 3b), POSHOLD ±2 m at 5–10 m and failsafe set; nobody within 15 m (30 m for 7″+); not turned home in 3 s or circling — ANGLE, land
+
 ### Step 1. Connection
 1. GPS on a free UART; in Ports — the GPS role and the baud rate from the module documentation; on the GPS tab — the protocol (UBLOX). In 9.1 Galileo and BeiDou are enabled by default and the rate `gps_ublox_nav_hz` = 8 Hz (before 9.1 — the constellations off, 10 Hz); the preset on the GPS tab of Configurator 9.1 picks the constellations and the rate for an M8, M9 or M10.
 2. The compass on I2C (usually in the same housing as the GPS). Put it on a mast, away from the power wires.
