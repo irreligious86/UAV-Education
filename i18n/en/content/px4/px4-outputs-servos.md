@@ -1,7 +1,7 @@
 ---
 id: px4-outputs-servos
 source: content/px4/px4-outputs-servos.md
-source_hash: 546626399ff7
+source_hash: 51636a9934d0
 title: "PX4 outputs: functions, timers, servos, control surfaces, relays"
 level: L2
 readingTime: 50 min
@@ -206,6 +206,16 @@ While a test is running the other outputs sit at `DIS`; the servo's trim is adde
 - **If you get it wrong here:** a servo in a DShot group or at 400 Hz means a control surface failure in flight; a wrong `CA_SV_CSn_TRQ_*` sign or an extra `REV` bit means stabilization rocks the plane (`ctl-allocation`); a `DSHOT_MOT_POLn` that does not match the motor means the notch misses and the gyro sees vibration (`px4-control`); an unchecked parachute `FAILn` means termination will not deploy the canopy (`px4-safety-return`). Versions are in the table in `px4-intro`.
 
 ## practice
+> **Lab card**
+> - **Goal:** lay out motors, servos and a trigger across the fmu-v6x timer groups, calculate servo pulses, derive the `CA_SV_CSn_TRQ_*` signs and decode the `REV` mask
+> - **Equipment and software:** paper or an editor and a calculator; for hardware — a Pixhawk 6X, servos on a separate BEC, DShot ESCs, QGC (Actuators)
+> - **Input data:** `boards/px4/fmu-v6x/src/timer_config.cpp` (v1.17.0); airframe files `3000_generic_wing`, `2100_standard_plane`, `13100_generic_vtol_tiltrotor`; parameter excerpts and servo data in the lab text
+> - **Steps:** 1–4 — paper (output plan, servo pulse, `CA_SV_CSn_TRQ_*` signs, `REV` mask and three errors); moving to hardware: items 1–5 — bench without props
+> - **Expected result:** the group table and output plan; the four conflicts of the “wrong” plan; servo pulses for every case; a table of ten signs; the outputs of mask 48 and the mask for outputs 2, 3 and 5
+> - **Pass criteria:** three FMU groups 4 + 2 + 2 and CAP1, DShot on two; pulses ±1 µs; all ten signs match the airframe files; mask — outputs 5 and 6, inverse task — 22; three errors with rules; in full in the self-check at the end
+> - **Typical errors:** 1475 at u = 0 — trim forgotten; 48 → outputs 4 and 5 — bit n−1 is output n; a surface moves the wrong way — fix with the `REV` bit, not the `TRQ` sign
+> - **Safety:** props off until the end of the procedure; servos on a separate BEC, ground shared with the flight controller; test motors one at a time with `actuator_test`
+
 An exercise without hardware or a simulator. You need paper or an editor and a calculator; all answers follow from the theory tables, and you check them against the reference at the end.
 
 ### Step 1. Output plan from `timer_config.cpp`

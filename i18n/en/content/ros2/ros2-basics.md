@@ -19,7 +19,7 @@ related:
 next:
   - ros2-px4
 source: content/ros2/ros2-basics.md
-source_hash: 1907bb80bd97
+source_hash: 1caed7507abc
 ---
 
 ## summary
@@ -67,6 +67,16 @@ A launch file (Python) starts a set of nodes with parameters, namespaces and top
 - **If you get it wrong here:** a RELIABLE subscription to `/fmu/out/*` → no connection and no error → the node never gets the status, and the state machine does not start (`ros2-px4`). `use_sim_time` not set → `tf2` refuses transforms → the planner has no pose (`ros2-nav`).
 
 ## practice
+> **Lab card**
+> - **Goal:** build a ROS 2 graph in a container, show a QoS mismatch, record a telemetry CSV from SITL, reproduce it from a bag and check a camera transform in tf2
+> - **Equipment and software:** Docker with ROS 2 Jazzy (`examples/ros2-docker`) or ROS 2 Jazzy on Ubuntu 24.04; PX4 SITL or ArduPilot SITL with DDS; SITL only
+> - **Input data:** `examples/ros2-docker` with the `uav_ros2_labs` package (the `telemetry_logger` node); a flight bag recorded during the lab
+> - **Steps:** 1 — environment, 2 — graph and QoS by hand, 3–4 — SITL (telemetry logger, bag record and replay), 5 — tf2
+> - **Expected result:** `topic info -v` output for both QoS cases; the logger CSV from SITL and from the bag; `tf2_echo base_link camera_link` output; an explanation of the pitch sign in FLU
+> - **Pass criteria:** no connection only with a BEST_EFFORT publisher and a RELIABLE subscriber; the bag CSV matches the SITL CSV up to the start moment; `tf2_echo` gives x = 0.1, z = −0.05, pitch 0.5; in full in the self-check at the end
+> - **Typical errors:** `ros2 topic echo` silent while the topic is listed — RELIABLE subscription to a BEST_EFFORT publisher or wrong version suffix (`_v1`, `_v4`, …); tf2 “extrapolation into the future” on bag replay — use `ros2 bag play --clock` and `use_sim_time:=true`
+> - **Safety:** no hardware — no physical risk
+
 ### Step 1. Environment
 ```bash
 cd examples/ros2-docker

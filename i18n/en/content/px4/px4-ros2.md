@@ -16,7 +16,7 @@ related:
 next:
   - px4-companion-jetson
 source: content/px4/px4-ros2.md
-source_hash: 1ae3bce13eb6
+source_hash: 0cd4d5794bcf
 ---
 
 ## summary
@@ -147,6 +147,16 @@ The safeguards from the "Tracking" module (limits, watchdog, the `COM_OF_LOSS_T`
 - **If you get it wrong here:** you send an ENU setpoint without converting to NED → z with an "up" sign drives the vehicle into the ground on takeoff (`math-linalg-rot`). The node stalls on inference longer than `COM_OF_LOSS_T` → PX4 exits Offboard per `COM_OBL_RC_ACT`, which looks like a spontaneous mode change from the outside (`ros2-app-arch`). The topic name is typed by hand → after a firmware upgrade to 1.18 `vehicle_status_v1` goes silent and the node treats the status as stale (`ros2-px4`).
 
 ## practice
+> **Lab card**
+> - **Goal:** work out the uXRCE-DDS bridge on paper (names, sizes, UART load, Offboard timeout), bring up ROS 2 with SITL and write a node that flies the vehicle around a circle in Offboard
+> - **Equipment and software:** Python 3 with internet (`px4_dds_lab.py`); ROS 2 Humble or Jazzy, `px4_msgs` and `px4_ros_com`, the agent `MicroXRCEAgent udp4 -p 8888`, `make px4_sitl gz_x500`; for hardware — a flight controller with a companion
+> - **Input data:** `dds_topics.yaml` and `.msg` files of tags v1.17.0 and v1.18.0 from GitHub (the script downloads them); the offboard example from `px4_ros_com`; the `rclpy` node skeleton from the lesson
+> - **Steps:** 1 — paper (bridge script), 2–3 — ROS 2 environment and SITL with the client, 4–5 — SITL (offboard example, your node); moving to hardware — bench without props in two passes, then field
+> - **Expected result:** script output for v1.17.0 and v1.18.0; `uxrce_dds_client status` with `Payload tx`; the `.ulg` with `trajectory_setpoint` and `vehicle_local_position`; the mode PX4 switched to after `Ctrl+C` on the node
+> - **Pass criteria:** “out 27, in 38”, 107495 B/s, 5.9 and 5.5 s; 5 m circle at 3 m, target every 10 s, catch-up 2–4 s, overshoot to 0.5 m; Offboard exit in 1.0 ± 0.1 s; in full in the self-check at the end
+> - **Typical errors:** PX4 does not enter Offboard — no stream before the command, past timestamps or no local position; flies up instead of down — z sign in NED (3 m — z = −3); `ros2 topic list` empty — agent not on 8888 or branch v3.x
+> - **Safety:** bench: props off, Offboard unarmed; flight — 2 m hover, nobody within 15 m (30 m for 7″ and larger), geofence; course node with `-p field:=true`, not the circle node, started after the pilot's takeoff in Position; abort — height error over 0.5 m
+
 ### Step 1. The bridge on paper: names, rates, load, timeout
 This step runs on any computer with Python 3 and internet access, with no ROS and no simulator. The script downloads `dds_topics.yaml` and the `.msg` files it needs for the chosen PX4 tag from GitHub, builds the ROS names with suffixes, computes the CDR message sizes with the same field walk as the PX4 generator, the rate cap from `rate_limit` and the UART load, and then the moment the Offboard signal is lost under the `offboardCheck.cpp` rule. Save it as `px4_dds_lab.py`:
 ```python

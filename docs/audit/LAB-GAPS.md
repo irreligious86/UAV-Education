@@ -5,7 +5,7 @@ lab card; "already in the lab" lists material that exists elsewhere in the pract
 summarised into the card (steps headings, the self-check line, safety rules, expected records, a
 `## diagnostics` section for typical errors).
 
-**93 of 176 lessons meet the standard; 83 have no card.**
+**112 of 176 lessons meet the standard; 64 have no card.**
 
 | Section | Lesson | Card | Already in the lab |
 |---|---|---|---|
@@ -159,25 +159,25 @@ summarised into the card (steps headings, the self-check line, safety rules, exp
 | math | math-linalg-rot | none | steps, pass, errors |
 | math | math-ode-dyn | none | steps, pass, expect, errors |
 | math | math-prob-est | none | steps, pass, expect, errors |
-| px4 | px4-architecture | none | steps, pass, expect, errors |
-| px4 | px4-camera-gimbal | none | steps, pass, safety, expect, errors |
-| px4 | px4-companion-jetson | none | steps, pass, safety, expect, errors |
-| px4 | px4-console-params | none | steps, pass, safety, expect, errors |
-| px4 | px4-control | none | steps, pass, safety, expect, errors |
-| px4 | px4-hardware-peripherals | none | steps, pass, safety, expect, errors |
-| px4 | px4-intro | none | steps, pass, expect, errors |
-| px4 | px4-outputs-servos | none | steps, pass, safety, expect, errors |
-| px4 | px4-rc-tuning | none | steps, pass, safety, expect, errors |
-| px4 | px4-ros2 | none | steps, pass, safety, errors |
-| px4 | px4-safety-return | none | steps, pass, safety, expect, errors |
-| px4 | px4-setup-scratch | none | steps, pass, safety, expect, errors |
-| px4 | px4-setup-vtol | none | steps, pass, safety, expect, errors |
-| ros2 | ros2-app-arch | none | steps, pass, safety, expect, errors |
-| ros2 | ros2-ardupilot | none | steps, pass, safety, expect, errors |
-| ros2 | ros2-basics | none | steps, pass, expect, errors |
-| ros2 | ros2-from-ros1 | none | steps, pass, expect, errors |
-| ros2 | ros2-nav | none | steps, pass, safety, errors |
-| ros2 | ros2-px4 | none | steps, pass, safety, expect, errors |
+| px4 | px4-architecture | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| px4 | px4-camera-gimbal | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| px4 | px4-companion-jetson | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| px4 | px4-console-params | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| px4 | px4-control | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| px4 | px4-hardware-peripherals | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| px4 | px4-intro | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| px4 | px4-outputs-servos | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| px4 | px4-rc-tuning | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| px4 | px4-ros2 | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| px4 | px4-safety-return | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| px4 | px4-setup-scratch | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| px4 | px4-setup-vtol | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ros2 | ros2-app-arch | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ros2 | ros2-ardupilot | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ros2 | ros2-basics | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ros2 | ros2-from-ros1 | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ros2 | ros2-nav | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ros2 | ros2-px4 | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | tools | ctl-guidance | none | steps, pass, errors |
 | tools | ctl-signals | none | steps, pass, expect, errors |
 | tools | ctl-sysid | none | steps, pass, expect, errors |

@@ -15,7 +15,7 @@ related:
 next:
   - px4-architecture
 source: content/px4/px4-intro.md
-source_hash: 48f6ed425f23
+source_hash: 6c35b7228bf4
 ---
 
 ## summary
@@ -235,6 +235,16 @@ Unchanged and rechecked against v1.18.0: the same defaults as in the 1.17 list a
 - **If you get it wrong here:** you upgrade the firmware without checking the table → values that matched the old default silently take the new one → the vehicle flies differently and the tune must be checked again (`px4-control`). You keep an old `px4_msgs` → topics with the `_v1` suffix are not found → the offboard node cannot see the vehicle status (`ros2-px4`).
 
 ## practice
+> **Lab card**
+> - **Goal:** build and run PX4 SITL with QGC, compare the Position, Altitude and Stabilized modes, fly a mission and find setpoint versus actual in Flight Review
+> - **Equipment and software:** SITL only: PX4-Autopilot (`make px4_sitl gz_x500`), Gazebo, QGC with the virtual joystick, Flight Review
+> - **Input data:** none; the PX4-Autopilot repository, the environment from `ubuntu.sh`
+> - **Steps:** 1–3 — SITL (build and `commander takeoff`, modes, `param show MPC_THR_HOVER`, mission and log in Flight Review)
+> - **Expected result:** one line per mode: what the autopilot holds and what the pilot holds; the `.ulg` from `build/px4_sitl_default/rootfs/log/<date>/`; two Flight Review screenshots (attitude and position) with a one-line conclusion
+> - **Pass criteria:** `commander takeoff` climbed to `MIS_TAKEOFF_ALT` (2.5 m); the three-waypoint mission flown to landing; attitude error in SITL no more than a few degrees; in full in the self-check at the end
+> - **Typical errors:** QGC did not connect — another machine, port 14550 taken or an old PX4 instance left; attitude off by more than a few degrees — a tuning problem, SITL has no wind; `make` fails — `ubuntu.sh` not run
+> - **Safety:** no hardware — no physical risk
+
 ### Step 1. SITL and QGC
 ```
 git clone https://github.com/PX4/PX4-Autopilot.git --recursive

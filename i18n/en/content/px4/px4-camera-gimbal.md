@@ -1,7 +1,7 @@
 ---
 id: px4-camera-gimbal
 source: content/px4/px4-camera-gimbal.md
-source_hash: d15d0676b923
+source_hash: 68fde3b20d26
 title: "PX4: gimbal, camera trigger and geotags"
 level: L2
 readingTime: 55 min
@@ -311,6 +311,16 @@ The `camera_trigger` and `camera_capture` drivers and the `camera_feedback` modu
 - **If you get it wrong here:** `TRIG_MIN_INTERVA` above the capture interval → every other frame drops out and the orthomosaic tears in `per-mapping`; an uncorrected shutter delay → the map shifts by v · τ; the trigger in a timer group with servos → the servos stop working (`px4-outputs-servos`); on RTL the gimbal goes to neutral, so capture "on the way home" is useless (`px4-safety-return`).
 
 ## practice
+> **Lab card**
+> - **Goal:** calculate servo gimbal pulses and knob angles, the photo spacing and interval, the geotag error from shutter delay, and choose gimbal and trigger parameters for three payloads
+> - **Equipment and software:** paper or an editor and a calculator; for hardware — an fmu-v6x board, a servo gimbal on a separate BEC, a camera with a trigger, a multimeter
+> - **Input data:** in the lab text: gimbal parameters (`PWM_AUX_MIN6` 1100, `PWM_AUX_MAX6` 1900, `PWM_AUX_CENT6` 1460); F = 90 m, 80 % overlap, 12 m/s, camera cycle 1.2 s, 600 m leg; τ = 250 ms, Δτ = ±40 ms
+> - **Steps:** 1–4 — paper (gimbal servo pulse and knob, photo spacing and interval, geotag error, three payloads and three errors); moving to hardware: items 1–5 — bench without props, 6 — field (one survey leg)
+> - **Expected result:** gimbal pulses and angles; `TRIG_DISTANCE`, intervals, speed limit and frame count; the geotag error and the feedback decision; gimbal and trigger parameters for three payloads and three errors
+> - **Pass criteria:** pulses ±1 µs; `TRIG_DISTANCE` and intervals ±0.01, 34 frames with a lower bound of 33, 60 % overlap; 3.0 m error, ±0.48 m residual, 2.5 ms tolerance; exactly three errors with rules; in full in the self-check at the end
+> - **Typical errors:** θ = −45° → 1200 µs — one line through 1500, not two through `CENT` = 1460; θ = −45° on the ground → 1190 µs — `MNT_LND_P_MIN` clamp forgotten; 33 frames instead of 34 — the first frame of the leg forgotten
+> - **Safety:** props off throughout, servos on a separate BEC, hands and cables clear of the gimbal; the leg only after items 13–14 of `px4-setup-scratch`, nobody within 15 m (30 m for 7″ and larger); Position or Return if 10 m off the leg
+
 An exercise without hardware or a simulator. You need paper or an editor and a calculator. All answers follow from the formulas and tables in the theory, and you check them against the reference at the end. The `gimbal_controls` values for step 1 (except the pulses with `CENT`, which SITL does not have) were checked in SITL v1.18.0 (SIH): they matched the reference within 0.002.
 
 ### Step 1. Gimbal servo pulse and the stick

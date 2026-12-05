@@ -19,7 +19,7 @@ related:
 next:
   - ros2-from-ros1
 source: content/ros2/ros2-nav.md
-source_hash: 6a74ea217efe
+source_hash: 515c92e99075
 ---
 
 ## summary
@@ -106,6 +106,16 @@ Nav2 is the ROS 2 navigation stack: the BT navigator (behavior trees), planners 
 - **If you get it wrong here:** you treated unknown cells as free → the path goes "through a wall" not seen yet → a collision; only the autopilot's line of defense is left (`per-depth-avoid`). You sent a path from ENU to PX4 without converting to NED → the vehicle flies the wrong way and at the wrong altitude (`px4-ros2`).
 
 ## practice
+> **Lab card**
+> - **Goal:** compare Dijkstra, A* and weighted A* by expanded cells, compute the safe speed from the braking distance and check ArduPilot's Dijkstra routing around an exclusion zone in SITL
+> - **Equipment and software:** Python 3 and pytest (`grid_planner.py`, `nav_lab.py`); ArduCopter 4.7.2 SITL with the `examples/sitl-nav-labs/` scripts (pymavlink); Gazebo with a simulated lidar; for hardware — a vehicle with GPS
+> - **Input data:** `oa.parm` and `oa_nofence.parm`; a 20 × 20 m exclusion square (north 30…50 m, east −10…10 m); for the calculation — deceleration 3 m/s², lidar range 8 m, margin 2 m, delay 0.3 s
+> - **Steps:** 1–2 — Python (A* with tests, expanded cells, log-odds), 3 — braking distance calculation, 4 — SITL (Dijkstra around the exclusion zone), 5–6 — Gazebo (flying around the pillar, unknown space); moving to hardware — field
+> - **Expected result:** 9 planner tests; the `nav_lab.py` output; the safe speed for 0.3 and 0.4 s; the track and `OADJ` records from the SITL log; trajectories and times around the pillar; the map spot where the path goes through unseen cells
+> - **Pass criteria:** 9 of 9 tests; 2290 / 785 / 537 cells, 35.94 m, “forest” 37.85 against 33.56 m; v ≈ 5.2 m/s (4.9 at 0.4 s); path 86–88 m, `max |E|` 13.5 ± 0.5 m, clearance 3.5 ± 0.3 m; in full in the self-check at the end
+> - **Typical errors:** 6.0 m/s — reaction delay forgotten; `max |E|` 0 m and path 80–81 m — fence not enabled at load, `OADJ.State = 0`; flew 10 m/s, not 5 — `WPNAV_SPEED` left in the parameter file, which 4.7 does not have
+> - **Safety:** field: Dijkstra on the fence first, the pilot on the Loiter switch takes off, nobody within 15 m (30 m for 7″ and larger) of the route, inclusion fence about 120 m, ceiling 30 m; Loiter inside `OA_MARGIN_MAX`; BendyRuler — soft obstacle
+
 ### Step 1. A* with tests
 ```bash
 cd examples/ros2-docker/ws/src/uav_ros2_labs

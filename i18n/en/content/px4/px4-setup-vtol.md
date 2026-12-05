@@ -1,7 +1,7 @@
 ---
 id: px4-setup-vtol
 source: content/px4/px4-setup-vtol.md
-source_hash: cf1158c442f4
+source_hash: 45ba1f385ec1
 title: "PX4 from scratch: plane and VTOL"
 level: L3
 readingTime: 75 min
@@ -313,6 +313,16 @@ The main difference: in ArduPlane the lift motors help the wing without a mode c
 - **If you get it wrong here:** `VT_ARSP_TRANS` below 1.2 V_s → once the lift motors stop the wing stalls, quad-chute fires on altitude loss, and the log gets "loss of altitude during transition" (`px4-safety-return`). `FW_AIRSPD_TRIM` above the real cruise → s = TRIM/V > 1, the P part on the surfaces is boosted s² times → the surfaces act more sharply than designed, with roll oscillation at cruise (`px4-control`).
 
 ## practice
+> **Lab card**
+> - **Goal:** calculate the VTOL airspeed envelope and the transition timeline, derive the control surface signs and find the errors in a parameter file; on hardware — a first transition without quad-chute
+> - **Equipment and software:** paper or a calculator; for hardware — a standard VTOL with an airspeed sensor, servos on a separate BEC, QGC, SITL `make px4_sitl gz_standard_vtol`
+> - **Input data:** mass 4.5 kg, wing 0.75 m², C_Lmax = 1.2, `FW_R_LIM` = 50°, 24 m/s at full throttle, ρ = 1.225 kg/m³; the transition parameters and airspeed table, the wing geometry and the parameter file — in the lab text
+> - **Steps:** 1–4 — paper (envelope, transition timeline, control surface signs, three parameter errors); moving to hardware: items 1–6 — SITL and bench without props, 7 — field, 8 — log review
+> - **Expected result:** V_s, airspeeds `FW_AIRSPD_STALL`…`FW_AIRSPD_MAX`, `VT_ARSP_TRANS` and `VT_ARSP_BLEND`; the times of the transition events; the control surface table and the `PWM_AUX_REV` value; three errors with corrected values
+> - **Pass criteria:** V_s = 8.95 ± 0.02 m/s; STALL 9.0, MIN 11.5, TRIM 14.5, MAX 21.5; transition completes at 8.60 ± 0.02 s; AUX6 reversed, `PWM_AUX_REV` = 32; exactly three errors found; in full in the self-check at the end
+> - **Typical errors:** TRIM 13.5 — the 50° turn not checked; V_s in the turn 13.9 — load factor taken without the square root; `PWM_AUX_REV` 64 — forgetting that bit n−1 is output n
+> - **Safety:** props off until item 7, servos on a separate BEC; nobody within 30 m, arm only from `RC_MAP_ARM_SW`; transition at 60 m or above, into wind, 200 m corridor; back to MC on roll over 30° or height loss over 10 m
+
 Four exercises on paper or with a calculator; all the numbers were computed by a script and are given in the reference. Air density ρ = 1.225 kg/m³, g = 9.81 m/s², parameter airspeeds are rounded up to 0.5 m/s.
 
 ### Step 1. Envelope from mass and wing

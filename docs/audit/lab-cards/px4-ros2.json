@@ -1,0 +1,458 @@
+{
+  "px4-architecture": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** снять в SITL частоты топиков цепочки от IMU до моторов, разобрать поля сообщений и нарисовать схему на страницу с именами модулей, топиков и частотами",
+      "> - **Оборудование и ПО:** только SITL: `make px4_sitl gz_x500`, консоль `pxh>` (`work_queue status`, `uorb top`, `listener`); исходники PX4",
+      "> - **Исходные данные:** нет; в исходниках — `msg/versioned/VehicleCommand.msg` (до 1.16 — `msg/VehicleCommand.msg`) и `msg/OffboardControlMode.msg`",
+      "> - **Шаги:** 1–3 — SITL (консоль, частоты из `uorb top`, остановка и запуск `mc_rate_control`), 4 — чтение `.msg`; лабораторная — схема на страницу в заметках",
+      "> - **Ожидаемый результат:** частоты `sensor_combined`, `vehicle_attitude`, `vehicle_local_position`, `actuator_motors`; поля `VehicleCommand` и `OffboardControlMode`; схема «датчики → оценка → контур угловых скоростей → моторы» с твоими частотами",
+      "> - **Критерии зачёта:** датчики и ориентация — сотни герц, локальная позиция — десятки, выходы моторов — с частотой контура угловых скоростей; `listener` минимум на двух топиках с разбором полей; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** топика нет в `uorb top` или частота нулевая — он не публикуется, проверить `listener <topic>`; частоты сверены с чужими цифрами — в SITL они зависят от модели симулятора; нужного топика нет в логе — не включён `SDLOG_PROFILE`",
+      "> - **Безопасность:** работа без железа — рисков нет; `mc_rate_control stop` — только в симуляторе"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** measure in SITL the rates of the topics in the chain from the IMU to the motors, read the message fields and draw a one-page diagram with module names, topics and rates",
+      "> - **Equipment and software:** SITL only: `make px4_sitl gz_x500`, the `pxh>` console (`work_queue status`, `uorb top`, `listener`); the PX4 sources",
+      "> - **Input data:** none; in the sources — `msg/versioned/VehicleCommand.msg` (before 1.16 — `msg/VehicleCommand.msg`) and `msg/OffboardControlMode.msg`",
+      "> - **Steps:** 1–3 — SITL (console, rates from `uorb top`, stopping and starting `mc_rate_control`), 4 — reading `.msg` files; the lab — a one-page diagram in your notes",
+      "> - **Expected result:** rates of `sensor_combined`, `vehicle_attitude`, `vehicle_local_position`, `actuator_motors`; fields of `VehicleCommand` and `OffboardControlMode`; the diagram “sensors → estimation → rate loop → motors” with your rates",
+      "> - **Pass criteria:** sensors and attitude — hundreds of hertz, local position — tens, motor outputs — at the rate-loop rate; `listener` on at least two topics with the fields explained; in full in the self-check at the end",
+      "> - **Typical errors:** a topic missing from `uorb top` or at zero rate — not published, check `listener <topic>`; rates compared with others' numbers — in SITL they depend on the simulator model; a topic missing from the log — `SDLOG_PROFILE` not enabled",
+      "> - **Safety:** no hardware — no physical risk; `mc_rate_control stop` — in the simulator only"
+    ]
+  },
+  "px4-camera-gimbal": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** рассчитать импульсы сервоподвеса и углы ручки, шаг и интервал съёмки, ошибку геотега от задержки затвора и подобрать параметры подвеса и триггера для трёх нагрузок",
+      "> - **Оборудование и ПО:** бумага или редактор и калькулятор; для железа — плата fmu-v6x, сервоподвес от отдельного BEC, камера с триггером, мультиметр",
+      "> - **Исходные данные:** в тексте лабораторной: параметры подвеса (`PWM_AUX_MIN6` 1100, `PWM_AUX_MAX6` 1900, `PWM_AUX_CENT6` 1460); F = 90 м, перекрытие 80 %, 12 м/с, цикл камеры 1.2 с, галс 600 м; τ = 250 мс, Δτ = ±40 мс",
+      "> - **Шаги:** 1–4 — бумага (импульс сервы подвеса и ручка, шаг и интервал съёмки, ошибка геотега, три нагрузки и три ошибки); переход на железо: пункты 1–5 — стол без пропов, 6 — поле (пролёт одного галса)",
+      "> - **Ожидаемый результат:** импульсы и углы подвеса; `TRIG_DISTANCE`, интервалы, предельная скорость и число кадров; ошибка геотега и решение про обратную связь; параметры подвеса и триггера для трёх нагрузок и три ошибки",
+      "> - **Критерии зачёта:** импульсы ±1 мкс; `TRIG_DISTANCE` и интервалы ±0.01, 34 кадра с нижней границей 33, перекрытие 60 %; ошибка 3.0 м, остаток ±0.48 м, допуск 2.5 мс; ровно три ошибки с правилами; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** θ = −45° → 1200 мкс — одна прямая через 1500 вместо двух через `CENT` = 1460; θ = −45° на земле → 1190 мкс — забыт зажим `MNT_LND_P_MIN`; 33 кадра вместо 34 — забыт первый кадр в начале галса",
+      "> - **Безопасность:** пропы сняты до конца процедуры, сервы от отдельного BEC, руки и кабели вне хода подвеса; галс — после пунктов 13–14 `px4-setup-scratch`, никого ближе 15 м (7″ и крупнее — 30 м); Position или Return при уходе с галса больше 10 м"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** calculate servo gimbal pulses and knob angles, the photo spacing and interval, the geotag error from shutter delay, and choose gimbal and trigger parameters for three payloads",
+      "> - **Equipment and software:** paper or an editor and a calculator; for hardware — an fmu-v6x board, a servo gimbal on a separate BEC, a camera with a trigger, a multimeter",
+      "> - **Input data:** in the lab text: gimbal parameters (`PWM_AUX_MIN6` 1100, `PWM_AUX_MAX6` 1900, `PWM_AUX_CENT6` 1460); F = 90 m, 80 % overlap, 12 m/s, camera cycle 1.2 s, 600 m leg; τ = 250 ms, Δτ = ±40 ms",
+      "> - **Steps:** 1–4 — paper (gimbal servo pulse and knob, photo spacing and interval, geotag error, three payloads and three errors); moving to hardware: items 1–5 — bench without props, 6 — field (one survey leg)",
+      "> - **Expected result:** gimbal pulses and angles; `TRIG_DISTANCE`, intervals, speed limit and frame count; the geotag error and the feedback decision; gimbal and trigger parameters for three payloads and three errors",
+      "> - **Pass criteria:** pulses ±1 µs; `TRIG_DISTANCE` and intervals ±0.01, 34 frames with a lower bound of 33, 60 % overlap; 3.0 m error, ±0.48 m residual, 2.5 ms tolerance; exactly three errors with rules; in full in the self-check at the end",
+      "> - **Typical errors:** θ = −45° → 1200 µs — one line through 1500, not two through `CENT` = 1460; θ = −45° on the ground → 1190 µs — `MNT_LND_P_MIN` clamp forgotten; 33 frames instead of 34 — the first frame of the leg forgotten",
+      "> - **Safety:** props off throughout, servos on a separate BEC, hands and cables clear of the gimbal; the leg only after items 13–14 of `px4-setup-scratch`, nobody within 15 m (30 m for 7″ and larger); Position or Return if 10 m off the leg"
+    ]
+  },
+  "px4-companion-jetson": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** рассчитать бюджет канала и питания Jetson, найти рабочий UART, поднять каналы MAVLink и uXRCE-DDS к PX4 с автозапуском агента и проверить Jetson на троттлинг под нагрузкой",
+      "> - **Оборудование и ПО:** Python 3 (`link_lab.py`); Jetson Orin Nano, Pixhawk (TELEM2), перемычка на пины 8 и 10, отдельный DC-DC; pymavlink, `MicroXRCEAgent`, ROS 2, systemd, `tegrastats`",
+      "> - **Исходные данные:** результаты лабораторной `px4-ros2` для PX4 1.17.0 в скрипте: `DDS_ALL_CAPS` = 107495 B/s и `DDS_TYPICAL`",
+      "> - **Шаги:** 0 — расчёт (бюджет канала и питания), 1–6 — стенд без пропов (подготовка Jetson, петля UART, MAVLink, uXRCE-DDS, автозапуск агента, тепло под нагрузкой)",
+      "> - **Ожидаемый результат:** вывод `link_lab.py`; режим мощности; «свой» порт; частоты ATTITUDE и LOCAL_POSITION_NED; частота `vehicle_attitude` и `Payload tx`; время возврата агента; `tegra.log` с моментом троттлинга и задержкой детекции до и после",
+      "> - **Критерии зачёта:** 92160 и 46080 B/s для 921600; 117 % / 72 % / 36 %; −1062731518 для 192.168.1.2; 2.53 A для 25 Вт на 4S; петля OK на одном порту; `Payload tx` ниже 50 % ёмкости; агент возвращается сам; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** OK нет ни на одном порту — пины не те или UART выключен в device tree; MAVLink работает, а DDS нет — `MAV_1_CONFIG` не Disabled, другая скорость или агент v3.x; задержка детекции выросла вдвое — троттлинг в корпусе без обдува",
+      "> - **Безопасность:** пропеллеры сняты до конца стенда; Jetson — от своего DC-DC; отбой при просадке входа Jetson больше 5 %, перезагрузке Jetson на стенде, `Payload tx` выше 50 % или `timesync converged: false`; перед полётом задать `COM_OBL_RC_ACT` (0 Position или 4 Land)"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** calculate the Jetson link and power budget, find the working UART, bring up MAVLink and uXRCE-DDS links to PX4 with agent autostart and check the Jetson for throttling under load",
+      "> - **Equipment and software:** Python 3 (`link_lab.py`); a Jetson Orin Nano, a Pixhawk (TELEM2), a jumper on pins 8 and 10, a separate DC-DC; pymavlink, `MicroXRCEAgent`, ROS 2, systemd, `tegrastats`",
+      "> - **Input data:** results of the `px4-ros2` lab for PX4 1.17.0 in the script: `DDS_ALL_CAPS` = 107495 B/s and `DDS_TYPICAL`",
+      "> - **Steps:** 0 — calculation (link and power budget), 1–6 — bench without props (Jetson preparation, UART loopback, MAVLink, uXRCE-DDS, agent autostart, heat under load)",
+      "> - **Expected result:** the `link_lab.py` output; the power mode; “your” port; ATTITUDE and LOCAL_POSITION_NED rates; the `vehicle_attitude` rate and `Payload tx`; the agent recovery time; a `tegra.log` with the throttling moment and detection latency before and after",
+      "> - **Pass criteria:** 92160 and 46080 B/s for 921600; 117 % / 72 % / 36 %; −1062731518 for 192.168.1.2; 2.53 A for 25 W on 4S; loopback OK on one port; `Payload tx` under 50 %; the agent recovers itself; in full in the self-check at the end",
+      "> - **Typical errors:** no port answers OK — wrong pins or UART disabled in the device tree; MAVLink works, DDS does not — `MAV_1_CONFIG` not Disabled, another baud rate or agent v3.x; detection latency doubled — throttling in a case without airflow",
+      "> - **Safety:** props off for the whole bench; the Jetson on its own DC-DC; stop on a Jetson input sag over 5 %, a Jetson reboot, `Payload tx` over 50 % or `timesync converged: false`; before flight set `COM_OBL_RC_ACT` (0 Position or 4 Land)"
+    ]
+  },
+  "px4-console-params": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** определить, что хранится в параметрах и что вернётся после перезагрузки, сброса и замены платы, выбрать команды консоли для четырёх ситуаций, написать `config.txt` и `extras.txt` и найти опасные пункты регламента",
+      "> - **Оборудование и ПО:** бумага или редактор; для железа — Pixhawk 6X с PX4 1.17.0, QGC (MAVLink Console), SD-карта",
+      "> - **Исходные данные:** в тексте лабораторной: история настройки и таблица `param show -c` (airframe 4001), четыре ситуации, требования к файлам на SD и регламент обновления из восьми пунктов",
+      "> - **Шаги:** 1–4 — бумага (хранение и бэкапы, четыре ситуации, `config.txt` и `extras.txt`, три опасных пункта регламента); переход на железо: пункты 1–7 — стол без пропов",
+      "> - **Ожидаемый результат:** число записей и размер BSON; списки по вопросам 2–6; первая команда и подтверждающая строка для каждой ситуации; оба файла и порядок семи событий загрузки; номера опасных пунктов регламента",
+      "> - **Критерии зачёта:** 9 записей и 183 байта — точно; в `config.txt` для (а) `set-default`, для (б) `set`; порядок семи событий совпал; названы ровно пункты 3, 4 и 6 регламента; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** 11 записей — забыто, что значение, равное умолчанию запуска, не пишется; 171 байт — double посчитан как 4 байта; `param set MAV_1_CONFIG 102` в `config.txt` — порт нельзя будет отключить из QGC",
+      "> - **Безопасность:** пропеллеры сняты на все пункты; `commander arm`, `actuator_test` и `reboot` в полёте не набираются"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** work out what the parameters store and what comes back after a reboot, a reset and a board swap, choose console commands for four situations, write `config.txt` and `extras.txt` and find the dangerous items of a procedure",
+      "> - **Equipment and software:** paper or an editor; for hardware — a Pixhawk 6X with PX4 1.17.0, QGC (MAVLink Console), an SD card",
+      "> - **Input data:** in the lab text: the setup history and the `param show -c` table (airframe 4001), four situations, the requirements for the SD files and an eight-item update procedure",
+      "> - **Steps:** 1–4 — paper (storage and backups, four situations, `config.txt` and `extras.txt`, three dangerous procedure items); moving to hardware: items 1–7 — bench without props",
+      "> - **Expected result:** the number of records and the BSON size; the lists for questions 2–6; the first command and confirming line for each situation; both files and the order of seven boot events; the numbers of the dangerous procedure items",
+      "> - **Pass criteria:** 9 records and 183 bytes — exact; in `config.txt` `set-default` for (a), `set` for (b); the order of the seven events matches; exactly items 3, 4 and 6 of the procedure named; in full in the self-check at the end",
+      "> - **Typical errors:** 11 records — forgetting that a value equal to the startup default is not stored; 171 bytes — a double counted as 4 bytes; `param set MAV_1_CONFIG 102` in `config.txt` — the port can no longer be disabled from QGC",
+      "> - **Safety:** props off for every item; `commander arm`, `actuator_test` and `reboot` are never typed in flight"
+    ]
+  },
+  "px4-control": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** проверить аллокацию без пропов, настроить фильтры гироскопа по спектру, провести autotune и показать в SITL по step response, как удвоенный `MC_ROLLRATE_K` меняет отклик",
+      "> - **Оборудование и ПО:** мультикоптер с PX4, QGC (Actuators, PID Tuning), Flight Review, пульт с тумблером `RC_MAP_KILL_SW`; лабораторная — SITL с виртуальным джойстиком QGC",
+      "> - **Исходные данные:** гейны и фильтры по умолчанию; логи своих полётов в Flight Review",
+      "> - **Шаги:** 1 — стол без пропов (Actuators), 2–3 — поле (60 с висения и спектрограмма, autotune), 4 — step response в Flight Review до и после; лабораторная — SITL",
+      "> - **Ожидаемый результат:** частота полосы моторов на висении и `IMU_GYRO_CUTOFF` до и после; `MC_ROLLRATE_*`, `MC_PITCHRATE_*` до и после autotune; перелёт (%) и время выхода (мс) до и после",
+      "> - **Критерии зачёта:** схема рамы совпала, каждый мотор без пропов крутится тот и в ту сторону; при удвоенном `MC_ROLLRATE_K` на одинаковых резких ступеньках отклик быстрее, перелёт больше, колебания дольше и чаще; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** разницы между записями почти нет — ступеньки плавные или разные; при удвоенном K перелёт меньше — перепутаны записи или изменён не тот параметр; быстрые осцилляции после autotune — шум не отфильтрован, сначала фильтры",
+      "> - **Безопасность:** тест моторов без пропов; никого ближе 15 м (для 7″ и крупнее — 30 м); autotune при ветре < 3 м/с, полной батарее, на 5–20 м; раскачка — посадка, переворот или расхождение — kill тумблером `RC_MAP_KILL_SW`"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** check the allocation without props, set the gyro filters from the spectrum, run autotune and show in SITL from the step response how a doubled `MC_ROLLRATE_K` changes the response",
+      "> - **Equipment and software:** a PX4 multicopter, QGC (Actuators, PID Tuning), Flight Review, a transmitter with the `RC_MAP_KILL_SW` switch; the lab — SITL with the QGC virtual joystick",
+      "> - **Input data:** default gains and filters; logs of your flights in Flight Review",
+      "> - **Steps:** 1 — bench without props (Actuators), 2–3 — field (60 s hover and spectrogram, autotune), 4 — step response in Flight Review before and after; the lab — SITL",
+      "> - **Expected result:** the motor band frequency in hover and `IMU_GYRO_CUTOFF` before and after; `MC_ROLLRATE_*`, `MC_PITCHRATE_*` before and after autotune; overshoot (%) and settling time (ms) before and after",
+      "> - **Pass criteria:** the frame diagram matches, each motor spins the right one and in the right direction without props; with doubled `MC_ROLLRATE_K` on identical sharp steps the response is faster, overshoot larger, oscillations longer and faster; in full in the self-check at the end",
+      "> - **Typical errors:** almost no difference between recordings — steps were smooth or different; less overshoot with doubled K — recordings swapped or the wrong parameter changed; fast oscillations after autotune — noise not filtered, filters first",
+      "> - **Safety:** motor test without props; nobody within 15 m (30 m for 7″ and larger); autotune in wind < 3 m/s, full battery, at 5–20 m; oscillation — land, flip or divergence — kill with the `RC_MAP_KILL_SW` switch"
+    ]
+  },
+  "px4-hardware-peripherals": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** разложить периферию VTOL по портам и шинам Pixhawk 6X, посчитать бюджет MAVLink на модеме SiK, расшифровать индикацию и маски и найти ошибки в параметрах",
+      "> - **Оборудование и ПО:** бумага или редактор и калькулятор; для железа — Pixhawk 6X с PX4 1.18, два GPS u-blox, TFmini, MS4525DO, SiK, companion, ESC по DroneCAN, видеопередатчик с MSP DisplayPort",
+      "> - **Исходные данные:** в тексте лабораторной: список устройств, фрагменты параметров, таблица одиннадцати потоков режима Normal; `SER_TEL1_BAUD` = 57600, `MAV_0_RATE` = 1200",
+      "> - **Шаги:** 1–4 — бумага (раскладка по портам, бюджет MAVLink, индикация, маски и три ошибки); переход на железо: пункты 1–6 — стол без пропов, по одному устройству",
+      "> - **Ожидаемый результат:** таблица «устройство — порт — параметр — скорость»; суммы потоков, множители `mult` и частоты; состояние и действие для девяти наблюдений; две маски и три ошибки",
+      "> - **Критерии зачёта:** у шести UART-устройств разные порты; суммы — точно, множители ±0.01, частоты ±0.1 Гц; девять состояний совпали; маски 13 и 5906 — точно; ровно три ошибки без «ловушек»; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** `MAV_0_RATE` = 57600 — бод принят за байты, а порт пропускает 5760 Б/с; 0.51 вместо 0.50 — не вычтен `HEARTBEAT`; 21 → «GPS, SBAS, BeiDou» — забыто, что биты нумеруются с нуля",
+      "> - **Безопасность:** пропеллеры сняты до конца процедуры; устройства подключать по одному; радиоустройства (SiK, видеопередатчик, приёмник) включать только с установленными антеннами"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** lay out a VTOL's peripherals across the Pixhawk 6X ports and buses, calculate the MAVLink budget on a SiK modem, decode the indication and masks and find parameter errors",
+      "> - **Equipment and software:** paper or an editor and a calculator; for hardware — a Pixhawk 6X with PX4 1.18, two u-blox GPS, TFmini, MS4525DO, SiK, a companion, DroneCAN ESCs, a video transmitter with MSP DisplayPort",
+      "> - **Input data:** in the lab text: the device list, parameter excerpts, a table of eleven Normal-mode streams; `SER_TEL1_BAUD` = 57600, `MAV_0_RATE` = 1200",
+      "> - **Steps:** 1–4 — paper (port layout, MAVLink budget, indication, masks and three errors); moving to hardware: items 1–6 — bench without props, one device at a time",
+      "> - **Expected result:** a “device — port — parameter — speed” table; stream sums, `mult` factors and rates; state and action for nine observations; two masks and three errors",
+      "> - **Pass criteria:** six UART devices on different ports; sums — exact, factors ±0.01, rates ±0.1 Hz; nine states match; masks 13 and 5906 — exact; exactly three errors and no “traps”; in full in the self-check at the end",
+      "> - **Typical errors:** `MAV_0_RATE` = 57600 — baud taken for bytes, while the port passes 5760 B/s; 0.51 instead of 0.50 — `HEARTBEAT` not subtracted; 21 → “GPS, SBAS, BeiDou” — forgetting that bits are numbered from zero",
+      "> - **Safety:** props off until the end of the procedure; connect devices one at a time; switch radio devices (SiK, video transmitter, receiver) on only with antennas fitted"
+    ]
+  },
+  "px4-intro": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** собрать и запустить PX4 SITL с QGC, сравнить режимы Position, Altitude и Stabilized, выполнить миссию и найти в Flight Review уставки против факта",
+      "> - **Оборудование и ПО:** только SITL: PX4-Autopilot (`make px4_sitl gz_x500`), Gazebo, QGC с виртуальным джойстиком, Flight Review",
+      "> - **Исходные данные:** нет; репозиторий PX4-Autopilot, окружение из `ubuntu.sh`",
+      "> - **Шаги:** 1–3 — SITL (сборка и `commander takeoff`, режимы, `param show MPC_THR_HOVER`, миссия и лог в Flight Review)",
+      "> - **Ожидаемый результат:** строка на режим: что держит автопилот и что пилот; `.ulg` из `build/px4_sitl_default/rootfs/log/<дата>/`; два скриншота Flight Review (угол и позиция) с фразой вывода",
+      "> - **Критерии зачёта:** `commander takeoff` поднял аппарат на `MIS_TAKEOFF_ALT` (2.5 м); миссия из трёх точек выполнена до посадки; расхождение по углу в SITL не больше нескольких градусов; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** QGC не подключилась — другая машина, порт 14550 занят или остался старый экземпляр PX4; угол расходится больше чем на несколько градусов — дело в настройке, ветра в SITL нет; `make` падает — не выполнен `ubuntu.sh`",
+      "> - **Безопасность:** работа без железа — рисков нет"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** build and run PX4 SITL with QGC, compare the Position, Altitude and Stabilized modes, fly a mission and find setpoint versus actual in Flight Review",
+      "> - **Equipment and software:** SITL only: PX4-Autopilot (`make px4_sitl gz_x500`), Gazebo, QGC with the virtual joystick, Flight Review",
+      "> - **Input data:** none; the PX4-Autopilot repository, the environment from `ubuntu.sh`",
+      "> - **Steps:** 1–3 — SITL (build and `commander takeoff`, modes, `param show MPC_THR_HOVER`, mission and log in Flight Review)",
+      "> - **Expected result:** one line per mode: what the autopilot holds and what the pilot holds; the `.ulg` from `build/px4_sitl_default/rootfs/log/<date>/`; two Flight Review screenshots (attitude and position) with a one-line conclusion",
+      "> - **Pass criteria:** `commander takeoff` climbed to `MIS_TAKEOFF_ALT` (2.5 m); the three-waypoint mission flown to landing; attitude error in SITL no more than a few degrees; in full in the self-check at the end",
+      "> - **Typical errors:** QGC did not connect — another machine, port 14550 taken or an old PX4 instance left; attitude off by more than a few degrees — a tuning problem, SITL has no wind; `make` fails — `ubuntu.sh` not run",
+      "> - **Safety:** no hardware — no physical risk"
+    ]
+  },
+  "px4-outputs-servos": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** разложить моторы, сервы и триггер по группам таймеров fmu-v6x, рассчитать импульсы сервы, вывести знаки `CA_SV_CSn_TRQ_*` и раскодировать маску `REV`",
+      "> - **Оборудование и ПО:** бумага или редактор и калькулятор; для железа — Pixhawk 6X, сервы от отдельного BEC, ESC DShot, QGC (Actuators)",
+      "> - **Исходные данные:** `boards/px4/fmu-v6x/src/timer_config.cpp` (v1.17.0); airframe-файлы `3000_generic_wing`, `2100_standard_plane`, `13100_generic_vtol_tiltrotor`; фрагменты параметров и данные сервы в тексте лабораторной",
+      "> - **Шаги:** 1–4 — бумага (план выходов, импульс сервы, знаки `CA_SV_CSn_TRQ_*`, маска `REV` и три ошибки); переход на железо: пункты 1–5 — стол без пропов",
+      "> - **Ожидаемый результат:** таблица групп и план выходов; четыре конфликта «неправильного» плана; импульсы сервы для всех случаев; таблица десяти знаков; выходы маски 48 и маска для выходов 2, 3 и 5",
+      "> - **Критерии зачёта:** три группы FMU 4 + 2 + 2 и CAP1, DShot у двух; импульсы ±1 мкс; знаки десяти коэффициентов совпали с airframe-файлами; маска — выходы 5 и 6, обратная задача — 22; три ошибки с правилами; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** 1475 при u = 0 — забыт trim; 48 → выходы 4 и 5 — бит n−1 отвечает за выход n; поверхность идёт не туда — исправлять битом `REV`, а не знаком `TRQ`",
+      "> - **Безопасность:** пропеллеры сняты до конца процедуры; сервы — от отдельного BEC, земля общая с полётником; моторы проверять `actuator_test` по одному"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** lay out motors, servos and a trigger across the fmu-v6x timer groups, calculate servo pulses, derive the `CA_SV_CSn_TRQ_*` signs and decode the `REV` mask",
+      "> - **Equipment and software:** paper or an editor and a calculator; for hardware — a Pixhawk 6X, servos on a separate BEC, DShot ESCs, QGC (Actuators)",
+      "> - **Input data:** `boards/px4/fmu-v6x/src/timer_config.cpp` (v1.17.0); airframe files `3000_generic_wing`, `2100_standard_plane`, `13100_generic_vtol_tiltrotor`; parameter excerpts and servo data in the lab text",
+      "> - **Steps:** 1–4 — paper (output plan, servo pulse, `CA_SV_CSn_TRQ_*` signs, `REV` mask and three errors); moving to hardware: items 1–5 — bench without props",
+      "> - **Expected result:** the group table and output plan; the four conflicts of the “wrong” plan; servo pulses for every case; a table of ten signs; the outputs of mask 48 and the mask for outputs 2, 3 and 5",
+      "> - **Pass criteria:** three FMU groups 4 + 2 + 2 and CAP1, DShot on two; pulses ±1 µs; all ten signs match the airframe files; mask — outputs 5 and 6, inverse task — 22; three errors with rules; in full in the self-check at the end",
+      "> - **Typical errors:** 1475 at u = 0 — trim forgotten; 48 → outputs 4 and 5 — bit n−1 is output n; a surface moves the wrong way — fix with the `REV` bit, not the `TRQ` sign",
+      "> - **Safety:** props off until the end of the procedure; servos on a separate BEC, ground shared with the flight controller; test motors one at a time with `actuator_test`"
+    ]
+  },
+  "px4-rc-tuning": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** рассчитать нормировку каналов, слоты режимов и состояния тумблеров, значение параметра под ручкой и рейт Acro, составить безопасную раскладку и найти три опасных назначения",
+      "> - **Оборудование и ПО:** бумага или редактор и калькулятор; для железа — пульт с тумблерами и ручкой, полётник с PX4, QGC",
+      "> - **Исходные данные:** в тексте лабораторной: фрагмент параметров и импульсы каналов в моменты А, Б, В; привязка ручки к `MC_ROLLRATE_K`; `MC_ACRO_R_MAX` = 720, `MC_ACRO_EXPO` = 0.6, `MC_ACRO_SUPEXPO` = 0.7",
+      "> - **Шаги:** 1–4 — бумага (нормировка и тумблеры, параметр под ручкой, рейт Acro, раскладка и три ошибки); переход на железо: пункты 1–4 — стол без пропов, 5 — поле",
+      "> - **Ожидаемый результат:** нормированные значения, слоты, режимы и состояния арма, kill и Return в трёх моментах; четыре значения параметра под ручкой; рейты Acro; раскладка задачи А и три ошибки задачи Б",
+      "> - **Критерии зачёта:** нормировка ±0.005, слоты и тумблеры — точно; параметр ±0.005; рейты ±0.5 °/с; в задаче Б те же три назначения; на железе `mode_slot` совпал с расчётом; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** слот 3 в моменте Б — диапазон делён на шесть частей, а центр всегда даёт слот 4; Return «выключен» в моменте В — потерян знак порога или реверс; 0.71 вместо 0.708 — ручка посчитана от 1500, а не от `TRIM` = 1480",
+      "> - **Безопасность:** пропеллеры сняты до последнего пункта; с пропами — только после двойной проверки kill, никого ближе 15 м (7″ и крупнее — 30 м), взлёт от себя; подстройка ручкой в Altitude на 3–5 м, при раскачке — ручку в центр и посадка"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** calculate channel normalisation, mode slots and switch states, the value of a knob-tuned parameter and the Acro rate, build a safe switch layout and find three dangerous assignments",
+      "> - **Equipment and software:** paper or an editor and a calculator; for hardware — a transmitter with switches and a knob, a PX4 flight controller, QGC",
+      "> - **Input data:** in the lab text: a parameter excerpt and channel pulses at moments A, B, C; the knob binding to `MC_ROLLRATE_K`; `MC_ACRO_R_MAX` = 720, `MC_ACRO_EXPO` = 0.6, `MC_ACRO_SUPEXPO` = 0.7",
+      "> - **Steps:** 1–4 — paper (normalisation and switches, knob parameter, Acro rate, layout and three errors); moving to hardware: items 1–4 — bench without props, 5 — field",
+      "> - **Expected result:** normalised values, slots, modes and arm, kill and Return states at three moments; four knob parameter values; Acro rates; the task A layout and the three task B errors",
+      "> - **Pass criteria:** normalisation ±0.005, slots and switches — exact; parameter ±0.005; rates ±0.5 °/s; the same three assignments in task B; on hardware `mode_slot` matches the calculation; in full in the self-check at the end",
+      "> - **Typical errors:** slot 3 at moment B — the range split into six parts, but the centre always gives slot 4; Return “off” at moment C — threshold sign or reverse lost; 0.71 instead of 0.708 — the knob computed from 1500, not its `TRIM` = 1480",
+      "> - **Safety:** props off until the last item; with props — only after kill is checked twice, nobody within 15 m (30 m for 7″ and larger); knob tuning in Altitude at 3–5 m, on any oscillation — knob to centre and land"
+    ]
+  },
+  "px4-ros2": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** рассчитать мост uXRCE-DDS на бумаге (имена, размеры, нагрузку UART, таймаут Offboard), поднять ROS 2 с SITL и написать узел, который ведёт аппарат по кругу в Offboard",
+      "> - **Оборудование и ПО:** Python 3 с интернетом (`px4_dds_lab.py`); ROS 2 Humble или Jazzy, `px4_msgs` и `px4_ros_com`, агент `MicroXRCEAgent udp4 -p 8888`, `make px4_sitl gz_x500`; для железа — полётник с companion",
+      "> - **Исходные данные:** `dds_topics.yaml` и `.msg` тегов v1.17.0 и v1.18.0 с GitHub (скрипт скачивает сам); пример offboard из `px4_ros_com`; каркас узла `rclpy` из урока",
+      "> - **Шаги:** 1 — бумага (скрипт моста), 2–3 — окружение ROS 2 и SITL с клиентом, 4–5 — SITL (offboard-пример, свой узел); переход на железо — стол без пропов в два захода, затем поле",
+      "> - **Ожидаемый результат:** вывод скрипта для v1.17.0 и v1.18.0; `uxrce_dds_client status` с `Payload tx`; `.ulg` с `trajectory_setpoint` и `vehicle_local_position`; режим, в который PX4 перешёл после `Ctrl+C` узла",
+      "> - **Критерии зачёта:** «out 27, in 38», 107495 B/s, 5.9 и 5.5 с; круг 5 м на 3 м, цель каждые 10 с, догон за 2–4 с, перелёт до 0.5 м; выход из Offboard через 1.0 ± 0.1 с; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** PX4 не входит в Offboard — поток не шёл до команды, метки из прошлого или нет локальной позиции; летит вверх вместо вниз — знак z в NED (3 м — z = −3); `ros2 topic list` пуст — агент не на 8888 или ветка v3.x",
+      "> - **Безопасность:** на столе пропы сняты, Offboard без арма; полёт — висение 2 м, никого ближе 15 м (7″ и крупнее — 30 м), геозона; не узел с кругом, а курсовой с `-p field:=true`, старт после взлёта пилота в Position; отбой — ошибка высоты больше 0.5 м"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** work out the uXRCE-DDS bridge on paper (names, sizes, UART load, Offboard timeout), bring up ROS 2 with SITL and write a node that flies the vehicle around a circle in Offboard",
+      "> - **Equipment and software:** Python 3 with internet (`px4_dds_lab.py`); ROS 2 Humble or Jazzy, `px4_msgs` and `px4_ros_com`, the agent `MicroXRCEAgent udp4 -p 8888`, `make px4_sitl gz_x500`; for hardware — a flight controller with a companion",
+      "> - **Input data:** `dds_topics.yaml` and `.msg` files of tags v1.17.0 and v1.18.0 from GitHub (the script downloads them); the offboard example from `px4_ros_com`; the `rclpy` node skeleton from the lesson",
+      "> - **Steps:** 1 — paper (bridge script), 2–3 — ROS 2 environment and SITL with the client, 4–5 — SITL (offboard example, your node); moving to hardware — bench without props in two passes, then field",
+      "> - **Expected result:** script output for v1.17.0 and v1.18.0; `uxrce_dds_client status` with `Payload tx`; the `.ulg` with `trajectory_setpoint` and `vehicle_local_position`; the mode PX4 switched to after `Ctrl+C` on the node",
+      "> - **Pass criteria:** “out 27, in 38”, 107495 B/s, 5.9 and 5.5 s; 5 m circle at 3 m, target every 10 s, catch-up 2–4 s, overshoot to 0.5 m; Offboard exit in 1.0 ± 0.1 s; in full in the self-check at the end",
+      "> - **Typical errors:** PX4 does not enter Offboard — no stream before the command, past timestamps or no local position; flies up instead of down — z sign in NED (3 m — z = −3); `ros2 topic list` empty — agent not on 8888 or branch v3.x",
+      "> - **Safety:** bench: props off, Offboard unarmed; flight — 2 m hover, nobody within 15 m (30 m for 7″ and larger), geofence; course node with `-p field:=true`, not the circle node, started after the pilot's takeoff in Position; abort — height error over 0.5 m"
+    ]
+  },
+  "px4-safety-return": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** по набору параметров и хронологии предсказать действия PX4 при выходе за геозону, потере пульта и порогах батареи, рассчитать высоту возврата по конусу и найти три ошибки настройки",
+      "> - **Оборудование и ПО:** бумага; для стенда и поля — мультиротор с PX4, пульт с kill-тумблером и тумблером `RC_MAP_RETURN_SW`, QGC",
+      "> - **Исходные данные:** набор параметров и хронология в тексте лабораторной: АКБ 10000 мА·ч, ток 20 А, остаток 0.20, `MPC_XY_CRUISE` = 5 м/с, `MPC_Z_V_AUTO_UP` = 3 м/с, высота 25 м",
+      "> - **Шаги:** 1–5 — бумага (исходные данные, пороги батареи, действия PX4, высота по конусу, три ошибки); переход на железо: пункты 1–3 — стол без пропов, 4 — поле",
+      "> - **Ожидаемый результат:** времена порогов батареи; таблица действий PX4 по моментам с причинами; шесть высот возврата; три ошибки с параметром и новым значением",
+      "> - **Критерии зачёта:** пороги на 90, 234 и 270 с (допуск 1 с); Hold и Return на 200.5 и 205.5 с (допуск 0.2 с); шесть высот в пределах 0.1 м; на стенде флаг потери RC через 0.5 с; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** «на 60-й секунде Hold через 5 с» — задержка только у RTL, Land и Descend; «на 270-й секунде сначала Hold 5 с» — аппарат уже в failsafe; «на 25 м высота 40 м» — забыт конус или взят `RTL_MIN_DIST` по умолчанию",
+      "> - **Безопасность:** на столе пропы сняты, сначала без арма; поле — после стола и SITL, 10 м в Position, сначала Return тумблером `RC_MAP_RETURN_SW`; прервать (пульт и смена режима или Land), если Hold не начался за 1 с или аппарат идёт на людей"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** from a parameter set and a timeline predict what PX4 does on a geofence breach, RC loss and battery thresholds, calculate the cone return altitude and find three configuration errors",
+      "> - **Equipment and software:** paper; for the bench and field — a PX4 multicopter, a transmitter with a kill switch and the `RC_MAP_RETURN_SW` switch, QGC",
+      "> - **Input data:** the parameter set and timeline in the lab text: 10000 mAh battery, 20 A current, 0.20 remaining, `MPC_XY_CRUISE` = 5 m/s, `MPC_Z_V_AUTO_UP` = 3 m/s, altitude 25 m",
+      "> - **Steps:** 1–5 — paper (input data, battery thresholds, PX4 actions, cone altitude, three errors); moving to hardware: items 1–3 — bench without props, 4 — field",
+      "> - **Expected result:** the battery threshold times; a table of PX4 actions by moment with reasons; six return altitudes; three errors with the parameter and new value",
+      "> - **Pass criteria:** thresholds at 90, 234 and 270 s (±1 s); Hold and Return at 200.5 and 205.5 s (±0.2 s); six altitudes within 0.1 m; on the bench the RC loss flag after 0.5 s; in full in the self-check at the end",
+      "> - **Typical errors:** “Hold after 5 s at second 60” — the delay applies only to RTL, Land and Descend; “Hold 5 s first at second 270” — already in failsafe; “40 m at 25 m” — cone forgotten or default `RTL_MIN_DIST` used",
+      "> - **Safety:** bench: props off, first unarmed; field only after the bench and SITL, 10 m in Position, Return from `RC_MAP_RETURN_SW` first; abort (transmitter on and mode change, or Land) if Hold does not start within 1 s or it heads for people"
+    ]
+  },
+  "px4-setup-scratch": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** пройти 17 шагов настройки PX4 с нуля: сначала в SITL (геометрия, моторы, failsafe с инъекцией отказов, висение, autotune), затем на реальном квадрокоптере до первого висения и теста failsafe",
+      "> - **Оборудование и ПО:** SITL v1.15.4 (SIH `sihsim_quadx` или `gz_x500`), QGC, pymavlink; железо — рама 450–500 мм, Pixhawk FMUv6, 4S 5000 мА·ч, 1.6 кг, приёмник ELRS, мультиметр",
+      "> - **Исходные данные:** для SITL — `SIH_MASS` 1 кг, `SIH_T_MAX` 5 Н, пороги `COM_LOW_BAT_ACT 3`, `BAT_CRIT_THR 0.12`, `BAT_LOW_THR 0.20`; на железе — старый конфиг, сохранённый в `.params` до прошивки",
+      "> - **Шаги:** 1–7 — SITL (сборка, airframe и геометрия, порты, тест моторов, режимы, failsafe с инъекцией отказов, висение и autotune); переход на железо: пункты 1–12 — стол без пропов, 13–16 — поле",
+      "> - **Ожидаемый результат:** таблица моторов; журналы RC loss и battery с временами; HTE против расчёта; таблица autotune до/после; вывод `param show-for-airframe`; на железе — `.params`, калибровки `BAT1_V_DIV` и `BAT1_A_PER_V`, отчёт Flight Review висения",
+      "> - **Критерии зачёта:** таблица моторов совпадает с `CA_ROTOR*`; HTE совпал с 1/(T/W) в пределах 0.01; ошибка напряжения < 0.05 В/эл; мА·ч по логу в пределах 5 % от зарядки; RC loss и low battery видны в ULog; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** `failure rc_signal off` отвечает «Timeout waiting for ack» или «Result: 3» — инъекция не обрабатывается, прекратить `MANUAL_CONTROL`; каналы в QGC Radio стоят — RC IN через IO, порт занят MAVLink или TX/RX перепутаны; переворот на взлёте — моторы не по `CA_ROTOR*`",
+      "> - **Безопасность:** пропы сняты до пункта 13; failsafe на столе — газ в ноль; висение — никого ближе 30 м (пропы 9–10″), kill-тумблер под пальцем, арм только с `RC_MAP_ARM_SW`; прерывать при раскачке больше ±5° или дрейфе больше 1 м"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** go through the 17 steps of setting up PX4 from scratch: first in SITL (geometry, motors, failsafe with failure injection, hover, autotune), then on a real quadcopter up to the first hover and failsafe test",
+      "> - **Equipment and software:** SITL v1.15.4 (SIH `sihsim_quadx` or `gz_x500`), QGC, pymavlink; hardware — a 450–500 mm frame, Pixhawk FMUv6, 4S 5000 mAh, 1.6 kg, an ELRS receiver, a multimeter",
+      "> - **Input data:** for SITL — `SIH_MASS` 1 kg, `SIH_T_MAX` 5 N, thresholds `COM_LOW_BAT_ACT 3`, `BAT_CRIT_THR 0.12`, `BAT_LOW_THR 0.20`; on hardware — the old configuration saved to `.params` before flashing",
+      "> - **Steps:** 1–7 — SITL (build, airframe and geometry, ports, motor test, modes, failsafe with failure injection, hover and autotune); moving to hardware: items 1–12 — bench without props, 13–16 — field",
+      "> - **Expected result:** the motor table; RC loss and battery logs with times; HTE against the calculation; the autotune before/after table; the `param show-for-airframe` output; on hardware — `.params`, `BAT1_V_DIV` and `BAT1_A_PER_V` calibrations, the Flight Review report of the hover",
+      "> - **Pass criteria:** the motor table matches `CA_ROTOR*`; HTE matches 1/(T/W) within 0.01; voltage error < 0.05 V/cell; mAh from the log within 5 % of the charger; RC loss and low battery visible in the ULog; in full in the self-check at the end",
+      "> - **Typical errors:** `failure rc_signal off` answers “Timeout waiting for ack” or “Result: 3” — not handled, stop `MANUAL_CONTROL` instead; channels still in QGC Radio — RC IN through IO, port taken by MAVLink or TX/RX swapped; flip on takeoff — motors not per `CA_ROTOR*`",
+      "> - **Safety:** props off until item 13; bench failsafe — throttle at zero; hover — nobody within 30 m (9–10″ props), kill switch under the finger, arming only from `RC_MAP_ARM_SW`; abort on oscillation over ±5° or drift over 1 m"
+    ]
+  },
+  "px4-setup-vtol": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** рассчитать огибающую скоростей VTOL и хронологию перехода, вывести знаки рулей и найти ошибки в файле параметров; на железе — первый переход без quad-chute",
+      "> - **Оборудование и ПО:** бумага или калькулятор; для железа — стандартный VTOL с датчиком скорости, сервы от отдельного BEC, QGC, SITL `make px4_sitl gz_standard_vtol`",
+      "> - **Исходные данные:** масса 4.5 кг, крыло 0.75 м², C_Lmax = 1.2, `FW_R_LIM` = 50°, 24 м/с на полном газе, ρ = 1.225 кг/м³; параметры и таблица скорости перехода, геометрия крыла и файл параметров — в тексте лабораторной",
+      "> - **Шаги:** 1–4 — бумага (огибающая, хронология перехода, знаки рулей, три ошибки в параметрах); переход на железо: пункты 1–6 — SITL и стол без пропов, 7 — поле, 8 — разбор лога",
+      "> - **Ожидаемый результат:** V_s, скорости `FW_AIRSPD_STALL`…`FW_AIRSPD_MAX`, `VT_ARSP_TRANS` и `VT_ARSP_BLEND`; моменты событий перехода; таблица рулей и значение `PWM_AUX_REV`; три ошибки с исправленными значениями",
+      "> - **Критерии зачёта:** V_s = 8.95 ± 0.02 м/с; STALL 9.0, MIN 11.5, TRIM 14.5, MAX 21.5; переход завершается на 8.60 ± 0.02 с; перевёрнут AUX6, `PWM_AUX_REV` = 32; найдены ровно три ошибки; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** TRIM 13.5 — не проверен вираж 50°; V_s в вираже 13.9 — перегрузка взята без корня; `PWM_AUX_REV` 64 — забыто, что бит n−1 отвечает за выход n",
+      "> - **Безопасность:** пропы сняты до пункта 7, сервы от отдельного BEC; никого ближе 30 м, арм только с `RC_MAP_ARM_SW`; переход на 60 м и выше, против ветра, коридор 200 м; назад в MC при крене больше 30° или потере высоты больше 10 м"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** calculate the VTOL airspeed envelope and the transition timeline, derive the control surface signs and find the errors in a parameter file; on hardware — a first transition without quad-chute",
+      "> - **Equipment and software:** paper or a calculator; for hardware — a standard VTOL with an airspeed sensor, servos on a separate BEC, QGC, SITL `make px4_sitl gz_standard_vtol`",
+      "> - **Input data:** mass 4.5 kg, wing 0.75 m², C_Lmax = 1.2, `FW_R_LIM` = 50°, 24 m/s at full throttle, ρ = 1.225 kg/m³; the transition parameters and airspeed table, the wing geometry and the parameter file — in the lab text",
+      "> - **Steps:** 1–4 — paper (envelope, transition timeline, control surface signs, three parameter errors); moving to hardware: items 1–6 — SITL and bench without props, 7 — field, 8 — log review",
+      "> - **Expected result:** V_s, airspeeds `FW_AIRSPD_STALL`…`FW_AIRSPD_MAX`, `VT_ARSP_TRANS` and `VT_ARSP_BLEND`; the times of the transition events; the control surface table and the `PWM_AUX_REV` value; three errors with corrected values",
+      "> - **Pass criteria:** V_s = 8.95 ± 0.02 m/s; STALL 9.0, MIN 11.5, TRIM 14.5, MAX 21.5; transition completes at 8.60 ± 0.02 s; AUX6 reversed, `PWM_AUX_REV` = 32; exactly three errors found; in full in the self-check at the end",
+      "> - **Typical errors:** TRIM 13.5 — the 50° turn not checked; V_s in the turn 13.9 — load factor taken without the square root; `PWM_AUX_REV` 64 — forgetting that bit n−1 is output n",
+      "> - **Safety:** props off until item 7, servos on a separate BEC; nobody within 30 m, arm only from `RC_MAP_ARM_SW`; transition at 60 m or above, into wind, 200 m corridor; back to MC on roll over 30° or height loss over 10 m"
+    ]
+  },
+  "ros2-app-arch": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** собрать приложение из четырёх узлов с watchdog, проверить QoS и executor моделями без ROS, отработать отказы восприятия и моста в SITL и настроить автозапуск",
+      "> - **Оборудование и ПО:** Python 3 и pytest; ROS 2 Jazzy и SITL (`examples/ros2-docker`), systemd или compose; для железа — companion с автопилотом, `stress-ng`, `tegrastats`, `htop`",
+      "> - **Исходные данные:** `test/test_watchdog.py` и `watchdog.py` в `examples/ros2-docker/ws/src/uav_ros2_labs`; профили QoS мостов PX4 1.17/1.18 и ArduPilot 4.7.2 в скрипте QoS-матрицы",
+      "> - **Шаги:** 1–3 — Python без ROS (тесты watchdog, QoS-матрица, модель executor), 4–6 — SITL (скелет из четырёх узлов, отказы, автозапуск); переход на железо — стол без пропов, затем привязной полёт",
+      "> - **Ожидаемый результат:** объяснение `test_hysteresis_on_flapping_input`; QoS-матрица своего графа; вывод модели executor; логи обоих отказов в SITL; все четыре узла в `ros2 node list` после перезагрузки",
+      "> - **Критерии зачёта:** пример QoS — ровно четыре NO, свой граф — ни одного; модель — разрыв 402 / 402 / 50 мс, 115 / 115 / 0 пропущенных тиков, 45 кадров; на железе уставки под нагрузкой не ниже 18 Гц; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** при MultiThreadedExecutor уставки рвутся на время инференса — колбэки в группе по умолчанию (MutuallyExclusive); узел решения после перезапуска не видит FAILSAFE — издатель уровня VOLATILE, нужен TRANSIENT_LOCAL с обеих сторон; после перезагрузки не стартует — сервис раньше сети или порта (`After=`, `BindsTo=`)",
+      "> - **Безопасность:** проверки на железе — пропеллеры сняты; `decision_node` только в полевом режиме (`OffboardFSM(field_mode=True)`), без запросов арма; полёт — привязной или висение на 2–3 м, никого ближе 15 м (7″ и крупнее — 30 м), геозона, пилот взлетает сам; прерывание — Position/LOITER"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** build a four-node application with a watchdog, check QoS and the executor with models without ROS, handle perception and bridge failures in SITL and set up autostart",
+      "> - **Equipment and software:** Python 3 and pytest; ROS 2 Jazzy and SITL (`examples/ros2-docker`), systemd or compose; for hardware — a companion with an autopilot, `stress-ng`, `tegrastats`, `htop`",
+      "> - **Input data:** `test/test_watchdog.py` and `watchdog.py` in `examples/ros2-docker/ws/src/uav_ros2_labs`; bridge QoS profiles of PX4 1.17/1.18 and ArduPilot 4.7.2 in the QoS matrix script",
+      "> - **Steps:** 1–3 — Python without ROS (watchdog tests, QoS matrix, executor model), 4–6 — SITL (four-node skeleton, failures, autostart); moving to hardware — bench without props, then a tethered flight",
+      "> - **Expected result:** an explanation of `test_hysteresis_on_flapping_input`; the QoS matrix of your graph; the executor model output; logs of both failures in SITL; all four nodes in `ros2 node list` after a reboot",
+      "> - **Pass criteria:** QoS example — exactly four NO, your graph — none; model — gap 402 / 402 / 50 ms, 115 / 115 / 0 skipped ticks, 45 frames; on hardware setpoints under load no lower than 18 Hz; in full in the self-check at the end",
+      "> - **Typical errors:** setpoints break during inference despite MultiThreadedExecutor — callbacks in the default group (MutuallyExclusive); restarted decision node misses FAILSAFE — level publisher VOLATILE, TRANSIENT_LOCAL needed on both sides; no start after reboot — service before network or port (`After=`, `BindsTo=`)",
+      "> - **Safety:** hardware checks — props removed; `decision_node` only in field mode (`OffboardFSM(field_mode=True)`), no arm requests; flight — tethered or hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger), geofence, the pilot takes off; abort — Position/LOITER"
+    ]
+  },
+  "ros2-ardupilot": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** проверить, есть ли AP_DDS в сборке, численно проверить преобразования кадров и гонку загрузки, пролететь квадрат через AP_DDS и MAVROS в SITL и сравнить их",
+      "> - **Оборудование и ПО:** ArduPilot 4.7.2 SITL, Python 3; для SITL с DDS — ROS 2 Humble, сборка с `--enable-DDS`, агент `micro_ros_agent`, MAVROS, или `examples/ros2-docker` (`docker compose --profile ardupilot up --build`)",
+      "> - **Исходные данные:** бинарник `build/sitl/bin/arducopter`; для расчёта — DDS на 2-й секунде, `DDS_TIMEOUT_MS = 1000`, `DDS_MAX_RETRY = 10`, агент готов на 35-й секунде",
+      "> - **Шаги:** 1–3 — без ROS (проверка сборки, скрипт преобразований, расчёт гонки загрузки), 4–7 — SITL с DDS (агент, квадрат через AP_DDS, через MAVROS, сравнение); переход на железо — стол без пропов, затем поле",
+      "> - **Ожидаемый результат:** есть ли AP_DDS в сборке; вывод скрипта преобразований; число сообщений «exiting»; траектория из `/tmp/ap_flight.csv`; время остановки против `GUID_TIMEOUT`; таблица задержки и загрузки CPU для AP_DDS и MAVROS",
+      "> - **Критерии зачёта:** поза ENU (5, 10, 20), курсы 90.0° и 0.0°, NED-скорость (2, 1, −0.5); 3 сообщения «exiting» и 1.5–2 с до обнаружения пропажи агента; остановка через `GUID_TIMEOUT` (3 с) ± 0.5 с; задержка по 20+ уставкам; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** три «DDS: No ping response, exiting» — гонка загрузки, клиент подключится сам; боковая команда в `base_link` уводит вправо — поведение кода 4.7.2, слать в `map`; `cmd_vel` игнорируется на земле — нет takeoff в GUIDED или аппарат не заармлен",
+      "> - **Безопасность:** на столе пропы сняты (`arm_motors` крутит моторы); поле — только после SITL, никого ближе 15 м (7″ и крупнее — 30 м), пилот с тумблером LOITER/RTL, геозона 50 м и потолок 20 м; LOITER, если нет остановки за `GUID_TIMEOUT` + 1 с"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** check whether AP_DDS is in the build, check the frame conversions and the boot race by numbers, fly a square through AP_DDS and MAVROS in SITL and compare them",
+      "> - **Equipment and software:** ArduPilot 4.7.2 SITL, Python 3; for SITL with DDS — ROS 2 Humble, a build with `--enable-DDS`, the `micro_ros_agent` agent, MAVROS, or `examples/ros2-docker` (`docker compose --profile ardupilot up --build`)",
+      "> - **Input data:** the `build/sitl/bin/arducopter` binary; for the calculation — DDS at second 2, `DDS_TIMEOUT_MS = 1000`, `DDS_MAX_RETRY = 10`, agent ready at second 35",
+      "> - **Steps:** 1–3 — without ROS (build check, conversion script, boot race calculation), 4–7 — SITL with DDS (agent, square through AP_DDS, through MAVROS, comparison); moving to hardware — bench without props, then field",
+      "> - **Expected result:** whether AP_DDS is in the build; the conversion script output; the number of “exiting” messages; the trajectory from `/tmp/ap_flight.csv`; stop time against `GUID_TIMEOUT`; a latency and CPU load table for AP_DDS and MAVROS",
+      "> - **Pass criteria:** ENU pose (5, 10, 20), headings 90.0° and 0.0°, NED velocity (2, 1, −0.5); 3 “exiting” messages, 1.5–2 s to detect agent loss; stop after `GUID_TIMEOUT` (3 s) ± 0.5 s; latency over 20+ setpoints; in full in the self-check at the end",
+      "> - **Typical errors:** three “DDS: No ping response, exiting” — a boot race, the client connects by itself; a sideways command in `base_link` goes right — 4.7.2 code behaviour, send in `map`; `cmd_vel` ignored on the ground — no takeoff in GUIDED or not armed",
+      "> - **Safety:** bench: props off (`arm_motors` spins the motors); field only after SITL, nobody within 15 m (30 m for 7″ and larger), pilot with a LOITER/RTL switch, geofence 50 m and ceiling 20 m; LOITER if no stop within `GUID_TIMEOUT` + 1 s"
+    ]
+  },
+  "ros2-basics": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** собрать граф ROS 2 в контейнере, показать несовместимость QoS, снять CSV телеметрии из SITL, повторить его из bag и проверить преобразование камеры в tf2",
+      "> - **Оборудование и ПО:** Docker с ROS 2 Jazzy (`examples/ros2-docker`) или ROS 2 Jazzy на Ubuntu 24.04; PX4 SITL или ArduPilot SITL с DDS; только SITL",
+      "> - **Исходные данные:** `examples/ros2-docker` с пакетом `uav_ros2_labs` (узел `telemetry_logger`); bag полёта, записанный в ходе лабораторной",
+      "> - **Шаги:** 1 — окружение, 2 — граф и QoS руками, 3–4 — SITL (логгер телеметрии, запись и повтор bag), 5 — tf2",
+      "> - **Ожидаемый результат:** вывод `topic info -v` для двух случаев QoS; CSV логгера из SITL и из bag; вывод `tf2_echo base_link camera_link`; объяснение знака pitch в FLU",
+      "> - **Критерии зачёта:** связи нет только при издателе BEST_EFFORT и подписчике RELIABLE; CSV из bag совпадает с CSV из SITL с точностью до момента старта; `tf2_echo` даёт x = 0.1, z = −0.05, pitch 0.5; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** `ros2 topic echo` молчит при топике в списке — подписка RELIABLE на BEST_EFFORT-издателя или не тот суффикс версии (`_v1`, `_v4`, …); tf2 «extrapolation into the future» при повторе bag — нужны `ros2 bag play --clock` и `use_sim_time:=true`",
+      "> - **Безопасность:** работа без железа — рисков нет"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** build a ROS 2 graph in a container, show a QoS mismatch, record a telemetry CSV from SITL, reproduce it from a bag and check a camera transform in tf2",
+      "> - **Equipment and software:** Docker with ROS 2 Jazzy (`examples/ros2-docker`) or ROS 2 Jazzy on Ubuntu 24.04; PX4 SITL or ArduPilot SITL with DDS; SITL only",
+      "> - **Input data:** `examples/ros2-docker` with the `uav_ros2_labs` package (the `telemetry_logger` node); a flight bag recorded during the lab",
+      "> - **Steps:** 1 — environment, 2 — graph and QoS by hand, 3–4 — SITL (telemetry logger, bag record and replay), 5 — tf2",
+      "> - **Expected result:** `topic info -v` output for both QoS cases; the logger CSV from SITL and from the bag; `tf2_echo base_link camera_link` output; an explanation of the pitch sign in FLU",
+      "> - **Pass criteria:** no connection only with a BEST_EFFORT publisher and a RELIABLE subscriber; the bag CSV matches the SITL CSV up to the start moment; `tf2_echo` gives x = 0.1, z = −0.05, pitch 0.5; in full in the self-check at the end",
+      "> - **Typical errors:** `ros2 topic echo` silent while the topic is listed — RELIABLE subscription to a BEST_EFFORT publisher or wrong version suffix (`_v1`, `_v4`, …); tf2 “extrapolation into the future” on bag replay — use `ros2 bag play --clock` and `use_sim_time:=true`",
+      "> - **Safety:** no hardware — no physical risk"
+    ]
+  },
+  "ros2-from-ros1": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** перенести узел ROS 1 на ROS 2 с логикой в отдельном модуле с тестами и показать по сконвертированному bag, что выходы совпадают с эталоном",
+      "> - **Оборудование и ПО:** открытый ROS 1 проект с MAVROS 1, контейнер ROS 1 Noetic с SITL, ROS 2 (`rclpy`), pytest, `rosbags-convert`; для разобранного переноса — Python 3 и `pip install rosbags pytest`",
+      "> - **Исходные данные:** свой ROS 1 проект и `rosbag` его входов и выходов (или bag из открытых источников, синтетические входы); для разобранного переноса — синтетический полёт: снижение с 8 м со скоростью 1 м/с, поза 30 Гц",
+      "> - **Шаги:** 1 — бумага (граф проекта за 30 минут), 2 — SITL ROS 1 (эталонный bag), 3 — перенос узла и сверка по bag, 4 — итоговая таблица; 5 — разобранный перенос без ROS на синтетическом полёте",
+      "> - **Ожидаемый результат:** граф узлов и зависимостей; модуль логики с pytest-тестами и тонкая обёртка `rclpy`; совпадение выходов на сконвертированном bag; таблица замен и различий в поведении (QoS, время)",
+      "> - **Критерии зачёта:** 4 теста проходят, `rosbags-convert` с кодом 0, «timer port» — 200 выходов и MATCH, «callback port» — 300 и DIFFERENT, `qos_check.py` — NO ровно для двух случаев; выходы своего узла совпадают с эталоном; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** узел «зависает» на вызове сервиса — синхронный вызов в колбэке, нужен `call_async`; нет телеметрии MAVROS 2 — подписка несовместима с QoS издателя; «timer port» дал 199 или 201 выход — сетка таймера сдвинута (шаг не 50 мс)",
+      "> - **Безопасность:** работа без железа — рисков нет"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** port a ROS 1 node to ROS 2 with the logic in a separate tested module and show on a converted bag that the outputs match the reference",
+      "> - **Equipment and software:** an open ROS 1 project with MAVROS 1, a ROS 1 Noetic container with SITL, ROS 2 (`rclpy`), pytest, `rosbags-convert`; for the worked port — Python 3 and `pip install rosbags pytest`",
+      "> - **Input data:** your ROS 1 project and a `rosbag` of its inputs and outputs (or a bag from open sources, synthetic inputs); for the worked port — a synthetic flight: descent from 8 m at 1 m/s, pose at 30 Hz",
+      "> - **Steps:** 1 — paper (project graph in 30 minutes), 2 — ROS 1 SITL (reference bag), 3 — porting the node and checking against the bag, 4 — summary table; 5 — the worked port without ROS on a synthetic flight",
+      "> - **Expected result:** a graph of nodes and dependencies; a logic module with pytest tests and a thin `rclpy` wrapper; matching outputs on the converted bag; a table of replacements and behaviour differences (QoS, timing)",
+      "> - **Pass criteria:** 4 tests pass, `rosbags-convert` exits with code 0, “timer port” — 200 outputs and MATCH, “callback port” — 300 and DIFFERENT, `qos_check.py` — NO for exactly two cases; your node's outputs match the reference; in full in the self-check at the end",
+      "> - **Typical errors:** the node “hangs” on a service call — synchronous call in a callback, use `call_async`; no MAVROS 2 telemetry — subscription incompatible with the publisher's QoS; “timer port” gave 199 or 201 outputs — timer grid shifted (period not 50 ms)",
+      "> - **Safety:** no hardware — no physical risk"
+    ]
+  },
+  "ros2-nav": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** сравнить Dijkstra, A* и взвешенный A* по раскрытым клеткам, посчитать безопасную скорость по тормозному пути и проверить в SITL облёт запретной зоны Dijkstra ArduPilot",
+      "> - **Оборудование и ПО:** Python 3 и pytest (`grid_planner.py`, `nav_lab.py`); ArduCopter 4.7.2 SITL со скриптами `examples/sitl-nav-labs/` (pymavlink); Gazebo с симулированным лидаром; для железа — аппарат с GPS",
+      "> - **Исходные данные:** `oa.parm` и `oa_nofence.parm`; квадрат исключения 20 × 20 м (север 30…50 м, восток −10…10 м); для расчёта — замедление 3 м/с², дальность лидара 8 м, запас 2 м, задержка 0.3 с",
+      "> - **Шаги:** 1–2 — Python (A* с тестами, раскрытые клетки, log-odds), 3 — расчёт тормозного пути, 4 — SITL (Dijkstra вокруг запретной зоны), 5–6 — Gazebo (облёт колонны, неизвестное пространство); переход на железо — поле",
+      "> - **Ожидаемый результат:** 9 тестов планировщика; вывод `nav_lab.py`; безопасная скорость для 0.3 и 0.4 с; трек и записи `OADJ` из лога SITL; траектории и время облёта колонны; место на карте, где путь идёт через неувиденные клетки",
+      "> - **Критерии зачёта:** 9 тестов из 9; 2290 / 785 / 537 клеток, 35.94 м, в «лесу» 37.85 против 33.56 м; v ≈ 5.2 м/с (4.9 при 0.4 с); путь 86–88 м, `max |E|` 13.5 ± 0.5 м, зазор 3.5 ± 0.3 м; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** 6.0 м/с — забыта задержка реакции; `max |E|` 0 м и путь 80–81 м — геозона не включена при загрузке, `OADJ.State = 0`; аппарат летел 10 м/с, а не 5 — в файле параметров осталось `WPNAV_SPEED`, которого в 4.7 нет",
+      "> - **Безопасность:** на поле сначала Dijkstra по геозоне: пилот на тумблере Loiter взлетает сам, никого ближе 15 м (7″ и крупнее — 30 м) от маршрута, разрешающая геозона около 120 м и потолок 30 м; Loiter ближе `OA_MARGIN_MAX`; BendyRuler — мягкое препятствие"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** compare Dijkstra, A* and weighted A* by expanded cells, compute the safe speed from the braking distance and check ArduPilot's Dijkstra routing around an exclusion zone in SITL",
+      "> - **Equipment and software:** Python 3 and pytest (`grid_planner.py`, `nav_lab.py`); ArduCopter 4.7.2 SITL with the `examples/sitl-nav-labs/` scripts (pymavlink); Gazebo with a simulated lidar; for hardware — a vehicle with GPS",
+      "> - **Input data:** `oa.parm` and `oa_nofence.parm`; a 20 × 20 m exclusion square (north 30…50 m, east −10…10 m); for the calculation — deceleration 3 m/s², lidar range 8 m, margin 2 m, delay 0.3 s",
+      "> - **Steps:** 1–2 — Python (A* with tests, expanded cells, log-odds), 3 — braking distance calculation, 4 — SITL (Dijkstra around the exclusion zone), 5–6 — Gazebo (flying around the pillar, unknown space); moving to hardware — field",
+      "> - **Expected result:** 9 planner tests; the `nav_lab.py` output; the safe speed for 0.3 and 0.4 s; the track and `OADJ` records from the SITL log; trajectories and times around the pillar; the map spot where the path goes through unseen cells",
+      "> - **Pass criteria:** 9 of 9 tests; 2290 / 785 / 537 cells, 35.94 m, “forest” 37.85 against 33.56 m; v ≈ 5.2 m/s (4.9 at 0.4 s); path 86–88 m, `max |E|` 13.5 ± 0.5 m, clearance 3.5 ± 0.3 m; in full in the self-check at the end",
+      "> - **Typical errors:** 6.0 m/s — reaction delay forgotten; `max |E|` 0 m and path 80–81 m — fence not enabled at load, `OADJ.State = 0`; flew 10 m/s, not 5 — `WPNAV_SPEED` left in the parameter file, which 4.7 does not have",
+      "> - **Safety:** field: Dijkstra on the fence first, the pilot on the Loiter switch takes off, nobody within 15 m (30 m for 7″ and larger) of the route, inclusion fence about 120 m, ceiling 30 m; Loiter inside `OA_MARGIN_MAX`; BendyRuler — soft obstacle"
+    ]
+  },
+  "ros2-px4": {
+    "ru": [
+      "> **Паспорт лабораторной**",
+      "> - **Цель:** проверить автомат offboard тестом, пролететь квадрат в SITL через ROS 2, проверить три защиты и повторить переходы состояний из bag",
+      "> - **Оборудование и ПО:** SITL: `docker compose --profile px4 up` или MicroXRCEAgent + `make px4_sitl gz_x500`; QGC; pytest; `ros2 launch uav_ros2_labs px4_square.launch.py`",
+      "> - **Исходные данные:** `test/test_offboard_fsm.py` в `examples/ros2-docker/ws/src/uav_ros2_labs`; bag полёта, записанный в ходе лабораторной",
+      "> - **Шаги:** 1 — тест автомата (сначала тест, потом код), 2–3 — SITL (квадрат в Gazebo, защиты), 4 — повтор из bag на столе",
+      "> - **Ожидаемый результат:** проходящий тест `battery_low` → ABORT; траектория из `/tmp/px4_flight.csv`; наблюдаемое для трёх сценариев защит, включая действие PX4 после `COM_OF_LOSS_T`",
+      "> - **Критерии зачёта:** тест написан раньше кода и проходит; квадрат 10 × 10 м на высоте 5 м; три сценария защит совпали с эталоном; из bag узел проходит те же переходы; полностью — в «Самопроверке» в конце",
+      "> - **Типичные ошибки:** аппарат «дёргается» обратно в Offboard — узел продолжает слать запрос режима; уходит по высоте «наоборот» — высота положительна в NED, нужно z = −высота; узел не видит `/fmu/out/vehicle_status` — суффикс версии или QoS RELIABLE",
+      "> - **Безопасность:** режим SITL армит и садит сам — только в симуляторе; на железе — `-p field:=true -p alt:=0.0 -p side:=5.0`, старт сервисом после взлёта пилота в Position на 2 м, сначала стол без пропов; никого ближе 15 м (7″ и крупнее — 30 м)"
+    ],
+    "en": [
+      "> **Lab card**",
+      "> - **Goal:** check the offboard state machine with a test, fly a square in SITL through ROS 2, check three protections and replay the state transitions from a bag",
+      "> - **Equipment and software:** SITL: `docker compose --profile px4 up` or MicroXRCEAgent + `make px4_sitl gz_x500`; QGC; pytest; `ros2 launch uav_ros2_labs px4_square.launch.py`",
+      "> - **Input data:** `test/test_offboard_fsm.py` in `examples/ros2-docker/ws/src/uav_ros2_labs`; a flight bag recorded during the lab",
+      "> - **Steps:** 1 — state machine test (test first, then code), 2–3 — SITL (square in Gazebo, protections), 4 — bag replay on the bench",
+      "> - **Expected result:** a passing `battery_low` → ABORT test; the trajectory from `/tmp/px4_flight.csv`; what you observed in the three protection scenarios, including PX4's action after `COM_OF_LOSS_T`",
+      "> - **Pass criteria:** the test written before the code and passing; a 10 × 10 m square at 5 m; the three protection scenarios match the reference; from the bag the node goes through the same transitions; in full in the self-check at the end",
+      "> - **Typical errors:** the vehicle “jerks” back into Offboard — the node keeps sending the mode request; altitude goes “the wrong way” — altitude positive in NED, use z = −altitude; the node does not see `/fmu/out/vehicle_status` — version suffix or RELIABLE QoS",
+      "> - **Safety:** SITL mode arms and lands itself — simulator only; on hardware `-p field:=true -p alt:=0.0 -p side:=5.0`, service start after the pilot takes off in Position to 2 m, bench without props first; nobody within 15 m (30 m for 7″ and larger)"
+    ]
+  }
+}

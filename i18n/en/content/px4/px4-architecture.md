@@ -15,7 +15,7 @@ related:
 next:
   - px4-control
 source: content/px4/px4-architecture.md
-source_hash: 6adb8fbcfde1
+source_hash: d80a9e55f7de
 ---
 
 ## summary
@@ -91,6 +91,16 @@ That is how the architecture becomes a method: topic → module → parameter, i
 - **If you get it wrong here:** your own module or driver overloads the CPU → `vehicle_angular_velocity` arrives slower than `IMU_GYRO_RATEMAX` → the vehicle oscillates and the cause gets hunted in the PIDs (`px4-control`). Firmware and `px4_msgs` of different versions → the message definitions do not match → ROS 2 nodes cannot read the topics (`ros2-px4`).
 
 ## practice
+> **Lab card**
+> - **Goal:** measure in SITL the rates of the topics in the chain from the IMU to the motors, read the message fields and draw a one-page diagram with module names, topics and rates
+> - **Equipment and software:** SITL only: `make px4_sitl gz_x500`, the `pxh>` console (`work_queue status`, `uorb top`, `listener`); the PX4 sources
+> - **Input data:** none; in the sources — `msg/versioned/VehicleCommand.msg` (before 1.16 — `msg/VehicleCommand.msg`) and `msg/OffboardControlMode.msg`
+> - **Steps:** 1–3 — SITL (console, rates from `uorb top`, stopping and starting `mc_rate_control`), 4 — reading `.msg` files; the lab — a one-page diagram in your notes
+> - **Expected result:** rates of `sensor_combined`, `vehicle_attitude`, `vehicle_local_position`, `actuator_motors`; fields of `VehicleCommand` and `OffboardControlMode`; the diagram “sensors → estimation → rate loop → motors” with your rates
+> - **Pass criteria:** sensors and attitude — hundreds of hertz, local position — tens, motor outputs — at the rate-loop rate; `listener` on at least two topics with the fields explained; in full in the self-check at the end
+> - **Typical errors:** a topic missing from `uorb top` or at zero rate — not published, check `listener <topic>`; rates compared with others' numbers — in SITL they depend on the simulator model; a topic missing from the log — `SDLOG_PROFILE` not enabled
+> - **Safety:** no hardware — no physical risk; `mc_rate_control stop` — in the simulator only
+
 ### Step 1. Look inside SITL
 ```
 make px4_sitl gz_x500

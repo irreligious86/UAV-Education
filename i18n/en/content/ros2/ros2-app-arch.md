@@ -22,7 +22,7 @@ related:
 next:
   - ros2-nav
 source: content/ros2/ros2-app-arch.md
-source_hash: 16200109aae9
+source_hash: 0a5d20c15fd8
 ---
 
 ## summary
@@ -204,6 +204,16 @@ The dates follow the Distributions page of the ROS 2 documentation and REP 2000;
 - **If you get it wrong here:** the inference in one executor with the setpoint timer → the 20 Hz stream breaks → PX4 leaves Offboard (`ros2-px4`). No time synchronization between the companion computer and the autopilot → the bag and the autopilot log cannot be aligned, and incident analysis is impossible (`ap-logs`).
 
 ## practice
+> **Lab card**
+> - **Goal:** build a four-node application with a watchdog, check QoS and the executor with models without ROS, handle perception and bridge failures in SITL and set up autostart
+> - **Equipment and software:** Python 3 and pytest; ROS 2 Jazzy and SITL (`examples/ros2-docker`), systemd or compose; for hardware — a companion with an autopilot, `stress-ng`, `tegrastats`, `htop`
+> - **Input data:** `test/test_watchdog.py` and `watchdog.py` in `examples/ros2-docker/ws/src/uav_ros2_labs`; bridge QoS profiles of PX4 1.17/1.18 and ArduPilot 4.7.2 in the QoS matrix script
+> - **Steps:** 1–3 — Python without ROS (watchdog tests, QoS matrix, executor model), 4–6 — SITL (four-node skeleton, failures, autostart); moving to hardware — bench without props, then a tethered flight
+> - **Expected result:** an explanation of `test_hysteresis_on_flapping_input`; the QoS matrix of your graph; the executor model output; logs of both failures in SITL; all four nodes in `ros2 node list` after a reboot
+> - **Pass criteria:** QoS example — exactly four NO, your graph — none; model — gap 402 / 402 / 50 ms, 115 / 115 / 0 skipped ticks, 45 frames; on hardware setpoints under load no lower than 18 Hz; in full in the self-check at the end
+> - **Typical errors:** setpoints break during inference despite MultiThreadedExecutor — callbacks in the default group (MutuallyExclusive); restarted decision node misses FAILSAFE — level publisher VOLATILE, TRANSIENT_LOCAL needed on both sides; no start after reboot — service before network or port (`After=`, `BindsTo=`)
+> - **Safety:** hardware checks — props removed; `decision_node` only in field mode (`OffboardFSM(field_mode=True)`), no arm requests; flight — tethered or hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger), geofence, the pilot takes off; abort — Position/LOITER
+
 Steps 1–3 are plain Python; they were run in the course sandbox and the output is pasted unedited. Steps 4–6 need ROS 2 Jazzy and SITL (`examples/ros2-docker`): the sandbox where this module was written has no ROS 2, so their result is described as expected, and the criteria are given for checking on your own machine.
 
 ### Step 1. Watchdog tests

@@ -16,7 +16,7 @@ related:
 next:
   - px4-ros2
 source: content/px4/px4-control.md
-source_hash: 559c24bbc138
+source_hash: 689988e63735
 ---
 
 ## summary
@@ -101,6 +101,16 @@ Start: Generic Quad airframe, `CA_ROTOR_COUNT` = 4, check `IMU_GYRO_RATEMAX` = 8
 - **If you get it wrong here:** you run autotune with vibration and no filters → noise in D, hot motors; look at the spectrum first (`ctl-signals`). You upgrade the firmware while on defaults → `MC_ROLL_P` silently becomes 4.0 instead of 6.5 → a softer attitude loop, Offboard setpoints are tracked differently; the upgrade table is in `px4-intro`.
 
 ## practice
+> **Lab card**
+> - **Goal:** check the allocation without props, set the gyro filters from the spectrum, run autotune and show in SITL from the step response how a doubled `MC_ROLLRATE_K` changes the response
+> - **Equipment and software:** a PX4 multicopter, QGC (Actuators, PID Tuning), Flight Review, a transmitter with the `RC_MAP_KILL_SW` switch; the lab — SITL with the QGC virtual joystick
+> - **Input data:** default gains and filters; logs of your flights in Flight Review
+> - **Steps:** 1 — bench without props (Actuators), 2–3 — field (60 s hover and spectrogram, autotune), 4 — step response in Flight Review before and after; the lab — SITL
+> - **Expected result:** the motor band frequency in hover and `IMU_GYRO_CUTOFF` before and after; `MC_ROLLRATE_*`, `MC_PITCHRATE_*` before and after autotune; overshoot (%) and settling time (ms) before and after
+> - **Pass criteria:** the frame diagram matches, each motor spins the right one and in the right direction without props; with doubled `MC_ROLLRATE_K` on identical sharp steps the response is faster, overshoot larger, oscillations longer and faster; in full in the self-check at the end
+> - **Typical errors:** almost no difference between recordings — steps were smooth or different; less overshoot with doubled K — recordings swapped or the wrong parameter changed; fast oscillations after autotune — noise not filtered, filters first
+> - **Safety:** motor test without props; nobody within 15 m (30 m for 7″ and larger); autotune in wind < 3 m/s, full battery, at 5–20 m; oscillation — land, flip or divergence — kill with the `RC_MAP_KILL_SW` switch
+
 ### Step 1. Allocation first
 Props off: in QGC Actuators, the geometry matches the frame and each motor spins in the right direction in the test.
 

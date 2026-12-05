@@ -27,7 +27,7 @@ related:
 next:
   - px4-hardware-peripherals
 source: content/px4/px4-console-params.md
-source_hash: 0b5c1883b0ea
+source_hash: 3b4979d9fd2e
 ---
 
 ## summary
@@ -287,6 +287,16 @@ CPU load: `cpuload.load` = 1 − the idle fraction, from 0 to 1. The arming chec
 - **If you get it wrong here:** someone else's `CAL_*` from a neighboring vehicle's file means a skewed horizon and heading with no warnings (`px4-hardware-peripherals`); an output file loaded without checking `MIN`/`MAX`/`DIS` means servos hard against their stops or motors without minimum throttle (`px4-outputs-servos`); `commander arm -f` instead of reading the reason means a takeoff with a failed check (`px4-safety-return`).
 
 ## practice
+> **Lab card**
+> - **Goal:** work out what the parameters store and what comes back after a reboot, a reset and a board swap, choose console commands for four situations, write `config.txt` and `extras.txt` and find the dangerous items of a procedure
+> - **Equipment and software:** paper or an editor; for hardware — a Pixhawk 6X with PX4 1.17.0, QGC (MAVLink Console), an SD card
+> - **Input data:** in the lab text: the setup history and the `param show -c` table (airframe 4001), four situations, the requirements for the SD files and an eight-item update procedure
+> - **Steps:** 1–4 — paper (storage and backups, four situations, `config.txt` and `extras.txt`, three dangerous procedure items); moving to hardware: items 1–7 — bench without props
+> - **Expected result:** the number of records and the BSON size; the lists for questions 2–6; the first command and confirming line for each situation; both files and the order of seven boot events; the numbers of the dangerous procedure items
+> - **Pass criteria:** 9 records and 183 bytes — exact; in `config.txt` `set-default` for (a), `set` for (b); the order of the seven events matches; exactly items 3, 4 and 6 of the procedure named; in full in the self-check at the end
+> - **Typical errors:** 11 records — forgetting that a value equal to the startup default is not stored; 171 bytes — a double counted as 4 bytes; `param set MAV_1_CONFIG 102` in `config.txt` — the port can no longer be disabled from QGC
+> - **Safety:** props off for every item; `commander arm`, `actuator_test` and `reboot` are never typed in flight
+
 An exercise with no hardware and no simulator. You need paper or an editor. Every answer follows from the module's theory and is checked against the reference at the end.
 
 ### Step 1. What is stored and what comes back

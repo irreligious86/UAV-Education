@@ -1,7 +1,7 @@
 ---
 id: px4-rc-tuning
 source: content/px4/px4-rc-tuning.md
-source_hash: cc74ac738043
+source_hash: f2ed67a49328
 title: "PX4: modes on switches, AUX channels and in-flight tuning (RC_MAP_PARAM)"
 level: L2
 readingTime: 55 min
@@ -320,6 +320,16 @@ What to check afterwards, without propellers:
 - **If you get it wrong here:** a mode in slot 3 with a three-position switch means "the transmitter does not switch modes"; a wrong threshold sign means kill or Return is permanently on, which looks like an arming failure or a spontaneous return in `px4-safety-return`; a forgotten knob binding means "drifting" gains in `px4-control`.
 
 ## practice
+> **Lab card**
+> - **Goal:** calculate channel normalisation, mode slots and switch states, the value of a knob-tuned parameter and the Acro rate, build a safe switch layout and find three dangerous assignments
+> - **Equipment and software:** paper or an editor and a calculator; for hardware — a transmitter with switches and a knob, a PX4 flight controller, QGC
+> - **Input data:** in the lab text: a parameter excerpt and channel pulses at moments A, B, C; the knob binding to `MC_ROLLRATE_K`; `MC_ACRO_R_MAX` = 720, `MC_ACRO_EXPO` = 0.6, `MC_ACRO_SUPEXPO` = 0.7
+> - **Steps:** 1–4 — paper (normalisation and switches, knob parameter, Acro rate, layout and three errors); moving to hardware: items 1–4 — bench without props, 5 — field
+> - **Expected result:** normalised values, slots, modes and arm, kill and Return states at three moments; four knob parameter values; Acro rates; the task A layout and the three task B errors
+> - **Pass criteria:** normalisation ±0.005, slots and switches — exact; parameter ±0.005; rates ±0.5 °/s; the same three assignments in task B; on hardware `mode_slot` matches the calculation; in full in the self-check at the end
+> - **Typical errors:** slot 3 at moment B — the range split into six parts, but the centre always gives slot 4; Return “off” at moment C — threshold sign or reverse lost; 0.71 instead of 0.708 — the knob computed from 1500, not its `TRIM` = 1480
+> - **Safety:** props off until the last item; with props — only after kill is checked twice, nobody within 15 m (30 m for 7″ and larger); knob tuning in Altitude at 3–5 m, on any oscillation — knob to centre and land
+
 An exercise without hardware or a simulator: paper or an editor and a calculator. All answers follow from the theory formulas, and you check them against the reference at the end.
 
 ### Step 1. Normalization, slot and switches

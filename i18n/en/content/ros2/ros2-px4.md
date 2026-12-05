@@ -19,7 +19,7 @@ related:
 next:
   - ros2-ardupilot
 source: content/ros2/ros2-px4.md
-source_hash: 6f9ec9f9c011
+source_hash: c5d66c18301f
 ---
 
 ## summary
@@ -72,6 +72,16 @@ The ROS node only does I/O: it builds `Obs` from the latest messages on a 20 Hz 
 - **If you get it wrong here:** the topic name is typed by hand and the firmware is updated → `vehicle_status` is published with a version suffix (`_v1` in 1.16–1.17, `_v4` in 1.18) → the status is "stale" → the state machine goes to ABORT on the ground (`px4-intro`). The stream stops for longer than `COM_OF_LOSS_T` → PX4 executes `COM_OBL_RC_ACT`, and since 1.17 without manual control, `NAV_RCL_ACT` (`px4-setup-scratch`).
 
 ## practice
+> **Lab card**
+> - **Goal:** check the offboard state machine with a test, fly a square in SITL through ROS 2, check three protections and replay the state transitions from a bag
+> - **Equipment and software:** SITL: `docker compose --profile px4 up` or MicroXRCEAgent + `make px4_sitl gz_x500`; QGC; pytest; `ros2 launch uav_ros2_labs px4_square.launch.py`
+> - **Input data:** `test/test_offboard_fsm.py` in `examples/ros2-docker/ws/src/uav_ros2_labs`; a flight bag recorded during the lab
+> - **Steps:** 1 — state machine test (test first, then code), 2–3 — SITL (square in Gazebo, protections), 4 — bag replay on the bench
+> - **Expected result:** a passing `battery_low` → ABORT test; the trajectory from `/tmp/px4_flight.csv`; what you observed in the three protection scenarios, including PX4's action after `COM_OF_LOSS_T`
+> - **Pass criteria:** the test written before the code and passing; a 10 × 10 m square at 5 m; the three protection scenarios match the reference; from the bag the node goes through the same transitions; in full in the self-check at the end
+> - **Typical errors:** the vehicle “jerks” back into Offboard — the node keeps sending the mode request; altitude goes “the wrong way” — altitude positive in NED, use z = −altitude; the node does not see `/fmu/out/vehicle_status` — version suffix or RELIABLE QoS
+> - **Safety:** SITL mode arms and lands itself — simulator only; on hardware `-p field:=true -p alt:=0.0 -p side:=5.0`, service start after the pilot takes off in Position to 2 m, bench without props first; nobody within 15 m (30 m for 7″ and larger)
+
 ### Step 1. State machine test
 ```bash
 cd examples/ros2-docker/ws/src/uav_ros2_labs
