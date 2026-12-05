@@ -144,7 +144,7 @@ ArduCopter SITL: `SID_AXIS` — рейт або міксер за креном (
   - Що зробити: виставити вісь, оновити параметри в наземній станції.
 
 ## references
-- ArduPilot — System Identification mode | https://ardupilot.org/copter/docs/systemid-mode.html | primary | A
+- ArduPilot — System Identification mode | https://ardupilot.org/copter/docs/common-systemid-mode.html | primary | A
 - ArduPilot — mode_systemid.cpp (parameters and logging) | https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/mode_systemid.cpp | primary | A
 - Tischler, Remple — Aircraft and Rotorcraft System Identification (AIAA) | https://arc.aiaa.org/doi/book/10.2514/4.861352 | primary | A
 - NumPy — Discrete Fourier Transform (numpy.fft) | https://numpy.org/doc/stable/reference/routines.fft.html | primary | B

@@ -177,7 +177,7 @@ next:
 - OIRA Unified Agenda — RIN 2120-AL82, Part 108 BVLOS (стадия и даты; дата обращения 2026-11-17) | https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&RIN=2120-AL82&operation=OPERATION_PRINT_RULE | primary | A
 - UK CAA — Registering to fly drones and model aircraft (Flyer ID, Operator ID; дата обращения 2026-11-17) | https://www.caa.co.uk/drones/open-category/getting-started-with-drones-and-model-aircraft/registering-to-fly-drones-and-model-aircraft/ | primary | A
 - UK CAA — Class marks (UK0–UK6, legacy, C-классы до 2027-12-31; дата обращения 2026-11-17) | https://www.caa.co.uk/drones/open-category/getting-started-with-drones-and-model-aircraft/class-marks/ | primary | A
-- UK CAA — The Drone Code, March 2026 (подкатегории, FPV, ночь, страхование; дата обращения 2026-11-17) | https://www.caa.co.uk/media/ejjbzm40/the-drone-code-march-2026.pdf | primary | A
+- UK CAA — The Drone Code, March 2026 (подкатегории, FPV, ночь, страхование; дата обращения 2026-11-17) | https://www.caa.co.uk/media/mszna0xi/the-drone-code-march-2026.pdf | primary | A
 - UK CAA — Remote ID (даты 2026 и 2028; дата обращения 2026-11-17) | https://www.caa.co.uk/drones/drone-regulations/policy-programmes/remote-id-rid/ | primary | A
 - EASA — FAQ: Open category (таблица с 1 января 2024 года, FPV и наблюдатель; дата обращения 2026-11-17) | https://www.easa.europa.eu/en/the-agency/faqs/open-category | primary | A
 - FCC — Public Notice DA 25-1086 (UAS и компоненты в Covered List, 2025-12-22; дата обращения 2026-11-17) | https://docs.fcc.gov/public/attachments/DA-25-1086A1.txt | primary | A

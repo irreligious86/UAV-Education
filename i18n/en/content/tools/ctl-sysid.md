@@ -19,7 +19,7 @@ related:
 next:
   - ap-tuning
 source: content/tools/ctl-sysid.md
-source_hash: 1dbddbda8f3f
+source_hash: d32f13b20885
 ---
 
 ## summary
@@ -153,7 +153,7 @@ Self-check: the lab is done when the step 1 code on synthetic data prints `K = 1
   - What to do: set the axis, refresh the parameters in the ground station.
 
 ## references
-- ArduPilot — System Identification mode | https://ardupilot.org/copter/docs/systemid-mode.html | primary | A
+- ArduPilot — System Identification mode | https://ardupilot.org/copter/docs/common-systemid-mode.html | primary | A
 - ArduPilot — mode_systemid.cpp (parameters and logging) | https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/mode_systemid.cpp | primary | A
 - Tischler, Remple — Aircraft and Rotorcraft System Identification (AIAA) | https://arc.aiaa.org/doi/book/10.2514/4.861352 | primary | A
 - NumPy — Discrete Fourier Transform (numpy.fft) | https://numpy.org/doc/stable/reference/routines.fft.html | primary | B

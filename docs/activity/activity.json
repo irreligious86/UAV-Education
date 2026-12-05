@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-05T06:18:16+00:00",
- "head": "d7d50694",
+ "generated_at": "2026-12-05T06:22:14+00:00",
+ "head": "1eef5e4e",
  "totals": {
   "day": "2026-12-05",
   "date": "2026-12-05T23:59:59Z",
-  "commits": 18,
+  "commits": 19,
   "modules_added": 0,
-  "modules_touched": 37,
-  "content_lines_added": 61,
-  "content_lines_removed": 61,
+  "modules_touched": 77,
+  "content_lines_added": 160,
+  "content_lines_removed": 127,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 176,
-  "words_total": 712546,
+  "words_total": 712678,
   "diagrams_total": 383,
-  "commits_total": 445,
+  "commits_total": 446,
   "fc_errors_total": 239,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -339,16 +339,16 @@
   {
    "day": "2026-12-05",
    "date": "2026-12-05T23:59:59Z",
-   "commits": 18,
+   "commits": 19,
    "modules_added": 0,
-   "modules_touched": 37,
-   "content_lines_added": 61,
-   "content_lines_removed": 61,
+   "modules_touched": 77,
+   "content_lines_added": 160,
+   "content_lines_removed": 127,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 176,
-   "words_total": 712546,
+   "words_total": 712678,
    "diagrams_total": 383
   }
  ],
@@ -2080,49 +2080,49 @@
    "section": "ardupilot",
    "title": "ArduPilot",
    "modules": 24,
-   "words": 112985
+   "words": 112997
   },
   {
    "day": "2026-12-05",
    "section": "betaflight",
    "title": "Betaflight",
    "modules": 23,
-   "words": 125661
+   "words": 125689
   },
   {
    "day": "2026-12-05",
    "section": "companion",
    "title": "Companion",
    "modules": 30,
-   "words": 87646
+   "words": 87658
   },
   {
    "day": "2026-12-05",
    "section": "design",
    "title": "Конструктор",
    "modules": 4,
-   "words": 17051
+   "words": 17063
   },
   {
    "day": "2026-12-05",
    "section": "electronics",
    "title": "Электроника и радио",
    "modules": 11,
-   "words": 34420
+   "words": 34428
   },
   {
    "day": "2026-12-05",
    "section": "estimation",
    "title": "Навигация и оценка состояния",
    "modules": 9,
-   "words": 33731
+   "words": 33739
   },
   {
    "day": "2026-12-05",
    "section": "foundation",
    "title": "Фундамент",
    "modules": 23,
-   "words": 78718
+   "words": 78738
   },
   {
    "day": "2026-12-05",
@@ -2136,7 +2136,7 @@
    "section": "link",
    "title": "Радиолинк",
    "modules": 7,
-   "words": 30975
+   "words": 30983
   },
   {
    "day": "2026-12-05",
@@ -2150,7 +2150,7 @@
    "section": "px4",
    "title": "PX4",
    "modules": 13,
-   "words": 69421
+   "words": 69433
   },
   {
    "day": "2026-12-05",
@@ -2164,7 +2164,7 @@
    "section": "tools",
    "title": "Инструменты",
    "modules": 7,
-   "words": 18940
+   "words": 18952
   }
  ],
  "commits": [
@@ -3014,7 +3014,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 6,
-   "section": "electronics",
+   "section": "tools",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -4438,7 +4438,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "comp-esp32",
     "comp-raspberry",
@@ -5402,7 +5402,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "companion",
    "modules": [
     "bf-blackbox",
     "bf-pid",
@@ -5492,7 +5492,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -5518,7 +5518,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "tools",
    "modules": [
     "ap-logs",
     "data-python",
@@ -5544,7 +5544,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "tools",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -5596,7 +5596,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -5649,7 +5649,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "comp-intro",
     "eng-systems",
@@ -5676,7 +5676,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "ardupilot",
    "modules": [
     "ap-companion",
     "ap-ekf",
@@ -6586,7 +6586,7 @@
    "diagram_scripts": 0,
    "task_banks": 3,
    "quiz_banks": 4,
-   "section": "foundation",
+   "section": "electronics",
    "modules": [
     "diag-troubleshooting",
     "el-measure",
@@ -8956,7 +8956,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "link",
    "modules": [
     "el-wiring",
     "est-sensors",
@@ -10065,7 +10065,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "companion",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -10090,7 +10090,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 3,
-   "section": "ros2",
+   "section": "companion",
    "modules": [
     "est-gnss",
     "per-visual-nav",
@@ -13984,6 +13984,77 @@
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "infra"
+  },
+  {
+   "sha": "1eef5e4e",
+   "date": "2026-12-05T06:18:30+00:00",
+   "day": "2026-12-05",
+   "subject": "Slot 26: PX4 references to v1.18 docs in 1.18 lessons; added date in 33 modules",
+   "modules_touched": 49,
+   "content_lines_added": 99,
+   "content_lines_removed": 66,
+   "i18n_files": 49,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "px4",
+   "modules": [
+    "aero-stability",
+    "ap-plane-tuning",
+    "ap-setup-plane",
+    "ap-setup-scratch",
+    "bf-arming-safety",
+    "bf-blackbox",
+    "bf-cli",
+    "bf-filters",
+    "bf-intro",
+    "bf-pid-reg-in-bf",
+    "bf-ports",
+    "ctl-allocation",
+    "ctl-guidance",
+    "ctl-sysid",
+    "ctl-theory",
+    "des-thrust-stand",
+    "el-dronecan",
+    "el-kicad",
+    "est-attitude",
+    "est-kalman",
+    "f-esc-firmware",
+    "f-micro-whoop",
+    "f-remote-id-security",
+    "link-digital-video",
+    "link-telemetry-radios",
+    "math-prob-est",
+    "mav-component",
+    "mav-multi-vehicle",
+    "nav-indoor",
+    "nav-rtk",
+    "nav-terrain",
+    "ops-maintenance",
+    "ops-weather",
+    "payload-gimbal",
+    "per-vision-pipeline",
+    "px4-architecture",
+    "px4-camera-gimbal",
+    "px4-companion-jetson",
+    "px4-console-params",
+    "px4-control",
+    "px4-hardware-peripherals",
+    "px4-intro",
+    "px4-outputs-servos",
+    "px4-rc-tuning",
+    "px4-ros2",
+    "px4-safety-return",
+    "px4-setup-scratch",
+    "ros2-nav",
+    "tools-gazebo"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "deepen"
   }
  ]
 }

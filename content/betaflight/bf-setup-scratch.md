@@ -397,9 +397,9 @@ set craft_name = SCRATCH5
 - Betaflight SITL README | https://github.com/betaflight/betaflight/blob/4.5-maintenance/src/main/target/SITL/README.md | primary | A
 - Betaflight SITL (сборка, websockify, Betaflight App) | https://betaflight.com/docs/development/SITL | primary | A
 - Betaflight Power & Battery tab | https://betaflight.com/docs/wiki/configurator/power-tab | primary | A
-- Betaflight Battery (единицы amperage_meter_scale, offset) | https://betaflight.com/docs/development/Battery | primary | A
+- Betaflight Battery (единицы amperage_meter_scale, offset) | https://betaflight.com/docs/development/battery | primary | A
 - Betaflight Motors tab | https://betaflight.com/docs/wiki/configurator/motors-tab | primary | A
-- Betaflight GPS Rescue 4.5 | https://betaflight.com/docs/wiki/guides/current/GPS-Rescue-v4-5 | primary | A
+- Betaflight GPS Rescue 4.5 | https://betaflight.com/docs/wiki/guides/current/gps-rescue-v4-5 | primary | A
 - Betaflight Configurator: диалог Motor direction (команды 7/8 + 12) | https://github.com/betaflight/betaflight-configurator/blob/master/src/composables/motors/escDshotDirection/EscDshotDirectionMotorDriver.ts | primary | A
 
 ## notes

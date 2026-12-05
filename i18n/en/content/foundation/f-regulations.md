@@ -16,7 +16,7 @@ related:
 next:
   - tools-overview
 source: content/foundation/f-regulations.md
-source_hash: 04106f812d1c
+source_hash: 5190652bbd6b
 ---
 
 ## summary
@@ -179,7 +179,7 @@ Self-check: the lab is done when all eight rows of the summary template are fill
 - OIRA Unified Agenda — RIN 2120-AL82, Part 108 BVLOS (stage and dates; accessed 2026-11-17) | https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&RIN=2120-AL82&operation=OPERATION_PRINT_RULE | primary | A
 - UK CAA — Registering to fly drones and model aircraft (Flyer ID, Operator ID; accessed 2026-11-17) | https://www.caa.co.uk/drones/open-category/getting-started-with-drones-and-model-aircraft/registering-to-fly-drones-and-model-aircraft/ | primary | A
 - UK CAA — Class marks (UK0–UK6, legacy, C classes until 2027-12-31; accessed 2026-11-17) | https://www.caa.co.uk/drones/open-category/getting-started-with-drones-and-model-aircraft/class-marks/ | primary | A
-- UK CAA — The Drone Code, March 2026 (subcategories, FPV, night, insurance; accessed 2026-11-17) | https://www.caa.co.uk/media/ejjbzm40/the-drone-code-march-2026.pdf | primary | A
+- UK CAA — The Drone Code, March 2026 (subcategories, FPV, night, insurance; accessed 2026-11-17) | https://www.caa.co.uk/media/mszna0xi/the-drone-code-march-2026.pdf | primary | A
 - UK CAA — Remote ID (the 2026 and 2028 dates; accessed 2026-11-17) | https://www.caa.co.uk/drones/drone-regulations/policy-programmes/remote-id-rid/ | primary | A
 - EASA — FAQ: Open category (the table from 1 January 2024, FPV and the observer; accessed 2026-11-17) | https://www.easa.europa.eu/en/the-agency/faqs/open-category | primary | A
 - FCC — Public Notice DA 25-1086 (UAS and components on the Covered List, 2025-12-22; accessed 2026-11-17) | https://docs.fcc.gov/public/attachments/DA-25-1086A1.txt | primary | A

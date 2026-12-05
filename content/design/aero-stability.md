@@ -244,7 +244,7 @@ Polar: k = 0.0488, (L/D)max = 11.3
 - MIT OCW 16.333 Aircraft Stability and Control, Lecture 2: static stability, wing/tail contributions | https://ocw.mit.edu/courses/16-333-aircraft-stability-and-control-fall-2004/resources/lecture_2/ | primary | A
 - NASA Glenn — Induced drag coefficient | https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/induced-drag-coefficient/ | primary | A
 - INAV settings (fw_level_pitch_trim, FW_AUTOTRIM) | https://github.com/iNavFlight/inav/blob/master/src/main/fc/settings.yaml | primary | A
-- XFLR5 — analysis tool for airfoils, wings and planes at low Reynolds numbers | https://www.xflr5.tech/xflr5.htm | primary | B
+- XFLR5 — analysis tool for airfoils, wings and planes at low Reynolds numbers | https://sourceforge.net/projects/xflr5/ | primary | B
 - Skywalker 1830 (2015) user manual — span, wing area, CG | https://manuals.online/fpv/toy/2015-new-skywalker-1830/user-manual/26dqz | secondary | B
 
 ## notes
