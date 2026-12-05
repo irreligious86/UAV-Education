@@ -18,7 +18,7 @@ related:
 next:
   - ap-vtol-modes
 source: content/ardupilot/ap-quadplane.md
-source_hash: 878a6b29d6af
+source_hash: 51e73ba5470d
 ---
 
 ## summary
@@ -112,7 +112,7 @@ The ArduPilot documentation does not compare the layouts, so the table below is 
 5. Check the servo directions (`SERVOn_REVERSED`): in MANUAL the motors point forward, in QSTABILIZE they point up.
 6. On the ground switch MANUAL ↔ QSTABILIZE and check that the tilt is smooth and the servos are trimmed.
 7. Check the response of the surfaces and the tilt to roll, pitch, and yaw in both modes.
-8. Arming only from the switch. Failsafe: SITL first (`SIM_RC_FAIL = 1`); then on the bench with props off: arm in QSTABILIZE, throttle at zero, transmitter off, and the throttle-failsafe message and the configured action appear (`ap-setup-plane`, item 5); in flight only after the first transitions, at 60 m or more, first RTL from a switch, then the transmitter off (`f-safety`).
+8. Arming only from the switch. Failsafe: SITL first (`SIM_RC_FAIL = 1`); then on the bench with props off: arm in QSTABILIZE, throttle at zero, transmitter off, and the throttle-failsafe message and the configured action appear (`ap-setup-plane`, item 5); in flight only after the first transitions, at 60 m or more, first RTL from a switch (RTL in one of the `FLTMODE1..6` slots, 1 and 2 by default, or `RCx_OPTION = 4`; check it after QHOVER has been put on the switch), then the transmitter off (`f-safety`).
 
 ### First flight
 1. QSTABILIZE: a 30 s hover at 1–2 m, nobody within 30 m; abort: a jerk, a spin or oscillation means throttle to zero and disarm; assess the yaw from vectored yaw.

@@ -16,7 +16,7 @@ related:
 next:
   - px4-ros2
 source: content/px4/px4-control.md
-source_hash: ee0c5f96ab5f
+source_hash: eec9f72a74cb
 ---
 
 ## summary
@@ -105,7 +105,7 @@ Start: Generic Quad airframe, `CA_ROTOR_COUNT` = 4, check `IMU_GYRO_RATEMAX` = 8
 Props off: in QGC Actuators, the geometry matches the frame and each motor spins in the right direction in the test.
 
 ### Step 2. Filters from the log
-Fly with a log: 60 s of hover at 2–3 m in Position, then a few sharp stick inputs; nobody within 15 m (30 m for 7″ and larger). Abort: land at any oscillation or jitter, kill switch on a flip. Then Flight Review → gyro spectrogram. Set `IMU_GYRO_CUTOFF` and `IMU_DGYRO_CUTOFF` to cut the motor noise without touching the control band.
+Fly with a log: 60 s of hover at 2–3 m in Position, then a few sharp stick inputs; nobody within 15 m (30 m for 7″ and larger). Abort: land at any oscillation or jitter, kill switch on a flip (`RC_MAP_KILL_SW` assigned and tested with props off per items 5 and 13 of `px4-setup-scratch`). Then Flight Review → gyro spectrogram. Set `IMU_GYRO_CUTOFF` and `IMU_DGYRO_CUTOFF` to cut the motor noise without touching the control band.
 
 ### Step 3. Autotune
 `MC_AT_EN` = 1 and a reboot (the default on a flight controller is 0), then QGC → PID Tuning → Start AutoTune. Multicopter autotune has no radio switch. Only after the filter step above (no vibration peaks), wind < 3 m/s, a full battery, nobody within 15 m (30 m for 7″ and larger). Hover in Altitude at 5–20 m, start, do not touch the sticks until it finishes, land. Abort: move the roll or pitch stick or change the mode (either stops the identification at once, and with `MC_AT_APPLY` = 1 no gains are applied), then land in Position; kill switch if the vehicle diverges. Check that the new `MC_*RATE_*` values were applied.

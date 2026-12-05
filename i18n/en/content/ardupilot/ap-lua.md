@@ -16,7 +16,7 @@ related:
 next:
   - ap-heavy
 source: content/ardupilot/ap-lua.md
-source_hash: 7090d9614e48
+source_hash: 75b5dbaafb3c
 ---
 
 ## summary
@@ -160,7 +160,7 @@ Put the file in `scripts/`, assign the switch (`param set RC9_OPTION 301`), rest
 1. Copy the `motor_failure_test.lua` applet into `scripts/`.
 2. Assign a switch to Scripting1: `RCx_OPTION = 300`.
 3. After a reboot `MOT_STOP_BITMASK` appears. Set it to 1 and motor 1 will be stopped.
-4. In SITL with the `octa-quad` frame: take off, LOITER, switch high. Watch the drone compensate for the failure. Steps 3–4 are SITL only. On a real vehicle the applet is allowed only on a hexa or an X8, per `ap-heavy`: 20 m or more, no payload, nobody within 30 m, a spotter; never on a quad.
+4. In SITL with the `octa-quad` frame: take off, LOITER, switch high. Watch the drone compensate for the failure. Steps 3–4 are SITL only. On a real vehicle the applet is allowed only on an octocopter (OctaQuad/X8), per `ap-heavy` step 3 (in step 6 of this module the hexa does not hold altitude and touches the ground 24 s after the failure): 20 m or more, no payload, nobody within 30 m, a spotter; never on a quad.
 
 ### Step 4. A set of chaos scripts
 The idea of the training set: every "failure" is a separate script on its own switch, so you can enable them independently:
@@ -173,7 +173,7 @@ The idea of the training set: every "failure" is a separate script on its own sw
 The `SIM_*` parameter names change between versions, so look up the current ones in your build with `param show SIM_GPS*` in MAVProxy. Scripts like these are for SITL only: a real vehicle has no `SIM_*` parameters.
 
 ### Step 5. A guard with tests before SITL
-The starter for project 11, `examples/lua-protection`: `guard.lua` has a vibration guard (LAND), a keep-inside-a-polygon guard with a margin (RTL), and a `pcall` wrapper that sends the vehicle into RTL after three errors in a row in the air. The tests run **this very** Lua file through `lupa` against a stub of the bindings (`millis`, `ahrs`, `vehicle`, `param`, `gcs`, `logger`), so logic errors are caught in a fraction of a second and SITL remains the acceptance test. Run `python -m pytest -q examples/lua-protection/tests`, then add a third guard (for example, voltage sag under load) together with a test. Before the guard flies on a real vehicle: SITL acceptance passed; first flight in LOITER at 10 m with the mode switch in hand, nobody within 15 m (30 m for 7″ and larger). Abort: on any unexpected mode change, switch to LOITER and land; `SCR_ENABLE = 0` until the cause is found.
+The starter for project 11, `examples/lua-protection`: `guard.lua` has a vibration guard (LAND), a keep-inside-a-polygon guard with a margin (RTL), and a `pcall` wrapper that sends the vehicle into RTL after three errors in a row in the air. The tests run **this very** Lua file through `lupa` against a stub of the bindings (`millis`, `ahrs`, `vehicle`, `param`, `gcs`, `logger`), so logic errors are caught in a fraction of a second and SITL remains the acceptance test. Run `python -m pytest -q examples/lua-protection/tests`, then add a third guard (for example, voltage sag under load) together with a test. Before the guard flies on a real vehicle: SITL acceptance passed; `POLY` holds your own site's polygon (`guard.lua` ships with the SITL polygon at CMAC, −35.36°, 149.16°: at any other site the vehicle is outside it, and the guard switches to RTL right after arming, as soon as there is a position), and `GRD_POLY_M` is smaller than the distance from the takeoff point to the polygon edge; first flight in LOITER at 10 m with the mode switch in hand, nobody within 15 m (30 m for 7″ and larger). Abort: on any unexpected mode change, switch to LOITER and land; `SCR_ENABLE = 0` until the cause is found.
 
 ### Step 6. Fault injection on a timer: a SITL run
 This step was run on ArduCopter 4.7.2 SITL (the `hexa` frame, `--speedup 5`, pymavlink 2.4.50) without MAVProxy. The `fault_inject.lua` script creates its own parameters `FLT_DELAY` (s) and `FLT_MASK` (a motor bitmask), reports the average call period every 50 calls, and `FLT_DELAY` seconds after climbing above 8 m writes `SIM_ENGINE_MUL = 0` and `SIM_ENGINE_FAIL = FLT_MASK`, so the motors in the mask stop producing thrust, and it writes its own `FLT` message to the log. The script is for SITL only: a real vehicle has no `SIM_*` parameters, and `param:set` returns false.

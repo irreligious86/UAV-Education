@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-05T00:21:58+00:00",
- "head": "37a69edb",
+ "generated_at": "2026-12-05T01:24:22+00:00",
+ "head": "4f6cb0d7",
  "totals": {
-  "day": "2026-12-04",
-  "date": "2026-12-04T23:59:59Z",
-  "commits": 60,
+  "day": "2026-12-05",
+  "date": "2026-12-05T23:59:59Z",
+  "commits": 2,
   "modules_added": 0,
-  "modules_touched": 131,
-  "content_lines_added": 345,
-  "content_lines_removed": 271,
+  "modules_touched": 5,
+  "content_lines_added": 7,
+  "content_lines_removed": 7,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 176,
-  "words_total": 711068,
+  "words_total": 711143,
   "diagrams_total": 383,
-  "commits_total": 427,
+  "commits_total": 429,
   "fc_errors_total": 239,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -334,6 +334,21 @@
    "fc_nits": 0,
    "modules_total": 176,
    "words_total": 711068,
+   "diagrams_total": 383
+  },
+  {
+   "day": "2026-12-05",
+   "date": "2026-12-05T23:59:59Z",
+   "commits": 2,
+   "modules_added": 0,
+   "modules_touched": 5,
+   "content_lines_added": 7,
+   "content_lines_removed": 7,
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_total": 176,
+   "words_total": 711143,
    "diagrams_total": 383
   }
  ],
@@ -2055,6 +2070,97 @@
   },
   {
    "day": "2026-12-04",
+   "section": "tools",
+   "title": "Инструменты",
+   "modules": 7,
+   "words": 18940
+  },
+  {
+   "day": "2026-12-05",
+   "section": "ardupilot",
+   "title": "ArduPilot",
+   "modules": 24,
+   "words": 112764
+  },
+  {
+   "day": "2026-12-05",
+   "section": "betaflight",
+   "title": "Betaflight",
+   "modules": 23,
+   "words": 125661
+  },
+  {
+   "day": "2026-12-05",
+   "section": "companion",
+   "title": "Companion",
+   "modules": 30,
+   "words": 87550
+  },
+  {
+   "day": "2026-12-05",
+   "section": "design",
+   "title": "Конструктор",
+   "modules": 4,
+   "words": 16971
+  },
+  {
+   "day": "2026-12-05",
+   "section": "electronics",
+   "title": "Электроника и радио",
+   "modules": 11,
+   "words": 34164
+  },
+  {
+   "day": "2026-12-05",
+   "section": "estimation",
+   "title": "Навигация и оценка состояния",
+   "modules": 9,
+   "words": 33731
+  },
+  {
+   "day": "2026-12-05",
+   "section": "foundation",
+   "title": "Фундамент",
+   "modules": 23,
+   "words": 78395
+  },
+  {
+   "day": "2026-12-05",
+   "section": "inav",
+   "title": "INAV",
+   "modules": 16,
+   "words": 72109
+  },
+  {
+   "day": "2026-12-05",
+   "section": "link",
+   "title": "Радиолинк",
+   "modules": 7,
+   "words": 30975
+  },
+  {
+   "day": "2026-12-05",
+   "section": "math",
+   "title": "Математика",
+   "modules": 3,
+   "words": 7667
+  },
+  {
+   "day": "2026-12-05",
+   "section": "px4",
+   "title": "PX4",
+   "modules": 13,
+   "words": 69322
+  },
+  {
+   "day": "2026-12-05",
+   "section": "ros2",
+   "title": "ROS 2",
+   "modules": 6,
+   "words": 22894
+  },
+  {
+   "day": "2026-12-05",
    "section": "tools",
    "title": "Инструменты",
    "modules": 7,
@@ -4200,7 +4306,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "inav",
+   "section": "px4",
    "modules": [
     "inav-gps",
     "inav-intro",
@@ -4332,7 +4438,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "foundation",
    "modules": [
     "comp-esp32",
     "comp-raspberry",
@@ -4952,7 +5058,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "companion",
+   "section": "link",
    "modules": [
     "link-telemetry-radios",
     "mav-multi-vehicle"
@@ -5386,7 +5492,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "ardupilot",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -5412,7 +5518,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "px4",
    "modules": [
     "ap-logs",
     "data-python",
@@ -5438,7 +5544,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "px4",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -5490,7 +5596,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "estimation",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -5543,7 +5649,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "foundation",
    "modules": [
     "comp-intro",
     "eng-systems",
@@ -6515,7 +6621,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "math",
+   "section": "estimation",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -7365,7 +7471,7 @@
    "diagram_scripts": 6,
    "task_banks": 6,
    "quiz_banks": 6,
-   "section": "companion",
+   "section": "estimation",
    "modules": [
     "comp-jetson-nano",
     "nav-indoor",
@@ -7840,7 +7946,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "px4",
    "modules": [
     "ap-intro",
     "bf-intro",
@@ -9959,7 +10065,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "electronics",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -9984,7 +10090,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 3,
-   "section": "companion",
+   "section": "estimation",
    "modules": [
     "est-gnss",
     "per-visual-nav",
@@ -13435,6 +13541,54 @@
    "date": "2026-12-04T23:12:29+00:00",
    "day": "2026-12-04",
    "subject": "Close slot 24 (all lab safety sweeps done), re-plan: fresh-eyes check next",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "infra"
+  },
+  {
+   "sha": "86e35e11",
+   "date": "2026-12-05T00:22:21+00:00",
+   "day": "2026-12-05",
+   "subject": "Fresh-eyes check of the safety inserts: 8 fixes in 5 lessons",
+   "modules_touched": 5,
+   "content_lines_added": 7,
+   "content_lines_removed": 7,
+   "i18n_files": 5,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "inav",
+   "modules": [
+    "ap-setup-scratch",
+    "inav-ipf",
+    "inav-mc-tuning",
+    "per-vision-pipeline",
+    "ros2-ardupilot"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "4f6cb0d7",
+   "date": "2026-12-05T00:22:21+00:00",
+   "day": "2026-12-05",
+   "subject": "Register A-085, A-086, re-plan: targeted re-check of script-driven flights and switch aborts",
    "modules_touched": 0,
    "content_lines_added": 0,
    "content_lines_removed": 0,

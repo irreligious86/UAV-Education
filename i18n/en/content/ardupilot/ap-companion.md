@@ -20,7 +20,7 @@ related:
 next:
   - bf-custom
 source: content/ardupilot/ap-companion.md
-source_hash: 9bb942a41649
+source_hash: dcc7cb057909
 ---
 
 ## summary
@@ -364,7 +364,7 @@ The wire: FC TELEM2 ↔ companion UART (TX→RX, RX→TX, GND), `SERIAL2_PROTOCO
 
 1. **Bench, propellers off, FC and companion on battery power.** Run the script up to the "wait for EKF" block (with arming commented out). Acceptance: the audit prints the same values you set; `MAV3_*` (or your channel number) are zeros unless you set them; the `SET_MESSAGE_INTERVAL` request gives ACK = 0 and LOCAL_POSITION_NED arrives at 10 Hz ± 1 Hz (count over 10 s); if you get ~4 Hz, the router (MAVProxy without `--streamrate=-1`, or a ground station) re-requested the streams and reset the interval. Abort: packet loss on the link > 1% by the seq counter means lowering the baud rate or shortening the wire.
 2. **Bench, propellers off, arming.** GUIDED and an arm with an ACK check, no takeoff: in ArduCopter without propellers the motors spin up to idle, as they should. Acceptance: ACK = 0, GUIDED mode in HEARTBEAT. Abort: on any ACK ≠ 0, read the `STATUSTEXT` "PreArm: …"; do not work around it.
-3. **Field, propellers on, a pilot with a transmitter, a LOITER/RTL switch, a geofence (radius 50 m, altitude 20 m, action RTL); nobody within 15 m (30 m for 7″ and larger).** Take off to 10 m, a velocity target of 1 m/s for 3 s, then silence. Acceptance: braking starts after `GUID_TIMEOUT` ± 0.5 s in the DataFlash log (the target is the `GUIP` message, the response is `PSCN`/`PSCE`), and the vehicle hovers; after the pilot switches to LOITER the companion sends no targets (the router's tlog). Abort: the pilot takes control on any movement in the wrong direction (axis sign, frame), and you analyze it on the ground.
+3. **Field, propellers on, a pilot with a transmitter, a LOITER/RTL switch, a geofence (radius 50 m, altitude 20 m, action RTL); nobody within 15 m (30 m for 7″ and larger).** The script is a copy of step 2 with the switch to GUIDED, the arm and the takeoff removed (the "wait for EKF" loop and `MAV_CMD_NAV_TAKEOFF`), the `gcs()` thread removed, and the final GUIDED + `MAV_CMD_NAV_LAND` removed (after the pilot switches to LOITER the original sets GUIDED again and lands the vehicle by itself); the 2 m/s targets (8 s north and in the take-over block) are replaced with 1 m/s. The pilot arms and takes off in Loiter to 10 m by hand and switches to GUIDED, and only then is the script started: a velocity target of 1 m/s for 3 s, then silence; in the take-over block the pilot switches to LOITER within 3 s. Acceptance: braking starts after `GUID_TIMEOUT` ± 0.5 s in the DataFlash log (the target is the `GUIP` message, the response is `PSCN`/`PSCE`), and the vehicle hovers; after the pilot switches to LOITER the companion sends no targets (the router's tlog). Abort: the pilot takes control on any movement in the wrong direction (axis sign, frame), and you analyze it on the ground.
 
 ### What you should get and what to record
 - **Audit.** The table of 15 parameters matches the step 3 output (in SITL) or what you set (on hardware); the old 4.6 names answer None.
