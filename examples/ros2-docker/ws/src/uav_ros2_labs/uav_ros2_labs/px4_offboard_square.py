@@ -6,6 +6,8 @@ Real vehicle (field mode, after the SITL runs): the node never arms or lands; th
 Position to 2 m, then calls the start service; the square is flown at that altitude and ends in Position.
   ros2 run uav_ros2_labs px4_offboard_square --ros-args -p field:=true -p alt:=0.0 -p side:=5.0
   ros2 service call /px4_offboard_square/start std_srvs/srv/Trigger
+First hover test on hardware (module px4-ros2, pass 3): hold the point where it was started for 30 s, then Position:
+  ros2 run uav_ros2_labs px4_offboard_square --ros-args -p field:=true -p alt:=0.0 -p side:=0.0 -p hold_s:=30.0
 
 Topics follow PX4 message versioning: a versioned message gets the suffix _v<N> (see
 get_message_name_version), so the same code works with px4_msgs before and after versioning.
@@ -37,9 +39,11 @@ class Px4OffboardSquare(Node):
         self.declare_parameter("alt", 5.0)
         self.declare_parameter("side", 10.0)
         self.declare_parameter("field", False)
+        self.declare_parameter("hold_s", 0.0)
         self.field = bool(self.get_parameter("field").value)
         self.fsm = OffboardFSM(alt=float(self.get_parameter("alt").value), side=float(self.get_parameter("side").value),
-                               field_mode=self.field)
+                               field_mode=self.field, hold_s=float(self.get_parameter("hold_s").value),
+                               step_timeout_s=max(30.0, float(self.get_parameter("hold_s").value) + 30.0))
         self.started = not self.field
         self.create_service(Trigger, "~/start", self.on_start)
         self.status: VehicleStatus | None = None

@@ -65,11 +65,13 @@ class OffboardFSM:
     step_timeout_s: float = 30.0
     status_timeout_s: float = 1.0
     field_mode: bool = False
+    hold_s: float = 0.0                # field mode: hold the start point this long before the square (side 0 = hover only)
     state: S = S.WAIT_READY
     _t_state: float = 0.0
     _start: tuple = (0.0, 0.0, 0.0)
     _wp: int = 0
     _was_offboard: bool = False
+    _held_since: float | None = None
     log: list = field(default_factory=list)
 
     def _go(self, s: S, t: float, why: str = "") -> None:
@@ -184,7 +186,13 @@ class OffboardFSM:
             return Action(setpoint=self._start, request_offboard=True)
         if st == S.TAKEOFF:
             target = self._hold()
-            if _dist(o.pos, target) < self.tol:
+            if _dist(o.pos, target) >= self.tol:
+                self._held_since = None
+            elif self._held_since is None:
+                self._held_since = o.t
+            if self._held_since is not None and o.t - self._held_since >= self.hold_s:
+                if self.side <= 0:
+                    return self._release(o.t, f"held {self.hold_s:g} s")
                 self._wp = 1
                 self._go(S.SQUARE, o.t, "at altitude")
             return Action(setpoint=target)

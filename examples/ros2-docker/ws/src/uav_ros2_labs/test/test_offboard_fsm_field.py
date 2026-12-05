@@ -78,3 +78,14 @@ def test_default_mode_unchanged_for_sitl():
     run(f, [(0.0, dict(armed=False, pos=(0.0, 0.0, 0.0))), (1.5, dict(armed=False, pos=(0.0, 0.0, 0.0)))])
     a = run(f, [(1.6, dict(armed=False, pos=(0.0, 0.0, 0.0)))])[0]
     assert f.state == S.ARMING and a.request_arm
+
+
+def test_hover_only_holds_then_releases():
+    f = OffboardFSM(field_mode=True, alt=0.0, side=0.0, hold_s=2.0, prestream_s=0.0)
+    acts = flown(f, n=200)
+    assert f.state == S.DONE and f.log[-1][3] == "held 2 s"
+    pts = {a.setpoint for a in acts if a.setpoint is not None}
+    assert pts == {AIR}                                   # never leaves the start point
+    assert sum(a.request_release for a in acts) == 1 and not any(a.request_arm or a.request_land for a in acts)
+    t_release = f.log[-1][0]
+    assert t_release >= 2.0
