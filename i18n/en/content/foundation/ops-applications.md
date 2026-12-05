@@ -23,7 +23,7 @@ related:
 next:
   - des-sizing
 source: content/foundation/ops-applications.md
-source_hash: f3c3b3fe33fe
+source_hash: 45d209c8154a
 ---
 
 ## summary
@@ -136,7 +136,7 @@ A weight from 25 kg takes you out of Open in the EU and the United Kingdom; in t
 ## practice
 > **Lab card**
 > - **Goal:** calculate four applied missions — mapping, thermal, a show and delivery — and choose the aircraft class and regulatory corridor; with a sprayer, check the dosing with water
-> - **Equipment and software:** calculation path — no hardware (a calculator or the `calc.py` script); for hardware — an ArduCopter with a sprayer, a measuring container, water
+> - **Equipment and software:** calculation path — no hardware (a calculator or your own Python script; the output of the module's `calc.py` for checking is printed in the lab text); for hardware — an ArduCopter with a sprayer, a measuring container, water
 > - **Input data:** the mission conditions of steps 1–4 (a 120 ha field, GSD 5 cm; a 10 cm target, 12 µm pixel; a 60 × 30 m picture; 2 kg over 8 km) and the module script output
 > - **Steps:** 1–4 — calculation; moving to hardware — bench without props (pump check with water)
 > - **Expected result:** altitude, GSD, line spacing and time; D_max and camera type; number of aircraft, observers and wind at 120 m; required endurance and radius; for hardware — test flow over 60 s

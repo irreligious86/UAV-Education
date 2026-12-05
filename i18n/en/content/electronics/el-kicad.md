@@ -19,7 +19,7 @@ related:
 next:
   - ap-heavy
 source: content/electronics/el-kicad.md
-source_hash: cb93cad3cfba
+source_hash: fbfff0e25ac8
 ---
 
 ## summary
@@ -76,11 +76,11 @@ Cheap two-layer boards: trace and clearance from ~0.127–0.15 mm, holes from ~0
 > - **Goal:** calculate and lay out in KiCad an INA226 current-sensor board with a shunt, pass ERC and DRC and produce the output files for the fab
 > - **Equipment and software:** KiCad (ERC, DRC, Gerber Viewer), the chosen fab's rules; if the board is built — a bench supply with current limit, a smoke stopper, a load, a clamp meter, a flight controller
 > - **Input data:** maximum and continuous current and battery voltage of your vehicle; for checking — the theory example numbers (100 A and 0.5 mΩ)
-> - **Steps:** 1 — shunt, calibration and trace calculation; 2–4 — KiCad: schematic and ERC, layout and DRC, Gerber and BOM; 5 — bench: checking the built board (if built)
+> - **Steps:** 1 — paper: shunt, calibration and trace calculation; 2–4 — KiCad: schematic and ERC, layout and DRC, Gerber and BOM; 5 — bench: checking the built board (if built)
 > - **Expected result:** shunt, resolution, calibration register and trace width calculation; a project with a schematic free of ERC errors and a board free of DRC errors; Gerber, drill, BOM, placement file; current error against the clamp meter
 > - **Pass criteria:** the example gives its numbers (50 mV, 5 W, 5 mA step, CAL = 2048); shunt drop at maximum current below 81.92 mV; ERC and DRC without errors; error at three loads recorded; in full in the self-check at the end
 > - **Typical errors:** CAL off by a factor of a thousand — shunt entered in milliohms, not ohms; ERC complains about power — `PWR_FLAG` forgotten; current reads high against the clamp — not a Kelvin pair from the shunt pads
-> - **Safety:** before the battery — continuity check for shorts and a bench supply with current limit; first connection to the flight battery — through a smoke stopper; a load rated for pack voltage × current, or a motor test without props
+> - **Safety:** before the battery — continuity check for shorts and a bench supply with current limit; first connection to the flight battery — through a smoke stopper; a load rated for pack voltage × current, or a motor test without props; the highest load within the shunt's power rating and the clamp meter's DC range
 
 ### Step 1. Calculation
 For your aircraft: the maximum and continuous current, the battery voltage. Choose the shunt (INA226 range, power, package), calculate the resolution and the calibration register, and the width of the power traces (or decide that the current runs through wires soldered to the shunt pads).

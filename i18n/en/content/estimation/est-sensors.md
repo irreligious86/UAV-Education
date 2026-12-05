@@ -19,7 +19,7 @@ related:
 next:
   - est-attitude
 source: content/estimation/est-sensors.md
-source_hash: 0dd53adf7566
+source_hash: b69717d182c5
 ---
 
 ## summary
@@ -92,8 +92,8 @@ ArduPilot: `INS_GYRO_FILTER`/`INS_ACCEL_FILTER` (a 20 Hz LPF for the accel by de
 > - **Goal:** measure gyro noise, bias and temperature drift, calibrate the accelerometer, find the compass hard iron from the log and record an IMU passport
 > - **Equipment and software:** your flight controller with IMU and compass; ArduPilot (`LOG_DISARMED = 1`, Mission Planner / QGC) or Betaflight (blackbox), a spirit level
 > - **Input data:** none; ground logs are taken in steps 1, 2 and 4
-> - **Steps:** 1–2 — bench: 60 s logs at rest, cold board and after 10 minutes of warm-up; 3 — accelerometer calibration; 4 — a 360° level rotation and compass calibration
-> - **Expected result:** an IMU passport: gyro bias and std on three axes, mean shift after warm-up, level after calibration, the MagX–MagY circle centre and `COMPASS_OFS_*`, |B| magnitude while rotating
+> - **Steps:** 1–2 — bench: 60 s logs at rest, cold board and after 10 minutes of warm-up; 3 — bench: accelerometer calibration; 4 — outdoors away from metal: a 360° level rotation and compass calibration
+> - **Expected result:** an IMU passport: gyro bias (mean) and std (standard deviation, i.e. the noise) on three axes, mean shift after warm-up, level after calibration, the MagX–MagY circle centre and `COMPASS_OFS_*`, |B| magnitude while rotating
 > - **Pass criteria:** |bias| < 0.1 °/s and std 0.05–0.3 °/s on each axis; shift after warm-up no more than 0.2 °/s; level ≤ 0.5° and 90 ± 1° on the side; |B| constant within ±5 %; in full in the self-check at the end
 > - **Typical errors:** bias of several °/s — zero calibration at power-up failed; level error 1–3° — the level was not on the frame; an ellipse instead of a circle and |B| varying more than ±5 % — soft iron or current interference
 > - **Safety:** all logs are taken on the ground and the motors are not started; no rotating parts — no physical risk

@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-05T17:20:56+00:00",
- "head": "42b6fb85",
+ "generated_at": "2026-12-05T18:15:09+00:00",
+ "head": "ea1bb398",
  "totals": {
   "day": "2026-12-05",
   "date": "2026-12-05T23:59:59Z",
-  "commits": 43,
+  "commits": 44,
   "modules_added": 0,
-  "modules_touched": 165,
-  "content_lines_added": 1621,
+  "modules_touched": 176,
+  "content_lines_added": 1961,
   "content_lines_removed": 168,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 176,
-  "words_total": 746157,
+  "words_total": 754461,
   "diagrams_total": 383,
-  "commits_total": 470,
+  "commits_total": 471,
   "fc_errors_total": 239,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -339,16 +339,16 @@
   {
    "day": "2026-12-05",
    "date": "2026-12-05T23:59:59Z",
-   "commits": 43,
+   "commits": 44,
    "modules_added": 0,
-   "modules_touched": 165,
-   "content_lines_added": 1621,
+   "modules_touched": 176,
+   "content_lines_added": 1961,
    "content_lines_removed": 168,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 176,
-   "words_total": 746157,
+   "words_total": 754461,
    "diagrams_total": 383
   }
  ],
@@ -2101,21 +2101,21 @@
    "section": "design",
    "title": "Конструктор",
    "modules": 4,
-   "words": 17062
+   "words": 18113
   },
   {
    "day": "2026-12-05",
    "section": "electronics",
    "title": "Электроника и радио",
    "modules": 11,
-   "words": 34428
+   "words": 37079
   },
   {
    "day": "2026-12-05",
    "section": "estimation",
    "title": "Навигация и оценка состояния",
    "modules": 9,
-   "words": 33738
+   "words": 36031
   },
   {
    "day": "2026-12-05",
@@ -2143,7 +2143,7 @@
    "section": "math",
    "title": "Математика",
    "modules": 3,
-   "words": 7667
+   "words": 8383
   },
   {
    "day": "2026-12-05",
@@ -2164,7 +2164,7 @@
    "section": "tools",
    "title": "Инструменты",
    "modules": 7,
-   "words": 18953
+   "words": 20546
   }
  ],
  "commits": [
@@ -2377,7 +2377,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "betaflight",
    "modules": [
     "bf-cli-automation",
     "bf-failsafe",
@@ -2823,7 +2823,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "betaflight",
    "modules": [
     "bf-filters",
     "link-elrs"
@@ -3014,7 +3014,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 6,
-   "section": "tools",
+   "section": "electronics",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -5058,7 +5058,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "link",
+   "section": "companion",
    "modules": [
     "link-telemetry-radios",
     "mav-multi-vehicle"
@@ -5402,7 +5402,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "betaflight",
    "modules": [
     "bf-blackbox",
     "bf-pid",
@@ -5492,7 +5492,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "ardupilot",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -5518,7 +5518,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "px4",
    "modules": [
     "ap-logs",
     "data-python",
@@ -5544,7 +5544,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "px4",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -5596,7 +5596,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "estimation",
+   "section": "px4",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -5676,7 +5676,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "ardupilot",
    "modules": [
     "ap-companion",
     "ap-ekf",
@@ -6586,7 +6586,7 @@
    "diagram_scripts": 0,
    "task_banks": 3,
    "quiz_banks": 4,
-   "section": "foundation",
+   "section": "electronics",
    "modules": [
     "diag-troubleshooting",
     "el-measure",
@@ -6621,7 +6621,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "foundation",
+   "section": "math",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -9571,7 +9571,7 @@
    "diagram_scripts": 2,
    "task_banks": 2,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "betaflight",
    "modules": [
     "bf-custom",
     "link-elrs"
@@ -10065,7 +10065,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "ardupilot",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -10090,7 +10090,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 3,
-   "section": "ros2",
+   "section": "estimation",
    "modules": [
     "est-gnss",
     "per-visual-nav",
@@ -14732,6 +14732,62 @@
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "infra"
+  },
+  {
+   "sha": "ea1bb398",
+   "date": "2026-12-05T17:21:25+00:00",
+   "day": "2026-12-05",
+   "subject": "Lab cards for the last 34 lessons; every lesson has one; the lab check is now an error",
+   "modules_touched": 34,
+   "content_lines_added": 340,
+   "content_lines_removed": 0,
+   "i18n_files": 34,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "electronics",
+   "modules": [
+    "aero-stability",
+    "ctl-allocation",
+    "ctl-guidance",
+    "ctl-signals",
+    "ctl-sysid",
+    "ctl-theory",
+    "data-python",
+    "des-sizing",
+    "des-thrust-stand",
+    "el-battery-packs",
+    "el-dronecan",
+    "el-emi",
+    "el-kicad",
+    "el-measure",
+    "el-peripherals",
+    "el-power-design",
+    "el-redundancy",
+    "el-wiring",
+    "est-alt-sources",
+    "est-attitude",
+    "est-gnss",
+    "est-kalman",
+    "est-sensors",
+    "math-linalg-rot",
+    "math-ode-dyn",
+    "math-prob-est",
+    "nav-indoor",
+    "nav-resilience",
+    "nav-rtk",
+    "nav-terrain",
+    "rf-antennas",
+    "rf-link-budget",
+    "tools-gazebo",
+    "tools-overview"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "deepen"
   }
  ]
 }

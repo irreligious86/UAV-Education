@@ -16,7 +16,7 @@ related:
 next:
   - bf-intro
 source: content/tools/tools-overview.md
-source_hash: 62a6a3626067
+source_hash: 6c0f513c3e82
 ---
 
 ## summary
@@ -158,7 +158,7 @@ Betaflight: flash on the FC → download through the configurator (Blackbox tab)
 > - **Goal:** install a working tool stack and keep the vehicle config as code: save, commit, change one parameter and see exactly that line in `git diff`
 > - **Equipment and software:** Betaflight App, Mission Planner or QGroundControl; Python 3 in a venv (pymavlink, MAVProxy, orangebox and others), git, a serial terminal, ArduCopter 4.7.2 SITL and `tools_lab.py`
 > - **Input data:** none; a `drones/` repository with the layout from the theory; for your vehicle — its `diff all` or `.param`
-> - **Steps:** the "Minimal installation" and "First commit" lists; then the SITL run of `tools_lab.py` (stack, `.param`, git) and the final "Lab" — two diffs of your vehicle differing in one parameter
+> - **Steps:** "Minimal installation" — PC; "First commit" — your vehicle over USB; then the SITL run of `tools_lab.py` (stack, `.param`, git) and the final "Lab" — two diffs of your vehicle differing in one parameter
 > - **Expected result:** stack versions; the SITL `.param` file and `git diff`; your vehicle's config with date and board in the name; `git log --oneline` with two commits and a "why" message
 > - **Pass criteria:** 1370 ± 50 parameters saved; `RTL_ALT` gave "no answer", `RTL_ALT_M` — "ack 30"; `git diff` is exactly `-RTL_ALT_M,15` / `+RTL_ALT_M,30`; for your vehicle `git diff` shows exactly one changed line; in full in the self-check at the end
 > - **Typical errors:** hundreds of lines in the diff — `dump` saved instead of `diff all`; `INS_GYROFFS_*`, `BARO*_GND_PRESS` in the SITL diff — baseline taken before boot calibration ended, wait 60 s; no RTL line — `RTL_ALT` written instead of `RTL_ALT_M`

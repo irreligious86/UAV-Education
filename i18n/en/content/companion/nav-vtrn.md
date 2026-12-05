@@ -22,7 +22,7 @@ related:
 next:
   - per-mapping
 source: content/companion/nav-vtrn.md
-source_hash: 924b3f2d44ed
+source_hash: 257791326f2f
 ---
 
 ## summary
@@ -96,9 +96,9 @@ If there is no prediction (a cold start, a minute over water), the search window
 > - **Input data:** the synthetic `vtrn_lab.py` map, 4096×4096 px at 0.25 m/px (1024×1024 m); camera 640×480, f = 500 px, AGL 100 m, 460 frames, a 2295 m route; scripts in `examples/nav-vtrn/`
 > - **Steps:** 1–4 — synthetic frames on a PC (camera, odometry, matching, fusion); 5–7 — SITL (node as GPS2, GNSS loss, failures); moving to hardware: 1 — map, 2 — bench without props, 3 — field (recording), 4 — replay, 5–6 — field
 > - **Expected result:** a VO error table for three runs and an “error vs distance” plot with the drift causes; fix statistics; the SITL output and the dataflash log (`GPS.U`, `XKF4.SP`); one reproduced failure
-> - **Pass criteria:** VO end error about 6, 28 and 293 m; median fix error ≤ 0.5 m; route and RTL with EKF error ≤ 3 m; +60 m false fix rejected; hardware: median ≤ 3 m, p95 ≤ 10 m; in full in the self-check at the end
+> - **Pass criteria:** VO end error about 6, 28 and 293 m; median fix error ≤ 0.5 m; route and RTL with EKF error ≤ 3 m; +60 m false fix rejected; hardware — replay meets item 4 (median fix error ≤ 3 m, p95 ≤ 10 m), shadow mode — `GPS[1]` within 5 m of `GPS[0]` 95 % of the time, interval 200 ± 45 ms; in full in the self-check at the end
 > - **Typical errors:** `PreArm: GPS 2: not healthy` — `GPS_INPUT` slower than 5 Hz; sideways creep on vision — the EKF heading off by degrees; flyaway with `GPS2 fix = 3` — the node is blind and dead-reckons; send `fix_type = 1` after 2 s without VO
-> - **Safety:** bench — props off; flights at 60–120 m in line of sight, nobody within 15 m (30 m for 7″ and larger); AltHold on `EKF variance` or `GPS Glitch`; live mode only after items 4 and 5, 400 m geofence, `FS_EKF_ACTION = 1`, never jam GNSS
+> - **Safety:** bench — props off; flights at 60–120 m in line of sight, nobody within 15 m (30 m for 7″ and larger); recording — Loiter and fly back at the battery landing reserve or before leaving line of sight; shadow mode — GNSS primary and locked (`GPS_AUTO_SWITCH = 0`, `GPS_PRIMARY = 0`), AltHold and a manual landing on `EKF variance` or `GPS Glitch`; live mode only after items 4 and 5, 400 m geofence, 120 m ceiling, `FS_EKF_ACTION = 1`, never jam GNSS; abort on `EKF variance`, a `GPS Glitch` over 10 s or > 10 m disagreement with GNSS
 
 The sandbox has no satellite tiles and no frames of our own, so the map is **synthetic**: `vtrn_lab.py` draws a 4096×4096 px "orthophoto" at 0.25 m/px (1024×1024 m): fields with different textures, crop rows, roads, 900 tree clumps, 80 buildings and a 220 m lake with no texture; the georeferencing is nominal (corner at 55.7000° N, 37.5000° E). The camera sees the same terrain "on a different day": the tone of each field is changed by ±35 %, there is blur, 150 new tree clumps, and every frame gets random brightness, contrast and noise. VO, matching, RANSAC and the filter are real OpenCV 5.0 code, and the ground truth is known exactly. The synthetic data has no tilt, parallax, shadows or motion blur, so on real frames the numbers will be worse.
 

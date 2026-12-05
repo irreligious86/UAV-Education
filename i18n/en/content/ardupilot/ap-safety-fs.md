@@ -20,7 +20,7 @@ related:
 next:
   - ap-heavy
 source: content/ardupilot/ap-safety-fs.md
-source_hash: d25c004a10da
+source_hash: 15b75bd7b829
 ---
 
 ## summary
@@ -100,9 +100,9 @@ A script can watch conditions that the standard failsafes do not cover (ESC temp
 > - **Input data:** the parameter table from the theory; the FMEA template; a SITL log for the script check
 > - **Steps:** 1 — paper (parameters with justification), 2 — paper (FMEA), 3 — SITL (failsafe tests), 4 — bench without props, then field
 > - **Expected result:** justified parameter values; an FMEA with RPN and mitigations; a SITL log "scenario → expected → observed → log"; the PASS/FAIL checker output in the test log
-> - **Pass criteria:** FMEA — 10+ failures, S, P, D in 1–5; RPN ≥ 27 or S = 5 — mitigation; step 3 scenarios match; altitude and radius fence; `ERR` Subsys 5, RTL/LAND in ≤ 5 s; in full in the self-check at the end
+> - **Pass criteria:** FMEA — 10+ failures, S, P, D in 1–5; RPN ≥ 27 or S = 5 — mitigation; step 3 scenarios match; geofence tested by altitude and by radius; `ERR` Subsys 5, RTL/LAND in ≤ 5 s; in full in the self-check at the end
 > - **Typical errors:** nothing happens when the transmitter is off — receiver holds last values or `FS_THR_ENABLE = 0`; low battery failsafe right after takeoff — threshold ignores sag; RTL mid-mission in Auto — not an error (bit 0 of `FS_OPTIONS`)
-> - **Safety:** first the ground failsafe with props off; then 5 m, nobody within 15 m (30 m for 7″+), a spotter, RTL from a switch; no RTL/LAND within 2 s — transmitter on, land by hand; 2 m past the fence — LOITER
+> - **Safety:** first the ground failsafe with props off; then 5 m, nobody within 15 m (30 m for 7″+), a spotter, RTL from a switch; no RTL/LAND within 2 s — transmitter on, land by hand; geofence — approach the boundary in LOITER at 2 m/s or less at 10 m; RTL not started within 2 m past the boundary — LOITER and fly back by hand
 
 ### Step 1. Configure
 Write out every parameter from the table for your vehicle with a justification: why RTL and not Land; why `BATT_LOW_VOLT` has this value (sag under load plus a margin for an RTL from the fence distance); `RTL_ALT_M` (m; in SITL 4.6.3 it is `RTL_ALT`, cm) above the obstacles of the site; fence radius and altitude per the rules; `FS_OPTIONS`: do not set bits 0–2 (continue in Auto or Guided on link loss) without a BVLOS authorization, and keep bit 4 from the default value of 16, otherwise with `FS_GCS_ENABLE` enabled a telemetry dropout sends a copter you are flying manually into RTL.

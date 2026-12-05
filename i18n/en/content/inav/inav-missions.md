@@ -15,7 +15,7 @@ related:
 next:
   - inav-wing
 source: content/inav/inav-missions.md
-source_hash: 40b2bea082c5
+source_hash: d46e985dc898
 ---
 
 ## summary
@@ -100,7 +100,7 @@ Altitude 60 m, 70% side overlap with a camera horizontal FOV of 84° (the swath 
 > - **Input data:** 3–4 points at 30 m relative to home; the step 2 CLI lines; the generator coordinates from step 2b
 > - **Steps:** 1–2b — the mission in the configurator, in the CLI and via the Python generator (bench); 3 — field, flying the mission with NAV WP; the lab — comparing both methods and working out RC and GPS loss per point
 > - **Expected result:** two records of the mission with matching `wp` output; for each point, the RTH altitude above obstacles and the emergency landing place on RC and GPS loss
-> - **Pass criteria:** both methods give the same `wp`; generator first line `wp 0 1 504500000 305200000 3000 0 0 0 0`, last point `wp 3 4 0 0 0 1 0 0 165`; no self-check — criteria in the “Lab” section
+> - **Pass criteria:** both methods give the same `wp`; generator first line `wp 0 1 504500000 305200000 3000 0 0 0 0`, last point `wp 3 4 0 0 0 1 0 0 165`; for each waypoint the RTH altitude above obstacles and the emergency landing place on RC and GPS loss are recorded; in full in the “Lab” section
 > - **Typical errors:** first point beyond `nav_wp_max_safe_distance` — will not arm; `wp save` not run — empty list after a reboot; lat/lon swapped — the point moves already in the 1st–2nd digit
 > - **Safety:** only after checked RTH and failsafe; `nav_rth_altitude` above obstacles, `failsafe_mission_delay` set, the whole route in line of sight, nobody within 15 m of any leg; manual takeoff in ANGLE; abort — switch NAV WP off
 

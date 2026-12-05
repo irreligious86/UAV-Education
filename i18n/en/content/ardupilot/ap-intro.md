@@ -16,7 +16,7 @@ related:
 next:
   - ap-sitl
 source: content/ardupilot/ap-intro.md
-source_hash: d0c93170712b
+source_hash: 33b34ef78dbe
 ---
 
 ## summary
@@ -219,7 +219,7 @@ You choose a board by features, not by price. There is one threshold in the sour
 > - **Input data:** SITL with the default frame (no `-f`); the parameters `FRAME_CLASS`, `FRAME_TYPE`, `ARMING_SKIPCHK` (`ARMING_CHECK` in SITL), `FS_THR_ENABLE`; a hover log
 > - **Steps:** first list 1–4 — SITL (parameters, file, modes); pre-flight check: 1–4 — bench without props (Motor Test, calibrations, failsafe: SITL then bench, `PreArm`), 5 — field (hover)
 > - **Expected result:** the values of the four parameters with a sentence on each; the file `2026-11-09_sitl-quad.param`; what each mode holds and the LOITER refusal message; the `check_lab_log.py --lab hover` output next to the log
-> - **Pass criteria:** file saved before changes; `FRAME_CLASS = 1`, `FRAME_TYPE = 0`; mode notes match the reference; `check_lab_log.py --lab hover` passes every item (vibration p95 < 30, thrust 0.2–0.6, sag < 15%); in full in the self-check at the end
+> - **Pass criteria:** file saved before changes; `FRAME_CLASS = 1`, `FRAME_TYPE = 0`; mode notes match the reference; `check_lab_log.py --lab hover` passes every item (vibration p95 < 30, no clipping, hover `CTUN.ThO` 0.2–0.6, attitude tracking p99 < 10°, battery sag < 15%); in full in the self-check at the end
 > - **Typical errors:** LOITER "does not engage" before a GPS fix — an expected refusal, not a fault; `FRAME_TYPE = 1` — SITL started with `-f X`; `PreArm` — read the message and remove the cause, do not disable the checks
 > - **Safety:** props off for Motor Test, calibrations (ESC — full throttle) and failsafe; first flight — nobody within 15 m (30 m for 7″+), 30 s at 1–2 m; jerk or spin — throttle to zero and disarm, oscillation — land
 
