@@ -355,6 +355,14 @@ def block_to_paragraphs(block: str) -> str:
             if not para:
                 continue
             para_l = para.lstrip()
+            # a quoted block ("> " on every line): the lab card of docs/LABS.md and other call-outs
+            qlines = [ln for ln in para.splitlines() if ln.strip()]
+            if qlines and all(ln.lstrip().startswith(">") for ln in qlines):
+                inner = "\n".join(re.sub(r"^\s*>\s?", "", ln) for ln in qlines)
+                lab = bool(re.match(r"\*\*(Паспорт лабораторной|Lab card|Паспорт лабораторної)\*\*", inner.strip()))
+                cls = "gc-callout lab-card" if lab else "gc-callout"
+                chunks.append(f'<div class="{cls}" data-state="info">' + block_to_paragraphs(inner) + "</div>")
+                continue
             wm = WIDGET_RE.match(para_l)
             if wm:
                 name = wm.group(1)
