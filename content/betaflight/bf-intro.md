@@ -5,6 +5,7 @@ level: L1
 readingTime: 25 мин
 firmware: Betaflight 2025.12 (сверено с 2025.12.5)
 status: published
+added: 2026-03-23
 tags:
   - Betaflight
   - начало работы

@@ -5,6 +5,7 @@ level: L1
 readingTime: 25 min
 firmware: Betaflight 2025.12 (checked against 2025.12.5)
 status: published
+added: 2026-03-23
 tags:
   - Betaflight
   - getting started
@@ -46,7 +47,7 @@ related:
 next:
   - bf-ports
 source: content/betaflight/bf-intro.md
-source_hash: 3369e684b688
+source_hash: 3ce209eee1cc
 ---
 
 ## summary

@@ -1,7 +1,7 @@
 ---
 id: px4-hardware-peripherals
 source: content/px4/px4-hardware-peripherals.md
-source_hash: 6cfc4df263d8
+source_hash: 972cb16ff1cc
 title: "PX4 peripherals: GPS/compass, rangefinder, airspeed, telemetry, DroneCAN, OSD, LED and buzzer"
 level: L2
 readingTime: 60 min
@@ -496,10 +496,10 @@ The hardware criteria from the previous paragraph are not part of this self-chec
 - PX4-Autopilot v1.17.0: src/modules/commander/Commander.cpp (control_status_leds, updateTunes) | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/commander/Commander.cpp | primary | A
 - PX4-Autopilot v1.17.0: src/lib/tunes/tune_definition.desc | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/lib/tunes/tune_definition.desc | primary | A
 - MAVLink: message_definitions/v1.0/common.xml (message lengths) | https://github.com/mavlink/mavlink/blob/master/message_definitions/v1.0/common.xml | primary | A
-- PX4 Guide v1.17: Serial Port Configuration | https://docs.px4.io/v1.17/en/peripherals/serial_configuration | primary | A
-- PX4 Guide v1.17: MAVLink Peripherals (GCS/OSD/Companion) | https://docs.px4.io/v1.17/en/peripherals/mavlink_peripherals | primary | A
-- PX4 Guide v1.17: LED Meanings | https://docs.px4.io/v1.17/en/getting_started/led_meanings | primary | A
-- PX4 Guide v1.17: Holybro Pixhawk 6X (UART table) | https://docs.px4.io/v1.17/en/flight_controller/pixhawk6x | primary | A
+- PX4 Guide v1.18: Serial Port Configuration | https://docs.px4.io/v1.18/en/peripherals/serial_configuration | primary | A
+- PX4 Guide v1.18: MAVLink Peripherals (GCS/OSD/Companion) | https://docs.px4.io/v1.18/en/peripherals/mavlink_peripherals | primary | A
+- PX4 Guide v1.18: LED Meanings | https://docs.px4.io/v1.18/en/getting_started/led_meanings | primary | A
+- PX4 Guide v1.18: Holybro Pixhawk 6X (UART table) | https://docs.px4.io/v1.18/en/flight_controller/pixhawk6x | primary | A
 
 ## notes
 MAVLink message lengths are taken from `common.xml`, `standard.xml` and `minimal.xml` in the mavlink/mavlink repository; in the PX4 tree it is the `src/modules/mavlink/mavlink` submodule. The lengths were checked against mavlink/mavlink master as of November 2026; check them against the submodule of your PX4 version if you compute for another one. An actual MAVLink 2 frame can be shorter: trailing zero bytes of the payload are dropped, but the firmware uses the full length when computing the multiplier. The LED color table and the list of tune calls were taken from the 1.17.0 code, not from the guide pages; where they disagree, the tagged source wins.

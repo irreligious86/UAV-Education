@@ -54,7 +54,10 @@ def main():
             continue
         rl, el = rt.split("\n"), et.split("\n")
         want = changed_ru_lines(ru, a.since)
+        body = rl.index("---", 1) + 1 if rl and rl[0] == "---" and "---" in rl[1:] else 0   # front matter differs by design
         for i, line in enumerate(rl):
+            if i < body:
+                continue
             if want is not None and (i + 1) not in want:
                 continue
             if i + 2 >= len(el) or SKIP.match(line):

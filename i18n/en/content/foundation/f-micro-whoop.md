@@ -5,6 +5,7 @@ level: L2
 readingTime: 45 min
 firmware: Betaflight 2025.12 (checked against 2025.12.5; the ELRS V4 branch — against tag 2026.6.1) · ExpressLRS 4.1.0 · Bluejay 0.21+
 status: published
+added: 2026-11-18
 tags:
   - whoop
   - micro
@@ -29,7 +30,7 @@ related:
 next:
   - bf-setup-scratch
 source: content/foundation/f-micro-whoop.md
-source_hash: accd5d5fd344
+source_hash: 5eb1503290e1
 ---
 
 ## summary

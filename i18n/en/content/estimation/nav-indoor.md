@@ -5,6 +5,7 @@ level: L3
 readingTime: 50 min
 firmware: ArduCopter 4.7 (checked against 4.7.3; the lab was captured on 4.6.3) · PX4 1.18 (parameters checked against v1.18.0)
 status: published
+added: 2026-11-14
 tags:
   - ExternalNav
   - optical flow
@@ -22,7 +23,7 @@ related:
 next:
   - per-visual-nav
 source: content/estimation/nav-indoor.md
-source_hash: bef509e7a6f8
+source_hash: 6019ec259846
 ---
 
 ## summary
@@ -294,7 +295,7 @@ Self-check: the lab is done when (SITL): the `AHRS: waiting for home` failure is
 - ArduPilot Copter — Vicon Positioning System (GPS_INPUT, GPS1_TYPE 14) | https://ardupilot.org/copter/docs/common-vicon-for-nongps-navigation.html | primary | A
 - ArduPilot Copter — Pozyx / Nooploop Beacons (BCN_*, anchor layout) | https://ardupilot.org/copter/docs/common-nooploop.html | primary | A
 - PX4 source — EKF2 parameters v1.18.0 (`src/modules/ekf2/module.yaml`, `params_external_vision.yaml`, `params_optical_flow.yaml`) | https://github.com/PX4/PX4-Autopilot/tree/v1.18.0/src/modules/ekf2 | primary | A
-- PX4 Guide — Using Vision or Motion Capture Systems for Position Estimation | https://docs.px4.io/v1.17/en/ros/external_position_estimation.html | primary | A
+- PX4 Guide — Using Vision or Motion Capture Systems for Position Estimation | https://docs.px4.io/v1.18/en/ros/external_position_estimation.html | primary | A
 - MAVLink common.xml — VISION_POSITION_ESTIMATE (102), SET_GPS_GLOBAL_ORIGIN (48), reset_counter | https://github.com/mavlink/mavlink/blob/master/message_definitions/v1.0/common.xml | primary | A
 
 ## notes

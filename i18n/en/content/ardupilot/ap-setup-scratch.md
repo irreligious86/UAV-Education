@@ -5,6 +5,7 @@ level: L2
 readingTime: 55 min
 firmware: ArduCopter 4.7 (checked against 4.7.3; SITL outputs captured on Copter-4.6.3)
 status: published
+added: 2026-11-10
 tags:
   - ArduPilot
   - setup from scratch
@@ -23,7 +24,7 @@ related:
 next:
   - ap-tuning
 source: content/ardupilot/ap-setup-scratch.md
-source_hash: 48ae10ca7070
+source_hash: 68dc5999be44
 ---
 
 ## summary

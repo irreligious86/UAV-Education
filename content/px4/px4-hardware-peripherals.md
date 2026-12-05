@@ -494,10 +494,10 @@ CAL_MAG1_ROT        -1
 - PX4-Autopilot v1.17.0: src/modules/commander/Commander.cpp (control_status_leds, updateTunes) | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/commander/Commander.cpp | primary | A
 - PX4-Autopilot v1.17.0: src/lib/tunes/tune_definition.desc | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/lib/tunes/tune_definition.desc | primary | A
 - MAVLink: message_definitions/v1.0/common.xml (длины сообщений) | https://github.com/mavlink/mavlink/blob/master/message_definitions/v1.0/common.xml | primary | A
-- PX4 Guide v1.17: Serial Port Configuration | https://docs.px4.io/v1.17/en/peripherals/serial_configuration | primary | A
-- PX4 Guide v1.17: MAVLink Peripherals (GCS/OSD/Companion) | https://docs.px4.io/v1.17/en/peripherals/mavlink_peripherals | primary | A
-- PX4 Guide v1.17: LED Meanings | https://docs.px4.io/v1.17/en/getting_started/led_meanings | primary | A
-- PX4 Guide v1.17: Holybro Pixhawk 6X (таблица UART) | https://docs.px4.io/v1.17/en/flight_controller/pixhawk6x | primary | A
+- PX4 Guide v1.18: Serial Port Configuration | https://docs.px4.io/v1.18/en/peripherals/serial_configuration | primary | A
+- PX4 Guide v1.18: MAVLink Peripherals (GCS/OSD/Companion) | https://docs.px4.io/v1.18/en/peripherals/mavlink_peripherals | primary | A
+- PX4 Guide v1.18: LED Meanings | https://docs.px4.io/v1.18/en/getting_started/led_meanings | primary | A
+- PX4 Guide v1.18: Holybro Pixhawk 6X (таблица UART) | https://docs.px4.io/v1.18/en/flight_controller/pixhawk6x | primary | A
 
 ## notes
 Длины сообщений MAVLink взяты из `common.xml`, `standard.xml` и `minimal.xml` репозитория mavlink/mavlink: в дереве PX4 это подмодуль `src/modules/mavlink/mavlink`. Длины сверены с master mavlink/mavlink на ноябрь 2026 года; сверь с подмодулем своей версии PX4, если считаешь для другой. Реальный кадр MAVLink 2 бывает короче: нулевые байты в конце нагрузки отбрасываются, но прошивка в расчёте множителя берёт полную длину. Таблица цветов LED и список вызовов мелодий сняты с кода 1.17.0, а не со страниц руководства; при расхождении прав исходник тега.

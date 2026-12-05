@@ -5,6 +5,7 @@ level: L1
 readingTime: "30 min"
 firmware: Betaflight 2025.12 (checked against 2025.12.5)
 status: published
+added: 2026-03-23
 tags:
   - ports
   - UART
@@ -38,7 +39,7 @@ related:
 next:
   - bf-modes-osd
 source: content/betaflight/bf-ports.md
-source_hash: 7ad3e5f6f532
+source_hash: 270d7569b2df
 ---
 
 ## summary

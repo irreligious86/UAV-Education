@@ -16,7 +16,7 @@ related:
 next:
   - px4-ros2
 source: content/px4/px4-control.md
-source_hash: eec9f72a74cb
+source_hash: 559c24bbc138
 ---
 
 ## summary
@@ -149,10 +149,10 @@ Self-check: the lab is done when the frame diagram in Actuators matched the real
   - What to do: check the EKF (innovations), lower `MPC_XY_VEL_P_ACC`, then `MPC_XY_P`.
 
 ## references
-- PX4 Multicopter PID Tuning Guide (Advanced) | https://docs.px4.io/v1.17/en/config_mc/pid_tuning_guide_multicopter.html | primary | A
-- PX4 Multicopter PID Tuning Guide (Basic) | https://docs.px4.io/v1.17/en/config_mc/pid_tuning_guide_multicopter_basic.html | primary | A
-- PX4 Autotuning (Multicopter) | https://docs.px4.io/v1.17/en/config/autotune_mc.html | primary | A
-- PX4 Control Allocation | https://docs.px4.io/v1.17/en/concept/control_allocation.html | primary | A
+- PX4 Multicopter PID Tuning Guide (Advanced) | https://docs.px4.io/v1.18/en/config_mc/pid_tuning_guide_multicopter.html | primary | A
+- PX4 Multicopter PID Tuning Guide (Basic) | https://docs.px4.io/v1.18/en/config_mc/pid_tuning_guide_multicopter_basic.html | primary | A
+- PX4 Autotuning (Multicopter) | https://docs.px4.io/v1.18/en/config/autotune_mc.html | primary | A
+- PX4 Control Allocation | https://docs.px4.io/v1.18/en/concept/control_allocation.html | primary | A
 
 ## checklist
 - I understand the position → attitude → rate → allocation cascade

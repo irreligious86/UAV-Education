@@ -5,6 +5,7 @@ level: L2
 readingTime: 40 мин
 firmware: ESP32 (Arduino core 2.x / 3.x), без автопилота
 status: published
+added: 2026-11-10
 tags:
   - тяговый стенд
   - тензодатчик

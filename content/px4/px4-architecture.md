@@ -132,9 +132,9 @@ pxh> listener sensor_combined -n 1
   - Что сделать: включить профиль, повторить полёт.
 
 ## references
-- PX4 Architectural Overview | https://docs.px4.io/v1.17/en/concept/architecture.html | primary | A
-- PX4 uORB Messaging | https://docs.px4.io/v1.17/en/middleware/uorb.html | primary | A
-- PX4 Control Allocation | https://docs.px4.io/v1.17/en/concept/control_allocation.html | primary | A
+- PX4 Architectural Overview | https://docs.px4.io/v1.18/en/concept/architecture.html | primary | A
+- PX4 uORB Messaging | https://docs.px4.io/v1.18/en/middleware/uorb.html | primary | A
+- PX4 Control Allocation | https://docs.px4.io/v1.18/en/concept/control_allocation.html | primary | A
 - PX4-Autopilot msg definitions (GitHub) | https://github.com/PX4/PX4-Autopilot/tree/v1.17.0/msg | primary | A
 
 ## checklist

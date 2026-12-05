@@ -5,6 +5,7 @@ level: L3
 readingTime: 40 min
 firmware: ArduPlane 4.7 (checked against 4.7.3)
 status: published
+added: 2026-11-08
 tags:
   - ArduPlane
   - AUTOTUNE
@@ -18,7 +19,7 @@ related:
 next:
   - ap-safety-fs
 source: content/ardupilot/ap-plane-tuning.md
-source_hash: b08e7939a7c1
+source_hash: 186a5ee5b8df
 ---
 
 ## summary

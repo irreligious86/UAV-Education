@@ -5,6 +5,7 @@ level: L3
 readingTime: 45 мин
 firmware: KiCad 8+ · ArduPilot 4.7 (сверено с 4.7.3) (проверка платы)
 status: published
+added: 2026-11-08
 tags:
   - KiCad
   - печатная плата

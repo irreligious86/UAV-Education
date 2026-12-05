@@ -1,7 +1,7 @@
 ---
 id: px4-rc-tuning
 source: content/px4/px4-rc-tuning.md
-source_hash: 52ab341fafad
+source_hash: cc74ac738043
 title: "PX4: modes on switches, AUX channels and in-flight tuning (RC_MAP_PARAM)"
 level: L2
 readingTime: 55 min
@@ -488,9 +488,9 @@ Typical wrong results and their cause:
 - Knob binding: the parameter is FLOAT, min and max are set, the knob is centered; after the session the binding is removed, `RC_MAP_PARAMn` = 0, the value is written down
 
 ## references
-- PX4 Guide v1.17: Radio Control Setup (Param Tuning Channels) | https://docs.px4.io/v1.17/en/config/radio | primary | A
-- PX4 Guide v1.17: Flight Mode Configuration | https://docs.px4.io/v1.17/en/config/flight_mode | primary | A
-- PX4 Guide v1.17: Finding/Updating Parameters | https://docs.px4.io/v1.17/en/advanced_config/parameters | primary | A
+- PX4 Guide v1.18: Radio Control Setup (Param Tuning Channels) | https://docs.px4.io/v1.18/en/config/radio | primary | A
+- PX4 Guide v1.18: Flight Mode Configuration | https://docs.px4.io/v1.18/en/config/flight_mode | primary | A
+- PX4 Guide v1.18: Finding/Updating Parameters | https://docs.px4.io/v1.18/en/advanced_config/parameters | primary | A
 - PX4-Autopilot v1.18.0: src/modules/rc_update/rc_update.cpp | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/rc_update/rc_update.cpp | primary | A
 - PX4-Autopilot v1.18.0: src/modules/rc_update/params.yaml | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/rc_update/params.yaml | primary | A
 - PX4-Autopilot v1.18.0: src/modules/manual_control/ManualControl.cpp | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/manual_control/ManualControl.cpp | primary | A

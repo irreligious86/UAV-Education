@@ -5,6 +5,7 @@ level: L4
 readingTime: 40 мин
 firmware: ArduCopter 4.5+ (сверено с 4.7.3) · Betaflight 2025.12.5 · PX4 1.18 (сверено с v1.18.0) · Python 3 + NumPy
 status: published
+added: 2026-11-08
 tags:
   - идентификация
   - чирп

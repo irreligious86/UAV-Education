@@ -147,10 +147,10 @@ Step response в Flight Review до и после: перелёт и время 
   - Что сделать: проверить EKF (innovations), снизить `MPC_XY_VEL_P_ACC`, затем `MPC_XY_P`.
 
 ## references
-- PX4 Multicopter PID Tuning Guide (Advanced) | https://docs.px4.io/v1.17/en/config_mc/pid_tuning_guide_multicopter.html | primary | A
-- PX4 Multicopter PID Tuning Guide (Basic) | https://docs.px4.io/v1.17/en/config_mc/pid_tuning_guide_multicopter_basic.html | primary | A
-- PX4 Autotuning (Multicopter) | https://docs.px4.io/v1.17/en/config/autotune_mc.html | primary | A
-- PX4 Control Allocation | https://docs.px4.io/v1.17/en/concept/control_allocation.html | primary | A
+- PX4 Multicopter PID Tuning Guide (Advanced) | https://docs.px4.io/v1.18/en/config_mc/pid_tuning_guide_multicopter.html | primary | A
+- PX4 Multicopter PID Tuning Guide (Basic) | https://docs.px4.io/v1.18/en/config_mc/pid_tuning_guide_multicopter_basic.html | primary | A
+- PX4 Autotuning (Multicopter) | https://docs.px4.io/v1.18/en/config/autotune_mc.html | primary | A
+- PX4 Control Allocation | https://docs.px4.io/v1.18/en/concept/control_allocation.html | primary | A
 
 ## checklist
 - Понимаю каскад position → attitude → rate → allocation

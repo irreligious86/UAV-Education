@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-05T06:12:14+00:00",
- "head": "2535fa3d",
+ "generated_at": "2026-12-05T06:18:16+00:00",
+ "head": "d7d50694",
  "totals": {
   "day": "2026-12-05",
   "date": "2026-12-05T23:59:59Z",
-  "commits": 15,
+  "commits": 18,
   "modules_added": 0,
   "modules_touched": 37,
   "content_lines_added": 61,
@@ -15,7 +15,7 @@
   "modules_total": 176,
   "words_total": 712546,
   "diagrams_total": 383,
-  "commits_total": 442,
+  "commits_total": 445,
   "fc_errors_total": 239,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -339,7 +339,7 @@
   {
    "day": "2026-12-05",
    "date": "2026-12-05T23:59:59Z",
-   "commits": 15,
+   "commits": 18,
    "modules_added": 0,
    "modules_touched": 37,
    "content_lines_added": 61,
@@ -2377,7 +2377,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "betaflight",
    "modules": [
     "bf-cli-automation",
     "bf-failsafe",
@@ -2823,7 +2823,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "betaflight",
    "modules": [
     "bf-filters",
     "link-elrs"
@@ -4306,7 +4306,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "px4",
+   "section": "inav",
    "modules": [
     "inav-gps",
     "inav-intro",
@@ -4438,7 +4438,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "foundation",
    "modules": [
     "comp-esp32",
     "comp-raspberry",
@@ -5058,7 +5058,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "link",
+   "section": "companion",
    "modules": [
     "link-telemetry-radios",
     "mav-multi-vehicle"
@@ -5402,7 +5402,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "betaflight",
    "modules": [
     "bf-blackbox",
     "bf-pid",
@@ -5492,7 +5492,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -5518,7 +5518,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "foundation",
    "modules": [
     "ap-logs",
     "data-python",
@@ -5544,7 +5544,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "foundation",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -5596,7 +5596,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "foundation",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -5649,7 +5649,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "foundation",
    "modules": [
     "comp-intro",
     "eng-systems",
@@ -6586,7 +6586,7 @@
    "diagram_scripts": 0,
    "task_banks": 3,
    "quiz_banks": 4,
-   "section": "electronics",
+   "section": "foundation",
    "modules": [
     "diag-troubleshooting",
     "el-measure",
@@ -6621,7 +6621,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "px4",
+   "section": "math",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -7471,7 +7471,7 @@
    "diagram_scripts": 6,
    "task_banks": 6,
    "quiz_banks": 6,
-   "section": "estimation",
+   "section": "companion",
    "modules": [
     "comp-jetson-nano",
     "nav-indoor",
@@ -7946,7 +7946,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "betaflight",
    "modules": [
     "ap-intro",
     "bf-intro",
@@ -8440,7 +8440,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "estimation",
+   "section": "math",
    "modules": [
     "est-kalman",
     "math-ode-dyn"
@@ -8956,7 +8956,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "electronics",
    "modules": [
     "el-wiring",
     "est-sensors",
@@ -9571,7 +9571,7 @@
    "diagram_scripts": 2,
    "task_banks": 2,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "betaflight",
    "modules": [
     "bf-custom",
     "link-elrs"
@@ -13906,6 +13906,69 @@
    "date": "2026-12-05T05:18:38+00:00",
    "day": "2026-12-05",
    "subject": "Register A-087, tick slot 25, re-plan",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "infra"
+  },
+  {
+   "sha": "2f69dc77",
+   "date": "2026-12-05T06:12:26+00:00",
+   "day": "2026-12-05",
+   "subject": "Audit log: rows for the 153 lessons covered by the lab safety sweeps; two coverage numbers",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "6b93b2a0",
+   "date": "2026-12-05T06:12:32+00:00",
+   "day": "2026-12-05",
+   "subject": "Re-plan: foundation lab safety sweep first",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "infra"
+  },
+  {
+   "sha": "d7d50694",
+   "date": "2026-12-05T06:16:29+00:00",
+   "day": "2026-12-05",
+   "subject": "check_number_parity.py: numbers in RU lines vs their EN translations",
    "modules_touched": 0,
    "content_lines_added": 0,
    "content_lines_removed": 0,

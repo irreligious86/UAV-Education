@@ -19,7 +19,7 @@ related:
 next:
   - mav-sdk
 source: content/companion/mav-component.md
-source_hash: e170d480459b
+source_hash: f3d884ac5682
 ---
 
 ## summary
@@ -119,7 +119,7 @@ Self-check: the lab is done when the `tests/test_component.py` tests pass, SITL 
 - ArduPilot — Rangefinder parameters (RNGFND1_TYPE 10: MAVLink) | https://ardupilot.org/copter/docs/common-rangefinder-landingpage.html | primary | A
 - ArduPilot — AP_RangeFinder (source) | https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_RangeFinder | primary | A
 - MAVLink — c_library_v2 (generated C headers) | https://github.com/mavlink/c_library_v2 | primary | A
-- PX4 — Distance sensors and MAVLink | https://docs.px4.io/v1.17/en/sensor/rangefinders.html | primary | A
+- PX4 — Distance sensors and MAVLink | https://docs.px4.io/v1.18/en/sensor/rangefinders.html | primary | A
 
 ## checklist
 - I know a component's duties: heartbeat, answers, its own parameters, honest degradation

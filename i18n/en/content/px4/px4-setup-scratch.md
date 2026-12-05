@@ -1,12 +1,13 @@
 ---
 id: px4-setup-scratch
 source: content/px4/px4-setup-scratch.md
-source_hash: 5f9dbb0601cb
+source_hash: d8f9e511b480
 title: "PX4 from scratch: Vehicle Setup in QGroundControl"
 level: L2
 readingTime: 55 min
 firmware: PX4 1.18 (checked against the v1.18.0 source; SITL output captured on v1.15.4, SIH)
 status: published
+added: 2026-11-10
 tags:
   - PX4
   - QGroundControl
@@ -260,20 +261,20 @@ Self-check: the lab is done when:
   - What to do: simulate the loss by stopping `MANUAL_CONTROL` (the QGC joystick or a script).
 
 ## references
-- PX4 User Guide v1.17 — Actuator Configuration and Testing | https://docs.px4.io/v1.17/en/config/actuators.html | primary | A
-- PX4 User Guide v1.17 — ESC Calibration | https://docs.px4.io/v1.17/en/advanced_config/esc_calibration.html | primary | A
-- PX4 User Guide v1.17 — Battery Estimation Tuning | https://docs.px4.io/v1.17/en/config/battery.html | primary | A
-- PX4 User Guide v1.17 — Serial Port Configuration | https://docs.px4.io/v1.17/en/peripherals/serial_configuration.html | primary | A
-- PX4 User Guide v1.17 — CRSF Telemetry (TBS Crossfire / ExpressLRS) | https://docs.px4.io/v1.17/en/telemetry/crsf_telemetry.html | primary | A
-- PX4 User Guide v1.17 — DShot ESCs | https://docs.px4.io/v1.17/en/peripherals/dshot.html | primary | A
+- PX4 User Guide v1.18 — Actuator Configuration and Testing | https://docs.px4.io/v1.18/en/config/actuators.html | primary | A
+- PX4 User Guide v1.18 — ESC Calibration | https://docs.px4.io/v1.18/en/advanced_config/esc_calibration.html | primary | A
+- PX4 User Guide v1.18 — Battery Estimation Tuning | https://docs.px4.io/v1.18/en/config/battery.html | primary | A
+- PX4 User Guide v1.18 — Serial Port Configuration | https://docs.px4.io/v1.18/en/peripherals/serial_configuration.html | primary | A
+- PX4 User Guide v1.18 — CRSF Telemetry (TBS Crossfire / ExpressLRS) | https://docs.px4.io/v1.18/en/telemetry/crsf_telemetry.html | primary | A
+- PX4 User Guide v1.18 — DShot ESCs | https://docs.px4.io/v1.18/en/peripherals/dshot.html | primary | A
 - PX4 User Guide v1.15 — Safety Configuration (Failsafes) | https://docs.px4.io/v1.15/en/config/safety.html | primary | A
-- PX4 User Guide v1.17 — System Failure Injection | https://docs.px4.io/v1.17/en/debug/failure_injection.html | primary | A
-- PX4 User Guide v1.17 — Multicopter Auto-Tuning | https://docs.px4.io/v1.17/en/config/autotune_mc.html | primary | A
-- PX4 User Guide v1.17 — Simulation-In-Hardware (SIH) | https://docs.px4.io/v1.17/en/sim_sih/ | primary | A
+- PX4 User Guide v1.18 — System Failure Injection | https://docs.px4.io/v1.18/en/debug/failure_injection.html | primary | A
+- PX4 User Guide v1.18 — Multicopter Auto-Tuning | https://docs.px4.io/v1.18/en/config/autotune_mc.html | primary | A
+- PX4 User Guide v1.18 — Simulation-In-Hardware (SIH) | https://docs.px4.io/v1.18/en/sim_sih/ | primary | A
 - PX4-Autopilot v1.17.0 — analog_battery.cpp (V_DIV, A_PER_V) | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/battery_status/analog_battery.cpp | primary | A
 - PX4-Autopilot v1.17.0 — battery.cpp (state of charge) | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/lib/battery/battery.cpp | primary | A
 - QGroundControl User Guide — Power Setup | https://docs.qgroundcontrol.com/Stable_V4.3/en/qgc-user-guide/setup_view/power.html | primary | A
-- PX4 User Guide v1.17 — Radio Control Systems | https://docs.px4.io/v1.17/en/getting_started/rc_transmitter_receiver.html | primary | B
+- PX4 User Guide v1.18 — Radio Control Systems | https://docs.px4.io/v1.18/en/getting_started/rc_transmitter_receiver.html | primary | B
 
 ## checklist
 - The SITL build works, QGC is connected

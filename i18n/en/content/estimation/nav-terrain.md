@@ -5,6 +5,7 @@ level: L2
 readingTime: 40 min
 firmware: ArduCopter 4.7 (checked against 4.7.3; the lab was captured on 4.6.3) · ArduPlane 4.7 · PX4 1.18 (parameters checked against v1.18.0)
 status: published
+added: 2026-11-14
 tags:
   - terrain following
   - SRTM
@@ -20,7 +21,7 @@ related:
 next:
   - nav-resilience
 source: content/estimation/nav-terrain.md
-source_hash: 01683c419da6
+source_hash: 8959c2f8cc32
 ---
 
 ## summary
@@ -181,7 +182,7 @@ Self-check: the lab is done when (SITL): you have three logs (database, rangefin
 - ArduPilot source — RTL altitude type (`ArduCopter/mode_rtl.cpp`) | https://github.com/ArduPilot/ardupilot/blob/Copter-4.6.3/ArduCopter/mode_rtl.cpp | primary | A
 - ArduPilot source — Copter 4.7 release notes (WPNAV→WP, TERRAIN_OPTIONS, terrain failsafe) | https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/ReleaseNotes.txt | primary | A
 - ArduPilot source — autotest terrain handler and SRTM3 tiles (`Tools/autotest/vehicle_test_suite.py`) | https://github.com/ArduPilot/ardupilot/blob/Copter-4.6.3/Tools/autotest/vehicle_test_suite.py | primary | B
-- PX4 — Terrain Following/Holding (MPC_ALT_MODE) | https://docs.px4.io/v1.17/en/flying/terrain_following_holding.html | primary | A
-- PX4 — Parameter Reference (MPC_ALT_MODE, MPC_HOLD_MAX_XY) | https://docs.px4.io/v1.17/en/advanced_config/parameter_reference.html | primary | A
+- PX4 — Terrain Following/Holding (MPC_ALT_MODE) | https://docs.px4.io/v1.18/en/flying/terrain_following_holding.html | primary | A
+- PX4 — Parameter Reference (MPC_ALT_MODE, MPC_HOLD_MAX_XY) | https://docs.px4.io/v1.18/en/advanced_config/parameter_reference.html | primary | A
 - ArduPilot Terrain Generator — the tile source (JAXA ALOS, SRTM1 30 m / SRTM3 100 m, 0–84° latitude) | https://terrain.ardupilot.org/ | primary | B
 - ArduPilot Lua applet copter_terrain_brake (`libraries/AP_Scripting/applets/copter_terrain_brake.md`) | https://github.com/ArduPilot/ardupilot/blob/Copter-4.6.3/libraries/AP_Scripting/applets/copter_terrain_brake.md | primary | B

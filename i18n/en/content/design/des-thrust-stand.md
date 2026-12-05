@@ -5,6 +5,7 @@ level: L2
 readingTime: 40 min
 firmware: ESP32 (Arduino core 2.x / 3.x), no autopilot
 status: published
+added: 2026-11-10
 tags:
   - thrust stand
   - load cell
@@ -20,7 +21,7 @@ related:
 next:
   - aero-stability
 source: content/design/des-thrust-stand.md
-source_hash: 6d949acee804
+source_hash: b10f694bffc5
 ---
 
 ## summary

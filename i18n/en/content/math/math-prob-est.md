@@ -19,7 +19,7 @@ related:
 next:
   - est-kalman
 source: content/math/math-prob-est.md
-source_hash: c491322974ab
+source_hash: fc26b7f82b92
 ---
 
 ## summary
@@ -123,7 +123,7 @@ Self-check: the lab is done when the gyro datasheet has bias and σ recorded for
 - MIT OCW 6.041 — Probabilistic Systems Analysis | https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/ | secondary | A
 - IEEE Std 952 — Allan variance for gyros (summary in Kalibr wiki) | https://github.com/ethz-asl/kalibr/wiki/IMU-Noise-Model | secondary | A
 - ArduPilot — EKF3 parameters (EK3_*_NSE, gates) | https://ardupilot.org/copter/docs/parameters.html#ek3-parameters | primary | A
-- PX4 — EKF2 tuning and parameters | https://docs.px4.io/v1.17/en/advanced_config/tuning_the_ecl_ekf.html | primary | A
+- PX4 — EKF2 tuning and parameters | https://docs.px4.io/v1.18/en/advanced_config/tuning_the_ecl_ekf.html | primary | A
 
 ## checklist
 - I can estimate a sensor's bias and σ from a recording and know how the σ of the mean depends on N

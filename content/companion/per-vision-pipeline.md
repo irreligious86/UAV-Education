@@ -5,6 +5,7 @@ level: L3
 readingTime: 55 мин
 firmware: ArduCopter 4.7 (сверено с 4.7.3; лабораторная снята на 4.6.3) · PX4 1.18 (параметры сверены с v1.18.0)
 status: published
+added: 2026-11-14
 tags:
   - машинное зрение
   - конвейер

@@ -5,6 +5,7 @@ level: L3
 readingTime: 55 min
 firmware: ArduCopter 4.7 (checked against 4.7.3; lab recorded on 4.6.3) · PX4 1.18 (parameters checked against v1.18.0)
 status: published
+added: 2026-11-14
 tags:
   - machine vision
   - pipeline
@@ -22,7 +23,7 @@ related:
 next:
   - per-tracking
 source: content/companion/per-vision-pipeline.md
-source_hash: 40c63837cdc8
+source_hash: 8d656d5ec426
 ---
 
 ## summary

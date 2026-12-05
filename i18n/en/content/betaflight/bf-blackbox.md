@@ -5,6 +5,7 @@ level: L2
 readingTime: 45 min
 firmware: Betaflight 2025.12 (checked against 2025.12.5)
 status: published
+added: 2026-03-23
 tags:
   - Blackbox
   - logging
@@ -41,7 +42,7 @@ related:
 next:
   - bf-custom
 source: content/betaflight/bf-blackbox.md
-source_hash: 12effd75f938
+source_hash: 67e2735d4e87
 ---
 
 ## summary

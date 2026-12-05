@@ -5,6 +5,7 @@ level: L3
 readingTime: 45 min
 firmware: PX4 1.18 (parameters checked against v1.18.0; allocator code per v1.17.0, the same in 1.15, 1.16 and v1.18.0) · ArduCopter 4.7 (checked against 4.7.3) · Betaflight 2025.12 (checked against 2025.12.5)
 status: published
+added: 2026-11-10
 tags:
   - mixer
   - control allocation
@@ -21,7 +22,7 @@ related:
 next:
   - ctl-sysid
 source: content/design/ctl-allocation.md
-source_hash: b6b0e4684d6b
+source_hash: 4efbfb18a7d1
 ---
 
 ## summary
@@ -329,9 +330,9 @@ Self-check: the lab is done when: (SITL/calculation) the mix columns and the loa
 - I checked the motors without props and compared the hover log with the calculation
 
 ## references
-- PX4 Guide: Control Allocation (Mixing) | https://docs.px4.io/v1.17/en/concept/control_allocation.html | primary | A
-- PX4 Guide: Actuator Configuration and Testing | https://docs.px4.io/v1.17/en/config/actuators.html | primary | A
-- PX4 Guide: System Failure Injection | https://docs.px4.io/v1.17/en/debug/failure_injection.html | primary | A
+- PX4 Guide: Control Allocation (Mixing) | https://docs.px4.io/v1.18/en/concept/control_allocation.html | primary | A
+- PX4 Guide: Actuator Configuration and Testing | https://docs.px4.io/v1.18/en/config/actuators.html | primary | A
+- PX4 Guide: System Failure Injection | https://docs.px4.io/v1.18/en/debug/failure_injection.html | primary | A
 - PX4 source: ActuatorEffectivenessRotors.cpp (v1.17.0) | https://raw.githubusercontent.com/PX4/PX4-Autopilot/v1.17.0/src/modules/control_allocator/VehicleActuatorEffectiveness/ActuatorEffectivenessRotors.cpp | primary | A
 - PX4 source: ControlAllocationSequentialDesaturation.cpp (v1.17.0) | https://raw.githubusercontent.com/PX4/PX4-Autopilot/v1.17.0/src/lib/control_allocation/control_allocation/ControlAllocationSequentialDesaturation.cpp | primary | A
 - PX4 source: control_allocator module.yaml (CA_* parameters, v1.17.0) | https://raw.githubusercontent.com/PX4/PX4-Autopilot/v1.17.0/src/modules/control_allocator/module.yaml | primary | A

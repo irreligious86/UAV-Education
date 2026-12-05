@@ -5,6 +5,7 @@ level: L3
 readingTime: 35 min
 firmware: ArduPilot 4.7 (checked against 4.7.3) · PX4 1.18 (parameters checked against v1.18.0) · MAVLink 2
 status: published
+added: 2026-11-08
 tags:
   - fleet
   - multi-vehicle
@@ -18,7 +19,7 @@ related:
 next:
   - eng-systems
 source: content/companion/mav-multi-vehicle.md
-source_hash: 85734a08c5fd
+source_hash: d98972404f6d
 ---
 
 ## summary
@@ -140,7 +141,7 @@ Self-check: the lab is done when three vehicles are visible with unique sysids a
 - ArduPilot — Copter Follow mode | https://ardupilot.org/copter/docs/follow-mode.html | primary | A
 - ArduPilot — Using SITL (multiple vehicles) | https://ardupilot.org/dev/docs/using-sitl-for-ardupilot-testing.html | primary | A
 - MAVProxy — Multiple vehicles | https://ardupilot.org/mavproxy/docs/getting_started/multi.html | primary | A
-- PX4 — Multi-vehicle simulation | https://docs.px4.io/v1.17/en/sim_gazebo_gz/multi_vehicle_simulation.html | primary | A
+- PX4 — Multi-vehicle simulation | https://docs.px4.io/v1.18/en/sim_gazebo_gz/multi_vehicle_simulation.html | primary | A
 
 ## checklist
 - I assign unique sysids to vehicles and to helper scripts

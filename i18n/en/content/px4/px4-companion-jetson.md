@@ -5,6 +5,7 @@ level: L3
 readingTime: 45 min
 firmware: PX4 1.18 (checked against the v1.17.0 source; v1.18.0 parameter differences noted, link budget from the 1.17.0 topics) · JetPack 7.2.2 (Jetson Linux 39.2.2, Ubuntu 24.04) / JetPack 6.2.x (Ubuntu 22.04)
 status: published
+added: 2026-03-23
 tags:
   - Jetson
   - companion
@@ -18,7 +19,7 @@ related:
 next:
   - per-cv
 source: content/px4/px4-companion-jetson.md
-source_hash: 0e0000d5148f
+source_hash: f30b22d85166
 ---
 
 ## summary
@@ -285,8 +286,8 @@ Self-check: the lab is done when (calculation) your step 0 run gave 92160 B/s an
   - What to do: a separate DC-DC with 1.5× headroom, a capacitor on the input, measure the voltage with an oscilloscope under load.
 
 ## references
-- PX4 — Pixhawk + Companion Computer | https://docs.px4.io/v1.17/en/companion_computer/pixhawk_companion.html | primary | A
-- PX4 — uXRCE-DDS (PX4–ROS 2/DDS bridge) | https://docs.px4.io/v1.17/en/middleware/uxrce_dds.html | primary | A
+- PX4 — Pixhawk + Companion Computer | https://docs.px4.io/v1.18/en/companion_computer/pixhawk_companion.html | primary | A
+- PX4 — uXRCE-DDS (PX4–ROS 2/DDS bridge) | https://docs.px4.io/v1.18/en/middleware/uxrce_dds.html | primary | A
 - PX4-Autopilot v1.17.0 — mavlink module.yaml (MAV_n_CONFIG, MAV_n_MODE, MAV_n_RATE) | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/mavlink/module.yaml | primary | A
 - PX4-Autopilot v1.17.0 — uxrce_dds_client module.yaml (UXRCE_DDS_AG_IP int32 encoding) | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/uxrce_dds_client/module.yaml | primary | A
 - NVIDIA — JetPack SDK / Jetson Linux 39.2.2 (JetPack 7.2.2) | https://developer.nvidia.com/embedded/jetson-linux | primary | A

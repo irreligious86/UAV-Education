@@ -15,7 +15,7 @@ related:
 next:
   - px4-control
 source: content/px4/px4-architecture.md
-source_hash: e0694315e2bb
+source_hash: 6adb8fbcfde1
 ---
 
 ## summary
@@ -134,9 +134,9 @@ Self-check: the lab is done when you measured and wrote down the rates of the fo
   - What to do: enable the profile and fly again.
 
 ## references
-- PX4 Architectural Overview | https://docs.px4.io/v1.17/en/concept/architecture.html | primary | A
-- PX4 uORB Messaging | https://docs.px4.io/v1.17/en/middleware/uorb.html | primary | A
-- PX4 Control Allocation | https://docs.px4.io/v1.17/en/concept/control_allocation.html | primary | A
+- PX4 Architectural Overview | https://docs.px4.io/v1.18/en/concept/architecture.html | primary | A
+- PX4 uORB Messaging | https://docs.px4.io/v1.18/en/middleware/uorb.html | primary | A
+- PX4 Control Allocation | https://docs.px4.io/v1.18/en/concept/control_allocation.html | primary | A
 - PX4-Autopilot msg definitions (GitHub) | https://github.com/PX4/PX4-Autopilot/tree/v1.17.0/msg | primary | A
 
 ## checklist

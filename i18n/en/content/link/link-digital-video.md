@@ -5,6 +5,7 @@ level: L2
 readingTime: 30 min
 firmware: Betaflight 2025.12 (checked against 2025.12.5) · INAV 9.1 (checked against 9.1.0) · ArduPilot 4.5+ (checked against 4.7.3)
 status: published
+added: 2026-11-08
 tags:
   - digital video
   - HD OSD
@@ -18,7 +19,7 @@ related:
 next:
   - ops-field
 source: content/link/link-digital-video.md
-source_hash: bbf0a2ed7067
+source_hash: 2955b35821d0
 ---
 
 ## summary

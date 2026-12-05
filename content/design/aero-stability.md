@@ -5,6 +5,7 @@ level: L3
 readingTime: 45 мин
 firmware: ArduPlane 4.7 (сверено с 4.7.3) · INAV 9.1 (сверено с 9.1.0)
 status: published
+added: 2026-11-10
 tags:
   - центровка
   - нейтральная точка

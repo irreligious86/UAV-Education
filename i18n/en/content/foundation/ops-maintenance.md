@@ -5,6 +5,7 @@ level: L2
 readingTime: 30 min
 firmware: any
 status: published
+added: 2026-11-08
 tags:
   - maintenance
   - reliability
@@ -19,7 +20,7 @@ related:
 next:
   - diag-troubleshooting
 source: content/foundation/ops-maintenance.md
-source_hash: c988bb92baff
+source_hash: 2d9d13921a48
 ---
 
 ## summary

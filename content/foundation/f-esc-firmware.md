@@ -5,6 +5,7 @@ level: L2
 readingTime: 40 мин
 firmware: Betaflight 2025.12 (сверено с 2025.12.5; маяк — по 4.5.3) · ArduPilot 4.5+ · Bluejay 0.21 · AM32 2.22
 status: published
+added: 2026-11-08
 tags:
   - ESC
   - Bluejay

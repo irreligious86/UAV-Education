@@ -5,6 +5,7 @@ level: L2
 readingTime: 60 мин
 firmware: PX4 1.18 (сверено с v1.18.0)
 status: published
+added: 2026-11-18
 tags:
   - PX4
   - failsafe
@@ -347,10 +348,10 @@ RTL_LAND_DELAY   0        CBRK_FLIGHTTERM  121212   COM_DISARM_LAND  2
 ## references
 - PX4 v1.18.0 source — commander/failsafe/failsafe.cpp (условия и действия) | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/commander/failsafe/failsafe.cpp | primary | A
 - PX4 v1.18.0 source — navigator/rtl.cpp (точка возврата, конус) | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/navigator/rtl.cpp | primary | A
-- PX4 User Guide v1.17 — Safety (Failsafe) Configuration | https://docs.px4.io/v1.17/en/config/safety.html | primary | A
-- PX4 User Guide v1.17 — Return Mode | https://docs.px4.io/v1.17/en/flight_modes/return.html | primary | A
-- PX4 User Guide v1.17 — Geofence | https://docs.px4.io/v1.17/en/flying/geofence.html | primary | A
-- PX4 User Guide v1.17 — System Failure Injection | https://docs.px4.io/v1.17/en/debug/failure_injection.html | primary | A
+- PX4 User Guide v1.18 — Safety (Failsafe) Configuration | https://docs.px4.io/v1.18/en/config/safety.html | primary | A
+- PX4 User Guide v1.18 — Return Mode | https://docs.px4.io/v1.18/en/flight_modes/return.html | primary | A
+- PX4 User Guide v1.18 — Geofence | https://docs.px4.io/v1.18/en/flying/geofence.html | primary | A
+- PX4 User Guide v1.18 — System Failure Injection | https://docs.px4.io/v1.18/en/debug/failure_injection.html | primary | A
 
 ## notes
 Формула конуса и поведение мультиротора при `RTL_LAND_DELAY` = 0 взяты из исходников 1.17.0, перепроверены по 1.18.0 (функция переименована в `computeReturnAltitude`, арифметика та же; изменилось умолчание `NAV_ACC_RAD` у мультиротора) и расходятся с текстом страницы Return Mode; при обновлении прошивки сверяй `rtl.cpp` заново. Упражнение — расчёт на бумаге, в симуляторе не прогонялось; значения новых и удалённых в 1.18 параметров (`MAN_OVERRIDE_SPD` = 1, `NAV_ACC_RAD` = 10, `FD_ACT_EN` = 0, `MOTFAIL_*`, отсутствие `COM_KILL_DISARM`, `COM_RC_OVERRIDE`, `LNDMC_TRIG_TIME` и др.) проверены командой `param show` в SITL v1.18.0 (SIH, `sihsim_quadx`).

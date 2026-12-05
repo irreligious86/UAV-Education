@@ -5,6 +5,7 @@ level: L3
 readingTime: 45 мин
 firmware: PX4 1.18 (параметры сверены с v1.18.0; код аллокатора — по v1.17.0, в 1.15, 1.16 и v1.18.0 то же) · ArduCopter 4.7 (сверено с 4.7.3) · Betaflight 2025.12 (сверено с 2025.12.5)
 status: published
+added: 2026-11-10
 tags:
   - миксер
   - control allocation
@@ -327,9 +328,9 @@ motors:set_frame_string("deadcat 7")
 - Проверил моторы без пропов и сверил лог висения с расчётом
 
 ## references
-- PX4 Guide: Control Allocation (Mixing) | https://docs.px4.io/v1.17/en/concept/control_allocation.html | primary | A
-- PX4 Guide: Actuator Configuration and Testing | https://docs.px4.io/v1.17/en/config/actuators.html | primary | A
-- PX4 Guide: System Failure Injection | https://docs.px4.io/v1.17/en/debug/failure_injection.html | primary | A
+- PX4 Guide: Control Allocation (Mixing) | https://docs.px4.io/v1.18/en/concept/control_allocation.html | primary | A
+- PX4 Guide: Actuator Configuration and Testing | https://docs.px4.io/v1.18/en/config/actuators.html | primary | A
+- PX4 Guide: System Failure Injection | https://docs.px4.io/v1.18/en/debug/failure_injection.html | primary | A
 - PX4 source: ActuatorEffectivenessRotors.cpp (v1.17.0) | https://raw.githubusercontent.com/PX4/PX4-Autopilot/v1.17.0/src/modules/control_allocator/VehicleActuatorEffectiveness/ActuatorEffectivenessRotors.cpp | primary | A
 - PX4 source: ControlAllocationSequentialDesaturation.cpp (v1.17.0) | https://raw.githubusercontent.com/PX4/PX4-Autopilot/v1.17.0/src/lib/control_allocation/control_allocation/ControlAllocationSequentialDesaturation.cpp | primary | A
 - PX4 source: control_allocator module.yaml (CA_* parameters, v1.17.0) | https://raw.githubusercontent.com/PX4/PX4-Autopilot/v1.17.0/src/modules/control_allocator/module.yaml | primary | A

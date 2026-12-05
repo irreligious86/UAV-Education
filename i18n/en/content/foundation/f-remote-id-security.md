@@ -5,6 +5,7 @@ level: L3
 readingTime: 35 min
 firmware: ArduPilot 4.7 · PX4 1.18 · MAVLink 2
 status: published
+added: 2026-11-08
 tags:
   - Remote ID
   - security
@@ -19,7 +20,7 @@ related:
 next:
   - mav-component
 source: content/foundation/f-remote-id-security.md
-source_hash: 44fbb56a3073
+source_hash: c60ea4b06818
 ---
 
 ## summary

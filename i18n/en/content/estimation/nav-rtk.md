@@ -22,7 +22,7 @@ related:
 next:
   - per-landing
 source: content/estimation/nav-rtk.md
-source_hash: c68430ba9472
+source_hash: aedf40fdfb6b
 ---
 
 ## summary
@@ -237,8 +237,8 @@ Self-check: the lab is done when (SITL) the script output shows `GPS2_RAW.fix_ty
 - u-blox — ZED-F9H-01B Data sheet (heading rover) | https://content.u-blox.com/sites/default/files/ZED-F9H-01B_DataSheet_UBX-21025012.pdf | primary | A
 - u-blox — ZED-F9P Integration manual (TMODE survey-in, RTCM set, DGNSS timeout) | https://content.u-blox.com/sites/default/files/ZED-F9P_IntegrationManual_UBX-18010802.pdf | primary | A
 - u-blox — ZED-F9P Moving base application note | https://content.u-blox.com/sites/default/files/documents/ZED-F9P-MovingBase_AppNote_UBX-19009093.pdf | primary | A
-- PX4 — RTK GPS heading with dual u-blox F9P | https://docs.px4.io/v1.17/en/gps_compass/u-blox_f9p_heading.html | primary | A
-- PX4 — RTK GPS integration (QGC, GPS_RTCM_DATA, RTCM set) | https://docs.px4.io/v1.17/en/advanced/rtk_gps.html | primary | A
+- PX4 — RTK GPS heading with dual u-blox F9P | https://docs.px4.io/v1.18/en/gps_compass/u-blox_f9p_heading.html | primary | A
+- PX4 — RTK GPS integration (QGC, GPS_RTCM_DATA, RTCM set) | https://docs.px4.io/v1.18/en/advanced/rtk_gps.html | primary | A
 - PX4 source v1.18.0 — `src/drivers/gps/params.yaml`, `src/modules/ekf2/params_gnss.yaml` | https://github.com/PX4/PX4-Autopilot/tree/v1.18.0 | primary | A
 - Mission Planner source — `ConfigSerialInjectGPS.cs`, `ExtLibs/Utilities/ubx_m8p.cs` (survey-in, RTCM rates, GPS_RTCM_DATA fragments) | https://github.com/ArduPilot/MissionPlanner | primary | B
 - RTK2go — community NTRIP caster | http://rtk2go.com/ | secondary | B

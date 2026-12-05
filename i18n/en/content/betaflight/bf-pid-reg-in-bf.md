@@ -5,6 +5,7 @@ level: L2
 readingTime: 40 min
 firmware: Betaflight 2025.12 (checked against 2025.12.5)
 status: published
+added: 2026-03-23
 tags:
   - PID
   - tuning
@@ -29,7 +30,7 @@ related:
 next:
   - bf-cli
 source: content/betaflight/bf-pid-reg-in-bf.md
-source_hash: 4d327d78a89c
+source_hash: da1d90b34b09
 ---
 
 ## summary

@@ -5,6 +5,7 @@ level: L2
 readingTime: 30 min
 firmware: any
 status: published
+added: 2026-11-08
 tags:
   - weather
   - wind
@@ -18,7 +19,7 @@ related:
 next:
   - ops-field
 source: content/foundation/ops-weather.md
-source_hash: 2e2348d14c21
+source_hash: 9d157c599fd9
 ---
 
 ## summary

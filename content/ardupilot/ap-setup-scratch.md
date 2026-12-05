@@ -5,6 +5,7 @@ level: L2
 readingTime: 55 мин
 firmware: ArduCopter 4.7 (сверено с 4.7.3; выводы SITL сняты на Copter-4.6.3)
 status: published
+added: 2026-11-10
 tags:
   - ArduPilot
   - настройка с нуля

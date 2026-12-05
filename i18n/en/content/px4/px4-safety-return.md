@@ -1,12 +1,13 @@
 ---
 id: px4-safety-return
 source: content/px4/px4-safety-return.md
-source_hash: e42f6898d3d6
+source_hash: 7ac311538a37
 title: "PX4: arming, failsafe, Return and geofence, the full matrix"
 level: L2
 readingTime: 60 min
 firmware: PX4 1.18 (checked against v1.18.0)
 status: published
+added: 2026-11-18
 tags:
   - PX4
   - failsafe
@@ -349,10 +350,10 @@ Self-check: the lab is done when:
 ## references
 - PX4 v1.18.0 source, commander/failsafe/failsafe.cpp (conditions and actions) | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/commander/failsafe/failsafe.cpp | primary | A
 - PX4 v1.18.0 source, navigator/rtl.cpp (return point, cone) | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/navigator/rtl.cpp | primary | A
-- PX4 User Guide v1.17 — Safety (Failsafe) Configuration | https://docs.px4.io/v1.17/en/config/safety.html | primary | A
-- PX4 User Guide v1.17 — Return Mode | https://docs.px4.io/v1.17/en/flight_modes/return.html | primary | A
-- PX4 User Guide v1.17 — Geofence | https://docs.px4.io/v1.17/en/flying/geofence.html | primary | A
-- PX4 User Guide v1.17 — System Failure Injection | https://docs.px4.io/v1.17/en/debug/failure_injection.html | primary | A
+- PX4 User Guide v1.18 — Safety (Failsafe) Configuration | https://docs.px4.io/v1.18/en/config/safety.html | primary | A
+- PX4 User Guide v1.18 — Return Mode | https://docs.px4.io/v1.18/en/flight_modes/return.html | primary | A
+- PX4 User Guide v1.18 — Geofence | https://docs.px4.io/v1.18/en/flying/geofence.html | primary | A
+- PX4 User Guide v1.18 — System Failure Injection | https://docs.px4.io/v1.18/en/debug/failure_injection.html | primary | A
 
 ## notes
 The cone formula and the multirotor behavior with `RTL_LAND_DELAY` = 0 were taken from the 1.17.0 source, rechecked against 1.18.0 (the function was renamed to `computeReturnAltitude`, the arithmetic is the same; the multirotor `NAV_ACC_RAD` default changed), and they disagree with the text of the Return Mode page; when you update the firmware, check `rtl.cpp` again. The exercise is a paper calculation and was not run in a simulator; the values of the parameters new in and removed in 1.18 (`MAN_OVERRIDE_SPD` = 1, `NAV_ACC_RAD` = 10, `FD_ACT_EN` = 0, `MOTFAIL_*`, the absence of `COM_KILL_DISARM`, `COM_RC_OVERRIDE`, `LNDMC_TRIG_TIME` and others) were checked with `param show` in SITL v1.18.0 (SIH, `sihsim_quadx`).

@@ -5,6 +5,7 @@ level: L3
 readingTime: 45 min
 firmware: KiCad 8+ · ArduPilot 4.7 (checked against 4.7.3) (board testing)
 status: published
+added: 2026-11-08
 tags:
   - KiCad
   - PCB
@@ -18,7 +19,7 @@ related:
 next:
   - ap-heavy
 source: content/electronics/el-kicad.md
-source_hash: dd563299c1f5
+source_hash: 5b3bec46fb85
 ---
 
 ## summary

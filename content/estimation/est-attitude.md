@@ -403,7 +403,7 @@ def mahony(gyro, acc, dt, kp=0.5, ki=0.01):
 - PX4 v1.18.0 — `attitude_estimator_q_params.yaml` (ATT_EN, веса) | https://raw.githubusercontent.com/PX4/PX4-Autopilot/v1.18.0/src/modules/attitude_estimator_q/attitude_estimator_q_params.yaml | primary | A
 - INAV 9.1.0 — `src/main/fc/settings.yaml` (ahrs_dcm_kp/ki, ahrs_acc_ignore_rate) | https://raw.githubusercontent.com/iNavFlight/inav/9.1.0/src/main/fc/settings.yaml | primary | A
 - ArduPilot — EKF (Extended Kalman Filter) overview | https://ardupilot.org/copter/docs/common-apm-navigation-extended-kalman-filter-overview.html | primary | A
-- PX4 — Using the ECL EKF (attitude/state estimation) | https://docs.px4.io/v1.17/en/advanced_config/tuning_the_ecl_ekf.html | primary | A
+- PX4 — Using the ECL EKF (attitude/state estimation) | https://docs.px4.io/v1.18/en/advanced_config/tuning_the_ecl_ekf.html | primary | A
 - Mahony et al., "Nonlinear Complementary Filters on the Special Orthogonal Group" (IEEE TAC 2008) — исходник алгоритма | https://hal.archives-ouvertes.fr/hal-00488376 | primary | A
 - `ahrs` 0.4.0 (Python) — реализации Mahony и Madgwick с формулами, β = √(3/4)·ω̄_β | https://pypi.org/project/AHRS/ | secondary | B
 

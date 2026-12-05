@@ -5,6 +5,7 @@ level: L3
 readingTime: 40 min
 firmware: ArduPilot 4.5+ (checked against 4.7.3) · PX4 1.15+ (checked against v1.18.0) · Gazebo Harmonic · ardupilot_gazebo (checked against f116b03, October 2026) · ROS 2 Jazzy
 status: published
+added: 2026-11-08
 tags:
   - Gazebo
   - simulation
@@ -18,7 +19,7 @@ related:
 next:
   - per-cv
 source: content/tools/tools-gazebo.md
-source_hash: 45ccdb13cd66
+source_hash: 42728bdd634e
 ---
 
 ## summary
@@ -142,7 +143,7 @@ Self-check: the lab is done when Iris takes off in Gazebo to 10 m from MAVProxy 
 ## references
 - ArduPilot — ardupilot_gazebo plugin (README) | https://github.com/ArduPilot/ardupilot_gazebo | primary | A
 - ArduPilot — Using SITL with Gazebo | https://ardupilot.org/dev/docs/sitl-with-gazebo.html | primary | A
-- PX4 — Gazebo simulation | https://docs.px4.io/v1.17/en/sim_gazebo_gz/ | primary | A
+- PX4 — Gazebo simulation | https://docs.px4.io/v1.18/en/sim_gazebo_gz/ | primary | A
 - Gazebo — documentation (Harmonic) | https://gazebosim.org/docs/harmonic/getstarted/ | primary | A
 - ros_gz — ROS 2 ↔ Gazebo bridge | https://github.com/gazebosim/ros_gz | primary | A
 

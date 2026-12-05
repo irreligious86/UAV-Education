@@ -19,7 +19,7 @@ related:
 next:
   - ros2-from-ros1
 source: content/ros2/ros2-nav.md
-source_hash: 57e94befd03e
+source_hash: 6a74ea217efe
 ---
 
 ## summary
@@ -325,7 +325,7 @@ Self-check: the lab is done when (computation and SITL) your planner test passes
 ## references
 - ArduPilot — Object avoidance (BendyRuler, Dijkstra) | https://ardupilot.org/copter/docs/common-object-avoidance-landing-page.html | primary | A
 - ArduPilot 4.7.2 — AC_Avoidance (AC_Avoid, AP_OAPathPlanner, AP_OABendyRuler, AP_OADijkstra) | https://github.com/ArduPilot/ardupilot/tree/Copter-4.7.2/libraries/AC_Avoidance | primary | A
-- PX4 — Collision prevention | https://docs.px4.io/v1.17/en/computer_vision/collision_prevention.html | primary | A
+- PX4 — Collision prevention | https://docs.px4.io/v1.18/en/computer_vision/collision_prevention.html | primary | A
 - PX4 v1.17.0 — collisionprevention_params.c | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/lib/collision_prevention/collisionprevention_params.c | primary | A
 - Nav2 documentation | https://docs.nav2.org/ | primary | A
 - navigation2 — README (list of `nav2_*` packages) | https://github.com/ros-navigation/navigation2 | primary | A

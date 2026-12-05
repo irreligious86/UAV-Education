@@ -1,7 +1,7 @@
 ---
 id: px4-camera-gimbal
 source: content/px4/px4-camera-gimbal.md
-source_hash: 4491e496b582
+source_hash: d15d0676b923
 title: "PX4: gimbal, camera trigger and geotags"
 level: L2
 readingTime: 55 min
@@ -508,8 +508,8 @@ Typical wrong answers and their cause:
 - I remember that on RTL and Land the gimbal goes to neutral and the trigger is paused.
 
 ## references
-- PX4 Guide v1.17: Gimbal Configuration | https://docs.px4.io/v1.17/en/advanced/gimbal_control | primary | A
-- PX4 Guide v1.17: Cameras Connected to Flight Controller Outputs | https://docs.px4.io/v1.17/en/camera/fc_connected_camera | primary | A
+- PX4 Guide v1.18: Gimbal Configuration | https://docs.px4.io/v1.18/en/advanced/gimbal_control | primary | A
+- PX4 Guide v1.18: Cameras Connected to Flight Controller Outputs | https://docs.px4.io/v1.18/en/camera/fc_connected_camera | primary | A
 - PX4-Autopilot v1.18.0: src/modules/gimbal/gimbal_params.yaml | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/gimbal/gimbal_params.yaml | primary | A
 - PX4-Autopilot v1.18.0: src/modules/gimbal/output.cpp | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/gimbal/output.cpp | primary | A
 - PX4-Autopilot v1.18.0: src/modules/gimbal/output_rc.cpp | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/gimbal/output_rc.cpp | primary | A

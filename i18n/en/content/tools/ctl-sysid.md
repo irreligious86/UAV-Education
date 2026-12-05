@@ -5,6 +5,7 @@ level: L4
 readingTime: 40 min
 firmware: ArduCopter 4.5+ (checked against 4.7.3) · Betaflight 2025.12.5 · PX4 1.18 (checked against v1.18.0) · Python 3 + NumPy
 status: published
+added: 2026-11-08
 tags:
   - identification
   - chirp
@@ -18,7 +19,7 @@ related:
 next:
   - ap-tuning
 source: content/tools/ctl-sysid.md
-source_hash: 655f31299f2d
+source_hash: 1dbddbda8f3f
 ---
 
 ## summary

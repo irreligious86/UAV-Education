@@ -122,7 +122,7 @@ ArduPilot SITL: `ATC_ANG_RLL_P` поднять с 4.5 до 15 (намеренн�
 
 ## references
 - ArduPilot — Tuning Process Instructions (rate → angle, filters first) | https://ardupilot.org/copter/docs/tuning-process-instructions.html | primary | A
-- PX4 — Multicopter PID Tuning Guide (cascaded controllers) | https://docs.px4.io/v1.17/en/config_mc/pid_tuning_guide_multicopter.html | primary | A
+- PX4 — Multicopter PID Tuning Guide (cascaded controllers) | https://docs.px4.io/v1.18/en/config_mc/pid_tuning_guide_multicopter.html | primary | A
 - Betaflight — PID Tuning Guide | https://betaflight.com/docs/wiki/guides/current/PID-Tuning-Guide | primary | A
 
 ## checklist

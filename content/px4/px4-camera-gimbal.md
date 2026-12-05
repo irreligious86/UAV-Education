@@ -506,8 +506,8 @@ CAM_CAP_FBACK      0
 - Помню, что на RTL и Land подвес уходит в нейтраль, а триггер ставится на паузу.
 
 ## references
-- PX4 Guide v1.17: Gimbal Configuration | https://docs.px4.io/v1.17/en/advanced/gimbal_control | primary | A
-- PX4 Guide v1.17: Cameras Connected to Flight Controller Outputs | https://docs.px4.io/v1.17/en/camera/fc_connected_camera | primary | A
+- PX4 Guide v1.18: Gimbal Configuration | https://docs.px4.io/v1.18/en/advanced/gimbal_control | primary | A
+- PX4 Guide v1.18: Cameras Connected to Flight Controller Outputs | https://docs.px4.io/v1.18/en/camera/fc_connected_camera | primary | A
 - PX4-Autopilot v1.18.0: src/modules/gimbal/gimbal_params.yaml | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/gimbal/gimbal_params.yaml | primary | A
 - PX4-Autopilot v1.18.0: src/modules/gimbal/output.cpp | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/gimbal/output.cpp | primary | A
 - PX4-Autopilot v1.18.0: src/modules/gimbal/output_rc.cpp | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/gimbal/output_rc.cpp | primary | A

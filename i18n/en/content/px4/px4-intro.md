@@ -15,7 +15,7 @@ related:
 next:
   - px4-architecture
 source: content/px4/px4-intro.md
-source_hash: 14c1abf99254
+source_hash: 48f6ed425f23
 ---
 
 ## summary
@@ -287,8 +287,8 @@ Self-check: the lab is done when SITL `gz_x500` is running and QGC connected on 
   - What to do: the "Frame and vibration" module, dampers, balancing.
 
 ## references
-- PX4 User Guide — Flight Modes (Multicopter) | https://docs.px4.io/v1.17/en/flight_modes_mc/index.html | primary | A
-- PX4 User Guide — Simulation | https://docs.px4.io/v1.17/en/simulation/ | primary | A
+- PX4 User Guide — Flight Modes (Multicopter) | https://docs.px4.io/v1.18/en/flight_modes_mc/index.html | primary | A
+- PX4 User Guide — Simulation | https://docs.px4.io/v1.18/en/simulation/ | primary | A
 - PX4-Autopilot — source code (GitHub) | https://github.com/PX4/PX4-Autopilot | primary | A
 - PX4-Autopilot v1.18.0: docs/en/releases/1.18.md (release notes, Upgrade Guide) | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/docs/en/releases/1.18.md | primary | A
 - PX4-Autopilot v1.18.0: Tools/migrate_param_file.py (translating .params 1.17 → 1.18) | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/Tools/migrate_param_file.py | primary | A

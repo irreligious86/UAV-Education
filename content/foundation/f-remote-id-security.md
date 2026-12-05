@@ -5,6 +5,7 @@ level: L3
 readingTime: 35 мин
 firmware: ArduPilot 4.7 · PX4 1.18 · MAVLink 2
 status: published
+added: 2026-11-08
 tags:
   - Remote ID
   - безопасность

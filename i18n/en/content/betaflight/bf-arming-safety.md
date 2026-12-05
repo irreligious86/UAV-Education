@@ -5,6 +5,7 @@ level: L2
 readingTime: 45 min
 firmware: Betaflight 2025.12 (checked against 2025.12.5); the lab was captured on the 4.5.x sources (branch 4.5-maintenance, 7dcc851; version.h 4.5.6, the latest release is 4.5.5)
 status: published
+added: 2026-11-14
 tags:
   - Betaflight
   - arming
@@ -26,7 +27,7 @@ related:
 next:
   - bf-filters
 source: content/betaflight/bf-arming-safety.md
-source_hash: 2d09bafafab8
+source_hash: 9fa81b5179cd
 ---
 
 ## summary

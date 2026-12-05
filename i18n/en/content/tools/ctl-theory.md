@@ -19,7 +19,7 @@ related:
 next:
   - bf-pid
 source: content/tools/ctl-theory.md
-source_hash: 2964dcc50e37
+source_hash: f6e3a566ba9f
 ---
 
 ## summary
@@ -124,7 +124,7 @@ Self-check: the lab is done when P_max and the oscillation frequency are found i
 
 ## references
 - ArduPilot — Tuning Process Instructions (rate → angle, filters first) | https://ardupilot.org/copter/docs/tuning-process-instructions.html | primary | A
-- PX4 — Multicopter PID Tuning Guide (cascaded controllers) | https://docs.px4.io/v1.17/en/config_mc/pid_tuning_guide_multicopter.html | primary | A
+- PX4 — Multicopter PID Tuning Guide (cascaded controllers) | https://docs.px4.io/v1.18/en/config_mc/pid_tuning_guide_multicopter.html | primary | A
 - Betaflight — PID Tuning Guide | https://betaflight.com/docs/wiki/guides/current/PID-Tuning-Guide | primary | A
 
 ## checklist

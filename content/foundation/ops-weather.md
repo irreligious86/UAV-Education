@@ -5,6 +5,7 @@ level: L2
 readingTime: 30 мин
 firmware: любая
 status: published
+added: 2026-11-08
 tags:
   - погода
   - ветер

@@ -5,6 +5,7 @@ level: L2
 readingTime: 30 min
 firmware: ArduPilot 4.5+ (checked against 4.7.3) · PX4 1.18 (parameters checked against v1.18.0) · SiK 2.x
 status: published
+added: 2026-11-08
 tags:
   - telemetry
   - SiK
@@ -18,7 +19,7 @@ related:
 next:
   - mav-routing
 source: content/link/link-telemetry-radios.md
-source_hash: 6e1b528795dc
+source_hash: 32eef33ae4a0
 ---
 
 ## summary

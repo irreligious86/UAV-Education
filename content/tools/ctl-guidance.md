@@ -5,6 +5,7 @@ level: L3
 readingTime: 40 мин
 firmware: ArduPilot 4.5+ (сверено с 4.7.3) · PX4 1.15+ (сверено с v1.18.0) · Python 3
 status: published
+added: 2026-11-08
 tags:
   - наведение
   - траектории
@@ -137,7 +138,7 @@ ArduCopter SITL, квадратная миссия 50×50 м. Два прого�
 - ArduPilot — AP_L1_Control (source) | https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_L1_Control/AP_L1_Control.cpp | primary | A
 - Mellinger, Kumar — Minimum snap trajectory generation and control for quadrotors (ICRA 2011) | https://doi.org/10.1109/ICRA.2011.5980409 | primary | A
 - ArduPilot — SCurves (source) | https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Math/SCurve.cpp | primary | A
-- PX4 — Fixed-wing position tuning (NPFG) | https://docs.px4.io/v1.17/en/config_fw/position_tuning_guide_fixedwing.html | primary | B
+- PX4 — Fixed-wing position tuning (NPFG) | https://docs.px4.io/v1.18/en/config_fw/position_tuning_guide_fixedwing.html | primary | B
 
 ## checklist
 - Различаю путь, траекторию и наведение; следование пути и слежение за траекторией

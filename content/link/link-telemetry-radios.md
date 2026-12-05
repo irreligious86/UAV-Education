@@ -5,6 +5,7 @@ level: L2
 readingTime: 30 мин
 firmware: ArduPilot 4.5+ · PX4 1.18 (параметры сверены с v1.18.0) · SiK 2.x
 status: published
+added: 2026-11-08
 tags:
   - телеметрия
   - SiK

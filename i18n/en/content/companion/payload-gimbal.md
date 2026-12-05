@@ -5,6 +5,7 @@ level: L3
 readingTime: 35 min
 firmware: ArduPilot 4.7 (checked against 4.7.3) · PX4 1.18 (checked against v1.18.0)
 status: published
+added: 2026-11-08
 tags:
   - mount
   - gimbal
@@ -19,7 +20,7 @@ related:
 next:
   - per-mapping
 source: content/companion/payload-gimbal.md
-source_hash: 30dd36339884
+source_hash: c5085be426c0
 ---
 
 ## summary

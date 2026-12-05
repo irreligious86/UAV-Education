@@ -5,6 +5,7 @@ level: L3
 readingTime: 45 min
 firmware: ArduPlane 4.7 (checked against 4.7.3) · INAV 9.1 (checked against 9.1.0)
 status: published
+added: 2026-11-10
 tags:
   - CG
   - neutral point
@@ -20,7 +21,7 @@ related:
 next:
   - ap-plane-tuning
 source: content/design/aero-stability.md
-source_hash: 3436ccbdfec0
+source_hash: 5209facfd590
 ---
 
 ## summary

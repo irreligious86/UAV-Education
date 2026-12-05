@@ -5,6 +5,7 @@ level: L3
 readingTime: 50 мин
 firmware: ArduCopter 4.7 (сверено с 4.7.3; лабораторная снята на 4.6.3) · PX4 1.18 (параметры сверены с v1.18.0)
 status: published
+added: 2026-11-14
 tags:
   - ExternalNav
   - оптический поток
@@ -292,7 +293,7 @@ t=100.0  truth N +435.44 E -480.68   XKF1 PN -481.69 PE +436.38
 - ArduPilot Copter — Vicon Positioning System (GPS_INPUT, GPS1_TYPE 14) | https://ardupilot.org/copter/docs/common-vicon-for-nongps-navigation.html | primary | A
 - ArduPilot Copter — Pozyx / Nooploop Beacons (BCN_*, раскладка якорей) | https://ardupilot.org/copter/docs/common-nooploop.html | primary | A
 - PX4 source — параметры EKF2 v1.18.0 (`src/modules/ekf2/module.yaml`, `params_external_vision.yaml`, `params_optical_flow.yaml`) | https://github.com/PX4/PX4-Autopilot/tree/v1.18.0/src/modules/ekf2 | primary | A
-- PX4 Guide — Using Vision or Motion Capture Systems for Position Estimation | https://docs.px4.io/v1.17/en/ros/external_position_estimation.html | primary | A
+- PX4 Guide — Using Vision or Motion Capture Systems for Position Estimation | https://docs.px4.io/v1.18/en/ros/external_position_estimation.html | primary | A
 - MAVLink common.xml — VISION_POSITION_ESTIMATE (102), SET_GPS_GLOBAL_ORIGIN (48), reset_counter | https://github.com/mavlink/mavlink/blob/master/message_definitions/v1.0/common.xml | primary | A
 
 ## notes

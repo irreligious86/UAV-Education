@@ -27,7 +27,7 @@ related:
 next:
   - px4-hardware-peripherals
 source: content/px4/px4-console-params.md
-source_hash: 8415e35e81da
+source_hash: 0b5c1883b0ea
 ---
 
 ## summary
@@ -440,11 +440,11 @@ The hardware criteria in the previous paragraph are not part of this self-check;
 - PX4-Autopilot v1.17.0: src/drivers/cdcacm_autostart/cdcacm_autostart.cpp (SYS_USB_AUTO) | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/drivers/cdcacm_autostart/cdcacm_autostart.cpp | primary | A
 - PX4-Autopilot v1.17.0: Tools/mavlink_shell.py | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/Tools/mavlink_shell.py | primary | A
 - QGroundControl Stable_V5.0: src/FactSystem/ParameterManager.cc (.params format, resets) | https://github.com/mavlink/qgroundcontrol/blob/Stable_V5.0/src/FactSystem/ParameterManager.cc | primary | A
-- PX4 Guide v1.17: PX4 Consoles/Shells | https://docs.px4.io/v1.17/en/debug/consoles | primary | A
-- PX4 Guide v1.17: MAVLink Shell | https://docs.px4.io/v1.17/en/debug/mavlink_shell | primary | A
-- PX4 Guide v1.17: System Startup (config.txt, extras.txt) | https://docs.px4.io/v1.17/en/concept/system_startup | primary | A
-- PX4 Guide v1.17: PX4 SD Card Layout | https://docs.px4.io/v1.17/en/concept/sd_card_layout | primary | A
-- PX4 Guide v1.17: Finding/Updating Parameters | https://docs.px4.io/v1.17/en/advanced_config/parameters | primary | A
+- PX4 Guide v1.18: PX4 Consoles/Shells | https://docs.px4.io/v1.18/en/debug/consoles | primary | A
+- PX4 Guide v1.18: MAVLink Shell | https://docs.px4.io/v1.18/en/debug/mavlink_shell | primary | A
+- PX4 Guide v1.18: System Startup (config.txt, extras.txt) | https://docs.px4.io/v1.18/en/concept/system_startup | primary | A
+- PX4 Guide v1.18: PX4 SD Card Layout | https://docs.px4.io/v1.18/en/concept/sd_card_layout | primary | A
+- PX4 Guide v1.18: Finding/Updating Parameters | https://docs.px4.io/v1.18/en/advanced_config/parameters | primary | A
 
 ## notes
 The firmware was not built or run in this pass: command behavior and output strings come from reading the source of the v1.17.0, v1.16.2 and v1.15.4 tags, and QGC behavior from `ParameterManager.cc` on the Stable_V5.0 branch (rechecked against that source for the English edition, commit b21fa4f: "Reset all to firmware's defaults" sends `MAV_CMD_PREFLIGHT_STORAGE` with param1 = 2, "Reset to vehicle's configuration defaults" writes `SYS_AUTOCONFIG` = 2; the System Id rule was not rechecked; the firmware side, `MAV_CMD_PREFLIGHT_STORAGE` and `SYS_AUTOCONFIG` in `rcS`, was checked). The docs.px4.io pages were read from the `docs/en` directory of the v1.17.0 tag. Not verified by running: the wording of the QGC reboot reminder; that the `Preflight Fail: …` lines reach `dmesg` on a given board (the buffer is enabled on fmu-v6x and fmu-v6c by the `BOARD_ENABLE_CONSOLE_BUFFER` macro). Per the `param_value_is_default()` code, a float parameter written below its default is printed with a space instead of `+`, although the value is saved; the training list in step 1 has no such lines. The `rcS` line numbers and build contents refer to 1.17.0 and the px4/fmu-v6x and px4/sitl boards; for your own board, look at its `default.px4board`.

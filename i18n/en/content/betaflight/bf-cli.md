@@ -5,6 +5,7 @@ level: L3
 readingTime: 45 min
 firmware: Betaflight 2025.12 (checked against 2025.12.5)
 status: published
+added: 2026-03-23
 tags:
   - CLI
   - resource
@@ -34,7 +35,7 @@ related:
 next:
   - bf-custom
 source: content/betaflight/bf-cli.md
-source_hash: 65943465b575
+source_hash: 9a009f678977
 ---
 
 ## summary

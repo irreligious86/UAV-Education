@@ -5,6 +5,7 @@ level: L3
 readingTime: 35 мин
 firmware: ArduPilot 4.7 (сверено с 4.7.3) · PX4 1.18 (параметры сверены с v1.18.0)
 status: published
+added: 2026-11-08
 tags:
   - DroneCAN
   - CAN

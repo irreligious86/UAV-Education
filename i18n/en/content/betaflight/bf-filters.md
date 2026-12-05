@@ -5,6 +5,7 @@ level: L2
 readingTime: 50 min
 firmware: Betaflight 2025.12 (checked against 2025.12.5)
 status: published
+added: 2026-03-23
 tags:
   - filters
   - Blackbox
@@ -35,7 +36,7 @@ related:
 next:
   - bf-rpm-filter
 source: content/betaflight/bf-filters.md
-source_hash: 9cf74333cc3c
+source_hash: 812712b7de1e
 ---
 
 ## summary

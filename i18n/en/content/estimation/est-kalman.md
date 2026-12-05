@@ -18,7 +18,7 @@ related:
 next:
   - est-gnss
 source: content/estimation/est-kalman.md
-source_hash: a286551774ec
+source_hash: 3c018ad02361
 ---
 
 ## summary
@@ -219,7 +219,7 @@ Take an ArduPilot log: `XKF4.SH` (the normalized height innovation) and `XKF3.IP
 ## references
 - ArduPilot — EKF overview and lanes | https://ardupilot.org/copter/docs/common-apm-navigation-extended-kalman-filter-overview.html | primary | A
 - ArduPilot — EKF3 source (AP_NavEKF3, state vector and fusion) | https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_NavEKF3 | primary | A
-- PX4 — ECL EKF tuning (innovations, gates, noise parameters) | https://docs.px4.io/v1.17/en/advanced_config/tuning_the_ecl_ekf.html | primary | A
+- PX4 — ECL EKF tuning (innovations, gates, noise parameters) | https://docs.px4.io/v1.18/en/advanced_config/tuning_the_ecl_ekf.html | primary | A
 - R. E. Kalman — A New Approach to Linear Filtering and Prediction Problems, Trans. ASME J. Basic Engineering 82(1):35–45, 1960 | https://doi.org/10.1115/1.3662552 | primary | A
 - Welch, Bishop — An Introduction to the Kalman Filter (UNC TR 95-041) | https://www.cs.unc.edu/~welch/media/pdf/kalman_intro.pdf | secondary | A
 - R. Labbe — Kalman and Bayesian Filters in Python (open book, notebooks) | https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python | secondary | A

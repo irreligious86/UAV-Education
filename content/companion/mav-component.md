@@ -117,7 +117,7 @@ python -m pytest -q tests/test_component.py
 - ArduPilot — Rangefinder parameters (RNGFND1_TYPE 10: MAVLink) | https://ardupilot.org/copter/docs/common-rangefinder-landingpage.html | primary | A
 - ArduPilot — AP_RangeFinder (source) | https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_RangeFinder | primary | A
 - MAVLink — c_library_v2 (generated C headers) | https://github.com/mavlink/c_library_v2 | primary | A
-- PX4 — Distance sensors and MAVLink | https://docs.px4.io/v1.17/en/sensor/rangefinders.html | primary | A
+- PX4 — Distance sensors and MAVLink | https://docs.px4.io/v1.18/en/sensor/rangefinders.html | primary | A
 
 ## checklist
 - Знаю обязанности компонента: heartbeat, ответы, свои параметры, честная деградация

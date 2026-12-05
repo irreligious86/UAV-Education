@@ -5,6 +5,7 @@ level: L2
 readingTime: 40 min
 firmware: Betaflight 2025.12 (checked against 2025.12.5; beacon — per 4.5.3) · ArduPilot 4.5+ · Bluejay 0.21 · AM32 2.22
 status: published
+added: 2026-11-08
 tags:
   - ESC
   - Bluejay
@@ -19,7 +20,7 @@ related:
 next:
   - bf-rpm-filter
 source: content/foundation/f-esc-firmware.md
-source_hash: e46c9890d4fc
+source_hash: e8164d1f97ad
 ---
 
 ## summary

@@ -5,6 +5,7 @@ level: L3
 readingTime: 40 мин
 firmware: ArduPlane 4.7 (сверено с 4.7.3)
 status: published
+added: 2026-11-08
 tags:
   - ArduPlane
   - AUTOTUNE

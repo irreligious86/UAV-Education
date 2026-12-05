@@ -5,6 +5,7 @@ level: L2
 readingTime: 65 min
 firmware: ArduPlane 4.7 (checked against 4.7.3)
 status: published
+added: 2026-11-19
 tags:
   - ArduPilot
   - ArduPlane
@@ -28,7 +29,7 @@ related:
 next:
   - ap-plane-tuning
 source: content/ardupilot/ap-setup-plane.md
-source_hash: bf34c13a480e
+source_hash: ffe615c54a47
 ---
 
 ## summary

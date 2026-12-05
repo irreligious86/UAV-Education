@@ -5,6 +5,7 @@ level: L2
 readingTime: 40 мин
 firmware: ArduCopter 4.7 (сверено с 4.7.3; лабораторная снята на 4.6.3) · ArduPlane 4.7 · PX4 1.18 (параметры сверены с v1.18.0)
 status: published
+added: 2026-11-14
 tags:
   - terrain following
   - SRTM
@@ -179,7 +180,7 @@ t=296.0 MODE Mode 6 Rsn 11                                # RTL, причина 
 - ArduPilot source — RTL altitude type (`ArduCopter/mode_rtl.cpp`) | https://github.com/ArduPilot/ardupilot/blob/Copter-4.6.3/ArduCopter/mode_rtl.cpp | primary | A
 - ArduPilot source — Copter 4.7 release notes (WPNAV→WP, TERRAIN_OPTIONS, terrain failsafe) | https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/ReleaseNotes.txt | primary | A
 - ArduPilot source — autotest terrain handler and SRTM3 tiles (`Tools/autotest/vehicle_test_suite.py`) | https://github.com/ArduPilot/ardupilot/blob/Copter-4.6.3/Tools/autotest/vehicle_test_suite.py | primary | B
-- PX4 — Terrain Following/Holding (MPC_ALT_MODE) | https://docs.px4.io/v1.17/en/flying/terrain_following_holding.html | primary | A
-- PX4 — Parameter Reference (MPC_ALT_MODE, MPC_HOLD_MAX_XY) | https://docs.px4.io/v1.17/en/advanced_config/parameter_reference.html | primary | A
+- PX4 — Terrain Following/Holding (MPC_ALT_MODE) | https://docs.px4.io/v1.18/en/flying/terrain_following_holding.html | primary | A
+- PX4 — Parameter Reference (MPC_ALT_MODE, MPC_HOLD_MAX_XY) | https://docs.px4.io/v1.18/en/advanced_config/parameter_reference.html | primary | A
 - ArduPilot Terrain Generator — источник тайлов (JAXA ALOS, SRTM1 30 м / SRTM3 100 м, 0–84° широты) | https://terrain.ardupilot.org/ | primary | B
 - ArduPilot Lua applet copter_terrain_brake (`libraries/AP_Scripting/applets/copter_terrain_brake.md`) | https://github.com/ArduPilot/ardupilot/blob/Copter-4.6.3/libraries/AP_Scripting/applets/copter_terrain_brake.md | primary | B

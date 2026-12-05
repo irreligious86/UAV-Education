@@ -5,6 +5,7 @@ level: L3
 readingTime: 35 min
 firmware: ArduPilot 4.7 (checked against 4.7.3) · PX4 1.18 (parameters checked against v1.18.0)
 status: published
+added: 2026-11-08
 tags:
   - DroneCAN
   - CAN
@@ -18,7 +19,7 @@ related:
 next:
   - el-redundancy
 source: content/electronics/el-dronecan.md
-source_hash: 8da2a2b5d398
+source_hash: d6b9657ff131
 ---
 
 ## summary

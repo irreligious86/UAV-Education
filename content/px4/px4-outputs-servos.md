@@ -397,12 +397,12 @@ PWM_AUX_FAIL5      -1
 - Сервы питаются от отдельного BEC, земля общая.
 
 ## references
-- PX4 Guide v1.17: Actuator Configuration and Testing | https://docs.px4.io/v1.17/en/config/actuators | primary | A
-- PX4 Guide v1.17: DShot ESCs | https://docs.px4.io/v1.17/en/peripherals/dshot | primary | A
-- PX4 Guide v1.17: Generic Actuator Control | https://docs.px4.io/v1.17/en/payloads/generic_actuator_control | primary | A
-- PX4 Guide v1.17: Arm, Disarm, Prearm Configuration | https://docs.px4.io/v1.17/en/advanced_config/prearm_arm_disarm | primary | A
-- PX4 Guide v1.17: Cameras Connected to Flight Controller Outputs | https://docs.px4.io/v1.17/en/camera/fc_connected_camera | primary | A
-- PX4 Guide v1.17: PWM Servos and ESCs (питание рейки серв) | https://docs.px4.io/v1.17/en/peripherals/pwm_escs_and_servo | primary | A
+- PX4 Guide v1.18: Actuator Configuration and Testing | https://docs.px4.io/v1.18/en/config/actuators | primary | A
+- PX4 Guide v1.18: DShot ESCs | https://docs.px4.io/v1.18/en/peripherals/dshot | primary | A
+- PX4 Guide v1.18: Generic Actuator Control | https://docs.px4.io/v1.18/en/payloads/generic_actuator_control | primary | A
+- PX4 Guide v1.18: Arm, Disarm, Prearm Configuration | https://docs.px4.io/v1.18/en/advanced_config/prearm_arm_disarm | primary | A
+- PX4 Guide v1.18: Cameras Connected to Flight Controller Outputs | https://docs.px4.io/v1.18/en/camera/fc_connected_camera | primary | A
+- PX4 Guide v1.18: PWM Servos and ESCs (питание рейки серв) | https://docs.px4.io/v1.18/en/peripherals/pwm_escs_and_servo | primary | A
 - PX4-Autopilot v1.18.0: src/lib/mixer_module/output_functions.yaml | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/lib/mixer_module/output_functions.yaml | primary | A
 - PX4-Autopilot v1.18.0: src/lib/mixer_module/mixer_module.cpp | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/lib/mixer_module/mixer_module.cpp | primary | A
 - PX4-Autopilot v1.18.0: src/drivers/pwm_out/PWMOut.cpp | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/drivers/pwm_out/PWMOut.cpp | primary | A

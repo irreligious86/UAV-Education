@@ -285,8 +285,8 @@ make px4_sitl gz_x500
   - Что сделать: модуль «Рама и вибрации», демпферы, балансировка.
 
 ## references
-- PX4 User Guide — Flight Modes (Multicopter) | https://docs.px4.io/v1.17/en/flight_modes_mc/index.html | primary | A
-- PX4 User Guide — Simulation | https://docs.px4.io/v1.17/en/simulation/ | primary | A
+- PX4 User Guide — Flight Modes (Multicopter) | https://docs.px4.io/v1.18/en/flight_modes_mc/index.html | primary | A
+- PX4 User Guide — Simulation | https://docs.px4.io/v1.18/en/simulation/ | primary | A
 - PX4-Autopilot — source code (GitHub) | https://github.com/PX4/PX4-Autopilot | primary | A
 - PX4-Autopilot v1.18.0: docs/en/releases/1.18.md (release notes, Upgrade Guide) | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/docs/en/releases/1.18.md | primary | A
 - PX4-Autopilot v1.18.0: Tools/migrate_param_file.py (перевод .params 1.17 → 1.18) | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/Tools/migrate_param_file.py | primary | A

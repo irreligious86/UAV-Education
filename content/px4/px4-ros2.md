@@ -343,13 +343,13 @@ if __name__ == "__main__":
   - Что сделать: 1.5–3 Мбод, Ethernet или урезанный `dds_topics.yaml` в своей сборке.
 
 ## references
-- PX4 ROS 2 User Guide | https://docs.px4.io/v1.17/en/ros2/user_guide.html | primary | A
-- PX4 uXRCE-DDS | https://docs.px4.io/v1.17/en/middleware/uxrce_dds.html | primary | A
-- PX4 ROS 2 Offboard Control Example | https://docs.px4.io/v1.17/en/ros2/offboard_control.html | primary | A
+- PX4 ROS 2 User Guide | https://docs.px4.io/v1.18/en/ros2/user_guide.html | primary | A
+- PX4 uXRCE-DDS | https://docs.px4.io/v1.18/en/middleware/uxrce_dds.html | primary | A
+- PX4 ROS 2 Offboard Control Example | https://docs.px4.io/v1.18/en/ros2/offboard_control.html | primary | A
 - PX4-Autopilot v1.17.0 — dds_topics.yaml (topic list, rate_limit) | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/uxrce_dds_client/dds_topics.yaml | primary | A
 - PX4-Autopilot v1.17.0 — uxrce_dds_client module.yaml (UXRCE_DDS_* parameters) | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/uxrce_dds_client/module.yaml | primary | A
 - PX4-Autopilot v1.17.0 — offboardCheck.cpp (offboard signal rule) | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/commander/HealthAndArmingChecks/checks/offboardCheck.cpp | primary | A
-- PX4 ROS 2 Message Translation Node | https://docs.px4.io/v1.17/en/ros2/px4_ros2_msg_translation_node.html | primary | A
+- PX4 ROS 2 Message Translation Node | https://docs.px4.io/v1.18/en/ros2/px4_ros2_msg_translation_node.html | primary | A
 - px4_msgs (GitHub, branch release/1.17) | https://github.com/PX4/px4_msgs | primary | A
 - px4_ros_com (GitHub) | https://github.com/PX4/px4_ros_com | primary | A
 - eProsima Micro XRCE-DDS Agent | https://github.com/eProsima/Micro-XRCE-DDS-Agent | primary | A

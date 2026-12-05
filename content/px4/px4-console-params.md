@@ -438,11 +438,11 @@ QGC при загрузке `.params` отказывается от файла �
 - PX4-Autopilot v1.17.0: src/drivers/cdcacm_autostart/cdcacm_autostart.cpp (SYS_USB_AUTO) | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/drivers/cdcacm_autostart/cdcacm_autostart.cpp | primary | A
 - PX4-Autopilot v1.17.0: Tools/mavlink_shell.py | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/Tools/mavlink_shell.py | primary | A
 - QGroundControl Stable_V5.0: src/FactSystem/ParameterManager.cc (формат .params, сбросы) | https://github.com/mavlink/qgroundcontrol/blob/Stable_V5.0/src/FactSystem/ParameterManager.cc | primary | A
-- PX4 Guide v1.17: PX4 Consoles/Shells | https://docs.px4.io/v1.17/en/debug/consoles | primary | A
-- PX4 Guide v1.17: MAVLink Shell | https://docs.px4.io/v1.17/en/debug/mavlink_shell | primary | A
-- PX4 Guide v1.17: System Startup (config.txt, extras.txt) | https://docs.px4.io/v1.17/en/concept/system_startup | primary | A
-- PX4 Guide v1.17: PX4 SD Card Layout | https://docs.px4.io/v1.17/en/concept/sd_card_layout | primary | A
-- PX4 Guide v1.17: Finding/Updating Parameters | https://docs.px4.io/v1.17/en/advanced_config/parameters | primary | A
+- PX4 Guide v1.18: PX4 Consoles/Shells | https://docs.px4.io/v1.18/en/debug/consoles | primary | A
+- PX4 Guide v1.18: MAVLink Shell | https://docs.px4.io/v1.18/en/debug/mavlink_shell | primary | A
+- PX4 Guide v1.18: System Startup (config.txt, extras.txt) | https://docs.px4.io/v1.18/en/concept/system_startup | primary | A
+- PX4 Guide v1.18: PX4 SD Card Layout | https://docs.px4.io/v1.18/en/concept/sd_card_layout | primary | A
+- PX4 Guide v1.18: Finding/Updating Parameters | https://docs.px4.io/v1.18/en/advanced_config/parameters | primary | A
 
 ## notes
 Прошивка в этом проходе не собиралась и не запускалась: поведение команд и строки вывода взяты чтением исходников тегов v1.17.0, v1.16.2 и v1.15.4, поведение QGC — из `ParameterManager.cc` ветки Stable_V5.0 (для английской редакции сверено с этим исходником, коммит b21fa4f: «Reset all to firmware's defaults» шлёт `MAV_CMD_PREFLIGHT_STORAGE` с param1 = 2, «Reset to vehicle's configuration defaults» записывает `SYS_AUTOCONFIG` = 2; правило System Id не перепроверено; сторона прошивки — `MAV_CMD_PREFLIGHT_STORAGE` и `SYS_AUTOCONFIG` в `rcS` — сверена). Страницы docs.px4.io читались из каталога `docs/en` тега v1.17.0. Не проверено запуском: формулировка напоминания QGC о перезагрузке; то, что строки `Preflight Fail: …` попадают в `dmesg` на конкретной плате (буфер включён у fmu-v6x и fmu-v6c макросом `BOARD_ENABLE_CONSOLE_BUFFER`). По коду `param_value_is_default()` у вещественного параметра, записанного ниже умолчания, метка печатается пробелом вместо `+`, хотя значение сохраняется; в учебном списке шага 1 таких строк нет. Номера строк `rcS` и состав сборок относятся к 1.17.0 и платам px4/fmu-v6x и px4/sitl — у своей платы смотри её `default.px4board`.

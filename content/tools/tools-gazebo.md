@@ -5,6 +5,7 @@ level: L3
 readingTime: 40 мин
 firmware: ArduPilot 4.5+ (сверено с 4.7.3) · PX4 1.15+ (сверено с v1.18.0) · Gazebo Harmonic · ardupilot_gazebo (сверено с f116b03, октябрь 2026) · ROS 2 Jazzy
 status: published
+added: 2026-11-08
 tags:
   - Gazebo
   - симуляция
@@ -140,7 +141,7 @@ def test_takeoff_hold_land():
 ## references
 - ArduPilot — ardupilot_gazebo plugin (README) | https://github.com/ArduPilot/ardupilot_gazebo | primary | A
 - ArduPilot — Using SITL with Gazebo | https://ardupilot.org/dev/docs/sitl-with-gazebo.html | primary | A
-- PX4 — Gazebo simulation | https://docs.px4.io/v1.17/en/sim_gazebo_gz/ | primary | A
+- PX4 — Gazebo simulation | https://docs.px4.io/v1.18/en/sim_gazebo_gz/ | primary | A
 - Gazebo — documentation (Harmonic) | https://gazebosim.org/docs/harmonic/getstarted/ | primary | A
 - ros_gz — ROS 2 ↔ Gazebo bridge | https://github.com/gazebosim/ros_gz | primary | A
 

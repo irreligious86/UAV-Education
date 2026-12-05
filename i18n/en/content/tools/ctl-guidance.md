@@ -5,6 +5,7 @@ level: L3
 readingTime: 40 min
 firmware: ArduPilot 4.5+ (checked against 4.7.3) · PX4 1.15+ (checked against v1.18.0) · Python 3
 status: published
+added: 2026-11-08
 tags:
   - guidance
   - trajectories
@@ -18,7 +19,7 @@ related:
 next:
   - ap-plane-tuning
 source: content/tools/ctl-guidance.md
-source_hash: 202c5d50936d
+source_hash: fbd185740159
 ---
 
 ## summary
@@ -139,7 +140,7 @@ Self-check: the lab is done when the step 1 script prints the same three lines a
 - ArduPilot — AP_L1_Control (source) | https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_L1_Control/AP_L1_Control.cpp | primary | A
 - Mellinger, Kumar — Minimum snap trajectory generation and control for quadrotors (ICRA 2011) | https://doi.org/10.1109/ICRA.2011.5980409 | primary | A
 - ArduPilot — SCurves (source) | https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Math/SCurve.cpp | primary | A
-- PX4 — Fixed-wing position tuning (NPFG) | https://docs.px4.io/v1.17/en/config_fw/position_tuning_guide_fixedwing.html | primary | B
+- PX4 — Fixed-wing position tuning (NPFG) | https://docs.px4.io/v1.18/en/config_fw/position_tuning_guide_fixedwing.html | primary | B
 
 ## checklist
 - I can tell a path, a trajectory and guidance apart, and path following from trajectory tracking

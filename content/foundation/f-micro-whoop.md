@@ -5,6 +5,7 @@ level: L2
 readingTime: 45 мин
 firmware: Betaflight 2025.12 (сверено с 2025.12.5; ветка ELRS V4 — по тегу 2026.6.1) · ExpressLRS 4.1.0 · Bluejay 0.21+
 status: published
+added: 2026-11-18
 tags:
   - вуп
   - микро

@@ -22,7 +22,7 @@ related:
 next:
   - est-kalman
 source: content/estimation/est-attitude.md
-source_hash: db75731a89fc
+source_hash: e9f4079ce62a
 ---
 
 ## summary
@@ -405,7 +405,7 @@ Self-check: the lab is done when (calculation path) `att_lab.py` produced output
 - PX4 v1.18.0 — `attitude_estimator_q_params.yaml` (ATT_EN, weights) | https://raw.githubusercontent.com/PX4/PX4-Autopilot/v1.18.0/src/modules/attitude_estimator_q/attitude_estimator_q_params.yaml | primary | A
 - INAV 9.1.0 — `src/main/fc/settings.yaml` (ahrs_dcm_kp/ki, ahrs_acc_ignore_rate) | https://raw.githubusercontent.com/iNavFlight/inav/9.1.0/src/main/fc/settings.yaml | primary | A
 - ArduPilot — EKF (Extended Kalman Filter) overview | https://ardupilot.org/copter/docs/common-apm-navigation-extended-kalman-filter-overview.html | primary | A
-- PX4 — Using the ECL EKF (attitude/state estimation) | https://docs.px4.io/v1.17/en/advanced_config/tuning_the_ecl_ekf.html | primary | A
+- PX4 — Using the ECL EKF (attitude/state estimation) | https://docs.px4.io/v1.18/en/advanced_config/tuning_the_ecl_ekf.html | primary | A
 - Mahony et al., "Nonlinear Complementary Filters on the Special Orthogonal Group" (IEEE TAC 2008), the original algorithm | https://hal.archives-ouvertes.fr/hal-00488376 | primary | A
 - `ahrs` 0.4.0 (Python): Mahony and Madgwick implementations with formulas, β = √(3/4)·ω̄_β | https://pypi.org/project/AHRS/ | secondary | B
 
