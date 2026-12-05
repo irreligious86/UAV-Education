@@ -26,12 +26,17 @@ jobs:
           curl -fsSL -o arducopter https://firmware.ardupilot.org/Copter/stable/SITL_x86_64_linux_gnu/arducopter
           chmod +x arducopter
           curl -fsSL -o copter.parm https://raw.githubusercontent.com/ArduPilot/ardupilot/master/Tools/autotest/default_params/copter.parm
-          nohup ./arducopter -w -S --model + --speedup 1 --home -35.363261,149.165230,584,353 --defaults copter.parm > sitl.log 2>&1 &
-          sleep 8
-          tail -20 sitl.log
       - name: Field scripts against SITL
         timeout-minutes: 12
-        run: python tests/sitl/field_scripts_sitl.py
+        run: |
+          cd sitl
+          ./arducopter --model + --speedup 1 --home -35.363261,149.165230,584,353 --defaults copter.parm > sitl.log 2>&1 &
+          SITL=$!
+          sleep 5
+          cd ..
+          python tests/sitl/field_scripts_sitl.py; rc=$?
+          echo "SITL process alive: $(kill -0 $SITL 2>/dev/null && echo yes || echo no)"
+          exit $rc
       - name: SITL log
         if: always()
         run: tail -60 sitl/sitl.log
