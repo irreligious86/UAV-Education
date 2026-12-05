@@ -16,7 +16,7 @@ related:
 next:
   - comp-raspberry
 source: content/companion/comp-esp32.md
-source_hash: 2afc5fa4f98b
+source_hash: 8b18d66efd71
 ---
 
 ## summary
@@ -85,6 +85,16 @@ Why the ESP32 hits a ceiling: code executes from external SPI flash through a ca
 - **If you get this wrong:** a Wi-Fi bridge left on in flight → it shares 2.4 GHz with ELRS and the control link suffers; LQ and RSSI are covered in `link-elrs`. The heartbeat only in the widget's `refresh()` → the pilot switched screens, the companion lost the radio and fell back to FLIGHT on the timeout: the settings are unavailable even though the vehicle is on the ground.
 
 ## practice
+> **Lab card**
+> - **Goal:** link an EdgeTX radio and an ESP32 with the S-line text protocol and show that the ESP32 brings up Wi-Fi only on the ground and drops to FLIGHT when the lines stop
+> - **Equipment and software:** an EdgeTX radio (Hardware → AUX1 → Lua mode, 115200), a USB-UART and `picocom -b 115200 /dev/ttyUSB0`, an ESP32 (PlatformIO, Arduino), a BEC/LDO with current margin
+> - **Input data:** none; the firmware skeleton and the `companion.lua` widget are in the text of steps 2–3, the line format is `S,<mode>,<armed>,<vbat>,<rssi>`
+> - **Steps:** 1 — bench: echo through the USB-UART, then the ESP32; 2–3 — ESP32 firmware and the widget with a shared `tick()`; 4 — repository layout and `docs/protocol.md`; transitions — on the bench and with a PC emulator
+> - **Expected result:** a clean echo; the S-line stream in the ESP32 debug output; FLIGHT/GROUND transition times from `millis()` timestamps; `docs/protocol.md` with format, fields, rate and error handling
+> - **Pass criteria:** echo of 200+ characters without loss; S-lines every 500 ms ± 50 ms on any radio screen; disarm → GROUND after 3 s, cable pulled → FLIGHT after 2 s, a garbage line does not change the state
+> - **Typical errors:** link lost when the radio screen changes — sending only in `refresh()`, a shared `tick()` is needed; truncated lines — `serialRead` called less often than data arrives; ESP32 reboots when Wi-Fi starts — supply sag (300–500 mA peaks)
+> - **Safety:** flip the arm switch only when no vehicle bound to the radio is powered, or with props off — the same switch arms the vehicle; do not power the ESP32 from a radio pin without checking the current
+
 ### Step 1. Echo between the radio and the ESP32
 1. On the radio: Hardware → AUX1 → Lua mode, 115200.
 2. The script `/SCRIPTS/TOOLS/echo.lua` on the radio sends a line and prints the reply.

@@ -23,7 +23,7 @@ related:
 next:
   - per-cv
 source: content/companion/per-camera.md
-source_hash: 9f00eb7239e2
+source_hash: c16956599a04
 ---
 
 ## summary
@@ -163,6 +163,16 @@ The Brown–Conrady distortion model, the `cv2.calibrateCamera` procedure and th
 - **If you get this wrong:** the program takes the first frame in the queue instead of the latest → the detector works on a stale picture and the tracking loop oscillates (`per-tracking`). Rolling shutter under vibration and fast rotation → "jello", VIO loses features (`per-visual-nav`); the source of the vibration is tracked down in `f-frame-mech`.
 
 ## practice
+> **Lab card**
+> - **Goal:** calculate the camera optics for the task, calibrate the camera and judge the calibration by parameter σ, measure FPS and glass-to-glass latency, and set up streaming to QGC and over RTSP
+> - **Equipment and software:** Python 3.13, NumPy 2.5, OpenCV 5.0.0 (`pip install opencv-python-headless==5.0.0.93`); for steps 3–6 — a camera (USB or CSI), a companion, GStreamer, QGC, VLC, mediamtx or gst-rtsp-server
+> - **Input data:** Raspberry Pi camera datasheet values; a synthetic 9×6 board with 25 mm squares and ground truth f = 900 px, k₁ = −0.28; for your camera — a printed 9×6 board
+> - **Steps:** 1–2 — calculation without a camera (optics, calibration on the synthetic board); calibrating your camera — bench; 3–6 — bench with a camera and companion (capture, latency, stream to QGC, RTSP)
+> - **Expected result:** GSD, blur, skew and pixels on target for your camera; three calibration runs with parameter σ; your own calibration; FPS and drops; median and p95 latency; bitrate and keyframe interval
+> - **Pass criteria:** GSD 2.95 cm/px at 50 m, blur 0.68 and 5.32 px at 1/500 s; run A: f_x 899 ± 1 px, run B: σ(f_x) about 80 px; your camera: RMS < 0.5–1 px, σ(f_x) < 1 %; in full in the self-check at the end
+> - **Typical errors:** GSD half the correct value (1.48 instead of 2.95 cm/px) — the 1.4 µm pixel used instead of 2×2 binning; “RMS 0.4 px” but f_x off by 2 % — all frames frontal, σ(f_x) unchecked; latency growing over time — buffer queue, use BUFFERSIZE 1
+> - **Safety:** calibrate the camera before fitting it to the drone or with the props off and the battery disconnected; the calculation part — no hardware
+
 Steps 1–2 need no camera: optics calculations and a real OpenCV calibration on a checkerboard rendered in code. They were run in the course sandbox (Python 3.13, NumPy 2.5, OpenCV 5.0.0: `pip install opencv-python-headless==5.0.0.93`), and the output is pasted unedited. Step 2 needs OpenCV 5.x: `cv2.undistortPoints(..., criteria=...)` does not exist in 4.x (TypeError "unexpected keyword argument 'criteria'"; on 4.x use `cv2.undistortPointsIter(pix, K_true, D_true, None, None, criteria)`); a newer 5.x may differ in the last digits (5.1.0.95: σ(f_x) 78.5 instead of 79.0 in run B). Steps 3–6 need a camera and a companion computer.
 
 ### Step 1. Optics in numbers

@@ -19,7 +19,7 @@ related:
 next:
   - per-visual-nav
 source: content/companion/per-cv.md
-source_hash: 6564eac3f3d9
+source_hash: cf2bb39f592f
 ---
 
 ## summary
@@ -70,6 +70,16 @@ Capture (a thread, latest frame) → preprocessing (resize, letterbox, normaliza
 - **If you get this wrong:** a confidence threshold picked for a pretty mAP instead of the cost of an error → a false target becomes a false maneuver of the aircraft (`per-tracking`). Commands taken from the raw detector without a tracker → misses and box jumps go straight into the velocity and the aircraft jerks; assembling the pipeline is covered in `per-vision-pipeline`.
 
 ## practice
+> **Lab card**
+> - **Goal:** run classic detectors (ArUco, HSV), fine-tune a nano model on your own frames, run it on board with a per-stage profile and evaluate precision/recall, choosing the threshold by the cost of error
+> - **Equipment and software:** a camera and a companion (Jetson with TensorRT FP16 via `trtexec` or a Pi with NCNN/ONNX Runtime, Coral/Hailo), OpenCV, a PC for training (Ultralytics/NanoDet), labelling (CVAT/LabelImg/Roboflow), a ByteTrack/SORT tracker
+> - **Input data:** none; your own 300+ frames of the object, a 20% held-out set
+> - **Steps:** 1 — bench with a camera (ArUco and HSV); 2 — footage from the vehicle in manual flight or by hand, then labelling and training on a PC; 3 — on board (inference, per-stage profile); 4 — metrics on the held-out set
+> - **Expected result:** FPS and per-stage profile with the camera; precision/recall/mAP by condition; a precision–recall curve over 5 thresholds and the chosen threshold with a reason; false-positive classes with measures; tracker ID stability
+> - **Pass criteria:** per-stage FPS with the camera; precision/recall on the 20 % held-out set as in the example (90 / (90 + 10) = 0.90 and 90 / 100 = 0.90); a curve over 5 thresholds, threshold justified; in full in the self-check at the end
+> - **Typical errors:** 30 fps from a file, 8 fps from the camera — capture and conversion on the CPU, frame copies; mAP 0.9 in validation but blind in the field — validation from the training distribution; false positives on shadows and glare — too few negatives
+> - **Safety:** footage from the vehicle — manual flight, nobody within 15 m (30 m for 7″ and larger), the object on a stand or pole, not in someone's hands
+
 ### Step 1. Classical methods
 ArUco: detect a marker from the camera, print the id and the corners, measure FPS. Since OpenCV 4.7 the API is different: the old `cv2.aruco.Dictionary_get`/`DetectorParameters_create` from articles are gone, and the free function `cv2.aruco.detectMarkers` survives only in the contrib build as a deprecated wrapper:
 ```python

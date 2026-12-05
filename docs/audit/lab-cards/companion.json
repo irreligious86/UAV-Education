@@ -1,0 +1,722 @@
+{
+ "comp-esp32": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** связать пульт EdgeTX и ESP32 строковым протоколом S-строк и показать, что ESP32 поднимает Wi-Fi только на земле, а при потере строк уходит в FLIGHT",
+   "> - **Оборудование и ПО:** пульт EdgeTX (Hardware → AUX1 → режим Lua, 115200), USB-UART и `picocom -b 115200 /dev/ttyUSB0`, ESP32 (PlatformIO, Arduino), BEC/LDO с запасом по току",
+   "> - **Исходные данные:** нет; каркас прошивки и виджет `companion.lua` — в тексте шагов 2–3, формат строки — `S,<mode>,<armed>,<vbat>,<rssi>`",
+   "> - **Шаги:** 1 — стол: эхо через USB-UART, потом ESP32; 2–3 — прошивка ESP32 и виджет с общим `tick()`; 4 — структура репозитория и `docs/protocol.md`; переходы — на столе и эмулятором на ПК",
+   "> - **Ожидаемый результат:** чистое эхо; поток S-строк в отладочном выводе ESP32; времена переходов FLIGHT/GROUND по меткам `millis()`; `docs/protocol.md` с форматом, полями, частотой и реакцией на ошибки",
+   "> - **Критерии зачёта:** эхо 200+ символов без потерь; S-строки каждые 500 мс ± 50 мс при любом экране пульта; дизарм → GROUND через 3 с, кабель выдернут → FLIGHT через 2 с, мусорная строка состояние не меняет",
+   "> - **Типичные ошибки:** связь теряется при смене экрана — отправка только в `refresh()`, нужен общий `tick()`; строки обрезаны — `serialRead` вызывается реже, чем приходят данные; ESP32 перезагружается при включении Wi-Fi — просадка питания (пики 300–500 мА)",
+   "> - **Безопасность:** тумблер арма переключать, только когда ни один аппарат, привязанный к пульту, не запитан, или со снятыми пропами — тот же тумблер армит аппарат; ESP32 не питать от пина пульта без проверки тока"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** link an EdgeTX radio and an ESP32 with the S-line text protocol and show that the ESP32 brings up Wi-Fi only on the ground and drops to FLIGHT when the lines stop",
+   "> - **Equipment and software:** an EdgeTX radio (Hardware → AUX1 → Lua mode, 115200), a USB-UART and `picocom -b 115200 /dev/ttyUSB0`, an ESP32 (PlatformIO, Arduino), a BEC/LDO with current margin",
+   "> - **Input data:** none; the firmware skeleton and the `companion.lua` widget are in the text of steps 2–3, the line format is `S,<mode>,<armed>,<vbat>,<rssi>`",
+   "> - **Steps:** 1 — bench: echo through the USB-UART, then the ESP32; 2–3 — ESP32 firmware and the widget with a shared `tick()`; 4 — repository layout and `docs/protocol.md`; transitions — on the bench and with a PC emulator",
+   "> - **Expected result:** a clean echo; the S-line stream in the ESP32 debug output; FLIGHT/GROUND transition times from `millis()` timestamps; `docs/protocol.md` with format, fields, rate and error handling",
+   "> - **Pass criteria:** echo of 200+ characters without loss; S-lines every 500 ms ± 50 ms on any radio screen; disarm → GROUND after 3 s, cable pulled → FLIGHT after 2 s, a garbage line does not change the state",
+   "> - **Typical errors:** link lost when the radio screen changes — sending only in `refresh()`, a shared `tick()` is needed; truncated lines — `serialRead` called less often than data arrives; ESP32 reboots when Wi-Fi starts — supply sag (300–500 mA peaks)",
+   "> - **Safety:** flip the arm switch only when no vehicle bound to the radio is powered, or with props off — the same switch arms the vehicle; do not power the ESP32 from a radio pin without checking the current"
+  ]
+ },
+ "comp-intro": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** запустить в SITL «companion» как отдельный компонент MAVLink, писать позицию в файл и показать, что его остановка в полёте не меняет поведения аппарата",
+   "> - **Оборудование и ПО:** только SITL (ArduPilot Copter), Python и pymavlink, наземка с MAVLink Inspector",
+   "> - **Исходные данные:** нет; код наблюдателя — в тексте («Код наблюдателя и что должно получиться»), подключение `tcp:127.0.0.1:5762`",
+   "> - **Шаги:** списки «Выбор платформы под задачу» (1–3) и «Чек-лист архитектуры перед проектом» (1–5) — бумага; наблюдатель, запрос интервала и остановка процесса в полёте в LOITER — SITL («Лабораторная»)",
+   "> - **Ожидаемый результат:** компонент 191 в MAVLink Inspector; `companion_track.csv` с позицией; запись в заметках о том, что было при остановке и что было бы в GUIDED",
+   "> - **Критерии зачёта:** компонент 191 той же системы виден в наземке; после запроса интервала `GLOBAL_POSITION_INT` 1 000 000 мкс — одна строка в секунду; остановка в полёте не изменила поведения; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** файл пуст — не запрошен интервал, на порту 5762 потоки по умолчанию выключены (`MAV2_POSITION = 0`); FC не видит companion — не тот порт, протокол или скорость, перепутаны TX/RX; в заметках «без companion аппарат упадёт» — перепутаны роли",
+   "> - **Безопасность:** работа без железа — рисков нет"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** run a “companion” in SITL as a separate MAVLink component, log position to a file and show that stopping it in flight does not change the vehicle's behaviour",
+   "> - **Equipment and software:** SITL only (ArduPilot Copter), Python and pymavlink, a GCS with MAVLink Inspector",
+   "> - **Input data:** none; the observer code is in the text (“Observer code and what you should see”), connection `tcp:127.0.0.1:5762`",
+   "> - **Steps:** the lists “Picking a platform for the job” (1–3) and “Architecture checklist before a project” (1–5) — paper; the observer, the interval request and stopping the process in flight in LOITER — SITL (“Lab”)",
+   "> - **Expected result:** component 191 in MAVLink Inspector; `companion_track.csv` with position; a note on what happened on the stop and what would happen in GUIDED",
+   "> - **Pass criteria:** component 191 of the same system visible in the GCS; after requesting a `GLOBAL_POSITION_INT` interval of 1 000 000 µs — one line per second; stopping in flight did not change the behaviour; in full in the self-check at the end",
+   "> - **Typical errors:** empty file — interval not requested, port 5762 streams are off by default (`MAV2_POSITION = 0`); FC does not see the companion — wrong port, protocol or baud, or TX/RX swapped; a note “without the companion it crashes” — roles mixed up",
+   "> - **Safety:** no hardware — no physical risk"
+  ]
+ },
+ "comp-jetson-nano": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** разобрать строки `tegrastats`, передать здоровье Jetson в полётник как компонент 191 через `NAMED_VALUE_FLOAT`, увидеть его в DataFlash рядом с `ATT` и поставить мост под systemd со сторожевым таймером",
+   "> - **Оборудование и ПО:** основной путь — без Jetson: SITL ArduCopter 4.6.3 (`-I 5`), pymavlink 2.4.50, Python; для железа — Jetson Nano (JetPack 4.6.x) или Orin Nano (JetPack 6.2), полётник, мультиметр, лабораторный блок или бортовой BEC",
+   "> - **Исходные данные:** `tegrastats_sample.txt` (строки 1–2 — реальные, 3 — синтетика с троттлингом); `cc_health.py` и `sitl_tools.py` — в тексте второго и третьего шагов",
+   "> - **Шаги:** 1–3 — SITL и разбор образца (формат, парсер, мост в SITL, `gcs_out.txt`, DataFlash); 4 — юнит `cc-health.service`; переход на железо: пункты 1–5 — стол без пропов, 6 — висение на привязи или в сетке",
+   "> - **Ожидаемый результат:** значения парсера по трём строкам с ручным пересчётом `ram_pct` и `cpu_pct`; `NVAL` с `SCom = 191` в DataFlash и объяснённое число `NVAL`; бюджет питания; на железе — таблица режимов `nvpmodel`",
+   "> - **Критерии зачёта:** парсер даёт значения образца (1698 / 3965 = 42.8 %, среднее 85.8 %); 34 = 6 циклов × 6 полей − 2; железо: ≥ 4.75 В в пике, к/с на двадцатой минуте не ниже 90 %, UART-петля 100/100; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** Nano перезагружается при старте инференса — питание через micro-USB или тонкий провод, меньше 4.75 В; к/с падает через 5–10 минут — программный троттлинг; `NVAL` в логе нет — `LOG_DISARMED = 0` или чужой sysid",
+   "> - **Безопасность:** пропеллеры сняты до последнего пункта; 5 В с TELEM не подключать; с пропеллерами — только висение на привязи или в сетке на 1–2 м, никого ближе 15 м (7″ и крупнее — 30 м); посадка при раскачке, сносе или `CC hot`"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** parse `tegrastats` lines, pass the Jetson's health to the flight controller as component 191 through `NAMED_VALUE_FLOAT`, see it in DataFlash next to `ATT`, and run the bridge under systemd with a watchdog",
+   "> - **Equipment and software:** the main path needs no Jetson: ArduCopter 4.6.3 SITL (`-I 5`), pymavlink 2.4.50, Python; for hardware — a Jetson Nano (JetPack 4.6.x) or Orin Nano (JetPack 6.2), a flight controller, a multimeter, a bench supply or the onboard BEC",
+   "> - **Input data:** `tegrastats_sample.txt` (lines 1–2 real, 3 synthetic with throttling); `cc_health.py` and `sitl_tools.py` are in the text of the second and third steps",
+   "> - **Steps:** 1–3 — SITL and the sample (format, parser, bridge in SITL, `gcs_out.txt`, DataFlash); 4 — the `cc-health.service` unit; moving to hardware: items 1–5 — bench without props, 6 — tethered or netted hover",
+   "> - **Expected result:** parser values for the three lines with `ram_pct` and `cpu_pct` recomputed by hand; `NVAL` with `SCom = 191` in DataFlash and the `NVAL` count explained; a power budget; on hardware — a table of `nvpmodel` modes",
+   "> - **Pass criteria:** parser matches the sample (1698 / 3965 = 42.8 %, mean 85.8 %); 34 = 6 cycles × 6 fields − 2; hardware: ≥ 4.75 V peak, fps at minute twenty ≥ 90 %, UART loop 100/100; in full in the self-check at the end",
+   "> - **Typical errors:** the Nano reboots when inference starts — power via micro-USB or a thin wire, below 4.75 V; fps drops after 5–10 minutes — software throttling; no `NVAL` in the log — `LOG_DISARMED = 0` or a foreign sysid",
+   "> - **Safety:** props off until the last item; do not connect 5 V from TELEM; with props — only a tethered or netted hover at 1–2 m, nobody within 15 m (30 m for 7″ and larger); land on oscillation, drift or `CC hot`"
+  ]
+ },
+ "comp-mavlink": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** на pymavlink в SITL принять телеметрию с заданной частотой, отправить команду с проверкой `COMMAND_ACK`, прочитать и записать параметр и сверить поток с MAVProxy",
+   "> - **Оборудование и ПО:** только SITL (ArduPilot Copter), Python и pymavlink, MAVProxy (`mavproxy.py --master=tcp:127.0.0.1:5762`)",
+   "> - **Исходные данные:** нет; код — в тексте шагов, подключение `tcp:127.0.0.1:5762`",
+   "> - **Шаги:** 1–4 — SITL (телеметрия `ATTITUDE` с запросом интервала, арм и взлёт с подтверждением, параметр `FS_THR_ENABLE`, `watch ATTITUDE` в MAVProxy)",
+   "> - **Ожидаемый результат:** измеренная частота `ATTITUDE` по `time_boot_ms`; строки `COMMAND_ACK` и `STATUSTEXT` отказа арма; записанный параметр; сравнение частоты с `watch ATTITUDE`",
+   "> - **Критерии зачёта:** частота измерена и лежит в 9.5–10.5 Гц при интервале 100 000 мкс; отказ арма — результат 4 и `PreArm:`, успешный арм — 0; `assert` после `PARAM_SET` прошёл; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** `ATTITUDE` не приходит — команда интервала не дошла, на порту 5762 `MAV2_EXTRA1` равна 0; около 4 Гц — частота, которую MAVProxy запрашивает на порту 5760; команда «выполнилась», а аппарат ничего не сделал — `COMMAND_ACK` не проверен",
+   "> - **Безопасность:** код армит и набирает 15 м — только SITL; на реальном аппарате — только на столе со снятыми пропеллерами и без строки `MAV_CMD_NAV_TAKEOFF`; полёт с companion на железе — по `ap-companion`: пилот армит и взлетает вручную"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** with pymavlink in SITL, receive telemetry at a requested rate, send a command checked by `COMMAND_ACK`, read and write a parameter and compare the stream with MAVProxy",
+   "> - **Equipment and software:** SITL only (ArduPilot Copter), Python and pymavlink, MAVProxy (`mavproxy.py --master=tcp:127.0.0.1:5762`)",
+   "> - **Input data:** none; the code is in the step text, connection `tcp:127.0.0.1:5762`",
+   "> - **Steps:** 1–4 — SITL (`ATTITUDE` telemetry with an interval request, arm and takeoff with acknowledgement, the `FS_THR_ENABLE` parameter, `watch ATTITUDE` in MAVProxy)",
+   "> - **Expected result:** the measured `ATTITUDE` rate from `time_boot_ms`; the `COMMAND_ACK` and `STATUSTEXT` lines of a refused arm; the written parameter; the rate compared with `watch ATTITUDE`",
+   "> - **Pass criteria:** rate measured and within 9.5–10.5 Hz for a 100 000 µs interval; refused arm — result 4 and `PreArm:`, successful arm — 0; the `assert` after `PARAM_SET` passed; in full in the self-check at the end",
+   "> - **Typical errors:** `ATTITUDE` never arrives — the interval command did not land, `MAV2_EXTRA1` on port 5762 is 0; about 4 Hz — the rate MAVProxy requests on port 5760; a command “succeeded” but the vehicle did nothing — `COMMAND_ACK` not checked",
+   "> - **Safety:** the code arms and climbs to 15 m — SITL only; on a real vehicle only on the bench with the props off and without the `MAV_CMD_NAV_TAKEOFF` line; companion flights on hardware follow `ap-companion`: the pilot arms and takes off by hand"
+  ]
+ },
+ "comp-raspberry": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** поднять на Raspberry Pi связь с FC через `mavlink-router`, свой systemd-сервис со сторожевым таймером, проверить питание и температуру под нагрузкой и отработать отказ питания Pi",
+   "> - **Оборудование и ПО:** Raspberry Pi с UART `/dev/serial0` на 921600, FC на столе, BEC, Python venv `~/uav` (pymavlink, MAVProxy), `mavlink-router`, systemd, `stress-ng`, `vcgencmd`; радиатор или обдув",
+   "> - **Исходные данные:** нет; конфигурация `/etc/mavlink-router/main.conf`, скрипт `/opt/uav/telemetry_logger.py` и юнит `uav-telemetry.service` — в тексте шагов 2–3",
+   "> - **Шаги:** 1–3 — стол (порт, маршрутизатор, сервис со сторожевым таймером); 4 — стол под нагрузкой (питание и температура); 5 — стол без пропов (10 отключений питания Pi подряд)",
+   "> - **Ожидаемый результат:** heartbeat через маршрутизатор у нескольких клиентов; `Watchdog timeout` в журнале и перезапуск; бюджет питания; таблица температуры и `get_throttled` раз в 10 с; итог 10 отключений",
+   "> - **Критерии зачёта:** GCS на 14550 и скрипт на 14551 или 5760 одновременно; `Watchdog timeout` через 10 с после `kill -STOP`; у разъёма Pi не меньше ~4.9 В; `0x0` в `get_throttled`; 10 отключений без ручного вмешательства; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** сервис перезапускается без ошибок в логе — `WatchdogSec` задан, а скрипт не шлёт `WATCHDOG=1`; второй скрипт не открывает порт — `/dev/serial0` занят первым; алгоритм на борту медленнее — троттлинг по температуре или просадке питания",
+   "> - **Безопасность:** `arm throttle` на столе — только без пропов; Pi на BEC от полётной батареи — пропеллеры сняты на весь тест; `TcpServerPort=5760` открыт всей Wi-Fi: пароль на Wi-Fi, `TcpServerPort=0` при работе только через 14551, перед полётом проверить `ss -tn`"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** bring up the FC link on a Raspberry Pi through `mavlink-router`, your own systemd service with a watchdog, check power and temperature under load and rehearse a Pi power failure",
+   "> - **Equipment and software:** a Raspberry Pi with UART `/dev/serial0` at 921600, an FC on the bench, a BEC, the Python venv `~/uav` (pymavlink, MAVProxy), `mavlink-router`, systemd, `stress-ng`, `vcgencmd`; a heatsink or a fan",
+   "> - **Input data:** none; the `/etc/mavlink-router/main.conf` config, the `/opt/uav/telemetry_logger.py` script and the `uav-telemetry.service` unit are in the text of steps 2–3",
+   "> - **Steps:** 1–3 — bench (port, router, service with a watchdog); 4 — bench under load (power and temperature); 5 — bench without props (10 Pi power cuts in a row)",
+   "> - **Expected result:** the heartbeat through the router at several clients; `Watchdog timeout` in the journal and a restart; a power budget; a table of temperature and `get_throttled` every 10 s; the result of 10 power cuts",
+   "> - **Pass criteria:** GCS on 14550 and a script on 14551 or 5760 at once; `Watchdog timeout` 10 s after `kill -STOP`; at least ~4.9 V at the Pi connector; `0x0` from `get_throttled`; 10 power cuts with no manual action; in full in the self-check at the end",
+   "> - **Typical errors:** the service restarts with no errors in the log — `WatchdogSec` set but the script does not send `WATCHDOG=1`; a second script cannot open the port — `/dev/serial0` held by the first; the algorithm is slower on board — thermal or undervoltage throttling",
+   "> - **Safety:** `arm throttle` on the bench only with the props off; Pi on a BEC from the flight battery — props off for the whole test; `TcpServerPort=5760` is open to the whole Wi-Fi: password-protect it, `TcpServerPort=0` if only 14551 is used, check `ss -tn` before each flight"
+  ]
+ },
+ "emb-basics": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** построить на ESP32 две задачи FreeRTOS с очередью, измерить джиттер периода 1 мс, сломать его приоритетом и блокирующей записью, починить и найти планировщик в Betaflight и ArduPilot",
+   "> - **Оборудование и ПО:** ESP32 (ESP-IDF или Arduino-FreeRTOS), `esp_timer` с диспетчеризацией из ISR, вывод в файл; исходники Betaflight и ArduPilot",
+   "> - **Исходные данные:** нет; код задач `sensor_task` и `uart_task` — в тексте первого шага",
+   "> - **Шаги:** 1–3 — плата ESP32 на столе (две задачи и очередь, 10 с вывода, джиттер по `dt_us`, поломка busy-wait на приоритете 11 и запись во flash в `sensor_task`); 4 — чтение прошивки (`src/main/fc/core.c`, `ArduCopter/Copter.cpp`)",
+   "> - **Ожидаемый результат:** среднее, std, максимум и гистограмма `dt_us` до поломки, с поломкой и после починки; цепочка задач цикла Betaflight и таблица `scheduler_tasks[]` ArduPilot",
+   "> - **Критерии зачёта:** до поломки среднее `dt_us` ≈ 1000, std < 10 мкс, max < 50 мкс; на приоритете 11 джиттер — миллисекунды (или TWDT); с приоритетом 3 и записью во flash в отдельной задаче числа исходные; полностью — в «Самопроверке по числам» в разделе «Сломать и починить»",
+   "> - **Типичные ошибки:** std и max не вернулись — блокирующий вызов остался в `sensor_task`; перезагрузка с «Task watchdog got triggered» — задача не отдаёт ядро; крах в ISR — не-ISR-safe вызов (printf, malloc, обычный xQueueSend) или код не в IRAM",
+   "> - **Безопасность:** только плата ESP32 и исходники, без моторов и силовой батареи — физических рисков нет"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** build two FreeRTOS tasks with a queue on an ESP32, measure the jitter of a 1 ms period, break it with priority and a blocking write, fix it, and find the scheduler in Betaflight and ArduPilot",
+   "> - **Equipment and software:** an ESP32 (ESP-IDF or Arduino-FreeRTOS), `esp_timer` with ISR dispatch, output to a file; the Betaflight and ArduPilot sources",
+   "> - **Input data:** none; the code of `sensor_task` and `uart_task` is in the text of the first step",
+   "> - **Steps:** 1–3 — the ESP32 board on the bench (two tasks and a queue, 10 s of output, jitter from `dt_us`, breaking it with a busy-wait at priority 11 and a flash write in `sensor_task`); 4 — reading firmware (`src/main/fc/core.c`, `ArduCopter/Copter.cpp`)",
+   "> - **Expected result:** mean, std, max and histogram of `dt_us` before breaking, while broken and after the fix; the Betaflight loop task chain and the ArduPilot `scheduler_tasks[]` table",
+   "> - **Pass criteria:** unbroken: mean `dt_us` ≈ 1000, std < 10 µs, max < 50 µs; priority 11: jitter in milliseconds (or TWDT); priority 3 and flash write moved out: numbers recover; in full in the self-check by the numbers in “Break it and fix it”",
+   "> - **Typical errors:** std and max did not come back — a blocking call is still in `sensor_task`; reboot with “Task watchdog got triggered” — a task never yields the core; a crash in an ISR — a non-ISR-safe call (printf, malloc, plain xQueueSend) or code not in IRAM",
+   "> - **Safety:** only an ESP32 board and source code, no motors or flight battery — no physical risk"
+  ]
+ },
+ "emb-protocols": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** написать драйвер I²C-датчика на ESP32 с проверкой chip id, снять транзакцию анализатором, сломать и восстановить шину и разобрать ID кадра DroneCAN",
+   "> - **Оборудование и ПО:** ESP32 (ESP-IDF, `driver/i2c.h` или `driver/i2c_master.h`), BMP280, логический анализатор; по желанию — узел DroneCAN, SLCAN-мост полётника и DroneCAN GUI Tool",
+   "> - **Исходные данные:** нет; код драйвера BMP280 и его регистры (0xD0, 0xF7, 0xF4) — в тексте первого шага",
+   "> - **Шаги:** 1–3 — стол (драйвер с чтением на 50 Гц, транзакция на анализаторе при 400 кГц, отключение SDA и recovery); 4 — стол, если есть узел DroneCAN (кадр CAN и 29-битный ID)",
+   "> - **Ожидаемый результат:** давление и температура из своего драйвера; осциллограмма транзакции и её длительность; счётчик ошибок, лог переинициализации и время от сбоя до восстановления; разбор ID кадра DroneCAN",
+   "> - **Критерии зачёта:** chip id 0x58 (0x60 — BME280); около 1000 гПа и комнатная температура; длительность сравнена с ≈ 0.21 мс; после пяти ошибок подряд — переинициализация, девять тактов SCL освобождают шину; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** транзакция заметно дольше расчёта — паузы между байтами в драйвере или слабые подтяжки; I2C-транзакция «висит» — ведомый держит SDA, нужны таймауты и bus recovery; SPI возвращает 0xFF/0x00 — CS не опускается или не тот режим CPOL/CPHA",
+   "> - **Безопасность:** плата ESP32 и датчики на столе, без моторов и силовой батареи — физических рисков нет; SDA на землю замыкать на секунду"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** write an I²C sensor driver on an ESP32 with a chip id check, capture a transaction with an analyzer, break and recover the bus, and decode a DroneCAN frame ID",
+   "> - **Equipment and software:** an ESP32 (ESP-IDF, `driver/i2c.h` or `driver/i2c_master.h`), a BMP280, a logic analyzer; optionally a DroneCAN node, the flight controller's SLCAN bridge and DroneCAN GUI Tool",
+   "> - **Input data:** none; the BMP280 driver code and its registers (0xD0, 0xF7, 0xF4) are in the text of the first step",
+   "> - **Steps:** 1–3 — bench (driver reading at 50 Hz, the transaction on the analyzer at 400 kHz, SDA disconnect and recovery); 4 — bench, if you have a DroneCAN node (a CAN frame and its 29-bit ID)",
+   "> - **Expected result:** pressure and temperature from your driver; the transaction capture and its duration; the error counter, the reinit log and the time from fault to recovery; the decoded DroneCAN frame ID",
+   "> - **Pass criteria:** chip id 0x58 (0x60 — BME280); about 1000 hPa and room temperature; duration compared with ≈ 0.21 ms; after five errors in a row — reinit, nine SCL clocks free the bus; in full in the self-check at the end",
+   "> - **Typical errors:** transaction much longer than calculated — pauses between bytes in the driver or weak pull-ups; an I2C transaction “hangs” — the slave holds SDA, timeouts and bus recovery needed; SPI returns 0xFF/0x00 — CS not going low or wrong CPOL/CPHA mode",
+   "> - **Safety:** an ESP32 board and sensors on the bench, no motors or flight battery — no physical risk; short SDA to ground for a second only"
+  ]
+ },
+ "eng-career": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** выбрать целевую роль, посчитать по ней строгое и взвешенное покрытие навыков и недели до закрытия пробелов, спланировать портфолио из трёх работ и шаги к удостоверению пилота в своей стране",
+   "> - **Оборудование и ПО:** бумага или редактор и калькулятор; карта ролей, таблица «Работа курса → роли», таблица удостоверений и страница регулятора своей страны",
+   "> - **Исходные данные:** карта ролей и программа курса с часами модулей; разобранный пример для роли embedded / firmware — в тексте второго шага",
+   "> - **Шаги:** 1–4 — бумага (роль и 8–12 навыков, расчёт покрытия, план портфолио, удостоверение в своей стране)",
+   "> - **Ожидаемый результат:** таблица навыков с оценками 1 / 0.5 / 0; строгое и взвешенное покрытие, пробелы в часах и неделях; план трёх работ с файлами доказательств; документ, шаги, ссылка на регулятора и дата проверки",
+   "> - **Критерии зачёта:** у роли 8–12 навыков; для примера ровно 30 % и 50 %, пробелы 32 ч и 6 недель при 6 ч в неделю; у трёх работ все пять видов доказательства; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** считать по модулям, а не по навыкам — 8 из 17 = 47 %; засчитывать частичный навык целиком — 70 % и пробелы исчезают из плана; включать модули вне списка роли (`tools-overview`, `comp-mavlink`) — покрытие растёт без новых навыков",
+   "> - **Безопасность:** работа без железа — рисков нет"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** choose a target role, compute its strict and weighted skill coverage and the weeks to close the gaps, plan a three-piece portfolio and the steps to a pilot certificate in your country",
+   "> - **Equipment and software:** paper or an editor and a calculator; the role map, the “Course work → roles” table, the certificates table and your regulator's page",
+   "> - **Input data:** the role map and the course programme with module hours; the worked example for the embedded / firmware role is in the text of the second step",
+   "> - **Steps:** 1–4 — paper (role and 8–12 skills, coverage calculation, portfolio plan, certificate in your country)",
+   "> - **Expected result:** a skills table rated 1 / 0.5 / 0; strict and weighted coverage, gaps in hours and weeks; a plan of three pieces with evidence files; the document, steps, regulator link and check date",
+   "> - **Pass criteria:** 8–12 skills for the role; for the example exactly 30 % and 50 %, gaps of 32 h and 6 weeks at 6 h a week; all five kinds of evidence for each of three pieces; in full in the self-check at the end",
+   "> - **Typical errors:** counting modules instead of skills — 8 of 17 = 47 %; counting a partial skill as whole — 70 % and the gaps vanish from the plan; including modules outside the role list (`tools-overview`, `comp-mavlink`) — coverage grows with no new skills",
+   "> - **Safety:** no hardware — no physical risk"
+  ]
+ },
+ "eng-ci-configs": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** завести конфиги парка в git с манифестом, схемой и инвариантами, прогнать CI локально на пяти случаях, доказать SITL-тестом failsafe на `.param` аппарата и сверить аппарат с тегом",
+   "> - **Оборудование и ПО:** Python 3.13, `pip install yamllint==1.38.0 check-jsonschema==0.39.0`, git и GitHub Actions, ArduPilot SITL; для железа — аппараты на Betaflight и ArduPilot, пульт",
+   "> - **Исходные данные:** `viking2/betaflight/diff-all.txt` — `diff all` из SITL Betaflight 4.5.3; `hex1/ardupilot/params.param` — 1015 параметров ArduCopter 4.7.2; манифест, схема и скрипты — в тексте шагов",
+   "> - **Шаги:** 1–4 — локально (репозиторий, экспорт, `check_configs.py` и workflow, `bash run_ci_lab.sh` на случаях A–E); 5 — SITL (`sitl_fs_test.py` на исправленном конфиге и мутанте, PR); переход на железо — стол без пропов, затем поле",
+   "> - **Ожидаемый результат:** вывод пяти случаев с числом ошибок и exit code; пара `PASS: mode RTL` / `FAIL: mode still GUIDED`; PR с изменением, причиной и доказательством; пустая разница «аппарат − тег»",
+   "> - **Критерии зачёта:** A — `1 ERROR(S)` у `viking2` и `5 ERROR(S)` у `hex1`, exit code 1; B — `OK`, exit code 0; C — одна ошибка `FS_THR_ENABLE`; D — две у `viking2`; E — две ошибки схемы; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** мутант тоже даёт PASS — тест сам выставляет `FS_THR_ENABLE` или SITL запущен без `-w`; нет ошибки `RTL_ALT_M` у `hex1` — порог 15 м вместо 25 м из манифеста; `yamllint` ругается на `on:` — нет `check-keys: false` в `.yamllint`",
+   "> - **Безопасность:** пропы сняты на столе; поле: 5 м, никого ближе 15 м (7″ и крупнее — 30 м), наблюдатель, сначала RTL с тумблера; режим не сменился за 2 × `RC_FS_TIMEOUT` — включить пульт, садиться вручную; DROP в полёте не проверяют; файл ≠ тег — не летать"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** put the fleet configs in git with a manifest, schema and invariants, run CI locally on five cases, prove it with a SITL failsafe test on the craft's `.param` and match the aircraft against the tag",
+   "> - **Equipment and software:** Python 3.13, `pip install yamllint==1.38.0 check-jsonschema==0.39.0`, git and GitHub Actions, ArduPilot SITL; for hardware — Betaflight and ArduPilot craft, a transmitter",
+   "> - **Input data:** `viking2/betaflight/diff-all.txt` — a `diff all` from Betaflight 4.5.3 SITL; `hex1/ardupilot/params.param` — 1015 ArduCopter 4.7.2 parameters; the manifest, schema and scripts are in the step text",
+   "> - **Steps:** 1–4 — local (repository, export, `check_configs.py` and the workflow, `bash run_ci_lab.sh` on cases A–E); 5 — SITL (`sitl_fs_test.py` on the fixed config and the mutant, a PR); moving to hardware — bench without props, then field",
+   "> - **Expected result:** the output of five cases with error counts and exit codes; the `PASS: mode RTL` / `FAIL: mode still GUIDED` pair; a PR with change, reason and evidence; an empty “aircraft − tag” difference",
+   "> - **Pass criteria:** A — `1 ERROR(S)` for `viking2` and `5 ERROR(S)` for `hex1`, exit code 1; B — `OK`, exit code 0; C — one `FS_THR_ENABLE` error; D — two for `viking2`; E — two schema errors; in full in the self-check at the end",
+   "> - **Typical errors:** the mutant also gives PASS — the test sets `FS_THR_ENABLE` itself or SITL started without `-w`; no `RTL_ALT_M` error for `hex1` — threshold 15 m instead of the manifest's 25 m; `yamllint` complains about `on:` — no `check-keys: false` in `.yamllint`",
+   "> - **Safety:** props off on the bench; field: 5 m, nobody within 15 m (30 m for 7″ and larger), a spotter, switch RTL first; no mode change in 2 × `RC_FS_TIMEOUT` — transmitter on, land by hand; never test DROP in flight; file ≠ tag — no flying"
+  ]
+ },
+ "eng-systems": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** собрать для своего аппарата трассируемый пакет: требования с методами проверки, архитектуру с ADR, FMEA с мерами, план тестов с матрицей, проверить его скриптом и тестом передачи",
+   "> - **Оборудование и ПО:** бумага или редактор, Python 3 для `trace_lab.py`; железо не нужно",
+   "> - **Исходные данные:** свой аппарат; разобранный пример модуля (`R-SAF-01`, `T-12`, FMEA с RPN 216/168/162/72) и встроенные CSV-блоки скрипта — в тексте",
+   "> - **Шаги:** 1–3 — бумага (20–40 требований, архитектура и 3 ADR, FMEA на 15+ строк и план тестов); 4 — скрипт `trace_lab.py` на встроенных данных, потом на своих таблицах; 5 — пакет и передача через неделю",
+   "> - **Ожидаемый результат:** требования с ID, числом, методом I/A/D/T и тестом; матрица трассировки; FMEA с пересчитанным RPN трёх верхних рисков; вывод скрипта; README, CHANGELOG и список вопросов после чтения через неделю",
+   "> - **Критерии зачёта:** ≥ 5 требований безопасности; на встроенных данных — `holes: 4`, код выхода 1, FMEA 216 → 168 → 162 → 72 → 60, блок 4 — 120 значений и 24 тройки; на своих таблицах — `holes: 0` и код 0; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** требование без числа — тест «по ощущениям»; скрипт дал `holes: 3` — тест `T-40` с пустым результатом засчитан как пройденный; серьёзный отказ «потерялся» внизу FMEA — сортировка только по RPN без правила S ≥ 9",
+   "> - **Безопасность:** работа без железа — рисков нет; полевой тест `T-12` из примера — только после стенда со снятыми пропами, 20 м с наблюдателем, никого ближе 15 м (7″ и крупнее — 30 м), RTL не начался за 2 с — взять управление"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** build a traceable package for your vehicle: requirements with verification methods, architecture with ADRs, an FMEA with mitigations, a test plan with a matrix, checked by a script and a handover test",
+   "> - **Equipment and software:** paper or an editor, Python 3 for `trace_lab.py`; no hardware needed",
+   "> - **Input data:** your own vehicle; the module's worked example (`R-SAF-01`, `T-12`, an FMEA with RPN 216/168/162/72) and the script's built-in CSV blocks are in the text",
+   "> - **Steps:** 1–3 — paper (20–40 requirements, architecture and 3 ADRs, an FMEA of 15+ rows and a test plan); 4 — the `trace_lab.py` script on the built-in data, then on your tables; 5 — package and handover after a week",
+   "> - **Expected result:** requirements with an ID, a number, an I/A/D/T method and a test; a traceability matrix; an FMEA with the recomputed RPN of the top three risks; the script output; README, CHANGELOG and the questions from a reading a week later",
+   "> - **Pass criteria:** ≥ 5 safety requirements; built-in data: `holes: 4`, exit code 1, FMEA 216 → 168 → 162 → 72 → 60, block 4 — 120 values, 24 triples; on your tables — `holes: 0` and code 0; in full in the self-check at the end",
+   "> - **Typical errors:** a requirement without a number — a test “by feel”; the script gives `holes: 3` — test `T-40` with an empty result counted as passed; a serious failure “lost” at the bottom of the FMEA — sorting by RPN only, without the S ≥ 9 rule",
+   "> - **Safety:** no hardware — no physical risk; the example field test `T-12` only after the bench stage with props off, at 20 m with an observer, nobody within 15 m (30 m for 7″ and larger), take control if RTL has not started in 2 s"
+  ]
+ },
+ "fw-reading": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** найти в коде двух прошивок путь gyro → фильтры → PID → mixer → output, ответить по коду на четыре вопроса сверки с цитатами, собрать и проверить в SITL минимальный патч и написать страницу разбора",
+   "> - **Оборудование и ПО:** исходники Betaflight и ArduPilot (git, `git grep`), сборка SITL (`./waf configure --board sitl && ./waf copter`, `make TARGET=SITL`), MAVProxy",
+   "> - **Исходные данные:** нет; исходники на текущем master, ссылки — на конкретный коммит",
+   "> - **Шаги:** 1–2 — чтение кода (карта вызовов, сверка с теорией); 3 — SITL (патч, сборка, проверка); 4 — страница разбора в своём репозитории",
+   "> - **Ожидаемый результат:** карта вызовов «файл → функция → что делает»; четыре ответа с цитатами кода и ссылками на коммит; `git diff` патча, команда сборки, строка из консоли или поле лога; что не удалось",
+   "> - **Критерии зачёта:** карта на 6–10 строк; ответы с цитатами по 2–5 строк; патч (обычно 1–10 строк) собран, и твоя строка видна в консоли MAVProxy при старте SITL; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** вывод «D от гироскопа» перенесён с Betaflight на ArduPilot; ответ без цитаты и ссылки на коммит — пересказ вики; патч не влияет на поведение — изменён не тот путь или значение переопределено параметром; строки нет — запущена не та сборка",
+   "> - **Безопасность:** работа без железа — рисков нет"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** find the gyro → filters → PID → mixer → output path in the code of two firmwares, answer four check questions from the code with quotes, build and verify a minimal patch in SITL and write a write-up page",
+   "> - **Equipment and software:** the Betaflight and ArduPilot sources (git, `git grep`), a SITL build (`./waf configure --board sitl && ./waf copter`, `make TARGET=SITL`), MAVProxy",
+   "> - **Input data:** none; sources at the current master, links to a specific commit",
+   "> - **Steps:** 1–2 — reading code (call map, checking against theory); 3 — SITL (patch, build, check); 4 — a write-up page in your repository",
+   "> - **Expected result:** a call map “file → function → what it does”; four answers with code quotes and commit links; the patch's `git diff`, the build command, a console line or log field; what did not work",
+   "> - **Pass criteria:** a map of 6–10 lines; answers with quotes of 2–5 lines; the patch (usually 1–10 lines) builds and your line shows in the MAVProxy console at SITL start; in full in the self-check at the end",
+   "> - **Typical errors:** the “D from the gyro” conclusion carried from Betaflight to ArduPilot; an answer without a quote and commit link — a wiki retelling; the patch does not change behaviour — wrong path or a parameter overrides the value; no line — the wrong build is running",
+   "> - **Safety:** no hardware — no physical risk"
+  ]
+ },
+ "mav-component": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** сделать свой MAVLink-компонент — виртуальный дальномер с параметром, — подключить его к ArduPilot SITL и перенести на ESP32 с реальным датчиком",
+   "> - **Оборудование и ПО:** Python и pytest, ArduPilot SITL, Mission Planner и QGC; ESP32, USB-UART адаптер, дальномер VL53L1X по I2C или TFmini по UART; реальный FC — по желанию",
+   "> - **Исходные данные:** `examples/mavlink` с `tests/test_component.py` и `virtual_rangefinder.py`; параметры `RNGFND1_TYPE = 10`, `RNGFND1_ORIENT = 25`, `RNGFND1_MAX = 40`",
+   "> - **Шаги:** 1 — тесты без SITL; 2–3 — SITL (дальномер в автопилоте, параметр `RF_OFFSET_CM`); 4 — стол (ESP32 с синусом, затем реальный дальномер; на реальном FC — без пропов)",
+   "> - **Ожидаемый результат:** зелёные тесты; `rangefinder1` и `RFND` в логе SITL; параметр компонента в QGC; `RFND` с данными ESP32, сверенный с показаниями датчика",
+   "> - **Критерии зачёта:** на 10 м `rangefinder1` показывает ~10 м минус «рельеф»; после остановки скрипта через несколько сотен миллисекунд дальномер нездоров; изменение `RF_OFFSET_CM` сразу меняет `DISTANCE_SENSOR`; синус виден в `RFND`; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** SITL не видит дальномер — не перезагружен после `RNGFND1_TYPE` или ориентация не совпадает с `RNGFND1_ORIENT`; «мигает» healthy/unhealthy — отправка реже 10 Гц или нестабильна; QGC не показывает параметры — нет heartbeat или ответы с compid автопилота",
+   "> - **Безопасность:** на реальном FC — на столе, пропеллеры сняты; синтетический дальномер с синусом никогда не летает: перед полётом `RNGFND1_TYPE = 0` или настоящий датчик, сверенный с рулеткой"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** build your own MAVLink component — a virtual rangefinder with a parameter — connect it to ArduPilot SITL and move it to an ESP32 with a real sensor",
+   "> - **Equipment and software:** Python and pytest, ArduPilot SITL, Mission Planner and QGC; an ESP32, a USB-UART adapter, a VL53L1X rangefinder on I2C or a TFmini on UART; optionally a real FC",
+   "> - **Input data:** `examples/mavlink` with `tests/test_component.py` and `virtual_rangefinder.py`; parameters `RNGFND1_TYPE = 10`, `RNGFND1_ORIENT = 25`, `RNGFND1_MAX = 40`",
+   "> - **Steps:** 1 — tests without SITL; 2–3 — SITL (rangefinder in the autopilot, the `RF_OFFSET_CM` parameter); 4 — bench (ESP32 with a sine, then a real rangefinder; on a real FC — props off)",
+   "> - **Expected result:** green tests; `rangefinder1` and `RFND` in the SITL log; the component parameter in QGC; `RFND` with ESP32 data, checked against the sensor readings",
+   "> - **Pass criteria:** at 10 m `rangefinder1` reads ~10 m minus “terrain”; a few hundred milliseconds after the script stops the rangefinder is unhealthy; changing `RF_OFFSET_CM` changes `DISTANCE_SENSOR` at once; the sine shows in `RFND`; in full in the self-check at the end",
+   "> - **Typical errors:** SITL does not see the rangefinder — no reboot after `RNGFND1_TYPE` or orientation not matching `RNGFND1_ORIENT`; “blinks” healthy/unhealthy — sending below 10 Hz or unsteady; QGC shows no parameters — no heartbeat or replies with the autopilot's compid",
+   "> - **Safety:** on a real FC — on the bench with the props off; the synthetic sine rangefinder never flies: before any flight set `RNGFND1_TYPE = 0` or fit a real sensor checked against a tape measure"
+  ]
+ },
+ "mav-multi-vehicle": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** поднять в SITL три аппарата с уникальными sysid, раздать их поток через маршрутизатор, остановить конфликт супервизором, настроить FOLLOW и посчитать минимальную дистанцию срабатывания",
+   "> - **Оборудование и ПО:** только SITL (ArduPilot Copter, три экземпляра), MAVProxy или наземка, mavlink-router (или `--out` MAVProxy), Python и pymavlink",
+   "> - **Исходные данные:** нет; команда запуска — в теории, код супервизора — в тексте третьего шага (`MIN_H = 15` м, порт 14560)",
+   "> - **Шаги:** 1–4 — SITL (три аппарата и высоты RTL, маршрутизация, супервизор и конфликт, FOLLOW); 5 — бумага (расчёт дистанции и сравнение с результатом супервизора)",
+   "> - **Ожидаемый результат:** схема маршрутизации (sysid, порты, подключения); дистанция срабатывания супервизора и минимальная после него; отставание ведомого по логу и поведение при потере ведущего; расчёт минимальной дистанции",
+   "> - **Критерии зачёта:** три sysid, `RTL_ALT_M` 30/40/50 м; «конфликт …» при дистанции меньше 15 м по горизонтали и 5 м по высоте, в LOITER — аппарат с большим sysid; расчёт на числах теории — около 60 м; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** ведомый не следует — SITL без `--mcast` или не задан `FOLL_SYSID`; расчёт без времени торможения и ошибок позиции — дистанция занижена; аппарат «прыгает» в наземке — два аппарата с одинаковым sysid",
+   "> - **Безопасность:** только SITL: супервизор командует каждым аппаратом, чья телеметрия доходит до порта 14560, — не запускать на машине или маршрутизаторе с реальным аппаратом и перед запуском проверить в GCS, что видны только три sysid SITL; FOLLOW на железе в модуль не входит"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** bring up three vehicles with unique sysids in SITL, share their stream through a router, stop a conflict with a supervisor, set up FOLLOW and calculate the minimum trigger distance",
+   "> - **Equipment and software:** SITL only (ArduPilot Copter, three instances), MAVProxy or a GCS, mavlink-router (or MAVProxy `--out`), Python and pymavlink",
+   "> - **Input data:** none; the launch command is in the theory section, the supervisor code in the text of the third step (`MIN_H = 15` m, port 14560)",
+   "> - **Steps:** 1–4 — SITL (three vehicles and RTL altitudes, routing, the supervisor and a conflict, FOLLOW); 5 — paper (distance calculation compared with the supervisor result)",
+   "> - **Expected result:** a routing diagram (sysids, ports, connections); the supervisor trigger distance and the minimum distance after it; the follower's lag from the log and its behaviour when the leader is lost; the minimum distance calculation",
+   "> - **Pass criteria:** three sysids, `RTL_ALT_M` 30/40/50 m; “conflict …” at less than 15 m horizontally and 5 m vertically, the higher sysid put in LOITER; the calculation on the theory numbers — about 60 m; in full in the self-check at the end",
+   "> - **Typical errors:** the follower does not follow — SITL without `--mcast` or `FOLL_SYSID` not set; calculation without braking time and position errors — distance too small; one vehicle “jumps” in the GCS — two vehicles with the same sysid",
+   "> - **Safety:** SITL only: the supervisor commands every vehicle whose telemetry reaches port 14560 — never run it on a machine or router carrying a real vehicle, and check in the GCS that only the three SITL sysids are visible; real FOLLOW flights are outside this module"
+  ]
+ },
+ "mav-protocol": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** разобрать кадр MAVLink 2 вручную, воспроизвести CRC_EXTRA, сделать свой диалект с сообщением `PAYLOAD_STATUS` и считать потери по seq",
+   "> - **Оборудование и ПО:** Python, pymavlink и mavgen, pytest; железо не нужно",
+   "> - **Исходные данные:** `examples/mavlink/` (`mavlink_crc.py`, `decode_frame.py`, `fake_vehicle.py`, `tests/test_protocol.py`); hex-строка кадра HEARTBEAT",
+   "> - **Шаги:** 1 — бумага (разметка кадра), затем `decode_frame.py` и тесты; 2–3 — скрипты на ПК (CRC_EXTRA, `SYS_STATUS`, свой диалект `mydialect.xml` по UDP); 4 — приёмник с подсчётом потерь против `fake_vehicle.py --loss 0.2`",
+   "> - **Ожидаемый результат:** разметка кадра, сверенная с `decode_frame.py`; несошедшийся CRC при порче payload и seq; объяснение про `SYS_STATUS`; принятое сообщение своего диалекта; процент потерь по seq",
+   "> - **Критерии зачёта:** тесты `tests/test_protocol.py` проходят; разметка поле в поле совпала с `decode_frame.py`; CRC_EXTRA своего сообщения совпал с функцией; потери близко к заданным 20 %; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** тест с `SYS_STATUS` не проходит — не исключены extension-поля; сообщение не доходит — разные определения, не совпал CRC_EXTRA; потери 50 % при хорошем радио — два отправителя с одинаковыми sysid/compid",
+   "> - **Безопасность:** работа без железа — рисков нет"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** decode a MAVLink 2 frame by hand, reproduce CRC_EXTRA, build your own dialect with a `PAYLOAD_STATUS` message and count losses by seq",
+   "> - **Equipment and software:** Python, pymavlink and mavgen, pytest; no hardware needed",
+   "> - **Input data:** `examples/mavlink/` (`mavlink_crc.py`, `decode_frame.py`, `fake_vehicle.py`, `tests/test_protocol.py`); the hex string of a HEARTBEAT frame",
+   "> - **Steps:** 1 — paper (marking up the frame), then `decode_frame.py` and the tests; 2–3 — scripts on a PC (CRC_EXTRA, `SYS_STATUS`, your `mydialect.xml` dialect over UDP); 4 — a receiver counting losses against `fake_vehicle.py --loss 0.2`",
+   "> - **Expected result:** the frame markup checked against `decode_frame.py`; a failing CRC when payload and seq are corrupted; the `SYS_STATUS` explanation; the received dialect message; the loss percentage by seq",
+   "> - **Pass criteria:** `tests/test_protocol.py` passes; the markup matches `decode_frame.py` field for field; your message's CRC_EXTRA matches the function; losses close to the set 20 %; in full in the self-check at the end",
+   "> - **Typical errors:** the `SYS_STATUS` test fails — extension fields not excluded; a message never arrives — different definitions, CRC_EXTRA mismatch; 50 % loss on a good radio — two senders with the same sysid/compid",
+   "> - **Safety:** no hardware — no physical risk"
+  ]
+ },
+ "mav-routing": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** раздать поток аппарата через роутер трём клиентам, измерить RTT и потери под `tc netem`, показать head-of-line blocking TCP и нарисовать топологию своей системы",
+   "> - **Оборудование и ПО:** своя машина: ArduPilot SITL (или `examples/mavlink/fake_vehicle.py`), `mavlink-routerd` (или `mavproxy.py --out`), QGC, Python и pymavlink, `tc netem` на `dev lo`",
+   "> - **Исходные данные:** нет; три сценария `tc netem`: чистый, 120±40 мс + 5 %, 300±150 мс + 15 %",
+   "> - **Шаги:** 1–3 — SITL на своей машине (роутер с клиентами на 14550, 14551 и 14552, `link_probe.py` с `TIMESYNC` раз в 100 мс под netem, сценарий 3 через TCP-endpoint); 4 — бумага (схема своей системы)",
+   "> - **Ожидаемый результат:** `COMMAND_ACK` до и после своего heartbeat; гистограммы RTT, медиана, p95 и потери по seq для трёх сценариев; график задержки «телеметрии» через TCP и UDP; схема с sysid/compid, портами и транспортами",
+   "> - **Критерии зачёта:** медиана RTT 240 мс напрямую или 480 мс через роутер (для 300±150 мс — 600 или 1200 мс); допуск на медиану ±10 %, на p95 и потери ±20 %; через TCP задержка растёт до секунд, через UDP — нет; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** медиана около 120 мс — запрос или ответ идёт не через `lo`; скрипт не получает ответов — не шлёт heartbeat или compid совпал с другим; телеметрия с задержкой в секунды и «догоняет» — TCP поверх канала с потерями",
+   "> - **Безопасность:** работа без железа — рисков нет"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** share the vehicle stream with three clients through a router, measure RTT and loss under `tc netem`, show TCP head-of-line blocking and draw your system's topology",
+   "> - **Equipment and software:** your own machine: ArduPilot SITL (or `examples/mavlink/fake_vehicle.py`), `mavlink-routerd` (or `mavproxy.py --out`), QGC, Python and pymavlink, `tc netem` on `dev lo`",
+   "> - **Input data:** none; three `tc netem` scenarios: clean, 120±40 ms + 5 %, 300±150 ms + 15 %",
+   "> - **Steps:** 1–3 — SITL on your machine (router with clients on 14550, 14551 and 14552, `link_probe.py` with `TIMESYNC` every 100 ms under netem, scenario 3 through a TCP endpoint); 4 — paper (your system's diagram)",
+   "> - **Expected result:** `COMMAND_ACK` before and after your heartbeat; RTT histograms, median, p95 and seq loss for three scenarios; a plot of “telemetry” delay over TCP and UDP; a diagram with sysid/compid, ports and transports",
+   "> - **Pass criteria:** median RTT 240 ms direct or 480 ms through the router (for 300±150 ms — 600 or 1200 ms); ±10 % on the median, ±20 % on p95 and loss; TCP delay grows to seconds, UDP does not; in full in the self-check at the end",
+   "> - **Typical errors:** a median around 120 ms — the request or the reply does not go through `lo`; the script gets no replies — it sends no heartbeat or its compid clashes; telemetry seconds late that then “catches up” — TCP over a lossy link",
+   "> - **Safety:** no hardware — no physical risk"
+  ]
+ },
+ "mav-sdk": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** поставить MAVSDK 4, провести в SITL миссию скриптом с таймаутом на каждом ожидании, проверить сырую миссию и прогресс по числам и перенести скрипт на companion",
+   "> - **Оборудование и ПО:** Python venv с `mavsdk==4.2.1` и pymavlink, ArduCopter 4.7.2 SITL (`sim_vehicle.py -v ArduCopter`, экземпляр `-I 7`); для железа — companion за mavlink-router, Mission Planner",
+   "> - **Исходные данные:** нет; скрипт и вывод эталонного прогона (MAVSDK 4.2.1, ArduCopter 4.7.2 SITL) — в тексте второго шага, точки маршрута 40/80/120 м на 20 м",
+   "> - **Шаги:** 1 — установка и проверка версии; 2–3 — SITL (скрипт до `landed and disarmed`, разбор сырой миссии); 4 — SITL на своей машине (offboard, `kill -9`, `tc netem loss 100%`); переход на железо — стол без пропов, затем поле",
+   "> - **Ожидаемый результат:** версия пакета; прогон без TimeoutError; сырые элементы миссии с пересчётом смещений; прогресс и MISSION_CURRENT; частота отсчётов позиции; на железе — скачанная миссия и прогресс",
+   "> - **Критерии зачёта:** `mavsdk.__version__` = 4.2.1, нет `mavsdk_server`; 2·N элементов, seq 0 — дом с `frame=0`; смещения 40/80/120 м ±0.5 м; частота позиции = запрошенной ±10 %; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** `TimeoutError: health: no result in 120 s` — не вызваны `set_rate_health`/`set_rate_position`; облетаются две точки из трёх — нет пункта-подставки; прогресс `-1/0` — план «забыт» после неудачного `download_mission()`",
+   "> - **Безопасность:** пропы — только после прохода скрипта в SITL; `act.arm()` и `act.takeoff()` убраны, пилот взлетает в LOITER на 10 м; никого ближе 15 м (7″ и крупнее — 30 м), геозона 150 м с потолком 30 м; уход с линии больше 10 м — LOITER"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** install MAVSDK 4, fly a mission in SITL with a script that has a timeout on every wait, check the raw mission and progress by the numbers, and move the script to a companion",
+   "> - **Equipment and software:** a Python venv with `mavsdk==4.2.1` and pymavlink, ArduCopter 4.7.2 SITL (`sim_vehicle.py -v ArduCopter`, instance `-I 7`); for hardware — a companion behind mavlink-router, Mission Planner",
+   "> - **Input data:** none; the script and the reference run output (MAVSDK 4.2.1, ArduCopter 4.7.2 SITL) are in the text of the second step, route points 40/80/120 m at 20 m",
+   "> - **Steps:** 1 — install and check the version; 2–3 — SITL (script to `landed and disarmed`, raw mission analysis); 4 — SITL on your machine (offboard, `kill -9`, `tc netem loss 100%`); moving to hardware — bench without props, then field",
+   "> - **Expected result:** the package version; a run with no TimeoutError; raw mission items with the offsets recomputed; progress and MISSION_CURRENT; the position sample rate; on hardware — the downloaded mission and progress",
+   "> - **Pass criteria:** `mavsdk.__version__` = 4.2.1, no `mavsdk_server`; 2·N items, seq 0 — home with `frame=0`; offsets 40/80/120 m ±0.5 m; position rate = requested ±10 %; in full in the self-check at the end",
+   "> - **Typical errors:** `TimeoutError: health: no result in 120 s` — `set_rate_health`/`set_rate_position` not called; two of three points flown — no placeholder item; progress `-1/0` — the plan “forgotten” after a failed `download_mission()`",
+   "> - **Safety:** props on only after the script passed in SITL; no `act.arm()` or `act.takeoff()`: the pilot takes off in LOITER to 10 m; nobody within 15 m (30 m for 7″ and larger), 150 m geofence, 30 m ceiling; over 10 m off the line — LOITER"
+  ]
+ },
+ "mav-services": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** написать свой клиент протокола миссий, устойчивый к потерям, проверить его тестами и в SITL на миссии и геозоне и объяснить упаковку параметров C-cast и bytewise",
+   "> - **Оборудование и ПО:** Python и pytest, ArduPilot SITL и PX4 SITL, Mission Planner; железо не нужно",
+   "> - **Исходные данные:** `examples/mavlink/` (`mav_client.py`, `fake_vehicle.py`, `tests/test_services.py`)",
+   "> - **Шаги:** 1–2 — тесты без SITL (справочный клиент, свой `mission_upload/mission_download` при `loss=0.25`); 3–4 — SITL (миссия из 10 точек и геозона, параметры `MAV_SYSID` и `MAV_SYS_ID`)",
+   "> - **Ожидаемый результат:** свой клиент, проходящий тесты, и тест на `MISSION_ACK` с ошибкой; поэлементное сравнение миссии и геозоны; сырые `param_value` и `param_type` из двух SITL с объяснением",
+   "> - **Критерии зачёта:** тесты проходят при `loss=0.25`; исключение на `MISSION_ACK` с ошибкой; миссия из 10 точек и геозона совпадают поэлементно и видны в Mission Planner; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** значение PX4 прочитано как float — 1.4e-45 вместо 1; схема упаковки угадана без `param_type` и флага `capabilities`; в аппарате на один-два пункта меньше — пункты слались подряд без запросов, ACK не проверен",
+   "> - **Безопасность:** работа без железа — рисков нет"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** write your own loss-tolerant mission protocol client, test it and check it in SITL on a mission and a geofence, and explain C-cast and bytewise parameter packing",
+   "> - **Equipment and software:** Python and pytest, ArduPilot SITL and PX4 SITL, Mission Planner; no hardware needed",
+   "> - **Input data:** `examples/mavlink/` (`mav_client.py`, `fake_vehicle.py`, `tests/test_services.py`)",
+   "> - **Steps:** 1–2 — tests without SITL (reference client, your own `mission_upload/mission_download` at `loss=0.25`); 3–4 — SITL (a 10-point mission and a geofence, the `MAV_SYSID` and `MAV_SYS_ID` parameters)",
+   "> - **Expected result:** your client passing the tests, plus a test for `MISSION_ACK` with an error; an item-by-item comparison of the mission and the fence; raw `param_value` and `param_type` from two SITLs with an explanation",
+   "> - **Pass criteria:** tests pass at `loss=0.25`; an exception on `MISSION_ACK` with an error; the 10-point mission and the fence match item by item and show in Mission Planner; in full in the self-check at the end",
+   "> - **Typical errors:** a PX4 value read as a float — 1.4e-45 instead of 1; packing scheme guessed without `param_type` and the `capabilities` flag; one or two items fewer in the vehicle — items sent back to back without requests, ACK unchecked",
+   "> - **Safety:** no hardware — no physical risk"
+  ]
+ },
+ "nav-vtrn": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** построить навигацию по рельефу и карте: визуальную одометрию, привязку кадра к ортофото и их слияние, подать результат в ArduCopter SITL как второй GPS и пройти потерю GNSS, ложную привязку и возврат",
+   "> - **Оборудование и ПО:** Python и OpenCV 5.0, ArduCopter 4.6.3 SITL (`sitl_vtrn.py`); для железа — квадрокоптер с камерой строго вниз, дальномер (`RNGFND1_ORIENT = 25`), ортофото участка",
+   "> - **Исходные данные:** синтетическая карта `vtrn_lab.py` 4096×4096 px по 0.25 м/px (1024×1024 м); камера 640×480, f = 500 px, AGL 100 м, 460 кадров, маршрут 2295 м; скрипты — в `examples/nav-vtrn/`",
+   "> - **Шаги:** 1–4 — синтетические кадры на ПК (камера, одометрия, привязка, слияние); 5–7 — SITL (узел как GPS2, потеря GNSS, отказы); переход на железо: 1 — карта, 2 — стенд без пропов, 3 — поле (запись), 4 — replay, 5–6 — поле",
+   "> - **Ожидаемый результат:** таблица ошибки VO для трёх прогонов и график «ошибка — путь» с причинами дрейфа; статистика привязок; вывод SITL и dataflash-лога (`GPS.U`, `XKF4.SP`); воспроизведённый отказ",
+   "> - **Критерии зачёта:** VO в конце маршрута порядка 6, 28 и 293 м; медиана привязок ≤ 0.5 м; маршрут и RTL с ошибкой EKF ≤ 3 м; ложная привязка +60 м отброшена; на железе — медиана ≤ 3 м, p95 ≤ 10 м; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** `PreArm: GPS 2: not healthy` — `GPS_INPUT` реже 5 Гц; сползание вбок на зрении — курс EKF ушёл на градусы; улёт на сотни метров при `GPS2 fix = 3` — узел ослеп и шлёт счисление, нужно 2 с без VO → `fix_type = 1`",
+   "> - **Безопасность:** стенд — пропы сняты; полёты на 60–120 м в прямой видимости, никого ближе 15 м (7″ и крупнее — 30 м); AltHold при `EKF variance` или `GPS Glitch`; живой режим — после п. 4 и 5, геозона до 400 м, `FS_EKF_ACTION = 1`, GNSS не глушить"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** build terrain and map navigation: visual odometry, frame-to-orthophoto matching and their fusion, feed the result to ArduCopter SITL as a second GPS and fly through GNSS loss, a false fix and the return",
+   "> - **Equipment and software:** Python and OpenCV 5.0, ArduCopter 4.6.3 SITL (`sitl_vtrn.py`); for hardware — a quadcopter with a straight-down camera, a rangefinder (`RNGFND1_ORIENT = 25`), an orthophoto of the area",
+   "> - **Input data:** the synthetic `vtrn_lab.py` map, 4096×4096 px at 0.25 m/px (1024×1024 m); camera 640×480, f = 500 px, AGL 100 m, 460 frames, a 2295 m route; scripts in `examples/nav-vtrn/`",
+   "> - **Steps:** 1–4 — synthetic frames on a PC (camera, odometry, matching, fusion); 5–7 — SITL (node as GPS2, GNSS loss, failures); moving to hardware: 1 — map, 2 — bench without props, 3 — field (recording), 4 — replay, 5–6 — field",
+   "> - **Expected result:** a VO error table for three runs and an “error vs distance” plot with the drift causes; fix statistics; the SITL output and the dataflash log (`GPS.U`, `XKF4.SP`); one reproduced failure",
+   "> - **Pass criteria:** VO end error about 6, 28 and 293 m; median fix error ≤ 0.5 m; route and RTL with EKF error ≤ 3 m; +60 m false fix rejected; hardware: median ≤ 3 m, p95 ≤ 10 m; in full in the self-check at the end",
+   "> - **Typical errors:** `PreArm: GPS 2: not healthy` — `GPS_INPUT` slower than 5 Hz; sideways creep on vision — the EKF heading off by degrees; flyaway with `GPS2 fix = 3` — the node is blind and dead-reckons; send `fix_type = 1` after 2 s without VO",
+   "> - **Safety:** bench — props off; flights at 60–120 m in line of sight, nobody within 15 m (30 m for 7″ and larger); AltHold on `EKF variance` or `GPS Glitch`; live mode only after items 4 and 5, 400 m geofence, `FS_EKF_ACTION = 1`, never jam GNSS"
+  ]
+ },
+ "payload-gimbal": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** подключить подвес и управлять им с пульта и из кода companion, провести миссию с ROI и съёмкой по дистанции и проверить центр масс аппарата с нагрузкой",
+   "> - **Оборудование и ПО:** ArduPilot SITL с симулированным подвесом (`MNT1_TYPE = 1`) или реальный подвес; Python и pymavlink, наземка с инспектором MAVLink; для шага с нагрузкой — аппарат и груз",
+   "> - **Исходные данные:** нет; параметры `RC6_OPTION = 213`, `RC8_OPTION = 214`, `MNT1_RC_RATE`; миссия с `DO_SET_ROI_LOCATION` и `DO_SET_CAM_TRIGG_DIST` 5 м — в тексте",
+   "> - **Шаги:** 1–4 — SITL или стол без пропов (компонент подвеса, пульт, команды из кода, миссия с ROI и съёмкой); 5 — стол без пропов, затем поле (висение на 2–3 м без нагрузки и с ней) или расчёт по массам",
+   "> - **Ожидаемый результат:** частота `GIMBAL_DEVICE_ATTITUDE_STATUS`; выбор режима стика; `COMMAND_ACK` и разница режимов рыскания; число `CAM` в логе миссии; разброс средних `RCOU` спереди и сзади в процентах и решение",
+   "> - **Критерии зачёта:** `MNT1_RC_RATE = 0` — стик задаёт угол, 30 — скорость; `COMMAND_ACK` = ACCEPTED; число `CAM` = ⌈длина отрезка / 5 м⌉ (или на один-два меньше); разброс `RCOU` больше ~10 % — двигать груз или батарею; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** в обоих режимах подвес ведёт себя одинаково — флаг не дошёл, проверить param5 и `COMMAND_ACK`; на PX4 `DENIED` — не было `MAV_CMD_DO_GIMBAL_MANAGER_CONFIGURE`; первого кадра нет — без param3 = 1",
+   "> - **Безопасность:** на реальном аппарате команды подвеса — со снятыми пропеллерами: батарея подключена, аппарат можно заармить; висение на 2–3 м, никого ближе 15 м (7″ и крупнее — 30 м); посадка сразу при сносе, раскачке или выходе мотора в `RCOU` выше 85 %"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** connect a gimbal and control it from the transmitter and from companion code, fly a mission with ROI and distance-triggered photos, and check the vehicle's centre of mass with the payload",
+   "> - **Equipment and software:** ArduPilot SITL with a simulated gimbal (`MNT1_TYPE = 1`) or a real gimbal; Python and pymavlink, a GCS with the MAVLink inspector; for the payload step — a vehicle and a payload",
+   "> - **Input data:** none; the parameters `RC6_OPTION = 213`, `RC8_OPTION = 214`, `MNT1_RC_RATE`; the mission with `DO_SET_ROI_LOCATION` and `DO_SET_CAM_TRIGG_DIST` 5 m is in the text",
+   "> - **Steps:** 1–4 — SITL or bench without props (gimbal component, transmitter, commands from code, mission with ROI and photos); 5 — bench without props, then field (hover at 2–3 m without and with the payload) or a calculation from masses",
+   "> - **Expected result:** the `GIMBAL_DEVICE_ATTITUDE_STATUS` rate; the chosen stick mode; `COMMAND_ACK` and the difference between yaw modes; the `CAM` count in the mission log; the front/rear spread of mean `RCOU` in percent and the decision",
+   "> - **Pass criteria:** `MNT1_RC_RATE = 0` — stick sets angle, 30 — rate; `COMMAND_ACK` = ACCEPTED; `CAM` count = ⌈leg length / 5 m⌉ (or one or two fewer); `RCOU` spread over ~10 % — move the payload or battery; in full in the self-check at the end",
+   "> - **Typical errors:** the gimbal behaves the same in both modes — the flag did not arrive, check param5 and `COMMAND_ACK`; `DENIED` on PX4 — no `MAV_CMD_DO_GIMBAL_MANAGER_CONFIGURE` first; no first frame — param3 = 1 missing",
+   "> - **Safety:** real vehicle: gimbal work with props off — the battery is connected and it can be armed; hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger); land at once on drift, oscillation or any `RCOU` motor output above 85 %"
+  ]
+ },
+ "per-camera": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** посчитать оптику камеры под задачу, откалибровать камеру и проверить калибровку по σ параметров, измерить FPS и задержку glass-to-glass и настроить поток в QGC и по RTSP",
+   "> - **Оборудование и ПО:** Python 3.13, NumPy 2.5, OpenCV 5.0.0 (`pip install opencv-python-headless==5.0.0.93`); для шагов 3–6 — камера (USB или CSI), companion, GStreamer, QGC, VLC, mediamtx или gst-rtsp-server",
+   "> - **Исходные данные:** паспортные данные камер Raspberry Pi; синтетическая доска 9×6 с клеткой 25 мм и истиной f = 900 px, k₁ = −0.28; для своей камеры — распечатанная доска 9×6",
+   "> - **Шаги:** 1–2 — расчёт без камеры (оптика, калибровка на синтетической доске); калибровка своей камеры — стол; 3–6 — стол с камерой и companion (захват, задержка, поток в QGC, RTSP)",
+   "> - **Ожидаемый результат:** GSD, смаз, перекос и пиксели на цели для своей камеры; три прогона калибровки с σ параметров; своя калибровка; FPS и дропы; медиана и p95 задержки; битрейт и интервал ключевых кадров",
+   "> - **Критерии зачёта:** GSD 2.95 см/px на 50 м, смаз 0.68 и 5.32 px при 1/500 с; прогон A — f_x 899 ± 1 px, прогон B — σ(f_x) порядка 80 px; своя камера — RMS < 0.5–1 px, σ(f_x) < 1 %; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** GSD вдвое меньше верного (1.48 вместо 2.95 см/px) — взят пиксель 1.4 мкм вместо биннинга 2×2; «RMS 0.4 px», а f_x врёт на 2 % — все кадры фронтальные, σ(f_x) не проверена; задержка растёт со временем — очередь буферов, нужен BUFFERSIZE 1",
+   "> - **Безопасность:** калибровать камеру до установки на дрон или со снятыми пропеллерами, АКБ не подключена; расчётная часть — без железа"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** calculate the camera optics for the task, calibrate the camera and judge the calibration by parameter σ, measure FPS and glass-to-glass latency, and set up streaming to QGC and over RTSP",
+   "> - **Equipment and software:** Python 3.13, NumPy 2.5, OpenCV 5.0.0 (`pip install opencv-python-headless==5.0.0.93`); for steps 3–6 — a camera (USB or CSI), a companion, GStreamer, QGC, VLC, mediamtx or gst-rtsp-server",
+   "> - **Input data:** Raspberry Pi camera datasheet values; a synthetic 9×6 board with 25 mm squares and ground truth f = 900 px, k₁ = −0.28; for your camera — a printed 9×6 board",
+   "> - **Steps:** 1–2 — calculation without a camera (optics, calibration on the synthetic board); calibrating your camera — bench; 3–6 — bench with a camera and companion (capture, latency, stream to QGC, RTSP)",
+   "> - **Expected result:** GSD, blur, skew and pixels on target for your camera; three calibration runs with parameter σ; your own calibration; FPS and drops; median and p95 latency; bitrate and keyframe interval",
+   "> - **Pass criteria:** GSD 2.95 cm/px at 50 m, blur 0.68 and 5.32 px at 1/500 s; run A: f_x 899 ± 1 px, run B: σ(f_x) about 80 px; your camera: RMS < 0.5–1 px, σ(f_x) < 1 %; in full in the self-check at the end",
+   "> - **Typical errors:** GSD half the correct value (1.48 instead of 2.95 cm/px) — the 1.4 µm pixel used instead of 2×2 binning; “RMS 0.4 px” but f_x off by 2 % — all frames frontal, σ(f_x) unchecked; latency growing over time — buffer queue, use BUFFERSIZE 1",
+   "> - **Safety:** calibrate the camera before fitting it to the drone or with the props off and the battery disconnected; the calculation part — no hardware"
+  ]
+ },
+ "per-cv": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** запустить классические детекторы (ArUco, HSV), дообучить nano-модель на своих кадрах, запустить её на борту с профилем по стадиям и оценить precision/recall с выбором порога по цене ошибки",
+   "> - **Оборудование и ПО:** камера и companion (Jetson с TensorRT FP16 через `trtexec` или Pi с NCNN/ONNX Runtime, Coral/Hailo), OpenCV, ПК для обучения (Ultralytics/NanoDet), разметка (CVAT/LabelImg/Roboflow), трекер ByteTrack/SORT",
+   "> - **Исходные данные:** нет; свои 300+ кадров объекта, отложенный набор — 20%",
+   "> - **Шаги:** 1 — стол с камерой (ArUco и HSV); 2 — съёмка с борта в ручном полёте или с руки, затем разметка и обучение на ПК; 3 — на борту (инференс, профиль по стадиям); 4 — расчёт метрик на отложенном наборе",
+   "> - **Ожидаемый результат:** FPS и профиль по стадиям с камерой; precision/recall/mAP по условиям; кривая precision–recall по 5 порогам и выбранный порог с обоснованием; классы ложных срабатываний с мерами; стабильность ID трекера",
+   "> - **Критерии зачёта:** FPS измерен с камерой по стадиям; precision/recall на отложенном наборе 20 % посчитаны как в примере (90 / (90 + 10) = 0.90 и 90 / 100 = 0.90); кривая по 5 порогам, порог обоснован; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** 30 fps на файле, 8 fps с камеры — захват и конверсия на CPU, копии кадра; mAP 0.9 на валидации, в поле не видит — валидация из того же распределения; ложные срабатывания на тенях и бликах — мало негативных примеров",
+   "> - **Безопасность:** съёмка с борта — ручной полёт, никого ближе 15 м (7″ и крупнее — 30 м), объект на подставке или шесте, не в руках"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** run classic detectors (ArUco, HSV), fine-tune a nano model on your own frames, run it on board with a per-stage profile and evaluate precision/recall, choosing the threshold by the cost of error",
+   "> - **Equipment and software:** a camera and a companion (Jetson with TensorRT FP16 via `trtexec` or a Pi with NCNN/ONNX Runtime, Coral/Hailo), OpenCV, a PC for training (Ultralytics/NanoDet), labelling (CVAT/LabelImg/Roboflow), a ByteTrack/SORT tracker",
+   "> - **Input data:** none; your own 300+ frames of the object, a 20% held-out set",
+   "> - **Steps:** 1 — bench with a camera (ArUco and HSV); 2 — footage from the vehicle in manual flight or by hand, then labelling and training on a PC; 3 — on board (inference, per-stage profile); 4 — metrics on the held-out set",
+   "> - **Expected result:** FPS and per-stage profile with the camera; precision/recall/mAP by condition; a precision–recall curve over 5 thresholds and the chosen threshold with a reason; false-positive classes with measures; tracker ID stability",
+   "> - **Pass criteria:** per-stage FPS with the camera; precision/recall on the 20 % held-out set as in the example (90 / (90 + 10) = 0.90 and 90 / 100 = 0.90); a curve over 5 thresholds, threshold justified; in full in the self-check at the end",
+   "> - **Typical errors:** 30 fps from a file, 8 fps from the camera — capture and conversion on the CPU, frame copies; mAP 0.9 in validation but blind in the field — validation from the training distribution; false positives on shadows and glare — too few negatives",
+   "> - **Safety:** footage from the vehicle — manual flight, nobody within 15 m (30 m for 7″ and larger), the object on a stand or pole, not in someone's hands"
+  ]
+ },
+ "per-depth-avoid": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** построить секторную карту препятствий из карты глубины, посчитать безопасную скорость от дальности и задержки датчика и проверить в SITL остановку перед стеной и обход BendyRuler",
+   "> - **Оборудование и ПО:** Python и numpy, функции `depth_to_sectors()` и `max_safe_speed()`; ArduPilot SITL, Mission Planner; глубинная камера в Gazebo — по желанию",
+   "> - **Исходные данные:** карта глубины: своя запись из Gazebo (`examples/ros2-docker`), кадр из открытого RGB-D набора или синтетический массив, как в `tests/test_perception.py`",
+   "> - **Шаги:** 1–2 — расчёт на данных (72 сектора и полярная диаграмма, бюджет скорости); 3 — SITL (Loiter перед стеной, `AVOID_BEHAVE` 0 и 1, Auto с `OA_TYPE = 1`)",
+   "> - **Ожидаемый результат:** полярная диаграмма с секторами «нет данных»; v_max своего датчика и задержка, вдвое уменьшающая её; логи остановки в Loiter и обхода в Auto; `OA_BR_LOOKAHEAD`, при котором BendyRuler застревает",
+   "> - **Критерии зачёта:** стена справа — сектора 5–40°, сектор 180° равен 65535; на данных примера (6 м, 2 м, 3 м/с², 0.3 с) ≈ 4.1 м/с; в Loiter остановка в ~3 м (`AVOID_MARGIN = 3`); полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** аппарат не реагирует — `PRX1_TYPE` не 2, неверный `angle_offset` или сообщения реже раза в 0.5 с; «боится» пустого направления — мусор в секторе вместо 65535; обход не работает в миссии — `OA_TYPE = 0` или Dijkstra без геозоны",
+   "> - **Безопасность:** работа без железа — рисков нет"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** build a sector obstacle map from a depth map, compute the safe speed from sensor range and latency, and check in SITL the stop in front of a wall and BendyRuler avoidance",
+   "> - **Equipment and software:** Python and numpy, the `depth_to_sectors()` and `max_safe_speed()` functions; ArduPilot SITL, Mission Planner; optionally a depth camera in Gazebo",
+   "> - **Input data:** a depth map: your own Gazebo recording (`examples/ros2-docker`), a frame from an open RGB-D dataset or a synthetic array as in `tests/test_perception.py`",
+   "> - **Steps:** 1–2 — calculation on data (72 sectors and a polar plot, speed budget); 3 — SITL (Loiter in front of a wall, `AVOID_BEHAVE` 0 and 1, Auto with `OA_TYPE = 1`)",
+   "> - **Expected result:** a polar plot with “no data” sectors; v_max of your sensor and the latency that halves it; logs of the Loiter stop and the Auto detour; the `OA_BR_LOOKAHEAD` at which BendyRuler gets stuck",
+   "> - **Pass criteria:** a wall to the right — sectors 5–40°, the 180° sector equals 65535; on the example data (6 m, 2 m, 3 m/s², 0.3 s) ≈ 4.1 m/s; in Loiter a stop at ~3 m (`AVOID_MARGIN = 3`); in full in the self-check at the end",
+   "> - **Typical errors:** the vehicle ignores the obstacle — `PRX1_TYPE` not 2, wrong `angle_offset` or messages less often than every 0.5 s; it “fears” an empty direction — junk instead of 65535; detour fails in a mission — `OA_TYPE = 0` or Dijkstra without a geofence",
+   "> - **Safety:** no hardware — no physical risk"
+  ]
+ },
+ "per-edge-ml": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** измерить задержку конвейера зрения на своём вычислителе по перцентилям, проверить её в долгом тепловом прогоне и после квантования и оценить модель по срезам с порогом по цене ошибки",
+   "> - **Оборудование и ПО:** вычислитель (Pi, Jetson или ноутбук как эталон), ONNX Runtime или OpenCV DNN, модель YOLO-n на 320 и 640 px; USB-ваттметр — по желанию",
+   "> - **Исходные данные:** `latency_bench.py` из `examples/perception`; видеофайл; 300 кадров для PTQ и 200 размеченных кадров из своих полётов, разделённых по полётам",
+   "> - **Шаги:** 1 — стол (профиль `bench(fn, ...)` и весь конвейер на видеофайле); 2 — стол (20 минут непрерывно, затем FP16 или INT8); 3 — разметка и расчёт метрик по срезам",
+   "> - **Ожидаемый результат:** профиль p50/p95/p99/max и доля инференса; p99 по минутам с температурой и частотами; таблица до и после квантования; precision/recall по срезам «ближе 30 м / дальше 30 м» и «день / сумерки» с порогом",
+   "> - **Критерии зачёта:** есть профиль с долей инференса; p99 на двадцатой минуте вдвое хуже первой — бюджет не выполнен; INT8 теряет обычно 1–5 пунктов mAP50-95; p99 сравнён с бюджетом задачи (в примере ≤ 80 мс); полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** на столе 30 кадров/с, в полёте через 10 минут 12 — троттлинг без обдува; после INT8 модель «ослепла» в сумерках — калибровка PTQ только на дневных кадрах; метрики отличные, в поле пропуски — разбиение по кадрам вместо полётов",
+   "> - **Безопасность:** вычислитель на столе и записанные кадры, полётов в лабораторной нет — физических рисков нет"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** measure the vision pipeline latency on your own computer by percentiles, check it in a long thermal run and after quantisation, and evaluate the model by slices with a threshold set by the cost of error",
+   "> - **Equipment and software:** a computer (Pi, Jetson or a laptop as a reference), ONNX Runtime or OpenCV DNN, a YOLO-n model at 320 and 640 px; optionally a USB power meter",
+   "> - **Input data:** `latency_bench.py` from `examples/perception`; a video file; 300 frames for PTQ and 200 labelled frames from your own flights, split by flight",
+   "> - **Steps:** 1 — bench (`bench(fn, ...)` profile and the whole pipeline on a video file); 2 — bench (20 minutes non-stop, then FP16 or INT8); 3 — labelling and metrics by slice",
+   "> - **Expected result:** a p50/p95/p99/max profile and the inference share; p99 per minute with temperature and clocks; a before/after quantisation table; precision/recall by the slices “closer than 30 m / beyond 30 m” and “day / dusk” with a threshold",
+   "> - **Pass criteria:** a profile with the inference share; p99 at minute twenty twice as bad as the first — budget missed; INT8 usually loses 1–5 points of mAP50-95; p99 compared with the task budget (≤ 80 ms in the example); in full in the self-check at the end",
+   "> - **Typical errors:** 30 fps on the bench, 12 in flight after 10 minutes — throttling without airflow; after INT8 the model goes “blind” at dusk — PTQ calibrated on daytime frames only; great test metrics, misses in the field — split by frame instead of by flight",
+   "> - **Safety:** a computer on the bench and recorded frames, no flights in this lab — no physical risk"
+  ]
+ },
+ "per-fpv-footage": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** рассчитать для FPV-съёмки выдержку, ND-фильтр и ISO, объём записи, наклон камеры под скорость и назвать причины и исправления четырёх дефектов видео",
+   "> - **Оборудование и ПО:** бумага и калькулятор; камера f/2.5, ISO от 100, фильтры ND2…ND64; для железа — аппарат с экшн-камерой, Blackbox, Gyroflow, весы",
+   "> - **Исходные данные:** условия в тексте: сцены A–F с EV, fps и углом затвора; сессия 6 батарей по 4 минуты, 4K60 при 120 Мбит/с; θ₀ = 30° на 20 м/с; четыре описания дефектов",
+   "> - **Шаги:** 1–4 — бумага (экспозиция, карта и объём записи, наклон камеры, четыре дефекта); переход на железо — стол без пропов (камера, крепление, питание, взвешивание), затем поле (висение на 1–2 м и круг с Blackbox)",
+   "> - **Ожидаемый результат:** таблица t, n, фильтр и ISO для сцен; объём на полёт и сессию, класс карты; углы наклона и положение горизонта; причина и исправление для каждого дефекта; на железе — строка журнала первого полёта",
+   "> - **Критерии зачёта:** F — t = 1/60 с, n = 4.45 ± 0.02, ND32, ISO 146 ± 2; 3.6 ГБ за полёт, 21.6 ГБ за сессию, V30; 2.37 ± 0.02 ч для 128 ГБ; θ(30 м/с) = 52.4 ± 0.2°; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** ND32 для сцены A — 5.45 округлили вниз, пересвет на 0.45 стопа; 120 Мбит/с принято за 120 МБ/с — объём в 8 раз больше; v/v₀ без квадрата — 35.8° вместо 42.1° на 25 м/с",
+   "> - **Безопасность:** пропеллеры сняты, пока ставишь камеру; у воздушного модуля антенны — до подачи питания; первый полёт — висение на 1–2 м, никого ближе 15 м (7″ и крупнее — 30 м); посадка, если газ висения или звук моторов изменились или крепление сдвинулось"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** calculate the shutter, ND filter and ISO for FPV footage, the recording volume and the camera tilt for a speed, and name the causes and fixes of four video defects",
+   "> - **Equipment and software:** paper and a calculator; a camera at f/2.5, ISO from 100, ND2…ND64 filters; for hardware — a vehicle with an action camera, Blackbox, Gyroflow, scales",
+   "> - **Input data:** conditions in the text: scenes A–F with EV, fps and shutter angle; a session of 6 batteries of 4 minutes, 4K60 at 120 Mbit/s; θ₀ = 30° at 20 m/s; four defect descriptions",
+   "> - **Steps:** 1–4 — paper (exposure, card and recording volume, camera tilt, four defects); moving to hardware — bench without props (camera, mount, power, weighing), then field (hover at 1–2 m and a circle with Blackbox)",
+   "> - **Expected result:** a table of t, n, filter and ISO for the scenes; volume per flight and session, card class; tilt angles and horizon position; cause and fix for each defect; on hardware — a log entry for the first flight",
+   "> - **Pass criteria:** F — t = 1/60 s, n = 4.45 ± 0.02, ND32, ISO 146 ± 2; 3.6 GB per flight, 21.6 GB per session, V30; 2.37 ± 0.02 h for 128 GB; θ(30 m/s) = 52.4 ± 0.2°; in full in the self-check at the end",
+   "> - **Typical errors:** ND32 for scene A — 5.45 rounded down, 0.45 stop overexposed; 120 Mbit/s taken as 120 MB/s — volume 8 times too large; v/v₀ without the square — 35.8° instead of 42.1° at 25 m/s",
+   "> - **Safety:** props off while fitting the camera; on an air unit, antennas on before power; first flight — hover at 1–2 m, nobody within 15 m (30 m for 7″ and larger); land if hover throttle or motor sound changed or the mount shifted"
+  ]
+ },
+ "per-geometry": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** откалибровать бортовую камеру, проверить цепочку «пиксель → точка на земле» на синтетике, составить бюджет ошибок и измерить ошибку координат предметов на реальном полёте",
+   "> - **Оборудование и ПО:** бортовая камера, распечатанная шахматная доска 9×6 (клетка 25 мм) на жёсткой основе, OpenCV (`calibrateCamera`, `calibrateCameraExtended`), `camgeo` из `examples/perception`; аппарат с логом ATT и GPS",
+   "> - **Исходные данные:** нет; синтетический пример цепочки — в тексте второго шага; на поле — два предмета в известных координатах",
+   "> - **Шаги:** 1 — стол (видео 60 с, 30 резких кадров, калибровка); 2 — расчёт (синтетическая цепочка и бюджет ошибок); 3 — поле (съёмка предметов с 30–50 м в ручном полёте)",
+   "> - **Ожидаемый результат:** K, дисторсия, RMS и σ(f_x) со сравнением с паспортом; таблица смещений точки на земле для четырёх ошибок; координаты предметов по кадру против измеренных",
+   "> - **Критерии зачёта:** RMS < 1 px, σ(f_x) < 1 %, f_x в пределах ~5 % от паспорта; цепочка возвращает точку 25.0, −8.0 до миллиметров; крен 1° — около 1 м на 60 м у надира; на реальных данных ошибка — единицы метров; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** точки зеркальны относительно курса — перепутаны системы камеры и борта или знак крена; ошибка растёт к краям — не снята дисторсия; точка «гуляет» на манёврах — рассинхрон кадра и ориентации; ошибка десятки метров — система координат или время",
+   "> - **Безопасность:** съёмка — ручной полёт, никого ближе 15 м (7″ и крупнее — 30 м) от траектории; кто раскладывал предметы, отходит до арма"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** calibrate the onboard camera, check the “pixel → ground point” chain on synthetic data, build an error budget and measure the coordinate error of objects in a real flight",
+   "> - **Equipment and software:** the onboard camera, a printed 9×6 chessboard (25 mm squares) on a rigid backing, OpenCV (`calibrateCamera`, `calibrateCameraExtended`), `camgeo` from `examples/perception`; a vehicle logging ATT and GPS",
+   "> - **Input data:** none; the synthetic chain example is in the text of the second step; in the field — two objects at known coordinates",
+   "> - **Steps:** 1 — bench (a 60 s video, 30 sharp frames, calibration); 2 — calculation (synthetic chain and error budget); 3 — field (shooting the objects from 30–50 m in manual flight)",
+   "> - **Expected result:** K, distortion, RMS and σ(f_x) compared with the datasheet; a table of ground-point offsets for four errors; object coordinates from the frame against the measured ones",
+   "> - **Pass criteria:** RMS < 1 px, σ(f_x) < 1 %, f_x within ~5 % of the datasheet; chain returns 25.0, −8.0 to the mm; 1° roll — about 1 m at 60 m at nadir; real-data error a few metres; in full in the self-check at the end",
+   "> - **Typical errors:** points mirrored about the heading — camera and body frames or the roll sign mixed up; error growing toward the edges — distortion not removed; the point “wanders” in manoeuvres — frame and attitude out of sync; tens of metres — coordinate frame or timing",
+   "> - **Safety:** shooting — manual flight, nobody within 15 m (30 m for 7″ and larger) of the flight path; whoever placed the objects steps back before arming"
+  ]
+ },
+ "per-landing": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** найти посадочный маркер и оценить дальность до него по кадру, подать цель в ArduPilot SITL через `LANDING_TARGET` и проверить точность посадки и поведение при потере цели для трёх значений `PLND_STRICT`",
+   "> - **Оборудование и ПО:** OpenCV (`cv2.aruco.ArucoDetector`, `solvePnP`) с калибровкой из модуля про геометрию, рулетка, распечатанный маркер 15 см; ArduPilot SITL, Python и pymavlink",
+   "> - **Исходные данные:** записанное видео посадки или съёмка телефоном сверху над маркером; отправитель `LANDING_TARGET` и функция `ground_to_pixel` — в тексте второго шага",
+   "> - **Шаги:** 1 — записанное видео или стол (детектор, поза, три высоты по рулетке); 2–3 — SITL (`LANDING_TARGET` с `PLND_ENABLED = 1` и дальномером, 10 посадок с ветром, потеря цели на 6 с)",
+   "> - **Ожидаемый результат:** график дальности по маркеру против рулетки; высота, с которой маркер теряется; лог `PL`; ошибки касания 10 посадок; таблица поведения при потере цели для трёх `PLND_STRICT`",
+   "> - **Критерии зачёта:** расхождение с рулеткой не больше Z/w и не меньше 2 см; маркер теряется при стороне < 20 px (при f = 600 px — 4.5 м); `TAcq = 1`; ошибка ≤ 15 см в 9 из 10 посадок; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** расхождение на всех высотах одно в процентах — неверна сторона маркера или калибровка при другом разрешении; спираль над целью — перепутаны оси или знаки angle_x/angle_y; `PL.TAcq` остаётся 0 — `PLND_TYPE` не 1 или неподдерживаемый `frame`",
+   "> - **Безопасность:** работа без железа — рисков нет"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** find a landing marker and estimate the distance to it from the frame, feed the target to ArduPilot SITL through `LANDING_TARGET` and check landing accuracy and the behaviour on target loss for three `PLND_STRICT` values",
+   "> - **Equipment and software:** OpenCV (`cv2.aruco.ArucoDetector`, `solvePnP`) with the calibration from the geometry module, a tape measure, a printed 15 cm marker; ArduPilot SITL, Python and pymavlink",
+   "> - **Input data:** a recorded landing video or phone footage from above a marker; the `LANDING_TARGET` sender and the `ground_to_pixel` function are in the text of the second step",
+   "> - **Steps:** 1 — recorded video or bench (detector, pose, three heights against a tape); 2–3 — SITL (`LANDING_TARGET` with `PLND_ENABLED = 1` and a rangefinder, 10 landings with wind, target lost for 6 s)",
+   "> - **Expected result:** a plot of marker distance against the tape; the height where the marker is lost; the `PL` log; touchdown errors of 10 landings; a table of target-loss behaviour for three `PLND_STRICT` values",
+   "> - **Pass criteria:** error against the tape at most Z/w, at least 2 cm; marker lost below a 20 px side (4.5 m at f = 600 px); `TAcq = 1`; error ≤ 15 cm in 9 of 10 landings; in full in the self-check at the end",
+   "> - **Typical errors:** the same percentage error at every height — wrong marker side or calibration at another resolution; spiralling over the target — angle_x/angle_y axes or signs swapped; `PL.TAcq` stays 0 — `PLND_TYPE` not 1 or an unsupported `frame`",
+   "> - **Safety:** no hardware — no physical risk"
+  ]
+ },
+ "per-mapping": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** обработать открытый набор снимков в ODM, проверить влияние перекрытия на результат и рассчитать свою съёмочную миссию с проверкой в SITL",
+   "> - **Оборудование и ПО:** ODM, QGIS, Python и `examples/perception/camgeo.py` (`gsd_cm()`, `footprint_m()`, `survey_spacing()`), Mission Planner (Survey Grid) или QGC, ArduPilot SITL; по желанию — `examples/inspection`",
+   "> - **Исходные данные:** открытый набор ODM (например, `odm_data_aukerman`); своя камера и требование GSD 3 см",
+   "> - **Шаги:** 1–2 — записанные данные (обработка в ODM, эксперимент с каждым вторым снимком); 3 — расчёт и SITL (своя миссия с `DO_SET_CAM_TRIGG_DIST`); 4 — по желанию, инспекция по линии (`plan.py`, `geotag.py`)",
+   "> - **Ожидаемый результат:** ортофото и DSM; ошибка перепроекции, число совпавших точек и покрытие из отчёта; сравнение 80 % → 60 % и вывод одним предложением; высота, шаг, расстояние между галсами и скорость; число `CAM` в логе SITL",
+   "> - **Критерии зачёта:** пример теории (100 м, HFOV 84°, VFOV 62°) — footprint 180 × 120 м, снимок каждые 24 м, галсы через 54 м; смаз не больше ~0.5 GSD; число `CAM` совпало с расчётом с точностью до разворотов; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** дыры и «плывущие» участки — недостаточное перекрытие или однородная текстура; снимков в логе меньше, чем файлов — пропуски спуска, нет обратной связи; смазанные кадры на одной стороне галсов — попутный ветер и длинная выдержка",
+   "> - **Безопасность:** работа без железа — рисков нет"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** process an open image set in ODM, check how overlap affects the result, and plan your own survey mission and check it in SITL",
+   "> - **Equipment and software:** ODM, QGIS, Python and `examples/perception/camgeo.py` (`gsd_cm()`, `footprint_m()`, `survey_spacing()`), Mission Planner (Survey Grid) or QGC, ArduPilot SITL; optionally `examples/inspection`",
+   "> - **Input data:** an open ODM dataset (for example, `odm_data_aukerman`); your camera and a 3 cm GSD requirement",
+   "> - **Steps:** 1–2 — recorded data (processing in ODM, the every-second-image experiment); 3 — calculation and SITL (your mission with `DO_SET_CAM_TRIGG_DIST`); 4 — optional, linear inspection (`plan.py`, `geotag.py`)",
+   "> - **Expected result:** orthophoto and DSM; reprojection error, matched points and coverage from the report; the 80 % → 60 % comparison and a one-sentence conclusion; altitude, photo spacing, line spacing and speed; the `CAM` count in the SITL log",
+   "> - **Pass criteria:** theory example (100 m, HFOV 84°, VFOV 62°): footprint 180 × 120 m, photo every 24 m, lines 54 m apart; blur no more than ~0.5 GSD; the `CAM` count matches the calculation up to turns; in full in the self-check at the end",
+   "> - **Typical errors:** holes and “floating” areas — too little overlap or uniform texture; fewer images in the log than files — missed triggers, no feedback; blurred frames on one side of the lines — tailwind and a long exposure",
+   "> - **Safety:** no hardware — no physical risk"
+  ]
+ },
+ "per-tracking": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** посчитать предел усиления контура слежения за целью для своей задержки, подтвердить его в SITL и проверить лимиты и защиты companion: watchdog, таймаут, ложную детекцию и перехват",
+   "> - **Оборудование и ПО:** только SITL (ArduPilot в GUIDED или PX4 Offboard из `examples/ros2-skeleton`), Python; одномерная модель контура — в тексте второго шага",
+   "> - **Исходные данные:** нет; симулированная цель: круг R = 10 м, 0.5 м/с, FOV 90°, потеря детекции 5% на кадр и «слепое» окно 3 с раз в минуту, 20 Гц",
+   "> - **Шаги:** 1 — SITL (симулированная цель); 2 — расчёт и симуляция предела K_p (τ 0.2 и 0.8 с); 3–4 — SITL (контур с v_max = 2, a_max = 2, задержки 100 и 300 мс, защиты, лимиты, геозона); 5 — разбор логов",
+   "> - **Ожидаемый результат:** предел K_p для своей задержки из расчёта и из SITL; ошибка во времени; результаты проверки каждой защиты; совместный график ошибки, команды, `XKF1.VN/VE` и режима; задержка цепочки по кросс-корреляции",
+   "> - **Критерии зачёта:** предел K_p посчитан и подтверждён в SITL, K_p выбран с запасом в 3–5 раз; watchdog — 0.5 с → скорость 0, таймаут — 3 с → Loiter или BRAKE; задержка цепочки измерена; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** раскачка вокруг цели — K_p велик для задержки; после потери цели аппарат улетел по последней команде — нет watchdog; в GUIDED летит быстрее `WP_SPD` — companion не обрезает команду; у края встал — сработала геозона (`FENCE_MARGIN`)",
+   "> - **Безопасность:** только SITL — контур слежения на железе в этом модуле не летают; реальный полёт — по аппаратным заходам из `per-vision-pipeline`: стол со снятыми пропами, затем привязь или висение на 3 м, пилот армит вручную и держит тумблер Loiter"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** calculate the gain limit of the target-tracking loop for your latency, confirm it in SITL and check the companion's limits and protections: watchdog, timeout, false detection and takeover",
+   "> - **Equipment and software:** SITL only (ArduPilot in GUIDED or PX4 Offboard from `examples/ros2-skeleton`), Python; the one-dimensional loop model is in the text of the second step",
+   "> - **Input data:** none; a simulated target: circle R = 10 m, 0.5 m/s, FOV 90°, 5% detection loss per frame and a 3 s “blind” window once a minute, 20 Hz",
+   "> - **Steps:** 1 — SITL (simulated target); 2 — calculation and simulation of the K_p limit (τ 0.2 and 0.8 s); 3–4 — SITL (loop with v_max = 2, a_max = 2, 100 and 300 ms delays, protections, limits, geofence); 5 — log analysis",
+   "> - **Expected result:** the K_p limit for your latency from the calculation and from SITL; error over time; the result of each protection check; a joint plot of error, command, `XKF1.VN/VE` and mode; chain latency by cross-correlation",
+   "> - **Pass criteria:** K_p limit calculated and confirmed in SITL, K_p chosen with a 3–5× margin; watchdog — 0.5 s → speed 0, timeout — 3 s → Loiter or BRAKE; chain latency measured; in full in the self-check at the end",
+   "> - **Typical errors:** oscillation around the target — K_p too high for the latency; after target loss the vehicle flew on the last command — no watchdog; faster than `WP_SPD` in GUIDED — the companion does not clip the command; stopped at the edge — the geofence (`FENCE_MARGIN`)",
+   "> - **Safety:** SITL only — the tracking loop is not flown on hardware in this module; real flights follow the hardware passes of `per-vision-pipeline`: bench with props off, then a tether or a 3 m hover, the pilot arms by hand and holds the Loiter switch"
+  ]
+ },
+ "per-vision-pipeline": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** собрать конвейер «кадр → детектор → трекер → точка на земле → команда», измерить задержку по стадиям, оценить его по срезам и сдвигу времени и проверить в SITL слежение, таймауты и интерлоки автопилота",
+   "> - **Оборудование и ПО:** `opencv-python`, `numpy`, `pymavlink` (для YOLO — `ultralytics`), Python 3.13, OpenCV 5.0, ArduCopter 4.6.3 SITL (`-I 4`); для железа — companion с камерой, штатив, печатный круг Ø 20 см, привязь",
+   "> - **Исходные данные:** нет; полёт рисует `gen_video.py` (640×480, 30 кадров/с, цель R = 0.4 м по кругу 6 м) с `telemetry.csv` и `truth.csv`; код — в `examples/vision-pipeline/`",
+   "> - **Шаги:** 1–4 — записанные синтетические данные (видео, `pipeline.py` по стадиям, `score.py` по срезам, сдвиг `--att-offset-ms`); 5–6 — SITL (`sitl_follow.py`, интерлоки); переход на железо: 1 — калибровка, 2 — стенд без пропов, 3 — привязь или висение на 3 м",
+   "> - **Ожидаемый результат:** таблица p50/p95/max по стадиям и бюджет glass-to-command; P/R по четырём срезам; ошибка на земле при сдвигах 0 / 50 / 100 мс; вывод `sitl_follow.py` с переходами режимов; на железе — стендовая таблица и три прохода",
+   "> - **Критерии зачёта:** после исправления nominal ≥ 0.95 / 0.95 и p95 на земле < 0.3 м; TRACK → HOLD через 0.5 с, LOITER через 3 с; на стенде ошибка ≤ 5 см на 1.5 м, сдвиг времени в ±10 мс; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** точка «плавает» в такт крену — ориентация не интерполирована на метку кадра; после перекрытия летит к камню — переприхват по пикселям, undistort всего кадра; запрошено 6 м/с при `WP_SPD = 3` — летит 6 м/с, нужен лимит `v_max` на companion",
+   "> - **Безопасность:** стенд — без пропеллеров; в поле — `follow_field.py`, не `sitl_follow.py`; пилот сам армит и взлетает; привязь 5 м или висение на 3 м, никого ближе 15 м (7″ и крупнее — 30 м); `v_max` = 1 м/с, `FENCE_RADIUS = 30`; колебания растут — Loiter, посадка"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** build a “frame → detector → tracker → ground point → command” pipeline, measure per-stage latency, evaluate it by slices and time offset, and check tracking, timeouts and autopilot interlocks in SITL",
+   "> - **Equipment and software:** `opencv-python`, `numpy`, `pymavlink` (for YOLO — `ultralytics`), Python 3.13, OpenCV 5.0, ArduCopter 4.6.3 SITL (`-I 4`); for hardware — a companion with a camera, a stand, a printed Ø 20 cm circle, a tether",
+   "> - **Input data:** none; `gen_video.py` draws the flight (640×480, 30 fps, target R = 0.4 m on a 6 m circle) with `telemetry.csv` and `truth.csv`; the code is in `examples/vision-pipeline/`",
+   "> - **Steps:** 1–4 — recorded synthetic data (video, `pipeline.py` by stage, `score.py` by slice, the `--att-offset-ms` shift); 5–6 — SITL (`sitl_follow.py`, interlocks); moving to hardware: 1 — calibration, 2 — bench without props, 3 — tether or 3 m hover",
+   "> - **Expected result:** a table of p50/p95/max by stage and a glass-to-command budget; P/R over four slices; ground error at 0 / 50 / 100 ms shifts; `sitl_follow.py` output with mode transitions; on hardware — the bench table and three passes",
+   "> - **Pass criteria:** fixed nominal ≥ 0.95 / 0.95, ground p95 < 0.3 m; TRACK → HOLD after 0.5 s, LOITER after 3 s; bench error ≤ 5 cm at 1.5 m, time offset within ±10 ms; in full in the self-check at the end",
+   "> - **Typical errors:** the point “floats” with roll — attitude not interpolated to the frame stamp; after an occlusion it flies to the stone — pixel reacquisition, whole-frame undistort; 6 m/s requested with `WP_SPD = 3` — it flies 6 m/s, a `v_max` limit is needed on the companion",
+   "> - **Safety:** bench — props off; in the field `follow_field.py`, not `sitl_follow.py`; the pilot arms and takes off; a 5 m tether or a 3 m hover, nobody within 15 m (30 m for 7″ and larger); `v_max` = 1 m/s, `FENCE_RADIUS = 30`; growing oscillation: Loiter, land"
+  ]
+ },
+ "per-visual-nav": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** провести в SITL висение на внешней навигации и три отказа источника позы — замёрзшую позу, остановку публикации и скачок на 5 м, — прочитать их по `XKF4.SP` и добавить на companion детектор замерзания",
+   "> - **Оборудование и ПО:** ArduCopter 4.7.2 SITL (`run_lab.sh`, `extnav.parm`), Python и pymavlink; для железа — камера global shutter с IMU, OpenVINS или VINS-Fusion, Kalibr, полётник",
+   "> - **Исходные данные:** нет; скрипты `vio_fault_feed.py` и `logsum.py` — в `examples/sitl-nav-labs/`; ветер 3 м/с с юга, шум 2 см и задержка 50 мс задаются скриптом",
+   "> - **Шаги:** 1–6 — SITL (запуск, базовое висение, замёрзшая поза, остановка публикации, скачок, детектор); переход на железо: калибровка и VIO на столе, затем без винтов с аппаратом в руках, затем взлёт в помещении на 1–1.5 м",
+   "> - **Ожидаемый результат:** вывод прогонов с `gap`, `drift` и `ratio`; максимумы `XKF4.SP` по логу; время до failsafe и снос до касания для каждого отказа; на железе — ошибка замыкания VIO и запись отказов",
+   "> - **Критерии зачёта:** висение — расхождение и отношение ≤ 0.05; замёрзшая поза — отношение не выше 0.05, снос 5–12 м; остановка — Land за 5–10 с; скачок — расхождение 5 ± 0.3 м; детектор срабатывает через 0.5 с; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** при замёрзшей позе `SP` сразу выше 1 — прислан скачок или не обновляется метка времени; Land не наступил — `FS_EKF_ACTION = 0`; скачок принят мгновенно — изменён `reset_counter`; на базовом висении больше 0.1 м — ошибка в задержке или осях",
+   "> - **Безопасность:** замёрзшая поза и скачок — только SITL, на железе — лишь остановка публикации; сначала без винтов, взлёт на 1–1.5 м, пилот на AltHold, никого ближе 15 м (7″ и крупнее — 30 м) или клетка; расхождение больше 0.5 м за 5 с — AltHold и посадка"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** fly an external-navigation hover in SITL and three pose-source failures — a frozen pose, a stopped stream and a 5 m jump — read them through `XKF4.SP`, and add a freeze detector on the companion",
+   "> - **Equipment and software:** ArduCopter 4.7.2 SITL (`run_lab.sh`, `extnav.parm`), Python and pymavlink; for hardware — a global-shutter camera with an IMU, OpenVINS or VINS-Fusion, Kalibr, a flight controller",
+   "> - **Input data:** none; the `vio_fault_feed.py` and `logsum.py` scripts are in `examples/sitl-nav-labs/`; a 3 m/s wind from the south, 2 cm noise and a 50 ms delay are set by the script",
+   "> - **Steps:** 1–6 — SITL (launch, baseline hover, frozen pose, stopped stream, jump, detector); moving to hardware: calibration and VIO on the bench, then without props carried by hand, then an indoor takeoff to 1–1.5 m",
+   "> - **Expected result:** run output with `gap`, `drift` and `ratio`; `XKF4.SP` maxima from the log; time to failsafe and drift to touchdown for each failure; on hardware — VIO loop-closure error and the recorded failures",
+   "> - **Pass criteria:** hover — discrepancy and ratio ≤ 0.05; frozen pose — ratio no more than 0.05, drift 5–12 m; stopped stream — Land within 5–10 s; jump — discrepancy 5 ± 0.3 m; detector fires after 0.5 s; in full in the self-check at the end",
+   "> - **Typical errors:** `SP` above 1 at once with a frozen pose — a jump was sent or the timestamp is not updated; no Land — `FS_EKF_ACTION = 0`; jump accepted instantly — `reset_counter` changed; more than 0.1 m in the baseline hover — a delay or axis error",
+   "> - **Safety:** frozen pose and jump — SITL only, on hardware only the stopped stream; props off first, takeoff to 1–1.5 m, pilot on AltHold, nobody within 15 m (30 m for 7″ and larger) or a cage; over 0.5 m off in 5 s — AltHold, land"
+  ]
+ }
+}

@@ -20,7 +20,7 @@ related:
 next:
   - per-landing
 source: content/companion/per-geometry.md
-source_hash: 2c79687975b8
+source_hash: 099d55a703b9
 ---
 
 ## summary
@@ -98,6 +98,16 @@ Everything above assumes the attitude is known exactly at the moment of exposure
 - **If you get this wrong:** attitude taken 50 ms after the frame at 100°/s → 9 m of error at 100 m; it looks like a "bad detector" but the fix is a timestamp (`per-vision-pipeline`). Barometric altitude instead of height above terrain on a slope → the range scales with an error; you need a rangefinder or a terrain elevation map (`nav-terrain`).
 
 ## practice
+> **Lab card**
+> - **Goal:** calibrate the onboard camera, check the “pixel → ground point” chain on synthetic data, build an error budget and measure the coordinate error of objects in a real flight
+> - **Equipment and software:** the onboard camera, a printed 9×6 chessboard (25 mm squares) on a rigid backing, OpenCV (`calibrateCamera`, `calibrateCameraExtended`), `camgeo` from `examples/perception`; a vehicle logging ATT and GPS
+> - **Input data:** none; the synthetic chain example is in the text of the second step; in the field — two objects at known coordinates
+> - **Steps:** 1 — bench (a 60 s video, 30 sharp frames, calibration); 2 — calculation (synthetic chain and error budget); 3 — field (shooting the objects from 30–50 m in manual flight)
+> - **Expected result:** K, distortion, RMS and σ(f_x) compared with the datasheet; a table of ground-point offsets for four errors; object coordinates from the frame against the measured ones
+> - **Pass criteria:** RMS < 1 px, σ(f_x) < 1 %, f_x within ~5 % of the datasheet; chain returns 25.0, −8.0 to the mm; 1° roll — about 1 m at 60 m at nadir; real-data error a few metres; in full in the self-check at the end
+> - **Typical errors:** points mirrored about the heading — camera and body frames or the roll sign mixed up; error growing toward the edges — distortion not removed; the point “wanders” in manoeuvres — frame and attitude out of sync; tens of metres — coordinate frame or timing
+> - **Safety:** shooting — manual flight, nobody within 15 m (30 m for 7″ and larger) of the flight path; whoever placed the objects steps back before arming
+
 ### Step 1. Calibration
 Print a 9×6 checkerboard (25 mm squares) and glue it to a rigid backing. Record a 60 s video with your onboard camera at the working resolution, slowly moving the board across the whole frame and tilting it up to 45°. Extract 30 sharp frames and run `cv2.findChessboardCorners` + `cornerSubPix` + `calibrateCamera`. Record K, the distortion coefficients, the RMS and σ(f_x) from `calibrateCameraExtended`. Compare f_x with the formula from the HFOV in the camera datasheet: a mismatch within ~5 % is normal because the datasheet angle is rounded (a course guideline).
 

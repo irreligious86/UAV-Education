@@ -19,7 +19,7 @@ related:
 next:
   - mav-sdk
 source: content/companion/mav-component.md
-source_hash: f3d884ac5682
+source_hash: 34932a46e172
 ---
 
 ## summary
@@ -82,6 +82,16 @@ A component is tested at three levels: (1) unit, the measurement/packing functio
 - **If you get this wrong:** when measurements are lost, the component keeps sending the last value → the autopilot sees no timeout and holds altitude on a dead rangefinder; height sources are covered in `est-alt-sources`. Centimeters mixed up with meters, or the wrong orientation → values outside [min, max] count as "out of range", and `RFND.Dist` in the log does not match what was sent (`est-alt-sources`).
 
 ## practice
+> **Lab card**
+> - **Goal:** build your own MAVLink component — a virtual rangefinder with a parameter — connect it to ArduPilot SITL and move it to an ESP32 with a real sensor
+> - **Equipment and software:** Python and pytest, ArduPilot SITL, Mission Planner and QGC; an ESP32, a USB-UART adapter, a VL53L1X rangefinder on I2C or a TFmini on UART; optionally a real FC
+> - **Input data:** `examples/mavlink` with `tests/test_component.py` and `virtual_rangefinder.py`; parameters `RNGFND1_TYPE = 10`, `RNGFND1_ORIENT = 25`, `RNGFND1_MAX = 40`
+> - **Steps:** 1 — tests without SITL; 2–3 — SITL (rangefinder in the autopilot, the `RF_OFFSET_CM` parameter); 4 — bench (ESP32 with a sine, then a real rangefinder; on a real FC — props off)
+> - **Expected result:** green tests; `rangefinder1` and `RFND` in the SITL log; the component parameter in QGC; `RFND` with ESP32 data, checked against the sensor readings
+> - **Pass criteria:** at 10 m `rangefinder1` reads ~10 m minus “terrain”; a few hundred milliseconds after the script stops the rangefinder is unhealthy; changing `RF_OFFSET_CM` changes `DISTANCE_SENSOR` at once; the sine shows in `RFND`; in full in the self-check at the end
+> - **Typical errors:** SITL does not see the rangefinder — no reboot after `RNGFND1_TYPE` or orientation not matching `RNGFND1_ORIENT`; “blinks” healthy/unhealthy — sending below 10 Hz or unsteady; QGC shows no parameters — no heartbeat or replies with the autopilot's compid
+> - **Safety:** on a real FC — on the bench with the props off; the synthetic sine rangefinder never flies: before any flight set `RNGFND1_TYPE = 0` or fit a real sensor checked against a tape measure
+
 ### Step 1. Component tests
 ```bash
 cd examples/mavlink

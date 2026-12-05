@@ -19,7 +19,7 @@ related:
 next:
   - emb-protocols
 source: content/companion/emb-basics.md
-source_hash: 1f2679ecb171
+source_hash: a208c31114db
 ---
 
 ## summary
@@ -60,6 +60,16 @@ A hardware timer that resets the MCU if it is not "fed". Betaflight/ArduPilot/PX
 - **If you get this wrong:** a blocking wait in the control loop → missed loops, a D-term jump, twitching motors; it looks like bad tuning, but `tasks` shows it as overload and jitter (`bf-intro`). An LED strip on a motor's DMA stream or timer → DShot breaks, and the motor does not start; the timer map is in `bf-led-buzzer`.
 
 ## practice
+> **Lab card**
+> - **Goal:** build two FreeRTOS tasks with a queue on an ESP32, measure the jitter of a 1 ms period, break it with priority and a blocking write, fix it, and find the scheduler in Betaflight and ArduPilot
+> - **Equipment and software:** an ESP32 (ESP-IDF or Arduino-FreeRTOS), `esp_timer` with ISR dispatch, output to a file; the Betaflight and ArduPilot sources
+> - **Input data:** none; the code of `sensor_task` and `uart_task` is in the text of the first step
+> - **Steps:** 1–3 — the ESP32 board on the bench (two tasks and a queue, 10 s of output, jitter from `dt_us`, breaking it with a busy-wait at priority 11 and a flash write in `sensor_task`); 4 — reading firmware (`src/main/fc/core.c`, `ArduCopter/Copter.cpp`)
+> - **Expected result:** mean, std, max and histogram of `dt_us` before breaking, while broken and after the fix; the Betaflight loop task chain and the ArduPilot `scheduler_tasks[]` table
+> - **Pass criteria:** unbroken: mean `dt_us` ≈ 1000, std < 10 µs, max < 50 µs; priority 11: jitter in milliseconds (or TWDT); priority 3 and flash write moved out: numbers recover; in full in the self-check by the numbers in “Break it and fix it”
+> - **Typical errors:** std and max did not come back — a blocking call is still in `sensor_task`; reboot with “Task watchdog got triggered” — a task never yields the core; a crash in an ISR — a non-ISR-safe call (printf, malloc, plain xQueueSend) or code not in IRAM
+> - **Safety:** only an ESP32 board and source code, no motors or flight battery — no physical risk
+
 ### Step 1. Two tasks and a queue (ESP32, ESP-IDF or Arduino-FreeRTOS)
 ```c
 // sensor task: hardware timer notifies every 1 ms; reads IMU (or fakes it) and pushes a sample

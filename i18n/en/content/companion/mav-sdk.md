@@ -19,7 +19,7 @@ related:
 next:
   - per-tracking
 source: content/companion/mav-sdk.md
-source_hash: 614179ae2413
+source_hash: d34db4d9abcc
 ---
 
 ## summary
@@ -163,6 +163,16 @@ Design it so that safety is provided by the lower level (the autopilot), and the
 - **If you get this wrong:** waiting for "GPS OK" without a timeout and without requesting the streams → the application hangs, setpoints stop, and the autopilot leaves Offboard on its own timeout (PX4) or stops in GUIDED (ArduPilot) (`ap-companion`). A mission without a placeholder item → on ArduPilot the first waypoint is silently replaced by home and the route is shorter than intended (`ap-missions`). Two MAVSDK processes on one port → identical IDs and unpredictable routing; separate them with a router and different compids (`mav-routing`).
 
 ## practice
+> **Lab card**
+> - **Goal:** install MAVSDK 4, fly a mission in SITL with a script that has a timeout on every wait, check the raw mission and progress by the numbers, and move the script to a companion
+> - **Equipment and software:** a Python venv with `mavsdk==4.2.1` and pymavlink, ArduCopter 4.7.2 SITL (`sim_vehicle.py -v ArduCopter`, instance `-I 7`); for hardware — a companion behind mavlink-router, Mission Planner
+> - **Input data:** none; the script and the reference run output (MAVSDK 4.2.1, ArduCopter 4.7.2 SITL) are in the text of the second step, route points 40/80/120 m at 20 m
+> - **Steps:** 1 — install and check the version; 2–3 — SITL (script to `landed and disarmed`, raw mission analysis); 4 — SITL on your machine (offboard, `kill -9`, `tc netem loss 100%`); moving to hardware — bench without props, then field
+> - **Expected result:** the package version; a run with no TimeoutError; raw mission items with the offsets recomputed; progress and MISSION_CURRENT; the position sample rate; on hardware — the downloaded mission and progress
+> - **Pass criteria:** `mavsdk.__version__` = 4.2.1, no `mavsdk_server`; 2·N items, seq 0 — home with `frame=0`; offsets 40/80/120 m ±0.5 m; position rate = requested ±10 %; in full in the self-check at the end
+> - **Typical errors:** `TimeoutError: health: no result in 120 s` — `set_rate_health`/`set_rate_position` not called; two of three points flown — no placeholder item; progress `-1/0` — the plan “forgotten” after a failed `download_mission()`
+> - **Safety:** props on only after the script passed in SITL; no `act.arm()` or `act.takeoff()`: the pilot takes off in LOITER to 10 m; nobody within 15 m (30 m for 7″ and larger), 150 m geofence, 30 m ceiling; over 10 m off the line — LOITER
+
 ### Step 1. Install MAVSDK 4 and make sure it is the right version
 A separate virtual environment, so it does not mix with `mavsdk<4` from other projects. Check the version, and that the old `System()` call gives a hint rather than a cryptic error:
 

@@ -20,7 +20,7 @@ related:
 next:
   - eng-systems
 source: content/companion/eng-ci-configs.md
-source_hash: 002d1fff3e23
+source_hash: 7aef85f543d2
 ---
 
 ## summary
@@ -116,6 +116,16 @@ A tag `viking7-v12` on the commit you flew with; `CHANGELOG.md` by version; a Gi
 - **If you get this wrong:** a config flashed after a firmware update without the invariant check → a parameter was renamed and the failsafe silently does not work; it comes to light on an RC loss in the field (`ap-safety-fs`). The autotest set `FS_THR_ENABLE` itself → green CI with a broken config. A commit without a reason and a log → a month later nobody knows why D was changed, and the tuning starts from scratch (`bf-pid`).
 
 ## practice
+> **Lab card**
+> - **Goal:** put the fleet configs in git with a manifest, schema and invariants, run CI locally on five cases, prove it with a SITL failsafe test on the craft's `.param` and match the aircraft against the tag
+> - **Equipment and software:** Python 3.13, `pip install yamllint==1.38.0 check-jsonschema==0.39.0`, git and GitHub Actions, ArduPilot SITL; for hardware — Betaflight and ArduPilot craft, a transmitter
+> - **Input data:** `viking2/betaflight/diff-all.txt` — a `diff all` from Betaflight 4.5.3 SITL; `hex1/ardupilot/params.param` — 1015 ArduCopter 4.7.2 parameters; the manifest, schema and scripts are in the step text
+> - **Steps:** 1–4 — local (repository, export, `check_configs.py` and the workflow, `bash run_ci_lab.sh` on cases A–E); 5 — SITL (`sitl_fs_test.py` on the fixed config and the mutant, a PR); moving to hardware — bench without props, then field
+> - **Expected result:** the output of five cases with error counts and exit codes; the `PASS: mode RTL` / `FAIL: mode still GUIDED` pair; a PR with change, reason and evidence; an empty “aircraft − tag” difference
+> - **Pass criteria:** A — `1 ERROR(S)` for `viking2` and `5 ERROR(S)` for `hex1`, exit code 1; B — `OK`, exit code 0; C — one `FS_THR_ENABLE` error; D — two for `viking2`; E — two schema errors; in full in the self-check at the end
+> - **Typical errors:** the mutant also gives PASS — the test sets `FS_THR_ENABLE` itself or SITL started without `-w`; no `RTL_ALT_M` error for `hex1` — threshold 15 m instead of the manifest's 25 m; `yamllint` complains about `on:` — no `check-keys: false` in `.yamllint`
+> - **Safety:** props off on the bench; field: 5 m, nobody within 15 m (30 m for 7″ and larger), a spotter, switch RTL first; no mode change in 2 × `RC_FS_TIMEOUT` — transmitter on, land by hand; never test DROP in flight; file ≠ tag — no flying
+
 The main path is a local run of the same commands as in the workflow, on real files: `viking2/betaflight/diff-all.txt` is a `diff all` from Betaflight 4.5.3 SITL (the lab of the CLI automation module: `failsafe_delay = 10`, `failsafe_procedure = GPS-RESCUE`, `d_roll = 30`, `d_min_roll = 20`, `feature -GPS`); `hex1/ardupilot/params.param` is 1015 ArduCopter 4.7.2 parameters from a SITL log (the lab of the "Python for flight data analysis" module, where `FS_THR_ENABLE = 0` for the sake of RC override). Environment: Python 3.13, `pip install yamllint==1.38.0 check-jsonschema==0.39.0` (PyYAML 6.0.4 comes in as a dependency).
 
 ### Step 1. Repository

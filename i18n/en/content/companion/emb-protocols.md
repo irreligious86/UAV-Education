@@ -19,7 +19,7 @@ related:
 next:
   - fw-reading
 source: content/companion/emb-protocols.md
-source_hash: 7febaa4c8265
+source_hash: fbabaab3a5e1
 ---
 
 ## summary
@@ -63,6 +63,16 @@ CAN 2.0: a differential pair, CAN_H/CAN_L, 120 Ω terminators at both ends, up t
 - **If you get this wrong:** an I2C read without a timeout → a stuck bus hangs the task, and the loop with it; then jitter or the watchdog (`emb-basics`). CAN without terminators → errors pile up, the node goes bus-off, and the GPS or ESCs drop off the bus (`el-dronecan`).
 
 ## practice
+> **Lab card**
+> - **Goal:** write an I²C sensor driver on an ESP32 with a chip id check, capture a transaction with an analyzer, break and recover the bus, and decode a DroneCAN frame ID
+> - **Equipment and software:** an ESP32 (ESP-IDF, `driver/i2c.h` or `driver/i2c_master.h`), a BMP280, a logic analyzer; optionally a DroneCAN node, the flight controller's SLCAN bridge and DroneCAN GUI Tool
+> - **Input data:** none; the BMP280 driver code and its registers (0xD0, 0xF7, 0xF4) are in the text of the first step
+> - **Steps:** 1–3 — bench (driver reading at 50 Hz, the transaction on the analyzer at 400 kHz, SDA disconnect and recovery); 4 — bench, if you have a DroneCAN node (a CAN frame and its 29-bit ID)
+> - **Expected result:** pressure and temperature from your driver; the transaction capture and its duration; the error counter, the reinit log and the time from fault to recovery; the decoded DroneCAN frame ID
+> - **Pass criteria:** chip id 0x58 (0x60 — BME280); about 1000 hPa and room temperature; duration compared with ≈ 0.21 ms; after five errors in a row — reinit, nine SCL clocks free the bus; in full in the self-check at the end
+> - **Typical errors:** transaction much longer than calculated — pauses between bytes in the driver or weak pull-ups; an I2C transaction “hangs” — the slave holds SDA, timeouts and bus recovery needed; SPI returns 0xFF/0x00 — CS not going low or wrong CPOL/CPHA mode
+> - **Safety:** an ESP32 board and sensors on the bench, no motors or flight battery — no physical risk; short SDA to ground for a second only
+
 ### Step 1. An I2C sensor driver (ESP32, ESP-IDF; the example uses the legacy `driver/i2c.h` API, which is end-of-life as of ESP-IDF v6.0; new projects use `driver/i2c_master.h`: `i2c_master_transmit_receive`/`i2c_master_transmit`)
 An example for the BMP280 (address 0x76/0x77, chip id 0x58 in register 0xD0; since ESP-IDF v6.0 driver headers no longer include FreeRTOS, so `pdMS_TO_TICKS` needs `#include "freertos/FreeRTOS.h"`):
 ```c

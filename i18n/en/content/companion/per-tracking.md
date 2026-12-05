@@ -20,7 +20,7 @@ related:
 next:
   - eng-systems
 source: content/companion/per-tracking.md
-source_hash: 8f63ef01170b
+source_hash: 4899a4ba3d43
 ---
 
 ## summary
@@ -71,6 +71,16 @@ SITL + a simulated target (a point moving according to a known law, projected in
 - **If you get this wrong:** K_p chosen without accounting for T_d → oscillation at about 1/(4·T_d); in the flight controller log it shows up as velocity oscillations, while the cause is the companion latency (`ctl-theory`). The speed limit left "to the autopilot" → ArduCopter executes the velocity command without a limit, and only the geofence will stop it (`ap-safety-fs`).
 
 ## practice
+> **Lab card**
+> - **Goal:** calculate the gain limit of the target-tracking loop for your latency, confirm it in SITL and check the companion's limits and protections: watchdog, timeout, false detection and takeover
+> - **Equipment and software:** SITL only (ArduPilot in GUIDED or PX4 Offboard from `examples/ros2-skeleton`), Python; the one-dimensional loop model is in the text of the second step
+> - **Input data:** none; a simulated target: circle R = 10 m, 0.5 m/s, FOV 90°, 5% detection loss per frame and a 3 s “blind” window once a minute, 20 Hz
+> - **Steps:** 1 — SITL (simulated target); 2 — calculation and simulation of the K_p limit (τ 0.2 and 0.8 s); 3–4 — SITL (loop with v_max = 2, a_max = 2, 100 and 300 ms delays, protections, limits, geofence); 5 — log analysis
+> - **Expected result:** the K_p limit for your latency from the calculation and from SITL; error over time; the result of each protection check; a joint plot of error, command, `XKF1.VN/VE` and mode; chain latency by cross-correlation
+> - **Pass criteria:** K_p limit calculated and confirmed in SITL, K_p chosen with a 3–5× margin; watchdog — 0.5 s → speed 0, timeout — 3 s → Loiter or BRAKE; chain latency measured; in full in the self-check at the end
+> - **Typical errors:** oscillation around the target — K_p too high for the latency; after target loss the vehicle flew on the last command — no watchdog; faster than `WP_SPD` in GUIDED — the companion does not clip the command; stopped at the edge — the geofence (`FENCE_MARGIN`)
+> - **Safety:** SITL only — the tracking loop is not flown on hardware in this module; real flights follow the hardware passes of `per-vision-pipeline`: bench with props off, then a tether or a 3 m hover, the pilot arms by hand and holds the Loiter switch
+
 ### Step 1. A simulated target in SITL
 Script: the target moves in a circle with R = 10 m at 0.5 m/s; a downward "camera" with a 90° FOV: the error in the frame = (target − vehicle position)/(h·tan45°), clipped to [−1, 1]; the detection is "lost" with a 5% probability per frame plus a 3 s "blind" window once a minute. 20 Hz.
 

@@ -27,7 +27,7 @@ related:
 next:
   - ops-field
 source: content/companion/per-fpv-footage.md
-source_hash: d0a1bd674226
+source_hash: 85e67c06a7aa
 ---
 
 ## summary
@@ -141,6 +141,16 @@ Filming people and private property is regulated separately from flying and diff
 - **If you get this wrong:** a 159 g GoPro without rechecking the tune → pitch oscillations and hot motors show up in Blackbox (`bf-pid`); the camera's Wi-Fi and its power next to the GPS → C/N0 drops and GPS Rescue misbehaves (`el-emi`); onboard recording instead of the goggle DVR → after losing the aircraft there is no last frame to search with (`ops-field`).
 
 ## practice
+> **Lab card**
+> - **Goal:** calculate the shutter, ND filter and ISO for FPV footage, the recording volume and the camera tilt for a speed, and name the causes and fixes of four video defects
+> - **Equipment and software:** paper and a calculator; a camera at f/2.5, ISO from 100, ND2…ND64 filters; for hardware — a vehicle with an action camera, Blackbox, Gyroflow, scales
+> - **Input data:** conditions in the text: scenes A–F with EV, fps and shutter angle; a session of 6 batteries of 4 minutes, 4K60 at 120 Mbit/s; θ₀ = 30° at 20 m/s; four defect descriptions
+> - **Steps:** 1–4 — paper (exposure, card and recording volume, camera tilt, four defects); moving to hardware — bench without props (camera, mount, power, weighing), then field (hover at 1–2 m and a circle with Blackbox)
+> - **Expected result:** a table of t, n, filter and ISO for the scenes; volume per flight and session, card class; tilt angles and horizon position; cause and fix for each defect; on hardware — a log entry for the first flight
+> - **Pass criteria:** F — t = 1/60 s, n = 4.45 ± 0.02, ND32, ISO 146 ± 2; 3.6 GB per flight, 21.6 GB per session, V30; 2.37 ± 0.02 h for 128 GB; θ(30 m/s) = 52.4 ± 0.2°; in full in the self-check at the end
+> - **Typical errors:** ND32 for scene A — 5.45 rounded down, 0.45 stop overexposed; 120 Mbit/s taken as 120 MB/s — volume 8 times too large; v/v₀ without the square — 35.8° instead of 42.1° at 25 m/s
+> - **Safety:** props off while fitting the camera; on an air unit, antennas on before power; first flight — hover at 1–2 m, nobody within 15 m (30 m for 7″ and larger); land if hover throttle or motor sound changed or the mount shifted
+
 The practice is computational: you need neither a camera nor an aircraft. The input data is given in the problems; the formulas are from the theory section. The camera in all steps: f/2.5, minimum ISO 100, filters ND2…ND64.
 
 ### Step 1. Exposure: shutter speed and filter

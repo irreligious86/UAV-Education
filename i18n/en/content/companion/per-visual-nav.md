@@ -20,7 +20,7 @@ related:
 next:
   - per-tracking
 source: content/companion/per-visual-nav.md
-source_hash: 304ce43e839a
+source_hash: 128ceefa1258
 ---
 
 ## summary
@@ -112,6 +112,16 @@ The course rule for the companion: a freeze detector is mandatory. A live VIO po
 - **If you get this wrong:** VIO lost tracking but the companion keeps sending a "frozen" pose → the EKF believes it and the vehicle drifts away; the EKF gates and failsafe are in `ap-ekf`. The ENU → NED conversion is forgotten → the axes are mixed up and the vehicle goes sideways at the first correction; the coordinate-frame traps are collected in `nav-indoor`.
 
 ## practice
+> **Lab card**
+> - **Goal:** fly an external-navigation hover in SITL and three pose-source failures — a frozen pose, a stopped stream and a 5 m jump — read them through `XKF4.SP`, and add a freeze detector on the companion
+> - **Equipment and software:** ArduCopter 4.7.2 SITL (`run_lab.sh`, `extnav.parm`), Python and pymavlink; for hardware — a global-shutter camera with an IMU, OpenVINS or VINS-Fusion, Kalibr, a flight controller
+> - **Input data:** none; the `vio_fault_feed.py` and `logsum.py` scripts are in `examples/sitl-nav-labs/`; a 3 m/s wind from the south, 2 cm noise and a 50 ms delay are set by the script
+> - **Steps:** 1–6 — SITL (launch, baseline hover, frozen pose, stopped stream, jump, detector); moving to hardware: calibration and VIO on the bench, then without props carried by hand, then an indoor takeoff to 1–1.5 m
+> - **Expected result:** run output with `gap`, `drift` and `ratio`; `XKF4.SP` maxima from the log; time to failsafe and drift to touchdown for each failure; on hardware — VIO loop-closure error and the recorded failures
+> - **Pass criteria:** hover — discrepancy and ratio ≤ 0.05; frozen pose — ratio no more than 0.05, drift 5–12 m; stopped stream — Land within 5–10 s; jump — discrepancy 5 ± 0.3 m; detector fires after 0.5 s; in full in the self-check at the end
+> - **Typical errors:** `SP` above 1 at once with a frozen pose — a jump was sent or the timestamp is not updated; no Land — `FS_EKF_ACTION = 0`; jump accepted instantly — `reset_counter` changed; more than 0.1 m in the baseline hover — a delay or axis error
+> - **Safety:** frozen pose and jump — SITL only, on hardware only the stopped stream; props off first, takeoff to 1–1.5 m, pilot on AltHold, nobody within 15 m (30 m for 7″ and larger) or a cage; over 0.5 m off in 5 s — AltHold, land
+
 ### Step 1. SITL on external navigation
 The scripts are in `examples/sitl-nav-labs/` (with a README). `run_lab.sh` starts ArduCopter 4.7.2 SITL (`arducopter -w -S --model + --speedup 1`) with `Tools/autotest/default_params/copter.parm` plus the lab file and saves a run folder with the log. The `extnav.parm` file: GPS off, all EKF3 sources on ExternalNav, a 3 m/s wind from the south so that the estimate error turns into real drift:
 

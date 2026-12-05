@@ -20,7 +20,7 @@ related:
 next:
   - eng-ci-configs
 source: content/companion/fw-reading.md
-source_hash: 842556a2cf0f
+source_hash: 82dc9a8fa5ab
 ---
 
 ## summary
@@ -72,6 +72,16 @@ A minimal change for the lab (safe and testable): add a GCS message or a log fie
 - **If you get this wrong:** the conclusion "D is computed from the gyro" carried over from Betaflight to ArduPilot, where D comes from the error through `FLTD` → you misread what the filters do while tuning (`ap-tuning`). A patch checked only by building it, without a SITL flight → the regression shows up in the air; an autotest on every PR is covered in `eng-ci-configs`.
 
 ## practice
+> **Lab card**
+> - **Goal:** find the gyro → filters → PID → mixer → output path in the code of two firmwares, answer four check questions from the code with quotes, build and verify a minimal patch in SITL and write a write-up page
+> - **Equipment and software:** the Betaflight and ArduPilot sources (git, `git grep`), a SITL build (`./waf configure --board sitl && ./waf copter`, `make TARGET=SITL`), MAVProxy
+> - **Input data:** none; sources at the current master, links to a specific commit
+> - **Steps:** 1–2 — reading code (call map, checking against theory); 3 — SITL (patch, build, check); 4 — a write-up page in your repository
+> - **Expected result:** a call map “file → function → what it does”; four answers with code quotes and commit links; the patch's `git diff`, the build command, a console line or log field; what did not work
+> - **Pass criteria:** a map of 6–10 lines; answers with quotes of 2–5 lines; the patch (usually 1–10 lines) builds and your line shows in the MAVProxy console at SITL start; in full in the self-check at the end
+> - **Typical errors:** the “D from the gyro” conclusion carried from Betaflight to ArduPilot; an answer without a quote and commit link — a wiki retelling; the patch does not change behaviour — wrong path or a parameter overrides the value; no line — the wrong build is running
+> - **Safety:** no hardware — no physical risk
+
 ### Step 1. Call map
 For one firmware: the list of files and functions on the path gyro → filters → PID → mixer → output, with references (path + line/function on current master). For the other: files only.
 

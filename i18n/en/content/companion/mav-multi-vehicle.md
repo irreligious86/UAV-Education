@@ -19,7 +19,7 @@ related:
 next:
   - eng-systems
 source: content/companion/mav-multi-vehicle.md
-source_hash: d98972404f6d
+source_hash: ae33529eedd9
 ---
 
 ## summary
@@ -70,6 +70,16 @@ Strategies, from simple to complex:
 - **If you get this wrong:** two vehicles with the same sysid → the GCS sees one "jumping" vehicle, and a command goes to both (`mav-routing`). A vehicle that does not know "its own" GCS → another station's heartbeat keeps it "connected", and the GCS failsafe never triggers (`ap-safety-fs`).
 
 ## practice
+> **Lab card**
+> - **Goal:** bring up three vehicles with unique sysids in SITL, share their stream through a router, stop a conflict with a supervisor, set up FOLLOW and calculate the minimum trigger distance
+> - **Equipment and software:** SITL only (ArduPilot Copter, three instances), MAVProxy or a GCS, mavlink-router (or MAVProxy `--out`), Python and pymavlink
+> - **Input data:** none; the launch command is in the theory section, the supervisor code in the text of the third step (`MIN_H = 15` m, port 14560)
+> - **Steps:** 1–4 — SITL (three vehicles and RTL altitudes, routing, the supervisor and a conflict, FOLLOW); 5 — paper (distance calculation compared with the supervisor result)
+> - **Expected result:** a routing diagram (sysids, ports, connections); the supervisor trigger distance and the minimum distance after it; the follower's lag from the log and its behaviour when the leader is lost; the minimum distance calculation
+> - **Pass criteria:** three sysids, `RTL_ALT_M` 30/40/50 m; “conflict …” at less than 15 m horizontally and 5 m vertically, the higher sysid put in LOITER; the calculation on the theory numbers — about 60 m; in full in the self-check at the end
+> - **Typical errors:** the follower does not follow — SITL without `--mcast` or `FOLL_SYSID` not set; calculation without braking time and position errors — distance too small; one vehicle “jumps” in the GCS — two vehicles with the same sysid
+> - **Safety:** SITL only: the supervisor commands every vehicle whose telemetry reaches port 14560 — never run it on a machine or router carrying a real vehicle, and check in the GCS that only the three SITL sysids are visible; real FOLLOW flights are outside this module
+
 ### Step 1. Three vehicles in SITL
 Start three copters with the command from the theory section. In MAVProxy (`vehicle 1`, `vehicle 2`, …) or in the GCS, confirm that three sysids are visible. Give each its own `RTL_ALT_M` (30/40/50 m) and its own altitude layer.
 

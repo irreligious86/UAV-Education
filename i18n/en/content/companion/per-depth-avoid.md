@@ -20,7 +20,7 @@ related:
 next:
   - per-mapping
 source: content/companion/per-depth-avoid.md
-source_hash: 3d2e9780cff1
+source_hash: 9d47b17f7baf
 ---
 
 ## summary
@@ -85,6 +85,16 @@ Autopilot obstacle avoidance is reliable for **slow** flight in a known environm
 - **If you get this wrong:** a sector without data sent as "clear" instead of 65535 → the autopilot steers the vehicle where the sensor is not looking; a wall scenario in the simulator catches it (`tools-gazebo`). The companion latency grew because of throttling → L is larger than calculated, d_stop is longer, and the old v_max is no longer safe (`per-edge-ml`).
 
 ## practice
+> **Lab card**
+> - **Goal:** build a sector obstacle map from a depth map, compute the safe speed from sensor range and latency, and check in SITL the stop in front of a wall and BendyRuler avoidance
+> - **Equipment and software:** Python and numpy, the `depth_to_sectors()` and `max_safe_speed()` functions; ArduPilot SITL, Mission Planner; optionally a depth camera in Gazebo
+> - **Input data:** a depth map: your own Gazebo recording (`examples/ros2-docker`), a frame from an open RGB-D dataset or a synthetic array as in `tests/test_perception.py`
+> - **Steps:** 1–2 — calculation on data (72 sectors and a polar plot, speed budget); 3 — SITL (Loiter in front of a wall, `AVOID_BEHAVE` 0 and 1, Auto with `OA_TYPE = 1`)
+> - **Expected result:** a polar plot with “no data” sectors; v_max of your sensor and the latency that halves it; logs of the Loiter stop and the Auto detour; the `OA_BR_LOOKAHEAD` at which BendyRuler gets stuck
+> - **Pass criteria:** a wall to the right — sectors 5–40°, the 180° sector equals 65535; on the example data (6 m, 2 m, 3 m/s², 0.3 s) ≈ 4.1 m/s; in Loiter a stop at ~3 m (`AVOID_MARGIN = 3`); in full in the self-check at the end
+> - **Typical errors:** the vehicle ignores the obstacle — `PRX1_TYPE` not 2, wrong `angle_offset` or messages less often than every 0.5 s; it “fears” an empty direction — junk instead of 65535; detour fails in a mission — `OA_TYPE = 0` or Dijkstra without a geofence
+> - **Safety:** no hardware — no physical risk
+
 ### Step 1. Sector map
 Take a depth image: one you recorded from a depth camera in Gazebo (`examples/ros2-docker`, depth image topic → numpy), a frame from an open RGB-D dataset, or a synthetic numpy array with a "wall" and a "pole" (as in `tests/test_perception.py`). Build the 72 sectors with `depth_to_sectors()`, draw a polar plot and mark the "no data" sectors. Check: a wall to the right of the image center gives a sector with a bearing of 5–40°, and sector 180° (behind) is 65535, not "clear".
 

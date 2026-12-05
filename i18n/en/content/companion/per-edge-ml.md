@@ -20,7 +20,7 @@ related:
 next:
   - per-tracking
 source: content/companion/per-edge-ml.md
-source_hash: 36e6881f1910
+source_hash: 3464f0c7bf2a
 ---
 
 ## summary
@@ -86,6 +86,16 @@ A model is an artifact just like firmware and needs the same discipline:
 - **If you get this wrong:** the profile was taken during the first minute on the bench → after 20 minutes in the enclosure throttling doubles p99 and the tracking loop loses the target (`per-tracking`). INT8 calibrated on daytime frames → at night accuracy drops more than in the test, and the overall mAP hides it; per-slice metrics are in `per-cv`.
 
 ## practice
+> **Lab card**
+> - **Goal:** measure the vision pipeline latency on your own computer by percentiles, check it in a long thermal run and after quantisation, and evaluate the model by slices with a threshold set by the cost of error
+> - **Equipment and software:** a computer (Pi, Jetson or a laptop as a reference), ONNX Runtime or OpenCV DNN, a YOLO-n model at 320 and 640 px; optionally a USB power meter
+> - **Input data:** `latency_bench.py` from `examples/perception`; a video file; 300 frames for PTQ and 200 labelled frames from your own flights, split by flight
+> - **Steps:** 1 — bench (`bench(fn, ...)` profile and the whole pipeline on a video file); 2 — bench (20 minutes non-stop, then FP16 or INT8); 3 — labelling and metrics by slice
+> - **Expected result:** a p50/p95/p99/max profile and the inference share; p99 per minute with temperature and clocks; a before/after quantisation table; precision/recall by the slices “closer than 30 m / beyond 30 m” and “day / dusk” with a threshold
+> - **Pass criteria:** a profile with the inference share; p99 at minute twenty twice as bad as the first — budget missed; INT8 usually loses 1–5 points of mAP50-95; p99 compared with the task budget (≤ 80 ms in the example); in full in the self-check at the end
+> - **Typical errors:** 30 fps on the bench, 12 in flight after 10 minutes — throttling without airflow; after INT8 the model goes “blind” at dusk — PTQ calibrated on daytime frames only; great test metrics, misses in the field — split by frame instead of by flight
+> - **Safety:** a computer on the bench and recorded frames, no flights in this lab — no physical risk
+
 ### Step 1. Pipeline profile
 On your computer (a Pi, a Jetson, or a laptop as the reference) run `latency_bench.py` with the toy workload, then replace it with your own model through `bench(fn, ...)`: ONNX Runtime or OpenCV DNN, YOLO-n at 320 and 640 px:
 

@@ -23,7 +23,7 @@ related:
 next:
   - per-tracking
 source: content/companion/per-vision-pipeline.md
-source_hash: 8d656d5ec426
+source_hash: 0b76fd8d227f
 ---
 
 ## summary
@@ -101,6 +101,16 @@ Two facts from the lab. ArduCopter does **not** limit the GUIDED velocity by the
 - **If you get this wrong:** a `time.time()` timestamp after reading the frame instead of the buffer timestamp → the attitude is taken for the wrong moment, and the point on the ground "floats" during maneuvers (`per-geometry`). The target is lost and there is no watchdog → the companion keeps sending the last velocity, `GUID_TIMEOUT` never fires, and the vehicle flies until it hits the geofence (`ap-safety-fs`).
 
 ## practice
+> **Lab card**
+> - **Goal:** build a “frame → detector → tracker → ground point → command” pipeline, measure per-stage latency, evaluate it by slices and time offset, and check tracking, timeouts and autopilot interlocks in SITL
+> - **Equipment and software:** `opencv-python`, `numpy`, `pymavlink` (for YOLO — `ultralytics`), Python 3.13, OpenCV 5.0, ArduCopter 4.6.3 SITL (`-I 4`); for hardware — a companion with a camera, a stand, a printed Ø 20 cm circle, a tether
+> - **Input data:** none; `gen_video.py` draws the flight (640×480, 30 fps, target R = 0.4 m on a 6 m circle) with `telemetry.csv` and `truth.csv`; the code is in `examples/vision-pipeline/`
+> - **Steps:** 1–4 — recorded synthetic data (video, `pipeline.py` by stage, `score.py` by slice, the `--att-offset-ms` shift); 5–6 — SITL (`sitl_follow.py`, interlocks); moving to hardware: 1 — calibration, 2 — bench without props, 3 — tether or 3 m hover
+> - **Expected result:** a table of p50/p95/max by stage and a glass-to-command budget; P/R over four slices; ground error at 0 / 50 / 100 ms shifts; `sitl_follow.py` output with mode transitions; on hardware — the bench table and three passes
+> - **Pass criteria:** fixed nominal ≥ 0.95 / 0.95, ground p95 < 0.3 m; TRACK → HOLD after 0.5 s, LOITER after 3 s; bench error ≤ 5 cm at 1.5 m, time offset within ±10 ms; in full in the self-check at the end
+> - **Typical errors:** the point “floats” with roll — attitude not interpolated to the frame stamp; after an occlusion it flies to the stone — pixel reacquisition, whole-frame undistort; 6 m/s requested with `WP_SPD = 3` — it flies 6 m/s, a `v_max` limit is needed on the companion
+> - **Safety:** bench — props off; in the field `follow_field.py`, not `sitl_follow.py`; the pilot arms and takes off; a 5 m tether or a 3 m hover, nobody within 15 m (30 m for 7″ and larger); `v_max` = 1 m/s, `FENCE_RADIUS = 30`; growing oscillation: Loiter, land
+
 The code is in `examples/vision-pipeline/` (`gen_video.py`, `pipeline.py`, `score.py`, `sitl_follow.py`, `make_dataset.py`), the geometry from `examples/perception/camgeo.py`. Dependencies: `opencv-python`, `numpy`, `pymavlink`; for the YOLO branch, `ultralytics`. The numbers are from 2 cores of a 2.1 GHz Xeon, Python 3.13, OpenCV 5.0; SITL is ArduCopter 4.6.3 (the build is in ap-sitl), instance `-I 4`.
 
 ### Step 1. Data

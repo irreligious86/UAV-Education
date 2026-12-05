@@ -16,7 +16,7 @@ related:
 next:
   - comp-esp32
 source: content/companion/comp-mavlink.md
-source_hash: ba4d07d3bb1d
+source_hash: 3d176670e8d2
 ---
 
 ## summary
@@ -82,6 +82,16 @@ A `STATUSTEXT` explains the rejection alongside it ("PreArm: …"). MAVSDK does 
 - **If you get this wrong:** a command without a `COMMAND_ACK` check → the script assumes arming or takeoff went through, while the autopilot rejected it on a pre-arm check; the reason is in a `STATUSTEXT`, and the exchange is taken apart in `mav-services`. Streams above 5–10 Hz at 57600 → the telemetry radio saturates and the GCS loses packets (`link-telemetry-radios`).
 
 ## practice
+> **Lab card**
+> - **Goal:** with pymavlink in SITL, receive telemetry at a requested rate, send a command checked by `COMMAND_ACK`, read and write a parameter and compare the stream with MAVProxy
+> - **Equipment and software:** SITL only (ArduPilot Copter), Python and pymavlink, MAVProxy (`mavproxy.py --master=tcp:127.0.0.1:5762`)
+> - **Input data:** none; the code is in the step text, connection `tcp:127.0.0.1:5762`
+> - **Steps:** 1–4 — SITL (`ATTITUDE` telemetry with an interval request, arm and takeoff with acknowledgement, the `FS_THR_ENABLE` parameter, `watch ATTITUDE` in MAVProxy)
+> - **Expected result:** the measured `ATTITUDE` rate from `time_boot_ms`; the `COMMAND_ACK` and `STATUSTEXT` lines of a refused arm; the written parameter; the rate compared with `watch ATTITUDE`
+> - **Pass criteria:** rate measured and within 9.5–10.5 Hz for a 100 000 µs interval; refused arm — result 4 and `PreArm:`, successful arm — 0; the `assert` after `PARAM_SET` passed; in full in the self-check at the end
+> - **Typical errors:** `ATTITUDE` never arrives — the interval command did not land, `MAV2_EXTRA1` on port 5762 is 0; about 4 Hz — the rate MAVProxy requests on port 5760; a command “succeeded” but the vehicle did nothing — `COMMAND_ACK` not checked
+> - **Safety:** the code arms and climbs to 15 m — SITL only; on a real vehicle only on the bench with the props off and without the `MAV_CMD_NAV_TAKEOFF` line; companion flights on hardware follow `ap-companion`: the pilot arms and takes off by hand
+
 ### Step 1. Listen to telemetry
 ```python
 from pymavlink import mavutil

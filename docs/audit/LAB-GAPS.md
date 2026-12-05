@@ -5,7 +5,7 @@ lab card; "already in the lab" lists material that exists elsewhere in the pract
 summarised into the card (steps headings, the self-check line, safety rules, expected records, a
 `## diagnostics` section for typical errors).
 
-**112 of 176 lessons meet the standard; 64 have no card.**
+**142 of 176 lessons meet the standard; 34 have no card.**
 
 | Section | Lesson | Card | Already in the lab |
 |---|---|---|---|
@@ -56,36 +56,36 @@ summarised into the card (steps headings, the self-check line, safety rules, exp
 | betaflight | bf-servos-pwm | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | betaflight | bf-setup-scratch | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | betaflight | bf-tuning-method | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
-| companion | comp-esp32 | none | steps, pass, expect, errors |
-| companion | comp-intro | none | pass, expect, errors |
-| companion | comp-jetson-nano | none | steps, pass, safety, expect, errors |
-| companion | comp-mavlink | none | steps, pass, expect, errors |
-| companion | comp-raspberry | none | steps, pass, safety, expect, errors |
-| companion | emb-basics | none | steps, expect, errors |
-| companion | emb-protocols | none | steps, pass, expect, errors |
-| companion | eng-career | none | steps, pass, errors |
-| companion | eng-ci-configs | none | steps, pass, safety, expect, errors |
-| companion | eng-systems | none | steps, pass, safety, errors |
-| companion | fw-reading | none | steps, pass, expect, errors |
-| companion | mav-component | none | steps, pass, safety, errors |
-| companion | mav-multi-vehicle | none | steps, pass, expect, errors |
-| companion | mav-protocol | none | steps, pass, errors |
-| companion | mav-routing | none | steps, pass, expect, errors |
-| companion | mav-sdk | none | steps, pass, safety, errors |
-| companion | mav-services | none | steps, pass, errors |
-| companion | nav-vtrn | none | steps, pass, safety, expect, errors |
-| companion | payload-gimbal | none | steps, pass, safety, expect, errors |
-| companion | per-camera | none | steps, pass, errors |
-| companion | per-cv | none | steps, pass, safety, expect, errors |
-| companion | per-depth-avoid | none | steps, pass, expect, errors |
-| companion | per-edge-ml | none | steps, pass, errors |
-| companion | per-fpv-footage | none | steps, pass, safety, expect, errors |
-| companion | per-geometry | none | steps, pass, safety, expect, errors |
-| companion | per-landing | none | steps, pass, expect, errors |
-| companion | per-mapping | none | steps, pass, errors |
-| companion | per-tracking | none | steps, pass, expect, errors |
-| companion | per-vision-pipeline | none | steps, pass, safety, expect, errors |
-| companion | per-visual-nav | none | steps, pass, safety, expect, errors |
+| companion | comp-esp32 | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | comp-intro | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
+| companion | comp-jetson-nano | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | comp-mavlink | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | comp-raspberry | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | emb-basics | goal, equip, input, steps, expect, pass, errors, safety | steps, safety, expect, errors |
+| companion | emb-protocols | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | eng-career | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | eng-ci-configs | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | eng-systems | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | fw-reading | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | mav-component | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | mav-multi-vehicle | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | mav-protocol | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | mav-routing | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | mav-sdk | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | mav-services | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | nav-vtrn | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | payload-gimbal | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | per-camera | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | per-cv | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | per-depth-avoid | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | per-edge-ml | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | per-fpv-footage | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | per-geometry | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | per-landing | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | per-mapping | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | per-tracking | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | per-vision-pipeline | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| companion | per-visual-nav | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | design | aero-stability | none | steps, pass, expect, errors |
 | design | ctl-allocation | none | steps, pass, safety, errors |
 | design | des-sizing | none | steps, pass, safety, expect, errors |

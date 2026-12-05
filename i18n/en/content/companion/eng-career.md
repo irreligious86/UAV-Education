@@ -20,7 +20,7 @@ related:
 next:
   - eng-method-101
 source: content/companion/eng-career.md
-source_hash: 3dbcd7af9b01
+source_hash: 00d7c1fa9a5a
 ---
 
 ## summary
@@ -141,6 +141,16 @@ How to prepare: for each type, one piece of your own work that you can explain a
 - **If you get this wrong:** a role chosen without a skill map → you go through the modules in order, and the gap in `emb-protocols` or `ap-safety-fs` surfaces at the interview; a portfolio piece without a config and a log → it cannot be reproduced, and `cap-tune-by-logs` turns into screenshots; a certificate of the wrong category → legal work in the niche is impossible (`f-regulations`).
 
 ## practice
+> **Lab card**
+> - **Goal:** choose a target role, compute its strict and weighted skill coverage and the weeks to close the gaps, plan a three-piece portfolio and the steps to a pilot certificate in your country
+> - **Equipment and software:** paper or an editor and a calculator; the role map, the “Course work → roles” table, the certificates table and your regulator's page
+> - **Input data:** the role map and the course programme with module hours; the worked example for the embedded / firmware role is in the text of the second step
+> - **Steps:** 1–4 — paper (role and 8–12 skills, coverage calculation, portfolio plan, certificate in your country)
+> - **Expected result:** a skills table rated 1 / 0.5 / 0; strict and weighted coverage, gaps in hours and weeks; a plan of three pieces with evidence files; the document, steps, regulator link and check date
+> - **Pass criteria:** 8–12 skills for the role; for the example exactly 30 % and 50 %, gaps of 32 h and 6 weeks at 6 h a week; all five kinds of evidence for each of three pieces; in full in the self-check at the end
+> - **Typical errors:** counting modules instead of skills — 8 of 17 = 47 %; counting a partial skill as whole — 70 % and the gaps vanish from the plan; including modules outside the role list (`tools-overview`, `comp-mavlink`) — coverage grows with no new skills
+> - **Safety:** no hardware — no physical risk
+
 ### Step 1. Choose a role and list its skills
 Take one target role from the role map and write down 8–12 skills, each with the course modules that cover it (from the "Course modules" column and adjacent tracks). Phrase a skill as an action with a check, not as a topic: "find the cause of vibration from a log and confirm it with a fix", not "logs".
 

@@ -15,7 +15,7 @@ related:
 next:
   - comp-mavlink
 source: content/companion/comp-intro.md
-source_hash: 39faf4080aaa
+source_hash: 2b6e73be1318
 ---
 
 ## summary
@@ -75,6 +75,16 @@ Starter code for 2 and 3 is in `examples/` in the course repository.
 - **If you get this wrong:** a companion on a weak BEC reboots under throttle → the GUIDED targets stop coming, and after the timeout the autopilot stops the vehicle (`GUID_TIMEOUT`); in the log this looks like a link failure, analyzed in `ap-safety-fs`. A port at a low baud rate with 10–50 Hz streams saturates → telemetry drops for every consumer; the bandwidth math is in `comp-mavlink`.
 
 ## practice
+> **Lab card**
+> - **Goal:** run a “companion” in SITL as a separate MAVLink component, log position to a file and show that stopping it in flight does not change the vehicle's behaviour
+> - **Equipment and software:** SITL only (ArduPilot Copter), Python and pymavlink, a GCS with MAVLink Inspector
+> - **Input data:** none; the observer code is in the text (“Observer code and what you should see”), connection `tcp:127.0.0.1:5762`
+> - **Steps:** the lists “Picking a platform for the job” (1–3) and “Architecture checklist before a project” (1–5) — paper; the observer, the interval request and stopping the process in flight in LOITER — SITL (“Lab”)
+> - **Expected result:** component 191 in MAVLink Inspector; `companion_track.csv` with position; a note on what happened on the stop and what would happen in GUIDED
+> - **Pass criteria:** component 191 of the same system visible in the GCS; after requesting a `GLOBAL_POSITION_INT` interval of 1 000 000 µs — one line per second; stopping in flight did not change the behaviour; in full in the self-check at the end
+> - **Typical errors:** empty file — interval not requested, port 5762 streams are off by default (`MAV2_POSITION = 0`); FC does not see the companion — wrong port, protocol or baud, or TX/RX swapped; a note “without the companion it crashes” — roles mixed up
+> - **Safety:** no hardware — no physical risk
+
 ### Picking a platform for the job
 1. Telemetry on a screen, status indication, settings from a phone: ESP32.
 2. Video, MAVLink routing, Python scripts: Raspberry Pi.

@@ -19,7 +19,7 @@ related:
 next:
   - mav-component
 source: content/companion/mav-routing.md
-source_hash: f41b7ab09fc4
+source_hash: 0259a28ee276
 ---
 
 ## summary
@@ -88,6 +88,16 @@ MAVLink signing protects against spoofed commands, a VPN against eavesdropping a
 - **If you get this wrong:** the script on the companion is silent → there is no route to it, and addressed commands from the GCS do not arrive; it looks like "the component froze" (`mav-component`). TCP over 4G with loss → "telemetry from the past" with a delay of seconds, and the operator reacts to an outdated picture; choosing a link is covered in `link-telemetry-radios`.
 
 ## practice
+> **Lab card**
+> - **Goal:** share the vehicle stream with three clients through a router, measure RTT and loss under `tc netem`, show TCP head-of-line blocking and draw your system's topology
+> - **Equipment and software:** your own machine: ArduPilot SITL (or `examples/mavlink/fake_vehicle.py`), `mavlink-routerd` (or `mavproxy.py --out`), QGC, Python and pymavlink, `tc netem` on `dev lo`
+> - **Input data:** none; three `tc netem` scenarios: clean, 120±40 ms + 5 %, 300±150 ms + 15 %
+> - **Steps:** 1–3 — SITL on your machine (router with clients on 14550, 14551 and 14552, `link_probe.py` with `TIMESYNC` every 100 ms under netem, scenario 3 through a TCP endpoint); 4 — paper (your system's diagram)
+> - **Expected result:** `COMMAND_ACK` before and after your heartbeat; RTT histograms, median, p95 and seq loss for three scenarios; a plot of “telemetry” delay over TCP and UDP; a diagram with sysid/compid, ports and transports
+> - **Pass criteria:** median RTT 240 ms direct or 480 ms through the router (for 300±150 ms — 600 or 1200 ms); ±10 % on the median, ±20 % on p95 and loss; TCP delay grows to seconds, UDP does not; in full in the self-check at the end
+> - **Typical errors:** a median around 120 ms — the request or the reply does not go through `lo`; the script gets no replies — it sends no heartbeat or its compid clashes; telemetry seconds late that then “catches up” — TCP over a lossy link
+> - **Safety:** no hardware — no physical risk
+
 ### Step 1. A router with three clients
 On your machine: ArduPilot SITL (or `examples/mavlink/fake_vehicle.py`) → `mavlink-routerd` (or `mavproxy.py --out`) → three clients: QGC on 14550, your script on 14551, a tlog logger on 14552. Check: a script without its own heartbeat does not receive the `COMMAND_ACK` messages addressed to it; with a heartbeat, it does.
 

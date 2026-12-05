@@ -20,7 +20,7 @@ related:
 next:
   - per-depth-avoid
 source: content/companion/per-landing.md
-source_hash: 0dbced3e16b5
+source_hash: 407f579f6737
 ---
 
 ## summary
@@ -86,6 +86,16 @@ A typical sequence from 10 m: acquire the target (large marker) → center over 
 - **If you get this wrong:** signs or axes in `LANDING_TARGET` mixed up → the vehicle "spirals" away from the target; caught first in the simulator (`tools-gazebo`). `PLND_LAG` does not match the real camera latency → oscillation over the target that looks like a bad position tune; the latency is measured per stage in `per-vision-pipeline`.
 
 ## practice
+> **Lab card**
+> - **Goal:** find a landing marker and estimate the distance to it from the frame, feed the target to ArduPilot SITL through `LANDING_TARGET` and check landing accuracy and the behaviour on target loss for three `PLND_STRICT` values
+> - **Equipment and software:** OpenCV (`cv2.aruco.ArucoDetector`, `solvePnP`) with the calibration from the geometry module, a tape measure, a printed 15 cm marker; ArduPilot SITL, Python and pymavlink
+> - **Input data:** a recorded landing video or phone footage from above a marker; the `LANDING_TARGET` sender and the `ground_to_pixel` function are in the text of the second step
+> - **Steps:** 1 — recorded video or bench (detector, pose, three heights against a tape); 2–3 — SITL (`LANDING_TARGET` with `PLND_ENABLED = 1` and a rangefinder, 10 landings with wind, target lost for 6 s)
+> - **Expected result:** a plot of marker distance against the tape; the height where the marker is lost; the `PL` log; touchdown errors of 10 landings; a table of target-loss behaviour for three `PLND_STRICT` values
+> - **Pass criteria:** error against the tape at most Z/w, at least 2 cm; marker lost below a 20 px side (4.5 m at f = 600 px); `TAcq = 1`; error ≤ 15 cm in 9 of 10 landings; in full in the self-check at the end
+> - **Typical errors:** the same percentage error at every height — wrong marker side or calibration at another resolution; spiralling over the target — angle_x/angle_y axes or signs swapped; `PL.TAcq` stays 0 — `PLND_TYPE` not 1 or an unsupported `frame`
+> - **Safety:** no hardware — no physical risk
+
 ### Step 1. Detector and pose
 On a recorded landing video (or one shot from above with a phone over a printed 15 cm marker), detect the marker with `cv2.aruco.ArucoDetector` and estimate the pose with `solvePnP` using the calibration from the geometry module. Plot the distance to the marker and compare it with a tape measure at three heights. Note the height at which the marker is lost (side < 20 px): that is the boundary for the nested marker.
 

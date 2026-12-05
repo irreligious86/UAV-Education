@@ -24,7 +24,7 @@ related:
 next:
   - per-edge-ml
 source: content/companion/comp-jetson-nano.md
-source_hash: 721b2b08423d
+source_hash: 8d403d03e137
 ---
 
 ## summary
@@ -158,6 +158,16 @@ The Pi 5: 5 V 5 A, a current OS, a CPU detector up to ~15 fps, and no hardware H
 - **If you get this wrong:** a long thin 5 V wire → under load the Nano input drops below 4.75 V and the companion disappears in the air; on the autopilot side that is a GUIDED setpoint timeout (`ap-companion`). Overheating → throttling without errors, slower inference, and the tracking loop gets stale coordinates (`per-tracking`); you catch it by profiling in `per-edge-ml`.
 
 ## practice
+> **Lab card**
+> - **Goal:** parse `tegrastats` lines, pass the Jetson's health to the flight controller as component 191 through `NAMED_VALUE_FLOAT`, see it in DataFlash next to `ATT`, and run the bridge under systemd with a watchdog
+> - **Equipment and software:** the main path needs no Jetson: ArduCopter 4.6.3 SITL (`-I 5`), pymavlink 2.4.50, Python; for hardware — a Jetson Nano (JetPack 4.6.x) or Orin Nano (JetPack 6.2), a flight controller, a multimeter, a bench supply or the onboard BEC
+> - **Input data:** `tegrastats_sample.txt` (lines 1–2 real, 3 synthetic with throttling); `cc_health.py` and `sitl_tools.py` are in the text of the second and third steps
+> - **Steps:** 1–3 — SITL and the sample (format, parser, bridge in SITL, `gcs_out.txt`, DataFlash); 4 — the `cc-health.service` unit; moving to hardware: items 1–5 — bench without props, 6 — tethered or netted hover
+> - **Expected result:** parser values for the three lines with `ram_pct` and `cpu_pct` recomputed by hand; `NVAL` with `SCom = 191` in DataFlash and the `NVAL` count explained; a power budget; on hardware — a table of `nvpmodel` modes
+> - **Pass criteria:** parser matches the sample (1698 / 3965 = 42.8 %, mean 85.8 %); 34 = 6 cycles × 6 fields − 2; hardware: ≥ 4.75 V peak, fps at minute twenty ≥ 90 %, UART loop 100/100; in full in the self-check at the end
+> - **Typical errors:** the Nano reboots when inference starts — power via micro-USB or a thin wire, below 4.75 V; fps drops after 5–10 minutes — software throttling; no `NVAL` in the log — `LOG_DISARMED = 0` or a foreign sysid
+> - **Safety:** props off until the last item; do not connect 5 V from TELEM; with props — only a tethered or netted hover at 1–2 m, nobody within 15 m (30 m for 7″ and larger); land on oscillation, drift or `CC hot`
+
 The main path needs no Jetson: real `tegrastats` lines, ArduCopter 4.6.3 SITL (`-I 5`), pymavlink 2.4.50. Everything below was run, and the output is real.
 
 ### Step 1. A tegrastats sample

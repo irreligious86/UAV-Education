@@ -16,7 +16,7 @@ related:
 next:
   - ap-companion
 source: content/companion/comp-raspberry.md
-source_hash: ceed09c4fc7e
+source_hash: 5fbd7c7beb34
 ---
 
 ## summary
@@ -74,6 +74,16 @@ A Pi without an RTC and without a network boots with a stale clock (the time sav
 - **If you get this wrong:** the mini UART is still in use on a Pi 3/4 → the baud rate drifts with the core clock, there is no stable 921600, and the GCS sees packet loss (`mav-routing`). Undervoltage or overheating → throttling, the vision algorithm "suddenly got slower", and the loop latency grows (`per-edge-ml`).
 
 ## practice
+> **Lab card**
+> - **Goal:** bring up the FC link on a Raspberry Pi through `mavlink-router`, your own systemd service with a watchdog, check power and temperature under load and rehearse a Pi power failure
+> - **Equipment and software:** a Raspberry Pi with UART `/dev/serial0` at 921600, an FC on the bench, a BEC, the Python venv `~/uav` (pymavlink, MAVProxy), `mavlink-router`, systemd, `stress-ng`, `vcgencmd`; a heatsink or a fan
+> - **Input data:** none; the `/etc/mavlink-router/main.conf` config, the `/opt/uav/telemetry_logger.py` script and the `uav-telemetry.service` unit are in the text of steps 2–3
+> - **Steps:** 1–3 — bench (port, router, service with a watchdog); 4 — bench under load (power and temperature); 5 — bench without props (10 Pi power cuts in a row)
+> - **Expected result:** the heartbeat through the router at several clients; `Watchdog timeout` in the journal and a restart; a power budget; a table of temperature and `get_throttled` every 10 s; the result of 10 power cuts
+> - **Pass criteria:** GCS on 14550 and a script on 14551 or 5760 at once; `Watchdog timeout` 10 s after `kill -STOP`; at least ~4.9 V at the Pi connector; `0x0` from `get_throttled`; 10 power cuts with no manual action; in full in the self-check at the end
+> - **Typical errors:** the service restarts with no errors in the log — `WatchdogSec` set but the script does not send `WATCHDOG=1`; a second script cannot open the port — `/dev/serial0` held by the first; the algorithm is slower on board — thermal or undervoltage throttling
+> - **Safety:** `arm throttle` on the bench only with the props off; Pi on a BEC from the flight battery — props off for the whole test; `TcpServerPort=5760` is open to the whole Wi-Fi: password-protect it, `TcpServerPort=0` if only 14551 is used, check `ss -tn` before each flight
+
 ### Step 1. The port and a check
 ```
 sudo raspi-config        # Interface Options -> Serial Port: login shell NO, hardware YES

@@ -20,7 +20,7 @@ related:
 next:
   - per-edge-ml
 source: content/companion/per-mapping.md
-source_hash: a5d7ecc5ccc9
+source_hash: d2a3d3ff286b
 ---
 
 ## summary
@@ -87,6 +87,16 @@ RMSE over the check points: √(Σ (Δx² + Δy²)/n) for the horizontal error, 
 - **If you get this wrong:** over a hill without terrain following, the height above ground is lower than planned → not enough overlap, holes in the map; you find out only back home, and the fix is in `nav-terrain`. Coordinates taken from `CAM` without shutter feedback (the moment the trigger was sent, not the shutter) → a shift of meters at 10 m/s, the absolute accuracy of the map drops; only the check points reveal it.
 
 ## practice
+> **Lab card**
+> - **Goal:** process an open image set in ODM, check how overlap affects the result, and plan your own survey mission and check it in SITL
+> - **Equipment and software:** ODM, QGIS, Python and `examples/perception/camgeo.py` (`gsd_cm()`, `footprint_m()`, `survey_spacing()`), Mission Planner (Survey Grid) or QGC, ArduPilot SITL; optionally `examples/inspection`
+> - **Input data:** an open ODM dataset (for example, `odm_data_aukerman`); your camera and a 3 cm GSD requirement
+> - **Steps:** 1–2 — recorded data (processing in ODM, the every-second-image experiment); 3 — calculation and SITL (your mission with `DO_SET_CAM_TRIGG_DIST`); 4 — optional, linear inspection (`plan.py`, `geotag.py`)
+> - **Expected result:** orthophoto and DSM; reprojection error, matched points and coverage from the report; the 80 % → 60 % comparison and a one-sentence conclusion; altitude, photo spacing, line spacing and speed; the `CAM` count in the SITL log
+> - **Pass criteria:** theory example (100 m, HFOV 84°, VFOV 62°): footprint 180 × 120 m, photo every 24 m, lines 54 m apart; blur no more than ~0.5 GSD; the `CAM` count matches the calculation up to turns; in full in the self-check at the end
+> - **Typical errors:** holes and “floating” areas — too little overlap or uniform texture; fewer images in the log than files — missed triggers, no feedback; blurred frames on one side of the lines — tailwind and a long exposure
+> - **Safety:** no hardware — no physical risk
+
 ### Step 1. Open dataset
 Download an open image dataset (ODM publishes test datasets on github.com/OpenDroneMap, for example `odm_data_aukerman`). Process it in ODM with the default settings, then with `--orthophoto-resolution` equal to the dataset GSD. Open the orthophoto and the DSM in QGIS. Read the report: the average number of matches, the reprojection error, areas with low overlap.
 

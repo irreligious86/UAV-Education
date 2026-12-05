@@ -20,7 +20,7 @@ related:
 next:
   - eng-ci-configs
 source: content/companion/eng-systems.md
-source_hash: ae0f76f092d1
+source_hash: adddb336ecfe
 ---
 
 ## summary
@@ -157,6 +157,16 @@ Request → impact assessment on the requirements/FMEA → change in a branch �
 - **If you get this wrong:** a requirement without a number ("it flew a long time") → the battery and motors are picked at random, and the short endurance shows up in the field; recalculation is in `des-sizing`. An interface without a row in the table (payload power, levels, protocol) → during integration a BEC gets overloaded or a port burns out (`el-peripherals`).
 
 ## practice
+> **Lab card**
+> - **Goal:** build a traceable package for your vehicle: requirements with verification methods, architecture with ADRs, an FMEA with mitigations, a test plan with a matrix, checked by a script and a handover test
+> - **Equipment and software:** paper or an editor, Python 3 for `trace_lab.py`; no hardware needed
+> - **Input data:** your own vehicle; the module's worked example (`R-SAF-01`, `T-12`, an FMEA with RPN 216/168/162/72) and the script's built-in CSV blocks are in the text
+> - **Steps:** 1–3 — paper (20–40 requirements, architecture and 3 ADRs, an FMEA of 15+ rows and a test plan); 4 — the `trace_lab.py` script on the built-in data, then on your tables; 5 — package and handover after a week
+> - **Expected result:** requirements with an ID, a number, an I/A/D/T method and a test; a traceability matrix; an FMEA with the recomputed RPN of the top three risks; the script output; README, CHANGELOG and the questions from a reading a week later
+> - **Pass criteria:** ≥ 5 safety requirements; built-in data: `holes: 4`, exit code 1, FMEA 216 → 168 → 162 → 72 → 60, block 4 — 120 values, 24 triples; on your tables — `holes: 0` and code 0; in full in the self-check at the end
+> - **Typical errors:** a requirement without a number — a test “by feel”; the script gives `holes: 3` — test `T-40` with an empty result counted as passed; a serious failure “lost” at the bottom of the FMEA — sorting by RPN only, without the S ≥ 9 rule
+> - **Safety:** no hardware — no physical risk; the example field test `T-12` only after the bench stage with props off, at 20 m with an observer, nobody within 15 m (30 m for 7″ and larger), take control if RTL has not started in 2 s
+
 ### Step 1. Requirements
 20–40 requirements for your own vehicle in this structure; ≥ 5 safety requirements from the FMEA (the EARS "IF … THEN" pattern); each with a verification method (the letter I/A/D/T) and without the words from rule R7.
 
