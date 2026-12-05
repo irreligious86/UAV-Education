@@ -27,14 +27,14 @@ a finished step is still ticked there.
 
 | # | Step | From | Why now |
 |---|---|---|---|
-| 1 | Six dead external links left from the slot 26 run: AIAG FMEA, OpenCV 5.x calib3d, QGC video settings, FETtec spike absorber, Gens ace LiPo safety, WMO 35713; find current pages, open each before replacing; then tick slot 26 | slot 26 | |
-| 2 | Field-script check in SITL: run `follow_field.py`, `companion_field.py` and both ROS 2 nodes in field mode against ArduPilot/PX4 SITL in the course Docker image (pilot actions scripted) | check step | the field variants are tested as logic and source only |
-| 3 | Slot 29: the lab standard (eight mandatory lab fields) | slot 29 | |
-| 4 | Slot 30: bring foundation labs to the standard | slot 30 | |
-| 5 | Slot 31: bring Betaflight labs to the standard | slot 31 | |
-| 6 | Slot 32: bring INAV labs to the standard | slot 32 | |
+| 1 | Field-script check in SITL: run `follow_field.py`, `companion_field.py` and both ROS 2 nodes in field mode against ArduPilot/PX4 SITL in the course Docker image (pilot actions scripted) | check step | the field variants are tested as logic and source only |
+| 2 | Slot 29: the lab standard (eight mandatory lab fields) | slot 29 | |
+| 3 | Slot 30: bring foundation labs to the standard | slot 30 | |
+| 4 | Slot 31: bring Betaflight labs to the standard | slot 31 | |
+| 5 | Slot 32: bring INAV labs to the standard | slot 32 | |
+| 6 | Slot 33: bring ArduPilot labs to the standard | slot 33 | |
 
-Then: slot 33 onward; Liu 2018 and Tattu sources when Alex can answer fetch prompts.
+Then: slot 34 onward; Liu 2018 and Tattu sources, and four links (OpenCV calib3d 5.x → 4.x, QGC video settings Stable_V5.0 → master, FETtec spike-absorber article, WMO 35713 → community.wmo.int/volume-i1) when Alex can answer fetch prompts: each replacement must be opened before it goes in.
 
 **Decision recorded (settings storage, Alex asked about IndexedDB):** signed in, settings, language, theme, progress, bookmarks and notes live in the account database and are applied on any device after login; a guest's settings and language live in the browser. The browser store stays `localStorage`, not IndexedDB: the theme and the language must be read synchronously before the first paint (IndexedDB is asynchronous and would flash the default theme), the data is a few hundred bytes, and both stores are cleared together when a visitor clears site data, so IndexedDB would not survive longer. Revisit only if guests ever need large offline data.
 
@@ -51,6 +51,7 @@ Then: slot 33 onward; Liu 2018 and Tattu sources when Alex can answer fetch prom
 
 | When (UTC) | After | Change and reason |
 |---|---|---|
+| 2026-12-05 08:20 | six dead links | Web search shows aiag.org/FMEA and the Gens ace safety page still published (the GitHub runner was blocked, not the pages): kept. The other four have likely replacements, but opening a page now needs Alex's approval and he is away; by the rule "open each before replacing" they wait for him (listed under Then). Slot 26 stays partial; the SITL run of the field scripts moves up. |
 | 2026-12-05 07:40 | slot 28 (week-1 report) | `docs/reports/week-1.md`: slots 1–28 done except six dead links, about five days ahead; what was checked, fixed and tested, what is still open. Dead links next, then the SITL run of the field scripts, then week 2 (lab standard). |
 | 2026-12-05 07:20 | three runs out of turn (Alex) | Foundation lab safety sweep: 15 high, 19 medium, 3 low fixed (A-088), f-safety made consistent with its own 15/30 m rule; lab-safety coverage now 176/176. Slot 26: 66 PX4 references moved to v1.18 docs, `added` in 33 modules, link check run (7 dead replaced, 5 false alarms, 6 left as row 2). Slot 27: no open critical/high; `check_number_parity.py` found no RU/EN number mismatch in week-1 edits; slot 27 ticked. Week-1 report next. |
 | 2026-12-05 06:30 | audit-log rows | 153 "lab safety only" rows; audit_status prints two coverage numbers (19/176 against all criteria, 153/176 lab sections). The 23 foundation lessons were never lab-safety swept: that sweep goes first. |
@@ -62,4 +63,3 @@ Then: slot 33 onward; Liu 2018 and Tattu sources when Alex can answer fetch prom
 | 2026-12-05 01:50 | targeted re-check (A-086) | All lessons checked for the two patterns: 7 high (lab text described follow, companion, offboard, ROS 2 square and Lua guard scripts as safer than the code: recorded targets, RC override taking the sticks, auto-land, a setpoint 5 m away, a node that arms by itself, a guard polygon at the SITL site), 6 medium and 4 low (abort switches not assigned), all fixed in both languages. New standing rule above. Follow-up row 6: field variants of the example scripts with tests, so lessons stop describing hand edits. |
 | 2026-12-05 00:40 | fresh-eyes check of the safety inserts | 12 random lessons of the 110 edited: RU/EN numbers matched everywhere, 7 lessons clean, no over-restriction; 1 high (the follow lab promised a script without arm and takeoff that still had both, and overwrote the fence) and 4 medium, all fixed (A-085). Two patterns (script-driven flights not checked against the script; aborts relying on a switch the lab never assigns) become a targeted re-check as row 1 (A-086) instead of trusting the other 98 lessons on those two points. |
 | 2026-12-04 23:30 | slot 24, second part | A-084 applied in 17 lessons (19 medium, 2 low): `compassmot` on a clamped stand with glasses and a 10 s limit, smoke stopper and rated loads for current calibration, scope ground only to GND, thrust-stand ESC rated above the fuse, site radii and abort for every log and tuning flight, soldering fumes, antennas. All six lab safety sweeps closed (slots 19–24, about 160 lessons); slot 24 ticked. Next: the fresh-eyes check of the week's safety edits. |
-| 2026-12-04 22:40 | slot 24, first part (electronics, design, estimation safety) | 5 critical and 10 high fixed in 10 lessons (A-082, A-083): props-on measurements now on a clamped stand with a guard, glasses, 2 s pulses and a disarm switch; battery charging and discharging supervised in a fireproof bag with a 60 °C cut-off; pack building per the spot-welding rules; site and abort for log flights and the first wing launch. The 21 medium/low (A-084) become row 1. A numbers-parity check of the bilingual safety inserts enters as row 6 (slot 27). |
