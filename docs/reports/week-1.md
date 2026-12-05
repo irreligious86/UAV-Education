@@ -39,7 +39,7 @@ scripts, the language switch fix, the account area changes Alex asked for on 4 D
 |---|---|---|---|---|
 | Register rows fixed (`docs/audit/REGISTER.md`, A-001…A-088) | 5 | 14 | 27 | 12 |
 
-Each sweep row stands for many items: the lab safety sweeps alone fixed about 12 critical, 70 high and 105 medium
+Each sweep row stands for many items: the seven lab safety sweeps alone fixed 17 critical, 80 high and 107 medium
 items in both languages. Highlights:
 
 - First flights of autonomous modes (RTH, AUTO, AutoTune, QuadPlane and VTOL transitions, Offboard, companion
