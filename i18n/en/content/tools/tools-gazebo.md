@@ -19,7 +19,7 @@ related:
 next:
   - per-cv
 source: content/tools/tools-gazebo.md
-source_hash: 42728bdd634e
+source_hash: 5a973451cc74
 ---
 
 ## summary
@@ -82,6 +82,16 @@ A scenario is a repeatable flight with a check of the result: "take off to 10 m,
 - **If you get this wrong:** you left an ideal camera with no noise or blur → the detector "works" in simulation and fails in the field on glare, shadows and motion blur, the failure classes from `per-cv`. You mixed ROS 2 and Gazebo versions outside the recommended pair (Jazzy + Harmonic) → problems building the bridges, and no camera topics in ROS 2; the course's ROS 2 version is in `ros2-basics`.
 
 ## practice
+> **Lab card**
+> - **Goal:** run ArduPilot SITL with Gazebo Harmonic, build your own world with a pole, bring a camera into ROS 2 and write pytest scenario tests that decide pass/fail on their own
+> - **Equipment and software:** Gazebo Harmonic, `ardupilot_gazebo`, ArduPilot SITL (`-f gazebo-iris --model JSON`), MAVProxy, ROS 2 (`ros_gz_bridge`, `rqt_image_view`), pytest
+> - **Input data:** none; the `iris_runway.sdf` world, the pole from the theory, `gimbal.sdf`; the pytest scenario skeleton is in the step 4 code
+> - **Steps:** 1–2 — SITL: Iris in Gazebo, your world with a pole and a mission; 3 — SITL: camera in ROS 2; 4 — headless SITL: takeoff–hold–land and geofence scenario tests
+> - **Expected result:** RTF in hover; the pole world and the moved waypoint; frame rate from `ros2 topic hz` and resolution; the run time of each test
+> - **Pass criteria:** Iris takes off to 10 m; the route passes 3 m from the pole; both tests pass headless (above 9 m and holds 10 ± 1 m; 50 m geofence — goes to the fence action); in full in the self-check at the end
+> - **Typical errors:** the vehicle sits on the ground — `GZ_SIM_SYSTEM_PLUGIN_PATH` not set or SITL not started with the `JSON` model; RTF well below 1 — rendering in a window or cameras on a weak machine; no image topic in ROS 2 — wrong name or type, check `gz topic -l`
+> - **Safety:** no hardware — no physical risk
+
 ### Step 1. Iris in Gazebo
 Install Gazebo Harmonic and build `ardupilot_gazebo` following the README (dependencies, `cmake`, `make`), set `GZ_SIM_SYSTEM_PLUGIN_PATH` and `GZ_SIM_RESOURCE_PATH`. Launch `iris_runway.sdf` and SITL with `-f gazebo-iris --model JSON`. Take off in GUIDED to 10 m from MAVProxy. Record the RTF in hover.
 

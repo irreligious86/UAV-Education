@@ -21,7 +21,7 @@ related:
 next:
   - aero-stability
 source: content/design/des-thrust-stand.md
-source_hash: b10f694bffc5
+source_hash: 070c4ad8974a
 ---
 
 ## summary
@@ -68,6 +68,16 @@ In terms of coefficients based on n and D: FM = C_T^1.5 / (√(π/2)·C_P). The 
 - **If you get it wrong here:** no tare before and after the run → the zero drift from warming goes into the thrust, the FM is wrong, and the calculated flight time does not match the log (`des-sizing`). An eRPM divider from the wrong pole count → RPM and C_T are wrong; the same mistake in `motor_poles` puts the RPM filter off the noise (`bf-rpm-filter`).
 
 ## practice
+> **Lab card**
+> - **Goal:** process a thrust-stand log — calibration, creep, drift, uncertainty, C_T, g/W and FM — and decide where the losses are: in the prop or in the drive; with hardware, build the stand with ESP32 firmware and emergency paths
+> - **Equipment and software:** Python 3 (`gen_stand_data.py`, `process_stand.py`), ESP32 (PlatformIO, `main.cpp`), g++ for the PC check; for hardware — a 5 kg load cell, HX711, INA226, an optical sensor, an ESC, a 20 A fuse, weights, clamps
+> - **Input data:** the T-Motor MN4006 KV380 table with a 15×5 CF prop at 24 V (seven throttle points 50–100 %); the step 1 generator builds the stand log
+> - **Steps:** 1–5 — calculation: data, calibration and drift, g/W curve and C_T, uncertainty budget, FM; 6 — firmware and PC check; then hardware: items 1–4 without the prop, item 5 — run with the prop on the clamped stand, 6 — processing
+> - **Expected result:** k, zero drift and the point table; the uncertainty budget for one point; a conclusion from C_T and g/W; FM from the rated torque; with hardware — calibration, emergency path check and a 7-step run
+> - **Pass criteria:** k, drift and the point table match; calibration residual ≤ 3 g, zero drift ≤ 5 g and corrected, ≥ 5 throttle points, C_T constant within ±5 %, g/W difference explained with U (k = 2); in full in the self-check at the end
+> - **Typical errors:** huge jumps or ±8388608 — an interrupt stretched the PD_SCK pulse; zero after the run differs — creep and zero drift, a 15 min warm-up is needed; comparing with the datasheet at equal throttle instead of equal thrust
+> - **Safety:** stand on two clamps, a ring or mesh around the disc, the rotation plane is a no-go zone, glasses; the prop only in item 5, the ESC power kill switch in hand; battery in a fireproof bag on the floor
+
 ### Step 1. The data set
 The basis is the T-Motor MN4006 KV380 table with a 15×5 CF prop at 24 V: seven throttle points from 50 to 100 %, current, RPM, torque, thrust. The generator builds a "stand" log from it with the errors from the theory: HX711 noise, nonlinearity, 0.8 g hysteresis, 1.2 g creep, +4 g zero drift, vibration of 0.8 % of thrust, INA226 quantization. The motor specimen is made "slightly worse than the datasheet": RPM 1.5 % lower (same C_T) and current 5 % higher (a different ESC). The job of the processing is to find this.
 

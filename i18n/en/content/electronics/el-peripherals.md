@@ -19,7 +19,7 @@ related:
 next:
   - rf-antennas
 source: content/electronics/el-peripherals.md
-source_hash: c3264704851e
+source_hash: 5ed059bbcf27
 ---
 
 ## summary
@@ -106,6 +106,16 @@ Checking the termination with a multimeter on an unpowered bus between CAN_H and
 - **If you get this wrong:** a Raspberry Pi or air unit powered from a flight controller pad → the BEC is overloaded and the flight controller reboots in flight (tree 6 in `diag-troubleshooting`). A compass on I²C over a 50 cm wire next to the power bus → bus errors, the compass data drops out; the cure is interference protection or moving to CAN (`el-emi`, `el-dronecan`). An external compass at the Betaflight default of 800 kHz → by the calculation the edges do not fit in 120 ns, the compass can drop out, and the navigation modes fail (`est-gnss`).
 
 ## practice
+> **Lab card**
+> - **Goal:** calculate the I²C, UART and CAN buses before soldering, connect a GPS with compass, ESC telemetry and one more device, and confirm the link with an analyser frame
+> - **Equipment and software:** Python 3 (`periph_lab.py`), a multimeter, a logic analyser, an oscilloscope if available, a smoke stopper; GPS with compass, ESCs with telemetry, a rangefinder or another UART/I2C device, an optional DroneCAN node; Betaflight, ArduPilot or PX4
+> - **Input data:** none; the step 0 script and its output are in the text; the pull-ups, I²C clock, GPS baud and CAN resistance of your build
+> - **Steps:** 0 — bus calculation by script; 1–3 — bench without props: GPS and compass, ESC telemetry, rangefinder; 4 — analyser frame; 5 — DroneCAN node (if any); then acceptance on real hardware
+> - **Expected result:** notes "in window / out of window" for your build; devices visible in the firmware; multimeter values before power-up; an analyser screenshot labelled byte by byte
+> - **Pass criteria:** Rp_min = 967 Ω, 400 kHz window at 100 pF up to 3.54 kΩ, 104.2 % for 9600 baud at 10 Hz, 60 Ω for two terminators; the frame starts with `B5 62` or an address with ACK; in full in the self-check at the end
+> - **Typical errors:** Rp_max a thousand times too large — capacitance in nanofarads; UART load 83 % instead of 104 % — 8 bits per byte instead of 10; GPS at 9600 baud loses updates; address conflict 0x0D or 0x76/0x77
+> - **Safety:** all connections without props and through a smoke stopper; cut power at once if current is 2 times above expected, voltage is off by more than 10 %, a connector or regulator heats up, or CAN_H to CAN_L is not 60 Ω
+
 ### Step 0. Bus calculation before soldering
 The script checks four decisions from the theory: the I²C pull-up window for the bus capacitance, overlapping sensor addresses, UART load from a UBX-NAV-PVT stream, and the CAN bus resistance. It runs on any computer with Python 3; save it as `periph_lab.py`:
 ```python

@@ -21,7 +21,7 @@ related:
 next:
   - ap-ekf
 source: content/estimation/nav-resilience.md
-source_hash: 37b760a0af55
+source_hash: 7e0b6cf7917a
 ---
 
 ## summary
@@ -74,6 +74,16 @@ Methods of creating interference, countering specific jamming systems, and circu
 - **If you get this wrong:** the action on position loss chosen without regard to the place → over water the vehicle lands in the water, over people it hangs in AltHold with no pilot ready to fly it manually (`ap-safety-fs`; the recovery reflex is in `diag-troubleshooting`). Your own interference from the VTX or the companion computer taken for external jamming → the cause stays on board (`el-emi`).
 
 ## practice
+> **Lab card**
+> - **Goal:** capture in SITL the fingerprints of GPS loss, noise, a position jump and a compass fault, set the firmware reaction for your flying site and draw up a frequency plan for the site
+> - **Equipment and software:** ArduPilot SITL (or PX4), a GCS, `XKF1`, `XKF4`, `GPS`, `MSG` logs; for step 3 — your vehicle
+> - **Input data:** none; the scenario parameters (`SIM_GPS1_ENABLE`, `SIM_GPS1_NOISE`, `SIM_GPS1_GLTCH_X`, `SIM_MAG1_OFS_X`) are in the text of step 1
+> - **Steps:** 1–2 — SITL: degradation fingerprints in Loiter at 20 m, reaction setup and repeat; 3 — field: a log at a poor-GPS site and AltHold/Stabilize flight at 3–5 m; 4 — paper: frequency plan
+> - **Expected result:** a "scenario → signs → firmware reaction → time to reaction" table; the chosen `FS_EKF_ACTION` and `EK3_SRC*` with the flying site; a NSats/HDOP/innovation log; a frequency table of participants
+> - **Pass criteria:** for three scenarios the log signs match the theory fingerprints, the reaction and its time are recorded in seconds; `FS_EKF_ACTION` and sources justified by the flying site; in full in the self-check at the end
+> - **Typical errors:** nothing happens on "GPS loss" — before 4.7 the parameter is `SIM_GPS_DISABLE`; no reaction to the EKF failsafe — `FS_EKF_ACTION = 0` or the mode does not need position; vehicle lurched on GPS loss — the action does not fit the scenario
+> - **Safety:** fly no closer than 10 m horizontally to the canopy or building, nobody closer than 15 m (30 m for 7″ and larger) to the path, land manually on drift; Loiter-to-AltHold switching — first in SITL, then at HDOP ≤ 1.4, never in Loiter under a canopy
+
 ### Step 1. Signatures in SITL
 ArduPilot SITL, Loiter at 20 m:
 - **GPS loss**: `SIM_GPS1_ENABLE = 0` (before 4.7, `SIM_GPS_DISABLE = 1`) for 30 s → what the vehicle does, when the EKF failsafe fires, how `XKF4.SP`, `XKF1.PN/PE` and the `MSG` messages behave.

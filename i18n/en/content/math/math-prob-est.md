@@ -19,7 +19,7 @@ related:
 next:
   - est-kalman
 source: content/math/math-prob-est.md
-source_hash: fc26b7f82b92
+source_hash: 42ef3e8709a7
 ---
 
 ## summary
@@ -75,6 +75,16 @@ Raising `*_NSE` tells the filter "this sensor is worse than you thought": it wil
 - **If you get this wrong:** you set `*_M_NSE` too low ("the sensor is better than it is") → the computed innovation spread (P + R) is smaller than the real one → the filter chases the noise, and ordinary measurement noise falls outside the gates and is rejected → "EKF variance" and an EKF failsafe in flight (`ap-ekf`, `ap-safety-fs`). You treated GPS errors as Gaussian where there is multipath → heavy-tailed outliers; how to recognize them is in `nav-resilience`.
 
 ## practice
+> **Lab card**
+> - **Goal:** build a gyro noise passport from a rest recording and Allan deviation, fuse two altitude measurements by hand with a 3σ gate and check the rotation of a covariance ellipse
+> - **Equipment and software:** Python 3 with numpy (the Allan deviation code from step 2); a flight controller recording IMU (ArduPilot `IMU`/`GYR`, PX4 `sensor_gyro` or Blackbox)
+> - **Input data:** a 10–30 minute IMU recording at rest; the step 3 numbers (101.3 m with σ = 0.5 m, 100.2 m with σ = 0.1 m) and P = [[4, 2.4], [2.4, 2.25]] for step 4
+> - **Steps:** 1 — recorded data: gyro passport; 2 — Allan deviation from the recording; 3–4 — paper and calculation: fusing two measurements, the covariance ellipse and its rotation
+> - **Expected result:** bias, σ and histograms per axis; an Allan deviation plot with ARW and bias instability, ARW in rad/s/√Hz against the chip datasheet; the fused estimate and its σ; the cloud with the 2σ ellipse and the sample covariance after rotation
+> - **Pass criteria:** share of samples beyond ±3σ close to 0.3 %; ARW found at τ = 1 s and compared with the datasheet; fusion ≈ 100.24 m and σ ≈ 0.098 m; rotated-cloud covariance matches R·P·Rᵀ; in full in the self-check at the end
+> - **Typical errors:** share beyond ±3σ well above 0.3 % — the sensor was not at rest or drifted; Allan deviation with no plateau and rising at large τ — temperature drift, warm the sensor up for 10 minutes
+> - **Safety:** IMU recording on a bench at rest, not armed; no physical risk
+
 ### Step 1. A gyro datasheet from a recording
 Record 10–30 minutes of IMU data at rest (`IMU` in ArduPilot DataFlash, or, with the raw IMU bit in `LOG_BITMASK`, raw `GYR`/`ACC` at the sensor rate; or `sensor_gyro` in a ulog; or Blackbox on the bench without arming). For each axis: bias, σ, a histogram with a Gaussian overlaid. Check the fraction of samples beyond ±3σ; for a Gaussian it is 0.3 %.
 

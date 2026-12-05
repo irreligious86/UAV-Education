@@ -20,7 +20,7 @@ related:
 next:
   - ap-ekf
 source: content/estimation/est-gnss.md
-source_hash: e8b7a98cab16
+source_hash: c12212a5f933
 ---
 
 ## summary
@@ -136,6 +136,16 @@ What this looks like in ArduCopter 4.7.2 SITL (practice step 2): with 5 satellit
 - **If you get this wrong:** an antenna under carbon or next to the VTX → HDOP above the threshold, ArduPilot will not arm in GPS modes, and in flight you get a GPS glitch (`nav-resilience`). A Pedestrian or Automotive dynamic model in the receiver → the solution is smoothed and lags, and the EKF innovations grow during maneuvers (`ap-ekf`).
 
 ## practice
+> **Lab card**
+> - **Goal:** solve position from pseudoranges and show how geometry drives DOP, reproduce the GPS pre-arm checks in SITL, measure position scatter at three places and justify the RTK decision
+> - **Equipment and software:** Python 3 with NumPy, ArduCopter 4.7.2 SITL and `examples/sitl-nav-labs/gnss_prearm.py` (pymavlink); for hardware — your vehicle with GPS, ArduPilot (`LOG_DISARMED = 1`, `GPS`, `GPA`, `XKF4` logs)
+> - **Input data:** none; the step 1 script builds the sky model, SITL runs follow the step 2 table (`./run_lab.sh`, README in the folder); the accuracy requirements of your task
+> - **Steps:** 1 — calculation: least squares and DOP for three skies; 2 — SITL: baseline and five modified runs; 3 — paper: is RTK needed; then hardware on the ground without props — 5 minutes each in a field, by a wall, under trees
+> - **Expected result:** HDOP and the scatter of 2000 solutions; the six arming table rows; a table of NSats, HDOP, HAcc, SAcc (mean and worst) and median, p95, max scatter for three places; receiver settings in the passport; the RTK decision
+> - **Pass criteria:** HDOP 0.82 / 3.48 / 3.98 and the scatter matches HDOP·σ within 5 %; all six rows reproduced; in the open field HDOP around 1 or below, at least 12 satellites, one to two metres scatter; in full in the self-check at the end
+> - **Typical errors:** HDOP 1.53 — PDOP computed; wall scatter 3 m — noise not multiplied by geometry; expecting "GPS numsats" while arming says "AHRS: waiting for home"; confusing the `GPS_HDOP_GOOD` threshold with the EKF3 threshold of 2.5
+> - **Safety:** everything on the ground without props; if a comparison flight is needed — nobody closer than 15 m (30 m for 7″ and larger) to the path, no closer than 10 m horizontally to the wall and trees, Loiter only at HDOP ≤ 1.4 and without "GPS glitch"
+
 ### Step 1. Solving for position and DOP by hand
 The script builds a sky model of 10 satellites (azimuth and elevation), places them at a slant range of 22 000 km in a local ENU frame, adds a 1 ms clock error (300 km) and σ = 3 m noise to the pseudoranges, and solves for position by Gauss–Newton from a start 141 km from the truth. It then repeats for a "wall" (azimuths 90…270° blocked) and for four low satellites in the north, and checks HDOP·σ on 2000 solutions. Requires NumPy.
 

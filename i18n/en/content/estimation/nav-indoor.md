@@ -23,7 +23,7 @@ related:
 next:
   - per-visual-nav
 source: content/estimation/nav-indoor.md
-source_hash: 6019ec259846
+source_hash: dde6399d25f5
 ---
 
 ## summary
@@ -108,6 +108,16 @@ If a `SENS_EN_*` parameter is missing in QGC, the driver is not in the board's b
 - **If you get this wrong:** a pose sent in ENU instead of NED → pre-arm passes on the ground, and in flight the vehicle moves away from the target; you catch it by carrying the vehicle by hand before fitting the props. A SLAM jump without `reset_counter` → `XKF4.SP` above 1, measurements rejected, then a lurch to "correct" the error (`ap-ekf`, `per-visual-nav`). `VISO_DELAY_MS` set too low → the estimate lags and the position loop gets phase lag (`est-kalman`).
 
 ## practice
+> **Lab card**
+> - **Goal:** run ArduCopter SITL on external navigation without GPS and show how the origin, source delay, a pose jump and swapped axes break position hold; on hardware set up optical flow with a rangefinder, UWB or mocap
+> - **Equipment and software:** ArduCopter Copter-4.6.3 SITL (ap-sitl), `examples/sitl-nav-labs/extnav_feed.py` and `analyze.py` (pymavlink, `MAVLINK20=1`); for hardware — flow with a rangefinder (example — Matek 3901-L0X), UWB or mocap, a net cage or tether
+> - **Input data:** none; the parameters on top of `copter.parm` and the launch commands are in the text and the README of `examples/sitl-nav-labs/` (with `indoor.parm`)
+> - **Steps:** 1–5 — SITL: arming without origin, baseline flight, delay sweep, source jump, swapped axes; then hardware: A — flow in a room (items 1–3 without props, 4 — flight), B — UWB or mocap
+> - **Expected result:** the arming failure and success; `XKF1` error to truth and `XKF4.SP`; a sweep table of Δτ, p95, max innovation and `SP`; two logs of the 2 m jump; on hardware — `OF.flowX` / `OF.bodyX` before and after `FLOW_FXSCALER`, the hand walk, a 60 s Loiter
+> - **Pass criteria:** baseline flight p95 ≤ 0.05 m and `XKF4.SP < 0.2`; a sweep of at least five points, at Δτ = 200 ms p95 around 0.5 m; on hardware a 3 m walk with error ≤ 0.3 m and Loiter drift ≤ 0.5 m; in full in the self-check at the end
+> - **Typical errors:** `PreArm: AHRS: waiting for home` — origin not set; a diverging spiral with `XKF4.SP` 5–7 and a silent failsafe — ENU and NED axes swapped; oscillation with normal `SP` — delay larger than `VISO_DELAY_MS`; a lurch mid-hover — a jump without `reset_counter`
+> - **Safety:** calibration and the hand walk with props off; props only for flight; a net cage with everyone outside, or nobody closer than 15 m (30 m for 7″ and larger); a finger on the AltHold switch; drift above 1 m or `EKF variance` — AltHold and land
+
 The bench: ArduCopter from the Copter-4.6.3 tag (build: ap-sitl), launched directly, as its own instance `-I 1` (MAVLink on TCP 5770): `arducopter -w -S -I 1 --model + --speedup 1 --home -35.363261,149.165230,584,353 --defaults defaults.parm`. Parameters on top of `copter.parm`:
 
 The parameters and outputs below were captured on Copter-4.6.3; in 4.7.3 `ARMING_CHECK 1` is called `ARMING_SKIPCHK 0`, and in 4.6.3 the simulator GPS is disabled by `SIM_GPS_DISABLE 1` (the name `SIM_GPS1_ENABLE` is from 4.7; in the 4.6.3 run the `SIM_GPS1_ENABLE 0` line was ignored as unknown, and GPS was disabled through the driver: `GPS1_TYPE 0`).

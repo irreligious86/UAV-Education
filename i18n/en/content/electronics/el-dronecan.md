@@ -19,7 +19,7 @@ related:
 next:
   - el-redundancy
 source: content/electronics/el-dronecan.md
-source_hash: d6b9657ff131
+source_hash: 175e1b234b05
 ---
 
 ## summary
@@ -93,6 +93,16 @@ AP_Periph is ArduPilot firmware that turns an STM32 board (your own or an off-th
 - **If you get this wrong:** one or three terminators on the bus (120 or 40 Ω instead of ~60) → frames are lost, the GPS and compass drop out, and the EKF is left without a position (`nav-resilience`). Nodes moved between aircraft → two nodes with the same stored ID, and the sensor is not visible; the cure is clearing the DNA database, and before flight ArduPilot catches it with the pre-arm message "Duplicate Node" (the pre-arm mechanism is in `ap-safety-fs`).
 
 ## practice
+> **Lab card**
+> - **Goal:** assemble a DroneCAN bus, check it with a multimeter, set up the nodes in ArduPilot or PX4, measure bus load and practise recovery from a node ID conflict
+> - **Equipment and software:** a flight controller, a splitter, a DroneCAN GPS/compass and current sensor (or any two nodes), a multimeter, Mission Planner, DroneCAN GUI Tool (SLCAN or a USB-CAN adapter); ArduPilot or PX4
+> - **Input data:** none; the parameters `CAN_P1_DRIVER = 1`, `CAN_D1_PROTOCOL = 1`, `GPS1_TYPE = 9` (PX4: `UAVCAN_ENABLE` = 2) are in the text of step 2
+> - **Steps:** 1 — unpowered bench, multimeter; 2–4 — bench without props: nodes and parameters, bus monitor, node ID conflict and recovery; 5 — optional, node firmware update on the bench
+> - **Expected result:** bus resistance; a node table with node ID, mode and health; node messages and `BAT` in the log; message rates and bus load; a recovery procedure after a conflict
+> - **Pass criteria:** 55–65 Ω between CAN_H and CAN_L unpowered; every node visible in the GCS with its node ID; bus load compared with the theory estimate; after clearing the DNA table both nodes are back in the list; in full in the self-check at the end
+> - **Typical errors:** node comes and goes — one terminator on the bus (120 Ω) or three; no nodes at all — no reboot after changing `CAN_*`; node visible but no data — device type not selected (`GPS1_TYPE`, `BATT_MONITOR`)
+> - **Safety:** props off for the whole lab: the current sensor is powered from the flight battery and the flight controller can be armed; update node firmware only on the bench, with a backup of the node parameters
+
 ### Step 1. Check the bus with the power off
 Build the bus: flight controller → splitter → GPS/compass → current sensor (or any two nodes). Multimeter between CAN_H and CAN_L with the power off: record the resistance. Expect 55–65 Ω. Deliberately remove one terminator: 120 Ω; this is the most common cause of "the node comes and goes".
 

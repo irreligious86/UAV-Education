@@ -27,14 +27,14 @@ a finished step is still ticked there.
 
 | # | Step | From | Why now |
 |---|---|---|---|
-| 1 | Slot 36: lab cards for electronics (11), design (4), estimation (9), tools (7), math (3): agent drafts `docs/audit/lab-cards/eng.json` with the same brief and checks, `apply_lab_cards.py` inserts; then all 176 have a card | slot 36 | same pipeline |
-| 2 | Slot 37: a self-check line for the labs that lack one (bf-pid, inav-intro, inav-missions, emb-basics, per-tracking (inline only), and the lessons with only a reference block); numbered step headings for link-protocols, comp-intro, ap-intro, ap-ekf, ap-logs, ap-quadplane so every card can point to the same place | slot 30–31 findings | the cards exposed them |
-| 3 | Slot 38: lab grading statuses (a checkbox no longer counts as a passed lab) | slot 38 | |
-| 4 | Slot 39 from the four-week plan | slot 39 | backlog |
-| 5 | Slot 40 from the four-week plan | slot 40 | backlog |
-| 6 | Lab check to error mode once every lesson has a card (`check_labs.py` fails the build on a missing or incomplete card) | slot 36 follow-up | keeps the standard from slipping |
+| 1 | Slot 38, second half: independent spot check of 15 random lab cards against their labs (fields true to the lab, numbers, RU/EN, readability), fix findings; the validator is already an error | slot 38 | cards were drafted by agents; a fresh check before building on them |
+| 2 | A self-check line for the labs that lack one (bf-pid, inav-intro, inav-missions, emb-basics, per-tracking (inline only), el-battery-packs, and the lessons with only a reference block); numbered step headings for link-protocols, comp-intro, tools-overview, ap-intro, ap-ekf, ap-logs, ap-quadplane so every card can point to the same place | lab-card findings | the cards exposed them |
+| 3 | Slot 39: progress statuses, design only (studied, performed, verified, credited): data model, migration of local progress, Supabase schema effect, written to `docs/` | slot 39 | |
+| 4 | Slot 40: implement the four statuses; a lab is credited only from a grader result or entered pass criteria | slot 40 | |
+| 5 | Slot 41: tests for the statuses (e2e, migration, export/import) | slot 41 | |
+| 6 | Slot 42: block control tests, specification | slot 42 | |
 
-Then: slot 41 onward; the ROS 2 square nodes' field mode against SITL inside the course Docker image (needs DDS and SITL in one job; the FSM and source guards are tested in CI); Liu 2018 and Tattu sources, and four links (OpenCV calib3d 5.x → 4.x, QGC video settings Stable_V5.0 → master, FETtec spike-absorber article, WMO 35713 → community.wmo.int/volume-i1) when Alex can answer fetch prompts: each replacement must be opened before it goes in.
+Then: slot 43 onward (find-the-error items); the ROS 2 square nodes' field mode against SITL inside the course Docker image (needs DDS and SITL in one job; the FSM and source guards are tested in CI); Liu 2018 and Tattu sources, and four links (OpenCV calib3d 5.x → 4.x, QGC video settings Stable_V5.0 → master, FETtec spike-absorber article, WMO 35713 → community.wmo.int/volume-i1) when Alex can answer fetch prompts: each replacement must be opened before it goes in.
 
 **Decision recorded (settings storage, Alex asked about IndexedDB):** signed in, settings, language, theme, progress, bookmarks and notes live in the account database and are applied on any device after login; a guest's settings and language live in the browser. The browser store stays `localStorage`, not IndexedDB: the theme and the language must be read synchronously before the first paint (IndexedDB is asynchronous and would flash the default theme), the data is a few hundred bytes, and both stores are cleared together when a visitor clears site data, so IndexedDB would not survive longer. Revisit only if guests ever need large offline data.
 
@@ -51,6 +51,7 @@ Then: slot 41 onward; the ROS 2 square nodes' field mode against SITL inside the
 
 | When (UTC) | After | Change and reason |
 |---|---|---|
+| 2026-12-05 17:40 | plan slots 30–37 (lab cards for every section) and the first half of slot 38 (validator to error) | 34 cards for electronics, design, estimation, tools and math; every one of the 176 lessons now has a lab card in Russian and English. `check_labs.py` checks both languages and fails the build (CI too) on a missing or incomplete card. el-battery-packs and tools-overview join the slot 37 row. |
 | 2026-12-05 16:40 | slot 35 (companion lab cards) | 30 cards, numbers checked; 142/176. emb-basics, per-tracking (inline self-check) and comp-intro (no step headings) join the slot 37 row. Last section group next, then the lab check becomes an error. |
 | 2026-12-05 15:40 | slot 34 (PX4 and ROS 2 lab cards) | 19 cards, numbers checked, no meta-text; 112/176. Companion (30) next. |
 | 2026-12-05 14:40 | slot 33 (ArduPilot lab cards) | 24 cards, numbers checked; two drafts carried meta-text about missing step headings, removed before insertion (brief tightened for the next sections). 93/176. PX4 and ROS 2 next. |
@@ -62,4 +63,3 @@ Then: slot 41 onward; the ROS 2 square nodes' field mode against SITL inside the
 | 2026-12-05 08:20 | six dead links | Web search shows aiag.org/FMEA and the Gens ace safety page still published (the GitHub runner was blocked, not the pages): kept. The other four have likely replacements, but opening a page now needs Alex's approval and he is away; by the rule "open each before replacing" they wait for him (listed under Then). Slot 26 stays partial; the SITL run of the field scripts moves up. |
 | 2026-12-05 07:40 | slot 28 (week-1 report) | `docs/reports/week-1.md`: slots 1–28 done except six dead links, about five days ahead; what was checked, fixed and tested, what is still open. Dead links next, then the SITL run of the field scripts, then week 2 (lab standard). |
 | 2026-12-05 07:20 | three runs out of turn (Alex) | Foundation lab safety sweep: 15 high, 19 medium, 3 low fixed (A-088), f-safety made consistent with its own 15/30 m rule; lab-safety coverage now 176/176. Slot 26: 66 PX4 references moved to v1.18 docs, `added` in 33 modules, link check run (7 dead replaced, 5 false alarms, 6 left as row 2). Slot 27: no open critical/high; `check_number_parity.py` found no RU/EN number mismatch in week-1 edits; slot 27 ticked. Week-1 report next. |
-| 2026-12-05 06:30 | audit-log rows | 153 "lab safety only" rows; audit_status prints two coverage numbers (19/176 against all criteria, 153/176 lab sections). The 23 foundation lessons were never lab-safety swept: that sweep goes first. |

@@ -22,7 +22,7 @@ related:
 next:
   - el-emi
 source: content/electronics/el-measure.md
-source_hash: 0fa997111124
+source_hash: c4791b59923e
 ---
 
 ## summary
@@ -125,6 +125,16 @@ Records digital levels on many channels and decodes protocols. A cheap 8-channel
 - **If you get this wrong:** current calibrated with the proportion backwards, or with one point on a sensor with an offset → the mAh in the OSD are wrong, and the capacity warning and the mAh failsafe come at the wrong time (`bf-setup-scratch`, `px4-setup-scratch`). Sag hunted with a multimeter (it shows the average) → "the power is fine", yet the flight controller reboots on a throttle punch; you need a scope on the power bus (`el-power-design`). The UART decoder set to 115200 instead of 420000 for CRSF → garbage on screen and the false conclusion "the receiver is faulty" (`link-protocols`).
 
 ## practice
+> **Lab card**
+> - **Goal:** measure sag, BEC ripple and DShot/CRSF frames on your vehicle and calibrate the flight controller voltage and current sensors for Betaflight, ArduPilot and PX4
+> - **Equipment and software:** a multimeter, a DC clamp meter, an oscilloscope, a logic analyser, Python 3 (`calib_lab.py`), a load — resistor bank or a motor test without props; Betaflight, ArduPilot or PX4
+> - **Input data:** the wiring diagram; for step 5 — bench measurements in the script: multimeter 24.12 V against 23.71 V on the flight controller, clamp 2, 10 and 25 A, a sensor of 50 mV + 27.5 mV/A
+> - **Steps:** 1 — paper: measurement point map; 2 — hover log or a props-on stand; 3–4 — bench without props: BEC ripple, DShot and CRSF; 5 — calibration calculation by script; 6 — table; then calibration on real hardware without props
+> - **Expected result:** U unloaded and at maximum, dip duration; ripple p-p and frequency with and without the capacitor; a decoded DShot or CRSF frame; new calibration coefficients; a table of point, instrument, value, norm, conclusion
+> - **Pass criteria:** script output matches (`vbat_scale` 112, `ibata_scale` 275, `ibata_offset` −1827 mA, `A_PER_V` 36.364 / 36.368); DShot CRC matches; after calibration current at three points within 3 % of the clamp, mAh within 5 % of the charger; in full in the self-check at the end
+> - **Typical errors:** `ibata_scale` 400 × 1.4548 = 582 — proportion inverted; mAh calibration without a second point — current wrong on the ground; clamp reads zero — both power wires enclosed; huge ripple — long probe ground lead
+> - **Safety:** props-on stand — vehicle clamped, glasses, shield, disarm switch, throttle pulses no longer than 2 s, nobody closer than 15 m (30 m for 7″ and larger); probe ground only on GND; calibration without props, resistors on a non-flammable surface, remove power if wires heat up
+
 ### Step 1. Map of measurement points
 On the aircraft diagram, mark: the power bus, the 5 V output, the 9 V output, the receiver UART, DShot on one motor, the compass I2C. Find convenient pads.
 

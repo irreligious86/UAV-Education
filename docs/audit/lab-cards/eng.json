@@ -1,0 +1,818 @@
+{
+ "el-battery-packs": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** выбрать химию и рассчитать S/P пакета под свой аппарат, спроектировать сварку и подтвердить расчёт тестом ёмкости, просадки и температуры",
+   "> - **Оборудование и ПО:** лог тока своего аппарата, даташит элемента, мультиметр, зарядное с балансировкой, разрядник с отсечкой по напряжению или резистор, термометр; для сборки — точечная сварка, никелевая лента, XT60/XT90, предохранитель",
+   "> - **Исходные данные:** средний ток висения/крейсера из лога, желаемое время и масса; даташит элемента (ёмкость, длительный ток, IR); для сверки формул — разобранный 6S4P из P42A",
+   "> - **Шаги:** 1–2 — расчёт (химия по C-rate, S/P с запасом 40%); 3 — проект сварки на бумаге, сборка по желанию; 4 — стол: заряд, разряд до 3.0 В/эл. или полёт с логом тока, просадка, температура",
+   "> - **Ожидаемый результат:** расчёт R пакета, просадки, тепла, массы и Вт·ч/кг в сравнении с LiPo; схема сварки; напряжения групп, реальная ёмкость (интеграл I·dt), R = ΔU/I, температура после разряда",
+   "> - **Критерии зачёта:** ёмкость ≥ 90 % паспорта × P, температура ≤ 45 °C, измеренное R = ΔU/I не выше расчётного с учётом ленты; полностью — в «Эталоне для самопроверки» в конце",
+   "> - **Типичные ошибки:** R посчитано без деления на P (150 мОм вместо 38); P взято впритык без коэффициента 0.6; одна группа всегда ниже — слабый элемент или плохая сварка; сильная просадка — мало P или тонкая лента",
+   "> - **Безопасность:** заряд под присмотром, в огнеупорном пакете или коробке на негорючей поверхности; разряд прекратить выше 60 °C, при запахе, шипении или вздутии; сварка — изоляторы, очки, песок, ведро воды; полёт — никого ближе 15 м (7″ и крупнее — 30 м)"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** choose the chemistry and compute the S/P of a pack for your own vehicle, design the welding and confirm the calculation with a capacity, sag and temperature test",
+   "> - **Equipment and software:** a current log of your vehicle, the cell datasheet, a multimeter, a balance charger, a discharger with voltage cut-off or a resistor, a thermometer; for building — a spot welder, nickel strip, XT60/XT90, a fuse",
+   "> - **Input data:** average hover/cruise current from the log, desired time and mass; the cell datasheet (capacity, continuous current, IR); for checking the formulas — the worked 6S4P of P42A",
+   "> - **Steps:** 1–2 — calculation (chemistry by C-rate, S/P with 40% margin); 3 — welding design on paper, building optional; 4 — bench: charge, discharge to 3.0 V/cell or a flight with a current log, sag, temperature",
+   "> - **Expected result:** pack R, sag, heat, mass and Wh/kg compared with LiPo; the welding layout; group voltages, real capacity (integral of I·dt), R = ΔU/I, temperature after discharge",
+   "> - **Pass criteria:** capacity ≥ 90 % of rated × P, temperature ≤ 45 °C, measured R = ΔU/I not above the calculated value including the strip; in full in the self-check reference at the end",
+   "> - **Typical errors:** R computed without dividing by P (150 mΩ instead of 38); P taken right at the rated current without the 0.6 factor; one group always lower — weak cell or bad weld; heavy sag — too few P or thin strip",
+   "> - **Safety:** charge supervised, in a fireproof bag or box on a non-flammable surface; stop the discharge above 60 °C or on smell, hissing or swelling; welding — insulators, glasses, sand, a bucket of water; flight — nobody closer than 15 m (30 m for 7″ and larger)"
+  ]
+ },
+ "el-dronecan": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** собрать шину DroneCAN, проверить её мультиметром, настроить узлы в ArduPilot или PX4, измерить загрузку шины и отработать восстановление после конфликта node ID",
+   "> - **Оборудование и ПО:** полётник, разветвитель, GPS/компас и датчик тока DroneCAN (или любые два узла), мультиметр, Mission Planner, DroneCAN GUI Tool (SLCAN или USB-CAN адаптер); ArduPilot или PX4",
+   "> - **Исходные данные:** нет; параметры `CAN_P1_DRIVER = 1`, `CAN_D1_PROTOCOL = 1`, `GPS1_TYPE = 9` (PX4: `UAVCAN_ENABLE` = 2) — в тексте шага 2",
+   "> - **Шаги:** 1 — стол без питания, мультиметр; 2–4 — стол без пропов: узлы и параметры, монитор шины, конфликт node ID и восстановление; 5 — по желанию, обновление прошивки узла на столе",
+   "> - **Ожидаемый результат:** сопротивление шины; таблица узлов с node ID, режимом и здоровьем; сообщения узлов и `BAT` в логе; частоты сообщений и загрузка шины; инструкция восстановления после конфликта",
+   "> - **Критерии зачёта:** 55–65 Ом между CAN_H и CAN_L без питания; каждый узел виден в GCS со своим node ID; загрузка шины сравнена с оценкой из теории; после очистки таблицы DNA оба узла снова в списке; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** узел «то есть, то нет» — на шине один терминатор (120 Ом) или три; узлов нет — после изменения `CAN_*` не было перезагрузки; узел виден, а данных нет — не выбран тип (`GPS1_TYPE`, `BATT_MONITOR`)",
+   "> - **Безопасность:** пропеллеры сняты на всю лабораторную: датчик тока питается от полётной батареи и полётник можно заармить; прошивку узла обновлять только на столе, с резервной копией параметров узла"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** assemble a DroneCAN bus, check it with a multimeter, set up the nodes in ArduPilot or PX4, measure bus load and practise recovery from a node ID conflict",
+   "> - **Equipment and software:** a flight controller, a splitter, a DroneCAN GPS/compass and current sensor (or any two nodes), a multimeter, Mission Planner, DroneCAN GUI Tool (SLCAN or a USB-CAN adapter); ArduPilot or PX4",
+   "> - **Input data:** none; the parameters `CAN_P1_DRIVER = 1`, `CAN_D1_PROTOCOL = 1`, `GPS1_TYPE = 9` (PX4: `UAVCAN_ENABLE` = 2) are in the text of step 2",
+   "> - **Steps:** 1 — unpowered bench, multimeter; 2–4 — bench without props: nodes and parameters, bus monitor, node ID conflict and recovery; 5 — optional, node firmware update on the bench",
+   "> - **Expected result:** bus resistance; a node table with node ID, mode and health; node messages and `BAT` in the log; message rates and bus load; a recovery procedure after a conflict",
+   "> - **Pass criteria:** 55–65 Ω between CAN_H and CAN_L unpowered; every node visible in the GCS with its node ID; bus load compared with the theory estimate; after clearing the DNA table both nodes are back in the list; in full in the self-check at the end",
+   "> - **Typical errors:** node comes and goes — one terminator on the bus (120 Ω) or three; no nodes at all — no reboot after changing `CAN_*`; node visible but no data — device type not selected (`GPS1_TYPE`, `BATT_MONITOR`)",
+   "> - **Safety:** props off for the whole lab: the current sensor is powered from the flight battery and the flight controller can be armed; update node firmware only on the bench, with a backup of the node parameters"
+  ]
+ },
+ "el-emi": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** найти источник помех компасу и GPS измерением, применить одно средство и показать повторным измерением, что помеха уменьшилась",
+   "> - **Оборудование и ПО:** свой аппарат с компасом и GPS, ArduPilot (логи `MAG`, `BAT`) или INAV/Betaflight с компасом, Python (numpy, pandas), u-center при наличии; экран, ферриты",
+   "> - **Исходные данные:** схема борта; лог висения, выгруженный в `MAG.csv` и `BAT.csv` для скрипта шага 2",
+   "> - **Шаги:** 1 — бумага: карта источников и жертв; 2 — поле: висение с логом (или `compassmot` на зажатом аппарате) и расчёт в Python; 3 — стол без пропов: 5 минут GPS с поочерёдным включением потребителей; 4 — исправление и повтор",
+   "> - **Ожидаемый результат:** карта источников с расстояниями; |B| в покое, наклон в mGauss/А и помеха в процентах на максимальном токе; таблица NSats/HDOP (или C/N0) по потребителям; цифры до и после исправления рядом",
+   "> - **Критерии зачёта:** источник найден измерением: помеха компасу ниже 30 % поля — годно, выше 60 % — переносить компас; GPS — падение NSats ≥ 2 или C/N0 на 3–5 дБ; после исправления цифра меньше; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** |B| в покое вышло NaN — в логе нет участка с током ниже 2 А; виновником назначен потребитель, хотя C/N0 просел только у части спутников — это небо; курс уходит при газе — поле силовых проводов на компасе",
+   "> - **Безопасность:** висение — никого ближе 15 м (7″ и крупнее — 30 м), посадка, если курс уплывает; `compassmot` — аппарат зажат, очки, никого в плоскости вращения, газ в ноль за 10 с; тест GPS — без пропов, антенна VTX до питания"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** find the source of compass and GPS interference by measurement, apply one remedy and show by repeating the measurement that the interference went down",
+   "> - **Equipment and software:** your vehicle with compass and GPS, ArduPilot (`MAG`, `BAT` logs) or INAV/Betaflight with a compass, Python (numpy, pandas), u-center if available; shielding, ferrites",
+   "> - **Input data:** the vehicle wiring diagram; a hover log exported to `MAG.csv` and `BAT.csv` for the step 2 script",
+   "> - **Steps:** 1 — paper: map of sources and victims; 2 — field: hover with a log (or `compassmot` on a clamped vehicle) and the Python calculation; 3 — bench without props: 5 minutes of GPS switching consumers on one by one; 4 — fix and repeat",
+   "> - **Expected result:** a source map with distances; |B| at rest, slope in mGauss/A and interference in percent at maximum current; a NSats/HDOP (or C/N0) table per consumer; the numbers before and after the fix side by side",
+   "> - **Pass criteria:** source found by measurement: compass interference below 30 % of the field — fine, above 60 % — move the compass; GPS — NSats drop ≥ 2 or C/N0 drop of 3–5 dB; the number is smaller after the fix; in full in the self-check at the end",
+   "> - **Typical errors:** |B| at rest is NaN — the log has no segment with current below 2 A; a consumer blamed although C/N0 dropped only on some satellites — that is the sky; heading drifts with throttle — power-wire field at the compass",
+   "> - **Safety:** hover — nobody closer than 15 m (30 m for 7″ and larger), land if the heading drifts; `compassmot` — vehicle clamped, glasses, nobody in the prop plane, throttle to zero within 10 s; GPS test — props off, VTX antenna on before power"
+  ]
+ },
+ "el-kicad": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** рассчитать и развести в KiCad плату датчика тока на INA226 с шунтом, пройти ERC и DRC и подготовить выходные файлы для фабрики",
+   "> - **Оборудование и ПО:** KiCad (ERC, DRC, Gerber Viewer), правила выбранной фабрики; если плата собрана — лабораторный источник с ограничением тока, smoke stopper, нагрузка, токовые клещи, полётник",
+   "> - **Исходные данные:** максимальный и продолжительный ток и напряжение батареи своего аппарата; для сверки — числа примера из теории (100 А и 0.5 мОм)",
+   "> - **Шаги:** 1 — расчёт шунта, калибровки и дорожек; 2–4 — KiCad: схема и ERC, разводка и DRC, Gerber и BOM; 5 — стол: проверка собранной платы (если собрана)",
+   "> - **Ожидаемый результат:** расчёт шунта, разрешения, регистра калибровки и ширины дорожек; проект со схемой без ошибок ERC и платой без ошибок DRC; Gerber, сверловка, BOM, файл позиций; погрешность тока против клещей",
+   "> - **Критерии зачёта:** пример даёт его числа (50 мВ, 5 Вт, шаг 5 мА, CAL = 2048); падение на шунте при максимальном токе меньше 81.92 мВ; ERC и DRC без ошибок; погрешность на трёх нагрузках записана; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** CAL отличается в тысячу раз — шунт подставлен в миллиомах, а не в омах; ERC ругается на питание — забыт `PWR_FLAG`; ток завышен против клещей — измерение не Kelvin-парой от площадок шунта",
+   "> - **Безопасность:** до батареи — прозвонка на КЗ и лабораторный источник с ограничением тока; первое подключение к полётной батарее — через smoke stopper; нагрузка рассчитана на напряжение АКБ × ток или тест моторов без пропов"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** calculate and lay out in KiCad an INA226 current-sensor board with a shunt, pass ERC and DRC and produce the output files for the fab",
+   "> - **Equipment and software:** KiCad (ERC, DRC, Gerber Viewer), the chosen fab's rules; if the board is built — a bench supply with current limit, a smoke stopper, a load, a clamp meter, a flight controller",
+   "> - **Input data:** maximum and continuous current and battery voltage of your vehicle; for checking — the theory example numbers (100 A and 0.5 mΩ)",
+   "> - **Steps:** 1 — shunt, calibration and trace calculation; 2–4 — KiCad: schematic and ERC, layout and DRC, Gerber and BOM; 5 — bench: checking the built board (if built)",
+   "> - **Expected result:** shunt, resolution, calibration register and trace width calculation; a project with a schematic free of ERC errors and a board free of DRC errors; Gerber, drill, BOM, placement file; current error against the clamp meter",
+   "> - **Pass criteria:** the example gives its numbers (50 mV, 5 W, 5 mA step, CAL = 2048); shunt drop at maximum current below 81.92 mV; ERC and DRC without errors; error at three loads recorded; in full in the self-check at the end",
+   "> - **Typical errors:** CAL off by a factor of a thousand — shunt entered in milliohms, not ohms; ERC complains about power — `PWR_FLAG` forgotten; current reads high against the clamp — not a Kelvin pair from the shunt pads",
+   "> - **Safety:** before the battery — continuity check for shorts and a bench supply with current limit; first connection to the flight battery — through a smoke stopper; a load rated for pack voltage × current, or a motor test without props"
+  ]
+ },
+ "el-measure": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** измерить просадку, пульсации BEC и кадры DShot/CRSF на своём аппарате и откалибровать датчики напряжения и тока полётника для Betaflight, ArduPilot и PX4",
+   "> - **Оборудование и ПО:** мультиметр, DC-токовые клещи, осциллограф, логический анализатор, Python 3 (`calib_lab.py`), нагрузка — блок резисторов или тест моторов без пропов; Betaflight, ArduPilot или PX4",
+   "> - **Исходные данные:** схема борта; для шага 5 — стендовые измерения в скрипте: мультиметр 24.12 В против 23.71 В у полётника, клещи 2, 10 и 25 А, датчик 50 мВ + 27.5 мВ/А",
+   "> - **Шаги:** 1 — бумага: карта точек; 2 — лог висения или стенд с пропами; 3–4 — стол без пропов: пульсации BEC, DShot и CRSF; 5 — расчёт калибровки скриптом; 6 — таблица; затем калибровка на реальном железе без пропов",
+   "> - **Ожидаемый результат:** U без нагрузки и при максимуме, длительность провала; p-p и частота пульсаций с конденсатором и без; расшифрованный кадр DShot или CRSF; новые коэффициенты калибровки; таблица «точка, прибор, значение, норма, вывод»",
+   "> - **Критерии зачёта:** вывод скрипта совпал (`vbat_scale` 112, `ibata_scale` 275, `ibata_offset` −1827 мА, `A_PER_V` 36.364 / 36.368); CRC DShot совпала; после калибровки ток в трёх точках в пределах 3 % от клещей, мА·ч — 5 % от зарядного; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** `ibata_scale` 400 × 1.4548 = 582 — пропорция перевёрнута; калибровка по мА·ч без второй точки — на земле ток врёт; клещи показывают ноль — охвачены оба силовых провода; огромные пульсации — длинный провод земли щупа",
+   "> - **Безопасность:** стенд с пропами — аппарат зажат, очки, щит, тумблер дизарма, импульсы газа не длиннее 2 с, никого ближе 15 м (7″ и крупнее — 30 м); землю щупа только на GND; калибровка без пропов, резисторы на негорючей поверхности, при нагреве проводов питание снять"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** measure sag, BEC ripple and DShot/CRSF frames on your vehicle and calibrate the flight controller voltage and current sensors for Betaflight, ArduPilot and PX4",
+   "> - **Equipment and software:** a multimeter, a DC clamp meter, an oscilloscope, a logic analyser, Python 3 (`calib_lab.py`), a load — resistor bank or a motor test without props; Betaflight, ArduPilot or PX4",
+   "> - **Input data:** the wiring diagram; for step 5 — bench measurements in the script: multimeter 24.12 V against 23.71 V on the flight controller, clamp 2, 10 and 25 A, a sensor of 50 mV + 27.5 mV/A",
+   "> - **Steps:** 1 — paper: measurement point map; 2 — hover log or a props-on stand; 3–4 — bench without props: BEC ripple, DShot and CRSF; 5 — calibration calculation by script; 6 — table; then calibration on real hardware without props",
+   "> - **Expected result:** U unloaded and at maximum, dip duration; ripple p-p and frequency with and without the capacitor; a decoded DShot or CRSF frame; new calibration coefficients; a table of point, instrument, value, norm, conclusion",
+   "> - **Pass criteria:** script output matches (`vbat_scale` 112, `ibata_scale` 275, `ibata_offset` −1827 mA, `A_PER_V` 36.364 / 36.368); DShot CRC matches; after calibration current at three points within 3 % of the clamp, mAh within 5 % of the charger; in full in the self-check at the end",
+   "> - **Typical errors:** `ibata_scale` 400 × 1.4548 = 582 — proportion inverted; mAh calibration without a second point — current wrong on the ground; clamp reads zero — both power wires enclosed; huge ripple — long probe ground lead",
+   "> - **Safety:** props-on stand — vehicle clamped, glasses, shield, disarm switch, throttle pulses no longer than 2 s, nobody closer than 15 m (30 m for 7″ and larger); probe ground only on GND; calibration without props, resistors on a non-flammable surface, remove power if wires heat up"
+  ]
+ },
+ "el-peripherals": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** рассчитать шины I²C, UART и CAN до пайки, подключить GPS с компасом, ESC-телеметрию и ещё одно устройство и подтвердить связь кадром с анализатора",
+   "> - **Оборудование и ПО:** Python 3 (`periph_lab.py`), мультиметр, логический анализатор, осциллограф при наличии, smoke stopper; GPS с компасом, ESC с телеметрией, дальномер или иное UART/I2C-устройство, DroneCAN-узел по желанию; Betaflight, ArduPilot или PX4",
+   "> - **Исходные данные:** нет; скрипт шага 0 и его вывод — в тексте; подтяжки, частота I²C, скорость GPS и сопротивление CAN своей сборки",
+   "> - **Шаги:** 0 — расчёт шин скриптом; 1–3 — стол без пропов: GPS и компас, ESC-телеметрия, дальномер; 4 — кадр анализатором; 5 — DroneCAN-узел (если есть); затем приёмка на реальном железе",
+   "> - **Ожидаемый результат:** заметки «в окне / вне окна» по своей сборке; устройства видны в прошивке; значения мультиметра до включения; подписанный по байтам скриншот кадра анализатора",
+   "> - **Критерии зачёта:** Rp_min = 967 Ом, окно 400 кГц при 100 пФ до 3.54 кОм, 104.2 % для 9600 бод при 10 Гц, 60 Ом для двух терминаторов; кадр начинается с `B5 62` или адреса с ACK; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** Rp_max в тысячу раз больше — ёмкость в нанофарадах; загрузка UART 83 % вместо 104 % — 8 бит на байт вместо 10; GPS на 9600 бод теряет обновления; конфликт адресов 0x0D или 0x76/0x77",
+   "> - **Безопасность:** всё подключение — без пропеллеров и через smoke stopper; сразу обесточить, если ток выше ожидаемого в 2 раза, напряжение отличается больше чем на 10 %, греется разъём или стабилизатор, между CAN_H и CAN_L не 60 Ом"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** calculate the I²C, UART and CAN buses before soldering, connect a GPS with compass, ESC telemetry and one more device, and confirm the link with an analyser frame",
+   "> - **Equipment and software:** Python 3 (`periph_lab.py`), a multimeter, a logic analyser, an oscilloscope if available, a smoke stopper; GPS with compass, ESCs with telemetry, a rangefinder or another UART/I2C device, an optional DroneCAN node; Betaflight, ArduPilot or PX4",
+   "> - **Input data:** none; the step 0 script and its output are in the text; the pull-ups, I²C clock, GPS baud and CAN resistance of your build",
+   "> - **Steps:** 0 — bus calculation by script; 1–3 — bench without props: GPS and compass, ESC telemetry, rangefinder; 4 — analyser frame; 5 — DroneCAN node (if any); then acceptance on real hardware",
+   "> - **Expected result:** notes \"in window / out of window\" for your build; devices visible in the firmware; multimeter values before power-up; an analyser screenshot labelled byte by byte",
+   "> - **Pass criteria:** Rp_min = 967 Ω, 400 kHz window at 100 pF up to 3.54 kΩ, 104.2 % for 9600 baud at 10 Hz, 60 Ω for two terminators; the frame starts with `B5 62` or an address with ACK; in full in the self-check at the end",
+   "> - **Typical errors:** Rp_max a thousand times too large — capacitance in nanofarads; UART load 83 % instead of 104 % — 8 bits per byte instead of 10; GPS at 9600 baud loses updates; address conflict 0x0D or 0x76/0x77",
+   "> - **Safety:** all connections without props and through a smoke stopper; cut power at once if current is 2 times above expected, voltage is off by more than 10 %, a connector or regulator heats up, or CAN_H to CAN_L is not 60 Ω"
+  ]
+ },
+ "el-power-design": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** спроектировать питание своей сборки — дерево, BEC, калибр провода, конденсатор, LC-фильтр и antispark — и подтвердить проект расчётом и, при наличии железа, измерениями",
+   "> - **Оборудование и ПО:** Python 3 (`power_lab.py`); для железа — мультиметр, smoke stopper, осциллограф с AC-coupling, конденсатор, нагрузка, рассчитанная на напряжение АКБ × 30 А; свой аппарат с логом висения",
+   "> - **Исходные данные:** таблица потребителей и даташиты; в скрипте — разобранный 7″ 6S (свои потребители — в `B5` и `B12`, длина провода и токи)",
+   "> - **Шаги:** 1–2 — бумага: дерево питания, BEC и сечения; 3–4 — расчёт скриптом и сверка вручную; затем железо без пропов (конденсатор, защиты, измерения), единственные шаги с пропами — висения на поле до и после конденсатора",
+   "> - **Ожидаемый результат:** дерево питания с токами; вывод скрипта и четыре ручных числа; выбранные калибр, BEC и ESR для своей сборки; пульсации 5 В, просадка из лога, спектр шума гироскопа до и после конденсатора",
+   "> - **Критерии зачёта:** ручной расчёт сошёлся (0.27 А, 0.199 В, 1565 Гц и Q 3.6, 10.4 мс и 2.5 А); калибр по критерию ≤ 1 % на пике; пульсации 5 В < 100 мВ p-p, шум гироскопа выше 300 Гц упал; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** шум гироскопа не упал — выводы конденсатора длиннее 10–15 мм; просадка больше расчёта — окисленный XT60; входной ток buck посчитан при полном заряде (0.19 А); падение на одну жилу 0.15 м вместо петли 0.3 м",
+   "> - **Безопасность:** пропы сняты, АКБ через smoke stopper до первого успешного включения, проверка КЗ до АКБ; висения 30–60 с на 1–2 м, никого ближе 15 м (7″ и крупнее — 30 м); прервать, если smoke stopper горит постоянно"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** design the power system of your build — tree, BECs, wire gauge, capacitor, LC filter and antispark — and confirm it by calculation and, with hardware, by measurement",
+   "> - **Equipment and software:** Python 3 (`power_lab.py`); for hardware — a multimeter, a smoke stopper, an oscilloscope with AC coupling, a capacitor, a load rated for pack voltage × 30 A; your vehicle with a hover log",
+   "> - **Input data:** a consumer table and datasheets; the script holds the worked 7″ 6S (your consumers go in `B5` and `B12`, with wire length and currents)",
+   "> - **Steps:** 1–2 — paper: power tree, BECs and gauges; 3–4 — script calculation and hand check; then hardware without props (capacitor, protection, measurements), the only props-on steps are field hovers before and after the capacitor",
+   "> - **Expected result:** a power tree with currents; the script output and four hand-computed numbers; chosen gauge, BEC and ESR for your build; 5 V ripple, sag from the log, gyro noise spectrum before and after the capacitor",
+   "> - **Pass criteria:** hand calculation matches (0.27 A, 0.199 V, 1565 Hz and Q 3.6, 10.4 ms and 2.5 A); gauge by the ≤ 1 % at peak rule; 5 V ripple < 100 mV p-p, gyro noise above 300 Hz dropped; in full in the self-check at the end",
+   "> - **Typical errors:** gyro noise did not drop — capacitor leads longer than 10–15 mm; sag above calculation — oxidised XT60; buck input current computed at full charge (0.19 A); drop on one 0.15 m conductor instead of the 0.3 m loop",
+   "> - **Safety:** props off, battery through a smoke stopper until the first successful power-up, short check before the battery; hovers 30–60 s at 1–2 m, nobody closer than 15 m (30 m for 7″ and larger); abort if the smoke stopper stays lit"
+  ]
+ },
+ "el-redundancy": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** составить таблицу отказов своего аппарата, спроектировать резервированную схему питания и показать в SITL, как гекса или X8 и квад переживают отказ мотора",
+   "> - **Оборудование и ПО:** ArduPilot SITL (`-f hexa`, `-f octa-quad`, `-f quad`), виджет падений из модуля «Электричество 101»; для стенда — свой аппарат, закреплённый без пропов",
+   "> - **Исходные данные:** своя схема борта: моторы, ESC, АКБ, BEC, приёмник, GPS, компас, IMU; параметры `SIM_ENGINE_FAIL` (битовая маска) и `SIM_ENGINE_MUL = 0` — в тексте шага 3",
+   "> - **Шаги:** 1–2 — бумага: таблица отказов и схема питания с расчётом падений; 3 — SITL: отказ мотора на гексе/X8 и на кваде; 4 — стенд: отключение одного ESC-сигнала без пропов",
+   "> - **Ожидаемый результат:** таблица отказов со столбцом «средство»; схема питания с токами, сечениями и падениями; SITL-отказ мотора в числах: просадка высоты, скорость вращения по рысканию, выходы `RCOU`; лог для `check_lab_log.py`",
+   "> - **Критерии зачёта:** у каждой строки заполнено «средство»; падения посчитаны; на гексе и X8 высота удержана (просадка < 5 м), на `-f quad` аппарат падает; автопроверка — трекинг по крену p99 < 15°; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** отказ «не виден» — в `SIM_ENGINE_FAIL` номер мотора вместо маски (мотор 3 — это 4); гекса теряет высоту или вращается — T/W на оставшихся < 2, это вывод про запас тяги, а не ошибка настройки",
+   "> - **Безопасность:** стенд — рама закреплена, без пропов, сигнал отключать изолированным инструментом; с пропами — только на стенде, кольцо или сетка, очки, тумблер дизарма, никого ближе 15 м (7″ и крупнее — 30 м), кроме оператора за щитом"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** build a failure table for your vehicle, design a redundant power layout and show in SITL how a hexa or X8 and a quad survive a motor failure",
+   "> - **Equipment and software:** ArduPilot SITL (`-f hexa`, `-f octa-quad`, `-f quad`), the voltage-drop widget from the Electricity 101 module; for the stand — your vehicle, clamped, without props",
+   "> - **Input data:** your own wiring: motors, ESCs, battery, BEC, receiver, GPS, compass, IMU; the parameters `SIM_ENGINE_FAIL` (bit mask) and `SIM_ENGINE_MUL = 0` are in the text of step 3",
+   "> - **Steps:** 1–2 — paper: failure table and power layout with drop calculation; 3 — SITL: motor failure on a hexa/X8 and on a quad; 4 — stand: disconnecting one ESC signal without props",
+   "> - **Expected result:** a failure table with a remedy column; a power layout with currents, gauges and drops; the SITL motor failure in numbers: altitude loss, yaw rotation rate, `RCOU` outputs; a log for `check_lab_log.py`",
+   "> - **Pass criteria:** every row has a remedy; drops calculated; hexa and X8 hold altitude (loss < 5 m), on `-f quad` the vehicle falls; log check — roll tracking p99 < 15°; in full in the self-check at the end",
+   "> - **Typical errors:** failure not visible — `SIM_ENGINE_FAIL` holds the motor number instead of the mask (motor 3 is 4); the hexa loses altitude or spins — T/W on the remaining motors < 2, a conclusion about thrust margin, not a tuning error",
+   "> - **Safety:** stand — frame clamped, props off, disconnect the signal with an insulated tool; with props — only on the stand, a ring or mesh, glasses, a disarm switch, nobody closer than 15 m (30 m for 7″ and larger) except the operator behind a shield"
+  ]
+ },
+ "el-wiring": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** выполнить и проверить силовую и сигнальную пайку на сборке: нагрузкой, методом падения напряжения и осмотром трассировки",
+   "> - **Оборудование и ПО:** паяльник, припой, флюс, вытяжка или вентилятор, защитные очки, мультиметр (режим мВ), лабораторный блок питания с ограничением тока, smoke stopper, термоусадка; XT60, провода 14, 20 и 28 AWG",
+   "> - **Исходные данные:** обрезок платы или старый ESC для тренировки; своя сборка (XT60 → PDB/ESC, приёмник → FC); три соединения для замера: лучшая пайка, старый разъём, холодная пайка",
+   "> - **Шаги:** 1 — стол: тренировочные пайки и срез; 2–3 — сборка: силовая пайка и сигнальный жгут; 3б — стол: сопротивление соединений током 5 А; 4 — фото трассировки и фиксации",
+   "> - **Ожидаемый результат:** срез пайки без пустот; проверка силовой пайки нагрузкой; таблица сопротивлений трёх соединений (R = U / I); фото сборки сверху и снизу",
+   "> - **Критерии зачёта:** при 5 А на соединении меньше 5 мВ (R меньше 1 мОм); соединение под нагрузкой 20–30 А не теплее провода; жгут закреплён через 3–5 см от пайки и не натянут; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** все три соединения показали одно и то же — щупы не вплотную к соединению, измерен провод; холодная пайка электрически «не хуже» хорошей — измерение не отменяет тест на вытягивание; КЗ после сборки — перемычка припоя",
+   "> - **Безопасность:** дым флюса: вытяжка или вентилятор, проветриваемое помещение, очки (и при разрезании пайки), вымыть руки; до первой батареи — нет КЗ, полярность XT60 сверена, пропы сняты, первое включение через smoke stopper"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** make and verify power and signal soldering on a build: under load, by the voltage-drop method and by inspecting the routing",
+   "> - **Equipment and software:** a soldering iron, solder, flux, fume extraction or a fan, safety glasses, a multimeter (mV mode), a bench supply with current limit, a smoke stopper, heat-shrink; XT60, 14, 20 and 28 AWG wire",
+   "> - **Input data:** a scrap board or old ESC for practice; your build (XT60 → PDB/ESC, receiver → FC); three joints to measure: your best joint, an old connector, a cold joint",
+   "> - **Steps:** 1 — bench: practice joints and a cross-section; 2–3 — build: power soldering and signal harness; 3b — bench: joint resistance at 5 A; 4 — routing and fixing photos",
+   "> - **Expected result:** a void-free joint cross-section; the power joint checked under load; a resistance table for three joints (R = U / I); photos of the build from top and bottom",
+   "> - **Pass criteria:** less than 5 mV across the joint at 5 A (R below 1 mΩ); under a 20–30 A load the joint is no warmer than the wire; harness fixed 3–5 cm from the joint and not taut; in full in the self-check at the end",
+   "> - **Typical errors:** all three joints read the same — probes not right at the joint, the wire was measured; a cold joint is electrically \"no worse\" than a good one — measurement does not replace the pull test; short after assembly — solder bridge",
+   "> - **Safety:** flux fumes: extraction or a fan, a ventilated room, glasses (also when cutting the joint), wash hands; before the first battery — no short, XT60 polarity checked, props off, first power-up through a smoke stopper"
+  ]
+ },
+ "rf-antennas": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** проверить антенны своего аппарата и наземной станции: поляризацию, ориентацию диаграмм, КСВ и провалы RSSI при повороте аппарата на земле",
+   "> - **Оборудование и ПО:** антенны борта и земли, пульт и видеоприёмник с RSSI/LQ, NanoVNA (если есть), штатив 1.5 м",
+   "> - **Исходные данные:** нет; инвентаризация своих антенн: диапазон, тип, поляризация, усиление, разъём (SMA/RP-SMA, U.FL/MMCX)",
+   "> - **Шаги:** 1–2 — бумага: инвентаризация и диаграммы в типовых положениях; 3 — стол: КСВ на NanoVNA или RSSI с двумя антеннами; 4 — поле без пропов: дальность 50, 100, 200 м и повороты",
+   "> - **Ожидаемый результат:** таблица антенн с поляризациями; рисунки диаграмм; минимум КСВ, частота минимума и КСВ на своём канале; таблица дальность × ориентация × RSSI/LQ и качество видео",
+   "> - **Критерии зачёта:** таблица заполнена для 50, 100 и 200 м и ориентаций 0°, 90°, 180°; поляризации совпадают; минимум КСВ внутри рабочего диапазона, КСВ на канале ≤ 1.5; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** потери 15–20 дБ на любой ориентации — смешаны RHCP и LHCP; минимум КСВ на 5.4 ГГц при работе на 5.8 — антенна другого диапазона; КСВ высокий везде — калибровка не на конце кабеля или SMA против RP-SMA",
+   "> - **Безопасность:** антенны менять только при выключенном VTX или передатчике — VTX без антенны может сгореть; тест дальности — пропеллеры сняты, батарея подключена и аппарат можно заармить с пульта"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** check the antennas of your vehicle and ground station: polarisation, pattern orientation, VSWR and RSSI dips as the vehicle turns on the ground",
+   "> - **Equipment and software:** onboard and ground antennas, a radio and video receiver with RSSI/LQ, a NanoVNA (if available), a 1.5 m tripod",
+   "> - **Input data:** none; an inventory of your antennas: band, type, polarisation, gain, connector (SMA/RP-SMA, U.FL/MMCX)",
+   "> - **Steps:** 1–2 — paper: inventory and patterns in typical attitudes; 3 — bench: VSWR on the NanoVNA or RSSI with two antennas; 4 — field without props: range 50, 100, 200 m and rotations",
+   "> - **Expected result:** an antenna table with polarisations; pattern sketches; VSWR minimum, its frequency and VSWR on your channel; a range × orientation × RSSI/LQ table with video quality",
+   "> - **Pass criteria:** table filled for 50, 100 and 200 m and orientations 0°, 90°, 180°; polarisations match; VSWR minimum inside the working band, VSWR on the channel ≤ 1.5; in full in the self-check at the end",
+   "> - **Typical errors:** 15–20 dB loss in any orientation — RHCP and LHCP mixed; VSWR minimum at 5.4 GHz while working at 5.8 — antenna for another band; VSWR high everywhere — calibration not at the cable end, or SMA against RP-SMA",
+   "> - **Safety:** change antennas only with the VTX or transmitter off — a VTX without an antenna can burn out; range test — props off, battery connected and the vehicle can be armed from the radio"
+  ]
+ },
+ "rf-link-budget": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** посчитать бюджет RC- и видеолинка своего аппарата, выставить пороги предупреждения в пульте и сверить расчёт с RSSI в полевом тесте",
+   "> - **Оборудование и ПО:** Python 3 (`link_lab.py`), пульт с RC-линком (пример — ELRS 2.4 ГГц) и видеосистема, логи RSSI/LQ пульта или FC",
+   "> - **Исходные данные:** параметры своего линка: мощность, режим и его чувствительность, антенны, кабели; пример теории в скрипте (250 мВт, S = −108 дБм)",
+   "> - **Шаги:** 1–2 — расчёт: таблицы бюджета RC и видео; 3 — скрипт бюджета; 4 — пороги в пульте и проверка failsafe; 5 — поле: полёт по прямой с логом RSSI/LQ на 500 м, 1, 2 км",
+   "> - **Ожидаемый результат:** таблицы RC и видео (дистанция, FSPL, принятая мощность, запас) с дистанцией запаса 12 дБ; вывод скрипта; пороги в паспорте аппарата; таблица «расчёт против измерения» с поправкой",
+   "> - **Критерии зачёта:** пример даёт FSPL ≈ 100.2 дБ, ≈ −78 дБм и запас ≈ 34 дБ на 1 км; скрипт совпадает до 0.1 дБ; поправка поля обычно 5–10 дБ; порог RSSI = чувствительность + 10 дБ; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** запас на 10 км ≈ 13 дБ вместо 9.8 — забыты 3 дБ поляризации; FSPL ≈ 40 дБ — частота в ГГц вместо МГц; дальность ≈ 60 км вместо 7.8 — разница запасов поделена на 10, а не на 20",
+   "> - **Безопасность:** никого ближе 15 м (7″ и крупнее — 30 м) от траектории; failsafe проверен на земле до полёта; при первом предупреждении RSSI или LQ — разворот; RSSI на 500 м хуже расчёта на 15 дБ — посадка"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** compute the RC and video link budget of your vehicle, set warning thresholds on the radio and compare the calculation with RSSI in a field test",
+   "> - **Equipment and software:** Python 3 (`link_lab.py`), a radio with an RC link (example — ELRS 2.4 GHz) and a video system, RSSI/LQ logs from the radio or FC",
+   "> - **Input data:** your link parameters: power, mode and its sensitivity, antennas, cables; the theory example in the script (250 mW, S = −108 dBm)",
+   "> - **Steps:** 1–2 — calculation: RC and video budget tables; 3 — budget script; 4 — thresholds on the radio and failsafe check; 5 — field: straight-line flight with an RSSI/LQ log at 500 m, 1, 2 km",
+   "> - **Expected result:** RC and video tables (distance, FSPL, received power, margin) with the 12 dB margin distance; the script output; thresholds in the vehicle passport; a \"calculated vs measured\" table with the correction",
+   "> - **Pass criteria:** the example gives FSPL ≈ 100.2 dB, ≈ −78 dBm and ≈ 34 dB margin at 1 km; the script matches to 0.1 dB; field correction usually 5–10 dB; RSSI warning = sensitivity + 10 dB; in full in the self-check at the end",
+   "> - **Typical errors:** margin at 10 km ≈ 13 dB instead of 9.8 — 3 dB polarisation loss forgotten; FSPL ≈ 40 dB — frequency in GHz instead of MHz; range ≈ 60 km instead of 7.8 — margin difference divided by 10, not 20",
+   "> - **Safety:** nobody closer than 15 m (30 m for 7″ and larger) to the path; failsafe tested on the ground before flight; turn back at the first RSSI or LQ warning; RSSI at 500 m worse than calculated by 15 dB — land"
+  ]
+ },
+ "aero-stability": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** рассчитать нейтральную точку, ЦТ и статический запас самолёта или крыла, построить поляру и подтвердить расчёт балансировкой, dive test и тестом планирования",
+   "> - **Оборудование и ПО:** Python 3 (`aero_stability.py`); для железа — свой самолёт (пример — Skywalker 1830) в полной полётной комплектации, весы, балансировочная стойка, ArduPilot (FBWA, логи `CTUN`, `BARO`, `PIDP`, `RCOU`) или INAV с Blackbox",
+   "> - **Исходные данные:** данные Skywalker 1830 из инструкции (размах 1830 мм, площадь 41.06 дм², ЦТ 90–100 мм) и допущения шага 1; замер S_h и l_h своего экземпляра",
+   "> - **Шаги:** 1–3 — расчёт: данные, скрипт, разбор результата; затем железо: балансировка и рули без пропеллера, на поле — первый полёт в FBWA, dive test, тест планирования, лог крейсера",
+   "> - **Ожидаемый результат:** MAC, V_h, NP, ЦТ при запасе 10 %, (L/D)max, V_md, V_mp, V_s; обоснованные `AIRSPEED_MIN` и `AIRSPEED_CRUISE`; итоговые ЦТ и масса; L/D из теста планирования и пересчитанный C_D0; среднее `PIDP.I` на крейсере",
+   "> - **Критерии зачёта:** для примера NP на 115 мм при V_h = 0.6, запас 11 % на 90 мм и 6.6 % на 100 мм, (L/D)max = 11.3 на 10.8 м/с; свой запас в 5–15 %; ЦТ ±3 мм от расчётной точки; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** ЦТ позади нейтральной точки — нос задирается и самолёт сваливается; тяжёлый нос (SM > 20 %) — постоянно нужен руль вверх; крыло отцентровано по четверти корневой хорды; `SERVO_AUTO_TRIM` маскирует центровку",
+   "> - **Безопасность:** пропеллер снят на всю балансировку и проверку рулей, ставится только на поле; никого ближе 30 м от точки броска и траектории; армить только в руке бросающего; при потере горизонта после броска — газ в ноль и посадка перед собой"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** compute the neutral point, CG and static margin of an airplane or flying wing, build the drag polar and confirm it with balancing, a dive test and a glide test",
+   "> - **Equipment and software:** Python 3 (`aero_stability.py`); for hardware — your airplane (example — Skywalker 1830) in full flying trim, scales, a balancing stand, ArduPilot (FBWA, `CTUN`, `BARO`, `PIDP`, `RCOU` logs) or INAV with Blackbox",
+   "> - **Input data:** Skywalker 1830 manual data (span 1830 mm, area 41.06 dm², CG 90–100 mm) and the step 1 assumptions; measured S_h and l_h of your airframe",
+   "> - **Steps:** 1–3 — calculation: data, script, reading the result; then hardware: balancing and control surfaces without the propeller, in the field — first flight in FBWA, dive test, glide test, cruise log",
+   "> - **Expected result:** MAC, V_h, NP, CG at 10 % margin, (L/D)max, V_md, V_mp, V_s; justified `AIRSPEED_MIN` and `AIRSPEED_CRUISE`; final CG and mass; L/D from the glide test and recomputed C_D0; mean `PIDP.I` in cruise",
+   "> - **Pass criteria:** for the example NP at 115 mm with V_h = 0.6, margin 11 % at 90 mm and 6.6 % at 100 mm, (L/D)max = 11.3 at 10.8 m/s; your margin within 5–15 %; CG ±3 mm of the computed point; in full in the self-check at the end",
+   "> - **Typical errors:** CG behind the neutral point — the nose pitches up and the airplane stalls; nose-heavy (SM > 20 %) — constant up elevator needed; a flying wing balanced at a quarter of the root chord; `SERVO_AUTO_TRIM` masks the CG",
+   "> - **Safety:** propeller off for all balancing and control checks, fitted only in the field; nobody closer than 30 m to the launch point and path; arm only in the thrower's hand; if it does not hold level after launch — throttle to zero and land straight ahead"
+  ]
+ },
+ "ctl-allocation": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** построить матрицу смешивания своего фрейма как в PX4, разобрать насыщение, отказ мотора гексы и наклон моторов и перенести mix в прошивку с проверкой по логу висения",
+   "> - **Оборудование и ПО:** Python 3 + numpy/scipy (`alloc.py`, `demo.py`), PX4 SITL (`sihsim_hex`), Betaflight или ArduPilot (`FRAME_CLASS` = 15, скрипт); для железа — свой аппарат, smoke stopper, тест моторов",
+   "> - **Исходные данные:** нет; геометрия dead cat 7\" и гексы `10044_sihsim_hex` — в коде шагов 2 и 4; для своего фрейма — координаты моторов относительно ЦТ",
+   "> - **Шаги:** 1–5 — расчёт в Python: аллокатор, свой фрейм, насыщение, гекса без мотора, наклон моторов; 6 — перенос в прошивки и PX4 SITL; затем стол без пропов (тест моторов, знаки) и поле — висение с логом",
+   "> - **Ожидаемый результат:** столбцы mix и отношение нагрузок своего фрейма; таблица насыщения; лог SIH-гексы с `motor_stop_mask` и `handled_motor_failure_mask`; конфигурация mix в прошивке; отношение выходов моторов в логе висения",
+   "> - **Критерии зачёта:** dead cat: передние моторы нагружены на 15.4 % сильнее; в SIH-логе ненулевой `motor_stop_mask`, выходы сравнены с шагом 4; тест моторов совпал со схемой; отношение выходов ±5 % от расчёта, ни один мотор не выше 90 %; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** резкий переворот при отрыве — порядок, направление мотора или знак столбца (в Betaflight pitch с обратным знаком); кувырок на нулевом газе — airmode выключен; рыскание осциллирует после наклона моторов — усиление выросло ×1.84",
+   "> - **Безопасность:** пропы сняты и АКБ через smoke stopper на всё время теста моторов и знаков; пропы ставятся только для висения 30–60 с на 1–2 м, никого ближе 15 м (7″ и крупнее — 30 м); увод или мотор выше 90 % — посадка"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** build the mixing matrix of your frame the way PX4 does, analyse saturation, a hexa motor failure and motor tilt, and port the mix to the firmware with a hover-log check",
+   "> - **Equipment and software:** Python 3 + numpy/scipy (`alloc.py`, `demo.py`), PX4 SITL (`sihsim_hex`), Betaflight or ArduPilot (`FRAME_CLASS` = 15, script); for hardware — your vehicle, a smoke stopper, motor test",
+   "> - **Input data:** none; the dead cat 7\" and `10044_sihsim_hex` hexa geometry are in the code of steps 2 and 4; for your frame — motor coordinates relative to the CG",
+   "> - **Steps:** 1–5 — Python calculation: allocator, your frame, saturation, hexa without a motor, motor tilt; 6 — porting to firmware and PX4 SITL; then bench without props (motor test, signs) and field — hover with a log",
+   "> - **Expected result:** mix columns and load ratio for your frame; a saturation table; a SIH hexa log with `motor_stop_mask` and `handled_motor_failure_mask`; the mix configuration in the firmware; motor output ratio in the hover log",
+   "> - **Pass criteria:** dead cat: front motors loaded 15.4 % more; non-zero `motor_stop_mask` in the SIH log, outputs compared with step 4; motor test matches the diagram; output ratio within ±5 % of the calculation, no motor above 90 %; in full in the self-check at the end",
+   "> - **Typical errors:** sharp flip on lift-off — motor order, direction or column sign (Betaflight pitch has the opposite sign); tumble at zero throttle — airmode off; yaw oscillates after tilting motors — gain grew ×1.84",
+   "> - **Safety:** props off and battery through a smoke stopper for the whole motor and sign test; props go on only for a 30–60 s hover at 1–2 m, nobody closer than 15 m (30 m for 7″ and larger); drift or a motor above 90 % — land"
+  ]
+ },
+ "des-sizing": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** пройти цикл «миссия → масса → энергия → тяга» скриптом, выбрать схему мультиротора по трём критериям вердикта и сверить прогноз с весами и логом висения",
+   "> - **Оборудование и ПО:** Python 3.8+ (`sizing.py`, без библиотек); для железа — собранный аппарат с известной таблицей мотора, весы с шагом 1–2 г, мультиметр, токовые клещи, ArduPilot (логи `BAT`, `CTUN`)",
+   "> - **Исходные данные:** ТЗ из таблицы теории и допущения шага 1 (мотор 171 г, рама 18 % взлётной массы, DoD 85 %, резерв 20 %, CdA = 0.06 м², 20.4 В под нагрузкой)",
+   "> - **Шаги:** 1–5 — расчёт: ТЗ и допущения, скрипт, вывод, разбор, чувствительность; затем железо: взвешивание и калибровка тока без пропов, на поле — висение 60–90 с с логом и сравнение",
+   "> - **Ожидаемый результат:** вывод скрипта и выбранный вариант с числами; таблица чувствительности; масса по группам; мощность висения из лога, `MOT_THST_HOVER` и системный FM своего аппарата",
+   "> - **Критерии зачёта:** вывод совпал с шагом 3 (масса 3.0 → 3.73 → 4.29 кг; квадро 17″ — 28.8 мин и T/W 2.05); модель и таблица мотора расходятся не больше 10 %; мощность висения и `MOT_THST_HOVER` в пределах ±15 % от прогноза; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** цикл прыгает между 6S3P и 6S4P — зафиксировать `n_p`; ток висения на 20–30 % выше прогноза — масса больше бюджета или датчик не откалиброван; `MOT_THST_HOVER` выше 0.5 — T/W ниже 2",
+   "> - **Безопасность:** взвешивание и калибровка тока без пропов; пропы ставятся только для висения на открытой площадке, люди не ближе 30 м, failsafe по пульту и батарее проверен, ветер < 3 м/с; при сносе, развороте, раскачке или failsafe по батарее — сразу посадка"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** run the \"mission → mass → energy → thrust\" loop by script, choose a multirotor layout by the three verdict criteria and check the prediction against scales and a hover log",
+   "> - **Equipment and software:** Python 3.8+ (`sizing.py`, no libraries); for hardware — a built vehicle with a known motor table, scales with 1–2 g resolution, a multimeter, a clamp meter, ArduPilot (`BAT`, `CTUN` logs)",
+   "> - **Input data:** the requirements from the theory table and the step 1 assumptions (171 g motor, frame 18 % of take-off mass, DoD 85 %, reserve 20 %, CdA = 0.06 m², 20.4 V under load)",
+   "> - **Steps:** 1–5 — calculation: requirements and assumptions, script, output, analysis, sensitivity; then hardware: weighing and current calibration without props, in the field — a 60–90 s hover with a log and comparison",
+   "> - **Expected result:** the script output and the chosen variant with numbers; a sensitivity table; mass by group; hover power from the log, `MOT_THST_HOVER` and the system FM of your vehicle",
+   "> - **Pass criteria:** output matches step 3 (mass 3.0 → 3.73 → 4.29 kg; 17″ quad — 28.8 min and T/W 2.05); model and motor table differ by no more than 10 %; hover power and `MOT_THST_HOVER` within ±15 % of the prediction; in full in the self-check at the end",
+   "> - **Typical errors:** loop jumps between 6S3P and 6S4P — fix `n_p`; hover current 20–30 % above prediction — mass over budget or uncalibrated sensor; `MOT_THST_HOVER` above 0.5 — T/W below 2",
+   "> - **Safety:** weighing and current calibration without props; props go on only for the hover on an open site, people no closer than 30 m, radio and battery failsafe checked, wind < 3 m/s; land at once on drift, yaw, oscillation or a battery failsafe"
+  ]
+ },
+ "des-thrust-stand": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** обработать лог тензостенда — калибровка, ползучесть, дрейф, неопределённость, C_T, г/Вт и FM — и решить, где потери: в пропе или в приводе; при наличии железа собрать стенд с прошивкой ESP32 и аварийными путями",
+   "> - **Оборудование и ПО:** Python 3 (`gen_stand_data.py`, `process_stand.py`), ESP32 (PlatformIO, `main.cpp`), g++ для проверки на ПК; для железа — балка 5 кг, HX711, INA226, оптодатчик, ESC, предохранитель 20 А, гири, струбцины",
+   "> - **Исходные данные:** таблица T-Motor MN4006 KV380 с пропом 15×5 CF на 24 В (семь точек газа 50–100 %); лог «стенда» строит генератор шага 1",
+   "> - **Шаги:** 1–5 — расчёт: данные, калибровка и дрейф, кривая г/Вт и C_T, бюджет неопределённости, FM; 6 — прошивка и проверка на ПК; затем железо: пункты 1–4 без пропа, пункт 5 — прогон с пропом на зажатом стенде, 6 — обработка",
+   "> - **Ожидаемый результат:** k, дрейф нуля и таблица точек; бюджет неопределённости одной точки; вывод по C_T и г/Вт; FM по паспортному моменту; при железе — калибровка, проверка аварийных путей и прогон 7 ступеней",
+   "> - **Критерии зачёта:** k, дрейф и таблица точек совпадают с приведёнными; остаток калибровки ≤ 3 г, дрейф нуля ≤ 5 г и учтён, ≥ 5 точек газа, C_T постоянен в пределах ±5 %, расхождение г/Вт объяснено с U (k = 2); полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** огромные скачки или ±8388608 — прерывание растянуло импульс PD_SCK; ноль после прогона не совпадает — ползучесть и уход нуля, нужен прогрев 15 мин; сравнение с паспортом при равном газе, а не при равной тяге",
+   "> - **Безопасность:** стенд на двух струбцинах, кольцо или сетка вокруг диска, плоскость вращения — запретная зона, очки; проп только в пункте 5, аварийный выключатель питания ESC в руке; АКБ в огнеупорном пакете на полу"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** process a thrust-stand log — calibration, creep, drift, uncertainty, C_T, g/W and FM — and decide where the losses are: in the prop or in the drive; with hardware, build the stand with ESP32 firmware and emergency paths",
+   "> - **Equipment and software:** Python 3 (`gen_stand_data.py`, `process_stand.py`), ESP32 (PlatformIO, `main.cpp`), g++ for the PC check; for hardware — a 5 kg load cell, HX711, INA226, an optical sensor, an ESC, a 20 A fuse, weights, clamps",
+   "> - **Input data:** the T-Motor MN4006 KV380 table with a 15×5 CF prop at 24 V (seven throttle points 50–100 %); the step 1 generator builds the stand log",
+   "> - **Steps:** 1–5 — calculation: data, calibration and drift, g/W curve and C_T, uncertainty budget, FM; 6 — firmware and PC check; then hardware: items 1–4 without the prop, item 5 — run with the prop on the clamped stand, 6 — processing",
+   "> - **Expected result:** k, zero drift and the point table; the uncertainty budget for one point; a conclusion from C_T and g/W; FM from the rated torque; with hardware — calibration, emergency path check and a 7-step run",
+   "> - **Pass criteria:** k, drift and the point table match; calibration residual ≤ 3 g, zero drift ≤ 5 g and corrected, ≥ 5 throttle points, C_T constant within ±5 %, g/W difference explained with U (k = 2); in full in the self-check at the end",
+   "> - **Typical errors:** huge jumps or ±8388608 — an interrupt stretched the PD_SCK pulse; zero after the run differs — creep and zero drift, a 15 min warm-up is needed; comparing with the datasheet at equal throttle instead of equal thrust",
+   "> - **Safety:** stand on two clamps, a ring or mesh around the disc, the rotation plane is a no-go zone, glasses; the prop only in item 5, the ESC power kill switch in hand; battery in a fireproof bag on the floor"
+  ]
+ },
+ "est-alt-sources": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** сравнить баро и дальномер по логу, настроить источники EKF3 для полёта без GPS и записать дрейф удержания в SITL и на реальном аппарате",
+   "> - **Оборудование и ПО:** ArduPilot SITL (`--add-param-file`), аппарат с баро, дальномером (`RNGFND1_*`) и датчиком потока, GCS; сетка или привязь для шага 4",
+   "> - **Исходные данные:** нет; набор параметров SITL без GPS (`SIM_GPS1_ENABLE = 0`, `FLOW_TYPE = 10`, `RNGFND1_TYPE = 100`, `EK3_SRC1_*`) — в тексте шага 3",
+   "> - **Шаги:** 1–2 — поле: лог баро на земле и висение на 2 м, AltHold на 1–5 м с дальномером; 3 — SITL без GPS; 4 — стенд/полёт: Loiter без GPS над текстурным полом на 1–1.5 м",
+   "> - **Ожидаемый результат:** уход `BARO.Alt` от прогрева и пропвош против `RFND.Dist`; поведение `RFND.Dist` над травой; дрейф `XKF1.PN/PE` за 60 с при `SRC1_POSZ = 2` и `SRC1_POSZ = 1`; выставленные `EK3_SRC1_*`",
+   "> - **Критерии зачёта:** дальномер на стоянке показывает `RNGFND1_GNDCLR`; дрейф без GPS записан числом за 60 с при двух `SRC1_POSZ`; каждый `EK3_SRC1_*` совпадает со строкой таблицы сценариев; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** «PreArm: Need Position Estimate» — нет ни GPS, ни потока (`FLOW_TYPE`, `EK3_SRC1_VELXY = 5`); позиция уплывает — нет высоты от дальномера или пол без текстуры; `RFND.Dist` скачет над травой — это рельеф, не ошибка датчика",
+   "> - **Безопасность:** висения и AltHold — никого ближе 15 м (7″ и крупнее — 30 м), посадка, если сносит или высота качается больше чем на 1 м; шаг 4 — наблюдатель, сетка или привязь, палец на тумблере AltHold"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** compare baro and rangefinder from the log, set up EKF3 sources for flight without GPS and record hold drift in SITL and on a real vehicle",
+   "> - **Equipment and software:** ArduPilot SITL (`--add-param-file`), a vehicle with baro, rangefinder (`RNGFND1_*`) and optical flow, a GCS; a net or tether for step 4",
+   "> - **Input data:** none; the SITL no-GPS parameter set (`SIM_GPS1_ENABLE = 0`, `FLOW_TYPE = 10`, `RNGFND1_TYPE = 100`, `EK3_SRC1_*`) is in the text of step 3",
+   "> - **Steps:** 1–2 — field: baro log on the ground and a 2 m hover, AltHold at 1–5 m with the rangefinder; 3 — SITL without GPS; 4 — stand/flight: Loiter without GPS over a textured floor at 1–1.5 m",
+   "> - **Expected result:** `BARO.Alt` warm-up drift and propwash against `RFND.Dist`; `RFND.Dist` behaviour over grass; `XKF1.PN/PE` drift over 60 s with `SRC1_POSZ = 2` and `SRC1_POSZ = 1`; the `EK3_SRC1_*` set",
+   "> - **Pass criteria:** the rangefinder at rest reads `RNGFND1_GNDCLR`; no-GPS drift recorded as a number over 60 s for both `SRC1_POSZ`; every `EK3_SRC1_*` matches the scenario table row; in full in the self-check at the end",
+   "> - **Typical errors:** \"PreArm: Need Position Estimate\" — neither GPS nor flow (`FLOW_TYPE`, `EK3_SRC1_VELXY = 5`); position drifts — no rangefinder height or a textureless floor; `RFND.Dist` jumps over grass — that is terrain, not a sensor fault",
+   "> - **Safety:** hovers and AltHold — nobody closer than 15 m (30 m for 7″ and larger), land on drift or altitude swinging more than 1 m; step 4 — an observer, a net or tether, a finger on the AltHold switch"
+  ]
+ },
+ "est-attitude": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** на модели IMU с известной истиной сравнить пять оценщиков ориентации и объяснить их ошибки формулами, затем прогнать свой фильтр на записи реального полёта",
+   "> - **Оборудование и ПО:** Python 3 (`att_lab.py`, только стандартная библиотека), numpy для лога; для железа — свой аппарат, ArduPilot (логи `IMU`, `ATT`) или Betaflight 2025.12 (`imuQuaternion`, gyro + acc)",
+   "> - **Исходные данные:** нет; модель 120 с полёта при 250 Гц с bias (0.5, −0.3, 0.2) °/с строит скрипт шага 1; для железа — своя запись IMU",
+   "> - **Шаги:** 1–2 — расчёт: модель и прогон; 3 — ручная сверка с формулами; 4 — эксперименты с `cases`; затем железо: запись полёта 2–3 минуты в Angle/Stabilize, свой фильтр на записи, kp и ki, дрейф yaw",
+   "> - **Ожидаемый результат:** вывод `att_lab.py`; четыре ручных числа; таблица RMS экспериментов; на записи — roll/pitch своего фильтра против `ATT.Roll/Pitch`, RMS разницы, дрейф gyro Z за минуту",
+   "> - **Критерии зачёта:** вывод совпал до сотых, ручные проверки дали 2.33°, 1.17°, 22.2° и 1.155 g, 11.7°; при `BIAS = [0.0, 0.0, 0.0]` ошибка на висении меньше 0.5°; дрейф рыскания совпал с bias × 60 с в пределах 30 %; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** крен или тангаж зеркальны или расходятся на десятки градусов — гироскоп в °/с вместо рад/с или акселерометр без минуса; «gyro only» не дрейфует — bias не добавлен; фильтр с Ki уходит на десятки градусов — windup интегратора",
+   "> - **Безопасность:** пропы сняты на всех шагах, кроме записи полёта; никого ближе 15 м (7″ и крупнее — 30 м), посадка при сносе или раскачке; горизонт в Angle расходится больше чем на 5° на земле — сначала калибровка акселерометра"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** on an IMU model with known truth compare five attitude estimators and explain their errors with formulas, then run your own filter on a real flight recording",
+   "> - **Equipment and software:** Python 3 (`att_lab.py`, standard library only), numpy for the log; for hardware — your vehicle, ArduPilot (`IMU`, `ATT` logs) or Betaflight 2025.12 (`imuQuaternion`, gyro + acc)",
+   "> - **Input data:** none; the step 1 script builds a 120 s flight at 250 Hz with bias (0.5, −0.3, 0.2) °/s; for hardware — your own IMU recording",
+   "> - **Steps:** 1–2 — calculation: model and run; 3 — hand check against the formulas; 4 — experiments with `cases`; then hardware: a 2–3 minute flight recording in Angle/Stabilize, your filter on it, kp and ki, yaw drift",
+   "> - **Expected result:** the `att_lab.py` output; four hand-computed numbers; an RMS table of the experiments; on the recording — your filter's roll/pitch against `ATT.Roll/Pitch`, RMS difference, gyro Z drift per minute",
+   "> - **Pass criteria:** output matches to the hundredths, hand checks give 2.33°, 1.17°, 22.2° and 1.155 g, 11.7°; with `BIAS = [0.0, 0.0, 0.0]` the hover error is below 0.5°; yaw drift matches bias × 60 s within 30 %; in full in the self-check at the end",
+   "> - **Typical errors:** roll or pitch mirrored or off by tens of degrees — gyro in °/s instead of rad/s or accelerometer missing the minus sign; \"gyro only\" does not drift — bias not added; filter with Ki runs off by tens of degrees — integrator windup",
+   "> - **Safety:** props off on every step except the flight recording; nobody closer than 15 m (30 m for 7″ and larger), land on drift or oscillation; if the Angle horizon is off by more than 5° on the ground — calibrate the accelerometer first"
+  ]
+ },
+ "est-gnss": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** решить позицию по псевдодальностям и показать влияние геометрии на DOP, воспроизвести проверки GPS перед армом в SITL, измерить разброс позиции в трёх местах и обосновать решение о RTK",
+   "> - **Оборудование и ПО:** Python 3 с NumPy, ArduCopter 4.7.2 SITL и `examples/sitl-nav-labs/gnss_prearm.py` (pymavlink); для железа — свой аппарат с GPS, ArduPilot (`LOG_DISARMED = 1`, логи `GPS`, `GPA`, `XKF4`)",
+   "> - **Исходные данные:** нет; модель неба строит скрипт шага 1, прогоны SITL — по таблице шага 2 (`./run_lab.sh`, README в папке); требования точности своей задачи",
+   "> - **Шаги:** 1 — расчёт: МНК и DOP для трёх небес; 2 — SITL: базовый прогон и пять изменённых; 3 — бумага: нужен ли RTK; затем железо на земле без винтов — по 5 минут в поле, у стены, под деревьями",
+   "> - **Ожидаемый результат:** HDOP и разброс 2000 решений; шесть строк таблицы арма; таблица NSats, HDOP, HAcc, SAcc (среднее и худшее) и разброс median, p95, max для трёх мест; настройки приёмника в паспорте; решение о RTK",
+   "> - **Критерии зачёта:** HDOP 0.82 / 3.48 / 3.98 и разброс совпал с HDOP·σ в пределах 5 %; все шесть строк воспроизведены; в поле HDOP около 1 и ниже, спутников не меньше 12, разброс метр–два; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** HDOP 1.53 — посчитан PDOP; разброс у стены 3 м — шум не умножен на геометрию; ждали «GPS numsats», а арм пишет «AHRS: waiting for home»; путают порог `GPS_HDOP_GOOD` с порогом EKF3 2.5",
+   "> - **Безопасность:** всё на земле без винтов; если для сравнения нужен полёт — никого ближе 15 м (7″ и крупнее — 30 м) от траектории, не ближе 10 м по горизонтали от стены и деревьев, Loiter — только при HDOP ≤ 1.4 и без «GPS glitch»"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** solve position from pseudoranges and show how geometry drives DOP, reproduce the GPS pre-arm checks in SITL, measure position scatter at three places and justify the RTK decision",
+   "> - **Equipment and software:** Python 3 with NumPy, ArduCopter 4.7.2 SITL and `examples/sitl-nav-labs/gnss_prearm.py` (pymavlink); for hardware — your vehicle with GPS, ArduPilot (`LOG_DISARMED = 1`, `GPS`, `GPA`, `XKF4` logs)",
+   "> - **Input data:** none; the step 1 script builds the sky model, SITL runs follow the step 2 table (`./run_lab.sh`, README in the folder); the accuracy requirements of your task",
+   "> - **Steps:** 1 — calculation: least squares and DOP for three skies; 2 — SITL: baseline and five modified runs; 3 — paper: is RTK needed; then hardware on the ground without props — 5 minutes each in a field, by a wall, under trees",
+   "> - **Expected result:** HDOP and the scatter of 2000 solutions; the six arming table rows; a table of NSats, HDOP, HAcc, SAcc (mean and worst) and median, p95, max scatter for three places; receiver settings in the passport; the RTK decision",
+   "> - **Pass criteria:** HDOP 0.82 / 3.48 / 3.98 and the scatter matches HDOP·σ within 5 %; all six rows reproduced; in the open field HDOP around 1 or below, at least 12 satellites, one to two metres scatter; in full in the self-check at the end",
+   "> - **Typical errors:** HDOP 1.53 — PDOP computed; wall scatter 3 m — noise not multiplied by geometry; expecting \"GPS numsats\" while arming says \"AHRS: waiting for home\"; confusing the `GPS_HDOP_GOOD` threshold with the EKF3 threshold of 2.5",
+   "> - **Safety:** everything on the ground without props; if a comparison flight is needed — nobody closer than 15 m (30 m for 7″ and larger) to the path, no closer than 10 m horizontally to the wall and trees, Loiter only at HDOP ≤ 1.4 and without \"GPS glitch\""
+  ]
+ },
+ "est-kalman": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** построить 1D-фильтр Калмана высоты с оценкой bias, показать действие Q, R и ворот на синтетическом сигнале и сопоставить его инновации с EKF3 по логу ArduPilot",
+   "> - **Оборудование и ПО:** Python 3 с numpy (функции `make` и `report` из текста), лог ArduPilot с `XKF4`, `XKF3`, `XKF2`",
+   "> - **Исходные данные:** нет; синтетический сигнал строит `make` (bias 0.2 м/с², шум баро 0.3 м, `seed=0`); для шага 3 — свой лог ArduPilot",
+   "> - **Шаги:** 1 — расчёт: фильтр [h, v, b] на синтетике; 1б — двенадцать прогонов ручек Q и R; 2 — выброс барометра с воротами и без; 3 — записанные данные: сопоставление с логом",
+   "> - **Ожидаемый результат:** числа `report` (bias, RMS ошибки h, NIS); таблица шага 1б своим запуском; график выброса с воротами и без; сопоставление `XKF4.SH`, `XKF3.IPD`, `XKF2.AZ` с инновацией и bias своего фильтра",
+   "> - **Критерии зачёта:** bias около 0.2, RMS ошибки высоты заметно меньше 0.3 м, среднее NIS около 1; таблица шага 1б совпала с приведённой; выброс построен с воротами и без; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** NIS далеко от 1 на базовом прогоне — перепутаны дисперсия и σ (R = 0.3², а не 0.3); bias не сходится к 0.2 — знак bias в модели не совпадает с генератором; свой фильтр расходится — ворота отбрасывают всё после систематической ошибки",
+   "> - **Безопасность:** работа без железа — рисков нет"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** build a 1D altitude Kalman filter with bias estimation, show the effect of Q, R and gating on a synthetic signal and compare its innovations with EKF3 from an ArduPilot log",
+   "> - **Equipment and software:** Python 3 with numpy (the `make` and `report` functions from the text), an ArduPilot log with `XKF4`, `XKF3`, `XKF2`",
+   "> - **Input data:** none; `make` builds the synthetic signal (bias 0.2 m/s², baro noise 0.3 m, `seed=0`); for step 3 — your own ArduPilot log",
+   "> - **Steps:** 1 — calculation: the [h, v, b] filter on synthetic data; 1b — twelve runs of the Q and R knobs; 2 — barometer outlier with and without gating; 3 — recorded data: comparison with the log",
+   "> - **Expected result:** the `report` numbers (bias, h RMS error, NIS); the step 1b table from your own run; an outlier plot with and without gating; `XKF4.SH`, `XKF3.IPD`, `XKF2.AZ` compared with your filter's innovation and bias",
+   "> - **Pass criteria:** bias around 0.2, altitude RMS error clearly below 0.3 m, mean NIS around 1; the step 1b table matches the one given; outlier plotted with and without gating; in full in the self-check at the end",
+   "> - **Typical errors:** NIS far from 1 on the baseline run — variance and σ mixed up (R = 0.3², not 0.3); bias does not converge to 0.2 — bias sign in the model differs from the generator; your filter diverges — the gate rejects everything after a systematic error",
+   "> - **Safety:** no hardware — no physical risk"
+  ]
+ },
+ "est-sensors": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** измерить шум, bias и температурный дрейф гироскопа, откалибровать акселерометр и найти hard-iron компаса по логу и записать паспорт IMU",
+   "> - **Оборудование и ПО:** свой полётник с IMU и компасом; ArduPilot (`LOG_DISARMED = 1`, Mission Planner / QGC) или Betaflight (blackbox), уровень",
+   "> - **Исходные данные:** нет; логи на земле снимаются в шагах 1, 2 и 4",
+   "> - **Шаги:** 1–2 — стол: логи 60 с в покое, холодная плата и через 10 минут прогрева; 3 — калибровка акселерометра; 4 — вращение на 360° в горизонте и калибровка компаса",
+   "> - **Ожидаемый результат:** паспорт IMU: bias и std гироскопа по трём осям, сдвиг среднего после прогрева, горизонт после калибровки, центр окружности MagX–MagY и `COMPASS_OFS_*`, модуль |B| при повороте",
+   "> - **Критерии зачёта:** |bias| < 0.1 °/с и std 0.05–0.3 °/с по каждой оси; сдвиг после прогрева не больше 0.2 °/с; горизонт ≤ 0.5° и 90 ± 1° на боку; |B| постоянен в пределах ±5 %; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** bias в единицы °/с — калибровка нуля при включении не прошла; ошибка горизонта 1–3° — уровень лежал не на раме; эллипс вместо окружности и |B| гуляет больше ±5 % — soft iron или помеха от токов",
+   "> - **Безопасность:** все логи — на земле, моторы не запускаются; работа без вращающихся частей — физических рисков нет"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** measure gyro noise, bias and temperature drift, calibrate the accelerometer, find the compass hard iron from the log and record an IMU passport",
+   "> - **Equipment and software:** your flight controller with IMU and compass; ArduPilot (`LOG_DISARMED = 1`, Mission Planner / QGC) or Betaflight (blackbox), a spirit level",
+   "> - **Input data:** none; ground logs are taken in steps 1, 2 and 4",
+   "> - **Steps:** 1–2 — bench: 60 s logs at rest, cold board and after 10 minutes of warm-up; 3 — accelerometer calibration; 4 — a 360° level rotation and compass calibration",
+   "> - **Expected result:** an IMU passport: gyro bias and std on three axes, mean shift after warm-up, level after calibration, the MagX–MagY circle centre and `COMPASS_OFS_*`, |B| magnitude while rotating",
+   "> - **Pass criteria:** |bias| < 0.1 °/s and std 0.05–0.3 °/s on each axis; shift after warm-up no more than 0.2 °/s; level ≤ 0.5° and 90 ± 1° on the side; |B| constant within ±5 %; in full in the self-check at the end",
+   "> - **Typical errors:** bias of several °/s — zero calibration at power-up failed; level error 1–3° — the level was not on the frame; an ellipse instead of a circle and |B| varying more than ±5 % — soft iron or current interference",
+   "> - **Safety:** all logs are taken on the ground and the motors are not started; no rotating parts — no physical risk"
+  ]
+ },
+ "nav-indoor": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** запустить ArduCopter SITL на внешней навигации без GPS и показать, как origin, задержка источника, скачок позы и перепутанные оси ломают удержание, а на железе — настроить поток с дальномером, UWB или mocap",
+   "> - **Оборудование и ПО:** ArduCopter Copter-4.6.3 SITL (ap-sitl), `examples/sitl-nav-labs/extnav_feed.py` и `analyze.py` (pymavlink, `MAVLINK20=1`); для железа — поток с дальномером (пример — Matek 3901-L0X), UWB или mocap, сетчатая клетка или привязь",
+   "> - **Исходные данные:** нет; параметры поверх `copter.parm` и команды запуска — в тексте и README папки `examples/sitl-nav-labs/` (там же `indoor.parm`)",
+   "> - **Шаги:** 1–5 — SITL: арм без origin, базовый полёт, развёртка задержки, скачок источника, перепутанные оси; затем железо: А — поток в комнате (пункты 1–3 без пропов, 4 — полёт), Б — UWB или mocap",
+   "> - **Ожидаемый результат:** отказ и успешный арм; ошибка `XKF1` к истине и `XKF4.SP`; таблица развёртки Δτ, p95, max инновации и `SP`; два лога скачка 2 м; на железе — `OF.flowX` / `OF.bodyX` до и после `FLOW_FXSCALER`, проход руками, Loiter 60 с",
+   "> - **Критерии зачёта:** базовый полёт p95 ≤ 0.05 м и `XKF4.SP < 0.2`; развёртка минимум из пяти точек, при Δτ = 200 мс p95 около 0.5 м; на железе проход 3 м с ошибкой ≤ 0.3 м и Loiter с уходом ≤ 0.5 м; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** `PreArm: AHRS: waiting for home` — не задан origin; расходящаяся спираль при `XKF4.SP` 5–7 и молчащем failsafe — перепутаны оси ENU и NED; раскачка при нормальном `SP` — задержка больше `VISO_DELAY_MS`; рывок посреди висения — скачок без `reset_counter`",
+   "> - **Безопасность:** калибровки и проход руками — пропы сняты; пропы только для полёта; сетчатая клетка, все снаружи, или никого ближе 15 м (7″ и крупнее — 30 м); палец на тумблере AltHold; уход больше 1 м или `EKF variance` — AltHold и посадка"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** run ArduCopter SITL on external navigation without GPS and show how the origin, source delay, a pose jump and swapped axes break position hold; on hardware set up optical flow with a rangefinder, UWB or mocap",
+   "> - **Equipment and software:** ArduCopter Copter-4.6.3 SITL (ap-sitl), `examples/sitl-nav-labs/extnav_feed.py` and `analyze.py` (pymavlink, `MAVLINK20=1`); for hardware — flow with a rangefinder (example — Matek 3901-L0X), UWB or mocap, a net cage or tether",
+   "> - **Input data:** none; the parameters on top of `copter.parm` and the launch commands are in the text and the README of `examples/sitl-nav-labs/` (with `indoor.parm`)",
+   "> - **Steps:** 1–5 — SITL: arming without origin, baseline flight, delay sweep, source jump, swapped axes; then hardware: A — flow in a room (items 1–3 without props, 4 — flight), B — UWB or mocap",
+   "> - **Expected result:** the arming failure and success; `XKF1` error to truth and `XKF4.SP`; a sweep table of Δτ, p95, max innovation and `SP`; two logs of the 2 m jump; on hardware — `OF.flowX` / `OF.bodyX` before and after `FLOW_FXSCALER`, the hand walk, a 60 s Loiter",
+   "> - **Pass criteria:** baseline flight p95 ≤ 0.05 m and `XKF4.SP < 0.2`; a sweep of at least five points, at Δτ = 200 ms p95 around 0.5 m; on hardware a 3 m walk with error ≤ 0.3 m and Loiter drift ≤ 0.5 m; in full in the self-check at the end",
+   "> - **Typical errors:** `PreArm: AHRS: waiting for home` — origin not set; a diverging spiral with `XKF4.SP` 5–7 and a silent failsafe — ENU and NED axes swapped; oscillation with normal `SP` — delay larger than `VISO_DELAY_MS`; a lurch mid-hover — a jump without `reset_counter`",
+   "> - **Safety:** calibration and the hand walk with props off; props only for flight; a net cage with everyone outside, or nobody closer than 15 m (30 m for 7″ and larger); a finger on the AltHold switch; drift above 1 m or `EKF variance` — AltHold and land"
+  ]
+ },
+ "nav-resilience": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** снять в SITL отпечатки потери GPS, шума, скачка позиции и сбоя компаса, настроить реакцию прошивки под место полётов и составить план частот площадки",
+   "> - **Оборудование и ПО:** ArduPilot SITL (или PX4), GCS, логи `XKF1`, `XKF4`, `GPS`, `MSG`; для шага 3 — свой аппарат",
+   "> - **Исходные данные:** нет; параметры сценариев (`SIM_GPS1_ENABLE`, `SIM_GPS1_NOISE`, `SIM_GPS1_GLTCH_X`, `SIM_MAG1_OFS_X`) — в тексте шага 1",
+   "> - **Шаги:** 1–2 — SITL: отпечатки деградации в Loiter на 20 м, настройка реакции и повтор; 3 — поле: лог на площадке с плохим GPS и полёт в AltHold/Stabilize на 3–5 м; 4 — бумага: план частот",
+   "> - **Ожидаемый результат:** таблица «сценарий → признаки → реакция прошивки → время до реакции»; выбранные `FS_EKF_ACTION` и `EK3_SRC*` с местом полётов; лог NSats/HDOP/инноваций; таблица частот участников",
+   "> - **Критерии зачёта:** для трёх сценариев признаки из лога совпадают с отпечатками теории, реакция и время до неё записаны в секундах; `FS_EKF_ACTION` и источники обоснованы местом полётов; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** на «потерю GPS» ничего не происходит — до 4.7 параметр называется `SIM_GPS_DISABLE`; аппарат не реагирует на EKF failsafe — `FS_EKF_ACTION = 0` или режим не требует позиции; при потере GPS аппарат резко ушёл — действие не подходит сценарию",
+   "> - **Безопасность:** полёт не ближе 10 м по горизонтали от навеса или здания, никого ближе 15 м (7″ и крупнее — 30 м) от траектории, посадка вручную при сносе; переход из Loiter в AltHold — сначала в SITL, затем при HDOP ≤ 1.4, никогда в Loiter под навесом"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** capture in SITL the fingerprints of GPS loss, noise, a position jump and a compass fault, set the firmware reaction for your flying site and draw up a frequency plan for the site",
+   "> - **Equipment and software:** ArduPilot SITL (or PX4), a GCS, `XKF1`, `XKF4`, `GPS`, `MSG` logs; for step 3 — your vehicle",
+   "> - **Input data:** none; the scenario parameters (`SIM_GPS1_ENABLE`, `SIM_GPS1_NOISE`, `SIM_GPS1_GLTCH_X`, `SIM_MAG1_OFS_X`) are in the text of step 1",
+   "> - **Steps:** 1–2 — SITL: degradation fingerprints in Loiter at 20 m, reaction setup and repeat; 3 — field: a log at a poor-GPS site and AltHold/Stabilize flight at 3–5 m; 4 — paper: frequency plan",
+   "> - **Expected result:** a \"scenario → signs → firmware reaction → time to reaction\" table; the chosen `FS_EKF_ACTION` and `EK3_SRC*` with the flying site; a NSats/HDOP/innovation log; a frequency table of participants",
+   "> - **Pass criteria:** for three scenarios the log signs match the theory fingerprints, the reaction and its time are recorded in seconds; `FS_EKF_ACTION` and sources justified by the flying site; in full in the self-check at the end",
+   "> - **Typical errors:** nothing happens on \"GPS loss\" — before 4.7 the parameter is `SIM_GPS_DISABLE`; no reaction to the EKF failsafe — `FS_EKF_ACTION = 0` or the mode does not need position; vehicle lurched on GPS loss — the action does not fit the scenario",
+   "> - **Safety:** fly no closer than 10 m horizontally to the canopy or building, nobody closer than 15 m (30 m for 7″ and larger) to the path, land manually on drift; Loiter-to-AltHold switching — first in SITL, then at HDOP ≤ 1.4, never in Loiter under a canopy"
+  ]
+ },
+ "nav-rtk": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** настроить в SITL курс по двум GPS (moving baseline), увидеть отказ при сломанной базовой линии, разобрать связь типа fix и точности по логу ровера, а на железе — проверить RTK, свою базу и курс по GPS",
+   "> - **Оборудование и ПО:** ArduCopter 4.6.3 SITL (`copter-gps-for-yaw.parm`), pymavlink, `rtk_mb_lab.py`, `rtk_mb_lab2.py`, `rtk_fixlog.py`; для железа — два ZED-F9P, две антенны с ground plane на рейке, автопилот, Mission Planner, 4G для NTRIP",
+   "> - **Исходные данные:** `Tools/autotest/default_params/copter-gps-for-yaw.parm`; `rtk_fixlog.csv` (или свой CSV из u-center либо из `GPS`+`GPA` лога); скрипты и README — в `examples/sitl-nav-labs/`",
+   "> - **Шаги:** 1–4 — SITL: параметры, fix 6 и курс, сломанная базовая линия, точность и лог; 5 — записанные данные: тип fix против точности по CSV; затем стол и тележка без пропов: одиночный RTK, своя база, moving baseline, лог-критерии",
+   "> - **Ожидаемый результат:** `GPS2_RAW.fix_type`, `yaw` и `h_acc` по времени; переход в 65535; лог с `GPS.Status` и `XKF3.IYAW`; таблица «тип fix → hAcc mean/p95», доля fixed, время до fixed, худший возраст поправок; на железе — времена деградации при обрыве NTRIP и курс против разметки",
+   "> - **Критерии зачёта:** в SITL `GPS2_RAW.fix_type = 6` и `yaw` ±1° от курса дома, показан переход в 65535; на железе fix 6 с `h_acc` ≤ 30 мм, курс в пределах 2° от разметки и 3° от компаса; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** fix застрял на 5 — база далеко, нет 1230 или антенна без ground plane; `GPS2_RAW.yaw = 65535` — длина линии по `GPSx_POS` расходится с измеренной > 20 %; курс отличается от компаса на 90° или 180° — перепутаны знаки `GPS1_POS_Y`/`GPS2_POS_Y`",
+   "> - **Безопасность:** пропы сняты на всех шагах — курс и RTK проверяются на столе и тележке, полёт не нужен"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** set up GPS-for-yaw (moving baseline) in SITL, see the failure with a broken baseline, analyse fix type against accuracy on a rover log, and on hardware check RTK, your own base and GPS heading",
+   "> - **Equipment and software:** ArduCopter 4.6.3 SITL (`copter-gps-for-yaw.parm`), pymavlink, `rtk_mb_lab.py`, `rtk_mb_lab2.py`, `rtk_fixlog.py`; for hardware — two ZED-F9P, two antennas with ground planes on a bar, an autopilot, Mission Planner, 4G for NTRIP",
+   "> - **Input data:** `Tools/autotest/default_params/copter-gps-for-yaw.parm`; `rtk_fixlog.csv` (or your own CSV from u-center or from a `GPS`+`GPA` log); scripts and README in `examples/sitl-nav-labs/`",
+   "> - **Steps:** 1–4 — SITL: parameters, fix 6 and heading, broken baseline, accuracy and log; 5 — recorded data: fix type against accuracy from the CSV; then bench and cart without props: single RTK, own base, moving baseline, log criteria",
+   "> - **Expected result:** `GPS2_RAW.fix_type`, `yaw` and `h_acc` over time; the switch to 65535; a log with `GPS.Status` and `XKF3.IYAW`; a \"fix type → hAcc mean/p95\" table, fixed share, time to fixed, worst correction age; on hardware — degradation times on NTRIP loss and heading against the markings",
+   "> - **Pass criteria:** in SITL `GPS2_RAW.fix_type = 6` and `yaw` within ±1° of the home heading, the switch to 65535 shown; on hardware fix 6 with `h_acc` ≤ 30 mm, heading within 2° of the markings and 3° of the compass; in full in the self-check at the end",
+   "> - **Typical errors:** fix stuck at 5 — base too far, no 1230 or antenna without a ground plane; `GPS2_RAW.yaw = 65535` — baseline length from `GPSx_POS` differs from the measured one by > 20 %; heading differs from the compass by 90° or 180° — `GPS1_POS_Y`/`GPS2_POS_Y` signs swapped",
+   "> - **Safety:** props off on every step — heading and RTK are checked on a bench and a cart, no flight is needed"
+  ]
+ },
+ "nav-terrain": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** пролететь в SITL миссию над горой по базе рельефа и по дальномеру, найти минимум высоты на подъёме, воспроизвести удар RTL о склон и terrain failsafe, а на железе — подготовить тайлы, дальномер и первый полёт над склоном",
+   "> - **Оборудование и ПО:** ArduCopter Copter-4.6.3 SITL, MAVProxy (`module load terrain`) или Mission Planner, тайлы SRTM, `plot_agl.py` (pymavlink, matplotlib); для железа — аппарат с дальномером (пример — TFmini-S), рулетка",
+   "> - **Исходные данные:** миссия из теории: `NAV_TAKEOFF` 40 м, три `NAV_WAYPOINT` во frame 10 и `NAV_RETURN_TO_LAUNCH`; дом у горы Маджура; для железа — своя миссия и тайлы",
+   "> - **Шаги:** 1–4 — SITL: арм без данных рельефа, миссия по базе, та же миссия с дальномером, потеря дальномера; затем железо: тайлы дома, дальномер на стенде без пропов, первый полёт в Loiter над склоном",
+   "> - **Ожидаемый результат:** число блоков и время загрузки; три лога (база, дальномер, потеря дальномера); график истинной AGL с минимумом на подъёме; подобранный `RTL_ALT_M`; на железе — таблица дальномера против рулетки и лог Loiter над склоном",
+   "> - **Критерии зачёта:** минимум на подъёме близок к прогону (около 24 м по базе, около 20 м с дальномером); удар RTL воспроизведён и исправлен `RTL_ALT_M`; на железе ошибка дальномера ≤ 3 %, `SAlt` в ±2 м от `DSAlt`; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** `PreArm: waiting for terrain data` и `pending` не уменьшается — GCS без интернета или не тот `TERRAIN_SPACING`; дизарм сразу после арма — дальномер на земле ниже `RNGFND1_MIN`; RTL в гребень — `RTL_ALT_TYPE = 0` и `RTL_ALT_M` ниже гребня",
+   "> - **Безопасность:** дальномер на стенде — пропы сняты; первый полёт с наблюдателем, никого ближе 15 м (7″ и крупнее — 30 м), не быстрее 3 м/с; AltHold и возврат, если `SAlt` расходится с глазомером больше 5 м, статус дальномера не 4 дольше 2 с или любой `Failsafe`"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** fly a SITL mission over a mountain using the terrain database and the rangefinder, find the minimum height on the climb, reproduce the RTL hitting the slope and a terrain failsafe; on hardware prepare tiles, the rangefinder and a first flight over a slope",
+   "> - **Equipment and software:** ArduCopter Copter-4.6.3 SITL, MAVProxy (`module load terrain`) or Mission Planner, SRTM tiles, `plot_agl.py` (pymavlink, matplotlib); for hardware — a vehicle with a rangefinder (example — TFmini-S), a tape measure",
+   "> - **Input data:** the theory mission: `NAV_TAKEOFF` 40 m, three `NAV_WAYPOINT` in frame 10 and `NAV_RETURN_TO_LAUNCH`; home at Mount Majura; for hardware — your own mission and tiles",
+   "> - **Steps:** 1–4 — SITL: arming without terrain data, mission on the database, the same mission with the rangefinder, rangefinder loss; then hardware: tiles at home, rangefinder on the bench without props, first Loiter flight over a slope",
+   "> - **Expected result:** block count and load time; three logs (database, rangefinder, rangefinder loss); a true AGL plot with the climb minimum; the chosen `RTL_ALT_M`; on hardware — a rangefinder vs tape table and a Loiter log over the slope",
+   "> - **Pass criteria:** climb minimum close to the run (around 24 m on the database, around 20 m with the rangefinder); the RTL strike reproduced and fixed with `RTL_ALT_M`; on hardware rangefinder error ≤ 3 %, `SAlt` within ±2 m of `DSAlt`; in full in the self-check at the end",
+   "> - **Typical errors:** `PreArm: waiting for terrain data` and `pending` not decreasing — GCS without internet or wrong `TERRAIN_SPACING`; disarm right after arming — rangefinder on the ground below `RNGFND1_MIN`; RTL into the ridge — `RTL_ALT_TYPE = 0` and `RTL_ALT_M` below the ridge",
+   "> - **Safety:** rangefinder on the bench — props off; first flight with an observer, nobody closer than 15 m (30 m for 7″ and larger), no faster than 3 m/s; AltHold and return if `SAlt` is off by more than 5 m, rangefinder status not 4 for over 2 s, or any `Failsafe`"
+  ]
+ },
+ "ctl-guidance": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** подобрать упреждение pure pursuit и L1 для своего аппарата, построить трапециевидный профиль и S-кривую и показать в SITL, как ограничение рывка меняет время и наклон на поворотах",
+   "> - **Оборудование и ПО:** Python 3 (скрипт шага 1 и свой генератор профилей), ArduCopter SITL, логи `ATT`",
+   "> - **Исходные данные:** нет; пример теории (V = 18 м/с, T = 17 с, ζ = 0.75) и пример профилей; крейсерская скорость своего самолёта и квадратная миссия 50×50 м",
+   "> - **Шаги:** 1–3 — расчёт: pure pursuit в симуляции, L1 своего самолёта, генератор трапеции и S-кривой; 4 — SITL: два прогона квадратной миссии с разным ограничением рывка",
+   "> - **Ожидаемый результат:** график перелёта и расстояния до коридора от L (с шумом и без) и выбор L для 10 и 20 м/с; L1 при трёх `NAVL1_PERIOD`; длительности профилей; время прохождения и максимальный наклон в двух прогонах",
+   "> - **Критерии зачёта:** скрипт шага 1 печатает перелёт 3.0 / 1.0 / 0.9 м и коридор с 35 / 35 / 91 м; L1 на примере ≈ 73 м; профили 7.0 с и 7.5 с при рывке не выше 10 м/с³; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** S-кривая получилась 7.0 с, как трапеция, — нет фаз нарастания и спада ускорения; L1 больше половины отрезка — повороты сильно срезаются; аппарат виляет вокруг линии — малое упреждение или шум позиции",
+   "> - **Безопасность:** работа без железа — рисков нет"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** choose the pure pursuit look-ahead and L1 for your vehicle, build a trapezoidal profile and an S-curve, and show in SITL how the jerk limit changes time and tilt in turns",
+   "> - **Equipment and software:** Python 3 (the step 1 script and your profile generator), ArduCopter SITL, `ATT` logs",
+   "> - **Input data:** none; the theory example (V = 18 m/s, T = 17 s, ζ = 0.75) and the profile example; your airplane's cruise speed and a 50×50 m square mission",
+   "> - **Steps:** 1–3 — calculation: pure pursuit in simulation, L1 of your airplane, trapezoid and S-curve generator; 4 — SITL: two runs of the square mission with different jerk limits",
+   "> - **Expected result:** a plot of overshoot and distance to the corridor against L (with and without noise) and L chosen for 10 and 20 m/s; L1 at three `NAVL1_PERIOD` values; profile durations; lap time and maximum tilt in two runs",
+   "> - **Pass criteria:** the step 1 script prints overshoot 3.0 / 1.0 / 0.9 m and corridor from 35 / 35 / 91 m; L1 for the example ≈ 73 m; profiles 7.0 s and 7.5 s with jerk not above 10 m/s³; in full in the self-check at the end",
+   "> - **Typical errors:** the S-curve came out at 7.0 s like the trapezoid — no ramp-up and ramp-down acceleration phases; L1 longer than half a leg — turns are cut heavily; the vehicle weaves around the line — look-ahead too short or position noise",
+   "> - **Safety:** no hardware — no physical risk"
+  ]
+ },
+ "ctl-signals": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** разобрать спектр гироскопа из лога: отделить моторные гармоники от резонанса рамы по eRPM и подобрать фильтры, проверив их численно на сигнале из лога",
+   "> - **Оборудование и ПО:** Python 3 с numpy и scipy (`spectrogram`, `butter`, `iirnotch`, `lfilter`), Blackbox-лог Betaflight 8 кГц с `eRPM`",
+   "> - **Исходные данные:** синтетический сигнал из кода шага 0; свой лог с гироскопом и `eRPM[0..3]`, число полюсов мотора",
+   "> - **Шаги:** 0 — расчёт на синтетике; 1–3 — записанные данные: спектрограмма, гармоники против eRPM, резонанс; 4 — расчёт фильтров и применение к гироскопу из лога",
+   "> - **Ожидаемый результат:** спектрограмма 0–1000 Гц в дБ; точки f₁ в пяти моментах и найденная 2f₁; описание горизонтального пика или запись, что все пики наклонные; АЧХ и групповая задержка; спектр до и после фильтров",
+   "> - **Критерии зачёта:** код шага 0 печатает `peaks (Hz): [179, 218, 500]`; построены АЧХ PT1 100 Гц и notch 250 Гц Q=5, спектр после фильтров ниже исходного вокруг 250 Гц и выше 100 Гц; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** на синтетике пики не там — ошибка в коде, а не в дроне; точки f₁ в стороне от линий в одно и то же число раз — неверное число полюсов или сырое eRPM не умножено на 100; после RPM-фильтра остался пик — это резонанс",
+   "> - **Безопасность:** работа без железа — рисков нет"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** analyse the gyro spectrum from a log: separate motor harmonics from frame resonance using eRPM, and choose filters by checking them numerically on the logged signal",
+   "> - **Equipment and software:** Python 3 with numpy and scipy (`spectrogram`, `butter`, `iirnotch`, `lfilter`), a Betaflight 8 kHz Blackbox log with `eRPM`",
+   "> - **Input data:** the synthetic signal from the step 0 code; your log with gyro and `eRPM[0..3]`, the motor pole count",
+   "> - **Steps:** 0 — calculation on synthetic data; 1–3 — recorded data: spectrogram, harmonics against eRPM, resonance; 4 — filter calculation and applying it to the logged gyro",
+   "> - **Expected result:** a 0–1000 Hz spectrogram in dB; f₁ points at five moments and the 2f₁ found; a description of the horizontal peak or a note that all peaks slope; magnitude response and group delay; spectrum before and after filtering",
+   "> - **Pass criteria:** the step 0 code prints `peaks (Hz): [179, 218, 500]`; the PT1 100 Hz and notch 250 Hz Q=5 responses plotted, the filtered spectrum lower around 250 Hz and above 100 Hz; in full in the self-check at the end",
+   "> - **Typical errors:** peaks in the wrong place on synthetic data — a code bug, not the drone; f₁ points off the lines by the same factor — wrong pole count or raw eRPM not multiplied by 100; a peak left after the RPM filter — that is resonance",
+   "> - **Safety:** no hardware — no physical risk"
+  ]
+ },
+ "ctl-sysid": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** идентифицировать модель первого порядка с задержкой по чирпу в SITL, посчитать по ней запас по фазе и показать, сколько фазы стоит фильтр гироскопа",
+   "> - **Оборудование и ПО:** Python 3 с numpy (код шага 1), ArduCopter SITL, режим SYSID, логи `RATE`, `SIDD`",
+   "> - **Исходные данные:** нет; синтетические данные строит код шага 1; параметры чирпа `SID_F_START_HZ = 1`, `SID_F_STOP_HZ = 30`, `SID_T_REC = 20` — в тексте шага 3",
+   "> - **Шаги:** 1 — расчёт на синтетике; 2 — запас по фазе по модели; 3 — SITL: SYSID по крену и подгонка; 4 — SITL: повтор с `INS_GYRO_FILTER` 10 Гц и сравнение",
+   "> - **Ожидаемый результат:** ошибка оценки T и τ при шуме 0.2 и длительности 5 с; запас по фазе при нескольких Kp и с фильтрами 80 и 40 Гц; K, T, τ из лога SITL до и после изменения фильтра; сдвиг фазы на 20 Гц",
+   "> - **Критерии зачёта:** код шага 1 печатает `K = 1.00, T = 20 мс, τ = 9.0 мс`; после снижения `INS_GYRO_FILTER` с 20 до 10 Гц фаза около 20 Гц ушла на 40–55°; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** входом взят `SIDD.Targ` — получилась оценка «задание → выход», бери `RATE.ROut`; сдвиг около 18° — формула фильтра первого порядка вместо второго; в SYSID не войти — `SID_AXIS = 0` или вход не из STABILIZE",
+   "> - **Безопасность:** работа без железа — рисков нет"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** identify a first-order-plus-delay model from a chirp in SITL, compute its phase margin and show how much phase the gyro filter costs",
+   "> - **Equipment and software:** Python 3 with numpy (the step 1 code), ArduCopter SITL, SYSID mode, `RATE` and `SIDD` logs",
+   "> - **Input data:** none; the step 1 code builds the synthetic data; the chirp parameters `SID_F_START_HZ = 1`, `SID_F_STOP_HZ = 30`, `SID_T_REC = 20` are in the text of step 3",
+   "> - **Steps:** 1 — calculation on synthetic data; 2 — phase margin from the model; 3 — SITL: roll SYSID and fit; 4 — SITL: repeat with `INS_GYRO_FILTER` 10 Hz and compare",
+   "> - **Expected result:** T and τ estimation error at noise 0.2 and 5 s duration; phase margin for several Kp and with 80 and 40 Hz filters; K, T, τ from the SITL log before and after the filter change; phase shift at 20 Hz",
+   "> - **Pass criteria:** the step 1 code prints `K = 1.00, T = 20 ms, τ = 9.0 ms`; after lowering `INS_GYRO_FILTER` from 20 to 10 Hz the phase near 20 Hz dropped by 40–55°; in full in the self-check at the end",
+   "> - **Typical errors:** `SIDD.Targ` used as input — a \"setpoint → output\" estimate, take `RATE.ROut`; a shift of about 18° — first-order filter formula instead of second-order; SYSID mode will not engage — `SID_AXIS = 0` or not entered from STABILIZE",
+   "> - **Safety:** no hardware — no physical risk"
+  ]
+ },
+ "ctl-theory": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** связать задержку, демпфирование ζ и полосы каскада с поведением регулятора: в симуляторе, по логу и в SITL",
+   "> - **Оборудование и ПО:** интерактивный симулятор PID из модуля «PID-регулятор в Betaflight», Python (`data-python` → `step_metrics`), ArduPilot SITL; для шага 3 — свой аппарат и логи до/после изменения D",
+   "> - **Исходные данные:** нет; свой лог для шагов 2–3; числа для самопроверки — в тексте",
+   "> - **Шаги:** 1 — симулятор: предел P при задержках 2 и 5 мс; 2–3 — записанные данные: ζ и ωₙ по логу, bounce-back до/после +20 % D (при желании полёт); 4 — SITL: `ATC_ANG_RLL_P` 15",
+   "> - **Ожидаемый результат:** P_max и частота при двух задержках; таблица по осям — перелёт, t_s, ζ, ωₙ; медиана bounce-back и шум моторов до и после изменения D; частота раскачки по `ATT`; записи на одну страницу",
+   "> - **Критерии зачёта:** при 5 мс P_max и частота ниже, чем при 2 мс; формулы дают ζ ≈ 0.59 при перелёте 10 % и ωₙ ≈ 167 рад/с при t_s = 40 мс и ζ = 0.6; частота раскачки снята по `ATT`; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** при 5 мс P_max не ниже, чем при 2 мс, — P_max снят не по началу незатухающих колебаний; ζ ниже 0.4, а в записях «ось в порядке» — такой отклик звенит; медленные колебания 0.5–3 Гц — внешний контур быстрее допустимого",
+   "> - **Безопасность:** симулятор и SITL — без железа; если летаешь сам для шага 3 — висение 30 с на 2–3 м, никого ближе 15 м (7″ и крупнее — 30 м), проверка нагрева моторов перед резкими манёврами, посадка при раскачке или новом звуке мотора"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** relate delay, damping ζ and cascade bandwidths to controller behaviour: in the simulator, from a log and in SITL",
+   "> - **Equipment and software:** the interactive PID simulator from the PID Controller in Betaflight module, Python (`data-python` → `step_metrics`), ArduPilot SITL; for step 3 — your vehicle and logs before/after a D change",
+   "> - **Input data:** none; your log for steps 2–3; the self-check numbers are in the text",
+   "> - **Steps:** 1 — simulator: P limit at 2 and 5 ms delay; 2–3 — recorded data: ζ and ωₙ from the log, bounce-back before/after +20 % D (optional flight); 4 — SITL: `ATC_ANG_RLL_P` 15",
+   "> - **Expected result:** P_max and frequency at two delays; a per-axis table — overshoot, t_s, ζ, ωₙ; median bounce-back and motor noise before and after the D change; oscillation frequency from `ATT`; notes on one page",
+   "> - **Pass criteria:** at 5 ms P_max and frequency are lower than at 2 ms; the formulas give ζ ≈ 0.59 at 10 % overshoot and ωₙ ≈ 167 rad/s at t_s = 40 ms and ζ = 0.6; oscillation frequency taken from `ATT`; in full in the self-check at the end",
+   "> - **Typical errors:** P_max at 5 ms not lower than at 2 ms — P_max not taken at the onset of sustained oscillation; ζ below 0.4 but the notes say \"axis fine\" — such a response rings; slow 0.5–3 Hz oscillation — the outer loop faster than allowed",
+   "> - **Safety:** simulator and SITL — no hardware; if you fly step 3 yourself — a 30 s hover at 2–3 m, nobody closer than 15 m (30 m for 7″ and larger), check motor heat before sharp manoeuvres, land on oscillation or a new motor sound"
+  ]
+ },
+ "data-python": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** собрать на Python и pandas 3 инструмент разбора логов — частоты сообщений, ступеньки, bounce-back, спектр — и проверить его на синтетике и логе SITL с заранее известными ответами",
+   "> - **Оборудование и ПО:** Python 3.13 с pandas, numpy, scipy, pymavlink (`make_log.py`, `uavlog.py`), ArduCopter 4.7.2 SITL; для железа — Betaflight с Blackbox (`blackbox_decode`) или ArduPilot",
+   "> - **Исходные данные:** синтетический синус 210 Гц; лог SITL, который генерирует `make_log.py` (вибрация 165 Гц, двенадцать ступенек по крену в ACRO); для железа — свой лог висения и ступенек",
+   "> - **Шаги:** 1 — расчёт на синтетике; 2 — SITL: генерация лога; 3 — записанные данные: чтение и метрики; 4 — pandas 3: Copy-on-Write; 5 — свой пакет `uavlog.py`; затем железо: лог висения и ступенек на поле",
+   "> - **Ожидаемый результат:** пик синтетики при верной и заниженной `fs`; частоты сообщений; таблица из 12 ступенек с медианами; bounce-back; пик батч-спектра при двух `nperseg`; пакет `uavlog.py` с `requirements.txt`",
+   "> - **Критерии зачёта:** пик 210 Гц и 105 Гц; `rate_stats` 400 ± 1 Гц для `IMU` и `RATE`, 10 ± 0.1 Гц для `ATT`; 12 ступенек, нарастание 129 ± 10 мс, установление 204 ± 15 мс; bounce-back 1.5–2.5 %; пик 165 ± 2 Гц; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** таблица ступенек пустая — порог на производной setpoint; bounce-back 15–20 % — окно залезло на следующую ступеньку; пики сдвинуты в одно число раз — `fs` из настроек, а не из меток; скорости в CSV Betaflight в 10 раз больше — `blackbox_high_resolution`",
+   "> - **Безопасность:** на железе пропеллеры снимаются для любой работы на столе и ставятся только перед полётом; на поле никого ближе 15 м (7″ и крупнее — 30 м), резкие движения по крену — на 5 м и выше; новая вибрация или звук мотора — посадка"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** build a Python and pandas 3 log-analysis tool — message rates, steps, bounce-back, spectrum — and check it on synthetic data and a SITL log with known answers",
+   "> - **Equipment and software:** Python 3.13 with pandas, numpy, scipy, pymavlink (`make_log.py`, `uavlog.py`), ArduCopter 4.7.2 SITL; for hardware — Betaflight with Blackbox (`blackbox_decode`) or ArduPilot",
+   "> - **Input data:** a synthetic 210 Hz sine; the SITL log generated by `make_log.py` (165 Hz vibration, twelve roll steps in ACRO); for hardware — your own hover and step log",
+   "> - **Steps:** 1 — calculation on synthetic data; 2 — SITL: log generation; 3 — recorded data: reading and metrics; 4 — pandas 3: Copy-on-Write; 5 — your own `uavlog.py` package; then hardware: a hover and step log in the field",
+   "> - **Expected result:** the synthetic peak with the correct and halved `fs`; message rates; a 12-step table with medians; bounce-back; the batch spectrum peak at two `nperseg`; the `uavlog.py` package with `requirements.txt`",
+   "> - **Pass criteria:** peak at 210 Hz and 105 Hz; `rate_stats` 400 ± 1 Hz for `IMU` and `RATE`, 10 ± 0.1 Hz for `ATT`; 12 steps, rise 129 ± 10 ms, settling 204 ± 15 ms; bounce-back 1.5–2.5 %; peak at 165 ± 2 Hz; in full in the self-check at the end",
+   "> - **Typical errors:** empty step table — threshold on the setpoint derivative; bounce-back 15–20 % — the window ran into the next step; all peaks off by one factor — `fs` from settings instead of timestamps; Betaflight CSV rates 10 times too high — `blackbox_high_resolution`",
+   "> - **Safety:** on hardware props come off for any bench work and go on only before the flight; in the field nobody closer than 15 m (30 m for 7″ and larger), sharp roll inputs at 5 m and above; new vibration or motor sound — land"
+  ]
+ },
+ "tools-gazebo": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** запустить ArduPilot SITL с Gazebo Harmonic, построить свой мир со столбом, вывести камеру в ROS 2 и написать сценарные pytest-тесты, которые сами отвечают pass/fail",
+   "> - **Оборудование и ПО:** Gazebo Harmonic, `ardupilot_gazebo`, ArduPilot SITL (`-f gazebo-iris --model JSON`), MAVProxy, ROS 2 (`ros_gz_bridge`, `rqt_image_view`), pytest",
+   "> - **Исходные данные:** нет; мир `iris_runway.sdf`, столб из теории, `gimbal.sdf`; каркас pytest-сценария — в коде шага 4",
+   "> - **Шаги:** 1–2 — SITL: Iris в Gazebo, свой мир со столбом и миссия; 3 — SITL: камера в ROS 2; 4 — SITL без графики: сценарные тесты взлёт–удержание–посадка и геозона",
+   "> - **Ожидаемый результат:** RTF при висении; мир со столбом и перенесённая точка; частота кадров по `ros2 topic hz` и разрешение; время прогона каждого теста",
+   "> - **Критерии зачёта:** Iris взлетает на 10 м; маршрут проходит в 3 м от столба; оба теста проходят без графики (выше 9 м и держит 10 ± 1 м; геозона 50 м — уход в действие геозоны); полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** аппарат «висит» на земле — не выставлен `GZ_SIM_SYSTEM_PLUGIN_PATH` или SITL не с моделью `JSON`; RTF заметно ниже 1 — рендеринг в окне или камеры на слабой машине; топика изображения в ROS 2 нет — неверное имя или тип, сверь с `gz topic -l`",
+   "> - **Безопасность:** работа без железа — рисков нет"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** run ArduPilot SITL with Gazebo Harmonic, build your own world with a pole, bring a camera into ROS 2 and write pytest scenario tests that decide pass/fail on their own",
+   "> - **Equipment and software:** Gazebo Harmonic, `ardupilot_gazebo`, ArduPilot SITL (`-f gazebo-iris --model JSON`), MAVProxy, ROS 2 (`ros_gz_bridge`, `rqt_image_view`), pytest",
+   "> - **Input data:** none; the `iris_runway.sdf` world, the pole from the theory, `gimbal.sdf`; the pytest scenario skeleton is in the step 4 code",
+   "> - **Steps:** 1–2 — SITL: Iris in Gazebo, your world with a pole and a mission; 3 — SITL: camera in ROS 2; 4 — headless SITL: takeoff–hold–land and geofence scenario tests",
+   "> - **Expected result:** RTF in hover; the pole world and the moved waypoint; frame rate from `ros2 topic hz` and resolution; the run time of each test",
+   "> - **Pass criteria:** Iris takes off to 10 m; the route passes 3 m from the pole; both tests pass headless (above 9 m and holds 10 ± 1 m; 50 m geofence — goes to the fence action); in full in the self-check at the end",
+   "> - **Typical errors:** the vehicle sits on the ground — `GZ_SIM_SYSTEM_PLUGIN_PATH` not set or SITL not started with the `JSON` model; RTF well below 1 — rendering in a window or cameras on a weak machine; no image topic in ROS 2 — wrong name or type, check `gz topic -l`",
+   "> - **Safety:** no hardware — no physical risk"
+  ]
+ },
+ "tools-overview": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** поставить рабочий стек инструментов и вести конфиг аппарата как код: сохранить, закоммитить, изменить один параметр и увидеть ровно эту строку в `git diff`",
+   "> - **Оборудование и ПО:** Betaflight App, Mission Planner или QGroundControl; Python 3 в venv (pymavlink, MAVProxy, orangebox и др.), git, терминал последовательного порта, ArduCopter 4.7.2 SITL и `tools_lab.py`",
+   "> - **Исходные данные:** нет; репозиторий `drones/` по структуре из теории; для своего аппарата — его `diff all` или `.param`",
+   "> - **Шаги:** списки «Минимальная установка» и «Первый коммит»; затем SITL-прогон `tools_lab.py` (стек, `.param`, git) и итоговая «Лабораторная» — два дифа своего аппарата с разницей в один параметр",
+   "> - **Ожидаемый результат:** версии стека; файл `.param` SITL и `git diff`; конфиг своего аппарата с датой и платой в имени; `git log --oneline` с двумя коммитами и описанием «зачем»",
+   "> - **Критерии зачёта:** сохранено 1370 ± 50 параметров; `RTL_ALT` дал «no answer», `RTL_ALT_M` — «ack 30»; `git diff` — ровно `-RTL_ALT_M,15` / `+RTL_ALT_M,30`; у своего аппарата `git diff` показывает ровно одну изменённую строку; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** в разнице сотни строк — сохранён `dump` вместо `diff all`; в SITL-диффе `INS_GYROFFS_*`, `BARO*_GND_PRESS` — базовый файл снят до конца калибровок, подожди 60 с; нет строки RTL — записан `RTL_ALT` вместо `RTL_ALT_M`",
+   "> - **Безопасность:** SITL и работа с конфигом по USB — физических рисков нет"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** install a working tool stack and keep the vehicle config as code: save, commit, change one parameter and see exactly that line in `git diff`",
+   "> - **Equipment and software:** Betaflight App, Mission Planner or QGroundControl; Python 3 in a venv (pymavlink, MAVProxy, orangebox and others), git, a serial terminal, ArduCopter 4.7.2 SITL and `tools_lab.py`",
+   "> - **Input data:** none; a `drones/` repository with the layout from the theory; for your vehicle — its `diff all` or `.param`",
+   "> - **Steps:** the \"Minimal installation\" and \"First commit\" lists; then the SITL run of `tools_lab.py` (stack, `.param`, git) and the final \"Lab\" — two diffs of your vehicle differing in one parameter",
+   "> - **Expected result:** stack versions; the SITL `.param` file and `git diff`; your vehicle's config with date and board in the name; `git log --oneline` with two commits and a \"why\" message",
+   "> - **Pass criteria:** 1370 ± 50 parameters saved; `RTL_ALT` gave \"no answer\", `RTL_ALT_M` — \"ack 30\"; `git diff` is exactly `-RTL_ALT_M,15` / `+RTL_ALT_M,30`; for your vehicle `git diff` shows exactly one changed line; in full in the self-check at the end",
+   "> - **Typical errors:** hundreds of lines in the diff — `dump` saved instead of `diff all`; `INS_GYROFFS_*`, `BARO*_GND_PRESS` in the SITL diff — baseline taken before boot calibration ended, wait 60 s; no RTL line — `RTL_ALT` written instead of `RTL_ALT_M`",
+   "> - **Safety:** SITL and config work over USB — no physical risk"
+  ]
+ },
+ "math-linalg-rot": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** написать свою библиотеку поворотов (матрицы, углы Эйлера, кватернионы), проверить её автотестом и на ней показать гравитацию в осях борта, некоммутативность поворотов и интегрирование гироскопа",
+   "> - **Оборудование и ПО:** Python 3 (`math` и списки или `numpy`), свой модуль `rot.py` и автотест из шага 1",
+   "> - **Исходные данные:** нет; углы шага 2 (roll = 20°, pitch = −10°, yaw = 135°) и ω(t) = (0, 0, 1 рад/с) для шага 4 — в тексте",
+   "> - **Шаги:** 1–4 — расчёт: библиотека `rot.py` с автотестом, гравитация в осях FRD, некоммутативность на 90° и 1°, интегрирование гироскопа с шагом 1 мс и 50 мс",
+   "> - **Ожидаемый результат:** `rot.py` из 14 функций; показания акселерометра в FRD и объяснение, почему yaw не влияет; оба результата поворотов и их разница для 1°; кватернион через 2π с и норма |q| с нормировкой и без",
+   "> - **Критерии зачёта:** автотест проходит тысячу раз на случайных углах; акселерометр ≈ (−1.70, −3.30, −9.08) м/с²; для 1° разница около 3·10⁻⁴; при 1 мс кватернион приходит к (−1, 0, 0, 0); полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** ответ шага 2 меняется с yaw — применена R_nb вместо R_nbᵀ; поворот «почти правильный, но зеркальный» — перепутан порядок (w, x, y, z) и (x, y, z, w); |q| растёт — кватернион не нормируется",
+   "> - **Безопасность:** работа без железа — рисков нет"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** write your own rotation library (matrices, Euler angles, quaternions), check it with an auto-test and use it to show gravity in body axes, non-commuting rotations and gyro integration",
+   "> - **Equipment and software:** Python 3 (`math` and lists or `numpy`), your own `rot.py` module and the step 1 auto-test",
+   "> - **Input data:** none; the step 2 angles (roll = 20°, pitch = −10°, yaw = 135°) and ω(t) = (0, 0, 1 rad/s) for step 4 are in the text",
+   "> - **Steps:** 1–4 — calculation: the `rot.py` library with an auto-test, gravity in FRD axes, non-commutativity at 90° and 1°, gyro integration with 1 ms and 50 ms steps",
+   "> - **Expected result:** `rot.py` with 14 functions; accelerometer readings in FRD and why yaw does not matter; both rotation results and their difference at 1°; the quaternion after 2π s and the norm |q| with and without normalisation",
+   "> - **Pass criteria:** the auto-test passes a thousand times on random angles; accelerometer ≈ (−1.70, −3.30, −9.08) m/s²; difference about 3·10⁻⁴ at 1°; at 1 ms the quaternion arrives at (−1, 0, 0, 0); in full in the self-check at the end",
+   "> - **Typical errors:** the step 2 answer changes with yaw — R_nb used instead of R_nbᵀ; rotation \"almost right but mirrored\" — order (w, x, y, z) mixed with (x, y, z, w); |q| grows — the quaternion is not normalised",
+   "> - **Safety:** no hardware — no physical risk"
+  ]
+ },
+ "math-ode-dyn": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** построить численную модель одной оси с мотором, PID и задержкой, найти по ней предел усиления и звон D-term, измерить τ мотора по логу и сравнить способы дискретизации PT1-фильтра",
+   "> - **Оборудование и ПО:** Python 3 с numpy (`sim_axis` и `ring` из шага 1), при желании `scipy.optimize.brentq`; Blackbox-лог Betaflight или `RCOU`/`ESC` ArduPilot с eRPM-телеметрией",
+   "> - **Исходные данные:** нет; параметры модели по умолчанию (τ_m = 0.02, J = 1, b = 0.2, T_s = 1/2000) — в коде шага 1; для шага 2 — свой лог с резким движением стика или τ_m = 0.02",
+   "> - **Шаги:** 1 — расчёт: отклик на скачок без задержки и поиск границы с задержкой 5 мс; 2 — записанные данные: τ мотора из лога и звон D-term в модели; 3 — расчёт: PT1 100 Гц тремя способами при трёх шагах",
+   "> - **Ожидаемый результат:** графики шагов 1 и 3; граничное kp и частота при `delay` 0.002, 0.005, 0.010; τ_m из лога и два kd (заметный и незатухающий звон); таблица амплитуд и фаз дискретных фильтров",
+   "> - **Критерии зачёта:** граница при 5 мс kp ≈ 209 ± 2 и частота 96–97 рад/с сошлись с расчётом по фазе −180°; для τ_m = 0.02 kd ≈ 4.3 ± 0.2 и kd ≈ 5.8 ± 0.1; шаг 3 — ±0.002 по амплитуде и ±0.1° по фазе; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** модель неустойчива вопреки аналитике — шаг интегрирования велик (нужно T_s ≤ τ/10); граничное kp ищется без `delay` — его там нет; τ_m вне диапазона — 63 % отсчитаны не от установившегося значения; нулевая амплитуда — сигнал на f_s/2",
+   "> - **Безопасность:** работа без железа — рисков нет"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** build a numerical single-axis model with motor, PID and delay, find the gain limit and D-term ringing with it, measure the motor τ from a log and compare discretisations of a PT1 filter",
+   "> - **Equipment and software:** Python 3 with numpy (`sim_axis` and `ring` from step 1), optionally `scipy.optimize.brentq`; a Betaflight Blackbox log or ArduPilot `RCOU`/`ESC` with eRPM telemetry",
+   "> - **Input data:** none; the default model parameters (τ_m = 0.02, J = 1, b = 0.2, T_s = 1/2000) are in the step 1 code; for step 2 — your own log with a sharp stick move, or τ_m = 0.02",
+   "> - **Steps:** 1 — calculation: step response without delay and the limit search with a 5 ms delay; 2 — recorded data: motor τ from the log and D-term ringing in the model; 3 — calculation: a 100 Hz PT1 three ways at three step sizes",
+   "> - **Expected result:** plots for steps 1 and 3; the limiting kp and frequency for `delay` 0.002, 0.005, 0.010; τ_m from the log and two kd (noticeable and sustained ringing); a table of amplitudes and phases of the discrete filters",
+   "> - **Pass criteria:** the 5 ms limit kp ≈ 209 ± 2 and frequency 96–97 rad/s match the −180° phase calculation; for τ_m = 0.02 kd ≈ 4.3 ± 0.2 and kd ≈ 5.8 ± 0.1; step 3 within ±0.002 in amplitude and ±0.1° in phase; in full in the self-check at the end",
+   "> - **Typical errors:** the model is unstable against the analysis — integration step too large (T_s ≤ τ/10 needed); limiting kp searched without `delay` — there is none; τ_m out of range — 63 % not measured from the steady value; near-zero amplitude — signal at f_s/2",
+   "> - **Safety:** no hardware — no physical risk"
+  ]
+ },
+ "math-prob-est": {
+  "ru": [
+   "> **Паспорт лабораторной**",
+   "> - **Цель:** составить паспорт шума гироскопа по записи в покое и Allan deviation, вручную слить два измерения высоты с воротами 3σ и проверить поворот ковариационного эллипса",
+   "> - **Оборудование и ПО:** Python 3 с numpy (код Allan deviation из шага 2); полётник с записью IMU (ArduPilot `IMU`/`GYR`, PX4 `sensor_gyro` или Blackbox)",
+   "> - **Исходные данные:** запись IMU в покое 10–30 минут; числа шага 3 (101.3 м с σ = 0.5 м, 100.2 м с σ = 0.1 м) и P = [[4, 2.4], [2.4, 2.25]] для шага 4",
+   "> - **Шаги:** 1 — записанные данные: паспорт гироскопа; 2 — расчёт Allan deviation по записи; 3–4 — бумага и расчёт: слияние двух измерений, эллипс ковариации и его поворот",
+   "> - **Ожидаемый результат:** bias, σ и гистограммы по осям; график Allan deviation с ARW и bias instability, ARW в рад/с/√Гц против паспорта чипа; оценка слияния и её σ; облако с эллипсом 2σ и выборочная ковариация после поворота",
+   "> - **Критерии зачёта:** доля отсчётов за ±3σ близка к 0.3 %; ARW найден при τ = 1 с и сравнён с паспортом; слияние ≈ 100.24 м и σ ≈ 0.098 м; ковариация повёрнутого облака совпала с R·P·Rᵀ; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** доля за ±3σ заметно больше 0.3 % — датчик не был в покое или шёл дрейф; Allan deviation без плато и растёт на больших τ — температурный дрейф, прогрейте датчик 10 минут",
+   "> - **Безопасность:** запись IMU — на столе в покое, без арма; физических рисков нет"
+  ],
+  "en": [
+   "> **Lab card**",
+   "> - **Goal:** build a gyro noise passport from a rest recording and Allan deviation, fuse two altitude measurements by hand with a 3σ gate and check the rotation of a covariance ellipse",
+   "> - **Equipment and software:** Python 3 with numpy (the Allan deviation code from step 2); a flight controller recording IMU (ArduPilot `IMU`/`GYR`, PX4 `sensor_gyro` or Blackbox)",
+   "> - **Input data:** a 10–30 minute IMU recording at rest; the step 3 numbers (101.3 m with σ = 0.5 m, 100.2 m with σ = 0.1 m) and P = [[4, 2.4], [2.4, 2.25]] for step 4",
+   "> - **Steps:** 1 — recorded data: gyro passport; 2 — Allan deviation from the recording; 3–4 — paper and calculation: fusing two measurements, the covariance ellipse and its rotation",
+   "> - **Expected result:** bias, σ and histograms per axis; an Allan deviation plot with ARW and bias instability, ARW in rad/s/√Hz against the chip datasheet; the fused estimate and its σ; the cloud with the 2σ ellipse and the sample covariance after rotation",
+   "> - **Pass criteria:** share of samples beyond ±3σ close to 0.3 %; ARW found at τ = 1 s and compared with the datasheet; fusion ≈ 100.24 m and σ ≈ 0.098 m; rotated-cloud covariance matches R·P·Rᵀ; in full in the self-check at the end",
+   "> - **Typical errors:** share beyond ±3σ well above 0.3 % — the sensor was not at rest or drifted; Allan deviation with no plateau and rising at large τ — temperature drift, warm the sensor up for 10 minutes",
+   "> - **Safety:** IMU recording on a bench at rest, not armed; no physical risk"
+  ]
+ }
+}

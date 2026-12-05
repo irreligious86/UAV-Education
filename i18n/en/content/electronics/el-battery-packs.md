@@ -18,7 +18,7 @@ related:
 next:
   - el-measure
 source: content/electronics/el-battery-packs.md
-source_hash: c8b3009374f1
+source_hash: c1f34eae291d
 ---
 
 ## summary
@@ -86,6 +86,16 @@ The charger shows IR per cell: a new 21700 is ≈ 15–25 mΩ; a rise to 50+ is 
 - **If you get this wrong:** a BMS with discharge protection left on a flight pack → a cutoff in the air; the log ends without a disarm event (tree 6 in `diag-troubleshooting`). P chosen "just enough" for the datasheet current → under load the sag "loses" almost a cell, and the low-voltage warning arrives earlier than the calculated time (`f-power`).
 
 ## practice
+> **Lab card**
+> - **Goal:** choose the chemistry and compute the S/P of a pack for your own vehicle, design the welding and confirm the calculation with a capacity, sag and temperature test
+> - **Equipment and software:** a current log of your vehicle, the cell datasheet, a multimeter, a balance charger, a discharger with voltage cut-off or a resistor, a thermometer; for building — a spot welder, nickel strip, XT60/XT90, a fuse
+> - **Input data:** average hover/cruise current from the log, desired time and mass; the cell datasheet (capacity, continuous current, IR); for checking the formulas — the worked 6S4P of P42A
+> - **Steps:** 1–2 — calculation (chemistry by C-rate, S/P with 40% margin); 3 — welding design on paper, building optional; 4 — bench: charge, discharge to 3.0 V/cell or a flight with a current log, sag, temperature
+> - **Expected result:** pack R, sag, heat, mass and Wh/kg compared with LiPo; the welding layout; group voltages, real capacity (integral of I·dt), R = ΔU/I, temperature after discharge
+> - **Pass criteria:** capacity ≥ 90 % of rated × P, temperature ≤ 45 °C, measured R = ΔU/I not above the calculated value including the strip; in full in the self-check reference at the end
+> - **Typical errors:** R computed without dividing by P (150 mΩ instead of 38); P taken right at the rated current without the 0.6 factor; one group always lower — weak cell or bad weld; heavy sag — too few P or thin strip
+> - **Safety:** charge supervised, in a fireproof bag or box on a non-flammable surface; stop the discharge above 60 °C or on smell, hissing or swelling; welding — insulators, glasses, sand, a bucket of water; flight — nobody closer than 15 m (30 m for 7″ and larger)
+
 ### Step 1. Choose the chemistry for the job
 For your aircraft: average hover/cruise current from the log, the desired flight time, the mass. Calculate the C rate for the LiPo and Li-Ion candidates (for LiPo: capacity from the average current and R_cell ≤ 0.5 / I_peak, `f-power`). If the average current is ≤ 1.5C on Li-Ion, go on with Li-Ion.
 

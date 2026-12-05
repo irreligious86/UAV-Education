@@ -21,7 +21,7 @@ related:
 next:
   - ap-plane-tuning
 source: content/design/aero-stability.md
-source_hash: ea833014479e
+source_hash: 2dc4650d9b68
 ---
 
 ## summary
@@ -79,6 +79,16 @@ The drag polar: C_D = C_D0 + k·C_L², k = 1/(π·e·AR). C_D0 is the parasite d
 - **If you get it wrong here:** an aft CG → pitch overshoot, AUTOTUNE produces small gains; people look for the cause in the PID, but it is in the balance (`ap-plane-tuning`). A forward CG → constant up elevator, the pitch integrator consistently above zero, more trim drag and consumption; visible in the log in `PIDP` (`ap-plane-tuning`).
 
 ## practice
+> **Lab card**
+> - **Goal:** compute the neutral point, CG and static margin of an airplane or flying wing, build the drag polar and confirm it with balancing, a dive test and a glide test
+> - **Equipment and software:** Python 3 (`aero_stability.py`); for hardware — your airplane (example — Skywalker 1830) in full flying trim, scales, a balancing stand, ArduPilot (FBWA, `CTUN`, `BARO`, `PIDP`, `RCOU` logs) or INAV with Blackbox
+> - **Input data:** Skywalker 1830 manual data (span 1830 mm, area 41.06 dm², CG 90–100 mm) and the step 1 assumptions; measured S_h and l_h of your airframe
+> - **Steps:** 1–3 — calculation: data, script, reading the result; then hardware: balancing and control surfaces without the propeller, in the field — first flight in FBWA, dive test, glide test, cruise log
+> - **Expected result:** MAC, V_h, NP, CG at 10 % margin, (L/D)max, V_md, V_mp, V_s; justified `AIRSPEED_MIN` and `AIRSPEED_CRUISE`; final CG and mass; L/D from the glide test and recomputed C_D0; mean `PIDP.I` in cruise
+> - **Pass criteria:** for the example NP at 115 mm with V_h = 0.6, margin 11 % at 90 mm and 6.6 % at 100 mm, (L/D)max = 11.3 at 10.8 m/s; your margin within 5–15 %; CG ±3 mm of the computed point; in full in the self-check at the end
+> - **Typical errors:** CG behind the neutral point — the nose pitches up and the airplane stalls; nose-heavy (SM > 20 %) — constant up elevator needed; a flying wing balanced at a quarter of the root chord; `SERVO_AUTO_TRIM` masks the CG
+> - **Safety:** propeller off for all balancing and control checks, fitted only in the field; nobody closer than 30 m to the launch point and path; arm only in the thrower's hand; if it does not hold level after launch — throttle to zero and land straight ahead
+
 ### Step 1. The worked example data
 The Skywalker 1830 (2015 version) is a popular conventional FPV platform. From the manufacturer's manual: span 1830 mm, wing area 41.06 dm², flying weight 2500–3000 g, CG 90–100 mm behind the wing leading edge. The wing is almost rectangular, so MAC ≈ S/b. The manufacturer does not give the tail dimensions, so the script builds a table over V_h, and later you plug in your own measurement. The tail aspect ratio is taken as 4, η = 0.9. For the polar the inputs are a mass of 2.7 kg (the middle of the range), e = 0.80, C_Lmax = 1.2 and C_D0 = 0.040. This is an estimate that the glide test in step 4 will refine.
 

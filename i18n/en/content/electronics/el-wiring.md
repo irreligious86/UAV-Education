@@ -16,7 +16,7 @@ related:
 next:
   - el-emi
 source: content/electronics/el-wiring.md
-source_hash: d002fe6395cc
+source_hash: aefe85caaba6
 ---
 
 ## summary
@@ -102,6 +102,16 @@ Propellers go on only after row 9 and before the first hover. Record every check
 - **If you get this wrong:** a cold joint on a phase → the motor twitches and will not start, or fails in flight (tree 2 in `diag-troubleshooting`). A harness pulled tight to the flight controller → vibration bypasses the soft mounts, gyro noise rises, the motors heat up (`f-frame-mech`, `bf-filters`). An extra milliohm in the power connector → heating and extra battery sag (`f-power`).
 
 ## practice
+> **Lab card**
+> - **Goal:** make and verify power and signal soldering on a build: under load, by the voltage-drop method and by inspecting the routing
+> - **Equipment and software:** a soldering iron, solder, flux, fume extraction or a fan, safety glasses, a multimeter (mV mode), a bench supply with current limit, a smoke stopper, heat-shrink; XT60, 14, 20 and 28 AWG wire
+> - **Input data:** a scrap board or old ESC for practice; your build (XT60 → PDB/ESC, receiver → FC); three joints to measure: your best joint, an old connector, a cold joint
+> - **Steps:** 1 — bench: practice joints and a cross-section; 2–3 — build: power soldering and signal harness; 3b — bench: joint resistance at 5 A; 4 — routing and fixing photos
+> - **Expected result:** a void-free joint cross-section; the power joint checked under load; a resistance table for three joints (R = U / I); photos of the build from top and bottom
+> - **Pass criteria:** less than 5 mV across the joint at 5 A (R below 1 mΩ); under a 20–30 A load the joint is no warmer than the wire; harness fixed 3–5 cm from the joint and not taut; in full in the self-check at the end
+> - **Typical errors:** all three joints read the same — probes not right at the joint, the wire was measured; a cold joint is electrically "no worse" than a good one — measurement does not replace the pull test; short after assembly — solder bridge
+> - **Safety:** flux fumes: extraction or a fan, a ventilated room, glasses (also when cutting the joint), wash hands; before the first battery — no short, XT60 polarity checked, props off, first power-up through a smoke stopper
+
 ### Step 1. Practice
 On a scrap board/old ESC: 10 joints with 20 AWG, 10 joints with 28 AWG. Solder with fume extraction or a fan drawing the flux fumes away from your face, in a ventilated room, with safety glasses (also when cutting the joint across); wash your hands after handling solder. Cut one power joint across: the solder must fill the whole cross-section without voids.
 

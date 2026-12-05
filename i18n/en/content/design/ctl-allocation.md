@@ -22,7 +22,7 @@ related:
 next:
   - ctl-sysid
 source: content/design/ctl-allocation.md
-source_hash: 4efbfb18a7d1
+source_hash: 2b84bb3494db
 ---
 
 ## summary
@@ -79,6 +79,16 @@ With r = 0.246 m and KM = 0.05, a 10° tilt gives ×1.84 in yaw at the cost of 1
 - **If you get it wrong here:** the pitch sign is carried from PX4 into Betaflight `mmix` as is → the axis works backwards; a motor test without props catches it (`bf-setup-scratch`). The CG is off center but the matrix is symmetric → some motors hover near their limit, yaw is cut first, and the heading "drifts" during maneuvers; you see it as diverging outputs in `RCOU` (`ap-logs`).
 
 ## practice
+> **Lab card**
+> - **Goal:** build the mixing matrix of your frame the way PX4 does, analyse saturation, a hexa motor failure and motor tilt, and port the mix to the firmware with a hover-log check
+> - **Equipment and software:** Python 3 + numpy/scipy (`alloc.py`, `demo.py`), PX4 SITL (`sihsim_hex`), Betaflight or ArduPilot (`FRAME_CLASS` = 15, script); for hardware — your vehicle, a smoke stopper, motor test
+> - **Input data:** none; the dead cat 7" and `10044_sihsim_hex` hexa geometry are in the code of steps 2 and 4; for your frame — motor coordinates relative to the CG
+> - **Steps:** 1–5 — Python calculation: allocator, your frame, saturation, hexa without a motor, motor tilt; 6 — porting to firmware and PX4 SITL; then bench without props (motor test, signs) and field — hover with a log
+> - **Expected result:** mix columns and load ratio for your frame; a saturation table; a SIH hexa log with `motor_stop_mask` and `handled_motor_failure_mask`; the mix configuration in the firmware; motor output ratio in the hover log
+> - **Pass criteria:** dead cat: front motors loaded 15.4 % more; non-zero `motor_stop_mask` in the SIH log, outputs compared with step 4; motor test matches the diagram; output ratio within ±5 % of the calculation, no motor above 90 %; in full in the self-check at the end
+> - **Typical errors:** sharp flip on lift-off — motor order, direction or column sign (Betaflight pitch has the opposite sign); tumble at zero throttle — airmode off; yaw oscillates after tilting motors — gain grew ×1.84
+> - **Safety:** props off and battery through a smoke stopper for the whole motor and sign test; props go on only for a 30–60 s hover at 1–2 m, nobody closer than 15 m (30 m for 7″ and larger); drift or a motor above 90 % — land
+
 The main path is Python 3 + numpy/scipy (numpy 2.5.3, scipy 1.18.1) and PX4 SITL. PX4 was not built in the author's container (2 cores, an incomplete source tree), so the SITL commands are taken from the PX4 1.17 documentation and marked as quotes. The Python code was run, and its output is pasted unedited.
 
 ### Step 1. An allocator as in PX4

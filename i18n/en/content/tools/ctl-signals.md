@@ -19,7 +19,7 @@ related:
 next:
   - bf-blackbox
 source: content/tools/ctl-signals.md
-source_hash: 04900abf42ad
+source_hash: c8f5f190d147
 ---
 
 ## summary
@@ -66,6 +66,16 @@ The price of any filter is delay, and the price of delay is stability margin (th
 - **If you get this wrong:** you computed the spectrum from a 1 kHz log → a 600 Hz motor harmonic shows up at 400 Hz → the notch is placed at a frequency that does not exist (`ap-tuning`). You took a horizontal frame-resonance peak for a motor → the RPM filter does not catch it; it is fixed with mechanics (`f-frame-mech`).
 
 ## practice
+> **Lab card**
+> - **Goal:** analyse the gyro spectrum from a log: separate motor harmonics from frame resonance using eRPM, and choose filters by checking them numerically on the logged signal
+> - **Equipment and software:** Python 3 with numpy and scipy (`spectrogram`, `butter`, `iirnotch`, `lfilter`), a Betaflight 8 kHz Blackbox log with `eRPM`
+> - **Input data:** the synthetic signal from the step 0 code; your log with gyro and `eRPM[0..3]`, the motor pole count
+> - **Steps:** 0 — calculation on synthetic data; 1–3 — recorded data: spectrogram, harmonics against eRPM, resonance; 4 — filter calculation and applying it to the logged gyro
+> - **Expected result:** a 0–1000 Hz spectrogram in dB; f₁ points at five moments and the 2f₁ found; a description of the horizontal peak or a note that all peaks slope; magnitude response and group delay; spectrum before and after filtering
+> - **Pass criteria:** the step 0 code prints `peaks (Hz): [179, 218, 500]`; the PT1 100 Hz and notch 250 Hz Q=5 responses plotted, the filtered spectrum lower around 250 Hz and above 100 Hz; in full in the self-check at the end
+> - **Typical errors:** peaks in the wrong place on synthetic data — a code bug, not the drone; f₁ points off the lines by the same factor — wrong pole count or raw eRPM not multiplied by 100; a peak left after the RPM filter — that is resonance
+> - **Safety:** no hardware — no physical risk
+
 ### Step 0. Practice on synthetic data
 Before trusting your analysis of a log, test it on a signal where you know the answer:
 ```python

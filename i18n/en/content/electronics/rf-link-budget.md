@@ -18,7 +18,7 @@ related:
 next:
   - el-wiring
 source: content/electronics/rf-link-budget.md
-source_hash: e14a1d0ce000
+source_hash: 85ee049b7992
 ---
 
 ## summary
@@ -132,6 +132,16 @@ Multipath (ground reflections adding out of phase), obstacles in the Fresnel zon
 - **If you get this wrong:** a budget calculated without polarization, the Fresnel zone and antenna orientation → a margin around zero, the link breaks up and the failsafe triggers far from home (`bf-failsafe`, `ap-safety-fs`). Only RC calculated → the 5.8 GHz video runs out first, and the pilot is left without a picture while control is still alive (tree 5 in `diag-troubleshooting`, `link-digital-video`).
 
 ## practice
+> **Lab card**
+> - **Goal:** compute the RC and video link budget of your vehicle, set warning thresholds on the radio and compare the calculation with RSSI in a field test
+> - **Equipment and software:** Python 3 (`link_lab.py`), a radio with an RC link (example — ELRS 2.4 GHz) and a video system, RSSI/LQ logs from the radio or FC
+> - **Input data:** your link parameters: power, mode and its sensitivity, antennas, cables; the theory example in the script (250 mW, S = −108 dBm)
+> - **Steps:** 1–2 — calculation: RC and video budget tables; 3 — budget script; 4 — thresholds on the radio and failsafe check; 5 — field: straight-line flight with an RSSI/LQ log at 500 m, 1, 2 km
+> - **Expected result:** RC and video tables (distance, FSPL, received power, margin) with the 12 dB margin distance; the script output; thresholds in the vehicle passport; a "calculated vs measured" table with the correction
+> - **Pass criteria:** the example gives FSPL ≈ 100.2 dB, ≈ −78 dBm and ≈ 34 dB margin at 1 km; the script matches to 0.1 dB; field correction usually 5–10 dB; RSSI warning = sensitivity + 10 dB; in full in the self-check at the end
+> - **Typical errors:** margin at 10 km ≈ 13 dB instead of 9.8 — 3 dB polarisation loss forgotten; FSPL ≈ 40 dB — frequency in GHz instead of MHz; range ≈ 60 km instead of 7.8 — margin difference divided by 10, not 20
+> - **Safety:** nobody closer than 15 m (30 m for 7″ and larger) to the path; failsafe tested on the ground before flight; turn back at the first RSSI or LQ warning; RSSI at 500 m worse than calculated by 15 dB — land
+
 ### Step 1. RC budget table
 For your link: power, mode and its sensitivity, antennas, cables. Calculate the margin at 1, 3, 5, 10 km. Find the range at which the margin = 12 dB: that is your working limit (a course guideline: 12 lies inside the 10–15 dB minimum range, closer to its lower end, because it is the boundary up to which you fly, not a target for the whole flight; the same 12 as in `link-elrs`).
 

@@ -23,7 +23,7 @@ related:
 next:
   - el-measure
 source: content/electronics/el-power-design.md
-source_hash: a2d3081b041d
+source_hash: cfed3ebe9cf4
 ---
 
 ## summary
@@ -134,6 +134,16 @@ Where the numbers come from. Wire resistance R = ρ·L / A, with copper ρ = 1.7
 - **If you get this wrong:** no low-ESR capacitor on the power bus, or a 35 V one on 6S → spikes get into the gyro (noise in the log that is mistaken for a filter problem, `bf-filters`) and into the video (lines). Sag drops the BEC input below its threshold → the flight controller reboots in the air (trees 3 and 6 in `diag-troubleshooting`). A poor buck next to the receiver → LQ drops (`el-emi`).
 
 ## practice
+> **Lab card**
+> - **Goal:** design the power system of your build — tree, BECs, wire gauge, capacitor, LC filter and antispark — and confirm it by calculation and, with hardware, by measurement
+> - **Equipment and software:** Python 3 (`power_lab.py`); for hardware — a multimeter, a smoke stopper, an oscilloscope with AC coupling, a capacitor, a load rated for pack voltage × 30 A; your vehicle with a hover log
+> - **Input data:** a consumer table and datasheets; the script holds the worked 7″ 6S (your consumers go in `B5` and `B12`, with wire length and currents)
+> - **Steps:** 1–2 — paper: power tree, BECs and gauges; 3–4 — script calculation and hand check; then hardware without props (capacitor, protection, measurements), the only props-on steps are field hovers before and after the capacitor
+> - **Expected result:** a power tree with currents; the script output and four hand-computed numbers; chosen gauge, BEC and ESR for your build; 5 V ripple, sag from the log, gyro noise spectrum before and after the capacitor
+> - **Pass criteria:** hand calculation matches (0.27 A, 0.199 V, 1565 Hz and Q 3.6, 10.4 ms and 2.5 A); gauge by the ≤ 1 % at peak rule; 5 V ripple < 100 mV p-p, gyro noise above 300 Hz dropped; in full in the self-check at the end
+> - **Typical errors:** gyro noise did not drop — capacitor leads longer than 10–15 mm; sag above calculation — oxidised XT60; buck input current computed at full charge (0.19 A); drop on one 0.15 m conductor instead of the 0.3 m loop
+> - **Safety:** props off, battery through a smoke stopper until the first successful power-up, short check before the battery; hovers 30–60 s at 1–2 m, nobody closer than 15 m (30 m for 7″ and larger); abort if the smoke stopper stays lit
+
 ### Step 1. Power tree
 Draw the tree for your build with the currents on each branch (from the table and datasheets). The 5 V total and the 9–12 V total separately.
 

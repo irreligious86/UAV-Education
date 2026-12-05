@@ -18,7 +18,7 @@ related:
 next:
   - rf-antennas
 source: content/electronics/el-emi.md
-source_hash: 2f99bf5f9c3e
+source_hash: bb479d17aec0
 ---
 
 ## summary
@@ -79,6 +79,16 @@ One change at a time, with a before/after measurement:
 - **If you get this wrong:** a compass a few centimeters from a power wire → heading changes with throttle, "toilet bowling" in Loiter, the compass innovation grows (`nav-resilience`, `ap-ekf`). A companion with USB 3.0 next to the GPS antenna → the C/N0 of all satellites drops, then the satellite count and HDOP follow: a GPS glitch (`nav-resilience`). A buck next to the receiver → LQ drops with normal RSSI (tree 5 in `diag-troubleshooting`).
 
 ## practice
+> **Lab card**
+> - **Goal:** find the source of compass and GPS interference by measurement, apply one remedy and show by repeating the measurement that the interference went down
+> - **Equipment and software:** your vehicle with compass and GPS, ArduPilot (`MAG`, `BAT` logs) or INAV/Betaflight with a compass, Python (numpy, pandas), u-center if available; shielding, ferrites
+> - **Input data:** the vehicle wiring diagram; a hover log exported to `MAG.csv` and `BAT.csv` for the step 2 script
+> - **Steps:** 1 — paper: map of sources and victims; 2 — field: hover with a log (or `compassmot` on a clamped vehicle) and the Python calculation; 3 — bench without props: 5 minutes of GPS switching consumers on one by one; 4 — fix and repeat
+> - **Expected result:** a source map with distances; |B| at rest, slope in mGauss/A and interference in percent at maximum current; a NSats/HDOP (or C/N0) table per consumer; the numbers before and after the fix side by side
+> - **Pass criteria:** source found by measurement: compass interference below 30 % of the field — fine, above 60 % — move the compass; GPS — NSats drop ≥ 2 or C/N0 drop of 3–5 dB; the number is smaller after the fix; in full in the self-check at the end
+> - **Typical errors:** |B| at rest is NaN — the log has no segment with current below 2 A; a consumer blamed although C/N0 dropped only on some satellites — that is the sky; heading drifts with throttle — power-wire field at the compass
+> - **Safety:** hover — nobody closer than 15 m (30 m for 7″ and larger), land if the heading drifts; `compassmot` — vehicle clamped, glasses, nobody in the prop plane, throttle to zero within 10 s; GPS test — props off, VTX antenna on before power
+
 ### Step 1. Map of sources and victims
 On the aircraft diagram, mark the sources (ESCs, power wires, buck, VTX, companion, USB) and the victims (compass, GPS, RX antennas, camera) with distances.
 

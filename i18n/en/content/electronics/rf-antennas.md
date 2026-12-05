@@ -18,7 +18,7 @@ related:
 next:
   - rf-link-budget
 source: content/electronics/rf-antennas.md
-source_hash: 18ecce6df5a9
+source_hash: 59b35fac2f7d
 ---
 
 ## summary
@@ -101,6 +101,16 @@ How to check: carry the aircraft in a circle at 50–100 m and the tracker keeps
 - **If you get this wrong:** RHCP on the aircraft and LHCP on the ground → 15–20 dB of loss, and the video drops out much earlier than the calculated range (`rf-link-budget`). Both receiver antennas in one plane or under carbon → the link drops when the aircraft turns, a failsafe at short range (tree 5 in `diag-troubleshooting`). A high SWR from a damaged connector → the VTX heats up and can fail.
 
 ## practice
+> **Lab card**
+> - **Goal:** check the antennas of your vehicle and ground station: polarisation, pattern orientation, VSWR and RSSI dips as the vehicle turns on the ground
+> - **Equipment and software:** onboard and ground antennas, a radio and video receiver with RSSI/LQ, a NanoVNA (if available), a 1.5 m tripod
+> - **Input data:** none; an inventory of your antennas: band, type, polarisation, gain, connector (SMA/RP-SMA, U.FL/MMCX)
+> - **Steps:** 1–2 — paper: inventory and patterns in typical attitudes; 3 — bench: VSWR on the NanoVNA or RSSI with two antennas; 4 — field without props: range 50, 100, 200 m and rotations
+> - **Expected result:** an antenna table with polarisations; pattern sketches; VSWR minimum, its frequency and VSWR on your channel; a range × orientation × RSSI/LQ table with video quality
+> - **Pass criteria:** table filled for 50, 100 and 200 m and orientations 0°, 90°, 180°; polarisations match; VSWR minimum inside the working band, VSWR on the channel ≤ 1.5; in full in the self-check at the end
+> - **Typical errors:** 15–20 dB loss in any orientation — RHCP and LHCP mixed; VSWR minimum at 5.4 GHz while working at 5.8 — antenna for another band; VSWR high everywhere — calibration not at the cable end, or SMA against RP-SMA
+> - **Safety:** change antennas only with the VTX or transmitter off — a VTX without an antenna can burn out; range test — props off, battery connected and the vehicle can be armed from the radio
+
 ### Step 1. Inventory
 For each antenna on the aircraft and on the ground: band, type, polarization (and the hand of circular), gain, connector (SMA/RP-SMA, U.FL/MMCX). Check that the polarizations match in each link.
 

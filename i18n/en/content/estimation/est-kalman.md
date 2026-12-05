@@ -18,7 +18,7 @@ related:
 next:
   - est-gnss
 source: content/estimation/est-kalman.md
-source_hash: 7ffcd74bf552
+source_hash: c4ab016efe94
 ---
 
 ## summary
@@ -126,6 +126,16 @@ An innovation y with variance S gives the normalized quantity y²/S. In ArduPilo
 - **If you get this wrong:** a wrong measurement delay (`GPS1_DELAY_MS`, `EK3_FLOW_DELAY`) → innovations grow during maneuvers and drop in hover, and measurements fall outside the gates (`ap-ekf`). Measurements staying outside the gates because of compass or GPS interference → the filter drifts off on the model until a reset or an EKF failsafe: a landing where nobody expected it (`nav-resilience`, `ap-safety-fs`).
 
 ## practice
+> **Lab card**
+> - **Goal:** build a 1D altitude Kalman filter with bias estimation, show the effect of Q, R and gating on a synthetic signal and compare its innovations with EKF3 from an ArduPilot log
+> - **Equipment and software:** Python 3 with numpy (the `make` and `report` functions from the text), an ArduPilot log with `XKF4`, `XKF3`, `XKF2`
+> - **Input data:** none; `make` builds the synthetic signal (bias 0.2 m/s², baro noise 0.3 m, `seed=0`); for step 3 — your own ArduPilot log
+> - **Steps:** 1 — calculation: the [h, v, b] filter on synthetic data; 1b — twelve runs of the Q and R knobs; 2 — barometer outlier with and without gating; 3 — recorded data: comparison with the log
+> - **Expected result:** the `report` numbers (bias, h RMS error, NIS); the step 1b table from your own run; an outlier plot with and without gating; `XKF4.SH`, `XKF3.IPD`, `XKF2.AZ` compared with your filter's innovation and bias
+> - **Pass criteria:** bias around 0.2, altitude RMS error clearly below 0.3 m, mean NIS around 1; the step 1b table matches the one given; outlier plotted with and without gating; in full in the self-check at the end
+> - **Typical errors:** NIS far from 1 on the baseline run — variance and σ mixed up (R = 0.3², not 0.3); bias does not converge to 0.2 — bias sign in the model differs from the generator; your filter diverges — the gate rejects everything after a systematic error
+> - **Safety:** no hardware — no physical risk
+
 ### Step 1. A 1D altitude filter
 State: [h, v, b], altitude, vertical velocity, accelerometer bias. Model: h += v·dt, v += (a − b)·dt. Measurement: baro h_b with R = 0.3² m².
 

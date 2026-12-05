@@ -21,7 +21,7 @@ related:
 next:
   - des-thrust-stand
 source: content/design/des-sizing.md
-source_hash: 9bc40500c584
+source_hash: 5f51c18ffbd4
 ---
 
 ## summary
@@ -98,6 +98,16 @@ For a coaxial pair momentum theory gives an induced power factor κ_int ≈ 1.28
 - **If you get it wrong here:** T/W taken from the table at 22.2 V instead of a sagged battery → at the end of the discharge thrust is ×0.84, there is no wind margin, the motors are at their limit; visible in `RCOU` (`ap-logs`). The manufacturer's table is optimistic by 5–10 % → the time is shorter than calculated, and the battery failsafe fires earlier than planned (`ap-safety-fs`).
 
 ## practice
+> **Lab card**
+> - **Goal:** run the "mission → mass → energy → thrust" loop by script, choose a multirotor layout by the three verdict criteria and check the prediction against scales and a hover log
+> - **Equipment and software:** Python 3.8+ (`sizing.py`, no libraries); for hardware — a built vehicle with a known motor table, scales with 1–2 g resolution, a multimeter, a clamp meter, ArduPilot (`BAT`, `CTUN` logs)
+> - **Input data:** the requirements from the theory table and the step 1 assumptions (171 g motor, frame 18 % of take-off mass, DoD 85 %, reserve 20 %, CdA = 0.06 m², 20.4 V under load)
+> - **Steps:** 1–5 — calculation: requirements and assumptions, script, output, analysis, sensitivity; then hardware: weighing and current calibration without props, in the field — a 60–90 s hover with a log and comparison
+> - **Expected result:** the script output and the chosen variant with numbers; a sensitivity table; mass by group; hover power from the log, `MOT_THST_HOVER` and the system FM of your vehicle
+> - **Pass criteria:** output matches step 3 (mass 3.0 → 3.73 → 4.29 kg; 17″ quad — 28.8 min and T/W 2.05); model and motor table differ by no more than 10 %; hover power and `MOT_THST_HOVER` within ±15 % of the prediction; in full in the self-check at the end
+> - **Typical errors:** loop jumps between 6S3P and 6S4P — fix `n_p`; hover current 20–30 % above prediction — mass over budget or uncalibrated sensor; `MOT_THST_HOVER` above 0.5 — T/W below 2
+> - **Safety:** weighing and current calibration without props; props go on only for the hover on an open site, people no closer than 30 m, radio and battery failsafe checked, wind < 3 m/s; land at once on drift, yaw, oscillation or a battery failsafe
+
 ### Step 1. Fix the requirements and the assumptions
 The requirements come from the table in the theory. The assumptions are written down explicitly, because they are exactly what the hardware will check later: motor 171 g with leads (MN4014 datasheet), prop 20 g and ESC 30 g per motor (an estimate, weigh your own), avionics 250 g, frame 18 % of the takeoff mass, a 6S·nP battery of P45B with a 10 % allowance for the pack build, DoD 85 %, reserve 20 %, CdA = 0.06 m², voltage under load 20.4 V.
 

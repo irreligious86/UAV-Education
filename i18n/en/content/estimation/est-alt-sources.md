@@ -19,7 +19,7 @@ related:
 next:
   - nav-resilience
 source: content/estimation/est-alt-sources.md
-source_hash: 1d4cede4a647
+source_hash: 35f0a1d9d9ef
 ---
 
 ## summary
@@ -82,6 +82,16 @@ A "flow + lidar" board over MSP: one UART with the MSP function, `rangefinder_ha
 - **If you get this wrong:** optical flow enabled without a rangefinder, or over a plain floor, gives no velocity: "PreArm: Need Position Estimate" or a drifting hold point (`nav-indoor`). A rangefinder as the height source over grass or bushes raises the "ground" to the height of the vegetation, and the vehicle flies higher or lower than expected (`nav-terrain`).
 
 ## practice
+> **Lab card**
+> - **Goal:** compare baro and rangefinder from the log, set up EKF3 sources for flight without GPS and record hold drift in SITL and on a real vehicle
+> - **Equipment and software:** ArduPilot SITL (`--add-param-file`), a vehicle with baro, rangefinder (`RNGFND1_*`) and optical flow, a GCS; a net or tether for step 4
+> - **Input data:** none; the SITL no-GPS parameter set (`SIM_GPS1_ENABLE = 0`, `FLOW_TYPE = 10`, `RNGFND1_TYPE = 100`, `EK3_SRC1_*`) is in the text of step 3
+> - **Steps:** 1–2 — field: baro log on the ground and a 2 m hover, AltHold at 1–5 m with the rangefinder; 3 — SITL without GPS; 4 — stand/flight: Loiter without GPS over a textured floor at 1–1.5 m
+> - **Expected result:** `BARO.Alt` warm-up drift and propwash against `RFND.Dist`; `RFND.Dist` behaviour over grass; `XKF1.PN/PE` drift over 60 s with `SRC1_POSZ = 2` and `SRC1_POSZ = 1`; the `EK3_SRC1_*` set
+> - **Pass criteria:** the rangefinder at rest reads `RNGFND1_GNDCLR`; no-GPS drift recorded as a number over 60 s for both `SRC1_POSZ`; every `EK3_SRC1_*` matches the scenario table row; in full in the self-check at the end
+> - **Typical errors:** "PreArm: Need Position Estimate" — neither GPS nor flow (`FLOW_TYPE`, `EK3_SRC1_VELXY = 5`); position drifts — no rangefinder height or a textureless floor; `RFND.Dist` jumps over grass — that is terrain, not a sensor fault
+> - **Safety:** hovers and AltHold — nobody closer than 15 m (30 m for 7″ and larger), land on drift or altitude swinging more than 1 m; step 4 — an observer, a net or tether, a finger on the AltHold switch
+
 ### Step 1. Baro
 Log 10 minutes on the ground after power-on: `BARO.Alt` shows the warm-up drift. Then hover at 2 m over a flat pad, nobody within 15 m (30 m for 7″ and larger) (abort: land if the vehicle drifts with centered sticks or its height pumps by more than 1 m): `BARO.Alt` against `RFND.Dist`, to see the prop-wash effect on takeoff.
 

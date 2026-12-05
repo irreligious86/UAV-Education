@@ -18,7 +18,7 @@ related:
 next:
   - math-ode-dyn
 source: content/math/math-linalg-rot.md
-source_hash: e9cf87605c5d
+source_hash: 498470514c20
 ---
 
 ## summary
@@ -93,6 +93,16 @@ FRD → FLU: (x, y, z) → (x, −y, −z). NED → ENU: (n, e, d) → (e, n, �
 - **If you get this wrong:** you mixed up the quaternion order (w, x, y, z) and (x, y, z, w) → the companion gets a different attitude → "the camera points the wrong way" when converting a pixel to a point on the ground (`per-geometry`). You skipped the NED → ENU substitution → the drone flies south instead of north, or down instead of climbing (`px4-ros2`).
 
 ## practice
+> **Lab card**
+> - **Goal:** write your own rotation library (matrices, Euler angles, quaternions), check it with an auto-test and use it to show gravity in body axes, non-commuting rotations and gyro integration
+> - **Equipment and software:** Python 3 (`math` and lists or `numpy`), your own `rot.py` module and the step 1 auto-test
+> - **Input data:** none; the step 2 angles (roll = 20°, pitch = −10°, yaw = 135°) and ω(t) = (0, 0, 1 rad/s) for step 4 are in the text
+> - **Steps:** 1–4 — calculation: the `rot.py` library with an auto-test, gravity in FRD axes, non-commutativity at 90° and 1°, gyro integration with 1 ms and 50 ms steps
+> - **Expected result:** `rot.py` with 14 functions; accelerometer readings in FRD and why yaw does not matter; both rotation results and their difference at 1°; the quaternion after 2π s and the norm |q| with and without normalisation
+> - **Pass criteria:** the auto-test passes a thousand times on random angles; accelerometer ≈ (−1.70, −3.30, −9.08) m/s²; difference about 3·10⁻⁴ at 1°; at 1 ms the quaternion arrives at (−1, 0, 0, 0); in full in the self-check at the end
+> - **Typical errors:** the step 2 answer changes with yaw — R_nb used instead of R_nbᵀ; rotation "almost right but mirrored" — order (w, x, y, z) mixed with (x, y, z, w); |q| grows — the quaternion is not normalised
+> - **Safety:** no hardware — no physical risk
+
 ### Step 1. The `rot.py` library
 Write 14 functions without libraries (only `math` and lists, or `numpy`): `dot`, `cross`, `norm`, `rot_x/rot_y/rot_z(angle)`, `euler_to_R(roll, pitch, yaw)`, `R_to_euler(R)`, `quat_mul(q1, q2)`, `quat_conj(q)`, `quat_to_R(q)`, `R_to_quat(R)`, `rotate_vec(q, v)`, `small_angle_update(q, omega, dt)`.
 

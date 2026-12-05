@@ -19,7 +19,7 @@ related:
 next:
   - ap-plane-tuning
 source: content/tools/ctl-guidance.md
-source_hash: fbd185740159
+source_hash: 81517e6980e1
 ---
 
 ## summary
@@ -72,6 +72,16 @@ If the companion sends only position, the controller learns that it has to accel
 - **If you get this wrong:** too short a lookahead (`NAVL1_PERIOD`) → overshoot of the line and sensitivity to position noise, the plane weaves after turns (`ap-plane-tuning`). The companion sends only position without velocity and acceleration → the controller learns about the acceleration from the error that has already built up → the vehicle lags in turns (`ap-companion`).
 
 ## practice
+> **Lab card**
+> - **Goal:** choose the pure pursuit look-ahead and L1 for your vehicle, build a trapezoidal profile and an S-curve, and show in SITL how the jerk limit changes time and tilt in turns
+> - **Equipment and software:** Python 3 (the step 1 script and your profile generator), ArduCopter SITL, `ATT` logs
+> - **Input data:** none; the theory example (V = 18 m/s, T = 17 s, ζ = 0.75) and the profile example; your airplane's cruise speed and a 50×50 m square mission
+> - **Steps:** 1–3 — calculation: pure pursuit in simulation, L1 of your airplane, trapezoid and S-curve generator; 4 — SITL: two runs of the square mission with different jerk limits
+> - **Expected result:** a plot of overshoot and distance to the corridor against L (with and without noise) and L chosen for 10 and 20 m/s; L1 at three `NAVL1_PERIOD` values; profile durations; lap time and maximum tilt in two runs
+> - **Pass criteria:** the step 1 script prints overshoot 3.0 / 1.0 / 0.9 m and corridor from 35 / 35 / 91 m; L1 for the example ≈ 73 m; profiles 7.0 s and 7.5 s with jerk not above 10 m/s³; in full in the self-check at the end
+> - **Typical errors:** the S-curve came out at 7.0 s like the trapezoid — no ramp-up and ramp-down acceleration phases; L1 longer than half a leg — turns are cut heavily; the vehicle weaves around the line — look-ahead too short or position noise
+> - **Safety:** no hardware — no physical risk
+
 ### Step 1. Pure pursuit in simulation
 The script reproduces the module's chart and computes the overshoot and the distance to entering the ±1 m corridor:
 ```python

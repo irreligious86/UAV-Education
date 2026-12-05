@@ -22,7 +22,7 @@ related:
 next:
   - per-landing
 source: content/estimation/nav-rtk.md
-source_hash: aedf40fdfb6b
+source_hash: 4748df2bffd5
 ---
 
 ## summary
@@ -90,6 +90,16 @@ ArduPilot 4.7 (the names with a receiver index date from 4.6; before 4.6 they ha
 - **If you get this wrong:** wrong `GPS1_POS_*` → the measured baseline length disagrees with the configured one, no heading is output (`GPS2_RAW.yaw` = 65535), and the EKF is left without yaw or falls back to the compass with its interference (`ap-ekf`, `el-emi`). The link to the base drops → the corrections go stale, the status falls from fixed to 3D, and the accuracy returns to meters. An error in the base coordinates → the whole survey is shifted by the same amount (`per-mapping`).
 
 ## practice
+> **Lab card**
+> - **Goal:** set up GPS-for-yaw (moving baseline) in SITL, see the failure with a broken baseline, analyse fix type against accuracy on a rover log, and on hardware check RTK, your own base and GPS heading
+> - **Equipment and software:** ArduCopter 4.6.3 SITL (`copter-gps-for-yaw.parm`), pymavlink, `rtk_mb_lab.py`, `rtk_mb_lab2.py`, `rtk_fixlog.py`; for hardware — two ZED-F9P, two antennas with ground planes on a bar, an autopilot, Mission Planner, 4G for NTRIP
+> - **Input data:** `Tools/autotest/default_params/copter-gps-for-yaw.parm`; `rtk_fixlog.csv` (or your own CSV from u-center or from a `GPS`+`GPA` log); scripts and README in `examples/sitl-nav-labs/`
+> - **Steps:** 1–4 — SITL: parameters, fix 6 and heading, broken baseline, accuracy and log; 5 — recorded data: fix type against accuracy from the CSV; then bench and cart without props: single RTK, own base, moving baseline, log criteria
+> - **Expected result:** `GPS2_RAW.fix_type`, `yaw` and `h_acc` over time; the switch to 65535; a log with `GPS.Status` and `XKF3.IYAW`; a "fix type → hAcc mean/p95" table, fixed share, time to fixed, worst correction age; on hardware — degradation times on NTRIP loss and heading against the markings
+> - **Pass criteria:** in SITL `GPS2_RAW.fix_type = 6` and `yaw` within ±1° of the home heading, the switch to 65535 shown; on hardware fix 6 with `h_acc` ≤ 30 mm, heading within 2° of the markings and 3° of the compass; in full in the self-check at the end
+> - **Typical errors:** fix stuck at 5 — base too far, no 1230 or antenna without a ground plane; `GPS2_RAW.yaw = 65535` — baseline length from `GPSx_POS` differs from the measured one by > 20 %; heading differs from the compass by 90° or 180° — `GPS1_POS_Y`/`GPS2_POS_Y` signs swapped
+> - **Safety:** props off on every step — heading and RTK are checked on a bench and a cart, no flight is needed
+
 The main path is ArduCopter 4.6.3 SITL (`arducopter -S --model + --defaults copter.parm,copter-gps-for-yaw.parm`). The u-blox simulator always outputs `carrSoln = fixed` (`SIM_GPS_UBLOX.cpp`, `pvt.flags = 0b10000011`), so `fix_type = 6` appears without a base; it is a SITL convention, not an achievement. The moving baseline, on the other hand, is honest: with `SIM_GPS2_HDG = 1` the second receiver computes RELPOSNED from `SIM_GPS_POS_Y`/`SIM_GPS2_POS_Y` and the model's true heading. In 4.6.3 the SIM parameters of the first receiver have no index (`SIM_GPS_ACC`), and those of the second do (`SIM_GPS2_ACC`). In 4.7.3 (as in 4.7.2) both have an index (`SIM_GPS1_POS_Y`, `SIM_GPS1_ACC`, `SIM_GPS1_HDG`), `SIM_GPS2_DISABLE 0` became `SIM_GPS2_ENABLE 1`, and the reference file adds `SIM_GPS1_HDG 4`, declaring the first receiver the moving-baseline base.
 
 ### Step 1. The bench parameters

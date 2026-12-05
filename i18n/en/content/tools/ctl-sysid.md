@@ -19,7 +19,7 @@ related:
 next:
   - ap-tuning
 source: content/tools/ctl-sysid.md
-source_hash: d32f13b20885
+source_hash: 884678db7853
 ---
 
 ## summary
@@ -74,6 +74,16 @@ Fitting means minimizing the difference between the complex H and G over the poi
 - **If you get this wrong:** you set the chirp amplitude too high → the motors saturate → the model describes the nonlinearity, and gains computed from it cause oscillations in flight (`ap-tuning`). You took the setpoint as the "input" instead of the signal at the plant input → you got a response with the controller inside it → the phase margin is computed wrong (`ctl-theory`).
 
 ## practice
+> **Lab card**
+> - **Goal:** identify a first-order-plus-delay model from a chirp in SITL, compute its phase margin and show how much phase the gyro filter costs
+> - **Equipment and software:** Python 3 with numpy (the step 1 code), ArduCopter SITL, SYSID mode, `RATE` and `SIDD` logs
+> - **Input data:** none; the step 1 code builds the synthetic data; the chirp parameters `SID_F_START_HZ = 1`, `SID_F_STOP_HZ = 30`, `SID_T_REC = 20` are in the text of step 3
+> - **Steps:** 1 — calculation on synthetic data; 2 — phase margin from the model; 3 — SITL: roll SYSID and fit; 4 — SITL: repeat with `INS_GYRO_FILTER` 10 Hz and compare
+> - **Expected result:** T and τ estimation error at noise 0.2 and 5 s duration; phase margin for several Kp and with 80 and 40 Hz filters; K, T, τ from the SITL log before and after the filter change; phase shift at 20 Hz
+> - **Pass criteria:** the step 1 code prints `K = 1.00, T = 20 ms, τ = 9.0 ms`; after lowering `INS_GYRO_FILTER` from 20 to 10 Hz the phase near 20 Hz dropped by 40–55°; in full in the self-check at the end
+> - **Typical errors:** `SIDD.Targ` used as input — a "setpoint → output" estimate, take `RATE.ROut`; a shift of about 18° — first-order filter formula instead of second-order; SYSID mode will not engage — `SID_AXIS = 0` or not entered from STABILIZE
+> - **Safety:** no hardware — no physical risk
+
 ### Step 1. Synthetic check
 The identification and fitting code; first on data with a known answer:
 ```python

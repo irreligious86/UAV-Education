@@ -19,7 +19,7 @@ related:
 next:
   - bf-pid
 source: content/tools/ctl-theory.md
-source_hash: f6e3a566ba9f
+source_hash: a9513bbb280d
 ---
 
 ## summary
@@ -79,6 +79,16 @@ Where the total delay T_d comes from and which link weighs the most: compute it 
 - **If you get this wrong:** you raised P without reducing the delay → a phase margin of 20–30° → ringing and bounce-back that you can measure in the log (`data-python`). The outer loop is not 3–10 times slower than the inner one → the cascade oscillates, and the wobble in angle mode is mistakenly treated through the rate PID (`px4-control`).
 
 ## practice
+> **Lab card**
+> - **Goal:** relate delay, damping ζ and cascade bandwidths to controller behaviour: in the simulator, from a log and in SITL
+> - **Equipment and software:** the interactive PID simulator from the PID Controller in Betaflight module, Python (`data-python` → `step_metrics`), ArduPilot SITL; for step 3 — your vehicle and logs before/after a D change
+> - **Input data:** none; your log for steps 2–3; the self-check numbers are in the text
+> - **Steps:** 1 — simulator: P limit at 2 and 5 ms delay; 2–3 — recorded data: ζ and ωₙ from the log, bounce-back before/after +20 % D (optional flight); 4 — SITL: `ATC_ANG_RLL_P` 15
+> - **Expected result:** P_max and frequency at two delays; a per-axis table — overshoot, t_s, ζ, ωₙ; median bounce-back and motor noise before and after the D change; oscillation frequency from `ATT`; notes on one page
+> - **Pass criteria:** at 5 ms P_max and frequency are lower than at 2 ms; the formulas give ζ ≈ 0.59 at 10 % overshoot and ωₙ ≈ 167 rad/s at t_s = 40 ms and ζ = 0.6; oscillation frequency taken from `ATT`; in full in the self-check at the end
+> - **Typical errors:** P_max at 5 ms not lower than at 2 ms — P_max not taken at the onset of sustained oscillation; ζ below 0.4 but the notes say "axis fine" — such a response rings; slow 0.5–3 Hz oscillation — the outer loop faster than allowed
+> - **Safety:** simulator and SITL — no hardware; if you fly step 3 yourself — a 30 s hover at 2–3 m, nobody closer than 15 m (30 m for 7″ and larger), check motor heat before sharp manoeuvres, land on oscillation or a new motor sound
+
 ### Step 1. Simulator: the P limit at two delays
 In the interactive PID simulator (the "PID controller in Betaflight" module): with a 2 ms delay, raise P until sustained oscillations start, and record P_max and the frequency; repeat with a 5 ms delay. Expected: P_max is noticeably lower, and so is the oscillation frequency.
 

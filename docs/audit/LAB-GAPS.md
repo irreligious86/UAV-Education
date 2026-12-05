@@ -5,7 +5,7 @@ lab card; "already in the lab" lists material that exists elsewhere in the pract
 summarised into the card (steps headings, the self-check line, safety rules, expected records, a
 `## diagnostics` section for typical errors).
 
-**142 of 176 lessons meet the standard; 34 have no card.**
+**176 of 176 lessons meet the standard; 0 have no card.**
 
 | Section | Lesson | Card | Already in the lab |
 |---|---|---|---|
@@ -86,30 +86,30 @@ summarised into the card (steps headings, the self-check line, safety rules, exp
 | companion | per-tracking | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | companion | per-vision-pipeline | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | companion | per-visual-nav | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
-| design | aero-stability | none | steps, pass, expect, errors |
-| design | ctl-allocation | none | steps, pass, safety, errors |
-| design | des-sizing | none | steps, pass, safety, expect, errors |
-| design | des-thrust-stand | none | steps, pass, safety, expect, errors |
-| electronics | el-battery-packs | none | steps, safety, errors |
-| electronics | el-dronecan | none | steps, pass, safety, expect, errors |
-| electronics | el-emi | none | steps, pass, safety, expect, errors |
-| electronics | el-kicad | none | steps, pass, expect, errors |
-| electronics | el-measure | none | steps, pass, safety, expect, errors |
-| electronics | el-peripherals | none | steps, pass, safety, expect, errors |
-| electronics | el-power-design | none | steps, pass, safety, errors |
-| electronics | el-redundancy | none | steps, pass, safety, expect, errors |
-| electronics | el-wiring | none | steps, pass, safety, expect, errors |
-| electronics | rf-antennas | none | steps, pass, safety, expect, errors |
-| electronics | rf-link-budget | none | steps, pass, expect, errors |
-| estimation | est-alt-sources | none | steps, pass, safety, expect, errors |
-| estimation | est-attitude | none | steps, pass, safety, expect, errors |
-| estimation | est-gnss | none | steps, pass, safety, expect, errors |
-| estimation | est-kalman | none | steps, pass, expect, errors |
-| estimation | est-sensors | none | steps, pass, expect, errors |
-| estimation | nav-indoor | none | steps, pass, safety, errors |
-| estimation | nav-resilience | none | steps, pass, safety, expect, errors |
-| estimation | nav-rtk | none | steps, pass, safety, expect, errors |
-| estimation | nav-terrain | none | steps, pass, safety, expect, errors |
+| design | aero-stability | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| design | ctl-allocation | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| design | des-sizing | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| design | des-thrust-stand | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| electronics | el-battery-packs | goal, equip, input, steps, expect, pass, errors, safety | steps, safety, expect, errors |
+| electronics | el-dronecan | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| electronics | el-emi | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| electronics | el-kicad | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| electronics | el-measure | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| electronics | el-peripherals | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| electronics | el-power-design | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| electronics | el-redundancy | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| electronics | el-wiring | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| electronics | rf-antennas | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| electronics | rf-link-budget | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| estimation | est-alt-sources | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| estimation | est-attitude | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| estimation | est-gnss | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| estimation | est-kalman | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| estimation | est-sensors | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| estimation | nav-indoor | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| estimation | nav-resilience | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| estimation | nav-rtk | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| estimation | nav-terrain | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | foundation | diag-troubleshooting | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | foundation | eng-method-101 | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | foundation | f-aero-props | goal, equip, input, steps, expect, pass, errors, safety | steps, safety, expect, errors |
@@ -156,9 +156,9 @@ summarised into the card (steps headings, the self-check line, safety rules, exp
 | link | link-telemetry-radios | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | link | link-vtx | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
 | link | tx-lua-widgets | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
-| math | math-linalg-rot | none | steps, pass, errors |
-| math | math-ode-dyn | none | steps, pass, expect, errors |
-| math | math-prob-est | none | steps, pass, expect, errors |
+| math | math-linalg-rot | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| math | math-ode-dyn | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| math | math-prob-est | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | px4 | px4-architecture | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | px4 | px4-camera-gimbal | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | px4 | px4-companion-jetson | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
@@ -178,10 +178,10 @@ summarised into the card (steps headings, the self-check line, safety rules, exp
 | ros2 | ros2-from-ros1 | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | ros2 | ros2-nav | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | ros2 | ros2-px4 | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
-| tools | ctl-guidance | none | steps, pass, errors |
-| tools | ctl-signals | none | steps, pass, expect, errors |
-| tools | ctl-sysid | none | steps, pass, expect, errors |
-| tools | ctl-theory | none | steps, pass, safety, expect, errors |
-| tools | data-python | none | steps, pass, safety, expect, errors |
-| tools | tools-gazebo | none | steps, pass, expect, errors |
-| tools | tools-overview | none | pass, expect, errors |
+| tools | ctl-guidance | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| tools | ctl-signals | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| tools | ctl-sysid | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| tools | ctl-theory | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| tools | data-python | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| tools | tools-gazebo | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| tools | tools-overview | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |

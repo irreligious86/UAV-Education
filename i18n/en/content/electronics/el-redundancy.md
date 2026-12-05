@@ -18,7 +18,7 @@ related:
 next:
   - rf-antennas
 source: content/electronics/el-redundancy.md
-source_hash: b629876f63b3
+source_hash: 972d33aadf71
 ---
 
 ## summary
@@ -65,6 +65,16 @@ The drop across a 30 cm 12 AWG arm wire at 32 A: R = 0.0172 × 0.6 / 3.31 ≈ 3.
 - **If you get this wrong:** a hexa without T/W ≥ 2 margin on five motors → on a motor failure the mixer saturates, yaw is lost, the aircraft descends; in the log one `RCOU` channel sits at maximum (`ap-logs`). One power bus and one BEC → a connector failure cuts the log off without a disarm event (tree 6 in `diag-troubleshooting`).
 
 ## practice
+> **Lab card**
+> - **Goal:** build a failure table for your vehicle, design a redundant power layout and show in SITL how a hexa or X8 and a quad survive a motor failure
+> - **Equipment and software:** ArduPilot SITL (`-f hexa`, `-f octa-quad`, `-f quad`), the voltage-drop widget from the Electricity 101 module; for the stand — your vehicle, clamped, without props
+> - **Input data:** your own wiring: motors, ESCs, battery, BEC, receiver, GPS, compass, IMU; the parameters `SIM_ENGINE_FAIL` (bit mask) and `SIM_ENGINE_MUL = 0` are in the text of step 3
+> - **Steps:** 1–2 — paper: failure table and power layout with drop calculation; 3 — SITL: motor failure on a hexa/X8 and on a quad; 4 — stand: disconnecting one ESC signal without props
+> - **Expected result:** a failure table with a remedy column; a power layout with currents, gauges and drops; the SITL motor failure in numbers: altitude loss, yaw rotation rate, `RCOU` outputs; a log for `check_lab_log.py`
+> - **Pass criteria:** every row has a remedy; drops calculated; hexa and X8 hold altitude (loss < 5 m), on `-f quad` the vehicle falls; log check — roll tracking p99 < 15°; in full in the self-check at the end
+> - **Typical errors:** failure not visible — `SIM_ENGINE_FAIL` holds the motor number instead of the mask (motor 3 is 4); the hexa loses altitude or spins — T/W on the remaining motors < 2, a conclusion about thrust margin, not a tuning error
+> - **Safety:** stand — frame clamped, props off, disconnect the signal with an insulated tool; with props — only on the stand, a ring or mesh, glasses, a disarm switch, nobody closer than 15 m (30 m for 7″ and larger) except the operator behind a shield
+
 ### Step 1. Failure table
 For your layout: failure of a motor (in each position), ESC, battery/connector, BEC, receiver, GPS, compass, IMU → survives or not / what is noticeable / what to do. A "remedy" column: redundancy, detection, failsafe.
 

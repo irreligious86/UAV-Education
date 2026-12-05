@@ -28,7 +28,9 @@ jobs:
           python scripts/check_diagrams.py
 
       - name: Validate content and curriculum
-        run: python scripts/validate_content.py
+        run: |
+          python scripts/validate_content.py
+          python scripts/check_labs.py
 
       - name: Rebuild site
         run: |
