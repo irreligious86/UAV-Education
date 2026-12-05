@@ -17,7 +17,7 @@ related:
 next:
   - ap-ahrs-choice
 source: content/ardupilot/ap-ekf.md
-source_hash: 78e32884366b
+source_hash: f8810fa731a4
 ---
 
 ## summary
@@ -77,27 +77,27 @@ A HeeWing T1 on its stock F405: there is no compass on board at all, and the GPS
 > - **Goal:** check EKF health, inject a GPS glitch in SITL up to the EKF failsafe and compare yaw from the compass and from GSF
 > - **Equipment and software:** SITL (ArduCopter), Mission Planner or MAVProxy
 > - **Input data:** none: the glitch is set by the simulator's `SIM_GPS*` parameters (names via `param show SIM_GPS*`); `FS_EKF_ACTION` and `EK3_SRC1_YAW` (1 and 8) are checked
-> - **Steps:** EKF health 1–3 — ground station; GPS glitch 1–4 — SITL (LOITER takeoff to 20 m, glitch, failsafe); sources — SITL
+> - **Steps:** 1 — ground station, items 1–3 (EKF health); 2 — SITL, items 1–4 (LOITER takeoff to 20 m, GPS glitch, failsafe); 3 — SITL (heading sources); 4 — recording the results
 > - **Expected result:** `ERR` 11/2 and the `POS` deviation as a number; the time from glitch start to the failsafe and what the vehicle did; seconds and meters of flight for GSF yaw to converge
 > - **Pass criteria:** `ERR` with `Subsys` 11, `ECode` 2 (after recovery, 0); failsafe triggered deliberately (`ERR` for subsystem 17, action exactly per `FS_EKF_ACTION`); GSF convergence recorded; in full in the self-check at the end
 > - **Typical errors:** variances rose but nothing happened — 1 or 2 selected and the mode does not require position (only 3 lands from any mode); yaw undefined on the ground with `EK3_SRC1_YAW = 8` — not an error; raising `FS_EKF_THRESH` blindly
 > - **Safety:** no hardware (SITL) — no physical risk
 
-### Checking EKF health
+### Step 1. Checking EKF health
 1. In Mission Planner, open the EKF status window from the HUD: the variance bars should be green and low.
 2. In MAVProxy: watch the `EKF3 IMU0 ...` messages at startup and wait for "is using GPS" before arming in a mode that requires position.
 3. On a pre-arm "EKF compass variance" or "EKF velocity variance", look for the cause in the compass (interference, calibration) or the GPS (few satellites, HDOP).
 
-### SITL lab: GPS glitch
+### Step 2. SITL lab: GPS glitch
 1. Take off in LOITER to 20 m.
 2. Inject a glitch with the simulator's `SIM_GPS*` parameters (get the current names with `param show SIM_GPS*`).
 3. Watch: the vehicle should hold on inertial data and reject the measurement; an `ERR` with the GPS subsystem appears in the log.
 4. Increase the glitch until the EKF failsafe triggers and confirm that `FS_EKF_ACTION` does what you selected.
 
-### Lab: sources
+### Step 3. Lab: sources
 Switch `EK3_SRC1_YAW` from 1 to 8 in SITL and see how the heading behaves on the ground and once the vehicle starts moving.
 
-### What you should get and what to record
+### Step 4. What you should get and what to record
 - **A small glitch** (a GNSS position jump of a few meters): the EKF rejects the measurement, and the vehicle holds on inertial data and the remaining sensors. The log has an `ERR` with the GPS subsystem (`Subsys` 11, `ECode` 2, which is `GPS_GLITCH`; after recovery, `ECode` 0), and the normalized position innovation rises in `XKF3` or `XKF4`. The vehicle position in `POS` barely moves; record by how much.
 - **A large, long glitch:** the innovations do not come back, the variances rise above `FS_EKF_THRESH`, the EKF failsafe triggers (subsystem 17), and the `FS_EKF_ACTION` action is carried out (1 is Land and 2 is AltHold, both only if the current mode requires position; 3 is Land from all modes, even from STABILIZE). Record the time from the start of the glitch to the failsafe and what the vehicle did.
 - **Yaw without a compass.** `EK3_SRC1_YAW = 8` takes the yaw from the GSF estimator, which derives it from GNSS movement. On the ground the yaw is undefined or inaccurate; once the flight starts it converges within seconds of movement. Compare with `EK3_SRC1_YAW = 1` (compass): how many seconds and meters of flight GSF needed.

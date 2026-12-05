@@ -18,7 +18,7 @@ related:
 next:
   - f-aero-props
 source: content/foundation/f-mechanics.md
-source_hash: 3f799c3945a2
+source_hash: 48e45f06cbd8
 ---
 
 ## summary
@@ -80,7 +80,7 @@ Putting it all together: for any maneuver you can estimate the thrust needed (�
 > - **Input data:** mass m with the battery, arm L, masses of large parts and their distances from the center; reference — the 1.4 kg example from the theory
 > - **Steps:** 1–3 — calculation (data, mode table, moments of inertia), 4 — field (hover and roll flights, check against the log)
 > - **Expected result:** a mode table (hover, 3 m/s² climb, 30° and 45° bank) with thrust, current and margin; I_roll, I_pitch, I_yaw; hover current and angular acceleration from the log — in the build passport
-> - **Pass criteria:** the 1.4 kg example matches (1400 gf, 1830 gf, I ≈ 0.0032 kg·m²); thrust margin in the heaviest mode ≥ 20 %; hover current within 20 % of the log; angular acceleration same order of magnitude; in full in the self-check reference at the end
+> - **Pass criteria:** the 1.4 kg example matches (1400 gf, 1830 gf, I ≈ 0.0032 kg·m²); thrust margin in the heaviest mode ≥ 20 %; hover current within 20 % of the log; angular acceleration same order of magnitude; in full in the self-check at the end
 > - **Typical errors:** I orders of magnitude above the reference — masses in grams, arms in centimeters; I_yaw smaller than I_roll — that cannot happen; hover current far above calculated — wrong mass, table for another voltage, damaged props, wind
 > - **Safety:** in the hover and roll flights nobody within 15 m (30 m for 7″ and larger); abort: level the aircraft and land on any oscillation
 
@@ -98,6 +98,8 @@ From the hover log: hover throttle and current (the hover and roll flights for t
 
 ### Lab
 A table of modes and moments of inertia for your own build, cross-checked with the log on two numbers (hover current, angular acceleration). Keep it in the build's spec sheet.
+
+Self-check: the lab is done when the 1.4 kg example matches (hover 1400 gf, 3 m/s² upward acceleration — 1830 gf, I ≈ 0.0032 kg·m²); for your own build thrust, current and margin are calculated for hover, a 3 m/s² climb, 30° and 45° bank, and I_roll, I_pitch, I_yaw are recorded; the margin to maximum thrust in the heaviest mode is at least 20 %, the calculated hover current differs from the log by no more than 20 %, and the angular acceleration from the log and the estimate α = ΔT_max·L / I match in order of magnitude.
 
 **Reference for self-check.** First check the formulas on the 1.4 kg example from the theory: hover 1400 gf (350 gf per motor), 3 m/s² upward acceleration — 1830 gf, 30° bank — ×1.155, 45° bank — ×1.41; four motors of 35 g on 15 cm arms give I ≈ 0.0032 kg·m². For your own build: the margin to maximum thrust in the heaviest mode is at least 20 %, the calculated hover current differs from the log by no more than 20 %, the angular acceleration from the log and the estimate α = ΔT_max·L / I match in order of magnitude (reference values from the theory: 5" — about 125 rad/s², a large X8 — about 6.7). Common wrong results: I came out orders of magnitude larger than the reference values — the masses were plugged in as grams and the arms as centimeters instead of kg and m; I_yaw came out smaller than I_roll — that cannot happen: about the vertical axis all the masses are farther from the axis, and this moment of inertia is the largest.
 

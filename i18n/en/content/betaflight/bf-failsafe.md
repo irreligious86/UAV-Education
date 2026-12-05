@@ -16,7 +16,7 @@ related:
 next:
   - bf-rpm-filter
 source: content/betaflight/bf-failsafe.md
-source_hash: af4df93b1048
+source_hash: 751433978f1d
 ---
 
 ## summary
@@ -125,7 +125,7 @@ A GPS with a fix of ≥ `gps_rescue_min_sats` (8 by default) **before arming** (
 > - **Input data:** current values from `get failsafe` and `rxfail`; the step 2 config (`failsafe_delay = 15`, `failsafe_throttle = 1250`, `failsafe_landing_time = 45`); a working altitude of up to 30 m
 > - **Steps:** 1–2 — CLI and the Modes tab (values, AUTO-LAND); 3 — a flight with a log in the field; 4 — the test: item 1 — bench without props, items 2–3 — controlled field test, item 4 — the log entry
 > - **Expected result:** the hover throttle from the log; the measured descent rate v; the recalculated `failsafe_landing_time`; a log entry: date, settings, h_max and v
-> - **Pass criteria:** under `failsafe_delay` (1.5 s) — only Stage 1, `RXLOSS`; longer — `!FS!`, about 1 m/s descent, disarm after 45 s; time ≥ h_max / v × 1.5; in full in the self-check reference at the end
+> - **Pass criteria:** under `failsafe_delay` (1.5 s) — only Stage 1, `RXLOSS`; longer — `!FS!`, about 1 m/s descent, disarm after 45 s; time ≥ h_max / v × 1.5; in full in the self-check at the end
 > - **Typical errors:** a time shorter than h_max / v — a disarm in the air; the drone climbs — `failsafe_throttle` is not below hover; it tumbles or drifts sideways — the accelerometer is disabled or not calibrated
 > - **Safety:** item 1 — no props, receiver on No Pulses; fly only after item 1, nobody within 30 m, an observer, a full battery, 5–10 m over a soft surface, descent test at 10 m; abort if no reaction within 2 × `failsafe_delay`, heading toward people or obstacles, or battery at reserve; after a Stage 2 touchdown release the switch, disarm; with DROP skip items 2–3
 
@@ -165,6 +165,8 @@ The order is the four stages from `f-safety` («Testing failsafe: four stages»)
 2. With props, at an altitude of 5–10 m over a soft surface: in ANGLE turn the switch on for about 1 s (shorter than `failsafe_delay`), release. Repeat, holding it longer than `failsafe_delay`.
 3. The descent rate: at 10 m hold the switch for 5 s longer than `failsafe_delay`, release, take over control. From the log (`baroAlt` or `GPS_altitude`) or from the OSD calculate v = Δh / Δt and recalculate `failsafe_landing_time` = h_max / v × 1.5 (subsection “AUTO-LAND time”). If you let the aircraft land in Stage 2, release the switch after touchdown and disarm: without a baro the motors spin at `failsafe_throttle` until the time runs out.
 4. Write the test date, the settings, h_max and the measured v in the drone's log.
+
+Self-check: the lab is done when, without props, the switch gives `RXLOSS` in the OSD and, after `failsafe_delay`, `!FS!`, and control returns after release; in the field a hold shorter than `failsafe_delay` (1.5 s) gives only Stage 1 with `RXLOSS`, and a longer one gives Stage 2 with `!FS!`, a descent of about 1 m/s and a disarm after `failsafe_landing_time` = 45 s; the descent rate v is measured, `failsafe_landing_time` is recalculated to no less than h_max / v × 1.5, and the date, the settings, h_max and v are written in the drone's log.
 
 **Reference for self-check.** With the config from step 2 the correct result is this: while the switch is on for less than `failsafe_delay` (1.5 s), only Stage 1 runs — the OSD Warnings element shows `RXLOSS`, and control returns immediately after release. Hold it longer than 1.5 s — Stage 2: the flight-mode element shows `!FS!`, and after the failsafe disarm the warnings add `FAILSAFE` (the OSD texts are read from `osd/osd_warnings.c` and `flight/failsafe.c`, not bench-verified); sticks centered, ANGLE, throttle at `failsafe_throttle`, a descent of about 1 m/s (over the 5 s of holding in item 3 of step 4 — about 5 m), a disarm after `failsafe_landing_time` = 45 s; after it, arming is possible only by turning ARM off and on again. The time is consistent if the value written in the log is no less than h_max / v × 1.5 by your measurements: at v = 1 m/s and h_max = 30 m — 45 s; at v = 1.5 m/s 30 s is enough; at v = 0.7 m/s you need 65 s. A wrong result is a time shorter than h_max / v: at the working altitude the aircraft disarms in the air. The drone climbs or hovers — `failsafe_throttle` is not below hover throttle, go back to step 3. The drone tumbles or drifts off to the side — the accelerometer is disabled or not calibrated.
 

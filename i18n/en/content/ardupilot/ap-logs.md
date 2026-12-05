@@ -16,7 +16,7 @@ related:
 next:
   - ap-lua
 source: content/ardupilot/ap-logs.md
-source_hash: f6ea336dbf94
+source_hash: 27affc462f0a
 ---
 
 ## summary
@@ -143,13 +143,13 @@ Apply suggested changes one at a time, with a log before and after. Never load a
 > - **Goal:** compute vibration and clipping from a log with a DFReader script, find and analyse a motor failure in SITL, and repeat the analysis on a real hover log
 > - **Equipment and software:** SITL, Python with pymavlink, the lesson's script (`python vibe_report.py 00000012.BIN`)
 > - **Input data:** a SITL log from the `logs/` folder; a motor failure set by `SIM_ENGINE_FAIL` and `SIM_ENGINE_MUL` (0.5–0.6 or a hexa/octa); a real hover log
-> - **Steps:** lab 1–4 — SITL (mission with a failure on a switch, log, failure moment from `RCIN`, five-line analysis); real log — the same analysis on an existing hover log
+> - **Steps:** 1 — the DFReader script (SITL log); 2 — SITL, items 1–4 (mission with a failure on a switch, log, failure moment from `RCIN`, five-line analysis); 3 — the same analysis on an existing real hover log; 4 — recording the results
 > - **Expected result:** `VIBE` median and p95 for three axes and clipping; every `ERR` decoded; time to stabilization and maximum roll deviation; the five-line analysis next to the log; `CTUN.ThH` against `MOT_THST_HOVER`, sag in `BAT`
 > - **Pass criteria:** in SITL a few m/s² and 0 clipping events; every `ERR` decoded; failure found from `PARM`/`RCIN` with `ATT.DesRoll`/`ATT.Roll` diverging and `RCOU` spreading; five items in the analysis; in full in the self-check at the end
 > - **Typical errors:** in SITL the median is tens of m/s² or clipping is nonzero — the script reads the wrong field or IMU; the quad crashed — a complete failure was set (`SIM_ENGINE_MUL = 0`); log ends in the air — board power lost
 > - **Safety:** no hardware (SITL and existing logs) — no physical risk
 
-### Script: vibration and clipping from a log
+### Step 1. Script: vibration and clipping from a log
 ```python
 import sys
 from pymavlink import DFReader
@@ -180,19 +180,19 @@ for t, sub, code in errors:
 
 Run it: `python vibe_report.py 00000012.BIN`. A median above 30 or nonzero clipping means mechanics first, then everything else.
 
-### Lab
+### Step 2. A motor failure in SITL
 1. Fly a mission in SITL with a motor failure on a switch.
 2. Download the log (in SITL, the `logs/` folder).
 3. Find the moment of the failure from `RCIN` (the switch) and see how `DesRoll`/`Roll` diverged and the motor outputs (`RCOU`) rose.
 4. Write yourself a five-line analysis: what happened, when, how the vehicle coped, which parameters are worth changing.
 
-### A real log
+### Step 3. A real log
 Repeat the same with a log of a real hover: vibration, hover throttle (`CTUN.ThH`), battery sag. Save the log and the analysis in the drone's folder with the date.
 
 ### How to set up a motor failure in SITL
 The failure is set with simulator parameters: `SIM_ENGINE_FAIL` is the motor mask (bit 0 is output 1), `SIM_ENGINE_MUL` is the multiplier applied to their thrust. On a quadcopter a complete failure (`SIM_ENGINE_MUL = 0`) means a crash, so for a training analysis use a partial failure (0.5–0.6) or a hexa or octa frame, which survives the complete failure of one motor. You can see the moment of the failure in the log from the `PARM` record with the new parameter value, or from the switch in `RCIN` if the failure is tied to a transmitter channel.
 
-### What you should get and what to record
+### Step 4. What you should get and what to record
 - **Script.** In SITL the vibration is low (a few m/s²) and there is no clipping, because there are no mechanics. On a real vehicle you need a median below 30 m/s² and zero clipping: only then do you analyze the rest. Record the median and p95 for the three axes.
 - **ERR.** Decode every record with the subsystem list from the theory: time, subsystem, code, what it means.
 - **Failure.** A fraction of a second after it, `ATT.DesRoll` and `ATT.Roll` diverge, and the motor outputs in `RCOU` spread apart: the remaining motors run with margin, and the failed one goes to maximum trying to produce thrust. Record the time to stabilization and the maximum roll deviation.

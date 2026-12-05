@@ -18,7 +18,7 @@ related:
 next:
   - el-measure
 source: content/electronics/el-battery-packs.md
-source_hash: fe0d9d639d6f
+source_hash: bc9b8ce977b9
 ---
 
 ## summary
@@ -92,7 +92,7 @@ The charger shows IR per cell: a new 21700 is ≈ 15–25 mΩ; a rise to 50+ is 
 > - **Input data:** average hover/cruise current from the log, desired time and mass; the cell datasheet (capacity, continuous current, IR); for checking the formulas — the worked 6S4P of P42A
 > - **Steps:** 1–2 — calculation (chemistry by C-rate, S/P with 40% margin); 3 — welding design on paper, building optional; 4 — bench: charge, discharge to 3.0 V/cell or a flight with a current log, sag, temperature
 > - **Expected result:** pack R, sag, heat, mass and Wh/kg compared with LiPo; the welding layout; group voltages, real capacity (integral of I·dt), R = ΔU/I, temperature after discharge
-> - **Pass criteria:** capacity ≥ 90 % of rated × P, temperature ≤ 45 °C, measured R = ΔU/I not above the calculated value including the strip; in full in the self-check reference at the end
+> - **Pass criteria:** capacity ≥ 90 % of rated × P, temperature ≤ 45 °C, measured R = ΔU/I not above the calculated value including the strip; in full in the self-check at the end
 > - **Typical errors:** R computed without dividing by P (150 mΩ instead of 38); P taken right at the rated current without the 0.6 factor; one group always lower — weak cell or bad weld; heavy sag — too few P or thin strip
 > - **Safety:** charge supervised, at most the datasheet standard current, in a fireproof bag or box on a non-flammable surface; no charging a damaged pack or odd group; stop the discharge above 60 °C or on smell, hissing or swelling; welding — insulators, glasses, sand, water bucket, fuse before connecting; flight — nobody within 15 m (30 m for 7″+), land at 3.0 V/cell under load
 
@@ -110,6 +110,8 @@ Drawing: cell layout, strip direction, run cross-section for the group current, 
 2. Discharge at a constant load to 3.0 V per cell: a discharger with a voltage cut-off, or a resistor rated for the pack voltage × the test current, on a non-flammable surface, with the pack in a fireproof bag or box and supervised the whole time; a thermometer probe taped to the middle of the pack, and the discharge stops at once if the pack passes 60 °C (a course guideline) or smells, hisses or swells. Or a flight with a current log, with nobody within 15 m (30 m for 7″ and larger) of the flight path, landed at 3.0 V per cell under load. the integral of I·dt is the real capacity. Compare with datasheet × P: ≥ 90% is normal.
 3. Sag: voltage at no load and under 1C after 10 s; pack R = ΔU/I. Compare with the calculation.
 4. Pack temperature after the discharge ≤ 45 °C.
+
+Self-check: the lab is done when the step 2 formulas match on the worked 6S4P P42A example (pack R ≈ 38 mΩ without strip, sag at 60 A ≈ 2.3–3.5 V, mass ≈ 1.85 kg, ≈ 195 Wh/kg); for your own aircraft the chemistry is chosen and S/P with a 40% margin, the pack R, sag, heat, mass and Wh/kg are calculated; the welding layout is designed; the step 4 test gave a capacity ≥ 90 % of datasheet × P, a temperature after the discharge ≤ 45 °C and a measured R = ΔU/I no higher than the calculated value including the strip.
 
 **Reference answer for self-check.** First check the step 2 formulas on the worked 6S4P P42A example: pack R ≈ 25 mΩ × 6 / 4 ≈ 38 mΩ (10–20 mΩ more with strip and joints), sag at 60 A ≈ 2.3–3.5 V, heat at 0.05 Ω is 180 W, mass ≈ 1.85 kg and ≈ 195 Wh/kg. If these match, plug in your own cell. The step 4 test passes when the capacity is ≥ 90 % of datasheet × P, the temperature is ≤ 45 °C, and the measured R = ΔU/I is no higher than the calculated value including the strip. Two common calculation errors: R calculated without dividing by P (150 mΩ instead of 38), and P chosen "just enough" for the datasheet current without the 0.6 factor, so that under load you "lose" almost a cell. If the measured R is noticeably above the calculation, or the group IRs differ by more than 30 %, check the welds and the cells of the weak group.
 

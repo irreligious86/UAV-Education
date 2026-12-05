@@ -16,7 +16,7 @@ related:
 next:
   - bf-intro
 source: content/tools/tools-overview.md
-source_hash: 6c0f513c3e82
+source_hash: c646521e10a7
 ---
 
 ## summary
@@ -158,26 +158,26 @@ Betaflight: flash on the FC → download through the configurator (Blackbox tab)
 > - **Goal:** install a working tool stack and keep the vehicle config as code: save, commit, change one parameter and see exactly that line in `git diff`
 > - **Equipment and software:** Betaflight App, Mission Planner or QGroundControl; Python 3 in a venv (pymavlink, MAVProxy, orangebox and others), git, a serial terminal, ArduCopter 4.7.2 SITL and `tools_lab.py`
 > - **Input data:** none; a `drones/` repository with the layout from the theory; for your vehicle — its `diff all` or `.param`
-> - **Steps:** "Minimal installation" — PC; "First commit" — your vehicle over USB; then the SITL run of `tools_lab.py` (stack, `.param`, git) and the final "Lab" — two diffs of your vehicle differing in one parameter
+> - **Steps:** 1 — PC (minimal installation); 2 — your vehicle over USB (first commit); 3 — the SITL run of `tools_lab.py` (stack, `.param`, git); 4 — two diffs of your vehicle differing in one parameter
 > - **Expected result:** stack versions; the SITL `.param` file and `git diff`; your vehicle's config with date and board in the name; `git log --oneline` with two commits and a "why" message
 > - **Pass criteria:** 1370 ± 50 parameters saved; `RTL_ALT` gave "no answer", `RTL_ALT_M` — "ack 30"; `git diff` is exactly `-RTL_ALT_M,15` / `+RTL_ALT_M,30`; for your vehicle `git diff` shows exactly one changed line; in full in the self-check at the end
 > - **Typical errors:** hundreds of lines in the diff — `dump` saved instead of `diff all`; `INS_GYROFFS_*`, `BARO*_GND_PRESS` in the SITL diff — baseline taken before boot calibration ended, wait 60 s; no RTL line — `RTL_ALT` written instead of `RTL_ALT_M`
 > - **Safety:** SITL and config work over USB — no physical risk
 
-### Minimal installation
+### Step 1. Minimal installation
 1. Betaflight App, Mission Planner or QGroundControl.
 2. Python 3 + `pip install pyserial pymavlink scipy matplotlib` in a venv, then `pip install orangebox` separately (it will exit with an ERROR about `bb2csv`, but the library gets installed).
 3. Git; a `drones/` repository with the structure above.
 4. A serial terminal.
 5. For ArduPilot, SITL following the "SITL: a drone without a drone" module.
 
-### First commit
+### Step 2. First commit
 1. Connect the drone, `diff all` in the CLI (or save a `.param`).
 2. Save it to `drones/<name>/configs/<date>_<name>_<board>_diff.txt`.
 3. `git add`, `git commit -m "<name>: baseline <date>"`.
 4. After any change, a new file and a commit describing what and why.
 
-### SITL lab (done): stack, `.param`, git
+### Step 3. SITL lab (done): stack, `.param`, git
 No vehicle needed: the same "save → commit → change one thing → compare" cycle runs on ArduCopter 4.7.2 SITL. Preparation: `python3 -m venv ~/uav && . ~/uav/bin/activate && pip install pymavlink MAVProxy pyulog mavsdk pyserial numpy scipy matplotlib`, then, as a separate last command, `pip install orangebox`. It will finish with an ERROR about `bb2csv` and exit code 1, but the library gets installed (`from orangebox import Parser` works). In one command with other packages this error aborts the installation of the rest, and the script then fails on the very first line, the one with the versions. Start SITL: `arducopter -S --model + -I 6 -w --defaults Tools/autotest/default_params/copter.parm --home -35.363261,149.165230,584,353`, then `python3 tools_lab.py tcp:127.0.0.1:5820 ~/lab-repo`. The script prints the stack versions, waits 60 s, saves all parameters to `drones/sitl-copter/configs/2026-11-26_sitl-copter_SITL.param`, commits, tries to write `RTL_ALT` (the pre-4.7 name) and `RTL_ALT_M` (the 4.7 name), saves again after 20 s and shows the `git diff`.
 
 ```python
@@ -263,7 +263,7 @@ If the difference has more lines than you changed, unexpected changes got into t
 - Saving a `dump` instead of `diff all`: a dump has hundreds of lines of default values, and the useful change gets lost in it.
 - A commit with no "why." Six months later "changed filter" tells you nothing, while "rpm_filter_min_hz 100→50: 10" motors below 100 Hz in hover" does.
 
-### Lab
+### Step 4. Two diffs of your vehicle
 Make two diffs that differ in one parameter and look at the `git diff` between them. This is the first "code review" of your own drone.
 
 Self-check: the lab is done when **(SITL)** the script printed the stack versions (pymavlink 2.4.x, MAVProxy 1.8.x, or newer, in which case record yours), 1370 ± 50 ArduCopter 4.7.x parameters are saved, `RTL_ALT` gave "no answer," `RTL_ALT_M` gave "ack 30," and `git diff` shows exactly two lines, `-RTL_ALT_M,15` / `+RTL_ALT_M,30`; **(your vehicle)** the `drones/` repository is created with the structure, the config is saved with the date and board in its name and committed with a description, `git log --oneline drones/<name>/configs/` shows two lines with clear descriptions, and `git diff` of the two configs shows exactly one changed line, the one you changed, with the "why" in the commit message.

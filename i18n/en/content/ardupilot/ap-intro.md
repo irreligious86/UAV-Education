@@ -16,7 +16,7 @@ related:
 next:
   - ap-sitl
 source: content/ardupilot/ap-intro.md
-source_hash: 33b34ef78dbe
+source_hash: 513ad97acbda
 ---
 
 ## summary
@@ -217,19 +217,19 @@ You choose a board by features, not by price. There is one threshold in the sour
 > - **Goal:** find the key frame, arming and failsafe parameters in SITL, save them to a dated file, compare STABILIZE, ALT_HOLD and LOITER and check the first hover with a log script
 > - **Equipment and software:** SITL (ArduCopter 4.6.3), a ground station, `check_lab_log.py --lab hover`; for the pre-flight check — your own copter, Motor Test, a transmitter
 > - **Input data:** SITL with the default frame (no `-f`); the parameters `FRAME_CLASS`, `FRAME_TYPE`, `ARMING_SKIPCHK` (`ARMING_CHECK` in SITL), `FS_THR_ENABLE`; a hover log
-> - **Steps:** first list 1–4 — SITL (parameters, file, modes); pre-flight check: 1–4 — bench without props (Motor Test, calibrations, failsafe: SITL then bench, `PreArm`), 5 — field (hover)
+> - **Steps:** 1 — SITL, items 1–4 (parameters, file, modes); 2 — items 1–4 — bench without props (Motor Test, calibrations, failsafe: SITL then bench, `PreArm`), item 5 — field (hover); 3 — records and the scripted hover check on the log
 > - **Expected result:** the values of the four parameters with a sentence on each; the file `2026-11-09_sitl-quad.param`; what each mode holds and the LOITER refusal message; the `check_lab_log.py --lab hover` output next to the log
 > - **Pass criteria:** file saved before changes; `FRAME_CLASS = 1`, `FRAME_TYPE = 0`; mode notes match the reference; `check_lab_log.py --lab hover` passes every item (vibration p95 < 30, no clipping, hover `CTUN.ThO` 0.2–0.6, attitude tracking p99 < 10°, battery sag < 15%); in full in the self-check at the end
 > - **Typical errors:** LOITER "does not engage" before a GPS fix — an expected refusal, not a fault; `FRAME_TYPE = 1` — SITL started with `-f X`; `PreArm` — read the message and remove the cause, do not disable the checks
 > - **Safety:** props off for Motor Test, calibrations (ESC — full throttle) and failsafe; first flight — nobody within 15 m (30 m for 7″+), 30 s at 1–2 m; jerk or spin — throttle to zero and disarm, oscillation — land
 
-### A first look with no risk
+### Step 1. A first look with no risk
 1. Go through the SITL module: everything below can be done in the simulator.
 2. Open the full parameter list in the GCS and find `FRAME_CLASS`, `FRAME_TYPE`, `ARMING_SKIPCHK`, and `FS_THR_ENABLE` (in SITL 4.6.3 you will see `ARMING_CHECK` instead of `ARMING_SKIPCHK`).
 3. Save the parameters to a file with the date in its name.
 4. Switch the modes STABILIZE → ALT_HOLD → LOITER in SITL and see which ones require GPS.
 
-### Check before the first real flight
+### Step 2. Check before the first real flight
 1. The frame type and the motor order are verified with the props off (Motor Test).
 2. The calibrations are done: accelerometer, compass (if there is one), radio, ESCs (props off: an ESC calibration runs the motors at full throttle).
 3. The radio and battery failsafes are configured and tested: in SITL (`SIM_RC_FAIL = 1`), then on the bench with props off: STABILIZE, throttle at zero, transmitter off, disarm in about 1 s.
@@ -238,7 +238,7 @@ You choose a board by features, not by price. There is one threshold in the sour
 
 **Automatic check of the first hover:** `examples/sitl-pymavlink/check_lab_log.py <log.bin> --lab hover` checks vibration p95 < 30, no clipping, `CTUN.ThO` in hover of 0.2–0.6 (this is a fraction of maximum thrust before the `MOT_THST_EXPO` curve, not a stick position: ThO ≈ 1/(T/W), that is, T/W from ~1.7 to 5), attitude tracking p99 < 10°, and battery sag < 15%.
 
-### What you should get and what to record
+### Step 3. What you should get and what to record
 - **Parameters.** `FRAME_CLASS = 1` (Quad), `FRAME_TYPE = 0` (Plus) is the default SITL frame (`sim_vehicle.py -v ArduCopter` without `-f` or with `-f quad`); a Quad X (`FRAME_TYPE = 1`) is started with `-f X`. `FS_THR_ENABLE` is the action on loss of the transmitter signal (the default is 1, RTL). The checks before arming are set by `ARMING_SKIPCHK` (0 means none is skipped); in SITL 4.6.3 it is `ARMING_CHECK` with the inverted meaning (1 means all enabled). For each parameter record the value and one sentence about what it does.
 - **Parameter file:** `2026-11-09_sitl-quad.param`. Save before any change: it is your rollback point.
 - **Modes.** STABILIZE works right away: the stick sets the angle, and the throttle is yours. ALT_HOLD holds altitude from the barometer, and horizontally the vehicle drifts. LOITER holds a point and requires a position estimate (GPS and a converged EKF). If you switch to LOITER before the GPS has a fix, the mode does not engage, and the ground station shows a refusal. Record which message you got: it checks that you understand how modes depend on sensors.

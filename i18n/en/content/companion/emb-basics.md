@@ -19,7 +19,7 @@ related:
 next:
   - emb-protocols
 source: content/companion/emb-basics.md
-source_hash: a208c31114db
+source_hash: 58a4b8c1fa32
 ---
 
 ## summary
@@ -66,7 +66,7 @@ A hardware timer that resets the MCU if it is not "fed". Betaflight/ArduPilot/PX
 > - **Input data:** none; the code of `sensor_task` and `uart_task` is in the text of the first step
 > - **Steps:** 1–3 — the ESP32 board on the bench (two tasks and a queue, 10 s of output, jitter from `dt_us`, breaking it with a busy-wait at priority 11 and a flash write in `sensor_task`); 4 — reading firmware (`src/main/fc/core.c`, `ArduCopter/Copter.cpp`)
 > - **Expected result:** mean, std, max and histogram of `dt_us` before breaking, while broken and after the fix; the Betaflight loop task chain and the ArduPilot `scheduler_tasks[]` table
-> - **Pass criteria:** unbroken: mean `dt_us` ≈ 1000, std < 10 µs, max < 50 µs; priority 11: jitter in milliseconds (or TWDT); priority 3 and flash write moved out: numbers recover; in full in the self-check by the numbers in “Break it and fix it”
+> - **Pass criteria:** unbroken: mean `dt_us` ≈ 1000, std < 10 µs, max < 50 µs; priority 11: jitter in milliseconds (or TWDT); priority 3 and flash write moved out: numbers recover; in full in the self-check at the end
 > - **Typical errors:** std and max did not come back — a blocking call is still in `sensor_task`; reboot with “Task watchdog got triggered” — a task never yields the core; a crash in an ISR — a non-ISR-safe call (printf, malloc, plain xQueueSend) or code not in IRAM
 > - **Safety:** only an ESP32 board and source code, no motors or flight battery — no physical risk
 
@@ -103,10 +103,12 @@ Build, run, and save 10 s of output to a file.
 From `dt_us`: the mean (≈1000), std, maximum, a histogram. Expect std < 10 µs, max < 50.
 
 ### Step 3. Break it and fix it
-In `uart_task`, add a busy-wait loop of 5 ms with no `vTaskDelay(0)` (for example, `while (esp_timer_get_time() < t0 + 5000) {}`) and raise its priority to 11: watch the sensor jitter grow to milliseconds (or the TWDT fire). Set the priority back to 3, and the jitter recovers: preemption works. Then put a blocking flash write (NVS) into `sensor_task`, see the dropout, and move it to a separate task. Lab: two tasks through a queue, a jitter measurement, a blocking call shown and fixed. Self-check by the numbers: before breaking it, the mean `dt_us` ≈ 1000, std < 10 µs, max < 50 µs; with the busy-wait at priority 11, the sensor jitter grows to milliseconds (or the TWDT fires); after returning to priority 3 and moving the flash write to a separate task, the numbers return to the original ones. If std and max did not come back, a blocking call is still in `sensor_task`.
+In `uart_task`, add a busy-wait loop of 5 ms with no `vTaskDelay(0)` (for example, `while (esp_timer_get_time() < t0 + 5000) {}`) and raise its priority to 11: watch the sensor jitter grow to milliseconds (or the TWDT fire). Set the priority back to 3, and the jitter recovers: preemption works. Then put a blocking flash write (NVS) into `sensor_task`, see the dropout, and move it to a separate task. Lab: two tasks through a queue, a jitter measurement, a blocking call shown and fixed. If std and max did not come back, a blocking call is still in `sensor_task`.
 
 ### Step 4. Read the firmware
 In Betaflight `src/main/fc/core.c`: `taskMainPidLoop` → `subTaskPidController` → `subTaskMotorUpdate`; in `scheduler/scheduler.c`, how tasks are picked. In ArduPilot `ArduCopter/Copter.cpp`, the `scheduler_tasks[]` table: `FAST_TASK` (at the main loop rate: INS update → `run_rate_controller_main` → `motors_output_main` → AHRS…) and `SCHED_TASK(rc_loop, 250, …)` with a rate, a time budget, and a priority.
+
+Self-check: the lab is done when, before breaking it, the mean `dt_us` ≈ 1000, std < 10 µs, max < 50 µs; with the busy-wait at priority 11 the sensor jitter grows to milliseconds (or the TWDT fires); after returning to priority 3 and moving the flash write to a separate task the numbers return to the original ones; in Betaflight the chain `taskMainPidLoop` → `subTaskPidController` → `subTaskMotorUpdate` is found, and in ArduPilot the `scheduler_tasks[]` table.
 
 ## diagnostics
 - **Symptom:** the period jitter jumps to ms

@@ -15,7 +15,7 @@ related:
 next:
   - comp-mavlink
 source: content/companion/comp-intro.md
-source_hash: 2b6e73be1318
+source_hash: 79f1b11d86cf
 ---
 
 ## summary
@@ -79,25 +79,25 @@ Starter code for 2 and 3 is in `examples/` in the course repository.
 > - **Goal:** run a “companion” in SITL as a separate MAVLink component, log position to a file and show that stopping it in flight does not change the vehicle's behaviour
 > - **Equipment and software:** SITL only (ArduPilot Copter), Python and pymavlink, a GCS with MAVLink Inspector
 > - **Input data:** none; the observer code is in the text (“Observer code and what you should see”), connection `tcp:127.0.0.1:5762`
-> - **Steps:** the lists “Picking a platform for the job” (1–3) and “Architecture checklist before a project” (1–5) — paper; the observer, the interval request and stopping the process in flight in LOITER — SITL (“Lab”)
+> - **Steps:** 1–2 — paper (picking a platform for the job, the architecture checklist before a project); 3–4 — SITL (the observer, the interval request and stopping the process in flight in LOITER)
 > - **Expected result:** component 191 in MAVLink Inspector; `companion_track.csv` with position; a note on what happened on the stop and what would happen in GUIDED
 > - **Pass criteria:** component 191 of the same system visible in the GCS; after requesting a `GLOBAL_POSITION_INT` interval of 1 000 000 µs — one line per second; stopping in flight did not change the behaviour; in full in the self-check at the end
 > - **Typical errors:** empty file — interval not requested, port 5762 streams are off by default (`MAV2_POSITION = 0`); FC does not see the companion — wrong port, protocol or baud, or TX/RX swapped; a note “without the companion it crashes” — roles mixed up
 > - **Safety:** no hardware — no physical risk
 
-### Picking a platform for the job
+### Step 1. Picking a platform for the job
 1. Telemetry on a screen, status indication, settings from a phone: ESP32.
 2. Video, MAVLink routing, Python scripts: Raspberry Pi.
 3. Object detection, target following: Jetson.
 
-### Architecture checklist before a project
+### Step 2. Architecture checklist before a project
 1. What does the vehicle do if the companion shuts down in flight? The answer must be "it switches to mode X after a timeout".
 2. Which port and what baud rate carry MAVLink? Is there enough bandwidth for telemetry and commands?
 3. How is the companion powered? Not from the FC telemetry port.
 4. Who logs what: the FC to its SD card, the companion its own logs. Do the timestamps line up?
 5. How do you update the companion software in the field?
 
-### Observer code and what you should see
+### Step 3. Observer code and what you should see
 ```python
 import time
 from pymavlink import mavutil
@@ -122,7 +122,7 @@ with open("companion_track.csv", "a") as f:
 - On port 5762 (SERIAL1) Copter's streams are off by default (`MAV2_POSITION = 0`; `SR1_POSITION` before 4.7), so without a request the file stays empty. First request a `GLOBAL_POSITION_INT` interval of 1 000 000 µs (`MAV_CMD_SET_MESSAGE_INTERVAL`); then the file gets one line per second.
 - **Failure.** Stop the process (Ctrl+C or `kill`) while flying in LOITER. The vehicle keeps doing what it was doing, because it was not waiting for anything from the companion. Write that down as a fact. If the companion had been in control (GUIDED), stopping it would have made the targets time out; that is the next module.
 
-### Lab
+### Step 4. The companion as a separate process in SITL
 In SITL, start a "companion" as a separate pymavlink process (its own `component_id`) that reads `GLOBAL_POSITION_INT` once a second and writes it to a file. Stop the process in flight and confirm the vehicle did not notice.
 
 Self-check: the lab is done when the process with its own `component_id` shows in the GCS as component 191 of the same system, `companion_track.csv` gains one line per second after the interval request, stopping it in flight did not change the vehicle's behavior, and your notes say what would have happened if a companion controlling the vehicle in GUIDED had failed.

@@ -16,7 +16,7 @@ related:
 next:
   - link-elrs
 source: content/link/link-protocols.md
-source_hash: 1e187a6aa448
+source_hash: ecb1ee0a428e
 ---
 
 ## summary
@@ -110,13 +110,13 @@ How to check a receiver swap: in Receiver the channels are AETR with endpoints a
 > - **Goal:** connect a CRSF/ExpressLRS or SBUS receiver to Betaflight and check the protocol, channels, failsafe and telemetry
 > - **Equipment and software:** a flight controller with Betaflight (F4 or F7/H7/G4), a CRSF/ELRS or SBUS receiver, an EdgeTX radio, Betaflight Configurator and CLI
 > - **Input data:** none; the `get serialrx` output before the change
-> - **Steps:** no numbered steps: the “Connecting CRSF / ExpressLRS”, “Connecting SBUS”, “Check” sections and the failsafe and telemetry checks — all on the bench, failsafe without props
+> - **Steps:** 1 or 2 — connecting CRSF/ExpressLRS or SBUS; 3 — checking the channels in the Receiver tab; 4 — recording `get serialrx` and the channels, the failsafe and telemetry checks — all on the bench, failsafe without props
 > - **Expected result:** `get serialrx` output before and after the change; channel order and endpoints on the Receiver tab; the `RXLOSS` flag with the radio off; LQ and voltage sensors on the radio
 > - **Pass criteria:** `serialrx_provider = CRSF`, `serialrx_inverted = OFF`, `serialrx_halfduplex = OFF`; channels AETR, endpoints about 988–2012, centre 1500 ± a few units; `RXLOSS` with the radio off; in full in the self-check at the end
 > - **Typical errors:** SBUS on F4 wired to a UART without an inverter — channels do not move; the receiver holds last values — no `RXLOSS`; no controller TX → receiver RX wire or half-duplex on — no telemetry
 > - **Safety:** props off while the battery is connected; check the FC's reaction to switching the radio off on the ground without props
 
-### Connecting CRSF / ExpressLRS to Betaflight
+### Step 1. Connecting CRSF / ExpressLRS to Betaflight
 1. Cross the wires: receiver TX → flight controller RX, receiver RX → flight controller TX. Plus 5 V and GND.
 2. Ports: enable Serial Rx on that UART.
 3. Receiver: Serial (via UART), provider CRSF, telemetry on.
@@ -130,15 +130,15 @@ set serialrx_halfduplex = OFF
 save
 ```
 
-### Connecting SBUS
+### Step 2. Connecting SBUS
 1. On F4, only on a UART with a hardware inverter (the SBUS pad, per the board's schematic) or with a receiver that can output a non-inverted signal.
 2. On F7/H7/G4, on any UART; Betaflight switches inversion on by itself.
 3. Provider `SBUS`. Touch `serialrx_inverted` only if the receiver outputs non-inverted SBUS.
 
-### Check
+### Step 3. Check
 Receiver tab: the channels move with the sticks, the channel order matches (AETR), the range is about 1000–2000.
 
-### What you should get and what to record
+### Step 4. What you should get and what to record
 - **CLI.** `get serialrx` prints every receiver setting with `serialrx` in its name. For CRSF expect `serialrx_provider = CRSF`, `serialrx_inverted = OFF`, `serialrx_halfduplex = OFF`. Record the output before and after the change.
 - **Receiver tab.** The channels move with the sticks and in the right order: roll, pitch, throttle, yaw (AETR). With CRSF/ELRS the endpoints are about 988–2012, with SBUS about 988–2012 (FrSky ±100 %), depending on the radio's endpoints. Stick center is 1500 ± a few units; otherwise you need a calibration or subtrim on the radio.
 - **Failsafe.** Props off whenever the battery is connected. Switch the radio off: in Receiver the channels go to their failsafe values, and `status` shows the `RXLOSS` flag. Switch it back on and the channels return. This checks that the link really is monitored.

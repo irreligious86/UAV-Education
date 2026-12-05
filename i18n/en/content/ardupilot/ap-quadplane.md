@@ -18,7 +18,7 @@ related:
 next:
   - ap-vtol-modes
 source: content/ardupilot/ap-quadplane.md
-source_hash: 265a6178d960
+source_hash: 224ce6222730
 ---
 
 ## summary
@@ -108,13 +108,13 @@ The ArduPilot documentation does not compare the layouts, so the table below is 
 > - **Goal:** bring up a tilt QuadPlane with the props off: output map, `SERVOn_FUNCTION`, tilt and response in MANUAL and QSTABILIZE, arming and failsafe — then fly the first hover and transition
 > - **Equipment and software:** a tilt-rotor QuadPlane on ArduPlane, a ground station, Motor Test or a servo tester, a transmitter with an arming switch; SITL for the failsafe
 > - **Input data:** a parameter file saved before changes; the "output → device" map built by hand; `Q_ENABLE`, `Q_FRAME_CLASS`, `Q_TILT_*`
-> - **Steps:** protocol 1–7 — bench without props, 8 — arming and failsafe (SITL, bench, then flight); first flight 1–3 — field (hover, QLAND, transition)
+> - **Steps:** 1 — bench without props, items 1–7, item 8 — arming and failsafe (SITL, bench, then flight); 2 — field, items 1–3 (hover, QLAND, transition); 3 — records: output map, end positions, stick table
 > - **Expected result:** an "output → device → function → protocol → timer group" table; end positions `SERVOn_MIN/MAX/TRIM`; a "stick → what responds → which way" table for both modes
 > - **Pass criteria:** every `SERVOn_FUNCTION` matches the map; DShot motors and PWM servos share no timer group; motors forward in MANUAL, up in QSTABILIZE, no jerks or hum; arming only from the switch; ground failsafe triggers; in full in the self-check at the end
 > - **Typical errors:** a motor spins with no command or a servo drives against the mechanism — function on the wrong output (check the map); motors tilt the wrong way — no `SERVOn_REVERSED`; servo hums at power-up — output on a motor protocol
 > - **Safety:** props off for the whole protocol; failsafe first in SITL, in flight only after the first transitions, RTL from a switch first; hover 30 s at 1–2 m, nobody within 30 m, jerk or oscillation — zero throttle, disarm; transition from 60 m into the wind, 200 m corridor, QHOVER on a switch; no 'Transition airspeed reached' within `Q_TRANS_FAIL` or bank over 30° — QHOVER, QLAND
 
-### Bring-up protocol (props off!)
+### Step 1. Bring-up protocol (props off!)
 1. Save the parameters to a file.
 2. Build the "output → physical device" map by hand, one output at a time.
 3. Assign `SERVOn_FUNCTION` from the map. Place the motors and servos in timer groups with compatible protocols.
@@ -124,12 +124,12 @@ The ArduPilot documentation does not compare the layouts, so the table below is 
 7. Check the response of the surfaces and the tilt to roll, pitch, and yaw in both modes.
 8. Arming only from the switch. Failsafe: SITL first (`SIM_RC_FAIL = 1`); then on the bench with props off: arm in QSTABILIZE, throttle at zero, transmitter off, and the throttle-failsafe message and the configured action appear (`ap-setup-plane`, item 5); in flight only after the first transitions, at 60 m or more, first RTL from a switch (RTL in one of the `FLTMODE1..6` slots, 1 and 2 by default, or `RCx_OPTION = 4`; check it after QHOVER has been put on the switch), then the transmitter off (`f-safety`).
 
-### First flight
+### Step 2. First flight
 1. QSTABILIZE: a 30 s hover at 1–2 m, nobody within 30 m; abort: a jerk, a spin or oscillation means throttle to zero and disarm; assess the yaw from vectored yaw.
 2. QLAND from a low altitude.
 3. Transition to a fixed-wing mode only after a confident hover, at 60 m or more, into the wind, with a clear straight corridor of at least 200 m ahead and nobody within 30 m of it, and QHOVER on a switch. Abort: if 'Transition airspeed reached' has not appeared within `Q_TRANS_FAIL`, or the bank exceeds 30°, switch to QHOVER and land in QLAND (`ap-vtol-modes`).
 
-### What you should get and what to record
+### Step 3. What you should get and what to record
 - **The output map** is a table made before you assign functions: "output → what is connected → expected function → protocol (PWM/DShot) → timer group". You fill it in by driving one output at a time (Motor Test, a servo tester, or `SERVOn_*` by hand), not from memory.
 - **Cross-check.** Every `SERVOn_FUNCTION` matches the map. Motors on DShot and servos on PWM do not share a timer group; otherwise the protocols conflict. No output in the table may be left with a function that is not in the map.
 - **Tilt on the ground.** In MANUAL the motors point forward, in QSTABILIZE they point up. The change is smooth, with no jerks and no servo driving against the mechanism; a stalled servo hums and gets hot. Record the end positions (`SERVOn_MIN/MAX/TRIM`) after setup.

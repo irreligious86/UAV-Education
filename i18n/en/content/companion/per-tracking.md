@@ -20,7 +20,7 @@ related:
 next:
   - eng-systems
 source: content/companion/per-tracking.md
-source_hash: 4899a4ba3d43
+source_hash: fcb74d45ea53
 ---
 
 ## summary
@@ -136,7 +136,9 @@ A P velocity controller in GUIDED (`BODY_OFFSET_NED`) or Offboard from `examples
 Check each one: the watchdog (target gone for 0.5 s → velocity 0), the timeout (3 s → Loiter with RC throttle at mid, BRAKE without a pilot), a false detection (an error jump → discarded), the takeover from the transmitter (switch the mode in SITL through RC override): the companion goes quiet. Limits: in ArduPilot SITL set `WP_SPD = 3` (on 4.6, `WPNAV_SPEED = 300`) and send 6 m/s bypassing the clipping: the vehicle flies at about 6 m/s, there is no limit on the autopilot side; with the companion clipping, it flies no faster than v_max. Geofence: `FENCE_ENABLE = 1`, `FENCE_RADIUS` 30 m, a command "outward": the vehicle stops about `FENCE_MARGIN` short of the circle, the mode stays GUIDED, and the companion must detect "velocity commanded, no movement".
 
 ### Step 5. Analysis
-A combined plot: the error, the command, the actual velocity (`XKF1.VN/VE`), the mode; the chain latency from the cross-correlation of command → velocity. Self-check: the lab is done when the K_p limit is calculated for your own latency and confirmed in SITL, the loop works with limits, every safeguard is checked (watchdog, timeout, false detection, takeover), and the chain latency is measured by cross-correlation.
+A combined plot: the error, the command, the actual velocity (`XKF1.VN/VE`), the mode; the chain latency from the cross-correlation of command → velocity.
+
+Self-check: the lab is done when the K_p limit is calculated for your own latency and confirmed in SITL, K_p is chosen with a margin of 3–5 times, the loop works with the limits v_max = 2 and a_max = 2, every safeguard is checked (watchdog — target gone for 0.5 s → velocity 0, timeout — 3 s → Loiter or BRAKE, false detection, takeover), and the chain latency is measured by cross-correlation.
 
 ## diagnostics
 - **Symptom:** the vehicle oscillates around the target

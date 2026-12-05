@@ -36,7 +36,7 @@ related:
 next:
   - bf-rpm-filter
 source: content/betaflight/bf-filters.md
-source_hash: 40bfd695d9a6
+source_hash: 4878d365ab46
 ---
 
 ## summary
@@ -115,7 +115,7 @@ A peak that does not go away after balancing and the RPM filter is mechanical (t
 > - **Input data:** a saved `diff all`; the step 1 baseline (`simplified_gyro_filter_multiplier = 100`, `dyn_notch_count = 2`, `dyn_notch_q = 300`)
 > - **Steps:** 0 — preparation, the `E` check in the Motors tab — bench without props; 1 — baseline and log in the field; 2–3 — reading the spectrum and decisions at the computer; 4 — recording the result
 > - **Expected result:** before/after spectra with frequencies and attenuation in dB labeled; a “parameter — was — now — why — effect” table; motor temperature before/after; `diff all` in the repository
-> - **Pass criteria:** motor peaks after the RPM filter attenuated by ≥ 20 dB; no peaks above 10 dB in the 100–300 Hz band; motors < 50–60 °C; bounce-back < 10–15 %; all three groups together; in full in the self-check reference at the end
+> - **Pass criteria:** motor peaks after the RPM filter attenuated by ≥ 20 dB; no peaks above 10 dB in the 100–300 Hz band; motors < 50–60 °C; bounce-back < 10–15 %; all three groups together; in full in the self-check at the end
 > - **Typical errors:** motor peaks hardly attenuated — the RPM filter is not getting correct eRPM (`dshot_bidir`, `motor_poles`); it became “mushy”, bounce-back grew — too much filtering; hot motors — noisy D
 > - **Safety:** Motors tab — props off; nobody within 30 m, sharp inputs above 15 m; after each multiplier raise a 30 s flight and a motor touch; land on oscillation, desync or a motor too hot to hold 5 s
 
@@ -161,6 +161,8 @@ Before/after spectra with the frequencies and the attenuation in dB labeled; the
 
 ### Automatic log check
 Decode the log with `blackbox_decode` and run the course grader: `python examples/blackbox-grader/check_bf_log.py LOG.01.csv --lab filters --motor-range <motorOutput from the log header>`. It prints PASS/FAIL for every check (filters) with the value, the threshold and an explanation; the thresholds are reference values for a 5", and they can be overridden with `--set` if you write down the reason. You can practice on synthetic data before using your own logs: `make_bf_fixture.py --kind noisy` (or `sluggish`, `oscillating`, `saturated`, `imbalanced`, `no_rpm`).
+
+Self-check: the lab is done when the gyro and D spectra before and after the filters are recorded with the frequencies and the attenuation in dB labeled, the table “parameter — was — now — why — effect” is filled in, the motor temperature before/after is written down and `diff all` is in the repository; the motor peaks after the RPM filter are attenuated by ≥ 20 dB and stay no higher than 5–10 dB above the floor, there are no peaks above 10 dB in the 100–300 Hz band, the motors are < 50–60 °C after a flight, bounce-back < 10–15 %, and all three groups are met together.
 
 ## diagnostics
 

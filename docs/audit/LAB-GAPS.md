@@ -13,10 +13,10 @@ summarised into the card (steps headings, the self-check line, safety rules, exp
 | ardupilot | ap-ahrs-choice | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | ardupilot | ap-aux-tune | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | ardupilot | ap-companion | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
-| ardupilot | ap-ekf | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
+| ardupilot | ap-ekf | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | ardupilot | ap-heavy | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
-| ardupilot | ap-intro | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
-| ardupilot | ap-logs | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
+| ardupilot | ap-intro | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| ardupilot | ap-logs | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | ardupilot | ap-lua | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | ardupilot | ap-missions | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | ardupilot | ap-notify | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
@@ -24,7 +24,7 @@ summarised into the card (steps headings, the self-check line, safety rules, exp
 | ardupilot | ap-outputs | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | ardupilot | ap-payload | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | ardupilot | ap-plane-tuning | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
-| ardupilot | ap-quadplane | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
+| ardupilot | ap-quadplane | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | ardupilot | ap-safety-fs | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | ardupilot | ap-sensors | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | ardupilot | ap-setup-plane | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
@@ -39,9 +39,9 @@ summarised into the card (steps headings, the self-check line, safety rules, exp
 | betaflight | bf-cli-automation | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | betaflight | bf-cli | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
 | betaflight | bf-custom | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
-| betaflight | bf-failsafe | goal, equip, input, steps, expect, pass, errors, safety | steps, safety, expect, errors |
+| betaflight | bf-failsafe | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | betaflight | bf-features-tour | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
-| betaflight | bf-filters | goal, equip, input, steps, expect, pass, errors, safety | steps, safety, expect, errors |
+| betaflight | bf-filters | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | betaflight | bf-gps-setup | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | betaflight | bf-hd-osd-video | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | betaflight | bf-intro | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
@@ -49,7 +49,7 @@ summarised into the card (steps headings, the self-check line, safety rules, exp
 | betaflight | bf-modes-osd | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | betaflight | bf-motor-balance | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | betaflight | bf-pid-reg-in-bf | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
-| betaflight | bf-pid | goal, equip, input, steps, expect, pass, errors, safety | steps, safety, expect, errors |
+| betaflight | bf-pid | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | betaflight | bf-ports | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | betaflight | bf-rates-rc | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | betaflight | bf-rpm-filter | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
@@ -57,11 +57,11 @@ summarised into the card (steps headings, the self-check line, safety rules, exp
 | betaflight | bf-setup-scratch | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | betaflight | bf-tuning-method | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | companion | comp-esp32 | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
-| companion | comp-intro | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
+| companion | comp-intro | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | companion | comp-jetson-nano | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | companion | comp-mavlink | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | companion | comp-raspberry | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
-| companion | emb-basics | goal, equip, input, steps, expect, pass, errors, safety | steps, safety, expect, errors |
+| companion | emb-basics | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | companion | emb-protocols | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | companion | eng-career | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | companion | eng-ci-configs | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
@@ -90,7 +90,7 @@ summarised into the card (steps headings, the self-check line, safety rules, exp
 | design | ctl-allocation | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | design | des-sizing | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | design | des-thrust-stand | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
-| electronics | el-battery-packs | goal, equip, input, steps, expect, pass, errors, safety | steps, safety, expect, errors |
+| electronics | el-battery-packs | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | electronics | el-dronecan | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | electronics | el-emi | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | electronics | el-kicad | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
@@ -112,17 +112,17 @@ summarised into the card (steps headings, the self-check line, safety rules, exp
 | estimation | nav-terrain | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | foundation | diag-troubleshooting | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | foundation | eng-method-101 | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
-| foundation | f-aero-props | goal, equip, input, steps, expect, pass, errors, safety | steps, safety, expect, errors |
+| foundation | f-aero-props | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | foundation | f-components-choice | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | foundation | f-electricity-101 | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | foundation | f-esc-firmware | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | foundation | f-fc-sensors | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
-| foundation | f-frame-mech | goal, equip, input, steps, expect, pass, errors, safety | steps, safety, expect, errors |
-| foundation | f-mechanics | goal, equip, input, steps, expect, pass, errors, safety | steps, safety, expect, errors |
+| foundation | f-frame-mech | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| foundation | f-mechanics | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | foundation | f-micro-whoop | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | foundation | f-motors-esc | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
 | foundation | f-physics | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
-| foundation | f-power | goal, equip, input, steps, expect, pass, errors, safety | safety, expect, errors |
+| foundation | f-power | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
 | foundation | f-regulations | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | foundation | f-remote-id-security | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | foundation | f-safety | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
@@ -137,11 +137,11 @@ summarised into the card (steps headings, the self-check line, safety rules, exp
 | inav | inav-cli-backup | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | inav | inav-geozones-landing | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | inav | inav-gps | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
-| inav | inav-intro | goal, equip, input, steps, expect, pass, errors, safety | steps, safety, expect, errors |
-| inav | inav-ipf | goal, equip, input, steps, expect, pass, errors, safety | steps, safety, expect, errors |
+| inav | inav-intro | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
+| inav | inav-ipf | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | inav | inav-led-pinio-beeper | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | inav | inav-mc-tuning | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
-| inav | inav-missions | goal, equip, input, steps, expect, pass, errors, safety | steps, safety, expect, errors |
+| inav | inav-missions | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | inav | inav-mixer-vtol | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | inav | inav-osd-hd | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | inav | inav-sensors-extra | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
@@ -152,7 +152,7 @@ summarised into the card (steps headings, the self-check line, safety rules, exp
 | link | link-digital-video | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | link | link-edgetx | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | link | link-elrs | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
-| link | link-protocols | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
+| link | link-protocols | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | link | link-telemetry-radios | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | link | link-vtx | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
 | link | tx-lua-widgets | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
@@ -184,4 +184,4 @@ summarised into the card (steps headings, the self-check line, safety rules, exp
 | tools | ctl-theory | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | tools | data-python | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
 | tools | tools-gazebo | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
-| tools | tools-overview | goal, equip, input, steps, expect, pass, errors, safety | pass, safety, expect, errors |
+| tools | tools-overview | goal, equip, input, steps, expect, pass, errors, safety | steps, pass, safety, expect, errors |
