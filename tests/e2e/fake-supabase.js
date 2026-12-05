@@ -51,9 +51,9 @@
   }
 
   function query(table) {
-    var filters = [], mode = "select", payload = null, single = null, ord = null, lim = null;
+    var filters = [], mode = "select", payload = null, single = null, ord = null, lim = null, returning = false;
     var q = {
-      select: function () { return q; },
+      select: function () { if (mode !== "select") returning = true; return q; },   // update(...).select(): return the rows
       eq: function (k, v) { filters.push([k, v]); return q; },
       order: function (k, o) { ord = [k, !o || o.ascending !== false]; return q; },
       limit: function (n) { lim = n; return q; },
@@ -152,14 +152,15 @@
       }
       if (mode === "update") {
         var id = (filters.filter(function (f) { return f[0] === "id"; })[0] || [])[1];
-        if (!u || id !== u.id) return ok(null);
+        if (!u || id !== u.id) return ok(returning ? [] : null);        // RLS: no row matched
         if ("avatar" in payload) {
           if (payload.avatar !== null && (!/^data:image\/(webp|jpeg|png);base64,/.test(payload.avatar) || payload.avatar.length > 120000)) return fail('new row violates check constraint "profiles_avatar_check"');
           u.avatar = payload.avatar; save(db); return ok(null);
         }
         if ("lang" in payload) {
           if (!/^[a-z]{2,3}(-[A-Z]{2})?(-[a-z0-9]{5,8})?$/.test(payload.lang)) return fail('new row violates check constraint "profiles_lang_check"');
-          u.lang = payload.lang; save(db); return ok(null);
+          if (window.__fakeLangFail) return ok(returning ? [] : null);   // a server that ignores the change
+          u.lang = payload.lang; save(db); return ok(returning ? [{ lang: u.lang }] : null);
         }
         if (db.users.some(function (x) { return x.username === payload.username && x.id !== u.id; })) return fail("duplicate key value violates unique constraint");
         u.username = payload.username; save(db); return ok(null);

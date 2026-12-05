@@ -398,7 +398,8 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     if (!t || !t.matches || !t.matches("[data-setting], [data-ready-only]")) return;
     setMeta("settings", { dirty: true, at: Date.now() });
     put(SETTINGS_OWNER, me() || "");
-    schedule();
+    // the page has already changed (theme, filter); the account is told at once, not after the 1.5 s batch
+    if (signedIn()) { clearTimeout(timer); timer = setTimeout(function () { pushAll(); }, 200); }
   });
   window.addEventListener("online", function () { if (dirtyCount()) pushAll(); });
   // another device may have written meanwhile: pull again when the tab comes back (at most once a minute)

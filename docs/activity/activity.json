@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-05T02:45:00+00:00",
- "head": "91c8a91c",
+ "generated_at": "2026-12-05T02:58:48+00:00",
+ "head": "34d8389e",
  "totals": {
   "day": "2026-12-05",
   "date": "2026-12-05T23:59:59Z",
-  "commits": 6,
+  "commits": 8,
   "modules_added": 0,
   "modules_touched": 18,
-  "content_lines_added": 25,
-  "content_lines_removed": 25,
+  "content_lines_added": 27,
+  "content_lines_removed": 27,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 176,
-  "words_total": 711773,
+  "words_total": 711839,
   "diagrams_total": 383,
-  "commits_total": 433,
+  "commits_total": 435,
   "fc_errors_total": 239,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -339,16 +339,16 @@
   {
    "day": "2026-12-05",
    "date": "2026-12-05T23:59:59Z",
-   "commits": 6,
+   "commits": 8,
    "modules_added": 0,
    "modules_touched": 18,
-   "content_lines_added": 25,
-   "content_lines_removed": 25,
+   "content_lines_added": 27,
+   "content_lines_removed": 27,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 176,
-   "words_total": 711773,
+   "words_total": 711839,
    "diagrams_total": 383
   }
  ],
@@ -2157,7 +2157,7 @@
    "section": "ros2",
    "title": "ROS 2",
    "modules": 6,
-   "words": 23086
+   "words": 23152
   },
   {
    "day": "2026-12-05",
@@ -5058,7 +5058,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "link",
+   "section": "companion",
    "modules": [
     "link-telemetry-radios",
     "mav-multi-vehicle"
@@ -5492,7 +5492,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "foundation",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -5518,7 +5518,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "px4",
    "modules": [
     "ap-logs",
     "data-python",
@@ -5544,7 +5544,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "px4",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -5649,7 +5649,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "comp-intro",
     "eng-systems",
@@ -5676,7 +5676,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "ardupilot",
    "modules": [
     "ap-companion",
     "ap-ekf",
@@ -6586,7 +6586,7 @@
    "diagram_scripts": 0,
    "task_banks": 3,
    "quiz_banks": 4,
-   "section": "electronics",
+   "section": "foundation",
    "modules": [
     "diag-troubleshooting",
     "el-measure",
@@ -6621,7 +6621,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "foundation",
+   "section": "px4",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -7471,7 +7471,7 @@
    "diagram_scripts": 6,
    "task_banks": 6,
    "quiz_banks": 6,
-   "section": "estimation",
+   "section": "companion",
    "modules": [
     "comp-jetson-nano",
     "nav-indoor",
@@ -7946,7 +7946,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "px4",
    "modules": [
     "ap-intro",
     "bf-intro",
@@ -8440,7 +8440,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "estimation",
+   "section": "math",
    "modules": [
     "est-kalman",
     "math-ode-dyn"
@@ -10065,7 +10065,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "ardupilot",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -10090,7 +10090,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 3,
-   "section": "ros2",
+   "section": "companion",
    "modules": [
     "est-gnss",
     "per-visual-nav",
@@ -13690,6 +13690,51 @@
    "date": "2026-12-05T02:12:54+00:00",
    "day": "2026-12-05",
    "subject": "Re-plan: field variants for the remaining script-driven labs",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "infra"
+  },
+  {
+   "sha": "486fc26d",
+   "date": "2026-12-05T02:45:13+00:00",
+   "day": "2026-12-05",
+   "subject": "ROS 2 square nodes: tested field mode; ros2-px4 and ros2-app-arch point to it",
+   "modules_touched": 2,
+   "content_lines_added": 2,
+   "content_lines_removed": 2,
+   "i18n_files": 2,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "ros2",
+   "modules": [
+    "ros2-app-arch",
+    "ros2-px4"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "34d8389e",
+   "date": "2026-12-05T02:45:13+00:00",
+   "day": "2026-12-05",
+   "subject": "Re-plan: last two field variants",
    "modules_touched": 0,
    "content_lines_added": 0,
    "content_lines_removed": 0,

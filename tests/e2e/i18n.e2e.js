@@ -113,6 +113,25 @@ async function waitURL(page, want, opts) {
   assert.strictEqual(await b.getAttribute("html", "data-lang"), other, "the page stays in the language just chosen");
   ok("a language chosen before the profile loads is saved to the account instead of being reverted");
 
+  // the switch is instant: the page moves before the server answers, and a refused save never pulls it back
+  // (Alex, 2026-12-05); the choice stays pending and is retried on the next page
+  const third = LANGS.find((l) => l.code !== other).code;
+  await b.evaluate(() => { window.__fakeLangFail = true; });
+  await b.addInitScript(() => { window.__fakeLangFail = true; });
+  await Promise.all([waitURL(b, (u) => u.pathname.includes(`/${tree(third)}m/f-power.html`) || (tree(third) === "" && !/\/(en|uk)\//.test(u.pathname))), b.selectOption("[data-lang-select]", third, { noWaitAfter: true })]);
+  await b.waitForLoadState("networkidle");
+  await b.waitForTimeout(800);
+  assert.strictEqual(await b.getAttribute("html", "data-lang"), third, "the page moved at once and stayed");
+  assert.ok(await b.evaluate(() => (localStorage.getItem("uav-lang-pending") || "").length > 0), "the unsaved choice stays pending");
+  await b.goto(`${BASE}/${tree(third)}m/f-power.html`, { waitUntil: "networkidle" });
+  await b.waitForTimeout(800);
+  assert.strictEqual(await b.getAttribute("html", "data-lang"), third, "a later page does not bounce back while the save is pending");
+  await b.addInitScript(() => { window.__fakeLangFail = false; });
+  await b.goto(`${BASE}/${tree(third)}m/f-power.html`, { waitUntil: "networkidle" });
+  await b.waitForFunction((c) => JSON.parse(localStorage.getItem("fake-supabase-db")).users[0].lang === c, third, { timeout: 10000 });
+  await b.waitForFunction(() => !localStorage.getItem("uav-lang-pending"), null, { timeout: 5000 });
+  ok("the language switch is instant; a refused save never reverts the page and is retried until the server holds it");
+
   assert.deepStrictEqual(errors, [], "console errors: " + errors.join(" | "));
   ok("no console errors");
   await browser.close();

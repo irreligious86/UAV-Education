@@ -26,15 +26,18 @@
     return l ? l.href : null;
   }
 
-  // Switch: remember, tell the account (if signed in), go to the same page in that language.
+  // Switch (Alex, 2026-12-05): the page moves to the new language at once; the account is told afterwards.
+  // Signed in, the choice is also kept as "uav-lang-pending" until the server confirms it (assets/account.js
+  // saveLanguage): until then the stored profile language never pulls the page back.
   function switchTo(code) {
+    if (!code || code === lang) return;
     remember(code);
-    // signed in, the profile may not be loaded yet: leave the choice for assets/account.js to save (applyLanguage)
-    try { localStorage.setItem("uav-lang-pending", code + "|" + Date.now()); } catch (e) { /* storage off */ }
-    var go = function () { var u = urlFor(code); if (u && code !== lang) location.href = u + location.search.replace(/[?&]lang=keep\b/, "") + location.hash; };
-    if (window.UAVAccount && window.UAVAccount.setLanguage) {
-      window.UAVAccount.setLanguage(code).then(go, go);
-    } else go();
+    if (root.getAttribute("data-auth") === "user") {
+      try { localStorage.setItem("uav-lang-pending", code + "|" + Date.now()); } catch (e) { /* storage off */ }
+      if (window.UAVAccount && window.UAVAccount.setLanguage) window.UAVAccount.setLanguage(code);   // fire and forget
+    }
+    var u = urlFor(code);
+    if (u) location.href = u + location.search.replace(/[?&]lang=keep\b/, "") + location.hash;
   }
 
   // the language dropdown in the header

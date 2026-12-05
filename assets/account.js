@@ -222,34 +222,65 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   // ------------------------------------------------------------------ account language (docs/I18N.md)
   // The account's language wins over the browser's: after login the site moves to it on any device.
   // An account without a language yet takes the one the visitor is using now.
+  // A language picked in the header (assets/i18n.js switchTo) is applied to the page at once and kept in
+  // "uav-lang-pending" until the server confirms the profile row holds it; while it is pending, the profile's
+  // stored language never moves the page back (Alex, 2026-12-05: "the front end reacts instantly").
+  var LANG_PENDING = "uav-lang-pending";
+  function pendingLanguage() {
+    try { return (localStorage.getItem(LANG_PENDING) || "").split("|")[0] || null; } catch (e) { return null; }
+  }
+  function clearPending(code) {
+    try { if (pendingLanguage() === code) localStorage.removeItem(LANG_PENDING); } catch (e) { /* storage off */ }
+  }
+
   function applyLanguage() {
     var I = window.UAVI18N, p = st.profile;
     if (!I || !p) return;
-    // a language picked in the header while the profile was still loading (or while signed out a moment ago)
-    // is the newest wish: save it to the profile instead of jumping back to the stored one
-    var pending = null;
-    try {
-      var raw = (localStorage.getItem("uav-lang-pending") || "").split("|"); localStorage.removeItem("uav-lang-pending");
-      if (raw[0] && Date.now() - Number(raw[1]) < 120000) pending = raw[0];   // only a choice made just now
-    } catch (e) { /* storage off */ }
-    if (pending && pending !== p.lang && I.urlFor(pending)) { I.remember(pending); setLanguage(pending); if (pending === I.lang) return; p = st.profile; }
-    if (!p.lang) { setLanguage(I.chosen() || I.lang); return; }
+    var want = pendingLanguage();
+    if (want && I.urlFor(want)) {
+      I.remember(want);
+      if (p.lang === want) clearPending(want);
+      else { p.lang = want; saveLanguage(want); }
+      if (want !== I.lang) location.replace(I.urlFor(want) + location.search + location.hash);
+      return;
+    }
+    if (!p.lang) { saveLanguage(I.chosen() || I.lang); return; }
     I.remember(p.lang);
     if (p.lang !== I.lang) { var u = I.urlFor(p.lang); if (u) location.replace(u + location.search + location.hash); }
   }
 
+  // one save in flight per language; success only when the returned row holds the new value
+  var langSave = null;
+  function saveLanguage(code) {
+    if (!st.client || !uid()) return Promise.resolve(false);
+    if (langSave && langSave.code === code) return langSave.p;
+    var p = st.client.from("profiles").update({ lang: code }).eq("id", uid()).select("lang").then(check)
+      .then(function (rows) {
+        var row = Array.isArray(rows) ? rows[0] : rows;
+        if (!row || row.lang !== code) throw new Error(T("Язык не сохранился в аккаунте: сервер не принял изменение."));
+        if (st.profile) st.profile.lang = code;
+        clearPending(code);
+        return true;
+      })
+      .catch(function (e) { st.error = humanError(e); notify(); return false; })   // stays pending: retried on the next page
+      .then(function (ok) { if (langSave && langSave.code === code) langSave = null; return ok; });
+    langSave = { code: code, p: p };
+    return p;
+  }
+
+  // the header switcher (signed in): the page has already moved; this only reaches the server
   function setLanguage(code) {
-    if (!st.client || !uid() || !st.profile) return Promise.resolve();
-    if (st.profile.lang === code) return Promise.resolve();
-    st.profile.lang = code;
-    return st.client.from("profiles").update({ lang: code }).eq("id", uid()).then(check)
-      .catch(function (e) { st.error = humanError(e); notify(); });
+    if (st.profile) st.profile.lang = code;
+    return saveLanguage(code);
   }
 
   function setSession(session) {
     var before = uid();
     st.session = session || null;
-    if (!st.session) { st.profile = null; notify(); return Promise.resolve(); }
+    if (!st.session) {
+      if (before) { try { localStorage.removeItem(LANG_PENDING); } catch (e) { /* storage off */ } }   // never carried to the next account
+      st.profile = null; notify(); return Promise.resolve();
+    }
     if (before === uid() && st.profile) { notify(); return Promise.resolve(); }
     return loadProfile().then(syncDown).catch(function (e) { st.error = humanError(e); notify(); });
   }
