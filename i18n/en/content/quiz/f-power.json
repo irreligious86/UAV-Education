@@ -89,6 +89,19 @@
       ],
       "answer": 1,
       "explain": "ΔU = I·R."
+    },
+    {
+      "q": "The flight time came out as 2880 minutes. Where is the mistake?",
+      "kind": "apply",
+      "fragment": "Flight time estimate from a student's notebook\nC = 1500 mAh, average current I = 25 A\nt = 0.8 x C / I x 60 = 0.8 x 1500 / 25 x 60 = 2880 min",
+      "options": [
+        "The 0.8 factor is in the wrong place: it divides rather than multiplies, and the time is 4.5 min",
+        "The capacity is in mAh instead of Ah: it should be 0.8 x 1.5 / 25 x 60 ≈ 2.9 min",
+        "Multiplying by 60 is extra: the formula gives minutes directly, and the answer is 48 min",
+        "The average current must be taken in mA, then the units match and 2880 minutes is right"
+      ],
+      "answer": 1,
+      "explain": "The course formula: time, min = 0.8 × capacity, Ah / current, A × 60. 1500 mAh = 1.5 Ah, so 0.8 × 1.5 / 25 × 60 = 2.88 min. An error of a factor of 1000 is the sign of mAh used instead of Ah."
     }
   ]
 }

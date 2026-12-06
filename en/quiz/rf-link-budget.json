@@ -89,6 +89,19 @@
       ],
       "answer": 0,
       "explain": "The calculation is an optimistic bound; the field adds losses, usually 5–10 dB."
+    },
+    {
+      "q": "What is wrong with this reasoning about range?",
+      "kind": "apply",
+      "fragment": "Planning a longer range\nTX power 200 mW -> 400 mW\n\"double the power = +6 dB, so the range doubles\"",
+      "options": [
+        "Nothing: doubling the power gives +6 dB and doubles the range in free space",
+        "×2 in power is +3 dB; doubling the range costs +6 dB",
+        "Doubling the power is +10 dB, so the range grows tenfold",
+        "Transmitter power has no effect on range, which depends only on the antennas"
+      ],
+      "answer": 1,
+      "explain": "Power decibels: 3 dB ≈ ×2, 10 dB = ×10. In free space every doubling of range costs 6 dB, that is ×4 in power. 200 → 400 mW gives +3 dB, and the range grows by about √2 ≈ 1.4."
     }
   ]
 }

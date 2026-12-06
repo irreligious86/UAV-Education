@@ -89,6 +89,19 @@
       ],
       "answer": 0,
       "explain": "In series: the U values add up, and the same current flows through all the cells."
+    },
+    {
+      "q": "The conclusion \"the lead stays cold\" was drawn from this calculation. What is wrong with it?",
+      "kind": "apply",
+      "fragment": "Heat in the battery lead\nI = 40 A, lead resistance R = 0.01 Ohm\nvoltage drop U = I x R = 0.4 V\nheat P = I x R = 0.4 W  -> \"the lead stays cold\"",
+      "options": [
+        "The voltage drop is wrong: U = I / R = 4000 V, and the lead burns",
+        "0.01 Ohm is unrealistically high for a power lead, so the calculation is meaningless",
+        "The 40 A current must be divided by the number of cells, then the heat is even lower",
+        "Power is I²·R = 40² × 0.01 = 16 W; I·R gives volts, not watts"
+      ],
+      "answer": 3,
+      "explain": "P = U·I = I²·R. I·R is the voltage drop (0.4 V), not the power. 40² × 0.01 = 16 W of heat: the lead warms up noticeably, and heat grows with the square of the current."
     }
   ]
 }

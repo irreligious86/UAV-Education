@@ -89,6 +89,19 @@
       ],
       "answer": 0,
       "explain": "A continuity check before applying power: a beep between + and − means a short circuit."
+    },
+    {
+      "q": "What makes this current measurement dangerous?",
+      "kind": "apply",
+      "fragment": "Bench note: measure the battery current of a quad\n1. red probe into the 10A jack, black into COM\n2. dial on 10A DC\n3. touch the probes to the + and - of the connected battery",
+      "options": [
+        "Nothing: on 10 A the multimeter limits the current to a safe value by itself",
+        "The 10 A jack is for AC only, so it reads zero",
+        "The black probe goes into the 10 A jack and the red into COM, otherwise the sign is negative",
+        "The ammeter is across the battery: a short through the shunt"
+      ],
+      "answer": 3,
+      "explain": "Current is measured in series, with the meter in a break of the circuit. In the 10 A jack the meter's resistance is a fraction of an ohm, so probes on the battery terminals are a short: the fuse or the shunt blows and a LiPo delivers hundreds of amps. Above 10 A use a clamp meter or a shunt."
     }
   ]
 }

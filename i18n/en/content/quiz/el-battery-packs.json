@@ -89,6 +89,19 @@
       ],
       "answer": 0,
       "explain": "Resistances in series add and in parallel divide: R·S/P."
+    },
+    {
+      "q": "What is wrong in the 4S2P pack calculation?",
+      "kind": "apply",
+      "fragment": "Pack 4S2P from 21700 cells, 3.6 V nominal, 3000 mAh each\nvoltage  = 4 x 3.6 = 14.4 V\ncapacity = 4 x 2 x 3000 = 24000 mAh\nenergy   = 14.4 V x 24 Ah = 345.6 Wh",
+      "options": [
+        "Only parallel strings add capacity: 6000 mAh and 86.4 Wh",
+        "The nominal voltage of a 21700 is 3.7 V, so the pack is 14.8 V and the energy 355 Wh",
+        "4S2P means 2 cells in series and 4 in parallel, so the voltage is 7.2 V",
+        "Energy is counted at full charge, 4.2 V per cell, and the result is 403 Wh"
+      ],
+      "answer": 0,
+      "explain": "Series adds voltage, parallel adds capacity. 4S2P: 4 × 3.6 = 14.4 V and 2 × 3000 = 6000 mAh, energy 14.4 × 6 = 86.4 Wh. Multiplying capacity by the number of series cells overstates the energy fourfold, and the transport rules depend on that number."
     }
   ]
 }

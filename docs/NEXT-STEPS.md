@@ -27,14 +27,14 @@ a finished step is still ticked there.
 
 | # | Step | From | Why now |
 |---|---|---|---|
-| 1 | Slot 45: find-the-error items, electronics and power (schematics, calculations) | slot 45 | |
-| 2 | Slot 46: find-the-error items, estimation, navigation and companion computer | slot 46 | |
-| 3 | Independent check of the slot 43–46 find-the-error items (fresh agent: facts against firmware source, one fault per fragment, distractors wrong for a stated reason, RU/EN/UK parity) | standing rule | every drafted batch gets an independent check |
-| 4 | Practice control test per block: page component, `blocks` key in store, sync and migration 0011, tests | slot 42 spec | the public layer needs no decision |
-| 5 | Measure specs, second batch: ArduPilot, PX4, INAV and link criteria with numeric pass criteria (same `source` rule) | measure specs | 13 of 239 numeric criteria have limits |
-| 6 | Slot 47: configuration checker for the setup-from-scratch labs (paste a `diff all` or parameter file, check it against the lesson criteria) | slot 47 | |
+| 1 | Slot 46: find-the-error items, estimation, navigation and companion computer | slot 46 | |
+| 2 | Independent check of the slot 43–46 find-the-error items (fresh agent: facts against firmware source, one fault per fragment, distractors wrong for a stated reason, RU/EN/UK parity) | standing rule | every drafted batch gets an independent check |
+| 3 | Practice control test per block: page component, `blocks` key in store, sync and migration 0011, tests | slot 42 spec | the public layer needs no decision |
+| 4 | Measure specs, second batch: ArduPilot, PX4, INAV and link criteria with numeric pass criteria (same `source` rule) | measure specs | 13 of 239 numeric criteria have limits |
+| 5 | Slot 47: configuration checker for the setup-from-scratch labs (paste a `diff all` or parameter file, check it against the lesson criteria) | slot 47 | |
+| 6 | Slot 48: tests for the configuration checker and an independent check with real configuration files | slot 48 | |
 
-Then: slot 48 onward; the ROS 2 square nodes' field mode against SITL inside the course Docker image (needs DDS and SITL in one job; the FSM and source guards are tested in CI); Liu 2018 and Tattu sources, and four links (OpenCV calib3d 5.x → 4.x, QGC video settings Stable_V5.0 → master, FETtec spike-absorber article, WMO 35713 → community.wmo.int/volume-i1) when Alex can answer fetch prompts: each replacement must be opened before it goes in.
+Then: slot 49 onward; the ROS 2 square nodes' field mode against SITL inside the course Docker image (needs DDS and SITL in one job; the FSM and source guards are tested in CI); Liu 2018 and Tattu sources, and four links (OpenCV calib3d 5.x → 4.x, QGC video settings Stable_V5.0 → master, FETtec spike-absorber article, WMO 35713 → community.wmo.int/volume-i1) when Alex can answer fetch prompts: each replacement must be opened before it goes in.
 
 **Decision recorded (settings storage, Alex asked about IndexedDB):** signed in, settings, language, theme, progress, bookmarks and notes live in the account database and are applied on any device after login; a guest's settings and language live in the browser. The browser store stays `localStorage`, not IndexedDB: the theme and the language must be read synchronously before the first paint (IndexedDB is asynchronous and would flash the default theme), the data is a few hundred bytes, and both stores are cleared together when a visitor clears site data, so IndexedDB would not survive longer. Revisit only if guests ever need large offline data.
 
@@ -43,7 +43,7 @@ Then: slot 48 onward; the ROS 2 square nodes' field mode against SITL inside the
 | Item | What Alex does | Unblocks |
 |---|---|---|
 | Decision D6 | choose who writes the private items of graded control tests (`docs/CONTROL-TESTS.md`, three options) | graded control tests (slot 49); default: new items go public, graded banks wait |
-| Server upkeep | run `tools/vps/install-upkeep.sh` once (applies migration 0009 too) | automatic migrations, nightly verified backups, health report |
+| Server upkeep | run `tools/vps/install-upkeep.sh` once (applies migrations 0009 and 0010) | **profile photo upload (fails now: no avatar column)**, lab evidence on the server, automatic migrations, nightly verified backups, health report |
 | New Caddy headers | run `tools/vps/refresh-web.sh` | CORS only for the site, HSTS and framing protection live (A-038, A-039) |
 | Live backend review | run `tools/vps/review-backend.sh`, send the output | queue P5 live part; Auth rate limits behind the proxy (A-037) |
 | SMTP (the only thing that keeps sign-up closed) | 1. log in to Brevo (it asks for an SMS code: needs the phone); 2. SMTP & API → SMTP → generate an SMTP key; 3. on the server run `tools/vps/backend/set-smtp.sh` and paste the key there (never in chat); it sends a test mail | queue P8: `signupOpen: true`, sign-up, confirmation mail, password reset; matters more now that progress is shown only to signed-in users |
@@ -52,6 +52,7 @@ Then: slot 48 onward; the ROS 2 square nodes' field mode against SITL inside the
 
 | When (UTC) | After | Change and reason |
 |---|---|---|
+| 2026-12-06 07:35 | slot 45 (find-the-error, electronics and power) | 7 calculation and bench items (mAh vs Ah, I·R vs I²R, series capacity, LDO heat, dB of doubled power, ammeter across the battery, charger power from one cell); foundation had none before. 22 new apply items so far. Also between runs: a plain message when the server database lags behind the site (Alex hit the missing avatar column: migration 0009 waits for `install-upkeep.sh`). |
 | 2026-12-06 06:35 | slot 44 (find-the-error, ArduPilot and PX4) | 6 parameter-file items (motor function repeated, fence type bitmask, throttle failsafe off, PX4 output function repeated, NAV_RCL_ACT Disarm, wrong cell count), each checked in ArduPilot / PX4 v1.18 source (`docs/audit/reviews/2026-12-06-slot44-find-the-error.md`). 15 new apply items so far; the independent check stays after slot 46. |
 | 2026-12-06 05:40 | slot 43 (find-the-error, Betaflight and INAV) | 9 apply items in 9 module quizzes (RU, EN, UK where the bank exists), each fault checked in Betaflight 2025.12 / INAV 9.1.0 source (`docs/audit/reviews/2026-12-06-slot43-find-the-error.md`); no correct option is the unique longest. Independent check of slots 43–46 queued after slot 46. |
 | 2026-12-06 04:35 | slot 42 (control tests spec) | `docs/CONTROL-TESTS.md`: inventory (1498 public quiz questions, 56 apply items; private-bank exams exist), two layers (public practice test drawn per block, graded exam with a private bank), 20 questions (12 for small blocks), ≥ 25 % find-the-error, pass 75 %, 2 graded attempts. Graded banks need non-public items: decision D6 for Alex. Practice control test implementation queued after slot 46. |
@@ -63,4 +64,3 @@ Then: slot 48 onward; the ROS 2 square nodes' field mode against SITL inside the
 | 2026-12-05 22:25 | step headings for 11 labs, check rule | 11 labs got `### Шаг N.` / `### Step N.` headings and rewritten Steps fields (inner sub-steps renamed 4.1–4.4 in bf-cli, parts 1–2 in bf-pid-reg-in-bf); 10 labs had the self-check sentence inline and now have it on its own line. `check_labs.py` now fails a practice without step headings (same numbers RU/EN) or the self-check line; all 176 pass. Week-2 statuses next. |
 | 2026-12-05 22:05 | midnight audit | Report `docs/daily/2026-12-05.md`: 57 commits, slots 25–38 (26 partial), about eight days ahead, 0 open Critical/High. Standing lesson: every drafted batch gets an independent check, and repeated patterns become check rules. Queue order unchanged. |
 | 2026-12-05 21:40 | self-check lines and step headings | 13 labs got a self-check line and their cards point to it; 7 labs got step headings. The agent found 11 more labs without step headings: row 1, followed by a check rule so it does not recur. Week-2 statuses after that. |
-| 2026-12-05 20:50 | A-090 part B | 63 cards: 47 with findings, 75 fixes including the four single-stage cards; with part A, 131 fixes in 85 lessons. Every lab card now names every stage's safety rules and the hardware acceptance. Next: the self-check lines and step headings the cards exposed, then week-2 statuses. |

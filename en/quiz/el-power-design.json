@@ -91,6 +91,19 @@
       ],
       "answer": 0,
       "explain": "The Pi reports the sag itself; the onboard 5 V from the FC is meant for light loads."
+    },
+    {
+      "q": "What is wrong with this choice of a linear regulator?",
+      "kind": "apply",
+      "fragment": "5 V rail for a camera and a receiver, linear regulator (LDO) from the 6S battery\nU_in = 25.2 V, U_out = 5 V, I = 2 A\nheat P = U_out x I = 5 x 2 = 10 W -> small heatsink is enough",
+      "options": [
+        "Nothing: an LDO dissipates U_out·I, and a small heatsink handles 10 W",
+        "An LDO cannot follow a 6S pack, because it does not start with an input above 20 V",
+        "An LDO dissipates (U_in − U_out)·I ≈ 40 W; this needs a buck",
+        "2 A is a small current for an LDO, so it runs in reverse mode and heats less than 1 W"
+      ],
+      "answer": 2,
+      "explain": "A linear regulator dumps the extra voltage as heat: P = (U_in − U_out)·I. From 25.2 V to 5 V at 2 A that is about 40 W, which a board cannot shed. A 5 V rail from 6S needs a buck; an LDO goes only after it, for small currents."
     }
   ]
 }
