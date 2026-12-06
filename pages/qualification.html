@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Практическая квалификация — UAV Student</title>
+  <meta name="description" content="Инженерный курс по БПЛА: от физики полёта до своих прошивок и бортовых компьютеров.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0b0f14">
+  <script>/* GitHub Pages copy -> https://learn.voron-cloud.uk (docs/DEPLOY-VPS.md) */(function(){try{if(location.hostname!=='irreligious86.github.io')return;var to='https://learn.voron-cloud.uk'+location.pathname.replace(/^\/UAV-Education/,'')+location.search,h=location.hash,skip=["uav-student:owner","uav-student:settings-owner","uav-student:sync-pending","uav-student:userdata-sync","uav-student:resumed"],d={},n=0;if(!localStorage.getItem('uav-moved')){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^uav-/.test(k)&&skip.indexOf(k)<0&&k.indexOf('exam-draft')<0){d[k]=localStorage.getItem(k);n++}}if(n){var p=btoa(unescape(encodeURIComponent(JSON.stringify(d))));if(p.length<1500000)h='#uav-import='+p}localStorage.setItem('uav-moved','1')}location.replace(to+h)}catch(e){}})();(function(){try{var m=/^#uav-import=(.+)$/.exec(location.hash);if(!m)return;var d=JSON.parse(decodeURIComponent(escape(atob(m[1]))));Object.keys(d).forEach(function(k){if(/^uav-/.test(k)&&localStorage.getItem(k)===null)localStorage.setItem(k,d[k])});history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();</script>
+  <script>/* colour theme before first paint (account settings, assets/account-page.js) */(function(){try{var t=(JSON.parse(localStorage.getItem('uav-student:settings')||'{}')||{}).theme,ok={"dark":"#0b0f0c","blue-horizon":"#070d16","contrast":"#000000","dracula":"#21222c","nord":"#2e3440","tokyo-night":"#16161e","catppuccin-mocha":"#181825","one-dark":"#21252b","solarized-dark":"#002b36","github-dark":"#0d1117","github-light":"#ffffff"};if(t&&ok[t]){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',ok[t])}}catch(e){}})();</script><script>/* guest or signed in, before first paint (assets/account.js keeps it current) */(function(){try{var u=false;for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i))){u=true;break}}document.documentElement.setAttribute('data-auth',u?'user':'guest')}catch(e){}})();</script>
+  <link rel="alternate" hreflang="ru" href="../pages/qualification.html">
+  <link rel="alternate" hreflang="uk" href="../uk/pages/qualification.html">
+  <link rel="alternate" hreflang="en" href="../en/pages/qualification.html">
+  <script>/* go to the visitor's chosen language before anything paints (assets/i18n.js) */(function(){try{var c=localStorage.getItem('uav-lang'),h=document.documentElement.getAttribute('data-lang');if(!c||c===h||/[?&]lang=keep\b/.test(location.search))return;var l=document.querySelector('link[rel=alternate][hreflang="'+c+'"]');if(l)location.replace(l.href+location.search+location.hash)}catch(e){}})();</script>
+  <link rel="stylesheet" href="../lib/ground-control-ui/dist/ground-control.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../lib/ground-control-ui/dist/ground-control.js" defer></script>
+  <script src="../assets/i18n.js"></script>
+  <script src="../assets/progress-store.js" defer></script>
+  <script src="../assets/backend-config.js" defer></script>
+  <script src="../assets/account.js" defer></script>
+  <script src="../assets/grading.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+  <script src="../assets/uav-quiz.js" defer></script>
+  <script src="../assets/uav-tasks.js" defer></script>
+  <script src="../assets/offline.js" defer></script>
+  <script src="../assets/history.js" defer></script>
+  <script src="../assets/user-data.js" defer></script>
+  <script src="../assets/notes.js" defer></script>
+  <script src="../assets/qualification.js" defer></script>
+  <script src="../assets/qualification-page.js" defer></script>
+</head>
+<body class="gc-root page-wide" data-base="../" data-root="../">
+  <header class="site-header">
+    <div class="gc-container site-header__inner">
+      <a class="site-brand" href="../index.html"><span class="site-brand__mark" aria-hidden="true">◆</span> UAV Student</a>
+      <nav class="gc-nav" aria-label="Разделы сайта">
+        <a href="../index.html">Курс</a>
+        <a href="../ref/index.html">Справочник</a>
+        <a href="../pages/glossary.html">Глоссарий</a>
+        <a href="../pages/fails.html">Фейлы</a>
+        <a href="../pages/search.html">Поиск</a>
+      </nav>
+      <label class="site-lang"><span class="visually-hidden">Язык</span><select data-lang-select aria-label="Язык"><option value="ru" lang="ru" selected>RU · Русский</option><option value="uk" lang="uk">UK · Українська</option><option value="en" lang="en">EN · English</option></select></label>
+      <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="Настройки" title="Настройки"><span aria-hidden="true">⚙</span></summary>
+        <div class="site-settings__panel">
+          <label class="site-settings__row"><span class="gc-label gc-muted">Оформление</span><select data-setting="theme"><option value="dark">Ground Control — зелёная, по умолчанию</option><option value="blue-horizon">Blue Horizon — сине-голубая</option><option value="contrast">Высокий контраст</option><option value="dracula">Dracula</option><option value="nord">Nord</option><option value="tokyo-night">Tokyo Night</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="one-dark">One Dark</option><option value="solarized-dark">Solarized Dark</option><option value="github-dark">GitHub Dark</option><option value="github-light">GitHub Light — светлая</option></select></label>
+          <label class="site-settings__row"><span class="gc-label gc-muted">Мой путь по прошивке</span><select data-setting="firmwarePath"><option value="">не выбран</option><option value="betaflight">Betaflight</option><option value="inav">INAV</option><option value="ardupilot">ArduPilot</option><option value="px4">PX4</option></select></label>
+          <label class="acc-check"><input type="checkbox" data-ready-only> Показывать только готовые модули</label>
+          <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> Открывать курс сразу на уроке, где я остановился</label>
+          <label class="acc-check user-only"><input type="checkbox" data-setting="notesPanel"> Открывать панель конспекта на странице урока</label>
+          <p class="gc-muted site-settings__note guest-only">Ты без аккаунта: настройки и язык хранятся только в этом браузере. Войди в кабинет — и они будут с тобой на любом устройстве.</p>
+          <p class="gc-muted site-settings__note user-only-note" data-setting-saved aria-live="polite">Настройки и язык хранятся в твоём аккаунте и применяются на любом устройстве после входа.</p>
+        </div>
+      </details>
+    </div>
+  </header>
+  <main class="gc-container site-main">
+    <h1 class="gc-display" data-qf-title>Практическая квалификация</h1>
+    <p class="gc-muted">Приёмка итоговых проектов направления: обязательные пункты, рубрика 0/1/2 и вопросы защиты. Проверяющий работает по комплекту студента, а не по его отметкам. Ничего не отправляется: вердикт считается в браузере, запись приёмки скачивается файлом.</p>
+    <p class="gc-callout" data-state="critical" data-qf-error hidden>Не удалось загрузить данные курса.</p>
+    <section data-qf="list" hidden>
+      <ul class="qf-dirs" data-qf-list></ul>
+      <p><a href="https://github.com/irreligious86/UAV-Education/blob/main/docs/QUALIFICATION.md">Правила приёмки (docs/QUALIFICATION.md)</a></p>
+    </section>
+    <section data-qf="form" hidden>
+      <div class="gc-panel qf-setup" data-qf-setup></div>
+      <div class="gc-panel">
+        <h2 class="gc-title">Комплект</h2>
+        <ul data-qf-package></ul>
+        <p class="gc-label gc-muted">Оценки строк рубрики</p>
+        <ul data-qf-levels></ul>
+      </div>
+      <div data-qf-caps></div>
+      <div class="gc-panel">
+        <h2 class="gc-title">Защита</h2>
+        <p class="gc-muted">Задай вопросы устно или письменно и запиши ответы. Если студент не может ответить на вопрос об обязательном пункте по своим файлам, этот пункт не подтверждён; иначе строка, о которой вопрос, — не выше 1.</p>
+        <ol class="qf-defense" data-qf-defense></ol>
+      </div>
+      <div class="gc-panel qf-result" aria-live="polite">
+        <p class="progress-headline"><span class="gc-tag" data-qf-verdict></span></p>
+        <ul data-qf-summary></ul>
+        <p class="gc-muted">Принято, когда подтверждены все обязательные пункты, нет строк с оценкой 0 и сумма не ниже порога.</p>
+        <div class="progress-actions"><gc-button data-qf-download>Скачать запись приёмки</gc-button> <gc-button variant="secondary" data-qf-print>Печать</gc-button> <a href="qualification.html">Все направления</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="gc-container site-footer gc-muted">
+    <p>Открытый курс · <a href="https://github.com/irreligious86/UAV-Education">исходники на GitHub</a> · <a href="https://github.com/irreligious86/UAV-Education/blob/main/ROADMAP.md">план развития</a> · <a href="../curriculum/curriculum.html">для разработчика</a> · <a href="../curriculum/growth.html">рост курса</a> · CC BY-NC-SA 4.0</p>
+  </footer>
+</body>
+</html>

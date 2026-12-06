@@ -434,6 +434,8 @@ def render_group(g: dict, model: dict, base: str) -> str:
           <div class="gc-card__meta"><span class="gc-tag" data-state="ok" data-done-badge hidden>{_("СДАН")}</span></div>
         </a>"""
     goal = f'\n        <p class="track__goal">{esc(g["goal"])}</p>' if g.get("goal") else ""
+    qual_link = (f'\n        <p class="track__control"><a href="{base}pages/qualification.html?dir=engineer">{_("Практическая квалификация")}</a> <span class="gc-muted">{_("— приёмка итоговых проектов: обязательные пункты, рубрика, защита")}</span></p>'
+                 if g["id"] == "engineer" else "")
     written = sum(1 for m in mods if m["status"] == "published")
     return f"""      <section class="track gc-panel" id="track-{esc(g['id'])}" aria-labelledby="track-{esc(g['id'])}-title">
         <p class="gc-label gc-muted">{kicker}</p>
@@ -446,7 +448,7 @@ def render_group(g: dict, model: dict, base: str) -> str:
         <ol class="track__modules">
 {rows}
         </ol>{capstone}
-        <p class="track__control"><a href="{base}pages/control.html?block={esc(g['id'])}">{_("Контрольный тест блока")}</a> <span class="gc-muted">{_("— вопросы из всех модулей трека, самопроверка")}</span></p>
+        <p class="track__control"><a href="{base}pages/control.html?block={esc(g['id'])}">{_("Контрольный тест блока")}</a> <span class="gc-muted">{_("— вопросы из всех модулей трека, самопроверка")}</span></p>{qual_link}
       </section>"""
 
 
@@ -511,7 +513,8 @@ def render_path(p: dict, model: dict) -> str:
         if g:
             c = g["capstone"]
             caps.append(f'<a class="gc-card capstone-card" href="{base}cap/{esc(cid)}.html" data-module-id="{esc(cid)}"><p class="gc-label gc-muted">{_("Итоговый проект")}</p><strong>{esc(c["title"])}</strong><div class="gc-muted">{esc(c["result"])}</div><div class="gc-card__meta"><span class="gc-tag" data-state="ok" data-done-badge hidden>{_("СДАН")}</span></div></a>')
-    caps_html = f'<h2 class="gc-title section-title">{_("Итоговые проекты")}</h2>{"".join(caps)}' if caps else ""
+    caps_html = (f'<h2 class="gc-title section-title">{_("Итоговые проекты")}</h2>{"".join(caps)}'
+                 f'<p class="track__control"><a href="{base}pages/qualification.html?dir={esc(p["id"])}">{_("Практическая квалификация")}</a> <span class="gc-muted">{_("— приёмка итоговых проектов: обязательные пункты, рубрика, защита")}</span></p>') if caps else ""
     body = f"""    <p class="gc-breadcrumb"><a href="{base}index.html">{_("Курс")}</a><span>{_("Путь: {t}", t=esc(p['title']))}</span></p>
     <section class="home-hero">
       <h1 class="gc-display">{esc(p['title'])}</h1>
@@ -1366,7 +1369,7 @@ def qualifications_api() -> dict:
         "modes": [{"id": m["id"], "label": t(m["label"]), "counts": t(m["counts"])} for m in q["modes"]],
         "package": [t(x) for x in q["package"]],
         "directions": [dict({"id": d["id"], "required": d["required"], "oneOf": d["oneOf"], "gates": d["gates"],
-                             "defense": [t(x) for x in d["defense"]]}, **({"note": t(d["note"])} if d.get("note") else {}))
+                             "defense": [t(x) for x in d["defense"]]}, **({"note": t(d["note"]), "provisionalSitl": bool(d.get("provisionalSitl"))} if d.get("note") else {}))
                        for d in q["directions"]],
     }
 
@@ -1395,6 +1398,43 @@ def render_control() -> str:
     return layout(title=_("Контрольный тест блока"), base=base, body=body, active="progress",
                   extra_head=f'\n  <script src="{base}{up()}assets/control-test.js" defer></script>'
                              f'\n  <script src="{base}{up()}assets/control-page.js" defer></script>')
+
+
+
+def render_qualification() -> str:
+    """Practical qualification review (docs/QUALIFICATION.md, plan slot 50; assets/qualification-page.js)."""
+    base = "../"
+    body = f"""    <h1 class="gc-display" data-qf-title>{_("Практическая квалификация")}</h1>
+    <p class="gc-muted">{_("Приёмка итоговых проектов направления: обязательные пункты, рубрика 0/1/2 и вопросы защиты. Проверяющий работает по комплекту студента, а не по его отметкам. Ничего не отправляется: вердикт считается в браузере, запись приёмки скачивается файлом.")}</p>
+    <p class="gc-callout" data-state="critical" data-qf-error hidden>{_("Не удалось загрузить данные курса.")}</p>
+    <section data-qf="list" hidden>
+      <ul class="qf-dirs" data-qf-list></ul>
+      <p><a href="{REPO_URL}/blob/main/docs/QUALIFICATION.md">{_("Правила приёмки (docs/QUALIFICATION.md)")}</a></p>
+    </section>
+    <section data-qf="form" hidden>
+      <div class="gc-panel qf-setup" data-qf-setup></div>
+      <div class="gc-panel">
+        <h2 class="gc-title">{_("Комплект")}</h2>
+        <ul data-qf-package></ul>
+        <p class="gc-label gc-muted">{_("Оценки строк рубрики")}</p>
+        <ul data-qf-levels></ul>
+      </div>
+      <div data-qf-caps></div>
+      <div class="gc-panel">
+        <h2 class="gc-title">{_("Защита")}</h2>
+        <p class="gc-muted">{_("Задай вопросы устно или письменно и запиши ответы. Если студент не может ответить на вопрос об обязательном пункте по своим файлам, этот пункт не подтверждён; иначе строка, о которой вопрос, — не выше 1.")}</p>
+        <ol class="qf-defense" data-qf-defense></ol>
+      </div>
+      <div class="gc-panel qf-result" aria-live="polite">
+        <p class="progress-headline"><span class="gc-tag" data-qf-verdict></span></p>
+        <ul data-qf-summary></ul>
+        <p class="gc-muted">{_("Принято, когда подтверждены все обязательные пункты, нет строк с оценкой 0 и сумма не ниже порога.")}</p>
+        <div class="progress-actions"><gc-button data-qf-download>{_("Скачать запись приёмки")}</gc-button> <gc-button variant="secondary" data-qf-print>{_("Печать")}</gc-button> <a href="qualification.html">{_("Все направления")}</a></div>
+      </div>
+    </section>"""
+    return layout(title=_("Практическая квалификация"), base=base, body=body, active="progress",
+                  extra_head=f'\n  <script src="{base}{up()}assets/qualification.js" defer></script>'
+                             f'\n  <script src="{base}{up()}assets/qualification-page.js" defer></script>')
 
 
 CONFIG_CHECK_LABS = {"bf-setup-scratch", "inav-setup-scratch", "ap-setup-scratch", "px4-setup-scratch"}   # labs the configuration checker has rules for
@@ -1692,6 +1732,7 @@ def render_progress(model: dict) -> str:
       <p class="progress-headline" data-group-summary="{esc(','.join(all_pub))}"></p>
       <div class="gc-progress" role="progressbar" aria-label="{_("Общий балл")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(all_pub))}" style="--gc-value: 0%"></div>
       <p><a href="control.html">{_("Контрольные тесты блоков")}</a> <span class="gc-muted">{_("— лучший результат по каждому треку")}</span></p>
+      <p><a href="qualification.html">{_("Практическая квалификация")}</a> <span class="gc-muted">{_("— приёмка итоговых проектов по направлениям")}</span></p>
       <p><a href="config-check.html">{_("Проверка конфигурации")}</a> <span class="gc-muted">{_("— diff all или .param против критериев лабораторных")}</span></p>
       <p class="gc-label gc-muted">{_("Итоговые проекты")}</p>
       <ul class="progress-caps">{caps}</ul>
@@ -1940,6 +1981,7 @@ def build_language(code: str) -> dict:
     write(out / "pages" / "exam.html", render_exam())
     write(out / "pages" / "control.html", render_control())
     write(out / "pages" / "config-check.html", render_config_check())
+    write(out / "pages" / "qualification.html", render_qualification())
     write(out / "api" / "v1" / "grading.json", json.dumps(grading_meta(model), ensure_ascii=False, indent=2) + "\n")
     write(out / "api" / "v1" / "qualifications.json", json.dumps(qualifications_api(), ensure_ascii=False, indent=1) + "\n")
     write(out / "api" / "v1" / "search.json", json.dumps(search_index(model), ensure_ascii=False) + "\n")

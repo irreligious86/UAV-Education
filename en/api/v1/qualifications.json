@@ -163,7 +163,8 @@
     "How did you check that the number, position and direction of every motor match the geometry in Actuators?",
     "Which Flight Review warning was in your log, and how did you explain it? If there were none, how did you review vibration and attitude tracking?"
    ],
-   "note": "Submitting in SITL only (the “if there is no hardware yet” item) gives provisional acceptance; the qualification is complete when the hardware part is submitted against the same criteria."
+   "note": "Submitting in SITL only (the “if there is no hardware yet” item) gives provisional acceptance; the qualification is complete when the hardware part is submitted against the same criteria.",
+   "provisionalSitl": true
   },
   {
    "id": "engineer",

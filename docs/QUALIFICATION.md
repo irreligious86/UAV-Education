@@ -73,10 +73,16 @@ folder):
 
 `verdict` is `accepted`, `not-accepted`, or `provisional` (PX4 submitted in SITL only).
 
+## Review page
+
+`pages/qualification.html` (`assets/qualification.js` for the rules, unit-tested in `tests/js/qualification.test.js`;
+`assets/qualification-page.js`): without a parameter, the list of directions; with `?dir=<id>`, the form: mode,
+student, reviewer, date, the one-of choice, the variant (VTOL) and the SITL-only switch (PX4, `provisionalSitl`), the
+package rules, each capstone's deliverables, its gates and its rubric with 0/1/2 per row, the defense questions with
+note fields, a live verdict and a download of the record. Printable. Nothing is sent or stored on the server; storing
+records for cohorts belongs with the staff tools, after D6. Linked from every firmware path page (below its capstones)
+and from the engineer track on the course map, and from the progress page. `tests/e2e/qualification.e2e.js` (in CI).
+
 ## Work that follows
 
-- Next run (slot 50 part 2): a review page (`pages/qualification.html?dir=<id>`) that lays out the package rules,
-  the gates, the rubric with 0/1/2 per row and the defense questions, computes the verdict by the rules above and
-  downloads the record; printable for paper review. No server storage yet: storing records for cohorts belongs with
-  the staff tools, after D6.
 - Slot 51: the competence map links each skill to the modules, labs, final exam and qualification that confirm it.

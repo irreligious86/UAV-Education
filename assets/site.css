@@ -864,3 +864,19 @@ html[data-auth="guest"] body.nb-panel-open { margin-right: 0; }
 .cc-results { list-style: none; padding: 0; display: grid; gap: 6px; }
 .cc-item .gc-tag { min-width: 1.6em; text-align: center; }
 .cc-item[data-level="error"] .gc-tag { color: var(--gc-signal-red); border-color: var(--gc-signal-red); }
+
+/* practical qualification review (pages/qualification.html) */
+.qf-dirs { list-style: none; padding: 0; display: grid; gap: var(--gc-space-2); }
+.qf-fields { display: grid; gap: var(--gc-space-2); grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); align-items: end; }
+.qf-field { display: grid; gap: 4px; }
+.qf-field input, .qf-field select { min-width: 0; font: inherit; padding: 6px 8px; border: 1px solid var(--gc-line); border-radius: var(--gc-radius-md); background: var(--gc-surface-0, transparent); color: inherit; }
+.qf-choice { display: block; margin: var(--gc-space-1) 0; }
+.qf-cap { margin-top: var(--gc-space-3); }
+.qf-score { display: flex; gap: 10px; margin-top: 6px; font-weight: normal; white-space: nowrap; }
+.qf-hint { grid-column: 1 / -1; }
+[data-qf="form"] > .gc-panel, [data-qf-caps] > .gc-panel { margin-top: var(--gc-space-3); }
+.qf-defense textarea { width: 100%; box-sizing: border-box; font: inherit; }
+@media print {
+  .site-header, .site-footer, .progress-actions, [data-qf="list"] { display: none !important; }
+  .qf-cap { break-inside: avoid; }
+}
