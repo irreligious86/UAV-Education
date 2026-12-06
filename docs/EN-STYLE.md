@@ -52,5 +52,5 @@ The guard prints the number of changed lines and of spaced dashes before and aft
 
 | Section | Files | Status |
 |---|---|---|
-| betaflight | 23 | in progress (slot 53, in parts) |
+| betaflight | 23 | in progress (slot 53, in parts): done bf-intro, bf-ports, bf-pid (189 lines, dashes 274 → 55) |
 | inav | 16 | slot 54 |
