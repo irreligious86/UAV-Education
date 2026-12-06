@@ -119,6 +119,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
         try { window.localStorage.setItem("uav-student:progress:v1", JSON.stringify(data)); } catch (e) {}
         return refresh();
       }).catch(function () { alert(T("Не удалось прочитать файл прогресса.")); });
+      imp.value = "";                                   // the same file can be imported again
     });
     var labIn = document.querySelector("[data-lab-import]");
     if (labIn) labIn.addEventListener("change", function () {
