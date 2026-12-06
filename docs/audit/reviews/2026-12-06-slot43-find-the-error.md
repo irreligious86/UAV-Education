@@ -14,7 +14,7 @@ fragment alone; distractors are plausible but wrong. Specification: `docs/CONTRO
 | inav-missions | `nav_rth_alt_mode = CURRENT` ignores `nav_rth_altitude` | INAV 9.1.0 `fc/settings.yaml`: `nav_rth_altitude` "used in EXTRA, FIXED and AT_LEAST", unit cm, default 1000; `failsafe_procedure` values `LAND, DROP, RTH, NONE` |
 | inav-setup-wing | `platform_type = MULTIROTOR` on a flying wing | INAV 9.1.0 `fc/settings.yaml` `platform_type`; `flight/servos.c` (smix speed 0 = no speed limit); lesson inav-setup-wing (smix format) |
 | inav-cli-backup | paste ends with `exit`, no `save` | INAV 9.1.0 `fc/cli.c` `cliExit()` "Leaving CLI mode, unsaved changes lost."; `nav_wp_radius` 10–10000 cm |
-| inav-wing | reverse done on the radio: stabilisation deflects the wrong way | lessons inav-setup-wing and inav-wing (reverse in `servo`/`smix`, radio channels straight) |
+| inav-wing | reverse done on the radio: stabilisation deflects the wrong way (bench line and explanation corrected after the independent check: tilt right → right elevon must go down) | lessons inav-setup-wing and inav-wing (reverse in `servo`/`smix`, radio channels straight) |
 
 Option lengths: in no new item is the correct option the unique longest one (any language); `validate_content.py`,
 `check_i18n.py` and the full build pass. An independent check of the slot 43–46 items is queued after slot 46.

@@ -93,7 +93,7 @@
     {
       "q": "Пілот певен, що при втраті зв'язку апарат повернеться на 30 м. Що станеться насправді?",
       "kind": "apply",
-      "fragment": "# diff (INAV 9), field surrounded by 20 m trees, missions flown at 8-12 m\nset nav_rth_alt_mode = CURRENT\nset nav_rth_altitude = 3000\nset failsafe_procedure = RTH",
+      "fragment": "# diff (INAV 9), поле оточене деревами 20 м, місії на 8–12 м\nset nav_rth_alt_mode = CURRENT\nset nav_rth_altitude = 3000\nset failsafe_procedure = RTH",
       "options": [
         "Апарат набере 30 м, бо nav_rth_altitude задано в сантиметрах і він дорівнює 30 м",
         "Апарат повернеться на 300 м: nav_rth_altitude задано в дециметрах, а не в сантиметрах, як інші висоти",
@@ -101,7 +101,7 @@
         "failsafe_procedure = RTH на коптері недоступний, тому спрацює посадка на місці"
       ],
       "answer": 2,
-      "explain": "nav_rth_altitude (у сантиметрах, 3000 = 30 м) використовується лише в режимах EXTRA, FIXED і AT_LEAST. У CURRENT апарат повертається на тій висоті, де був, тобто 8–12 м за дерев 20 м. Потрібен AT_LEAST (або FIXED) з висотою над перешкодами."
+      "explain": "nav_rth_altitude (у сантиметрах, 3000 = 30 м) використовується в EXTRA (додається до поточної висоти), FIXED, AT_LEAST і як нижня межа в MAX; CURRENT його ігнорує. У CURRENT апарат повертається на тій висоті, де був, тобто 8–12 м за дерев 20 м. Потрібен AT_LEAST (або FIXED) з висотою над перешкодами."
     }
   ]
 }

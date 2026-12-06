@@ -117,7 +117,7 @@
     {
       "q": "Апарат без GPS-модуля не армиться. У чому причина?",
       "kind": "apply",
-      "fragment": "# diff (Betaflight 2025.12), 5\" freestyle, no GPS module fitted\nset failsafe_procedure = GPS-RESCUE\nset failsafe_delay = 15\n# OSD before takeoff: arming disabled: GPS",
+      "fragment": "# diff (Betaflight 2025.12), 5\" фрістайл, GPS-модуль не встановлено\n# feature GPS і UART для GPS лишилися з попередньої збірки\nset failsafe_procedure = GPS-RESCUE\nset failsafe_delay = 15\n# OSD перед зльотом: arming disabled: GPS",
       "options": [
         "GPS Rescue обрано процедурою failsafe, і без фіксу прошивка забороняє арм — потрібна DROP або AUTO-LAND",
         "failsafe_delay = 15 більший за допустимий, і прошивка блокує арм до виправлення затримки",

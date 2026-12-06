@@ -95,7 +95,7 @@
     {
       "q": "Пілот розраховує, що апарат не полетить далі ніж 150 м від дому. Що не так?",
       "kind": "apply",
-      "fragment": "# ArduCopter fence from the .param file\nFENCE_ENABLE,1\nFENCE_TYPE,1\nFENCE_ALT_MAX,60\nFENCE_RADIUS,150\nFENCE_ACTION,1",
+      "fragment": "# геозона ArduCopter з файлу .param\nFENCE_ENABLE,1\nFENCE_TYPE,1\nFENCE_ALT_MAX,60\nFENCE_RADIUS,150\nFENCE_ACTION,1",
       "options": [
         "FENCE_ACTION = 1 лише попереджає, а для повернення потрібен FENCE_ACTION = 2",
         "FENCE_TYPE = 1 вмикає лише стелю висоти; коло (біт зі значенням 2) не ввімкнено, радіус не працює",

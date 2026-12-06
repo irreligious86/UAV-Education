@@ -97,7 +97,7 @@
   {
    "q": "Что произойдёт при потере сигнала пульта в полёте?",
    "kind": "apply",
-   "fragment": "# ArduCopter after setup; receiver set to \"no pulses\" on signal loss\nFS_THR_ENABLE,0\nFS_THR_VALUE,975\nFS_GCS_ENABLE,0\nRC3_MIN,1000",
+   "fragment": "# ArduCopter после настройки; приёмник при потере сигнала: «нет импульсов»\nFS_THR_ENABLE,0\nFS_THR_VALUE,975\nFS_GCS_ENABLE,0\nRC3_MIN,1000",
    "options": [
     "Ничего: FS_THR_ENABLE = 0 выключает радио-failsafe, аппарат продолжит полёт в текущем режиме",
     "Аппарат выполнит RTL: потеря импульсов включает радио-failsafe с возвратом домой независимо от FS_THR_ENABLE",

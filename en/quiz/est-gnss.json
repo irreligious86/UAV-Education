@@ -119,11 +119,11 @@
       "options": [
         "17 satellites are too many for one receiver, and the EKF discards the solution",
         "HDOP 0.7 is worse than the 1.4 threshold, so the check fails as it should",
-        "GPS_HDOP_GOOD is HDOP × 100: 1.4 means a 0.014 threshold",
+        "GPS_HDOP_GOOD is HDOP × 100: 1.4 is stored as 1, a 0.01 threshold",
         "The HDOP threshold is checked only in Auto, something else blocks Loiter"
       ],
       "answer": 2,
-      "explain": "GPS_HDOP_GOOD is HDOP × 100 (range 100–900, default 140 = 1.4). A value of 1.4 demands HDOP ≤ 0.014, which never happens, so arming in GPS modes never passes. A lower HDOP is better geometry, 0.7 is excellent."
+      "explain": "GPS_HDOP_GOOD is HDOP × 100 (range 100–900, default 140 = 1.4) and is an integer parameter: 1.4 is stored as 1, which demands HDOP ≤ 0.01. That never happens, so arming in GPS modes never passes. A lower HDOP is better geometry, 0.7 is excellent."
     }
   ]
 }

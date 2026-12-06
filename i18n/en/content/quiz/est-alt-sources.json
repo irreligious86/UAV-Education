@@ -93,12 +93,12 @@
     {
       "q": "What is wrong with the height source for this flight?",
       "kind": "apply",
-      "fragment": "# ArduCopter survey flight at 60 m AGL\n# rangefinder: max range 10 m\nEK3_SRC1_POSZ,2\nRNGFND1_MAX_CM,1000",
+      "fragment": "# ArduCopter 4.7 survey flight at 60 m AGL\n# rangefinder: max range 10 m\nEK3_SRC1_POSZ,2\nRNGFND1_MAX,10",
       "options": [
         "EK3_SRC1_POSZ = 2 is GPS height, and at 60 m it is too noisy",
         "2 is the rangefinder, and 60 m is outside its 10 m range",
         "A rangefinder cannot be given to the EKF, it is used only for landing",
-        "RNGFND1_MAX_CM is in millimetres, so the rangefinder \"sees\" 1000 m"
+        "RNGFND1_MAX is in centimetres, so the limit is only 0.1 m"
       ],
       "answer": 1,
       "explain": "EK3_SRC1_POSZ: 1 baro, 2 rangefinder, 3 GPS. At 60 m a rangefinder with a 10 m limit gives no data, and height is left without its primary source. A rangefinder as primary is only for flying near the ground; at survey height use the baro, and the rangefinder near the ground through EK3_RNG_USE_HGT."

@@ -93,7 +93,7 @@
     {
       "q": "Чем опасна эта процедура измерения тока?",
       "kind": "apply",
-      "fragment": "Bench note: measure the battery current of a quad\n1. red probe into the 10A jack, black into COM\n2. dial on 10A DC\n3. touch the probes to the + and - of the connected battery",
+      "fragment": "Заметка со стола: измерить ток АКБ квадрокоптера\n1. красный щуп в гнездо 10A, чёрный в COM\n2. переключатель на 10A DC\n3. коснуться щупами + и - подключённой АКБ",
       "options": [
         "Ничем: на 10 А мультиметр сам ограничит ток до безопасного",
         "Гнездо 10 А рассчитано только на переменный ток, поэтому покажет ноль",

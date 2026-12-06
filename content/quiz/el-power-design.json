@@ -95,7 +95,7 @@
     {
       "q": "Что не так в выборе линейного стабилизатора?",
       "kind": "apply",
-      "fragment": "5 V rail for a camera and a receiver, linear regulator (LDO) from the 6S battery\nU_in = 25.2 V, U_out = 5 V, I = 2 A\nheat P = U_out x I = 5 x 2 = 10 W -> small heatsink is enough",
+      "fragment": "Ветка 5 В для камеры и приёмника, линейный стабилизатор (LDO) от 6S\nU_in = 25.2 В, U_out = 5 В, I = 2 А\nтепло P = U_out x I = 5 x 2 = 10 Вт -> хватит небольшого радиатора",
       "options": [
         "Ошибки нет: LDO рассеивает U_out·I, и 10 Вт снимает небольшой радиатор",
         "LDO нельзя ставить после 6S, потому что он не включится при входе выше 20 В",

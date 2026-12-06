@@ -101,7 +101,7 @@
         "failsafe_procedure = RTH is not available on a copter, so it lands on the spot"
       ],
       "answer": 2,
-      "explain": "nav_rth_altitude (centimetres, 3000 = 30 m) is used only in the EXTRA, FIXED and AT_LEAST modes. In CURRENT the aircraft returns at the altitude it was at, 8–12 m with 20 m trees around. AT_LEAST (or FIXED) with an altitude above the obstacles is needed."
+      "explain": "nav_rth_altitude (centimetres, 3000 = 30 m) is used in EXTRA (added to the current altitude), FIXED, AT_LEAST and, as a floor, in MAX; CURRENT ignores it. In CURRENT the aircraft returns at the altitude it was at, 8–12 m with 20 m trees around. AT_LEAST (or FIXED) with an altitude above the obstacles is needed."
     }
   ]
 }

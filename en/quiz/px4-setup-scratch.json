@@ -103,7 +103,7 @@
     "COM_LOW_BAT_ACT = 3 means \"warning only\", and there will be no action"
    ],
    "answer": 1,
-   "explain": "PX4 divides the pack voltage by BAT1_N_CELLS. A 6S pack at 22 V gives 5.5 V \"per cell\" with 4 cells, above BAT1_V_CHARGED, so the charge estimate sits at 100 % almost to the end. Capacity -1 only turns off the current-based count; BAT1_N_CELLS = 6 is needed."
+   "explain": "PX4 divides the pack voltage by BAT1_N_CELLS. A 6S pack at 22 V gives 5.5 V \"per cell\" with 4 cells, and even an empty pack at 18 V gives 4.5 V, above BAT1_V_CHARGED, so the voltage-based charge stays at 100 % for the whole flight. Capacity -1 only turns off the current-based count; BAT1_N_CELLS = 6 is needed."
   }
  ]
 }

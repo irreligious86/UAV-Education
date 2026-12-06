@@ -93,7 +93,7 @@
     {
       "q": "Лог записано з цими налаштуваннями для розбору фільтрів. Що не так?",
       "kind": "apply",
-      "fragment": "# diff all (Betaflight 2025.12), F7, gyro 8 kHz\nset pid_process_denom = 1\nset blackbox_sample_rate = 1/16",
+      "fragment": "# diff all (Betaflight 2025.12), F7, гіроскоп 8 кГц\nset pid_process_denom = 1\nset blackbox_sample_rate = 1/16",
       "options": [
         "При дільнику 1/16 поле gyroUnfilt не пишеться, тому спектр до фільтрів недоступний",
         "Частота логу 8 кГц / 16 = 500 Гц — нижче 1 кГц, спектр вище 250 Гц не видно",

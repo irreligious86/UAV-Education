@@ -117,7 +117,7 @@
   {
    "q": "В Actuators мотор 4 не крутится, а мотор 3 откликается на двух выходах. Почему?",
    "kind": "apply",
-   "fragment": "# PX4 v1.18, quadcopter, parameters exported from QGC\nPWM_MAIN_FUNC1  101\nPWM_MAIN_FUNC2  102\nPWM_MAIN_FUNC3  103\nPWM_MAIN_FUNC4  103",
+   "fragment": "# PX4 v1.18, квадрокоптер, параметры выгружены из QGC\nPWM_MAIN_FUNC1  101\nPWM_MAIN_FUNC2  102\nPWM_MAIN_FUNC3  103\nPWM_MAIN_FUNC4  103",
    "options": [
     "Значения 101–104 в PX4 — это сервы, а функции моторов начинаются с 201, поэтому мотор 4 не назначен",
     "PWM_MAIN_FUNC нумерует выходы с нуля, поэтому FUNC4 — это пятый выход",

@@ -93,7 +93,7 @@
     {
       "q": "Що неправильно в підключенні бортового комп'ютера?",
       "kind": "apply",
-      "fragment": "# companion script on the same vehicle (autopilot: system 1, component 1)\nm = mavutil.mavlink_connection(\"udpin:0.0.0.0:14551\",\n                                source_system=1, source_component=1)",
+      "fragment": "# скрипт companion на тому самому апараті (автопілот: system 1, component 1)\nm = mavutil.mavlink_connection(\"udpin:0.0.0.0:14551\",\n                                source_system=1, source_component=1)",
       "options": [
         "Бортовий комп'ютер має бути окремою системою, наприклад system 2, інакше команди не дійдуть",
         "UDP не можна використовувати на борту, потрібен лише послідовний порт",

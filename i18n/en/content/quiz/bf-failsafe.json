@@ -117,7 +117,7 @@
     {
       "q": "An aircraft without a GPS module does not arm. What is the cause?",
       "kind": "apply",
-      "fragment": "# diff (Betaflight 2025.12), 5\" freestyle, no GPS module fitted\nset failsafe_procedure = GPS-RESCUE\nset failsafe_delay = 15\n# OSD before takeoff: arming disabled: GPS",
+      "fragment": "# diff (Betaflight 2025.12), 5\" freestyle, no GPS module fitted\n# feature GPS and a GPS UART are still set from an earlier build\nset failsafe_procedure = GPS-RESCUE\nset failsafe_delay = 15\n# OSD before takeoff: arming disabled: GPS",
       "options": [
         "GPS Rescue is the failsafe procedure, and without a fix the firmware blocks arming; DROP or AUTO-LAND is needed",
         "failsafe_delay = 15 is above the allowed value, and the firmware blocks arming until the delay is fixed",

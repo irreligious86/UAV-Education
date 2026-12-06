@@ -95,10 +95,10 @@
     {
       "q": "Пилот рассчитывает, что аппарат не улетит дальше 150 м от дома. Что не так?",
       "kind": "apply",
-      "fragment": "# ArduCopter fence from the .param file\nFENCE_ENABLE,1\nFENCE_TYPE,1\nFENCE_ALT_MAX,60\nFENCE_RADIUS,150\nFENCE_ACTION,1",
+      "fragment": "# геозона ArduCopter из файла .param\nFENCE_ENABLE,1\nFENCE_TYPE,1\nFENCE_ALT_MAX,60\nFENCE_RADIUS,150\nFENCE_ACTION,1",
       "options": [
         "FENCE_ACTION = 1 только предупреждает, а для возврата нужен FENCE_ACTION = 2",
-        "FENCE_TYPE = 1 включает только потолок высоты; круг (бит 2, значение 2) не включён, радиус не работает",
+        "FENCE_TYPE = 1 включает только потолок высоты; круг (бит со значением 2) не включён, радиус не работает",
         "FENCE_RADIUS задаётся в сантиметрах, поэтому 150 — это всего 1.5 м, и геозона сработает сразу после взлёта с места",
         "FENCE_ALT_MAX 60 м выше разрешённого предела, поэтому прошивка отключает всю геозону"
       ],

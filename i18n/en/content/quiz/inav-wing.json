@@ -93,7 +93,7 @@
     {
       "q": "The sticks move the elevons correctly. What does the stabilisation check show, and why is it dangerous?",
       "kind": "apply",
-      "fragment": "# INAV 9 flying wing; on the bench the sticks move the elevons the right way\nservo 3 1000 2000 1500 100\nservo 4 1000 2000 1500 100\n# radio: channel reverse turned ON for aileron and elevator\n# bench test: tilt the wing right -> right elevon goes down",
+      "fragment": "# INAV 9 flying wing; on the bench the sticks move the elevons the right way\nservo 3 1000 2000 1500 100\nservo 4 1000 2000 1500 100\n# radio: channel reverse turned ON for aileron and elevator\n# bench test in ANGLE: tilt the wing right -> right elevon goes up",
       "options": [
         "Nothing dangerous: if the sticks move the elevons correctly, stabilisation will deflect them just as correctly, since the signal goes through the same channel",
         "The reverse is done on the radio: stabilisation deflects the surfaces the wrong way and rocks the wing in the first second of the launch",
@@ -101,7 +101,7 @@
         "A reverse on the radio only breaks pitch; stabilisation corrects roll by itself"
       ],
       "answer": 1,
-      "explain": "A reverse on the radio flips only the pilot's command; stabilisation corrections bypass the radio and stay flipped. When the wing tilts right the right elevon must go up, but it goes down and adds to the roll. Reverses go into servo (negative rate) or the sign of the smix weight, with the radio channels straight."
+      "explain": "A reverse on the radio flips only the pilot's command; stabilisation corrections bypass the radio and stay flipped. When the wing tilts right the right elevon must go down (the same as stick left), but it goes up and adds to the roll. Reverses go into servo (negative rate) or the sign of the smix weight, with the radio channels straight."
     }
   ]
 }

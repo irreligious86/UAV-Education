@@ -93,7 +93,7 @@
     {
       "q": "Чим небезпечна ця процедура вимірювання струму?",
       "kind": "apply",
-      "fragment": "Bench note: measure the battery current of a quad\n1. red probe into the 10A jack, black into COM\n2. dial on 10A DC\n3. touch the probes to the + and - of the connected battery",
+      "fragment": "Нотатка зі столу: виміряти струм АКБ квадрокоптера\n1. червоний щуп у гніздо 10A, чорний у COM\n2. перемикач на 10A DC\n3. торкнутися щупами + і - підключеної АКБ",
       "options": [
         "Нічим: на 10 А мультиметр сам обмежить струм до безпечного",
         "Гніздо 10 А розраховане лише на змінний струм, тому покаже нуль",

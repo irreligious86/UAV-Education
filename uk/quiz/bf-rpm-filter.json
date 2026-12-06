@@ -106,7 +106,7 @@
     {
       "q": "RPM-фільтр «налаштований», а пік моторів у спектрі на місці. Чому?",
       "kind": "apply",
-      "fragment": "# diff (Betaflight 2025.12)\nset motor_pwm_protocol = DSHOT600\nset dshot_bidir = OFF\nset motor_poles = 14\nset rpm_filter_harmonics = 3\n# Blackbox: no eRPM fields, motor peak at 320 Hz unchanged",
+      "fragment": "# diff (Betaflight 2025.12)\nset motor_pwm_protocol = DSHOT600\nset dshot_bidir = OFF\nset motor_poles = 14\nset rpm_filter_harmonics = 3\n# Blackbox: полів eRPM немає, пік моторів на 320 Гц не змінився",
       "options": [
         "14 полюсів не підходять до мотора 2207, через хибні полюси фільтр стоїть не на тій частоті",
         "Трьох гармонік замало для піку на 320 Гц, потрібно rpm_filter_harmonics = 5 або більше",
