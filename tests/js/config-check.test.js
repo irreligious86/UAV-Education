@@ -66,6 +66,7 @@ RC5_OPTION,0
 ARMING_CHECK,1
 BATT_MONITOR,4
 BATT_LOW_VOLT,21.6
+BATT_LOW_MAH,0
 BATT_FS_LOW_ACT,2
 MOT_THST_HOVER,0.29`;
 
@@ -157,4 +158,34 @@ test("PX4: the find-the-error faults and safety switches", () => {
   assert.ok(ids(C.check(PX4_GOOD.replace("GF_ACTION\t2", "GF_ACTION\t0"))).includes("px4-gf"));
   assert.ok(ids(C.check(PX4_GOOD.replace("CBRK_SUPPLY_CHK\t0", "CBRK_SUPPLY_CHK\t894281"))).includes("px4-cbrk-supply"));
   assert.ok(ids(C.check(PX4_GOOD.replace("COM_LOW_BAT_ACT\t3", "COM_LOW_BAT_ACT\t0"))).includes("px4-lowbat"));
+});
+
+test("ArduPilot: partial files (frame parameter sets) do not raise missing motors or battery errors", () => {
+  const partial = "FRAME_CLASS,1\nFRAME_TYPE,1\nMOT_THST_HOVER,0.125\nBATT_MONITOR,4\n";
+  const r = C.check(partial);
+  assert.deepStrictEqual(ids(r), []);
+  assert.ok(r.results.some((x) => x.id === "ap-partial"));
+  assert.ok(r.results.some((x) => x.id === "ap-hover-low" && x.level === "info"));
+});
+
+// ------------------------------------------------------------------ real exports (tests/fixtures/config/README.md)
+const fx = (f) => require("fs").readFileSync(require("path").join(__dirname, "..", "fixtures", "config", f), "utf8");
+
+test("real ArduCopter SITL dump: only the default warn-only battery action is flagged", () => {
+  const r = C.check(fx("ardu-copter-sitl-defaults.param"));
+  assert.strictEqual(r.kind, "ardupilot");
+  assert.deepStrictEqual(ids(r), ["ap-batt-warn"]);
+  assert.ok(r.results.some((x) => x.id === "ap-motors-ok") && r.results.some((x) => x.id === "ap-fs-ok"));
+});
+
+test("real ArduPilot frame parameter sets: no false alarms from missing entries", () => {
+  assert.deepStrictEqual(ids(C.check(fx("ardu-frame-holybro-qav250.param"))), []);
+  assert.deepStrictEqual(ids(C.check(fx("ardu-frame-solo-greencube.param"))), ["ap-fence-circle"]);   // FENCE_TYPE 1 with a radius: real finding
+});
+
+test("real INAV 9.1 SITL diffs: defaults flag the lab's missing setup; the lab's config only flags the SITL protocol", () => {
+  const d = C.check(fx("inav-9.1-sitl-defaults.txt"));
+  assert.strictEqual(d.kind, "inav");
+  assert.deepStrictEqual(ids(d), ["inav-arm-missing", "inav-fs", "inav-mode-1", "inav-mode-10", "inav-mode-11", "inav-proto", "inav-vbat"]);
+  assert.deepStrictEqual(ids(C.check(fx("inav-9.1-sitl-lab.txt"))), ["inav-proto"]);
 });

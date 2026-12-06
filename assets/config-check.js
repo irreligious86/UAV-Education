@@ -102,12 +102,14 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     if (has("ARMING_SKIPCHK") && p.ARMING_SKIPCHK !== 0) r("warn", "ap-checks-skip", "ARMING_SKIPCHK = {0}: часть предполётных проверок пропускается.", [p.ARMING_SKIPCHK], "ap-setup-scratch");
     if (has("BATT_MONITOR") && p.BATT_MONITOR === 0) r("warn", "ap-batt-off", "BATT_MONITOR = 0: напряжение не измеряется, battery-failsafe невозможен.", [], "ap-setup-scratch");
     else if (has("BATT_MONITOR")) {
-      if ((p.BATT_LOW_VOLT || 0) === 0 && (p.BATT_LOW_MAH || 0) === 0) r("warn", "ap-batt-fs", "BATT_LOW_VOLT и BATT_LOW_MAH равны 0: battery-failsafe не сработает.", [], "ap-setup-scratch");
+      if (has("BATT_LOW_VOLT") && has("BATT_LOW_MAH") && p.BATT_LOW_VOLT === 0 && p.BATT_LOW_MAH === 0) r("warn", "ap-batt-fs", "BATT_LOW_VOLT и BATT_LOW_MAH равны 0: battery-failsafe не сработает.", [], "ap-setup-scratch");
       else if (has("BATT_FS_LOW_ACT") && p.BATT_FS_LOW_ACT === 0) r("warn", "ap-batt-warn", "BATT_FS_LOW_ACT = 0: при разряде будет только предупреждение.", [], "ap-setup-scratch");
       else r("ok", "ap-batt-ok", "Battery-failsafe задан.", [], "ap-setup-scratch");
     }
-    if (has("MOT_THST_HOVER") && (p.MOT_THST_HOVER < 0.2 || p.MOT_THST_HOVER > 0.5))
-      r("warn", "ap-hover", "MOT_THST_HOVER = {0}: после висения ожидается 0.2–0.5; иначе проверь тягу, вес и обучение газа висения.", [p.MOT_THST_HOVER], "ap-setup-scratch");
+    if (has("MOT_THST_HOVER") && p.MOT_THST_HOVER > 0.5)
+      r("warn", "ap-hover", "MOT_THST_HOVER = {0}: после висения ожидается 0.2–0.5; больше 0.5 — мало запаса тяги, проверь вес, пропы и обучение газа висения.", [p.MOT_THST_HOVER], "ap-setup-scratch");
+    else if (has("MOT_THST_HOVER") && p.MOT_THST_HOVER < 0.2)
+      r("info", "ap-hover-low", "MOT_THST_HOVER = {0}: ниже 0.2 — так бывает у аппаратов с большой тяговооружённостью (гоночные 5\"); для аппарата лабораторной ожидается 0.2–0.5.", [p.MOT_THST_HOVER], "ap-setup-scratch");
     var motors = {};
     Object.keys(p).forEach(function (k) {
       var m = /^SERVO(\d+)_FUNCTION$/.exec(k), f = p[k];
@@ -117,12 +119,15 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       if (motors[f].length > 1) r("error", "ap-motor-twice", "Функция Motor{0} ({1}) стоит на выходах {2}.", [f - 32, f, motors[f].join(", ")], "ap-outputs");
     });
     var n = MOTORS[p.FRAME_CLASS];
-    if (n && n <= 8) {
+    var nFunc = Object.keys(p).filter(function (k) { return /^SERVO\d+_FUNCTION$/.test(k); }).length;
+    if (n && n <= 8 && nFunc >= n) {
       var miss = [];
       for (var i = 1; i <= n; i++) if (!motors[32 + i]) miss.push("Motor" + i);
       if (miss.length) r("error", "ap-motor-missing", "Для FRAME_CLASS = {0} не назначены: {1}.", [p.FRAME_CLASS, miss.join(", ")], "ap-outputs");
       else r("ok", "ap-motors-ok", "Все {0} моторов назначены на выходы.", [n], "ap-outputs");
     }
+    var nParams = Object.keys(p).length;
+    if (nParams < 300) r("info", "ap-partial", "В файле {0} параметров — это не полная выгрузка: проверено только то, что в нём есть.", [nParams], "ap-setup-scratch");
     if (p.FENCE_ENABLE === 1 && has("FENCE_TYPE") && !(p.FENCE_TYPE & 2) && has("FENCE_RADIUS"))
       r("warn", "ap-fence-circle", "FENCE_TYPE = {0} без бита круга (2): FENCE_RADIUS не действует.", [p.FENCE_TYPE], "ap-safety-fs");
     return out;
