@@ -26,6 +26,10 @@
  *                                                  false if refused (bad id/entry, or a grader entry is there)
  *   getBlocks()              -> Promise<{blockId: {correct,total,ts,attempts,last}}>  practice control tests
  *   setBlock(blockId, res)   -> Promise<void>    keeps the best of old/new, counts attempts (docs/CONTROL-TESTS.md)
+ *   getQuals()               -> Promise<{id: record}>  imported qualification records (docs/COMPETENCIES.md)
+ *   addQual(rec)             -> Promise<string|null>  stores a record already checked by UAVCompetencies.normQual;
+ *                                                  returns its id (the same file imported twice keeps one copy)
+ *   removeQual(id)           -> Promise<void>
  *   reset()                  -> Promise<void>                       wipe everything (student asked)
  */
 (function () {
@@ -62,12 +66,12 @@
       var raw = window.localStorage.getItem(KEY);
       var data = raw ? JSON.parse(raw) : {};
       var out = { done: data.done || [], checks: data.checks || [], quiz: data.quiz || {}, tasks: data.tasks || {},
-                  labs: data.labs || [], blocks: (data.blocks && typeof data.blocks === "object" && !Array.isArray(data.blocks)) ? data.blocks : {}, evidence: (data.evidence && typeof data.evidence === "object" && !Array.isArray(data.evidence)) ? data.evidence : {} };
+                  labs: data.labs || [], quals: (data.quals && typeof data.quals === "object" && !Array.isArray(data.quals)) ? data.quals : {}, blocks: (data.blocks && typeof data.blocks === "object" && !Array.isArray(data.blocks)) ? data.blocks : {}, evidence: (data.evidence && typeof data.evidence === "object" && !Array.isArray(data.evidence)) ? data.evidence : {} };
       // documents written before evidence existed: imported grader marks become grader evidence (idempotent)
       out.labs.forEach(function (l) { (l && l.marks || []).forEach(function (m) { graderEvidence(out.evidence, m, l.key); }); });
       return out;
     } catch (e) {
-      return { done: [], checks: [], quiz: {}, tasks: {}, labs: [], blocks: {}, evidence: {} };
+      return { done: [], checks: [], quiz: {}, tasks: {}, labs: [], quals: {}, blocks: {}, evidence: {} };
     }
   };
 
@@ -190,6 +194,28 @@
     next.attempts = (old && old.attempts ? old.attempts : 0) + 1;
     next.last = res.ts;
     data.blocks[blockId] = next;
+    this._write(data);
+    return Promise.resolve();
+  };
+
+  var QUAL_MAX = 30;
+  function qualId(r) {
+    return [r.direction, r.mode, r.date, String(r.reviewer || "").toLowerCase().replace(/[^a-z0-9\u0400-\u04ff]+/g, "-")].join(":").slice(0, 160);
+  }
+  LocalProgressStore.prototype.getQuals = function () {
+    return Promise.resolve(this._read().quals);
+  };
+  LocalProgressStore.prototype.addQual = function (rec) {
+    if (!rec || typeof rec !== "object" || !rec.direction) return Promise.resolve(null);
+    var data = this._read(), id = qualId(rec);
+    if (!data.quals[id] && Object.keys(data.quals).length >= QUAL_MAX) return Promise.resolve(null);
+    data.quals[id] = rec;
+    this._write(data);
+    return Promise.resolve(id);
+  };
+  LocalProgressStore.prototype.removeQual = function (id) {
+    var data = this._read();
+    delete data.quals[id];
     this._write(data);
     return Promise.resolve();
   };

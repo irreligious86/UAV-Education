@@ -31,7 +31,7 @@ test("lab results deduplicated by key, newest first", () => {
 });
 
 test("empty and missing documents", () => {
-  assert.deepStrictEqual(merge(null, undefined), { done: [], checks: [], quiz: {}, tasks: {}, labs: [], evidence: {}, blocks: {} });
+  assert.deepStrictEqual(merge(null, undefined), { done: [], checks: [], quiz: {}, tasks: {}, labs: [], evidence: {}, blocks: {}, quals: {} });
   const local = { done: ["a"], quiz: { a: { correct: 1, total: 2 } } };
   assert.deepStrictEqual(merge(local, {}), merge({}, local));
 });
@@ -95,5 +95,16 @@ test("blocks: best result kept, attempts and last take the maximum, malformed en
   const m = merge({ blocks: { foundation: { correct: 14, total: 20, ts: 5, attempts: 3, last: 9 }, "Bad Id": { correct: 1, total: 2 } } },
                   { blocks: { foundation: { correct: 17, total: 20, ts: 2, attempts: 1, last: 2 }, math: { correct: 13, total: 12 } } });
   assert.deepStrictEqual(m.blocks, { foundation: { correct: 17, total: 20, ts: 2, attempts: 3, last: 9 } });
+  assert.deepStrictEqual(merge(m, m), m);
+});
+
+test("qualification records: malformed dropped, union by id", () => {
+  const rec = { direction: "px4", capstones: ["cap-px4-scratch"], mode: "peer", reviewer: "R", student: "S", date: "2026-12-20",
+                verdict: "accepted", gates: { "cap-px4-scratch:0": true, "cap-px4-scratch:1": true, "bad key": true } };
+  const a = { quals: { "px4:peer:2026-12-20:r": rec, x: { direction: "px4", mode: "boss", date: "2026-12-20", verdict: "accepted" } } };
+  const b = { quals: { "inav:self:2026-12-21:": Object.assign({}, rec, { direction: "inav", mode: "self", date: "2026-12-21" }) } };
+  const m = merge(a, b);
+  assert.deepStrictEqual(Object.keys(m.quals), ["inav:self:2026-12-21:", "px4:peer:2026-12-20:r"]);
+  assert.deepStrictEqual(m.quals["px4:peer:2026-12-20:r"].gates, { "cap-px4-scratch:0": true, "cap-px4-scratch:1": true });
   assert.deepStrictEqual(merge(m, m), m);
 });

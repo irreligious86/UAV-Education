@@ -880,3 +880,11 @@ html[data-auth="guest"] body.nb-panel-open { margin-right: 0; }
   .site-header, .site-footer, .progress-actions, [data-qf="list"] { display: none !important; }
   .qf-cap { break-inside: avoid; }
 }
+
+/* competence map (pages/competencies.html) */
+.cm-domain { margin-top: var(--gc-space-3); }
+.cm-skills { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--gc-space-3); }
+.cm-skill { border-top: 1px solid var(--gc-line); padding-top: var(--gc-space-2); }
+.cm-skill p { margin: 4px 0; }
+.cm-records { padding-left: 1.2em; }
+.cm-remove { font: inherit; background: none; border: 0; color: var(--gc-link, inherit); text-decoration: underline; cursor: pointer; padding: 0; }

@@ -74,3 +74,23 @@ def test_malformed_blocks_rejected(db, bad):
     act(db, uid)
     savepoint_raises(db, errors.CheckViolation, "update public.progress set data = %s where user_id = %s",
                      (json.dumps({"blocks": bad}), uid))
+
+
+# ------------------------------------------------------------------ migration 0013: qualification records
+def test_owner_saves_qualification_records(db):
+    uid = signup(db, "qual_owner")
+    act(db, uid)
+    data = {"quals": {"px4:peer:2026-12-20:r": {"direction": "px4", "mode": "peer", "date": "2026-12-20",
+                                                 "verdict": "accepted", "gates": {"cap-px4-scratch:0": True}}}}
+    save(db, uid, data)
+    got = db.execute("select data from public.progress where user_id = %s", (uid,)).fetchone()[0]
+    assert got["quals"] == data["quals"]
+
+
+@pytest.mark.parametrize("bad", [[], "x", {"a": 1}, {"a": {"direction": "px4", "verdict": "accepted"}},
+                                 {"a": {"direction": "px4", "verdict": 1, "gates": {}}}])
+def test_malformed_quals_rejected(db, bad):
+    uid = signup(db, "qual_bad")
+    act(db, uid)
+    savepoint_raises(db, errors.CheckViolation, "update public.progress set data = %s where user_id = %s",
+                     (json.dumps({"quals": bad}), uid))

@@ -28,7 +28,7 @@ Each skill has a `title`, a `can` line (one sentence: what the student does, in 
   field-safety gate of cap-perception, «real flight only with a geofence and a pilot», confirms safety-ops).
 - Every domain has a skill; ids are unique.
 
-## Levels of a skill (computed, slot 52)
+## Levels of a skill (computed)
 
 Computed from the progress document like the module statuses (`docs/PROGRESS-STATUSES.md`), never stored:
 
@@ -51,6 +51,18 @@ Computed from the progress document like the module statuses (`docs/PROGRESS-STA
 - The final exam of a direction is shown next to the skills it covers (the direction's modules), not counted in the
   level: it is a knowledge check of the same modules, and its result lives in the database, not in the progress
   document.
+
+## Page (slot 52)
+
+`pages/competencies.html` (`assets/competencies.js`, unit-tested in `tests/js/competencies.test.js`;
+`assets/competencies-page.js`): the six domains with every skill's level, its `can` line, the counts (modules
+studied, labs verified, qualification items confirmed) and one next step (the first unstudied module, then the first
+unverified lab, then the qualification). Records are imported on the same page and kept in the progress document
+under `quals` (`assets/progress-store.js`, `assets/account.js` `normQuals`, migration 0013), so they sync with the
+account and travel in the progress export; at most 30, malformed files refused with a reason, only the fields the
+map needs are kept (no scores or defense notes). A record can be removed. Linked from the progress page.
+`tests/e2e/competencies.e2e.js` (11 checks, in CI): levels from a seeded document, self vs peer records, a refused
+file, a lab losing a record, removal, English, 390 px.
 
 ## Changing the map
 

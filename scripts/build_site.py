@@ -1447,6 +1447,28 @@ def render_qualification() -> str:
                              f'\n  <script src="{base}{up()}assets/qualification-page.js" defer></script>')
 
 
+
+def render_competencies() -> str:
+    """Competence map (docs/COMPETENCIES.md, plan slot 52; assets/competencies.js, assets/competencies-page.js)."""
+    base = "../"
+    body = f"""    <h1 class="gc-display">{_("Карта компетенций")}</h1>
+    <p class="gc-muted">{_("Что ты умеешь, а не только сколько прошёл. ЗНАЕТ — изучены все модули навыка; УМЕЕТ — вдобавок все его лабораторные ПРОВЕРЕНЫ (записаны результаты или файл грейдера); ПОДТВЕРЖДЕНО — вдобавок пункты квалификации приняты другим студентом или преподавателем.")}</p>
+    <p class="progress-headline" data-cm-summary aria-live="polite"></p>
+    <p class="gc-callout" data-cm-msg hidden></p>
+    <section class="gc-panel">
+      <h2 class="gc-title">{_("Записи приёмки квалификации")}</h2>
+      <p class="gc-muted">{_("Файл, который скачивает проверяющий на странице квалификации. Запись хранится у тебя, поэтому рядом с уровнем видно, кто её подписал: для группы основание — копия у преподавателя.")}</p>
+      <ul class="cm-records" data-cm-records></ul>
+      <p class="gc-muted" data-cm-norecords>{_("Записей пока нет.")}</p>
+      <label class="cm-import">{_("Импортировать запись (.json)")} <input type="file" accept=".json,application/json" data-cm-import></label>
+      <p><a href="qualification.html">{_("Практическая квалификация")}</a></p>
+    </section>
+    <div data-cm-domains></div>"""
+    return layout(title=_("Карта компетенций"), base=base, body=body, active="progress",
+                  extra_head=f'\n  <script src="{base}{up()}assets/competencies.js" defer></script>'
+                             f'\n  <script src="{base}{up()}assets/competencies-page.js" defer></script>')
+
+
 CONFIG_CHECK_LABS = {"bf-setup-scratch", "inav-setup-scratch", "ap-setup-scratch", "px4-setup-scratch"}   # labs the configuration checker has rules for
 
 
@@ -1742,6 +1764,7 @@ def render_progress(model: dict) -> str:
       <p class="progress-headline" data-group-summary="{esc(','.join(all_pub))}"></p>
       <div class="gc-progress" role="progressbar" aria-label="{_("Общий балл")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(all_pub))}" style="--gc-value: 0%"></div>
       <p><a href="control.html">{_("Контрольные тесты блоков")}</a> <span class="gc-muted">{_("— лучший результат по каждому треку")}</span></p>
+      <p><a href="competencies.html">{_("Карта компетенций")}</a> <span class="gc-muted">{_("— навыки: знает, умеет, подтверждено")}</span></p>
       <p><a href="qualification.html">{_("Практическая квалификация")}</a> <span class="gc-muted">{_("— приёмка итоговых проектов по направлениям")}</span></p>
       <p><a href="config-check.html">{_("Проверка конфигурации")}</a> <span class="gc-muted">{_("— diff all или .param против критериев лабораторных")}</span></p>
       <p class="gc-label gc-muted">{_("Итоговые проекты")}</p>
@@ -1992,6 +2015,7 @@ def build_language(code: str) -> dict:
     write(out / "pages" / "control.html", render_control())
     write(out / "pages" / "config-check.html", render_config_check())
     write(out / "pages" / "qualification.html", render_qualification())
+    write(out / "pages" / "competencies.html", render_competencies())
     write(out / "api" / "v1" / "grading.json", json.dumps(grading_meta(model), ensure_ascii=False, indent=2) + "\n")
     write(out / "api" / "v1" / "qualifications.json", json.dumps(qualifications_api(), ensure_ascii=False, indent=1) + "\n")
     write(out / "api" / "v1" / "competencies.json", json.dumps(competencies_api(), ensure_ascii=False, indent=1) + "\n")

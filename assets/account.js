@@ -79,11 +79,33 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     });
     return out;
   }
+  // imported qualification records (docs/COMPETENCIES.md): {id: {direction, capstones, mode, reviewer, student, date,
+  // verdict, gates: {"cap-x:i": bool}, variant?}}; at most 30, anything malformed dropped
+  var QUAL_VERDICTS = { accepted: 1, "not-accepted": 1, provisional: 1, incomplete: 1 };
+  function normQuals(q) {
+    var out = {};
+    Object.keys(obj(q)).slice(0, 30).forEach(function (id) {
+      var r = obj(q[id]);
+      if (!isStr(id) || id.length > 160 || !/^[a-z0-9-]{1,32}$/.test(r.direction || "") ||
+          ["self", "peer", "instructor"].indexOf(r.mode) < 0 || !QUAL_VERDICTS[r.verdict] ||
+          !/^\d{4}-\d{2}-\d{2}$/.test(r.date || "")) return;
+      var gates = {};
+      Object.keys(obj(r.gates)).slice(0, 40).forEach(function (k) {
+        if (/^[a-z0-9-]{1,64}:\d{1,2}$/.test(k) && typeof r.gates[k] === "boolean") gates[k] = r.gates[k];
+      });
+      var x = { direction: r.direction, capstones: arr(r.capstones).filter(isStr).slice(0, 4), mode: r.mode,
+                reviewer: isStr(r.reviewer) ? r.reviewer.slice(0, 100) : "", student: isStr(r.student) ? r.student.slice(0, 100) : "",
+                date: r.date, verdict: r.verdict, gates: gates };
+      if (isStr(r.variant) && r.variant) x.variant = r.variant.slice(0, 32);
+      out[id] = x;
+    });
+    return out;
+  }
   function norm(d) {
     d = obj(d);
     var labs = arr(d.labs).filter(function (l) { return l && typeof l === "object" && !Array.isArray(l); });
     return { done: arr(d.done).filter(isStr), checks: arr(d.checks).filter(isStr), quiz: obj(d.quiz), tasks: obj(d.tasks),
-             labs: labs, evidence: normEvidence(d.evidence, labs), blocks: normBlocks(d.blocks) };
+             labs: labs, evidence: normEvidence(d.evidence, labs), blocks: normBlocks(d.blocks), quals: normQuals(d.quals) };
   }
   // grader evidence wins over a record; between two records the newer one
   function pickEvidence(x, y) {
@@ -97,7 +119,11 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
 
   function merge(a, b) {
     a = norm(a); b = norm(b);
-    var out = { done: [], checks: [], quiz: {}, tasks: {}, labs: [], evidence: {}, blocks: {} };
+    var out = { done: [], checks: [], quiz: {}, tasks: {}, labs: [], evidence: {}, blocks: {}, quals: {} };
+    // records are files the student imported: the union, the same id keeps one copy (both sides hold the same file)
+    Object.keys(a.quals).concat(Object.keys(b.quals)).sort().forEach(function (k) {
+      if (Object.keys(out.quals).length < 30) out.quals[k] = a.quals[k] || b.quals[k];
+    });
     Object.keys(a.blocks).concat(Object.keys(b.blocks)).sort().forEach(function (k) {
       var x = a.blocks[k] || null, y = b.blocks[k] || null;
       var best = !x ? y : !y ? x : ratio(x) > ratio(y) ? x : ratio(y) > ratio(x) ? y : ((x.ts || 0) >= (y.ts || 0) ? x : y);
