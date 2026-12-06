@@ -1,0 +1,103 @@
+{
+ "version": 1,
+ "comment": "Practical qualification per direction (docs/QUALIFICATION.md). Gates of a oneOf capstone count only when the student chose that capstone; a gate with a variant counts only for that variant of the capstone. Capstones, their deliverables, criteria and rubric live in data/curriculum.json; this file only says which capstones a direction requires, which criteria are gates and what the reviewer asks. Checked by scripts/check_qualifications.py.",
+ "passPct": 75,
+ "levels": [
+  {"score": 0, "label": "не показано", "hint": "работа ближе к колонке «плохо» или артефакта нет"},
+  {"score": 1, "label": "частично", "hint": "артефакт есть, но доказательство неполное: нет числа, лога или теста"},
+  {"score": 2, "label": "принято", "hint": "как в колонке «хорошо»: проверяющий видит доказательство сам"}
+ ],
+ "modes": [
+  {"id": "self", "label": "самопроверка", "counts": "готовность к сдаче; приёмкой не считается"},
+  {"id": "peer", "label": "взаимная проверка", "counts": "приёмка в самостоятельном обучении; проверяющий — другой студент, уже сдавший эту квалификацию (первые работы направления принимает преподаватель)"},
+  {"id": "instructor", "label": "преподаватель", "counts": "приёмка для группы: вместе с итоговым экзаменом закрывает направление"}
+ ],
+ "package": [
+  "Один репозиторий или архив; в корне README со списком артефактов и ссылкой на каждый",
+  "Исходные файлы, а не только скриншоты: diff all или файл параметров, логи полётов, записи тестов",
+  "У каждого лога и конфигурации: дата, версия прошивки, аппарат и что проверялось",
+  "Видео — там, где критерий говорит о поведении в воздухе или на столе (failsafe, первое висение)",
+  "Заявление о безопасности: что проверено без пропов или в SITL до реального полёта"
+ ],
+ "directions": [
+  {
+   "id": "betaflight",
+   "required": ["cap-first-quad", "cap-tune-by-logs"],
+   "oneOf": [],
+   "gates": [
+    {"capstone": "cap-first-quad", "criterion": 0},
+    {"capstone": "cap-first-quad", "criterion": 1},
+    {"capstone": "cap-tune-by-logs", "criterion": 2}
+   ],
+   "defense": [
+    "Покажи в diff all, чем арм защищён от случайного включения, и объясни, почему выбран именно этот тумблер.",
+    "Что делает аппарат в первой и во второй фазе failsafe при твоих настройках и через сколько начинается вторая? Покажи это на видео или в логе теста.",
+    "Какой профиль выбран по итогам настройки и какое число из таблицы метрик решило выбор?"
+   ]
+  },
+  {
+   "id": "inav",
+   "required": ["cap-inav-gps"],
+   "oneOf": [],
+   "gates": [
+    {"capstone": "cap-inav-gps", "criterion": 0},
+    {"capstone": "cap-inav-gps", "criterion": 2}
+   ],
+   "defense": [
+    "Восстанови конфигурацию из своего diff all на чистой плате при проверяющем (или в SITL) и покажи, что diff all после восстановления совпадает с исходным, а аппарат армится без новых блокировок.",
+    "Найди в логе момент потери сигнала: через сколько секунд начался RTH и на какой высоте аппарат шёл домой?",
+    "Какую аномалию в логе ты нашёл и как её объяснил или исправил? Если аномалий нет — какие поля лога ты проверил?"
+   ]
+  },
+  {
+   "id": "ardupilot",
+   "required": ["cap-heavy-or-vtol"],
+   "oneOf": ["cap-own-logic", "cap-perception"],
+   "gates": [
+    {"capstone": "cap-heavy-or-vtol", "criterion": 0},
+    {"capstone": "cap-heavy-or-vtol", "criterion": 1},
+    {"capstone": "cap-heavy-or-vtol", "criterion": 3, "variant": "VTOL"},
+    {"capstone": "cap-own-logic", "criterion": 0},
+    {"capstone": "cap-own-logic", "criterion": 1},
+    {"capstone": "cap-own-logic", "criterion": 3},
+    {"capstone": "cap-perception", "criterion": 1},
+    {"capstone": "cap-perception", "criterion": 2}
+   ],
+   "defense": [
+    "Покажи в файле параметров настройки failsafe радио, GCS и АКБ и скажи, что произойдёт при каждом из них в миссии.",
+    "Начни разбор своего лога при проверяющем: VIBE и ERR, затем ATT и BAT. Что ты бы исправил первым?",
+    "Что делает аппарат, если companion-компьютер перестал отвечать? Покажи тест (своя логика) или таймауты в протоколе безопасности и их срабатывание в SITL (слежение за целью)."
+   ]
+  },
+  {
+   "id": "px4",
+   "required": ["cap-px4-scratch"],
+   "oneOf": [],
+   "gates": [
+    {"capstone": "cap-px4-scratch", "criterion": 0},
+    {"capstone": "cap-px4-scratch", "criterion": 1}
+   ],
+   "note": "Сдача только в SITL (пункт «если железа пока нет») даёт предварительную приёмку; квалификация закрывается, когда аппаратная часть сдана по тем же критериям.",
+   "defense": [
+    "Выбери строку матрицы failsafe и покажи в ULog ожидаемое и наблюдаемое действие.",
+    "Как ты проверил, что номер, позиция и направление каждого мотора совпадают с геометрией в Actuators?",
+    "Какое предупреждение Flight Review было в твоём логе и как ты его объяснил? Если их нет — как ты разобрал вибрацию и отслеживание ориентации?"
+   ]
+  },
+  {
+   "id": "engineer",
+   "required": ["cap-own-logic"],
+   "oneOf": [],
+   "gates": [
+    {"capstone": "cap-own-logic", "criterion": 0},
+    {"capstone": "cap-own-logic", "criterion": 1},
+    {"capstone": "cap-own-logic", "criterion": 3}
+   ],
+   "defense": [
+    "Запусти тесты при проверяющем: эхо или heartbeat, таймаут и отказ companion. Что именно доказывает каждый?",
+    "Возьми одно сообщение протокола: кто имеет право его слать и что происходит, если оно пришло в полёте не вовремя?",
+    "Покажи требование с ID и пройди от него до теста и записанного результата."
+   ]
+  }
+ ]
+}

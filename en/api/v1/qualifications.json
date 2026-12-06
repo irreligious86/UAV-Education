@@ -1,0 +1,195 @@
+{
+ "version": 1,
+ "passPct": 75,
+ "levels": [
+  {
+   "score": 0,
+   "label": "not shown",
+   "hint": "the work is closer to the “poor” column, or the artifact is missing"
+  },
+  {
+   "score": 1,
+   "label": "partly",
+   "hint": "the artifact is there, but the evidence is incomplete: no number, log or test"
+  },
+  {
+   "score": 2,
+   "label": "accepted",
+   "hint": "as in the “good” column: the reviewer sees the evidence first-hand"
+  }
+ ],
+ "modes": [
+  {
+   "id": "self",
+   "label": "self-review",
+   "counts": "readiness to submit; does not count as acceptance"
+  },
+  {
+   "id": "peer",
+   "label": "peer review",
+   "counts": "acceptance in self-study; the reviewer is another student who has already passed this qualification (an instructor accepts the first submissions of a direction)"
+  },
+  {
+   "id": "instructor",
+   "label": "instructor",
+   "counts": "acceptance for a cohort: together with the final exam it completes the direction"
+  }
+ ],
+ "package": [
+  "One repository or archive; a README at the root lists the artifacts and links to each one",
+  "Source files, not only screenshots: diff all or the parameter file, flight logs, test records",
+  "For every log and configuration: date, firmware version, aircraft and what was tested",
+  "Video where a criterion speaks of behaviour in the air or on the bench (failsafe, first hover)",
+  "A safety statement: what was checked without props or in SITL before the real flight"
+ ],
+ "directions": [
+  {
+   "id": "betaflight",
+   "required": [
+    "cap-first-quad",
+    "cap-tune-by-logs"
+   ],
+   "oneOf": [],
+   "gates": [
+    {
+     "capstone": "cap-first-quad",
+     "criterion": 0
+    },
+    {
+     "capstone": "cap-first-quad",
+     "criterion": 1
+    },
+    {
+     "capstone": "cap-tune-by-logs",
+     "criterion": 2
+    }
+   ],
+   "defense": [
+    "Show in your diff all what protects arming from being switched on by accident, and explain why you chose that switch.",
+    "What does the aircraft do in the first and the second failsafe stage with your settings, and how soon does the second one begin? Show it on video or in the test log.",
+    "Which profile did you choose after tuning, and which number in the metrics table decided it?"
+   ]
+  },
+  {
+   "id": "inav",
+   "required": [
+    "cap-inav-gps"
+   ],
+   "oneOf": [],
+   "gates": [
+    {
+     "capstone": "cap-inav-gps",
+     "criterion": 0
+    },
+    {
+     "capstone": "cap-inav-gps",
+     "criterion": 2
+    }
+   ],
+   "defense": [
+    "Restore the configuration from your diff all on a blank board in front of the reviewer (or in SITL) and show that the diff all after the restore matches the original and the aircraft arms with no new blockers.",
+    "Find the moment of signal loss in the log: how many seconds until RTH began, and at what altitude did the aircraft fly home?",
+    "Which anomaly did you find in the log, and how did you explain or fix it? If there were none, which log fields did you check?"
+   ]
+  },
+  {
+   "id": "ardupilot",
+   "required": [
+    "cap-heavy-or-vtol"
+   ],
+   "oneOf": [
+    "cap-own-logic",
+    "cap-perception"
+   ],
+   "gates": [
+    {
+     "capstone": "cap-heavy-or-vtol",
+     "criterion": 0
+    },
+    {
+     "capstone": "cap-heavy-or-vtol",
+     "criterion": 1
+    },
+    {
+     "capstone": "cap-heavy-or-vtol",
+     "criterion": 3,
+     "variant": "VTOL"
+    },
+    {
+     "capstone": "cap-own-logic",
+     "criterion": 0
+    },
+    {
+     "capstone": "cap-own-logic",
+     "criterion": 1
+    },
+    {
+     "capstone": "cap-own-logic",
+     "criterion": 3
+    },
+    {
+     "capstone": "cap-perception",
+     "criterion": 1
+    },
+    {
+     "capstone": "cap-perception",
+     "criterion": 2
+    }
+   ],
+   "defense": [
+    "Show the radio, GCS and battery failsafe settings in the parameter file and say what happens on each of them during the mission.",
+    "Start the review of your log in front of the reviewer: VIBE and ERR, then ATT and BAT. What would you fix first?",
+    "What does the aircraft do if the companion computer stops responding? Show the test (own logic) or the timeouts in the safety protocol and how they trigger in SITL (target following)."
+   ]
+  },
+  {
+   "id": "px4",
+   "required": [
+    "cap-px4-scratch"
+   ],
+   "oneOf": [],
+   "gates": [
+    {
+     "capstone": "cap-px4-scratch",
+     "criterion": 0
+    },
+    {
+     "capstone": "cap-px4-scratch",
+     "criterion": 1
+    }
+   ],
+   "defense": [
+    "Pick a row of the failsafe matrix and show the expected and the observed action in the ULog.",
+    "How did you check that the number, position and direction of every motor match the geometry in Actuators?",
+    "Which Flight Review warning was in your log, and how did you explain it? If there were none, how did you review vibration and attitude tracking?"
+   ],
+   "note": "Submitting in SITL only (the “if there is no hardware yet” item) gives provisional acceptance; the qualification is complete when the hardware part is submitted against the same criteria."
+  },
+  {
+   "id": "engineer",
+   "required": [
+    "cap-own-logic"
+   ],
+   "oneOf": [],
+   "gates": [
+    {
+     "capstone": "cap-own-logic",
+     "criterion": 0
+    },
+    {
+     "capstone": "cap-own-logic",
+     "criterion": 1
+    },
+    {
+     "capstone": "cap-own-logic",
+     "criterion": 3
+    }
+   ],
+   "defense": [
+    "Run the tests in front of the reviewer: echo or heartbeat, timeout and companion failure. What exactly does each one prove?",
+    "Take one message of the protocol: who may send it, and what happens if it arrives at the wrong moment in flight?",
+    "Show a requirement with its ID and trace it to the test and the recorded result."
+   ]
+  }
+ ]
+}

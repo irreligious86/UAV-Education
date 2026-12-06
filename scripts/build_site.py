@@ -1354,6 +1354,22 @@ def render_exam() -> str:
                   extra_head=f'\n  <script src="{base}{up()}assets/exam-page.js" defer></script>')
 
 
+
+def qualifications_api() -> dict:
+    """GET /api/v1/qualifications: practical qualification per direction (docs/QUALIFICATION.md). Capstones, their
+    criteria and rubric come from /api/v1/curriculum; only the prose of this file is translated here."""
+    q = json.loads((ROOT / "data" / "qualifications.json").read_text(encoding="utf-8"))
+    t = lambda x: i18n.tr(x, "data")
+    return {
+        "version": q["version"], "passPct": q["passPct"],
+        "levels": [{"score": l["score"], "label": t(l["label"]), "hint": t(l["hint"])} for l in q["levels"]],
+        "modes": [{"id": m["id"], "label": t(m["label"]), "counts": t(m["counts"])} for m in q["modes"]],
+        "package": [t(x) for x in q["package"]],
+        "directions": [dict({"id": d["id"], "required": d["required"], "oneOf": d["oneOf"], "gates": d["gates"],
+                             "defense": [t(x) for x in d["defense"]]}, **({"note": t(d["note"])} if d.get("note") else {}))
+                       for d in q["directions"]],
+    }
+
 def render_control() -> str:
     """Practice control test of a block (docs/CONTROL-TESTS.md, assets/control-page.js)."""
     base = "../"
@@ -1925,6 +1941,7 @@ def build_language(code: str) -> dict:
     write(out / "pages" / "control.html", render_control())
     write(out / "pages" / "config-check.html", render_config_check())
     write(out / "api" / "v1" / "grading.json", json.dumps(grading_meta(model), ensure_ascii=False, indent=2) + "\n")
+    write(out / "api" / "v1" / "qualifications.json", json.dumps(qualifications_api(), ensure_ascii=False, indent=1) + "\n")
     write(out / "api" / "v1" / "search.json", json.dumps(search_index(model), ensure_ascii=False) + "\n")
     # section headings of every lesson in this language: lists of bookmarks and notes show a section by its
     # current name in the page's language, not by the text saved with the bookmark (assets/notes.js)

@@ -32,6 +32,7 @@ jobs:
           python scripts/validate_content.py
           python scripts/check_labs.py
           python scripts/check_measure.py
+          python scripts/check_qualifications.py
 
       - name: Rebuild site
         run: |
