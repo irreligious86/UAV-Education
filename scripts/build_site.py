@@ -815,7 +815,9 @@ def render_module(m: dict, model: dict) -> str:
         )
         blocks.append(
             f'<div class="gc-callout lab"><p class="gc-label gc-muted">{_("Лабораторная")}</p><strong>{esc(lab["title"])}</strong>'
-            f'<p class="gc-muted lab__hint">{_("Зачтено, когда у каждого пункта есть результат: запись (✎) или файл грейдера (⚙); одна галочка — только «выполнено»:")}</p><ul class="gc-checklist">{items}</ul></div>'
+            f'<p class="gc-muted lab__hint">{_("Зачтено, когда у каждого пункта есть результат: запись (✎) или файл грейдера (⚙); одна галочка — только «выполнено»:")}</p><ul class="gc-checklist">{items}</ul>'
+            + (f'<p class="lab__hint"><a href="{base}pages/config-check.html">{_("Проверить свой diff all или .param")}</a></p>' if m["id"] in CONFIG_CHECK_LABS else "")
+            + '</div>'
         )
     elif lab:
         blocks.append(f'<div class="gc-callout"><strong>{_("Лабораторная")}</strong><div>{esc(lab)}</div></div>')
@@ -1379,6 +1381,27 @@ def render_control() -> str:
                              f'\n  <script src="{base}{up()}assets/control-page.js" defer></script>')
 
 
+CONFIG_CHECK_LABS = {"bf-setup-scratch", "ap-setup-scratch"}   # labs the configuration checker has rules for
+
+
+def render_config_check() -> str:
+    """Configuration checker for the setup-from-scratch labs (plan slot 47, assets/config-check.js)."""
+    base = "../"
+    body = f"""    <h1 class="gc-display">{_("Проверка конфигурации")}</h1>
+    <p class="gc-muted">{_("Вставь diff all из Betaflight или файл параметров ArduPilot (.param): страница сверит его с критериями лабораторных «настройка с нуля». Текст никуда не отправляется — проверка идёт в браузере.")}</p>
+    <section class="gc-panel">
+      <label class="cc-label">{_("Формат")} <select data-cc-kind><option value="">{_("определить сам")}</option><option value="betaflight">Betaflight diff all</option><option value="ardupilot">ArduPilot .param</option></select></label>
+      <textarea class="cc-input" data-cc-input rows="14" spellcheck="false" placeholder="# diff all"></textarea>
+      <div class="progress-actions"><gc-button data-cc-run>{_("Проверить")}</gc-button></div>
+      <p class="progress-headline" data-cc-summary aria-live="polite"></p>
+      <ul class="cc-results" data-cc-results></ul>
+      <p class="gc-muted">{_("Проверка видит только то, что есть в тексте: порядок моторов, калибровку датчиков и failsafe на столе она не заменяет.")}</p>
+    </section>"""
+    return layout(title=_("Проверка конфигурации"), base=base, body=body, active="progress",
+                  extra_head=f'\n  <script src="{base}{up()}assets/config-check.js" defer></script>'
+                             f'\n  <script src="{base}{up()}assets/config-check-page.js" defer></script>')
+
+
 def render_admin(model: dict) -> str:
     base = "../"
     body = """    <h1 class="gc-display">Администрация</h1>
@@ -1653,6 +1676,7 @@ def render_progress(model: dict) -> str:
       <p class="progress-headline" data-group-summary="{esc(','.join(all_pub))}"></p>
       <div class="gc-progress" role="progressbar" aria-label="{_("Общий балл")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(all_pub))}" style="--gc-value: 0%"></div>
       <p><a href="control.html">{_("Контрольные тесты блоков")}</a> <span class="gc-muted">{_("— лучший результат по каждому треку")}</span></p>
+      <p><a href="config-check.html">{_("Проверка конфигурации")}</a> <span class="gc-muted">{_("— diff all или .param против критериев лабораторных")}</span></p>
       <p class="gc-label gc-muted">{_("Итоговые проекты")}</p>
       <ul class="progress-caps">{caps}</ul>
       {projs_html}
@@ -1899,6 +1923,7 @@ def build_language(code: str) -> dict:
     write(out / "pages" / "admin.html", render_admin(model))
     write(out / "pages" / "exam.html", render_exam())
     write(out / "pages" / "control.html", render_control())
+    write(out / "pages" / "config-check.html", render_config_check())
     write(out / "api" / "v1" / "grading.json", json.dumps(grading_meta(model), ensure_ascii=False, indent=2) + "\n")
     write(out / "api" / "v1" / "search.json", json.dumps(search_index(model), ensure_ascii=False) + "\n")
     # section headings of every lesson in this language: lists of bookmarks and notes show a section by its

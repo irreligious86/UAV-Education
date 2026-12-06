@@ -857,3 +857,10 @@ html[data-auth="guest"] body.nb-panel-open { margin-right: 0; }
 .ct-opt input { margin-top: 4px; flex: none; }
 .track__control { margin: var(--gc-space-3) 0 0; }
 [data-ct-score][data-state="ok"] { color: var(--gc-accent-hud); }
+
+/* configuration checker (pages/config-check.html) */
+.cc-input { display: block; width: 100%; box-sizing: border-box; font: 13px/1.45 var(--gc-font-mono, monospace); color: var(--gc-ink); background: var(--gc-surface-000); border: 1px solid var(--gc-line); border-radius: var(--gc-radius-md); padding: 8px; margin: 8px 0; resize: vertical; }
+.cc-label select { font: inherit; margin-left: 6px; }
+.cc-results { list-style: none; padding: 0; display: grid; gap: 6px; }
+.cc-item .gc-tag { min-width: 1.6em; text-align: center; }
+.cc-item[data-level="error"] .gc-tag { color: var(--gc-signal-red); border-color: var(--gc-signal-red); }
