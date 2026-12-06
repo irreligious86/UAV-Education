@@ -37,16 +37,24 @@ test("Betaflight: the lab's SITL diff with PWM only warns about the protocol", (
   assert.deepStrictEqual(ids(C.check(BF_GOOD.replace("DSHOT600", "PWM"))), ["bf-proto"]);
 });
 
-test("Betaflight: defaults apply when a line is absent (STAGE1, no FAILSAFE switch)", () => {
+test("Betaflight: defaults apply when a line is absent (STAGE1 is information, no FAILSAFE switch warns)", () => {
   const r = C.check(BF_GOOD.replace("set failsafe_switch_mode = STAGE2\n", "").replace("aux 2 27 2 1700 2100 0 0\n", ""));
-  assert.deepStrictEqual(ids(r), ["bf-fs-mode", "bf-fs-switch"]);
+  assert.deepStrictEqual(ids(r), ["bf-fs-switch"]);
+  assert.match(r.results.find((x) => x.id === "bf-fs-mode").text, /^failsafe_switch_mode = STAGE1:/);
 });
 
 test("Betaflight: faults of the find-the-error items are caught", () => {
   assert.ok(ids(C.check(BF_GOOD.replace("aux 0 0 0 1700 2100", "aux 0 0 0 900 1300"))).includes("bf-arm-rest"));
   assert.ok(ids(C.check(BF_GOOD.replace(/aux 0 .*\n/, ""))).includes("bf-arm-missing"));
-  assert.ok(ids(C.check(BF_GOOD + "\nset failsafe_procedure = GPS-RESCUE\nserial UART2 64 115200 57600 0 115200")).includes("bf-rescue-nogps"));
-  assert.ok(!ids(C.check(BF_GOOD + "\nset failsafe_procedure = GPS-RESCUE\nserial UART3 2 115200 57600 0 115200")).includes("bf-rescue-nogps"));
+  // BF_GOOD has feature -GPS (the lab's SITL): GPS Rescue then cannot get a fix (independent review, finding 4)
+  assert.ok(ids(C.check(BF_GOOD + "\nset failsafe_procedure = GPS-RESCUE\nserial UART3 2 115200 57600 0 115200")).includes("bf-rescue-gpsoff"));
+  const withGps = BF_GOOD.replace("feature -GPS\n", "");
+  assert.ok(ids(C.check(withGps + "\nset failsafe_procedure = GPS-RESCUE\nserial UART2 64 115200 57600 0 115200")).includes("bf-rescue-nogps"));
+  assert.deepStrictEqual(ids(C.check(withGps + "\nset failsafe_procedure = GPS-RESCUE\nserial UART3 2 115200 57600 0 115200")), []);
+  assert.ok(ids(C.check(withGps + "\naux 3 46 3 1700 2100 0 0")).includes("bf-rescue-nogps"), "GPS Rescue on a switch also needs GPS");
+  assert.deepStrictEqual(ids(C.check(withGps + "\naux 3 46 3 1700 2100 0 0\nset gps_rescue_allow_arming_without_fix = ON")), []);
+  assert.ok(ids(C.check(BF_GOOD.replace("DSHOT600", "DISABLED"))).includes("bf-proto-off"));
+  assert.ok(!ids(C.check(BF_GOOD.replace("aux 0 0 0 1700 2100", "aux 0 0 0 900 1000"))).includes("bf-arm-rest"), "range end is exclusive");
   assert.ok(ids(C.check(BF_GOOD + "\nserial UART1 64 115200 57600 0 115200\nserial UART2 64 115200 57600 0 115200")).includes("bf-rx-twice"));
   assert.ok(ids(C.check(BF_GOOD + "\nresource MOTOR 4 B07\nresource LED_STRIP 1 B07")).includes("bf-pin-twice"));
   assert.ok(!ids(C.check(BF_GOOD + "\nresource MOTOR 4 B07\nresource LED_STRIP 1 NONE")).includes("bf-pin-twice"));
@@ -180,19 +188,48 @@ test("real ArduCopter SITL dump: only the default warn-only battery action is fl
 
 test("real ArduPilot frame parameter sets: no false alarms from missing entries", () => {
   assert.deepStrictEqual(ids(C.check(fx("ardu-frame-holybro-qav250.param"))), []);
-  assert.deepStrictEqual(ids(C.check(fx("ardu-frame-solo-greencube.param"))), ["ap-fence-circle"]);   // FENCE_TYPE 1 with a radius: real finding
+  assert.deepStrictEqual(ids(C.check(fx("ardu-frame-solo-greencube.param"))), ["ap-fence-circle"]);   // altitude-only fence: no horizontal limit, a warning, not an error
 });
 
 test("real INAV 9.1 SITL diffs: defaults flag the lab's missing setup; the lab's config only flags the SITL protocol", () => {
   const d = C.check(fx("inav-9.1-sitl-defaults.txt"));
   assert.strictEqual(d.kind, "inav");
-  assert.deepStrictEqual(ids(d), ["inav-arm-missing", "inav-fs", "inav-mode-1", "inav-mode-10", "inav-mode-11", "inav-proto", "inav-vbat"]);
+  assert.deepStrictEqual(ids(d), ["inav-arm-missing", "inav-fs", "inav-mmix-none", "inav-mode-1", "inav-mode-10", "inav-mode-11", "inav-proto", "inav-vbat"]);
   assert.deepStrictEqual(ids(C.check(fx("inav-9.1-sitl-lab.txt"))), ["inav-proto"]);
 });
 
 test("real Betaflight 4.5.6 SITL diffs: defaults flag the missing setup; the lab's step 7 only warns about PWM", () => {
   const d = C.check(fx("bf-4.5.6-sitl-defaults.txt"));
   assert.strictEqual(d.kind, "betaflight");
-  assert.deepStrictEqual(ids(d), ["bf-angle", "bf-arm-missing", "bf-fs-mode", "bf-fs-switch"]);
+  assert.deepStrictEqual(ids(d), ["bf-angle", "bf-arm-missing", "bf-fs-switch"]);
   assert.deepStrictEqual(ids(C.check(fx("bf-4.5.6-sitl-lab.txt"))), ["bf-proto"]);
+});
+
+// ------------------------------------------------------------------ independent review (docs/audit/reviews/2026-12-06-config-check-independent-review.md)
+test("review fixes: ArduPilot skip-all, QGC-format ArduPilot files, throttle channel map, critical battery stage, fences", () => {
+  assert.ok(ids(C.check(AP_GOOD + "\nARMING_SKIPCHK,-1")).includes("ap-checks-off"));
+  assert.ok(ids(C.check(AP_GOOD.replace("ARMING_CHECK,1", "ARMING_CHECK,6"))).includes("ap-checks-skip"));
+  const qgc = "# Stack: ArduPilot\n" + AP_GOOD.split("\n").map((l) => "1\t1\t" + l.replace(",", "\t") + "\t9").join("\n");
+  const rq = C.check(qgc.replace("FS_THR_ENABLE\t1", "FS_THR_ENABLE\t0"));
+  assert.strictEqual(rq.kind, "ardupilot");
+  assert.ok(ids(rq).includes("ap-fs-off"));
+  const taer = AP_GOOD + "\nRCMAP_THROTTLE,1\nRC1_MIN,1000";
+  assert.ok(!ids(C.check(taer.replace("RC3_MIN,1000", "RC3_MIN,980"))).includes("ap-fs-value"), "RC3 is roll in TAER");
+  assert.ok(ids(C.check(taer.replace("RC1_MIN,1000", "RC1_MIN,980"))).includes("ap-fs-value"));
+  assert.deepStrictEqual(ids(C.check(AP_GOOD.replace("BATT_FS_LOW_ACT,2", "BATT_FS_LOW_ACT,0") + "\nBATT_CRT_VOLT,20.4\nBATT_FS_CRT_ACT,1")), []);
+  assert.deepStrictEqual(ids(C.check(AP_GOOD + "\nFENCE_ENABLE,1\nFENCE_TYPE,5\nFENCE_RADIUS,150")), []);   // polygon + altitude
+  assert.ok(ids(C.check(AP_GOOD.replace("FLTMODE_CH,5\n", "").replace("RC5_OPTION,0", "RC5_OPTION,41"))).includes("ap-mode-conflict"), "default mode channel 5");
+});
+
+test("review fixes: INAV detection without header, wings and VTOL mixer profiles, PX4 defaults and actions", () => {
+  assert.strictEqual(C.detect("aux 0 0 0 1700 2100\nset failsafe_procedure = RTH"), "inav");
+  const wing = "# INAV/MATEKF405 9.1.0\naux 0 0 0 1700 2100\nset platform_type = AIRPLANE\nmmix 0 1.000 0.000 0.000 0.000";
+  assert.ok(!ids(C.check(wing)).some((x) => /mmix/.test(x)));
+  const vtol = INAV_GOOD.replace("mmix 0", "mixer_profile 1\nmmix 0") + "\nmixer_profile 2\nmmix 0 1.0 0 0 0\nmmix 1 1.0 0 0 0\nmmix 2 1.0 0 0 0\nmmix 3 1.0 0 0 0";
+  assert.ok(!ids(C.check(vtol)).includes("inav-mmix"));
+  assert.ok(!ids(C.check(PX4_GOOD + "\n1\t1\tCBRK_USB_CHK\t197848\t6")).includes("px4-cbrk-usb"), "the PX4 default is information");
+  assert.ok(ids(C.check(PX4_GOOD.replace("NAV_RCL_ACT\t2", "NAV_RCL_ACT\t5"))).includes("px4-rcl-term"));
+  assert.ok(ids(C.check(PX4_GOOD.replace("NAV_RCL_ACT\t2", "NAV_RCL_ACT\t0"))).includes("px4-rcl-off"));
+  assert.ok(ids(C.check(PX4_GOOD.replace("GF_ACTION\t2", "GF_ACTION\t4"))).includes("px4-gf-term"));
+  assert.deepStrictEqual(ids(C.check("1\t1\tCA_ROTOR_COUNT\t4\t6\n1\t1\tNAV_RCL_ACT\t2\t6")), [], "partial file: no missing-motor errors");
 });

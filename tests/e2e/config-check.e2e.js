@@ -19,17 +19,17 @@ const fx = (f) => fs.readFileSync(path.join(__dirname, "..", "fixtures", "config
   await p.goto(`${BASE}/pages/config-check.html`, { waitUntil: "networkidle" });
   await p.fill("[data-cc-input]", fx("inav-9.1-sitl-defaults.txt"));
   await p.click("[data-cc-run]");
-  assert.match(await p.textContent("[data-cc-summary]"), /^INAV diff: ошибок 1, предупреждений 6\.$/);
+  assert.match(await p.textContent("[data-cc-summary]"), /^INAV diff: ошибок 1, предупреждений 7\.$/);
   assert.ok((await p.$$eval('.cc-item[data-level="error"]', (l) => l.map((x) => x.textContent))).some((t) => /Нет режима ARM/.test(t)));
   assert.ok(await p.$('.cc-item a[href="../m/inav-setup-scratch.html"]'), "a finding links its lesson");
   assert.ok((await p.evaluate(() => document.documentElement.scrollWidth)) <= 400, "no side scroll at 400 px");
-  ok("Russian page: real INAV 9.1 SITL defaults — 1 error, 6 warnings, lesson links, no side scroll");
+  ok("Russian page: real INAV 9.1 SITL defaults — 1 error, 7 warnings (no mixer, no modes), lesson links, no side scroll");
 
   await p.goto(`${BASE}/en/pages/config-check.html`, { waitUntil: "networkidle" });
   await p.fill("[data-cc-input]", fx("ardu-copter-sitl-defaults.param"));
   await p.click("[data-cc-run]");
   assert.match(await p.textContent("[data-cc-summary]"), /^ArduPilot \.param: errors 0, warnings 1\.$/);
-  assert.ok((await p.$$eval(".cc-item", (l) => l.map((x) => x.textContent))).some((t) => /All 4 motors are assigned/.test(t)));
+  assert.ok((await p.$$eval(".cc-item", (l) => l.map((x) => x.textContent))).some((t) => /Motors assigned to outputs: 4 of 4/.test(t)));
   ok("English page: real ArduCopter SITL dump — 0 errors, 1 warning, English messages");
 
   await p.fill("[data-cc-input]", "hello world");
