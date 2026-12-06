@@ -48,7 +48,7 @@ The key practical goal of this article is to give you a confident working knowle
 
 ### CLI architecture
 
-The CLI runs over a serial port (UART), using the same channel as the configurator (`MSP`, `MultiWii Serial Protocol`). To enter the CLI from a terminal (for example, PuTTY/screen) you send the `#` character — it switches the controller into command mode.
+The CLI runs over a serial port (UART), using the same channel as the configurator (`MSP`, `MultiWii Serial Protocol`). To enter the CLI from a terminal (for example, PuTTY/screen) you send the `#` character, which switches the controller into command mode.
 
 ### Key commands and what they are for
 
@@ -64,7 +64,7 @@ The CLI runs over a serial port (UART), using the same channel as the configurat
 
 `dump all` prints a complete snapshot of the configuration, including default values. It suits deep diagnostics but is dangerous for a transfer between different versions.
 
-It is recommended to save separately:
+Save these separately:
 - `diff all`
 - `resource show`
 - `status` (version/build)
@@ -78,29 +78,29 @@ The syntax (the same in 4.5 and 2025.12): `diff [master|profile|rates|hardware|a
 | `diff profile` | only the current PID profile | no wrapper |
 | `diff rates` | only the current rate profile | no wrapper |
 | `diff hardware` | resource, timer, dma, feature, serial and the “hardware” `set` lines (`blackbox_device`, sensor buses…), without profiles | `batch` |
-| `diff all` | everything from `master`, `mcu_id` and `signature`, **all 4 PID profiles and all 4 rate profiles**, and at the end — a return to the active profiles (`profile N`, `rateprofile N`) | `batch start`, `defaults nosave`, …, `save` (without `batch end`: it is printed only for `diff`/`dump` without `all`) |
+| `diff all` | everything from `master`, `mcu_id` and `signature`, **all 4 PID profiles and all 4 rate profiles**, and at the end a return to the active profiles (`profile N`, `rateprofile N`) | `batch start`, `defaults nosave`, …, `save` (without `batch end`: it is printed only for `diff`/`dump` without `all`) |
 | the `defaults` flag | adds to every changed line a commented-out line with the default value | — |
 | the `bare` flag | removes `batch`/`defaults nosave`/`save`, `mcu_id`, `signature` and the restoring of the profile selection | — |
 
-The trap: `diff` without `all` loses three profiles out of four. A backup “with profile 2 for Li-Ion” made with `diff` while profile 1 is active will be pasted back without profile 2. For a backup — only `diff all`; for comparing versions — `diff all defaults` (you can see what default a changed setting had). The `defaults` and `bare` flags do not work together: only the first one is processed.
+The trap: `diff` without `all` loses three profiles out of four. A backup “with profile 2 for Li-Ion” made with `diff` while profile 1 is active will be pasted back without profile 2. For a backup, use only `diff all`; for comparing versions, `diff all defaults` (it shows what default a changed setting had). The `defaults` and `bare` flags do not work together: only the first one is processed.
 
 {{diagram:bf-diff-scopes|A plain diff writes only the active PID and rate profile; all 4 + 4 profiles, mcu_id and the wrapper with save are only in diff all.}}
 
 ### All CLI commands
-The priority A/B commands (`cmdTable[]` in `cli/cli.c`, 59 in total — the set is the same in 4.5 and 2025.12; only the argument order of `flash_read` changed: `<address> <length>` in 2025.12, `<length> <address>` in 4.5; commands behind an `#ifdef` are not present in every build):
+The priority A/B commands (`cmdTable[]` in `cli/cli.c`, 59 in total; the set is the same in 4.5 and 2025.12, and only the argument order of `flash_read` changed: `<address> <length>` in 2025.12, `<length> <address>` in 4.5; commands behind an `#ifdef` are not present in every build):
 
 | Command | What it does |
 |---|---|
-| `adjrange` | configure adjustment ranges — the in-flight adjustment slots (bf-adjustments) |
+| `adjrange` | configure adjustment ranges, the in-flight adjustment slots (bf-adjustments) |
 | `aux` | configure modes on AUX channels (bf-modes-osd) |
 | `batch start` / `batch end` | apply a pasted block as one batch of commands |
 | `beacon` | enable/disable the DShot beacon (the motors beep) for a condition: `beacon list`, `beacon RX_LOST`, `beacon -RX_LOST` (bf-led-buzzer) |
 | `beeper` | enable/disable the beeper for a condition: `beeper list`, `beeper -BAT_LOW` (bf-led-buzzer) |
-| `bind_rx` | initiate binding for RX SPI, SRXL2 or CRSF (ELRS); without support — `Not supported.` |
-| `bl` | reboot into the bootloader (`bl rom`; on boards with external flash — `bl flash`) |
+| `bind_rx` | initiate binding for RX SPI, SRXL2 or CRSF (ELRS); without support it answers `Not supported.` |
+| `bl` | reboot into the bootloader (`bl rom`; on boards with external flash, `bl flash`) |
 | `color`, `led`, `mode_color` | the palette, the layout and the mode colors of the LED strip (bf-led-buzzer) |
-| `defaults` | reset to defaults and reboot; `defaults nosave` — without writing |
-| `diff`, `dump` | the configuration: changes from default / complete (the table above) |
+| `defaults` | reset to defaults and reboot; `defaults nosave` does it without writing |
+| `diff`, `dump` | the configuration: the changes from default / the complete one (the table above) |
 | `dma` | DMA assignments: `dma show`, `dma <device> <index> list` |
 | `dshot_telemetry_info` | eRPM and DShot telemetry errors per motor |
 | `dshotprog` | raw DShot commands to the ESCs: `dshotprog <index\|255> <command>…` |
@@ -108,11 +108,11 @@ The priority A/B commands (`cmdTable[]` in `cli/cli.c`, 59 in total — the set 
 | `feature` | list and toggle features: `feature`, `feature list`, `feature GPS`, `feature -GPS` |
 | `flash_erase`, `flash_info` | erase / show info on the onboard flash chip for Blackbox (bf-blackbox) |
 | `get`, `set` | read (a substring search: `get gps_rescue`) / change a setting |
-| `gpspassthrough` | a USB ↔ GPS UART bridge for u-center; to leave it — replug USB/power (bf-gps-setup) |
-| `help` | the command list, `help <string>` — a search |
+| `gpspassthrough` | a USB ↔ GPS UART bridge for u-center; to leave it, replug USB/power (bf-gps-setup) |
+| `help` | the command list; `help <string>` searches |
 | `map` | the RC channel order (`map AETR1234`) |
 | `mixer`, `mmix` | the frame type (`mixer list`, `mixer QUADX`) / a custom motor mixer |
-| `motor` | a motor value while disarmed, like a slider on the Motors tab: `motor 0 1100` (index from 0, 255 — all, 1000–2000), **without props** |
+| `motor` | a motor value while disarmed, like a slider on the Motors tab: `motor 0 1100` (index from 0, 255 for all, 1000–2000), **without props** |
 | `msc` | reboot into USB mass storage mode (downloading logs from flash/SD) |
 | `profile`, `rateprofile` | select PID profile 0–3 / rate profile 0–3 (bf-rates-rc) |
 | `rc_smoothing_info` | the current RC smoothing operational settings: the detected RX rate, the setpoint/FF/throttle cutoffs (bf-rates-rc) |
@@ -123,12 +123,12 @@ The priority A/B commands (`cmdTable[]` in `cli/cli.c`, 59 in total — the set 
 | `serial` | the functions and baud rates of the serial ports (bf-ports) |
 | `serialpassthrough` | a USB ↔ any UART bridge: flashing an ELRS receiver, configuring a GPS/VTX (below) |
 | `servo`, `smix` | the servo endpoints and the servo mixer (bf-servos-pwm) |
-| `simplified_tuning` | `apply` / `disable` — recalculate PIDs and filters from the sliders |
+| `simplified_tuning` | `apply` / `disable`: recalculate PIDs and filters from the sliders |
 | `status`, `tasks`, `version` | the status and BUILD KEY / task stats / the version |
 | `timer` | pin timers: `timer show`, `timer <pin> list` |
 | `vtx`, `vtx_info`, `vtxtable` | the VTX on a switch / what the VTX reported / the table of frequencies and power levels (link-vtx, bf-adjustments) |
 
-The list of features for `feature` is the `featureNames[]` array in `cli/cli.c`; `feature list` prints the list of names. The output below was captured on 4.5; in 2025.12 `feature` and `feature list` print three lines — `Enabled:`, `Available:` and `Unavailable:` (features that are not in the build), the name `RX_MSP` is no longer in the list, and `OPTICALFLOW` was added:
+The list of features for `feature` is the `featureNames[]` array in `cli/cli.c`; `feature list` prints the list of names. The output below was captured on 4.5; in 2025.12 `feature` and `feature list` print three lines, `Enabled:`, `Available:` and `Unavailable:` (features that are not in the build), the name `RX_MSP` is no longer in the list, and `OPTICALFLOW` was added:
 
 ```text
 Available: RX_PPM INFLIGHT_ACC_CAL RX_SERIAL MOTOR_STOP SERVO_TILT SOFTSERIAL GPS RANGEFINDER TELEMETRY 3D RX_PARALLEL_PWM RX_MSP RSSI_ADC LED_STRIP DISPLAY OSD CHANNEL_FORWARDING TRANSPONDER AIRMODE RX_SPI ESC_SENSOR ANTI_GRAVITY
@@ -147,7 +147,7 @@ resource MOTOR 5 NONE
 ```
 
 - ADC resources (`ADC_BATT`, `ADC_CURR`, `ADC_RSSI`) can be assigned only to ADC pins.
-- A UART is tied to the controller's hardware blocks — not every pin can be used as a serial port.
+- A UART is tied to the controller's hardware blocks, so not every pin can be used as a serial port.
 - For DShot the timers and DMA are critical: a wrong pin/channel results in motors that do not work.
 
 ### Betaflight 2025.12 specifics (what changed after 4.5)
@@ -155,8 +155,8 @@ resource MOTOR 5 NONE
 The names and logic of some settings change between versions:
 
 - D-term naming: in 2025.12 `d_roll` is the base D and `d_max_roll` is the peak (in 4.5 it is the other way around: `d_roll` is the peak, `d_min_roll` is the base; `d_min_*` were removed).
-- GPS rescue: the throttle and the altitude loop moved to the shared `ap_*` settings (`ap_hover_throttle` — `gps_rescue_throttle_hover` before 2025.12).
-- Failsafe landing: `failsafe_landing_time` in seconds (before 2025.12 — `failsafe_off_delay` in tenths of a second).
+- GPS rescue: the throttle and the altitude loop moved to the shared `ap_*` settings (`ap_hover_throttle` was `gps_rescue_throttle_hover` before 2025.12).
+- Failsafe landing: `failsafe_landing_time` is in seconds (before 2025.12 it was `failsafe_off_delay`, in tenths of a second).
 - `serial`: `diff` writes port names (`serial UART3 64 …`); the numbers from 4.5 (`serial 2 64 …`) are accepted.
 
 Because of this, old backups must not be pasted blindly into new firmware. The full table is in the module “Introduction to Betaflight”, section “The 4.5.3 → 2025.12 transition: what was renamed and changed”.
@@ -169,26 +169,26 @@ Because of this, old backups must not be pasted blindly into new firmware. The f
 https://build.betaflight.com/api/builds/<BUILD_KEY>/json
 ```
 
-This helps to diagnose missing features (for example, GPS/LED/VTX) without reflashing.
+This helps you diagnose missing features (for example, GPS/LED/VTX) without reflashing.
 
 ### The recipes needed most often (commands from `cli/cli.c`)
 | Task | Command |
 |---|---|
 | Find out the version, target / BUILD KEY | `version` / `status` |
 | CPU load, arming flags, gyro rate | `status`, `tasks` |
-| Move a motor to another pad | `resource MOTOR 3 B01` → `save` (`resource show all` — what is in use) |
+| Move a motor to another pad | `resource MOTOR 3 B01` → `save` (`resource show all` shows what is in use) |
 | Change the motor order without resoldering | swap pairs with `resource`, or “Reorder motors” / “Motor direction” on the Motors tab |
-| Reverse the direction of one motor (DShot commands) | `dshotprog 0 8` (7 — `SPIN_DIRECTION_1`, 8 — `SPIN_DIRECTION_2`: a permanent direction in the ESC), then `dshotprog 0 12` (save settings); commands 20/21 are the temporary reversal for turtle, and the firmware sends them itself; motors without props, index from 0 (255 — all motors) |
+| Reverse the direction of one motor (DShot commands) | `dshotprog 0 8` (7 is `SPIN_DIRECTION_1`, 8 is `SPIN_DIRECTION_2`: a permanent direction in the ESC), then `dshotprog 0 12` (save settings); commands 20/21 are the temporary reversal for turtle, and the firmware sends them itself; motors without props, index from 0 (255 for all motors) |
 | Check DShot telemetry | `dshot_telemetry_info` |
 | Timers/DMA (motor, LED, serial conflicts) | `timer`, `dma show` |
 | Reset to defaults without saving / with | `defaults nosave`, `defaults` |
 | Enter the DFU bootloader | `bl` (or `bl rom`) |
 | Flash as a USB drive (downloading logs) | `msc` |
 | Flash/configure an ESC | `serialpassthrough`/`escprog` through an ESC configurator |
-| Spin one motor from the CLI (without props!) | `motor 0 1100` … `motor 0 1000`; `motor 255 1000` — all motors |
-| Bind an ELRS/CRSF receiver without a button | `bind_rx` (if the build has `USE_RX_BIND`; otherwise — the binding phrase or 3 power cycles of the receiver) |
-| Configure a GPS in u-center through the FC | `gpspassthrough` → close the Configurator → u-center on the same COM port; to leave — replug USB |
-| Flash an ELRS receiver through the FC | `serialpassthrough <UART id> <baud>`: the id as in `serial` (UART1 = 0; in 2025.12 a name also works — `UART1`); normally ELRS Configurator does this itself with the Betaflight passthrough flashing method — the Betaflight Configurator is closed meanwhile |
+| Spin one motor from the CLI (without props!) | `motor 0 1100` … `motor 0 1000`; `motor 255 1000` for all motors |
+| Bind an ELRS/CRSF receiver without a button | `bind_rx` (if the build has `USE_RX_BIND`; otherwise use the binding phrase or 3 power cycles of the receiver) |
+| Configure a GPS in u-center through the FC | `gpspassthrough` → close the Configurator → u-center on the same COM port; to leave, replug USB |
+| Flash an ELRS receiver through the FC | `serialpassthrough <UART id> <baud>`: the id as in `serial` (UART1 = 0; in 2025.12 a name also works, `UART1`); normally ELRS Configurator does this itself with the Betaflight passthrough flashing method, and the Betaflight Configurator stays closed meanwhile |
 | Erase the Blackbox flash / check the SD card | `flash_erase` (wait for the dots to finish) / `sd_info` |
 | Which RX rate RC smoothing detected | `rc_smoothing_info` (with the receiver connected and working) |
 | Batch-load a diff without intermediate reboots | `batch start` … `batch end` → `save` |
@@ -198,31 +198,31 @@ This helps to diagnose missing features (for example, GPS/LED/VTX) without refla
 | Board signature and identification | `board_name`, `manufacturer_id`, `mcu_id`, `signature` |
 
 ### A worked example: the motor 2 pad burned out
-An F405 board, the M2 pad came off. `resource show all` — the free timer pads: `LED_STRIP 1 A08`. Checking with `timer A08 list` — there is a timer with DMA; `resource LED_STRIP 1 NONE`, `resource MOTOR 2 A08`, `timer A08 AF1` (if needed), `dma pin A08 0`, `save`; the Motors tab — motor 2 spins in the right position, without props; `diff all` into the repository with a comment. If the pad's timer conflicts with the DShot of the other motors (one DMA group) — `dma show` will show it, and bitbang DShot (`dshot_bitbang = ON`) works around some of the conflicts.
+An F405 board, and the M2 pad has come off. `resource show all` shows the free timer pads: `LED_STRIP 1 A08`. Check with `timer A08 list` that there is a timer with DMA; then `resource LED_STRIP 1 NONE`, `resource MOTOR 2 A08`, `timer A08 AF1` (if needed), `dma pin A08 0`, `save`; on the Motors tab, without props, check that motor 2 spins in the right position; put `diff all` into the repository with a comment. If the pad's timer conflicts with the DShot of the other motors (one DMA group), `dma show` will show it, and bitbang DShot (`dshot_bitbang = ON`) works around some of the conflicts.
 
 {{diagram:bf-resource-remap|Moving a motor to another pad: check the timer and DMA, free the old resource, assign the new one, save and check on the Motors tab.}}
 
 ### Place in the system
 
-- **Receives:** the same serial channel as the configurator (`bf-intro`); the build contents — the CLI will not enable features that are not in the firmware (`bf-custom`); the timer and DMA map of the specific board.
+- **Receives:** the same serial channel as the configurator (`bf-intro`); the build contents, since the CLI will not enable features that are not in the firmware (`bf-custom`); the timer and DMA map of the specific board.
 - **Provides:** `diff all` as a backup and as material for scripts (`bf-cli-automation`); pin assignments through `resource` for motors, servos and the LED strip (`bf-servos-pwm`, `bf-led-buzzer`); `status` with the arming flags (`bf-arming-safety`).
 - **If you get it wrong here:** a backup was made with `diff` without `all` → three PID profiles and three rate profiles out of four are lost, and the profile the tuning was done for will not come back after a restore (`bf-pid`, `bf-rates-rc`). A motor was moved to a pad whose timer or DMA conflicts with the DShot of the others → the motors do not work or the `DSHOT_BBANG` flag stays set (`bf-arming-safety`).
 
 ## practice
 > **Lab card**
 > - **Goal:** make a full backup through the CLI, remap the motors with `resource` commands for a rotated FC, write the blocks for other rotations on paper and find the errors in someone else's sequence
-> - **Equipment and software:** an FC over USB, Betaflight App (for 4.5 — Configurator 10.10) or a terminal at `115200`; for the exercise — paper only
-> - **Input data:** assignments `A06` — MOTOR 1, `A07` — MOTOR 2, `A11` — MOTOR 3, `A12` — MOTOR 4; a five-row table with errors; the `diff`/`dump` scopes table
-> - **Steps:** 1–4 — CLI access, backup, `get`/`set`, remapping (4.1–4.4) — on the board over USB, the motor check — bench without props; the exercise without hardware in step 4 — paper (90° counterclockwise and 180° rotations, errors, profiles); 5–6 — the BUILD KEY and restoring from the backup — on the board over USB
+> - **Equipment and software:** an FC over USB, Betaflight App (for 4.5, Configurator 10.10) or a terminal at `115200`; for the exercise, paper only
+> - **Input data:** the assignments `A06` = MOTOR 1, `A07` = MOTOR 2, `A11` = MOTOR 3, `A12` = MOTOR 4; a five-row table with errors; the `diff`/`dump` scopes table
+> - **Steps:** 1–4: CLI access, backup, `get`/`set` and remapping (4.1–4.4) on the board over USB, with the motor check on the bench without props; the exercise without hardware in step 4 on paper (90° counterclockwise and 180° rotations, errors, profiles); 5–6: the BUILD KEY and restoring from the backup on the board over USB
 > - **Expected result:** a backup file (`diff all`, `resource show`, `timer show`); two `resource` blocks on paper; four errors found with their consequences; the profile counts for four kinds of `diff`
-> - **Pass criteria:** 90° counterclockwise — `MOTOR 1 A11`, 180° — `MOTOR 1 A12`; 9 lines in each block, each pad exactly once; exactly four errors; `diff all` — 4 and 4 profiles; in full in the self-check at the end
-> - **Typical errors:** assignments without a prior `resource MOTOR N none` — `also used by MOTOR` errors; a clockwise rotation instead of counterclockwise; a front ↔ rear mirror instead of a rotation; a `diff` backup without `all` — profiles are lost
-> - **Safety:** the exercise — no hardware, no physical risk; after remapping check motor order and direction in the Motors tab with props off before any flight — a wrong remap flips the aircraft on takeoff
+> - **Pass criteria:** 90° counterclockwise gives `MOTOR 1 A11`, 180° gives `MOTOR 1 A12`; 9 lines in each block, each pad exactly once; exactly four errors; `diff all` gives 4 and 4 profiles; the full criteria are in the self-check at the end
+> - **Typical errors:** assignments without a prior `resource MOTOR N none`, which gives `also used by MOTOR` errors; a clockwise rotation instead of counterclockwise; a front ↔ rear mirror instead of a rotation; a `diff` backup without `all`, which loses profiles
+> - **Safety:** the exercise involves no hardware and no physical risk; after remapping, check the motor order and direction in the Motors tab with props off before any flight: a wrong remap flips the aircraft on takeoff
 
 
 ### Step 1. Getting to the CLI
 
-1. Connect the flight controller over USB and open Betaflight App (for 4.5 — Configurator 10.10).
+1. Connect the flight controller over USB and open Betaflight App (for 4.5, Configurator 10.10).
 2. Go to the CLI tab.
 3. Click `Connect` if the connection did not come up automatically.
 
@@ -243,7 +243,7 @@ resource show
 timer show
 ```
 
-Save the output to a file — it gives you:
+Save the output to a file; it gives you:
 - the version and build;
 - the list of changed settings;
 - the resource assignments;
@@ -333,7 +333,7 @@ save
 
 After `save` the controller reboots with the new layout. Then, props off and battery connected, check the motor order and direction in the Motors tab before any flight: a wrong remap flips the aircraft on takeoff.
 
-**An exercise without hardware: the same aircraft, other rotations.** The initial assignments are the same: `A06` — MOTOR 1, `A07` — MOTOR 2, `A11` — MOTOR 3, `A12` — MOTOR 4. A motor number is tied to a position on the frame (the layout in step 2): 1 — rear right, 2 — front right, 3 — rear left, 4 — front left. On paper, write the `resource` block for two other board installations: (a) the FC is rotated 90° **counterclockwise**; (b) the FC is rotated 180°. The technique is the same as in steps 2–4: draw which position on the frame each pad has moved to, and assign the pad the motor number of that position.
+**An exercise without hardware: the same aircraft, other rotations.** The initial assignments are the same: `A06` = MOTOR 1, `A07` = MOTOR 2, `A11` = MOTOR 3, `A12` = MOTOR 4. A motor number is tied to a position on the frame (the layout in step 2): 1 is rear right, 2 front right, 3 rear left, 4 front left. On paper, write the `resource` block for two other board installations: (a) the FC is rotated 90° **counterclockwise**; (b) the FC is rotated 180°. The technique is the same as in steps 2–4: draw which position on the frame each pad has moved to, and assign the pad the motor number of that position.
 
 Then find four errors in the sequence in the table. Its author was solving the same task as steps 4.1–4.4 (a 90° clockwise rotation) and finished with a backup (a training example, put together by hand):
 
@@ -343,7 +343,7 @@ Then find four errors in the sequence in the table. Its author was solving the s
 | 2 | `resource MOTOR 2 A12` |
 | 3 | `resource MOTOR 3 A06` |
 | 4 | `resource MOTOR 4 A12` |
-| 5 | `diff` — the output was saved to a file as a backup |
+| 5 | `diff`; the output was saved to a file as a backup |
 
 And lastly: using the table “`diff`/`dump` scopes and flags”, write down how many PID profiles and how many rate profiles end up in the file after `diff`, `diff all`, `diff profile` and `diff hardware`.
 
@@ -392,9 +392,9 @@ Self-check: the lab is complete when:
 - the block for 180° gives `MOTOR 1 A12`, `MOTOR 2 A11`, `MOTOR 3 A07`, `MOTOR 4 A06`;
 - each block has 9 lines, as in step 4.4: four `resource MOTOR N none` lines, four assignments, `save`; each of the four pads appears in the assignments exactly once;
 - exactly four errors are found in the sequence from the table, and the consequence of each is written down (the reference is below);
-- for the profiles you got: `diff` — 1 PID and 1 rate; `diff all` — 4 and 4; `diff profile` — 1 and 0; `diff hardware` — 0 and 0.
+- for the profiles you got: `diff`, 1 PID and 1 rate; `diff all`, 4 and 4; `diff profile`, 1 and 0; `diff hardware`, 0 and 0.
 
-**Reference for self-check.** A check of the rotations without a hint: after 180° every motor gets the pad of its diagonal neighbor (1 ↔ 4, 2 ↔ 3), and the 90° counterclockwise rotation applied once more to its own result must give the block for 180°. The four errors in the table: there are no `resource MOTOR N none` lines before the assignments — `also used by MOTOR` messages will appear on entry; in line 4 pad `A12` is assigned a second time, and `A11` is assigned to nothing (it should be `resource MOTOR 4 A11`); there is no `save` — after a reboot the layout will remain the old one; the backup was made with `diff` without `all` — the file has one PID profile and one rate profile out of four. Common wrong answers: in task (a) you got the block from step 4 (`A07`, `A12`, `A06`, `A11`) — the board is rotated clockwise, not counterclockwise; in task (b) you got `A07`, `A06`, `A12`, `A11` — that is a “front ↔ rear” mirror, not a rotation: the left and right sides stayed in place; profiles are written in the answer about `diff hardware` — this scope contains only resource, timer, dma, feature, serial and the “hardware” `set` lines.
+**Reference for self-check.** A check of the rotations without a hint: after 180° every motor gets the pad of its diagonal neighbor (1 ↔ 4, 2 ↔ 3), and the 90° counterclockwise rotation applied once more to its own result must give the block for 180°. The four errors in the table: there are no `resource MOTOR N none` lines before the assignments, so `also used by MOTOR` messages will appear on entry; in line 4 pad `A12` is assigned a second time, and `A11` is assigned to nothing (it should be `resource MOTOR 4 A11`); there is no `save`, so after a reboot the layout will remain the old one; the backup was made with `diff` without `all`, so the file has one PID profile and one rate profile out of four. Common wrong answers: in task (a) you got the block from step 4 (`A07`, `A12`, `A06`, `A11`), which means the board was rotated clockwise, not counterclockwise; in task (b) you got `A07`, `A06`, `A12`, `A11`, which is a “front ↔ rear” mirror, not a rotation: the left and right sides stayed in place; profiles are written in the answer about `diff hardware`, although this scope contains only resource, timer, dma, feature, serial and the “hardware” `set` lines.
 
 ## diagnostics
 
