@@ -102,6 +102,19 @@
       ],
       "answer": 0,
       "explain": "The RPM filter takes the motor frequencies from eRPM telemetry; without dshot_bidir there is none, and the notches are not placed."
+    },
+    {
+      "q": "The RPM filter is \"configured\", yet the motor peak is still in the spectrum. Why?",
+      "kind": "apply",
+      "fragment": "# diff (Betaflight 2025.12)\nset motor_pwm_protocol = DSHOT600\nset dshot_bidir = OFF\nset motor_poles = 14\nset rpm_filter_harmonics = 3\n# Blackbox: no eRPM fields, motor peak at 320 Hz unchanged",
+      "options": [
+        "14 poles do not suit a 2207 motor, and with wrong poles the filter sits at the wrong frequency",
+        "Three harmonics are too few for a 320 Hz peak, rpm_filter_harmonics = 5 or more is needed",
+        "Without dshot_bidir there is no eRPM from the ESC, and the firmware leaves the RPM filter off",
+        "DSHOT600 is too fast for eRPM telemetry, the RPM filter only works with DSHOT300"
+      ],
+      "answer": 2,
+      "explain": "The RPM filter takes motor speed from bidirectional DShot. With dshot_bidir = OFF there is no telemetry, and the filter's initialisation leaves 0 harmonics whatever rpm_filter_harmonics says; that is also why the log has no eRPM fields."
     }
   ]
 }

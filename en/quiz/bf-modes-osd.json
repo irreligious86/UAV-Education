@@ -89,6 +89,19 @@
       ],
       "answer": 1,
       "explain": "900–1300, 1300–1700, 1700–2100 with a margin."
+    },
+    {
+      "q": "What is dangerous about this mode setup?",
+      "kind": "apply",
+      "fragment": "# diff (Betaflight 2025.12); AUX1 is a 2-position switch, down = 1000 us\naux 0 0 0 900 1300 0 0\naux 1 1 1 1700 2100 0 0",
+      "options": [
+        "ANGLE is on AUX2 up, and with ARM on AUX1 the ANGLE mode cannot work at the same time as it in flight",
+        "ARM is on the switch's down position, where it normally rests: \"off\" and \"armed\" are swapped",
+        "The 900–1300 range is outside 1000–2000, and the firmware will not accept such a mode",
+        "ARM and ANGLE are on different channels, and arming in 2025.12 needs both modes on one"
+      ],
+      "answer": 1,
+      "explain": "aux 0 0 0 900 1300: mode 0 (ARM) on AUX1 (channel 0) in 900–1300, the down position where the switch rests. At power-up the ARMSWITCH flag blocks arming, but one flick up and back arms the aircraft in the \"off\" position. ARM goes on the top end (for example 1700–2100)."
     }
   ]
 }

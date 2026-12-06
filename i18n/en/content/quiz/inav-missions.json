@@ -89,6 +89,19 @@
       ],
       "answer": 0,
       "explain": "A fixed wing does not stop and turns on an arc: 1000–3000 cm instead of 100 cm for a copter."
+    },
+    {
+      "q": "The pilot believes that on a link loss the aircraft returns at 30 m. What actually happens?",
+      "kind": "apply",
+      "fragment": "# diff (INAV 9), field surrounded by 20 m trees, missions flown at 8-12 m\nset nav_rth_alt_mode = CURRENT\nset nav_rth_altitude = 3000\nset failsafe_procedure = RTH",
+      "options": [
+        "The aircraft climbs to 30 m, because nav_rth_altitude is in centimetres and equals 30 m",
+        "The aircraft returns at 300 m: nav_rth_altitude is in decimetres, not in centimetres like the other altitudes",
+        "CURRENT mode ignores nav_rth_altitude: the aircraft goes home at 8–12 m, below the trees",
+        "failsafe_procedure = RTH is not available on a copter, so it lands on the spot"
+      ],
+      "answer": 2,
+      "explain": "nav_rth_altitude (centimetres, 3000 = 30 m) is used only in the EXTRA, FIXED and AT_LEAST modes. In CURRENT the aircraft returns at the altitude it was at, 8–12 m with 20 m trees around. AT_LEAST (or FIXED) with an altitude above the obstacles is needed."
     }
   ]
 }

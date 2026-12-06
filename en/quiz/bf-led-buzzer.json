@@ -89,6 +89,19 @@
    ],
    "answer": 2,
    "explain": "applySimpleProfile() on failsafe or in BEEPER mode substitutes the period with BEACON_FAILSAFE_PERIOD_US = 250 at 50 %. The value goes into millis() %, so it is 250 ms, 4 flashes a second, contrary to the “_US” name and the “2Hz” comment. The color is ledstrip_visual_beeper_color, WHITE by default."
+  },
+  {
+   "q": "After an LED strip was connected, one motor stopped spinning in the Motors tab. What in the diff explains it?",
+   "kind": "apply",
+   "fragment": "# diff (Betaflight 2025.12), after adding an LED strip\nresource MOTOR 1 B00\nresource MOTOR 2 B01\nresource MOTOR 3 A03\nresource MOTOR 4 B07\nresource LED_STRIP 1 B07\nfeature LED_STRIP",
+   "options": [
+    "feature LED_STRIP takes the timer from all motors, so the last motor drops out first",
+    "Motor 3 on pin A03 is on another port, so after the resource change it loses its timer",
+    "The strip has to be on pin A08, and B07 is only allowed for a servo or a buzzer",
+    "LED_STRIP and MOTOR 4 are assigned to the same pin B07: motor 4 lost its output"
+   ],
+   "answer": 3,
+   "explain": "Two resources on one pin: B07 is given to both MOTOR 4 and LED_STRIP. One pin cannot carry DShot and the strip signal at once; the strip goes to a free pad (often labelled LED), checking timers with timer show."
   }
  ]
 }

@@ -89,6 +89,19 @@
    ],
    "answer": 2,
    "explain": "applySimpleProfile() при failsafe или режиме BEEPER подменяет период на BEACON_FAILSAFE_PERIOD_US = 250 при 50 %. Значение идёт в millis() %, то есть это 250 мс, 4 вспышки в секунду, вопреки имени «_US» и комментарию «2Hz». Цвет — ledstrip_visual_beeper_color, по умолчанию WHITE."
+  },
+  {
+   "q": "После подключения LED-ленты один мотор перестал крутиться во вкладке Motors. Что в diff объясняет это?",
+   "kind": "apply",
+   "fragment": "# diff (Betaflight 2025.12), after adding an LED strip\nresource MOTOR 1 B00\nresource MOTOR 2 B01\nresource MOTOR 3 A03\nresource MOTOR 4 B07\nresource LED_STRIP 1 B07\nfeature LED_STRIP",
+   "options": [
+    "feature LED_STRIP забирает таймер у всех моторов, поэтому сначала отключается самый последний мотор",
+    "Мотор 3 на пине A03 стоит на другом порту, поэтому после смены ресурса он теряет таймер",
+    "Лента должна стоять на пине A08, а B07 разрешён только для сервы или буззера",
+    "LED_STRIP и MOTOR 4 назначены на один пин B07: мотор 4 потерял свой выход"
+   ],
+   "answer": 3,
+   "explain": "Два ресурса на одном пине: B07 отдан и MOTOR 4, и LED_STRIP. Один вывод не может одновременно давать DShot и сигнал ленты; ленту переносят на свободный пад (часто подписан LED), сверяя таймеры через timer show."
   }
  ]
 }

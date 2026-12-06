@@ -102,6 +102,19 @@
       ],
       "answer": 0,
       "explain": "RPM-фільтр бере частоти моторів з eRPM-телеметрії; без dshot_bidir її немає, вирізи не ставляться."
+    },
+    {
+      "q": "RPM-фільтр «налаштований», а пік моторів у спектрі на місці. Чому?",
+      "kind": "apply",
+      "fragment": "# diff (Betaflight 2025.12)\nset motor_pwm_protocol = DSHOT600\nset dshot_bidir = OFF\nset motor_poles = 14\nset rpm_filter_harmonics = 3\n# Blackbox: no eRPM fields, motor peak at 320 Hz unchanged",
+      "options": [
+        "14 полюсів не підходять до мотора 2207, через хибні полюси фільтр стоїть не на тій частоті",
+        "Трьох гармонік замало для піку на 320 Гц, потрібно rpm_filter_harmonics = 5 або більше",
+        "Без dshot_bidir немає eRPM від ESC, і прошивка залишає RPM-фільтр вимкненим",
+        "DSHOT600 занадто швидкий для eRPM-телеметрії, RPM-фільтр працює лише з DSHOT300"
+      ],
+      "answer": 2,
+      "explain": "RPM-фільтр бере оберти з двонаправленого DShot. При dshot_bidir = OFF телеметрії немає, і ініціалізація фільтра лишає 0 гармонік, хоч би що стояло в rpm_filter_harmonics; тому й полів eRPM у лозі немає."
     }
   ]
 }

@@ -111,6 +111,19 @@
    ],
    "answer": 0,
    "explain": "`cliResource()` prints the pin table and takes no arguments. The output assignment is changed through `timer_output_mode` and the Mixer tab or with a custom target."
+  },
+  {
+   "q": "The pilot pasted lines from a backup, and after the reboot everything is back to the old values. Why?",
+   "kind": "apply",
+   "fragment": "# pasted into the INAV 9 CLI from a backup file\nset nav_rth_altitude = 2500\nset failsafe_procedure = RTH\nset nav_wp_radius = 300\nexit\n# after the reboot the old values are back",
+   "options": [
+    "nav_wp_radius = 300 is out of range, and INAV rolled back the whole block of commands",
+    "A backup has to be pasted with the restore command, not line by line, otherwise settings are not applied",
+    "failsafe_procedure cannot be changed from the CLI, and doing so resets the other changes",
+    "There is no save at the end: exit leaves the CLI without saving, and the changes are lost"
+   ],
+   "answer": 3,
+   "explain": "The CLI changes settings in memory; only save writes them to permanent storage (and reboots). The exit command leaves with the message \"unsaved changes lost\". The values in the example are valid (nav_wp_radius 10–10000 cm)."
   }
  ]
 }

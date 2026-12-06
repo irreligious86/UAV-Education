@@ -192,7 +192,7 @@ Slots 29–56, 10 Dec 19:20 to 17 Dec 13:20 UTC.
 | 40 | Sun 13 Dec 13:20 | [x] | Implement the four statuses in the grading and progress code and UI. A lab becomes credited only from a grader result or entered pass criteria, never from a checkbox alone. |
 | 41 | Sun 13 Dec 19:20 | [x] | Tests for the statuses: end-to-end tests, migration test with old stored progress, export and import carry the new fields. |
 | 42 | Mon 14 Dec 01:20 | [x] | Block control tests, specification. Inventory the existing quizzes and the exam page; define a control test per track (pool drawn from module quizzes plus new find-the-error items), pass threshold, retake rule. |
-| 43 | Mon 14 Dec 07:20 | [ ] | Find-the-error and config-check items: Betaflight and INAV (broken `diff` fragments). |
+| 43 | Mon 14 Dec 07:20 | [x] | Find-the-error and config-check items: Betaflight and INAV (broken `diff` fragments). |
 | 44 | Mon 14 Dec 13:20 | [ ] | Find-the-error and config-check items: ArduPilot and PX4 (parameter files). |
 | 45 | Mon 14 Dec 19:20 | [ ] | Find-the-error items: electronics and power (schematics, calculations). |
 | 46 | Tue 15 Dec 01:20 | [ ] | Find-the-error items: estimation, navigation and companion computer. |

@@ -113,6 +113,19 @@
       ],
       "answer": 0,
       "explain": "RXLOSS — немає RC-кадрів; CLI — поки відкрито CLI, арм заборонено навмисно."
+    },
+    {
+      "q": "Апарат без GPS-модуля не армиться. У чому причина?",
+      "kind": "apply",
+      "fragment": "# diff (Betaflight 2025.12), 5\" freestyle, no GPS module fitted\nset failsafe_procedure = GPS-RESCUE\nset failsafe_delay = 15\n# OSD before takeoff: arming disabled: GPS",
+      "options": [
+        "GPS Rescue обрано процедурою failsafe, і без фіксу прошивка забороняє арм — потрібна DROP або AUTO-LAND",
+        "failsafe_delay = 15 більший за допустимий, і прошивка блокує арм до виправлення затримки",
+        "Прапорець GPS означає, що приймач не передає дані GPS, треба ввімкнути телеметрію CRSF",
+        "Без GPS-модуля немає компаса, а арм у 2025.12 вимагає каліброваного компаса за будь-якої процедури failsafe"
+      ],
+      "answer": 0,
+      "explain": "Якщо GPS Rescue налаштовано (процедурою failsafe або режимом на тумблері), прошивка ставить прапорець GPS і не дає армити без фіксу й потрібної кількості супутників (gps_rescue_allow_arming_without_fix за замовчуванням OFF). Без модуля фіксу не буде ніколи; для такого апарата — DROP або AUTO-LAND."
     }
   ]
 }

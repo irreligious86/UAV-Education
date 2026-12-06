@@ -111,6 +111,19 @@
    ],
    "answer": 0,
    "explain": "`cliResource()` печатает таблицу выводов и аргументов не принимает. Назначение выходов меняют через `timer_output_mode` и вкладку Mixer либо своим target."
+  },
+  {
+   "q": "Пилот вставил строки из бэкапа, а после перезагрузки всё вернулось к старым значениям. Почему?",
+   "kind": "apply",
+   "fragment": "# pasted into the INAV 9 CLI from a backup file\nset nav_rth_altitude = 2500\nset failsafe_procedure = RTH\nset nav_wp_radius = 300\nexit\n# after the reboot the old values are back",
+   "options": [
+    "Значение nav_wp_radius = 300 вне диапазона, и INAV откатил весь блок команд",
+    "Бэкап надо вставлять командой restore, а не построчно, иначе параметры не применяются",
+    "failsafe_procedure нельзя менять из CLI, это сбрасывает остальные изменения",
+    "В конце нет save: exit выходит из CLI без сохранения, и изменения теряются"
+   ],
+   "answer": 3,
+   "explain": "CLI меняет параметры в памяти; в постоянную память их пишет только save (с перезагрузкой). Команда exit выходит с сообщением «unsaved changes lost». Значения в примере допустимы (nav_wp_radius 10–10000 см)."
   }
  ]
 }

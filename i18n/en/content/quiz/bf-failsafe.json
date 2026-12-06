@@ -113,6 +113,19 @@
       ],
       "answer": 0,
       "explain": "RXLOSS — no RC frames; CLI — while the CLI is open, arming is blocked deliberately."
+    },
+    {
+      "q": "An aircraft without a GPS module does not arm. What is the cause?",
+      "kind": "apply",
+      "fragment": "# diff (Betaflight 2025.12), 5\" freestyle, no GPS module fitted\nset failsafe_procedure = GPS-RESCUE\nset failsafe_delay = 15\n# OSD before takeoff: arming disabled: GPS",
+      "options": [
+        "GPS Rescue is the failsafe procedure, and without a fix the firmware blocks arming; DROP or AUTO-LAND is needed",
+        "failsafe_delay = 15 is above the allowed value, and the firmware blocks arming until the delay is fixed",
+        "The GPS flag means the receiver sends no GPS data, CRSF telemetry has to be turned on",
+        "Without a GPS module there is no compass, and in 2025.12 arming needs a calibrated compass with any failsafe procedure"
+      ],
+      "answer": 0,
+      "explain": "When GPS Rescue is configured (as the failsafe procedure or as a switch mode), the firmware sets the GPS flag and does not arm without a fix and enough satellites (gps_rescue_allow_arming_without_fix is OFF by default). Without a module there will never be a fix; such an aircraft needs DROP or AUTO-LAND."
     }
   ]
 }

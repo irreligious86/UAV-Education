@@ -91,6 +91,19 @@
       ],
       "answer": 1,
       "explain": "In the preset the pitch weight of both servos is +50. Here servo 2 has −50: on the pitch stick the elevons go in opposite directions, and that is already a roll command. The motor is set by mmix, not smix."
+    },
+    {
+      "q": "What is wrong first of all in this wing diff?",
+      "kind": "apply",
+      "fragment": "# diff (INAV 9), flying wing with two elevons\nset platform_type = MULTIROTOR\nsmix 0 3 0 100 0 -1\nsmix 1 3 1 100 0 -1\nsmix 2 4 0 100 0 -1\nsmix 3 4 1 -100 0 -1",
+      "options": [
+        "platform_type = MULTIROTOR: a wing needs AIRPLANE, otherwise INAV flies it with multirotor logic",
+        "The elevon smix rules are mixed up: roll and pitch should each go to a single servo of their own, not to both at once",
+        "The smix rules have speed 0, so the elevon servos will not move at all",
+        "The elevons must be on servos 1 and 2, numbers 3 and 4 are taken by motors in INAV"
+      ],
+      "answer": 0,
+      "explain": "The platform type decides which logic INAV uses for control and navigation: airplane stabilisation and navigation (airspeed, banked turns, circling RTH) work only with AIRPLANE. The signs of the smix weights depend on how the servos sit on the wing (often mirrored) and are checked on the bench; speed 0 means \"no speed limit\"."
     }
   ]
 }

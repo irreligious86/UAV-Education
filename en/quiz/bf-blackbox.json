@@ -89,6 +89,19 @@
       ],
       "answer": 1,
       "explain": "The gyroUnfilt field — it is needed for before/after spectra. In 4.5 debug_mode = GYRO_SCALED gave the same thing; 2025.12 does not have this mode."
+    },
+    {
+      "q": "A log was recorded with these settings to analyse filters. What is wrong?",
+      "kind": "apply",
+      "fragment": "# diff all (Betaflight 2025.12), F7, gyro 8 kHz\nset pid_process_denom = 1\nset blackbox_sample_rate = 1/16",
+      "options": [
+        "With the 1/16 divider the gyroUnfilt field is not written, so the spectrum before the filters is unavailable",
+        "The log rate is 8 kHz / 16 = 500 Hz, below 1 kHz, so the spectrum above 250 Hz is not visible",
+        "An 8 kHz PID loop overloads an F7, so the log drops frames and breaks up",
+        "The 1/16 divider writes only I-frames every 32 ms, there will be no P-frames in the log at all"
+      ],
+      "answer": 1,
+      "explain": "Log rate = PID rate × blackbox_sample_rate: 8000 / 16 = 500 Hz. By Nyquist only up to 250 Hz is visible, so the dynamic notch and RPM filter range is lost; filter work needs 1–2 kHz (1/8 or 1/4). P-frames are still written: the 16-cycle interval is shorter than the I-frame interval (256 cycles)."
     }
   ]
 }
