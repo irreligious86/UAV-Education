@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-06T10:13:16+00:00",
- "head": "8968117c",
+ "generated_at": "2026-12-06T11:15:10+00:00",
+ "head": "5b4a3ee6",
  "totals": {
   "day": "2026-12-06",
   "date": "2026-12-06T23:59:59Z",
-  "commits": 12,
+  "commits": 13,
   "modules_added": 0,
   "modules_touched": 0,
   "content_lines_added": 0,
@@ -15,7 +15,7 @@
   "modules_total": 176,
   "words_total": 758443,
   "diagrams_total": 383,
-  "commits_total": 496,
+  "commits_total": 497,
   "fc_errors_total": 239,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -354,7 +354,7 @@
   {
    "day": "2026-12-06",
    "date": "2026-12-06T23:59:59Z",
-   "commits": 12,
+   "commits": 13,
    "modules_added": 0,
    "modules_touched": 0,
    "content_lines_added": 0,
@@ -3120,7 +3120,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 6,
-   "section": "electronics",
+   "section": "tools",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -4412,7 +4412,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "px4",
+   "section": "inav",
    "modules": [
     "inav-gps",
     "inav-intro",
@@ -4544,7 +4544,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "comp-esp32",
     "comp-raspberry",
@@ -5164,7 +5164,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "companion",
+   "section": "link",
    "modules": [
     "link-telemetry-radios",
     "mav-multi-vehicle"
@@ -5598,7 +5598,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "betaflight",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -5624,7 +5624,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "tools",
    "modules": [
     "ap-logs",
     "data-python",
@@ -5650,7 +5650,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "tools",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -5702,7 +5702,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "estimation",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -5755,7 +5755,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "comp-intro",
     "eng-systems",
@@ -6727,7 +6727,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "math",
+   "section": "px4",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -7577,7 +7577,7 @@
    "diagram_scripts": 6,
    "task_banks": 6,
    "quiz_banks": 6,
-   "section": "companion",
+   "section": "estimation",
    "modules": [
     "comp-jetson-nano",
     "nav-indoor",
@@ -8052,7 +8052,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "betaflight",
    "modules": [
     "ap-intro",
     "bf-intro",
@@ -8546,7 +8546,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "math",
+   "section": "estimation",
    "modules": [
     "est-kalman",
     "math-ode-dyn"
@@ -10171,7 +10171,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "companion",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -10196,7 +10196,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 3,
-   "section": "ros2",
+   "section": "estimation",
    "modules": [
     "est-gnss",
     "per-visual-nav",
@@ -15135,7 +15135,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "ardupilot",
    "modules": [
     "ap-ekf",
     "ap-intro",
@@ -15564,6 +15564,27 @@
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "fix"
+  },
+  {
+   "sha": "5b4a3ee6",
+   "date": "2026-12-06T10:13:16+00:00",
+   "day": "2026-12-06",
+   "subject": "Practice control test, part 1: draw and grade rules, blocks key in store and sync, migration 0011",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "infra"
   }
  ]
 }

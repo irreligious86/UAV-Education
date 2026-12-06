@@ -96,5 +96,5 @@ Graded banks need questions that are not public. Options:
 | Slot | Work |
 |---|---|
 | 43–46 | find-the-error and config-check items per firmware and section, into the module quizzes (`kind: "apply"`), each checked against firmware source or the lesson |
-| after 46 | practice control test: page component, the `blocks` key in store / sync / migration, tests |
+| done 6 Dec | practice control test: `pages/control.html` (`assets/control-test.js`, `assets/control-page.js`), the `blocks` key in store / sync / migration 0011, unit tests and `tests/e2e/control.e2e.js`; linked from every track on the course map and from the progress page |
 | 49 | final exams per direction from the block results; bank template and checker for graded banks (D6) |

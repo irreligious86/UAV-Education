@@ -847,3 +847,13 @@ html[data-auth="guest"] body.nb-panel-open { margin-right: 0; }
 .lab-rec__field input { width: 10em; }
 .lab-rec__actions button { font: inherit; cursor: pointer; }
 .lab-rec [data-state="danger"] { color: var(--gc-signal-red); }
+
+/* practice control test (pages/control.html, assets/control-page.js) */
+.ct-blocks { list-style: none; padding: 0; display: grid; gap: var(--gc-space-2); }
+.ct-blocks .gc-tag { white-space: normal; height: auto; }
+.ct-q { margin: 0 0 var(--gc-space-3); border: 1px solid var(--gc-line); min-width: 0; }
+.ct-q legend { padding: 0 4px; }
+.ct-opt { display: flex; gap: var(--gc-space-2); align-items: flex-start; padding: 6px 0; cursor: pointer; }
+.ct-opt input { margin-top: 4px; flex: none; }
+.track__control { margin: var(--gc-space-3) 0 0; }
+[data-ct-score][data-state="ok"] { color: var(--gc-accent-hud); }

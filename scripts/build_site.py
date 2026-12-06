@@ -446,6 +446,7 @@ def render_group(g: dict, model: dict, base: str) -> str:
         <ol class="track__modules">
 {rows}
         </ol>{capstone}
+        <p class="track__control"><a href="{base}pages/control.html?block={esc(g['id'])}">{_("Контрольный тест блока")}</a> <span class="gc-muted">{_("— вопросы из всех модулей трека, самопроверка")}</span></p>
       </section>"""
 
 
@@ -1351,6 +1352,33 @@ def render_exam() -> str:
                   extra_head=f'\n  <script src="{base}{up()}assets/exam-page.js" defer></script>')
 
 
+def render_control() -> str:
+    """Practice control test of a block (docs/CONTROL-TESTS.md, assets/control-page.js)."""
+    base = "../"
+    body = f"""    <h1 class="gc-display">{_("Контрольный тест блока")}</h1>
+    <p class="gc-muted">{_("Вопросы из квизов всех модулей трека, вперемешку и с заданиями «найди ошибку». Это самопроверка: ответы квизов открыты. Зачётные тесты — в разделе «Экзамены».")}</p>
+    <section data-ct="list" hidden>
+      <ul class="ct-blocks" data-ct-list></ul>
+    </section>
+    <section class="gc-panel" data-ct="intro">
+      <h2 class="gc-title" data-ct-title></h2>
+      <p data-ct-intro>{_("Загружаю…")}</p>
+      <div class="progress-actions"><gc-button data-ct-start>{_("Начать тест")}</gc-button> <a href="control.html">{_("Все блоки")}</a></div>
+    </section>
+    <section data-ct="run" hidden>
+      <div data-ct-questions></div>
+      <gc-button data-ct-submit>{_("Сдать")}</gc-button>
+    </section>
+    <section class="gc-panel" data-ct="result" hidden>
+      <p class="progress-headline gc-tag" data-ct-score></p>
+      <ol class="exam-review" data-ct-review></ol>
+      <div class="progress-actions"><gc-button variant="secondary" data-ct-again>{_("Пройти ещё раз")}</gc-button> <a href="control.html">{_("Все блоки")}</a></div>
+    </section>"""
+    return layout(title=_("Контрольный тест блока"), base=base, body=body, active="progress",
+                  extra_head=f'\n  <script src="{base}{up()}assets/control-test.js" defer></script>'
+                             f'\n  <script src="{base}{up()}assets/control-page.js" defer></script>')
+
+
 def render_admin(model: dict) -> str:
     base = "../"
     body = """    <h1 class="gc-display">Администрация</h1>
@@ -1624,6 +1652,7 @@ def render_progress(model: dict) -> str:
       <p class="gc-label gc-muted">{_("Весь курс")}</p>
       <p class="progress-headline" data-group-summary="{esc(','.join(all_pub))}"></p>
       <div class="gc-progress" role="progressbar" aria-label="{_("Общий балл")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(all_pub))}" style="--gc-value: 0%"></div>
+      <p><a href="control.html">{_("Контрольные тесты блоков")}</a> <span class="gc-muted">{_("— лучший результат по каждому треку")}</span></p>
       <p class="gc-label gc-muted">{_("Итоговые проекты")}</p>
       <ul class="progress-caps">{caps}</ul>
       {projs_html}
@@ -1869,6 +1898,7 @@ def build_language(code: str) -> dict:
     write(out / "pages" / "account.html", render_account(model))
     write(out / "pages" / "admin.html", render_admin(model))
     write(out / "pages" / "exam.html", render_exam())
+    write(out / "pages" / "control.html", render_control())
     write(out / "api" / "v1" / "grading.json", json.dumps(grading_meta(model), ensure_ascii=False, indent=2) + "\n")
     write(out / "api" / "v1" / "search.json", json.dumps(search_index(model), ensure_ascii=False) + "\n")
     # section headings of every lesson in this language: lists of bookmarks and notes show a section by its

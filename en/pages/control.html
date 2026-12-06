@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Block control test — UAV Student</title>
+  <meta name="description" content="UAV engineering course: from flight physics to your own firmware and companion computers.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#0b0f14">
+  <script>/* GitHub Pages copy -> https://learn.voron-cloud.uk (docs/DEPLOY-VPS.md) */(function(){try{if(location.hostname!=='irreligious86.github.io')return;var to='https://learn.voron-cloud.uk'+location.pathname.replace(/^\/UAV-Education/,'')+location.search,h=location.hash,skip=["uav-student:owner","uav-student:settings-owner","uav-student:sync-pending","uav-student:userdata-sync","uav-student:resumed"],d={},n=0;if(!localStorage.getItem('uav-moved')){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^uav-/.test(k)&&skip.indexOf(k)<0&&k.indexOf('exam-draft')<0){d[k]=localStorage.getItem(k);n++}}if(n){var p=btoa(unescape(encodeURIComponent(JSON.stringify(d))));if(p.length<1500000)h='#uav-import='+p}localStorage.setItem('uav-moved','1')}location.replace(to+h)}catch(e){}})();(function(){try{var m=/^#uav-import=(.+)$/.exec(location.hash);if(!m)return;var d=JSON.parse(decodeURIComponent(escape(atob(m[1]))));Object.keys(d).forEach(function(k){if(/^uav-/.test(k)&&localStorage.getItem(k)===null)localStorage.setItem(k,d[k])});history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();</script>
+  <script>/* colour theme before first paint (account settings, assets/account-page.js) */(function(){try{var t=(JSON.parse(localStorage.getItem('uav-student:settings')||'{}')||{}).theme,ok={"dark":"#0b0f0c","blue-horizon":"#070d16","contrast":"#000000","dracula":"#21222c","nord":"#2e3440","tokyo-night":"#16161e","catppuccin-mocha":"#181825","one-dark":"#21252b","solarized-dark":"#002b36","github-dark":"#0d1117","github-light":"#ffffff"};if(t&&ok[t]){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',ok[t])}}catch(e){}})();</script><script>/* guest or signed in, before first paint (assets/account.js keeps it current) */(function(){try{var u=false;for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i))){u=true;break}}document.documentElement.setAttribute('data-auth',u?'user':'guest')}catch(e){}})();</script>
+  <link rel="alternate" hreflang="ru" href="../../pages/control.html">
+  <link rel="alternate" hreflang="uk" href="../../uk/pages/control.html">
+  <link rel="alternate" hreflang="en" href="../../en/pages/control.html">
+  <script>/* go to the visitor's chosen language before anything paints (assets/i18n.js) */(function(){try{var c=localStorage.getItem('uav-lang'),h=document.documentElement.getAttribute('data-lang');if(!c||c===h||/[?&]lang=keep\b/.test(location.search))return;var l=document.querySelector('link[rel=alternate][hreflang="'+c+'"]');if(l)location.replace(l.href+location.search+location.hash)}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../lib/ground-control-ui/dist/ground-control.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../lib/ground-control-ui/dist/ground-control.js" defer></script>
+  <script src="../../assets/i18n/en.js"></script>
+  <script src="../../assets/i18n.js"></script>
+  <script src="../../assets/progress-store.js" defer></script>
+  <script src="../../assets/backend-config.js" defer></script>
+  <script src="../../assets/account.js" defer></script>
+  <script src="../../assets/grading.js" defer></script>
+  <script src="../../assets/app.js" defer></script>
+  <script src="../../assets/uav-quiz.js" defer></script>
+  <script src="../../assets/uav-tasks.js" defer></script>
+  <script src="../../assets/offline.js" defer></script>
+  <script src="../../assets/history.js" defer></script>
+  <script src="../../assets/user-data.js" defer></script>
+  <script src="../../assets/notes.js" defer></script>
+  <script src="../../assets/control-test.js" defer></script>
+  <script src="../../assets/control-page.js" defer></script>
+</head>
+<body class="gc-root page-wide" data-base="../" data-root="../../">
+  <header class="site-header">
+    <div class="gc-container site-header__inner">
+      <a class="site-brand" href="../index.html"><span class="site-brand__mark" aria-hidden="true">◆</span> UAV Student</a>
+      <nav class="gc-nav" aria-label="Site sections">
+        <a href="../index.html">Course</a>
+        <a href="../ref/index.html">Reference</a>
+        <a href="../pages/glossary.html">Glossary</a>
+        <a href="../pages/fails.html">Failures</a>
+        <a href="../pages/search.html">Search</a>
+      </nav>
+      <label class="site-lang"><span class="visually-hidden">Language</span><select data-lang-select aria-label="Language"><option value="ru" lang="ru">RU · Русский</option><option value="uk" lang="uk">UK · Українська</option><option value="en" lang="en" selected>EN · English</option></select></label>
+      <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="Settings" title="Settings"><span aria-hidden="true">⚙</span></summary>
+        <div class="site-settings__panel">
+          <label class="site-settings__row"><span class="gc-label gc-muted">Appearance</span><select data-setting="theme"><option value="dark">Ground Control — green, default</option><option value="blue-horizon">Blue Horizon — blue and cyan</option><option value="contrast">High contrast</option><option value="dracula">Dracula</option><option value="nord">Nord</option><option value="tokyo-night">Tokyo Night</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="one-dark">One Dark</option><option value="solarized-dark">Solarized Dark</option><option value="github-dark">GitHub Dark</option><option value="github-light">GitHub Light — light</option></select></label>
+          <label class="site-settings__row"><span class="gc-label gc-muted">My firmware path</span><select data-setting="firmwarePath"><option value="">not chosen</option><option value="betaflight">Betaflight</option><option value="inav">INAV</option><option value="ardupilot">ArduPilot</option><option value="px4">PX4</option></select></label>
+          <label class="acc-check"><input type="checkbox" data-ready-only> Show only ready modules</label>
+          <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> Open the course straight at the lesson where I stopped</label>
+          <label class="acc-check user-only"><input type="checkbox" data-setting="notesPanel"> Open the notes panel on lesson pages</label>
+          <p class="gc-muted site-settings__note guest-only">You are not signed in: settings and language are kept only in this browser. Sign in to your account and they follow you to any device.</p>
+          <p class="gc-muted site-settings__note user-only-note" data-setting-saved aria-live="polite">Settings and language are kept in your account and applied on any device after you sign in.</p>
+        </div>
+      </details>
+    </div>
+  </header>
+  <main class="gc-container site-main">
+    <h1 class="gc-display">Block control test</h1>
+    <p class="gc-muted">Questions from the quizzes of every module in the track, mixed, with find-the-error items. This is a self-check: the quiz answers are public. Graded tests are under “Exams”.</p>
+    <section data-ct="list" hidden>
+      <ul class="ct-blocks" data-ct-list></ul>
+    </section>
+    <section class="gc-panel" data-ct="intro">
+      <h2 class="gc-title" data-ct-title></h2>
+      <p data-ct-intro>Loading…</p>
+      <div class="progress-actions"><gc-button data-ct-start>Start the test</gc-button> <a href="control.html">All blocks</a></div>
+    </section>
+    <section data-ct="run" hidden>
+      <div data-ct-questions></div>
+      <gc-button data-ct-submit>Submit</gc-button>
+    </section>
+    <section class="gc-panel" data-ct="result" hidden>
+      <p class="progress-headline gc-tag" data-ct-score></p>
+      <ol class="exam-review" data-ct-review></ol>
+      <div class="progress-actions"><gc-button variant="secondary" data-ct-again>Retake</gc-button> <a href="control.html">All blocks</a></div>
+    </section>
+  </main>
+  <footer class="gc-container site-footer gc-muted">
+    <p>Open course · <a href="https://github.com/irreligious86/UAV-Education">source on GitHub</a> · <a href="https://github.com/irreligious86/UAV-Education/blob/main/ROADMAP.md">roadmap</a> · <a href="../../curriculum/curriculum.html">for developers</a> · <a href="../../curriculum/growth.html">course growth</a> · CC BY-NC-SA 4.0</p>
+  </footer>
+</body>
+</html>
