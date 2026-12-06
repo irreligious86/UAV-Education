@@ -79,7 +79,9 @@ Stored next to the criteria in `data/curriculum.json`, keyed by criterion index 
   specs into `api/v1/grading.json`. `scripts/check_measure.py` (publish and CI) fails the build when a spec names a
   criterion that does not exist, has malformed fields, or has no `source` fragment found word for word in the lesson
   (each spec carries one: the sentence that states the limit).
-- First batch (6 December 2026): 13 criteria in 9 foundation and Betaflight modules, 21 fields.
+- First batch (6 December 2026): 13 criteria in 9 foundation and Betaflight modules, 21 fields. Second batch (same day):
+  12 criteria in 8 ArduPilot, PX4, INAV and radio modules (setup-from-scratch hardware acceptance, PX4 and payload
+  output pulses, battery thresholds, VTOL speeds, Lua instruction budget); 25 criteria, 55 fields in all.
 - `rule` is optional, a tiny expression over the entered keys (arithmetic, `abs`, comparisons, `and`); evaluated by
   a fixed parser in `grading.js`, never `eval`.
 - Specs are written gradually: first the 239 criteria that mention a number, starting with the sections the course

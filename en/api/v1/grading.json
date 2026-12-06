@@ -205,7 +205,19 @@
       "id": "tx-lua-widgets",
       "quiz": true,
       "tasks": 3,
-      "lab": 4
+      "lab": 4,
+      "measure": {
+        "2": [
+          {
+            "key": "max_instr",
+            "label": "максимум инструкций main.lua на вызов refresh",
+            "unit": "",
+            "min": 0,
+            "max": 2000,
+            "source": "не больше 2000 инструкций на вызов"
+          }
+        ]
+      }
     },
     {
       "id": "link-vtx",
@@ -724,7 +736,50 @@
       "id": "ap-setup-scratch",
       "quiz": true,
       "tasks": 4,
-      "lab": 4
+      "lab": 4,
+      "measure": {
+        "2": [
+          {
+            "key": "hover",
+            "label": "MOT_THST_HOVER после висения",
+            "unit": "",
+            "min": 0.2,
+            "max": 0.5,
+            "source": "`MOT_THST_HOVER` 0.2–0.5"
+          },
+          {
+            "key": "vibe_p95",
+            "label": "VIBE p95, худшая ось",
+            "unit": "м/с²",
+            "min": 0,
+            "max": 30
+          },
+          {
+            "key": "clip",
+            "label": "клиппинг (VIBE.Clip)",
+            "unit": "",
+            "min": 0,
+            "max": 0
+          }
+        ],
+        "3": [
+          {
+            "key": "v_err",
+            "label": "ошибка напряжения, худшая точка",
+            "unit": "В на банку",
+            "min": 0,
+            "max": 0.02,
+            "source": "ошибка < 0.02 В на банку"
+          },
+          {
+            "key": "mah_err",
+            "label": "расхождение мА·ч FC и зарядного",
+            "unit": "%",
+            "min": -5,
+            "max": 5
+          }
+        ]
+      }
     },
     {
       "id": "ap-osd-video",
@@ -832,7 +887,61 @@
       "id": "ap-payload",
       "quiz": true,
       "tasks": 5,
-      "lab": 4
+      "lab": 4,
+      "measure": {
+        "0": [
+          {
+            "key": "p1",
+            "label": "импульс, случай 1",
+            "unit": "мкс",
+            "min": 1099,
+            "max": 1101,
+            "source": "1100, 1754, 1427, 1572, 1900, 1500, 1900 мкс (±1)"
+          },
+          {
+            "key": "p2",
+            "label": "импульс, случай 2",
+            "unit": "мкс",
+            "min": 1753,
+            "max": 1755
+          },
+          {
+            "key": "p3",
+            "label": "импульс, случай 3",
+            "unit": "мкс",
+            "min": 1426,
+            "max": 1428
+          },
+          {
+            "key": "p4",
+            "label": "импульс, случай 4",
+            "unit": "мкс",
+            "min": 1571,
+            "max": 1573
+          },
+          {
+            "key": "p5",
+            "label": "импульс, случай 5",
+            "unit": "мкс",
+            "min": 1899,
+            "max": 1901
+          },
+          {
+            "key": "p6",
+            "label": "импульс, случай 6",
+            "unit": "мкс",
+            "min": 1499,
+            "max": 1501
+          },
+          {
+            "key": "p7",
+            "label": "импульс, случай 7",
+            "unit": "мкс",
+            "min": 1899,
+            "max": 1901
+          }
+        ]
+      }
     },
     {
       "id": "ap-plane-tuning",
@@ -1060,7 +1169,36 @@
       "id": "inav-setup-scratch",
       "quiz": true,
       "tasks": 4,
-      "lab": 4
+      "lab": 4,
+      "measure": {
+        "1": [
+          {
+            "key": "v_err_mv",
+            "label": "ошибка напряжения, худшая точка",
+            "unit": "мВ на банку",
+            "min": 0,
+            "max": 50,
+            "source": "ошибка напряжения меньше 50 мВ на банку"
+          },
+          {
+            "key": "mah_err",
+            "label": "расхождение мА·ч FC и зарядного",
+            "unit": "%",
+            "min": -5,
+            "max": 5
+          }
+        ],
+        "3": [
+          {
+            "key": "rth_dist",
+            "label": "расстояние посадки RTH от дома",
+            "unit": "м",
+            "min": 0,
+            "max": 5,
+            "source": "RTH со 100 м — не дальше 5 м от дома"
+          }
+        ]
+      }
     },
     {
       "id": "inav-sensors-extra",
@@ -1084,7 +1222,26 @@
       "id": "inav-setup-wing",
       "quiz": true,
       "tasks": 4,
-      "lab": 4
+      "lab": 4,
+      "measure": {
+        "2": [
+          {
+            "key": "v_err",
+            "label": "ошибка напряжения, худшая точка",
+            "unit": "В на банку",
+            "min": 0,
+            "max": 0.05,
+            "source": "напряжение < 0.05 В/банку"
+          },
+          {
+            "key": "mah_err",
+            "label": "расхождение мА·ч FC и зарядного",
+            "unit": "%",
+            "min": -5,
+            "max": 5
+          }
+        ]
+      }
     },
     {
       "id": "inav-osd-hd",
@@ -1150,13 +1307,68 @@
       "id": "px4-setup-scratch",
       "quiz": true,
       "tasks": 4,
-      "lab": 4
+      "lab": 4,
+      "measure": {
+        "0": [
+          {
+            "key": "hte_diff",
+            "label": "|HTE − 1/(T/W)|",
+            "unit": "",
+            "min": 0,
+            "max": 0.01,
+            "source": "HTE совпал с 1/(T/W) в пределах 0.01"
+          }
+        ],
+        "2": [
+          {
+            "key": "v_err",
+            "label": "ошибка напряжения, худшая точка",
+            "unit": "В на элемент",
+            "min": 0,
+            "max": 0.05,
+            "source": "ошибка напряжения < 0.05 В/эл"
+          },
+          {
+            "key": "mah_err",
+            "label": "расхождение мА·ч FC и зарядного",
+            "unit": "%",
+            "min": -5,
+            "max": 5
+          }
+        ]
+      }
     },
     {
       "id": "px4-safety-return",
       "quiz": true,
       "tasks": 4,
-      "lab": 4
+      "lab": 4,
+      "measure": {
+        "0": [
+          {
+            "key": "t_low",
+            "label": "время порога 1",
+            "unit": "с",
+            "min": 89,
+            "max": 91,
+            "source": "90, 234 и 270 с, допуск 1 с"
+          },
+          {
+            "key": "t_crit",
+            "label": "время порога 2",
+            "unit": "с",
+            "min": 233,
+            "max": 235
+          },
+          {
+            "key": "t_emerg",
+            "label": "время порога 3",
+            "unit": "с",
+            "min": 269,
+            "max": 271
+          }
+        ]
+      }
     },
     {
       "id": "px4-rc-tuning",
@@ -1168,7 +1380,68 @@
       "id": "px4-outputs-servos",
       "quiz": true,
       "tasks": 5,
-      "lab": 4
+      "lab": 4,
+      "measure": {
+        "1": [
+          {
+            "key": "u0",
+            "label": "импульс при u = 0",
+            "unit": "мкс",
+            "min": 1508,
+            "max": 1510,
+            "source": "u = 0 → 1509"
+          },
+          {
+            "key": "um1",
+            "label": "импульс при u = −1.0",
+            "unit": "мкс",
+            "min": 1083,
+            "max": 1085
+          },
+          {
+            "key": "up1",
+            "label": "импульс при u = +1.0",
+            "unit": "мкс",
+            "min": 1899,
+            "max": 1901
+          },
+          {
+            "key": "rev0",
+            "label": "с реверсом, u = 0",
+            "unit": "мкс",
+            "min": 1440,
+            "max": 1442
+          },
+          {
+            "key": "rev04",
+            "label": "с реверсом, u = +0.40",
+            "unit": "мкс",
+            "min": 1270,
+            "max": 1272
+          },
+          {
+            "key": "term",
+            "label": "termination",
+            "unit": "мкс",
+            "min": 1474,
+            "max": 1476
+          },
+          {
+            "key": "kill",
+            "label": "kill",
+            "unit": "мкс",
+            "min": 1499,
+            "max": 1501
+          },
+          {
+            "key": "cent",
+            "label": "с CENT",
+            "unit": "мкс",
+            "min": 1664,
+            "max": 1666
+          }
+        ]
+      }
     },
     {
       "id": "px4-architecture",
@@ -1198,7 +1471,26 @@
       "id": "px4-setup-vtol",
       "quiz": true,
       "tasks": 5,
-      "lab": 4
+      "lab": 4,
+      "measure": {
+        "0": [
+          {
+            "key": "v_s",
+            "label": "V_s",
+            "unit": "м/с",
+            "min": 8.93,
+            "max": 8.97,
+            "source": "V_s = 8.95 ± 0.02 м/с"
+          },
+          {
+            "key": "v_turn50",
+            "label": "минимальная скорость в вираже 50°",
+            "unit": "м/с",
+            "min": 14.32,
+            "max": 14.36
+          }
+        ]
+      }
     },
     {
       "id": "px4-control",
