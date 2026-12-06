@@ -89,6 +89,19 @@
       ],
       "answer": 1,
       "explain": "A mismatch means \"silence\"."
+    },
+    {
+      "q": "What is wrong in how the onboard computer connects?",
+      "kind": "apply",
+      "fragment": "# companion script on the same vehicle (autopilot: system 1, component 1)\nm = mavutil.mavlink_connection(\"udpin:0.0.0.0:14551\",\n                                source_system=1, source_component=1)",
+      "options": [
+        "The onboard computer must be a separate system, for example system 2, or commands will not arrive",
+        "UDP cannot be used on board, only a serial port works",
+        "It poses as the autopilot (1/1); it needs its own component, e.g. 191",
+        "source_system must be 255, like a ground station, or the autopilot will not accept commands"
+      ],
+      "answer": 2,
+      "explain": "system_id is the vehicle, component_id what is inside it: the autopilot is 1, the onboard computer a separate component of the same system (MAV_COMP_ID_ONBOARD_COMPUTER = 191). The pair 1/1 passes the script off as the autopilot, and the GCS and the router mix up the messages of two sources."
     }
   ]
 }

@@ -89,6 +89,19 @@
       ],
       "answer": 0,
       "explain": "Temperature drift of 0.005–0.05 °/s per °C: the board warming up shifts the bias."
+    },
+    {
+      "q": "Is the conclusion \"vibrations are fine\" right?",
+      "kind": "apply",
+      "fragment": "ArduPilot log, hover, VIBE message\nVibeX 12  VibeY 14  VibeZ 22  (m/s/s)\nClip 37 (count grows during punch-outs)\nnote: \"all axes below 30, vibrations are fine\"",
+      "options": [
+        "No: Clip > 0 means the accelerometer hits ±16 g",
+        "Yes: all axes are below 30 m/s², and Clip only shows the sensor overheating",
+        "Yes: Clip counts dropped log frames and has nothing to do with vibration",
+        "No: VibeZ must be lower than VibeX and VibeY, otherwise a prop is unbalanced"
+      ],
+      "answer": 0,
+      "explain": "Clip counts accelerometer saturations (±16 g); anything above 0 means that at those moments the IMU does not see the true acceleration and the EKF goes wrong, even if the average vibration is low. Look for shocks: loose wires, props, the FC mount."
     }
   ]
 }

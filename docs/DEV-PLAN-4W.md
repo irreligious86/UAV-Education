@@ -195,7 +195,7 @@ Slots 29–56, 10 Dec 19:20 to 17 Dec 13:20 UTC.
 | 43 | Mon 14 Dec 07:20 | [x] | Find-the-error and config-check items: Betaflight and INAV (broken `diff` fragments). |
 | 44 | Mon 14 Dec 13:20 | [x] | Find-the-error and config-check items: ArduPilot and PX4 (parameter files). |
 | 45 | Mon 14 Dec 19:20 | [x] | Find-the-error items: electronics and power (schematics, calculations). |
-| 46 | Tue 15 Dec 01:20 | [ ] | Find-the-error items: estimation, navigation and companion computer. |
+| 46 | Tue 15 Dec 01:20 | [x] | Find-the-error items: estimation, navigation and companion computer. |
 | 47 | Tue 15 Dec 07:20 | [ ] | Configuration checker: paste a `diff all` or parameter file and get it checked against the lesson criteria, for the four setup-from-scratch labs where this is technically possible. |
 | 48 | Tue 15 Dec 13:20 | [ ] | Tests for the configuration checker and an independent check with real configuration files. |
 | 49 | Tue 15 Dec 19:20 | [ ] | Final exams for each major direction (four firmware paths and the engineering path): composition, threshold, wiring into the exam page. |

@@ -100,6 +100,19 @@
       ],
       "answer": 0,
       "explain": "P⁻ = F·P·Fᵀ + Q puts p_v·Δt off the diagonal; K = P⁻·Hᵀ/S is the first column of P⁻ divided by S, so its speed component is not zero. Speed is observable from a series of heights."
+    },
+    {
+      "q": "Where is the mistake in this filter step?",
+      "kind": "apply",
+      "fragment": "One Kalman step, 1D position\nprediction: x- = 0 m, P- = 4 m^2\nmeasurement: z = 10 m, R = 1 m^2\nK = R / (P- + R) = 0.2\nx = x- + K (z - x-) = 2 m",
+      "options": [
+        "The innovation is x⁻ − z, so the estimate should be −2 m",
+        "R and P⁻ must be added with weights of 0.5, then K = 0.4 and x = 4 m",
+        "After the update x always equals z, so the estimate is 10 m",
+        "The gain is inverted: K = P⁻/(P⁻ + R) = 0.8, estimate 8 m"
+      ],
+      "answer": 3,
+      "explain": "K = P⁻ / (P⁻ + R): the more precise the measurement (smaller R), the more it is trusted. Here the prediction is uncertain (P⁻ = 4) and the measurement precise (R = 1), so K = 0.8 and x = 8 m, P = (1 − K)·P⁻ = 0.8 m². R/(P⁻+R) does the opposite and trusts the worse source."
     }
   ]
 }

@@ -111,6 +111,19 @@
       ],
       "answer": 0,
       "explain": "По даташиту UBX-20035208: 3 Гц для GPS + GAL + BDS B1I, 10 Гц для GPS + GAL; 25 Гц на четырёх созвездиях — это NEO-M9N."
+    },
+    {
+      "q": "HDOP 0.7 і 17 супутників, а арм у Loiter не проходить. Чому?",
+      "kind": "apply",
+      "fragment": "# ArduCopter .param, \"stricter GPS check before arming\"\nGPS_HDOP_GOOD,1.4\n# in the field: 3D fix, 17 satellites, HDOP 0.7\n# pre-arm keeps failing in Loiter",
+      "options": [
+        "17 супутників — забагато для одного приймача, і EKF відкидає рішення",
+        "HDOP 0.7 гірший за поріг 1.4, тому перевірка чесно не проходить",
+        "GPS_HDOP_GOOD — це HDOP × 100: 1.4 означає поріг 0.014",
+        "Поріг HDOP перевіряється лише в Auto, а в Loiter заважає щось інше"
+      ],
+      "answer": 2,
+      "explain": "GPS_HDOP_GOOD задається як HDOP × 100 (діапазон 100–900, за замовчуванням 140 = 1.4). Значення 1.4 вимагає HDOP ≤ 0.014, чого не буває, і арм у GPS-режимах не пройде ніколи. Менший HDOP — краща геометрія, 0.7 — відмінно."
     }
   ]
 }

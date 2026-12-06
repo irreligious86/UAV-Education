@@ -89,6 +89,19 @@
       ],
       "answer": 0,
       "explain": "8N1 is 10 bits per byte: 10 / 115200 ≈ 87 µs."
+    },
+    {
+      "q": "How long does the message really take, and where is the mistake?",
+      "kind": "apply",
+      "fragment": "Link budget for telemetry over UART, 8N1 at 115200 baud\nmessage: 32 bytes\ntime = 32 x 8 / 115200 = 2.2 ms",
+      "options": [
+        "8N1 spends 10 bits per byte (start and stop), so 32 × 10 / 115200 ≈ 2.8 ms",
+        "Baud is bytes per second, so the time is 32 / 115200 ≈ 0.28 ms",
+        "The calculation is right: start and stop bits do not affect the transfer rate",
+        "8N1 adds a parity bit, so it is 9 bits per byte and 2.5 ms"
+      ],
+      "answer": 0,
+      "explain": "UART 8N1: a start bit, 8 data bits, no parity, a stop bit: 10 bits per byte. 32 bytes at 115200 take 320 / 115200 ≈ 2.78 ms; counting 8 bits understates the time by 20 %. The \"N\" in 8N1 is exactly the absence of a parity bit."
     }
   ]
 }

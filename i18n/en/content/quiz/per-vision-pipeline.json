@@ -89,6 +89,19 @@
       ],
       "answer": 2,
       "explain": "25 + 8 + 6 + 60 + 1 + 1 + 5 = 106 ms; 57 % is inference. Detecting every other frame with the tracker on every frame halves the inference load, and a command still goes out on every frame: on frames without a detection the path is shorter (≈ 46 ms). But the age of the detection itself does not decrease; between detections the tracker only extrapolates. Undistort can be kept for the point only."
+    },
+    {
+      "q": "What is dangerous in this target-hold logic?",
+      "kind": "apply",
+      "fragment": "# follow loop, 10 Hz, GUIDED velocity setpoints\nif age <= 0.5:          # target fresh\n    send_vel(kp * n, kp * e)\nelif age <= 3.0:        # target lost briefly\n    pass                # keep the last setpoint\nelse:\n    set_mode(\"LOITER\")",
+      "options": [
+        "The 0.5 s threshold is too small: at 10 Hz the target is lost in almost every frame",
+        "When the target is lost nothing is sent, so the last velocity holds",
+        "Switching to LOITER after 3 s is forbidden in GUIDED, the vehicle must be disarmed first",
+        "kp must apply only to north, and east is taken without gain"
+      ],
+      "answer": 1,
+      "explain": "The course rule (follow_core.py): after the watchdog, an explicit zero velocity, never \"keep the last command\". Here the script goes silent when the target is lost, and the aircraft flies on at the last velocity for 3 s (longer if GUID_TIMEOUT is above 3 s), moving away from where the target vanished."
     }
   ]
 }
