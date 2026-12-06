@@ -60,9 +60,9 @@
   </header>
   <main class="gc-container site-main">
     <h1 class="gc-display">Configuration check</h1>
-    <p class="gc-muted">Paste a Betaflight diff all or an ArduPilot parameter file (.param): the page checks it against the criteria of the setup-from-scratch labs. The text is not sent anywhere: the check runs in the browser.</p>
+    <p class="gc-muted">Paste a Betaflight or INAV diff all, an ArduPilot (.param) or PX4 (.params) parameter file: the page checks it against the criteria of the setup-from-scratch labs. The text is not sent anywhere: the check runs in the browser.</p>
     <section class="gc-panel">
-      <label class="cc-label">Format <select data-cc-kind><option value="">detect</option><option value="betaflight">Betaflight diff all</option><option value="ardupilot">ArduPilot .param</option></select></label>
+      <label class="cc-label">Format <select data-cc-kind><option value="">detect</option><option value="betaflight">Betaflight diff all</option><option value="inav">INAV diff all</option><option value="ardupilot">ArduPilot .param</option><option value="px4">PX4 .params</option></select></label>
       <textarea class="cc-input" data-cc-input rows="14" spellcheck="false" placeholder="# diff all"></textarea>
       <div class="progress-actions"><gc-button data-cc-run>Check</gc-button></div>
       <p class="progress-headline" data-cc-summary aria-live="polite"></p>

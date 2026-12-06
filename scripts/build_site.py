@@ -1381,16 +1381,16 @@ def render_control() -> str:
                              f'\n  <script src="{base}{up()}assets/control-page.js" defer></script>')
 
 
-CONFIG_CHECK_LABS = {"bf-setup-scratch", "ap-setup-scratch"}   # labs the configuration checker has rules for
+CONFIG_CHECK_LABS = {"bf-setup-scratch", "inav-setup-scratch", "ap-setup-scratch", "px4-setup-scratch"}   # labs the configuration checker has rules for
 
 
 def render_config_check() -> str:
     """Configuration checker for the setup-from-scratch labs (plan slot 47, assets/config-check.js)."""
     base = "../"
     body = f"""    <h1 class="gc-display">{_("Проверка конфигурации")}</h1>
-    <p class="gc-muted">{_("Вставь diff all из Betaflight или файл параметров ArduPilot (.param): страница сверит его с критериями лабораторных «настройка с нуля». Текст никуда не отправляется — проверка идёт в браузере.")}</p>
+    <p class="gc-muted">{_("Вставь diff all из Betaflight или INAV, файл параметров ArduPilot (.param) или PX4 (.params): страница сверит его с критериями лабораторных «настройка с нуля». Текст никуда не отправляется — проверка идёт в браузере.")}</p>
     <section class="gc-panel">
-      <label class="cc-label">{_("Формат")} <select data-cc-kind><option value="">{_("определить сам")}</option><option value="betaflight">Betaflight diff all</option><option value="ardupilot">ArduPilot .param</option></select></label>
+      <label class="cc-label">{_("Формат")} <select data-cc-kind><option value="">{_("определить сам")}</option><option value="betaflight">Betaflight diff all</option><option value="inav">INAV diff all</option><option value="ardupilot">ArduPilot .param</option><option value="px4">PX4 .params</option></select></label>
       <textarea class="cc-input" data-cc-input rows="14" spellcheck="false" placeholder="# diff all"></textarea>
       <div class="progress-actions"><gc-button data-cc-run>{_("Проверить")}</gc-button></div>
       <p class="progress-headline" data-cc-summary aria-live="polite"></p>

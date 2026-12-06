@@ -94,3 +94,67 @@ test("ArduPilot: space-separated files and comments parse the same", () => {
   const spaced = "# Mission Planner export\n" + AP_GOOD.replace(/,/g, " ");
   assert.deepStrictEqual(ids(C.check(spaced)), []);
 });
+
+// INAV: the lab's step 11–12 block (inav-setup-scratch), with DShot as on hardware
+const INAV_GOOD = `# INAV/SITL 9.1.0
+aux 0 0 0 1700 2100
+aux 1 1 1 900 2100
+aux 2 11 1 1300 1700
+aux 3 10 1 1700 2100
+set motor_pwm_protocol = DSHOT300
+set failsafe_procedure = RTH
+set nav_rth_altitude = 3000
+set vbat_scale = 1132
+set current_meter_scale = 435
+set current_meter_offset = 104
+set nav_mc_hover_thr = 1380
+mmix 0  1.000 -1.000  1.000 -1.000
+mmix 1  1.000 -1.000 -1.000  1.000
+mmix 2  1.000  1.000  1.000  1.000
+mmix 3  1.000  1.000 -1.000 -1.000`;
+
+test("INAV: the lab's configuration passes", () => {
+  const r = C.check(INAV_GOOD);
+  assert.strictEqual(r.kind, "inav");
+  assert.deepStrictEqual(ids(r), []);
+});
+
+test("INAV: defaults and faults", () => {
+  assert.deepStrictEqual(ids(C.check(INAV_GOOD.replace("set failsafe_procedure = RTH\n", ""))), ["inav-fs"]);       // default LAND
+  assert.deepStrictEqual(ids(C.check(INAV_GOOD.replace("set motor_pwm_protocol = DSHOT300\n", ""))), ["inav-proto"]); // default ONESHOT125
+  assert.ok(ids(C.check(INAV_GOOD + "\nset nav_rth_alt_mode = CURRENT")).includes("inav-rth-current"));
+  assert.ok(ids(C.check(INAV_GOOD.replace("aux 3 10 1 1700 2100\n", ""))).includes("inav-mode-10"));
+  assert.ok(ids(C.check(INAV_GOOD.replace("aux 0 0 0 1700 2100", "aux 0 0 0 900 1300"))).includes("inav-arm-rest"));
+  assert.ok(ids(C.check(INAV_GOOD.replace("set vbat_scale = 1132\n", ""))).includes("inav-vbat"));
+  assert.ok(ids(C.check(INAV_GOOD.replace("mmix 3  1.000  1.000 -1.000 -1.000", ""))).includes("inav-mmix"));
+});
+
+const PX4_GOOD = `# Onboard parameters for Vehicle 1
+1\t1\tCA_ROTOR_COUNT\t4\t6
+1\t1\tPWM_MAIN_FUNC1\t101\t6
+1\t1\tPWM_MAIN_FUNC2\t102\t6
+1\t1\tPWM_MAIN_FUNC3\t103\t6
+1\t1\tPWM_MAIN_FUNC4\t104\t6
+1\t1\tNAV_RCL_ACT\t2\t6
+1\t1\tBAT1_N_CELLS\t6\t6
+1\t1\tCOM_LOW_BAT_ACT\t3\t6
+1\t1\tGF_ACTION\t2\t6
+1\t1\tGF_MAX_HOR_DIST\t150.000000000000000000\t9
+1\t1\tCBRK_SUPPLY_CHK\t0\t6`;
+
+test("PX4: a sane quad passes", () => {
+  const r = C.check(PX4_GOOD);
+  assert.strictEqual(r.kind, "px4");
+  assert.deepStrictEqual(ids(r), []);
+  assert.ok(r.results.some((x) => x.id === "px4-motors-ok"));
+});
+
+test("PX4: the find-the-error faults and safety switches", () => {
+  assert.ok(ids(C.check(PX4_GOOD.replace("NAV_RCL_ACT\t2", "NAV_RCL_ACT\t6"))).includes("px4-rcl-disarm"));
+  const twice = ids(C.check(PX4_GOOD.replace("PWM_MAIN_FUNC4\t104", "PWM_MAIN_FUNC4\t103")));
+  assert.ok(twice.includes("px4-motor-twice") && twice.includes("px4-motor-missing"));
+  assert.ok(ids(C.check(PX4_GOOD.replace("BAT1_N_CELLS\t6", "BAT1_N_CELLS\t0"))).includes("px4-cells"));
+  assert.ok(ids(C.check(PX4_GOOD.replace("GF_ACTION\t2", "GF_ACTION\t0"))).includes("px4-gf"));
+  assert.ok(ids(C.check(PX4_GOOD.replace("CBRK_SUPPLY_CHK\t0", "CBRK_SUPPLY_CHK\t894281"))).includes("px4-cbrk-supply"));
+  assert.ok(ids(C.check(PX4_GOOD.replace("COM_LOW_BAT_ACT\t3", "COM_LOW_BAT_ACT\t0"))).includes("px4-lowbat"));
+});

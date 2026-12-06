@@ -59,9 +59,9 @@
   </header>
   <main class="gc-container site-main">
     <h1 class="gc-display">Проверка конфигурации</h1>
-    <p class="gc-muted">Вставь diff all из Betaflight или файл параметров ArduPilot (.param): страница сверит его с критериями лабораторных «настройка с нуля». Текст никуда не отправляется — проверка идёт в браузере.</p>
+    <p class="gc-muted">Вставь diff all из Betaflight или INAV, файл параметров ArduPilot (.param) или PX4 (.params): страница сверит его с критериями лабораторных «настройка с нуля». Текст никуда не отправляется — проверка идёт в браузере.</p>
     <section class="gc-panel">
-      <label class="cc-label">Формат <select data-cc-kind><option value="">определить сам</option><option value="betaflight">Betaflight diff all</option><option value="ardupilot">ArduPilot .param</option></select></label>
+      <label class="cc-label">Формат <select data-cc-kind><option value="">определить сам</option><option value="betaflight">Betaflight diff all</option><option value="inav">INAV diff all</option><option value="ardupilot">ArduPilot .param</option><option value="px4">PX4 .params</option></select></label>
       <textarea class="cc-input" data-cc-input rows="14" spellcheck="false" placeholder="# diff all"></textarea>
       <div class="progress-actions"><gc-button data-cc-run>Проверить</gc-button></div>
       <p class="progress-headline" data-cc-summary aria-live="polite"></p>

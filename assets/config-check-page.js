@@ -10,7 +10,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     var text = document.querySelector("[data-cc-input]").value, kind = document.querySelector("[data-cc-kind]").value || null;
     var res = window.UAVConfigCheck.check(text, kind), box = document.querySelector("[data-cc-results]"), head = document.querySelector("[data-cc-summary]");
     box.innerHTML = "";
-    if (!res.kind) { head.textContent = T("Не удалось определить формат: вставь diff all Betaflight или файл параметров ArduPilot."); return; }
+    if (!res.kind) { head.textContent = T("Не удалось определить формат: вставь diff all Betaflight или INAV, .param ArduPilot или .params PX4."); return; }
     if (!res.results.length) { head.textContent = KIND[res.kind] + T(": для этого формата правил пока нет (в плане — INAV и PX4)."); return; }
     var n = { error: 0, warn: 0 };
     res.results.forEach(function (x) {

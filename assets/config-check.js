@@ -1,6 +1,6 @@
 /*
- * Configuration checker (plan slot 47): paste a Betaflight `diff all` or an ArduPilot parameter file and get it
- * checked against the criteria of the setup-from-scratch labs (bf-setup-scratch, ap-setup-scratch). Pure functions,
+ * Configuration checker (plan slot 47): paste a Betaflight or INAV `diff all`, an ArduPilot `.param` or a PX4 `.params` file and get it
+ * checked against the criteria of the setup-from-scratch labs (bf-, inav-, ap-, px4-setup-scratch). Pure functions,
  * unit-tested in tests/js/config-check.test.js; the page is pages/config-check.html (assets/config-check-page.js).
  *
  * Every rule names the lesson it comes from. A `diff` lists only values that differ from the defaults, so a missing
@@ -32,6 +32,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       else if ((m = /^feature\s+(-?)(\w+)$/.exec(l))) c.features[m[2].toUpperCase()] = m[1] !== "-";
       else if ((m = /^serial\s+(\w+)\s+(\d+)/.exec(l))) c.serial.push({ port: m[1], mask: +m[2] });
       else if ((m = /^resource\s+(\w+)\s+(\d+)\s+(\w+)$/.exec(l))) c.resource.push({ owner: m[1], index: +m[2], pin: m[3].toUpperCase() });
+      else if ((m = /^mmix\s+(\d+)\s+(-?[\d.]+)/.exec(l))) (c.mmix = c.mmix || []).push({ index: +m[1], throttle: +m[2] });
     });
     return c;
   }
@@ -127,14 +128,93 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     return out;
   }
 
+
+  // ------------------------------------------------------------------ INAV diff (inav-setup-scratch)
+  // defaults from INAV 9.1.0 fc/settings.yaml and sensors/battery.h; permanent mode ids from fc/fc_msp_box.c:
+  // ARM 0, ANGLE 1, NAV RTH 10, NAV POSHOLD 11
+  var INAV_DEFAULTS = { failsafe_procedure: "LAND", motor_pwm_protocol: "ONESHOT125", nav_rth_alt_mode: "AT_LEAST" };
+  function checkInav(text) {
+    var c = parseBf(text), out = [];
+    function r(level, id, tmpl, args, lesson) { out.push({ level: level, id: id, tmpl: tmpl, args: args, text: fill(tmpl, args), lesson: lesson }); }
+    function get(k) { return k in c.set ? c.set[k].toUpperCase() : (INAV_DEFAULTS[k] || null); }
+    var used = c.aux.filter(function (a) { return a.end > a.start; });
+    var arm = used.filter(function (a) { return a.mode === 0; });
+    if (!arm.length) r("error", "inav-arm-missing", "Нет режима ARM: строки aux с режимом 0 не найдены.", [], "inav-setup-scratch");
+    else if (arm.some(function (a) { return a.start <= 1000 && a.end >= 1000; }))
+      r("error", "inav-arm-rest", "Диапазон ARM включает 1000 мкс — положение, в котором тумблер стоит в покое: «выключено» означает «заармлено».", [], "bf-modes-osd");
+    else r("ok", "inav-arm", "ARM назначен на AUX{0} ({1}–{2} мкс).", [arm[0].ch + 1, arm[0].start, arm[0].end], "inav-setup-scratch");
+    [[1, "ANGLE"], [11, "NAV POSHOLD"], [10, "NAV RTH"]].forEach(function (m) {
+      if (!used.some(function (a) { return a.mode === m[0]; })) r("warn", "inav-mode-" + m[0], "Нет режима {0} (aux с режимом {1}): лабораторная назначает ARM, ANGLE, POSHOLD и RTH.", [m[1], m[0]], "inav-setup-scratch");
+    });
+    var fp = get("failsafe_procedure");
+    if (fp !== "RTH") r("warn", "inav-fs", "failsafe_procedure = {0}: лабораторная требует RTH.", [fp], "inav-setup-scratch");
+    else {
+      r("ok", "inav-fs-ok", "failsafe_procedure = RTH.", [], "inav-setup-scratch");
+      if (get("nav_rth_alt_mode") === "CURRENT") r("warn", "inav-rth-current", "nav_rth_alt_mode = CURRENT: возврат идёт на текущей высоте, nav_rth_altitude не используется.", [], "inav-missions");
+    }
+    var proto = get("motor_pwm_protocol");
+    if (/^(STANDARD|ONESHOT|MULTISHOT|BRUSHED)/.test(proto)) r("warn", "inav-proto", "motor_pwm_protocol = {0}: так бывает в SITL или по умолчанию; для BLHeli_S, BLHeli_32 и AM32 — DSHOT300.", [proto], "inav-setup-scratch");
+    if (!("vbat_scale" in c.set)) r("warn", "inav-vbat", "vbat_scale не менялся: напряжение не откалибровано по мультиметру.", [], "inav-setup-scratch");
+    if (!("current_meter_scale" in c.set)) r("info", "inav-current", "current_meter_scale не менялся (400 по умолчанию): мА·ч не сверены с зарядным.", [], "inav-setup-scratch");
+    if (c.mmix && c.mmix.length && c.mmix.length !== 4) r("warn", "inav-mmix", "Строк mmix: {0}; для Quad X лабораторной их четыре.", [c.mmix.length], "inav-setup-scratch");
+    if (!("nav_mc_hover_thr" in c.set)) r("info", "inav-hover", "nav_mc_hover_thr не менялся (1300): на железе его берут из лога висения.", [], "inav-setup-scratch");
+    var rx = c.serial.filter(function (s) { return s.mask & 64; });
+    if (rx.length > 1) r("error", "inav-rx-twice", "Функция Serial RX (64) стоит на нескольких портах: {0}.", [rx.map(function (s) { return s.port; }).join(", ")], "inav-setup-scratch");
+    return out;
+  }
+
+  // ------------------------------------------------------------------ PX4 .params (px4-setup-scratch)
+  // QGC export: "<vehicle> <component> NAME VALUE TYPE"; values from PX4 v1.18 parameter definitions
+  function parsePx4(text) {
+    var p = {};
+    text.split(/\r?\n/).forEach(function (raw) {
+      var m = /^\s*\d+\s+\d+\s+([A-Z][A-Z0-9_]+)\s+(-?[\d.]+(?:e[+-]?\d+)?)\s+\d+\s*$/i.exec(raw);
+      if (m) p[m[1].toUpperCase()] = Number(m[2]);
+    });
+    return p;
+  }
+  function checkPx4(text) {
+    var p = parsePx4(text), out = [];
+    function r(level, id, tmpl, args, lesson) { out.push({ level: level, id: id, tmpl: tmpl, args: args, text: fill(tmpl, args), lesson: lesson }); }
+    function has(k) { return Object.prototype.hasOwnProperty.call(p, k); }
+    if (has("NAV_RCL_ACT")) {
+      if (p.NAV_RCL_ACT === 6) r("error", "px4-rcl-disarm", "NAV_RCL_ACT = 6 (Disarm): при потере пульта в воздухе моторы выключатся.", [], "px4-safety-return");
+      else if (p.NAV_RCL_ACT === 7) r("warn", "px4-rcl-nofs", "NAV_RCL_ACT = 7: Hold без failsafe — в ручном режиме при потере пульта аппарат просто зависнет.", [], "px4-safety-return");
+      else r("ok", "px4-rcl-ok", "NAV_RCL_ACT = {0}.", [p.NAV_RCL_ACT], "px4-safety-return");
+    }
+    if (has("BAT1_N_CELLS") && p.BAT1_N_CELLS === 0) r("error", "px4-cells", "BAT1_N_CELLS = 0 (Unknown): заряд по напряжению не считается.", [], "px4-setup-scratch");
+    else if (has("BAT1_N_CELLS")) r("info", "px4-cells-info", "BAT1_N_CELLS = {0}: сверь с банками своей АКБ — при ошибке заряд держится около 100 %.", [p.BAT1_N_CELLS], "px4-setup-scratch");
+    if (has("COM_LOW_BAT_ACT") && p.COM_LOW_BAT_ACT === 0) r("warn", "px4-lowbat", "COM_LOW_BAT_ACT = 0: при разряде будет только предупреждение.", [], "px4-safety-return");
+    if (has("GF_ACTION") && p.GF_ACTION === 0 && (p.GF_MAX_HOR_DIST > 0 || p.GF_MAX_VER_DIST > 0))
+      r("warn", "px4-gf", "Пределы геозоны заданы, но GF_ACTION = 0 (None): при выходе за них ничего не произойдёт.", [], "px4-safety-return");
+    if (p.CBRK_SUPPLY_CHK === 894281) r("warn", "px4-cbrk-supply", "CBRK_SUPPLY_CHK = 894281: проверка питания перед армом отключена.", [], "px4-setup-scratch");
+    if (p.CBRK_USB_CHK === 197848) r("warn", "px4-cbrk-usb", "CBRK_USB_CHK = 197848: арм разрешён при подключённом USB.", [], "px4-setup-scratch");
+    var motors = {};
+    Object.keys(p).forEach(function (k) {
+      if (/_FUNC\d+$/.test(k) && p[k] >= 101 && p[k] <= 112) (motors[p[k]] = motors[p[k]] || []).push(k);
+    });
+    Object.keys(motors).forEach(function (f) {
+      if (motors[f].length > 1) r("error", "px4-motor-twice", "Функция Motor {0} ({1}) стоит на выходах {2}.", [f - 100, f, motors[f].join(", ")], "px4-outputs-servos");
+    });
+    if (has("CA_ROTOR_COUNT")) {
+      var miss = [];
+      for (var i = 1; i <= p.CA_ROTOR_COUNT; i++) if (!motors[100 + i]) miss.push("Motor " + i);
+      if (miss.length) r("error", "px4-motor-missing", "CA_ROTOR_COUNT = {0}, но не назначены: {1}.", [p.CA_ROTOR_COUNT, miss.join(", ")], "px4-outputs-servos");
+      else r("ok", "px4-motors-ok", "Все {0} моторов назначены на выходы.", [p.CA_ROTOR_COUNT], "px4-outputs-servos");
+    }
+    return out;
+  }
+
   function check(text, kind) {
     kind = kind || detect(text);
     if (kind === "betaflight") return { kind: kind, results: checkBf(text) };
     if (kind === "ardupilot") return { kind: kind, results: checkAp(text) };
+    if (kind === "inav") return { kind: kind, results: checkInav(text) };
+    if (kind === "px4") return { kind: kind, results: checkPx4(text) };
     return { kind: kind, results: [] };
   }
 
-  var api = { detect: detect, check: check, fill: fill, parseBf: parseBf, parseAp: parseAp };
+  var api = { detect: detect, check: check, fill: fill, parseBf: parseBf, parseAp: parseAp, parsePx4: parsePx4 };
   if (typeof window !== "undefined") window.UAVConfigCheck = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })();
