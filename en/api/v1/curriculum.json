@@ -569,7 +569,19 @@
               "Every motor: direction, smoothness, play recorded",
               "ESC firmware identified, bidirectional DShot support known",
               "DShot telemetry errors ≤ 1% with the battery connected"
-            ]
+            ],
+            "measure": {
+              "3": [
+                {
+                  "key": "dshot_err",
+                  "label": "ошибки DShot, худший мотор",
+                  "unit": "%",
+                  "min": 0,
+                  "max": 1,
+                  "source": "ошибки DShot-телеметрии не выше 1 % при подключённой батарее"
+                }
+              ]
+            }
           },
           "url": "m/f-motors-esc.html"
         },
@@ -762,7 +774,19 @@
               "The compatibility table is filled in for seven pairs; the ELRS version and receiver type are stated explicitly",
               "The mass with the battery, the time per battery, the number of batteries for the goal and the charger power are calculated and agree with the formulas within 2 %",
               "The total does not exceed the budget, or it says what was cut and why; prices have a date and a source"
-            ]
+            ],
+            "measure": {
+              "2": [
+                {
+                  "key": "max_diff",
+                  "label": "наибольшее расхождение с формулами",
+                  "unit": "%",
+                  "min": 0,
+                  "max": 2,
+                  "source": "расхождение не больше 2 %"
+                }
+              ]
+            }
           },
           "url": "m/f-starter-kit.html"
         },
@@ -788,7 +812,29 @@
               "The flight time for 300 mAh, 80 % and 5 A is calculated (2.9 min)",
               "Three mistakes are found in the training diff (motor_poles, force_battery_cell_count, swapped thresholds), each with its numeric consequence",
               "Hardware: cell resistance measured, rpm visible on the Motors tab, a fresh LiHV is detected as 1S without an alarm, failsafe checked without props"
-            ]
+            ],
+            "measure": {
+              "0": [
+                {
+                  "key": "diff_v",
+                  "label": "наибольшее расхождение со скриптом",
+                  "unit": "В",
+                  "min": 0,
+                  "max": 0.01,
+                  "source": "ручной расчёт = скрипт до 0.01 В"
+                }
+              ],
+              "1": [
+                {
+                  "key": "flight_min",
+                  "label": "время полёта при 5 А",
+                  "unit": "мин",
+                  "min": 2.85,
+                  "max": 2.95,
+                  "source": "для 5 А — 2.9 мин"
+                }
+              ]
+            }
           },
           "url": "m/f-micro-whoop.html"
         },
@@ -1151,7 +1197,26 @@
               "Motor order and direction match QUADX, channel table filled in, PWM ESCs calibrated",
               "Voltage error < 0.05 V per cell at two points, FC mAh within 5 % of the charger",
               "Stage 2 failsafe logged; Blackbox log of a 60-second hover and diff all from the real aircraft submitted"
-            ]
+            ],
+            "measure": {
+              "2": [
+                {
+                  "key": "v_err",
+                  "label": "ошибка напряжения, худшая точка",
+                  "unit": "В на банку",
+                  "min": 0,
+                  "max": 0.05,
+                  "source": "ошибка меньше 0.05 В на банку"
+                },
+                {
+                  "key": "mah_err",
+                  "label": "расхождение мА·ч FC и зарядного",
+                  "unit": "%",
+                  "min": -5,
+                  "max": 5
+                }
+              ]
+            }
           },
           "url": "m/bf-setup-scratch.html"
         },
@@ -2033,7 +2098,33 @@
               "Calculation: the --demo output matches the module — log A +1.03/+3.09/+2.95 %, the A–B comparison confirms motor 4 FL (CG 0.3 %), rejects motor 1 RR (12.3 %), log C −0.07 %",
               "Calculation: the explanation of why I_pitch is normal in log A with a 4 % CG offset matches the module's reference",
               "Hardware: on two logs of level flight all indices are ≤ 2 %, or every index > 5 % is explained by a swap test/inspection and is ≤ 2 % after the fix"
-            ]
+            ],
+            "measure": {
+              "0": [
+                {
+                  "key": "pct_158",
+                  "label": "876 при motorOutput 158,2047",
+                  "unit": "%",
+                  "min": 38.0,
+                  "max": 38.02,
+                  "source": "876 даёт 38.01, 41.42 и 48.22 %"
+                },
+                {
+                  "key": "pct_48",
+                  "label": "876 при motorOutput 48,2047",
+                  "unit": "%",
+                  "min": 41.41,
+                  "max": 41.43
+                },
+                {
+                  "key": "pct_lim80",
+                  "label": "876 при motor_output_limit 80",
+                  "unit": "%",
+                  "min": 48.21,
+                  "max": 48.23
+                }
+              ]
+            }
           },
           "url": "m/bf-motor-balance.html"
         },
@@ -2209,7 +2300,50 @@
               "Calculation: the --demo output matches the module — one pair p = 1.000; ABBA propwash −20.5 %, |Δ|/SE = 3.73, p = 0.016, accept B; blocks −3.1 %, p = 0.595; power at n = 4 and 5 — 67.2 and 92.5 %",
               "Calculation: the explanation of why the AAAAA BBBBB blocks lost the effect and ABBA did not matches the module's reference",
               "Hardware: a session of 5 + 5 ABBA flights with a log, all segments found in every flight, the verdict recorded with |Δ|/SE and p, the motors in B no hotter than in A"
-            ]
+            ],
+            "measure": {
+              "0": [
+                {
+                  "key": "p_n3",
+                  "label": "минимальное p при n = 3",
+                  "unit": "",
+                  "min": 0.0999,
+                  "max": 0.1001,
+                  "source": "p при n = 3, 4, 5 — 0.100, 0.0286, 0.0079"
+                },
+                {
+                  "key": "p_n4",
+                  "label": "минимальное p при n = 4",
+                  "unit": "",
+                  "min": 0.0285,
+                  "max": 0.0287
+                },
+                {
+                  "key": "p_n5",
+                  "label": "минимальное p при n = 5",
+                  "unit": "",
+                  "min": 0.0078,
+                  "max": 0.008
+                }
+              ],
+              "1": [
+                {
+                  "key": "dse",
+                  "label": "ABBA пропвош, |Δ|/SE",
+                  "unit": "",
+                  "min": 3.72,
+                  "max": 3.74,
+                  "source": "|Δ|/SE = 3.73, p = 0.016"
+                },
+                {
+                  "key": "p_abba",
+                  "label": "ABBA пропвош, p",
+                  "unit": "",
+                  "min": 0.015,
+                  "max": 0.017
+                }
+              ]
+            }
           },
           "url": "m/bf-tuning-method.html"
         },
@@ -2236,7 +2370,34 @@
               "It is explained why Actual 7/67/0 cannot be converted to Betaflight with an error below 20 °/s",
               "Hardware: rxrange set (end points 1000/2000 ± 2), rc_smoothing_info output for two packet rates within ±3 %",
               "Hardware: a blind comparison of three profiles on a switch done; Blackbox setpoint[0] and the pilot's notes submitted"
-            ]
+            ],
+            "measure": {
+              "2": [
+                {
+                  "key": "rx_low",
+                  "label": "нижний упор",
+                  "unit": "мкс",
+                  "min": 998,
+                  "max": 1002,
+                  "source": "упоры 1000/2000 ± 2"
+                },
+                {
+                  "key": "rx_high",
+                  "label": "верхний упор",
+                  "unit": "мкс",
+                  "min": 1998,
+                  "max": 2002
+                },
+                {
+                  "key": "rx_freq_dev",
+                  "label": "отклонение Detected Rx frequency, худший packet rate",
+                  "unit": "%",
+                  "min": -3,
+                  "max": 3,
+                  "source": "в пределах ±3 %"
+                }
+              ]
+            }
           },
           "url": "m/bf-rates-rc.html"
         },
@@ -2364,7 +2525,29 @@
               "The GPS UART baud rate is chosen from a load calculation (< 50 %); status shows connected, configured and the module version",
               "The cold start is timed; a 10-minute .ubx recording of your module is run through gps_lab.py (CEP50, R95, PDOP, v95)",
               "The “VTX off / power steps” table is filled in, the 45° tilt and the home point at arming are checked, diff all submitted"
-            ]
+            ],
+            "measure": {
+              "0": [
+                {
+                  "key": "dop_diff",
+                  "label": "расхождение DOP с NAV-DOP",
+                  "unit": "",
+                  "min": 0,
+                  "max": 0.03,
+                  "source": "DOP с NAV-DOP — до 0.03"
+                }
+              ],
+              "1": [
+                {
+                  "key": "uart_load",
+                  "label": "загрузка UART GPS",
+                  "unit": "%",
+                  "min": 0,
+                  "max": 49.9,
+                  "source": "UART ниже 50 %"
+                }
+              ]
+            }
           },
           "url": "m/bf-gps-setup.html"
         },
@@ -2391,7 +2574,29 @@
               "Model: the SERVO_TILT rate is calculated from the servo's spec sheet; the pulse at 10° and 20° tilt found",
               "Bench: timer show after save shows the servo on its own timer, the motors without errors, a 20 ms pulse and 1500 ± 5 µs",
               "Bench: the servo on a separate BEC with a common ground, stall current recorded, a 20° tilt compensated with an error ≤ 3°"
-            ]
+            ],
+            "measure": {
+              "2": [
+                {
+                  "key": "pulse_us",
+                  "label": "ширина импульса в центре",
+                  "unit": "мкс",
+                  "min": 1495,
+                  "max": 1505,
+                  "source": "период 20 мс и 1500 ± 5 мкс"
+                }
+              ],
+              "3": [
+                {
+                  "key": "tilt_err",
+                  "label": "ошибка компенсации наклона 20°",
+                  "unit": "°",
+                  "min": 0,
+                  "max": 3,
+                  "source": "компенсируется с ошибкой ≤ 3°"
+                }
+              ]
+            }
           },
           "url": "m/bf-servos-pwm.html"
         },

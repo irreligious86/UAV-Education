@@ -121,6 +121,24 @@ const OLD_DOC = { done: [], checks: [LAB(0), LAB(1), LAB(2), LAB(3)], quiz: { [M
     assert.deepStrictEqual(Object.keys(stored.evidence).sort(), ["f-physics:lab:0", "f-physics:lab:1", "f-physics:lab:2", "f-physics:lab:3", "f-power:lab:0"]);
     assert.strictEqual(stored.evidence["f-power:lab:0"].t, "ok record");
     ok(`${width}px: import drops unknown keys and malformed evidence`);
+
+    // a criterion with a measure spec (data/curriculum.json lab.measure): values outside the limits are kept but fail
+    await p.goto(`${BASE}/m/f-motors-esc.html`, { waitUntil: "networkidle" });
+    const mbox = '[data-rec-for="f-motors-esc:lab:3"]';
+    await p.waitForSelector(mbox);
+    await p.click(`${mbox} [data-rec-open]`);
+    assert.match(await p.textContent(`${mbox} .lab-rec__field`), /\(0 … 1\)/, "the form shows the limits");
+    await p.fill(`${mbox} input[data-rec-key="dshot_err"]`, "2.5");
+    await p.click(`${mbox} [data-rec-save]`);
+    await p.waitForFunction((b) => /✗/.test(document.querySelector(b + " [data-rec-state]").textContent), mbox);
+    assert.match(await p.textContent(`${mbox} [data-rec-state]`), /= 2\.5/);
+    await p.fill(`${mbox} input[data-rec-key="dshot_err"]`, "0.4");
+    await p.click(`${mbox} [data-rec-save]`);
+    await p.waitForFunction((b) => /✎/.test(document.querySelector(b + " [data-rec-state]").textContent), mbox);
+    await p.fill(`${mbox} input[data-rec-key="dshot_err"]`, "");
+    await p.click(`${mbox} [data-rec-save]`);
+    await p.waitForFunction((b) => /числами/.test(document.querySelector(b + " [data-rec-msg]").textContent), mbox);
+    ok(`${width}px: value limits: 2.5 % fails (✗, value shown), 0.4 % passes (✎), an empty value is refused`);
     await ctx.close();
   }
 

@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-06T02:13:21+00:00",
- "head": "e22ecab8",
+ "generated_at": "2026-12-06T03:12:37+00:00",
+ "head": "c95e80ff",
  "totals": {
   "day": "2026-12-06",
   "date": "2026-12-06T23:59:59Z",
-  "commits": 2,
+  "commits": 3,
   "modules_added": 0,
   "modules_touched": 0,
   "content_lines_added": 0,
@@ -15,7 +15,7 @@
   "modules_total": 176,
   "words_total": 758443,
   "diagrams_total": 383,
-  "commits_total": 486,
+  "commits_total": 487,
   "fc_errors_total": 239,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -354,7 +354,7 @@
   {
    "day": "2026-12-06",
    "date": "2026-12-06T23:59:59Z",
-   "commits": 2,
+   "commits": 3,
    "modules_added": 0,
    "modules_touched": 0,
    "content_lines_added": 0,
@@ -2483,7 +2483,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "betaflight",
    "modules": [
     "bf-cli-automation",
     "bf-failsafe",
@@ -2929,7 +2929,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "betaflight",
    "modules": [
     "bf-filters",
     "link-elrs"
@@ -3120,7 +3120,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 6,
-   "section": "electronics",
+   "section": "tools",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -5164,7 +5164,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "companion",
+   "section": "link",
    "modules": [
     "link-telemetry-radios",
     "mav-multi-vehicle"
@@ -5508,7 +5508,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "betaflight",
    "modules": [
     "bf-blackbox",
     "bf-pid",
@@ -5598,7 +5598,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "betaflight",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -5624,7 +5624,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "px4",
    "modules": [
     "ap-logs",
     "data-python",
@@ -5650,7 +5650,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "px4",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -5702,7 +5702,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "px4",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -5782,7 +5782,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "ardupilot",
    "modules": [
     "ap-companion",
     "ap-ekf",
@@ -6727,7 +6727,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "foundation",
+   "section": "px4",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -7577,7 +7577,7 @@
    "diagram_scripts": 6,
    "task_banks": 6,
    "quiz_banks": 6,
-   "section": "companion",
+   "section": "estimation",
    "modules": [
     "comp-jetson-nano",
     "nav-indoor",
@@ -8052,7 +8052,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "betaflight",
    "modules": [
     "ap-intro",
     "bf-intro",
@@ -9062,7 +9062,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "link",
    "modules": [
     "el-wiring",
     "est-sensors",
@@ -9677,7 +9677,7 @@
    "diagram_scripts": 2,
    "task_banks": 2,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "betaflight",
    "modules": [
     "bf-custom",
     "link-elrs"
@@ -10171,7 +10171,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "ardupilot",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -10196,7 +10196,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 3,
-   "section": "companion",
+   "section": "estimation",
    "modules": [
     "est-gnss",
     "per-visual-nav",
@@ -15354,6 +15354,27 @@
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "i18n"
+  },
+  {
+   "sha": "c95e80ff",
+   "date": "2026-12-06T02:13:31+00:00",
+   "day": "2026-12-06",
+   "subject": "Slot 41: end-to-end and store tests for the progress statuses; re-import of the same file works",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "infra"
   }
  ]
 }

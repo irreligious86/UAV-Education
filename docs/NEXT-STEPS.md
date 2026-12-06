@@ -27,12 +27,12 @@ a finished step is still ticked there.
 
 | # | Step | From | Why now |
 |---|---|---|---|
-| 1 | First measure specs: value limits for criteria whose lesson states numeric pass criteria (start with foundation and Betaflight), plus the build check that every spec names an existing criterion and a limit found in the lesson | slot 40 follow-up | the forms already take values; without specs every record is text |
-| 2 | Slot 42: block control tests, specification | slot 42 | |
-| 3 | Slot 43: find-the-error and config-check items, Betaflight and INAV | slot 43 | |
-| 4 | Slot 44: find-the-error and config-check items, ArduPilot and PX4 (parameter files) | slot 44 | |
-| 5 | Slot 45: find-the-error items, electronics and power (schematics, calculations) | slot 45 | |
-| 6 | Slot 46: find-the-error items, estimation, navigation and companion computer | slot 46 | |
+| 1 | Slot 42: block control tests, specification | slot 42 | |
+| 2 | Slot 43: find-the-error and config-check items, Betaflight and INAV | slot 43 | |
+| 3 | Slot 44: find-the-error and config-check items, ArduPilot and PX4 (parameter files) | slot 44 | |
+| 4 | Slot 45: find-the-error items, electronics and power (schematics, calculations) | slot 45 | |
+| 5 | Slot 46: find-the-error items, estimation, navigation and companion computer | slot 46 | |
+| 6 | Measure specs, second batch: ArduPilot, PX4, INAV and link criteria with numeric pass criteria (same `source` rule) | measure specs | 13 of 239 numeric criteria have limits |
 
 Then: slot 47 onward; the ROS 2 square nodes' field mode against SITL inside the course Docker image (needs DDS and SITL in one job; the FSM and source guards are tested in CI); Liu 2018 and Tattu sources, and four links (OpenCV calib3d 5.x → 4.x, QGC video settings Stable_V5.0 → master, FETtec spike-absorber article, WMO 35713 → community.wmo.int/volume-i1) when Alex can answer fetch prompts: each replacement must be opened before it goes in.
 
@@ -51,6 +51,7 @@ Then: slot 47 onward; the ROS 2 square nodes' field mode against SITL inside the
 
 | When (UTC) | After | Change and reason |
 |---|---|---|
+| 2026-12-06 03:40 | first measure specs | 13 criteria in 9 foundation and Betaflight modules now take values checked against limits the lesson states (`lab.measure` in `data/curriculum.json`); `scripts/check_measure.py` in publish and CI requires an existing criterion, sane fields and a `source` sentence found verbatim in the lesson (mutation-tested). The form shows the limits and the failing value. statuses e2e: 14 checks. Second batch queued after the control-test slots so week-2 work keeps its pace. |
 | 2026-12-06 02:35 | slot 41 (status tests) | `tests/e2e/statuses.e2e.js` (12 checks, in CI): migration of an old document, records to ЗАЧТЁН at 1280 and 400 px, grader precedence, delete drops credit, export/reset/import, cleaned hand-edited import, server round trip after logout/login; `tests/js/store.test.js` for the store. Found and fixed: importing the same file twice did nothing (the file input kept its value). Slot 41 ticked; measure specs next. |
 | 2026-12-06 01:40 | slot 40 part 2 (UI) | Lesson pages: a record form under every lab criterion (text, or values when a spec exists) and its state (✎, ⚙, ✗); labels ИЗУЧЕН / ВЫПОЛНЕН / ПРОВЕРЕН / ЗАЧТЁН on badges, progress and admin tables; group and admin counts are credited modules; import goes through the same cleaning as sync; one-time note for students with old ticks. Accounts e2e fixture now credits bob with records. Slot 40 ticked. Measure specs are the missing piece: next after the tests. |
 | 2026-12-06 00:30 | slot 40 part 1 (data layer) | `evidence` in the store (with migration from imported grader marks), `norm()`/`merge()` (grader beats record, newer record beats older), four computed levels in `grading.js` (old status and score untouched, so the UI does not change yet), admin table passes evidence, migration 0010 (shape check, 512 KB cap) with Supabase tests; unit 42, DB 182, e2e green. The client works with or without 0010 on the server (the old check allows the new key). Part 2 (UI) next. |
@@ -62,4 +63,3 @@ Then: slot 47 onward; the ROS 2 square nodes' field mode against SITL inside the
 | 2026-12-05 19:50 | A-090 part A | 63 multi-stage cards checked: 38 with findings, 56 fixed (34 missing stage safety rules, 22 missing hardware acceptance), 25 clean. The pattern is common (60 %), so part B covers the remaining 63 before anything builds on the cards. |
 | 2026-12-05 18:40 | slot 38 (spot check of lab cards) | 15 random cards: 10 of 30 clean, 16 fixed (5 high); no wrong numbers or stage labels, but multi-stage labs lost the other stages' safety rules and the hardware acceptance (A-089). Targeted re-check of all multi-stage labs first (A-090). Slot 38 ticked. |
 | 2026-12-05 17:40 | plan slots 30–37 (lab cards for every section) and the first half of slot 38 (validator to error) | 34 cards for electronics, design, estimation, tools and math; every one of the 176 lessons now has a lab card in Russian and English. `check_labs.py` checks both languages and fails the build (CI too) on a missing or incomplete card. el-battery-packs and tools-overview join the slot 37 row. |
-| 2026-12-05 16:40 | slot 35 (companion lab cards) | 30 cards, numbers checked; 142/176. emb-basics, per-tracking (inline self-check) and comp-intro (no step headings) join the slot 37 row. Last section group next, then the lab check becomes an error. |

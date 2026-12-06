@@ -76,8 +76,10 @@ Stored next to the criteria in `data/curriculum.json`, keyed by criterion index 
 ```
 
 - Limits come from the lesson's own pass criteria (the lab card and the self-check line); `build_site.py` copies the
-  specs into `api/v1/grading.json` and a check fails the build when a spec names a criterion index that does not
-  exist or a limit that does not appear in the lesson's practice section.
+  specs into `api/v1/grading.json`. `scripts/check_measure.py` (publish and CI) fails the build when a spec names a
+  criterion that does not exist, has malformed fields, or has no `source` fragment found word for word in the lesson
+  (each spec carries one: the sentence that states the limit).
+- First batch (6 December 2026): 13 criteria in 9 foundation and Betaflight modules, 21 fields.
 - `rule` is optional, a tiny expression over the entered keys (arithmetic, `abs`, comparisons, `and`); evaluated by
   a fixed parser in `grading.js`, never `eval`.
 - Specs are written gradually: first the 239 criteria that mention a number, starting with the sections the course

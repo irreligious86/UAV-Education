@@ -162,6 +162,11 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       var tag = box.querySelector("[data-rec-state]"), e = G.state.evidence[id];
       tag.hidden = !st;
       if (st) { tag.textContent = st[0] + T(st[1]); tag.setAttribute("data-state", st[2]); }
+      var bad = (kind === "failing" && s.spec) ? s.spec.filter(function (f) {
+        var x = e && e.v ? e.v[f.key] : undefined;
+        return typeof x === "number" && (x < f.min || x > f.max);
+      }).map(function (f) { return T(f.label || f.key) + " = " + e.v[f.key]; }) : [];
+      if (bad.length) tag.textContent += ": " + bad.join("; ");
       box.querySelector("[data-rec-open]").hidden = kind === "graded";
       var ta = box.querySelector("textarea"), del = box.querySelector("[data-rec-del]");
       if (ta && !box.hasAttribute("data-rec-dirty")) ta.value = e && e.src === "record" && e.t ? e.t : "";
@@ -181,7 +186,8 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       box.className = "lab-rec"; box.setAttribute("data-rec-for", id);
       var fields = "";
       (s.spec || []).forEach(function (f) {
-        fields += '<label class="lab-rec__field"><span>' + T(f.label || f.key) + (f.unit ? ", " + f.unit : "") + '</span>' +
+        fields += '<label class="lab-rec__field"><span>' + T(f.label || f.key) + (f.unit ? ", " + T(f.unit) : "") +
+          ' <span class="gc-muted">(' + f.min + " … " + f.max + ')</span></span>' +
           '<input type="number" step="any" inputmode="decimal" data-rec-key="' + f.key + '"></label>';
       });
       box.innerHTML = '<span class="gc-tag" data-rec-state hidden></span> ' +

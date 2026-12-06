@@ -39,7 +39,19 @@
       "id": "f-motors-esc",
       "quiz": true,
       "tasks": 2,
-      "lab": 4
+      "lab": 4,
+      "measure": {
+        "3": [
+          {
+            "key": "dshot_err",
+            "label": "ошибки DShot, худший мотор",
+            "unit": "%",
+            "min": 0,
+            "max": 1,
+            "source": "ошибки DShot-телеметрии не выше 1 % при подключённой батарее"
+          }
+        ]
+      }
     },
     {
       "id": "f-aero-props",
@@ -87,13 +99,47 @@
       "id": "f-starter-kit",
       "quiz": true,
       "tasks": 3,
-      "lab": 4
+      "lab": 4,
+      "measure": {
+        "2": [
+          {
+            "key": "max_diff",
+            "label": "наибольшее расхождение с формулами",
+            "unit": "%",
+            "min": 0,
+            "max": 2,
+            "source": "расхождение не больше 2 %"
+          }
+        ]
+      }
     },
     {
       "id": "f-micro-whoop",
       "quiz": true,
       "tasks": 3,
-      "lab": 4
+      "lab": 4,
+      "measure": {
+        "0": [
+          {
+            "key": "diff_v",
+            "label": "наибольшее расхождение со скриптом",
+            "unit": "В",
+            "min": 0,
+            "max": 0.01,
+            "source": "ручной расчёт = скрипт до 0.01 В"
+          }
+        ],
+        "1": [
+          {
+            "key": "flight_min",
+            "label": "время полёта при 5 А",
+            "unit": "мин",
+            "min": 2.85,
+            "max": 2.95,
+            "source": "для 5 А — 2.9 мин"
+          }
+        ]
+      }
     },
     {
       "id": "eng-method-101",
@@ -171,7 +217,26 @@
       "id": "bf-setup-scratch",
       "quiz": true,
       "tasks": 4,
-      "lab": 4
+      "lab": 4,
+      "measure": {
+        "2": [
+          {
+            "key": "v_err",
+            "label": "ошибка напряжения, худшая точка",
+            "unit": "В на банку",
+            "min": 0,
+            "max": 0.05,
+            "source": "ошибка меньше 0.05 В на банку"
+          },
+          {
+            "key": "mah_err",
+            "label": "расхождение мА·ч FC и зарядного",
+            "unit": "%",
+            "min": -5,
+            "max": 5
+          }
+        ]
+      }
     },
     {
       "id": "bf-arming-safety",
@@ -345,7 +410,33 @@
       "id": "bf-motor-balance",
       "quiz": true,
       "tasks": 4,
-      "lab": 4
+      "lab": 4,
+      "measure": {
+        "0": [
+          {
+            "key": "pct_158",
+            "label": "876 при motorOutput 158,2047",
+            "unit": "%",
+            "min": 38.0,
+            "max": 38.02,
+            "source": "876 даёт 38.01, 41.42 и 48.22 %"
+          },
+          {
+            "key": "pct_48",
+            "label": "876 при motorOutput 48,2047",
+            "unit": "%",
+            "min": 41.41,
+            "max": 41.43
+          },
+          {
+            "key": "pct_lim80",
+            "label": "876 при motor_output_limit 80",
+            "unit": "%",
+            "min": 48.21,
+            "max": 48.23
+          }
+        ]
+      }
     },
     {
       "id": "bf-filters",
@@ -387,13 +478,83 @@
       "id": "bf-tuning-method",
       "quiz": true,
       "tasks": 3,
-      "lab": 4
+      "lab": 4,
+      "measure": {
+        "0": [
+          {
+            "key": "p_n3",
+            "label": "минимальное p при n = 3",
+            "unit": "",
+            "min": 0.0999,
+            "max": 0.1001,
+            "source": "p при n = 3, 4, 5 — 0.100, 0.0286, 0.0079"
+          },
+          {
+            "key": "p_n4",
+            "label": "минимальное p при n = 4",
+            "unit": "",
+            "min": 0.0285,
+            "max": 0.0287
+          },
+          {
+            "key": "p_n5",
+            "label": "минимальное p при n = 5",
+            "unit": "",
+            "min": 0.0078,
+            "max": 0.008
+          }
+        ],
+        "1": [
+          {
+            "key": "dse",
+            "label": "ABBA пропвош, |Δ|/SE",
+            "unit": "",
+            "min": 3.72,
+            "max": 3.74,
+            "source": "|Δ|/SE = 3.73, p = 0.016"
+          },
+          {
+            "key": "p_abba",
+            "label": "ABBA пропвош, p",
+            "unit": "",
+            "min": 0.015,
+            "max": 0.017
+          }
+        ]
+      }
     },
     {
       "id": "bf-rates-rc",
       "quiz": true,
       "tasks": 6,
-      "lab": 4
+      "lab": 4,
+      "measure": {
+        "2": [
+          {
+            "key": "rx_low",
+            "label": "нижний упор",
+            "unit": "мкс",
+            "min": 998,
+            "max": 1002,
+            "source": "упоры 1000/2000 ± 2"
+          },
+          {
+            "key": "rx_high",
+            "label": "верхний упор",
+            "unit": "мкс",
+            "min": 1998,
+            "max": 2002
+          },
+          {
+            "key": "rx_freq_dev",
+            "label": "отклонение Detected Rx frequency, худший packet rate",
+            "unit": "%",
+            "min": -3,
+            "max": 3,
+            "source": "в пределах ±3 %"
+          }
+        ]
+      }
     },
     {
       "id": "bf-adjustments",
@@ -423,13 +584,57 @@
       "id": "bf-gps-setup",
       "quiz": true,
       "tasks": 3,
-      "lab": 4
+      "lab": 4,
+      "measure": {
+        "0": [
+          {
+            "key": "dop_diff",
+            "label": "расхождение DOP с NAV-DOP",
+            "unit": "",
+            "min": 0,
+            "max": 0.03,
+            "source": "DOP с NAV-DOP — до 0.03"
+          }
+        ],
+        "1": [
+          {
+            "key": "uart_load",
+            "label": "загрузка UART GPS",
+            "unit": "%",
+            "min": 0,
+            "max": 49.9,
+            "source": "UART ниже 50 %"
+          }
+        ]
+      }
     },
     {
       "id": "bf-servos-pwm",
       "quiz": true,
       "tasks": 4,
-      "lab": 4
+      "lab": 4,
+      "measure": {
+        "2": [
+          {
+            "key": "pulse_us",
+            "label": "ширина импульса в центре",
+            "unit": "мкс",
+            "min": 1495,
+            "max": 1505,
+            "source": "период 20 мс и 1500 ± 5 мкс"
+          }
+        ],
+        "3": [
+          {
+            "key": "tilt_err",
+            "label": "ошибка компенсации наклона 20°",
+            "unit": "°",
+            "min": 0,
+            "max": 3,
+            "source": "компенсируется с ошибкой ≤ 3°"
+          }
+        ]
+      }
     },
     {
       "id": "bf-led-buzzer",
