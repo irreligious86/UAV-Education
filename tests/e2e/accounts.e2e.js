@@ -51,7 +51,10 @@ const LOCAL = "uav-student:progress:v1";
     { id: "u-boss", email: "boss@example.org", username: "boss", password: "superpassword1", role: "superadmin", created_at: "2026-11-01T00:00:00Z" },
     { id: "u-adam", email: "adam@example.org", username: "adam", password: "adminpassword1", role: "admin", created_at: "2026-11-01T00:00:00Z" },
     { id: "u-bob", email: "bob@example.org", username: "bob", password: "studentpass1", role: "student", created_at: "2026-11-02T00:00:00Z" }
-  ], { "u-bob": { done: ["f-physics"], quiz: { "f-physics": { correct: 8, total: 8, ts: 1 } }, checks: ["f-physics:lab:0", "f-physics:lab:1", "f-physics:lab:2", "f-physics:lab:3"], tasks: { "f-physics": { t1: true, t2: true } } } }));
+  ], { "u-bob": { done: ["f-physics"], quiz: { "f-physics": { correct: 8, total: 8, ts: 1 } }, checks: ["f-physics:lab:0", "f-physics:lab:1", "f-physics:lab:2", "f-physics:lab:3"], tasks: { "f-physics": { t1: true, t2: true } },
+    // credit needs evidence per criterion, not ticks alone (docs/PROGRESS-STATUSES.md)
+    evidence: { "f-physics:lab:0": { src: "record", t: "650 g, 4 x 1200 g", ts: 1 }, "f-physics:lab:1": { src: "record", t: "T/W 7.4 in the log book", ts: 1 },
+                "f-physics:lab:2": { src: "record", t: "hover 14 %, 1/(T/W) 13.5 %", ts: 1 }, "f-physics:lab:3": { src: "record", t: "all four motors as in the diagram", ts: 1 } } } }));
   // anonymous study before registering
   await p.evaluate((k) => localStorage.setItem(k, JSON.stringify({ done: ["f-mechanics"], quiz: { "f-mechanics": { correct: 7, total: 8, ts: 2 } } })), LOCAL);
   assert.ok(await p.isVisible("#nav-account"));

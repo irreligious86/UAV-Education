@@ -49,8 +49,11 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       var g = grades[tr.getAttribute("data-row")];
       if (!g) return;
       tr.querySelector('[data-cell="quiz"]').textContent = (g.hasQuiz ? (g.quizPct === null ? "—" : g.quizPct + "%") : T("нет")) + (g.tasksTotal ? T(" · з. ") + g.tasksDone + "/" + g.tasksTotal : "");
-      var v = verified[g.id] || 0;
-      tr.querySelector('[data-cell="lab"]').textContent = g.labTotal ? g.labDone + "/" + g.labTotal + (v ? " · ⚙" + v : "") : T("нет");
+      var e = g.evidence || {}, parts = [];
+      if (e.recorded) parts.push("✎" + e.recorded);
+      if (e.graded) parts.push("⚙" + e.graded);
+      if (e.failing) parts.push("✗" + e.failing);
+      tr.querySelector('[data-cell="lab"]').textContent = g.labTotal ? g.labDone + "/" + g.labTotal + (parts.length ? " · " + parts.join(" ") : "") : T("нет");
       tr.querySelector('[data-cell="score"]').textContent = g.score;
       var st = tr.querySelector('[data-cell="status"]');
       var label = G.statusLabel(g);
@@ -59,7 +62,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     document.querySelectorAll("[data-group-summary]").forEach(function (el) {
       var ids = el.getAttribute("data-group-summary").split(",").filter(Boolean);
       var gg = G.groupGrade(ids, grades);
-      el.textContent = T("Освоено ") + gg.passed + T(" из ") + gg.total + T(" · средний балл ") + gg.score + (gg.allPassed ? T(" · ✓ всё освоено") : "");
+      el.textContent = T("Зачтено ") + gg.passed + T(" из ") + gg.total + T(" · средний балл ") + gg.score + (gg.allPassed ? T(" · ✓ всё зачтено") : "");
     });
     document.querySelectorAll("[data-progress-of]").forEach(function (bar) {
       var ids = bar.getAttribute("data-progress-of").split(",").filter(Boolean);
@@ -86,6 +89,17 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
 
   document.addEventListener("DOMContentLoaded", function () {
     refresh();
+    // one-time note about the new statuses (docs/PROGRESS-STATUSES.md), only for someone who already has progress
+    var note = document.querySelector("[data-status-note]"), NOTE = "uav-student:status-note-seen";
+    if (note) {
+      var seen = true, had = false;
+      try { seen = localStorage.getItem(NOTE) === "1"; had = /"checks":\["/.test(localStorage.getItem("uav-student:progress:v1") || ""); } catch (e) { /* storage off */ }
+      note.hidden = seen || !had;
+      var close = note.querySelector("[data-status-note-close]");
+      if (close) close.addEventListener("click", function () {
+        note.hidden = true; try { localStorage.setItem(NOTE, "1"); } catch (e) { /* storage off */ }
+      });
+    }
     var exp = document.querySelector("[data-export]");
     if (exp) exp.addEventListener("click", function () {
       var raw = "{}";
@@ -99,7 +113,9 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       var f = imp.files[0]; if (!f) return;
       f.text().then(function (txt) {
         var data = JSON.parse(txt);
-        if (!data || typeof data !== "object") throw new Error("bad");
+        if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("bad");
+        // the same cleaning as the account sync: unknown keys dropped, grader marks become evidence
+        if (window.UAVAccount && window.UAVAccount.merge) data = window.UAVAccount.merge(data, {});
         try { window.localStorage.setItem("uav-student:progress:v1", JSON.stringify(data)); } catch (e) {}
         return refresh();
       }).catch(function () { alert(T("Не удалось прочитать файл прогресса.")); });

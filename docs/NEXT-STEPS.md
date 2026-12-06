@@ -27,8 +27,8 @@ a finished step is still ticked there.
 
 | # | Step | From | Why now |
 |---|---|---|---|
-| 1 | Slot 40, part 2: record forms on lesson pages, labels and counts on badges, progress and admin tables, the one-time note; first measure specs | slot 40 | the data layer is in (part 1); also: import through `norm()`, one-time note |
-| 2 | Slot 41: tests for the statuses (e2e, migration, export/import) | slot 41 | |
+| 1 | Slot 41: tests for the statuses (e2e, migration, export/import) | slot 41 | |
+| 2 | First measure specs: value limits for criteria whose lesson states numeric pass criteria (start with foundation and Betaflight), plus the build check that every spec names an existing criterion and a limit found in the lesson | slot 40 follow-up | the forms already take values; without specs every record is text |
 | 3 | Slot 42: block control tests, specification | slot 42 | |
 | 4 | Slot 43: find-the-error and config-check items, Betaflight and INAV | slot 43 | |
 | 5 | Slot 44: find-the-error and config-check items, ArduPilot and PX4 (parameter files) | slot 44 | |
@@ -51,6 +51,7 @@ Then: slot 46 onward; the ROS 2 square nodes' field mode against SITL inside the
 
 | When (UTC) | After | Change and reason |
 |---|---|---|
+| 2026-12-06 01:40 | slot 40 part 2 (UI) | Lesson pages: a record form under every lab criterion (text, or values when a spec exists) and its state (✎, ⚙, ✗); labels ИЗУЧЕН / ВЫПОЛНЕН / ПРОВЕРЕН / ЗАЧТЁН on badges, progress and admin tables; group and admin counts are credited modules; import goes through the same cleaning as sync; one-time note for students with old ticks. Accounts e2e fixture now credits bob with records. Slot 40 ticked. Measure specs are the missing piece: next after the tests. |
 | 2026-12-06 00:30 | slot 40 part 1 (data layer) | `evidence` in the store (with migration from imported grader marks), `norm()`/`merge()` (grader beats record, newer record beats older), four computed levels in `grading.js` (old status and score untouched, so the UI does not change yet), admin table passes evidence, migration 0010 (shape check, 512 KB cap) with Supabase tests; unit 42, DB 182, e2e green. The client works with or without 0010 on the server (the old check allows the new key). Part 2 (UI) next. |
 | 2026-12-05 23:30 | slot 39 (statuses design) | `docs/PROGRESS-STATUSES.md`: four computed statuses (studied, performed, verified, credited); per-criterion evidence (tick, record, grader) in a new `evidence` key; measure specs keyed by criterion index; migration 0010 relaxes the shape check and raises the size cap; norm/merge must learn the key or sync drops it. Four defaults recorded for Alex to revisit. Slot 40 next. |
 | 2026-12-05 22:25 | step headings for 11 labs, check rule | 11 labs got `### Шаг N.` / `### Step N.` headings and rewritten Steps fields (inner sub-steps renamed 4.1–4.4 in bf-cli, parts 1–2 in bf-pid-reg-in-bf); 10 labs had the self-check sentence inline and now have it on its own line. `check_labs.py` now fails a practice without step headings (same numbers RU/EN) or the self-check line; all 176 pass. Week-2 statuses next. |
@@ -62,4 +63,3 @@ Then: slot 46 onward; the ROS 2 square nodes' field mode against SITL inside the
 | 2026-12-05 17:40 | plan slots 30–37 (lab cards for every section) and the first half of slot 38 (validator to error) | 34 cards for electronics, design, estimation, tools and math; every one of the 176 lessons now has a lab card in Russian and English. `check_labs.py` checks both languages and fails the build (CI too) on a missing or incomplete card. el-battery-packs and tools-overview join the slot 37 row. |
 | 2026-12-05 16:40 | slot 35 (companion lab cards) | 30 cards, numbers checked; 142/176. emb-basics, per-tracking (inline self-check) and comp-intro (no step headings) join the slot 37 row. Last section group next, then the lab check becomes an error. |
 | 2026-12-05 15:40 | slot 34 (PX4 and ROS 2 lab cards) | 19 cards, numbers checked, no meta-text; 112/176. Companion (30) next. |
-| 2026-12-05 14:40 | slot 33 (ArduPilot lab cards) | 24 cards, numbers checked; two drafts carried meta-text about missing step headings, removed before insertion (brief tightened for the next sections). 93/176. PX4 and ROS 2 next. |

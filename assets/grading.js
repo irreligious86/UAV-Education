@@ -96,7 +96,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       tasksDone: tasksDone, tasksTotal: taskN,
       status: (earned || selfMarked) ? "passed" : started ? "active" : "none",
       earned: !!earned, selfMarked: selfMarked,
-      evidence: ev, studied: studied, performed: performed, verified: verified, credited: credited, level: level
+      marked: state.done.has(meta.id), evidence: ev, studied: studied, performed: performed, verified: verified, credited: credited, level: level
     };
   }
 
@@ -104,7 +104,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     var list = ids.map(function (id) { return grades[id]; }).filter(Boolean);
     if (!list.length) return { score: 0, passed: 0, total: 0, allPassed: false };
     var sum = 0, passed = 0;
-    list.forEach(function (g) { sum += g.score; if (g.status === "passed") passed++; });
+    list.forEach(function (g) { sum += g.score; if (isCredited(g)) passed++; });
     return { score: Math.round(sum / list.length), passed: passed, total: list.length, allPassed: passed === list.length };
   }
 
@@ -115,17 +115,34 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     return { id: cap.id, done: done, total: n, passed: passed, selfMarked: state.done.has(cap.id) && !(n && done === n) };
   }
 
+  // Module grades carry `level` (docs/PROGRESS-STATUSES.md); capstone-like objects without it keep the old labels.
+  var LEVEL_LABEL = { credited: "ЗАЧТЁН", verified: "ПРОВЕРЕН", performed: "ВЫПОЛНЕН", studied: "ИЗУЧЕН" };
+  var LEVEL_STATE = { credited: "ok", verified: "ok", performed: "info", studied: "info" };
+
   function statusLabel(g) {
+    if (g.level !== undefined) {
+      if (g.level) return T(LEVEL_LABEL[g.level]);
+      if (g.marked) return T("ОТМЕЧЕН");
+      return g.status === "none" ? "" : T("В РАБОТЕ");
+    }
     if (g.status === "passed") return g.selfMarked ? T("ОТМЕЧЕН") : T("ОСВОЕН");
     if (g.status === "active") return T("В РАБОТЕ");
     return "";
   }
 
   function statusState(g) {
+    if (g.level !== undefined) {
+      if (g.level) return LEVEL_STATE[g.level];
+      if (g.marked) return "info";
+      return g.status === "none" ? "" : "caution";
+    }
     if (g.status === "passed") return g.selfMarked ? "info" : "ok";
     if (g.status === "active") return "caution";
     return "";
   }
+
+  // credited for module grades, the old "passed" for capstone-like objects
+  function isCredited(g) { return g.level !== undefined ? g.credited : g.status === "passed"; }
 
   // Load everything once: grading meta + store snapshot -> {meta, grades, caps, state}
   function load(base) {
@@ -150,6 +167,6 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   }
 
   window.UAVGrading = { moduleGrade: moduleGrade, checkRecord: checkRecord, groupGrade: groupGrade, capstoneGrade: capstoneGrade,
-                        statusLabel: statusLabel, statusState: statusState, load: load, PASS: PASS };
+                        statusLabel: statusLabel, statusState: statusState, isCredited: isCredited, evidenceOf: evidenceOf, load: load, PASS: PASS };
   if (typeof module !== "undefined" && module.exports) module.exports = window.UAVGrading;
 })();

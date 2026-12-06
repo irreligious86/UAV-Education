@@ -68,3 +68,20 @@ test("evidence of another module does not count", () => {
   const g = G.moduleGrade(META, st({ evidence: { "mm:lab:0": grader, "mm:lab:1": grader, "mm:lab:2": grader } }));
   assert.strictEqual(g.level, null);
 });
+
+test("labels: levels first, then the manual mark, then in progress; capstones keep the old labels", () => {
+  const L = (o, meta) => G.statusLabel(G.moduleGrade(meta || META, st(o)));
+  assert.strictEqual(L({ quiz: QUIZ_OK }), "ИЗУЧЕН");
+  assert.strictEqual(L({ checks: new Set(["m:lab:0", "m:lab:1", "m:lab:2"]) }), "ВЫПОЛНЕН");
+  assert.strictEqual(L({ done: new Set(["m"]) }), "ОТМЕЧЕН");
+  assert.strictEqual(L({ quiz: QUIZ_LOW }), "В РАБОТЕ");
+  assert.strictEqual(L({}), "");
+  assert.strictEqual(G.statusLabel({ status: "passed", selfMarked: false }), "ОСВОЕН");
+});
+
+test("group counts credited modules only", () => {
+  const ticked = G.moduleGrade(META, st({ quiz: QUIZ_OK, checks: new Set(["m:lab:0", "m:lab:1", "m:lab:2"]) }));
+  const ev = { "m:lab:0": grader, "m:lab:1": grader, "m:lab:2": grader };
+  const credited = G.moduleGrade(META, st({ quiz: QUIZ_OK, evidence: ev }));
+  assert.strictEqual(G.groupGrade(["a", "b"], { a: ticked, b: credited }).passed, 1);
+});

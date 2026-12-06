@@ -814,7 +814,7 @@ def render_module(m: dict, model: dict) -> str:
         )
         blocks.append(
             f'<div class="gc-callout lab"><p class="gc-label gc-muted">{_("Лабораторная")}</p><strong>{esc(lab["title"])}</strong>'
-            f'<p class="gc-muted lab__hint">{_("Сдано, когда отмечены все пункты:")}</p><ul class="gc-checklist">{items}</ul></div>'
+            f'<p class="gc-muted lab__hint">{_("Зачтено, когда у каждого пункта есть результат: запись (✎) или файл грейдера (⚙); одна галочка — только «выполнено»:")}</p><ul class="gc-checklist">{items}</ul></div>'
         )
     elif lab:
         blocks.append(f'<div class="gc-callout"><strong>{_("Лабораторная")}</strong><div>{esc(lab)}</div></div>')
@@ -1497,6 +1497,8 @@ def grading_meta(model: dict) -> dict:
         mods.append({"id": m["id"], "quiz": (QUIZ_SRC / f"{m['id']}.json").is_file(),
                      "tasks": task_count(m["id"]),
                      "lab": len(lab.get("criteria", [])) if isinstance(lab, dict) else 0})
+        if isinstance(lab, dict) and lab.get("measure"):
+            mods[-1]["measure"] = lab["measure"]          # value limits per criterion index (docs/PROGRESS-STATUSES.md)
     caps = [{"id": g["capstone"]["id"], "criteria": len(g["capstone"].get("criteria", [])), "group": g["id"]}
             for g in model["groups"] if g.get("capstone")]
     caps += [{"id": p["id"], "criteria": len(p.get("acceptance", [])), "group": p.get("capstoneFor"), "project": True}
@@ -1616,7 +1618,8 @@ def render_progress(model: dict) -> str:
     body = f"""    <h1 class="gc-display">{_("Мой прогресс")}</h1>
     <div class="gc-callout guest-only" data-state="info"><a href="account.html">{_("Войди в кабинет")}</a>{_(", чтобы видеть свой прогресс, закладки и конспекты на любом устройстве.")}</div>
     <div class="user-only">
-    <p class="gc-muted">{_("Балл модуля = 40% квиз (лучшая попытка) + 60% лабораторная; в модулях с задачами — 30% квиз + 30% задачи + 40% лабораторная. «Освоен» — квиз ≥ 80%, все задачи решены и все пункты лабораторной. Ручная отметка видна как «отмечен», это честно другое.")}</p>
+    <p class="gc-muted">{_("Балл модуля = 40% квиз (лучшая попытка) + 60% лабораторная; в модулях с задачами — 30% квиз + 30% задачи + 40% лабораторная. Статусы: «изучен» — квиз ≥ 80% и все задачи решены; «выполнен» — отмечены все пункты лабораторной; «проверен» — у каждого пункта есть результат: запись (✎) или файл грейдера (⚙); «зачтён» — изучен и проверен. Ручная отметка видна как «отмечен», это честно другое.")}</p>
+    <div class="gc-callout" data-state="info" data-status-note hidden>{_("Зачёт теперь требует записанного результата или файла грейдера по каждому пункту лабораторной; прежние отметки сохранены и показаны как «выполнен».")} <button type="button" class="gc-tag" data-status-note-close>{_("Понятно")}</button></div>
     <section class="gc-panel">
       <p class="gc-label gc-muted">{_("Весь курс")}</p>
       <p class="progress-headline" data-group-summary="{esc(','.join(all_pub))}"></p>

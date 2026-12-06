@@ -833,3 +833,17 @@ html[data-auth="guest"] #nb-panel,
 html[data-auth="guest"] .module-done { display: none !important; }
 html[data-auth="guest"] body.nb-panel-open { margin-right: 0; }
 .guest-note { margin-top: var(--gc-space-3); }
+
+/* lab results per criterion (assets/app.js buildRecordForms, docs/PROGRESS-STATUSES.md) */
+.lab-rec { margin: 2px 0 8px 28px; min-width: 0; font-size: 13px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.lab-rec__open { background: none; border: 0; padding: 2px 0; color: var(--gc-accent-hud); cursor: pointer; font: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.lab-rec__open:focus-visible { outline: 2px solid var(--gc-accent-hud); outline-offset: 2px; }
+.lab-rec__form { flex-basis: 100%; min-width: 0; box-sizing: border-box; display: grid; gap: 6px; padding: 8px 10px; border: 1px solid var(--gc-line); border-radius: 6px; }
+.gc-checklist .lab-rec__field { display: grid; grid-template-columns: 1fr; gap: 2px; align-items: start; min-height: 0; }
+.lab-rec__field textarea { width: 100%; resize: vertical; }
+.lab-rec__field input, .lab-rec__field textarea { color: var(--gc-ink); background: var(--gc-surface-000); border: 1px solid var(--gc-line); border-radius: var(--gc-radius-md); }
+.lab-rec__field input:focus, .lab-rec__field textarea:focus { outline: 2px solid var(--gc-accent-hud); outline-offset: 1px; }
+.lab-rec__field input, .lab-rec__field textarea { font: inherit; min-width: 0; padding: 4px 6px; max-width: 100%; box-sizing: border-box; }
+.lab-rec__field input { width: 10em; }
+.lab-rec__actions button { font: inherit; cursor: pointer; }
+.lab-rec [data-state="danger"] { color: var(--gc-signal-red); }

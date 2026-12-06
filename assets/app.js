@@ -81,7 +81,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     document.querySelectorAll("[data-module-id]").forEach(function (el) {
       var g = gradeOf(el.getAttribute("data-module-id"));
       if (!g) return;
-      el.classList.toggle("is-done", g.status === "passed");
+      el.classList.toggle("is-done", window.UAVGrading.isCredited(g));
       var badge = el.querySelector("[data-done-badge]");
       if (badge) {
         var label = window.UAVGrading.statusLabel(g);
@@ -120,18 +120,19 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     document.querySelectorAll("[data-progress-label]").forEach(function (label) {
       var list = ids(label.getAttribute("data-progress-label"));
       var gg = window.UAVGrading.groupGrade(list, grades);
-      label.textContent = list.length ? T("освоено ") + gg.passed + T(" из ") + gg.total + T(" · балл ") + gg.score : "";
+      label.textContent = list.length ? T("зачтено ") + gg.passed + T(" из ") + gg.total + T(" · балл ") + gg.score : "";
     });
 
     renderPaths(G);
+    renderRecords(G);
 
     document.querySelectorAll("[data-done-toggle]").forEach(function (btn) {
       var id = btn.getAttribute("data-done-toggle"), g = gradeOf(id);
       var isCap = !!caps[id];
-      var earned = g && g.status === "passed" && !g.selfMarked;
+      var earned = g && (g.level !== undefined ? g.credited : g.status === "passed" && !g.selfMarked);
       var marked = G.state.done.has(id);
       if (earned && !marked) {
-        btn.textContent = isCap ? T("✓ Завершён по критериям") : (g.tasksTotal ? T("✓ Освоен: квиз пройден, задачи решены, лабораторная выполнена") : T("✓ Освоен: квиз пройден, лабораторная выполнена"));
+        btn.textContent = isCap ? T("✓ Завершён по критериям") : (g.tasksTotal ? T("✓ Зачтён: квиз пройден, задачи решены, у каждого пункта лабораторной есть результат") : T("✓ Зачтён: квиз пройден, у каждого пункта лабораторной есть результат"));
         btn.setAttribute("variant", "primary"); btn.setAttribute("disabled", "");
       } else {
         btn.removeAttribute("disabled");
@@ -143,8 +144,88 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
 
   var base = document.body.getAttribute("data-base") || "";
 
+  /* --- Lab results per criterion (docs/PROGRESS-STATUSES.md) ----------------
+   * Under each lab criterion of a lesson: what proves it (⚙ grader file, ✎ the student's record, ✗ a record outside
+   * the criterion's limits) and a small form to write the record. A tick alone proves nothing. */
+  var REC_STATE = { graded: ["⚙ ", "файл грейдера", "ok"], recorded: ["✎ ", "результат записан", "ok"],
+                    failing: ["✗ ", "результат вне пределов", "danger"] };
+  function specOf(G, id) {
+    var p = id.split(":lab:"), m = null;
+    G.meta.modules.forEach(function (x) { if (x.id === p[0]) m = x; });
+    return { meta: m, i: Number(p[1]), spec: m && m.measure ? m.measure[p[1]] || null : null };
+  }
+  function renderRecords(G) {
+    document.querySelectorAll("[data-rec-for]").forEach(function (box) {
+      var id = box.getAttribute("data-rec-for"), s = specOf(G, id);
+      if (!s.meta) return;
+      var kind = window.UAVGrading.evidenceOf(s.meta, G.state, s.i), st = REC_STATE[kind];
+      var tag = box.querySelector("[data-rec-state]"), e = G.state.evidence[id];
+      tag.hidden = !st;
+      if (st) { tag.textContent = st[0] + T(st[1]); tag.setAttribute("data-state", st[2]); }
+      box.querySelector("[data-rec-open]").hidden = kind === "graded";
+      var ta = box.querySelector("textarea"), del = box.querySelector("[data-rec-del]");
+      if (ta && !box.hasAttribute("data-rec-dirty")) ta.value = e && e.src === "record" && e.t ? e.t : "";
+      box.querySelectorAll("input[data-rec-key]").forEach(function (inp) {
+        if (!box.hasAttribute("data-rec-dirty")) inp.value = e && e.v && typeof e.v[inp.getAttribute("data-rec-key")] === "number" ? e.v[inp.getAttribute("data-rec-key")] : "";
+      });
+      del.hidden = !(e && e.src === "record");
+    });
+  }
+  function buildRecordForms(G) {
+    document.querySelectorAll('input[data-check-id*=":lab:"]').forEach(function (cb) {
+      var id = cb.getAttribute("data-check-id"), li = cb.closest("li");
+      if (!li || li.querySelector("[data-rec-for]")) return;
+      var s = specOf(G, id);
+      if (!s.meta) return;
+      var box = document.createElement("div");
+      box.className = "lab-rec"; box.setAttribute("data-rec-for", id);
+      var fields = "";
+      (s.spec || []).forEach(function (f) {
+        fields += '<label class="lab-rec__field"><span>' + T(f.label || f.key) + (f.unit ? ", " + f.unit : "") + '</span>' +
+          '<input type="number" step="any" inputmode="decimal" data-rec-key="' + f.key + '"></label>';
+      });
+      box.innerHTML = '<span class="gc-tag" data-rec-state hidden></span> ' +
+        '<button type="button" class="lab-rec__open" data-rec-open aria-expanded="false">' + T("✎ записать результат") + '</button>' +
+        '<div class="lab-rec__form" hidden>' + fields +
+        '<label class="lab-rec__field lab-rec__text"><span>' + (s.spec ? T("Примечание (необязательно)") : T("Что измерено или проверено (3–300 символов)")) + '</span>' +
+        '<textarea maxlength="300" rows="2"></textarea></label>' +
+        '<div class="lab-rec__actions"><button type="button" data-rec-save>' + T("Сохранить") + '</button> ' +
+        '<button type="button" data-rec-del hidden>' + T("Удалить запись") + '</button> <span class="gc-muted" data-rec-msg></span></div></div>';
+      li.appendChild(box);
+      var form = box.querySelector(".lab-rec__form"), open = box.querySelector("[data-rec-open]"), msg = box.querySelector("[data-rec-msg]");
+      open.addEventListener("click", function () {
+        form.hidden = !form.hidden; open.setAttribute("aria-expanded", String(!form.hidden));
+      });
+      form.addEventListener("input", function () { box.setAttribute("data-rec-dirty", ""); });
+      box.querySelector("[data-rec-save]").addEventListener("click", function () {
+        var entry = { t: box.querySelector("textarea").value }, v = {}, n = 0, bad = false;
+        box.querySelectorAll("input[data-rec-key]").forEach(function (inp) {
+          if (inp.value === "") return;
+          var x = Number(inp.value);
+          if (!isFinite(x)) { bad = true; return; }
+          v[inp.getAttribute("data-rec-key")] = x; n++;
+        });
+        if (n) entry.v = v;
+        if (bad || (!n && entry.t.trim().length < 3)) { msg.textContent = s.spec ? T("Введи значения числами.") : T("Нужно хотя бы 3 символа."); return; }
+        window.UAVProgress.setEvidence(id, entry).then(function (ok) {
+          msg.textContent = ok ? T("Сохранено.") : T("Не сохранено: у этого пункта уже есть файл грейдера.");
+          box.removeAttribute("data-rec-dirty");
+          return refresh();
+        });
+      });
+      box.querySelector("[data-rec-del]").addEventListener("click", function () {
+        window.UAVProgress.setEvidence(id, null).then(function () {
+          msg.textContent = T("Запись удалена."); box.removeAttribute("data-rec-dirty"); return refresh();
+        });
+      });
+    });
+  }
+
   function refresh() {
-    return window.UAVGrading.load(base).then(render).catch(function () { /* no grading meta (offline/file://): page stays readable */ });
+    return window.UAVGrading.load(base).then(function (G) {
+      if (window.UAVProgress.setEvidence) buildRecordForms(G);
+      render(G);
+    }).catch(function () { /* no grading meta (offline/file://): page stays readable */ });
   }
 
   // settings panel in the header (scripts/build_site.py lang_switch): this browser first, the account after sign-in
