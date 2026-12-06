@@ -105,7 +105,7 @@ def test_student_cannot_bootstrap(db, users):
 def test_progress_must_be_object_and_bounded(db, users):
     act(db, users["alice"])
     savepoint_raises(db, errors.CheckViolation, "update public.progress set data = '[1,2]' where user_id = %s", (users["alice"],))
-    big = json.dumps({"x": "a" * 400_000})
+    big = json.dumps({"x": "a" * 600_000})          # cap 512 KB since migration 0010 (256 KB before)
     savepoint_raises(db, errors.CheckViolation, "update public.progress set data = %s where user_id = %s", (big, users["alice"]))
 
 

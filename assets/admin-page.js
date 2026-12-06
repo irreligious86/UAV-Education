@@ -21,7 +21,8 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     var done = new Set(data.done), checks = new Set(data.checks);
     var grades = {}, sum = 0, mastered = 0;
     model.meta.modules.forEach(function (m) {
-      var g = window.UAVGrading.moduleGrade(m, { quiz: data.quiz[m.id] || null, checks: checks, done: done, tasks: data.tasks[m.id] || {} });
+      var g = window.UAVGrading.moduleGrade(m, { quiz: data.quiz[m.id] || null, checks: checks, done: done, tasks: data.tasks[m.id] || {},
+                                                     evidence: data.evidence });
       grades[m.id] = g; sum += g.score; if (g.earned) mastered++;
     });
     return { grades: grades, score: Math.round(sum / model.meta.modules.length), mastered: mastered, total: model.meta.modules.length };

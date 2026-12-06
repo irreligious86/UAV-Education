@@ -32,17 +32,61 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   function arr(x) { return Array.isArray(x) ? x : []; }
   function obj(x) { return x && typeof x === "object" && !Array.isArray(x) ? x : {}; }
   function isStr(x) { return typeof x === "string"; }
+  // Evidence per lab criterion (docs/PROGRESS-STATUSES.md): {"<module>:lab:<i>": {src: "record"|"grader", ...}}.
+  // Only well-formed entries survive; grader marks of imported results (labs[].marks) become grader entries, so an
+  // old document gains its evidence on first read (idempotent).
+  var EVIDENCE_ID = /^[a-z0-9-]{1,64}:(lab|cap):\d{1,2}$/, RECORD_MAX = 300;
+  function normEntry(e) {
+    e = obj(e);
+    var ts = typeof e.ts === "number" && isFinite(e.ts) ? e.ts : 0;
+    if (e.src === "grader") return { src: "grader", key: isStr(e.key) ? e.key.slice(0, 200) : "", ts: ts };
+    if (e.src !== "record") return null;
+    var out = { src: "record", ts: ts };
+    if (isStr(e.t) && e.t.trim()) out.t = e.t.trim().slice(0, RECORD_MAX);
+    var v = obj(e.v), vv = {}, n = 0;
+    Object.keys(v).slice(0, 12).forEach(function (k) {
+      if (/^[a-z][a-z0-9_]{0,31}$/.test(k) && typeof v[k] === "number" && isFinite(v[k])) { vv[k] = v[k]; n++; }
+    });
+    if (n) out.v = vv;
+    return out.t || out.v ? out : null;
+  }
+  function normEvidence(ev, labs) {
+    var out = {};
+    Object.keys(obj(ev)).forEach(function (id) {
+      if (!EVIDENCE_ID.test(id)) return;
+      var e = normEntry(ev[id]);
+      if (e) out[id] = e;
+    });
+    labs.forEach(function (l) {
+      arr(l.marks).filter(isStr).forEach(function (m) {
+        if (!EVIDENCE_ID.test(m) || (out[m] && out[m].src === "grader")) return;
+        out[m] = { src: "grader", key: isStr(l.key) ? l.key.slice(0, 200) : "", ts: 0 };
+      });
+    });
+    return out;
+  }
   function norm(d) {
     d = obj(d);
+    var labs = arr(d.labs).filter(function (l) { return l && typeof l === "object" && !Array.isArray(l); });
     return { done: arr(d.done).filter(isStr), checks: arr(d.checks).filter(isStr), quiz: obj(d.quiz), tasks: obj(d.tasks),
-             labs: arr(d.labs).filter(function (l) { return l && typeof l === "object" && !Array.isArray(l); }) };
+             labs: labs, evidence: normEvidence(d.evidence, labs) };
+  }
+  // grader evidence wins over a record; between two records the newer one
+  function pickEvidence(x, y) {
+    if (!x) return y;
+    if (!y) return x;
+    if (x.src !== y.src) return x.src === "grader" ? x : y;
+    return (y.ts || 0) > (x.ts || 0) ? y : x;
   }
 
   function ratio(q) { return q && q.total ? q.correct / q.total : -1; }
 
   function merge(a, b) {
     a = norm(a); b = norm(b);
-    var out = { done: [], checks: [], quiz: {}, tasks: {}, labs: [] };
+    var out = { done: [], checks: [], quiz: {}, tasks: {}, labs: [], evidence: {} };
+    Object.keys(a.evidence).concat(Object.keys(b.evidence)).sort().forEach(function (id) {
+      out.evidence[id] = pickEvidence(a.evidence[id], b.evidence[id]);
+    });
     out.done = Array.from(new Set(a.done.concat(b.done))).sort();
     out.checks = Array.from(new Set(a.checks.concat(b.checks))).sort();
     Object.keys(a.quiz).concat(Object.keys(b.quiz)).forEach(function (k) {
@@ -563,5 +607,5 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   if (CFG.enabled) {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
   }
-  if (typeof module !== "undefined" && module.exports) module.exports = { merge: merge };
+  if (typeof module !== "undefined" && module.exports) module.exports = { merge: merge, norm: norm };
 })();

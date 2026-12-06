@@ -122,7 +122,7 @@ one-time note (dismissed in `localStorage`): «Зачёт теперь треб�
   `t` cut to 300 characters, `v` only finite numbers); `merge()` takes per key the grader entry if either side has
   one, otherwise the newer `ts`.
 - **Migration 0010** (Supabase), replacing the `progress_shape` constraint: `evidence`, when present, is an object,
-  and every value is an object with `src` in (`tick`, `record`, `grader`). The document size cap goes from 256 KB to
+  and every value is an object with `src` `record` or `grader` (a tick stays in `checks`). The document size cap goes from 256 KB to
   512 KB (`pg_column_size`): 644 criteria × a 300-character record is about 200 KB before compression, close to the
   old cap. No new table, no new policy: the row stays the user's own (RLS from 0001); the admin view
   `student_progress` already returns `data`, so the admin table gets the statuses from the same `grading.js`.

@@ -20,6 +20,10 @@
  *   addLabResult(summary)    -> Promise<boolean>  imported grader result (uav-lab-result/1 summary);
  *                                                  ticks summary.marks, false if already imported
  *   getLabResults()          -> Promise<Array>    imported grader results, newest first
+ *   getEvidence()            -> Promise<{id: entry}>  evidence per lab criterion (docs/PROGRESS-STATUSES.md):
+ *                                                  {src:"record", t?, v?, ts} or {src:"grader", key, ts}
+ *   setEvidence(id, entry)   -> Promise<boolean>  saves a record for a criterion (entry null deletes it);
+ *                                                  false if refused (bad id/entry, or a grader entry is there)
  *   reset()                  -> Promise<void>                       wipe everything (student asked)
  */
 (function () {
@@ -27,16 +31,41 @@
 
   var KEY = "uav-student:progress:v1";
 
+  var EVIDENCE_ID = /^[a-z0-9-]{1,64}:(lab|cap):\d{1,2}$/;
+
+  function graderEvidence(ev, id, key) {
+    if (typeof id !== "string" || !EVIDENCE_ID.test(id) || (ev[id] && ev[id].src === "grader")) return;
+    ev[id] = { src: "grader", key: String(key || ""), ts: 0 };
+  }
+
+  // a record as the student entered it: text (3-300 characters) and/or numeric values; null if unusable
+  function cleanRecord(e) {
+    if (!e || typeof e !== "object") return null;
+    var out = { src: "record", ts: Date.now() };
+    if (typeof e.t === "string" && e.t.trim().length >= 3) out.t = e.t.trim().slice(0, 300);
+    if (e.v && typeof e.v === "object") {
+      var v = {}, n = 0;
+      Object.keys(e.v).slice(0, 12).forEach(function (k) {
+        if (/^[a-z][a-z0-9_]{0,31}$/.test(k) && typeof e.v[k] === "number" && isFinite(e.v[k])) { v[k] = e.v[k]; n++; }
+      });
+      if (n) out.v = v;
+    }
+    return out.t || out.v ? out : null;
+  }
+
   function LocalProgressStore() {}
 
   LocalProgressStore.prototype._read = function () {
     try {
       var raw = window.localStorage.getItem(KEY);
       var data = raw ? JSON.parse(raw) : {};
-      return { done: data.done || [], checks: data.checks || [], quiz: data.quiz || {}, tasks: data.tasks || {},
-               labs: data.labs || [] };
+      var out = { done: data.done || [], checks: data.checks || [], quiz: data.quiz || {}, tasks: data.tasks || {},
+                  labs: data.labs || [], evidence: (data.evidence && typeof data.evidence === "object" && !Array.isArray(data.evidence)) ? data.evidence : {} };
+      // documents written before evidence existed: imported grader marks become grader evidence (idempotent)
+      out.labs.forEach(function (l) { (l && l.marks || []).forEach(function (m) { graderEvidence(out.evidence, m, l.key); }); });
+      return out;
     } catch (e) {
-      return { done: [], checks: [], quiz: {}, tasks: {}, labs: [] };
+      return { done: [], checks: [], quiz: {}, tasks: {}, labs: [], evidence: {} };
     }
   };
 
@@ -117,7 +146,7 @@
     if (data.labs.some(function (x) { return x.key === key; })) return Promise.resolve(false);
     data.labs.unshift(Object.assign({ key: key }, r));
     var set = new Set(data.checks);
-    r.marks.forEach(function (m) { set.add(m); });
+    r.marks.forEach(function (m) { set.add(m); graderEvidence(data.evidence, m, key); });
     data.checks = Array.from(set);
     this._write(data);
     return Promise.resolve(true);
@@ -125,6 +154,24 @@
 
   LocalProgressStore.prototype.getLabResults = function () {
     return Promise.resolve(this._read().labs);
+  };
+
+  LocalProgressStore.prototype.getEvidence = function () {
+    return Promise.resolve(this._read().evidence);
+  };
+
+  LocalProgressStore.prototype.setEvidence = function (id, entry) {
+    if (typeof id !== "string" || !EVIDENCE_ID.test(id)) return Promise.resolve(false);
+    var data = this._read();
+    if (data.evidence[id] && data.evidence[id].src === "grader") return Promise.resolve(false);   // a log outranks a record
+    if (entry === null) delete data.evidence[id];
+    else {
+      var rec = cleanRecord(entry);
+      if (!rec) return Promise.resolve(false);
+      data.evidence[id] = rec;
+    }
+    this._write(data);
+    return Promise.resolve(true);
   };
 
   LocalProgressStore.prototype.reset = function () {

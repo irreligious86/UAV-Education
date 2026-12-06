@@ -27,14 +27,14 @@ a finished step is still ticked there.
 
 | # | Step | From | Why now |
 |---|---|---|---|
-| 1 | Slot 40, part 1: `evidence` in the store, `norm()`/`merge()`, the migration from `labs`, the four statuses in `grading.js`, migration 0010 with its Supabase test | slot 40 | design in `docs/PROGRESS-STATUSES.md`; the data layer first so sync never drops the new key |
-| 2 | Slot 40, part 2: record forms on lesson pages, labels and counts on badges, progress and admin tables, the one-time note; first measure specs | slot 40 | |
-| 3 | Slot 41: tests for the statuses (e2e, migration, export/import) | slot 41 | |
-| 4 | Slot 42: block control tests, specification | slot 42 | |
-| 5 | Slot 43: find-the-error and config-check items, Betaflight and INAV | slot 43 | |
-| 6 | Slot 44: find-the-error and config-check items, ArduPilot and PX4 (parameter files) | slot 44 | |
+| 1 | Slot 40, part 2: record forms on lesson pages, labels and counts on badges, progress and admin tables, the one-time note; first measure specs | slot 40 | the data layer is in (part 1); also: import through `norm()`, one-time note |
+| 2 | Slot 41: tests for the statuses (e2e, migration, export/import) | slot 41 | |
+| 3 | Slot 42: block control tests, specification | slot 42 | |
+| 4 | Slot 43: find-the-error and config-check items, Betaflight and INAV | slot 43 | |
+| 5 | Slot 44: find-the-error and config-check items, ArduPilot and PX4 (parameter files) | slot 44 | |
+| 6 | Slot 45: find-the-error items, electronics and power (schematics, calculations) | slot 45 | |
 
-Then: slot 45 onward; the ROS 2 square nodes' field mode against SITL inside the course Docker image (needs DDS and SITL in one job; the FSM and source guards are tested in CI); Liu 2018 and Tattu sources, and four links (OpenCV calib3d 5.x → 4.x, QGC video settings Stable_V5.0 → master, FETtec spike-absorber article, WMO 35713 → community.wmo.int/volume-i1) when Alex can answer fetch prompts: each replacement must be opened before it goes in.
+Then: slot 46 onward; the ROS 2 square nodes' field mode against SITL inside the course Docker image (needs DDS and SITL in one job; the FSM and source guards are tested in CI); Liu 2018 and Tattu sources, and four links (OpenCV calib3d 5.x → 4.x, QGC video settings Stable_V5.0 → master, FETtec spike-absorber article, WMO 35713 → community.wmo.int/volume-i1) when Alex can answer fetch prompts: each replacement must be opened before it goes in.
 
 **Decision recorded (settings storage, Alex asked about IndexedDB):** signed in, settings, language, theme, progress, bookmarks and notes live in the account database and are applied on any device after login; a guest's settings and language live in the browser. The browser store stays `localStorage`, not IndexedDB: the theme and the language must be read synchronously before the first paint (IndexedDB is asynchronous and would flash the default theme), the data is a few hundred bytes, and both stores are cleared together when a visitor clears site data, so IndexedDB would not survive longer. Revisit only if guests ever need large offline data.
 
@@ -51,6 +51,7 @@ Then: slot 45 onward; the ROS 2 square nodes' field mode against SITL inside the
 
 | When (UTC) | After | Change and reason |
 |---|---|---|
+| 2026-12-06 00:30 | slot 40 part 1 (data layer) | `evidence` in the store (with migration from imported grader marks), `norm()`/`merge()` (grader beats record, newer record beats older), four computed levels in `grading.js` (old status and score untouched, so the UI does not change yet), admin table passes evidence, migration 0010 (shape check, 512 KB cap) with Supabase tests; unit 42, DB 182, e2e green. The client works with or without 0010 on the server (the old check allows the new key). Part 2 (UI) next. |
 | 2026-12-05 23:30 | slot 39 (statuses design) | `docs/PROGRESS-STATUSES.md`: four computed statuses (studied, performed, verified, credited); per-criterion evidence (tick, record, grader) in a new `evidence` key; measure specs keyed by criterion index; migration 0010 relaxes the shape check and raises the size cap; norm/merge must learn the key or sync drops it. Four defaults recorded for Alex to revisit. Slot 40 next. |
 | 2026-12-05 22:25 | step headings for 11 labs, check rule | 11 labs got `### Шаг N.` / `### Step N.` headings and rewritten Steps fields (inner sub-steps renamed 4.1–4.4 in bf-cli, parts 1–2 in bf-pid-reg-in-bf); 10 labs had the self-check sentence inline and now have it on its own line. `check_labs.py` now fails a practice without step headings (same numbers RU/EN) or the self-check line; all 176 pass. Week-2 statuses next. |
 | 2026-12-05 22:05 | midnight audit | Report `docs/daily/2026-12-05.md`: 57 commits, slots 25–38 (26 partial), about eight days ahead, 0 open Critical/High. Standing lesson: every drafted batch gets an independent check, and repeated patterns become check rules. Queue order unchanged. |
@@ -62,4 +63,3 @@ Then: slot 45 onward; the ROS 2 square nodes' field mode against SITL inside the
 | 2026-12-05 16:40 | slot 35 (companion lab cards) | 30 cards, numbers checked; 142/176. emb-basics, per-tracking (inline self-check) and comp-intro (no step headings) join the slot 37 row. Last section group next, then the lab check becomes an error. |
 | 2026-12-05 15:40 | slot 34 (PX4 and ROS 2 lab cards) | 19 cards, numbers checked, no meta-text; 112/176. Companion (30) next. |
 | 2026-12-05 14:40 | slot 33 (ArduPilot lab cards) | 24 cards, numbers checked; two drafts carried meta-text about missing step headings, removed before insertion (brief tightened for the next sections). 93/176. PX4 and ROS 2 next. |
-| 2026-12-05 13:40 | slot 32 (INAV and link lab cards) | 23 cards, numbers and code spans checked; 69/176. Two more labs without a self-check line (inav-intro, inav-missions) and one without numbered steps (link-protocols) join the slot 37 row. ArduPilot next. |

@@ -2,7 +2,7 @@
 const test = require("node:test");
 const assert = require("node:assert");
 global.window = {};
-const { merge } = require("../../assets/account.js");
+const { merge, norm } = require("../../assets/account.js");
 
 test("union of done, checks and solved tasks", () => {
   const m = merge({ done: ["a"], checks: ["a:lab:0"], tasks: { a: { t1: true } } },
@@ -31,7 +31,7 @@ test("lab results deduplicated by key, newest first", () => {
 });
 
 test("empty and missing documents", () => {
-  assert.deepStrictEqual(merge(null, undefined), { done: [], checks: [], quiz: {}, tasks: {}, labs: [] });
+  assert.deepStrictEqual(merge(null, undefined), { done: [], checks: [], quiz: {}, tasks: {}, labs: [], evidence: {} });
   const local = { done: ["a"], quiz: { a: { correct: 1, total: 2 } } };
   assert.deepStrictEqual(merge(local, {}), merge({}, local));
 });
@@ -53,4 +53,39 @@ test("malformed documents never throw (security review M2)", () => {
     assert.deepStrictEqual(m.done.includes("ok"), true);
   }
   assert.deepStrictEqual(merge({ done: [1, "a"] }, {}).done, ["a"]);
+});
+
+// ------------------------------------------------------------------ evidence (docs/PROGRESS-STATUSES.md)
+test("grader marks of imported results become grader evidence (migration of old documents)", () => {
+  const old = { checks: ["a:lab:0", "a:lab:1"], labs: [{ key: "g|x|sha", marks: ["a:lab:0", "bad id", 7] }] };
+  const n = norm(old);
+  assert.deepStrictEqual(n.evidence, { "a:lab:0": { src: "grader", key: "g|x|sha", ts: 0 } });
+  assert.deepStrictEqual(n.checks, ["a:lab:0", "a:lab:1"]);
+  assert.deepStrictEqual(norm(n), n);                         // idempotent
+});
+
+test("records are cleaned: text trimmed and cut, only finite numbers, unknown sources dropped", () => {
+  const n = norm({ evidence: {
+    "a:lab:0": { src: "record", t: "  T/W 3.4  ", ts: 5 },
+    "a:lab:1": { src: "record", t: "x".repeat(400), ts: 1 },
+    "a:lab:2": { src: "record", v: { tw: 3.4, bad: "7", Upper: 1, nan: NaN }, ts: 2 },
+    "a:lab:3": { src: "record", t: "   " },
+    "a:lab:4": { src: "tick" },
+    "A:lab:5": { src: "record", t: "bad id" },
+    "a:lab:6": "string"
+  } });
+  assert.deepStrictEqual(Object.keys(n.evidence), ["a:lab:0", "a:lab:1", "a:lab:2"]);
+  assert.strictEqual(n.evidence["a:lab:0"].t, "T/W 3.4");
+  assert.strictEqual(n.evidence["a:lab:1"].t.length, 300);
+  assert.deepStrictEqual(n.evidence["a:lab:2"].v, { tw: 3.4 });
+});
+
+test("merge: grader evidence wins over a record, otherwise the newer record", () => {
+  const g = { src: "grader", key: "k", ts: 1 }, r1 = { src: "record", t: "old", ts: 1 }, r2 = { src: "record", t: "new", ts: 9 };
+  assert.deepStrictEqual(merge({ evidence: { "a:lab:0": r2 } }, { evidence: { "a:lab:0": g } }).evidence["a:lab:0"], g);
+  assert.deepStrictEqual(merge({ evidence: { "a:lab:0": r1 } }, { evidence: { "a:lab:0": r2 } }).evidence["a:lab:0"], r2);
+  assert.deepStrictEqual(merge({ evidence: { "a:lab:0": r2 } }, { evidence: { "a:lab:0": r1 } }).evidence["a:lab:0"], r2);
+  const m = merge({ evidence: { "a:lab:0": r1 } }, { evidence: { "b:lab:1": g } });
+  assert.deepStrictEqual(Object.keys(m.evidence), ["a:lab:0", "b:lab:1"]);
+  assert.deepStrictEqual(merge(m, m), m);
 });
