@@ -189,3 +189,10 @@ test("real INAV 9.1 SITL diffs: defaults flag the lab's missing setup; the lab's
   assert.deepStrictEqual(ids(d), ["inav-arm-missing", "inav-fs", "inav-mode-1", "inav-mode-10", "inav-mode-11", "inav-proto", "inav-vbat"]);
   assert.deepStrictEqual(ids(C.check(fx("inav-9.1-sitl-lab.txt"))), ["inav-proto"]);
 });
+
+test("real Betaflight 4.5.6 SITL diffs: defaults flag the missing setup; the lab's step 7 only warns about PWM", () => {
+  const d = C.check(fx("bf-4.5.6-sitl-defaults.txt"));
+  assert.strictEqual(d.kind, "betaflight");
+  assert.deepStrictEqual(ids(d), ["bf-angle", "bf-arm-missing", "bf-fs-mode", "bf-fs-switch"]);
+  assert.deepStrictEqual(ids(C.check(fx("bf-4.5.6-sitl-lab.txt"))), ["bf-proto"]);
+});

@@ -1,0 +1,55 @@
+# diff all
+
+# version
+# Betaflight / SITL (SITL) 4.5.6 Dec  6 2026 / 16:12:13 (7dcc851) MSP API: 1.46
+
+# start the command batch
+batch start
+
+# reset configuration to default settings
+defaults nosave
+
+mcu_id 000000000000000100000002
+signature 
+
+# name: SCRATCH5
+
+# feature
+feature -GPS
+feature -TELEMETRY
+
+# aux
+aux 0 0 0 1700 2100 0 0
+aux 1 1 1 1300 2100 0 0
+aux 2 27 2 1700 2100 0 0
+
+# master
+set motor_pwm_protocol = PWM
+set failsafe_switch_mode = STAGE2
+set craft_name = SCRATCH5
+
+profile 0
+
+profile 1
+
+profile 2
+
+profile 3
+
+# restore original profile selection
+profile 0
+
+rateprofile 0
+
+rateprofile 1
+
+rateprofile 2
+
+rateprofile 3
+
+# restore original rateprofile selection
+rateprofile 0
+
+# save configuration
+save
+# 

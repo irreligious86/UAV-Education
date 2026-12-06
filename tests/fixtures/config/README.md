@@ -11,5 +11,10 @@ Real exports, not written by hand:
 - `ardu-frame-holybro-qav250.param`, `ardu-frame-solo-greencube.param` — partial frame parameter sets from ArduPilot
   `Tools/Frame_params` (GPLv3, ArduPilot project).
 
-No real Betaflight or PX4 export is included yet: the Betaflight cases use the lab's own SITL `diff all` (bf-setup-scratch
-step 7), the PX4 cases a QGC-format file built from parameter definitions.
+- `bf-4.5.6-sitl-defaults.txt`, `bf-4.5.6-sitl-lab.txt` — `diff all` of Betaflight 4.5.6 SITL (4.5-maintenance, 7dcc851,
+  built here with `make TARGET=SITL`, as in bf-setup-scratch) after a wiped EEPROM, and after the lab's step 7 commands;
+  the second matches the lesson's step 7 block line for line. The SITL target's motor protocol default is DISABLED, so
+  `set motor_pwm_protocol = PWM` appears in the diff.
+
+No real PX4 export is included yet (no PX4 SITL here): the PX4 cases use a QGC-format file built from parameter
+definitions.
