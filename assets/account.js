@@ -186,6 +186,9 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
 
   function humanError(err) {
     var m = (err && (err.message || err.error_description || String(err))) || T("неизвестная ошибка");
+    // the site is newer than the server's database: a migration is not applied yet (tools/vps/install-upkeep.sh)
+    if (/could not find the '[a-z_]+' column of '[a-z_]+' in the schema cache/i.test(m))
+      return T("Эта функция ещё не включена на сервере: база не обновлена. Администратору: запустить tools/vps/install-upkeep.sh (применяет миграции).");
     if (/invalid login credentials/i.test(m)) return T("Неверная почта или пароль.");
     if (/failed to fetch|networkerror|load failed|fetch/i.test(m)) return T("Нет связи с сервером аккаунтов. Проверь интернет и попробуй ещё раз через минуту.");
     if (/signups? not allowed|signup.*disabled/i.test(m)) return T("Регистрация новых аккаунтов пока закрыта.");

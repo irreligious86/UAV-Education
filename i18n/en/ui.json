@@ -953,5 +953,6 @@
  "загрузка UART GPS": "GPS UART load",
  "мин": "min",
  "мкс": "µs",
- "В на банку": "V per cell"
+ "В на банку": "V per cell",
+ "Эта функция ещё не включена на сервере: база не обновлена. Администратору: запустить tools/vps/install-upkeep.sh (применяет миграции).": "This feature is not enabled on the server yet: the database is not updated. For the administrator: run tools/vps/install-upkeep.sh (it applies the migrations)."
 }
