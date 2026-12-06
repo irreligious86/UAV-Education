@@ -24,6 +24,8 @@
  *                                                  {src:"record", t?, v?, ts} or {src:"grader", key, ts}
  *   setEvidence(id, entry)   -> Promise<boolean>  saves a record for a criterion (entry null deletes it);
  *                                                  false if refused (bad id/entry, or a grader entry is there)
+ *   getBlocks()              -> Promise<{blockId: {correct,total,ts,attempts,last}}>  practice control tests
+ *   setBlock(blockId, res)   -> Promise<void>    keeps the best of old/new, counts attempts (docs/CONTROL-TESTS.md)
  *   reset()                  -> Promise<void>                       wipe everything (student asked)
  */
 (function () {
@@ -60,12 +62,12 @@
       var raw = window.localStorage.getItem(KEY);
       var data = raw ? JSON.parse(raw) : {};
       var out = { done: data.done || [], checks: data.checks || [], quiz: data.quiz || {}, tasks: data.tasks || {},
-                  labs: data.labs || [], evidence: (data.evidence && typeof data.evidence === "object" && !Array.isArray(data.evidence)) ? data.evidence : {} };
+                  labs: data.labs || [], blocks: (data.blocks && typeof data.blocks === "object" && !Array.isArray(data.blocks)) ? data.blocks : {}, evidence: (data.evidence && typeof data.evidence === "object" && !Array.isArray(data.evidence)) ? data.evidence : {} };
       // documents written before evidence existed: imported grader marks become grader evidence (idempotent)
       out.labs.forEach(function (l) { (l && l.marks || []).forEach(function (m) { graderEvidence(out.evidence, m, l.key); }); });
       return out;
     } catch (e) {
-      return { done: [], checks: [], quiz: {}, tasks: {}, labs: [], evidence: {} };
+      return { done: [], checks: [], quiz: {}, tasks: {}, labs: [], blocks: {}, evidence: {} };
     }
   };
 
@@ -172,6 +174,24 @@
     }
     this._write(data);
     return Promise.resolve(true);
+  };
+
+  LocalProgressStore.prototype.getBlocks = function () {
+    return Promise.resolve(this._read().blocks);
+  };
+
+  LocalProgressStore.prototype.setBlock = function (blockId, result) {
+    if (!/^[a-z0-9-]{1,64}$/.test(String(blockId)) || !result || !(result.total > 0)) return Promise.resolve();
+    var data = this._read();
+    var old = data.blocks[blockId];
+    var res = { correct: result.correct, total: result.total, ts: result.ts || Date.now() };
+    var better = !old || (res.correct / res.total) >= (old.correct / old.total);
+    var next = better ? res : { correct: old.correct, total: old.total, ts: old.ts };
+    next.attempts = (old && old.attempts ? old.attempts : 0) + 1;
+    next.last = res.ts;
+    data.blocks[blockId] = next;
+    this._write(data);
+    return Promise.resolve();
   };
 
   LocalProgressStore.prototype.reset = function () {

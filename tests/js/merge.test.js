@@ -31,7 +31,7 @@ test("lab results deduplicated by key, newest first", () => {
 });
 
 test("empty and missing documents", () => {
-  assert.deepStrictEqual(merge(null, undefined), { done: [], checks: [], quiz: {}, tasks: {}, labs: [], evidence: {} });
+  assert.deepStrictEqual(merge(null, undefined), { done: [], checks: [], quiz: {}, tasks: {}, labs: [], evidence: {}, blocks: {} });
   const local = { done: ["a"], quiz: { a: { correct: 1, total: 2 } } };
   assert.deepStrictEqual(merge(local, {}), merge({}, local));
 });
@@ -87,5 +87,13 @@ test("merge: grader evidence wins over a record, otherwise the newer record", ()
   assert.deepStrictEqual(merge({ evidence: { "a:lab:0": r2 } }, { evidence: { "a:lab:0": r1 } }).evidence["a:lab:0"], r2);
   const m = merge({ evidence: { "a:lab:0": r1 } }, { evidence: { "b:lab:1": g } });
   assert.deepStrictEqual(Object.keys(m.evidence), ["a:lab:0", "b:lab:1"]);
+  assert.deepStrictEqual(merge(m, m), m);
+});
+
+// ------------------------------------------------------------------ practice control tests (docs/CONTROL-TESTS.md)
+test("blocks: best result kept, attempts and last take the maximum, malformed entries dropped", () => {
+  const m = merge({ blocks: { foundation: { correct: 14, total: 20, ts: 5, attempts: 3, last: 9 }, "Bad Id": { correct: 1, total: 2 } } },
+                  { blocks: { foundation: { correct: 17, total: 20, ts: 2, attempts: 1, last: 2 }, math: { correct: 13, total: 12 } } });
+  assert.deepStrictEqual(m.blocks, { foundation: { correct: 17, total: 20, ts: 2, attempts: 3, last: 9 } });
   assert.deepStrictEqual(merge(m, m), m);
 });

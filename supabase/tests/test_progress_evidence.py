@@ -55,3 +55,22 @@ def test_size_cap_is_512_kb(db):
     big = blob + "".join(hashlib.sha256(("x" + str(i)).encode()).hexdigest() for i in range(4800))
     savepoint_raises(db, errors.CheckViolation, "update public.progress set data = %s where user_id = %s",
                      (json.dumps({"labs": [{"pad": big}]}), uid))
+
+
+# ------------------------------------------------------------------ migration 0011: practice control tests
+def test_owner_saves_block_results(db):
+    uid = signup(db, "blk_owner")
+    act(db, uid)
+    data = {"blocks": {"foundation": {"correct": 17, "total": 20, "ts": 1, "attempts": 2, "last": 3}}}
+    save(db, uid, data)
+    got = db.execute("select data from public.progress where user_id = %s", (uid,)).fetchone()[0]
+    assert got["blocks"] == data["blocks"]
+
+
+@pytest.mark.parametrize("bad", [[], "x", {"foundation": 17}, {"foundation": {"correct": "17", "total": 20}},
+                                 {"foundation": {"total": 20}}])
+def test_malformed_blocks_rejected(db, bad):
+    uid = signup(db, "blk_bad")
+    act(db, uid)
+    savepoint_raises(db, errors.CheckViolation, "update public.progress set data = %s where user_id = %s",
+                     (json.dumps({"blocks": bad}), uid))

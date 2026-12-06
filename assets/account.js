@@ -65,11 +65,25 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     });
     return out;
   }
+  // practice control tests per block (docs/CONTROL-TESTS.md): {blockId: {correct, total, ts, attempts, last}}
+  function normBlocks(b) {
+    var out = {};
+    Object.keys(obj(b)).forEach(function (id) {
+      var r = obj(b[id]);
+      if (!/^[a-z0-9-]{1,64}$/.test(id) || !(typeof r.total === "number" && r.total > 0 && r.total <= 100) ||
+          !(typeof r.correct === "number" && r.correct >= 0 && r.correct <= r.total)) return;
+      var x = { correct: r.correct, total: r.total, ts: typeof r.ts === "number" ? r.ts : 0 };
+      if (typeof r.attempts === "number" && r.attempts > 0) x.attempts = Math.floor(r.attempts);
+      if (typeof r.last === "number") x.last = r.last;
+      out[id] = x;
+    });
+    return out;
+  }
   function norm(d) {
     d = obj(d);
     var labs = arr(d.labs).filter(function (l) { return l && typeof l === "object" && !Array.isArray(l); });
     return { done: arr(d.done).filter(isStr), checks: arr(d.checks).filter(isStr), quiz: obj(d.quiz), tasks: obj(d.tasks),
-             labs: labs, evidence: normEvidence(d.evidence, labs) };
+             labs: labs, evidence: normEvidence(d.evidence, labs), blocks: normBlocks(d.blocks) };
   }
   // grader evidence wins over a record; between two records the newer one
   function pickEvidence(x, y) {
@@ -83,7 +97,17 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
 
   function merge(a, b) {
     a = norm(a); b = norm(b);
-    var out = { done: [], checks: [], quiz: {}, tasks: {}, labs: [], evidence: {} };
+    var out = { done: [], checks: [], quiz: {}, tasks: {}, labs: [], evidence: {}, blocks: {} };
+    Object.keys(a.blocks).concat(Object.keys(b.blocks)).sort().forEach(function (k) {
+      var x = a.blocks[k] || null, y = b.blocks[k] || null;
+      var best = !x ? y : !y ? x : ratio(x) > ratio(y) ? x : ratio(y) > ratio(x) ? y : ((x.ts || 0) >= (y.ts || 0) ? x : y);
+      var r = Object.assign({}, best);
+      var att = Math.max((x && x.attempts) || 0, (y && y.attempts) || 0);
+      if (att) r.attempts = att;
+      var last = Math.max((x && x.last) || 0, (y && y.last) || 0);
+      if (last) r.last = last;
+      out.blocks[k] = r;
+    });
     Object.keys(a.evidence).concat(Object.keys(b.evidence)).sort().forEach(function (id) {
       out.evidence[id] = pickEvidence(a.evidence[id], b.evidence[id]);
     });

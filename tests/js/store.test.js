@@ -40,3 +40,12 @@ test("a grader import ticks the marks and records them as grader evidence over a
   assert.strictEqual(ev["a:lab:0"].src, "grader");
   assert.ok((await store.getChecks("")).has("a:lab:0"));
 });
+
+test("blocks: best result kept, attempts counted, bad ids refused", async () => {
+  const { store } = freshStore({});
+  await store.setBlock("foundation", { correct: 12, total: 20, ts: 1 });
+  await store.setBlock("foundation", { correct: 17, total: 20, ts: 2 });
+  await store.setBlock("foundation", { correct: 10, total: 20, ts: 3 });
+  await store.setBlock("Bad Id", { correct: 1, total: 2 });
+  assert.deepStrictEqual(await store.getBlocks(), { foundation: { correct: 17, total: 20, ts: 2, attempts: 3, last: 3 } });
+});
