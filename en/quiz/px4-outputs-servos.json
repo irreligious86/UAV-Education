@@ -113,6 +113,19 @@
    ],
    "answer": 1,
    "explain": "With COM_PREARM_MODE = 0 there is no prearm state: when disarmed every output sits at DIS, and the servo value is not used. Value 2 enables prearm 5 s after boot, and the servos (but not the motors) start working. 400 Hz is the wrong rate for an analog servo, but the surfaces would still move. The sliders work because in 1.18 output testing is always allowed (before 1.18 COM_MOT_TEST_EN = 0 could forbid it)."
+  },
+  {
+   "q": "In Actuators motor 4 does not spin, and motor 3 responds on two outputs. Why?",
+   "kind": "apply",
+   "fragment": "# PX4 v1.18, quadcopter, parameters exported from QGC\nPWM_MAIN_FUNC1  101\nPWM_MAIN_FUNC2  102\nPWM_MAIN_FUNC3  103\nPWM_MAIN_FUNC4  103",
+   "options": [
+    "Values 101–104 are servos in PX4, and the motor functions start at 201, so motor 4 is not assigned at all",
+    "PWM_MAIN_FUNC numbers outputs from zero, so FUNC4 is the fifth output",
+    "The fourth output needs a timer of its own, and functions on one timer must match",
+    "Outputs 3 and 4 got the same function 103 (Motor 3), and Motor 4 (104) is not assigned"
+   ],
+   "answer": 3,
+   "explain": "PX4 output functions: Motor 1…12 are 101…112, Servo 1…15 are 201…215. FUNC3 and FUNC4 are both 103, so motor 3 is output twice and motor 4 nowhere. PWM_MAIN_FUNC4 = 104 is needed."
   }
  ]
 }

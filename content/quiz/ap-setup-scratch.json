@@ -93,6 +93,19 @@
    ],
    "answer": 0,
    "explain": "VibeZ 46 м/с² выше порога 30 и есть клиппинг акселерометра — высота и AltHold будут плыть, AutoTune прервётся или подберёт мусор. Газ висения 0.31 в рабочем диапазоне 0.2–0.5; MOT_THST_HOVER обучается сам (MOT_HOVER_LEARN = 2)."
+  },
+  {
+   "q": "Что произойдёт при потере сигнала пульта в полёте?",
+   "kind": "apply",
+   "fragment": "# ArduCopter after setup; receiver set to \"no pulses\" on signal loss\nFS_THR_ENABLE,0\nFS_THR_VALUE,975\nFS_GCS_ENABLE,0\nRC3_MIN,1000",
+   "options": [
+    "Ничего: FS_THR_ENABLE = 0 выключает радио-failsafe, аппарат продолжит полёт в текущем режиме",
+    "Аппарат выполнит RTL: потеря импульсов включает радио-failsafe с возвратом домой независимо от FS_THR_ENABLE",
+    "Аппарат сядет на месте, потому что FS_THR_VALUE 975 ниже RC3_MIN и это включает Land",
+    "Аппарат выключит моторы, так как FS_GCS_ENABLE = 0 переводит любой failsafe в дизарм"
+   ],
+   "answer": 0,
+   "explain": "FS_THR_ENABLE — включение радио-failsafe: 0 = Disabled, 1 = всегда RTL, 3 = всегда Land и т. д. При 0 ни потеря импульсов, ни падение газа ниже FS_THR_VALUE не дают действия; FS_GCS_ENABLE = 0 касается только потери связи с наземной станцией."
   }
  ]
 }

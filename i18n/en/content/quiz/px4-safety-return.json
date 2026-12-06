@@ -111,6 +111,19 @@
    ],
    "answer": 1,
    "explain": "The land detector goes through three stages in 1 s (in 1.18 this time is hard-coded in MulticopterLandDetector.cpp; before 1.18 LNDMC_TRIG_TIME = 1 s) and sets landed; commander waits COM_DISARM_LAND = 2 s and disarms. COM_SPOOLUP_TIME is about arming, COM_DISARM_PRFLT about the case where the vehicle did not take off."
+  },
+  {
+   "q": "What does the multicopter do if the radio link is lost in flight at 50 m?",
+   "kind": "apply",
+   "fragment": "# PX4 v1.18, multicopter, safety parameters\nCOM_RC_LOSS_T   0.5\nNAV_RCL_ACT     6\nRTL_RETURN_ALT  60",
+   "options": [
+    "After 0.5 s it climbs to 60 m and returns home, since RTL_RETURN_ALT is set",
+    "It hovers in Hold and waits for the link to come back",
+    "After 0.5 s it stops the motors: NAV_RCL_ACT = 6 is Disarm, and the aircraft falls",
+    "It lands on the spot, because with COM_RC_LOSS_T below 1 s PX4 always picks Land instead of the configured action"
+   ],
+   "answer": 2,
+   "explain": "NAV_RCL_ACT: 1 Hold, 2 Return (default), 3 Land, 5 Terminate, 6 Disarm, 7 Hold without failsafe. The value 6 stops the motors on a radio loss in the air; RTL_RETURN_ALT is used only when the action is Return. A multicopter normally uses 2 or 3."
   }
  ]
 }

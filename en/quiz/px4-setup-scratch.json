@@ -91,6 +91,19 @@
    ],
    "answer": 2,
    "explain": "I = (V_adc − offset) · A_PER_V, and the current reads 6.7 % low: 36.0 × 2465 / 2310 = 38.42. The offset corrects the error at zero current, not the scale; BAT1_CAPACITY is the battery capacity (≈ 90 % of rated)."
+  },
+  {
+   "q": "Why will the low-battery warning on this aircraft not come in time?",
+   "kind": "apply",
+   "fragment": "# PX4 v1.18, aircraft flown on a 6S LiPo\nBAT1_N_CELLS    4\nBAT1_V_CHARGED  4.20\nBAT1_V_EMPTY    3.50\nBAT1_CAPACITY   -1\nCOM_LOW_BAT_ACT 3",
+   "options": [
+    "BAT1_V_EMPTY 3.50 V is too low for LiPo, so the warning comes only once the pack is already completely empty",
+    "4 cells are set for a 6S pack: the per-cell voltage is 1.5 times too high, the charge stays near 100 %",
+    "BAT1_CAPACITY = -1 forbids every battery warning until the pack capacity is set in mAh",
+    "COM_LOW_BAT_ACT = 3 means \"warning only\", and there will be no action"
+   ],
+   "answer": 1,
+   "explain": "PX4 divides the pack voltage by BAT1_N_CELLS. A 6S pack at 22 V gives 5.5 V \"per cell\" with 4 cells, above BAT1_V_CHARGED, so the charge estimate sits at 100 % almost to the end. Capacity -1 only turns off the current-based count; BAT1_N_CELLS = 6 is needed."
   }
  ]
 }

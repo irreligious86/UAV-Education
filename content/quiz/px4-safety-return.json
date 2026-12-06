@@ -111,6 +111,19 @@
    ],
    "answer": 1,
    "explain": "Land detector проходит три стадии за 1 с (в 1.18 это время зашито в MulticopterLandDetector.cpp; до 1.18 — LNDMC_TRIG_TIME = 1 с) и выставляет landed; commander ждёт COM_DISARM_LAND = 2 с и дизармит. COM_SPOOLUP_TIME относится к арму, COM_DISARM_PRFLT — к случаю, когда аппарат не взлетел."
+  },
+  {
+   "q": "Что сделает мультикоптер, если в полёте на 50 м пропадёт связь с пультом?",
+   "kind": "apply",
+   "fragment": "# PX4 v1.18, multicopter, safety parameters\nCOM_RC_LOSS_T   0.5\nNAV_RCL_ACT     6\nRTL_RETURN_ALT  60",
+   "options": [
+    "Через 0.5 с наберёт 60 м и вернётся домой, ведь RTL_RETURN_ALT задан",
+    "Зависнет на месте в Hold и будет ждать восстановления связи",
+    "Через 0.5 с выключит моторы: NAV_RCL_ACT = 6 — это Disarm, и аппарат упадёт",
+    "Сядет на месте, потому что при COM_RC_LOSS_T меньше 1 с PX4 всегда выбирает Land вместо заданного действия"
+   ],
+   "answer": 2,
+   "explain": "NAV_RCL_ACT: 1 Hold, 2 Return (по умолчанию), 3 Land, 5 Terminate, 6 Disarm, 7 Hold без failsafe. Значение 6 при потере пульта в воздухе выключает моторы; RTL_RETURN_ALT используется, только если действие — Return. Для мультикоптера обычно 2 или 3."
   }
  ]
 }

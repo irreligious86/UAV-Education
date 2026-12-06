@@ -91,6 +91,19 @@
       ],
       "answer": 0,
       "explain": "The voltage threshold is set, but the action is 0, so nothing will happen; the RC failsafe is disabled."
+    },
+    {
+      "q": "The pilot expects the aircraft not to fly further than 150 m from home. What is wrong?",
+      "kind": "apply",
+      "fragment": "# ArduCopter fence from the .param file\nFENCE_ENABLE,1\nFENCE_TYPE,1\nFENCE_ALT_MAX,60\nFENCE_RADIUS,150\nFENCE_ACTION,1",
+      "options": [
+        "FENCE_ACTION = 1 only warns, a return needs FENCE_ACTION = 2",
+        "FENCE_TYPE = 1 enables only the altitude ceiling; the circle (bit value 2) is off, so the radius does nothing",
+        "FENCE_RADIUS is in centimetres, so 150 is only 1.5 m, and the fence trips as soon as the aircraft lifts off from home position",
+        "FENCE_ALT_MAX 60 m is above the allowed limit, so the firmware switches the whole fence off"
+      ],
+      "answer": 1,
+      "explain": "FENCE_TYPE is a bitmask: 1 max altitude, 2 circle around home, 4 polygons, 8 min altitude. The value 1 enables only the ceiling; a circle needs 3 (altitude + circle). FENCE_RADIUS is in metres (30–10000), FENCE_ACTION 1 is RTL or Land."
     }
   ]
 }

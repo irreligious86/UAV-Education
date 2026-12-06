@@ -113,6 +113,19 @@
    ],
    "answer": 2,
    "explain": "В `RC_Channel.cpp` реле получает состояние `ch_flag == HIGH`: включено только в верхнем положении, среднее и нижнее выключают."
+  },
+  {
+   "q": "Квадрокоптер после сборки не проходит тест моторов. Что не так в файле параметров?",
+   "kind": "apply",
+   "fragment": "# ArduCopter, quad X, part of the .param file\nFRAME_CLASS,1\nFRAME_TYPE,1\nSERVO1_FUNCTION,33\nSERVO2_FUNCTION,34\nSERVO3_FUNCTION,35\nSERVO4_FUNCTION,35",
+   "options": [
+    "FRAME_TYPE = 1 — это H-рама, для X нужен FRAME_TYPE = 0, поэтому порядок моторов другой",
+    "Функции 33–36 — это сервы, для моторов нужны функции 1–4 в SERVOx_FUNCTION",
+    "Выходы 3 и 4 оба получили функцию 35 (Motor3), а Motor4 (36) не назначен ни на один выход",
+    "SERVO1–4 по умолчанию заняты сервами и подвесом, поэтому моторы квадрокоптера должны начинаться с SERVO5"
+   ],
+   "answer": 2,
+   "explain": "SERVOx_FUNCTION 33–36 — Motor1–Motor4. Здесь 35 стоит дважды: мотор 3 выведен на два выхода, а мотора 4 нет. Исправление — SERVO4_FUNCTION = 36 и проверка порядка тестом моторов без пропов. FRAME_CLASS 1 = Quad, FRAME_TYPE 1 = X."
   }
  ]
 }

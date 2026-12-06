@@ -113,6 +113,19 @@
    ],
    "answer": 2,
    "explain": "In `RC_Channel.cpp` the relay gets the state `ch_flag == HIGH`: it is on only in the high position, and the middle and low positions turn it off."
+  },
+  {
+   "q": "After the build the quadcopter fails the motor test. What is wrong in the parameter file?",
+   "kind": "apply",
+   "fragment": "# ArduCopter, quad X, part of the .param file\nFRAME_CLASS,1\nFRAME_TYPE,1\nSERVO1_FUNCTION,33\nSERVO2_FUNCTION,34\nSERVO3_FUNCTION,35\nSERVO4_FUNCTION,35",
+   "options": [
+    "FRAME_TYPE = 1 is an H frame, X needs FRAME_TYPE = 0, so the motor order is different",
+    "Functions 33–36 are servos, motors need functions 1–4 in SERVOx_FUNCTION",
+    "Outputs 3 and 4 both got function 35 (Motor3), and Motor4 (36) is assigned to no output",
+    "SERVO1–4 are taken by servos and the gimbal by default, so a quadcopter's motors must start at SERVO5"
+   ],
+   "answer": 2,
+   "explain": "SERVOx_FUNCTION 33–36 are Motor1–Motor4. Here 35 appears twice: motor 3 goes to two outputs and motor 4 to none. The fix is SERVO4_FUNCTION = 36 and a check of the order with the motor test, props off. FRAME_CLASS 1 = Quad, FRAME_TYPE 1 = X."
   }
  ]
 }
