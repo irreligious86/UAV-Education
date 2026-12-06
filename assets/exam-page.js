@@ -46,13 +46,16 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     }).join("");
   }
 
+  // find-the-error items carry a log or config fragment (migration 0012), shown preformatted and escaped
+  function frag(q) { return q.fragment ? '<pre class="uav-quiz__fragment">' + esc(q.fragment) + "</pre>" : ""; }
+
   function renderExam(r) {
     current = r;
     show("run");
     $("[data-ex-title]").textContent = r.title;
     var draft = readDraft(r.attempt);
     $("[data-ex-questions]").innerHTML = r.questions.map(function (q, i) {
-      return '<fieldset class="exam-q"><legend>' + (i + 1) + ". " + esc(q.q) + "</legend>" +
+      return '<fieldset class="exam-q"><legend>' + (i + 1) + ". " + esc(q.q) + "</legend>" + frag(q) +
         q.options.map(function (o, k) {
           return '<label class="exam-opt"><input type="radio" name="q' + q.id + '" value="' + k + '"' + (draft[q.id] === k ? " checked" : "") +
             ' data-q="' + q.id + '"> ' + esc(o) + "</label>";
@@ -98,7 +101,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     $("[data-ex-review]").innerHTML = res.review ? res.review.map(function (r) {
       var x = q[r.id] || { q: "?", options: [] };
       var ok = r.your === r.answer;
-      return '<li><strong>' + esc(x.q) + "</strong><br>" + (ok ? "✓ " : "✗ ") + T("твой ответ: ") + esc(r.your == null ? "—" : x.options[r.your]) +
+      return '<li><strong>' + esc(x.q) + "</strong>" + frag(x) + "<br>" + (ok ? "✓ " : "✗ ") + T("твой ответ: ") + esc(r.your == null ? "—" : x.options[r.your]) +
         (ok ? "" : T(" · верно: ") + esc(x.options[r.answer])) + (r.explain ? '<br><span class="gc-muted">' + esc(r.explain) + "</span>" : "") + "</li>";
     }).join("") : T('<li class="gc-muted">Разбор ответов скрыт: он появится после последней попытки или когда экзамен закроется (если преподаватель его включил).</li>');
     current = null;

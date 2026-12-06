@@ -48,7 +48,7 @@ def test_exam_start_returns_questions_without_answers(db, users):
     r = start(db, users["alice"], eid)
     assert len(r["questions"]) == 3
     for q in r["questions"]:
-        assert set(q) == {"id", "q", "options"}
+        assert set(q) == {"id", "q", "options", "fragment"} and q["fragment"] is None
     assert "answer" not in json.dumps(r) and "explain" not in json.dumps(r)
 
 
@@ -293,3 +293,17 @@ def test_browser_roles_have_no_sequence_privileges(db):
                          where n.nspname = 'public' and c.relkind = 'S'
                            and (has_sequence_privilege('anon', c.oid, 'usage') or has_sequence_privilege('authenticated', c.oid, 'usage'))""").fetchall()
     assert rows == []
+
+
+# ------------------------------------------------------------------ find-the-error items (migration 0012)
+def test_fragment_reaches_the_student_and_is_bounded(db, users):
+    eid = make_exam(db, users["adam"], n=0, per_attempt=1)
+    act(db, users["adam"])
+    db.execute("insert into public.exam_questions (exam_id, q, options, answer, fragment) values (%s, 'Fault?', %s, 1, %s)",
+               (eid, json.dumps(["a", "b"]), "set gyro_lpf1_static_hz = 0"))
+    savepoint_raises(db, errors.CheckViolation,
+                     "insert into public.exam_questions (exam_id, q, options, answer, fragment) values (%s, 'x', %s, 0, %s)",
+                     (eid, json.dumps(["a", "b"]), "x" * 1501))
+    as_postgres(db)
+    r = start(db, users["alice"], eid)
+    assert r["questions"][0]["fragment"] == "set gyro_lpf1_static_hz = 0"

@@ -41,7 +41,8 @@ const FAKE = fs.readFileSync(path.join(__dirname, "fake-supabase.js"), "utf8");
     questions: [
       { q: "Напряжение хранения LiPo на банку?", options: ["4.20 В", "3.80–3.85 В", "3.30 В"], answer: 1, explain: "Storage 3.80–3.85 В." },
       { q: "Сколько дБ даёт удвоение мощности?", options: ["3 дБ", "6 дБ", "10 дБ"], answer: 0, explain: "10·log10(2) ≈ 3 дБ." },
-      { q: "Порог посадки LiPo под нагрузкой?", options: ["3.5 В", "2.5 В", "4.0 В"], answer: 0, explain: "≈ 3.5 В на банку." }
+      { q: "Порог посадки LiPo под нагрузкой?", options: ["3.5 В", "2.5 В", "4.0 В"], answer: 0, explain: "≈ 3.5 В на банку.",
+        fragment: "set vbat_warning_cell_voltage = <b>350</b>" }
     ] };
   const file = path.join(os.tmpdir(), "bank-power.json");
   fs.writeFileSync(file, JSON.stringify(bank));
@@ -65,7 +66,9 @@ const FAKE = fs.readFileSync(path.join(__dirname, "fake-supabase.js"), "utf8");
   await p.waitForSelector('[data-ex="run"]:not([hidden]) fieldset');
   assert.strictEqual(await p.$$eval("[data-ex-questions] fieldset", (f) => f.length), 3);
   assert.ok(!/Storage 3\.80|10·log10/.test(await p.evaluate(() => document.body.innerHTML)));
-  ok("student starts: 3 questions, no answers or explanations in the page");
+  const pre = await p.$$eval("[data-ex-questions] pre.uav-quiz__fragment", (x) => x.map((e) => e.textContent));
+  assert.deepStrictEqual(pre, ["set vbat_warning_cell_voltage = <b>350</b>"], "the fragment is shown once, as text");
+  ok("student starts: 3 questions, no answers or explanations in the page; the fragment shown escaped");
 
   // answer two right, one wrong (the test reads the fake database; the page cannot)
   const key = await p.evaluate(() => { const db = JSON.parse(localStorage.getItem("fake-supabase-db")); const m = {}; db.exam_questions.forEach((q) => { m[q.id] = q.answer; }); return m; });
@@ -87,6 +90,7 @@ const FAKE = fs.readFileSync(path.join(__dirname, "fake-supabase.js"), "utf8");
   const score = await p.textContent("[data-ex-score]");
   assert.ok(/Сдан/.test(score) && /2 из 3/.test(score) && /67 %/.test(score), score);
   assert.strictEqual(await p.$$eval("[data-ex-review] li", (l) => l.length), 3);
+  assert.strictEqual(await p.$$eval("[data-ex-review] pre.uav-quiz__fragment", (x) => x.length), 1, "fragment in the review");
   ok("submit: graded 2 of 3 (67 %), passed at 60 %, review shown");
 
   await p.click("[data-ex-back]");

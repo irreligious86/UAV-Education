@@ -217,7 +217,7 @@
                   deadline: new Date(now + e.time_limit_min * 60000).toISOString(), question_ids: ids, submitted_at: null };
           db.exam_attempts.push(run); save(db);
         }
-        var qs = run.question_ids.map(function (id) { var x = db.exam_questions.filter(function (y) { return y.id === id; })[0]; return { id: x.id, q: x.q, options: x.options }; });
+        var qs = run.question_ids.map(function (id) { var x = db.exam_questions.filter(function (y) { return y.id === id; })[0]; return { id: x.id, q: x.q, options: x.options, fragment: x.fragment == null ? null : x.fragment }; });   // 0012
         return ok({ attempt: run.id, exam: e.id, title: e.title, deadline: run.deadline, questions: qs });
       }
       if (name === "exam_submit") {

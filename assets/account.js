@@ -588,7 +588,11 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       ["pass_pct", "questions_per_attempt", "time_limit_min", "attempts_allowed", "show_review", "module_id"].forEach(function (k) { if (bank[k] != null) row[k] = bank[k]; });
       if (row.questions_per_attempt == null) row.questions_per_attempt = Math.min(10, qs.length);
       return st.client.from("exams").insert(row).select("id").single().then(check).then(function (e) {
-        var items = qs.map(function (q) { return { exam_id: e.id, q: q.q, options: q.options, answer: q.answer, explain: q.explain || "" }; });
+        var items = qs.map(function (q) {
+          var row = { exam_id: e.id, q: q.q, options: q.options, answer: q.answer, explain: q.explain || "" };
+          if (q.fragment) row.fragment = q.fragment;          // find-the-error items (migration 0012)
+          return row;
+        });
         return st.client.from("exam_questions").insert(items).then(check).then(function () { return e.id; })
           .catch(function (err) {   // keep the database clean if the bank was rejected
             return st.client.from("exams").delete().eq("id", e.id).then(function () { throw err; });

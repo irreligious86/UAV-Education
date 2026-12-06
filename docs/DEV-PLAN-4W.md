@@ -135,7 +135,7 @@ so slots are armed in a rolling window:
 | D3 | English at the site root, Russian under `/ru/` | slot 99, 28 Dec | Russian stays at the root |
 | D4 | Supabase go-live steps (accounts) | any time | accounts stay disabled |
 | D5 | Russian term for "tuning" (about 200 uses) | slot 53, 16 Dec | current wording stays |
-| D6 | Who writes the private items of graded control tests (`docs/CONTROL-TESTS.md`): Alex, Claude as files outside the repo, or none | slot 49, 15 Dec | new find-the-error items go into the public quizzes; graded banks wait |
+| D6 | Who writes the private items of graded control tests and final exams (`docs/CONTROL-TESTS.md`, `docs/FINAL-EXAMS.md`): Alex, Claude as files outside the repo, or none | slot 49, 15 Dec | new find-the-error items go into the public quizzes; graded banks wait |
 
 ## Week 1 — Stage 1: fix what exists
 
@@ -198,7 +198,7 @@ Slots 29–56, 10 Dec 19:20 to 17 Dec 13:20 UTC.
 | 46 | Tue 15 Dec 01:20 | [x] | Find-the-error items: estimation, navigation and companion computer. |
 | 47 | Tue 15 Dec 07:20 | [x] | Configuration checker: paste a `diff all` or parameter file and get it checked against the lesson criteria, for the four setup-from-scratch labs where this is technically possible. |
 | 48 | Tue 15 Dec 13:20 | [x] | Tests for the configuration checker and an independent check with real configuration files. |
-| 49 | Tue 15 Dec 19:20 | [ ] | Final exams for each major direction (four firmware paths and the engineering path): composition, threshold, wiring into the exam page. |
+| 49 | Tue 15 Dec 19:20 | [x] | Final exams for each major direction (four firmware paths and the engineering path): composition, threshold, wiring into the exam page. Done 6 Dec: `docs/FINAL-EXAMS.md`, `scripts/make_exam_bank.py`, migration 0012 (fragments in exams); graded banks wait for D6. |
 | 50 | Wed 16 Dec 01:20 | [ ] | Practical qualification tasks per direction: required artifacts and an acceptance rubric usable for self-review, peer review or an instructor. |
 | 51 | Wed 16 Dec 07:20 | [ ] | Competence map, data: `data/competencies.json` linking each skill to the modules, labs and exams that confirm it. |
 | 52 | Wed 16 Dec 13:20 | [ ] | Competence map, page: progress shows confirmed skills, not only a percentage. |
