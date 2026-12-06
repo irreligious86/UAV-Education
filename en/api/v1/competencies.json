@@ -1,0 +1,634 @@
+{
+ "version": 1,
+ "domains": [
+  {
+   "id": "base",
+   "title": "Foundations and safety"
+  },
+  {
+   "id": "radio",
+   "title": "Radio and video"
+  },
+  {
+   "id": "firmware",
+   "title": "Firmware: setup and tuning"
+  },
+  {
+   "id": "control",
+   "title": "Control, estimation and navigation"
+  },
+  {
+   "id": "code",
+   "title": "Code on board"
+  },
+  {
+   "id": "vision",
+   "title": "Perception"
+  }
+ ],
+ "skills": [
+  {
+   "id": "flight-physics",
+   "domain": "base",
+   "title": "Flight physics and powertrain",
+   "can": "Explains why the aircraft flies and sizes the powertrain for a task, with T/W and flight time calculated",
+   "modules": [
+    "f-physics",
+    "f-mechanics",
+    "f-aero-props",
+    "des-sizing",
+    "des-thrust-stand"
+   ],
+   "labs": [
+    "f-physics",
+    "f-aero-props",
+    "des-thrust-stand"
+   ],
+   "gates": []
+  },
+  {
+   "id": "power",
+   "domain": "base",
+   "title": "Power and on-board electrics",
+   "can": "Designs and checks the on-board power: batteries, BEC, wiring, interference, with measurements rather than by eye",
+   "modules": [
+    "f-electricity-101",
+    "f-power",
+    "el-power-design",
+    "el-measure",
+    "el-battery-packs",
+    "el-wiring",
+    "el-emi",
+    "el-redundancy",
+    "el-kicad"
+   ],
+   "labs": [
+    "f-power",
+    "el-measure",
+    "el-power-design",
+    "el-emi"
+   ],
+   "gates": []
+  },
+  {
+   "id": "propulsion",
+   "domain": "base",
+   "title": "Motors and ESCs",
+   "can": "Connects and sets up motors and ESCs: protocol, ESC firmware, direction and balance",
+   "modules": [
+    "f-motors-esc",
+    "f-esc-firmware",
+    "bf-motor-balance"
+   ],
+   "labs": [
+    "f-motors-esc",
+    "f-esc-firmware"
+   ],
+   "gates": []
+  },
+  {
+   "id": "build",
+   "domain": "base",
+   "title": "Build and component choice",
+   "can": "Chooses components for the task and budget and builds a mechanically sound aircraft",
+   "modules": [
+    "f-fc-sensors",
+    "f-frame-mech",
+    "f-components-choice",
+    "f-starter-kit",
+    "f-micro-whoop",
+    "el-peripherals"
+   ],
+   "labs": [
+    "f-components-choice",
+    "f-frame-mech"
+   ],
+   "gates": []
+  },
+  {
+   "id": "safety-ops",
+   "domain": "base",
+   "title": "Safety and field operations",
+   "can": "Prepares and runs flights by the rules: checklists, weather, crew, maintenance, crash reviews",
+   "modules": [
+    "f-safety",
+    "f-regulations",
+    "ops-pilot-training",
+    "ops-weather",
+    "ops-field",
+    "ops-case-studies",
+    "ops-maintenance",
+    "diag-troubleshooting",
+    "f-remote-id-security"
+   ],
+   "labs": [
+    "f-safety",
+    "ops-field",
+    "ops-maintenance"
+   ],
+   "gates": [
+    {
+     "capstone": "cap-perception",
+     "criterion": 2
+    }
+   ]
+  },
+  {
+   "id": "rc-link",
+   "domain": "radio",
+   "title": "Radio control and telemetry",
+   "can": "Sets up the transmitter and the radio link, calculates the link budget and chooses antennas",
+   "modules": [
+    "link-protocols",
+    "link-edgetx",
+    "link-elrs",
+    "tx-lua-widgets",
+    "link-telemetry-radios",
+    "rf-antennas",
+    "rf-link-budget"
+   ],
+   "labs": [
+    "link-edgetx",
+    "link-elrs",
+    "rf-antennas",
+    "rf-link-budget"
+   ],
+   "gates": []
+  },
+  {
+   "id": "fpv-video",
+   "domain": "radio",
+   "title": "FPV video and OSD",
+   "can": "Sets up analog and digital video and the OSD so that the pilot sees the data needed",
+   "modules": [
+    "link-vtx",
+    "link-digital-video",
+    "bf-hd-osd-video",
+    "per-fpv-footage"
+   ],
+   "labs": [
+    "link-vtx",
+    "bf-hd-osd-video"
+   ],
+   "gates": []
+  },
+  {
+   "id": "bf-setup",
+   "domain": "firmware",
+   "title": "Betaflight: setup and failsafe",
+   "can": "Sets up Betaflight from a blank board: ports, modes, OSD, arming and failsafe, and proves it works by a test",
+   "modules": [
+    "bf-intro",
+    "bf-ports",
+    "bf-modes-osd",
+    "bf-failsafe",
+    "bf-setup-scratch",
+    "bf-arming-safety",
+    "bf-features-tour",
+    "bf-cli",
+    "bf-cli-automation",
+    "bf-gps-setup",
+    "bf-servos-pwm",
+    "bf-led-buzzer",
+    "bf-adjustments"
+   ],
+   "labs": [
+    "bf-failsafe",
+    "bf-setup-scratch",
+    "bf-cli"
+   ],
+   "gates": [
+    {
+     "capstone": "cap-first-quad",
+     "criterion": 0
+    },
+    {
+     "capstone": "cap-first-quad",
+     "criterion": 1
+    }
+   ]
+  },
+  {
+   "id": "bf-tuning",
+   "domain": "firmware",
+   "title": "Betaflight: tuning from logs",
+   "can": "Tunes filters and PID from Blackbox and spectra, and backs the decision with numbers",
+   "modules": [
+    "data-python",
+    "ctl-signals",
+    "bf-pid-reg-in-bf",
+    "bf-blackbox",
+    "bf-filters",
+    "bf-rpm-filter",
+    "bf-pid",
+    "bf-tuning-method",
+    "bf-rates-rc"
+   ],
+   "labs": [
+    "bf-filters",
+    "bf-pid",
+    "bf-tuning-method"
+   ],
+   "gates": [
+    {
+     "capstone": "cap-tune-by-logs",
+     "criterion": 2
+    }
+   ]
+  },
+  {
+   "id": "inav-setup",
+   "domain": "firmware",
+   "title": "INAV: GPS aircraft",
+   "can": "Sets up INAV from a blank board: GPS, compass, RTH, failsafe, calibration and a backup",
+   "modules": [
+    "inav-intro",
+    "inav-gps",
+    "inav-setup-scratch",
+    "inav-sensors-extra",
+    "inav-mc-tuning",
+    "inav-cli-backup",
+    "inav-osd-hd",
+    "inav-adjustments",
+    "inav-telemetry-gcs",
+    "inav-geozones-landing",
+    "inav-led-pinio-beeper",
+    "inav-ipf"
+   ],
+   "labs": [
+    "inav-setup-scratch",
+    "inav-cli-backup"
+   ],
+   "gates": [
+    {
+     "capstone": "cap-inav-gps",
+     "criterion": 0
+    },
+    {
+     "capstone": "cap-inav-gps",
+     "criterion": 2
+    }
+   ]
+  },
+  {
+   "id": "inav-wing",
+   "domain": "firmware",
+   "title": "INAV: wing and missions",
+   "can": "Sets up a wing and its mixer in INAV and flies a waypoint mission",
+   "modules": [
+    "inav-setup-wing",
+    "inav-wing",
+    "inav-mixer-vtol",
+    "inav-missions"
+   ],
+   "labs": [
+    "inav-setup-wing",
+    "inav-missions"
+   ],
+   "gates": []
+  },
+  {
+   "id": "ap-setup",
+   "domain": "firmware",
+   "title": "ArduPilot: setup and fault tolerance",
+   "can": "Sets up ArduPilot in Mission Planner: outputs, sensors, modes, failsafe and geofence",
+   "modules": [
+    "ap-intro",
+    "ap-setup-scratch",
+    "ap-outputs",
+    "ap-sensors",
+    "ap-notify",
+    "ap-osd-video",
+    "ap-aux-tune",
+    "ap-payload",
+    "ap-safety-fs"
+   ],
+   "labs": [
+    "ap-setup-scratch",
+    "ap-safety-fs"
+   ],
+   "gates": [
+    {
+     "capstone": "cap-heavy-or-vtol",
+     "criterion": 0
+    },
+    {
+     "capstone": "cap-heavy-or-vtol",
+     "criterion": 1
+    }
+   ]
+  },
+  {
+   "id": "ap-missions",
+   "domain": "firmware",
+   "title": "ArduPilot: missions, logs and scripts",
+   "can": "Plans and runs missions in SITL, reviews logs and writes Lua scripts",
+   "modules": [
+    "ap-sitl",
+    "tools-gazebo",
+    "ap-missions",
+    "ap-logs",
+    "ap-lua"
+   ],
+   "labs": [
+    "ap-sitl",
+    "ap-missions",
+    "ap-logs",
+    "ap-lua"
+   ],
+   "gates": []
+  },
+  {
+   "id": "ap-tuning",
+   "domain": "firmware",
+   "title": "ArduPilot: tuning and heavy platforms",
+   "can": "Tunes an ArduPilot multirotor (AUTOTUNE, filters) and prepares a heavy platform for a motor failure",
+   "modules": [
+    "ap-tuning",
+    "ap-heavy"
+   ],
+   "labs": [
+    "ap-tuning",
+    "ap-heavy"
+   ],
+   "gates": []
+  },
+  {
+   "id": "fixed-wing-vtol",
+   "domain": "firmware",
+   "title": "Fixed-wing and VTOL",
+   "can": "Sets up a plane and a QuadPlane: CG, control surfaces, transitions, wing tuning",
+   "modules": [
+    "aero-stability",
+    "aero-wing",
+    "ap-setup-plane",
+    "ap-vtol-anatomy",
+    "ap-quadplane",
+    "ap-vtol-modes",
+    "ap-plane-tuning"
+   ],
+   "labs": [
+    "aero-stability",
+    "ap-setup-plane",
+    "ap-vtol-modes",
+    "ap-plane-tuning"
+   ],
+   "gates": [
+    {
+     "capstone": "cap-heavy-or-vtol",
+     "criterion": 3
+    }
+   ]
+  },
+  {
+   "id": "px4-setup",
+   "domain": "firmware",
+   "title": "PX4: setup and failsafe",
+   "can": "Sets up PX4 in QGroundControl: sensors, Actuators, modes, failsafe matrix, ULog review",
+   "modules": [
+    "px4-intro",
+    "px4-setup-scratch",
+    "px4-safety-return",
+    "px4-rc-tuning",
+    "px4-outputs-servos",
+    "px4-architecture",
+    "px4-console-params",
+    "px4-hardware-peripherals",
+    "px4-camera-gimbal",
+    "px4-setup-vtol",
+    "px4-control"
+   ],
+   "labs": [
+    "px4-setup-scratch",
+    "px4-safety-return"
+   ],
+   "gates": [
+    {
+     "capstone": "cap-px4-scratch",
+     "criterion": 0
+    },
+    {
+     "capstone": "cap-px4-scratch",
+     "criterion": 1
+    }
+   ]
+  },
+  {
+   "id": "control-theory",
+   "domain": "control",
+   "title": "Control theory",
+   "can": "Describes a control loop, control allocation to the motors and guidance, judges stability and identifies the system from data",
+   "modules": [
+    "math-ode-dyn",
+    "ctl-theory",
+    "ctl-sysid",
+    "ctl-allocation",
+    "ctl-guidance"
+   ],
+   "labs": [
+    "ctl-theory",
+    "ctl-sysid"
+   ],
+   "gates": []
+  },
+  {
+   "id": "estimation",
+   "domain": "control",
+   "title": "State estimation",
+   "can": "Understands sensor errors, attitude and the Kalman filter, and chooses the estimator in the autopilot",
+   "modules": [
+    "math-linalg-rot",
+    "math-prob-est",
+    "est-sensors",
+    "est-attitude",
+    "est-kalman",
+    "ap-ekf",
+    "ap-ahrs-choice",
+    "est-alt-sources"
+   ],
+   "labs": [
+    "est-attitude",
+    "est-kalman",
+    "ap-ahrs-choice"
+   ],
+   "gates": []
+  },
+  {
+   "id": "navigation",
+   "domain": "control",
+   "title": "Navigation",
+   "can": "Works with GNSS, RTK and navigation without GNSS, and accounts for interference",
+   "modules": [
+    "est-gnss",
+    "nav-rtk",
+    "nav-indoor",
+    "nav-terrain",
+    "nav-resilience"
+   ],
+   "labs": [
+    "est-gnss",
+    "nav-rtk",
+    "nav-resilience"
+   ],
+   "gates": []
+  },
+  {
+   "id": "mavlink",
+   "domain": "code",
+   "title": "MAVLink",
+   "can": "Reads and writes MAVLink: the frame, acknowledged commands, parameters, routing, their own component",
+   "modules": [
+    "comp-mavlink",
+    "mav-protocol",
+    "mav-services",
+    "mav-sdk",
+    "mav-routing",
+    "mav-component",
+    "mav-multi-vehicle"
+   ],
+   "labs": [
+    "mav-protocol",
+    "mav-services",
+    "mav-component"
+   ],
+   "gates": []
+  },
+  {
+   "id": "companion",
+   "domain": "code",
+   "title": "Companion computer",
+   "can": "Connects a companion to the autopilot and builds on-board logic whose failure is safe",
+   "modules": [
+    "comp-intro",
+    "comp-raspberry",
+    "comp-jetson-nano",
+    "ap-companion",
+    "px4-companion-jetson",
+    "payload-gimbal"
+   ],
+   "labs": [
+    "comp-raspberry",
+    "ap-companion"
+   ],
+   "gates": [
+    {
+     "capstone": "cap-own-logic",
+     "criterion": 1
+    },
+    {
+     "capstone": "cap-own-logic",
+     "criterion": 3
+    }
+   ]
+  },
+  {
+   "id": "embedded",
+   "domain": "code",
+   "title": "Embedded systems",
+   "can": "Writes microcontroller firmware for peripherals: interrupts, timers, UART, I2C and SPI buses; connects DroneCAN nodes",
+   "modules": [
+    "emb-basics",
+    "emb-protocols",
+    "comp-esp32",
+    "el-dronecan"
+   ],
+   "labs": [
+    "emb-basics",
+    "comp-esp32",
+    "emb-protocols"
+   ],
+   "gates": [
+    {
+     "capstone": "cap-own-logic",
+     "criterion": 0
+    }
+   ]
+  },
+  {
+   "id": "eng-practice",
+   "domain": "code",
+   "title": "Engineering practice",
+   "can": "Runs a project as an engineer: requirements with IDs, FMEA, versioned configs, reading firmware source",
+   "modules": [
+    "tools-overview",
+    "eng-method-101",
+    "eng-systems",
+    "eng-ci-configs",
+    "fw-reading",
+    "bf-custom",
+    "eng-career",
+    "ops-applications"
+   ],
+   "labs": [
+    "eng-method-101",
+    "eng-systems",
+    "eng-ci-configs",
+    "fw-reading"
+   ],
+   "gates": []
+  },
+  {
+   "id": "ros2",
+   "domain": "code",
+   "title": "ROS 2 on board",
+   "can": "Builds an on-board application on ROS 2 and connects it to PX4 or ArduPilot",
+   "modules": [
+    "ros2-basics",
+    "ros2-px4",
+    "ros2-ardupilot",
+    "ros2-app-arch",
+    "ros2-nav",
+    "ros2-from-ros1",
+    "px4-ros2"
+   ],
+   "labs": [
+    "ros2-basics",
+    "ros2-px4"
+   ],
+   "gates": []
+  },
+  {
+   "id": "vision",
+   "domain": "vision",
+   "title": "Machine vision",
+   "can": "Mounts a camera, calibrates its geometry, runs a detector on board within the latency budget and builds a map from survey imagery",
+   "modules": [
+    "per-camera",
+    "per-geometry",
+    "per-cv",
+    "per-edge-ml",
+    "per-vision-pipeline",
+    "per-mapping"
+   ],
+   "labs": [
+    "per-geometry",
+    "per-cv",
+    "per-vision-pipeline"
+   ],
+   "gates": []
+  },
+  {
+   "id": "vision-guidance",
+   "domain": "vision",
+   "title": "Vision-based control",
+   "can": "Guides the aircraft by camera: visual navigation, precision landing, obstacle avoidance, tracking",
+   "modules": [
+    "per-visual-nav",
+    "nav-vtrn",
+    "per-landing",
+    "per-depth-avoid",
+    "per-tracking"
+   ],
+   "labs": [
+    "per-landing",
+    "per-tracking"
+   ],
+   "gates": [
+    {
+     "capstone": "cap-perception",
+     "criterion": 1
+    }
+   ]
+  }
+ ]
+}

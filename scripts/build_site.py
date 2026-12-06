@@ -1373,6 +1373,16 @@ def qualifications_api() -> dict:
                        for d in q["directions"]],
     }
 
+
+def competencies_api() -> dict:
+    """GET /api/v1/competencies: the competence map (docs/COMPETENCIES.md); titles and "can" lines translated."""
+    c = json.loads((ROOT / "data" / "competencies.json").read_text(encoding="utf-8"))
+    t = lambda x: i18n.tr(x, "data")
+    return {"version": c["version"],
+            "domains": [{"id": d["id"], "title": t(d["title"])} for d in c["domains"]],
+            "skills": [{"id": s["id"], "domain": s["domain"], "title": t(s["title"]), "can": t(s["can"]),
+                        "modules": s["modules"], "labs": s["labs"], "gates": s["gates"]} for s in c["skills"]]}
+
 def render_control() -> str:
     """Practice control test of a block (docs/CONTROL-TESTS.md, assets/control-page.js)."""
     base = "../"
@@ -1984,6 +1994,7 @@ def build_language(code: str) -> dict:
     write(out / "pages" / "qualification.html", render_qualification())
     write(out / "api" / "v1" / "grading.json", json.dumps(grading_meta(model), ensure_ascii=False, indent=2) + "\n")
     write(out / "api" / "v1" / "qualifications.json", json.dumps(qualifications_api(), ensure_ascii=False, indent=1) + "\n")
+    write(out / "api" / "v1" / "competencies.json", json.dumps(competencies_api(), ensure_ascii=False, indent=1) + "\n")
     write(out / "api" / "v1" / "search.json", json.dumps(search_index(model), ensure_ascii=False) + "\n")
     # section headings of every lesson in this language: lists of bookmarks and notes show a section by its
     # current name in the page's language, not by the text saved with the bookmark (assets/notes.js)

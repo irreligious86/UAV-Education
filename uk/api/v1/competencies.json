@@ -1,0 +1,634 @@
+{
+ "version": 1,
+ "domains": [
+  {
+   "id": "base",
+   "title": "Основа і безпека"
+  },
+  {
+   "id": "radio",
+   "title": "Радіо і відео"
+  },
+  {
+   "id": "firmware",
+   "title": "Прошивки: налаштування і тюнінг"
+  },
+  {
+   "id": "control",
+   "title": "Керування, оцінювання і навігація"
+  },
+  {
+   "id": "code",
+   "title": "Код на борту"
+  },
+  {
+   "id": "vision",
+   "title": "Сприйняття"
+  }
+ ],
+ "skills": [
+  {
+   "id": "flight-physics",
+   "domain": "base",
+   "title": "Фізика польоту і силова установка",
+   "can": "Пояснює, чому апарат летить, і підбирає силову установку під задачу з розрахунком T/W і часу польоту",
+   "modules": [
+    "f-physics",
+    "f-mechanics",
+    "f-aero-props",
+    "des-sizing",
+    "des-thrust-stand"
+   ],
+   "labs": [
+    "f-physics",
+    "f-aero-props",
+    "des-thrust-stand"
+   ],
+   "gates": []
+  },
+  {
+   "id": "power",
+   "domain": "base",
+   "title": "Живлення і бортова електрика",
+   "can": "Проєктує і перевіряє живлення борту: АКБ, BEC, розводку, завади — з вимірюваннями, а не на око",
+   "modules": [
+    "f-electricity-101",
+    "f-power",
+    "el-power-design",
+    "el-measure",
+    "el-battery-packs",
+    "el-wiring",
+    "el-emi",
+    "el-redundancy",
+    "el-kicad"
+   ],
+   "labs": [
+    "f-power",
+    "el-measure",
+    "el-power-design",
+    "el-emi"
+   ],
+   "gates": []
+  },
+  {
+   "id": "propulsion",
+   "domain": "base",
+   "title": "Мотори і ESC",
+   "can": "Підключає і налаштовує мотори та регулятори: протокол, прошивку ESC, напрямок і баланс",
+   "modules": [
+    "f-motors-esc",
+    "f-esc-firmware",
+    "bf-motor-balance"
+   ],
+   "labs": [
+    "f-motors-esc",
+    "f-esc-firmware"
+   ],
+   "gates": []
+  },
+  {
+   "id": "build",
+   "domain": "base",
+   "title": "Збирання і вибір компонентів",
+   "can": "Обирає компоненти під задачу й бюджет і збирає апарат механічно надійно",
+   "modules": [
+    "f-fc-sensors",
+    "f-frame-mech",
+    "f-components-choice",
+    "f-starter-kit",
+    "f-micro-whoop",
+    "el-peripherals"
+   ],
+   "labs": [
+    "f-components-choice",
+    "f-frame-mech"
+   ],
+   "gates": []
+  },
+  {
+   "id": "safety-ops",
+   "domain": "base",
+   "title": "Безпека і польові операції",
+   "can": "Готує і проводить польоти за правилами: чек-листи, погода, команда, обслуговування, розбір аварій",
+   "modules": [
+    "f-safety",
+    "f-regulations",
+    "ops-pilot-training",
+    "ops-weather",
+    "ops-field",
+    "ops-case-studies",
+    "ops-maintenance",
+    "diag-troubleshooting",
+    "f-remote-id-security"
+   ],
+   "labs": [
+    "f-safety",
+    "ops-field",
+    "ops-maintenance"
+   ],
+   "gates": [
+    {
+     "capstone": "cap-perception",
+     "criterion": 2
+    }
+   ]
+  },
+  {
+   "id": "rc-link",
+   "domain": "radio",
+   "title": "Радіокерування і телеметрія",
+   "can": "Налаштовує пульт і радіолінк, рахує бюджет лінку й обирає антени",
+   "modules": [
+    "link-protocols",
+    "link-edgetx",
+    "link-elrs",
+    "tx-lua-widgets",
+    "link-telemetry-radios",
+    "rf-antennas",
+    "rf-link-budget"
+   ],
+   "labs": [
+    "link-edgetx",
+    "link-elrs",
+    "rf-antennas",
+    "rf-link-budget"
+   ],
+   "gates": []
+  },
+  {
+   "id": "fpv-video",
+   "domain": "radio",
+   "title": "FPV-відео і OSD",
+   "can": "Налаштовує аналогове й цифрове відео та OSD так, щоб пілот бачив потрібні дані",
+   "modules": [
+    "link-vtx",
+    "link-digital-video",
+    "bf-hd-osd-video",
+    "per-fpv-footage"
+   ],
+   "labs": [
+    "link-vtx",
+    "bf-hd-osd-video"
+   ],
+   "gates": []
+  },
+  {
+   "id": "bf-setup",
+   "domain": "firmware",
+   "title": "Betaflight: налаштування і failsafe",
+   "can": "Налаштовує Betaflight з порожньої плати: порти, режими, OSD, арм і failsafe — і доводить роботу тестом",
+   "modules": [
+    "bf-intro",
+    "bf-ports",
+    "bf-modes-osd",
+    "bf-failsafe",
+    "bf-setup-scratch",
+    "bf-arming-safety",
+    "bf-features-tour",
+    "bf-cli",
+    "bf-cli-automation",
+    "bf-gps-setup",
+    "bf-servos-pwm",
+    "bf-led-buzzer",
+    "bf-adjustments"
+   ],
+   "labs": [
+    "bf-failsafe",
+    "bf-setup-scratch",
+    "bf-cli"
+   ],
+   "gates": [
+    {
+     "capstone": "cap-first-quad",
+     "criterion": 0
+    },
+    {
+     "capstone": "cap-first-quad",
+     "criterion": 1
+    }
+   ]
+  },
+  {
+   "id": "bf-tuning",
+   "domain": "firmware",
+   "title": "Betaflight: тюнінг за логами",
+   "can": "Налаштовує фільтри й PID за Blackbox і спектрами, рішення обґрунтовує числами",
+   "modules": [
+    "data-python",
+    "ctl-signals",
+    "bf-pid-reg-in-bf",
+    "bf-blackbox",
+    "bf-filters",
+    "bf-rpm-filter",
+    "bf-pid",
+    "bf-tuning-method",
+    "bf-rates-rc"
+   ],
+   "labs": [
+    "bf-filters",
+    "bf-pid",
+    "bf-tuning-method"
+   ],
+   "gates": [
+    {
+     "capstone": "cap-tune-by-logs",
+     "criterion": 2
+    }
+   ]
+  },
+  {
+   "id": "inav-setup",
+   "domain": "firmware",
+   "title": "INAV: GPS-апарат",
+   "can": "Налаштовує INAV з порожньої плати: GPS, компас, RTH, failsafe, калібрування і резервну копію",
+   "modules": [
+    "inav-intro",
+    "inav-gps",
+    "inav-setup-scratch",
+    "inav-sensors-extra",
+    "inav-mc-tuning",
+    "inav-cli-backup",
+    "inav-osd-hd",
+    "inav-adjustments",
+    "inav-telemetry-gcs",
+    "inav-geozones-landing",
+    "inav-led-pinio-beeper",
+    "inav-ipf"
+   ],
+   "labs": [
+    "inav-setup-scratch",
+    "inav-cli-backup"
+   ],
+   "gates": [
+    {
+     "capstone": "cap-inav-gps",
+     "criterion": 0
+    },
+    {
+     "capstone": "cap-inav-gps",
+     "criterion": 2
+    }
+   ]
+  },
+  {
+   "id": "inav-wing",
+   "domain": "firmware",
+   "title": "INAV: крило і місії",
+   "can": "Налаштовує крило та міксер в INAV і проводить місію за точками",
+   "modules": [
+    "inav-setup-wing",
+    "inav-wing",
+    "inav-mixer-vtol",
+    "inav-missions"
+   ],
+   "labs": [
+    "inav-setup-wing",
+    "inav-missions"
+   ],
+   "gates": []
+  },
+  {
+   "id": "ap-setup",
+   "domain": "firmware",
+   "title": "ArduPilot: налаштування і відмовостійкість",
+   "can": "Налаштовує ArduPilot через Mission Planner: виходи, датчики, режими, failsafe і геозону",
+   "modules": [
+    "ap-intro",
+    "ap-setup-scratch",
+    "ap-outputs",
+    "ap-sensors",
+    "ap-notify",
+    "ap-osd-video",
+    "ap-aux-tune",
+    "ap-payload",
+    "ap-safety-fs"
+   ],
+   "labs": [
+    "ap-setup-scratch",
+    "ap-safety-fs"
+   ],
+   "gates": [
+    {
+     "capstone": "cap-heavy-or-vtol",
+     "criterion": 0
+    },
+    {
+     "capstone": "cap-heavy-or-vtol",
+     "criterion": 1
+    }
+   ]
+  },
+  {
+   "id": "ap-missions",
+   "domain": "firmware",
+   "title": "ArduPilot: місії, логи і сценарії",
+   "can": "Планує і проганяє місії в SITL, розбирає логи й пише Lua-сценарії",
+   "modules": [
+    "ap-sitl",
+    "tools-gazebo",
+    "ap-missions",
+    "ap-logs",
+    "ap-lua"
+   ],
+   "labs": [
+    "ap-sitl",
+    "ap-missions",
+    "ap-logs",
+    "ap-lua"
+   ],
+   "gates": []
+  },
+  {
+   "id": "ap-tuning",
+   "domain": "firmware",
+   "title": "ArduPilot: тюнінг і важкі платформи",
+   "can": "Налаштовує мультиротор ArduPilot (AUTOTUNE, фільтри) і готує важку платформу до відмови мотора",
+   "modules": [
+    "ap-tuning",
+    "ap-heavy"
+   ],
+   "labs": [
+    "ap-tuning",
+    "ap-heavy"
+   ],
+   "gates": []
+  },
+  {
+   "id": "fixed-wing-vtol",
+   "domain": "firmware",
+   "title": "Літак і VTOL",
+   "can": "Налаштовує літак і QuadPlane: центрування, рулі, переходи, тюнінг крила",
+   "modules": [
+    "aero-stability",
+    "aero-wing",
+    "ap-setup-plane",
+    "ap-vtol-anatomy",
+    "ap-quadplane",
+    "ap-vtol-modes",
+    "ap-plane-tuning"
+   ],
+   "labs": [
+    "aero-stability",
+    "ap-setup-plane",
+    "ap-vtol-modes",
+    "ap-plane-tuning"
+   ],
+   "gates": [
+    {
+     "capstone": "cap-heavy-or-vtol",
+     "criterion": 3
+    }
+   ]
+  },
+  {
+   "id": "px4-setup",
+   "domain": "firmware",
+   "title": "PX4: налаштування і failsafe",
+   "can": "Налаштовує PX4 у QGroundControl: датчики, Actuators, режими, матриця failsafe, розбір ULog",
+   "modules": [
+    "px4-intro",
+    "px4-setup-scratch",
+    "px4-safety-return",
+    "px4-rc-tuning",
+    "px4-outputs-servos",
+    "px4-architecture",
+    "px4-console-params",
+    "px4-hardware-peripherals",
+    "px4-camera-gimbal",
+    "px4-setup-vtol",
+    "px4-control"
+   ],
+   "labs": [
+    "px4-setup-scratch",
+    "px4-safety-return"
+   ],
+   "gates": [
+    {
+     "capstone": "cap-px4-scratch",
+     "criterion": 0
+    },
+    {
+     "capstone": "cap-px4-scratch",
+     "criterion": 1
+    }
+   ]
+  },
+  {
+   "id": "control-theory",
+   "domain": "control",
+   "title": "Теорія керування",
+   "can": "Описує контур керування, розподіл на мотори і наведення, оцінює стійкість та ідентифікує систему за даними",
+   "modules": [
+    "math-ode-dyn",
+    "ctl-theory",
+    "ctl-sysid",
+    "ctl-allocation",
+    "ctl-guidance"
+   ],
+   "labs": [
+    "ctl-theory",
+    "ctl-sysid"
+   ],
+   "gates": []
+  },
+  {
+   "id": "estimation",
+   "domain": "control",
+   "title": "Оцінювання стану",
+   "can": "Розуміє похибки датчиків, орієнтацію і фільтр Калмана та обирає оцінювач в автопілоті",
+   "modules": [
+    "math-linalg-rot",
+    "math-prob-est",
+    "est-sensors",
+    "est-attitude",
+    "est-kalman",
+    "ap-ekf",
+    "ap-ahrs-choice",
+    "est-alt-sources"
+   ],
+   "labs": [
+    "est-attitude",
+    "est-kalman",
+    "ap-ahrs-choice"
+   ],
+   "gates": []
+  },
+  {
+   "id": "navigation",
+   "domain": "control",
+   "title": "Навігація",
+   "can": "Працює з GNSS, RTK і навігацією без GNSS та враховує завади",
+   "modules": [
+    "est-gnss",
+    "nav-rtk",
+    "nav-indoor",
+    "nav-terrain",
+    "nav-resilience"
+   ],
+   "labs": [
+    "est-gnss",
+    "nav-rtk",
+    "nav-resilience"
+   ],
+   "gates": []
+  },
+  {
+   "id": "mavlink",
+   "domain": "code",
+   "title": "MAVLink",
+   "can": "Читає і пише MAVLink: кадр, команди з підтвердженням, параметри, маршрутизація, власний компонент",
+   "modules": [
+    "comp-mavlink",
+    "mav-protocol",
+    "mav-services",
+    "mav-sdk",
+    "mav-routing",
+    "mav-component",
+    "mav-multi-vehicle"
+   ],
+   "labs": [
+    "mav-protocol",
+    "mav-services",
+    "mav-component"
+   ],
+   "gates": []
+  },
+  {
+   "id": "companion",
+   "domain": "code",
+   "title": "Companion-комп'ютер",
+   "can": "Підключає companion до автопілота і будує бортову логіку, відмова якої безпечна",
+   "modules": [
+    "comp-intro",
+    "comp-raspberry",
+    "comp-jetson-nano",
+    "ap-companion",
+    "px4-companion-jetson",
+    "payload-gimbal"
+   ],
+   "labs": [
+    "comp-raspberry",
+    "ap-companion"
+   ],
+   "gates": [
+    {
+     "capstone": "cap-own-logic",
+     "criterion": 1
+    },
+    {
+     "capstone": "cap-own-logic",
+     "criterion": 3
+    }
+   ]
+  },
+  {
+   "id": "embedded",
+   "domain": "code",
+   "title": "Вбудовані системи",
+   "can": "Пише прошивку мікроконтролера для периферії: переривання, таймери, шини UART, I2C і SPI; підключає вузли DroneCAN",
+   "modules": [
+    "emb-basics",
+    "emb-protocols",
+    "comp-esp32",
+    "el-dronecan"
+   ],
+   "labs": [
+    "emb-basics",
+    "comp-esp32",
+    "emb-protocols"
+   ],
+   "gates": [
+    {
+     "capstone": "cap-own-logic",
+     "criterion": 0
+    }
+   ]
+  },
+  {
+   "id": "eng-practice",
+   "domain": "code",
+   "title": "Інженерна практика",
+   "can": "Веде проєкт як інженер: вимоги з ID, FMEA, версії конфігів, читання вихідного коду прошивки",
+   "modules": [
+    "tools-overview",
+    "eng-method-101",
+    "eng-systems",
+    "eng-ci-configs",
+    "fw-reading",
+    "bf-custom",
+    "eng-career",
+    "ops-applications"
+   ],
+   "labs": [
+    "eng-method-101",
+    "eng-systems",
+    "eng-ci-configs",
+    "fw-reading"
+   ],
+   "gates": []
+  },
+  {
+   "id": "ros2",
+   "domain": "code",
+   "title": "ROS 2 на борту",
+   "can": "Будує бортовий застосунок на ROS 2 і пов'язує його з PX4 або ArduPilot",
+   "modules": [
+    "ros2-basics",
+    "ros2-px4",
+    "ros2-ardupilot",
+    "ros2-app-arch",
+    "ros2-nav",
+    "ros2-from-ros1",
+    "px4-ros2"
+   ],
+   "labs": [
+    "ros2-basics",
+    "ros2-px4"
+   ],
+   "gates": []
+  },
+  {
+   "id": "vision",
+   "domain": "vision",
+   "title": "Машинний зір",
+   "can": "Встановлює камеру, калібрує геометрію, запускає детектор на борту в бюджеті затримки і будує карту за зйомкою",
+   "modules": [
+    "per-camera",
+    "per-geometry",
+    "per-cv",
+    "per-edge-ml",
+    "per-vision-pipeline",
+    "per-mapping"
+   ],
+   "labs": [
+    "per-geometry",
+    "per-cv",
+    "per-vision-pipeline"
+   ],
+   "gates": []
+  },
+  {
+   "id": "vision-guidance",
+   "domain": "vision",
+   "title": "Керування за камерою",
+   "can": "Веде апарат за камерою: візуальна навігація, точна посадка, обхід перешкод, стеження",
+   "modules": [
+    "per-visual-nav",
+    "nav-vtrn",
+    "per-landing",
+    "per-depth-avoid",
+    "per-tracking"
+   ],
+   "labs": [
+    "per-landing",
+    "per-tracking"
+   ],
+   "gates": [
+    {
+     "capstone": "cap-perception",
+     "criterion": 1
+    }
+   ]
+  }
+ ]
+}

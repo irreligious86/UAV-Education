@@ -33,6 +33,7 @@ jobs:
           python scripts/check_labs.py
           python scripts/check_measure.py
           python scripts/check_qualifications.py
+          python scripts/check_competencies.py
 
       - name: Rebuild site
         run: |

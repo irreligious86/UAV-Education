@@ -200,7 +200,7 @@ Slots 29–56, 10 Dec 19:20 to 17 Dec 13:20 UTC.
 | 48 | Tue 15 Dec 13:20 | [x] | Tests for the configuration checker and an independent check with real configuration files. |
 | 49 | Tue 15 Dec 19:20 | [x] | Final exams for each major direction (four firmware paths and the engineering path): composition, threshold, wiring into the exam page. Done 6 Dec: `docs/FINAL-EXAMS.md`, `scripts/make_exam_bank.py`, migration 0012 (fragments in exams); graded banks wait for D6. |
 | 50 | Wed 16 Dec 01:20 | [x] | Practical qualification tasks per direction: required artifacts and an acceptance rubric usable for self-review, peer review or an instructor. Done 6 Dec: `docs/QUALIFICATION.md`, `data/qualifications.json`, `scripts/check_qualifications.py` (independent check applied), review page `pages/qualification.html` with record download. |
-| 51 | Wed 16 Dec 07:20 | [ ] | Competence map, data: `data/competencies.json` linking each skill to the modules, labs and exams that confirm it. |
+| 51 | Wed 16 Dec 07:20 | [x] | Competence map, data: `data/competencies.json` linking each skill to the modules, labs and exams that confirm it. Done 6 Dec: 26 skills in 6 domains, every module in a skill, 71 labs, 15 qualification gates; `docs/COMPETENCIES.md` (levels ЗНАЕТ / УМЕЕТ / ПОДТВЕРЖДЕНО), `scripts/check_competencies.py`; independent check applied. |
 | 52 | Wed 16 Dec 13:20 | [ ] | Competence map, page: progress shows confirmed skills, not only a percentage. |
 | 53 | Wed 16 Dec 19:20 | [ ] | English style pass, Betaflight (23 modules): copular dashes and calques from Russian. No change of facts. |
 | 54 | Thu 17 Dec 01:20 | [ ] | English style pass, INAV (16 modules). |
