@@ -21,7 +21,7 @@ source_hash: c067d9d25b53
 ---
 
 ## summary
-A flight controller's flash memory is not elastic: you cannot enable everything at once, so firmware for your aircraft is a matter of choice. This module goes through Cloud Build in Betaflight using the 4.5.3 and Configurator 10.10 sources: what is sent to the build server, which option groups exist, what Core Only and Custom Defines do, where the build key can be seen on the board and how to check what is inside the firmware. Separately — why a missing option disappears silently and how to move a `diff all` into a build with a different set of options without losing half of the settings. For ArduPilot — building from source with subsystems disabled (the HeeWing F405 case). The lab without hardware is a Python port of the 4.5.3 CLI logic that predicts which `diff all` lines will not be accepted and whether the config will be saved.
+A flight controller's flash memory is not elastic: you cannot enable everything at once, so firmware for your aircraft is a matter of choice. This module goes through Cloud Build in Betaflight using the 4.5.3 and Configurator 10.10 sources: what is sent to the build server, which option groups exist, what Core Only and Custom Defines do, where the build key can be seen on the board and how to check what is inside the firmware. It also covers why a missing option disappears silently and how to move a `diff all` into a build with a different set of options without losing half of the settings. For ArduPilot, it covers building from source with subsystems disabled (the HeeWing F405 case). The lab without hardware is a Python port of the 4.5.3 CLI logic that predicts which `diff all` lines will not be accepted and whether the config will be saved.
 
 ## theory
 ### Why build at all
@@ -29,18 +29,18 @@ A flight controller's flash memory is not elastic: you cannot enable everything 
 - You need an option that is not in the standard set (a rangefinder, a transponder, an exotic protocol).
 - You need to remove what is not on board and never will be (GPS, compass, OSD chip), freeing up flash and memory.
 
-How much space there really is (4.5.3 linker scripts): the F411 and F722 have 512 KB of flash, the F405 has 1 MB, the H743 — 2 MB. After the config sector (16 KB) and the first 16 KB sector (the vector table, and on the F411 also the initialized data) the main code (`.text`) must fit into the `FLASH1` region (on the F722 it is called `AXIM_FLASH1`): 480 KB on the F411/F722 and 992 KB on the F405. The sum of the code regions is larger (496 and 1008 KB), but a build usually runs out of room in `FLASH1`; from here on the course counts by it. A “classic” build without the cloud (this is how the project's CI and a local `make` without options build) includes almost all features only on boards with 1024 KB of flash or more. On 512 KB boards that block of `common_pre.h` is skipped entirely: no GPS, LED strip, transponder, rangefinder or MAVLink telemetry. That is why GPS on an F411 is possible only through a custom build.
+How much space there really is (4.5.3 linker scripts): the F411 and F722 have 512 KB of flash, the F405 has 1 MB, and the H743 has 2 MB. After the config sector (16 KB) and the first 16 KB sector (the vector table, and on the F411 also the initialized data) the main code (`.text`) must fit into the `FLASH1` region (on the F722 it is called `AXIM_FLASH1`): 480 KB on the F411/F722 and 992 KB on the F405. The sum of the code regions is larger (496 and 1008 KB), but a build usually runs out of room in `FLASH1`; from here on the course counts by it. A “classic” build without the cloud (this is how the project's CI and a local `make` without options build) includes almost all features only on boards with 1024 KB of flash or more. On 512 KB boards that block of `common_pre.h` is skipped entirely: no GPS, LED strip, transponder, rangefinder or MAVLink telemetry. That is why GPS on an F411 is possible only through a custom build.
 
 ### Betaflight: Cloud Build
 Starting with 4.4 the firmware is built by the server build.betaflight.com for your list of options. Betaflight firmware consists of two parts:
 
-- **the target** — the processor family (`STM32F405`, `STM32F411`, `STM32H743`…), the common code;
+- **the target**: the processor family (`STM32F405`, `STM32F411`, `STM32H743`…), the common code;
 - **the board config** (`config.h` from the betaflight/config repository): pins, gyro, flash, OSD chip. The drivers for a specific board come from it automatically; you do not select them.
 
 What happens when the build button is pressed (per `firmware_flasher.js` of Configurator 10.10):
 
-1. The Configurator sends a request with three fields to `/api/builds`: `target` (the board), `release` (the version) and `options` — a list of strings (in Expert Mode for Development also `commit`). The first string is `CLOUD_BUILD`, followed by the values of the selected items of all the lists, for example `USE_SERIALRX_CRSF`, `USE_DSHOT`, `USE_OSD_SD`, `USE_GPS`.
-2. The server builds the firmware with these flags. In the sources `CLOUD_BUILD` turns off the classic set (`common_pre.h:52–272`): the firmware gets what came in the list and what those options pull in. In addition, the server explicitly adds base flags that are not in the Configurator list (for example, without `USE_SERIALRX` and `USE_TELEMETRY`, `common_post.h` would strip CRSF out entirely); which ones exactly is not visible in the open code — this is the course's inference from the fact that cloud builds with CRSF work. The exact set is shown by `/api/builds/<key>/json` and the build log. For example, `USE_GPS` adds GPS Rescue and the NMEA/UBLOX drivers, and `USE_OSD_SD` or `USE_OSD_HD` adds the OSD, CMS and the menus.
+1. The Configurator sends a request with three fields to `/api/builds`: `target` (the board), `release` (the version) and `options`, a list of strings (in Expert Mode for Development also `commit`). The first string is `CLOUD_BUILD`, followed by the values of the selected items of all the lists, for example `USE_SERIALRX_CRSF`, `USE_DSHOT`, `USE_OSD_SD`, `USE_GPS`.
+2. The server builds the firmware with these flags. In the sources `CLOUD_BUILD` turns off the classic set (`common_pre.h:52–272`): the firmware gets what came in the list and what those options pull in. In addition, the server explicitly adds base flags that are not in the Configurator list (for example, without `USE_SERIALRX` and `USE_TELEMETRY`, `common_post.h` would strip CRSF out entirely); which ones exactly is not visible in the open code; this is the course's inference from the fact that cloud builds with CRSF work. The exact set is shown by `/api/builds/<key>/json` and the build log. For example, `USE_GPS` adds GPS Rescue and the NMEA/UBLOX drivers, and `USE_OSD_SD` or `USE_OSD_HD` adds the OSD, CMS and the menus.
 3. The build key `BUILD_KEY` is embedded in the firmware (`build/version.c:33–43`). It is 32 characters by which the server finds the request and the build log. An identical request is served from the cache: status `success (cached)`.
 4. Flashing. If Expert Mode is off, the Configurator always erases the whole flash (Full chip erase, `firmware_flasher.js:581–585`): the config is gone, so `diff all` is needed before flashing, not after.
 
@@ -57,7 +57,7 @@ The list comes from the server (`/api/options/<version>`). The 4.5 firmware keep
 |---|---|---|
 | Radio Protocol | SERIALRX_CRSF, SERIALRX_FPORT, SERIALRX_GHST, SERIALRX_IBUS, SERIALRX_JETIEXBUS, RX_PPM, SERIALRX_SBUS, SERIALRX_SPEKTRUM, SERIALRX_SRXL2, SERIALRX_SUMD, SERIALRX_SUMH, SERIALRX_XBUS | for CRSF, FPort and GHST the telemetry field is locked with the label `Automatically Included` |
 | Telemetry Protocol | TELEMETRY_FRSKY_HUB, TELEMETRY_HOTT, TELEMETRY_IBUS_EXTENDED, TELEMETRY_LTM, TELEMETRY_MAVLINK, TELEMETRY_SMARTPORT, TELEMETRY_SRXL | ELRS/CRSF telemetry is not selected separately |
-| Other Options | ACRO_TRAINER, AKK_SMARTAUDIO, BATTERY_CONTINUE, CAMERA_CONTROL, DASHBOARD, EMFAT_TOOLS, ESCSERIAL_SIMONK, FRSKYOSD, GPS, LED_STRIP, LED_STRIP_64, MAG, OSD_SD, OSD_HD, PINIO, RACE_PRO, SERVOS, VTX | the OSD is here too: `OSD_SD` — analog (MAX7456), `OSD_HD` — digital over MSP DisplayPort |
+| Other Options | ACRO_TRAINER, AKK_SMARTAUDIO, BATTERY_CONTINUE, CAMERA_CONTROL, DASHBOARD, EMFAT_TOOLS, ESCSERIAL_SIMONK, FRSKYOSD, GPS, LED_STRIP, LED_STRIP_64, MAG, OSD_SD, OSD_HD, PINIO, RACE_PRO, SERVOS, VTX | the OSD is here too: `OSD_SD` is analog (MAX7456), `OSD_HD` is digital over MSP DisplayPort |
 | Motor Protocol | BRUSHED, DSHOT, MULTISHOT, ONESHOT, PROSHOT, PWM_OUTPUT | with `CLOUD_BUILD` DShot is not enabled automatically (`common_pre.h:52–53`): without `DSHOT` in the list there is no DShot in the firmware |
 
 *2025.12:* `SERIALRX_MAVLINK`, `ALTITUDE_HOLD`, `POSITION_HOLD`, `WING`, `CHIRP`, `SOFTSERIAL` were added to the list, MSP API 1.47. Configurator 10.10 works only with API up to 1.46, so 2025.12 firmware is built and flashed in Betaflight App (`bf-intro`).
@@ -65,7 +65,7 @@ The list comes from the server (`/api/options/<version>`). The 4.5 firmware keep
 Dependency traps from `common_pre.h` of 4.5.3:
 
 - only `OSD_HD` without `OSD_SD` → the MAX7456 driver is stripped out (`#undef USE_MAX7456`, line 414), even if the chip is soldered on the board: the analog OSD will be gone;
-- `LED_STRIP` gives 32 LEDs, `LED_STRIP_64` — 64 (`LED_STRIP_MAX_LENGTH`); on the F411 `LED_STRIP_64` is not supported: an `#error` in `target/STM32F411/target.h:87–88`, and the build will fail;
+- `LED_STRIP` gives 32 LEDs, and `LED_STRIP_64` gives 64 (`LED_STRIP_MAX_LENGTH`); on the F411 `LED_STRIP_64` is not supported: an `#error` in `target/STM32F411/target.h:87–88`, and the build will fail;
 - `VTX` pulls in SmartAudio, Tramp, MSP VTX and the VTX tables;
 - without `MAG` there is no compass, without `GPS` there is no GPS Rescue, and the GPS tab is hidden.
 
@@ -83,7 +83,7 @@ Dependency traps from `common_pre.h` of 4.5.3:
 | `TRANSPONDER` | `USE_TRANSPONDER` | an IR race timing transponder; in Configurator 10.10 the tab and the Features item will not appear (the option is not in the 4.5 MSP_BUILD_INFO), so it is configured only through the CLI |
 | `ESC_SENSOR` | `USE_ESC_SENSOR` | wired ESC telemetry (in 4.5.3 it is enabled automatically together with DShot, `common_post.h:159–161`; without DShot it is absent) |
 
-A typo in a name usually does not break the build: the compiler simply never notices an unknown `USE_…`, and the feature will not be there. `build request error (please check build configuration, e.g. custom defines)` means that the server rejected the `POST /api/builds` request itself; why — cannot be seen from the Configurator code. The names are split on a single space (`split(' ')`): a double space yields an empty list item. `failed (please check log)` — the request was accepted but did not build; the `Show Log.` link opens the compiler log. An option that needs a pin gets it assigned through `resource` in the CLI.
+A typo in a name usually does not break the build: the compiler simply never notices an unknown `USE_…`, and the feature will not be there. `build request error (please check build configuration, e.g. custom defines)` means that the server rejected the `POST /api/builds` request itself; the reason cannot be seen from the Configurator code. The names are split on a single space (`split(' ')`): a double space yields an empty list item. `failed (please check log)` means the request was accepted but did not build; the `Show Log.` link opens the compiler log. An option that needs a pin gets it assigned through `resource` in the CLI.
 
 ### How to find out what is inside the firmware
 A reference of the commands and places where the build contents are visible (the format strings are from `cli.c` of 4.5.3):
@@ -114,7 +114,7 @@ The main risk of a custom build is that the errors are silent. A `USE_*` flag re
 
 After that the batch is reset. The accepted lines have already been applied in memory, and a second `save`, typed by hand, will write them. The procedure:
 
-1. Before flashing: `diff all`, `version`, `status` — to a file (the build key is only in the `status` output).
+1. Before flashing: save `diff all`, `version` and `status` to a file (the build key is only in the `status` output).
 2. After flashing, paste the whole `diff all` and read **all** the `###ERROR` lines.
 3. Explain every error: the option is not in the new build (that is fine if it was dropped deliberately) or the name was renamed between versions (then this is the wrong version, `bf-intro`).
 4. `save` by hand, reboot, then `diff all` once more and a line-by-line comparison with the original file (`git diff`).
@@ -127,12 +127,12 @@ ArduPilot is built with `waf`: `./waf configure --board <board>` and `./waf copt
 For boards with small flash there are reduced configurations: many features in the code are wrapped in `#if AP_<FEATURE>_ENABLED` checks, and the hwdef can set `define AP_<FEATURE>_ENABLED 0`. The Custom Firmware Builder web tool (linked from the “Building the code” documentation) does the same through an interface: tick the boxes, get the firmware.
 
 ### Case: a HeeWing F405 without GPS
-The stock F405 in the HeeWing T1 project is a board with limited flash: no Lua scripting, and some capabilities are cut. The firmware variants planned for it: remove GPS support (on this build it is not used for arming or basic flight) and unneeded drivers, to free up room for what is needed. This is a sensible decision if you understand the consequences: without GPS in the firmware there will be neither RTL nor a position-based geofence — not just “for now”, but at all.
+The stock F405 in the HeeWing T1 project is a board with limited flash: no Lua scripting, and some capabilities are cut. The firmware variants planned for it: remove GPS support (on this build it is not used for arming or basic flight) and unneeded drivers, to free up room for what is needed. This is a sensible decision if you understand the consequences: without GPS in the firmware there will be neither RTL nor a position-based geofence, not just “for now” but at all.
 
 ### Rules for custom builds
 1. Keep the build configuration in git next to the parameters: the list of Betaflight options or the ArduPilot `hwdef` patch.
 2. Name the build with the date and the commit hash; the `version` output and the BUILD KEY from `status` must match the record.
-3. Before flashing — a full backup (`diff all` / a parameter file); after — re-read everything critical.
+3. Before flashing, make a full backup (`diff all` / a parameter file); after flashing, re-read everything critical.
 4. Do not mix: a custom build + a standard config from another version = unpredictability.
 5. A course guideline: keep a margin of at least 5 % of the `FLASH1` region (on the F411 that is 24 KB). A patch release of the same branch may turn out fatter, and a build that “just fits” will stop building with the same options.
 
@@ -149,16 +149,16 @@ make SPEEDYBEEF405V4 EXTRA_FLAGS="-DUSE_..."
 
 Two ways to pass flags:
 
-- `OPTIONS="CLOUD_BUILD USE_SERIALRX USE_SERIALRX_CRSF USE_TELEMETRY USE_DSHOT USE_OSD_SD USE_GPS"` — `Makefile:252` prepends `-D` to every word. With `CLOUD_BUILD` the classic set is off, and only what is listed goes into the firmware. The Configurator list will not do verbatim: `USE_SERIALRX` and `USE_TELEMETRY` are defined only in the classic block (`common_pre.h:178`, `191`), and without them `common_post.h:198–223` strips out CRSF and its telemetry. The cloud adds such base flags itself (their set is visible in `/api/builds/<key>/json`) — check your list against it. This is how an F411 gets GPS, which is absent from the classic 512 KB build;
-- `EXTRA_FLAGS="-DUSE_…"` — the flags are appended to the end of the compiler command line. This is a way to **add**, not to remove: `-U` on the command line will not undo a `#define` in `common_pre.h`, which takes effect later. A trap: a flag that `common_pre.h` already sets for this target without `#ifndef` (for example, `USE_RANGEFINDER` on an H743 with ≥ 1024 KB of flash) gives `error: "USE_RANGEFINDER" redefined` when passed through `EXTRA_FLAGS` — the build runs with `-Werror`. Options are removed only through the `CLOUD_BUILD` (or `CORE_BUILD`) gate with an explicit list — it does not matter whether through `OPTIONS` or `EXTRA_FLAGS="-DCLOUD_BUILD …"`.
+- `OPTIONS="CLOUD_BUILD USE_SERIALRX USE_SERIALRX_CRSF USE_TELEMETRY USE_DSHOT USE_OSD_SD USE_GPS"`: `Makefile:252` prepends `-D` to every word. With `CLOUD_BUILD` the classic set is off, and only what is listed goes into the firmware. The Configurator list will not do verbatim: `USE_SERIALRX` and `USE_TELEMETRY` are defined only in the classic block (`common_pre.h:178`, `191`), and without them `common_post.h:198–223` strips out CRSF and its telemetry. The cloud adds such base flags itself (their set is visible in `/api/builds/<key>/json`); check your list against it. This is how an F411 gets GPS, which is absent from the classic 512 KB build;
+- `EXTRA_FLAGS="-DUSE_…"`: the flags are appended to the end of the compiler command line. This is a way to **add**, not to remove: `-U` on the command line will not undo a `#define` in `common_pre.h`, which takes effect later. A trap: a flag that `common_pre.h` already sets for this target without `#ifndef` (for example, `USE_RANGEFINDER` on an H743 with ≥ 1024 KB of flash) gives `error: "USE_RANGEFINDER" redefined` when passed through `EXTRA_FLAGS`, because the build runs with `-Werror`. Options are removed only through the `CLOUD_BUILD` (or `CORE_BUILD`) gate with an explicit list; it does not matter whether through `OPTIONS` or `EXTRA_FLAGS="-DCLOUD_BUILD …"`.
 
 A local build has no `BUILD_KEY`: there is no line in `status`, and Setup shows `Local Build - no Cloud information`. The Configurator hides tabs and Features items the same way as for a cloud build: the board reports the option list itself (MSP_BUILD_INFO). So record the `OPTIONS` list and the commit hash yourself. For checking without hardware there are `make SITL` and `make test` (gtest unit tests, the module “How to read the source”).
 
 ### What breaks after a custom build and how to check
-1. By the BUILD KEY from `status` (`https://build.betaflight.com/api/builds/<key>/json`) — the expected options.
-2. `status` — the gyro is detected.
-3. Ports/Receiver — the receiver responds.
-4. Motors — DShot and bidir work, without props.
+1. Using the BUILD KEY from `status` (`https://build.betaflight.com/api/builds/<key>/json`), check the expected options.
+2. `status`: the gyro is detected.
+3. Ports/Receiver: the receiver responds.
+4. Motors: DShot and bidir work, without props.
 5. The OSD is visible.
 6. `diff all` matches the backup in meaning.
 
@@ -170,7 +170,7 @@ The checklist goes into the aircraft log together with the commit hash and the `
 
 ### Place in the system
 
-- **Receives:** the list of what is actually on board: the receiver protocol (`bf-ports`), the OSD type — analog or HD (`bf-hd-osd-video`), GPS (`bf-gps-setup`), servos (`bf-servos-pwm`); the constraint is the size of the flight controller's flash memory.
+- **Receives:** the list of what is actually on board: the receiver protocol (`bf-ports`), the OSD type, analog or HD, (`bf-hd-osd-video`), GPS (`bf-gps-setup`), servos (`bf-servos-pwm`); the constraint is the size of the flight controller's flash memory.
 - **Provides:** firmware with the chosen set of options and a BUILD KEY in `status`, by which the build contents are checked and reproduced (`bf-cli`).
 - **If you get it wrong here:** you did not select the receiver protocol → the receiver is “silent” however it is wired, and it looks like a wiring or port fault (`bf-ports`). You built without HD OSD → there is video in the goggles but no OSD with any port mask (`bf-hd-osd-video`). You built without SERVOS → the CLI has no `servo` and `smix` commands (`bf-servos-pwm`).
 
@@ -178,18 +178,18 @@ The checklist goes into the aircraft log together with the commit hash and the `
 > **Lab card**
 > - **Goal:** predict which lines of an old `diff all` a reduced build accepts and whether the config is saved, calculate the flash budget and confirm on hardware that the disabled subsystem is gone
 > - **Equipment and software:** Betaflight Cloud Build (Firmware Flasher), ArduPilot `waf`, the `bf-custom.lab.py` lab (the `cli.c` 4.5.3 logic); your board on the bench, git
-> - **Input data:** ten lines of an old 4.5.3 `diff all` for an F405 (with GPS, a strip, DShot) and a build without `GPS`, `LED_STRIP` and `SERVOS`; `FLASH1` sizes: F411 — 480 KB, F405 — 992 KB
-> - **Steps:** 1 — exercise without hardware (moving a `diff all`), 2 — flash budget calculation, 3 — hardware: two builds on the board on the bench, propellers off
+> - **Input data:** ten lines of an old 4.5.3 `diff all` for an F405 (with GPS, a strip, DShot) and a build without `GPS`, `LED_STRIP` and `SERVOS`; `FLASH1` sizes: 480 KB on the F411, 992 KB on the F405
+> - **Steps:** 1: exercise without hardware (moving a `diff all`); 2: flash budget calculation; 3 on hardware: two builds on the board on the bench, propellers off
 > - **Expected result:** a prediction for every line; the flash fill calculation; the sizes of the two builds; `version`/`status` output with the BUILD KEY; proof the subsystem is gone; the build configuration in git
-> - **Pass criteria:** all ten predictions match, “saved: no, after a second `save` — yes”; 450 KB on an F411 — 93.8 % ± 0.1 %, 30 KB free (470 KB — 97.9 %, 10 KB); in full in the self-check at the end
-> - **Typical errors:** expecting `feature LED_STRIP` to fail — it is enabled silently; expecting the non-error lines to be saved — an error blocks `save`; two builds of equal size — the flag missed the build
-> - **Safety:** propellers off in all steps — only the CLI and the tabs are checked; the exercise and the calculation — no hardware, no physical risk
+> - **Pass criteria:** all ten predictions match, “saved: no; after a second `save`, yes”; 450 KB on an F411 gives 93.8 % ± 0.1 %, 30 KB free (470 KB gives 97.9 %, 10 KB); in full in the self-check at the end
+> - **Typical errors:** expecting `feature LED_STRIP` to fail (it is enabled silently); expecting the non-error lines to be saved (an error blocks `save`); two builds of equal size (the flag missed the build)
+> - **Safety:** propellers off in all steps (only the CLI and the tabs are checked); the exercise and the calculation need no hardware and carry no physical risk
 
 ### Betaflight: a build for a specific aircraft
-1. Firmware Flasher → the board target → the version. If the board is connected, the Configurator fills in the options of its current build — start from them.
-2. Options: the receiver (CRSF), Motor Protocol (DShot — mandatory, a cloud build does not enable it automatically), OSD (`OSD_SD` for analog, `OSD_HD` for digital, both if you are not sure), telemetry, GPS only if you have one.
+1. Firmware Flasher → the board target → the version. If the board is connected, the Configurator fills in the options of its current build; start from them.
+2. Options: the receiver (CRSF), Motor Protocol (DShot is mandatory: a cloud build does not enable it automatically), OSD (`OSD_SD` for analog, `OSD_HD` for digital, both if you are not sure), telemetry, GPS only if you have one.
 3. Expert Mode → Custom Defines, if you need something outside the lists: names without `USE_`, separated by a space.
-4. Build → Flash. After flashing, in the CLI: `version` and `status` — save the output (the BUILD KEY is in `status`) to the drone's folder.
+4. Build → Flash. After flashing, in the CLI, run `version` and `status` and save the output (the BUILD KEY is in `status`) to the drone's folder.
 5. Restore the config from a `diff all` of the **same** version, read all the `###ERROR` lines, then `save` by hand if the errors are explained.
 
 ### ArduPilot: building from source
@@ -207,57 +207,57 @@ Disabling a feature: add a line of the form `define AP_<FEATURE>_ENABLED 0` to t
 ### Step 1. An exercise without hardware: moving a `diff all` into another build
 The situation. An F405 had a 4.5.3 cloud build with GPS, an LED strip, DShot and analog OSD. The GPS was removed, the strip and the servos too, and new firmware was built without `GPS`, `LED_STRIP` and `SERVOS`. The old `diff all` is pasted into the new build; among other things it has these lines: `feature GPS`, `feature LED_STRIP`, `led 0 0,0::C:0`, `set serialrx_provider = CRSF`, `set motor_pwm_protocol = DSHOT600`, `set dshot_bidir = ON`, `set gps_provider = UBLOX`, `set gps_rescue_min_sats = 7`, `set ledstrip_profile = STATUS`, `set osd_vbat_pos = 2401`, and `save` at the end.
 
-Predict for every line: accepted, `unavailable`, `INVALID NAME` or `UNKNOWN COMMAND` — and whether the config will be saved. Then check against the lab: `bf-custom.lab.py` repeats the `cliGet`/`cliSet`/`cliFeature`/batch logic from `cli.c` of 4.5.3. The script output for the new build:
+Predict for every line: accepted, `unavailable`, `INVALID NAME` or `UNKNOWN COMMAND`, and whether the config will be saved. Then check against the lab: `bf-custom.lab.py` repeats the `cliGet`/`cliSet`/`cliFeature`/batch logic from `cli.c` of 4.5.3. The script output for the new build:
 
 - `feature GPS` → `unavailable` (no error), `feature LED_STRIP` → `Enabled LED_STRIP` (silently, although there is no strip code);
 - `led …` → `###ERROR IN input: UNKNOWN COMMAND, TRY 'HELP'###`;
 - `gps_provider`, `gps_rescue_min_sats`, `ledstrip_profile` → `###ERROR IN set: INVALID NAME: …###`;
 - `serialrx_provider`, `motor_pwm_protocol`, `dshot_bidir`, `osd_vbat_pos` → `… set to …`;
-- the result: 6 errors (four in the lines and two in the `save` reply), saved: `False`; after a second manual `save` — `True`.
+- the result: 6 errors (four in the lines and two in the `save` reply), saved: `False`; after a second manual `save`, `True`.
 
 ### Step 2. The flash budget
-The same lab calculates the room for the main code (the `FLASH1` region): F411 — 480 KB, F405 — 992 KB. A 450 KB firmware on an F411 takes 93.8 % of `FLASH1` with 30 KB free: it passes the course guideline (a margin ≥ 5 %, 24 KB). 470 KB is 97.9 % with 10 KB free: it builds, but the guideline is not met. 490 KB does not fit: the linker will report a `FLASH1` overflow of 10 KB. Start removing with what is not on board: the second OSD type, extra receiver and telemetry protocols.
+The same lab calculates the room for the main code (the `FLASH1` region): 480 KB on the F411, 992 KB on the F405. A 450 KB firmware on an F411 takes 93.8 % of `FLASH1` with 30 KB free: it passes the course guideline (a margin ≥ 5 %, 24 KB). 470 KB is 97.9 % with 10 KB free: it builds, but the guideline is not met. 490 KB does not fit: the linker will report a `FLASH1` overflow of 10 KB. Start removing with what is not on board: the second OSD type, extra receiver and telemetry protocols.
 
 ### Step 3. A lab on hardware
-Build two ArduPlane firmwares for your board: the standard one and one without a single subsystem. Compare the size of the binaries, flash the second one onto a SITL-like bench setup (the board on the bench) and make sure the disabled subsystem really disappeared from the parameters. For Betaflight it is the same: two cloud builds that differ by one option (for example, `GPS`). Propellers are off in all steps — only the CLI and the tabs are checked.
+Build two ArduPlane firmwares for your board: the standard one and one without a single subsystem. Compare the size of the binaries, flash the second one onto a SITL-like bench setup (the board on the bench) and make sure the disabled subsystem really disappeared from the parameters. For Betaflight it is the same: two cloud builds that differ by one option (for example, `GPS`). Propellers are off in all steps; only the CLI and the tabs are checked.
 
 ### What you should get and what to record
-- **Betaflight.** After flashing the reduced build, `version` and `status` are saved to a file next to the config (the BUILD KEY lets you rebuild exactly the same firmware). The config is restored from a `diff all` of the same version, all `###ERROR` lines are explained, and the key settings are re-read with `get`. The settings of the disabled options are absent from the CLI: after a build without GPS, `get gps_provider` answers `INVALID NAME`, `help gps` — `NO MATCHES FOR 'gps'`, and the Configurator has no GPS tab.
-- **ArduPilot.** The build output shows the firmware size and the free flash. Record both numbers for the two builds: the difference is the price of the disabled subsystem in bytes. After flashing, the subsystem's parameters (its prefix) disappear from the full parameter list in the ground station — take a screenshot of a search by the prefix before and after.
+- **Betaflight.** After flashing the reduced build, `version` and `status` are saved to a file next to the config (the BUILD KEY lets you rebuild exactly the same firmware). The config is restored from a `diff all` of the same version, all `###ERROR` lines are explained, and the key settings are re-read with `get`. The settings of the disabled options are absent from the CLI: after a build without GPS, `get gps_provider` answers `INVALID NAME`, `help gps` answers `NO MATCHES FOR 'gps'`, and the Configurator has no GPS tab.
+- **ArduPilot.** The build output shows the firmware size and the free flash. Record both numbers for the two builds: the difference is the price of the disabled subsystem in bytes. After flashing, the subsystem's parameters (its prefix) disappear from the full parameter list in the ground station; take a screenshot of a search by the prefix before and after.
 - **Git.** The file with the build options (the `hwdef` with `define AP_<FEATURE>_ENABLED 0`, or the list of Cloud Build options / the `OPTIONS` of a local build) is in the repository next to the config. Six months later the question “why does this drone not have X” will be answered by a commit, not by memory.
 
-Self-check: the lab is complete when (without hardware) for all ten lines of step 1 you predicted the same outcome as in the lab output, and the answer “saved: no, after a second `save` — yes” matched; in step 2 you calculated 93.8 % ± 0.1 % and 30 KB free for 450 KB on an F411 (97.9 % and 10 KB for 470 KB); (on hardware) the standard and the reduced firmware are built, the sizes are compared, the `version`/`status` output with the BUILD KEY is saved, the disappearance of the disabled subsystem is confirmed by CLI output (`INVALID NAME`) or a screenshot, and the build configuration is in git.
+Self-check: the lab is complete when (without hardware) for all ten lines of step 1 you predicted the same outcome as in the lab output, and the answer “saved: no; after a second `save`, yes” matched; in step 2 you calculated 93.8 % ± 0.1 % and 30 KB free for 450 KB on an F411 (97.9 % and 10 KB for 470 KB); (on hardware) the standard and the reduced firmware are built, the sizes are compared, the `version`/`status` output with the BUILD KEY is saved, the disappearance of the disabled subsystem is confirmed by CLI output (`INVALID NAME`) or a screenshot, and the build configuration is in git.
 
-**Reference for self-check.** The correct result of step 1: `serialrx_provider`, `motor_pwm_protocol`, `dshot_bidir`, `osd_vbat_pos` and both `feature` lines are accepted (GPS — with the reply `unavailable`); `led` and the three `set` lines for GPS and the strip give errors; `save` refuses to save. Typical mistakes: “`feature LED_STRIP` will give an error” — no, `cliFeature` in 4.5.3 checks only GPS and RANGEFINDER and enables the rest silently (in 2025.12 it prints `Unavailable LED_STRIP`, but also without a batch error), which is why `feature list` says nothing about the build contents; “the accepted lines are lost” — no, they are applied in memory, and a second `save` will write them; “the config will be saved without the lines with errors” — no, a batch with an error blocks `save` entirely. On hardware: the sizes of the two builds are the same — the flag did not make it into the build (`define AP_<FEATURE>_ENABLED 0` is in the wrong `hwdef`, the option was not selected in Cloud Build): check `/api/builds/<key>/json` or the build output. The subsystem's parameters are still there — the board has the old build flashed: check `version` and the BUILD KEY against the record.
+**Reference for self-check.** The correct result of step 1: `serialrx_provider`, `motor_pwm_protocol`, `dshot_bidir`, `osd_vbat_pos` and both `feature` lines are accepted (GPS with the reply `unavailable`); `led` and the three `set` lines for GPS and the strip give errors; `save` refuses to save. Typical mistakes: “`feature LED_STRIP` will give an error” is wrong: `cliFeature` in 4.5.3 checks only GPS and RANGEFINDER and enables the rest silently (in 2025.12 it prints `Unavailable LED_STRIP`, but also without a batch error), which is why `feature list` says nothing about the build contents; “the accepted lines are lost” is wrong: they are applied in memory, and a second `save` will write them; “the config will be saved without the lines with errors” is wrong: a batch with an error blocks `save` entirely. On hardware: if the sizes of the two builds are the same, the flag did not make it into the build (`define AP_<FEATURE>_ENABLED 0` is in the wrong `hwdef`, the option was not selected in Cloud Build): check `/api/builds/<key>/json` or the build output. If the subsystem's parameters are still there, the board has the old build flashed: check `version` and the BUILD KEY against the record.
 
 ## diagnostics
 - **Symptom:** Cloud Build fails with a size error
-  - Possible cause: too many options for the board's flash (F411/F722 — 480 KB in `FLASH1`).
+  - Possible cause: too many options for the board's flash (F411/F722: 480 KB in `FLASH1`).
   - What to do: open `Show Log.`, find the message about the `FLASH1` overflow; remove what is unused (the second OSD, extra protocols, GPS without a GPS).
 - **Symptom:** `build request error (please check build configuration, e.g. custom defines)`
   - Possible cause: the server rejected the request itself; most often Custom Defines are to blame.
   - What to do: one name per single space, without `USE_`, without commas; check the name against the sources of the required version. An unknown name usually does not break the build, it just does not give you the feature.
 - **Symptom:** after a custom build a feature “is there” but does not work
   - Possible cause: the option needs a pin that was not assigned through `resource`; or the `feature` is enabled but the code is not in the build (LED_STRIP).
-  - What to do: `get` by the name of the feature's settings and `help` by the command name; if `INVALID NAME` — rebuild with the option; otherwise `resource`, reboot, `status`.
+  - What to do: `get` by the name of the feature's settings and `help` by the command name; if it gives `INVALID NAME`, rebuild with the option; otherwise `resource`, reboot, `status`.
 - **Symptom:** after pasting `diff all` the settings were not saved, and the output has `ERRORS WERE DETECTED`
   - Possible cause: the batch has lines for options that are not in the new build; a batch with an error blocks `save`.
   - What to do: read all the `###ERROR` lines, make sure they are only the deliberately removed options, type `save` by hand.
 - **Symptom:** the analog OSD disappeared after a rebuild
-  - Possible cause: only `OSD_HD` was built — the MAX7456 driver is stripped out.
+  - Possible cause: only `OSD_HD` was built, so the MAX7456 driver is stripped out.
   - What to do: add `OSD_SD` (or both).
 - **Symptom:** the motors do not respond to DShot, `get dshot_bidir` → `INVALID NAME`
   - Possible cause: a cloud build without `DSHOT` in Motor Protocol; `motor_pwm_protocol = DSHOT600` is accepted all the same, but there is no DShot code. The same with the receiver: `serialrx_provider = CRSF` is accepted even without `SERIALRX_CRSF` in the build.
   - What to do: rebuild with `DSHOT`; after flashing, `get dshot_bidir` must answer with a value.
 - **Symptom:** the Configurator has no GPS / OSD / LED Strip / Servos tab
-  - Possible cause: the option is not in the build — the Configurator hides the tab based on the option list.
+  - Possible cause: the option is not in the build; the Configurator hides the tab based on the option list.
   - What to do: Setup → Firmware info → `Options`; rebuild.
 - **Symptom:** ArduPilot `waf configure` does not find the board
   - Possible cause: a typo in the name, missing submodules.
   - What to do: `./waf list_boards`, `git submodule update --init --recursive`.
 - **Symptom:** after a custom build some parameters disappeared
   - Possible cause: that is exactly the effect of a disabled subsystem.
-  - What to do: check against the build record; if the parameter is needed — bring the feature back.
+  - What to do: check against the build record; if the parameter is needed, bring the feature back.
 
 ## references
 - Betaflight 4.5.3 — src/main/cli/cli.c (status, version, get, help, batch) | https://raw.githubusercontent.com/betaflight/betaflight/4.5.3/src/main/cli/cli.c | primary | A
