@@ -57,12 +57,21 @@ def test_refuses_an_address_or_a_name_that_is_already_here(db, users):
 
 def test_the_address_and_the_name_have_to_look_right(db, users):
     act(db, users["boss"])
-    for bad in ("NEW@example.org", " new@example.org", "new@example", "newexample.org", "a@b.c" * 60):
+    for bad in ("new@example", "newexample.org", "a@b.c" * 60):
         savepoint_raises(db, psycopg.errors.CheckViolation,
                          "insert into public.invites (email) values (%s)", (bad,))
-    for bad in ("Newbie", "ne", "new bie", "n" * 33):
+    for bad in ("ne", "new bie", "n" * 33):
         savepoint_raises(db, psycopg.errors.CheckViolation,
                          "insert into public.invites (email, username) values ('new@example.org', %s)", (bad,))
+
+
+def test_the_address_and_the_name_are_normalised_not_refused(db, users):
+    """0015: «ALICE@example.org» has to say what is really wrong, not that the address is malformed."""
+    act(db, users["boss"])
+    savepoint_raises(db, psycopg.errors.UniqueViolation,
+                     "insert into public.invites (email) values (' ALICE@example.org ')")
+    db.execute("insert into public.invites (email, username) values (' NEW@example.org ', ' Newbie ')")
+    assert db.execute("select email, username from public.invites").fetchone() == ("new@example.org", "newbie")
 
 
 def test_the_client_cannot_forge_who_wrote_the_row(db, users):
@@ -153,3 +162,72 @@ def test_a_group_deleted_before_the_student_arrives(db, users):
     uid = signup(db, "newbie", email="new@example.org")      # the invite still works, without a group
     assert profile(db, uid) == ("newbie", "student")
     assert db.execute("select count(*) from public.cohort_members where user_id = %s", (uid,)).fetchone()[0] == 0
+
+
+# ---------------------------------------------------------------- 0015: the frozen row and referential actions
+# A used row must not stop PostgreSQL's own ON DELETE SET NULL: the check of 7 December found three ordinary
+# operations failing with «this invite has been used».
+def test_deleting_a_group_an_invited_student_joined(db, users):
+    as_postgres(db)
+    cohort = db.execute("insert into public.cohorts (name, created_by) values ('Group 9', %s) returning id",
+                        (users["boss"],)).fetchone()[0]
+    act(db, users["boss"])
+    invite(db, "new@example.org", "newbie", cohort=cohort)
+    as_postgres(db)
+    uid = signup(db, "newbie", email="new@example.org")
+    act(db, users["adam"])                       # any staff may delete a group
+    db.execute("delete from public.cohorts where id = %s", (cohort,))
+    as_postgres(db)
+    assert db.execute("select cohort_id, used_by from public.invites").fetchone() == (None, uid)
+    assert db.execute("select count(*) from public.profiles where id = %s", (uid,)).fetchone()[0] == 1
+
+
+def test_deleting_a_user_who_used_an_invite(db, users):
+    act(db, users["boss"])
+    invite(db, "new@example.org", "newbie")
+    as_postgres(db)
+    uid = signup(db, "newbie", email="new@example.org")
+    db.execute("delete from auth.users where id = %s", (uid,))
+    row = db.execute("select used_at is not null, used_by from public.invites").fetchone()
+    assert row == (True, None)                   # the row stays used, it no longer says by whom
+
+
+def test_deleting_the_profile_that_wrote_an_invite(db, users):
+    """The superadmin was undeletable as soon as he wrote one invite."""
+    act(db, users["boss"])
+    invite(db, "new@example.org", "newbie")
+    as_postgres(db)
+    db.execute("delete from auth.users where id = %s", (users["boss"],))
+    assert db.execute("select created_by from public.invites").fetchone()[0] is None
+
+
+def test_a_reserved_name_taken_in_the_meantime_does_not_lock_the_student_out(db, users):
+    act(db, users["boss"])
+    invite(db, "new@example.org", "newbie")
+    as_postgres(db)
+    signup(db, "newbie", email="someone_else@example.org")      # the name is taken before he arrives
+    uid = signup(db, "jarikon1234", email="new@example.org")
+    assert profile(db, uid) == ("jarikon1234", "student")       # he keeps the name he typed
+    assert db.execute("select used_by from public.invites").fetchone()[0] == uid
+
+
+def test_the_group_records_who_put_him_there(db, users):
+    """0003 stamped added_by with auth.uid(), which is null during a sign-up, losing the invite's author."""
+    as_postgres(db)
+    cohort = db.execute("insert into public.cohorts (name, created_by) values ('Group 10', %s) returning id",
+                        (users["boss"],)).fetchone()[0]
+    act(db, users["boss"])
+    invite(db, "new@example.org", "newbie", cohort=cohort)
+    as_postgres(db)
+    uid = signup(db, "newbie", email="new@example.org")
+    assert db.execute("select added_by from public.cohort_members where user_id = %s", (uid,)).fetchone()[0] == users["boss"]
+
+
+def test_a_client_still_cannot_name_somebody_else_as_the_one_who_added(db, users):
+    as_postgres(db)
+    cohort = db.execute("insert into public.cohorts (name, created_by) values ('Group 11', %s) returning id",
+                        (users["boss"],)).fetchone()[0]
+    act(db, users["adam"])
+    db.execute("insert into public.cohort_members (cohort_id, user_id, added_by) values (%s, %s, %s)",
+               (cohort, users["alice"], users["boss"]))
+    assert db.execute("select added_by from public.cohort_members where user_id = %s", (users["alice"],)).fetchone()[0] == users["adam"]

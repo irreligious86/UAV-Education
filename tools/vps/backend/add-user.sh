@@ -57,19 +57,30 @@ USERNAME=$(printf '%s' "$USERNAME" | tr '[:upper:]' '[:lower:]' | tr -d '[:space
 curl -fsS http://127.0.0.1:9999/health >/dev/null || die "Auth is not running"
 
 echo "== 1/3 the roster row"
-[ -z "$COHORT" ] || psql_uav -tA -c "select 1 from public.cohorts where id = '$COHORT'" | grep -q 1 \
-  || die "no group with id $COHORT (the admin page lists them)"
-psql_uav -v em="$EMAIL" -v un="${USERNAME:-}" -v ro="$ROLE" -v co="${COHORT:-}" -v nt="${NOTE:-}" <<'SQL' \
-  || die "the database refused the row (message above)"
+# every value goes through psql's own -v / :'name' quoting: these strings come from a command line somebody may have
+# been handed, and psql_uav is the database superuser with the rules off
+if [ -n "$COHORT" ]; then
+  COHORT_ID=$(psql_uav -tA -v co="$COHORT" -c "select id from public.cohorts
+                where id::text = :'co' or lower(btrim(name)) = lower(btrim(:'co')) limit 1")
+  [ -n "$COHORT_ID" ] || die "no group called $COHORT (the admin page lists the groups by name)"
+else
+  COHORT_ID=""
+fi
+# a second run with fewer flags must not wipe what the superadmin filled in from the admin page
+psql_uav -v em="$EMAIL" -v un="${USERNAME:-}" -v ro="$ROLE" -v co="${COHORT_ID:-}" -v nt="${NOTE:-}" <<'SQL' \
+  || die "the database refused the row (message above; «already has an account» means this student is already here)"
 insert into public.invites (email, username, role, cohort_id, note, created_by)
 values (:'em', nullif(:'un', ''), :'ro'::public.app_role, nullif(:'co', '')::uuid, nullif(:'nt', ''),
         (select id from public.profiles where role = 'superadmin'))
 on conflict (email) do update
-  set username = excluded.username, role = excluded.role, cohort_id = excluded.cohort_id, note = excluded.note;
+  set username  = coalesce(excluded.username, public.invites.username),
+      role      = excluded.role,
+      cohort_id = coalesce(excluded.cohort_id, public.invites.cohort_id),
+      note      = coalesce(excluded.note, public.invites.note);
 SQL
-psql_uav -tA -c "select 'row: ' || email || ', username: ' || coalesce(username, '(the student picks it)') ||
+psql_uav -tA -v em="$EMAIL" -c "select 'row: ' || email || ', username: ' || coalesce(username, '(the student picks it)') ||
                         ', role: ' || role || ', group: ' || coalesce((select name from public.cohorts c where c.id = i.cohort_id), '-')
-                 from public.invites i where email = '$EMAIL'"
+                 from public.invites i where email = :'em'"
 
 if [ "$MODE" = row-only ]; then
   echo "== 2/3 no account created (--row-only): the student registers himself at /pages/account.html"
@@ -78,7 +89,11 @@ if [ "$MODE" = row-only ]; then
 fi
 
 echo "== 2/3 the account"
-SERVICE_KEY=$(python3 $B/bin/jwt.py "$JWT_SECRET" service_role 300)
+if grep -q 'JWT_SECRET' $B/bin/jwt.py; then        # the installed jwt.py may predate the «-» form
+  SERVICE_KEY=$(JWT_SECRET="$JWT_SECRET" python3 $B/bin/jwt.py - service_role 300)
+else
+  SERVICE_KEY=$(python3 $B/bin/jwt.py "$JWT_SECRET" service_role 300)   # older copy: the key is in ps for a moment
+fi
 if [ "$MODE" = password ]; then
   while :; do
     read -r -s -p "Temporary password (min 10, nothing will show): " PW; echo
@@ -88,7 +103,8 @@ if [ "$MODE" = password ]; then
   done
   unset PW2
 fi
-EMAIL="$EMAIL" USERNAME="$USERNAME" MODE="$MODE" PW="${PW:-}" SERVICE_KEY="$SERVICE_KEY" python3 - <<'P' || die "the account was not created (message above)"
+EMAIL="$EMAIL" USERNAME="$USERNAME" MODE="$MODE" PW="${PW:-}" SERVICE_KEY="$SERVICE_KEY" \
+  SITE="${SITE_URL:-https://learn.voron-cloud.uk}" python3 - <<'P' || die "the account was not created (message above)"
 import json, os, urllib.request, urllib.error
 mode, email, user = os.environ["MODE"], os.environ["EMAIL"], os.environ["USERNAME"]
 meta = {"username": user} if user else {}
@@ -96,7 +112,10 @@ if mode == "password":
     url, body = "http://127.0.0.1:9999/admin/users", {"email": email, "password": os.environ["PW"],
                                                       "email_confirm": True, "user_metadata": meta}
 else:
-    url, body = "http://127.0.0.1:9999/invite", {"email": email, "data": meta}
+    # without redirect_to the link lands on GOTRUE_SITE_URL, which is the home page: account-page.js is not there,
+    # so nothing would ask the student for a password (independent check, 7 December)
+    url, body = "http://127.0.0.1:9999/invite", {"email": email, "data": meta,
+                                                 "redirect_to": os.environ["SITE"] + "/pages/account.html"}
 req = urllib.request.Request(url, json.dumps(body).encode(), method="POST",
       headers={"Content-Type": "application/json", "Authorization": "Bearer " + os.environ["SERVICE_KEY"]})
 try:
@@ -109,11 +128,11 @@ P
 unset SERVICE_KEY PW
 
 echo "== 3/3 what the database made of it"
-psql_uav -tA -c "select 'profile: ' || p.username || ', role: ' || p.role ||
+psql_uav -tA -v em="$EMAIL" -c "select 'profile: ' || p.username || ', role: ' || p.role ||
                         ', groups: ' || coalesce((select string_agg(c.name, ', ') from public.cohort_members m
                                                   join public.cohorts c on c.id = m.cohort_id where m.user_id = p.id), '-') ||
                         ', confirmed: ' || coalesce(p.confirmed_at::text, 'no')
-                 from public.profiles p where lower(p.email) = '$EMAIL'"
+                 from public.profiles p where lower(btrim(p.email)) = :'em'"
 case "$MODE" in
   invite)   echo "The student has a letter with a link; it signs him in and asks for a password." ;;
   password) echo "Hand the password over in person; he can change it in «Кабинет»." ;;

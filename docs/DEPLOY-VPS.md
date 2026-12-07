@@ -109,9 +109,12 @@ sudo bash tools/vps/backend/add-user.sh --row-only --email student@example.org
 
 `--invite` has Auth e-mail an invitation link and the student sets his own password (needs SMTP, step 6);
 `--password` creates the account with a password typed at the prompt, for a student who cannot receive mail;
-`--row-only` writes the roster row and nothing else. `--cohort <id>` puts him in a group (the admin page lists the
-ids), `--note` leaves a line for staff. Without arguments the script asks. The service_role token it needs is minted
-for 300 s from `/etc/uav-backend/secrets.env` and never leaves the server.
+`--row-only` writes the roster row and nothing else. `--cohort <name or id>` puts him in a group (the name as the
+admin page shows it is enough), `--note` leaves a line for staff. Without arguments the script asks. Running it twice does not wipe what the admin page filled in
+(each field is kept unless the run gives a new one); once the student has signed up, the row is used and a further
+run says the address already has an account. The service_role token it needs is minted for 300 s from
+`/etc/uav-backend/secrets.env` and never leaves the server; the signing key goes to `jwt.py` through the
+environment, not on the command line, which `/proc` would show.
 
 ## Steps
 

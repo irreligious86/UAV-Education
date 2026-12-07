@@ -26,7 +26,15 @@ const LOCAL = "uav-student:progress:v1";
     assert.strictEqual(await p.evaluate(() => window.UAVAccount.enabled), false);
     await p.goto(`${BASE}/index.html`, { waitUntil: "networkidle" });
     assert.strictEqual(await p.evaluate(() => [...document.scripts].some((s) => /vendor\/supabase/.test(s.src))), false);
-    await ctx.close(); ok("flag off: account page shows the preview, supabase not loaded");
+    // the preview path used to have the §15 bug too: requestSubmit() stopped on the empty field and said nothing
+    await p.goto(`${BASE}/pages/account.html`, { waitUntil: "networkidle" });
+    await p.click('[data-form="login"] gc-button[type=submit]');
+    assert.match(await p.textContent("[data-acc-msg]"), /Укажи почту/);
+    await p.fill('[data-form="login"] [name=email]', "someone@example.org");
+    await p.fill('[data-form="login"] [name=password]', "whatever");
+    await p.click('[data-form="login"] gc-button[type=submit]');
+    assert.match(await p.textContent("[data-acc-msg]"), /Аккаунты ещё не подключены/);
+    await ctx.close(); ok("flag off: account page shows the preview, supabase not loaded, the form still explains itself");
   }
 
   // 1b. sign-up closed (signupOpen: false while the server cannot send mail): no register tab, a note instead

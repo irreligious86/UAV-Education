@@ -1,4 +1,6 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-07T15:40:01+00:00,0bcb2b94,infra,,"Re-plan: the check of the invite mechanism on top, two rows for Alex",0,0,0,0,0,0,0,
+2026-12-07T15:38:44+00:00,f21100b3,i18n,,"Superadmin adds a user: the roster row, and the server script that uses it",0,0,0,0,0,0,0,
 2026-12-07T15:16:45+00:00,fab96423,fix,foundation,"Registration: say what is wrong, and stop the form failing in silence",2,0,16,0,0,0,0,f-micro-whoop f-motors-esc
 2026-12-07T13:18:19+00:00,5d3c15b2,fix,,A-037: Auth rate limits per visitor behind Cloudflare; two upkeep script fixes,0,0,0,0,0,0,0,
 2026-12-07T13:16:54+00:00,eca0fe10,infra,,"WIP: Caddy passes the visitor address to Auth (A-037), for adapt test on the server",0,0,0,0,0,0,0,

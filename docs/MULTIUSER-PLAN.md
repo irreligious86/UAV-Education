@@ -340,7 +340,8 @@ Alex hit a sign-up that did nothing on the phone: the form was filled in, the bu
    *any* field the browser refused — a short password, a mistyped address — produced a button that does nothing, on
    every form of the page. The capitalised name is simply the one Alex ran into first.
 
-The form now carries `novalidate`, so the submit always reaches the page, and the page writes the reason into
+Every form of the page is now given `novalidate` at runtime (`form.noValidate = true`, in `wireSubmit` and in the
+preview path), so the submit always reaches the page, and the page writes the reason into
 `[data-acc-msg]` where the student is already looking for messages.
 
 **Fixed:**
@@ -349,7 +350,7 @@ The form now carries `novalidate`, so the submit always reaches the page, and th
   so the student sees the name he will actually get;
 - `autocapitalize="none" autocorrect="off" spellcheck="false"` on the name and e-mail fields of every form, so the
   keyboard stops capitalising and correcting them (the same silent refusal was waiting for the e-mail on Android);
-- the page says what is wrong itself (`sayInvalid`) instead of trusting the browser's bubble, and names the
+- the page says what is wrong itself (`UAVAccount.invalidReason`, shared with the admin page) instead of trusting the browser's bubble, and names the
   characters to remove when the name has any;
 - `tests/e2e/accounts.e2e.js` case 3 holds the line: a capitalised name is lowercased and accepted, and a short
   password and a forbidden character each produce a Russian message in the page;
@@ -401,7 +402,9 @@ consumes the row when the account appears, whichever way it appeared:
 
 - **The row:** `email` (lower case, the primary key), `username` (optional — empty means the student picks it; set
   means the roster's name wins over the one he types), `role` (`student` or `admin`, never `superadmin`),
-  `cohort_id`, `note` for staff, and `created_by` / `used_at` / `used_by` written by the database.
+  `cohort_id`, `note` for staff, and `used_at` / `used_by` written by the database. `created_by` is
+  `coalesce(auth.uid(), new.created_by)`: a logged-in client cannot name anybody but itself, while a server-side
+  insert (`add-user.sh` runs `psql` as `postgres`, where there is no JWT) may say who asked for it.
 - **Checked while the form is open:** an address that already has an account and a name that is taken are refused
   there and then, not at the student's sign-up.
 - **Rules:** staff read the roster (an admin running a group has to see who is expected), **the superadmin alone
@@ -410,11 +413,16 @@ consumes the row when the account appears, whichever way it appeared:
 - **The audit log** gets the row when an invite hands out `admin`, with the superadmin who wrote the invite as the
   actor: a role never appears without a name against it.
 - **An invitation link** signs the student in with no password of his own, so `account.js` reads `type=invite` from
-  the hash and shows the "new password" form (as it does for a recovery link).
-- **Migration 0014 applies itself** once `tools/vps/install-upkeep.sh` has run (it applies pending migrations after
-  every site update). Until then the admin panel is there but the table is not, and the page says so.
+  the hash and shows the "new password" form (as it does for a recovery link). The link has to land on
+  `/pages/account.html`: that form lives in `account-page.js`, which the home page does not load, so `add-user.sh`
+  sends `redirect_to` with the invitation — without it the student arrived signed in with nothing asking for a
+  password.
+- **Migrations 0014 and 0015 apply themselves** once `tools/vps/install-upkeep.sh` has run (it applies pending
+  migrations after every site update). Until then the admin panel is there but the table is not; PostgREST answers
+  `Could not find the table 'public.invites' in the schema cache`, which `humanError` turns into the "not enabled on
+  the server yet" line (it knew only the missing-column form until the check of 7 December).
 
-**Tests:** `supabase/tests/test_invites.py` (12 cases: who may write, the checks, the consumed row, a deleted invite,
+**Tests:** `supabase/tests/test_invites.py` (19 cases: who may write, the checks, the consumed row, a deleted invite,
 a deleted group, a sign-up with no invite), `tests/e2e/accounts.e2e.js` case 14 (the panel, a refused address and
 name, an admin who may not write one).
 
@@ -422,3 +430,15 @@ name, an admin who may not write one).
 browser (the whole database, in a page) or a new service on the VPS holding that key and trusting a JWT — a second
 backend to secure, for a button the superadmin presses a few times a term. The two paths above cover the cases
 without that risk, and `main`'s rule stays: no secret in the repository, no secret in a page.
+
+### What the independent check of 7 December found
+
+The privilege model held: a student or an admin could not read, write or alter an invite, the early `return new` in
+`stamp_invite` turned out unreachable from any client (the column grants leave `used_at` and `used_by` to the definer
+function alone), no `search_path` hole, no half-created profile on any failure path, no secret and no XSS. What it
+broke was the other half — `stamp_invite`'s "a used row is frozen" rule fires on PostgreSQL's own referential
+actions, so **three ordinary deletions failed**: a cohort an invited student had joined (any admin, from a button),
+a student who used an invite (the Auth admin API would 500), and the profile that wrote any invite — which made the
+superadmin undeletable as soon as he wrote one. Migration 0015 runs the trigger only at `pg_trigger_depth() = 0`,
+replaces `invites_used_together` with "used_by implies used_at", fixes the `FOUND` guard, keeps the roster's name
+only while it is free, and keeps `cohort_members.added_by`. Register: A-099 … A-105.

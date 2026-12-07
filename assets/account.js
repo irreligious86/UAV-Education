@@ -239,7 +239,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   function humanError(err) {
     var m = (err && (err.message || err.error_description || String(err))) || T("неизвестная ошибка");
     // the site is newer than the server's database: a migration is not applied yet (tools/vps/install-upkeep.sh)
-    if (/could not find the '[a-z_]+' column of '[a-z_]+' in the schema cache/i.test(m))
+    if (/could not find the ('[a-z_]+' column of '[a-z_]+'|table '[a-z_.]+') in the schema cache/i.test(m))
       return T("Эта функция ещё не включена на сервере: база не обновлена. Администратору: запустить tools/vps/install-upkeep.sh (применяет миграции).");
     if (/invalid login credentials/i.test(m)) return T("Неверная почта или пароль.");
     if (/failed to fetch|networkerror|load failed|fetch/i.test(m)) return T("Нет связи с сервером аккаунтов. Проверь интернет и попробуй ещё раз через минуту.");
@@ -280,6 +280,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     if (/this username is taken/i.test(m)) return T("Это имя пользователя уже занято.");
     if (/this invite has been used/i.test(m)) return T("Этим приглашением уже воспользовались: менять его нельзя, можно только удалить запись.");
     if (/invites_pkey|invites_username_key/i.test(m)) return T("Такое приглашение уже есть.");
+    if (/invites_username_check/i.test(m)) return T("Имя пользователя: 3–32 символа, латинские буквы, цифры и _.");
     if (/invites_email_check/i.test(m)) return T("Почта написана с ошибкой: нужен вид имя@домен, без пробелов и русских букв.");
     if (/invites_note_check/i.test(m)) return T("Заметка: от 1 до 200 символов.");
     if (/invites_role_check/i.test(m)) return T("Роль в приглашении: student или admin.");
@@ -455,7 +456,8 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
         if (event === "PASSWORD_RECOVERY") st.recovery = true;
         // an invite link (tools/vps/backend/add-user.sh --invite) signs the student in with no password of his own:
         // supabase-js reports it as SIGNED_IN, so the type is read from the hash the page was opened with
-        if (event === "SIGNED_IN" && INVITED) st.recovery = true;
+        if (event === "SIGNED_IN" && INVITED) { st.recovery = true; INVITED = false; }
+        if (event === "SIGNED_OUT") st.recovery = false;
         // a logout of ours wipes everything; an expired or revoked session keeps what never reached the server
         if (event === "SIGNED_OUT") clearLocal(!st.leaving);
         setSession(session);
@@ -468,12 +470,47 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     return ready;
   }
 
+  // ------------------------------------------------------------------ forms (docs/MULTIUSER-PLAN.md §15)
+  // The page says what is wrong itself: gc-button submits with requestSubmit(), which runs the browser's own
+  // validation and never fires "submit" when a field fails it, and on a phone the keyboard covers the browser's
+  // bubble. Every form that uses gc-button therefore carries novalidate and asks this for the reason.
+  // Lives here, not in account-page.js, because the admin page has its own form and loads only this file.
+  function invalidReason(form) {
+    var bad = form.querySelector(":invalid"), name = bad && bad.getAttribute("name"), v = bad ? bad.value : "";
+    if (!bad) return { el: null, text: T("Форма не заполнена: проверь поля.") };
+    if (bad.validity.valueMissing)
+      return { el: bad, text: name === "email" ? T("Укажи почту.") : name === "username" ? T("Укажи имя пользователя.") : T("Укажи пароль.") };
+    if (name === "email") return { el: bad, text: T("Почта написана с ошибкой: нужен вид имя@домен, без пробелов и русских букв.") };
+    if (name === "password") return { el: bad, text: T("Пароль короткий: минимум ") + (bad.getAttribute("minlength") || MIN_PASSWORD) + T(" символов.") };
+    if (name === "username" && /[^A-Za-z0-9_]/.test(v))
+      return { el: bad, text: T("В имени пользователя есть лишние знаки: можно только латинские буквы, цифры и _. Убери: ")
+        + v.replace(/[A-Za-z0-9_]/g, "").split("").filter(function (c, i, arr) { return arr.indexOf(c) === i; }).join(" ") };
+    if (name === "username") return { el: bad, text: T("Имя пользователя: 3–32 символа, латинские буквы, цифры и _.") };
+    return { el: bad, text: T("Поле заполнено не так, как ждёт форма: проверь подсказку под ним.") };
+  }
+
+  // The name is stored in lower case (signUp/rename lowercase it), so lower it while it is typed: the student sees
+  // the name he will actually get, and a capital letter from the phone keyboard stops failing the pattern.
+  function wireLowercase(form) {
+    form.querySelectorAll('input[name="username"]').forEach(function (inp) {
+      inp.addEventListener("input", function (e) {
+        if (e.isComposing) return;                      // an IME is mid-composition: leave it alone
+        var low = inp.value.toLowerCase();
+        if (low === inp.value || low.length !== inp.value.length) return;   // 'İ'.toLowerCase() is two characters
+        var at = inp.selectionStart, to = inp.selectionEnd;
+        inp.value = low;
+        try { inp.setSelectionRange(at, to); } catch (err) { /* a field that keeps no selection */ }
+      });
+    });
+  }
+
   function need() { if (!st.client) throw new Error(T("аккаунты выключены")); }
 
   var api = {
     get enabled() { return !!CFG.enabled; },
     USERNAME_RE: USERNAME_RE, MIN_PASSWORD: MIN_PASSWORD,
     merge: merge, humanError: humanError,
+    invalidReason: invalidReason, wireLowercase: wireLowercase,
     init: init,
     state: snapshot,
     onChange: function (cb) { listeners.push(cb); },

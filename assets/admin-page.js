@@ -325,10 +325,16 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       if (s.isSuperadmin) {
         $("[data-adm-invites-panel]").hidden = false;
         var form = $("[data-adm-invite-form]");
-        form.noValidate = true;                               // the page says what is wrong itself, see account-page.js
+        form.noValidate = true;                               // the page says what is wrong itself (§15)
+        A.wireLowercase(form);                                // the name is stored in lower case: show that at once
         form.addEventListener("submit", function (e) {
           e.preventDefault();
-          if (!form.checkValidity()) return msg(T("Проверь почту и имя пользователя: 3–32 символа, латинские буквы, цифры и _."), "critical");
+          if (!form.checkValidity()) {
+            var r = A.invalidReason(form);
+            msg(r.text, "critical");
+            if (r.el) { try { r.el.focus(); } catch (err) { /* ignore */ } }
+            return;
+          }
           var d = Object.fromEntries(new FormData(form).entries());
           A.createInvite(d).then(function () {
             form.reset(); renderInvites();
