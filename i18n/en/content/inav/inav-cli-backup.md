@@ -27,16 +27,16 @@ source_hash: 420b6de5d9b0
 ---
 
 ## summary
-The INAV CLI is the only place where the configuration of the aircraft is visible as a whole and as text: 62 commands in 9.1.0, 677 settings, three kinds of profiles. This module goes through the commands with their arguments and dangers, shows what exactly `diff`, `diff all` and `dump` print and how they differ, what does not get into a backup, in what order a config is restored and what the red `### ERROR` lines mean. Separately — `status` with the 24 arming-disabled flags, `tasks`, `feature`, auto-backup and migration in Configurator 9.1, and the 7 → 8 → 9 migration table. The lab needs no hardware and no simulator: from a fragment of the `diff all` of an aircraft on 8.0.1 you mark up every line for 9.1, count what an ordinary `diff` would have lost, put the restore order together and decode a flag line from `status`.
+The INAV CLI is the only place where the configuration of the aircraft is visible as a whole and as text: 62 commands in 9.1.0, 677 settings, three kinds of profiles. This module goes through the commands with their arguments and dangers, shows what exactly `diff`, `diff all` and `dump` print and how they differ, what does not get into a backup, in what order a config is restored and what the red `### ERROR` lines mean. Separate sections cover `status` with the 24 arming-disabled flags, `tasks`, `feature`, auto-backup and migration in Configurator 9.1, and the 7 → 8 → 9 migration table. The lab needs no hardware and no simulator: from a fragment of the `diff all` of an aircraft on 8.0.1 you mark up every line for 9.1, count what an ordinary `diff` would have lost, put the restore order together and decode a flag line from `status`.
 
 ## theory
 ### Entering the CLI and what it does to the aircraft
-The CLI is opened with the `#` character on an MSP port (the CLI tab in the Configurator does this itself). While the CLI is open, the arming-disabled flag `CLI` is set, logic conditions (`inav-ipf`) are not executed, and the MSP OSD is not updated. There are three ways out, and all three reboot the flight controller: `save` (write and reboot), `exit` (reboot without writing), `defaults` (reset and reboot). `save` and `exit` have no `noreboot` argument in INAV — unlike Betaflight 2025.12 (`bf-cli`).
+The CLI is opened with the `#` character on an MSP port (the CLI tab in the Configurator does this itself). While the CLI is open, the arming-disabled flag `CLI` is set, logic conditions (`inav-ipf`) are not executed, and the MSP OSD is not updated. There are three ways out, and all three reboot the flight controller: `save` (write and reboot), `exit` (reboot without writing), `defaults` (reset and reboot). `save` and `exit` have no `noreboot` argument in INAV, unlike Betaflight 2025.12 (`bf-cli`).
 
-The CLI discards everything after `#` in a line, so a backup file with comments can be pasted as is. An error always starts with `### ERROR: ` (in Betaflight — `###ERROR IN`): the client from `bf-cli-automation` is ported to INAV by replacing this string and the exit logic.
+The CLI discards everything after `#` in a line, so a backup file with comments can be pasted as is. An error always starts with `### ERROR: ` (in Betaflight, `###ERROR IN`): the client from `bf-cli-automation` is ported to INAV by replacing this string and the exit logic.
 
 ### All INAV 9.1.0 commands
-`cmdTable[]` of 9.1.0 has 62 commands (61 in 8.0.1; `bind_msp_rx` was added; none were removed). Some are not built into every firmware: the condition is in brackets. `help` prints the list; on boards with ≤ 512 KB of flash (F411, F722) — names only, without descriptions and arguments.
+`cmdTable[]` of 9.1.0 has 62 commands (61 in 8.0.1; `bind_msp_rx` was added; none were removed). Some are not built into every firmware: the condition is in brackets. `help` prints the list; on boards with ≤ 512 KB of flash (F411, F722), names only, without descriptions and arguments.
 
 | Command | Arguments | What it does | When it is dangerous |
 |---|---|---|---|
@@ -45,27 +45,27 @@ The CLI discards everything after `#` in a line, so a backup file with comments 
 | `status` | — | version, uptime, voltage, sensors, load, arming flags, OSD, VTX, GPS | — |
 | `tasks` | — | the rate, time and load of every scheduler task | — |
 | `get` | `[part of a name]` | the values of all settings whose name contains the substring, with the range | — |
-| `set` | `<name> = <value>`; empty or `*` — the whole list | changes a setting in RAM until `save` | a value out of range is rejected, but whether it makes sense is not checked |
+| `set` | `<name> = <value>`; empty or `*`: the whole list | changes a setting in RAM until `save` | a value out of range is rejected, but whether it makes sense is not checked |
 | `save` | — | a write to EEPROM and a reboot | in a batch with errors the first `save` refuses |
 | `exit` | — | exit with a reboot, without writing | stops motors started with `motor` |
-| `defaults` | `[noreboot]` | resets the whole configuration and writes it; without the argument — a reboot | erases everything at once, no `save` is needed |
+| `defaults` | `[noreboot]` | resets the whole configuration and writes it; without the argument, a reboot | erases everything at once, no `save` is needed |
 | `batch` | `start` · `end` | batch mode: counts errors, `save` refuses when there are errors [USE_CLI_BATCH] | — |
-| `diff` | `master` · `control_profile` · `mixer_profile` · `battery_profile` · `all`, then `[showdefaults]`; all optional | the differences from the defaults | without `all` — an incomplete backup |
+| `diff` | `master` · `control_profile` · `mixer_profile` · `battery_profile` · `all`, then `[showdefaults]`; all optional | the differences from the defaults | without `all`, an incomplete backup |
 | `dump` | the same | the whole configuration, including the defaults | when moving between versions it drags the old defaults along |
-| `control_profile` | `[1…3]` | show or select the control profile (PIDs, rates, EZ Tune — their numbers are covered in `inav-mc-tuning`) | on a change of index it writes EEPROM at once |
+| `control_profile` | `[1…3]` | show or select the control profile (PIDs, rates, EZ Tune; their numbers are covered in `inav-mc-tuning`) | on a change of index it writes EEPROM at once |
 | `mixer_profile` | `[1…2]` | the mixer profile (an F411 has one) | the same; changes the platform and the outputs |
 | `battery_profile` | `[1…3]` | the battery profile | the same |
 | `feature` | `list` · `<name>` · `-<name>` | the enabled features; enable; disable | the name is matched by the start of the string |
 | `beeper`, `blackbox` | `list` · `<name>` · `-<name>` | the beeper conditions; the Blackbox field groups | — |
-| `map` | `[AETR…]` | the channel order | a wrong map — throttle on a different stick |
+| `map` | `[AETR…]` | the channel order | a wrong map puts throttle on a different stick |
 | `rxrange` | `<channel> <min> <max>` | the range of a receiver channel | — |
 | `aux` | `<No.> <mode id> <AUX> <from> <to>` | the mode ranges | ARM without a check of the switch |
-| `adjrange` | `<No.> <slot> <AUX> <from> <to> <function> <adjustment AUX>` | in-flight adjustments (the format and the functions — `inav-adjustments`) | — |
+| `adjrange` | `<No.> <slot> <AUX> <from> <to> <function> <adjustment AUX>` | in-flight adjustments (for the format and the functions see `inav-adjustments`) | — |
 | `serial` | `<id> <mask> <msp> <gps> <telem> <periph>`; `<id> +n` · `<id> -n` | UART functions and baud rates | removing MSP from the port you are connected through means losing the link to the Configurator |
 | `mmix`, `smix` | mixer lines; `reset` | the motor and servo mixer of the active profile (`inav-mixer-vtol`) | `reset` erases the rules of the profile |
 | `servo` | `<No.> <min> <max> <mid> <rate>` | the endpoints, center and rate of a servo | — |
 | `timer_output_mode` | `[timer [mode]]`, mode `AUTO` · `MOTORS` · `SERVOS` · `LED` | the purpose of a timer | a motor on a servo output and vice versa |
-| `motor` | `<No.> [1000…2000]` | a value on a motor output without arming | **the motor spins — only without props** |
+| `motor` | `<No.> [1000…2000]` | a value on a motor output without arming | **the motor spins: only without props** |
 | `resource` | — | view only: which pin is used for what | a pin cannot be reassigned |
 | `safehome`, `fwapproach`, `geozone`, `wp` | their own lines; `reset`; `wp` also has `load`, `save` | safehomes, the landing approach, geozones [flash > 512 KB], the mission | `reset` erases the list |
 | `logic`, `gvar`, `pid` | their own lines; `reset` | the programming framework (`inav-ipf`) | logic can change throttle and modes |
@@ -80,7 +80,7 @@ The CLI discards everything after `#` in a line, so a backup file with comments 
 | `msc` | — | a reboot into USB mass storage mode | only if there is flash or an SD card |
 | `dfu` | — | a reboot into the DFU bootloader | the flight controller “disappears” until it is flashed or reconnected |
 | `bootlog`, `assert` [debug builds: USE_BOOTLOG, USE_ASSERT]; `memory`, `showdebug` (in every build) | — | the boot log, memory, debug | — |
-| `cli_delay` | `<ms>`; empty — off | a pause between CLI lines | — |
+| `cli_delay` | `<ms>`; empty means off | a pause between CLI lines | — |
 | `play_sound` | `[No.]` | play a beeper sound | — |
 
 Three traps for people coming from Betaflight. `resource` only shows the pins: functions are moved with `timer_output_mode` or a custom target. `bind_rx` does not bind CRSF/ELRS. `feature gp` will enable `GPS`: the name is matched by the first letters entered, so type names in full. There are 23 names, and the list is `feature list`; in a backup they look like `feature GPS` and `feature -AIRMODE`.
@@ -102,30 +102,30 @@ Verified against `printConfig()`: with the `DUMP_MASTER` mask the branch “dump
 Three more details from the source. The `rates` scope is in `help` but is not implemented: `diff rates` prints the same as `diff`. There is no `hex` flag. `showdefaults` is supposed to add the default as a `#…` comment before a changed line; for commands (`aux`, `serial`, `feature`) it does, but for `set` lines the 9.1.0 code prints the same current value in the comment (`cli.c`, `dumpPgValue`), so look up the default of a setting with the `get` command.
 
 ### How `diff all` is structured
-The order of the blocks is fixed: the version line, `batch start`, `defaults noreboot`, then the commands (`timer_output_mode`, `servo`, `safehome`, `fwapproach`, `geozone`, `feature`, `beeper`, `blackbox`, `map`, `serial`, `led`, `aux`, `adjrange`, `rxrange`, `temp_sensor`, `wp`, `osd_layout`, `logic`, `gvar`, `pid`, `osd_custom_elements`), then `# master` with the `set` lines. Then come the profiles: each block is preceded by a selection command with a number from 1 — `control_profile 1`, `2`, `3`; `mixer_profile 1`, `2`; `battery_profile 1`, `2`, `3`. A block is printed even if nothing in it was changed: a single selection line remains. In a mixer block the `set` lines are followed by `mmix reset`, the `mmix` lines, `smix reset`, the `smix` lines. At the end — three lines that restore the original profile selection, and `save`. In total the file has 8 + 3 = 11 profile selection commands.
+The order of the blocks is fixed: the version line, `batch start`, `defaults noreboot`, then the commands (`timer_output_mode`, `servo`, `safehome`, `fwapproach`, `geozone`, `feature`, `beeper`, `blackbox`, `map`, `serial`, `led`, `aux`, `adjrange`, `rxrange`, `temp_sensor`, `wp`, `osd_layout`, `logic`, `gvar`, `pid`, `osd_custom_elements`), then `# master` with the `set` lines. Then come the profiles: each block is preceded by a selection command with a number from 1 (`control_profile 1`, `2`, `3`; `mixer_profile 1`, `2`; `battery_profile 1`, `2`, `3`). A block is printed even if nothing in it was changed: a single selection line remains. In a mixer block the `set` lines are followed by `mmix reset`, the `mmix` lines, `smix reset`, the `smix` lines. At the end come three lines that restore the original profile selection, and `save`. In total the file has 8 + 3 = 11 profile selection commands.
 
-A profile selection command writes EEPROM by itself when the number changes (`setConfigProfileAndWriteEEPROM`). So a pasted `diff all` is partly saved even before `save`, and `exit` does not undo it — only `defaults` does.
+A profile selection command writes EEPROM by itself when the number changes (`setConfigProfileAndWriteEEPROM`). So a pasted `diff all` is partly saved even before `save`, and `exit` does not undo it; only `defaults` does.
 
 ### What a backup does not contain and what it contains unexpectedly
-It does not contain: the firmware and its target (only the name in the version line); Blackbox logs on flash or SD; the analog OSD font (it is in the MAX7456 chip) and the goggles fonts (`inav-osd-hd`); the settings of the ESCs, the receiver, the GPS module, the VTX table of the air unit. Separately about the mission: the `wp` lines in a diff are the waypoints currently in the flight controller's memory; when pasted they also go into memory only. For the mission to survive a reboot, `wp save` is needed before `save` (`inav-missions`). Give it only when the paste has no red lines: `wp save` writes everything unsaved to EEPROM and bypasses the protection that makes `save` refuse when the batch has errors.
+It does not contain: the firmware and its target (only the name in the version line); Blackbox logs on flash or SD; the analog OSD font (it is in the MAX7456 chip) and the goggles fonts (`inav-osd-hd`); the settings of the ESCs, the receiver, the GPS module, the VTX table of the air unit. A separate note on the mission: the `wp` lines in a diff are the waypoints currently in the flight controller's memory; when pasted they also go into memory only. For the mission to survive a reboot, `wp save` is needed before `save` (`inav-missions`). Run it only when the paste has no red lines: `wp save` writes everything unsaved to EEPROM and bypasses the protection that makes `save` refuse when the batch has errors.
 
-It does contain the calibrations, because they are ordinary settings of the master section: `acczero_x/y/z` and `accgain_x/y/z` (accelerometer), `magzero_*` and `maggain_*` (compass), `gyro_zero_*`, as well as `vbat_scale`, `current_meter_scale`, `current_meter_offset`. On the same board they come back together with the config. They must not be moved to another board: the aircraft will consider itself calibrated with someone else's zeros — remove these lines and calibrate again (`inav-setup-scratch`). The `stats_total_*` counters are in the diff too.
+It does contain the calibrations, because they are ordinary settings of the master section: `acczero_x/y/z` and `accgain_x/y/z` (accelerometer), `magzero_*` and `maggain_*` (compass), `gyro_zero_*`, as well as `vbat_scale`, `current_meter_scale`, `current_meter_offset`. On the same board they come back together with the config. They must not be moved to another board: the aircraft will consider itself calibrated with someone else's zeros; remove these lines and calibrate again (`inav-setup-scratch`). The `stats_total_*` counters are in the diff too.
 
 ### Restoring and the red lines
 {{diagram:inav-cli-restore-flow|Restoring is a loop of “paste, read the errors, fix the file, reset, paste again”; save is run only after a paste without a single ERROR line, and it all ends with a second diff all and a comparison.}}
 
-The order: (1) take a `diff all`, the first line of the file is the version and the target; (2) edit a copy; (3) flash with Full chip erase (mandatory on a major version change) or run `defaults` on the same firmware; (4) paste the whole file; (5) read the output; (6) `save`; (7) take a `diff all` again and compare it with the file; (8) `status`, the outputs on the Outputs tab without props.
+The order: (1) take a `diff all` (the first line of the file is the version and the target); (2) edit a copy; (3) flash with Full chip erase (mandatory on a major version change) or run `defaults` on the same firmware; (4) paste the whole file; (5) read the output; (6) `save`; (7) take a `diff all` again and compare it with the file; (8) `status`, the outputs on the Outputs tab without props.
 
-`batch start` turns on the error counter. With an active batch a `save` with errors does not write but prints `### ERROR: N ERRORS WERE DETECTED - Please review and fix before continuing!` and `PLEASE FIX ERRORS THEN 'SAVE'`, after which the batch is reset — a second `save` will write whatever is there. Do not do that: every rejected line is a setting left at its default.
+`batch start` turns on the error counter. With an active batch a `save` with errors does not write but prints `### ERROR: N ERRORS WERE DETECTED - Please review and fix before continuing!` and `PLEASE FIX ERRORS THEN 'SAVE'`, after which the batch is reset, so a second `save` will write whatever is there. Do not do that: every rejected line is a setting left at its default.
 
 | Line | Cause | What to do |
 |---|---|---|
 | `### ERROR: Invalid name` | the setting or feature name does not exist in this firmware: renamed or removed | find it in the migration table; rename or delete the line |
 | `### ERROR: Invalid value. Allowed range: …` / `Allowed values: …` | the value is outside the new range or was removed from the list | choose the new value deliberately |
-| `### ERROR: Unknown command, try 'help'` | the command was renamed (`profile`) or is not built into this target | replace it; for a feature that was cut out — delete the block |
+| `### ERROR: Unknown command, try 'help'` | the command was renamed (`profile`) or is not built into this target | replace it; for a feature that was cut out, delete the block |
 | `### ERROR: Parse error`, `… must be between …` | the format or a limit of the command changed | check the format with `help` |
 
-After fixing the file — `defaults`, and paste again from the start: that way no traces of the failed attempt are left in the config. The 9.0 release notes advise pasting a `diff all` with several profiles in two parts — up to the end of `# master` with `save`, then the profiles (`inav-intro`).
+After fixing the file, run `defaults` and paste again from the start: that way no traces of the failed attempt are left in the config. The 9.0 release notes advise pasting a `diff all` with several profiles in two parts: up to the end of `# master` with `save`, then the profiles (`inav-intro`).
 
 ### `status`, `tasks`
 `status` prints: the version line; uptime; the time; the voltage with the cell count and the battery state; the core clock and the detected sensors; `Sensor status` for eight sensors; the SD state; the stack and the configuration size (`config size` / `max available config`); I2C errors; ADC channels; `System load`, `cycle time`, `PID rate`, `RX rate`; then `Arming disabled flags:` with the names; the lines `OSD:` (type and grid), `VTX:`, a `GPS:` block for u-blox and, on a timer error, `PWM output init error`. The names go in bit order. A standard build does not print the hexadecimal mask (only a build with `CLI_MINIMAL_VERBOSITY`); the whole mask comes over MSP in `MSP2_INAV_STATUS` as the 32-bit `armingFlags`.
@@ -164,11 +164,11 @@ There are 24 flags, bits 6–30 without bit 17 (the name table has `PLACEHOLDER`
 ### Configurator 9.1: auto-backup and migration
 From the Configurator 9.1.0 source (`js/backup_restore.js`, `js/migration/`, `tabs/firmware_flasher*.js`):
 
-- Before flashing over serial the Configurator enters the CLI, runs `diff all` and saves the file `UPDATE_inav_backup_<version>_<target>_<date>_<time>.txt`; the 10 latest auto-backups are kept. If the board is already in DFU or “No reboot sequence” is enabled, there will be no backup — the CLI is not available.
-- The folder is `inav-backups` in the application data directory (`app.getPath('userData')`); the Open Backups button on the Firmware Flasher tab opens it (Open Backups Folder in the documentation). The document `Backup and Restore.md` calls the subfolder `backups` — trust the button.
-- The file starts with a header: for a pre-flash auto-backup — `# INAV Auto-Backup (pre-flash)`, for a backup made with the Backup Config button — `# INAV Backup`; the rest is the same: `# Version: 8.0.1`, `# Board:`, `# Date:`, `# Craft:`. **The Configurator takes the version for migration only from the `# Version:` line.** A `diff all` saved by hand from the CLI has no such line — migration will not be applied to it until you add the line yourself.
-- A restore is offered after flashing with Full chip erase: at the same major version — at once, on a major version change — after the migration preview window. Without Full chip erase, when flashing from a local file and when downgrading the major version the file is saved, but a restore is not offered.
-- A restore sends the lines one at a time, skips comments, `save` and `exit`, and counts a reply with `### ERROR:`, `Invalid` or `Unknown command` as an error. Without errors — `save`. With errors — a “save anyway / abort” dialog; whatever you choose, take a `diff all` and compare.
+- Before flashing over serial the Configurator enters the CLI, runs `diff all` and saves the file `UPDATE_inav_backup_<version>_<target>_<date>_<time>.txt`; the 10 latest auto-backups are kept. If the board is already in DFU or “No reboot sequence” is enabled, there will be no backup, because the CLI is not available.
+- The folder is `inav-backups` in the application data directory (`app.getPath('userData')`); the Open Backups button on the Firmware Flasher tab opens it (Open Backups Folder in the documentation). The document `Backup and Restore.md` calls the subfolder `backups`; trust the button.
+- The file starts with a header: for a pre-flash auto-backup it is `# INAV Auto-Backup (pre-flash)`, and for a backup made with the Backup Config button `# INAV Backup`; the rest is the same: `# Version: 8.0.1`, `# Board:`, `# Date:`, `# Craft:`. **The Configurator takes the version for migration only from the `# Version:` line.** A `diff all` saved by hand from the CLI has no such line, so migration will not be applied to it until you add the line yourself.
+- A restore is offered after flashing with Full chip erase: at once at the same major version, and after the migration preview window on a major version change. Without Full chip erase, when flashing from a local file and when downgrading the major version, the file is saved, but a restore is not offered.
+- A restore sends the lines one at a time, skips comments, `save` and `exit`, and counts a reply with `### ERROR:`, `Invalid` or `Unknown command` as an error. Without errors it runs `save`. With errors it shows a “save anyway / abort” dialog; whatever you choose, take a `diff all` and compare.
 
 What exactly `8_to_9.json` does: it replaces the word `controlrate_profile` with `use_control_profile`, renames `mixer_pid_profile_linking` → `mixer_control_profile_linking` and `osd_pan_servo_pwm2centideg` → `osd_pan_servo_range_decadegrees`, and shows two warnings (the defaults of the altitude estimator weights; `ahrs_acc_ignore_rate`). Its list of removed settings is empty: `reboot_character`, removed in 9.0, will remain a red line. The second warning is not confirmed by the source: `ahrs_acc_ignore_rate` is 15 in both 8.0.1 and 9.1.0.
 
@@ -191,25 +191,25 @@ The full 8.0 → 9.1 table with the defaults is in `inav-intro`; here is what br
 | `inav_w_z_baro_v`, `inav_w_z_gps_p`, `inav_w_z_gps_v` with your own values | the names are the same, the defaults are 0.35 | 8 → 9 | review: the estimator was retuned |
 | `osd_snr_alarm` > 30 | the limit is 30 | 8 → 9 | reduce |
 
-The CLI command is called `control_profile` in both 8.0.1 and 9.1.0; `profile` gives `Unknown command`. The example in `docs/Cli.md` 9.1.0 says `control_profile 0` — the numbers start at 1, and zero is silently ignored. The 8.0 and 9.0 release notes mention a third-party online diff converter (mrd-rc.com); I have not checked how it works.
+The CLI command is called `control_profile` in both 8.0.1 and 9.1.0; `profile` gives `Unknown command`. The example in `docs/Cli.md` 9.1.0 says `control_profile 0`, but the numbers start at 1, and zero is silently ignored. The 8.0 and 9.0 release notes mention a third-party online diff converter (mrd-rc.com); I have not checked how it works.
 
-And the main thing that is in no file: a diff stores only the differences from the **old** defaults. Everything you did not change gets the new defaults after the migration (`gps_ublox_nav_hz` 10 → 8, `nav_fw_pos_z_ff` 10 → 30 and others — `inav-intro`).
+And the main thing that is in no file: a diff stores only the differences from the **old** defaults. Everything you did not change gets the new defaults after the migration (`gps_ublox_nav_hz` 10 → 8, `nav_fw_pos_z_ff` 10 → 30 and others, see `inav-intro`).
 
 ### Place in the system
-- **Receives:** the finished configuration of the aircraft — ports, modes, failsafe and calibrations from `inav-setup-scratch`, the mixer profiles from `inav-mixer-vtol`, the OSD layouts from `inav-osd-hd`, the `logic` rules from `inav-ipf`; the list of renames from `inav-intro`.
-- **Provides:** a verified `diff all` file with the version — the basis for restoring, for moving to new firmware and for keeping in git (`eng-ci-configs`); the decoding of the arming flags — to the preflight check; scripting techniques — to the client from `bf-cli-automation`.
-- **If you get it wrong here:** a backup from `diff` instead of `diff all` — after a restore the VTOL has no second mixer profile (`inav-mixer-vtol`); a missed red line — the profile linking is off, and the PIDs do not follow the mode; someone else's `acczero_*` — the horizon and navigation are wrong (`inav-gps`).
+- **Receives:** the finished configuration of the aircraft: ports, modes, failsafe and calibrations from `inav-setup-scratch`, the mixer profiles from `inav-mixer-vtol`, the OSD layouts from `inav-osd-hd`, the `logic` rules from `inav-ipf`; the list of renames from `inav-intro`.
+- **Provides:** a verified `diff all` file with the version, the basis for restoring, for moving to new firmware and for keeping in git (`eng-ci-configs`); the decoding of the arming flags to the preflight check; scripting techniques to the client from `bf-cli-automation`.
+- **If you get it wrong here:** with a backup from `diff` instead of `diff all`, the VTOL has no second mixer profile after a restore (`inav-mixer-vtol`); with a missed red line, the profile linking is off, and the PIDs do not follow the mode; with someone else's `acczero_*`, the horizon and navigation are wrong (`inav-gps`).
 
 ## practice
 > **Lab card**
 > - **Goal:** mark up an 8.0.1 `diff all` for the move to 9.1, count what `diff` would lose, order the restore steps and decode the arming flags
-> - **Equipment and software:** no hardware or simulator needed; Python for the converter; for the hardware part — your own board with INAV, Configurator, CLI
+> - **Equipment and software:** no hardware or simulator needed; Python for the converter; for the hardware part, your own board with INAV, Configurator, CLI
 > - **Input data:** the training `diff all` of the “4+1” VTOL from `inav-mixer-vtol` (91 lines, 69 command lines); `8_to_9.json`; flag lines in the `cliStatus()` format
-> - **Steps:** 1–4 — calculation on paper and with the converter (markup, `diff` versus `diff all`, restore order, flags); moving to hardware — bench, props off the whole time
-> - **Expected result:** the line markup and the resulting file; the `diff` line count; the step order and three errors; the `armingFlags` bits and mask; on hardware — `diff all` files matching line by line
-> - **Pass criteria:** 63 / 4 / 1 / 1, 68 command lines in the resulting file; `diff all` — 69, `diff` — 38, 32 lost; order D → F → C → B → G → A → E; mask 1325312 = 0x143900; hardware — the restored `diff all` matches line by line except `stats_*`, `status` shows only the expected bench flags (`NAV`, `RX`); in full in the self-check at the end
-> - **Typical errors:** backup taken with `diff`, not `diff all` — the VTOL has no hover mode; `save` over `### ERROR: Invalid name` — settings stayed at defaults; bit mixed up (`ACC` — 13, `COMPASS` — 12) — mask 0x142900
-> - **Safety:** props off the whole time; before the first flight on a restored or moved config — control surface and motor directions without props and a failsafe check on the bench
+> - **Steps:** 1–4: calculation on paper and with the converter (markup, `diff` versus `diff all`, restore order, flags); moving to hardware: bench, props off the whole time
+> - **Expected result:** the line markup and the resulting file; the `diff` line count; the step order and three errors; the `armingFlags` bits and mask; on hardware, `diff all` files matching line by line
+> - **Pass criteria:** 63 / 4 / 1 / 1, 68 command lines in the resulting file; `diff all` 69, `diff` 38, 32 lost; order D → F → C → B → G → A → E; mask 1325312 = 0x143900; hardware: the restored `diff all` matches line by line except `stats_*`, `status` shows only the expected bench flags (`NAV`, `RX`); in full in the self-check at the end
+> - **Typical errors:** backup taken with `diff`, not `diff all`, so the VTOL has no hover mode; `save` over `### ERROR: Invalid name`, so settings stayed at defaults; bit mixed up (`ACC` is 13, `COMPASS` is 12), giving mask 0x142900
+> - **Safety:** props off the whole time; before the first flight on a restored or moved config: control surface and motor directions without props and a failsafe check on the bench
 
 No hardware or simulator is needed: everything is solved from the tables of this module. The fragment below is a **teaching example assembled by hand** following the format of `printConfig()` and `settings.yaml` 8.0.1 (all the setting names were checked with a script against the 8.0.1 tree and sit in their own sections); it is not the output of a real aircraft. The aircraft is the “4+1” VTOL from `inav-mixer-vtol`: three control profiles, two mixer profiles, profiles 1/1/1 active.
 
@@ -361,12 +361,12 @@ command lines out: 68, renamed: 4, dropped: 1, review: 1
 
 The result: 63 lines as is, 4 to rename, 1 to delete, 1 to review. All the names of the resulting file were checked with the same script against `settings.yaml` 9.1.0. The converter knows nothing about the 7 → 8 migration and does not replace reading the CLI output: it edits only `set` lines.
 
-Add to your markup what is not in the file. `set gps_ublox_use_galileo = ON` equals the default in 9.1 — the line is harmless but redundant. The file has no `gps_ublox_nav_hz`, `gps_ublox_use_beidou` or `nav_fw_pos_z_ff` lines: in 8.0.1 they were at the defaults 10, OFF and 10, and in 9.1 they become 8, ON and 30. If you need the old behavior — add the lines yourself.
+Add to your markup what is not in the file. `set gps_ublox_use_galileo = ON` equals the default in 9.1, so the line is harmless but redundant. The file has no `gps_ublox_nav_hz`, `gps_ublox_use_beidou` or `nav_fw_pos_z_ff` lines: in 8.0.1 they were at the defaults 10, OFF and 10, and in 9.1 they become 8, ON and 30. If you need the old behavior, add the lines yourself.
 
 ### Step 2. What `diff` would have lost
-From the same file count how many command lines a `diff` without `all` would print with profiles 1/1/1 active and which lines of the `diff all` it lacks. Count in blocks: the header and commands, `# master`, each profile, the selection restore, `save`.
+From the same file, count how many command lines a `diff` without `all` would print with profiles 1/1/1 active and which lines of the `diff all` it lacks. Count in blocks: the header and commands, `# master`, each profile, the selection restore, `save`.
 
-The breakdown: header and commands — 8 lines (`batch start`, `defaults noreboot`, 2 × `feature`, `serial`, 3 × `aux`), `master` — 6, control profiles — 5, 5 and 3, mixer profiles — 15 and 14, battery profiles — 3, 5 and 1, the restore — 3, `save` — 1; the sum is 69. `diff` prints everything except `defaults noreboot`, the inactive profiles and the restore: 7 + 6 + 5 + 15 + 3 + 1 = 37, plus `batch end` after `save` — 38. 32 lines are lost: 23 lines with settings (4 + 2 + 13 + 4), 5 profile selection commands, 3 restore lines and `defaults noreboot`. In terms of meaning — both multirotor PID sets, the whole hover mixer and the 6S battery profile: after such a “restore” the VTOL cannot hover.
+The breakdown: header and commands 8 lines (`batch start`, `defaults noreboot`, 2 × `feature`, `serial`, 3 × `aux`), `master` 6, control profiles 5, 5 and 3, mixer profiles 15 and 14, battery profiles 3, 5 and 1, the restore 3, `save` 1; the sum is 69. `diff` prints everything except `defaults noreboot`, the inactive profiles and the restore: 7 + 6 + 5 + 15 + 3 + 1 = 37, plus `batch end` after `save` makes 38. 32 lines are lost: 23 lines with settings (4 + 2 + 13 + 4), 5 profile selection commands, 3 restore lines and `defaults noreboot`. In terms of meaning, that is both multirotor PID sets, the whole hover mixer and the 6S battery profile: after such a “restore” the VTOL cannot hover.
 
 ### Step 3. The restore order and three errors
 Put the steps in order:
@@ -377,9 +377,9 @@ Put the steps in order:
 - D. Take a `diff all` on 8.0.1, check the version line, save the file.
 - E. Take a `diff all` again and compare it with the file; then `status` and the outputs.
 - F. In a copy of the file rename and delete lines using the table.
-- G. Read the output: not a single `### ERROR` line; otherwise — fix the file, `defaults`, paste again.
+- G. Read the output: not a single `### ERROR` line; otherwise fix the file, `defaults`, paste again.
 
-Then find three errors in this procedure: “(1) On 8.0.1 ran `diff` and saved the output. (2) Flashed 9.1 without Full chip erase so that the settings would stay. (3) Pasted the file, saw two `### ERROR: Invalid name` lines, typed `save` twice — the second time it saved. (4) Took a `diff all` and saved it as the new backup”.
+Then find three errors in this procedure: “(1) On 8.0.1 ran `diff` and saved the output. (2) Flashed 9.1 without Full chip erase so that the settings would stay. (3) Pasted the file, saw two `### ERROR: Invalid name` lines, typed `save` twice, and the second time it saved. (4) Took a `diff all` and saved it as the new backup”.
 
 ### Step 4. A flag line
 Below are lines composed following the format of `cliStatus()` (not the output of an aircraft). Name each cause of the block, the bits, the decimal and hexadecimal `armingFlags` mask, and say which flags will clear by themselves and which require work.
@@ -390,19 +390,19 @@ Arming disabled flags: ANGLE NAV COMPASS ACC RX CLI
 ```
 
 ### Moving to real hardware
-The props stay off the whole time. On your board: `version`, then `diff all` → a file; count the profile blocks (there should be 3 + 2 + 3, on an F411 — 3 + 1 + 3). Prove the backup by doing: `defaults`, paste the file, `save`, `diff all` again — the files must match line by line, except `stats_*`. When moving to 9.1 run the converter or the Configurator migration, paste, get an output without `### ERROR`, compare `diff all`, check the outputs on the Outputs tab and the flags in `status`. Before the first flight on a restored or migrated config: surface and motor directions (props off) and the bench failsafe test. The criterion on hardware: after leaving the CLI `status` has no flags other than those expected on the bench (`NAV` without a fix indoors, `RX` with the radio off).
+The props stay off the whole time. On your board: `version`, then `diff all` → a file; count the profile blocks (there should be 3 + 2 + 3, on an F411, 3 + 1 + 3). Prove the backup in practice: `defaults`, paste the file, `save`, `diff all` again; the files must match line by line, except `stats_*`. When moving to 9.1 run the converter or the Configurator migration, paste, get an output without `### ERROR`, compare `diff all`, check the outputs on the Outputs tab and the flags in `status`. Before the first flight on a restored or migrated config: surface and motor directions (props off) and the bench failsafe test. The criterion on hardware: after leaving the CLI `status` has no flags other than those expected on the bench (`NAV` without a fix indoors, `RX` with the radio off).
 
 Self-check: the lab is done when:
 - step 1: you got 63 / 4 / 1 / 1 (as is / rename / delete / review), all four new names are given, the resulting file has 68 command lines, and the three “silent” defaults are listed (8, ON, 30);
-- step 2: `diff all` — 69 lines, `diff` — 38, 32 lost, 23 of them with settings;
+- step 2: `diff all` has 69 lines, `diff` 38, 32 lost, 23 of them with settings;
 - step 3: the order is D → F → C → B → G → A → E, the errors in items (1), (2) and (3) are found;
 - step 4: six flags, bits 8, 11, 12, 13, 18, 20, the mask 1325312 = 0x143900.
 
-**Reference for the self-check.** Step 1: the renames are `osd_pan_servo_range_decadegrees`, `mixer_control_profile_linking` twice, `use_control_profile`; delete `reboot_character`; review `inav_w_z_baro_v`. Step 3: the errors are `diff` instead of `diff all`; no Full chip erase on a major version change; saving over errors (two settings were left at their defaults). Step 4: `CLI` clears after `exit`, `RX` — when you turn the radio on; `ANGLE` — level the aircraft (if it stands level, the cause is the board alignment or the calibration); `ACC` and `COMPASS` — calibrations, typical after a move to another board without the `acczero_*` and `magzero_*` lines; `NAV` with the explanation `WAITING FOR GPS FIX` — wait for a fix under an open sky. Typical wrong results: (1) in step 2 you got “all profiles are lost, `diff` = 14 lines” — you assumed that `diff` prints only `master`; it does print the active profiles. (2) 31 lost instead of 32 — `defaults noreboot` was forgotten, or `diff` came out as 37 — `batch end` was forgotten. (3) In step 1 three renames instead of four — the second mixer profile was missed: the setting is per profile and repeats in every block. (4) The mask 0x142900 or another — a bit is mixed up: `ACC` is 13, `COMPASS` is 12, there is no bit 17, `RX` is 18.
+**Reference for the self-check.** Step 1: the renames are `osd_pan_servo_range_decadegrees`, `mixer_control_profile_linking` twice, `use_control_profile`; delete `reboot_character`; review `inav_w_z_baro_v`. Step 3: the errors are `diff` instead of `diff all`; no Full chip erase on a major version change; saving over errors (two settings were left at their defaults). Step 4: `CLI` clears after `exit`, `RX` when you turn the radio on; `ANGLE`: level the aircraft (if it stands level, the cause is the board alignment or the calibration); `ACC` and `COMPASS`: calibrations, typical after a move to another board without the `acczero_*` and `magzero_*` lines; `NAV` with the explanation `WAITING FOR GPS FIX`: wait for a fix under an open sky. Typical wrong results: (1) in step 2 you got “all profiles are lost, `diff` = 14 lines”: you assumed that `diff` prints only `master`; it does print the active profiles. (2) 31 lost instead of 32 means `defaults noreboot` was forgotten; `diff` coming out as 37 means `batch end` was forgotten. (3) In step 1 three renames instead of four means the second mixer profile was missed: the setting is per profile and repeats in every block. (4) The mask 0x142900 or another means a bit is mixed up: `ACC` is 13, `COMPASS` is 12, there is no bit 17, `RX` is 18.
 
 ## diagnostics
-- **Symptom:** after a restore the VTOL has no hover mode, the second mixer profile is empty
-  - Possible cause: the backup was taken with `diff`, not `diff all` — it has only the active profiles.
+- **Symptom:** after a restore the VTOL has no hover mode, and the second mixer profile is empty
+  - Possible cause: the backup was taken with `diff`, not `diff all`, so it has only the active profiles.
   - What to do: look for an old `diff all` or a Configurator auto-backup (Firmware Flasher → Open Backups); otherwise build the profile again per `inav-mixer-vtol`.
 - **Symptom:** red `### ERROR: Invalid name` lines on paste
   - Possible cause: the setting was renamed or removed in the new version; the file is from a different major version.
@@ -418,8 +418,8 @@ Self-check: the lab is done when:
   - What to do: add the line `# Version: 8.0.1` at the start of the file or fix the names using the table.
 - **Symptom:** after moving the config to another board the horizon is tilted, the compass is wrong, and there are no `ACC` and `COMPASS` flags
   - Possible cause: someone else's `acczero_*`, `accgain_*`, `magzero_*`, `maggain_*` were moved together with the diff.
-  - What to do: calibrate the accelerometer and the compass again; in a file for another board delete these lines.
-- **Symptom:** you pasted a file, changed your mind, typed `exit` — and some settings changed
+  - What to do: calibrate the accelerometer and the compass again; in a file for another board, delete these lines.
+- **Symptom:** you pasted a file, changed your mind, typed `exit`, and some settings changed
   - Possible cause: the commands `control_profile`, `mixer_profile`, `battery_profile` write EEPROM themselves when the number changes.
   - What to do: `defaults` and a restore from your own backup.
 - **Symptom:** after the 8 → 9 upgrade the aircraft behaves differently although there were no errors on paste
