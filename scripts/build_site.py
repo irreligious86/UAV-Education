@@ -660,6 +660,34 @@ def yaml_id_list(fm: str | None, key: str) -> list[str]:
     return out
 
 
+
+def module_hero(m: dict, base: str) -> str:
+    """Lesson header image (docs/LESSON-IMAGES.md). The file is a line-art mask with no colour of its own, so
+    the page paints it with the section hue and it fits every theme; the credit line is required by the licence."""
+    art = m.get("articleMeta")
+    if not art:
+        return ""
+    fm = parse_front_matter((ROOT / art["sourceFile"]).read_text(encoding="utf-8")) or ""
+    block = re.search(r"^image:[ \t]*\n((?:[ \t]+\S.*\n?)+)", fm, flags=re.M)
+    if not block:
+        return ""
+    v: dict[str, str] = {}
+    for line in block.group(1).splitlines():
+        key, sep, val = line.strip().partition(":")
+        if sep:
+            v[key.strip()] = val.strip().strip("\"'")
+    src = v.get("src", "")
+    if not src or not (ROOT / "assets" / "img" / "lessons" / src).is_file():
+        return ""
+    # the drawing is a derivative of the photo, so the credit names the photo and keeps its licence
+    credit = (f'{_("по фотографии")} <a href="{esc(v.get("source_url", ""))}">{esc(v.get("author", ""))}</a>, '
+              f'<a href="{esc(v.get("license_url", ""))}">{esc(v.get("license", ""))}</a>')
+    return (f'<figure class="lesson-hero">'
+            f'<div class="lesson-hero__art" style="--hero:url({base}{up()}assets/img/lessons/{esc(src)})"'
+            f' role="img" aria-label="{esc(v.get("alt", ""))}"></div>'
+            f'<div class="lesson-hero__grid"></div><div class="lesson-hero__fade"></div>'
+            f'<figcaption>{esc(v.get("caption", ""))} · {credit}</figcaption></figure>')
+
 def render_related(m: dict, model: dict) -> str:
     art = m.get("articleMeta")
     if not art:
@@ -883,6 +911,7 @@ def render_module(m: dict, model: dict) -> str:
     lead = f'<p class="module-lead">{summary_html}</p>' if summary_html else ""
     body = f"""    <article class="module" data-module-page="{esc(m['id'])}">
       <p class="gc-breadcrumb">{''.join(crumbs)}</p>
+      {module_hero(m, base)}
       <h1 class="module-title">{esc(m['title'])}</h1>
       <div class="module-tags">{''.join(tags)}<span class="gc-tag" data-state="ok" data-done-badge hidden>{_("ОСВОЕН")}</span></div>
       <p class="gc-muted module-score" data-module-score></p>
@@ -1260,21 +1289,22 @@ def render_account(model: dict) -> str:
         <button type="button" class="gc-tag" data-tab="forgot">Забыли пароль</button>
       </div>
       <form class="acc-form" data-form="login">
-        <label>Почта <input type="email" name="email" autocomplete="email" required></label>
+        <label>Почта <input type="email" name="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
         <label>Пароль <input type="password" name="password" autocomplete="current-password" required></label>
         <gc-button type="submit">Войти</gc-button>
       </form>
       <form class="acc-form" data-form="register" hidden>
-        <label>Почта <input type="email" name="email" autocomplete="email" required></label>
-        <label>Имя пользователя <input type="text" name="username" autocomplete="username" pattern="[a-z0-9_]{3,32}" required>
-          <small class="gc-muted">3–32 символа: a-z, 0-9, _ — его видит администрация</small></label>
-        <label>Пароль <input type="password" name="password" autocomplete="new-password" minlength="10" required>
+        <label>Почта <input type="email" name="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+        <label>Имя пользователя <input type="text" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" pattern="[A-Za-z0-9_]{3,32}" title="3–32 символа: латинские буквы, цифры и _" required>
+          <small class="gc-muted">3–32 символа: латинские буквы, цифры, _ — его видит администрация. Заглавные буквы сами станут строчными.</small></label>
+        <label>Пароль <input type="password" name="password" autocomplete="new-password" minlength="10" title="Минимум 10 символов" required>
           <small class="gc-muted">минимум 10 символов</small></label>
         <gc-button type="submit">Зарегистрироваться</gc-button>
+        <p class="gc-muted">Письмо с подтверждением придёт с адреса noreply@voron-cloud.uk: если его нет во «Входящих», посмотри в «Спаме». Повторное письмо сервер отправляет не чаще раза в минуту.</p>
         <p class="gc-muted">Оценки видишь ты и администрация курса. Прогресс, накопленный в этом браузере, перейдёт в аккаунт.</p>
       </form>
       <form class="acc-form" data-form="forgot" hidden>
-        <label>Почта <input type="email" name="email" autocomplete="email" required></label>
+        <label>Почта <input type="email" name="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
         <gc-button type="submit">Прислать ссылку</gc-button>
       </form>
     </section>
@@ -1299,7 +1329,7 @@ def render_account(model: dict) -> str:
       <p class="gc-muted">Почта: <span data-acc-email></span> · данные в аккаунте: <span class="gc-tag" data-acc-sync></span> <button type="button" class="gc-tag" data-acc-sync-now hidden>Повторить сохранение</button></p>
       <p class="gc-muted" data-acc-groups hidden>Группы: <span data-acc-group-names></span></p>
       <form class="acc-form acc-form--inline" data-form="rename" hidden>
-        <label>Сменить имя <input type="text" name="username" pattern="[a-z0-9_]{3,32}" required></label>
+        <label>Сменить имя <input type="text" name="username" autocapitalize="none" autocorrect="off" spellcheck="false" pattern="[A-Za-z0-9_]{3,32}" title="3–32 символа: латинские буквы, цифры и _" required></label>
         <gc-button type="submit" variant="secondary">Сохранить</gc-button>
       </form>
       <div class="progress-actions">
@@ -1857,7 +1887,8 @@ def write_pwa() -> None:
     for l in i18n.LANGS[1:]:
         trees[l["code"]] = sorted(f.relative_to(ROOT).as_posix() for f in (ROOT / l["dir"]).rglob("*") if f.is_file())
     for f in sorted((ROOT / "assets").rglob("*")):
-        if f.is_file():
+        # lesson headers are fetched with the lesson, never precached: 176 of them would bloat the offline copy
+        if f.is_file() and "assets/img/lessons/" not in f.relative_to(ROOT).as_posix():
             files.append(f.relative_to(ROOT).as_posix())
     for f in sorted((ROOT / GC).glob("*")):
         if f.is_file():

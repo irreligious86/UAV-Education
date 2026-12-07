@@ -6,6 +6,14 @@ readingTime: 45 мин
 firmware: Betaflight 2025.12 (сверено с 2025.12.5; ветка ELRS V4 — по тегу 2026.6.1) · ExpressLRS 4.1.0 · Bluejay 0.21+
 status: published
 added: 2026-11-18
+image:
+  src: f-micro-whoop.webp
+  alt: "Микро-вуп BetaFPV Meteor65: рама с защитой пропеллеров, камера, трёхлопастные пропеллеры"
+  caption: "Микро-вуп BetaFPV Meteor65"
+  author: SokilFPV
+  license: CC BY-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  source_url: https://commons.wikimedia.org/wiki/File:Whoop_drone_Meteor65.jpg
 tags:
   - вуп
   - микро

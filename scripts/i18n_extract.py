@@ -65,16 +65,39 @@ def load_keys(name: str, builder: list[str]) -> set[str]:
     return set(json.loads(p.read_text(encoding="utf-8")))
 
 
+_SOURCE_TEXT: str | None = None
+
+
+def in_sources(key: str) -> bool:
+    """True when the string still appears literally in a source file the extractor does not fully understand.
+
+    Not every interface string reaches the catalog through _() or T(): assets/config-check.js passes its messages to
+    its own helper (`r("ok", "ap-motors-ok", "Моторов назначено на выходы: {0} из {0}.", ...)`), and data files other
+    than DATA_FILES carry text too. Keys like that are not in `keys`, and dropping them silently takes a working
+    translation off the site — it happened on 7 December 2026 and the config-check browser test caught it. So a key
+    whose text is still somewhere in the sources is kept, even when nothing looked it up."""
+    global _SOURCE_TEXT
+    if _SOURCE_TEXT is None:
+        parts = []
+        for pat in ("assets/*.js", "assets/widgets/*.js", "data/*.json", "scripts/*.py", "scripts/diagrams/*.py"):
+            for f in sorted(ROOT.glob(pat)):
+                parts.append(f.read_text(encoding="utf-8"))
+        _SOURCE_TEXT = "\n".join(parts)
+    return key in _SOURCE_TEXT
+
+
 def update(code: str, name: str, keys: set[str], todo: bool) -> None:
     p = ROOT / "i18n" / code / f"{name}.json"
     old = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
     meta = {k: v for k, v in old.items() if k.startswith("@")}
-    dropped = sorted(k for k in old if not k.startswith("@") and k not in keys and old[k])
-    new = {**meta, **{k: old.get(k, "") for k in sorted(keys)}}
+    kept = {k for k in old if not k.startswith("@") and k not in keys and old[k] and in_sources(k)}
+    dropped = sorted(k for k in old if not k.startswith("@") and k not in keys and old[k] and k not in kept)
+    new = {**meta, **{k: old.get(k, "") for k in sorted(keys | kept)}}
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     untranslated = [k for k in sorted(keys) if not new.get(k)]
     print(f"{code}/{name}: {len(keys)} keys, {len(keys) - len(untranslated)} translated, {len(untranslated)} to do"
+          + (f", kept {len(kept)} still in the sources" if kept else "")
           + (f", dropped {len(dropped)} obsolete" if dropped else ""))
     for k in dropped[:20]:
         print(f"  dropped: {k[:90]}")

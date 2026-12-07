@@ -322,3 +322,57 @@ feedback without an author.
 - Rendering: notes and feedback are shown with `textContent` / escaped HTML only, never as markup.
 - Accepted: an anchor follows its heading's text, so renaming a heading orphans its notes (still listed, with the saved label); a student can write any text into their own notes (only they
   see it); feedback text is visible to staff with the author's username (said in the dialog).
+
+## 15. Sign-up errors a student sees (7 December 2026)
+
+Alex hit a sign-up that did nothing on the phone: the form was filled in, the button did nothing, nothing was said.
+
+**Cause, two faults on top of each other.**
+
+1. The name field was `pattern="[a-z0-9_]{3,32}"`, and an HTML pattern is case-sensitive. The iOS keyboard
+   capitalises the first letter of a plain text field unless the field says otherwise, so `jarikon1234` was typed as
+   `Jarikon1234` and the pattern refused it. `account.js` lowercases the name itself, so the form was stricter than
+   the code behind it.
+2. **Why nothing was said.** `gc-button` is not form-associated, so the page submits by hand with
+   `form.requestSubmit()` — and `requestSubmit()` runs the browser's own validation first: when a field fails it, the
+   browser shows its bubble and **never fires `submit`**. The page's own handler, with its `reportValidity()` and its
+   messages, was never reached. The bubble is drawn next to the field, and on a phone the keyboard covers it. So
+   *any* field the browser refused — a short password, a mistyped address — produced a button that does nothing, on
+   every form of the page. The capitalised name is simply the one Alex ran into first.
+
+The form now carries `novalidate`, so the submit always reaches the page, and the page writes the reason into
+`[data-acc-msg]` where the student is already looking for messages.
+
+**Fixed:**
+
+- the name field takes capitals (`[A-Za-z0-9_]{3,32}`) and `assets/account-page.js` lowercases it while it is typed,
+  so the student sees the name he will actually get;
+- `autocapitalize="none" autocorrect="off" spellcheck="false"` on the name and e-mail fields of every form, so the
+  keyboard stops capitalising and correcting them (the same silent refusal was waiting for the e-mail on Android);
+- the page says what is wrong itself (`sayInvalid`) instead of trusting the browser's bubble, and names the
+  characters to remove when the name has any;
+- `tests/e2e/accounts.e2e.js` case 3 holds the line: a capitalised name is lowercased and accepted, and a short
+  password and a forbidden character each produce a Russian message in the page;
+- a `title` on the name and password fields, and a hint under the name field that says capitals become small letters;
+- the form says the confirmation letter comes from `noreply@voron-cloud.uk`, to look in the spam folder, and that a
+  repeat letter is sent once a minute.
+
+**Server messages, in Russian.** GoTrue answers in English, and `humanError` now translates the ones a student runs
+into (texts checked against `https://learn.voron-cloud.uk/auth/v1/signup` on 7 December 2026 — two probes that
+created nothing and sent no mail):
+
+| GoTrue | What the student reads |
+|---|---|
+| `Password should be at least 8 characters.` (`weak_password`) | the password is short: at least 10 characters |
+| `Unable to validate email address: invalid format` | the address needs the form name@domain, no spaces, no non-Latin letters |
+| `For security purposes, you can only request this after N seconds` | wait N s; a letter goes out once a minute |
+| `Error sending confirmation email` | the server could not send the letter, the account was not created |
+| `email rate limit exceeded` | the server has used up today's letters |
+
+The site's own minimum is 10 characters and the server's is 8, so the site's number is shown; a server that asks for
+more wins (`Math.max`).
+
+**Not closed.** The exact line Alex saw on the phone is still unknown: `journalctl -u uav-auth` is unreadable as
+`sudev` (the user is in neither `adm` nor `systemd-journal`), so the server's own view of that attempt is not
+available. The fix above covers the only failure that reproduces from the markup; if a sign-up still fails after it,
+the next step is to add `sudev` to `systemd-journal` and read the attempt.

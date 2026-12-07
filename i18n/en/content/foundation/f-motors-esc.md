@@ -6,6 +6,14 @@ readingTime: 20 min
 firmware: any firmware
 status: published
 added: 2026-11-07
+image:
+  src: f-motors-esc.webp
+  alt: "Stator of a brushless motor: windings on the teeth, bearing housing in the middle"
+  caption: "Stator windings of a brushless motor"
+  author: Medvedev
+  license: CC BY-SA 3.0
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+  source_url: https://commons.wikimedia.org/wiki/File:Stator_Winding_of_a_BLDC_Motor.jpg
 tags:
   - motors
   - ESC
@@ -18,7 +26,7 @@ related:
 next:
   - f-fc-sensors
 source: content/foundation/f-motors-esc.md
-source_hash: 47c1cff962cc
+source_hash: fa3bdc74300e
 ---
 
 ## summary

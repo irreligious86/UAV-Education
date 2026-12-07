@@ -18,11 +18,48 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   }
   function busy(form, on) { form.querySelectorAll("gc-button, input").forEach(function (b) { b.toggleAttribute("disabled", on); }); }
 
+  // Why the page says it itself instead of trusting reportValidity(): the browser's own bubble is drawn next to the
+  // field, and on a phone the keyboard covers it, so a blocked form looks like a button that does nothing (Alex,
+  // 2026-12-07: a signup where the iOS keyboard had capitalised the name and the pattern then refused it silently).
+  function sayInvalid(form) {
+    var bad = form.querySelector(":invalid"), name = bad && bad.getAttribute("name"), v = bad ? bad.value : "";
+    if (!bad) return msg(T("Форма не заполнена: проверь поля."), "critical");
+    if (bad.validity.valueMissing)
+      msg(name === "email" ? T("Укажи почту.") : name === "username" ? T("Укажи имя пользователя.") : T("Укажи пароль."), "critical");
+    else if (name === "email") msg(T("Почта написана с ошибкой: нужен вид имя@домен, без пробелов и русских букв."), "critical");
+    else if (name === "password") msg(T("Пароль короткий: минимум ") + (bad.getAttribute("minlength") || 10) + T(" символов."), "critical");
+    else if (name === "username" && /[^A-Za-z0-9_]/.test(v))
+      msg(T("В имени пользователя есть лишние знаки: можно только латинские буквы, цифры и _. Убери: ")
+        + v.replace(/[A-Za-z0-9_]/g, "").split("").filter(function (c, i, a) { return a.indexOf(c) === i; }).join(" "), "critical");
+    else if (name === "username") msg(T("Имя пользователя: 3–32 символа, латинские буквы, цифры и _."), "critical");
+    else msg(T("Поле заполнено не так, как ждёт форма: проверь подсказку под ним."), "critical");
+    try { bad.focus(); } catch (e) { /* ignore */ }
+  }
+
+  // The name is stored in lower case (account.js signUp/rename lowercase it), so lower it while it is typed: the
+  // student sees the name he will actually get, and a capital letter from the phone keyboard stops failing the pattern.
+  function wireLowercase(form) {
+    form.querySelectorAll('input[name="username"]').forEach(function (inp) {
+      inp.addEventListener("input", function () {
+        var low = inp.value.toLowerCase();
+        if (low === inp.value) return;
+        var at = inp.selectionStart, to = inp.selectionEnd;
+        inp.value = low;
+        try { inp.setSelectionRange(at, to); } catch (e) { /* a field that keeps no selection */ }
+      });
+    });
+  }
+
   // gc-button is not form-associated: submit by hand, and on Enter in any field
   function wireSubmit(form, handler) {
+    wireLowercase(form);
+    // novalidate on purpose: requestSubmit() runs the browser's own validation and, when a field fails it, shows its
+    // bubble and never fires "submit" — so the page could not say anything, and on a phone the keyboard covers the
+    // bubble. With novalidate the submit always reaches us and sayInvalid() writes the reason into the page itself.
+    form.noValidate = true;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (!form.reportValidity()) return;
+      if (!form.checkValidity()) return sayInvalid(form);
       var data = Object.fromEntries(new FormData(form).entries());
       busy(form, true); msg(T("Связываюсь с сервером…"));
       Promise.resolve().then(function () { return handler(data); })

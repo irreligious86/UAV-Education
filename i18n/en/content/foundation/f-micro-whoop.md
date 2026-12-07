@@ -6,6 +6,14 @@ readingTime: 45 min
 firmware: Betaflight 2025.12 (checked against 2025.12.5; the ELRS V4 branch — against tag 2026.6.1) · ExpressLRS 4.1.0 · Bluejay 0.21+
 status: published
 added: 2026-11-18
+image:
+  src: f-micro-whoop.webp
+  alt: "BetaFPV Meteor65 micro whoop: ducted frame, camera, three-blade propellers"
+  caption: "BetaFPV Meteor65 micro whoop"
+  author: SokilFPV
+  license: CC BY-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  source_url: https://commons.wikimedia.org/wiki/File:Whoop_drone_Meteor65.jpg
 tags:
   - whoop
   - micro
@@ -30,7 +38,7 @@ related:
 next:
   - bf-setup-scratch
 source: content/foundation/f-micro-whoop.md
-source_hash: e7a4c791890a
+source_hash: 501b52b781da
 ---
 
 ## summary

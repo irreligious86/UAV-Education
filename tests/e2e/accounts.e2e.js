@@ -43,6 +43,39 @@ const LOCAL = "uav-student:progress:v1";
     await ctx.close(); ok("sign-up closed: register tab hidden, note shown, login stays");
   }
 
+  // 1c. the form says what is wrong itself (docs/MULTIUSER-PLAN.md §15): the phone keyboard capitalises the name,
+  // and a case-sensitive pattern used to stop the form with no message anyone could read on a phone.
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 860 } });
+    await ctx.addInitScript(FAKE);
+    const p = await ctx.newPage(); watch(p);
+    await p.goto(`${BASE}/pages/account.html`, { waitUntil: "networkidle" });
+    await p.click('[data-tab="register"]');
+    const f = '[data-form="register"]';
+    await p.fill(`${f} [name=username]`, "Jarikon1234");
+    assert.strictEqual(await p.inputValue(`${f} [name=username]`), "jarikon1234", "the name is lowercased as it is typed");
+    assert.strictEqual(await p.getAttribute(`${f} [name=username]`, "autocapitalize"), "none");
+    assert.strictEqual(await p.getAttribute(`${f} [name=email]`, "autocapitalize"), "none");
+    await p.fill(`${f} [name=email]`, "jarik@example.org");
+    await p.fill(`${f} [name=password]`, "short");
+    await p.click(`${f} gc-button[type=submit]`);
+    assert.match(await p.textContent("[data-acc-msg]"), /Пароль короткий/, "a short password is named, not swallowed");
+    assert.strictEqual(await p.getAttribute("[data-acc-msg]", "data-state"), "critical");
+    assert.strictEqual(await p.isVisible('[data-acc="user"]'), false);
+    // a character the name cannot hold: the message names the character to remove
+    await p.evaluate((sel) => { const i = document.querySelector(sel); i.value = "jarik-1234"; }, `${f} [name=username]`);
+    await p.fill(`${f} [name=password]`, "goodpassword1");
+    await p.click(`${f} gc-button[type=submit]`);
+    assert.match(await p.textContent("[data-acc-msg]"), /лишние знаки.*-/s, "the forbidden character is named");
+    assert.strictEqual(await p.isVisible('[data-acc="user"]'), false);
+    // and a name the phone capitalised now goes through
+    await p.fill(`${f} [name=username]`, "Jarikon1234");
+    await p.click(`${f} gc-button[type=submit]`);
+    await p.waitForSelector('[data-acc="user"]:not([hidden])');
+    assert.strictEqual(await p.textContent("[data-acc-username]"), "jarikon1234");
+    await ctx.close(); ok("register: the page names a bad field itself; a capitalised name is lowercased and accepted");
+  }
+
   const ctx = await browser.newContext({ viewport: { width: 390, height: 860 } });
   await ctx.addInitScript(FAKE);
   const p = await ctx.newPage(); watch(p);

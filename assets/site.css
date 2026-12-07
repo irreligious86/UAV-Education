@@ -888,3 +888,23 @@ html[data-auth="guest"] body.nb-panel-open { margin-right: 0; }
 .cm-skill p { margin: 4px 0; }
 .cm-records { padding-left: 1.2em; }
 .cm-remove { font: inherit; background: none; border: 0; color: var(--gc-link, inherit); text-decoration: underline; cursor: pointer; padding: 0; }
+
+/* Lesson header image (docs/LESSON-IMAGES.md). The file is a line-art mask with no colour of its own: the page
+   paints it with the section hue, so it sits right in every theme, dark or light. */
+.lesson-hero { position: relative; margin: 0 0 var(--gc-space-3); border: 1px solid var(--gc-line);
+  border-radius: var(--gc-radius-md); overflow: hidden; background: var(--gc-surface-100); }
+.lesson-hero__art { height: clamp(132px, 24vw, 232px); background-color: var(--sec, var(--gc-accent-hud));
+  /* contain, not cover: the whole object has to be readable, and a full-width band would crop it to a stripe */
+  -webkit-mask: var(--hero) center / contain no-repeat; mask: var(--hero) center / contain no-repeat; }
+.lesson-hero__grid, .lesson-hero__fade { position: absolute; left: 0; right: 0; top: 0; bottom: 0; pointer-events: none; }
+.lesson-hero__grid { opacity: 0.3;
+  background-image: repeating-linear-gradient(to right, var(--gc-line) 0 1px, transparent 1px 56px),
+                    repeating-linear-gradient(to bottom, var(--gc-line) 0 1px, transparent 1px 56px);
+  -webkit-mask: linear-gradient(to bottom, #000, transparent); mask: linear-gradient(to bottom, #000, transparent); }
+.lesson-hero__fade { background: linear-gradient(to bottom, transparent 45%, var(--gc-surface-100) 100%); }
+.lesson-hero figcaption { position: relative; padding: 6px 12px 8px; font-size: 12px; line-height: 18px;
+  color: var(--gc-ink-muted); border-top: 1px solid var(--gc-line); }
+/* without mask support the band would be a flat rectangle: show nothing instead */
+@supports not ((-webkit-mask-image: linear-gradient(#000, #000)) or (mask-image: linear-gradient(#000, #000))) {
+  .lesson-hero { display: none; }
+}

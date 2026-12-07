@@ -244,7 +244,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     if (/signups? not allowed|signup.*disabled/i.test(m)) return T("Регистрация новых аккаунтов пока закрыта.");
     if (/already registered|already exists/i.test(m)) return T("Эта почта уже зарегистрирована. Войди или восстанови пароль.");
     if (/email not confirmed/i.test(m)) return T("Почта не подтверждена: открой ссылку из письма.");
-    if (/database error saving new user|username/i.test(m)) return T("Имя пользователя занято или не подходит (3–32 символа: a-z, 0-9, _).");
+    if (/database error saving new user|username/i.test(m)) return T("Имя пользователя занято или не подходит (3–32 символа: латинские буквы, цифры и _). Возьми другое.");
     if (/feedback rate limit/i.test(m)) return T("Слишком много сообщений: не больше 10 в час и 50 в сутки. Попробуй позже.");
     if (/user_notes limit reached/i.test(m)) return T("Достигнут предел: не больше 2000 заметок на аккаунт.");
     if (/user_bookmarks limit reached/i.test(m)) return T("Достигнут предел: не больше 1000 закладок на аккаунт.");
@@ -252,6 +252,18 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     if (/feedback_(anchor|page_lang|module_id|section_key)_check/i.test(m)) return T("Сообщение не принято: неверная ссылка на урок или раздел.");
     if (/user_(notes|bookmarks)_(module_id|anchor)_check|bad module or anchor/i.test(m)) return T("Заметка или закладка с неверной ссылкой на урок — сервер её не примет.");
     if (/user_notes_body_check|bad note text/i.test(m)) return T("Заметка пустая или длиннее 8000 символов.");
+    // GoTrue answers in English; these are the texts a student actually runs into on the signup form
+    // (checked against learn.voron-cloud.uk/auth/v1/signup, 7 December 2026 — docs/MULTIUSER-PLAN.md §15).
+    var wait = m.match(/you can only request this after (\d+) seconds?/i);
+    if (wait) return T("Подожди ") + wait[1] + T(" с до следующей попытки: письма сервер отправляет не чаще раза в минуту.");
+    if (/unable to validate email address|email_address_invalid|email address.*invalid/i.test(m))
+      return T("Почта написана с ошибкой: нужен вид имя@домен, без пробелов и русских букв.");
+    if (/email rate limit exceeded|over_email_send_rate_limit/i.test(m))
+      return T("Сервер исчерпал запас писем на сегодня. Попробуй позже или напиши администратору курса.");
+    if (/error sending (confirmation|recovery|magic link)|smtp/i.test(m))
+      return T("Сервер не смог отправить письмо: аккаунт не создан. Попробуй через несколько минут, а если повторится — напиши администратору курса.");
+    var least = m.match(/password should be at least (\d+)/i);
+    if (least) return T("Пароль короткий: минимум ") + Math.max(Number(least[1]), MIN_PASSWORD) + T(" символов.");
     if (/rate limit|too many/i.test(m)) return T("Слишком много попыток, подожди минуту.");
     if (/no attempts left/i.test(m)) return T("Попытки на этот экзамен закончились.");
     if (/time is up/i.test(m)) return T("Время вышло: попытка не принята.");
@@ -453,7 +465,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     signUp: function (email, username, password) {
       need();
       username = String(username || "").trim().toLowerCase();
-      if (!USERNAME_RE.test(username)) return Promise.reject(new Error(T("Имя пользователя: 3–32 символа, a-z, 0-9, _.")));
+      if (!USERNAME_RE.test(username)) return Promise.reject(new Error(T("Имя пользователя: 3–32 символа, латинские буквы, цифры и _.")));
       if (String(password || "").length < MIN_PASSWORD) return Promise.reject(new Error(T("Пароль: минимум ") + MIN_PASSWORD + T(" символов.")));
       return st.client.auth.signUp({ email: email, password: password,
         options: { data: { username: username }, emailRedirectTo: location.origin + location.pathname } })
@@ -504,7 +516,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     rename: function (username) {
       need();
       username = String(username || "").trim().toLowerCase();
-      if (!USERNAME_RE.test(username)) return Promise.reject(new Error(T("Имя пользователя: 3–32 символа, a-z, 0-9, _.")));
+      if (!USERNAME_RE.test(username)) return Promise.reject(new Error(T("Имя пользователя: 3–32 символа, латинские буквы, цифры и _.")));
       return st.client.from("profiles").update({ username: username }).eq("id", uid()).then(check).then(loadProfile).then(notify);
     },
     syncNow: function () {

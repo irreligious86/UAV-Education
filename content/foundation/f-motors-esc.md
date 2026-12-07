@@ -6,6 +6,14 @@ readingTime: 20 мин
 firmware: любая прошивка
 status: published
 added: 2026-11-07
+image:
+  src: f-motors-esc.webp
+  alt: "Статор бесколлекторного мотора: обмотки на зубцах, в центре подшипниковый узел"
+  caption: "Обмотки статора бесколлекторного мотора"
+  author: Medvedev
+  license: CC BY-SA 3.0
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+  source_url: https://commons.wikimedia.org/wiki/File:Stator_Winding_of_a_BLDC_Motor.jpg
 tags:
   - моторы
   - ESC
