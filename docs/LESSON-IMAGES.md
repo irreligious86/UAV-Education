@@ -2,7 +2,7 @@
 
 Alex asked to try a lesson image instead of the drawn diagrams: "стилизовать каждый урок изображением из интернета
 согласно тематике урока", free licences only, the author named under the picture, a wide band at the top of the
-lesson. Two lessons carry it as a trial — `f-motors-esc` and `f-micro-whoop`. If it does not earn its place, the
+lesson. The lessons that carry it are listed under "Credits" below; Alex approves each one before the next is made. If it does not earn its place, the
 rollback is three lines: drop the `image:` block from the two lessons' front matter (RU and EN) and delete
 `assets/img/lessons/`.
 
@@ -46,6 +46,7 @@ than the Russian one (`docs/I18N.md`) and `i18n.source_hash` is updated with it.
 |---|---|---|---|---|
 | f-motors-esc | stator of a brushless motor | Medvedev | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Stator_Winding_of_a_BLDC_Motor.jpg |
 | f-micro-whoop | Meteor65 whoop | SokilFPV | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Whoop_drone_Meteor65.jpg |
+| f-aero-props | propeller on a motor, side view | Ali.yusuf7 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Propeller_of_a_Quadcopter_-_Side_view.jpg |
 
 ## Rules for adding more
 

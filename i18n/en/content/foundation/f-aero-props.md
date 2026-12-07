@@ -6,6 +6,14 @@ readingTime: 30 min
 firmware: any firmware
 status: published
 added: 2026-11-08
+image:
+  src: f-aero-props.webp
+  alt: "Пропеллер на валу мотора сбоку: виден профиль и крутка лопасти, сверху гайка-кок"
+  caption: "Профиль лопасти и крутка: пропеллер на моторе, вид сбоку"
+  author: Ali.yusuf7
+  license: CC BY-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  source_url: https://commons.wikimedia.org/wiki/File:Propeller_of_a_Quadcopter_-_Side_view.jpg
 tags:
   - propeller
   - thrust
@@ -17,7 +25,7 @@ related:
 next:
   - f-frame-mech
 source: content/foundation/f-aero-props.md
-source_hash: d55b08df3468
+source_hash: e435ed63df2f
 ---
 
 ## summary

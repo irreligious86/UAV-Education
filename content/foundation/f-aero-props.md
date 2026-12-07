@@ -6,6 +6,14 @@ readingTime: 30 мин
 firmware: любая прошивка
 status: published
 added: 2026-11-08
+image:
+  src: f-aero-props.webp
+  alt: "Пропеллер на валу мотора сбоку: виден профиль и крутка лопасти, сверху гайка-кок"
+  caption: "Профиль лопасти и крутка: пропеллер на моторе, вид сбоку"
+  author: Ali.yusuf7
+  license: CC BY-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  source_url: https://commons.wikimedia.org/wiki/File:Propeller_of_a_Quadcopter_-_Side_view.jpg
 tags:
   - пропеллер
   - тяга
