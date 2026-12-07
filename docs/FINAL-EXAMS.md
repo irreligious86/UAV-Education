@@ -29,6 +29,10 @@ random draw without answers, the database grades and keeps the result.
   the exam page shows it preformatted, in the question and in the review. Until 0012 is applied on the server, an
   upload with fragments is refused with a message telling the admin to run `tools/vps/install-upkeep.sh`.
 
+- **Option order:** the exam page shows the options of each question in a shuffled order that is fixed for the
+  attempt (the submitted value is still the option's index in the bank). Without it a bank built from the course
+  quizzes had the right answer in second place about half of the time.
+
 ## Settings and threshold
 
 - **Pass:** 80 % (32 of 40, 24 of 30): the level of a module quiz, higher than the 75 % of a block control test,

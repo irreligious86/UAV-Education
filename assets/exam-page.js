@@ -49,6 +49,18 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   // find-the-error items carry a log or config fragment (migration 0012), shown preformatted and escaped
   function frag(q) { return q.fragment ? '<pre class="uav-quiz__fragment">' + esc(q.fragment) + "</pre>" : ""; }
 
+  // Options are shown in a shuffled order (the value stays the option's index in the bank, so grading is unchanged).
+  // The order is fixed per attempt and question, so a reload does not move the options under the student's eyes;
+  // without it a bank built from the course quizzes has the right answer in the second place half of the time.
+  function order(n, key) {
+    var h = 2166136261, idx = [];
+    for (var i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
+    function rnd() { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return (h >>> 0) / 4294967296; }
+    for (var k = 0; k < n; k++) idx.push(k);
+    for (var j = n - 1; j > 0; j--) { var x = Math.floor(rnd() * (j + 1)), t = idx[j]; idx[j] = idx[x]; idx[x] = t; }
+    return idx;
+  }
+
   function renderExam(r) {
     current = r;
     show("run");
@@ -56,9 +68,9 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     var draft = readDraft(r.attempt);
     $("[data-ex-questions]").innerHTML = r.questions.map(function (q, i) {
       return '<fieldset class="exam-q"><legend>' + (i + 1) + ". " + esc(q.q) + "</legend>" + frag(q) +
-        q.options.map(function (o, k) {
+        order(q.options.length, r.attempt + ":" + q.id).map(function (k) {
           return '<label class="exam-opt"><input type="radio" name="q' + q.id + '" value="' + k + '"' + (draft[q.id] === k ? " checked" : "") +
-            ' data-q="' + q.id + '"> ' + esc(o) + "</label>";
+            ' data-q="' + q.id + '"> ' + esc(q.options[k]) + "</label>";
         }).join("") + "</fieldset>";
     }).join("");
     tick();

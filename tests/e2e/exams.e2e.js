@@ -77,11 +77,16 @@ const FAKE = fs.readFileSync(path.join(__dirname, "fake-supabase.js"), "utf8");
     const pick = i === 0 ? (key[ids[i]] + 1) % 3 : key[ids[i]];
     await p.check(`[data-ex-questions] input[data-q="${ids[i]}"][value="${pick}"]`);
   }
+  const optOrder = () => p.$$eval("[data-ex-questions] input", (x) => x.map((i) => i.getAttribute("data-q") + ":" + i.value).join(" "));
+  const orderBefore = await optOrder();
   // reload mid-exam: the attempt and the picks survive
   await p.reload({ waitUntil: "networkidle" });
   await p.waitForSelector("[data-start]");
   await p.click("[data-start]");
   await p.waitForSelector('[data-ex="run"]:not([hidden]) fieldset');
+  assert.strictEqual(await optOrder(), orderBefore, "the shuffled option order is the same after a reload");
+  const vals = await p.$$eval("[data-ex-questions] fieldset", (fs) => fs.map((f) => Array.from(f.querySelectorAll("input")).map((i) => i.value).sort().join("")));
+  assert.deepStrictEqual(vals, ["012", "012", "012"], "every option index appears once per question");
   assert.strictEqual(await p.$$eval("[data-ex-questions] input:checked", (x) => x.length), 3, "picks restored after reload");
   ok("reload mid-exam resumes the same attempt with saved picks");
 

@@ -1157,5 +1157,12 @@
  "преподаватель": "instructor",
  "пункты квалификации {a}/{b}": "qualification items {a}/{b}",
  "самопроверка": "self-review",
- "— навыки: знает, умеет, подтверждено": "— skills: knows, can, proven"
+ "— навыки: знает, умеет, подтверждено": "— skills: knows, can, proven",
+ "нижний упор, худший из 4 каналов": "low endpoint, worst of the 4 channels",
+ "верхний упор, худший из 4 каналов": "high endpoint, worst of the 4 channels",
+ "ошибка напряжения": "voltage error",
+ "время до порога low": "time to the low threshold",
+ "время до порога critical": "time to the critical threshold",
+ "время до порога emergency": "time to the emergency threshold",
+ "с CENT, u = +0.40": "with CENT, u = +0.40"
 }
