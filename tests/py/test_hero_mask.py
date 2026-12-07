@@ -2,9 +2,11 @@
 import importlib.util
 from pathlib import Path
 
-import numpy as np
 import pytest
-from PIL import Image
+
+# the mask builder is the only thing in this repository that needs them; a bare checkout should skip, not fail
+np = pytest.importorskip("numpy")
+Image = pytest.importorskip("PIL.Image")
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location("make_hero_mask", ROOT / "tools/img/make_hero_mask.py")

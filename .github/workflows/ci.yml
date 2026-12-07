@@ -57,7 +57,8 @@ jobs:
 
       - name: Stable heading ids (notes, bookmarks, history anchors)
         run: |
-          pip install --quiet pytest
+          # numpy and pillow are for tests/py/test_hero_mask.py (tools/img/make_hero_mask.py)
+          pip install --quiet pytest numpy pillow
           python -m pytest -q -p no:cacheprovider tests/py
 
       - name: Compile starter examples
