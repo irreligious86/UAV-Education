@@ -19,7 +19,7 @@ related:
 next:
   - eng-method-101
 source: content/foundation/f-components-choice.md
-source_hash: 9c80696e8a6e
+source_hash: dd9bd025b0fd
 ---
 
 ## summary
@@ -42,7 +42,7 @@ As long as the mission sounds like “I want to fly far”, there is nothing to 
 Each number will become a requirement with an ID in the engineering folder (next module).
 
 ### Step 1: class and frame
-The prop size determines everything else. Rule: the payload mass and time set the required efficiency (g/W), and the efficiency sets the prop diameter (the aerodynamics module): 5" is 4–6 g/W, 7" is 8–10, 10" is 12–15, 15" is 15–20 (for 10–15" this is the top of the range: a small fraction of maximum thrust; with cargo at working hover it is 10–14, see f-aero-props). Long hover with cargo needs large props; speed and maneuvering need small ones.
+The prop size determines everything else. Rule: the payload mass and time set the required efficiency (g/W), and the efficiency sets the prop diameter (the aerodynamics module): 5" is 4–6 g/W, 7" is 8–10, 10" is 12–15, 15" is 15–20 (for 10–15" this is the top of the range: a small fraction of maximum thrust; with cargo at working hover it is 10–14, see `f-aero-props`). Long hover with cargo needs large props; speed and maneuvering need small ones.
 
 Frame: 4–5 mm carbon arms for a 5" (arm resonance 300–500 Hz, above the motor harmonics in hover), 5–6 mm or tubes for 10"+. On a 7" a 5 mm arm resonates at 150–250 Hz, within the band of the hover harmonics (`f-frame-mech`, “Natural frequencies”), and 6 mm instead of 5 raises the frequency by only ~20 %: thickness alone does not solve this problem. The rule for a 7": after assembly, tap the arm (method in `f-frame-mech`); if it coincides with the 1st or 2nd hover harmonic, use a static notch or a different motor mounting point (worked example in `f-frame-mech`). Look at weight, free space for the battery and payload, protection of the electronics, availability of spare parts (an arm must be purchasable separately), a 20×20 or 30.5×30.5 mm stack.
 
@@ -52,7 +52,7 @@ From the manufacturer's thrust table for the chosen prop and voltage: the hover 
 {{diagram:component-choice-tree|Powertrain guidelines for typical aircraft classes.}}
 
 ### Step 3: ESC
-ESC continuous current ≥ 1.3 × the maximum motor current from the table (course guideline: the thrust table is measured on a test stand with a fresh battery and a short run, while an ESC in the frame heats up and runs on a sagging battery; a smaller margin, like 45 A at a 38 A peak in the f-motors-esc example, only works because the peak lasts seconds, and counts as “cutting it close”); voltage with margin (6S → an ESC rated for 6S, not “up to 6S” at the limit). A 4-in-1 is compact, but one crash = replacing everything; individual ESCs are repairable, but you need to route the power. What to take (course guideline): a 4-in-1 up to and including 7" (AIO or stack, Step 5a); individual ESCs on the arms for 10" and larger and for an X8, where the prop airflow cools them and replacing one channel is cheaper than a board. The firmware determines telemetry and the RPM filter: AM32 or Bluejay, and BLHeli_32/BLHeli_S on older ESCs.
+ESC continuous current ≥ 1.3 × the maximum motor current from the table (course guideline: the thrust table is measured on a test stand with a fresh battery and a short run, while an ESC in the frame heats up and runs on a sagging battery; a smaller margin, like 45 A at a 38 A peak in the `f-motors-esc` example, only works because the peak lasts seconds, and counts as “cutting it close”); voltage with margin (6S → an ESC rated for 6S, not “up to 6S” at the limit). A 4-in-1 is compact, but one crash = replacing everything; individual ESCs are repairable, but you need to route the power. What to take (course guideline): a 4-in-1 up to and including 7" (AIO or stack, Step 5a); individual ESCs on the arms for 10" and larger and for an X8, where the prop airflow cools them and replacing one channel is cheaper than a board. The firmware determines telemetry and the RPM filter: AM32 or Bluejay, and BLHeli_32/BLHeli_S on older ESCs.
 
 ### Step 4: battery
 Capacity from current: I_avg (from the table for cruise/hover × number of motors + electronics) × t / 0.8. Chemistry: LiPo for current, Li-Ion for energy per kilogram (but low current capability: the rated continuous current of a 21700 is 3–11C per cell, and for heat the average current is kept no higher than 1.5C, `el-battery-packs`). LiPo for current (the rule is in `f-power`, “Capacity and C rating”): capacity goes by the average current, as above; the label's C × Q ≥ peak current is only a filter; the cell resistance decides: R_cell ≤ 0.5 V / I_peak. Check: does the battery mass fit the mass budget? Otherwise iterate: heavier battery → more current → even more battery. This loop does not always converge; if it doesn't, change the class.
@@ -83,7 +83,7 @@ A table: part, mass, price. Result: takeoff mass → T/W from the motor table �
 ### Trade-offs
 - **Price vs mass**: cheap components are heavier; mass is flight time and current.
 - **Repairability**: an aircraft built from small, available parts lives longer than an exotic one.
-- **Margin**: 30 % on ESC current (ESC ≥ 1.3 × the motor's I_max, a course guideline, Step 5) and at least 20 % to maximum thrust in the heaviest mode (a course guideline, `f-mechanics`) pay for themselves on the first windy day.
+- **Margin**: 30 % on ESC current (ESC ≥ 1.3 × the motor's I_max, a course guideline, Step 3) and at least 20 % to maximum thrust in the heaviest mode (a course guideline, `f-mechanics`) pay for themselves on the first windy day.
 - **Availability**: a part that is out of stock six months later is a problem at the first repair.
 
 The calculator below computes T/W, hover current and flight time from your numbers; use it in step 6.

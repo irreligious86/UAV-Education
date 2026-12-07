@@ -1,4 +1,5 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-07T22:11:05+00:00,fe5038e6,i18n,,Ukrainian diagrams: 117 more labels while the plan review runs,0,0,0,0,0,0,0,
 2026-12-07T22:05:25+00:00,acc9bd10,infra,,"Day report, 7 December: 46 commits, the whole foundation pass, and four hours of red CI",0,0,0,0,0,0,0,
 2026-12-07T22:02:13+00:00,9a097cad,infra,,"CI: install numpy and pillow for the mask test, and let it skip without them",0,0,0,0,0,0,0,
 2026-12-07T21:38:11+00:00,d2aa7eb7,i18n,,Lesson images get volume: a gated tonal wash under the line art,0,0,0,0,0,0,0,

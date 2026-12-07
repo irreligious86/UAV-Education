@@ -19,7 +19,7 @@ related:
 next:
   - bf-blackbox
 source: content/foundation/diag-troubleshooting.md
-source_hash: 99be61031f45
+source_hash: b8bc142df05a
 ---
 
 ## summary
@@ -35,16 +35,16 @@ Troubleshooting is not trying guesses one after another but eliminating the bran
 
 ### Tree 1. Won't arm
 Read the reason: Betaflight CLI → `status` → `Arming disable flags: ...`. The CLI prints the short names from `runtime_config.c` (FAILSAFE, CALIB, NO_ACC_CAL, CMS, BOOTGRACE, MOTOR_PROTO, DSHOT_TELEM, ARM_SWITCH, called ARMSWITCH before 2025.12); below, some of the flags are named as in the documentation. The most common:
-- **RXLOSS / RX_FAILSAFE**: the receiver provides no channels. → The port and protocol (UART, CRSF/SBUS, inversion for SBUS on F4), the bind, receiver power (5 V with a multimeter), the Receiver tab: do the channels move.
+- **RXLOSS**: the receiver provides no channels. → The port and protocol (UART, CRSF/SBUS, inversion for SBUS on F4), the bind, receiver power (5 V with a multimeter), the Receiver tab: do the channels move.
 - **THROTTLE**: throttle above minimum. → Stick calibration in the radio, `min_check`, channel reversal.
 - **ANGLE**: the aircraft is tilted more than `small_angle`. → The surface, accelerometer calibration.
 - **CALIB / NO_ACC_CAL / NOGYRO**: three different causes. CALIB: the gyro is calibrating → keep it still at power-up. NO_ACC_CAL: the accelerometer was never calibrated → calibrate it on a level surface. NOGYRO: the gyro is not found → a hardware problem or the wrong firmware target.
 - **ARM_SWITCH**: the arm switch was on when power was applied. → Switch it off, then on.
-- **MSP / CLI / CMS_MENU**: the configurator is connected or the OSD menu is open. → Disconnect USB, exit the menu.
+- **MSP / CLI / CMS**: the configurator is connected or the OSD menu is open. → Disconnect USB, exit the menu.
 - **NOPREARM**: a prearm mode is configured but not activated.
 - **DSHOT_TELEM** (RPMFILTER before 4.5): the RPM filter is enabled, but there is no ESC telemetry (bidirectional DShot is not supported by the ESC firmware or not enabled).
-- **BOOT_GRACE_TIME**: just wait a few seconds after power-up.
-- **MOTOR_PROTOCOL**: no motor protocol selected.
+- **BOOTGRACE**: just wait a few seconds after power-up.
+- **MOTOR_PROTO**: no motor protocol selected.
 INAV: the Status tab shows the reasons (Navigation is unsafe, Compass not calibrated, Hardware failure...). ArduPilot: `PreArm: ...` in the GCS, where each line names the culprit (Compass not calibrated, Gyros inconsistent, RC not calibrated, Throttle below failsafe, GPS: No Fix, Battery failsafe, etc.); do not disable the checks in `ARMING_SKIPCHK` (`ARMING_CHECK` before 4.7): fix the cause.
 
 {{diagram:arming-tree|Tree 1 as a diagram: flag → cause → check.}}

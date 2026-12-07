@@ -11,7 +11,7 @@ it is a choice between two correct words · `rejected` — the term as it stands
 
 | # | Where | As it stands | What the source says | Status |
 |---|---|---|---|---|
-| T-01 | `diag-troubleshooting` tree 1 | `RX_FAILSAFE`, `CMS_MENU`, `BOOT_GRACE_TIME`, `MOTOR_PROTOCOL` | Betaflight prints `BADRX`, `CMS`, `BOOTGRACE`, `MOTOR_PROTO` — the names `f-safety`'s own table uses | open: the Russian has the same long forms, so it changes both languages |
+| T-01 | `diag-troubleshooting` tree 1 | `RX_FAILSAFE`, `CMS_MENU`, `BOOT_GRACE_TIME`, `MOTOR_PROTOCOL` | `runtime_config.c` prints `RXLOSS`, `CMS`, `BOOTGRACE`, `MOTOR_PROTO`; `BADRX` is the pre-4.x name, and `f-safety` L103 and L376 already use `RXLOSS` | fixed in both languages, and the lesson's own lead-in sentence and the `arming-tree` diagram already had the short names |
 | T-02 | `f-esc-firmware` L153 | "Braking strength" | ESC Configurator / Bluejay label, `PGM_BRAKING_STRENGTH` | open |
 | T-03 | `f-starter-kit` L76, L98 | "binocular goggles" | the market term is "low-profile goggles" (against "box goggles") | open |
 | T-04 | `f-starter-kit` L96 | "a step-up BEC" | "boost BEC" / step-up regulator | open |
@@ -32,7 +32,7 @@ it is a choice between two correct words · `rejected` — the term as it stands
 | T-14 | `f-regulations` L100 | "swarm-capable" | the FCC notice says "capable of swarming" | open |
 | T-15 | `f-regulations` L104 | "The ISM bands (2.4 GHz, 5.8 GHz, 868/915 MHz)" | 868 MHz is an SRD band in EU wording, not ISM | open |
 | T-16 | `ops-field` L94 vs `f-regulations` L104 | "licence-free" vs "license-exempt" | the regulators say licence-exempt (CAA) / license-exempt (FCC) | open |
-| T-17 | `ops-pilot-training` L116 | `ALTHOLD` | Betaflight displays "ALT HOLD" (`BOXALTHOLD` internally); it sits in a code span, so it is a content step | open |
+| T-17 | `ops-pilot-training` L116 | `ALTHOLD` | Betaflight displays "ALT HOLD" (`BOXALTHOLD` internally); it sits in a code span, so it is a content step | fixed in both languages: `ALT HOLD`, next to the `POS HOLD` the same sentence already spelled with a space. The INAV lessons keep `ALTHOLD` — that is INAV's own spelling |
 | T-18 | `f-motors-esc` L97, L102, L120 | "a current limiter (bulb or smoke stopper)" | "smoke stopper" is right; the bulb method is "a light bulb in series" / lamp limiter | open |
 | T-19 | `f-motors-esc` L44 | "the EMF induced in the unpowered phase" | "back-EMF", which the same lesson uses correctly at L72 | open |
 | T-20 | course-wide | «наблюдатель» is "observer" in `f-regulations`, "spotter" in `ops-pilot-training`, "Observer (spotter)" in `ops-field` | field usage is "spotter"; the regulators say "visual observer" / "UA observer" | decision: one word, and whether the legal sections use the regulator's |

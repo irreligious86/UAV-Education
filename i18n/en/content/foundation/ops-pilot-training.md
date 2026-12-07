@@ -22,7 +22,7 @@ related:
 next:
   - bf-intro
 source: content/foundation/ops-pilot-training.md
-source_hash: dec956b3ff18
+source_hash: 77927fb7f886
 ---
 
 ## summary
@@ -113,7 +113,7 @@ Settings the learner touches:
 - **Acro (Rate)**: the mode with neither ANGLE nor HORIZON selected, that is, Betaflight's default state. The stick sets the rotation rate; let go, and the aircraft keeps the tilt it ended up in.
 - **ACRO TRAINER**: Acro with an angle limit (`acro_trainer_angle_limit`, 20°): the motor skills of acro, but you cannot flip over.
 
-The throttle is manual in all four modes. `ALTHOLD` and `POS HOLD` in 2025.12 are separate modes and have nothing to do with learning to pilot.
+The throttle is manual in all four modes. `ALT HOLD` and `POS HOLD` in 2025.12 are separate modes and have nothing to do with learning to pilot.
 
 Why Acro is taught. In ANGLE, to fly forward you hold the stick deflected; in Acro you tilt the aircraft and return the stick. These are different skills, and the first gets in the way of the second. Besides, beyond the 60° limit ANGLE has no dives, no flips and no quick braking. The order that agrees with the sources: Acro in the simulator from the first hour; ANGLE is acceptable on the first real batteries and for checking a hover by line of sight; skip HORIZON. The forum also describes workable detours (ANGLE → ACRO TRAINER → Acro), so this is a recommendation, not a law.
 

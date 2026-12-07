@@ -26,7 +26,7 @@ related:
 next:
   - f-fc-sensors
 source: content/foundation/f-motors-esc.md
-source_hash: fa3bdc74300e
+source_hash: 4641283fcaf7
 ---
 
 ## summary
@@ -81,7 +81,7 @@ Desync means the ESC has lost the rotor position: the motor twitches, screeches,
 16 bits: 11 value bits (0 is stop, 1–47 special commands, 48–2047 throttle), 1 telemetry request bit, 4 CRC bits. A bit is encoded by pulse width: “1” ≈ 75% of the bit period, “0” ≈ 37%; DShot300 is a 3.33 µs bit and a 53 µs frame; DShot600 is 1.67 µs and 27 µs. A frame is sent every PID loop. **Bidirectional DShot**: after the frame the line turns around, and the ESC replies with a frame carrying the eRPM (the period of an electrical revolution), GCR-encoded; errors in this reply show up as `E%` on the Motors tab, where normal is no higher than 1 % (course guideline, `bf-rpm-filter`; usually about 0); at a higher rate the RPM filter places its notches in the wrong place. A notch (band-stop filter) is a narrow “cut” in the gyro spectrum: it suppresses one frequency and barely touches the neighboring ones; the RPM filter places such cuts at the motors' rotation frequencies from eRPM, so a wrong eRPM or `motor_poles` moves the cut off the noise. DShot special commands (1–47): beeper, spin direction reversal (commands 7/8, then 12 to save: the Configurator's Motor Direction dialog sends them, or CLI `dshotprog <index> 7 12`), 3D on/off, ESC info request; the configurator uses these on the Motors tab.
 
 ### Worked example: choosing a pair
-A 5" freestyle 6S, 700 g: you need T/W ≥ 6 (the freestyle band in `f-physics`) → 4200 g total, 1050 g per motor maximum. The table for a 2207 1750KV with a 5.1×3 prop: maximum ~1600 g at 38 A, so there is margin, hover ~180 g per motor at ~4 A. A 45 A 4-in-1 ESC gives 45 A continuous at a 38 A peak per channel (a 1.18× margin): enough as long as the peak lasts seconds, but “cutting it close” in aggressive flying on a fresh battery; by the ≥ 1.3× rule from f-components-choice you need ≥ 50 A, so 55–60 A is more comfortable. A 7" long range 6S 1.4 kg: 2806.5 1300KV + 7×3.5: maximum ~1200 g at ~22 A → by the rule 1.3 × 22 ≈ 29 A; an ESC of 35–45 A has extra margin that costs only weight (current-wise a 30–35 A AIO would also do, `f-components-choice`, Step 5a). The KV difference between a 5" and a 7" is precisely because of the torque on the prop (Kt).
+A 5" freestyle 6S, 700 g: you need T/W ≥ 6 (the freestyle band in `f-physics`) → 4200 g total, 1050 g per motor maximum. The table for a 2207 1750KV with a 5.1×3 prop: maximum ~1600 g at 38 A, so there is margin, hover ~180 g per motor at ~4 A. A 45 A 4-in-1 ESC gives 45 A continuous at a 38 A peak per channel (a 1.18× margin): enough as long as the peak lasts seconds, but “cutting it close” in aggressive flying on a fresh battery; by the ≥ 1.3× rule from `f-components-choice` you need ≥ 50 A, so 55–60 A is more comfortable. A 7" long range 6S 1.4 kg: 2806.5 1300KV + 7×3.5: maximum ~1200 g at ~22 A → by the rule 1.3 × 22 ≈ 29 A; an ESC of 35–45 A has extra margin that costs only weight (current-wise a 30–35 A AIO would also do, `f-components-choice`, Step 5a). The KV difference between a 5" and a 7" is precisely because of the torque on the prop (Kt).
 
 {{diagram:motor-esc-selection|The selection chain: the ESC current is calculated from the motor's peak current from the thrust table — 38 A × 1.3 = 49.4 A, so 45 A is cutting it close, while for a 7" with 22 A, 35–45 A is enough.}}
 
