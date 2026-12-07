@@ -8,6 +8,12 @@ a finished step is still ticked there.
 
 **Rule (2026-12-05, from A-085/A-086):** a lab sentence that says what a script or node does on a real vehicle is checked against the code in `examples/` in the same run; abort clauses name only switches the lab assigns or points to.
 
+**Weekly plan review (Alex, 2026-12-07):** once a week, in the midnight audit that fires on a Monday (UTC), a
+Fable agent first reviews the progress and the development plan; its checked result goes to
+`docs/reviews/YYYY-MM-DD-progress-and-plan-review.md`, the remaining weeks of `docs/DEV-PLAN-4W.md` and this queue
+are revised from it, and disputed changes go to Alex instead of into the plan. The audit trigger carries this rule
+and re-arms itself with it.
+
 ## How a run re-plans (last step of every run, after the commit of its work)
 
 1. **Results of this run.** What was finished, what the checks found, what is left half-done. A
