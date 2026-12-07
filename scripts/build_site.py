@@ -1290,8 +1290,9 @@ def render_account(model: dict) -> str:
         <img class="acc-avatar" data-acc-avatar alt="" width="72" height="72">
         <div>
           <p class="progress-headline"><span data-acc-username></span> <button type="button" class="nb-tool acc-rename-open" data-acc-rename-open aria-expanded="false" aria-label="Сменить имя" title="Сменить имя">✎</button> <span class="gc-tag" data-acc-role></span></p>
-          <p class="acc-avatar-actions"><button type="button" class="gc-tag" data-acc-avatar-pick>Загрузить фото</button> <button type="button" class="gc-tag" data-acc-avatar-choose aria-expanded="false">Выбрать картинку</button> <button type="button" class="gc-tag" data-acc-avatar-remove hidden>Убрать фото</button>
-            <input type="file" accept="image/*" data-acc-avatar-file hidden></p>
+          <p class="acc-avatar-actions"><button type="button" class="gc-tag" data-acc-avatar-pick>Загрузить фото</button> <button type="button" class="gc-tag" data-acc-avatar-shoot hidden>Сделать снимок</button> <button type="button" class="gc-tag" data-acc-avatar-choose aria-expanded="false">Выбрать картинку</button> <button type="button" class="gc-tag" data-acc-avatar-remove hidden>Убрать фото</button>
+            <input type="file" accept="image/*" data-acc-avatar-file hidden>
+            <input type="file" accept="image/*" capture="user" data-acc-avatar-camera hidden></p>
           <div class="acc-avatar-presets" data-acc-avatar-presets role="group" aria-label="Готовые картинки" hidden></div>
         </div>
       </div>
@@ -1894,6 +1895,9 @@ self.addEventListener("activate", (event) => {{
   event.waitUntil((async () => {{
     const keys = await caches.keys();
     await Promise.all(keys.filter((k) => k.startsWith("uav-student-") && k !== VERSION).map((k) => caches.delete(k)));
+    const own = await caches.open(VERSION);
+    const reqs = await own.keys();
+    await Promise.all(reqs.filter((r) => /^\/(rest|auth|storage|functions|realtime)\/v1(\/|$)/.test(new URL(r.url).pathname)).map((r) => own.delete(r)));
     await self.clients.claim();
     const clients = await self.clients.matchAll({{ type: "window" }});
     clients.forEach((c) => c.postMessage({{ type: "offline-ready", version: VERSION, files: PRECACHE.length }}));
@@ -1905,6 +1909,10 @@ self.addEventListener("fetch", (event) => {{
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== scopeUrl.origin) return;              // CDN/external: leave to the network
+  // The accounts backend lives on the same origin (/rest/v1, /auth/v1, /storage/v1, /functions/v1): never cache it.
+  // Cached, a profile or progress read came back stale (a changed photo did not show on the device that changed
+  // it), and with ignoreSearch one user's answer could be served for another query in the same browser.
+  if (/^\/(rest|auth|storage|functions|realtime)\/v1(\/|$)/.test(url.pathname)) return;
   event.respondWith((async () => {{
     const cache = await caches.open(VERSION);
     // pages, scripts, styles and data: network first (revalidated past the HTTP cache), the cache only offline,

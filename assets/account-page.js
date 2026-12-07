@@ -219,6 +219,14 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     var take = function (f) { if (f) shrinkImage(f).then(function (d) { return save(d, T("Фото обновлено.")); }, function (e) { msg(A.humanError(e), "critical"); }); };
     pick.addEventListener("click", function () { input.click(); });
     input.addEventListener("change", function () { take(input.files && input.files[0]); input.value = ""; });
+    // phones and tablets: a second button opens the camera directly (the plain file input offers only the gallery
+    // on some Android builds); `capture` is ignored on desktops, so the button is shown for touch devices only
+    var cam = $("[data-acc-avatar-camera]"), shoot = $("[data-acc-avatar-shoot]");
+    if (cam && shoot && window.matchMedia && window.matchMedia("(pointer: coarse)").matches) {
+      shoot.hidden = false;
+      shoot.addEventListener("click", function () { cam.click(); });
+      cam.addEventListener("change", function () { take(cam.files && cam.files[0]); cam.value = ""; });
+    }
     if (pic) {
       pic.setAttribute("role", "button"); pic.setAttribute("tabindex", "0"); pic.title = T("Загрузить фото");
       pic.addEventListener("click", function () { input.click(); });
