@@ -24,11 +24,14 @@ and CI fails when generated files differ from what the sources produce.
 
 ## Languages
 
-English is becoming the source language (`docs/I18N.md`). New and changed content is written in
-English first, from primary sources (firmware source, official documentation, datasheets),
-never back-translated from Russian. Russian follows; Ukrainian is frozen until the content is
-complete. An English lesson carries `source:` and `source_hash:` in its front matter; `check_i18n`
-reports it as stale when the Russian source changes.
+English is the source language in policy (`docs/I18N.md`): new and changed content is written in
+English first, from primary sources (firmware source, official documentation, datasheets), never
+back-translated from Russian. In the build, Russian is still the file source: `content/` is Russian,
+an English lesson carries `source:` and `source_hash:` (the Russian file's hash) in its front matter,
+and `check_i18n` reports it as stale when the Russian changes. Moving the build source is decision D3.
+Ukrainian must become a full translation (Alex, 7 December); the freeze of 27 November is lifted only by
+decision D7, so until then Ukrainian work is limited to the catalogs. Where each language stands:
+`docs/audit/LANGUAGES.md`.
 
 ## Lesson lifecycle
 

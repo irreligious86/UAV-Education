@@ -68,14 +68,24 @@ def collect() -> dict:
     return out
 
 
-def catalogs() -> list[tuple[str, str, int, int]]:
+def catalogs() -> list[tuple[str, str, int, int, int]]:
+    """Per catalog: translated, absent, and the total — counted against the English catalog's keys.
+
+    English is complete (check_i18n fails the build on an empty English value), so its key set is the list of
+    strings the site actually needs. Counting a catalog against its own keys hides every string that was never
+    added to it: the Ukrainian interface read "1052/1052" while English had 1241 (weekly review, 7 December).
+    """
+    def body(lang: str, name: str) -> dict:
+        p = ROOT / "i18n" / lang / f"{name}.json"
+        d = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
+        return {k: v for k, v in d.items() if not k.startswith("@")}
     res = []
-    for lang in LANGS:
-        for name in ("ui", "data", "diagrams"):
-            p = ROOT / "i18n" / lang / f"{name}.json"
-            d = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
-            body = {k: v for k, v in d.items() if not k.startswith("@")}
-            res.append((lang, name, sum(1 for v in body.values() if str(v).strip()), len(body)))
+    for name in ("ui", "data", "diagrams"):
+        need = set(body("en", name))
+        for lang in LANGS:
+            have = body(lang, name)
+            done = sum(1 for k in need if str(have.get(k, "")).strip())
+            res.append((lang, name, done, len(need - set(have)), len(need)))
     return res
 
 
@@ -108,10 +118,10 @@ def main(argv: list[str]) -> int:
     lines.append(f"| quizzes | {tot['en']['quiz']}/{tot['en']['quiz_all']} | {tot['uk']['quiz']}/{tot['uk']['quiz_all']} |")
     lines.append(f"| task banks | {tot['en']['tasks']}/{tot['en']['tasks_all']} | {tot['uk']['tasks']}/{tot['uk']['tasks_all']} |")
     lines.append("")
-    lines.append("| Catalog | Language | Translated | Total |")
-    lines.append("|---|---|---:|---:|")
-    for lang, name, done, total in catalogs():
-        lines.append(f"| {name} | {lang} | {done} | {total} |")
+    lines.append("| Catalog | Language | Translated | Absent from the file | Needed (English keys) |")
+    lines.append("|---|---|---:|---:|---:|")
+    for lang, name, done, absent, total in catalogs():
+        lines.append(f"| {name} | {lang} | {done} | {absent} | {total} |")
     text = "\n".join(lines)
     print(text)
     if "--write" in argv:
