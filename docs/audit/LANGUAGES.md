@@ -12,10 +12,11 @@ measurements reported under "English quality". Nothing here is an estimate: ever
 1. **English is complete and in sync.** 176 of 176 lessons, every quiz and task bank, all three catalogs (1241 ui,
    2983 data, 4718 diagram strings). No lesson is stale, no line pairing is broken, no Cyrillic has leaked into an
    English page.
-2. **English quality is not uniform**, and the gap is one section wide. `foundation` carries 37.9 spaced dashes per
-   100 lines — the marker of a sentence that kept its Russian shape — against 2.6 in the two sections that got the
-   style pass and 4.7–8.1 everywhere else. `foundation` is also the section the I18N decision names as translated
-   from Russian *before* the "write from the English sources" rule.
+2. **English quality is not uniform**, and the gap is one section wide. `foundation` carries 24.6 spaced dashes per
+   100 lines after part 1 of its pass (42.7 before it) — the marker of a sentence that kept its Russian shape —
+   against 0.1 and 0.2 in the two sections that got the style pass and 3.4–7.4 everywhere else. `foundation` is
+   also the section the I18N decision names as translated from Russian *before* the "write from the English
+   sources" rule.
 3. **Ukrainian is not a second language of this site, it is a notice.** Zero lessons are current: 117 are stale and
    59 do not exist at all, so a Ukrainian visitor reads Russian on every lesson page. Catalogs: 1027/1052 interface
    strings, 1829/2913 data strings, 1299/4717 diagram strings. Quizzes 117/176, task banks 51/136.
@@ -35,25 +36,28 @@ measurements reported under "English quality". Nothing here is an estimate: ever
 
 ## English quality, by section
 
-Spaced dashes per 100 lines: the course's own marker for a sentence that kept the Russian «X — это Y» shape instead
-of taking an English verb (`docs/EN-STYLE.md`). The two sections that got the style pass sit at 2.6.
+Spaced dashes per 100 lines, counted by `scripts/check_en_style.py` over the text a style pass may actually touch:
+source rows of `## references`, front matter, macro lines, whole-cell dashes and code blocks are left out, because
+each of those keeps its dash by rule (`docs/EN-STYLE.md`). The first version of this table counted them and so
+reported 2.6 for the two finished sections; with them out, a finished section sits at **0.1–0.2** and the scale of
+the remaining work is visible. `foundation` below is after part 1 of its pass (42.7 before it).
 
 | Section | EN lines | spaced dashes | per 100 lines | style pass |
 |---|---:|---:|---:|---|
-| foundation | 5189 | 1967 | **37.9** | no |
-| electronics | 2273 | 183 | 8.1 | no |
-| companion | 6888 | 519 | 7.5 | no |
-| estimation | 2215 | 154 | 7.0 | no |
-| ros2 | 1733 | 118 | 6.8 | no |
-| link | 2082 | 131 | 6.3 | no |
-| tools | 1592 | 101 | 6.3 | no |
-| math | 524 | 33 | 6.3 | no |
-| ardupilot | 8209 | 468 | 5.7 | no |
-| px4 | 4956 | 233 | 4.7 | no |
-| design | 1406 | 52 | 3.7 | no |
-| betaflight | 9396 | 246 | 2.6 | slot 53 |
-| inav | 5398 | 141 | 2.6 | slot 54 |
-| **total** | **51861** | **4346** | **8.4** | 39 of 176 lessons |
+| foundation | 4015 | 989 | **24.6** | L1, part 1 of 4 |
+| tools | 879 | 65 | 7.4 | no |
+| companion | 4085 | 273 | 6.7 | no |
+| electronics | 1547 | 103 | 6.7 | no |
+| ros2 | 939 | 60 | 6.4 | no |
+| design | 570 | 35 | 6.1 | no |
+| estimation | 1369 | 82 | 6.0 | no |
+| math | 370 | 19 | 5.1 | no |
+| ardupilot | 5689 | 256 | 4.5 | no |
+| link | 1540 | 64 | 4.2 | no |
+| px4 | 3820 | 128 | 3.4 | no |
+| inav | 4191 | 8 | 0.2 | slot 54 |
+| betaflight | 5578 | 6 | 0.1 | slot 53 |
+| **total** | **34592** | **2088** | **6.0** | 45 of 176 lessons |
 
 Two other measurements, both clean:
 
@@ -125,6 +129,6 @@ source, L5–L6 are catalogs the flip does not touch.
 | ui | en | 1241 | 1241 |
 | data | en | 2983 | 2983 |
 | diagrams | en | 4718 | 4718 |
-| ui | uk | 1027 | 1052 |
+| ui | uk | 1052 | 1052 |
 | data | uk | 1829 | 2913 |
 | diagrams | uk | 1299 | 4717 |

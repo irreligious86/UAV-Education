@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-07T18:13:38+00:00",
- "head": "70229aa5",
+ "generated_at": "2026-12-07T18:39:44+00:00",
+ "head": "0a17d6c4",
  "totals": {
   "day": "2026-12-07",
   "date": "2026-12-07T23:59:59Z",
-  "commits": 35,
+  "commits": 36,
   "modules_added": 0,
   "modules_touched": 3,
   "content_lines_added": 17,
@@ -15,7 +15,7 @@
   "modules_total": 176,
   "words_total": 758540,
   "diagrams_total": 383,
-  "commits_total": 86,
+  "commits_total": 87,
   "fc_errors_total": 0,
   "fc_imprecise_total": 0,
   "fc_nits_total": 0
@@ -54,7 +54,7 @@
   {
    "day": "2026-12-07",
    "date": "2026-12-07T23:59:59Z",
-   "commits": 35,
+   "commits": 36,
    "modules_added": 0,
    "modules_touched": 3,
    "content_lines_added": 17,
@@ -1216,7 +1216,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-ekf",
     "ap-intro",
@@ -2763,6 +2763,27 @@
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "fix"
+  },
+  {
+   "sha": "0a17d6c4",
+   "date": "2026-12-07T18:13:48+00:00",
+   "day": "2026-12-07",
+   "subject": "Languages L5 and L2: the Ukrainian interface is complete, and the English style gets a floor",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 1,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "i18n"
   }
  ]
 }

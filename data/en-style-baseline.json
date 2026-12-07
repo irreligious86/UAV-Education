@@ -1,54 +1,54 @@
 {
  "ardupilot": {
   "note": "first measurement",
-  "per100": 5.7
+  "per100": 4.5
  },
  "betaflight": {
   "note": "first measurement",
-  "per100": 2.6
+  "per100": 0.1
  },
  "companion": {
   "note": "first measurement",
-  "per100": 7.5
+  "per100": 6.7
  },
  "design": {
   "note": "first measurement",
-  "per100": 3.7
+  "per100": 6.1
  },
  "electronics": {
   "note": "first measurement",
-  "per100": 8.1
+  "per100": 6.7
  },
  "estimation": {
   "note": "first measurement",
-  "per100": 7.0
+  "per100": 6.0
  },
  "foundation": {
   "note": "first measurement",
-  "per100": 37.9
+  "per100": 24.6
  },
  "inav": {
   "note": "first measurement",
-  "per100": 2.6
+  "per100": 0.2
  },
  "link": {
   "note": "first measurement",
-  "per100": 6.3
+  "per100": 4.2
  },
  "math": {
   "note": "first measurement",
-  "per100": 6.3
+  "per100": 5.1
  },
  "px4": {
   "note": "first measurement",
-  "per100": 4.7
+  "per100": 3.4
  },
  "ros2": {
   "note": "first measurement",
-  "per100": 6.8
+  "per100": 6.4
  },
  "tools": {
   "note": "first measurement",
-  "per100": 6.3
+  "per100": 7.4
  }
 }

@@ -23,6 +23,29 @@ ROOT = Path(__file__).resolve().parent.parent
 BASELINE = ROOT / "data/en-style-baseline.json"
 DASH = re.compile(r"(?<=\s)[—–](?=\s)")
 TOLERANCE = 0.2          # per 100 lines: one dash in a 500-line section must not fail a build
+MACRO = re.compile(r"^\s*\{\{")                       # {{diagram:...}}, {{lesson:...}} — not prose we may edit
+REF_ROW = re.compile(r"^\s*[-*]\s+.+\|\s*https?://")   # a «## references» row: «- Title — Vendor | URL | ...»
+CELL = re.compile(r"\|\s*[—–]\s*(?=\|)")              # a whole table cell holding one dash: «none»
+
+
+def countable(text: str) -> tuple[int, int]:
+    """Lines and spaced dashes that the style pass may actually touch.
+
+    The first measurement counted everything and so counted work that must not be done (the pass of 7 December
+    found this): a source title in «## references» keeps its own dash, so does a `firmware:` line of the front
+    matter, a macro line and a table cell that holds a lone «—» meaning "none". A lesson with thirty sources could
+    never reach the target, and the two finished sections sat at 2.6 only because of the same rows."""
+    body = text.split("---\n", 2)[-1] if text.startswith("---\n") else text   # drop the front matter
+    lines, dashes, fence = 0, 0, False
+    for line in body.splitlines():
+        if line.lstrip().startswith("```"):
+            fence = not fence
+            continue
+        if fence or MACRO.match(line) or REF_ROW.match(line):
+            continue
+        lines += 1
+        dashes += len(DASH.findall(CELL.sub("|", line)))
+    return lines, dashes
 
 
 def measure() -> dict[str, dict[str, float]]:
@@ -34,10 +57,10 @@ def measure() -> dict[str, dict[str, float]]:
             p = ROOT / "i18n/en" / a["sourceFile"]
             if not p.is_file():
                 continue
-            text = p.read_text(encoding="utf-8")
+            n_lines, n_dashes = countable(p.read_text(encoding="utf-8"))
             files += 1
-            lines += len(text.splitlines())
-            dashes += len(DASH.findall(text))
+            lines += n_lines
+            dashes += n_dashes
         if files:
             out[sec["sectionKey"]] = {"files": files, "lines": lines, "dashes": dashes,
                                       "per100": round(100 * dashes / lines, 1)}

@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent
-STEPS = ("diagrams/build_diagrams.py", "check_diagrams.py", "validate_content.py", "build_site.py", "check_i18n.py", "build_curriculum_page.py", "check_links.py", "check_rendering.py", "check_js.py", "check_contrast.py", "check_labs.py", "check_measure.py", "check_qualifications.py", "check_competencies.py", "audit_status.py", "build_activity.py")
+STEPS = ("diagrams/build_diagrams.py", "check_diagrams.py", "validate_content.py", "build_site.py", "check_i18n.py", "check_en_style.py", "build_curriculum_page.py", "check_links.py", "check_rendering.py", "check_js.py", "check_contrast.py", "check_labs.py", "check_measure.py", "check_qualifications.py", "check_competencies.py", "audit_status.py", "build_activity.py")
 
 
 def main() -> None:
