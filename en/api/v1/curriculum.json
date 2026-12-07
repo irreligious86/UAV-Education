@@ -5828,6 +5828,211 @@
       ]
     },
     {
+      "id": "endtoend",
+      "kind": "elective",
+      "title": "Elective: the end-to-end engineering project",
+      "level": null,
+      "goal": null,
+      "capstone": {
+        "id": "cap-end-to-end",
+        "title": "End-to-end project: from the statement of work to handover",
+        "result": "One vehicle taken through all 16 stages of development: a project folder where every stage ends in an artifact and every requirement is traceable to a test",
+        "stages": [
+          {
+            "n": 1,
+            "title": "Statement of work",
+            "modules": [
+              "des-sizing"
+            ],
+            "artifact": "The mission in numbers: payload, endurance, range, conditions, reserve"
+          },
+          {
+            "n": 2,
+            "title": "Architecture",
+            "modules": [
+              "eng-systems"
+            ],
+            "artifact": "A block diagram with interfaces and a decision log (why this way and not another)"
+          },
+          {
+            "n": 3,
+            "title": "Requirements",
+            "modules": [
+              "eng-systems",
+              "eng-method-101"
+            ],
+            "artifact": "A requirements table with IDs: what, how much, how it is verified"
+          },
+          {
+            "n": 4,
+            "title": "Component choice",
+            "modules": [
+              "f-components-choice"
+            ],
+            "artifact": "Bill of materials: what was bought, why this one, which alternative was dropped"
+          },
+          {
+            "n": 5,
+            "title": "Thrust calculation",
+            "modules": [
+              "des-sizing"
+            ],
+            "artifact": "The sizing script's output: mass, thrust, T/W, the propeller's operating point"
+          },
+          {
+            "n": 6,
+            "title": "Energy calculation",
+            "modules": [
+              "des-sizing"
+            ],
+            "artifact": "Energy budget: Wh/kg, depth of discharge, reserve, the calculated endurance"
+          },
+          {
+            "n": 7,
+            "title": "Power design",
+            "modules": [
+              "el-power-design"
+            ],
+            "artifact": "Load map and power budget: branches, currents, wire gauges, sag"
+          },
+          {
+            "n": 8,
+            "title": "Electrical schematic",
+            "modules": [
+              "el-wiring"
+            ],
+            "artifact": "Wiring schematic: what connects to what, with which wire, where the ground and the fuse are",
+            "note": "The full standard for the schematic and its symbols is in the `eng-docs` module (planned)"
+          },
+          {
+            "n": 9,
+            "title": "Controller and peripherals",
+            "modules": [
+              "f-fc-sensors",
+              "el-peripherals"
+            ],
+            "artifact": "Connection table: pin, function, protocol, voltage"
+          },
+          {
+            "n": 10,
+            "title": "Assembly",
+            "modules": [
+              "el-wiring"
+            ],
+            "artifact": "Build record: the order, photographs of the assemblies, what departed from the schematic and why"
+          },
+          {
+            "n": 11,
+            "title": "Bench checks",
+            "modules": [
+              "el-measure"
+            ],
+            "artifact": "Bench test protocols: what was measured, with what, in which mode, with what result",
+            "note": "A lab supply, an electronic load and temperature rise are in the `el-bench-power` module (planned)"
+          },
+          {
+            "n": 12,
+            "title": "Software setup",
+            "modules": [
+              "bf-setup-scratch",
+              "inav-setup-scratch",
+              "ap-setup-scratch",
+              "px4-setup-scratch"
+            ],
+            "artifact": "A configuration with the firmware version and the date, restorable on a blank board"
+          },
+          {
+            "n": 13,
+            "title": "Telemetry analysis",
+            "modules": [
+              "ap-logs",
+              "bf-blackbox"
+            ],
+            "artifact": "Log report: what was looked for, what was found, and what of it changed the setup"
+          },
+          {
+            "n": 14,
+            "title": "Simulation and ground tests",
+            "modules": [
+              "ap-sitl"
+            ],
+            "artifact": "Test records: what SITL proved, what needed the bench, what was left to the flight"
+          },
+          {
+            "n": 15,
+            "title": "Compliance check",
+            "modules": [
+              "eng-systems",
+              "eng-method-101"
+            ],
+            "artifact": "Compliance matrix: requirement ↔ test ↔ result ↔ verdict (met / not met / not proven)"
+          },
+          {
+            "n": 16,
+            "title": "Documentation",
+            "modules": [
+              "eng-systems"
+            ],
+            "artifact": "The project folder and a technical report somebody else can repeat the build and the checks from"
+          }
+        ],
+        "deliverables": [
+          "Project folder: a README listing the artifacts, with a link to each of the 16 stages",
+          "A requirements table with IDs and a traceability table (the format is the `trace_lab.py` columns from `eng-systems`)",
+          "A block diagram with interfaces and a decision log: every decision names its price in mass, power, latency or failures",
+          "Bill of materials, wiring schematic and connection table",
+          "Thrust and energy calculation: the script's output and the same numbers measured on the bench or taken from a log",
+          "Load map and power budget with the sag under load measured",
+          "Three bench test protocols: power under load, thrust and current on the stand, a failsafe check with no propellers",
+          "A configuration with the firmware version, and a flight log with its analysis",
+          "A compliance matrix with a verdict against every requirement",
+          "A technical report of 3 to 6 pages and a safety statement"
+        ],
+        "criteria": [
+          "Every one of the 16 stages has an artifact in the folder, and the README points at it",
+          "Every requirement is traceable to a test or a measurement: there are no empty cells in the matrix",
+          "The calculation is checked against a measurement: the difference in thrust and in endurance is given as a number and explained",
+          "Every «not met» and «not proven» in the matrix is explained: the reason, and what to do about it",
+          "The configuration is restored from the file on a blank board with no edits by hand",
+          "Everything that can be checked with no propellers or in SITL was checked before the flight, and the safety statement says so",
+          "The report reads without its author: somebody else repeats the build and the checks from it and gets the same numbers"
+        ],
+        "rubric": [
+          {
+            "criterion": "Traceability",
+            "bad": "Requirements are written in words («it must fly for a long time»), the tests are elsewhere, and nothing connects them",
+            "good": "REQ-07 «hover endurance ≥ 22 min with a 1.2 kg payload» → test T-04 (hover with the current measured) → result 23.4 min → verdict «met»; the matrix has no empty cells"
+          },
+          {
+            "criterion": "Calculation against measurement",
+            "bad": "The script worked out the endurance; there are no measurements, or they «roughly agreed»",
+            "good": "Calculated 24.1 min, the log gives 23.4 min (−2.9 %), and the source of the difference is named: the propeller's efficiency at the operating point is below the datasheet value"
+          },
+          {
+            "criterion": "Protocols",
+            "bad": "«We checked, it all works»",
+            "good": "A protocol: date, vehicle, firmware version, instrument, mode, the measured values, the limits from the requirement, the verdict and who checked it"
+          },
+          {
+            "criterion": "Verdict",
+            "bad": "Every requirement in the matrix says «met», including those that were never checked",
+            "good": "The three verdicts are used honestly: «not proven» stands where there is no test yet, and for each such requirement it is written which test would close it"
+          },
+          {
+            "criterion": "Folder",
+            "bad": "Screenshots and chat messages; the files are called «final2_final.png»",
+            "good": "A folder as in `eng-method-101`: source files, not pictures; every log and configuration carries its date, version and what was checked; the README reaches any artifact in one click"
+          },
+          {
+            "criterion": "Systems thinking",
+            "bad": "The stages were walked separately: a decision at one stage is not reflected in the others",
+            "good": "The change is traced along the chain: a motor 18 g heavier → mass +72 g → hover endurance −1.4 min → requirement REQ-07 moves to «not met» → the battery size is changed and stages 5 to 7 are recomputed"
+          }
+        ]
+      },
+      "modules": []
+    },
+    {
       "id": "math",
       "kind": "elective",
       "title": "Elective: Mathematical foundations",

@@ -1,0 +1,61 @@
+# The end-to-end engineering project (plan slot 58)
+
+The brief (`docs/reviews/2026-12-03/02-audit-and-development-brief.ru.md` §3.2) asks for one vehicle taken through
+all sixteen stages of development, with an artifact at the end of each. The gap analysis (`docs/audit/GAPS.md`,
+topic A) found the stages covered one by one across the course and never walked together: existing capstones take
+slices (`cap-designer` requirements and sizing, `cap-electronics` the power side, `cap-foundation` the build
+passport), and the words "test protocol", "fault log" and "technical report" appear nowhere as artifacts.
+
+**It is a capstone, not a lesson.** There is nothing new to teach: every stage already has a module that teaches it.
+What is missing is the thread — one vehicle, one folder, each stage handing its artifact to the next. A lesson would
+have to repeat sixteen other lessons; a capstone points at them and asks for the result.
+
+## Where it lives
+
+`data/curriculum.json`, elective group `endtoend` → capstone `cap-end-to-end` ("Сквозной проект: от ТЗ до сдачи").
+The group has no modules of its own: the project's prerequisite is the stage table, not a track. The page is built
+by `render_capstone`, which now renders a `stages` table when the capstone has one (stage, where in the course, the
+artifact). `cap-4-firmwares` stays what it was, the elective named on the home page.
+
+## The sixteen stages
+
+Each row is a stage of the brief, the module that teaches it, and the artifact the stage ends with. Two stages point
+at modules that are still in the plan (`eng-docs`, slot 63, for the schematic standard; `el-bench-power` for the lab
+supply and the electronic load); until those exist the row names the nearest module and says so in a note, so the
+project is walkable today.
+
+The three verdicts of the compliance matrix are the ones `eng-method-101` §6 already defines: **met**, **not met**,
+**not proven**. The last one is the point of the stage: a requirement nobody tested is not met, and saying so is the
+difference between an engineering folder and a photo album.
+
+## What it reuses, deliberately
+
+- **The acceptance package** (`data/qualifications.json`, `package`) is unchanged: one repository or archive, source
+  files rather than screenshots, date and version on every log, video where the criterion is about behaviour, a
+  safety statement. The capstone does not invent a second format.
+- **Traceability** is `eng-systems` ("Verification and validation", `trace_lab.py`, which exits 1 on a hole) and
+  `eng-method-101` ("Traceability"). The capstone asks for the matrix, it does not re-teach it.
+- **The reference vehicle** is the one `des-sizing` already converges on (3.0 → 3.73 → 4.29 kg, the 17″ quad at
+  28.8 min and T/W 2.05) — slot 60 writes the worked example around it rather than inventing a second aircraft.
+- **The rubric** keeps the shape every capstone uses (criterion, bad, good) and ends with the "Системность" row that
+  the other capstones carry, here as a change traced along the chain from a heavier motor to a failed requirement.
+
+## What the next slots add
+
+| Slot | What |
+|---|---|
+| 59 | six templates in `examples/capstone/`: requirements (the `trace_lab.py` columns), bill of materials, power budget (the `power_lab.py` branch table), wiring table, test protocol, technical report |
+| 60 | the worked example, part 1: requirements, architecture, component choice around the `des-sizing` vehicle |
+| 61 | the worked example, part 2: three filled bench protocols, the filled compliance matrix, the project page |
+| 62 | an independent check of every number in the worked example |
+| 63 | the `eng-docs` module, which stage 8 and the schematic templates point at |
+
+## Honest limits
+
+- The project is **self-assessed**, like every capstone here (`docs/PROGRESS-STATUSES.md`): the criteria are written
+  so that each one is a number, a log or a file, but nobody checks them for the student. A cohort that needs a
+  verdict uses the practical qualification (`docs/QUALIFICATION.md`), where a reviewer signs the record.
+- Two stages lean on modules that are not written yet (above). Until then stage 8 is a wiring table rather than a
+  drawn schematic to a standard, and stage 11 is the bench measurements `el-measure` already teaches.
+- Nothing here requires a real flight: stages 13 and 14 can be closed from SITL and bench records, and the criteria
+  say so. A project closed that way is honest as long as the matrix says which requirements stayed "not proven".

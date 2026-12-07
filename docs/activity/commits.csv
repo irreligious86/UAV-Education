@@ -1,4 +1,6 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-07T16:06:27+00:00,47859c6b,infra,,"Re-plan: the check is closed, week 3 back on top",0,0,0,0,0,0,0,
+2026-12-07T16:06:01+00:00,0c8f2a75,fix,,Audit register: the ten findings of today's two checks (A-096 … A-105),0,0,0,0,0,0,0,
 2026-12-07T16:05:08+00:00,9777c532,i18n,,"Invites: fix what the independent check found (0015), starting with three broken deletions",0,0,0,0,0,0,0,
 2026-12-07T15:40:01+00:00,0bcb2b94,infra,,"Re-plan: the check of the invite mechanism on top, two rows for Alex",0,0,0,0,0,0,0,
 2026-12-07T15:38:44+00:00,f21100b3,i18n,,"Superadmin adds a user: the roster row, and the server script that uses it",0,0,0,0,0,0,0,

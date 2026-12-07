@@ -954,10 +954,26 @@ def render_capstone(g: dict, model: dict) -> str:
         f'<div class="widget__table-wrap"><table class="rubric"><thead><tr><th>{_("Критерий")}</th><th>{_("Плохо")}</th><th>{_("Хорошо")}</th></tr></thead><tbody>{rubric_rows}</tbody></table></div>'
         if rubric_rows else ""
     )
+    # a project that walks the whole development cycle names its stages and the artifact each one ends with
+    # (docs/END-TO-END-PROJECT.md, plan slot 58); the module column is where the course teaches that stage
+    stage_rows = "".join(
+        f'<tr><th scope="row">{st["n"]}. {esc(st["title"])}</th>'
+        f'<td>{" · ".join(f"<a href=\'{base}m/{esc(mid)}.html\'>{esc(model["modules"][mid]["title"])}</a>" for mid in st.get("modules", []) if mid in model["modules"])}'
+        + (f'<br><span class="gc-muted">{st["note"]}</span>' if st.get("note") else "")
+        + f'</td><td>{esc(st["artifact"])}</td></tr>'
+        for st in c.get("stages", [])
+    )
+    stages_html = (
+        f'<h2>{_("Этапы и артефакты")}</h2>'
+        f'<p class="gc-muted">{_("Этап закончен, когда есть артефакт, а не когда «сделано». Колонка «Где в курсе» — это модуль, который учит именно этому этапу: проект не повторяет его, а пользуется им.")}</p>'
+        f'<div class="widget__table-wrap"><table class="rubric"><thead><tr><th>{_("Этап")}</th><th>{_("Где в курсе")}</th>'
+        f'<th>{_("Артефакт")}</th></tr></thead><tbody>{stage_rows}</tbody></table></div>'
+        if stage_rows else ""
+    )
     body = f"""    <article class="module" data-module-page="{esc(c['id'])}">
       <p class="gc-breadcrumb"><a href="{base}index.html">{_("Курс")}</a><a href="{base}index.html#track-{esc(g['id'])}">{esc(g['title'])}</a><span>{_("Итоговый проект")}</span></p>
       <h1 class="module-title">{esc(c['title'])}</h1>
-      <div class="module-tags"><span class="gc-tag">{_("Итоговый проект трека {n}", n=g['index'])}</span><span class="gc-tag" data-state="ok" data-done-badge hidden>{_("СДАН")}</span></div>
+      <div class="module-tags"><span class="gc-tag">{_("Итоговый проект-электив") if g["kind"] == "elective" else _("Итоговый проект трека {n}", n=g['index'])}</span><span class="gc-tag" data-state="ok" data-done-badge hidden>{_("СДАН")}</span></div>
       <p class="module-lead">{_("Результат:")} {esc(c['result'])}</p>
       <div class="gc-prose module-body">
         <h2>{_("Что должно получиться")}</h2>
@@ -965,10 +981,10 @@ def render_capstone(g: dict, model: dict) -> str:
         <h2>{_("Критерии готовности")}</h2>
         <p class="gc-muted">{_("Проверяешь себя сам: проект готов, когда каждый пункт выполнен и ты можешь это показать числом, логом или тестом. Отмечай по мере готовности:")}</p>
         <ul class="gc-checklist">{crit}</ul>
+        {stages_html}
         {rubric_html}
         {project_alternatives(g, model, base)}
-        <h2>{_("Модули трека")}</h2>
-        <ol>{prereq}</ol>
+        {f'<h2>{_("Модули трека")}</h2><ol>{prereq}</ol>' if prereq else ""}
         <div class="gc-callout" data-state="caution"><strong>{_("Безопасность.")}</strong> {_("Всё, что можно сделать в SITL или без пропов, делается там. Реальный полёт — только после наземных тестов, с проверенным failsafe.")}</div>
       </div>
       <div class="module-done"><gc-button variant="secondary" data-done-toggle="{esc(c['id'])}" data-done-label="{_("завершённый")}" data-done-past="{_("Завершён")}">{_("Отметить как завершённый")}</gc-button></div>

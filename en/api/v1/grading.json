@@ -1779,6 +1779,11 @@
       "group": "px4"
     },
     {
+      "id": "cap-end-to-end",
+      "criteria": 7,
+      "group": "endtoend"
+    },
+    {
       "id": "proj-web-gcs",
       "criteria": 6,
       "group": "engineer",
