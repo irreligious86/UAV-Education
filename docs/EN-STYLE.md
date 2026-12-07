@@ -52,5 +52,5 @@ The guard prints the number of changed lines and of spaced dashes before and aft
 
 | Section | Files | Status |
 |---|---|---|
-| betaflight | 23 | in progress (slot 53, in parts): done bf-intro, bf-ports, bf-pid (189 lines, dashes 274 → 55); bf-failsafe, bf-modes-osd, bf-setup-scratch, bf-arming-safety, bf-cli (245 lines, 435 → 22); bf-blackbox, bf-filters, bf-rpm-filter, bf-rates-rc, bf-tuning-method (196 lines, 361 → 32) |
+| betaflight | 23 | done (slot 53, 5 parts, 7 Dec): 1094 lines changed, spaced dashes in the section about 1980 → 246 (source titles, empty table cells, macro lines, two headings). Sentences without a dash were only skimmed in bf-rates-rc, bf-tuning-method and the last five files: articles and word order there go to the slot 55 check |
 | inav | 16 | slot 54 |
