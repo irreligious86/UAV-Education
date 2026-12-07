@@ -682,11 +682,16 @@ def module_hero(m: dict, base: str) -> str:
     # the drawing is a derivative of the photo, so the credit names the photo and keeps its licence
     credit = (f'{_("по фотографии")} <a href="{esc(v.get("source_url", ""))}">{esc(v.get("author", ""))}</a>, '
               f'<a href="{esc(v.get("license_url", ""))}">{esc(v.get("license", ""))}</a>')
+    # The credit is folded behind a small mark in the corner (Alex, 2026-12-07: the caption line under the picture
+    # takes space from the lesson). It stays in the page and one tap away, because CC BY-SA requires the author to
+    # be named — hiding the line is allowed, dropping the attribution is not.
     return (f'<figure class="lesson-hero">'
             f'<div class="lesson-hero__art" style="--hero:url({base}{up()}assets/img/lessons/{esc(src)})"'
             f' role="img" aria-label="{esc(v.get("alt", ""))}"></div>'
             f'<div class="lesson-hero__grid"></div><div class="lesson-hero__fade"></div>'
-            f'<figcaption>{esc(v.get("caption", ""))} · {credit}</figcaption></figure>')
+            f'<figcaption class="lesson-hero__credit"><details><summary title="{_("Об изображении")}"'
+            f' aria-label="{_("Об изображении")}"></summary>'
+            f'<span>{esc(v.get("caption", ""))} · {credit}</span></details></figcaption></figure>')
 
 def render_related(m: dict, model: dict) -> str:
     art = m.get("articleMeta")

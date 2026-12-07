@@ -908,8 +908,20 @@ html[data-auth="guest"] body.nb-panel-open { margin-right: 0; }
                     repeating-linear-gradient(to bottom, var(--gc-line) 0 1px, transparent 1px 56px);
   -webkit-mask: linear-gradient(to bottom, #000, transparent); mask: linear-gradient(to bottom, #000, transparent); }
 .lesson-hero__fade { background: linear-gradient(to bottom, transparent 45%, var(--gc-surface-100) 100%); }
-.lesson-hero figcaption { position: relative; padding: 6px 12px 8px; font-size: 12px; line-height: 18px;
-  color: var(--gc-ink-muted); border-top: 1px solid var(--gc-line); }
+.lesson-hero__art { margin-bottom: 0; }
+/* the credit is folded away: a small mark in the corner opens it, and the line stops eating a row of the lesson */
+.lesson-hero__credit { position: absolute; right: 6px; bottom: 6px; margin: 0; font-size: 12px; line-height: 16px; }
+.lesson-hero__credit summary { list-style: none; cursor: pointer; width: 20px; height: 20px; border-radius: 50%;
+  border: 1px solid var(--gc-line); background: var(--gc-surface-000); color: var(--gc-ink-muted);
+  display: grid; place-items: center; opacity: 0.55; }
+.lesson-hero__credit summary::-webkit-details-marker { display: none; }
+.lesson-hero__credit summary::after { content: "i"; font-style: italic; font-size: 12px; line-height: 1; }
+.lesson-hero__credit summary:hover, .lesson-hero__credit summary:focus-visible,
+.lesson-hero__credit[open] summary, .lesson-hero__credit details[open] summary { opacity: 1; }
+.lesson-hero__credit details[open] summary { background: var(--gc-surface-100); }
+.lesson-hero__credit span { position: absolute; right: 0; bottom: 24px; width: max-content; max-width: min(78vw, 42rem);
+  padding: 6px 10px; border: 1px solid var(--gc-line); border-radius: var(--gc-radius-md);
+  background: var(--gc-surface-000); color: var(--gc-ink-muted); box-shadow: 0 2px 10px rgb(0 0 0 / 0.25); }
 /* without mask support the band would be a flat rectangle: show nothing instead */
 @supports not ((-webkit-mask-image: linear-gradient(#000, #000)) or (mask-image: linear-gradient(#000, #000))) {
   .lesson-hero { display: none; }
