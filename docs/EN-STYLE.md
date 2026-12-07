@@ -92,6 +92,14 @@ gapping after the first item; never write two colons in one sentence.
 - **A quoted record format in a lab card** (`a “resource — purpose — note” table`) counts toward the floor below,
   like one in prose. A non-zero per-file figure is not unfinished work by itself.
 
+## Two more, settled by part 4
+
+- **A copular or appositive dash inside a parenthesis** (`(coincides with the 1st–2nd harmonics — the danger
+  zone)`): "do not nest brackets" and "never two colons in one sentence" rule out both obvious fixes. Use a comma,
+  `such as`, or move the appositive out of the brackets.
+- **`X — Y` → `X means Y` only when X is a noun phrase.** When X is a full clause, `if X, Y` is the right form
+  ("if the peak did not change, …", not "the peak did not change means …").
+
 ## The floor is not zero
 
 Rule 3 lets a genuine English aside keep its dashes, and the counter cannot tell one from a Russian copula. A
@@ -136,6 +144,10 @@ Measured by `scripts/check_en_style.py`, which leaves the rows above out of the 
 | 2 | f-regulations, eng-method-101, ops-pilot-training, f-motors-esc, ops-field, f-aero-props | 229 | 494 → 89; countable 414 → 9 (section 24.6 → 14.5) |
 | 3 | f-physics, f-components-choice, f-fc-sensors, f-electricity-101, f-micro-whoop, f-remote-id-security | 188 | 380 → 33; countable 349 → 2 (section 14.5 → 5.9) |
 | 4 | f-frame-mech, ops-maintenance, ops-case-studies, f-mechanics, ops-weather | 124 | 251 → 37; section 5.9 → **0.6**, the level of a finished section |
+
+Part 4 was mechanical: every sentence fell under a shape the guide already names, which is what the four batches
+were for. Of the 37 dashes it left, 17 are `## references` rows, 6 are macro lines and 12 are six genuine English
+aside pairs that the Russian has as well.
 
 Also found by part 1, and not fixed there because none of it is a style question:
 

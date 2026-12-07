@@ -900,6 +900,14 @@ html[data-auth="guest"] body.nb-panel-open { margin-right: 0; }
 .lesson-hero { position: relative; margin: 0 0 var(--gc-space-3); border: 1px solid var(--gc-line);
   border-radius: var(--gc-radius-md); overflow: hidden; background: var(--gc-surface-100); }
 .lesson-hero__art { height: clamp(132px, 24vw, 232px); background-color: var(--sec, var(--gc-accent-hud));
+  /* The ink is not flat: the section hue, pulled toward the page's own text colour at the top and toward the HUD
+     accent at the bottom, so the band has depth before the drawing's own shading does (Alex, 2026-12-07). Mixing
+     in --gc-ink is what keeps the shaded areas readable on a light theme, where the bare section hue is a pastel
+     and a low-alpha wash over white disappears; on a dark theme the same mix goes lighter, not darker. */
+  background-image: linear-gradient(168deg,
+    color-mix(in oklab, var(--sec, var(--gc-accent-hud)) 45%, var(--gc-ink)) 6%,
+    color-mix(in oklab, var(--sec, var(--gc-accent-hud)) 72%, var(--gc-ink)) 62%,
+    color-mix(in oklab, var(--gc-accent-hud) 72%, var(--gc-ink)) 112%);
   /* contain, not cover: the whole object has to be readable, and a full-width band would crop it to a stripe */
   -webkit-mask: var(--hero) center / contain no-repeat; mask: var(--hero) center / contain no-repeat; }
 .lesson-hero__grid, .lesson-hero__fade { position: absolute; left: 0; right: 0; top: 0; bottom: 0; pointer-events: none; }

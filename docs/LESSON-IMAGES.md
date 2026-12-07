@@ -12,10 +12,19 @@ Not a photograph. A photograph fights eleven themes at once: it keeps its own co
 page and dark against a light one, and a 1600 px JPEG costs more than the lesson's text. So the band shows a
 **line-art mask** made from the photograph:
 
-- RGBA WebP, 1200 px wide, white RGB, **alpha = Sobel edge strength** of the photo, quantised to 5 levels (that is
-  what keeps the file near 100 KB);
-- the page paints it with the section hue (`--sec`, `assets/site.css`), so it is drawn in the theme's own colour and
-  cannot be out of key in any of the eleven themes;
+- RGBA WebP, 1200 px wide, white RGB, **alpha = Sobel edge strength** of the photo plus a tonal wash, quantised to
+  8 levels (that is what keeps the file under 100 KB);
+- **the wash is what gives the drawing volume** (Alex, 7 December: «добавь чуть более реалистичности и стиля»).
+  Edges alone are a wireframe; the wash puts back the dark side of a motor bell and the body of a propeller blade.
+  It is capped at 0.42 of a full-strength edge, so the outline still carries the picture. It is also **gated by the
+  edge map, blurred**: a wash that followed darkness alone filled the whole band — a blurred floor is dark too —
+  and the subject drowned in it. The gate is high where the picture has detail and near zero over smooth
+  background, so the object is shaded and the background stays empty;
+- the page paints it with a gradient, not a flat colour: the section hue (`--sec`) pulled toward the page's own text
+  colour at the top and toward the HUD accent at the bottom (`color-mix(in oklab, …, var(--gc-ink))`). Mixing in the
+  ink is what keeps a shaded drawing readable on the light theme, where the bare section hue is a pastel and a
+  low-alpha wash over white disappears; on a dark theme the same mix goes lighter instead of darker. All three
+  pictures are in `foundation` today, so the per-section hue will only show once another section gets one;
 - `mask` with `contain`, not `cover`: the object has to stay readable. A full-width band with `cover` crops a motor
   to a stripe of metal.
 - a 56 px grid and a fade to the surface colour sit over it, the same furniture as the rest of the UI;
@@ -55,7 +64,8 @@ than the Russian one (`docs/I18N.md`) and `i18n.source_hash` is updated with it.
 2. Fetching from Wikimedia needs a User-Agent with contact information (a bare one gets HTTP 429); the repository URL
    does. Never put an account e-mail in it.
 3. The picture must be of the thing the lesson is about, not an illustration of the mood. A whoop lesson gets a whoop.
-4. Build the mask from the largest version available, crop to about 0.60–0.62 of the height first, and keep the file
-   under about 150 KB. `assets/img/lessons/` is left out of the service worker's precache (`write_pwa`): the band is
+4. Build the mask from the largest version available, crop to about 0.58–0.62 of the height first, and keep the file
+   under about 150 KB. The two knobs that differ per photograph are `--crop` and `--lo` (the edge threshold, a
+   percentile: raise it for a textured photo). `--shade 0` falls back to the pure line art of the first version. `assets/img/lessons/` is left out of the service worker's precache (`write_pwa`): the band is
    decoration and must not cost an offline install.
 5. `alt` describes what is drawn, for a student with a screen reader; `caption` is the one line under the band.

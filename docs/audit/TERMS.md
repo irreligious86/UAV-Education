@@ -71,6 +71,30 @@ Also checked by part 3 and right as they stand: ASTM F3411, ASD-STAN EN 4709-002
 "reaction torque", "props in / props out", "air mode", "mixer scaling", "lift-to-drag ratio", "blade-pass
 frequency", "dead time".
 
+## Found by the foundation pass, part 4 (7 December)
+
+| # | Where | As it stands | What the source says | Status |
+|---|---|---|---|---|
+| T-34 | `ops-maintenance` L105 | "clearance of the aircraft for flight" | maintenance English is "return to service" / "release to service"; "airworthiness" occurs nowhere in the English course | open, low |
+| T-35 | `ops-case-studies` L26, L52, L61, L72 | "government boards", "the board noted" | the three bodies differ: the AAIB is a Branch, the STSB/SUST and the NTSB are Boards; the generic English is "investigation authority" / "the investigators" | open, low |
+| T-36 | `f-mechanics` L41, L49, L109 | "tilt throttle compensation" | only INAV names it that way (`throttle_tilt_comp_str`); Betaflight's label for `thr_corr_value` is "throttle correction", ArduPilot's is "angle boost" (`ATC_ANGLE_BOOST`) | open, low |
+| T-37 | `ops-weather` L57 | "supercooled drizzle and fog" | METAR wording is "freezing drizzle (FZDZ)" and "freezing fog (FZFG)"; "supercooled" belongs to cloud droplets | open, low |
+
+Added to rows that already exist: **T-05** also clashes inside one lesson — `ops-maintenance` says "cell imbalance"
+at L37 and "cell spread" at L59. **T-07** left one leftover outside `foundation`:
+`i18n/en/content/estimation/est-gnss.md` still says "build passport"; it waits for the course-wide decision rather
+than being fixed section by section.
+
+Also checked by part 4 and right as they stand: "stiffness", "resonance", "second moment of area", "cantilever
+beam", "runout", "circlip", "bell", "standoff", "damping plate"; "service life", "failure rate", "MTBF", "bathtub
+curve", "FMEA", "battery wrap", "quarantine", "fireproof bag"; "flight termination system", "kill switch", "EKF
+lanes", "EKF innovations", "DataFlash", "ASTM F3322", "MTOW"; "gust factor", "density altitude", "pressure
+altitude", "ISA", "mechanical turbulence", "lee / windward side", "temperature/dew point spread", "QNH",
+"broken clouds (BKN)", "anti-icing", "visual line of sight".
+
+A content gap rather than a term, found while checking: `f-frame-mech` names no fastener, no preload, no torque
+value and no thread locker, in either language — a mechanics lesson about frames that never says how tight.
+
 ## How these get closed
 
 A terminology item is not closed by a style pass. It is closed by a step that opens the primary source — the

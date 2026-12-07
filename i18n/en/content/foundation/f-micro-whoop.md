@@ -8,8 +8,8 @@ status: published
 added: 2026-11-18
 image:
   src: f-micro-whoop.webp
-  alt: "BetaFPV Meteor65 micro whoop: ducted frame, camera, three-blade propellers"
-  caption: "BetaFPV Meteor65 micro whoop"
+  alt: "A whoop: ducted propellers in a one-piece frame, the flight controller and the camera in the middle"
+  caption: "A Meteor65 whoop: ducts around the propellers"
   author: SokilFPV
   license: CC BY-SA 4.0
   license_url: https://creativecommons.org/licenses/by-sa/4.0

@@ -667,8 +667,15 @@ def module_hero(m: dict, base: str) -> str:
     art = m.get("articleMeta")
     if not art:
         return ""
-    fm = parse_front_matter((ROOT / art["sourceFile"]).read_text(encoding="utf-8")) or ""
-    block = re.search(r"^image:[ \t]*\n((?:[ \t]+\S.*\n?)+)", fm, flags=re.M)
+    # the alt text and the caption are prose, so they come from the lesson in the language being built; a language
+    # whose translation has no image block yet still gets the picture, with the source's words (Alex, 2026-12-07:
+    # the English page was showing the Russian caption)
+    path = ROOT / art["sourceFile"]
+    block = None
+    for text in (localized_text(path), path.read_text(encoding="utf-8")):
+        block = re.search(r"^image:[ \t]*\n((?:[ \t]+\S.*\n?)+)", parse_front_matter(text) or "", flags=re.M)
+        if block:
+            break
     if not block:
         return ""
     v: dict[str, str] = {}

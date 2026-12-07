@@ -8,7 +8,7 @@ status: published
 added: 2026-11-07
 image:
   src: f-motors-esc.webp
-  alt: "Stator of a brushless motor: windings on the teeth, bearing housing in the middle"
+  alt: "Stator of a brushless motor: windings on the teeth, the bearing assembly in the centre"
   caption: "Stator windings of a brushless motor"
   author: Medvedev
   license: CC BY-SA 3.0

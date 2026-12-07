@@ -8,8 +8,8 @@ status: published
 added: 2026-11-08
 image:
   src: f-aero-props.webp
-  alt: "Пропеллер на валу мотора сбоку: виден профиль и крутка лопасти, сверху гайка-кок"
-  caption: "Профиль лопасти и крутка: пропеллер на моторе, вид сбоку"
+  alt: "A propeller on a motor shaft from the side: the blade profile and twist, the spinner nut on top"
+  caption: "Blade profile and twist: a propeller on a motor, side view"
   author: Ali.yusuf7
   license: CC BY-SA 4.0
   license_url: https://creativecommons.org/licenses/by-sa/4.0

@@ -22,8 +22,23 @@ import numpy as np
 from PIL import Image
 
 WIDTH = 1200          # wider than the band ever is, so the mask stays sharp on a 2x screen
-LEVELS = 5            # alpha steps; more levels cost file size and buy nothing visible
+LEVELS = 8            # alpha steps; enough for a smooth wash, still cheap to compress
+SHADE = 0.42          # how far the tonal wash may go against a full-strength edge (0 = pure line art)
+GAMMA = 1.7           # the wash's falloff: higher leaves only the darkest areas
 QUALITY = 72
+
+
+def blur(a: np.ndarray, radius: int) -> np.ndarray:
+    """A separable moving average: cheap, and good enough to say «there is detail near here»."""
+    out = a
+    for axis in (0, 1):
+        pad = [(0, 0), (0, 0)]
+        pad[axis] = (radius, radius)
+        c = np.cumsum(np.pad(out, pad, mode="edge"), axis=axis)
+        lo = np.take(c, range(0, out.shape[axis]), axis=axis)
+        hi = np.take(c, range(2 * radius, 2 * radius + out.shape[axis]), axis=axis)
+        out = (hi - lo) / (2.0 * radius)
+    return out
 
 
 def sobel(a: np.ndarray) -> np.ndarray:
@@ -35,7 +50,7 @@ def sobel(a: np.ndarray) -> np.ndarray:
 
 
 def build(src: pathlib.Path, crop: float = 0.61, lo: float = 65.0, hi: float = 99.5,
-          width: int = WIDTH, levels: int = LEVELS) -> Image.Image:
+          width: int = WIDTH, levels: int = LEVELS, shade: float = SHADE, gamma: float = GAMMA) -> Image.Image:
     im = Image.open(src).convert("L")
     w, h = im.size
     want_h = int(round(w * crop))
@@ -54,6 +69,21 @@ def build(src: pathlib.Path, crop: float = 0.61, lo: float = 65.0, hi: float = 9
     if hi_v <= lo_v:
         hi_v = lo_v + 1.0
     alpha = np.clip((m - lo_v) / (hi_v - lo_v), 0.0, 1.0)
+    if shade > 0:
+        # Edges alone give a wireframe. A faint wash from the photograph's own tone puts the volume back: the dark
+        # side of a motor bell stays dark, the lit side almost empty, and the band reads as a drawing rather than a
+        # diagram. The wash never reaches the strength of an edge, so the outline still carries the picture.
+        tone = (a - a.min()) / max(float(a.max() - a.min()), 1e-6)
+        tone = np.clip(1.0 - tone, 0.0, 1.0) ** gamma
+        # ...but only where the picture has detail. A blurred-out floor is dark too, and a wash that followed
+        # darkness alone filled the whole band and swallowed the subject (Alex, 7 December). The gate is the edge
+        # map itself, spread out: it is high around the object and near zero over a smooth background.
+        gate = blur(alpha, radius=max(6, width // 90))
+        # measured against the frame's own middle, not against zero: a grainy background has edges everywhere, and
+        # a gate normalised from zero would let the wash fill it (the unit test keeps that case honest)
+        g_lo, g_hi = float(np.median(gate)), float(np.percentile(gate, 99.0))
+        gate = np.clip((gate - g_lo) / max(g_hi - g_lo, 1e-6), 0.0, 1.0) ** 1.2
+        alpha = np.maximum(alpha, shade * tone * gate)
     alpha = np.round(alpha * (levels - 1)) / (levels - 1)        # quantise: this is what compresses
     out = np.zeros(alpha.shape + (4,), dtype=np.uint8)
     out[..., :3] = 255                                           # white: the page tints it
@@ -69,9 +99,11 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--lo", type=float, default=65.0, help="percentile of edge strength that becomes transparent")
     ap.add_argument("--hi", type=float, default=99.5, help="percentile that becomes fully opaque")
     ap.add_argument("--levels", type=int, default=LEVELS)
+    ap.add_argument("--shade", type=float, default=SHADE, help="tonal wash under the edges, 0 for pure line art")
+    ap.add_argument("--gamma", type=float, default=GAMMA, help="wash falloff; higher keeps only the darkest areas")
     ap.add_argument("--quality", type=int, default=QUALITY)
     a = ap.parse_args(argv[1:])
-    img = build(a.src, a.crop, a.lo, a.hi, levels=a.levels)
+    img = build(a.src, a.crop, a.lo, a.hi, levels=a.levels, shade=a.shade, gamma=a.gamma)
     a.dst.parent.mkdir(parents=True, exist_ok=True)
     img.save(a.dst, "WEBP", quality=a.quality, method=6)
     kb = a.dst.stat().st_size / 1024
