@@ -9,7 +9,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
 
   var ROLE = { student: T("студент"), admin: T("админ"), superadmin: T("суперадмин") };
   var base = "../";
-  var model = { rows: [], meta: null, titles: {}, me: null, cohorts: [], members: [] };
+  var model = { rows: [], meta: null, titles: {}, me: null, cohorts: [], members: [], invites: [] };
 
   function $(sel) { return document.querySelector(sel); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -66,6 +66,39 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       return "<li><strong>" + esc(c.name) + T("</strong> · студентов: ") + n +
         ' <button type="button" class="gc-tag" data-cohort-del="' + esc(c.id) + '" data-name="' + esc(c.name) + T('">удалить группу</button></li>');
     }).join("") : T('<li class="gc-muted">Групп пока нет</li>');
+  }
+
+  // ------------------------------------------------------------------ invites: adding a user (docs/MULTIUSER-PLAN.md §16)
+  function renderInvites() {
+    var sel = $("[data-adm-invite-cohort]"), cur = sel.value;
+    sel.innerHTML = T('<option value="">без группы</option>') + model.cohorts.map(function (c) {
+      return '<option value="' + esc(c.id) + '">' + esc(c.name) + "</option>";
+    }).join("");
+    sel.value = model.cohorts.some(function (c) { return c.id === cur; }) ? cur : "";
+    var pending = model.invites.filter(function (i) { return !i.used_at; });
+    var used = model.invites.filter(function (i) { return i.used_at; });
+    function line(i) {
+      var who = model.rows.filter(function (r) { return r.id === i.used_by; })[0];
+      return "<li>" + (i.used_at ? '<span class="gc-tag" data-state="ok">' + T("вошёл") + "</span> " : "") +
+        "<strong>" + esc(i.email) + "</strong>" +
+        (i.username ? " · " + esc(i.username) : T(' · <span class="gc-muted">имя выберет сам</span>')) +
+        (i.role !== "student" ? ' · <span class="gc-tag" data-state="caution">' + ROLE[i.role] + "</span>" : "") +
+        (i.cohort_id ? " · " + esc(cohortName(i.cohort_id)) : "") +
+        (i.note ? ' · <span class="gc-muted">' + esc(i.note) + "</span>" : "") +
+        " · " + when(i.used_at || i.created_at) +
+        (i.used_at && who ? " · " + esc(who.username) : "") +
+        (model.me.isSuperadmin ? ' <button type="button" class="gc-tag" data-invite-del="' + esc(i.email) + '">' +
+          (i.used_at ? T("убрать запись") : T("отменить")) + "</button>" : "") + "</li>";
+    }
+    $("[data-adm-invites]").innerHTML = (pending.length ? pending.map(line).join("") : T('<li class="gc-muted">Приглашений пока нет</li>'))
+      + used.slice(0, 20).map(line).join("");
+  }
+
+  function loadInvites(note) {
+    var A = window.UAVAccount;
+    return A.listInvites().then(function (r) {
+      model.invites = r; renderInvites(); if (note) msg(note, "ok");
+    }).catch(function (e) { msg(A.humanError(e), "critical"); });
   }
 
   function visibleRows() {
@@ -257,7 +290,9 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     return Promise.all([A.listStudents(), A.audit(), A.listCohorts()]).then(function (res) {
       model.rows = res[0].map(function (r) { try { r.g = gradeStudent(r.data); } catch (e) { r.g = gradeStudent({}); } return r; });
       model.cohorts = res[2].cohorts; model.members = res[2].members;
-      renderCohorts(); renderRows(); renderAudit(res[1]); if (note) msg(note, "ok"); else msg("");
+      renderCohorts(); renderRows(); renderAudit(res[1]);
+      if (model.me && model.me.isSuperadmin) renderInvites();
+      if (note) msg(note, "ok"); else msg("");
     }).catch(function (e) { msg(A.humanError(e), "critical"); });
   }
 
@@ -287,6 +322,28 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
         if (!window.confirm(T("Удалить группу «") + d.getAttribute("data-name") + T("»? Студенты и их оценки останутся."))) return;
         A.deleteCohort(d.getAttribute("data-cohort-del")).then(function () { return load(T("Группа удалена.")); }).catch(fail);
       });
+      if (s.isSuperadmin) {
+        $("[data-adm-invites-panel]").hidden = false;
+        var form = $("[data-adm-invite-form]");
+        form.noValidate = true;                               // the page says what is wrong itself, see account-page.js
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (!form.checkValidity()) return msg(T("Проверь почту и имя пользователя: 3–32 символа, латинские буквы, цифры и _."), "critical");
+          var d = Object.fromEntries(new FormData(form).entries());
+          A.createInvite(d).then(function () {
+            form.reset(); renderInvites();
+            return loadInvites(T("Записано. Студент регистрируется сам — или аккаунт создают на сервере командой add-user.sh."));
+          }).catch(fail);
+        });
+        form.querySelectorAll("gc-button[type=submit]").forEach(function (b) { b.addEventListener("click", function () { form.requestSubmit(); }); });
+        $("[data-adm-invites]").addEventListener("click", function (e) {
+          var d = e.target.closest("[data-invite-del]"); if (!d) return;
+          var mail = d.getAttribute("data-invite-del");
+          if (!window.confirm(T("Удалить запись для ") + mail + T("? Если аккаунт уже создан, он останется."))) return;
+          A.deleteInvite(mail).then(function () { return loadInvites(T("Запись удалена.")); }).catch(fail);
+        });
+        loadInvites();
+      }
       $("[data-adm-reload]").addEventListener("click", load);
       $("[data-adm-csv]").addEventListener("click", csv);
       $("[data-adm-exam-csv]").addEventListener("click", examsCsv);

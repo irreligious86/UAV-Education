@@ -252,6 +252,45 @@ const LOCAL = "uav-student:progress:v1";
   assert.strictEqual(role, "admin");
   ok("superadmin: role change goes through set_role and lands in the audit log");
 
+  // 8b. superadmin adds a user: the roster row (docs/MULTIUSER-PLAN.md §16). Creating the account itself needs the
+  // service_role key on the server, so the page writes down who may join and under what name, role and group.
+  {
+    const f = "[data-adm-invite-form]";
+    await p.waitForSelector("[data-adm-invites-panel]:not([hidden])");
+    await p.fill(`${f} [name=email]`, "ALICE@example.org");         // already has an account
+    await p.fill(`${f} [name=username]`, "someone");
+    await p.click(`${f} gc-button[type=submit]`);
+    await p.waitForFunction(() => /уже есть аккаунт/.test(document.querySelector("[data-acc-msg]").textContent));
+    await p.fill(`${f} [name=email]`, "yaroslav@example.org");
+    await p.fill(`${f} [name=username]`, "Alice");                  // the name is taken, capitals and all
+    await p.click(`${f} gc-button[type=submit]`);
+    await p.waitForFunction(() => /имя пользователя уже занято/i.test(document.querySelector("[data-acc-msg]").textContent));
+    await p.fill(`${f} [name=username]`, "Yaroslav_M");
+    await p.selectOption(`${f} [name=role]`, "admin");
+    await p.fill(`${f} [name=note]`, "по телефону, группа 7");
+    await p.click(`${f} gc-button[type=submit]`);
+    await p.waitForFunction(() => /yaroslav@example.org/.test(document.querySelector("[data-adm-invites]").textContent));
+    const inv = await p.evaluate(() => JSON.parse(localStorage.getItem("fake-supabase-db")).invites);
+    assert.strictEqual(inv.length, 1);
+    assert.strictEqual(inv[0].email, "yaroslav@example.org");
+    assert.strictEqual(inv[0].username, "yaroslav_m", "the name is stored in lower case");
+    assert.strictEqual(inv[0].role, "admin");
+    assert.strictEqual(inv[0].created_by, "u-boss");
+    assert.strictEqual(await p.inputValue(`${f} [name=email]`), "", "the form is cleared after a row is written");
+    // an admin reads the roster but cannot write one
+    await p.goto(`${BASE}/pages/account.html`, { waitUntil: "networkidle" });
+    await p.click("[data-acc-logout]");
+    await p.waitForSelector('[data-acc="guest"]:not([hidden])');
+    await p.fill('[data-form="login"] [name=email]', "adam@example.org");
+    await p.fill('[data-form="login"] [name=password]', "adminpassword1");
+    await p.click('[data-form="login"] gc-button[type=submit]');
+    await p.waitForSelector("[data-acc-admin]:not([hidden])");
+    await p.goto(`${BASE}/pages/admin.html`, { waitUntil: "networkidle" });
+    await p.waitForSelector("[data-adm-rows] tr");
+    assert.strictEqual(await p.isVisible("[data-adm-invites-panel]"), false, "the panel is the superadmin's");
+    ok("superadmin: a user is added to the roster; a taken name or address is refused; an admin cannot write one");
+  }
+
   // 9. phone width: no horizontal overflow
   for (const page of ["admin", "account"]) {
     await p.goto(`${BASE}/pages/${page}.html`, { waitUntil: "networkidle" });

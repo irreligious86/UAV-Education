@@ -1552,6 +1552,21 @@ def render_admin(model: dict) -> str:
         </form>
         <ul class="progress-labs" data-adm-cohorts></ul>
       </div>
+      <div class="gc-panel" data-adm-invites-panel hidden>
+        <p class="gc-label gc-muted">Добавить пользователя</p>
+        <p class="gc-muted">Сам аккаунт создаёт Auth: пароль хранится только там, а ключ, которым можно создать пользователя напрямую, лежит на сервере и в браузер не попадает. Поэтому здесь записывается, кого ждём: почта, имя, роль и группа. Дальше либо студент регистрируется сам на странице «Кабинет» — и получает из этой записи имя, роль и группу, — либо аккаунт создают на сервере командой <code>tools/vps/backend/add-user.sh</code>, и запись подхватится так же. Пароль задаёт сам студент: при регистрации или по ссылке «Забыли пароль».</p>
+        <form class="acc-form adm-invite" data-adm-invite-form>
+          <label>Почта <input type="email" name="email" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+          <label>Имя пользователя <input type="text" name="username" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" pattern="[A-Za-z0-9_]{3,32}" title="3–32 символа: латинские буквы, цифры и _">
+            <small class="gc-muted">можно оставить пустым — тогда имя выберет сам студент</small></label>
+          <label>Роль <select name="role"><option value="student">студент</option><option value="admin">админ</option></select></label>
+          <label>Группа <select name="cohort_id" data-adm-invite-cohort><option value="">без группы</option></select></label>
+          <label>Заметка <input type="text" name="note" maxlength="200" autocomplete="off">
+            <small class="gc-muted">для администрации, студент её не видит</small></label>
+          <gc-button type="submit" variant="secondary">Записать приглашение</gc-button>
+        </form>
+        <ul class="progress-labs" data-adm-invites></ul>
+      </div>
       <div class="gc-panel" data-adm-exams-panel>
         <p class="gc-label gc-muted">Экзамены</p>
         <p class="gc-muted">Банк вопросов — JSON: <code>{"title", "pass_pct", "questions_per_attempt", "time_limit_min", "attempts_allowed", "show_review", "questions": [{"q", "options", "answer", "explain"}]}</code>. Файл квиза модуля тоже подходит, но его ответы публичны — для настоящего экзамена готовь закрытый банк и не кладите его в репозиторий.</p>

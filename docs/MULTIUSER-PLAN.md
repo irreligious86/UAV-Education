@@ -376,3 +376,49 @@ more wins (`Math.max`).
 `sudev` (the user is in neither `adm` nor `systemd-journal`), so the server's own view of that attempt is not
 available. The fix above covers the only failure that reproduces from the markup; if a sign-up still fails after it,
 the next step is to add `sudev` to `systemd-journal` and read the attempt.
+
+## 16. Adding a user as the superadmin (7 December 2026)
+
+Alex: «еще понадобиться механизм добавления пользователя средствами суперадмина».
+
+**What cannot be done, and why.** An account lives in `auth.users`, which belongs to Auth: it hashes the password,
+keeps the identities and sends the mail. The only way to create one from outside a sign-up form is the admin API
+(`POST /auth/v1/admin/users`, `POST /auth/v1/invite`), and that needs a `service_role` token. That key is the whole
+database with the rules switched off, so it stays on the server (`/etc/uav-backend`, minted for 300 s by
+`jwt.py` when a script needs it) and never reaches a page. **The admin page therefore cannot create an account**, and
+no amount of UI changes that.
+
+**What is done instead.** The database holds the half that can live in it: `public.invites` (migration 0014) is the
+roster of people who are expected — the address, the name they should get, the role and the group. `handle_new_user`
+consumes the row when the account appears, whichever way it appeared:
+
+| Path | Who does it | Account created by | Password |
+|---|---|---|---|
+| the roster row alone | superadmin, on the admin page | the student, on `pages/account.html` | his own, at sign-up |
+| `add-user.sh --invite` | superadmin, on the server | Auth, which e-mails an invitation link | his own, after the link |
+| `add-user.sh --password` | superadmin, on the server | Auth, e-mail already confirmed | temporary, handed over in person |
+| `add-user.sh --row-only` | superadmin, on the server | the student, on `pages/account.html` | his own, at sign-up |
+
+- **The row:** `email` (lower case, the primary key), `username` (optional — empty means the student picks it; set
+  means the roster's name wins over the one he types), `role` (`student` or `admin`, never `superadmin`),
+  `cohort_id`, `note` for staff, and `created_by` / `used_at` / `used_by` written by the database.
+- **Checked while the form is open:** an address that already has an account and a name that is taken are refused
+  there and then, not at the student's sign-up.
+- **Rules:** staff read the roster (an admin running a group has to see who is expected), **the superadmin alone
+  writes it** — an invite carries a role, so whoever writes one can hand out `admin`. A used row is history: it
+  cannot be edited, only deleted.
+- **The audit log** gets the row when an invite hands out `admin`, with the superadmin who wrote the invite as the
+  actor: a role never appears without a name against it.
+- **An invitation link** signs the student in with no password of his own, so `account.js` reads `type=invite` from
+  the hash and shows the "new password" form (as it does for a recovery link).
+- **Migration 0014 applies itself** once `tools/vps/install-upkeep.sh` has run (it applies pending migrations after
+  every site update). Until then the admin panel is there but the table is not, and the page says so.
+
+**Tests:** `supabase/tests/test_invites.py` (12 cases: who may write, the checks, the consumed row, a deleted invite,
+a deleted group, a sign-up with no invite), `tests/e2e/accounts.e2e.js` case 14 (the panel, a refused address and
+name, an admin who may not write one).
+
+**Deliberately not built:** a page that creates the account itself. It would need either the service_role key in the
+browser (the whole database, in a page) or a new service on the VPS holding that key and trusting a JWT — a second
+backend to secure, for a button the superadmin presses a few times a term. The two paths above cover the cases
+without that risk, and `main`'s rule stays: no secret in the repository, no secret in a page.

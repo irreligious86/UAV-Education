@@ -193,6 +193,8 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
 
   // ------------------------------------------------------------------ state and events
   var st = { client: null, session: null, profile: null, recovery: false, sync: "idle", error: "" };
+  // read before supabase-js consumes the hash: an invite or a recovery link carries its type there
+  var INVITED = typeof location !== "undefined" && /[#&]type=(invite|recovery)\b/.test(location.hash || "");
   var listeners = [];
   function notify() { listeners.forEach(function (cb) { try { cb(snapshot()); } catch (e) { console.error(e); } }); renderNav(); }
   function snapshot() {
@@ -244,7 +246,9 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     if (/signups? not allowed|signup.*disabled/i.test(m)) return T("Регистрация новых аккаунтов пока закрыта.");
     if (/already registered|already exists/i.test(m)) return T("Эта почта уже зарегистрирована. Войди или восстанови пароль.");
     if (/email not confirmed/i.test(m)) return T("Почта не подтверждена: открой ссылку из письма.");
-    if (/database error saving new user|username/i.test(m)) return T("Имя пользователя занято или не подходит (3–32 символа: латинские буквы, цифры и _). Возьми другое.");
+    // narrow on purpose: a bare /username/ also swallowed the invite messages below ("this username is taken")
+    if (/database error saving new user|username must be|profiles_username/i.test(m))
+      return T("Имя пользователя занято или не подходит (3–32 символа: латинские буквы, цифры и _). Возьми другое.");
     if (/feedback rate limit/i.test(m)) return T("Слишком много сообщений: не больше 10 в час и 50 в сутки. Попробуй позже.");
     if (/user_notes limit reached/i.test(m)) return T("Достигнут предел: не больше 2000 заметок на аккаунт.");
     if (/user_bookmarks limit reached/i.test(m)) return T("Достигнут предел: не больше 1000 закладок на аккаунт.");
@@ -271,6 +275,15 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     if (/already submitted/i.test(m)) return T("Эта попытка уже сдана.");
     if (/already has attempts/i.test(m)) return T("По экзамену уже есть попытки: вопросы и сам экзамен менять нельзя, можно только снять с публикации.");
     if (/confirmed account/i.test(m)) return T("Нужен вход с подтверждённой почтой.");
+    // invites (migration 0014)
+    if (/this e-?mail already has an account/i.test(m)) return T("На эту почту уже есть аккаунт: приглашение не нужно, роль и группу меняй в таблице студентов.");
+    if (/this username is taken/i.test(m)) return T("Это имя пользователя уже занято.");
+    if (/this invite has been used/i.test(m)) return T("Этим приглашением уже воспользовались: менять его нельзя, можно только удалить запись.");
+    if (/invites_pkey|invites_username_key/i.test(m)) return T("Такое приглашение уже есть.");
+    if (/invites_email_check/i.test(m)) return T("Почта написана с ошибкой: нужен вид имя@домен, без пробелов и русских букв.");
+    if (/invites_note_check/i.test(m)) return T("Заметка: от 1 до 200 символов.");
+    if (/invites_role_check/i.test(m)) return T("Роль в приглашении: student или admin.");
+    if (/row-level security policy for table "invites"/i.test(m)) return T("Приглашения создаёт только суперадмин.");
     if (/cohorts_name_unique/i.test(m)) return T("Группа с таким названием уже есть.");
     if (/cohort_members_pkey/i.test(m)) return T("Студент уже в этой группе.");
     if (/cohorts_name_check/i.test(m)) return T("Название группы — от 2 до 100 символов.");
@@ -440,6 +453,9 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       st.client = c;
       c.auth.onAuthStateChange(function (event, session) {
         if (event === "PASSWORD_RECOVERY") st.recovery = true;
+        // an invite link (tools/vps/backend/add-user.sh --invite) signs the student in with no password of his own:
+        // supabase-js reports it as SIGNED_IN, so the type is read from the hash the page was opened with
+        if (event === "SIGNED_IN" && INVITED) st.recovery = true;
         // a logout of ours wipes everything; an expired or revoked session keeps what never reached the server
         if (event === "SIGNED_OUT") clearLocal(!st.leaving);
         setSession(session);
@@ -656,6 +672,25 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     removeFromCohort: function (cohortId, userId) {
       need(); return st.client.from("cohort_members").delete().eq("cohort_id", cohortId).eq("user_id", userId).then(check);
     },
+    // invites (docs/MULTIUSER-PLAN.md §16): how the superadmin adds a user. The account itself is created by Auth —
+    // the admin API that creates one needs the service_role key, which never reaches a page — so this writes down
+    // who may join and under what name, role and group, and the sign-up trigger consumes the row.
+    listInvites: function () {
+      need();
+      return st.client.from("invites").select("email,username,role,cohort_id,note,created_at,used_at,used_by")
+        .order("created_at", { ascending: false }).then(check).then(function (r) { return r || []; });
+    },
+    createInvite: function (inv) {
+      need();
+      var email = String((inv && inv.email) || "").trim().toLowerCase();
+      var username = String((inv && inv.username) || "").trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return Promise.reject(new Error(T("Почта написана с ошибкой: нужен вид имя@домен, без пробелов и русских букв.")));
+      if (username && !USERNAME_RE.test(username)) return Promise.reject(new Error(T("Имя пользователя: 3–32 символа, латинские буквы, цифры и _.")));
+      var row = { email: email, username: username || null, role: inv.role || "student",
+                  cohort_id: inv.cohort_id || null, note: String(inv.note || "").trim() || null };
+      return st.client.from("invites").insert(row).then(check);
+    },
+    deleteInvite: function (email) { need(); return st.client.from("invites").delete().eq("email", email).then(check); },
     setExamPublished: function (id, on) { need(); return st.client.from("exams").update({ published: !!on }).eq("id", id).then(check); },
     deleteExam: function (id) { need(); return st.client.from("exams").delete().eq("id", id).then(check); }
   };

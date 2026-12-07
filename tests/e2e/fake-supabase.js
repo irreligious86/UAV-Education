@@ -8,7 +8,7 @@
   var DBK = "fake-supabase-db", SK = "fake-supabase-session";
   function load() {
     var d = JSON.parse(localStorage.getItem(DBK) || '{"users":[],"progress":{},"audit":[]}');
-    d.exams = d.exams || []; d.cohorts = d.cohorts || []; d.cohort_members = d.cohort_members || []; d.exam_questions = d.exam_questions || []; d.exam_attempts = d.exam_attempts || [];
+    d.exams = d.exams || []; d.cohorts = d.cohorts || []; d.cohort_members = d.cohort_members || []; d.exam_questions = d.exam_questions || []; d.exam_attempts = d.exam_attempts || []; d.invites = d.invites || [];
     return d;
   }
   function save(db) { localStorage.setItem(DBK, JSON.stringify(db)); }
@@ -40,6 +40,7 @@
     if (table === "cohorts") return db.cohorts.filter(function (c) {
       return staff(u) || (u && db.cohort_members.some(function (m) { return m.cohort_id === c.id && m.user_id === u.id; })); });
     if (table === "cohort_members") return db.cohort_members.filter(function (m) { return staff(u) || (u && m.user_id === u.id); });
+    if (table === "invites") return staff(u) ? db.invites.slice() : [];       // migration 0014: staff read, superadmin writes
     if (table === "exams") return db.exams.filter(function (e) { return e.published || staff(u); });
     if (table === "exam_questions") return staff(u) ? db.exam_questions.slice() : [];
     if (table === "exam_results") return db.exam_attempts.filter(function (a) { return staff(u) || (u && a.user_id === u.id); }).map(function (a) {
@@ -109,6 +110,18 @@
             db.cohort_members.push(mm); made.push(mm);
           }
         }
+        if (table === "invites") {
+          if (!u || u.role !== "superadmin") return fail('new row violates row-level security policy for table "invites"');
+          for (var ii = 0; ii < rows.length; ii++) {
+            var iv = rows[ii], mail = String(iv.email || "");
+            if (db.users.some(function (x) { return String(x.email).toLowerCase() === mail; })) return fail("this e-mail already has an account");
+            if (iv.username && db.users.some(function (x) { return x.username === iv.username; })) return fail("this username is taken");
+            if (db.invites.some(function (x) { return x.email === mail; })) return fail('duplicate key value violates unique constraint "invites_pkey"');
+            var row = Object.assign({ username: null, role: "student", cohort_id: null, note: null, used_at: null, used_by: null },
+                                    iv, { created_by: u.id, created_at: new Date().toISOString() });
+            db.invites.push(row); made.push(row);
+          }
+        }
         if (table === "exams") rows.forEach(function (r) {
           var e = Object.assign({ id: "e-" + Math.random().toString(36).slice(2, 9), pass_pct: 80, questions_per_attempt: 10, time_limit_min: 20,
                                   attempts_allowed: 1, show_review: true, published: false, created_at: new Date().toISOString() }, r);
@@ -131,6 +144,11 @@
       }
       if (mode === "delete") {
         var did = (filters.filter(function (f) { return f[0] === "id"; })[0] || [])[1];
+        if (table === "invites") {
+          if (!u || u.role !== "superadmin") return ok(null);
+          var hitInv = function (r) { return filters.every(function (f) { return String(r[f[0]]) === String(f[1]); }); };
+          db.invites = db.invites.filter(function (r) { return !hitInv(r); }); save(db); return ok(null);
+        }
         if ((table === "cohorts" || table === "cohort_members") && staff(u)) {
           var hit = function (r) { return filters.every(function (f) { return String(r[f[0]]) === String(f[1]); }); };
           if (table === "cohorts") {

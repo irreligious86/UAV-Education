@@ -96,6 +96,23 @@ database superuser without a person in between, and the server does not wait for
 rule in `CONTRIBUTING.md`: run `supabase/tests` locally before a migration is pushed, never edit an
 applied migration.
 
+## Adding a user (docs/MULTIUSER-PLAN.md §16)
+
+The admin page writes down who is expected — address, name, role, group — and the sign-up trigger applies it. The
+account itself is created either by the student registering, or on the server:
+
+```bash
+sudo bash tools/vps/backend/add-user.sh --invite   --email student@example.org --username petro_k
+sudo bash tools/vps/backend/add-user.sh --password --email student@example.org --username petro_k --role admin
+sudo bash tools/vps/backend/add-user.sh --row-only --email student@example.org
+```
+
+`--invite` has Auth e-mail an invitation link and the student sets his own password (needs SMTP, step 6);
+`--password` creates the account with a password typed at the prompt, for a student who cannot receive mail;
+`--row-only` writes the roster row and nothing else. `--cohort <id>` puts him in a group (the admin page lists the
+ids), `--note` leaves a line for staff. Without arguments the script asks. The service_role token it needs is minted
+for 300 s from `/etc/uav-backend/secrets.env` and never leaves the server.
+
 ## Steps
 
 | # | Step | Who |
