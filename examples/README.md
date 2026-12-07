@@ -23,6 +23,7 @@ Each folder is self-contained; copy it out of this repository to begin a project
 | `vision-pipeline/` | Onboard vision end to end: synthetic flight video, detector → tracker → geo-referenced target with per-stage latency log, slice scoring, ArduCopter SITL follow with timeout/speed/fence interlocks | per-vision-pipeline |
 | `nav-vtrn/` | Vision-based terrain navigation: synthetic orthophoto, visual odometry vs map matching vs fused, closed loop GPS_INPUT into ArduCopter SITL | nav-vtrn |
 | `sitl-nav-labs/` | ArduCopter 4.7.2 SITL labs: Dijkstra object avoidance around an exclusion fence, ExternalNav fault injection (frozen pose, stopped feed, jump, frozen-pose detector), GNSS pre-arm thresholds; one runner keeps run folders and logs | ros2-nav, per-visual-nav, est-gnss |
+| `capstone/` | Templates for the end-to-end project (`cap-end-to-end`): requirements and tests in the columns `trace_lab.py` reads, bill of materials, power budget, wiring table, a filled test protocol, the report's skeleton, and `check_package.py`, which exits 1 on a hole in the traceability matrix | eng-systems, eng-method-101, des-sizing, el-power-design, cap-end-to-end |
 | `elrs-uid/` | ExpressLRS 4.1 binding phrase → UID → FHSS/CRC seeds, hop sequences per domain, Model Match outcomes, margin → range; standard library only, saved reference output | link-elrs |
 
 Goal: a simulation on screen in 15 minutes, not an afternoon of dependencies.

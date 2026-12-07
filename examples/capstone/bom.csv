@@ -1,0 +1,6 @@
+part,role,manufacturer,model,qty,unit_mass_g,unit_price,source,why,alternative_rejected
+motor,propulsion,T-Motor,F90 1300KV,4,98,34.0,shop link,thrust 1.9 kg per motor at 6S covers T/W 2.0 with the 1.2 kg payload,"2806.5 1300KV: 11 g lighter, 0.3 kg less thrust"
+propeller,propulsion,HQProp,7x4x3,4,6,2.5,shop link,operating point 60 % throttle in the sizing script,"7x3.5: 4 % less thrust at the same current"
+esc,propulsion,Hobbywing,XRotor 60A 4in1,1,48,62.0,shop link,60 A continuous against 42 A measured at punch,"45A: no margin at punch"
+battery,energy,Tattu,6S 6000 mAh 25C,1,790,95.0,shop link,22.8 min of hover with 20 % reserve in the energy budget,"6S 5000: 19.1 min, below R-MIS-01"
+fc,avionics,Matek,H743-SLIM,1,12,78.0,shop link,two UARTs free after the link and the GPS,"F405: not enough UARTs for the payload"

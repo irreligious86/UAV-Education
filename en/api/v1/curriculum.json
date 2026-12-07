@@ -6028,7 +6028,8 @@
             "bad": "The stages were walked separately: a decision at one stage is not reflected in the others",
             "good": "The change is traced along the chain: a motor 18 g heavier → mass +72 g → hover endurance −1.4 min → requirement REQ-07 moves to «not met» → the battery size is changed and stages 5 to 7 are recomputed"
           }
-        ]
+        ],
+        "templates": "examples/capstone"
       },
       "modules": []
     },

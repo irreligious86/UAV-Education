@@ -1,0 +1,5 @@
+branch,voltage_v,i_typ_a,i_peak_a,converter,converter_rating_a,wire_awg,length_m,drop_v,note
+main,22.2,35.0,80.0,-,-,12,0.30,0.38,measured 0.41 V at 78 A on the bench (T-07)
+5V,5.0,0.69,1.40,buck 88 %,3.0,20,0.25,0.04,FC + RX + GPS + LEDs
+12V,12.0,0.70,0.85,buck 90 %,2.0,22,0.35,0.06,VTX 800 mW + camera
+payload,12.0,1.10,2.40,buck 90 %,4.0,20,0.40,0.09,gimbal and its controller

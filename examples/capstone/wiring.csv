@@ -1,0 +1,8 @@
+from,from_pin,to,to_pin,signal,protocol,voltage_v,wire_awg_or_colour,note
+FC,UART2 TX,ELRS RX,RX,control link,CRSF 420 kbaud,3.3,white,inverted on F4 boards only
+FC,UART2 RX,ELRS RX,TX,control link telemetry,CRSF,3.3,yellow,
+FC,UART4 TX/RX,GPS,RX/TX,position,UBX 115200,3.3,green/blue,compass on I2C below
+FC,I2C SCL/SDA,GPS compass,SCL/SDA,heading,I2C 400 kHz,3.3,brown/orange,4.7 k pull-ups on the FC
+FC,5V pad,ELRS RX,VCC,power,-,5.0,red,from the 3 A buck
+ESC,signal 1..4,FC motor 1..4,M1..M4,motor command,DShot600,3.3,per motor,order checked without propellers
+battery,XT60 +,PDB,VBAT,main power,-,22.2,12 AWG,fuse 60 A in the test harness only

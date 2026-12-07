@@ -963,6 +963,15 @@ def render_capstone(g: dict, model: dict) -> str:
         + f'</td><td>{esc(st["artifact"])}</td></tr>'
         for st in c.get("stages", [])
     )
+    templates_html = (
+        f'<div class="gc-callout" data-state="info"><strong>{_("Шаблоны.")}</strong> '
+        f'{_("Шесть файлов и скрипт проверки лежат в репозитории: ")}'
+        f'<a href="{REPO_URL}/tree/main/{esc(c["templates"])}"><code>{esc(c["templates"])}</code></a>. '
+        f'{_("Колонки таблиц — те же, что читают скрипты уроков, поэтому матрица прослеживаемости проверяется тем же кодом. ")}'
+        f'<code>python3 check_package.py</code>{_(" завершается с кодом 1, если в матрице дыра, у детали нет отвергнутой альтернативы или преобразователь слабее 1.5 × пик.")}'
+        f'</div>'
+        if c.get("templates") else ""
+    )
     stages_html = (
         f'<h2>{_("Этапы и артефакты")}</h2>'
         f'<p class="gc-muted">{_("Этап закончен, когда есть артефакт, а не когда «сделано». Колонка «Где в курсе» — это модуль, который учит именно этому этапу: проект не повторяет его, а пользуется им.")}</p>'
@@ -981,6 +990,7 @@ def render_capstone(g: dict, model: dict) -> str:
         <h2>{_("Критерии готовности")}</h2>
         <p class="gc-muted">{_("Проверяешь себя сам: проект готов, когда каждый пункт выполнен и ты можешь это показать числом, логом или тестом. Отмечай по мере готовности:")}</p>
         <ul class="gc-checklist">{crit}</ul>
+        {templates_html}
         {stages_html}
         {rubric_html}
         {project_alternatives(g, model, base)}

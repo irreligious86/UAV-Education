@@ -1,0 +1,7 @@
+id,text,method,source,test
+R-MIS-01,The vehicle shall carry a 1.2 kg payload for at least 22 min of hover at 20 C,A;T,statement of work,T-04
+R-MIS-02,The control link shall keep at least 12 dB of margin at 3 km,A,statement of work,T-11
+R-SAF-01,When the RC signal is lost for more than 1 s the vehicle shall switch to RTL,T,FMEA F-07,T-02
+R-PWR-01,The 5 V branch shall stay within 4.85 to 5.25 V at a peak load of 1.4 A,T,power budget,T-06
+R-PWR-02,The main lead shall drop no more than 0.45 V at 80 A,A;T,power budget,T-07
+R-STR-01,The frame shall survive a 0.5 m drop on grass with no crack visible under 10x magnification,T,operations,T-09

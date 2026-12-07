@@ -44,11 +44,29 @@ difference between an engineering folder and a photo album.
 
 | Slot | What |
 |---|---|
-| 59 | six templates in `examples/capstone/`: requirements (the `trace_lab.py` columns), bill of materials, power budget (the `power_lab.py` branch table), wiring table, test protocol, technical report |
+| 59 | **done**: `examples/capstone/` — requirements and tests in the `trace_lab.py` columns, bill of materials, power budget in the `power_lab.py` branch shape, wiring table, a filled test protocol, the report's skeleton, and `check_package.py` |
 | 60 | the worked example, part 1: requirements, architecture, component choice around the `des-sizing` vehicle |
 | 61 | the worked example, part 2: three filled bench protocols, the filled compliance matrix, the project page |
 | 62 | an independent check of every number in the worked example |
 | 63 | the `eng-docs` module, which stage 8 and the schematic templates point at |
+
+## The templates (slot 59)
+
+`examples/capstone/` holds the six files the capstone asks for and a checker. The example rows are the 7″ 6S quad
+with a 1.2 kg payload that `des-sizing` converges on, so slots 60 and 61 fill in the same vehicle rather than a
+second one.
+
+The columns are not decoration. `requirements.csv` and `tests.csv` carry exactly the columns of `trace_lab.py`
+(`id,text,method,source,test` and `id,stage,result,date`), so the script the student already ran in `eng-systems`
+reads his own project unchanged; `power-budget.csv` follows the branch table of `power_lab.py`.
+`tests/py/test_capstone_templates.py` asserts that those two header lines still match the lesson, so the templates
+cannot drift away from the scripts.
+
+`check_package.py` exits 1 and names what is wrong: a requirement with no test or pointing at a test that does not
+exist, a test nobody requires, a requirement with no number or with a vague word (the INCOSE R7 list of
+`trace_lab.py`), a result with no date, a part with no reason or no rejected alternative, a converter rated below
+1.5 × peak, a wiring line with no protocol. It is the mechanical half of the capstone's "no empty cells in the
+matrix" criterion; the half that needs a human is whether the test actually tests the requirement.
 
 ## Honest limits
 
