@@ -135,6 +135,7 @@ Measured by `scripts/check_en_style.py`, which leaves the rows above out of the 
 | 1 | f-esc-firmware, f-safety, f-power, diag-troubleshooting, f-starter-kit, ops-applications | 384 | 841 → 114 (whole section 42.7 → 24.6 per 100 lines) |
 | 2 | f-regulations, eng-method-101, ops-pilot-training, f-motors-esc, ops-field, f-aero-props | 229 | 494 → 89; countable 414 → 9 (section 24.6 → 14.5) |
 | 3 | f-physics, f-components-choice, f-fc-sensors, f-electricity-101, f-micro-whoop, f-remote-id-security | 188 | 380 → 33; countable 349 → 2 (section 14.5 → 5.9) |
+| 4 | f-frame-mech, ops-maintenance, ops-case-studies, f-mechanics, ops-weather | 124 | 251 → 37; section 5.9 → **0.6**, the level of a finished section |
 
 Also found by part 1, and not fixed there because none of it is a style question:
 
