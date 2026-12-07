@@ -1,4 +1,6 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-07T10:23:29+00:00,53b995a3,fix,,NEXT-STEPS: correct two log times,0,0,0,0,0,0,0,
+2026-12-07T10:23:22+00:00,893b65ab,fix,,"Register A-093 (measure specs) and A-094 (exam option order), both fixed in c95bcf7",0,0,0,0,0,0,0,
 2026-12-07T10:22:43+00:00,c95bcf7f,i18n,,"Slot 55: independent check of week 2; exam options shuffled, measure-spec limits fixed",0,0,0,0,0,0,0,
 2026-12-07T10:16:38+00:00,ebe2b8aa,i18n,,Slot 54 part 3: English style pass for the last five INAV lessons; slot 54 done,0,0,0,0,0,0,0,
 2026-12-07T10:10:16+00:00,08a49fed,i18n,,"Slot 54 part 2: English style pass for inav-mixer-vtol, inav-mc-tuning, inav-sensors-extra, inav-cli-backup, inav-osd-hd",0,0,0,0,0,0,0,

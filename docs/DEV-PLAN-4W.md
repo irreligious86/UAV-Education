@@ -205,7 +205,7 @@ Slots 29–56, 10 Dec 19:20 to 17 Dec 13:20 UTC.
 | 53 | Wed 16 Dec 19:20 | [x] | English style pass, Betaflight (23 modules): copular dashes and calques from Russian. No change of facts. Done 7 Dec: `docs/EN-STYLE.md`, `scripts/en_style_guard.py`, 1094 lines in 23 lessons. |
 | 54 | Thu 17 Dec 01:20 | [x] | English style pass, INAV (16 modules). Done 7 Dec: 793 lines in 16 lessons, guard and publish green after each of 3 batches. |
 | 55 | Thu 17 Dec 07:20 | [x] | Independent check of week 2 content (quiz validity, answer balance, English/Russian parity); fix findings. Done 7 Dec: `docs/audit/reviews/2026-12-07-week-2-independent-check.md`; exam options now shuffled, measure-spec limits fixed; two follow-up steps queued. |
-| 56 | Thu 17 Dec 13:20 | [ ] | Week 2 report: `docs/reports/week-2.md` and a summary to Alex. |
+| 56 | Thu 17 Dec 13:20 | [x] | Week 2 report: `docs/reports/week-2.md` and a summary to Alex. Done 7 Dec. |
 
 ## Week 3 — Stage 3: engineering practice
 
