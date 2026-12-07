@@ -30,7 +30,7 @@ source_hash: a16d675ff15c
 ---
 
 ## summary
-The overview of the four digital video families is in `link-digital-video`, and the analog VTX tables are in `link-vtx`. This module covers how to connect a specific air unit to a Betaflight 2025.12 flight controller so that it does not burn out, the OSD appears in the goggles, and recording and power are set up. For DJI (O3, O4, the old Air Unit and Vista), Walksnail Avatar and HDZero: power, wiring, the port mask, `osd_displayport_device`, `vcd_video_system`, the canvas, fonts and the boot logo (analog and HD), the goggles side, the power-up order, heat, recording, power, latency and the equivalents in INAV and ArduPilot. The lab is a Python calculator following the firmware logic (port masks, the `isSerialConfigValid()` check, moving OSD elements between canvases per `osd.h`), then the bench: continuity checks, a fan, the link, OSD, recording.
+The overview of the four digital video families is in `link-digital-video`, and the analog VTX tables are in `link-vtx`. This module covers how to connect a specific air unit to a Betaflight 2025.12 flight controller so that it does not burn out, the OSD appears in the goggles, and recording and power are set up. For DJI (O3, O4, the old Air Unit and Vista), Walksnail Avatar and HDZero it covers power, wiring, the port mask, `osd_displayport_device`, `vcd_video_system`, the canvas, fonts and the boot logo (analog and HD), the goggles side, the power-up order, heat, recording, power, latency and the equivalents in INAV and ArduPilot. The lab is a Python calculator following the firmware logic (port masks, the `isSerialConfigValid()` check, moving OSD elements between canvases per `osd.h`), then the bench: continuity checks, a fan, the link, OSD, recording.
 
 ## theory
 ### Who does what
@@ -52,7 +52,7 @@ The figures are taken from the manufacturers' documentation (links in the refere
 | HDZero Freestyle V2 | 7–25 V, 6–15 W | a BEC is recommended | yellow RX → TX, white TX → RX | no | the same |
 
 The rules that follow from the table:
-- Do not power an air unit with an upper limit of 13 V directly from 4S: a charged 3S LiHV is 13.05 V, a 4S is 16.8 V. HDZero says explicitly that, except for the Freestyle of the second batch and newer, their VTXs are not rated for 6S VBAT, and recommends a BEC: it suppresses the voltage spikes that kill VTXs. The “10V/12V HD” pad on a flight controller usually suits any air unit in the table, but its current has to be checked against the 13.5 W of the O4 Pro and the 15 W of the Freestyle V2. The calculation of the branch is in `el-power-design`.
+- Do not power an air unit with an upper limit of 13 V directly from 4S: a charged 3S LiHV is 13.05 V, and a 4S is 16.8 V. HDZero says explicitly that, except for the Freestyle of the second batch and newer, their VTXs are not rated for 6S VBAT, and recommends a BEC: it suppresses the voltage spikes that kill VTXs. The “10V/12V HD” pad on a flight controller usually suits any air unit in the table, but its current has to be checked against the 13.5 W of the O4 Pro and the 15 W of the Freestyle V2. The calculation of the branch is in `el-power-design`.
 - TX↔RX are always crossed over, 3.3 V logic. DJI has two ground wires: power and signal. Both go to the flight controller.
 - Only DJI has control from the goggles. The yellow S.Bus wire is connected to the flight controller's S.Bus pad, `serialrx_provider = SBUS`, and on an F4 it must be the pad with an inverter (`bf-ports`). If control goes over ELRS, the yellow wire is not connected, and the receiver goes on its own UART with CRSF.
 - SoftSerial is no good for DisplayPort: HDZero forbids it outright, and Betaflight strips MSP off SoftSerial ports when validating the config (see below).
@@ -60,7 +60,7 @@ The rules that follow from the table:
 {{diagram:bf-hd-wiring|A worked example: ELRS on UART1, the air unit on UART4 with the mask 131073 = MSP + VTX_MSP; the air unit is powered per its specification — from VBAT or from a BEC only.}}
 
 ### The Betaflight side: the port mask
-The Ports tab stores for each port a line `serial <id> <mask> <msp_baud> <gps_baud> <telemetry_baud> <blackbox_baud>` (`id`: 0 = UART1 … 9 = UART10, 20 = USB VCP, 30/31 = SoftSerial, 40 = LPUART1). The mask is the sum of the `serialPortFunction_e` bits from `io/serial.h`. Four bits matter for video: MSP = 1, VTX SmartAudio = 2048, VTX Tramp = 8192, **VTX_MSP = 131072** (`1 << 17`). The Peripherals item “VTX (MSP + Displayport)” together with MSP enabled gives the mask **131073**. The value 131072 from the course audit is confirmed by the source (4.5 and 2025.12), but it is the single VTX_MSP bit. The port must have 131073.
+For each port the Ports tab stores a line `serial <id> <mask> <msp_baud> <gps_baud> <telemetry_baud> <blackbox_baud>` (`id`: 0 = UART1 … 9 = UART10, 20 = USB VCP, 30/31 = SoftSerial, 40 = LPUART1). The mask is the sum of the `serialPortFunction_e` bits from `io/serial.h`. Four bits matter for video: MSP = 1, VTX SmartAudio = 2048, VTX Tramp = 8192, **VTX_MSP = 131072** (`1 << 17`). The Peripherals item “VTX (MSP + Displayport)” together with MSP enabled gives the mask **131073**. The value 131072 from the course audit is confirmed by the source (4.5 and 2025.12), but it is the single VTX_MSP bit. The port must have 131073.
 
 What the firmware does with the mask at boot (`io/serial.c`, `config/config.c`; the logic is the same in 4.5 and 2025.12):
 1. `isSerialConfigValid()`: VTX_MSP alone is not allowed, only together with MSP or Serial RX. MSP can be on no more than 3 ports, and MSP is mandatory on VCP. MSP and Serial RX on SoftSerial are silently removed. On any violation the **whole** port config is reset to the board defaults, and the receiver “disappears” together with the OSD.
@@ -73,7 +73,7 @@ What the firmware does with the mask at boot (`io/serial.c`, `config/config.c`; 
 - The defaults depend on the Cloud Build options. If the build has “OSD (HD)” (`USE_OSD_HD`), then `vcd_video_system = HD`, `osd_displayport_device = MSP`, and the canvas is 53×20 (`OSD_HD_COLS/ROWS` in `osd.h`). With only “OSD (SD)” you get `AUTO` and 30×16. In a build without the HD option HD cannot be enabled: `displayport_msp.c` rolls `HD` back to `AUTO`. If the build has both options, the default is HD, and for an analog camera you have to set `PAL`/`NTSC`/`AUTO` by hand.
 - The canvas is reported by the goggles. When the air unit sends `MSP_SET_OSD_CANVAS`, the flight controller writes `osd_canvas_width/height`. If it was not in HD/MSP before that, it switches by itself, saves the config and **reboots**. One extra reboot on the first connection is normal. The HDZero VTX firmware sends Betaflight the `HD_5018` mode, that is 50×18. For DJI and Walksnail the default 53×20 remains; check the real size with `get osd_canvas` after the link is up.
 - An element's position is 16 bits (`osd.h`): x is bits 0–4 plus bit 10 (x up to 63), y is bits 5–9, OSD profiles 1–3 are bits 11–13, the type is bits 14–15. `OSD_POS(x,y) = (x & 31) | ((x << 5) & 0x400) | ((y & 31) << 5)`. At startup `osdInit()` clamps elements that fall outside the canvas to the last column or row. It does not move anything proportionally, so neighboring elements can land on top of each other (step 3 of the practice).
-- Fonts: `displayport_msp_fonts`: four font page numbers for the severity levels (normal, info, warning, critical), `0,1,2,3` by default. This is how the firmware (4.5 and 2025.12) colors warnings if the goggles have the four-page color Betaflight font. With a single-page font some elements will disappear; then use `set displayport_msp_fonts = 0,0,0,0` (the msp-osd documentation). In 4.3 this was `displayport_msp_attrs`.
+- Fonts: `displayport_msp_fonts` holds four font page numbers for the severity levels (normal, info, warning, critical), `0,1,2,3` by default. This is how the firmware (4.5 and 2025.12) colors warnings if the goggles have the four-page color Betaflight font. With a single-page font some elements will disappear; then use `set displayport_msp_fonts = 0,0,0,0` (the msp-osd documentation). In 4.3 this was `displayport_msp_attrs`.
 - `displayport_msp_col_adjust/row_adjust` work only in the SD mode of the MSP display; with `HD` they are not read.
 
 {{lesson:bf-modes-osd|How to place the elements and build the OSD profiles “full / race / recording”: the `osd_*_pos` bits, the warning and statistics masks, switching with a switch.}}
@@ -139,7 +139,7 @@ EIRP per the specifications. DJI O3/O4 Pro: FCC < 33 dBm (≈ 2 W), CE < 14 dBm 
 
 Which INAV 9.1 value (the same in 8.0.1) to set for each system: HDZero: HDZERO (50×18); Walksnail: AVATAR (53×20); DJI O4 and goggles with the INAV font: DJI_NATIVE (53×20, OSD type “INAV” in the goggles); DJI O3 on stock firmware: BFHDCOMPAT (53×20, the Betaflight font, some icons shown as “?”); Air Unit/Vista under WTFOS: DJIWTF (60×22); old DJI without WTFOS: BF43COMPAT (30×16).
 
-The bit numbers in the masks differ between firmwares: 131072 in INAV is `FUNCTION_VTX_FFPV`. `serial` lines are not copied between firmwares.
+The bit numbers in the masks differ between firmwares: 131072 in INAV is `FUNCTION_VTX_FFPV`. Do not copy `serial` lines between firmwares.
 
 ### How 4.5 differs and what comes next
 The names and ranges of all the variables in the reference are the same in 4.5 and 2025.12. In 2025.12 `diff` writes ports by name (`serial UART4 131073 …`; in 4.5 by number, `serial 3 131073 …`, and 2025.12 accepts such lines), the `FUNCTION_GIMBAL` = 262144 bit was added, and the OSD type (analog or HD) is a separate Cloud Build option: without `USE_OSD_HD` in the build DisplayPort will not work with any mask. In the 2026.12 development branch ports are assigned with `*_uart` variables (`msp_uart_2 = UART4`). That is not a release yet.
@@ -285,8 +285,8 @@ E HD on UART4 at 230400 [CRSF]: VALID; DisplayPort on UART4
 What follows from this:
 - B is the mask 131072, taken from the bit table without MSP. The firmware will reset **all** the ports, and the receiver will disappear together with the OSD. This is the nastiest error: from the outside it looks like “the settings got wiped”.
 - C is a stock old DJI (Vista/Air Unit): the port is MSP only, and DJI draws the OSD itself. For the O3/O4 and WTFOS the same config means “there is video but no OSD”.
-- E: the config will load, but the Race V3 works only at 115200. The other HDZero units cycle through 115200/230400 themselves, and DJI and Walksnail, per the documentation, expect 115200.
-- D: MSP on VCP, UART1, UART2 and UART4: a fourth port with MSP is not allowed.
+- In E the config will load, but the Race V3 works only at 115200. The other HDZero units cycle through 115200/230400 themselves, and DJI and Walksnail, per the documentation, expect 115200.
+- D has MSP on VCP, UART1, UART2 and UART4: a fourth port with MSP is not allowed.
 
 ### Step 3. The canvas: from analog to HD and between systems
 The second part of the file moves a layout of elements. The functions `osd_pos`/`osd_xy` are the macros `OSD_POS`/`OSD_X`/`OSD_Y`. `fw_clamp` repeats what `osdInit()` does. `edge_map` is the calculator's own rule; the firmware does not have it: elements in the outer quarters keep their distance to their edge, and the central half shifts together with the center.
@@ -411,7 +411,7 @@ set osd_tim_2_pos = 3662
 set osd_warnings_pos = 2452
 ```
 
-A check by hand: LQ at the point (46, 1) gives 46 & 31 = 14, bit 5 of x = 1 → 1024, y = 1 → 32, profile 1 → 2048. The sum is 3118, which matches. The conclusions:
+A check by hand: LQ at the point (46, 1) gives 46 & 31 = 14, bit 5 of x = 1 → 1024, y = 1 → 32, profile 1 → 2048. The sum is 3118, which matches. Conclusions:
 1. When moving from analog to HD the firmware clamps nothing: 30×16 fits entirely within 53×20, but the whole layout stays in the top left corner. You have to rearrange the elements yourself, from the table or in the OSD tab.
 2. A layout made for 53×20 and loaded onto an HDZero at 50×18 breaks: `osdInit()` clamps the voltage (1,18) to row 17, and it lands on mAh (1,17). Each system needs its own layout. Keep it in a separate `diff`; OSD profiles are no good for this: they share one canvas.
 3. The same HD config on analog: LQ and the timer are clamped to column 29, and the text is cut off by the right edge.
@@ -431,14 +431,14 @@ On 4.5 the first line is written with the port number: `serial 3 131073 115200 5
 
 ### Moving to real hardware
 Propellers are off in all steps. Flying is needed only in step 6.
-1. **Continuity checks before power.** A multimeter: + and − of the air unit's power wire must show no short. The voltage on the pad the air unit connects to is measured with power from the battery through a smoke stopper, but **with the air unit disconnected**. The value must fall within the range from the table: for example, a 9–12 V BEC for the O4 and Race V3, but not 4S VBAT. Check continuity from air unit TX → flight controller RX and the other way around, and the grounds to GND.
+1. **Continuity checks before power.** With a multimeter: + and − of the air unit's power wire must show no short. The voltage on the pad the air unit connects to is measured with power from the battery through a smoke stopper, but **with the air unit disconnected**. The value must fall within the range from the table: for example, a 9–12 V BEC for the O4 and Race V3, but not 4S VBAT. Check continuity from air unit TX → flight controller RX and the other way around, and the grounds to GND.
 2. **The bench with airflow.** The antenna is connected, and a fan is pointed at the air unit. The order: goggles → battery → USB. If the air unit heats up so much that the protection triggered (LED, a warning in the goggles), stop the bench session. The time until the O4 trips without airflow is 2.5 min, and it must not be exceeded.
-3. **The first link and the OSD.** Linking per the system's manual. After boot: `status` shows `OSD: MSP (… x …)`, `get osd_canvas` gives the size from the goggles (HDZero 50×18). On HDZero the blue LED blinked 3 times. The voltage, LQ and mode are visible in the goggles. Arming without propellers checks that the warnings (`ARMING_DISABLED`) are drawn, and that on HDZero/an MSP VTX the power leaves LP.
+3. **The first link and the OSD.** Link per the system's manual. After boot: `status` shows `OSD: MSP (… x …)`, `get osd_canvas` gives the size from the goggles (HDZero 50×18). On HDZero the blue LED blinked 3 times. The voltage, LQ and mode are visible in the goggles. Arming without propellers checks that the warnings (`ARMING_DISABLED`) are drawn, and that on HDZero/an MSP VTX the power leaves LP.
 4. **Power.** In CE mode set 25 mW. On HDZero check the Video Transmitter tab: type MSP, power from the table.
-5. **Recording.** 60 s of recording on the bench. The file opens on a PC, and the OSD (if it is recorded) and the time are visible in it. Note where the recording goes: the air unit or the goggles.
+5. **Recording.** Record 60 s on the bench. The file opens on a PC, and the OSD (if it is recorded) and the time are visible in it. Note where the recording goes: the air unit or the goggles.
 6. **Flight.** Open area, nobody within 15 m; on any abort sign land and disarm. A 60 s hover, then a circuit of 2–3 minutes. The OSD warnings are visible, and recording started by itself (`Auto Record on Takeoff` on DJI). Latency is measured by the method from `link-digital-video`.
 
-Abort: a smell, the overheat protection blinking, the receiver disappearing after saving Ports (a sign of a config reset), the OSD blinking or disappearing in flight.
+Abort on: a smell, the overheat protection blinking, the receiver disappearing after saving Ports (a sign of a config reset), the OSD blinking or disappearing in flight.
 
 Self-check: the lab is complete when:
 - **Calculation (without hardware)**: `hd_osd_calc.py` has been run against the `serial.h` of the 4.5 branch (the line `17 bits OK`; for 2025.12 note in your notes that the GIMBAL bit was added). For your own aircraft your notes contain the `serial` line and the decomposition of the mask (the sum of the bits equals the mask, as 131073 = MSP + VTX_MSP), the `validate()` verdict (VALID, DisplayPort on the right UART), a table of `set osd_*_pos` for the canvas of your system in which at least one position is recalculated by hand following the LQ check (46, 1) → 3118, and the list of elements that `osdInit()` would clamp on another canvas, matching part 4 of the script output on your layout.
@@ -454,29 +454,29 @@ Self-check: the lab is complete when:
   - What to do: `serial` → the mask 131073 on the air unit's UART, `get vcd_video_system`, `feature OSD`, continuity checks; the decision tree is below.
 - **Symptom:** after saving Ports the receiver disappeared, and the ports went back to defaults
   - Possible cause: VTX_MSP without MSP or a fourth port with MSP, and `isSerialConfigValid()` reset the whole port config.
-  - What to do: `validate()` from the practice, then fix the mask and check the number of ports with MSP (≤ 3).
+  - What to do: run `validate()` from the practice, then fix the mask and check the number of ports with MSP (≤ 3).
 - **Symptom:** `set displayport_msp_serial = 3` → `INVALID NAME`
   - Possible cause: the variable was removed in 4.4, and the instructions were written for 4.3.
   - What to do: nothing needs to be entered; the port is determined by the mask 131073.
 - **Symptom:** the OSD has moved into the top left corner, or elements overlap each other
   - Possible cause: a layout from SD (30×16) or from another HD canvas; `osdInit()` only clamps to the edge.
-  - What to do: a layout for your own canvas (`get osd_canvas`), a separate `diff` per system.
+  - What to do: make a layout for your own canvas (`get osd_canvas`) and keep a separate `diff` per system.
   - Consequences: voltage covered by mAh cannot be seen in flight.
 - **Symptom:** some OSD elements or warnings are not drawn, the rest are in place
   - Possible cause: `displayport_msp_fonts = 0,1,2,3` with a single-page font in the goggles.
-  - What to do: the color Betaflight font in the goggles, or `set displayport_msp_fonts = 0,0,0,0`.
+  - What to do: install the color Betaflight font in the goggles, or `set displayport_msp_fonts = 0,0,0,0`.
 - **Symptom:** on the first connection of the goggles the flight controller rebooted by itself
   - Possible cause: the goggles sent `MSP_SET_OSD_CANVAS` while the FC was not in HD/MSP, so the firmware switched, saved and rebooted.
   - What to do: nothing, this is normal; check that `get vcd_video_system` = HD.
 - **Symptom:** the air unit shuts down or the recording is cut off on the bench
   - Possible cause: overheating without airflow; for the O4 a cold start without airflow is about 2.5 min.
-  - What to do: a fan, do not keep it powered on the ground; on HDZero, 0MW instead of P1MW.
+  - What to do: use a fan, do not keep it powered on the ground; on HDZero, use 0MW instead of P1MW.
 - **Symptom:** the HDZero VTX did not boot (no blue LED) with USB connected
   - Possible cause: the battery was connected to a flight controller already connected to a PC.
   - What to do: first the battery, then USB; VTX power within the specification.
 - **Symptom:** the DJI radio is linked, but the bars in Receiver do not move
   - Possible cause: the yellow S.Bus wire is not on the S.Bus pad (an F4 without an inverter), `serialrx_provider` is not SBUS.
-  - What to do: the S.Bus pad, Serial RX on that UART, `serialrx_provider = SBUS` (`bf-ports`).
+  - What to do: use the S.Bus pad, set Serial RX on that UART and `serialrx_provider = SBUS` (`bf-ports`).
 - **Symptom:** your own logo is gone, and the standard one is back at power-up (analog)
   - Possible cause: another font was uploaded: “Upload Font” rewrites all 256 characters, including 160–255 with the logo.
   - What to do: select the font, substitute the 288 × 72 picture again, Upload Font; keep your own `.mcm` with the logo.
@@ -529,4 +529,4 @@ Self-check: the lab is complete when:
 - Caddx Vista unit specifications (retailer listing) | https://www.getfpv.com/caddx-vista-unit-for-dji-digital-hd-fpv-no-camera.html | secondary | B
 
 ## notes
-The Betaflight names, defaults and ranges are from the 4.5-maintenance source (code = 4.5.5), checked against the 2025.12.5 settings table (no differences in the variables of the reference); the masks were verified by a program against `serial.h`, the positions against `osd.h`. Power, transmit power and latency are the manufacturers' claims; the HDZero latency is an estimate from the Divimath model. The logo and fonts: firmware, `osd/osd.c`, `drivers/max7456.c`, `io/displayport_msp.c` (4.5.3 and 2025.12.5), the app, Configurator 10.10.0 (`LogoManager.js`, `tabs/osd.js`). Not verified: how to change the font and the logo on the HD goggles side. Not verified: the canvas reported by DJI O3/O4 and Walksnail (read `get osd_canvas`); an MSP VTX on DJI and Walksnail; the DJI firmware version that gave the old goggles Canvas mode. The order “goggles → aircraft” is practice, not a manufacturer requirement.
+The Betaflight names, defaults and ranges are from the 4.5-maintenance source (code = 4.5.5), checked against the 2025.12.5 settings table (no differences in the variables of the reference); the masks were verified by a program against `serial.h`, the positions against `osd.h`. Power, transmit power and latency are the manufacturers' claims; the HDZero latency is an estimate from the Divimath model. The logo and fonts: for the firmware, `osd/osd.c`, `drivers/max7456.c`, `io/displayport_msp.c` (4.5.3 and 2025.12.5); for the app, Configurator 10.10.0 (`LogoManager.js`, `tabs/osd.js`). Not verified: how to change the font and the logo on the HD goggles side. Not verified: the canvas reported by DJI O3/O4 and Walksnail (read `get osd_canvas`); an MSP VTX on DJI and Walksnail; the DJI firmware version that gave the old goggles Canvas mode. The order “goggles → aircraft” is practice, not a manufacturer requirement.

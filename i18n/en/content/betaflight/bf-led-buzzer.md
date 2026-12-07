@@ -35,7 +35,7 @@ A WS2812/SK6812 strip, the beeper and the DShot beacon (“the motors beep”) s
 ### The strip hardware
 The WS2812 (WS2811, SK6812) is an LED with a built-in driver and three wires: **5 V, GND, DIN**. The LED pad on the board → `DIN` of the first one, `DOUT` → `DIN` of the next; the number = the order along the wire, from zero. Two strips in parallel from one `DIN` show the same thing.
 
-- **Current (a course guideline).** Up to 60 mA per LED at full white (≈ 20 mA per channel at a value of 255), 20 mA on average (Adafruit's rule of thumb). The Betaflight documentation: a NeoPixel Jewel 7 in white ≈ 350 mA. The estimate: I ≈ N · 3 · 20 mA · V / 255, where V = 255 · `ledstrip_brightness` / 100 (integer math, as in the firmware); in Python, `n*3*20*(255*b//100)/255`. 16 white LEDs at 100 % draw 960 mA, 32 draw 1.92 A, almost 10 W.
+- **Current (a course guideline).** Up to 60 mA per LED at full white (≈ 20 mA per channel at a value of 255), 20 mA on average (Adafruit's rule of thumb). The Betaflight documentation: a NeoPixel Jewel 7 in white draws ≈ 350 mA. The estimate: I ≈ N · 3 · 20 mA · V / 255, where V = 255 · `ledstrip_brightness` / 100 (integer math, as in the firmware); in Python, `n*3*20*(255*b//100)/255`. 16 white LEDs at 100 % draw 960 mA, 32 draw 1.92 A, almost 10 W.
 - **The BEC check (a course guideline).** Margin = I_BEC − I_other − I_strip, and it must be no less than 20 % of (I_BEC − I_other). Example: a 2 A BEC, the receiver, camera and GPS at 0.9 A, 16 white LEDs at 0.96 A → a margin of +140 mA against the required 220 mA → the strip goes on a separate BEC. The 4 Hz failsafe blinking with a 50 % duty cycle gives half on average, but the peak is the full current.
 - **Why not from the board's 5 V.** The flight controller's BEC (1–3 A, see the specification) already feeds the receiver, camera and GPS. A long strip in white sags the rail, and the receiver and the FC itself suffer. The documentation advises a separate BEC (or half of the strip from another BEC) with a **common ground**.
 - **Signal level.** DIN reads a “1” from 0.7·VDD: at 5 V that is 3.5 V, while an MCU pin gives 3.3 V. The solutions: a 74AHCT125/74HCT245 buffer powered from 5 V (Adafruit), or powering the strip below 4.7 V through a diode in the positive lead (3.3 / 0.7 = 4.71 V, the recipe from the Betaflight documentation).
@@ -44,7 +44,7 @@ The WS2812 (WS2811, SK6812) is an LED with a built-in driver and three wires: **
 ### Build, resource, timer
 Cloud Build: the `LED_STRIP` option; `LED_STRIP_64` gives 64 LEDs instead of 32 (on an F411 the build will fail). Without the option `config.c` clears `feature LED_STRIP` on every boot. The pin: `resource LED_STRIP 1 <pin>`, usually already set by the board config.
 
-The driver (`light_ws2811strip_hal.c`, on F4 `light_ws2811strip_stdperiph.c`) takes the pin's **timer** and a **DMA stream**, then rewrites the prescaler and period of the whole timer for 800 kHz: a 1.25 µs bit, a “1” ≈ 2/3 of the period, a “0” ≈ 1/3. If there is no DMA or the channel is taken, initialization silently returns false: the strip is dark, the motors are unharmed.
+The driver (`light_ws2811strip_hal.c`, on F4 `light_ws2811strip_stdperiph.c`) takes the pin's **timer** and a **DMA stream**, then rewrites the prescaler and period of the whole timer for 800 kHz: a 1.25 µs bit, a “1” ≈ 2/3 of the period, a “0” ≈ 1/3. If there is no DMA or the channel is taken, initialization silently returns false: the strip stays dark, and the motors are unharmed.
 
 It is dangerous when the LED is on the **same timer as a motor**. A timer has one time base (PSC/ARR) for its 4 channels, and DShot through DMA sets its own: DSHOT600 = 12 MHz × 20 ticks (`pwm_output_dshot.c`). The strip is initialized **after** the motors (`fc/init.c`) and overrides the prescaler, while DShot rewrites the period (ARR) for itself on every frame. Both break: the motor gets a frame at the wrong rate (the ESC does not start or beeps “no signal”), and the strip gets garbage. With `dshot_bitbang` (AUTO: on F4 with bidirectional DShot, on other MCUs always, except PROSHOT) a pacer timer, TIM1 or TIM8, is needed. `bbFindPacerTimer()` looks for it after the strip and skips the ones in use. If the LED took the last suitable one (an F411 has only TIM1), the motors are given `motorWriteNull`, and they do not spin.
 
@@ -52,7 +52,7 @@ The check: `resource`, `timer show` (the lines `LED_STRIP` and `MOTOR 4` next to
 
 ### The `led` line
 `led <i> <x>,<y>:<directions>:<functions>:<color>`, i = 0…31. Per `parseLedStripConfig()`:
-- **x, y** 0…15: `atoi` and a 4-bit mask: 17 silently becomes 1. 0,0 is the north-west, with the nose at the top.
+- **x, y** 0…15: parsed with `atoi` and a 4-bit mask, so 17 silently becomes 1. 0,0 is the north-west, with the nose at the top.
 - **Directions** `N E S W U D`. The `F` function takes the color of the **first bit in the order N,E,S,W,U,D**: “SE” = the color of E (DARK_VIOLET), not S (RED).
 - **The base function**, exactly one: `C` color, `F` flight mode/orientation, `A` arm state, `L` battery, `S` RSSI, `G` GPS, `R` thrust ring; 2025.12 added `P` GPS bar, `E` battery bar, `U` altitude (4.5 does not have them). Each base letter overwrites the previous one.
 - **Overlays**, any number: `T` by AUX, `Y` rainbow, `O` Larson scanner, `B` blink, `V` color by VTX frequency, `I` indicators from the sticks, `W` warnings. The function block is ≤ 10 characters, otherwise an error.
@@ -83,7 +83,7 @@ In RACE and BEACON, with failsafe active (stage 2; it persists after a failsafe 
 The profile from the radio: `adjrange` with function 30 (LED_PROFILE), a select of 3: < 1300 µs RACE, 1300–1699 BEACON, ≥ 1700 STATUS. There is no beep, and nothing is written to EEPROM. In the OSD the Adjustment range element shows the label “LED PROFILE”; brightness from the radio is function 31 LED_DIMMER (select, 100 positions, the label “LED DIMMER”). Both labels and function 31 appeared in 2025.12. In 4.5 there is **no** label: `adjustmentLabels[]` ends at “OSD PROFILE”, and the element reads a pointer past the end of the array, so the text is unpredictable.
 
 ### The beeper: hardware and CLI
-An active buzzer sounds from DC; an MCU pin cannot drive it, so the board has a transistor switch (the pads are usually BZ+ for supply and BZ− for the switch). A passive one needs `beeper_frequency`: 50 % PWM on the pin's timer; 0 means an active buzzer.
+An active buzzer sounds when fed DC; an MCU pin cannot drive it, so the board has a transistor switch (the pads are usually BZ+ for supply and BZ− for the switch). A passive one needs `beeper_frequency`: 50 % PWM on the pin's timer; 0 means an active buzzer.
 
 Check `beeper_inversion` by the code, not by the name: `systemBeep()` writes `inverted ? on : !on` to the pin. With ON, “beep” = high level (the base of an NPN switch); with OFF, low. `beeper_od` = ON means open drain. The default comes from the board (`pg/beeper_dev.c`): with `BEEPER_INVERTED` in the config it is ON/OFF, without it OFF/ON. `get beeper` shows the current values of all three.
 
@@ -139,7 +139,7 @@ if (!receivingRxData && !usbCableIsInserted()) { beeperMode = BEEPER_RX_LOST; }
 
 What is behind the words:
 - **`receivingRxData`** is `rxLinkState == FAILSAFE_RXLINK_UP`. After 100 ms (4.5) / 150 ms (2025.12, `RXLOSS_TRIGGER_INTERVAL`) without packets only RXLOSS appears in the OSD; `receivingRxData` becomes false `failsafe_delay` (15 = 1.5 s by default, no less than 100 ms) after the last good packet, and RX_LOST starts at the same time as Stage 2 does on an armed aircraft. When the link returns, RX_LOST continues for another `failsafe_recovery_delay`, until `rxLinkState` becomes UP. At boot the state is already DOWN, but the function does not run for the first 5 s (`FAILSAFE_POWER_ON_DELAY_US`): power up the aircraft without the radio, and RX_LOST comes no sooner than 5 s.
-- **`WAS_EVER_ARMED`** is set by `disarm()` (`fc/core.c:440`; in 2025.12 `core.c:498`, `crashFlipModeActive`): on disarm, not on arm, and **not** after a disarm from flip over after crash (`!flipOverAfterCrashActive`). The flag lives in RAM: an FC reboot clears it. That is why in 4.5 “turned the radio off on the bench, silence” (there was no arm), and an aircraft whose FC rebooted from an impact or a bouncing connector is **silent** after the crash.
+- **`WAS_EVER_ARMED`** is set by `disarm()` (`fc/core.c:440`; in 2025.12 `core.c:498`, `crashFlipModeActive`): on disarm, not on arm, and **not** after a disarm from flip over after crash (`!flipOverAfterCrashActive`). The flag lives in RAM: an FC reboot clears it. That is why in 4.5 turning the radio off on the bench gives silence (there was no arm), and an aircraft whose FC rebooted from an impact or a bouncing connector is **silent** after the crash.
 - **`usbCableIsInserted()`** (`drivers/usb_io.c`) is the USB detect pin **or** an established VCP connection to a computer. With a computer RX_LOST is silent on any board; from a USB charger (no communication with a host), only if the board has a USB detect pin, otherwise it sounds. For a test, disconnect USB and restart the FC from the battery (a course estimate, not verified on hardware: on an F4 without VBUS sensing the VCP state may not reset right after the cable is pulled). From here on in the module “the RX_LOST condition” refers to this subsection.
 
 RX_LOST_LANDING (SOS) is set only in the `FAILSAFE_LANDING` (AUTO-LAND) and `FAILSAFE_GPS_RESCUE` phases and only `if (armed)` (`failsafe.c:354`, `:378`). With DROP the phase is `FAILSAFE_LANDED` immediately → disarm → then RX_LOST. After the disarm at the end of AUTO-LAND, RX_LOST (priority 1) immediately overrides SOS (2).
@@ -149,7 +149,7 @@ RX_LOST_LANDING (SOS) is set only in the `FAILSAFE_LANDING` (AUTO-LAND) and `FAI
 ### `rxfail` and the BEEPER switch
 `rxfail <channel> <a|h|s> [µs]` sets what the FC substitutes into a channel when it is invalid (`rx/rx.c`, `getRxfailValue()`). The channel is an index 0…17 after `map`: 0–3 are roll, pitch, yaw, throttle; **AUXn = 3 + n** (AUX4 = 7, AUX7 = 10). The modes from `rxFailsafeModesTable[]` (`cli/cli.c`):
 - `a` (auto): channels 0–3 only: sticks at `mid_rc`, throttle at `rx_min_usec` (in 3D, the middle). For AUX it gives `###ERROR IN rxfail: PARSING FAILED###`.
-- `h` (hold): the last good value; on a switch-triggered failsafe, the current one. The default for all AUX channels.
+- `h` (hold): the last good value; on a switch-triggered failsafe, the current one. It is the default for all AUX channels.
 - `s <µs>` (set): a fixed value, for any channel. It is stored in steps of 25 µs from 750: value = 750 + 25·⌊(v − 750)/25⌋ after limiting to 750–2250. `s 1990` becomes 1975, `s 2500` silently becomes 2250 (the “value out of range” error is unreachable). Without a number it gives `INVALID ARGUMENT COUNT`, a number after `h` gives `PARSING FAILED`, and channel 18 and above gives `CHANNEL NOT BETWEEN 0 AND 17`.
 - `rxfail` without arguments prints all 18 lines, `rxfail 10` prints one.
 
@@ -226,7 +226,7 @@ The search procedure:
 ## practice
 > **Lab card**
 > - **Goal:** use ports of the firmware logic to take apart `led` lines, colors, the current budget, beeper masks and the RX_LOST and beacon timeline, build a strip and beeper config and check it on the bench
-> - **Equipment and software:** Python (`bf-led-buzzer.led_lab.py`, `bf-led-buzzer.lab2.py`), the 4.5 and 2025.12 sources; your aircraft with a strip and a beeper, a multimeter, an ammeter, a separate BEC if short
+> - **Equipment and software:** Python (`bf-led-buzzer.led_lab.py`, `bf-led-buzzer.lab2.py`), the 4.5 and 2025.12 sources; your aircraft with a strip and a beeper, a multimeter, an ammeter, a separate BEC if there is a shortfall
 > - **Input data:** the `led` lines of the layout from the theory; the example BEC of 2 A and 0.9 A of other loads; the “20 mA per channel at 255” model; `failsafe_delay` = 15
 > - **Steps:** 1–6, calculation in Python (`led`, grid, current, masks, timeline, `rxfail`); 7, config; hardware: 1–7, bench without props (continuity, timers, current, beeper, beacon, `rxfail`, profiles); the flight is optional, at night
 > - **Expected result:** the script output in your notes; the worst-case current and BEC margin for your layout; `timer show` / `dma show`; current measured at 100 and 30 %; the RX_LOST, beacon, BEEPER MUTE and `rxfail` signals written down
@@ -332,7 +332,7 @@ A model of `beeperUpdate()` at 100 Hz, with `beacon RX_LOST` enabled; “TX off�
 A, “turned the radio off on the bench, and it is silent”: there was no arm. B: the first beacon no sooner than 2.2 s (disarm + 1.2), then once per ~1 s. C: no beacon while armed. D: the BEEPER switch gives a beacon every ~0.52 s.
 
 ### Step 6. Conditions, `rxfail` and “who beeps after a crash”
-The script takes the beeper tables from both trees and ports `cliRxFailsafe()`, `beeper()`, `beeperUpdate()` (both versions), the RX_LOST condition and the 300 ms channel hold. 10 ms ticks, `failsafe_delay` = 15, both `beacon` conditions enabled. Section 1 of the output is the condition table in the theory, section 5 is the BEC example from “The strip hardware” (16 white LEDs, +140 mA against the 220 needed). To run it: `python3 -I bf-led-buzzer.lab2.py <4.5>/src/main <2025.12>/src/main`. Sections 2–4:
+The script takes the beeper tables from both trees and ports `cliRxFailsafe()`, `beeper()`, `beeperUpdate()` (both versions), the RX_LOST condition and the 300 ms channel hold. It uses 10 ms ticks, `failsafe_delay` = 15 and both `beacon` conditions enabled. Section 1 of the output is the condition table in the theory, section 5 is the BEC example from “The strip hardware” (16 white LEDs, +140 mA against the 220 needed). To run it: `python3 -I bf-led-buzzer.lab2.py <4.5>/src/main <2025.12>/src/main`. Sections 2–4:
 
 ```text
 == 2. beeper_off_flags
@@ -383,17 +383,17 @@ adjrange 5 0 4 900 2100 30 4 0 0
 save
 ```
 
-The layout is the same as in the theory and in `bf-modes-osd`. The other `led` lines are from step 2. `aux 4 13 6 …` puts BEEPER on AUX7 up, the same rule index 4 as in `bf-modes-osd` (the `aux` channel counts from AUX1 = 0: 6 = AUX7); `rxfail 10 s 2000` uses the same AUX7 (AUXn = 3 + n: 3 + 7 = 10): on link loss BEEPER will turn on by itself. `adjrange … 30 …` puts the strip profile on the three-position AUX5 (free in the `bf-modes-osd` layout). While the slot is active, moving AUX5 overrides `set ledstrip_profile`. The `aux 4` line repeats the BEEPER rule from `bf-modes-osd` and overwrites nothing in that layout; the `adjrange 5` slot is also free there (the OSD profile is slot 3). In your own layout take free `aux`/`adjrange` indices; there must be no other modes on AUX7 in 1700–2100.
+The layout is the same as in the theory and in `bf-modes-osd`. The other `led` lines are from step 2. `aux 4 13 6 …` puts BEEPER on AUX7 in the up position, the same rule index 4 as in `bf-modes-osd` (the `aux` channel counts from AUX1 = 0: 6 = AUX7); `rxfail 10 s 2000` uses the same AUX7 (AUXn = 3 + n: 3 + 7 = 10): on link loss BEEPER will turn on by itself. `adjrange … 30 …` puts the strip profile on the three-position AUX5 (free in the `bf-modes-osd` layout). While the slot is active, moving AUX5 overrides `set ledstrip_profile`. The `aux 4` line repeats the BEEPER rule from `bf-modes-osd` and overwrites nothing in that layout; the `adjrange 5` slot is also free there (the OSD profile is slot 3). In your own layout take free `aux`/`adjrange` indices; there must be no other modes on AUX7 in 1700–2100.
 
 ### Moving to real hardware
 **Props off, the battery through a current limiter.**
 1. Before power, with a multimeter: the strip's 5 V↔GND must show no short; the strip's GND↔the FC's GND and DIN↔the LED pad must show continuity; DIN↔5 V none.
 2. `resource`, `timer show`, `dma show`: LED_STRIP does not share a timer with MOTOR. Every motor spins in the Motors tab.
-3. An ammeter in the strip's positive lead (the 10 A range). All `led` lines temporarily `C:1` (white): the current at `ledstrip_brightness` 100 and 30, and the voltage at the strip under load. Measure the quiescent current with the strip turned off by the LEDLOW mode.
+3. Put an ammeter in the strip's positive lead (the 10 A range). Set all `led` lines temporarily to `C:1` (white) and measure the current at `ledstrip_brightness` 100 and 30, and the voltage at the strip under load. Measure the quiescent current with the strip turned off by the LEDLOW mode.
 4. The BEEPER switch gives RX_SET and, with `beacon RX_SET`, the motors ~2 times a second. With BEEPER MUTE the beeper is silent; in 2025.12 the motors keep beeping on `beacon RX_SET` (MUTE does not silence them).
-5. Arm without props, disarm, disconnect USB and restart the FC from the battery (in 4.5, arm and disarm again after the restart), turn the radio off: after `failsafe_delay` the beeper at 0.5/0.5 s, the motors no sooner than 1.2 s after the disarm, at the interval from the theory; the strip in RACE/BEACON does not change (failsafe is not active while disarmed). After 2 min touch the motors and the ESCs.
-6. With `rxfail 10 s 2000`: the radio on, the BEEPER switch off, turn on the FAILSAFE switch: the beeper at 0.1/0.1 s right away, the strip in RACE/BEACON blinks at 4 Hz. Then remove and apply power with the radio off: 0.1/0.1 s right after the startup signals (gyro calibration, with priority 0, overrides it for its duration); in 4.5 with `beacon RX_SET`, the motors as well. In 2025.12 without USB the rhythm will change to RX_LOST 0.5/0.5 after ~5 s, which is normal (priority 1 against 10).
-7. The profile selector: the three profiles in turn, the label “LED PROFILE” in the OSD (4.5 has no label).
+5. Arm without props, disarm, disconnect USB and restart the FC from the battery (in 4.5, arm and disarm again after the restart), turn the radio off: after `failsafe_delay` the beeper sounds at 0.5/0.5 s, and the motors beep no sooner than 1.2 s after the disarm, at the interval from the theory; the strip in RACE/BEACON does not change (failsafe is not active while disarmed). After 2 min touch the motors and the ESCs.
+6. With `rxfail 10 s 2000`: the radio on, the BEEPER switch off, turn on the FAILSAFE switch: the beeper sounds at 0.1/0.1 s right away, and the strip in RACE/BEACON blinks at 4 Hz. Then remove and apply power with the radio off: 0.1/0.1 s right after the startup signals (gyro calibration, with priority 0, overrides it for its duration); in 4.5 with `beacon RX_SET`, the motors as well. In 2025.12 without USB the rhythm will change to RX_LOST 0.5/0.5 after ~5 s, which is normal (priority 1 against 10).
+7. The profile selector: step through the three profiles in turn; the OSD shows the label “LED PROFILE” (4.5 has no label).
 
 **Abort:** a smell, a hot strip or BEC, an FC reboot on white, 5 V under load below 4.75 V (a course guideline), a motor twitched from the beacon, hot motors after the beacon, another mode turned on during the rxfail test. Remove power; separate the timers or the strip's power; fix `aux`.
 
@@ -417,31 +417,31 @@ Self-check: the lab is complete when:
   - What to do: `timer show`; move the LED to another pad or change `dshot_bitbang_timer`; check the motors without props.
 - **Symptom:** flicker, random colors, only the first one lights up
   - Possible cause: 3.3 V against 0.7·5 V, a long data wire, no common ground.
-  - What to do: a common ground, a resistor at the strip, a 74AHCT125 buffer or a diode in the strip's positive lead.
+  - What to do: add a common ground, a resistor at the strip, a 74AHCT125 buffer or a diode in the strip's positive lead.
 - **Symptom:** green lights up red; a “mess” from the second LED on
   - Possible cause: `ledstrip_grb_rgb` (RGB/GRB) or an RGBW strip.
-  - What to do: one LED with `C:6`; if red, change the order; if a “mess”, GRBW.
+  - What to do: set one LED to `C:6`; if it is red, change the order; if it is a “mess”, select GRBW.
 - **Symptom:** only part of the strip lights up
   - Possible cause: a zero `led` in the middle, or more than 32 without `LED_STRIP_64`.
   - What to do: find `0,0::C:0` in `led`.
 - **Symptom:** the FC reboots or the video drops out on white
   - Possible cause: sag of the 5 V BEC.
-  - What to do: a measurement under load; a separate BEC with a common ground; brightness 30.
+  - What to do: measure under load; use a separate BEC with a common ground; set brightness to 30.
 - **Symptom:** the radio is turned off, and the aircraft is silent
   - Possible cause: less than `failsafe_delay` has passed, or less than 5 s since power-up; the RX_LOST condition is not met (subsection “RX_LOST…”: USB, no arm in 4.5); `beeper -RX` or `-RX_LOST`; BEEPER MUTE; `-ON_USB` on USB power.
   - What to do: wait 2 s, `beeper`, Modes; disconnect USB and restart the FC from the battery, test after an arm without props.
 - **Symptom:** after an impact the aircraft lies intact, the battery is in place, but it is silent (4.5)
   - Possible cause: the FC rebooted from the impact or a bouncing connector, so WAS_EVER_ARMED is cleared, and RX_LOST does not sound in 4.5.
-  - What to do: `rxfail <3 + n> s 2000` on the BEEPER channel (AUXn) or a move to 2025.12; during the search, turn on the radio and the BEEPER switch.
+  - What to do: `rxfail <3 + n> s 2000` on the BEEPER channel (AUXn) or move to 2025.12; during the search, turn on the radio and the BEEPER switch.
 - **Symptom:** the board without the radio beeps short 0.1/0.1 s beeps right away
   - Possible cause: `rxfail … s` on the BEEPER channel (that is by design); or the BEEPER switch in `h` is stuck on.
-  - What to do: turn the radio on; if it is a nuisance on the bench, use the BEEPER MUTE switch, not removing rxfail.
+  - What to do: turn the radio on; if it is a nuisance on the bench, use the BEEPER MUTE switch rather than removing rxfail.
 - **Symptom:** `rxfail 10 a` → `###ERROR IN rxfail: PARSING FAILED###`
   - Possible cause: the `a` mode exists only for channels 0–3.
-  - What to do: for AUX, `h` or `s <µs>`.
+  - What to do: for AUX use `h` or `s <µs>`.
 - **Symptom:** the motors do not beep on signal loss
   - Possible cause: `beacon` is off by default; not DShot; < 1.2 s after the disarm; the FC sees USB (2025.12, see the RX_LOST condition); in 4.5 only `beacon RX_SET` is enabled while RX_LOST is sounding; in 2025.12 the RX_SET beacon from rxfail does not work without the link.
-  - What to do: `beacon RX_LOST`, `get motor_pwm_protocol`, a test from the battery.
+  - What to do: `beacon RX_LOST`, `get motor_pwm_protocol`, then test from the battery.
 - **Symptom:** the beeper sounds continuously from power-up
   - Possible cause: a wrong `beeper_inversion` / `beeper_od`.
   - What to do: toggle it, `save`, check against the board config (`get beeper`).
