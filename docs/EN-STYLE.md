@@ -74,6 +74,24 @@ And one more, extending part 1's note on number → source lists: the same shape
 (`UK0 (< 250 g) and UK1 (< 900 g) — subcategory A1`). Give the mapping a verb or a preposition (`in`, `is`), or use
 gapping after the first item; never write two colons in one sentence.
 
+## Five more shapes, settled by part 3
+
+- **A colon after a bold term, when the item already has one.** Rule 2 and "never two colons in one sentence"
+  collide in `- **UART** — a serial port: receiver, GPS, VTX…`. Use a verb or a preposition instead of the second
+  colon: "a serial port **for** the receiver, GPS…", "not detected **because of** the wrong firmware".
+- **Terse cells of a parameter table** (`before 2025.12 — dshot_idle_value`, `no figure; estimate — a few mΩ`). A
+  full clause is too heavy for a cell: use the shortest verb that fits (`is`, `gives`, `needs`, `estimated at`), or
+  drop the dash where the cell is already a list.
+- **Long key → value lists** (five items and more) break part 1's "drop the inner punctuation". Two ways out:
+  gapping after the first item only (`UART1 **is** RX with an inverter, UART2 GPS, UART4 VTX…`), or, when the two
+  sides can be swapped, invert the mapping and put a preposition on every item (`2.4 GHz **for** freestyle, racing
+  and line of sight; 900 MHz **for** a wing, forest and long routes`).
+- **Safety boilerplate inside a parenthesis is the exception** to "do not nest brackets": `nobody within 15 m
+  (30 m for 7″ and larger)` is the same string across the course and identical in the Russian. Leave it nested;
+  rewording it would be rewriting safety text.
+- **A quoted record format in a lab card** (`a “resource — purpose — note” table`) counts toward the floor below,
+  like one in prose. A non-zero per-file figure is not unfinished work by itself.
+
 ## The floor is not zero
 
 Rule 3 lets a genuine English aside keep its dashes, and the counter cannot tell one from a Russian copula. A
@@ -116,6 +134,7 @@ Measured by `scripts/check_en_style.py`, which leaves the rows above out of the 
 |---|---|---:|---|
 | 1 | f-esc-firmware, f-safety, f-power, diag-troubleshooting, f-starter-kit, ops-applications | 384 | 841 → 114 (whole section 42.7 → 24.6 per 100 lines) |
 | 2 | f-regulations, eng-method-101, ops-pilot-training, f-motors-esc, ops-field, f-aero-props | 229 | 494 → 89; countable 414 → 9 (section 24.6 → 14.5) |
+| 3 | f-physics, f-components-choice, f-fc-sensors, f-electricity-101, f-micro-whoop, f-remote-id-security | 188 | 380 → 33; countable 349 → 2 (section 14.5 → 5.9) |
 
 Also found by part 1, and not fixed there because none of it is a style question:
 

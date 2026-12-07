@@ -46,6 +46,31 @@ organization (CBO)", "LAANC"; CAA "Flyer ID", "Operator ID", "class mark", "Oper
 "Max Rate", "Expo", "ACRO TRAINER", "PREARM", "BEEPER", "`beacon RX_LOST`", "RPM filter", "notch", "desync", "motor
 timing", "Bluejay", "AM32"; aerodynamics "actuator disk", "advance ratio", "pitch speed", "g/W", "tlog".
 
+## Found by the foundation pass, part 3 (7 December)
+
+| # | Where | As it stands | What the source says | Status |
+|---|---|---|---|---|
+| T-22 | `f-remote-id-security` L46 (EU row) | "direct Remote ID" | EASA / Regulation (EU) 2019/945: "direct remote identification"; the UK row's "Direct Remote ID" does match the CAA page | open |
+| T-23 | `f-remote-id-security` L44 | "designated FRIA zones" | FAA: "FAA-Recognized Identification Area (FRIA)" — "FRIA zones" doubles "area" | open |
+| T-24 | `f-remote-id-security` L44, L50, L53–L55 | "an external broadcast module" | FAA: "Remote ID broadcast module"; the full name appears nowhere in the lesson | open, low |
+| T-25 | `f-remote-id-security` L37 | "It is a broadcast, with no connection to a server" | ASTM F3411 names the two methods "Broadcast Remote ID" and "Network Remote ID"; the lesson draws exactly that distinction without using either label | open, low |
+| T-26 | `f-fc-sensors` L53, L163 | "the board sits on rubber dampers" | the English term for the practice is "soft-mounting" (a soft-mounted FC) | open |
+| T-27 | `f-fc-sensors` L56 | "a configurable hardware anti-aliasing filter" | the ICM-42688-P datasheet: "anti-alias filter (AAF)" | open, low |
+| T-28 | `f-electricity-101` L55, L104 vs L83 | "an inter-turn short" vs "shorted turns" in one lesson | one word for «межвитковое замыкание» | open, low |
+| T-29 | `f-physics` L82 | "crashflip" and "turtle mode" in one paragraph | Betaflight's current name is "Crash Flip" (`crashflip_motor_percent`, FLIP OVER AFTER CRASH); "turtle mode" is the older community name | open |
+| T-30 | `f-physics` L82 | "prop wash" | Betaflight docs and the community write "propwash" | open, low |
+| T-31 | `f-physics` L118 | "centidegrees/s²" | ArduPilot's parameter docs write "centidegrees/s/s" | open, low |
+| T-32 | `f-micro-whoop` L123 | "the Binding phrase field" | the ExpressLRS / Betaflight label is "Binding Phrase" | open, low |
+| T-33 | `f-components-choice` L69 vs `f-micro-whoop` L109 | "a burned MOSFET in one channel" vs "a burned FET in one ESC" | two words for «ключ» across two lessons | open, low |
+
+Also checked by part 3 and right as they stand: ASTM F3411, ASD-STAN EN 4709-002, OpenDroneID, FAA "Part 89",
+"14 CFR 48.15", CAA "UK0…UK6", MAVLink "message signing", SROS2, "DDS Security", ArduPilot "secure bootloader";
+"gyroscope", "accelerometer", "barometer", "magnetometer", "angular rate", "MEMS", "unified target", "hwdef",
+"DroneCAN", "softserial", "MSP DisplayPort"; "internal resistance", "open-circuit voltage", "voltage sag",
+"balance charger", "continuity", "C rating", "BEC", "PDB", "LiHV", "parallel charger"; "thrust-to-weight ratio",
+"reaction torque", "props in / props out", "air mode", "mixer scaling", "lift-to-drag ratio", "blade-pass
+frequency", "dead time".
+
 ## How these get closed
 
 A terminology item is not closed by a style pass. It is closed by a step that opens the primary source — the
