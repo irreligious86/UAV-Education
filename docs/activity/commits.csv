@@ -1,4 +1,5 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-07T17:34:43+00:00,c074079c,i18n,,Lesson image: the credit folds behind one letter in the corner,0,0,0,0,0,0,0,
 2026-12-07T17:17:22+00:00,0ea38940,infra,,Re-plan after slot 59: the worked example fills the templates,0,0,0,0,0,0,0,
 2026-12-07T17:17:05+00:00,c816db51,i18n,,"Slot 59: the capstone templates, and a checker that finds the holes by itself",0,0,0,0,0,0,0,
 2026-12-07T16:19:20+00:00,a9d61271,infra,,"Re-plan after slot 58: templates next, eng-docs pulled in behind them",0,0,0,0,0,0,0,
