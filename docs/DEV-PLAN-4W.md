@@ -203,7 +203,7 @@ Slots 29–56, 10 Dec 19:20 to 17 Dec 13:20 UTC.
 | 51 | Wed 16 Dec 07:20 | [x] | Competence map, data: `data/competencies.json` linking each skill to the modules, labs and exams that confirm it. Done 6 Dec: 26 skills in 6 domains, every module in a skill, 71 labs, 15 qualification gates; `docs/COMPETENCIES.md` (levels ЗНАЕТ / УМЕЕТ / ПОДТВЕРЖДЕНО), `scripts/check_competencies.py`; independent check applied. |
 | 52 | Wed 16 Dec 13:20 | [x] | Competence map, page: progress shows confirmed skills, not only a percentage. Done 6 Dec: `pages/competencies.html`, record import (`quals`, migration 0013), unit tests and e2e. |
 | 53 | Wed 16 Dec 19:20 | [x] | English style pass, Betaflight (23 modules): copular dashes and calques from Russian. No change of facts. Done 7 Dec: `docs/EN-STYLE.md`, `scripts/en_style_guard.py`, 1094 lines in 23 lessons. |
-| 54 | Thu 17 Dec 01:20 | [ ] | English style pass, INAV (16 modules). |
+| 54 | Thu 17 Dec 01:20 | [x] | English style pass, INAV (16 modules). Done 7 Dec: 793 lines in 16 lessons, guard and publish green after each of 3 batches. |
 | 55 | Thu 17 Dec 07:20 | [ ] | Independent check of week 2 content (quiz validity, answer balance, English/Russian parity); fix findings. |
 | 56 | Thu 17 Dec 13:20 | [ ] | Week 2 report: `docs/reports/week-2.md` and a summary to Alex. |
 
