@@ -61,7 +61,7 @@ Koss and Caddy running, 512 MiB of 967 MiB stayed available.
 admin API, `bootstrap_superadmin` done, password login -> token -> `my_role()` = superadmin through
 PostgREST, own profile visible; Caddy now routes `/auth/v1` and `/rest/v1`; public sign-up answers
 422 while SMTP is missing; Koss unaffected. `assets/backend-config.js` is switched on with the public
-anon key and `signupOpen: false`, which hides the sign-up form until `set-smtp.sh` has run.
+anon key; `signupOpen` was `false` until `set-smtp.sh` ran on 2026-12-07 and is `true` since.
 
 ## GitHub Pages forwards to the server, 2026-12-03
 
@@ -105,9 +105,9 @@ applied migration.
 | 3 | Swap file and memory limits so a new service cannot OOM-kill Koss | script by Claude, Alex runs |
 | 4 ✅ | Static site (`tools/vps/install-site.sh`, run with sudo): clone to `/opt/uav-education`, Caddy block, pull timer; site live on the subdomain with accounts still disabled | script by Claude, Alex runs |
 | 5 ✅ | Backend (`tools/vps/backend/install-backend.sh`, run with sudo; nothing exposed): PostgreSQL + Supabase Auth v2.177.0 + PostgREST v12.2.12 under systemd, secrets generated on the server only (never in the repo), migrations `0001`–`0007` applied, policy tests run against it | script by Claude, Alex runs |
-| 6 | SMTP (Brevo; domain `voron-cloud.uk` authenticated 2026-12-03 with brevo-code TXT, two DKIM CNAMEs (DNS only) and DMARC `p=none`; key entered with `tools/vps/backend/set-smtp.sh`) and test mail; sign-up, confirmation, password reset tested end to end | Alex creates the account |
+| 6 ✅ (2026-12-07: key entered, SMTP login ok, sign-up on; a Brevo SMTP key expires on the date chosen at creation (default one year, so check Brevo before 2027-12-07) or after 90 days without mail; then run `set-smtp.sh` again with a new key) | SMTP (Brevo; domain `voron-cloud.uk` authenticated 2026-12-03 with brevo-code TXT, two DKIM CNAMEs (DNS only) and DMARC `p=none`; key entered with `tools/vps/backend/set-smtp.sh`) and test mail; sign-up, confirmation, password reset tested end to end | Alex creates the account |
 | 7 ✅ | `tools/vps/backend/setup-superadmin.sh`: public sign-up off until SMTP works; superadmin account created through the Auth admin API on localhost (email marked confirmed, since SMTP is not ready), `bootstrap_superadmin`, end-to-end login check; then `/auth/v1` and `/rest/v1` exposed through Caddy in the database **before** the anon key is published | Alex runs, guided |
-| 8 ✅ (sign-up hidden until SMTP: `signupOpen: false`) | Switch `assets/backend-config.js` to `enabled: true` with the public URL and the *anon* key; publish; full account test | Claude |
+| 8 ✅ (sign-up open since 2026-12-07) | Switch `assets/backend-config.js` to `enabled: true` with the public URL and the *anon* key; publish; full account test | Claude |
 | 9 (script ready, waits for Alex) | Upkeep (`tools/vps/install-upkeep.sh`, run once with sudo): migrations applied after every site update, nightly verified backups kept 14 days, health check every 30 minutes. See "Upkeep" below | script by Claude, Alex runs |
 
 Never in the repository: the service-role key, the JWT secret, database passwords, SMTP credentials.
