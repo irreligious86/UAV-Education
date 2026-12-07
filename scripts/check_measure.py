@@ -2,8 +2,9 @@
 """Measure specs of lab criteria (docs/PROGRESS-STATUSES.md): `lab.measure` in data/curriculum.json.
 
 Every spec must name an existing criterion index, have well-formed fields ({key, label, unit, min, max}, min <= max,
-keys unique), and carry at least one `source`: a fragment that occurs word for word in the module's lesson
-(content/<section>/<article>.md), so every limit a student is checked against is one the lesson states.
+keys unique). Every field carries a `source`: a fragment that occurs word for word in the module's lesson
+(content/<section>/<article>.md) and names a number within the field's limits, so every limit a student is checked
+against is one the lesson states.
 Errors fail the build.
 """
 import json
@@ -25,6 +26,20 @@ def modules(o, out):
         for v in o:
             modules(v, out)
     return out
+
+
+NUM = re.compile(r"(?<![\w.])[−-]?\d+(?:[.,]\d+)?")
+
+
+def states_limit(source, lo, hi):
+    """The source fragment must name a number the limits are built from: one inside [lo, hi] (with 1 % slack for a
+    strict "<" stored as 49.99), in either sign (a "±3 %" or "< 0.05" source for limits −3…3)."""
+    tol = 0.01 * max(abs(lo), abs(hi), 1e-9)
+    for m in NUM.findall(source):
+        x = float(m.replace("−", "-").replace(",", "."))
+        if lo - tol <= x <= hi + tol or lo - tol <= -x <= hi + tol:
+            return True
+    return False
 
 
 def lesson_text(article):
@@ -61,9 +76,13 @@ def main():
                     errors.append(f"{where}.{f['key']}: min/max must be numbers with min <= max")
                 if f.get("source"):
                     sources.append(f["source"])
+                    if isinstance(lo, (int, float)) and isinstance(hi, (int, float)) and not states_limit(f["source"], lo, hi):
+                        errors.append(f"{where}.{f['key']}: source {f['source']!r} names no number within {lo}…{hi}")
+                else:
+                    errors.append(f"{where}.{f['key']}: no `source` fragment from the lesson")
                 n_fields += 1
             if not sources:
-                errors.append(f"{where}: no `source` fragment from the lesson")
+                pass
             elif text is None:
                 errors.append(f"{where}: lesson file for {m.get('article') or m['id']} not found")
             else:

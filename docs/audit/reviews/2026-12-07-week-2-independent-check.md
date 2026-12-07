@@ -25,11 +25,11 @@ sentence that states the limit. Findings:
 | 2 | medium | Voltage error fields had min 0 while the mAh error is signed: a correct −0.03 V was rejected (5 labs); same for the bf-servos-pwm tilt error | fixed: min = −max |
 | 3 | low | uart_load max 49.9 rejected a valid 49.95; tx-lua-widgets accepted 0 instructions | fixed: 49.99; min 1 |
 | 4 | low | Unclear labels: endpoints (which channel), PX4 battery thresholds 1/2/3, "with CENT", "worst point" where only one point is measured | fixed, English added |
-| 5 | medium | px4-setup-vtol criterion 0: six of eight airspeed values have no field | queued |
-| 6 | medium | 30 of 55 fields have no `source` of their own (the checker asks for one per criterion) | queued: per-field sources, checker rule |
-| 7 | low | Missing fields: bf-servos-pwm period, bf-tuning-method numbers, f-starter-kit reference numbers, ap-payload angle; inav-setup-scratch RTH distance has one limit for hardware and SITL | queued |
+| 5 | medium | px4-setup-vtol criterion 0: six of eight airspeed values have no field | fixed 7 Dec: six fields, min = max |
+| 6 | medium | 30 of 55 fields have no `source` of their own (the checker asks for one per criterion) | fixed 7 Dec: every field has a source; the checker requires it and that it names a number within the limits |
+| 7 | low | Missing fields: bf-servos-pwm period, bf-tuning-method numbers, f-starter-kit reference numbers, ap-payload angle; inav-setup-scratch RTH distance has one limit for hardware and SITL | fixed 7 Dec: fields added (71 in all); the RTH label names the hardware limit and the 3 m SITL limit |
 
-Queued items are one step in `docs/NEXT-STEPS.md` ("measure specs, round 3").
+Items 5–7 were done in the next hourly step (measure specs, round 3).
 
 ## Still open after this check
 

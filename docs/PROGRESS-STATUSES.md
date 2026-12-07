@@ -77,11 +77,14 @@ Stored next to the criteria in `data/curriculum.json`, keyed by criterion index 
 
 - Limits come from the lesson's own pass criteria (the lab card and the self-check line); `build_site.py` copies the
   specs into `api/v1/grading.json`. `scripts/check_measure.py` (publish and CI) fails the build when a spec names a
-  criterion that does not exist, has malformed fields, or has no `source` fragment found word for word in the lesson
-  (each spec carries one: the sentence that states the limit).
+  criterion that does not exist, has malformed fields, or has a field without a `source`: a fragment found word for
+  word in the lesson that names a number within that field's limits (so a limit cannot drift from the lesson).
 - First batch (6 December 2026): 13 criteria in 9 foundation and Betaflight modules, 21 fields. Second batch (same day):
   12 criteria in 8 ArduPilot, PX4, INAV and radio modules (setup-from-scratch hardware acceptance, PX4 and payload
-  output pulses, battery thresholds, VTOL speeds, Lua instruction budget); 25 criteria, 55 fields in all.
+  output pulses, battery thresholds, VTOL speeds, Lua instruction budget); 25 criteria, 55 fields in all. Third round
+  (7 December, after the independent check): every field has its own source, error fields are signed, 16 fields added
+  where a criterion listed numbers without a field (PX4 VTOL airspeeds, starter-kit reference numbers, servo period,
+  tuning-method plan and power, gimbal angle); 25 criteria, 71 fields.
 - `rule` is optional, a tiny expression over the entered keys (arithmetic, `abs`, comparisons, `and`); evaluated by
   a fixed parser in `grading.js`, never `eval`.
 - Specs are written gradually: first the 239 criteria that mention a number, starting with the sections the course
