@@ -213,7 +213,7 @@ Slots 57–84, 17 Dec 19:20 to 24 Dec 13:20 UTC.
 
 | Slot | Starts (UTC) | Done | Step |
 |---|---|---|---|
-| 57 | Thu 17 Dec 19:20 | [ ] | Gap analysis. Map the brief's topics (end-to-end project, documentation, electronics, hardware diagnostics, reliability, navigation accuracy) onto existing modules. Decide per topic: already covered, add a section, or a new module. Output `docs/audit/GAPS.md` with a hard cap on new modules. |
+| 57 | Thu 17 Dec 19:20 | [x] | Gap analysis. Map the brief's topics (end-to-end project, documentation, electronics, hardware diagnostics, reliability, navigation accuracy) onto existing modules. Decide per topic: already covered, add a section, or a new module. Output `docs/audit/GAPS.md` with a hard cap on new modules. Done 7 Dec: 50 sub-topics, 24 covered, 16 get a section, 10 go into two new modules (`eng-docs`, `el-bench-power`; cap was 4). Slots 58–81 follow `docs/audit/GAPS.md` section 3 (keep, shrink, merge). |
 | 58 | Fri 18 Dec 01:20 | [ ] | End-to-end engineering project, specification: the 16 stages from requirements to compliance check, the artifact required at each stage, requirement traceability. |
 | 59 | Fri 18 Dec 07:20 | [ ] | End-to-end project, templates in `examples/capstone/`: requirements, bill of materials, power budget, wiring table, test protocol, technical report. |
 | 60 | Fri 18 Dec 13:20 | [ ] | End-to-end project, worked reference example, part 1: requirements, architecture, component choice, propulsion and energy calculations. |
@@ -227,7 +227,7 @@ Slots 57–84, 17 Dec 19:20 to 24 Dec 13:20 UTC.
 | 68 | Sun 20 Dec 13:20 | [ ] | Electronics: supply filtering and ripple, oscilloscope measurement lab, electronic-load lab, lab power supply lab. |
 | 69 | Sun 20 Dec 19:20 | [ ] | Electronics: connectors, contact quality, assembly quality, choosing components by ratings. |
 | 70 | Mon 21 Dec 01:20 | [ ] | Fact-check of the electronics additions against datasheets and application notes; fix findings. |
-| 71 | Mon 21 Dec 07:20 | [ ] | Hardware diagnostics: supply under load, current measurement, voltage sag lab. |
+| 71 | Mon 21 Dec 07:20 | [ ] | Hardware diagnostics: supply under load, current measurement, voltage sag lab. Per GAPS.md: already covered; the controlled-load lab is done in slot 68, this slot is free for checking the `el-bench-power` labs. |
 | 72 | Mon 21 Dec 13:20 | [ ] | Hardware diagnostics: component temperature, vibration analysis, sensor checks. |
 | 73 | Mon 21 Dec 19:20 | [ ] | Hardware diagnostics: connection faults, assembly quality control, safe fault-finding method, comparing simulation with bench measurements. |
 | 74 | Tue 22 Dec 01:20 | [ ] | Fact-check of the hardware diagnostics block; fix findings. |
@@ -237,7 +237,7 @@ Slots 57–84, 17 Dec 19:20 to 24 Dec 13:20 UTC.
 | 78 | Wed 23 Dec 01:20 | [ ] | Navigation: positioning accuracy lab from logs (error statistics, dilution of precision). |
 | 79 | Wed 23 Dec 07:20 | [ ] | Navigation: GNSS against RTK comparison and an error budget. |
 | 80 | Wed 23 Dec 13:20 | [ ] | Navigation: influence of sensor errors, comparing sources (estimator innovations), limits of each navigation system. |
-| 81 | Wed 23 Dec 19:20 | [ ] | Fact-check of the navigation practicals with SITL runs; fix findings. |
+| 81 | Wed 23 Dec 19:20 | [ ] | Fact-check of the navigation practicals with SITL runs; fix findings. Per GAPS.md: SITL cannot check DOP or RTK accuracy (its u-blox simulator always reports HDOP 1.21 and RTK fixed), so this check uses recorded logs and the lessons' sources; SITL only for estimator innovations. |
 | 82 | Thu 24 Dec 01:20 | [ ] | Russian text for all week-3 English material; source hashes; quizzes and task banks in both languages. |
 | 83 | Thu 24 Dec 07:20 | [ ] | Curriculum update, cross-links for the new material, publish; close remaining High findings. |
 | 84 | Thu 24 Dec 13:20 | [ ] | Week 3 report: `docs/reports/week-3.md` and a summary to Alex. |
