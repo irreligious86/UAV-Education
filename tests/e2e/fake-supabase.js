@@ -214,8 +214,17 @@
         return ok({ user: s.user, session: s });
       },
       signOut: function () { setSess(null); emit("SIGNED_OUT", null); return ok(null); },
+      // the invitation letter (account.js mailInvite): recorded, so the test can read what would have been sent
+      signInWithOtp: function (o) {
+        var db = load(); db.otp = db.otp || []; db.otp.push({ email: o.email, options: o.options }); save(db);
+        return ok({ user: null, session: null });
+      },
       resetPasswordForEmail: function () { return ok({}); },
-      updateUser: function () { return ok({}); }
+      updateUser: function (o) {
+        var s = sess();
+        if (s && o && o.data) { s.user.user_metadata = Object.assign({}, s.user.user_metadata || {}, o.data); setSess(s); emit("USER_UPDATED", s); }
+        return ok({ user: s && s.user });
+      }
     },
     from: query,
     rpc: function (name, args) {

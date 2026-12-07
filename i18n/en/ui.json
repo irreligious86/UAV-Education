@@ -826,7 +826,6 @@
  "Рубрика: как отличить сделанное от сданного": "Rubric: how to tell “done” from “passed”",
  "СДАН": "PASSED",
  "СДАН ": "PASSED ",
- "Сам аккаунт создаёт Auth: пароль хранится только там, а ключ, которым можно создать пользователя напрямую, лежит на сервере и в браузер не попадает. Поэтому здесь записывается, кого ждём: почта, имя, роль и группа. Дальше либо студент регистрируется сам на странице «Кабинет» — и получает из этой записи имя, роль и группу, — либо аккаунт создают на сервере командой": "The account itself is created by Auth: the password is kept only there, and the key that could create a user directly stays on the server and never reaches the browser. So what is written here is who is expected: the address, the name, the role and the group. After that either the student signs up himself in \"Account\" — and takes his name, role and group from this row — or the account is created on the server with",
  "Самооценка": "Self-assessment",
  "Сбросить всё": "Reset everything",
  "Связываюсь с сервером…": "Contacting the server…",
@@ -1239,5 +1238,16 @@
  "✓ Зачтён: квиз пройден, у каждого пункта лабораторной есть результат": "✓ Credited: quiz passed, every lab item has a result",
  "✓ Освоен: квиз пройден, задачи решены, лабораторная выполнена": "✓ Mastered: quiz passed, problems solved, lab done",
  "✓ Освоен: квиз пройден, лабораторная выполнена": "✓ Mastered: quiz passed, lab done",
- "✓ Отмечен вручную — снять отметку": "✓ Marked manually — remove mark"
+ "✓ Отмечен вручную — снять отметку": "✓ Marked manually — remove mark",
+ "Запись говорит, кого ждём: почта, имя, роль и группа. С галочкой «Отправить письмо» на почту сразу уходит письмо от noreply@voron-cloud.uk: ссылка из него создаёт аккаунт с этими именем, ролью и группой, открывает «Кабинет» и просит студента придумать пароль. Без галочки студент регистрируется сам на странице «Кабинет» и получает из записи то же самое; письмо можно отправить и позже — кнопкой в списке.": "The row says who is expected: the address, the name, the role and the group. With “Send the letter” ticked, a letter from noreply@voron-cloud.uk goes out at once: its link creates the account with that name, role and group, opens the Account page and asks the student to choose a password. Without the tick the student signs up himself on the Account page and gets the same from the row; the letter can also be sent later, with the button in the list.",
+ "Отправить письмо": "Send the letter",
+ "отправить письмо": "send the letter",
+ "письмо ещё раз": "send it again",
+ "аккаунт создан": "account created",
+ "Письмо отправлено на ": "The letter went to ",
+ ": ссылка из него создаёт аккаунт «": ": its link creates the account “",
+ "», ведёт в кабинет и просит придумать пароль. Письмо от noreply@voron-cloud.uk — если его нет, пусть проверит «Спам».": "”, opens the Account page and asks for a password. The letter comes from noreply@voron-cloud.uk; if it is not there, the spam folder is the next place to look.",
+ "Записано без письма. Студент регистрируется сам на странице «Кабинет» — или отправь письмо кнопкой в списке.": "Saved without a letter. The student signs up himself on the Account page, or send the letter with the button in the list.",
+ "Запись сохранена, но в списке её нет — обнови страницу и отправь письмо кнопкой.": "The row is saved but is not in the list: reload the page and send the letter with the button.",
+ "Регистрация на сервере закрыта, поэтому письмо не ушло: аккаунт можно создать только на сервере командой add-user.sh.": "Sign-up is closed on the server, so the letter was not sent: the account can only be created on the server with add-user.sh."
 }

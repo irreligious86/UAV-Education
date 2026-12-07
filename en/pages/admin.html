@@ -90,7 +90,7 @@
       </div>
       <div class="gc-panel" data-adm-invites-panel hidden>
         <p class="gc-label gc-muted">Add a user</p>
-        <p class="gc-muted">The account itself is created by Auth: the password is kept only there, and the key that could create a user directly stays on the server and never reaches the browser. So what is written here is who is expected: the address, the name, the role and the group. After that either the student signs up himself in "Account" — and takes his name, role and group from this row — or the account is created on the server with <code>tools/vps/backend/add-user.sh</code>, and the row is picked up the same way. The password is the student's own: he sets it at sign-up or through the "forgot password" link.</p>
+        <p class="gc-muted">The row says who is expected: the address, the name, the role and the group. With “Send the letter” ticked, a letter from noreply@voron-cloud.uk goes out at once: its link creates the account with that name, role and group, opens the Account page and asks the student to choose a password. Without the tick the student signs up himself on the Account page and gets the same from the row; the letter can also be sent later, with the button in the list.</p>
         <form class="acc-form adm-invite" data-adm-invite-form>
           <label>Email <input type="email" name="email" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
           <label>Username <input type="text" name="username" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" pattern="[A-Za-z0-9_]{3,32}" title="3–32 characters: Latin letters, digits and _">
@@ -99,6 +99,7 @@
           <label>Group <select name="cohort_id" data-adm-invite-cohort><option value="">no group</option></select></label>
           <label>Note <input type="text" name="note" maxlength="200" autocomplete="off">
             <small class="gc-muted">for staff; the student does not see it</small></label>
+          <label class="acc-check"><input type="checkbox" name="send" value="1" checked> Send the letter</label>
           <gc-button type="submit" variant="secondary">Write the invite down</gc-button>
         </form>
         <ul class="progress-labs" data-adm-invites></ul>

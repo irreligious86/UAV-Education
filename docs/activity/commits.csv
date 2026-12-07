@@ -1,4 +1,5 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-07T22:38:11+00:00,85e4bb49,infra,,"A-037 live: Auth limits per visitor, not per Cloudflare edge",0,0,0,0,0,0,0,
 2026-12-07T22:21:09+00:00,b8884767,infra,,"Weekly plan review: the first one, and the plan it leaves behind",0,0,0,0,0,0,0,
 2026-12-07T22:16:28+00:00,8eedc732,fix,foundation,"content: L1 content fixes in both languages (T-01, T-17, cross-references)",4,0,9,9,0,0,0,diag-troubleshooting f-components-choice f-motors-esc ops-pilot-training
 2026-12-07T22:11:05+00:00,fe5038e6,i18n,,Ukrainian diagrams: 117 more labels while the plan review runs,0,0,0,0,0,0,0,

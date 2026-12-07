@@ -285,6 +285,24 @@ const LOCAL = "uav-student:progress:v1";
     assert.strictEqual(inv[0].role, "admin");
     assert.strictEqual(inv[0].created_by, "u-boss");
     assert.strictEqual(await p.inputValue(`${f} [name=email]`), "", "the form is cleared after a row is written");
+    // the letter goes out with the row (Alex, 8 December: the row alone sent nothing)
+    await p.waitForFunction(() => /Письмо отправлено на yaroslav@example.org/.test(document.querySelector("[data-acc-msg]").textContent));
+    let otp = await p.evaluate(() => JSON.parse(localStorage.getItem("fake-supabase-db")).otp);
+    assert.strictEqual(otp.length, 1);
+    assert.strictEqual(otp[0].email, "yaroslav@example.org");
+    assert.deepStrictEqual(otp[0].options.data, { username: "yaroslav_m", invited: true });
+    assert.strictEqual(otp[0].options.shouldCreateUser, true);
+    assert.match(otp[0].options.emailRedirectTo, /\/pages\/account\.html$/);
+    // a row without a name and without the letter, then the letter from the list: the name is made from the address
+    await p.fill(`${f} [name=email]`, "o.petrenko-77@example.org");
+    await p.uncheck(`${f} [name=send]`);
+    await p.click(`${f} gc-button[type=submit]`);
+    await p.waitForFunction(() => /Записано без письма/.test(document.querySelector("[data-acc-msg]").textContent));
+    assert.strictEqual((await p.evaluate(() => JSON.parse(localStorage.getItem("fake-supabase-db")).otp)).length, 1, "no letter without the tick");
+    await p.click('[data-invite-mail="o.petrenko-77@example.org"]');
+    await p.waitForFunction(() => /Письмо отправлено на o.petrenko-77@example.org/.test(document.querySelector("[data-acc-msg]").textContent));
+    otp = await p.evaluate(() => JSON.parse(localStorage.getItem("fake-supabase-db")).otp);
+    assert.strictEqual(otp[1].options.data.username, "o_petrenko_77");
     // an admin reads the roster but cannot write one
     await p.goto(`${BASE}/pages/account.html`, { waitUntil: "networkidle" });
     await p.click("[data-acc-logout]");
@@ -296,7 +314,7 @@ const LOCAL = "uav-student:progress:v1";
     await p.goto(`${BASE}/pages/admin.html`, { waitUntil: "networkidle" });
     await p.waitForSelector("[data-adm-rows] tr");
     assert.strictEqual(await p.isVisible("[data-adm-invites-panel]"), false, "the panel is the superadmin's");
-    ok("superadmin: a user is added to the roster; a taken name or address is refused; an admin cannot write one");
+    ok("superadmin: a user is added to the roster with the invitation letter; a taken name or address is refused; an admin cannot write one");
   }
 
   // 9. phone width: no horizontal overflow
@@ -308,6 +326,30 @@ const LOCAL = "uav-student:progress:v1";
     await p.screenshot({ path: path.join(require("os").tmpdir(), `acc-${page}.png`), fullPage: true });
   }
   ok("phone width: no horizontal scroll on account and admin pages");
+
+  // 10. the invitee's side of the letter: the link signs him in with a password nobody knows, so the account page
+  // asks for one of his own, and stops asking once he has set it
+  {
+    const c2 = await browser.newContext();
+    await c2.addInitScript(FAKE);
+    const q = await c2.newPage(); watch(q);
+    await q.goto(`${BASE}/index.html`, { waitUntil: "networkidle" });
+    await q.evaluate(() => {
+      window.__fakeSeed([{ id: "u-inv", email: "yaroslav@example.org", username: "yaroslav_m", password: "x".repeat(64), role: "admin", created_at: "2026-12-08T00:00:00Z" }], {});
+      localStorage.setItem("fake-supabase-session", JSON.stringify({ user: { id: "u-inv", email: "yaroslav@example.org", user_metadata: { username: "yaroslav_m", invited: true } } }));
+    });
+    await q.goto(`${BASE}/pages/account.html`, { waitUntil: "networkidle" });
+    await q.waitForSelector('[data-acc="recovery"]:not([hidden])');
+    await q.fill('[data-acc="recovery"] [name=password]', "myownpassword1");
+    await q.click('[data-acc="recovery"] gc-button[type=submit]');
+    await q.waitForSelector('[data-acc="recovery"]', { state: "hidden" });
+    const meta = await q.evaluate(() => JSON.parse(localStorage.getItem("fake-supabase-session")).user.user_metadata);
+    assert.strictEqual(meta.password_set, true);
+    await q.reload({ waitUntil: "networkidle" });
+    await q.waitForTimeout(300);
+    assert.strictEqual(await q.isVisible('[data-acc="recovery"]'), false, "not asked again after the password is set");
+    await c2.close(); ok("invitee: the letter's link asks for a password of his own, once");
+  }
 
   assert.deepStrictEqual(errors, [], "console errors: " + errors.join(" | "));
   ok("no console errors");

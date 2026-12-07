@@ -278,6 +278,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     // invites (migration 0014)
     if (/this e-?mail already has an account/i.test(m)) return T("На эту почту уже есть аккаунт: приглашение не нужно, роль и группу меняй в таблице студентов.");
     if (/this username is taken/i.test(m)) return T("Это имя пользователя уже занято.");
+    if (/signups? not allowed for otp|signups? not allowed/i.test(m)) return T("Регистрация на сервере закрыта, поэтому письмо не ушло: аккаунт можно создать только на сервере командой add-user.sh.");
     if (/this invite has been used/i.test(m)) return T("Этим приглашением уже воспользовались: менять его нельзя, можно только удалить запись.");
     if (/invites_pkey|invites_username_key/i.test(m)) return T("Такое приглашение уже есть.");
     if (/invites_username_check/i.test(m)) return T("Имя пользователя: 3–32 символа, латинские буквы, цифры и _.");
@@ -400,6 +401,10 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   function setSession(session) {
     var before = uid();
     st.session = session || null;
+    // an invitation mailed from the admin page (mailInvite) creates the account with a random password nobody
+    // knows; the flag in the user's metadata keeps asking for a password of his own until he has set one
+    var meta = st.session && st.session.user && st.session.user.user_metadata || {};
+    if (meta.invited && !meta.password_set) st.recovery = true;
     if (!st.session) {
       if (before) { try { localStorage.removeItem(LANG_PENDING); } catch (e) { /* storage off */ } }   // never carried to the next account
       st.profile = null; notify(); return Promise.resolve();
@@ -555,7 +560,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     updatePassword: function (password) {
       need();
       if (String(password || "").length < MIN_PASSWORD) return Promise.reject(new Error(T("Пароль: минимум ") + MIN_PASSWORD + T(" символов.")));
-      return st.client.auth.updateUser({ password: password }).then(check).then(function () { st.recovery = false; notify(); });
+      return st.client.auth.updateUser({ password: password, data: { password_set: true } }).then(check).then(function () { st.recovery = false; notify(); });
     },
     setLanguage: setLanguage,
     // profile picture: a 128 x 128 data URL made in the browser (assets/account-page.js), or null to remove it
@@ -728,6 +733,21 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       return st.client.from("invites").insert(row).then(check);
     },
     deleteInvite: function (email) { need(); return st.client.from("invites").delete().eq("email", email).then(check); },
+    // the letter for an invite (Alex, 8 December: the roster row alone sent nothing). No key is needed: this is the
+    // public sign-in-by-mail endpoint, open to anyone while sign-up is open. For an address without an account Auth
+    // creates it (with a random password, and handle_new_user consumes the roster row) and mails "confirm your
+    // sign-up"; the link lands on the account page, where the invited flag asks for a password of his own. For an
+    // address whose account is not confirmed yet the same call mails the letter again.
+    mailInvite: function (email, username) {
+      need();
+      email = String(email || "").trim().toLowerCase();
+      username = String(username || "").trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return Promise.reject(new Error(T("Почта написана с ошибкой: нужен вид имя@домен, без пробелов и русских букв.")));
+      if (!USERNAME_RE.test(username)) return Promise.reject(new Error(T("Имя пользователя: 3–32 символа, латинские буквы, цифры и _.")));
+      return st.client.auth.signInWithOtp({ email: email, options: {
+        shouldCreateUser: true, emailRedirectTo: new URL(root() + "pages/account.html", location.href).href,
+        data: { username: username, invited: true } } }).then(check);
+    },
     setExamPublished: function (id, on) { need(); return st.client.from("exams").update({ published: !!on }).eq("id", id).then(check); },
     deleteExam: function (id) { need(); return st.client.from("exams").delete().eq("id", id).then(check); }
   };

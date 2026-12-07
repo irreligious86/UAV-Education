@@ -395,6 +395,7 @@ consumes the row when the account appears, whichever way it appeared:
 
 | Path | Who does it | Account created by | Password |
 |---|---|---|---|
+| the roster row **and the letter** (default since 8 December) | superadmin, on the admin page | Auth, when the letter is sent; the link confirms the address | his own, asked for on the account page after the link |
 | the roster row alone | superadmin, on the admin page | the student, on `pages/account.html` | his own, at sign-up |
 | `add-user.sh --invite` | superadmin, on the server | Auth, which e-mails an invitation link | his own, after the link |
 | `add-user.sh --password` | superadmin, on the server | Auth, e-mail already confirmed | temporary, handed over in person |
@@ -425,6 +426,21 @@ consumes the row when the account appears, whichever way it appeared:
 **Tests:** `supabase/tests/test_invites.py` (19 cases: who may write, the checks, the consumed row, a deleted invite,
 a deleted group, a sign-up with no invite), `tests/e2e/accounts.e2e.js` case 14 (the panel, a refused address and
 name, an admin who may not write one).
+
+**The letter (8 December).** Alex wrote an invite on the admin page and nothing arrived: the roster row alone sends
+nothing, and the page said so only in a paragraph nobody reads before pressing the button. The form now sends the
+letter by default (a "Send the letter" tick, and a button on every row to send it later or again). It needs no key:
+`account.js` `mailInvite` calls the public sign-in-by-mail endpoint (`signInWithOtp`, `shouldCreateUser: true`),
+which anyone may call while sign-up is open. In GoTrue v2.177.0 (`internal/api/magic_link.go`) an address without a
+confirmed account goes through the ordinary `Signup` with a random 33-character password and the `data` passed
+along, so the account appears at once, `handle_new_user` consumes the roster row, and the mail is the standard
+"confirm your sign-up" letter; for an address that is still unconfirmed the same call sends it again. The account
+needs a name from the start, so a row without one gets a name made from the address, free among the accounts the
+superadmin's page has loaded. The metadata carries `invited: true`; `account.js` shows the "new password" form
+while that flag is set and `password_set` is not, and `updatePassword` sets `password_set`. When sign-up is closed
+the server answers "Signups not allowed for otp" and the page says that the letter did not go out. Tests:
+`tests/e2e/accounts.e2e.js` cases 14 (the letter with the row, without it, from the list, the made-up name) and 16
+(the invitee is asked for a password once).
 
 **Deliberately not built:** a page that creates the account itself. It would need either the service_role key in the
 browser (the whole database, in a page) or a new service on the VPS holding that key and trusting a JWT — a second

@@ -79,7 +79,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     var used = model.invites.filter(function (i) { return i.used_at; });
     function line(i) {
       var who = model.rows.filter(function (r) { return r.id === i.used_by; })[0];
-      return "<li>" + (i.used_at ? '<span class="gc-tag" data-state="ok">' + T("вошёл") + "</span> " : "") +
+      return "<li>" + (i.used_at ? '<span class="gc-tag" data-state="ok">' + T("аккаунт создан") + "</span> " : "") +
         "<strong>" + esc(i.email) + "</strong>" +
         (i.username ? " · " + esc(i.username) : T(' · <span class="gc-muted">имя выберет сам</span>')) +
         (i.role !== "student" ? ' · <span class="gc-tag" data-state="caution">' + ROLE[i.role] + "</span>" : "") +
@@ -87,11 +87,34 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
         (i.note ? ' · <span class="gc-muted">' + esc(i.note) + "</span>" : "") +
         " · " + when(i.used_at || i.created_at) +
         (i.used_at && who ? " · " + esc(who.username) : "") +
+        (model.me.isSuperadmin ? ' <button type="button" class="gc-tag" data-invite-mail="' + esc(i.email) + '">' +
+          (i.used_at ? T("письмо ещё раз") : T("отправить письмо")) + "</button>" : "") +
         (model.me.isSuperadmin ? ' <button type="button" class="gc-tag" data-invite-del="' + esc(i.email) + '">' +
           (i.used_at ? T("убрать запись") : T("отменить")) + "</button>" : "") + "</li>";
     }
     $("[data-adm-invites]").innerHTML = (pending.length ? pending.map(line).join("") : T('<li class="gc-muted">Приглашений пока нет</li>'))
       + used.slice(0, 20).map(line).join("");
+  }
+
+  // the account the letter creates needs a name at once (handle_new_user refuses one without): the roster's name,
+  // or one made from the address — free among the accounts the page has loaded, which for the superadmin is all of them
+  function nameFor(inv) {
+    if (inv.username) return inv.username;
+    var base = String(inv.email).split("@")[0].toLowerCase().replace(/[^a-z0-9_]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 28);
+    if (base.length < 3) base = ("user_" + base).slice(0, 28);
+    var taken = {}; model.rows.forEach(function (r) { taken[r.username] = 1; });
+    model.invites.forEach(function (i) { if (i.username && i.email !== inv.email) taken[i.username] = 1; });
+    var name = base, k = 1;
+    while (taken[name]) name = base + "_" + (++k);
+    return name;
+  }
+
+  function mailInvite(inv) {
+    var A = window.UAVAccount, name = nameFor(inv);
+    return A.mailInvite(inv.email, name).then(function () {
+      return loadInvites(T("Письмо отправлено на ") + inv.email + T(": ссылка из него создаёт аккаунт «") + name +
+        T("», ведёт в кабинет и просит придумать пароль. Письмо от noreply@voron-cloud.uk — если его нет, пусть проверит «Спам»."));
+    });
   }
 
   function loadInvites(note) {
@@ -335,14 +358,26 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
             if (r.el) { try { r.el.focus(); } catch (err) { /* ignore */ } }
             return;
           }
-          var d = Object.fromEntries(new FormData(form).entries());
+          var d = Object.fromEntries(new FormData(form).entries()), send = !!d.send;
+          delete d.send;
           A.createInvite(d).then(function () {
             form.reset(); renderInvites();
-            return loadInvites(T("Записано. Студент регистрируется сам — или аккаунт создают на сервере командой add-user.sh."));
+            if (!send) return loadInvites(T("Записано без письма. Студент регистрируется сам на странице «Кабинет» — или отправь письмо кнопкой в списке."));
+            return loadInvites().then(function () {
+              var inv = model.invites.filter(function (i) { return i.email === String(d.email).trim().toLowerCase(); })[0];
+              if (!inv) throw new Error(T("Запись сохранена, но в списке её нет — обнови страницу и отправь письмо кнопкой."));
+              return mailInvite(inv);
+            });
           }).catch(fail);
         });
         form.querySelectorAll("gc-button[type=submit]").forEach(function (b) { b.addEventListener("click", function () { form.requestSubmit(); }); });
         $("[data-adm-invites]").addEventListener("click", function (e) {
+          var m = e.target.closest("[data-invite-mail]");
+          if (m) {
+            var inv = model.invites.filter(function (i) { return i.email === m.getAttribute("data-invite-mail"); })[0];
+            if (inv) { m.disabled = true; mailInvite(inv).catch(fail).then(function () { m.disabled = false; }); }
+            return;
+          }
           var d = e.target.closest("[data-invite-del]"); if (!d) return;
           var mail = d.getAttribute("data-invite-del");
           if (!window.confirm(T("Удалить запись для ") + mail + T("? Если аккаунт уже создан, он останется."))) return;

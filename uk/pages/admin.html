@@ -90,7 +90,7 @@
       </div>
       <div class="gc-panel" data-adm-invites-panel hidden>
         <p class="gc-label gc-muted">Додати користувача</p>
-        <p class="gc-muted">Сам акаунт створює Auth: пароль зберігається лише там, а ключ, яким можна створити користувача напряму, лежить на сервері й у браузер не потрапляє. Тому тут записується, кого чекаємо: пошта, ім'я, роль і група. Далі або студент реєструється сам на сторінці «Кабінет» — і отримує з цього запису ім'я, роль і групу, — або акаунт створюють на сервері командою <code>tools/vps/backend/add-user.sh</code>, і запис підхопиться так само. Пароль задає сам студент: під час реєстрації або за посиланням «Забули пароль».</p>
+        <p class="gc-muted">Запис каже, на кого чекаємо: пошта, ім’я, роль і група. З позначкою «Надіслати лист» на пошту одразу йде лист від noreply@voron-cloud.uk: посилання з нього створює акаунт із цими ім’ям, роллю та групою, відкриває «Кабінет» і просить студента вигадати пароль. Без позначки студент реєструється сам на сторінці «Кабінет» і отримує із запису те саме; лист можна надіслати й пізніше — кнопкою у списку.</p>
         <form class="acc-form adm-invite" data-adm-invite-form>
           <label>Пошта <input type="email" name="email" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
           <label>Ім'я користувача <input type="text" name="username" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" pattern="[A-Za-z0-9_]{3,32}" title="3–32 символи: латинські літери, цифри та _">
@@ -99,6 +99,7 @@
           <label>Група <select name="cohort_id" data-adm-invite-cohort><option value="">без групи</option></select></label>
           <label>Примітка <input type="text" name="note" maxlength="200" autocomplete="off">
             <small class="gc-muted">для адміністрації, студент її не бачить</small></label>
+          <label class="acc-check"><input type="checkbox" name="send" value="1" checked> Надіслати лист</label>
           <gc-button type="submit" variant="secondary">Записати запрошення</gc-button>
         </form>
         <ul class="progress-labs" data-adm-invites></ul>

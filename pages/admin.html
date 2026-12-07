@@ -89,7 +89,7 @@
       </div>
       <div class="gc-panel" data-adm-invites-panel hidden>
         <p class="gc-label gc-muted">Добавить пользователя</p>
-        <p class="gc-muted">Сам аккаунт создаёт Auth: пароль хранится только там, а ключ, которым можно создать пользователя напрямую, лежит на сервере и в браузер не попадает. Поэтому здесь записывается, кого ждём: почта, имя, роль и группа. Дальше либо студент регистрируется сам на странице «Кабинет» — и получает из этой записи имя, роль и группу, — либо аккаунт создают на сервере командой <code>tools/vps/backend/add-user.sh</code>, и запись подхватится так же. Пароль задаёт сам студент: при регистрации или по ссылке «Забыли пароль».</p>
+        <p class="gc-muted">Запись говорит, кого ждём: почта, имя, роль и группа. С галочкой «Отправить письмо» на почту сразу уходит письмо от noreply@voron-cloud.uk: ссылка из него создаёт аккаунт с этими именем, ролью и группой, открывает «Кабинет» и просит студента придумать пароль. Без галочки студент регистрируется сам на странице «Кабинет» и получает из записи то же самое; письмо можно отправить и позже — кнопкой в списке.</p>
         <form class="acc-form adm-invite" data-adm-invite-form>
           <label>Почта <input type="email" name="email" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
           <label>Имя пользователя <input type="text" name="username" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" pattern="[A-Za-z0-9_]{3,32}" title="3–32 символа: латинские буквы, цифры и _">
@@ -98,6 +98,7 @@
           <label>Группа <select name="cohort_id" data-adm-invite-cohort><option value="">без группы</option></select></label>
           <label>Заметка <input type="text" name="note" maxlength="200" autocomplete="off">
             <small class="gc-muted">для администрации, студент её не видит</small></label>
+          <label class="acc-check"><input type="checkbox" name="send" value="1" checked> Отправить письмо</label>
           <gc-button type="submit" variant="secondary">Записать приглашение</gc-button>
         </form>
         <ul class="progress-labs" data-adm-invites></ul>
