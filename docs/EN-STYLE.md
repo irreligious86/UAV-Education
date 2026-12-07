@@ -54,3 +54,13 @@ The guard prints the number of changed lines and of spaced dashes before and aft
 |---|---|---|
 | betaflight | 23 | done (slot 53, 5 parts, 7 Dec): 1094 lines changed, spaced dashes in the section about 1980 → 246 (source titles, empty table cells, macro lines, two headings). Sentences without a dash were only skimmed in bf-rates-rc, bf-tuning-method and the last five files: articles and word order there go to the slot 55 check |
 | inav | 16 | done (slot 54, 3 parts, 7 Dec): 793 lines changed, spaced dashes 1318 → 140 (source titles, empty table cells, macro lines, a few asides). Sentences without a dash were read once; an article-by-article check goes to slot 55 |
+
+## Second read (7 December)
+
+Twelve lessons whose sentences without a dash had only been skimmed were read line by line against the Russian by
+two agents: bf-rates-rc, bf-tuning-method, bf-features-tour, bf-gps-setup, bf-hd-osd-video, bf-led-buzzer,
+bf-servos-pwm, inav-mixer-vtol, inav-mc-tuning, inav-sensors-extra, inav-cli-backup, inav-osd-hd. 238 lines changed
+(verbless fragments, articles, word order, calques). Three meaning mismatches found and fixed: "five quantities"
+above a six-row table in bf-tuning-method (wrong in the Russian too), an added "only" in bf-features-tour, a dropped
+"in an unexpected switch position" in the inav-mixer-vtol lab card. Table rows and headings of the second six files
+were read in English only.

@@ -119,7 +119,7 @@ out = constrain(mid + s, min, max)
 
 A sum of ±500 takes the servo exactly to `max`/`min`: the endpoints scale the travel; they do not clip it. Clipping starts when the sum of the rules goes beyond ±500 (the sum of the weights is more than 100). Reversing: a negative `rate` reverses the whole servo, the sign of a weight reverses one axis (the rule for choosing is in inav-setup-wing). A servo without rules in the current profile sits at `mid`.
 
-After the formula the `servo_lpf_hz` filter is applied and then the `min`/`max` limit once more. The outputs are physically assigned consecutively from the lowest to the highest servo number used across both profiles (`servos.c:147–172, 294–300`): rules for servos 1, 2 and 6 take six outputs, three of them wasted. Servo power (a separate BEC, stall current, common ground) is in bf-servos-pwm and is not repeated here.
+After the formula, the `servo_lpf_hz` filter is applied, and then the `min`/`max` limit once more. The outputs are physically assigned consecutively from the lowest to the highest servo number used across both profiles (`servos.c:147–172, 294–300`): rules for servos 1, 2 and 6 take six outputs, three of them wasted. Servo power (a separate BEC, stall current, common ground) is in bf-servos-pwm and is not repeated here.
 
 ### Outputs and timers
 An S output on the board is a channel of a hardware timer. A timer has one counter and one period for all its channels: a servo timer is set to a period of `1 MHz / servo_pwm_rate` (`pwm_output.c:738`), and a motor timer to the DShot bit rate or the OneShot frame rate. So a motor and a servo on the same timer are incompatible, and INAV assigns functions to whole timers (`pwm_mapping.c:273–369`):
@@ -148,7 +148,7 @@ The tables from the Configurator 9.1.0 presets (the rules are numbered consecuti
 An elevon with weights 50 + 50 reaches its endpoint only with full commands on both axes at once. Flaperons: `set has_flaps = ON` makes the FLAPERON mode (id 34) available, and input 14 outputs `flaperon_throw_offset` (200 µs, 50…450). The lines `smix 4 2 14 100 20 -1` and `smix 5 3 14 -100 20 -1` lower both ailerons; `speed 20` stretches the deployment over 200 / (20 × 10) = 1.0 s. The firmware has no separate “flap modes”: positions are set with a radio channel (inputs 8–11) or with several rules with logic conditions. Aileron differential is built from the halves 23/24 instead of input 0: weight 100 on the half that raises the aileron and 60 on the one that lowers it; on the mirrored servo the weights are swapped. Which half raises depends on how the servo is mounted; check on the bench.
 
 ### Gimbals and the head tracker
-**A servo gimbal** is two rules with inputs 12 and 13. They are non-zero only with the CAMSTAB mode (id 8) active. Input 12 gives 500 / 90 = 5.56 units per degree of pitch, input 13 gives 2.78 units per degree of roll. For a servo with 11.11 µs/° a 1 : 1 compensation requires a weight of 200 in pitch and 400 in roll; the sign comes from a tilt test.
+**A servo gimbal** is two rules with inputs 12 and 13. They are non-zero only with the CAMSTAB mode (id 8) active. Input 12 gives 500 / 90 = 5.56 units per degree of pitch, input 13 gives 2.78 units per degree of roll. For a servo with 11.11 µs/°, 1 : 1 compensation requires a weight of 200 in pitch and 400 in roll; the sign comes from a tilt test.
 
 **A serial gimbal** (since INAV 8, the Walksnail GM protocol): the GIMBAL port function (67108864). The radio channels are set by `gimbal_pan_channel`, `gimbal_tilt_channel`, `gimbal_roll_channel` (0 means none), the sensitivity by `gimbal_sensitivity` (−16…15), the center trim by `gimbal_pan_trim`, `gimbal_tilt_trim`, `gimbal_roll_trim` (±500). The modes: GIMBAL LEVEL TILT (65), GIMBAL LEVEL ROLL (66), GIMBAL CENTER (67), GIMBAL HEADTRACKER (68). The mixer does not control a serial gimbal.
 
@@ -163,7 +163,7 @@ There are two profiles (`MAX_MIXER_PROFILE_COUNT`); the F411 and other boards wi
 | `mixer_control_profile_linking`, `mixer_automated_switch`, `mixer_switch_trans_timer`, `tailsitter_orientation_offset`, `transition_pid_mmix_multiplier_*` | `servo` (min, max, mid, rate) |
 | the `mmix` and `smix` tables | board alignment, ports, modes |
 
-Without the `MIXER PROFILE 2` mode a profile change requires a reboot. With it (id 62) the profile changes in flight: profile 2 when the mode is active, otherwise profile 1. `mixer_control_profile_linking = ON` makes the control profile follow the mixer profile (before 9.0 the setting was called `mixer_pid_profile_linking`); the documentation recommends ON in both profiles. With OFF the airplane will fly on the multirotor PIDs.
+Without the `MIXER PROFILE 2` mode, a profile change requires a reboot. With it (id 62) the profile changes in flight: profile 2 when the mode is active, otherwise profile 1. `mixer_control_profile_linking = ON` makes the control profile follow the mixer profile (before 9.0 the setting was called `mixer_pid_profile_linking`); the documentation recommends ON in both profiles. With OFF, the airplane will fly on the multirotor PIDs.
 
 ### VTOL: the transition and its limitations
 INAV supports three layouts (`docs/VTOL.md`): a separate pusher motor (“4+1”, the simplest to set up), tilting motors (tilt-rotor) and a tailsitter (`tailsitter_orientation_offset = ON` in the hover profile: a 90° pitch rotation of the orientation, and +45° to the ANGLE target in the transition). The comparison with ArduPilot, where VTOL is one parameter set `Q_ENABLE`, `Q_FRAME_CLASS`, `Q_TRANSITION_MS`, `Q_ASSIST_SPEED`, `Q_TILT_TYPE`, is in ap-quadplane.
@@ -173,8 +173,8 @@ The `MIXER TRANSITION` mode (id 63) enables “transition mixing” in the curre
 What was verified against `mixer_profile.c`:
 - The transition is **time-based, not airspeed-based**: an airspeed sensor takes no part in the transition logic.
 - A profile change is rejected while sensor calibration is in progress, the CLI is open or any navigation mode is active, including ALTHOLD (`navState` is not IDLE).
-- Transition mixing works only without navigation or in ALTHOLD; in POSHOLD, RTH and a mission input 38 is 0.
-- In failsafe the switches are not read; only the automated transition is left.
+- Transition mixing works only without navigation or in ALTHOLD; in POSHOLD, RTH and a mission, input 38 is 0.
+- In failsafe, the switches are not read; only the automated transition is left.
 
 The automated transition: with `mixer_automated_switch = ON` in the multirotor profile, on RTH, if home is farther than 3 × `nav_fw_loiter_radius` (225 m at the default 7500 cm), the aircraft holds altitude, enables transition mixing for `mixer_switch_trans_timer` × 0.1 s and switches to the airplane profile. With `ON` in the airplane profile, it switches back before the RTH landing; the timer is taken from the current profile. A mandatory condition is that the `MIXER PROFILE 2` mode is assigned to a channel.
 
@@ -202,7 +202,7 @@ smix 3 4 2 100 0 -1
 
 {{diagram:inav-vtol-transition-timeline|In the hover profile the pusher motor is stopped, in the transition it gives a fixed 1300 µs for 4.0 s, and only after the profile change does it follow the stick.}}
 
-In the hover motors 0–3 stabilize and the pusher is stopped; the control surfaces work at half weight: the documentation advises keeping them so that you can recover from a dive at speed. In the transition the pusher gives −(−1.3) × 1000 = 1300 µs. After the profile change motors 0–3 are stopped with the −1 placeholders, the pusher follows the throttle, and servo 4 (the rudder) gets a rule. For a tilt-rotor, instead of the fifth motor there is a tilt servo: in the airplane profile `smix … 5 29 -100 0 -1` (1000 µs, forward), in the multirotor profile `smix … 5 29 100 0 -1` (2000 µs, up) plus `smix … 5 38 -100 150 -1`: in the transition the sum is 500 − 500 = 0, and the servo gets to 1500 µs (45°) in 500 / 1500 = 0.33 s.
+In the hover, motors 0–3 stabilize and the pusher is stopped; the control surfaces work at half weight: the documentation advises keeping them so that you can recover from a dive at speed. In the transition, the pusher gives −(−1.3) × 1000 = 1300 µs. After the profile change, motors 0–3 are stopped with the −1 placeholders, the pusher follows the throttle, and servo 4 (the rudder) gets a rule. For a tilt-rotor, instead of the fifth motor there is a tilt servo: in the airplane profile `smix … 5 29 -100 0 -1` (1000 µs, forward), in the multirotor profile `smix … 5 29 100 0 -1` (2000 µs, up) plus `smix … 5 38 -100 150 -1`: in the transition the sum is 500 − 500 = 0, and the servo gets to 1500 µs (45°) in 500 / 1500 = 0.33 s.
 
 ### Reference table
 | Setting | Default | Range | Where |
@@ -241,7 +241,7 @@ There are no settings with the prefix `mixer_vtol_` in 9.1.0: all of VTOL is in 
 > - **Expected result:** six `mmix` lines and motor values; the servo pulse table; the output layout and `timer_output_mode` commands; the VTOL state table and three errors
 > - **Pass criteria:** `mmix` to three decimals, motors ±1; ten pulses ±1 µs, clipping in one case only, deployment 1.0 s; 7 servo outputs for 4 motors; `status` without `PWM output init error`, the pusher motor shows the calculated value in the transition; in full in the self-check at the end
 > - **Typical errors:** `+sin φ` used, so all roll signs are reversed; servo ends taken as 1000/2000, giving 1820 instead of 1748; `mixer_switch_trans_timer = 4` is 0.4 s, not 4 s: a stall on RTH
-> - **Safety:** bench, props off, servos on a separate BEC; abort if a motor spins unexpectedly, a servo buzzes at its stop or the controller reboots; first transition: each profile flown alone, height above the measured transition height loss with margin, nobody within 30 m, ANGLE or ACRO only; abort: back to the hover profile
+> - **Safety:** bench, props off, servos on a separate BEC; abort if a motor spins in an unexpected switch position, a servo buzzes at its stop or the controller reboots; first transition: each profile flown alone, height above the measured transition height loss with margin, nobody within 30 m, ANGLE or ACRO only; abort: back to the hover profile
 
 All four steps are solved on paper or in twenty lines of Python; the answers are fully determined by the formulas and tables of this module. The reference numbers were produced by a script that repeats the integer arithmetic of `servos.c` and the algorithm of `pwm_mapping.c` of the 9.1.0 tree.
 
@@ -320,7 +320,7 @@ smix 2 3 0 50 0 -1
 First, for the **correct** config from the theory, fill in the table with what motors 0–3, motor 4, servo 1 (with a pitch `axisPID` of +200) and servo 4 output in three states: hover, transition (MIXER TRANSITION active), the airplane profile. Then find three errors in the config above. The owner wanted a 4 s acceleration with the pusher motor at 30 % and separate PIDs in each profile.
 
 ### Moving to real hardware
-On the bench, props off. Save a `diff all`. On the Mixer tab compare the timer colors with your table from the `target.c` of your board and assign `timer_output_mode`; after a reboot `status` must not contain `PWM output init error`, and the `PWMOUT` flag must be absent. Turn on “Enable motor and servo output” and on the Outputs tab check every servo: center, endpoints without stalling or buzzing, direction by the rule from inav-setup-wing. Power the servos from a separate BEC (bf-servos-pwm). For a VTOL: flip the three-position switch and watch in Outputs that the pusher motor shows exactly `−throttle × 1000` in the transition and that the hover motors are stopped after the profile change. Abort if: any motor spins in an unexpected switch state, a servo buzzes at its stop, the flight controller reboots when the servos move. The first transition in the air comes only after each profile has flown on its own, at a height above the measured transition height loss with margin, with nobody within 30 m; the abort is switching back to the hover profile; fly the transition only in ANGLE or ACRO with no navigation mode active: with ALTHOLD, CRUISE or another navigation mode active the firmware refuses the profile change (`outputProfileHotSwitch` in `mixer_profile.c`; the "profile switch does nothing" symptom below).
+On the bench, props off. Save a `diff all`. On the Mixer tab, compare the timer colors with your table from the `target.c` of your board and assign `timer_output_mode`; after a reboot, `status` must not contain `PWM output init error`, and the `PWMOUT` flag must be absent. Turn on “Enable motor and servo output” and check every servo on the Outputs tab: center, endpoints without stalling or buzzing, direction by the rule from inav-setup-wing. Power the servos from a separate BEC (bf-servos-pwm). For a VTOL: flip the three-position switch and watch in Outputs that the pusher motor shows exactly `−throttle × 1000` in the transition and that the hover motors are stopped after the profile change. Abort if: any motor spins in an unexpected switch state, a servo buzzes at its stop, the flight controller reboots when the servos move. The first transition in the air comes only after each profile has flown on its own, at a height above the measured transition height loss with margin, with nobody within 30 m; the abort is switching back to the hover profile; fly the transition only in ANGLE or ACRO with no navigation mode active: with ALTHOLD, CRUISE or another navigation mode active, the firmware refuses the profile change (`outputProfileHotSwitch` in `mixer_profile.c`; the "profile switch does nothing" symptom below).
 
 Self-check: the lab is done when:
 - step 1: the six `mmix` lines match the reference to the third decimal place, and the six motor values to ±1;
@@ -367,12 +367,12 @@ Step 4.
 | Servo 1, pitch +200 | 1600 µs | 1600 µs | 1700 µs |
 | Servo 4 | 1500 µs (no rules) | 1500 µs | follows yaw |
 
-The errors: 1) `mmix 4 -1.000` is a placeholder, and the motor will not spin up in the transition; 30 % needs −1.300. 2) `mixer_switch_trans_timer = 4` is 0.4 s, not 4 s; 40 is needed. Together with the first error an automated RTH will switch to the airplane profile with almost no airspeed, which is a stall. 3) `mixer_control_profile_linking = OFF`: the linking is checked in the profile being switched to, so on the return to the hover the control profile stays the airplane one: a multirotor on fixed-wing PIDs. Typical misses: calling the half `smix` weights an error (that is a recommendation of the documentation) or the absence of a rule for servo 4 in profile 2 (a servo without rules sits at `mid`).
+The errors: 1) `mmix 4 -1.000` is a placeholder, and the motor will not spin up in the transition; 30 % needs −1.300. 2) `mixer_switch_trans_timer = 4` is 0.4 s, not 4 s; it should be 40. Together with the first error, an automated RTH will switch to the airplane profile with almost no airspeed, which is a stall. 3) `mixer_control_profile_linking = OFF`: the linking is checked in the profile being switched to, so on the return to the hover the control profile stays the airplane one: a multirotor on fixed-wing PIDs. Typical misses: calling the half `smix` weights an error (that is a recommendation of the documentation) or the absence of a rule for servo 4 in profile 2 (a servo without rules sits at `mid`).
 
 ## diagnostics
 - **Symptom:** the copter flips on takeoff right after liftoff
   - Possible cause: the `mmix` lines do not match the real motor positions, the outputs are mixed up, the motors spin the wrong way or the props are on the wrong motors; props-out without `motor_direction_inverted = ON`.
-  - What to do: without props spin the motors one at a time on the Outputs tab and compare the position and the direction with the table; recalculate the line from the azimuth (`roll = −sin φ`, `pitch = −cos φ`).
+  - What to do: without props, spin the motors one at a time on the Outputs tab and compare the position and the direction with the table; recalculate the line from the azimuth (`roll = −sin φ`, `pitch = −cos φ`).
   - Consequences: if only the yaw sign is wrong, the result is not a flip but a fast spin around the vertical axis.
 - **Symptom:** it does not arm, `status` has the `PWMOUT` flag
   - Possible cause: there were not enough timers for the motors or the servos; a DShot motor landed on a timer without DMA.
@@ -386,8 +386,8 @@ The errors: 1) `mmix 4 -1.000` is a placeholder, and the motor will not spin up 
 - **Symptom:** the gimbal does not respond to tilt
   - Possible cause: the CAMSTAB mode is not active, so inputs 12 and 13 are zero.
   - What to do: assign CAMSTAB to a channel or to a permanent range; choose the weight from the µs/° of the servo.
-- **Symptom:** after pasting a `diff` the pusher motor disappeared
-  - Possible cause: in the profile a line with `throttle` 0 preceded it, so the `mmix` output stopped at it, and the motor line did not get into the backup.
+- **Symptom:** after pasting a `diff`, the pusher motor disappeared
+  - Possible cause: a line with `throttle` 0 preceded it in the profile, so the `mmix` output stopped at it, and the motor line did not get into the backup.
   - What to do: write placeholders as −1.000; after a restore compare `mmix` in both profiles.
 - **Symptom:** the profile switch has no effect
   - Possible cause: a navigation mode is active (including ALTHOLD), sensor calibration is running after power-up, the CLI is open or the board has one profile (F411).
@@ -395,7 +395,7 @@ The errors: 1) `mmix 4 -1.000` is a placeholder, and the motor will not spin up 
 - **Symptom:** the pusher motor spins in the hover at low throttle
   - Possible cause: `airmode_type = THROTTLE_THRESHOLD`, which the documentation forbids for VTOL.
   - What to do: `STICK_CENTER` or `STICK_CENTER_ONCE`.
-- **Symptom:** on RTH the aircraft switched to the airplane profile and stalled
+- **Symptom:** on RTH, the aircraft switched to the airplane profile and stalled
   - Possible cause: `mixer_switch_trans_timer` is small or 0, the pusher motor is written as a −1 placeholder.
   - What to do: measure the time to accelerate to a speed 20–30 % above stall in a manual transition and write it in tenths of a second.
   - Consequences: a loss of tens of meters of altitude; below that margin the automated transition must not be enabled.

@@ -33,7 +33,7 @@ source_hash: ab51536ba443
 ---
 
 ## summary
-In INAV the PID, rate and filter numbers look like those in Betaflight but are computed differently: `roll_rate = 20` is 200 °/s, the RPM filter is fed by ESC telemetry over a UART and not by bidirectional DShot, and above stabilization there are four more navigation controllers with their own scales. This module works through all of that from the INAV 9.1.0 source: how an integer from `diff` turns into a gain, the stick curve formula, the filter chain in the order it is applied, every `ez_*` setting and the formulas by which EZ Tune rewrites the PIDs and filters, the multirotor navigation PIDs and the tuning order for a GPS copter with the Blackbox fields for each step. The practice needs no hardware and no simulator: compute the gains and the rate from a `diff` fragment, apply the EZ Tune formulas to three sets of sliders, choose a setting and a direction from altitude and position hold symptoms, and find three errors in a config.
+In INAV, the PID, rate and filter numbers look like those in Betaflight but are computed differently: `roll_rate = 20` is 200 °/s, the RPM filter is fed by ESC telemetry over a UART and not by bidirectional DShot, and above stabilization there are four more navigation controllers with their own scales. This module works through all of that from the INAV 9.1.0 source: how an integer from `diff` turns into a gain, the stick curve formula, the filter chain in the order it is applied, every `ez_*` setting and the formulas by which EZ Tune rewrites the PIDs and filters, the multirotor navigation PIDs and the tuning order for a GPS copter with the Blackbox fields for each step. The practice needs no hardware and no simulator: compute the gains and the rate from a `diff` fragment, apply the EZ Tune formulas to three sets of sliders, choose a setting and a direction from altitude and position hold symptoms, and find three errors in a config.
 
 ## theory
 ### Where the settings live
@@ -84,7 +84,7 @@ What else affects the rate loop:
 
 Multirotor TPA: factor = (100 − `tpa_rate` · (throttle − breakpoint) / (2000 − breakpoint)) / 100 at a throttle from the breakpoint to 1999; at exactly 2000 it is (100 − min(`tpa_rate`, 100)) / 100.
 
-**Warning: on a multirotor `tpa_rate` is no more than 100.** The range up to 200 in 9.x exists for the airplane branch, where the factor is clamped to 0.3…2.0. The multirotor branch has no lower bound: the factor passes through zero at a throttle of breakpoint + (2000 − breakpoint) · 100 / `tpa_rate` and is negative beyond that. An example for `tpa_rate` = 150 and breakpoint 1500: at throttle 1700 the factor is (100 − 150 · 200 / 500) / 100 = 0.40; around 1833 it is zero and P, D and CD are off; at 1900 it is (100 − 150 · 400 / 500) / 100 = −0.20, and at 1999 it is −0.50. A negative factor flips the sign of P, D and CD: the controller amplifies the error instead of removing it, and at high throttle the aircraft shakes and flips itself; I meanwhile works as usual and does not save it. With `tpa_rate` = 200 the zero already comes at throttle 1750, and at 1999 the factor is almost −1. The CLI accepts such a value silently. And exactly 100 is not a safe maximum: at full throttle the factor is 0, and there is no P and D stabilization. The in-flight adjustment is limited to the same 0…200: function 54 in `adjrange` on a multirotor can take `tpa_rate` beyond 100 right in the air (`inav-adjustments`). `apa_pow` and `tpa_pitch_compensation`, new in 9.x, apply to an airplane.
+**Warning: on a multirotor `tpa_rate` is no more than 100.** The range up to 200 in 9.x exists for the airplane branch, where the factor is clamped to 0.3…2.0. The multirotor branch has no lower bound: the factor passes through zero at a throttle of breakpoint + (2000 − breakpoint) · 100 / `tpa_rate` and is negative beyond that. An example for `tpa_rate` = 150 and breakpoint 1500: at throttle 1700 the factor is (100 − 150 · 200 / 500) / 100 = 0.40; around 1833 it is zero and P, D and CD are off; at 1900 it is (100 − 150 · 400 / 500) / 100 = −0.20, and at 1999 it is −0.50. A negative factor flips the sign of P, D and CD: the controller amplifies the error instead of removing it, and at high throttle the aircraft shakes and flips itself; I meanwhile works as usual and does not save it. With `tpa_rate` = 200, the zero already comes at throttle 1750, and at 1999 the factor is almost −1. The CLI accepts such a value silently. And exactly 100 is not a safe maximum: at full throttle the factor is 0, and there is no P and D stabilization. The in-flight adjustment is limited to the same 0…200: function 54 in `adjrange` on a multirotor can take `tpa_rate` beyond 100 right in the air (`inav-adjustments`). `apa_pow` and `tpa_pitch_compensation`, new in 9.x, apply to an airplane.
 
 ### Rates and expo
 `roll_rate`, `pitch_rate` (4…180) and `yaw_rate` (1…180) are set in tens of °/s: the default 20 is 200 °/s at full stick. A number from Betaflight cannot be carried over here. `rc_expo` = 70 and `rc_yaw_expo` = 20 (0…100) change only the shape of the curve. The formula from `fc/rc_curves.c`, with s the stick deflection from −1 to 1 after the deadband (`deadband` = 2) and e = expo / 100:
@@ -94,7 +94,7 @@ rcCommand = lrint(500 · s · (1 − e · (1 − s²)))        −500…500, an 
 ω = rcCommand / 500 · rate · 10                        °/s
 ```
 
-At the defaults half stick gives 119 / 500 · 200 = 47.6 °/s, not 100: an expo of 70 flattens the center strongly. `manual_roll_rate`, `manual_pitch_rate`, `manual_yaw_rate` (in percent) and `manual_rc_expo` work only in MANUAL mode, which a multirotor does not have, so leave them alone. `thr_mid` = 50 and `thr_expo` = 0 set the throttle curve.
+At the defaults, half stick gives 119 / 500 · 200 = 47.6 °/s, not 100: an expo of 70 flattens the center strongly. `manual_roll_rate`, `manual_pitch_rate`, `manual_yaw_rate` (in percent) and `manual_rc_expo` work only in MANUAL mode, which a multirotor does not have, so leave them alone. `thr_mid` = 50 and `thr_expo` = 0 set the throttle curve.
 
 ### ANGLE and HORIZON
 The angle loop is a single P: rate setpoint = angle error × `mc_p_level` / 6.56, limited by the rate of the axis. At the default 20 that is 3.05 1/s: an error of 10° gives 30.5 °/s. The other two numbers are neither I nor D:
@@ -123,7 +123,7 @@ The order is taken from `gyroUpdate()`, `gyroFilter()` and `pidController()`.
 | 8 | Smith predictor | `smith_predictor_delay` 0 ms (0…8; 0 means off), `smith_predictor_strength` 0.5, `smith_predictor_lpf_hz` 50 | compensates for the filter delay, already inside the PID |
 | 9 | D-term LPF | `dterm_lpf_hz` 110 (0…500), `dterm_lpf_type` PT2 (`PT1`, `BIQUAD`, `PT2`, `PT3`, `LULU`) | the D branch only |
 
-**The RPM filter and DShot.** INAV 9.1.0 has no bidirectional DShot. RPM comes over a separate ESC telemetry wire: a UART with function 262144 (“ESC output/telemetry” in the Configurator), 115200 baud, a 10-byte frame. The firmware polls the motors one at a time, so on a quadcopter the RPM of each motor is updated no more than about 290 times a second (a frame takes 0.87 ms, and there are four motors), and on an octocopter half as often; the real rate depends on the ESC. In Betaflight the eRPM of every motor arrives in every loop. The consequence: the INAV notch lags behind sharp throttle changes, and you should not remove the dynamic notch after enabling the RPM filter. The filter is initialized only if the ESC telemetry port is open: without it `rpm_gyro_filter_enabled = ON` silently does nothing. `motor_poles` (14) must match the motor.
+**The RPM filter and DShot.** INAV 9.1.0 has no bidirectional DShot. RPM comes over a separate ESC telemetry wire: a UART with function 262144 (“ESC output/telemetry” in the Configurator), 115200 baud, a 10-byte frame. The firmware polls the motors one at a time, so on a quadcopter the RPM of each motor is updated no more than about 290 times a second (a frame takes 0.87 ms, and there are four motors), and on an octocopter half as often; the real rate depends on the ESC. In Betaflight the eRPM of every motor arrives in every loop. The consequence: the INAV notch lags behind sharp throttle changes, and you should not remove the dynamic notch after enabling the RPM filter. The filter is initialized only if the ESC telemetry port is open: without it, `rpm_gyro_filter_enabled = ON` silently does nothing. `motor_poles` (14) must match the motor.
 
 The difference from Betaflight in one table (the theory of filters and PIDs is in bf-filters, bf-rpm-filter and bf-pid; the Betaflight values are for 2025.12):
 
@@ -245,8 +245,8 @@ A spiral in POSHOLD with a growing radius (toilet bowl) is not a PID problem. Th
 > - **Steps:** 1–4: calculation on paper (coefficients and rate, EZ Tune, symptom → setting, three errors); moving to hardware: CLI without props, then the field
 > - **Expected result:** roll and pitch kP, kI, kD, kCD; the EZ Tune table for A, B, C; setting and direction for four cases; three errors with consequences; a hover log
 > - **Pass criteria:** rate at 60 % stick 133 °/s (±1); TPA 0.90; ANGLE setpoint 39.6 °/s (±0.2); tables B and C (`smith_predictor_delay` ±0.01 ms); 5.66 m/s² (±0.05); hardware: `gyroADC` follows `axisRate` without oscillation, ALTHOLD within ±0.5 m, POSHOLD comes back no more than 1 m; in full in the self-check at the end
-> - **Typical errors:** kI = 1.06 means I was divided by 31 like P; 216 °/s at 60 % means expo was forgotten; in case 1 `nav_mc_pos_xy_p` raised, but the target stays at 12 m; missing `dshot_bidir` named as an error, but there is no such setting
-> - **Safety:** props off while in the CLI; a `diff all` backup; nobody within 15 m (30 m for 7″+), PREARM switch on 7″+; manual modes up to 3 m, navigation at 5–10 m; oscillation or drift: ANGLE, land; after 30 s of hover land and touch the motors, hot: restore the previous cutoff; one group of settings per flight
+> - **Typical errors:** kI = 1.06 means I was divided by 31 like P; 216 °/s at 60 % means expo was forgotten; in case 1 `nav_mc_pos_xy_p` was raised, but the target stays at 12 m; a missing `dshot_bidir` was named as an error, but there is no such setting
+> - **Safety:** props off while in the CLI; a `diff all` backup; nobody within 15 m (30 m for 7″+), PREARM switch on 7″+; manual modes up to 3 m, navigation at 5–10 m; oscillation or drift: ANGLE, land; after 30 s of hover, land and touch the motors; if hot, restore the previous cutoff; one group of settings per flight
 
 No hardware or simulator is needed: a calculator is enough. All the numbers below were produced by a script that repeats the arithmetic of `ez_tune.c`, `rc_curves.c` and `pid.c`; the config fragments are teaching examples assembled by hand from the 9.1.0 names, not the output of a real aircraft.
 
@@ -294,11 +294,11 @@ Calculate the values EZ Tune writes for sets A, B and C and fill in the table (t
 Then answer: which sliders in set B changed pitch D from 25 to 33; which slider in C changed `setpoint_kalman_q`; why roll I stayed at 75 in B while pitch I rose to 90.
 
 ### Step 3. Symptom → setting and direction
-For each case name one setting, the direction of the change and the reason from the loop structure.
+For each case, name one setting, the direction of the change and the reason from the loop structure.
 
 1. POSHOLD. You fly at 10 m/s and release the stick. The aircraft stops after 16 m, then comes back 4 m. `nav_mc_pos_deceleration_time = 120`.
 2. RTH. The climb to the return altitude goes at 1.5 m/s, with the throttle around 1600 out of 2000. The `diff` has `nav_mc_auto_climb_rate = 150`.
-3. POSHOLD. The aircraft circles around the point, and the radius grows from 2 to 6 m in 20 s. It flies normally in ANGLE. In the log `navTgtPos` is constant, and `navPos` traces a spiral.
+3. POSHOLD. The aircraft circles around the point, and the radius grows from 2 to 6 m in 20 s. It flies normally in ANGLE. In the log, `navTgtPos` is constant, and `navPos` traces a spiral.
 4. ALTHOLD after an upgrade from 8.0. The altitude oscillates by ±0.5 m with a period of about 1 s, and `rcCommand[3]` swings by ±150 around 1480. In the `diff`: `nav_mc_vel_z_p = 150`, `nav_mc_hover_thr` is not set.
 
 ### Step 4. Three errors in a config
@@ -326,7 +326,7 @@ set ez_response = 80
 ```
 
 ### Moving to real hardware
-The order is the same as in the table “The tuning order for a GPS copter”. The props come off for the whole time you work with the CLI and go on only before the flight. Before the first flight after changing PIDs or filters: a `diff all` backup (`inav-cli-backup`), the ANGLE switch in a known position, nobody within 15 m (30 m for 7″+), and a PREARM switch assigned on 7″+. Altitude: no more than 3 m in manual modes; navigation-mode checks (ALTHOLD, POSHOLD, stops from speed) at 5–10 m. If it oscillates or drifts, switch to ANGLE and land. After 30 seconds of hover, land and check the motors by hand. Hot motors mean that the filters let noise through: restore the previous cutoff. Change one group of settings per flight. The criteria for hardware: in the hover log `gyroADC` follows `axisRate` without oscillation; in ALTHOLD the altitude holds within ±0.5 m; after the stick is released in POSHOLD the aircraft does not come back by more than 1 m.
+The order is the same as in the table “The tuning order for a GPS copter”. The props come off for the whole time you work with the CLI and go on only before the flight. Before the first flight after changing PIDs or filters: a `diff all` backup (`inav-cli-backup`), the ANGLE switch in a known position, nobody within 15 m (30 m for 7″+), and a PREARM switch assigned on 7″+. Altitude: no more than 3 m in manual modes; navigation-mode checks (ALTHOLD, POSHOLD, stops from speed) at 5–10 m. If it oscillates or drifts, switch to ANGLE and land. After 30 seconds of hover, land and check the motors by hand. Hot motors mean that the filters let noise through: restore the previous cutoff. Change one group of settings per flight. The criteria for hardware: in the hover log, `gyroADC` follows `axisRate` without oscillation; in ALTHOLD, the altitude holds within ±0.5 m; after the stick is released in POSHOLD, the aircraft does not come back by more than 1 m.
 
 Self-check: the lab is done when:
 - step 1: kP, kI, kD, kCD of roll and pitch match the reference to the third significant digit; the rate at 60 % stick is 133 °/s (±1); the TPA factor is 0.90; the ANGLE setpoint is 39.6 °/s (±0.2);
@@ -367,10 +367,10 @@ Step 3.
 
 Typical errors: in case 1, raising `nav_mc_pos_xy_p` (the target stays at 12 m, and the return becomes sharper); in case 3, lowering `nav_mc_vel_xy_p` (the spiral becomes slower but does not go away); in case 4, changing the `inav_w_z_*` weights instead of the PIDs.
 
-Step 4. 1) `rpm_gyro_filter_enabled = ON`, but no port has function 262144: the filter is not initialized, and DShot in INAV does not return RPM. You need an ESC telemetry wire to the RX of a free UART and `serial <n> 262144 …`. 2) `ez_enabled = ON` together with a manual `mc_p_roll = 55` and `gyro_main_lpf_hz = 110`: at boot EZ Tune writes roll P = 40 · 80 / 100 = 32 and a cutoff of 90 Hz. You have to change `ez_response` and `ez_filter_hz` or turn EZ Tune off. 3) `nav_mc_bank_angle = 40` with `max_angle_inclination_*` = 300: navigation is limited to 30°, and the acceleration limit is g · tan 30° = 5.66 m/s² instead of 8.23, so in strong wind the aircraft drifts off the point, and ANGLE will not give more than 30° either. Not errors: `DSHOT300`, `looptime = 500` (the default; a real `diff` would not have this line), `nav_manual_speed = 1000`. A typical miss is to call the absence of `dshot_bidir` an error: INAV has no such setting.
+Step 4. 1) `rpm_gyro_filter_enabled = ON`, but no port has function 262144: the filter is not initialized, and DShot in INAV does not return RPM. You need an ESC telemetry wire to the RX of a free UART and `serial <n> 262144 …`. 2) `ez_enabled = ON` together with a manual `mc_p_roll = 55` and `gyro_main_lpf_hz = 110`: at boot, EZ Tune writes roll P = 40 · 80 / 100 = 32 and a cutoff of 90 Hz. You have to change `ez_response` and `ez_filter_hz` or turn EZ Tune off. 3) `nav_mc_bank_angle = 40` with `max_angle_inclination_*` = 300: navigation is limited to 30°, and the acceleration limit is g · tan 30° = 5.66 m/s² instead of 8.23, so in strong wind the aircraft drifts off the point, and ANGLE will not give more than 30° either. Not errors: `DSHOT300`, `looptime = 500` (the default; a real `diff` would not have this line), `nav_manual_speed = 1000`. A typical miss is to call the absence of `dshot_bidir` an error: INAV has no such setting.
 
 ## diagnostics
-- **Symptom:** after moving settings from Betaflight the CLI answers `set roll_rate = 670` with an error
+- **Symptom:** after moving settings from Betaflight, the CLI answers `set roll_rate = 670` with an error
   - Possible cause: INAV rates are set in tens of °/s, range 4…180.
   - What to do: 670 °/s is `roll_rate = 67`; work out expo again with the `rc_curves.c` formula.
 - **Symptom:** the CLI does not know the `profile 2` command
@@ -382,13 +382,13 @@ Step 4. 1) `rpm_gyro_filter_enabled = ON`, but no port has function 262144: the 
 - **Symptom:** the RPM filter is enabled, but the motor peaks are still in the gyro spectrum, and the motors are hot
   - Possible cause: no port with function 262144, or the ESC does not send telemetry; a wrong `motor_poles`.
   - In the log: `gyroPeakRoll[0]` moves together with the throttle, `gyroADC` is noisy.
-  - What to do: check the RPM with the OSD element “Motor RPM from ESC telemetry” (the Outputs tab of Configurator 9 does not show RPM) and the ESC temperatures in `status`; until it is fixed turn `rpm_gyro_filter_enabled` off and keep the dynamic notch.
-- **Symptom:** at mid throttle the aircraft flies normally, but in a sharp climb or at full throttle it starts to shake and flips
+  - What to do: check the RPM with the OSD element “Motor RPM from ESC telemetry” (the Outputs tab of Configurator 9 does not show RPM) and the ESC temperatures in `status`; until it is fixed, turn `rpm_gyro_filter_enabled` off and keep the dynamic notch.
+- **Symptom:** at mid throttle, the aircraft flies normally, but in a sharp climb or at full throttle it starts to shake and flips
   - Possible cause: `tpa_rate` is greater than 100, so above a throttle of breakpoint + (2000 − breakpoint) · 100 / `tpa_rate` the TPA factor is negative, and P and D work with the opposite sign.
   - In the log: at a high `rcCommand[3]` the sign of `axisP` is opposite to the sign of the error `axisRate − gyroADC`, and the oscillation grows.
-  - What to do: on the ground `set tpa_rate` to no more than 100 (0 to start with); check that the value was not carried over from an airplane profile.
+  - What to do: on the ground, `set tpa_rate` to no more than 100 (0 to start with); check that the value was not carried over from an airplane profile.
   - Consequences: a flip and a crash at full throttle, that is, on takeoff or when avoiding an obstacle.
-- **Symptom:** after `set ez_filter_hz` above 255 stabilization behaves unpredictably: jitter, jerks, the aircraft does not hold level
+- **Symptom:** after `set ez_filter_hz` above 255, stabilization behaves unpredictably: jitter, jerks, the aircraft does not hold level
   - Possible cause: `ez_filter_hz` = 256…260 gives a Smith predictor delay from 40 ms to infinite with a buffer of 65 samples (32 ms at a `looptime` of 500): the write goes past its end (certainly at 258–260) and corrupts the memory of the PID controller; with 261…300 the buffer is intact, but the delay is wrong.
   - What to do: do not take off; `set ez_filter_hz` to no more than 255, `save`, reboot; check that `get smith_predictor_delay` shows less than 8.
   - Consequences: memory corruption in the stabilization task, a crash without error messages.
@@ -399,22 +399,22 @@ Step 4. 1) `rpm_gyro_filter_enabled = ON`, but no port has function 262144: the 
   - Possible cause: the filter cutoff is too high, D or P is large.
   - In the log: `axisD` is noisy with an amplitude comparable to `axisP`.
   - What to do: restore the cutoff, lower `mc_d_*` or `ez_damping`; check the props and the flight controller mounting.
-- **Symptom:** when ALTHOLD is enabled the aircraft sags or jumps
+- **Symptom:** when ALTHOLD is enabled, the aircraft sags or jumps
   - Possible cause: `nav_mc_hover_thr` is far from the real hover throttle; `nav_mc_althold_throttle = STICK` with the stick not at the hover position.
-  - In the log: after the mode is enabled `mcVelAxisI[2]` slowly moves to a large constant value.
+  - In the log: after the mode is enabled, `mcVelAxisI[2]` slowly moves to a large constant value.
   - What to do: write the hover throttle from `rcCommand[3]`; `MID_STICK` or `HOVER` if you prefer.
 - **Symptom:** the throttle “breathes” in ALTHOLD, RTH and a mission
-  - Possible cause: `nav_mc_vel_z_p` or `nav_mc_pos_z_p` are raised, often after an upgrade from 8.x.
+  - Possible cause: `nav_mc_vel_z_p` or `nav_mc_pos_z_p` is raised, often after an upgrade from 8.x.
   - What to do: restore 100 and 50, then change `nav_mc_vel_z_p` in steps of 10–20 %.
-- **Symptom:** after the stick is released in POSHOLD the aircraft overshoots and comes back
+- **Symptom:** after the stick is released in POSHOLD, the aircraft overshoots and comes back
   - Possible cause: the stop target is closer than the real braking distance.
   - What to do: raise `nav_mc_pos_deceleration_time`; or `nav_user_control_mode = CRUISE` and the MC BRAKING mode.
 - **Symptom:** the aircraft circles in POSHOLD, and the radius grows
   - Possible cause: a heading error, which means the compass, not the PIDs.
   - What to do: switch to ANGLE at once and land; check the alignment and calibration of the compass and interference from the power wires.
   - Consequences: if you continue, the spiral accelerates into a flyaway.
-- **Symptom:** in wind the aircraft drifts off the point although the angle is small
-  - Possible cause: `nav_mc_bank_angle` or `max_angle_inclination_*` limit the angle; the acceleration g · tan θ is not enough.
+- **Symptom:** in wind, the aircraft drifts off the point although the angle is small
+  - Possible cause: `nav_mc_bank_angle` or `max_angle_inclination_*` limits the angle; the acceleration g · tan θ is not enough.
   - In the log: `attitude` sits at the limit, `navVel` does not catch up with `navTgtVel`.
   - What to do: raise the smaller of the two limits, making sure there is enough thrust to hold altitude at that angle.
 
@@ -422,7 +422,7 @@ Step 4. 1) `rpm_gyro_filter_enabled = ON`, but no port has function 262144: the 
 - A `diff all` backup is taken before the changes; the props are off while working with the CLI
 - `nav_mc_hover_thr` is written to the battery profile from the hover log
 - The rates are checked: the number × 10 = °/s; `manual_*` were not touched
-- It is decided who owns the PIDs: EZ Tune or manual values, not both at once
+- It has been decided who owns the PIDs: EZ Tune or manual values, not both at once
 - `tpa_rate` is no more than 100, and `ez_filter_hz` is no more than 255
 - The RPM filter is enabled only with working ESC telemetry and a correct `motor_poles`
 - `nav_mc_bank_angle` is no greater than `max_angle_inclination_*`

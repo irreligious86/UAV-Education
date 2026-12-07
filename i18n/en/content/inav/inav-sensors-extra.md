@@ -40,7 +40,7 @@ This module is about four optional INAV sensors — the rangefinder, optical flo
 
 A sensor is enabled with a single `*_hardware` setting (the Configuration tab in Configurator 9, the lists Barometer, Pitot tube, Rangefinder, Optical flow) and takes effect after a reboot. They have no separate `feature` flags.
 
-The rule that catches people most often (`sensors/diagnostics.c`): a sensor that is **selected but not found or silent** is treated as a hardware failure. `isHardwareHealthy()` returns false, and the arming-disabled flag `HWFAIL` appears in `status`. This applies to the barometer, the rangefinder, the pitot and optical flow alike. Hence: on a board without a barometer set `baro_hardware = NONE`, not `AUTO`; if you removed the rangefinder, set `rangefinder_hardware = NONE` back.
+The rule that catches people most often (`sensors/diagnostics.c`): a sensor that is **selected but not found or silent** is treated as a hardware failure. `isHardwareHealthy()` returns false, and the arming-disabled flag `HWFAIL` appears in `status`. This applies to the barometer, the rangefinder, the pitot and optical flow alike. Hence: on a board without a barometer, set `baro_hardware = NONE`, not `AUTO`; if you removed the rangefinder, set `rangefinder_hardware = NONE` back.
 
 Serial sensors take a UART with a function from `io/serial.h`: `RANGEFINDER` is 65536 (Rangefinder in Ports), `OPTICAL_FLOW` is 16384 (Optic flow). MSP sensors have no function of their own: they need a port with the ordinary MSP function (1).
 
@@ -71,7 +71,7 @@ The HC-SR04 and US-100 sensors are not supported (`docs/Rangefinder.md`).
 4. The estimator (`navigation_pos_estimator_agl.c`) accepts a reading if 0 ≤ altitude ≤ `inav_max_surface_altitude`. An accepted reading gives a “1”, any other a “0”, and from these ones and zeros a first-order filter computes the **reliability**: r ← r × (1 − α) + reading × α, α = Δt / (Δt + 0.478 s). A gap longer than 400 ms resets r to zero.
 5. The AGL quality: HIGH at r ≥ 0.75, MID at 0.33 ≤ r < 0.75, otherwise LOW. The only way out of LOW is straight to HIGH. In HIGH the estimate of the altitude above the surface is pulled toward the rangefinder with the weights `inav_w_z_surface_p` and `inav_w_z_surface_v`; in MID it is blended with the general altitude; in LOW it equals the general altitude minus a remembered offset.
 
-All of item 5 is executed **only if the barometer is healthy**: the condition in the code is `EST_SURFACE_VALID` and `EST_BARO_VALID` at the same time. Without a barometer the AGL quality is always LOW, no matter how much the rangefinder measures.
+All of item 5 is executed **only if the barometer is healthy**: the condition in the code is `EST_SURFACE_VALID` and `EST_BARO_VALID` at the same time. Without a barometer, the AGL quality is always LOW, no matter how much the rangefinder measures.
 
 The AGL altitude is a separate estimate. The rangefinder is not mixed into the Z altitude on which ALTHOLD, RTH and missions fly.
 
@@ -98,9 +98,9 @@ SURFACE works on top of ALTHOLD or POSHOLD; RTH and missions reset it and fly on
 
 Where else AGL is used in 9.1.0:
 
-- **The multirotor landing detector.** With a trusted AGL a landing is recognized only if the altitude is no more than the minimum of the flight plus 5 cm. Below 50 cm AGL the descent rate drops to `nav_land_minalt_vspd`.
+- **The multirotor landing detector.** With a trusted AGL, a landing is recognized only if the altitude is no more than the minimum of the flight plus 5 cm. Below 50 cm AGL the descent rate drops to `nav_land_minalt_vspd`.
 - **The flare of fixed-wing autoland** (`inav-geozones-landing`). The entry condition is a rangefinder status of “healthy” and an altitude of no more than land alt + `nav_fw_land_flare_alt`. The altitude is taken straight from the rangefinder if its reading is in range, otherwise from AGL or the general altitude. “Healthy” means “it replies”, not “it sees the ground”.
-- **The old fixed-wing landing** (`inav-wing`): with a trusted AGL below `nav_land_slowdown_minalt` the motor stops.
+- **The old fixed-wing landing** (`inav-wing`): with a trusted AGL below `nav_land_slowdown_minalt`, the motor stops.
 - **OSD and logic.** The Rangefinder distance element shows the raw distance without tilt compensation. The `inav-ipf` operands: 35 means AGL is trusted (HIGH only), 36 is AGL in cm, 37 is the raw distance.
 
 ### Optical flow
@@ -114,7 +114,7 @@ The body rotation from the gyro over the same interval is subtracted from the fl
 
 V = (flow − gyro) [rad/s] × h [cm].
 
-Without a rangefinder the flow is not used at all: the altitude is the lever arm that turns an angle into centimeters.
+Without a rangefinder, the flow is not used at all: the altitude is the lever arm that turns an angle into centimeters.
 
 The conditions under which the flow takes part in the estimate:
 
@@ -122,7 +122,7 @@ The conditions under which the flow takes part in the estimate:
 - the data is no older than 200 ms, the rangefinder replies, its reliability is r ≥ 0.33, and the Z estimate is valid;
 - **horizontal GPS is not trusted.** The corrections are in a “GPS or flow” expression: while there is GPS, the flow is not called.
 
-The flow gives a velocity correction with the weight `inav_w_xy_flow_v` (2.0). The flow-based position is integrated only if `inav_allow_dead_reckoning = ON`, with the weight `inav_w_xy_flow_p` (1.0). With `OFF` the position without GPS stays untrusted.
+The flow gives a velocity correction with the weight `inav_w_xy_flow_v` (2.0). The flow-based position is integrated only if `inav_allow_dead_reckoning = ON`, with the weight `inav_w_xy_flow_p` (1.0). With `OFF`, the position without GPS stays untrusted.
 
 | Setting | Default | Range | Meaning |
 |---|---|---|---|
@@ -136,7 +136,7 @@ The flow gives a velocity correction with the weight `inav_w_xy_flow_v` (2.0). T
 
 `opflow_scale` = Σ(|count| × 10⁶ / Δt) / Σ|gyro, °/s|.
 
-The result is saved automatically if Σ|gyro| is greater than 3600. With pure rotation in place the flow has to equal the rotation; hence the scale. The firmware has no “drag it over a known distance” calibration.
+The result is saved automatically if Σ|gyro| is greater than 3600. With pure rotation in place, the flow has to equal the rotation; hence the scale. The firmware has no “drag it over a known distance” calibration.
 
 ### Combined MSP sensors
 A “flow + lidar” board sends two MSPv2 messages to one UART without a request and without a reply:
@@ -147,15 +147,15 @@ A “flow + lidar” board sends two MSPv2 messages to one UART without a reques
 | `MSP2_SENSOR_OPTIC_FLOW` | 0x1F02 | quality 0–255, motionX and motionY int32 |
 | `MSP2_SENSOR_AIRSPEED` | 0x1F06 | differential pressure as a float in Pa, temperature |
 
-The setup: the MSP function on the port (the baud rate comes from the sensor documentation), `rangefinder_hardware = MSP`, `opflow_hardware = MSP`. The MSP drivers are always “detected”, so a silent sensor gives `HWFAIL` after 500 ms, not at boot. In the same code range 0x1F03–0x1F05 the GPS, the compass and the barometer are accepted over MSP.
+The setup: the MSP function on the port (the baud rate comes from the sensor documentation), `rangefinder_hardware = MSP`, `opflow_hardware = MSP`. The MSP drivers are always “detected”, so a silent sensor gives `HWFAIL` after 500 ms, not at boot. GPS, the compass and the barometer are accepted over MSP in the same code range, 0x1F03–0x1F05.
 
 ### Position hold without GPS: what 9.1.0 allows
 From `fc_msp_box.c` and `navigation.c`:
 
 - NAV POSHOLD appears in the mode list without `feature GPS` if there is optical flow, an accelerometer, `inav_allow_dead_reckoning = ON` and an altitude source (a detected barometer).
-- RTH, missions, CRUISE and COURSE HOLD require `feature GPS`. On the flow only ALTHOLD, POSHOLD and SURFACE are available.
+- RTH, missions, CRUISE and COURSE HOLD require `feature GPS`. On the flow, only ALTHOLD, POSHOLD and SURFACE are available.
 - The heading without GPS is considered usable even without a compass, specifically with `inav_allow_dead_reckoning = ON`.
-- Arming: if POSHOLD is assigned to a switch and the position estimate and home are not ready, the `NAV` flag is set. On the floor a flow sensor usually does not give the required quality, so in practice arming goes through `nav_extra_arming_safety = ALLOW_BYPASS` (default) with yaw held right (`inav-intro`). With the value `ON` there is no bypass.
+- Arming: if POSHOLD is assigned to a switch and the position estimate and home are not ready, the `NAV` flag is set. On the floor, a flow sensor usually does not give the required quality, so in practice arming goes through `nav_extra_arming_safety = ALLOW_BYPASS` (default) with yaw held right (`inav-intro`). With the value `ON`, there is no bypass.
 
 The accuracy of such a hold depends on the texture and light under the aircraft; the general theory is in `nav-indoor` and `est-alt-sources`.
 
@@ -192,9 +192,9 @@ V [cm/s] = `pitot_scale` × √(2 × |P − P₀| / 1.225) × 100.
 - the horizontal airspeed A = ground speed − W∥;
 - V = √(A² + (vertical speed + vertical wind)²).
 
-With no wind estimate the full GPS speed is taken; with no fix, `fw_reference_airspeed`. The wind estimator works only on an airplane. The result goes through the same formula and the same filter, so `pitot_scale` acts on it too.
+With no wind estimate, the full GPS speed is taken; with no fix, `fw_reference_airspeed`. The wind estimator works only on an airplane. The result goes through the same formula and the same filter, so `pitot_scale` acts on it too.
 
-**Checking a real pitot against GPS** (new in 9.x). While armed the reading is compared with the virtual estimate when the latter is above 7 m/s. A counter goes up on every sample outside the 30–200 % corridor and down on every plausible one; when it reaches ten, the pitot is declared failed (at the fastest, after ten samples in a row). `getAirspeedEstimate()` starts returning the virtual airspeed. The warning “PITOT FAIL” is shown only by the Multi Function Status OSD element; without it in the layout the substitution happens silently. The system message “PITOT METER FAILURE” is different: it means a failure of the pitot hardware (the same case as `HWFAIL`). Recovery comes after 100 plausible samples in a row.
+**Checking a real pitot against GPS** (new in 9.x). While armed, the reading is compared with the virtual estimate when the latter is above 7 m/s. A counter goes up on every sample outside the 30–200 % corridor and down on every plausible one; when it reaches ten, the pitot is declared failed (at the fastest, after ten samples in a row). `getAirspeedEstimate()` starts returning the virtual airspeed. The warning “PITOT FAIL” is shown only by the Multi Function Status OSD element; without it in the layout the substitution happens silently. The system message “PITOT METER FAILURE” is different: it means a failure of the pitot hardware (the same case as `HWFAIL`). Recovery comes after 100 plausible samples in a row.
 
 ### Where airspeed is used in 9.1.0
 | Consumer | What it does |
@@ -208,13 +208,13 @@ With no wind estimate the full GPS speed is taken; with no fix, `fw_reference_ai
 What 9.1.0 does not have: fixed-wing navigation still holds the throttle by pitch (`nav_fw_pitch2thr`, `inav-wing`) and does not control airspeed; there is no built-in stall warning either; its role is played by the blinking from `osd_airspeed_alarm_min`. Hence the answer to the question “do I need a pitot”: INAV flies without one, and a pitot gives PID gains tied to speed rather than to throttle (gliding with the motor off, diving) and the speed on the screen. Enable `apa_pow` (the description recommends 120) only with a verified pitot: with `apa_pow` = 120 **an airspeed that reads twice too high reduces the gains to 0.44 of the tuned ones**, and one that reads half the real value raises them to the 2.0 limit.
 
 ### Temperature
-In addition to the built-in gyro and barometer temperatures there can be up to 8 external sensors: LM75 on I²C (addresses 0x48–0x4F, numbers 0–7 in INAV) and DS18B20 through the DS2482 I²C-to-1-Wire bridge. Sensors found at power-up get into free slots by themselves.
+In addition to the built-in gyro and barometer temperatures, there can be up to 8 external sensors: LM75 on I²C (addresses 0x48–0x4F, numbers 0–7 in INAV) and DS18B20 through the DS2482 I²C-to-1-Wire bridge. Sensors found at power-up get into free slots by themselves.
 
 `temp_sensor <slot 0–7> <type> <address> <alarm_min> <alarm_max> <OSD symbol> <label>`
 
 - type: 0 is empty, 1 is LM75, 2 is DS18B20;
 - address: 0–7 for an LM75 or the 16 hexadecimal digits of the ROM for a DS18B20;
-- the thresholds are in **tenths of a degree Celsius**, from −550 to 1250; for automatically detected sensors −200 and 600, that is, −20 and +60 °C;
+- the thresholds are in **tenths of a degree Celsius**, from −550 to 1250; for automatically detected sensors they are −200 and 600, that is, −20 and +60 °C;
 - the symbol 0–6 (0 means show the label) and a label of up to 4 characters are optional: four arguments after the slot are enough for the parser, and without them the symbol is 0 and the label is empty; the label is converted to upper case.
 
 `temp_sensor` without arguments prints the slots, `temp_sensor reset` erases them all. There is one OSD element per slot, plus the IMU, barometer and ESC temperatures with the thresholds `osd_imu_temp_alarm_*`, `osd_baro_temp_alarm_*` (−200 and 600) and `osd_esc_temp_alarm_*` (−200 and 900) in the same units. Going beyond a threshold only makes the element blink: the firmware takes no protective action.
@@ -231,9 +231,9 @@ In addition to the built-in gyro and barometer temperatures there can be up to 8
 | `GPS_ONLY` | GPS only; the barometer is brought in if the GPS altitude is lost |
 | `BARO_ONLY` | the barometer only; GPS is brought in if the barometer is lost |
 
-At the end the corrections are multiplied by 2 / (GPS weight + baro weight): with one sensor of the two in the `*_ONLY` modes and at full separation they are doubled.
+At the end, the corrections are multiplied by 2 / (GPS weight + baro weight): with one of the two sensors in the `*_ONLY` modes and at full separation they are doubled.
 
-Without a barometer (`baro_hardware = NONE`): the altitude comes from GPS only with any value of the setting, and ALTHOLD stays available with `feature GPS` enabled; the SURFACE mode, the AGL estimate and the AUTO LEVEL TRIM mode of a fixed wing disappear. There is no `inav_use_gps_no_baro` setting in 9.1.0: it was removed in the move from 7.x to 8.0, and the Configurator drops a line with it from an old backup.
+Without a barometer (`baro_hardware = NONE`): the altitude comes only from GPS whatever the value of the setting, and ALTHOLD stays available with `feature GPS` enabled; the SURFACE mode, the AGL estimate and the AUTO LEVEL TRIM mode of a fixed wing disappear. There is no `inav_use_gps_no_baro` setting in 9.1.0: it was removed in the move from 7.x to 8.0, and the Configurator drops a line with it from an old backup.
 
 The compass and its alignment (`align_mag`) are covered in `inav-gps` and `inav-setup-scratch`.
 
@@ -302,7 +302,7 @@ An MSP sensor, packets every 100 ms (Δt = 100000 µs). A fragment of the 30-sec
 4. A reverse check: the aircraft moves at 50 cm/s without rotation at an altitude of 80 cm. What count per 100 ms should arrive with `opflow_scale = 10.5`?
 
 ### Step 4. Three aircraft and three errors
-For each aircraft check the proposed settings and find one error.
+For each aircraft, check the proposed settings and find one error.
 
 | Setting | A: an indoor micro, a “flow + lidar” MSP board, has a barometer, no GPS | B: a fixed wing, MS4525, barometer and GPS | C: a quadcopter with GPS, no barometer on the board |
 |---|---|---|---|
@@ -327,12 +327,12 @@ The order, if you have the sensors. The propellers stay off until item 5.
 3. Pitot: power up with the probe covered, wait for the zero to be taken: Air Speed shows 0–2 m/s. Blow into the tube: the speed rises. Swapped tubes cannot be found this way (there is an absolute value in the formula), so check the hoses by eye.
 4. Temperature: `temp_sensor` shows the detected sensors; warm one with your fingers and its OSD element rises.
 5. Nobody in the flight area (indoors: nets or an empty hall); start at 0.5–1 m; legs with the pitot at 50 m or more under the wing site rule (nobody within 30 m). The first flight in SURFACE: above a level matte floor, ALTHOLD, throttle in the middle, `nav_max_terrain_follow_alt` no more than half of `inav_max_surface_altitude`. Keep a finger on the SURFACE switch: a loss of AGL means a descent.
-6. Pitot in the air: in calm air fly a straight leg there and back, compare the average ground speed with the indicated airspeed, and correct `pitot_scale`. Only after that enable `apa_pow`.
+6. Pitot in the air: in calm air, fly a straight leg there and back, compare the average ground speed with the indicated airspeed, and correct `pitot_scale`. Only after that enable `apa_pow`.
 
-The criteria on hardware: the distance in the OSD matched the tape measure within 5 cm; two flow calibration results agreed within 10 %; after correcting `pitot_scale` the airspeed in calm air differs from the average ground speed by no more than 1 m/s.
+The criteria on hardware: the distance in the OSD matched the tape measure within 5 cm; two flow calibration results agreed within 10 %; after correcting `pitot_scale`, the airspeed in calm air differs from the average ground speed by no more than 1 m/s.
 
 Self-check: the lab is done when:
-- step 1: the threshold is cos 13.5° = 0.9724; rows 1, 2, 5 and 7 are accepted with altitudes 120, 147, 199 and 92 cm; α = 0.0772; the reliability after the eighth row is 0.723 (±0.005), the quality is MID; to LOW takes 14 readings (0.56 s), from zero to HIGH 18 readings (0.72 s);
+- step 1: the threshold is cos 13.5° = 0.9724; rows 1, 2, 5 and 7 are accepted with altitudes 120, 147, 199 and 92 cm; α = 0.0772; the reliability after the eighth row is 0.723 (±0.005), the quality is MID; getting to LOW takes 14 readings (0.56 s), and from zero to HIGH takes 18 readings (0.72 s);
 - step 2: 20.0 m/s, 10.0 m/s and again 20.0 m/s; `pitot_scale` = 1.08; the virtual airspeed is 23.0, 15.13 and 18.0 m/s (±0.05); the factors are 0.708 and 0.944 at 20 m/s, 1.627 and 1.084 at 10 m/s (±0.005); at 6 m/s, the 2.0 limit;
 - step 3: rows 1–4 and 7 are in the sums; Σ flow 2255.7, Σ gyro 236.56, `opflow_scale` = 9.535 (±0.01); the average rate is above 12 °/s and above 20 °/s; the velocity on the axis is 36.9 cm/s (±0.3); the count is 37.6 (±0.2);
 - step 4: the three errors from the reference are named; the weights are 1 and 0.6 with a factor of 1.25; with `BARO` and 14 m, a GPS weight of 0, a factor of 2; with `BARO` and 3 m, a GPS weight of 0.5, a factor of 1.33.
@@ -352,18 +352,18 @@ Self-check: the lab is done when:
 
 Step 3: row 5 makes the flow invalid (quality ≤ 10), row 6 does not bring it back (≥ 35 is needed), row 7 does. The velocity in item 3: 30 × 10 / 9.535 = 31.46 °/s, minus 5 gives 26.46 °/s = 0.4618 rad/s, multiplied by 80 cm. Item 4: 50 / 80 = 0.625 rad/s = 35.81 °/s; 35.81 × 10.5 × 0.1 s.
 
-Step 4. A: with `inav_allow_dead_reckoning = OFF` POSHOLD will not appear in the mode list, and the flow corrects only the velocity; `ON` is needed. B: `osd_airspeed_alarm_min = 12` is 0.12 m/s, because the threshold is in cm/s; 1200 is needed. C: `baro_hardware = AUTO` on a board without a barometer gives the `HWFAIL` flag and disabled arming; `NONE` is needed. Aircraft C with `GPS_ONLY`: the source is the same, but the barometer weight in the formula becomes 0 and the correction factor is 2 instead of 1, that is, GPS pulls the altitude twice as hard. Aircraft A: ALTHOLD, POSHOLD and SURFACE are available; the GPS altitude is never valid, so with any value of the setting the barometer is what works.
+Step 4. A: with `inav_allow_dead_reckoning = OFF`, POSHOLD will not appear in the mode list, and the flow corrects only the velocity; it has to be `ON`. B: `osd_airspeed_alarm_min = 12` is 0.12 m/s, because the threshold is in cm/s; it has to be 1200. C: `baro_hardware = AUTO` on a board without a barometer gives the `HWFAIL` flag and disabled arming; it has to be `NONE`. Aircraft C with `GPS_ONLY`: the source is the same, but the barometer weight in the formula becomes 0 and the correction factor is 2 instead of 1, that is, GPS pulls the altitude twice as hard. Aircraft A: ALTHOLD, POSHOLD and SURFACE are available; the GPS altitude is never valid, so the barometer is what works whatever the value of the setting.
 
-Typical wrong answers and their cause. Row 3 “accepted, both angles are less than 13.5°”: the total tilt has to be compared, cos θ = cos roll × cos pitch. Rows 4 and 5 judged the same: the limit is compared with the altitude after compensation, not with the driver reply. An altitude of 148 in row 2: the code drops the fractional part; it does not round. In step 2 a scale of 1.166 means it was squared: `pitot_scale` multiplies the speed. A virtual airspeed of 13 m/s in item (a): the direction of the wind vector was taken as “where it blows from”; the vector points to 270°, the nose to 90°, the wind is a headwind, and the speeds add up. 19.0 m/s in item (c): the formula takes into account only the component along the nose, it does not see a crosswind. In step 3 a scale of 9.82 means rows 5 and 6 got into the sums; a scale of 0.95 means the factor 10⁶ / Δt was forgotten. A velocity of 43.9 cm/s means the body rotation was not subtracted.
+Typical wrong answers and their cause. Row 3 “accepted, both angles are less than 13.5°”: the total tilt has to be compared, cos θ = cos roll × cos pitch. Rows 4 and 5 judged the same: the limit is compared with the altitude after compensation, not with the driver reply. An altitude of 148 in row 2: the code drops the fractional part; it does not round. In step 2, a scale of 1.166 means it was squared: `pitot_scale` multiplies the speed. A virtual airspeed of 13 m/s in item (a): the direction of the wind vector was taken as “where it blows from”; the vector points to 270°, the nose to 90°, the wind is a headwind, and the speeds add up. 19.0 m/s in item (c): the formula takes into account only the component along the nose; it does not see a crosswind. In step 3, a scale of 9.82 means rows 5 and 6 got into the sums; a scale of 0.95 means the factor 10⁶ / Δt was forgotten. A velocity of 43.9 cm/s means the body rotation was not subtracted.
 
 ## diagnostics
-- **Symptom:** after selecting a sensor `status` has the `HWFAIL` flag, and arming is disabled
+- **Symptom:** after selecting a sensor, `status` has the `HWFAIL` flag, and arming is disabled
   - Possible cause: the sensor is selected but not found or has not replied for longer than 500 ms; `baro_hardware = AUTO` or `pitot_hardware = AUTO` on a board without the sensor; the port function is not assigned for a serial rangefinder.
   - What to do: set `NONE` for a missing sensor; assign the Rangefinder or Optic flow function on the right UART; for MSP, check that packets are arriving.
 - **Symptom:** the SURFACE mode is not in the list
   - Possible cause: the platform is an airplane; the barometer or the rangefinder is not detected.
   - What to do: SURFACE exists only on a multirotor with both sensors.
-- **Symptom:** in SURFACE the aircraft descends by itself, “(!SURFACE UNRELIABLE!)” in the OSD
+- **Symptom:** in SURFACE, the aircraft descends by itself, “(!SURFACE UNRELIABLE!)” in the OSD
   - Possible cause: the altitude is greater than `inav_max_surface_altitude`; the tilt is greater than half the cone (only 13.5° for the VL53L1X); the surface does not reflect; the target from the throttle stick is below 10 cm.
   - What to do: turn SURFACE off with the switch, lower `nav_max_terrain_follow_alt`, fly more smoothly or use a sensor with a wide cone.
   - Consequences: a descent of up to 2 m/s with the throttle at idle.
@@ -381,15 +381,15 @@ Typical wrong answers and their cause. Row 3 “accepted, both angles are less t
   - What to do: cover the pitot probe at power-up.
 - **Symptom:** the airspeed on the ground is not zero, or in flight it disagrees with the ground speed
   - Possible cause: the zero was taken in wind; a wrong `pitot_scale`; a leaking hose.
-  - What to do: reboot with the probe covered; a there-and-back pass in calm air and a scale correction.
-  - Consequences: with `apa_pow` > 0 a speed error directly changes the PID gains.
+  - What to do: reboot with the probe covered; make a there-and-back pass in calm air and correct the scale.
+  - Consequences: with `apa_pow` > 0, a speed error directly changes the PID gains.
 - **Symptom:** the Multi Function Status OSD element shows the warning “PITOT FAIL” (without this element in the layout there is no indication: the speed on the screen simply becomes the computed one)
   - Possible cause: the reading went outside 30–200 % of the virtual airspeed: a blocked tube, a hose that came off; or the wind estimate is far from the truth.
   - What to do: land; INAV is already computing the speed from GPS and wind.
 - **Symptom:** a temperature element blinks at a normal temperature
   - Possible cause: the threshold was written in degrees, not in tenths: `60` is 6.0 °C.
   - What to do: `temp_sensor` with the thresholds ×10.
-- **Symptom:** without a barometer the altitude in ALTHOLD wanders by meters
+- **Symptom:** without a barometer, the altitude in ALTHOLD wanders by meters
   - Possible cause: that is the accuracy of the GPS altitude, and there is no other source.
   - What to do: install a barometer; changing `inav_default_alt_sensor` will not add a source.
 
@@ -400,7 +400,7 @@ Typical wrong answers and their cause. Row 3 “accepted, both angles are less t
 - `nav_max_terrain_follow_alt` is noticeably smaller than `inav_max_surface_altitude`
 - The barometer is healthy if you need SURFACE, AGL or the flow
 - `opflow_scale` was obtained by calibration; `align_opflow` is checked
-- For POSHOLD without GPS `inav_allow_dead_reckoning` is enabled
+- `inav_allow_dead_reckoning` is enabled for POSHOLD without GPS
 - The pitot zero was taken with the probe covered; `pitot_scale` is checked with a pass in calm air
 - The OSD layout has the Multi Function Status element; otherwise a pitot failure (“PITOT FAIL”) and the substitution of the computed speed will go unnoticed
 - `apa_pow` is enabled only after the pitot check; `fw_reference_airspeed` equals the cruise speed
@@ -422,4 +422,4 @@ Typical wrong answers and their cause. Row 3 “accepted, both angles are less t
 - INAV Configurator 9 — tabs/calibration.js | https://github.com/iNavFlight/inav-configurator/blob/master/tabs/calibration.js | primary | B
 
 ## notes
-The firmware was not built or run: all the behavior was derived by reading the INAV 9.1.0 source and comparing it with 8.0.1; the numbers of the practice were computed with a script using the formulas of the code. Not verified in flight: the accuracy of a flow-based hold, the behavior of SURFACE over real terrain, arming without GPS with the flow (the conclusion is drawn from the conditions of `navigationIsBlockingArming()` and `updateHomePosition()`), the quality threshold of particular sensors. The port baud rate and the format of the count units of “flow + lidar” boards come from the board documentation; they are not in the firmware. Discrepancies between the documentation and the 9.1.0 code: the description of `rangefinder_median_filter` speaks of three points (five in the code); `docs/Rangefinder.md` gives ranges of 75 cm for the VL53L0X, 400 cm for the VL53L1X and 645 cm for the US42 (250, 300 and 400 in the drivers) and calls CRUISE compatible with SURFACE (in the code the SURFACE request is handled on entering ALTHOLD and POSHOLD); the description of `apa_pow` gives a gain range of 30–150 % (0.3…2.0 for P, D, FF and 0.3…1.5 for I in the code); the descriptions of the `inav_w_z_surface_*` weights say “when the Surface mode is enabled” (the AGL estimate is always computed). In the CLI the alignment of the flow sensor is set with the setting `align_opflow`; `opflow_align` is the name of the field in the source.
+The firmware was not built or run: all the behavior was derived by reading the INAV 9.1.0 source and comparing it with 8.0.1; the numbers in the practice were computed with a script using the formulas of the code. Not verified in flight: the accuracy of a flow-based hold, the behavior of SURFACE over real terrain, arming without GPS with the flow (the conclusion is drawn from the conditions of `navigationIsBlockingArming()` and `updateHomePosition()`), the quality threshold of particular sensors. The port baud rate and the format of the count units of “flow + lidar” boards come from the board documentation; they are not in the firmware. Discrepancies between the documentation and the 9.1.0 code: the description of `rangefinder_median_filter` speaks of three points (five in the code); `docs/Rangefinder.md` gives ranges of 75 cm for the VL53L0X, 400 cm for the VL53L1X and 645 cm for the US42 (250, 300 and 400 in the drivers) and calls CRUISE compatible with SURFACE (in the code the SURFACE request is handled on entering ALTHOLD and POSHOLD); the description of `apa_pow` gives a gain range of 30–150 % (0.3…2.0 for P, D, FF and 0.3…1.5 for I in the code); the descriptions of the `inav_w_z_surface_*` weights say “when the Surface mode is enabled” (the AGL estimate is always computed). In the CLI the alignment of the flow sensor is set with the setting `align_opflow`; `opflow_align` is the name of the field in the source.

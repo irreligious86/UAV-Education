@@ -39,7 +39,7 @@ There are two paths, and they are mutually exclusive.
 At startup (`fc_init.c`) INAV takes the first available output in this order: FrSky OSD → MSP DisplayPort (if there is a port with this function) → MAX7456. `feature OSD` must be enabled. The settings are read at boot, so after changing the port or `osd_video_system` you need `save` and a reboot.
 
 ### `osd_video_system`: value → grid → system
-In Betaflight HD goggles report the grid size themselves. In INAV you set the grid yourself, with one setting. The nine values of 9.1.0 (`settings.yaml`; the sizes are from `displayport_msp_osd.c`):
+In Betaflight, HD goggles report the grid size themselves. In INAV, you set the grid yourself, with one setting. The nine values of 9.1.0 (`settings.yaml`; the sizes are from `displayport_msp_osd.c`):
 
 | Value | Grid (columns×rows) | What for | Font |
 |---|---|---|---|
@@ -55,12 +55,12 @@ In Betaflight HD goggles report the grid size themselves. In INAV you set the gr
 
 What you need to know about DJI:
 
-- **Compatibility modes** (`BF43COMPAT`, `BFHDCOMPAT`). The DJI font is single-page, 256 glyphs based on Betaflight; INAV has two pages, up to 512. The firmware remaps every INAV character to the nearest DJI glyph; if there is no match, it outputs `?` (`osd_highlight_djis_missing_font_symbols = ON`, default) or a space (`OFF`). In the document `DJI compatible OSD.md` these values are still called DJI43COMPAT and DJIHDCOMPAT, but the 9.1.0 CLI does not accept such names. In the goggles the canvas has to be switched to HD by hand.
-- **`DJI_NATIVE`** appeared in 8.0.1. The release notes say: DJI released firmware for the O4 and the Goggles 2, 3, N3 and Integra that adds the INAV font and fixes arm detection on the O4; in the configurator select DJI_NATIVE, and in the goggles, the OSD type “INAV”; the value `AVATAR` gives the same grid and font. According to the 9.1.0 source `DJI_NATIVE` differs from `AVATAR` only in the index of the direction glyph (`osd.c`, `osd_hud.c`). You cannot load your own font into such goggles (`OSD.md`: “no custom fonts”).
+- **Compatibility modes** (`BF43COMPAT`, `BFHDCOMPAT`). The DJI font is single-page, 256 glyphs based on Betaflight; INAV has two pages, up to 512. The firmware remaps every INAV character to the nearest DJI glyph; if there is no match, it outputs `?` (`osd_highlight_djis_missing_font_symbols = ON`, default) or a space (`OFF`). In the document `DJI compatible OSD.md` these values are still called DJI43COMPAT and DJIHDCOMPAT, but the 9.1.0 CLI does not accept such names. In the goggles, the canvas has to be switched to HD by hand.
+- **`DJI_NATIVE`** appeared in 8.0.1. The release notes say: DJI released firmware for the O4 and the Goggles 2, 3, N3 and Integra that adds the INAV font and fixes arm detection on the O4; in the configurator, select DJI_NATIVE, and in the goggles, the OSD type “INAV”; the value `AVATAR` gives the same grid and font. According to the 9.1.0 source, `DJI_NATIVE` differs from `AVATAR` only in the index of the direction glyph (`osd.c`, `osd_hud.c`). You cannot load your own font into such goggles (`OSD.md`: “no custom fonts”).
 - **Not verified:** the version numbers of the goggles and air unit firmware from which the “INAV” OSD type works; whether the combination “O3 + updated Goggles 2 / Integra” shows the INAV font. If the goggles menu has no “INAV” item, use `BFHDCOMPAT`.
-- **`enable_broken_o4_workaround`** (OFF): for an O4 on its first firmware, which did not see the arm state and stayed in low-power mode. The 8.0.1 notes promised to remove the setting in INAV 9, but it is there in 9.1.0. On an updated O4 it is not needed.
+- **`enable_broken_o4_workaround`** (OFF): for an O4 on its first firmware, which did not see the arm state and stayed in low-power mode. The 8.0.1 notes promised to remove the setting in INAV 9, but it is there in 9.1.0. On an updated O4, it is not needed.
 
-WTFOS is a full DisplayPort implementation for the old DJI units: according to the INAV documentation it is better than the compatibility mode if you have the choice. The HDZero, Walksnail and WTFOS fonts are on the goggles side; the file names and folders on the SD card were not checked in this module; see the manual of your system.
+WTFOS is a full DisplayPort implementation for the old DJI units: according to the INAV documentation, it is better than the compatibility mode if you have the choice. The HDZero, Walksnail and WTFOS fonts are on the goggles side; the file names and folders on the SD card were not checked in this module; see the manual of your system.
 
 {{diagram:chart-inav-osd-canvas|The grids differ by a factor of 2–3 in the number of cells. A layout built for 53×20 loses row 18 on 50×18, and six elements out of ten on 30×16: INAV does not move elements the way Betaflight does.}}
 
@@ -84,7 +84,7 @@ Three properties of the exchange that explain most “no OSD” cases (`displayp
 The old DJI protocol shows INAV messages in the craft name field: `dji_use_name_for_messages = ON` (default).
 
 ### Layouts and switching them
-There are four layouts: 0 (the main one) and 1–3 (the alternates). By default 1–3 hold the same positions as 0, but all elements are hidden. The default positions are designed for a 30×16 grid; on an HD grid they are bunched in the top left corner, and the layout has to be built again.
+There are four layouts: 0 (the main one) and 1–3 (the alternates). By default, layouts 1–3 hold the same positions as 0, but all elements are hidden. The default positions are designed for a 30×16 grid; on an HD grid they are bunched in the top left corner, and the layout has to be built again.
 
 Which layout is active is decided by the firmware every frame in this order (`osd.c`):
 
@@ -96,13 +96,13 @@ Which layout is active is decided by the firmware every frame in this order (`os
 
 That is, the switch is stronger than the logic: if an OSD ALT mode is active, operation 32 has no effect. The OSD OFF mode blanks the screen, except for the CMS menu and the case from item 2.
 
-In the CLI a position is one line per element:
+In the CLI, a position is one line per element:
 
 ```
 osd_layout <layout 0–3> <element 0–168> <column> <row> <V|H>
 ```
 
-The column and the row here are decimal, with no packing; `V` means visible, `H` hidden. Without the last field the visibility is kept. The packing exists inside: in memory and in MSP (`MSP2_INAV_OSD_LAYOUTS`) an element is a 16-bit word (`osd.h`):
+The column and the row here are decimal, with no packing; `V` means visible, `H` hidden. Without the last field, the visibility is kept. Packing does exist internally: in memory and in MSP (`MSP2_INAV_OSD_LAYOUTS`) an element is a 16-bit word (`osd.h`):
 
 ```
 word = x | (y << 6) | 0x2000·visible      x = word & 63,  y = (word >> 6) & 63
@@ -135,11 +135,11 @@ The battery threshold is not an OSD matter: it is set in the battery profile (`i
 - `osd_units` (`METRIC` by default): `IMPERIAL`, `METRIC`, `METRIC_MPH` (meters, speed in miles per hour), `UK` (everything imperial, temperature in °C), `GA` (knots, nautical miles, feet).
 - `osd_main_voltage_decimals` 1–2 (1); `osd_crsf_lq_format` TYPE1–TYPE3; `osd_coordinate_digits` 8–11 (9).
 - The arm screen: `osd_arm_screen_display_time` 1000–5000 ms (1500), `osd_home_position_arm_screen = ON` shows the home coordinates.
-- The statistics after disarm stay for up to 60 s. On a grid of 18 rows or more they take one page, on analog two: the pages are flipped with the roll stick or automatically every `osd_stats_page_auto_swap_time` seconds (3; 0 means with the stick only). `osd_stats_energy_unit` is MAH or WH.
+- The statistics after disarm stay for up to 60 s. On a grid of 18 rows or more, they take one page, and on analog two: the pages are flipped with the roll stick or automatically every `osd_stats_page_auto_swap_time` seconds (3; 0 means with the stick only). `osd_stats_energy_unit` is MAH or WH.
 - The cumulative odometer is a separate feature: `stats = ON` accumulates `stats_total_time` (s), `stats_total_dist` (m), `stats_total_energy` (mWh) and, since 9.x, `stats_flight_count`.
 
 ### Custom elements: `osd_custom_elements`
-Eight elements (there were three in 7.x), their numbers in a layout are 147–149 and 154–158. Each consists of three parts and a visibility condition:
+There are eight elements (there were three in 7.x); their numbers in a layout are 147–149 and 154–158. Each consists of three parts and a visibility condition:
 
 ```
 osd_custom_elements <No. 0–7> <type1> <value1> <type2> <value2> <type3> <value3> <visibility> <value> "<TEXT>"
@@ -158,7 +158,7 @@ osd_custom_elements <No. 0–7> <type1> <value1> <type2> <value2> <type3> <value
 Visibility: 0 means always, 1 while the GVAR ≠ 0, 2 while the logic condition is true. The width of a number is the number of digits plus one cell for the sign. The framework has no fractions: the “2.1” format shows the integer 123 as 12.3. All values in the CLI are 0–255. When moving from 7.x: the type numbers 4–7 shifted in 8.0, and the 8.0.0 release notes require you to correct them. An element is enabled like any other: `osd_layout 0 147 <column> <row> V`. How to compute GVARs and conditions is in `inav-ipf`.
 
 ### The CMS menu
-The CMS is a setup menu in the OSD itself (PIDs, rates, navigation, VTX, alarms, element positions). Entry while disarmed: throttle centered, yaw left, pitch up (the code does not check the roll position, although `Controls.md` shows it centered). While the menu is open, arming is disabled (the `CMS` flag). In the submenu of an element you can change the column, the row and the visibility and see a preview at once. The thresholds of the entry stick command, the other stick commands and adjusting values with a switch in flight (during which the element with the value blinks) are in `inav-adjustments`.
+The CMS is a setup menu in the OSD itself (PIDs, rates, navigation, VTX, alarms, element positions). Entry while disarmed: throttle centered, yaw left, pitch up (the code does not check the roll position, although `Controls.md` shows it centered). While the menu is open, arming is disabled (the `CMS` flag). In the submenu of an element, you can change the column, the row and the visibility and see a preview at once. The thresholds of the entry stick command, the other stick commands and adjusting values with a switch in flight (during which the element with the value blinks) are in `inav-adjustments`.
 
 ### Crosshairs, horizon, sidebars, HUD
 | Setting | Default | Range | Meaning |
@@ -175,7 +175,7 @@ The CMS is a setup menu in the OSD itself (PIDs, rates, navigation, VTX, alarms,
 | `osd_hud_radar_disp` | 0 | 0–4 | how many nearby aircraft from the ESP32 radar to show |
 | `osd_hud_wp_disp` | 0 | 0–3 | how many of the nearest mission waypoints to show |
 
-If the camera is on a pan servo, the home arrow has to take the camera rotation into account: `osd_pan_servo_index` is the servo number, `osd_pan_servo_range_decadegrees` (−36…36, 0 means off) is the full travel of the servo in tens of degrees: a 180° servo → 18, and a minus reverses the direction. Before 9.0 the setting was called `osd_pan_servo_pwm2centideg`; on migration only the name changes, and the number stays the same (a 180° servo is 18). In 9.1.0 the correction is divided by the actual servo travel `max − min`, so with a travel other than 1000 µs check the arrow again. The correction is computed like this:
+If the camera is on a pan servo, the home arrow has to take the camera rotation into account: `osd_pan_servo_index` is the servo number, `osd_pan_servo_range_decadegrees` (−36…36, 0 means off) is the full travel of the servo in tens of degrees: a 180° servo → 18, and a minus reverses the direction. Before 9.0 the setting was called `osd_pan_servo_pwm2centideg`; on migration only the name changes, and the number stays the same (a 180° servo is 18). In 9.1.0, the correction is divided by the actual servo travel `max − min`, so with a travel other than 1000 µs, check the arrow again. The correction is computed like this:
 
 ```
 angle, ° = (PWM − center) · range_decadegrees · 1000 / (max − min) / 100
@@ -204,7 +204,7 @@ A servo of 1000–2000 µs, center 1500, value 18: at 1750 µs the camera is tur
 The lab is a calculation exercise, without a flight controller or a simulator. The configuration lines below were written for the exercise; they are not the output of a real aircraft.
 
 ### Step 1. The port and the grid for four systems
-On each aircraft the air unit is connected to UART4 (identifier 3). Write down the `serial` line and the value of `osd_video_system`:
+On each aircraft, the air unit is connected to UART4 (identifier 3). Write down the `serial` line and the value of `osd_video_system`:
 
 1. HDZero Freestyle V2 + HDZero goggles;
 2. Walksnail Avatar + Avatar goggles;
@@ -229,7 +229,7 @@ osd_layout 0 110 2 3 H
 osd_layout 0 147 22 3 V
 ```
 
-For each line write down: the element (from `docs/OSD.md`), the column, the row, whether it is visible. Then check whether the anchor of the element (its left cell) falls inside the grid: column < the number of columns **and** row < the number of rows. Do this for 53×20, 50×18 and 30×16.
+For each line, write down: the element (from `docs/OSD.md`), the column, the row, whether it is visible. Then check whether the anchor of the element (its left cell) falls inside the grid: column < the number of columns **and** row < the number of rows. Do this for 53×20, 50×18 and 30×16.
 
 The result: all ten fit in 53×20. In 50×18 three drop out: elements 14, 30 and 12 (row 18 with rows 0–17). In 30×16 six drop out: 15 and 23 (column 44), 14, 30 and 12 (row 18), 7 (row 17). Element 110 is in the grid but hidden (`H`).
 
@@ -246,17 +246,17 @@ The conversion: 400 · 0.3048 = 121.92 m → `osd_alt_alarm = 121` (round an upp
 ### Moving to real hardware
 The propellers stay off for the whole check; never power the air unit without its antenna attached; cool it with a fan, because on the bench it overheats (`bf-hd-osd-video`).
 
-1. Save a `diff all`. On the Ports tab enable MSP DisplayPort on the UART of the air unit, select the system in OSD, `save`.
-2. In the goggles enable the custom OSD (on DJI, Canvas Mode / the “INAV” type). The INAV splash screen with the version should appear.
+1. Save a `diff all`. On the Ports tab, enable MSP DisplayPort on the UART of the air unit, select the system in OSD, `save`.
+2. In the goggles, enable the custom OSD (on DJI, Canvas Mode / the “INAV” type). The INAV splash screen with the version should appear.
 3. Put one element in each of the four corners of the grid. If all four are visible, the grid is chosen correctly; if the right or bottom ones are not visible, `osd_video_system` is larger than the real grid.
 4. Assign OSD ALT 1 and OSD ALT 2 to a three-position switch, enable different elements in layouts 1 and 2, check the switching.
 5. Set `osd_alt_alarm = 1` and lift the aircraft by hand by 1.5 m: the altitude should start blinking. Put the working value back.
 
-On hardware the work is done when the four corner elements are visible, the layout changes with the switch and the test alarm blinks.
+On hardware, the work is done when the four corner elements are visible, the layout changes with the switch and the test alarm blinks.
 
 Self-check: the lab is done when:
-- for the four systems the mask 33554432 and the values `HDZERO`, `AVATAR`, `DJI_NATIVE`, `BFHDCOMPAT` are written down (an exact match);
-- for the ten lines you got: outside 50×18 are elements 14, 30, 12; outside 30×16 are 15, 23, 14, 30, 12, 7; element 110 is hidden; element 147 has a width of 10 cells and 2 characters beyond the edge of the 30×16 grid;
+- for the four systems, the mask 33554432 and the values `HDZERO`, `AVATAR`, `DJI_NATIVE`, `BFHDCOMPAT` are written down (an exact match);
+- for the ten lines, you got: outside 50×18 are elements 14, 30, 12; outside 30×16 are 15, 23, 14, 30, 12, 7; element 110 is hidden; element 147 has a width of 10 cells and 2 characters beyond the edge of the 30×16 grid;
 - the words match: 8258, 9388, 194; the reverse decoding gave (24, 4, visible) and (21, 15, hidden);
 - the thresholds match: 121, 2414, 18, 800, 1112, 3055, 45, 25 (±1 is acceptable for the airspeed).
 
@@ -268,10 +268,10 @@ Self-check: the lab is done when:
   - What to do: check `serial` and `feature`; check both signal wires for continuity; close the CLI, because with the CLI open the OSD is not sent over MSP; enable Canvas Mode / the OSD type in the goggles.
 - **Symptom:** there is analog video, but no OSD
   - Possible cause: MSP DisplayPort is assigned to some port, and then the MAX7456 is not initialized; the board has no chip (an HD version of the flight controller); the OSD OFF mode is active; the camera is not connected to the chip input.
-  - What to do: remove the MSP DisplayPort function from all ports; check the Modes tab; `osd_video_system = AUTO` or PAL/NTSC by hand to match the camera.
+  - What to do: remove the MSP DisplayPort function from all ports; check the Modes tab; set `osd_video_system = AUTO`, or PAL/NTSC by hand to match the camera.
 - **Symptom:** all the elements are bunched in the top left corner of the HD screen
   - Possible cause: the default layout is designed for 30×16.
-  - What to do: after selecting `osd_video_system` arrange the elements again on the OSD tab.
+  - What to do: after selecting `osd_video_system`, arrange the elements again on the OSD tab.
 - **Symptom:** the elements at the right or bottom edge are not visible
   - Possible cause: `osd_video_system` sets a grid larger than that of the goggles (for example, `DJIWTF` 60×22 on an O3 with 53×20, `AVATAR` on HDZero).
   - What to do: set the value from the table; check with four corner elements.
@@ -285,7 +285,7 @@ Self-check: the lab is done when:
   - Possible cause: the MAX7456 still holds the font of another firmware or of an old version.
   - What to do: upload the font on the OSD tab of a configurator of the same version as the firmware.
 - **Symptom:** an alternate layout is empty
-  - Possible cause: in layouts 1–3 all elements are hidden by default.
+  - Possible cause: all elements in layouts 1–3 are hidden by default.
   - What to do: select the layout in the configurator and enable the elements, or copy the `osd_layout 0 …` lines with the first number replaced.
 - **Symptom:** operation 32 of the framework does not change the layout
   - Possible cause: one of the OSD ALT modes is active and has priority; or failsafe is active with `osd_failsafe_switch_layout = ON`.
@@ -301,7 +301,7 @@ Self-check: the lab is done when:
   - What to do: keep `osd_msp_displayport_fullframe_interval = 10`; the value −1 disables the full redraw.
 
 ## checklist
-- [ ] `feature OSD` is enabled; on an analog board no port has MSP DisplayPort assigned
+- [ ] `feature OSD` is enabled; on an analog board, no port has MSP DisplayPort assigned
 - [ ] HD: the port is 33554432, 115200, both UART wires are connected
 - [ ] `osd_video_system` is chosen from the table; the four corner elements are visible
 - [ ] The layout is built for your grid, not left over from 30×16

@@ -38,7 +38,7 @@ A beginner calls everything that comes out of a pad “PWM”. In fact these are
 | Signal | What is transmitted | Period / frequency | In Betaflight 2025.12 |
 |---|---|---|---|
 | Motor PWM | a 1000–2000 µs pulse | `motor_pwm_rate` 480 Hz (200–32000); for PWM always asynchronous and no higher than 480 Hz, for OneShot/Multishot only with `use_unsynced_pwm` | `motor_pwm_protocol = PWM`, old ESCs with calibration |
-| OneShot125 / 42 / Multishot | a short pulse of 125–250 / 42–84 / 5–25 µs | once per PID loop (synchronous) | the same setting; analog, calibration is needed |
+| OneShot125 / 42 / Multishot | a short pulse of 125–250 / 42–84 / 5–25 µs | once per PID loop (synchronous) | the same setting; analog, needs calibration |
 | DShot150/300/600 | a **digital** 16-bit frame with a CRC; DShot600 = 600 kbit/s, a 1.667 µs bit, a frame of ≈ 26.7 µs | once per PID loop, there is no “frequency” | `DSHOT600` by default; on F4/G4 with bidir the firmware sets DSHOT300 by itself (`config/config.c`) |
 | Servo pulse | a width of 1000–2000 µs (center 1500) sets the angle | 50 Hz (20 ms) for analog servos, up to ~333 Hz for digital ones | `servo_pwm_rate` 50 (50–498) |
 
@@ -68,11 +68,11 @@ DShot comes in two kinds. **Timer + DMA**: every motor pad is a channel of its t
 {{diagram:bf-servo-timer-map|On the SpeedyBee F405 V4 the motors M1–M4 take all of TIM4 and TIM3, so a servo goes on TIM2 (the M7 pad) and TIM12 (S9), and TIM12 has to be freed from CAMERA_CONTROL.}}
 
 ### Power: never from the flight controller's 5 V (except a micro servo)
-A servo is a motor with a gearbox. An MG996R draws 500–900 mA when moving and **2.5 A at stall** at 6 V per its datasheet. Two such servos at stall draw 5 A. The flight controller's BEC is rated for a few amps (see the datasheet of your board) and already feeds the receiver, camera and GPS. A sag of the 5 V rail reboots the MCU in the air. The rules:
+A servo is a motor with a gearbox. An MG996R draws 500–900 mA when moving and **2.5 A at stall** at 6 V per its datasheet. Two such servos at stall draw 5 A. The flight controller's BEC is rated for a few amps (see the datasheet of your board) and already feeds the receiver, camera and GPS. A sag on the 5 V rail reboots the MCU in the air. The rules:
 1. Power a servo larger than a micro (the 9 g class) from a **separate BEC** of 5–6 V, or 7.4–8.4 V for HV servos, with a current rating ≥ the sum of the stall currents.
-2. A **common ground** of the BEC, the servo and the flight controller is mandatory: the signal is measured relative to the flight controller's ground.
+2. A **common ground** between the BEC, the servo and the flight controller is mandatory: the signal is measured relative to the flight controller's ground.
 3. Only the signal (and ground) goes from the flight controller to the servo. The positive supply comes from the BEC.
-4. An electrolytic capacitor of 470–1000 µF on the servo rail at the connector damps the surges at start. If a servo twitches with throttle, look for the common ground and interference, not a “firmware bug”.
+4. An electrolytic capacitor of 470–1000 µF on the servo rail at the connector damps the startup surges. If a servo twitches with throttle, check the common ground and interference, not a “firmware bug”.
 5. Servos move **while disarmed too**: `writeServos()` runs every PID loop without checking the arm state (except the tricopter tail servo with `tri_unarmed_servo = OFF`). A gimbal will jerk when power is applied.
 
 ### Servos in Betaflight 2025.12: what is built in and how the outputs are handed out
@@ -83,7 +83,7 @@ Servos are enabled if the mixer requires them (`TRI`, `FLYING_WING`, `AIRPLANE`,
 - then the two gimbal servos (servo[0] is pitch, servo[1] is roll), with SERVO_TILT;
 - then the AUX channels, with CHANNEL_FORWARDING.
 
-**`smix` does nothing on a quad.** `servoTable()` calls `servoMixer()` only for airplane and other “servo” mixers. Custom `smix` rules are loaded only for `CUSTOMAIRPLANE` and `CUSTOMTRI` (`servoConfigureOutput()`). On `QUADX` the gimbal works by the separate SERVO_TILT formula.
+**`smix` does nothing on a quad.** `servoTable()` calls `servoMixer()` only for airplane and other “servo” mixers. Custom `smix` rules are loaded only for `CUSTOMAIRPLANE` and `CUSTOMTRI` (`servoConfigureOutput()`). On `QUADX` the gimbal uses the separate SERVO_TILT formula.
 
 ### `servo`: endpoints, rate, forward
 `servo <i> <min> <max> <middle> <rate> <forward>` takes 6 numbers, i = 0…7. The default is `servo 0 1000 2000 1500 100 -1`. The CLI requires 500 ≤ min ≤ middle ≤ max ≤ 2500 and a rate of −100…100. `forward` is the index of an RC channel from 0 (4 = AUX1, 5 = AUX2), and −1 means none. The betaflight.com documentation (Mixer) gives the old syntax with `angleMin/angleMax`, which exists in neither 4.5 nor 2025.12. If `forward` is set, the channel, converted from 1000…2000 to min…max, is taken instead of `middle` (`determineServoMiddleOrForwardFromChannel()`). The result is always clipped to min…max. The SERVO_TILT gimbal is reversed with a negative `rate`. A forward channel is reversed on the radio: the CLI will not accept min > max.
@@ -91,9 +91,9 @@ Servos are enabled if the mixer requires them (`TRI`, `FLYING_WING`, `AIRPLANE`,
 `servo_center_pulse` (1500) is used only in `servoDevInit()` as the initial channel value, and `pwmOutConfig()` zeroes the CCR right away. The center is set by `middle` in `servo`.
 
 ### `smix`: the servo mixer rules
-`smix <rule> <servo> <source> <rate> <speed> <min> <max> <box>`: rule 0…15 (`MAX_SERVO_RULES` = 2 × 8), servo 0…7, source 0…13, rate −100…100, speed 0…255, min/max 0…100 (min < max), box 0…3. The sources: 0–2 are stabilized roll/pitch/yaw (`pidSum × 0.7`; in PASSTHRU, the stick command), 3 is throttle, 4–7 are RC roll/pitch/yaw/throttle, 8–11 are AUX1–AUX4, 12–13 are gimbal pitch/roll. The rules are summed. Every rule is clipped to min…max percent of the travel of the **target** servo (0 % = min, 50 % = center). The sum is multiplied by the `rate` from `servo` and added to `middle`. Details of the code:
+`smix <rule> <servo> <source> <rate> <speed> <min> <max> <box>`: rule 0…15 (`MAX_SERVO_RULES` = 2 × 8), servo 0…7, source 0…13, rate −100…100, speed 0…255, min/max 0…100 (min < max), box 0…3. The sources: 0–2 are stabilized roll/pitch/yaw (`pidSum × 0.7`; in PASSTHRU, the stick command), 3 is throttle, 4–7 are RC roll/pitch/yaw/throttle, 8–11 are AUX1–AUX4, 12–13 are gimbal pitch/roll. The rules are summed. Every rule is clipped to min…max percent of the travel of the **target** servo (0 % = min, 50 % = center). The sum is multiplied by the `rate` from `servo` and added to `middle`. Quirks of the code:
 - a rule with `rate = 0` **terminates** the table: everything after it is ignored;
-- `speed` is a step per **PID loop**: speed 10 at 8 kHz goes 0 → 500 in 6.2 ms, practically without slowing;
+- `speed` is a step per **PID loop**: speed 10 at 8 kHz goes 0 → 500 in 6.2 ms, with practically no slowdown;
 - `smix reverse <servo> <source> r|n` flips the sign after the rule limit; `smix reset` erases the rules and all the reverses;
 - box 1–3: the rule works only in the SERVO1–3 mode (present in Modes only with `CUSTOMAIRPLANE`).
 
@@ -104,9 +104,9 @@ The table of servo numbers on the Mixer page (2 = ELEVATOR, 6 = THROTTLE, 7 = FL
 
 `pulse = constrain(middle_or_forward + rate × angle_in_tenths_of_a_degree / 50, min, max)`
 
-That is, **rate/5 µs per degree** of frame tilt. For a servo that travels 90° per 1000 µs (11.1 µs/°), a rate of 5 × 11.1 ≈ 56 is needed. With rate 100 the gimbal overcompensates by a factor of 1.8 and hits 1000/2000 already at ±25°. `MIXTILT` mixes pitch and roll for a differential gimbal. If the camera goes the wrong way, change the sign of `rate`.
+That is, **rate/5 µs per degree** of frame tilt. For a servo that travels 90° per 1000 µs (11.1 µs/°), you need a rate of 5 × 11.1 ≈ 56. With rate 100 the gimbal overcompensates by a factor of 1.8 and hits 1000/2000 already at ±25°. `MIXTILT` mixes pitch and roll for a differential gimbal. If the camera goes the wrong way, change the sign of `rate`.
 
-`feature CHANNEL_FORWARDING` outputs the AUX channels on the remaining servo outputs **as is**, starting from `channel_forwarding_start` (4 = AUX1 by default). The values are not limited by min/max; the endpoints are set on the radio. With SERVO_TILT forwarding starts from SERVO 3.
+`feature CHANNEL_FORWARDING` outputs the AUX channels on the remaining servo outputs **as is**, starting from `channel_forwarding_start` (4 = AUX1 by default). The values are not limited by min/max; the endpoints are set on the radio. With SERVO_TILT, forwarding starts from SERVO 3.
 
 {{diagram:chart-bf-servo-tilt-pulse|SERVO_TILT adds rate/5 µs per degree: at rate 100 the gimbal overcompensates and hits 1000/2000 at ±25°, while rate 56 for a 90°/1000 µs servo holds the camera with an error of ≤ 0.3°.}}
 
@@ -225,7 +225,7 @@ servo 1 1000 2000 1500 56 -1
 save
 ```
 
-After the reboot `timer show` should show `TIM2: CH3 : SERVO 2`, `TIM12: CH2 : SERVO 1`, and the motors on TIM3/TIM4 (the line format is per `showTimers()` in `cli.c`).
+After the reboot, `timer show` should show `TIM2: CH3 : SERVO 2`, `TIM12: CH2 : SERVO 1`, and the motors on TIM3/TIM4 (the line format is per `showTimers()` in `cli.c`).
 
 ### Step 3. What ends up on each output
 ```text
@@ -235,7 +235,7 @@ CUSTOMAIRPLANE (no features):
    SERVO 1 <- servo[2] FLAPS; SERVO 2 <- servo[3] FLAPPERON_1; SERVO 3 <- servo[4] FLAPPERON_2; SERVO 4 <- servo[5] RUDDER ...
 ```
 
-SERVO_TILT has no camera pan (yaw). For pan/tilt without stabilization CHANNEL_FORWARDING is simpler: the AUX1 pot → SERVO 1 (tilt), AUX2 → SERVO 2 (pan). For tilt with stabilization use SERVO_TILT, and pan through forwarding lands on SERVO 3.
+SERVO_TILT has no camera pan (yaw). For pan/tilt without stabilization, CHANNEL_FORWARDING is simpler: the AUX1 pot → SERVO 1 (tilt), AUX2 → SERVO 2 (pan). For tilt with stabilization use SERVO_TILT, and pan through forwarding lands on SERVO 3.
 
 ### Step 4. The gimbal pulse in CAMSTAB
 ```text
@@ -249,7 +249,7 @@ servo: 90 deg over 1000 us -> 11.11 us/deg; firmware adds rate/5 us per deg -> r
 forward AUX pot at 1300 us as tilt offset, pitch +10 deg, rate 56: 1412 us; CAMSTAB off: 1300 us
 ```
 
-With rate 100 at a 20° tilt the servo goes to 36°, and the camera “dips” the other way. Rate 56 holds the horizon with an error of ≤ 0.3°. A forward channel (`servo 0 1000 2000 1500 56 4`) lets the pilot set the tilt angle with a pot, and stabilization is added on top.
+With rate 100 at a 20° tilt, the servo goes to 36°, and the camera “dips” the other way. Rate 56 holds the horizon with an error of ≤ 0.3°. A forward channel (`servo 0 1000 2000 1500 56 4`) lets the pilot set the tilt angle with a pot, and stabilization is added on top.
 
 ### Step 5. `smix` on an airplane mixer
 The elevons of a flying wing from RC sources: `smix 0 3 4 100 0 0 100 0`, `smix 1 3 5 100 0 0 100 0`, `smix 2 4 4 -100 0 0 100 0`, `smix 3 4 5 100 0 0 100 0`.
@@ -276,9 +276,9 @@ The chain is: the rule → clipping to the rule's min/max → the sum → × the
 **The bench, props off, the battery through a current limiter.**
 1. `diff all` → a “before” file. Check the build: `servo` and `smix` are in `help` (look up the option list by the BUILD KEY from `status`). If not, rebuild with SERVOS.
 2. Enter the config of step 2 for your own board: first `timer <pin> list` and `resource show all`. The servo pad must not share a timer with the motors, LED_STRIP, CAMERA_CONTROL or the bitbang pacer. After `save` check `timer show`.
-3. Power: a separate 5–6 V BEC (per the servo), the BEC ground ↔ the flight controller's GND, the signal from the pad. A 470–1000 µF capacitor on the rail. With a multimeter, at stall (hold the servo horn by hand for 1 s), write down the current. It must be below the BEC rating.
+3. Power: a separate 5–6 V BEC (per the servo), the BEC ground ↔ the flight controller's GND, the signal from the pad. A 470–1000 µF capacitor on the rail. Measure the stall current with a multimeter (hold the servo horn by hand for 1 s) and write it down. It must be below the BEC rating.
 4. The pulse: a servo tester in measurement mode or an oscilloscope/logic analyzer on the pad. Expected: a period of 20.0 ms (50 Hz), a width of 1500 ± 5 µs at the center. The radio → AUX: 1000/2000 µs at the ends of the forward channel.
-5. Betaflight App → Servos (numbered from 0) or Motors: the values match the measurement. Choose `min`/`max` so that the servo does not hit the mechanical stop: hum and current at the end are a sign of a stop. Shorten the travel by 20–50 µs.
+5. Betaflight App → Servos (numbered from 0) or Motors: the values match the measurement. Choose `min`/`max` so that the servo does not hit the mechanical stop: humming and current draw at the end of the travel are a sign of a stop. Shorten the travel by 20–50 µs.
 6. The motors: in the Motors tab without props every motor spins from its own slider, and there are no DShot errors. The servo does not twitch while this happens.
 7. The gimbal: `feature SERVO_TILT`, CAMSTAB on a switch. Tilt the frame by hand by 20° in pitch: the camera should stay level (a spirit level or a level app on the camera, a tolerance of ±3°). If it goes twice as far, reduce `rate`. If it goes the wrong way, change the sign.
 
@@ -301,7 +301,7 @@ Self-check: the lab is complete when:
 - **Symptom:** the servo does not move, and `resource` looks correct
   - Possible cause: `SERVO 1` is empty (servoDevInit stops at the first empty one), the feature is not enabled or the mixer has no servos, the pin is still held by `MOTOR n`.
   - What to do: `resource show` (the owner of the pin must be SERVO); assign from SERVO 1 in order; `resource MOTOR n NONE`; `feature SERVO_TILT` or `CHANNEL_FORWARDING`.
-- **Symptom:** after a servo was moved two motors do not spin or twitch
+- **Symptom:** after a servo was moved, two motors do not spin or twitch
   - Possible cause: the servo pad is on a channel of a motor timer, and `servoDevInit()` overwrote the DShot time base.
   - What to do: `timer show`, move the servo to a timer without motors (on the SpeedyBee F405 V4, TIM2/M7).
 - **Symptom:** `smix` was entered, but nothing happens on a quad
@@ -319,7 +319,7 @@ Self-check: the lab is complete when:
   - Consequences: in flight, a disarm and a crash.
 - **Symptom:** the camera buttons through CAMERA_CONTROL stopped working after the servo was set up
   - Possible cause: CAMERA_CONTROL in HARDWARE_PWM on the same timer (on the SpeedyBee F405 V4, TIM12).
-  - What to do: `resource CAMERA_CONTROL NONE` or `set camera_control_mode = SOFTWARE_PWM` (available on F405), or the servo on another timer.
+  - What to do: `resource CAMERA_CONTROL NONE` or `set camera_control_mode = SOFTWARE_PWM` (available on F405), or move the servo to another timer.
 - **Symptom:** an analog servo heats up and hums
   - Possible cause: `servo_pwm_rate` is above its specification.
   - What to do: return to 50 Hz; use 200–333 Hz only for digital servos, per the datasheet.
@@ -327,12 +327,12 @@ Self-check: the lab is complete when:
 ## checklist
 - The build has SERVOS (the `servo`/`smix` commands in the CLI)
 - The servo pad is checked with `timer <pin> list` and `timer show`: its timer is shared with no motor, LED_STRIP, CAMERA_CONTROL or bitbang pacer
-- `resource SERVO` are assigned in order from 1, and the old owners of the pins are freed
+- The `resource SERVO` entries are assigned in order from 1, and the old owners of the pins are freed
 - The servo is powered from a separate BEC, with a common ground and a capacitor on the rail
 - The pulse is checked with an instrument: 20 ms and 1500 µs at the center, the ends without hitting a stop
-- For a gimbal `rate` is computed from the servo datasheet, and the sign is checked by tilting
+- For a gimbal, `rate` is computed from the servo datasheet, and the sign is checked by tilting
 - The motors in the Motors tab have no errors after the `resource` change
-- `diff all` before and after is saved
+- The `diff all` output from before and after is saved
 
 ## references
 - servos.c — Betaflight 2025.12.5 (the same formulas; SERVO5_PIN…SERVO8_PIN) | https://raw.githubusercontent.com/betaflight/betaflight/2025.12.5/src/main/flight/servos.c | primary | A
