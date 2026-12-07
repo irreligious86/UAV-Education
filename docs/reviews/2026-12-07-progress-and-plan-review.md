@@ -72,7 +72,7 @@ the decision that changes it.
    Stale Ukrainian pages also share only `h2` ids with the source, so a Ukrainian reader's notes under
    sub-headings move when a lesson is refreshed.
 4. **A-037 is still open with sign-up open:** until `refresh-web.sh` runs, one person guessing
-   passwords can use up the login limit for everyone.
+   passwords can use up the login limit for everyone. *Closed 8 December: `refresh-web.sh` ran, Auth now limits per visitor.*
 5. **Self-assessment.** Quizzes are graded in the browser and the answers ship with the page, so
    "final exam" and "ПОДТВЕРЖДЕНО" promise more than they deliver until D6.
 6. **Generated site in git**: 55 MB of the 108 MB tree, and each Ukrainian batch rewrites its pages.

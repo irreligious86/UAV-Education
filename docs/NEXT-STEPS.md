@@ -63,7 +63,6 @@ when Alex can answer fetch prompts.
 
 | Item | What Alex does | Unblocks |
 |---|---|---|
-| Rate limits per visitor (A-037) | run `tools/vps/refresh-web.sh` once more (one command, sudo password) | installs the new Caddy block and sets the Auth rate-limit header; until then one person guessing passwords could use up the login limit for everyone |
 | Sign-up test | register a second address, open the confirmation mail (check spam), log in; try the password reset | confirms that mail works end to end for students |
 | Decision D7 (Ukrainian) | confirm unfreezing Ukrainian: 117 stale lessons, 59 missing, 1084 data and 3418 diagram strings | the largest single piece of work left in the project |
 | Decision D6 | choose who writes the private items of graded control tests and final exams (`docs/CONTROL-TESTS.md`, three options) | real graded banks; until then `scripts/make_exam_bank.py` builds public-only final exams (a timed review, `docs/FINAL-EXAMS.md`) |
