@@ -1,4 +1,6 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-07T18:40:12+00:00,df3c4496,infra,,"Re-plan after L1 part 1: three more foundation batches, then the check",0,0,0,0,0,0,0,
+2026-12-07T18:39:48+00:00,2e8bf425,i18n,,"L1 part 1: six foundation lessons read as English, and the metric stops lying",0,0,0,0,0,0,0,
 2026-12-07T18:13:48+00:00,0a17d6c4,i18n,,"Languages L5 and L2: the Ukrainian interface is complete, and the English style gets a floor",0,0,0,0,0,0,0,
 2026-12-07T17:47:10+00:00,70229aa5,fix,,"Language survey: where the three languages actually stand, and what to fix first",0,0,0,0,0,0,0,
 2026-12-07T17:38:27+00:00,50063100,infra,,"Lesson images: the mask build becomes a script, so the next one takes minutes",0,0,0,0,0,0,0,

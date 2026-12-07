@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-07T18:39:44+00:00",
- "head": "0a17d6c4",
+ "generated_at": "2026-12-07T19:33:52+00:00",
+ "head": "df3c4496",
  "totals": {
   "day": "2026-12-07",
   "date": "2026-12-07T23:59:59Z",
-  "commits": 36,
+  "commits": 38,
   "modules_added": 0,
   "modules_touched": 3,
   "content_lines_added": 17,
@@ -15,7 +15,7 @@
   "modules_total": 176,
   "words_total": 758540,
   "diagrams_total": 383,
-  "commits_total": 87,
+  "commits_total": 89,
   "fc_errors_total": 0,
   "fc_imprecise_total": 0,
   "fc_nits_total": 0
@@ -54,7 +54,7 @@
   {
    "day": "2026-12-07",
    "date": "2026-12-07T23:59:59Z",
-   "commits": 36,
+   "commits": 38,
    "modules_added": 0,
    "modules_touched": 3,
    "content_lines_added": 17,
@@ -2784,6 +2784,48 @@
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "i18n"
+  },
+  {
+   "sha": "2e8bf425",
+   "date": "2026-12-07T18:39:48+00:00",
+   "day": "2026-12-07",
+   "subject": "L1 part 1: six foundation lessons read as English, and the metric stops lying",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 6,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "i18n"
+  },
+  {
+   "sha": "df3c4496",
+   "date": "2026-12-07T18:40:12+00:00",
+   "day": "2026-12-07",
+   "subject": "Re-plan after L1 part 1: three more foundation batches, then the check",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "infra"
   }
  ]
 }

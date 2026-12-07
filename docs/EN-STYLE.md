@@ -61,14 +61,44 @@ Two patterns the guide did not answer, settled by that batch:
 - **A long aside that already contains parentheses** cannot be parenthesised again: reword the sentence rather than
   nesting brackets.
 
+## The three shapes that come up in every batch
+
+Settled in practice by parts 1 and 2 of the `foundation` pass; writing them down makes the rest mechanical.
+
+- **Lab-card rows.** `**Steps:** 1–4 — paper` → `1–4 are paper`; `**Safety:** no hardware — no physical risk` →
+  a comma list.
+- **Diagnostics and "Typical errors" rows.** `X — Y` → `X means Y`.
+- **"Place in the system" bullets.** `A — to B` → `A to B`; `X — they determine Y` → `X, which determine Y`.
+
+And one more, extending part 1's note on number → source lists: the same shape appears in prose governed by a colon
+(`UK0 (< 250 g) and UK1 (< 900 g) — subcategory A1`). Give the mapping a verb or a preposition (`in`, `is`), or use
+gapping after the first item; never write two colons in one sentence.
+
+## The floor is not zero
+
+Rule 3 lets a genuine English aside keep its dashes, and the counter cannot tell one from a Russian copula. A
+quoted record format (`“date — what was done — numbers”`) is not style to fix either. So a few dashes per lesson
+are the expected floor: a finished section lands near 0.1–0.2 per 100 lines, not at 0. Do not rewrite good English
+to push a number down.
+
+## Terminology
+
+A style pass may not change what a term means. Every doubt goes to `docs/audit/TERMS.md` as a row — where, as it
+stands, what the source says — and is closed later by a step that opens the primary source and fixes **both**
+languages. Two of those rows are decisions for Alex, not lookups: one word for «паспорт аппарата» and one for
+«наблюдатель» across the course.
+
 ## Check
 
 ```
 python3 scripts/en_style_guard.py            # every changed English lesson against HEAD
+python3 scripts/check_en_style.py            # the per-section ceiling; it must not rise
 python3 scripts/publish.py                   # build, i18n line pairing, links
 ```
 
-The guard prints the number of changed lines and of spaced dashes before and after.
+The guard prints the number of changed lines and of spaced dashes before and after. **A batch does not run
+`check_en_style.py --update`**: the baseline is one file for the whole pass, and the step that commits the batch
+records the new ceiling.
 
 ## Progress
 
@@ -85,6 +115,7 @@ Measured by `scripts/check_en_style.py`, which leaves the rows above out of the 
 | Part | Lessons | Lines changed | Dashes |
 |---|---|---:|---|
 | 1 | f-esc-firmware, f-safety, f-power, diag-troubleshooting, f-starter-kit, ops-applications | 384 | 841 → 114 (whole section 42.7 → 24.6 per 100 lines) |
+| 2 | f-regulations, eng-method-101, ops-pilot-training, f-motors-esc, ops-field, f-aero-props | 229 | 494 → 89; countable 414 → 9 (section 24.6 → 14.5) |
 
 Also found by part 1, and not fixed there because none of it is a style question:
 
@@ -92,9 +123,10 @@ Also found by part 1, and not fixed there because none of it is a style question
   `MOTOR_PROTOCOL` are not the strings Betaflight prints (`BADRX`, `CMS`, `BOOTGRACE`, `MOTOR_PROTO` — the names
   `f-safety`'s own table in this repository uses). The Russian lesson has the same long forms, so fixing it changes
   both languages: a content step, queued.
-- **Terminology that reads as a back-translation**, to verify against the primary sources before changing: "spin
-  direction" vs motor direction, "braking strength" vs brake strength, "binocular goggles" vs low-profile goggles,
-  "step-up BEC" vs boost BEC, "cell spread" vs cell imbalance, "radio chips" vs RF chips.
+- **Terminology that reads as a back-translation**, now kept in `docs/audit/TERMS.md` (T-01 … T-21): parts 1 and 2
+  together found 21 items, of which one was closed as correct and two are decisions for Alex. Part 2 added the
+  regulators' own labels in `f-regulations` (class identification label, aeronautical knowledge test, visual
+  observer) and found zero lexical calques from rule 4's list in six files — what remains is structural.
 - **One course-wide inconsistency**: «паспорт аппарата» is "the aircraft log"/"record" in `betaflight`, "logbook" in
   `f-safety`, "spec sheet" elsewhere in `foundation`. Part 1 made `foundation` internally consistent on "spec
   sheet" and left the choice between sections open.
