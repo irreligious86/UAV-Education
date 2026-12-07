@@ -81,7 +81,7 @@ without blocking the rest.
 | P5 | [~] static part done 3df16e89; live part waits for `review-backend.sh` output | Review of the live backend: Auth rate limits and password policy, which functions and tables an anonymous key can reach (checked against the API, not only the tests), CORS scope, response headers. Findings go to the audit register; fixes in the same step where small. |
 | P6 | [x] | Documents catch up: `MULTIUSER-PLAN.md` go-live section, README and CONTRIBUTING (the site lives on the VPS, GitHub Pages forwards), audit-register entries for today's defects (stale service worker, missing CORS, step-format mismatch). |
 | P7 | [x] | Light theme: one light palette, with every diagram, section colour and tag checked for contrast; added only if all pass. |
-| P8 | [ ] | *Alex*: Brevo SMTP key, then `set-smtp.sh`. After it: `signupOpen: true`, sign-up, confirmation mail and password reset tested end to end on the live site. |
+| P8 | [ ] | *Alex*: **done 7 Dec** — SMTP key set (`set-smtp.sh`) and `signupOpen: true` in `assets/backend-config.js`. **Left:** sign-up, confirmation mail and password reset tested end to end on the live site. |
 
 ### Effects on the slot tables
 
@@ -103,6 +103,14 @@ open step" in a run's message means that top row. This file stays the backlog an
 
 **Changed 2026-12-03 20:10 UTC (Alex): one step every hour instead of every 6 hours.** The slot
 numbers and the order of steps stay; the start times in the tables below are no longer binding.
+
+**Changed 2026-12-07 (weekly plan review, `docs/reviews/2026-12-07-progress-and-plan-review.md`): the
+dates in the slot tables are dead and the week headings no longer describe anything.** Measured
+cadence is about fifteen steps a day, so the fifty-odd remaining original slots are about three and a
+half days of work rather than the twenty-four days the dates allot. What is left is not paced by
+throughput but by Alex's decisions (D1, D2, D3, D6, D7), by checking, and by the Ukrainian work, which
+is larger than the whole remaining original plan. Read the slot tables as a backlog of items, in order,
+and `docs/NEXT-STEPS.md` for what actually runs next; the review holds the ordered queue with sizes.
 Each run first keeps the chain alive: `list_triggers` must show a "UAV plan: hourly step" task at
 about +1 h and +2 h; the run arms whichever is missing (`send_later`, same message), then does the
 earliest open step. At this pace the plan finishes in about five days; the decisions D1–D5 come up
@@ -133,8 +141,8 @@ so slots are armed in a rolling window:
 | D1 | MIT licence for code, CC BY-NC-SA for course text | slot 96, 27 Dec | licence unchanged |
 | D2 | Deploy the site from CI instead of committing generated pages | slot 97, 27 Dec | deployment unchanged |
 | D3 | English at the site root, Russian under `/ru/` | slot 99, 28 Dec | Russian stays at the root |
-| D4 | Supabase go-live steps (accounts) | any time | accounts stay disabled |
-| D5 | Russian term for "tuning" (about 200 uses) | slot 53, 16 Dec | current wording stays |
+| D4 | Supabase go-live steps (accounts) | **answered in fact 7 Dec**: accounts are live with open sign-up | — |
+| D5 | Russian term for "tuning" (about 200 uses) | **passed**: slot 53 is done, so the current wording stands | — |
 | D6 | Who writes the private items of graded control tests and final exams (`docs/CONTROL-TESTS.md`, `docs/FINAL-EXAMS.md`): Alex, Claude as files outside the repo, or none | slot 49, 15 Dec | new find-the-error items go into the public quizzes; graded banks wait |
 | D7 | Unfreeze Ukrainian (`docs/audit/LANGUAGES.md`). The decision of 27 Nov froze it until the content is complete; on 7 Dec Alex asked for full Ukrainian. Answering D3 first decides whether the work is done against Russian or against English | before L7 of the language queue | Ukrainian stays frozen: 117 stale lessons, 59 missing |
 
@@ -238,8 +246,8 @@ Slots 57–84, 17 Dec 19:20 to 24 Dec 13:20 UTC.
 | Slot | Starts (UTC) | Done | Step |
 |---|---|---|---|
 | 57 | Thu 17 Dec 19:20 | [x] | Gap analysis. Map the brief's topics (end-to-end project, documentation, electronics, hardware diagnostics, reliability, navigation accuracy) onto existing modules. Decide per topic: already covered, add a section, or a new module. Output `docs/audit/GAPS.md` with a hard cap on new modules. Done 7 Dec: 50 sub-topics, 24 covered, 16 get a section, 10 go into two new modules (`eng-docs`, `el-bench-power`; cap was 4). Slots 58–81 follow `docs/audit/GAPS.md` section 3 (keep, shrink, merge). |
-| 58 | Fri 18 Dec 01:20 | [ ] | End-to-end engineering project, specification: the 16 stages from requirements to compliance check, the artifact required at each stage, requirement traceability. |
-| 59 | Fri 18 Dec 07:20 | [ ] | End-to-end project, templates in `examples/capstone/`: requirements, bill of materials, power budget, wiring table, test protocol, technical report. |
+| 58 | Fri 18 Dec 01:20 | [x] | End-to-end engineering project, specification: the 16 stages from requirements to compliance check, the artifact required at each stage, requirement traceability. |
+| 59 | Fri 18 Dec 07:20 | [x] | End-to-end project, templates in `examples/capstone/`: requirements, bill of materials, power budget, wiring table, test protocol, technical report. |
 | 60 | Fri 18 Dec 13:20 | [ ] | End-to-end project, worked reference example, part 1: requirements, architecture, component choice, propulsion and energy calculations. |
 | 61 | Fri 18 Dec 19:20 | [ ] | End-to-end project, worked example, part 2: bench test protocols, compliance matrix against the requirements; build the project page. |
 | 62 | Sat 19 Dec 01:20 | [ ] | Independent check of every number in the reference example; fix findings. |
@@ -284,7 +292,7 @@ Slots 85–112, 24 Dec 19:20 to 31 Dec 13:20 UTC.
 | 94 | Sun 27 Dec 01:20 | [ ] | CI: verify the split on a branch, compare run times, merge. |
 | 95 | Sun 27 Dec 07:20 | [ ] | Documentation: one source of truth for the repository structure; correct the outdated architecture section in `PROJECT-DIRECTIVES.md`; review `archive/stubs`. |
 | 96 | Sun 27 Dec 13:20 | [ ] | Licence (decision D1). Prepare the split: course text stays CC BY-NC-SA, code in `examples/`, `tools/` and `scripts/` moves to MIT. Applied only with Alex's approval; otherwise the proposal stays as a document. |
-| 97 | Sun 27 Dec 19:20 | [ ] | Deployment (decision D2), design: build the site in CI and deploy to Pages without committing generated pages; migration and rollback plan. Needs Alex to switch the Pages source. |
+| 97 | Sun 27 Dec 19:20 | [ ] | Deployment (decision D2), design: build the site in CI instead of committing generated pages (55 MB of the 108 MB tree), and have the VPS pull only a commit CI has passed; migration and rollback plan. Pages only forwards, so there is no Pages source to switch. Needs Alex for one server command. |
 | 98 | Mon 28 Dec 01:20 | [ ] | Deployment: with approval, implement on a branch and dry-run; without approval, skip and use the slot for open findings. |
 | 99 | Mon 28 Dec 07:20 | [ ] | Language flip (decision D3), preparation: English at the site root, Russian under `/ru/`; redirect map, heading-id stability test, dry run in a separate worktree. |
 | 100 | Mon 28 Dec 13:20 | [ ] | Language flip: apply with approval; otherwise skip and use the slot for open findings. |
