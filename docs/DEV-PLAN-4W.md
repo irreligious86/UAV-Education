@@ -136,6 +136,30 @@ so slots are armed in a rolling window:
 | D4 | Supabase go-live steps (accounts) | any time | accounts stay disabled |
 | D5 | Russian term for "tuning" (about 200 uses) | slot 53, 16 Dec | current wording stays |
 | D6 | Who writes the private items of graded control tests and final exams (`docs/CONTROL-TESTS.md`, `docs/FINAL-EXAMS.md`): Alex, Claude as files outside the repo, or none | slot 49, 15 Dec | new find-the-error items go into the public quizzes; graded banks wait |
+| D7 | Unfreeze Ukrainian (`docs/audit/LANGUAGES.md`). The decision of 27 Nov froze it until the content is complete; on 7 Dec Alex asked for full Ukrainian. Answering D3 first decides whether the work is done against Russian or against English | before L7 of the language queue | Ukrainian stays frozen: 117 stale lessons, 59 missing |
+
+## Plan correction, 2026-12-07 evening: languages first
+
+Alex: «просканируй соответствие языков на разных уроках и разделах… приоритет предоставь исправления языков.
+Английский в приоритете, это источник, украинский и русский второстепенные, но всё же должны быть полноценные
+переводы». The survey is `docs/audit/LANGUAGES.md`; the measurements are in it, not here.
+
+What changes in this plan:
+
+- The language work moves from week 4 to the front of the queue. Slots 99–100 (the flip, D3) and slot 106
+  («Ukrainian frozen, no translation work») are superseded: slot 106 is replaced by the L5–L8 steps of the survey,
+  and the flip keeps its slot but is now the decision that gates L7.
+- Week 3's engineering slots (60–65: the worked example and `eng-docs`) move behind the English steps L1–L4. They
+  are not cancelled: the capstone and its templates are written (58, 59), so the thread is not left hanging.
+- A new guard belongs with the work: `check_en_style.py`, a per-section ceiling on the dash density, so that a
+  section cannot quietly regress after its pass. Without it the passes of slots 53–54 decay with every new lesson.
+- Nothing in the Russian content is rewritten for this. Russian is complete and in sync; it is the Ukrainian that
+  is missing and the English that is uneven.
+
+Measured sizes (from the survey): English — one section at 37.9 spaced dashes per 100 lines against 2.6 after a
+pass, 114 lessons still unpassed; Ukrainian — 0 of 176 lessons current, 1084 data and 3418 diagram strings
+untranslated. Ukrainian is the largest single piece of work left in the project, and D3 decides whether it is done
+once or twice.
 
 ## Week 1 — Stage 1: fix what exists
 
