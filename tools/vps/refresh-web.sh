@@ -36,7 +36,16 @@ else
 fi
 sleep 2
 c() { curl -sk -o /dev/null -w '%{http_code}' --resolve learn.voron-cloud.uk:443:127.0.0.1 "$@"; }
-echo "config enabled:    $(curl -sk --resolve learn.voron-cloud.uk:443:127.0.0.1 https://learn.voron-cloud.uk/assets/backend-config.js | grep -c 'enabled: true') (must be 1)"
+# Auth rate limits per visitor (audit A-037): Caddy now sends the visitor's address in X-Client-IP (learn.caddy);
+# tell Auth to limit on it. Not a secret; idempotent; Auth is restarted only when the line changes.
+if [ -f /etc/uav-backend/auth.env ] && ! grep -qx 'GOTRUE_RATE_LIMIT_HEADER=X-Client-IP' /etc/uav-backend/auth.env; then
+  sed -i '/^GOTRUE_RATE_LIMIT_HEADER=/d' /etc/uav-backend/auth.env
+  echo 'GOTRUE_RATE_LIMIT_HEADER=X-Client-IP' >> /etc/uav-backend/auth.env
+  systemctl restart uav-auth; sleep 2
+  echo "auth rate-limit header set, auth restarted: $(systemctl is-active uav-auth)"
+fi
+echo "rate-limit header: $(grep -h '^GOTRUE_RATE_LIMIT_HEADER=' /etc/uav-backend/auth.env 2>/dev/null | cut -d= -f2 || true) (must be X-Client-IP)"
+echo "config enabled:    $(curl -sk --resolve learn.voron-cloud.uk:443:127.0.0.1 https://learn.voron-cloud.uk/assets/backend-config.js | grep -cE '^[[:space:]]*enabled: true') (must be 1)"
 echo "CORS preflight:    $(c -X OPTIONS -H 'Origin: https://learn.voron-cloud.uk' -H 'Access-Control-Request-Method: POST' https://learn.voron-cloud.uk/auth/v1/token) (must be 204)"
 echo "auth /health:      $(c https://learn.voron-cloud.uk/auth/v1/health)"
 echo "koss /health:      $(curl -sk -o /dev/null -w '%{http_code}' --resolve koss.voron-cloud.uk:443:127.0.0.1 https://koss.voron-cloud.uk/health)"

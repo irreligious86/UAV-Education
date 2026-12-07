@@ -45,7 +45,8 @@ code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 http://127.0.0.1:999
 {
   echo "checked $(date -u +%FT%TZ)"
   echo "disk free $((avail / 1048576)) MB ($pct %), memory available $mem MB"
-  echo "site at $(git -C /opt/uav-education/site log -1 --format='%h %cd' --date=iso 2>/dev/null)"
+  # root reads a repository owned by uaved: without safe.directory git refuses and the line came out empty
+  echo "site at $(git -c safe.directory=/opt/uav-education/site -C /opt/uav-education/site log -1 --format='%h %cd' --date=iso 2>/dev/null || echo unknown)"
   echo "last verified backup $(cat /var/backups/uav/last-ok 2>/dev/null || echo none)"
   if [ ${#problems[@]} -eq 0 ]; then echo "status: OK"; else echo "status: ATTENTION"; printf -- '- %s\n' "${problems[@]}"; fi
 } > "$OUT/report.txt.part" && mv "$OUT/report.txt.part" "$OUT/report.txt"
