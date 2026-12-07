@@ -33,14 +33,23 @@ learn.voron-cloud.uk {
 			Cache-Control "no-store"
 		}
 		@preflight method OPTIONS
-		respond @preflight 204
-		reverse_proxy 127.0.0.1:9999 {
-			header_down -Access-Control-Allow-Origin
-			header_down -Access-Control-Allow-Credentials
-			header_down -Access-Control-Allow-Headers
-			header_down -Access-Control-Allow-Methods
-			header_down -Access-Control-Expose-Headers
-			header_down -Access-Control-Max-Age
+		# Rate limits per visitor (audit A-037). Auth limits on the X-Client-IP header
+		# (GOTRUE_RATE_LIMIT_HEADER in /etc/uav-backend/auth.env, set by tools/vps/refresh-web.sh). The header is
+		# always overwritten here, so a visitor cannot send it: for a connection from Cloudflare (their published
+		# address ranges) it is the visitor's address Cloudflare reports, for anything else the peer address.
+		@cloudflare remote_ip 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22 2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32
+		route {
+			respond @preflight 204
+			request_header X-Client-IP {remote_host}
+			request_header @cloudflare X-Client-IP {http.request.header.CF-Connecting-IP}
+			reverse_proxy 127.0.0.1:9999 {
+				header_down -Access-Control-Allow-Origin
+				header_down -Access-Control-Allow-Credentials
+				header_down -Access-Control-Allow-Headers
+				header_down -Access-Control-Allow-Methods
+				header_down -Access-Control-Expose-Headers
+				header_down -Access-Control-Max-Age
+			}
 		}
 	}
 	handle_path /rest/v1/* {
