@@ -279,6 +279,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     if (/this e-?mail already has an account/i.test(m)) return T("На эту почту уже есть аккаунт: приглашение не нужно, роль и группу меняй в таблице студентов.");
     if (/this username is taken/i.test(m)) return T("Это имя пользователя уже занято.");
     if (/signups? not allowed for otp|signups? not allowed/i.test(m)) return T("Регистрация на сервере закрыта, поэтому письмо не ушло: аккаунт можно создать только на сервере командой add-user.sh.");
+    if (/token has expired or is invalid|otp_expired|otp expired|invalid otp/i.test(m)) return T("Код не подошёл или устарел. Проверь цифры и почту; если письму больше часа — запроси новое (зарегистрируйся ещё раз или нажми «Забыли пароль»).");
     if (/this invite has been used/i.test(m)) return T("Этим приглашением уже воспользовались: менять его нельзя, можно только удалить запись.");
     if (/invites_pkey|invites_username_key/i.test(m)) return T("Такое приглашение уже есть.");
     if (/invites_username_check/i.test(m)) return T("Имя пользователя: 3–32 символа, латинские буквы, цифры и _.");
@@ -484,7 +485,8 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     var bad = form.querySelector(":invalid"), name = bad && bad.getAttribute("name"), v = bad ? bad.value : "";
     if (!bad) return { el: null, text: T("Форма не заполнена: проверь поля.") };
     if (bad.validity.valueMissing)
-      return { el: bad, text: name === "email" ? T("Укажи почту.") : name === "username" ? T("Укажи имя пользователя.") : T("Укажи пароль.") };
+      return { el: bad, text: name === "email" ? T("Укажи почту.") : name === "username" ? T("Укажи имя пользователя.") : name === "code" ? T("Введи код из письма.") : T("Укажи пароль.") };
+    if (name === "code") return { el: bad, text: T("Код из письма — это 6 цифр.") };
     if (name === "email") return { el: bad, text: T("Почта написана с ошибкой: нужен вид имя@домен, без пробелов и русских букв.") };
     if (name === "password") return { el: bad, text: T("Пароль короткий: минимум ") + (bad.getAttribute("minlength") || MIN_PASSWORD) + T(" символов.") };
     if (name === "username" && /[^A-Za-z0-9_]/.test(v))
@@ -528,6 +530,28 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       return st.client.auth.signUp({ email: email, password: password,
         options: { data: { username: username }, emailRedirectTo: location.origin + location.pathname } })
         .then(check).then(function (d) { return { needsConfirmation: !(d && d.session) }; });
+    },
+    // The letter carries a link and a 6-digit code (Alex, 8 December: the link led to a 404 and there was nowhere
+    // to type the code). The code works where the link cannot: another device, a mail app that mangles links.
+    // The same field serves sign-up, an invitation and a password reset, so the kinds are tried in turn, the one
+    // the page last asked for first.
+    verifyCode: function (email, code, first) {
+      need();
+      email = String(email || "").trim().toLowerCase(); code = String(code || "").replace(/\s+/g, "");
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return Promise.reject(new Error(T("Почта написана с ошибкой: нужен вид имя@домен, без пробелов и русских букв.")));
+      if (!/^\d{6,8}$/.test(code)) return Promise.reject(new Error(T("Код из письма — это 6 цифр.")));
+      var kinds = ["signup", "recovery", "email"];
+      if (first && kinds.indexOf(first) > 0) { kinds.splice(kinds.indexOf(first), 1); kinds.unshift(first); }
+      function attempt(i, firstErr) {
+        return st.client.auth.verifyOtp({ email: email, token: code, type: kinds[i] }).then(check).then(function (d) {
+          if (kinds[i] === "recovery") st.recovery = true;       // a reset code signs in to set a new password
+          return setSession(d && d.session).then(function () { return { kind: kinds[i] }; });
+        }, function (err) {
+          if (i + 1 < kinds.length) return attempt(i + 1, firstErr || err);
+          throw firstErr || err;
+        });
+      }
+      return attempt(0, null);
     },
     signIn: function (email, password) {
       need();

@@ -220,6 +220,14 @@
         return ok({ user: null, session: null });
       },
       resetPasswordForEmail: function () { return ok({}); },
+      // a code from a letter: the fake accepts 123456 for the kind stored in db.pendingCode, like Auth accepts one kind
+      verifyOtp: function (o) {
+        var db = load(); db.verify = db.verify || []; db.verify.push({ email: o.email, type: o.type }); save(db);
+        var u = db.users.filter(function (x) { return x.email === o.email; })[0];
+        if (!u || o.token !== "123456" || o.type !== (db.pendingCode || "signup")) return fail("Token has expired or is invalid");
+        var s = { user: { id: u.id, email: u.email } }; setSess(s); emit("SIGNED_IN", s);
+        return ok({ user: s.user, session: s });
+      },
       updateUser: function (o) {
         var s = sess();
         if (s && o && o.data) { s.user.user_metadata = Object.assign({}, s.user.user_metadata || {}, o.data); setSess(s); emit("USER_UPDATED", s); }

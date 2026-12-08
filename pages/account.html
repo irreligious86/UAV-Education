@@ -70,6 +70,7 @@
         <button type="button" class="gc-tag" data-tab="login" data-state="ok">Вход</button>
         <button type="button" class="gc-tag" data-tab="register">Регистрация</button>
         <button type="button" class="gc-tag" data-tab="forgot">Забыли пароль</button>
+        <button type="button" class="gc-tag" data-tab="code">Код из письма</button>
       </div>
       <form class="acc-form" data-form="login">
         <label>Почта <input type="email" name="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
@@ -89,6 +90,12 @@
       <form class="acc-form" data-form="forgot" hidden>
         <label>Почта <input type="email" name="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
         <gc-button type="submit">Прислать ссылку</gc-button>
+      </form>
+      <form class="acc-form" data-form="code" hidden>
+        <p class="gc-muted">В письме есть ссылка и код из 6 цифр. Если ссылка не открылась или письмо на другом устройстве — введи код здесь. Подходит код из письма о регистрации, приглашения и смены пароля.</p>
+        <label>Почта <input type="email" name="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+        <label>Код из письма <input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,9}" title="6 цифр из письма" maxlength="9" required></label>
+        <gc-button type="submit">Подтвердить</gc-button>
       </form>
     </section>
     <section class="gc-panel" data-acc="recovery" hidden>

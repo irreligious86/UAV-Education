@@ -286,13 +286,34 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       }
     }
     wireSubmit($('[data-form="login"]'), function (d) { return A.signIn(d.email, d.password).then(function () { return ""; }); });
+    // after a letter is requested, open the code form with the address filled in: the code is the way in when the
+    // link does not open (another device, a mail app that breaks links)
+    var codeKind = "signup";
+    function askCode(email, kind) {
+      codeKind = kind;
+      var tab = $('[data-tab="code"]'), f = $('[data-form="code"]');
+      if (!tab || !f) return;
+      tab.click();
+      f.querySelector("[name=email]").value = email || "";
+      try { f.querySelector("[name=code]").focus(); } catch (e) { /* ignore */ }
+    }
     wireSubmit($('[data-form="register"]'), function (d) {
       return A.signUp(d.email, d.username, d.password).then(function (r) {
-        return r.needsConfirmation ? T("Готово. Открой письмо и подтверди почту, потом войди.") : T("Аккаунт создан.");
+        if (!r.needsConfirmation) return T("Аккаунт создан.");
+        askCode(d.email, "signup");
+        return T("Письмо отправлено. Открой ссылку из него или введи здесь код из 6 цифр.");
       });
     });
     wireSubmit($('[data-form="forgot"]'), function (d) {
-      return A.resetPassword(d.email).then(function () { return T("Если такая почта есть, ссылка для смены пароля уже в пути."); });
+      return A.resetPassword(d.email).then(function () {
+        askCode(d.email, "recovery");
+        return T("Если такая почта есть, письмо уже в пути: открой ссылку из него или введи здесь код из 6 цифр.");
+      });
+    });
+    wireSubmit($('[data-form="code"]'), function (d) {
+      return A.verifyCode(d.email, d.code, codeKind).then(function (r) {
+        return r.kind === "recovery" ? T("Код принят. Теперь задай новый пароль.") : T("Почта подтверждена, ты вошёл.");
+      });
     });
     wireSubmit($('[data-form="newpass"]'), function (d) { return A.updatePassword(d.password).then(function () { return T("Пароль обновлён."); }); });
     // the name is set once; the form stays folded behind the pencil next to it

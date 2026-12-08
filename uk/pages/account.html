@@ -71,6 +71,7 @@
         <button type="button" class="gc-tag" data-tab="login" data-state="ok">Вхід</button>
         <button type="button" class="gc-tag" data-tab="register">Реєстрація</button>
         <button type="button" class="gc-tag" data-tab="forgot">Забув пароль</button>
+        <button type="button" class="gc-tag" data-tab="code">Код із листа</button>
       </div>
       <form class="acc-form" data-form="login">
         <label>Пошта <input type="email" name="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
@@ -90,6 +91,12 @@
       <form class="acc-form" data-form="forgot" hidden>
         <label>Пошта <input type="email" name="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
         <gc-button type="submit">Надіслати посилання</gc-button>
+      </form>
+      <form class="acc-form" data-form="code" hidden>
+        <p class="gc-muted">У листі є посилання і код із 6 цифр. Якщо посилання не відкрилося або лист на іншому пристрої — введи код тут. Підходить код із листа про реєстрацію, запрошення та зміну пароля.</p>
+        <label>Пошта <input type="email" name="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+        <label>Код із листа <input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,9}" title="6 цифр із листа" maxlength="9" required></label>
+        <gc-button type="submit">Підтвердити</gc-button>
       </form>
     </section>
     <section class="gc-panel" data-acc="recovery" hidden>

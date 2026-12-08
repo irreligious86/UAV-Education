@@ -71,6 +71,7 @@
         <button type="button" class="gc-tag" data-tab="login" data-state="ok">Sign in</button>
         <button type="button" class="gc-tag" data-tab="register">Sign up</button>
         <button type="button" class="gc-tag" data-tab="forgot">Forgot password</button>
+        <button type="button" class="gc-tag" data-tab="code">Code from the letter</button>
       </div>
       <form class="acc-form" data-form="login">
         <label>Email <input type="email" name="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
@@ -90,6 +91,12 @@
       <form class="acc-form" data-form="forgot" hidden>
         <label>Email <input type="email" name="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
         <gc-button type="submit">Send link</gc-button>
+      </form>
+      <form class="acc-form" data-form="code" hidden>
+        <p class="gc-muted">The letter has a link and a 6-digit code. If the link does not open, or the letter is on another device, enter the code here. A code from a sign-up, invitation or password-reset letter works.</p>
+        <label>Email <input type="email" name="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+        <label>Code from the letter <input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,9}" title="the 6 digits from the letter" maxlength="9" required></label>
+        <gc-button type="submit">Confirm</gc-button>
       </form>
     </section>
     <section class="gc-panel" data-acc="recovery" hidden>

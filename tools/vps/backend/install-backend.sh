@@ -119,6 +119,12 @@ GOTRUE_JWT_DEFAULT_GROUP_NAME=authenticated
 GOTRUE_JWT_ADMIN_ROLES=service_role
 GOTRUE_EXTERNAL_EMAIL_ENABLED=true
 GOTRUE_MAILER_AUTOCONFIRM=false
+# the links in letters: Auth joins these paths to API_EXTERNAL_URL as absolute paths, so without the /auth/v1
+# prefix the link was https://learn.voron-cloud.uk/verify?... — a 404 on the static site (8 December 2026)
+GOTRUE_MAILER_URLPATHS_CONFIRMATION=/auth/v1/verify
+GOTRUE_MAILER_URLPATHS_INVITE=/auth/v1/verify
+GOTRUE_MAILER_URLPATHS_RECOVERY=/auth/v1/verify
+GOTRUE_MAILER_URLPATHS_EMAIL_CHANGE=/auth/v1/verify
 GOTRUE_PASSWORD_MIN_LENGTH=10
 GOTRUE_LOG_LEVEL=info
 C

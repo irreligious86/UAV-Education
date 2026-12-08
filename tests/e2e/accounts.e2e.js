@@ -351,6 +351,45 @@ const LOCAL = "uav-student:progress:v1";
     await c2.close(); ok("invitee: the letter's link asks for a password of his own, once");
   }
 
+  // 11. the code from a letter (Alex, 8 December: the link gave a 404 and there was nowhere to type the code)
+  {
+    const c3 = await browser.newContext({ viewport: { width: 390, height: 860 } });
+    await c3.addInitScript(FAKE);
+    const q = await c3.newPage(); const errs3 = []; q.on("pageerror", (e) => errs3.push(e.message));
+    await q.goto(`${BASE}/index.html`, { waitUntil: "networkidle" });
+    await q.evaluate(() => window.__fakeSeed([{ id: "u-new", email: "nina@example.org", username: "nina", password: "ninaspassword1", role: "student", created_at: "2026-12-08T00:00:00Z" }], {}));
+    await q.goto(`${BASE}/pages/account.html`, { waitUntil: "networkidle" });
+    // a sign-up code, typed straight into the tab; a wrong one first
+    await q.click('[data-tab="code"]');
+    const f = '[data-form="code"]';
+    await q.fill(`${f} [name=email]`, "Nina@Example.org");
+    await q.fill(`${f} [name=code]`, "12345");
+    await q.click(`${f} gc-button[type=submit]`);
+    await q.waitForFunction(() => /6 цифр/.test(document.querySelector("[data-acc-msg]").textContent));
+    await q.fill(`${f} [name=code]`, "654321");
+    await q.click(`${f} gc-button[type=submit]`);
+    await q.waitForFunction(() => /Код не подошёл или устарел/.test(document.querySelector("[data-acc-msg]").textContent));
+    await q.fill(`${f} [name=code]`, "123 456");
+    await q.click(`${f} gc-button[type=submit]`);
+    await q.waitForSelector('[data-acc="user"]:not([hidden])');
+    // a reset: asking for the letter opens the code form with the address filled in; the code leads to "new password"
+    await q.click("[data-acc-logout]");
+    await q.waitForSelector('[data-acc="guest"]:not([hidden])');
+    await q.evaluate(() => { const d = JSON.parse(localStorage.getItem("fake-supabase-db")); d.pendingCode = "recovery"; d.verify = []; localStorage.setItem("fake-supabase-db", JSON.stringify(d)); });
+    await q.click('[data-tab="forgot"]');
+    await q.fill('[data-form="forgot"] [name=email]', "nina@example.org");
+    await q.click('[data-form="forgot"] gc-button[type=submit]');
+    await q.waitForSelector(`${f}:not([hidden])`);
+    assert.strictEqual(await q.inputValue(`${f} [name=email]`), "nina@example.org");
+    await q.fill(`${f} [name=code]`, "123456");
+    await q.click(`${f} gc-button[type=submit]`);
+    await q.waitForSelector('[data-acc="recovery"]:not([hidden])');
+    const kinds = await q.evaluate(() => JSON.parse(localStorage.getItem("fake-supabase-db")).verify.map((v) => v.type));
+    assert.strictEqual(kinds[0], "recovery", "the kind the page last asked for is tried first");
+    assert.deepStrictEqual(errs3, []);
+    await c3.close(); ok("code from the letter: wrong and stale codes explained, a sign-up code signs in, a reset code leads to the new password");
+  }
+
   assert.deepStrictEqual(errors, [], "console errors: " + errors.join(" | "));
   ok("no console errors");
   await browser.close();

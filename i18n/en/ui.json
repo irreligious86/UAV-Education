@@ -401,7 +401,6 @@
  "Глоссарий": "Glossary",
  "Горизонт": "Level",
  "Готовая картинка": "Ready-made picture",
- "Готово. Открой письмо и подтверди почту, потом войди.": "Done. Open the email and confirm your address, then sign in.",
  "Готовые картинки": "Ready-made pictures",
  "Грейдеры курса (": "Course graders (",
  "Группа": "Group",
@@ -433,7 +432,6 @@
  "Достигнут предел: не больше 2000 заметок на аккаунт.": "Limit reached: at most 2000 notes per account.",
  "Дрейф σw за шаг": "Drift σw per step",
  "Другое": "Other",
- "Если такая почта есть, ссылка для смены пароля уже в пути.": "If this email exists, a password reset link is on its way.",
  "Журнал ошибок и фейлов": "Error and failure log",
  "Журнал смены ролей": "Role change log",
  "Журнал фейлов": "Failure log",
@@ -1224,5 +1222,16 @@
  "Запись сохранена, но в списке её нет — обнови страницу и отправь письмо кнопкой.": "The row is saved but is not in the list: reload the page and send the letter with the button.",
  "Регистрация на сервере закрыта, поэтому письмо не ушло: аккаунт можно создать только на сервере командой add-user.sh.": "Sign-up is closed on the server, so the letter was not sent: the account can only be created on the server with add-user.sh.",
  "по выбору": "optional",
- "Не нужен для цели трека: пройди, если тема твоя (цифровое видео, свои виджеты, телеметрия, съёмка)": "Not needed for the track's goal: take it if the topic is yours (digital video, your own widgets, telemetry, filming)"
+ "Не нужен для цели трека: пройди, если тема твоя (цифровое видео, свои виджеты, телеметрия, съёмка)": "Not needed for the track's goal: take it if the topic is yours (digital video, your own widgets, telemetry, filming)",
+ "Код из письма": "Code from the letter",
+ "В письме есть ссылка и код из 6 цифр. Если ссылка не открылась или письмо на другом устройстве — введи код здесь. Подходит код из письма о регистрации, приглашения и смены пароля.": "The letter has a link and a 6-digit code. If the link does not open, or the letter is on another device, enter the code here. A code from a sign-up, invitation or password-reset letter works.",
+ "6 цифр из письма": "the 6 digits from the letter",
+ "Подтвердить": "Confirm",
+ "Код из письма — это 6 цифр.": "The code from the letter is 6 digits.",
+ "Код не подошёл или устарел. Проверь цифры и почту; если письму больше часа — запроси новое (зарегистрируйся ещё раз или нажми «Забыли пароль»).": "The code did not match or has expired. Check the digits and the address; if the letter is more than an hour old, ask for a new one (sign up again or press “Forgot password”).",
+ "Письмо отправлено. Открой ссылку из него или введи здесь код из 6 цифр.": "The letter is sent. Open its link, or enter the 6-digit code here.",
+ "Если такая почта есть, письмо уже в пути: открой ссылку из него или введи здесь код из 6 цифр.": "If that address exists, the letter is on its way: open its link, or enter the 6-digit code here.",
+ "Код принят. Теперь задай новый пароль.": "Code accepted. Now set a new password.",
+ "Почта подтверждена, ты вошёл.": "Address confirmed, you are signed in.",
+ "Введи код из письма.": "Enter the code from the letter."
 }

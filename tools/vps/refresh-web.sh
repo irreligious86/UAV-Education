@@ -44,6 +44,18 @@ if [ -f /etc/uav-backend/auth.env ] && ! grep -qx 'GOTRUE_RATE_LIMIT_HEADER=X-Cl
   systemctl restart uav-auth; sleep 2
   echo "auth rate-limit header set, auth restarted: $(systemctl is-active uav-auth)"
 fi
+# Links in Auth's letters (8 December 2026): they pointed at /verify on the static site, a 404; they must point at
+# /auth/v1/verify, which Caddy proxies to Auth. Not a secret; idempotent; Auth restarts only when a line is added.
+if [ -f /etc/uav-backend/auth.env ]; then
+  changed=0
+  for k in CONFIRMATION INVITE RECOVERY EMAIL_CHANGE; do
+    grep -qx "GOTRUE_MAILER_URLPATHS_$k=/auth/v1/verify" /etc/uav-backend/auth.env && continue
+    sed -i "/^GOTRUE_MAILER_URLPATHS_$k=/d" /etc/uav-backend/auth.env
+    echo "GOTRUE_MAILER_URLPATHS_$k=/auth/v1/verify" >> /etc/uav-backend/auth.env; changed=1
+  done
+  if [ "$changed" = 1 ]; then systemctl restart uav-auth; sleep 2; echo "mail link paths set, auth restarted: $(systemctl is-active uav-auth)"; fi
+  echo "mail link paths:   $(grep -c '^GOTRUE_MAILER_URLPATHS_.*=/auth/v1/verify$' /etc/uav-backend/auth.env) (must be 4)"
+fi
 echo "rate-limit header: $(grep -h '^GOTRUE_RATE_LIMIT_HEADER=' /etc/uav-backend/auth.env 2>/dev/null | cut -d= -f2 || true) (must be X-Client-IP)"
 echo "config enabled:    $(curl -sk --resolve learn.voron-cloud.uk:443:127.0.0.1 https://learn.voron-cloud.uk/assets/backend-config.js | grep -cE '^[[:space:]]*enabled: true') (must be 1)"
 echo "CORS preflight:    $(c -X OPTIONS -H 'Origin: https://learn.voron-cloud.uk' -H 'Access-Control-Request-Method: POST' https://learn.voron-cloud.uk/auth/v1/token) (must be 204)"
