@@ -82,8 +82,8 @@
         <label>Email <input type="email" name="email" id="acc-register-email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
         <label>Username <input type="text" name="username" autocomplete="nickname" autocorrect="off" spellcheck="false" minlength="3" maxlength="32" required>
           <small class="gc-muted">3–32 characters: letters (Latin and Cyrillic, upper or lower case, as you write it), digits, and space _ - . ' inside the name; the course staff see it. A name that differs from a taken one only in case or a look-alike letter counts as taken.</small></label>
-        <label>Password <input type="password" name="password" autocomplete="new-password" minlength="10" title="At least 10 characters" required>
-          <small class="gc-muted">at least 10 characters</small></label>
+        <label>Password <input type="password" name="password" autocomplete="new-password" minlength="8" title="At least 8 characters" required>
+          <small class="gc-muted">at least 8 characters</small></label>
         <gc-button type="submit">Sign up</gc-button>
         <p class="gc-muted">The confirmation letter comes from noreply@voron-cloud.uk: if it is not in your inbox, look in the spam folder. The server sends another letter no more than once a minute.</p>
         <p class="gc-muted">You and the course staff can see your scores. Progress accumulated in this browser will move to your account.</p>
@@ -102,7 +102,7 @@
     <section class="gc-panel" data-acc="recovery" hidden>
       <form class="acc-form" data-form="newpass" id="acc-newpass" method="post" action="#">
         <input type="email" name="username" autocomplete="username" data-acc-newpass-user hidden aria-hidden="true" tabindex="-1">
-        <label>New password <input type="password" name="password" autocomplete="new-password" minlength="10" required></label>
+        <label>New password <input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
         <gc-button type="submit">Save password</gc-button>
       </form>
     </section>

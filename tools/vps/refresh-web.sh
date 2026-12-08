@@ -56,6 +56,14 @@ if [ -f /etc/uav-backend/auth.env ]; then
   if [ "$changed" = 1 ]; then systemctl restart uav-auth; sleep 2; echo "mail link paths set, auth restarted: $(systemctl is-active uav-auth)"; fi
   echo "mail link paths:   $(grep -c '^GOTRUE_MAILER_URLPATHS_.*=/auth/v1/verify$' /etc/uav-backend/auth.env) (must be 4)"
 fi
+# Minimum password length (Alex, 8 December 2026): 8, the page checks the same (account.js MIN_PASSWORD).
+if [ -f /etc/uav-backend/auth.env ] && ! grep -qx 'GOTRUE_PASSWORD_MIN_LENGTH=8' /etc/uav-backend/auth.env; then
+  sed -i '/^GOTRUE_PASSWORD_MIN_LENGTH=/d' /etc/uav-backend/auth.env
+  echo 'GOTRUE_PASSWORD_MIN_LENGTH=8' >> /etc/uav-backend/auth.env
+  systemctl restart uav-auth; sleep 2
+  echo "password minimum set to 8, auth restarted: $(systemctl is-active uav-auth)"
+fi
+echo "password minimum:  $(grep -h '^GOTRUE_PASSWORD_MIN_LENGTH=' /etc/uav-backend/auth.env 2>/dev/null | cut -d= -f2) (must be 8)"
 echo "rate-limit header: $(grep -h '^GOTRUE_RATE_LIMIT_HEADER=' /etc/uav-backend/auth.env 2>/dev/null | cut -d= -f2 || true) (must be X-Client-IP)"
 echo "config enabled:    $(curl -sk --resolve learn.voron-cloud.uk:443:127.0.0.1 https://learn.voron-cloud.uk/assets/backend-config.js | grep -cE '^[[:space:]]*enabled: true') (must be 1)"
 echo "CORS preflight:    $(c -X OPTIONS -H 'Origin: https://learn.voron-cloud.uk' -H 'Access-Control-Request-Method: POST' https://learn.voron-cloud.uk/auth/v1/token) (must be 204)"

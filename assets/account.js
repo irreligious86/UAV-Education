@@ -46,7 +46,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   function usernameKey(u) {
     return Array.from(String(u || "").toLowerCase()).map(function (c) { var i = KEY_FROM.indexOf(c); return i < 0 ? c : KEY_TO.charAt(i); }).join("");
   }
-  var MIN_PASSWORD = 10;
+  var MIN_PASSWORD = 8;   // Alex, 8 December (was 10); the server's GOTRUE_PASSWORD_MIN_LENGTH matches
 
   // ------------------------------------------------------------------ pure merge (unit-tested)
   // tolerate anything: the document may come from another device, an old version or a hostile edit
@@ -487,7 +487,11 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
         if (event === "SIGNED_OUT") st.recovery = false;
         // a logout of ours wipes everything; an expired or revoked session keeps what never reached the server
         if (event === "SIGNED_OUT") clearLocal(!st.leaving);
-        setSession(session);
+        // Deferred on purpose. supabase-js runs this callback while it holds its auth lock, and setSession() loads the
+        // profile and syncs progress — database calls that need the same lock. Started from inside the callback, they
+        // left the next auth call waiting for good: "Save password" after a reset link hung on «Связываюсь с
+        // сервером…» (Alex, 8 December). The library's own advice: dispatch other calls after the callback returns.
+        setTimeout(function () { setSession(session); }, 0);
       });
       return c.auth.getSession();
     }).then(function (res) { return setSession(res && res.data ? res.data.session : null); })
@@ -786,15 +790,18 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
 
   window.UAVAccount = api;
   // accounts off: still show where the sign-in will be, so the account page (preview) is reachable
-  if (!CFG.enabled && typeof document !== "undefined") {
-    document.documentElement.removeAttribute("data-auth");   // accounts off: the local progress is all there is
-    var addEntry = function () {
-      var nav = document.querySelector(".site-header .gc-nav");
-      if (!nav || document.getElementById("nav-account")) return;
-      var a = document.createElement("a"); a.id = "nav-account"; a.href = base() + "pages/account.html"; a.textContent = T("Кабинет");
-      if (/\/pages\/(account|progress|exam|admin)\.html$/.test(location.pathname)) a.setAttribute("aria-current", "page");
-      nav.appendChild(a);
-    };
+  // The header entry is drawn at once, before the session is known. With accounts on it used to appear only after
+  // init() finished, so a page whose session lookup waited (another tab holding supabase-js's auth lock) had no
+  // «Кабинет» at all (Alex, 8 December). renderNav() refines it (avatar, admin tab) when the session arrives.
+  var addEntry = function () {
+    var nav = document.querySelector(".site-header .gc-nav");
+    if (!nav || document.getElementById("nav-account")) return;
+    var a = document.createElement("a"); a.id = "nav-account"; a.href = base() + "pages/account.html"; a.textContent = T("Кабинет");
+    if (/\/pages\/(account|progress|exam|admin)\.html$/.test(location.pathname)) a.setAttribute("aria-current", "page");
+    nav.appendChild(a);
+  };
+  if (typeof document !== "undefined") {
+    if (!CFG.enabled) document.documentElement.removeAttribute("data-auth");   // accounts off: the local progress is all there is
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addEntry); else addEntry();
   }
   if (CFG.enabled) {

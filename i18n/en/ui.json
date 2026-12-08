@@ -549,7 +549,6 @@
  "Масса, г": "Weight, g",
  "Материалы": "Materials",
  "Мин. интервал камеры": "Min. camera interval",
- "Минимум 10 символов": "At least 10 characters",
  "Много D + шум": "Lots of D + noise",
  "Много FF": "Lots of FF",
  "Много I": "Lots of I",
@@ -1073,7 +1072,6 @@
  "минимальное p при n = 3": "minimum p at n = 3",
  "минимальное p при n = 4": "minimum p at n = 4",
  "минимальное p при n = 5": "minimum p at n = 5",
- "минимум 10 символов": "at least 10 characters",
  "мкс": "µs",
  "мм": "mm",
  "много": "high",
@@ -1244,5 +1242,8 @@
  "Имя должно начинаться и заканчиваться буквой или цифрой.": "The name must start and end with a letter or a digit.",
  "Имя пользователя занято или похоже на чужое (заглавные буквы, похожие латинские и кириллические буквы и разделители не делают имя новым). Возьми другое.": "The username is taken or looks like someone else's (capitals, look-alike Latin and Cyrillic letters and separators do not make a name new). Pick another.",
  "Имя пользователя: 3–32 символа — буквы (латиница и кириллица), цифры, внутри имени пробел и _ - . '.": "Username: 3–32 characters — letters (Latin and Cyrillic), digits, and space _ - . ' inside the name.",
- "3–32 символа: буквы (латиница и кириллица, с большой или маленькой — как напишешь), цифры, а внутри имени пробел и _ - . ' — его видит администрация. Имя, которое отличается от занятого только регистром или похожей буквой, считается занятым.": "3–32 characters: letters (Latin and Cyrillic, upper or lower case, as you write it), digits, and space _ - . ' inside the name; the course staff see it. A name that differs from a taken one only in case or a look-alike letter counts as taken."
+ "3–32 символа: буквы (латиница и кириллица, с большой или маленькой — как напишешь), цифры, а внутри имени пробел и _ - . ' — его видит администрация. Имя, которое отличается от занятого только регистром или похожей буквой, считается занятым.": "3–32 characters: letters (Latin and Cyrillic, upper or lower case, as you write it), digits, and space _ - . ' inside the name; the course staff see it. A name that differs from a taken one only in case or a look-alike letter counts as taken.",
+ "Минимум 8 символов": "At least 8 characters",
+ "минимум 8 символов": "at least 8 characters",
+ "Сервер не ответил за 30 секунд. Проверь связь и обнови страницу: если действие успело выполниться, это будет видно после обновления.": "The server did not answer within 30 seconds. Check the connection and reload the page: if the action went through, you will see it after reloading."
 }

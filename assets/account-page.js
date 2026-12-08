@@ -55,7 +55,12 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       if (!form.checkValidity()) return sayInvalid(form);
       var data = Object.fromEntries(new FormData(form).entries());
       busy(form, true); msg(T("Связываюсь с сервером…"));
-      Promise.resolve().then(function () { return handler(data); })
+      // a request that never answers must not leave the form frozen on «Связываюсь с сервером…»
+      var timer, timeout = new Promise(function (_, reject) {
+        timer = setTimeout(function () { reject(new Error(T("Сервер не ответил за 30 секунд. Проверь связь и обнови страницу: если действие успело выполниться, это будет видно после обновления."))); }, 30000);
+      });
+      Promise.race([Promise.resolve().then(function () { return handler(data); }), timeout])
+        .then(function (v) { clearTimeout(timer); return v; }, function (e) { clearTimeout(timer); throw e; })
         .then(function (text) { msg(text || "", text ? "ok" : ""); return true; })   // no text: clear «Связываюсь с сервером…»
         .catch(function (err) { msg(window.UAVAccount.humanError(err), "critical"); return false; })
         .then(function (sent) { busy(form, false); if (sent && coolSeconds) cooldown(form, coolSeconds); });

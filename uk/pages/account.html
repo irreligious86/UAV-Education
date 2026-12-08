@@ -82,8 +82,8 @@
         <label>Пошта <input type="email" name="email" id="acc-register-email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
         <label>Ім'я користувача <input type="text" name="username" autocomplete="nickname" autocorrect="off" spellcheck="false" minlength="3" maxlength="32" required>
           <small class="gc-muted">3–32 символи: літери (латиниця й кирилиця, великі чи малі — як напишеш), цифри, а всередині імені пробіл і _ - . ' — його бачить адміністрація. Ім'я, що відрізняється від зайнятого лише регістром або схожою літерою, вважається зайнятим.</small></label>
-        <label>Пароль <input type="password" name="password" autocomplete="new-password" minlength="10" title="Мінімум 10 символів" required>
-          <small class="gc-muted">мінімум 10 символів</small></label>
+        <label>Пароль <input type="password" name="password" autocomplete="new-password" minlength="8" title="Мінімум 8 символів" required>
+          <small class="gc-muted">мінімум 8 символів</small></label>
         <gc-button type="submit">Зареєструватися</gc-button>
         <p class="gc-muted">Лист із підтвердженням прийде з адреси noreply@voron-cloud.uk: якщо його немає у «Вхідних», подивись у «Спамі». Повторний лист сервер надсилає не частіше ніж раз на хвилину.</p>
         <p class="gc-muted">Оцінки бачиш ти й адміністрація курсу. Прогрес, накопичений у цьому браузері, перейде в акаунт.</p>
@@ -102,7 +102,7 @@
     <section class="gc-panel" data-acc="recovery" hidden>
       <form class="acc-form" data-form="newpass" id="acc-newpass" method="post" action="#">
         <input type="email" name="username" autocomplete="username" data-acc-newpass-user hidden aria-hidden="true" tabindex="-1">
-        <label>Новий пароль <input type="password" name="password" autocomplete="new-password" minlength="10" required></label>
+        <label>Новий пароль <input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
         <gc-button type="submit">Зберегти пароль</gc-button>
       </form>
     </section>
