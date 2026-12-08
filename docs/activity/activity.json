@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-08T12:15:13+00:00",
- "head": "96a801e9",
+ "generated_at": "2026-12-08T13:14:53+00:00",
+ "head": "77b40a7c",
  "totals": {
   "day": "2026-12-08",
   "date": "2026-12-08T23:59:59Z",
-  "commits": 31,
+  "commits": 33,
   "modules_added": 0,
-  "modules_touched": 10,
-  "content_lines_added": 32,
+  "modules_touched": 12,
+  "content_lines_added": 48,
   "content_lines_removed": 8,
   "fc_errors": 2,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 176,
-  "words_total": 758827,
+  "words_total": 758977,
   "diagrams_total": 383,
-  "commits_total": 135,
+  "commits_total": 137,
   "fc_errors_total": 2,
   "fc_imprecise_total": 0,
   "fc_nits_total": 0
@@ -69,16 +69,16 @@
   {
    "day": "2026-12-08",
    "date": "2026-12-08T23:59:59Z",
-   "commits": 31,
+   "commits": 33,
    "modules_added": 0,
-   "modules_touched": 10,
-   "content_lines_added": 32,
+   "modules_touched": 12,
+   "content_lines_added": 48,
    "content_lines_removed": 8,
    "fc_errors": 2,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 176,
-   "words_total": 758827,
+   "words_total": 758977,
    "diagrams_total": 383
   }
  ],
@@ -417,7 +417,7 @@
    "section": "link",
    "title": "Радиолинк",
    "modules": 7,
-   "words": 32729
+   "words": 32879
   },
   {
    "day": "2026-12-08",
@@ -1322,7 +1322,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "ardupilot",
    "modules": [
     "ap-ekf",
     "ap-intro",
@@ -3921,6 +3921,52 @@
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "infra"
+  },
+  {
+   "sha": "6f810aba",
+   "date": "2026-12-08T12:15:28+00:00",
+   "day": "2026-12-08",
+   "subject": "Light English pass, link section closed; link-digital-video image wired",
+   "modules_touched": 1,
+   "content_lines_added": 8,
+   "content_lines_removed": 0,
+   "i18n_files": 6,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "link",
+   "modules": [
+    "link-digital-video"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "77b40a7c",
+   "date": "2026-12-08T13:13:22+00:00",
+   "day": "2026-12-08",
+   "subject": "Hourly image: link-edgetx render (handheld radio)",
+   "modules_touched": 1,
+   "content_lines_added": 8,
+   "content_lines_removed": 0,
+   "i18n_files": 1,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "link",
+   "modules": [
+    "link-edgetx"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
   }
  ]
 }

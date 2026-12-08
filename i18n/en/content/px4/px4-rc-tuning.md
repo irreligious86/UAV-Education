@@ -322,13 +322,13 @@ What to check afterwards, without propellers:
 ## practice
 > **Lab card**
 > - **Goal:** calculate channel normalization, mode slots and switch states, the value of a knob-tuned parameter and the Acro rate, build a safe switch layout and find three dangerous assignments
-> - **Equipment and software:** paper or an editor and a calculator; for hardware — a transmitter with switches and a knob, a PX4 flight controller, QGC
+> - **Equipment and software:** paper or an editor and a calculator; for hardware, a transmitter with switches and a knob, a PX4 flight controller, QGC
 > - **Input data:** in the lab text: a parameter excerpt and channel pulses at moments A, B, C; the knob binding to `MC_ROLLRATE_K`; `MC_ACRO_R_MAX` = 720, `MC_ACRO_EXPO` = 0.6, `MC_ACRO_SUPEXPO` = 0.7
-> - **Steps:** 1–4 — paper (normalization and switches, knob parameter, Acro rate, layout and three errors); moving to hardware: items 1–4 — bench without props, 5 — field
+> - **Steps:** 1–4 are paper (normalization and switches, knob parameter, Acro rate, layout and three errors); moving to hardware, items 1–4 are bench work without props and 5 is field work
 > - **Expected result:** normalized values, slots, modes and arm, kill and Return states at three moments; four knob parameter values; Acro rates; the task A layout and the three task B errors
-> - **Pass criteria:** normalization ±0.005, slots and switches — exact; parameter ±0.005; rates ±0.5 °/s; the same three assignments in task B; on hardware `mode_slot` matches the calculation, no arming after a reboot with the arm switch on, the knob value changes at most once a second within min and max; in full in the self-check at the end
-> - **Typical errors:** slot 3 at moment B — the range split into six parts, but the center always gives slot 4; Return “off” at moment C — threshold sign or reverse lost; 0.71 instead of 0.708 — the knob computed from 1500, not its `TRIM` = 1480
-> - **Safety:** props off until the last item; with props — only after kill is checked twice, first arming in an open area, nobody within 15 m (30 m for 7″ and larger), take off away from yourself; knob tuning in Altitude at 3–5 m, on any oscillation — knob to center and land
+> - **Pass criteria:** normalization ±0.005, slots and switches exact; parameter ±0.005; rates ±0.5 °/s; the same three assignments in task B; on hardware `mode_slot` matches the calculation, no arming after a reboot with the arm switch on, the knob value changes at most once a second within min and max; in full in the self-check at the end
+> - **Typical errors:** slot 3 at moment B comes from splitting the range into six parts, while the center always gives slot 4; Return “off” at moment C means the threshold sign or the reverse was lost; 0.71 instead of 0.708 means the knob was computed from 1500, not from its `TRIM` = 1480
+> - **Safety:** props off until the last item; with props, only after kill is checked twice, first arming in an open area, nobody within 15 m (30 m for 7″ and larger), take off away from yourself; knob tuning in Altitude at 3–5 m; on any oscillation, knob to center and land
 
 An exercise without hardware or a simulator: paper or an editor and a calculator. All answers follow from the theory formulas, and you check them against the reference at the end.
 
@@ -418,7 +418,7 @@ The propellers stay off until the last item.
 2. Fill in the layout from task A. Go through the five checks from the end of the "Switch layout" section.
 3. Capture the mode switch pulses with `listener input_rc` and compute the slots with the formula: they must match `mode_slot`.
 4. Knob: assign `RC_MAP_PARAM1`, center the knob, bind `MC_ROLLRATE_K` with min and max, turn it and check `param show MC_ROLLRATE_K` once a second. Reboot: the value stayed, the knob does nothing.
-5. With propellers only after kill has been checked twice. The first arming in an open area, nobody within 15 m (30 m for 7″ and larger), take off away from yourself. In-flight tuning: hover in Altitude at 3–5 m, move the knob slowly, and at any oscillation, knob to center and land.
+5. Fit the propellers only after kill has been checked twice. Arm for the first time in an open area, with nobody within 15 m (30 m for 7″ and larger), and take off away from yourself. In-flight tuning: hover in Altitude at 3–5 m, move the knob slowly, and at any oscillation return the knob to center and land.
 
 Hardware criteria: `mode_slot` matched the calculation in every position; after a reboot with the arm switch on there is no arming; the value under the knob changes no more than once a second and does not go beyond min and max.
 

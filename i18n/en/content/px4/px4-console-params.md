@@ -289,12 +289,12 @@ CPU load: `cpuload.load` = 1 − the idle fraction, from 0 to 1. The arming chec
 ## practice
 > **Lab card**
 > - **Goal:** work out what the parameters store and what comes back after a reboot, a reset and a board swap, choose console commands for four situations, write `config.txt` and `extras.txt` and find the dangerous items of a procedure
-> - **Equipment and software:** paper or an editor; for hardware — a Pixhawk 6X with PX4 1.17.0, QGC (MAVLink Console), an SD card
+> - **Equipment and software:** paper or an editor; for hardware, a Pixhawk 6X with PX4 1.17.0, QGC (MAVLink Console), an SD card
 > - **Input data:** in the lab text: the setup history and the `param show -c` table (airframe 4001), four situations, the requirements for the SD files and an eight-item update procedure
-> - **Steps:** 1–4 — paper (storage and backups, four situations, `config.txt` and `extras.txt`, three dangerous procedure items); moving to hardware: items 1–7 — bench without props
+> - **Steps:** 1–4 are paper (storage and backups, four situations, `config.txt` and `extras.txt`, three dangerous procedure items); moving to hardware, items 1–7 are bench work without props
 > - **Expected result:** the number of records and the BSON size; the lists for questions 2–6; the first command and confirming line for each situation; both files and the order of seven boot events; the numbers of the dangerous procedure items
-> - **Pass criteria:** 9 records and 183 bytes — exact; in `config.txt` `set-default` for (a), `set` for (b); the order of the seven events matches; exactly items 3, 4 and 6 of the procedure named; bench — the item 4 value survives a reboot and goes after `param reset`, backups differ per the table, `idle` and `load` agree within 0.05; in full in the self-check at the end
-> - **Typical errors:** 11 records — forgetting that a value equal to the startup default is not stored; 171 bytes — a double counted as 4 bytes; `param set MAV_1_CONFIG 102` in `config.txt` — the port can no longer be disabled from QGC
+> - **Pass criteria:** exactly 9 records and 183 bytes; in `config.txt` `set-default` for (a), `set` for (b); the order of the seven events matches; exactly items 3, 4 and 6 of the procedure named; on the bench, the item 4 value survives a reboot and goes after `param reset`, backups differ as in the table, and `idle` and `load` agree within 0.05; in full in the self-check at the end
+> - **Typical errors:** 11 records (forgetting that a value equal to the startup default is not stored); 171 bytes (a double counted as 4 bytes); `param set MAV_1_CONFIG 102` in `config.txt`, after which the port can no longer be disabled from QGC
 > - **Safety:** props off for every item; `commander arm`, `actuator_test` and `reboot` are never typed in flight
 
 An exercise with no hardware and no simulator. You need paper or an editor. Every answer follows from the module's theory and is checked against the reference at the end.

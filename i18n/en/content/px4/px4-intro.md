@@ -239,10 +239,10 @@ Unchanged and rechecked against v1.18.0: the same defaults as in the 1.17 list a
 > - **Goal:** build and run PX4 SITL with QGC, compare the Position, Altitude and Stabilized modes, fly a mission and find setpoint versus actual in Flight Review
 > - **Equipment and software:** SITL only: PX4-Autopilot (`make px4_sitl gz_x500`), Gazebo, QGC with the virtual joystick, Flight Review
 > - **Input data:** none; the PX4-Autopilot repository, the environment from `ubuntu.sh`
-> - **Steps:** 1–3 — SITL (build and `commander takeoff`, modes, `param show MPC_THR_HOVER`, mission and log in Flight Review)
+> - **Steps:** 1–3 are SITL (build and `commander takeoff`, modes, `param show MPC_THR_HOVER`, mission and log in Flight Review)
 > - **Expected result:** one line per mode: what the autopilot holds and what the pilot holds; the `.ulg` from `build/px4_sitl_default/rootfs/log/<date>/`; two Flight Review screenshots (attitude and position) with a one-line conclusion
 > - **Pass criteria:** `commander takeoff` climbed to `MIS_TAKEOFF_ALT` (2.5 m); the three-waypoint mission flown to landing; attitude error in SITL no more than a few degrees; in full in the self-check at the end
-> - **Typical errors:** QGC did not connect — another machine, port 14550 taken or an old PX4 instance left; attitude off by more than a few degrees — a tuning problem, SITL has no wind; `make` fails — `ubuntu.sh` not run
+> - **Typical errors:** if QGC did not connect, it runs on another machine, port 14550 is taken or an old PX4 instance is left; if the attitude is off by more than a few degrees, it is a tuning problem (SITL has no wind); if `make` fails, `ubuntu.sh` was not run
 > - **Safety:** no hardware, so no physical risk
 
 ### Step 1. SITL and QGC
@@ -269,7 +269,7 @@ Run `param show MPC_THR_HOVER` in the console; after the flight download the `.u
 ### Lab
 Takeoff, a short mission from QGC and landing in SITL; the log uploaded to Flight Review, with the attitude and position setpoint plots found and compared with the actual values.
 
-Self-check: the lab is done when SITL `gz_x500` is running and QGC connected on its own, `commander takeoff` lifted the vehicle to `MIS_TAKEOFF_ALT` (2.5 m by default), the three-waypoint mission ran through to landing, you wrote one line per mode on what the autopilot holds and what the pilot holds, and next to the `.ulg` your notes hold two Flight Review screenshots (attitude and position, setpoint vs. actual) with one sentence of conclusion each; the attitude error in SITL is no more than a few degrees.
+Self-check: the lab is done when SITL `gz_x500` is running and QGC connected on its own, `commander takeoff` lifted the vehicle to `MIS_TAKEOFF_ALT` (2.5 m by default) and the three-waypoint mission ran through to landing. You wrote one line per mode on what the autopilot holds and what the pilot holds. Next to the `.ulg` your notes hold two Flight Review screenshots (attitude and position, setpoint vs. actual) with one sentence of conclusion each. The attitude error in SITL is no more than a few degrees.
 
 **Reference answer for the self-check.** Position: with centered sticks the autopilot holds the spot. Altitude: only the altitude is held and the vehicle drifts. Stabilized: the stick sets the angle and you hold the altitude. Typical wrong results: (1) the attitude is off the setpoint by more than a few degrees: SITL has no wind until you turn it on, so the setup is at fault; (2) QGC did not connect: it runs on another machine, port 14550 is taken by another client, or an old PX4 instance is still running.
 

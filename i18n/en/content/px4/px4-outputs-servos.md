@@ -208,12 +208,12 @@ While a test is running the other outputs sit at `DIS`; the servo's trim is adde
 ## practice
 > **Lab card**
 > - **Goal:** lay out motors, servos and a trigger across the fmu-v6x timer groups, calculate servo pulses, derive the `CA_SV_CSn_TRQ_*` signs and decode the `REV` mask
-> - **Equipment and software:** paper or an editor and a calculator; for hardware — a Pixhawk 6X, servos on a separate BEC, DShot ESCs, QGC (Actuators)
+> - **Equipment and software:** paper or an editor and a calculator; for hardware, a Pixhawk 6X, servos on a separate BEC, DShot ESCs, QGC (Actuators)
 > - **Input data:** `boards/px4/fmu-v6x/src/timer_config.cpp` (v1.17.0); airframe files `3000_generic_wing`, `2100_standard_plane`, `13100_generic_vtol_tiltrotor`; parameter excerpts and servo data in the lab text
-> - **Steps:** 1–4 — paper (output plan, servo pulse, `CA_SV_CSn_TRQ_*` signs, `REV` mask and three errors); moving to hardware: items 1–5 — bench without props
+> - **Steps:** 1–4 are paper (output plan, servo pulse, `CA_SV_CSn_TRQ_*` signs, `REV` mask and three errors); moving to hardware, items 1–5 are bench work without props
 > - **Expected result:** the group table and output plan; the four conflicts of the “wrong” plan; servo pulses for every case; a table of ten signs; the outputs of mask 48 and the mask for outputs 2, 3 and 5
-> - **Pass criteria:** three FMU groups 4 + 2 + 2 and CAP1, DShot on two; pulses ±1 µs; all ten signs match the airframe files; mask — outputs 5 and 6, inverse task — 22; three errors with rules; bench — the planned protocol on each output, surfaces deflect per the rule, no binding, `DIS` neutral when disarmed; in full in the self-check at the end
-> - **Typical errors:** 1475 at u = 0 — trim forgotten; 48 → outputs 4 and 5 — bit n−1 is output n; a surface moves the wrong way — fix with the `REV` bit, not the `TRQ` sign
+> - **Pass criteria:** three FMU groups 4 + 2 + 2 and CAP1, DShot on two; pulses ±1 µs; all ten signs match the airframe files; the mask gives outputs 5 and 6, the inverse task 22; three errors with rules; on the bench, the planned protocol on each output, surfaces deflect per the rule, no binding, and `DIS` neutral when disarmed; in full in the self-check at the end
+> - **Typical errors:** 1475 at u = 0 means the trim was forgotten; 48 → outputs 4 and 5 forgets that bit n−1 is output n; if a surface moves the wrong way, fix it with the `REV` bit, not the `TRQ` sign
 > - **Safety:** props off until the end of the procedure; servos on a separate BEC, ground shared with the flight controller; test motors one at a time with `actuator_test`
 
 An exercise without hardware or a simulator. You need paper or an editor and a calculator; all answers follow from the theory tables, and you check them against the reference at the end.
@@ -337,11 +337,11 @@ Do three things: decode `PWM_AUX_REV` = 48 into output numbers; write the mask f
 ### Moving to real hardware
 Only after all four steps check out. The propellers stay off until the end of the procedure.
 
-1. Servos from a separate BEC on the output rail, ground common with the flight controller. The DShot ESC signal wire goes to AUX.
+1. Power the servos from a separate BEC on the output rail, with ground common with the flight controller. The DShot ESC signal wire goes to AUX.
 2. In QGC → Actuators assign the functions per your plan, reboot the board (`TIMn` change), and check in `pwm_out status` and `dshot status` that each group got its protocol.
 3. With a slider or `actuator_test set -s 1 -v 0.3 -t 2` send a positive command to each surface: the edge should go up (the rudder to the right). If it goes the wrong way, fix it with the `REV` bit, not the `TRQ` sign.
 4. End stops: lower `MAXn` and raise `MINn` until the servo stops buzzing at the extremes. Neutral is `CENTn` (FMU, since 1.17) or `TRIM`.
-5. Motors: `actuator_test set -m 1 -v 0.1 -t 1` one at a time; order and direction as in px4-setup-scratch.
+5. Motors: run `actuator_test set -m 1 -v 0.1 -t 1` one at a time; check order and direction as in px4-setup-scratch.
 
 Hardware criteria: each output has the protocol from the plan; a positive command deflects each surface per the rule; at the extremes the servo does not bind (idle current does not rise); disarmed with `COM_PREARM_MODE` = 0 the surfaces sit at the `DIS` neutral.
 

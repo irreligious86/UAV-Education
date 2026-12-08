@@ -94,12 +94,12 @@ That is how the architecture becomes a method: topic → module → parameter, i
 > **Lab card**
 > - **Goal:** measure in SITL the rates of the topics in the chain from the IMU to the motors, read the message fields and draw a one-page diagram with module names, topics and rates
 > - **Equipment and software:** SITL only: `make px4_sitl gz_x500`, the `pxh>` console (`work_queue status`, `uorb top`, `listener`); the PX4 sources
-> - **Input data:** none; in the sources — `msg/versioned/VehicleCommand.msg` (before 1.16 — `msg/VehicleCommand.msg`) and `msg/OffboardControlMode.msg`
-> - **Steps:** 1–3 — SITL (console, rates from `uorb top`, stopping and starting `mc_rate_control`), 4 — reading `.msg` files; the lab — a one-page diagram in your notes
+> - **Input data:** none; in the sources, `msg/versioned/VehicleCommand.msg` (`msg/VehicleCommand.msg` before 1.16) and `msg/OffboardControlMode.msg`
+> - **Steps:** 1–3 are SITL (console, rates from `uorb top`, stopping and starting `mc_rate_control`), 4 is reading `.msg` files; the lab is a one-page diagram in your notes
 > - **Expected result:** rates of `sensor_combined`, `vehicle_attitude`, `vehicle_local_position`, `actuator_motors`; fields of `VehicleCommand` and `OffboardControlMode`; the diagram “sensors → estimation → rate loop → motors” with your rates
-> - **Pass criteria:** sensors and attitude — hundreds of hertz, local position — tens, motor outputs — at the rate-loop rate; `listener` on at least two topics with the fields explained; in full in the self-check at the end
-> - **Typical errors:** a topic missing from `uorb top` or at zero rate — not published, check `listener <topic>`; rates compared with others' numbers — in SITL they depend on the simulator model; a topic missing from the log — `SDLOG_PROFILE` not enabled
-> - **Safety:** no hardware — no physical risk; `mc_rate_control stop` — in the simulator only
+> - **Pass criteria:** sensors and attitude at hundreds of hertz, local position at tens, motor outputs at the rate-loop rate; `listener` on at least two topics with the fields explained; in full in the self-check at the end
+> - **Typical errors:** a topic missing from `uorb top` or at zero rate means it is not published (check `listener <topic>`); comparing rates with others' numbers, although in SITL they depend on the simulator model; a topic missing from the log means `SDLOG_PROFILE` is not enabled
+> - **Safety:** no hardware, so no physical risk; `mc_rate_control stop` in the simulator only
 
 ### Step 1. Look inside SITL
 ```
@@ -128,7 +128,7 @@ Open `msg/versioned/VehicleCommand.msg` (`msg/VehicleCommand.msg` before 1.16) a
 ### Lab
 A one-page diagram in your notes: the chain from the IMU to the motors with module names, topic names and the rates you measured in SITL.
 
-Self-check: the lab is done when you measured and wrote down the rates of the four topics with `uorb top`, their ratios match the expected picture (sensors and attitude in the hundreds of hertz, local position in the tens, motor outputs at the rate loop frequency), you ran `listener` on at least two topics and went through their fields, you listed the fields of `VehicleCommand` and `OffboardControlMode`, and the one-page diagram shows the chain "sensors → estimation → rate loop → motors" with the same module and topic names as in the theory and with your rates.
+Self-check: the lab is done when you measured and wrote down the rates of the four topics with `uorb top`, their ratios match the expected picture (sensors and attitude in the hundreds of hertz, local position in the tens, motor outputs at the rate loop frequency). You ran `listener` on at least two topics and went through their fields, and you listed the fields of `VehicleCommand` and `OffboardControlMode`. The one-page diagram shows the chain "sensors → estimation → rate loop → motors" with the same module and topic names as in the theory and with your rates.
 
 **Reference answer for the self-check.** A correct result: every link of the diagram has a module name, a topic and a rate from your `uorb top`, and position is slower than attitude because EKF2 publishes it once per filter step (`EKF2_PREDICT_US` = 10 ms, ~83 Hz in SITL, ~100 Hz on a flight controller) and attitude on every IMU sample (250 Hz in SITL); GNSS and the barometer are slower still, but they are fused inside the filter and do not set its output rate. Typical wrong results: (1) a topic is missing from `uorb top` or its rate is zero: it is not being published, check with `listener <topic>`; (2) the rates were compared with someone else's numbers and "don't match": in SITL they depend on the simulator model, so compare the topics with each other.
 

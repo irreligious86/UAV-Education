@@ -289,12 +289,12 @@ RPM and current from the ESCs arrive three ways: over UART (`DSHOT_TEL_CFG`, ano
 ## practice
 > **Lab card**
 > - **Goal:** lay out a VTOL's peripherals across the Pixhawk 6X ports and buses, calculate the MAVLink budget on a SiK modem, decode the indication and masks and find parameter errors
-> - **Equipment and software:** paper or an editor and a calculator; for hardware — a Pixhawk 6X with PX4 1.18, two u-blox GPS, TFmini, MS4525DO, SiK, a companion, DroneCAN ESCs, a video transmitter with MSP DisplayPort
+> - **Equipment and software:** paper or an editor and a calculator; for hardware, a Pixhawk 6X with PX4 1.18, two u-blox GPS, TFmini, MS4525DO, SiK, a companion, DroneCAN ESCs, a video transmitter with MSP DisplayPort
 > - **Input data:** in the lab text: the device list, parameter excerpts, a table of eleven Normal-mode streams; `SER_TEL1_BAUD` = 57600, `MAV_0_RATE` = 1200
-> - **Steps:** 1–4 — paper (port layout, MAVLink budget, indication, masks and three errors); moving to hardware: items 1–6 — bench without props, one device at a time
+> - **Steps:** 1–4 are paper (port layout, MAVLink budget, indication, masks and three errors); moving to hardware, items 1–6 are bench work without props, one device at a time
 > - **Expected result:** a “device — port — parameter — speed” table; stream sums, `mult` factors and rates; state and action for nine observations; two masks and three errors
-> - **Pass criteria:** six UART devices on different ports; sums — exact, factors ±0.01, rates ±0.1 Hz; nine states match; masks 13 and 5906 — exact; exactly three errors and no “traps”; bench — every driver answers `status`, every topic updates, no `Conflicting config` in `dmesg`, LED breathes green outdoors with a 3D fix; in full in the self-check at the end
-> - **Typical errors:** `MAV_0_RATE` = 57600 — baud taken for bytes, while the port passes 5760 B/s; 0.51 instead of 0.50 — `HEARTBEAT` not subtracted; 21 → “GPS, SBAS, BeiDou” — forgetting that bits are numbered from zero
+> - **Pass criteria:** six UART devices on different ports; exact sums, factors ±0.01, rates ±0.1 Hz; nine states match; masks exactly 13 and 5906; exactly three errors and no “traps”; on the bench, every driver answers `status`, every topic updates, no `Conflicting config` in `dmesg`, and the LED breathes green outdoors with a 3D fix; in full in the self-check at the end
+> - **Typical errors:** `MAV_0_RATE` = 57600 means baud was taken for bytes, while the port passes 5760 B/s; 0.51 instead of 0.50 means `HEARTBEAT` was not subtracted; 21 → “GPS, SBAS, BeiDou” comes from forgetting that bits are numbered from zero
 > - **Safety:** props off until the end of the procedure; connect devices one at a time; switch radio devices (SiK, video transmitter, receiver) on only with antennas fitted
 
 An exercise without hardware or a simulator. You need an editor or paper and a calculator. All answers follow from the theory tables, and you check them against the reference at the end.
