@@ -143,7 +143,8 @@ def main() -> int:
                     parts.append(f"{name} {d}/{len(need)}" + (f" ({absent} absent)" if absent else ""))
                 else:
                     parts.append(f"{name} {d}/{t}")
-        # whole diagrams, not strings: a diagram reads as translated only when none of its labels falls back to the
+        # whole diagrams, not strings: a diagram reads as translated only when none of its labels (nor its <title>, which a
+        # screen reader announces) falls back to the
         # source (Alex, 8 December 2026: the diagrams go into the plan, and each batch is measured by this line)
         dref = ROOT / "i18n" / "en" / "diagrams.json"
         ddir = ROOT / "assets" / "diagrams" / l["code"]
@@ -155,7 +156,7 @@ def main() -> int:
             whole = 0
             for f in svgs:
                 texts = {html.unescape(re.sub(r"<[^>]+>", "", x)).strip()
-                         for x in re.findall(r"<text[^>]*>(.*?)</text>", f.read_text(encoding="utf-8"), re.S)}
+                         for x in re.findall(r"<(?:text|title)[^>]*>(.*?)</(?:text|title)>", f.read_text(encoding="utf-8"), re.S)}
                 whole += not (texts & missing)
             parts.append(f"whole diagrams {whole}/{len(svgs)}")
         mods = {"ok": 0, "stale": 0}

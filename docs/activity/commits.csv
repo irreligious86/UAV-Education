@@ -1,4 +1,6 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-08T20:13:14+00:00,289dd72f,fix,foundation,Hourly image: f-power render (charging bench); pages rebuilt with the next commit,1,0,8,0,0,0,0,f-power
+2026-12-08T19:21:46+00:00,51bd2f52,i18n,,L8a batch 1: Ukrainian labels of the foundation and link diagrams,0,0,0,0,0,0,0,
 2026-12-08T19:13:35+00:00,e41e4a09,fix,foundation,Hourly image: f-fc-sensors render (flight controller stack); pages rebuilt in the next commit,1,0,8,0,0,0,0,f-fc-sensors
 2026-12-08T18:28:01+00:00,3642b193,fix,design,L7 pilot part 2: Ukrainian design lessons; four Russian slips fixed,3,0,3,3,0,0,0,aero-stability ctl-allocation des-sizing
 2026-12-08T18:13:59+00:00,1819afe2,i18n,,"Ukrainian glossary: перерегулювання, похибка, типово; math lessons follow it",0,0,0,0,0,0,0,
