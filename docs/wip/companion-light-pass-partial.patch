@@ -1,0 +1,214 @@
+diff --git a/i18n/en/content/companion/comp-esp32.md b/i18n/en/content/companion/comp-esp32.md
+index b7669b1..3f132ba 100644
+--- a/i18n/en/content/companion/comp-esp32.md
++++ b/i18n/en/content/companion/comp-esp32.md
+@@ -35,7 +35,7 @@ The ESP32 runs at 3.3 V. Flight controllers and EdgeTX radios also use 3.3 V on
+ In the radio's Hardware settings, the AUX1/AUX2 ports have a "Lua" mode: scripts then get access to `serialWrite(str)`, `serialRead([num])` and `setSerialBaudrate(baudrate)`. Without an argument, `serialRead` reads up to and including the first newline, so a line-based protocol ("one line, one message") maps onto it naturally.
+ 
+ ### Pitfall: the widget lifecycle
+-An EdgeTX widget has two functions: `refresh()` is called while the widget is visible on screen, `background()` while it is hidden. If you put the heartbeat only in `refresh()`, the companion loses the link as soon as the pilot switches screens. The fix: a shared `tick()` function that both of them call.
++An EdgeTX widget has two functions: `refresh()` is called while the widget is visible on screen, `background()` while it is hidden. If you put the heartbeat only in `refresh()`, the companion loses the link as soon as the pilot switches screens. The fix is a shared `tick()` function that both of them call.
+ 
+ ### Safe by default
+ A design decision of the project: an undefined state = FLIGHT mode with Wi-Fi off. The access point comes up only after the ESP32 has received an explicit "disarmed" from the radio. Every settings write goes in two steps: STAGE (prepare) → APPLY (apply with an automatic backup), and the in-flight write protection is duplicated on both sides, in the Lua script and in the ESP32 firmware.
+@@ -49,7 +49,7 @@ An ESP32-S3 with Wi-Fi active draws peaks of hundreds of milliamps. From the rad
+ UART2 (`Serial2.begin(921600, SERIAL_8N1, RX_PIN, TX_PIN)`) ↔ WiFi UDP: everything that arrives from the FC goes out over UDP to the address of the last client (or broadcast 14550); everything that arrives over UDP goes to the UART. 1 KB buffers, no MAVLink parsing (the bridge is transparent); a task on the second FreeRTOS core (the "Embedded" module): core 0 runs the Wi-Fi stack, core 1 the UART copying at a priority above `loop()`. The latency of such a bridge is a few ms; packets get lost when Wi-Fi is congested (2.4 GHz shares the air with ELRS 2.4, so on board a Wi-Fi bridge belongs to ground configuration only and is switched off in flight).
+ 
+ ### An onboard sensor over MAVLink
+-The ESP32 as a system component: it sends `HEARTBEAT` (with its own component_id: `MAV_COMP_ID_PERIPHERAL` (158) or one from the USER1–USER75 range (25–99)), data as `NAMED_VALUE_FLOAT` (visible in the GCS and, in ArduPilot, in the `NVAL` log; `NAMED_VALUE_INT` is shown by the GCS but ArduPilot does not log it), or `DISTANCE_SENSOR` (132) for your own rangefinder, which ArduPilot accepts as `RNGFND1_TYPE = 10` (MAVLink) and uses in the EKF and for landing. Library: the `mavlink` C headers from the generator (`common.xml`; header-only, so only the messages you call end up in flash: a few KB for HEARTBEAT, a couple of data messages and the parser), or a minimal hand-written frame builder with CRC (the "MAVLink protocols" module).
++The ESP32 as a system component: it sends `HEARTBEAT` with its own component_id, either `MAV_COMP_ID_PERIPHERAL` (158) or one from the USER1–USER75 range (25–99); data as `NAMED_VALUE_FLOAT` (visible in the GCS and, in ArduPilot, in the `NVAL` log; `NAMED_VALUE_INT` is shown by the GCS but ArduPilot does not log it); or `DISTANCE_SENSOR` (132) for your own rangefinder, which ArduPilot accepts as `RNGFND1_TYPE = 10` (MAVLink) and uses in the EKF and for landing. The library is either the `mavlink` C headers from the generator (`common.xml`; header-only, so only the messages you call end up in flash: a few KB for HEARTBEAT, a couple of data messages and the parser), or a minimal hand-written frame builder with CRC (the "MAVLink protocols" module).
+ 
+ ### Worked example: the radio companion (the TX16S project)
+ Line protocol: radio → ESP32 `S,<mode>,<armed>,<vbat>,<rssi>\n` every 500 ms; ESP32 → radio `A,<cmd>,<arg>\n`. ESP32 states: FLIGHT (radio off; the default, and also on a line timeout > 2 s) → GROUND (the radio has sent `armed=0` for ≥ 3 s in a row: Wi-Fi AP, web settings) → FLIGHT on any `armed=1`. Settings: STAGE (JSON in RAM) → APPLY (an NVS write keeping a copy of the previous version), only in GROUND; the Lua script on the radio blocks `APPLY` if telemetry shows the vehicle armed. Testing: a line emulator on a PC over a USB-UART, scenarios for transitions and timeouts, then the real radio without a vehicle.
+@@ -89,11 +89,11 @@ Why the ESP32 hits a ceiling: code executes from external SPI flash through a ca
+ > - **Goal:** link an EdgeTX radio and an ESP32 with the S-line text protocol and show that the ESP32 brings up Wi-Fi only on the ground and drops to FLIGHT when the lines stop
+ > - **Equipment and software:** an EdgeTX radio (Hardware → AUX1 → Lua mode, 115200), a USB-UART and `picocom -b 115200 /dev/ttyUSB0`, an ESP32 (PlatformIO, Arduino), a BEC/LDO with current margin
+ > - **Input data:** none; the firmware skeleton and the `companion.lua` widget are in the text of steps 2–3, the line format is `S,<mode>,<armed>,<vbat>,<rssi>`
+-> - **Steps:** 1 — bench: echo through the USB-UART, then the ESP32; 2–3 — ESP32 firmware and the widget with a shared `tick()`; 4 — repository layout and `docs/protocol.md`; transitions — on the bench and with a PC emulator
++> - **Steps:** 1 is bench (echo through the USB-UART, then the ESP32); 2–3 are the ESP32 firmware and the widget with a shared `tick()`; 4 is the repository layout and `docs/protocol.md`; the transitions are checked on the bench and with a PC emulator
+ > - **Expected result:** a clean echo; the S-line stream in the ESP32 debug output; FLIGHT/GROUND transition times from `millis()` timestamps; `docs/protocol.md` with format, fields, rate and error handling
+ > - **Pass criteria:** echo of 200+ characters without loss; S-lines every 500 ms ± 50 ms on any radio screen; disarm → GROUND after 3 s, cable pulled → FLIGHT after 2 s, a garbage line does not change the state
+-> - **Typical errors:** link lost when the radio screen changes — sending only in `refresh()`, a shared `tick()` is needed; truncated lines — `serialRead` called less often than data arrives; ESP32 reboots when Wi-Fi starts — supply sag (300–500 mA peaks)
+-> - **Safety:** flip the arm switch only when no vehicle bound to the radio is powered, or with props off — the same switch arms the vehicle; do not power the ESP32 from a radio pin without checking the current
++> - **Typical errors:** the link is lost when the radio screen changes because sending is only in `refresh()` (a shared `tick()` is needed); lines are truncated because `serialRead` is called less often than data arrives; the ESP32 reboots when Wi-Fi starts because of supply sag (300–500 mA peaks)
++> - **Safety:** flip the arm switch only when no vehicle bound to the radio is powered, or with props off, because the same switch arms the vehicle; do not power the ESP32 from a radio pin without checking the current
+ 
+ ### Step 1. Echo between the radio and the ESP32
+ 1. On the radio: Hardware → AUX1 → Lua mode, 115200.
+@@ -211,7 +211,7 @@ Self-check: the lab is done when the USB-UART echo test passes with 200+ charact
+ ## diagnostics
+ - **Symptom:** the companion loses the link when the radio screen changes
+   - Possible cause: sending only from `refresh()`.
+-  - What to do: a shared `tick()` in `refresh()` and `background()`.
++  - What to do: call a shared `tick()` from `refresh()` and `background()`.
+ - **Symptom:** lines arrive truncated
+   - Possible cause: `serialRead` is called less often than data arrives, and the buffer overflows.
+   - What to do: read on every `tick()`, shorten the messages, lower the rate.
+@@ -220,7 +220,7 @@ Self-check: the lab is done when the USB-UART echo test passes with 200+ charact
+   - What to do: check the arm state in both the Lua script and the firmware; a heartbeat timeout → FLIGHT.
+ - **Symptom:** the ESP32 reboots when Wi-Fi turns on
+   - Possible cause: a supply voltage dip (peaks of 300–500 mA).
+-  - What to do: a 470 µF capacitor on 3.3 V, a BEC/LDO with headroom, and do not power it from a radio pin without checking the current.
++  - What to do: fit a 470 µF capacitor on 3.3 V, use a BEC/LDO with headroom, and do not power it from a radio pin without checking the current.
+ - **Symptom:** the Lua script on the radio does not see the ESP32's replies
+   - Possible cause: the AUX port is not in Lua mode, the baud rate, TX/RX.
+   - What to do: Hardware → AUX = Lua, `setSerialBaudrate`, a logic analyzer on the line.
+diff --git a/i18n/en/content/companion/comp-intro.md b/i18n/en/content/companion/comp-intro.md
+index 8b94ac8..3ef9997 100644
+--- a/i18n/en/content/companion/comp-intro.md
++++ b/i18n/en/content/companion/comp-intro.md
+@@ -57,7 +57,7 @@ One FC port, several consumers (a GCS over 4G, a script on the companion, a logg
+ {{diagram:mavlink-routing|A typical onboard MAVLink routing layout with a companion computer.}}
+ 
+ ### Latency, and what to hand to the companion
+-The "companion → FC → response" loop: 1–5 ms on the UART, plus FC processing, plus the velocity loop dynamics of 0.3–1 s. That is fine for "fly to a point" and for target following (the "Target tracking and target-based control" module), but not for stabilization. The companion must not: drive the motors, replace the EKF (other than feeding ExternalNav as a source), or bypass failsafes. The companion may: send GUIDED/Offboard targets, run missions, set parameters, provide ExternalNav or optical flow as a source, handle the camera and video, push logs to the cloud, run the operator interface.
++The "companion → FC → response" loop takes 1–5 ms on the UART, plus FC processing, plus the velocity loop dynamics of 0.3–1 s. That is fine for "fly to a point" and for target following (the "Target tracking and target-based control" module), but not for stabilization. The companion must not: drive the motors, replace the EKF (other than feeding ExternalNav as a source), or bypass failsafes. The companion may: send GUIDED/Offboard targets, run missions, set parameters, provide ExternalNav or optical flow as a source, handle the camera and video, push logs to the cloud, run the operator interface.
+ 
+ ### Power, heat, failure
+ A Raspberry Pi 4/5 draws 0.6–3 A at 5 V depending on load and USB peripherals, so size the BEC for 5 A (the Pi 5 PSU spec): give it a dedicated 5 V/5 A BEC, not an FC pad (the "Connecting Peripherals" module). A Jetson Orin Nano draws 7–15 W (up to 25 W in the Super configuration) and its devkit barrel jack takes 9–20 V (it ships with a 19 V supply); 5 V/4 A is the old 2019 Jetson Nano (figures from the `comp-jetson-nano` module). A heatsink and airflow are mandatory: once it throttles on temperature, latency grows unpredictably. A companion failure (a hang, a reboot, a broken UART link) is something the FC must survive: GUIDED timeouts, a GCS failsafe with a deliberately chosen action, and a pilot with a companion-free mode on a switch. Test it by pulling the UART in SITL or on the bench.
+@@ -79,10 +79,10 @@ Starter code for 2 and 3 is in `examples/` in the course repository.
+ > - **Goal:** run a “companion” in SITL as a separate MAVLink component, log position to a file and show that stopping it in flight does not change the vehicle's behavior
+ > - **Equipment and software:** SITL only (ArduPilot Copter), Python and pymavlink, a GCS with MAVLink Inspector
+ > - **Input data:** none; the observer code is in the text (“Observer code and what you should see”), connection `tcp:127.0.0.1:5762`
+-> - **Steps:** 1–2 — paper (picking a platform for the job, the architecture checklist before a project); 3–4 — SITL (the observer, the interval request and stopping the process in flight in LOITER)
++> - **Steps:** 1–2 are paper (picking a platform for the job, the architecture checklist before a project); 3–4 are SITL (the observer, the interval request and stopping the process in flight in LOITER)
+ > - **Expected result:** component 191 in MAVLink Inspector; `companion_track.csv` with position; a note on what happened on the stop and what would happen in GUIDED
+-> - **Pass criteria:** component 191 of the same system visible in the GCS; after requesting a `GLOBAL_POSITION_INT` interval of 1 000 000 µs — one line per second; stopping in flight did not change the behavior; in full in the self-check at the end
+-> - **Typical errors:** empty file — interval not requested, port 5762 streams are off by default (`MAV2_POSITION = 0`); FC does not see the companion — wrong port, protocol or baud, or TX/RX swapped; a note “without the companion it crashes” — roles mixed up
++> - **Pass criteria:** component 191 of the same system visible in the GCS; after requesting a `GLOBAL_POSITION_INT` interval of 1 000 000 µs, one line per second; stopping in flight did not change the behavior; the full list is in the self-check at the end
++> - **Typical errors:** the file is empty because the interval was not requested and port 5762 streams are off by default (`MAV2_POSITION = 0`); the FC does not see the companion because of a wrong port, protocol or baud, or swapped TX/RX; a note “without the companion it crashes” mixes up the roles
+ > - **Safety:** no hardware, so no physical risk
+ 
+ ### Step 1. Picking a platform for the job
+@@ -138,7 +138,7 @@ Self-check: the lab is done when the process with its own `component_id` shows i
+   - What to do: check `SERIALx_PROTOCOL` and `SERIALx_BAUD`, and look for the heartbeat in MAVProxy.
+ - **Symptom:** the companion reboots under throttle
+   - Possible cause: power from a weak BEC, or voltage sag.
+-  - What to do: a dedicated BEC/regulator with current headroom.
++  - What to do: use a dedicated BEC/regulator with current headroom.
+ 
+ ## references
+ - Companion Computers — ArduPilot Dev | https://ardupilot.org/dev/docs/companion-computers.html | primary | A
+diff --git a/i18n/en/content/companion/comp-mavlink.md b/i18n/en/content/companion/comp-mavlink.md
+index d8e6d68..5369a02 100644
+--- a/i18n/en/content/companion/comp-mavlink.md
++++ b/i18n/en/content/companion/comp-mavlink.md
+@@ -20,7 +20,7 @@ source_hash: 3d176670e8d2
+ ---
+ 
+ ## summary
+-MAVLink is the language the flight controller speaks with the ground control station, the companion computer, telemetry radios, and your scripts. Everything you did in SITL through pymavlink was MAVLink. This module takes the protocol apart far enough for you to write your own clients: the packet structure, system and component, the heartbeat, acknowledged commands, parameters, telemetry streams. Two tools to choose from: pymavlink (low level, everything visible) and MAVSDK (a high-level API).
++MAVLink is the language the flight controller speaks with the ground control station, the companion computer, telemetry radios, and your scripts. Everything you did in SITL through pymavlink was MAVLink. This module takes the protocol apart far enough for you to write your own clients: the packet structure, system and component, the heartbeat, acknowledged commands, parameters, telemetry streams. There are two tools to choose from: pymavlink (low level, everything visible) and MAVSDK (a high-level API).
+ 
+ ## theory
+ ### The packet
+@@ -37,7 +37,7 @@ MAVLink 2 is a binary protocol over UART, UDP, or TCP. A packet holds the start
+ - Commands: `COMMAND_LONG` (76) with a `MAV_CMD_*` code and seven parameters; the reply is `COMMAND_ACK` (77) with the result. Example codes: `MAV_CMD_COMPONENT_ARM_DISARM` (400), `MAV_CMD_NAV_TAKEOFF` (22), `MAV_CMD_DO_SET_MODE` (176).
+ - Stream rates: `MAV_CMD_SET_MESSAGE_INTERVAL` (511) requests a specific message at a given interval; `MAV_CMD_REQUEST_MESSAGE` (512) requests it once.
+ - Parameters: `PARAM_REQUEST_READ` (20) → `PARAM_VALUE` (22); writing is `PARAM_SET` (23), confirmed by the same `PARAM_VALUE`.
+-- GUIDED control: `SET_POSITION_TARGET_LOCAL_NED` (84) and `SET_POSITION_TARGET_GLOBAL_INT` (86) set a position or velocity target; the basis of offboard control from a companion.
++- GUIDED control: `SET_POSITION_TARGET_LOCAL_NED` (84) and `SET_POSITION_TARGET_GLOBAL_INT` (86) set a position or velocity target; they are the basis of offboard control from a companion.
+ - Missions: `MISSION_COUNT` (44), `MISSION_ITEM_INT` (73), `MISSION_REQUEST_INT` (51; when receiving a mission, ArduPilot 4.7 sends `MISSION_REQUEST` (40) and accepts `MISSION_ITEM_INT` in reply), `MISSION_ACK` (47): the exchange from the missions module.
+ 
+ ### The acknowledgment rule
+@@ -45,7 +45,7 @@ A command without a `COMMAND_ACK` check is hope, not control. `MAV_RESULT_ACCEPT
+ 
+ ### pymavlink vs MAVSDK
+ - **pymavlink** is a thin wrapper over the protocol: you see every message, which suits learning, troubleshooting, and anything non-standard. The code is verbose.
+-- **MAVSDK** (C++, Python) offers high-level actions: `arm()`, `takeoff()`, `goto_location()`, telemetry subscriptions. Faster for writing applications, less visibility into what happens inside. Historically closer to PX4, but it works with ArduPilot.
++- **MAVSDK** (C++, Python) offers high-level actions: `arm()`, `takeoff()`, `goto_location()`, telemetry subscriptions. Applications are faster to write, but you see less of what happens inside. Historically it is closer to PX4, but it works with ArduPilot.
+ 
+ ### A MAVLink 2 frame byte by byte
+ `FD | len | incompat_flags | compat_flags | seq | sysid | compid | msgid(3) | payload(len) | crc(2) | [signature(13)]`. Bit 0 of `incompat_flags` means the packet is signed; the signature is the first 48 bits of a SHA-256 hash of (secret key + header + payload + CRC + link_id + timestamp), not an HMAC (it protects against spoofed commands over an open radio link; you set the key in Mission Planner/QGC, and it reaches the autopilot in a `SETUP_SIGNING` message). The checksum is CRC-16/MCRF4XX over the frame plus the message's `CRC_EXTRA` byte (from the XML): mismatched dialects mean "silence". The payload is shortened by truncating trailing zero bytes (which is why `len` is smaller than the struct size). Parameters in `PARAM_VALUE` are always a float (32 bit): ArduPilot converts integers to float with a C cast, PX4 encodes them byte-wise; the value type is in `param_type` (`MAV_PARAM_TYPE`), an easy thing to trip over in pymavlink.
+@@ -86,11 +86,11 @@ A `STATUSTEXT` explains the rejection alongside it ("PreArm: …"). MAVSDK does
+ > - **Goal:** with pymavlink in SITL, receive telemetry at a requested rate, send a command checked by `COMMAND_ACK`, read and write a parameter and compare the stream with MAVProxy
+ > - **Equipment and software:** SITL only (ArduPilot Copter), Python and pymavlink, MAVProxy (`mavproxy.py --master=tcp:127.0.0.1:5762`)
+ > - **Input data:** none; the code is in the step text, connection `tcp:127.0.0.1:5762`
+-> - **Steps:** 1–4 — SITL (`ATTITUDE` telemetry with an interval request, arm and takeoff with acknowledgement, the `FS_THR_ENABLE` parameter, `watch ATTITUDE` in MAVProxy)
++> - **Steps:** 1–4 are SITL (`ATTITUDE` telemetry with an interval request, arm and takeoff with acknowledgement, the `FS_THR_ENABLE` parameter, `watch ATTITUDE` in MAVProxy)
+ > - **Expected result:** the measured `ATTITUDE` rate from `time_boot_ms`; the `COMMAND_ACK` and `STATUSTEXT` lines of a refused arm; the written parameter; the rate compared with `watch ATTITUDE`
+-> - **Pass criteria:** rate measured and within 9.5–10.5 Hz for a 100 000 µs interval; refused arm — result 4 and `PreArm:`, successful arm — 0; the `assert` after `PARAM_SET` passed; in full in the self-check at the end
+-> - **Typical errors:** `ATTITUDE` never arrives — the interval command did not land, `MAV2_EXTRA1` on port 5762 is 0; about 4 Hz — the rate MAVProxy requests on port 5760; a command “succeeded” but the vehicle did nothing — `COMMAND_ACK` not checked
+-> - **Safety:** the code arms and climbs to 15 m — SITL only; on a real vehicle only on the bench with the props off and without the `MAV_CMD_NAV_TAKEOFF` line; companion flights on hardware follow `ap-companion`: the pilot arms and takes off by hand
++> - **Pass criteria:** rate measured and within 9.5–10.5 Hz for a 100 000 µs interval; a refused arm gives result 4 and `PreArm:`, a successful arm 0; the `assert` after `PARAM_SET` passed; the full list is in the self-check at the end
++> - **Typical errors:** `ATTITUDE` never arrives because the interval command did not land and `MAV2_EXTRA1` on port 5762 is 0; about 4 Hz is the rate MAVProxy requests on port 5760; a command “succeeded” but the vehicle did nothing because `COMMAND_ACK` was not checked
++> - **Safety:** the code arms and climbs to 15 m, so run it in SITL only; on a real vehicle run it only on the bench with the props off and without the `MAV_CMD_NAV_TAKEOFF` line; companion flights on hardware follow `ap-companion`: the pilot arms and takes off by hand
+ 
+ ### Step 1. Listen to telemetry
+ ```python
+@@ -165,7 +165,7 @@ Self-check: the lab is done when the `ATTITUDE` rate is measured (not assumed) a
+   - What to do: read the ACK and the `STATUSTEXT`.
+ - **Symptom:** telemetry arrives rarely
+   - Possible cause: default stream intervals.
+-  - What to do: `MAV_CMD_SET_MESSAGE_INTERVAL` for the messages you need.
++  - What to do: send `MAV_CMD_SET_MESSAGE_INTERVAL` for the messages you need.
+ - **Symptom:** CRC errors, "unknown" messages
+   - Possible cause: different definition versions on the two sides.
+   - What to do: update pymavlink/MAVSDK and use the same dialect (ardupilotmega).
+diff --git a/i18n/en/content/companion/comp-raspberry.md b/i18n/en/content/companion/comp-raspberry.md
+index 9dbdac4..6ca3d02 100644
+--- a/i18n/en/content/companion/comp-raspberry.md
++++ b/i18n/en/content/companion/comp-raspberry.md
+@@ -24,7 +24,7 @@ A Raspberry Pi on board is the classic first companion: Linux, Python, a camera,
+ 
+ ## theory
+ ### Wiring
+-An FC telemetry port (TELEM2 = `SERIAL2`, for example) ↔ the Pi UART: TX → RX, RX → TX, common GND. 3.3 V levels on both sides. On the FC:
++An FC telemetry port (TELEM2 = `SERIAL2`, for example) ↔ the Pi UART: TX → RX, RX → TX, common GND. Levels are 3.3 V on both sides. On the FC:
+ 
+ - `SERIAL2_PROTOCOL = 2`: MAVLink 2;
+ - `SERIAL2_BAUD = 921`: 921600 baud; normal for short wires and heavy telemetry traffic; for long wires use 57 (57600).
+@@ -78,11 +78,11 @@ A Pi without an RTC and without a network boots with a stale clock (the time sav
+ > - **Goal:** bring up the FC link on a Raspberry Pi through `mavlink-router`, your own systemd service with a watchdog, check power and temperature under load and rehearse a Pi power failure
+ > - **Equipment and software:** a Raspberry Pi with UART `/dev/serial0` at 921600, an FC on the bench, a BEC, the Python venv `~/uav` (pymavlink, MAVProxy), `mavlink-router`, systemd, `stress-ng`, `vcgencmd`; a heatsink or a fan
+ > - **Input data:** none; the `/etc/mavlink-router/main.conf` config, the `/opt/uav/telemetry_logger.py` script and the `uav-telemetry.service` unit are in the text of steps 2–3
+-> - **Steps:** 1–3 — bench (port, router, service with a watchdog); 4 — bench under load (power and temperature); 5 — bench without props (10 Pi power cuts in a row)
++> - **Steps:** 1–3 are bench (port, router, service with a watchdog); 4 is bench under load (power and temperature); 5 is bench without props (10 Pi power cuts in a row)
+ > - **Expected result:** the heartbeat through the router at several clients; `Watchdog timeout` in the journal and a restart; a power budget; a table of temperature and `get_throttled` every 10 s; the result of 10 power cuts
+-> - **Pass criteria:** GCS on 14550 and a script on 14551 or 5760 at once; `Watchdog timeout` 10 s after `kill -STOP`; at least ~4.9 V at the Pi connector; `0x0` from `get_throttled`; 10 power cuts with no manual action; in full in the self-check at the end
+-> - **Typical errors:** the service restarts with no errors in the log — `WatchdogSec` set but the script does not send `WATCHDOG=1`; a second script cannot open the port — `/dev/serial0` held by the first; the algorithm is slower on board — thermal or undervoltage throttling
+-> - **Safety:** `arm throttle` on the bench only with the props off; Pi on a BEC from the flight battery — props off for the whole test; `TcpServerPort=5760` is open to the whole Wi-Fi: password-protect it, `TcpServerPort=0` if only 14551 is used, check `ss -tn` before each flight
++> - **Pass criteria:** GCS on 14550 and a script on 14551 or 5760 at once; `Watchdog timeout` 10 s after `kill -STOP`; at least ~4.9 V at the Pi connector; `0x0` from `get_throttled`; 10 power cuts with no manual action; the full list is in the self-check at the end
++> - **Typical errors:** the service restarts with no errors in the log because `WatchdogSec` is set but the script does not send `WATCHDOG=1`; a second script cannot open the port because `/dev/serial0` is held by the first; the algorithm is slower on board because of thermal or undervoltage throttling
++> - **Safety:** `arm throttle` on the bench only with the props off; with the Pi on a BEC from the flight battery, props off for the whole test; `TcpServerPort=5760` is open to the whole Wi-Fi: password-protect the Wi-Fi, set `TcpServerPort=0` if only 14551 is used, check `ss -tn` before each flight
+ 
+ ### Step 1. The port and a check
+ ```
+@@ -182,7 +182,7 @@ journalctl -u uav-telemetry -f
+ `pilot` is a placeholder: since 2022 Raspberry Pi OS has no default `pi` user, so put the user you created in Raspberry Pi Imager into `User=` and the `ExecStart=` path. `LogsDirectory=uav` makes systemd create `/var/log/uav` owned by that user; without it the script, running without root, cannot create the directory in `/var/log` and the service crash-loops. Testing the watchdog: `sudo kill -STOP $(systemctl show -p MainPID --value uav-telemetry)` freezes the process; after 10 s the journal shows `Watchdog timeout`, and systemd restarts the service.
+ 
+ ### Step 4. Power and temperature under load
+-Load the CPU (`stress-ng --cpu 4 --timeout 300s` or your own vision algorithm) and record `vcgencmd measure_temp` and `vcgencmd get_throttled` every 10 s. Write down after how many seconds throttling started (if it did) and whether there was undervoltage. Repeat with a heatsink or a fan, and with a different BEC. If the Pi is powered from the vehicle's BEC on the flight battery, props off for the whole test.
++Load the CPU (`stress-ng --cpu 4 --timeout 300s` or your own vision algorithm) and record `vcgencmd measure_temp` and `vcgencmd get_throttled` every 10 s. Write down after how many seconds throttling started (if it did) and whether there was undervoltage. Repeat with a heatsink or a fan, and with a different BEC. If the Pi is powered from the vehicle's BEC on the flight battery, keep the props off for the whole test.
+ 
+ ### Step 5. Rehearse the failure
+ Pull the Pi's power on the bench (the FC on the bench with the props off): the FC keeps running, the GCS loses the stream, and after the Pi powers back up the service starts by itself. Repeat 10 times in a row: does the system boot every time? With Overlay File System, repeat once more and make sure the logs are written where they survive a reboot. This is the responsibility boundary from the introductory module.
+@@ -198,16 +198,16 @@ Self-check: the lab is done when MAVLink goes through the router to several clie
+   - What to do: shorten, shield, or drop to 57600.
+ - **Symptom:** a second script cannot open the port
+   - Possible cause: `/dev/serial0` is held by the first one.
+-  - What to do: a MAVLink router, with clients over UDP/TCP.
++  - What to do: use a MAVLink router, with clients over UDP/TCP.
+ - **Symptom:** the Pi reboots under throttle
+   - Possible cause: a weak power supply.
+-  - What to do: a BEC with headroom, a capacitor, a separate line from the power bus.
++  - What to do: use a BEC with headroom, a capacitor, a separate line from the power bus.
+ - **Symptom:** garbage or no data on `/dev/serial0`
+   - Possible cause: the console on the UART, the mini UART with its drifting baud rate, Bluetooth on the same port.
+   - What to do: `raspi-config` (console off, UART on), `disable-bt`, 921600 only on the full UART.
+ - **Symptom:** the service restarts every few seconds with no errors in the log
+   - Possible cause: `WatchdogSec` is set, but the script does not send `WATCHDOG=1` (or the unit is not `Type=notify`).
+-  - What to do: `sd_notify` in the main loop, or remove `WatchdogSec`.
++  - What to do: call `sd_notify` in the main loop, or remove `WatchdogSec`.
+ - **Symptom:** the algorithm is slower on board than on the bench
+   - Possible cause: throttling from temperature or undervoltage.
+   - What to do: `vcgencmd get_throttled`, a heatsink and airflow, a BEC with headroom.
+@@ -216,7 +216,7 @@ Self-check: the lab is done when MAVLink goes through the router to several clie
+   - What to do: Overlay File System or logs on a separate drive, `Storage=volatile` for the journal.
+ - **Symptom:** the script works over SSH and "dies" after you disconnect
+   - Possible cause: it is not a service.
+-  - What to do: a systemd unit with Restart=always.
++  - What to do: run it as a systemd unit with Restart=always.
+ 
+ ## references
+ - Communicating with Raspberry Pi via MAVLink — ArduPilot Dev | https://ardupilot.org/dev/docs/raspberry-pi-via-mavlink.html | primary | A

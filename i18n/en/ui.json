@@ -1222,5 +1222,7 @@
  "», ведёт в кабинет и просит придумать пароль. Письмо от noreply@voron-cloud.uk — если его нет, пусть проверит «Спам».": "”, opens the Account page and asks for a password. The letter comes from noreply@voron-cloud.uk; if it is not there, the spam folder is the next place to look.",
  "Записано без письма. Студент регистрируется сам на странице «Кабинет» — или отправь письмо кнопкой в списке.": "Saved without a letter. The student signs up himself on the Account page, or send the letter with the button in the list.",
  "Запись сохранена, но в списке её нет — обнови страницу и отправь письмо кнопкой.": "The row is saved but is not in the list: reload the page and send the letter with the button.",
- "Регистрация на сервере закрыта, поэтому письмо не ушло: аккаунт можно создать только на сервере командой add-user.sh.": "Sign-up is closed on the server, so the letter was not sent: the account can only be created on the server with add-user.sh."
+ "Регистрация на сервере закрыта, поэтому письмо не ушло: аккаунт можно создать только на сервере командой add-user.sh.": "Sign-up is closed on the server, so the letter was not sent: the account can only be created on the server with add-user.sh.",
+ "по выбору": "optional",
+ "Не нужен для цели трека: пройди, если тема твоя (цифровое видео, свои виджеты, телеметрия, съёмка)": "Not needed for the track's goal: take it if the topic is yours (digital video, your own widgets, telemetry, filming)"
 }

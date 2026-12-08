@@ -397,6 +397,8 @@ def module_row(m: dict, n: int, base: str, path_id: str | None = None, shared: b
     tags = [level_tag(m["level"])]
     if shared:
         tags.append(f'<span class="gc-tag" title="{_("Общий модуль: засчитывается во всех путях, где он есть")}">{_("общий")}</span>')
+    if m.get("optional"):   # data/curriculum.json: a module the track's goal does not need (audit A-007)
+        tags.append(f'<span class="gc-tag" data-state="caution" title="{_("Не нужен для цели трека: пройди, если тема твоя (цифровое видео, свои виджеты, телеметрия, съёмка)")}">{_("по выбору")}</span>')
     q = f"?path={esc(path_id)}" if path_id else ""
     if m.get("hours"):
         tags.append(f'<span class="gc-tag">{hours_text(m["hours"])}</span>')

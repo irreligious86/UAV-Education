@@ -799,6 +799,7 @@
         },
         {
           "id": "tx-lua-widgets",
+          "optional": true,
           "title": "Lua-виджеты EdgeTX: свой экран телеметрии",
           "level": "L2",
           "hours": 4,
@@ -941,6 +942,7 @@
         },
         {
           "id": "link-digital-video",
+          "optional": true,
           "title": "Цифровое FPV-видео: DJI, Walksnail, HDZero, OpenIPC",
           "level": "L2",
           "hours": 2,
@@ -967,6 +969,7 @@
         },
         {
           "id": "bf-hd-osd-video",
+          "optional": true,
           "title": "Цифровое видео на Betaflight: DJI, Walksnail, HDZero — подключение, OSD и настройка",
           "level": "L2",
           "hours": 4,
@@ -996,6 +999,7 @@
         },
         {
           "id": "link-telemetry-radios",
+          "optional": true,
           "title": "Телеметрийные радиомодемы: SiK, RFD900, ELRS MAVLink, IP-радио и LTE",
           "level": "L2",
           "hours": 2,
@@ -1160,6 +1164,7 @@
         },
         {
           "id": "per-fpv-footage",
+          "optional": true,
           "title": "Съёмка с FPV: экшн-камера, ND-фильтры, Gyroflow и DVR",
           "level": "L2",
           "hours": 4,
@@ -1538,7 +1543,7 @@
       "id": "designer",
       "title": "Конструктор",
       "level": "L2–L3",
-      "audience": "после Электроники",
+      "audience": "после Электроники; перед aero-stability — aero-wing, перед ctl-allocation — math-linalg-rot и px4-control",
       "goal": "Спроектировать аппарат под задачу: посчитать массу, энергию и тягу, проверить силовую установку на стенде, обеспечить устойчивость и собрать миксер под свою раму.",
       "capstone": {
         "id": "cap-designer",
