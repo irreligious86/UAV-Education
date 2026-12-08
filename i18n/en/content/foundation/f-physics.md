@@ -131,7 +131,7 @@ Angular acceleration = moment / moment of inertia J (for a 5" J in roll ≈ 0.00
 > - **Steps:** 1, items 1–4 are calculation and weighing, item 5 is field work (hover, throttle from the log); 2 (items 1–3) is the direction check on the bench without props; 3 is writing down the results
 > - **Expected result:** mass with the battery, maximum thrust with its source, T/W in the drone's logbook, hover throttle from the log, a motor table marked “ok”
 > - **Pass criteria:** the hover throttle from the log falls between 1/(T/W) and √(1/(T/W)) (24–49 % in the example); order and direction of all motors checked without props, each marked “ok”; in full in the self-check at the end
-> - **Typical errors:** hover throttle outside the band means the thrust table is not for your voltage or the mass was not weighed with everything that flies; the drone flips right on take-off means the motor order, spin direction or props are mixed up
+> - **Typical errors:** hover throttle outside the band means the thrust table is not for your voltage or the mass was not weighed with everything that flies; the drone flips right on takeoff means the motor order, spin direction or props are mixed up
 > - **Safety:** hover only after the direction check without props; hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger)
 
 ### Step 1. Calculate the T/W of your build

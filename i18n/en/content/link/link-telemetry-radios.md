@@ -118,10 +118,10 @@ All five are read when MAVLink starts: reboot after a change. Check: in the MAVL
 
 Redundancy: two independent telemetry links (for example SiK + LTE) on different flight controller ports, so the ground station sees the aircraft through either one.
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** the MAVLink stream from a flight controller port; the link budget: power, antennas, frequency, sensitivity (`rf-link-budget`, `rf-antennas`); for MAVLink mode, the ELRS link (`link-elrs`).
-- **Puts out:** the map, parameters and mission to the ground station; `RADIO_STATUS` with RSSI, noise and `txbuf`, which ArduPilot uses to lower the stream rates; a link for several participants on the network (`mav-routing`).
+- **Receives:** the MAVLink stream from a flight controller port; the link budget: power, antennas, frequency, sensitivity (`rf-link-budget`, `rf-antennas`); for MAVLink mode, the ELRS link (`link-elrs`).
+- **Provides:** the map, parameters and mission to the ground station; `RADIO_STATUS` with RSSI, noise and `txbuf`, which ArduPilot uses to lower the stream rates; a link for several participants on the network (`mav-routing`).
 - **If you get this wrong:** `AIR_SPEED`, `NETID` or the frequency range differ between the two radios → no link, and it looks like a misconfigured flight controller port. `AIR_SPEED` lowered for range without regard to the traffic → the air link cannot keep up, `txbuf` drops, the streams get trimmed. A powerful RFD900x without antenna separation from the GNSS → interference with the satellite receiver (`el-emi`, `est-gnss`).
 
 ## practice

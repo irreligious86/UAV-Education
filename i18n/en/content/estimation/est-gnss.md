@@ -129,7 +129,7 @@ What this looks like in ArduCopter 4.7.2 SITL (practice step 2): with 5 satellit
 
 {{diagram:rtk-chain|An ordinary GNSS solution gives meters; RTCM corrections from a base at a known point give an RTK fix with centimeter accuracy.}}
 
-### Where it fits
+### Place in the system
 
 - **Receives:** a radio environment free of on-board interference around the antenna (`el-emi`); an antenna position on top with a ground plane (`rf-antennas`); a UART port or a CAN node (`el-peripherals`); RTCM corrections for centimeter accuracy (`nav-rtk`).
 - **Provides:** position, Doppler velocity, accuracy estimates and the delay to the EKF (`est-kalman`, `ap-ekf`); course over ground while moving to the attitude filter (`est-attitude`); the satellite count and HDOP to the pre-arm checks.
@@ -142,7 +142,7 @@ What this looks like in ArduCopter 4.7.2 SITL (practice step 2): with 5 satellit
 > - **Input data:** none; the step 1 script builds the sky model, SITL runs follow the step 2 table (`./run_lab.sh`, README in the folder); the accuracy requirements of your task
 > - **Steps:** 1 — calculation: least squares and DOP for three skies; 2 — SITL: baseline and five modified runs; 3 — paper: is RTK needed; then hardware on the ground without props — 5 minutes each in a field, by a wall, under trees
 > - **Expected result:** HDOP and the scatter of 2000 solutions; the six arming table rows; a table of NSats, HDOP, HAcc, SAcc (mean and worst) and median, p95, max scatter for three places; receiver settings in the passport; the RTK decision
-> - **Pass criteria:** HDOP 0.82 / 3.48 / 3.98 and the scatter matches HDOP·σ within 5 %; all six rows reproduced; in the open field HDOP around 1 or below, at least 12 satellites, one to two metres scatter; next to the wall p95 and max several times higher than in the field; in full in the self-check at the end
+> - **Pass criteria:** HDOP 0.82 / 3.48 / 3.98 and the scatter matches HDOP·σ within 5 %; all six rows reproduced; in the open field HDOP around 1 or below, at least 12 satellites, one to two meters scatter; next to the wall p95 and max several times higher than in the field; in full in the self-check at the end
 > - **Typical errors:** HDOP 1.53 — PDOP computed; wall scatter 3 m — noise not multiplied by geometry; expecting "GPS numsats" while arming says "AHRS: waiting for home"; confusing the `GPS_HDOP_GOOD` threshold with the EKF3 threshold of 2.5
 > - **Safety:** everything on the ground without props; if a comparison flight is needed — nobody closer than 15 m (30 m for 7″ and larger) to the path, no closer than 10 m horizontally to the wall and trees, the first flight in AltHold, Loiter only at HDOP ≤ 1.4 and without "GPS glitch"
 

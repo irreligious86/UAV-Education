@@ -3,8 +3,8 @@
   "tasks": [
     {
       "id": "rp-max",
-      "title": "Upper limit of an I²C pull-up",
-      "statement": "I²C bus capacitance **{cb} pF**, allowed edge **{tr} ns** (1000 ns for 100 kHz, 300 ns for 400 kHz). Find the largest pull-up resistance, kΩ.",
+      "title": "Upper limit of an I2C pull-up",
+      "statement": "I2C bus capacitance **{cb} pF**, allowed edge **{tr} ns** (1000 ns for 100 kHz, 300 ns for 400 kHz). Find the largest pull-up resistance, kΩ.",
       "params": {
         "cb": {
           "min": 50,
@@ -23,7 +23,7 @@
     },
     {
       "id": "rise-time",
-      "title": "I²C line edge",
+      "title": "I2C line edge",
       "statement": "Pull-up **{r} kΩ**, bus capacitance **{c} pF**. Find the edge time from 30 to 70 % of the voltage, ns.",
       "params": {
         "r": [

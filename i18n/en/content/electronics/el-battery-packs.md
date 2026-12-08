@@ -79,10 +79,10 @@ The charger shows IR per cell: a new 21700 is ≈ 15–25 mΩ; a rise to 50+ is 
 
 {{diagram:chemistry-choice|Choosing the chemistry: LiPo when you need current, Li-Ion when you need energy, LiFePO4 when you need cycle life and safety.}}
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** the aircraft's average and peak current (`f-mechanics`, `f-power`); the required capacity and allowed pack mass (`f-components-choice`, `des-sizing`).
-- **Puts out:** voltage under load and pack resistance to the power bus (`el-power-design`); the per-cell landing voltage to the battery failsafe thresholds (`ap-safety-fs`); per-group IR to the battery log (`ops-maintenance`).
+- **Receives:** the aircraft's average and peak current (`f-mechanics`, `f-power`); the required capacity and allowed pack mass (`f-components-choice`, `des-sizing`).
+- **Provides:** voltage under load and pack resistance to the power bus (`el-power-design`); the per-cell landing voltage to the battery failsafe thresholds (`ap-safety-fs`); per-group IR to the battery log (`ops-maintenance`).
 - **If you get this wrong:** a BMS with discharge protection left on a flight pack → a cutoff in the air; the log ends without a disarm event (tree 6 in `diag-troubleshooting`). P chosen "just enough" for the datasheet current → under load the sag "loses" almost a cell, and the low-voltage warning arrives earlier than the calculated time (`f-power`).
 
 ## practice

@@ -86,8 +86,8 @@ That is how the architecture becomes a method: topic → module → parameter, i
 
 ### Place in the system
 
-- **Takes in:** IMU, GPS, barometer and magnetometer data from the drivers (sensor errors: `est-sensors`); the frame geometry `CA_*` from the airframe (`px4-setup-scratch`); the loop parameters (`px4-control`).
-- **Hands on:** uORB topics to the ULog log for Flight Review (`px4-intro`) and out to ROS 2 through uXRCE-DDS (`px4-ros2`); the "topic → module → parameter" debugging method to tuning (`px4-control`).
+- **Receives:** IMU, GPS, barometer and magnetometer data from the drivers (sensor errors: `est-sensors`); the frame geometry `CA_*` from the airframe (`px4-setup-scratch`); the loop parameters (`px4-control`).
+- **Provides:** uORB topics to the ULog log for Flight Review (`px4-intro`) and out to ROS 2 through uXRCE-DDS (`px4-ros2`); the "topic → module → parameter" debugging method to tuning (`px4-control`).
 - **If you get it wrong here:** your own module or driver overloads the CPU → `vehicle_angular_velocity` arrives slower than `IMU_GYRO_RATEMAX` → the vehicle oscillates and the cause gets hunted in the PIDs (`px4-control`). Firmware and `px4_msgs` of different versions → the message definitions do not match → ROS 2 nodes cannot read the topics (`ros2-px4`).
 
 ## practice

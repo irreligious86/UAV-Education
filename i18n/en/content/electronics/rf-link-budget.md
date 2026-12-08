@@ -125,10 +125,10 @@ Multipath (ground reflections adding out of phase), obstacles in the Fresnel zon
 
 {{widget:link-margin}}
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** antenna gains, polarization and cable losses (`rf-antennas`); the receiver sensitivity per mode (`link-elrs`); the permitted power (`f-regulations`); onboard interference that lowers the sensitivity (`el-emi`).
-- **Puts out:** the margin in dB and the expected range to the range requirement (`eng-method-101`); the RSSI and LQ warning thresholds on the transmitter; the choice of packet rate and power (`link-elrs`).
+- **Receives:** antenna gains, polarization and cable losses (`rf-antennas`); the receiver sensitivity per mode (`link-elrs`); the permitted power (`f-regulations`); onboard interference that lowers the sensitivity (`el-emi`).
+- **Provides:** the margin in dB and the expected range to the range requirement (`eng-method-101`); the RSSI and LQ warning thresholds on the transmitter; the choice of packet rate and power (`link-elrs`).
 - **If you get this wrong:** a budget calculated without polarization, the Fresnel zone and antenna orientation → a margin around zero, the link breaks up and the failsafe triggers far from home (`bf-failsafe`, `ap-safety-fs`). Only RC calculated → the 5.8 GHz video runs out first, and the pilot is left without a picture while control is still alive (tree 5 in `diag-troubleshooting`, `link-digital-video`).
 
 ## practice

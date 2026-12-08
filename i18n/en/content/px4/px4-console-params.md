@@ -282,8 +282,8 @@ CPU load: `cpuload.load` = 1 − the idle fraction, from 0 to 1. The arming chec
 
 ### Place in the system
 
-- **Takes in:** the first setup order and the `param set`, `actuator_test`, `commander check` commands (`px4-setup-scratch`); the uORB topics that `listener` prints (`px4-architecture`); the rename table and the "only what differs from the default is stored" rule (`px4-intro`).
-- **Hands on:** the "parameter → reboot → `status` → `listener`" check for ports and sensors (`px4-hardware-peripherals`); a text parameter file to keep in git (`eng-ci-configs`); inspection commands for debugging the uXRCE-DDS bridge (`px4-ros2`).
+- **Receives:** the first setup order and the `param set`, `actuator_test`, `commander check` commands (`px4-setup-scratch`); the uORB topics that `listener` prints (`px4-architecture`); the rename table and the "only what differs from the default is stored" rule (`px4-intro`).
+- **Provides:** the "parameter → reboot → `status` → `listener`" check for ports and sensors (`px4-hardware-peripherals`); a text parameter file to keep in git (`eng-ci-configs`); inspection commands for debugging the uXRCE-DDS bridge (`px4-ros2`).
 - **If you get it wrong here:** someone else's `CAL_*` from a neighboring vehicle's file means a skewed horizon and heading with no warnings (`px4-hardware-peripherals`); an output file loaded without checking `MIN`/`MAX`/`DIS` means servos hard against their stops or motors without minimum throttle (`px4-outputs-servos`); `commander arm -f` instead of reading the reason means a takeoff with a failed check (`px4-safety-return`).
 
 ## practice
@@ -330,7 +330,7 @@ Answer:
 ### Step 2. Four situations
 For each one, choose the commands in order and name the output line or field that confirms the hypothesis. You do not need to invent the output.
 
-1. A GPS module with a compass is connected over I²C. QGC shows one compass.
+1. A GPS module with a compass is connected over I2C. QGC shows one compass.
 2. The vehicle will not arm. The only link is the MAVLink Console over telemetry; the QGC checks panel is not at hand.
 3. QGC does not list `MAV_1_MODE`, although the documentation has it.
 4. The Flight Review logs have gaps, and the pilot complains about "stutters". The board is a Pixhawk 6X.

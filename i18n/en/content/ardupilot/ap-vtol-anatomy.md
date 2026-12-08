@@ -179,7 +179,7 @@ Worked example: m = 6 kg, four 15″ propellers (D = 0.381 m, A = 0.456 m²), FM
 
 - **Receives:** the plane half with verified surfaces, `AIRSPEED_MIN`, and failsafes (`ap-setup-plane`); the hover tuning method: notch, AUTOTUNE, hover throttle (`ap-tuning`); the fixed-wing tune: AUTOTUNE, TECS, L1 (`ap-plane-tuning`); the output map (`ap-outputs`).
 - **Provides:** the address of every symptom, copter side or plane side, to bring-up and the first transition (`ap-quadplane`); the boundary of "who is in control in which mode" to the analysis of modes and transitions (`ap-vtol-modes`).
-- **If you get it wrong here:** a wing oscillation is treated with `Q_A_RAT_*` → hover starts shaking and the cruise does not change; you can see it in the log from the absence of `QTUN` at the moment of the oscillation (`ap-logs`). `Q_ENABLE = 1` before the output map → Motor1 lands on the free output 5 with a servo by itself, and on the ground a motor spins up with no command (`ap-quadplane`).
+- **If you get it wrong here:** a wing oscillation is addressed with `Q_A_RAT_*` → hover starts shaking and the cruise does not change; you can see it in the log from the absence of `QTUN` at the moment of the oscillation (`ap-logs`). `Q_ENABLE = 1` before the output map → Motor1 lands on the free output 5 with a servo by itself, and on the ground a motor spins up with no command (`ap-quadplane`).
 
 ## practice
 > **Lab card**

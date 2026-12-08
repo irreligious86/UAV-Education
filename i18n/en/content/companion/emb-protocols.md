@@ -56,15 +56,15 @@ CAN 2.0: a differential pair, CAN_H/CAN_L, 120 Ω terminators at both ends, up t
 5. Error handling: counters, reinitialization after N errors in a row, bus recovery for I2C.
 6. Thread safety: a mutex on the bus if there are several devices.
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** levels, pull-ups, and bus wiring (`el-peripherals`); interrupts and DMA for lossless reception (`emb-basics`); a scope trace and logic analyzer decode (`el-measure`).
-- **Puts out:** a driver that returns physical units or an error: measurements to a MAVLink component (`mav-component`), frames to the CRSF and MAVLink parsers (`mav-protocol`), nodes to the DroneCAN bus (`el-dronecan`).
+- **Receives:** levels, pull-ups, and bus wiring (`el-peripherals`); interrupts and DMA for lossless reception (`emb-basics`); a scope trace and logic analyzer decode (`el-measure`).
+- **Provides:** a driver that returns physical units or an error: measurements to a MAVLink component (`mav-component`), frames to the CRSF and MAVLink parsers (`mav-protocol`), nodes to the DroneCAN bus (`el-dronecan`).
 - **If you get this wrong:** an I2C read without a timeout → a stuck bus hangs the task, and the loop with it; then jitter or the watchdog (`emb-basics`). CAN without terminators → errors pile up, the node goes bus-off, and the GPS or ESCs drop off the bus (`el-dronecan`).
 
 ## practice
 > **Lab card**
-> - **Goal:** write an I²C sensor driver on an ESP32 with a chip id check, capture a transaction with an analyzer, break and recover the bus, and decode a DroneCAN frame ID
+> - **Goal:** write an I2C sensor driver on an ESP32 with a chip id check, capture a transaction with an analyzer, break and recover the bus, and decode a DroneCAN frame ID
 > - **Equipment and software:** an ESP32 (ESP-IDF, `driver/i2c.h` or `driver/i2c_master.h`), a BMP280, a logic analyzer; optionally a DroneCAN node, the flight controller's SLCAN bridge and DroneCAN GUI Tool
 > - **Input data:** none; the BMP280 driver code and its registers (0xD0, 0xF7, 0xF4) are in the text of the first step
 > - **Steps:** 1–3 — bench (driver reading at 50 Hz, the transaction on the analyzer at 400 kHz, SDA disconnect and recovery); 4 — bench, if you have a DroneCAN node (a CAN frame and its 29-bit ID)
@@ -113,7 +113,7 @@ DroneCAN GUI Tool through the flight controller's SLCAN bridge: see the node ID,
 - **Errors.** A disconnected SDA gives a NACK or a timeout, the error counter grows, and after five in a row the driver reinitializes and logs it. SDA held to ground hangs the bus. Nine SCL clocks in GPIO mode release the target, and reading resumes. Write down the time from the fault to recovery.
 - **CAN.** The 29-bit ID of a DroneCAN frame is split into the priority, the message type, and the sender node number, and the number matches what DroneCAN GUI Tool shows.
 
-Self-check: the lab is done when your own driver reads the I²C sensor with a chip id check (0x58 for the BMP280; 0x60 means a BME280) and gives about 1000 hPa and room temperature, the bus is captured with an analyzer and the transaction duration is compared with the ≈ 0.21 ms estimate (noticeably longer means pauses between bytes in the driver or weak pull-ups), and a bus fault is reproduced and handled: the error counter grows, five in a row trigger a reinitialization with a log entry, nine SCL clocks release the bus, reading resumes, and the time from the fault to recovery is recorded.
+Self-check: the lab is done when your own driver reads the I2C sensor with a chip id check (0x58 for the BMP280; 0x60 means a BME280) and gives about 1000 hPa and room temperature, the bus is captured with an analyzer and the transaction duration is compared with the ≈ 0.21 ms estimate (noticeably longer means pauses between bytes in the driver or weak pull-ups), and a bus fault is reproduced and handled: the error counter grows, five in a row trigger a reinitialization with a log entry, nine SCL clocks release the bus, reading resumes, and the time from the fault to recovery is recorded.
 
 ## diagnostics
 - **Symptom:** the UART receives garbage

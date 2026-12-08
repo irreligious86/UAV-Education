@@ -193,7 +193,7 @@ The log is the `PRTN` message: `Set`, `Parm`, `Value`, `CenterValue`. Tuning the
 ### Place in the system
 - **Receives:** channels and their ranges from the receiver and the radio calibration (`ap-setup-scratch`), the transmitter's switch and knob layout (`link-edgetx`), and the starting gains and the tuning order from `ap-tuning` and `ap-plane-tuning`.
 - **Provides:** mode, arming, and motor stop commands to the safety logic (`ap-safety-fs`); switch positions to scripts (`ap-lua`), relays and the camera (`ap-outputs`), and VTX power (`ap-osd-video`); the tuned gains to the control loops.
-- **If you get it wrong here:** a bumped `31` or `153` switch looks like a "motor failure" in the log and sends the search off to `ap-safety-fs`; a knob left at the bottom lowers a gain, and people start treating the sluggish control in `ap-tuning`; a switch that was not actually reversed triggers in the opposite position.
+- **If you get it wrong here:** a bumped `31` or `153` switch looks like a "motor failure" in the log and sends the search off to `ap-safety-fs`; a knob left at the bottom lowers a gain, and people start trying to fix the sluggish response in `ap-tuning`; a switch that was not actually reversed triggers in the opposite position.
 
 ## practice
 > **Lab card**

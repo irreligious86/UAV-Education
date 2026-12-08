@@ -109,7 +109,7 @@ Gravity carries no heading information: without a compass or GPS course, yaw dri
 
 {{diagram:attitude-mahony-loop|The Mahony loop in Betaflight: the gyro is always integrated, while the Kp·e correction from the accelerometer is applied only after the 25 Hz filter and the 0.9–1.1 g check; Ki in Betaflight defaults to 0.}}
 
-### Where it fits
+### Place in the system
 
 - **Receives:** angular rate, specific force and the magnetic field (`est-sensors`); GPS course and velocity (`est-gnss`); quaternion and rotation-matrix operations (`math-linalg-rot`).
 - **Provides:** attitude: the quaternion to the attitude controller (ArduPilot, PX4) and navigation, Euler angles to the OSD, the log and the Betaflight Angle/Horizon controller; the same computation inside the EKF goes to `est-kalman` and `ap-ekf`.

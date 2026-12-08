@@ -63,10 +63,10 @@ Strategies, from simple to complex:
 
 {{diagram:multi-vehicle|A fleet: the GCS and the supervisor connect to a router, each vehicle has its own sysid, link, and altitude layer; a follower in FOLLOW tracks vehicle 2.}}
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** a unique sysid and its own link for each vehicle (`mav-routing`); the GNSS position with its error (`est-gnss`); each vehicle's own failsafes (`ap-safety-fs`).
-- **Puts out:** GUIDED targets for each vehicle (`ap-companion`); the supervisor's LOITER/BRAKE commands to the lower-priority vehicle; altitude layers and return points for the system documentation (`eng-systems`).
+- **Receives:** a unique sysid and its own link for each vehicle (`mav-routing`); the GNSS position with its error (`est-gnss`); each vehicle's own failsafes (`ap-safety-fs`).
+- **Provides:** GUIDED targets for each vehicle (`ap-companion`); the supervisor's LOITER/BRAKE commands to the lower-priority vehicle; altitude layers and return points for the system documentation (`eng-systems`).
 - **If you get this wrong:** two vehicles with the same sysid → the GCS sees one "jumping" vehicle, and a command goes to both (`mav-routing`). A vehicle that does not know "its own" GCS → another station's heartbeat keeps it "connected", and the GCS failsafe never triggers (`ap-safety-fs`).
 
 ## practice
@@ -75,7 +75,7 @@ Strategies, from simple to complex:
 > - **Equipment and software:** SITL only (ArduPilot Copter, three instances), MAVProxy or a GCS, mavlink-router (or MAVProxy `--out`), Python and pymavlink
 > - **Input data:** none; the launch command is in the theory section, the supervisor code in the text of the third step (`MIN_H = 15` m, port 14560)
 > - **Steps:** 1–4 — SITL (three vehicles and RTL altitudes, routing, the supervisor and a conflict, FOLLOW); 5 — paper (distance calculation compared with the supervisor result)
-> - **Expected result:** a routing diagram (sysids, ports, connections); the supervisor trigger distance and the minimum distance after it; the follower's lag from the log and its behaviour when the leader is lost; the minimum distance calculation
+> - **Expected result:** a routing diagram (sysids, ports, connections); the supervisor trigger distance and the minimum distance after it; the follower's lag from the log and its behavior when the leader is lost; the minimum distance calculation
 > - **Pass criteria:** three sysids, `RTL_ALT_M` 30/40/50 m; “conflict …” at less than 15 m horizontally and 5 m vertically, the higher sysid put in LOITER; the calculation on the theory numbers — about 60 m; in full in the self-check at the end
 > - **Typical errors:** the follower does not follow — SITL without `--mcast` or `FOLL_SYSID` not set; calculation without braking time and position errors — distance too small; one vehicle “jumps” in the GCS — two vehicles with the same sysid
 > - **Safety:** SITL only: the supervisor commands every vehicle whose telemetry reaches port 14560 — never run it on a machine or router carrying a real vehicle, and check in the GCS that only the three SITL sysids are visible; real FOLLOW flights are outside this module

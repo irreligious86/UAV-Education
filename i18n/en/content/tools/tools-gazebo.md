@@ -75,10 +75,10 @@ A scenario is a repeatable flight with a check of the result: "take off to 10 m,
 
 {{diagram:gazebo-sitl|Gazebo computes the physics and sensors, the plugin exchanges JSON with SITL in lockstep; images go to ROS 2 through ros_gz_bridge, and the ground station and tests connect to SITL over MAVLink.}}
 
-### Where it fits
+### Place in the system
 
-- **Takes in:** motor and servo commands from SITL (`ap-sitl`, `px4-intro`); SDF models and worlds; ROS 2 Jazzy from the course image (`ros2-basics`).
-- **Hands off:** physics and sensor readings to the autopilot; images and lidar to ROS 2 through `ros_gz_bridge` (`ros2-nav`, `per-cv`); GStreamer video, as from a real camera (`per-camera`); scenario tests to CI (`eng-ci-configs`).
+- **Receives:** motor and servo commands from SITL (`ap-sitl`, `px4-intro`); SDF models and worlds; ROS 2 Jazzy from the course image (`ros2-basics`).
+- **Provides:** physics and sensor readings to the autopilot; images and lidar to ROS 2 through `ros_gz_bridge` (`ros2-nav`, `per-cv`); GStreamer video, as from a real camera (`per-camera`); scenario tests to CI (`eng-ci-configs`).
 - **If you get this wrong:** you left an ideal camera with no noise or blur → the detector "works" in simulation and fails in the field on glare, shadows and motion blur, the failure classes from `per-cv`. You mixed ROS 2 and Gazebo versions outside the recommended pair (Jazzy + Harmonic) → problems building the bridges, and no camera topics in ROS 2; the course's ROS 2 version is in `ros2-basics`.
 
 ## practice
@@ -90,7 +90,7 @@ A scenario is a repeatable flight with a check of the result: "take off to 10 m,
 > - **Expected result:** RTF in hover; the pole world and the moved waypoint; frame rate from `ros2 topic hz` and resolution; the run time of each test
 > - **Pass criteria:** Iris takes off to 10 m; the route passes 3 m from the pole; both tests pass headless (above 9 m and holds 10 ± 1 m; 50 m geofence — goes to the fence action); in full in the self-check at the end
 > - **Typical errors:** the vehicle sits on the ground — `GZ_SIM_SYSTEM_PLUGIN_PATH` not set or SITL not started with the `JSON` model; RTF well below 1 — rendering in a window or cameras on a weak machine; no image topic in ROS 2 — wrong name or type, check `gz topic -l`
-> - **Safety:** no hardware — no physical risk
+> - **Safety:** no hardware, so no physical risk
 
 ### Step 1. Iris in Gazebo
 Install Gazebo Harmonic and build `ardupilot_gazebo` following the README (dependencies, `cmake`, `make`), set `GZ_SIM_SYSTEM_PLUGIN_PATH` and `GZ_SIM_RESOURCE_PATH`. Launch `iris_runway.sdf` and SITL with `-f gazebo-iris --model JSON`. Take off in GUIDED to 10 m from MAVProxy. Record the RTF in hover.

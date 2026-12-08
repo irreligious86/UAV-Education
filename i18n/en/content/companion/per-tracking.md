@@ -64,10 +64,10 @@ SITL + a simulated target (a point moving according to a known law, projected in
 
 {{diagram:tracking-guards|The mandatory tracking safeguards: target loss, low confidence, minimum distance, autopilot boundaries and operator priority.}}
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** the target ID and position from the tracker (`per-cv`); the pipeline latency T_d (`per-edge-ml`); the phase margin as the criterion for choosing K_p (`ctl-theory`); the GUIDED/Offboard velocity setpoint interface (`ap-companion`).
-- **Hands off:** a velocity vector clipped to v_max and a_max to the autopilot velocity loop; a log of the error, the command and the tracker status for analysis; a target for the gimbal (`payload-gimbal`).
+- **Receives:** the target ID and position from the tracker (`per-cv`); the pipeline latency T_d (`per-edge-ml`); the phase margin as the criterion for choosing K_p (`ctl-theory`); the GUIDED/Offboard velocity setpoint interface (`ap-companion`).
+- **Provides:** a velocity vector clipped to v_max and a_max to the autopilot velocity loop; a log of the error, the command and the tracker status for analysis; a target for the gimbal (`payload-gimbal`).
 - **If you get this wrong:** K_p chosen without accounting for T_d → oscillation at about 1/(4·T_d); in the flight controller log it shows up as velocity oscillations, while the cause is the companion latency (`ctl-theory`). The speed limit left "to the autopilot" → ArduCopter executes the velocity command without a limit, and only the geofence will stop it (`ap-safety-fs`).
 
 ## practice

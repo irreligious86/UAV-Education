@@ -94,10 +94,10 @@ The input is a map of the flight from the pilot's position: the azimuth spread �
 
 How to check: carry the aircraft in a circle at 50–100 m and the tracker keeps it in the beam; at the far point compare the RSSI with the patch and with the omnidirectional antenna: for 8 and 2 dBi expect about +6 dB. A relay is needed only when the aircraft is beyond the pilot's radio line of sight, and that is almost always beyond visual line of sight too, i.e. BVLOS with a separate authorization (`f-regulations`).
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** the RC and video operating frequency and power (`link-elrs`, `link-vtx`); the aircraft coordinates from telemetry for the ground antenna tracker (`link-telemetry-radios`); a place on the frame outside the carbon and away from interference sources (`el-emi`).
-- **Puts out:** the gain in dBi, the pattern null and the polarization losses as terms of the link budget (`rf-link-budget`); the actual LQ and RSSI that trigger the failsafe (`bf-failsafe`).
+- **Receives:** the RC and video operating frequency and power (`link-elrs`, `link-vtx`); the aircraft coordinates from telemetry for the ground antenna tracker (`link-telemetry-radios`); a place on the frame outside the carbon and away from interference sources (`el-emi`).
+- **Provides:** the gain in dBi, the pattern null and the polarization losses as terms of the link budget (`rf-link-budget`); the actual LQ and RSSI that trigger the failsafe (`bf-failsafe`).
 - **If you get this wrong:** RHCP on the aircraft and LHCP on the ground → 15–20 dB of loss, and the video drops out much earlier than the calculated range (`rf-link-budget`). Both receiver antennas in one plane or under carbon → the link drops when the aircraft turns, a failsafe at short range (tree 5 in `diag-troubleshooting`). A high SWR from a damaged connector → the VTX heats up and can fail.
 
 ## practice

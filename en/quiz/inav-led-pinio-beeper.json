@@ -66,7 +66,7 @@
     "It cannot: PINIO is controlled only with a switch"
    ],
    "answer": 2,
-   "explain": "There is no direct operation. Operation 38 overrides the value of an RC channel, the `aux` range on it activates the USER mode, and PINIO follows the mode. Operation 21 writes to an I²C IO expander, operation 52 controls the LED pin, not PINIO."
+   "explain": "There is no direct operation. Operation 38 overrides the value of an RC channel, the `aux` range on it activates the USER mode, and PINIO follows the mode. Operation 21 writes to an I2C IO expander, operation 52 controls the LED pin, not PINIO."
   },
   {
    "q": "The shutter rules: the remainder of the trip distance divided by 30 m, the window “remainder < 3”, a pulse on the rising edge. A 600 m leg starts at a distance of d₀ = 905 m. How many shots?",

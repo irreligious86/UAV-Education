@@ -51,7 +51,7 @@ The scalar filter is optimal only when one number describes the state, the model
 - **The state changes through a quantity you do not measure.** Altitude changes through vertical speed, and the baro sees only altitude. Unless the speed comes in as a known input (as in the worked example above, x + v·Δt), a scalar filter can only declare the change as process noise Q: a small Q makes it lag every climb, a large Q makes it repeat the baro noise. The fix is to put the speed into the state.
 - **Errors are correlated.** After a prediction, an altitude error and a speed error are linked (too high a speed now means too high an altitude later). A single variance P cannot store that link; a covariance matrix can, and that link is what lets a measurement of one quantity correct the other.
 - **The sensor has a bias or a nonlinear relation to the state.** A bias that is not a state either goes unnoticed (one sensor and nothing else: the estimate simply inherits it) or, when another source disagrees, shows up as innovations of one sign (the filter "argues" with the sensor forever); a nonlinear f or h (attitude, a GPS position from a rotating body) needs linearization, which is the EKF.
-- **Noise is not white.** Vibration and prop wash are correlated in time; the filter treats them as independent samples and becomes overconfident. This is handled by a larger R, by notch filtering before the filter, or by modelling the disturbance as a state.
+- **Noise is not white.** Vibration and prop wash are correlated in time; the filter treats them as independent samples and becomes overconfident. This is handled by a larger R, by notch filtering before the filter, or by modeling the disturbance as a state.
 
 ### Two states: height and vertical speed
 State x = [h, v]ᵀ, covariance P is a 2×2 matrix: the variances of h and v on the diagonal, their covariance off it. Model "constant speed plus an unknown acceleration a with variance σa²", time step Δt:
@@ -119,7 +119,7 @@ An innovation y with variance S gives the normalized quantity y²/S. In ArduPilo
 
 {{widget:kalman-1d}}
 
-### Where it fits
+### Place in the system
 
 - **Receives:** IMU readings for the prediction step (`est-sensors`); GPS measurements with an accuracy estimate and delay (`est-gnss`); baro, rangefinder and flow (`est-alt-sources`); the language of variances and covariances (`math-prob-est`).
 - **Provides:** the estimate of attitude, velocity, position and sensor biases to the control loops; the `XKF4` normalized innovations to filter health diagnostics (`ap-ekf`) and the EKF failsafe (`ap-safety-fs`).
@@ -134,7 +134,7 @@ An innovation y with variance S gives the normalized quantity y²/S. In ArduPilo
 > - **Expected result:** the `report` numbers (bias, h RMS error, NIS); the step 1b table from your own run; an outlier plot with and without gating; `XKF4.SH`, `XKF3.IPD`, `XKF2.AZ` compared with your filter's innovation and bias
 > - **Pass criteria:** bias around 0.2, altitude RMS error clearly below 0.3 m, mean NIS around 1; the step 1b table matches the one given; outlier plotted with and without gating; in full in the self-check at the end
 > - **Typical errors:** NIS far from 1 on the baseline run — variance and σ mixed up (R = 0.3², not 0.3); bias does not converge to 0.2 — bias sign in the model differs from the generator; your filter diverges — the gate rejects everything after a systematic error
-> - **Safety:** no hardware — no physical risk
+> - **Safety:** no hardware, so no physical risk
 
 ### Step 1. A 1D altitude filter
 State: [h, v, b], altitude, vertical velocity, accelerometer bias. Model: h += v·dt, v += (a − b)·dt. Measurement: baro h_b with R = 0.3² m².

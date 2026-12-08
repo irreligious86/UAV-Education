@@ -78,10 +78,10 @@ Why the ESP32 hits a ceiling: code executes from external SPI flash through a ca
 2. GPS navigation, more than 250 g, flight beyond visual line of sight, a payload → STM32: F405 for Betaflight and INAV, H7 for ArduPilot and PX4 (`ap-intro`, the "Which board to buy" section).
 3. Check: open the target list in the source of your version (`src/platform` in Betaflight, `libraries/AP_HAL_*/hwdef` in ArduPilot) and find your board there. If it is not there, the board is not part of the release, and it is not suitable for the tasks in item 2. On ArduPilot, compare the actual main loop rate `PM.LR` in the log with `SCHED_LOOP_RATE` and look at `PM.NLon` (the number of long loops): if `LR` is noticeably below the configured rate and `NLon` keeps growing, the processor cannot keep up.
 
-### Where it fits
+### Place in the system
 
-- **Takes in:** MAVLink from the FC over a 3.3 V UART (`comp-mavlink`); state lines (mode, arm, battery, RSSI) from the radio's Lua script over the AUX port; power from a BEC or the radio battery.
-- **Hands off:** the same stream over Wi-Fi UDP to a phone or laptop; `DISTANCE_SENSOR` and `NAMED_VALUE_FLOAT` as a system component (`mav-component`); telemetry on its own display.
+- **Receives:** MAVLink from the FC over a 3.3 V UART (`comp-mavlink`); state lines (mode, arm, battery, RSSI) from the radio's Lua script over the AUX port; power from a BEC or the radio battery.
+- **Provides:** the same stream over Wi-Fi UDP to a phone or laptop; `DISTANCE_SENSOR` and `NAMED_VALUE_FLOAT` as a system component (`mav-component`); telemetry on its own display.
 - **If you get this wrong:** a Wi-Fi bridge left on in flight → it shares 2.4 GHz with ELRS and the control link suffers; LQ and RSSI are covered in `link-elrs`. The heartbeat only in the widget's `refresh()` → the pilot switched screens, the companion lost the radio and fell back to FLIGHT on the timeout: the settings are unavailable even though the vehicle is on the ground.
 
 ## practice

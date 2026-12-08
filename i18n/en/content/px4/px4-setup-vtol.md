@@ -46,7 +46,7 @@ The order is the same as in `px4-setup-scratch` (which also covers the firmware,
 |---|---|---|---|---|
 | 1 | Firmware, backup | — | bench | `px4-setup-scratch` |
 | 2 | Airframe | `SYS_AUTOSTART` of a plane / VTOL, `CA_AIRFRAME`, rotor and surface geometry | bench | this module |
-| 3 | Ports | airspeed sensor on I²C or CAN | bench | `px4-hardware-peripherals` |
+| 3 | Ports | airspeed sensor on I2C or CAN | bench | `px4-hardware-peripherals` |
 | 4–5 | Receiver, radio | transition switch `RC_MAP_TRANS_SW`, autotune channel | bench | `px4-rc-tuning` |
 | 6 | Motor protocol | lift motors on DShot, the pusher (or puller) motor and the servos on their own timer groups | bench | `px4-outputs-servos` |
 | 7 | Motors and surfaces | order and direction of the lift motors; the direction of every surface | bench, no props | `px4-outputs-servos`, practice step 3 |
@@ -308,8 +308,8 @@ The main difference: in ArduPlane the lift motors help the wing without a mode c
 
 ### Place in the system
 
-- **Takes in:** V_s from mass, wing area and C_Lmax (`aero-wing`) and the CG (`aero-stability`); the validated airspeed `airspeed_validated` (`px4-hardware-peripherals`); outputs and surface signs (`px4-outputs-servos`); the transition switch (`px4-rc-tuning`).
-- **Gives out:** the `FW_AIRSPD_*` envelope to TECS and to surface scaling; the quad-chute flag to commander, which picks `COM_QC_ACT` and Return (`px4-safety-return`); transition thresholds and times to the first flight's log.
+- **Receives:** V_s from mass, wing area and C_Lmax (`aero-wing`) and the CG (`aero-stability`); the validated airspeed `airspeed_validated` (`px4-hardware-peripherals`); outputs and surface signs (`px4-outputs-servos`); the transition switch (`px4-rc-tuning`).
+- **Provides:** the `FW_AIRSPD_*` envelope to TECS and to surface scaling; the quad-chute flag to commander, which picks `COM_QC_ACT` and Return (`px4-safety-return`); transition thresholds and times to the first flight's log.
 - **If you get it wrong here:** `VT_ARSP_TRANS` below 1.2 V_s → once the lift motors stop the wing stalls, quad-chute fires on altitude loss, and the log gets "loss of altitude during transition" (`px4-safety-return`). `FW_AIRSPD_TRIM` above the real cruise → s = TRIM/V > 1, the P part on the surfaces is boosted s² times → the surfaces act more sharply than designed, with roll oscillation at cruise (`px4-control`).
 
 ## practice

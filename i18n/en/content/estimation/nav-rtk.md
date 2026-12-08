@@ -83,7 +83,7 @@ ArduPilot 4.7 (the names with a receiver index date from 4.6; before 4.6 they ha
 ### PX4 in brief
 `GPS_UBX_MODE = 2` on the base and `1` on the rover (UART1 of both to the autopilot, the base UART2 → the rover UART2, 5 Hz; modes 3/4 carry RTCM over UART1), `GPS_YAW_OFFSET` is the angle of the "base→rover" baseline from the nose (0 means the rover is in front, 90 on the right), `EKF2_GPS_CTRL` bit 3 "Dual antenna heading" (default 7, 15 with heading). Corrections come from QGroundControl through `GPS_RTCM_DATA`; QGC configures the base for 1005 (0.2 Hz), 1077, 1087, 1097, 1127 and 1230 (1 Hz).
 
-### Where it fits
+### Place in the system
 
 - **Receives:** the observations of a dual-frequency receiver (`est-gnss`); the RTCM stream from a base or NTRIP: the ground station cuts it into `GPS_RTCM_DATA` packets and sends them over the MAVLink telemetry link (the link itself is in `comp-mavlink`); the antenna positions on the frame.
 - **Provides:** centimeter-level position to the EKF, if `EK3_POSNE_M_NSE` is lowered (`ap-ekf`); dual-antenna heading instead of the compass (`est-attitude`); raw logs for PPK, for photogrammetry (`per-mapping`).
@@ -91,7 +91,7 @@ ArduPilot 4.7 (the names with a receiver index date from 4.6; before 4.6 they ha
 
 ## practice
 > **Lab card**
-> - **Goal:** set up GPS-for-yaw (moving baseline) in SITL, see the failure with a broken baseline, analyse fix type against accuracy on a rover log, and on hardware check RTK, your own base and GPS heading
+> - **Goal:** set up GPS-for-yaw (moving baseline) in SITL, see the failure with a broken baseline, analyze fix type against accuracy on a rover log, and on hardware check RTK, your own base and GPS heading
 > - **Equipment and software:** ArduCopter 4.6.3 SITL (`copter-gps-for-yaw.parm`), pymavlink, `rtk_mb_lab.py`, `rtk_mb_lab2.py`, `rtk_fixlog.py`; for hardware — two ZED-F9P, two antennas with ground planes on a bar, an autopilot, Mission Planner, 4G for NTRIP
 > - **Input data:** `Tools/autotest/default_params/copter-gps-for-yaw.parm`; `rtk_fixlog.csv` (or your own CSV from u-center or from a `GPS`+`GPA` log); scripts and README in `examples/sitl-nav-labs/`
 > - **Steps:** 1–4 — SITL: parameters, fix 6 and heading, broken baseline, accuracy and log; 5 — recorded data: fix type against accuracy from the CSV; then bench and cart without props: single RTK, own base, moving baseline, log criteria

@@ -84,10 +84,10 @@ The link budget: a SiK radio at 57600 gives ~5 KB/s of payload; ATTITUDE (28 byt
 - **Gimbal** (Gimbal Protocol v2): a gimbal manager on the autopilot and a gimbal device; `MAV_CMD_DO_GIMBAL_MANAGER_PITCHYAW` (1000), `GIMBAL_MANAGER_SET_ATTITUDE` (282), and `GIMBAL_DEVICE_ATTITUDE_STATUS` for status.
 - **Remote ID**: the `OPEN_DRONE_ID_*` group (12900+): the autopilot or a module broadcasts the identifier, the location, and the operator data; what you are required to broadcast is a regulatory question (see f-regulations).
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** frames and field types (`mav-protocol`); the target's heartbeat, before which no addressed commands go out; the link budget for streams (`link-telemetry-radios`).
-- **Puts out:** acknowledged commands and parameters to the autopilot; missions (`ap-missions`); telemetry stream intervals; the `TIMESYNC` clock offset for fusing camera frames with telemetry (`per-geometry`).
+- **Receives:** frames and field types (`mav-protocol`); the target's heartbeat, before which no addressed commands go out; the link budget for streams (`link-telemetry-radios`).
+- **Provides:** acknowledged commands and parameters to the autopilot; missions (`ap-missions`); telemetry stream intervals; the `TIMESYNC` clock offset for fusing camera frames with telemetry (`per-geometry`).
 - **If you get this wrong:** `PARAM_SET` without an echo check → the parameter is "written", but the old value stays on board; for a failsafe threshold this surfaces only in a crash (`ap-safety-fs`). A mission upload cut off before `MISSION_ACK` → the mission on board is not the one in the planner, and in AUTO you find out in the air (`ap-missions`); verify by downloading.
 
 ## practice
@@ -99,7 +99,7 @@ The link budget: a SiK radio at 57600 gives ~5 KB/s of payload; ATTITUDE (28 byt
 > - **Expected result:** your client passing the tests, plus a test for `MISSION_ACK` with an error; an item-by-item comparison of the mission and the fence; raw `param_value` and `param_type` from two SITLs with an explanation
 > - **Pass criteria:** tests pass at `loss=0.25`; an exception on `MISSION_ACK` with an error; the 10-point mission and the fence match item by item and show in Mission Planner; in full in the self-check at the end
 > - **Typical errors:** a PX4 value read as a float — 1.4e-45 instead of 1; packing scheme guessed without `param_type` and the `capabilities` flag; one or two items fewer in the vehicle — items sent back to back without requests, ACK unchecked
-> - **Safety:** no hardware — no physical risk
+> - **Safety:** no hardware, so no physical risk
 
 ### Step 1. Tests without SITL
 `examples/mavlink/mav_client.py` is the reference implementation; `fake_vehicle.py` is a vehicle that can drop packets.

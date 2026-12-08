@@ -65,10 +65,10 @@ A quadrotor is a differentially flat system: given the trajectory of position an
 ### Feedforward: not just position
 If the companion sends only position, the controller learns that it has to accelerate only once there is already an error, and the vehicle lags in turns. `SET_POSITION_TARGET_LOCAL_NED` lets you send position, velocity and acceleration at once (the `type_mask` bitmask): the position controller only has to close the remaining error.
 
-### Where it fits
+### Place in the system
 
-- **Takes in:** mission waypoints and splines (`ap-missions`); the `WP_SPD`, `WP_ACC`, `WP_JERK` limits; position and velocity from the estimator (`ap-ekf`); the bank limit `ROLL_LIMIT_DEG` (`ap-plane-tuning`).
-- **Hands off:** an acceleration, bank or velocity command to the position controller and the cascade below it (`ctl-theory`); the L1 formula to `NAVL1_PERIOD` tuning (`ap-plane-tuning`); targets with feedforward through `SET_POSITION_TARGET_LOCAL_NED` (`ap-companion`).
+- **Receives:** mission waypoints and splines (`ap-missions`); the `WP_SPD`, `WP_ACC`, `WP_JERK` limits; position and velocity from the estimator (`ap-ekf`); the bank limit `ROLL_LIMIT_DEG` (`ap-plane-tuning`).
+- **Provides:** an acceleration, bank or velocity command to the position controller and the cascade below it (`ctl-theory`); the L1 formula to `NAVL1_PERIOD` tuning (`ap-plane-tuning`); targets with feedforward through `SET_POSITION_TARGET_LOCAL_NED` (`ap-companion`).
 - **If you get this wrong:** too short a lookahead (`NAVL1_PERIOD`) → overshoot of the line and sensitivity to position noise, the plane weaves after turns (`ap-plane-tuning`). The companion sends only position without velocity and acceleration → the controller learns about the acceleration from the error that has already built up → the vehicle lags in turns (`ap-companion`).
 
 ## practice
@@ -80,7 +80,7 @@ If the companion sends only position, the controller learns that it has to accel
 > - **Expected result:** a plot of overshoot and distance to the corridor against L (with and without noise) and L chosen for 10 and 20 m/s; L1 at three `NAVL1_PERIOD` values; profile durations; lap time and maximum tilt in two runs
 > - **Pass criteria:** the step 1 script prints overshoot 3.0 / 1.0 / 0.9 m and corridor from 35 / 35 / 91 m; L1 for the example ≈ 73 m; profiles 7.0 s and 7.5 s with jerk not above 10 m/s³; in full in the self-check at the end
 > - **Typical errors:** the S-curve came out at 7.0 s like the trapezoid — no ramp-up and ramp-down acceleration phases; L1 longer than half a leg — turns are cut heavily; the vehicle weaves around the line — look-ahead too short or position noise
-> - **Safety:** no hardware — no physical risk
+> - **Safety:** no hardware, so no physical risk
 
 ### Step 1. Pure pursuit in simulation
 The script reproduces the module's chart and computes the overshoot and the distance to entering the ±1 m corridor:

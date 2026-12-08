@@ -150,10 +150,10 @@ Request → impact assessment on the requirements/FMEA → change in a branch �
 
 {{diagram:v-model|The V-model: each level of requirements and design has its own level of verification, from unit tests to validation in the field.}}
 
-### Where it fits
+### Place in the system
 
-- **Takes in:** the "requirements → architecture → tests → documentation" cycle (`eng-method-101`); the list of failsafes as FMEA rows (`ap-safety-fs`); the power and link budgets (`el-power-design`, `rf-link-budget`).
-- **Hands off:** requirements with a number and a criterion, to vehicle sizing (`des-sizing`); FMEA mitigations, to invariants and regression in CI (`eng-ci-configs`); redundancy decisions (`el-redundancy`).
+- **Receives:** the "requirements → architecture → tests → documentation" cycle (`eng-method-101`); the list of failsafes as FMEA rows (`ap-safety-fs`); the power and link budgets (`el-power-design`, `rf-link-budget`).
+- **Provides:** requirements with a number and a criterion, to vehicle sizing (`des-sizing`); FMEA mitigations, to invariants and regression in CI (`eng-ci-configs`); redundancy decisions (`el-redundancy`).
 - **If you get this wrong:** a requirement without a number ("it flew a long time") → the battery and motors are picked at random, and the short endurance shows up in the field; recalculation is in `des-sizing`. An interface without a row in the table (payload power, levels, protocol) → during integration a BEC gets overloaded or a port burns out (`el-peripherals`).
 
 ## practice

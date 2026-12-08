@@ -72,10 +72,10 @@ One change at a time, with a before/after measurement:
 
 {{diagram:emi-paths|The three interference paths and their typical victims: the magnetic field of a current hits the compass, edge radiation hits the GPS and receiver, conducted interference hits the video and the RX supply.}}
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** power bus currents and converter ripple (`el-power-design`); routing of power and signal wires (`el-wiring`); antenna placement (`rf-antennas`).
-- **Puts out:** clean or corrupted compass and GPS measurements to state estimation (`est-sensors`, `est-gnss`); the effective receiver sensitivity to the link budget (`rf-link-budget`); the `compassmot` coefficients.
+- **Receives:** power bus currents and converter ripple (`el-power-design`); routing of power and signal wires (`el-wiring`); antenna placement (`rf-antennas`).
+- **Provides:** clean or corrupted compass and GPS measurements to state estimation (`est-sensors`, `est-gnss`); the effective receiver sensitivity to the link budget (`rf-link-budget`); the `compassmot` coefficients.
 - **If you get this wrong:** a compass a few centimeters from a power wire → heading changes with throttle, "toilet bowling" in Loiter, the compass innovation grows (`nav-resilience`, `ap-ekf`). A companion with USB 3.0 next to the GPS antenna → the C/N0 of all satellites drops, then the satellite count and HDOP follow: a GPS glitch (`nav-resilience`). A buck next to the receiver → LQ drops with normal RSSI (tree 5 in `diag-troubleshooting`).
 
 ## practice

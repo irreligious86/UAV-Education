@@ -133,10 +133,10 @@ The topic names are mostly the same (`/mavros/state`, `/mavros/local_position/po
 > - **Equipment and software:** an open ROS 1 project with MAVROS 1, a ROS 1 Noetic container with SITL, ROS 2 (`rclpy`), pytest, `rosbags-convert`; for the worked port — Python 3 and `pip install rosbags pytest`
 > - **Input data:** your ROS 1 project and a `rosbag` of its inputs and outputs (or a bag from open sources, synthetic inputs); for the worked port — a synthetic flight: descent from 8 m at 1 m/s, pose at 30 Hz
 > - **Steps:** 1 — paper (project graph in 30 minutes), 2 — ROS 1 SITL (reference bag), 3 — porting the node and checking against the bag, 4 — summary table; 5 — the worked port without ROS on a synthetic flight
-> - **Expected result:** a graph of nodes and dependencies; a logic module with pytest tests and a thin `rclpy` wrapper; matching outputs on the converted bag; a table of replacements and behaviour differences (QoS, timing)
+> - **Expected result:** a graph of nodes and dependencies; a logic module with pytest tests and a thin `rclpy` wrapper; matching outputs on the converted bag; a table of replacements and behavior differences (QoS, timing)
 > - **Pass criteria:** 4 tests pass, `rosbags-convert` exits with code 0, “timer port” — 200 outputs and MATCH, “callback port” — 300 and DIFFERENT, `qos_check.py` — NO for exactly two cases; your node's outputs match the reference; in full in the self-check at the end
 > - **Typical errors:** the node “hangs” on a service call — synchronous call in a callback, use `call_async`; no MAVROS 2 telemetry — subscription incompatible with the publisher's QoS; “timer port” gave 199 or 201 outputs — timer grid shifted (period not 50 ms)
-> - **Safety:** no hardware — no physical risk
+> - **Safety:** no hardware, so no physical risk
 
 ### Step 1. Reading the project
 Take an open ROS 1 drone project (for example, the offboard example from the PX4 documentation for ROS 1 / MAVROS, or any repository with MAVROS 1). In 30 minutes, draw the node graph, the list of dependencies, and where the project controls the vehicle.

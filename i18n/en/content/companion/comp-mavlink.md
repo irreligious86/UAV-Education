@@ -75,10 +75,10 @@ A `STATUSTEXT` explains the rejection alongside it ("PreArm: …"). MAVSDK does 
 
 {{diagram:mav-cmd-ack-flow|The worked command as a diagram: wait for the ACK of this specific command, IN_PROGRESS means keep waiting, a rejection raises an exception with the reason in STATUSTEXT, silence means retry, and after three tries a TimeoutError.}}
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** bytes from a transport: UART, UDP, a telemetry radio (`mav-routing`, `link-telemetry-radios`); message definitions from an XML dialect, the same on both sides (`mav-protocol`).
-- **Puts out:** telemetry (`ATTITUDE`, `GLOBAL_POSITION_INT`, `STATUSTEXT`) to scripts and the GCS; commands, parameters, and GUIDED targets to the autopilot (`ap-companion`); the mission upload exchange (`ap-missions`).
+- **Receives:** bytes from a transport: UART, UDP, a telemetry radio (`mav-routing`, `link-telemetry-radios`); message definitions from an XML dialect, the same on both sides (`mav-protocol`).
+- **Provides:** telemetry (`ATTITUDE`, `GLOBAL_POSITION_INT`, `STATUSTEXT`) to scripts and the GCS; commands, parameters, and GUIDED targets to the autopilot (`ap-companion`); the mission upload exchange (`ap-missions`).
 - **If you get this wrong:** a command without a `COMMAND_ACK` check → the script assumes arming or takeoff went through, while the autopilot rejected it on a pre-arm check; the reason is in a `STATUSTEXT`, and the exchange is taken apart in `mav-services`. Streams above 5–10 Hz at 57600 → the telemetry radio saturates and the GCS loses packets (`link-telemetry-radios`).
 
 ## practice

@@ -105,10 +105,10 @@ The course rule for the companion: a freeze detector is mandatory. A live VIO po
 
 {{diagram:visual-nav-levels|The three levels of visual navigation and how each one enters the autopilot.}}
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** global shutter frames and an IMU with common synchronization (`per-camera`); the camera calibration and its pose relative to the IMU (`per-geometry`); the FLU/ENU ↔ FRD/NED conversion (`math-linalg-rot`).
-- **Hands off:** `VISION_POSITION_ESTIMATE` or `ODOMETRY` as an external source to EKF3 and EKF2 (`ap-ekf`, `est-kalman`); a position for Loiter and Guided without GNSS (`nav-indoor`).
+- **Receives:** global shutter frames and an IMU with common synchronization (`per-camera`); the camera calibration and its pose relative to the IMU (`per-geometry`); the FLU/ENU ↔ FRD/NED conversion (`math-linalg-rot`).
+- **Provides:** `VISION_POSITION_ESTIMATE` or `ODOMETRY` as an external source to EKF3 and EKF2 (`ap-ekf`, `est-kalman`); a position for Loiter and Guided without GNSS (`nav-indoor`).
 - **If you get this wrong:** VIO lost tracking but the companion keeps sending a "frozen" pose → the EKF believes it and the vehicle drifts away; the EKF gates and failsafe are in `ap-ekf`. The ENU → NED conversion is forgotten → the axes are mixed up and the vehicle goes sideways at the first correction; the coordinate-frame traps are collected in `nav-indoor`.
 
 ## practice

@@ -121,7 +121,7 @@ In an X8 the lower prop works in the swirled, accelerated flow of the upper one:
 > **Lab card**
 > - **Goal:** choose a motor and prop for your build by T/W and g/W for two prop options, justify the choice with numbers and check the calculated hover current against the log
 > - **Equipment and software:** your build (a PREARM switch on 7″+), the `tw-calc` calculator, the motor-and-prop thrust table at your voltage, a flight log (`CTUN.ThH`, `BAT.Curr`)
-> - **Input data:** take-off mass, target T/W, the candidates' thrust tables; reference, the 7" 1.4 kg example on 6S 4000 mAh from step 2
+> - **Input data:** takeoff mass, target T/W, the candidates' thrust tables; reference, the 7" 1.4 kg example on 6S 4000 mAh from step 2
 > - **Steps:** 1–3 are calculation (data, example, two prop options), 4 is the motor overheating check after a hover; then field, the hover and current check against the log
 > - **Expected result:** a table for two props: thrust, current and g/W in hover, flight time; the chosen prop with its justification; calculated hover current versus the log
 > - **Pass criteria:** step 2 example matches (350 g, 1050 g, 13 A, about 15 minutes); max thrust ≥ what T/W requires; hover current ≤ ~40 % of continuous; log discrepancy ≤ 20 %; in full in the self-check at the end

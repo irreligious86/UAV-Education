@@ -101,7 +101,7 @@ For a coaxial pair momentum theory gives an induced power factor κ_int ≈ 1.28
 > **Lab card**
 > - **Goal:** run the "mission → mass → energy → thrust" loop by script, choose a multirotor layout by the three verdict criteria and check the prediction against scales and a hover log
 > - **Equipment and software:** Python 3.8+ (`sizing.py`, no libraries); for hardware — a built vehicle with a known motor table, scales with 1–2 g resolution, a multimeter, a clamp meter, ArduPilot (`BAT`, `CTUN` logs)
-> - **Input data:** the requirements from the theory table and the step 1 assumptions (171 g motor, frame 18 % of take-off mass, DoD 85 %, reserve 20 %, CdA = 0.06 m², 20.4 V under load)
+> - **Input data:** the requirements from the theory table and the step 1 assumptions (171 g motor, frame 18 % of takeoff mass, DoD 85 %, reserve 20 %, CdA = 0.06 m², 20.4 V under load)
 > - **Steps:** 1–5 — calculation: requirements and assumptions, script, output, analysis, sensitivity; then hardware: weighing and current calibration without props, in the field — a 60–90 s hover with a log and comparison
 > - **Expected result:** the script output and the chosen variant with numbers; a sensitivity table; mass by group; hover power from the log, `MOT_THST_HOVER` and the system FM of your vehicle
 > - **Pass criteria:** output matches step 3 (mass 3.0 → 3.73 → 4.29 kg; 17″ quad — 28.8 min and T/W 2.05); model and motor table differ by no more than 10 %; hover power and `MOT_THST_HOVER` within ±15 % of the prediction; in full in the self-check at the end

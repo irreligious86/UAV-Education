@@ -42,7 +42,7 @@ Everything you connect to a PX4 flight controller apart from the motors and the 
 In PX4 a peripheral driver does not run "by itself". A script starts it at boot, and only if a parameter allows it. There are three ways.
 
 - **UART.** The driver has a port parameter: `GPS_1_CONFIG`, `MAV_1_CONFIG`, `SENS_TFMINI_CFG`, `MSP_OSD_CONFIG`. The value is a port number from the table below; 0 means the driver is off. The baud rate comes from `SER_<port>_BAUD`. From these definitions the build generates the `rc.serial` script: for each driver it reads the port parameter and runs a command such as `tfmini start -d /dev/ttyS1`.
-- **I²C and SPI.** There is no port to pick; the driver is enabled with `SENS_EN_<sensor>`. The `rc.sensors` script checks the parameter and starts the driver on the external I²C bus (the `-X` flag).
+- **I2C and SPI.** There is no port to pick; the driver is enabled with `SENS_EN_<sensor>`. The `rc.sensors` script checks the parameter and starts the driver on the external I2C bus (the `-X` flag).
 - **DroneCAN.** The bus driver is enabled with `UAVCAN_ENABLE`, the data types it accepts with `UAVCAN_SUB_*`.
 
 Almost all of these parameters are marked `reboot_required`: nothing changes until you reboot. The check always has two steps, in the QGC MAVLink Console:
@@ -73,7 +73,7 @@ Port numbers are the same on every board (`Tools/serial/generate_config.py`); on
 
 The value 1000 is available only to drivers with network support: MAVLink and uXRCE-DDS. `SER_*_BAUD` takes a fixed list of rates from 50 to 3 000 000; 0 means "auto" and only suits drivers that find the rate themselves (GPS).
 
-{{diagram:px4-periph-ports-v6x|fmu-v6x has six freely assignable UARTs: two GPS units, a companion, a telemetry radio, a rangefinder and an OSD take all of them, while airspeed and the ESCs go to I²C and CAN.}}
+{{diagram:px4-periph-ports-v6x|fmu-v6x has six freely assignable UARTs: two GPS units, a companion, a telemetry radio, a rangefinder and an OSD take all of them, while airspeed and the ESCs go to I2C and CAN.}}
 
 ### GPS
 | Parameter | Default | Values |
@@ -117,17 +117,17 @@ Choosing a module (an M10 with a compass, on a mast, away from the power wiring 
 | Family | Parameter | Bus | v6x |
 |---|---|---|---|
 | Benewake TFmini, ISTRA24 | `SENS_TFMINI_CFG`; model `SENS_TFMINI_HW` 1…3 | UART, the driver sets 115200 itself | yes |
-| Benewake TF02 Pro | `SENS_EN_TF02PRO` = 1 | I²C | yes |
+| Benewake TF02 Pro | `SENS_EN_TF02PRO` = 1 | I2C | yes |
 | LightWare, serial | `SENS_SF0X_CFG`; model `SENS_EN_SF0X`: 1 SF02, 2…4 SF10/a/b/c, 5 SF11/c, 6…7 SF30/b/c, 8 LW20/c | UART: 9600 for models 1…4, 115200 for 5…8 | yes |
-| LightWare, I²C | `SENS_EN_SF1XX`: 1…3 SF10/a/b/c, 4 SF11/c, 5…6 SF/LW20/b/c, 7 SF/LW30/d, 8 GRF250, 9 GRF500 | I²C | yes |
+| LightWare, I2C | `SENS_EN_SF1XX`: 1…3 SF10/a/b/c, 4 SF11/c, 5…6 SF/LW20/b/c, 7 SF/LW30/d, 8 GRF250, 9 GRF500 | I2C | yes |
 | LightWare SF45 | `SENS_EN_SF45_CFG` (this is the port), `SF45_ORIENT_CFG`, `SF45_YAW_CFG` | UART | no |
-| Lidar-Lite | `SENS_EN_LL40LS`: 1 PWM, 2 I²C | PWM / I²C | yes (I²C) |
-| ST VL53L0X, VL53L1X | `SENS_EN_VL53L0X`, `SENS_EN_VL53L1X` = 1 | I²C | yes |
+| Lidar-Lite | `SENS_EN_LL40LS`: 1 PWM, 2 I2C | PWM / I2C | yes (I2C) |
+| ST VL53L0X, VL53L1X | `SENS_EN_VL53L0X`, `SENS_EN_VL53L1X` = 1 | I2C | yes |
 | Aerotenna uLanding | `SENS_ULAND_CFG` | UART | yes |
-| TeraRanger | `SENS_EN_TRANGER`: 1 autodetect, 2 One, 3 Evo 60 m, 4 Evo 600 Hz, 5 Evo 3 m | I²C | no |
-| MaxBotix MB12xx | `SENS_EN_MB12XX` = 1, `SENS_MB12_n_ROT` | I²C | no |
+| TeraRanger | `SENS_EN_TRANGER`: 1 autodetect, 2 One, 3 Evo 60 m, 4 Evo 600 Hz, 5 Evo 3 m | I2C | no |
+| MaxBotix MB12xx | `SENS_EN_MB12XX` = 1, `SENS_MB12_n_ROT` | I2C | no |
 | LeddarOne, Lanbao CM8JL65 | `SENS_LEDDAR1_CFG`, `SENS_CM8JL65_CFG` | UART | no |
-| MappyDot, PGA460, HY-SRF05 | `SENS_EN_MPDT`, `SENS_EN_PGA460`, `SENS_EN_SR05` | I²C / UART / GPIO | no |
+| MappyDot, PGA460, HY-SRF05 | `SENS_EN_MPDT`, `SENS_EN_PGA460`, `SENS_EN_SR05` | I2C / UART / GPIO | no |
 | DroneCAN | `UAVCAN_SUB_RNG` = 1; `UAVCAN_RNG_MIN` / `_MAX` = 0 / 999 m (in 1.15: 0.3 / 200) | CAN | yes |
 | MAVLink | the `DISTANCE_SENSOR` message from a companion | any MAVLink instance | yes |
 
@@ -145,7 +145,7 @@ Choosing a module (an M10 with a compass, on a mast, away from the power wiring 
 | TE MS4515, Eagle Tree, ASP5033 | `SENS_EN_MS4515`, `SENS_EN_ETSASPD`, `SENS_EN_ASP5033` | no |
 | DroneCAN | `UAVCAN_SUB_ASPD` = 1 (airspeed), `UAVCAN_SUB_DPRES` = 1 (differential pressure) | yes |
 
-All of these sensors are on I²C. The data path: driver → `differential_pressure` → the `sensors` module computes indicated airspeed (`airspeed`) → `airspeed_selector` checks it and publishes `airspeed_validated`, which the controllers use.
+All of these sensors are on I2C. The data path: driver → `differential_pressure` → the `sensors` module computes indicated airspeed (`airspeed`) → `airspeed_selector` checks it and publishes `airspeed_validated`, which the controllers use.
 
 | Parameter | Default | Meaning |
 |---|---|---|
@@ -278,12 +278,12 @@ The `tone_alarm` driver plays tunes from `tune_definition.desc`. To listen to an
 Tunes 9 (GPS_WARNING) and 10 (ARMING_FAILURE) are defined, but nothing calls them in 1.17.0 and 1.18.0. `CBRK_BUZZER` = 782097 disables the buzzer entirely, 782090 only the startup tune (the boot error tune still plays). `EV_TSK_RC_LOSS` (default 0) is a "find me" alarm: if the vehicle was armed, had an RC signal and lost it, tune 2 plays continuously after disarm.
 
 ### ESC telemetry and RPM
-RPM and current from the ESCs arrive three ways: over UART (`DSHOT_TEL_CFG`, another port parameter from the same table), over the signal wire (bidirectional DShot: since 1.16; in 1.18 the −6/−7/−8 values in the group's `PWM_AUX_TIMn`, in 1.16–1.17 `DSHOT_BIDIR_EN`; since 1.18, with `DSHOT_BIDIR_EDT` = 1, also temperature, voltage and current) and over DroneCAN. All of it lands in the `esc_status` topic. A separate RPM sensor: `SENS_EN_PCF8583` (I²C) or a timer input with the RPM Input function and `RPM_CAP_ENABLE` = 1; the stock fmu-v6x firmware of 1.17.0 and 1.18.0 has neither driver, so you need your own build. Details are in `px4-outputs-servos`.
+RPM and current from the ESCs arrive three ways: over UART (`DSHOT_TEL_CFG`, another port parameter from the same table), over the signal wire (bidirectional DShot: since 1.16; in 1.18 the −6/−7/−8 values in the group's `PWM_AUX_TIMn`, in 1.16–1.17 `DSHOT_BIDIR_EN`; since 1.18, with `DSHOT_BIDIR_EDT` = 1, also temperature, voltage and current) and over DroneCAN. All of it lands in the `esc_status` topic. A separate RPM sensor: `SENS_EN_PCF8583` (I2C) or a timer input with the RPM Input function and `RPM_CAP_ENABLE` = 1; the stock fmu-v6x firmware of 1.17.0 and 1.18.0 has neither driver, so you need your own build. Details are in `px4-outputs-servos`.
 
 ### Place in the system
 
-- **Takes in:** the first-setup order and the receiver port (`px4-setup-scratch`); the uORB topic layout and `listener` (`px4-architecture`); CAN bus physics (`el-dronecan`); radio setup (`link-telemetry-radios`); choosing a GPS module (`est-gnss`).
-- **Gives out:** `vehicle_gps_position`, `sensor_mag`, `distance_sensor`, `airspeed_validated` to state estimation (`est-sensors`, `nav-terrain`, `nav-rtk`); the MAVLink link to the ground station and the companion (`comp-mavlink`); DroneCAN outputs to the motors (`px4-outputs-servos`); LED and buzzer indication to the pilot.
+- **Receives:** the first-setup order and the receiver port (`px4-setup-scratch`); the uORB topic layout and `listener` (`px4-architecture`); CAN bus physics (`el-dronecan`); radio setup (`link-telemetry-radios`); choosing a GPS module (`est-gnss`).
+- **Provides:** `vehicle_gps_position`, `sensor_mag`, `distance_sensor`, `airspeed_validated` to state estimation (`est-sensors`, `nav-terrain`, `nav-rtk`); the MAVLink link to the ground station and the companion (`comp-mavlink`); DroneCAN outputs to the motors (`px4-outputs-servos`); LED and buzzer indication to the pilot.
 - **If you get it wrong here:** two drivers on one port mean no GPS or telemetry and arming denied; a `MAV_n_RATE` that does not fit the link means sparse telemetry and a false data link loss (`px4-safety-return`); a wrong compass rotation means "toilet bowling" in Position (`est-sensors`); a rangefinder not facing down means height jumps (`nav-terrain`).
 
 ## practice
@@ -304,7 +304,7 @@ The vehicle: a VTOL plane on a Pixhawk 6X, PX4 1.18. You need to connect:
 
 - two u-blox GPS receivers (UART);
 - a TFmini rangefinder (UART);
-- an MS4525DO airspeed sensor (I²C);
+- an MS4525DO airspeed sensor (I2C);
 - a SiK radio at 57600 baud;
 - a companion with MAVLink at 921600 baud;
 - four ESCs over DroneCAN;
@@ -422,7 +422,7 @@ The hardware criteria from the previous paragraph are not part of this self-chec
 
 | Step | Correct result | Typical mistake and its cause |
 |---|---|---|
-| 1A | GPS 1: `GPS_1_CONFIG` = 201; GPS 2: `GPS_2_CONFIG` = 202; both `SER_GPS*_BAUD` = 0. SiK: `MAV_0_CONFIG` = 101, `SER_TEL1_BAUD` = 57600. Companion: `MAV_1_CONFIG` = 102, `MAV_1_MODE` = 2, `SER_TEL2_BAUD` = 921600. TFmini: `SENS_TFMINI_CFG` = 103. OSD: `MSP_OSD_CONFIG` = 401. Airspeed: `SENS_EN_MS4525DO` = 1, no port needed. ESCs: `UAVCAN_ENABLE` = 3, `UAVCAN_EC_FUNC1…4` = 101…104. TFmini and OSD can swap places | Airspeed or the ESCs put on a UART: I²C and CAN have no port parameter. OSD on 1000: Ethernet is available only to MAVLink and uXRCE-DDS |
+| 1A | GPS 1: `GPS_1_CONFIG` = 201; GPS 2: `GPS_2_CONFIG` = 202; both `SER_GPS*_BAUD` = 0. SiK: `MAV_0_CONFIG` = 101, `SER_TEL1_BAUD` = 57600. Companion: `MAV_1_CONFIG` = 102, `MAV_1_MODE` = 2, `SER_TEL2_BAUD` = 921600. TFmini: `SENS_TFMINI_CFG` = 103. OSD: `MSP_OSD_CONFIG` = 401. Airspeed: `SENS_EN_MS4525DO` = 1, no port needed. ESCs: `UAVCAN_ENABLE` = 3, `UAVCAN_EC_FUNC1…4` = 101…104. TFmini and OSD can swap places | Airspeed or the ESCs put on a UART: I2C and CAN have no port parameter. OSD on 1000: Ethernet is available only to MAVLink and uXRCE-DDS |
 | 1B | (1) `GPS_2_CONFIG` and `MAV_1_CONFIG` are both 102; (2) `SENS_TFMINI_CFG` and `MSP_OSD_CONFIG` are both 103; (3) `MAV_0_RATE` = 57600 is bytes per second, while a 57600 baud port carries 5760 | `SER_TEL3_BAUD` = 57600 with the TFmini written down as an error: the driver sets 115200 itself |
 | 2.1 | 57600 / 10 = 5760 B/s; 1200 / 5760 = 20.8 % | 57600 B/s: baud taken for bytes |
 | 2.2 | 600 + 600 + 200 + 320 + 270 + 128 + 55 + 44 + 69 + 33 + 25.5 = 2344.5 B/s | 1768.5: the 12 bytes per message forgotten |

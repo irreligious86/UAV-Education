@@ -41,7 +41,7 @@
         "To protect the board from reversed battery polarity",
         "So the copper drop stays out of the reading",
         "To reduce trace heating",
-        "It is required by the I²C protocol"
+        "It is required by the I2C protocol"
       ],
       "answer": 1,
       "explain": "The sense pair leaves from the shunt pads, not from the power trace."

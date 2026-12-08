@@ -140,7 +140,7 @@ Apply suggested changes one at a time, with a log before and after. Never load a
 
 ## practice
 > **Lab card**
-> - **Goal:** compute vibration and clipping from a log with a DFReader script, find and analyse a motor failure in SITL, and repeat the analysis on a real hover log
+> - **Goal:** compute vibration and clipping from a log with a DFReader script, find and analyze a motor failure in SITL, and repeat the analysis on a real hover log
 > - **Equipment and software:** SITL, Python with pymavlink, the lesson's script (`python vibe_report.py 00000012.BIN`)
 > - **Input data:** a SITL log from the `logs/` folder; a motor failure set by `SIM_ENGINE_FAIL` and `SIM_ENGINE_MUL` (0.5–0.6 or a hexa/octa); a real hover log
 > - **Steps:** 1 — the DFReader script (SITL log); 2 — SITL, items 1–4 (mission with a failure on a switch, log, failure moment from `RCIN`, five-line analysis); 3 — the same analysis on an existing real hover log; 4 — recording the results

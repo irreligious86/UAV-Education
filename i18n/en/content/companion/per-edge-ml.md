@@ -79,18 +79,18 @@ A model is an artifact just like firmware and needs the same discipline:
 
 {{diagram:edge-mlops|The on-board ML loop: field data → labeling → training → quantization and per-slice acceptance → rollout with a version and rollback → drift monitoring → data again.}}
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** the latency and recall requirement from the task (`per-tracking`); power, cooling and the power mode of the computer (`comp-jetson-nano`, `comp-raspberry`); frames from your own flights.
-- **Hands off:** the p99 pipeline latency to the loop gain calculation (`per-tracking`); a quantized model with a version and a threshold (`per-cv`); the watts and grams of the computer to the vehicle budget (`des-sizing`).
+- **Receives:** the latency and recall requirement from the task (`per-tracking`); power, cooling and the power mode of the computer (`comp-jetson-nano`, `comp-raspberry`); frames from your own flights.
+- **Provides:** the p99 pipeline latency to the loop gain calculation (`per-tracking`); a quantized model with a version and a threshold (`per-cv`); the watts and grams of the computer to the vehicle budget (`des-sizing`).
 - **If you get this wrong:** the profile was taken during the first minute on the bench → after 20 minutes in the enclosure throttling doubles p99 and the tracking loop loses the target (`per-tracking`). INT8 calibrated on daytime frames → at night accuracy drops more than in the test, and the overall mAP hides it; per-slice metrics are in `per-cv`.
 
 ## practice
 > **Lab card**
 > - **Goal:** measure the vision pipeline latency on your own computer by percentiles, check it in a long thermal run and after quantisation, and evaluate the model by slices with a threshold set by the cost of error
 > - **Equipment and software:** a computer (Pi, Jetson or a laptop as a reference), ONNX Runtime or OpenCV DNN, a YOLO-n model at 320 and 640 px; optionally a USB power meter
-> - **Input data:** `latency_bench.py` from `examples/perception`; a video file; 300 frames for PTQ and 200 labelled frames from your own flights, split by flight
-> - **Steps:** 1 — bench (`bench(fn, ...)` profile and the whole pipeline on a video file); 2 — bench (20 minutes non-stop, then FP16 or INT8); 3 — labelling and metrics by slice
+> - **Input data:** `latency_bench.py` from `examples/perception`; a video file; 300 frames for PTQ and 200 labeled frames from your own flights, split by flight
+> - **Steps:** 1 — bench (`bench(fn, ...)` profile and the whole pipeline on a video file); 2 — bench (20 minutes non-stop, then FP16 or INT8); 3 — labeling and metrics by slice
 > - **Expected result:** a p50/p95/p99/max profile and the inference share; p99 per minute with temperature and clocks; a before/after quantisation table; precision/recall by the slices “closer than 30 m / beyond 30 m” and “day / dusk” with a threshold
 > - **Pass criteria:** a profile with the inference share; p99 at minute twenty twice as bad as the first — budget missed; INT8 usually loses 1–5 points of mAP50-95; p99 compared with the task budget (≤ 80 ms in the example); in full in the self-check at the end
 > - **Typical errors:** 30 fps on the bench, 12 in flight after 10 minutes — throttling without airflow; after INT8 the model goes “blind” at dusk — PTQ calibrated on daytime frames only; great test metrics, misses in the field — split by frame instead of by flight

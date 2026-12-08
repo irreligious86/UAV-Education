@@ -47,7 +47,7 @@ A copper wire is a resistor. Resistance per meter (20 °C) by gauge:
 | 14 | 8.3 | battery on a 5", phases of powerful motors |
 | 16–18 | 13–21 | 4-in-1 ESC on a 5", phases |
 | 20–22 | 33–53 | 5 V BEC, VTX, camera |
-| 26–28 | 134–213 | UART and I²C signals, sensors |
+| 26–28 | 134–213 | UART and I2C signals, sensors |
 
 Worked example: a 10" on 6S, peak current 60 A, 15 cm each of plus and minus (a 0.3 m loop). 14 AWG: R = 8.3·0.3 = 2.5 mΩ, a 0.15 V drop and 9 W of heating in the wire at the peak. 18 AWG: 0.38 V and 23 W: the wire heats up, the insulation softens, and the drop adds to the battery sag. 12 AWG: 0.09 V and 5.6 W. The criterion (a course guideline, the same as in `el-power-design`): the drop across the power pair at peak current is ≤ 1 % of the pack voltage, which for 22.2 V is 0.22 V; the continuous current is no higher than the rule's line for the gauge in the same module. 14 AWG (0.15 V, 0.7 %) and 12 AWG (0.09 V) pass, 18 AWG (0.38 V, 1.7 %) does not. For a 5" the "14 AWG" row of the table holds with short leads: a 0.2 m loop at a 100 A peak drops 0.17 V. The conclusion: the power gauge is chosen by peak current and length, not "like everyone else"; short power wires are free extra voltage.
 
@@ -95,10 +95,10 @@ Input: frame, stack or AIO (the choice is in `f-components-choice`, Step 5a), mo
 
 Propellers go on only after row 9 and before the first hover. Record every check on the aircraft's card: when hunting a failure, it tells you which step was already clean.
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** branch currents, wire gauges and connector types (`el-power-design`, `el-redundancy`); routing rules against interference: twisted power wires, signal wires separate (`el-emi`).
-- **Puts out:** connections with a resistance of a fraction of a milliohm to the whole power chain (`f-power`); harnesses without tension to the soft-mounted flight controller (`f-frame-mech`); an aircraft built step by step with checks to the first setup (`bf-setup-scratch`).
+- **Receives:** branch currents, wire gauges and connector types (`el-power-design`, `el-redundancy`); routing rules against interference: twisted power wires, signal wires separate (`el-emi`).
+- **Provides:** connections with a resistance of a fraction of a milliohm to the whole power chain (`f-power`); harnesses without tension to the soft-mounted flight controller (`f-frame-mech`); an aircraft built step by step with checks to the first setup (`bf-setup-scratch`).
 - **If you get this wrong:** a cold joint on a phase → the motor twitches and will not start, or fails in flight (tree 2 in `diag-troubleshooting`). A harness pulled tight to the flight controller → vibration bypasses the soft mounts, gyro noise rises, the motors heat up (`f-frame-mech`, `bf-filters`). An extra milliohm in the power connector → heating and extra battery sag (`f-power`).
 
 ## practice

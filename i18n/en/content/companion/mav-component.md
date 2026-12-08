@@ -75,10 +75,10 @@ A component is tested at three levels: (1) unit, the measurement/packing functio
 
 {{diagram:mav-component-seq|The minimum for a "well-behaved" component: a HEARTBEAT with its own compid, the sensor data, parameters on request, and an answer to every command.}}
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** its own sensor's measurement over UART or I2C (`emb-protocols`); a route to itself, only after its own heartbeat (`mav-routing`); the receiving parameters in the autopilot (`RNGFND1_TYPE`, `PRX1_TYPE`).
-- **Puts out:** `DISTANCE_SENSOR`, height above ground for the EKF and landing (`est-alt-sources`); `OBSTACLE_DISTANCE` for obstacle avoidance (`per-depth-avoid`); `ODOMETRY` for external navigation (`per-visual-nav`).
+- **Receives:** its own sensor's measurement over UART or I2C (`emb-protocols`); a route to itself, only after its own heartbeat (`mav-routing`); the receiving parameters in the autopilot (`RNGFND1_TYPE`, `PRX1_TYPE`).
+- **Provides:** `DISTANCE_SENSOR`, height above ground for the EKF and landing (`est-alt-sources`); `OBSTACLE_DISTANCE` for obstacle avoidance (`per-depth-avoid`); `ODOMETRY` for external navigation (`per-visual-nav`).
 - **If you get this wrong:** when measurements are lost, the component keeps sending the last value → the autopilot sees no timeout and holds altitude on a dead rangefinder; height sources are covered in `est-alt-sources`. Centimeters mixed up with meters, or the wrong orientation → values outside [min, max] count as "out of range", and `RFND.Dist` in the log does not match what was sent (`est-alt-sources`).
 
 ## practice

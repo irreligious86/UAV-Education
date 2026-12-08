@@ -190,3 +190,12 @@ move — a Russian dash replaced by a connective that asserts more than the dash
   condition first: "Abort if …: take control back … or disarm."
 
 Every later pass checks these three shapes on its own diff before it is committed.
+
+## Course-wide conventions (8 December, from the sampling)
+
+- **Spelling: US**, in the body and the lab cards alike (center, behavior, analyze, labeled, meter, takeoff).
+  Left as published: firmware identifiers and messages (`initialising` in ArduPilot's notify states, log lines),
+  proper names ("Ministry of Defence"), titles in `## references`.
+- **The "Place in the system" block** is one heading and one label pair everywhere, as the Russian is:
+  `### Place in the system`, `- **Receives:**`, `- **Provides:**`.
+- **I2C**, not I²C. **"the fix is"**, not "the cure is". ArduPilot's term is **batch sampling**.

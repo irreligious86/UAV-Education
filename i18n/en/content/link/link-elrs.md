@@ -327,10 +327,10 @@ A known conflict: built-in SPI receivers. On all-in-one whoop boards the ELRS ra
 ### Worked example: setup for a 7" long-range quad
 900 MHz 100Hz Full (−112) or 2.4 GHz 150Hz (−112), chosen by the interference situation and the antennas (900 means bigger antennas and better diffraction); if you need range rather than 10-bit channels, plain 100Hz (−117) is better on 900; power from the budget for 10 km with a 12 dB margin (the "Radio link budget and range" module); telemetry 1:32 (which is exactly `Std` for both modes); Dynamic Power ON; Wide switch mode; arm on AUX1 (`Arm using: CH5`) or a separate switch; warnings in EdgeTX: RSSI dBm (the `1RSS`/`2RSS` sensor) ≤ −100 "caution", ≤ −105 "turn back"; LQ (`RQly`) < 70% warning; in the OSD `osd_rssi_dbm_pos`, `osd_link_quality_pos`; on link loss a CRSF receiver simply stops sending channels, and the action is set in the FC: GPS Rescue/RTH.
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** stick positions and the arm flag from the radio; the power and antennas that make up the link margin (`rf-link-budget`, `rf-antennas`); flight controller telemetry for the return link (`bf-gps-setup`).
-- **Puts out:** CRSF frames on the flight controller UART (`link-protocols`); the packet rate, to RC smoothing and feedforward (`bf-rates-rc`); LQ and RSSI, to the OSD (`bf-modes-osd`); silence on link loss, to failsafe (`bf-failsafe`).
+- **Receives:** stick positions and the arm flag from the radio; the power and antennas that make up the link margin (`rf-link-budget`, `rf-antennas`); flight controller telemetry for the return link (`bf-gps-setup`).
+- **Provides:** CRSF frames on the flight controller UART (`link-protocols`); the packet rate, to RC smoothing and feedforward (`bf-rates-rc`); LQ and RSSI, to the OSD (`bf-modes-osd`); silence on link loss, to failsafe (`bf-failsafe`).
 - **If you get this wrong:** the TX module is updated to 4.x, but a receiver or an SPI board on Betaflight 2025.12 stays on 3.x → no link, `RXLOSS` on the flight controller, arming blocked (`bf-arming-safety`, `bf-ports`). The packet rate is too high for the distance → a small RSSI margin, LQ drops "off a cliff", failsafe triggers (`bf-failsafe`, `rf-link-budget`).
 
 ## practice

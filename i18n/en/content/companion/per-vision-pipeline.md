@@ -94,10 +94,10 @@ The "pixel → ray → `R_bc` → `R_nb(roll, pitch, yaw)` → intersection with
 
 Two facts from the lab. ArduCopter does **not** limit the GUIDED velocity by the `WP_SPD` parameter (before 4.7, `WPNAV_SPEED`, cm/s): in the run on 4.6.3 with `WPNAV_SPEED = 300` (3 m/s), a 6 m/s command is executed as 6.1 m/s, and in the 4.7.3 source the velocity target path is the same, so the limit has to be on the companion. And LOITER holds altitude only with the throttle at mid-stick: without a pilot with a radio, the timeout must lead to BRAKE or stay at zero velocity in GUIDED.
 
-### Where it fits
+### Place in the system
 
-- **Takes in:** a frame with an exposure timestamp (`per-camera`); calibration and geometry (`per-geometry`); a detector and a tracker (`per-cv`); `ATTITUDE` and `TIMESYNC` from the autopilot (`mav-services`).
-- **Hands off:** `LANDING_TARGET` to precision landing (`per-landing`); GUIDED velocity setpoints or target coordinates for FOLLOW (`per-tracking`); the measured glass-to-command, into `PLND_LAG` and the K_p limit.
+- **Receives:** a frame with an exposure timestamp (`per-camera`); calibration and geometry (`per-geometry`); a detector and a tracker (`per-cv`); `ATTITUDE` and `TIMESYNC` from the autopilot (`mav-services`).
+- **Provides:** `LANDING_TARGET` to precision landing (`per-landing`); GUIDED velocity setpoints or target coordinates for FOLLOW (`per-tracking`); the measured glass-to-command, into `PLND_LAG` and the K_p limit.
 - **If you get this wrong:** a `time.time()` timestamp after reading the frame instead of the buffer timestamp → the attitude is taken for the wrong moment, and the point on the ground "floats" during maneuvers (`per-geometry`). The target is lost and there is no watchdog → the companion keeps sending the last velocity, `GUID_TIMEOUT` never fires, and the vehicle flies until it hits the geofence (`ap-safety-fs`).
 
 ## practice

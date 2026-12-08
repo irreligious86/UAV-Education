@@ -68,22 +68,22 @@ A Raspberry Pi 4/5 draws 0.6–3 A at 5 V depending on load and USB peripherals,
 3. **Jetson + ROS 2:** detection/VIO on the GPU, PX4 over uXRCE-DDS or ArduPilot over MAVROS/AP_DDS, nodes with safeguards (the "Target tracking and target-based control" module). For serious autonomy.
 Starter code for 2 and 3 is in `examples/` in the course repository.
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** telemetry and parameters from the flight controller over a UART in MAVLink (`comp-mavlink`); 5 V power from a dedicated BEC, not from an FC pad (`el-peripherals`).
-- **Puts out:** GUIDED position and velocity targets, missions (`ap-companion`); rangefinder data and ExternalNav as an EKF source (`mav-component`); copies of the stream for the GCS and the logger through a router (`mav-routing`).
+- **Receives:** telemetry and parameters from the flight controller over a UART in MAVLink (`comp-mavlink`); 5 V power from a dedicated BEC, not from an FC pad (`el-peripherals`).
+- **Provides:** GUIDED position and velocity targets, missions (`ap-companion`); rangefinder data and ExternalNav as an EKF source (`mav-component`); copies of the stream for the GCS and the logger through a router (`mav-routing`).
 - **If you get this wrong:** a companion on a weak BEC reboots under throttle → the GUIDED targets stop coming, and after the timeout the autopilot stops the vehicle (`GUID_TIMEOUT`); in the log this looks like a link failure, analyzed in `ap-safety-fs`. A port at a low baud rate with 10–50 Hz streams saturates → telemetry drops for every consumer; the bandwidth math is in `comp-mavlink`.
 
 ## practice
 > **Lab card**
-> - **Goal:** run a “companion” in SITL as a separate MAVLink component, log position to a file and show that stopping it in flight does not change the vehicle's behaviour
+> - **Goal:** run a “companion” in SITL as a separate MAVLink component, log position to a file and show that stopping it in flight does not change the vehicle's behavior
 > - **Equipment and software:** SITL only (ArduPilot Copter), Python and pymavlink, a GCS with MAVLink Inspector
 > - **Input data:** none; the observer code is in the text (“Observer code and what you should see”), connection `tcp:127.0.0.1:5762`
 > - **Steps:** 1–2 — paper (picking a platform for the job, the architecture checklist before a project); 3–4 — SITL (the observer, the interval request and stopping the process in flight in LOITER)
 > - **Expected result:** component 191 in MAVLink Inspector; `companion_track.csv` with position; a note on what happened on the stop and what would happen in GUIDED
-> - **Pass criteria:** component 191 of the same system visible in the GCS; after requesting a `GLOBAL_POSITION_INT` interval of 1 000 000 µs — one line per second; stopping in flight did not change the behaviour; in full in the self-check at the end
+> - **Pass criteria:** component 191 of the same system visible in the GCS; after requesting a `GLOBAL_POSITION_INT` interval of 1 000 000 µs — one line per second; stopping in flight did not change the behavior; in full in the self-check at the end
 > - **Typical errors:** empty file — interval not requested, port 5762 streams are off by default (`MAV2_POSITION = 0`); FC does not see the companion — wrong port, protocol or baud, or TX/RX swapped; a note “without the companion it crashes” — roles mixed up
-> - **Safety:** no hardware — no physical risk
+> - **Safety:** no hardware, so no physical risk
 
 ### Step 1. Picking a platform for the job
 1. Telemetry on a screen, status indication, settings from a phone: ESP32.

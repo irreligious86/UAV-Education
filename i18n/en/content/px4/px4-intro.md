@@ -230,8 +230,8 @@ Unchanged and rechecked against v1.18.0: the same defaults as in the 1.17 list a
 
 ### Place in the system
 
-- **Takes in:** a Pixhawk-compatible H7 flight controller (`f-fc-sensors`); sensor calibration results (`est-sensors`); ArduPilot habits for comparison (`ap-intro`).
-- **Hands on:** the order of QGC pages to the step-by-step setup (`px4-setup-scratch`); the 1.15 → 1.17 and 1.17 → 1.18 upgrade tables to tuning, failsafes and the ROS 2 bridge (`px4-control`, `px4-safety-return`, `px4-ros2`); the ULog log to Flight Review and `data-python`.
+- **Receives:** a Pixhawk-compatible H7 flight controller (`f-fc-sensors`); sensor calibration results (`est-sensors`); ArduPilot habits for comparison (`ap-intro`).
+- **Provides:** the order of QGC pages to the step-by-step setup (`px4-setup-scratch`); the 1.15 → 1.17 and 1.17 → 1.18 upgrade tables to tuning, failsafes and the ROS 2 bridge (`px4-control`, `px4-safety-return`, `px4-ros2`); the ULog log to Flight Review and `data-python`.
 - **If you get it wrong here:** you upgrade the firmware without checking the table → values that matched the old default silently take the new one → the vehicle flies differently and the tune must be checked again (`px4-control`). You keep an old `px4_msgs` → topics with the `_v1` suffix are not found → the offboard node cannot see the vehicle status (`ros2-px4`).
 
 ## practice
@@ -243,7 +243,7 @@ Unchanged and rechecked against v1.18.0: the same defaults as in the 1.17 list a
 > - **Expected result:** one line per mode: what the autopilot holds and what the pilot holds; the `.ulg` from `build/px4_sitl_default/rootfs/log/<date>/`; two Flight Review screenshots (attitude and position) with a one-line conclusion
 > - **Pass criteria:** `commander takeoff` climbed to `MIS_TAKEOFF_ALT` (2.5 m); the three-waypoint mission flown to landing; attitude error in SITL no more than a few degrees; in full in the self-check at the end
 > - **Typical errors:** QGC did not connect — another machine, port 14550 taken or an old PX4 instance left; attitude off by more than a few degrees — a tuning problem, SITL has no wind; `make` fails — `ubuntu.sh` not run
-> - **Safety:** no hardware — no physical risk
+> - **Safety:** no hardware, so no physical risk
 
 ### Step 1. SITL and QGC
 ```

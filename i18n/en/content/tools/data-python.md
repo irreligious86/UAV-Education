@@ -174,10 +174,10 @@ At 8 kHz the mean is 125 µs with a std of a few µs; std > 10 means an overload
 
 {{diagram:log-analysis-pipeline|The Python log-analysis pipeline: CSV → DataFrame → a common time axis → spectra and metrics → report.}}
 
-### Where it fits
+### Place in the system
 
-- **Takes in:** logs: CSV from `blackbox_decode` (`bf-blackbox`), DataFlash `.bin` (`ap-logs`), ULog via `pyulog` (`px4-intro`); what is logged and at what rate (`blackbox_sample_rate`, `LOG_BITMASK`, `INS_LOG_BAT_MASK`); what a spectrum and a spectrogram mean (`ctl-signals`).
-- **Hands off:** "before/after" numbers (overshoot, rise and settling time, lag, bounce-back, spectra) to tuning (`bf-pid`, `ap-tuning`); spectral estimates to identification (`ctl-sysid`); functions that CI runs on logs from check flights (`eng-ci-configs`).
+- **Receives:** logs: CSV from `blackbox_decode` (`bf-blackbox`), DataFlash `.bin` (`ap-logs`), ULog via `pyulog` (`px4-intro`); what is logged and at what rate (`blackbox_sample_rate`, `LOG_BITMASK`, `INS_LOG_BAT_MASK`); what a spectrum and a spectrogram mean (`ctl-signals`).
+- **Provides:** "before/after" numbers (overshoot, rise and settling time, lag, bounce-back, spectra) to tuning (`bf-pid`, `ap-tuning`); spectral estimates to identification (`ctl-sysid`); functions that CI runs on logs from check flights (`eng-ci-configs`).
 - **If you get this wrong:** you compared spectra with different fs and `nperseg` → the "improvement" was an artifact → filters get changed for nothing (`bf-filters`). You looked for motor noise in the 400 Hz `IMU` → a 250 Hz peak folded to 150 Hz → the notch is misplaced (`ctl-signals`, `ap-tuning`). You missed `blackbox_high_resolution` → every rate is 10 times too large → the "overshoot" and rates in the report are wrong (`bf-blackbox`).
 
 ## practice

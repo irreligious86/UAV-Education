@@ -123,7 +123,7 @@ An aircraft of 1.4 kg, home-built (no C class), with a camera. EU: Open A3, at l
 > - **Expected result:** a `regs.md` summary from the eight-row template; `operator-log.md` and `<drone>/log.md` with a first entry; a site risk assessment sheet
 > - **Pass criteria:** all eight rows: rule, regulator document clause, check date; zones checked on the official map with aerodrome distance, height and conclusion; risk sheet answers all six items of step 4; in full in the self-check at the end
 > - **Typical errors:** “under 250 g, so the rules don't apply”, although the 250 g threshold covers only some requirements; citing a chat retelling instead of the regulator's document; “site seems free” near an aerodrome means the official zone map was not checked
-> - **Safety:** no hardware, no physical risk
+> - **Safety:** no hardware, so no physical risk
 
 ### Step 1. Find your country's rules
 1. Your country's civil aviation regulator: the official website, the section on drones.

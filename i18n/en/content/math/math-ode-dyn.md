@@ -77,22 +77,22 @@ The axis inertia contributes almost exactly 90° (atan(ωJ/b) for ω ≫ b/J), s
 
 {{diagram:chart-delay-gain-limit|The boundary K_p falls roughly in inverse proportion to the delay, while τ_m barely moves it: the curves for 20 and 100 ms almost coincide; without delay there is no limit.}}
 
-### Where it fits
+### Place in the system
 
-- **Takes in:** the time constant of the motor with prop from a step in the log (`data-python`); the axis moment of inertia (`f-mechanics`); the firmware loop period and the filter cutoff frequencies (`bf-filters`).
-- **Hands off:** poles, ζ and transfer functions to control theory (`ctl-theory`); the first-order-plus-delay model to identification (`ctl-sysid`); discretization and the Nyquist frequency to reading spectra (`ctl-signals`).
+- **Receives:** the time constant of the motor with prop from a step in the log (`data-python`); the axis moment of inertia (`f-mechanics`); the firmware loop period and the filter cutoff frequencies (`bf-filters`).
+- **Provides:** poles, ζ and transfer functions to control theory (`ctl-theory`); the first-order-plus-delay model to identification (`ctl-sysid`); discretization and the Nyquist frequency to reading spectra (`ctl-signals`).
 - **If you get this wrong:** you took delay for inertia → P is raised where the limit is set by the delay → the loop oscillates with any gains (`ctl-theory`). You moved a formula into companion code with a 1/50 s step without recomputing it and ignored a 100–300 ms delay → the allowable gain is several times lower than computed, and the tracking loop oscillates (`per-tracking`).
 
 ## practice
 > **Lab card**
-> - **Goal:** build a numerical single-axis model with motor, PID and delay, find the gain limit and D-term ringing with it, measure the motor τ from a log and compare discretisations of a PT1 filter
+> - **Goal:** build a numerical single-axis model with motor, PID and delay, find the gain limit and D-term ringing with it, measure the motor τ from a log and compare discretizations of a PT1 filter
 > - **Equipment and software:** Python 3 with numpy (`sim_axis` and `ring` from step 1), optionally `scipy.optimize.brentq`; a Betaflight Blackbox log or ArduPilot `RCOU`/`ESC` with eRPM telemetry
 > - **Input data:** none; the default model parameters (τ_m = 0.02, J = 1, b = 0.2, T_s = 1/2000) are in the step 1 code; for step 2 — your own log with a sharp stick move, or τ_m = 0.02
 > - **Steps:** 1 — calculation: step response without delay and the limit search with a 5 ms delay; 2 — recorded data: motor τ from the log and D-term ringing in the model; 3 — calculation: a 100 Hz PT1 three ways at three step sizes
 > - **Expected result:** plots for steps 1 and 3; the limiting kp and frequency for `delay` 0.002, 0.005, 0.010; τ_m from the log and two kd (noticeable and sustained ringing); a table of amplitudes and phases of the discrete filters
 > - **Pass criteria:** the 5 ms limit kp ≈ 209 ± 2 and frequency 96–97 rad/s match the −180° phase calculation; for τ_m = 0.02 kd ≈ 4.3 ± 0.2 and kd ≈ 5.8 ± 0.1; step 3 within ±0.002 in amplitude and ±0.1° in phase; in full in the self-check at the end
 > - **Typical errors:** the model is unstable against the analysis — integration step too large (T_s ≤ τ/10 needed); limiting kp searched without `delay` — there is none; τ_m out of range — 63 % not measured from the steady value; near-zero amplitude — signal at f_s/2
-> - **Safety:** no hardware — no physical risk
+> - **Safety:** no hardware, so no physical risk
 
 ### Step 1. One axis with a PID in numpy
 The model: J·θ̈ = M − b·θ̇, the motor as a first-order lag with τ_m, a PID on angular rate with a discrete step T_s and a PT1 D-term filter. Between the controller and the motor there is a pure delay `delay` (ESC communication, filters, computation time): the command reaches the motor `delay` seconds later. By default it is zero, which is the "inertia only" loop; with it, the loop gains a gain limit. The second function, `ring`, measures oscillation in the signal: the frequency and the ratio of swings one period apart (less than 1 decays, 1 is the boundary, more than 1 grows; `(0, 0)` means no oscillation).

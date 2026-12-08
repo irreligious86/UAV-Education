@@ -67,10 +67,10 @@ Fitting means minimizing the difference between the complex H and G over the poi
 
 {{diagram:chart-sysid-phase-margin|With the step 1 model, the phase margin falls as the crossover frequency rises: at 20 Hz it is 47°, an 80 Hz LPF takes 14°, a 40 Hz LPF 27°, and above ~32 Hz there is no margin even without a filter.}}
 
-### Where it fits
+### Place in the system
 
-- **Takes in:** the language of transfer functions and margins (`ctl-theory`); the chirp recording in the log, `SIDD` and `SIDS` (`ap-logs`); spectral estimates (`ctl-signals`); a safe first run in `ap-sitl`.
-- **Hands off:** a model with K, T and τ for computing gains and phase margin instead of trial and error (`ap-tuning`, `bf-pid`); the cost of a filter in degrees of phase (`bf-filters`).
+- **Receives:** the language of transfer functions and margins (`ctl-theory`); the chirp recording in the log, `SIDD` and `SIDS` (`ap-logs`); spectral estimates (`ctl-signals`); a safe first run in `ap-sitl`.
+- **Provides:** a model with K, T and τ for computing gains and phase margin instead of trial and error (`ap-tuning`, `bf-pid`); the cost of a filter in degrees of phase (`bf-filters`).
 - **If you get this wrong:** you set the chirp amplitude too high → the motors saturate → the model describes the nonlinearity, and gains computed from it cause oscillations in flight (`ap-tuning`). You took the setpoint as the "input" instead of the signal at the plant input → you got a response with the controller inside it → the phase margin is computed wrong (`ctl-theory`).
 
 ## practice
@@ -82,7 +82,7 @@ Fitting means minimizing the difference between the complex H and G over the poi
 > - **Expected result:** T and τ estimation error at noise 0.2 and 5 s duration; phase margin for several Kp and with 80 and 40 Hz filters; K, T, τ from the SITL log before and after the filter change; phase shift at 20 Hz
 > - **Pass criteria:** the step 1 code prints `K = 1.00, T = 20 ms, τ = 9.0 ms`; after lowering `INS_GYRO_FILTER` from 20 to 10 Hz the phase near 20 Hz dropped by 40–55°; in full in the self-check at the end
 > - **Typical errors:** `SIDD.Targ` used as input — a "setpoint → output" estimate, take `RATE.ROut`; a shift of about 18° — first-order filter formula instead of second-order; SYSID mode will not engage — `SID_AXIS = 0` or not entered from STABILIZE
-> - **Safety:** no hardware — no physical risk
+> - **Safety:** no hardware, so no physical risk
 
 ### Step 1. Synthetic check
 The identification and fitting code; first on data with a known answer:

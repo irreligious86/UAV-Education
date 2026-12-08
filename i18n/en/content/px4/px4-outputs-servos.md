@@ -201,8 +201,8 @@ While a test is running the other outputs sit at `DIS`; the servo's trim is adde
 
 ### Place in the system
 
-- **Takes in:** the effectiveness matrix from the allocator (`ctl-allocation`); the armed, prearmed, kill, termination flags from commander (`px4-safety-return`); the ESC protocol and eRPM (`f-esc-firmware`); the first pass over the Actuators screen (`px4-setup-scratch`); UART port numbers and enabling the DroneCAN outputs (`px4-hardware-peripherals`); the servo power layout (`bf-servos-pwm`).
-- **Gives out:** pulses and DShot frames to the motors and servos; RPM in `esc_status` for the dynamic notch and the motor failure detector (`px4-control`); payload outputs for missions and the companion; `FAILn` values for flight termination (`px4-safety-return`).
+- **Receives:** the effectiveness matrix from the allocator (`ctl-allocation`); the armed, prearmed, kill, termination flags from commander (`px4-safety-return`); the ESC protocol and eRPM (`f-esc-firmware`); the first pass over the Actuators screen (`px4-setup-scratch`); UART port numbers and enabling the DroneCAN outputs (`px4-hardware-peripherals`); the servo power layout (`bf-servos-pwm`).
+- **Provides:** pulses and DShot frames to the motors and servos; RPM in `esc_status` for the dynamic notch and the motor failure detector (`px4-control`); payload outputs for missions and the companion; `FAILn` values for flight termination (`px4-safety-return`).
 - **If you get it wrong here:** a servo in a DShot group or at 400 Hz means a control surface failure in flight; a wrong `CA_SV_CSn_TRQ_*` sign or an extra `REV` bit means stabilization rocks the plane (`ctl-allocation`); a `DSHOT_MOT_POLn` that does not match the motor means the notch misses and the gyro sees vibration (`px4-control`); an unchecked parachute `FAILn` means termination will not deploy the canopy (`px4-safety-return`). Versions are in the table in `px4-intro`.
 
 ## practice

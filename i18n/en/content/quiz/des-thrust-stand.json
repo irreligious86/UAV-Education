@@ -85,7 +85,7 @@
       "q": "Why does the stand firmware check the current and the timeout every 100 ms on their own schedule rather than in the \"HX711 ready\" branch?",
       "options": [
         "So the INA226 has time to average 16 samples",
-        "So the HX711 does not enter power-down during I²C",
+        "So the HX711 does not enter power-down during I2C",
         "The timer is needed so the ESC gets exactly 50 Hz",
         "If the HX711 drops out, the branch never runs and the throttle is not cut"
       ],

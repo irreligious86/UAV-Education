@@ -80,10 +80,10 @@ RMSE over the check points: √(Σ (Δx² + Δy²)/n) for the horizontal error, 
 
 {{widget:gsd-calc}}
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** the GSD and accuracy requirement; the camera parameters and footprint (`per-geometry`); distance-based triggering in the mission (`ap-missions`); GNSS, RTK or PPK coordinates (`est-gnss`, `nav-rtk`).
-- **Hands off:** the altitude, trigger distance, line spacing and speed limit to the mission; frames with coordinates to OpenDroneMap; a georeferenced orthophoto as a reference map for frame matching (`nav-vtrn`).
+- **Receives:** the GSD and accuracy requirement; the camera parameters and footprint (`per-geometry`); distance-based triggering in the mission (`ap-missions`); GNSS, RTK or PPK coordinates (`est-gnss`, `nav-rtk`).
+- **Provides:** the altitude, trigger distance, line spacing and speed limit to the mission; frames with coordinates to OpenDroneMap; a georeferenced orthophoto as a reference map for frame matching (`nav-vtrn`).
 - **If you get this wrong:** over a hill without terrain following, the height above ground is lower than planned → not enough overlap, holes in the map; you find out only back home, and the fix is in `nav-terrain`. Coordinates taken from `CAM` without shutter feedback (the moment the trigger was sent, not the shutter) → a shift of meters at 10 m/s, the absolute accuracy of the map drops; only the check points reveal it.
 
 ## practice
@@ -95,7 +95,7 @@ RMSE over the check points: √(Σ (Δx² + Δy²)/n) for the horizontal error, 
 > - **Expected result:** orthophoto and DSM; reprojection error, matched points and coverage from the report; the 80 % → 60 % comparison and a one-sentence conclusion; altitude, photo spacing, line spacing and speed; the `CAM` count in the SITL log
 > - **Pass criteria:** theory example (100 m, HFOV 84°, VFOV 62°): footprint 180 × 120 m, photo every 24 m, lines 54 m apart; blur no more than ~0.5 GSD; the `CAM` count matches the calculation up to turns; in full in the self-check at the end
 > - **Typical errors:** holes and “floating” areas — too little overlap or uniform texture; fewer images in the log than files — missed triggers, no feedback; blurred frames on one side of the lines — tailwind and a long exposure
-> - **Safety:** no hardware — no physical risk
+> - **Safety:** no hardware, so no physical risk
 
 ### Step 1. Open dataset
 Download an open image dataset (ODM publishes test datasets on github.com/OpenDroneMap, for example `odm_data_aukerman`). Process it in ODM with the default settings, then with `--orthophoto-resolution` equal to the dataset GSD. Open the orthophoto and the DSM in QGIS. Read the report: the average number of matches, the reprojection error, areas with low overlap.

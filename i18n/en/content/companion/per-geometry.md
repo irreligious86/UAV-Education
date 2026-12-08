@@ -91,10 +91,10 @@ Everything above assumes the attitude is known exactly at the moment of exposure
 
 {{diagram:chart-stereo-error|Stereo depth error grows with the square of the distance: with a 5 cm baseline it already exceeds a meter at 10 m. A wider baseline or a closer target are the only ways to improve it.}}
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** the target pixel (`per-cv`); the attitude at the moment of exposure, `ATTITUDE` or the gimbal angles (`payload-gimbal`); the height above ground (`est-alt-sources`); rotation matrices (`math-linalg-rot`).
-- **Hands off:** a point on the ground in NED and in latitude/longitude to tracking and mapping (`per-tracking`, `per-mapping`); the angles and pose of the marker for `LANDING_TARGET` (`per-landing`).
+- **Receives:** the target pixel (`per-cv`); the attitude at the moment of exposure, `ATTITUDE` or the gimbal angles (`payload-gimbal`); the height above ground (`est-alt-sources`); rotation matrices (`math-linalg-rot`).
+- **Provides:** a point on the ground in NED and in latitude/longitude to tracking and mapping (`per-tracking`, `per-mapping`); the angles and pose of the marker for `LANDING_TARGET` (`per-landing`).
 - **If you get this wrong:** attitude taken 50 ms after the frame at 100°/s → 9 m of error at 100 m; it looks like a "bad detector" but the fix is a timestamp (`per-vision-pipeline`). Barometric altitude instead of height above terrain on a slope → the range scales with an error; you need a rangefinder or a terrain elevation map (`nav-terrain`).
 
 ## practice
@@ -104,8 +104,8 @@ Everything above assumes the attitude is known exactly at the moment of exposure
 > - **Input data:** none; the synthetic chain example is in the text of the second step; in the field — two objects at known coordinates
 > - **Steps:** 1 — bench (a 60 s video, 30 sharp frames, calibration); 2 — calculation (synthetic chain and error budget); 3 — field (shooting the objects from 30–50 m in manual flight)
 > - **Expected result:** K, distortion, RMS and σ(f_x) compared with the datasheet; a table of ground-point offsets for four errors; object coordinates from the frame against the measured ones
-> - **Pass criteria:** RMS < 1 px, σ(f_x) < 1 %, f_x within ~5 % of the datasheet; chain returns 25.0, −8.0 to the mm; 1° roll — about 1 m at 60 m at nadir; real-data error a few metres; in full in the self-check at the end
-> - **Typical errors:** points mirrored about the heading — camera and body frames or the roll sign mixed up; error growing toward the edges — distortion not removed; the point “wanders” in manoeuvres — frame and attitude out of sync; tens of metres — coordinate frame or timing
+> - **Pass criteria:** RMS < 1 px, σ(f_x) < 1 %, f_x within ~5 % of the datasheet; chain returns 25.0, −8.0 to the mm; 1° roll — about 1 m at 60 m at nadir; real-data error a few meters; in full in the self-check at the end
+> - **Typical errors:** points mirrored about the heading — camera and body frames or the roll sign mixed up; error growing toward the edges — distortion not removed; the point “wanders” in manoeuvres — frame and attitude out of sync; tens of meters — coordinate frame or timing
 > - **Safety:** shooting — manual flight, nobody within 15 m (30 m for 7″ and larger) of the flight path; whoever placed the objects steps back before arming
 
 ### Step 1. Calibration

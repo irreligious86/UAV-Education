@@ -53,7 +53,7 @@
       "unit": "s",
       "abs": 0.05,
       "tol": 0.01,
-      "solution": "By second 60 the handler has processed 60000/t samples (t in ms). Sample number N arrived at second N/f, so the current one was taken at second 60000/(f·t), and its age is 60 − 60000/(f·t) s. If f·t ≤ 1000 (processing is faster than arrival), the queue does not build up and the age is ≈ 0. Examples: 50 Hz × 30 ms → 60 − 40 = 20 s; 20 Hz × 100 ms → 60 − 30 = 30 s. The cure: a one-off read of the latest value, or draining the queue."
+      "solution": "By second 60 the handler has processed 60000/t samples (t in ms). Sample number N arrived at second N/f, so the current one was taken at second 60000/(f·t), and its age is 60 − 60000/(f·t) s. If f·t ≤ 1000 (processing is faster than arrival), the queue does not build up and the age is ≈ 0. Examples: 50 Hz × 30 ms → 60 − 40 = 20 s; 20 Hz × 100 ms → 60 − 30 = 30 s. The fix: a one-off read of the latest value, or draining the queue."
     }
   ]
 }

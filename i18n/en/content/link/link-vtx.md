@@ -87,15 +87,15 @@ Analog, Raceband (37 MHz step: R1 5658 … R8 5917), 200 mW. Four aircraft on R1
 
 {{diagram:vtx-four-pilots|Worked example: four analog aircraft on R1/R3/R5/R7 spaced 74 MHz apart; the "free" F2 interferes with R3.}}
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** a UART and a control protocol, SmartAudio, Tramp or MSP (`bf-ports`); the arm and failsafe state for choosing the power (`bf-failsafe`); `vtx` slots from a switch (`bf-adjustments`); the field's table of occupied channels (`ops-field`).
-- **Puts out:** the channel and power into the air, and their values to the OSD (`bf-modes-osd`); the power level, to the video range (`rf-link-budget`); radiation that the GPS module is mounted away from (`bf-gps-setup`).
+- **Receives:** a UART and a control protocol, SmartAudio, Tramp or MSP (`bf-ports`); the arm and failsafe state for choosing the power (`bf-failsafe`); `vtx` slots from a switch (`bf-adjustments`); the field's table of occupied channels (`ops-field`).
+- **Provides:** the channel and power into the air, and their values to the OSD (`bf-modes-osd`); the power level, to the video range (`rf-link-budget`); radiation that the GPS module is mounted away from (`bf-gps-setup`).
 - **If you get this wrong:** the FACTORY table frequencies do not match the VTX's own table → the OSD shows one channel, the transmitter works on another and interferes with a neighbor; sorted out by comparing in MHz and with the field's table (`ops-field`). You carried `set vtx_power = 3` over to a VTX with a different table → that is a different power: overheating on the ground or not enough range (`rf-link-budget`).
 
 ## practice
 > **Lab card**
-> - **Goal:** choose and change a VTX channel by a frequency plan, convert `vtxtable` power levels, pick a channel for a fifth pilot with intermodulation in mind and work out a crashed aircraft's behaviour
+> - **Goal:** choose and change a VTX channel by a frequency plan, convert `vtxtable` power levels, pick a channel for a fifth pilot with intermodulation in mind and work out a crashed aircraft's behavior
 > - **Equipment and software:** a VTX with SmartAudio/Tramp on a UART, Betaflight CLI, goggles; the exercise needs no hardware, only the tables from the theory
 > - **Input data:** `powervalues 14 20 26` and `powerlabels 25 100 400`; R1, R3, R5, R7 taken; candidates R2, R8, A2, A6 and F2 (5760 MHz)
 > - **Steps:** 1 (items 0–6) — the channel change algorithm at the field; 2–3 — change via CLI and check — bench and field; 4 (tasks 1–4) — paper (power, fifth pilot, intermodulation, crashed aircraft)

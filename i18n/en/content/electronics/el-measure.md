@@ -62,7 +62,7 @@ Bandwidth and rise time are related by the rule t_r ≈ 0.35 / BW: a 50 MHz scop
 ### Sampling and aliasing
 A digital instrument and a flight controller do not see the signal continuously; they take samples at a rate f_s. Anything above f_s/2 (the Nyquist frequency) appears in the data at a false frequency f_alias = |f − k·f_s|, where k is the nearest integer to f/f_s. Three places where this bites in practice:
 
-1. **A long scope timebase.** Sample rate = memory depth / (10 divisions × time per division). 10 thousand points of memory at 100 ms/div is 10 kHz: 24 kHz ESC ripple is drawn as 4 kHz (from the lab). The sign: the "ripple frequency" changes when you change the timebase. The cure: a short timebase or peak detect mode.
+1. **A long scope timebase.** Sample rate = memory depth / (10 divisions × time per division). 10 thousand points of memory at 100 ms/div is 10 kHz: 24 kHz ESC ripple is drawn as 4 kHz (from the lab). The sign: the "ripple frequency" changes when you change the timebase. The fix: a short timebase or peak detect mode.
 2. **The flight controller's current sensor.** Betaflight 2025.12.5 polls the current in a 50 Hz task and smooths it with a 1 Hz PT1 filter (`ibat_lpf_period` = 10, in tenths of a second); ArduCopter 4.7.3 reads the battery in a 10 Hz task. ESC ripple at tens of kHz cannot be measured at that sample rate in principle; the flight controller reading is only good for average current and mAh.
 3. **Logs.** A gyro logged at 1 kHz shows a 1010 Hz vibration as 10 Hz. That is why an analog or digital filter below f_s/2 is placed before the sampling (Betaflight: `acc_lpf_hz` 25 Hz before the 100 Hz attitude task).
 
@@ -118,16 +118,16 @@ Records digital levels on many channels and decodes protocols. A cheap 8-channel
 
 {{diagram:measure-tools|Which instrument for which question: values from the multimeter, waveforms from the oscilloscope, protocols from the logic analyzer.}}
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** measurement points: buses and BEC rails (`el-power-design`), UART and I²C lines (`el-peripherals`), the DShot signal (`f-motors-esc`); a hypothesis from the troubleshooting tree (`diag-troubleshooting`).
-- **Puts out:** facts: BEC voltage under load, depth and duration of sag, ripple amplitude, protocol bytes and baud rate, into the branches of the tree (`diag-troubleshooting`); voltage and current calibration factors into the remaining battery estimate (`f-power`).
+- **Receives:** measurement points: buses and BEC rails (`el-power-design`), UART and I2C lines (`el-peripherals`), the DShot signal (`f-motors-esc`); a hypothesis from the troubleshooting tree (`diag-troubleshooting`).
+- **Provides:** facts: BEC voltage under load, depth and duration of sag, ripple amplitude, protocol bytes and baud rate, into the branches of the tree (`diag-troubleshooting`); voltage and current calibration factors into the remaining battery estimate (`f-power`).
 - **If you get this wrong:** current calibrated with the proportion backwards, or with one point on a sensor with an offset → the mAh in the OSD are wrong, and the capacity warning and the mAh failsafe come at the wrong time (`bf-setup-scratch`, `px4-setup-scratch`). Sag hunted with a multimeter (it shows the average) → "the power is fine", yet the flight controller reboots on a throttle punch; you need a scope on the power bus (`el-power-design`). The UART decoder set to 115200 instead of 420000 for CRSF → garbage on screen and the false conclusion "the receiver is faulty" (`link-protocols`).
 
 ## practice
 > **Lab card**
 > - **Goal:** measure sag, BEC ripple and DShot/CRSF frames on your vehicle and calibrate the flight controller voltage and current sensors for Betaflight, ArduPilot and PX4
-> - **Equipment and software:** a multimeter, a DC clamp meter, an oscilloscope, a logic analyser, Python 3 (`calib_lab.py`), a load — resistor bank or a motor test without props; Betaflight, ArduPilot or PX4
+> - **Equipment and software:** a multimeter, a DC clamp meter, an oscilloscope, a logic analyzer, Python 3 (`calib_lab.py`), a load — resistor bank or a motor test without props; Betaflight, ArduPilot or PX4
 > - **Input data:** the wiring diagram; for step 5 — bench measurements in the script: multimeter 24.12 V against 23.71 V on the flight controller, clamp 2, 10 and 25 A, a sensor of 50 mV + 27.5 mV/A
 > - **Steps:** 1 — paper: measurement point map; 2 — hover log or a props-on stand; 3–4 — bench without props: BEC ripple, DShot and CRSF; 5 — calibration calculation by script; 6 — table; then calibration on real hardware without props
 > - **Expected result:** U unloaded and at maximum, dip duration; ripple p-p and frequency with and without the capacitor; a decoded DShot or CRSF frame; new calibration coefficients; a table of point, instrument, value, norm, conclusion

@@ -8,8 +8,7 @@
   "per100": 0.1
  },
  "companion": {
-  "note": "first measurement",
-  "per100": 6.7
+  "per100": 6.5
  },
  "design": {
   "note": "first measurement",
@@ -20,11 +19,10 @@
   "per100": 6.7
  },
  "estimation": {
-  "note": "first measurement",
-  "per100": 6.0
+  "per100": 5.9
  },
  "foundation": {
-  "per100": 0.6
+  "per100": 0.5
  },
  "inav": {
   "note": "first measurement",
@@ -35,19 +33,15 @@
   "per100": 4.2
  },
  "math": {
-  "note": "first measurement",
-  "per100": 5.1
+  "per100": 4.6
  },
  "px4": {
-  "note": "first measurement",
-  "per100": 3.4
+  "per100": 3.3
  },
  "ros2": {
-  "note": "first measurement",
-  "per100": 6.4
+  "per100": 6.2
  },
  "tools": {
-  "note": "first measurement",
-  "per100": 7.4
+  "per100": 6.9
  }
 }

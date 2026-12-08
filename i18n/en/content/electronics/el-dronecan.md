@@ -23,11 +23,11 @@ source_hash: 175e1b234b05
 ---
 
 ## summary
-On a 5" quad everything lives on UART and I²C. On an X8, a VTOL, or any aircraft with wire runs longer than half a meter, that ends in interference, a shortage of ports and "the GPS drops out at full throttle". DroneCAN moves the GPS, compass, current sensor, rangefinders, airspeed and even the ESCs onto one four-wire differential bus. This module is the system level on top of "Connecting peripherals" and "Protocols": the bus physics and how to check it with a multimeter, node IDs and their dynamic allocation (DNA), ArduPilot and PX4 setup, ESCs over CAN and the bus load budget, node firmware updates, and AP_Periph: how to turn an STM32 board into your own node.
+On a 5" quad everything lives on UART and I2C. On an X8, a VTOL, or any aircraft with wire runs longer than half a meter, that ends in interference, a shortage of ports and "the GPS drops out at full throttle". DroneCAN moves the GPS, compass, current sensor, rangefinders, airspeed and even the ESCs onto one four-wire differential bus. This module is the system level on top of "Connecting peripherals" and "Protocols": the bus physics and how to check it with a multimeter, node IDs and their dynamic allocation (DNA), ArduPilot and PX4 setup, ESCs over CAN and the bus load budget, node firmware updates, and AP_Periph: how to turn an STM32 board into your own node.
 
 ## theory
 ### Why a bus when you have UART
-- **Noise immunity.** CAN is a differential pair: interference couples equally into both wires, and the receiver looks at the difference. A meter of wire next to the X8 power bus is normal for CAN and guaranteed errors for I²C.
+- **Noise immunity.** CAN is a differential pair: interference couples equally into both wires, and the receiver looks at the difference. A meter of wire next to the X8 power bus is normal for CAN and guaranteed errors for I2C.
 - **One port, many devices.** GPS, compass, current sensor, rangefinder, airspeed and 8 ESCs on one bus, through a splitter.
 - **Telemetry and diagnostics for free.** Every node reports on itself (`NodeStatus`: health, mode, uptime), and node firmware can be updated from the ground station.
 - **Redundancy.** Two CAN ports on the flight controller are two independent buses; critical nodes are duplicated.
@@ -44,9 +44,9 @@ The price: more expensive peripherals, slightly more complex setup, and the bus 
 ### DroneCAN on top of CAN
 DroneCAN (formerly UAVCAN v0) defines **what** travels in the frames: the 29-bit frame identifier carries the priority, the message type and the source node ID; long messages are split across several frames. The node ID is 1…127 (the specification reserves 126 and 127 for debugging tools, so dynamic allocation hands out no more than 125); the flight controller is usually 10 in ArduPilot (`CAN_D1_UC_NODE`) and 1 in PX4 (`UAVCAN_NODE_ID`).
 
-**DNA (dynamic node allocation)**: a new node without an ID requests one from the server, and the flight controller hands out a free ID and remembers it against the node's unique ID. That is why peripherals "just plug in and work". It breaks when nodes are moved between aircraft or settings are copied: two nodes with the same stored ID are a conflict. The cure is clearing the DNA database on the flight controller or a fixed ID on the node.
+**DNA (dynamic node allocation)**: a new node without an ID requests one from the server, and the flight controller hands out a free ID and remembers it against the node's unique ID. That is why peripherals "just plug in and work". It breaks when nodes are moved between aircraft or settings are copied: two nodes with the same stored ID are a conflict. The fix is clearing the DNA database on the flight controller or a fixed ID on the node.
 
-{{diagram:dronecan-dna-flow|The node ID is bound to the node's unique ID in the flight controller's database: a moved or copied node produces a duplicate ID and "Duplicate Node"; the cure is clearing the database with bit 0 of CAN_D1_UC_OPTION or a fixed ID.}}
+{{diagram:dronecan-dna-flow|The node ID is bound to the node's unique ID in the flight controller's database: a moved or copied node produces a duplicate ID and "Duplicate Node"; the fix is clearing the database with bit 0 of CAN_D1_UC_OPTION or a fixed ID.}}
 
 Cyphal (UAVCAN v1) is the next, incompatible version of the protocol; ArduPilot and most peripherals use DroneCAN, and PX4 supports both. When buying peripherals, check that they speak DroneCAN.
 
@@ -86,15 +86,15 @@ AP_Periph is ArduPilot firmware that turns an STM32 board (your own or an off-th
 
 {{diagram:dronecan-bus|DroneCAN on an aircraft: a linear bus with 120 Ω terminators at the ends; the flight controller allocates node IDs (DNA), with GPS, current sensor and ESCs on one pair of wires.}}
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** 5 V from the flight controller, current-limited (`el-power-design`); the connector, pinout and general connection rules (`el-peripherals`); motor commands if the ESCs are on the bus (`f-motors-esc`).
-- **Puts out:** GPS position and the compass field to state estimation (`est-gnss`); battery current and voltage to the battery failsafe (`ap-safety-fs`); range to the altitude sources (`est-alt-sources`); a second bus to redundancy (`el-redundancy`).
-- **If you get this wrong:** one or three terminators on the bus (120 or 40 Ω instead of ~60) → frames are lost, the GPS and compass drop out, and the EKF is left without a position (`nav-resilience`). Nodes moved between aircraft → two nodes with the same stored ID, and the sensor is not visible; the cure is clearing the DNA database, and before flight ArduPilot catches it with the pre-arm message "Duplicate Node" (the pre-arm mechanism is in `ap-safety-fs`).
+- **Receives:** 5 V from the flight controller, current-limited (`el-power-design`); the connector, pinout and general connection rules (`el-peripherals`); motor commands if the ESCs are on the bus (`f-motors-esc`).
+- **Provides:** GPS position and the compass field to state estimation (`est-gnss`); battery current and voltage to the battery failsafe (`ap-safety-fs`); range to the altitude sources (`est-alt-sources`); a second bus to redundancy (`el-redundancy`).
+- **If you get this wrong:** one or three terminators on the bus (120 or 40 Ω instead of ~60) → frames are lost, the GPS and compass drop out, and the EKF is left without a position (`nav-resilience`). Nodes moved between aircraft → two nodes with the same stored ID, and the sensor is not visible; the fix is clearing the DNA database, and before flight ArduPilot catches it with the pre-arm message "Duplicate Node" (the pre-arm mechanism is in `ap-safety-fs`).
 
 ## practice
 > **Lab card**
-> - **Goal:** assemble a DroneCAN bus, check it with a multimeter, set up the nodes in ArduPilot or PX4, measure bus load and practise recovery from a node ID conflict
+> - **Goal:** assemble a DroneCAN bus, check it with a multimeter, set up the nodes in ArduPilot or PX4, measure bus load and practice recovery from a node ID conflict
 > - **Equipment and software:** a flight controller, a splitter, a DroneCAN GPS/compass and current sensor (or any two nodes), a multimeter, Mission Planner, DroneCAN GUI Tool (SLCAN or a USB-CAN adapter); ArduPilot or PX4
 > - **Input data:** none; the parameters `CAN_P1_DRIVER = 1`, `CAN_D1_PROTOCOL = 1`, `GPS1_TYPE = 9` (PX4: `UAVCAN_ENABLE` = 2) are in the text of step 2
 > - **Steps:** 1 — unpowered bench, multimeter; 2–4 — bench without props: nodes and parameters, bus monitor, node ID conflict and recovery; 5 — optional, node firmware update on the bench
@@ -148,7 +148,7 @@ Self-check: the lab is done when the bus has been checked with a multimeter (55�
 - PX4 — DroneCAN (docs in the v1.18.0 tree) | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/docs/en/dronecan/index.md | primary | A
 
 ## checklist
-- I can explain when DroneCAN is better than UART/I²C
+- I can explain when DroneCAN is better than UART/I2C
 - I check the bus with a multimeter: 60 Ω between H and L with the power off
 - I know the Dronecode connector and the "line" topology
 - I understand node IDs and DNA and can resolve an ID conflict

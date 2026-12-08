@@ -23,7 +23,7 @@ source_hash: 5ed059bbcf27
 ---
 
 ## summary
-Burning a flight controller port is easier than it looks: 5 V on a 3.3 V pin, swapped TX/RX with power from two sources, I2C without pull-ups, CAN without a terminator. This module is a practical procedure for connecting any device: identify the interface and levels → find the port and its power → check with a multimeter before power-up → configure the protocol in the firmware → confirm the data with an analyzer. The theory gives you the numbers to decide in advance: the I²C pull-up resistance window for the bus capacitance, address conflicts, UART load from a GPS stream, the resistance of a correctly terminated CAN bus, and a summary table of which parameter enables a device in Betaflight, ArduPilot and PX4. The lab starts with a bus calculation (a script), then GPS+compass, a rangefinder, ESC telemetry and a DroneCAN node on hardware.
+Burning a flight controller port is easier than it looks: 5 V on a 3.3 V pin, swapped TX/RX with power from two sources, I2C without pull-ups, CAN without a terminator. This module is a practical procedure for connecting any device: identify the interface and levels → find the port and its power → check with a multimeter before power-up → configure the protocol in the firmware → confirm the data with an analyzer. The theory gives you the numbers to decide in advance: the I2C pull-up resistance window for the bus capacitance, address conflicts, UART load from a GPS stream, the resistance of a correctly terminated CAN bus, and a summary table of which parameter enables a device in Betaflight, ArduPilot and PX4. The lab starts with a bus calculation (a script), then GPS+compass, a rangefinder, ESC telemetry and a DroneCAN node on hardware.
 
 ## theory
 ### Three buses and their character
@@ -55,13 +55,13 @@ Burning a flight controller port is easier than it looks: 5 V on a 3.3 V pin, sw
 
 {{diagram:i2c-transaction|An I2C transaction bit by bit: exactly what the logic analyzer shows when "the sensor is not found".}}
 
-**Why exactly 2.2–4.7 kΩ.** I²C lines are open-drain: a device only pulls the line to ground, and a resistor pulls it up, charging the bus capacitance Cb (the wires plus the inputs of all devices). That gives two limits (TI SLVA689, based on the I²C specification). The lower one: an open-drain output must pull the line below 0.4 V while sinking 3 mA, so Rp ≥ (3.3 − 0.4) / 3 mA = 967 Ω. The upper one: the edge from 30 to 70 % of the voltage takes t = 0.8473·Rp·Cb and must not exceed 1000 ns in 100 kHz mode and 300 ns in 400 kHz mode, so Rp ≤ t_r / (0.8473·Cb). At 100 pF the window for 400 kHz is 0.97–3.54 kΩ: a single 4.7 kΩ pull-up is already too weak (a 398 ns edge), while 4.7 kΩ on the FC in parallel with 4.7 kΩ on the GPS gives 2.35 kΩ and a 199 ns edge, which fits. At 200 pF the window narrows to 0.97–1.77 kΩ, and at 400 pF there is no solution for 400 kHz at all, only 100 kHz. A third board with a 2.2 kΩ pull-up brings the total down to 1.14 kΩ, still above the limit; a fourth one goes below 967 Ω, and a logic zero stops being a zero.
+**Why exactly 2.2–4.7 kΩ.** I2C lines are open-drain: a device only pulls the line to ground, and a resistor pulls it up, charging the bus capacitance Cb (the wires plus the inputs of all devices). That gives two limits (TI SLVA689, based on the I2C specification). The lower one: an open-drain output must pull the line below 0.4 V while sinking 3 mA, so Rp ≥ (3.3 − 0.4) / 3 mA = 967 Ω. The upper one: the edge from 30 to 70 % of the voltage takes t = 0.8473·Rp·Cb and must not exceed 1000 ns in 100 kHz mode and 300 ns in 400 kHz mode, so Rp ≤ t_r / (0.8473·Cb). At 100 pF the window for 400 kHz is 0.97–3.54 kΩ: a single 4.7 kΩ pull-up is already too weak (a 398 ns edge), while 4.7 kΩ on the FC in parallel with 4.7 kΩ on the GPS gives 2.35 kΩ and a 199 ns edge, which fits. At 200 pF the window narrows to 0.97–1.77 kΩ, and at 400 pF there is no solution for 400 kHz at all, only 100 kHz. A third board with a 2.2 kΩ pull-up brings the total down to 1.14 kΩ, still above the limit; a fourth one goes below 967 Ω, and a logic zero stops being a zero.
 
 {{diagram:chart-i2c-pullup-window|The pull-up must lie between the red line (0.97 kΩ) and the curve for the mode: at 100 pF a single 4.7 kΩ is too weak for 400 kHz, while two in parallel (2.35 kΩ) are inside the window.}}
 
 Betaflight sets `i2cN_clockspeed_khz` = 800 by default (range 100–1300, `common_defaults_post.h`). That is above Fast-mode at 400 kHz, and for that frequency the specification requires an edge no longer than 120 ns (Fast-mode Plus). On the board it works, but on an external bus to a GPS with a compass the 199 ns edge from the example above no longer fits. The conclusion from the calculation: for an external compass set `i2cN_clockspeed_khz = 400`, and 100 with a long or unreliable cable. ArduPilot and PX4 set the external bus clocks in the board definition, and there is no parameter; the remedies there are a shorter wire, stronger pull-ups, or moving to DroneCAN.
 
-**Address conflicts.** The IST8310 can be set to 0x0D, the same address as the QMC5883L; the MS5611 and BMP280 share 0x76/0x77. On one bus such pairs produce garbage or a "floating" sensor. The cure is selecting the address with a pin (if it is brought out), splitting them across different I²C buses, or moving one of the sensors to CAN.
+**Address conflicts.** The IST8310 can be set to 0x0D, the same address as the QMC5883L; the MS5611 and BMP280 share 0x76/0x77. On one bus such pairs produce garbage or a "floating" sensor. The fix is selecting the address with a pin (if it is brought out), splitting them across different I2C buses, or moving one of the sensors to CAN.
 
 ### SPI: details
 SPI is four wires and a separate CS for each device, with no addresses and no pull-ups, at clocks from a few to tens of MHz. That is why it is rarely brought out: at 10–20 MHz a 10 cm wire is already a transmission line with ringing and pickup. On a flight controller, SPI carries the gyro, the OSD chip, the blackbox flash, sometimes the barometer; outside, at most a PMW3901 or PAA3905 optical flow module right next to the board (PX4 `SENS_EN_PMW3901`, `SENS_EN_PAA3905`, if the board brings out the bus). An SPI fault on the board is a reason to replace the board, not to tweak parameters.
@@ -77,13 +77,13 @@ Checking the termination with a multimeter on an unpowered bus between CAN_H and
 | Device | Betaflight 2025.12.5 | ArduPilot 4.7.3 | PX4 1.18.0 |
 |---|---|---|---|
 | GPS (UART) | `serial <n> 2 …` (GPS function = 2), `gps_provider = UBLOX`, `gps_auto_config` (on), `gps_auto_baud` (off by default) | `SERIALn_PROTOCOL = 5`, `GPS1_TYPE = 1` (auto) or 2 (u-blox); before 4.6: `GPS_TYPE` | `GPS_1_CONFIG` (default GPS1), `GPS_1_PROTOCOL = 1` (u-blox), `SER_GPS1_BAUD = 0` (auto) |
-| Compass (I²C) | `mag_hardware` (AUTO, QMC5883, IST8310…), `mag_bustype`, `mag_i2c_device`, `mag_i2c_address`, `mag_align_*` | auto-probe; `COMPASS_EXTERNAL`, `COMPASS_ORIENT`, `COMPASS_DISBLMSK` | auto-probe with `SENS_EXT_I2C_PRB = 1` (default), rotation `CAL_MAGn_ROT` |
+| Compass (I2C) | `mag_hardware` (AUTO, QMC5883, IST8310…), `mag_bustype`, `mag_i2c_device`, `mag_i2c_address`, `mag_align_*` | auto-probe; `COMPASS_EXTERNAL`, `COMPASS_ORIENT`, `COMPASS_DISBLMSK` | auto-probe with `SENS_EXT_I2C_PRB = 1` (default), rotation `CAL_MAGn_ROT` |
 | Barometer | `baro_hardware`, `baro_bustype`, `baro_i2c_device`, `baro_i2c_address` | auto-probe | auto-probe |
-| Rangefinder | `rangefinder_hardware` (TFMINI, TF02 on a port with function 32768; MTF01/MTF02 over MSP) | `RNGFND1_TYPE` (20 TFmini serial, 25 TFmini I²C, 24 DroneCAN), `SERIALn_PROTOCOL = 9`, `RNGFND1_ADDR` | `SENS_TFMINI_CFG` (port), `SENS_EN_LL40LS`, `UAVCAN_SUB_RNG` |
+| Rangefinder | `rangefinder_hardware` (TFMINI, TF02 on a port with function 32768; MTF01/MTF02 over MSP) | `RNGFND1_TYPE` (20 TFmini serial, 25 TFmini I2C, 24 DroneCAN), `SERIALn_PROTOCOL = 9`, `RNGFND1_ADDR` | `SENS_TFMINI_CFG` (port), `SENS_EN_LL40LS`, `UAVCAN_SUB_RNG` |
 | Optical flow | `opticalflow_hardware = MT` (over MSP) | `FLOW_TYPE` (1 PX4Flow, 5 MAVLink, 6 DroneCAN, 7 MSP) | `SENS_EN_PMW3901`, `SENS_EN_PAA3905`, `UAVCAN_SUB_FLOW`, `SENS_FLOW_ROT` |
 | Airspeed | none | `ARSPD_TYPE` (1 MS4525, 8 DroneCAN), `ARSPD_BUS` (default 1) | `SENS_EN_MS4525DO`, `SENS_EN_SDP3X`, `SENS_EN_MS5525DS`, `UAVCAN_SUB_ASPD` |
 | ESC telemetry | `serial <n> 1024` (ESC_SENSOR function), `feature ESC_SENSOR` | `SERIALn_PROTOCOL = 16` | `DSHOT_TEL_CFG` (DShot telemetry port) or DroneCAN ESCs (`UAVCAN_ENABLE = 3`) |
-| I²C bus | `i2cN_clockspeed_khz` (800, 100–1300), `i2cN_pullup` | in the board definition | in the board definition |
+| I2C bus | `i2cN_clockspeed_khz` (800, 100–1300), `i2cN_pullup` | in the board definition | in the board definition |
 | CAN bus | none | `CAN_P1_DRIVER`, `CAN_P1_BITRATE` (1000000), `CAN_D1_PROTOCOL` (1), `CAN_D1_UC_NODE` (10) | `UAVCAN_ENABLE` (0), `UAVCAN_NODE_ID` (1), `UAVCAN_BITRATE` (1000000) |
 
 {{lesson:px4-hardware-peripherals|The Pixhawk 6X port map on PX4 and the "one port, one driver" rule, with a reboot and a driver check in the console.}}
@@ -99,25 +99,25 @@ Checking the termination with a multimeter on an unpowered bus between CAN_H and
 
 {{diagram:periph-connect-flow|The multimeter and the smoke stopper come before the firmware; if there is no data, the next step is the analyzer on the line: are there bytes, what baud rate, is it inverted.}}
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** the BEC current limit and the 5 and 9 V pads (`el-power-design`, `f-fc-sensors`); free UARTs and their inverters (`bf-ports`); the device's protocol and baud rate (`link-protocols`).
-- **Puts out:** GPS and compass data to state estimation (`est-gnss`); the rangefinder to the altitude sources (`est-alt-sources`); CAN nodes to the bus system level (`el-dronecan`); unclear cases to the analyzer (`el-measure`).
-- **If you get this wrong:** a Raspberry Pi or air unit powered from a flight controller pad → the BEC is overloaded and the flight controller reboots in flight (tree 6 in `diag-troubleshooting`). A compass on I²C over a 50 cm wire next to the power bus → bus errors, the compass data drops out; the cure is interference protection or moving to CAN (`el-emi`, `el-dronecan`). An external compass at the Betaflight default of 800 kHz → by the calculation the edges do not fit in 120 ns, the compass can drop out, and the navigation modes fail (`est-gnss`).
+- **Receives:** the BEC current limit and the 5 and 9 V pads (`el-power-design`, `f-fc-sensors`); free UARTs and their inverters (`bf-ports`); the device's protocol and baud rate (`link-protocols`).
+- **Provides:** GPS and compass data to state estimation (`est-gnss`); the rangefinder to the altitude sources (`est-alt-sources`); CAN nodes to the bus system level (`el-dronecan`); unclear cases to the analyzer (`el-measure`).
+- **If you get this wrong:** a Raspberry Pi or air unit powered from a flight controller pad → the BEC is overloaded and the flight controller reboots in flight (tree 6 in `diag-troubleshooting`). A compass on I2C over a 50 cm wire next to the power bus → bus errors, the compass data drops out; the fix is interference protection or moving to CAN (`el-emi`, `el-dronecan`). An external compass at the Betaflight default of 800 kHz → by the calculation the edges do not fit in 120 ns, the compass can drop out, and the navigation modes fail (`est-gnss`).
 
 ## practice
 > **Lab card**
-> - **Goal:** calculate the I²C, UART and CAN buses before soldering, connect a GPS with compass, ESC telemetry and one more device, and confirm the link with an analyser frame
-> - **Equipment and software:** Python 3 (`periph_lab.py`), a multimeter, a logic analyser, an oscilloscope if available, a smoke stopper; GPS with compass, ESCs with telemetry, a rangefinder or another UART/I2C device, an optional DroneCAN node; Betaflight, ArduPilot or PX4
-> - **Input data:** none; the step 0 script and its output are in the text; the pull-ups, I²C clock, GPS baud and CAN resistance of your build
-> - **Steps:** 0 — bus calculation by script; 1–3 — bench without props: GPS and compass, ESC telemetry, rangefinder; 4 — analyser frame; 5 — DroneCAN node (if any); then acceptance on real hardware
-> - **Expected result:** notes "in window / out of window" for your build; devices visible in the firmware; multimeter values before power-up; an analyser screenshot labelled byte by byte
+> - **Goal:** calculate the I2C, UART and CAN buses before soldering, connect a GPS with compass, ESC telemetry and one more device, and confirm the link with an analyzer frame
+> - **Equipment and software:** Python 3 (`periph_lab.py`), a multimeter, a logic analyzer, an oscilloscope if available, a smoke stopper; GPS with compass, ESCs with telemetry, a rangefinder or another UART/I2C device, an optional DroneCAN node; Betaflight, ArduPilot or PX4
+> - **Input data:** none; the step 0 script and its output are in the text; the pull-ups, I2C clock, GPS baud and CAN resistance of your build
+> - **Steps:** 0 — bus calculation by script; 1–3 — bench without props: GPS and compass, ESC telemetry, rangefinder; 4 — analyzer frame; 5 — DroneCAN node (if any); then acceptance on real hardware
+> - **Expected result:** notes "in window / out of window" for your build; devices visible in the firmware; multimeter values before power-up; an analyzer screenshot labeled byte by byte
 > - **Pass criteria:** Rp_min = 967 Ω, 400 kHz window at 100 pF up to 3.54 kΩ, 104.2 % for 9600 baud at 10 Hz, 60 Ω for two terminators; the frame starts with `B5 62` or an address with ACK; in full in the self-check at the end
 > - **Typical errors:** Rp_max a thousand times too large — capacitance in nanofarads; UART load 83 % instead of 104 % — 8 bits per byte instead of 10; GPS at 9600 baud loses updates; address conflict 0x0D or 0x76/0x77
 > - **Safety:** all connections without props and through a smoke stopper; cut power at once if current is 2 times above expected, voltage is off by more than 10 %, a connector or regulator heats up, or CAN_H to CAN_L is not 60 Ω
 
 ### Step 0. Bus calculation before soldering
-The script checks four decisions from the theory: the I²C pull-up window for the bus capacitance, overlapping sensor addresses, UART load from a UBX-NAV-PVT stream, and the CAN bus resistance. It runs on any computer with Python 3; save it as `periph_lab.py`:
+The script checks four decisions from the theory: the I2C pull-up window for the bus capacitance, overlapping sensor addresses, UART load from a UBX-NAV-PVT stream, and the CAN bus resistance. It runs on any computer with Python 3; save it as `periph_lab.py`:
 ```python
 """Peripheral bus checks: I2C pull-up window, address conflicts, UART load of a GPS, CAN termination."""
 import itertools
@@ -215,7 +215,7 @@ The shared telemetry wire from all ESCs → RX of a free UART. Betaflight: Ports
 Following the protocol from the theory and the row of the reference table; check in the firmware (ArduPilot `RNGFND1_TYPE`, PX4 `SENS_TFMINI_CFG` and `listener distance_sensor`, Betaflight/INAV the sensors tab).
 
 ### Step 4. Analyzer
-Capture one frame: UBX from the GPS (header `B5 62`), a byte of ESC telemetry, or a compass I2C transaction with the address and ACK. If you have a scope, also look at the SCL edge on I²C: from 30 to 70 % of the voltage (as in the step 0 calculation) it must fit within 300 ns for 400 kHz. Measure it with a scope or an analog analyzer channel sampling at 100 MHz or more; a digital channel will not show the edge.
+Capture one frame: UBX from the GPS (header `B5 62`), a byte of ESC telemetry, or a compass I2C transaction with the address and ACK. If you have a scope, also look at the SCL edge on I2C: from 30 to 70 % of the voltage (as in the step 0 calculation) it must fit within 300 ns for 400 kHz. Measure it with a scope or an analog analyzer channel sampling at 100 MHz or more; a digital channel will not show the edge.
 
 ### Step 5. A DroneCAN node (if you have one)
 With the bus unpowered: 60 Ω between CAN_H and CAN_L. ArduPilot: `CAN_P1_DRIVER = 1`, `CAN_D1_PROTOCOL = 1`, reboot, `GPS1_TYPE = 9` for a GPS on CAN. PX4: `UAVCAN_ENABLE = 2`, reboot. Check: in ArduPilot the node is visible in the Mission Planner DroneCAN inspector, in PX4 with `uavcan status` in the console.
@@ -225,11 +225,11 @@ All connections are made without propellers and through a smoke stopper. Abort (
 
 ### What you should get and what to record
 - **Before power-up:** with the multimeter: 5 V at the device connector, a common ground, TX and RX not swapped (the TX of one goes to the RX of the other). 3.3 V and 5 V levels not mixed: a 5 V TX into a 3.3 V RX without level shifting is the road to a burned port.
-- **GPS:** the satellite count rises in the firmware and a fix appears. A compass on I²C is found automatically. If not, a bus scanner shows the address: for example, 0x0D (a QMC5883L or an IST8310 at that address), 0x0E (IST8310), 0x1E (HMC5883L).
+- **GPS:** the satellite count rises in the firmware and a fix appears. A compass on I2C is found automatically. If not, a bus scanner shows the address: for example, 0x0D (a QMC5883L or an IST8310 at that address), 0x0E (IST8310), 0x1E (HMC5883L).
 - **ESC telemetry:** on the Motors tab (Betaflight), without props, you see the RPM and temperature of each ESC. If one is missing, the telemetry wire from that ESC did not make it.
-- **A frame on the analyzer:** UBX starts with `B5 62`, then class, ID and length. An I²C transaction is the address, the read or write bit, and the ACK from the device. Label the bytes on the analyzer screenshot and put it in the build logbook.
+- **A frame on the analyzer:** UBX starts with `B5 62`, then class, ID and length. An I2C transaction is the address, the read or write bit, and the ACK from the device. Label the bytes on the analyzer screenshot and put it in the build logbook.
 
-Self-check: the lab is done when (calculation) your run of step 0 gave Rp_min = 967 Ω, a 400 kHz window at 100 pF up to 3.54 kΩ, 2350 Ω for two 4.7 kΩ in parallel, the 0x0D and 0x76/0x77 overlaps, 104.2 % for 9600 baud at 10 Hz and 60 Ω for two terminators, and your notes record the pull-ups, the I²C clock, the GPS baud rate and the CAN resistance of your build with the verdict "inside / outside the window"; (hardware) a UART device, an I²C device and ESC telemetry are connected and visible in the firmware (GPS: NSats ≥ 6 outdoors; the compass heading changes when you turn it; the Motors tab shows the RPM and temperature of each ESC without props), the levels and power were checked with a multimeter before power-up and the values recorded (5 V at the device connector, no short from 5 V or 3.3 V to GND), and one protocol frame was captured with the analyzer and labeled byte by byte so that the expected start is recognizable: `B5 62` for UBX, or a compass address from the list above with an ACK for I²C.
+Self-check: the lab is done when (calculation) your run of step 0 gave Rp_min = 967 Ω, a 400 kHz window at 100 pF up to 3.54 kΩ, 2350 Ω for two 4.7 kΩ in parallel, the 0x0D and 0x76/0x77 overlaps, 104.2 % for 9600 baud at 10 Hz and 60 Ω for two terminators, and your notes record the pull-ups, the I2C clock, the GPS baud rate and the CAN resistance of your build with the verdict "inside / outside the window"; (hardware) a UART device, an I2C device and ESC telemetry are connected and visible in the firmware (GPS: NSats ≥ 6 outdoors; the compass heading changes when you turn it; the Motors tab shows the RPM and temperature of each ESC without props), the levels and power were checked with a multimeter before power-up and the values recorded (5 V at the device connector, no short from 5 V or 3.3 V to GND), and one protocol frame was captured with the analyzer and labeled byte by byte so that the expected start is recognizable: `B5 62` for UBX, or a compass address from the list above with an ACK for I2C.
 
 **Reference answer for self-check.** The correct calculation result: a 0.97–3.54 kΩ window at 100 pF and 400 kHz, the 2.35 kΩ total inside it, a single 4.7 kΩ outside it. Typical wrong results: (1) Rp_max came out a thousand times too large: the capacitance was entered in nanofarads instead of picofarads; (2) the UART load came out as 83 % instead of 104 % at 9600 baud: 8 bits per byte were counted instead of 10; (3) a "window" appeared with 0.5 kΩ pull-ups: the lower limit of 967 Ω for 3 mA was forgotten; (4) 120 Ω was measured on CAN and taken as normal: one terminator is missing.
 
@@ -243,7 +243,7 @@ Self-check: the lab is done when (calculation) your run of step 0 gave Rp_min = 
   - What the log shows: the SCL edge (30→70 %) on a scope is longer than 300 ns at 400 kHz.
 - **Symptom:** the compass is found, but the heading jumps or it reports a different sensor
   - Possible cause: an address conflict: an IST8310 at 0x0D next to a QMC5883L, two barometers at 0x76/0x77.
-  - What to do: a bus scanner; change the address with a pin, split them across different I²C buses, or move a sensor to CAN.
+  - What to do: a bus scanner; change the address with a pin, split them across different I2C buses, or move a sensor to CAN.
 - **Symptom:** a GPS at 9600 baud loses updates or the fix "jitters"
   - Possible cause: the line is overloaded: NAV-PVT at 10 Hz is 104 % of 9600 baud.
   - What to do: 115200/230400 and auto-configuration in the firmware (Betaflight: `gps_auto_config` by default, enable `gps_auto_baud`; ArduPilot/PX4 by default).
@@ -271,7 +271,7 @@ Self-check: the lab is done when (calculation) your run of step 0 gave Rp_min = 
 
 ## checklist
 - I know the levels, power and pitfalls of each bus
-- I calculate the I²C pull-up window for the bus capacitance and check the total of parallel pull-ups
+- I calculate the I2C pull-up window for the bus capacitance and check the total of parallel pull-ups
 - I check the sensor set for address conflicts before building
 - I calculate the UART load from a device's stream
 - I always follow the connection procedure in the same order, with a multimeter before power-up; 60 Ω on CAN

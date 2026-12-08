@@ -127,10 +127,10 @@ Where the numbers come from. Wire resistance R = ρ·L / A, with copper ρ = 1.7
 | Capacitor energy | ½CU² | 1040 µF, 25.2 V: 0.33 J |
 | Precharge | τ = R·C, done in 5τ | 10 Ω: 10.4 ms, 52 ms |
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** the battery voltage and internal resistance (`f-power`, `el-battery-packs`); the motors' peak current (`f-motors-esc`); the load currents on the 5 and 9–12 V branches (`el-peripherals`).
-- **Puts out:** stable 5 and 9–12 V to the flight controller, receiver, GPS and video; a power bus with a capacitor to the ESCs; wire gauges and connectors to the build (`el-wiring`); a circuit with fuses to redundancy (`el-redundancy`).
+- **Receives:** the battery voltage and internal resistance (`f-power`, `el-battery-packs`); the motors' peak current (`f-motors-esc`); the load currents on the 5 and 9–12 V branches (`el-peripherals`).
+- **Provides:** stable 5 and 9–12 V to the flight controller, receiver, GPS and video; a power bus with a capacitor to the ESCs; wire gauges and connectors to the build (`el-wiring`); a circuit with fuses to redundancy (`el-redundancy`).
 - **If you get this wrong:** no low-ESR capacitor on the power bus, or a 35 V one on 6S → spikes get into the gyro (noise in the log that is mistaken for a filter problem, `bf-filters`) and into the video (lines). Sag drops the BEC input below its threshold → the flight controller reboots in the air (trees 3 and 6 in `diag-troubleshooting`). A poor buck next to the receiver → LQ drops (`el-emi`).
 
 ## practice

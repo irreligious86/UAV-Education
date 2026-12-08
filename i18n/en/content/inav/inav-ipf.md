@@ -87,7 +87,7 @@ Table 5 lists the operations:
 | 13 | STICKY | A sets the latch, B resets it |
 | 14–17, 40, 43, 44 | `+`, `−`, `×`, `÷`, modulo, MIN, MAX | the result is a number; division by 0 returns A |
 | 18–20 | Set / Increase / Decrease GVAR | A: the GVAR **number** as a value (type 0), B: a number |
-| 21 | Set IO Port | an I²C IO expander pin 0–7, value 0/1 |
+| 21 | Set IO Port | an I2C IO expander pin 0–7, value 0/1 |
 | 22 | Override Arming Safety | bypasses **all** arming checks, including throttle |
 | 23, 29 | Override Throttle Scale (%), Override Throttle (µs) | B is not needed |
 | 24, 26–28 | Swap Roll & Yaw, Invert Roll/Pitch/Yaw | no operands, in effect while the rule is true |

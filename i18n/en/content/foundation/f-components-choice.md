@@ -103,7 +103,7 @@ The calculator below computes T/W, hover current and flight time from your numbe
 > - **Expected result:** an 8–12 row requirements table, a specification with mass, price and data source, a calculation of T/W, hover throttle, current and time, a table of two alternatives with weighted criteria
 > - **Pass criteria:** worked calculation reproduced (T/W 3.43, ≈ 10.5 A, ≈ 18 min; with 400 g load, 2.67, 13.3 A, ≈ 14.5 min); wire and hardware mass added (5–10 %); T/W ≥ 2; 4–6 weighted criteria; in full in the self-check at the end
 > - **Typical errors:** a requirement without a number (“flies a long time”); mass without wires, connectors and hardware is understated; T/W 3 on paper but hover above 60 % throttle means the thrust table is for another voltage or prop, or the real mass is higher
-> - **Safety:** no hardware, no physical risk
+> - **Safety:** no hardware, so no physical risk
 
 {{widget:tw-calc}}
 

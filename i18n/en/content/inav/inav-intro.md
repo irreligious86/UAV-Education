@@ -85,7 +85,7 @@ The procedure: `status` → flag names → look the flag up in the full table of
 | `AIRMODE` | airmode always on, without the AIR MODE mode | enabled by default |
 | `REVERSIBLE_MOTORS` | reversible motors (3D, boats, rovers) | only with ESCs that support reverse |
 | `RSSI_ADC` | RSSI from an analog input | old receivers with an RSSI output |
-| `DASHBOARD` | a small I²C OLED display | rarely |
+| `DASHBOARD` | a small I2C OLED display | rarely |
 | `FW_LAUNCH` | fixed-wing autolaunch without the NAV LAUNCH switch | `inav-wing` |
 | `FW_AUTOTRIM` | continuous servo autotrim in flight; the SERVO AUTOTRIM mode then disappears from the list | `inav-wing` |
 | `RPM_FILTERS`, `SUPEREXPO`, `VTX`, `TRANSPONDER` | nothing: in 9.1.0 the code does not read these bits (the `RPM_FILTERS` bit is additionally cleared at boot) | the RPM filter is enabled by `rpm_gyro_filter_enabled` and an ESC telemetry port (`inav-mc-tuning`), the VTX by a port with the VTX function |
@@ -169,7 +169,7 @@ Unchanged between 8.0.1 and 9.1.0 are all the settings the course names in the o
 > - **Equipment and software:** a flight controller with INAV and the right target, a compass, GPS on a UART, OSD; Configurator 9.1 (Mixer, Ports, GPS tabs); a phone compass
 > - **Input data:** none; the modes and parameters (`platform_type`, `align_mag`, `failsafe_procedure`, `nav_rth_altitude`) are set along the way
 > - **Steps:** 1–3: bench without props (flashing and mixer, sensor calibration, modes on switches); 3b: estimator check on the ground without props; 4: field (ANGLE, ALTHOLD, POSHOLD, RTH)
-> - **Expected result:** checked motor and servo directions; the step 3b table (heading, distance to home, altitude, satellites); notes on behaviour in POSHOLD and RTH
+> - **Expected result:** checked motor and servo directions; the step 3b table (heading, distance to home, altitude, satellites); notes on behavior in POSHOLD and RTH
 > - **Pass criteria:** heading ±10° on all four sides; distance to home ±2 m over 20 m; altitude 2 ± 0.5 m; 3D fix, ≥ 10 satellites, HDOP ≤ 1.5–2; in full in the self-check at the end
 > - **Typical errors:** with an uncalibrated compass or a wrong `align_mag`, POSHOLD “circles”; with home recorded in the wrong place, RTH goes the wrong way; a wing that is uncontrollable in MANUAL means servo reversal or the wrong mixer preset
 > - **Safety:** outputs are checked without props; fly only after step 3b with `failsafe_procedure` and `nav_rth_altitude` set, nobody within 15 m (30 m for 7″+); ANGLE, then ALTHOLD, then POSHOLD at 5–10 m, finger on ANGLE; RTH from 30–50 m, standing 15 m from home; any drift or circling means ANGLE and land
@@ -206,7 +206,7 @@ INAV flies where it thinks it is flying; you can check that without props:
 3. Only after step 3b has passed and `failsafe_procedure` and `nav_rth_altitude` are set; nobody within 15 m (30 m for 7″+). Switch to ALTHOLD, then POSHOLD at 5–10 m, finger on the ANGLE position. Watch how it holds.
 4. RTH from 30–50 m (it climbs to `nav_rth_altitude`), standing 15 m from home, ready to take over: any drift or circling means ANGLE and land.
 
-Self-check: the lab is done when, with the props off, the motors and servos respond to the right sticks; on the ground the OSD heading is within ±10° on all four sides, the distance to home when carried is within ±2 m over 20 m, the altitude when raised by 2 m reads 2 ± 0.5 m, and before the flight there is a 3D fix, ≥ 10 satellites and HDOP ≤ 1.5–2; in flight, ALTHOLD and POSHOLD at 5–10 m hold without drift or circling, RTH from 30–50 m has been flown, and notes on the behaviour in POSHOLD and RTH are written down.
+Self-check: the lab is done when, with the props off, the motors and servos respond to the right sticks; on the ground the OSD heading is within ±10° on all four sides, the distance to home when carried is within ±2 m over 20 m, the altitude when raised by 2 m reads 2 ± 0.5 m, and before the flight there is a 3D fix, ≥ 10 satellites and HDOP ≤ 1.5–2; in flight, ALTHOLD and POSHOLD at 5–10 m hold without drift or circling, RTH from 30–50 m has been flown, and notes on the behavior in POSHOLD and RTH are written down.
 
 ## diagnostics
 - **Symptom:** it does not arm although everything is configured

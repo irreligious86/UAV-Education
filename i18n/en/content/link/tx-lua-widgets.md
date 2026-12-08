@@ -164,15 +164,15 @@ What each sensor means and which thresholds people set is in the CRSF telemetry 
 - **On the computer**: `luac5.3 -p main.lua` (a syntax check) and a test harness with stubs, as in the practice. EdgeTX 2.12 uses Lua 5.3.6 (`thirdparty/Lua/src/lua.h:19–22`), the same version found in any Linux distribution, but in the firmware numbers are 32-bit (int32 integers, float fractions, `luaconf.h:64, 76–85`), while on the computer they are 64-bit; check rounding edge cases with margin.
 - The radio compiles `.lua` into `.luac` next to the source by itself (mode `bt`, whichever is newer, `lua_api.h:36–42`; the simulator uses mode `T` and prefers `.lua`). If you fixed the script on the computer but the radio behaves the old way, check the file times or delete the `.luac`, and remember that widgets are reread only when the radio starts (or after leaving USB Storage mode).
 
-### Where it fits in the system
-- **Takes in:** CRSF telemetry sensors from the receiver and the flight controller through the radio module (`link-elrs`, `link-protocols`), sensor names and discovery and the radio's alarm logic (`link-edgetx`), the update rate from the ELRS packet rate and telemetry ratio.
-- **Puts out:** to the pilot, LQ with color, per-cell voltage, the flight controller mode and the time since the link loss; to the procedure for finding a crashed aircraft (`ops-field`), the last values on the screen.
+### Place in the system
+- **Receives:** CRSF telemetry sensors from the receiver and the flight controller through the radio module (`link-elrs`, `link-protocols`), sensor names and discovery and the radio's alarm logic (`link-edgetx`), the update rate from the ELRS packet rate and telemetry ratio.
+- **Provides:** to the pilot, LQ with color, per-cell voltage, the flight controller mode and the time since the link loss; to the procedure for finding a crashed aircraft (`ops-field`), the last values on the screen.
 - **If you get this wrong:** a wrong cell count shows 4.2 V/cell on a pack that is really at 3.5 V/cell, and the pilot drains the battery to zero (`f-power`); a blank screen from `ERROR in refresh()` is something the pilot notices only at the field; a mix script instead of a widget disables a control channel when it crashes (`link-edgetx`, Mixer Scripts).
 
 ## practice
 > **Lab card**
 > - **Goal:** build the LinkBox Lua widget for EdgeTX, check its syntax, run it through a 14-frame test harness and compare it with the telemetry screen on the radio
-> - **Equipment and software:** a computer with Lua 5.3 (WSL on Windows), `tools/lua/harness.lua`, optionally the Companion simulator; for hardware — a colour EdgeTX 2.11 or newer radio, an aircraft with ELRS and telemetry
+> - **Equipment and software:** a computer with Lua 5.3 (WSL on Windows), `tools/lua/harness.lua`, optionally the Companion simulator; for hardware — a color EdgeTX 2.11 or newer radio, an aircraft with ELRS and telemetry
 > - **Input data:** the `tools/lua/LinkBox/main.lua` code; widget requirements (LQ thresholds 80 and 50, `RxBt` per cell, `FM`, `1RSS` / `RSNR` / `TPWR`); harness zone 225 × 122
 > - **Steps:** 1–4 — computer (sensors and options, code, `luac5.3 -p`, test harness); 5 — Companion simulator, optional; moving to hardware: 1–6 — bench, props off
 > - **Expected result:** your own `main.lua`; the `luac5.3 -p` output; the harness log for 14 frames; on hardware — six widget values checked against the telemetry screen

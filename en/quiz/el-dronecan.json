@@ -14,7 +14,7 @@
       "explain": "Two 120 Ω terminators at the ends in parallel give 60 Ω; 120 means one terminator, 40 means three."
     },
     {
-      "q": "Why does CAN tolerate a meter of wire next to the power bus while I²C does not?",
+      "q": "Why does CAN tolerate a meter of wire next to the power bus while I2C does not?",
       "options": [
         "CAN runs at a higher frequency and has time to retransmit the frame",
         "CAN is differential: the interference is the same on both wires",
@@ -74,7 +74,7 @@
         "Raise the bus bit rate to 2 Mbit/s on all nodes at once",
         "Move the ESCs to a separate CAN2 bus",
         "Remove the terminators to reduce the load",
-        "Move the sensors to I²C"
+        "Move the sensors to I2C"
       ],
       "answer": 1,
       "explain": "ESC commands take a noticeable share of the bandwidth; two buses split the load and give a backup."

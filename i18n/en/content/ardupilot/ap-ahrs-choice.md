@@ -150,7 +150,7 @@ The threshold in sigmas is `FS_EKF_THRESH` · G/100: 0.8 with velocity and posit
 
 | Message | Where it comes from | What it means |
 |---|---|---|
-| `PreArm: AHRS: EKF3 not started` | `AP_AHRS::pre_arm_check` | EKF3 is not initialised yet (it starts no sooner than 1 s after boot) or is disabled with `EK3_ENABLE = 0` |
+| `PreArm: AHRS: EKF3 not started` | `AP_AHRS::pre_arm_check` | EKF3 is not initialized yet (it starts no sooner than 1 s after boot) or is disabled with `EK3_ENABLE = 0` |
 | `PreArm: AHRS: not using configured AHRS type` | the same | the `AHRS_EKF_TYPE` value is not allowed for the vehicle, or the wrong backend is active while the compass is in use |
 | `PreArm: Need Position Estimate` | `AP_Arming_Copter` | the mode requires position and there is none: no GPS, no origin, or compass-less yaw not aligned yet |
 | `PreArm: AHRS: EKF3 Yaw inconsistent 25 deg. Wait or reboot` | `attitudes_consistent` | the cores or DCM disagree on yaw (for roll and pitch, `Roll/Pitch`) |

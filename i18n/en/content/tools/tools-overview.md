@@ -147,10 +147,10 @@ Betaflight: flash on the FC → download through the configurator (Blackbox tab)
 
 {{diagram:toolbox-map|The engineer's minimal toolset, by task.}}
 
-### Where it fits
+### Place in the system
 
-- **Takes in:** from the vehicle, configs (`diff all` from `bf-cli`, `.param`) and logs (`.BFL`, `.BIN`, `.ulg`); from the task, what exactly needs to be done: set up, flash, analyze a log, simulate.
-- **Hands off:** the right tool for the task to every track: the Python stack to `data-python`, the simulator to `ap-sitl`, the folder structure and git for configs to `eng-ci-configs`.
+- **Receives:** from the vehicle, configs (`diff all` from `bf-cli`, `.param`) and logs (`.BFL`, `.BIN`, `.ulg`); from the task, what exactly needs to be done: set up, flash, analyze a log, simulate.
+- **Provides:** the right tool for the task to every track: the Python stack to `data-python`, the simulator to `ap-sitl`, the folder structure and git for configs to `eng-ci-configs`.
 - **If you get this wrong:** you did not save a "before" file → after a failed edit there is nothing to compare against and nothing to roll back to → the cause is hunted down through the troubleshooting tree blindly (`diag-troubleshooting`). You tested a script or parameter straight on the vehicle, skipping the simulator → the error shows up only in the field (`ap-sitl`).
 
 ## practice

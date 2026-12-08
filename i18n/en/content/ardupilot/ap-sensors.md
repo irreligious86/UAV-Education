@@ -202,7 +202,7 @@ The setup for flight (`ARSPD_TYPE`, `ARSPD_USE`, `ARSPD_RATIO`, autocalibration)
 
 | Parameter | Default | Meaning on the bench |
 |---|---|---|
-| `ARSPD_BUS` | 1 | the I²C bus number (0–3), which may not match the label on the board; needs a reboot |
+| `ARSPD_BUS` | 1 | the I2C bus number (0–3), which may not match the label on the board; needs a reboot |
 | `ARSPD_PIN` | board dependent | the ADC input of an analog sensor (`ARSPD_TYPE = 2`) |
 | `ARSPD_PSI_RANGE` | 1.0 | the sensor range in psi; change it only from the chip datasheet: the MS4525 converts pressure through this number |
 | `ARSPD_OFFSET` | 0 | the sensor zero; written by the calibration at every power-up |
@@ -213,7 +213,7 @@ The setup for flight (`ARSPD_TYPE`, `ARSPD_USE`, `ARSPD_RATIO`, autocalibration)
 | `ARSPD_WIND_WARN` | 0 m/s | the warning threshold; 0 means equal to `WIND_MAX` |
 | `ARSPD_WIND_GATE` | 5.0 | the gate size of the EKF3 consistency check in standard deviations (0–10) |
 
-Types by bus: I²C has the MS4525 (1), MS5525 (3–5), SDP3X (6), DLVR (7, 9–12), ASP5033 (15), AUAV (17–19, new in 4.7); ADC has analog (2); DroneCAN (8); MSP (14). The selection rule: an analog sensor drifts with supply voltage and is worth choosing only on a ready-made board; on an I²C bus longer than 30–40 cm DroneCAN is more reliable.
+Types by bus: I2C has the MS4525 (1), MS5525 (3–5), SDP3X (6), DLVR (7, 9–12), ASP5033 (15), AUAV (17–19, new in 4.7); ADC has analog (2); DroneCAN (8); MSP (14). The selection rule: an analog sensor drifts with supply voltage and is worth choosing only on a ready-made board; on an I2C bus longer than 30–40 cm DroneCAN is more reliable.
 
 The zero at startup: the firmware discards the first few samples (6; the source comment says 5), averages the rest over at least a second and writes `ARSPD_OFFSET` (`Airspeed 1 calibrated`). If wind is blowing into the tube at that moment, the zero is saved with a speed in it, and all readings come out low. That is why the tube is covered with a loose cap. A sensor with `ARSPD_OFFSET = 0` is considered unhealthy unless `ARSPD_SKIP_CAL = 1` is set.
 
@@ -231,11 +231,11 @@ A monitor is an instance with its own set of parameters: `BATT_*` is the first, 
 | 4 | Analog Voltage and Current | an ordinary power module; the main option up to 6S and the sensor's current rating |
 | 31 | Analog Current Only (new in 4.7) | a separate Hall sensor on an arm or on a second branch; the voltage is always 0 |
 | 25 | Synthetic Current and Analog Voltage | the current is estimated from the plane's throttle output; for a wing with no current sensor |
-| 7, 13, 14, 15, 16, 19 | SMBus: Generic, SUI3, SUI6, NeoDesign, Maxell, Rotoye | a "smart" battery on I²C: it reports its capacity, cells and serial number itself |
+| 7, 13, 14, 15, 16, 19 | SMBus: Generic, SUI3, SUI6, NeoDesign, Maxell, Rotoye | a "smart" battery on I2C: it reports its capacity, cells and serial number itself |
 | 8 | DroneCAN-BatteryInfo | a sensor or battery on the CAN bus (`el-dronecan`); 12S and above, long wires |
 | 9 | ESC | the average voltage and the **sum** of the currents from ESC telemetry (`ap-outputs`) |
 | 10 | Sum Of Selected Monitors | a virtual monitor on top of the others |
-| 21, 26, 30, 22, 28 | INA2XX on I²C, INA239 on SPI, INA3221 (new in 4.7), LTC2946, AD7091R5 | digital meters on the board or a module; more accurate than an analog input |
+| 21, 26, 30, 22, 28 | INA2XX on I2C, INA239 on SPI, INA3221 (new in 4.7), LTC2946, AD7091R5 | digital meters on the board or a module; more accurate than an analog input |
 | 11, 12, 24 | FuelFlow (pulses), FuelLevelPWM and FuelLevelAnalog | combustion engines: the "capacity" is in milliliters |
 | 17, 18, 27 | generator (electrical and fuel side), EFI | hybrid powertrains |
 | 20, 23, 29 | MPPT, Torqeedo, Scripting | a solar controller, a boat motor, your own Lua driver |

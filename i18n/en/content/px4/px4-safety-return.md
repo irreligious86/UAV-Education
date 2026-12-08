@@ -229,8 +229,8 @@ The main difference: PX4 has a shared Hold delay and a single "most severe actio
 
 ### Place in the system
 
-- **Takes in:** manual control frames and switch positions from the receiver (`px4-setup-scratch`); eph and position validity flags from EKF2 (`nav-resilience`); the remaining charge from a calibrated `BAT1_*` (`px4-setup-scratch`); the ground station heartbeat (`px4-intro`) over the MAVLink link whose budget is computed in `px4-hardware-peripherals`.
-- **Gives out:** the mode and the armed, kill, termination flags to the controllers and outputs (`px4-architecture`, `px4-control`); the parameters that ArduPilot is compared with (`ap-safety-fs`).
+- **Receives:** manual control frames and switch positions from the receiver (`px4-setup-scratch`); eph and position validity flags from EKF2 (`nav-resilience`); the remaining charge from a calibrated `BAT1_*` (`px4-setup-scratch`); the ground station heartbeat (`px4-intro`) over the MAVLink link whose budget is computed in `px4-hardware-peripherals`.
+- **Provides:** the mode and the armed, kill, termination flags to the controllers and outputs (`px4-architecture`, `px4-control`); the parameters that ArduPilot is compared with (`ap-safety-fs`).
 - **If you get it wrong here:** a `RTL_RETURN_ALT` below obstacles or above the geofence ceiling shows up on the very first Return; an uncalibrated remaining charge shifts the battery thresholds, covered in `px4-setup-scratch`; `CBRK_FLIGHTTERM` = 0 without a parachute turns a sharp maneuver into the motors stopping in the air.
 
 ## practice

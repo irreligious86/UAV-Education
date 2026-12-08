@@ -87,20 +87,20 @@ Two patterns. DJI works only with DJI, and within DJI compatibility goes by gene
 
 **How to check after buying.** Update the goggles and air unit firmware, bind, and on the bench with props off make sure there is a picture and an OSD (OSD setup is in `bf-hd-osd-video`). Then compare the goggles recording with the onboard recording: clean onboard but blocks in the goggles means a radio problem, not a compatibility one.
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** a UART with MSP DisplayPort and the OSD content from the flight controller (`bf-hd-osd-video`); bandwidth in 5.8 GHz that has to be shared with neighbors (`link-vtx`); range margin from the link budget (`rf-link-budget`, `rf-antennas`).
-- **Puts out:** picture and OSD to the pilot with mode-dependent latency; onboard HD recording for flight review; a choice of goggles that decides the VTX of every next aircraft (`f-starter-kit`); an occupied channel in the field's shared frequency table (`ops-field`).
+- **Receives:** a UART with MSP DisplayPort and the OSD content from the flight controller (`bf-hd-osd-video`); bandwidth in 5.8 GHz that has to be shared with neighbors (`link-vtx`); range margin from the link budget (`rf-link-budget`, `rf-antennas`).
+- **Provides:** picture and OSD to the pilot with mode-dependent latency; onboard HD recording for flight review; a choice of goggles that decides the VTX of every next aircraft (`f-starter-kit`); an occupied channel in the field's shared frequency table (`ops-field`).
 - **If you get this wrong:** a system chosen by the latency on the box → at the edge of range the bitrate and frame rate drop, latency grows, then a freeze: the picture disappears without the gradual warning analog gives; behavior at the edge is measured in advance (`rf-link-budget`). The OSD (Digital) option dropped from the Cloud Build → video is there, no OSD in the goggles (`bf-hd-osd-video`).
 
 ## practice
 > **Lab card**
-> - **Goal:** describe your digital video system, set up HD OSD, measure latency in two modes and record the video link behaviour at the edge of range on the ground
+> - **Goal:** describe your digital video system, set up HD OSD, measure latency in two modes and record the video link behavior at the edge of range on the ground
 > - **Equipment and software:** a digital video system (air unit and goggles), a flight controller with Betaflight, INAV or ArduPilot, two phones (a millisecond stopwatch and a recorder), a tripod, a fan
 > - **Input data:** none; the model, firmware, modes, antennas and channel of your system are recorded in step 1
 > - **Steps:** 1–2 — bench (inventory, HD OSD over MSP DisplayPort); 3 — latency measurement; 4 — edge of range on the ground, aircraft on a tripod without props
-> - **Expected result:** the aircraft passport with the inventory; a latency table for two modes (median and maximum); the edge behaviour with link quality numbers; a threshold for the OSD
-> - **Pass criteria:** HD OSD visible and clear of the frame centre; 10 measurements per mode, median and maximum; at the edge, link quality recorded for bitrate drop, latency rise, blocks and freeze; in full in the self-check at the end
+> - **Expected result:** the aircraft passport with the inventory; a latency table for two modes (median and maximum); the edge behavior with link quality numbers; a threshold for the OSD
+> - **Pass criteria:** HD OSD visible and clear of the frame center; 10 measurements per mode, median and maximum; at the edge, link quality recorded for bitrate drop, latency rise, blocks and freeze; in full in the self-check at the end
 > - **Typical errors:** latency equals the box figure and is the same in both modes — only the best mode measured or readings mixed up; the edge record has only “video lost”, no numbers; UART not in MSP / DisplayPort — no OSD
 > - **Safety:** aircraft on a tripod, props off, antennas screwed on before power, a fan on the air unit; the edge-of-range test at reduced power
 

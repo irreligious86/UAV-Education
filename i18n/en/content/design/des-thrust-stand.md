@@ -395,7 +395,7 @@ void loop() {
 }
 ```
 
-Without a board, the logic is checked on a PC: the same `main.cpp` is built with `g++ -std=c++17`, with the Arduino API replaced by stubs and with HX711 and INA226 simulators; in the safety test the HX711 is "not ready" the whole time, the PC sends commands at 5 Hz, the serial stub behaves like the Arduino `Stream` (a line without `\n` blocks `readStringUntil` for the whole timeout), and the INA226 simulator can report a reversed shunt or drop off the I²C bus. The output (identical for core 2 and core 3):
+Without a board, the logic is checked on a PC: the same `main.cpp` is built with `g++ -std=c++17`, with the Arduino API replaced by stubs and with HX711 and INA226 simulators; in the safety test the HX711 is "not ready" the whole time, the PC sends commands at 5 Hz, the serial stub behaves like the Arduino `Stream` (a line without `\n` blocks `readStringUntil` for the whole timeout), and the INA226 simulator can report a reversed shunt or drop off the I2C bus. The output (identical for core 2 and core 3):
 
 ```text
 HX711 decode (DOUT pin mode INPUT_PULLUP):

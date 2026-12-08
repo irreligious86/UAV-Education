@@ -81,10 +81,10 @@ sudo tc qdisc del dev lo root
 ### Link security
 MAVLink signing protects against spoofed commands, a VPN against eavesdropping and spoofing on the IP segment, frequency hopping and AES in the radio on the radio segment. None of these protects against jamming; what protects you there are failsafe procedures and autonomy (the nav-resilience module).
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** frames with sysid/compid and seq (`mav-protocol`); every participant's heartbeat, without which there is no route; the transport throughput (`link-telemetry-radios`, `rf-link-budget`).
-- **Puts out:** a copy of the stream to every client, the GCS, scripts, the logger (`comp-raspberry`); addressed commands to the onboard components (`mav-component`); RTT, loss, and jitter metrics.
+- **Receives:** frames with sysid/compid and seq (`mav-protocol`); every participant's heartbeat, without which there is no route; the transport throughput (`link-telemetry-radios`, `rf-link-budget`).
+- **Provides:** a copy of the stream to every client, the GCS, scripts, the logger (`comp-raspberry`); addressed commands to the onboard components (`mav-component`); RTT, loss, and jitter metrics.
 - **If you get this wrong:** the script on the companion is silent → there is no route to it, and addressed commands from the GCS do not arrive; it looks like "the component froze" (`mav-component`). TCP over 4G with loss → "telemetry from the past" with a delay of seconds, and the operator reacts to an outdated picture; choosing a link is covered in `link-telemetry-radios`.
 
 ## practice
@@ -96,7 +96,7 @@ MAVLink signing protects against spoofed commands, a VPN against eavesdropping a
 > - **Expected result:** `COMMAND_ACK` before and after your heartbeat; RTT histograms, median, p95 and seq loss for three scenarios; a plot of “telemetry” delay over TCP and UDP; a diagram with sysid/compid, ports and transports
 > - **Pass criteria:** median RTT 240 ms direct or 480 ms through the router (for 300±150 ms — 600 or 1200 ms); ±10 % on the median, ±20 % on p95 and loss; TCP delay grows to seconds, UDP does not; in full in the self-check at the end
 > - **Typical errors:** a median around 120 ms — the request or the reply does not go through `lo`; the script gets no replies — it sends no heartbeat or its compid clashes; telemetry seconds late that then “catches up” — TCP over a lossy link
-> - **Safety:** no hardware — no physical risk
+> - **Safety:** no hardware, so no physical risk
 
 ### Step 1. A router with three clients
 On your machine: ArduPilot SITL (or `examples/mavlink/fake_vehicle.py`) → `mavlink-routerd` (or `mavproxy.py --out`) → three clients: QGC on 14550, your script on 14551, a tlog logger on 14552. Check: a script without its own heartbeat does not receive the `COMMAND_ACK` messages addressed to it; with a heartbeat, it does.

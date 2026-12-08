@@ -151,10 +151,10 @@ The Orin Nano has a different limit: no encoder (video to the ground costs CPU) 
 
 The Pi 5: 5 V 5 A, a current OS, a CPU detector up to ~15 fps, and no hardware H.264 encoder either. The Nano beats it only with its encoder and the GPU CSI pipeline. The Orin Nano: when you need more than 20 fps, a tracker, or an s/m model. Its successor, the Jetson Orin Nano 2, was announced by NVIDIA on August 25, 2026 (78 TOPS, 8 GB, an 8-core CPU; module and devkit expected in the first half of 2027); this module does not cover it.
 
-### Where it fits
+### Place in the system
 
-- **Takes in:** power from a separate BEC with a common ground (`el-power-design`); MAVLink from a TELEM port at 921600 (`mav-routing`); frames from a CSI or USB camera (`per-camera`).
-- **Hands off:** setpoints and vision results to the autopilot (`ap-companion`); H.264 video to the ground; temperature and load into the flight controller's log as `NAMED_VALUE_FLOAT`; its own watts and grams into the vehicle budget (`des-sizing`).
+- **Receives:** power from a separate BEC with a common ground (`el-power-design`); MAVLink from a TELEM port at 921600 (`mav-routing`); frames from a CSI or USB camera (`per-camera`).
+- **Provides:** setpoints and vision results to the autopilot (`ap-companion`); H.264 video to the ground; temperature and load into the flight controller's log as `NAMED_VALUE_FLOAT`; its own watts and grams into the vehicle budget (`des-sizing`).
 - **If you get this wrong:** a long thin 5 V wire → under load the Nano input drops below 4.75 V and the companion disappears in the air; on the autopilot side that is a GUIDED setpoint timeout (`ap-companion`). Overheating → throttling without errors, slower inference, and the tracking loop gets stale coordinates (`per-tracking`); you catch it by profiling in `per-edge-ml`.
 
 ## practice

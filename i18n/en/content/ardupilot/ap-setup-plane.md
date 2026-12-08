@@ -177,9 +177,9 @@ Do you need one? No: ArduPlane flies and lands without it. You need it for a Qua
 
 | Parameter | Default | Values and meaning |
 |---|---|---|
-| `ARSPD_TYPE` | 1 on boards with the MS4525 driver, 2 in SITL, otherwise 0 | 0 None; 1 I²C MS4525D0; 2 Analog; 3, 4, 5 I²C MS5525 (auto, address 0x76, 0x77); 6 I²C SDP3X; 7, 9, 10, 11, 12 I²C DLVR for 5, 10, 20, 30, 60 inches of water; 8 DroneCAN; 13 NMEA water speed; 14 MSP; 15 ASP5033; 16 ExternalAHRS; 17, 18, 19 AUAV for 10, 5, 30 inches |
+| `ARSPD_TYPE` | 1 on boards with the MS4525 driver, 2 in SITL, otherwise 0 | 0 None; 1 I2C MS4525D0; 2 Analog; 3, 4, 5 I2C MS5525 (auto, address 0x76, 0x77); 6 I2C SDP3X; 7, 9, 10, 11, 12 I2C DLVR for 5, 10, 20, 30, 60 inches of water; 8 DroneCAN; 13 NMEA water speed; 14 MSP; 15 ASP5033; 16 ExternalAHRS; 17, 18, 19 AUAV for 10, 5, 30 inches |
 | `ARSPD_USE` | 0 | 0: display and log only; 1: use it for control; 2: use it only at zero throttle (a glider with the pitot tube behind the prop) |
-| `ARSPD_BUS` | 1 | the I²C bus number; if the sensor is not found, try another number and reboot |
+| `ARSPD_BUS` | 1 | the I2C bus number; if the sensor is not found, try another number and reboot |
 | `ARSPD_PIN` | 15 or per board | the ADC input of an analog sensor |
 | `ARSPD_TUBE_ORDR` | 2 | 0, 1: a fixed tube order; 2: accept either |
 | `ARSPD_RATIO` | 2 | the "pressure → airspeed" scale |

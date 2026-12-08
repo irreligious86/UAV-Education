@@ -93,8 +93,8 @@ CSI camera at 60 fps (up to 16 ms until a frame is ready) → TensorRT YOLO-nano
 
 ### Place in the system
 
-- **Takes in:** power from a separate BEC with current headroom (`el-power-design`); PX4 topics and commands over TELEM2 (`px4-ros2`); CSI camera frames (`per-camera`); a port freed from other drivers (`px4-setup-scratch`).
-- **Hands on:** Offboard setpoints to the PX4 velocity controller (`px4-control`); the "camera → command" latency budget to the tracking loop (`per-tracking`); a system with ROS 2 to the nodes (`ros2-px4`).
+- **Receives:** power from a separate BEC with current headroom (`el-power-design`); PX4 topics and commands over TELEM2 (`px4-ros2`); CSI camera frames (`per-camera`); a port freed from other drivers (`px4-setup-scratch`).
+- **Provides:** Offboard setpoints to the PX4 velocity controller (`px4-control`); the "camera → command" latency budget to the tracking loop (`per-tracking`); a system with ROS 2 to the nodes (`ros2-px4`).
 - **If you get it wrong here:** a Jetson in a closed case without airflow → throttling → the detection latency doubles → the tracking loop loses its margin and starts to oscillate (`per-edge-ml`, `per-tracking`). MAVLink and uXRCE-DDS on the same TELEM2 → no `/fmu/*` topics, the node is silent (`px4-ros2`). DDS with every topic at 921600 → the link is saturated, setpoints wait in the queue, and a gap longer than `COM_OF_LOSS_T` drops you out of Offboard (`px4-ros2`).
 
 ## practice

@@ -23,7 +23,7 @@ source_hash: fbfff0e25ac8
 ---
 
 ## summary
-A top-level engineer is not limited to what is on sale: when you need a 100 A current sensor on I²C, a power board for a specific frame, or a companion adapter with the right connectors, you draw the board yourself. This module walks you through the full KiCad cycle on a real example, a current sensor board built around an INA226 with a shunt: calculating the shunt and the calibration register, the schematic and the ERC check, footprints, layout for current (trace width per IPC-2221) and for electromagnetic compatibility, DRC against the fab's capabilities, the manufacturing output files, and testing the finished board on a flight controller.
+A top-level engineer is not limited to what is on sale: when you need a 100 A current sensor on I2C, a power board for a specific frame, or a companion adapter with the right connectors, you draw the board yourself. This module walks you through the full KiCad cycle on a real example, a current sensor board built around an INA226 with a shunt: calculating the shunt and the calibration register, the schematic and the ERC check, footprints, layout for current (trace width per IPC-2221) and for electromagnetic compatibility, DRC against the fab's capabilities, the manufacturing output files, and testing the finished board on a flight controller.
 
 ## theory
 ### When to make your own board
@@ -43,11 +43,11 @@ What not to do: a flight controller from scratch as your first project; that mea
 {{diagram:kicad-design-flow|Each check (ERC, DRC, the 3D viewer) sends you back to the step where the error was made when it fails; the fab's rules are loaded into Board Setup before layout.}}
 
 ### Example: a current sensor on the INA226
-The INA226 is a digital current and voltage monitor on I²C: it measures the drop across a shunt (range ±81.92 mV, LSB 2.5 µV) and the bus voltage (up to 36 V, i.e. up to 8S), and calculates current and power.
+The INA226 is a digital current and voltage monitor on I2C: it measures the drop across a shunt (range ±81.92 mV, LSB 2.5 µV) and the bus voltage (up to 36 V, i.e. up to 8S), and calculates current and power.
 - **Shunt.** Maximum current 100 A with a range of 81.92 mV → R ≤ 0.82 mΩ; take 0.5 mΩ: 50 mV at 100 A, with margin. Power in the shunt, I²R: 5 W at 100 A, 0.8 W at 40 A continuous, so use a 2512 package or two shunts in parallel, with wide copper pads to carry the heat away.
 - **Resolution.** An LSB of 2.5 µV / 0.5 mΩ = 5 mA; it will not get any finer. Calibration register: CAL = 0.00512 / (Current_LSB · R_shunt) = 0.00512 / (0.005 · 0.0005) = 2048.
-- **Support components.** 100 nF at the supply pin, I²C pull-ups (usually already on the flight controller, so do not duplicate them without need), the address set by pins A0/A1, a TVS diode on the battery bus, an I²C connector with the Dronecode pinout (JST-GH).
-- **In the flight controller.** ArduPilot: `BATT_MONITOR` set to the INA2xx type, the I²C bus and address (`BATT_I2C_BUS`, `BATT_I2C_ADDR`), the maximum current and shunt resistance set with the INA2xx driver parameters of your version; verify by comparing with a clamp meter (the "Measurements" module).
+- **Support components.** 100 nF at the supply pin, I2C pull-ups (usually already on the flight controller, so do not duplicate them without need), the address set by pins A0/A1, a TVS diode on the battery bus, an I2C connector with the Dronecode pinout (JST-GH).
+- **In the flight controller.** ArduPilot: `BATT_MONITOR` set to the INA2xx type, the I2C bus and address (`BATT_I2C_BUS`, `BATT_I2C_ADDR`), the maximum current and shunt resistance set with the INA2xx driver parameters of your version; verify by comparing with a clamp meter (the "Measurements" module).
 
 ### Layout for current
 - Trace width for current per IPC-2221: I = k·ΔT^0.44·A^0.725 (external layer k = 0.048, A is the cross-section in mil²). For 1 oz copper (35 µm) and a +10 °C rise: 2 A needs ~0.8 mm, 5 A ~2.8 mm, 10 A ~7.2 mm. Tens of amps are not carried by a trace: use zones on both sides, 2 oz copper, rows of vias, and wires and busbars soldered to the pads.
@@ -65,10 +65,10 @@ The INA226 is a digital current and voltage monitor on I²C: it measures the dro
 ### Fab capabilities
 Cheap two-layer boards: trace and clearance from ~0.127–0.15 mm, holes from ~0.3 mm, 1 or 2 oz copper. Load the specific fab's rules into Board Setup before layout, so that DRC checks exactly those.
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** the maximum current and bus voltage (`el-power-design`); the I²C and CAN pinouts (`el-peripherals`, `el-dronecan`); placement rules for interference sources and sensitive circuits (`el-emi`).
-- **Puts out:** battery current and voltage over I²C to `BATT_MONITOR`, from which the consumed mAh is calculated and the battery failsafe is triggered (`f-power`, `ap-safety-fs`); a board that replaces hand-soldered wiring (`el-wiring`).
+- **Receives:** the maximum current and bus voltage (`el-power-design`); the I2C and CAN pinouts (`el-peripherals`, `el-dronecan`); placement rules for interference sources and sensitive circuits (`el-emi`).
+- **Provides:** battery current and voltage over I2C to `BATT_MONITOR`, from which the consumed mAh is calculated and the battery failsafe is triggered (`f-power`, `ap-safety-fs`); a board that replaces hand-soldered wiring (`el-wiring`).
 - **If you get this wrong:** sense traces not taken Kelvin-style, or the wrong shunt resistance set → the current reading is wrong, the mAh in the log differs from the charger by more than ±10 %, and the flight time is calculated wrongly (`f-power`; clamp-meter check in `el-measure`). A large converter loop or a slotted ground → the board radiates, and the compass and GPS suffer (`el-emi`).
 
 ## practice
@@ -86,16 +86,16 @@ Cheap two-layer boards: trace and clearance from ~0.127–0.15 mm, holes from ~0
 For your aircraft: the maximum and continuous current, the battery voltage. Choose the shunt (INA226 range, power, package), calculate the resolution and the calibration register, and the width of the power traces (or decide that the current runs through wires soldered to the shunt pads).
 
 ### Step 2. Schematic and ERC
-A new KiCad project. INA226, shunt, 100 nF, TVS, a power connector and an I²C connector (JST-GH, 4 pins: +5 V, SCL, SDA, GND). Choose the address. ERC with no errors; explain or fix every warning.
+A new KiCad project. INA226, shunt, 100 nF, TVS, a power connector and an I2C connector (JST-GH, 4 pins: +5 V, SCL, SDA, GND). Choose the address. ERC with no errors; explain or fix every warning.
 
 ### Step 3. Layout and DRC
-A two-layer board: the shunt power pads on both sides with vias, a Kelvin pair to the INA226, a ground zone on the bottom, the I²C connector at the edge. Load the chosen fab's rules, DRC with no errors. Check the 3D viewer.
+A two-layer board: the shunt power pads on both sides with vias, a Kelvin pair to the INA226, a ground zone on the bottom, the I2C connector at the edge. Load the chosen fab's rules, DRC with no errors. Check the 3D viewer.
 
 ### Step 4. Output files
 Gerbers and drill file, BOM, placement file. Open the Gerbers in KiCad's built-in viewer (Gerber Viewer) and check every layer: outline, mask, silkscreen, holes. Ordering the board is optional.
 
 ### Step 5. Testing the finished board (if assembled)
-Before connecting a battery: check for shorts, and test the supply from a bench power supply with current limiting. Connect it to the flight controller, find the device on the I²C bus, set up the battery monitor, compare the current with a clamp meter at three loads. The first connection to the flight battery goes through a smoke stopper; the loads are a resistor bank or electronic load rated for the pack voltage × the current, or a motor test with the props off; the highest load stays within the shunt's power rating and the clamp meter's DC range. Record the error.
+Before connecting a battery: check for shorts, and test the supply from a bench power supply with current limiting. Connect it to the flight controller, find the device on the I2C bus, set up the battery monitor, compare the current with a clamp meter at three loads. The first connection to the flight battery goes through a smoke stopper; the loads are a resistor bank or electronic load rated for the pack voltage × the current, or a motor test with the props off; the highest load stays within the shunt's power rating and the clamp meter's DC range. Record the error.
 
 Self-check: the lab is done when the shunt, calibration and trace calculation, with the inputs from the example plugged in, gives its numbers (100 A and 0.5 mΩ → 50 mV, 5 W, a 5 mA step, CAL = 2048), and for your aircraft the shunt drop at maximum current is below 81.92 mV; the schematic passes ERC with no errors, the board passes DRC with no errors under the loaded fab rules, and every layer of the output files has been checked in the Gerber Viewer; if the board is assembled, the current error against the clamp meter has been measured at three loads and recorded.
 
@@ -105,7 +105,7 @@ Self-check: the lab is done when the shunt, calibration and trace calculation, w
 - **Symptom:** the current reading has a constant error that grows with current
   - Possible cause: not a Kelvin measurement; the drop in the copper gets into the reading.
   - What to do: sense pair from the shunt pads; refine the calibration against a reference.
-- **Symptom:** the device is not found on I²C
+- **Symptom:** the device is not found on I2C
   - Possible cause: wrong address on A0/A1, no pull-ups, SDA/SCL swapped in the connector.
   - What to do: check the address, the pull-ups, and the pinout against Dronecode.
 - **Symptom:** the shunt or the traces get very hot

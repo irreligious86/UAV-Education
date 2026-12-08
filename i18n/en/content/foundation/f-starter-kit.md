@@ -205,7 +205,7 @@ Before buying a whoop, ask the seller: is the receiver SPI or UART? How an SPI r
 > - **Expected result:** a kit with the reason for each choice, a seven-row compatibility table, mass with the battery, time and battery count, charger power, a total with a date and shop for every price
 > - **Pass criteria:** 256 g and 234 g, 3.1 min per battery, 5 batteries for 15 minutes, 54.6 W, total $716 (within 2 %); no “don't know” in compatibility; total within budget or cuts recorded; in full in the self-check at the end
 > - **Typical errors:** the 850 mAh battery chosen, so 256 g breaks the condition; the 0.8 factor forgotten, so 3.9 min per battery and four seem enough; the budget balanced by dropping the cell checker, fuses or balancing
-> - **Safety:** no hardware, no physical risk
+> - **Safety:** no hardware, so no physical risk
 
 A lab without hardware: a decision from given input data, with the answer checked by arithmetic. Prices are from the theory tables (November 2026, estimates); the weights and the average current are **notional input data of the assignment**: for your own aircraft substitute numbers from the scales and from the OSD.
 

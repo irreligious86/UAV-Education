@@ -48,19 +48,19 @@ Serial sensors take a UART with a function from `io/serial.h`: `RANGEFINDER` is 
 | Value | Bus and protocol | Limit in the driver, cm | Cone, ° | Max tilt, ° | Period, ms |
 |---|---|---|---|---|---|
 | `NONE` | the default | — | — | — | — |
-| `SRF10` | I²C, ultrasonic; not part of the common build (2 targets) | 600 | 50 | 25 | 70 |
-| `VL53L0X` | I²C 0x29, laser ToF | 250 | 90 | 45 | 33 |
-| `VL53L1X` | I²C, laser ToF | 300 | 27 | 13.5 | 40 |
-| `US42` | I²C 0x70, ultrasonic | 400 | 25 (computed 30) | 15 | 100 |
-| `TOF10120_I2C` | I²C 0x52, laser ToF | 200 | 30 (computed 45) | 22.5 | 100 |
-| `TERARANGER_EVO` | I²C 0x31 | its own “out of range” code | 90 | 45 | 70 |
+| `SRF10` | I2C, ultrasonic; not part of the common build (2 targets) | 600 | 50 | 25 | 70 |
+| `VL53L0X` | I2C 0x29, laser ToF | 250 | 90 | 45 | 33 |
+| `VL53L1X` | I2C, laser ToF | 300 | 27 | 13.5 | 40 |
+| `US42` | I2C 0x70, ultrasonic | 400 | 25 (computed 30) | 15 | 100 |
+| `TOF10120_I2C` | I2C 0x52, laser ToF | 200 | 30 (computed 45) | 22.5 | 100 |
+| `TERARANGER_EVO` | I2C 0x31 | its own “out of range” code | 90 | 45 | 70 |
 | `MSP` | a UART with the MSP function, the message `MSP2_SENSOR_RANGEFINDER` | none | 90 | 45 | 30 |
 | `BENEWAKE` | UART `RANGEFINDER`, 115200, the TFmini protocol | none | 90 | 45 | 30 |
 | `USD1_V0` | UART `RANGEFINDER`, 115200 (an NRA radar on the US-D1 protocol) | none | 90 | 45 | 30 |
 | `NRA` | UART `RANGEFINDER`, 115200 (NanoRadar NRA15 / NRA24) | none | 90 | 45 | 30 |
 | `FAKE` | simulator data (X-Plane, RealFlight, HITL) | 250 | 90 | 45 | 30 |
 
-The values are taken from `drivers/rangefinder/*.c` and `rangefinder_virtual.h`. The I²C drivers return “out of range” above their limit by themselves. The serial drivers have no limit: the `maxRangeCm` field is filled with the number 250 but is not read anywhere, and a radar faithfully reports its tens of meters. How much of that goes into the estimator is decided by one setting, `inav_max_surface_altitude`.
+The values are taken from `drivers/rangefinder/*.c` and `rangefinder_virtual.h`. The I2C drivers return “out of range” above their limit by themselves. The serial drivers have no limit: the `maxRangeCm` field is filled with the number 250 but is not read anywhere, and a radar faithfully reports its tens of meters. How much of that goes into the estimator is decided by one setting, `inav_max_surface_altitude`.
 
 The HC-SR04 and US-100 sensors are not supported (`docs/Rangefinder.md`).
 
@@ -164,9 +164,9 @@ The accuracy of such a hold depends on the texture and light under the aircraft;
 |---|---|---|
 | `NONE` | the default | |
 | `AUTO` | tries MS4525, MS5525, then ADC (if a channel is assigned); in builds with `USE_PITOT_FAKE` (SITL) the chain ends at FAKE | does not detect DLVR, VIRTUAL or MSP; if not found, `HWFAIL` |
-| `MS4525` | I²C 0x28, ±1 psi (6895 Pa) | up to 106 m/s |
-| `MS5525` | I²C 0x76 or 0x77 | new in 9.x |
-| `DLVR-L10D` | I²C, ±10 inches of water (2488 Pa) | up to 64 m/s; explicit selection only |
+| `MS4525` | I2C 0x28, ±1 psi (6895 Pa) | up to 106 m/s |
+| `MS5525` | I2C 0x76 or 0x77 | new in 9.x |
+| `DLVR-L10D` | I2C, ±10 inches of water (2488 Pa) | up to 64 m/s; explicit selection only |
 | `ADC` | an analog MPXV7002DP, `airspeed_adc_channel` | expects a 1:1 divider and a zero at 2.5 V |
 | `MSP` | `MSP2_SENSOR_AIRSPEED` | explicit selection only |
 | `VIRTUAL` | computed from GPS and the wind estimate | needs `feature GPS`; without it the sensor is quietly disabled and `HWFAIL` does not appear: the only exception to the “selected but not found” rule |
@@ -208,7 +208,7 @@ With no wind estimate, the full GPS speed is taken; with no fix, `fw_reference_a
 What 9.1.0 does not have: fixed-wing navigation still holds the throttle by pitch (`nav_fw_pitch2thr`, `inav-wing`) and does not control airspeed; there is no built-in stall warning either; its role is played by the blinking from `osd_airspeed_alarm_min`. Hence the answer to the question “do I need a pitot”: INAV flies without one, and a pitot gives PID gains tied to speed rather than to throttle (gliding with the motor off, diving) and the speed on the screen. Enable `apa_pow` (the description recommends 120) only with a verified pitot: with `apa_pow` = 120 **an airspeed that reads twice too high reduces the gains to 0.44 of the tuned ones**, and one that reads half the real value raises them to the 2.0 limit.
 
 ### Temperature
-In addition to the built-in gyro and barometer temperatures, there can be up to 8 external sensors: LM75 on I²C (addresses 0x48–0x4F, numbers 0–7 in INAV) and DS18B20 through the DS2482 I²C-to-1-Wire bridge. Sensors found at power-up get into free slots by themselves.
+In addition to the built-in gyro and barometer temperatures, there can be up to 8 external sensors: LM75 on I2C (addresses 0x48–0x4F, numbers 0–7 in INAV) and DS18B20 through the DS2482 I2C-to-1-Wire bridge. Sensors found at power-up get into free slots by themselves.
 
 `temp_sensor <slot 0–7> <type> <address> <alarm_min> <alarm_max> <OSD symbol> <label>`
 

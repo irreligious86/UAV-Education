@@ -87,7 +87,7 @@ Numbers in advance, not on site: the gust limit for the aircraft, the minimum ba
 > - **Steps:** 1 is calculation, 2 field (log in wind or tether), 3–4 calculation and paper, 5 paper (“go / no-go” sheet)
 > - **Expected result:** a wind and gust table at 30, 60, 100 m for α = 1/7 and 0.25; the gust limit; density altitude and thrust loss for two cases; the decoded report; a sheet with numbers
 > - **Pass criteria:** 7 m/s at 10 m → ≈ 9.7 m/s at 100 m; gust limit 50–60 % of max speed, hover throttle below ~70 %; script prints `DA 3025 m, ρ/ρ0 0.74, thrust 74%, hover power 116%`; a number in every sheet line; in full in the self-check at the end
-> - **Typical errors:** calm at the ground but the aircraft cannot return at height means the limit was taken from ground wind; sluggish in the mountains means density altitude was ignored; a voltage warning right after take-off in winter means a cold battery
+> - **Typical errors:** calm at the ground but the aircraft cannot return at height means the limit was taken from ground wind; sluggish in the mountains means density altitude was ignored; a voltage warning right after takeoff in winter means a cold battery
 > - **Safety:** tether anchored to a heavy base, pilot in safety glasses; nobody within 15 m (30 m for 7″ and larger) of the whole path; abort: on the tether, disarm with the ARM switch; in flight, sticks centered and land
 
 ### Step 1. Wind profile

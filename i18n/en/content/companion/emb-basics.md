@@ -53,10 +53,10 @@ A hardware timer that resets the MCU if it is not "fed". Betaflight/ArduPilot/PX
 
 {{diagram:fc-loop-125us|One 8 kHz loop: gyro read by DMA, filters, PID and mixer, a DShot frame by DMA; a UART interrupt squeezes in, and the rest of the loop goes to slow tasks (orders of magnitude, not an exact profile).}}
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** the gyro's "data ready" signal and the data itself over SPI (`f-fc-sensors`, `emb-protocols`); CRSF frames over a UART (`link-protocols`).
-- **Puts out:** the "gyro → PID → DShot" loop with low jitter, to the motors through the ESCs (`f-motors-esc`); the remaining time to the OSD, blackbox, and telemetry (`bf-intro`).
+- **Receives:** the gyro's "data ready" signal and the data itself over SPI (`f-fc-sensors`, `emb-protocols`); CRSF frames over a UART (`link-protocols`).
+- **Provides:** the "gyro → PID → DShot" loop with low jitter, to the motors through the ESCs (`f-motors-esc`); the remaining time to the OSD, blackbox, and telemetry (`bf-intro`).
 - **If you get this wrong:** a blocking wait in the control loop → missed loops, a D-term jump, twitching motors; it looks like bad tuning, but `tasks` shows it as overload and jitter (`bf-intro`). An LED strip on a motor's DMA stream or timer → DShot breaks, and the motor does not start; the timer map is in `bf-led-buzzer`.
 
 ## practice

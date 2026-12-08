@@ -87,10 +87,10 @@ The key (32 bytes) reaches the autopilot in a `SETUP_SIGNING` (256) message over
 
 What signing does **not** do: it does not encrypt (telemetry is still readable), it does not protect against jamming, and it is useless if the key sits in the open on a laptop. For encryption, use a VPN over an IP link (WireGuard) or a radio with built-in AES.
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** a byte stream from a UART driver with a ring buffer (`emb-protocols`); an XML dialect shared by the autopilot, the companion, and the GCS; the signing key over a trusted link.
-- **Puts out:** valid frames with sysid/compid to routing, and seq to loss counting (`mav-routing`); unpacked messages to the protocol exchanges (`mav-services`); protection against spoofed commands (`f-remote-id-security`).
+- **Receives:** a byte stream from a UART driver with a ring buffer (`emb-protocols`); an XML dialect shared by the autopilot, the companion, and the GCS; the signing key over a trusted link.
+- **Provides:** valid frames with sysid/compid to routing, and seq to loss counting (`mav-routing`); unpacked messages to the protocol exchanges (`mav-services`); protection against spoofed commands (`f-remote-id-security`).
 - **If you get this wrong:** dialects diverged on one message → CRC_EXTRA does not match and the frame is silently dropped: the heartbeat is there, but the sensor data never reaches the autopilot (`mav-component`). A home-made parser that checks `len == sizeof(struct)` drops truncated frames → "random loss" of commands and extra retries (`mav-services`).
 
 ## practice
@@ -102,7 +102,7 @@ What signing does **not** do: it does not encrypt (telemetry is still readable),
 > - **Expected result:** the frame markup checked against `decode_frame.py`; a failing CRC when payload and seq are corrupted; the `SYS_STATUS` explanation; the received dialect message; the loss percentage by seq
 > - **Pass criteria:** `tests/test_protocol.py` passes; the markup matches `decode_frame.py` field for field; your message's CRC_EXTRA matches the function; losses close to the set 20 %; in full in the self-check at the end
 > - **Typical errors:** the `SYS_STATUS` test fails — extension fields not excluded; a message never arrives — different definitions, CRC_EXTRA mismatch; 50 % loss on a good radio — two senders with the same sysid/compid
-> - **Safety:** no hardware — no physical risk
+> - **Safety:** no hardware, so no physical risk
 
 ### Step 1. A decoder by hand
 `examples/mavlink/` contains `mavlink_crc.py` and `decode_frame.py`. First, without opening them, take the hex string of a HEARTBEAT frame (the test prints one, or use `mavlink_connection(...).mav.heartbeat_encode(...).pack(...)`) and mark every field on paper using the table above. Then run:

@@ -67,10 +67,10 @@ A script started from a terminal over SSH dies with the session. On board, every
 ### Time and logs
 A Pi without an RTC and without a network boots with a stale clock (the time saved at the last shutdown by fake-hwclock, or 1970 on a bare system): there is no accurate time after boot, and absolute timestamps before synchronization are meaningless. A practical approach: at startup the script records a pair (`SYSTEM_TIME.time_unix_usec` from MAVLink, the flight controller's GPS time, and its own `time.monotonic()`) and from then on uses monotonic timestamps (a `TimeUS`-like counter plus the recorded synchronization moment); during analysis the companion logs are matched to the flight controller's DataFlash log using that pair. The Pi 5 has an RTC battery connector; with a battery, the time survives a power-off without a network.
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** MAVLink from the FC telemetry port at 921600 (`comp-mavlink`); 5 V from a dedicated BEC with current headroom (`el-power-design`); GPS time through `SYSTEM_TIME`.
-- **Puts out:** one FC stream to several clients through mavlink-router (`mav-routing`); setpoints from your scripts to the autopilot (`ap-companion`); logs with monotonic timestamps for matching against DataFlash (`ap-logs`).
+- **Receives:** MAVLink from the FC telemetry port at 921600 (`comp-mavlink`); 5 V from a dedicated BEC with current headroom (`el-power-design`); GPS time through `SYSTEM_TIME`.
+- **Provides:** one FC stream to several clients through mavlink-router (`mav-routing`); setpoints from your scripts to the autopilot (`ap-companion`); logs with monotonic timestamps for matching against DataFlash (`ap-logs`).
 - **If you get this wrong:** the mini UART is still in use on a Pi 3/4 → the baud rate drifts with the core clock, there is no stable 921600, and the GCS sees packet loss (`mav-routing`). Undervoltage or overheating → throttling, the vision algorithm "suddenly got slower", and the loop latency grows (`per-edge-ml`).
 
 ## practice

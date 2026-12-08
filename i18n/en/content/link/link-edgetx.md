@@ -83,7 +83,7 @@ Formulas (from `mixer.cpp`, `pulses/ppm.cpp`, `pulses/crossfire.cpp`):
 
 {{lesson:bf-rates-rc|How Betaflight turns channel microseconds into deg/s: the Actual formula, RC smoothing and feedforward, which is why expo in the radio stays at zero.}}
 
-**Trims are turned off for a multicopter.** A trim shifts the channel center (up to ±25 %, about ±128 µs; the default `Fine` step is 0.4 %). The flight controller takes the shifted center as a command: in Acro the aircraft slowly rotates, and on yaw the arming check may fail. Drift is cured by accelerometer calibration and tuning, not by trim. To turn them off: in every Inputs line set the `Trim` field to `OFF` (or remove `Trim` in the Mixes lines). The freed trim buttons can be used as sources.
+**Trims are turned off for a multicopter.** A trim shifts the channel center (up to ±25 %, about ±128 µs; the default `Fine` step is 0.4 %). The flight controller takes the shifted center as a command: in Acro the aircraft slowly rotates, and on yaw the arming check may fail. Drift is fixed by accelerometer calibration and tuning, not by trim. To turn them off: in every Inputs line set the `Trim` field to `OFF` (or remove `Trim` in the Mixes lines). The freed trim buttons can be used as sources.
 
 ### A quadcopter model step by step
 The example's switch layout: `SA` two-position, `SB` and `SC` three-position, `SD` two-position. A two-position switch as a source gives −100 % (up) and +100 % (down), a three-position one −100 / 0 / +100.
@@ -215,9 +215,9 @@ The radio reports `Receiver No.` (0–63) to the module as the model number; Edg
 - **Trainer:** `Master` (instructor) and `Slave` (student) connect by cable through the `Jack` socket, over SBUS/CPPM in the module bay, over Bluetooth, through the multiprotocol module or CRSF. The instructor hands chosen channels to the student with a switch (the `Trainer` special function).
 - **Simulator:** over USB the radio selects `USB Joystick (HID)` and shows up on the computer as a game controller without drivers. In `Classic` mode channels CH1–CH8 are axes and CH9–CH32 are buttons; `Advanced` lets you assign an axis or button to each channel. Make a separate model for the simulator with Internal and External RF off: the radio does not transmit and lasts longer. The simulator reads the same channels after the mixes, so the arm switch and modes work as in real life. How many hours to fly before the first real flight and which simulator to choose are in the `ops-pilot-training` module; the community guideline is at least 5–10 hours in Acro.
 
-### Where it fits in the system
-- **Takes in:** channel and mode-range requirements from the flight controller (`bf-modes-osd`, `bf-rates-rc`), link and arm parameters from ExpressLRS (`link-elrs`), CRSF telemetry frames over the return link (`link-protocols`).
-- **Puts out:** 16 channels in CRSF units to the module and on to the receiver, the model number for Model Match, voice alarms and a CSV log for the pilot; the last coordinates for the search procedure in `ops-field`.
+### Place in the system
+- **Receives:** channel and mode-range requirements from the flight controller (`bf-modes-osd`, `bf-rates-rc`), link and arm parameters from ExpressLRS (`link-elrs`), CRSF telemetry frames over the return link (`link-protocols`).
+- **Provides:** 16 channels in CRSF units to the module and on to the receiver, the model number for Model Match, voice alarms and a CSV log for the pilot; the last coordinates for the search procedure in `ops-field`.
 - **If you get this wrong:** expo or weight in the radio distort the rates and `rxrange` in `bf-rates-rc`; an arm that does not use the full travel of CH5 leaves ELRS in the "disarmed" state, so Dynamic Power will not raise the power to maximum on telemetry loss (`link-elrs`); trims left on cause drift in Acro; a model copy with the same receiver number breaks the failsafe check from `bf-failsafe` on someone else's aircraft.
 
 ## practice

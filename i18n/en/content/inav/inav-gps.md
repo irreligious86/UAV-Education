@@ -116,9 +116,9 @@ The hover throttle for the altitude controller is `nav_mc_hover_thr` (1300): set
 > - **Equipment and software:** INAV and Configurator 9.1 (Ports, GPS tabs), a UBLOX GPS (M8, M9 or M10), an I2C compass on a mast; the step 3 exercise needs no hardware
 > - **Input data:** the step 3 RTH lines (`nav_rth_altitude = 5000`); defaults `nav_min_rth_distance` = 500, `nav_auto_speed` = 500, `nav_rth_abort_threshold` = 50000, `inav_max_eph_epv` = 1000
 > - **Steps:** 1–2: bench (connecting GPS and compass, compass calibration in the open); 3: RTH in the CLI and the paper exercise; 4: field, RTH and safehome test
-> - **Expected result:** the 2 × 5 altitude table, unit conversions, safehome and heading answers; HDOP, satellites and RTH behaviour in the log
+> - **Expected result:** the 2 × 5 altitude table, unit conversions, safehome and heading answers; HDOP, satellites and RTH behavior in the log
 > - **Pass criteria:** from 30 m: CURRENT 30, EXTRA 80, FIXED 50, MAX 95, AT_LEAST 50; from 70 m: 70, 120, 50, 95, 70; 600 m takes 120 s; modes off above 10 m; on hardware, RTH climbs to the altitude from your table within a few meters on the OSD, HDOP and satellites logged; in full in the self-check at the end
-> - **Typical errors:** AT_LEAST from 70 m written as 50 (that is FIXED); EXTRA computed as 50 m, so RTH climbs “into the sky”; `nav_rth_altitude = 5000` read as 5000 m (the unit is centimetres); a compass heading error, so POSHOLD drifts in a spiral
+> - **Typical errors:** AT_LEAST from 70 m written as 50 (that is FIXED); EXTRA computed as 50 m, so RTH climbs “into the sky”; `nav_rth_altitude = 5000` read as 5000 m (the unit is centimeters); a compass heading error, so POSHOLD drifts in a spiral
 > - **Safety:** only after the heading and home check (`inav-intro`, step 3b), POSHOLD ±2 m at 5–10 m and failsafe set; nobody within 15 m (30 m for 7″+), pilot at least 15 m from home; if it has not turned home in 3 s, the distance to home grows or it circles, switch to ANGLE and land
 
 ### Step 1. Connection

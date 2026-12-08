@@ -91,7 +91,7 @@ The search starts before the sortie: without coordinates and a buzzer, searching
 - **Not found.** A logbook entry: coordinates, time, what is on board (battery, data storage); if the aircraft is registered and has Remote ID, act according to your country's rules.
 
 ### Case
-The working channel E5 (5885 MHz, outside the licence-free 5725–5875 MHz band in many countries; check local rules) turned out to be occupied by a crashed aircraft that kept transmitting until the end of the session. Solution: F1 (5740 MHz) was chosen as the nearest free frequency taking into account the two neighbors' channels, the change was made first on two transmitters and a few drones as a test, then on all of them. The main lesson: a table of the occupied frequencies at the site must exist before an incident.
+The working channel E5 (5885 MHz, outside the license-free 5725–5875 MHz band in many countries; check local rules) turned out to be occupied by a crashed aircraft that kept transmitting until the end of the session. Solution: F1 (5740 MHz) was chosen as the nearest free frequency taking into account the two neighbors' channels, the change was made first on two transmitters and a few drones as a test, then on all of them. The main lesson: a table of the occupied frequencies at the site must exist before an incident.
 
 ### Standard radio exchange protocol (a team of 2–4 people)
 | Event | Phrase | Reply |

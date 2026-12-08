@@ -80,7 +80,7 @@ With r = 0.246 m and KM = 0.05, a 10° tilt gives ×1.84 in yaw at the cost of 1
 
 ## practice
 > **Lab card**
-> - **Goal:** build the mixing matrix of your frame the way PX4 does, analyse saturation, a hexa motor failure and motor tilt, and port the mix to the firmware with a hover-log check
+> - **Goal:** build the mixing matrix of your frame the way PX4 does, analyze saturation, a hexa motor failure and motor tilt, and port the mix to the firmware with a hover-log check
 > - **Equipment and software:** Python 3 + numpy/scipy (`alloc.py`, `demo.py`), PX4 SITL (`sihsim_hex`), Betaflight or ArduPilot (`FRAME_CLASS` = 15, script); for hardware — your vehicle, a smoke stopper, motor test
 > - **Input data:** none; the dead cat 7" and `10044_sihsim_hex` hexa geometry are in the code of steps 2 and 4; for your frame — motor coordinates relative to the CG
 > - **Steps:** 1–5 — Python calculation: allocator, your frame, saturation, hexa without a motor, motor tilt; 6 — porting to firmware and PX4 SITL; then bench without props (motor test, signs) and field — hover with a log

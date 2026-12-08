@@ -109,10 +109,10 @@ A tag `viking7-v12` on the commit you flew with; `CHANGELOG.md` by version; a Gi
 
 {{diagram:config-ci|A config change as a code change: export, commit, check invariants and SITL, review, release with a way to roll back.}}
 
-### Where it fits
+### Place in the system
 
-- **Takes in:** the Betaflight `diff all` (`bf-cli-automation`) and the ArduPilot `.param`; the invariant rules from the failsafe modules (`bf-failsafe`, `ap-safety-fs`); the rename tables between versions (`bf-intro`); SITL for the autotest (`ap-sitl`); the log analysis functions for check flights (`data-python`).
-- **Hands off:** the config tag you flew with, to the test log and the documentation package (`eng-systems`); a change history with reasons and logs; a tested rollback; a red CI before a broken config reaches the aircraft.
+- **Receives:** the Betaflight `diff all` (`bf-cli-automation`) and the ArduPilot `.param`; the invariant rules from the failsafe modules (`bf-failsafe`, `ap-safety-fs`); the rename tables between versions (`bf-intro`); SITL for the autotest (`ap-sitl`); the log analysis functions for check flights (`data-python`).
+- **Provides:** the config tag you flew with, to the test log and the documentation package (`eng-systems`); a change history with reasons and logs; a tested rollback; a red CI before a broken config reaches the aircraft.
 - **If you get this wrong:** a config flashed after a firmware update without the invariant check → a parameter was renamed and the failsafe silently does not work; it comes to light on an RC loss in the field (`ap-safety-fs`). The autotest set `FS_THR_ENABLE` itself → green CI with a broken config. A commit without a reason and a log → a month later nobody knows why D was changed, and the tuning starts from scratch (`bf-pid`).
 
 ## practice

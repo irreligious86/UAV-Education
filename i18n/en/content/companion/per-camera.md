@@ -156,10 +156,10 @@ The Brown–Conrady distortion model, the `cv2.calibrateCamera` procedure and th
 | Calibration | `cv2.findChessboardCorners`, `cornerSubPix`, `calibrateCameraExtended` | OpenCV 5.0.0 (PyPI `opencv-python-headless`, current 5.1.0.95) |
 | Pi modes and focus | `rpicam-hello --list-cameras`; picamera2 `LensPosition` | Raspberry Pi OS Bookworm and later |
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** power and the companion computer (`comp-raspberry`, `comp-jetson-nano`); the autopilot time through `SYSTEM_TIME`/`TIMESYNC` (`mav-services`); the bitrate from the link budget (`rf-link-budget`).
-- **Hands off:** a fresh frame with a timestamp to the detector (`per-cv`); the camera offset and orientation relative to the IMU to the geometry (`per-geometry`); an H.264 stream to QGC.
+- **Receives:** power and the companion computer (`comp-raspberry`, `comp-jetson-nano`); the autopilot time through `SYSTEM_TIME`/`TIMESYNC` (`mav-services`); the bitrate from the link budget (`rf-link-budget`).
+- **Provides:** a fresh frame with a timestamp to the detector (`per-cv`); the camera offset and orientation relative to the IMU to the geometry (`per-geometry`); an H.264 stream to QGC.
 - **If you get this wrong:** the program takes the first frame in the queue instead of the latest → the detector works on a stale picture and the tracking loop oscillates (`per-tracking`). Rolling shutter under vibration and fast rotation → "jello", VIO loses features (`per-visual-nav`); the source of the vibration is tracked down in `f-frame-mech`.
 
 ## practice

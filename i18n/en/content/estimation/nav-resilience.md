@@ -67,7 +67,7 @@ Methods of creating interference, countering specific jamming systems, and circu
 
 {{diagram:degradation-signatures|How to tell the types of navigation degradation apart from the log: satellites and accuracy, EKF innovations, compass.}}
 
-### Where it fits
+### Place in the system
 
 - **Receives:** the satellite count, HDOP and the accuracy estimate (`est-gnss`); the `XKF4` normalized innovations (`ap-ekf`); the level of on-board interference (`el-emi`); the site's table of occupied frequencies (`ops-field`).
 - **Provides:** the set of backup EKF sources and the action on position loss to the failsafe configuration (`ap-safety-fs`); a justified decision for the site to the engineering folder (`eng-method-101`); the GNSS row in the threat table (`f-remote-id-security`).

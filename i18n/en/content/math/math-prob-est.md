@@ -68,10 +68,10 @@ But the bias is not constant either: it slowly wanders (bias instability, flicke
 
 Raising `*_NSE` tells the filter "this sensor is worse than you thought": it will trust it less and, at the same time, reject it by the gates less often.
 
-### Where it fits
+### Place in the system
 
-- **Takes in:** gyro and accelerometer noise and bias from the datasheet and from a recording at rest (`est-sensors`); the GPS position scatter and its dependence on satellite geometry (`est-gnss`).
-- **Hands off:** the Kalman step as the fusion of two Gaussians to the filter (`est-kalman`); the meaning of innovation gates and "EKF variance" to reading EKF health (`ap-ekf`); the Allan deviation to choosing `EK3_GYRO_P_NSE` and `EKF2_GYR_NOISE`.
+- **Receives:** gyro and accelerometer noise and bias from the datasheet and from a recording at rest (`est-sensors`); the GPS position scatter and its dependence on satellite geometry (`est-gnss`).
+- **Provides:** the Kalman step as the fusion of two Gaussians to the filter (`est-kalman`); the meaning of innovation gates and "EKF variance" to reading EKF health (`ap-ekf`); the Allan deviation to choosing `EK3_GYRO_P_NSE` and `EKF2_GYR_NOISE`.
 - **If you get this wrong:** you set `*_M_NSE` too low ("the sensor is better than it is") → the computed innovation spread (P + R) is smaller than the real one → the filter chases the noise, and ordinary measurement noise falls outside the gates and is rejected → "EKF variance" and an EKF failsafe in flight (`ap-ekf`, `ap-safety-fs`). You treated GPS errors as Gaussian where there is multipath → heavy-tailed outliers; how to recognize them is in `nav-resilience`.
 
 ## practice

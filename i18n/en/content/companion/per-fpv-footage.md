@@ -135,9 +135,9 @@ Filming people and private property is regulated separately from flying and diff
 | (c) Indoor cinewhoop | O4 Pro or a lightweight camera | no ND; shutter 1/100 (50 Hz mains) or 1/120 (60 Hz) | 50 or 60 fps per the mains | Gyroflow; on the O4, a soft mount or Optical correction | flicker, ISO noise, prop guards in the frame |
 | (d) Long-range flight | a lightweight 5 V camera or onboard recording | ND8–16 for 180°, since the flying is smooth | 2.7K–4K30/60, card capacity for the duration | Gyroflow with horizon lock | GPS C/N0 with and without the camera, whether the card is big enough, OSD coordinates in the goggle DVR |
 
-### Where it fits
-- **Takes in:** the frame mechanics and prop balancing (`f-frame-mech`), on which jello depends; the flight controller's gyro log (`bf-blackbox`) for Gyroflow; 5 V power from a BEC (`el-power-design`); the onboard recording and the DVR from the video system (`link-digital-video`, `bf-hd-osd-video`).
-- **Hands off:** the mass and the center-of-mass shift, to the tune (`bf-pid`) and the flight time (`f-aero-props`); the DVR with OSD coordinates, to the search for a downed aircraft (`ops-field`); the onboard recording, to crash analysis.
+### Place in the system
+- **Receives:** the frame mechanics and prop balancing (`f-frame-mech`), on which jello depends; the flight controller's gyro log (`bf-blackbox`) for Gyroflow; 5 V power from a BEC (`el-power-design`); the onboard recording and the DVR from the video system (`link-digital-video`, `bf-hd-osd-video`).
+- **Provides:** the mass and the center-of-mass shift, to the tune (`bf-pid`) and the flight time (`f-aero-props`); the DVR with OSD coordinates, to the search for a downed aircraft (`ops-field`); the onboard recording, to crash analysis.
 - **If you get this wrong:** a 159 g GoPro without rechecking the tune → pitch oscillations and hot motors show up in Blackbox (`bf-pid`); the camera's Wi-Fi and its power next to the GPS → C/N0 drops and GPS Rescue misbehaves (`el-emi`); onboard recording instead of the goggle DVR → after losing the aircraft there is no last frame to search with (`ops-field`).
 
 ## practice

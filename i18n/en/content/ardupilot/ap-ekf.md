@@ -81,7 +81,7 @@ A HeeWing T1 on its stock F405: there is no compass on board at all, and the GPS
 > - **Expected result:** `ERR` 11/2 and the `POS` deviation as a number; the time from glitch start to the failsafe and what the vehicle did; seconds and meters of flight for GSF yaw to converge
 > - **Pass criteria:** `ERR` with `Subsys` 11, `ECode` 2 (after recovery, 0); failsafe triggered deliberately (`ERR` for subsystem 17, action exactly per `FS_EKF_ACTION`); GSF convergence recorded; in full in the self-check at the end
 > - **Typical errors:** variances rose but nothing happened — 1 or 2 selected and the mode does not require position (only 3 lands from any mode); yaw undefined on the ground with `EK3_SRC1_YAW = 8` — not an error; raising `FS_EKF_THRESH` blindly
-> - **Safety:** no hardware (SITL) — no physical risk
+> - **Safety:** no hardware (SITL), so no physical risk
 
 ### Step 1. Checking EKF health
 1. In Mission Planner, open the EKF status window from the HUD: the variance bars should be green and low.

@@ -94,8 +94,8 @@ The input is an instruction or a `.params` file for 1.15; the decision is from t
 
 ### Place in the system
 
-- **Takes in:** the order of QGC screens and the defaults (`px4-intro`); the motor protocol (`f-motors-esc`); the ELRS receiver and the CRSF frame (`link-elrs`, `link-protocols`).
-- **Gives out:** used and free ports to the peripherals layout (`px4-hardware-peripherals`); output functions and the `CA_*` geometry to control allocation (`px4-control`); `BAT1_V_DIV` and `BAT1_A_PER_V` to the remaining-charge estimate and `COM_LOW_BAT_ACT`; the free TELEM2 port to the companion (`px4-companion-jetson`); the first ULog to Flight Review.
+- **Receives:** the order of QGC screens and the defaults (`px4-intro`); the motor protocol (`f-motors-esc`); the ELRS receiver and the CRSF frame (`link-elrs`, `link-protocols`).
+- **Provides:** used and free ports to the peripherals layout (`px4-hardware-peripherals`); output functions and the `CA_*` geometry to control allocation (`px4-control`); `BAT1_V_DIV` and `BAT1_A_PER_V` to the remaining-charge estimate and `COM_LOW_BAT_ACT`; the free TELEM2 port to the companion (`px4-companion-jetson`); the first ULog to Flight Review.
 - **If you get it wrong here:** two drivers on one port, and QGroundControl will not stop you; at boot only the first one starts and the second silently does not (a `Conflicting config` line in `dmesg`, absent on boards with a trimmed firmware, see `px4-hardware-peripherals`) → the receiver or the bridge to the companion goes silent (`px4-companion-jetson`). `BAT1_A_PER_V` not calibrated against the charger → the remaining charge is computed wrong → the low-battery failsafe fires at the wrong time; cross-check with the charger's mAh and the ULog (`px4-intro`).
 
 ## practice

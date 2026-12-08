@@ -142,8 +142,8 @@ The safeguards from the "Tracking" module (limits, watchdog, the `COM_OF_LOSS_T`
 
 ### Place in the system
 
-- **Takes in:** uORB topics through `uxrce_dds_client` (`px4-architecture`); the on-board port and baud rate `UXRCE_DDS_CFG` (`px4-companion-jetson`); QoS and the ROS 2 axis conventions (`ros2-basics`).
-- **Hands on:** `/fmu/out/*` to ROS 2 nodes; `TrajectorySetpoint` to the position controller (`px4-control`); the three Offboard messages to the state machine (`ros2-px4`) and the tracking loop (`per-tracking`).
+- **Receives:** uORB topics through `uxrce_dds_client` (`px4-architecture`); the on-board port and baud rate `UXRCE_DDS_CFG` (`px4-companion-jetson`); QoS and the ROS 2 axis conventions (`ros2-basics`).
+- **Provides:** `/fmu/out/*` to ROS 2 nodes; `TrajectorySetpoint` to the position controller (`px4-control`); the three Offboard messages to the state machine (`ros2-px4`) and the tracking loop (`per-tracking`).
 - **If you get it wrong here:** you send an ENU setpoint without converting to NED → z with an "up" sign drives the vehicle into the ground on takeoff (`math-linalg-rot`). The node stalls on inference longer than `COM_OF_LOSS_T` → PX4 exits Offboard per `COM_OBL_RC_ACT`, which looks like a spontaneous mode change from the outside (`ros2-app-arch`). The topic name is typed by hand → after a firmware upgrade to 1.18 `vehicle_status_v1` goes silent and the node treats the status as stale (`ros2-px4`).
 
 ## practice

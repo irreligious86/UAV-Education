@@ -89,10 +89,10 @@ Flow with a rangefinder on PX4 is a chain of three links, and every one is off b
 
 | Link | Parameter | Default | What to set |
 |---|---|---|---|
-| Flow driver (I²C/SPI) | `SENS_EN_PMW3901`, `SENS_EN_PAA3905`, `SENS_EN_PAW3902`, `SENS_EN_PX4FLOW` | 0 | 1 for your sensor |
+| Flow driver (I2C/SPI) | `SENS_EN_PMW3901`, `SENS_EN_PAA3905`, `SENS_EN_PAW3902`, `SENS_EN_PX4FLOW` | 0 | 1 for your sensor |
 | Flow driver (UART, ThoneFlow) | `SENS_TFLOW_CFG` | 0 | the sensor's port |
 | Flow over CAN or MAVLink | `UAVCAN_SUB_FLOW` (CAN); MAVLink `OPTICAL_FLOW_RAD` needs no separate enabling | 0 | 1 for a CAN module (`el-dronecan`) |
-| Rangefinder (I²C) | `SENS_EN_VL53L1X`, `SENS_EN_SF1XX` (model number 1…7; in 1.18, 1…9, adding GRF250 and GRF500), `SENS_EN_LL40LS` (1 PWM, 2 I²C) | 0 | 1 / model / interface |
+| Rangefinder (I2C) | `SENS_EN_VL53L1X`, `SENS_EN_SF1XX` (model number 1…7; in 1.18, 1…9, adding GRF250 and GRF500), `SENS_EN_LL40LS` (1 PWM, 2 I2C) | 0 | 1 / model / interface |
 | Rangefinder (UART) | `SENS_TFMINI_CFG`, `SENS_SF0X_CFG` and other `SENS_*_CFG` | 0 | the port; the driver list is in `px4-hardware-peripherals` |
 | Flow mounting | `SENS_FLOW_ROT` (0 means the sensor X axis points forward, in 45° steps), `EKF2_OF_POS_X/Y/Z` | 0 | rotation and lens offset from the center of mass |
 | Flow scale | `SENS_FLOW_SCALE` (since 1.16; 0.5…1.5) | 1.0 | a correction if the distance traveled by flow systematically disagrees with a tape measure |
@@ -101,7 +101,7 @@ Flow with a rangefinder on PX4 is a chain of three links, and every one is off b
 
 If a `SENS_EN_*` parameter is missing in QGC, the driver is not in the board's build: for example, the default builds of fmu-v5, fmu-v6c and fmu-v6x v1.18.0 contain no flow driver at all (in v1.17.0 fmu-v6c and fmu-v5 had them); then use flow over CAN, MAVLink or your own build. The rule: the input is the sensor and the bus; the decision is a row of the table; the check after a reboot is that `listener vehicle_optical_flow` and `listener distance_sensor` show fresh messages and `listener estimator_status_flags` shows `cs_opt_flow: True`. On 1.16+ the `EKF2_OF_CTRL` = 1 default has a downside: flow connected "just to try it" on a vehicle with GPS will also be fused; if you do not need it, set 0. Adjust the `SENS_FLOW_SCALE` scale last: first `SENS_FLOW_ROT` and the rangefinder height, because a rotation error looks like a scale error on one axis.
 
-### Where it fits
+### Place in the system
 
 - **Receives:** velocity from flow and height from the rangefinder (`est-alt-sources`); the pose from VIO or SLAM (`per-visual-nav`); the motion-capture pose through ROS 2 (`ros2-ardupilot`); innovation gates and the delayed time horizon (`est-kalman`).
 - **Provides:** position, velocity and heading to the `EK3_SRC1_*` set, which Loiter, Guided and Auto rely on without GNSS (`ap-ekf`); a stable position for control from a companion computer (`ap-companion`).

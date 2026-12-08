@@ -81,9 +81,9 @@ ArduPilot: `INS_GYRO_FILTER`/`INS_ACCEL_FILTER` (a 20 Hz LPF for the accel by de
 
 {{diagram:imu-error-model|The MEMS error model: calibration removes scale and misalignment, the EKF estimates bias, and mechanics and filters handle noise and vibration.}}
 
-### Where it fits
+### Place in the system
 
-- **Receives:** raw chip data over SPI and I²C (`f-fc-sensors`); frame vibration, through the gyro's g-sensitivity and accelerometer clipping (`f-frame-mech`); magnetic interference from currents (`el-emi`) and the battery current to subtract it, via CompassMot or MagFit (`ap-sensors`).
+- **Receives:** raw chip data over SPI and I2C (`f-fc-sensors`); frame vibration, through the gyro's g-sensitivity and accelerometer clipping (`f-frame-mech`); magnetic interference from currents (`el-emi`) and the battery current to subtract it, via CompassMot or MagFit (`ap-sensors`).
 - **Provides:** calibrated gyro, accelerometer and compass to the attitude filter and the EKF (`est-attitude`, `est-kalman`); the gyro to the filters before the PID (`bf-filters`); the barometer to the altitude sources (`est-alt-sources`).
 - **If you get this wrong:** a wrong `COMPASS_ORIENT` on an external compass → the measured field disagrees with the attitude, the heading jumps, and Loiter toilet-bowls (`nav-resilience`, `ap-ekf`). An accelerometer not recalibrated after an impact → the horizon is off by degrees and the vehicle drifts sideways in a self-leveling mode (`est-attitude`). Clipping from vibration → the EKF loses altitude (`ap-logs`).
 
@@ -93,7 +93,7 @@ ArduPilot: `INS_GYRO_FILTER`/`INS_ACCEL_FILTER` (a 20 Hz LPF for the accel by de
 > - **Equipment and software:** your flight controller with IMU and compass; ArduPilot (`LOG_DISARMED = 1`, Mission Planner / QGC) or Betaflight (blackbox), a spirit level
 > - **Input data:** none; ground logs are taken in steps 1, 2 and 4
 > - **Steps:** 1–2 — bench: 60 s logs at rest, cold board and after 10 minutes of warm-up; 3 — bench: accelerometer calibration; 4 — outdoors away from metal: a 360° level rotation and compass calibration
-> - **Expected result:** an IMU passport: gyro bias (mean) and std (standard deviation, i.e. the noise) on three axes, mean shift after warm-up, level after calibration, the MagX–MagY circle centre and `COMPASS_OFS_*`, |B| magnitude while rotating
+> - **Expected result:** an IMU passport: gyro bias (mean) and std (standard deviation, i.e. the noise) on three axes, mean shift after warm-up, level after calibration, the MagX–MagY circle center and `COMPASS_OFS_*`, |B| magnitude while rotating
 > - **Pass criteria:** |bias| < 0.1 °/s and std 0.05–0.3 °/s on each axis; shift after warm-up no more than 0.2 °/s; level ≤ 0.5° and 90 ± 1° on the side; |B| constant within ±5 %; in full in the self-check at the end
 > - **Typical errors:** bias of several °/s — zero calibration at power-up failed; level error 1–3° — the level was not on the frame; an ellipse instead of a circle and |B| varying more than ±5 % — soft iron or current interference
 > - **Safety:** all logs are taken on the ground and the motors are not started; no rotating parts — no physical risk

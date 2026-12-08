@@ -370,7 +370,7 @@ void loop() {
     Serial.printf(&quot;%lu,%d,%ld,%.3f,%.3f,%.0f\n&quot;, millis(), thrOut, (long)raw, volt, amp, rpm);
   }
 }</code></pre>
-<p>Without a board, the logic is checked on a PC: the same <code>main.cpp</code> is built with <code>g++ -std=c++17</code>, with the Arduino API replaced by stubs and with HX711 and INA226 simulators; in the safety test the HX711 is &quot;not ready&quot; the whole time, the PC sends commands at 5 Hz, the serial stub behaves like the Arduino <code>Stream</code> (a line without <code>\n</code> blocks <code>readStringUntil</code> for the whole timeout), and the INA226 simulator can report a reversed shunt or drop off the I²C bus. The output (identical for core 2 and core 3):</p>
+<p>Without a board, the logic is checked on a PC: the same <code>main.cpp</code> is built with <code>g++ -std=c++17</code>, with the Arduino API replaced by stubs and with HX711 and INA226 simulators; in the safety test the HX711 is &quot;not ready&quot; the whole time, the PC sends commands at 5 Hz, the serial stub behaves like the Arduino <code>Stream</code> (a line without <code>\n</code> blocks <code>readStringUntil</code> for the whole timeout), and the INA226 simulator can report a reversed shunt or drop off the I2C bus. The output (identical for core 2 and core 3):</p>
 <pre class="cli-block"><code>HX711 decode (DOUT pin mode INPUT_PULLUP):
   sent         0 -&gt; read         0
   sent         1 -&gt; read         1

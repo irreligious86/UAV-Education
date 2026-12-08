@@ -58,10 +58,10 @@ The drop across a 30 cm 12 AWG arm wire at 32 A: R = 0.0172 × 0.6 / 3.31 ≈ 3.
 
 {{diagram:redundancy-schemes|What each layout survives when a single motor fails.}}
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** T/W and the frame layout, which determine what is left after a motor failure (`f-physics`, `ctl-allocation`); the motor currents from the thrust table (`f-aero-props`); component failure rates (`ops-maintenance`).
-- **Puts out:** a power layout with two batteries, fuses and dual BECs (`el-power-design`); the failure table to the failsafe setup (`ap-safety-fs`); motor failure scenarios to testing in the simulator (`ap-sitl`, `ap-lua`).
+- **Receives:** T/W and the frame layout, which determine what is left after a motor failure (`f-physics`, `ctl-allocation`); the motor currents from the thrust table (`f-aero-props`); component failure rates (`ops-maintenance`).
+- **Provides:** a power layout with two batteries, fuses and dual BECs (`el-power-design`); the failure table to the failsafe setup (`ap-safety-fs`); motor failure scenarios to testing in the simulator (`ap-sitl`, `ap-lua`).
 - **If you get this wrong:** a hexa without T/W ≥ 2 margin on five motors → on a motor failure the mixer saturates, yaw is lost, the aircraft descends; in the log one `RCOU` channel sits at maximum (`ap-logs`). One power bus and one BEC → a connector failure cuts the log off without a disarm event (tree 6 in `diag-troubleshooting`).
 
 ## practice

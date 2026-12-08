@@ -99,10 +99,10 @@ How to choose:
 
 How to check a receiver swap: in Receiver the channels are AETR with endpoints at 988–2012, the OSD shows LQ, and with the radio switched off `RXLOSS` appears; on a Crossfire receiver, `FS. Mode = Cut` is set beforehand.
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** the channels the receiver got over the air (`link-elrs`); a flight controller UART of the right polarity, with or without an inverter (`bf-ports`, `f-fc-sensors`).
-- **Puts out:** 16 channels on the 988…2012 µs scale to the stick chain (`bf-rates-rc`); Link Statistics, LQ and RSSI dBm, for the OSD (`bf-modes-osd`); the link-loss signal, silence in CRSF or the failsafe flag in SBUS (`bf-failsafe`).
+- **Receives:** the channels the receiver got over the air (`link-elrs`); a flight controller UART of the right polarity, with or without an inverter (`bf-ports`, `f-fc-sensors`).
+- **Provides:** 16 channels on the 988…2012 µs scale to the stick chain (`bf-rates-rc`); Link Statistics, LQ and RSSI dBm, for the OSD (`bf-modes-osd`); the link-loss signal, silence in CRSF or the failsafe flag in SBUS (`bf-failsafe`).
 - **If you get this wrong:** inverted SBUS on a normal UART of an F4 board → garbage instead of frames, no channels, arming blocked by the `RXLOSS` flag (`bf-ports`, `bf-arming-safety`). Endpoints of 988…2012 not mapped to 1000…2000 → about 1.2 % of stick travel at each end (2.3 % in total) is dead; the `rxrange` command fixes it (`bf-rates-rc`).
 
 ## practice
@@ -112,7 +112,7 @@ How to check a receiver swap: in Receiver the channels are AETR with endpoints a
 > - **Input data:** none; the `get serialrx` output before the change
 > - **Steps:** 1 or 2 — connecting CRSF/ExpressLRS or SBUS; 3 — checking the channels in the Receiver tab; 4 — recording `get serialrx` and the channels, the failsafe and telemetry checks — all on the bench, failsafe without props
 > - **Expected result:** `get serialrx` output before and after the change; channel order and endpoints on the Receiver tab; the `RXLOSS` flag with the radio off; LQ and voltage sensors on the radio
-> - **Pass criteria:** `serialrx_provider = CRSF`, `serialrx_inverted = OFF`, `serialrx_halfduplex = OFF`; channels AETR, endpoints about 988–2012, centre 1500 ± a few units; `RXLOSS` with the radio off; in full in the self-check at the end
+> - **Pass criteria:** `serialrx_provider = CRSF`, `serialrx_inverted = OFF`, `serialrx_halfduplex = OFF`; channels AETR, endpoints about 988–2012, center 1500 ± a few units; `RXLOSS` with the radio off; in full in the self-check at the end
 > - **Typical errors:** SBUS on F4 wired to a UART without an inverter — channels do not move; the receiver holds last values — no `RXLOSS`; no controller TX → receiver RX wire or half-duplex on — no telemetry
 > - **Safety:** props off while the battery is connected; check the FC's reaction to switching the radio off on the ground without props
 

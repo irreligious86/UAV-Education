@@ -89,15 +89,15 @@ The order for PX4 1.18 (checked against v1.18.0; the full walkthrough with the "
 
 {{diagram:gimbal-manager|Gimbal Protocol v2: the clients (GCS, companion, transmitter, mission) command the manager in the autopilot; the manager commands the gimbal and gets its orientation back.}}
 
-### Where it fits in the system
+### Place in the system
 
-- **Takes in:** the vehicle attitude (the gimbal manager in the autopilot turns "look at a point" into angles); commands from the transmitter, the mission and the companion (`mav-services`, `ap-missions`); a separate compid and route (`mav-routing`).
-- **Hands off:** `GIMBAL_DEVICE_ATTITUDE_STATUS`, the camera orientation for georeferencing (`per-geometry`); distance-based shots with a `CAM` record in the log (`per-mapping`); keeping the target in the frame (`per-tracking`).
+- **Receives:** the vehicle attitude (the gimbal manager in the autopilot turns "look at a point" into angles); commands from the transmitter, the mission and the companion (`mav-services`, `ap-missions`); a separate compid and route (`mav-routing`).
+- **Provides:** `GIMBAL_DEVICE_ATTITUDE_STATUS`, the camera orientation for georeferencing (`per-geometry`); distance-based shots with a `CAM` record in the log (`per-mapping`); keeping the target in the frame (`per-tracking`).
 - **If you get this wrong:** the payload shifted the center of gravity → the front and rear motor outputs differ by more than ~10 %, the control margin shrinks; visible in `RCOU` (`ap-logs`), the cause is covered in `ctl-allocation`. `ATTITUDE` used in the geometry instead of the gimbal angles → the ground point is wrong even though the detector works (`per-geometry`).
 
 ## practice
 > **Lab card**
-> - **Goal:** connect a gimbal and control it from the transmitter and from companion code, fly a mission with ROI and distance-triggered photos, and check the vehicle's centre of mass with the payload
+> - **Goal:** connect a gimbal and control it from the transmitter and from companion code, fly a mission with ROI and distance-triggered photos, and check the vehicle's center of mass with the payload
 > - **Equipment and software:** ArduPilot SITL with a simulated gimbal (`MNT1_TYPE = 1`) or a real gimbal; Python and pymavlink, a GCS with the MAVLink inspector; for the payload step — a vehicle and a payload
 > - **Input data:** none; the parameters `RC6_OPTION = 213`, `RC8_OPTION = 214`, `MNT1_RC_RATE`; the mission with `DO_SET_ROI_LOCATION` and `DO_SET_CAM_TRIGG_DIST` 5 m is in the text
 > - **Steps:** 1–4 — SITL or bench without props (gimbal component, transmitter, commands from code, mission with ROI and photos); 5 — bench without props, then field (hover at 2–3 m without and with the payload) or a calculation from masses

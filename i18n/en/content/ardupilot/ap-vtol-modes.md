@@ -190,7 +190,7 @@ If instead the sensor reads too **high** (the pitot tube sits in the wash of the
 
 ## practice
 > **Lab card**
-> - **Goal:** analyse SITL QuadPlane runs: forward transition, Q-assist in CRUISE, back transition, mission landing stages, a stuck airspeed sensor and QRTL, check the formulas, then fly a transition on hardware
+> - **Goal:** analyze SITL QuadPlane runs: forward transition, Q-assist in CRUISE, back transition, mission landing stages, a stuck airspeed sensor and QRTL, check the formulas, then fly a transition on hardware
 > - **Equipment and software:** SITL ArduPlane 4.7.2 (quadplane model, 4× speedup), a pymavlink script; for hardware — a QuadPlane after `ap-quadplane`, a log with `QTUN.Trn`
 > - **Input data:** SITL defaults: `AIRSPEED_MIN` 13, `AIRSPEED_CRUISE` 25, `Q_ASSIST_SPEED` 18, `Q_TRANSITION_MS` 5000, `Q_TRANS_DECEL` 2; the step 4 mission
 > - **Steps:** 1–6 — SITL (forward transition, Q-assist, back transition, mission landing, airspeed sensor failure, RTL); moving to hardware: 1–2 — ground with props off, 3 — field (first transition), 4 — log review

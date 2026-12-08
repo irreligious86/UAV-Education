@@ -96,8 +96,8 @@ Start: Generic Quad airframe, `CA_ROTOR_COUNT` = 4, check `IMU_GYRO_RATEMAX` = 8
 
 ### Place in the system
 
-- **Takes in:** the filtered gyro `vehicle_angular_velocity` and the EKF2 estimate (`px4-architecture`); ESC RPM for the dynamic notch (`f-motors-esc`); the `CA_*` geometry (`px4-setup-scratch`); the theory of cascades and phase margin (`ctl-theory`).
-- **Hands on:** torques and thrust to control allocation (`ctl-allocation`); the response to position and velocity setpoints to Offboard mode (`px4-ros2`); a log for the same step response metrics as in `bf-pid`.
+- **Receives:** the filtered gyro `vehicle_angular_velocity` and the EKF2 estimate (`px4-architecture`); ESC RPM for the dynamic notch (`f-motors-esc`); the `CA_*` geometry (`px4-setup-scratch`); the theory of cascades and phase margin (`ctl-theory`).
+- **Provides:** torques and thrust to control allocation (`ctl-allocation`); the response to position and velocity setpoints to Offboard mode (`px4-ros2`); a log for the same step response metrics as in `bf-pid`.
 - **If you get it wrong here:** you run autotune with vibration and no filters → noise in D, hot motors; look at the spectrum first (`ctl-signals`). You upgrade the firmware while on defaults → `MC_ROLL_P` silently becomes 4.0 instead of 6.5 → a softer attitude loop, Offboard setpoints are tracked differently; the upgrade table is in `px4-intro`.
 
 ## practice

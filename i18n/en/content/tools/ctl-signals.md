@@ -27,7 +27,7 @@ The Betaflight and ArduPilot filters are signal processing, and tuning them by g
 
 ## theory
 ### Sampling and Nyquist
-The gyro is sampled at a rate fs (Betaflight: 8 kHz on F4/F7/H7 with MPU6000/ICM42688; ArduPilot: 1–8 kHz via `INS_GYRO_RATE`, with batch logging up to the full sensor rate). The Nyquist–Shannon sampling theorem: frequencies up to **fs/2** can be represented without distortion. Everything above "folds back" (aliasing): a signal at frequency f > fs/2 appears at |f − k·fs|. Example: fs = 8 kHz, 10 kHz interference → seen as 2 kHz. A worse example: the gyro runs at 4 kHz but data reaches the log at 1 kHz, so a 600 Hz motor harmonic shows up in the log at 400 Hz (the ArduPilot `IMU` message is written even less often: at the main loop rate, 400 Hz on Copter, only with the `IMU_FAST` bit of `LOG_BITMASK`; with the default bitmask, at 25 Hz). Hence: compute spectra only from data with a known fs, use batch logging for frequencies above 500 Hz, and the gyro's hardware anti-aliasing filter (configurable on the ICM42688) is a must.
+The gyro is sampled at a rate fs (Betaflight: 8 kHz on F4/F7/H7 with MPU6000/ICM42688; ArduPilot: 1–8 kHz via `INS_GYRO_RATE`, with batch sampling up to the full sensor rate). The Nyquist–Shannon sampling theorem: frequencies up to **fs/2** can be represented without distortion. Everything above "folds back" (aliasing): a signal at frequency f > fs/2 appears at |f − k·fs|. Example: fs = 8 kHz, 10 kHz interference → seen as 2 kHz. A worse example: the gyro runs at 4 kHz but data reaches the log at 1 kHz, so a 600 Hz motor harmonic shows up in the log at 400 Hz (the ArduPilot `IMU` message is written even less often: at the main loop rate, 400 Hz on Copter, only with the `IMU_FAST` bit of `LOG_BITMASK`; with the default bitmask, at 25 Hz). Hence: compute spectra only from data with a known fs, use batch sampling for frequencies above 500 Hz, and the gyro's hardware anti-aliasing filter (configurable on the ICM42688) is a must.
 
 ### Spectrum: what is on the axes
 The horizontal axis is frequency (Hz), the vertical axis is power (dB or deg²/s²/Hz). "A peak at 250 Hz, 20 dB above the noise" means 100 times the power of the background. Welch's method averages over time, which suits a stationary segment (hover). A **spectrogram** is the spectrum over time: color is power, the vertical axis is frequency; you can see the peaks move with throttle.
@@ -59,22 +59,22 @@ The price of any filter is delay, and the price of delay is stability margin (th
 
 {{diagram:chart-aliasing|Aliasing at a 1 kHz sample rate: everything above 500 Hz "folds" into the 0–500 Hz band, so a 700 Hz vibration looks like 300 Hz in the data. That is why the anti-aliasing filter must come before sampling, not after.}}
 
-### Where it fits
+### Place in the system
 
-- **Takes in:** raw gyro data with a known sample rate, from Blackbox (`bf-blackbox`) or ArduPilot batch sampling (`ap-logs`); eRPM from the ESC (`f-motors-esc`); mechanical sources of peaks (`f-frame-mech`).
-- **Hands off:** the ability to read a spectrum to filter tuning (`bf-filters`, `ap-tuning`); the cost of a filter in milliseconds of delay to the stability-margin calculation (`ctl-theory`); spectrum code to `data-python`.
+- **Receives:** raw gyro data with a known sample rate, from Blackbox (`bf-blackbox`) or ArduPilot batch sampling (`ap-logs`); eRPM from the ESC (`f-motors-esc`); mechanical sources of peaks (`f-frame-mech`).
+- **Provides:** the ability to read a spectrum to filter tuning (`bf-filters`, `ap-tuning`); the cost of a filter in milliseconds of delay to the stability-margin calculation (`ctl-theory`); spectrum code to `data-python`.
 - **If you get this wrong:** you computed the spectrum from a 1 kHz log → a 600 Hz motor harmonic shows up at 400 Hz → the notch is placed at a frequency that does not exist (`ap-tuning`). You took a horizontal frame-resonance peak for a motor → the RPM filter does not catch it; it is fixed with mechanics (`f-frame-mech`).
 
 ## practice
 > **Lab card**
-> - **Goal:** analyse the gyro spectrum from a log: separate motor harmonics from frame resonance using eRPM, and choose filters by checking them numerically on the logged signal
+> - **Goal:** analyze the gyro spectrum from a log: separate motor harmonics from frame resonance using eRPM, and choose filters by checking them numerically on the logged signal
 > - **Equipment and software:** Python 3 with numpy and scipy (`spectrogram`, `butter`, `iirnotch`, `lfilter`), a Betaflight 8 kHz Blackbox log with `eRPM`
 > - **Input data:** the synthetic signal from the step 0 code; your log with gyro and `eRPM[0..3]`, the motor pole count
 > - **Steps:** 0 — calculation on synthetic data; 1–3 — recorded data: spectrogram, harmonics against eRPM, resonance; 4 — filter calculation and applying it to the logged gyro
 > - **Expected result:** a 0–1000 Hz spectrogram in dB; f₁ points at five moments and the 2f₁ found; a description of the horizontal peak or a note that all peaks slope; magnitude response and group delay; spectrum before and after filtering
 > - **Pass criteria:** the step 0 code prints `peaks (Hz): [179, 218, 500]`; the PT1 100 Hz and notch 250 Hz Q=5 responses plotted, the filtered spectrum lower around 250 Hz and above 100 Hz; in full in the self-check at the end
 > - **Typical errors:** peaks in the wrong place on synthetic data — a code bug, not the drone; f₁ points off the lines by the same factor — wrong pole count or raw eRPM not multiplied by 100; a peak left after the RPM filter — that is resonance
-> - **Safety:** no hardware — no physical risk
+> - **Safety:** no hardware, so no physical risk
 
 ### Step 0. Practice on synthetic data
 Before trusting your analysis of a log, test it on a signal where you know the answer:

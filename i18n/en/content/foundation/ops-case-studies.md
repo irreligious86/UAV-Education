@@ -104,7 +104,7 @@ Distinguish three types of cause: **hardware failure** (a part broke), **configu
 > - **Expected result:** an incident analysis table with links to primary reports; changes in the checklist or config; CHANGELOG entries; your own incident analyzed from the log
 > - **Pass criteria:** every row has all six points and a primary-report link; root cause is a process, not a person; each case has a visible checklist or config change and a CHANGELOG entry; in full in the self-check at the end
 > - **Typical errors:** analysis ends “don't know why” because there was no onboard log, and the first fix is enabling logging; “be more careful” instead of a line, parameter or rule; “pilot error” as root, when that is the immediate cause
-> - **Safety:** no hardware, no physical risk
+> - **Safety:** no hardware, so no physical risk
 
 ### Step 1. Read the primary source
 Open one of the three reports (links below) and read the section with the sequence of events and the conclusions. Compare with the analysis above: what the report has that is not here.

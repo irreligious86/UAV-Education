@@ -72,15 +72,15 @@ Where the total delay T_d comes from and which link weighs the most: compute it 
 
 {{diagram:chart-step-responses|Step response of a second-order system: ζ = 0.7 gives ~5 % overshoot and fast settling, the target for the rate loop; ζ = 0.3 rings, ζ = 1 is sluggish.}}
 
-### Where it fits
+### Place in the system
 
-- **Takes in:** the delays of the chain: the motor and ESC protocol (`f-motors-esc`), the gyro and D filters (`bf-filters`); the vehicle's moment of inertia (`f-mechanics`); poles and damping as a tool (`math-ode-dyn`).
-- **Hands off:** the order "delay first, then P" and the target ζ ≈ 0.7 to tuning (`bf-pid`, `ap-tuning`, `px4-control`); the phase margin under delay to the camera tracking loop (`per-tracking`).
+- **Receives:** the delays of the chain: the motor and ESC protocol (`f-motors-esc`), the gyro and D filters (`bf-filters`); the vehicle's moment of inertia (`f-mechanics`); poles and damping as a tool (`math-ode-dyn`).
+- **Provides:** the order "delay first, then P" and the target ζ ≈ 0.7 to tuning (`bf-pid`, `ap-tuning`, `px4-control`); the phase margin under delay to the camera tracking loop (`per-tracking`).
 - **If you get this wrong:** you raised P without reducing the delay → a phase margin of 20–30° → ringing and bounce-back that you can measure in the log (`data-python`). The outer loop is not 3–10 times slower than the inner one → the cascade oscillates, and the wobble in angle mode is mistakenly treated through the rate PID (`px4-control`).
 
 ## practice
 > **Lab card**
-> - **Goal:** relate delay, damping ζ and cascade bandwidths to controller behaviour: in the simulator, from a log and in SITL
+> - **Goal:** relate delay, damping ζ and cascade bandwidths to controller behavior: in the simulator, from a log and in SITL
 > - **Equipment and software:** the interactive PID simulator from the PID Controller in Betaflight module, Python (`data-python` → `step_metrics`), ArduPilot SITL; for step 3 — your vehicle and logs before/after a D change
 > - **Input data:** none; your log for steps 2–3; the self-check numbers are in the text
 > - **Steps:** 1 — simulator: P limit at 2 and 5 ms delay; 2–3 — recorded data: ζ and ωₙ from the log, bounce-back before/after +20 % D (optional flight); 4 — SITL: `ATC_ANG_RLL_P` 15
