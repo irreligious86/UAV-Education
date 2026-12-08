@@ -1,0 +1,68 @@
+# Graphic styling: rollout plan for lesson images
+
+Asked for by Alex on 8 December 2026 («составить план по внедрению графической стилизации»). The plan for taking
+the lesson hero images from three lessons to the whole course. It changes nothing by itself: every image still goes
+through Alex's approval, and stage 0 has to be answered before any new image is made.
+
+## Where it stands
+
+- **Done: 3 of 176 lessons** — `f-motors-esc`, `f-micro-whoop` (approved), `f-aero-props` (waiting for approval).
+- **The style is settled** and reproducible: a photograph turned into a white line-art mask with a gated tonal wash
+  for volume (`tools/img/make_hero_mask.py`: RGBA WebP, 1200 px, 8 alpha levels, 35–85 KB), shown in the lesson
+  header over a gradient in the section's colour, working in all 11 themes; the credit sits behind an «(i)» in the
+  corner. Alex's standing notes: more realism and volume; he does not supply links — the photograph is chosen by
+  Claude, in the established style; each image is approved by him, with a link to the lesson.
+- **How an image is made today:** a search on Wikimedia Commons from Alex's desktop (the build container cannot reach
+  image hosts), download, mask, check in light and dark themes, commit, link to Alex. About 20–30 minutes each when
+  the desktop is linked; impossible when it is not.
+
+## Stage 0 — decisions before any new image (Alex)
+
+| # | Question | Why it blocks | Recommended |
+|---|---|---|---|
+| G1 | **Licence.** The three masks derive from CC BY-SA photographs; the course is CC BY-NC-SA. A BY-SA derivative cannot be relicensed NC | every further image repeats the problem | license the images separately as CC BY-SA (a line in `README` and in the «(i)» credit); from now on prefer CC0, public-domain and CC BY sources, which carry no such conflict |
+| G2 | **Scope.** A hero image for every lesson, or only where a physical object exists | 176 images against roughly 90; a Kalman filter or a CLI has no photograph | photographs for lessons about hardware and field work; for abstract lessons either no hero, or the lesson's own key diagram promoted into the header (no licence, no search, already translated) |
+| G3 | **Approval flow.** One link per image, or a batch page | at one message per image, 90 images are 90 interruptions | a private review page per section: all candidates side by side, approve or reject each in one sitting |
+| G4 | **Where the images are made.** Only with Alex's desktop linked, or allow the build container to fetch from Wikimedia Commons | today the work can only happen while his computer is on | allow `commons.wikimedia.org` and `upload.wikimedia.org` for the container, if his plan permits; otherwise batch the downloads for the sessions when the desktop is linked |
+
+## Stage 1 — the pipeline (2–3 hourly steps, no decision needed beyond stage 0)
+
+1. `tools/img/` gets a manifest: `data/lesson-images.json` — per lesson: source URL, author, licence, crop, the mask
+   parameters used, approval state (`candidate` / `approved` / `rejected`), so an image can be rebuilt and audited.
+2. A checker in the build (`scripts/check_images.py`): every hero has a manifest row with author and licence; file
+   size under 100 KB; the licence is on the allowed list from G1; alt text and caption exist in all three languages.
+3. The review page from G3, generated from the manifest (not linked from the site).
+4. The existing three images get their manifest rows; `f-aero-props` is approved or replaced.
+
+## Stage 2 — rollout by section (after stage 1)
+
+Order: what a new student opens first, and where a photograph says the most. Sizes assume G2 as recommended.
+
+| # | Section | Lessons | With a photograph | Subjects |
+|---|---|---:|---:|---|
+| 1 | foundation | 23 | ~18 (3 done) | frame, flight controller, battery, radio, goggles, field, weather, maintenance |
+| 2 | link | 7 | 7 | transmitter, ELRS module, VTX, antennas, digital air unit |
+| 3 | electronics | 11 | ~9 | wiring, connectors, multimeter and oscilloscope, DroneCAN node, battery pack |
+| 4 | betaflight | 23 | ~8 | hardware-facing lessons only (ports, GPS, servos, LED, HD video); the rest take a diagram |
+| 5 | design | 4 | 4 | thrust stand, wing, large frame |
+| 6 | ardupilot, inav, px4 | 53 | ~18 | airframes: wing, VTOL, heavy lifter, GPS and compass mast, gimbal |
+| 7 | companion | 30 | ~14 | Raspberry Pi, Jetson, ESP32, cameras, depth sensor, landing marker |
+| 8 | estimation, tools, ros2, math | 25 | ~5 | GNSS antenna, RTK base; the rest take a diagram or nothing |
+
+About **80 photographs** beyond the three done. At 20–30 minutes each that is 30–40 hours of image work, in
+practice 10–12 per session with the desktop linked: **7–8 sessions**, each ending with one review page for Alex.
+A rejected image is replaced in the next session; nothing unapproved is published — candidates live on the review
+page only.
+
+## Stage 3 — the rest of the styling (optional, after the images)
+
+- Section pages and the home page: one composed image per section, built from that section's approved masks.
+- Abstract lessons (G2): the key diagram in the header, in the same gradient frame.
+- Social preview images (`og:image`) generated from the hero, so a shared link shows the lesson's picture.
+
+## What does not change
+
+- No image is published without Alex's approval. No photograph of an identifiable person. Sources and authors are
+  always credited behind the «(i)».
+- Images stay out of the service worker's precache; a lesson without an image looks as it does today.
+- The diagrams (383 SVG files) are a separate system and keep their own style and translation pipeline.
