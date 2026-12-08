@@ -1,4 +1,5 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-08T05:16:40+00:00,af9a8640,i18n,,"English sweep: one ""Place in the system"", US spelling, the course-wide strings",0,0,0,0,0,0,0,
 2026-12-08T04:17:43+00:00,c4566cec,i18n,,"English sampling: no section needs a full pass, and density was the wrong map",0,0,0,0,0,0,0,
 2026-12-08T03:12:26+00:00,e66b3ed2,fix,foundation,"T-42: one g/W band for a 7"", the one the course's own example supports",1,0,1,1,0,0,0,f-components-choice
 2026-12-08T02:19:03+00:00,a6abeb4a,fix,foundation,"L1 check, batch B: the foundation pass is closed, with a safety line fixed",3,0,3,3,0,0,0,f-starter-kit ops-field ops-pilot-training
