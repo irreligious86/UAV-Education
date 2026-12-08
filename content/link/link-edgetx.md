@@ -6,6 +6,14 @@ readingTime: 50 мин
 firmware: EdgeTX 2.12 (сверено с 2.12.5) · ExpressLRS 4.1 · Betaflight 2025.12
 status: published
 added: 2026-11-18
+image:
+  src: link-edgetx.webp
+  kind: render
+  alt: "Пульт радиоуправления: два стика с рифлёными наконечниками, тумблеры на верхней кромке, экран с кнопками навигации и колесом, триммеры, ручка и складная антенна"
+  caption: "Пульт, на котором работает EdgeTX: стики, тумблеры, экран и антенна модуля"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/link-edgetx.js
 tags:
   - EdgeTX
   - пульт

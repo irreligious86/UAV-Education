@@ -6,6 +6,14 @@ readingTime: 50 min
 firmware: EdgeTX 2.12 (checked against 2.12.5) · ExpressLRS 4.1 · Betaflight 2025.12
 status: published
 added: 2026-11-18
+image:
+  src: link-edgetx.webp
+  kind: render
+  alt: "A handheld radio transmitter: two gimbals with knurled stick ends, toggle switches on the top edge, a screen with navigation buttons and a scroll wheel, trims, a carry handle and a folding antenna"
+  caption: "The kind of radio EdgeTX runs on: sticks, switches, the screen and the module's antenna"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/link-edgetx.js
 tags:
   - EdgeTX
   - radio
@@ -21,7 +29,7 @@ related:
 next:
   - link-elrs
 source: content/link/link-edgetx.md
-source_hash: 3fe14dc532fc
+source_hash: 5087f6e066e4
 ---
 
 ## summary

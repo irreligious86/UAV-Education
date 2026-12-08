@@ -65,6 +65,7 @@ Course renders (`kind: render`, CC BY-NC-SA 4.0, source = the scene file in `too
 | link-vtx | video transmitter with heatsink, pigtail and antenna | `link-vtx.js` |
 | link-elrs | ELRS transmitter module and receiver | `link-elrs.js` |
 | link-digital-video | digital air unit, antennas and camera | `link-digital-video.js` |
+| link-edgetx | handheld radio transmitter | `link-edgetx.js` |
 
 ## Making a render (no photograph, no network)
 
