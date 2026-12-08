@@ -73,7 +73,7 @@ Height above the surface in INAV 9.1.0 is the **SURFACE** mode (id 33), not a so
 
 {{diagram:inav-surface-limits|Full throttle in SURFACE must give a height below inav_max_surface_altitude: with 250 above the 200 limit, the top 20% of the throttle travel takes the vehicle where the rangefinder is no longer used.}}
 
-A "flow + lidar" board over MSP: one UART with the MSP function, `rangefinder_hardware = MSP` and `opflow_hardware = MSP`, then calibrate `opflow_scale` on the Calibration tab. Checking it, the OSD warnings "(SURFACE)" / "(!SURFACE UNRELIABLE!)" and the message format are covered in `inav-sensors-extra`.
+A "flow + lidar" board over MSP: one UART with the MSP function, `rangefinder_hardware = MSP` and `opflow_hardware = MSP`, then calibrate `opflow_scale` on the Calibration tab. How to check it, the OSD warnings "(SURFACE)" / "(!SURFACE UNRELIABLE!)" and the message format are covered in `inav-sensors-extra`.
 
 ### Where it fits
 

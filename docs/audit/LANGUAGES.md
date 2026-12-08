@@ -76,7 +76,7 @@ rows of `## references`, front matter, macro lines, whole-cell dashes and code b
 |---|---|---|
 | L1 | English pass over `foundation` | done in four batches (`2e8bf42` … `4cd6966`); the independent check is queue row 3 |
 | L2 | `check_en_style.py` floor in the build | done (`0a17d6c`) |
-| L3–L4 | English passes over the other ten sections | replaced by a sampling first (queue row 4), then passes only where it fails |
+| L3–L4 | English passes over the other ten sections | sampled 8 December (`docs/audit/EN-SAMPLING.md`): no section needs a full pass; one course-wide mechanical sweep, full passes for about 10–15 lessons (`per-vision-pipeline`, `link-vtx` first, `companion` screened), light passes for the rest |
 | L5 | Ukrainian interface | 1062 of 1251; the 189 absent keys are queue row 2 |
 | L6 | Ukrainian data strings (1084 empty + 70 absent) | waits for D7 |
 | L7 | Ukrainian lessons, 176 | waits for D7; a pilot on `math` and `design` first, to measure the rate |
