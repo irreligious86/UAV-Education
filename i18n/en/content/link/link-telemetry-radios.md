@@ -64,7 +64,7 @@ With `MAVLINK = 1` the radio injects the `RADIO_STATUS` message (id 109) into th
 - **RFD900x/ux**: the same SiK logic, 900 MHz, up to 1 W, diversity antennas; for long-range planes and VTOLs. More power also means stricter requirements for the supply (pulse current) and for antenna separation from the GNSS.
 - **ELRS in MAVLink mode** (since ELRS 3.5; in 4.x the receiver output switches to MAVLink by itself when `Link Mode = MAVLink`, and Gemini doubles the telemetry bandwidth): RC and MAVLink telemetry over one link; telemetry reaches the ground station through the TX Backpack over Wi-Fi (UDP 14550) or over the transmitter's own USB (460800). The upside is one radio link and ELRS range; the downside is narrow telemetry bandwidth, so the streams are trimmed. In ArduPilot the receiver port gets `SERIALn_PROTOCOL = 2`, `SERIALn_BAUD = 460`, `RSSI_TYPE = 5`, and this port's stream rates are 1 Hz; receiver and transmitter run ELRS 3.5.0+ of the same major version (checked against 4.1.0), TX Backpack 1.5.0+ (details on the MAVLink page of the ELRS documentation).
 - **Herelink and similar all-in-one units**: RC, HD video and telemetry in one handset with an Android ground station.
-- **IP radios and mesh** (Microhard, Doodle Labs, Silvus and others): an Ethernet bridge over radio: MAVLink over UDP, video, SSH to the companion computer, several aircraft on one network. Expensive, but the standard for serious systems; routing is in the `mav-routing` module.
+- **IP radios and mesh** (Microhard, Doodle Labs, Silvus and others): an Ethernet bridge over radio that carries MAVLink over UDP, video and SSH to the companion computer, with several aircraft on one network. Expensive, but the standard for serious systems; routing is in the `mav-routing` module.
 - **LoRa**: very long range at a few kbit/s; fine for a minimal set (position, status), not for parameters and missions.
 - **LTE/4G**: beyond-the-horizon links over a carrier network (the "Cellular bridge" project): range is limited by coverage, latency is 50–200 ms with unpredictable dropouts; you need a VPN or a relay because of NAT, and a link-loss failsafe is mandatory.
 
@@ -129,10 +129,10 @@ Redundancy: two independent telemetry links (for example SiK + LTE) on different
 > - **Goal:** set up a SiK modem pair, read `RADIO_STATUS`, estimate range margin at two `AIR_SPEED` values and measure MAVLink channel load
 > - **Equipment and software:** a pair of SiK modems with antennas, a USB-UART or Mission Planner, a flight controller or SITL, Python with pymavlink
 > - **Input data:** none; the `ATI5`/`RTI5` parameters of your pair and your country's frequency rules
-> - **Steps:** 1–2 — bench (pairing, the 1 m test and `RADIO_STATUS`); 3 — ground, modems 100–200 m apart; 4 — channel load with a pymavlink script
+> - **Steps:** 1–2 are bench work (pairing, the 1 m test and `RADIO_STATUS`); 3 is on the ground, with the modems 100–200 m apart; 4 is the channel load with a pymavlink script
 > - **Expected result:** the parameter table of both modems; RSSI in dBm and fade margin; results at two `AIR_SPEED` values; the stream in KB/s next to the air bandwidth
 > - **Pass criteria:** `ATI5` and `RTI5` match on `AIR_SPEED`, `NETID`, `ECC`; dBm = RSSI / 1.9 − 127, margin (RSSI − noise) / 2; RSSI above ~190 at 1 m; `AIR_SPEED` 32 adds about +3 dB; in full in the self-check at the end
-> - **Typical errors:** `NETID`, `AIR_SPEED`, `ECC` or frequencies differ — modems will not link; local modem changed first — the remote no longer answers `RTI5`; the same `NETID` — someone else's telemetry
+> - **Typical errors:** if `NETID`, `AIR_SPEED`, `ECC` or frequencies differ, the modems will not link; if the local modem is changed first, the remote no longer answers `RTI5`; with the same `NETID` you get someone else's telemetry
 > - **Safety:** screw the antennas on before powering either modem; the frequency range per your country's rules
 
 ### Step 1. Setting up a SiK pair
@@ -162,7 +162,7 @@ print(f"{nbytes / 30 / 1024:.1f} KB/s down")
 ```
 Compare the stream with the throughput of your `AIR_SPEED`. Download the parameters: how does the free space in `txbuf` drop?
 
-Self-check: the lab is done when the radio pair is set up with a unique `NETID` and a frequency range per your country's rules (`ATI5` and `RTI5` match in `AIR_SPEED`, `NETID`, `ECC`, `MIN/MAX_FREQ`, `NUM_CHANNELS`), `RADIO_STATUS` has been read and converted to dBm (RSSI / 1.9 − 127) and to fade margin ((RSSI − noise) / 2), RSSI on both sides at 1 m is above ~190 (the course guideline), the distance test has been done at two `AIR_SPEED` values and compared with the model, and the measured stream in KB/s is written next to the air link throughput.
+Self-check: the lab is done when the radio pair is set up with a unique `NETID` and a frequency range per your country's rules (`ATI5` and `RTI5` match in `AIR_SPEED`, `NETID`, `ECC`, `MIN/MAX_FREQ`, `NUM_CHANNELS`). `RADIO_STATUS` must be read and converted to dBm (RSSI / 1.9 − 127) and to fade margin ((RSSI − noise) / 2), and RSSI on both sides at 1 m must be above ~190 (the course guideline). The distance test must be done at two `AIR_SPEED` values and compared with the model, and the measured stream in KB/s must be written next to the air link throughput.
 
 **Reference answer for self-check.** Checking the formulas: RSSI 190 is −27 dBm; 18 dB of margin at the test distance is roughly ×8 in range. Going from `AIR_SPEED` 64 to 32 should raise the margin by about 3 dB; a normal MAVLink stream is a few KB/s against a ceiling of about 8 KB/s at 64 kbit/s, and during a parameter download `txbuf` drops. RSSI noticeably below 190 at 1 m (the course guideline) means a damaged antenna or radio, and measuring further is pointless. The remote radio does not answer `RTI5` after a parameter change: the pair has diverged in `AIR_SPEED`, `NETID` or frequencies; change the remote first (`RT&W`, `RTZ`), then the local one.
 

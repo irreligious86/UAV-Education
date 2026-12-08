@@ -6,6 +6,14 @@ readingTime: 30 мин
 firmware: Betaflight 2025.12 (сверено с 2025.12.5) · INAV 9.1 (сверено с 9.1.0) · ArduPilot 4.5+
 status: published
 added: 2026-11-08
+image:
+  src: link-digital-video.webp
+  kind: render
+  alt: "Цифровой видеомодуль в металлическом корпусе с рёбрами и вентилятором, две антенны на пигтейлах и микрокамера с объективом на тонком кабеле"
+  caption: "Цифровая видеосистема на борту: модуль с вентилятором, две антенны и камера"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/link-digital-video.js
 tags:
   - цифровое видео
   - HD OSD

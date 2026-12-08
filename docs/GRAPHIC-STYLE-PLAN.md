@@ -69,7 +69,7 @@ Order (one per hour; a lesson that already has an image is skipped):
 1. `rf-antennas` — done 8 Dec, approved by Alex 8 Dec
 2. `link-vtx` — done 8 Dec (duotone, more detail: Alex asked for depth of tone, volume and realism), waiting for approval; `rf-antennas` re-rendered as a duotone too
 3. `link-elrs` — done 8 Dec, waiting for approval
-4. `link-digital-video` — digital air unit and camera
+4. `link-digital-video` — done 8 Dec, waiting for approval
 5. `link-edgetx` — handheld radio (generic shape, no brand)
 6. `link-telemetry-radios` — telemetry radio pair
 7. `el-battery-packs` — LiPo pack with balance lead

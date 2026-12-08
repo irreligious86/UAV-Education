@@ -172,13 +172,13 @@ What each sensor means and which thresholds people set is in the CRSF telemetry 
 ## practice
 > **Lab card**
 > - **Goal:** build the LinkBox Lua widget for EdgeTX, check its syntax, run it through a 14-frame test harness and compare it with the telemetry screen on the radio
-> - **Equipment and software:** a computer with Lua 5.3 (WSL on Windows), `tools/lua/harness.lua`, optionally the Companion simulator; for hardware — a color EdgeTX 2.11 or newer radio, an aircraft with ELRS and telemetry
+> - **Equipment and software:** a computer with Lua 5.3 (WSL on Windows), `tools/lua/harness.lua`, optionally the Companion simulator; for hardware, a color EdgeTX 2.11 or newer radio, an aircraft with ELRS and telemetry
 > - **Input data:** the `tools/lua/LinkBox/main.lua` code; widget requirements (LQ thresholds 80 and 50, `RxBt` per cell, `FM`, `1RSS` / `RSNR` / `TPWR`); harness zone 225 × 122
-> - **Steps:** 1–4 — computer (sensors and options, code, `luac5.3 -p`, test harness); 5 — Companion simulator, optional; moving to hardware: 1–6 — bench, props off
-> - **Expected result:** your own `main.lua`; the `luac5.3 -p` output; the harness log for 14 frames; on hardware — six widget values checked against the telemetry screen
-> - **Pass criteria:** the harness passes 14 frames without Lua errors: frame 2 — `4.10V/c 6S`, frame 9 — `3.23V/c 4S`, frame 13 — `per cell`; ≤ 2000 instructions per call (reference 393); hardware — six values match the telemetry screen, link up → down → up as in frames 2, 6 and 7, compact two-line view in a top-bar zone; in full in the self-check at the end
-> - **Typical errors:** `getValue` without `isCurrent` — `0` in frame 6; cell count reset in `update` — `3S` in frame 9; the “≤ 4.5 V” check after the `Cells` option — `0.65V/c 6S`; a fraction in `drawNumber` — a Lua error
-> - **Safety:** props off, bench check; first back up the whole SD card; `ERROR in …` on screen or the radio slow to respond — delete the `LinkBox` folder and restore the backup
+> - **Steps:** 1–4 are computer work (sensors and options, code, `luac5.3 -p`, test harness); 5 is the Companion simulator, optional; in moving to hardware, 1–6 are bench work with props off
+> - **Expected result:** your own `main.lua`; the `luac5.3 -p` output; the harness log for 14 frames; on hardware, six widget values checked against the telemetry screen
+> - **Pass criteria:** the harness passes 14 frames without Lua errors, with `4.10V/c 6S` in frame 2, `3.23V/c 4S` in frame 9 and `per cell` in frame 13; ≤ 2000 instructions per call (reference 393); on hardware, six values match the telemetry screen, link up → down → up as in frames 2, 6 and 7, compact two-line view in a top-bar zone; in full in the self-check at the end
+> - **Typical errors:** `getValue` without `isCurrent` gives `0` in frame 6; a cell count reset in `update` gives `3S` in frame 9; the “≤ 4.5 V” check after the `Cells` option gives `0.65V/c 6S`; a fraction in `drawNumber` gives a Lua error
+> - **Safety:** props off, bench check; first back up the whole SD card; if `ERROR in …` appears on screen or the radio is slow to respond, delete the `LinkBox` folder and restore the backup
 
 A lab without hardware: build the LinkBox widget, check its syntax and run it on the test harness. You need a computer with Lua 5.3 (`apt install lua5.3` on Debian/Ubuntu; WSL on Windows). Widget requirements: LQ in large digits colored by thresholds (a course guideline: 80 and up green, 50–79 yellow, below 50 red; the thresholds are options), `RxBt` with per-cell voltage, `FM`, a `1RSS` / `RSNR` / `TPWR` line, after a link loss the last values in gray and a seconds counter, and a compact view for a small zone (the large layout from 180 × 100 pixels, a course guideline).
 
@@ -467,9 +467,9 @@ The radio: a color EdgeTX 2.11 or newer (TX16S, TX16S MK3, TX15, Jumper T15/T16/
 3. Power the aircraft, `Telemetry → Discover new`. No later than a second after the sensors appear, the widget shows LQ, voltage and mode.
 4. Compare with the telemetry screen: `RQly`, `RxBt`, `FM`, `1RSS`, `RSNR`, `TPWR` match the widget's numbers; per-cell voltage = `RxBt` / `Cells` to within 0.01 V.
 5. Walk away with the aircraft or cover the receiver antenna with your hand: the LQ color changes to yellow below 80 and red below 50. Unplug the aircraft battery: after 1 s the digits are gray and `NO LINK` counts seconds. Plug it back in: the digits get their color back, and `min` shows the worst LQ.
-6. Abort criteria: the screen shows `ERROR in …` or the radio has become slow to respond to buttons; delete the `LinkBox` folder from the SD card and restore the backup; the widget does not affect the channels, but the check is repeated on the computer.
+6. Abort criteria: if the screen shows `ERROR in …` or the radio has become slow to respond to buttons, delete the `LinkBox` folder from the SD card and restore the backup. The widget does not affect the channels, but the check is repeated on the computer.
 
-Acceptance criteria on hardware: the six values match the telemetry screen; the transition "link up → down → up" behaves as in frames 2, 6 and 7 of the harness; in a top-bar zone, the compact two-line view.
+Acceptance criteria on hardware: the six values match the telemetry screen; the transition "link up → down → up" behaves as in frames 2, 6 and 7 of the harness; a top-bar zone shows the compact two-line view.
 
 Self-check: the lab is done when:
 - (1) `luac5.3 -p` on your `main.lua` prints `OK`;
@@ -477,7 +477,7 @@ Self-check: the lab is done when:
 - (3) the maximum number of `main.lua` instructions per call is no more than 2000 (10 % of the limit, a course guideline); the reference has 393;
 - (4) for the hardware path, the acceptance criteria from the "Moving to real hardware" section are met.
 
-Items 1–3 are the computer path, item 4 only if you have a radio and an aircraft.
+Items 1–3 are the computer path; item 4 applies only if you have a radio and an aircraft.
 
 **Reference answer for self-check.** A correct widget gives the output from step 4 (in full when you run the harness); the coordinates may differ if you changed the layout, but the colors, texts and frame order may not. Four typical mistakes. Frame 6 shows `0` instead of `41` and `21.9V`: reading through `getValue` without checking `isCurrent`, which returns zero after the loss; if it shows `38` and `22.1V`, polling is not called from `background`. Frame 9 shows `3S`: the cell count is reset in `update`. Frame 13 shows `0.65V/c 6S`: the "≤ 4.5 V" check comes after the `Cells` option. The harness fails with "number has no integer representation": a fractional voltage got into `drawNumber` or `%d`.
 

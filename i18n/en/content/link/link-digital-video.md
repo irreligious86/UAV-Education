@@ -6,6 +6,14 @@ readingTime: 30 min
 firmware: Betaflight 2025.12 (checked against 2025.12.5) · INAV 9.1 (checked against 9.1.0) · ArduPilot 4.5+ (checked against 4.7.3)
 status: published
 added: 2026-11-08
+image:
+  src: link-digital-video.webp
+  kind: render
+  alt: "A digital video air unit in a finned metal case with a fan, two antennas on pigtails and a micro camera with a lens on a thin cable"
+  caption: "A digital video system on board: the air unit with its fan, two antennas and the camera"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/link-digital-video.js
 tags:
   - digital video
   - HD OSD
@@ -19,7 +27,7 @@ related:
 next:
   - ops-field
 source: content/link/link-digital-video.md
-source_hash: 60839118ff88
+source_hash: 54e766b00065
 ---
 
 ## summary
@@ -98,10 +106,10 @@ Two patterns. DJI works only with DJI, and within DJI compatibility goes by gene
 > - **Goal:** describe your digital video system, set up HD OSD, measure latency in two modes and record the video link behavior at the edge of range on the ground
 > - **Equipment and software:** a digital video system (air unit and goggles), a flight controller with Betaflight, INAV or ArduPilot, two phones (a millisecond stopwatch and a recorder), a tripod, a fan
 > - **Input data:** none; the model, firmware, modes, antennas and channel of your system are recorded in step 1
-> - **Steps:** 1–2 — bench (inventory, HD OSD over MSP DisplayPort); 3 — latency measurement; 4 — edge of range on the ground, aircraft on a tripod without props
+> - **Steps:** 1–2 are bench work (inventory, HD OSD over MSP DisplayPort); 3 is the latency measurement; 4 is the edge of range on the ground, with the aircraft on a tripod without props
 > - **Expected result:** the aircraft passport with the inventory; a latency table for two modes (median and maximum); the edge behavior with link quality numbers; a threshold for the OSD
 > - **Pass criteria:** HD OSD visible and clear of the frame center; 10 measurements per mode, median and maximum; at the edge, link quality recorded for bitrate drop, latency rise, blocks and freeze; in full in the self-check at the end
-> - **Typical errors:** latency equals the box figure and is the same in both modes — only the best mode measured or readings mixed up; the edge record has only “video lost”, no numbers; UART not in MSP / DisplayPort — no OSD
+> - **Typical errors:** if latency equals the box figure and is the same in both modes, only the best mode was measured or the readings were mixed up; the edge record has only “video lost”, no numbers; the UART is not in MSP / DisplayPort, so there is no OSD
 > - **Safety:** aircraft on a tripod, props off, antennas screwed on before power, a fan on the air unit; the edge-of-range test at reduced power
 
 ### Step 1. Inventory your system
@@ -116,7 +124,7 @@ The method from the "Cameras and video streams on a companion computer" module: 
 ### Step 4. Edge of range on the ground
 The aircraft on a stand, props off, antennas on before power, a fan on the air unit; the pilot walks away or blocks line of sight (a building corner, trees), at reduced power so you do not have to walk far. Record at what RSSI/link quality the bitrate drops, latency grows, blocks appear, and the picture freezes. For analog (if you have it), the same for comparison. Conclusion: how much link-quality margin you need in flight to never reach the freeze. A starting point for the OSD threshold (a course guideline): the link-quality value at which the bitrate dropped **first** in this test, not the one at which it froze; turn back at that threshold.
 
-Self-check: the lab is done when the HD OSD is visible in the goggles and does not cover the center of the frame, the aircraft's logbook has a latency table for two modes (10 measurements each, median and maximum), and the behavior at the edge is recorded step by step with link-quality numbers: at what value the bitrate drops, latency grows, blocks appear, and the freeze comes.
+Self-check: the lab is done when three things are in place. The HD OSD is visible in the goggles and does not cover the center of the frame. The aircraft's logbook has a latency table for two modes (10 measurements each, median and maximum). The behavior at the edge is recorded step by step with link-quality numbers: at what value the bitrate drops, latency grows, blocks appear, and the freeze comes.
 
 **Reference answer for self-check.** The module deliberately sets no specific milliseconds: they depend on the system and firmware; what is checked is the pattern. The correct result: the maximum is above the median, the mode with the lower frame rate or bitrate gives higher latency, and at the edge the events come in the order "bitrate dropped → latency grew → blocks → freeze", each with a recorded link-quality number. Latency matched the box figure and is the same in both modes: only the best mode with a strong signal was measured, or the measurements got mixed up. The edge record only says "video lost" with no numbers before it: you cannot derive a link-quality margin from such a test; repeat step 4 with smaller distance steps.
 

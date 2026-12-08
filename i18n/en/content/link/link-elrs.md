@@ -218,8 +218,8 @@ What to choose (a course guideline): `Hybrid` for a quadcopter whose AUX channel
 ### Arming: CH5 or a separate switch
 ELRS has to know whether the aircraft is armed: when armed, the module stops adjusting link parameters, Dynamic Power raises the power to maximum on telemetry loss, and `Race` turns telemetry off. The arm flag is sent in every packet, so a disarm gets through even at poor LQ.
 
-- `Arm using: CH5`: the classic and the only option in 3.x: arm on AUX1, around 1000 µs is disarmed, around 2000 µs is armed. A three-position switch on this channel has to be reduced to two states in the mixer.
-- `Arm using: Switch`: new in 4.0: in EdgeTX 2.11.0+, in the model's RF module settings (Model Setup → Internal/External RF) you choose `Arm using = Switch` and any switch or logical source. The radio passes the arm state to the module in a separate byte of the channels frame, and channel 5 is freed.
+- `Arm using: CH5` is the classic option and the only one in 3.x. Arm is on AUX1, around 1000 µs is disarmed, around 2000 µs is armed. A three-position switch on this channel has to be reduced to two states in the mixer.
+- `Arm using: Switch` is new in 4.0. In EdgeTX 2.11.0+, in the model's RF module settings (Model Setup → Internal/External RF) you choose `Arm using = Switch` and any switch or logical source. The radio passes the arm state to the module in a separate byte of the channels frame, and channel 5 is freed.
 - What to choose (a course guideline): `CH5` if channel 5 can take a two-position arm switch; it works with any EdgeTX and any ELRS; `Switch` when CH5 is needed for something else or the arm comes from a three-position or logical source without a mixer. In both cases the check is the same, in the paragraph below: arm in the flight controller and arm in ELRS are one and the same switch.
 
 Nothing changes on the flight controller side: arming in Betaflight, INAV, ArduPilot and PX4 is still assigned to a channel in the flight controller itself (usually AUX1). If it is assigned there to a channel other than the one ELRS treats as arm, the module will consider the aircraft disarmed in flight, with lowered Dynamic Power and link adjustment.
@@ -344,13 +344,13 @@ A known conflict: built-in SPI receivers. On all-in-one whoop boards the ELRS ra
 ## practice
 > **Lab card**
 > - **Goal:** choose an ELRS mode for the task, calculate telemetry, margin and range, predict 3.x/4.x compatibility, UID and Model Match, then check the link on the radio and in a log
-> - **Equipment and software:** the mode table and Python 3 (`examples/elrs-uid/uid_lab.py`); for hardware — a radio with `elrs.lua`, an ELRS module and receiver, Betaflight with Blackbox
+> - **Equipment and software:** the mode table and Python 3 (`examples/elrs-uid/uid_lab.py`); for hardware, a radio with `elrs.lua`, an ELRS module and receiver, Betaflight with Blackbox
 > - **Input data:** the three aircraft of task 1; RSSI = −96 dBm in the log; the table of eight transmitter/receiver pairs; the phrase `my-quad-2026`; RSSI = −86 dBm at 0.8 km
-> - **Steps:** 1 — choosing a mode for the job — paper; 2 — setup on the radio on the ground; 3 — Blackbox log analysis after a flight; 4 — tasks 1–6 without hardware (mode and telemetry, margin, compatibility, Telem Ratio, UID, range)
-> - **Expected result:** intervals and thresholds for three aircraft; margins and range multipliers; outcomes of eight pairs; UID and the SYNC byte; on hardware — Lua versions, `C` in the corner, OSD RSSI threshold
-> - **Pass criteria:** (a) 4 ms, −108 dBm, 256 ms; margin 12, 16, 9, 19 dB; link in rows 2, 5, 6; SYNC byte 28; range 4.0 km ± 0.1 (2.0 km corrected); hardware — module and receiver versions start with the same digit, `C` in the corner, the RSSI warning within the exercise 1 range for your mode; in full in the self-check at the end
-> - **Typical errors:** margin counted from −108 dBm for every mode — each mode has its own threshold; range by 10^(Δ/10) — the exponent must be Δ/20; row 3 “rebind with the phrase” — the version is built into the FC firmware
-> - **Safety:** change the mode only on the ground; after a mode, Switch Mode or Model Match change — failsafe check on the bench without props; never power the module without an antenna; `Max Power` no higher than your country's EIRP
+> - **Steps:** 1 is choosing a mode for the job (paper); 2 is setup on the radio on the ground; 3 is Blackbox log analysis after a flight; 4 is tasks 1–6 without hardware (mode and telemetry, margin, compatibility, Telem Ratio, UID, range)
+> - **Expected result:** intervals and thresholds for three aircraft; margins and range multipliers; outcomes of eight pairs; UID and the SYNC byte; on hardware, Lua versions, `C` in the corner and the OSD RSSI threshold
+> - **Pass criteria:** (a) 4 ms, −108 dBm, 256 ms; margin 12, 16, 9, 19 dB; link in rows 2, 5, 6; SYNC byte 28; range 4.0 km ± 0.1 (2.0 km corrected); on hardware, module and receiver versions start with the same digit, `C` is in the corner, and the RSSI warning is within the exercise 1 range for your mode; in full in the self-check at the end
+> - **Typical errors:** margin counted from −108 dBm for every mode, although each mode has its own threshold; range by 10^(Δ/10), although the exponent must be Δ/20; “rebind with the phrase” in row 3, although the version is built into the FC firmware
+> - **Safety:** change the mode only on the ground; after a mode, Switch Mode or Model Match change, check failsafe on the bench without props; never power the module without an antenna; `Max Power` no higher than your country's EIRP
 
 
 {{widget:elrs-calc}}

@@ -50,8 +50,8 @@ Hence the practical rule: CRSF needs no inverter and works on any free UART of a
 
 ### CRSF inside (per the TBS specification)
 Frame: `[sync 0xC8 or address][length][type][payload][CRC8]`; length = frame size − 2 (valid range 2 to 62); the CRC8 uses polynomial 0xD5 and covers the type and the payload. The extended header adds destination and origin addresses (for device parameters, MSP over CRSF). Key frame types:
-- **0x16 RC Channels Packed** — 16 channels of 11 bits in 22 bytes; center = 992 ticks = 1500 µs, conversion `us = (ticks − 992)·5/8 + 1500` (so 172…1811 ticks ↔ 988…2012 µs). With the "cut" failsafe type the frames simply stop arriving; the specification recommends that the FC wait 1 s before starting its own failsafe routine.
-- **0x14 Link Statistics** — uplink RSSI of antennas 1/2 (dBm × −1), uplink link quality (%), SNR (dB), active antenna, RF profile, TX power, downlink RSSI/LQ/SNR. This is where the OSD gets LQ and RSSI dBm.
+- **0x16 RC Channels Packed**: 16 channels of 11 bits in 22 bytes; center = 992 ticks = 1500 µs, conversion `us = (ticks − 992)·5/8 + 1500` (so 172…1811 ticks ↔ 988…2012 µs). With the "cut" failsafe type the frames simply stop arriving; the specification recommends that the FC wait 1 s before starting its own failsafe routine.
+- **0x14 Link Statistics**: uplink RSSI of antennas 1/2 (dBm × −1), uplink link quality (%), SNR (dB), active antenna, RF profile, TX power, downlink RSSI/LQ/SNR. This is where the OSD gets LQ and RSSI dBm.
 - Telemetry: 0x08 Battery Sensor, 0x02 GPS, 0x1E Attitude, 0x21 Flight Mode and others; the FC sends them to the receiver, which passes them to the radio.
 Routing: a device with more than one CRSF port forwards frames between them (a star network, no loops); that is how the radio sees the FC through the module.
 
@@ -110,10 +110,10 @@ How to check a receiver swap: in Receiver the channels are AETR with endpoints a
 > - **Goal:** connect a CRSF/ExpressLRS or SBUS receiver to Betaflight and check the protocol, channels, failsafe and telemetry
 > - **Equipment and software:** a flight controller with Betaflight (F4 or F7/H7/G4), a CRSF/ELRS or SBUS receiver, an EdgeTX radio, Betaflight Configurator and CLI
 > - **Input data:** none; the `get serialrx` output before the change
-> - **Steps:** 1 or 2 — connecting CRSF/ExpressLRS or SBUS; 3 — checking the channels in the Receiver tab; 4 — recording `get serialrx` and the channels, the failsafe and telemetry checks — all on the bench, failsafe without props
+> - **Steps:** 1 or 2 is connecting CRSF/ExpressLRS or SBUS; 3 is checking the channels in the Receiver tab; 4 is recording `get serialrx` and the channels, plus the failsafe and telemetry checks; everything on the bench, the failsafe check without props
 > - **Expected result:** `get serialrx` output before and after the change; channel order and endpoints on the Receiver tab; the `RXLOSS` flag with the radio off; LQ and voltage sensors on the radio
 > - **Pass criteria:** `serialrx_provider = CRSF`, `serialrx_inverted = OFF`, `serialrx_halfduplex = OFF`; channels AETR, endpoints about 988–2012, center 1500 ± a few units; `RXLOSS` with the radio off; in full in the self-check at the end
-> - **Typical errors:** SBUS on F4 wired to a UART without an inverter — channels do not move; the receiver holds last values — no `RXLOSS`; no controller TX → receiver RX wire or half-duplex on — no telemetry
+> - **Typical errors:** SBUS on F4 wired to a UART without an inverter, so the channels do not move; the receiver holds the last values, so no `RXLOSS` appears; no controller TX → receiver RX wire, or half-duplex on, so there is no telemetry
 > - **Safety:** props off while the battery is connected; check the FC's reaction to switching the radio off on the ground without props
 
 ### Step 1. Connecting CRSF / ExpressLRS to Betaflight
@@ -145,7 +145,7 @@ Receiver tab: the channels move with the sticks, the channel order matches (AETR
 - **CRSF telemetry.** On the radio (EdgeTX: Model → Telemetry → Discover new) link-quality sensors (RSSI, LQ) and the aircraft's battery voltage appear. If LQ is there but voltage is not, check that telemetry is enabled in Betaflight and that the voltage sensor is connected.
 - **SBUS on F4.** If the channels do not move at all, the signal is almost always on a UART without a hardware inverter. Move the wire to the SBUS pad shown in the board's schematic.
 
-Self-check: the lab is done when the receiver protocol is identified and written down, the `get serialrx` output before and after the change is saved (for CRSF it shows `serialrx_provider = CRSF`, `serialrx_inverted = OFF`, `serialrx_halfduplex = OFF`), the Receiver tab shows the channels in AETR order with endpoints around 988–2012 (CRSF/ELRS) and a center of 1500 ± a few units, `status` shows `RXLOSS` with the radio off, and for CRSF the radio shows LQ and voltage.
+Self-check: the lab is done when the receiver protocol is identified and written down and the `get serialrx` output before and after the change is saved (for CRSF it shows `serialrx_provider = CRSF`, `serialrx_inverted = OFF`, `serialrx_halfduplex = OFF`). The Receiver tab must show the channels in AETR order with endpoints around 988–2012 (CRSF/ELRS) and a center of 1500 ± a few units, `status` must show `RXLOSS` with the radio off, and for CRSF the radio must show LQ and voltage.
 
 **Reference answer for self-check.** The correct result is all four checks in the list above matching the expected values. Channels do not move at all on an F4 with SBUS: the signal is on a UART without a hardware inverter. With the radio off the channels do not go to their failsafe values and `RXLOSS` does not appear: the link is not monitored, the receiver holds the last values. LQ is on the radio but voltage is not: telemetry is off in Betaflight or the voltage sensor is not connected.
 
