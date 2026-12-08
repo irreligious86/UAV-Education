@@ -19,7 +19,7 @@ related:
 next:
   - eng-method-101
 source: content/foundation/f-components-choice.md
-source_hash: dd9bd025b0fd
+source_hash: ac49cc07b4ad
 ---
 
 ## summary
@@ -42,7 +42,7 @@ As long as the mission sounds like “I want to fly far”, there is nothing to 
 Each number will become a requirement with an ID in the engineering folder (next module).
 
 ### Step 1: class and frame
-The prop size determines everything else. Rule: the payload mass and time set the required efficiency (g/W), and the efficiency sets the prop diameter (the aerodynamics module): 5" is 4–6 g/W, 7" is 8–10, 10" is 12–15, 15" is 15–20 (for 10–15" this is the top of the range: a small fraction of maximum thrust; with cargo at working hover it is 10–14, see `f-aero-props`). Long hover with cargo needs large props; speed and maneuvering need small ones.
+The prop size determines everything else. Rule: the payload mass and time set the required efficiency (g/W), and the efficiency sets the prop diameter (the aerodynamics module): 5" is 4–6 g/W, 7" is 6–9, 10" is 12–15, 15" is 15–20 (for 10–15" this is the top of the range: a small fraction of maximum thrust; with cargo at working hover it is 10–14, see `f-aero-props`). Long hover with cargo needs large props; speed and maneuvering need small ones.
 
 Frame: 4–5 mm carbon arms for a 5" (arm resonance 300–500 Hz, above the motor harmonics in hover), 5–6 mm or tubes for 10"+. On a 7" a 5 mm arm resonates at 150–250 Hz, within the band of the hover harmonics (`f-frame-mech`, “Natural frequencies”), and 6 mm instead of 5 raises the frequency by only ~20 %: thickness alone does not solve this problem. The rule for a 7": after assembly, tap the arm (method in `f-frame-mech`); if its frequency coincides with the 1st or 2nd hover harmonic, use a static notch or a different motor mounting point (worked example in `f-frame-mech`). Look at weight, free space for the battery and payload, protection of the electronics, availability of spare parts (an arm must be purchasable separately), a 20×20 or 30.5×30.5 mm stack.
 

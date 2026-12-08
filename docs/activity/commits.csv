@@ -1,4 +1,5 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-08T02:19:03+00:00,a6abeb4a,fix,foundation,"L1 check, batch B: the foundation pass is closed, with a safety line fixed",3,0,3,3,0,0,0,f-starter-kit ops-field ops-pilot-training
 2026-12-08T01:20:28+00:00,6d064762,fix,foundation,"L1 check, batch A: two meaning changes the pass made, four content errors",3,0,4,4,0,0,0,diag-troubleshooting f-aero-props f-mechanics
 2026-12-08T00:18:37+00:00,61ea620c,i18n,,Ukrainian interface: the independent check's fixes,0,0,0,0,2,0,0,
 2026-12-08T00:16:48+00:00,11ef262b,i18n,,"Ukrainian catalogs made honest: 162 interface strings, and counted against English",0,0,0,0,0,0,0,

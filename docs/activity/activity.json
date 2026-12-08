@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-08T02:19:02+00:00",
- "head": "6d064762",
+ "generated_at": "2026-12-08T03:12:26+00:00",
+ "head": "a6abeb4a",
  "totals": {
   "day": "2026-12-08",
   "date": "2026-12-08T23:59:59Z",
-  "commits": 3,
+  "commits": 4,
   "modules_added": 0,
-  "modules_touched": 3,
-  "content_lines_added": 4,
-  "content_lines_removed": 4,
+  "modules_touched": 6,
+  "content_lines_added": 7,
+  "content_lines_removed": 7,
   "fc_errors": 2,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 176,
-  "words_total": 758601,
+  "words_total": 758606,
   "diagrams_total": 383,
-  "commits_total": 107,
+  "commits_total": 108,
   "fc_errors_total": 2,
   "fc_imprecise_total": 0,
   "fc_nits_total": 0
@@ -69,16 +69,16 @@
   {
    "day": "2026-12-08",
    "date": "2026-12-08T23:59:59Z",
-   "commits": 3,
+   "commits": 4,
    "modules_added": 0,
-   "modules_touched": 3,
-   "content_lines_added": 4,
-   "content_lines_removed": 4,
+   "modules_touched": 6,
+   "content_lines_added": 7,
+   "content_lines_removed": 7,
    "fc_errors": 2,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 176,
-   "words_total": 758601,
+   "words_total": 758606,
    "diagrams_total": 383
   }
  ],
@@ -403,7 +403,7 @@
    "section": "foundation",
    "title": "Фундамент",
    "modules": 23,
-   "words": 85030
+   "words": 85035
   },
   {
    "day": "2026-12-08",
@@ -3314,6 +3314,31 @@
     "diag-troubleshooting",
     "f-aero-props",
     "f-mechanics"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "a6abeb4a",
+   "date": "2026-12-08T02:19:03+00:00",
+   "day": "2026-12-08",
+   "subject": "L1 check, batch B: the foundation pass is closed, with a safety line fixed",
+   "modules_touched": 3,
+   "content_lines_added": 3,
+   "content_lines_removed": 3,
+   "i18n_files": 9,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "foundation",
+   "modules": [
+    "f-starter-kit",
+    "ops-field",
+    "ops-pilot-training"
    ],
    "fc_errors": 0,
    "fc_imprecise": 0,
