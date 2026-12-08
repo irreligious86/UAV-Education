@@ -50,3 +50,13 @@ emergency" (the Russian: the mission is not aborted at all), twice; `est-gnss` "
 
 The full report, with three worst sentences per lesson and their rewrites, was the reviewer's hand-back of this run;
 the rewrites are applied when each section's light pass reaches them.
+
+## After the sampling (8 December)
+
+- **Full passes done:** `link-vtx` and `per-vision-pipeline` (`a70abba`), independently checked against the Russian:
+  no number, identifier or safety condition changed; one merged pair of checks split back ("compare in MHz *and*
+  check against the field's table"), a double colon and a list ambiguity the pass had introduced removed, and 16
+  further sentences recast from the reviewer's list.
+- **The `companion` sub-families the sample missed were screened** (comp-*, emb-*, eng-*, fw-reading; 11 lessons):
+  all graded 4–4.5, none a full-pass candidate. So the full-pass estimate drops from 10–15 lessons to the two
+  already done, plus whatever the light passes turn up; everything else is light-pass work.

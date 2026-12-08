@@ -129,6 +129,12 @@ cross-references, 20 style items — all fixed. Content errors found in both lan
 | T-47 | `ops-field` L157/L159 (both languages) | the worked protocol: «Армлю» → «Чисто» | the lesson's own radio table: «Борт 1, арм?» → «Арм разрешён»; «Чисто» answers «Сажусь» | fixed: the table's phrases |
 | T-48 | `ops-pilot-training` L194 (RU) | "exercise 9 done on the ground" | the English and the lesson's own L251 say "once" | fixed: «один раз» added to the Russian |
 
+## Found by the full English pass check (8 December)
+
+| # | Where | As it stands | What the source says | Status |
+|---|---|---|---|---|
+| T-49 | course-wide | «журнал дрона / журнал аппарата» (the build's own record) is "drone's log" in `betaflight`, `bf-failsafe`, `f-regulations`, "drone log" elsewhere, and "logbook" in `link-vtx`, `f-physics`, `ops-maintenance`, `rf-link-budget`; "logbook" is also `f-safety`'s word for «паспорт аппарата» (T-07) | "log" alone collides with the flight log (Blackbox, DataFlash) | decision, together with T-07: one English word for each of the two Russian terms |
+
 ## How these get closed
 
 A terminology item is not closed by a style pass. It is closed by a step that opens the primary source — the

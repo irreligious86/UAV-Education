@@ -44,7 +44,7 @@ The exposure timestamp travels with the frame through every stage: it is used to
 | Command | velocity/target, interlocks | < 1 ms | NaN, an outlier → discard |
 | Link + FC | MAVLink, the autopilot loop | 3–20 ms | dropout → autopilot timeout |
 
-The sum is the glass-to-command latency `T_d`. It, not the FPS, limits the loop gain: `K_p,max ≈ π/(2·T_d)` without the vehicle dynamics (the derivation is in per-tracking). How to split the budget is set by the task (per-edge-ml).
+The sum is the glass-to-command latency `T_d`. It, not the FPS, limits the loop gain: `K_p,max ≈ π/(2·T_d)` without the vehicle dynamics (the derivation is in per-tracking). The task determines how the budget is split (per-edge-ml).
 
 {{diagram:vision-pipeline-budget|The budget from the lab: on 2 x86 cores the whole pipeline with the HSV detector takes 3.3 ms (p95), and the 36 ms of glass-to-command come from the sensor and the link; with YOLO11n on the CPU it is 65 ms, and inference becomes the main item.}}
 
@@ -68,13 +68,13 @@ A target of diameter `D` at altitude `h` takes up `s = D·f/h` pixels; below 8�
 - **ByteTrack:** a second association pass for low-confidence detections: a target in shadow stays in its track, while the background is filtered out.
 - **KCF, CSRT** (OpenCV): single-object template trackers between runs of a slow detector. KCF is fast but does not follow scale; CSRT is more accurate and slower. Both silently "drift" onto the background, so the detector rechecks them every 5–10 frames.
 
-The autopilot needs one object with an ID that survives misses. Four rules: track confirmation (3 frames in the lab), a track lifetime without detections, `max_age` (15 frames = 0.5 s), an association gate (30 px), and target lock: keep the selected ID, and after a loss take a new track only within a radius of the last position (better in meters on the ground: pixels depend on altitude and roll).
+The autopilot needs one object with an ID that survives misses. Four rules: track confirmation (3 frames in the lab), `max_age`, the track lifetime without detections (15 frames = 0.5 s), an association gate (30 px), and target lock: keep the selected ID, and after a loss take a new track only within a radius of the last position (better in meters on the ground: pixels depend on altitude and roll).
 
 ### Georeferencing and time
-The "pixel → ray → `R_bc` → `R_nb(roll, pitch, yaw)` → intersection with the ground at `h`" chain is in per-geometry (`camgeo.pixel_to_ground`). This module adds where to get the attitude and altitude **at the moment of exposure**:
-- `ATTITUDE` (50 Hz via `MAV_CMD_SET_MESSAGE_INTERVAL`) and `GLOBAL_POSITION_INT` (10 Hz) carry `time_boot_ms`, the autopilot's clock. The frame is stamped by the companion's clock.
+The "pixel → ray → `R_bc` → `R_nb(roll, pitch, yaw)` → intersection with the ground at `h`" chain is in per-geometry (`camgeo.pixel_to_ground`). This module covers where to get the attitude and altitude **at the moment of exposure**:
+- `ATTITUDE` (50 Hz via `MAV_CMD_SET_MESSAGE_INTERVAL`) and `GLOBAL_POSITION_INT` (10 Hz) carry `time_boot_ms`, the autopilot's clock. The frame is stamped with the companion's clock.
 - The clock offset comes from `TIMESYNC` (#111): the companion sends `ts1` = its own nanoseconds, `tc1 = 0`; the autopilot returns the same `ts1` and its own `tc1`. `offset = tc1 − (ts1 + RTT/2)`, and you take the median of 10+ exchanges. In SITL over TCP: RTT 4.8 ms, offset spread 2.5 ms.
-- The attitude is interpolated between neighboring `ATTITUDE` messages to the frame timestamp; "the latest one received" at 50 Hz is up to 20 ms old, plus the link.
+- The attitude is interpolated to the frame timestamp between neighboring `ATTITUDE` messages; "the latest one received" at 50 Hz is up to 20 ms old, plus the link.
 - The error from a time offset near nadir: `δ ≈ h·tan(ω·Δt)`. 15 m, 27 °/s, 100 ms gives 0.71 m, against a pixel footprint of 3.75 cm.
 - `GLOBAL_POSITION_INT.relative_alt` is the height above the takeoff point, not above the ground under the target. On a slope you need a rangefinder (`DISTANCE_SENSOR`, corrected for tilt) or an elevation map.
 
@@ -107,9 +107,9 @@ Two facts from the lab. ArduCopter does **not** limit the GUIDED velocity by the
 > - **Input data:** none; `gen_video.py` draws the flight (640×480, 30 fps, target R = 0.4 m on a 6 m circle) with `telemetry.csv` and `truth.csv`; the code is in `examples/vision-pipeline/`
 > - **Steps:** 1–4 — recorded synthetic data (video, `pipeline.py` by stage, `score.py` by slice, the `--att-offset-ms` shift); 5–6 — SITL (`sitl_follow.py`, interlocks); moving to hardware: 1 — calibration, 2 — bench without props, 3 — tether or 3 m hover
 > - **Expected result:** a table of p50/p95/max by stage and a glass-to-command budget; P/R over four slices; ground error at 0 / 50 / 100 ms shifts; `sitl_follow.py` output with mode transitions; on hardware — the bench table and three passes
-> - **Pass criteria:** fixed nominal ≥ 0.95 / 0.95, ground p95 < 0.3 m; TRACK → HOLD after 0.5 s, LOITER after 3 s; bench error ≤ 5 cm at 1.5 m, time offset within ±10 ms; three 60 s passes without an abort, lag ≤ 1 m, HOLD within ≤ 1 s; the full list is in the self-check at the end
-> - **Typical errors:** the point “floats” with roll — attitude not interpolated to the frame stamp; after an occlusion it flies to the stone — pixel reacquisition, whole-frame undistort; 6 m/s requested with `WP_SPD = 3` — it flies 6 m/s, a `v_max` limit is needed on the companion
-> - **Safety:** bench — props off; field only after `sitl_follow.py` passed, with `follow_field.py`; the pilot takes off in Loiter, then GUIDED; a 5 m tether or a 3 m hover, nobody within 15 m (30 m for 7″+); `v_max` = 1 m/s, `FENCE_RADIUS = 30`, `FENCE_ALT_MAX = 10`, battery ≥ 50 %; target on a pole or RC car; abort (Loiter, land) — growing oscillation, over 1.5 m/s, taut tether, telemetry lost
+> - **Pass criteria:** nominal after the fix ≥ 0.95 / 0.95, ground p95 < 0.3 m; TRACK → HOLD after 0.5 s, LOITER after 3 s; bench error ≤ 5 cm at 1.5 m, time offset within ±10 ms; three 60 s passes without an abort, lag ≤ 1 m, HOLD within ≤ 1 s; the full list is in the self-check at the end
+> - **Typical errors:** the point “floats” with roll because the attitude is not interpolated to the frame stamp; after an occlusion it flies to the rock — pixel reacquisition, whole-frame undistort; 6 m/s requested with `WP_SPD = 3` — it flies 6 m/s, a `v_max` limit is needed on the companion
+> - **Safety:** bench — props off; field only after `sitl_follow.py` passed, with `follow_field.py`; the pilot takes off in Loiter, then GUIDED; a 5 m tether or a 3 m hover, nobody within 15 m (30 m for 7″+); `v_max` = 1 m/s, `FENCE_RADIUS = 30`, `FENCE_ALT_MAX = 10`, battery ≥ 50 %; target on a pole or RC car; abort (Loiter, land) if oscillation grows, speed exceeds 1.5 m/s, the tether goes taut or telemetry is lost
 
 The code is in `examples/vision-pipeline/` (`gen_video.py`, `pipeline.py`, `score.py`, `sitl_follow.py`, `make_dataset.py`), the geometry from `examples/perception/camgeo.py`. Dependencies: `opencv-python`, `numpy`, `pymavlink`; for the YOLO branch, `ultralytics`. The numbers are from 2 cores of a 2.1 GHz Xeon, Python 3.13, OpenCV 5.0; SITL is ArduCopter 4.6.3 (the build is in ap-sitl), instance `-I 4`.
 
@@ -122,7 +122,7 @@ wrote 1200 frames, K: fx=400.0, k1=-0.1, k2=0.02, AGL≈15.0 m, HFOV=77.3°
 ```
 
 ### Step 2. The pipeline and latency by stage
-`pipeline.py` for each frame: read → undistort → HSV detector (mask, contours, an area gate of 0.8–1.3 of the expected radius and a circle fill of ≥ 0.6) → tracker (Kalman + nearest neighbor, ID lock) → georeferencing with the telemetry interpolated to the frame timestamp → the command `v = 0.8·(n, e)`, limited to 2 m/s, with the states TRACK / HOLD / LOITER. Every stage is wrapped in `time.perf_counter()`, and one line per frame goes into `targets.csv`.
+`pipeline.py` takes each frame through read → undistort → HSV detector (mask, contours, an area gate of 0.8–1.3 of the expected radius and a circle fill of ≥ 0.6) → tracker (Kalman + nearest neighbor, ID lock) → georeferencing with the telemetry interpolated to the frame timestamp → the command `v = 0.8·(n, e)`, limited to 2 m/s, with the states TRACK / HOLD / LOITER. Every stage is wrapped in `time.perf_counter()`, and one line per frame goes into `targets.csv`.
 
 ```text
 $ python3 pipeline.py data --undistort frame
@@ -175,7 +175,7 @@ geo error on TP frames: mean 0.58 m, p95 0.85 m, max 0.99 m
 
 {{diagram:chart-vision-timesync|A 100 ms offset between the frame and ATTITUDE gives a 0.58 m mean error and 0.85 m at p95 at 15 m altitude, 4.5 times more than the whole rest of the chain (0.13 m). The measured p95 lies on the h·tan(ω·Δt) estimate.}}
 
-The remaining 0.13 m at zero offset is the pixel (3.75 cm), the altitude at 10 Hz and the linear interpolation.
+The remaining 0.13 m at zero offset comes from the pixel size (3.75 cm), the 10 Hz altitude updates and the linear interpolation.
 
 ### Step 5. Replay in SITL: tracking and timeouts
 ```text
@@ -205,7 +205,7 @@ heartbeat from sysid 1, firmware: 4.6.3
    +4 s: pos=(-4.4,+5.3) m v=(-0.0,+0.0) m/s mode=FOLLOW
 ```
 
-The output is abridged (omissions are marked "…"). The script sets `FENCE_ENABLE = 1`, `FENCE_TYPE = 3`, `FENCE_RADIUS = 60`, `FENCE_ALT_MAX = 30`, `FENCE_ACTION = 1`, `GUID_TIMEOUT = 3`, `FOLL_ENABLE = 1`, `FOLL_SYSID = 200`, `FOLL_POS_P = 0.3`, `FOLL_OFS_Z = -15`, takes off to 15 m and reads `targets.csv` in real time. This is a replay without feedback: it checks the command path and the interlocks, not the tracking quality. The exposure dip (20–24 s): 0.5 s after the last detection a zero velocity goes out (0.97 → 0.03 m/s), and after 3 s LOITER with the latch; the blur and the occlusion (2 s each) stay within HOLD. In FOLLOW the pipeline publishes the target coordinates as sysid 200 at 10 Hz: the vehicle closes the gap from 18.8 m to 1.5 m, and stops on its own 3 s after the stream stops (`AP_FOLLOW_TIMEOUT_MS`). The "pilot" in SITL is simulated by `RC_CHANNELS_OVERRIDE` with throttle at 1500: without it, LOITER descends after the timeout.
+The output is abridged (omissions are marked "…"). The script sets `FENCE_ENABLE = 1`, `FENCE_TYPE = 3`, `FENCE_RADIUS = 60`, `FENCE_ALT_MAX = 30`, `FENCE_ACTION = 1`, `GUID_TIMEOUT = 3`, `FOLL_ENABLE = 1`, `FOLL_SYSID = 200`, `FOLL_POS_P = 0.3`, `FOLL_OFS_Z = -15`, takes off to 15 m and reads `targets.csv` in real time. This is a replay without feedback: it checks the command path and the interlocks, not the tracking quality. The exposure dip (20–24 s): 0.5 s after the last detection a zero velocity goes out (0.97 → 0.03 m/s), and after 3 s LOITER with the latch; the blur and the occlusion (2 s each) stay within HOLD. In FOLLOW the pipeline publishes the target coordinates as sysid 200 at 10 Hz: the vehicle closes the gap from 18.8 m to 1.5 m and stops on its own 3 s after the stream ends (`AP_FOLLOW_TIMEOUT_MS`). The "pilot" in SITL is simulated by `RC_CHANNELS_OVERRIDE` with throttle at 1500: without it, LOITER descends after the timeout.
 
 ### Step 6. Autopilot interlocks
 ```text
