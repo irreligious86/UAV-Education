@@ -236,13 +236,13 @@ The main difference: PX4 has a shared Hold delay and a single "most severe actio
 ## practice
 > **Lab card**
 > - **Goal:** from a parameter set and a timeline predict what PX4 does on a geofence breach, RC loss and battery thresholds, calculate the cone return altitude and find three configuration errors
-> - **Equipment and software:** paper; for the bench and field — a PX4 multicopter, a transmitter with a kill switch and the `RC_MAP_RETURN_SW` switch, QGC
+> - **Equipment and software:** paper; for the bench and field, a PX4 multicopter, a transmitter with a kill switch and the `RC_MAP_RETURN_SW` switch, and QGC
 > - **Input data:** the parameter set and timeline in the lab text: 10000 mAh battery, 20 A current, 0.20 remaining, `MPC_XY_CRUISE` = 5 m/s, `MPC_Z_V_AUTO_UP` = 3 m/s, altitude 25 m
-> - **Steps:** 1–5 — paper (input data, battery thresholds, PX4 actions, cone altitude, three errors); moving to hardware: items 1–3 — bench without props, 4 — field
+> - **Steps:** 1–5 are paper (input data, battery thresholds, PX4 actions, cone altitude, three errors); when moving to hardware, items 1–3 are bench work without props and 4 is field work
 > - **Expected result:** the battery threshold times; a table of PX4 actions by moment with reasons; six return altitudes; three errors with the parameter and new value
-> - **Pass criteria:** thresholds at 90, 234 and 270 s (±1 s); Hold and Return at 200.5 and 205.5 s (±0.2 s); six altitudes within 0.1 m; on the bench the RC loss flag after 0.5 s, kill disarm after 5 s (±1 s); in full in the self-check at the end
-> - **Typical errors:** “Hold after 5 s at second 60” — the delay applies only to RTL, Land and Descend; “Hold 5 s first at second 270” — already in failsafe; “40 m at 25 m” — cone forgotten or default `RTL_MIN_DIST` used
-> - **Safety:** bench: props off, first unarmed, then armed with throttle at zero, the kill test within 11 s; field only after the bench and SITL, 10 m in Position, Return from `RC_MAP_RETURN_SW` first; abort (transmitter on and mode change, or Land) if Hold does not start within 1 s it heads for people or obstacles, or the battery reaches reserve
+> - **Pass criteria:** thresholds at 90, 234 and 270 s (±1 s); Hold and Return at 200.5 and 205.5 s (±0.2 s); six altitudes within 0.1 m; on the bench the RC loss flag after 0.5 s, kill disarm after 5 s (±1 s); the full criteria are in the self-check at the end
+> - **Typical errors:** “Hold after 5 s at second 60” (the delay applies only to RTL, Land and Descend); “Hold 5 s first at second 270” (the vehicle is already in failsafe); “40 m at 25 m” (the cone was forgotten or the default `RTL_MIN_DIST` was used)
+> - **Safety:** bench: props off, first unarmed, then armed with throttle at zero, the kill test within 11 s; field only after the bench and SITL, 10 m in Position, Return from `RC_MAP_RETURN_SW` first; abort (transmitter on and mode change, or Land) if Hold does not start within 1 s, if it heads for people or obstacles, or if the battery reaches reserve
 
 An exercise on paper: no simulator or hardware needed, all answers follow from the theory above. The numbers are computed with the same formulas as in the module.
 
@@ -304,11 +304,11 @@ A comprehension check: with `RTL_CONE_ANG` = 65° at d = 25 m you get 25 / tan 6
 Find them in the step 1 set before reading the reference. A hint: one is about altitudes, one about battery and range, one about the link in a mission.
 
 ### Moving to real hardware
-Propellers off, the vehicle on the bench, powered from the battery.
+The propellers are off, and the vehicle is on the bench, powered from the battery.
 1. `commander check` in the QGC console prints `Preflight check: OK`, and a second call is OK too; there are no `Preflight Fail` messages in QGC and in `dmesg`, or each one is explained by the checks table.
 2. Disarmed, switch the transmitter off: after 0.5 s QGC shows a manual control loss message, and `listener failsafe_flags` shows `manual_control_signal_lost: True`; switch the transmitter on and the flag clears. Then the same armed, props off, throttle at zero (`f-safety` stage 3): within about 1 s QGC shows the manual control loss and the failsafe action, the motors do not rise above idle, and the vehicle disarms (by the failsafe or by `COM_DISARM_PRFLT` = 10 s); write down what it did and when.
 3. Arm without props, kill switch: the motors stop at once; flip it back within 5 s and they spin again; hold it longer and it disarms. You have 11 s for all of this before the no-takeoff auto-disarm.
-4. Only after items 2–3 and a SITL run (the `MANUAL_CONTROL` stop script from `px4-setup-scratch` step 6; `failure rc_signal off` is not implemented in SIH and 1.18 rejects it), following the stages and site conditions in `f-safety` («Testing failsafe: four stages»). In the field, with props, at 10 m in Position: first trigger Return with the switch (`RC_MAP_RETURN_SW`, `px4-rc-tuning`) and take control back with the mode switch; then switch the transmitter off → Hold 5 s → Return; switch the transmitter on, change the mode, and control is yours. Criterion: the times match the step 3 calculation within 1 s. **Abort** — switch the transmitter on and change the mode, or Land — if Hold has not started within 2 × `COM_RC_LOSS_T` (1 s), the vehicle heads toward people or obstacles, or the battery reaches its reserve.
+4. Only after items 2–3 and a SITL run (the `MANUAL_CONTROL` stop script from `px4-setup-scratch` step 6; `failure rc_signal off` is not implemented in SIH and 1.18 rejects it), following the stages and site conditions in `f-safety` («Testing failsafe: four stages»). In the field, with props, at 10 m in Position: first trigger Return with the switch (`RC_MAP_RETURN_SW`, `px4-rc-tuning`) and take control back with the mode switch; then switch the transmitter off → Hold 5 s → Return; switch the transmitter on, change the mode, and control is yours. Criterion: the times match the step 3 calculation within 1 s. **Abort** if Hold has not started within 2 × `COM_RC_LOSS_T` (1 s), the vehicle heads toward people or obstacles, or the battery reaches its reserve: switch the transmitter on and change the mode, or Land.
 
 Self-check: the lab is done when:
 - **Calculation:** the three battery threshold times match step 2 (90, 234 and 270 s, tolerance 1 s); the step 3 table was filled in without the hint, and all its actions and two times, 200.5 and 205.5 s, match (tolerance 0.2 s); the six step 4 altitudes match within 0.1 m.
