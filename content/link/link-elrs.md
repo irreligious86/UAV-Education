@@ -6,6 +6,14 @@ readingTime: 40 мин
 firmware: ExpressLRS 4.1 (сверено с 4.1.0)
 status: published
 added: 2026-11-07
+image:
+  src: link-elrs.webp
+  kind: render
+  alt: "Два конца линка ExpressLRS: модуль передатчика в корпусе с вентиляцией, кнопкой, светодиодом и складной антенной на SMA, и маленький приёмник с экраном, кнопкой бинда, четырьмя проводами и T-антенной на U.FL"
+  caption: "Модуль передатчика и приёмник ExpressLRS: два конца одного радиолинка"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/link-elrs.js
 tags:
   - ExpressLRS
   - telemetry

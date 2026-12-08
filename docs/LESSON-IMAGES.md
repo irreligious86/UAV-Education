@@ -63,6 +63,7 @@ Course renders (`kind: render`, CC BY-NC-SA 4.0, source = the scene file in `too
 |---|---|---|
 | rf-antennas | lollipop, patch and dipole antennas | `rf-antennas.js` |
 | link-vtx | video transmitter with heatsink, pigtail and antenna | `link-vtx.js` |
+| link-elrs | ELRS transmitter module and receiver | `link-elrs.js` |
 
 ## Making a render (no photograph, no network)
 

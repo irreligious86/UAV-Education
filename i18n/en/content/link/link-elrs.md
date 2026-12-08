@@ -6,6 +6,14 @@ readingTime: 40 min
 firmware: ExpressLRS 4.1 (checked against 4.1.0)
 status: published
 added: 2026-11-07
+image:
+  src: link-elrs.webp
+  kind: render
+  alt: "The two ends of an ExpressLRS link: a transmitter module in a vented case with a button, an LED and a folding antenna on SMA, and a tiny receiver with a shield can, a bind button, four wires and a T antenna on U.FL"
+  caption: "An ExpressLRS transmitter module and receiver: the two ends of one radio link"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/link-elrs.js
 tags:
   - ExpressLRS
   - telemetry
@@ -19,7 +27,7 @@ related:
 next:
   - link-vtx
 source: content/link/link-elrs.md
-source_hash: ff26f9cc6147
+source_hash: f218e8477589
 ---
 
 ## summary
