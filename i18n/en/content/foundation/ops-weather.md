@@ -71,7 +71,7 @@ METAR XXXX 081230Z 27012G22KT 9999 BKN015 04/01 Q1013
 The wind at flight altitude comes from the winds-aloft forecast (weather services with a breakdown by levels, or the wind at 925 hPa ≈ 750 m) and, above all, from an anemometer at the site.
 
 ### The “go / no-go” sheet
-Numbers in advance, not on site: the gust limit for the aircraft, the minimum battery temperature at takeoff, the minimum temperature/dew point spread (start at no less than 3 °C: at 0–2 °C fog and icing are likely, 3 °C is already “damp”, signs above; course guideline), visibility (visual line of sight per your country's rules), and no precipitation. The decision is made before leaving and confirmed at the site with an anemometer.
+Numbers in advance, not on site: the gust limit for the aircraft, the minimum battery temperature at takeoff, the minimum temperature/dew point spread (start at no less than 3 °C: at 0–2 °C fog and icing are likely, 3 °C is already “damp”, as the signs above show; course guideline), visibility (visual line of sight per your country's rules), and no precipitation. The decision is made before leaving and confirmed at the site with an anemometer.
 
 ### Place in the system
 

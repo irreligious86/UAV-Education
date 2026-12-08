@@ -174,3 +174,19 @@ bf-servos-pwm, inav-mixer-vtol, inav-mc-tuning, inav-sensors-extra, inav-cli-bac
 above a six-row table in bf-tuning-method (wrong in the Russian too), an added "only" in bf-features-tour, a dropped
 "in an unexpected switch position" in the inav-mixer-vtol lab card. Table rows and headings of the second six files
 were read in English only.
+
+## What the independent check of the `foundation` pass found (8 December)
+
+Two fresh readers went through all 23 lessons against the Russian (`docs/audit/TERMS.md`, T-38 … T-48). Numbers,
+code spans, links and line structure survived the pass everywhere. Its three meaning changes were all the same
+move — a Russian dash replaced by a connective that asserts more than the dash did:
+
+- **"means" before a condition or an order.** «больше 30 % — найдена и записана причина» is a pass condition;
+  "more than 30 % means the cause is found" is an inference. `X means Y` stays reserved for a noun phrase Y.
+- **"since" for an aside.** «— Bluejay сам поднимает тайминг» added a fact; "since Bluejay raises the timing" made it
+  the reason for the step before it. An aside goes in brackets or its own sentence.
+- **A trailing condition that now binds to the last verb only.** «Прервать — вернуть управление … или дизармить, —
+  если …» became "take control back … or disarm, if …", so the conditions read as belonging to "disarm". Put the
+  condition first: "Abort if …: take control back … or disarm."
+
+Every later pass checks these three shapes on its own diff before it is committed.

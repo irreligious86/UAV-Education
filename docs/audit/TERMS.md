@@ -113,6 +113,22 @@ cross-reference were fixed, with 22 style items; the content errors it found in 
 | T-43 | `f-components-choice` L61 (EN only, before the pass) | (`link-elrs`, "Choosing a mode for the mission") | the English heading is "Choosing a mode for the job" | fixed |
 | T-44 | `f-fc-sensors` L58, `f-motors-esc` L113 (EN only) | (`bf-filters`, "What the firmware will change by itself") | the English section says "What the firmware changes by itself" | fixed |
 
+## Found by the independent L1 check, batch B (8 December)
+
+The other 11 `foundation` lessons (f-power, f-regulations, f-remote-id-security, f-safety, f-starter-kit,
+ops-applications, ops-case-studies, ops-field, ops-maintenance, ops-pilot-training, ops-weather), read by a fresh
+reviewer against the Russian. Numbers, units, code spans, links and line structure intact; every worked example
+re-computed and correct. One meaning change on a safety line (f-safety: the pass attached the three abort
+conditions to "disarm" alone; in the Russian they govern the whole abort), one price scope (f-starter-kit), three
+cross-references, 20 style items — all fixed. Content errors found in both languages:
+
+| # | Where | As it stood | What is right | Status |
+|---|---|---|---|---|
+| T-45 | `f-safety` L61 (both languages) | spare batteries of 100–160 Wh: "no more than 2 per device" | IATA's passenger guidance says, as far as the reviewer knows, two spares **per person** | open: needs the IATA table opened before it changes (a fetch Alex approves) |
+| T-46 | `f-starter-kit` L97/L99 (both languages) | FCC exemptions "until 1 January 2027" | `f-regulations` (DA 26-761, 21 July 2026, in its reference list) extends them to 1 January 2028 | fixed: 2028, matching `f-regulations` |
+| T-47 | `ops-field` L157/L159 (both languages) | the worked protocol: «Армлю» → «Чисто» | the lesson's own radio table: «Борт 1, арм?» → «Арм разрешён»; «Чисто» answers «Сажусь» | fixed: the table's phrases |
+| T-48 | `ops-pilot-training` L194 (RU) | "exercise 9 done on the ground" | the English and the lesson's own L251 say "once" | fixed: «один раз» added to the Russian |
+
 ## How these get closed
 
 A terminology item is not closed by a style pass. It is closed by a step that opens the primary source — the

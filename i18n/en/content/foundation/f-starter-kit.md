@@ -24,7 +24,7 @@ related:
 next:
   - f-components-choice
 source: content/foundation/f-starter-kit.md
-source_hash: aaa824c4920b
+source_hash: f1d71b838910
 ---
 
 ## summary
@@ -53,7 +53,7 @@ Prices come from the RadioMaster site and Oscar Liang's articles, November 2026,
 
 | Class | Example | Price, $ | Built-in RF | Module bay | For whom |
 |---|---|---|---|---|---|
-| Mini gamepad | RadioMaster Pocket (288 g, Hall gimbals, 2×18650, not included) | 60–72 | ELRS 2.4, up to 250 mW (FCC) or 100 mW (EU LBT) | nano | thumb grip, whoop and park, budget |
+| Mini gamepad | RadioMaster Pocket (288 g, Hall gimbals, 2×18650 cells not included) | 60–72 | ELRS 2.4, up to 250 mW (FCC) or 100 mW (EU LBT) | nano | thumb grip, whoop and park, budget |
 | Ultra-budget | RadioMaster T8L | 35–40 | ELRS 2.4 | check the product page | simulator and whoop; few switches |
 | Compact full-size | RadioMaster Boxer, Jumper T20S | 110–160 | ELRS 2.4, up to 1 W on the Boxer | JR (Boxer) | full-size gimbals, pinch grip, long-range flights |
 | Full-size with a color screen | RadioMaster TX15, TX16S MK3 | 154–200; MAX versions 220–270 | ELRS 2.4 | check the product page | planes, many models, ArduPilot with telemetry |
@@ -96,7 +96,7 @@ Traps:
 - **The O4 (small)** takes 3.7–13.2 V (DJI O4 Air Unit specs, the table above): 2S–3S directly or a 5 V BEC rated ≥ 10 W (a course guideline: about 6 W at 700 mW, `f-micro-whoop`, plus margin); on 1S a step-up BEC; it does not run directly from 4S–6S. Power and heat are in `bf-hd-osd-video`.
 - **The N3 has no IPD or diopter adjustment**, but prescription glasses fit under them. The Goggles 3 have an IPD of 56–72 mm and from −6 to +2 D. Try them on before buying.
 - **Analog goggles:** a “box” is one screen, cheap, usable with prescription glasses; binoculars are two screens, and IPD and focus matter. Diversity (two receivers) noticeably improves the picture.
-- **USA.** Since December 22, 2025, new foreign models of drones and components do not receive FCC authorization; previously approved ones are sold, what has been bought remains legal, and exemptions are in effect until January 1, 2027. Details and links are in `f-regulations`, section “FCC Covered List”. Before buying in the USA, check whether the model is on sale and whether spare parts are available for it.
+- **USA.** Since December 22, 2025, new foreign models of drones and components do not receive FCC authorization; previously approved ones are sold, what has been bought remains legal, and exemptions are in effect until January 1, 2028. Details and links are in `f-regulations`, section “FCC Covered List”. Before buying in the USA, check whether the model is on sale and whether spare parts are available for it.
 
 ### The aircraft: class and way of buying
 | Class | Weight with battery | Power | Where to fly | BNF, $ |
@@ -121,7 +121,7 @@ The conclusion: the first aircraft is a BNF, the second is a self-build. Do not 
 
 ### Batteries, charger, parallel board: the minimum
 - **Number of batteries.** One flight is 3–5 minutes (`f-power`, “Flight time”). Four batteries give 12–20 minutes per session; with fewer than three there is more travel than flying. Reference points: 5 pcs of 1S 320 mAh ≈ $22; 4S 850 mAh ≈ $20 each; 6S 1200 mAh ≈ $35 each.
-- **The charger: balance only** (`f-power`, “The charger and parallel charging”). For 1S, a six-port board ($30–36), with BT2.0, A30 or PH2.0 connectors to suit your whoop. For 4S–6S, a single-channel 200 W (≈ $60; the iSDT 608AC, for example, gives only 60 W on its built-in supply), a dual-channel (≈ $120) or a four-channel (≈ $200).
+- **The charger: balance only** (`f-power`, “Charger and parallel charging”). For 1S, a six-port board ($30–36), with BT2.0, A30 or PH2.0 connectors to suit your whoop. For 4S–6S, a single-channel 200 W (≈ $60; the iSDT 608AC, for example, gives only 60 W on its built-in supply), a dual-channel (≈ $120) or a four-channel (≈ $200).
 - **Calculate the power in advance:** P = U × I (`f-electricity-101`). Four 4S 850 mAh in parallel at 1C: 16.8 V × 3.4 A ≈ 57 W, which fits within 60 W. Four 6S 1200 mAh: 25.2 V × 4.8 A ≈ 121 W, so you need a more powerful charger or twice the time.
 - **A parallel board**: only with fuses, batteries with the same cell count and a difference of no more than 0.1 V per cell. Price ≈ $10–25 (not verified).
 - **Connectors.** A 3.5" usually uses XT30, chargers and boards use XT60: an adapter is needed.
@@ -180,7 +180,7 @@ Oscar Liang's ready-made bundles (October 2026) give the same orders of magnitud
 The takeoff weight determines the category (`f-regulations`): in the EU an unmarked aircraft lighter than 250 g flies in A1 (a self-built one only if its maximum speed is also less than 19 m/s, otherwise A3), and operator registration is required if there is a camera; in the United Kingdom a Flyer ID is needed from 100 g already; in the USA, under 250 g and for recreation only means no registration and no Remote ID. An FPV aircraft always has a camera. Weigh it **with the battery and everything attached**: a 3.5" with an 850 mAh battery easily goes over 250 g, with a 650 mAh it passes. The VTX power and the ELRS region (EU LBT: 100 mW on 2.4 GHz) are also set by the country's rules.
 
 ### The ELRS version trap
-The radio and the receiver link only on the same **major** version of ExpressLRS: 3.x and 4.x are incompatible (`link-elrs`, “The 3.x → 4.x transition”). The current one is 4.1.0, and warehouses hold a bit of everything.
+The radio and the receiver link only on the same **major** version of ExpressLRS: 3.x and 4.x are incompatible (`link-elrs`, “Moving 3.x → 4.x”). The current one is 4.1.0, and warehouses hold a bit of everything.
 
 | What you bought | Which version is inside | What to do |
 |---|---|---|
@@ -219,7 +219,7 @@ Follow the order from the theory and write down each decision with its reason:
 3. Video: analog, since digital does not fit into $700 (goggles $229 + aircraft $480 = $709 without anything else). Goggles: a box with diversity, $160.
 4. Aircraft: a BNF 3–3.5", analog, ELRS receiver, $244 (the price of a 3-inch from the bundle).
 5. Power: 4 4S batteries at $20 each, a 200 W charger with a 60 W supply ($60), a parallel board with fuses and an XT30–XT60 adapter ($15).
-6. “Right away” tools: hex drivers, an 8 mm wrench, a cell tester, two sets of props and straps for $40.
+6. “Right away” tools, $40 in all: hex drivers, an 8 mm wrench, a cell tester, two sets of props, straps.
 
 ### Step 2. The compatibility table
 Fill in the table for your own set; the sample shows the expected answers.

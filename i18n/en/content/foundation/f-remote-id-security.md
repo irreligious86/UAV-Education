@@ -24,7 +24,7 @@ source_hash: 1e1fc8b0b811
 ---
 
 ## summary
-Two questions a UAV engineer must close before series operation: “can the regulator see who is flying” and “can a stranger control my aircraft”. The first is Remote ID: the aircraft in flight broadcasts its identifier, its position and the pilot's position, and in a number of countries this is a mandatory condition for flying. The second is the attack surface: the RC link, MAVLink telemetry, GNSS, the companion computer's network and the firmware itself. The module covers what Remote ID transmits and how, how it is connected to ArduPilot and PX4, how MAVLink 2 signing works and what it does *not* do, where the companion is exposed, and how firmware is protected against substitution. The lab is to enable signing in SITL and prove that unsigned commands are rejected.
+Two questions a UAV engineer must answer before series operation: “can the regulator see who is flying” and “can a stranger control my aircraft”. The first is Remote ID: the aircraft in flight broadcasts its identifier, its position and the pilot's position, and in a number of countries this is a mandatory condition for flying. The second is the attack surface: the RC link, MAVLink telemetry, GNSS, the companion computer's network and the firmware itself. The module covers what Remote ID transmits and how, how it is connected to ArduPilot and PX4, how MAVLink 2 signing works and what it does *not* do, where the companion is exposed, and how firmware is protected against substitution. The lab is to enable signing in SITL and prove that unsigned commands are rejected.
 
 ## theory
 ### Remote ID: what is transmitted
@@ -71,7 +71,7 @@ For a home-built FPV aircraft this means: in the US, a broadcast module (or a FR
 ### MAVLink 2 signing: how it works
 - The aircraft and the GCS share a **32-byte secret key**. 13 bytes are appended to each packet: link ID (1 byte), timestamp (6 bytes, in units of 10 µs since 1 January 2015) and the signature (6 bytes, the first 48 bits of SHA-256 over the key, header, payload, CRC, link ID and timestamp).
 - The timestamp must increase, so a replay of a recorded packet is rejected.
-- **ArduPilot**: on MAVLink 2 ports, commands without a correct signature are not executed, downlink telemetry flows as before. USB is **not protected**, and the key can be changed or erased over USB (physical access = full access). MAVLink 1 has no signing, so radio ports are switched to MAVLink 2 (`SERIALn_PROTOCOL = 2`). In Mission Planner: Setup → Advanced → MAVLink Signing.
+- **ArduPilot**: on MAVLink 2 ports, commands without a correct signature are not executed, while downlink telemetry flows as before. USB is **not protected**, and the key can be changed or erased over USB (physical access = full access). MAVLink 1 has no signing, so radio ports are switched to MAVLink 2 (`SERIALn_PROTOCOL = 2`). In Mission Planner: Setup → Advanced → MAVLink Signing.
 - **Signing is authentication, not encryption.** The traffic remains readable: position, mission and parameters are visible to anyone with a receiver. Encryption happens at the radio level (for example, AES in some telemetry modems, the key in WFB-ng) or in a VPN over IP.
 
 ### Companion: the network is the main hole

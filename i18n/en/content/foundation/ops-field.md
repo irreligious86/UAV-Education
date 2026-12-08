@@ -17,7 +17,7 @@ related:
 next:
   - bf-blackbox
 source: content/foundation/ops-field.md
-source_hash: 6ef66914237b
+source_hash: ced2f13474b2
 ---
 
 ## summary
@@ -31,7 +31,7 @@ Before leaving you know: the site and the zones (the module on regulations), the
 Even with two people it is worth naming the roles explicitly:
 
 - **Pilot** flies, and does nothing else.
-- **Observer (spotter)** watches the aircraft by eye and the surroundings: people, birds, other aircraft; talks to the pilot without distracting them.
+- **Observer (spotter)** keeps the aircraft in sight and watches the surroundings: people, birds, other aircraft; talks to the pilot without distracting them.
 - **Technician / GCS**: telemetry, parameters, logs, battery swaps, the timer.
 - **Lead** decides “go / no-go”, keeps the logbook.
 
@@ -39,7 +39,7 @@ One person can combine roles, but a pilot in flight is only a pilot.
 
 ### Frequencies and communication
 - **Video**: a table of the channels occupied at the site; separation from the neighbors (guideline ≥ ~37 MHz for analog: the signal occupies ~20–27 MHz around the carrier, so closer than that the bands overlap; with four or more aircraft there is also intermodulation, `link-vtx`); a channel change follows the algorithm from the VTX module, on one aircraft first.
-- **RC**: the binding phrase is unique; packet rate for the mission (`link-elrs`, “Choosing a mode for the mission”: freestyle and racing within line of sight use 2.4 GHz 250–500 Hz or F500, long-range 7–10" 2.4 GHz 150 Hz or 900 MHz 100 Hz, wing and forest 900 MHz 50–100 Hz); with several ELRS radios, different phrases, otherwise the hopping patterns will coincide.
+- **RC**: the binding phrase is unique; packet rate for the mission (`link-elrs`, “Choosing a mode for the job”: freestyle and racing within line of sight use 2.4 GHz 250–500 Hz or F500, long-range 7–10" 2.4 GHz 150 Hz or 900 MHz 100 Hz, wing and forest 900 MHz 50–100 Hz); with several ELRS radios, different phrases, otherwise the hopping patterns will coincide.
 - **Voice**: short standard phrases: “arming”, “taking off”, “link”, “low battery”, “landing”, “emergency”. The pilot confirms with one word.
 
 ### Protocols
@@ -54,7 +54,7 @@ One person can combine roles, but a pilot in flight is only a pilot.
 - **Debrief**: what happened, from the log, without looking for someone to blame; the conclusion goes into the logbook and the checklist.
 
 ### Searching for a crashed aircraft
-The search starts before the sortie: without coordinates and a buzzer, an aircraft in the grass is searched for for hours.
+The search starts before the sortie: without coordinates and a buzzer, searching the grass for an aircraft takes hours.
 
 **Prepare in advance.**
 - **Coordinates to the radio and into the log.** GPS on board and CRSF telemetry: the GPS sensors appear in EdgeTX after Discover new sensors. Recording is the SD Logs special function: the radio writes a CSV with radio and telemetry values to the `LOGS` folder on the SD card at a set interval (at least 50 MB of free space needed). The last row with coordinates is the last known point.
@@ -121,7 +121,7 @@ Briefing: the goal is to test RTH on a 7" at 100 m from home; pilot A, observer 
 
 - **Receives:** the zones and flight category (`f-regulations`); the wind and temperature calculation (`ops-weather`); a tested failsafe (`bf-failsafe`); the VTX channels and power (`link-vtx`).
 - **Provides:** logbook entries with flight time, battery voltage before and after and remarks to maintenance (`ops-maintenance`); the saved log and near misses to analysis (`diag-troubleshooting`, `ops-case-studies`).
-- **If you get it wrong here:** two ELRS radios with the same binding phrase or a video channel without a frequency table → interference for a neighbor, loss of video or link in the air (`link-elrs`, `link-vtx`). Coordinates are not recorded, the beacon and buzzer are not configured → a crashed aircraft is searched for for hours while the flight battery goes into deep discharge (`bf-led-buzzer`, `ops-maintenance`).
+- **If you get it wrong here:** two ELRS radios with the same binding phrase or a video channel without a frequency table → interference for a neighbor, loss of video or link in the air (`link-elrs`, `link-vtx`). Coordinates are not recorded, the beacon and buzzer are not configured → the search for a crashed aircraft takes hours while the flight battery goes into deep discharge (`bf-led-buzzer`, `ops-maintenance`).
 
 ## practice
 > **Lab card**
@@ -156,7 +156,7 @@ Take a real or a training incident (loss of link, a crash), analyze it from the 
 - **Site:** the takeoff point is level dirt ground with no grass in the props; the flight zone is a 120° sector to the north, up to 150 m; the prohibited direction is the road to the east; a power line 300 m to the west, 25 m high.
 - **Frequencies:** a participants' table with pilot, video channel and RC link frequency. Anyone arriving later adds themselves before their first power-up.
 - **Roles:** pilot (only the aircraft and the radio), observer (eyes on the aircraft and the sky, reports people and birds by voice), technician or GCS (logbook, batteries, telemetry).
-- **Standard phrases:** “Arming” → “Clear” from the observer; “Taking off”; “Landing”; “Stop” from any participant, after which the aircraft lands or hovers immediately.
+- **Standard phrases:** “Aircraft 1, arm?” → “Clear to arm” from the observer; “Taking off”; “Landing”; “Stop” from any participant, after which the aircraft lands or hovers immediately.
 - **Sortie log:** arm and disarm time, battery number, voltage before and after, remarks. An example row: `14:05–14:12, battery #3, 25.1 → 22.3 V, RTH tested, vibration normal`.
 
 ### What to write down after the run-through
