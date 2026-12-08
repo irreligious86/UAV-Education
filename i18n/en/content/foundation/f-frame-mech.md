@@ -6,6 +6,14 @@ readingTime: 25 min
 firmware: any firmware
 status: published
 added: 2026-11-08
+image:
+  src: f-frame-mech.webp
+  kind: render
+  alt: "A bare 5-inch carbon frame: four separate arms in an X between the bottom and middle plates, standoffs to the top plate, 30.5 mm stack bolts with soft mounts, motor pads at the arm tips and a camera cage at the front"
+  caption: "The frame without electronics: arms, plates, standoffs, the stack and the camera cage"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/f-frame-mech.js
 tags:
   - frame
   - vibration
@@ -16,7 +24,7 @@ related:
 next:
   - bf-pid-reg-in-bf
 source: content/foundation/f-frame-mech.md
-source_hash: 77f06adcd0ba
+source_hash: 97563edc42b2
 ---
 
 ## summary

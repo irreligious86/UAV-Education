@@ -6,6 +6,14 @@ readingTime: 25 мин
 firmware: любая прошивка
 status: published
 added: 2026-11-08
+image:
+  src: f-frame-mech.webp
+  kind: render
+  alt: "Голая карбоновая рама 5 дюймов: четыре отдельных луча в X между нижней и средней пластинами, стойки до верхней пластины, болты стека 30.5 мм с демпферами, площадки моторов на концах лучей и клетка камеры спереди"
+  caption: "Рама без электроники: лучи, пластины, стойки, стек и клетка камеры"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/f-frame-mech.js
 tags:
   - рама
   - вибрации
