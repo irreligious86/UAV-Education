@@ -6,6 +6,14 @@ readingTime: 30 мин
 firmware: любая прошивка
 status: published
 added: 2026-11-08
+image:
+  src: rf-antennas.webp
+  kind: render
+  alt: "Три антенны на столе: круговая «леденец» на SMA, плоская патч-антенна и линейный диполь на кабеле"
+  caption: "Круговая, патч и диполь: три семейства антенн из урока"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/rf-antennas.js
 tags:
   - антенны
   - поляризация

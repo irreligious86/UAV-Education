@@ -35,3 +35,4 @@ archive/*.zip
 i18n/.build-keys.json
 i18n/*/todo-*.json
 i18n/.diagram-keys.json
+node_modules/

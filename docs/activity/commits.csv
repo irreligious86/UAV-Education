@@ -1,4 +1,5 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-08T09:18:33+00:00,4a09f3f8,i18n,,"Light English pass, companion batch 3: six lessons",0,0,0,0,0,0,0,
 2026-12-08T08:56:43+00:00,019d3bc4,i18n,,"Account: no more freeze on ""Save password"", the header entry always drawn, password minimum 8",0,0,0,0,0,0,0,
 2026-12-08T08:41:01+00:00,8178f11a,infra,,check-db.sh: a read-only look at the live database,0,0,0,0,0,0,0,
 2026-12-08T08:16:44+00:00,ecb6fe94,i18n,,"Light English pass, companion batch 2: eight lessons",0,0,0,0,0,0,0,

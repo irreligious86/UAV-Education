@@ -1,0 +1,6 @@
+{
+  "name": "uav-lesson-render3d",
+  "private": true,
+  "description": "Lesson header images rendered from three.js scenes (docs/LESSON-IMAGES.md)",
+  "dependencies": { "three": "0.170.0" }
+}

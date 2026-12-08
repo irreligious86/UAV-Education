@@ -57,6 +57,22 @@ than the Russian one (`docs/I18N.md`) and `i18n.source_hash` is updated with it.
 | f-micro-whoop | Meteor65 whoop | SokilFPV | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Whoop_drone_Meteor65.jpg |
 | f-aero-props | propeller on a motor, side view | Ali.yusuf7 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Propeller_of_a_Quadcopter_-_Side_view.jpg |
 
+Course renders (`kind: render`, CC BY-NC-SA 4.0, source = the scene file in `tools/img/render3d/scenes/`):
+
+| Lesson | Picture | Scene |
+|---|---|---|
+| rf-antennas | lollipop, patch and dipole antennas | `rf-antennas.js` |
+
+## Making a render (no photograph, no network)
+
+1. `cd tools/img/render3d && npm install` once (three.js; `node_modules/` is ignored).
+2. Write `scenes/<lesson>.js` exporting `build(THREE, aspect) → { scene, camera, exposure }`: light materials on a
+   black background, no ground plane (it would leak into the alpha), a warm key light with shadows and a cool rim.
+3. `node render.js scenes/<lesson>.js /tmp/x.png 2400 1000`, then
+   `python3 tools/img/make_hero_mask.py /tmp/x.png assets/img/lessons/<lesson>.webp --crop 0.42 --render 0.7 --shade 0`.
+4. Front matter as for a photograph, with `kind: render`, `license: CC BY-NC-SA 4.0` and `source_url` at the scene
+   file on GitHub; check the header in a dark and a light theme.
+
 ## Rules for adding more
 
 1. **Wikimedia Commons or Unsplash only**, and only a licence that allows a derivative with attribution. Check the

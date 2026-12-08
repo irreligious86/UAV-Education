@@ -54,6 +54,34 @@ practice 10–12 per session with the desktop linked: **7–8 sessions**, each e
 A rejected image is replaced in the next session; nothing unapproved is published — candidates live on the review
 page only.
 
+## Hourly image (Alex, 8 December 2026)
+
+Alex's rule: «ежечасно автозапуск разработки, параллельно ещё ежечасно по одной картинке». Every hourly run makes
+one lesson image besides its queue step, without his desktop. Since the container cannot reach Wikimedia, the image
+is a **course render**: a small three.js scene of the lesson's object (`tools/img/render3d/scenes/<lesson>.js`),
+rendered headless (`node tools/img/render3d/render.js scenes/<lesson>.js out.png 2400 1000`) and masked in
+brightness mode (`make_hero_mask.py --render 0.7 --shade 0`). The scene is the course's own work, so the image is
+CC BY-NC-SA 4.0 like the course and the G1 conflict does not arise; front matter carries `kind: render` and a
+`source_url` pointing at the scene file, and the «(i)» credit reads "course render".
+
+Order (one per hour; a lesson that already has an image is skipped):
+
+1. `rf-antennas` — done 8 Dec, waiting for approval
+2. `link-vtx` — VTX board with antenna and heatsink
+3. `link-elrs` — ELRS receiver and TX module
+4. `link-digital-video` — digital air unit and camera
+5. `link-edgetx` — handheld radio (generic shape, no brand)
+6. `link-telemetry-radios` — telemetry radio pair
+7. `el-battery-packs` — LiPo pack with balance lead
+8. `el-wiring` — XT60, JST, wires and solder joint
+9. `el-measure` — multimeter probes on a board
+10. `f-frame-mech` — bare carbon frame
+11. `f-fc-sensors` — flight controller stack
+12. `f-power` — battery, PDB and XT60
+13. then the rest of foundation, electronics, design and the airframe lessons in the stage 2 order
+
+Shapes stay generic: no brand names, logos or recognisable commercial products.
+
 ## Stage 3 — the rest of the styling (optional, after the images)
 
 - Section pages and the home page: one composed image per section, built from that section's approved masks.

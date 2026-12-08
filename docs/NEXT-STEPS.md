@@ -8,6 +8,8 @@ a finished step is still ticked there.
 
 **Rule (2026-12-05, from A-085/A-086):** a lab sentence that says what a script or node does on a real vehicle is checked against the code in `examples/` in the same run; abort clauses name only switches the lab assigns or points to.
 
+**Hourly image (Alex, 2026-12-08):** besides the top row, every hourly run styles one lesson with a hero image: the next lesson in `docs/GRAPHIC-STYLE-PLAN.md` § "Hourly image", rendered in the container (`docs/LESSON-IMAGES.md` § "Making a render"), committed with its own message, and the lesson link sent to Alex for approval. The image is not a queue row and does not replace the queue step.
+
 **Weekly plan review (Alex, 2026-12-07):** once a week, in the night from Sunday to Monday Kyiv time (the midnight
 audit that fires on a Sunday at 22:00 UTC; the first one out of schedule on 7 December), a Fable agent first reviews the progress and the development plan; its checked result goes to
 `docs/reviews/YYYY-MM-DD-progress-and-plan-review.md`, the remaining weeks of `docs/DEV-PLAN-4W.md` and this queue

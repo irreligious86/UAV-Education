@@ -6,6 +6,14 @@ readingTime: 30 min
 firmware: any firmware
 status: published
 added: 2026-11-08
+image:
+  src: rf-antennas.webp
+  kind: render
+  alt: "Three antennas on a bench: a circularly polarized lollipop on SMA, a flat patch and a linear dipole on a pigtail"
+  caption: "Circular, patch and dipole: the three antenna families of the lesson"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/rf-antennas.js
 tags:
   - antennas
   - polarization
@@ -18,7 +26,7 @@ related:
 next:
   - rf-link-budget
 source: content/electronics/rf-antennas.md
-source_hash: dd199be849c7
+source_hash: 4049cb6bbecd
 ---
 
 ## summary

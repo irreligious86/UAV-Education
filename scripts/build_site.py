@@ -688,9 +688,14 @@ def module_hero(m: dict, base: str) -> str:
     src = v.get("src", "")
     if not src or not (ROOT / "assets" / "img" / "lessons" / src).is_file():
         return ""
-    # the drawing is a derivative of the photo, so the credit names the photo and keeps its licence
-    credit = (f'{_("по фотографии")} <a href="{esc(v.get("source_url", ""))}">{esc(v.get("author", ""))}</a>, '
-              f'<a href="{esc(v.get("license_url", ""))}">{esc(v.get("license", ""))}</a>')
+    # the drawing is a derivative of the photo, so the credit names the photo and keeps its licence; a render from
+    # tools/img/render3d is the course's own work and names its scene file instead (kind: render)
+    if v.get("kind") == "render":
+        credit = (f'<a href="{esc(v.get("source_url", ""))}">{_("рендер курса")}</a>, '
+                  f'<a href="{esc(v.get("license_url", ""))}">{esc(v.get("license", ""))}</a>')
+    else:
+        credit = (f'{_("по фотографии")} <a href="{esc(v.get("source_url", ""))}">{esc(v.get("author", ""))}</a>, '
+                  f'<a href="{esc(v.get("license_url", ""))}">{esc(v.get("license", ""))}</a>')
     # The credit is folded behind a small mark in the corner (Alex, 2026-12-07: the caption line under the picture
     # takes space from the lesson). It stays in the page and one tap away, because CC BY-SA requires the author to
     # be named — hiding the line is allowed, dropping the attribution is not.

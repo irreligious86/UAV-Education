@@ -16,6 +16,7 @@ with the slot number and commit; standing notes stay in "Standing".
 - 2026-12-04 (Alex): the command «автозапуск вне очереди» in chat means: run the top row of `docs/NEXT-STEPS.md` now, as an hourly run would (including the re-plan at the end); the hourly chain is not shifted.
 - 2026-12-04 (Alex): every midnight (Europe/Kyiv) an audit run: what was done in the day, what is planned, what lags; report in `docs/daily/YYYY-MM-DD.md`, NEXT-STEPS updated. Each audit run arms the next one («UAV plan: midnight audit»).
 - 2026-12-04 (Alex): the midnight audit is also sent to Alex by email (irreligious86@gmail.com, Gmail connector): a short summary in Russian with the link to the day's report in the repository. Nothing else is ever mailed without a new request.
+- 2026-12-08 (Alex): images are made every hour, not only while his desktop is linked: **each hourly run, besides the top row of the queue, styles one lesson with a hero image** (one lesson per hour). Images are rendered in the container (`tools/img/render3d/`, `docs/GRAPHIC-STYLE-PLAN.md` § "Hourly image"), next lesson from that section's order; each image goes to Alex with a link for approval.
 
 ## Done
 

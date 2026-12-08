@@ -50,7 +50,8 @@ def sobel(a: np.ndarray) -> np.ndarray:
 
 
 def build(src: pathlib.Path, crop: float = 0.61, lo: float = 65.0, hi: float = 99.5,
-          width: int = WIDTH, levels: int = LEVELS, shade: float = SHADE, gamma: float = GAMMA) -> Image.Image:
+          width: int = WIDTH, levels: int = LEVELS, shade: float = SHADE, gamma: float = GAMMA,
+          render: float = 0.0) -> Image.Image:
     im = Image.open(src).convert("L")
     w, h = im.size
     want_h = int(round(w * crop))
@@ -84,6 +85,12 @@ def build(src: pathlib.Path, crop: float = 0.61, lo: float = 65.0, hi: float = 9
         g_lo, g_hi = float(np.median(gate)), float(np.percentile(gate, 99.0))
         gate = np.clip((gate - g_lo) / max(g_hi - g_lo, 1e-6), 0.0, 1.0) ** 1.2
         alpha = np.maximum(alpha, shade * tone * gate)
+    if render > 0:
+        # A render from tools/img/render3d is lit objects on a black ground, so its brightness *is* the volume: the
+        # lit face of a part comes out solid, the turned-away side faint, the ground transparent. That is the shading
+        # a photograph's wash only approximates (Alex, 7 December: "more realistic, with volume").
+        lum = a / 255.0
+        alpha = np.maximum(alpha, render * np.clip((lum - 0.06) / 0.94, 0.0, 1.0) ** 0.8)
     alpha = np.round(alpha * (levels - 1)) / (levels - 1)        # quantise: this is what compresses
     out = np.zeros(alpha.shape + (4,), dtype=np.uint8)
     out[..., :3] = 255                                           # white: the page tints it
@@ -102,8 +109,11 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--shade", type=float, default=SHADE, help="tonal wash under the edges, 0 for pure line art")
     ap.add_argument("--gamma", type=float, default=GAMMA, help="wash falloff; higher keeps only the darkest areas")
     ap.add_argument("--quality", type=int, default=QUALITY)
+    ap.add_argument("--render", type=float, default=0.0,
+                    help="for a tools/img/render3d render (lit objects on black): how strongly brightness becomes "
+                         "alpha, e.g. 0.75; leave 0 for photographs")
     a = ap.parse_args(argv[1:])
-    img = build(a.src, a.crop, a.lo, a.hi, levels=a.levels, shade=a.shade, gamma=a.gamma)
+    img = build(a.src, a.crop, a.lo, a.hi, levels=a.levels, shade=a.shade, gamma=a.gamma, render=a.render)
     a.dst.parent.mkdir(parents=True, exist_ok=True)
     img.save(a.dst, "WEBP", quality=a.quality, method=6)
     kb = a.dst.stat().st_size / 1024
