@@ -98,10 +98,10 @@ What signing does **not** do: it does not encrypt (telemetry is still readable),
 > - **Goal:** decode a MAVLink 2 frame by hand, reproduce CRC_EXTRA, build your own dialect with a `PAYLOAD_STATUS` message and count losses by seq
 > - **Equipment and software:** Python, pymavlink and mavgen, pytest; no hardware needed
 > - **Input data:** `examples/mavlink/` (`mavlink_crc.py`, `decode_frame.py`, `fake_vehicle.py`, `tests/test_protocol.py`); the hex string of a HEARTBEAT frame
-> - **Steps:** 1 — paper (marking up the frame), then `decode_frame.py` and the tests; 2–3 — scripts on a PC (CRC_EXTRA, `SYS_STATUS`, your `mydialect.xml` dialect over UDP); 4 — a receiver counting losses against `fake_vehicle.py --loss 0.2`
+> - **Steps:** 1 is paper (marking up the frame), then `decode_frame.py` and the tests; 2–3 are scripts on a PC (CRC_EXTRA, `SYS_STATUS`, your `mydialect.xml` dialect over UDP); 4 is a receiver counting losses against `fake_vehicle.py --loss 0.2`
 > - **Expected result:** the frame markup checked against `decode_frame.py`; a failing CRC when payload and seq are corrupted; the `SYS_STATUS` explanation; the received dialect message; the loss percentage by seq
-> - **Pass criteria:** `tests/test_protocol.py` passes; the markup matches `decode_frame.py` field for field; your message's CRC_EXTRA matches the function; losses close to the set 20 %; in full in the self-check at the end
-> - **Typical errors:** the `SYS_STATUS` test fails — extension fields not excluded; a message never arrives — different definitions, CRC_EXTRA mismatch; 50 % loss on a good radio — two senders with the same sysid/compid
+> - **Pass criteria:** `tests/test_protocol.py` passes; the markup matches `decode_frame.py` field for field; your message's CRC_EXTRA matches the function; losses close to the set 20 %; the full list is in the self-check at the end
+> - **Typical errors:** the `SYS_STATUS` test fails because the extension fields are not excluded; a message never arrives because of different definitions and a CRC_EXTRA mismatch; 50 % loss on a good radio because two senders have the same sysid/compid
 > - **Safety:** no hardware, so no physical risk
 
 ### Step 1. A decoder by hand

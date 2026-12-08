@@ -83,14 +83,14 @@ A component is tested at three levels: (1) unit, the measurement/packing functio
 
 ## practice
 > **Lab card**
-> - **Goal:** build your own MAVLink component — a virtual rangefinder with a parameter — connect it to ArduPilot SITL and move it to an ESP32 with a real sensor
+> - **Goal:** build your own MAVLink component (a virtual rangefinder with a parameter), connect it to ArduPilot SITL and move it to an ESP32 with a real sensor
 > - **Equipment and software:** Python and pytest, ArduPilot SITL, Mission Planner and QGC; an ESP32, a USB-UART adapter, a VL53L1X rangefinder on I2C or a TFmini on UART; optionally a real FC
 > - **Input data:** `examples/mavlink` with `tests/test_component.py` and `virtual_rangefinder.py`; parameters `RNGFND1_TYPE = 10`, `RNGFND1_ORIENT = 25`, `RNGFND1_MAX = 40`
-> - **Steps:** 1 — tests without SITL; 2–3 — SITL (rangefinder in the autopilot, the `RF_OFFSET_CM` parameter); 4 — bench (ESP32 with a sine, then a real rangefinder; on a real FC — props off)
+> - **Steps:** 1 is tests without SITL; 2–3 are SITL (rangefinder in the autopilot, the `RF_OFFSET_CM` parameter); 4 is bench (ESP32 with a sine, then a real rangefinder; on a real FC, props off)
 > - **Expected result:** green tests; `rangefinder1` and `RFND` in the SITL log; the component parameter in QGC; `RFND` with ESP32 data, checked against the sensor readings
-> - **Pass criteria:** at 10 m `rangefinder1` reads ~10 m minus “terrain”; a few hundred milliseconds after the script stops the rangefinder is unhealthy; changing `RF_OFFSET_CM` changes `DISTANCE_SENSOR` at once; the sine shows in `RFND`; in full in the self-check at the end
-> - **Typical errors:** SITL does not see the rangefinder — no reboot after `RNGFND1_TYPE` or orientation not matching `RNGFND1_ORIENT`; “blinks” healthy/unhealthy — sending below 10 Hz or unsteady; QGC shows no parameters — no heartbeat or replies with the autopilot's compid
-> - **Safety:** on a real FC — on the bench with the props off; the synthetic sine rangefinder never flies: before any flight set `RNGFND1_TYPE = 0` or fit a real sensor checked against a tape measure
+> - **Pass criteria:** at 10 m `rangefinder1` reads ~10 m minus “terrain”; a few hundred milliseconds after the script stops, the rangefinder is unhealthy; changing `RF_OFFSET_CM` changes `DISTANCE_SENSOR` at once; the sine shows in `RFND`; the full list is in the self-check at the end
+> - **Typical errors:** SITL does not see the rangefinder because there was no reboot after `RNGFND1_TYPE` or the orientation does not match `RNGFND1_ORIENT`; it “blinks” healthy/unhealthy because sending is below 10 Hz or unsteady; QGC shows no parameters because there is no heartbeat or the replies carry the autopilot's compid
+> - **Safety:** on a real FC, work on the bench with the props off; the synthetic sine rangefinder never flies: before any flight set `RNGFND1_TYPE = 0` or fit a real sensor checked against a tape measure
 
 ### Step 1. Component tests
 ```bash
@@ -106,14 +106,14 @@ Start SITL (the ap-sitl module), set `RNGFND1_TYPE = 10`, `RNGFND1_ORIENT = 25`,
 Give the component a parameter `RF_OFFSET_CM` (the mounting offset): answers to `PARAM_REQUEST_LIST`/`READ`/`SET` for its own compid, storage in a JSON file. Check that QGC shows it in the component's group and that changing it from QGC changes `DISTANCE_SENSOR` right away. Note: by the MAVLink definition, `MAV_COMP_ID_PERIPHERAL` (158) is for devices without a parameter service; once the component has parameters, give it another free compid (for example `MAV_COMP_ID_USER1`…, or `MAV_COMP_ID_ONBOARD_COMPUTER2` (192) on a companion).
 
 ### Step 4. ESP32
-Port the component to an ESP32: a UART to the SITL TELEM port through a USB-UART adapter (or to a real FC), heartbeat + `DISTANCE_SENSOR` with a sine wave instead of a sensor; then connect a real rangefinder (a VL53L1X over I2C or a TFmini over UART). Compare `RFND` in the log with the readings. On a real FC: on the bench, props off. A synthetic sine-wave rangefinder is never in the air: before any flight set `RNGFND1_TYPE = 0`, or connect the real sensor and check its reading against a tape measure.
+Port the component to an ESP32: a UART to the SITL TELEM port through a USB-UART adapter (or to a real FC), heartbeat + `DISTANCE_SENSOR` with a sine wave instead of a sensor; then connect a real rangefinder (a VL53L1X over I2C or a TFmini over UART). Compare `RFND` in the log with the readings. On a real FC, work on the bench with the props off. A synthetic sine-wave rangefinder is never in the air: before any flight set `RNGFND1_TYPE = 0`, or connect the real sensor and check its reading against a tape measure.
 
 Self-check: the lab is done when the `tests/test_component.py` tests pass, SITL uses the virtual rangefinder (at 10 m `rangefinder1` shows ~10 m minus the "terrain", the log has `RFND`, and after the script stops, the autopilot stops treating the rangefinder as healthy within a few hundred milliseconds), the `RF_OFFSET_CM` parameter shows in QGC in the component's group and changing it changes `DISTANCE_SENSOR` right away, and there is an ESP32 version, at least with synthetic data, whose sine wave shows in `RFND`.
 
 ## diagnostics
 - **Symptom:** SITL does not see the rangefinder even though packets are flowing
   - Possible cause: no reboot after `RNGFND1_TYPE`; the orientation does not match `RNGFND1_ORIENT`; values outside min/max.
-  - What to do: reboot; ORIENT 25 ↔ PITCH_270; check the units (cm vs m).
+  - What to do: reboot; match ORIENT 25 ↔ PITCH_270; check the units (cm vs m).
 - **Symptom:** the rangefinder "flickers" between healthy and unhealthy
   - Possible cause: a low or unsteady send rate (a sleep in the receive loop).
   - What to do: send on a timer at ≥ 10 Hz; make receiving non-blocking.
@@ -122,7 +122,7 @@ Self-check: the lab is done when the `tests/test_component.py` tests pass, SITL 
   - What to do: send a heartbeat; reply with your own compid and honor target_component in the request.
 - **Symptom:** "broken" frames arrive from the ESP32 from time to time
   - Possible cause: two tasks writing to the UART at the same time.
-  - What to do: a single sender task with a queue, or a mutex on the UART.
+  - What to do: use a single sender task with a queue, or a mutex on the UART.
 
 ## references
 - MAVLink — DISTANCE_SENSOR, OBSTACLE_DISTANCE, ODOMETRY (common.xml) | https://mavlink.io/en/messages/common.html | primary | A

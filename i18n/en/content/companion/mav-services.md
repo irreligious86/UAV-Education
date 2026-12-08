@@ -82,7 +82,7 @@ The link budget: a SiK radio at 57600 gives ~5 KB/s of payload; ATTITUDE (28 byt
 - **MAVFTP**, `FILE_TRANSFER_PROTOCOL` (110): a file system over MAVLink (read/write/list, retries by session sequence number). ArduPilot: logs, Lua scripts, `@PARAM/param.pck`, `@SYS/` with diagnostics.
 - **Camera** (Camera Protocol v2): `MAV_CMD_IMAGE_START_CAPTURE` (2000), `CAMERA_INFORMATION`, `CAMERA_IMAGE_CAPTURED` with the coordinates and time of the frame. A camera is a separate component (compid 100–105).
 - **Gimbal** (Gimbal Protocol v2): a gimbal manager on the autopilot and a gimbal device; `MAV_CMD_DO_GIMBAL_MANAGER_PITCHYAW` (1000), `GIMBAL_MANAGER_SET_ATTITUDE` (282), and `GIMBAL_DEVICE_ATTITUDE_STATUS` for status.
-- **Remote ID**: the `OPEN_DRONE_ID_*` group (12900+): the autopilot or a module broadcasts the identifier, the location, and the operator data; what you are required to broadcast is a regulatory question (see f-regulations).
+- **Remote ID**: the `OPEN_DRONE_ID_*` group (12900+), through which the autopilot or a module broadcasts the identifier, the location, and the operator data; what you are required to broadcast is a regulatory question (see f-regulations).
 
 ### Place in the system
 
@@ -95,10 +95,10 @@ The link budget: a SiK radio at 57600 gives ~5 KB/s of payload; ATTITUDE (28 byt
 > - **Goal:** write your own loss-tolerant mission protocol client, test it and check it in SITL on a mission and a geofence, and explain C-cast and bytewise parameter packing
 > - **Equipment and software:** Python and pytest, ArduPilot SITL and PX4 SITL, Mission Planner; no hardware needed
 > - **Input data:** `examples/mavlink/` (`mav_client.py`, `fake_vehicle.py`, `tests/test_services.py`)
-> - **Steps:** 1–2 — tests without SITL (reference client, your own `mission_upload/mission_download` at `loss=0.25`); 3–4 — SITL (a 10-point mission and a geofence, the `MAV_SYSID` and `MAV_SYS_ID` parameters)
+> - **Steps:** 1–2 are tests without SITL (reference client, your own `mission_upload/mission_download` at `loss=0.25`); 3–4 are SITL (a 10-point mission and a geofence, the `MAV_SYSID` and `MAV_SYS_ID` parameters)
 > - **Expected result:** your client passing the tests, plus a test for `MISSION_ACK` with an error; an item-by-item comparison of the mission and the fence; raw `param_value` and `param_type` from two SITLs with an explanation
-> - **Pass criteria:** tests pass at `loss=0.25`; an exception on `MISSION_ACK` with an error; the 10-point mission and the fence match item by item and show in Mission Planner; in full in the self-check at the end
-> - **Typical errors:** a PX4 value read as a float — 1.4e-45 instead of 1; packing scheme guessed without `param_type` and the `capabilities` flag; one or two items fewer in the vehicle — items sent back to back without requests, ACK unchecked
+> - **Pass criteria:** tests pass at `loss=0.25`; an exception on `MISSION_ACK` with an error; the 10-point mission and the fence match item by item and show in Mission Planner; the full list is in the self-check at the end
+> - **Typical errors:** a PX4 value read as a float, giving 1.4e-45 instead of 1; the packing scheme guessed without `param_type` and the `capabilities` flag; one or two items fewer in the vehicle because the items were sent back to back without requests and the ACK was not checked
 > - **Safety:** no hardware, so no physical risk
 
 ### Step 1. Tests without SITL
@@ -133,7 +133,7 @@ Self-check: the lab is done when your own mission client passes the tests at `lo
   - What to do: compare the echo with the value; account for C-cast vs bytewise.
 - **Symptom:** a command sometimes executes twice
   - Possible cause: a retry without incrementing confirmation on a non-idempotent command.
-  - What to do: confirmation++ on retry; check the state before retrying.
+  - What to do: use confirmation++ on retry; check the state before retrying.
 - **Symptom:** radio telemetry "stutters" after a script connects
   - Possible cause: the script requested high rates with SET_MESSAGE_INTERVAL on the radio link.
   - What to do: request streams only on your own link; do the budget math.

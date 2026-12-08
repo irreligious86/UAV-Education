@@ -74,11 +74,11 @@ Strategies, from simple to complex:
 > - **Goal:** bring up three vehicles with unique sysids in SITL, share their stream through a router, stop a conflict with a supervisor, set up FOLLOW and calculate the minimum trigger distance
 > - **Equipment and software:** SITL only (ArduPilot Copter, three instances), MAVProxy or a GCS, mavlink-router (or MAVProxy `--out`), Python and pymavlink
 > - **Input data:** none; the launch command is in the theory section, the supervisor code in the text of the third step (`MIN_H = 15` m, port 14560)
-> - **Steps:** 1–4 — SITL (three vehicles and RTL altitudes, routing, the supervisor and a conflict, FOLLOW); 5 — paper (distance calculation compared with the supervisor result)
+> - **Steps:** 1–4 are SITL (three vehicles and RTL altitudes, routing, the supervisor and a conflict, FOLLOW); 5 is paper (distance calculation compared with the supervisor result)
 > - **Expected result:** a routing diagram (sysids, ports, connections); the supervisor trigger distance and the minimum distance after it; the follower's lag from the log and its behavior when the leader is lost; the minimum distance calculation
-> - **Pass criteria:** three sysids, `RTL_ALT_M` 30/40/50 m; “conflict …” at less than 15 m horizontally and 5 m vertically, the higher sysid put in LOITER; the calculation on the theory numbers — about 60 m; in full in the self-check at the end
-> - **Typical errors:** the follower does not follow — SITL without `--mcast` or `FOLL_SYSID` not set; calculation without braking time and position errors — distance too small; one vehicle “jumps” in the GCS — two vehicles with the same sysid
-> - **Safety:** SITL only: the supervisor commands every vehicle whose telemetry reaches port 14560 — never run it on a machine or router carrying a real vehicle, and check in the GCS that only the three SITL sysids are visible; real FOLLOW flights are outside this module
+> - **Pass criteria:** three sysids, `RTL_ALT_M` 30/40/50 m; “conflict …” at less than 15 m horizontally and 5 m vertically, the higher sysid put in LOITER; the calculation on the theory numbers gives about 60 m; the full list is in the self-check at the end
+> - **Typical errors:** the follower does not follow because SITL runs without `--mcast` or `FOLL_SYSID` is not set; the calculation leaves out the braking time and position errors, so the distance comes out too small; one vehicle “jumps” in the GCS because two vehicles have the same sysid
+> - **Safety:** SITL only: the supervisor commands every vehicle whose telemetry reaches port 14560, so never run it on a machine or router carrying a real vehicle, and check in the GCS that only the three SITL sysids are visible; real FOLLOW flights are outside this module
 
 ### Step 1. Three vehicles in SITL
 Start three copters with the command from the theory section. In MAVProxy (`vehicle 1`, `vehicle 2`, …) or in the GCS, confirm that three sysids are visible. Give each its own `RTL_ALT_M` (30/40/50 m) and its own altitude layer.
@@ -133,16 +133,16 @@ Self-check: the lab is done when three vehicles are visible with unique sysids a
 ## diagnostics
 - **Symptom:** in the GCS, one vehicle "jumps" between two places
   - Possible cause: two vehicles with the same sysid.
-  - What to do: unique `MAV_SYSID`/`MAV_SYS_ID`, a reboot, `--auto-sysid` in SITL.
+  - What to do: set a unique `MAV_SYSID`/`MAV_SYS_ID` and reboot; use `--auto-sysid` in SITL.
 - **Symptom:** a command went to the wrong vehicle, or to all of them
   - Possible cause: `target_system` left at its default or 0, or the script took `target_system` from the first heartbeat.
-  - What to do: an explicit sysid in every command, and a check for the `COMMAND_ACK` from the right sysid.
+  - What to do: put an explicit sysid in every command, and check for the `COMMAND_ACK` from the right sysid.
 - **Symptom:** a vehicle does not go into failsafe when it loses its own GCS
   - Possible cause: another station's or the supervisor's heartbeat keeps it connected.
-  - What to do: `MAV_GCS_SYSID` (`SYSID_MYGCS` before 4.7), and separate sysids for helper scripts.
+  - What to do: set `MAV_GCS_SYSID` (`SYSID_MYGCS` before 4.7), and give helper scripts sysids of their own.
 - **Symptom:** all vehicles on RTL converge over home
   - Possible cause: the same altitude and return point.
-  - What to do: different RTL altitudes and rally points, landing one at a time.
+  - What to do: use different RTL altitudes and rally points, and land one at a time.
 - **Symptom:** the follower in FOLLOW stays put
   - Possible cause: `FOLL_SYSID` is not set, the leader is farther than `FOLL_DIST_MAX`, or the leader's positions do not reach the follower.
   - What to do: check the parameters, and check that the leader's `GLOBAL_POSITION_INT` is routed to the follower.

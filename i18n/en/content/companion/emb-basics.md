@@ -64,11 +64,11 @@ A hardware timer that resets the MCU if it is not "fed". Betaflight/ArduPilot/PX
 > - **Goal:** build two FreeRTOS tasks with a queue on an ESP32, measure the jitter of a 1 ms period, break it with priority and a blocking write, fix it, and find the scheduler in Betaflight and ArduPilot
 > - **Equipment and software:** an ESP32 (ESP-IDF or Arduino-FreeRTOS), `esp_timer` with ISR dispatch, output to a file; the Betaflight and ArduPilot sources
 > - **Input data:** none; the code of `sensor_task` and `uart_task` is in the text of the first step
-> - **Steps:** 1–3 — the ESP32 board on the bench (two tasks and a queue, 10 s of output, jitter from `dt_us`, breaking it with a busy-wait at priority 11 and a flash write in `sensor_task`); 4 — reading firmware (`src/main/fc/core.c`, `ArduCopter/Copter.cpp`)
+> - **Steps:** 1–3 are the ESP32 board on the bench (two tasks and a queue, 10 s of output, jitter from `dt_us`, breaking it with a busy-wait at priority 11 and a flash write in `sensor_task`); 4 is reading firmware (`src/main/fc/core.c`, `ArduCopter/Copter.cpp`)
 > - **Expected result:** mean, std, max and histogram of `dt_us` before breaking, while broken and after the fix; the Betaflight loop task chain and the ArduPilot `scheduler_tasks[]` table
-> - **Pass criteria:** unbroken: mean `dt_us` ≈ 1000, std < 10 µs, max < 50 µs; priority 11: jitter in milliseconds (or TWDT); priority 3 and flash write moved out: numbers recover; in full in the self-check at the end
-> - **Typical errors:** std and max did not come back — a blocking call is still in `sensor_task`; reboot with “Task watchdog got triggered” — a task never yields the core; a crash in an ISR — a non-ISR-safe call (printf, malloc, plain xQueueSend) or code not in IRAM
-> - **Safety:** only an ESP32 board and source code, no motors or flight battery — no physical risk
+> - **Pass criteria:** unbroken: mean `dt_us` ≈ 1000, std < 10 µs, max < 50 µs; priority 11, jitter in milliseconds (or TWDT); with priority 3 and the flash write moved out, the numbers recover; the full list is in the self-check at the end
+> - **Typical errors:** std and max did not come back because a blocking call is still in `sensor_task`; a reboot with “Task watchdog got triggered” because a task never yields the core; a crash in an ISR because of a non-ISR-safe call (printf, malloc, plain xQueueSend) or code not in IRAM
+> - **Safety:** only an ESP32 board and source code, no motors or flight battery, so no physical risk
 
 ### Step 1. Two tasks and a queue (ESP32, ESP-IDF or Arduino-FreeRTOS)
 ```c
@@ -113,19 +113,19 @@ Self-check: the lab is done when, before breaking it, the mean `dt_us` ≈ 1000,
 ## diagnostics
 - **Symptom:** the period jitter jumps to ms
   - Possible cause: a higher-priority task/ISR doing long work; a busy-wait; printf in a critical task.
-  - What to do: priorities, short ISRs, output in a separate task through a queue.
+  - What to do: set the priorities right, keep ISRs short, move output to a separate task through a queue.
 - **Symptom:** the ESP32 reboots with "Task watchdog got triggered"
   - Possible cause: a task does not yield the core (no vTaskDelay/blocking wait).
-  - What to do: wait on events instead of polling; `vTaskDelay(1)` in background loops.
+  - What to do: wait on events instead of polling; add `vTaskDelay(1)` to background loops.
 - **Symptom:** data in a DMA buffer is "stale" on an F7/H7
   - Possible cause: the data cache.
-  - What to do: non-cacheable memory, or invalidate after reception.
+  - What to do: use non-cacheable memory, or invalidate the cache after reception.
 - **Symptom:** an ISR causes a crash
   - Possible cause: a call that is not ISR-safe (printf, malloc, plain xQueueSend), or code not in IRAM on the ESP32.
-  - What to do: FromISR versions, IRAM_ATTR, minimal work.
+  - What to do: use the FromISR versions and IRAM_ATTR, and keep the work minimal.
 - **Symptom:** Betaflight: CPU load > 90%, skipped tasks
   - Possible cause: an F4 at 8 kHz with every feature on.
-  - What to do: 4 kHz, turn off what you do not need, check `tasks` in the CLI.
+  - What to do: drop to 4 kHz, turn off what you do not need, check `tasks` in the CLI.
 
 ## references
 - FreeRTOS — Mastering the FreeRTOS Real Time Kernel (book, GitHub) | https://www.github.com/FreeRTOS/FreeRTOS-Kernel-Book/blob/main/toc.md | primary | A

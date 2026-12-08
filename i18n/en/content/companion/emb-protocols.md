@@ -67,11 +67,11 @@ CAN 2.0: a differential pair, CAN_H/CAN_L, 120 Ω terminators at both ends, up t
 > - **Goal:** write an I2C sensor driver on an ESP32 with a chip id check, capture a transaction with an analyzer, break and recover the bus, and decode a DroneCAN frame ID
 > - **Equipment and software:** an ESP32 (ESP-IDF, `driver/i2c.h` or `driver/i2c_master.h`), a BMP280, a logic analyzer; optionally a DroneCAN node, the flight controller's SLCAN bridge and DroneCAN GUI Tool
 > - **Input data:** none; the BMP280 driver code and its registers (0xD0, 0xF7, 0xF4) are in the text of the first step
-> - **Steps:** 1–3 — bench (driver reading at 50 Hz, the transaction on the analyzer at 400 kHz, SDA disconnect and recovery); 4 — bench, if you have a DroneCAN node (a CAN frame and its 29-bit ID)
+> - **Steps:** 1–3 are bench (driver reading at 50 Hz, the transaction on the analyzer at 400 kHz, SDA disconnect and recovery); 4 is bench, if you have a DroneCAN node (a CAN frame and its 29-bit ID)
 > - **Expected result:** pressure and temperature from your driver; the transaction capture and its duration; the error counter, the reinit log and the time from fault to recovery; the decoded DroneCAN frame ID
-> - **Pass criteria:** chip id 0x58 (0x60 — BME280); about 1000 hPa and room temperature; duration compared with ≈ 0.21 ms; after five errors in a row — reinit, nine SCL clocks free the bus; in full in the self-check at the end
-> - **Typical errors:** transaction much longer than calculated — pauses between bytes in the driver or weak pull-ups; an I2C transaction “hangs” — the slave holds SDA, timeouts and bus recovery needed; SPI returns 0xFF/0x00 — CS not going low or wrong CPOL/CPHA mode
-> - **Safety:** an ESP32 board and sensors on the bench, no motors or flight battery — no physical risk; short SDA to ground for a second only
+> - **Pass criteria:** chip id 0x58 (0x60 for a BME280); about 1000 hPa and room temperature; duration compared with ≈ 0.21 ms; a reinit after five errors in a row, and nine SCL clocks free the bus; the full list is in the self-check at the end
+> - **Typical errors:** the transaction is much longer than calculated because of pauses between bytes in the driver or weak pull-ups; an I2C transaction “hangs” because the slave holds SDA, so timeouts and bus recovery are needed; SPI returns 0xFF/0x00 because CS is not going low or the CPOL/CPHA mode is wrong
+> - **Safety:** an ESP32 board and sensors on the bench, no motors or flight battery, so no physical risk; short SDA to ground for a second only
 
 ### Step 1. An I2C sensor driver (ESP32, ESP-IDF; the example uses the legacy `driver/i2c.h` API, which is end-of-life as of ESP-IDF v6.0; new projects use `driver/i2c_master.h`: `i2c_master_transmit_receive`/`i2c_master_transmit`)
 An example for the BMP280 (address 0x76/0x77, chip id 0x58 in register 0xD0; since ESP-IDF v6.0 driver headers no longer include FreeRTOS, so `pdMS_TO_TICKS` needs `#include "freertos/FreeRTOS.h"`):
@@ -118,19 +118,19 @@ Self-check: the lab is done when your own driver reads the I2C sensor with a chi
 ## diagnostics
 - **Symptom:** the UART receives garbage
   - Possible cause: baud rate/inversion/no common ground; overrun without DMA.
-  - What to do: check with an analyzer, DMA reception, framing/overrun counters.
+  - What to do: check with an analyzer, use DMA reception, watch the framing/overrun counters.
 - **Symptom:** an I2C transaction "hangs"
   - Possible cause: the target holds SDA; clock stretching not supported.
-  - What to do: timeouts in the driver, bus recovery, drop to 100 kHz.
+  - What to do: add timeouts to the driver and bus recovery, drop to 100 kHz.
 - **Symptom:** SPI returns 0xFF/0x00
   - Possible cause: CS does not go low, the CPOL/CPHA mode, too fast.
-  - What to do: a scope on CS/SCLK, the mode from the datasheet, a WHO_AM_I test.
+  - What to do: put a scope on CS/SCLK, set the mode from the datasheet, run a WHO_AM_I test.
 - **Symptom:** a CAN node goes bus-off
   - Possible cause: no terminators, mismatched bit rates, H/L swapped.
-  - What to do: 120 Ω at both ends, one bit rate, error counters.
+  - What to do: fit 120 Ω at both ends, use one bit rate, check the error counters.
 - **Symptom:** the sensor works on the bench but not on board
   - Possible cause: interference on I2C from power wiring, wire length.
-  - What to do: shorter/twisted/shielded wires, SPI or CAN instead of I2C.
+  - What to do: use shorter/twisted/shielded wires, or SPI or CAN instead of I2C.
 
 ## references
 - NXP — I2C-bus specification and user manual (UM10204) | https://www.nxp.com/docs/en/user-guide/UM10204.pdf | primary | A

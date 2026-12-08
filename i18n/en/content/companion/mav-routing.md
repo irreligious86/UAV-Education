@@ -84,7 +84,7 @@ MAVLink signing protects against spoofed commands, a VPN against eavesdropping a
 ### Place in the system
 
 - **Receives:** frames with sysid/compid and seq (`mav-protocol`); every participant's heartbeat, without which there is no route; the transport throughput (`link-telemetry-radios`, `rf-link-budget`).
-- **Provides:** a copy of the stream to every client, the GCS, scripts, the logger (`comp-raspberry`); addressed commands to the onboard components (`mav-component`); RTT, loss, and jitter metrics.
+- **Provides:** a copy of the stream to every client (the GCS, scripts, the logger; `comp-raspberry`); addressed commands to the onboard components (`mav-component`); RTT, loss, and jitter metrics.
 - **If you get this wrong:** the script on the companion is silent → there is no route to it, and addressed commands from the GCS do not arrive; it looks like "the component froze" (`mav-component`). TCP over 4G with loss → "telemetry from the past" with a delay of seconds, and the operator reacts to an outdated picture; choosing a link is covered in `link-telemetry-radios`.
 
 ## practice
@@ -92,10 +92,10 @@ MAVLink signing protects against spoofed commands, a VPN against eavesdropping a
 > - **Goal:** share the vehicle stream with three clients through a router, measure RTT and loss under `tc netem`, show TCP head-of-line blocking and draw your system's topology
 > - **Equipment and software:** your own machine: ArduPilot SITL (or `examples/mavlink/fake_vehicle.py`), `mavlink-routerd` (or `mavproxy.py --out`), QGC, Python and pymavlink, `tc netem` on `dev lo`
 > - **Input data:** none; three `tc netem` scenarios: clean, 120±40 ms + 5 %, 300±150 ms + 15 %
-> - **Steps:** 1–3 — SITL on your machine (router with clients on 14550, 14551 and 14552, `link_probe.py` with `TIMESYNC` every 100 ms under netem, scenario 3 through a TCP endpoint); 4 — paper (your system's diagram)
+> - **Steps:** 1–3 are SITL on your machine (router with clients on 14550, 14551 and 14552, `link_probe.py` with `TIMESYNC` every 100 ms under netem, scenario 3 through a TCP endpoint); 4 is paper (your system's diagram)
 > - **Expected result:** `COMMAND_ACK` before and after your heartbeat; RTT histograms, median, p95 and seq loss for three scenarios; a plot of “telemetry” delay over TCP and UDP; a diagram with sysid/compid, ports and transports
-> - **Pass criteria:** median RTT 240 ms direct or 480 ms through the router (for 300±150 ms — 600 or 1200 ms); ±10 % on the median, ±20 % on p95 and loss; TCP delay grows to seconds, UDP does not; in full in the self-check at the end
-> - **Typical errors:** a median around 120 ms — the request or the reply does not go through `lo`; the script gets no replies — it sends no heartbeat or its compid clashes; telemetry seconds late that then “catches up” — TCP over a lossy link
+> - **Pass criteria:** median RTT 240 ms direct or 480 ms through the router (600 or 1200 ms for 300±150 ms); ±10 % on the median, ±20 % on p95 and loss; TCP delay grows to seconds, UDP does not; the full list is in the self-check at the end
+> - **Typical errors:** a median around 120 ms because the request or the reply does not go through `lo`; the script gets no replies because it sends no heartbeat or its compid clashes; telemetry seconds late that then “catches up” because of TCP over a lossy link
 > - **Safety:** no hardware, so no physical risk
 
 ### Step 1. A router with three clients
@@ -110,18 +110,18 @@ Repeat scenario 3 through the router's TCP endpoint. Plot how the "telemetry" la
 ### Step 4. A diagram of your system
 Draw the topology of your vehicle (or a training one): every node with its sysid/compid, ports, transports, where signing/VPN is on, what is forwarded where. This goes into the engineering folder of the track's capstone.
 
-Self-check: the lab is done when the router serves three clients and the script receives the `COMMAND_ACK` addressed to it only after its own heartbeat; RTT histograms are plotted for the three scenarios, and the median, p95, and seq loss are compared with the values expected from step 2 (clean link: a few milliseconds and 0 % loss; 120±40 ms and 5 %: a median RTT of 240 ms with a direct connection or 480 ms through a local router; 300±150 ms and 15 %: 600 or 1200 ms; tolerance ±10 % on the median and ±20 % of the computed value on p95 and loss; a median around 120 ms means the delay acts in one direction only, so the request or the reply does not go through `lo`); the step 3 plot shows TCP "telemetry" latency growing to seconds under loss ("telemetry from the past") while UDP does not; and the diagram is drawn with all the sysid/compid, ports, and transports.
+Self-check: the lab is done when the router serves three clients and the script receives the `COMMAND_ACK` addressed to it only after its own heartbeat; RTT histograms are plotted for the three scenarios, and the median, p95, and seq loss are compared with the values expected from step 2 (a clean link gives a few milliseconds and 0 % loss; 120±40 ms and 5 % give a median RTT of 240 ms with a direct connection or 480 ms through a local router; 300±150 ms and 15 % give 600 or 1200 ms; the tolerance is ±10 % on the median and ±20 % of the computed value on p95 and loss; a median around 120 ms means the delay acts in one direction only, so the request or the reply does not go through `lo`); the step 3 plot shows TCP "telemetry" latency growing to seconds under loss ("telemetry from the past") while UDP does not; and the diagram is drawn with all the sysid/compid, ports, and transports.
 
 ## diagnostics
 - **Symptom:** the script on the companion gets no replies to its commands
   - Possible cause: it sends no heartbeat, so the autopilot has no route to its compid; or its compid collides with another one.
-  - What to do: a 1 Hz heartbeat from the script, a unique compid.
+  - What to do: send a 1 Hz heartbeat from the script and give it a unique compid.
 - **Symptom:** two GCSs "fight": modes jump, parameters get overwritten
   - Possible cause: both have sysid 255; or both send RC overrides.
-  - What to do: different sysids; control rights to one of them; in ArduPilot, `MAV_GCS_SYSID` (`SYSID_MYGCS` before 4.7) for the failsafe.
+  - What to do: give them different sysids; give control rights to one of them; in ArduPilot, set `MAV_GCS_SYSID` (`SYSID_MYGCS` before 4.7) for the failsafe.
 - **Symptom:** over 4G, telemetry lags by seconds and then "catches up"
   - Possible cause: TCP over a lossy link.
-  - What to do: UDP; if you must use TCP, only for MAVFTP/parameters.
+  - What to do: use UDP; if you must use TCP, use it only for MAVFTP/parameters.
 - **Symptom:** a port with a peripheral floods the radio with traffic
   - Possible cause: every packet from that port is forwarded to the others.
   - What to do: disable forwarding for the port (`MAVn_OPTIONS` bit 1; `SERIALn_OPTIONS` bit 10 before 4.7), or filter in the router.

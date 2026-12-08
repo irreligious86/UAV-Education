@@ -33,7 +33,7 @@ Documentation describes what a parameter "does"; only the code shows what it **a
 ### Betaflight: the gyro → PID → mixer path
 Repository `betaflight/betaflight`, code in `src/main/`:
 
-1. **Scheduler**: `scheduler/scheduler.c` picks tasks from the table in `fc/tasks.c`. The task `TASK_GYRO` (`taskGyroSample`) and `TASK_FILTER`/`TASK_PID` (`taskMainPidLoop` in `fc/core.c`).
+1. **Scheduler**: `scheduler/scheduler.c` picks tasks from the table in `fc/tasks.c`. The tasks are `TASK_GYRO` (`taskGyroSample`) and `TASK_FILTER`/`TASK_PID` (`taskMainPidLoop` in `fc/core.c`).
 2. **Gyro**: `sensors/gyro.c`: `gyroUpdate()` reads the driver (`drivers/accgyro/accgyro_spi_icm426xx.c` and others, via DMA), and LPF2 (`common/filter.c`: PT1/PT2/PT3/biquad) is applied while still at the gyro sample rate; then `gyroFiltering()` (`sensors/gyro_filter_impl.c`) applies the chain: RPM notch (`flight/rpm_filter.c`), static notches 1 and 2, LPF1 and, last, the dynamic notch (`flight/dyn_notch_filter.c`). The filter order is defined right here, and you cannot tell it from the Configurator.
 3. **PID**: `flight/pid.c`, `pidController()`: for each axis error = setpoint − gyro, P, I with anti-windup and iterm_relax, D on the filtered gyro (D-term LPF, D max: `d_max_*` in 2025.12, `d_min_*` in 4.5), feedforward (`flight/pid_init.c`, `fc/rc.c`: FF is computed from the setpoint derivative with interpolation/smoothing), TPA, anti-gravity, and `pidSum` in `pidData[axis].Sum`.
 4. **Mixer**: `flight/mixer.c`, `mixTable()`: per-axis pidSum × the mixer matrix (`mixer_init.c`/`mixer_tricopter.c`) + throttle → motors, `airmode`, limiting (`mixer_type`: LEGACY/LINEAR/DYNAMIC/EZLANDING), idle (`motor_idle`; before 2025.12, `dshot_idle_value`), `motorOutputLimit`.
@@ -55,7 +55,7 @@ Repository `ArduPilot/ardupilot`, vehicle code in `ArduCopter/`, libraries in `l
 6. **EKF**: `libraries/AP_NavEKF3/`: `AP_NavEKF3_core.cpp` (`UpdateFilter`), one file per measurement type (`*_PosVelFusion.cpp`, `*_MagFusion.cpp`, `*_OptFlowFusion.cpp`), sources in `AP_NavEKF/AP_NavEKF_Source.cpp`.
 7. **Parameters**: `ArduCopter/Parameters.cpp` and the `*_Params.cpp` files in the libraries: the `// @Param:` blocks with description, range and `@Values` are what the parameter wiki is generated from.
 
-Checking against theory: in `AC_PID::update_all()`, see that D is the derivative of the error (already smoothed by `FLTE`), passed through the `FLTD` filter, not the derivative of the raw gyro; that I is limited by `IMAX` and does not accumulate while `limit` is set (motor saturation): that is the anti-windup; in `AP_MotorsMatrix::output_armed_stabilizing()`, the order: roll/pitch first, then as much yaw as fits (`MOT_YAW_HEADROOM` is the guaranteed minimum), and only then the throttle that fits into the remaining range.
+Checking against theory: in `AC_PID::update_all()`, see that D is the derivative of the error (already smoothed by `FLTE`), passed through the `FLTD` filter, not the derivative of the raw gyro; that I is limited by `IMAX` and does not accumulate while `limit` is set (motor saturation), which is the anti-windup; in `AP_MotorsMatrix::output_armed_stabilizing()`, the order: roll/pitch first, then as much yaw as fits (`MOT_YAW_HEADROOM` is the guaranteed minimum), and only then the throttle that fits into the remaining range.
 
 {{diagram:fw-gyro-motor-paths|The same gyro → motors path in the two codebases, with a file for each step; the PID is highlighted: D from the gyro in Betaflight and from the error through FLTD in ArduPilot.}}
 
@@ -76,10 +76,10 @@ A minimal change for the lab (safe and testable): add a GCS message or a log fie
 > - **Goal:** find the gyro → filters → PID → mixer → output path in the code of two firmwares, answer four check questions from the code with quotes, build and verify a minimal patch in SITL and write a write-up page
 > - **Equipment and software:** the Betaflight and ArduPilot sources (git, `git grep`), a SITL build (`./waf configure --board sitl && ./waf copter`, `make TARGET=SITL`), MAVProxy
 > - **Input data:** none; sources at the current master, links to a specific commit
-> - **Steps:** 1–2 — reading code (call map, checking against theory); 3 — SITL (patch, build, check); 4 — a write-up page in your repository
+> - **Steps:** 1–2 are reading code (call map, checking against theory); 3 is SITL (patch, build, check); 4 is a write-up page in your repository
 > - **Expected result:** a call map “file → function → what it does”; four answers with code quotes and commit links; the patch's `git diff`, the build command, a console line or log field; what did not work
-> - **Pass criteria:** a map of 6–10 lines; answers with quotes of 2–5 lines; the patch (usually 1–10 lines) builds and your line shows in the MAVProxy console at SITL start; in full in the self-check at the end
-> - **Typical errors:** the “D from the gyro” conclusion carried from Betaflight to ArduPilot; an answer without a quote and commit link — a wiki retelling; the patch does not change behavior — wrong path or a parameter overrides the value; no line — the wrong build is running
+> - **Pass criteria:** a map of 6–10 lines; answers with quotes of 2–5 lines; the patch (usually 1–10 lines) builds and your line shows in the MAVProxy console at SITL start; the full list is in the self-check at the end
+> - **Typical errors:** the “D from the gyro” conclusion carried from Betaflight to ArduPilot; an answer without a quote and commit link, which is a wiki retelling; the patch does not change behavior because the wrong path was changed or a parameter overrides the value; no line because the wrong build is running
 > - **Safety:** no hardware, so no physical risk
 
 ### Step 1. Call map
@@ -89,7 +89,7 @@ For one firmware: the list of files and functions on the path gyro → filters �
 Answer from the code, with quotes: where does D come from (the error or the gyro)? where is the anti-windup? in what order are the gyro filters applied? how is the mixer output limited at saturation?
 
 ### Step 3. Patch
-Pick a minimal change; a branch; a SITL build; a check (a console message / a log field / the behavior); `git diff` goes onto the write-up page.
+Pick a minimal change, make a branch, build SITL, check it (a console message / a log field / the behavior); `git diff` goes onto the write-up page.
 
 ### Step 4. Write-up page
 A page in your own repository, written for yourself six months from now: the map, the answers to the theory check, the diff, how you tested it, what did not work.
@@ -100,7 +100,7 @@ A page in your own repository, written for yourself six months from now: the map
 - Answer "where does D come from" with a quote from the code: is the error (setpoint minus gyro) differentiated, or only the gyro? That decides whether the aircraft jerks on a sharp stick movement.
 
 ### An example of a minimal patch
-The safest patch is a message at startup or a new log field. It changes nothing in the control path, but it proves that the build you are running really is yours. ArduPilot: the line `gcs().send_text(MAV_SEVERITY_INFO, "my build: hello");` in the Copter initialization, build with `./waf configure --board sitl && ./waf copter`, start SITL. The message shows up in the MAVProxy console. Betaflight: build with `make TARGET=SITL`, your own line in the startup output.
+The safest patch is a message at startup or a new log field. It changes nothing in the control path, but it proves that the build you are running really is yours. ArduPilot: the line `gcs().send_text(MAV_SEVERITY_INFO, "my build: hello");` in the Copter initialization, build with `./waf configure --board sitl && ./waf copter`, start SITL. The message shows up in the MAVProxy console. Betaflight: build with `make TARGET=SITL`, and your own line appears in the startup output.
 
 ### What you should end up with and what to record
 - The call map: 6–10 lines of "file → function → what it does", in the order the data flows from the gyro to the output.
@@ -110,7 +110,7 @@ The safest patch is a message at startup or a new log field. It changes nothing 
 
 Self-check: the lab is done when the gyro → PID → mixer path has been found in the code with links to files and a commit, the minimal patch has been built and tested in SITL with proof from the console or the log, and the write-up page in your repository contains a 6–10 line map, the four theory-check answers with code quotes, and the diff.
 
-**Reference answer for self-check.** Compare your theory-check answers with the walkthrough in the theory section. Betaflight: D is computed from the gyro that has already gone through the D-term notch and D-term LPF (`gyroRateDterm` in `pid.c`), not from the error; the gyro filter order: LPF2 still at the gyro rate in `gyroUpdate()`, then in `gyroFiltering()` (`sensors/gyro_filter_impl.c`): RPM notch, static notches 1 and 2, LPF1 and, last, the dynamic notch. ArduPilot: in `AC_PID::update_all()` D comes from the error through `FLTD`, I is limited by `IMAX` and does not accumulate while `limit` is set: that is the anti-windup; in `AP_MotorsMatrix::output_armed_stabilizing()` at saturation roll/pitch come first, then as much yaw as fits, and only then throttle. Common mistake #1: the conclusion "D from the gyro" carried over from Betaflight to ArduPilot. Common mistake #2: an answer without a code quote and a commit link; that is a retelling of the wiki with nothing to check it against. The patch is verified if your line shows up in the MAVProxy console when SITL starts; if it does not, you are running the wrong build.
+**Reference answer for self-check.** Compare your theory-check answers with the walkthrough in the theory section. Betaflight: D is computed from the gyro that has already gone through the D-term notch and D-term LPF (`gyroRateDterm` in `pid.c`), not from the error; the gyro filter order is LPF2 still at the gyro rate in `gyroUpdate()`, then, in `gyroFiltering()` (`sensors/gyro_filter_impl.c`), RPM notch, static notches 1 and 2, LPF1 and, last, the dynamic notch. ArduPilot: in `AC_PID::update_all()` D comes from the error through `FLTD`, I is limited by `IMAX` and does not accumulate while `limit` is set, which is the anti-windup; in `AP_MotorsMatrix::output_armed_stabilizing()` at saturation roll/pitch come first, then as much yaw as fits, and only then throttle. Common mistake #1: the conclusion "D from the gyro" carried over from Betaflight to ArduPilot. Common mistake #2: an answer without a code quote and a commit link; that is a retelling of the wiki with nothing to check it against. The patch is verified if your line shows up in the MAVProxy console when SITL starts; if it does not, you are running the wrong build.
 
 ## diagnostics
 - **Symptom:** I cannot find where a parameter is used
@@ -118,10 +118,10 @@ Self-check: the lab is done when the gyro → PID → mixer path has been found 
   - What to do: search for `@Param`/`PG_REGISTER`/`parameter_names.h`, then for the struct field.
 - **Symptom:** the SITL build fails
   - Possible cause: wrong dependencies/toolchain.
-  - What to do: `Tools/environment_install/install-prereqs-ubuntu.sh` (ArduPilot), `make arm_sdk_install`/`make SITL` per the Betaflight README.
+  - What to do: run `Tools/environment_install/install-prereqs-ubuntu.sh` (ArduPilot), or `make arm_sdk_install`/`make SITL` per the Betaflight README.
 - **Symptom:** the patch has no effect on behavior in SITL
   - Possible cause: you changed the wrong path (another controller/mode), or a parameter overrides the value.
-  - What to do: a `printf`/send_text at the point of the change, to confirm the code actually runs.
+  - What to do: add a `printf`/send_text at the point of the change to confirm the code actually runs.
 - **Symptom:** "the theory does not match" the code
   - Possible cause: that is normal: scaling, filters, order of operations; occasionally a bug.
   - What to do: record the discrepancy on the write-up page with a quote; if you suspect a bug, open an issue with a SITL reproduction.
