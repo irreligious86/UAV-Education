@@ -1,4 +1,5 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-08T07:14:11+00:00,f59f456a,i18n,,"Track structure: optional modules marked in Operator, Designer names its entry points",0,0,0,0,0,0,0,
 2026-12-08T06:17:15+00:00,842ce08f,i18n,,"Full pass check: three slips of the pass fixed, companion screened clean",0,0,0,0,0,0,0,
 2026-12-08T06:12:57+00:00,a70abbab,i18n,,Full English pass: link-vtx and per-vision-pipeline,0,0,0,0,0,0,0,
 2026-12-08T05:16:40+00:00,af9a8640,i18n,,"English sweep: one ""Place in the system"", US spelling, the course-wide strings",0,0,0,0,0,0,0,
