@@ -6,7 +6,7 @@ through Alex's approval, and stage 0 has to be answered before any new image is 
 
 ## Where it stands
 
-- **Done: 3 of 176 lessons** — `f-motors-esc`, `f-micro-whoop` (approved), `f-aero-props` (waiting for approval).
+- **Done: 3 of 176 lessons** — `f-motors-esc`, `f-micro-whoop` (approved), `f-aero-props` (approved 8 Dec).
 - **The style is settled** and reproducible: a photograph turned into a white line-art mask with a gated tonal wash
   for volume (`tools/img/make_hero_mask.py`: RGBA WebP, 1200 px, 8 alpha levels, 35–85 KB), shown in the lesson
   header over a gradient in the section's colour, working in all 11 themes; the credit sits behind an «(i)» in the
@@ -67,17 +67,17 @@ CC BY-NC-SA 4.0 like the course and the G1 conflict does not arise; front matter
 Order (one per hour; a lesson that already has an image is skipped):
 
 1. `rf-antennas` — done 8 Dec, approved by Alex 8 Dec
-2. `link-vtx` — done 8 Dec (duotone, more detail: Alex asked for depth of tone, volume and realism), waiting for approval; `rf-antennas` re-rendered as a duotone too
-3. `link-elrs` — done 8 Dec, waiting for approval
-4. `link-digital-video` — done 8 Dec, waiting for approval
-5. `link-edgetx` — done 8 Dec, waiting for approval
-6. `link-telemetry-radios` — done 8 Dec, waiting for approval
-7. `el-battery-packs` — done 8 Dec (LiPo and Li-Ion 4S2P), waiting for approval
-8. `el-wiring` — done 8 Dec, waiting for approval
-9. `el-measure` — done 8 Dec, waiting for approval
-10. `f-frame-mech` — done 8 Dec, waiting for approval
-11. `f-fc-sensors` — done 8 Dec, waiting for approval
-12. `f-power` — done 8 Dec (charging bench: charger, cell checker, LiPo bag), waiting for approval
+2. `link-vtx` — done 8 Dec (duotone, more detail: Alex asked for depth of tone, volume and realism), approved by Alex 8 Dec; `rf-antennas` re-rendered as a duotone too
+3. `link-elrs` — done 8 Dec, approved by Alex 8 Dec
+4. `link-digital-video` — done 8 Dec, approved by Alex 8 Dec
+5. `link-edgetx` — done 8 Dec, approved by Alex 8 Dec
+6. `link-telemetry-radios` — done 8 Dec, approved by Alex 8 Dec
+7. `el-battery-packs` — done 8 Dec (LiPo and Li-Ion 4S2P), approved by Alex 8 Dec
+8. `el-wiring` — done 8 Dec, approved by Alex 8 Dec
+9. `el-measure` — done 8 Dec, approved by Alex 8 Dec
+10. `f-frame-mech` — done 8 Dec, approved by Alex 8 Dec
+11. `f-fc-sensors` — done 8 Dec, approved by Alex 8 Dec
+12. `f-power` — done 8 Dec (charging bench: charger, cell checker, LiPo bag), approved by Alex 8 Dec
 13. then the rest of foundation, electronics, design and the airframe lessons in the stage 2 order
 
 Shapes stay generic: no brand names, logos or recognisable commercial products.

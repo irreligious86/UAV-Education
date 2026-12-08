@@ -7,6 +7,8 @@ with the slot number and commit; standing notes stay in "Standing".
 
 ## Open
 
+- 2026-12-08 (Alex): **pause for 24 hours from midnight Kyiv** (22:00 UTC 8 Dec to 22:00 UTC 9 Dec), usage limits are running out. Tonight's midnight audit runs as the last act; no hourly step or image runs inside the pause and none is armed for it. The chain resumes with the hourly step at 22:10 UTC on 9 Dec (already scheduled), which re-arms +1/+2 h as usual.
+
 - 2026-12-04 (Alex): token and workflow optimization plan saved in `docs/OPTIMIZATION-PLAN.md`; **do not adopt any item until Alex says which**.
 
 ## Standing
