@@ -36,7 +36,7 @@ Obstacle avoidance is not a single feature but a chain with honest limits at eve
 | Spinning 2D lidar (360°) | 8–40 m | all-round view in a plane | everything above and below the plane: wires, branches |
 | Radar | 30–100+ m | rain, fog, dust, night | low angular resolution, false reflections |
 
-Two things you have to accept: (1) **almost nothing sees wires**: not stereo (no texture), not a 2D lidar (a thin target outside the scan plane), and radar only sees thick ones; (2) a forward sensor does not see what is to the side or behind, while the vehicle flies in every direction. So the avoidance system has to know where it is **not looking** and must not treat "no data" as "clear".
+Two things you have to accept: (1) **almost nothing sees wires**, neither stereo (no texture) nor a 2D lidar (a thin target outside the scan plane), and radar only sees thick ones; (2) a forward sensor does not see what is to the side or behind, while the vehicle flies in every direction. So the avoidance system has to know where it is **not looking** and must not treat "no data" as "clear".
 
 ### OBSTACLE_DISTANCE: the common language
 The `OBSTACLE_DISTANCE` message (ID 330) carries up to 72 distances in centimeters over equal sectors: `increment` (or `increment_f`) degrees per sector, `angle_offset` is the angle of the first sector, `frame` is usually `MAV_FRAME_BODY_FRD` (0° is forward, clockwise: 90° is right). Special values: `UINT16_MAX` (65535) means unknown/not used for that sector, `max_distance + 1` means no obstacle is present within range. The difference is fundamental: the first means "I don't know", the second means "I know it is clear". For single sensors there is `DISTANCE_SENSOR` with its `orientation` field.
@@ -89,10 +89,10 @@ Autopilot obstacle avoidance is reliable for **slow** flight in a known environm
 > - **Goal:** build a sector obstacle map from a depth map, compute the safe speed from sensor range and latency, and check in SITL the stop in front of a wall and BendyRuler avoidance
 > - **Equipment and software:** Python and numpy, the `depth_to_sectors()` and `max_safe_speed()` functions; ArduPilot SITL, Mission Planner; optionally a depth camera in Gazebo
 > - **Input data:** a depth map: your own Gazebo recording (`examples/ros2-docker`), a frame from an open RGB-D dataset or a synthetic array as in `tests/test_perception.py`
-> - **Steps:** 1–2 — calculation on data (72 sectors and a polar plot, speed budget); 3 — SITL (Loiter in front of a wall, `AVOID_BEHAVE` 0 and 1, Auto with `OA_TYPE = 1`)
+> - **Steps:** 1–2 are calculation on data (72 sectors and a polar plot, speed budget); 3 is SITL (Loiter in front of a wall, `AVOID_BEHAVE` 0 and 1, Auto with `OA_TYPE = 1`)
 > - **Expected result:** a polar plot with “no data” sectors; v_max of your sensor and the latency that halves it; logs of the Loiter stop and the Auto detour; the `OA_BR_LOOKAHEAD` at which BendyRuler gets stuck
-> - **Pass criteria:** a wall to the right — sectors 5–40°, the 180° sector equals 65535; on the example data (6 m, 2 m, 3 m/s², 0.3 s) ≈ 4.1 m/s; in Loiter a stop at ~3 m (`AVOID_MARGIN = 3`); in full in the self-check at the end
-> - **Typical errors:** the vehicle ignores the obstacle — `PRX1_TYPE` not 2, wrong `angle_offset` or messages less often than every 0.5 s; it “fears” an empty direction — junk instead of 65535; detour fails in a mission — `OA_TYPE = 0` or Dijkstra without a geofence
+> - **Pass criteria:** a wall to the right lands in sectors 5–40°, and the 180° sector equals 65535; the example data (6 m, 2 m, 3 m/s², 0.3 s) give ≈ 4.1 m/s; in Loiter the vehicle stops at ~3 m (`AVOID_MARGIN = 3`); the full list is in the self-check at the end
+> - **Typical errors:** if the vehicle ignores the obstacle, the cause is `PRX1_TYPE` not 2, a wrong `angle_offset` or messages less often than every 0.5 s; if it “fears” an empty direction, junk instead of 65535; if a detour fails in a mission, `OA_TYPE = 0` or Dijkstra without a geofence
 > - **Safety:** no hardware, so no physical risk
 
 ### Step 1. Sector map
@@ -104,12 +104,12 @@ For your sensor (the datasheet range multiplied by 0.7 is the real one), a 2 m m
 ### Step 3. SITL: stop in front of a wall
 ArduPilot SITL: `PRX1_TYPE = 10` (the built-in SITL proximity sensor) or `PRX1_TYPE = 2` with your own `OBSTACLE_DISTANCE` sender (a wall 15 m to the north, as sectors computed from the current position and heading); `AVOID_ENABLE` with bit 1, `AVOID_MARGIN = 3`. In Loiter give full forward stick: the vehicle must stop at ~3 m. Check `AVOID_BEHAVE` 0 and 1. Then in Auto with `OA_TYPE = 1` put a waypoint behind the "wall", watch BendyRuler go around it, and find the `OA_BR_LOOKAHEAD` at which it starts getting stuck.
 
-Self-check: the lab is done when, on the polar plot, the wall to the right of the image center lands in sectors with a bearing of 5–40° and sector 180° equals 65535, not "clear"; `max_safe_speed()` on the example data from the theory (6 m range, 2 m margin, a = 3 m/s², L = 0.3 s) gives ≈ 4.1 m/s, after which v_max for your own sensor and the latency that halves it are computed; in the SITL logs the vehicle in Loiter at full stick stops ~3 m from the wall (`AVOID_MARGIN = 3`), BendyRuler goes around it in Auto, and the `OA_BR_LOOKAHEAD` at which it starts getting stuck is recorded.
+Self-check: the lab is done when all of the following are true. On the polar plot, the wall to the right of the image center lands in sectors with a bearing of 5–40°, and sector 180° equals 65535, not "clear". The function `max_safe_speed()` on the example data from the theory (6 m range, 2 m margin, a = 3 m/s², L = 0.3 s) gives ≈ 4.1 m/s, after which v_max for your own sensor and the latency that halves it are computed. In the SITL logs, the vehicle in Loiter at full stick stops ~3 m from the wall (`AVOID_MARGIN = 3`), BendyRuler goes around it in Auto, and the `OA_BR_LOOKAHEAD` at which it starts getting stuck is recorded.
 
 ## diagnostics
 - **Symptom:** the vehicle does not react to an obstacle although the companion is sending data
   - Possible cause: `PRX1_TYPE` is not 2, a wrong `angle_offset` (ArduPilot 4.7 does not read the `frame` field: the sectors are always relative to the body), messages arrive less often than once every 0.5 s (the `AP_Proximity_MAV` timeout is 500 ms).
-  - What to do: check `PRX` in the log and the Proximity view in Mission Planner: are the sectors visible.
+  - What to do: check `PRX` in the log and the Proximity view in Mission Planner to see whether the sectors are visible.
 - **Symptom:** the vehicle is "afraid" of a direction where there is nothing
   - Possible cause: a garbage value instead of 65535 in the sector, or 0 (PX4 treats 0 as an obstacle touching the sensor, ArduPilot discards 0); reflections from the frame and the legs.
   - What to do: 65535 for "no data", mask out your own airframe, `min_distance`.

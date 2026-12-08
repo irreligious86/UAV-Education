@@ -66,14 +66,14 @@ Check: the same held-out set before and after quantization, comparing metrics **
 A model trained on an open dataset sees the world "from eye level", while a drone camera looks from above, at an angle, at small objects with motion blur. So:
 - **A held-out set from your own conditions**: frames from your vehicle, your camera, your altitudes and seasons that **did not take part** in training, split by flight (not by frame: neighboring frames of one flight are almost identical, and such a split inflates the metrics).
 - **Slices**: metrics separately by distance, lighting, background. An overall mAP of 0.8 can hide a recall of 0.3 at distances > 50 m.
-- **A threshold for the cost of an error**: in a search for a person a miss costs more than a false alarm, so a lower threshold, higher recall, and the operator checks the false alarms; for an automatic action on a target a false positive costs more, so a higher threshold plus confirmation over several frames and by the tracker.
+- **A threshold for the cost of an error**: in a search for a person a miss costs more than a false alarm, so use a lower threshold for higher recall and let the operator check the false alarms; for an automatic action on a target a false positive costs more, so use a higher threshold plus confirmation over several frames and by the tracker.
 - **Metrics the customer understands**: not only mAP but "93 of 100 people in the field found, 4 false alarms per minute".
 
 ### Maintaining a model across a fleet
 A model is an artifact just like firmware and needs the same discipline:
-- **Version** of the model, the training data and the thresholds: in the metadata and in the log of every flight (without it, incident analysis is impossible).
+- **Version** of the model, the training data and the thresholds goes into the metadata and the log of every flight (without it, incident analysis is impossible).
 - **Rollback**: the previous verified version is kept on board; switching is done with a parameter, not by reflashing.
-- **Acceptance of a new version**: a run on a fixed regression set with slices; worse on any critical slice means it does not ship.
+- **Acceptance of a new version**: a run on a fixed regression set with slices; if it is worse on any critical slice, it does not ship.
 - **Drift monitoring**: the confidence distribution, detections per minute of flight, the share of frames without detections, compared against a reference; a sharp change is a signal (a new season, a dirty lens, a different camera).
 - **Collecting hard examples**: low-confidence frames and errors from the field go into the next labeling cycle. That is the MLOps loop on board.
 
@@ -87,14 +87,14 @@ A model is an artifact just like firmware and needs the same discipline:
 
 ## practice
 > **Lab card**
-> - **Goal:** measure the vision pipeline latency on your own computer by percentiles, check it in a long thermal run and after quantisation, and evaluate the model by slices with a threshold set by the cost of error
+> - **Goal:** measure the vision pipeline latency on your own computer by percentiles, check it in a long thermal run and after quantization, and evaluate the model by slices with a threshold set by the cost of error
 > - **Equipment and software:** a computer (Pi, Jetson or a laptop as a reference), ONNX Runtime or OpenCV DNN, a YOLO-n model at 320 and 640 px; optionally a USB power meter
 > - **Input data:** `latency_bench.py` from `examples/perception`; a video file; 300 frames for PTQ and 200 labeled frames from your own flights, split by flight
-> - **Steps:** 1 — bench (`bench(fn, ...)` profile and the whole pipeline on a video file); 2 — bench (20 minutes non-stop, then FP16 or INT8); 3 — labeling and metrics by slice
-> - **Expected result:** a p50/p95/p99/max profile and the inference share; p99 per minute with temperature and clocks; a before/after quantisation table; precision/recall by the slices “closer than 30 m / beyond 30 m” and “day / dusk” with a threshold
-> - **Pass criteria:** a profile with the inference share; p99 at minute twenty twice as bad as the first — budget missed; INT8 usually loses 1–5 points of mAP50-95; p99 compared with the task budget (≤ 80 ms in the example); in full in the self-check at the end
-> - **Typical errors:** 30 fps on the bench, 12 in flight after 10 minutes — throttling without airflow; after INT8 the model goes “blind” at dusk — PTQ calibrated on daytime frames only; great test metrics, misses in the field — split by frame instead of by flight
-> - **Safety:** a computer on the bench and recorded frames, no flights in this lab — no physical risk
+> - **Steps:** 1 is bench work (`bench(fn, ...)` profile and the whole pipeline on a video file); 2 is bench work (20 minutes non-stop, then FP16 or INT8); 3 is labeling and metrics by slice
+> - **Expected result:** a p50/p95/p99/max profile and the inference share; p99 per minute with temperature and clocks; a before/after quantization table; precision/recall by the slices “closer than 30 m / beyond 30 m” and “day / dusk” with a threshold
+> - **Pass criteria:** a profile with the inference share; if p99 at minute twenty is twice as bad as at the first, the budget is missed; INT8 usually loses 1–5 points of mAP50-95; p99 compared with the task budget (≤ 80 ms in the example); the full list is in the self-check at the end
+> - **Typical errors:** 30 fps on the bench but 12 in flight after 10 minutes means throttling without airflow; a model “blind” at dusk after INT8 means PTQ calibrated on daytime frames only; great test metrics with misses in the field mean a split by frame instead of by flight
+> - **Safety:** a computer on the bench and recorded frames, no flights in this lab, so no physical risk
 
 ### Step 1. Pipeline profile
 On your computer (a Pi, a Jetson, or a laptop as the reference) run `latency_bench.py` with the toy workload, then replace it with your own model through `bench(fn, ...)`: ONNX Runtime or OpenCV DNN, YOLO-n at 320 and 640 px:
@@ -117,7 +117,7 @@ Run the pipeline for 20 minutes continuously, logging p99 per minute and the tem
 ### Step 3. Per-slice evaluation
 Label 200 frames from your own flights (different altitudes and lighting), split by flight. Compute precision/recall for the slices "closer than 30 m / farther than 30 m" and "day / dusk". Pick a threshold for a specific task and justify it by the cost of an error.
 
-Self-check: the lab is done when you have a pipeline profile with p50/p95/p99/max and the inference share, a 20-minute thermal run with p99 per minute (p99 in the twentieth minute twice as bad as in the first means the budget is not met), a before/after quantization table (the guideline from the theory: FP16 on a GPU costs almost nothing in accuracy, INT8 usually loses 1–5 points of mAP50-95; a loss well beyond that, or a collapse on one slice, means you should check which frames were used for calibration) and a per-slice evaluation with a threshold justified by the cost of an error; the verdict compares your p99 with the task budget (≤ 80 ms in the theory example).
+Self-check: the lab is done when you have a pipeline profile with p50/p95/p99/max and the inference share, and a 20-minute thermal run with p99 per minute (if p99 in the twentieth minute is twice as bad as in the first, the budget is not met). You also need a before/after quantization table. The guideline from the theory is that FP16 on a GPU costs almost nothing in accuracy and INT8 usually loses 1–5 points of mAP50-95; if the loss is well beyond that or one slice collapses, check which frames were used for calibration. The last item is a per-slice evaluation with a threshold justified by the cost of an error, and the verdict compares your p99 with the task budget (≤ 80 ms in the theory example).
 
 ## diagnostics
 - **Symptom:** 30 frames/s on the bench, 12 in flight after 10 minutes

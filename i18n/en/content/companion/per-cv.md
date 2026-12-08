@@ -74,11 +74,11 @@ Capture (a thread, latest frame) → preprocessing (resize, letterbox, normaliza
 > - **Goal:** run classic detectors (ArUco, HSV), fine-tune a nano model on your own frames, run it on board with a per-stage profile and evaluate precision/recall, choosing the threshold by the cost of error
 > - **Equipment and software:** a camera and a companion (Jetson with TensorRT FP16 via `trtexec` or a Pi with NCNN/ONNX Runtime, Coral/Hailo), OpenCV, a PC for training (Ultralytics/NanoDet), labeling (CVAT/LabelImg/Roboflow), a ByteTrack/SORT tracker
 > - **Input data:** none; your own 300+ frames of the object, a 20% held-out set
-> - **Steps:** 1 — bench with a camera (ArUco and HSV); 2 — footage from the vehicle in manual flight or by hand, then labeling and training on a PC; 3 — on board (inference, per-stage profile); 4 — metrics on the held-out set
+> - **Steps:** 1 is the bench with a camera (ArUco and HSV); 2 is footage from the vehicle in manual flight or by hand, then labeling and training on a PC; 3 is on board (inference, per-stage profile); 4 is metrics on the held-out set
 > - **Expected result:** FPS and per-stage profile with the camera; precision/recall/mAP by condition; a precision–recall curve over 5 thresholds and the chosen threshold with a reason; false-positive classes with measures; tracker ID stability
-> - **Pass criteria:** per-stage FPS with the camera; precision/recall on the 20 % held-out set as in the example (90 / (90 + 10) = 0.90 and 90 / 100 = 0.90); a curve over 5 thresholds, threshold justified; in full in the self-check at the end
-> - **Typical errors:** 30 fps from a file, 8 fps from the camera — capture and conversion on the CPU, frame copies; mAP 0.9 in validation but blind in the field — validation from the training distribution; false positives on shadows and glare — too few negatives
-> - **Safety:** footage from the vehicle — manual flight, nobody within 15 m (30 m for 7″ and larger), the object on a stand or pole, not in someone's hands
+> - **Pass criteria:** per-stage FPS with the camera; precision/recall on the 20 % held-out set as in the example (90 / (90 + 10) = 0.90 and 90 / 100 = 0.90); a curve over 5 thresholds, threshold justified; the full list is in the self-check at the end
+> - **Typical errors:** 30 fps from a file but 8 fps from the camera means capture and conversion on the CPU and frame copies; mAP 0.9 in validation but blindness in the field means validation from the training distribution; false positives on shadows and glare mean too few negatives
+> - **Safety:** footage from the vehicle is shot in manual flight, nobody within 15 m (30 m for 7″ and larger), with the object on a stand or pole, not in someone's hands
 
 ### Step 1. Classical methods
 ArUco: detect a marker from the camera, print the id and the corners, measure FPS. Since OpenCV 4.7 the API is different: the old `cv2.aruco.Dictionary_get`/`DetectorParameters_create` from articles are gone, and the free function `cv2.aruco.detectMarkers` survives only in the contrib build as a deprecated wrapper:
@@ -117,7 +117,7 @@ Precision/recall/mAP on the held-out set, per condition; a precision–recall cu
 - **False positives by class:** glare, shadows, similar objects, motion blur. For each class: an example frame and a fix (data into training, a size or shape filter, a tracker with confirmation over several frames).
 - **ArUco:** the marker id and corners are stable with a static camera. If the corners "jump", the marker is too small in the frame or the camera is not calibrated (the "Camera" module).
 
-Self-check: the lab is done when the model runs on board with FPS measured with the camera per stage, precision/recall are computed on the held-out set (20 %, never used in training) the same way as in the example (90 / (90 + 10) = 0.90 and 90 / 100 = 0.90), the curve is taken over 5 thresholds, the threshold is chosen and justified by the cost of an error, and the false positives are classified with a fix for each class.
+Self-check: the lab is done when all of the following are true. The model runs on board with FPS measured with the camera per stage. Precision/recall are computed on the held-out set (20 %, never used in training) the same way as in the example (90 / (90 + 10) = 0.90 and 90 / 100 = 0.90). The curve is taken over 5 thresholds, and the threshold is chosen and justified by the cost of an error. The false positives are classified with a fix for each class.
 
 ## diagnostics
 - **Symptom:** 30 fps from a file, 8 fps from the camera
