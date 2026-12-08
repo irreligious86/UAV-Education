@@ -76,7 +76,7 @@ An example from the T-Motor MN4014 KV330 table (22.2 V): a 15×5 prop at 75 % th
 ### Wind and thrust margin
 In a wind V the vehicle tilts by an angle θ = atan(D / mg), where D = ½·ρ·V²·CdA. To return against the wind you need an airspeed with a margin; we take 1.5 × wind (course guideline: then the ground speed against the wind is half the wind speed, and the return does not drag on). The thrust in steady flight, √((mg)² + D²), must leave a margin for control: no more than 80 % of the maximum (course guideline: the same 20 % margin as in `f-mechanics`, which a 10 % voltage sag eats up). The same 1.5 × wind is behind the gust rule in `ops-weather` (gusts ≤ 50–60 % of the maximum speed). T/W ≥ 2 is budgeted separately: that is the margin for maneuvering and stabilization. CdA is the weakest point of the model (in the example 0.06 m² is assumed, not measured); on hardware you refine it from the tilt angle in a known wind. The tilt limit in ArduPilot: `ATC_ANGLE_MAX` in degrees (default 30; before Copter 4.7, `ANGLE_MAX` in centidegrees, 3000).
 
-We compute the energy from hover: at 8–12 m/s the induced power drops, so this is conservative. Manufacturer tables are taken on a new motor indoors and are usually optimistic by 5–10 % (a course estimate; the `des-thrust-stand` run gave g/W 8–9 % below the T-Motor table — measure your own combination).
+We compute the energy from hover: at 8–12 m/s the induced power drops, so this is conservative. Manufacturer tables are taken on a new motor indoors and are usually optimistic by 5–10 % (a course estimate; the `des-thrust-stand` run gave g/W 8–9 % below the T-Motor table, so measure your own combination).
 
 ### Vehicle configuration
 | Configuration | Pro | Con | When |
@@ -100,12 +100,12 @@ For a coaxial pair momentum theory gives an induced power factor κ_int ≈ 1.28
 ## practice
 > **Lab card**
 > - **Goal:** run the "mission → mass → energy → thrust" loop by script, choose a multirotor layout by the three verdict criteria and check the prediction against scales and a hover log
-> - **Equipment and software:** Python 3.8+ (`sizing.py`, no libraries); for hardware — a built vehicle with a known motor table, scales with 1–2 g resolution, a multimeter, a clamp meter, ArduPilot (`BAT`, `CTUN` logs)
+> - **Equipment and software:** Python 3.8+ (`sizing.py`, no libraries); for hardware, a built vehicle with a known motor table, scales with 1–2 g resolution, a multimeter, a clamp meter, ArduPilot (`BAT`, `CTUN` logs)
 > - **Input data:** the requirements from the theory table and the step 1 assumptions (171 g motor, frame 18 % of takeoff mass, DoD 85 %, reserve 20 %, CdA = 0.06 m², 20.4 V under load)
-> - **Steps:** 1–5 — calculation: requirements and assumptions, script, output, analysis, sensitivity; then hardware: weighing and current calibration without props, in the field — a 60–90 s hover with a log and comparison
+> - **Steps:** 1–5 are calculation (requirements and assumptions, script, output, analysis, sensitivity); then hardware: weighing and current calibration without props, and in the field a 60–90 s hover with a log and comparison
 > - **Expected result:** the script output and the chosen variant with numbers; a sensitivity table; mass by group; hover power from the log, `MOT_THST_HOVER` and the system FM of your vehicle
-> - **Pass criteria:** output matches step 3 (mass 3.0 → 3.73 → 4.29 kg; 17″ quad — 28.8 min and T/W 2.05); model and motor table differ by no more than 10 %; hover power and `MOT_THST_HOVER` within ±15 % of the prediction; in full in the self-check at the end
-> - **Typical errors:** loop jumps between 6S3P and 6S4P — fix `n_p`; hover current 20–30 % above prediction — mass over budget or uncalibrated sensor; `MOT_THST_HOVER` above 0.5 — T/W below 2
+> - **Pass criteria:** output matches step 3 (mass 3.0 → 3.73 → 4.29 kg; the 17″ quad at 28.8 min and T/W 2.05); model and motor table differ by no more than 10 %; hover power and `MOT_THST_HOVER` within ±15 % of the prediction; the full list is in the self-check at the end
+> - **Typical errors:** if the loop jumps between 6S3P and 6S4P, fix `n_p`; a hover current 20–30 % above prediction means mass over budget or an uncalibrated sensor; `MOT_THST_HOVER` above 0.5 means T/W below 2
 > - **Safety:** weighing and current calibration without props; props go on only for a 60–90 s hover at 3–5 m in AltHold or Loiter on an open site, a full battery, people no closer than 30 m, radio and battery failsafe checked, wind < 3 m/s; land at once on drift, yaw, oscillation or a battery failsafe
 
 ### Step 1. Fix the requirements and the assumptions
@@ -249,15 +249,15 @@ Change one parameter at a time and record the value at which the verdict for the
 ### Moving to real hardware
 The goal is to check the model on an assembled vehicle with a known motor table.
 
-1. **Weighing.** Without props, on a scale with 1–2 g resolution: every group from the budget (frame, motors, ESCs, avionics, battery, payload). Record the actual frame fraction and the Wh/kg of your pack, plug them into the script and recompute the prediction.
-2. **Current calibration on the bench.** Props removed. Check `BATT_VOLT_MULT` against a multimeter and `BATT_AMP_PERVLT` against a clamp meter (the load is Motor Test without props, or a resistor): a current error > 5 % makes the comparison meaningless.
-3. **Hover.** Fit the props only now, in an open area, with people no closer than 30 m, and the RC and battery failsafes checked. Wind < 3 m/s, a full battery, 60–90 s of hover at 3–5 m in AltHold or Loiter with logging enabled. Abort: land at once if the vehicle drifts or yaws with centered sticks, oscillates, or the battery failsafe warning appears.
-4. **The log.** Averages over the hover segment: `BAT.Volt`, `BAT.Curr` (power P = U·I), `CTUN.ThO`; after landing, the learned `MOT_THST_HOVER` (`MOT_HOVER_LEARN` = 2 by default). Per its description in the source it is the "Motor thrust needed to hover expressed as a number from 0 to 1", so the actual T/W ≈ 1 / `MOT_THST_HOVER` (taking into account the voltage compensation `MOT_BAT_VOLT_MAX`/`MOT_BAT_VOLT_MIN`). For the example the prediction is ≈ 0.4–0.5.
+1. **Weighing.** Without props, weigh every group from the budget (frame, motors, ESCs, avionics, battery, payload) on a scale with 1–2 g resolution. Record the actual frame fraction and the Wh/kg of your pack, plug them into the script and recompute the prediction.
+2. **Current calibration on the bench.** Keep the props off. Check `BATT_VOLT_MULT` against a multimeter and `BATT_AMP_PERVLT` against a clamp meter (the load is Motor Test without props, or a resistor): a current error > 5 % makes the comparison meaningless.
+3. **Hover.** Fit the props only now, in an open area, with people no closer than 30 m, and the RC and battery failsafes checked. Fly in wind < 3 m/s on a full battery: 60–90 s of hover at 3–5 m in AltHold or Loiter with logging enabled. Abort: land at once if the vehicle drifts or yaws with centered sticks, oscillates, or the battery failsafe warning appears.
+4. **The log.** Take averages over the hover segment: `BAT.Volt`, `BAT.Curr` (power P = U·I), `CTUN.ThO`; after landing, the learned `MOT_THST_HOVER` (`MOT_HOVER_LEARN` = 2 by default). Per its description in the source it is the "Motor thrust needed to hover expressed as a number from 0 to 1", so the actual T/W ≈ 1 / `MOT_THST_HOVER` (taking into account the voltage compensation `MOT_BAT_VOLT_MAX`/`MOT_BAT_VOLT_MIN`). For the example the prediction is ≈ 0.4–0.5.
 5. **Comparison.** Compute the system FM of your vehicle: FM = P_ideal(m) / (P_log − 10 W). If it differs from the datasheet value by more than 15 %, look for the cause in the troubleshooting below.
 
 Hardware path criteria: the mass is weighed by group and differs from the budget by no more than 10 % (or the budget has been recomputed); the hover power from the log is within ±15 % of the script's prediction with the actual mass; `MOT_THST_HOVER` is no higher than 0.5 (T/W ≥ 2).
 
-Self-check: the lab is done when (calculation path) the script has been reproduced and its output matches step 3 (convergence in three iterations, mass 3.0 → 3.73 → 4.29 kg; the 17″ quad at 28.8 min and T/W 2.05), the option has been chosen by all three verdict criteria with numbers, the difference between the model and the motor table has been computed and does not exceed 10 %, and the sensitivity table is filled in; (hardware) the mass is weighed by group, the current is calibrated with a clamp meter, and the hover power from the log and `MOT_THST_HOVER` agree with the prediction within ±15 %.
+Self-check: the lab is done when both paths are complete. Calculation path: the script has been reproduced and its output matches step 3 (convergence in three iterations, mass 3.0 → 3.73 → 4.29 kg; the 17″ quad at 28.8 min and T/W 2.05), the option has been chosen by all three verdict criteria with numbers, the difference between the model and the motor table has been computed and does not exceed 10 %, and the sensitivity table is filled in. Hardware: the mass is weighed by group, the current is calibrated with a clamp meter, and the hover power from the log and `MOT_THST_HOVER` agree with the prediction within ±15 %.
 
 ## diagnostics
 - **Symptom:** the loop in the script does not converge or jumps between 6S3P and 6S4P
@@ -265,7 +265,7 @@ Self-check: the lab is done when (calculation path) the script has been reproduc
   - What to do: fix `n_p` and go through the time table; if the time does not grow with nP, change the prop diameter or the configuration, not the battery.
 - **Symptom:** the hover current in the log is 20–30 % above the prediction
   - Possible cause: the real mass is above the budget; the motor table was taken with a different prop or voltage; the current sensor is not calibrated.
-  - What the log shows: `BAT.Curr` higher, `CTUN.ThO` higher than expected.
+  - What the log shows: `BAT.Curr` and `CTUN.ThO` are higher than expected.
   - What to do: weigh the vehicle, check `BATT_AMP_PERVLT` with a clamp meter, recompute the FM from the actual data.
 - **Symptom:** the hover current matches, but the flight time is 25 % shorter
   - Possible cause: a cold battery, capacity below nominal, a cutoff higher than budgeted (less than 85 % comes out).
@@ -273,9 +273,9 @@ Self-check: the lab is done when (calculation path) the script has been reproduc
 - **Symptom:** `MOT_THST_HOVER` above 0.5
   - Possible cause: T/W below 2: the model underestimated the mass or overestimated the thrust on a sagged battery.
   - Consequences: no margin for wind and stabilization by the end of the discharge.
-  - What to do: a larger-diameter prop, a motor with more margin, or a lighter build; repeat the calculation.
+  - What to do: fit a larger-diameter prop or a motor with more margin, or lighten the build; repeat the calculation.
 - **Symptom:** in wind the vehicle does not hold position and leans to the limit angle
-  - Possible cause: CdA underestimated, the `ATC_ANGLE_MAX` tilt limit reached.
+  - Possible cause: CdA was underestimated, and the `ATC_ANGLE_MAX` tilt limit has been reached.
   - What to do: estimate CdA from the tilt angle in a known wind (tan θ = D/mg), recompute the margin, limit operations by wind.
 - **Symptom:** the motors are hot after hover
   - Possible cause: the hover current is above ~40 % of the motor's continuous current.

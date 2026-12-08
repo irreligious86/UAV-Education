@@ -69,17 +69,17 @@ In terms of coefficients based on n and D: FM = C_T^1.5 / (√(π/2)·C_P). The 
 
 ## practice
 > **Lab card**
-> - **Goal:** process a thrust-stand log — calibration, creep, drift, uncertainty, C_T, g/W and FM — and decide where the losses are: in the prop or in the drive; with hardware, build the stand with ESP32 firmware and emergency paths
-> - **Equipment and software:** Python 3 (`gen_stand_data.py`, `process_stand.py`), ESP32 (PlatformIO, `main.cpp`), g++ for the PC check; for hardware — a 5 kg load cell, HX711, INA226, an optical sensor, an ESC, a 20 A fuse, weights, clamps
+> - **Goal:** process a thrust-stand log (calibration, creep, drift, uncertainty, C_T, g/W and FM) and decide where the losses are: in the prop or in the drive; with hardware, build the stand with ESP32 firmware and emergency paths
+> - **Equipment and software:** Python 3 (`gen_stand_data.py`, `process_stand.py`), ESP32 (PlatformIO, `main.cpp`), g++ for the PC check; for hardware, a 5 kg load cell, HX711, INA226, an optical sensor, an ESC, a 20 A fuse, weights, clamps
 > - **Input data:** the T-Motor MN4006 KV380 table with a 15×5 CF prop at 24 V (seven throttle points 50–100 %); the step 1 generator builds the stand log
-> - **Steps:** 1–5 — calculation: data, calibration and drift, g/W curve and C_T, uncertainty budget, FM; 6 — firmware and PC check; then hardware: items 1–4 without the prop, item 5 — run with the prop on the clamped stand, 6 — processing
-> - **Expected result:** k, zero drift and the point table; the uncertainty budget for one point; a conclusion from C_T and g/W; FM from the rated torque; with hardware — calibration, emergency path check and a 7-step run
-> - **Pass criteria:** k, drift and the point table match; calibration residual ≤ 3 g, zero drift ≤ 5 g and corrected, ≥ 5 throttle points, C_T constant within ±5 %, g/W difference explained with U (k = 2); in full in the self-check at the end
-> - **Typical errors:** huge jumps or ±8388608 — an interrupt stretched the PD_SCK pulse; zero after the run differs — creep and zero drift, a 15 min warm-up is needed; comparing with the datasheet at equal throttle instead of equal thrust
-> - **Safety:** stand on two clamps, ring or mesh around the disc, rotation plane no-go, glasses; first power-up via smoke stopper or 2 A limit, 20 A fuse; prop only in item 5, once emergency paths cut throttle within 0.6 s; commands ≥ 5 Hz, top step ≤ 10 s, ESC kill switch in hand; battery in a fireproof bag on the floor, out of the rotation plane
+> - **Steps:** 1–5 are calculation (data, calibration and drift, g/W curve and C_T, uncertainty budget, FM); 6 is firmware and the PC check; then hardware: items 1–4 are without the prop, item 5 is the run with the prop on the clamped stand, and 6 is processing
+> - **Expected result:** k, zero drift and the point table; the uncertainty budget for one point; a conclusion from C_T and g/W; FM from the rated torque; with hardware, the calibration, the emergency path check and a 7-step run
+> - **Pass criteria:** k, drift and the point table match the ones shown; calibration residual ≤ 3 g, zero drift ≤ 5 g and corrected, ≥ 5 throttle points, C_T constant within ±5 %, g/W difference explained with U (k = 2); the full list is in the self-check at the end
+> - **Typical errors:** if there are huge jumps or ±8388608, an interrupt stretched the PD_SCK pulse; if the zero after the run differs, that is creep and zero drift, and a 15 min warm-up is needed; comparing with the datasheet at equal throttle instead of equal thrust
+> - **Safety:** the stand on two clamps, a ring or mesh around the disc, the rotation plane a no-go zone, glasses; first power-up through a smoke stopper or a 2 A limit, a 20 A fuse; the prop only in item 5, after checking that the emergency paths cut the throttle within 0.6 s; commands at ≥ 5 Hz, the top step ≤ 10 s, the ESC kill switch in hand; the battery in a fireproof bag on the floor, out of the rotation plane
 
 ### Step 1. The data set
-The basis is the T-Motor MN4006 KV380 table with a 15×5 CF prop at 24 V: seven throttle points from 50 to 100 %, current, RPM, torque, thrust. The generator builds a "stand" log from it with the errors from the theory: HX711 noise, nonlinearity, 0.8 g hysteresis, 1.2 g creep, +4 g zero drift, vibration of 0.8 % of thrust, INA226 quantization. The motor specimen is made "slightly worse than the datasheet": RPM 1.5 % lower (same C_T) and current 5 % higher (a different ESC). The job of the processing is to find this.
+The basis is the T-Motor MN4006 KV380 table with a 15×5 CF prop at 24 V: seven throttle points from 50 to 100 %, with current, RPM, torque and thrust. The generator builds a "stand" log from it with the errors from the theory: HX711 noise, nonlinearity, 0.8 g hysteresis, 1.2 g creep, +4 g zero drift, vibration of 0.8 % of thrust, INA226 quantization. The motor specimen is made "slightly worse than the datasheet": RPM 1.5 % lower (same C_T) and current 5 % higher (a different ESC). The job of the processing is to find this.
 
 ```python
 #!/usr/bin/env python3
@@ -434,16 +434,16 @@ The sign is extended correctly at the scale limits, the ramp holds 20 %/s, and a
 ### Moving to real hardware
 Hardware: an ESP32 DevKit, a 5 kg bar (a 2.2× margin over 2228 g; the rule (course guideline): the smallest standard bar capacity ≥ 2 × the maximum thrust, a margin for throttle jerks and vibration, and check the permissible overload in the bar's datasheet; a larger-capacity bar gives fewer counts per gram, 10 kg instead of 5 halves it to about 215 counts/g, so there is no point in a margin beyond 2×), an HX711 with RATE = 0, an INA226 with a 2 mΩ shunt in the negative lead, an optical sensor, an ESC with a PWM input rated for 6S and at least 30 A continuous (1.5 × the 20 A fuse), a 20 A fuse, a 24 V power supply with a current limit, or a 6S pack in a fireproof bag on the floor, outside the plane of rotation and outside the airflow. The tip of a 15" blade at 6177 RPM moves at π·0.381·103 ≈ 123 m/s: a broken prop piece is a bullet.
 
-1. **Mechanics, no prop.** The stand on two clamps, airflow away from the bar and away from people, at least 1–2 prop diameters from walls, floor and ceiling (closer, recirculation changes the thrust). A ring or mesh around the disc. The plane of rotation is a no-go zone, and you work with safety glasses.
-2. **Electrics, no prop.** The first power-up through a smoke stopper or a power supply limited to 2 A. Check that the INA226 shows the supply voltage within ±0.05 V of a multimeter, and that the current rises with throttle rather than falling (shunt polarity). Check the spin direction and the RPM at 20 % throttle with the optical sensor and with a tachometer.
-3. **Calibration, no prop.** Warm up for 15 min. Load with weights 0–100–200–500–1000–2000 g along the prop axis (a pulley on a bearing), then unload. 20 samples per point. Compute k, the residuals and the hysteresis with the step 2 script. Leave 1000 g on for 10 min: that is the creep.
+1. **Mechanics, no prop.** Put the stand on two clamps, with the airflow directed away from the bar and away from people and at least 1–2 prop diameters from walls, floor and ceiling (any closer, and recirculation changes the thrust). Fit a ring or mesh around the disc. The plane of rotation is a no-go zone, and you work with safety glasses.
+2. **Electrics, no prop.** Do the first power-up through a smoke stopper or a power supply limited to 2 A. Check that the INA226 shows the supply voltage within ±0.05 V of a multimeter, and that the current rises with throttle rather than falling (shunt polarity). Check the spin direction and the RPM at 20 % throttle with the optical sensor and with a tachometer.
+3. **Calibration, no prop.** Warm up for 15 min. Load with weights 0–100–200–500–1000–2000 g along the prop axis (a pulley on a bearing), then unload. Take 20 samples per point. Compute k, the residuals and the hysteresis with the step 2 script. Leave 1000 g on for 10 min: the change is the creep.
 4. **Emergency paths, no prop.** Power the ESP32 from a separate 5 V (not only USB) and stop the PC script / pull the USB data cable: the throttle must go to 0 within 0.6 s and the stand must disarm. Temporarily set `I_LIMIT` = 1 A: you must get `#TRIP`. Disconnect the INA226 SDA wire while armed: you must get `#TRIP INA226 lost`. Pull the HX711 DOUT wire: safety must keep working.
-5. **The run, prop fitted (only here).** Tighten the nut and confirm the direction. The PC script sends a command at ≥ 5 Hz (the firmware cuts the throttle 0.5–0.6 s after the last command). Zero for 20 s, then 7 steps of 10 s (50…100 %), and zero again for 20 s. Keep the emergency power switch of the ESC in your hand. At 100 % the example specimen draws 15.75 A, almost the 16 A limit (the datasheet peak is 16 A for 180 s), so hold the top step no longer than 10 s. Record the temperature and pressure and compute ρ.
-6. **Processing** with the same script. Compare with the table at equal thrust.
+5. **The run, prop fitted (only here).** Tighten the nut and confirm the direction. The PC script sends a command at ≥ 5 Hz (the firmware cuts the throttle 0.5–0.6 s after the last command). Record zero for 20 s, then 7 steps of 10 s (50…100 %), then zero again for 20 s. Keep the emergency power switch of the ESC in your hand. At 100 % the example specimen draws 15.75 A, almost the 16 A limit (the datasheet peak is 16 A for 180 s), so hold the top step no longer than 10 s. Record the temperature and pressure and compute ρ.
+6. **Processing:** use the same script, and compare with the table at equal thrust.
 
 Hardware criteria: calibration residual ≤ 3 g, zero drift ≤ 5 g and corrected, ≥ 5 throttle points, C_T constant within ±5 %, the g/W difference from the datasheet at equal thrust explained with U (k = 2).
 
-Self-check: the lab is done when: (main path) the generator and the processing have been run, and k, the drift and the table of points match the ones shown; the uncertainty budget is computed for one point; from C_T and g/W you have concluded where the losses are, in the prop or in the drive; FM is computed from the datasheet torque with the correct formula; (hardware) items 1–6 are done, the emergency paths are checked without a prop, and the hardware criteria are met.
+Self-check: the lab is done when both parts are complete. Main path: the generator and the processing have been run, and k, the drift and the table of points match the ones shown. The uncertainty budget is computed for one point. From C_T and g/W you have concluded where the losses are (in the prop or in the drive). FM is computed from the datasheet torque with the correct formula. Hardware: items 1–6 are done, the emergency paths are checked without a prop, and the hardware criteria are met.
 
 ## diagnostics
 - **Symptom:** rare huge thrust jumps (thousands of grams) or values near ±8388608
@@ -452,7 +452,7 @@ Self-check: the lab is done when: (main path) the generator and the processing h
   - What the log shows: single outliers on a steady signal.
 - **Symptom:** under a constant load the reading slowly rises, and the zero after the run does not match the zero before
   - Possible cause: bar creep and the temperature effect on zero (±0.2 % FS per 10 °C, up to ±10 g on a 5 kg bar).
-  - What to do: a 15 min warm-up, a zero before and after, a linear correction in time, short steps.
+  - What to do: warm up for 15 min, take a zero before and after, apply a linear correction in time, and keep the steps short.
 - **Symptom:** the thrust is negative, or it rises when a weight is removed
   - Possible cause: A+ and A− swapped, or the bar is mounted upside down; at the motor, a prop mounted upside down or the wrong spin direction.
   - What to do: swap the signal wires or the sign of k, check the prop and the direction.
@@ -465,10 +465,10 @@ Self-check: the lab is done when: (main path) the generator and the processing h
   - Consequences: the hover time will be shorter than the datasheet-based calculation in the same proportion.
 - **Symptom:** the RPM is twice the expected value, or C_T jumps from point to point
   - Possible cause: the optical sensor sees two marks or reflections from the blades, a wrong `TACH_PPR`, or a wrong pole divider for eRPM.
-  - What to do: one matte mark, a shield from light, a cross-check with an external tachometer.
+  - What to do: use one matte mark and a light shield, and cross-check with an external tachometer.
 - **Symptom:** the motor keeps spinning when the PC hangs or a sensor drops out
   - Possible cause: safety is tied to the sensor read loop, a blocking read (`readStringUntil` with the default 1 s timeout) stalls the loop, or there is no command timeout.
-  - What to do: a safety check every 100 ms independent of the sensors, nothing blocking in the loop (`Serial.setTimeout(10)`), a 0.5 s timeout with a disarm, a hardware power switch for the ESC.
+  - What to do: run a safety check every 100 ms independent of the sensors, keep anything blocking out of the loop (`Serial.setTimeout(10)`), and add a 0.5 s timeout with a disarm and a hardware power switch for the ESC.
   - Consequences: an uncontrolled 15" prop means injury.
 
 ## checklist

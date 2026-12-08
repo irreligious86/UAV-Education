@@ -68,7 +68,7 @@ If you tilt the motor axis tangentially to the circle by an angle θ, in the sam
 
 **Mz = CT · (r · sinθ + |KM| · cosθ)**, and the vertical thrust drops as **cosθ**.
 
-With r = 0.246 m and KM = 0.05, a 10° tilt gives ×1.84 in yaw at the cost of 1.5 % of thrust; the side forces of the pairs cancel each other. How to choose θ: from the log, find by how many times yaw authority falls short (yaw hits saturation in the maneuver), solve (r·sinθ + |KM|·cosθ) / |KM| = the required multiplier and take the smallest such θ: every extra degree costs 1 − cosθ of thrust in every flight regime. In the same example ×1.5 needs θ ≈ 6° at the cost of 0.5 % of thrust. The check afterwards: the same maneuver in the log without yaw saturation, and a hover throttle that has grown no more than calculated. In PX4 the tilt is the `CA_ROTORn_AX/AY/AZ` axis. The ArduPilot and Betaflight matrices have no rotor axis, and an equal increase of yaw on all motors would be eaten by the normalization.
+With r = 0.246 m and KM = 0.05, a 10° tilt gives ×1.84 in yaw at the cost of 1.5 % of thrust; the side forces of the pairs cancel each other. How to choose θ: from the log, find by how many times yaw authority falls short (yaw hits saturation in the maneuver), solve (r·sinθ + |KM|·cosθ) / |KM| = the required multiplier and take the smallest such θ: every extra degree costs 1 − cosθ of thrust in every flight regime. In the same example ×1.5 needs θ ≈ 6° at the cost of 0.5 % of thrust. Check afterwards that the same maneuver shows no yaw saturation in the log and that the hover throttle has grown no more than calculated. In PX4 the tilt is the `CA_ROTORn_AX/AY/AZ` axis. The ArduPilot and Betaflight matrices have no rotor axis, and an equal increase of yaw on all motors would be eaten by the normalization.
 
 {{diagram:alloc-pipeline|PX4 builds B from CA_ROTORn_*, inverts it once when the parameters change, and in every cycle only multiplies and desaturates; a motor failure means removing a column, not a new controller.}}
 
@@ -81,13 +81,13 @@ With r = 0.246 m and KM = 0.05, a 10° tilt gives ×1.84 in yaw at the cost of 1
 ## practice
 > **Lab card**
 > - **Goal:** build the mixing matrix of your frame the way PX4 does, analyze saturation, a hexa motor failure and motor tilt, and port the mix to the firmware with a hover-log check
-> - **Equipment and software:** Python 3 + numpy/scipy (`alloc.py`, `demo.py`), PX4 SITL (`sihsim_hex`), Betaflight or ArduPilot (`FRAME_CLASS` = 15, script); for hardware — your vehicle, a smoke stopper, motor test
-> - **Input data:** none; the dead cat 7" and `10044_sihsim_hex` hexa geometry are in the code of steps 2 and 4; for your frame — motor coordinates relative to the CG
-> - **Steps:** 1–5 — Python calculation: allocator, your frame, saturation, hexa without a motor, motor tilt; 6 — porting to firmware and PX4 SITL; then bench without props (motor test, signs) and field — hover with a log
+> - **Equipment and software:** Python 3 + numpy/scipy (`alloc.py`, `demo.py`), PX4 SITL (`sihsim_hex`), Betaflight or ArduPilot (`FRAME_CLASS` = 15, script); for hardware, your vehicle, a smoke stopper and a motor test
+> - **Input data:** none; the dead cat 7" and `10044_sihsim_hex` hexa geometry are in the code of steps 2 and 4; for your frame, the motor coordinates relative to the CG
+> - **Steps:** 1–5 are Python calculation (allocator, your frame, saturation, hexa without a motor, motor tilt); 6 is porting to firmware and PX4 SITL; then bench work without props (motor test, signs) and field work (hover with a log)
 > - **Expected result:** mix columns and load ratio for your frame; a saturation table; a SIH hexa log with `motor_stop_mask` and `handled_motor_failure_mask`; the mix configuration in the firmware; motor output ratio in the hover log
-> - **Pass criteria:** dead cat: front motors loaded 15.4 % more; non-zero `motor_stop_mask` in the SIH log, outputs compared with step 4; motor test matches the diagram; output ratio within ±5 % of the calculation, no motor above 90 %; in full in the self-check at the end
-> - **Typical errors:** sharp flip on lift-off — motor order, direction or column sign (Betaflight pitch has the opposite sign); tumble at zero throttle — airmode off; yaw oscillates after tilting motors — gain grew ×1.84
-> - **Safety:** props off and battery through a smoke stopper for the whole motor and sign test; props go on only for a 30–60 s hover at 1–2 m, nobody closer than 15 m (30 m for 7″ and larger); drift or a motor above 90 % — land
+> - **Pass criteria:** dead cat: front motors loaded 15.4 % more; non-zero `motor_stop_mask` in the SIH log, outputs compared with step 4; motor test matches the diagram; output ratio within ±5 % of the calculation, no motor above 90 %; the full list is in the self-check at the end
+> - **Typical errors:** if the vehicle flips sharply on lift-off, the motor order, direction or column sign is wrong (Betaflight pitch has the opposite sign); if it tumbles at zero throttle, airmode is off; if yaw oscillates after tilting the motors, the gain grew ×1.84
+> - **Safety:** props off and battery through a smoke stopper for the whole motor and sign test; props go on only for a 30–60 s hover at 1–2 m, nobody closer than 15 m (30 m for 7″ and larger); if the vehicle drifts or a motor is above 90 %, land
 
 The main path is Python 3 + numpy/scipy (numpy 2.5.3, scipy 1.18.1) and PX4 SITL. PX4 was not built in the author's container (2 cores, an incomplete source tree), so the SITL commands are taken from the PX4 1.17 documentation and marked as quotes. The Python code was run, and its output is pasted unedited.
 
@@ -268,7 +268,7 @@ CA_ROTOR0_AX/AY/AZ @10 deg: [-0.123  0.123 -0.985]
 In the normalized PX4 matrix the yaw column stays [1 1 −1 −1], so the torque per unit of command grows from 1.30 to 2.39 (×1.84). The same `MC_YAWRATE_K` now gives a loop 1.84 times stiffer.
 
 ### Step 6. Carrying it over to the firmwares and PX4 SITL
-PX4: `CA_AIRFRAME` = 0 (Multirotor), `CA_ROTOR_COUNT` = 4, `CA_ROTORn_PX/PY` from step 2, `CA_ROTORn_KM` = ±0.05; in Actuators → Geometry check the diagram and Direction CCW. The documentation (Actuators): "The X, Y, Z positions are in FRD coordinate frame, relative to the centre of gravity". A hexacopter failure in SITL (PX4 1.17, quotes from the SIH and Failure Injection documentation): build with `make px4_sitl sihsim_hex`, then `SYS_FAILURE_EN` = 1, `CA_FAILURE_MODE` = 1, take off, in pxh `failure motor off -i 1`, and to restore `failure motor ok -i 1`. According to the 1.17 source, the injection only stops the motor (`motor_stop_mask`, "Stopping motors" in the console). It is the failure detector that removes it from the matrix, and then "Removing motor from allocation" appears in the console. In the log (Flight Review / pyulog) look at `control_allocator_status.motor_stop_mask`, `handled_motor_failure_mask`, `unallocated_torque`, `actuator_motors.control[0..5]`. If the motor has been removed, the expectation from step 4 is: the opposite motor near 0, the rest near 75 % at T/W 2.
+PX4: `CA_AIRFRAME` = 0 (Multirotor), `CA_ROTOR_COUNT` = 4, `CA_ROTORn_PX/PY` from step 2, `CA_ROTORn_KM` = ±0.05; in Actuators → Geometry check the diagram and Direction CCW. The documentation (Actuators) says: "The X, Y, Z positions are in FRD coordinate frame, relative to the centre of gravity". A hexacopter failure in SITL (PX4 1.17, quotes from the SIH and Failure Injection documentation): build with `make px4_sitl sihsim_hex`, then `SYS_FAILURE_EN` = 1, `CA_FAILURE_MODE` = 1, take off, in pxh `failure motor off -i 1`, and to restore `failure motor ok -i 1`. According to the 1.17 source, the injection only stops the motor (`motor_stop_mask`, "Stopping motors" in the console). It is the failure detector that removes it from the matrix, and then "Removing motor from allocation" appears in the console. In the log (Flight Review / pyulog) look at `control_allocator_status.motor_stop_mask`, `handled_motor_failure_mask`, `unallocated_torque`, `actuator_motors.control[0..5]`. If the motor has been removed, the expectation from step 4 is the opposite motor near 0 and the rest near 75 % at T/W 2.
 
 Betaflight (configuration, not run in the container; the pitch column is taken with the opposite sign, roll and pitch are scaled to ±1):
 
@@ -300,13 +300,13 @@ motors:set_frame_string("deadcat 7")
 `set_throttle_factor` works only before `init()` and only in class 15. The factors here are fractions of thrust: the linearization into throttle is done by `THR_MDL_FAC` / `MOT_THST_EXPO`.
 
 ### Moving to real hardware
-1. **Props removed**, battery through a smoke stopper. PX4: Actuators → Enable sliders (or Identify & Assign Motors for PWM); ArduPilot: Motor Test, order A-B-C-D = testing order; Betaflight: the Motors tab. The PX4 documentation says it plainly: "Remove the propellers from motors before assigning outputs or any testing".
+1. **Remove the props** and connect the battery through a smoke stopper. PX4: Actuators → Enable sliders (or Identify & Assign Motors for PWM); ArduPilot: Motor Test, order A-B-C-D = testing order; Betaflight: the Motors tab. The PX4 documentation says it plainly: "Remove the propellers from motors before assigning outputs or any testing".
 2. For each motor: its place on the frame matches the diagram, the spin direction matches `KM` / the yaw sign (tape on the bell), the motor does not spin when disarmed, and at minimum it spins steadily.
 3. Signs without props: arm in Stabilize/Acro, tilt the frame to the right by hand, and the right motors should spin up; turn it in yaw, and the pair that counters the turn should speed up. Otherwise a column sign is wrong.
-4. **Fit the props only now.** Hover for 30–60 s at 1–2 m, in an open area, with nobody within 15 m (30 m for 7″ and larger). Abort criterion: the vehicle drifts with centered sticks, or any motor is above 90 % → land.
+4. **Fit the props only now.** Hover for 30–60 s at 1–2 m, in an open area, with nobody within 15 m (30 m for 7″ and larger). Abort and land if the vehicle drifts with centered sticks or any motor is above 90 %.
 5. The hover log: PX4 `actuator_motors`, ArduPilot `RCOU.C1…C4`, Betaflight `motor[0..3]`. On a dead cat the ratio of the mean front outputs to the rear ones should match step 2 within ±5 %: in PX4 `actuator_motors` this is thrust (1.15; `THR_MDL_FAC` is applied later, in the output driver), while in the ArduPilot and Betaflight commands it is about √1.15 ≈ 1.07, if thrust grows as the square of the command. The mean outputs of the CW pair and the CCW pair differ by no more than 5 %, or else a motor is misaligned or `KM` is wrong.
 
-Self-check: the lab is done when: (SITL/calculation) the mix columns and the load ratio of your frame are computed in Python and explained by the geometry (first reproduce the dead cat from step 2: the front motors are loaded 15.4 % more, and that is the arm ratio 0.15/0.13); the saturation table from step 3 is repeated for your frame, with a conclusion on which axis gives way first; in the SIH hexacopter after `failure motor off -i 1` the log has a nonzero `motor_stop_mask`, you have recorded whether the removal from the matrix fired (`handled_motor_failure_mask`), and the motor outputs are compared with the step 4 prediction; (hardware) the motor test without props matches the diagram in the place and direction of every motor, and the hover log shows an output ratio within ±5 % of the calculation and no motor above 90 %.
+Self-check: the lab is done when both parts are complete. SITL/calculation: the mix columns and the load ratio of your frame are computed in Python and explained by the geometry (first reproduce the dead cat from step 2: the front motors are loaded 15.4 % more, and that is the arm ratio 0.15/0.13). The saturation table from step 3 is repeated for your frame, with a conclusion on which axis gives way first. In the SIH hexacopter after `failure motor off -i 1`, the log has a nonzero `motor_stop_mask`, you have recorded whether the removal from the matrix fired (`handled_motor_failure_mask`), and the motor outputs are compared with the step 4 prediction. Hardware: the motor test without props matches the diagram in the place and direction of every motor, and the hover log shows an output ratio within ±5 % of the calculation and no motor above 90 %.
 
 ## diagnostics
 - **Symptom:** on liftoff the vehicle flips over abruptly
@@ -318,17 +318,17 @@ Self-check: the lab is done when: (SITL/calculation) the mix columns and the loa
   - What the log shows: yaw in saturation at the roll peaks, `actuator_saturation` ≠ 0.
 - **Symptom:** a tumble or a "drop" at zero throttle on a descent
   - Possible cause: airmode is off, and at low throttle the roll is squeezed (in step 3, down to 16 %).
-  - What to do: `MC_AIRMODE` = 1 after tuning (PX4), `ACRO_OPTIONS` bit 0 (ArduPilot), AIRMODE (Betaflight); in PX4 yaw airmode requires an arm switch.
+  - What to do: set `MC_AIRMODE` = 1 after tuning (PX4), set `ACRO_OPTIONS` bit 0 (ArduPilot), enable AIRMODE (Betaflight); in PX4 yaw airmode requires an arm switch.
 - **Symptom:** after changing the frame or tilting the motors, yaw oscillates
   - Possible cause: the PX4 normalization keeps the command, but the physical gain has grown (×1.84 at 10°).
   - What to do: reduce `MC_YAWRATE_K`/P in proportion to the effectiveness increase and retune.
 - **Symptom:** after a motor failure the hexacopter spins in yaw and drifts away
   - Possible cause: PNPNPN has no margin in some directions; `CA_FAILURE_MODE` = 0, or the detector did not fire (no ESC current telemetry for `FD_ACT_*`).
-  - What to do: T/W ≥ 3, check the layout (PPNNPN), enable `CA_FAILURE_MODE` = 1 and test the detector in SITL.
+  - What to do: provide T/W ≥ 3, check the layout (PPNNPN), enable `CA_FAILURE_MODE` = 1 and test the detector in SITL.
   - Consequences: without failure handling PX4 keeps allocating torque to the dead motor, and the error grows until control is lost.
 - **Symptom:** ArduPilot with a scripted matrix does not arm
   - Possible cause: `SCR_ENABLE` = 0, the script is not in `APM/scripts/`, `init()` was called before `add_motor_raw`, `FRAME_CLASS` ≠ 15.
-  - What to do: the script messages in the GCS, the order of the calls, a reboot after changing `FRAME_CLASS`.
+  - What to do: check the script messages in the GCS and the order of the calls, and reboot after changing `FRAME_CLASS`.
 
 ## checklist
 - I can write the B column for a motor from its position, axis, CT and KM

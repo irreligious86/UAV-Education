@@ -97,10 +97,10 @@ FRD → FLU: (x, y, z) → (x, −y, −z). NED → ENU: (n, e, d) → (e, n, �
 > - **Goal:** write your own rotation library (matrices, Euler angles, quaternions), check it with an auto-test and use it to show gravity in body axes, non-commuting rotations and gyro integration
 > - **Equipment and software:** Python 3 (`math` and lists or `numpy`), your own `rot.py` module and the step 1 auto-test
 > - **Input data:** none; the step 2 angles (roll = 20°, pitch = −10°, yaw = 135°) and ω(t) = (0, 0, 1 rad/s) for step 4 are in the text
-> - **Steps:** 1–4 — calculation: the `rot.py` library with an auto-test, gravity in FRD axes, non-commutativity at 90° and 1°, gyro integration with 1 ms and 50 ms steps
+> - **Steps:** 1–4 are calculation: the `rot.py` library with an auto-test, gravity in FRD axes, non-commutativity at 90° and 1°, gyro integration with 1 ms and 50 ms steps
 > - **Expected result:** `rot.py` with 14 functions; accelerometer readings in FRD and why yaw does not matter; both rotation results and their difference at 1°; the quaternion after 2π s and the norm |q| with and without normalization
-> - **Pass criteria:** the auto-test passes a thousand times on random angles; accelerometer ≈ (−1.70, −3.30, −9.08) m/s²; difference about 3·10⁻⁴ at 1°; at 1 ms the quaternion arrives at (−1, 0, 0, 0); in full in the self-check at the end
-> - **Typical errors:** the step 2 answer changes with yaw — R_nb used instead of R_nbᵀ; rotation "almost right but mirrored" — order (w, x, y, z) mixed with (x, y, z, w); |q| grows — the quaternion is not normalized
+> - **Pass criteria:** the auto-test passes a thousand times on random angles; accelerometer ≈ (−1.70, −3.30, −9.08) m/s²; difference about 3·10⁻⁴ at 1°; at 1 ms the quaternion arrives at (−1, 0, 0, 0); the full list is in the self-check at the end
+> - **Typical errors:** if the step 2 answer changes with yaw, R_nb was used instead of R_nbᵀ; if a rotation is "almost right but mirrored", the order (w, x, y, z) was mixed with (x, y, z, w); if |q| grows, the quaternion is not normalized
 > - **Safety:** no hardware, so no physical risk
 
 ### Step 1. The `rot.py` library

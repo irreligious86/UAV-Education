@@ -24,7 +24,7 @@ source_hash: 74663c2b2358
 ---
 
 ## summary
-PID tuning "by eye" ends where understanding *what exactly* you are tuning begins. This module gives the minimal toolkit: the first-order equation and the time constant (motor, filter, delay mixed up with inertia), the second-order equation and its three regimes (overdamped, critically damped, underdamped), poles as the "address" of a system's behavior on the complex plane, the transfer function as a way to combine blocks by multiplication, and the thing without which no formula ever makes it into firmware: discretization: Euler, Tustin, what gets lost at a 1/8000 s step and at 1/50 s. The lab: a numerical model of one quadrotor axis with a PID, which you compare with the `pid-sim` widget and with a real motor response from a log.
+PID tuning "by eye" ends where understanding *what exactly* you are tuning begins. This module gives the minimal toolkit: the first-order equation and the time constant (motor, filter, delay mixed up with inertia), the second-order equation and its three regimes (overdamped, critically damped, underdamped), poles as the "address" of a system's behavior on the complex plane, the transfer function as a way to combine blocks by multiplication, and the thing without which no formula ever makes it into firmware, discretization (Euler, Tustin, what gets lost at a 1/8000 s step and at 1/50 s). The lab: a numerical model of one quadrotor axis with a PID, which you compare with the `pid-sim` widget and with a real motor response from a log.
 
 ## theory
 ### The first-order equation
@@ -36,9 +36,9 @@ The frequency side of the same equation: it is a low-pass filter with cutoff fre
 
 ### The second-order equation
 ẍ + 2ζω₀·ẋ + ω₀²·x = ω₀²·u. Two parameters: the natural frequency ω₀ (rad/s) and the damping ratio ζ.
-- ζ > 1: overdamped: creeps up slowly without overshoot.
-- ζ = 1: critically damped: the fastest arrival without overshoot.
-- 0 < ζ < 1: underdamped: overshoot and decaying oscillations at ω₀√(1 − ζ²); overshoot in percent ≈ 100·e^(−πζ/√(1 − ζ²)) (ζ = 0.5 → 16 %, ζ = 0.7 → 5 %).
+- ζ > 1: overdamped, creeping up slowly without overshoot.
+- ζ = 1: critically damped, the fastest arrival without overshoot.
+- 0 < ζ < 1: underdamped, with overshoot and decaying oscillations at ω₀√(1 − ζ²); overshoot in percent ≈ 100·e^(−πζ/√(1 − ζ²)) (ζ = 0.5 → 16 %, ζ = 0.7 → 5 %).
 - ζ = 0: sustained oscillations; ζ < 0: instability, the amplitude grows.
 
 A quadrotor axis with a PD angle controller is exactly this equation: inertia J·θ̈ = torque, torque = K_p·(θ_target − θ) − K_d·θ̇. Then ω₀ = √(K_p/J), ζ = K_d/(2√(K_p·J)). This gives the rule every tuner knows without knowing the formula: raise P and the oscillations get faster and the overshoot grows; raise D and the overshoot drops. The I-term adds a third order and can turn ζ negative: low-frequency "I oscillations" with too much I.
@@ -67,7 +67,7 @@ The controller runs in ticks with period T_s (Betaflight: PID loop 4–8 kHz; Ar
 {{diagram:chart-pt1-discrete-phase|The larger the step, the further the discrete PT1 phase moves from the continuous −26.6°; forward Euler goes first and is unstable for T_s > 2τ ≈ 3.18 ms.}}
 
 ### Delay versus inertia
-People confuse them, but they are different: inertia (τ) is a smooth response that starts immediately; delay (L) is nothing happening, then an exact copy of the input. A loop with inertia can be "pushed" with gain almost without limit; a loop with delay cannot: as the gain K grows the phase margin is eaten up, and the loop oscillates whatever you do. For a 5": L ≈ 2–4 ms (filters + RC) with τ ≈ 20 ms. That is why the mantra "fewer filters, sharper drone" holds exactly until the noise starts heating the motors.
+People confuse them, but they are different: inertia (τ) is a smooth response that starts immediately; delay (L) is nothing happening, then an exact copy of the input. A loop with inertia can be "pushed" with gain almost without limit; a loop with delay cannot: as the gain K grows the phase margin is eaten up, and the loop oscillates whatever you do. For a 5", L ≈ 2–4 ms (filters + RC) with τ ≈ 20 ms. That is why the mantra "fewer filters, sharper drone" holds exactly until the noise starts heating the motors.
 
 Where exactly the limit lies is computed from the open loop L(s) = C(s)·G(s): sustained oscillations begin when L(jω) = −1 at some frequency, that is, the phase is −180° at magnitude 1 (this frequency is the phase crossover). For a P rate controller, a motor and inertia with friction, L(s) = K_p·e^(−sL) / ((τs + 1)(Js + b)), and the two conditions separate:
 - phase: atan(ω·J/b) + atan(ω·τ) + ω·L = π, which gives the oscillation frequency ω_cr; it does not depend on K_p;
@@ -87,11 +87,11 @@ The axis inertia contributes almost exactly 90° (atan(ωJ/b) for ω ≫ b/J), s
 > **Lab card**
 > - **Goal:** build a numerical single-axis model with motor, PID and delay, find the gain limit and D-term ringing with it, measure the motor τ from a log and compare discretizations of a PT1 filter
 > - **Equipment and software:** Python 3 with numpy (`sim_axis` and `ring` from step 1), optionally `scipy.optimize.brentq`; a Betaflight Blackbox log or ArduPilot `RCOU`/`ESC` with eRPM telemetry
-> - **Input data:** none; the default model parameters (τ_m = 0.02, J = 1, b = 0.2, T_s = 1/2000) are in the step 1 code; for step 2 — your own log with a sharp stick move, or τ_m = 0.02
-> - **Steps:** 1 — calculation: step response without delay and the limit search with a 5 ms delay; 2 — recorded data: motor τ from the log and D-term ringing in the model; 3 — calculation: a 100 Hz PT1 three ways at three step sizes
+> - **Input data:** none; the default model parameters (τ_m = 0.02, J = 1, b = 0.2, T_s = 1/2000) are in the step 1 code; for step 2 you need your own log with a sharp stick move, or τ_m = 0.02
+> - **Steps:** 1 is calculation (step response without delay and the limit search with a 5 ms delay); 2 is recorded data (motor τ from the log and D-term ringing in the model); 3 is calculation (a 100 Hz PT1 three ways at three step sizes)
 > - **Expected result:** plots for steps 1 and 3; the limiting kp and frequency for `delay` 0.002, 0.005, 0.010; τ_m from the log and two kd (noticeable and sustained ringing); a table of amplitudes and phases of the discrete filters
-> - **Pass criteria:** the 5 ms limit kp ≈ 209 ± 2 and frequency 96–97 rad/s match the −180° phase calculation; for τ_m = 0.02 kd ≈ 4.3 ± 0.2 and kd ≈ 5.8 ± 0.1; step 3 within ±0.002 in amplitude and ±0.1° in phase; in full in the self-check at the end
-> - **Typical errors:** the model is unstable against the analysis — integration step too large (T_s ≤ τ/10 needed); limiting kp searched without `delay` — there is none; τ_m out of range — 63 % not measured from the steady value; near-zero amplitude — signal at f_s/2
+> - **Pass criteria:** the 5 ms limit kp ≈ 209 ± 2 and frequency 96–97 rad/s match the −180° phase calculation; for τ_m = 0.02 kd ≈ 4.3 ± 0.2 and kd ≈ 5.8 ± 0.1; step 3 within ±0.002 in amplitude and ±0.1° in phase; the full list is in the self-check at the end
+> - **Typical errors:** if the model is unstable against the analysis, the integration step is too large (T_s ≤ τ/10 needed); if the limiting kp is searched for without `delay`, there is none; if τ_m is out of range, the 63 % was not measured from the steady value; if the amplitude is near zero, the signal is at f_s/2
 > - **Safety:** no hardware, so no physical risk
 
 ### Step 1. One axis with a PID in numpy
@@ -127,9 +127,9 @@ def ring(t, y, t0=0.0):
     return np.pi / np.mean(np.diff(te)), np.exp(2 * np.mean(np.diff(np.log(swing))))
 ```
 
-Without delay (do not set `delay`). Plot the step response for (kp, ki, kd) = (1, 0, 0), (3, 0, 0), (3, 0, 0.05), (3, 5, 0.05) and compare the behavior with the widget in the ctl-theory module at the same parameters. Then kp = 50: measure the overshoot and the oscillation frequency (`ring(t, rate)`) and compare them with the poles computed from the second-order formula. Raise kp to 500 and 5000 and confirm there is no boundary: the swing ratio grows but stays below 1.
+Start without delay (do not set `delay`). Plot the step response for (kp, ki, kd) = (1, 0, 0), (3, 0, 0), (3, 0, 0.05), (3, 5, 0.05) and compare the behavior with the widget in the ctl-theory module at the same parameters. Then set kp = 50: measure the overshoot and the oscillation frequency (`ring(t, rate)`) and compare them with the poles computed from the second-order formula. Raise kp to 500 and 5000 and confirm there is no boundary: the swing ratio grows but stays below 1.
 
-With delay: `sim_axis(kp, 0, 0, T=3, delay=0.005)`. Find the kp at which sustained oscillations begin: bisect the kp interval until `ring(t, rate, t0=0.5)` gives a ratio of 1.00 ± 0.01. Measure the frequency at the boundary and compare both numbers with ω_cr and K_p,cr from the −180° phase condition (the "Delay versus inertia" section; solve the phase equation by trying values of ω or with `scipy.optimize.brentq`). Repeat for `delay` 0.002 and 0.010 and record how the boundary depends on the delay.
+Then add the delay: `sim_axis(kp, 0, 0, T=3, delay=0.005)`. Find the kp at which sustained oscillations begin: bisect the kp interval until `ring(t, rate, t0=0.5)` gives a ratio of 1.00 ± 0.01. Measure the frequency at the boundary and compare both numbers with ω_cr and K_p,cr from the −180° phase condition (the "Delay versus inertia" section; solve the phase equation by trying values of ω or with `scipy.optimize.brentq`). Repeat for `delay` 0.002 and 0.010 and record how the boundary depends on the delay.
 
 ### Step 2. Motor τ from a log
 Take a Blackbox log with a sharp stick move (or `RCOU`/`ESC` from ArduPilot with eRPM telemetry). On the segment with the motor command step, plot eRPM against time; find the 63 % time, which is τ_m. Plug the τ_m you found into the step 1 model (`tau_m=...`) and, with kp = 3, `delay=0.005`, T = 3, raise kd. "Ringing" here is measurable: `ring(t, rate)` shows an oscillation at a frequency several times higher than 1/τ_m, and the swing ratio one period apart has reached 0.5 (noticeable ringing: after three periods an eighth of the swing remains) and then 1 (the ringing does not decay). Record both kd values and the ringing frequency; compute what fraction of the command swing the motor turns into thrust at that frequency: 1/√(1 + (ω·τ_m)²). If you do not have your own log, take τ_m = 0.02 and check against the reference.
@@ -137,7 +137,7 @@ Take a Blackbox log with a sharp stick move (or `RCOU`/`ESC` from ArduPilot with
 ### Step 3. Discretization
 Implement a 100 Hz PT1 filter (τ = 1/(2π·100) = 1.59 ms) with the single recurrence yₖ = yₖ₋₁ + k·(xₖ − yₖ₋₁) and three versions of the coefficient: forward Euler k = T_s/τ, backward Euler k = T_s/(τ + T_s), the exact formula k = 1 − e^(−T_s/τ). Steps: T_s = 1/8000, 1/1000 and 1/250. Feed in a 50 Hz sine 2 s long: at the slowest step there are five samples per period, and the Nyquist frequency of 125 Hz is above the signal. (A 1/100 step is no good for this experiment: 50 Hz is exactly the Nyquist frequency, the samples sin(π·k) are all zero, and there is nothing to compare.) Measure the output amplitude and phase over the last second (50 whole periods): a = 2·mean(y·sin(2π·50·t)), c = 2·mean(y·cos(2π·50·t)), amplitude √(a² + c²), phase atan2(c, a). Compare them with the analytic values for the continuous filter |G| = 1/√(1 + (f/f_c)²), φ = −atan(f/f_c). At T_s = 1/250, confirm that forward Euler is unstable: this is the case f_c > f_s/π, that is, T_s > 2τ = 1/(π·100) ≈ 3.18 ms (the pole 1 − 2π·f_c·T_s goes past −1; for f_c > f_s/(2π), that is, T_s > τ = 1.59 ms, it is already negative, giving alternating-sign "ringing"). For it, feed in a unit step instead of the sine and write down the first five samples.
 
-Self-check: the lab is done when the plots for steps 1 and 3 are made and their numbers match the reference below within the stated tolerances; the boundary kp at a 5 ms delay is found in the model and agrees with the −180° phase-condition calculation; τ_m is found as the 63 % time on a step (15–30 ms is expected for a 5" motor with a prop, 80–150 ms for a 15") and two kd values, for noticeable and for sustained ringing, are recorded for it; the model's oscillation frequency is explained through the poles (the imaginary part of a pole is the frequency in rad/s, the real part the decay rate) or, in the loop with delay, through the frequency at which the open-loop phase is −180°.
+Self-check: the lab is done when four things hold. The plots for steps 1 and 3 are made, and their numbers match the reference below within the stated tolerances. The boundary kp at a 5 ms delay is found in the model and agrees with the −180° phase-condition calculation. τ_m is found as the 63 % time on a step (15–30 ms is expected for a 5" motor with a prop, 80–150 ms for a 15"), and two kd values, for noticeable and for sustained ringing, are recorded for it. The model's oscillation frequency is explained through the poles (the imaginary part of a pole is the frequency in rad/s, the real part the decay rate) or, in the loop with delay, through the frequency at which the open-loop phase is −180°.
 
 **Reference answer for self-check.** All the numbers come from the step 1 code with default parameters (τ_m = 0.02, J = 1, b = 0.2, T_s = 1/2000); the model has no random quantities, so your numbers should match up to rounding.
 
@@ -191,7 +191,7 @@ Typical wrong results: the numpy model is unstable although the analysis says "s
   - What to do: lower I or add anti-windup / an I limit.
 - **Symptom:** the numpy model is unstable although the analysis says "stable"
   - Possible cause: the integration step is too large (forward Euler) relative to τ.
-  - What to do: T_s ≤ τ/10 or an implicit scheme.
+  - What to do: use T_s ≤ τ/10 or an implicit scheme.
 - **Symptom:** the D-term is noisy, the motors are hot, and the response is no sharper
   - Possible cause: D amplifies frequencies above 1/τ_m that the motor cannot follow.
   - What to do: a D-term filter at about 3/(2πτ_m) (course guideline), less D, an RPM filter.

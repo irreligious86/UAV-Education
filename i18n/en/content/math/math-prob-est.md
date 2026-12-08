@@ -79,14 +79,14 @@ Raising `*_NSE` tells the filter "this sensor is worse than you thought": it wil
 > - **Goal:** build a gyro noise passport from a rest recording and Allan deviation, fuse two altitude measurements by hand with a 3σ gate and check the rotation of a covariance ellipse
 > - **Equipment and software:** Python 3 with numpy (the Allan deviation code from step 2); a flight controller recording IMU (ArduPilot `IMU`/`GYR`, PX4 `sensor_gyro` or Blackbox)
 > - **Input data:** a 10–30 minute IMU recording at rest; the step 3 numbers (101.3 m with σ = 0.5 m, 100.2 m with σ = 0.1 m) and P = [[4, 2.4], [2.4, 2.25]] for step 4
-> - **Steps:** 1 — recorded data: gyro passport; 2 — Allan deviation from the recording; 3–4 — paper and calculation: fusing two measurements, the covariance ellipse and its rotation
+> - **Steps:** 1 is recorded data (gyro passport); 2 is calculation of the Allan deviation from the recording; 3–4 are paper and calculation (fusing two measurements, the covariance ellipse and its rotation)
 > - **Expected result:** bias, σ and histograms per axis; an Allan deviation plot with ARW and bias instability, ARW in rad/s/√Hz against the chip datasheet; the fused estimate and its σ; the cloud with the 2σ ellipse and the sample covariance after rotation
-> - **Pass criteria:** share of samples beyond ±3σ close to 0.3 %; ARW found at τ = 1 s and compared with the datasheet; fusion ≈ 100.24 m and σ ≈ 0.098 m; rotated-cloud covariance matches R·P·Rᵀ; in full in the self-check at the end
-> - **Typical errors:** share beyond ±3σ well above 0.3 % — the sensor was not at rest or drifted; Allan deviation with no plateau and rising at large τ — temperature drift, warm the sensor up for 10 minutes
-> - **Safety:** IMU recording on a bench at rest, not armed; no physical risk
+> - **Pass criteria:** share of samples beyond ±3σ close to 0.3 %; ARW found at τ = 1 s and compared with the datasheet; fusion ≈ 100.24 m and σ ≈ 0.098 m; rotated-cloud covariance matches R·P·Rᵀ; the full list is in the self-check at the end
+> - **Typical errors:** if the share beyond ±3σ is well above 0.3 %, the sensor was not at rest or drifted; if the Allan deviation has no plateau and rises at large τ, that is temperature drift: warm the sensor up for 10 minutes
+> - **Safety:** the IMU is recorded on the bench at rest, not armed; no physical risk
 
 ### Step 1. A gyro datasheet from a recording
-Record 10–30 minutes of IMU data at rest (`IMU` in ArduPilot DataFlash, or, with the raw IMU bit in `LOG_BITMASK`, raw `GYR`/`ACC` at the sensor rate; or `sensor_gyro` in a ulog; or Blackbox on the bench without arming). For each axis: bias, σ, a histogram with a Gaussian overlaid. Check the fraction of samples beyond ±3σ; for a Gaussian it is 0.3 %.
+Record 10–30 minutes of IMU data at rest (`IMU` in ArduPilot DataFlash, or, with the raw IMU bit in `LOG_BITMASK`, raw `GYR`/`ACC` at the sensor rate; or `sensor_gyro` in a ulog; or Blackbox on the bench without arming). For each axis, find the bias and σ and plot a histogram with a Gaussian overlaid. Check the fraction of samples beyond ±3σ; for a Gaussian it is 0.3 %.
 
 ### Step 2. Allan deviation
 ```python
@@ -103,7 +103,7 @@ def allan_dev(x, fs, taus):
         out.append(np.sqrt(np.mean(d**2) / (2 * tau**2)))
     return np.array(out)
 ```
-Plot it log-log for τ from 0.01 to 300 s. Find the ARW (the value on the −½ slope at τ = 1 s) and the bias instability (the minimum). Compare with the chip datasheet (ICM-42688: ~0.0028 °/s/√Hz). Convert it to rad/s/√Hz (0.0028 °/s/√Hz = 4.9·10⁻⁵ rad/s/√Hz) and then to an rms rate in rad/s over the sensor bandwidth (× √bandwidth, e.g. × √200 ≈ 7·10⁻⁴ rad/s), the units of `EK3_GYRO_P_NSE` (rad/s): the default 0.015 is about 20 times larger, the margin for vibration and model errors.
+Plot it log-log for τ from 0.01 to 300 s. Find the ARW (the value on the −½ slope at τ = 1 s) and the bias instability (the minimum). Compare with the chip datasheet (ICM-42688: ~0.0028 °/s/√Hz). Convert it to rad/s/√Hz (0.0028 °/s/√Hz = 4.9·10⁻⁵ rad/s/√Hz) and then to an rms rate in rad/s over the sensor bandwidth (× √bandwidth, e.g. × √200 ≈ 7·10⁻⁴ rad/s), which are the units of `EK3_GYRO_P_NSE` (rad/s). The default 0.015 is about 20 times larger, which is the margin for vibration and model errors.
 
 ### Step 3. Fusion by hand
 The barometer gives 101.3 m with σ = 0.5 m, the rangefinder 100.2 m with σ = 0.1 m. Find the optimal estimate and its σ (answer: ≈100.24 m, σ ≈ 0.098 m). Then "break" the rangefinder: 95 m with the same σ. A filter with 3σ gates should reject the measurement; check by calculation why (an innovation of 6.3 m with S = √(0.5² + 0.1²) ≈ 0.51 m).
@@ -111,7 +111,7 @@ The barometer gives 101.3 m with σ = 0.5 m, the rangefinder 100.2 m with σ = 0
 ### Step 4. The ellipse
 Generate 2000 points with P = [[4, 2.4], [2.4, 2.25]]; plot the cloud and the 2σ ellipse from the eigenvectors. Rotate the cloud by 45° and confirm that the sample covariance has become R·P·Rᵀ.
 
-Self-check: the lab is done when the gyro datasheet has bias and σ recorded for each axis and the fraction of samples beyond ±3σ is close to 0.3 %, the ARW (on the −½ slope at τ = 1 s) and the bias instability (the minimum) are found on the Allan deviation plot and the ARW is compared with the chip datasheet, the step 3 fusion gave ≈ 100.24 m and σ ≈ 0.098 m, and the sample covariance of the rotated cloud matched R·P·Rᵀ from the reference below.
+Self-check: the lab is done when four things hold. The gyro datasheet has bias and σ recorded for each axis, and the fraction of samples beyond ±3σ is close to 0.3 %. The ARW (on the −½ slope at τ = 1 s) and the bias instability (the minimum) are found on the Allan deviation plot, and the ARW is compared with the chip datasheet. The step 3 fusion gave ≈ 100.24 m and σ ≈ 0.098 m. The sample covariance of the rotated cloud matched R·P·Rᵀ from the reference below.
 
 **Reference answer for self-check.** Step 3: the broken rangefinder is rejected because an innovation of 6.3 m with S ≈ 0.51 m is more than 12·S, while the gate is 3·S ≈ 1.5 m. Step 4: P has eigenvalues 5.68 and 0.57 (the semi-axes of the 2σ ellipse are 2√5.68 ≈ 4.8 and 2√0.57 ≈ 1.5), the major axis is at 35° to x₁, the correlation is ρ = 2.4 / (2 · 1.5) = 0.8; for a 45° rotation R·P·Rᵀ = [[0.725, 0.875], [0.875, 5.525]]: the same eigenvalues, the axis at 80°; the sample covariance of 2000 points differs from this by a few percent. Typical wrong results: the fraction beyond ±3σ is noticeably larger than 0.3 %: the recording contains more than white noise (the sensor was not at rest, or there was drift); the Allan deviation has no plateau and rises at large τ: temperature drift during the recording; warm the sensor up for 10 minutes and repeat.
 
