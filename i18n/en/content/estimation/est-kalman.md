@@ -31,7 +31,7 @@ EKF3 in ArduPilot and EKF2 in PX4 are the same technique repeated for 24 states.
 You have a motion model (how the state evolves on its own) and measurements (noisy, sometimes infrequent). You want a state estimate better than either one alone, plus an honest estimate of its uncertainty.
 
 ### One Kalman step (scalar)
-State x (for example, altitude), uncertainty P (the variance of the estimate).
+The state is x (for example, altitude), and its uncertainty is P (the variance of the estimate).
 1. **Prediction**: x⁻ = f(x) (from the model: x + v·Δt), P⁻ = P + Q, where Q is the process noise ("how wrong the model can be over one step").
 2. **Innovation**: y = z − h(x⁻), the measurement minus what you expected. S = P⁻ + R is its variance (R is the measurement noise).
 3. **Gain**: K = P⁻ / S ∈ (0, 1). If the measurement is precise (small R), K → 1 and you trust the measurement; if the model is precise (small P⁻), K → 0 and you ignore the measurement.
@@ -108,12 +108,12 @@ A complementary filter is a Kalman filter with a fixed K. A real Kalman filter a
 An innovation y with variance S gives the normalized quantity y²/S. In ArduPilot, `XKF4.SV/SP/SH/SM` (velocity, position, height, compass) are the square root of the test ratio, that is, the ratio "innovation / largest allowed innovation" itself, where the allowance is set by the gates (`EK3_VEL_I_GATE`, `EK3_HGT_I_GATE`, `EK3_MAG_I_GATE`, as a percentage of σ): < 1 means the measurement is accepted, > 1 means it is **rejected**. A healthy flight shows values < 0.5. This protects against GPS and compass outliers: one bad sample will not break the estimate. But if measurements stay outside the gates, the filter "drifts off" on the model until it resets (a lane switch, a reset, an EKF failsafe).
 
 ### What is in the EKF3 state vector
-24 states: quaternion (4), NED velocity (3), NED position (3), gyro bias (3), accelerometer bias (3), earth magnetic field NED (3), body magnetic field (3), NE wind (2). Measurements: GPS position/velocity, baro, compass, airspeed, rangefinder, optical flow, external navigation, beacons, wheel encoders. Several **cores (lanes)**, one per IMU; the active one is chosen by the smallest error (`XKF4.PI`, `NKF`→`XKF`).
+24 states: quaternion (4), NED velocity (3), NED position (3), gyro bias (3), accelerometer bias (3), earth magnetic field NED (3), body magnetic field (3), NE wind (2). Measurements: GPS position/velocity, baro, compass, airspeed, rangefinder, optical flow, external navigation, beacons, wheel encoders. There are several **cores (lanes)**, one per IMU; the active one is chosen by the smallest error (`XKF4.PI`, `NKF`→`XKF`).
 
 {{diagram:estimation-sources|EKF3 inputs and outputs: what the filter takes from the sensors and what it gives to the control loops.}}
 
 ### Parameters worth touching
-`EK3_GPS_CHECK`, `EK3_*_M_NSE` (R per source), `EK3_*_I_GATE`, `EK3_ACC_P_NSE/GYRO_P_NSE` (Q), `EK3_SRCn_*` (sources). Everything else only after reading the code and the logs, not before.
+`EK3_GPS_CHECK`, `EK3_*_M_NSE` (R per source), `EK3_*_I_GATE`, `EK3_ACC_P_NSE/GYRO_P_NSE` (Q), `EK3_SRCn_*` (sources). Touch everything else only after reading the code and the logs, not before.
 
 {{diagram:chart-kalman-1d|A Kalman filter on a constant value: the first measurements move the estimate at once (K close to 1), then the gain falls, the estimate settles and the ±√P band narrows. Q = 0: the model is sure the value does not change.}}
 
@@ -129,15 +129,15 @@ An innovation y with variance S gives the normalized quantity y²/S. In ArduPilo
 > **Lab card**
 > - **Goal:** build a 1D altitude Kalman filter with bias estimation, show the effect of Q, R and gating on a synthetic signal and compare its innovations with EKF3 from an ArduPilot log
 > - **Equipment and software:** Python 3 with numpy (the `make` and `report` functions from the text), an ArduPilot log with `XKF4`, `XKF3`, `XKF2`
-> - **Input data:** none; `make` builds the synthetic signal (bias 0.2 m/s², baro noise 0.3 m, `seed=0`); for step 3 — your own ArduPilot log
-> - **Steps:** 1 — calculation: the [h, v, b] filter on synthetic data; 1b — twelve runs of the Q and R knobs; 2 — barometer outlier with and without gating; 3 — recorded data: comparison with the log
+> - **Input data:** none; `make` builds the synthetic signal (bias 0.2 m/s², baro noise 0.3 m, `seed=0`); for step 3, your own ArduPilot log
+> - **Steps:** 1 is calculation (the [h, v, b] filter on synthetic data); 1b is twelve runs of the Q and R knobs; 2 is a barometer outlier with and without gating; 3 is recorded data (comparison with the log)
 > - **Expected result:** the `report` numbers (bias, h RMS error, NIS); the step 1b table from your own run; an outlier plot with and without gating; `XKF4.SH`, `XKF3.IPD`, `XKF2.AZ` compared with your filter's innovation and bias
 > - **Pass criteria:** bias around 0.2, altitude RMS error clearly below 0.3 m, mean NIS around 1; the step 1b table matches the one given; outlier plotted with and without gating; in full in the self-check at the end
-> - **Typical errors:** NIS far from 1 on the baseline run — variance and σ mixed up (R = 0.3², not 0.3); bias does not converge to 0.2 — bias sign in the model differs from the generator; your filter diverges — the gate rejects everything after a systematic error
+> - **Typical errors:** NIS far from 1 on the baseline run means variance and σ were mixed up (R = 0.3², not 0.3); a bias that does not converge to 0.2 means the bias sign in the model differs from the generator's; if your filter diverges, the gate is rejecting everything after a systematic error
 > - **Safety:** no hardware, so no physical risk
 
 ### Step 1. A 1D altitude filter
-State: [h, v, b], altitude, vertical velocity, accelerometer bias. Model: h += v·dt, v += (a − b)·dt. Measurement: baro h_b with R = 0.3² m².
+State: [h, v, b], that is, altitude, vertical velocity and accelerometer bias. Model: h += v·dt, v += (a − b)·dt. Measurement: baro h_b with R = 0.3² m².
 
 ```python
 import numpy as np
@@ -210,7 +210,7 @@ On the quiet signal (`t, h_true, acc, baro = make()`), insert a +5 m jump into `
 ### Step 3. Connecting to the log
 Take an ArduPilot log: `XKF4.SH` (the normalized height innovation) and `XKF3.IPD` (the down position innovation) during takeoff and landing; `XKF2.AZ` is the accel Z bias estimate. Compare with what your filter did.
 
-Self-check: the lab is done when the filter on the synthetic signal gives the expected result (a bias of about 0.2, an RMS altitude error well below 0.3 m, a mean NIS of about 1), the outlier is plotted with and without the gate, the step 1b table for the twelve runs comes from your own run and matches the one above (RMS h error, mean and maximum error in the 20–30 s window, mean NIS, number of rejected measurements), and `XKF4.SH`, `XKF3.IPD` and `XKF2.AZ` from your own log are compared with the normalized innovation and bias of your filter.
+Self-check: the lab is done when the filter on the synthetic signal gives the expected result (a bias of about 0.2, an RMS altitude error well below 0.3 m, a mean NIS of about 1) and the outlier is plotted with and without the gate. In addition, the step 1b table for the twelve runs comes from your own run and matches the one above (RMS h error, mean and maximum error in the 20–30 s window, mean NIS, number of rejected measurements), and `XKF4.SH`, `XKF3.IPD` and `XKF2.AZ` from your own log are compared with the normalized innovation and bias of your filter.
 
 **Reference for the self-check.** The knobs in one line: Q (`q_acc`, `EK3_ACC_P_NSE` in the firmware) is how much you distrust the model, R (`r_baro`, `EK3_ALT_M_NSE` in the firmware) is how much you distrust the measurement. `q_acc` ×10 makes the estimate follow the baro noise more: on the quiet signal the RMS h error grows from 0.044 to 0.068 m, but the accelerometer error jump becomes barely noticeable (a mean error in the window of 0.04–0.07 m, NIS 0.95–0.97, within 1 ± 0.09). `q_acc` ×0.1 on the quiet signal gives an RMS even slightly below the baseline (0.039 m) and NIS around 1: the model is accurate, and the small Q gives no sign of itself. With the 0.5 m/s² jump the same small Q means lag: a mean error of 0.19 m against 0.15 m for the baseline and 0.04 m for ×10, a maximum of 0.56 m, a window NIS of 1.83, 1.7 times the 1.09 bound, and the gate rejected 34 measurements out of 1000. With the 1.0 m/s² jump the small-Q filter diverges: the last measurement is accepted at 22.5 s, after that the gate rejects everything, the estimate follows the accelerometer with the wrong bias, and the error is 7.9 m at second 25, 35 m at second 30 and over 600 m by the end of the flight; the bias estimate freezes at 0.41 instead of 1.2. The baseline survives the same jump (a maximum of 0.65 m, NIS 2.19: the filter is already dishonest, but measurements still get through), and ×10 does not notice it. `r_baro` ×10 tells the filter the baro is noisier than it is: the mean NIS falls far below 1 (0.10), the filter overestimates its uncertainty; with the jump it lags the most (0.39 and 0.77 m), while NIS stays below 1: an inflated R hides the model error, so NIS below 1 does not mean "all is well." With another seed the numbers shift: for the 0.5 jump on seeds 1–4 the whole-flight RMS is 0.074–0.079 m (baseline) and 0.105–0.117 m (×0.1), the window NIS 1.23–1.30 and 1.58–1.78; the order of the settings stays the same. The conclusion about Q: a small Q does harm exactly when the real model error is larger than the declared one; on a quiet segment you see it neither in the RMS nor in the NIS. A 1 s jump with the gate: normalized innovation > 3, measurements rejected, the estimate follows the accelerometer and does not jump by 5 m; a 10 s jump: the estimate eventually moves to the false +5 m. Common wrong results: NIS far from 1 already on the baseline run, which means variance and σ were mixed up (R = 0.3², not 0.3); the bias does not converge to 0.2, which means the sign of the bias in the model (v += (a − b)·dt) does not match the sign in the generator. In the log, `XKF4.SH` < 0.5 is a healthy flight, and > 1 means the height measurement was rejected by the gate.
 

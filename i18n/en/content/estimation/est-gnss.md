@@ -72,7 +72,7 @@ For an autopilot 5–10 Hz is enough, so an M10 at 5 Hz with two or three conste
 - **M8N** only if it is already installed: 5 Hz on two constellations, worse accuracy (2.5 m CEP without SBAS); it does not justify a new purchase.
 - **F9P** only for RTK or dual-antenna heading (`nav-rtk`); without corrections its dual frequency gives less than it costs.
 
-The antenna and its place on board are a separate rule (the "Antenna" subsection below). Checking the choice: after 5 minutes in the open, the satellite count, HDOP and `GPA.HAcc` in the log; the message rate from `GPS1_RATE_MS` and the actual intervals in the log.
+The antenna and its place on board are a separate rule (the "Antenna" subsection below). To check the choice, look at the satellite count, HDOP and `GPA.HAcc` in the log after 5 minutes in the open, and at the message rate from `GPS1_RATE_MS` against the actual intervals in the log.
 
 ### Antenna
 A 25×25 mm ceramic patch on a ground plane is the standard; helical antennas have circular polarization, handle multipath better and need no ground plane. The rule: antenna on top, on a mast, nothing metallic nearby, a ground plane ≥ 40 mm for a patch. An active antenna (with an amplifier) is for a long cable.
@@ -138,13 +138,13 @@ What this looks like in ArduCopter 4.7.2 SITL (practice step 2): with 5 satellit
 ## practice
 > **Lab card**
 > - **Goal:** solve position from pseudoranges and show how geometry drives DOP, reproduce the GPS pre-arm checks in SITL, measure position scatter at three places and justify the RTK decision
-> - **Equipment and software:** Python 3 with NumPy, ArduCopter 4.7.2 SITL and `examples/sitl-nav-labs/gnss_prearm.py` (pymavlink); for hardware — your vehicle with GPS, ArduPilot (`LOG_DISARMED = 1`, `GPS`, `GPA`, `XKF4` logs)
+> - **Equipment and software:** Python 3 with NumPy, ArduCopter 4.7.2 SITL and `examples/sitl-nav-labs/gnss_prearm.py` (pymavlink); for the hardware part, your vehicle with GPS and ArduPilot (`LOG_DISARMED = 1`, `GPS`, `GPA`, `XKF4` logs)
 > - **Input data:** none; the step 1 script builds the sky model, SITL runs follow the step 2 table (`./run_lab.sh`, README in the folder); the accuracy requirements of your task
-> - **Steps:** 1 — calculation: least squares and DOP for three skies; 2 — SITL: baseline and five modified runs; 3 — paper: is RTK needed; then hardware on the ground without props — 5 minutes each in a field, by a wall, under trees
+> - **Steps:** 1 is calculation (least squares and DOP for three skies); 2 is SITL (a baseline and five modified runs); 3 is paper work (deciding whether RTK is needed); then comes hardware on the ground without props, 5 minutes each in a field, by a wall and under trees
 > - **Expected result:** HDOP and the scatter of 2000 solutions; the six arming table rows; a table of NSats, HDOP, HAcc, SAcc (mean and worst) and median, p95, max scatter for three places; receiver settings in the passport; the RTK decision
 > - **Pass criteria:** HDOP 0.82 / 3.48 / 3.98 and the scatter matches HDOP·σ within 5 %; all six rows reproduced; in the open field HDOP around 1 or below, at least 12 satellites, one to two meters scatter; next to the wall p95 and max several times higher than in the field; in full in the self-check at the end
-> - **Typical errors:** HDOP 1.53 — PDOP computed; wall scatter 3 m — noise not multiplied by geometry; expecting "GPS numsats" while arming says "AHRS: waiting for home"; confusing the `GPS_HDOP_GOOD` threshold with the EKF3 threshold of 2.5
-> - **Safety:** everything on the ground without props; if a comparison flight is needed — nobody closer than 15 m (30 m for 7″ and larger) to the path, no closer than 10 m horizontally to the wall and trees, the first flight in AltHold, Loiter only at HDOP ≤ 1.4 and without "GPS glitch"
+> - **Typical errors:** HDOP 1.53 means PDOP was computed; a wall scatter of 3 m means the noise was not multiplied by the geometry; expecting "GPS numsats" while arming says "AHRS: waiting for home"; confusing the `GPS_HDOP_GOOD` threshold with the EKF3 threshold of 2.5
+> - **Safety:** everything on the ground without props; if a comparison flight is needed, keep nobody closer than 15 m (30 m for 7″ and larger) to the path, stay no closer than 10 m horizontally to the wall and trees, make the first flight in AltHold, and use Loiter only at HDOP ≤ 1.4 and without "GPS glitch"
 
 ### Step 1. Solving for position and DOP by hand
 The script builds a sky model of 10 satellites (azimuth and elevation), places them at a slant range of 22 000 km in a local ENU frame, adds a 1 ms clock error (300 km) and σ = 3 m noise to the pseudoranges, and solves for position by Gauss–Newton from a start 141 km from the truth. It then repeats for a "wall" (azimuths 90…270° blocked) and for four low satellites in the north, and checks HDOP·σ on 2000 solutions. Requires NumPy.
@@ -270,9 +270,9 @@ What you should get and what to record:
 - **Under trees:** the signal is attenuated, the fix is lost more often (`Status` drops), and `HAcc` in `GPA` grows.
 - **Settings:** record the actual values of the GNSS parameters for your ArduPilot version (in 4.6+ some receiver parameters have the `GPS1_` prefix, for example `GPS1_TYPE`; check against the table in the theory).
 
-Abort conditions and safety: everything on the ground without props; if the vehicle must fly for the comparison, nobody within 15 m (30 m for 7″ and larger) of the flight path, at least 10 m horizontally from the wall and the trees, and the first flight is in AltHold, and switch to Loiter only when HDOP ≤ 1.4 and there is no "GPS glitch".
+Abort conditions and safety: everything on the ground without props; if the vehicle must fly for the comparison, there must be nobody within 15 m (30 m for 7″ and larger) of the flight path, the vehicle stays at least 10 m horizontally from the wall and the trees, the first flight is in AltHold, and you switch to Loiter only when HDOP ≤ 1.4 and there is no "GPS glitch".
 
-Self-check: the lab is done when (calculation and SITL) the step 1 script gave HDOP 0.82 / 3.48 / 3.98 for the three skies and the spread of 2000 solutions matched HDOP·σ within 5%; in step 2 all six rows of the table were reproduced: 5 satellites and hAcc 6 m do not arm, with "waiting for home", 6 satellites and hAcc 4.5 m arm, and `GPS_HDOP_GOOD 110` gives "High GPS HDOP"; (hardware) HDOP, the satellite count and the position spread (median, p95 and max from the script) are recorded for three conditions, and in the open field they fall within the reference above: HDOP around 1 or lower, at least 12 satellites (20–30 is typical for a multi-constellation receiver, but the self-check threshold is 12), a stationary scatter of a meter or two; multipath is shown as a number: next to the wall p95 and max grew several times over relative to the field; the receiver settings are recorded in the passport; and the RTK decision follows from comparing the required accuracy with the measured spread: if ~2 m is enough for the task (waypoint flying, FPV), you do not need RTK; if you need centimeters (precision landing, surveying, dual-GPS heading), you do, and you have noted that it does not fix multipath or satellite loss.
+Self-check: the lab is done when all of the following hold. On the calculation and SITL path, the step 1 script gave HDOP 0.82 / 3.48 / 3.98 for the three skies and the spread of 2000 solutions matched HDOP·σ within 5%. In step 2 all six rows of the table were reproduced: 5 satellites and hAcc 6 m do not arm, with "waiting for home", 6 satellites and hAcc 4.5 m arm, and `GPS_HDOP_GOOD 110` gives "High GPS HDOP". On hardware, HDOP, the satellite count and the position spread (median, p95 and max from the script) are recorded for three conditions, and in the open field they fall within the reference above: HDOP around 1 or lower, at least 12 satellites (20–30 is typical for a multi-constellation receiver, but the self-check threshold is 12), a stationary scatter of a meter or two. Multipath is shown as a number: next to the wall p95 and max grew several times over relative to the field. The receiver settings are recorded in the passport. The RTK decision follows from comparing the required accuracy with the measured spread: if ~2 m is enough for the task (waypoint flying, FPV), you do not need RTK; if you need centimeters (precision landing, surveying, dual-GPS heading), you do, and you have noted that it does not fix multipath or satellite loss.
 
 **Reference for the self-check.**
 
@@ -329,7 +329,7 @@ Self-check: the lab is done when (calculation and SITL) the step 1 script gave H
 - I understand pseudorange, the fourth unknown (the clock), HDOP and why velocity is more accurate than position
 - I can compute DOP from the geometry and know that the horizontal error ≈ HDOP × UERE
 - I know the main error sources and their size
-- Antenna on a mast with a ground plane, away from interference
-- Rate, constellation and model settings checked; I know how many Hz my receiver gives on my constellation set
+- My antenna is on a mast with a ground plane, away from interference
+- I checked the rate, constellation and model settings, and I know how many Hz my receiver gives on my constellation set
 - I know the EKF3 thresholds (6 sats, HDOP 2.5, hAcc 5 m) and the Copter one (`GPS_HDOP_GOOD` 1.4) and what they look like at arming
 - I measured GPS quality in three conditions and saw multipath in the log

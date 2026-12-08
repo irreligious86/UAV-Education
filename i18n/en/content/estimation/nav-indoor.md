@@ -31,7 +31,7 @@ Indoors, under a bridge and in a hangar there is no GNSS, yet Loiter, Guided and
 
 ## theory
 ### What exactly we are replacing
-GNSS gives the EKF position, velocity, sometimes altitude and heading. Without it the inertial solution drifts by meters within seconds, so every one of these quantities has to come from somewhere else. Innovation gates and the "delayed time horizon" are covered in est-kalman, EKF health from `XKF4` in ap-ekf, and the signatures of a GNSS failure in nav-resilience; here only what is specific to flying without satellites.
+GNSS gives the EKF position, velocity, sometimes altitude and heading. Without it the inertial solution drifts by meters within seconds, so every one of these quantities has to come from somewhere else. Innovation gates and the "delayed time horizon" are covered in est-kalman, EKF health from `XKF4` in ap-ekf, and the signatures of a GNSS failure in nav-resilience; this module covers only what is specific to flying without satellites.
 
 | Source | What it gives the EKF | Accuracy / range | Heading | Where it breaks |
 |---|---|---|---|---|
@@ -110,15 +110,15 @@ If a `SENS_EN_*` parameter is missing in QGC, the driver is not in the board's b
 ## practice
 > **Lab card**
 > - **Goal:** run ArduCopter SITL on external navigation without GPS and show how the origin, source delay, a pose jump and swapped axes break position hold; on hardware set up optical flow with a rangefinder, UWB or mocap
-> - **Equipment and software:** ArduCopter Copter-4.6.3 SITL (ap-sitl), `examples/sitl-nav-labs/extnav_feed.py` and `analyze.py` (pymavlink, `MAVLINK20=1`); for hardware — flow with a rangefinder (example — Matek 3901-L0X), UWB or mocap, a net cage or tether
+> - **Equipment and software:** ArduCopter Copter-4.6.3 SITL (ap-sitl), `examples/sitl-nav-labs/extnav_feed.py` and `analyze.py` (pymavlink, `MAVLINK20=1`); for the hardware part, flow with a rangefinder (for example, a Matek 3901-L0X), UWB or mocap, and a net cage or tether
 > - **Input data:** none; the parameters on top of `copter.parm` and the launch commands are in the text and the README of `examples/sitl-nav-labs/` (with `indoor.parm`)
-> - **Steps:** 1–5 — SITL: arming without origin, baseline flight, delay sweep, source jump, swapped axes; then hardware: A — flow in a room (items 1–3 without props, 4 — flight), B — UWB or mocap
-> - **Expected result:** the arming failure and success; `XKF1` error to truth and `XKF4.SP`; a sweep table of Δτ, p95, max innovation and `SP`; two logs of the 2 m jump; on hardware — `OF.flowX` / `OF.bodyX` before and after `FLOW_FXSCALER`, the hand walk, a 60 s Loiter
-> - **Pass criteria:** baseline flight p95 ≤ 0.05 m and `XKF4.SP < 0.2`; a sweep of at least five points, at Δτ = 200 ms p95 around 0.5 m; on hardware a 3 m walk with error ≤ 0.3 m and Loiter drift ≤ 0.5 m, return within ±0.5 m after a 2 × 2 m square; UWB or mocap — section B criteria; in full in the self-check at the end
-> - **Typical errors:** `PreArm: AHRS: waiting for home` — origin not set; a diverging spiral with `XKF4.SP` 5–7 and a silent failsafe — ENU and NED axes swapped; oscillation with normal `SP` — delay larger than `VISO_DELAY_MS`; a lurch mid-hover — a jump without `reset_counter`
-> - **Safety:** calibration and hand walk with props off; first hover in AltHold, 30 s at 0.5–1.5 m, then Loiter at 1 m; UWB or mocap — tethered or in a net, mocap Stabilize → AltHold → Loiter → Guided; net cage with everyone outside, or nobody within 15 m (30 m for 7″+); finger on AltHold (mocap: Stabilize); drift > 1 m, wobbling or `EKF variance` — AltHold, land
+> - **Steps:** 1–5 are SITL (arming without origin, baseline flight, delay sweep, source jump, swapped axes); then comes hardware, with A for flow in a room (items 1–3 without props, item 4 in flight) and B for UWB or mocap
+> - **Expected result:** the arming failure and success; `XKF1` error to truth and `XKF4.SP`; a sweep table of Δτ, p95, max innovation and `SP`; two logs of the 2 m jump; on hardware, `OF.flowX` / `OF.bodyX` before and after `FLOW_FXSCALER`, the hand walk and a 60 s Loiter
+> - **Pass criteria:** baseline flight p95 ≤ 0.05 m and `XKF4.SP < 0.2`; a sweep of at least five points, at Δτ = 200 ms p95 around 0.5 m; on hardware a 3 m walk with error ≤ 0.3 m and Loiter drift ≤ 0.5 m, return within ±0.5 m after a 2 × 2 m square; for UWB or mocap, the section B criteria; in full in the self-check at the end
+> - **Typical errors:** `PreArm: AHRS: waiting for home` means the origin is not set; a diverging spiral with `XKF4.SP` 5–7 and a silent failsafe means the ENU and NED axes are swapped; oscillation with normal `SP` means the delay is larger than `VISO_DELAY_MS`; a lurch mid-hover means a jump without `reset_counter`
+> - **Safety:** calibration and hand walk with props off; first hover in AltHold, 30 s at 0.5–1.5 m, then Loiter at 1 m; UWB and mocap flights tethered or in a net, with mocap going Stabilize → AltHold → Loiter → Guided; net cage with everyone outside, or nobody within 15 m (30 m for 7″+); finger on AltHold (for mocap, on Stabilize); on drift > 1 m, wobbling or `EKF variance`, switch to AltHold and land
 
-The bench: ArduCopter from the Copter-4.6.3 tag (build: ap-sitl), launched directly, as its own instance `-I 1` (MAVLink on TCP 5770): `arducopter -w -S -I 1 --model + --speedup 1 --home -35.363261,149.165230,584,353 --defaults defaults.parm`. Parameters on top of `copter.parm`:
+The bench is ArduCopter from the Copter-4.6.3 tag (built as in ap-sitl), launched directly as its own instance `-I 1` (MAVLink on TCP 5770): `arducopter -w -S -I 1 --model + --speedup 1 --home -35.363261,149.165230,584,353 --defaults defaults.parm`. Parameters on top of `copter.parm`:
 
 The parameters and outputs below were captured on Copter-4.6.3; in 4.7.3 `ARMING_CHECK 1` is called `ARMING_SKIPCHK 0`, and in 4.6.3 the simulator GPS is disabled by `SIM_GPS_DISABLE 1` (the name `SIM_GPS1_ENABLE` is from 4.7; in the 4.6.3 run the `SIM_GPS1_ENABLE 0` line was ignored as unknown, and GPS was disabled through the driver: `GPS1_TYPE 0`).
 
@@ -243,9 +243,9 @@ The estimate is the truth mirrored about the diagonal, and any offset turns into
 Flow in SITL (`FLOW_TYPE = 10`, `RNGFND1_TYPE = 100`) is step 3 of the est-alt-sources module; compare its `XKF1` drift with this bench.
 
 ### Moving to real hardware
-**A. Flow + rangefinder in a room (at least 3 × 3 m, textured floor, light).** Example: a Matek 3901-L0X over MSP: `SERIALx_PROTOCOL = 32`, `FLOW_TYPE = 7`, `RNGFND1_TYPE = 32`, `RNGFND1_ORIENT = 25`; its rangefinder works up to 2 m, and for more height you need a separate lidar.
+**A. Flow + rangefinder in a room (at least 3 × 3 m, textured floor, light).** For example, a Matek 3901-L0X over MSP uses `SERIALx_PROTOCOL = 32`, `FLOW_TYPE = 7`, `RNGFND1_TYPE = 32`, `RNGFND1_ORIENT = 25`; its rangefinder works up to 2 m, and for more height you need a separate lidar.
 1. **Props off.** `LOG_DISARMED = 1`. In the GCS, `opt_m_x`, `opt_m_y`, `opt_qua` are nonzero; the rangefinder on the floor shows `RNGFND1_GNDCLR` ± 0.1 m (before 4.7, `RNGFND1_GNDCLEAR`, in cm), and held at 1 m it shows 1.0 ± 0.05 m.
-2. **Scale calibration, props off.** Vehicle at eye level, roll ±15° back and forth within a second, 5–10 times; the same in pitch. In the log, `OF.flowX` against `OF.bodyX` and `IMU.GyrX`: the shapes match, and the scale is equalized with `FLOW_FXSCALER = (body/flow − 1) · 1000`. An inverted sign or no correlation means `FLOW_ORIENT_YAW` is wrong or the sensor does not face down.
+2. **Scale calibration, props off.** Hold the vehicle at eye level and roll it ±15° back and forth within a second, 5–10 times; do the same in pitch. In the log, plot `OF.flowX` against `OF.bodyX` and `IMU.GyrX`: the shapes match, and the scale is equalized with `FLOW_FXSCALER = (body/flow − 1) · 1000`. An inverted sign or no correlation means `FLOW_ORIENT_YAW` is wrong or the sensor does not face down.
 3. **Hand walk, props off.** `EK3_SRC1_VELXY = 5`, `POSXY = 0`, `POSZ = 1`, `YAW = 1`, origin set from the GCS. Carry the vehicle at 1 m height in a straight line for 3 m and back: on the map it should move 3 ± 0.3 m the same way and come back within ±0.3 m.
 4. **Props go on only here.** The first hover is in AltHold with `EK3_SRC1_VELXY = 0`: 30 s at 0.5–1.5 m; in the log `XKF5.rng` follows the height, and `OF.bodyX/Y` repeat the gyro. Then `VELXY = 5`, take off in Loiter to 1 m, finger on the AltHold switch, free space all around (a netted cage with everyone outside the net, or nobody within 15 m (30 m for 7″ and larger)): on bad flow the vehicle reaches maximum tilt without warning. Abort on: drift over 1 m, wobbling, any `EKF variance`.
 
@@ -255,7 +255,7 @@ Acceptance: Loiter for 60 s at 1 m without sticks, drift no more than 0.5 m; `XK
 - UWB (4 anchors, a tag on UART): on the ground, within a minute the position jumps to `BCN_LATITUDE/LONGITUDE` and stays within ±0.3 m; `BCN.D0…D3` agree with a tape measure to 0.2 m at four points of the area; a hand walk around the perimeter reproduces the shape on the map; `XKF4.SP < 0.5`. Flight: tethered or in a net with everyone outside it, AltHold → Loiter at 1–1.5 m, finger on the AltHold switch, hold within ±0.5 m. Abort: switch to AltHold and land on a drift over 1 m, wobbling or any `EKF variance`.
 - Mocap: the pose reaches the flight controller at ≥ 30 Hz with no gaps longer than 100 ms (`VISP` in the log, `LOG_DISARMED = 1`); the hand axis check from trap 1 has passed; `VISO_DELAY_MS` is tuned, `|XKF3.IPN/IPE| < 0.1 m` during jerks; covering the markers with a hand for 2 s gives `VisOdom: not healthy`, not a frozen pose; recalibrating the volume increments `reset_counter`. The first flight is tethered or in a net, Stabilize → AltHold → Loiter → Guided, with the Stabilize switch under your finger. Acceptance: a 60 s hover within ±5 cm of the point according to the mocap data.
 
-Self-check: the lab is done when (SITL): the `AHRS: waiting for home` failure is reproduced, and arming in Loiter succeeds after `SET_GPS_GLOBAL_ORIGIN` without skipping checks (`ARMING_SKIPCHK = 0`; in the 4.6.3 run, `ARMING_CHECK = 1`); the baseline flight gave an `XKF1` error against the truth with p95 ≤ 0.05 m and `XKF4.SP < 0.2`; you built a sweep table of at least five points with Δτ, p95, max innovation and `SP`, and its rows land close to the step 3 table (a compensated 250 / 250 is indistinguishable from 50 / 50, and at Δτ = 200 ms p95 is about 0.5 m), you named the Δτ at which `SP > 1` appears (in the module's run, only at 550 ms) and wrote down why control breaks first (compare with the step 3 conclusion: the 5σ gate, about 1.5 m wide, lets through a lag of tens of centimeters); you have both logs of the 2 m jump: without `reset_counter`, rejection (`SP > 1` for about 1.7 s) and a lurch of the vehicle; with `reset_counter`, the estimate moved in one step and `SP` stayed near zero. (Hardware, if you have it): a table of `OF.flowX` / `OF.bodyX` before and after `FLOW_FXSCALER`; a log of the 3 m hand walk with an error ≤ 0.3 m; a 60 s Loiter on flow with drift ≤ 0.5 m; for UWB or mocap, the criteria of section B are met.
+Self-check: the lab is done when the following hold. In SITL, the `AHRS: waiting for home` failure is reproduced, and arming in Loiter succeeds after `SET_GPS_GLOBAL_ORIGIN` without skipping checks (`ARMING_SKIPCHK = 0`; in the 4.6.3 run, `ARMING_CHECK = 1`). The baseline flight gave an `XKF1` error against the truth with p95 ≤ 0.05 m and `XKF4.SP < 0.2`. You built a sweep table of at least five points with Δτ, p95, max innovation and `SP`, and its rows land close to the step 3 table (a compensated 250 / 250 is indistinguishable from 50 / 50, and at Δτ = 200 ms p95 is about 0.5 m). You named the Δτ at which `SP > 1` appears (in the module's run, only at 550 ms) and wrote down why control breaks first (compare with the step 3 conclusion: the 5σ gate, about 1.5 m wide, lets through a lag of tens of centimeters). You have both logs of the 2 m jump: without `reset_counter`, rejection (`SP > 1` for about 1.7 s) and a lurch of the vehicle; with `reset_counter`, the estimate moved in one step and `SP` stayed near zero. On hardware, if you have it, you have a table of `OF.flowX` / `OF.bodyX` before and after `FLOW_FXSCALER`, a log of the 3 m hand walk with an error ≤ 0.3 m and a 60 s Loiter on flow with drift ≤ 0.5 m; for UWB or mocap, the criteria of section B are met.
 
 ## diagnostics
 - **Symptom:** `PreArm: AHRS: waiting for home` with the source working
@@ -286,13 +286,13 @@ Self-check: the lab is done when (SITL): the `AHRS: waiting for home` failure is
   - What to do: anchors above head height and at different heights; `EK3_SRC1_POSZ = 1`; keep the flying area inside the anchor rectangle.
 
 ## checklist
-- An `EK3_SRC1_*` table for my source; heading not from the compass if there is an alternative
-- Axes checked by hand: forward, right, up, rotation
-- The full delay measured and written into `VISO_DELAY_MS` (≤ 250 ms), then a reboot
+- I have an `EK3_SRC1_*` table for my source; heading does not come from the compass if there is an alternative
+- I checked the axes by hand: forward, right, up, rotation
+- I measured the full delay and wrote it into `VISO_DELAY_MS` (≤ 250 ms), then rebooted
 - The origin is set automatically when the bridge starts
 - The bridge stops sending when tracking is lost and increments `reset_counter` on a jump
 - `LOG_DISARMED = 1` on the bench; `VISP`, `XKF3`, `XKF4.SP` reviewed before the props go on
-- A switch to a mode without position (AltHold / Stabilize) under my finger
+- A switch to a mode without position (AltHold / Stabilize) is under my finger
 
 ## references
 - ArduPilot source — EKF source selection, EK3_SRCx values (`libraries/AP_NavEKF/AP_NavEKF_Source.cpp`, Copter-4.6.3) | https://github.com/ArduPilot/ardupilot/blob/Copter-4.6.3/libraries/AP_NavEKF/AP_NavEKF_Source.cpp | primary | A

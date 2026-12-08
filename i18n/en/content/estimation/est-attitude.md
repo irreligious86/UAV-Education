@@ -31,7 +31,7 @@ source_hash: ea359d4b1929
 ## theory
 ### Representing attitude
 - **Euler angles** (roll φ, pitch θ, yaw ψ) are convenient for humans. The problem: at θ = ±90° roll and yaw merge (**gimbal lock**), and the equations for the angle rates divide by cos θ. For freestyle with loops that is unacceptable. So attitude is stored and integrated as a quaternion (or a matrix), and Euler angles are derived from it: for the OSD and the log (`ATT.Roll/Pitch/Yaw`), and in Betaflight also for the Angle/Horizon controller (`attitude.raw` in `pid.c`); ArduPilot and PX4 control attitude from the quaternion.
-- **Rotation matrix (DCM)**: 3×3, its columns are the vehicle axes in the earth frame. No singularities, but 9 numbers with 6 constraints; it needs re-orthonormalization after integration.
+- **Rotation matrix (DCM)**: a 3×3 matrix whose columns are the vehicle axes in the earth frame. It has no singularities, but uses 9 numbers with 6 constraints and needs re-orthonormalization after integration.
 - **Quaternion** q = (w, x, y, z), |q| = 1: 4 numbers, one constraint, no singularities, cheap multiplication. The standard in Betaflight, INAV, PX4 (`vehicle_attitude.q`) and EKF3 (states 0–3).
 
 Quaternion to Euler (for output):
@@ -118,18 +118,18 @@ Gravity carries no heading information: without a compass or GPS course, yaw dri
 ## practice
 > **Lab card**
 > - **Goal:** on an IMU model with known truth compare five attitude estimators and explain their errors with formulas, then run your own filter on a real flight recording
-> - **Equipment and software:** Python 3 (`att_lab.py`, standard library only), numpy for the log; for hardware — your vehicle, ArduPilot (`IMU`, `ATT` logs) or Betaflight 2025.12 (`imuQuaternion`, gyro + acc)
-> - **Input data:** none; the step 1 script builds a 120 s flight at 250 Hz with bias (0.5, −0.3, 0.2) °/s; for hardware — your own IMU recording
-> - **Steps:** 1–2 — calculation: model and run; 3 — hand check against the formulas; 4 — experiments with `cases`; then hardware: a 2–3 minute flight recording in Angle/Stabilize, your filter on it, kp and ki, yaw drift
-> - **Expected result:** the `att_lab.py` output; four hand-computed numbers; an RMS table of the experiments; on the recording — your filter's roll/pitch against `ATT.Roll/Pitch`, RMS difference, gyro Z drift per minute
-> - **Pass criteria:** output matches to the hundredths, hand checks give 2.33°, 1.17°, 22.2° and 1.155 g, 11.7°; with `BIAS = [0.0, 0.0, 0.0]` the hover error is below 0.5°; hardware — RMS difference from `ATT.Roll`/`ATT.Pitch` a few degrees, no systematic drift, yaw drift matches bias × 60 s within 30 %; in full in the self-check at the end
-> - **Typical errors:** roll or pitch mirrored or off by tens of degrees — gyro in °/s instead of rad/s or accelerometer missing the minus sign; "gyro only" does not drift — bias not added; filter with Ki runs off by tens of degrees — integrator windup
-> - **Safety:** props off on every step except the flight recording; flight in Angle/Stabilize, hover at 2–5 m, nobody closer than 15 m (30 m for 7″ and larger), land on drift or oscillation; if the Angle horizon is off by more than 5° on the ground — calibrate the accelerometer first
+> - **Equipment and software:** Python 3 (`att_lab.py`, standard library only), numpy for the log; for the hardware part, your vehicle with ArduPilot (`IMU`, `ATT` logs) or Betaflight 2025.12 (`imuQuaternion`, gyro + acc)
+> - **Input data:** none; the step 1 script builds a 120 s flight at 250 Hz with bias (0.5, −0.3, 0.2) °/s; for the hardware part, your own IMU recording
+> - **Steps:** 1–2 are calculation (model and run); 3 is a hand check against the formulas; 4 is experiments with `cases`; then comes the hardware part (a 2–3 minute flight recording in Angle/Stabilize, your filter on it, kp and ki, yaw drift)
+> - **Expected result:** the `att_lab.py` output; four hand-computed numbers; an RMS table of the experiments; on the recording, your filter's roll/pitch against `ATT.Roll/Pitch`, the RMS difference and the gyro Z drift per minute
+> - **Pass criteria:** output matches to the hundredths, hand checks give 2.33°, 1.17°, 22.2° and 1.155 g, 11.7°; with `BIAS = [0.0, 0.0, 0.0]` the hover error is below 0.5°; on hardware, the RMS difference from `ATT.Roll`/`ATT.Pitch` is a few degrees with no systematic drift, and yaw drift matches bias × 60 s within 30 %; in full in the self-check at the end
+> - **Typical errors:** roll or pitch mirrored or off by tens of degrees means the gyro is in °/s instead of rad/s or the accelerometer is missing the minus sign; "gyro only" not drifting means the bias was not added; a filter with Ki running off by tens of degrees means integrator windup
+> - **Safety:** props off on every step except the flight recording; flight in Angle/Stabilize, hover at 2–5 m, nobody closer than 15 m (30 m for 7″ and larger), land on drift or oscillation; if the Angle horizon is off by more than 5° on the ground, calibrate the accelerometer first
 
 The main path is a calculation without hardware: a Python IMU model with a known true attitude, in which every mechanism from the theory is visible. Then the same filter runs on your own recording.
 
 ### Step 1. Sensor model and five estimators
-The script simulates 120 s of flight at 250 Hz: hover 0–20 s, smooth tilts of ±20°/±15° (20–60 s), 4 m/s² acceleration bursts (60–80 s), a coordinated turn banked 30° at 15 m/s (80–100 s), then hover again. Gyro: truth + bias (0.5, −0.3, 0.2) °/s + noise of 0.005 °/s/√Hz. Accelerometer: specific force + 2 m/s² vibration at 117 Hz from second 5 + noise; before the estimators, a 25 Hz PT2, like `acc_lpf_hz` in Betaflight. The error is the angle between the true and estimated "down," that is, the tilt error without heading. Only the Python 3 standard library.
+The script simulates 120 s of flight at 250 Hz: hover 0–20 s, smooth tilts of ±20°/±15° (20–60 s), 4 m/s² acceleration bursts (60–80 s), a coordinated turn banked 30° at 15 m/s (80–100 s), then hover again. Gyro: truth + bias (0.5, −0.3, 0.2) °/s + noise of 0.005 °/s/√Hz. Accelerometer: specific force + 2 m/s² vibration at 117 Hz from second 5 + noise; before the estimators, a 25 Hz PT2, like `acc_lpf_hz` in Betaflight. The error is the angle between the true and estimated "down," that is, the tilt error without heading. The script uses only the Python 3 standard library.
 
 ```python
 # att_lab.py — attitude estimation lab: simulated IMU, five estimators, numbers.
@@ -300,7 +300,7 @@ if __name__ == "__main__":
 ```
 
 ### Step 2. Run it and read the result
-`python3 att_lab.py` (3 s on an ordinary laptop; the seed is fixed, so the numbers reproduce to the last digit). The actual output:
+Run `python3 att_lab.py` (3 s on an ordinary laptop; the seed is fixed, so the numbers reproduce to the last digit). The actual output:
 
 ```text
 gimbal lock: Euler-rate factor 1/cos(theta) = 60 deg: 2.0, 80 deg: 5.8, 85 deg: 11.5, 89 deg: 57.3
@@ -382,7 +382,7 @@ Run it on your recording; plot roll/pitch against `ATT.Roll/Pitch` (ArduPilot) o
 
 Hardware criteria: in hover and smooth tilts the RMS difference from `ATT.Roll`/`ATT.Pitch` is a few degrees, with no systematic drift; the drift of the gyro Z integral over a minute matches bias × 60 s within 30% (both thresholds are course guidelines). Stop the experiment if in Angle the OSD horizon differs from the real one by more than 5° on the ground (a course guideline); calibrate the accelerometer first (`est-sensors`).
 
-Self-check: the lab is done when (calculation path) `att_lab.py` produced output matching the one above to the hundredths, and the four hand checks in step 3 agree with it: 2.33°, 1.17° (against 1.18), 22.2° and 1.155 g, 11.7°; in the step 4 experiment with `BIAS = [0.0, 0.0, 0.0]` the Mahony hover error dropped below 0.5°; (hardware) the RMS difference between your filter and `ATT` is a few degrees in hover and smooth tilts, and the yaw drift over a minute matched bias × 60 s within 30%.
+Self-check: the lab is done when the following hold. On the calculation path, `att_lab.py` produced output matching the one above to the hundredths, and the four hand checks in step 3 agree with it: 2.33°, 1.17° (against 1.18), 22.2° and 1.155 g, 11.7°. In the step 4 experiment with `BIAS = [0.0, 0.0, 0.0]` the Mahony hover error dropped below 0.5°. On hardware, the RMS difference between your filter and `ATT` is a few degrees in hover and smooth tilts, and the yaw drift over a minute matched bias × 60 s within 30%.
 
 **Reference for the self-check.** The key output numbers: Mahony as in Betaflight, 1.95/2.33° in hover and 4.02/5.18° in the turn; without the magnitude gate, 15.54/18.78° in the turn; Ki = 0.02 finds the bias [0.489, −0.296, 0.006] against the true [0.5, −0.3, 0.2], so Z is unobservable; the kp sweep minimum with the gate is Kp 0.25–0.5 (2.84 and 2.48°). Common wrong results: roll or pitch mirrors the truth or diverges by tens of degrees at once, which means the gyro was fed in °/s instead of rad/s or the accelerometer lacks the minus sign (FRD, −g at rest); "gyro only" does not drift, which means the bias was not added or was overwritten; Mahony without Ki gives 0° in hover instead of 2.33°, which means BIAS is zeroed, and then it is not a mistake but the step 4 experiment.
 

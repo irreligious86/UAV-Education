@@ -76,16 +76,16 @@ Methods of creating interference, countering specific jamming systems, and circu
 ## practice
 > **Lab card**
 > - **Goal:** capture in SITL the fingerprints of GPS loss, noise, a position jump and a compass fault, set the firmware reaction for your flying site and draw up a frequency plan for the site
-> - **Equipment and software:** ArduPilot SITL (or PX4), a GCS, `XKF1`, `XKF4`, `GPS`, `MSG` logs; for step 3 — your vehicle
+> - **Equipment and software:** ArduPilot SITL (or PX4), a GCS, `XKF1`, `XKF4`, `GPS`, `MSG` logs; for step 3, your vehicle
 > - **Input data:** none; the scenario parameters (`SIM_GPS1_ENABLE`, `SIM_GPS1_NOISE`, `SIM_GPS1_GLTCH_X`, `SIM_MAG1_OFS_X`) are in the text of step 1
-> - **Steps:** 1–2 — SITL: degradation fingerprints in Loiter at 20 m, reaction setup and repeat; 3 — field: a log at a poor-GPS site and AltHold/Stabilize flight at 3–5 m; 4 — paper: frequency plan
+> - **Steps:** 1–2 are SITL (degradation fingerprints in Loiter at 20 m, reaction setup and a repeat); 3 is field work (a log at a poor-GPS site and AltHold/Stabilize flight at 3–5 m); 4 is paper work (a frequency plan)
 > - **Expected result:** a "scenario → signs → firmware reaction → time to reaction" table; the chosen `FS_EKF_ACTION` and `EK3_SRC*` with the flying site; a NSats/HDOP/innovation log; a frequency table of participants
 > - **Pass criteria:** for three scenarios the log signs match the theory fingerprints, the reaction and its time are recorded in seconds; `FS_EKF_ACTION` and sources justified by the flying site; in full in the self-check at the end
-> - **Typical errors:** nothing happens on "GPS loss" — before 4.7 the parameter is `SIM_GPS_DISABLE`; no reaction to the EKF failsafe — `FS_EKF_ACTION = 0` or the mode does not need position; vehicle lurched on GPS loss — the action does not fit the scenario
-> - **Safety:** fly no closer than 10 m horizontally to the canopy or building, nobody closer than 15 m (30 m for 7″ and larger) to the path, land manually on drift; Loiter-to-AltHold switching — first in SITL, then at HDOP ≤ 1.4, never in Loiter under a canopy
+> - **Typical errors:** nothing happens on "GPS loss" (before 4.7 the parameter is `SIM_GPS_DISABLE`); no reaction to the EKF failsafe means `FS_EKF_ACTION = 0` or the mode does not need position; a lurch on GPS loss means the action does not fit the scenario
+> - **Safety:** fly no closer than 10 m horizontally to the canopy or building, nobody closer than 15 m (30 m for 7″ and larger) to the path, land manually on drift; practice Loiter-to-AltHold switching first in SITL, then at HDOP ≤ 1.4, never in Loiter under a canopy
 
 ### Step 1. Signatures in SITL
-ArduPilot SITL, Loiter at 20 m:
+Run ArduPilot SITL in Loiter at 20 m:
 - **GPS loss**: `SIM_GPS1_ENABLE = 0` (before 4.7, `SIM_GPS_DISABLE = 1`) for 30 s → what the vehicle does, when the EKF failsafe fires, how `XKF4.SP`, `XKF1.PN/PE` and the `MSG` messages behave.
 - **GNSS altitude noise**: `SIM_GPS1_NOISE` (before 4.7, `SIM_GPS_NOISE`) = 5 m: in the simulator this is only a slow sinusoid on the GPS altitude (amplitude 5 m, period about 12.6 s), and the horizontal position is not noisy → `GPS.Alt` swings, and Loiter does not drift horizontally; the EKF height changes only if it comes from GPS (`EK3_SRC1_POSZ = 3`).
 - **A position jump (glitch)**: `SIM_GPS1_GLTCH_X` (before 4.7, `SIM_GPS_GLITCH_X`) = 0.0005° (~55 m) → rejection by the gate; when the disagreement exceeds `EK3_GLITCH_RAD` (25 m by default) the EKF resets the position to GPS.
@@ -93,15 +93,15 @@ ArduPilot SITL, Loiter at 20 m:
 Record a table: scenario → signs → firmware response → time to the response.
 
 ### Step 2. Set up the response
-`FS_EKF_ACTION`, `FS_EKF_THRESH`, `EK3_SRC1_YAW = 3`, `EK3_SRC2_*` with flow (if you have it), `GPS_AUTO_SWITCH`. Repeat the scenarios and compare the behavior. In PX4: `COM_POS_LOW_ACT` with the `COM_POS_LOW_EPH` threshold, `EKF2_GPS_CHECK` (before 1.17, also `COM_POSCTL_NAVL`).
+Set `FS_EKF_ACTION`, `FS_EKF_THRESH`, `EK3_SRC1_YAW = 3`, `EK3_SRC2_*` with flow (if you have it) and `GPS_AUTO_SWITCH`. Repeat the scenarios and compare the behavior. In PX4: `COM_POS_LOW_ACT` with the `COM_POS_LOW_EPH` threshold, `EKF2_GPS_CHECK` (before 1.17, also `COM_POSCTL_NAVL`).
 
 ### Step 3. Field check (civilian)
-At a site where GPS is known to be poor (under a canopy, next to a building): on the ground, log NSats/HDOP/innovations; in flight, AltHold/Stabilize at 3–5 m, at least 10 m horizontally from the canopy or the building, nobody within 15 m (30 m for 7″ and larger) of the flight path, and watch the EKF status in the GCS; abort: land by hand if the vehicle drifts with centered sticks. Practice the manual switch from Loiter to AltHold on an EKF message first in SITL, then in open sky with HDOP ≤ 1.4 (`est-gnss`), never in Loiter under the canopy.
+At a site where GPS is known to be poor (under a canopy, next to a building): on the ground, log NSats/HDOP/innovations; in flight, fly AltHold/Stabilize at 3–5 m, at least 10 m horizontally from the canopy or the building, nobody within 15 m (30 m for 7″ and larger) of the flight path, and watch the EKF status in the GCS; abort: land by hand if the vehicle drifts with centered sticks. Practice the manual switch from Loiter to AltHold on an EKF message first in SITL, then in open sky with HDOP ≤ 1.4 (`est-gnss`), never in Loiter under the canopy.
 
 ### Step 4. The site frequency plan
-A table of participants: RC band, video channel, power, telemetry. Check the link budget for your power.
+Make a table of participants: RC band, video channel, power, telemetry. Check the link budget for your power.
 
-Self-check: the lab is done when, for three SITL degradation scenarios, the table holds the log signs matching the signatures in the theory table, the firmware response and the time to it in seconds, and the chosen `FS_EKF_ACTION` and `EK3_SRC*` sources are recorded together with the flying site they follow from (over a field, AltHold and a manual landing; over people, Land).
+Self-check: the lab is done when, for three SITL degradation scenarios, the table holds the log signs matching the signatures in the theory table, the firmware response and the time to it in seconds. The chosen `FS_EKF_ACTION` and `EK3_SRC*` sources must also be recorded together with the flying site they follow from (over a field, AltHold and a manual landing; over people, Land).
 
 **Reference for the self-check.**
 

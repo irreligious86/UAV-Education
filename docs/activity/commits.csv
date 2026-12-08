@@ -1,4 +1,6 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-08T15:13:38+00:00,c8512340,fix,electronics,Hourly image: el-battery-packs render (LiPo and Li-Ion 4S2P),1,0,8,0,0,0,0,el-battery-packs
+2026-12-08T14:15:32+00:00,d1c0d643,i18n,,"Light English pass, px4 batch 2: section closed",0,0,0,0,0,0,0,
 2026-12-08T14:12:59+00:00,16b8e93e,fix,link,Hourly image: link-telemetry-radios render (ground and air radios),1,0,8,0,0,0,0,link-telemetry-radios
 2026-12-08T13:14:53+00:00,de8e7236,i18n,,"Light English pass, px4 batch 1: seven lessons",0,0,0,0,0,0,0,
 2026-12-08T13:13:22+00:00,77b40a7c,fix,link,Hourly image: link-edgetx render (handheld radio),1,0,8,0,0,0,0,link-edgetx

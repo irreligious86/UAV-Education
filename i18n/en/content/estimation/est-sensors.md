@@ -27,7 +27,7 @@ An autopilot knows only what its sensors tell it, and each of them lies in its o
 
 ## theory
 ### MEMS gyroscope
-A vibrating proof mass inside the chip; when the package rotates, the Coriolis force deflects it perpendicularly, and a capacitive sensor measures the deflection, which is proportional to the angular rate. The output is three angular rates in °/s (or rad/s), with a typical range of ±2000 °/s (ICM42688: up to ±2000, 16 bits → 0.061 °/s per LSB).
+A vibrating proof mass sits inside the chip; when the package rotates, the Coriolis force deflects it perpendicularly, and a capacitive sensor measures the deflection, which is proportional to the angular rate. The output is three angular rates in °/s (or rad/s), with a typical range of ±2000 °/s (ICM42688: up to ±2000, 16 bits → 0.061 °/s per LSB).
 
 Errors:
 - **Bias** b, the output at zero rotation: several °/s "out of the box"; after zero calibration on the ground (ArduPilot at power-on (`INS_GYR_CAL = 1`, Start-up only), Betaflight at power-on) what remains is a **residual bias** of 0.01–0.1 °/s (bias instability proper is a few °/h; the rest is temperature and turn-on repeatability) that wanders with time and temperature. When you integrate ω to get an angle, a 0.05 °/s bias gives 3° per minute; that is why you cannot get the angle from the gyro alone.
@@ -37,7 +37,7 @@ Errors:
 - **g-sensitivity**: linear acceleration (vibration!) changes the output, one more way vibration corrupts the estimate.
 
 ### MEMS accelerometer
-A proof mass on a spring; it measures **specific force**: at rest it reads +1 g up (the support reaction), in free fall 0. Hence the key fact: an accelerometer does not measure the acceleration of motion separately from gravity; in steady hover it sees ~1 g along the vehicle's "up," and in a coordinated turn also along "up" (which is why the bank angle from the accelerometer is wrong in a turn).
+It is a proof mass on a spring that measures **specific force**: at rest it reads +1 g up (the support reaction), in free fall 0. Hence the key fact: an accelerometer does not measure the acceleration of motion separately from gravity; in steady hover it sees ~1 g along the vehicle's "up," and in a coordinated turn also along "up" (which is why the bank angle from the accelerometer is wrong in a turn).
 
 Errors: bias (tens of mg, that is a 1–3° horizon error without calibration), scale (1–2%), axis misalignment, temperature drift, **clipping** (saturation at ±16 g from impacts and vibration, `VIBE.Clip` in ArduPilot), and vibration aliasing into the passband.
 
@@ -72,7 +72,7 @@ How to check that the calibration worked:
 - INAV: all `magzero_*` at zero and `maggain_*` = 1024 means there is no calibration or it failed.
 
 ### Barometer (briefly; more in the altitude module)
-Pressure → altitude via the standard atmosphere; errors: temperature drift, airflow from the props, weather (a drift of 1–3 m in half an hour), solar heating. Good MEMS baros resolve ~10 cm, with ~0.5 m of noise unfiltered.
+Pressure is converted to altitude via the standard atmosphere. Errors: temperature drift, airflow from the props, weather (a drift of 1–3 m in half an hour), solar heating. Good MEMS baros resolve ~10 cm, with ~0.5 m of noise unfiltered.
 
 ### What the firmware does with raw data
 ArduPilot: `INS_GYRO_FILTER`/`INS_ACCEL_FILTER` (a 20 Hz LPF for the accel by default), notches, then EKF3 estimates the gyro and accelerometer biases **in flight** (EKF states: `XKF1.GX/GY/GZ` is the gyro bias, `XKF2.AX/AY/AZ` the accel bias). Betaflight: filters and the complementary attitude filter (the Attitude module).
@@ -92,27 +92,27 @@ ArduPilot: `INS_GYRO_FILTER`/`INS_ACCEL_FILTER` (a 20 Hz LPF for the accel by de
 > - **Goal:** measure gyro noise, bias and temperature drift, calibrate the accelerometer, find the compass hard iron from the log and record an IMU passport
 > - **Equipment and software:** your flight controller with IMU and compass; ArduPilot (`LOG_DISARMED = 1`, Mission Planner / QGC) or Betaflight (blackbox), a spirit level
 > - **Input data:** none; ground logs are taken in steps 1, 2 and 4
-> - **Steps:** 1–2 — bench: 60 s logs at rest, cold board and after 10 minutes of warm-up; 3 — bench: accelerometer calibration; 4 — outdoors away from metal: a 360° level rotation and compass calibration
+> - **Steps:** 1–2 are bench work (60 s logs at rest, with a cold board and after 10 minutes of warm-up); 3 is bench work (accelerometer calibration); 4 is outdoors away from metal (a 360° level rotation and compass calibration)
 > - **Expected result:** an IMU passport: gyro bias (mean) and std (standard deviation, i.e. the noise) on three axes, mean shift after warm-up, level after calibration, the MagX–MagY circle center and `COMPASS_OFS_*`, |B| magnitude while rotating
 > - **Pass criteria:** |bias| < 0.1 °/s and std 0.05–0.3 °/s on each axis; shift after warm-up no more than 0.2 °/s; level ≤ 0.5° and 90 ± 1° on the side; |B| constant within ±5 %; in full in the self-check at the end
-> - **Typical errors:** bias of several °/s — zero calibration at power-up failed; level error 1–3° — the level was not on the frame; an ellipse instead of a circle and |B| varying more than ±5 % — soft iron or current interference
-> - **Safety:** all logs are taken on the ground and the motors are not started; no rotating parts — no physical risk
+> - **Typical errors:** a bias of several °/s means the zero calibration at power-up failed; a level error of 1–3° means the level was not on the frame; an ellipse instead of a circle with |B| varying by more than ±5 % means soft iron or current interference
+> - **Safety:** all logs are taken on the ground and the motors are not started; there are no rotating parts and no physical risk
 
 ### Step 1. Gyro noise and bias at rest
-Log 60 s on the ground without motors (ArduPilot: `LOG_DISARMED = 1`, `IMU`; Betaflight: blackbox with `blackbox_mode = ALWAYS` or on a switch). For the three axes: the mean (the bias after zero calibration) and the std (the noise). Expected: |bias| < 0.1 °/s, std 0.05–0.3 °/s at 1 kHz.
+Log 60 s on the ground without motors (ArduPilot: `LOG_DISARMED = 1`, `IMU`; Betaflight: blackbox with `blackbox_mode = ALWAYS` or on a switch). For each of the three axes, find the mean (the bias after zero calibration) and the std (the noise). Expected: |bias| < 0.1 °/s, std 0.05–0.3 °/s at 1 kHz.
 
 ### Step 2. Temperature drift
-The same log right after powering a cold board and after 10 minutes of warm-up: the shift of the mean. If it is > 0.2 °/s, enable or check temperature calibration or heating.
+Take the same log right after powering a cold board and again after 10 minutes of warm-up, and compare the means. If it is > 0.2 °/s, enable or check temperature calibration or heating.
 
 ### Step 3. Accelerometer calibration
-6-position through Mission Planner / QGC (ArduPilot), or level + calibration in Betaflight. Check: level (a spirit level on the frame!) gives `AHRS` roll/pitch ≤ 0.5°; on its side, 90 ± 1°.
+Do the 6-position calibration in Mission Planner / QGC (ArduPilot), or level + calibration in Betaflight. Check: level (a spirit level on the frame!) gives `AHRS` roll/pitch ≤ 0.5°; on its side, 90 ± 1°.
 
 ### Step 4. Compass: hard iron
 Before calibration: record `MAG.MagX/Y/Z` during a slow 360° rotation while level → a circle on the MagX–MagY plot; the center of the circle is the hard-iron offset. After calibration `COMPASS_OFS_*` should roughly match the center you found. Record the field magnitude |B|: it should be constant ±5% at any orientation.
 
-Self-check: the lab is done when the IMU passport records, within the expected values: gyro |bias| < 0.1 °/s and std 0.05–0.3 °/s on each axis, a mean shift after warm-up of no more than 0.2 °/s, a horizon after accelerometer calibration of ≤ 0.5° and 90 ± 1° on the side, the center of the MagX–MagY circle roughly matching `COMPASS_OFS_*`, and a field magnitude |B| constant within ±5% during rotation.
+Self-check: the lab is done when the IMU passport records the following values and they fall within the expected ranges. The gyro shows |bias| < 0.1 °/s and std 0.05–0.3 °/s on each axis, and the mean shift after warm-up is no more than 0.2 °/s. After accelerometer calibration the horizon is ≤ 0.5°, and 90 ± 1° on the side. The center of the MagX–MagY circle roughly matches `COMPASS_OFS_*`, and the field magnitude |B| stays constant within ±5% during rotation.
 
-**Reference for the self-check.** Before calibration the MagX–MagY circle is shifted from the origin; that is the hard iron; after calibration its center is near zero. Common wrong results: a gyro bias of several °/s is the "out of the box" value, meaning the zero calibration at power-on did not happen; a 1–3° horizon error means the accelerometer bias is not calibrated or the level was not resting on the frame; an ellipse instead of a circle with |B| wandering by more than ±5% is soft iron or current interference, which an offset alone does not fix; a mean shift after warm-up above 0.2 °/s is temperature drift (0.005–0.05 °/s per °C over a 20 °C warm-up), and you need temperature calibration or heating.
+**Reference for the self-check.** Before calibration the MagX–MagY circle is shifted from the origin: that shift is the hard iron. After calibration its center is near zero. Common wrong results: a gyro bias of several °/s is the "out of the box" value, meaning the zero calibration at power-on did not happen; a 1–3° horizon error means the accelerometer bias is not calibrated or the level was not resting on the frame; an ellipse instead of a circle with |B| wandering by more than ±5% is soft iron or current interference, which an offset alone does not fix; a mean shift after warm-up above 0.2 °/s is temperature drift (0.005–0.05 °/s per °C over a 20 °C warm-up), and you need temperature calibration or heating.
 
 ## diagnostics
 - **Symptom:** the OSD horizon is tilted at rest

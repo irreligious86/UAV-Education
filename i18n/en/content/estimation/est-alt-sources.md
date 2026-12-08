@@ -86,20 +86,20 @@ A "flow + lidar" board over MSP: one UART with the MSP function, `rangefinder_ha
 > - **Goal:** compare baro and rangefinder from the log, set up EKF3 sources for flight without GPS and record hold drift in SITL and on a real vehicle
 > - **Equipment and software:** ArduPilot SITL (`--add-param-file`), a vehicle with baro, rangefinder (`RNGFND1_*`) and optical flow, a GCS; a net or tether for step 4
 > - **Input data:** none; the SITL no-GPS parameter set (`SIM_GPS1_ENABLE = 0`, `FLOW_TYPE = 10`, `RNGFND1_TYPE = 100`, `EK3_SRC1_*`) is in the text of step 3
-> - **Steps:** 1–2 — field: baro log on the ground and a 2 m hover, AltHold at 1–5 m with the rangefinder; 3 — SITL without GPS; 4 — stand/flight: Loiter without GPS over a textured floor at 1–1.5 m
+> - **Steps:** 1–2 are field work (a baro log on the ground and a 2 m hover, AltHold at 1–5 m with the rangefinder); 3 is SITL without GPS; 4 is a stand or flight test (Loiter without GPS over a textured floor at 1–1.5 m)
 > - **Expected result:** `BARO.Alt` warm-up drift and propwash against `RFND.Dist`; `RFND.Dist` behavior over grass; `XKF1.PN/PE` drift over 60 s with `SRC1_POSZ = 2` and `SRC1_POSZ = 1`; the `EK3_SRC1_*` set
 > - **Pass criteria:** the rangefinder at rest reads `RNGFND1_GNDCLR`; no-GPS drift recorded as a number over 60 s for both `SRC1_POSZ`; every `EK3_SRC1_*` matches the scenario table row; in full in the self-check at the end
-> - **Typical errors:** "PreArm: Need Position Estimate" — neither GPS nor flow (`FLOW_TYPE`, `EK3_SRC1_VELXY = 5`); position drifts — no rangefinder height or a textureless floor; `RFND.Dist` jumps over grass — that is terrain, not a sensor fault
-> - **Safety:** hovers and AltHold — nobody closer than 15 m (30 m for 7″ and larger), land on drift or altitude swinging more than 1 m; step 4 — an observer, a net or tether, a finger on the AltHold switch
+> - **Typical errors:** "PreArm: Need Position Estimate" means there is neither GPS nor flow (`FLOW_TYPE`, `EK3_SRC1_VELXY = 5`); position drift means there is no rangefinder height or the floor has no texture; `RFND.Dist` jumping over grass is terrain, not a sensor fault
+> - **Safety:** for hovers and AltHold, nobody closer than 15 m (30 m for 7″ and larger), land on drift or altitude swinging more than 1 m; for step 4, an observer, a net or tether, and a finger on the AltHold switch
 
 ### Step 1. Baro
-Log 10 minutes on the ground after power-on: `BARO.Alt` shows the warm-up drift. Then hover at 2 m over a flat pad, nobody within 15 m (30 m for 7″ and larger) (abort: land if the vehicle drifts with centered sticks or its height pumps by more than 1 m): `BARO.Alt` against `RFND.Dist`, to see the prop-wash effect on takeoff.
+Log 10 minutes on the ground after power-on: `BARO.Alt` shows the warm-up drift. Then hover at 2 m over a flat pad, nobody within 15 m (30 m for 7″ and larger) (abort: land if the vehicle drifts with centered sticks or its height pumps by more than 1 m), and compare `BARO.Alt` with `RFND.Dist` to see the prop-wash effect on takeoff.
 
 ### Step 2. Rangefinder
 Connect it, set `RNGFND1_*`, and check that the GCS shows `RNGFND1_GNDCLR` while landed. Fly in AltHold at 1–5 m over grass, nobody within 15 m (30 m for 7″ and larger); abort: land if the height jumps or the vehicle climbs or sinks with the throttle centered. Is `RFND.Dist` smooth, without spikes over grass? Write it down.
 
 ### Step 3. SITL without GPS
-ArduPilot SITL `--add-param-file` with: `SIM_GPS1_ENABLE = 0` (before 4.7, `SIM_GPS_DISABLE = 1`), `FLOW_TYPE = 10` (SITL), `RNGFND1_TYPE = 100` (SITL), `EK3_SRC1_POSXY = 0`, `EK3_SRC1_VELXY = 5`, `EK3_SRC1_POSZ = 2`, `EK3_SRC1_YAW = 1`. Take off in Loiter, hold position for 60 s, then move with the sticks: record the position drift (`XKF1.PN/PE`). Repeat with `SRC1_POSZ = 1` to see the altitude difference.
+Run ArduPilot SITL with `--add-param-file` and these parameters: `SIM_GPS1_ENABLE = 0` (before 4.7, `SIM_GPS_DISABLE = 1`), `FLOW_TYPE = 10` (SITL), `RNGFND1_TYPE = 100` (SITL), `EK3_SRC1_POSXY = 0`, `EK3_SRC1_VELXY = 5`, `EK3_SRC1_POSZ = 2`, `EK3_SRC1_YAW = 1`. Take off in Loiter, hold position for 60 s, then move with the sticks: record the position drift (`XKF1.PN/PE`). Repeat with `SRC1_POSZ = 1` to see the altitude difference.
 
 ### Step 4. Bench/flight
 With a real flow sensor and rangefinder: hold in Loiter without GPS over a textured floor at 1–1.5 m, with a spotter and a net or tether; everyone outside the net, or nobody within 15 m (30 m for 7″ and larger); the pilot keeps a finger on the AltHold switch; abort: switch to AltHold and land on a drift over 1 m, wobbling or an EKF variance message (as in `nav-indoor`).
