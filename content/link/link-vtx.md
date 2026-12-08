@@ -6,6 +6,14 @@ readingTime: 20 мин
 firmware: Betaflight 2025.12 (сверено с 2025.12.5)
 status: published
 added: 2026-11-07
+image:
+  src: link-vtx.webp
+  kind: render
+  alt: "Плата видеопередатчика с ребристым радиатором, кнопкой и индикатором канала, кабель MMCX до разъёма SMA и короткая круговая антенна"
+  caption: "Видеопередатчик: радиатор, кнопка канала, индикатор band/channel и антенна на пигтейле"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/link-vtx.js
 tags:
   - VTX
   - vtxtable

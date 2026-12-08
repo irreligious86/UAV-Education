@@ -98,6 +98,41 @@ def build(src: pathlib.Path, crop: float = 0.61, lo: float = 65.0, hi: float = 9
     return Image.fromarray(out, mode="RGBA")
 
 
+def crop_resize(im: Image.Image, crop: float, width: int) -> Image.Image:
+    w, h = im.size
+    want_h = int(round(w * crop))
+    if want_h < h:
+        top = (h - want_h) // 2
+        im = im.crop((0, top, w, top + want_h))
+    elif want_h > h:
+        want_w = int(round(h / crop))
+        left = max(0, (w - want_w) // 2)
+        im = im.crop((left, 0, left + min(want_w, w), h))
+    return im.resize((width, int(round(width * im.size[1] / im.size[0]))), Image.LANCZOS)
+
+
+def build_duo(src: pathlib.Path, sil: pathlib.Path, crop: float = 0.42, width: int = WIDTH,
+              levels: int = 32, gamma: float = 1.35) -> Image.Image:
+    """A render with its silhouette pass: alpha is the object's outline, grey is its shading.
+
+    The page paints the outline in a dark tone of the section hue and the shading in a light one (`mask-mode:
+    luminance` in `.lesson-hero__art--duo`), so the picture is a duotone with real shadows and highlights, and it
+    reads the same way on a light theme as on a dark one: a light-on-dark mask alone came out as a negative on a
+    light page (Alex, 8 December: more detail, depth of tone, volume, and right in every colour scheme).
+    """
+    lum = np.asarray(crop_resize(Image.open(src).convert("L"), crop, width), dtype=np.float32) / 255.0
+    a = np.asarray(crop_resize(Image.open(sil).convert("L"), crop, width), dtype=np.float32) / 255.0
+    inside = lum[a > 0.5]
+    top = float(np.percentile(inside, 99.5)) if inside.size else 1.0
+    tone = np.clip(lum / max(top, 1e-6), 0.0, 1.0) ** gamma
+    tone = np.round(tone * (levels - 1)) / (levels - 1)
+    out = np.zeros(a.shape + (4,), dtype=np.uint8)
+    out[..., :3] = (tone * 255).round().astype(np.uint8)[..., None]
+    out[..., 3] = (a * 255).round().astype(np.uint8)
+    out[a < 1 / 255, :3] = 0                                     # nothing hidden under transparent pixels
+    return Image.fromarray(out, mode="RGBA")
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("src", type=pathlib.Path)
@@ -112,10 +147,16 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--render", type=float, default=0.0,
                     help="for a tools/img/render3d render (lit objects on black): how strongly brightness becomes "
                          "alpha, e.g. 0.75; leave 0 for photographs")
+    ap.add_argument("--silhouette", type=pathlib.Path, default=None,
+                    help="the .sil.png pass of a render: build a duotone (alpha = outline, grey = shading) instead "
+                         "of an alpha-only mask")
     a = ap.parse_args(argv[1:])
-    img = build(a.src, a.crop, a.lo, a.hi, levels=a.levels, shade=a.shade, gamma=a.gamma, render=a.render)
+    if a.silhouette:
+        img = build_duo(a.src, a.silhouette, a.crop)
+    else:
+        img = build(a.src, a.crop, a.lo, a.hi, levels=a.levels, shade=a.shade, gamma=a.gamma, render=a.render)
     a.dst.parent.mkdir(parents=True, exist_ok=True)
-    img.save(a.dst, "WEBP", quality=a.quality, method=6)
+    img.save(a.dst, "WEBP", quality=(86 if a.silhouette else a.quality), method=6, alpha_quality=100)
     kb = a.dst.stat().st_size / 1024
     print(f"{a.dst}: {img.size[0]}x{img.size[1]}, {kb:.0f} KB")
     if kb > 160:

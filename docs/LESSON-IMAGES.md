@@ -62,14 +62,19 @@ Course renders (`kind: render`, CC BY-NC-SA 4.0, source = the scene file in `too
 | Lesson | Picture | Scene |
 |---|---|---|
 | rf-antennas | lollipop, patch and dipole antennas | `rf-antennas.js` |
+| link-vtx | video transmitter with heatsink, pigtail and antenna | `link-vtx.js` |
 
 ## Making a render (no photograph, no network)
 
 1. `cd tools/img/render3d && npm install` once (three.js; `node_modules/` is ignored).
 2. Write `scenes/<lesson>.js` exporting `build(THREE, aspect) → { scene, camera, exposure }`: light materials on a
    black background, no ground plane (it would leak into the alpha), a warm key light with shadows and a cool rim.
-3. `node render.js scenes/<lesson>.js /tmp/x.png 2400 1000`, then
-   `python3 tools/img/make_hero_mask.py /tmp/x.png assets/img/lessons/<lesson>.webp --crop 0.42 --render 0.7 --shade 0`.
+3. `node render.js scenes/<lesson>.js /tmp/x.png 2400 1000` (it also writes the silhouette pass `/tmp/x.sil.png`),
+   then `python3 tools/img/make_hero_mask.py /tmp/x.png assets/img/lessons/<lesson>.webp --crop 0.42 --silhouette
+   /tmp/x.sil.png`. The result is a duotone: alpha is the outline, grey is the shading; the page paints the outline
+   in a deep tone of the section hue and the shading in a light one (`.lesson-hero__art--duo`), so it reads the same
+   on light and dark themes. Detail comes from the scene: rounded edges (`RoundedBoxGeometry` from
+   `three/addons/`), small parts, and `env` in the scene's return value for a room reflection map on metal.
 4. Front matter as for a photograph, with `kind: render`, `license: CC BY-NC-SA 4.0` and `source_url` at the scene
    file on GitHub; check the header in a dark and a light theme.
 

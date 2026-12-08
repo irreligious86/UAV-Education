@@ -910,6 +910,22 @@ html[data-auth="guest"] body.nb-panel-open { margin-right: 0; }
     color-mix(in oklab, var(--gc-accent-hud) 72%, var(--gc-ink)) 112%);
   /* contain, not cover: the whole object has to be readable, and a full-width band would crop it to a stripe */
   -webkit-mask: var(--hero) center / contain no-repeat; mask: var(--hero) center / contain no-repeat; }
+/* A course render is a duotone, not a line mask: its alpha is the object's outline and its grey is the shading.
+   The outline is painted in a deep tone of the section hue, the shading in a light one through `mask-mode:
+   luminance`, so shadows stay dark and highlights light whatever the page colour; a light-on-dark alpha mask
+   alone read as a negative on a light theme (Alex, 2026-12-08). Without mask-mode support the light layer falls
+   back to the outline and the picture is a flat silhouette, still in place. */
+.lesson-hero__art--duo { position: relative; background: none; -webkit-mask: none; mask: none; }
+.lesson-hero__art--duo::before, .lesson-hero__art--duo::after { content: ""; position: absolute; inset: 0;
+  -webkit-mask: var(--hero) center / contain no-repeat; mask: var(--hero) center / contain no-repeat; }
+.lesson-hero__art--duo::before { background: color-mix(in oklab, var(--sec, var(--gc-accent-hud)) 30%, #06080a); }
+.lesson-hero__art--duo::after { background: linear-gradient(168deg,
+    color-mix(in oklab, var(--sec, var(--gc-accent-hud)) 34%, #fff) 0%,
+    color-mix(in oklab, var(--sec, var(--gc-accent-hud)) 46%, #fff) 70%,
+    color-mix(in oklab, var(--gc-accent-hud) 46%, #fff) 110%);
+  -webkit-mask-mode: luminance; mask-mode: luminance; }
+/* a render has its own shading down to the bench: the fade only softens the last strip, or a light page washes it out */
+.lesson-hero__art--duo ~ .lesson-hero__fade { background: linear-gradient(to bottom, transparent 82%, var(--gc-surface-100) 100%); }
 .lesson-hero__grid, .lesson-hero__fade { position: absolute; left: 0; right: 0; top: 0; bottom: 0; pointer-events: none; }
 .lesson-hero__grid { opacity: 0.3;
   background-image: repeating-linear-gradient(to right, var(--gc-line) 0 1px, transparent 1px 56px),

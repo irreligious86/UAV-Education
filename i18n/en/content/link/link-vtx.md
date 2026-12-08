@@ -6,6 +6,14 @@ readingTime: 20 min
 firmware: Betaflight 2025.12 (checked against 2025.12.5)
 status: published
 added: 2026-11-07
+image:
+  src: link-vtx.webp
+  kind: render
+  alt: "A video transmitter board with a finned heatsink, a channel button and a channel display, an MMCX pigtail to an SMA bulkhead and a stubby circular antenna"
+  caption: "A video transmitter: heatsink, channel button, band/channel display and an antenna on a pigtail"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/link-vtx.js
 tags:
   - VTX
   - vtxtable
@@ -14,7 +22,7 @@ related:
   - bf-modes-osd
 next: []
 source: content/link/link-vtx.md
-source_hash: 60fe204c6228
+source_hash: a752b27fa4ec
 ---
 
 ## summary

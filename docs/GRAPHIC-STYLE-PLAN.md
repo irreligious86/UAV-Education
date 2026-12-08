@@ -59,15 +59,15 @@ page only.
 Alex's rule: «ежечасно автозапуск разработки, параллельно ещё ежечасно по одной картинке». Every hourly run makes
 one lesson image besides its queue step, without his desktop. Since the container cannot reach Wikimedia, the image
 is a **course render**: a small three.js scene of the lesson's object (`tools/img/render3d/scenes/<lesson>.js`),
-rendered headless (`node tools/img/render3d/render.js scenes/<lesson>.js out.png 2400 1000`) and masked in
-brightness mode (`make_hero_mask.py --render 0.7 --shade 0`). The scene is the course's own work, so the image is
+rendered headless (`node tools/img/render3d/render.js scenes/<lesson>.js out.png 2400 1000`) and turned into a
+duotone with its silhouette pass (`make_hero_mask.py --silhouette`, `docs/LESSON-IMAGES.md`). The scene is the course's own work, so the image is
 CC BY-NC-SA 4.0 like the course and the G1 conflict does not arise; front matter carries `kind: render` and a
 `source_url` pointing at the scene file, and the «(i)» credit reads "course render".
 
 Order (one per hour; a lesson that already has an image is skipped):
 
 1. `rf-antennas` — done 8 Dec, approved by Alex 8 Dec
-2. `link-vtx` — VTX board with antenna and heatsink
+2. `link-vtx` — done 8 Dec (duotone, more detail: Alex asked for depth of tone, volume and realism), waiting for approval; `rf-antennas` re-rendered as a duotone too
 3. `link-elrs` — ELRS receiver and TX module
 4. `link-digital-video` — digital air unit and camera
 5. `link-edgetx` — handheld radio (generic shape, no brand)
