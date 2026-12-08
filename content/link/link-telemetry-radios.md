@@ -6,6 +6,14 @@ readingTime: 30 мин
 firmware: ArduPilot 4.5+ · PX4 1.18 (параметры сверены с v1.18.0) · SiK 2.x
 status: published
 added: 2026-11-08
+image:
+  src: link-telemetry-radios.webp
+  kind: render
+  alt: "Пара телеметрийных модемов: наземный с USB-кабелем и бортовой с шестипроводным кабелем к полётному контроллеру, у каждого корпус с рёбрами, два светодиода и антенна на SMA"
+  caption: "Наземный и бортовой модемы телеметрии: USB к компьютеру, шесть проводов к полётному контроллеру"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/link-telemetry-radios.js
 tags:
   - телеметрия
   - SiK

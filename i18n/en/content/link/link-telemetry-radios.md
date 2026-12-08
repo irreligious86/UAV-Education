@@ -6,6 +6,14 @@ readingTime: 30 min
 firmware: ArduPilot 4.5+ (checked against 4.7.3) · PX4 1.18 (parameters checked against v1.18.0) · SiK 2.x
 status: published
 added: 2026-11-08
+image:
+  src: link-telemetry-radios.webp
+  kind: render
+  alt: "A pair of telemetry radios: the ground unit with a USB cable and the air unit with a six-wire lead to the flight controller, each in a finned case with two LEDs and an antenna on SMA"
+  caption: "Ground and air telemetry radios: USB to the computer, six wires to the flight controller"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/link-telemetry-radios.js
 tags:
   - telemetry
   - SiK
@@ -19,7 +27,7 @@ related:
 next:
   - mav-routing
 source: content/link/link-telemetry-radios.md
-source_hash: b560f3b8fe1c
+source_hash: 9d7f4fe1bcfa
 ---
 
 ## summary

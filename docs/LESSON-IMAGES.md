@@ -66,6 +66,7 @@ Course renders (`kind: render`, CC BY-NC-SA 4.0, source = the scene file in `too
 | link-elrs | ELRS transmitter module and receiver | `link-elrs.js` |
 | link-digital-video | digital air unit, antennas and camera | `link-digital-video.js` |
 | link-edgetx | handheld radio transmitter | `link-edgetx.js` |
+| link-telemetry-radios | ground and air telemetry radios | `link-telemetry-radios.js` |
 
 ## Making a render (no photograph, no network)
 
