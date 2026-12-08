@@ -66,7 +66,7 @@ CC BY-NC-SA 4.0 like the course and the G1 conflict does not arise; front matter
 
 Order (one per hour; a lesson that already has an image is skipped):
 
-1. `rf-antennas` — done 8 Dec, waiting for approval
+1. `rf-antennas` — done 8 Dec, approved by Alex 8 Dec
 2. `link-vtx` — VTX board with antenna and heatsink
 3. `link-elrs` — ELRS receiver and TX module
 4. `link-digital-video` — digital air unit and camera
