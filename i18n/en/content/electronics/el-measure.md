@@ -6,6 +6,14 @@ readingTime: 50 min
 firmware: Betaflight 2025.12.5 · ArduPilot 4.7 (checked against 4.7.3) · PX4 1.18 (parameters checked against v1.18.0) · INAV 9.1.0 (sensor calibration checked against the source)
 status: published
 added: 2026-11-08
+image:
+  src: el-measure.webp
+  kind: render
+  alt: "A multimeter with a rotary switch and a reading of 5.03 on its display, two probes touching the test pads at the output of a small power board with a regulator and capacitors"
+  caption: "Measuring a power rail: the multimeter probes on the regulator's output"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/el-measure.js
 tags:
   - measurements
   - oscilloscope
@@ -22,7 +30,7 @@ related:
 next:
   - el-emi
 source: content/electronics/el-measure.md
-source_hash: 916609599f4f
+source_hash: 554877490b8b
 ---
 
 ## summary

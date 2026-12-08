@@ -6,6 +6,14 @@ readingTime: 50 мин
 firmware: Betaflight 2025.12.5 · ArduPilot 4.7 (сверено с 4.7.3) · PX4 1.18 (параметры сверены с v1.18.0) · INAV 9.1.0 (калибровка датчиков — сверено по исходникам)
 status: published
 added: 2026-11-08
+image:
+  src: el-measure.webp
+  kind: render
+  alt: "Мультиметр с поворотным переключателем и показанием 5.03 на экране, два щупа касаются контактных площадок на выходе маленькой платы питания со стабилизатором и конденсаторами"
+  caption: "Замер шины питания: щупы мультиметра на выходе стабилизатора"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/el-measure.js
 tags:
   - измерения
   - осциллограф

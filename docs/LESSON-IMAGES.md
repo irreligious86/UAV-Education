@@ -69,6 +69,7 @@ Course renders (`kind: render`, CC BY-NC-SA 4.0, source = the scene file in `too
 | link-telemetry-radios | ground and air telemetry radios | `link-telemetry-radios.js` |
 | el-battery-packs | LiPo and Li-Ion 4S2P packs | `el-battery-packs.js` |
 | el-wiring | connectors, tinned wire and soldering iron | `el-wiring.js` |
+| el-measure | multimeter probes on a power board | `el-measure.js` |
 
 ## Making a render (no photograph, no network)
 
