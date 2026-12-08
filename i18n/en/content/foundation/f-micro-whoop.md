@@ -205,7 +205,7 @@ Why train on a whoop in particular. The cost of a mistake is a bent prop. Six ce
 > - **Expected result:** drops and board voltages at 3.5 and 10 A; flight time for 5 A; three errors with what the pilot will see; for hardware, entries in the aircraft log next to the criteria
 > - **Pass criteria:** hand calculation = script to 0.01 V; for 5 A, 2.9 min; notch 667 Hz instead of 500 Hz; thresholds 7.00 and 6.60 V with 2.17 V in the OSD; WARNING only at 3.29 V; on hardware, cell resistance written down, RPM ≈ KV × voltage, no battery alarm on a fresh cell, an alarm before landing; in full in the self-check at the end
 > - **Typical errors:** `motor_pwm_protocol = DSHOT300` or `vbat_max_cell_voltage = 440` listed as errors; `motor_poles` corrected to 14 instead of 12; connector drop half the script's means the second contact was forgotten
-> - **Safety:** no hardware for the calculation; on hardware: props off until the last item, cells on a non-flammable surface, supervised, never swollen; motors spinning for over 3 s after radio off means disconnect the battery; fly indoors, no people or animals, Angle, 30 s hover at 0.5–1 m; on oscillation, drift toward a wall or a person, or hair on a shaft, disarm with ARM
+> - **Safety:** no hardware for the calculation; on hardware: props off until the last item, cells on a non-flammable surface, supervised, never swollen; if the motors spin for over 3 s after the radio is switched off, disconnect the battery; fly indoors, no people or animals, Angle, 30 s hover at 0.5–1 m; on oscillation, drift toward a wall or a person, or hair on a shaft, disarm with ARM
 
 No hardware is needed. All the numbers are calculated with the formulas from the theory. The check script was run, and its output is given in step 2.
 

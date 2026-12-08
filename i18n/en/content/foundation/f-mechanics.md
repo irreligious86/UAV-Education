@@ -18,7 +18,7 @@ related:
 next:
   - f-aero-props
 source: content/foundation/f-mechanics.md
-source_hash: 48e45f06cbd8
+source_hash: 3e27813b2b0b
 ---
 
 ## summary
@@ -28,12 +28,12 @@ source_hash: 48e45f06cbd8
 ### Forces: Newton's second law for a drone
 The forces acting on the aircraft are: the weight m·g downward, the total thrust T along the aircraft's axis (perpendicular to the prop plane), and air drag D against the velocity. Equation of motion: **m·a = T + m·g + D** (as vectors). Four modes:
 
-**1. Hover.** a = 0, thrust is vertical: **T = m·g**. For 1.4 kg: T = 1.4 × 9.81 = 13.7 N = 1400 gf. Per motor that is 350 gf. This is the very “hover throttle” you see in the log.
+**1. Hover.** a = 0, thrust is vertical: **T = m·g**. For 1.4 kg: T = 1.4 × 9.81 = 13.7 N = 1400 gf. Per motor that is 350 gf. This is the thrust behind the “hover throttle” you see in the log.
 
 **2. Climb.** To accelerate upward with acceleration a: T = m·(g + a) + D. Accelerating to 3 m/s in 1 s → a = 3 m/s² → T = 1.4 × 12.8 = 17.9 N (1830 gf, +30% over hover). A steady 3 m/s climb: a = 0, you only need to compensate drag, and at that speed D is small (~20 gf with the same C_d = 1.1 and A = 0.03 m² for a 7"), T ≈ m·g + D ≈ 1410–1420 gf. Conclusion: what costs a lot is *acceleration*, not climb rate. But a propeller in an ascending flow works worse (V₀ in the thrust formula grows), and the real throttle in a climb is higher than this estimate gives.
 
 **3. Bank (or pitch) while holding altitude.** The aircraft is tilted by an angle φ, and the thrust tilts with it. The vertical component must equal the weight: T·cos φ = m·g → **T = m·g / cos φ**. The horizontal component accelerates it: m·a = T·sin φ → **a = g·tan φ**.
-- φ = 30°: T = 1.155·m·g (+15.5% throttle), a = 5.7 m/s².
+- φ = 30°: T = 1.155·m·g (+15.5% thrust), a = 5.7 m/s².
 - φ = 45°: T = 1.41·m·g, a = 9.8 m/s² (1 g).
 - φ = 60°: T = 2·m·g, and a T/W of 2:1 is no longer enough to hold altitude.
 This is why in Angle mode with a 60° tilt limit a drone with T/W 2:1 sinks in sharp maneuvers, and why Betaflight/INAV/ArduPilot have throttle compensation by tilt angle (e.g. `thr_corr_value` (Betaflight), `throttle_tilt_comp_str` (INAV), `ATC_ANGLE_BOOST` (ArduPilot) in different forms).
@@ -42,11 +42,11 @@ This is why in Angle mode with a 60° tilt limit a drone with T/W 2:1 sinks in s
 
 | Firmware | Parameter, default | What it does | Starting point |
 |---|---|---|---|
-| Betaflight 2025.12.5 | `thr_corr_value` 0 (off), range 0–150; `thr_corr_angle` 800 (tenths of a degree, 1–900) | only in Angle and Horizon while armed: adds to the throttle command (scale 0–1000, 1 = 0.1 % of travel) `thr_corr_value` × the sine of the tilt relative to `thr_corr_angle` (`flight/imu.c`); the addition does not depend on throttle, and per the code at `thr_corr_angle` it is about 0.6 × `thr_corr_value` | the comment in `fc/core.c`: “40 for FPV” at an angle of 45.0°, which is clearly too little: at a hover throttle of 40 % a 30° bank needs about +4 % of travel, and 40 gives 1.6 %; closer is about 100 with `thr_corr_angle` 450 (course estimate: 100 × 0.41 ≈ 41 units = 4.1 %) |
+| Betaflight 2025.12.5 | `thr_corr_value` 0 (off), range 0–150; `thr_corr_angle` 800 (tenths of a degree, 1–900) | only in Angle and Horizon while armed: adds to the throttle command (scale 0–1000, 1 = 0.1 % of travel) `thr_corr_value` × the sine of the tilt relative to `thr_corr_angle` (`flight/imu.c`); the addition does not depend on throttle, and per the code at `thr_corr_angle` it is about 0.6 × `thr_corr_value` | the comment in `fc/core.c`: “40 for FPV” at an angle of 45.0°, which is clearly too little: at a hover throttle of 40 % a 30° bank needs about +4 % of travel, and 40 gives 1.6 %; a better value is about 100 with `thr_corr_angle` 450 (course estimate: 100 × 0.41 ≈ 41 units = 4.1 %) |
 | INAV 9.1.0 | `throttle_tilt_comp_str` 0 (off), 0–100 % | in Angle and Horizon the throttle above idle is multiplied by 1 + (1/cos φ − 1) × str/100, cos φ is limited to 0.6 (about 53°) (`fc/fc_core.c`); in navigation modes the firmware enables 100 % by itself | course estimate: 50, because str 100 multiplies throttle, not thrust, and the nonlinearity of thrust makes it overcompensate: at a hover throttle of 40 % and a 30° bank you need about 44 % throttle (curve 0.65, `f-physics`), str 100 gives 46 %, str 50 gives 43 % |
 | ArduPilot 4.7 | `ATC_ANGLE_BOOST` 1 (on) | throttle × 1/cos of the **current** body tilt (`_thrust_angle_rad` from `thrust_vector_rotation_angles()`, `AC_AttitudeControl.cpp`), cos is limited from below to 0.1; above about 84° (cos of the tilt below 0.1) the addition is faded to zero at 90° (`inverted_factor`, `AC_AttitudeControl_Multi.cpp`); in Stabilize and in altitude-holding modes, not in Acro (the `apply_angle_boost` argument of `set_throttle_out()` in `ArduCopter/mode_stabilize.cpp` and `mode_acro.cpp`) | leave the default |
 
-Course rule: on an Acro 5" do not touch it (it has no effect); in Angle for a beginner, on a cinewhoop and for filming in Angle, enable it from the starting value; on ArduPilot leave it at 1. Check: in Angle, with a 30° bank and the throttle stick held still, the altitude in the log (baro or GPS) or against an object of known height holds; if the aircraft sinks, raise the value (in Betaflight the addition is small: 40 at a 30° bank with `thr_corr_angle` 450 gives about 1.6 % of travel, at 45° and steeper it is 2.4 %, while a 30° bank at a 40 % hover throttle needs about +4 %; hence the starting point of about 100); if it climbs, lower it.
+Course rule: on an Acro 5" do not touch it (it has no effect); in Angle (beginners, cinewhoops, filming), enable it at the starting value; on ArduPilot, leave it at 1. Check: in Angle, with a 30° bank and the throttle stick held still, the altitude in the log (baro or GPS) or against an object of known height holds; if the aircraft sinks, raise the value (in Betaflight the addition is small: 40 at a 30° bank with `thr_corr_angle` 450 gives about 1.6 % of travel, at 45° and steeper it is 2.4 %, while a 30° bank at a 40 % hover throttle needs about +4 %; hence the starting point of about 100); if it climbs, lower it.
 
 **4. Turn (coordinated turn).** The centripetal acceleration v²/r comes from the horizontal component of thrust: m·v²/r = m·g·tan φ → **r = v² / (g·tan φ)**. 15 m/s at a 30° bank: r = 225 / 5.66 = 40 m. To make a 20 m radius at the same speed you need a 49° bank and throttle ×1.52.
 

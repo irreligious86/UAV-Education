@@ -27,7 +27,7 @@ Half of all “tuning problems” are mechanical: an unbalanced prop, a loose mo
 - **Prop imbalance** means the blade masses are not equal: force ~ m·r·ω², i.e. it grows with the square of RPM. The main source at the rotation frequency (1st harmonic).
 - **Motor imbalance**: the bell, the magnets; the same frequency.
 - **Blade aerodynamics**: thrust pulsations at the “RPM × number of blades” frequency (2nd, 3rd harmonics).
-- **Play and flex** in a bearing, an under-tightened motor, a flexible arm: they add broadband noise and can “ring” at their own frequency.
+- **Play and flex** (a bearing, an under-tightened motor, a flexible arm) add broadband noise and can “ring” at their own frequency.
 - **Prop wash and turbulence**: low-frequency shaking at 20–70 Hz, aerodynamics, not mechanics.
 
 ### Frame resonance
@@ -96,7 +96,7 @@ The spectrum before/after balancing the props on your own aircraft; write down t
 
 Self-check: the lab is done when two gyro spectra of your own aircraft are recorded in the same mode (hover) at the same throttle, before and after balancing the props; the main peak and its nature are named on them (the motor peak follows throttle and sits at RPM/60, a resonance stays put at any throttle), and its frequency and the change in amplitude in dB in the peak's band are written down.
 
-**Reference for self-check.** A correct result is two spectra of the same mode (hover) in which the peak and its nature are named: the motor peak follows throttle and sits at the RPM/60 frequency (in hover a 5" is ~200–260 Hz, 7" ~110–200, 10" ~80–100), a resonance stays put at any throttle. Prop balancing lowers specifically the peak of the motors' first harmonic; the difference is written down in dB in that peak's band. Common wrong results: if the peak did not change, it does not move with throttle, it's a frame resonance, and balancing does not cure it (check with a tap on the arm); if “before” and “after” were recorded at different throttle, the motor peak simply moved in frequency and there is nothing to compare; if a low-frequency 20–40 Hz peak grew in the spectrum, that is a flight-controller mount that is too soft, not the props.
+**Reference for self-check.** A correct result is two spectra of the same mode (hover) in which the peak and its nature are named: the motor peak follows throttle and sits at the RPM/60 frequency (in hover a 5" is ~200–260 Hz, 7" ~110–200, 10" ~80–100), a resonance stays put at any throttle. Prop balancing lowers specifically the peak of the motors' first harmonic; the difference is written down in dB in that peak's band. Common wrong results: if the peak did not change and does not move with throttle, it's a frame resonance, and balancing does not cure it (check with a tap on the arm); if “before” and “after” were recorded at different throttle, the motor peak simply moved in frequency and there is nothing to compare; if a low-frequency 20–40 Hz peak grew in the spectrum, that is a flight-controller mount that is too soft, not the props.
 
 ## diagnostics
 - **Symptom:** a peak in the spectrum does not move when throttle changes

@@ -79,8 +79,8 @@ Capacity in Ah (or mAh) is how much current for how many hours. Energy Wh = Ah �
 > - **Input data:** the motor table; the battery datasheet; the worked internal-resistance example: 25.2 V with no load and 24.4 V at 20 A
 > - **Steps:** 1 is the bench without props (electrical spec sheet), 2 is calculation and internal-resistance measurement, 3 is field work (hover, check against the log), 4 is paper (LiPo checklist)
 > - **Expected result:** spec sheet: open-circuit voltage, cell voltages, 5 V and 9 V BEC outputs, phase resistances; pack internal resistance; calculated and average hover current with the reason for the discrepancy; LiPo checklist at the charging spot
-> - **Pass criteria:** cells differ ≤ 0.02 V after balancing; 5 V under load 4.75–5.25 V; example resistance 0.04 Ω; log discrepancy 10–20 %, and over 30 % the cause is found; each motor's three phases match; in full in the self-check at the end
-> - **Typical errors:** a probe in the A socket while measuring voltage means a blown multimeter fuse; a discrepancy with the log over 30 % means the current sensor is not calibrated or the mass is wrong; phase resistances that differ mean shorted turns or a damaged wire
+> - **Pass criteria:** cells differ ≤ 0.02 V after balancing; 5 V under load 4.75–5.25 V; example resistance 0.04 Ω; log discrepancy 10–20 %, and above 30 %, the cause has been found; each motor's three phases match; in full in the self-check at the end
+> - **Typical errors:** a probe in the A jack while measuring voltage means a blown multimeter fuse; a discrepancy with the log over 30 % means the current sensor is not calibrated or the mass is wrong; phase resistances that differ mean shorted turns or a damaged wire
 > - **Safety:** props off while a battery is connected; measure resistance with a load, never a short, battery on a non-flammable surface, supervised, fireproof bag nearby, the load on only for the few seconds of the reading; hover 2–3 m, nobody within 15 m (30 m for 7″ and larger); abort on any oscillation by landing and disarming
 
 {{widget:wire-drop}}
@@ -109,7 +109,7 @@ The calculated hover current and the average current from the log differ by 10�
 ### Lab
 The craft's electrical spec sheet (step 1), the hover current calculation with a cross-check (steps 2–3), the LiPo checklist (step 4).
 
-Self-check: the lab is done when the voltages of each cell and of the BEC outputs are measured, written down and fall within the reference values (difference between cells after balancing no more than 0.02 V, `f-power`; 5 V with the on-board equipment connected is 4.75–5.25 V), the pack's R_int is calculated the same way as in the worked example ((25.2 − 24.4) / 20 = 0.04 Ω), the hover current is calculated and cross-checked with the log (a 10–20 % discrepancy is normal; more than 30 % means the cause is found and written down: current sensor calibration or weight), the three phases of each motor match each other, and the LiPo storage and charging checklist hangs at the charging spot.
+Self-check: the lab is done when the voltages of each cell and of the BEC outputs are measured, written down and fall within the reference values (difference between cells after balancing no more than 0.02 V, `f-power`; 5 V with the on-board equipment connected is 4.75–5.25 V), the pack's R_int is calculated the same way as in the worked example ((25.2 − 24.4) / 20 = 0.04 Ω), the hover current is calculated and cross-checked with the log (a 10–20 % discrepancy is normal; above 30 %, the cause has been found and written down: current sensor calibration or weight), the three phases of each motor match each other, and the LiPo storage and charging checklist hangs at the charging spot.
 
 ## diagnostics
 - **Symptom:** the multimeter burned out / the fuse blew during a measurement

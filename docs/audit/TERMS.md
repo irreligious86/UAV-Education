@@ -95,6 +95,24 @@ altitude", "ISA", "mechanical turbulence", "lee / windward side", "temperature/d
 A content gap rather than a term, found while checking: `f-frame-mech` names no fastener, no preload, no torque
 value and no thread locker, in either language — a mechanics lesson about frames that never says how tight.
 
+## Found by the independent L1 check, batch A (8 December)
+
+A fresh reviewer read 12 `foundation` lessons (diag-troubleshooting, eng-method-101, f-aero-props,
+f-components-choice, f-electricity-101, f-esc-firmware, f-fc-sensors, f-frame-mech, f-mechanics, f-micro-whoop,
+f-motors-esc, f-physics) against the Russian. Line structure, numbers, code spans, links and every safety condition
+were intact. Two meaning changes made by the pass (a dash turned into "means" or "since") and one wrong
+cross-reference were fixed, with 22 style items; the content errors it found in both languages are below.
+
+| # | Where | As it stood | What is right | Status |
+|---|---|---|---|---|
+| T-38 | `f-aero-props` L69 (both languages) | a 4S motor on 6S: "power and current about 3.4 times" | power ∝ n³ = 3.4×, but the voltage also rose 1.5×, so battery current = P/U grows 2.25×; phase current follows torque ∝ n², also 2.25× | fixed: "thrust and current about 2.25 times, power about 3.4 times" |
+| T-39 | `f-mechanics` L36 (both languages) | 30° bank: "+15.5% throttle" | +15.5 % is the extra *thrust*; the lesson's own L45 puts the stick at about +4 % at 40 % hover throttle | fixed: "thrust" / «тяги» |
+| T-40 | `f-mechanics` L31 (both languages) | "350 gf … This is the very 'hover throttle' in the log" | 350 gf is thrust; the log shows throttle | fixed: "the thrust behind the 'hover throttle'" |
+| T-41 | `diag-troubleshooting` L37 (both languages) | "below, some of the flags are named as in the documentation" | since `8eedc73` the list uses the CLI's short names throughout | fixed |
+| T-42 | `f-components-choice` L45 vs `f-aero-props` L107 | 7" is "8–10 g/W" in one lesson, "~6–9 g/W" (worked example ≈ 6) in the other | — | open: one band for both lessons, from a thrust table, both languages |
+| T-43 | `f-components-choice` L61 (EN only, before the pass) | (`link-elrs`, "Choosing a mode for the mission") | the English heading is "Choosing a mode for the job" | fixed |
+| T-44 | `f-fc-sensors` L58, `f-motors-esc` L113 (EN only) | (`bf-filters`, "What the firmware will change by itself") | the English section says "What the firmware changes by itself" | fixed |
+
 ## How these get closed
 
 A terminology item is not closed by a style pass. It is closed by a step that opens the primary source — the

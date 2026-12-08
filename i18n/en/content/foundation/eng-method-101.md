@@ -30,7 +30,7 @@ The difference between an assembler and an engineer is not the soldering iron bu
 
 ## theory
 ### Why a beginner needs this
-Without requirements, any tuning “worked” or “didn't work” by feel. Without an architecture, troubleshooting is trial and error. Without tests, you don't know what yesterday's change broke. Without documentation, in a month you are a stranger to yourself. The method costs an hour at the start and saves days later; in large projects (see the accident analyses) its absence costs aircraft and reputations.
+Without requirements, any tuning “worked” or “didn't work” by feel. Without an architecture, troubleshooting is trial and error. Without tests, you don't know what yesterday's change broke. Without documentation, a month later you won't recognize your own work. The method costs an hour at the start and saves days later; in large projects (see the accident analyses) its absence costs aircraft and reputations.
 
 ### 1. Requirements
 A requirement is a statement of what the aircraft must do that can be **verified**. Format: ID, text, criterion, verification method.
@@ -131,7 +131,7 @@ In the lab T/W = 2.61 ± 0.18 (k = 2), interval 2.43…2.79. The mean is 4 % abo
 - **A freeze before the field trip.** The config in the field is exactly the one in the repository. A quick edit “on your knee” in the field is a change too: a line in the log the same day, otherwise the next log has nothing to be compared with.
 - **The scope of regression by change class.** A parameter inside one function (D-term, rates) means the ground tests plus the test of that function. A new firmware version, replacing the powertrain or a mass increase of more than 5 % means the whole test table again (course guideline). For firmware this is also mandatory because parameters get renamed between versions.
 
-`eng-ci-configs` provides the automation of this control: config invariants and a CI that turns red on a broken failsafe.
+`eng-ci-configs` automates these checks: config invariants and a CI that turns red on a broken failsafe.
 
 ### 8. Reproducibility
 **Computational reproducibility** means that someone else (or you in a month) gets exactly the same number from the repository. Do not confuse it with the reproducibility of measurements per VIM 2.25, the spread of results when conditions and operators change. For computational reproducibility you pin down:
@@ -312,7 +312,7 @@ Self-check: the lab is done when git holds requirements with IDs (8 or more), an
   - What to do: before a change, a log and a metric; an entry in the change log with the result.
 - **Symptom:** a month later it is unclear why a parameter has this value
   - Possible cause: a change without a record.
-  - What to do: the rule “no line in the CHANGELOG — no change”.
+  - What to do: the rule “no CHANGELOG line, no change”.
 - **Symptom:** someone else cannot reproduce the build
   - Possible cause: the README describes a dream, not the aircraft.
   - What to do: in the README, the current state, firmware versions, the config in the repository.

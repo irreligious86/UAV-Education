@@ -19,7 +19,7 @@ related:
 next:
   - bf-blackbox
 source: content/foundation/diag-troubleshooting.md
-source_hash: b8bc142df05a
+source_hash: bcd150a77954
 ---
 
 ## summary
@@ -34,7 +34,7 @@ Troubleshooting is not trying guesses one after another but eliminating the bran
 5. **Record the path.** Steps with their results go in a note; the cause you found goes into the tree and into the aircraft logbook.
 
 ### Tree 1. Won't arm
-Read the reason: Betaflight CLI → `status` → `Arming disable flags: ...`. The CLI prints the short names from `runtime_config.c` (FAILSAFE, CALIB, NO_ACC_CAL, CMS, BOOTGRACE, MOTOR_PROTO, DSHOT_TELEM, ARM_SWITCH, called ARMSWITCH before 2025.12); below, some of the flags are named as in the documentation. The most common:
+Read the reason: Betaflight CLI → `status` → `Arming disable flags: ...`. The CLI prints the short names from `runtime_config.c` (FAILSAFE, CALIB, NO_ACC_CAL, CMS, BOOTGRACE, MOTOR_PROTO, DSHOT_TELEM, ARM_SWITCH, called ARMSWITCH before 2025.12); the list below uses these names. The most common:
 - **RXLOSS**: the receiver provides no channels. → The port and protocol (UART, CRSF/SBUS, inversion for SBUS on F4), the bind, receiver power (5 V with a multimeter), the Receiver tab: do the channels move.
 - **THROTTLE**: throttle above minimum. → Stick calibration in the radio, `min_check`, channel reversal.
 - **ANGLE**: the aircraft is tilted more than `small_angle`. → The surface, accelerometer calibration.
@@ -69,7 +69,7 @@ Symptom: it hovers fine, above 60–70% throttle it shakes, the motors are hot, 
 ### Tree 4. Something burns/smokes when the battery is connected
 Disconnect immediately. From then on, only through a smoke stopper (a bulb/limiter inline in the positive lead).
 - **The bulb glows brightly, the aircraft doesn't power up: a short circuit.** → Disconnect the loads one at a time (ESC, FC, VTX, camera), starting with the most recently soldered; where the bulb goes out is where the short is. → Continuity check of + and − for each device separately. → Typical places: a solder bridge on the pads, a screw in a motor winding (a long screw), a wire pinched by the frame, a connector with reversed polarity (2-pin JST-PH is wired with reversed polarity by different manufacturers, a classic), a capacitor installed backwards.
-- **The bulb glows dimly, the aircraft works** is normal (the capacitor charging current and the BEC running).
+- **The bulb glows dimly, the aircraft works**: this is normal (the capacitor charging current and the BEC running).
 - **A smell, but the bulb did not light up**: a component burned earlier; check the BEC voltages (5 V at the output?), the chip temperatures with a finger after a short power-up, visible damage under a magnifier.
 - **The ESC burned on the first connection** → polarity, a voltage above the rating (6S on a 4S ESC), phases shorted to ground (a screw), a solder bridge between a phase and power.
 - **It burned after reflashing the ESC** → wrong target/settings, a rare case; but most cases of “it burned after flashing” coincide with new soldering (course observation).
@@ -171,7 +171,7 @@ Each row is a fact that can be repeated. A row “probably the ESC” without a 
 The reflex from tree 6 works only if your hand has made this movement before. Three stages:
 1. **Bench, props off.** Flip the “manual” mode switch and confirm in the OSD or GCS that the mode really changed (Stabilize, ANGLE, Stabilized). Write the channel number, switch position and mode into the aircraft's spec sheet. Check that it is the same switch on all your models on the radio.
 2. **SITL** (ArduPilot, INAV or PX4; the “from scratch” modules for your firmware). Hover in a position-holding mode at 10 m → switch to manual → hold altitude within a ±2 m corridor for 30 s → back again. Five repetitions in a row without losing altitude. Write down where the throttle stick was at the moment of switching.
-3. **Field.** Hover at 3–5 m over a soft area, an observer next to you, nobody within 15 m (30 m for 7″ and larger). Abort: the same switch back to the position-holding mode, then land. The same five switches. Then the same on an unexpected “mode!” call from the observer, where the time from the call to the click must be within 2 seconds.
+3. **Field.** Hover at 3–5 m over a soft area, an observer next to you, nobody within 15 m (30 m for 7″ and larger). Abort: the same switch back to the position-holding mode, then land. The same five switches. Then the same on an unexpected “mode!” call from the observer: the time from the call to the click must be within 2 seconds.
 
 After each stage, a line in the logbook: date, aircraft, how many repetitions, maximum altitude loss. Repeat after every change of radio, model or switch layout.
 
@@ -182,7 +182,7 @@ Self-check: the lab is done when each of the three faults has a table of steps, 
 
 ## diagnostics
 - **Symptom:** “nothing helped, I reflashed it, it works”
-  - Possible cause: the cause was not found, a coincidence (more often, reseating contacts).
+  - Possible cause: the cause was not found, a coincidence (more often, the contacts were reseated along the way).
   - What to do: treat it as unresolved; record it as an open case, keep watching.
 - **Symptom:** an intermittent problem, appears once every few flights
   - Possible cause: a contact/solder joint, vibration, temperature.
