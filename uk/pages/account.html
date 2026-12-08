@@ -73,13 +73,13 @@
         <button type="button" class="gc-tag" data-tab="forgot">Забув пароль</button>
         <button type="button" class="gc-tag" data-tab="code">Код із листа</button>
       </div>
-      <form class="acc-form" data-form="login">
-        <label>Пошта <input type="email" name="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
-        <label>Пароль <input type="password" name="password" autocomplete="current-password" required></label>
+      <form class="acc-form" data-form="login" id="acc-login" method="post" action="#">
+        <label>Пошта <input type="email" name="email" id="acc-login-email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+        <label>Пароль <input type="password" name="password" id="acc-login-password" autocomplete="current-password" required></label>
         <gc-button type="submit">Увійти</gc-button>
       </form>
-      <form class="acc-form" data-form="register" hidden>
-        <label>Пошта <input type="email" name="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+      <form class="acc-form" data-form="register" id="acc-register" method="post" action="#" hidden>
+        <label>Пошта <input type="email" name="email" id="acc-register-email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
         <label>Ім'я користувача <input type="text" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" pattern="[A-Za-z0-9_]{3,32}" title="3–32 символи: латинські літери, цифри та _" required>
           <small class="gc-muted">3–32 символи: латинські літери, цифри, _ — його бачить адміністрація. Великі літери самі стануть малими.</small></label>
         <label>Пароль <input type="password" name="password" autocomplete="new-password" minlength="10" title="Мінімум 10 символів" required>
@@ -100,7 +100,8 @@
       </form>
     </section>
     <section class="gc-panel" data-acc="recovery" hidden>
-      <form class="acc-form" data-form="newpass">
+      <form class="acc-form" data-form="newpass" id="acc-newpass" method="post" action="#">
+        <input type="email" name="username" autocomplete="username" data-acc-newpass-user hidden aria-hidden="true" tabindex="-1">
         <label>Новий пароль <input type="password" name="password" autocomplete="new-password" minlength="10" required></label>
         <gc-button type="submit">Зберегти пароль</gc-button>
       </form>

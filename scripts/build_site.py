@@ -1329,13 +1329,13 @@ def render_account(model: dict) -> str:
         <button type="button" class="gc-tag" data-tab="forgot">Забыли пароль</button>
         <button type="button" class="gc-tag" data-tab="code">Код из письма</button>
       </div>
-      <form class="acc-form" data-form="login">
-        <label>Почта <input type="email" name="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
-        <label>Пароль <input type="password" name="password" autocomplete="current-password" required></label>
+      <form class="acc-form" data-form="login" id="acc-login" method="post" action="#">
+        <label>Почта <input type="email" name="email" id="acc-login-email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+        <label>Пароль <input type="password" name="password" id="acc-login-password" autocomplete="current-password" required></label>
         <gc-button type="submit">Войти</gc-button>
       </form>
-      <form class="acc-form" data-form="register" hidden>
-        <label>Почта <input type="email" name="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+      <form class="acc-form" data-form="register" id="acc-register" method="post" action="#" hidden>
+        <label>Почта <input type="email" name="email" id="acc-register-email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
         <label>Имя пользователя <input type="text" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" pattern="[A-Za-z0-9_]{3,32}" title="3–32 символа: латинские буквы, цифры и _" required>
           <small class="gc-muted">3–32 символа: латинские буквы, цифры, _ — его видит администрация. Заглавные буквы сами станут строчными.</small></label>
         <label>Пароль <input type="password" name="password" autocomplete="new-password" minlength="10" title="Минимум 10 символов" required>
@@ -1356,7 +1356,8 @@ def render_account(model: dict) -> str:
       </form>
     </section>
     <section class="gc-panel" data-acc="recovery" hidden>
-      <form class="acc-form" data-form="newpass">
+      <form class="acc-form" data-form="newpass" id="acc-newpass" method="post" action="#">
+        <input type="email" name="username" autocomplete="username" data-acc-newpass-user hidden aria-hidden="true" tabindex="-1">
         <label>Новый пароль <input type="password" name="password" autocomplete="new-password" minlength="10" required></label>
         <gc-button type="submit">Сохранить пароль</gc-button>
       </form>

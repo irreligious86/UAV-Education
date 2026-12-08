@@ -934,3 +934,6 @@ html[data-auth="guest"] body.nb-panel-open { margin-right: 0; }
 @supports not ((-webkit-mask-image: linear-gradient(#000, #000)) or (mask-image: linear-gradient(#000, #000))) {
   .lesson-hero { display: none; }
 }
+
+/* a button whose letter has just gone out: plainly inactive until the server will send another (account-page.js) */
+gc-button[data-sent] { filter: grayscale(1) brightness(.8); opacity: .7; cursor: not-allowed; }

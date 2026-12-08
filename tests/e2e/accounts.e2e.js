@@ -381,6 +381,9 @@ const LOCAL = "uav-student:progress:v1";
     await q.click('[data-form="forgot"] gc-button[type=submit]');
     await q.waitForSelector(`${f}:not([hidden])`);
     assert.strictEqual(await q.inputValue(`${f} [name=email]`), "nina@example.org");
+    // the button that sent the letter is plainly inactive and counts down
+    const sent = await q.$eval('[data-form="forgot"] gc-button[type=submit]', (b) => ({ off: b.hasAttribute("disabled"), mark: b.hasAttribute("data-sent"), text: b.textContent }));
+    assert.strictEqual(sent.off && sent.mark, true); assert.match(sent.text, /Отправлено · повтор через \d+ с/);
     await q.fill(`${f} [name=code]`, "123456");
     await q.click(`${f} gc-button[type=submit]`);
     await q.waitForSelector('[data-acc="recovery"]:not([hidden])');

@@ -27,7 +27,23 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   function wireLowercase(form) { window.UAVAccount.wireLowercase(form); }
 
   // gc-button is not form-associated: submit by hand, and on Enter in any field
-  function wireSubmit(form, handler) {
+  // After a letter is sent the button goes grey and counts down: the server sends one letter a minute, and a button
+  // that still looks live invites a second press that can only fail (Alex, 8 December).
+  function cooldown(form, seconds) {
+    var btns = form.querySelectorAll("gc-button[type=submit]"); if (!btns.length) return;
+    var left = seconds, labels = [];
+    btns.forEach(function (b) { labels.push(b.textContent); b.setAttribute("disabled", ""); b.setAttribute("data-sent", ""); });
+    function paint() { btns.forEach(function (b) { b.textContent = T("Отправлено · повтор через ") + left + T(" с"); }); }
+    paint();
+    form._cool = setInterval(function () {
+      left -= 1;
+      if (left > 0) return paint();
+      clearInterval(form._cool); form._cool = null;
+      btns.forEach(function (b, i) { b.textContent = labels[i]; b.removeAttribute("disabled"); b.removeAttribute("data-sent"); });
+    }, 1000);
+  }
+
+  function wireSubmit(form, handler, coolSeconds) {
     wireLowercase(form);
     // novalidate on purpose: requestSubmit() runs the browser's own validation and, when a field fails it, shows its
     // bubble and never fires "submit" — so the page could not say anything, and on a phone the keyboard covers the
@@ -35,13 +51,14 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     form.noValidate = true;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (form._cool) return;                                  // a letter went out less than a minute ago
       if (!form.checkValidity()) return sayInvalid(form);
       var data = Object.fromEntries(new FormData(form).entries());
       busy(form, true); msg(T("Связываюсь с сервером…"));
       Promise.resolve().then(function () { return handler(data); })
-        .then(function (text) { msg(text || "", text ? "ok" : ""); })   // no text: clear «Связываюсь с сервером…»
-        .catch(function (err) { msg(window.UAVAccount.humanError(err), "critical"); })
-        .then(function () { busy(form, false); });
+        .then(function (text) { msg(text || "", text ? "ok" : ""); return true; })   // no text: clear «Связываюсь с сервером…»
+        .catch(function (err) { msg(window.UAVAccount.humanError(err), "critical"); return false; })
+        .then(function (sent) { busy(form, false); if (sent && coolSeconds) cooldown(form, coolSeconds); });
     });
     form.querySelectorAll("gc-button[type=submit]").forEach(function (b) { b.addEventListener("click", function () { form.requestSubmit(); }); });
     form.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); form.requestSubmit(); } });
@@ -96,7 +113,10 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
 
   function render(s) {
     if (!s.enabled) return;
-    if (s.recovery && s.user) return show("recovery");
+    if (s.recovery && s.user) {
+      var hu = $("[data-acc-newpass-user]"); if (hu) hu.value = s.user.email || "";   // tells the password manager whose entry to update
+      return show("recovery");
+    }
     if (!s.user) return show("guest");
     show("user");
     var p = s.profile || {};
@@ -285,7 +305,16 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
         rf.parentNode.insertBefore(note, rf);
       }
     }
-    wireSubmit($('[data-form="login"]'), function (d) { return A.signIn(d.email, d.password).then(function () { return ""; }); });
+    // The browser's password manager: autocomplete="username" + current/new-password pair the fields, and after a
+    // success the pair is handed to the manager explicitly (Credential Management API, Chrome, Edge, Android), because
+    // a form that never navigates is easy for it to miss (Alex, 8 December).
+    function remember(email, password) {
+      try {
+        if (window.PasswordCredential && navigator.credentials && email && password)
+          navigator.credentials.store(new window.PasswordCredential({ id: String(email).trim().toLowerCase(), password: password, name: String(email).trim().toLowerCase() })).catch(function () {});
+      } catch (e) { /* not supported: the browser's own heuristics still apply */ }
+    }
+    wireSubmit($('[data-form="login"]'), function (d) { return A.signIn(d.email, d.password).then(function () { remember(d.email, d.password); return ""; }); });
     // after a letter is requested, open the code form with the address filled in: the code is the way in when the
     // link does not open (another device, a mail app that breaks links)
     var codeKind = "signup";
@@ -299,23 +328,27 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     }
     wireSubmit($('[data-form="register"]'), function (d) {
       return A.signUp(d.email, d.username, d.password).then(function (r) {
+        remember(d.email, d.password);                  // saved now: the confirmation may happen on another page
         if (!r.needsConfirmation) return T("Аккаунт создан.");
         askCode(d.email, "signup");
         return T("Письмо отправлено. Открой ссылку из него или введи здесь код из 6 цифр.");
       });
-    });
+    }, 60);
     wireSubmit($('[data-form="forgot"]'), function (d) {
       return A.resetPassword(d.email).then(function () {
         askCode(d.email, "recovery");
         return T("Если такая почта есть, письмо уже в пути: открой ссылку из него или введи здесь код из 6 цифр.");
       });
-    });
+    }, 60);
     wireSubmit($('[data-form="code"]'), function (d) {
       return A.verifyCode(d.email, d.code, codeKind).then(function (r) {
         return r.kind === "recovery" ? T("Код принят. Теперь задай новый пароль.") : T("Почта подтверждена, ты вошёл.");
       });
     });
-    wireSubmit($('[data-form="newpass"]'), function (d) { return A.updatePassword(d.password).then(function () { return T("Пароль обновлён."); }); });
+    wireSubmit($('[data-form="newpass"]'), function (d) {
+      var u = A.state().user, who = (u && u.email) || d.username || "";
+      return A.updatePassword(d.password).then(function () { remember(who, d.password); return T("Пароль обновлён."); });
+    });
     // the name is set once; the form stays folded behind the pencil next to it
     var rf = $('[data-form="rename"]'), ro = $("[data-acc-rename-open]");
     if (ro && rf) ro.addEventListener("click", function () {

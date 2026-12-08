@@ -1233,5 +1233,7 @@
  "Если такая почта есть, письмо уже в пути: открой ссылку из него или введи здесь код из 6 цифр.": "If that address exists, the letter is on its way: open its link, or enter the 6-digit code here.",
  "Код принят. Теперь задай новый пароль.": "Code accepted. Now set a new password.",
  "Почта подтверждена, ты вошёл.": "Address confirmed, you are signed in.",
- "Введи код из письма.": "Enter the code from the letter."
+ "Введи код из письма.": "Enter the code from the letter.",
+ "Отправлено · повтор через ": "Sent · again in ",
+ " с": " s"
 }
