@@ -8,7 +8,7 @@
   "per100": 0.1
  },
  "companion": {
-  "per100": 6.5
+  "per100": 5.7
  },
  "design": {
   "note": "first measurement",
@@ -29,8 +29,7 @@
   "per100": 0.2
  },
  "link": {
-  "note": "first measurement",
-  "per100": 4.2
+  "per100": 3.6
  },
  "math": {
   "per100": 4.6

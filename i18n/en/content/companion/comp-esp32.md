@@ -35,7 +35,7 @@ The ESP32 runs at 3.3 V. Flight controllers and EdgeTX radios also use 3.3 V on 
 In the radio's Hardware settings, the AUX1/AUX2 ports have a "Lua" mode: scripts then get access to `serialWrite(str)`, `serialRead([num])` and `setSerialBaudrate(baudrate)`. Without an argument, `serialRead` reads up to and including the first newline, so a line-based protocol ("one line, one message") maps onto it naturally.
 
 ### Pitfall: the widget lifecycle
-An EdgeTX widget has two functions: `refresh()` is called while the widget is visible on screen, `background()` while it is hidden. If you put the heartbeat only in `refresh()`, the companion loses the link as soon as the pilot switches screens. The fix: a shared `tick()` function that both of them call.
+An EdgeTX widget has two functions: `refresh()` is called while the widget is visible on screen, `background()` while it is hidden. If you put the heartbeat only in `refresh()`, the companion loses the link as soon as the pilot switches screens. The fix is a shared `tick()` function that both of them call.
 
 ### Safe by default
 A design decision of the project: an undefined state = FLIGHT mode with Wi-Fi off. The access point comes up only after the ESP32 has received an explicit "disarmed" from the radio. Every settings write goes in two steps: STAGE (prepare) → APPLY (apply with an automatic backup), and the in-flight write protection is duplicated on both sides, in the Lua script and in the ESP32 firmware.
@@ -49,7 +49,7 @@ An ESP32-S3 with Wi-Fi active draws peaks of hundreds of milliamps. From the rad
 UART2 (`Serial2.begin(921600, SERIAL_8N1, RX_PIN, TX_PIN)`) ↔ WiFi UDP: everything that arrives from the FC goes out over UDP to the address of the last client (or broadcast 14550); everything that arrives over UDP goes to the UART. 1 KB buffers, no MAVLink parsing (the bridge is transparent); a task on the second FreeRTOS core (the "Embedded" module): core 0 runs the Wi-Fi stack, core 1 the UART copying at a priority above `loop()`. The latency of such a bridge is a few ms; packets get lost when Wi-Fi is congested (2.4 GHz shares the air with ELRS 2.4, so on board a Wi-Fi bridge belongs to ground configuration only and is switched off in flight).
 
 ### An onboard sensor over MAVLink
-The ESP32 as a system component: it sends `HEARTBEAT` (with its own component_id: `MAV_COMP_ID_PERIPHERAL` (158) or one from the USER1–USER75 range (25–99)), data as `NAMED_VALUE_FLOAT` (visible in the GCS and, in ArduPilot, in the `NVAL` log; `NAMED_VALUE_INT` is shown by the GCS but ArduPilot does not log it), or `DISTANCE_SENSOR` (132) for your own rangefinder, which ArduPilot accepts as `RNGFND1_TYPE = 10` (MAVLink) and uses in the EKF and for landing. Library: the `mavlink` C headers from the generator (`common.xml`; header-only, so only the messages you call end up in flash: a few KB for HEARTBEAT, a couple of data messages and the parser), or a minimal hand-written frame builder with CRC (the "MAVLink protocols" module).
+The ESP32 as a system component: it sends `HEARTBEAT` with its own component_id, either `MAV_COMP_ID_PERIPHERAL` (158) or one from the USER1–USER75 range (25–99); data as `NAMED_VALUE_FLOAT` (visible in the GCS and, in ArduPilot, in the `NVAL` log; `NAMED_VALUE_INT` is shown by the GCS but ArduPilot does not log it); or `DISTANCE_SENSOR` (132) for your own rangefinder, which ArduPilot accepts as `RNGFND1_TYPE = 10` (MAVLink) and uses in the EKF and for landing. The library is either the `mavlink` C headers from the generator (`common.xml`; header-only, so only the messages you call end up in flash: a few KB for HEARTBEAT, a couple of data messages and the parser), or a minimal hand-written frame builder with CRC (the "MAVLink protocols" module).
 
 ### Worked example: the radio companion (the TX16S project)
 Line protocol: radio → ESP32 `S,<mode>,<armed>,<vbat>,<rssi>\n` every 500 ms; ESP32 → radio `A,<cmd>,<arg>\n`. ESP32 states: FLIGHT (radio off; the default, and also on a line timeout > 2 s) → GROUND (the radio has sent `armed=0` for ≥ 3 s in a row: Wi-Fi AP, web settings) → FLIGHT on any `armed=1`. Settings: STAGE (JSON in RAM) → APPLY (an NVS write keeping a copy of the previous version), only in GROUND; the Lua script on the radio blocks `APPLY` if telemetry shows the vehicle armed. Testing: a line emulator on a PC over a USB-UART, scenarios for transitions and timeouts, then the real radio without a vehicle.
@@ -89,11 +89,11 @@ Why the ESP32 hits a ceiling: code executes from external SPI flash through a ca
 > - **Goal:** link an EdgeTX radio and an ESP32 with the S-line text protocol and show that the ESP32 brings up Wi-Fi only on the ground and drops to FLIGHT when the lines stop
 > - **Equipment and software:** an EdgeTX radio (Hardware → AUX1 → Lua mode, 115200), a USB-UART and `picocom -b 115200 /dev/ttyUSB0`, an ESP32 (PlatformIO, Arduino), a BEC/LDO with current margin
 > - **Input data:** none; the firmware skeleton and the `companion.lua` widget are in the text of steps 2–3, the line format is `S,<mode>,<armed>,<vbat>,<rssi>`
-> - **Steps:** 1 — bench: echo through the USB-UART, then the ESP32; 2–3 — ESP32 firmware and the widget with a shared `tick()`; 4 — repository layout and `docs/protocol.md`; transitions — on the bench and with a PC emulator
+> - **Steps:** 1 is bench (echo through the USB-UART, then the ESP32); 2–3 are the ESP32 firmware and the widget with a shared `tick()`; 4 is the repository layout and `docs/protocol.md`; the transitions are checked on the bench and with a PC emulator
 > - **Expected result:** a clean echo; the S-line stream in the ESP32 debug output; FLIGHT/GROUND transition times from `millis()` timestamps; `docs/protocol.md` with format, fields, rate and error handling
 > - **Pass criteria:** echo of 200+ characters without loss; S-lines every 500 ms ± 50 ms on any radio screen; disarm → GROUND after 3 s, cable pulled → FLIGHT after 2 s, a garbage line does not change the state
-> - **Typical errors:** link lost when the radio screen changes — sending only in `refresh()`, a shared `tick()` is needed; truncated lines — `serialRead` called less often than data arrives; ESP32 reboots when Wi-Fi starts — supply sag (300–500 mA peaks)
-> - **Safety:** flip the arm switch only when no vehicle bound to the radio is powered, or with props off — the same switch arms the vehicle; do not power the ESP32 from a radio pin without checking the current
+> - **Typical errors:** the link is lost when the radio screen changes because sending is only in `refresh()` (a shared `tick()` is needed); lines are truncated because `serialRead` is called less often than data arrives; the ESP32 reboots when Wi-Fi starts because of supply sag (300–500 mA peaks)
+> - **Safety:** flip the arm switch only when no vehicle bound to the radio is powered, or with props off, because the same switch arms the vehicle; do not power the ESP32 from a radio pin without checking the current
 
 ### Step 1. Echo between the radio and the ESP32
 1. On the radio: Hardware → AUX1 → Lua mode, 115200.
@@ -211,7 +211,7 @@ Self-check: the lab is done when the USB-UART echo test passes with 200+ charact
 ## diagnostics
 - **Symptom:** the companion loses the link when the radio screen changes
   - Possible cause: sending only from `refresh()`.
-  - What to do: a shared `tick()` in `refresh()` and `background()`.
+  - What to do: call a shared `tick()` from `refresh()` and `background()`.
 - **Symptom:** lines arrive truncated
   - Possible cause: `serialRead` is called less often than data arrives, and the buffer overflows.
   - What to do: read on every `tick()`, shorten the messages, lower the rate.
@@ -220,7 +220,7 @@ Self-check: the lab is done when the USB-UART echo test passes with 200+ charact
   - What to do: check the arm state in both the Lua script and the firmware; a heartbeat timeout → FLIGHT.
 - **Symptom:** the ESP32 reboots when Wi-Fi turns on
   - Possible cause: a supply voltage dip (peaks of 300–500 mA).
-  - What to do: a 470 µF capacitor on 3.3 V, a BEC/LDO with headroom, and do not power it from a radio pin without checking the current.
+  - What to do: fit a 470 µF capacitor on 3.3 V, use a BEC/LDO with headroom, and do not power it from a radio pin without checking the current.
 - **Symptom:** the Lua script on the radio does not see the ESP32's replies
   - Possible cause: the AUX port is not in Lua mode, the baud rate, TX/RX.
   - What to do: Hardware → AUX = Lua, `setSerialBaudrate`, a logic analyzer on the line.

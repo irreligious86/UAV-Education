@@ -24,7 +24,7 @@ A Raspberry Pi on board is the classic first companion: Linux, Python, a camera,
 
 ## theory
 ### Wiring
-An FC telemetry port (TELEM2 = `SERIAL2`, for example) ↔ the Pi UART: TX → RX, RX → TX, common GND. 3.3 V levels on both sides. On the FC:
+An FC telemetry port (TELEM2 = `SERIAL2`, for example) ↔ the Pi UART: TX → RX, RX → TX, common GND. Levels are 3.3 V on both sides. On the FC:
 
 - `SERIAL2_PROTOCOL = 2`: MAVLink 2;
 - `SERIAL2_BAUD = 921`: 921600 baud; normal for short wires and heavy telemetry traffic; for long wires use 57 (57600).
@@ -78,11 +78,11 @@ A Pi without an RTC and without a network boots with a stale clock (the time sav
 > - **Goal:** bring up the FC link on a Raspberry Pi through `mavlink-router`, your own systemd service with a watchdog, check power and temperature under load and rehearse a Pi power failure
 > - **Equipment and software:** a Raspberry Pi with UART `/dev/serial0` at 921600, an FC on the bench, a BEC, the Python venv `~/uav` (pymavlink, MAVProxy), `mavlink-router`, systemd, `stress-ng`, `vcgencmd`; a heatsink or a fan
 > - **Input data:** none; the `/etc/mavlink-router/main.conf` config, the `/opt/uav/telemetry_logger.py` script and the `uav-telemetry.service` unit are in the text of steps 2–3
-> - **Steps:** 1–3 — bench (port, router, service with a watchdog); 4 — bench under load (power and temperature); 5 — bench without props (10 Pi power cuts in a row)
+> - **Steps:** 1–3 are bench (port, router, service with a watchdog); 4 is bench under load (power and temperature); 5 is bench without props (10 Pi power cuts in a row)
 > - **Expected result:** the heartbeat through the router at several clients; `Watchdog timeout` in the journal and a restart; a power budget; a table of temperature and `get_throttled` every 10 s; the result of 10 power cuts
-> - **Pass criteria:** GCS on 14550 and a script on 14551 or 5760 at once; `Watchdog timeout` 10 s after `kill -STOP`; at least ~4.9 V at the Pi connector; `0x0` from `get_throttled`; 10 power cuts with no manual action; in full in the self-check at the end
-> - **Typical errors:** the service restarts with no errors in the log — `WatchdogSec` set but the script does not send `WATCHDOG=1`; a second script cannot open the port — `/dev/serial0` held by the first; the algorithm is slower on board — thermal or undervoltage throttling
-> - **Safety:** `arm throttle` on the bench only with the props off; Pi on a BEC from the flight battery — props off for the whole test; `TcpServerPort=5760` is open to the whole Wi-Fi: password-protect it, `TcpServerPort=0` if only 14551 is used, check `ss -tn` before each flight
+> - **Pass criteria:** GCS on 14550 and a script on 14551 or 5760 at once; `Watchdog timeout` 10 s after `kill -STOP`; at least ~4.9 V at the Pi connector; `0x0` from `get_throttled`; 10 power cuts with no manual action; the full list is in the self-check at the end
+> - **Typical errors:** the service restarts with no errors in the log because `WatchdogSec` is set but the script does not send `WATCHDOG=1`; a second script cannot open the port because `/dev/serial0` is held by the first; the algorithm is slower on board because of thermal or undervoltage throttling
+> - **Safety:** `arm throttle` on the bench only with the props off; with the Pi on a BEC from the flight battery, props off for the whole test; `TcpServerPort=5760` is open to the whole Wi-Fi: password-protect the Wi-Fi, set `TcpServerPort=0` if only 14551 is used, check `ss -tn` before each flight
 
 ### Step 1. The port and a check
 ```
@@ -182,7 +182,7 @@ journalctl -u uav-telemetry -f
 `pilot` is a placeholder: since 2022 Raspberry Pi OS has no default `pi` user, so put the user you created in Raspberry Pi Imager into `User=` and the `ExecStart=` path. `LogsDirectory=uav` makes systemd create `/var/log/uav` owned by that user; without it the script, running without root, cannot create the directory in `/var/log` and the service crash-loops. Testing the watchdog: `sudo kill -STOP $(systemctl show -p MainPID --value uav-telemetry)` freezes the process; after 10 s the journal shows `Watchdog timeout`, and systemd restarts the service.
 
 ### Step 4. Power and temperature under load
-Load the CPU (`stress-ng --cpu 4 --timeout 300s` or your own vision algorithm) and record `vcgencmd measure_temp` and `vcgencmd get_throttled` every 10 s. Write down after how many seconds throttling started (if it did) and whether there was undervoltage. Repeat with a heatsink or a fan, and with a different BEC. If the Pi is powered from the vehicle's BEC on the flight battery, props off for the whole test.
+Load the CPU (`stress-ng --cpu 4 --timeout 300s` or your own vision algorithm) and record `vcgencmd measure_temp` and `vcgencmd get_throttled` every 10 s. Write down after how many seconds throttling started (if it did) and whether there was undervoltage. Repeat with a heatsink or a fan, and with a different BEC. If the Pi is powered from the vehicle's BEC on the flight battery, keep the props off for the whole test.
 
 ### Step 5. Rehearse the failure
 Pull the Pi's power on the bench (the FC on the bench with the props off): the FC keeps running, the GCS loses the stream, and after the Pi powers back up the service starts by itself. Repeat 10 times in a row: does the system boot every time? With Overlay File System, repeat once more and make sure the logs are written where they survive a reboot. This is the responsibility boundary from the introductory module.
@@ -198,16 +198,16 @@ Self-check: the lab is done when MAVLink goes through the router to several clie
   - What to do: shorten, shield, or drop to 57600.
 - **Symptom:** a second script cannot open the port
   - Possible cause: `/dev/serial0` is held by the first one.
-  - What to do: a MAVLink router, with clients over UDP/TCP.
+  - What to do: use a MAVLink router, with clients over UDP/TCP.
 - **Symptom:** the Pi reboots under throttle
   - Possible cause: a weak power supply.
-  - What to do: a BEC with headroom, a capacitor, a separate line from the power bus.
+  - What to do: use a BEC with headroom, a capacitor, a separate line from the power bus.
 - **Symptom:** garbage or no data on `/dev/serial0`
   - Possible cause: the console on the UART, the mini UART with its drifting baud rate, Bluetooth on the same port.
   - What to do: `raspi-config` (console off, UART on), `disable-bt`, 921600 only on the full UART.
 - **Symptom:** the service restarts every few seconds with no errors in the log
   - Possible cause: `WatchdogSec` is set, but the script does not send `WATCHDOG=1` (or the unit is not `Type=notify`).
-  - What to do: `sd_notify` in the main loop, or remove `WatchdogSec`.
+  - What to do: call `sd_notify` in the main loop, or remove `WatchdogSec`.
 - **Symptom:** the algorithm is slower on board than on the bench
   - Possible cause: throttling from temperature or undervoltage.
   - What to do: `vcgencmd get_throttled`, a heatsink and airflow, a BEC with headroom.
@@ -216,7 +216,7 @@ Self-check: the lab is done when MAVLink goes through the router to several clie
   - What to do: Overlay File System or logs on a separate drive, `Storage=volatile` for the journal.
 - **Symptom:** the script works over SSH and "dies" after you disconnect
   - Possible cause: it is not a service.
-  - What to do: a systemd unit with Restart=always.
+  - What to do: run it as a systemd unit with Restart=always.
 
 ## references
 - Communicating with Raspberry Pi via MAVLink — ArduPilot Dev | https://ardupilot.org/dev/docs/raspberry-pi-via-mavlink.html | primary | A

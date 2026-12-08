@@ -20,7 +20,7 @@ source_hash: 3d176670e8d2
 ---
 
 ## summary
-MAVLink is the language the flight controller speaks with the ground control station, the companion computer, telemetry radios, and your scripts. Everything you did in SITL through pymavlink was MAVLink. This module takes the protocol apart far enough for you to write your own clients: the packet structure, system and component, the heartbeat, acknowledged commands, parameters, telemetry streams. Two tools to choose from: pymavlink (low level, everything visible) and MAVSDK (a high-level API).
+MAVLink is the language the flight controller speaks with the ground control station, the companion computer, telemetry radios, and your scripts. Everything you did in SITL through pymavlink was MAVLink. This module takes the protocol apart far enough for you to write your own clients: the packet structure, system and component, the heartbeat, acknowledged commands, parameters, telemetry streams. There are two tools to choose from: pymavlink (low level, everything visible) and MAVSDK (a high-level API).
 
 ## theory
 ### The packet
@@ -37,7 +37,7 @@ MAVLink 2 is a binary protocol over UART, UDP, or TCP. A packet holds the start 
 - Commands: `COMMAND_LONG` (76) with a `MAV_CMD_*` code and seven parameters; the reply is `COMMAND_ACK` (77) with the result. Example codes: `MAV_CMD_COMPONENT_ARM_DISARM` (400), `MAV_CMD_NAV_TAKEOFF` (22), `MAV_CMD_DO_SET_MODE` (176).
 - Stream rates: `MAV_CMD_SET_MESSAGE_INTERVAL` (511) requests a specific message at a given interval; `MAV_CMD_REQUEST_MESSAGE` (512) requests it once.
 - Parameters: `PARAM_REQUEST_READ` (20) → `PARAM_VALUE` (22); writing is `PARAM_SET` (23), confirmed by the same `PARAM_VALUE`.
-- GUIDED control: `SET_POSITION_TARGET_LOCAL_NED` (84) and `SET_POSITION_TARGET_GLOBAL_INT` (86) set a position or velocity target; the basis of offboard control from a companion.
+- GUIDED control: `SET_POSITION_TARGET_LOCAL_NED` (84) and `SET_POSITION_TARGET_GLOBAL_INT` (86) set a position or velocity target; they are the basis of offboard control from a companion.
 - Missions: `MISSION_COUNT` (44), `MISSION_ITEM_INT` (73), `MISSION_REQUEST_INT` (51; when receiving a mission, ArduPilot 4.7 sends `MISSION_REQUEST` (40) and accepts `MISSION_ITEM_INT` in reply), `MISSION_ACK` (47): the exchange from the missions module.
 
 ### The acknowledgment rule
@@ -45,7 +45,7 @@ A command without a `COMMAND_ACK` check is hope, not control. `MAV_RESULT_ACCEPT
 
 ### pymavlink vs MAVSDK
 - **pymavlink** is a thin wrapper over the protocol: you see every message, which suits learning, troubleshooting, and anything non-standard. The code is verbose.
-- **MAVSDK** (C++, Python) offers high-level actions: `arm()`, `takeoff()`, `goto_location()`, telemetry subscriptions. Faster for writing applications, less visibility into what happens inside. Historically closer to PX4, but it works with ArduPilot.
+- **MAVSDK** (C++, Python) offers high-level actions: `arm()`, `takeoff()`, `goto_location()`, telemetry subscriptions. Applications are faster to write, but you see less of what happens inside. Historically it is closer to PX4, but it works with ArduPilot.
 
 ### A MAVLink 2 frame byte by byte
 `FD | len | incompat_flags | compat_flags | seq | sysid | compid | msgid(3) | payload(len) | crc(2) | [signature(13)]`. Bit 0 of `incompat_flags` means the packet is signed; the signature is the first 48 bits of a SHA-256 hash of (secret key + header + payload + CRC + link_id + timestamp), not an HMAC (it protects against spoofed commands over an open radio link; you set the key in Mission Planner/QGC, and it reaches the autopilot in a `SETUP_SIGNING` message). The checksum is CRC-16/MCRF4XX over the frame plus the message's `CRC_EXTRA` byte (from the XML): mismatched dialects mean "silence". The payload is shortened by truncating trailing zero bytes (which is why `len` is smaller than the struct size). Parameters in `PARAM_VALUE` are always a float (32 bit): ArduPilot converts integers to float with a C cast, PX4 encodes them byte-wise; the value type is in `param_type` (`MAV_PARAM_TYPE`), an easy thing to trip over in pymavlink.
@@ -86,11 +86,11 @@ A `STATUSTEXT` explains the rejection alongside it ("PreArm: …"). MAVSDK does 
 > - **Goal:** with pymavlink in SITL, receive telemetry at a requested rate, send a command checked by `COMMAND_ACK`, read and write a parameter and compare the stream with MAVProxy
 > - **Equipment and software:** SITL only (ArduPilot Copter), Python and pymavlink, MAVProxy (`mavproxy.py --master=tcp:127.0.0.1:5762`)
 > - **Input data:** none; the code is in the step text, connection `tcp:127.0.0.1:5762`
-> - **Steps:** 1–4 — SITL (`ATTITUDE` telemetry with an interval request, arm and takeoff with acknowledgement, the `FS_THR_ENABLE` parameter, `watch ATTITUDE` in MAVProxy)
+> - **Steps:** 1–4 are SITL (`ATTITUDE` telemetry with an interval request, arm and takeoff with acknowledgement, the `FS_THR_ENABLE` parameter, `watch ATTITUDE` in MAVProxy)
 > - **Expected result:** the measured `ATTITUDE` rate from `time_boot_ms`; the `COMMAND_ACK` and `STATUSTEXT` lines of a refused arm; the written parameter; the rate compared with `watch ATTITUDE`
-> - **Pass criteria:** rate measured and within 9.5–10.5 Hz for a 100 000 µs interval; refused arm — result 4 and `PreArm:`, successful arm — 0; the `assert` after `PARAM_SET` passed; in full in the self-check at the end
-> - **Typical errors:** `ATTITUDE` never arrives — the interval command did not land, `MAV2_EXTRA1` on port 5762 is 0; about 4 Hz — the rate MAVProxy requests on port 5760; a command “succeeded” but the vehicle did nothing — `COMMAND_ACK` not checked
-> - **Safety:** the code arms and climbs to 15 m — SITL only; on a real vehicle only on the bench with the props off and without the `MAV_CMD_NAV_TAKEOFF` line; companion flights on hardware follow `ap-companion`: the pilot arms and takes off by hand
+> - **Pass criteria:** rate measured and within 9.5–10.5 Hz for a 100 000 µs interval; a refused arm gives result 4 and `PreArm:`, a successful arm 0; the `assert` after `PARAM_SET` passed; the full list is in the self-check at the end
+> - **Typical errors:** `ATTITUDE` never arrives because the interval command did not land and `MAV2_EXTRA1` on port 5762 is 0; about 4 Hz is the rate MAVProxy requests on port 5760; a command “succeeded” but the vehicle did nothing because `COMMAND_ACK` was not checked
+> - **Safety:** the code arms and climbs to 15 m, so run it in SITL only; on a real vehicle run it only on the bench with the props off and without the `MAV_CMD_NAV_TAKEOFF` line; companion flights on hardware follow `ap-companion`: the pilot arms and takes off by hand
 
 ### Step 1. Listen to telemetry
 ```python
@@ -165,7 +165,7 @@ Self-check: the lab is done when the `ATTITUDE` rate is measured (not assumed) a
   - What to do: read the ACK and the `STATUSTEXT`.
 - **Symptom:** telemetry arrives rarely
   - Possible cause: default stream intervals.
-  - What to do: `MAV_CMD_SET_MESSAGE_INTERVAL` for the messages you need.
+  - What to do: send `MAV_CMD_SET_MESSAGE_INTERVAL` for the messages you need.
 - **Symptom:** CRC errors, "unknown" messages
   - Possible cause: different definition versions on the two sides.
   - What to do: update pymavlink/MAVSDK and use the same dialect (ardupilotmega).

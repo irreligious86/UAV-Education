@@ -57,7 +57,7 @@ One FC port, several consumers (a GCS over 4G, a script on the companion, a logg
 {{diagram:mavlink-routing|A typical onboard MAVLink routing layout with a companion computer.}}
 
 ### Latency, and what to hand to the companion
-The "companion → FC → response" loop: 1–5 ms on the UART, plus FC processing, plus the velocity loop dynamics of 0.3–1 s. That is fine for "fly to a point" and for target following (the "Target tracking and target-based control" module), but not for stabilization. The companion must not: drive the motors, replace the EKF (other than feeding ExternalNav as a source), or bypass failsafes. The companion may: send GUIDED/Offboard targets, run missions, set parameters, provide ExternalNav or optical flow as a source, handle the camera and video, push logs to the cloud, run the operator interface.
+The "companion → FC → response" loop takes 1–5 ms on the UART, plus FC processing, plus the velocity loop dynamics of 0.3–1 s. That is fine for "fly to a point" and for target following (the "Target tracking and target-based control" module), but not for stabilization. The companion must not: drive the motors, replace the EKF (other than feeding ExternalNav as a source), or bypass failsafes. The companion may: send GUIDED/Offboard targets, run missions, set parameters, provide ExternalNav or optical flow as a source, handle the camera and video, push logs to the cloud, run the operator interface.
 
 ### Power, heat, failure
 A Raspberry Pi 4/5 draws 0.6–3 A at 5 V depending on load and USB peripherals, so size the BEC for 5 A (the Pi 5 PSU spec): give it a dedicated 5 V/5 A BEC, not an FC pad (the "Connecting Peripherals" module). A Jetson Orin Nano draws 7–15 W (up to 25 W in the Super configuration) and its devkit barrel jack takes 9–20 V (it ships with a 19 V supply); 5 V/4 A is the old 2019 Jetson Nano (figures from the `comp-jetson-nano` module). A heatsink and airflow are mandatory: once it throttles on temperature, latency grows unpredictably. A companion failure (a hang, a reboot, a broken UART link) is something the FC must survive: GUIDED timeouts, a GCS failsafe with a deliberately chosen action, and a pilot with a companion-free mode on a switch. Test it by pulling the UART in SITL or on the bench.
@@ -79,10 +79,10 @@ Starter code for 2 and 3 is in `examples/` in the course repository.
 > - **Goal:** run a “companion” in SITL as a separate MAVLink component, log position to a file and show that stopping it in flight does not change the vehicle's behavior
 > - **Equipment and software:** SITL only (ArduPilot Copter), Python and pymavlink, a GCS with MAVLink Inspector
 > - **Input data:** none; the observer code is in the text (“Observer code and what you should see”), connection `tcp:127.0.0.1:5762`
-> - **Steps:** 1–2 — paper (picking a platform for the job, the architecture checklist before a project); 3–4 — SITL (the observer, the interval request and stopping the process in flight in LOITER)
+> - **Steps:** 1–2 are paper (picking a platform for the job, the architecture checklist before a project); 3–4 are SITL (the observer, the interval request and stopping the process in flight in LOITER)
 > - **Expected result:** component 191 in MAVLink Inspector; `companion_track.csv` with position; a note on what happened on the stop and what would happen in GUIDED
-> - **Pass criteria:** component 191 of the same system visible in the GCS; after requesting a `GLOBAL_POSITION_INT` interval of 1 000 000 µs — one line per second; stopping in flight did not change the behavior; in full in the self-check at the end
-> - **Typical errors:** empty file — interval not requested, port 5762 streams are off by default (`MAV2_POSITION = 0`); FC does not see the companion — wrong port, protocol or baud, or TX/RX swapped; a note “without the companion it crashes” — roles mixed up
+> - **Pass criteria:** component 191 of the same system visible in the GCS; after requesting a `GLOBAL_POSITION_INT` interval of 1 000 000 µs, one line per second; stopping in flight did not change the behavior; the full list is in the self-check at the end
+> - **Typical errors:** the file is empty because the interval was not requested and port 5762 streams are off by default (`MAV2_POSITION = 0`); the FC does not see the companion because of a wrong port, protocol or baud, or swapped TX/RX; a note “without the companion it crashes” mixes up the roles
 > - **Safety:** no hardware, so no physical risk
 
 ### Step 1. Picking a platform for the job
@@ -138,7 +138,7 @@ Self-check: the lab is done when the process with its own `component_id` shows i
   - What to do: check `SERIALx_PROTOCOL` and `SERIALx_BAUD`, and look for the heartbeat in MAVProxy.
 - **Symptom:** the companion reboots under throttle
   - Possible cause: power from a weak BEC, or voltage sag.
-  - What to do: a dedicated BEC/regulator with current headroom.
+  - What to do: use a dedicated BEC/regulator with current headroom.
 
 ## references
 - Companion Computers — ArduPilot Dev | https://ardupilot.org/dev/docs/companion-computers.html | primary | A
