@@ -29,8 +29,8 @@ English first, from primary sources (firmware source, official documentation, da
 back-translated from Russian. In the build, Russian is still the file source: `content/` is Russian,
 an English lesson carries `source:` and `source_hash:` (the Russian file's hash) in its front matter,
 and `check_i18n` reports it as stale when the Russian changes. Moving the build source is decision D3.
-Ukrainian must become a full translation (Alex, 7 December); the freeze of 27 November is lifted only by
-decision D7, so until then Ukrainian work is limited to the catalogs. Where each language stands:
+Ukrainian must become a full translation (Alex, 7 December), and the freeze of 27 November is lifted
+(decision D7, 8 December): Ukrainian lessons are translated section by section, each batch independently checked. Where each language stands:
 `docs/audit/LANGUAGES.md`.
 
 ## Lesson lifecycle

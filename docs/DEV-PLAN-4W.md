@@ -144,7 +144,7 @@ so slots are armed in a rolling window:
 | D4 | Supabase go-live steps (accounts) | **answered in fact 7 Dec**: accounts are live with open sign-up | — |
 | D5 | Russian term for "tuning" (about 200 uses) | **passed**: slot 53 is done, so the current wording stands | — |
 | D6 | Who writes the private items of graded control tests and final exams (`docs/CONTROL-TESTS.md`, `docs/FINAL-EXAMS.md`): Alex, Claude as files outside the repo, or none | slot 49, 15 Dec | new find-the-error items go into the public quizzes; graded banks wait |
-| D7 | Unfreeze Ukrainian (`docs/audit/LANGUAGES.md`). The decision of 27 Nov froze it until the content is complete; on 7 Dec Alex asked for full Ukrainian. Answering D3 first decides whether the work is done against Russian or against English | before L7 of the language queue | Ukrainian stays frozen: 117 stale lessons, 59 missing |
+| D7 | Unfreeze Ukrainian (`docs/audit/LANGUAGES.md`). The decision of 27 Nov froze it until the content is complete; on 7 Dec Alex asked for full Ukrainian. Answering D3 first decides whether the work is done against Russian or against English **Answered 8 Dec: Alex — unfreeze.** | before L7 of the language queue | Ukrainian stays frozen: 117 stale lessons, 59 missing |
 
 ## Plan correction, 2026-12-07 evening: languages first
 
