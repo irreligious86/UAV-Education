@@ -80,7 +80,8 @@ rows of `## references`, front matter, macro lines, whole-cell dashes and code b
 | L5 | Ukrainian interface | 1062 of 1251; the 189 absent keys are queue row 2 |
 | L6 | Ukrainian data strings (1154 empty) | D7 answered 8 Dec: open |
 | L7 | Ukrainian lessons, 176 | D7 answered 8 Dec: open; a pilot on `math` and `design` first, to measure the rate |
-| L8 | Ukrainian diagrams (3013 left), 59 quizzes, 85 task banks | open; last |
+| L8a | Ukrainian diagrams: 3013 strings left, 228 of 383 Ukrainian diagrams still show Russian (English diagrams complete) | Alex, 8 Dec: in the plan now — queue row 3, batches of ~300 strings by section (`foundation`, `link` first), each checked |
+| L8b | Ukrainian quizzes (59) and task banks (85) | open; last |
 
 ## How the survey was made
 

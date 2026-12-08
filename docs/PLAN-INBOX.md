@@ -20,4 +20,4 @@ with the slot number and commit; standing notes stay in "Standing".
 
 ## Done
 
-(none)
+- 2026-12-08 (Alex): «включи в план разработки перевод на нужные языки также диаграммы» — English diagrams are already complete; Ukrainian diagrams (L8a) moved from last into the queue as row 3 of `docs/NEXT-STEPS.md`, with a per-batch count and check (`docs/audit/LANGUAGES.md`).
