@@ -6,6 +6,14 @@ readingTime: 35 min
 firmware: any firmware
 status: published
 added: 2026-11-08
+image:
+  src: el-battery-packs.webp
+  kind: render
+  alt: "Two packs: a shrink-wrapped LiPo with main leads, an XT60 plug and a balance plug, and a Li-Ion 4S2P pack of cylindrical cells joined by nickel strips, with its own main and balance plugs"
+  caption: "LiPo and Li-Ion 4S2P: two chemistries from the lesson, each with a main and a balance plug"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/el-battery-packs.js
 tags:
   - Li-Ion
   - LiFePO4
@@ -18,7 +26,7 @@ related:
 next:
   - el-measure
 source: content/electronics/el-battery-packs.md
-source_hash: bc9b8ce977b9
+source_hash: a06623fdc524
 ---
 
 ## summary

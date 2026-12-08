@@ -67,6 +67,7 @@ Course renders (`kind: render`, CC BY-NC-SA 4.0, source = the scene file in `too
 | link-digital-video | digital air unit, antennas and camera | `link-digital-video.js` |
 | link-edgetx | handheld radio transmitter | `link-edgetx.js` |
 | link-telemetry-radios | ground and air telemetry radios | `link-telemetry-radios.js` |
+| el-battery-packs | LiPo and Li-Ion 4S2P packs | `el-battery-packs.js` |
 
 ## Making a render (no photograph, no network)
 

@@ -72,7 +72,7 @@ Order (one per hour; a lesson that already has an image is skipped):
 4. `link-digital-video` — done 8 Dec, waiting for approval
 5. `link-edgetx` — done 8 Dec, waiting for approval
 6. `link-telemetry-radios` — done 8 Dec, waiting for approval
-7. `el-battery-packs` — LiPo pack with balance lead
+7. `el-battery-packs` — done 8 Dec (LiPo and Li-Ion 4S2P), waiting for approval
 8. `el-wiring` — XT60, JST, wires and solder joint
 9. `el-measure` — multimeter probes on a board
 10. `f-frame-mech` — bare carbon frame

@@ -6,6 +6,14 @@ readingTime: 35 мин
 firmware: любая прошивка
 status: published
 added: 2026-11-08
+image:
+  src: el-battery-packs.webp
+  kind: render
+  alt: "Две сборки: LiPo в термоусадке с силовыми проводами, разъёмом XT60 и балансировочным разъёмом, и Li-Ion 4S2P из цилиндрических банок, соединённых никелевой лентой, со своим силовым и балансировочным разъёмами"
+  caption: "LiPo и Li-Ion 4S2P: две химии из урока, у каждой силовой и балансировочный разъём"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/el-battery-packs.js
 tags:
   - Li-Ion
   - LiFePO4
