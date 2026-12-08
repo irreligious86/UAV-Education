@@ -24,7 +24,28 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   // personal tables (0007) and the columns the browser reads back
   var DATA_TABLES = { user_notes: "module_id,anchor,label,body,updated_at", user_bookmarks: "module_id,anchor,label,updated_at" };
   var DOC_TABLES = { user_settings: "data", user_history: "items" };
-  var USERNAME_RE = /^[a-z0-9_]{3,32}$/;
+  // usernames as people write them (migration 0016, Alex 8 December): Latin and Cyrillic letters, digits, and inside the
+  // name space _ - . ' ’; starts and ends with a letter or a digit; 3–32 characters; case kept. The same rule is
+  // public.valid_username() in the database, and usernameKey() mirrors public.username_key(), the uniqueness skeleton.
+  var NAME_CH = "A-Za-z\u0410-\u044F\u0401\u0451\u0406\u0456\u0407\u0457\u0404\u0454\u0490\u04910-9";
+  var NAME_SEP = "_ .'\u2019-";
+  var USERNAME_RE = new RegExp("^[" + NAME_CH + "](?:[" + NAME_CH + NAME_SEP + "]*[" + NAME_CH + "])?$");
+  function usernameProblem(u) {
+    u = String(u == null ? "" : u);
+    var bad = u.replace(new RegExp("[" + NAME_CH + NAME_SEP + "]", "g"), "");
+    if (bad) return T("В имени есть знаки, которые нельзя использовать: ") + Array.from(bad).filter(function (c, i, a) { return a.indexOf(c) === i; })
+      .map(function (c) { return /\s/.test(c) ? T("невидимый пробел") : c; }).join(" ") + T(". Можно буквы (латиница и кириллица), цифры, пробел и _ - . ' внутри имени.");
+    var n = Array.from(u).length;
+    if (n < 3 || n > 32) return T("Имя пользователя: от 3 до 32 символов.");
+    if (u.indexOf("  ") >= 0) return T("В имени два пробела подряд: оставь один.");
+    if (!USERNAME_RE.test(u)) return T("Имя должно начинаться и заканчиваться буквой или цифрой.");
+    return "";
+  }
+  var KEY_FROM = "\u0430\u0435\u043E\u0440\u0441\u0443\u0445\u043A\u043C\u0442\u0432\u043D\u0437\u0456\u0457\u0458\u0451\u0491 -.'\u2019";
+  var KEY_TO = "aeopcyxkmtbh3iije\u0433_____";
+  function usernameKey(u) {
+    return Array.from(String(u || "").toLowerCase()).map(function (c) { var i = KEY_FROM.indexOf(c); return i < 0 ? c : KEY_TO.charAt(i); }).join("");
+  }
   var MIN_PASSWORD = 10;
 
   // ------------------------------------------------------------------ pure merge (unit-tested)
@@ -248,7 +269,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     if (/email not confirmed/i.test(m)) return T("Почта не подтверждена: открой ссылку из письма.");
     // narrow on purpose: a bare /username/ also swallowed the invite messages below ("this username is taken")
     if (/database error saving new user|username must be|profiles_username/i.test(m))
-      return T("Имя пользователя занято или не подходит (3–32 символа: латинские буквы, цифры и _). Возьми другое.");
+      return T("Имя пользователя занято или похоже на чужое (заглавные буквы, похожие латинские и кириллические буквы и разделители не делают имя новым). Возьми другое.");
     if (/feedback rate limit/i.test(m)) return T("Слишком много сообщений: не больше 10 в час и 50 в сутки. Попробуй позже.");
     if (/user_notes limit reached/i.test(m)) return T("Достигнут предел: не больше 2000 заметок на аккаунт.");
     if (/user_bookmarks limit reached/i.test(m)) return T("Достигнут предел: не больше 1000 закладок на аккаунт.");
@@ -282,7 +303,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     if (/token has expired or is invalid|otp_expired|otp expired|invalid otp/i.test(m)) return T("Код не подошёл или устарел. Проверь цифры и почту; если письму больше часа — запроси новое (зарегистрируйся ещё раз или нажми «Забыли пароль»).");
     if (/this invite has been used/i.test(m)) return T("Этим приглашением уже воспользовались: менять его нельзя, можно только удалить запись.");
     if (/invites_pkey|invites_username_key/i.test(m)) return T("Такое приглашение уже есть.");
-    if (/invites_username_check/i.test(m)) return T("Имя пользователя: 3–32 символа, латинские буквы, цифры и _.");
+    if (/invites_username_check/i.test(m)) return T("Имя пользователя: 3–32 символа — буквы (латиница и кириллица), цифры, внутри имени пробел и _ - . '.");
     if (/invites_email_check/i.test(m)) return T("Почта написана с ошибкой: нужен вид имя@домен, без пробелов и русских букв.");
     if (/invites_note_check/i.test(m)) return T("Заметка: от 1 до 200 символов.");
     if (/invites_role_check/i.test(m)) return T("Роль в приглашении: student или admin.");
@@ -489,27 +510,14 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     if (name === "code") return { el: bad, text: T("Код из письма — это 6 цифр.") };
     if (name === "email") return { el: bad, text: T("Почта написана с ошибкой: нужен вид имя@домен, без пробелов и русских букв.") };
     if (name === "password") return { el: bad, text: T("Пароль короткий: минимум ") + (bad.getAttribute("minlength") || MIN_PASSWORD) + T(" символов.") };
-    if (name === "username" && /[^A-Za-z0-9_]/.test(v))
-      return { el: bad, text: T("В имени пользователя есть лишние знаки: можно только латинские буквы, цифры и _. Убери: ")
-        + v.replace(/[A-Za-z0-9_]/g, "").split("").filter(function (c, i, arr) { return arr.indexOf(c) === i; }).join(" ") };
-    if (name === "username") return { el: bad, text: T("Имя пользователя: 3–32 символа, латинские буквы, цифры и _.") };
+    if (name === "username") return { el: bad, text: usernameProblem(v) || T("Имя пользователя: от 3 до 32 символов.") };
     return { el: bad, text: T("Поле заполнено не так, как ждёт форма: проверь подсказку под ним.") };
   }
 
-  // The name is stored in lower case (signUp/rename lowercase it), so lower it while it is typed: the student sees
-  // the name he will actually get, and a capital letter from the phone keyboard stops failing the pattern.
-  function wireLowercase(form) {
-    form.querySelectorAll('input[name="username"]').forEach(function (inp) {
-      inp.addEventListener("input", function (e) {
-        if (e.isComposing) return;                      // an IME is mid-composition: leave it alone
-        var low = inp.value.toLowerCase();
-        if (low === inp.value || low.length !== inp.value.length) return;   // 'İ'.toLowerCase() is two characters
-        var at = inp.selectionStart, to = inp.selectionEnd;
-        inp.value = low;
-        try { inp.setSelectionRange(at, to); } catch (err) { /* a field that keeps no selection */ }
-      });
-    });
-  }
+  // Until 0016 the name was stored in lower case and lowered as it was typed. Now the case is the user's (Alex,
+  // 8 December); the function stays for the pages that still call it and does nothing.
+  function wireLowercase(form) { return form; }
+
 
   function need() { if (!st.client) throw new Error(T("аккаунты выключены")); }
 
@@ -517,15 +525,15 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     get enabled() { return !!CFG.enabled; },
     USERNAME_RE: USERNAME_RE, MIN_PASSWORD: MIN_PASSWORD,
     merge: merge, humanError: humanError,
-    invalidReason: invalidReason, wireLowercase: wireLowercase,
+    invalidReason: invalidReason, wireLowercase: wireLowercase, usernameProblem: usernameProblem, usernameKey: usernameKey,
     init: init,
     state: snapshot,
     onChange: function (cb) { listeners.push(cb); },
 
     signUp: function (email, username, password) {
       need();
-      username = String(username || "").trim().toLowerCase();
-      if (!USERNAME_RE.test(username)) return Promise.reject(new Error(T("Имя пользователя: 3–32 символа, латинские буквы, цифры и _.")));
+      username = String(username || "").trim();
+      var pr = usernameProblem(username); if (pr) return Promise.reject(new Error(pr));
       if (String(password || "").length < MIN_PASSWORD) return Promise.reject(new Error(T("Пароль: минимум ") + MIN_PASSWORD + T(" символов.")));
       return st.client.auth.signUp({ email: email, password: password,
         options: { data: { username: username }, emailRedirectTo: location.origin + location.pathname } })
@@ -597,8 +605,8 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     avatarUrl: avatarUrl,
     rename: function (username) {
       need();
-      username = String(username || "").trim().toLowerCase();
-      if (!USERNAME_RE.test(username)) return Promise.reject(new Error(T("Имя пользователя: 3–32 символа, латинские буквы, цифры и _.")));
+      username = String(username || "").trim();
+      if (usernameProblem(username)) return Promise.reject(new Error(usernameProblem(username)));
       return st.client.from("profiles").update({ username: username }).eq("id", uid()).then(check).then(loadProfile).then(notify);
     },
     syncNow: function () {
@@ -749,9 +757,9 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     createInvite: function (inv) {
       need();
       var email = String((inv && inv.email) || "").trim().toLowerCase();
-      var username = String((inv && inv.username) || "").trim().toLowerCase();
+      var username = String((inv && inv.username) || "").trim();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return Promise.reject(new Error(T("Почта написана с ошибкой: нужен вид имя@домен, без пробелов и русских букв.")));
-      if (username && !USERNAME_RE.test(username)) return Promise.reject(new Error(T("Имя пользователя: 3–32 символа, латинские буквы, цифры и _.")));
+      if (username && usernameProblem(username)) return Promise.reject(new Error(usernameProblem(username)));
       var row = { email: email, username: username || null, role: inv.role || "student",
                   cohort_id: inv.cohort_id || null, note: String(inv.note || "").trim() || null };
       return st.client.from("invites").insert(row).then(check);
@@ -765,9 +773,9 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     mailInvite: function (email, username) {
       need();
       email = String(email || "").trim().toLowerCase();
-      username = String(username || "").trim().toLowerCase();
+      username = String(username || "").trim();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return Promise.reject(new Error(T("Почта написана с ошибкой: нужен вид имя@домен, без пробелов и русских букв.")));
-      if (!USERNAME_RE.test(username)) return Promise.reject(new Error(T("Имя пользователя: 3–32 символа, латинские буквы, цифры и _.")));
+      if (usernameProblem(username)) return Promise.reject(new Error(usernameProblem(username)));
       return st.client.auth.signInWithOtp({ email: email, options: {
         shouldCreateUser: true, emailRedirectTo: new URL(root() + "pages/account.html", location.href).href,
         data: { username: username, invited: true } } }).then(check);

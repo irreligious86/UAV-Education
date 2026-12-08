@@ -458,3 +458,23 @@ a student who used an invite (the Auth admin API would 500), and the profile tha
 superadmin undeletable as soon as he wrote one. Migration 0015 runs the trigger only at `pg_trigger_depth() = 0`,
 replaces `invites_used_together` with "used_by implies used_at", fixes the `FOUND` guard, keeps the roster's name
 only while it is free, and keeps `cohort_members.added_by`. Register: A-099 … A-105.
+
+## 17. Usernames as people write them (8 December 2026)
+
+Alex: «Пусть будет имя с большой или маленькой буквы, это пользователю решать. И латиница, и кириллица. И давай
+спецсимволы разрешим самые ходовые для имён, кроме опасных».
+
+- **Allowed** (migration 0016, `public.valid_username()`, mirrored by `usernameProblem()` in `account.js`): Latin and
+  Cyrillic letters, Ukrainian і ї є ґ included; digits; inside the name space, `_`, `-`, `.` and the apostrophe
+  (`'` or `’`, as in Мар'яна). It starts and ends with a letter or a digit, has no double space, 3–32 characters.
+  The case is kept as typed. Everything else is refused, and the page names the characters to remove: `< > " & / \`
+  `` ` `` `$ ; % { }`, emoji, control and invisible characters — nothing that could break a page, a CSV export or a log.
+- **Uniqueness** is on a skeleton, `public.username_key()` (mirrored by `usernameKey()`): lower case, the Cyrillic
+  letters that look like Latin ones folded onto them (а е о р с у х к м т в н з і ї ё ґ), every separator folded onto
+  one. So "Voron", "voron", "Vоron" with a Cyrillic о, and Cyrillic "Ворон" against Latin "Bopoh" cannot coexist and
+  pose as each other, while "Ворон" and "Voron" can. The old case-sensitive unique constraints are replaced by unique
+  indexes on the skeleton; the invite trigger, the sign-up trigger and the one-time superadmin bootstrap compare by it.
+- **Existing names** (all lower-case `a-z0-9_`) are valid under the new rule and collide with nothing, so the migration
+  only replaces constraints.
+- **Tests:** `supabase/tests/test_rls.py` (18 refused names, 14 accepted ones, six look-alike pairs, the same name in two
+  scripts), `test_invites.py`; `tests/e2e/accounts.e2e.js` cases 1c and 14.

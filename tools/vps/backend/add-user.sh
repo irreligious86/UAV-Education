@@ -44,10 +44,10 @@ done
 EMAIL=$(printf '%s' "$EMAIL" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')
 [[ "$EMAIL" == *@*.* ]] || die "that is not an email address"
 if [ -z "$USERNAME" ] && [ -t 0 ]; then
-  read -r -p "Username, 3-32 of a-z 0-9 _ (empty: the student picks it himself): " USERNAME
+  read -r -p "Username, 3-32: letters (Latin or Cyrillic), digits, space _ - . ' inside (empty: the student picks it): " USERNAME
 fi
-USERNAME=$(printf '%s' "$USERNAME" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')
-[ -z "$USERNAME" ] || [[ "$USERNAME" =~ ^[a-z0-9_]{3,32}$ ]] || die "username must be 3-32 characters: a-z, 0-9, _"
+USERNAME=$(printf '%s' "$USERNAME" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')   # the case is kept (0016)
+# the rule itself lives in the database (public.valid_username), which the insert below enforces
 [ "$ROLE" = student ] || [ "$ROLE" = admin ] || die "role must be student or admin"
 # an account created here is created before the student types anything, so the name has to be known now; only
 # --row-only can leave it to him, because there he fills in the sign-up form himself

@@ -93,7 +93,7 @@
         <p class="gc-muted">The row says who is expected: the address, the name, the role and the group. With “Send the letter” ticked, a letter from noreply@voron-cloud.uk goes out at once: its link creates the account with that name, role and group, opens the Account page and asks the student to choose a password. Without the tick the student signs up himself on the Account page and gets the same from the row; the letter can also be sent later, with the button in the list.</p>
         <form class="acc-form adm-invite" data-adm-invite-form>
           <label>Email <input type="email" name="email" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
-          <label>Username <input type="text" name="username" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" pattern="[A-Za-z0-9_]{3,32}" title="3–32 characters: Latin letters, digits and _">
+          <label>Username <input type="text" name="username" autocomplete="off" autocorrect="off" spellcheck="false" minlength="3" maxlength="32">
             <small class="gc-muted">may be left empty — then the student picks the name</small></label>
           <label>Role <select name="role"><option value="student">student</option><option value="admin">admin</option></select></label>
           <label>Group <select name="cohort_id" data-adm-invite-cohort><option value="">no group</option></select></label>

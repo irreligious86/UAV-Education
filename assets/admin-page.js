@@ -102,10 +102,11 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     if (inv.username) return inv.username;
     var base = String(inv.email).split("@")[0].toLowerCase().replace(/[^a-z0-9_]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 28);
     if (base.length < 3) base = ("user_" + base).slice(0, 28);
-    var taken = {}; model.rows.forEach(function (r) { taken[r.username] = 1; });
-    model.invites.forEach(function (i) { if (i.username && i.email !== inv.email) taken[i.username] = 1; });
+    var key = window.UAVAccount.usernameKey, taken = {};       // taken by skeleton, as the database compares (0016)
+    model.rows.forEach(function (r) { taken[key(r.username)] = 1; });
+    model.invites.forEach(function (i) { if (i.username && i.email !== inv.email) taken[key(i.username)] = 1; });
     var name = base, k = 1;
-    while (taken[name]) name = base + "_" + (++k);
+    while (taken[key(name)]) name = base + "_" + (++k);
     return name;
   }
 
@@ -128,7 +129,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     var q = ($("[data-adm-filter]").value || "").trim().toLowerCase();
     var g = $("[data-adm-cohort]").value;
     return model.rows.filter(function (r) {
-      if (q && r.username.indexOf(q) < 0 && String(r.email).toLowerCase().indexOf(q) < 0) return false;
+      if (q && String(r.username).toLowerCase().indexOf(q) < 0 && String(r.email).toLowerCase().indexOf(q) < 0) return false;
       var mine = groupsOf(r.id);
       if (g === "-") return mine.length === 0;
       return !g || mine.indexOf(g) >= 0;
@@ -349,7 +350,6 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
         $("[data-adm-invites-panel]").hidden = false;
         var form = $("[data-adm-invite-form]");
         form.noValidate = true;                               // the page says what is wrong itself (§15)
-        A.wireLowercase(form);                                // the name is stored in lower case: show that at once
         form.addEventListener("submit", function (e) {
           e.preventDefault();
           if (!form.checkValidity()) {

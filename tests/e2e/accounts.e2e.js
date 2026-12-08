@@ -61,8 +61,7 @@ const LOCAL = "uav-student:progress:v1";
     await p.click('[data-tab="register"]');
     const f = '[data-form="register"]';
     await p.fill(`${f} [name=username]`, "Jarikon1234");
-    assert.strictEqual(await p.inputValue(`${f} [name=username]`), "jarikon1234", "the name is lowercased as it is typed");
-    assert.strictEqual(await p.getAttribute(`${f} [name=username]`, "autocapitalize"), "none");
+    assert.strictEqual(await p.inputValue(`${f} [name=username]`), "Jarikon1234", "0016: the case is the user's");
     assert.strictEqual(await p.getAttribute(`${f} [name=email]`, "autocapitalize"), "none");
     await p.fill(`${f} [name=email]`, "jarik@example.org");
     await p.fill(`${f} [name=password]`, "short");
@@ -71,17 +70,17 @@ const LOCAL = "uav-student:progress:v1";
     assert.strictEqual(await p.getAttribute("[data-acc-msg]", "data-state"), "critical");
     assert.strictEqual(await p.isVisible('[data-acc="user"]'), false);
     // a character the name cannot hold: the message names the character to remove
-    await p.evaluate((sel) => { const i = document.querySelector(sel); i.value = "jarik-1234"; }, `${f} [name=username]`);
+    await p.evaluate((sel) => { const i = document.querySelector(sel); i.value = "jarik<1234>"; }, `${f} [name=username]`);
     await p.fill(`${f} [name=password]`, "goodpassword1");
     await p.click(`${f} gc-button[type=submit]`);
-    assert.match(await p.textContent("[data-acc-msg]"), /лишние знаки.*-/s, "the forbidden character is named");
+    assert.match(await p.textContent("[data-acc-msg]"), /нельзя использовать: < >/, "the forbidden characters are named");
     assert.strictEqual(await p.isVisible('[data-acc="user"]'), false);
-    // and a name the phone capitalised now goes through
-    await p.fill(`${f} [name=username]`, "Jarikon1234");
+    // a name with capitals, Cyrillic, a space and an apostrophe goes through as typed
+    await p.fill(`${f} [name=username]`, "Мар'яна К");
     await p.click(`${f} gc-button[type=submit]`);
     await p.waitForSelector('[data-acc="user"]:not([hidden])');
-    assert.strictEqual(await p.textContent("[data-acc-username]"), "jarikon1234");
-    await ctx.close(); ok("register: the page names a bad field itself; a capitalised name is lowercased and accepted");
+    assert.strictEqual(await p.textContent("[data-acc-username]"), "Мар'яна К");
+    await ctx.close(); ok("register: the page names a bad field itself; a name keeps its case, Cyrillic and inner punctuation");
   }
 
   const ctx = await browser.newContext({ viewport: { width: 390, height: 860 } });
@@ -270,7 +269,7 @@ const LOCAL = "uav-student:progress:v1";
     await p.click(`${f} gc-button[type=submit]`);
     await p.waitForFunction(() => /уже есть аккаунт/.test(document.querySelector("[data-acc-msg]").textContent));
     await p.fill(`${f} [name=email]`, "yaroslav@example.org");
-    await p.fill(`${f} [name=username]`, "Alice");                  // the name is taken, capitals and all
+    await p.fill(`${f} [name=username]`, "Аlice");                  // taken: capitals and a Cyrillic А do not make it new
     await p.click(`${f} gc-button[type=submit]`);
     await p.waitForFunction(() => /имя пользователя уже занято/i.test(document.querySelector("[data-acc-msg]").textContent));
     await p.fill(`${f} [name=username]`, "Yaroslav_M");
@@ -281,7 +280,7 @@ const LOCAL = "uav-student:progress:v1";
     const inv = await p.evaluate(() => JSON.parse(localStorage.getItem("fake-supabase-db")).invites);
     assert.strictEqual(inv.length, 1);
     assert.strictEqual(inv[0].email, "yaroslav@example.org");
-    assert.strictEqual(inv[0].username, "yaroslav_m", "the name is stored in lower case");
+    assert.strictEqual(inv[0].username, "Yaroslav_M", "0016: the name is stored as typed");
     assert.strictEqual(inv[0].role, "admin");
     assert.strictEqual(inv[0].created_by, "u-boss");
     assert.strictEqual(await p.inputValue(`${f} [name=email]`), "", "the form is cleared after a row is written");
@@ -290,7 +289,7 @@ const LOCAL = "uav-student:progress:v1";
     let otp = await p.evaluate(() => JSON.parse(localStorage.getItem("fake-supabase-db")).otp);
     assert.strictEqual(otp.length, 1);
     assert.strictEqual(otp[0].email, "yaroslav@example.org");
-    assert.deepStrictEqual(otp[0].options.data, { username: "yaroslav_m", invited: true });
+    assert.deepStrictEqual(otp[0].options.data, { username: "Yaroslav_M", invited: true });
     assert.strictEqual(otp[0].options.shouldCreateUser, true);
     assert.match(otp[0].options.emailRedirectTo, /\/pages\/account\.html$/);
     // a row without a name and without the letter, then the letter from the list: the name is made from the address

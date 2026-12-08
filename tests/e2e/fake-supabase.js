@@ -19,6 +19,8 @@
   function ok(data) { return Promise.resolve({ data: data, error: null }); }
   function fail(m) { return Promise.resolve({ data: null, error: { message: m } }); }
   var listeners = [];
+  // the database compares names by skeleton (0016); the page's own copy of that function is the reference here
+  function nk(s) { return window.UAVAccount && window.UAVAccount.usernameKey ? window.UAVAccount.usernameKey(s) : String(s || "").toLowerCase(); }
   function emit(ev, s) { listeners.forEach(function (cb) { cb(ev, s); }); }
   window.__fakeCalls = [];
 
@@ -115,7 +117,7 @@
           for (var ii = 0; ii < rows.length; ii++) {
             var iv = rows[ii], mail = String(iv.email || "");
             if (db.users.some(function (x) { return String(x.email).toLowerCase() === mail; })) return fail("this e-mail already has an account");
-            if (iv.username && db.users.some(function (x) { return x.username === iv.username; })) return fail("this username is taken");
+            if (iv.username && db.users.some(function (x) { return nk(x.username) === nk(iv.username); })) return fail("this username is taken");
             if (db.invites.some(function (x) { return x.email === mail; })) return fail('duplicate key value violates unique constraint "invites_pkey"');
             var row = Object.assign({ username: null, role: "student", cohort_id: null, note: null, used_at: null, used_by: null },
                                     iv, { created_by: u.id, created_at: new Date().toISOString() });
@@ -180,7 +182,7 @@
           if (window.__fakeLangFail) return ok(returning ? [] : null);   // a server that ignores the change
           u.lang = payload.lang; save(db); return ok(returning ? [{ lang: u.lang }] : null);
         }
-        if (db.users.some(function (x) { return x.username === payload.username && x.id !== u.id; })) return fail("duplicate key value violates unique constraint");
+        if (db.users.some(function (x) { return nk(x.username) === nk(payload.username) && x.id !== u.id; })) return fail("duplicate key value violates unique constraint");
         u.username = payload.username; save(db); return ok(null);
       }
       var rows = rowsFor(table, db, u).filter(function (r) { return filters.every(function (f) { return String(r[f[0]]) === String(f[1]); }); });
@@ -201,7 +203,7 @@
         var db = load();
         if (db.users.some(function (x) { return x.email === o.email; })) return fail("User already registered");
         var un = o.options.data.username;
-        if (db.users.some(function (x) { return x.username === un; })) return fail("Database error saving new user");
+        if (db.users.some(function (x) { return nk(x.username) === nk(un); })) return fail("Database error saving new user");
         var u = { id: "u-" + Math.random().toString(36).slice(2, 10), email: o.email, username: un, password: o.password, role: "student", created_at: new Date().toISOString() };
         db.users.push(u); db.progress[u.id] = { data: {}, updated_at: u.created_at }; save(db);
         var s = { user: { id: u.id, email: u.email } }; setSess(s); emit("SIGNED_IN", s);

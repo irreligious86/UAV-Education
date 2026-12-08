@@ -60,7 +60,7 @@ def test_the_address_and_the_name_have_to_look_right(db, users):
     for bad in ("new@example", "newexample.org", "a@b.c" * 60):
         savepoint_raises(db, psycopg.errors.CheckViolation,
                          "insert into public.invites (email) values (%s)", (bad,))
-    for bad in ("ne", "new bie", "n" * 33):
+    for bad in ("ne", "n" * 33, "new  bie", "-newbie", "<b>new</b>", "new;bie"):
         savepoint_raises(db, psycopg.errors.CheckViolation,
                          "insert into public.invites (email, username) values ('new@example.org', %s)", (bad,))
 
@@ -71,7 +71,8 @@ def test_the_address_and_the_name_are_normalised_not_refused(db, users):
     savepoint_raises(db, psycopg.errors.UniqueViolation,
                      "insert into public.invites (email) values (' ALICE@example.org ')")
     db.execute("insert into public.invites (email, username) values (' NEW@example.org ', ' Newbie ')")
-    assert db.execute("select email, username from public.invites").fetchone() == ("new@example.org", "newbie")
+    # 0016: the name keeps its case as the superadmin typed it; only the spaces around it go
+    assert db.execute("select email, username from public.invites").fetchone() == ("new@example.org", "Newbie")
 
 
 def test_the_client_cannot_forge_who_wrote_the_row(db, users):

@@ -1336,8 +1336,8 @@ def render_account(model: dict) -> str:
       </form>
       <form class="acc-form" data-form="register" id="acc-register" method="post" action="#" hidden>
         <label>Почта <input type="email" name="email" id="acc-register-email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
-        <label>Имя пользователя <input type="text" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" pattern="[A-Za-z0-9_]{3,32}" title="3–32 символа: латинские буквы, цифры и _" required>
-          <small class="gc-muted">3–32 символа: латинские буквы, цифры, _ — его видит администрация. Заглавные буквы сами станут строчными.</small></label>
+        <label>Имя пользователя <input type="text" name="username" autocomplete="nickname" autocorrect="off" spellcheck="false" minlength="3" maxlength="32" required>
+          <small class="gc-muted">3–32 символа: буквы (латиница и кириллица, с большой или маленькой — как напишешь), цифры, а внутри имени пробел и _ - . ' — его видит администрация. Имя, которое отличается от занятого только регистром или похожей буквой, считается занятым.</small></label>
         <label>Пароль <input type="password" name="password" autocomplete="new-password" minlength="10" title="Минимум 10 символов" required>
           <small class="gc-muted">минимум 10 символов</small></label>
         <gc-button type="submit">Зарегистрироваться</gc-button>
@@ -1377,7 +1377,7 @@ def render_account(model: dict) -> str:
       <p class="gc-muted">Почта: <span data-acc-email></span> · данные в аккаунте: <span class="gc-tag" data-acc-sync></span> <button type="button" class="gc-tag" data-acc-sync-now hidden>Повторить сохранение</button></p>
       <p class="gc-muted" data-acc-groups hidden>Группы: <span data-acc-group-names></span></p>
       <form class="acc-form acc-form--inline" data-form="rename" hidden>
-        <label>Сменить имя <input type="text" name="username" autocapitalize="none" autocorrect="off" spellcheck="false" pattern="[A-Za-z0-9_]{3,32}" title="3–32 символа: латинские буквы, цифры и _" required></label>
+        <label>Сменить имя <input type="text" name="username" autocomplete="nickname" autocorrect="off" spellcheck="false" minlength="3" maxlength="32" required></label>
         <gc-button type="submit" variant="secondary">Сохранить</gc-button>
       </form>
       <div class="progress-actions">
@@ -1605,7 +1605,7 @@ def render_admin(model: dict) -> str:
         <p class="gc-muted">Запись говорит, кого ждём: почта, имя, роль и группа. С галочкой «Отправить письмо» на почту сразу уходит письмо от noreply@voron-cloud.uk: ссылка из него создаёт аккаунт с этими именем, ролью и группой, открывает «Кабинет» и просит студента придумать пароль. Без галочки студент регистрируется сам на странице «Кабинет» и получает из записи то же самое; письмо можно отправить и позже — кнопкой в списке.</p>
         <form class="acc-form adm-invite" data-adm-invite-form>
           <label>Почта <input type="email" name="email" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
-          <label>Имя пользователя <input type="text" name="username" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" pattern="[A-Za-z0-9_]{3,32}" title="3–32 символа: латинские буквы, цифры и _">
+          <label>Имя пользователя <input type="text" name="username" autocomplete="off" autocorrect="off" spellcheck="false" minlength="3" maxlength="32">
             <small class="gc-muted">можно оставить пустым — тогда имя выберет сам студент</small></label>
           <label>Роль <select name="role"><option value="student">студент</option><option value="admin">админ</option></select></label>
           <label>Группа <select name="cohort_id" data-adm-invite-cohort><option value="">без группы</option></select></label>

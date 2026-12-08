@@ -18,14 +18,37 @@ from conftest import act, as_postgres, savepoint_raises, signup
 def test_signup_creates_profile_and_progress(db):
     uid = signup(db, "Alex_86", "Alex@Example.org")
     row = db.execute("select username, email, role from public.profiles where id = %s", (uid,)).fetchone()
-    assert row == ("alex_86", "Alex@Example.org", "student")
+    assert row == ("Alex_86", "Alex@Example.org", "student")   # 0016: the case is the user's
     assert db.execute("select data from public.progress where user_id = %s", (uid,)).fetchone() == ({},)
 
 
-@pytest.mark.parametrize("bad", ["ab", "with space", "dash-name", "x" * 33, ""])
+@pytest.mark.parametrize("bad", ["ab", "x" * 33, "", "  ", "-dash", "dash-", "two  spaces", "<b>x</b>", "a/b/c", "semi;colon",
+                                 "$var", "quo\"te", "amp&er", "emoji😀x", "zero\u200bwidth", "tab\tname", "back`tick", "ab'"])
 def test_signup_rejects_bad_username(db, bad):
     savepoint_raises(db, errors.InvalidParameterValue, "insert into auth.users (email, raw_user_meta_data) values (%s, %s)",
                      ("x@example.org", json.dumps({"username": bad})))
+
+
+@pytest.mark.parametrize("good", ["Alex", "abc", "Саня", "Мар'яна", "Мар’яна", "Іван Франко", "sasha.k", "Ivan-2", "Ярослав_M",
+                                  "Ґанна", "Їжак", "Єва", "x" * 32, "007"])
+def test_signup_accepts_names_people_write(db, good):
+    uid = signup(db, good, f"{uuid.uuid4().hex[:8]}@example.org")
+    assert db.execute("select username from public.profiles where id = %s", (uid,)).fetchone() == (good.strip(),)
+
+
+@pytest.mark.parametrize("first,second", [("Voron", "voron"), ("Voron", "Vоron"), ("Ворон", "Bopoh"), ("ivan_2", "Ivan 2"),
+                                          ("Sasha.K", "sasha-k"), ("Мар'яна", "мар’яна")])
+def test_lookalike_names_cannot_coexist(db, first, second):
+    """0016: uniqueness is on the skeleton (case, Cyrillic look-alikes and separators folded), not on the text."""
+    signup(db, first, "one@example.org")
+    savepoint_raises(db, errors.UniqueViolation, "insert into auth.users (email, raw_user_meta_data) values (%s, %s)",
+                     ("two@example.org", json.dumps({"username": second})))
+
+
+def test_the_same_name_in_two_scripts_is_two_names(db):
+    signup(db, "Voron", "one@example.org")
+    signup(db, "Ворон", "two@example.org")
+    assert db.execute("select count(*) from public.profiles where username in ('Voron', 'Ворон')").fetchone() == (2,)
 
 
 def test_signup_rejects_duplicate_username(db):

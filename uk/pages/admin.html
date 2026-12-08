@@ -93,7 +93,7 @@
         <p class="gc-muted">Запис каже, на кого чекаємо: пошта, ім’я, роль і група. З позначкою «Надіслати лист» на пошту одразу йде лист від noreply@voron-cloud.uk: посилання з нього створює акаунт із цими ім’ям, роллю та групою, відкриває «Кабінет» і просить студента вигадати пароль. Без позначки студент реєструється сам на сторінці «Кабінет» і отримує із запису те саме; лист можна надіслати й пізніше — кнопкою у списку.</p>
         <form class="acc-form adm-invite" data-adm-invite-form>
           <label>Пошта <input type="email" name="email" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
-          <label>Ім'я користувача <input type="text" name="username" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" pattern="[A-Za-z0-9_]{3,32}" title="3–32 символи: латинські літери, цифри та _">
+          <label>Ім'я користувача <input type="text" name="username" autocomplete="off" autocorrect="off" spellcheck="false" minlength="3" maxlength="32">
             <small class="gc-muted">можна залишити порожнім — тоді ім'я обере сам студент</small></label>
           <label>Роль <select name="role"><option value="student">студент</option><option value="admin">адмін</option></select></label>
           <label>Група <select name="cohort_id" data-adm-invite-cohort><option value="">без групи</option></select></label>

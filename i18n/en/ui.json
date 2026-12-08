@@ -1235,5 +1235,14 @@
  "Почта подтверждена, ты вошёл.": "Address confirmed, you are signed in.",
  "Введи код из письма.": "Enter the code from the letter.",
  "Отправлено · повтор через ": "Sent · again in ",
- " с": " s"
+ " с": " s",
+ "В имени есть знаки, которые нельзя использовать: ": "The name has characters it cannot use: ",
+ "невидимый пробел": "an invisible space",
+ ". Можно буквы (латиница и кириллица), цифры, пробел и _ - . ' внутри имени.": ". Allowed: letters (Latin and Cyrillic), digits, and space _ - . ' inside the name.",
+ "Имя пользователя: от 3 до 32 символов.": "Username: 3 to 32 characters.",
+ "В имени два пробела подряд: оставь один.": "The name has two spaces in a row: keep one.",
+ "Имя должно начинаться и заканчиваться буквой или цифрой.": "The name must start and end with a letter or a digit.",
+ "Имя пользователя занято или похоже на чужое (заглавные буквы, похожие латинские и кириллические буквы и разделители не делают имя новым). Возьми другое.": "The username is taken or looks like someone else's (capitals, look-alike Latin and Cyrillic letters and separators do not make a name new). Pick another.",
+ "Имя пользователя: 3–32 символа — буквы (латиница и кириллица), цифры, внутри имени пробел и _ - . '.": "Username: 3–32 characters — letters (Latin and Cyrillic), digits, and space _ - . ' inside the name.",
+ "3–32 символа: буквы (латиница и кириллица, с большой или маленькой — как напишешь), цифры, а внутри имени пробел и _ - . ' — его видит администрация. Имя, которое отличается от занятого только регистром или похожей буквой, считается занятым.": "3–32 characters: letters (Latin and Cyrillic, upper or lower case, as you write it), digits, and space _ - . ' inside the name; the course staff see it. A name that differs from a taken one only in case or a look-alike letter counts as taken."
 }
