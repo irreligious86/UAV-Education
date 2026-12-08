@@ -130,7 +130,18 @@ def main() -> int:
             p = base / f"{name}.json"
             if p.is_file():
                 d, t = check_catalog(p, errors, strict=l["code"] in STRICT_LANGS)
-                parts.append(f"{name} {d}/{t}")
+                # counted against the English catalog, which the strict check keeps complete: counted against
+                # itself, a catalog hides every key that was never added to it ("ui 1052/1052" while English had
+                # 1241 — weekly review, 7 December 2026)
+                ref = ROOT / "i18n" / "en" / f"{name}.json"
+                if l["code"] != "en" and ref.is_file():
+                    need = {k for k in json.loads(ref.read_text(encoding="utf-8")) if not k.startswith("@")}
+                    have = {k: v for k, v in json.loads(p.read_text(encoding="utf-8")).items() if not k.startswith("@")}
+                    d = sum(1 for k in need if isinstance(have.get(k), str) and have[k])
+                    absent = len(need - set(have))
+                    parts.append(f"{name} {d}/{len(need)}" + (f" ({absent} absent)" if absent else ""))
+                else:
+                    parts.append(f"{name} {d}/{t}")
         mods = {"ok": 0, "stale": 0}
         n_src = 0
         for src in sorted((ROOT / "content").rglob("*.md")):

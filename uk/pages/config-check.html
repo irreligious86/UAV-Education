@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Проверка конфигурации — UAV Student</title>
+  <title>Перевірка конфігурації — UAV Student</title>
   <meta name="description" content="Інженерний курс з БпЛА: від фізики польоту до власних прошивок і бортових комп&#x27;ютерів.">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="../../manifest.webmanifest">
@@ -59,15 +59,15 @@
     </div>
   </header>
   <main class="gc-container site-main">
-    <h1 class="gc-display">Проверка конфигурации</h1>
-    <p class="gc-muted">Вставь diff all из Betaflight или INAV, файл параметров ArduPilot (.param) или PX4 (.params): страница сверит его с критериями лабораторных «настройка с нуля». Текст никуда не отправляется — проверка идёт в браузере.</p>
+    <h1 class="gc-display">Перевірка конфігурації</h1>
+    <p class="gc-muted">Встав diff all із Betaflight або INAV, файл параметрів ArduPilot (.param) чи PX4 (.params): сторінка звірить його з критеріями лабораторних «налаштування з нуля». Текст нікуди не надсилається — перевірка йде в браузері.</p>
     <section class="gc-panel">
-      <label class="cc-label">Формат <select data-cc-kind><option value="">определить сам</option><option value="betaflight">Betaflight diff all</option><option value="inav">INAV diff all</option><option value="ardupilot">ArduPilot .param</option><option value="px4">PX4 .params</option></select></label>
+      <label class="cc-label">Формат <select data-cc-kind><option value="">визначити самому</option><option value="betaflight">Betaflight diff all</option><option value="inav">INAV diff all</option><option value="ardupilot">ArduPilot .param</option><option value="px4">PX4 .params</option></select></label>
       <textarea class="cc-input" data-cc-input rows="14" spellcheck="false" placeholder="# diff all"></textarea>
       <div class="progress-actions"><gc-button data-cc-run>Перевірити</gc-button></div>
       <p class="progress-headline" data-cc-summary aria-live="polite"></p>
       <ul class="cc-results" data-cc-results></ul>
-      <p class="gc-muted">Проверка видит только то, что есть в тексте: порядок моторов, калибровку датчиков и failsafe на столе она не заменяет.</p>
+      <p class="gc-muted">Перевірка бачить лише те, що є в тексті: порядок моторів, калібрування датчиків і failsafe на столі вона не замінює.</p>
     </section>
   </main>
   <footer class="gc-container site-footer gc-muted">
