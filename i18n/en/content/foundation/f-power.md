@@ -6,6 +6,14 @@ readingTime: 20 min
 firmware: any firmware
 status: published
 added: 2026-11-07
+image:
+  src: f-power.webp
+  kind: render
+  alt: "A charging bench: a balance charger with a screen and a knob, a LiPo on charge with its main and balance leads and a cell checker reading 4.20, and a fire-resistant LiPo bag with another pack inside"
+  caption: "Charging a LiPo: the charger, a cell checker at 4.20 V and the fire-resistant bag beside it"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/f-power.js
 tags:
   - LiPo
   - Li-Ion
@@ -16,7 +24,7 @@ related:
 next:
   - f-motors-esc
 source: content/foundation/f-power.md
-source_hash: b6df2e46cda4
+source_hash: 4a1b8a3d195f
 ---
 
 ## summary

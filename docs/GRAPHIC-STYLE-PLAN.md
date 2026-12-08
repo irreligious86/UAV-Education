@@ -77,7 +77,7 @@ Order (one per hour; a lesson that already has an image is skipped):
 9. `el-measure` — done 8 Dec, waiting for approval
 10. `f-frame-mech` — done 8 Dec, waiting for approval
 11. `f-fc-sensors` — done 8 Dec, waiting for approval
-12. `f-power` — battery, PDB and XT60
+12. `f-power` — done 8 Dec (charging bench: charger, cell checker, LiPo bag), waiting for approval
 13. then the rest of foundation, electronics, design and the airframe lessons in the stage 2 order
 
 Shapes stay generic: no brand names, logos or recognisable commercial products.

@@ -72,6 +72,7 @@ Course renders (`kind: render`, CC BY-NC-SA 4.0, source = the scene file in `too
 | el-measure | multimeter probes on a power board | `el-measure.js` |
 | f-frame-mech | bare 5" carbon frame | `f-frame-mech.js` |
 | f-fc-sensors | flight controller stack | `f-fc-sensors.js` |
+| f-power | charger, LiPo with cell checker, LiPo bag | `f-power.js` |
 
 ## Making a render (no photograph, no network)
 

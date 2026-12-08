@@ -6,6 +6,14 @@ readingTime: 20 мин
 firmware: любая прошивка
 status: published
 added: 2026-11-07
+image:
+  src: f-power.webp
+  kind: render
+  alt: "Стол зарядки: балансирующее зарядное устройство с экраном и ручкой, LiPo на зарядке с силовым и балансировочным проводами и тестером банок с показанием 4.20, огнестойкая сумка для LiPo с ещё одной батареей внутри"
+  caption: "Зарядка LiPo: зарядное, тестер банок на 4.20 В и огнестойкая сумка рядом"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/f-power.js
 tags:
   - LiPo
   - Li-Ion
