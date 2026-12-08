@@ -80,7 +80,7 @@ rows of `## references`, front matter, macro lines, whole-cell dashes and code b
 | L5 | Ukrainian interface | 1062 of 1251; the 189 absent keys are queue row 2 |
 | L6 | Ukrainian data strings (1154 empty) | D7 answered 8 Dec: open |
 | L7 | Ukrainian lessons, 176 | pilot done 8 Dec (`math` 518 lines, `design` 1398 lines, 7 lessons current): translation about 110 lines a minute, the independent check about a fifth of that time; no meaning error in the translations, 10 language fixes, and five slips in the Russian itself found and fixed in all languages. About 49,600 lines left: roughly 25–30 hourly steps of ~1,800 lines with their checks, not 50; order by section as the students meet them (`foundation` first) |
-| L8a | Ukrainian diagrams: 3013 strings left, 228 of 383 Ukrainian diagrams still show Russian (English diagrams complete) | Alex, 8 Dec: in the plan now — queue row 3, batches of ~300 strings by section (`foundation`, `link` first), each checked |
+| L8a | Ukrainian diagrams: 2587 strings left; whole diagrams 172 of 383 (build line in `check_i18n.py`); English complete | Alex, 8 Dec: in the plan — batch 1 done 8 Dec (`foundation`, `link`: 424 strings, 35 diagrams, checked by rendering); about 8 batches left, by section |
 | L8b | Ukrainian quizzes (59) and task banks (85) | open; last |
 
 ## How the survey was made

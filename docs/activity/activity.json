@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-08T18:27:34+00:00",
- "head": "1819afe2",
+ "generated_at": "2026-12-08T19:21:30+00:00",
+ "head": "e41e4a09",
  "totals": {
   "day": "2026-12-08",
   "date": "2026-12-08T23:59:59Z",
-  "commits": 44,
+  "commits": 46,
   "modules_added": 0,
-  "modules_touched": 19,
-  "content_lines_added": 90,
-  "content_lines_removed": 10,
+  "modules_touched": 23,
+  "content_lines_added": 101,
+  "content_lines_removed": 13,
   "fc_errors": 2,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 176,
-  "words_total": 759389,
+  "words_total": 759489,
   "diagrams_total": 383,
-  "commits_total": 148,
+  "commits_total": 150,
   "fc_errors_total": 2,
   "fc_imprecise_total": 0,
   "fc_nits_total": 0
@@ -69,16 +69,16 @@
   {
    "day": "2026-12-08",
    "date": "2026-12-08T23:59:59Z",
-   "commits": 44,
+   "commits": 46,
    "modules_added": 0,
-   "modules_touched": 19,
-   "content_lines_added": 90,
-   "content_lines_removed": 10,
+   "modules_touched": 23,
+   "content_lines_added": 101,
+   "content_lines_removed": 13,
    "fc_errors": 2,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 176,
-   "words_total": 759389,
+   "words_total": 759489,
    "diagrams_total": 383
   }
  ],
@@ -382,7 +382,7 @@
    "section": "design",
    "title": "Конструктор",
    "modules": 4,
-   "words": 18197
+   "words": 18208
   },
   {
    "day": "2026-12-08",
@@ -403,7 +403,7 @@
    "section": "foundation",
    "title": "Фундамент",
    "modules": 23,
-   "words": 85124
+   "words": 85213
   },
   {
    "day": "2026-12-08",
@@ -1322,7 +1322,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-ekf",
     "ap-intro",
@@ -4211,6 +4211,54 @@
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "i18n"
+  },
+  {
+   "sha": "3642b193",
+   "date": "2026-12-08T18:28:01+00:00",
+   "day": "2026-12-08",
+   "subject": "L7 pilot part 2: Ukrainian design lessons; four Russian slips fixed",
+   "modules_touched": 3,
+   "content_lines_added": 3,
+   "content_lines_removed": 3,
+   "i18n_files": 7,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "design",
+   "modules": [
+    "aero-stability",
+    "ctl-allocation",
+    "des-sizing"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "e41e4a09",
+   "date": "2026-12-08T19:13:35+00:00",
+   "day": "2026-12-08",
+   "subject": "Hourly image: f-fc-sensors render (flight controller stack); pages rebuilt in the next commit",
+   "modules_touched": 1,
+   "content_lines_added": 8,
+   "content_lines_removed": 0,
+   "i18n_files": 1,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "foundation",
+   "modules": [
+    "f-fc-sensors"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
   }
  ]
 }
