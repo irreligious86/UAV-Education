@@ -1,4 +1,5 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-08T07:19:55+00:00,be77bbbf,infra,,test-mail.sh: ask the mail server itself why Auth cannot send,0,0,0,0,0,0,0,
 2026-12-08T07:16:44+00:00,9fbc76e0,infra,,Graphic styling: the rollout plan for lesson images,0,0,0,0,0,0,0,
 2026-12-08T07:15:39+00:00,27cae76c,i18n,,Light English pass: the four companion lessons the stopped batch had finished,0,0,0,0,0,0,0,
 2026-12-08T07:14:48+00:00,57a0ea58,fix,,"Register and queue after the out-of-turn run: A-007, A-008 fixed; styling plan queued",0,0,0,0,0,0,0,

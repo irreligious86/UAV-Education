@@ -34,7 +34,7 @@ python3 - "$HOST" "$PORT" <<'P' || { echo "SMTP login FAILED: check the key in B
 import smtplib, sys
 env = dict(l.split("=", 1) for l in open("/etc/uav-backend/smtp.env").read().splitlines() if "=" in l and not l.startswith("#"))
 s = smtplib.SMTP(sys.argv[1], int(sys.argv[2]), timeout=20); s.starttls(); s.login(env["GOTRUE_SMTP_USER"], env["GOTRUE_SMTP_PASS"]); s.quit()
-print("SMTP login ok")
+print("SMTP login ok (a login is not a delivery: run test-mail.sh <address> to send one real letter — a new Brevo account answers 502 until its SMTP is activated)")
 P
 sed -i 's/^GOTRUE_DISABLE_SIGNUP=.*/GOTRUE_DISABLE_SIGNUP=false/' $ETC/auth.env   # sign-up opens once mail works
 systemctl restart uav-auth; sleep 2
