@@ -6,6 +6,14 @@ readingTime: 25 min
 firmware: any firmware
 status: published
 added: 2026-11-08
+image:
+  src: el-wiring.webp
+  kind: render
+  alt: "A wiring bench: XT60 plug and socket on main leads with heat shrink, a small six-pin connector with thin wires, a stripped and tinned wire end, and a soldering iron"
+  caption: "A power connector, a signal connector, a tinned wire and the soldering iron: the tools of the lesson"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/el-wiring.js
 tags:
   - soldering
   - harnesses
@@ -16,7 +24,7 @@ related:
 next:
   - el-emi
 source: content/electronics/el-wiring.md
-source_hash: 961745e27a62
+source_hash: 66de5ee02c3c
 ---
 
 ## summary

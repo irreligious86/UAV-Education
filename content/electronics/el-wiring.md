@@ -6,6 +6,14 @@ readingTime: 25 мин
 firmware: любая прошивка
 status: published
 added: 2026-11-08
+image:
+  src: el-wiring.webp
+  kind: render
+  alt: "Стол монтажника: разъёмы XT60 «папа» и «мама» на силовых проводах с термоусадкой, маленький шестиконтактный разъём с тонкими проводами, зачищенный и облуженный конец провода и паяльник"
+  caption: "Силовой разъём, сигнальный разъём, облуженный провод и паяльник: инструменты урока"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/el-wiring.js
 tags:
   - пайка
   - жгуты

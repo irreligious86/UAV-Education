@@ -68,6 +68,7 @@ Course renders (`kind: render`, CC BY-NC-SA 4.0, source = the scene file in `too
 | link-edgetx | handheld radio transmitter | `link-edgetx.js` |
 | link-telemetry-radios | ground and air telemetry radios | `link-telemetry-radios.js` |
 | el-battery-packs | LiPo and Li-Ion 4S2P packs | `el-battery-packs.js` |
+| el-wiring | connectors, tinned wire and soldering iron | `el-wiring.js` |
 
 ## Making a render (no photograph, no network)
 
