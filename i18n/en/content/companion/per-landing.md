@@ -28,7 +28,7 @@ GPS lands a vehicle to within a meter or two; a charging station, a truck bed or
 
 ## theory
 ### How the target is marked
-- **IR-LOCK**: an IR beacon + a dedicated camera that outputs the beacon coordinates in the frame. Works at night and in sunlight (narrow IR filter), gives no heading. Supported by the autopilots directly (`PLND_TYPE = 2` in ArduPilot; the standard path in PX4).
+- **IR-LOCK**: an IR beacon + a dedicated camera that outputs the beacon coordinates in the frame. It works at night and in sunlight (narrow IR filter) but gives no heading. The autopilots support it directly (`PLND_TYPE = 2` in ArduPilot; the standard path in PX4).
 - **ArUco / AprilTag**: black-and-white square markers carrying a code. The detector finds the 4 corners with subpixel accuracy, and given the marker side length `solvePnP` returns the full pose: position and heading. They need light and contrast and work with any camera through a companion computer. AprilTag (the 36h11 family) is more resistant to false detections; ArUco is faster and ships with OpenCV (`cv2.aruco`).
 - **Nested marker**: a large marker (80 cm) for acquisition from 10–15 m and a small one (10–15 cm) inside or next to it for the last meter, when the large one no longer fits in the frame. Without it the landing loses the target at about 1 m, exactly when it is needed most.
 
@@ -71,7 +71,7 @@ The standard path is the IR-LOCK infrared beacon: the `irlock` driver → `landi
 Note the logic both autopilots share: above a threshold, losing the target is a reason to stop and search; below it, keep going. That is not a coincidence but the only sensible answer to the physics: near the ground the camera goes blind from its own shadow and the short range, and climbing away from 30 cm is riskier than landing.
 
 ### Landing phases and timing
-A typical sequence from 10 m: acquire the target (large marker) → center over the target until the error is < `XY_DIST_MAX` → descend at 0.5–1 m/s while holding → switch to the small marker at 2–3 m → final descent at 0.3 m/s → touchdown. With a 30 frames/s camera, 60 ms of latency and a 0.5 m/s descent, the vehicle drops 3 cm between the frame and the command. Wind does not push the vehicle off by "wind × latency": the autopilot's inertial loop holds the position, and the camera only refines where the target is. But for that the target filter has to compare the measurement with the vehicle position **at the time of the frame**, hence the exposure timestamp (removes the jitter) and `PLND_LAG` (the constant part of the latency, used by ArduPilot to pick the attitude and position from its history). In the ArduPilot log you see it in the `PL` message: `Heal` (precision landing healthy), `TAcq` (acquired), `pX/pY` (estimated target position), `mX/mY/mZ` (measurement), `LastMeasMS`.
+A typical sequence from 10 m: acquire the target (large marker) → center over the target until the error is < `XY_DIST_MAX` → descend at 0.5–1 m/s while holding → switch to the small marker at 2–3 m → final descent at 0.3 m/s → touchdown. With a 30 frames/s camera, 60 ms of latency and a 0.5 m/s descent, the vehicle drops 3 cm between the frame and the command. Wind does not push the vehicle off by "wind × latency": the autopilot's inertial loop holds the position, and the camera only refines where the target is. But for that the target filter has to compare the measurement with the vehicle position **at the time of the frame**, hence the exposure timestamp (which removes the jitter) and `PLND_LAG` (the constant part of the latency, used by ArduPilot to pick the attitude and position from its history). In the ArduPilot log you see it in the `PL` message: `Heal` (precision landing healthy), `TAcq` (acquired), `pX/pY` (estimated target position), `mX/mY/mZ` (measurement), `LastMeasMS`.
 
 ### What breaks precision landing
 - Glare and the vehicle's shadow on the marker on a sunny day: a matte material and a marker in the shade do not always help; IR-LOCK is more robust.
@@ -90,10 +90,10 @@ A typical sequence from 10 m: acquire the target (large marker) → center over 
 > - **Goal:** find a landing marker and estimate the distance to it from the frame, feed the target to ArduPilot SITL through `LANDING_TARGET` and check landing accuracy and the behavior on target loss for three `PLND_STRICT` values
 > - **Equipment and software:** OpenCV (`cv2.aruco.ArucoDetector`, `solvePnP`) with the calibration from the geometry module, a tape measure, a printed 15 cm marker; ArduPilot SITL, Python and pymavlink
 > - **Input data:** a recorded landing video or phone footage from above a marker; the `LANDING_TARGET` sender and the `ground_to_pixel` function are in the text of the second step
-> - **Steps:** 1 — recorded video or bench (detector, pose, three heights against a tape); 2–3 — SITL (`LANDING_TARGET` with `PLND_ENABLED = 1` and a rangefinder, 10 landings with wind, target lost for 6 s)
+> - **Steps:** 1 is recorded video or bench work (detector, pose, three heights against a tape); 2–3 are SITL (`LANDING_TARGET` with `PLND_ENABLED = 1` and a rangefinder, 10 landings with wind, target lost for 6 s)
 > - **Expected result:** a plot of marker distance against the tape; the height where the marker is lost; the `PL` log; touchdown errors of 10 landings; a table of target-loss behavior for three `PLND_STRICT` values
 > - **Pass criteria:** error against the tape at most Z/w, at least 2 cm; marker lost below a 20 px side (4.5 m at f = 600 px); `TAcq = 1`; error ≤ 15 cm in 9 of 10 landings; in full in the self-check at the end
-> - **Typical errors:** the same percentage error at every height — wrong marker side or calibration at another resolution; spiralling over the target — angle_x/angle_y axes or signs swapped; `PL.TAcq` stays 0 — `PLND_TYPE` not 1 or an unsupported `frame`
+> - **Typical errors:** the same percentage error at every height means a wrong marker side or calibration at another resolution; spiraling over the target means swapped angle_x/angle_y axes or signs; `PL.TAcq` staying at 0 means a `PLND_TYPE` other than 1 or an unsupported `frame`
 > - **Safety:** no hardware, so no physical risk
 
 ### Step 1. Detector and pose
@@ -121,7 +121,7 @@ In SITL without Gazebo, feed a synthetic target: compute the target pixel from a
 ### Step 3. Failures
 Repeat the landing 10 times with a random initial offset of 2–4 m and wind (`SIM_WIND_SPD = 4`). Record the touchdown error. Then "drop" the target for 6 s (longer than `PLND_TIMEOUT` = 4 s, otherwise STRICT 1 and 2 have no time to diverge) at a height of 4 m and at 0.5 m with `PLND_STRICT` = 0, 1, 2; describe the behavior and compare it with the parameter documentation.
 
-Self-check: the lab is done when you have a plot of the marker range and at each of the three heights it differs from the tape measure by no more than Z/w (Z is the range, w is the marker side in the frame in pixels: a 1 px corner error changes the range by 1/w of its value; at f = 600 px and a 15 cm marker w = 90/Z, so about 1 cm at 1 m, 4 cm at 2 m and 10 cm at 3 m) and by no less than 2 cm (a tape measure to the lens is not more accurate than that); if the discrepancy is the same percentage at all heights, the marker side is set wrong or the calibration was made at a different resolution; the height at which the marker is lost is recorded (side < 20 px; at f = 600 px and 15 cm that is 600 · 0.15 / 20 = 4.5 m), the `PL` log shows `TAcq = 1` and `pX/pY` converging to zero, 9 of the 10 landings had an error ≤ 15 cm, and the table of target-loss behavior for the three values of `PLND_STRICT` matches the parameter description: 0 lands vertically, 1 retries, 2 does not land and hovers.
+Self-check: the lab is done when you have a plot of the marker range and at each of the three heights it differs from the tape measure by no more than Z/w (Z is the range, w is the marker side in the frame in pixels: a 1 px corner error changes the range by 1/w of its value; at f = 600 px and a 15 cm marker w = 90/Z, so about 1 cm at 1 m, 4 cm at 2 m and 10 cm at 3 m) and by no less than 2 cm (a tape measure to the lens is not more accurate than that). If the discrepancy is the same percentage at all heights, the marker side is set wrong or the calibration was made at a different resolution. The lab also needs the height at which the marker is lost recorded (side < 20 px; at f = 600 px and 15 cm that is 600 · 0.15 / 20 = 4.5 m), the `PL` log showing `TAcq = 1` and `pX/pY` converging to zero, an error ≤ 15 cm in 9 of the 10 landings, and the table of target-loss behavior for the three values of `PLND_STRICT` matching the parameter description: 0 lands vertically, 1 retries, 2 does not land and hovers.
 
 ## diagnostics
 - **Symptom:** over the target the vehicle spirals or moves away from it
@@ -132,10 +132,10 @@ Self-check: the lab is done when you have a plot of the marker range and at each
   - What to do: `time_usec` = the exposure time on the companion's monotonic clock; measure the constant camera → autopilot latency and set it in `PLND_LAG`.
 - **Symptom:** the landing is abandoned in the last meter
   - Possible cause: the marker does not fit in the frame and there is no nested marker; `PLND_ALT_MIN` = 0 or the rangefinder is wrong.
-  - What to do: a nested marker, check `RFND`, set `PLND_ALT_MIN`.
+  - What to do: add a nested marker, check `RFND`, set `PLND_ALT_MIN`.
 - **Symptom:** the target is not accepted: `PL.TAcq` stays 0 and `LastMeasMS` does not change (no `PL` at all means `PLND_ENABLED = 0`)
   - Possible cause: `PLND_TYPE` is not 1; an unsupported `frame` (ArduPilot takes only `MAV_FRAME_BODY_FRD`/`LOCAL_FRD` and says "Plnd: Frame not supported" once); `position_valid = 1` with `distance = 0`; `MAV_OPTIONS` bit 0 is set while the companion's sysid is neither `MAV_SYSID` nor within `MAV_GCS_SYSID`…`MAV_GCS_SYSID_HI` (PX4 does not filter by sysid); no rangefinder.
-  - What to do: look for "Plnd: Frame not supported" in Messages, send with the vehicle's own sysid (as in the lab) or clear `MAV_OPTIONS` bit 0, a rate ≥ 10 Hz (ArduPilot drops a measurement older than 1 s), check that a rangefinder is present.
+  - What to do: look for "Plnd: Frame not supported" in Messages, send with the vehicle's own sysid (as in the lab) or clear `MAV_OPTIONS` bit 0, send at a rate ≥ 10 Hz (ArduPilot drops a measurement older than 1 s), check that a rangefinder is present.
 
 ## references
 - MAVLink — LANDING_TARGET | https://mavlink.io/en/messages/common.html#LANDING_TARGET | primary | A

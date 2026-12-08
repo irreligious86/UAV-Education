@@ -29,7 +29,7 @@ An orthomosaic and an elevation model are the most widespread civilian drone pro
 ## theory
 ### Start with the requirement
 The customer does not need "a flyover" but a product with measurable properties:
-- **GSD** (ground sample distance): how many centimeters of ground one pixel covers. For a cadastre 2–3 cm, for agricultural monitoring 5–10 cm, for an overview map 10–20 cm.
+- **GSD** (ground sample distance): how many centimeters of ground one pixel covers. A cadastre needs 2–3 cm, agricultural monitoring 5–10 cm, an overview map 10–20 cm.
 - **Accuracy**: relative (dimensions within the map) and absolute (coordinates versus reality). The first is set by the survey geometry, the second by georeferencing (the vehicle GNSS, RTK/PPK, ground control points).
 - **Product**: orthophoto (GeoTIFF), DSM/DTM (surface/terrain model), point cloud, 3D model.
 
@@ -39,9 +39,9 @@ GSD = H · w_sensor / (f · W_px). A 1" class camera (13.2 mm sensor width, 8.8 
 Terrain changes the GSD: over a 30 m hill, flying 100 m above the takeoff point, the GSD at the top is 30 % better and the overlap is worse. For noticeable relief the mission is built to follow the terrain (terrain following on a DEM, `TERRAIN_ENABLE` and altitudes in the Terrain frame).
 
 ### Overlap
-Photogrammetry finds the same point in several frames and recovers its 3D position from the different viewpoints (structure from motion). Hence the requirement: every ground point in 5–9 frames. Typical values: frontal overlap (along the survey line) 75–80 %, side overlap (between lines) 65–70 %; for forest, uniformly textured fields and water 85/75 % and more, because there are few reliable points there.
+Photogrammetry finds the same point in several frames and recovers its 3D position from the different viewpoints (structure from motion). Hence the requirement that every ground point appear in 5–9 frames. Typical values: frontal overlap (along the survey line) 75–80 %, side overlap (between lines) 65–70 %; forest, uniformly textured fields and water need 85/75 % and more, because there are few reliable points there.
 
-Calculation: distance between shots = footprint_along · (1 − frontal_overlap); distance between lines = footprint_across · (1 − side_overlap). At 100 m with an HFOV of 84° and a VFOV of 62°: the footprint is 180 × 120 m; at 80/70, a shot every 24 m and lines 54 m apart. Camera orientation: the long side of the frame across the line means fewer lines.
+Calculation: distance between shots = footprint_along · (1 − frontal_overlap); distance between lines = footprint_across · (1 − side_overlap). At 100 m with an HFOV of 84° and a VFOV of 62°, the footprint is 180 × 120 m; at 80/70 that gives a shot every 24 m and lines 54 m apart. Camera orientation: the long side of the frame across the line means fewer lines.
 
 {{diagram:survey-overlap|Survey geometry: the frame footprint, the frontal overlap sets the trigger distance, the side overlap sets the distance between lines.}}
 
@@ -68,7 +68,7 @@ The options, in order of increasing accuracy:
 3. **RTK/PPK**: camera center coordinates accurate to 2–5 cm; PPK needs raw GNSS observations recorded on board and on the base station.
 4. **Ground control points (GCPs)**: 5–10 targets with RTK-measured coordinates, spread evenly over the area and over the elevations. They give an absolute accuracy of 1–3 GSD regardless of the onboard GNSS. Another 3–5 **check** points are not used in processing and serve for an honest assessment.
 
-Matching frames to the log: by image number (`Img` in `CAM`/`TRIG`) and by time. A typical error is an offset of one frame (the camera missed a trigger); you catch it by comparing the number of frames on the memory card with the number of log records.
+Frames are matched to the log by image number (`Img` in `CAM`/`TRIG`) and by time. A typical error is an offset of one frame (the camera missed a trigger); you catch it by comparing the number of frames on the memory card with the number of log records.
 
 ### Processing: OpenDroneMap
 ODM (and its web front end WebODM) is an open pipeline: feature detection and matching → structure from motion (camera poses, sparse cloud) → dense cloud (multi-view stereo) → mesh and texture → DSM/DTM → orthophoto. Running it in Docker: `docker run -ti --rm -v $(pwd)/datasets:/datasets opendronemap/odm --project-path /datasets project`. Key options: `--orthophoto-resolution` (cm/px, no finer than the GSD), `--dsm`, `--dtm`, `--gcp` (the ground control point file), `--feature-quality`, `--pc-quality`. The ODM report (`report.pdf`) contains the reprojection error, the number of matched points and the coverage; reading it is mandatory.
@@ -91,10 +91,10 @@ RMSE over the check points: √(Σ (Δx² + Δy²)/n) for the horizontal error, 
 > - **Goal:** process an open image set in ODM, check how overlap affects the result, and plan your own survey mission and check it in SITL
 > - **Equipment and software:** ODM, QGIS, Python and `examples/perception/camgeo.py` (`gsd_cm()`, `footprint_m()`, `survey_spacing()`), Mission Planner (Survey Grid) or QGC, ArduPilot SITL; optionally `examples/inspection`
 > - **Input data:** an open ODM dataset (for example, `odm_data_aukerman`); your camera and a 3 cm GSD requirement
-> - **Steps:** 1–2 — recorded data (processing in ODM, the every-second-image experiment); 3 — calculation and SITL (your mission with `DO_SET_CAM_TRIGG_DIST`); 4 — optional, linear inspection (`plan.py`, `geotag.py`)
+> - **Steps:** 1–2 are recorded data (processing in ODM, the every-second-image experiment); 3 is calculation and SITL (your mission with `DO_SET_CAM_TRIGG_DIST`); 4 is an optional linear inspection (`plan.py`, `geotag.py`)
 > - **Expected result:** orthophoto and DSM; reprojection error, matched points and coverage from the report; the 80 % → 60 % comparison and a one-sentence conclusion; altitude, photo spacing, line spacing and speed; the `CAM` count in the SITL log
-> - **Pass criteria:** theory example (100 m, HFOV 84°, VFOV 62°): footprint 180 × 120 m, photo every 24 m, lines 54 m apart; blur no more than ~0.5 GSD; the `CAM` count matches the calculation up to turns; in full in the self-check at the end
-> - **Typical errors:** holes and “floating” areas — too little overlap or uniform texture; fewer images in the log than files — missed triggers, no feedback; blurred frames on one side of the lines — tailwind and a long exposure
+> - **Pass criteria:** for the theory example (100 m, HFOV 84°, VFOV 62°), a 180 × 120 m footprint, a photo every 24 m and lines 54 m apart; blur no more than ~0.5 GSD; the `CAM` count matches the calculation up to turns; in full in the self-check at the end
+> - **Typical errors:** holes and “floating” areas mean too little overlap or uniform texture; fewer images in the log than files means missed triggers or no feedback; blurred frames on one side of the lines mean a tailwind and a long exposure
 > - **Safety:** no hardware, so no physical risk
 
 ### Step 1. Open dataset
@@ -109,24 +109,24 @@ For your camera and a 3 cm GSD requirement, compute the altitude, the trigger di
 ### Step 4 (optional). Linear inspection
 For a linear asset (a power line, a pipeline) use the project 6 starter `examples/inspection`: `plan.py` builds a parallel route that triggers only over the inspected section, `geotag.py` matches photos to the `CAM` records by time (estimating the camera clock offset) and shows why matching by order breaks after the first missed trigger.
 
-Self-check: the lab is done when you have an orthophoto and a DSM from the dataset, with the reprojection error, the number of matched points and the coverage taken from the ODM report; the 80 % → 60 % overlap experiment gave a comparison of coverage, holes and reprojection error and a one-sentence conclusion; and the mission is calculated and checked: the functions were first run on the theory example (100 m, HFOV 84° and VFOV 62°: a 180 × 120 m footprint, at 80/70 a shot every 24 m and lines 54 m apart), the blur is no more than ~0.5 GSD, the speed is no higher than the trigger distance / camera interval, and the number of `CAM` records in the SITL log matched the calculated number of shots, give or take the turns.
+Self-check: the lab is done when you have an orthophoto and a DSM from the dataset, with the reprojection error, the number of matched points and the coverage taken from the ODM report. The 80 % → 60 % overlap experiment must have given a comparison of coverage, holes and reprojection error and a one-sentence conclusion. The mission must be calculated and checked: the functions were first run on the theory example (100 m, HFOV 84° and VFOV 62° give a 180 × 120 m footprint, and at 80/70 a shot every 24 m and lines 54 m apart), the blur is no more than ~0.5 GSD, the speed is no higher than the trigger distance / camera interval, and the number of `CAM` records in the SITL log matched the calculated number of shots, give or take the turns.
 
 ## diagnostics
 - **Symptom:** holes and "swimming" areas in the orthophoto
   - Possible cause: insufficient overlap or uniform texture (field, water, forest).
-  - What to do: overlap of 85/75 and more, a higher altitude, a flight at a different time of day.
+  - What to do: use an overlap of 85/75 and more, fly higher, fly at a different time of day.
 - **Symptom:** the map is shifted by several meters
   - Possible cause: georeferencing from the onboard GNSS only, without RTK/GCPs.
-  - What to do: GCPs with RTK coordinates, or PPK; assess on check points.
-- **Symptom:** the log has fewer shots than there are files on the card (or the other way round)
+  - What to do: use GCPs with RTK coordinates, or PPK; assess accuracy on check points.
+- **Symptom:** the log has fewer shots than there are files on the card (or the other way around)
   - Possible cause: missed triggers, frames taken in turns, no feedback.
-  - What to do: `CAM1_FEEDBAK_PIN`, `DO_SET_CAM_TRIGG_DIST` only on the survey lines, `CAM_MAX_ROLL`.
+  - What to do: set `CAM1_FEEDBAK_PIN`, use `DO_SET_CAM_TRIGG_DIST` only on the survey lines, set `CAM_MAX_ROLL`.
 - **Symptom:** blurred frames on one direction of the lines
-  - Possible cause: a tailwind increases the ground speed, the exposure is long.
-  - What to do: lines across the wind, a shorter exposure, a lower speed.
+  - Possible cause: a tailwind increases the ground speed and the exposure is long.
+  - What to do: fly lines across the wind, use a shorter exposure and a lower speed.
 - **Symptom:** an elevation model with "steps" along the lines
   - Possible cause: the frame time and the position are out of sync, rolling shutter at speed.
-  - What to do: coordinates from `CAM` with feedback, the rolling shutter option in ODM, a lower speed.
+  - What to do: take coordinates from `CAM` with feedback, use the rolling shutter option in ODM, fly at a lower speed.
 
 ## references
 - OpenDroneMap — documentation | https://docs.opendronemap.org/ | primary | A

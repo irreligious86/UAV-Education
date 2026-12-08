@@ -45,7 +45,7 @@ The picture in your goggles is a control channel, not footage: an analog DVR rec
 The main consequence: the onboard recording stays on board. If the aircraft is lost, only what was recorded in the goggles and on the radio helps you find it (`ops-field`). Power-on order, heating and recording for each system are in `bf-hd-osd-video`, and the comparison of systems is in `link-digital-video`.
 
 ### Camera classes and what they cost the aircraft
-Camera mass is flight time and tune. An estimate from disk theory (`f-aero-props`): hover power grows as m^1.5, so with the same battery the hover time is t ∝ m^−1.5. For a 5" weighing 600 g without a camera:
+Camera mass costs flight time and changes the tune. An estimate from disk theory (`f-aero-props`): hover power grows as m^1.5, so with the same battery the hover time is t ∝ m^−1.5. For a 5" weighing 600 g without a camera:
 
 | Class | Example (manufacturer's mass) | Price, as of November 2026 | Gyro for Gyroflow | Hover time, share of "no camera" |
 |---|---|---|---|---|
@@ -59,12 +59,12 @@ Camera mass is flight time and tune. An estimate from disk theory (`f-aero-props
 Mass is not only time. A camera on top at the front raises the center of mass and moves it forward, and increases the pitch moment of inertia: the same PID gives a different response, and the rear pair of motors is unloaded. After fitting a heavy camera, record a Blackbox log and check the tune (`bf-pid`, `bf-blackbox`), just as after changing the battery. A "naked" GoPro loses the housing's protection and the built-in battery (which is needed for firmware updates), and overheating is a frequent complaint about such builds (per the Flywoo V2 review, the metal front helps).
 
 ### Stabilization: in the camera or in Gyroflow
-**In the camera** (HyperSmooth on GoPro, RockSteady on DJI) it is electronic: the frame is cropped and shifted by the gyro in real time. The upside: a finished file. The limits: the crop is chosen once and for all, the algorithm sees only the past, and the horizon is not held in every mode (on the Osmo Action 5 Pro, HorizonSteady is 1080p/2.7K up to 60 fps only, HorizonBalancing up to 4K 60 fps; on the HERO13 Black, in-camera Horizon Leveling is not available in every mode). Sharp FPV flips and vibration are the worst case for any EIS.
+**In the camera** (HyperSmooth on GoPro, RockSteady on DJI) it is electronic: the frame is cropped and shifted by the gyro in real time. The upside is a finished file. The limits: the crop is chosen once and for all, the algorithm sees only the past, and the horizon is not held in every mode (on the Osmo Action 5 Pro, HorizonSteady is 1080p/2.7K up to 60 fps only, HorizonBalancing up to 4K 60 fps; on the HERO13 Black, in-camera Horizon Leveling is not available in every mode). Sharp FPV flips and vibration are the worst case for any EIS.
 
 **Gyroflow** (GPLv3, Windows/Linux/macOS/Android/iOS, plugins for DaVinci Resolve, Premiere, Final Cut) stabilizes after the flight from the recorded gyro. What it needs:
 - **Motion data.** The camera's gyro in the file (GoPro HERO 5+, but HERO5 and HERO7 are marked "Bad on FPV drone"; HERO 8+ can shoot with HyperSmooth on; DJI Avata/O3/O4/Action 4–6 need EIS off and FOV Wide, otherwise the gyro is not recorded; Insta360 GO/Ace: on some models, FreeFrame mode) or an external log: Betaflight/INAV Blackbox (`.bbl`, `.bfl`, `.csv`) and ArduPilot logs (`.bin`, `.log`). No gyro: Optical correction (since 1.7.0) estimates the motion from the pixels, which is worse.
-- **A lens profile.** Built-in official profiles for GoPro, DJI, Sony, Insta360, RunCam Thumb/5 Orange; HERO11+ writes its calibration into the file. For your own camera, a chessboard calibration.
-- **Synchronization.** Not needed for the camera's gyro (GoPro 8+, DJI, Insta360). Needed for a flight controller log: Gyroflow compares the motion from the log with the video's optical flow; 2–3 points on stretches with motion in all axes are usually enough, and all the points should have similar offsets.
+- **A lens profile.** Built-in official profiles for GoPro, DJI, Sony, Insta360, RunCam Thumb/5 Orange; HERO11+ writes its calibration into the file. For your own camera, do a chessboard calibration.
+- **Synchronization.** It is not needed for the camera's gyro (GoPro 8+, DJI, Insta360). It is needed for a flight controller log: Gyroflow compares the motion from the log with the video's optical flow; 2–3 points on stretches with motion in all axes are usually enough, and all the points should have similar offsets.
 - **Camera tilt.** In a flight controller log the gyro is in the frame axes while the camera is tilted: the angle goes into Motion data → Rotation → Pitch (up is positive, 30° → `30`). An error of a few degrees causes drift and a "rocking" horizon.
 - **Rolling shutter.** You need the Frame readout time value; for GoPro, DJI, Insta360 and Sony it is filled in automatically. Changing the value requires resynchronization.
 - **Smoothing and horizon.** The Default algorithm suits 99.5 % of cases according to the documentation; Smoothness 0–1, default 0.5; Horizon lock holds the horizon and needs a larger crop; FOV 1.0 with Dynamic zoom uses the most pixels.
@@ -90,7 +90,7 @@ An action camera has no adjustable aperture (f/2.5 on the HERO13, f/2.8 on the A
 
 Counting stops. Scene brightness is the EV at ISO 100 (bright sun ≈ 15, the "sunny 16" rule). The unfiltered shutter speed at ISO 100: t₀ = N²/2^EV. Stops needed: n = log2(t / t₀). Take a filter with k ≥ n stops (round up), and make up the extra k − n stops with ISO: ISO = 100·2^(k−n). The camera cannot go below its base ISO, so rounding down means overexposure or a shorter shutter speed.
 
-When you do **not** need ND. The Gyroflow documentation says it plainly: motion blur cannot be removed from the frame, and after stabilization it remains in the direction of the original motion: the shake of the frame is gone, but the blur "shakes". The 180° rule works only with smooth flying; for FPV with strong stabilization 90° or even 45° is better, with blur added in the edit. Bottom line: for Gyroflow, a filter 1–2 stops weaker or none; for 180°, only smooth cinematic flying.
+When you do **not** need ND. The Gyroflow documentation says it plainly: motion blur cannot be removed from the frame, and after stabilization it remains in the direction of the original motion: the shake of the frame is gone, but the blur "shakes". The 180° rule works only with smooth flying; for FPV with strong stabilization 90° or even 45° is better, with blur added in the edit. Bottom line: for Gyroflow, use a filter 1–2 stops weaker or none; keep 180° for smooth cinematic flying only.
 
 {{diagram:chart-footage-nd|ND stops at 60 fps and f/2.5: in sunlight (EV 15) 180° needs 5.45 stops, so ND64 with ISO 146, and 90° for Gyroflow needs one stop less; in overcast weather (EV 12) ND8 is enough.}}
 
@@ -110,7 +110,7 @@ Flicker: light from a 50 Hz mains pulses at 100 Hz (60 Hz → 120 Hz). A shutter
 ### Vibration and "jello"
 An action camera sensor reads the frame line by line (rolling shutter): the top and bottom of the frame are captured at different moments. If the camera vibrates with a period comparable to the readout time, straight lines bend and "wobble": that is jello. Causes, roughly from highest frequency down: unbalanced or bent props, a bent motor shaft or a worn bearing, frame resonance, a camera mount that is too stiff or, on the contrary, loose (`f-frame-mech`). Flight controller filters do not cure jello: they clean the gyro signal for the PID, they do not make the camera shake less (`bf-filters`, "What filters do not fix").
 
-Diagnosis from two sources. From the footage: jello at all throttle levels means camera and mount mechanics; only at a certain throttle means resonance; appeared after a crash means a prop or a shaft. From Blackbox: a peak in the `gyroUnfilt` spectrum at the motor rotation frequency (revolutions per second) means imbalance; broadband noise means bearings. A special case is DJI O3/O4: the Gyroflow documentation requires a soft camera mount (or Optical correction), because the light unit picks up motor noise, and 24 kHz ESC PWM interferes with the IMU sampling rate; 48 kHz and above helps (`f-esc-firmware`). Some O4 Pro units made in 2026 have a different gyro (ICM-40609-D), which reports nonexistent motion under vibration; a soft mount does not help.
+Diagnosis from two sources. From the footage: jello at all throttle levels means camera and mount mechanics; jello only at a certain throttle means resonance; jello that appeared after a crash means a prop or a shaft. From Blackbox: a peak in the `gyroUnfilt` spectrum at the motor rotation frequency (revolutions per second) means imbalance; broadband noise means bearings. A special case is DJI O3/O4: the Gyroflow documentation requires a soft camera mount (or Optical correction), because the light unit picks up motor noise, and 24 kHz ESC PWM interferes with the IMU sampling rate; 48 kHz and above helps (`f-esc-firmware`). Some O4 Pro units made in 2026 have a different gyro (ICM-40609-D), which reports nonexistent motion under vibration; a soft mount does not help.
 
 The mount: a TPU holder is a compromise between damping high frequencies and swaying at low ones. Too soft a holder gives a slow "floating" of the frame that Gyroflow cannot see from the flight controller's gyro.
 
@@ -143,13 +143,13 @@ Filming people and private property is regulated separately from flying and diff
 ## practice
 > **Lab card**
 > - **Goal:** calculate the shutter, ND filter and ISO for FPV footage, the recording volume and the camera tilt for a speed, and name the causes and fixes of four video defects
-> - **Equipment and software:** paper and a calculator; a camera at f/2.5, ISO from 100, ND2…ND64 filters; for hardware — a vehicle with an action camera, Blackbox, Gyroflow, scales
+> - **Equipment and software:** paper and a calculator; a camera at f/2.5, ISO from 100, ND2…ND64 filters; for hardware, a vehicle with an action camera, Blackbox, Gyroflow, scales
 > - **Input data:** conditions in the text: scenes A–F with EV, fps and shutter angle; a session of 6 batteries of 4 minutes, 4K60 at 120 Mbit/s; θ₀ = 30° at 20 m/s; four defect descriptions
-> - **Steps:** 1–4 — paper (exposure, card and recording volume, camera tilt, four defects); moving to hardware — bench without props (camera, mount, power, weighing), then field (hover at 1–2 m and a circle with Blackbox)
-> - **Expected result:** a table of t, n, filter and ISO for the scenes; volume per flight and session, card class; tilt angles and horizon position; cause and fix for each defect; on hardware — a log entry for the first flight
-> - **Pass criteria:** F — t = 1/60 s, n = 4.45 ± 0.02, ND32, ISO 146 ± 2; 3.6 GB per flight, 21.6 GB per session, V30; 2.37 ± 0.02 h for 128 GB; θ(30 m/s) = 52.4 ± 0.2°; hardware — the log entry has mass, camera tilt, filter and shutter speed, Gyroflow synced at 2–3 points with similar offsets; in full in the self-check at the end
-> - **Typical errors:** ND32 for scene A — 5.45 rounded down, 0.45 stop overexposed; 120 Mbit/s taken as 120 MB/s — volume 8 times too large; v/v₀ without the square — 35.8° instead of 42.1° at 25 m/s
-> - **Safety:** props off while fitting the camera; on an air unit, antennas on before power and no long bench run without airflow; camera and recording on before arming; first flight — hover at 1–2 m and a smooth circle, nobody within 15 m (30 m for 7″ and larger); land if hover throttle or motor sound changed or the mount shifted
+> - **Steps:** 1–4 are paper work (exposure, card and recording volume, camera tilt, four defects); moving to hardware is bench work without props (camera, mount, power, weighing), then field work (hover at 1–2 m and a circle with Blackbox)
+> - **Expected result:** a table of t, n, filter and ISO for the scenes; volume per flight and session, card class; tilt angles and horizon position; cause and fix for each defect; on hardware, a log entry for the first flight
+> - **Pass criteria:** for F, t = 1/60 s, n = 4.45 ± 0.02, ND32, ISO 146 ± 2; 3.6 GB per flight, 21.6 GB per session, V30; 2.37 ± 0.02 h for 128 GB; θ(30 m/s) = 52.4 ± 0.2°; on hardware, the log entry has mass, camera tilt, filter and shutter speed, Gyroflow synced at 2–3 points with similar offsets; in full in the self-check at the end
+> - **Typical errors:** ND32 for scene A comes from rounding 5.45 down and overexposes by 0.45 stop; taking 120 Mbit/s as 120 MB/s makes the volume 8 times too large; v/v₀ without the square gives 35.8° instead of 42.1° at 25 m/s
+> - **Safety:** props off while fitting the camera; on an air unit, antennas on before power and no long bench run without airflow; camera and recording on before arming; the first flight is a hover at 1–2 m and a smooth circle, nobody within 15 m (30 m for 7″ and larger); land if hover throttle or motor sound changed or the mount shifted
 
 The practice is computational: you need neither a camera nor an aircraft. The input data is given in the problems; the formulas are from the theory section. The camera in all steps: f/2.5, minimum ISO 100, filters ND2…ND64.
 
@@ -167,7 +167,7 @@ For each row, find the shutter speed t = (angle/360)/fps, the unfiltered shutter
 Analysis of A: t₀ = 6.25/32768 = 1/5243 s; 5243/120 = 43.7; log2 43.7 = 5.45. ND32 gives 5 stops, 0.45 stop short, and ISO cannot go below 100, so you get overexposure or a 1/164 s shutter (132°). ND64 gives 6 stops, and ISO makes up the extra 0.55 stop: 100·2^0.55 = 146. Analysis of D: without a filter at ISO 100 the shutter is 1/164 s (132°), which for a Gyroflow video is a good result even without ND. Work out scene F yourself: EV 13, 30 fps, 180°; you should get t = 1/60, n = 4.45, ND32, ISO 146.
 
 ### Step 2. Card and recording size
-A session: 6 batteries of 4 minutes each, 4K60 at 120 Mbit/s. The stream is 120/8 = 15 MB/s; per flight 15·240 = 3600 MB = 3.6 GB; per session 21.6 GB, so a 64 GB card with room to spare, class V30 (30 MB/s, twice the stream). The same on the O4 Pro at 130 Mbit/s: 16.25 MB/s, 3.9 GB per flight; the built-in 4 GB lasts 4000/16.25 = 246 s ≈ 4.1 minutes, just one flight. Blackbox for Gyroflow: per the `bf-blackbox` estimate, 2 kHz with the full set of fields is 60–100 KB/s; at 250 Hz that is 7.5–12.5 KB/s, and 16 MB of flash lasts 21–36 minutes. Work it out yourself: 128 GB at 120 Mbit/s is how many hours? Answer: 2.37 h.
+A session: 6 batteries of 4 minutes each, 4K60 at 120 Mbit/s. The stream is 120/8 = 15 MB/s; per flight 15·240 = 3600 MB = 3.6 GB; per session 21.6 GB, so a 64 GB card is enough with room to spare, class V30 (30 MB/s, twice the stream). The same on the O4 Pro at 130 Mbit/s: 16.25 MB/s, 3.9 GB per flight; the built-in 4 GB lasts 4000/16.25 = 246 s ≈ 4.1 minutes, just one flight. Blackbox for Gyroflow: per the `bf-blackbox` estimate, 2 kHz with the full set of fields is 60–100 KB/s; at 250 Hz that is 7.5–12.5 KB/s, and 16 MB of flash lasts 21–36 minutes. Work it out yourself: 128 GB at 120 Mbit/s is how many hours? Answer: 2.37 h.
 
 ### Step 3. Camera tilt versus speed
 Given: per Blackbox, the aircraft flies at 20 m/s with a tilt of θ₀ = 30°. With the model tan θ = tan 30° · (v/20)² we get: 10 m/s → 8.2°, 15 m/s → 18.0°, 25 m/s → 42.1°. A camera tilted at 30° with a 70° vertical field of view (35° half-angle): in a hover the horizon is 30° below center (at the very bottom edge of the frame), at 20 m/s it is centered, at 25 m/s it is 12.1° above center. To have the horizon centered at 25 m/s you need a tilt of ≈ 42°; at 40° it is 2.1° above center. Work out θ for 30 m/s yourself: 52.4°.
@@ -182,7 +182,7 @@ For each description, name the cause and the fix:
 ### Moving to real hardware
 Props off while you fit the camera and check the mount and the power. If the camera is also the video transmitter (an air unit), its antennas go on before power-up, and on the bench it does not run for long without airflow. Weigh the aircraft with and without the camera, record the difference and the hover-time share from t ∝ m^−1.5. The first flight with the camera is a hover at 1–2 m and a smooth circle with Blackbox, nobody within 15 m (30 m for 7″ and larger); abort: land if the hover throttle or the motor sound differs from the previous flight or the camera mount moves; then compare the `gyroUnfilt` spectrum and the motor outputs with the previous log (`bf-blackbox`). Turn the camera and its recording on before arming; format the card in the camera. The hardware criterion: the log entry has the mass, the camera tilt, the filter and the shutter speed, and in Gyroflow the video from this flight is synchronized with 2–3 points with similar offsets.
 
-Self-check: the lab is done when: (1) in step 1 for A–E you get t, n and the filter from the table, and for F t = 1/60 s, n = 4.45 ± 0.02, ND32, ISO 146 ± 2; (2) in step 2: 3.6 GB per flight, 21.6 GB per session, class V30, 4.1 ± 0.1 minutes in the O4 Pro's built-in memory, and 2.37 ± 0.02 h for 128 GB; (3) in step 3: θ(30 m/s) = 52.4 ± 0.2°, and the horizon at 25 m/s with a 30° tilt is 12.1 ± 0.2° above center; (4) in step 4, each of the four situations is matched with a cause and a fix that agree with the reference below. Items 1–4 need no hardware; the hardware path adds a log entry for the first flight with the camera.
+Self-check: the lab is done when (1) in step 1 for A–E you get t, n and the filter from the table, and for F t = 1/60 s, n = 4.45 ± 0.02, ND32, ISO 146 ± 2; (2) in step 2 you get 3.6 GB per flight, 21.6 GB per session, class V30, 4.1 ± 0.1 minutes in the O4 Pro's built-in memory, and 2.37 ± 0.02 h for 128 GB; (3) in step 3, θ(30 m/s) = 52.4 ± 0.2°, and the horizon at 25 m/s with a 30° tilt is 12.1 ± 0.2° above center; (4) in step 4, each of the four situations is matched with a cause and a fix that agree with the reference below. Items 1–4 need no hardware; the hardware path adds a log entry for the first flight with the camera.
 
 **Reference answer for self-check.**
 
@@ -199,32 +199,32 @@ Common mistakes in step 1: choosing ND32 for scene A because 5.45 was "rounded" 
 - **Symptom:** jello: straight lines bend in a wave
   - Possible cause: a damaged or unbalanced prop, a bent shaft, a bearing; the camera rigidly mounted to the frame; on DJI O3/O4, 24 kHz ESC PWM interfering with the IMU sampling.
   - What the log shows: a `gyroUnfilt` peak at the motor rotation frequency, or broadband noise.
-  - What to do: replace the props, check the shafts and balance (`f-frame-mech`), a TPU mount; for O3/O4, a soft mount or Optical correction, ESC PWM at 48 kHz or higher.
+  - What to do: replace the props, check the shafts and balance (`f-frame-mech`), fit a TPU mount; for O3/O4, use a soft mount or Optical correction, set ESC PWM to 48 kHz or higher.
 - **Symptom:** after Gyroflow the horizon drifts or the frame "rocks"
   - Possible cause: the camera tilt was not entered for a flight controller log; a wrong IMU orientation; contradicting sync points; settings changed after synchronization.
   - What to do: enter the tilt in Rotation → Pitch, delete the outlying point, resynchronize with 2–3 points on stretches with motion.
 - **Symptom:** Gyroflow cannot find the gyro in a DJI file
   - Possible cause: RockSteady/EIS is on, or FOV is not Wide.
-  - What to do: turn EIS off, FOV Wide; for footage already shot, Optical correction.
+  - What to do: turn EIS off, set FOV to Wide; for footage already shot, use Optical correction.
 - **Symptom:** the blur "shakes" after stabilization
   - Possible cause: a long shutter (180° and ND) with heavy smoothing.
-  - What to do: 90° or 45°, a weaker ND or none.
+  - What to do: use 90° or 45° and a weaker ND or none.
 - **Symptom:** bands and flicker indoors
   - Possible cause: the shutter speed is not a multiple of the light pulse period (100 Hz on 50 Hz mains).
-  - What to do: 1/100 or 1/50 s, a frame rate of 50.
+  - What to do: use 1/100 or 1/50 s and a frame rate of 50.
 - **Symptom:** the recording stops or frames are dropped
   - Possible cause: the card is slower than the stream (V10 at 120 Mbit/s), the built-in memory is full (4 GB on the O4 Pro), overheating.
-  - What to do: V30 or faster, calculate the size per session, cooling airflow on the ground (`bf-hd-osd-video`).
+  - What to do: use V30 or faster, calculate the size per session, provide cooling airflow on the ground (`bf-hd-osd-video`).
 - **Symptom:** after fitting the camera the aircraft feels sluggish or oscillates in pitch
   - Possible cause: +45–200 g and a center-of-mass shift forward and up.
   - Consequences: different inertia, motors overheating, less flight time.
-  - What to do: Blackbox and a recheck of the tune (`bf-pid`), move the battery.
+  - What to do: record Blackbox and recheck the tune (`bf-pid`), move the battery.
 - **Symptom:** with the camera on, GPS gets worse or the 2.4 GHz control link drops out
   - Possible cause: the camera's Wi-Fi/Bluetooth, interference from its electronics and power.
   - What to do: turn the wireless functions off, move the camera and its power wire away from the GPS, compare C/N0 (`el-emi`).
 - **Symptom:** after losing the aircraft there is nothing to search with
   - Possible cause: only the onboard recording was running, the goggle DVR was off.
-  - What to do: always record the goggle DVR, coordinates in the OSD (`ops-field`).
+  - What to do: always record the goggle DVR, keep coordinates in the OSD (`ops-field`).
 
 ## checklist
 - I know how the goggle DVR, the onboard recording and an action camera differ, and which of them helps in a search

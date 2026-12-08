@@ -28,12 +28,12 @@ Closing the "camera → error in the frame → velocity command" loop is easy; m
 
 ## theory
 ### From a pixel to a command
-The error in the frame (e_x, e_y) is in normalized coordinates [−1, 1] from the center. For a downward camera, the target offset in meters ≈ h · tan(e·FOV/2): for small angles it is linear in e and proportional to the height h. The velocity command: v = K_p · (offset), limited to |v| ≤ v_max. For a forward or tilted camera the geometry is more complex: you need the camera angle and the height (or the range to the target from the box size), otherwise K_p "drifts" with distance. A gimbal that tracks the target (ArduPilot `MNT1_*`/`GIMBAL_MANAGER`) splits the job: the gimbal keeps the target centered, and the vehicle flies on the gimbal angles.
+The error in the frame (e_x, e_y) is in normalized coordinates [−1, 1] from the center. For a downward camera, the target offset in meters ≈ h · tan(e·FOV/2): for small angles it is linear in e and proportional to the height h. The velocity command is v = K_p · (offset), limited to |v| ≤ v_max. For a forward or tilted camera the geometry is more complex: you need the camera angle and the height (or the range to the target from the box size), otherwise K_p "drifts" with distance. A gimbal that tracks the target (ArduPilot `MNT1_*`/`GIMBAL_MANAGER`) splits the job: the gimbal keeps the target centered, and the vehicle flies on the gimbal angles.
 
 The loop structure: the **outer** loop (ours, 10–30 Hz, on the image error) outputs a velocity → the **inner** loop (the autopilot: velocity → angles → rates, 50–400 Hz). The cascade rule from control theory: our loop must be noticeably slower than the autopilot velocity loop, and it will be, because of the latency.
 
 ### Latency is the main limit
-The chain: exposure + capture (10–30 ms) → inference (10–50) → tracker/command (1–5) → MAVLink/DDS (2–10) → the autopilot accepts the velocity setpoint and tracks it (the velocity loop `PSC_NE_VEL_P` (before 4.7, `PSC_VELXY_P`), time constant 0.3–1 s). In total 50–150 ms of pure delay plus the dynamics. With a delay T_d and a gain K_p, a P-type loop starts to oscillate at a frequency of about 1/(4·T_d) (−90° of phase from the delay + −90° from the "velocity → position" integrator): at T_d = 100 ms that is about 2.5 Hz, and the K_p limit ≈ π/(2·T_d) ≈ 15 1/s in the ideal case. But the autopilot does not change velocity instantly: with a velocity response τ ≈ 0.4 s the limit drops to ~10 1/s at 100 ms and ~3.7 1/s at 300 ms, and with velocity and acceleration limits (saturation) even lower: ~7.8 and ~2.8 1/s (the simulation in the practice section). The working K_p is chosen 3–5 times below the limit for phase margin, hence the typical 0.5–2 1/s (m/s per meter of error). Techniques: predicting the target position T_d ahead with the tracker, filtering the command, a D term on the target velocity (from the tracker), limiting the acceleration, and above all reducing the latency.
+The chain: exposure + capture (10–30 ms) → inference (10–50) → tracker/command (1–5) → MAVLink/DDS (2–10) → the autopilot accepts the velocity setpoint and tracks it (the velocity loop `PSC_NE_VEL_P` (before 4.7, `PSC_VELXY_P`), time constant 0.3–1 s). In total that is 50–150 ms of pure delay plus the dynamics. With a delay T_d and a gain K_p, a P-type loop starts to oscillate at a frequency of about 1/(4·T_d) (−90° of phase from the delay + −90° from the "velocity → position" integrator): at T_d = 100 ms that is about 2.5 Hz, and the K_p limit ≈ π/(2·T_d) ≈ 15 1/s in the ideal case. But the autopilot does not change velocity instantly: with a velocity response τ ≈ 0.4 s the limit drops to ~10 1/s at 100 ms and ~3.7 1/s at 300 ms, and with velocity and acceleration limits (saturation) even lower: ~7.8 and ~2.8 1/s (the simulation in the practice section). The working K_p is chosen 3–5 times below the limit for phase margin, hence the typical 0.5–2 1/s (m/s per meter of error). Techniques: predicting the target position T_d ahead with the tracker, filtering the command, a D term on the target velocity (from the tracker), limiting the acceleration, and above all reducing the latency.
 
 {{diagram:chart-tracking-kp-limit|The K_p limit falls as the latency grows, and the autopilot dynamics and limits push it even lower: 7.8 1/s at 100 ms and 2.8 1/s at 300 ms; the working K_p is 3–5 times lower.}}
 
@@ -49,7 +49,7 @@ The chain: exposure + capture (10–30 ms) → inference (10–50) → tracker/c
 
 Hence the rule: **the companion clips v_max and a_max before sending**; the autopilot parameters are the second line of defense, not the first.
 
-**PX4 Offboard**: `OffboardControlMode` (velocity=true) + `TrajectorySetpoint` (velocity, position NaN) at ≥ 2 Hz (10+ recommended), `COM_OF_LOSS_T` (offboard loss timeout) and `COM_OBL_RC_ACT` (the action); entering Offboard happens after a stream of setpoints, arming is done with a `VehicleCommand`. Through MAVROS: `/mavros/setpoint_velocity/cmd_vel_unstamped` in OFFBOARD mode. Here there is a speed limit: the position controller clips the horizontal velocity at `MPC_XY_VEL_MAX` (default 12 m/s), the vertical at `MPC_Z_VEL_MAX_UP`/`MPC_Z_VEL_MAX_DN` (3/1.5 m/s), the tilt at `MPC_TILTMAX_AIR` (45°). Acceleration in Offboard is not smoothed: a step in the command goes straight into the velocity controller. The PX4 geofence checks the current position and performs `GF_ACTION` (default 2: Hold) once the fence is violated; it does not brake in advance the way ArduPilot does.
+**PX4 Offboard**: `OffboardControlMode` (velocity=true) + `TrajectorySetpoint` (velocity, position NaN) at ≥ 2 Hz (10+ recommended), `COM_OF_LOSS_T` (offboard loss timeout) and `COM_OBL_RC_ACT` (the action); entering Offboard happens after a stream of setpoints, arming is done with a `VehicleCommand`. Through MAVROS, use `/mavros/setpoint_velocity/cmd_vel_unstamped` in OFFBOARD mode. Here there is a speed limit: the position controller clips the horizontal velocity at `MPC_XY_VEL_MAX` (default 12 m/s), the vertical at `MPC_Z_VEL_MAX_UP`/`MPC_Z_VEL_MAX_DN` (3/1.5 m/s), the tilt at `MPC_TILTMAX_AIR` (45°). Acceleration in Offboard is not smoothed: a step in the command goes straight into the velocity controller. The PX4 geofence checks the current position and performs `GF_ACTION` (default 2: Hold) once the fence is violated; it does not brake in advance the way ArduPilot does.
 
 ### Safeguards (mandatory)
 1. **Limits in the companion**: |v| ≤ v_max (1–3 m/s for the first tests) on the vector magnitude, a command change of no more than a_max·dt (a_max 1–2 m/s²), the altitude fixed or with a lower bound. The companion clips because ArduPilot will not limit a velocity command. The second line on the autopilot: the geofence enabled (`FENCE_ENABLE = 1`, `AVOID_ENABLE` with bit 0), and on PX4 also `MPC_XY_VEL_MAX` no higher than the speed you are prepared to see if the companion fails.
@@ -75,17 +75,17 @@ SITL + a simulated target (a point moving according to a known law, projected in
 > - **Goal:** calculate the gain limit of the target-tracking loop for your latency, confirm it in SITL and check the companion's limits and protections: watchdog, timeout, false detection and takeover
 > - **Equipment and software:** SITL only (ArduPilot in GUIDED or PX4 Offboard from `examples/ros2-skeleton`), Python; the one-dimensional loop model is in the text of the second step
 > - **Input data:** none; a simulated target: circle R = 10 m, 0.5 m/s, FOV 90°, 5% detection loss per frame and a 3 s “blind” window once a minute, 20 Hz
-> - **Steps:** 1 — SITL (simulated target); 2 — calculation and simulation of the K_p limit (τ 0.2 and 0.8 s); 3–4 — SITL (loop with v_max = 2, a_max = 2, 100 and 300 ms delays, protections, limits, geofence); 5 — log analysis
+> - **Steps:** 1 is SITL (simulated target); 2 is calculation and simulation of the K_p limit (τ 0.2 and 0.8 s); 3–4 are SITL (loop with v_max = 2, a_max = 2, 100 and 300 ms delays, protections, limits, geofence); 5 is log analysis
 > - **Expected result:** the K_p limit for your latency from the calculation and from SITL; error over time; the result of each protection check; a joint plot of error, command, `XKF1.VN/VE` and mode; chain latency by cross-correlation
-> - **Pass criteria:** K_p limit calculated and confirmed in SITL, K_p chosen with a 3–5× margin; watchdog — 0.5 s → speed 0, timeout — 3 s → Loiter or BRAKE; chain latency measured; in full in the self-check at the end
-> - **Typical errors:** oscillation around the target — K_p too high for the latency; after target loss the vehicle flew on the last command — no watchdog; faster than `WP_SPD` in GUIDED — the companion does not clip the command; stopped at the edge — the geofence (`FENCE_MARGIN`)
-> - **Safety:** SITL only — the tracking loop is not flown on hardware in this module; real flights follow the hardware passes of `per-vision-pipeline`: bench with props off, then a tether or a 3 m hover, the pilot arms by hand and holds the Loiter switch
+> - **Pass criteria:** K_p limit calculated and confirmed in SITL, K_p chosen with a 3–5× margin; watchdog 0.5 s → speed 0, timeout 3 s → Loiter or BRAKE; chain latency measured; in full in the self-check at the end
+> - **Typical errors:** oscillation around the target means too high a K_p for the latency; a vehicle that flew on the last command after target loss means no watchdog; flying faster than `WP_SPD` in GUIDED means a companion that does not clip the command; stopping at the edge means the geofence at work (`FENCE_MARGIN`)
+> - **Safety:** SITL only (the tracking loop is not flown on hardware in this module); real flights follow the hardware passes of `per-vision-pipeline`: bench with props off, then a tether or a 3 m hover, the pilot arms by hand and holds the Loiter switch
 
 ### Step 1. A simulated target in SITL
-Script: the target moves in a circle with R = 10 m at 0.5 m/s; a downward "camera" with a 90° FOV: the error in the frame = (target − vehicle position)/(h·tan45°), clipped to [−1, 1]; the detection is "lost" with a 5% probability per frame plus a 3 s "blind" window once a minute. 20 Hz.
+In the script the target moves in a circle with R = 10 m at 0.5 m/s; a downward "camera" has a 90° FOV, and the error in the frame = (target − vehicle position)/(h·tan45°), clipped to [−1, 1]; the detection is "lost" with a 5% probability per frame plus a 3 s "blind" window once a minute. The rate is 20 Hz.
 
 ### Step 2. The gain limit: calculation and simulation
-Before flying, do the math. In this module "flying" means SITL: the tracking loop is not flown on hardware here. A real flight follows the hardware passes of `per-vision-pipeline` (bench with the props off, then a tether or a 3 m hover, the pilot arming by hand and holding the Loiter switch). A one-dimensional loop model: the error from the frame with a delay T_d → a velocity command K_p·e → the autopilot tracks the velocity with a time constant τ and limits:
+Before flying, do the math. In this module "flying" means SITL: the tracking loop is not flown on hardware here. A real flight follows the hardware passes of `per-vision-pipeline` (bench with the props off, then a tether or a 3 m hover, the pilot arming by hand and holding the Loiter switch). Here is a one-dimensional loop model, in which the error from the frame with a delay T_d → a velocity command K_p·e → the autopilot tracks the velocity with a time constant τ and limits:
 
 ```python
 import math
@@ -130,15 +130,15 @@ for d in (0.1, 0.3):
 Change τ (0.2 and 0.8 s: that is the difference between a light and a heavy vehicle) and `a_max`, and record how the limit shifts. Choose K_p for your own latency with a margin of 3–5 times.
 
 ### Step 3. The loop in SITL
-A P velocity controller in GUIDED (`BODY_OFFSET_NED`) or Offboard from `examples/ros2-skeleton`: the chosen K_p, v_max = 2, a_max = 2. Record the error over time; add an artificial delay of 100 and 300 ms and raise K_p until it oscillates, then compare the limit you found with the step 2 simulation.
+Run a P velocity controller in GUIDED (`BODY_OFFSET_NED`) or Offboard from `examples/ros2-skeleton` with the chosen K_p, v_max = 2, a_max = 2. Record the error over time; add an artificial delay of 100 and 300 ms and raise K_p until it oscillates, then compare the limit you found with the step 2 simulation.
 
 ### Step 4. Safeguards
-Check each one: the watchdog (target gone for 0.5 s → velocity 0), the timeout (3 s → Loiter with RC throttle at mid, BRAKE without a pilot), a false detection (an error jump → discarded), the takeover from the transmitter (switch the mode in SITL through RC override): the companion goes quiet. Limits: in ArduPilot SITL set `WP_SPD = 3` (on 4.6, `WPNAV_SPEED = 300`) and send 6 m/s bypassing the clipping: the vehicle flies at about 6 m/s, there is no limit on the autopilot side; with the companion clipping, it flies no faster than v_max. Geofence: `FENCE_ENABLE = 1`, `FENCE_RADIUS` 30 m, a command "outward": the vehicle stops about `FENCE_MARGIN` short of the circle, the mode stays GUIDED, and the companion must detect "velocity commanded, no movement".
+Check each one: the watchdog (target gone for 0.5 s → velocity 0), the timeout (3 s → Loiter with RC throttle at mid, BRAKE without a pilot), a false detection (an error jump → discarded), the takeover from the transmitter (switch the mode in SITL through RC override), after which the companion goes quiet. To check the limits, set `WP_SPD = 3` in ArduPilot SITL (on 4.6, `WPNAV_SPEED = 300`) and send 6 m/s bypassing the clipping: the vehicle flies at about 6 m/s, there is no limit on the autopilot side; with the companion clipping, it flies no faster than v_max. For the geofence, set `FENCE_ENABLE = 1` and `FENCE_RADIUS` 30 m and command "outward": the vehicle stops about `FENCE_MARGIN` short of the circle, the mode stays GUIDED, and the companion must detect "velocity commanded, no movement".
 
 ### Step 5. Analysis
-A combined plot: the error, the command, the actual velocity (`XKF1.VN/VE`), the mode; the chain latency from the cross-correlation of command → velocity.
+Make a combined plot of the error, the command, the actual velocity (`XKF1.VN/VE`) and the mode, and find the chain latency from the cross-correlation of command → velocity.
 
-Self-check: the lab is done when the K_p limit is calculated for your own latency and confirmed in SITL, K_p is chosen with a margin of 3–5 times, the loop works with the limits v_max = 2 and a_max = 2, every safeguard is checked (watchdog — target gone for 0.5 s → velocity 0, timeout — 3 s → Loiter or BRAKE, false detection, takeover), and the chain latency is measured by cross-correlation.
+Self-check: the lab is done when the K_p limit is calculated for your own latency and confirmed in SITL and K_p is chosen with a margin of 3–5 times. The loop must also work with the limits v_max = 2 and a_max = 2, every safeguard must be checked (watchdog, target gone for 0.5 s → velocity 0; timeout, 3 s → Loiter or BRAKE; false detection; takeover), and the chain latency must be measured by cross-correlation.
 
 ## diagnostics
 - **Symptom:** the vehicle oscillates around the target
@@ -146,22 +146,22 @@ Self-check: the lab is done when the K_p limit is calculated for your own latenc
   - What to do: lower K_p, reduce the latency, predict the target, limit the acceleration.
 - **Symptom:** it is slow to catch up with a moving target
   - Possible cause: P only, which leaves a steady-state velocity error.
-  - What to do: FF on the target velocity from the tracker, a moderate I with anti-windup.
+  - What to do: add FF on the target velocity from the tracker and a moderate I with anti-windup.
 - **Symptom:** jerks on every detection
   - Possible cause: commands from the raw detector without a tracker/filter.
-  - What to do: a tracker, a command filter, an acceleration limit.
+  - What to do: add a tracker, a command filter and an acceleration limit.
 - **Symptom:** after losing the target the vehicle flew off on the last command
   - Possible cause: no watchdog, the autopilot held the last velocity until GUID_TIMEOUT.
-  - What to do: a 0.5 s watchdog → zero velocity; the timeout → Loiter (mid throttle) or BRAKE (no pilot).
+  - What to do: add a 0.5 s watchdog → zero velocity; the timeout → Loiter (mid throttle) or BRAKE (no pilot).
 - **Symptom:** in GUIDED the vehicle flies faster than `WP_SPD`
-  - Possible cause: that is expected: `WP_SPD` has no effect on velocity targets; the companion does not clip the command.
-  - What to do: clip |v| ≤ v_max and a_max in the companion; the geofence as the second line.
+  - Possible cause: this is expected (`WP_SPD` has no effect on velocity targets), and the companion does not clip the command.
+  - What to do: clip |v| ≤ v_max and a_max in the companion; keep the geofence as the second line.
 - **Symptom:** at the edge of the area the vehicle stopped although the velocity command is non-zero
   - Possible cause: the ArduPilot geofence kicked in (`AC_Avoid`, stopping `FENCE_MARGIN` short).
   - What to do: that is by design; the companion must notice "command present, no movement" and go to the timeout/hover, not keep increasing the command.
 - **Symptom:** the commands are not accepted
   - Possible cause: not in GUIDED/Offboard, a low setpoint rate, the type_mask.
-  - What to do: check the mode, ≥ 10 Hz, the mask; look at the `GUIDED` messages/`COM_OF_LOSS_T`.
+  - What to do: check the mode, a rate ≥ 10 Hz and the mask; look at the `GUIDED` messages/`COM_OF_LOSS_T`.
 
 ## references
 - ArduPilot — Copter commands in Guided mode (SET_POSITION_TARGET_LOCAL_NED, type_mask) | https://ardupilot.org/dev/docs/copter-commands-in-guided-mode.html | primary | A

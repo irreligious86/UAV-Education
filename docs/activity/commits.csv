@@ -1,4 +1,7 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-08T11:13:38+00:00,402d3750,fix,link,Hourly image: link-elrs render (TX module and receiver),1,0,8,0,0,0,0,link-elrs
+2026-12-08T10:17:50+00:00,17c8416a,fix,link,Lesson renders as duotones; link-vtx image,1,0,8,0,0,0,0,link-vtx
+2026-12-08T10:17:49+00:00,776b24ae,i18n,,"Light English pass, companion batch 4: six lessons",0,0,0,0,0,0,0,
 2026-12-08T10:08:30+00:00,7f3ec1ea,infra,,rf-antennas render approved by Alex,0,0,0,0,0,0,0,
 2026-12-08T09:55:16+00:00,8da35b11,fix,electronics,"Lesson images rendered in the container: three.js pipeline, rf-antennas first",1,0,8,0,0,0,0,rf-antennas
 2026-12-08T09:18:33+00:00,4a09f3f8,i18n,,"Light English pass, companion batch 3: six lessons",0,0,0,0,0,0,0,
