@@ -76,7 +76,7 @@ Order (one per hour; a lesson that already has an image is skipped):
 8. `el-wiring` — done 8 Dec, waiting for approval
 9. `el-measure` — done 8 Dec, waiting for approval
 10. `f-frame-mech` — done 8 Dec, waiting for approval
-11. `f-fc-sensors` — flight controller stack
+11. `f-fc-sensors` — done 8 Dec, waiting for approval
 12. `f-power` — battery, PDB and XT60
 13. then the rest of foundation, electronics, design and the airframe lessons in the stage 2 order
 

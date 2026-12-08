@@ -6,6 +6,14 @@ readingTime: 20 мин
 firmware: любая прошивка
 status: published
 added: 2026-11-07
+image:
+  src: f-fc-sensors.webp
+  kind: render
+  alt: "Стек 30.5 мм: внизу плата ESC с транзисторами, площадками моторов и конденсатором на силовых выводах, на нейлоновых стойках полётный контроллер с процессором, гироскопом в центре, барометром под поролоном, USB-разъёмом и рядами контактных площадок"
+  caption: "Стек полётного контроллера: ESC внизу, сверху процессор, гироскоп и барометр"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/f-fc-sensors.js
 tags:
   - FC
   - сенсоры

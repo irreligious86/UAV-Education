@@ -6,6 +6,14 @@ readingTime: 20 min
 firmware: any firmware
 status: published
 added: 2026-11-07
+image:
+  src: f-fc-sensors.webp
+  kind: render
+  alt: "A 30.5 mm stack: the ESC board below with its MOSFETs, motor pads and a capacitor on the power leads, and on nylon standoffs the flight controller with the MCU, the gyro at the centre, the barometer under foam, a USB socket and rows of pads"
+  caption: "A flight controller stack: the ESC below, the MCU, gyro and barometer on top"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/f-fc-sensors.js
 tags:
   - FC
   - sensors
@@ -16,7 +24,7 @@ related:
 next:
   - bf-pid-reg-in-bf
 source: content/foundation/f-fc-sensors.md
-source_hash: 3f44c4efe952
+source_hash: 92f0106e148e
 ---
 
 ## summary

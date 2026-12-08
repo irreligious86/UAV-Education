@@ -71,6 +71,7 @@ Course renders (`kind: render`, CC BY-NC-SA 4.0, source = the scene file in `too
 | el-wiring | connectors, tinned wire and soldering iron | `el-wiring.js` |
 | el-measure | multimeter probes on a power board | `el-measure.js` |
 | f-frame-mech | bare 5" carbon frame | `f-frame-mech.js` |
+| f-fc-sensors | flight controller stack | `f-fc-sensors.js` |
 
 ## Making a render (no photograph, no network)
 
