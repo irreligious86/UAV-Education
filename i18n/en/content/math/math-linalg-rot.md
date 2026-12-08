@@ -18,7 +18,7 @@ related:
 next:
   - math-ode-dyn
 source: content/math/math-linalg-rot.md
-source_hash: 498470514c20
+source_hash: 8e140ea7e2f8
 ---
 
 ## summary

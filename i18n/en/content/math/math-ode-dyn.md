@@ -20,7 +20,7 @@ related:
 next:
   - math-prob-est
 source: content/math/math-ode-dyn.md
-source_hash: 74663c2b2358
+source_hash: 6e4c3f2ec297
 ---
 
 ## summary
@@ -178,7 +178,7 @@ Step 3: a 50 Hz sine through a continuous 100 Hz PT1: |G| = 0.894, φ = −26.6�
 | 1/250 | backward Euler | 0.715 | 0.285 | 0.752 | −16.5° |
 | 1/250 | exact | 0.919 | 0.081 | 0.940 | −4.5° |
 
-Tolerance: ±0.002 in amplitude and ±0.1° in phase (the frequency-response formula of the recursive filter, H = k / (1 − (1 − k)·e^(−j·2π·f·T_s)), gives the same numbers). At 1/8000 all three methods are within 1 % in amplitude and about 2° in phase of the continuous filter; at 1/1000 the difference is already up to 7 % and 17°, at 1/250 up to 16 % and 22°. The discrete filter's phase is always smaller than calculated: the formula uses the current sample xₖ, and the "exact" coefficient makes the step response exact, not the phase. Forward Euler at T_s = 1/250 on a unit step (y₀ = 0): 2.513, −1.290, 4.465, −4.244, 8.936: the sign alternates, the deviation from 1 grows by a factor of 1.513 per step and is 63 at the tenth sample.
+Tolerance: ±0.002 in amplitude and ±0.1° in phase (the frequency-response formula of the recursive filter, H = k / (1 − (1 − k)·e^(−j·2π·f·T_s)), gives the same numbers). At 1/8000 all three methods are within 1 % in amplitude and about 2° in phase of the continuous filter; at 1/1000 the difference is already up to 7 % and 17°, at 1/250 up to 16 % and 22°. The discrete filter's phase lag is always smaller than calculated: the formula uses the current sample xₖ, and the "exact" coefficient makes the step response exact, not the phase. Forward Euler at T_s = 1/250 on a unit step (y₀ = 0): 2.513, −1.290, 4.465, −4.244, 8.936: the sign alternates, the deviation from 1 grows by a factor of 1.513 per step and is 63 at the tenth sample.
 
 Typical wrong results: the numpy model is unstable although the analysis says "stable": the integration step is large relative to τ (you need T_s ≤ τ/10); the boundary kp is searched for without `delay`: there is none there; `ring` returns `(0, 0)` or a frequency of thousands of rad/s: there is no oscillation in the signal, or it is drowned in rounding noise, so do not read the ratio in that case; τ_m is outside the expected range: the 63 % was not measured from the steady-state value; the sine amplitude in step 3 is almost zero: the signal frequency landed on f_s/2.
 
