@@ -22,7 +22,7 @@ related:
 next:
   - ctl-sysid
 source: content/design/ctl-allocation.md
-source_hash: 2b84bb3494db
+source_hash: f026532d798c
 ---
 
 ## summary
@@ -180,7 +180,7 @@ mix [roll pitch yaw thrust]:
 hover u: [0.536 0.464 0.536 0.464] front/rear: 1.154
 ```
 
-In hover the front motors are loaded 15.4 % more than the rear ones, and that is exactly 0.15/0.13, the ratio of the arms to the CG. Roll is done by the diagonal pairs (all coefficients 0.707), and yaw loads the rear motors more (1.0 against 0.647).
+In hover the front motors are loaded 15.4 % more than the rear ones, and that is exactly 0.15/0.13, the ratio of the arms to the CG. Roll is done by the left and right pairs of motors (all coefficients 0.707), and yaw loads the rear motors more (1.0 against 0.647).
 
 ### Step 3. Saturation
 ```python

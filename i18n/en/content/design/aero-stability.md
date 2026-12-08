@@ -21,7 +21,7 @@ related:
 next:
   - ap-plane-tuning
 source: content/design/aero-stability.md
-source_hash: 4cfc15ba0c99
+source_hash: 8333b5e6423d
 ---
 
 ## summary
@@ -90,7 +90,7 @@ The drag polar: C_D = C_D0 + k·C_L², k = 1/(π·e·AR). C_D0 is the parasite d
 > - **Safety:** the propeller is off for balancing and control checks and fitted only in the field; nobody within 30 m of the launch point and path, nobody beside or behind the prop disc; arm only in the thrower's hand; first flight in FBWA to 80–100 m, glide test at 100 m; abort if the airplane does not hold level, climbs or dives against the stick, or rolls off: throttle to zero, land straight ahead
 
 ### Step 1. The worked example data
-The Skywalker 1830 (2015 version) is a popular conventional FPV platform. From the manufacturer's manual: span 1830 mm, wing area 41.06 dm², flying weight 2500–3000 g, CG 90–100 mm behind the wing leading edge. The wing is almost rectangular, so MAC ≈ S/b. The manufacturer does not give the tail dimensions, so the script builds a table over V_h, and later you plug in your own measurement. The tail aspect ratio is taken as 4, η = 0.9. For the polar the inputs are a mass of 2.7 kg (the middle of the range), e = 0.80, C_Lmax = 1.2 and C_D0 = 0.040. This is an estimate that the glide test in step 4 will refine.
+The Skywalker 1830 (2015 version) is a popular conventional FPV platform. From the manufacturer's manual: span 1830 mm, wing area 41.06 dm², flying weight 2500–3000 g, CG 90–100 mm behind the wing leading edge. The wing is almost rectangular, so MAC ≈ S/b. The manufacturer does not give the tail dimensions, so the script builds a table over V_h, and later you plug in your own measurement. The tail aspect ratio is taken as 4, η = 0.9. For the polar the inputs are a mass of 2.7 kg (the middle of the range), e = 0.80, C_Lmax = 1.2 and C_D0 = 0.040. This is an estimate that the glide test (item 5 of the move to real hardware) will refine.
 
 ### Step 2. The script
 Save it as `aero_stability.py` and run `python3 aero_stability.py` (only Python 3 is needed).

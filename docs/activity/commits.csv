@@ -1,4 +1,7 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-08T18:13:59+00:00,1819afe2,i18n,,"Ukrainian glossary: перерегулювання, похибка, типово; math lessons follow it",0,0,0,0,0,0,0,
+2026-12-08T18:13:19+00:00,83f6a71c,fix,foundation,Hourly image: f-frame-mech render (bare 5-inch carbon frame),1,0,8,0,0,0,0,f-frame-mech
+2026-12-08T17:18:59+00:00,e0a7c475,fix,math,L7 pilot part 1: Ukrainian math lessons from the current Russian,2,0,2,2,0,0,0,math-linalg-rot math-ode-dyn
 2026-12-08T17:13:38+00:00,53f6bb28,fix,electronics,Hourly image: el-measure render (multimeter on a power board),1,0,8,0,0,0,0,el-measure
 2026-12-08T16:16:23+00:00,1a06ae84,i18n,,"Light English pass, math and design: light-pass row closed",0,0,0,0,0,0,0,
 2026-12-08T16:13:50+00:00,eef2f834,fix,electronics,"Hourly image: el-wiring render (connectors, tinned wire, iron)",1,0,8,0,0,0,0,el-wiring

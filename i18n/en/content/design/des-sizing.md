@@ -21,7 +21,7 @@ related:
 next:
   - des-thrust-stand
 source: content/design/des-sizing.md
-source_hash: 6968162a35fd
+source_hash: adb7c02f433b
 ---
 
 ## summary
@@ -241,7 +241,7 @@ VTOL +25% mass: m=5.36 kg, cruise 201 W, hover 658 W x 2 min -> 55 min
 - **The battery ceiling.** From 6S4P to 6S8P the mass grows by 2.3 kg and the time by 4.4 min; that is t ∝ f_battery/√m in numbers.
 - **A wing of the same mass** stays up 81 min on the same battery, a VTOL with +25 % mass and two minutes of hover 55 min. If the mission does not require hovering over a point, a multirotor is the wrong configuration.
 
-{{diagram:chart-sizing-endurance|Time grows ever more slowly with the number of parallel cells: 6S3P meets the 25 min requirement, while 6S8P adds 2.3 kg for 4.4 min. The 17″ prop at the same mass gives +3.7 min thanks to the lower disc loading.}}
+{{diagram:chart-sizing-endurance|Time grows ever more slowly with the number of parallel cells: 6S3P meets the 25 min requirement, while going from 6S4P to 6S8P adds 2.3 kg for 4.4 min. The 17″ prop at the same mass gives +3.7 min thanks to the lower disc loading.}}
 
 ### Step 5. Sensitivity
 Change one parameter at a time and record the value at which the verdict for the 17″ quad changes to FAIL: payload (1.0 → 1.5 kg), time (25 → 30 min), `frame_frac` (0.18 → 0.22), `usable` (0.85 → 0.75, a winter battery), `cda` (0.06 → 0.12). Note which parameter moves the mass the most: that is the one you have to measure most accurately.

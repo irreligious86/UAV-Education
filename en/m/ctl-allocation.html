@@ -173,7 +173,7 @@ print(&quot;hover u:&quot;, u, &quot;front/rear:&quot;, round(u[0] / u[1], 3))</
  [ 0.707  0.707 -0.647 -1.071]
  [-0.707 -0.707 -1.    -0.929]]
 hover u: [0.536 0.464 0.536 0.464] front/rear: 1.154</code></pre>
-<p>In hover the front motors are loaded 15.4 % more than the rear ones, and that is exactly 0.15/0.13, the ratio of the arms to the CG. Roll is done by the diagonal pairs (all coefficients 0.707), and yaw loads the rear motors more (1.0 against 0.647).</p>
+<p>In hover the front motors are loaded 15.4 % more than the rear ones, and that is exactly 0.15/0.13, the ratio of the arms to the CG. Roll is done by the left and right pairs of motors (all coefficients 0.707), and yaw loads the rear motors more (1.0 against 0.647).</p>
 <h4 id="shag-3-nasyshchenie" class="md-subheading">Step 3. Saturation</h4>
 <pre class="cli-block"><code>def run(name, sp, **kw):
     sp = np.array(sp, float); want = B @ (M @ sp); got = B @ allocate(M, sp, **kw)
