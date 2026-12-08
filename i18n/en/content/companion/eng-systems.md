@@ -24,7 +24,7 @@ source_hash: adddb336ecfe
 ---
 
 ## summary
-"Engineering method 101" introduced the requirements → architecture → tests → documentation cycle on a single build. This module is the same cycle at full scale, for a vehicle or system that someone else will carry on: how to write requirements that can be verified (with an ID, a criterion and a method), how to trace them to tests, how to run a system-level FMEA with mitigations and their verification, how to build a verification plan (SITL → bench → field), and how to document so that a handover takes an hour instead of a month. The lab: a complete documentation package for your own project.
+"Engineering method 101" introduced the requirements → architecture → tests → documentation cycle on a single build. This module is the same cycle at full scale, for a vehicle or system that someone else will carry on: how to write requirements that can be verified (with an ID, a criterion and a method), how to trace them to tests, how to run a system-level FMEA with mitigations and their verification, how to build a verification plan (SITL → bench → field), and how to document so that a handover takes an hour instead of a month. The lab is a complete documentation package for your own project.
 
 ## theory
 ### Requirements
@@ -37,8 +37,8 @@ A good requirement is **unambiguous, verifiable and has a source**. Structure: `
 
 ### How to check the wording: INCOSE and EARS
 The INCOSE Guide to Writing Requirements (v4, 2023) defines nine characteristics of an individual requirement: necessary, appropriate (for its level), unambiguous, complete, singular (one thought), feasible, verifiable, correct, and conforming (to the project's patterns) (C1–C9). A set of requirements has its own characteristics: complete, consistent, feasible, comprehensible, able to be validated, and correct (C10–C15). Of the guide's 42 rules, five catch almost every beginner mistake:
-- **R7, vague terms:** "fast", "reliable", "user-friendly", "enough", "long": replace with a number.
-- **R8, escape clauses:** "where possible", "if necessary", "as a rule": a requirement you are allowed not to meet is not a requirement.
+- **R7, vague terms:** replace "fast", "reliable", "user-friendly", "enough", "long" with a number.
+- **R8, escape clauses:** "where possible", "if necessary", "as a rule"; a requirement you are allowed not to meet is not a requirement.
 - **R18, single thought:** "shall hold altitude and return on link loss" is two requirements and two tests.
 - **R26, absolutes:** "always", "never", "100 %" cannot be verified; give a probability, a condition or a time.
 - **R33–R34, range of values and measurable performance:** "±2 m in winds up to 8 m/s", not "holds altitude accurately".
@@ -56,7 +56,7 @@ To keep the condition from getting lost, the EARS syntax (Easy Approach to Requi
 The unwanted-behavior pattern is a direct bridge from the FMEA: every FMEA row with a "detection + response" mitigation becomes an IF … THEN requirement with a number in both the condition and the response. Combining WHILE + WHEN gives the complex pattern: "While the vehicle is airborne, when the geofence is breached, …".
 
 ### Architecture and interfaces
-The system diagram: blocks (FC, companion, power, RC, video, payload), **the interfaces between them** with protocol, power and direction (the interface table is the main document during integration), and budgets: mass (with a 10% margin), power (per branch, from the power module), link (the link budget), compute (companion CPU). Decisions with their alternatives and the reason for the choice (ADR, architecture decision record: context, options, decision, consequences), so that a year from now you do not argue it all over again.
+The system diagram: blocks (FC, companion, power, RC, video, payload), **the interfaces between them** with protocol, power and direction (the interface table is the main document during integration), and budgets: mass (with a 10% margin), power (per branch, from the power module), link (the link budget), compute (companion CPU). Decisions are recorded with their alternatives and the reason for the choice (an ADR, architecture decision record: context, options, decision, consequences) so that a year from now you do not argue it all over again.
 
 ### System-level FMEA
 The difference from the failsafe module: it covers not only in-flight failures but also integration failures (a firmware bug after an update, an incorrect build, human error during preparation), and for each one a **mitigation** (elimination, redundancy, detection, procedure) and **how the mitigation was verified** (a link to the test). The RPN is recalculated after the mitigations. The table is a living document, updated after every incident (review → a new row or an updated mitigation).
@@ -161,11 +161,11 @@ Request → impact assessment on the requirements/FMEA → change in a branch �
 > - **Goal:** build a traceable package for your vehicle: requirements with verification methods, architecture with ADRs, an FMEA with mitigations, a test plan with a matrix, checked by a script and a handover test
 > - **Equipment and software:** paper or an editor, Python 3 for `trace_lab.py`; no hardware needed
 > - **Input data:** your own vehicle; the module's worked example (`R-SAF-01`, `T-12`, an FMEA with RPN 216/168/162/72) and the script's built-in CSV blocks are in the text
-> - **Steps:** 1–3 — paper (20–40 requirements, architecture and 3 ADRs, an FMEA of 15+ rows and a test plan); 4 — the `trace_lab.py` script on the built-in data, then on your tables; 5 — package and handover after a week
+> - **Steps:** 1–3 are paper (20–40 requirements, architecture and 3 ADRs, an FMEA of 15+ rows and a test plan); 4 is the `trace_lab.py` script on the built-in data, then on your tables; 5 is the package and handover after a week
 > - **Expected result:** requirements with an ID, a number, an I/A/D/T method and a test; a traceability matrix; an FMEA with the recomputed RPN of the top three risks; the script output; README, CHANGELOG and the questions from a reading a week later
-> - **Pass criteria:** ≥ 5 safety requirements; built-in data: `holes: 4`, exit code 1, FMEA 216 → 168 → 162 → 72 → 60, block 4 — 120 values, 24 triples; on your tables — `holes: 0` and code 0; in full in the self-check at the end
-> - **Typical errors:** a requirement without a number — a test “by feel”; the script gives `holes: 3` — test `T-40` with an empty result counted as passed; a serious failure “lost” at the bottom of the FMEA — sorting by RPN only, without the S ≥ 9 rule
-> - **Safety:** no hardware — no physical risk; the example field test `T-12` only after the bench stage with props off, at 20 m with an observer, nobody within 15 m (30 m for 7″ and larger), take control if RTL has not started in 2 s
+> - **Pass criteria:** ≥ 5 safety requirements; on the built-in data, `holes: 4`, exit code 1, FMEA 216 → 168 → 162 → 72 → 60, and block 4 gives 120 values and 24 triples; on your tables, `holes: 0` and code 0; the full list is in the self-check at the end
+> - **Typical errors:** a requirement without a number, so the test is “by feel”; the script gives `holes: 3` because test `T-40` with an empty result was counted as passed; a serious failure “lost” at the bottom of the FMEA because of sorting by RPN only, without the S ≥ 9 rule
+> - **Safety:** no hardware, so no physical risk; the example field test `T-12` only after the bench stage with props off, at 20 m with an observer, nobody within 15 m (30 m for 7″ and larger); take control if RTL has not started in 2 s
 
 ### Step 1. Requirements
 20–40 requirements for your own vehicle in this structure; ≥ 5 safety requirements from the FMEA (the EARS "IF … THEN" pattern); each with a verification method (the letter I/A/D/T) and without the words from rule R7.
@@ -303,11 +303,11 @@ holes: 4
 How to read it. Block 1 catches `R-OPS-02` "fast and easy": that is a violation of R7 from the theory section; rewrite it along the lines of "battery swap ≤ 2 min without tools". Block 2 finds three holes: a requirement without a test (`R-PWR-03`), a test that has not been run (`T-40`) and a test without a requirement (`T-77`). Block 3 sorts the FMEA by RPN and flags the rows with S ≥ 9 and RPN below 100 that the sorting would otherwise bury: the battery strap failure (`F-15`, S = 10) comes last but is reviewed regardless. Block 4 is the proof of the RPN weakness from the theory section. The goal for your own project is `holes: 0` and exit code 0.
 
 ### Step 5. Package and handover
-Assemble the package (items 1–9), put it aside for a week, then go through it yourself with the task "prepare the vehicle for flight from the documentation", looking at nothing but the package: the list of questions that came up → fixes.
+Assemble the package (items 1–9), put it aside for a week, then go through it yourself with the task "prepare the vehicle for flight from the documentation", looking at nothing but the package, and turn the list of questions that came up into fixes.
 
 ### Worked example: requirement, test, traceability
-- **Requirement:** `R-SAF-01`: when the RC signal is lost for more than 1 s, the vehicle performs RTL; verification by test. Source: FMEA row `F-07` "RC link loss".
-- **Test:** `T-12`: SITL: the RC input switched off in LOITER 50 m from home; expected: RTL mode within 1.5 s, landing within 3 m of home. Stage 2 is a field test after the bench stage with the props off: at 20 m altitude with an observer, nobody within 15 m (30 m for 7″ and larger) of the flight path, RTL first from a switch (`RCx_OPTION = 4` on a free channel, assigned and checked on the bench as in `ap-safety-fs`), then the transmitter off. Abort: switch the transmitter on and take control if RTL has not started within 2 s.
+- **Requirement:** `R-SAF-01` says that when the RC signal is lost for more than 1 s, the vehicle performs RTL; it is verified by test. Source: FMEA row `F-07` "RC link loss".
+- **Test:** `T-12` is a SITL test that switches off the RC input in LOITER 50 m from home; the expected result is RTL mode within 1.5 s and landing within 3 m of home. Stage 2 is a field test after the bench stage with the props off: at 20 m altitude with an observer, nobody within 15 m (30 m for 7″ and larger) of the flight path, RTL first from a switch (`RCx_OPTION = 4` on a free channel, assigned and checked on the bench as in `ap-safety-fs`), then the transmitter off. Abort: switch the transmitter on and take control if RTL has not started within 2 s.
 - **Traceability** (a fragment of the matrix):
 
 | Requirement | Source | Test | Result |
@@ -332,19 +332,19 @@ Self-check: the lab is done when the requirements have IDs and are traced to tes
   - What to do: rewrite them with numbers and a method; a requirement without a method is not a requirement.
 - **Symptom:** everything broke after a firmware update
   - Possible cause: no regression tests and no rollback.
-  - What to do: a tag before the update, a regression set, a rollback procedure in the documentation.
+  - What to do: set a tag before the update, keep a regression set, put a rollback procedure in the documentation.
 - **Symptom:** handing the project over took weeks
   - Possible cause: the knowledge is in someone's head, not in the package.
-  - What to do: the handover test, ADRs, the interface table.
+  - What to do: run the handover test, write ADRs, keep an interface table.
 - **Symptom:** a serious failure "got lost" at the bottom of the FMEA
   - Possible cause: sorting by RPN only; a row with S = 10 and good detection gives a small product.
-  - What to do: the S ≥ 9 rule: review regardless of RPN; the practice script flags such rows.
+  - What to do: apply the S ≥ 9 rule and review such rows regardless of RPN; the practice script flags them.
 - **Symptom:** everything "passes" in SITL, but on the vehicle the failsafe behaved differently
   - Possible cause: SITL checked a model with default parameters (analysis), not your vehicle with your `FS_*` (test).
   - What to do: give safety requirements two tests in the matrix: SITL with your own parameters and a stage on hardware; the firmware tag and the parameter file go into the test record.
 - **Symptom:** a test "passed", but after a config edit nobody knows whether it applies to the current version
   - Possible cause: there is no baseline; the test result was recorded without a tag.
-  - What to do: every test record carries a git tag; after a change, the mandatory regression set.
+  - What to do: every test record carries a git tag; after a change, run the mandatory regression set.
 - **Symptom:** the FMEA was written once and went stale
   - Possible cause: there is no process for updating it after incidents.
   - What to do: an incident review ends with a row in the FMEA and a change to a mitigation.

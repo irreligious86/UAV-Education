@@ -51,7 +51,7 @@ A pilot certificate (Part 107, A2 CofC, Flyer ID) is permission to fly, not a pr
 {{diagram:career-role-map|No role is covered by a single track: each needs from two (radio link) to five (flight testing, product), and almost every one involves a track that looks like "someone else's".}}
 
 ### Operator niches: what is behind them
-- **Agriculture (spraying), US.** Per the FAA page (updated October 28, 2026): a Remote Pilot certificate and aircraft registration; a Part 137 agricultural aircraft operator certificate (Agricultural Aircraft Operator Certificate, form 8710-3, filed after you receive an exemption number); an exemption: for aircraft under 55 pounds, from § 107.36 and a number of Part 137 rules; for aircraft of 55 pounds and up, operation under Parts 91 and 137 with exemptions from Parts 61, 91 and 137; the petition is filed at least 120 days in advance. The FAA does not mention a state pesticide applicator license on that page; Pennsylvania, for example, requires one (category 25, Aerial Applicator, per Penn State Extension, a secondary source, June 2025).
+- **Agriculture (spraying), US.** Per the FAA page (updated October 28, 2026): a Remote Pilot certificate and aircraft registration; a Part 137 agricultural aircraft operator certificate (Agricultural Aircraft Operator Certificate, form 8710-3, filed after you receive an exemption number); an exemption (for aircraft under 55 pounds, from § 107.36 and a number of Part 137 rules; for aircraft of 55 pounds and up, operation under Parts 91 and 137 with exemptions from Parts 61, 91 and 137); the petition is filed at least 120 days in advance. The FAA does not mention a state pesticide applicator license on that page; Pennsylvania, for example, requires one (category 25, Aerial Applicator, per Penn State Extension, a secondary source, June 2025).
 - **Drone shows.** Skybrush, a platform for controlling shows and drone swarms, announced in 2022 that it had made most of its software open source. The engineering base here is many vehicles on one network and a reliable failsafe: `mav-multi-vehicle`, `ap-safety-fs`.
 - **Delivery** rests on BVLOS: in the US, Part 108 has not been published as of November 2026, and operations run under waivers; in the EU, under the Specific category (`f-regulations`, `ops-case-studies`).
 - **Inspection** requires thermal imaging and data processing. Personnel qualification in thermography is described by ISO 18436-7:2014 (three categories; the standard was confirmed in 2025).
@@ -145,10 +145,10 @@ How to prepare: for each type, one piece of your own work that you can explain a
 > - **Goal:** choose a target role, compute its strict and weighted skill coverage and the weeks to close the gaps, plan a three-piece portfolio and the steps to a pilot certificate in your country
 > - **Equipment and software:** paper or an editor and a calculator; the role map, the “Course work → roles” table, the certificates table and your regulator's page
 > - **Input data:** the role map and the course program with module hours; the worked example for the embedded / firmware role is in the text of the second step
-> - **Steps:** 1–4 — paper (role and 8–12 skills, coverage calculation, portfolio plan, certificate in your country)
+> - **Steps:** 1–4 are paper (role and 8–12 skills, coverage calculation, portfolio plan, certificate in your country)
 > - **Expected result:** a skills table rated 1 / 0.5 / 0; strict and weighted coverage, gaps in hours and weeks; a plan of three pieces with evidence files; the document, steps, regulator link and check date
-> - **Pass criteria:** 8–12 skills for the role; for the example exactly 30 % and 50 %, gaps of 32 h and 6 weeks at 6 h a week; all five kinds of evidence for each of three pieces; in full in the self-check at the end
-> - **Typical errors:** counting modules instead of skills — 8 of 17 = 47 %; counting a partial skill as whole — 70 % and the gaps vanish from the plan; including modules outside the role list (`tools-overview`, `comp-mavlink`) — coverage grows with no new skills
+> - **Pass criteria:** 8–12 skills for the role; for the example exactly 30 % and 50 %, gaps of 32 h and 6 weeks at 6 h a week; all five kinds of evidence for each of three pieces; the full list is in the self-check at the end
+> - **Typical errors:** counting modules instead of skills, which gives 8 of 17 = 47 %; counting a partial skill as whole, which gives 70 % and makes the gaps vanish from the plan; including modules outside the role list (`tools-overview`, `comp-mavlink`), so coverage grows with no new skills
 > - **Safety:** no hardware, so no physical risk
 
 ### Step 1. Choose a role and list its skills
@@ -192,21 +192,21 @@ From the certificate table, write down the document you need for the work you wa
 
 Self-check: the lab is done when (1) the role has 8–12 skills, each tied to existing modules, and both percentages can be recomputed from the table by hand; for the worked example you get exactly 30 % and 50 %, gaps of 32 h and 6 weeks at 6 h per week; (2) the portfolio plan has three pieces, and for each all five kinds of evidence are named as specific files: config, log, README with the result in numbers, video, FMEA rows; (3) for your country, the document, the steps in order with a link to the official page, and the date of the check are written down; whatever is not on the official page (for example, a fee) is marked "not stated" rather than taken from a blog.
 
-**Reference answer for self-check.** The correct calculation for the example: 3 skills rated 1, 4 rated 0.5, 3 rated 0 → 3/10 = 30 % and (3 + 2)/10 = 50 %. Common mistake #1: counting by modules instead of skills: 8 of 17 modules = 47 %; that makes the role look half covered, although only three skills are fully covered. Common mistake #2: counting a partial skill as whole: that gives 70 %, and the gaps in `ap-safety-fs`, `ctl-theory` and `ap-logs` disappear from the plan. Common mistake #3: including completed modules that are not on the role's list (`tools-overview`, `comp-mavlink`): coverage grows without any new skills. In the portfolio plan, the mistake is a piece without a log or a config: it cannot be reproduced, and the "Systems thinking" criterion is not met.
+**Reference answer for self-check.** The correct calculation for the example: 3 skills rated 1, 4 rated 0.5, 3 rated 0 → 3/10 = 30 % and (3 + 2)/10 = 50 %. Common mistake #1: counting by modules instead of skills, which gives 8 of 17 modules = 47 %; that makes the role look half covered, although only three skills are fully covered. Common mistake #2: counting a partial skill as whole, which gives 70 %, and the gaps in `ap-safety-fs`, `ctl-theory` and `ap-logs` disappear from the plan. Common mistake #3: including completed modules that are not on the role's list (`tools-overview`, `comp-mavlink`), so coverage grows without any new skills. In the portfolio plan, the mistake is a piece without a log or a config: it cannot be reproduced, and the "Systems thinking" criterion is not met.
 
 ## diagnostics
 - **Symptom:** I have a pilot certificate but no work
   - Possible cause: permission without a niche and without data-processing skill.
-  - What to do: choose a niche (inspection, mapping, agriculture) and do one piece of work with measured accuracy: `proj-photogrammetry` (RMSE), `proj-inspection`.
+  - What to do: choose a niche (inspection, mapping, agriculture) and do one piece of work with measured accuracy, such as `proj-photogrammetry` (RMSE) or `proj-inspection`.
 - **Symptom:** the portfolio is screenshots and videos without files
   - Possible cause: there is no reproducible artifact.
   - What to do: give every piece a config, the original log and a README with the result in numbers; someone else must be able to reproduce the conclusion without you.
 - **Symptom:** the issue was closed as "support", the PR hangs without a reply
   - Possible cause: a setup question in the bug tracker; a PR without reproduction steps and testing evidence; several changes in one PR.
-  - What to do: questions go to Discord or the project forum; a bug report with steps and a log; one PR, one change, with a before/after plot from SITL.
+  - What to do: take questions to Discord or the project forum; file a bug report with steps and a log; make one PR per change, with a before/after plot from SITL.
 - **Symptom:** role coverage is 80 %, yet the interview failed
   - Possible cause: the modules are completed, but there is no work of your own that you can explain with numbers.
-  - What to do: following the question-type table, one piece of your own work for each type, with a number from your own log.
+  - What to do: following the question-type table, prepare one piece of your own work for each type, with a number from your own log.
 - **Symptom:** the certificate is "suddenly" invalid
   - Possible cause: it expired (5 years in the EU and the UK), or the FAA recurrent course was missed (24 calendar months).
   - What to do: put the expiry date in the operator's logbook; in Czechia renewal opens 180 days before expiry.

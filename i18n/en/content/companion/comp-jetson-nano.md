@@ -28,7 +28,7 @@ source_hash: ecb72d9dbaa5
 ---
 
 ## summary
-A "Jetson Nano" in a shop is two different boards: the original 2019 Nano (Maxwell, 4 GB, JetPack 4, end of life) and the Jetson Orin Nano (Ampere, 8 GB, JetPack 6, Super mode). This module covers both honestly: what each one can and cannot compute, how much it really draws and why 5 V is the main trap, how it heats up and throttles, which cameras and video pipeline to use, how the inference stack differs, how to connect the UART to the flight controller and run everything as a service. The course has no Jetson, so all hardware figures come from NVIDIA documentation and published benchmarks with links, not from our own measurements. The lab needs no hardware: a parser for a `tegrastats` line and a "companion health → MAVLink" bridge that, in SITL, writes the temperature and load into the flight controller's log as `NAMED_VALUE_FLOAT`. Then, the order of steps for moving to a real board.
+A "Jetson Nano" in a shop is two different boards: the original 2019 Nano (Maxwell, 4 GB, JetPack 4, end of life) and the Jetson Orin Nano (Ampere, 8 GB, JetPack 6, Super mode). This module gives a straight account of both: what each one can and cannot compute, how much it really draws and why 5 V is the main trap, how it heats up and throttles, which cameras and video pipeline to use, how the inference stack differs, how to connect the UART to the flight controller and run everything as a service. The course has no Jetson, so all hardware figures come from NVIDIA documentation and published benchmarks with links, not from our own measurements. The lab needs no hardware: a parser for a `tegrastats` line and a "companion health → MAVLink" bridge that, in SITL, writes the temperature and load into the flight controller's log as `NAMED_VALUE_FLOAT`. Then comes the order of steps for moving to a real board.
 
 ## theory
 ### Two boards under one name
@@ -149,7 +149,7 @@ The Orin Nano has a different limit: no encoder (video to the ground costs CPU) 
 ### What to choose
 {{diagram:jetson-sizing-tree|Choosing from the task: MAVLink and logic, a Pi 5; one small detector on a Nano you already own; a detector with a tracker, an Orin Nano; SLAM and several networks, an Orin NX and up.}}
 
-The Pi 5: 5 V 5 A, a current OS, a CPU detector up to ~15 fps, and no hardware H.264 encoder either. The Nano beats it only with its encoder and the GPU CSI pipeline. The Orin Nano: when you need more than 20 fps, a tracker, or an s/m model. Its successor, the Jetson Orin Nano 2, was announced by NVIDIA on August 25, 2026 (78 TOPS, 8 GB, an 8-core CPU; module and devkit expected in the first half of 2027); this module does not cover it.
+The Pi 5 has a 5 V 5 A supply, a current OS, a CPU detector at up to ~15 fps, and no hardware H.264 encoder either. The Nano beats it only with its encoder and the GPU CSI pipeline. The Orin Nano is for when you need more than 20 fps, a tracker, or an s/m model. Its successor, the Jetson Orin Nano 2, was announced by NVIDIA on August 25, 2026 (78 TOPS, 8 GB, an 8-core CPU; module and devkit expected in the first half of 2027); this module does not cover it.
 
 ### Place in the system
 
@@ -160,13 +160,13 @@ The Pi 5: 5 V 5 A, a current OS, a CPU detector up to ~15 fps, and no hardware H
 ## practice
 > **Lab card**
 > - **Goal:** parse `tegrastats` lines, pass the Jetson's health to the flight controller as component 191 through `NAMED_VALUE_FLOAT`, see it in DataFlash next to `ATT`, and run the bridge under systemd with a watchdog
-> - **Equipment and software:** the main path needs no Jetson: ArduCopter 4.6.3 SITL (`-I 5`), pymavlink 2.4.50, Python; for hardware — a Jetson Nano (JetPack 4.6.x) or Orin Nano (JetPack 6.2), a flight controller, a multimeter, a bench supply or the onboard BEC
+> - **Equipment and software:** the main path needs no Jetson: ArduCopter 4.6.3 SITL (`-I 5`), pymavlink 2.4.50, Python; for hardware, a Jetson Nano (JetPack 4.6.x) or Orin Nano (JetPack 6.2), a flight controller, a multimeter, a bench supply or the onboard BEC
 > - **Input data:** `tegrastats_sample.txt` (lines 1–2 real, 3 synthetic with throttling); `cc_health.py` and `sitl_tools.py` are in the text of the second and third steps
-> - **Steps:** 1–3 — SITL and the sample (format, parser, bridge in SITL, `gcs_out.txt`, DataFlash); 4 — the `cc-health.service` unit; moving to hardware: items 1–5 — bench without props, 6 — tethered or netted hover
-> - **Expected result:** parser values for the three lines with `ram_pct` and `cpu_pct` recomputed by hand; `NVAL` with `SCom = 191` in DataFlash and the `NVAL` count explained; a power budget; on hardware — a table of `nvpmodel` modes
-> - **Pass criteria:** parser matches the sample (1698 / 3965 = 42.8 %, mean 85.8 %); 34 = 6 cycles × 6 fields − 2; hardware: ≥ 4.75 V peak, max temperature at least 10 °C below throttling, fps at minute twenty ≥ 90 %, UART loop 100/100, `NVAL` with `SCom = 191` at 1 Hz, no gaps over 3 s; in full in the self-check at the end
-> - **Typical errors:** the Nano reboots when inference starts — power via micro-USB or a thin wire, below 4.75 V; fps drops after 5–10 minutes — software throttling; no `NVAL` in the log — `LOG_DISARMED = 0` or a foreign sysid
-> - **Safety:** props off until the last item; do not connect 5 V from TELEM; with props — only a 5-minute tethered or netted hover at 1–2 m, nobody within 15 m (30 m for 7″ and larger) or everyone outside the net; land on oscillation, drift, `CC hot` or the battery landing reserve
+> - **Steps:** 1–3 are SITL and the sample (format, parser, bridge in SITL, `gcs_out.txt`, DataFlash); 4 is the `cc-health.service` unit; moving to hardware: items 1–5 are the bench without props, 6 a tethered or netted hover
+> - **Expected result:** parser values for the three lines with `ram_pct` and `cpu_pct` recomputed by hand; `NVAL` with `SCom = 191` in DataFlash and the `NVAL` count explained; a power budget; on hardware, a table of `nvpmodel` modes
+> - **Pass criteria:** parser matches the sample (1698 / 3965 = 42.8 %, mean 85.8 %); 34 = 6 cycles × 6 fields − 2; on hardware, ≥ 4.75 V at peak, max temperature at least 10 °C below throttling, fps at minute twenty ≥ 90 %, UART loop 100/100, `NVAL` with `SCom = 191` at 1 Hz, no gaps over 3 s; the full list is in the self-check at the end
+> - **Typical errors:** the Nano reboots when inference starts because power via micro-USB or a thin wire drops below 4.75 V; fps drops after 5–10 minutes because of software throttling; no `NVAL` in the log because `LOG_DISARMED = 0` or the sysid is foreign
+> - **Safety:** props off until the last item; do not connect 5 V from TELEM; with props, only a 5-minute tethered or netted hover at 1–2 m, nobody within 15 m (30 m for 7″ and larger) or everyone outside the net; land on oscillation, drift, `CC hot` or the battery landing reserve
 
 The main path needs no Jetson: real `tegrastats` lines, ArduCopter 4.6.3 SITL (`-I 5`), pymavlink 2.4.50. Everything below was run, and the output is real.
 
@@ -246,7 +246,7 @@ def lines_tegrastats(period):
 {'ram_pct': 78.3, 'cpu_pct': 97.5, 'cpu_mhz': 918, 'cores': 4, 'gpu_pct': 99, 'gpu_mhz': 537, 't_max': 98.0, 'p_in_w': 5.2}
 ```
 
-Check by hand: 1698 / 3965 = 42.8 %; the average (79 + 100 + 81 + 83) / 4 = 85.8 %; `PMIC@100C` is discarded: on the Nano it is a constant, and without that line `t_max` would always be 100 °C. In the first line `GR3D_FREQ` has no frequency, so the `gpu_mhz` field is simply absent and the bridge does not send it. The sign of throttling in the third line is not the temperature by itself but 537 MHz at 99 % GPU load, against 844 MHz in the second. The Orin format (zones `cpu@`, `gpu@`, `tj@` in lowercase, `VDD_IN 5171mW/5171mW`) is handled in the expressions, but it was tested only on a line assembled from forum posts, not on a board.
+Check by hand: 1698 / 3965 = 42.8 %; the average (79 + 100 + 81 + 83) / 4 = 85.8 %; `PMIC@100C` is discarded because on the Nano it is a constant, and without that line `t_max` would always be 100 °C. In the first line `GR3D_FREQ` has no frequency, so the `gpu_mhz` field is simply absent and the bridge does not send it. The sign of throttling in the third line is not the temperature by itself but 537 MHz at 99 % GPU load, against 844 MHz in the second. The Orin format (zones `cpu@`, `gpu@`, `tj@` in lowercase, `VDD_IN 5171mW/5171mW`) is handled in the expressions, but it was tested only on a line assembled from forum posts, not on a board.
 
 ### Step 3. The bridge to MAVLink, and SITL
 The second half of `cc_health.py`. The bridge presents itself as a separate component of the same system: the flight controller's sysid, compid 191 (`MAV_COMP_ID_ONBOARD_COMPUTER`), and its own `HEARTBEAT` once a second. A `NAMED_VALUE_FLOAT` name is at most 10 characters.
@@ -432,53 +432,53 @@ WantedBy=multi-user.target
 Props off until the last item; the flight controller on the desk, the Jetson powered from a bench supply or from the BEC that will go on board.
 
 1. **Flashing.** Nano: a JetPack 4.6.x image on a microSD ≥ 32 GB, first setup over micro-USB (`/dev/ttyACM0`), power into the barrel jack with jumper J48. Orin Nano: JetPack 6.2 (the course's version) per the devkit guide, then `sudo nvpmodel -q`. Right away: `sudo systemctl set-default multi-user.target`, and record the free memory before and after (`free -m`).
-2. **Power and heat per mode.** For each `nvpmodel` mode (Nano: 0 and 1; Orin: 0, 1, 2): `sudo nvpmodel -m N`, `tegrastats --interval 1000 --logfile mode_N.log`, 20 minutes of the detector (the Ultralytics container, `yolo predict` on a video file with an FP16 engine) in the enclosure the board will fly in. With a multimeter: the voltage on header pins 2/6 under load. Into the table: fps in the first and the twentieth minute, average and peak input power, maximum temperature, minimum GPU clock, minimum voltage.
+2. **Power and heat per mode.** For each `nvpmodel` mode (Nano: 0 and 1; Orin: 0, 1, 2): `sudo nvpmodel -m N`, `tegrastats --interval 1000 --logfile mode_N.log`, 20 minutes of the detector (the Ultralytics container, `yolo predict` on a video file with an FP16 engine) in the enclosure the board will fly in. Measure the voltage on header pins 2/6 under load with a multimeter. Record in the table: fps in the first and the twentieth minute, average and peak input power, maximum temperature, minimum GPU clock, minimum voltage.
 3. **UART loopback.** Flight controller disconnected, a jumper between pins 8 and 10, `nvgetty` disabled: a line sent to `/dev/ttyTHS1` at 921600 baud must come back (the loopback script is in the "PX4 + Jetson Orin" module, step 2).
 4. **MAVLink to the flight controller.** TX→RX, RX→TX, GND; do not connect the 5 V from TELEM. `SERIAL2_PROTOCOL = 2`, `SERIAL2_BAUD = 921`, reboot the flight controller. `python3 cc_health.py --link /dev/ttyTHS1 --baud 921600 --count 60`, this time with the real `tegrastats`; then mavlink-router and the unit from step 4.
-5. **Failures.** Freeze the service (`sudo kill -STOP <PID>`): a restart after 10 s. Pull the Jetson's power: the flight controller keeps working, and the ground station sees the heartbeat of component 191 disappear. Ten cold starts in a row: the service comes up by itself every time.
+5. **Failures.** Freeze the service (`sudo kill -STOP <PID>`), and it restarts after 10 s. Pull the Jetson's power: the flight controller keeps working, and the ground station sees the heartbeat of component 191 disappear. Ten cold starts in a row: the service comes up by itself every time.
 6. **With props**: only a tethered or netted hover at 1–2 m, 5 minutes, with the detector under load, nobody within 15 m (30 m for 7″ and larger) or everyone outside the net. Abort: land if the vehicle oscillates or drifts, a `CC hot` STATUSTEXT appears, or the battery reaches its landing reserve. Afterwards, check `NVAL` in the log.
 
 Hardware criteria: the board voltage ≥ 4.75 V at peak (Nano); the maximum temperature over 20 minutes at least 10 °C below software throttling (≤ 87 °C Nano, ≤ 89 °C Orin Nano); fps in the twentieth minute no lower than 90 % of the first; the GPU clock at ≥ 90 % load in the twentieth minute no lower than in the first; the UART loopback 100 out of 100 lines; `NVAL` with `SCom = 191` in the flight controller's log arrives at 1 Hz with no gaps longer than 3 s.
 
-Self-check: the lab is done when: (SITL) the parser gives the same values as above on the three sample lines, and you can recompute `ram_pct` and `cpu_pct` by hand; the bridge in SITL produces `NVAL` with `SCom = 191` in the DataFlash log, a `HEARTBEAT` from component 191 and a `STATUSTEXT` on the ground station side, and the `NVAL` count is explained; the power budget of your build and the board voltage for your wire have been calculated with the formula; (hardware, if you have a board) the `nvpmodel` mode table is filled in and the hardware criteria above are met.
+Self-check: the lab is done when (SITL) the parser gives the same values as above on the three sample lines, and you can recompute `ram_pct` and `cpu_pct` by hand; the bridge in SITL produces `NVAL` with `SCom = 191` in the DataFlash log, a `HEARTBEAT` from component 191 and a `STATUSTEXT` on the ground station side, and the `NVAL` count is explained; the power budget of your build and the board voltage for your wire have been calculated with the formula; (hardware, if you have a board) the `nvpmodel` mode table is filled in and the hardware criteria above are met.
 
 ## diagnostics
 - **Symptom:** the Nano shuts down or reboots when inference starts, but runs fine at idle
   - Possible cause: power through micro-USB or a long thin wire; less than 4.75 V at the input at 1.5–3 A.
-  - What to do: the barrel jack or pins 2/4, with jumper J48 set accordingly, a 20 AWG pair no longer than 30 cm, a 5.0–5.25 V BEC rated for 5 A; measure the voltage on the header under load.
+  - What to do: use the barrel jack or pins 2/4, with jumper J48 set accordingly, a 20 AWG pair no longer than 30 cm and a 5.0–5.25 V BEC rated for 5 A; measure the voltage on the header under load.
   - What the log shows: `NVAL CC_PWR_W` stops at the peak, and the heartbeat of component 191 disappears.
 - **Symptom:** the barrel jack is connected, but the board does not start
   - Possible cause: no J48 jumper, so the input is switched to micro-USB.
   - What to do: fit the jumper; check the plug polarity (center positive).
 - **Symptom:** the detector fps drops after 5–10 minutes, with no errors
   - Possible cause: software throttling at about 97 °C (Nano) or 99 °C (Orin Nano), a closed enclosure, the fan not running.
-  - What to do: a heatsink with airflow, `jetson_clocks --fan` on the bench, a lower `nvpmodel` mode, a smaller model or resolution.
+  - What to do: fit a heatsink with airflow, run `jetson_clocks --fan` on the bench, choose a lower `nvpmodel` mode, a smaller model or resolution.
   - What the log shows: `CC_GPU_MHZ` drops while `CC_GPU` is around 99 %, and `CC_TEMP` is at the threshold.
 - **Symptom:** `Killed` while building an engine or when starting a second process with a model
   - Possible cause: the 4 GB of shared memory ran out; the desktop takes hundreds of megabytes.
-  - What to do: headless mode, swap while building the engine, one model, n/s size.
+  - What to do: switch to headless mode, add swap while building the engine, run one model of n/s size.
 - **Symptom:** garbage or "Permission denied" on `/dev/ttyTHS1`
   - Possible cause: the `nvgetty` console holds the port; the user is not in `dialout`; the baud rate does not match `SERIAL2_BAUD`.
   - What to do: disable `nvgetty`, add the group, match the baud rate; check with the 8–10 loopback.
 - **Symptom:** the flight controller heartbeat is there, but there is no `NVAL` in the log
   - Possible cause: no logging without arming (`LOG_DISARMED = 0`); the bridge sends with a foreign sysid; the port is not MAVLink 2.
-  - What to do: `LOG_DISARMED = 1` for the bench session, `source_system` equal to the vehicle's sysid, `SERIAL2_PROTOCOL = 2`.
+  - What to do: set `LOG_DISARMED = 1` for the bench session, make `source_system` equal to the vehicle's sysid, set `SERIAL2_PROTOCOL = 2`.
 - **Symptom:** `nvv4l2h264enc` is not found or cannot open the device on the Orin Nano
   - Possible cause: the Orin Nano has no NVENC.
-  - What to do: `x264enc tune=zerolatency speed-preset=ultrafast`, and budget about two CPU cores for it.
+  - What to do: use `x264enc tune=zerolatency speed-preset=ultrafast`, and budget about two CPU cores for it.
 - **Symptom:** `pip install ultralytics` will not install on the Nano or pulls in an incompatible PyTorch
   - Possible cause: Ubuntu 18.04 with Python 3.6 and CUDA 10.2: there are no wheels for them.
-  - What to do: the `ultralytics/ultralytics:latest-jetson-jetpack4` container; build the engine on the board itself.
+  - What to do: use the `ultralytics/ultralytics:latest-jetson-jetpack4` container; build the engine on the board itself.
 - **Symptom:** an engine built on another Jetson or a PC will not load
   - Possible cause: an engine is tied to the GPU and the TensorRT version.
   - What to do: transfer the ONNX, and build the engine on the target board.
 - **Symptom:** the service restarts every 10 s
   - Possible cause: `tegrastats` is not running or not found: no lines, so no `WATCHDOG=1`.
-  - What to do: `journalctl -u cc-health`, run the script by hand, check the path to `tegrastats`.
+  - What to do: check `journalctl -u cc-health`, run the script by hand, check the path to `tegrastats`.
   - Consequences: gaps in `NVAL` every 10 s, which also show it after the flight.
 - **Symptom:** after a hard power-off the board does not boot
   - Possible cause: the microSD filesystem is corrupted.
-  - What to do: shut down with the command before removing the battery, logs on a separate partition or drive, the systemd journal in RAM (the "Raspberry Pi + ArduPilot" module).
+  - What to do: shut down with the command before removing the battery, put logs on a separate partition or drive, keep the systemd journal in RAM (the "Raspberry Pi + ArduPilot" module).
 
 ## checklist
 - I know which board I have: the Nano (JetPack 4.6.x, EOL) or the Orin Nano (JetPack 6.x in the course; 7.2.x since 2026)

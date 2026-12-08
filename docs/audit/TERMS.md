@@ -134,6 +134,7 @@ cross-references, 20 style items — all fixed. Content errors found in both lan
 | # | Where | As it stands | What the source says | Status |
 |---|---|---|---|---|
 | T-49 | course-wide | «журнал дрона / журнал аппарата» (the build's own record) is "drone's log" in `betaflight`, `bf-failsafe`, `f-regulations`, "drone log" elsewhere, and "logbook" in `link-vtx`, `f-physics`, `ops-maintenance`, `rf-link-budget`; "logbook" is also `f-safety`'s word for «паспорт аппарата» (T-07) | "log" alone collides with the flight log (Blackbox, DataFlash) | decision, together with T-07: one English word for each of the two Russian terms |
+| T-50 | `eng-career` reference answer, mistake #2 (both languages) | counting a partial skill as whole hides the gaps in `ap-safety-fs`, `ctl-theory` and `ap-logs` | the worked example has four partial skills, so `emb-protocols` (from the buses skill) disappears too | open: recount the example, both languages |
 
 ## How these get closed
 
