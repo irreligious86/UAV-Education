@@ -73,6 +73,7 @@ Course renders (`kind: render`, CC BY-NC-SA 4.0, source = the scene file in `too
 | f-frame-mech | bare 5" carbon frame | `f-frame-mech.js` |
 | f-fc-sensors | flight controller stack | `f-fc-sensors.js` |
 | f-power | charger, LiPo with cell checker, LiPo bag | `f-power.js` |
+| f-safety | extinguisher, glasses, props off, first aid | `f-safety.js` |
 
 ## Making a render (no photograph, no network)
 

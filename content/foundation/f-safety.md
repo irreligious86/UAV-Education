@@ -6,6 +6,14 @@ readingTime: 40 мин
 firmware: Betaflight 2025.12 · ArduPilot 4.7 (сверено с 4.7.3; лабораторная снята на SITL 4.7.2) · PX4 1.18 (параметры сверены с v1.18.0)
 status: published
 added: 2026-11-07
+image:
+  src: f-safety.webp
+  kind: render
+  alt: "Стол перед работой: порошковый огнетушитель с манометром и чекой, защитные очки, два снятых трёхлопастных пропеллера и аптечка"
+  caption: "Огнетушитель, очки, пропеллеры сняты, аптечка рядом: порядок до первого включения"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/f-safety.js
 tags:
   - безопасность
   - чек-лист

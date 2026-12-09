@@ -6,6 +6,14 @@ readingTime: 40 min
 firmware: Betaflight 2025.12 · ArduPilot 4.7 (checked against 4.7.3; the lab was recorded on SITL 4.7.2) · PX4 1.18 (parameters checked against v1.18.0)
 status: published
 added: 2026-11-07
+image:
+  src: f-safety.webp
+  kind: render
+  alt: "The bench before work: a powder fire extinguisher with its gauge and pin, safety glasses, two three-blade props taken off and a first-aid box"
+  caption: "Extinguisher, glasses, props off, first aid at hand: the order before the first power-up"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/f-safety.js
 tags:
   - safety
   - checklist
@@ -19,7 +27,7 @@ related:
 next:
   - f-regulations
 source: content/foundation/f-safety.md
-source_hash: bd8677a52dc2
+source_hash: 5e6b376819a7
 ---
 
 ## summary

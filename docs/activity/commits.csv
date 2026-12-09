@@ -1,4 +1,7 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-09T13:14:33+00:00,e7481e03,infra,,"Plan inbox: resume at 17:00 Kyiv, one step every 3 hours until 17:00 on 10 Dec, then hourly",0,0,0,0,0,0,0,
+2026-12-08T22:01:55+00:00,f6ef79a2,infra,,"Day report, 8 December: English closed, Ukrainian measured, 281 diagrams, 13 renders approved",0,0,0,0,0,0,0,
+2026-12-08T21:17:39+00:00,6fcf8f86,i18n,,L8a batch 3: Ukrainian labels of 50 ardupilot/inav/px4 diagrams,0,0,0,0,0,0,0,
 2026-12-08T20:28:16+00:00,82c2e13a,infra,,Pause from midnight Kyiv for 24 h (Alex: limits); all lesson renders approved,0,0,0,0,0,0,0,
 2026-12-08T20:25:06+00:00,dd04d33c,i18n,,"L8a batch 2: Ukrainian labels of the electronics, betaflight and design diagrams",0,0,0,0,0,0,0,
 2026-12-08T20:13:14+00:00,289dd72f,fix,foundation,Hourly image: f-power render (charging bench); pages rebuilt with the next commit,1,0,8,0,0,0,0,f-power
