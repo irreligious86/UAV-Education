@@ -7,7 +7,7 @@ with the slot number and commit; standing notes stay in "Standing".
 
 ## Open
 
-- 2026-12-08 (Alex): **pause for 24 hours from midnight Kyiv** (22:00 UTC 8 Dec to 22:00 UTC 9 Dec), usage limits are running out. Tonight's midnight audit runs as the last act; no hourly step or image runs inside the pause and none is armed for it. The chain resumes with the hourly step at 22:10 UTC on 9 Dec (already scheduled), which re-arms +1/+2 h as usual.
+- 2026-12-09 (Alex): **cadence until 17:00 Kyiv on 10 Dec: one step every 3 hours** (limits). Steps at 17:00, 20:00, 23:00, 02:00, 05:00, 08:00, 11:00, 14:00 Kyiv (15:00, 18:00, 21:00, 00:00, 03:00, 06:00, 09:00, 12:00 UTC); **from 17:00 Kyiv on 10 Dec (15:00 UTC) hourly again**, as before. Each step: the top row of `docs/NEXT-STEPS.md` plus one lesson image, then the re-plan. Chain rule while this holds: a run keeps the next step armed (+3 h, two steps ahead at most; the step that lands on 15:00 UTC 10 Dec switches back to +1 h and +2 h). The midnight audit keeps its 22:00 UTC slot. (Replaces the pause note of 8 Dec: that pause ended at 15:00 UTC 9 Dec on Alex's word.)
 
 - 2026-12-04 (Alex): token and workflow optimization plan saved in `docs/OPTIMIZATION-PLAN.md`; **do not adopt any item until Alex says which**.
 
