@@ -6,6 +6,14 @@ readingTime: 15 мин
 firmware: любая прошивка
 status: published
 added: 2026-11-07
+image:
+  src: f-physics.webp
+  kind: render
+  alt: "Пятидюймовый квадрокоптер в висении с лёгким наклоном вперёд: четыре мотора с вращающимися пропеллерами в виде дисков, батарея на стяжках сверху, камера спереди"
+  caption: "Квадрокоптер в воздухе: тяга вдоль осей моторов, движение — через наклон всего аппарата"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/f-physics.js
 tags:
   - физика
   - миксер

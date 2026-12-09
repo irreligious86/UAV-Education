@@ -6,6 +6,14 @@ readingTime: 15 min
 firmware: any firmware
 status: published
 added: 2026-11-07
+image:
+  src: f-physics.webp
+  kind: render
+  alt: "A five-inch quad hovering with a slight forward tilt: four motors with their spinning props shown as discs, the battery strapped on top, the camera in front"
+  caption: "A quad in the air: thrust along the motor axes, motion by tilting the whole aircraft"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/f-physics.js
 tags:
   - physics
   - mixer
@@ -15,7 +23,7 @@ related:
 next:
   - f-power
 source: content/foundation/f-physics.md
-source_hash: 9a98adeb82b0
+source_hash: ee1727c92d7d
 ---
 
 ## summary

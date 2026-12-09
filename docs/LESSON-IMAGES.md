@@ -75,6 +75,7 @@ Course renders (`kind: render`, CC BY-NC-SA 4.0, source = the scene file in `too
 | f-power | charger, LiPo with cell checker, LiPo bag | `f-power.js` |
 | f-safety | extinguisher, glasses, props off, first aid | `f-safety.js` |
 | f-starter-kit | goggles, ducted quad, compact radio | `f-starter-kit.js` |
+| f-physics | a 5" quad in hover, props as discs | `f-physics.js` |
 
 ## Making a render (no photograph, no network)
 

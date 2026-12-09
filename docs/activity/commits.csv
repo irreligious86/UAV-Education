@@ -1,4 +1,5 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-09T18:09:58+00:00,11322df7,fix,foundation,"L8a batch 5 (companion, estimation, tools, ros2, math diagrams); f-starter-kit image",1,0,8,0,0,0,0,f-starter-kit
 2026-12-09T15:09:26+00:00,686efcd0,fix,foundation,L8a batch 4 (the rest of ardupilot/inav/px4 diagrams); f-safety image,1,0,8,0,0,0,0,f-safety
 2026-12-09T13:14:33+00:00,e7481e03,infra,,"Plan inbox: resume at 17:00 Kyiv, one step every 3 hours until 17:00 on 10 Dec, then hourly",0,0,0,0,0,0,0,
 2026-12-08T22:01:55+00:00,f6ef79a2,infra,,"Day report, 8 December: English closed, Ukrainian measured, 281 diagrams, 13 renders approved",0,0,0,0,0,0,0,
