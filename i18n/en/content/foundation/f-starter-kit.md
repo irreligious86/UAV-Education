@@ -6,6 +6,14 @@ readingTime: 40 min
 firmware: EdgeTX 2.12.5 · ExpressLRS 4.1.0 · Betaflight 2025.12 (prices and product lines — as of November 2026)
 status: published
 added: 2026-11-18
+image:
+  src: f-starter-kit.webp
+  kind: render
+  alt: "A first kit: FPV goggles with a patch antenna and strap, a small ducted quad with its camera and battery, and a compact radio with two sticks"
+  caption: "Goggles, aircraft and radio: three of the five purchases that must work with each other"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/f-starter-kit.js
 tags:
   - first kit
   - budget
@@ -24,7 +32,7 @@ related:
 next:
   - f-components-choice
 source: content/foundation/f-starter-kit.md
-source_hash: f1d71b838910
+source_hash: 72202f106bc6
 ---
 
 ## summary

@@ -79,7 +79,8 @@ Order (one per hour; a lesson that already has an image is skipped):
 11. `f-fc-sensors` — done 8 Dec, approved by Alex 8 Dec
 12. `f-power` — done 8 Dec (charging bench: charger, cell checker, LiPo bag), approved by Alex 8 Dec
 13. `f-safety` — done 9 Dec, waiting for approval
-14. then the rest of foundation, electronics, design and the airframe lessons in the stage 2 order
+14. `f-starter-kit` — done 9 Dec, waiting for approval
+15. then the rest of foundation, electronics, design and the airframe lessons in the stage 2 order
 
 Shapes stay generic: no brand names, logos or recognisable commercial products.
 

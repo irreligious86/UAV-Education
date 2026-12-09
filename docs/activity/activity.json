@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-09T15:09:26+00:00",
- "head": "e7481e03",
+ "generated_at": "2026-12-09T18:09:57+00:00",
+ "head": "686efcd0",
  "totals": {
   "day": "2026-12-09",
   "date": "2026-12-09T23:59:59Z",
-  "commits": 1,
+  "commits": 2,
   "modules_added": 0,
-  "modules_touched": 0,
-  "content_lines_added": 0,
+  "modules_touched": 1,
+  "content_lines_added": 8,
   "content_lines_removed": 0,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 176,
-  "words_total": 759577,
+  "words_total": 759646,
   "diagrams_total": 383,
-  "commits_total": 157,
+  "commits_total": 158,
   "fc_errors_total": 2,
   "fc_imprecise_total": 0,
   "fc_nits_total": 0
@@ -84,16 +84,16 @@
   {
    "day": "2026-12-09",
    "date": "2026-12-09T23:59:59Z",
-   "commits": 1,
+   "commits": 2,
    "modules_added": 0,
-   "modules_touched": 0,
-   "content_lines_added": 0,
+   "modules_touched": 1,
+   "content_lines_added": 8,
    "content_lines_removed": 0,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 176,
-   "words_total": 759577,
+   "words_total": 759646,
    "diagrams_total": 383
   }
  ],
@@ -509,7 +509,7 @@
    "section": "foundation",
    "title": "Фундамент",
    "modules": 23,
-   "words": 85301
+   "words": 85370
   },
   {
    "day": "2026-12-09",
@@ -4514,6 +4514,29 @@
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "infra"
+  },
+  {
+   "sha": "686efcd0",
+   "date": "2026-12-09T15:09:26+00:00",
+   "day": "2026-12-09",
+   "subject": "L8a batch 4 (the rest of ardupilot/inav/px4 diagrams); f-safety image",
+   "modules_touched": 1,
+   "content_lines_added": 8,
+   "content_lines_removed": 0,
+   "i18n_files": 2,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "foundation",
+   "modules": [
+    "f-safety"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
   }
  ]
 }

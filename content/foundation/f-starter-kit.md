@@ -6,6 +6,14 @@ readingTime: 40 мин
 firmware: EdgeTX 2.12.5 · ExpressLRS 4.1.0 · Betaflight 2025.12 (цены и линейки — на ноябрь 2026)
 status: published
 added: 2026-11-18
+image:
+  src: f-starter-kit.webp
+  kind: render
+  alt: "Первый комплект: FPV-очки с патч-антенной и ремнём, маленький квадрокоптер в защитных кольцах с камерой и батареей, компактный пульт с двумя стиками"
+  caption: "Очки, аппарат и пульт: три покупки из пяти, которые должны подходить друг к другу"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/f-starter-kit.js
 tags:
   - первый комплект
   - бюджет
