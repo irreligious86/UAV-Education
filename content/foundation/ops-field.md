@@ -6,6 +6,14 @@ readingTime: 25 мин
 firmware: любая прошивка
 status: published
 added: 2026-11-08
+image:
+  src: ops-field.webp
+  kind: render
+  alt: "Открытый жёсткий кейс: квадрокоптер в вырезе поролона, ряд заряженных батарей в гнёздах, запасные пропеллеры, рядом сложенная посадочная площадка"
+  caption: "Полевой комплект: аппарат, заряженные батареи, запасные пропеллеры и посадочная площадка"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/ops-field.js
 tags:
   - операции
   - команда

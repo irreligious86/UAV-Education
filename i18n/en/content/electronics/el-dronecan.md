@@ -19,7 +19,7 @@ related:
 next:
   - el-redundancy
 source: content/electronics/el-dronecan.md
-source_hash: 175e1b234b05
+source_hash: 20cf9a9ee544
 ---
 
 ## summary

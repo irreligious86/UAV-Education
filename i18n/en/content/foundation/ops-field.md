@@ -6,6 +6,14 @@ readingTime: 25 min
 firmware: any firmware
 status: published
 added: 2026-11-08
+image:
+  src: ops-field.webp
+  kind: render
+  alt: "An open hard case: a quad in a foam cut-out, a row of charged packs in their slots, spare props, and a folded landing pad beside it"
+  caption: "The field kit: the aircraft, charged packs, spare props and a landing pad"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/ops-field.js
 tags:
   - operations
   - team
@@ -17,7 +25,7 @@ related:
 next:
   - bf-blackbox
 source: content/foundation/ops-field.md
-source_hash: ced2f13474b2
+source_hash: eb0b8555939f
 ---
 
 ## summary

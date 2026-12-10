@@ -6,6 +6,14 @@ readingTime: 25 хв
 firmware: будь-яка прошивка
 status: published
 added: 2026-11-08
+image:
+  src: ops-field.webp
+  kind: render
+  alt: "Відкритий жорсткий кейс: квадрокоптер у вирізі поролону, ряд заряджених батарей у гніздах, запасні пропелери, поруч складений посадковий майданчик"
+  caption: "Польовий комплект: апарат, заряджені батареї, запасні пропелери й посадковий майданчик"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/ops-field.js
 tags:
   - операції
   - команда
@@ -17,7 +25,7 @@ related:
 next:
   - bf-blackbox
 source: content/foundation/ops-field.md
-source_hash: ced2f13474b2
+source_hash: eb0b8555939f
 ---
 
 ## summary

@@ -80,6 +80,7 @@ Course renders (`kind: render`, CC BY-NC-SA 4.0, source = the scene file in `too
 | f-electricity-101 | linear regulator, buck board, capacitor, resistor | `f-electricity-101.js` |
 | f-components-choice | flat-lay of build parts | `f-components-choice.js` |
 | ops-weather | windsock, anemometer, forecast | `ops-weather.js` |
+| ops-field | the packed field case and a landing pad | `ops-field.js` |
 
 ## Making a render (no photograph, no network)
 
