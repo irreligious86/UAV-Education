@@ -7,6 +7,8 @@ with the slot number and commit; standing notes stay in "Standing".
 
 ## Open
 
+- 2026-12-10 17:05 UTC (note for Alex, no decision yet): five parallel translators on `claude-fable-5-2` used up the 5-hour limit at about 16:40 UTC; five agents stopped mid-batch and were resumed after the 17:00 reset, three at a time. Throughput is bounded by the limit, not by the number of agents. Question to Alex: may translators and checkers run on a lighter model (opus) to get more lessons per limit window, or does everything stay on Fable.
+
 - 2026-12-10 16:20 UTC (Alex): **urgent, first priority: the Ukrainian translations** — every lesson and section translated and checked, and a Ukrainian caption under every graphic. Until Ukrainian is complete the queue is only this: lessons (L7), data strings (L6), quizzes and task banks (L8b), captions; several agents run in parallel (overrides "one agent at a time" for this work) and batches follow one another without waiting for the next hour. Alex switched the session to `claude-fable-5-2` the same minute: helper agents inherit the session's model (no `model` argument).
 
 - 2026-12-10 (Alex): **hourly steps run on this model specifically** (the session model, `claude-opus-5-5`). The hourly chain is delivered into this session, so the steps run here; agents a step launches must not fall back to another model. Answered 10 Dec: **helper agents (translator, checker) stay, on this model too** — launch them with `model: "opus"`, never another model. The weekly Fable review (7 Dec rule) is his earlier explicit choice and stays until he says otherwise. L7 batch 6 was stopped mid-way on 10 Dec at 15:30 UTC; nothing of it is committed.
