@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-10T17:25:24+00:00",
- "head": "41c77594",
+ "generated_at": "2026-12-10T22:02:27+00:00",
+ "head": "6de80a4d",
  "totals": {
   "day": "2026-12-10",
   "date": "2026-12-10T23:59:59Z",
-  "commits": 19,
+  "commits": 20,
   "modules_added": 0,
   "modules_touched": 12,
   "content_lines_added": 62,
@@ -15,7 +15,7 @@
   "modules_total": 176,
   "words_total": 760316,
   "diagrams_total": 383,
-  "commits_total": 180,
+  "commits_total": 181,
   "fc_errors_total": 2,
   "fc_imprecise_total": 0,
   "fc_nits_total": 0
@@ -99,7 +99,7 @@
   {
    "day": "2026-12-10",
    "date": "2026-12-10T23:59:59Z",
-   "commits": 19,
+   "commits": 20,
    "modules_added": 0,
    "modules_touched": 12,
    "content_lines_added": 62,
@@ -4949,7 +4949,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "foundation",
    "modules": [
     "ctl-signals",
     "ops-pilot-training"
@@ -5117,6 +5117,27 @@
    "content_lines_added": 0,
    "content_lines_removed": 0,
    "i18n_files": 5,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "i18n"
+  },
+  {
+   "sha": "6de80a4d",
+   "date": "2026-12-10T17:25:24+00:00",
+   "day": "2026-12-10",
+   "subject": "Ukrainian ardupilot, batch A (5 lessons); checked by a fresh reader; catalogs: підлаштування",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 7,
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
