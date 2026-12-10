@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-10T00:20:38+00:00",
- "head": "7514be8a",
+ "generated_at": "2026-12-10T03:19:50+00:00",
+ "head": "fc5afb56",
  "totals": {
-  "day": "2026-12-09",
-  "date": "2026-12-09T23:59:59Z",
-  "commits": 5,
+  "day": "2026-12-10",
+  "date": "2026-12-10T23:59:59Z",
+  "commits": 2,
   "modules_added": 0,
-  "modules_touched": 3,
-  "content_lines_added": 24,
-  "content_lines_removed": 0,
+  "modules_touched": 4,
+  "content_lines_added": 19,
+  "content_lines_removed": 3,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 176,
-  "words_total": 759803,
+  "words_total": 759952,
   "diagrams_total": 383,
-  "commits_total": 161,
+  "commits_total": 163,
   "fc_errors_total": 2,
   "fc_imprecise_total": 0,
   "fc_nits_total": 0
@@ -94,6 +94,21 @@
    "fc_nits": 0,
    "modules_total": 176,
    "words_total": 759803,
+   "diagrams_total": 383
+  },
+  {
+   "day": "2026-12-10",
+   "date": "2026-12-10T23:59:59Z",
+   "commits": 2,
+   "modules_added": 0,
+   "modules_touched": 4,
+   "content_lines_added": 19,
+   "content_lines_removed": 3,
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_total": 176,
+   "words_total": 759952,
    "diagrams_total": 383
   }
  ],
@@ -548,6 +563,97 @@
   },
   {
    "day": "2026-12-09",
+   "section": "tools",
+   "title": "Инструменты",
+   "modules": 7,
+   "words": 20585
+  },
+  {
+   "day": "2026-12-10",
+   "section": "ardupilot",
+   "title": "ArduPilot",
+   "modules": 24,
+   "words": 119224
+  },
+  {
+   "day": "2026-12-10",
+   "section": "betaflight",
+   "title": "Betaflight",
+   "modules": 23,
+   "words": 131970
+  },
+  {
+   "day": "2026-12-10",
+   "section": "companion",
+   "title": "Companion",
+   "modules": 30,
+   "words": 95099
+  },
+  {
+   "day": "2026-12-10",
+   "section": "design",
+   "title": "Конструктор",
+   "modules": 4,
+   "words": 18208
+  },
+  {
+   "day": "2026-12-10",
+   "section": "electronics",
+   "title": "Электроника и радио",
+   "modules": 11,
+   "words": 37605
+  },
+  {
+   "day": "2026-12-10",
+   "section": "estimation",
+   "title": "Навигация и оценка состояния",
+   "modules": 9,
+   "words": 36161
+  },
+  {
+   "day": "2026-12-10",
+   "section": "foundation",
+   "title": "Фундамент",
+   "modules": 23,
+   "words": 85676
+  },
+  {
+   "day": "2026-12-10",
+   "section": "inav",
+   "title": "INAV",
+   "modules": 16,
+   "words": 76473
+  },
+  {
+   "day": "2026-12-10",
+   "section": "link",
+   "title": "Радиолинк",
+   "modules": 7,
+   "words": 32962
+  },
+  {
+   "day": "2026-12-10",
+   "section": "math",
+   "title": "Математика",
+   "modules": 3,
+   "words": 8384
+  },
+  {
+   "day": "2026-12-10",
+   "section": "px4",
+   "title": "PX4",
+   "modules": 13,
+   "words": 72836
+  },
+  {
+   "day": "2026-12-10",
+   "section": "ros2",
+   "title": "ROS 2",
+   "modules": 6,
+   "words": 24769
+  },
+  {
+   "day": "2026-12-10",
    "section": "tools",
    "title": "Инструменты",
    "modules": 7,
@@ -4604,6 +4710,54 @@
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "infra"
+  },
+  {
+   "sha": "3631032e",
+   "date": "2026-12-10T00:20:38+00:00",
+   "day": "2026-12-10",
+   "subject": "L7 batch 1: nine Ukrainian foundation lessons; f-mechanics image",
+   "modules_touched": 2,
+   "content_lines_added": 9,
+   "content_lines_removed": 1,
+   "i18n_files": 11,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "foundation",
+   "modules": [
+    "f-mechanics",
+    "f-safety"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "fc5afb56",
+   "date": "2026-12-10T03:18:46+00:00",
+   "day": "2026-12-10",
+   "subject": "L7 batch 2: six Ukrainian foundation lessons; f-micro-whoop battery thresholds fixed",
+   "modules_touched": 2,
+   "content_lines_added": 10,
+   "content_lines_removed": 2,
+   "i18n_files": 9,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "foundation",
+   "modules": [
+    "f-electricity-101",
+    "f-micro-whoop"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
   }
  ]
 }

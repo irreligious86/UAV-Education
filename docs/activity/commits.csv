@@ -1,4 +1,6 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-10T03:18:46+00:00,fc5afb56,fix,foundation,L7 batch 2: six Ukrainian foundation lessons; f-micro-whoop battery thresholds fixed,2,0,10,2,0,0,0,f-electricity-101 f-micro-whoop
+2026-12-10T00:20:38+00:00,3631032e,fix,foundation,L7 batch 1: nine Ukrainian foundation lessons; f-mechanics image,2,0,9,1,0,0,0,f-mechanics f-safety
 2026-12-09T22:01:12+00:00,7514be8a,infra,,"Day report, 9 December: pause, 3-hour cadence, Ukrainian diagrams complete",0,0,0,0,0,0,0,
 2026-12-09T21:09:14+00:00,84501b78,fix,foundation,L8a closed: all Ukrainian diagrams translated (383/383); f-physics image,1,0,8,0,0,0,0,f-physics
 2026-12-09T18:09:58+00:00,11322df7,fix,foundation,"L8a batch 5 (companion, estimation, tools, ros2, math diagrams); f-starter-kit image",1,0,8,0,0,0,0,f-starter-kit
