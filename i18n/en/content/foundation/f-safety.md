@@ -27,7 +27,7 @@ related:
 next:
   - f-regulations
 source: content/foundation/f-safety.md
-source_hash: 5e6b376819a7
+source_hash: 8e071ab36ab5
 ---
 
 ## summary
@@ -388,7 +388,7 @@ Self-check: the lab is done when:
 - only (e) and (g) are true; the other five statements are false;
 - **(SITL, lab 1)** you got: PWM 2 s after arming is 1100 ± 10 with throttle at 1000 µs; on the ground, “Radio Failsafe - Disarming” 1.0 ± 0.3 s after `SIM_RC_FAIL = 1`; in the air, RTL after 1.0 ± 0.3 s, and after “Radio Failsafe Cleared” the mode stays RTL;
 - **(calculation, lab 2)** 6S 1300 is 28.9 Wh; 6S4P P42A is 363 Wh and the category “cargo only”; 4S 5200 at 1C is 5.2 A and 87 W (2 % tolerance);
-- **(hardware)** the pre-flight checklist is printed; the logbook has the date of the failsafe test without props, and the motors stopped (Betaflight DROP) or the aircraft disarmed (ArduPilot, throttle at zero) within the criteria of step 4 of “Moving to real hardware”.
+- **(hardware)** the pre-flight checklist is printed; the logbook has the date of the failsafe test without props, and the motors stopped (Betaflight DROP) or the aircraft disarmed (ArduPilot, throttle at zero) within the criteria of item 4 of “Moving to real hardware”.
 
 **Reference for self-check.** Actions: (1) close the configurator, do not bypass the flag; (2) lower the ARM switch, since `NOT_DISARMED` clears when there is a link and ARM is off; (3) level the aircraft (or `small_angle = 180` for Acro); (4) switch on the radio, check the bind, the receiver power and the port protocol (`FAILSAFE` may appear next to it); (5) throttle stick down, check `min_check`; (6) `dshot_bidir`, ESC firmware, wires; (7) wait; (8) enable PREARM; (9) disarm and check the motor and prop directions with no props on the shafts; (10) reboot; (11) and (12) turn off the switch. The speed calculation: 0.127 × π = 0.399 m per revolution, 20,000 / 60 = 333 rev/s, the product is 133 m/s, multiplied by 3.6 gives 479 km/h; for a 7" D = 7 × 0.0254 = 0.178 m. On item 3: there is no metallic lithium in LiPo, so the flame is knocked down with an ABC extinguisher or sand and cooled with water; a swollen pack is discharged through a load; the radio is switched off last; the props are removed before connecting the battery, “including for a second”; the cause of the flag is fixed, the check is not disabled. Common wrong answers: row 2 has only `ARM_SWITCH`: it appears in `status`, but in the OSD it is hidden while other flags exist, and the situation “the link appeared with ARM raised” itself is indicated by `NOT_DISARMED`; `THROTTLE` was written, but the situation doesn't mention throttle; row 12 has `FAILSAFE`, but that is the RC loss flag, while the switch gives `BOXFAILSAFE`; the speed came out as 7980 m/s, which means revolutions per minute were not converted to revolutions per second; for the 7" D = 0.127 m was used, which is the diameter of a 5". On the labs: if the PWM after arming is 1000, you read an old message from the buffer, or the aircraft has already disarmed on `DISARM_DELAY` (10 s without throttle); if the failsafe doesn't trigger in SITL, `FS_THR_ENABLE` = 0 in the parameters; if you got 6S 1300 = 32.8 Wh, 4.2 V was used instead of the nominal 3.7 V; if 6S4P is “allowed in carry-on”, the factor of 4 was forgotten (16.8 Ah).
 

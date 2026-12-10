@@ -6,6 +6,14 @@ readingTime: 30 min
 firmware: any firmware
 status: published
 added: 2026-11-08
+image:
+  src: f-mechanics.webp
+  kind: render
+  alt: "A quad on a balancing stand with a cone point under the frame centre, and beside it a kitchen scale with a motor and prop on it, its display reading 203"
+  caption: "Mass and thrust: the two numbers the hover equations start from"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/f-mechanics.js
 tags:
   - mechanics
   - forces
@@ -18,7 +26,7 @@ related:
 next:
   - f-aero-props
 source: content/foundation/f-mechanics.md
-source_hash: 3e27813b2b0b
+source_hash: 035f6be7e55e
 ---
 
 ## summary

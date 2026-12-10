@@ -6,6 +6,14 @@ readingTime: 30 мин
 firmware: любая прошивка
 status: published
 added: 2026-11-08
+image:
+  src: f-mechanics.webp
+  kind: render
+  alt: "Квадрокоптер на балансировочной стойке с острием под центром рамы, рядом кухонные весы с мотором и пропеллером, на экране 203"
+  caption: "Масса и тяга: два числа, с которых начинаются уравнения висения"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/f-mechanics.js
 tags:
   - механика
   - силы
