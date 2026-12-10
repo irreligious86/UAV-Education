@@ -89,7 +89,7 @@
 <ul><li>Відтворення bag у вузли рішення й захистів (модуль ros2-basics) — основний інструмент.</li><li><code>ros2 topic hz/bw/delay</code> — частота, пропускна здатність і затримка відносно <code>header.stamp</code>.</li><li>Профілювання: <code>top</code>/<code>htop</code> за процесами, <code>py-spy record</code> для Python-вузлів, <code>ros2_tracing</code> (LTTng) для затримок колбеків; на Jetson — <code>tegrastats</code> (CPU/GPU/температура).</li><li>Executor: важкі колбеки (нейромережа) — в окремій групі колбеків (<code>MutuallyExclusiveCallbackGroup</code>) з <code>MultiThreadedExecutor</code>, інакше таймер уставок 20 Гц чекатиме завершення інференсу.</li></ul>
 
 <h2 id="praktika">Практика</h2>
-<div class="gc-callout" data-state="info" data-sitl-limits><p>Ця практика йде в SITL. <a href="ap-sitl.html">Що прогін у симуляторі доводить, а що потребує стенда, справжніх датчиків або польоту</a>.</p></div>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Ця практика йде в SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">Що прогін у симуляторі доводить, а що потребує стенда, справжніх датчиків або польоту</a>.</p></div>
 <h4 id="krok-1-testi-watchdog" class="md-subheading">Крок 1. Тести watchdog</h4>
 <pre class="cli-block"><code>cd examples/ros2-docker/ws/src/uav_ros2_labs
 python -m pytest -q test/test_watchdog.py</code></pre>

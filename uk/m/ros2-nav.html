@@ -85,7 +85,7 @@
 <ol><li>Шлях у фреймі <code>map</code> (ENU) → проміжні точки з кроком 1–3 м.</li><li>Обмеження: максимальна швидкість біля перешкод (залежить від дальності датчика й гальмівного шляху: v ≤ √(2·a·d)), висота в коридорі (над землею за далекоміром і нижче геозони), рискання — за напрямком руху, якщо камера має дивитися вперед.</li><li>Надсилання: PX4 — <code>TrajectorySetpoint</code> (позиція та/або швидкість, NED — конвертувати!), ArduPilot — <code>/ap/cmd_vel</code> (ENU, frame <code>map</code>) або позиційні цілі через MAVROS.</li><li>Контроль виконання: відхилення від шляху &gt; порога → зупинка й перепланування; ціль недосяжна → утримання й повідомлення операторові.</li></ol>
 
 <h2 id="praktika">Практика</h2>
-<div class="gc-callout" data-state="info" data-sitl-limits><p>Ця практика йде в SITL. <a href="ap-sitl.html">Що прогін у симуляторі доводить, а що потребує стенда, справжніх датчиків або польоту</a>.</p></div>
+<div class="gc-callout" data-state="info" data-sitl-limits><p>Ця практика йде в SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">Що прогін у симуляторі доводить, а що потребує стенда, справжніх датчиків або польоту</a>.</p></div>
 <h4 id="krok-1-a-z-testami" class="md-subheading">Крок 1. A* з тестами</h4>
 <pre class="cli-block"><code>cd examples/ros2-docker/ws/src/uav_ros2_labs
 python -m pytest -q test/test_grid_planner.py</code></pre>
