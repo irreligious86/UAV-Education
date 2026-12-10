@@ -6,6 +6,14 @@ readingTime: 30 хв
 firmware: будь-яка прошивка
 status: published
 added: 2026-11-08
+image:
+  src: f-electricity-101.webp
+  kind: render
+  alt: "Лінійний стабілізатор у корпусі TO-220 на ребристому радіаторі, маленька плата понижувального перетворювача з дроселем і мікросхемою, великий електролітичний конденсатор і вивідний резистор"
+  caption: "Лінійний стабілізатор гріється, понижувальний перетворювач — ні: деталі, які урок вчить рахувати"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/f-electricity-101.js
 tags:
   - електрика
   - закон Ома
@@ -18,7 +26,7 @@ related:
 next:
   - f-power
 source: content/foundation/f-electricity-101.md
-source_hash: 51f334b40881
+source_hash: bc67f274c193
 ---
 
 ## summary

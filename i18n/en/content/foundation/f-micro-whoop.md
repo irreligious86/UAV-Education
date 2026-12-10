@@ -38,7 +38,7 @@ related:
 next:
   - bf-setup-scratch
 source: content/foundation/f-micro-whoop.md
-source_hash: 501b52b781da
+source_hash: f5f02a3c2257
 ---
 
 ## summary
@@ -250,8 +250,8 @@ set dshot_bidir = ON
 set motor_poles = 9
 set motor_idle = 800
 set vbat_max_cell_voltage = 440
-set vbat_min_cell_voltage = 350
-set vbat_warning_cell_voltage = 330
+set vbat_min_cell_voltage = 330
+set vbat_warning_cell_voltage = 350
 set force_battery_cell_count = 2
 set pid_process_denom = 2
 profile 0

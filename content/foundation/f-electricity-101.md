@@ -6,6 +6,14 @@ readingTime: 30 мин
 firmware: любая прошивка
 status: published
 added: 2026-11-08
+image:
+  src: f-electricity-101.webp
+  kind: render
+  alt: "Линейный стабилизатор в корпусе TO-220 на ребристом радиаторе, маленькая плата понижающего преобразователя с дросселем и микросхемой, большой электролитический конденсатор и выводной резистор"
+  caption: "Линейный стабилизатор греется, понижающий преобразователь — нет: детали, которые урок учит считать"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/f-electricity-101.js
 tags:
   - электричество
   - закон Ома

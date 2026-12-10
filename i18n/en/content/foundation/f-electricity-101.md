@@ -6,6 +6,14 @@ readingTime: 30 min
 firmware: any firmware
 status: published
 added: 2026-11-08
+image:
+  src: f-electricity-101.webp
+  kind: render
+  alt: "A linear regulator in a TO-220 package on a finned heatsink, a small buck converter board with its inductor and chip, a large electrolytic capacitor and a through-hole resistor"
+  caption: "The linear regulator runs hot, the buck converter does not: the parts the lesson teaches you to compute"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/f-electricity-101.js
 tags:
   - electricity
   - Ohm's law
@@ -18,7 +26,7 @@ related:
 next:
   - f-power
 source: content/foundation/f-electricity-101.md
-source_hash: 51f334b40881
+source_hash: bc67f274c193
 ---
 
 ## summary
