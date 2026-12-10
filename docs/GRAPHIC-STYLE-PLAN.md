@@ -78,14 +78,14 @@ Order (one per hour; a lesson that already has an image is skipped):
 10. `f-frame-mech` — done 8 Dec, approved by Alex 8 Dec
 11. `f-fc-sensors` — done 8 Dec, approved by Alex 8 Dec
 12. `f-power` — done 8 Dec (charging bench: charger, cell checker, LiPo bag), approved by Alex 8 Dec
-13. `f-safety` — done 9 Dec, waiting for approval
-14. `f-starter-kit` — done 9 Dec, waiting for approval
-15. `f-physics` — done 9 Dec, waiting for approval
-16. `f-mechanics` — done 10 Dec, waiting for approval
-17. `f-electricity-101` — done 10 Dec, waiting for approval
-18. `f-components-choice` — done 10 Dec, waiting for approval
-19. `ops-weather` — done 10 Dec, waiting for approval
-20. `ops-field` — done 10 Dec, waiting for approval
+13. `f-safety` — done 9 Dec, approved by Alex 10 Dec
+14. `f-starter-kit` — done 9 Dec, approved by Alex 10 Dec
+15. `f-physics` — done 9 Dec, approved by Alex 10 Dec
+16. `f-mechanics` — done 10 Dec, approved by Alex 10 Dec
+17. `f-electricity-101` — done 10 Dec, approved by Alex 10 Dec
+18. `f-components-choice` — done 10 Dec, approved by Alex 10 Dec
+19. `ops-weather` — done 10 Dec, approved by Alex 10 Dec
+20. `ops-field` — done 10 Dec, approved by Alex 10 Dec
 21. then the rest of foundation, electronics, design and the airframe lessons in the stage 2 order
 
 Shapes stay generic: no brand names, logos or recognisable commercial products.
