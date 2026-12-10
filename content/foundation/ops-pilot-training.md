@@ -6,6 +6,14 @@ readingTime: 45 мин
 firmware: Betaflight 2025.12 (сверено с 2025.12.5) · EdgeTX 2.12.5
 status: published
 added: 2026-11-18
+image:
+  src: ops-pilot-training.webp
+  kind: render
+  alt: "Тренировка в симуляторе: пульт с двумя стиками подключён кабелем к открытому ноутбуку, на экране горизонт и ворота трассы; рядом FPV-очки"
+  caption: "Сначала симулятор: пульт, ноутбук с трассой и очки"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/ops-pilot-training.js
 tags:
   - пилотирование
   - симулятор

@@ -2,8 +2,8 @@
 id: tools-overview
 title: "Інструменти: Configurator, GCS, git"
 level: L1
-readingTime: 15 хв
-firmware: будь-яка прошивка
+readingTime: 35 хв
+firmware: Betaflight 2025.12 · INAV 9.1 · ArduPilot 4.7 (звірено з 4.7.3; лабораторну знято на SITL 4.7.2) · PX4 1.18
 status: published
 added: 2026-11-07
 tags:
@@ -16,31 +16,36 @@ related:
 next:
   - bf-intro
 source: content/tools/tools-overview.md
-source_hash: 7528e2cae361
+source_hash: c646521e10a7
 ---
 
 ## summary
-Інженерові БпЛА потрібен не один інструмент, а набір: конфігуратор під прошивку, наземна станція, аналізатор логів, термінал і система контролю версій для конфігів. Модуль описує мінімальний стек на 2026 рік, що чим робити, і одне правило, яке береже найбільше нервів: конфіги й логи живуть у папках із датами та в git.
+Інженерові БпЛА потрібен не один інструмент, а набір: конфігуратор під прошивку, наземна станція, аналізатор логів, термінал і система контролю версій для конфігів. Модуль описує мінімальний стек на листопад 2026 року з перевіреними версіями, як версія інструмента пов'язана з версією прошивки і чому розбіжність ламає роботу мовчки, таблицю «задача → інструмент» з посиланнями на модулі, де кожен інструмент розібрано, і одне правило, що заощаджує найбільше нервів: конфіги й логи живуть у теках із датами і в git. Лабораторна (виконана на ArduCopter 4.7.2 SITL): поставити Python-стек у venv, зберегти параметри в `.param`, закомітити, змінити один параметр і отримати `git diff` рівно в один рядок — і побачити, що параметр зі старим ім'ям прошивка мовчки ігнорує.
 
 ## theory
 ### Конфігуратори прошивок
-- **Betaflight App** — налаштування Betaflight: порти, приймач, режими, PID, OSD, CLI, прошивка. Є версії під Windows/macOS/Linux і веб-версія.
+- **Betaflight App** — налаштування Betaflight: порти, приймач, режими, PID, OSD, CLI, прошивка. Є версії під Windows/macOS/Linux і вебверсія.
 - **INAV Configurator** — те саме для INAV, із планувальником місій.
 - **Mission Planner** (Windows) і **QGroundControl** (кросплатформний) — наземні станції для ArduPilot і PX4: параметри, калібрування, місії, телеметрія, логи. Для ArduPilot на Linux зручний і консольний **MAVProxy**.
 
-### Прошивка і ESC
-- **Betaflight App → Firmware Flasher** із Cloud Build.
-- **ESC Configurator** (веб) або **Bluejay/AM32 Configurator** для прошивки ESC через passthrough.
-- **ExpressLRS Configurator** — прошивка приймачів і модулів ELRS.
-- Іноді потрібен **Zadig** (Windows) для драйвера DFU під час прошивки.
+### Прошивка та ESC
+- **Betaflight App → Firmware Flasher** з Cloud Build.
+- **ESC Configurator** (веб) або **Bluejay/AM32 Configurator** для прошивання ESC через passthrough.
+- **ExpressLRS Configurator** — прошивання приймачів і модулів ELRS.
+- Іноді потрібен **Zadig** (Windows) для драйвера DFU під час прошивання.
 
 ### Логи
 - **Blackbox Explorer** (Betaflight) і **PIDscope** (відкрите продовження PIDtoolbox на GNU Octave; сам PIDtoolbox з 2024 року платний) — логи Betaflight.
 - **Mission Planner / MAVExplorer / UAV Log Viewer** — DataFlash ArduPilot.
-- **Python** з `orangebox` (Betaflight) і `pymavlink.DFReader` (ArduPilot) — коли потрібні власні метрики.
+- **Flight Review** (веб) і **PlotJuggler** — логи PX4 `.ulg`; PlotJuggler відкриває і `.ulg`, і CSV, і ROS 2 bag.
+- **Python** з `orangebox` (Betaflight), `pymavlink.DFReader` (ArduPilot) і `pyulog` (PX4) — коли потрібні власні метрики.
 
 ### Термінал і Python
-Linux-термінал або WSL на Windows: `picocom`/`minicom` для UART, `pyserial` для скриптів до CLI, `pymavlink` для MAVLink, `scipy`/`matplotlib` для спектрів. Віртуальне оточення на проєкт (`python -m venv`), щоб версії бібліотек не заважали одна одній.
+Linux-термінал або WSL у Windows: `picocom`/`minicom` для UART, `pyserial` для скриптів до CLI, `pymavlink` для MAVLink, `scipy`/`matplotlib` для спектрів. Віртуальне оточення на проєкт (`python -m venv`), щоб версії бібліотек не заважали одна одній. Навіщо це на практиці: `pymavlink`, `MAVProxy` і `mavsdk` виходять кілька разів на рік, а скрипт розбору логів, написаний під одну версію, за рік може впасти на іншій. Тому поруч із кодом лежить `requirements.txt` з точними версіями: `pip freeze > requirements.txt` після того, як усе запрацювало, і `pip install -r requirements.txt` у новому venv на іншій машині. Той самий принцип, що й з конфігом дрона: зафіксований стан, до якого можна повернутися. Системний Python Ubuntu 23.04 і новіших (тобто кожної LTS починаючи з 24.04) взагалі не дає ставити пакети через `pip` поза venv (помилка «externally-managed-environment», PEP 668) — це не поломка, а підказка створити оточення.
+
+Порт і права. У Linux польотний контролер з'являється як `/dev/ttyACM0` (USB VCP) або `/dev/ttyUSB0` (через USB-UART), і доступ до нього має лише група `dialout`: без `usermod -aG dialout` і повторного входу конфігуратор і `picocom` отримують «Permission denied». У Windows порт — `COMn`, а для DFU-режиму потрібен драйвер WinUSB (Zadig) — без нього Betaflight App бачить плату в DFU, але прошити не може. Один порт — один власник: відкритий у `picocom` порт конфігуратор не відкриє, і навпаки; це найчастіша причина «конфігуратор не бачить плату» після драйвера й кабелю.
+
+Як прочитати версії у себе. Прошивка Betaflight і INAV — команда `version` у CLI (перший рядок `diff all` теж містить версію й плату); ArduPilot — повідомлення під час підключення в GCS або параметр-мітка в лозі (`VER` у DataFlash); PX4 — `ver all` у консолі. Конфігуратор пише свою версію в заголовку вікна, Python-пакети — `pip list` або `importlib.metadata.version()` (так робить скрипт лабораторної). Ці чотири рядки (прошивка, конфігуратор або GCS, Python-стек, дата) — перше, що записують у журнал апарата перед зміною налаштувань.
 
 ### Git для конфігів
 Конфігурація дрона — це код. `diff all` Betaflight і `.param` ArduPilot — текстові файли, їх можна зберігати в git, порівнювати й відкочувати. Структура:
@@ -54,27 +59,78 @@ drones/
   viking10/
 ```
 
-Ім'я файлу починається з дати `ГГГГ-ММ-ДД` — сортування за іменем дає хронологію. Перед будь-якою зміною — файл «до», після — файл «після», різницю видно в `git diff`.
+Ім'я файлу починається з дати `РРРР-ММ-ДД` — сортування за ім'ям дає хронологію. Перед будь-якою зміною — файл «до», після — файл «після», різницю видно в `git diff`.
 
-{{diagram:config-change-flow|Правило «до/после»: файл до изменения, коммит, одно изменение — и git diff должен показать ровно одну строку; лишние строки разбирают до полёта.}}
+{{diagram:config-change-flow|Правило «до/після»: файл до зміни, коміт, одна зміна — і git diff має показати рівно один рядок; зайві рядки розбирають до польоту.}}
 
 ### SITL
-Для ArduPilot — SITL, для PX4 — Gazebo/jMAVSim. Будь-який сценарій, скрипт і параметр — спершу на симуляторі.
+Для ArduPilot — SITL, для PX4 — Gazebo/jMAVSim. Будь-який сценарій, скрипт і параметр спершу на симуляторі.
 
 ### Робоче місце інженера: мінімальний набір
 | Задача | Інструмент | Чому саме він |
 |---|---|---|
-| Налаштування Betaflight/INAV | Betaflight App / INAV Configurator (десктоп, не веб — для прошивки й DFU) | повний доступ до CLI, прошивка, DFU |
+| Налаштування Betaflight/INAV | Betaflight App / INAV Configurator (десктоп, не веб — для прошивання й DFU) | повний доступ до CLI, прошивання, DFU |
 | ArduPilot/PX4 | Mission Planner (Windows; найповніший для ArduPilot: Full Parameter List, MAVFtp, log review), QGroundControl (кросплатформний; для PX4 — основний) | параметри, калібрування, місії, логи |
-| Консоль MAVLink | MAVProxy (`pip install MAVProxy`), `mavproxy.py --master=/dev/ttyACM0 --console --map` | GCS, яку можна скриптувати, `param`, `module load log` |
+| Консоль MAVLink | MAVProxy (`pip install MAVProxy`), `mavproxy.py --master=/dev/ttyACM0 --console --map` | скриптована GCS, `param`, `module load log` |
 | Логи Betaflight | Blackbox Explorer, PIDscope (GNU Octave), `blackbox_decode` → CSV → Python | спектри, step response, власні метрики |
 | Логи ArduPilot | Mission Planner Log Review, MAVExplorer (`mavexplorer.py log.bin`, графіки за виразами `ATT.Roll-ATT.DesRoll`), UAV Log Viewer (веб), `pymavlink` | швидкий огляд / власні метрики |
-| ESC | ESC Configurator (веб, Chrome), Bluejay/AM32 configurator; passthrough через FC | прошивка й налаштування ESC |
-| Радіо | ExpressLRS Configurator, EdgeTX Companion + Buddy | прошивка модулів, моделі пульта |
+| ESC | ESC Configurator (веб, Chrome), Bluejay/AM32 configurator; passthrough через FC | прошивання й налаштування ESC |
+| Радіо | ExpressLRS Configurator, EdgeTX Companion + Buddy | прошивання модулів, моделі пульта |
 | Залізо | мультиметр, ватметр XT60, smoke stopper, програматор ST-Link (відновлення FC), логічний аналізатор 24 МГц, осцилограф (з часом) | модулі «Вимірювання» |
 | Термінал | Linux / WSL2: `picocom -b 115200 /dev/ttyACM0`, `pyserial`, `venv` | скрипти до CLI, MAVLink |
 | Симуляція | ArduPilot SITL (`sim_vehicle.py`), PX4 SITL (`make px4_sitl gz_x500`), Betaflight SITL (`make TARGET=SITL`) | будь-який сценарій — спершу тут |
 | Версіонування | git + GitHub; `.gitattributes` з LFS для `.bin/.BFL` | конфіги й скрипти, модуль «CI» |
+
+### Версії на листопад 2026
+Версії звірено за тегами релізів на GitHub 25–26 листопада 2026 року і за PyPI 25 листопада 2026 року (pyulog 1.4.0 від 26.11.2026 і MAVSDK-Python 4.3.0 від 27.11.2026 вийшли одразу після; у таблиці — версії на момент звірки). Курс спирається на прошивки ArduPilot 4.7.3 (Copter і Plane, тег від 14.11.2026; відмінності від 4.7.2 — в `ap-intro`), PX4 1.18.0 (тег від 23.11.2026; відмінності від 1.17.0 — в `px4-intro`), Betaflight 2025.12.5, INAV 9.1.0, ExpressLRS 4.1.0; новіший уже вийшов Betaflight 2026.6.2 (17.09.2026) — його відмінності в курсі розібрано лише там, де через них спотикаються (нотатки «у 2026.6 …» в `bf-intro`).
+
+| Інструмент | Версія (дата тегу) | Для чого | Сумісність, що перевірено |
+|---|---|---|---|
+| Betaflight App (колишній Configurator) | 2026.6.2 (17.09.2026) | Betaflight: налаштування, CLI, прошивання, Blackbox | приймає прошивку з MSP API ≥ 1.44 (`API_VERSION_ACCEPTED` у `data_storage.js`); 4.5 віддає 1.46, 2025.12 — 1.47 (`msp_protocol.h`); зі старою прошивкою відкриває лише CLI |
+| Blackbox Explorer | 2025.12.1 (14.02.2026) | логи Betaflight `.BFL` | читає логи 4.x і 2025.12 |
+| INAV Configurator | 9.1.1 (12.07.2026) | INAV: налаштування, місії | приймає прошивку від 9.0.0 до < 10.0.0 (`data_storage.js`): мажорна версія має збігатися |
+| Mission Planner | 1.3.83 (тег 10.09.2025; у master на 25.11.2026 та сама 1.3.83) | ArduPilot, Windows | оновлює описи параметрів із мережі; параметр зі старим ім'ям у 4.7 просто не знайде |
+| QGroundControl | 5.1.5 (30.09.2026) | PX4 і ArduPilot, Windows/macOS/Linux/Android | основна GCS для PX4 |
+| MAVProxy / pymavlink | 1.8.75 / 2.4.50 (PyPI, 24.09.2026) | консольна GCS, MAVLink з Python, MAVExplorer | `pip install` у venv |
+| pyulog | 1.3.0 (PyPI, 20.10.2026) | логи PX4 з Python | — |
+| MAVSDK-Python | 4.2.1 (PyPI, 17.11.2026) | керування апаратом з Python | розбір — `mav-sdk` |
+| orangebox | 0.5.0 (PyPI, 16.05.2026) | логи Betaflight з Python | ставити окремою останньою командою: `pip install orangebox` друкує ERROR про точку входу `bb2csv` і виходить із кодом 1, бібліотека водночас ставиться і `from orangebox import Parser` працює; в одній команді з іншими пакетами ця помилка обриває встановлення решти (перевірено) |
+| PlotJuggler | 4.2.0 (25.11.2026) | графіки `.ulg`, CSV, ROS 2 bag | — |
+| ExpressLRS Configurator | 1.8.5 (14.11.2026) | збирання й прошивання ELRS | обидві сторони лінку — однієї мажорної версії ELRS (`link-elrs`) |
+| EdgeTX / Companion | 2.12.5 (17.10.2026) | прошивка пульта, моделі | Companion тієї самої версії, що й пульт |
+| ArduPilot SITL | Copter 4.7.3 (курс; лабораторну нижче знято на 4.7.2) | симуляція ArduPilot | `sim_vehicle.py` або бінарник `arducopter` |
+| PX4 SITL | 1.18.0 (курс; збирання `px4_sitl_default` і запуск `sihsim_quadx` перевірено на v1.18.0), Gazebo Harmonic | симуляція PX4 | `Tools/setup/ubuntu.sh` ставить `gz-harmonic` на Ubuntu 22.04 і 24.04 |
+
+Дати — це дати коміту під тегом; «стабільна» в кожного проєкту своя: Mission Planner оновлюється всередині 1.3.83, а в Betaflight App і Betaflight-прошивки номери версій збігаються з роком і місяцем випуску.
+
+### Чому версія інструмента — не дрібниця
+Інструмент і прошивка розмовляють за протоколом, і кожен протокол має свій спосіб ламатися за розбіжності версій. Знати механізм корисніше, ніж пам'ятати версії: він підказує, що перевірити першим.
+
+- **MSP (Betaflight, INAV).** Конфігуратор запитує в польотного контролера версію API і вирішує, що вміє показати. У Betaflight App є нижня межа: прошивку, старішу за MSP API 1.44, він не налаштовує, а пропонує оновитися й пускає лише в CLI (висновок із коду `serial_backend.js` 2026.6.2). В INAV межа жорсткіша — вікно за мажорною версією прошивки: Configurator 9.1.1 працює з 9.x, а з 8.x або 10.x пише, що версія не підтримується, і відкриває лише CLI (`serial_backend.js`). Звідси правило: спершу оновити конфігуратор під прошивку, потім підключатися.
+- **MAVLink (ArduPilot, PX4).** Протокол зворотно сумісний: GCS будь-якої версії бачить heartbeat і параметри. Ламаються не повідомлення, а імена параметрів. В ArduPilot 4.7 частину параметрів перейменовано з переходом на метри (`RTL_ALT` у сантиметрах став `RTL_ALT_M` у метрах; `ARMING_CHECK` — маску ввімкнених перевірок — замінено на `ARMING_SKIPCHK` — маску тих, що пропускаються: значення не переносять, а перераховують). Запис старого імені не дає помилки: прошивка просто не відповідає, і `.param`-файл зі старими іменами «завантажується» частково. Це видно в лабораторній: `RTL_ALT` — «немає відповіді», `RTL_ALT_M` — підтверджено.
+- **Збирачі прошивки (ExpressLRS Configurator, Betaflight Cloud Build).** Інструмент збирає ту версію, яку ти обрав; розбіжність проявляється вже в роботі — приймач 3.x не зв'яжеться з передавачем 4.x (`link-elrs`).
+- **Файли моделей пульта.** EdgeTX зберігає моделі в YAML; Companion має бути тієї самої версії, що й прошивка пульта, інакше модель, збережена новою версією, на старій читається не повністю (орієнтир курсу: тримати Companion і пульт на одній версії).
+
+Практичне правило курсу: версії прошивки, конфігуратора й GCS записують у журнал апарата поруч із кожним `diff all` або `.param`, а порівнюють лише дифи однієї версії прошивки.
+
+### Задача → інструмент
+| Задача | Betaflight | INAV | ArduPilot | PX4 |
+|---|---|---|---|---|
+| Налаштувати з нуля | Betaflight App (`bf-setup-scratch`) | INAV Configurator (`inav-setup-scratch`) | Mission Planner або QGC (`ap-setup-scratch`) | QGroundControl (`px4-setup-scratch`) |
+| Зберегти конфіг як текст | `diff all` у CLI (`bf-cli`) | `diff all` у CLI | `.param` з GCS або MAVProxy `param save` | `.params` з QGC, `param save` у консолі |
+| Розібрати лог | Blackbox Explorer, PIDscope (`bf-blackbox`) | Blackbox Explorer (форк INAV) | Mission Planner, MAVExplorer, UAV Log Viewer, WebTools (`ap-logs`) | Flight Review, PlotJuggler |
+| Власні метрики за логом | `orangebox` | `orangebox` | `pymavlink.DFReader` (`data-python`) | `pyulog` (`data-python`) |
+| Симуляція | Betaflight SITL | INAV SITL | ArduPilot SITL (`ap-sitl`) | PX4 SITL + Gazebo (`tools-gazebo`) |
+| Керувати з програми | MSP через `pyserial` (`bf-cli-automation`) | MSP | `pymavlink`, MAVSDK, MAVProxy | MAVSDK, uXRCE-DDS (ROS 2) |
+| Прошити ESC | ESC Configurator, Bluejay/AM32 (`f-esc-firmware`) | те саме | те саме або DShot/BLHeli passthrough | те саме |
+
+Як обирати, якщо інструментів кілька. Першим — той, що його веде проєкт прошивки (Betaflight App, INAV Configurator, QGC для PX4): він першим підтримує нові параметри. Mission Planner для ArduPilot повніший за QGC за екранами налаштування (Full Parameter List, MAVFtp, розбір логів), але лише під Windows; у Linux його функції закривають QGC плюс MAVProxy. Нові відкриті GCS для ArduPilot (наприклад, ArduDeck і ADOS Mission Control, які обговорюють на форумі ArduPilot discuss.ardupilot.org) на листопад 2026 ще розвиваються, тому налаштування курсу на них не будуємо. Вебверсії (Betaflight App у браузері, ESC Configurator) зручні для швидкого погляду, але для прошивання в DFU надійніша десктопна версія.
+
+{{diagram:tools-firmware-tree|Спершу прошивка, потім інструмент: у кожної прошивки свій конфігуратор і свій формат логів, а збіг версій конфігуратора й прошивки перевіряють до підключення.}}
+
+{{lesson:ap-sitl|SITL ArduPilot з нуля: запуск, MAVProxy, підставлення відмов — середовище для будь-якої перевірки до апарата.}}
+
+{{lesson:data-python|Розбір логів DataFlash і ULog у Python: метрики, спектри й перехідні процеси власними скриптами.}}
 
 ### Порядок встановлення (Linux / WSL2)
 ```bash
@@ -84,50 +140,45 @@ pip install pymavlink MAVProxy pandas numpy scipy matplotlib pyserial
 sudo usermod -aG dialout $USER     # access to /dev/ttyACM*/ttyUSB*; re-login
 git clone --depth 1 https://github.com/ArduPilot/ardupilot && cd ardupilot && Tools/environment_install/install-prereqs-ubuntu.sh -y
 ```
-Перевірка: за запущеного `sim_vehicle.py -v ArduCopter` другий `mavproxy.py --master=udp:127.0.0.1:14550` отримує його UDP-вихід (tcp:5760 SITL уже зайнятий MAVProxy, якого запустив sim_vehicle.py, і приймає одного клієнта; щоб підключитися до нього самому, запусти `sim_vehicle.py -v ArduCopter --no-mavproxy` і `--master=tcp:127.0.0.1:5760`). У WSL2 USB-пристрої прокидаються через `usbipd` (Windows 11) — або використовуй Windows-застосунки для USB, а Linux — для скриптів і логів.
+Перевірка: за запущеного `sim_vehicle.py -v ArduCopter` другий `mavproxy.py --master=udp:127.0.0.1:14550` отримує його UDP-вихід (tcp:5760 SITL уже зайнятий MAVProxy, якого запустив sim_vehicle.py, і приймає одного клієнта; щоб підключитися до нього самому, запусти `sim_vehicle.py -v ArduCopter --no-mavproxy` і `--master=tcp:127.0.0.1:5760`). У WSL2 USB-пристрої прокидаються через `usbipd` (Windows 11) — або використовувати Windows-застосунки для USB, Linux — для скриптів і логів.
 
 ### Куди що логується (щоб потім знайти)
-Betaflight: flash на FC → вивантаження через конфігуратор (вкладка Blackbox) у `.BFL`; ArduPilot: SD-карта `/APM/LOGS/*.BIN` або MAVFtp з Mission Planner; телеметрійні логи GCS (`.tlog`) — окремо, містять усе, що йшло через MAVLink; PX4: `.ulg` на SD, перегляд через Flight Review (веб) або `pyulog`. Іменування: `ГГГГ-ММ-ДД_аппарат_цель.ext` у папці апарата.
-
-{{diagram:tools-firmware-tree|Сначала прошивка, потом инструмент: у каждой прошивки свой конфигуратор и свой формат логов, а совпадение версий конфигуратора и прошивки проверяют до подключения.}}
+Betaflight: flash на FC → вивантаження через конфігуратор (Blackbox tab) у `.BFL`; ArduPilot: SD-картка `/APM/LOGS/*.BIN` або MAVFtp з Mission Planner; телеметрійні логи GCS (`.tlog`) — окремо, містять усе, що йшло через MAVLink; PX4: `.ulg` на SD, перегляд через Flight Review (веб) або `pyulog`. Іменування: `РРРР-ММ-ДД_апарат_мета.ext` у теці апарата.
 
 {{diagram:toolbox-map|Мінімальний набір інструментів інженера за задачами.}}
 
+### Місце в системі
+
+- **Отримує:** від апарата — конфіги (`diff all` з `bf-cli`, `.param`) і логи (`.BFL`, `.BIN`, `.ulg`); від задачі — що саме треба зробити: налаштувати, прошити, розібрати лог, змоделювати.
+- **Віддає:** інструмент під задачу всім трекам: Python-стек — у `data-python`, симулятор — в `ap-sitl`, структуру тек і git для конфігів — в `eng-ci-configs`.
+- **Якщо помилитися тут:** не зберіг файл «до» → після невдалої правки немає з чим порівняти й нікуди відкотитися → причину шукають за деревом діагностики наосліп (`diag-troubleshooting`). Перевірив скрипт або параметр одразу на апараті, оминувши симулятор → помилка проявляється вже в полі (`ap-sitl`).
+
 ## practice
-### Мінімальне встановлення
+> **Паспорт лабораторної**
+> - **Мета:** поставити робочий стек інструментів і вести конфіг апарата як код: зберегти, закомітити, змінити один параметр і побачити рівно цей рядок у `git diff`
+> - **Обладнання та ПЗ:** Betaflight App, Mission Planner або QGroundControl; Python 3 у venv (pymavlink, MAVProxy, orangebox тощо), git, термінал послідовного порту, ArduCopter 4.7.2 SITL і `tools_lab.py`
+> - **Вихідні дані:** немає; репозиторій `drones/` за структурою з теорії; для власного апарата — його `diff all` або `.param`
+> - **Кроки:** 1 — ПК (мінімальне встановлення); 2 — власний апарат через USB (перший коміт); 3 — SITL-прогін `tools_lab.py` (стек, `.param`, git); 4 — два дифи власного апарата з різницею в один параметр
+> - **Очікуваний результат:** версії стека; файл `.param` SITL і `git diff`; конфіг власного апарата з датою й платою в імені; `git log --oneline` із двома комітами й описом «навіщо»
+> - **Критерії зарахування:** збережено 1370 ± 50 параметрів; `RTL_ALT` дав «no answer», `RTL_ALT_M` — «ack 30»; `git diff` — рівно `-RTL_ALT_M,15` / `+RTL_ALT_M,30`; у власного апарата `git diff` показує рівно один змінений рядок; повністю — в «Самоперевірці» наприкінці
+> - **Типові помилки:** у різниці сотні рядків — збережено `dump` замість `diff all`; у SITL-дифі `INS_GYROFFS_*`, `BARO*_GND_PRESS` — базовий файл знято до кінця калібрувань, зачекай 60 с; немає рядка RTL — записано `RTL_ALT` замість `RTL_ALT_M`
+> - **Безпека:** SITL і робота з конфігом через USB — фізичних ризиків немає
+
+### Крок 1. Мінімальне встановлення
 1. Betaflight App, Mission Planner або QGroundControl.
-2. Python 3 + `pip install pyserial pymavlink orangebox scipy matplotlib` у venv.
+2. Python 3 + `pip install pyserial pymavlink scipy matplotlib` у venv, потім окремо `pip install orangebox` (вийде з ERROR про `bb2csv`, але бібліотека встановиться).
 3. Git; репозиторій `drones/` за структурою вище.
 4. Термінал послідовного порту.
 5. Для ArduPilot — SITL за модулем «SITL: дрон без дрона».
 
-### Перший коміт
+### Крок 2. Перший коміт
 1. Підключити дрон, `diff all` у CLI (або зберегти `.param`).
-2. Зберегти в `drones/<имя>/configs/<дата>_<имя>_<плата>_diff.txt`.
-3. `git add`, `git commit -m "<имя>: baseline <дата>"`.
+2. Зберегти в `drones/<ім'я>/configs/<дата>_<ім'я>_<плата>_diff.txt`.
+3. `git add`, `git commit -m "<ім'я>: baseline <дата>"`.
 4. Після будь-якої зміни — новий файл і коміт з описом, що й навіщо.
 
-### Що має вийти
-Після двох комітів `git log --oneline drones/<имя>/configs/` показує два рядки зі зрозумілими описами, а `git diff` між файлами — рівно один змінений рядок:
-
-```text
--set rpm_filter_min_hz = 100
-+set rpm_filter_min_hz = 50
-```
-
-Якщо в різниці більше рядків, ніж ти змінював, отже, у диф потрапили неочікувані зміни: інша версія прошивки (нові або перейменовані налаштування), чиїсь правки, скидання до типових значень. Це привід розібратися до польоту, а не після. Порівнюй дифи однієї версії прошивки. Після оновлення прошивки роби окремий базовий коміт «baseline після оновлення».
-
-### Типові помилки
-- Ім'я файлу без дати або без плати — за місяць не зрозуміти, що це і звідки.
-- Зберігати `dump` замість `diff all`: у дампі сотні рядків типових значень, і корисна зміна в ньому губиться.
-- Коміт без опису «навіщо». За пів року «змінив фільтр» нічого не скаже, а «rpm_filter_min_hz 100→50: мотори 10" нижче 100 Гц на зависанні» — скаже.
-
-### Лабораторна
-Зроби два дифи з різницею в один параметр і покажи `git diff` між ними. Це твоє перше «код-рев'ю» власного дрона.
-
-Лабораторна зараховується, коли репозиторій `drones/` створено за структурою, конфіг збережено з датою та платою в імені й закомічено з описом, а `git diff` двох конфігів показує рівно одну зміну з поясненням у повідомленні коміту.
-
-### Лабораторная на SITL (текст — в русской версии)
+### Крок 3. Лабораторна на SITL (виконано): стек, `.param`, git
+Апарат не потрібен: той самий цикл «зберегти → закомітити → змінити одне → порівняти» проганяють на ArduCopter 4.7.2 SITL. Підготовка: `python3 -m venv ~/uav && . ~/uav/bin/activate && pip install pymavlink MAVProxy pyulog mavsdk pyserial numpy scipy matplotlib`, потім окремою останньою командою `pip install orangebox`. Вона завершиться з ERROR про `bb2csv` і кодом 1, але бібліотека встановиться (`from orangebox import Parser` працює). В одній команді з іншими пакетами ця помилка обриває встановлення решти, і скрипт упаде вже на першому рядку з версіями. Запуск SITL: `arducopter -S --model + -I 6 -w --defaults Tools/autotest/default_params/copter.parm --home -35.363261,149.165230,584,353`, потім `python3 tools_lab.py tcp:127.0.0.1:5820 ~/lab-repo`. Скрипт друкує версії стека, чекає 60 с, зберігає всі параметри в `drones/sitl-copter/configs/2026-11-26_sitl-copter_SITL.param`, комітить, пробує записати `RTL_ALT` (ім'я до 4.7) і `RTL_ALT_M` (ім'я 4.7), через 20 с знову зберігає й показує `git diff`.
 
 ```python
 """tools-overview lab: versions of the Python stack, then config-as-code with ArduCopter SITL:
@@ -169,6 +220,8 @@ print(git("log", "--oneline"))
 print(git("diff", "-U0", "HEAD~1", "--", "drones"))
 ```
 
+Вивід прогону в оточенні автора (ArduCopter 4.7.2 SITL, Python 3.13):
+
 ```text
 pymavlink   2.4.50
 MAVProxy    1.8.75
@@ -193,6 +246,30 @@ index 4a5d4f5..2c809a9 100644
 +RTL_ALT_M,30
 ```
 
+Що тут видно. З двох записів підтверджено лише `RTL_ALT_M`; `RTL_ALT` у 4.7.2 не існує, і прошивка просто змовчала — `.param` зі старими іменами завантажився б «успішно», але без цього параметра. У дифі рівно один рядок, бо базовий файл знято після того, як пройшли калібрування завантаження. У першому прогоні автора базовий файл було знято одразу після старту, і `git diff` показав 17 параметрів, що змінилися самі: `BARO1_GND_PRESS` і `BARO2_GND_PRESS` (тиск на землі), `INS_GYROFFS_*` і `INS_GYR2OFFS_*` (зміщення гіроскопів), `INS_GYR1_CALTEMP`, ідентифікатори датчиків `INS_*_ID`, `COMPASS_DEC`, `MIS_TOTAL`. Такі параметри в дифі — не твоя правка, а стан апарата; їх упізнають за ім'ям і не плутають зі зміною налаштування.
+
+### Що має вийти
+Після двох комітів `git log --oneline drones/<ім'я>/configs/` показує два рядки зі зрозумілими описами, а `git diff` між файлами — рівно один змінений рядок:
+
+```text
+-set rpm_filter_min_hz = 100
++set rpm_filter_min_hz = 50
+```
+
+Якщо в різниці більше рядків, ніж ти змінював, отже, у диф потрапили неочікувані зміни: інша версія прошивки (нові чи перейменовані налаштування), чиїсь правки, скидання до типових значень. Це привід розібратися до польоту, а не після. Порівнюй дифи однієї версії прошивки. Після оновлення прошивки роби окремий базовий коміт «baseline після оновлення».
+
+### Типові помилки
+- Ім'я файлу без дати або без плати — за місяць не зрозуміти, що це й звідки.
+- Зберігати `dump` замість `diff all`: у дампі сотні рядків типових значень, і корисна зміна в ньому губиться.
+- Коміт без опису «навіщо». За пів року «змінив фільтр» нічого не скаже, а «rpm_filter_min_hz 100→50: мотори 10" нижче 100 Гц на зависанні» — скаже.
+
+### Крок 4. Два дифи власного апарата
+Зроби два дифи з різницею в один параметр і подивися `git diff` між ними. Це твоє перше «код-рев'ю» власного дрона.
+
+Самоперевірка: лабораторну виконано, коли **(SITL)** скрипт надрукував версії стека (pymavlink 2.4.x, MAVProxy 1.8.x — або новіші, тоді запиши свої), збережено 1370 ± 50 параметрів ArduCopter 4.7.x, `RTL_ALT` дав «no answer», `RTL_ALT_M` — «ack 30», а `git diff` — рівно два рядки `-RTL_ALT_M,15` / `+RTL_ALT_M,30`; **(власний апарат)** репозиторій `drones/` створено за структурою, конфіг збережено з датою й платою в імені та закомічено з описом, `git log --oneline drones/<ім'я>/configs/` показує два рядки зі зрозумілими описами, а `git diff` двох конфігів показує рівно один змінений рядок — той, що ти змінював, з поясненням «навіщо» в повідомленні коміту.
+
+**Еталон для самоперевірки.** Правильний результат: один змінений рядок і повідомлення на кшталт «rpm_filter_min_hz 100→50: мотори 10" нижче 100 Гц на зависанні». Типові хибні: (1) у різниці більше рядків, ніж ти змінював, — у диф потрапила інша версія прошивки або скидання до типових значень: розберися до польоту; (2) у різниці сотні рядків — збережено `dump` замість `diff all`; (3) у SITL-дифі рядки `INS_GYROFFS_*`, `BARO*_GND_PRESS`, `INS_*_ID` — базовий файл знято до завершення калібрувань завантаження, зачекай 60 с і зніми знову; (4) у дифі немає рядка RTL — записано `RTL_ALT` замість `RTL_ALT_M`, ім'я з версії до 4.7.
+
 ## diagnostics
 - **Симптом:** конфігуратор не бачить плату
   - Можлива причина: драйвер (Windows), кабель лише для заряджання, плата в DFU.
@@ -200,6 +277,15 @@ index 4a5d4f5..2c809a9 100644
 - **Симптом:** не пам'ятаю, що змінював перед тим, як зламалося
   - Можлива причина: немає дифів «до/після».
   - Що зробити: правило «файл до змін — завжди», git.
+- **Симптом:** завантажив `.param` в ArduPilot 4.7, помилок немає, а частина налаштувань не застосувалася
+  - Можлива причина: у файлі імена параметрів до 4.7 (`RTL_ALT`, `ARMING_CHECK`); запис невідомого імені прошивка мовчки ігнорує.
+  - Що зробити: порівняти файл з повним списком параметрів після завантаження (`git diff`), перейменувати за примітками до випуску (`ap-setup-scratch`); `ARMING_CHECK` не перейменовують, а перераховують в `ARMING_SKIPCHK` (маска пропущених перевірок, зміст протилежний).
+- **Симптом:** INAV Configurator пише, що версія прошивки не підтримується, і відкриває лише вкладку CLI
+  - Можлива причина: мажорні версії не збігаються (Configurator 9.x приймає лише прошивку 9.x).
+  - Що зробити: поставити Configurator тієї самої мажорної версії, що й прошивка, або оновити прошивку.
+- **Симптом:** `pip install` у системний Python відповідає «externally-managed-environment»
+  - Можлива причина: Ubuntu 23.04+ (кожна LTS починаючи з 24.04) забороняє ставити пакети в системний Python (PEP 668).
+  - Що зробити: `python3 -m venv` на проєкт; `requirements.txt` з точними версіями.
 - **Симптом:** бібліотеки Python конфліктують між проєктами
   - Можлива причина: усе ставиться в системний Python.
   - Що зробити: venv на проєкт.
@@ -210,10 +296,16 @@ index 4a5d4f5..2c809a9 100644
 - QGroundControl — User Guide | https://docs.qgroundcontrol.com/Stable_V5.0/en/ | primary | A
 - MAVProxy — Documentation | https://ardupilot.org/mavproxy/ | primary | A
 - Pro Git — book | https://git-scm.com/book/en/v2 | primary | A
+- Betaflight App 2026.6.2 source — src/js/data_storage.js (API_VERSION_ACCEPTED 1.44, MAX_SUPPORTED 1.48), src/js/serial_backend.js | https://github.com/betaflight/betaflight-configurator/blob/2026.6.2/src/js/data_storage.js | primary | A
+- INAV Configurator 9.1.1 source — js/data_storage.js (minfirmwareVersionAccepted 9.0.0, maxFirmwareVersionAccepted 10.0.0) | https://github.com/iNavFlight/inav-configurator/blob/9.1.1/js/data_storage.js | primary | A
+- PX4 1.18.0 — Tools/setup/ubuntu.sh (Gazebo Harmonic на Ubuntu 22.04+) | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/Tools/setup/ubuntu.sh | primary | A
+- PyPI — pymavlink, MAVProxy, pyulog, mavsdk, orangebox (версії й дати на 2026-11-25) | https://pypi.org/project/pymavlink/ | primary | A
 
 ## checklist
 - Встановлено конфігуратор і наземну станцію під мої прошивки
-- Python у venv з pyserial/pymavlink
-- Репозиторій `drones/` з папкою на кожен дрон
+- Python у venv з pyserial/pymavlink, `requirements.txt` з версіями
+- Версії прошивки, конфігуратора/GCS і Python-стека записано в журнал апарата
+- Конфігуратор тієї самої мажорної версії, що й прошивка (INAV), або у вікні MSP API (Betaflight)
+- Репозиторій `drones/` з текою на кожен дрон
 - Кожен конфіг — файл із датою в імені, у git
 - Перед змінами завжди є файл «до»

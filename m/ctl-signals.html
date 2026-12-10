@@ -104,7 +104,7 @@ x = (2.0 * np.sin(phase) + 0.8 * np.sin(2 * phase)             # motor 1x and 2x
 f, P = signal.welch(x[: 2 * fs], fs, nperseg=2048)             # first 2 s: near-steady
 print(&quot;peaks (Hz):&quot;, sorted(int(v) for v in f[signal.find_peaks(10 * np.log10(P), prominence=10)[0]]))
 f2, t2, S = signal.spectrogram(x, fs, nperseg=512, noverlap=384)</code></pre>
-<p>Ожидаемо: <code>peaks (Hz): [179, 218, 500]</code> — ~180 Гц рама (шаг сетки Welch ≈ 3.9 Гц), около 220 Гц мотор (за 2 с обороты успели вырасти с 200 до ~260 Гц, пик размазан), около 500 Гц край размазанной второй гармоники; на спектрограмме <code>S</code> (построить <code>pcolormesh(t2, f2, 10*log10(S))</code>, 0–1000 Гц) моторные линии наклонные, линия 180 Гц горизонтальная. Если ваш код показывает иное — ошибка в коде, а не в дроне.</p>
+<p>Ожидаемо: <code>peaks (Hz): [179, 218, 500]</code> — ~180 Гц рама (шаг сетки Welch ≈ 3.9 Гц), около 220 Гц мотор (за 2 с обороты успели вырасти с 200 до ~260 Гц, пик размазан), около 500 Гц край размазанной второй гармоники; на спектрограмме <code>S</code> (построить <code>pcolormesh(t2, f2, 10*log10(S))</code>, 0–1000 Гц) моторные линии наклонные, линия 180 Гц горизонтальная. Если твой код показывает иное — ошибка в коде, а не в дроне.</p>
 <h4 id="shag-1-spektrogramma" class="md-subheading">Шаг 1. Спектрограмма</h4>
 <p>Из <code>data-python</code>: <code>spectrogram</code> по roll с nperseg=512 для 8 кГц (Δf ≈ 15.6 Гц, окно 64 мс, шаг по времени 32 мс при noverlap=256). Вывести с цветовой шкалой дБ, 0–1000 Гц.</p>
 <h4 id="shag-2-garmoniki-erpm" class="md-subheading">Шаг 2. Гармоники ↔ eRPM</h4>

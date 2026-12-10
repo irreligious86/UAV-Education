@@ -6,6 +6,14 @@ readingTime: 45 min
 firmware: Betaflight 2025.12 (checked against 2025.12.5) · EdgeTX 2.12.5
 status: published
 added: 2026-11-18
+image:
+  src: ops-pilot-training.webp
+  kind: render
+  alt: "Simulator practice: a radio with two gimbals cabled to an open laptop showing a horizon and race gates, with FPV goggles beside it"
+  caption: "Simulator first: the radio, a laptop with a gate course, and the goggles"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/ops-pilot-training.js
 tags:
   - piloting
   - simulator
@@ -22,7 +30,7 @@ related:
 next:
   - bf-intro
 source: content/foundation/ops-pilot-training.md
-source_hash: d90185b1115f
+source_hash: 3609834f4844
 ---
 
 ## summary

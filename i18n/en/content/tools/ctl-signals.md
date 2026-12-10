@@ -19,7 +19,7 @@ related:
 next:
   - bf-blackbox
 source: content/tools/ctl-signals.md
-source_hash: 637177790973
+source_hash: ec41918ff0da
 ---
 
 ## summary
