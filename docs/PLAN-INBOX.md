@@ -7,7 +7,7 @@ with the slot number and commit; standing notes stay in "Standing".
 
 ## Open
 
-- 2026-12-10 (Alex): **hourly steps run on this model specifically** (the session model, `claude-opus-5-5`). The hourly chain is delivered into this session, so the steps run here; agents a step launches must not fall back to another model. Open question to Alex: whether translation and check agents may still be used (on this model) or the step does the work itself; the weekly Fable review (7 Dec rule) is his earlier explicit choice and stays until he says otherwise. L7 batch 6 was stopped mid-way on 10 Dec at 15:30 UTC; nothing of it is committed.
+- 2026-12-10 (Alex): **hourly steps run on this model specifically** (the session model, `claude-opus-5-5`). The hourly chain is delivered into this session, so the steps run here; agents a step launches must not fall back to another model. Answered 10 Dec: **helper agents (translator, checker) stay, on this model too** — launch them with `model: "opus"`, never another model. The weekly Fable review (7 Dec rule) is his earlier explicit choice and stays until he says otherwise. L7 batch 6 was stopped mid-way on 10 Dec at 15:30 UTC; nothing of it is committed.
 
 - 2026-12-04 (Alex): token and workflow optimization plan saved in `docs/OPTIMIZATION-PLAN.md`; **do not adopt any item until Alex says which**.
 
