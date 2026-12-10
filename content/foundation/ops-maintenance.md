@@ -6,6 +6,14 @@ readingTime: 30 мин
 firmware: любая
 status: published
 added: 2026-11-08
+image:
+  src: ops-maintenance.webp
+  kind: render
+  alt: "Верстак обслуживания: открытый журнал полётов с таблицей и ручкой, квадрокоптер со снятой верхней пластиной и открытым стеком, снятые винты, батарея с тестером банок на балансировочном разъёме, ряд шестигранных отвёрток"
+  caption: "Обслуживание: запись в журнал, осмотр рамы и стека, проверка банок батареи"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/ops-maintenance.js
 tags:
   - обслуживание
   - надёжность

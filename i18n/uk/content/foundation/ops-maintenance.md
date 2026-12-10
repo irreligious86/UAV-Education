@@ -6,6 +6,14 @@ readingTime: 30 хв
 firmware: будь-яка
 status: published
 added: 2026-11-08
+image:
+  src: ops-maintenance.webp
+  kind: render
+  alt: "Верстак обслуговування: відкритий журнал польотів із таблицею та ручкою, квадрокоптер зі знятою верхньою пластиною та відкритим стеком, викручені гвинти, батарея з тестером банок на балансувальному роз'ємі, ряд шестигранних викруток"
+  caption: "Обслуговування: запис у журнал, огляд рами й стека, перевірка банок батареї"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/ops-maintenance.js
 tags:
   - обслуговування
   - надійність
@@ -20,7 +28,7 @@ related:
 next:
   - diag-troubleshooting
 source: content/foundation/ops-maintenance.md
-source_hash: 80d172c499b4
+source_hash: a6a0cfbcbc56
 ---
 
 ## summary

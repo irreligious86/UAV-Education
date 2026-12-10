@@ -81,6 +81,7 @@ Course renders (`kind: render`, CC BY-NC-SA 4.0, source = the scene file in `too
 | f-components-choice | flat-lay of build parts | `f-components-choice.js` |
 | ops-weather | windsock, anemometer, forecast | `ops-weather.js` |
 | ops-field | the packed field case and a landing pad | `ops-field.js` |
+| ops-maintenance | the maintenance bench: log, opened quad, cell checker, hex drivers | `ops-maintenance.js` |
 
 ## Making a render (no photograph, no network)
 

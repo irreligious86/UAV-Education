@@ -6,6 +6,14 @@ readingTime: 30 min
 firmware: any
 status: published
 added: 2026-11-08
+image:
+  src: ops-maintenance.webp
+  kind: render
+  alt: "A maintenance bench: an open flight log with a ruled table and a pen, a quad with its top plate off and the stack exposed, loose screws, a pack with a cell checker on its balance lead, and a row of hex drivers"
+  caption: "Maintenance: a log entry, a look at the frame and the stack, a check of the pack's cells"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/ops-maintenance.js
 tags:
   - maintenance
   - reliability
@@ -20,7 +28,7 @@ related:
 next:
   - diag-troubleshooting
 source: content/foundation/ops-maintenance.md
-source_hash: 80d172c499b4
+source_hash: a6a0cfbcbc56
 ---
 
 ## summary

@@ -86,7 +86,8 @@ Order (one per hour; a lesson that already has an image is skipped):
 18. `f-components-choice` — done 10 Dec, approved by Alex 10 Dec
 19. `ops-weather` — done 10 Dec, approved by Alex 10 Dec
 20. `ops-field` — done 10 Dec, approved by Alex 10 Dec
-21. then the rest of foundation, electronics, design and the airframe lessons in the stage 2 order
+21. `ops-maintenance` — done 10 Dec, waiting for approval
+22. then the rest of foundation, electronics, design and the airframe lessons in the stage 2 order
 
 Shapes stay generic: no brand names, logos or recognisable commercial products.
 

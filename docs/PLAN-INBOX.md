@@ -7,7 +7,7 @@ with the slot number and commit; standing notes stay in "Standing".
 
 ## Open
 
-- 2026-12-09 (Alex): **cadence until 17:00 Kyiv on 10 Dec: one step every 3 hours** (limits). Steps at 17:00, 20:00, 23:00, 02:00, 05:00, 08:00, 11:00, 14:00 Kyiv (15:00, 18:00, 21:00, 00:00, 03:00, 06:00, 09:00, 12:00 UTC); **from 17:00 Kyiv on 10 Dec (15:00 UTC) hourly again**, as before. Each step: the top row of `docs/NEXT-STEPS.md` plus one lesson image, then the re-plan. Chain rule while this holds: a run keeps the next step armed (+3 h, two steps ahead at most; the step that lands on 15:00 UTC 10 Dec switches back to +1 h and +2 h). The midnight audit keeps its 22:00 UTC slot. (Replaces the pause note of 8 Dec: that pause ended at 15:00 UTC 9 Dec on Alex's word.)
+- 2026-12-10 (Alex): **hourly steps run on this model specifically** (the session model, `claude-opus-5-5`). The hourly chain is delivered into this session, so the steps run here; agents a step launches must not fall back to another model. Open question to Alex: whether translation and check agents may still be used (on this model) or the step does the work itself; the weekly Fable review (7 Dec rule) is his earlier explicit choice and stays until he says otherwise. L7 batch 6 was stopped mid-way on 10 Dec at 15:30 UTC; nothing of it is committed.
 
 - 2026-12-04 (Alex): token and workflow optimization plan saved in `docs/OPTIMIZATION-PLAN.md`; **do not adopt any item until Alex says which**.
 
@@ -21,5 +21,7 @@ with the slot number and commit; standing notes stay in "Standing".
 - 2026-12-08 (Alex): images are made every hour, not only while his desktop is linked: **each hourly run, besides the top row of the queue, styles one lesson with a hero image** (one lesson per hour). Images are rendered in the container (`tools/img/render3d/`, `docs/GRAPHIC-STYLE-PLAN.md` § "Hourly image"), next lesson from that section's order; each image goes to Alex with a link for approval.
 
 ## Done
+
+- 2026-12-09 (Alex): **cadence until 17:00 Kyiv on 10 Dec: one step every 3 hours** (limits). Steps at 17:00, 20:00, 23:00, 02:00, 05:00, 08:00, 11:00, 14:00 Kyiv (15:00, 18:00, 21:00, 00:00, 03:00, 06:00, 09:00, 12:00 UTC); **from 17:00 Kyiv on 10 Dec (15:00 UTC) hourly again**, as before. Each step: the top row of `docs/NEXT-STEPS.md` plus one lesson image, then the re-plan. Chain rule while this holds: a run keeps the next step armed (+3 h, two steps ahead at most; the step that lands on 15:00 UTC 10 Dec switches back to +1 h and +2 h). The midnight audit keeps its 22:00 UTC slot. (Replaces the pause note of 8 Dec: that pause ended at 15:00 UTC 9 Dec on Alex's word.) — **done**: eight 3-hour steps ran; hourly cadence resumed at 15:00 UTC 10 Dec.
 
 - 2026-12-08 (Alex): «включи в план разработки перевод на нужные языки также диаграммы» — English diagrams are already complete; Ukrainian diagrams (L8a) moved from last into the queue as row 3 of `docs/NEXT-STEPS.md`, with a per-batch count and check (`docs/audit/LANGUAGES.md`).
