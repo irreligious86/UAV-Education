@@ -83,7 +83,8 @@ Order (one per hour; a lesson that already has an image is skipped):
 15. `f-physics` — done 9 Dec, waiting for approval
 16. `f-mechanics` — done 10 Dec, waiting for approval
 17. `f-electricity-101` — done 10 Dec, waiting for approval
-18. then the rest of foundation, electronics, design and the airframe lessons in the stage 2 order
+18. `f-components-choice` — done 10 Dec, waiting for approval
+19. then the rest of foundation, electronics, design and the airframe lessons in the stage 2 order
 
 Shapes stay generic: no brand names, logos or recognisable commercial products.
 

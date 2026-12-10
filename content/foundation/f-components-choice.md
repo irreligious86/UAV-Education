@@ -6,6 +6,14 @@ readingTime: 35 мин
 firmware: любая прошивка
 status: published
 added: 2026-11-08
+image:
+  src: f-components-choice.webp
+  kind: render
+  alt: "Детали сборки разложены рядами: четыре мотора, пропеллеры двух видов, плата стека, видеопередатчик с антенной, приёмник и LiPo"
+  caption: "Из чего выбирают сборку: моторы, пропеллеры, стек, видео, приёмник и батарея"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/f-components-choice.js
 tags:
   - компоненты
   - спецификация

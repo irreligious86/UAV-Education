@@ -6,6 +6,14 @@ readingTime: 35 min
 firmware: any firmware
 status: published
 added: 2026-11-08
+image:
+  src: f-components-choice.webp
+  kind: render
+  alt: "Build parts laid out in rows: four motors, props of two kinds, a stack board, a video transmitter with its antenna, a receiver and a LiPo"
+  caption: "What a build is chosen from: motors, props, the stack, video, the receiver and the battery"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/f-components-choice.js
 tags:
   - components
   - specification
@@ -19,7 +27,7 @@ related:
 next:
   - eng-method-101
 source: content/foundation/f-components-choice.md
-source_hash: ac49cc07b4ad
+source_hash: add44f031f94
 ---
 
 ## summary
