@@ -6,6 +6,14 @@ readingTime: 30 min
 firmware: any
 status: published
 added: 2026-11-08
+image:
+  src: ops-weather.webp
+  kind: render
+  alt: "A windsock on a mast, filled by the wind, a handheld vane anemometer with a reading on its display and a phone with a wind forecast"
+  caption: "The weather before a flight: windsock, anemometer and forecast"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/ops-weather.js
 tags:
   - weather
   - wind
@@ -19,7 +27,7 @@ related:
 next:
   - ops-field
 source: content/foundation/ops-weather.md
-source_hash: b10764efe8d5
+source_hash: f5d20192c581
 ---
 
 ## summary

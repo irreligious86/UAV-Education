@@ -79,6 +79,7 @@ Course renders (`kind: render`, CC BY-NC-SA 4.0, source = the scene file in `too
 | f-mechanics | quad on a CG balancer, motor on a scale | `f-mechanics.js` |
 | f-electricity-101 | linear regulator, buck board, capacitor, resistor | `f-electricity-101.js` |
 | f-components-choice | flat-lay of build parts | `f-components-choice.js` |
+| ops-weather | windsock, anemometer, forecast | `ops-weather.js` |
 
 ## Making a render (no photograph, no network)
 

@@ -6,6 +6,14 @@ readingTime: 30 мин
 firmware: любая
 status: published
 added: 2026-11-08
+image:
+  src: ops-weather.webp
+  kind: render
+  alt: "Ветроуказатель-«колдун» на мачте, наполненный ветром, ручной крыльчатый анемометр с показанием на экране и телефон с прогнозом ветра"
+  caption: "Погода перед полётом: колдун, анемометр и прогноз"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/ops-weather.js
 tags:
   - погода
   - ветер
