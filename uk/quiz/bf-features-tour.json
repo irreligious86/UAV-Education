@@ -3,31 +3,31 @@
  "pass": 80,
  "questions": [
   {
-   "q": "Аппарат лежит вверх ногами. Как в Betaflight 2025.12 правильно войти в turtle mode и выйти из него (способ, работающий в любой версии)?",
+   "q": "Апарат лежить догори дриґом. Як у Betaflight 2025.12 правильно ввійти в turtle mode і вийти з нього (спосіб, що працює в будь-якій версії)?",
    "options": [
-    "ARM, затем тумблер turtle; выход — выключить тумблер turtle в любой момент",
-    "Тумблер turtle, затем ARM; выход — дизарм, turtle выкл., снова ARM",
-    "Тумблер turtle при включённом ARM; выход — газ выше 20 %",
-    "ARM стиками с газом в центре; выход — повторный жест арма"
+    "ARM, потім тумблер turtle; вихід — вимкнути тумблер turtle будь-коли",
+    "Тумблер turtle, потім ARM; вихід — дизарм, turtle вимк., знову ARM",
+    "Тумблер turtle за ввімкненого ARM; вихід — газ вище 20 %",
+    "ARM стіками з газом у центрі; вихід — повторний жест арму"
    ],
    "answer": 1,
-   "explain": "tryArm() отправляет DShot-команду 21 (реверс), только если режим активен в момент арма. Состояние crashFlipModeActive (в 4.5 — flipOverAfterCrashActive) сбрасывается при дизарме, а следующий арм без режима отправляет команду 20 (нормальное направление). В 4.5 выключенный при арме тумблер ничего не меняет; в 2025.12 его выключение при crashflip_auto_rearm = OFF вызывает дизарм и флаг FLIP_SWITCH, так что ручной дизарм и новый арм нужны всё равно."
+   "explain": "tryArm() надсилає DShot-команду 21 (реверс), лише якщо режим активний у момент арму. Стан crashFlipModeActive (у 4.5 — flipOverAfterCrashActive) скидається під час дизарму, а наступний арм без режиму надсилає команду 20 (нормальний напрямок). У 4.5 вимкнений під час арму тумблер нічого не змінює; у 2025.12 його вимкнення при crashflip_auto_rearm = OFF спричиняє дизарм і прапорець FLIP_SWITCH, тож ручний дизарм і новий арм потрібні все одно."
   },
   {
-   "q": "Фрагмент CLI. Почему dynamic idle не работает?",
+   "q": "Фрагмент CLI. Чому dynamic idle не працює?",
    "kind": "apply",
    "fragment": "# get dyn_idle_min_rpm\ndyn_idle_min_rpm = 35\n# get dshot_bidir\ndshot_bidir = OFF\n# get motor_pwm_protocol\nmotor_pwm_protocol = DSHOT600\n# get motor_idle\nmotor_idle = 550",
    "options": [
-    "35 больше допустимого предела, нужно ≤ 20",
-    "motor_idle 550 перекрывает цель dynamic idle и отключает его регулятор",
-    "Без телеметрии eRPM цель dynamic idle обнуляется при инициализации",
-    "DSHOT600 несовместим с dynamic idle, нужен DSHOT300"
+    "35 більше за допустиму межу, потрібно ≤ 20",
+    "motor_idle 550 перекриває ціль dynamic idle і вимикає його регулятор",
+    "Без телеметрії eRPM ціль dynamic idle обнуляється під час ініціалізації",
+    "DSHOT600 несумісний із dynamic idle, потрібен DSHOT300"
    ],
    "answer": 2,
-   "explain": "mixerInitProfile(): dynIdleMinRps = dyn_idle_min_rpm·100/60, только если useDshotTelemetry, иначе 0. Ошибки нет, функция просто не работает. Диапазон dyn_idle_min_rpm 0–200, а motor_idle (до 2025.12 — dshot_idle_value) при работающем dynamic idle полом не служит."
+   "explain": "mixerInitProfile(): dynIdleMinRps = dyn_idle_min_rpm·100/60, лише якщо useDshotTelemetry, інакше 0. Помилки немає, функція просто не працює. Діапазон dyn_idle_min_rpm 0–200, а motor_idle (до 2025.12 — dshot_idle_value) нижньою межею не слугує, коли dynamic idle працює."
   },
   {
-   "q": "Betaflight 2025.12, рейты по умолчанию (Actual, roll_rc_rate 7, roll_srate 67, expo 0), angle_limit 60. Какой целевой угол крена в Angle при стике на 50 % хода?",
+   "q": "Betaflight 2025.12, типові рейти (Actual, roll_rc_rate 7, roll_srate 67, expo 0), angle_limit 60. Який цільовий кут крену в Angle за стіка на 50 % ходу?",
    "options": [
     "30°",
     "16.6°",
@@ -35,10 +35,10 @@
     "60° × 0.5² = 15°"
    ],
    "answer": 1,
-   "explain": "pidLevel(): цель = angle_limit · setpoint / max_rate. Setpoint на полстика = 0.5·70 + 600·0.5·0.5 = 185 °/с, максимум 670 °/с, 60·185/670 = 16.6°. 30° было бы при линейных рейтах, 27.5° — по старой формуле 4.4 с level_limit 55."
+   "explain": "pidLevel(): ціль = angle_limit · setpoint / max_rate. Setpoint на півстіка = 0.5·70 + 600·0.5·0.5 = 185 °/с, максимум 670 °/с, 60·185/670 = 16.6°. 30° було б за лінійних рейтів, 27.5° — за старою формулою 4.4 з level_limit 55."
   },
   {
-   "q": "Horizon в 2025.12 с умолчаниями (horizon_level_strength 75, horizon_limit_sticks 75, horizon_limit_degrees 135). Аппарат ровный, стик крена на 50 %. Какая сила выравнивания?",
+   "q": "Horizon у 2025.12 із типовими значеннями (horizon_level_strength 75, horizon_limit_sticks 75, horizon_limit_degrees 135). Апарат рівний, стік крену на 50 %. Яка сила вирівнювання?",
    "options": [
     "0.75",
     "0.50",
@@ -46,32 +46,32 @@
     "0"
    ],
    "answer": 2,
-   "explain": "calcHorizonLevelStrength(): 0.75 · (1 − 0/135) · (1 − 0.5/0.75) = 0.75 · 1/3 = 0.25. При стике 75 % сила уже 0 — чистый ACRO."
+   "explain": "calcHorizonLevelStrength(): 0.75 · (1 − 0/135) · (1 − 0.5/0.75) = 0.75 · 1/3 = 0.25. За стіка 75 % сила вже 0 — чистий ACRO."
   },
   {
-   "q": "Квадрик в 3D с DShot. Пилот меняет 3d_deadband_low с 1406 на 1450. Что изменится?",
+   "q": "Квадрик у 3D з DShot. Пілот змінює 3d_deadband_low з 1406 на 1450. Що зміниться?",
    "options": [
-    "Ничего: эти границы используются только для PWM/OneShot",
-    "Реверс начнётся при газе 1450 мкс вместо 1406, мёртвая зона сузится",
-    "Холостой ход в обратную сторону станет выше",
-    "Арм станет возможен только выше 1450 мкс"
+    "Нічого: ці межі використовуються лише для PWM/OneShot",
+    "Реверс почнеться за газу 1450 мкс замість 1406, мертва зона звузиться",
+    "Холостий хід у зворотний бік стане вищим",
+    "Арм стане можливим лише вище 1450 мкс"
    ],
    "answer": 0,
-   "explain": "3d_deadband_low/high, 3d_neutral и 3d_limit_* читает только analogInitEndpoints() (drivers/motor.c). При DShot разделение фиксировано в dshot.c: 48–1047 — назад, 1048–2047 — вперёд. Арм зависит от 3d_deadband_throttle вокруг mid_rc."
+   "explain": "3d_deadband_low/high, 3d_neutral і 3d_limit_* читає лише analogInitEndpoints() (drivers/motor.c). За DShot поділ фіксований у dshot.c: 48–1047 — назад, 1048–2047 — уперед. Арм залежить від 3d_deadband_throttle навколо mid_rc."
   },
   {
-   "q": "Тумблер LAUNCH CONTROL включён, но после арма OSD не показывает LAUNCH. Какая из причин действительно блокирует launch control в 2025.12?",
+   "q": "Тумблер LAUNCH CONTROL увімкнено, але після арму OSD не показує LAUNCH. Яка з причин справді блокує launch control у 2025.12?",
    "options": [
-    "Включён airmode",
-    "Не задан launch_angle_limit, поэтому режиму не на что опереться",
-    "Арм выполнен стиками, а не тумблером",
-    "launch_control_gain меньше 50"
+    "Увімкнено airmode",
+    "Не задано launch_angle_limit, тому режимові нема на що спертися",
+    "Арм виконано стіками, а не тумблером",
+    "launch_control_gain менший за 50"
    ],
    "answer": 2,
-   "explain": "canUseLaunchControl() требует арм тумблером, режим ACRO, отсутствие feature 3D, а при MOTOR_STOP — ещё и airmode. launch_angle_limit = 0 просто снимает ограничение угла, а gain влияет только на удержание."
+   "explain": "canUseLaunchControl() вимагає арму тумблером, режиму ACRO, відсутності feature 3D, а при MOTOR_STOP — ще й airmode. launch_angle_limit = 0 просто знімає обмеження кута, а gain впливає лише на утримання."
   },
   {
-   "q": "Какую строку CLI ввести, чтобы FLIP OVER AFTER CRASH включался на AUX3 в верхнем положении (слот 3)?",
+   "q": "Який рядок CLI ввести, щоб FLIP OVER AFTER CRASH вмикався на AUX3 у верхньому положенні (слот 3)?",
    "options": [
     "aux 3 35 2 1700 2100 0 0",
     "aux 3 35 3 1700 2100 0 0",
@@ -79,10 +79,10 @@
     "aux 3 13 2 1700 2100 0 0"
    ],
    "answer": 0,
-   "explain": "Формат: слот, permanentId (FLIP OVER AFTER CRASH = 35 в msp_box.c), канал с нуля (AUX3 = 2), диапазон, логика, связанный режим. 47 — ACRO TRAINER, 13 — BEEPER, канал 3 — это AUX4."
+   "explain": "Формат: слот, permanentId (FLIP OVER AFTER CRASH = 35 у msp_box.c), канал із нуля (AUX3 = 2), діапазон, логіка, пов'язаний режим. 47 — ACRO TRAINER, 13 — BEEPER, канал 3 — це AUX4."
   },
   {
-   "q": "Dynamic idle: dyn_idle_min_rpm 30, dyn_idle_p_gain 50, airmode защёлкнут. Самый медленный мотор крутится на 2000 об/мин. Какую прибавку к нижней границе моторов даёт один P-член?",
+   "q": "Dynamic idle: dyn_idle_min_rpm 30, dyn_idle_p_gain 50, airmode заклацнутий. Найповільніший мотор крутиться на 2000 об/хв. Яку надбавку до нижньої межі моторів дає сам лише P-член?",
    "options": [
     "5 %",
     "15 %",
@@ -90,7 +90,7 @@
     "12.5 %"
    ],
    "answer": 3,
-   "explain": "Ошибка (3000 − 2000)/60 = 16.67 об/с, P = 50·0.00015 = 0.0075 на 1 об/с, итого 0.125 = 12.5 %. Это меньше предела dyn_idle_max_increase (15 %). До первого подъёма газа выше порога airmode действует меньший предел: в 2025.12 это motor_idle (5.5 %), в 4.5 — dyn_idle_start_increase (5 %)."
+   "explain": "Похибка (3000 − 2000)/60 = 16.67 об/с, P = 50·0.00015 = 0.0075 на 1 об/с, разом 0.125 = 12.5 %. Це менше за межу dyn_idle_max_increase (15 %). До першого підйому газу вище порога airmode діє менша межа: у 2025.12 це motor_idle (5.5 %), у 4.5 — dyn_idle_start_increase (5 %)."
   }
  ]
 }
