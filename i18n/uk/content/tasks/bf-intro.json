@@ -1,0 +1,41 @@
+{
+  "module": "bf-intro",
+  "tasks": [
+    {
+      "id": "pid-loop-period",
+      "title": "Період PID-циклу",
+      "statement": "Гіроскоп читається на **{g} Гц**, `pid_process_denom` = **{d}**. Знайди період PID-циклу в мікросекундах.",
+      "params": {
+        "g": [
+          4000,
+          8000
+        ],
+        "d": [
+          1,
+          2,
+          4
+        ]
+      },
+      "answer": "1000000*d/g",
+      "unit": "мкс",
+      "tol": 0.001,
+      "solution": "Частота PID = частота гіроскопа / `pid_process_denom`, період = 10⁶ · denom / частота гіроскопа. 8 кГц і denom 1 — 125 мкс; denom 2 — 4 кГц і 250 мкс."
+    },
+    {
+      "id": "failsafe-landing-time",
+      "title": "Перерахунок failsafe_off_delay",
+      "statement": "У бекапі з 4.5.3 стоїть `set failsafe_off_delay = {v}`. Яке значення `failsafe_landing_time` дасть той самий час посадки в 2025.12?",
+      "params": {
+        "v": {
+          "min": 10,
+          "max": 200,
+          "step": 10
+        }
+      },
+      "answer": "v/10",
+      "unit": "с",
+      "tol": 0.001,
+      "solution": "`failsafe_off_delay` зберігався в десятих частках секунди, `failsafe_landing_time` — у секундах: старе значення ділиться на 10. Перенесене числом «50» дало б 50 с замість 5."
+    }
+  ]
+}
