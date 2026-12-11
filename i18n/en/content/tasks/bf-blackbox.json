@@ -1,10 +1,11 @@
 {
+  "source_hash": "644925f10a6e",
   "module": "bf-blackbox",
   "tasks": [
     {
       "id": "log-rate",
       "title": "Log rate",
-      "statement": "The PID loop runs at **{f} Hz**, `blackbox_sample_rate` = 1/**{d}**. At what rate is the log written, Hz?",
+      "statement": "The PID loop runs at **{f} Hz**, `blackbox_sample_rate` = 1/**{d}**. At what rate, in Hz, is the log written?",
       "params": {
         "f": [
           3200,
@@ -21,7 +22,7 @@
       "answer": "f/d",
       "unit": "Hz",
       "tol": 0.001,
-      "solution": "Log rate = PID rate × `blackbox_sample_rate`: at 8 kHz and 1/4 — 2 kHz, at 3.2 kHz (BMI270) and 1/2 — 1.6 kHz. 1 kHz is enough for basic PID analysis, noise and filters need 2 kHz (1.6 kHz for the BMI270)."
+      "solution": "Log rate = PID rate × `blackbox_sample_rate`: 8 kHz at 1/4 gives 2 kHz, and 3.2 kHz (BMI270) at 1/2 gives 1.6 kHz. 1 kHz is enough for basic PID analysis; noise and filter work needs 2 kHz (1.6 kHz on the BMI270)."
     },
     {
       "id": "flash-time",

@@ -1,4 +1,5 @@
 {
+ "source_hash": "257756ae2390",
  "module": "bf-adjustments",
  "tasks": [
   {
@@ -30,7 +31,7 @@
    "unit": "",
    "tol": 0.001,
    "abs": 0.5,
-   "solution": "processContinuosAdjustments(): value = center + (rc − 1500)·scale / 500, integer division (C truncates toward zero, so −9.96 → −9, not −10). Then a clamp to 0…200 for P — with these numbers it does not trigger."
+   "solution": "processContinuosAdjustments(): value = center + (rc − 1500)·scale / 500, integer division (C truncates toward zero, so −9.96 → −9, not −10). Then P is clamped to 0…200; with these numbers the clamp does not trigger."
   },
   {
    "id": "select-pos",
@@ -84,7 +85,7 @@
    "unit": "",
    "tol": 0.001,
    "abs": 0.5,
-   "solution": "A short press from center gives exactly 1 step (the slot is armed, a repeat only after ~500 ms). A hold: a step at once, then every 500 ms (RESET_FREQUENCY_2HZ) — 1 + ⌊t/500⌋ steps for these durations. The result is d0 + k − (1 + ⌊t/500⌋)."
+   "solution": "A short press from center gives exactly 1 step (the slot is armed; it repeats only after ~500 ms). A hold gives a step at once, then one every 500 ms (RESET_FREQUENCY_2HZ), so 1 + ⌊t/500⌋ steps for these durations. The result is d0 + k − (1 + ⌊t/500⌋)."
   }
  ]
 }

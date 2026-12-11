@@ -1,4 +1,5 @@
 {
+ "source_hash": "922052a624c8",
  "module": "ap-setup-scratch",
  "tasks": [
   {
@@ -51,7 +52,7 @@
    "answer": "k*mch/mfc",
    "unit": "A/V",
    "tol": 0.005,
-   "solution": "I = (V_pin − BATT_AMP_OFFSET) · BATT_AMP_PERVLT, and mAh is the integral of current, so the capacity error equals the scale error. New = old · mAh_charger / mAh_flight_controller. The charger is the more honest reference: it measures what actually left the battery (less a charging efficiency correction of ~2–5 %)."
+   "solution": "I = (V_pin − BATT_AMP_OFFSET) · BATT_AMP_PERVLT, and mAh is the integral of current, so the capacity error equals the scale error. New = old · mAh_charger / mAh_flight_controller. The charger is the more honest reference: it measures what actually left the battery (allowing for a charging efficiency of ~2–5 %)."
   },
   {
    "id": "amp-offset",

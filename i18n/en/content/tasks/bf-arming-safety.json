@@ -1,10 +1,11 @@
 {
+ "source_hash": "ec36c47458ed",
  "module": "bf-arming-safety",
  "tasks": [
   {
    "id": "beeper-bit",
    "title": "Beeper code → bit number",
-   "statement": "On an arm attempt Betaflight 2025.12 beeps: a series of fast beeps (4; in 4.5 — 5), then **{L}** long and **{S}** short. Find the bit number (from zero) in the `armingDisableFlags` mask that the beeper is reporting.",
+   "statement": "On an arm attempt Betaflight 2025.12 beeps: a series of fast beeps (4; 5 in 4.5), then **{L}** long and **{S}** short. Find the bit number (from zero) in the `armingDisableFlags` mask that the beeper is reporting.",
    "params": {
     "L": [
      0,
@@ -49,7 +50,7 @@
    "answer": "mc+p*(2000-mc)/100",
    "unit": "µs",
    "tol": 0.002,
-   "solution": "`calculateThrottlePercent()`: percent = (rc − min_check)·100 / (2000 − min_check). Hence rc = min_check + p·(2000 − min_check)/100. With the defaults (1050, 20 %) that is 1240 µs. Without a stick deflection ≥ 15 % time accumulates only from twice the percentage."
+   "solution": "`calculateThrottlePercent()`: percent = (rc − min_check)·100 / (2000 − min_check). Hence rc = min_check + p·(2000 − min_check)/100. With the defaults (1050, 20 %) that is 1240 µs. Without a stick deflection of ≥ 15 %, time accumulates only from twice the percentage."
   },
   {
    "id": "yaw-spin-auto",
@@ -65,7 +66,7 @@
    "answer": "max(500, min(1950, s*10 + max(s*10/4, 200)))",
    "unit": "°/s",
    "tol": 0.003,
-   "solution": "`initYawSpinRecovery()`: threshold = max_yaw + max(max_yaw/4, 200), then a limit of 500…1950 °/s. Up to 800 °/s the margin is 200 °/s, above that — 25 %; with max_yaw ≥ 1560 °/s the threshold hits 1950. The mode exits below the threshold − 100 °/s for longer than 20 ms."
+   "solution": "`initYawSpinRecovery()`: threshold = max_yaw + max(max_yaw/4, 200), then a limit of 500…1950 °/s. Up to 800 °/s the margin is 200 °/s, above that it is 25 %; with max_yaw ≥ 1560 °/s the threshold hits 1950. The mode exits when the rate stays below the threshold − 100 °/s for longer than 20 ms."
   },
   {
    "id": "small-angle",

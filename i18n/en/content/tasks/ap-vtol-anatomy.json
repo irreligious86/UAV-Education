@@ -1,4 +1,5 @@
 {
+  "source_hash": "74ae7d2c99a2",
   "module": "ap-vtol-anatomy",
   "tasks": [
     {
@@ -64,7 +65,7 @@
     },
     {
       "id": "hover-cruise-ratio",
-      "title": "How many times more hover costs than cruise",
+      "title": "How many times more power hover takes than cruise",
       "statement": "An aircraft: **{m} kg**, four lift propellers with D = 0.381 m, FM = 0.6, ρ = 1.225 kg/m³. Cruise at **{v} m/s**, lift-to-drag ratio L/D = **{ld}**, cruise propeller efficiency 0.6. Find the ratio of hover power to cruise power (both at the shaft).",
       "params": {
         "m": {

@@ -1,10 +1,11 @@
 {
+  "source_hash": "bfb947c5866e",
   "module": "bf-cli-automation",
   "tasks": [
     {
       "id": "msp-checksum",
       "title": "Checksum of an MSP v1 request",
-      "statement": "A script sends an MSP v1 request: command **{c}**, payload — the two bytes **{b1}** and **{b2}** (decimal). The frame: `$M<`, size, command, payload, checksum. What is the checksum (a decimal number 0–255)?",
+      "statement": "A script sends an MSP v1 request: command **{c}**, and the payload is the two bytes **{b1}** and **{b2}** (decimal). The frame: `$M<`, size, command, payload, checksum. What is the checksum (a decimal number 0–255)?",
       "params": {
         "c": [
           11,
@@ -38,7 +39,7 @@
     {
       "id": "msp-name-reply-len",
       "title": "Length of the MSP_NAME reply",
-      "statement": "The aircraft has `craft_name = ` a name of **{n}** characters. How many bytes in total will come back in reply to an `MSP_NAME` (10) request over MSP v1, counting `$M>` and the checksum?",
+      "statement": "The aircraft's `craft_name = ` is a name of **{n}** characters. How many bytes in total will come back in reply to an `MSP_NAME` (10) request over MSP v1, counting `$M>` and the checksum?",
       "params": {
         "n": {
           "min": 1,
