@@ -78,10 +78,10 @@ rows of `## references`, front matter, macro lines, whole-cell dashes and code b
 | L2 | `check_en_style.py` floor in the build | done (`0a17d6c`) |
 | L3–L4 | English passes over the other ten sections | done 8 Dec: sampled (`docs/audit/EN-SAMPLING.md`), one course-wide sweep, full passes where flagged, light passes over `companion`, `link`, `px4`, `estimation`, `math`, `design`; spaced dashes course-wide 2.6 → 1.5 per 100 lines |
 | L5 | Ukrainian interface | 1062 of 1251; the 189 absent keys are queue row 2 |
-| L6 | Ukrainian data strings (1154 empty) | D7 answered 8 Dec: open |
-| L7 | Ukrainian lessons, 176 | pilot done 8 Dec (`math` 518 lines, `design` 1398 lines, 7 lessons current): translation about 110 lines a minute, the independent check about a fifth of that time; no meaning error in the translations, 10 language fixes, and five slips in the Russian itself found and fixed in all languages. About 49,600 lines left: roughly 25–30 hourly steps of ~1,800 lines with their checks, not 50; order by section as the students meet them (`foundation` first) |
+| L6 | Ukrainian data strings (1154 empty) | **done 10 Dec**: 2984/2984, read string by string |
+| L7 | Ukrainian lessons, 176 | **done 11 Dec**: 176/176 current, every batch read by a fresh reader (from px4 on, every line against the Russian); 26 earlier lessons owe a second line-by-line reading of theory (NEXT-STEPS) |
 | L8a | Ukrainian diagrams | **done 9 Dec**: 383 of 383 whole, 4718 of 4718 strings, titles included; six batches (8–9 Dec), each checked by a fresh reader with every diagram rendered |
-| L8b | Ukrainian quizzes (59) and task banks (85) | open; last |
+| L8b | Ukrainian quizzes (59) and task banks (85) | **done 11 Dec**: quizzes 176/176, banks 137/137; the 157 older banks re-checked against the current Russian (38 untranslated items, ~20 stale) |
 
 ## How the survey was made
 
