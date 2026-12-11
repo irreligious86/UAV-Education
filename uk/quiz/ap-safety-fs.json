@@ -85,7 +85,7 @@
       "fragment": "FS_THR_ENABLE    0\nFS_GCS_ENABLE    0\nBATT_LOW_VOLT    14.0\nBATT_FS_LOW_ACT  0\nFENCE_ENABLE     1",
       "options": [
         "Немає реакції ні на втрату RC, ні на низьку напругу: FS_THR_ENABLE = 0 і BATT_FS_LOW_ACT = 0",
-        "FENCE_ENABLE = 1 без завантаженого полігону блокує арм і відводить апарат у RTL",
+        "FENCE_ENABLE = 1 без завантаженого полігону блокує арм і переводить апарат у RTL",
         "BATT_LOW_VOLT 14.0 для 4S занадто високий — failsafe спрацює одразу після зльоту",
         "FS_GCS_ENABLE = 0 забороняє політ без підключеної наземної станції — апарат просто не армиться"
       ],
