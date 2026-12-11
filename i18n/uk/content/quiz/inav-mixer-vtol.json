@@ -66,7 +66,7 @@
         "Не задано gimbal_tilt_channel"
       ],
       "answer": 0,
-      "explain": "servos.c: входи GIMBAL PITCH і GIMBAL ROLL відмінні від нуля лише за активного режиму CAMSTAB. Функція порту GIMBAL і gimbal_*_channel стосуються серійного підвісу, а не серво-міксера."
+      "explain": "servos.c: входи GIMBAL PITCH і GIMBAL ROLL відмінні від нуля лише за активного режиму CAMSTAB. Функція порту GIMBAL і gimbal_*_channel стосуються підвісу з послідовним інтерфейсом, а не серво-міксера."
     },
     {
       "q": "У мультироторному профілі mixer_automated_switch = ON і mixer_switch_trans_timer = 35. Що станеться під час RTH за 600 м від дому (nav_fw_loiter_radius = 7500)?",

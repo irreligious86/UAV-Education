@@ -50,7 +50,7 @@
       "q": "safehome_usage_mode = RTH_FS означає…",
       "options": [
         "Safehome для місій і ручного RTH",
-        "Safehome за RC failsafe",
+        "Safehome у разі RC failsafe",
         "Safehome вимкнено",
         "Safehome завжди"
       ],

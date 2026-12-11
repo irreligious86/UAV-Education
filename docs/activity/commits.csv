@@ -1,4 +1,5 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-11T10:09:02+00:00,ee366d13,i18n,,Ukrainian quizzes batch 5 (7); every string read against the Russian,0,0,0,0,0,0,0,
 2026-12-11T10:05:31+00:00,862bc1ef,i18n,,"Ukrainian quizzes batch 4 (7, iNav); every string read against the Russian",0,0,0,0,0,0,0,
 2026-12-11T10:03:50+00:00,6cc0191d,i18n,,Ukrainian quizzes batch 3 (8) and task banks batch 2 (15); every string read against the Russian,0,0,0,0,0,0,0,
 2026-12-11T10:03:05+00:00,ba011ca5,i18n,,"Ukrainian: link/bus load = навантаження (el-peripherals, el-dronecan, link-telemetry-radios, bf-gps-setup, data); plan: re-check old quizzes and banks",0,0,0,0,0,0,0,
