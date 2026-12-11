@@ -1,4 +1,5 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-11T09:50:12+00:00,e1387d3e,i18n,,"Ukrainian lessons complete, 176 of 176: last five companion lessons, every line read against the Russian; diagram gate labels = поріг",0,0,0,0,0,0,0,
 2026-12-11T09:49:30+00:00,7cac0667,i18n,,"Ukrainian companion: per-cv, per-depth-avoid, per-edge-ml, per-fpv-footage, per-geometry; every line read against the Russian",0,0,0,0,0,0,0,
 2026-12-11T09:44:59+00:00,a224b5ce,i18n,,"Ukrainian companion: mav-sdk, nav-vtrn, per-camera; every line read against the Russian; EKF gate = поріг",0,0,0,0,0,0,0,
 2026-12-11T09:44:20+00:00,46fdbfc5,i18n,,"Ukrainian companion: mav-routing, mav-services, payload-gimbal; every line read against the Russian",0,0,0,0,0,0,0,
