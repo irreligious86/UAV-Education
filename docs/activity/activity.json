@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-11T21:03:20+00:00",
- "head": "792d54b3",
+ "generated_at": "2026-12-11T22:02:51+00:00",
+ "head": "9015ac15",
  "totals": {
   "day": "2026-12-11",
   "date": "2026-12-11T23:59:59Z",
-  "commits": 63,
+  "commits": 64,
   "modules_added": 0,
-  "modules_touched": 3,
-  "content_lines_added": 24,
+  "modules_touched": 4,
+  "content_lines_added": 32,
   "content_lines_removed": 0,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 176,
-  "words_total": 760572,
+  "words_total": 760659,
   "diagrams_total": 383,
-  "commits_total": 252,
+  "commits_total": 253,
   "fc_errors_total": 2,
   "fc_imprecise_total": 0,
   "fc_nits_total": 0
@@ -114,16 +114,16 @@
   {
    "day": "2026-12-11",
    "date": "2026-12-11T23:59:59Z",
-   "commits": 63,
+   "commits": 64,
    "modules_added": 0,
-   "modules_touched": 3,
-   "content_lines_added": 24,
+   "modules_touched": 4,
+   "content_lines_added": 32,
    "content_lines_removed": 0,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 176,
-   "words_total": 760572,
+   "words_total": 760659,
    "diagrams_total": 383
   }
  ],
@@ -686,7 +686,7 @@
    "section": "betaflight",
    "title": "Betaflight",
    "modules": 23,
-   "words": 132226
+   "words": 132313
   },
   {
    "day": "2026-12-11",
@@ -1640,7 +1640,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-ekf",
     "ap-intro",
@@ -4966,7 +4966,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "foundation",
    "modules": [
     "el-dronecan",
     "ops-field"
@@ -6752,6 +6752,29 @@
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "infra"
+  },
+  {
+   "sha": "9015ac15",
+   "date": "2026-12-11T21:03:20+00:00",
+   "day": "2026-12-11",
+   "subject": "uk tools-gazebo: світ.sdf in lesson and quiz; bf-ports render; plan",
+   "modules_touched": 1,
+   "content_lines_added": 8,
+   "content_lines_removed": 0,
+   "i18n_files": 4,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "betaflight",
+   "modules": [
+    "bf-ports"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
   }
  ]
 }
