@@ -1,4 +1,5 @@
 {
+  "source_hash": "5fd96301b994",
   "module": "ap-vtol-anatomy",
   "pass": 80,
   "questions": [
@@ -18,7 +19,7 @@
       "options": [
         "Q_A_RAT_RLL_P and Q_A_RAT_RLL_D",
         "Q_ASSIST_ANGLE and Q_ASSIST_DELAY",
-        "RLL_RATE_* with AUTOTUNE",
+        "RLL_RATE_* with the fixed-wing AUTOTUNE",
         "Q_M_THST_HOVER and Q_M_THST_EXPO"
       ],
       "answer": 2,

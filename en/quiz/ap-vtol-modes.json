@@ -1,4 +1,5 @@
 {
+  "source_hash": "ab6a69f48083",
   "module": "ap-vtol-modes",
   "pass": 80,
   "questions": [
@@ -85,7 +86,7 @@
         "It switches the vehicle to QLAND",
         "The following mission waypoints are flown in VTOL",
         "It starts a forward transition from a hover",
-        "It enables the fixed-wing loiter approach"
+        "It enables the fixed-wing loiter-down approach"
       ],
       "answer": 1,
       "explain": "3 is MAV_VTOL_STATE_MC: auto_state.vtol_mode = true. It works only in AUTO: \"VTOL transition only in AUTO\"."

@@ -1,4 +1,5 @@
 {
+  "source_hash": "45c90292abd7",
   "module": "bf-cli",
   "pass": 80,
   "questions": [
@@ -27,9 +28,9 @@
     {
       "q": "After set you need to…",
       "options": [
-        "Do nothing — it is already written",
+        "Nothing: it is already written",
         "save, otherwise everything is lost",
-        "reboot without save — the write happens at startup",
+        "reboot without save: the write happens at startup",
         "exit to write"
       ],
       "answer": 1,
@@ -44,7 +45,7 @@
         "The RPM filter version and its status"
       ],
       "answer": 1,
-      "explain": "get searches by substring — convenient for looking at a group of settings."
+      "explain": "get searches by substring, which is convenient for looking at a group of settings."
     },
     {
       "q": "Can you paste a diff all from another major version?",
@@ -63,7 +64,7 @@
         "dshotprog 1 8, then dshotprog 1 12",
         "set motor_dir = 1, then save",
         "resource MOTOR 1 reverse, then save and reboot",
-        "You cannot — only by resoldering"
+        "You cannot: only by resoldering"
       ],
       "answer": 0,
       "explain": "7/8 are SPIN_DIRECTION_1/2 (a permanent direction), 12 is save settings; 20/21 are the temporary reversal for turtle. Without props."
@@ -72,7 +73,7 @@
       "q": "The msc command:",
       "options": [
         "Resets the settings",
-        "Flash as a USB drive",
+        "Exposes the flash as a USB drive",
         "Flashes the ESCs",
         "Enters DFU for flashing over USB"
       ],

@@ -1,4 +1,5 @@
 {
+  "source_hash": "0811ef4ff446",
   "module": "bf-blackbox",
   "pass": 80,
   "questions": [
@@ -88,10 +89,10 @@
         "Loosen the filters"
       ],
       "answer": 1,
-      "explain": "The gyroUnfilt field — it is needed for before/after spectra. In 4.5 debug_mode = GYRO_SCALED gave the same thing; 2025.12 does not have this mode."
+      "explain": "The gyroUnfilt field: it is needed for before/after spectra. In 4.5 debug_mode = GYRO_SCALED gave the same thing; 2025.12 does not have this mode."
     },
     {
-      "q": "A log was recorded with these settings to analyse filters. What is wrong?",
+      "q": "A log was recorded with these settings to analyze filters. What is wrong?",
       "kind": "apply",
       "fragment": "# diff all (Betaflight 2025.12), F7, gyro 8 kHz\nset pid_process_denom = 1\nset blackbox_sample_rate = 1/16",
       "options": [

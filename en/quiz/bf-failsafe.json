@@ -1,4 +1,5 @@
 {
+  "source_hash": "002a226d13b4",
   "module": "bf-failsafe",
   "pass": 80,
   "questions": [
@@ -11,7 +12,7 @@
         "After 5 seconds without valid packets"
       ],
       "answer": 1,
-      "explain": "150 ms (100 ms in 4.5) — RXLOSS is set; the channels hold their last values for 300 ms from the last good packet, then take the rxfail values (Stage 1)."
+      "explain": "After 150 ms (100 ms in 4.5) RXLOSS is set; the channels hold their last values for 300 ms from the last good packet, then take the rxfail values (Stage 1)."
     },
     {
       "q": "What does failsafe_delay = 15 set?",
@@ -33,7 +34,7 @@
         "Hovers in place"
       ],
       "answer": 1,
-      "explain": "The motors stop; re-arming is possible after the signal returns, holds for failsafe_recovery_delay, and the arm switch is off."
+      "explain": "The motors stop; re-arming is possible once the signal is back, failsafe_recovery_delay has passed and the arm switch is off."
     },
     {
       "q": "What does Betaflight do with ANGLE mode in Stage 2 (AUTO-LAND)?",
@@ -44,7 +45,7 @@
         "Enables it only with a GPS fix"
       ],
       "answer": 0,
-      "explain": "In Stage 2 the firmware enables ANGLE itself (fc/core.c) if there is an accelerometer; without an accelerometer there is nothing to level with — such an aircraft is better set to DROP."
+      "explain": "In Stage 2 the firmware enables ANGLE itself (fc/core.c) if there is an accelerometer; without an accelerometer there is nothing to level with, so such an aircraft is better set to DROP."
     },
     {
       "q": "Which switch mode reproduces a link loss most honestly?",
@@ -61,23 +62,23 @@
       "q": "What is dangerous about KILL on a switch?",
       "options": [
         "It triggers GPS Rescue instead of a disarm",
-        "A channel glitch is an immediate disarm",
-        "Nothing is dangerous",
+        "A channel glitch means an immediate disarm",
+        "It is not dangerous at all",
         "It does not work in flight"
       ],
       "answer": 1,
-      "explain": "KILL disarms with no delay — any channel glitch drops the drone."
+      "explain": "KILL disarms with no delay, so any channel glitch drops the drone."
     },
     {
       "q": "How do you choose failsafe_throttle for AUTO-LAND?",
       "options": [
-        "Always 1500 — the middle of the throttle range",
+        "Always 1500, the middle of the throttle range",
         "Slightly below hover throttle",
         "Maximum throttle",
         "Always 1000"
       ],
       "answer": 1,
-      "explain": "Slightly below the hover throttle from a log, aiming for a descent of about 1 m/s: a heavy 10\" may need 1350, a light 7\" — 1250."
+      "explain": "Slightly below the hover throttle from a log, aiming for a descent of about 1 m/s: a heavy 10\" may need 1350, a light 7\" 1250."
     },
     {
       "q": "rxfail 5 s 1700 means:",
@@ -88,7 +89,7 @@
         "Channel 5 is turned off for the duration of failsafe"
       ],
       "answer": 1,
-      "explain": "a — auto, h — hold, s — set; for example, to enable ANGLE."
+      "explain": "a is auto, h is hold, s is set; for example, to enable ANGLE."
     },
     {
       "q": "What does GPS Rescue need in order to record home?",
@@ -106,13 +107,13 @@
       "kind": "apply",
       "fragment": "# status\n...\nArming disable flags: RXLOSS CLI",
       "options": [
-        "There are no valid RC frames, and the CLI is open — arming is blocked for both reasons",
+        "There are no valid RC frames, and the CLI is open: arming is blocked for both reasons",
         "The accelerometer is not calibrated: the RXLOSS flag appears when there is no ACC calibration",
         "The aircraft is tilted more than small_angle, which is encoded by the CLI flag",
-        "GPS Rescue mode is on without a satellite fix — that is what the RXLOSS and CLI flags mean"
+        "GPS Rescue mode is on without a satellite fix: that is what the RXLOSS and CLI flags mean"
       ],
       "answer": 0,
-      "explain": "RXLOSS — no RC frames; CLI — while the CLI is open, arming is blocked deliberately."
+      "explain": "RXLOSS means no RC frames; CLI means that while the CLI is open, arming is blocked deliberately."
     },
     {
       "q": "An aircraft without a GPS module does not arm. What is the cause?",

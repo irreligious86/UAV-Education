@@ -1,4 +1,5 @@
 {
+ "source_hash": "405eefa386f8",
  "module": "bf-arming-safety",
  "pass": 80,
  "questions": [
@@ -11,7 +12,7 @@
     "BOOTGRACE"
    ],
    "answer": 1,
-   "explain": "Code = 5 × long + short = 8, which is bit 7 + 1. Bit 7 in armingDisableFlags_e is THROTTLE (throttle ≥ min_check 1050). ANGLE is code 9, RUNAWAY — 6, BOOTGRACE — 10. Codes 1–25 are the same in 4.5 and 2025.12."
+   "explain": "Code = 5 × long + short = 8, which is bit 7 + 1. Bit 7 in armingDisableFlags_e is THROTTLE (throttle ≥ min_check 1050). ANGLE is code 9, RUNAWAY 6, BOOTGRACE 10. Codes 1–25 are the same in 4.5 and 2025.12."
   },
   {
    "q": "An aircraft with Betaflight 2025.12 does not arm, the ARM switch is on. What does the beeper report if RXLOSS, ANGLE and ARM_SWITCH are all set?",
@@ -30,7 +31,7 @@
    "fragment": "MSP_STATUS_EX: arming flag count = 29\narmingDisableFlags = 0x10000080\n4.5 table: bit 25 = ARMSWITCH (26 flags)\n2025.12 table: bit 25 FLIP_SWITCH, 26 ALT_HOLD_SW, 27 POS_HOLD_SW, 28 ARM_SWITCH",
    "options": [
     "THROTTLE and ARM_SWITCH (2025.12)",
-    "THROTTLE and an unknown bit — the mask is corrupt",
+    "THROTTLE and an unknown bit: the mask is corrupt",
     "ANGLE and ARMSWITCH (4.5)",
     "THROTTLE and POS_HOLD_SW (2025.12)"
    ],
@@ -79,7 +80,7 @@
     "Increase small_angle, the ANGLE flag is getting in the way of liftoff"
    ],
    "answer": 1,
-   "explain": "1 + 1 = code 6 = RUNAWAY: the controller has hit the limit and the aircraft keeps rotating. This is positive feedback — swapped motors, direction, props or align_board_*. PIDs will not help here, and disabling the protection removes the last safety net."
+   "explain": "1 + 1 = code 6 = RUNAWAY: the controller has hit the limit and the aircraft keeps rotating. This is positive feedback: swapped motors, direction, props or align_board_*. PIDs will not help here, and disabling the protection removes the last safety net."
   },
   {
    "q": "Betaflight 2025.12 at defaults (feature AIRMODE enabled, `landing_disarm_threshold` = 0), a 5″ has landed on grass after a hover, the pilot holds the throttle at zero and does not disarm. What will happen?",

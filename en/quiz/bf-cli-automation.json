@@ -1,4 +1,5 @@
 {
+  "source_hash": "4f3f4d02afcf",
   "module": "bf-cli-automation",
   "pass": 80,
   "questions": [
@@ -66,7 +67,7 @@
         "Flashing the bootloader instead of DFU"
       ],
       "answer": 0,
-      "explain": "Routine work with a verifiable result — yes; decisions and risky operations — no."
+      "explain": "Routine work with a verifiable result can be automated; decisions and risky operations cannot."
     },
     {
       "q": "Carrying a diff from an old major version to a new one:",
