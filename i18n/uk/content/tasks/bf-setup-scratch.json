@@ -1,0 +1,61 @@
+{
+ "module": "bf-setup-scratch",
+ "tasks": [
+  {
+   "id": "vbat-scale",
+   "title": "Калібрування vbat_scale",
+   "statement": "Betaflight показує **{vfc} В** за `vbat_scale` = **{old}**, мультиметр на XT60 — **{vm} В**. Знайди нове значення `vbat_scale` (без округлення).",
+   "params": {
+    "old": [100, 105, 110, 115, 120],
+    "vfc": {"min": 23.0, "max": 25.2, "step": 0.02},
+    "vm": {"min": 23.4, "max": 25.0, "step": 0.02}
+   },
+   "answer": "old*vm/vfc",
+   "unit": "",
+   "tol": 0.005,
+   "solution": "У voltage.c напруга прямо пропорційна vbat_scale, тому new = old × V_мультиметр / V_FC. У CLI ставлять ціле число; крок 1 відповідає ≈ 0.9 % напруги."
+  },
+  {
+   "id": "ibata-scale",
+   "title": "Калібрування ibata_scale за мА·год",
+   "statement": "За політ Betaflight нарахував **{mfc} мА·год** за `ibata_scale` = **{old}**, зарядний пристрій залив **{mch} мА·год**. Знайди нове `ibata_scale` (без округлення).",
+   "params": {
+    "old": [170, 250, 300, 350, 400, 450],
+    "mfc": {"min": 700, "max": 1100, "step": 5},
+    "mch": {"min": 800, "max": 1150, "step": 5}
+   },
+   "answer": "old*mfc/mch",
+   "unit": "",
+   "tol": 0.005,
+   "solution": "У current.c струм I[мА] = 10000·mV/ibata_scale + ibata_offset, тобто обернено пропорційний scale. Тому new = old × мА·год_FC / мА·год_зарядного: якщо FC недорахував, scale зменшують."
+  },
+  {
+   "id": "ibata-offset",
+   "title": "Зміщення датчика струму",
+   "statement": "Мотори стоять, амперметр послідовно з АКБ показує **{im} А**, Betaflight — **{ifc} А**, поточний `ibata_offset` = **{off} мА**. Знайди нове `ibata_offset` у мА.",
+   "params": {
+    "im": {"min": 0.25, "max": 0.9, "step": 0.01},
+    "ifc": {"min": 0.0, "max": 1.2, "step": 0.01},
+    "off": [-200, -100, 0, 100, 200]
+   },
+   "answer": "off+(im-ifc)*1000",
+   "unit": "мА",
+   "tol": 0.01,
+   "abs": 2,
+   "solution": "ibata_offset у мА просто додається до струму: new = old + (I_амперметр − I_FC) × 1000. Може бути від'ємним, якщо FC завищує струм спокою."
+  },
+  {
+   "id": "hover-throttle",
+   "title": "Очікуваний газ зависання",
+   "statement": "Квадрокоптер масою **{m} г**, кожен із чотирьох моторів дає максимум **{t} г** тяги. Оціни газ зависання у відсотках за моделлю «тяга ∝ газ²».",
+   "params": {
+    "m": {"min": 450, "max": 900, "step": 10},
+    "t": {"min": 900, "max": 2000, "step": 50}
+   },
+   "answer": "100*math.sqrt(m/(4*t))",
+   "unit": "%",
+   "tol": 0.02,
+   "solution": "T/W = 4·t/m; якщо тяга ∝ (газ)², газ зависання ≈ √(m / (4·t)). Це груба оцінка: реальний газ із логу першого зависання йде в ap_hover_throttle (до 2025.12 — gps_rescue_throttle_hover) і в критерій переривання (вище 60 % — саджати)."
+  }
+ ]
+}

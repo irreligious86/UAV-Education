@@ -1,0 +1,123 @@
+{
+  "module": "bf-rates-rc",
+  "tasks": [
+    {
+      "id": "actual-rate",
+      "title": "Setpoint за моделлю Actual",
+      "statement": "Профіль `rates_type = ACTUAL`: `roll_rc_rate = {rc}`, `roll_srate = {sr}`, `roll_expo = {ex}`. Стік крену відхилено на **{x}** ходу вправо. Знайди setpoint крену в °/с.",
+      "params": {
+        "rc": { "min": 5, "max": 25, "step": 1 },
+        "sr": { "min": 50, "max": 100, "step": 5 },
+        "ex": [0, 20, 40, 54, 60, 80],
+        "x": [0.25, 0.5, 0.75, 0.9]
+      },
+      "answer": "x*rc*10 + (sr*10 - rc*10)*x*(x**5*ex/100 + x*(1 - ex/100))",
+      "unit": "°/с",
+      "tol": 0.01,
+      "solution": "C = rc_rate·10, M = srate·10, e = expo/100. `applyActualRates`: rate = C·x + (M − C)·|x|·(x⁵·e + x·(1 − e)). Центр і максимум задаються напряму, expo змінює лише форму між ними."
+    },
+    {
+      "id": "bf-max-rate",
+      "title": "Максимальний рейт моделі Betaflight",
+      "statement": "Модель BETAFLIGHT: RC rate **{r}**, super rate **{s}**, expo 0.30. Знайди максимальну кутову швидкість на повному стіку, °/с.",
+      "params": {
+        "r": { "min": 0.8, "max": 1.8, "step": 0.05 },
+        "s": { "min": 0.5, "max": 0.8, "step": 0.02 }
+      },
+      "answer": "200*r/(1 - s)",
+      "unit": "°/с",
+      "tol": 0.01,
+      "solution": "За x = 1 expo-член дає x' = 1, а super-фактор дорівнює 1/(1 − s). Максимум = 200·r/(1 − s). Expo впливає на центр (×(1 − e)), але не на максимум; RC rate ≤ 2.0, тому поправка RC_RATE_INCREMENTAL не потрібна."
+    },
+    {
+      "id": "auto-cutoff",
+      "title": "Автоматичний зріз RC smoothing",
+      "statement": "Betaflight 2025.12 виміряв частоту приймача **{f} Гц**, `rc_smoothing_auto_factor = {a}`, `rc_smoothing_setpoint_cutoff = 0`. Який зріз setpoint (рядок «Active setpoint and FF cutoff») покаже `rc_smoothing_info`, Гц?",
+      "params": {
+        "f": [50, 100, 150, 250, 333, 500, 1000],
+        "a": [10, 20, 30, 45, 60, 90, 120]
+      },
+      "answer": "max(15, math.floor(f*1.5/(1 + a/10)))",
+      "unit": "Гц",
+      "tol": 0.001,
+      "abs": 0.5,
+      "solution": "`rcSmoothingSetFilterCutoffs`: cutoff = max(15, (uint16)(f_rx·1.5/(1 + factor/10))). Дробова частина відкидається, нижня межа — 15 Гц. Формула однакова в 4.5 і 2025.12."
+    },
+    {
+      "id": "rxrange-scale",
+      "title": "Канал після rxrange",
+      "statement": "Для крену задано `rxrange 0 {lo} {hi}`. Приймач віддає **{v} мкс**. Знайди значення каналу після масштабування (rcData), мкс.",
+      "params": {
+        "lo": [980, 985, 988, 990, 995],
+        "hi": [2005, 2010, 2012, 2015, 2020],
+        "v": { "min": 1050, "max": 1950, "step": 25 }
+      },
+      "answer": "1000 + (v - lo)*1000/(hi - lo)",
+      "unit": "мкс",
+      "tol": 0.0005,
+      "abs": 0.5,
+      "solution": "`applyRxChannelRangeConfiguraton` викликає scaleRangef(v, min, max, 1000, 2000): rcData = 1000 + (v − min)·1000/(max − min). Масштабуються лише канали 0–3 після `map`."
+    },
+    {
+      "id": "actual-two-profiles",
+      "title": "Два профілі Actual на одному відхиленні стіка",
+      "statement": "Профіль A — типовий `ACTUAL 7/67/0` (70/670/0). Профіль B — `roll_rc_rate = {rc}`, `roll_srate = {sr}`, `roll_expo = {ex}`. Стік крену відхилено на **{x}** ходу. На скільки °/с setpoint профілю B більший, ніж в A (B − A; якщо B повільніший, відповідь від'ємна)?",
+      "params": {
+        "rc": {
+          "min": 12,
+          "max": 25,
+          "step": 1
+        },
+        "sr": {
+          "min": 70,
+          "max": 100,
+          "step": 5
+        },
+        "ex": [
+          0,
+          10,
+          20,
+          30
+        ],
+        "x": [
+          0.25,
+          0.5,
+          0.75
+        ]
+      },
+      "answer": "(x*rc*10 + (sr*10 - rc*10)*x*(x**5*ex/100 + x*(1 - ex/100))) - (x*70 + 600*x*x)",
+      "unit": "°/с",
+      "tol": 0.01,
+      "abs": 0.5,
+      "solution": "`applyActualRates` (4.5.3 `fc/rc.c:209`): rate = C·x + (M − C)·|x|·(x⁵·e + x·(1 − e)), C = rc_rate·10, M = srate·10, e = expo/100. Для A (e = 0): 70·x + 600·x². Приклад: B = 20/85/20 на x = 0.5 дає 100 + 650·0.203125 = 232.0 °/с, A — 185 °/с, різниця +47.0 °/с."
+    },
+    {
+      "id": "ff-jitter-453",
+      "title": "Jitter-множник feedforward у 4.5.3",
+      "statement": "Betaflight 4.5.3, `feedforward_jitter_factor = {j}`. Лінк ELRS **{f} Гц**, стік крену рухається рівномірно зі швидкістю **{v}** одиниць `rcCommand` за секунду (від центру до упору — 500 одиниць, повний хід — 1000). Яке значення покаже `debug_mode = FEEDFORWARD_LIMIT`, поле debug[0] (jitter-множник × 100, %)?",
+      "params": {
+        "j": [
+          5,
+          7,
+          10,
+          12
+        ],
+        "f": [
+          250,
+          500,
+          1000
+        ],
+        "v": {
+          "min": 500,
+          "max": 3000,
+          "step": 250
+        }
+      },
+      "answer": "100*(1 - max(1 - v/(f*j), 0)**2)",
+      "unit": "%",
+      "tol": 0.01,
+      "abs": 0.6,
+      "solution": "Крок за пакет Δ = v/f, попередній такий самий. `rc.c:535`: за Δ < j множник = 1 − (1 − (Δ + Δпоп)/(2j))² = 1 − (1 − Δ/j)², за Δ ≥ j він дорівнює 1 (100 %). Приклад: 1500 од./с на 500 Гц — Δ = 3, j = 7: 1 − (4/7)² = 0.673 → 67 %. У 2025.12 формула інша: min(1, (Δ + 1)/(1 + j))."
+    }
+  ]
+}
