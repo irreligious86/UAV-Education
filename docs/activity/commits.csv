@@ -1,4 +1,5 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-11T09:23:56+00:00,5fe3fa64,i18n,,"Ukrainian estimation: alt-sources, attitude, GNSS, Kalman; every line read against the Russian",0,0,0,0,0,0,0,
 2026-12-11T09:23:05+00:00,7482d5e9,i18n,,"Ukrainian px4 complete, 13 of 13: ros2, setup-scratch, setup-vtol; every line read against the Russian",0,0,0,0,0,0,0,
 2026-12-11T09:21:45+00:00,a26f4065,fix,betaflight,"Ukrainian px4: rc-tuning, safety-return (every line read against the Russian); bf-intro render",1,0,8,0,0,0,0,bf-intro
 2026-12-11T09:20:17+00:00,fb8a0ede,infra,,"Plan: one step every 3 hours with a lesson render each (Alex, 11 Dec)",0,0,0,0,0,0,0,
@@ -20,7 +21,7 @@ date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,
 2026-12-10T17:01:44+00:00,dd8fea9c,infra,,"Plan inbox: limit note of 10 Dec, question on the translators' model",0,0,0,0,0,0,0,
 2026-12-10T16:23:40+00:00,eef0e642,i18n,,"Ukrainian betaflight, batch B (5 lessons: arming, failsafe, modes, rates, PID); checked by a fresh reader",0,0,0,0,0,0,0,
 2026-12-10T16:21:13+00:00,06ff7595,i18n,,"Ukrainian betaflight, batch A (5 lessons)",0,0,0,0,0,0,0,
-2026-12-10T16:18:44+00:00,e41eb667,fix,foundation,"Ukrainian: rest of electronics, all of tools (10 lessons); data strings complete",2,0,9,1,0,0,0,ctl-signals ops-pilot-training
+2026-12-10T16:18:44+00:00,e41eb667,fix,tools,"Ukrainian: rest of electronics, all of tools (10 lessons); data strings complete",2,0,9,1,0,0,0,ctl-signals ops-pilot-training
 2026-12-10T15:20:32+00:00,23b14ae5,infra,,Plan rule: steps and helper agents run on this model (Alex),0,0,0,0,0,0,0,
 2026-12-10T15:05:37+00:00,9a2d251f,fix,foundation,ops-maintenance image; hourly cadence back; model rule from Alex,1,0,8,0,0,0,0,ops-maintenance
 2026-12-10T14:48:00+00:00,7e01f2e9,infra,,Record Alex's approval of the 8 renders of 9-10 Dec,0,0,0,0,0,0,0,
