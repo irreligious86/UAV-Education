@@ -6,6 +6,14 @@ readingTime: "30 min"
 firmware: Betaflight 2025.12 (checked against 2025.12.5)
 status: published
 added: 2026-03-23
+image:
+  src: bf-ports.webp
+  kind: render
+  alt: "Ports as wires: the flight controller in the middle and three devices on its pads — a receiver with a T antenna, a GPS puck with a ceramic patch, and a video transmitter with an antenna on an SMA connector; each has its own wire loom"
+  caption: "UARTs in hardware: receiver, GPS and video transmitter, each on its own port"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/bf-ports.js
 tags:
   - ports
   - UART
@@ -39,7 +47,7 @@ related:
 next:
   - bf-modes-osd
 source: content/betaflight/bf-ports.md
-source_hash: 0c9cff024744
+source_hash: afb25f925adb
 ---
 
 ## summary

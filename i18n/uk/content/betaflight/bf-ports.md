@@ -6,6 +6,14 @@ readingTime: "30 хв"
 firmware: Betaflight 2025.12 (звірено з 2025.12.5)
 status: published
 added: 2026-03-23
+image:
+  src: bf-ports.webp
+  kind: render
+  alt: "Порти як дроти: польотний контролер у центрі й три пристрої на його падах — приймач із T-антеною, GPS-шайба з керамічною антеною і відеопередавач з антеною на роз’ємі SMA; кожен під’єднано своїм джгутом дротів"
+  caption: "UART у залізі: приймач, GPS і відеопередавач, кожен на своєму порту"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/bf-ports.js
 tags:
   - ports
   - UART
@@ -39,7 +47,7 @@ related:
 next:
   - bf-modes-osd
 source: content/betaflight/bf-ports.md
-source_hash: 0c9cff024744
+source_hash: afb25f925adb
 ---
 
 ## summary

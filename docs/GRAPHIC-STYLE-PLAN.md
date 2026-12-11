@@ -91,7 +91,8 @@ Order (one per hour; a lesson that already has an image is skipped):
 23. `bf-intro` — done, approved by Alex 11 Dec
 24. `bf-setup-scratch` — done, approved by Alex 11 Dec
 25. `bf-cli` — done, approved by Alex 11 Dec
-26. then the rest of foundation, electronics, design and the airframe lessons in the stage 2 order
+26. `bf-ports` — done 11 Dec, waiting for approval
+27. then the rest of foundation, electronics, design and the airframe lessons in the stage 2 order
 
 Shapes stay generic: no brand names, logos or recognisable commercial products.
 

@@ -6,6 +6,14 @@ readingTime: "30 мин"
 firmware: Betaflight 2025.12 (сверено с 2025.12.5)
 status: published
 added: 2026-03-23
+image:
+  src: bf-ports.webp
+  kind: render
+  alt: "Порты как провода: полётный контроллер в центре и три устройства на его площадках — приёмник с T-антенной, GPS-шайба с керамической антенной и видеопередатчик с антенной на разъёме SMA; каждое подключено своим жгутом проводов"
+  caption: "UART в железе: приёмник, GPS и видеопередатчик, каждый на своём порту"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/bf-ports.js
 tags:
   - ports
   - UART

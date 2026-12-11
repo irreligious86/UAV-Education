@@ -86,6 +86,7 @@ Course renders (`kind: render`, CC BY-NC-SA 4.0, source = the scene file in `too
 | bf-intro | the FC and ESC stack on USB, a 5" quad behind | `bf-intro.js` |
 | bf-setup-scratch | first power-up: props off, smoke stopper, USB | `bf-setup-scratch.js` |
 | bf-cli | a terminal on a laptop, the FC on USB, a pinout card | `bf-cli.js` |
+| bf-ports | an FC wired to a receiver, a GPS puck and a VTX | `bf-ports.js` |
 
 ## Making a render (no photograph, no network)
 

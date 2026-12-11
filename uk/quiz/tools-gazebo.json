@@ -61,10 +61,10 @@
     {
       "q": "Як запустити Gazebo для тесту без графіки?",
       "options": [
-        "gz sim -s -r мир.sdf",
-        "gz sim --gui мир.sdf",
+        "gz sim -s -r світ.sdf",
+        "gz sim --gui світ.sdf",
         "gazebo --verbose мир.world",
-        "gz topic -l мир.sdf"
+        "gz topic -l світ.sdf"
       ],
       "answer": 0,
       "explain": "-s — лише сервер, -r — одразу запустити симуляцію."
