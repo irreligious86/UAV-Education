@@ -1,0 +1,137 @@
+{
+ "module": "px4-setup-vtol",
+ "tasks": [
+  {
+   "id": "vtol-stall-speed",
+   "title": "Швидкість звалювання з маси й крила",
+   "statement": "Маса **{m}** кг, площа крила **{S}** м², C_Lmax = **{cl}**, ρ = 1.225 кг/м³. Знайди швидкість звалювання V_s.",
+   "params": {
+    "m": {
+     "min": 1.5,
+     "max": 6.0,
+     "step": 0.5
+    },
+    "S": [
+     0.35,
+     0.45,
+     0.55,
+     0.65,
+     0.75,
+     0.9
+    ],
+    "cl": [
+     1.0,
+     1.1,
+     1.2,
+     1.3
+    ]
+   },
+   "answer": "math.sqrt(2*m*9.81/(1.225*S*cl))",
+   "unit": "м/с",
+   "tol": 0.01,
+   "solution": "V_s = √(2·m·g / (ρ·S·C_Lmax)). Приклад модуля: 4.5 кг, 0.75 м², 1.2 → 8.95 м/с. Далі за правилами модуля: FW_AIRSPD_STALL = V_s, FW_AIRSPD_MIN = 1.25·V_s (угору до 0.5)."
+  },
+  {
+   "id": "vtol-turn-min-airspeed",
+   "title": "Мінімальна швидкість у віражі",
+   "statement": "`FW_AIRSPD_MIN` = **{vmin}** м/с, крен в усталеному віражі **{phi}**°. Яку мінімальну швидкість TECS триматиме в цьому віражі (`WEIGHT_*` не задано)?",
+   "params": {
+    "vmin": {
+     "min": 8,
+     "max": 18,
+     "step": 0.5
+    },
+    "phi": [
+     20,
+     30,
+     35,
+     40,
+     45,
+     50,
+     55,
+     60
+    ]
+   },
+   "answer": "vmin*math.sqrt(1/math.cos(math.radians(phi)))",
+   "unit": "м/с",
+   "tol": 0.01,
+   "solution": "PerformanceModel::getMinimumCalibratedAirspeed: MIN·√n, n = 1/cos φ. При 50° n = 1.556, √n = 1.247: 11.5 → 14.34 м/с. Швидкість звалювання у віражі зростає так само."
+  },
+  {
+   "id": "vtol-backtrans-distance",
+   "title": "Відстань початку переходу назад",
+   "statement": "Шляхова швидкість перед пунктом VTOL_LAND **{v}** м/с, `VT_B_DEC_MSS` = **{a}** м/с². З якої відстані до точки місія почне перехід назад?",
+   "params": {
+    "v": {
+     "min": 12,
+     "max": 26,
+     "step": 1
+    },
+    "a": [
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0
+    ]
+   },
+   "answer": "v**2/(2*a)",
+   "unit": "м",
+   "tol": 0.01,
+   "solution": "mission_block.cpp: радіус прийняття точки = v²/(2·VT_B_DEC_MSS). 16 м/с і 2 м/с² → 64 м. За кодом перехід закінчується раніше — на MPC_XY_CRUISE (5 м/с), через (v² − 25)/(2a) метрів."
+  },
+  {
+   "id": "vtol-front-trans-time",
+   "title": "Час переходу вперед",
+   "statement": "Стандартний VTOL із датчиком, ρ = 1.225. Швидкість після тумблера зростає рівномірно з прискоренням **{acc}** м/с². `VT_ARSP_TRANS` = **{vt}** м/с, `VT_TRANS_MIN_TM` = **{tm}** с, решта типові (`VT_ARSP_BLEND` = 8 м/с, `VT_F_TR_OL_TM` = 6 с, `VT_TRANS_TIMEOUT` = 15 с). Через скільки секунд апарат стане літаком?",
+   "params": {
+    "acc": [
+     1.5,
+     2.0,
+     2.5,
+     3.0
+    ],
+    "vt": {
+     "min": 9,
+     "max": 16,
+     "step": 0.5
+    },
+    "tm": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "answer": "max(tm, vt/acc)",
+   "unit": "с",
+   "tol": 0.01,
+   "solution": "isFrontTransitionCompletedBase: потрібні обидві умови — час > VT_TRANS_MIN_TM і V ≥ VT_ARSP_TRANS. Час до швидкості vt/acc, підсумок max(VT_TRANS_MIN_TM, vt/acc). Перевір окремо, що швидкість VT_ARSP_BLEND набирається раніше за VT_F_TR_OL_TM, інакше — quad-chute."
+  },
+  {
+   "id": "vtol-timeout-density",
+   "title": "Таймаут переходу на висоті",
+   "statement": "`VT_TRANS_TIMEOUT` = **{to}** с, густина повітря **{rho}** кг/м³. Через скільки секунд спрацює таймаут переходу?",
+   "params": {
+    "to": [
+     10,
+     12,
+     15,
+     18,
+     20
+    ],
+    "rho": [
+     0.8,
+     0.9,
+     1.0,
+     1.1,
+     1.225
+    ]
+   },
+   "answer": "to*(1.225/max(0.7,min(1.5,rho)))**1.5",
+   "unit": "с",
+   "tol": 0.01,
+   "solution": "getFrontTransitionTimeFactor: множник (ρ₀/ρ)^1.5, ρ обмежена 0.7…1.5 кг/м³. При ρ = 1.0 множник 1.356: 15 с → 20.3 с. Той самий множник — у VT_TRANS_MIN_TM і VT_F_TR_OL_TM."
+  }
+ ]
+}
