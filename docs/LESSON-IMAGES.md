@@ -83,6 +83,7 @@ Course renders (`kind: render`, CC BY-NC-SA 4.0, source = the scene file in `too
 | ops-field | the packed field case and a landing pad | `ops-field.js` |
 | ops-maintenance | the maintenance bench: log, opened quad, cell checker, hex drivers | `ops-maintenance.js` |
 | ops-pilot-training | simulator practice: radio cabled to a laptop with a gate course, goggles | `ops-pilot-training.js` |
+| bf-intro | the FC and ESC stack on USB, a 5" quad behind | `bf-intro.js` |
 
 ## Making a render (no photograph, no network)
 

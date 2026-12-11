@@ -88,7 +88,8 @@ Order (one per hour; a lesson that already has an image is skipped):
 20. `ops-field` — done 10 Dec, approved by Alex 10 Dec
 21. `ops-maintenance` — done 10 Dec, waiting for approval
 22. `ops-pilot-training` — done 10 Dec, waiting for approval
-23. then the rest of foundation, electronics, design and the airframe lessons in the stage 2 order
+23. `bf-intro` — done 11 Dec, waiting for approval
+24. then the rest of foundation, electronics, design and the airframe lessons in the stage 2 order
 
 Shapes stay generic: no brand names, logos or recognisable commercial products.
 

@@ -6,6 +6,14 @@ readingTime: 25 min
 firmware: Betaflight 2025.12 (checked against 2025.12.5)
 status: published
 added: 2026-03-23
+image:
+  src: bf-intro.webp
+  kind: render
+  alt: "The heart of a Betaflight quad: a 30.5 mm stack — a 4-in-1 ESC below, the flight controller on top with its MCU, gyro and solder pads, on rubber grommets; a USB-C cable is plugged in; a 5-inch quad stands behind"
+  caption: "The FC and ESC stack on USB to the configurator, and the aircraft it flies"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/bf-intro.js
 tags:
   - Betaflight
   - getting started
@@ -47,7 +55,7 @@ related:
 next:
   - bf-ports
 source: content/betaflight/bf-intro.md
-source_hash: e5dc71e17aa1
+source_hash: e965195f61b1
 ---
 
 ## summary

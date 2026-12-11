@@ -6,6 +6,14 @@ readingTime: 25 хв
 firmware: Betaflight 2025.12 (звірено з 2025.12.5)
 status: published
 added: 2026-03-23
+image:
+  src: bf-intro.webp
+  kind: render
+  alt: "Серце квадрокоптера на Betaflight: стек 30,5 мм — плата 4-в-1 ESC знизу, польотний контролер зверху з процесором, гіроскопом і падами для пайки, на гумових демпферах; у роз’єм USB-C вставлено кабель; позаду 5-дюймовий квадрокоптер"
+  caption: "Стек FC і ESC, під’єднаний через USB до конфігуратора, і апарат, яким він керує"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/bf-intro.js
 tags:
   - Betaflight
   - початок роботи
@@ -47,7 +55,7 @@ related:
 next:
   - bf-ports
 source: content/betaflight/bf-intro.md
-source_hash: e5dc71e17aa1
+source_hash: e965195f61b1
 ---
 
 ## summary
