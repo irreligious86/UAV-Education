@@ -8,7 +8,7 @@ a finished step is still ticked there.
 
 **Rule (2026-12-05, from A-085/A-086):** a lab sentence that says what a script or node does on a real vehicle is checked against the code in `examples/` in the same run; abort clauses name only switches the lab assigns or points to.
 
-**Cadence (Alex, 2026-12-11):** one step every 3 hours, each with one lesson render where a lesson has none.
+**Cadence (Alex, 2026-12-11 17:35 UTC):** one step every 6 hours for the coming week (saving limits), each with one lesson render; steps stay small, no large parallel agent waves.
 
 **Model (Alex, 2026-12-11):** no Fable for anything. The steps run on `claude-opus-5-5`; every helper agent gets `model: "opus"`.
 

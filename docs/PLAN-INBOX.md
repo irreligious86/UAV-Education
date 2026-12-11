@@ -7,6 +7,8 @@ with the slot number and commit; standing notes stay in "Standing".
 
 ## Open
 
+- 2026-12-11 17:35 UTC (Alex): **cadence one step every 6 hours for the coming week** (to save usage limits). Each step: one queue row and one lesson render, kept small — no large parallel agent waves. Replaces the 3-hour cadence of 11 Dec 09:19; the next step is 21:00 UTC. The midnight audit stays.
+
 - 2026-12-11 09:19 UTC (Alex): **cadence: one step of the plan every 3 hours** (send_later «UAV plan: step», each step arms the next at +3 h), **and every step makes one stylised render for a lesson that has none yet** — the hourly-image pause of 10 Dec ends. The hourly chain is retired. Ukrainian stays first in the queue; between steps the running translation and check batches continue.
 
 - 2026-12-11 09:17 UTC (Alex): **stop using Fable for any task** (usage limits). The session runs on `claude-opus-5-5`; every helper agent is launched with `model: "opus"`; the weekly review (7 Dec rule) also runs on opus — the midnight-audit prompt was updated. Agents stopped on Fable are not resumed: fresh opus agents pick their work up from disk. This answers the 10 Dec question on the translators' model.
