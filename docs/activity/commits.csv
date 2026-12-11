@@ -1,4 +1,5 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-11T09:32:18+00:00,4ea02896,i18n,,"Ukrainian ros2: ardupilot, from-ros1, nav; every line read against the Russian",0,0,0,0,0,0,0,
 2026-12-11T09:25:05+00:00,82198067,i18n,,"Ukrainian estimation complete, 9 of 9: sensors, indoor, resilience, RTK, terrain; every line read against the Russian",0,0,0,0,0,0,0,
 2026-12-11T09:23:56+00:00,5fe3fa64,i18n,,"Ukrainian estimation: alt-sources, attitude, GNSS, Kalman; every line read against the Russian",0,0,0,0,0,0,0,
 2026-12-11T09:23:05+00:00,7482d5e9,i18n,,"Ukrainian px4 complete, 13 of 13: ros2, setup-scratch, setup-vtol; every line read against the Russian",0,0,0,0,0,0,0,
