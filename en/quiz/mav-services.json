@@ -1,4 +1,5 @@
 {
+  "source_hash": "b61efbb152b7",
   "module": "mav-services",
   "pass": 80,
   "questions": [
@@ -6,7 +7,7 @@
       "q": "PARAM_SET is confirmed by:",
       "options": [
         "The PARAM_VALUE echo",
-        "A dedicated PARAM_ACK message",
+        "A PARAM_ACK message",
         "A COMMAND_ACK",
         "Nothing"
       ],

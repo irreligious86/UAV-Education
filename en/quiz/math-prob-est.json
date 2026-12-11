@@ -1,4 +1,5 @@
 {
+  "source_hash": "156b74b4d8db",
   "module": "math-prob-est",
   "pass": 80,
   "questions": [
@@ -29,7 +30,7 @@
       "options": [
         "Inverse variances",
         "Equally",
-        "Variances, the accurate sensor less",
+        "Variances, so the accurate sensor counts less",
         "Inverse σ"
       ],
       "answer": 0,
@@ -49,7 +50,7 @@
     {
       "q": "An off-diagonal element of the covariance matrix shows:",
       "options": [
-        "Linked errors of two components",
+        "How the errors of two components are related",
         "The variance of the second component",
         "Bias",
         "Correlation with time"
@@ -74,7 +75,7 @@
         "White noise (ARW/VRW)",
         "Bias instability",
         "Rate random walk",
-        "Slow temperature drift of the bias"
+        "Temperature drift"
       ],
       "answer": 0,
       "explain": "The plateau is bias instability, +½ is rate random walk."

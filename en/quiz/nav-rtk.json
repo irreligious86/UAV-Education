@@ -1,4 +1,5 @@
 {
+  "source_hash": "5c490a6022c3",
   "module": "nav-rtk",
   "pass": 80,
   "questions": [
@@ -29,7 +30,7 @@
       "options": [
         "The rover is not configured as a heading source: GPS2_TYPE must be 18, not 2, and heading is off",
         "The heading is north: 65535 is a reserved value for 0°",
-        "Heading is configured but unavailable now: the length check failed or no RELPOSNED",
+        "Heading is configured but unavailable now: the baseline length check failed or there is no RELPOSNED",
         "EKF3 rejected the heading at the EK3_YAW_I_GATE gate"
       ],
       "answer": 2,

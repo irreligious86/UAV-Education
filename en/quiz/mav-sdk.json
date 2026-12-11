@@ -1,4 +1,5 @@
 {
+  "source_hash": "fb15e05ed28a",
   "module": "mav-sdk",
   "pass": 80,
   "questions": [
@@ -27,7 +28,7 @@
     {
       "q": "PX4 leaves Offboard right after start. The cause:",
       "options": [
-        "Setpoints before start or below 2 Hz",
+        "No setpoints before start, or a rate below 2 Hz",
         "Wrong SERIAL baud rate",
         "Wrong sysid",
         "Message signing is enabled"

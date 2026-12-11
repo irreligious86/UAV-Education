@@ -1,4 +1,5 @@
 {
+  "source_hash": "c192ca106de0",
   "module": "link-vtx",
   "pass": 80,
   "questions": [
@@ -36,7 +37,7 @@
       "explain": "On different VTXs the band letters and numbers can mean different frequencies. Agree in MHz."
     },
     {
-      "q": "The order for changing channel when yours is taken?",
+      "q": "In what order do you change channels when yours is taken?",
       "options": [
         "Wait",
         "On 1–2 aircraft first",
@@ -47,7 +48,7 @@
       "explain": "A mass change without a check is a mass problem."
     },
     {
-      "q": "The OSD shows one frequency, the goggles get the picture on another. The cause?",
+      "q": "The OSD shows one frequency, the goggles get the picture on another. What is the cause?",
       "options": [
         "The goggles or their receiver module are broken",
         "The wrong table in FACTORY",

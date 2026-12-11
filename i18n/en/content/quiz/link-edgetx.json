@@ -1,4 +1,5 @@
 {
+ "source_hash": "fd0f099227e4",
  "module": "link-edgetx",
  "pass": 80,
  "questions": [
@@ -68,7 +69,7 @@
     "RSNR"
    ],
    "answer": 1,
-   "explain": "In telemetry/crossfire.cpp the radio's \"RSSI\" for CRSF is RX quality. 45 % LQ is too late, so LQ is announced with your own logical switch with a threshold of 70–80."
+   "explain": "In telemetry/crossfire.cpp the radio's \"RSSI\" for CRSF is RX quality. 45 % LQ is too late, so announce LQ with your own logical switch at a threshold of 70–80."
   },
   {
    "q": "Logical switch L01: a<x, RQly, 70. The link is lost completely. What happens to L01?",
@@ -82,7 +83,7 @@
    "explain": "In switches.cpp a condition with a sensor source returns false while no telemetry is coming in. A complete loss is announced by the built-in \"telemetry lost\"."
   },
   {
-   "q": "F1000 is selected in the ELRS Lua script, but the Status line in the module settings shows 500 Hz. The cause?",
+   "q": "F1000 is selected in the ELRS Lua script, but the Status line in the module settings shows 500 Hz. What is the cause?",
    "options": [
     "Dynamic power is on",
     "The CRSF speed of 400k is too low for F1000, and the module lowered the rate itself",

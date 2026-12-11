@@ -1,4 +1,5 @@
 {
+  "source_hash": "e1c32d38fd18",
   "module": "link-elrs",
   "pass": 80,
   "questions": [
@@ -44,7 +45,7 @@
         "A password that encrypts the control link"
       ],
       "answer": 1,
-      "explain": "It is not a secret and not protection: a unique phrase keeps you from coinciding with neighbors. A phrase alone is not enough: the ELRS major versions on the module and the receiver must match too."
+      "explain": "It is not a secret and not protection: a unique phrase keeps you from clashing with neighbors. A phrase alone is not enough: the ELRS major versions on the module and the receiver must match too."
     },
     {
       "q": "LQ at 100% with RSSI at the sensitivity threshold means…",
@@ -58,7 +59,7 @@
       "explain": "LQ says whether packets get through, RSSI how much margin is left. You need both."
     },
     {
-      "q": "RXLOSS when turning with your back to the pilot. The likely cause?",
+      "q": "RXLOSS when the aircraft turns its back to the pilot. What is the likely cause?",
       "options": [
         "Bad PID",
         "The antenna is shadowed by the frame",

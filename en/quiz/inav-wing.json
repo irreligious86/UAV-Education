@@ -1,4 +1,5 @@
 {
+  "source_hash": "a88d566334f5",
   "module": "inav-wing",
   "pass": 80,
   "questions": [
@@ -22,7 +23,7 @@
         "The filters"
       ],
       "answer": 1,
-      "explain": "Autotune does not touch P and I — they are tuned by hand."
+      "explain": "Autotune does not touch P and I; they are tuned by hand."
     },
     {
       "q": "In which mode does autotune not work?",
@@ -33,7 +34,7 @@
         "HORIZON"
       ],
       "answer": 2,
-      "explain": "In MANUAL there is no stabilization — there is nothing to tune."
+      "explain": "MANUAL has no stabilization, so there is nothing to tune."
     },
     {
       "q": "What is the NAV LAUNCH autolaunch for?",
@@ -47,7 +48,7 @@
       "explain": "Throw detection from acceleration, a smooth throttle ramp."
     },
     {
-      "q": "The wing loses altitude in a climb in navigation. What do you check?",
+      "q": "The wing loses altitude when climbing in navigation modes. What do you check?",
       "options": [
         "The compass",
         "The cruise and max throttle",
@@ -66,7 +67,7 @@
         "With the OSD surface indicator"
       ],
       "answer": 1,
-      "explain": "The surfaces must oppose the tilt; if they help it — reverse in the mixer."
+      "explain": "The surfaces must oppose the tilt; if they add to it, reverse them in the mixer."
     },
     {
       "q": "nav_fw_pitch2thr = 10 means:",
@@ -91,17 +92,17 @@
       "explain": "Then the motor delay and the launch throttle."
     },
     {
-      "q": "The sticks move the elevons correctly. What does the stabilisation check show, and why is it dangerous?",
+      "q": "The sticks move the elevons correctly. What does the stabilization check show, and why is it dangerous?",
       "kind": "apply",
       "fragment": "# INAV 9 flying wing; on the bench the sticks move the elevons the right way\nservo 3 1000 2000 1500 100\nservo 4 1000 2000 1500 100\n# radio: channel reverse turned ON for aileron and elevator\n# bench test in ANGLE: tilt the wing right -> right elevon goes up",
       "options": [
-        "Nothing dangerous: if the sticks move the elevons correctly, stabilisation will deflect them just as correctly, since the signal goes through the same channel",
-        "The reverse is done on the radio: stabilisation deflects the surfaces the wrong way and rocks the wing in the first second of the launch",
-        "Servos with rate 100 are too slow for a wing, stabilisation will lag",
-        "A reverse on the radio only breaks pitch; stabilisation corrects roll by itself"
+        "Nothing dangerous: if the sticks move the elevons correctly, stabilization will deflect them just as correctly, since the signal goes through the same channel",
+        "The reverse is done on the radio: stabilization deflects the surfaces the wrong way and rocks the wing in the first second of the launch",
+        "Servos with rate 100 are too slow for a wing, stabilization will lag",
+        "A reverse on the radio only breaks pitch; stabilization corrects roll by itself"
       ],
       "answer": 1,
-      "explain": "A reverse on the radio flips only the pilot's command; stabilisation corrections bypass the radio and stay flipped. When the wing tilts right the right elevon must go down (the same as stick left), but it goes up and adds to the roll. Reverses go into servo (negative rate) or the sign of the smix weight, with the radio channels straight."
+      "explain": "A reverse on the radio flips only the pilot's command; stabilization corrections bypass the radio and stay flipped. When the wing tilts right, the right elevon must go down (the same as stick left), but it goes up and adds to the roll. Reverse with servo (a negative rate) or with the sign of the smix weight, and keep the radio channels normal."
     }
   ]
 }

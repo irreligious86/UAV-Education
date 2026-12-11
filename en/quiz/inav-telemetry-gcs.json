@@ -1,4 +1,5 @@
 {
+ "source_hash": "2d7596984749",
  "module": "inav-telemetry-gcs",
  "pass": 80,
  "questions": [
@@ -8,7 +9,7 @@
     "MAVLink and SmartPort work on UART4 in turn",
     "The whole port table is reset to the board default",
     "Only the UART4 line is reset, the others are kept",
-    "MAVLink runs while armed, SmartPort — while disarmed"
+    "MAVLink runs while armed, SmartPort while disarmed"
    ],
    "answer": 1,
    "explain": "288 = 256 + 32: two telemetry protocols on one port. A pair is allowed only with MSP or (for LTM and IBUS) with RX_SERIAL. With an invalid table `validateAndFixConfig()` resets it entirely."
@@ -22,14 +23,14 @@
     "RX_SERIAL + TELEMETRY_LTM (80)"
    ],
    "answer": 3,
-   "explain": "Only LTM and IBUS share a port with the receiver; with MSP — HOTT, SMARTPORT, LTM, MAVLINK, IBUS, BLACKBOX and LOG. GPS and DisplayPort are not combined with MSP."
+   "explain": "Only LTM and IBUS share a port with the receiver; HOTT, SMARTPORT, LTM, MAVLINK, IBUS, BLACKBOX and LOG share one with MSP. GPS and DisplayPort are not combined with MSP."
   },
   {
    "q": "A port: mask 17, baud rates `57600 115200 0 115200`, `telemetry_switch = OFF`, `feature TELEMETRY` enabled. What goes over the port, and when?",
    "options": [
-    "While disarmed MSP at 57600, while armed LTM at 19200",
+    "MSP at 57600 while disarmed, LTM at 19200 while armed",
     "Always LTM at 57600, MSP is disabled",
-    "While disarmed LTM at 19200, while armed MSP at 57600",
+    "LTM at 19200 while disarmed, MSP at 57600 while armed",
     "MSP and LTM at the same time at 57600"
    ],
    "answer": 0,
@@ -77,7 +78,7 @@
     "It arms only in `GCS NAV` mode"
    ],
    "answer": 2,
-   "explain": "In the handler of incoming messages `COMMAND_LONG` is commented out. Of the commands only `COMMAND_INT` with `MAV_CMD_DO_REPOSITION` is accepted, and only with `GCS NAV` and POSHOLD active."
+   "explain": "In the incoming message handler, `COMMAND_LONG` is commented out. The only command accepted is `COMMAND_INT` with `MAV_CMD_DO_REPOSITION`, and only with `GCS NAV` and POSHOLD active."
   },
   {
    "q": "A script over MSP has to control roll, pitch and CH8, and the `MSP RC OVERRIDE` mode is switched on CH7. What is the smallest value of `msp_override_channels` that is enough for this?",
@@ -93,13 +94,13 @@
   {
    "q": "The `MSP RC OVERRIDE` mode is active, a script sends frames 50 times a second, `failsafe_delay = 5`. The radio lost its link to the receiver. What happens?",
    "options": [
-    "The aircraft keeps flying on the commands of the script while MSP frames arrive",
+    "The aircraft keeps flying on the script's commands while MSP frames arrive",
     "Failsafe on the main receiver comes after 0.7 s",
     "The overridden channels return to the radio values at once",
     "Failsafe comes 0.9 s after the script stops"
    ],
    "answer": 1,
-   "explain": "Failsafe is counted from the main receiver only: 200 ms + 5 × 100 ms. The MSP stream does not extend the link. 0.9 s is a different number: that is how long the values of the script are held after the script itself stops."
+   "explain": "Failsafe is counted from the main receiver only: 200 ms + 5 × 100 ms. The MSP stream does not extend the link. 0.9 s is a different number: that is how long the script's values are held after the script itself stops."
   },
   {
    "q": "A fragment of the config of an F7 board with a FrSky X-series receiver: S.Port is connected with one wire to the TX of UART3. There is no telemetry on the radio. What is the cause?",
@@ -112,7 +113,7 @@
     "`telemetry_inverted` must be ON on an F7"
    ],
    "answer": 1,
-   "explain": "SmartPort works by polling on a single wire, and an F7 needs `telemetry_inverted = OFF` and `telemetry_halfduplex = ON`. The SmartPort baud rate is fixed (57600) and does not read the field; 32 is exactly SmartPort."
+   "explain": "SmartPort works by polling on a single wire, and an F7 needs `telemetry_inverted = OFF` and `telemetry_halfduplex = ON`. The SmartPort baud rate is fixed (57600) and does not read the field; 32 is SmartPort itself."
   }
  ]
 }

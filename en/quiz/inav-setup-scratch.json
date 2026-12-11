@@ -1,9 +1,10 @@
 {
+  "source_hash": "21413cc5277b",
   "module": "inav-setup-scratch",
   "pass": 80,
   "questions": [
     {
-      "q": "The multimeter shows 16.42 V, INAV — 15.95 V with vbat_scale = 1100. What is the new value?",
+      "q": "The multimeter shows 16.42 V and INAV shows 15.95 V with vbat_scale = 1100. What is the new value?",
       "options": [
         "1069",
         "1132",
@@ -27,13 +28,13 @@
     {
       "q": "After `set motor_pwm_protocol = DSHOT300` and `save` in SITL, `get` shows MULTISHOT. Why?",
       "options": [
-        "SITL is built without USE_DSHOT, config.c replaces the protocol",
+        "SITL is built without USE_DSHOT, so config.c replaces the protocol",
         "DSHOT300 was removed from INAV 9, only DSHOT600 is left",
         "`feature DSHOT` was not run, and without it the protocol is reset",
         "The protocol is changed only on the Outputs tab, the CLI does not write it"
       ],
       "answer": 0,
-      "explain": "In fc/config.c: #if !defined(USE_DSHOT) — a protocol above BRUSHED is replaced with MULTISHOT. The protocol and the motors are checked only on a real board."
+      "explain": "In fc/config.c, under #if !defined(USE_DSHOT), a protocol above BRUSHED is replaced with MULTISHOT. The protocol and the motors are checked only on a real board."
     },
     {
       "q": "A script sends channels to SITL in AETR order (throttle = 1000), but MSP_RC shows throttle 1500 and pitch 1000. What is the error?",
@@ -46,10 +47,10 @@
         "receiver_type = MSP instead of SERIAL"
       ],
       "answer": 1,
-      "explain": "With map TAER the first channel (roll 1500) is read as throttle, the third (throttle 1000) — as pitch. CRSF needs the AETR map (default)."
+      "explain": "With map TAER the first channel (roll 1500) is read as throttle, and the third (throttle 1000) as pitch. CRSF needs the AETR map (default)."
     },
     {
-      "q": "In INAV Quad X the rule `mmix 0 1.000 -1.000 1.000 -1.000` — which motor is it?",
+      "q": "In INAV Quad X, which motor is the rule `mmix 0 1.000 -1.000 1.000 -1.000`?",
       "options": [
         "Front left, CW rotation",
         "Front right, CCW rotation",
@@ -57,10 +58,10 @@
         "Rear right, CW rotation"
       ],
       "answer": 3,
-      "explain": "Roll −1 — the right side, pitch +1 — a rear motor (it speeds up when the nose goes down), yaw −1 — it slows down on a “clockwise” command, so it spins clockwise itself."
+      "explain": "Roll −1 means the right side; pitch +1 means a rear motor (it speeds up when the nose goes down); yaw −1 means it slows down on a “clockwise” command, so it spins clockwise itself."
     },
     {
-      "q": "failsafe_procedure = RTH, but when the radio was turned off at 80 m the aircraft immediately started landing on the spot. The most likely cause?",
+      "q": "failsafe_procedure = RTH, but when the radio was turned off at 80 m the aircraft immediately started landing on the spot. What is the most likely cause?",
       "options": [
         "There was no GPS fix or compass at the moment it triggered",
         "failsafe_delay = 5 is too short for RTH",
@@ -71,7 +72,7 @@
       "explain": "Multirotor RTH requires GPS, a compass and a baro; if a sensor is missing, INAV performs an emergency landing immediately (docs/Failsafe.md)."
     },
     {
-      "q": "INAV shows an idle current of 0.69 A, the ammeter — 0.45 A, current_meter_scale = 435, offset = 0. The new current_meter_offset?",
+      "q": "INAV shows an idle current of 0.69 A, the ammeter shows 0.45 A, current_meter_scale = 435, offset = 0. What is the new current_meter_offset?",
       "options": [
         "24",
         "104",
@@ -90,7 +91,7 @@
         "Restoring the config from diff all"
       ],
       "answer": 2,
-      "explain": "Without RealFlight/X-Plane SITL runs in Configurator only mode: there is no physics, and the aircraft does not arm (CAL NAV ACC). The config, channels and flags can be checked, flight cannot."
+      "explain": "Without RealFlight/X-Plane, SITL runs in Configurator only mode: there is no physics, and the aircraft does not arm (CAL NAV ACC). The config, channels and flags can be checked, flight cannot."
     }
   ]
 }

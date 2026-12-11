@@ -1,4 +1,5 @@
 {
+  "source_hash": "0dfa1e5e4e38",
   "module": "link-telemetry-radios",
   "pass": 80,
   "questions": [
@@ -36,7 +37,7 @@
       "explain": "The radio frames packets on MAVLink boundaries and injects RADIO_STATUS; ArduPilot adjusts its streams by txbuf."
     },
     {
-      "q": "RSSI = 190, noise = 60. The fade margin is roughly?",
+      "q": "RSSI = 190, noise = 60. What is the fade margin, roughly?",
       "options": [
         "130 dB",
         "32 dB",
@@ -80,7 +81,7 @@
       "explain": "An IP radio is an Ethernet bridge: MAVLink over UDP, video, access to the companion computer, a fleet."
     },
     {
-      "q": "The main risk of LTE telemetry?",
+      "q": "What is the main risk of LTE telemetry?",
       "options": [
         "Coverage gaps and latency, NAT",
         "Too much link speed",

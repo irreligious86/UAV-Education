@@ -1,4 +1,5 @@
 {
+  "source_hash": "b3ba6c1c2d9c",
   "module": "nav-terrain",
   "pass": 80,
   "questions": [
@@ -7,7 +8,7 @@
       "options": [
         "The flight controller switches to the terrain database and continues the mission without stopping",
         "The mission continues at the last known barometric altitude until the next item",
-        "The vehicle stops in Loiter and waits for the rangefinder to come back into range",
+        "The vehicle hovers in Loiter and waits for the rangefinder to come back into range",
         "After 5 s (or immediately at an item change): a terrain failsafe and RTL"
       ],
       "answer": 3,

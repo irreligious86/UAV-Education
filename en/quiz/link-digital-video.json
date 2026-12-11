@@ -1,4 +1,5 @@
 {
+  "source_hash": "a2872af7d8b4",
   "module": "link-digital-video",
   "pass": 80,
   "questions": [
@@ -80,7 +81,7 @@
       "explain": "Open firmware and a telemetry tunnel; latency is higher than in FPV systems, and you build it by hand."
     },
     {
-      "q": "Analog and digital fly at the same field, and a neighbor gets interference. The first thing to do?",
+      "q": "Analog and digital fly at the same field, and a neighbor gets interference. What do you do first?",
       "options": [
         "Raise your VTX power to the maximum",
         "Agree on channels, lower the power",

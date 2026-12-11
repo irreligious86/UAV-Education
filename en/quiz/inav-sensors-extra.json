@@ -1,4 +1,5 @@
 {
+ "source_hash": "3c6dc6f199e3",
  "module": "inav-sensors-extra",
  "pass": 80,
  "questions": [
@@ -11,7 +12,7 @@
     "The `CAL` flag: the firmware waits for the barometer calibration forever"
    ],
    "answer": 1,
-   "explain": "`getHwBarometerStatus()` returns “unavailable” if the requested sensor is not found, `isHardwareHealthy()` gives false, and `ARMING_DISABLED_HARDWARE_FAILURE` (`HWFAIL`) is set. The same rule applies to the rangefinder, the pitot and the flow. For a missing sensor set `NONE`."
+   "explain": "`getHwBarometerStatus()` returns “unavailable” if the requested sensor is not found, `isHardwareHealthy()` gives false, and `ARMING_DISABLED_HARDWARE_FAILURE` (`HWFAIL`) is set. The same rule applies to the rangefinder, the pitot and the flow. For a missing sensor, set `NONE`."
   },
   {
    "q": "`rangefinder_hardware = VL53L1X` (a 27° cone). Roll 10°, pitch 10°, the driver returned 150 cm, `inav_max_surface_altitude = 200`. What does the estimator get?",
@@ -33,7 +34,7 @@
     "AGL is taken straight from the rangefinder without filtering"
    ],
    "answer": 0,
-   "explain": "In `estimationCalculateAGL()` the condition is `EST_SURFACE_VALID` and `EST_BARO_VALID` at the same time. Without a barometer the branch is executed in which AGL equals the general altitude and the quality is LOW. The SURFACE mode will not be in the list either: it requires both sensors."
+   "explain": "In `estimationCalculateAGL()` the condition is `EST_SURFACE_VALID` and `EST_BARO_VALID` at the same time. Without a barometer, the branch runs in which AGL equals the total altitude and the quality is LOW. The SURFACE mode will not be in the list either: it requires both sensors."
   },
   {
    "q": "A multirotor in ALTHOLD with SURFACE on flew above `inav_max_surface_altitude`. The throttle is in the middle. What does INAV do?",
@@ -44,7 +45,7 @@
     "It climbs to `nav_max_terrain_follow_alt` and holds that altitude on the barometer"
    ],
    "answer": 2,
-   "explain": "Readings above the limit are not accepted, the reliability falls, and AGL stops being trusted. `adjustMulticopterAltitudeFromRCInput()` sets a descent for this case: 50 cm/s with the throttle at the middle or above, up to 200 cm/s at idle. In the OSD — “(!SURFACE UNRELIABLE!)”."
+   "explain": "Readings above the limit are not accepted, the reliability falls, and AGL stops being trusted. `adjustMulticopterAltitudeFromRCInput()` sets a descent for this case: 50 cm/s with the throttle at the middle or above, up to 200 cm/s at idle. The OSD shows “(!SURFACE UNRELIABLE!)”."
   },
   {
    "q": "The aircraft has GPS with a good fix, optical flow and a rangefinder. How does the flow take part in the position estimate?",
@@ -60,13 +61,13 @@
   {
    "q": "How does INAV 9.1.0 obtain `opflow_scale` in the calibration from the Calibration tab?",
    "options": [
-    "The aircraft is carried over a known distance, and the flow is divided by the path",
+    "The aircraft is carried over a known distance, and the flow is divided by the distance",
     "The aircraft is rocked in place for 30 s: the sum of the flow is divided by the sum of the gyro rate",
     "The aircraft hovers still for 30 s, and the scale is fitted to the drift",
     "The scale is read from the sensor over MSP with the first packet"
    ],
    "answer": 1,
-   "explain": "For 30 seconds `opflowUpdate()` sums, over the valid samples, the magnitude of the flow in sensor units normalized to a second and the magnitude of the body rate in °/s; the scale is their ratio. It is saved if the sum of the body rates is greater than 3600. With rotation in place the flow has to equal the rotation."
+   "explain": "For 30 seconds `opflowUpdate()` sums, over the valid samples, the magnitude of the flow in sensor units normalized to a second and the magnitude of the body rate in °/s; the scale is their ratio. It is saved if the sum of the body rates is greater than 3600. When the aircraft rotates in place, the flow must equal the rotation."
   },
   {
    "q": "MS4525, `pitot_scale = 1.0`, a differential pressure of 245 Pa. Then the scale was set to 1.1. What speeds does INAV show?",
@@ -80,7 +81,7 @@
    "explain": "V = `pitot_scale` × √(2 × |ΔP| / 1.225). √(490 / 1.225) = 20 m/s; the scale is in front of the root, so 1.1 gives 22 m/s. Hence the correction rule: new scale = old × reference speed / indicated speed."
   },
   {
-   "q": "`pitot_hardware = VIRTUAL`. Ground speed 18 m/s, nose at 90°, the wind vector of the estimator: 5 m/s, direction 270°. What is the airspeed?",
+   "q": "`pitot_hardware = VIRTUAL`. Ground speed 18 m/s, nose at 90°, the estimator's wind vector: 5 m/s, direction 270°. What is the airspeed?",
    "options": [
     "13 m/s: the wind is subtracted from the ground speed",
     "18 m/s: without a sensor the ground speed is taken",

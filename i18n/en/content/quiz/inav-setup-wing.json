@@ -1,4 +1,5 @@
 {
+  "source_hash": "eb7d3970f692",
   "module": "inav-setup-wing",
   "pass": 80,
   "questions": [
@@ -11,10 +12,10 @@
         "Swap the connectors of the left and right servos on the board"
       ],
       "answer": 1,
-      "explain": "If a servo is wrong on both axes, it has to be reversed as a whole: rate with a minus sign. The sign of a weight in smix is changed when the error is on one axis only. A reverse on the radio breaks the agreement between stabilization and the stick."
+      "explain": "If a servo is wrong on both axes, it has to be reversed as a whole: a negative rate. The sign of a weight in smix is changed when the error is on one axis only. A reverse on the radio breaks the agreement between stabilization and the stick."
     },
     {
-      "q": "The OSD shows 16.08 V, the multimeter — 16.42 V, the current vbat_scale = 1100. The new value:",
+      "q": "The OSD shows 16.08 V, the multimeter shows 16.42 V, the current vbat_scale = 1100. The new value:",
       "options": [
         "1077",
         "1134",
@@ -39,7 +40,7 @@
       "q": "Why does a wing need failsafe_throttle_low_delay = 0?",
       "options": [
         "So that the motor does not stop in the middle of the RTH procedure over home",
-        "So that at zero throttle in a glide failsafe does not disarm the wing as if it were on the ground",
+        "So that, at zero throttle in a glide, failsafe does not disarm the wing as if it were on the ground",
         "So that failsafe triggers at once, skipping the 0.5 s failsafe_delay",
         "So that autolaunch is not enabled again on a brief link loss"
       ],
@@ -66,7 +67,7 @@
         "The autolaunch thresholds and the cruise throttle"
       ],
       "answer": 0,
-      "explain": "The code writes pid[axis].FF and stabilized.rates[axis]. P and I are tuned by hand; it was the same in 8.0.1, and the documentation text about PIFF was corrected in 9.1. You have to save after disarm with the stick command."
+      "explain": "The code writes pid[axis].FF and stabilized.rates[axis]. P and I are tuned by hand; it was the same in 8.0.1, and the documentation text about PIFF was corrected in 9.1. Save with the stick command after disarming."
     },
     {
       "q": "Servo autotrim (the SERVO AUTOTRIM mode) ran in flight. The switch was turned off while still in the air, then you landed and disarmed. The result:",
@@ -85,7 +86,7 @@
       "fragment": "set platform_type = AIRPLANE\nsmix 0 1 0 50 0 -1\nsmix 1 1 1 50 0 -1\nsmix 2 2 0 -50 0 -1\nsmix 3 2 1 -50 0 -1\nservo 1 1000 2000 1500 100\nservo 2 1000 2000 1500 100",
       "options": [
         "The 50 % weights are too small, and the surfaces will not reach the stops",
-        "On the pitch stick the elevons move apart, as for roll",
+        "On the pitch stick the elevons move in opposite directions, as for roll",
         "Servo 2 is reversed in roll and in pitch at once",
         "A smix rule for the motor is missing"
       ],
@@ -103,7 +104,7 @@
         "The elevons must be on servos 1 and 2, numbers 3 and 4 are taken by motors in INAV"
       ],
       "answer": 0,
-      "explain": "The platform type decides which logic INAV uses for control and navigation: airplane stabilisation and navigation (airspeed, banked turns, circling RTH) work only with AIRPLANE. The signs of the smix weights depend on how the servos sit on the wing (often mirrored) and are checked on the bench; speed 0 means \"no speed limit\"."
+      "explain": "The platform type decides which logic INAV uses for control and navigation: airplane stabilization and navigation (airspeed, banked turns, circling RTH) work only with AIRPLANE. The signs of the smix weights depend on how the servos sit on the wing (often mirrored) and are checked on the bench; speed 0 means \"no speed limit\"."
     }
   ]
 }
