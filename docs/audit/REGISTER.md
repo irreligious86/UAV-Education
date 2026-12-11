@@ -140,6 +140,7 @@ R4 repository review B (all in `docs/reviews/2026-12-03/`), or `slot N` for a fi
 | A-118 | el-power-design | "7–8 V — an almost empty 2S" (line 59) is 3.5–4.0 V per cell, about nominal, not empty; "0.33 J at 1000 µF" (line 287) is 0.32 J (0.33 J needs 1040 µF) | accuracy | low | Ukrainian translation, 10 Dec | Found by the L7 translator | correct both, all languages | open |
 | A-119 | el-battery-packs | Li-Ion cells described as "3–10C" (line 39) while the cited P42A (45 A from 4.2 Ah) is 10.7C | accuracy | low | Ukrainian translation, 10 Dec | Found by the L7 translator | widen the range or name the cell as the upper end, all languages | open |
 | A-120 | rf-antennas | The diagram caption says crossed polarisation costs "20 dB and more" (line 76), the text 15–20 dB | accuracy | low | Ukrainian translation, 10 Dec | Found by the L7 translator | one figure in caption and text, all languages | open |
+| A-121 | nav-rtk | Task bank `mb-baseline-check`: "GPS1_POS_Y = −{a} см, GPS2_POS_Y = +{b} см" — ArduPilot sets GPS_POS in metres (the lesson uses −0.25 / +0.25) | accuracy | medium | Ukrainian task-bank review, 11 Dec | Found by the L8b reader | say the antennas sit {a} cm and {b} cm from the centre, i.e. GPS1_POS_Y = −a/100 m; same in all languages | open |
 
 ## Audit log
 
