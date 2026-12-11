@@ -1,4 +1,5 @@
 {
+  "source_hash": "d426fe536969",
   "module": "per-vision-pipeline",
   "pass": 80,
   "questions": [
@@ -101,7 +102,7 @@
         "kp must apply only to north, and east is taken without gain"
       ],
       "answer": 1,
-      "explain": "The course rule (follow_core.py): after the watchdog, an explicit zero velocity, never \"keep the last command\". Here the script goes silent when the target is lost, and the aircraft flies on at the last velocity until the LOITER switch at 3 s, about 2.5 s after the last command (it stops sooner only if GUID_TIMEOUT is shorter), moving away from where the target vanished."
+      "explain": "The course rule (follow_core.py): after the watchdog, an explicit zero velocity, never \"keep the last command\". Here the script goes silent when the target is lost, and the vehicle flies on at the last velocity until the LOITER switch at 3 s, about 2.5 s after the last command (it stops sooner only if GUID_TIMEOUT is shorter), moving away from where the target vanished."
     }
   ]
 }

@@ -1,4 +1,5 @@
 {
+ "source_hash": "f8ae998e9ba1",
  "module": "px4-camera-gimbal",
  "pass": 80,
  "questions": [
@@ -14,7 +15,7 @@
    "explain": "`rcS` has the condition `if param greater -s MNT_MODE_IN -1`; the default is −1, so the module does not start. The fmu-v6x `default.px4board` does have `CONFIG_MODULES_GIMBAL=y`, and output functions or a connected gimbal do not affect startup."
   },
   {
-   "q": "PX4 1.18, AUX output: `MNT_MIN_PITCH` = −60, `MNT_MAX_PITCH` = 60, `MIN` = 1100, `CENT` = 1460, `MAX` = 1900 µs, `MNT_DO_STAB` = 1, frame level, vehicle in flight. Pitch setpoint −75°. What is on the output?",
+   "q": "PX4 1.18, AUX output: `MNT_MIN_PITCH` = −60, `MNT_MAX_PITCH` = 60, `MIN` = 1100, `CENT` = 1460, `MAX` = 1900 µs, `MNT_DO_STAB` = 1, the frame is level, the vehicle is in flight. Pitch setpoint −75°. What is on the output?",
    "options": [
     "1010 µs",
     "1100 µs",
@@ -90,7 +91,7 @@
     "40 %"
    ],
    "answer": 0,
-   "explain": "The 18/12 = 1.5 s interval is shorter than 2 s: the driver skips (does not delay) every other release, having already moved the distance reference point. The spacing becomes 36 m, overlap 1 − 36/90 = 60 %."
+   "explain": "The 18/12 = 1.5 s interval is shorter than 2 s: the driver skips (does not delay) every other trigger, having already moved the distance reference point. The spacing becomes 36 m, overlap 1 − 36/90 = 60 %."
   },
   {
    "q": "No hot shoe feedback. Speed 12 m/s, the camera fires 250 ms after the command. Where does the frame position from `camera_capture` lie relative to the true capture point?",
@@ -112,7 +113,7 @@
     "`camera_capture` with `result` = 0 for every frame"
    ],
    "answer": 1,
-   "explain": "With feedback enabled `camera_feedback` discards `camera_trigger` records with `feedback = false` and builds `camera_capture` only from hot shoe signals. No signals, so the topic is empty. The release commands are still published to `camera_trigger`, and geotags can be rebuilt from them and `vehicle_global_position`."
+   "explain": "With feedback enabled `camera_feedback` discards `camera_trigger` records with `feedback = false` and builds `camera_capture` only from hot shoe signals. No signals, so the topic is empty. The trigger commands are still published to `camera_trigger`, and geotags can be rebuilt from them and `vehicle_global_position`."
   }
  ]
 }

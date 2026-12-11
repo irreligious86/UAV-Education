@@ -1,4 +1,5 @@
 {
+  "source_hash": "a4c3affe631a",
   "module": "per-tracking",
   "pass": 80,
   "questions": [
@@ -6,7 +7,7 @@
       "q": "For a downward camera, how is the target offset in meters related to the error in the frame?",
       "options": [
         "It is not related",
-        "Proportional to height",
+        "Proportional to the height",
         "Inversely proportional to the height",
         "A constant"
       ],
