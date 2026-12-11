@@ -1,4 +1,5 @@
 {
+  "source_hash": "6c9293326db3",
   "module": "diag-troubleshooting",
   "pass": 80,
   "questions": [
@@ -11,7 +12,7 @@
         "Reflashing to the latest version"
       ],
       "answer": 1,
-      "explain": "status shows the Arming disable flags — the firmware names the reason itself."
+      "explain": "status shows the Arming disable flags: the firmware names the reason itself."
     },
     {
       "q": "The RXLOSS flag means:",
@@ -33,7 +34,7 @@
         "Reflash the ESC and calibrate the throttle"
       ],
       "answer": 1,
-      "explain": "Swap with a working motor: if the problem moved with the wire — signal/FC pad; if it stayed — ESC/motor."
+      "explain": "Swap with a working motor: if the problem moved with the wire, it is the signal or the FC pad; if it stayed, it is the ESC or the motor."
     },
     {
       "q": "The smoke stopper bulb glows brightly, the aircraft doesn't power up:",
@@ -44,7 +45,7 @@
         "This is normal"
       ],
       "answer": 1,
-      "explain": "Disconnect the loads one at a time: where the bulb goes out — that's where the short is."
+      "explain": "Disconnect the loads one at a time: the one that makes the bulb go out has the short."
     },
     {
       "q": "It shakes above 70% throttle. The first action?",
@@ -69,7 +70,7 @@
       "explain": "A sudden eRPM dip on one motor with a jerk: ESC settings, DShot, phases."
     },
     {
-      "q": "The “one change — one check” rule is needed in order to:",
+      "q": "The “one change — one check” rule is needed to:",
       "options": [
         "Save time",
         "Know what helped",
@@ -77,7 +78,7 @@
         "Spare the soldering iron"
       ],
       "answer": 1,
-      "explain": "Two changes at once — the cause is not established."
+      "explain": "With two changes at once, the cause cannot be established."
     },
     {
       "q": "The ANGLE flag when arming in Betaflight means:",
@@ -88,7 +89,7 @@
         "No receiver signal"
       ],
       "answer": 0,
-      "explain": "ANGLE — tilted more than small_angle: put it level or calibrate the accelerometer."
+      "explain": "ANGLE means tilted more than small_angle: put it level or calibrate the accelerometer."
     }
   ]
 }

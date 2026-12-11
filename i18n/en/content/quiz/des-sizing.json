@@ -1,4 +1,5 @@
 {
+ "source_hash": "791580312a4f",
  "module": "des-sizing",
  "pass": 80,
  "questions": [
@@ -71,8 +72,8 @@
   {
    "q": "The motor table was taken at 22.2 V, while Li-ion under load in the second half of the discharge gives about 20.4 V. How does the maximum thrust change?",
    "options": [
-    "It drops by about (20.4/22.2)² ≈ 0.84",
-    "It drops by 20.4/22.2 ≈ 0.92, linearly",
+    "It falls to about (20.4/22.2)² ≈ 0.84 of its value",
+    "It falls to 20.4/22.2 ≈ 0.92 of its value, linearly",
     "It does not change: the ESC holds the set RPM",
     "It grows thanks to the higher current at sag"
    ],

@@ -1,4 +1,5 @@
 {
+  "source_hash": "4c691988e27d",
   "module": "el-redundancy",
   "pass": 80,
   "questions": [
@@ -28,7 +29,7 @@
       "q": "Why are fuses not put on the motors?",
       "options": [
         "It interferes with ESC telemetry and DShot",
-        "Pulsed current: it blows for nothing",
+        "Pulsed current: it would blow for no reason",
         "Motors do not break",
         "It is expensive"
       ],

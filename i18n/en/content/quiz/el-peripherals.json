@@ -1,4 +1,5 @@
 {
+  "source_hash": "fc4018d83f21",
   "module": "el-peripherals",
   "pass": 80,
   "questions": [
@@ -85,7 +86,7 @@
         "The device gets exactly twice the current",
         "The common ground disappears automatically",
         "Two sources are tied against each other through the device",
-        "None: it is more reliable"
+        "Nothing: it is more reliable"
       ],
       "answer": 2,
       "explain": "Two power points connect the outputs of the sources to each other: currents can flow and regulators can burn out."

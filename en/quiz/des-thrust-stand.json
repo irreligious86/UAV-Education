@@ -1,4 +1,5 @@
 {
+  "source_hash": "e8f419b0e316",
   "module": "des-thrust-stand",
   "pass": 80,
   "questions": [
@@ -32,7 +33,7 @@
         "In the prop: C_T is well below the datasheet",
         "In the drive: C_T as in the datasheet, but g/W lower",
         "Nowhere: −9 % fits within the uncertainty",
-        "In the thrust channel: the load cell reads low at high thrust"
+        "In the thrust channel: the load cell reads low"
       ],
       "answer": 1,
       "explain": "C_T matches the datasheet, so the prop and the thrust measurement are fine. g/W is consistently 8–9 % lower at the same thrust, while U(k=2) is only ±1.3 %: this is a systematic effect of the electrical part (ESC, wiring, where the voltage is measured)."
@@ -79,7 +80,7 @@
         "≈ 74 000 RPM"
       ],
       "answer": 2,
-      "explain": "RPM = eRPM / (poles/2) = 74 000/12 ≈ 6167. Dividing by 24 (3083) is a common mistake: you have to divide by the number of pole pairs (12), not by the number of poles."
+      "explain": "RPM = eRPM / (poles/2) = 74 000/12 ≈ 6167. Dividing by 24 (3083) is a common mistake: you have to divide by the number of pole pairs."
     },
     {
       "q": "Why does the stand firmware check the current and the timeout every 100 ms on their own schedule rather than in the \"HX711 ready\" branch?",
