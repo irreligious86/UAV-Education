@@ -11,7 +11,7 @@
         "Барометр і модуль GPS"
       ],
       "answer": 1,
-      "explain": "Bidirectional DShot і ESC з його підтримкою: фільтру потрібні оберти по зворотному каналу."
+      "explain": "Bidirectional DShot і ESC з його підтримкою: фільтру потрібні оберти зворотним каналом."
     },
     {
       "q": "Що задає rpm_filter_min_hz?",
