@@ -1,4 +1,5 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-11T10:25:39+00:00,58f9e6fa,i18n,,"Ukrainian re-check of old quizzes, batches 3-4 (31): untranslated questions in est-gnss, est-kalman, link-elrs; stale f-electricity-101 voltage thresholds, f-physics hover throttle, inav-ipf GVAR range; lesson link-elrs download direction",0,0,0,0,0,0,0,
 2026-12-11T10:24:55+00:00,3b7e8843,i18n,,"Ukrainian re-check of old quizzes, batch 5 (16): mav-routing and nav-resilience brought to the current Russian, 21 strings; every string read",0,0,0,0,0,0,0,
 2026-12-11T10:22:58+00:00,156c3e7c,i18n,,"Ukrainian re-check of old quizzes, batches 1-2 (31): stale strings brought to the current Russian (bf-filters, bf-pid, bf-ports, comp-mavlink), ~70 term fixes; every string read",0,0,0,0,0,0,0,
 2026-12-11T10:22:16+00:00,181d2641,i18n,,"Ukrainian re-check of old quizzes, batch 0 (15): stale strings brought to the current Russian (bf-cli dshotprog answer, ap-intro flash sizes, ap-logs, ap-lua, ap-heavy); every string read",0,0,0,0,0,0,0,
@@ -56,7 +57,7 @@ date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,
 2026-12-10T15:20:32+00:00,23b14ae5,infra,,Plan rule: steps and helper agents run on this model (Alex),0,0,0,0,0,0,0,
 2026-12-10T15:05:37+00:00,9a2d251f,fix,foundation,ops-maintenance image; hourly cadence back; model rule from Alex,1,0,8,0,0,0,0,ops-maintenance
 2026-12-10T14:48:00+00:00,7e01f2e9,infra,,Record Alex's approval of the 8 renders of 9-10 Dec,0,0,0,0,0,0,0,
-2026-12-10T12:22:41+00:00,bd6ec1d1,fix,foundation,L7 batch 5: Ukrainian electronics (8 lessons); ops-field image,2,0,9,1,0,0,0,el-dronecan ops-field
+2026-12-10T12:22:41+00:00,bd6ec1d1,fix,electronics,L7 batch 5: Ukrainian electronics (8 lessons); ops-field image,2,0,9,1,0,0,0,el-dronecan ops-field
 2026-12-10T09:20:54+00:00,bf85e15e,fix,foundation,L7 batch 4: Ukrainian link complete (7 lessons); ops-weather image,1,0,8,0,0,0,0,ops-weather
 2026-12-10T06:21:49+00:00,2b154fdd,fix,,Register: A-113 fixed in 2f26939,0,0,0,0,0,0,0,
 2026-12-10T06:21:18+00:00,2f269392,fix,foundation,L7 batch 3: Ukrainian foundation complete (23/23); f-components-choice image,2,0,9,1,0,0,0,f-components-choice f-esc-firmware
