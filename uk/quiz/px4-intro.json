@@ -69,7 +69,7 @@
       "explain": "PX4 сильніший у дослідженнях і ROS 2."
     },
     {
-      "q": "Значення фільтрів PX4 за замовчуванням (IMU_GYRO_CUTOFF 40 Гц, IMU_DGYRO_CUTOFF 20 Гц) порівняно з Betaflight:",
+      "q": "Типові значення фільтрів PX4 (IMU_GYRO_CUTOFF 40 Гц, IMU_DGYRO_CUTOFF 20 Гц; до 1.17 — 30) порівняно з Betaflight:",
       "options": [
         "Вищі",
         "Помітно нижчі",
