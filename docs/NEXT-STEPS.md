@@ -8,6 +8,8 @@ a finished step is still ticked there.
 
 **Rule (2026-12-05, from A-085/A-086):** a lab sentence that says what a script or node does on a real vehicle is checked against the code in `examples/` in the same run; abort clauses name only switches the lab assigns or points to.
 
+**Cadence (Alex, 2026-12-11):** one step every 3 hours, each with one lesson render where a lesson has none.
+
 **Model (Alex, 2026-12-11):** no Fable for anything. The steps run on `claude-opus-5-5`; every helper agent gets `model: "opus"`.
 
 **Urgent (Alex, 2026-12-10 16:20 UTC): Ukrainian first.** Until every lesson, data string, quiz, task bank and caption is Ukrainian and checked, the queue holds only that work; translators run in parallel (up to five) and each batch gets its fresh-reader check before its commit.
