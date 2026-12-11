@@ -1,4 +1,5 @@
 {
+  "source_hash": "cd7f34795b64",
   "module": "ap-safety-fs",
   "pass": 80,
   "questions": [
@@ -44,7 +45,7 @@
         "The home altitude above sea level"
       ],
       "answer": 1,
-      "explain": "The minimum altitude above home for the return; if the vehicle is higher, it returns at its current altitude. It must be above the obstacles of the site."
+      "explain": "The minimum altitude above home for the return; if the vehicle is higher, it returns at its current altitude. It must be above the obstacles around the site."
     },
     {
       "q": "What is RPN in an FMEA?",
@@ -99,11 +100,11 @@
       "options": [
         "FENCE_ACTION = 1 only warns, a return needs FENCE_ACTION = 2",
         "FENCE_TYPE = 1 enables only the altitude ceiling; the circle (bit value 2) is off, so the radius does nothing",
-        "FENCE_RADIUS is in centimetres, so 150 is only 1.5 m, and the fence trips as soon as the aircraft lifts off from home position",
+        "FENCE_RADIUS is in centimeters, so 150 is only 1.5 m, and the fence trips as soon as the aircraft lifts off from home",
         "FENCE_ALT_MAX 60 m is above the allowed limit, so the firmware switches the whole fence off"
       ],
       "answer": 1,
-      "explain": "FENCE_TYPE is a bitmask: 1 max altitude, 2 circle around home, 4 polygons, 8 min altitude. The value 1 enables only the ceiling; a circle needs 3 (altitude + circle). FENCE_RADIUS is in metres (30–10000), FENCE_ACTION 1 is RTL or Land."
+      "explain": "FENCE_TYPE is a bitmask: 1 max altitude, 2 circle around home, 4 polygons, 8 min altitude. The value 1 enables only the ceiling; a circle needs 3 (altitude + circle). FENCE_RADIUS is in meters (30–10000), FENCE_ACTION 1 is RTL or Land."
     }
   ]
 }

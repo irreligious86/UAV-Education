@@ -1,4 +1,5 @@
 {
+ "source_hash": "c79749c0f94a",
  "module": "ap-notify",
  "pass": 80,
  "questions": [
@@ -11,7 +12,7 @@
     "EKF bad"
    ],
    "answer": 1,
-   "explain": "`sequence_failsafe_radio_or_battery` is five yellow steps and five dark ones. Armed with no fix is solid blue; failing checks are a double yellow flash and only when disarmed; the EKF is yellow with red."
+   "explain": "`sequence_failsafe_radio_or_battery` is five yellow steps and five dark ones. Armed with no fix is solid blue; failing checks are a double yellow flash and only when disarmed; a bad EKF is yellow with red."
   },
   {
    "q": "The vehicle is disarmed, and every second the LED gives two yellow flashes of 0.2 s. What do you do?",
@@ -110,7 +111,7 @@
     "Output 13, `SERVO13_FUNCTION = 129`"
    ],
    "answer": 1,
-   "explain": "Output 13 is alone on TIM1. A strip on output 9 switches TIM4 to its mode and disables the servos (`PreArm … on disabled channel`); output 5 shares TIM5 with motors 3 and 4, which lose DShot while the pre-arm check excludes motor outputs and stays silent; 129 is ProfiLED, which also needs the clock output 132."
+   "explain": "Output 13 is alone on TIM1. A strip on output 9 switches TIM4 to its mode and disables the servos (`PreArm … on disabled channel`); output 5 shares TIM5 with motors 3 and 4, which lose DShot, and the pre-arm check excludes motor outputs, so it stays silent; 129 is ProfiLED, which also needs the clock output 132."
   }
  ]
 }

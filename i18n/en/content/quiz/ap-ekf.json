@@ -1,4 +1,5 @@
 {
+  "source_hash": "7354d139b988",
   "module": "ap-ekf",
   "pass": 80,
   "questions": [
@@ -101,7 +102,7 @@
         "Values above 1 mean the filter is highly confident in the GPS, and the position jerks come from wind gusts"
       ],
       "answer": 0,
-      "explain": "A test ratio > 1 means the measurement did not pass the gate; here that is SV and SP, that is, GPS."
+      "explain": "A test ratio > 1 means the measurement did not pass the gate; here these are SV and SP, i.e. GPS."
     }
   ]
 }

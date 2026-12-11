@@ -1,4 +1,5 @@
 {
+ "source_hash": "b860ee86cf6c",
  "module": "ap-setup-scratch",
  "pass": 80,
  "questions": [
@@ -88,7 +89,7 @@
    "options": [
     "Remove the vibration: balance the props, damp the FC; Z > 30 plus clipping",
     "Run AutoTune right away: hover throttle 0.31 is fine, and AutoTune removes the vibration itself",
-    "Raise MOT_SPIN_MIN to 0.25 so the vibration moves down to idle",
+    "Raise MOT_SPIN_MIN to 0.25 so the vibration goes away at idle",
     "Reduce MOT_THST_HOVER to 0.2, the hover throttle is too high"
    ],
    "answer": 0,
@@ -105,7 +106,7 @@
     "The aircraft stops the motors, since FS_GCS_ENABLE = 0 turns any failsafe into a disarm"
    ],
    "answer": 0,
-   "explain": "FS_THR_ENABLE enables the radio failsafe: 0 = Disabled, 1 = always RTL, 3 = always Land, and so on. With 0 neither lost pulses nor throttle below FS_THR_VALUE cause an action; FS_GCS_ENABLE = 0 only concerns the link to the ground station."
+   "explain": "FS_THR_ENABLE enables the radio failsafe: 0 = Disabled, 1 = always RTL, 3 = always Land, and so on. With 0 neither lost pulses nor throttle below FS_THR_VALUE cause an action; FS_GCS_ENABLE = 0 only concerns loss of the ground station link."
   }
  ]
 }

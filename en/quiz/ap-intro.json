@@ -1,4 +1,5 @@
 {
+  "source_hash": "4c287d9fa0d7",
   "module": "ap-intro",
   "pass": 80,
   "questions": [
@@ -11,7 +12,7 @@
         "It works without PID controllers"
       ],
       "answer": 1,
-      "explain": "An autopilot: it knows its position, flies missions, and flies without a pilot. Betaflight is a stabilizer under the sticks."
+      "explain": "An autopilot: it knows its position, flies missions, and flies without a pilot. Betaflight is a stabilizer that follows the sticks."
     },
     {
       "q": "Does ArduPilot have a save command?",

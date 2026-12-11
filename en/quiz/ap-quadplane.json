@@ -1,4 +1,5 @@
 {
+  "source_hash": "4dca2a6130f2",
   "module": "ap-quadplane",
   "pass": 80,
   "questions": [
@@ -66,7 +67,7 @@
         "19/24"
       ],
       "answer": 1,
-      "explain": "75 and 76 are for vectored yaw; 41 is the common front tilt."
+      "explain": "75 and 76 are for vectored yaw; 41 is the shared tilt of the front motors."
     },
     {
       "q": "Q_ASSIST_SPEED sets:",

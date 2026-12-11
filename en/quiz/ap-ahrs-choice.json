@@ -1,4 +1,5 @@
 {
+  "source_hash": "f08a71597ff0",
   "module": "ap-ahrs-choice",
   "pass": 80,
   "questions": [
@@ -7,7 +8,7 @@
       "options": [
         "The copter flies on DCM, and position-controlled modes become unavailable",
         "The pre-arm check refuses to arm: \"AHRS: not using configured AHRS type\"",
-        "The parameter is ignored, and the copter flies on EKF3 as usual with no message",
+        "The parameter is ignored, and the copter flies on EKF3 as usual",
         "The board reports the config error \"EKF1 not available\""
       ],
       "answer": 1,

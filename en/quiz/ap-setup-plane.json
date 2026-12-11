@@ -1,4 +1,5 @@
 {
+ "source_hash": "4805d5741058",
  "module": "ap-setup-plane",
  "pass": 80,
  "questions": [
@@ -6,8 +7,8 @@
    "q": "A flying wing, `MIXING_GAIN = 0.5`. In MANUAL the sticks work correctly. In FBWA you bank the plane to the right by hand, and the right elevon goes up while the left goes down. What does that mean?",
    "options": [
     "All is well: the autopilot repeats a right stick movement",
-    "The response is reversed: with a right bank the right elevon must go down; the direction was fixed through `RCn_REVERSED` or the transmitter",
-    "You need to raise `MIXING_GAIN` to 1.0, the response is too weak, and the direction will then be right as well",
+    "The response is reversed: with a right bank the right elevon must go down; the direction had been fixed through `RCn_REVERSED` or the transmitter",
+    "You need to raise `MIXING_GAIN` to 1.0, the response is too weak",
     "`SERVO_AUTO_TRIM = 1` is missing; after trimming, the direction will correct itself"
    ],
    "answer": 1,
@@ -49,7 +50,7 @@
   {
    "q": "A mission in AUTO, `FS_SHORT_ACTN = 1`, `FS_LONG_ACTN = 0`. The link to the transmitter is lost for good. How does it end?",
    "options": [
-    "The mission runs to the end: long action 0 is \"Continue\", and it applies to the mode the mission was flown in",
+    "The mission runs to the end: long action 0 is \"Continue\"",
     "The plane stays in CIRCLE until the battery is flat",
     "CIRCLE, then RTL: the long action is chosen by the mode at the time of the long event, which is already CIRCLE",
     "CIRCLE, then back to AUTO in the fifth second"
@@ -60,7 +61,7 @@
   {
    "q": "An MS4525 sensor is connected, airspeed shows in the OSD, `ARSPD_TYPE = 1`, `ARSPD_USE = 0`. How does TECS control the throttle in CRUISE mode?",
    "options": [
-    "From the sensor: `ARSPD_USE` affects only logging and has no influence on control",
+    "From the sensor: `ARSPD_USE` affects only logging",
     "It holds `AIRSPEED_CRUISE` using GPS speed",
     "The throttle stays manual until `ARSPD_USE` is 1",
     "From pitch around `TRIM_THROTTLE`: the sensor is only displayed and logged"
@@ -93,7 +94,7 @@
   {
    "q": "A pusher wing is hand launched in TAKEOFF mode. `TKOFF_THR_MINACC = 0`, `TKOFF_THR_MINSPD = 0`, `TKOFF_THR_DELAY = 2`. When does the motor start?",
    "options": [
-    "After the throw, once GPS shows 4 m/s of ground speed",
+    "After the throw, once GPS shows 4 m/s",
     "Only after climbing to `TKOFF_LVL_ALT`",
     "2 s after arming: the `TKOFF_THR_DELAY` delay is in seconds",
     "0.2 s after arming with a 3D fix, still in your hand"

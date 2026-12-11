@@ -141,6 +141,8 @@ R4 repository review B (all in `docs/reviews/2026-12-03/`), or `slot N` for a fi
 | A-119 | el-battery-packs | Li-Ion cells described as "3–10C" (line 39) while the cited P42A (45 A from 4.2 Ah) is 10.7C | accuracy | low | Ukrainian translation, 10 Dec | Found by the L7 translator | widen the range or name the cell as the upper end, all languages | open |
 | A-120 | rf-antennas | The diagram caption says crossed polarisation costs "20 dB and more" (line 76), the text 15–20 dB | accuracy | low | Ukrainian translation, 10 Dec | Found by the L7 translator | one figure in caption and text, all languages | open |
 | A-121 | nav-rtk | Task bank `mb-baseline-check`: "GPS1_POS_Y = −{a} см, GPS2_POS_Y = +{b} см" — ArduPilot sets GPS_POS in metres (the lesson uses −0.25 / +0.25) | accuracy | medium | Ukrainian task-bank review, 11 Dec | Found by the L8b reader | say the antennas sit {a} cm and {b} cm from the centre, i.e. GPS1_POS_Y = −a/100 m; same in all languages | open |
+| A-122 | site | Prerequisite task bank `prereq-test` → `gauss-p`: titled «Правило трёх сигм», but asks for the interval holding ~95 % of samples and answers 4σ (±2σ) | accuracy | medium | English task-bank translation, 11 Dec | Found by the translator and the L8b reader | retitle «Интервал двух сигм» (or ask for 99.7 % and answer 6σ), all languages | open |
+| A-123 | px4-outputs-servos | Task bank `servo-us-center-rev`: title says «(1.17)», statement «PX4 1.18 (как и 1.17)» | accuracy | low | Ukrainian task-bank review, 11 Dec | Found by the L8b reader | title «(1.17–1.18)» or drop the version, all languages | open |
 
 ## Audit log
 

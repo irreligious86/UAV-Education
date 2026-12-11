@@ -6,6 +6,14 @@ readingTime: 45 min
 firmware: Betaflight 2025.12 (checked against 2025.12.5)
 status: published
 added: 2026-03-23
+image:
+  src: bf-cli.webp
+  kind: render
+  alt: "The CLI: an open laptop whose screen is a terminal — lines of commands, a prompt and a cursor; a USB-C cable to a flight controller with solder pads and a pin header; a pinout card beside it"
+  caption: "The CLI: a terminal, the board on USB, and the pinout at hand"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/bf-cli.js
 tags:
   - CLI
   - resource
@@ -35,7 +43,7 @@ related:
 next:
   - bf-custom
 source: content/betaflight/bf-cli.md
-source_hash: 1ea7c3ef9fa7
+source_hash: 38422215a12f
 ---
 
 ## summary

@@ -1,4 +1,5 @@
 {
+  "source_hash": "6f31d67b8592",
   "module": "ap-plane-tuning",
   "pass": 80,
   "questions": [
@@ -22,7 +23,7 @@
         "Look at the throttle level in the log"
       ],
       "answer": 1,
-      "explain": "In a stabilized mode the surfaces must counter the tilt; a mistake is a crash on launch."
+      "explain": "In a stabilized mode the surfaces must counter the tilt; a reversed surface means a crash on launch."
     },
     {
       "q": "When does AUTOTUNE save P and D?",
@@ -55,7 +56,7 @@
         "Leave the default value"
       ],
       "answer": 2,
-      "explain": "The TECS limits are measured with test flights; on electric planes, at the end of the battery."
+      "explain": "The TECS limits are measured with test flights; on electric planes, near the end of the pack."
     },
     {
       "q": "Altitude oscillates in LOITER and pitch is tuned. What do you adjust?",
@@ -83,7 +84,7 @@
       "q": "Why do you fit a rangefinder for automatic landing?",
       "options": [
         "The barometer does not work at low altitude",
-        "Barometer altitude error is in meters",
+        "Barometer altitude error is several meters",
         "NAV_LAND is not accepted without one",
         "It replaces the airspeed sensor"
       ],

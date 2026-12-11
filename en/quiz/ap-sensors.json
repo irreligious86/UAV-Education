@@ -1,4 +1,5 @@
 {
+ "source_hash": "c195c600a5cc",
  "module": "ap-sensors",
  "pass": 80,
  "questions": [
@@ -90,7 +91,7 @@
     "The sum of the voltages of monitors 2, 3 and 4"
    ],
    "answer": 2,
-   "explain": "A mask of 0 means \"all monitors with a number higher than mine\": 2, 3 and 4. The currents are added (the avionics has no current) and the voltages are averaged, so the average with the 3S comes out low, and with voltage thresholds on the sum arming is refused with `PreArm: Battery 1 low voltage failsafe`. The mask has to be 6."
+   "explain": "A mask of 0 means \"all monitors with a number higher than mine\": 2, 3 and 4. The currents are added (the avionics monitor has no current) and the voltages are averaged, so the average with the 3S comes out low, and with voltage thresholds on the sum arming is refused with `PreArm: Battery 1 low voltage failsafe`. The mask has to be 6."
   },
   {
    "q": "`BATT_LOW_VOLT = 21.6`, `BATT_LOW_MAH = 5000`, `BATT_CAPACITY = 20000`, `BATT_LOW_TIMER = 0`, `BATT_FS_LOW_ACT = 2`. While armed, the voltage stays at 20.9 V for a minute, and 9000 mAh are consumed. What does the firmware do?",
@@ -106,7 +107,7 @@
   {
    "q": "A plane was powered up in wind with no cap on the tube, `ARSPD_SKIP_CAL = 0`. What happens to the readings?",
    "options": [
-    "The firmware rejects the zero calibration and refuses to arm until a manual calibration under a cap",
+    "The firmware rejects the zero calibration and refuses to arm until a manual calibration with the cap on",
     "The zero is saved with the wind pressure in it, and the airspeed reads low in flight",
     "The zero does not change: it is kept in `ARSPD_OFFSET` from the previous power-up",
     "The airspeed comes out high by the amount of the wind"

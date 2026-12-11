@@ -90,7 +90,8 @@ Order (one per hour; a lesson that already has an image is skipped):
 22. `ops-pilot-training` — done 10 Dec, waiting for approval
 23. `bf-intro` — done 11 Dec, waiting for approval
 24. `bf-setup-scratch` — done 11 Dec, waiting for approval
-25. then the rest of foundation, electronics, design and the airframe lessons in the stage 2 order
+25. `bf-cli` — done 11 Dec, waiting for approval
+26. then the rest of foundation, electronics, design and the airframe lessons in the stage 2 order
 
 Shapes stay generic: no brand names, logos or recognisable commercial products.
 

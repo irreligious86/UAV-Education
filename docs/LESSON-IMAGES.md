@@ -85,6 +85,7 @@ Course renders (`kind: render`, CC BY-NC-SA 4.0, source = the scene file in `too
 | ops-pilot-training | simulator practice: radio cabled to a laptop with a gate course, goggles | `ops-pilot-training.js` |
 | bf-intro | the FC and ESC stack on USB, a 5" quad behind | `bf-intro.js` |
 | bf-setup-scratch | first power-up: props off, smoke stopper, USB | `bf-setup-scratch.js` |
+| bf-cli | a terminal on a laptop, the FC on USB, a pinout card | `bf-cli.js` |
 
 ## Making a render (no photograph, no network)
 

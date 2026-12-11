@@ -6,6 +6,14 @@ readingTime: 45 мин
 firmware: Betaflight 2025.12 (сверено с 2025.12.5)
 status: published
 added: 2026-03-23
+image:
+  src: bf-cli.webp
+  kind: render
+  alt: "CLI: открытый ноутбук, на экране терминал — строки команд, приглашение и курсор; кабель USB-C к полётному контроллеру с площадками под пайку и штыревым разъёмом; рядом карточка с распиновкой"
+  caption: "CLI: терминал, плата на USB и распиновка под рукой"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/bf-cli.js
 tags:
   - CLI
   - resource

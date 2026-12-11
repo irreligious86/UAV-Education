@@ -1,4 +1,5 @@
 {
+ "source_hash": "922264d52c0e",
  "module": "ap-payload",
  "pass": 80,
  "questions": [
@@ -8,7 +9,7 @@
     "Arming is refused: a relay with function 1 cannot be used for a camera",
     "The pin does not change, but `CAM` records are logged for every \"picture\"",
     "The camera shoots normally: the relay driver takes the first configured relay",
-    "The pin toggles, but the `CAM` log is not written without shutter feedback"
+    "The pin toggles, but the `CAM` log is not written without feedback"
    ],
    "answer": 1,
    "explain": "`AP_Camera_Relay` calls `AP_Relay::set(FUNCTION::CAMERA, …)`, which looks for a relay with function 4. With function 1 no pin changes, yet `take_picture()` counts the trigger as done and writes `CAM`. There is no pre-arm check for this."
@@ -19,16 +20,16 @@
     "Only `TRIG`, and the time is the moment of the trigger command",
     "`TRIG` and `CAM`, and the `CAM` time is the moment the shutter fires",
     "Only `CAM`, and the time is the moment of the trigger command",
-    "None: without shutter feedback pictures are not logged at all"
+    "None: without feedback pictures are not logged"
    ],
    "answer": 2,
-   "explain": "`log_picture()`: without a pin, `Write_Camera()` is written at the moment of the trigger; `TRIG` is written only when the pin is set, and `CAM` is then written on the edge at the pin."
+   "explain": "`log_picture()`: without a pin, `Write_Camera()` logs at the moment of the trigger; `TRIG` is written only when the pin is set, and `CAM` is then written on the edge at the pin."
   },
   {
    "q": "`CAM1_TRIGG_DIST = 24`, `CAM1_INTRVAL_MIN = 1.5`, ground speed 18 m/s. What is the spacing between pictures?",
    "options": [
     "24 m: the vehicle slows down to 16 m/s by itself",
-    "48 m: every second trigger is skipped by the driver",
+    "48 m: every second trigger is skipped",
     "24 m: the interval limits only a manual trigger",
     "27 m: the trigger waits 1.5 s, the vehicle does not slow down"
    ],
@@ -52,7 +53,7 @@
     "1, Servo, so that the flight controller adds its stabilization",
     "7, BrushlessPWM: the flight controller sets the angle and does not subtract the tilt",
     "8, Siyi: it is the general type for gimbals with a controller",
-    "6, MAVLink: PWM gimbals are polled over MAVLink by the firmware"
+    "6, MAVLink: PWM gimbals are polled over MAVLink"
    ],
    "answer": 1,
    "explain": "Type 7 creates `AP_Mount_Servo` with `requires_stabilization = false`. Type 1 would subtract the vehicle attitude on top of the gimbal's own stabilization, doubling the compensation."
@@ -102,7 +103,7 @@
    "explain": "DO commands between two navigation commands start together with the second one (RTL here) and execute while it is running. `DO_GRIPPER` runs at once and the picture after the 2 s delay, but by then the vehicle is already flying home; if RTL completes earlier, the remainder is discarded. That is why the module puts `NAV_LOITER_TIME` after the DO commands."
   },
   {
-   "q": "The transmitter was turned on while the `RC7_OPTION = 19` switch was in the low position, and the payload was already hung. What does Copter 4.7.2 do?",
+   "q": "The transmitter was turned on while the `RC7_OPTION = 19` switch was in the low position, and the payload was already attached. What does Copter 4.7.2 do?",
    "options": [
     "Nothing: the position on the first frame is only stored",
     "It opens the gripper on the first receiver frame",

@@ -1,4 +1,5 @@
 {
+ "source_hash": "816e7bdee0a2",
  "module": "ap-outputs",
  "pass": 80,
  "questions": [
@@ -22,7 +23,7 @@
     "The servo output is disabled and arming is refused"
    ],
    "answer": 2,
-   "explain": "`set_freq` applies the motor rate to the whole group and limits it to 400 Hz; `set_default_rate` skips the \"fast\" groups. There is no pre-arm failure: that exists only for groups with DShot and a strip. An analog servo at 400 Hz overheats."
+   "explain": "`set_freq` applies the motor rate to the whole group and limits it to 400 Hz; `set_default_rate` skips the \"fast\" groups. There is no pre-arm failure: that exists only for groups with DShot and an LED strip. An analog servo at 400 Hz overheats."
   },
   {
    "q": "An output with an \"angle\" function (full travel 4500): `SERVOn_MIN = 1000`, `SERVOn_MAX = 2000`, `SERVOn_TRIM = 1400`, `REVERSED = 0`. The input is +3000. What pulse does the firmware output?",
