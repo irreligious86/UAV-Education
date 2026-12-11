@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-11T10:28:03+00:00",
- "head": "3dfe9926",
+ "generated_at": "2026-12-11T10:29:21+00:00",
+ "head": "c527c806",
  "totals": {
   "day": "2026-12-11",
   "date": "2026-12-11T23:59:59Z",
-  "commits": 38,
+  "commits": 39,
   "modules_added": 0,
   "modules_touched": 1,
   "content_lines_added": 8,
@@ -15,7 +15,7 @@
   "modules_total": 176,
   "words_total": 760409,
   "diagrams_total": 383,
-  "commits_total": 227,
+  "commits_total": 228,
   "fc_errors_total": 2,
   "fc_imprecise_total": 0,
   "fc_nits_total": 0
@@ -114,7 +114,7 @@
   {
    "day": "2026-12-11",
    "date": "2026-12-11T23:59:59Z",
-   "commits": 38,
+   "commits": 39,
    "modules_added": 0,
    "modules_touched": 1,
    "content_lines_added": 8,
@@ -1640,7 +1640,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-ekf",
     "ap-intro",
@@ -5055,7 +5055,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "foundation",
    "modules": [
     "ctl-signals",
     "ops-pilot-training"
@@ -6212,6 +6212,27 @@
    "content_lines_added": 0,
    "content_lines_removed": 0,
    "i18n_files": 2,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "i18n"
+  },
+  {
+   "sha": "c527c806",
+   "date": "2026-12-11T10:28:03+00:00",
+   "day": "2026-12-11",
+   "subject": "Ukrainian re-check of old quizzes and banks, batch 6 (26): untranslated ros2-nav questions and aero-wing tasks, stale ap-heavy flight-time solution, px4-architecture, px4-intro; every string read",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 12,
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
