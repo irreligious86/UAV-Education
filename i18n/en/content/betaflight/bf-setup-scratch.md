@@ -6,6 +6,14 @@ readingTime: 55 min
 firmware: Betaflight 2025.12 (checked against 2025.12.5); the SITL lab was captured on 4.5.x (the 4.5-maintenance branch, 7dcc851; version.h 4.5.6, the latest release is 4.5.5)
 status: published
 added: 2026-11-10
+image:
+  src: bf-setup-scratch.webp
+  kind: render
+  alt: "First power-up on the bench: a 5-inch quad with no props — bare motor shafts, the props laid to one side; the pack connected through a smoke stopper with a bulb; a USB cable runs to the flight controller"
+  caption: "First power-up: props off, power through a smoke stopper, a cable to the configurator"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/bf-setup-scratch.js
 tags:
   - Betaflight
   - setup
@@ -30,7 +38,7 @@ next:
   - bf-filters
   - bf-blackbox
 source: content/betaflight/bf-setup-scratch.md
-source_hash: 0fb6922f85b7
+source_hash: 86f982b4f108
 ---
 
 ## summary

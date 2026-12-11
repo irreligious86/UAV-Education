@@ -1,4 +1,5 @@
 {
+  "source_hash": "0578548fd988",
   "module": "px4-camera-gimbal",
   "tasks": [
     {

@@ -1,4 +1,5 @@
 {
+  "source_hash": "ecae0c96875b",
   "module": "inav-led-pinio-beeper",
   "tasks": [
     {

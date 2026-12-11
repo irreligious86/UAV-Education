@@ -6,6 +6,14 @@ readingTime: 55 хв
 firmware: Betaflight 2025.12 (звірено з 2025.12.5); SITL-лабораторну знято на 4.5.x (гілка 4.5-maintenance, 7dcc851; version.h 4.5.6, останній випуск 4.5.5)
 status: published
 added: 2026-11-10
+image:
+  src: bf-setup-scratch.webp
+  kind: render
+  alt: "Перше ввімкнення на столі: 5-дюймовий квадрокоптер без пропелерів — голі вали моторів, пропелери відкладено вбік; акумулятор під’єднано через smoke stopper із лампою; до польотного контролера йде кабель USB"
+  caption: "Перше ввімкнення: пропелери зняті, живлення через smoke stopper, кабель до конфігуратора"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/render3d/scenes/bf-setup-scratch.js
 tags:
   - Betaflight
   - налаштування
@@ -30,7 +38,7 @@ next:
   - bf-filters
   - bf-blackbox
 source: content/betaflight/bf-setup-scratch.md
-source_hash: 0fb6922f85b7
+source_hash: 86f982b4f108
 ---
 
 ## summary

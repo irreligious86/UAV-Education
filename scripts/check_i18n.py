@@ -12,6 +12,7 @@ Errors:
   - a translated module: no source_hash, different section set, different diagram/widget directives,
     different number of fenced code blocks
   - a translated quiz bank: different number of questions/options or a different correct answer index
+    (banks also carry a top-level "source_hash" of their source; a changed source shows as stale, not as an error)
   - a translated task bank: different ids, params, answer formulas, units or tolerances
   - a translated file with no source file
 """
@@ -87,6 +88,15 @@ def check_module(t: Path, src: Path, errors: list[str]) -> str:
     if state == "ok" and len(FENCE.findall(tb)) != len(FENCE.findall(sb)):
         errors.append(f"{rel}: number of code fences differs from the source")
     return state
+
+
+def bank_state(t: Path, src: Path) -> str:
+    """'ok' when a translated quiz/task bank carries the hash of its current source, 'stale' when the
+    source changed since, 'unhashed' when it carries none (made before banks were hashed, 11 Dec 2026)."""
+    h = json.loads(t.read_text(encoding="utf-8")).get("source_hash")
+    if not h:
+        return "unhashed"
+    return "ok" if h == i18n.source_hash(src.read_text(encoding="utf-8")) else "stale"
 
 
 def check_quiz(t: Path, src: Path, errors: list[str]) -> None:
@@ -168,6 +178,7 @@ def main() -> int:
             t = i18n.own_translated_path(src, l["code"])
             if t.is_file():
                 mods[check_module(t, src, errors)] += 1
+        banks = {"ok": 0, "stale": 0, "unhashed": 0}
         for t in sorted((base / "content").rglob("*")) if (base / "content").is_dir() else []:
             if t.is_file():
                 src = ROOT / t.relative_to(base)
@@ -175,12 +186,17 @@ def main() -> int:
                     errors.append(f"{t.relative_to(ROOT)}: no source file {src.relative_to(ROOT)}")
                 elif t.parent.name == "quiz":
                     check_quiz(t, src, errors)
+                    banks[bank_state(t, src)] += 1
                 elif t.parent.name == "tasks":
                     check_tasks(t, src, errors)
+                    banks[bank_state(t, src)] += 1
         nq = len(list((base / "content" / "quiz").glob("*.json"))) if (base / "content" / "quiz").is_dir() else 0
         nt = len(list((base / "content" / "tasks").glob("*.json"))) if (base / "content" / "tasks").is_dir() else 0
         parts.append(f"modules {mods['ok']}/{n_src}" + (f" (+{mods['stale']} stale)" if mods["stale"] else ""))
         parts.append(f"quizzes {nq}, task banks {nt}")
+        parts.append(f"banks current {banks['ok']}/{nq + nt}"
+                     + (f" (+{banks['stale']} stale)" if banks["stale"] else "")
+                     + (f" (+{banks['unhashed']} unhashed)" if banks["unhashed"] else ""))
         report.append(f"  {l['code']}: " + ", ".join(parts))
     for e in errors:
         print(f"::error::{e}")
