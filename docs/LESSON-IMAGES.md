@@ -88,6 +88,12 @@ Course renders (`kind: render`, CC BY-NC-SA 4.0, source = the scene file in `too
 | bf-cli | a terminal on a laptop, the FC on USB, a pinout card | `bf-cli.js` |
 | bf-ports | an FC wired to a receiver, a GPS puck and a VTX | `bf-ports.js` |
 
+Generated on Alex's PC (`kind: render`, same licence, source = the prompt record in `tools/img/genai/`):
+
+| Lesson | Picture | Record |
+|---|---|---|
+| ops-applications | an industrial hexacopter with a gimbal camera | `ops-applications.json` |
+
 ## Making a render (no photograph, no network)
 
 1. `cd tools/img/render3d && npm install` once (three.js; `node_modules/` is ignored).
@@ -101,6 +107,23 @@ Course renders (`kind: render`, CC BY-NC-SA 4.0, source = the scene file in `too
    `three/addons/`), small parts, and `env` in the scene's return value for a room reflection map on metal.
 4. Front matter as for a photograph, with `kind: render`, `license: CC BY-NC-SA 4.0` and `source_url` at the scene
    file on GitHub; check the header in a dark and a light theme.
+
+## Generated on Alex's PC (Alex, 2026-12-12)
+
+To save Claude's usage, atmospheric and object pictures are drawn by a local model on Alex's PC; Claude writes the
+task and reviews the result. Technical pictures where geometry carries the lesson (ports, soldering, wiring) stay
+three.js renders.
+
+1. Setup lives outside the repository in `D:\uav-imggen` (ComfyUI in its own venv, FLUX.1-schnell fp8 —
+   Apache 2.0, so the output may be published; `start.ps1` / `stop.ps1`). `worker.py` takes `tasks\<lesson>.json`
+   (`prompt`, `width` 1344, `height` 768, `variants` 6, `seed`), renders the variants one by one with a pause and
+   writes `out\<lesson>\v1..v6.png` and a contact sheet `sheet.jpg`.
+2. The step reviews `sheet.jpg`, then the candidate at full size. Reject: a wrong number of arms or propellers,
+   asymmetric or floating parts, any lettering, logos or a recognisable commercial product. A rejected task is
+   re-queued with a changed prompt or seed.
+3. The picked PNG is copied to `Documents\uav-img-tmp` (the folder linked to the session), staged, and run through
+   `make_hero_mask.py --crop 0.42` (no silhouette pass is needed). The prompt, seed and choice are recorded in
+   `tools/img/genai/<lesson>.json`, which the front matter's `source_url` points to.
 
 ## Rules for adding more
 

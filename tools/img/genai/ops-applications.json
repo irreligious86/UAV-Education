@@ -1,0 +1,10 @@
+{
+  "lesson": "ops-applications",
+  "model": "FLUX.1-schnell fp8 (Apache 2.0), ComfyUI, 4 steps, euler/simple, cfg 1",
+  "size": [1344, 768],
+  "seed": 4103,
+  "style_prefix": "Grayscale studio product render, single subject centred, isolated on a pure black background, soft key light and subtle rim light, clean technical illustration, high detail, no text, no logos, no watermark.",
+  "prompt": "A professional industrial hexacopter drone hovering, three-quarter view from slightly above. Exactly six straight carbon arms, each ending in one brushless motor with one two-blade propeller. Compact central body, landing skids, a stabilised gimbal camera under the nose and a small rectangular payload box. Realistic engineering proportions, matte materials.",
+  "picked": "v4 of 6 (v3, v6 rejected: lettering on the body, five propellers)",
+  "mask": "make_hero_mask.py --crop 0.42"
+}

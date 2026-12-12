@@ -6,6 +6,14 @@ readingTime: 45 min
 firmware: ArduCopter 4.7 (AC_Sprayer, ZigZag; checked against 4.7.3) · Skybrush fork of ArduCopter · any firmware
 status: published
 added: 2026-11-22
+image:
+  src: ops-applications.webp
+  kind: render
+  alt: "An industrial hexacopter in hover: six arms with motors and two-blade propellers, a compact body, landing legs and a stabilised camera gimbal under the nose"
+  caption: "A working platform for the applied segments: airframe, gimbal and payload"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/ops-applications.json
 tags:
   - agriculture
   - inspection
@@ -23,7 +31,7 @@ related:
 next:
   - des-sizing
 source: content/foundation/ops-applications.md
-source_hash: 45d209c8154a
+source_hash: 06e13063c18e
 ---
 
 ## summary

@@ -6,6 +6,14 @@ readingTime: 45 мин
 firmware: ArduCopter 4.7 (AC_Sprayer, ZigZag; сверено с 4.7.3) · Skybrush-форк ArduCopter · любая прошивка
 status: published
 added: 2026-11-22
+image:
+  src: ops-applications.webp
+  kind: render
+  alt: "Промышленный гексакоптер в зависании: шесть лучей с моторами и двухлопастными винтами, компактный корпус, посадочные опоры и стабилизированный подвес с камерой под носом"
+  caption: "Рабочий аппарат прикладного сегмента: платформа, подвес и полезная нагрузка"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/ops-applications.json
 tags:
   - агро
   - инспекция
