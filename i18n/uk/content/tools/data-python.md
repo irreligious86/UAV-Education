@@ -32,14 +32,14 @@ pip install pandas numpy scipy matplotlib pymavlink
 ```
 `blackbox_decode` — з репозиторію betaflight/blackbox-tools (збирається `make`), перетворює `.BFL` на CSV з одним рядком на записаний кадр.
 
-Версії на листопад 2026 (перевірено `pip index versions`; pandas, numpy, scipy і pymavlink ще й установленням у чистий venv під Python 3.13, matplotlib — лише за індексом): pandas 3.1.1, numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2, pymavlink 2.4.50. Став усе в окреме віртуальне оточення (virtual environment, venv) і записуй версії в `requirements.txt` (`pip freeze > requirements.txt`): скрипт аналізу — такий самий вимірювальний інструмент, як стенд, і за пів року він має давати ті самі числа на тому самому лозі.
+Версії на листопад 2026 (перевірено `pip index versions`; pandas, numpy, scipy і pymavlink ще й встановленням у чистий venv під Python 3.13, matplotlib — лише за індексом): pandas 3.1.1, numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2, pymavlink 2.4.50. Став усе в окреме віртуальне оточення (virtual environment, venv) і записуй версії в `requirements.txt` (`pip freeze > requirements.txt`): скрипт аналізу — такий самий вимірювальний інструмент, як стенд, і за пів року він має давати ті самі числа на тому самому лозі.
 
 Головне, що змінилося для старих скриптів, — pandas 3.0. Перше: Copy-on-Write увімкнено завжди. Ланцюжок `df["gyroADC[0]"][маска] = 99` більше нічого не змінює у вихідній таблиці (pandas видає `ChainedAssignmentError` як попередження), правильно — одним кроком через `df.loc[маска, "gyroADC[0]"] = 99`. Друге: текстові колонки типово отримують тип `str` (StringDtype), а не `object`. Для числових полів логу це непомітно, але код, що перевіряв `dtype == object`, щоб знайти текст, ламається. Обидва ефекти показано в кроці 4 практики на реальному виводі pandas 3.1.1.
 
 | Що | Де / як | Версія, перевірено | Пастка |
 |---|---|---|---|
 | `pd.read_csv(path, skipinitialspace=True)` | CSV з `blackbox_decode` | pandas 3.1.1 | роздільник `", "`: без `skipinitialspace` імена колонок починаються з пробілу |
-| `df.loc[mask, col] = v` | будь-яка правка таблиці | pandas ≥ 3.0 | ланцюжок `df[col][mask] = v` не працює (Copy-on-Write) |
+| `df.loc[mask, col] = v` | будь-яке редагування таблиці | pandas ≥ 3.0 | ланцюжок `df[col][mask] = v` не працює (Copy-on-Write) |
 | `pd.merge_asof(a, b, on="t", direction="nearest", tolerance=…)` | склеювання повідомлень з різною частотою | pandas 3.1.1 | обидві таблиці відсортовано за `t`; без `tolerance` склеїть і через діру в лозі |
 | `mavutil.mavlink_connection("x.bin")` + `recv_match(type=[...])` | читання DataFlash | pymavlink 2.4.50 | читати всі потрібні типи за один прохід, а не по проходу на тип |
 | `msg.to_dict()` | повідомлення → рядок таблиці | pymavlink 2.4.50 | поля-масиви `ISBD.x/y/z` приходять як `array('h')` |

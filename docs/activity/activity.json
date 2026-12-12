@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-12T07:23:05+00:00",
- "head": "2ec48d74",
+ "generated_at": "2026-12-12T09:04:31+00:00",
+ "head": "eb3dcf01",
  "totals": {
   "day": "2026-12-12",
   "date": "2026-12-12T23:59:59Z",
-  "commits": 3,
+  "commits": 4,
   "modules_added": 0,
   "modules_touched": 2,
   "content_lines_added": 16,
@@ -15,7 +15,7 @@
   "modules_total": 176,
   "words_total": 760807,
   "diagrams_total": 383,
-  "commits_total": 257,
+  "commits_total": 258,
   "fc_errors_total": 2,
   "fc_imprecise_total": 0,
   "fc_nits_total": 0
@@ -129,7 +129,7 @@
   {
    "day": "2026-12-12",
    "date": "2026-12-12T23:59:59Z",
-   "commits": 3,
+   "commits": 4,
    "modules_added": 0,
    "modules_touched": 2,
    "content_lines_added": 16,
@@ -1746,7 +1746,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-ekf",
     "ap-intro",
@@ -5072,7 +5072,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "foundation",
    "modules": [
     "el-dronecan",
     "ops-field"
@@ -5161,7 +5161,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "foundation",
    "modules": [
     "ctl-signals",
     "ops-pilot-training"
@@ -6969,6 +6969,27 @@
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "fix"
+  },
+  {
+   "sha": "eb3dcf01",
+   "date": "2026-12-12T07:23:05+00:00",
+   "day": "2026-12-12",
+   "subject": "Graphic plan: ops-case-studies approved",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "infra"
   }
  ]
 }

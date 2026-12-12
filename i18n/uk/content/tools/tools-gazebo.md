@@ -34,10 +34,10 @@ SITL без зовнішнього симулятора рахує фізику 
 ### Як автопілот говорить зі світом
 - **ArduPilot**: плагін `ardupilot_gazebo` (система `ArduPilotPlugin` у моделі). Gazebo рахує фізику й датчики, плагін надсилає стан у SITL і отримує від нього команди моторам/сервам; обмін — JSON по UDP, у режимі lockstep (симуляція чекає на автопілот, час узгоджено). Запуск: в одному терміналі `gz sim -v4 -r iris_runway.sdf`, в іншому `sim_vehicle.py -v ArduCopter -f gazebo-iris --model JSON --map --console`. Зв'язок із Gazebo дає модель `JSON` (`--model JSON`), а фрейм `gazebo-iris` лише підвантажує параметри Iris (`default_params/gazebo-iris.parm`).
 - **PX4**: Gazebo вбудовано в збирання SITL: `make px4_sitl gz_x500`; варіанти моделей із датчиками (наприклад `gz_x500_depth`, `gz_x500_mono_cam`) і літаки/VTOL; світ обирають змінною `PX4_GZ_WORLD`.
-- Змінні оточення: `GZ_SIM_SYSTEM_PLUGIN_PATH` — де шукати плагіни (збирання `ardupilot_gazebo`), `GZ_SIM_RESOURCE_PATH` — моделі й світи.
+- Змінні середовища: `GZ_SIM_SYSTEM_PLUGIN_PATH` — де шукати плагіни (збирання `ardupilot_gazebo`), `GZ_SIM_RESOURCE_PATH` — моделі й світи.
 
 ### Світ на SDF
-Світ — XML-файл SDF: фізика (крок, наприклад 1 мс), освітлення, земля, моделі. Модель — ланки (`link`) з геометрією зіткнень (`collision`) і видимою (`visual`), масою та інерцією, суглоби (`joint`), датчики (`sensor`) і системи-плагіни. Перешкода — статична модель:
+Світ — XML-файл SDF: фізика (крок, наприклад 1 мс), освітлення, земля, моделі. Модель — ланки (`link`) з геометрією зіткнень (`collision`) і видимою (`visual`), масою та інерцією, шарніри (`joint`), датчики (`sensor`) і системи-плагіни. Перешкода — статична модель:
 ```xml
 <model name="pole">
   <static>true</static>

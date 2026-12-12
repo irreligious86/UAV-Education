@@ -113,7 +113,8 @@ Generated on Alex's PC (`kind: render`, same licence, source = the prompt record
 
 To save Claude's usage, atmospheric and object pictures are drawn by a local model on Alex's PC; Claude writes the
 task and reviews the result. Technical pictures where geometry carries the lesson (ports, soldering, wiring) stay
-three.js renders.
+three.js renders. Circuit boards too: FLUX covers every PCB in fake silkscreen lettering, and asking for "no text"
+makes it worse (f-esc-firmware, 12 Dec: 12 variants, all rejected).
 
 1. Setup lives outside the repository in `D:\uav-imggen` (ComfyUI in its own venv, FLUX.1-schnell fp8 —
    Apache 2.0, so the output may be published; `start.ps1` / `stop.ps1`). `worker.py` takes `tasks\<lesson>.json`
