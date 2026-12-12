@@ -93,7 +93,7 @@ Order (one per hour; a lesson that already has an image is skipped):
 25. `bf-cli` — done, approved by Alex 11 Dec
 26. `bf-ports` — done 11 Dec, waiting for approval
 27. `ops-applications` — done 12 Dec, approved by Alex 12 Dec, first picture from the local GPU (FLUX.1-schnell, see `docs/LESSON-IMAGES.md` § "Generated on Alex's PC"), waiting for approval
-28. `ops-case-studies` — done 12 Dec (local GPU, round 2 of 2), waiting for approval
+28. `ops-case-studies` — done 12 Dec (local GPU, round 2 of 2), approved by Alex 12 Dec
 29. then the rest of foundation, electronics, design and the airframe lessons in the stage 2 order
 
 Shapes stay generic: no brand names, logos or recognisable commercial products.
