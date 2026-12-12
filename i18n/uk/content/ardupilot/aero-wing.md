@@ -6,6 +6,14 @@ readingTime: 40 хв
 firmware: ArduPlane 4.7 (звірено з 4.7.3) · INAV 9.1.0
 status: published
 added: 2026-11-08
+image:
+  src: aero-wing.webp
+  kind: render
+  alt: "Безпілотний літак, вигляд спереду: пряме крило великого видовження з елеронами й законцівками, невеликий стабілізатор і дволопатевий тягнучий гвинт"
+  caption: "Крило створює підйомну силу, стабілізатор тримає його на потрібному куті атаки"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/aero-wing.json
 tags:
   - крило
   - звалювання
@@ -20,7 +28,7 @@ related:
 next:
   - ap-heavy
 source: content/ardupilot/aero-wing.md
-source_hash: c91a51118e81
+source_hash: 86ee77551db1
 ---
 
 ## summary

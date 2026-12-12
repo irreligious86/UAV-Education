@@ -94,6 +94,7 @@ Generated on Alex's PC (`kind: render`, same licence, source = the prompt record
 |---|---|---|
 | ops-applications | an industrial hexacopter with a gimbal camera | `ops-applications.json` |
 | ops-case-studies | a crashed quad, a lost propeller, the battery thrown out | `ops-case-studies.json` |
+| aero-wing | an unmanned airplane, straight wing, tailplane, tractor prop | `aero-wing.json` |
 
 ## Making a render (no photograph, no network)
 

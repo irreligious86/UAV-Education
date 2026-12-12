@@ -1,0 +1,10 @@
+{
+  "lesson": "aero-wing",
+  "model": "FLUX.1-schnell fp8 (Apache 2.0), ComfyUI, 4 steps, euler/simple, cfg 1",
+  "size": [1344, 768],
+  "seed": 8105,
+  "style_prefix": "Grayscale studio product render, single subject centred, isolated on a pure black background, soft key light and subtle rim light, clean technical illustration, high detail, no text, no logos, no watermark.",
+  "prompt": "A tailless flying wing unmanned aircraft in level flight, three-quarter view from above and slightly behind. Swept foam wing about one metre wide with small vertical winglets at both tips, two elevon control surfaces on the trailing edge, a smooth central pod, and exactly one two-blade pusher propeller at the rear centre. Plain unpainted foam, no stickers.",
+  "picked": "v6 of 6: the model ignored 'tailless' and 'pusher' and drew conventional tractor airframes; v6 (straight wing with ailerons, small tailplane, two-blade tractor prop) is clean and fits the lesson, which covers wing aerodynamics in general. Rejected: tail-less but distorted (v1, v4), odd booms and pods (v3, v5).",
+  "mask": "make_hero_mask.py --crop 0.42"
+}
