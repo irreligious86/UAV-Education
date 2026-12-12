@@ -1,0 +1,10 @@
+{
+  "lesson": "ops-case-studies",
+  "model": "FLUX.1-schnell fp8 (Apache 2.0), ComfyUI, 4 steps, euler/simple, cfg 1",
+  "size": [1344, 768],
+  "seed": 6304,
+  "style_prefix": "Grayscale studio product render, single subject centred, isolated on a pure black background, soft key light and subtle rim light, clean technical illustration, high detail, no text, no logos, no watermark.",
+  "prompt": "A crashed small quadcopter lying tilted on the floor, three-quarter view from above. Simple X-shaped carbon fibre frame with four arms and four motors. Three motors carry one intact two-blade propeller each; the fourth arm is cracked and bent down and its motor has no propeller, the broken propeller pieces lie beside it. A flat battery pack has slipped half out of its strap. Plain unmarked parts, documentary evidence photo mood.",
+  "picked": "round 2, v5 of 8. Round 1 (6 variants, a more detailed prompt) rejected: two propellers on one motor, lettering, white background. Round 2 rejected: extra arms (v1, v4), a recognisable consumer-drone shell with a logo (v6, v8), a screen on the battery (v2).",
+  "mask": "make_hero_mask.py --crop 0.42"
+}

@@ -6,6 +6,14 @@ readingTime: 40 хв
 firmware: будь-яка прошивка
 status: published
 added: 2026-11-08
+image:
+  src: ops-case-studies.webp
+  kind: render
+  alt: "Квадрокоптер після аварії, вигляд згори: на одному з чотирьох променів мотор лишився без гвинта, другий гвинт зірвано, акумулятор випав із ремінця й лежить поруч"
+  caption: "Розбір аварії починається з того, що лишилося на землі"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/ops-case-studies.json
 tags:
   - аварії
   - розслідування
@@ -19,7 +27,7 @@ related:
 next:
   - diag-troubleshooting
 source: content/foundation/ops-case-studies.md
-source_hash: db1df63a6b8e
+source_hash: 570db3a52e27
 ---
 
 ## summary

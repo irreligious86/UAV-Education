@@ -6,6 +6,14 @@ readingTime: 40 min
 firmware: any firmware
 status: published
 added: 2026-11-08
+image:
+  src: ops-case-studies.webp
+  kind: render
+  alt: "A quadcopter after a crash, seen from above: one of the four motors has lost its propeller, another propeller is torn loose, and the battery has slipped out of its strap and lies beside the frame"
+  caption: "A crash investigation starts with what is left on the ground"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/ops-case-studies.json
 tags:
   - accidents
   - investigation
@@ -19,7 +27,7 @@ related:
 next:
   - diag-troubleshooting
 source: content/foundation/ops-case-studies.md
-source_hash: db1df63a6b8e
+source_hash: 570db3a52e27
 ---
 
 ## summary
