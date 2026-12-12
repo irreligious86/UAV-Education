@@ -92,7 +92,7 @@ Order (one per hour; a lesson that already has an image is skipped):
 24. `bf-setup-scratch` — done, approved by Alex 11 Dec
 25. `bf-cli` — done, approved by Alex 11 Dec
 26. `bf-ports` — done 11 Dec, waiting for approval
-27. `ops-applications` — done 12 Dec, approved by Alex 12 Dec, first picture from the local GPU (FLUX.1-schnell, see `docs/LESSON-IMAGES.md` § "Generated on Alex's PC"), waiting for approval
+27. `ops-applications` — done 12 Dec, approved by Alex 12 Dec, first picture from the local GPU (FLUX.1-schnell, see `docs/LESSON-IMAGES.md` § "Generated on Alex's PC")
 28. `ops-case-studies` — done 12 Dec (local GPU, round 2 of 2), approved by Alex 12 Dec
 29. `f-esc-firmware` — the GPU failed twice (lettering on the board): back to a three.js render
 30. `aero-wing` — done 12 Dec on the GPU (a conventional airplane; FLUX would not draw a tailless pusher wing), waiting for approval

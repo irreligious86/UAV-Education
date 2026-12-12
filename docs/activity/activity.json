@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-12T21:05:18+00:00",
- "head": "3dc20ef0",
+ "generated_at": "2026-12-12T22:01:59+00:00",
+ "head": "db2ad3fa",
  "totals": {
   "day": "2026-12-12",
   "date": "2026-12-12T23:59:59Z",
-  "commits": 7,
+  "commits": 8,
   "modules_added": 0,
   "modules_touched": 3,
   "content_lines_added": 24,
@@ -15,7 +15,7 @@
   "modules_total": 176,
   "words_total": 760877,
   "diagrams_total": 383,
-  "commits_total": 261,
+  "commits_total": 262,
   "fc_errors_total": 2,
   "fc_imprecise_total": 0,
   "fc_nits_total": 0
@@ -129,7 +129,7 @@
   {
    "day": "2026-12-12",
    "date": "2026-12-12T23:59:59Z",
-   "commits": 7,
+   "commits": 8,
    "modules_added": 0,
    "modules_touched": 3,
    "content_lines_added": 24,
@@ -1746,7 +1746,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "ardupilot",
    "modules": [
     "ap-ekf",
     "ap-intro",
@@ -5072,7 +5072,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "electronics",
    "modules": [
     "el-dronecan",
     "ops-field"
@@ -5161,7 +5161,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "tools",
    "modules": [
     "ctl-signals",
     "ops-pilot-training"
@@ -7044,6 +7044,27 @@
    "content_lines_added": 0,
    "content_lines_removed": 0,
    "i18n_files": 5,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "i18n"
+  },
+  {
+   "sha": "db2ad3fa",
+   "date": "2026-12-12T21:05:18+00:00",
+   "day": "2026-12-12",
+   "subject": "uk second reading: four ArduPilot setup lessons — the 26-lesson reading is complete",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 4,
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
