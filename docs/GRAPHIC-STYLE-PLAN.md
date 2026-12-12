@@ -96,7 +96,9 @@ Order (one per hour; a lesson that already has an image is skipped):
 28. `ops-case-studies` — done 12 Dec (local GPU, round 2 of 2), approved by Alex 12 Dec
 29. `f-esc-firmware` — the GPU failed twice (lettering on the board): back to a three.js render
 30. `aero-wing` — done 12 Dec on the GPU (a conventional airplane; FLUX would not draw a tailless pusher wing), waiting for approval
-31. then the rest of foundation, electronics, design and the airframe lessons in the stage 2 order
+31. `ap-heavy` — the GPU cannot draw a coaxial X8 (12 variants: quads); a sprayer quad was clean but would mislead in an X8 lesson: three.js render
+32. `payload-gimbal` — queued on the GPU 12 Dec
+33. then the rest of foundation, electronics, design and the airframe lessons in the stage 2 order
 
 Shapes stay generic: no brand names, logos or recognisable commercial products.
 
