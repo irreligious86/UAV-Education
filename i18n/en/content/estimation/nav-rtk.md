@@ -6,6 +6,14 @@ readingTime: 45 min
 firmware: ArduPilot 4.7 (checked against 4.7.3; the lab was captured on 4.6.3) · PX4 1.18 (parameters checked against v1.18.0)
 status: published
 added: 2026-11-10
+image:
+  src: nav-rtk.webp
+  kind: render
+  alt: "An RTK base station: a surveying tripod with a mushroom GNSS antenna on top and a receiver with a radio antenna on its side"
+  caption: "The base sits on a known point and sends corrections, so the drone gets centimetres instead of metres"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/nav-rtk.json
 tags:
   - RTK
   - RTCM
@@ -22,7 +30,7 @@ related:
 next:
   - per-landing
 source: content/estimation/nav-rtk.md
-source_hash: 6788bdcf1bf6
+source_hash: 00abc1226729
 ---
 
 ## summary

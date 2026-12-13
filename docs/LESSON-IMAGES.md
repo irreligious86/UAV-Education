@@ -95,6 +95,17 @@ Generated on Alex's PC (`kind: render`, same licence, source = the prompt record
 | ops-applications | an industrial hexacopter with a gimbal camera | `ops-applications.json` |
 | ops-case-studies | a crashed quad, a lost propeller, the battery thrown out | `ops-case-studies.json` |
 | aero-wing | an unmanned airplane, straight wing, tailplane, tractor prop | `aero-wing.json` |
+| des-thrust-stand | a motor and prop on a load-cell thrust stand | `des-thrust-stand.json` |
+| est-gnss | a GNSS puck on a carbon mast | `est-gnss.json` |
+| comp-raspberry | a blank black single-board computer | `comp-raspberry.json` |
+| rf-link-budget | a dish and a yagi on a pan bracket | `rf-link-budget.json` |
+| per-depth-avoid | a stereo depth camera | `per-depth-avoid.json` |
+| per-mapping | a straight-wing mapping airplane with a belly camera | `per-mapping.json` |
+| nav-rtk | an RTK base: tripod, geodetic antenna, radio | `nav-rtk.json` |
+| per-fpv-footage | a 5" quad with an action camera on top | `per-fpv-footage.json` |
+| ap-payload | a multirotor lowering a parcel on a winch line | `ap-payload.json` |
+| ap-quadplane | a quadplane: wing, tail, lift props on booms | `ap-quadplane.json` |
+| per-landing | a carbon quad with a downward camera | `per-landing.json` |
 
 ## Making a render (no photograph, no network)
 
@@ -128,6 +139,17 @@ turns most multirotors into DJI-like quads, so a lesson about a specific layout 
 3. The picked PNG is copied to `Documents\uav-img-tmp` (the folder linked to the session), staged, and run through
    `make_hero_mask.py --crop 0.42` (no silhouette pass is needed). The prompt, seed and choice are recorded in
    `tools/img/genai/<lesson>.json`, which the front matter's `source_url` points to.
+
+### On Linux, with Z-Image (Alex, 2026-12-13)
+
+The generator moved to Alex's Linux machine (`/mnt/ai/uav-imggen`, outside the repository). Z-Image Turbo
+(Apache 2.0) replaced FLUX: it draws real materials and, with a prompt that says "blank board, no printing",
+clean circuit boards too (comp-raspberry). It does not keep a black background — it always builds a studio with a
+floor or velvet — so every variant goes through background removal (BiRefNet, `tools/isolate.py` there) before
+the mask. A local vision model (qwen2.5vl:7b) screens all variants: lettering, floor, a DJI look, colour, a non-black
+edge, cut-off subject and the task's own checks (part counts); Claude checks the pick. The local screen misses
+crops and wrong subjects (it passed a manned aircraft with a cockpit), so that last look stays. Records in
+`tools/img/genai/` name the variant, how many of twelve passed and why the pick won.
 
 ## Rules for adding more
 

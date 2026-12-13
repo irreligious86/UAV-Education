@@ -6,6 +6,14 @@ readingTime: 40 хв
 firmware: ArduPilot 4.7 (звірено з 4.7.3) · PX4 1.18 (звірено з v1.18.0) · companion
 status: published
 added: 2026-11-08
+image:
+  src: per-mapping.webp
+  kind: render
+  alt: "Безпілотний літак для аерофотознімання: довге пряме крило, тонкий фюзеляж, тягнучий гвинт і камера, що дивиться вниз"
+  caption: "Літак проходить галсами, камера знімає з перекриттям — із кадрів збирають мапу"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/per-mapping.json
 tags:
   - фотограмметрія
   - GSD
@@ -20,7 +28,7 @@ related:
 next:
   - per-edge-ml
 source: content/companion/per-mapping.md
-source_hash: cdd6c891ef47
+source_hash: e555ed0c6b98
 ---
 
 ## summary

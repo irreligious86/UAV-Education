@@ -6,6 +6,14 @@ readingTime: 50 min
 firmware: ArduPilot 4.7 (checked against 4.7.3; the lab was captured on SITL 4.7.2) · PX4 1.18 (parameters checked against v1.18.0) · u-blox M8/M9/M10/F9
 status: published
 added: 2026-11-08
+image:
+  src: est-gnss.webp
+  kind: render
+  alt: "A drone GNSS module: a round flat antenna housing on a short carbon mast, a cable with a connector on the side"
+  caption: "The GNSS puck sits on a mast, away from the noise of the power stage"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/est-gnss.json
 tags:
   - GNSS
   - GPS
@@ -20,7 +28,7 @@ related:
 next:
   - ap-ekf
 source: content/estimation/est-gnss.md
-source_hash: 7fa3d8ebbb40
+source_hash: f629c0f6792c
 ---
 
 ## summary

@@ -6,6 +6,14 @@ readingTime: 50 хв
 firmware: ArduPilot 4.7 (звірено з 4.7.3; лабораторну знято на SITL 4.7.2) · PX4 1.18 (параметри звірено з v1.18.0) · u-blox M8/M9/M10/F9
 status: published
 added: 2026-11-08
+image:
+  src: est-gnss.webp
+  kind: render
+  alt: "GNSS-модуль дрона: круглий плаский корпус антени на короткій карбоновій стійці, збоку кабель із роз'ємом"
+  caption: "Шайбу GNSS піднято на стійку, подалі від завад силової частини"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/est-gnss.json
 tags:
   - GNSS
   - GPS
@@ -20,7 +28,7 @@ related:
 next:
   - ap-ekf
 source: content/estimation/est-gnss.md
-source_hash: 7fa3d8ebbb40
+source_hash: f629c0f6792c
 ---
 
 ## summary

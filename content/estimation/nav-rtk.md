@@ -6,6 +6,14 @@ readingTime: 45 мин
 firmware: ArduPilot 4.7 (сверено с 4.7.3; лабораторная снята на 4.6.3) · PX4 1.18 (параметры сверены с v1.18.0)
 status: published
 added: 2026-11-10
+image:
+  src: nav-rtk.webp
+  kind: render
+  alt: "Базовая станция RTK: геодезический штатив, на нём грибовидная антенна GNSS, сбоку приёмник с радиоантенной"
+  caption: "База стоит на известной точке и шлёт поправки — дрон получает сантиметры вместо метров"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/nav-rtk.json
 tags:
   - RTK
   - RTCM

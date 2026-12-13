@@ -1,0 +1,13 @@
+{
+  "lesson": "per-mapping",
+  "model": "Z-Image Turbo bf16 (Apache 2.0), ComfyUI, 9 steps, res_multistep/simple, cfg 1, AuraFlow shift 3; background removed with BiRefNet-general (rembg, MIT); variants screened by qwen2.5vl:7b, pick checked by Claude",
+  "size": [
+    1792,
+    1024
+  ],
+  "seed": 38101,
+  "style_prefix": "Black-and-white studio photograph of a single object photographed against black velvet.",
+  "prompt": "A surveying fixed-wing mapping drone in flight, seen from below at a three-quarter angle: long straight wing, slim fuselage, one tractor propeller, and a square window in the belly with a downward-looking camera lens visible inside. Plain unpainted composite. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+  "picked": "v2 of 12 (9 passed the local screen): straight-wing airframe with a belly camera window.",
+  "mask": "make_hero_mask.py --crop 0.42"
+}

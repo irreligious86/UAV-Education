@@ -1,0 +1,13 @@
+{
+  "lesson": "des-thrust-stand",
+  "model": "Z-Image Turbo bf16 (Apache 2.0), ComfyUI, 9 steps, res_multistep/simple, cfg 1, AuraFlow shift 3; background removed with BiRefNet-general (rembg, MIT); variants screened by qwen2.5vl:7b, pick checked by Claude",
+  "size": [
+    1792,
+    1024
+  ],
+  "seed": 21100,
+  "style_prefix": "Black-and-white studio photograph of a single object photographed against black velvet.",
+  "prompt": "A drone motor thrust test stand, three-quarter view from slightly above. One brushless outrunner motor with one two-blade propeller mounted horizontally on an aluminium L-bracket; the bracket sits on a single bar-shaped load cell bolted to a flat metal base plate; a small bare electronics board with thin wires beside it. Plain unmarked parts, laboratory measurement mood. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+  "picked": "v1 of 12 (12 passed the local screen): clean stand, one motor and prop, base plate with a bare board.",
+  "mask": "make_hero_mask.py --crop 0.42"
+}

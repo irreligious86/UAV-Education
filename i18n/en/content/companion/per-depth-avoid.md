@@ -6,6 +6,14 @@ readingTime: 45 min
 firmware: ArduPilot 4.7 (checked against 4.7.3) · PX4 1.18 (checked against v1.18.0) · companion
 status: published
 added: 2026-11-08
+image:
+  src: per-depth-avoid.webp
+  kind: render
+  alt: "A stereo depth camera: a long metal housing with a lens at each end and a projector window between them"
+  caption: "Two lenses on a known baseline give the range to every pixel"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/per-depth-avoid.json
 tags:
   - obstacle avoidance
   - stereo camera
@@ -20,7 +28,7 @@ related:
 next:
   - per-mapping
 source: content/companion/per-depth-avoid.md
-source_hash: 9d47b17f7baf
+source_hash: 61aeab510dd7
 ---
 
 ## summary

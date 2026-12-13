@@ -6,6 +6,14 @@ readingTime: 45 min
 firmware: ArduPilot 4.7 (checked against 4.7.3) · PX4 1.18 (checked against v1.18.0) · companion
 status: published
 added: 2026-11-08
+image:
+  src: per-landing.webp
+  kind: render
+  alt: "A custom quadcopter on a carbon frame with a downward-facing camera, descending"
+  caption: "The camera looks down for the marker: precision landing by vision"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/per-landing.json
 tags:
   - precision landing
   - ArUco
@@ -20,7 +28,7 @@ related:
 next:
   - per-depth-avoid
 source: content/companion/per-landing.md
-source_hash: 407f579f6737
+source_hash: 7aa483ff5e8e
 ---
 
 ## summary

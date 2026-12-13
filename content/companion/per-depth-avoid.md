@@ -6,6 +6,14 @@ readingTime: 45 мин
 firmware: ArduPilot 4.7 (сверено с 4.7.3) · PX4 1.18 (сверено с v1.18.0) · companion
 status: published
 added: 2026-11-08
+image:
+  src: per-depth-avoid.webp
+  kind: render
+  alt: "Стереокамера глубины: вытянутый металлический корпус с двумя объективами по краям и окном проектора между ними"
+  caption: "Два объектива на известной базе дают дальность до каждого пикселя"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/per-depth-avoid.json
 tags:
   - обход препятствий
   - стереокамера

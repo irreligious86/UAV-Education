@@ -6,6 +6,14 @@ readingTime: 30 хв
 firmware: будь-яка прошивка · таблиці чутливості й Dynamic Power — ExpressLRS 4.1.0
 status: published
 added: 2026-11-08
+image:
+  src: rf-link-budget.webp
+  kind: render
+  alt: "Наземна антенна установка: параболічна спрямована антена й довга антена «хвильовий канал» на поворотному кронштейні"
+  caption: "Кожен децибел підсилення антени — це кілометри в бюджеті лінії"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/rf-link-budget.json
 tags:
   - бюджет лінка
   - дальність
@@ -18,7 +26,7 @@ related:
 next:
   - el-wiring
 source: content/electronics/rf-link-budget.md
-source_hash: e5bc9687c4cd
+source_hash: be7d3ea6738c
 ---
 
 ## summary

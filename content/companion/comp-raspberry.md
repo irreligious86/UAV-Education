@@ -6,6 +6,14 @@ readingTime: 30 мин
 firmware: ArduPilot 4.7 (сверено с 4.7.3)
 status: published
 added: 2026-11-07
+image:
+  src: comp-raspberry.webp
+  kind: render
+  alt: "Одноплатный компьютер на чёрной плате: процессор в центре, ряд контактов по краю, разъёмы USB и сети"
+  caption: "Компаньон-компьютер: Linux на борту рядом с полётным контроллером"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/comp-raspberry.json
 tags:
   - Raspberry Pi
   - MAVLink

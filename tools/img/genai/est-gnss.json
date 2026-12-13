@@ -1,0 +1,13 @@
+{
+  "lesson": "est-gnss",
+  "model": "Z-Image Turbo bf16 (Apache 2.0), ComfyUI, 9 steps, res_multistep/simple, cfg 1, AuraFlow shift 3; background removed with BiRefNet-general (rembg, MIT); variants screened by qwen2.5vl:7b, pick checked by Claude",
+  "size": [
+    1792,
+    1024
+  ],
+  "seed": 23100,
+  "style_prefix": "Black-and-white studio photograph of a single object photographed against black velvet.",
+  "prompt": "A drone GNSS navigation module, three-quarter close-up view. A round flat puck-shaped housing about six centimetres wide on top of a short folding carbon mast with a hinge, a thin cable with a small connector coming out of the side. Smooth matte plastic dome with a subtle ring groove. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+  "picked": "v1 of 12 (12 passed the local screen): round puck on a carbon mast with a cable.",
+  "mask": "make_hero_mask.py --crop 0.42"
+}

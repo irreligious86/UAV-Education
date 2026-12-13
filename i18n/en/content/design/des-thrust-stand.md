@@ -6,6 +6,14 @@ readingTime: 40 min
 firmware: ESP32 (Arduino core 2.x / 3.x), no autopilot
 status: published
 added: 2026-11-10
+image:
+  src: des-thrust-stand.webp
+  kind: render
+  alt: "A thrust stand: a brushless motor with a two-blade propeller on an aluminium bracket, a load-cell beam on a base plate and a measurement board beside it"
+  caption: "The motor on its bracket presses on the load cell: that is how thrust becomes a number"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/des-thrust-stand.json
 tags:
   - thrust stand
   - load cell
@@ -21,7 +29,7 @@ related:
 next:
   - aero-stability
 source: content/design/des-thrust-stand.md
-source_hash: f4c04fab28b2
+source_hash: c6dd5ce95c91
 ---
 
 ## summary

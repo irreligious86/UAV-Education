@@ -6,6 +6,14 @@ readingTime: 30 мин
 firmware: любая прошивка · таблицы чувствительности и Dynamic Power — ExpressLRS 4.1.0
 status: published
 added: 2026-11-08
+image:
+  src: rf-link-budget.webp
+  kind: render
+  alt: "Наземная антенная установка: параболическая направленная антенна и длинная антенна «волновой канал» на поворотном кронштейне"
+  caption: "Каждый децибел усиления антенны — это километры в бюджете линии"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/rf-link-budget.json
 tags:
   - бюджет линка
   - дальность

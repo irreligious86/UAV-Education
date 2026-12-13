@@ -1,0 +1,13 @@
+{
+  "lesson": "comp-raspberry",
+  "model": "Z-Image Turbo bf16 (Apache 2.0), ComfyUI, 9 steps, res_multistep/simple, cfg 1, AuraFlow shift 3; background removed with BiRefNet-general (rembg, MIT); variants screened by qwen2.5vl:7b, pick checked by Claude",
+  "size": [
+    1792,
+    1024
+  ],
+  "seed": 26101,
+  "style_prefix": "Black-and-white studio photograph of a single object photographed against black velvet.",
+  "prompt": "A small credit-card-sized single-board computer seen at a three-quarter angle. Matte black circuit board, completely blank surface: no printing, no labels, no logos, no characters at all. One square processor chip under a small aluminium heatsink in the middle, a double row of gold header pins along one long edge, two stacked USB ports and one network jack on the short edge, a flat ribbon cable plugged in. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+  "picked": "v2 of 12 (3 passed the local screen): matte black board without lettering; 3 of 12 passed, the rest were coloured or lettered.",
+  "mask": "make_hero_mask.py --crop 0.42"
+}

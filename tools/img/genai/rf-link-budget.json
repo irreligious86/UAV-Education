@@ -1,0 +1,13 @@
+{
+  "lesson": "rf-link-budget",
+  "model": "Z-Image Turbo bf16 (Apache 2.0), ComfyUI, 9 steps, res_multistep/simple, cfg 1, AuraFlow shift 3; background removed with BiRefNet-general (rembg, MIT); variants screened by qwen2.5vl:7b, pick checked by Claude",
+  "size": [
+    1792,
+    1024
+  ],
+  "seed": 32100,
+  "style_prefix": "Black-and-white studio photograph of a single object photographed against black velvet.",
+  "prompt": "A long-range ground station antenna on a short mast, three-quarter view: a flat square directional patch antenna and a long yagi antenna with many short parallel elements, both on a small pan bracket, a coaxial cable running down the mast. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+  "picked": "v1 of 12 (12 passed the local screen): dish and yagi on one pan bracket.",
+  "mask": "make_hero_mask.py --crop 0.42"
+}

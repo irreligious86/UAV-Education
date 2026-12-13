@@ -6,6 +6,14 @@ readingTime: 45 мин
 firmware: ArduPilot 4.7 (сверено с 4.7.3) · PX4 1.18 (сверено с v1.18.0) · companion
 status: published
 added: 2026-11-08
+image:
+  src: per-landing.webp
+  kind: render
+  alt: "Самодельный квадрокоптер на карбоновой раме с камерой, направленной вниз, на снижении"
+  caption: "Камера смотрит вниз и ищет метку: точная посадка по зрению"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/per-landing.json
 tags:
   - точная посадка
   - ArUco

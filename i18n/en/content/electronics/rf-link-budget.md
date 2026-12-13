@@ -6,6 +6,14 @@ readingTime: 30 min
 firmware: any firmware · sensitivity tables and Dynamic Power — ExpressLRS 4.1.0
 status: published
 added: 2026-11-08
+image:
+  src: rf-link-budget.webp
+  kind: render
+  alt: "A ground antenna rig: a directional dish and a long yagi antenna on a pan bracket"
+  caption: "Every decibel of antenna gain is kilometres in the link budget"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/rf-link-budget.json
 tags:
   - link budget
   - range
@@ -18,7 +26,7 @@ related:
 next:
   - el-wiring
 source: content/electronics/rf-link-budget.md
-source_hash: e5bc9687c4cd
+source_hash: be7d3ea6738c
 ---
 
 ## summary

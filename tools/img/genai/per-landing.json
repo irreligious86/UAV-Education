@@ -1,0 +1,13 @@
+{
+  "lesson": "per-landing",
+  "model": "Z-Image Turbo bf16 (Apache 2.0), ComfyUI, 9 steps, res_multistep/simple, cfg 1, AuraFlow shift 3; background removed with BiRefNet-general (rembg, MIT); variants screened by qwen2.5vl:7b, pick checked by Claude",
+  "size": [
+    1792,
+    1024
+  ],
+  "seed": 25100,
+  "style_prefix": "Black-and-white studio photograph of a single object photographed against black velvet.",
+  "prompt": "A small custom-built quadcopter with an exposed carbon fibre X frame, four bare motors and four two-blade propellers, a tiny camera pointing straight down, descending onto a flat square landing pad. The pad shows one large square black-and-white fiducial pattern made only of square blocks, like a QR-style tag without any letters or numbers. View from above at a steep angle. The craft is clearly hand-built, not a consumer drone. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+  "picked": "v1 of 12 (1 passed the local screen): custom carbon quad with a downward camera; the pad did not come out, 1 of 12 passed.",
+  "mask": "make_hero_mask.py --crop 0.42"
+}

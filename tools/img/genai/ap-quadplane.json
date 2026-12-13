@@ -1,0 +1,13 @@
+{
+  "lesson": "ap-quadplane",
+  "model": "Z-Image Turbo bf16 (Apache 2.0), ComfyUI, 9 steps, res_multistep/simple, cfg 1, AuraFlow shift 3; background removed with BiRefNet-general (rembg, MIT); variants screened by qwen2.5vl:7b, pick checked by Claude",
+  "size": [
+    1792,
+    1024
+  ],
+  "seed": 22102,
+  "style_prefix": "Black-and-white studio photograph of a single object photographed against black velvet.",
+  "prompt": "A VTOL quadplane drone hovering, seen from above at a three-quarter angle. A conventional airplane with a slim fuselage, a long straight wing and a small tail. Under the wing run two long straight booms parallel to the fuselage, one on each side. Each boom carries two upward-facing lift motors with two-blade propellers, one ahead of the wing and one behind it: four lift propellers in total. One more propeller is at the very rear of the fuselage. Plain unpainted composite. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+  "picked": "v3 of 12 (3 passed the local screen): wing, tail and lift propellers on booms; 3 of 12 passed.",
+  "mask": "make_hero_mask.py --crop 0.42"
+}

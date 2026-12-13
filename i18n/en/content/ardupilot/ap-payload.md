@@ -6,6 +6,14 @@ readingTime: 60 min
 firmware: ArduCopter 4.7 (checked against 4.7.3)
 status: published
 added: 2026-11-22
+image:
+  src: ap-payload.webp
+  kind: render
+  alt: "A hovering multirotor lowers a cardboard parcel on a line from a winch under its body"
+  caption: "A payload on a line: the autopilot handles the drop, not only the flight"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/ap-payload.json
 tags:
   - ArduPilot
   - camera
@@ -28,7 +36,7 @@ related:
 next:
   - per-mapping
 source: content/ardupilot/ap-payload.md
-source_hash: 1f31066bec3b
+source_hash: 1ded91871870
 ---
 
 ## summary

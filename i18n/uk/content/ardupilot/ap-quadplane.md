@@ -6,6 +6,14 @@ readingTime: 30 хв
 firmware: ArduPlane 4.7 (звірено з 4.7.3)
 status: published
 added: 2026-11-07
+image:
+  src: ap-quadplane.webp
+  kind: render
+  alt: "Квадроплан: літак із прямим крилом і хвостовим оперенням, під крилом балки з підйомними гвинтами для вертикального зльоту"
+  caption: "Злітає як коптер, летить як літак"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/ap-quadplane.json
 tags:
   - QuadPlane
   - VTOL
@@ -18,7 +26,7 @@ related:
 next:
   - ap-vtol-modes
 source: content/ardupilot/ap-quadplane.md
-source_hash: 224ce6222730
+source_hash: 45bb84ee33a3
 ---
 
 ## summary

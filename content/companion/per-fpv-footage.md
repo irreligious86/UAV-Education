@@ -6,6 +6,14 @@ readingTime: 45 мин
 firmware: Betaflight 2025.12 (сверено с 2025.12.5) · Gyroflow 1.7 (документация на ноябрь 2026)
 status: published
 added: 2026-11-22
+image:
+  src: per-fpv-footage.webp
+  kind: render
+  alt: "FPV-квадрокоптер на карбоновой раме X с экшн-камерой, закреплённой сверху под наклоном"
+  caption: "Экшн-камера сверху снимает чистое видео, пока пилот летит по своей FPV-камере"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/per-fpv-footage.json
 tags:
   - съёмка
   - экшн-камера

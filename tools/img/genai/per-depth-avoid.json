@@ -1,0 +1,13 @@
+{
+  "lesson": "per-depth-avoid",
+  "model": "Z-Image Turbo bf16 (Apache 2.0), ComfyUI, 9 steps, res_multistep/simple, cfg 1, AuraFlow shift 3; background removed with BiRefNet-general (rembg, MIT); variants screened by qwen2.5vl:7b, pick checked by Claude",
+  "size": [
+    1792,
+    1024
+  ],
+  "seed": 37100,
+  "style_prefix": "Black-and-white studio photograph of a single object photographed against black velvet.",
+  "prompt": "A compact stereo depth camera module, three-quarter close-up: a narrow horizontal bar-shaped aluminium housing with two identical round camera lenses at its ends and a small infrared projector window between them, a short USB cable. Plain unmarked machined metal. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+  "picked": "v1 of 12 (11 passed the local screen): bar housing, two lenses, projector window, cable.",
+  "mask": "make_hero_mask.py --crop 0.42"
+}

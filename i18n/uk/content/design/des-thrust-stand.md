@@ -6,6 +6,14 @@ readingTime: 40 хв
 firmware: ESP32 (Arduino core 2.x / 3.x), без автопілота
 status: published
 added: 2026-11-10
+image:
+  src: des-thrust-stand.webp
+  kind: render
+  alt: "Тяговий стенд: безколекторний мотор із дволопатевим гвинтом на алюмінієвому кронштейні, тензобалка на опорній плиті й плата вимірювача поруч"
+  caption: "Мотор на кронштейні тисне на тензодатчик: так тягу перетворюють на число"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/des-thrust-stand.json
 tags:
   - тяговий стенд
   - тензодатчик
@@ -21,7 +29,7 @@ related:
 next:
   - aero-stability
 source: content/design/des-thrust-stand.md
-source_hash: f4c04fab28b2
+source_hash: c6dd5ce95c91
 ---
 
 ## summary

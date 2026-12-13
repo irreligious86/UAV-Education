@@ -6,6 +6,14 @@ readingTime: 45 min
 firmware: Betaflight 2025.12 (checked against 2025.12.5) · Gyroflow 1.7 (documentation as of November 2026)
 status: published
 added: 2026-11-22
+image:
+  src: per-fpv-footage.webp
+  kind: render
+  alt: "An FPV quadcopter on a carbon X frame with an action camera mounted on top at a tilt"
+  caption: "The action camera on top records clean footage while the pilot flies on the FPV camera"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/per-fpv-footage.json
 tags:
   - filming
   - action camera
@@ -27,7 +35,7 @@ related:
 next:
   - ops-field
 source: content/companion/per-fpv-footage.md
-source_hash: 01a6b5e69104
+source_hash: 91e7a47cedc2
 ---
 
 ## summary

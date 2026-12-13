@@ -6,6 +6,14 @@ readingTime: 60 мин
 firmware: ArduCopter 4.7 (сверено с 4.7.3)
 status: published
 added: 2026-11-22
+image:
+  src: ap-payload.webp
+  kind: render
+  alt: "Мультикоптер в висении опускает картонную посылку на тросе из лебёдки под корпусом"
+  caption: "Груз на тросе: автопилот управляет сбросом, а не только полётом"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/ap-payload.json
 tags:
   - ArduPilot
   - камера
