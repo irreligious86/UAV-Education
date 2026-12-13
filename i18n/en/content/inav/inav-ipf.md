@@ -15,7 +15,7 @@ related:
   - ap-lua
 next: []
 source: content/inav/inav-ipf.md
-source_hash: 491603c93bbb
+source_hash: fd9e735302df
 ---
 
 ## summary
@@ -135,7 +135,7 @@ The task: at a voltage < 3.5 V/cell and a distance > 300 m activate RTH and rais
 - 1: `distance to home > 300` (meters);
 - 2: AND with the operands “logic condition 0” and “logic condition 1” (operand type 4), no activator → true when both are;
 - 3 (activator 2): Override RC channel → the channel of the RTH mode to the “on” position (RTH through a channel override);
-- 4 (activator 1): Set VTX power = 3.
+- 4 (activator 2): Set VTX power = 3.
 The bench check without props: simulate the voltage (a discharged battery or an adjustable power supply) and the distance (a GVAR instead of the real operand at the test stage), and watch the rule status on the Programming tab of the configurator. A protection rule lives in the firmware, so its logic must be documented in the aircraft's records: a month later “RTH turned on by itself” will be a mystery.
 
 ### Time and state: EDGE, STICKY, DELAY, TIMER, DELTA

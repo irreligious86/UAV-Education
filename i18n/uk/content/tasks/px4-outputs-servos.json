@@ -1,5 +1,5 @@
 {
-  "source_hash": "40168ec741fa",
+  "source_hash": "4ba145590ab7",
   "module": "px4-outputs-servos",
   "tasks": [
     {
@@ -40,7 +40,7 @@
     },
     {
       "id": "servo-us-center-rev",
-      "title": "Імпульс серви: CENT і реверс (1.17)",
+      "title": "Імпульс серви: CENT і реверс (1.17–1.18)",
       "statement": "PX4 1.18 (як і 1.17), серва на виході FMU: `MIN` = **{mn}**, `CENT` = **{cn}**, `MAX` = **{mx}** мкс, біт виходу в `PWM_AUX_REV` **установлено**. Алокатор віддає v = **{v}**. Скільки мікросекунд на виході?",
       "params": {
         "mn": [

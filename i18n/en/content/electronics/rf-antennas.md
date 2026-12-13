@@ -26,7 +26,7 @@ related:
 next:
   - rf-link-budget
 source: content/electronics/rf-antennas.md
-source_hash: 4049cb6bbecd
+source_hash: 63a8a24ca9f3
 ---
 
 ## summary
@@ -75,7 +75,7 @@ SWR shows what share of the power reflects from the antenna back into the transm
 ### Connectors: the quiet cause of a "bad antenna"
 SMA and RP-SMA look the same, but one has the pin in the plug and the other in the jack: "it screwed on" does not mean "it connected", and the center contact may not touch. U.FL/IPEX is rated for tens of mating cycles and comes off from vibration unless secured: a drop of glue or heat-shrink on the cable. MMCX holds better, but also needs cable strain relief.
 
-{{diagram:polarization-loss|Polarization mismatch losses: matched is 0 dB, linear with circular is 3 dB, crossed or opposite hands is 20 dB or more.}}
+{{diagram:polarization-loss|Polarization mismatch losses: matched is 0 dB, linear with circular is 3 dB, crossed linear is 20–30 dB with real antennas (10–20 in flight), opposite hands is 15–20 dB or more.}}
 
 {{diagram:chart-antenna-patterns|Radiation patterns: a vertical dipole has a null along its axis (above and below the aircraft), a patch radiates a forward sector and hardly sees backward. Models: dipole sin²θ, patch cos⁴θ with a −20 dB back lobe.}}
 

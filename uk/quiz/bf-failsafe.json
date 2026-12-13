@@ -1,5 +1,5 @@
 {
-  "source_hash": "002a226d13b4",
+  "source_hash": "7dcb9f5ed91f",
   "module": "bf-failsafe",
   "pass": 80,
   "questions": [
@@ -83,13 +83,13 @@
     {
       "q": "rxfail 5 s 1700 означає:",
       "options": [
-        "Канал 5 утримується",
-        "Канал 5 = 1700 мкс у Stage 1",
-        "Канал 5 у режимі auto",
-        "Канал 5 вимикається на час failsafe"
+        "Індекс 5 (AUX2) утримується",
+        "Індекс 5 (AUX2, шостий канал) = 1700 мкс у Stage 1",
+        "Індекс 5 (AUX2) у режимі auto",
+        "Індекс 5 (AUX2) вимикається на час failsafe"
       ],
       "answer": 1,
-      "explain": "a — auto, h — hold, s — set; наприклад, увімкнути ANGLE."
+      "explain": "a — auto, h — hold, s — set; наприклад, увімкнути ANGLE. Канали в rxfail рахуються з 0: 0–3 — стіки, AUXn = 3 + n, тому 5 — це AUX2, шостий канал, а не CH5."
     },
     {
       "q": "Що потрібно GPS Rescue для запису дому?",

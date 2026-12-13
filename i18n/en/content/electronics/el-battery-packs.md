@@ -26,7 +26,7 @@ related:
 next:
   - el-measure
 source: content/electronics/el-battery-packs.md
-source_hash: a06623fdc524
+source_hash: 4c1e5834f936
 ---
 
 ## summary
@@ -38,7 +38,7 @@ LiPo is the norm for 5" quads and anything that needs 20C or more, but long-rang
 |---|---|---|---|
 | Nominal cell voltage | 3.7 V (4.2 full; under load: warning 3.5, critical 3.3, never below 3.0; `f-power`) | 3.6 V (4.2 full; under load: warning 3.3, land at 3.0; 2.5 is the P42A datasheet discharge cut-off, `f-power`) | 3.2 V (3.65 full; land at 2.8–3.0 under load; 2.5 is the cut-off) |
 | Specific energy | 150–200 Wh/kg | 220–270 Wh/kg (high-capacity 21700) | 90–140 Wh/kg |
-| Continuous current | 20–100C on the label (a 1300 mAh 75C pack ≈ 100 A); labels are inflated, so choose by IR: R_cell ≤ 0.5 V / I_peak (`f-power`) | 3–10C per cell (P42A: 45 A at 4.2 Ah; 40T: 35 A at 4 Ah; VTC6: 15 A per the datasheet, 30 A only with an 80 °C temperature cut, at 3 Ah) | 1–3C, high-drain cells up to 10C |
+| Continuous current | 20–100C on the label (a 1300 mAh 75C pack ≈ 100 A); labels are inflated, so choose by IR: R_cell ≤ 0.5 V / I_peak (`f-power`) | 3–11C per cell (P42A is the upper end: 45 A at 4.2 Ah ≈ 10.7C; 40T: 35 A at 4 Ah; VTC6: 15 A per the datasheet, 30 A only with an 80 °C temperature cut, at 3 Ah) | 1–3C, high-drain cells up to 10C |
 | Cycle life | 150–300 cycles to 80% (typical values for the whole row, a course estimate; cycle life depends on C rate, depth of discharge and temperature — the cell datasheet gives it at its test conditions) | 300–500 | 2000–4000 |
 | Internal resistance | 1–5 mΩ per cell | 15–40 mΩ per cell | 5–20 mΩ (26650) |
 | Safety | catches fire easily, puffs | the steel can resists puncture but does not stop thermal runaway: the cell vents violently and burns; CID/PTC in "protected" versions | the most thermally stable (thermal runaway ≈270 °C vs ≈150–210 °C for NCA/NMC); tolerates only mild overcharge: still charge CC/CV to 3.65 V per cell with balancing/BMS |

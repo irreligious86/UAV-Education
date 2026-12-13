@@ -30,7 +30,7 @@ related:
 next:
   - est-alt-sources
 source: content/ardupilot/ap-ahrs-choice.md
-source_hash: 4c3bc4d630b3
+source_hash: 772f7f661cc0
 ---
 
 ## summary
@@ -124,7 +124,7 @@ Yaw is the weakest point of the estimate (`est-attitude`): gravity does not see 
 
 GSF also runs alongside a compass: `EK3_GSF_RUN_MASK` = 3 runs it on the first two cores, `EK3_GSF_USE_MASK` = 3 allows an emergency yaw reset from it, and `EK3_GSF_RST_MAX` = 2 means no more than two resets per flight. The autopilot requests the reset two iterations before the EKF failsafe (a copter only if the variances are above the threshold, not on a loss of position); the GCS then shows `EKF3 IMU0 emergency yaw reset`, and the compass is marked as failed. With `EK3_SRC1_YAW = 8` (or with no compass) the same operation is routine: `EKF3 IMU0 yaw aligned using GPS`. Planes with a bad compass yaw align to the GPS ground track by default (`EKF3 IMU0 yaw aligned to GPS velocity`) and use GSF for that only if 8 is selected; the emergency reset on the autopilot's request works for them too.
 
-A compass-less copter (`COMPASS_USE = 0` for all, `EK3_SRC1_YAW = 8`) arms only in a mode that needs no position: in Loiter you get `PreArm: Need Position Estimate`. After takeoff in AltHold it needs straight flight: in SITL the GSF converged (σ 14.5° → 1.5°) within 1.5 s after accelerating above 1 m/s, and the yaw was accepted at about 3.2 m/s after roughly 4.5 m of straight flight (step 6).
+A compass-less copter (`COMPASS_USE = 0` for all, `EK3_SRC1_YAW = 8`) arms only in a mode that needs no position: in Loiter you get `PreArm: Need Position Estimate`. After takeoff in AltHold it needs straight flight: in SITL the GSF converged (σ 14.4° → 1.5°) within 1.5 s after accelerating above 1 m/s, and the yaw was accepted at about 3.2 m/s after roughly 4.5 m of straight flight (step 6).
 
 ### Plane and VTOL: airspeed, sideslip, wind and flight without GPS
 For a vehicle that flies forward (`fly_forward`, not a ground vehicle) EKF3 assumes a small sideslip (`assume_zero_sideslip()`). That provides three things a copter does not have:
@@ -338,7 +338,7 @@ The copter does not arm even in STABILIZE. A SITL peculiarity: EKF2 is compiled 
    92.1 s  MSG  SmartRTL deactivated: bad position
 ```
 
-Decoding the flags (`EKF_STATUS_FLAGS`): 0x033f is attitude, both velocities, relative and absolute position, height, predicted position; 0x0025 leaves only 1 + 4 + 32: attitude, vertical velocity, height; 0x00a7 adds bit 128, constant position mode. The variances never rose above 0.01, and the failsafe triggered on the "no position" clause: 8.3 s later in the script output, and more precisely from the log, `PARM SIM_GPS1_ENABLE` at 70.06 s and `ERR` 17/1 at 78.14 s, that is 8.1 s (the printed time lags by 0.2–0.3 s, because `SYSTEM_TIME` arrives a few times a second). The lane switch at 78.04 s, 0.1 s before the failsafe, is that `check_lane_switch` attempt, useless in a common failure. `stopped aiding` came at 85.21 s, 15.2 s later: the 15 s timeout with no tilt-constraining source. Per `SIM` in the log the vehicle had drifted 1.2 m from its point by the time of the failsafe and 4.3 m by the 16th second (no wind): Land without GPS does not hold position.
+Decoding the flags (`EKF_STATUS_FLAGS`): 0x033f is attitude, both velocities, relative and absolute position, height, predicted position; 0x0025 leaves only 1 + 4 + 32: attitude, vertical velocity, height; 0x00a7 = 0x0025 + 2 + 128 adds horizontal velocity (2) and constant position mode (128). The variances never rose above 0.01, and the failsafe triggered on the "no position" clause: 8.3 s later in the script output, and more precisely from the log, `PARM SIM_GPS1_ENABLE` at 70.06 s and `ERR` 17/1 at 78.14 s, that is 8.1 s (the printed time lags by 0.2–0.3 s, because `SYSTEM_TIME` arrives a few times a second). The lane switch at 78.04 s, 0.1 s before the failsafe, is that `check_lane_switch` attempt, useless in a common failure. `stopped aiding` came at 85.21 s, 15.2 s later: the 15 s timeout with no tilt-constraining source. Per `SIM` in the log the vehicle had drifted 1.2 m from its point by the time of the failsafe and 4.3 m by the 16th second (no wind): Land without GPS does not hold position.
 
 ### Step 4. Source set 2: optical flow
 `flow.parm` (SITL flow and a rangefinder, as in `Tools/autotest/default_params/copter-optflow.parm`, but with flow in set 2):
@@ -457,7 +457,7 @@ ARSPD_USE = 1                                         ARSPD_USE = 0
                                                         170.3 POS err vs truth 96.3 m
 ```
 
-`SS = 0x5812f` is bits 0–3, 5, 8, 15, 16 and 18: the position is relative, the dead reckoning flag (bit 18) is set, and there is no absolute position. With the sensor the wind is estimated at 7.1 m/s against a true 7.3; the error estimate Δw · t = 0.2 · 60 = 12 m agrees with the measured 11.5–11.8 m. Without the sensor the wind is 6.4 m/s and the error is 96.3 m, noticeably more than the wind alone would explain (0.9 · 60 = 54 m): the airspeed itself is unknown too.
+`SS = 0x5812f` is bits 0–3, 5, 8, 15, 16 and 18: the position is relative, the dead reckoning flag (bit 18) is set, and there is no absolute position. With the sensor the wind is estimated at 7.1 m/s against a true 7.3; the error estimate Δw · t = 0.2 · 60 = 12 m agrees with the measured 11.5–11.8 m. Without the sensor the east component of the wind is 6.0 m/s (as printed; N is omitted) and the error is 96.3 m, more than the wind error alone would explain (1.3 · 60 = 78 m): the airspeed itself is unknown too.
 
 {{diagram:chart-ahrs-deadreckon|With an airspeed sensor the dead reckoning error over a minute without GPS fits the estimate Δw·t ≈ 12 m; without a sensor it is eight times larger, and that decides whether you need the sensor.}}
 

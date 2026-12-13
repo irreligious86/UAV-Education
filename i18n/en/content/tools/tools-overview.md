@@ -16,7 +16,7 @@ related:
 next:
   - bf-intro
 source: content/tools/tools-overview.md
-source_hash: c646521e10a7
+source_hash: 0f8b8d857e46
 ---
 
 ## summary
@@ -64,7 +64,7 @@ The file name starts with a `YYYY-MM-DD` date, so sorting by name gives the chro
 {{diagram:config-change-flow|The "before/after" rule: a file before the change, a commit, one change, and git diff must show exactly one line; any extra lines are sorted out before flying.}}
 
 ### SITL
-For ArduPilot, SITL; for PX4, Gazebo/jMAVSim. Every scenario, script and parameter goes on the simulator first.
+For ArduPilot, SITL; for PX4, SITL too (with Gazebo Harmonic or SIH without graphics). Every scenario, script and parameter goes on the simulator first.
 
 ### The engineer's workbench: a minimal set
 | Task | Tool | Why this one |

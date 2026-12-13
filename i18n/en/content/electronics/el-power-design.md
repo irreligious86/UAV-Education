@@ -23,7 +23,7 @@ related:
 next:
   - el-measure
 source: content/electronics/el-power-design.md
-source_hash: 3f0babd125c9
+source_hash: 2d4452ed79e4
 ---
 
 ## summary
@@ -58,7 +58,7 @@ Sizing a branch takes three numbers. **Rating**: BEC ≥ 1.5 × the branch's pea
 ### Sag and internal resistance
 Voltage under load is U = E − I·R_int. The R_int of a 6S Li-Ion 4P battery ≈ 20–40 mΩ per cell → 30–60 mΩ per pack (R × 6 / 4); at 60 A the sag is 1.8–3.6 V. Plus the wires: 12 AWG ≈ 5.2 mΩ/m, 14 AWG ≈ 8.3, 16 AWG ≈ 13.2 mΩ/m. 20 cm each of plus and minus in 14 AWG (a 0.4 m loop) at 60 A drops 0.2 V, which is little; but an XT60 with oxidized contacts can drop more.
 
-Sag is dangerous not in itself but because the BEC on the flight controller gets an input voltage below its threshold (some bucks shut down below 7–8 V, which is already the level of an almost empty 2S): the FC reboots in flight.
+Sag is dangerous not in itself but because the BEC on the flight controller gets an input voltage below its threshold (some bucks shut down below 7–8 V, which on 2S is 3.5–4.0 V per cell: the pack's working voltage, not an empty pack): the FC reboots in flight.
 
 ### Ripple and the capacitor
 ESCs switch the windings at tens of kHz, and the current in the battery wires jerks. The inductance of the wires L (≈1 µH per meter, a course guideline) turns dI/dt into voltage spikes: U = L·dI/dt. These are the **ripple and spikes** on the power bus that get into the FC supply, the gyro (noise in the log) and the video (lines). The solution is a low-ESR electrolytic or polymer capacitor right on the ESC/PDB power pads: 470–1000 µF at 35 V for 4S, 1000 µF at 50 V for 6S (≥ 30% voltage margin). It acts as a local source: it supplies energy on the edge and absorbs the spike. Keep the leads short, otherwise the lead inductance spoils the effect.
@@ -286,7 +286,7 @@ Self-check: the lab is done when (calculation path) the step 3 script produced o
   - Possible cause: the interference comes through the ground (camera and VTX from different sources, a ground loop) or the filter resonates with a polymer capacitor (a peak of up to +11 dB around f₀).
   - What to do: camera and VTX from one source, the video ground next to the signal; a filter capacitor with an ESR of 0.15–0.18 Ω (for 22 µH + 470 µF) or a damping RC network.
 - **Symptom:** a spark and a snap on every battery plug-in, connector pins covered in black craters
-  - Possible cause: the inrush current charging the power bus capacitor (hundreds of amps, 0.33 J per plug-in at 1000 µF on 6S).
+  - Possible cause: the inrush current charging the power bus capacitor (hundreds of amps, 0.32 J per plug-in at 1000 µF on 6S: ½ · 1000 µF · 25.2² V²).
   - What to do: an antispark connector or precharge through a 5–10 Ω resistor; replace a worn connector, as its resistance is already 1–3 mΩ.
 - **Symptom:** the flight controller reboots on a punch at the end of the flight, but not at the start
   - Possible cause: the pack voltage under load drops below the BEC's minimum input.

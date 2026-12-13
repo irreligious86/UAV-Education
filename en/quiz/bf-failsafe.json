@@ -1,5 +1,5 @@
 {
-  "source_hash": "002a226d13b4",
+  "source_hash": "7dcb9f5ed91f",
   "module": "bf-failsafe",
   "pass": 80,
   "questions": [
@@ -83,13 +83,13 @@
     {
       "q": "rxfail 5 s 1700 means:",
       "options": [
-        "Channel 5 is held",
-        "Channel 5 = 1700 µs in Stage 1",
-        "Channel 5 is in auto mode",
-        "Channel 5 is turned off for the duration of failsafe"
+        "Index 5 (AUX2) is held",
+        "Index 5 (AUX2, the sixth channel) = 1700 µs in Stage 1",
+        "Index 5 (AUX2) is in auto mode",
+        "Index 5 (AUX2) is turned off for the duration of failsafe"
       ],
       "answer": 1,
-      "explain": "a is auto, h is hold, s is set; for example, to enable ANGLE."
+      "explain": "a is auto, h is hold, s is set; for example, to enable ANGLE. rxfail counts channels from 0: 0–3 are the sticks and AUXn = 3 + n, so 5 is AUX2, the sixth channel, not CH5."
     },
     {
       "q": "What does GPS Rescue need in order to record home?",

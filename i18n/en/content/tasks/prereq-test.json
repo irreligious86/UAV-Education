@@ -1,5 +1,5 @@
 {
- "source_hash": "b325ccf47336",
+ "source_hash": "5ba7b3b5f350",
  "module": "prereq-test",
  "tasks": [
   {
@@ -223,7 +223,7 @@
   },
   {
    "id": "gauss-p",
-   "title": "Three-sigma rule",
+   "title": "Two-sigma interval",
    "statement": "A measurement is normally distributed with σ = **{s}** m. What interval width (m) contains about 95 % of the samples?",
    "params": {
     "s": {

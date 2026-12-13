@@ -16,7 +16,7 @@ related:
 next:
   - bf-rpm-filter
 source: content/betaflight/bf-failsafe.md
-source_hash: 751433978f1d
+source_hash: 5d0606e833d5
 ---
 
 ## summary
@@ -150,6 +150,8 @@ save
 ```
 
 45 s follows from the rule in the theory for this aircraft: a working altitude of up to 30 m and a step 3 target of about 1 m/s give 30 / 1 × 1.5 = 45. This is a starting value: after the measurement in step 4, recalculate it from your own descent rate and your own h_max. A value of 10 at 1 m/s gives a disarm after 10 m of descent; from 30 m, that is a fall from 20 m.
+
+`failsafe_delay = 15` here is a test value, not a departure from the theory's rule “AUTO-LAND at altitude: 10”. In item 2 of step 4 you hold the switch for about 1 s, and that has to be clearly shorter than the delay so Stage 1 shows up separately from Stage 2; at 10 (1 s) you would have to hold it for less than 0.5 s, which you cannot time by hand. The criteria below (1.5 s) are for this test value. For working flights at altitude, set 10 after step 4 and repeat item 1 on the bench without props: `!FS!` now appears after 1 s.
 
 Then, in the Modes tab, assign FAILSAFE to a switch, and in Stage 1 - Channel Fallback Settings set the ANGLE channel to a value that enables ANGLE. This is needed only for Stage 1: in Stage 2 ANGLE is enabled automatically (a calibrated accelerometer is required).
 

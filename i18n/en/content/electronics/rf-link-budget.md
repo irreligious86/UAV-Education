@@ -18,7 +18,7 @@ related:
 next:
   - el-wiring
 source: content/electronics/rf-link-budget.md
-source_hash: 85ee049b7992
+source_hash: e5bc9687c4cd
 ---
 
 ## summary
@@ -89,7 +89,7 @@ The FSPL formula assumes empty space. Near the ground, a reflected ray adds to t
 | 30 m | 1.47 km | +1.0 dB | +6.8 dB |
 | 120 m | 5.86 km | −5.7 dB | −4.0 dB |
 
-For the module's example this changes everything. In free space the margin at 10 km is 9.8 dB. At a height of 10 m the −98 dBm warning comes already at ≈ 3.9 km and the −108 sensitivity at ≈ 6.9 km; at 120 m, at ≈ 12.9 and ≈ 23.6 km. Before the breakpoint at 120 m there are narrow interference nulls (around 1, 1.5 and 2.9 km); in the ideal model each of them goes below the −108 dBm sensitivity, and closer than 1 km such nulls come even more often (0.73, 0.57 km and so on). The aircraft passes through them in seconds, and they cause short LQ dips at medium range. Real ground (grass, unevenness) reflects less than the ideal one, so the nulls are shallower, but the breakpoint and the 40 dB per decade slope remain (inferred from the model). Hence the rule: fly the aircraft higher and put the ground antenna higher. A transmitter antenna on a 3 m mast instead of 1.5 m moves the breakpoint out by a factor of two.
+For the module's example this changes everything. In free space the margin at 10 km is 9.8 dB. At a height of 10 m the −98 dBm warning comes already at ≈ 3.9 km and the −108 sensitivity at ≈ 6.9 km; at 120 m, at ≈ 12.8 and ≈ 23.5 km. Before the breakpoint at 120 m there are narrow interference nulls (around 1, 1.5 and 2.9 km); in the ideal model each of them goes below the −108 dBm sensitivity, and closer than 1 km such nulls come even more often (0.73, 0.57 km and so on). The aircraft passes through them in seconds, and they cause short LQ dips at medium range. Real ground (grass, unevenness) reflects less than the ideal one, so the nulls are shallower, but the breakpoint and the 40 dB per decade slope remain (inferred from the model). Hence the rule: fly the aircraft higher and put the ground antenna higher. A transmitter antenna on a 3 m mast instead of 1.5 m moves the breakpoint out by a factor of two.
 
 {{diagram:chart-link-two-ray|The module's example at 2.4 GHz: flying at 10 m, the ground reflection eats 10 dB at 5 km, and the −98 dBm warning comes at 3.9 km instead of 10 km; at 120 m the breakpoint moves beyond 5.9 km, and only short nulls remain.}}
 
@@ -313,7 +313,7 @@ Self-check: the lab is done when your table with the inputs of the worked exampl
   - Possible cause: the aircraft went beyond the radio horizon, behind a hill or a forest: there is no line of sight, and FSPL no longer applies.
   - What to do: check the horizon 4.12·(√h₁ + √h₂) km and the terrain profile along the path; plan the far leg at a higher altitude.
 - **Symptom:** a CE build has noticeably less range than calculated
-  - Possible cause: the budget was calculated for 250 mW or more, while the build limits 2.4 GHz to 100 mW at the module output (with a 2 dBi antenna that is already ≈ 125 mW EIRP, which is why the module is set to ≈ 80 mW for a 100 mW EIRP limit, see the EIRP section).
+  - Possible cause: the budget was calculated for 250 mW or more, while the build limits 2.4 GHz to 100 mW at the module output (with a 2 dBi antenna and 1 dB of cable that is already 20 + 2 − 1 = 21 dBm ≈ 126 mW EIRP, which is why the module is set to ≈ 80 mW for a 100 mW EIRP limit, see the EIRP section).
   - What to do: recalculate the budget for the actual power; −4 dB (from 250 to 100 mW) means range ×0.63.
   - Consequence: the failsafe comes earlier than the calculation suggests.
 

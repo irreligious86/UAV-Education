@@ -16,7 +16,7 @@ related:
 next:
   - bf-intro
 source: content/tools/tools-overview.md
-source_hash: c646521e10a7
+source_hash: 0f8b8d857e46
 ---
 
 ## summary
@@ -64,7 +64,7 @@ drones/
 {{diagram:config-change-flow|Правило «до/після»: файл до зміни, коміт, одна зміна — і git diff має показати рівно один рядок; зайві рядки розбирають до польоту.}}
 
 ### SITL
-Для ArduPilot — SITL, для PX4 — Gazebo/jMAVSim. Будь-який сценарій, скрипт і параметр спершу на симуляторі.
+Для ArduPilot — SITL, для PX4 — теж SITL (з Gazebo Harmonic або SIH без графіки). Будь-який сценарій, скрипт і параметр спершу на симуляторі.
 
 ### Робоче місце інженера: мінімальний набір
 | Задача | Інструмент | Чому саме він |

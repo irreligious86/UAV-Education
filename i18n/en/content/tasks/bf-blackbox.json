@@ -1,5 +1,5 @@
 {
-  "source_hash": "644925f10a6e",
+  "source_hash": "140767b1427a",
   "module": "bf-blackbox",
   "tasks": [
     {
@@ -44,7 +44,7 @@
       "answer": "m*1024/r",
       "unit": "s",
       "tol": 0.03,
-      "solution": "Time = capacity / data rate = m · 1024 / r. For 16 MB at 60–100 KB/s that is 273–164 s, the “3–4 minutes” from the theory; 2 MB of flash at 80 KB/s fills up in 26 s. The 3 % tolerance covers a calculation with 1 MB = 1000 KB."
+      "solution": "Time = capacity / data rate = m · 1024 / r. For 16 MB at 60–100 KB/s that is 273–164 s, the 2.7–4.6 minutes from the theory (about 3.4 at 80 KB/s); 2 MB of flash at 80 KB/s fills up in 26 s. The 3 % tolerance covers a calculation with 1 MB = 1000 KB."
     }
   ]
 }

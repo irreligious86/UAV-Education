@@ -1,5 +1,5 @@
 {
- "source_hash": "40168ec741fa",
+ "source_hash": "4ba145590ab7",
  "module": "px4-outputs-servos",
  "tasks": [
   {
@@ -40,7 +40,7 @@
   },
   {
    "id": "servo-us-center-rev",
-   "title": "Servo pulse: CENT and reversal (1.17)",
+   "title": "Servo pulse: CENT and reversal (1.17–1.18)",
    "statement": "PX4 1.18 (as in 1.17), a servo on an FMU output: `MIN` = **{mn}**, `CENT` = **{cn}**, `MAX` = **{mx}** µs, the output's bit in `PWM_AUX_REV` is **set**. The allocator outputs v = **{v}**. How many microseconds on the output?",
    "params": {
     "mn": [

@@ -1,5 +1,5 @@
 {
-  "source_hash": "0811ef4ff446",
+  "source_hash": "e851a3c6f907",
   "module": "bf-blackbox",
   "pass": 80,
   "questions": [
@@ -29,12 +29,12 @@
       "q": "What logging rate should you use for filter analysis?",
       "options": [
         "As low as possible",
-        "No lower than 1 kHz",
+        "No lower than 2 kHz (1.6 kHz for BMI270)",
         "100 Hz",
         "10 Hz"
       ],
       "answer": 1,
-      "explain": "To see motor noise and harmonics you need a high sampling rate."
+      "explain": "To see motor noise and harmonics you need a high sampling rate: 1 kHz is enough for basic PID analysis, noise and filter work needs 2 kHz (1.6 kHz for BMI270)."
     },
     {
       "q": "A log with more than 1% of frames lost …",
@@ -102,7 +102,7 @@
         "The 1/16 divider writes only I-frames every 32 ms, there will be no P-frames in the log at all"
       ],
       "answer": 1,
-      "explain": "Log rate = PID rate × blackbox_sample_rate: 8000 / 16 = 500 Hz. By Nyquist only up to 250 Hz is visible, so the dynamic notch and RPM filter range is lost; filter work needs 1–2 kHz (1/8 or 1/4). P-frames are still written: the 16-cycle interval is shorter than the I-frame interval (256 cycles)."
+      "explain": "Log rate = PID rate × blackbox_sample_rate: 8000 / 16 = 500 Hz. By Nyquist only up to 250 Hz is visible, so the dynamic notch and RPM filter range is lost; filter work needs 2 kHz (1/4; 1/8 gives 1 kHz, enough only for basic PID analysis). P-frames are still written: the 16-cycle interval is shorter than the I-frame interval (256 cycles)."
     }
   ]
 }

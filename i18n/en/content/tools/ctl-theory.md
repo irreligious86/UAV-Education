@@ -19,7 +19,7 @@ related:
 next:
   - bf-pid
 source: content/tools/ctl-theory.md
-source_hash: a9513bbb280d
+source_hash: 03919ce0e054
 ---
 
 ## summary
@@ -74,7 +74,7 @@ Where the total delay T_d comes from and which link weighs the most: compute it 
 
 ### Place in the system
 
-- **Receives:** the delays of the chain: the motor and ESC protocol (`f-motors-esc`), the gyro and D filters (`bf-filters`); the vehicle's moment of inertia (`f-mechanics`); poles and damping as a tool (`math-ode-dyn`).
+- **Receives:** the delays of the chain: the motor and ESC protocol (`f-motors-esc`), the gyro and D filters (`bf-filters`); the vehicle's moment of inertia (`f-mechanics`); poles and damping as mathematical tools (`math-ode-dyn`).
 - **Provides:** the order "delay first, then P" and the target ζ ≈ 0.7 to tuning (`bf-pid`, `ap-tuning`, `px4-control`); the phase margin under delay to the camera tracking loop (`per-tracking`).
 - **If you get this wrong:** you raised P without reducing the delay → a phase margin of 20–30° → ringing and bounce-back that you can measure in the log (`data-python`). The outer loop is not 3–10 times slower than the inner one → the cascade oscillates, and the wobble in angle mode is mistakenly treated through the rate PID (`px4-control`).
 
