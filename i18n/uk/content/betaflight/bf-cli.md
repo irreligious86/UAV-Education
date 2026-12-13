@@ -183,7 +183,7 @@ https://build.betaflight.com/api/builds/<BUILD_KEY>/json
 | Завдання | Команда |
 |---|---|
 | Дізнатися версію, target / BUILD KEY | `version` / `status` |
-| Завантаження CPU, прапорці арму, частота гіроскопа | `status`, `tasks` |
+| Навантаження CPU, прапорці арму, частота гіроскопа | `status`, `tasks` |
 | Перепризначити мотор на інший пад | `resource MOTOR 3 B01` → `save` (`resource show all` — зайнятість) |
 | Змінити порядок моторів без перепаювання | `resource` своп пар або кнопки «Reorder motors» / «Motor direction» на вкладці Motors |
 | Реверс напрямку одного мотора (DShot-команди) | `dshotprog 0 8` (7 — `SPIN_DIRECTION_1`, 8 — `SPIN_DIRECTION_2`: постійний напрямок в ESC), потім `dshotprog 0 12` (save settings); команди 20/21 — тимчасовий розворот для turtle, їх шле сама прошивка; мотори без пропів, індекс із 0 (255 — усі мотори) |

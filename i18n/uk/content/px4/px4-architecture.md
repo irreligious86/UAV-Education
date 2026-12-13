@@ -43,7 +43,7 @@ PX4 — не одна програма, а набір незалежних мо�
 Це та сама ідея, що й ROS: саме тому міст uXRCE-DDS має такий природний вигляд — він просто виносить частину топіків uORB назовні.
 
 ### Виконання
-Модулі — окремі задачі (на NuttX — потоки з пріоритетами; на Linux/macOS у SITL — потоки процесу). Їх можна запускати й зупиняти командами `<module> start/stop`, дивитися завантаження через `top` (на FC; у SITL — `listener cpuload`), частоти топіків — `uorb top`, вміст — `listener <topic>`.
+Модулі — окремі задачі (на NuttX — потоки з пріоритетами; на Linux/macOS у SITL — потоки процесу). Їх можна запускати й зупиняти командами `<module> start/stop`, дивитися навантаження через `top` (на FC; у SITL — `listener cpuload`), частоти топіків — `uorb top`, вміст — `listener <topic>`.
 
 ### Навіщо це знати
 - Під час налагодження дивної поведінки ти шукаєш не «параметр», а **модуль і топік**: що опубліковано, з якою частотою, що отримав контролер.
@@ -54,7 +54,7 @@ PX4 — не одна програма, а набір незалежних мо�
 `src/modules/`: `sensors` (збирання датчиків, `sensor_combined`), `ekf2` (оцінювання стану), `commander` (арм, режими, failsafe, pre-arm), `navigator` (місії, RTL, геозона, `position_setpoint_triplet`), `mc_pos_control` (позиція → орієнтація+тяга), `mc_att_control` (кут → кутова швидкість), `mc_rate_control` (швидкість → моменти, `vehicle_torque_setpoint`/`vehicle_thrust_setpoint`), `control_allocator` (моменти → `actuator_motors`/`actuator_servos`), `logger`, `mavlink`, `uxrce_dds_client`, `land_detector`, `battery_status`, `mc_autotune_attitude_control`. Драйвери — `src/drivers/` (imu, gps, barometer, dshot, pwm_out). Шлях IMU → мотор: `sensors` → `ekf2` → `mc_pos_control` → `mc_att_control` → `mc_rate_control` → `control_allocator` → `dshot`/`pwm_out`.
 
 ### Виконання: work queue і пріоритети
-На NuttX більшість модулів — не окремі потоки, а елементи **work queue** з пріоритетами (`wq:rate_ctrl` вище, `wq:nav_and_controllers`, `wq:hp_default`, `wq:lp_default` нижче): швидкі задачі (rate control) прокидаються з приходом даних гіроскопа і виконуються першими; `work_queue status` показує їх. Окремі задачі — logger, mavlink; EKF2 теж працює у work queue (ScheduledWorkItem). `top` у консолі — навантаження CPU за задачами; перевантаження видно як зростання затримок і попередження. Жорстка межа в прошивці одна: при завантаженні вище `COM_CPU_MAX` (95 %) довше ніж 2 с арм заборонено; іншої «норми» завантаження у вихідному коді немає, запас під свою збірку оцінюють за `top` на землі та за логом.
+На NuttX більшість модулів — не окремі потоки, а елементи **work queue** з пріоритетами (`wq:rate_ctrl` вище, `wq:nav_and_controllers`, `wq:hp_default`, `wq:lp_default` нижче): швидкі задачі (rate control) прокидаються з приходом даних гіроскопа і виконуються першими; `work_queue status` показує їх. Окремі задачі — logger, mavlink; EKF2 теж працює у work queue (ScheduledWorkItem). `top` у консолі — навантаження CPU за задачами; перевантаження видно як зростання затримок і попередження. Жорстка межа в прошивці одна: при навантаженні вище `COM_CPU_MAX` (95 %) довше ніж 2 с арм заборонено; іншої «норми» навантаження у вихідному коді немає, запас під свою збірку оцінюють за `top` на землі та за логом.
 
 ### Консоль: команди за шарами архітектури
 Консоль — `nsh>` на FC (QGC → Analyze Tools → MAVLink Console) і `pxh>` у SITL. Правило: вхід — питання «де в ланцюжку датчик → модуль → топік → вихід загубилося»; рішення — команда шару з таблиці; перевірка — рядок у виводі з останнього стовпця. Повний список, ключі та відмінності nsh/pxh — `px4-console-params`.
@@ -65,7 +65,7 @@ PX4 — не одна програма, а набір незалежних мо�
 | Завантаження | які драйвери стартували? | `dmesg` (лише на FC) | рядок запуску драйвера; `Conflicting config` — два драйвери на одному порту |
 | Модуль | модуль живий? | `<модуль> status`: `sensors`, `ekf2`, `commander`, `mavlink`, `logger`, `gps`, `dshot`, `pwm_out`, `uavcan`, `navigator` | не `not running`; у `ekf2 status` — прапорці оцінок 1 |
 | Топік | дані йдуть і з якою частотою? | `listener <топік> -n 5`, `uorb top` | нові повідомлення, а не `Giving up`; частота — як у модуля, що публікує |
-| Виконання | чи вистачає процесора? | `top` (FC), `work_queue status`; у SITL — `listener cpuload` | завантаження нижче `COM_CPU_MAX` = 95 % із запасом |
+| Виконання | чи вистачає процесора? | `top` (FC), `work_queue status`; у SITL — `listener cpuload` | навантаження нижче `COM_CPU_MAX` = 95 % із запасом |
 | Модуль | перезапустити після зміни параметра | `<модуль> stop` / `start` | лише на землі, без арму |
 | Commander | чому немає арму? | `commander check`, потім `dmesg` | рядки `Preflight Fail: …` |
 | Параметри | яке значення реально стоїть? | `param show <ім'я>` | `x` — параметр використовується; `+` — значення відрізняється від типового; `*` — змінено і ще не записано |
