@@ -1,0 +1,43 @@
+# Production gate (decision D2, smallest form): the VPS deploys the `production` branch, and only this
+# workflow moves it — to a `main` commit whose content-ci run passed. A red or cancelled run never reaches
+# the server; the site stays on the last green commit.
+name: promote-production
+
+on:
+  workflow_run:
+    workflows: [content-ci]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: promote-production
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fast-forward production to the green commit
+        env:
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --heads origin production >/dev/null; then
+            git fetch -q origin production
+            # Never move production backwards: an older green run finishing late is ignored.
+            if git merge-base --is-ancestor "$SHA" origin/production; then
+              echo "production already contains $SHA"; exit 0
+            fi
+            if ! git merge-base --is-ancestor origin/production "$SHA"; then
+              echo "::error::$SHA does not descend from production; refusing a non-fast-forward move"; exit 1
+            fi
+          fi
+          git push origin "$SHA:refs/heads/production"
+          echo "production -> $SHA"

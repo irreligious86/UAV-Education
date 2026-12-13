@@ -96,6 +96,29 @@ database superuser without a person in between, and the server does not wait for
 rule in `CONTRIBUTING.md`: run `supabase/tests` locally before a migration is pushed, never edit an
 applied migration.
 
+## Production gate (decision D2, smallest form), 2026-12-13
+
+Before: the VPS pulled `main` every ten minutes, so a commit reached the site before CI had judged it.
+Now: `.github/workflows/promote.yml` runs after every `content-ci` run on `main` and, only when it passed,
+fast-forwards the branch `production` to that commit (never backwards, never a non-fast-forward).
+`tools/vps/update-site.sh` deploys `production`, falling back to `main` while that branch does not exist.
+A red or cancelled run therefore never reaches the server; the site stays on the last green commit.
+The delay is the CI time, about five minutes, plus the ten-minute timer.
+
+The server keeps its own root-owned copy of the script, so the gate takes effect after one command,
+run by Alex (it asks for his sudo password):
+
+```
+sudo curl -fsSL https://raw.githubusercontent.com/irreligious86/UAV-Education/main/tools/vps/update-site.sh -o /opt/uav-education/update-site.sh && sudo systemctl start uav-site-update.service && journalctl -u uav-site-update.service -n 3 --no-pager
+```
+
+The last line should end with `updated to <sha> from production` or show no update (already current).
+Rollback: put the old script back with the same command pointing at the commit before this change, or
+delete the `production` branch — the script then falls back to `main`.
+
+Not covered yet (the fuller D2, slot 97): building the site in CI instead of committing generated pages,
+and gating database migrations on their check.
+
 ## Adding a user (docs/MULTIUSER-PLAN.md §16)
 
 The admin page writes down who is expected — address, name, role, group — and the sign-up trigger applies it. The
