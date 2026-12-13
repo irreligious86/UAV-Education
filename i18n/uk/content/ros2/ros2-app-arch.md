@@ -22,7 +22,7 @@ related:
 next:
   - ros2-nav
 source: content/ros2/ros2-app-arch.md
-source_hash: 4b24407cdc7e
+source_hash: edd2a33856e0
 ---
 
 ## summary

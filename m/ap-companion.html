@@ -125,7 +125,7 @@ class Mission:
         if self.state == &quot;ARM_TAKEOFF&quot; and time.time() - self.t0 &gt; 20 and self.alt &lt; 9:
             self.m.set_mode(self.m.mode_mapping()[&quot;LAND&quot;]); return self.go(&quot;PILOT&quot;)
         # ... the remaining transitions follow the table</code></pre>
-<p>Такой код легко тестировать: подмените <code>m</code> фейковым соединением (как в <code>examples/mavlink/tests</code>) и проверьте каждую строку таблицы, включая «пилот забрал управление посреди TASK».</p>
+<p>Такой код легко тестировать: подмени <code>m</code> фейковым соединением (как в <code>examples/mavlink/tests</code>) и проверь каждую строку таблицы, включая «пилот забрал управление посреди TASK».</p>
 <h4 id="bezopasnost-pri-razrabotke" class="md-subheading">Безопасность при разработке</h4>
 <ul><li>Всё сначала в SITL. Тот же код, тот же порт, только адрес другой.</li><li>Пилот с пультом и тумблером на LOITER/RTL — всегда, даже когда «точно работает».</li><li>Геозона включена и проверена.</li><li>Первые реальные тесты — только цели по позиции на малой высоте; скорость — потом.</li></ul>
 <h4 id="pitanie-zagruzka-i-storozh-companion" class="md-subheading">Питание, загрузка и сторож companion</h4>

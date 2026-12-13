@@ -186,7 +186,7 @@ for dev in (&quot;/dev/ttyTHS0&quot;, &quot;/dev/ttyTHS1&quot;):
             print(dev, &quot;OK&quot; if s.readline() == b&quot;loopback-test\n&quot; else &quot;no echo&quot;)
     except serial.SerialException as e:
         print(dev, &quot;error:&quot;, e)</code></pre>
-<p>Ровно один порт должен ответить OK — это и есть пины 8/10 на вашей системе. «Permission denied» — группа dialout или консоль на порту; «no echo» на обоих — пины не те или UART выключен в device tree (Jetson-IO: <code>sudo /opt/nvidia/jetson-io/jetson-io.py</code>). Если планируешь 3 Мбод, повтори петлю с <code>3000000</code> вместо <code>921600</code>: петля проверяет UART Jetson, но не кабель до Pixhawk — финальная проверка скорости делается в шаге 4 по счётчику <code>Payload tx</code> без обрывов сессии.</p>
+<p>Ровно один порт должен ответить OK — это и есть пины 8/10 на твоей системе. «Permission denied» — группа dialout или консоль на порту; «no echo» на обоих — пины не те или UART выключен в device tree (Jetson-IO: <code>sudo /opt/nvidia/jetson-io/jetson-io.py</code>). Если планируешь 3 Мбод, повтори петлю с <code>3000000</code> вместо <code>921600</code>: петля проверяет UART Jetson, но не кабель до Pixhawk — финальная проверка скорости делается в шаге 4 по счётчику <code>Payload tx</code> без обрывов сессии.</p>
 <h4 id="shag-3-mavlink-kanal" class="md-subheading">Шаг 3. MAVLink-канал</h4>
 <p>Параметры PX4 в QGC: <code>MAV_1_CONFIG = TELEM 2</code>, <code>MAV_1_MODE = Onboard</code>, <code>SER_TEL2_BAUD = 921600</code>, перезагрузка. Перемычку снять, подключить TX/RX/GND (питание Jetson — от своего DC-DC, пропеллеры сняты на всё время шагов 3–6). Проверка:</p>
 <pre class="cli-block"><code>from pymavlink import mavutil

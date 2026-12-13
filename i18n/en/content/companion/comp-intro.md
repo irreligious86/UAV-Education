@@ -15,7 +15,7 @@ related:
 next:
   - comp-mavlink
 source: content/companion/comp-intro.md
-source_hash: 79f1b11d86cf
+source_hash: a4efc681e1a2
 ---
 
 ## summary

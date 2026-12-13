@@ -15,7 +15,7 @@ related:
 next:
   - inav-wing
 source: content/inav/inav-missions.md
-source_hash: 34c0ecd09f96
+source_hash: ffa9efbccee3
 ---
 
 ## summary

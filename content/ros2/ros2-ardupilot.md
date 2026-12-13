@@ -91,7 +91,7 @@ MAVROS — узел, который держит MAVLink-соединение и
 | | PX4 uXRCE-DDS | ArduPilot AP_DDS | MAVROS |
 |---|---|---|---|
 | Что на проводе | uORB-структуры через XRCE | DDS-клиент, стандартные типы ROS | MAVLink |
-| Система координат на стороне ROS | NED/FRD (конвертируете сами) | ENU/FLU (конвертирует прошивка) | ENU/FLU (конвертирует MAVROS) |
+| Система координат на стороне ROS | NED/FRD (конвертируешь сам) | ENU/FLU (конвертирует прошивка) | ENU/FLU (конвертирует MAVROS) |
 | Совместимость версий | px4_msgs = версия PX4, суффиксы _vN | ardupilot_msgs из той же ветки | диалект MAVLink, устойчиво |
 | Охват функций | всё, что в dds_topics.yaml | набор /ap/*, растёт | почти весь MAVLink |
 | Внешнее управление | Offboard, поток > 2 Гц | GUIDED, `GUID_TIMEOUT` | GUIDED/Offboard через setpoint_* |
@@ -233,13 +233,13 @@ ros2 service call /ap/experimental/takeoff ardupilot_msgs/srv/Takeoff "{alt: 10.
 Курсовой вариант с Docker — `examples/ros2-docker` (`docker compose --profile ardupilot up --build`). Без лаунча вручную: агент `ros2 run micro_ros_agent micro_ros_agent udp4 -p 2019`, SITL — `sim_vehicle.py -v ArduCopter --enable-DDS` с `DDS_ENABLE 1`. Ожидаемое (по README 4.7.2): узел `/ap`, сервисы `/ap/arm_motors`, `/ap/mode_switch`, `/ap/prearm_check`, `/ap/experimental/takeoff`; в MAVProxy — `DDS: Initialization passed`. Прерывание: если за 60 с после старта агента нет `/ap` в `ros2 node list` — сверить `DDS_DOMAIN_ID` с `ROS_DOMAIN_ID` и порт агента с `DDS_UDP_PORT`, а не пересобирать.
 
 ### Шаг 5. Квадрат через AP_DDS (не прогонялось здесь)
-`ros2 launch uav_ros2_labs ap_square.launch.py`. Сверьте переходы автомата в логе с режимами в Mission Planner/QGC. Постройте траекторию из `/tmp/ap_flight.csv`. Остановите узел посреди квадрата и измерьте по логу ArduPilot, через сколько аппарат остановился — сравните с `GUID_TIMEOUT`.
+`ros2 launch uav_ros2_labs ap_square.launch.py`. Сверь переходы автомата в логе с режимами в Mission Planner/QGC. Построй траекторию из `/tmp/ap_flight.csv`. Останови узел посреди квадрата и измерь по логу ArduPilot, через сколько аппарат остановился — сравни с `GUID_TIMEOUT`.
 
 ### Шаг 6. Тот же квадрат через MAVROS (не прогонялось здесь)
-Напишите обёртку `mavros_square.py` (тот же автомат): `/mavros/state` → armed/mode, `/mavros/local_position/pose` → позиция, `/mavros/setpoint_position/local` → уставки, сервисы `cmd/arming`, `set_mode` (custom_mode "GUIDED"), `cmd/takeoff`. Проверьте, что тесты автомата не пришлось трогать.
+Напиши обёртку `mavros_square.py` (тот же автомат): `/mavros/state` → armed/mode, `/mavros/local_position/pose` → позиция, `/mavros/setpoint_position/local` → уставки, сервисы `cmd/arming`, `set_mode` (custom_mode "GUIDED"), `cmd/takeoff`. Проверь, что тесты автомата не пришлось трогать.
 
 ### Шаг 7. Сравнение (не прогонялось здесь)
-Измерьте задержку «уставка → изменение скорости в позе» для AP_DDS и MAVROS (по меткам времени в bag), загрузку CPU агента и MAVROS, и заполните таблицу из теории своими цифрами.
+Измерь задержку «уставка → изменение скорости в позе» для AP_DDS и MAVROS (по меткам времени в bag), загрузку CPU агента и MAVROS, и заполни таблицу из теории своими цифрами.
 
 
 ### Что должно получиться и что записать

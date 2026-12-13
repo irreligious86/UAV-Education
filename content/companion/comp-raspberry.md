@@ -30,12 +30,12 @@ Raspberry Pi на борту — классический первый companion
 Питание Pi — от отдельного BEC 5 В с запасом по току (Pi 4/5 под нагрузкой — больше ампера), не с порта телеметрии FC.
 
 ### UART на Raspberry Pi
-По умолчанию UART занят консолью Linux. В `raspi-config` → Interface Options → Serial Port: консоль по serial — **нет**, аппаратный порт — **да**. После перезагрузки порт доступен как `/dev/serial0` — так на Pi 3/4. **На Pi 5** `/dev/serial0` указывает на отладочный разъём (`/dev/ttyAMA10`), а UART на GPIO 14/15 включается строкой `dtoverlay=uart0-pi5` (так в документации Raspberry Pi; встречается и `dtparam=uart0=on`) в `/boot/firmware/config.txt` и называется `/dev/ttyAMA0` — в примерах ниже подставьте его. На Pi 3/4 основной UART по умолчанию отдан Bluetooth, а на GPIO остаётся mini-UART, скорость которого «плавает» вместе с частотой ядра: для стабильных 921600 — `enable_uart=1` и `dtoverlay=disable-bt` в `config.txt`.
+По умолчанию UART занят консолью Linux. В `raspi-config` → Interface Options → Serial Port: консоль по serial — **нет**, аппаратный порт — **да**. После перезагрузки порт доступен как `/dev/serial0` — так на Pi 3/4. **На Pi 5** `/dev/serial0` указывает на отладочный разъём (`/dev/ttyAMA10`), а UART на GPIO 14/15 включается строкой `dtoverlay=uart0-pi5` (так в документации Raspberry Pi; встречается и `dtparam=uart0=on`) в `/boot/firmware/config.txt` и называется `/dev/ttyAMA0` — в примерах ниже подставь его. На Pi 3/4 основной UART по умолчанию отдан Bluetooth, а на GPIO остаётся mini-UART, скорость которого «плавает» вместе с частотой ядра: для стабильных 921600 — `enable_uart=1` и `dtoverlay=disable-bt` в `config.txt`.
 
 ### Маршрутизация
 Один UART, а потребителей несколько: GCS по Wi-Fi, твой скрипт, запись tlog. Решение — маршрутизатор MAVLink: `mavlink-router` или `mavp2p` читает порт и раздаёт по UDP/TCP всем подключённым. Скрипты тогда подключаются к локальному UDP-порту, а не к `/dev/serial0` напрямую, и не мешают друг другу.
 
-{{diagram:mavlink-routing|mavlink-router раздаёт один UART-поток FC нескольким потребителям: GCS, вашим скриптам и логгеру.}}
+{{diagram:mavlink-routing|mavlink-router раздаёт один UART-поток FC нескольким потребителям: GCS, твоим скриптам и логгеру.}}
 
 ### Питание: бюджет, а не «какой-нибудь BEC»
 Raspberry Pi 5 рассчитан на 5.1 В / 5 А (27 Вт): в простое он берёт около 3 Вт, под полной нагрузкой CPU — 7–8 Вт, сверху камера, USB-модем или Wi-Fi-адаптер. Пример бюджета:
@@ -177,7 +177,7 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now uav-telemetry
 journalctl -u uav-telemetry -f
 ```
-`pilot` — условное имя: с 2022 года в Raspberry Pi OS нет пользователя `pi` по умолчанию, подставьте в `User=` и в путь `ExecStart=` пользователя, созданного в Raspberry Pi Imager. `LogsDirectory=uav` — systemd сам создаёт `/var/log/uav` с владельцем этого пользователя; без этого скрипт без прав root не сможет создать каталог в `/var/log`, и сервис уйдёт в цикл перезапусков. Проверка сторожевого таймера: `sudo kill -STOP $(systemctl show -p MainPID --value uav-telemetry)` замораживает процесс — через 10 с в журнале будет `Watchdog timeout`, и systemd перезапустит сервис.
+`pilot` — условное имя: с 2022 года в Raspberry Pi OS нет пользователя `pi` по умолчанию, подставь в `User=` и в путь `ExecStart=` пользователя, созданного в Raspberry Pi Imager. `LogsDirectory=uav` — systemd сам создаёт `/var/log/uav` с владельцем этого пользователя; без этого скрипт без прав root не сможет создать каталог в `/var/log`, и сервис уйдёт в цикл перезапусков. Проверка сторожевого таймера: `sudo kill -STOP $(systemctl show -p MainPID --value uav-telemetry)` замораживает процесс — через 10 с в журнале будет `Watchdog timeout`, и systemd перезапустит сервис.
 
 ### Шаг 4. Питание и температура под нагрузкой
 Нагрузить CPU (`stress-ng --cpu 4 --timeout 300s` или свой алгоритм зрения) и раз в 10 с записывать `vcgencmd measure_temp` и `vcgencmd get_throttled`. Записать: через сколько секунд начался троттлинг (если начался), была ли просадка питания. Повторить с радиатором или обдувом и с другим BEC. Если Pi питается от BEC аппарата на полётной батарее — пропеллеры сняты на весь тест.

@@ -295,7 +295,7 @@ jobs:
         run: check-jsonschema --builtin-schema vendor.github-workflows .github/workflows/*.yml
       - name: Config invariants
         run: python3 tools/check_configs.py fleet.yaml</code></pre>
-<p>Правила, чьи параметры переименованы между версиями (<code>RTL_ALT</code> → <code>RTL_ALT_M</code> в 4.7), держите с обоими именами, или проверяйте версию прошивки из README аппарата. Для Betaflight — тот же подход по строкам <code>set name = value</code> из <code>diff all</code>.</p>
+<p>Правила, чьи параметры переименованы между версиями (<code>RTL_ALT</code> → <code>RTL_ALT_M</code> в 4.7), держи с обоими именами, или проверяй версию прошивки из README аппарата. Для Betaflight — тот же подход по строкам <code>set name = value</code> из <code>diff all</code>.</p>
 <h4 id="shag-4-prognat-ci-lokalno-pyat-sluchaev" class="md-subheading">Шаг 4. Прогнать CI локально: пять случаев</h4>
 <p>Скрипт ниже выполняет цепочку проверок из workflow (через <code>&amp;&amp;</code>, как в job) пять раз: (A) снимок как выгружен; (B) починка — RC- и батарейный failsafe, геозона, RTL 30 м, notch, failsafe Betaflight <code>DROP</code>; (C) mutation test — <code>FS_THR_ENABLE</code> обратно в 0; (D) в манифесте прошивку viking2 подняли до 2025.12.5, а <code>diff all</code> оставили от 4.5.3; (E) опечатка в манифесте. Запуск: <code>bash run_ci_lab.sh &lt;копия fleet/&gt;</code> — копия, потому что скрипт правит файлы через <code>sed</code>.</p>
 <pre class="cli-block"><code>#!/bin/bash

@@ -18,7 +18,7 @@ related:
 next:
   - bf-cli-automation
 source: content/betaflight/bf-rpm-filter.md
-source_hash: 5e5b1d79f375
+source_hash: cffc7bba2f61
 ---
 
 ## summary

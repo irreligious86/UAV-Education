@@ -16,7 +16,7 @@ related:
 next:
   - ap-companion
 source: content/companion/comp-raspberry.md
-source_hash: 5fbd7c7beb34
+source_hash: 913ca0c4b4c7
 ---
 
 ## summary

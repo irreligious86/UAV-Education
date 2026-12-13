@@ -20,7 +20,7 @@ related:
 next:
   - per-landing
 source: content/companion/per-geometry.md
-source_hash: 099d55a703b9
+source_hash: 8f601a4d2e58
 ---
 
 ## summary

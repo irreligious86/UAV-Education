@@ -55,7 +55,7 @@ related:
 next:
   - bf-ports
 source: content/betaflight/bf-intro.md
-source_hash: e965195f61b1
+source_hash: d44732d487f7
 ---
 
 ## summary

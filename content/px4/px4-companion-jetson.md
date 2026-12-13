@@ -206,7 +206,7 @@ for dev in ("/dev/ttyTHS0", "/dev/ttyTHS1"):
     except serial.SerialException as e:
         print(dev, "error:", e)
 ```
-Ровно один порт должен ответить OK — это и есть пины 8/10 на вашей системе. «Permission denied» — группа dialout или консоль на порту; «no echo» на обоих — пины не те или UART выключен в device tree (Jetson-IO: `sudo /opt/nvidia/jetson-io/jetson-io.py`). Если планируешь 3 Мбод, повтори петлю с `3000000` вместо `921600`: петля проверяет UART Jetson, но не кабель до Pixhawk — финальная проверка скорости делается в шаге 4 по счётчику `Payload tx` без обрывов сессии.
+Ровно один порт должен ответить OK — это и есть пины 8/10 на твоей системе. «Permission denied» — группа dialout или консоль на порту; «no echo» на обоих — пины не те или UART выключен в device tree (Jetson-IO: `sudo /opt/nvidia/jetson-io/jetson-io.py`). Если планируешь 3 Мбод, повтори петлю с `3000000` вместо `921600`: петля проверяет UART Jetson, но не кабель до Pixhawk — финальная проверка скорости делается в шаге 4 по счётчику `Payload tx` без обрывов сессии.
 
 ### Шаг 3. MAVLink-канал
 Параметры PX4 в QGC: `MAV_1_CONFIG = TELEM 2`, `MAV_1_MODE = Onboard`, `SER_TEL2_BAUD = 921600`, перезагрузка. Перемычку снять, подключить TX/RX/GND (питание Jetson — от своего DC-DC, пропеллеры сняты на всё время шагов 3–6). Проверка:

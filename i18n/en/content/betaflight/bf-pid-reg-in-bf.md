@@ -30,7 +30,7 @@ related:
 next:
   - bf-cli
 source: content/betaflight/bf-pid-reg-in-bf.md
-source_hash: 3d70d97c8a28
+source_hash: 23206c9c80ca
 ---
 
 ## summary

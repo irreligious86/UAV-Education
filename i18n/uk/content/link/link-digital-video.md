@@ -27,7 +27,7 @@ related:
 next:
   - ops-field
 source: content/link/link-digital-video.md
-source_hash: 54e766b00065
+source_hash: 9a27af6b8a46
 ---
 
 ## summary
