@@ -14,9 +14,9 @@ a finished step is still ticked there.
 
 **Model (Alex, 2026-12-11):** no Fable for anything. The steps run on `claude-opus-5-5`; every helper agent gets `model: "opus"`.
 
-**Urgent (Alex, 2026-12-10 16:20 UTC): Ukrainian first.** Until every lesson, data string, quiz, task bank and caption is Ukrainian and checked, the queue holds only that work; translators run in parallel (up to five) and each batch gets its fresh-reader check before its commit.
+**Ukrainian first (Alex, 2026-12-10) — done 13 Dec.** Every lesson, data string, quiz, task bank and caption is Ukrainian and checked (second reading and glossary sweep closed, `47a5d86`). **Rule (weekly review 13 Dec):** new content ships in three languages — each content row is followed by its translation row.
 
-**Hourly image (Alex, 2026-12-08):** besides the top row, every hourly run styles one lesson with a hero image: the next lesson in `docs/GRAPHIC-STYLE-PLAN.md` § "Hourly image", rendered in the container (`docs/LESSON-IMAGES.md` § "Making a render"), committed with its own message, and the lesson link sent to Alex for approval. The image is not a queue row and does not replace the queue step.
+**Hourly image (Alex, 2026-12-08)** — superseded by the 6-hour cadence (11 Dec) and the local GPU (12 Dec) above. When the PC is offline the step skips the picture (a three.js render costs what Alex wanted to save); the owed renders ap-heavy and f-esc-firmware are done when a step has room.
 
 **Rule (2026-12-08 audit, from ten red CI runs):** a commit carries the full `publish.py` output, or it waits for the batch it is parked behind; never push source changes with "pages rebuilt with the next commit".
 
@@ -43,17 +43,16 @@ and re-arms itself with it.
 
 ## Queue
 
-**Alex, 2026-12-07 evening: language fixes have priority over new content** (`docs/audit/LANGUAGES.md`). English is
-the source and must read as English; Russian and Ukrainian must be full translations, not stubs. The engineering
-slots 60–65 wait behind L1–L4.
+**Language work is done (13 Dec); week-3 content resumes** in the order of `docs/audit/GAPS.md` §3, as revised by the weekly review of 13 Dec (`docs/reviews/2026-12-13-progress-and-plan-review.md`).
 
 | # | Step | From | Why now |
 |---|---|---|---|
-| 1 | Production gate (D2, smallest form): **repo side done 13 Dec 21:00** — `promote.yml` moves `production` to green `main` commits, `update-site.sh` deploys `production`. Left: Alex runs the one server command in `docs/DEPLOY-VPS.md` § "Production gate" (his sudo); then check the timer log shows `from production` | weekly review | waits for Alex |
-| 2 | Slots 60–61: capstone worked example | DEV-PLAN-4W | content |
-| 3 | Ukrainian term sweep leftovers: ЦВ vs ЦМ (one form course-wide), «у лозі»/«у логу», «по UART»/«через UART», «серійний підвіс» in inav-mixer-vtol | readers' notes, 10–11 Dec | needs one decision per pair, then a scripted pass with a reader |
-| 4 | Russian address form: 15 lessons (bf-blackbox, math-*, ros2-basics, ros2-nav, ros2-px4 and others) and 88 quiz/task banks address the reader only as «вы» while the course norm is «ты» (≈1900 «ты» forms vs ≈620 «вы»); mixed files were fixed 13 Dec (A-124…A-151). Converting the rest is one larger editorial job — ask Alex before doing it | reader 13 Dec | decision first |
-| 5 | Regenerate the rf-antennas `polarization-loss` diagram (`scripts/diagrams/wave2.py`): it still says «−20 дБ и хуже» for both cases; the caption now gives crossed linear 20–30 dB (10–20 in flight), opposite hands 15–20 dB; new strings in three languages. Also ask Alex on bf-failsafe `failsafe_delay`: kept 15 in the lab with an explanation (A-159), or 10 with recomputed criteria | finding A-120, A-159 | small |
+| 1 | Make the documents true: DEV-PLAN L43 ("Ukrainian frozen"), the hourly-chain schedule, D2 and D7 rows; PLAN-INBOX open notes answered or superseded, standing notes vs the 6-hour cadence; LANGUAGES.md via `python3 scripts/i18n_report.py --write`; write the missing weekly report for 8–13 Dec (`docs/reports/`) | weekly review 13 Dec | the documents contradict each other again |
+| 2 | Fix medium findings A-111 (ops-weather, 25 vs 30 °C) and A-114 (f-remote-id-security, connection string) in ru/en/uk | weekly review 13 Dec | two medium findings missed since 10 Dec |
+| 3 | Fix the low findings of 10 Dec: A-107, A-109, A-110, A-112, A-115, A-116, in three languages | REGISTER | small, missed |
+| 4 | Regenerate the rf-antennas `polarization-loss` diagram (`scripts/diagrams/wave2.py`) — crossed linear 20–30 dB (10–20 in flight), opposite hands 15–20 dB — with strings in three languages | A-120 leftover | small |
+| 5 | Slot 60 (shrunk per GAPS §3: adopt the des-sizing vehicle for the capstone worked example) | DEV-PLAN-4W | week-3 content resumes |
+| 6 | Slot 61, then slot 62 (independent check of the numbers), then the capstone in Ukrainian; continue down the review's list: 63, 64, 65, eng-docs uk, 67, 68, 69+72, 70, electronics uk, 73–74, 75, 76, 77, reliability uk, 78–79, 80, 81 (rescoped), navigation uk, 83, weekly report | weekly review 13 Dec | the order for the next ~2 weeks |
 
 Then: L6 (the 1084 empty Ukrainian data strings, 4–5 steps plus a check) and the L7 pilot (`math` and
 `design`, 3 steps, to measure the translation rate) once D7 lands; the flip dry run in a worktree with
@@ -74,6 +73,13 @@ when Alex can answer fetch prompts.
 
 | Item | What Alex does | Unblocks |
 |---|---|---|
+| Production gate (D2, smallest form) | one server command, `docs/DEPLOY-VPS.md` § "Production gate" (his sudo) | the server deploys only CI-green commits (`production` exists since 13 Dec 21:08) |
+| Cadence after ~18 Dec | keep one step every 6 hours, or another | whether weeks 3–4 fit by 31 Dec (review 13 Dec: ~47 steps needed) |
+| Audit scope | a 20-lesson sample or all 157 | brief §9 criterion 1 (19/176 audited) |
+| Ukrainian term pairs | ЦВ or ЦМ; «у лозі» or «у логу»; «по UART» or «через UART» | one sweep row with a reader |
+| Russian «вы» → «ты» | yes or no for 15 lessons and 88 banks still in «вы» | three rows |
+| Plan drops and deferrals | confirm the list in the 13 Dec review (slot 106, 82, 99–100 apply; defer 85–87, 93–94, 97–98, 101, full audit) | a shorter, honest plan |
+| bf-failsafe `failsafe_delay` | keep 15 in the lab (explained, A-159) or 10 with recomputed criteria | — |
 | Decision D6 | choose who writes the private items of graded control tests and final exams (`docs/CONTROL-TESTS.md`, three options) | real graded banks; until then `scripts/make_exam_bank.py` builds public-only final exams (a timed review, `docs/FINAL-EXAMS.md`) |
 | Sign-up and the invitation letter, now that mail works | register again on the phone (the letter comes from noreply@voron-cloud.uk; check spam), and press «отправить письмо» next to an invite on «Админка» | confirms the whole path end to end; the server-side test letter was accepted by Brevo on 8 Dec |
 | Adding a user | migrations 0014 and 0015 apply themselves within 10 minutes of the push; after that «Админка» → «Добавить пользователя» writes the roster row, and `tools/vps/backend/add-user.sh --invite --email … --username …` creates the account on the server | the mechanism Alex asked for (docs/MULTIUSER-PLAN.md §16) |
@@ -88,6 +94,7 @@ when Alex can answer fetch prompts.
 
 | When (UTC) | After | Change and reason |
 |---|---|---|
+| 2026-12-13 22:00 | Weekly review (`docs/reviews/2026-12-13-progress-and-plan-review.md`): Ukrainian done, weeks 3–4 not started, A-111/A-114 and six low findings were in no row, documents stale | Queue rebuilt: documents, missed findings, polarization diagram, then week-3 content in GAPS §3 order with a translation row after each content block. Production gate, term pairs, «ты» conversion, audit scope, cadence after 18 Dec and the drops/deferrals moved to Alex. |
 | 2026-12-13 21:00 | Step: production gate, repo side — the `promote-production` workflow and the gated update script, documented with the one server command for Alex. PC offline, image skipped | Row 1 now waits for Alex; next step takes row 2 (slots 60–61, capstone). |
 | 2026-12-13 15:00 | Step: findings A-117…A-123 and A-156…A-163 fixed in ru/en/uk from the repo's own evidence (2b71b8b) — link budget crossings by the lesson's model, 2S voltage, C-rate, blackbox log rate and duration, rxfail index, AHRS flag decode, inav-ipf rule 4 activator, PX4 SITL wording. PC offline, image skipped | Row closed; production gate is now row 1. New small row: the polarization diagram and the failsafe_delay choice. |
 | 2026-12-13 09:00 | Step: the ~40 Russian slips of 10 Dec (list lost) re-found by a fresh scan and logged A-124…A-163: 32 editorial fixed in all languages (mixed «вы»/«ты» → «ты» in 28 files, Latin list letters, bf-cli step reference), 5 doubtful figures and 3 reader questions open. PC offline, image skipped | Row closed; the open figures join the findings row; new last row: all-«вы» lessons and banks wait for Alex's word. |
@@ -99,4 +106,3 @@ when Alex can answer fetch prompts.
 | 2026-12-11 22:00 | Midnight audit: 72 commits; uk and en banks 313/313 current; CI red once on a runner apt 403 (Microsoft repo), workflow hardened | Report `docs/daily/2026-12-11.md`. Queue unchanged; 6-hour cadence. |
 | 2026-12-11 21:00 | First 6-hour step (Alex: one step every 6 h for the week). Done: uk tools-gazebo `мир.sdf` → `світ.sdf` in lesson and quiz; image bf-ports | Small step as asked. Queue: closing check of 26 early uk lessons (second reading of theory), Russian slips into the register, findings A-117…A-123, production gate, capstone, uk term pairs. |
 | 2026-12-11 16:45 | **English banks re-checked: 313/313 current**, every string read against the current Russian, all stamped; images bf-cli (and bf-setup-scratch earlier) | English was far cleaner than Ukrainian: no untranslated or stale item, no wrong answer; ~400 wording fixes (copular dashes, calques, US spelling) and ~15 distractors trimmed back to the current Russian. Two slips fixed at the Russian source with uk/en aligned: mav-sdk quiz («уставки не шли»), per-vision-pipeline task title (min → max altitude). A-122, A-123 logged. Both languages now flag a stale bank automatically. |
-| 2026-12-11 12:30 | JSON source hash done: `check_i18n` counts "banks current"; `scripts/stamp_bank_hash.py`; uk 313/313 stamped (all read today). Image: bf-setup-scratch | en banks 0/312 current — never compared with the current Russian; en has no `tasks/prereq-test.json`. Queued the English re-check on top. |
