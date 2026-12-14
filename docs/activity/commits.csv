@@ -1,4 +1,5 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-14T15:06:18+00:00,02a4d898,fix,foundation,"Fix low findings A-107, A-109, A-110, A-112, A-115 and part of A-116 in all languages",6,0,18,18,0,0,0,f-components-choice f-micro-whoop f-safety link-edgetx link-protocols ops-case-studies
 2026-12-14T09:03:45+00:00,c8e5f069,fix,,"Register: A-111, A-114 marked fixed; plan re-planned",0,0,0,0,0,0,0,
 2026-12-14T09:03:12+00:00,91383660,fix,foundation,Fix A-111 (ops-weather step 3 at +30 °C) and A-114 (f-remote-id-security script on the direct SITL port) in all languages,2,0,3,3,0,0,0,f-remote-id-security ops-weather
 2026-12-14T03:05:13+00:00,82b8282a,infra,,"Plan documents made true: 6-hour schedule, D2/D7, proposed drops noted, inbox closed, languages regenerated, report for 8–13 Dec",0,0,0,0,0,0,0,

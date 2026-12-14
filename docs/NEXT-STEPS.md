@@ -47,10 +47,9 @@ and re-arms itself with it.
 
 | # | Step | From | Why now |
 |---|---|---|---|
-| 1 | Fix the low findings of 10 Dec: A-107, A-109, A-110, A-112, A-115, A-116, in three languages | REGISTER | small, missed |
-| 2 | Regenerate the rf-antennas `polarization-loss` diagram (`scripts/diagrams/wave2.py`) — crossed linear 20–30 dB (10–20 in flight), opposite hands 15–20 dB — with strings in three languages | A-120 leftover | small |
-| 3 | Slot 60 (shrunk per GAPS §3: adopt the des-sizing vehicle for the capstone worked example) | DEV-PLAN-4W | week-3 content resumes |
-| 4 | Slot 61, then slot 62 (independent check of the numbers), then the capstone in Ukrainian; continue down the review's list: 63, 64, 65, eng-docs uk, 67, 68, 69+72, 70, electronics uk, 73–74, 75, 76, 77, reliability uk, 78–79, 80, 81 (rescoped), navigation uk, 83, weekly report | weekly review 13 Dec | the order for the next ~2 weeks |
+| 1 | Regenerate the rf-antennas `polarization-loss` diagram (`scripts/diagrams/wave2.py`) — crossed linear 20–30 dB (10–20 in flight), opposite hands 15–20 dB — with strings in three languages | A-120 leftover | small |
+| 2 | Slot 60 (shrunk per GAPS §3: adopt the des-sizing vehicle for the capstone worked example) | DEV-PLAN-4W | week-3 content resumes |
+| 3 | Slot 61, then slot 62 (independent check of the numbers), then the capstone in Ukrainian; continue down the review's list: 63, 64, 65, eng-docs uk, 67, 68, 69+72, 70, electronics uk, 73–74, 75, 76, 77, reliability uk, 78–79, 80, 81 (rescoped), navigation uk, 83, weekly report | weekly review 13 Dec | the order for the next ~2 weeks |
 
 Then: L6 (the 1084 empty Ukrainian data strings, 4–5 steps plus a check) and the L7 pilot (`math` and
 `design`, 3 steps, to measure the translation rate) once D7 lands; the flip dry run in a worktree with
@@ -92,6 +91,7 @@ when Alex can answer fetch prompts.
 
 | When (UTC) | After | Change and reason |
 |---|---|---|
+| 2026-12-14 15:00 | Step: low findings A-107 (f-safety tip speed from f-frame-mech's 24–36k rpm), A-109 (F405 in the PID-denominator limit), A-110, A-112 (four cases, not five), A-115 (both bound margins) fixed in ru/en/uk (02a4d89); A-116 partly — the CRSF minimum 172 vs 173 needs the spec (fetch, Alex). PC offline, image skipped | Row closed; the polarization diagram is row 1. |
 | 2026-12-14 09:00 | Step: A-111 (ops-weather step 3 now +30 °C, as the theory, script and self-check) and A-114 (f-remote-id-security script on the direct SITL port 5763) fixed in ru/en/uk (9138366). PC offline, image skipped | Row closed; the six low findings of 10 Dec are row 1. |
 | 2026-12-14 03:00 | Step: the documents made true — DEV-PLAN rule 2, 6-hour schedule, D2/D7 rows, proposed drops and deferrals noted on their slots (none deleted); PLAN-INBOX answered notes closed; LANGUAGES regenerated; the missing report for 8–13 Dec written (`docs/reports/2026-12-13-language-week.md`). PC offline, image skipped | Row closed; the missed findings A-111/A-114 are now row 1. |
 | 2026-12-13 22:00 | Weekly review (`docs/reviews/2026-12-13-progress-and-plan-review.md`): Ukrainian done, weeks 3–4 not started, A-111/A-114 and six low findings were in no row, documents stale | Queue rebuilt: documents, missed findings, polarization diagram, then week-3 content in GAPS §3 order with a translation row after each content block. Production gate, term pairs, «ты» conversion, audit scope, cadence after 18 Dec and the drops/deferrals moved to Alex. |
@@ -103,4 +103,3 @@ when Alex can answer fetch prompts.
 | 2026-12-12 15:00 | Step: row 1 batch 3 (6 lessons, 18 uk fixes); GPU: ap-heavy twice — quads with lettering, then a clean sprayer quad not published (the lesson is about X8 and octo, a quad would mislead) | ap-heavy goes to a three.js render; next GPU task payload-gimbal (an object with nothing to count). |
 | 2026-12-12 09:00 | Step: row 1 batch 2 (`tools`, 15 uk fixes); f-esc-firmware image rejected twice on the GPU (silkscreen gibberish) | Circuit boards go back to three.js; next GPU task aero-wing. Reader flags two Russian-source questions (ctl-theory «как аппарат», tools-overview PX4 SITL wording) for row 2. |
 | 2026-12-12 03:00 | Step: row 1 batch (6 lessons' uk theory re-read, 10 fixes); first image from Alex's local GPU (ops-applications, 2 of 6 variants rejected) | Row 1 continues with the `tools` batch; image pipeline moved to the PC (Alex 12 Dec); next task ops-case-studies queued there. |
-| 2026-12-11 22:00 | Midnight audit: 72 commits; uk and en banks 313/313 current; CI red once on a runner apt 403 (Microsoft repo), workflow hardened | Report `docs/daily/2026-12-11.md`. Queue unchanged; 6-hour cadence. |
