@@ -100,10 +100,10 @@
 <pre class="cli-block"><code>signing setup mysecretphrase</code></pre>
 <p>MAVProxy передаст ключ автопилоту и начнёт подписывать свои пакеты. Затем из отдельного скрипта без ключа попробовать сменить режим:</p>
 <pre class="cli-block"><code>from pymavlink import mavutil
-m = mavutil.mavlink_connection(&quot;udpin:0.0.0.0:14551&quot;); m.wait_heartbeat()
+m = mavutil.mavlink_connection(&quot;tcp:127.0.0.1:5763&quot;); m.wait_heartbeat()
 m.set_mode(&quot;GUIDED&quot;)                       # без подписи
 print(m.recv_match(type=&quot;COMMAND_ACK&quot;, blocking=True, timeout=3))</code></pre>
-<p>Подключение скрипта — через <code>--out udp:127.0.0.1:14551</code> у MAVProxy или отдельный порт SITL. Если команда проходит через MAVProxy, это ожидаемо: MAVProxy подключён к SERIAL0 SITL (<code>tcp:127.0.0.1:5760</code>), а канал 0 ArduPilot считает защищённым (как USB) и принимает неподписанные пакеты, — подключите скрипт к порту SITL напрямую (<code>tcp:127.0.0.1:5763</code>, SERIAL2). Записать: принят ли режим без ключа, затем — с ключом:</p>
+<p>Скрипт подключается к порту SITL напрямую (<code>tcp:127.0.0.1:5763</code>, SERIAL2), не через MAVProxy: MAVProxy подключён к SERIAL0 SITL (<code>tcp:127.0.0.1:5760</code>), а канал 0 ArduPilot считает защищённым (как USB) и принимает неподписанные пакеты, — через <code>--out</code> MAVProxy команда без ключа пройдёт, и подпись ничего не покажет. Записать: принят ли режим без ключа, затем — с ключом:</p>
 <pre class="cli-block"><code>import hashlib
 key = hashlib.sha256(b&quot;mysecretphrase&quot;).digest()   # MAVProxy делает ключ так же
 m.setup_signing(key, sign_outgoing=True)</code></pre>

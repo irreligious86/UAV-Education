@@ -20,7 +20,7 @@ related:
 next:
   - mav-component
 source: content/foundation/f-remote-id-security.md
-source_hash: 1e1fc8b0b811
+source_hash: 94ed19b8d4f5
 ---
 
 ## summary
@@ -113,11 +113,11 @@ signing setup mysecretphrase
 MAVProxy will pass the key to the autopilot and start signing its packets. Then, from a separate script without the key, try to change the mode:
 ```python
 from pymavlink import mavutil
-m = mavutil.mavlink_connection("udpin:0.0.0.0:14551"); m.wait_heartbeat()
+m = mavutil.mavlink_connection("tcp:127.0.0.1:5763"); m.wait_heartbeat()
 m.set_mode("GUIDED")                       # unsigned
 print(m.recv_match(type="COMMAND_ACK", blocking=True, timeout=3))
 ```
-Connect the script via `--out udp:127.0.0.1:14551` in MAVProxy or a separate SITL port. If the command goes through MAVProxy, that is expected: MAVProxy is connected to SITL's SERIAL0 (`tcp:127.0.0.1:5760`), and ArduPilot treats channel 0 as secure (like USB) and accepts unsigned packets, so connect the script directly to a SITL port (`tcp:127.0.0.1:5763`, SERIAL2). Write down whether the mode was accepted without the key, then with the key:
+The script connects directly to a SITL port (`tcp:127.0.0.1:5763`, SERIAL2), not through MAVProxy: MAVProxy is connected to SITL's SERIAL0 (`tcp:127.0.0.1:5760`), and ArduPilot treats channel 0 as secure (like USB) and accepts unsigned packets, so through a MAVProxy `--out` the command passes without a key and signing shows nothing. Write down whether the mode was accepted without the key, then with the key:
 ```python
 import hashlib
 key = hashlib.sha256(b"mysecretphrase").digest()   # MAVProxy derives the key the same way

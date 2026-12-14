@@ -27,7 +27,7 @@ related:
 next:
   - ops-field
 source: content/foundation/ops-weather.md
-source_hash: f5d20192c581
+source_hash: f5dbc83b238d
 ---
 
 ## summary
@@ -105,7 +105,7 @@ For the nearest weather station, take the wind at 10 m and the gusts. Calculate 
 From a flight log in wind (or tethered in front of a fan, roughly; the props are on, so the flight rules apply: the tether anchored to a heavy base, nobody within 15 m (30 m for 7″ and larger), the pilot in safety glasses; abort: disarm with the ARM switch): the hover throttle and the mean tilt. Find the aircraft's maximum horizontal speed in a position-holding mode (documentation or a flight: nobody within 15 m (30 m for 7″ and larger) of the whole path; abort: sticks to center — the position-holding mode stops the aircraft — and land). Calculate the gust limit and compare it with the table from step 1: at what height you must not fly today.
 
 ### Step 3. Density altitude
-For your own site (elevation, typical summer temperature) and for a trip to the mountains (2000 m, +25 °C), calculate the density altitude, the density ratio and the change in thrust-to-weight ratio and hover time of your aircraft. A script for checking:
+For your own site (elevation, typical summer temperature) and for a trip to the mountains (2000 m, +30 °C), calculate the density altitude, the density ratio and the change in thrust-to-weight ratio and hover time of your aircraft. A script for checking:
 ```python
 def rho(h):              # ISA, h is density altitude, m
     return 1.225 * (1 - 2.25577e-5 * h) ** 4.2559

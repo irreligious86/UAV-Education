@@ -20,7 +20,7 @@ related:
 next:
   - mav-component
 source: content/foundation/f-remote-id-security.md
-source_hash: 1e1fc8b0b811
+source_hash: 94ed19b8d4f5
 ---
 
 ## summary
@@ -113,11 +113,11 @@ signing setup mysecretphrase
 MAVProxy передасть ключ автопілотові й почне підписувати свої пакети. Потім з окремого скрипту без ключа спробувати змінити режим:
 ```python
 from pymavlink import mavutil
-m = mavutil.mavlink_connection("udpin:0.0.0.0:14551"); m.wait_heartbeat()
+m = mavutil.mavlink_connection("tcp:127.0.0.1:5763"); m.wait_heartbeat()
 m.set_mode("GUIDED")                       # без підпису
 print(m.recv_match(type="COMMAND_ACK", blocking=True, timeout=3))
 ```
-Підключення скрипту — через `--out udp:127.0.0.1:14551` у MAVProxy або окремий порт SITL. Якщо команда проходить через MAVProxy, це очікувано: MAVProxy підключено до SERIAL0 SITL (`tcp:127.0.0.1:5760`), а канал 0 ArduPilot вважає захищеним (як USB) і приймає непідписані пакети, — підключи скрипт до порту SITL напряму (`tcp:127.0.0.1:5763`, SERIAL2). Записати: чи прийнято режим без ключа, потім — із ключем:
+Скрипт підключається до порту SITL напряму (`tcp:127.0.0.1:5763`, SERIAL2), не через MAVProxy: MAVProxy підключено до SERIAL0 SITL (`tcp:127.0.0.1:5760`), а канал 0 ArduPilot вважає захищеним (як USB) і приймає непідписані пакети, — через `--out` MAVProxy команда без ключа пройде, і підпис нічого не покаже. Записати: чи прийнято режим без ключа, потім — із ключем:
 ```python
 import hashlib
 key = hashlib.sha256(b"mysecretphrase").digest()   # MAVProxy робить ключ так само
