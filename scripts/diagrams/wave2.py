@@ -230,10 +230,10 @@ def build2(D: dict, arch) -> None:
 
     D["polarization-loss"] = tree("Потери на поляризации пары антенн", Node("r", ["Пара антенн"], [
         ("лин. ∥ лин.", Node("a", ["0 дБ"], leaf=True, accent=True)),
-        ("лин. ⊥ лин.", Node("b", ["−20 дБ", "и хуже"], leaf=True)),
+        ("лин. ⊥ лин.", Node("b", ["−20…−30 дБ", "в полёте −10…−20"], leaf=True)),
         ("лин. ↔ круг.", Node("c", ["−3 дБ", "при любом крене"], leaf=True)),
         ("RHCP ↔ RHCP", Node("d", ["0 дБ"], leaf=True, accent=True)),
-        ("RHCP ↔ LHCP", Node("e", ["−20 дБ", "и хуже"], leaf=True)),
+        ("RHCP ↔ LHCP", Node("e", ["−15…−20 дБ", "и хуже"], leaf=True)),
     ]), width=720)
 
     D["link-budget-chain"] = arch("Бюджет радиолинка: ELRS 2.4 ГГц, 250 мВт, 10 км",
