@@ -39,7 +39,8 @@ the primary-source rule and have not been checked against sources.
 1. One slot, one step. Open this file, take the first open item of the priority queue
    ("Plan correction"), then the step whose time has come. If earlier
    steps are open, do the earliest open one first; the buffers in week 4 absorb the slip.
-2. English first, from primary sources; then Russian. Ukrainian stays frozen.
+2. English first, from primary sources; then Russian and Ukrainian. Ukrainian was unfrozen on 8 Dec (D7) and is
+   complete since 13 Dec; new content ships in three languages (each content row is followed by its translation row).
 3. Facts are changed only with a verified source. A doubt goes to the audit register,
    not into the lesson.
 4. New lessons are added only where the gap analysis (slot 57) shows a section is not enough.
@@ -111,11 +112,14 @@ half days of work rather than the twenty-four days the dates allot. What is left
 throughput but by Alex's decisions (D1, D2, D3, D6, D7), by checking, and by the Ukrainian work, which
 is larger than the whole remaining original plan. Read the slot tables as a backlog of items, in order,
 and `docs/NEXT-STEPS.md` for what actually runs next; the review holds the ordered queue with sizes.
-Each run first keeps the chain alive: `list_triggers` must show a "UAV plan: hourly step" task at
-about +1 h and +2 h; the run arms whichever is missing (`send_later`, same message), then does the
-earliest open step. At this pace the plan finishes in about five days; the decisions D1–D5 come up
-correspondingly earlier, and a run that reaches a decision step without an answer does the safe
-default and moves on. If usage limits pause the runs, the chain resumes from the earliest open step.
+**Changed 2026-12-11 17:35 UTC (Alex): one step every 6 hours** (saving usage limits). The chain
+«UAV plan: step» fires at 03:00, 09:00, 15:00 and 21:00 UTC; each run keeps the next step armed, then does the
+top row of `docs/NEXT-STEPS.md`, one small row per step. The midnight audit («UAV plan: midnight audit», 22:00 UTC)
+writes the day report and, on Sunday nights, carries the weekly plan review. Steps and helper agents run on opus,
+no Fable (Alex, 11 Dec). Lesson images are drawn on Alex's local GPU (12 Dec); a step skips the image when his PC
+is offline. The hourly chain and the 3-hour cadences of 9–11 Dec are retired; the cadence after about 18 Dec
+waits for Alex (review 13 Dec). A run that reaches a decision step without an answer does the safe default and
+moves on. If usage limits pause the runs, the chain resumes from the earliest open step.
 
 Original six-hour schedule, kept for reference:
 
@@ -139,12 +143,12 @@ so slots are armed in a rolling window:
 | | Decision | Needed by | Default without an answer |
 |---|---|---|---|
 | D1 | MIT licence for code, CC BY-NC-SA for course text | slot 96, 27 Dec | licence unchanged |
-| D2 | Deploy the site from CI instead of committing generated pages | slot 97, 27 Dec | deployment unchanged |
+| D2 | Deploy the site from CI instead of committing generated pages. **Smallest form, the production gate: repo side done 13 Dec** (`1cdc02d`; CI moves the `production` branch to green `main` commits, the branch exists); **the one server command waits for Alex** (`docs/DEPLOY-VPS.md` § "Production gate"). The full CI-built deploy stays slots 97–98, proposed for deferral (review 13 Dec) | slot 97, 27 Dec | deployment unchanged; the server pulls `main` |
 | D3 | English at the site root, Russian under `/ru/` | slot 99, 28 Dec | Russian stays at the root |
 | D4 | Supabase go-live steps (accounts) | **answered in fact 7 Dec**: accounts are live with open sign-up | — |
 | D5 | Russian term for "tuning" (about 200 uses) | **passed**: slot 53 is done, so the current wording stands | — |
 | D6 | Who writes the private items of graded control tests and final exams (`docs/CONTROL-TESTS.md`, `docs/FINAL-EXAMS.md`): Alex, Claude as files outside the repo, or none | slot 49, 15 Dec | new find-the-error items go into the public quizzes; graded banks wait |
-| D7 | Unfreeze Ukrainian (`docs/audit/LANGUAGES.md`). The decision of 27 Nov froze it until the content is complete; on 7 Dec Alex asked for full Ukrainian. Answering D3 first decides whether the work is done against Russian or against English **Answered 8 Dec: Alex — unfreeze.** | before L7 of the language queue | Ukrainian stays frozen: 117 stale lessons, 59 missing |
+| D7 | Unfreeze Ukrainian (`docs/audit/LANGUAGES.md`). The decision of 27 Nov froze it until the content is complete; on 7 Dec Alex asked for full Ukrainian. Answering D3 first decides whether the work is done against Russian or against English **Answered 8 Dec: Alex — unfreeze. Done 13 Dec** (`47a5d86`): lessons, quizzes, task banks, data, diagrams and captions current and checked. | before L7 of the language queue | — |
 
 ## Plan correction, 2026-12-07 evening: languages first
 
@@ -270,9 +274,9 @@ Slots 57–84, 17 Dec 19:20 to 24 Dec 13:20 UTC.
 | 79 | Wed 23 Dec 07:20 | [ ] | Navigation: GNSS against RTK comparison and an error budget. |
 | 80 | Wed 23 Dec 13:20 | [ ] | Navigation: influence of sensor errors, comparing sources (estimator innovations), limits of each navigation system. |
 | 81 | Wed 23 Dec 19:20 | [ ] | Fact-check of the navigation practicals with SITL runs; fix findings. Per GAPS.md: SITL cannot check DOP or RTK accuracy (its u-blox simulator always reports HDOP 1.21 and RTK fixed), so this check uses recorded logs and the lessons' sources; SITL only for estimator innovations. |
-| 82 | Thu 24 Dec 01:20 | [ ] | Russian text for all week-3 English material; source hashes; quizzes and task banks in both languages. |
+| 82 | Thu 24 Dec 01:20 | [ ] | Russian text for all week-3 English material; source hashes; quizzes and task banks in both languages. (Proposed drop as a single row — replaced by a translation row after each content block; waits for Alex — review 13 Dec.) |
 | 83 | Thu 24 Dec 07:20 | [ ] | Curriculum update, cross-links for the new material, publish; close remaining High findings. |
-| 84 | Thu 24 Dec 13:20 | [ ] | Week 3 report: `docs/reports/week-3.md` and a summary to Alex. |
+| 84 | Thu 24 Dec 13:20 | [ ] | Week 3 report: `docs/reports/week-3.md` (the language week 8–13 Dec is in `2026-12-13-language-week.md`) and a summary to Alex. |
 
 ## Week 4 — Stage 4: platform
 
@@ -280,31 +284,31 @@ Slots 85–112, 24 Dec 19:20 to 31 Dec 13:20 UTC.
 
 | Slot | Starts (UTC) | Done | Step |
 |---|---|---|---|
-| 85 | Thu 24 Dec 19:20 | [ ] | Dependency map, data and page: module prerequisites as a visual graph, built from existing `related`, `next` and prerequisite data, without heavy libraries. |
-| 86 | Fri 25 Dec 01:20 | [ ] | Dependency map: three languages, links to lessons, phone-width check, end-to-end test. |
-| 87 | Fri 25 Dec 07:20 | [ ] | Material versioning: `updated` date and a per-lesson change history generated from Git at build time, shown on the lesson page. |
+| 85 | Thu 24 Dec 19:20 | [ ] | Dependency map, data and page: module prerequisites as a visual graph, built from existing `related`, `next` and prerequisite data, without heavy libraries. (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
+| 86 | Fri 25 Dec 01:20 | [ ] | Dependency map: three languages, links to lessons, phone-width check, end-to-end test. (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
+| 87 | Fri 25 Dec 07:20 | [ ] | Material versioning: `updated` date and a per-lesson change history generated from Git at build time, shown on the lesson page. (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
 | 88 | Fri 25 Dec 13:20 | [ ] | Firmware compatibility: a badge per lesson from the `firmware` field and a central versions table; validator warning for lessons pinned to an outdated version. |
 | 89 | Fri 25 Dec 19:20 | [ ] | Error reports: guests get a pre-filled GitHub issue link, signed-in users keep the existing feedback form; add an issue template. |
 | 90 | Sat 26 Dec 01:20 | [ ] | Navigation between related topics: find lessons with no inbound links and dead ends; fix. |
 | 91 | Sat 26 Dec 07:20 | [ ] | Progress backup: end-to-end test of the export and import round trip, a reminder to back up, a short guide. |
 | 92 | Sat 26 Dec 13:20 | [ ] | Status badges ("passed", "submitted") are present in static HTML and visible to crawlers and text readers; render them only when earned. |
-| 93 | Sat 26 Dec 19:20 | [ ] | CI: split the single job into separate jobs (content, site, browser tests, database rules) with caching; the set of checks stays the same. |
-| 94 | Sun 27 Dec 01:20 | [ ] | CI: verify the split on a branch, compare run times, merge. |
+| 93 | Sat 26 Dec 19:20 | [ ] | CI: split the single job into separate jobs (content, site, browser tests, database rules) with caching; the set of checks stays the same. (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
+| 94 | Sun 27 Dec 01:20 | [ ] | CI: verify the split on a branch, compare run times, merge. (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
 | 95 | Sun 27 Dec 07:20 | [ ] | Documentation: one source of truth for the repository structure; correct the outdated architecture section in `PROJECT-DIRECTIVES.md`; review `archive/stubs`. |
 | 96 | Sun 27 Dec 13:20 | [ ] | Licence (decision D1). Prepare the split: course text stays CC BY-NC-SA, code in `examples/`, `tools/` and `scripts/` moves to MIT. Applied only with Alex's approval; otherwise the proposal stays as a document. |
-| 97 | Sun 27 Dec 19:20 | [ ] | Deployment (decision D2), design: build the site in CI instead of committing generated pages (55 MB of the 108 MB tree), and have the VPS pull only a commit CI has passed; migration and rollback plan. Pages only forwards, so there is no Pages source to switch. Needs Alex for one server command. |
-| 98 | Mon 28 Dec 01:20 | [ ] | Deployment: with approval, implement on a branch and dry-run; without approval, skip and use the slot for open findings. |
+| 97 | Sun 27 Dec 19:20 | [ ] | Deployment (decision D2), design: build the site in CI instead of committing generated pages (55 MB of the 108 MB tree), and have the VPS pull only a commit CI has passed; migration and rollback plan. Pages only forwards, so there is no Pages source to switch. Needs Alex for one server command. The smallest form (production gate) is done on the repo side (13 Dec, `1cdc02d`). (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
+| 98 | Mon 28 Dec 01:20 | [ ] | Deployment: with approval, implement on a branch and dry-run; without approval, skip and use the slot for open findings. (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
 | 99 | Mon 28 Dec 07:20 | [ ] | Language flip (decision D3), preparation: English at the site root, Russian under `/ru/`; redirect map, heading-id stability test, dry run in a separate worktree. |
-| 100 | Mon 28 Dec 13:20 | [ ] | Language flip: apply with approval; otherwise skip and use the slot for open findings. |
-| 101 | Mon 28 Dec 19:20 | [ ] | Instructor control, design only: how lab review and cohort statistics extend the existing Supabase schema. |
+| 100 | Mon 28 Dec 13:20 | [ ] | Language flip: apply with approval; otherwise skip and use the slot for open findings. (Proposed drop of the "apply" part of slots 99–100 without D3, waits for Alex — review 13 Dec.) |
+| 101 | Mon 28 Dec 19:20 | [ ] | Instructor control, design only: how lab review and cohort statistics extend the existing Supabase schema. (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
 | 102 | Tue 29 Dec 01:20 | [ ] | Full regression, part 1: all browser tests, link and rendering checks in three languages; phone-width pass over 20 pages. |
 | 103 | Tue 29 Dec 07:20 | [ ] | Audit register: every open finding is closed or reclassified with a reason. |
 | 104 | Tue 29 Dec 13:20 | [ ] | Independent audit of 20 randomly chosen modules by a fresh checker. |
 | 105 | Tue 29 Dec 19:20 | [ ] | Fixes from the random audit. |
-| 106 | Wed 30 Dec 01:20 | [ ] | Ukrainian (frozen): fix the invalid quiz, publish the list of stale lessons. No translation work. |
+| 106 | Wed 30 Dec 01:20 | [ ] | Ukrainian (frozen): fix the invalid quiz, publish the list of stale lessons. No translation work. **Superseded** by the plan correction of 7 Dec (replaced by L5–L8; Ukrainian done 13 Dec); dropping the row waits for Alex — review 13 Dec. |
 | 107 | Wed 30 Dec 07:20 | [ ] | Acceptance check against section 9 of the brief, item by item, with links to evidence. |
-| 108 | Wed 30 Dec 13:20 | [ ] | Buffer for steps that slipped. |
-| 109 | Wed 30 Dec 19:20 | [ ] | Buffer for steps that slipped. |
+| 108 | Wed 30 Dec 13:20 | [ ] | Buffer for steps that slipped. (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
+| 109 | Wed 30 Dec 19:20 | [ ] | Buffer for steps that slipped. (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
 | 110 | Thu 31 Dec 01:20 | [ ] | Final documentation: changelog, roadmap, closing this plan. |
 | 111 | Thu 31 Dec 07:20 | [ ] | Final report draft: `docs/reports/final.md`. |
 | 112 | Thu 31 Dec 13:20 | [ ] | Final report to Alex and a proposal for the next cycle. The schedule ends here. |

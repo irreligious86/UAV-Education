@@ -1,6 +1,6 @@
 # Next steps (rolling plan)
 
-The working plan for the next hourly runs. **Every hourly run ends by rewriting this file** (Alex,
+The working plan for the next scheduled steps. **Every step ends by rewriting this file** (Alex,
 2026-12-04): it re-plans from what the run just found, from Alex's notes in `docs/PLAN-INBOX.md`, from the
 audit register and CI, and from the backlog in `docs/DEV-PLAN-4W.md` (priority queue, then slot tables).
 The next run executes the top row of the queue. The four-week plan stays the backlog and the record:
@@ -47,12 +47,11 @@ and re-arms itself with it.
 
 | # | Step | From | Why now |
 |---|---|---|---|
-| 1 | Make the documents true: DEV-PLAN L43 ("Ukrainian frozen"), the hourly-chain schedule, D2 and D7 rows; PLAN-INBOX open notes answered or superseded, standing notes vs the 6-hour cadence; LANGUAGES.md via `python3 scripts/i18n_report.py --write`; write the missing weekly report for 8–13 Dec (`docs/reports/`) | weekly review 13 Dec | the documents contradict each other again |
-| 2 | Fix medium findings A-111 (ops-weather, 25 vs 30 °C) and A-114 (f-remote-id-security, connection string) in ru/en/uk | weekly review 13 Dec | two medium findings missed since 10 Dec |
-| 3 | Fix the low findings of 10 Dec: A-107, A-109, A-110, A-112, A-115, A-116, in three languages | REGISTER | small, missed |
-| 4 | Regenerate the rf-antennas `polarization-loss` diagram (`scripts/diagrams/wave2.py`) — crossed linear 20–30 dB (10–20 in flight), opposite hands 15–20 dB — with strings in three languages | A-120 leftover | small |
-| 5 | Slot 60 (shrunk per GAPS §3: adopt the des-sizing vehicle for the capstone worked example) | DEV-PLAN-4W | week-3 content resumes |
-| 6 | Slot 61, then slot 62 (independent check of the numbers), then the capstone in Ukrainian; continue down the review's list: 63, 64, 65, eng-docs uk, 67, 68, 69+72, 70, electronics uk, 73–74, 75, 76, 77, reliability uk, 78–79, 80, 81 (rescoped), navigation uk, 83, weekly report | weekly review 13 Dec | the order for the next ~2 weeks |
+| 1 | Fix medium findings A-111 (ops-weather, 25 vs 30 °C) and A-114 (f-remote-id-security, connection string) in ru/en/uk | weekly review 13 Dec | two medium findings missed since 10 Dec |
+| 2 | Fix the low findings of 10 Dec: A-107, A-109, A-110, A-112, A-115, A-116, in three languages | REGISTER | small, missed |
+| 3 | Regenerate the rf-antennas `polarization-loss` diagram (`scripts/diagrams/wave2.py`) — crossed linear 20–30 dB (10–20 in flight), opposite hands 15–20 dB — with strings in three languages | A-120 leftover | small |
+| 4 | Slot 60 (shrunk per GAPS §3: adopt the des-sizing vehicle for the capstone worked example) | DEV-PLAN-4W | week-3 content resumes |
+| 5 | Slot 61, then slot 62 (independent check of the numbers), then the capstone in Ukrainian; continue down the review's list: 63, 64, 65, eng-docs uk, 67, 68, 69+72, 70, electronics uk, 73–74, 75, 76, 77, reliability uk, 78–79, 80, 81 (rescoped), navigation uk, 83, weekly report | weekly review 13 Dec | the order for the next ~2 weeks |
 
 Then: L6 (the 1084 empty Ukrainian data strings, 4–5 steps plus a check) and the L7 pilot (`math` and
 `design`, 3 steps, to measure the translation rate) once D7 lands; the flip dry run in a worktree with
@@ -94,6 +93,7 @@ when Alex can answer fetch prompts.
 
 | When (UTC) | After | Change and reason |
 |---|---|---|
+| 2026-12-14 03:00 | Step: the documents made true — DEV-PLAN rule 2, 6-hour schedule, D2/D7 rows, proposed drops and deferrals noted on their slots (none deleted); PLAN-INBOX answered notes closed; LANGUAGES regenerated; the missing report for 8–13 Dec written (`docs/reports/2026-12-13-language-week.md`). PC offline, image skipped | Row closed; the missed findings A-111/A-114 are now row 1. |
 | 2026-12-13 22:00 | Weekly review (`docs/reviews/2026-12-13-progress-and-plan-review.md`): Ukrainian done, weeks 3–4 not started, A-111/A-114 and six low findings were in no row, documents stale | Queue rebuilt: documents, missed findings, polarization diagram, then week-3 content in GAPS §3 order with a translation row after each content block. Production gate, term pairs, «ты» conversion, audit scope, cadence after 18 Dec and the drops/deferrals moved to Alex. |
 | 2026-12-13 21:00 | Step: production gate, repo side — the `promote-production` workflow and the gated update script, documented with the one server command for Alex. PC offline, image skipped | Row 1 now waits for Alex; next step takes row 2 (slots 60–61, capstone). |
 | 2026-12-13 15:00 | Step: findings A-117…A-123 and A-156…A-163 fixed in ru/en/uk from the repo's own evidence (2b71b8b) — link budget crossings by the lesson's model, 2S voltage, C-rate, blackbox log rate and duration, rxfail index, AHRS flag decode, inav-ipf rule 4 activator, PX4 SITL wording. PC offline, image skipped | Row closed; production gate is now row 1. New small row: the polarization diagram and the failsafe_delay choice. |
@@ -105,4 +105,3 @@ when Alex can answer fetch prompts.
 | 2026-12-12 03:00 | Step: row 1 batch (6 lessons' uk theory re-read, 10 fixes); first image from Alex's local GPU (ops-applications, 2 of 6 variants rejected) | Row 1 continues with the `tools` batch; image pipeline moved to the PC (Alex 12 Dec); next task ops-case-studies queued there. |
 | 2026-12-11 22:00 | Midnight audit: 72 commits; uk and en banks 313/313 current; CI red once on a runner apt 403 (Microsoft repo), workflow hardened | Report `docs/daily/2026-12-11.md`. Queue unchanged; 6-hour cadence. |
 | 2026-12-11 21:00 | First 6-hour step (Alex: one step every 6 h for the week). Done: uk tools-gazebo `мир.sdf` → `світ.sdf` in lesson and quiz; image bf-ports | Small step as asked. Queue: closing check of 26 early uk lessons (second reading of theory), Russian slips into the register, findings A-117…A-123, production gate, capstone, uk term pairs. |
-| 2026-12-11 16:45 | **English banks re-checked: 313/313 current**, every string read against the current Russian, all stamped; images bf-cli (and bf-setup-scratch earlier) | English was far cleaner than Ukrainian: no untranslated or stale item, no wrong answer; ~400 wording fixes (copular dashes, calques, US spelling) and ~15 distractors trimmed back to the current Russian. Two slips fixed at the Russian source with uk/en aligned: mav-sdk quiz («уставки не шли»), per-vision-pipeline task title (min → max altitude). A-122, A-123 logged. Both languages now flag a stale bank automatically. |

@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-13T22:04:36+00:00",
- "head": "1cdc02d7",
+ "generated_at": "2026-12-14T03:05:12+00:00",
+ "head": "6289b1fa",
  "totals": {
   "day": "2026-12-13",
   "date": "2026-12-13T23:59:59Z",
-  "commits": 6,
+  "commits": 8,
   "modules_added": 0,
-  "modules_touched": 35,
-  "content_lines_added": 120,
+  "modules_touched": 43,
+  "content_lines_added": 208,
   "content_lines_removed": 118,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 176,
-  "words_total": 761051,
+  "words_total": 761782,
   "diagrams_total": 383,
-  "commits_total": 269,
+  "commits_total": 271,
   "fc_errors_total": 2,
   "fc_imprecise_total": 0,
   "fc_nits_total": 0
@@ -144,16 +144,16 @@
   {
    "day": "2026-12-13",
    "date": "2026-12-13T23:59:59Z",
-   "commits": 6,
+   "commits": 8,
    "modules_added": 0,
-   "modules_touched": 35,
-   "content_lines_added": 120,
+   "modules_touched": 43,
+   "content_lines_added": 208,
    "content_lines_removed": 118,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 176,
-   "words_total": 761051,
+   "words_total": 761782,
    "diagrams_total": 383
   }
  ],
@@ -891,7 +891,7 @@
    "section": "ardupilot",
    "title": "ArduPilot",
    "modules": 24,
-   "words": 119308
+   "words": 119435
   },
   {
    "day": "2026-12-13",
@@ -905,28 +905,28 @@
    "section": "companion",
    "title": "Companion",
    "modules": 30,
-   "words": 95099
+   "words": 95431
   },
   {
    "day": "2026-12-13",
    "section": "design",
    "title": "Конструктор",
    "modules": 4,
-   "words": 18208
+   "words": 18280
   },
   {
    "day": "2026-12-13",
    "section": "electronics",
    "title": "Электроника и радио",
    "modules": 11,
-   "words": 37646
+   "words": 37712
   },
   {
    "day": "2026-12-13",
    "section": "estimation",
    "title": "Навигация и оценка состояния",
    "modules": 9,
-   "words": 36161
+   "words": 36295
   },
   {
    "day": "2026-12-13",
@@ -1852,7 +1852,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-ekf",
     "ap-intro",
@@ -5267,7 +5267,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "tools",
    "modules": [
     "ctl-signals",
     "ops-pilot-training"
@@ -7366,6 +7366,60 @@
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "infra"
+  },
+  {
+   "sha": "5d7c14f9",
+   "date": "2026-12-13T22:04:37+00:00",
+   "day": "2026-12-13",
+   "subject": "Weekly review 13 Dec, day report; queue rebuilt for week-3 content",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "infra"
+  },
+  {
+   "sha": "6289b1fa",
+   "date": "2026-12-13T21:15:00+02:00",
+   "day": "2026-12-13",
+   "subject": "Add Z-Image headers to 11 lessons",
+   "modules_touched": 11,
+   "content_lines_added": 88,
+   "content_lines_removed": 0,
+   "i18n_files": 22,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "companion",
+   "modules": [
+    "ap-payload",
+    "ap-quadplane",
+    "comp-raspberry",
+    "des-thrust-stand",
+    "est-gnss",
+    "nav-rtk",
+    "per-depth-avoid",
+    "per-fpv-footage",
+    "per-landing",
+    "per-mapping",
+    "rf-link-budget"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "deepen"
   }
  ]
 }
