@@ -27,7 +27,7 @@ related:
 next:
   - diag-troubleshooting
 source: content/foundation/ops-case-studies.md
-source_hash: 570db3a52e27
+source_hash: e6b522342774
 ---
 
 ## summary
@@ -124,7 +124,7 @@ Take two public cases (the AAIB publishes dozens of UAS reports; â€œrecord-onlyâ
 Your own crash or loss of link (or a training one: a log from a forum) goes through the same scheme, from the log. If there is no log, that is the first conclusion.
 
 ### Step 4. Changes
-For each of the five analyzed cases, write one line in your pre-flight checklist or one parameter in the configuration, with a justification. Record it in the CHANGELOG of the engineering folder.
+For each of the four analyzed cases (three public and your own), write one line in your pre-flight checklist or one parameter in the configuration, with a justification. Record it in the CHANGELOG of the engineering folder.
 
 ### Lab
 A table analyzing three public incidents with links to the reports; for each, a change in your checklist or configuration; an analysis of one of your own incidents from the log.
@@ -173,4 +173,4 @@ Self-check: the lab is done when three public incidents are analyzed with the sc
 - I have read at least one primary source in full
 - Three public incidents are analyzed, with links
 - My own incident is analyzed from the log (or the conclusion about its absence is drawn)
-- Five changes are made to the checklist/configuration and recorded in the CHANGELOG
+- Four changes (one per case) are made to the checklist/configuration and recorded in the CHANGELOG

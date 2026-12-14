@@ -38,7 +38,7 @@ related:
 next:
   - bf-setup-scratch
 source: content/foundation/f-micro-whoop.md
-source_hash: f5f02a3c2257
+source_hash: 95a2ff042314
 ---
 
 ## summary
@@ -103,7 +103,7 @@ A whoop board combines the flight controller, four ESCs, the receiver and an ana
 | STM32G473 | `STM32G47X` | 6 (UART1–5, LPUART1) | the same restriction (`USE_PID_DENOM_CHECK`) | 170 MHz, more peripherals |
 | AT32F435 | `AT32F435G` / `AT32F435M` | 8 (UART1–8) | no restriction in the code: DSHOT600 and 8 kHz are allowed | 288 MHz; its own set of drivers and targets |
 
-The UART count is the platform ceiling. Fewer are broken out on the board: some are taken by the built-in VTX, the receiver and the OSD. The MCU clock frequencies are quoted from memory of the datasheets.
+The F405 is not in the table, but it has the same restriction (`USE_PID_DENOM_CHECK`: DSHOT300 and PID ≤ 4 kHz with bidir), except an F405 with `cpu_overclock` from 216 MHz (`bf-filters`). The UART count is the platform ceiling. Fewer are broken out on the board: some are taken by the built-in VTX, the receiver and the OSD. The MCU clock frequencies are quoted from memory of the datasheets.
 
 What it costs you:
 - **Repairability.** A burned FET in one ESC means replacing the whole board.
@@ -138,9 +138,9 @@ Verified against the 2025.12.5 source (`cli/settings.c`, `pg/motor.c`, `flight/p
 
 | Parameter | Default | Range, unit | For a whoop | Notes |
 |---|---|---|---|---|
-| `motor_pwm_protocol` | `DSHOT600`; on F411 `DSHOT300` | PWM, ONESHOT125, ONESHOT42, MULTISHOT, BRUSHED, DSHOT150/300/600, PROSHOT1000, DISABLED | `DSHOT300` | on F411, F405 and G47x with `dshot_bidir = ON` the firmware itself changes 600 to 300 |
+| `motor_pwm_protocol` | `DSHOT600`; on F411 `DSHOT300` | PWM, ONESHOT125, ONESHOT42, MULTISHOT, BRUSHED, DSHOT150/300/600, PROSHOT1000, DISABLED | `DSHOT300` | on F411, F405 and G47x with `dshot_bidir = ON` the firmware itself changes 600 to 300 (an F405 with `cpu_overclock` from 216 MHz is the exception) |
 | `dshot_bidir` | `OFF` | OFF / ON | `ON` | needed by the RPM filter and dynamic idle; the ESCs run Bluejay |
-| `pid_process_denom` | depends on the board | 1–16 | 2 with an 8 kHz gyro (PID 4 kHz) | on F411/G47x with bidir the firmware raises it to 2 if the gyro is faster than 4 kHz |
+| `pid_process_denom` | depends on the board | 1–16 | 2 with an 8 kHz gyro (PID 4 kHz) | on F411/F405/G47x with bidir the firmware raises it to 2 if the gyro is faster than 4 kHz |
 | `motor_poles` | 14 | 4–255, magnets | 12 | 0702–1103 motors are usually 9N12P; count the magnets on the bell |
 | `motor_idle` | 550 (brushed 700) | 0–2000, 0.01 % | 600–1000 (estimate); start from the minimum stable idle in the Motors tab without props and a little above (`f-esc-firmware`) | before 2025.12 it was `dshot_idle_value`; 550 = 5.5 % |
 | `dyn_idle_min_rpm` | 0 (off) | 0–200, ×100 RPM | the procedure below the table (course estimate) | silently does not work without `dshot_bidir`; the motor floor becomes 0 %, and until the first throttle raise the increase is limited by `motor_idle` (in 4.5 it was `dyn_idle_start_increase`) |
@@ -163,7 +163,7 @@ Five places where a whoop does not behave like a 5":
 - **RPM and idle.** A light prop stops instantly. With a low `motor_idle` the motor loses sync in a flip, and the whoop falls. The comment in `mixer_init.c` says it directly: first find a static idle for a reliable start, then turn on dynamic idle.
 - **Dynamic idle: the starting value.** The target of `dyn_idle_min_rpm` is RPM, and on a high-KV whoop the static idle spins the motor much faster than on a 5" (the Betaflight documentation advises 30–40 for a 5", `bf-features-tour`), so the 5" value does not suit a whoop. The procedure (course estimate): (1) find a `motor_idle` for a reliable start (`f-esc-firmware`: the minimum stable idle in the Motors tab and slightly above); (2) fly with dynamic idle off and find in Blackbox the RPM of the slowest motor at zero throttle; (3) `dyn_idle_min_rpm` = that RPM / 100, rounded down, so the target is no higher than what the static idle already gave; (4) turn it on and check with `debug_mode = DYN_IDLE` in a flat fall (step 5 of the `bf-features-tour` lab): debug[3] (the minimum RPM in rev/s × 10, `mixer.c`; a target of 30 = 3000 RPM = 50 rev/s → 500) is no lower than the target −10 %, flips without dropouts. Without `dshot_bidir` the feature silently does not work.
 - **How many RPM filter harmonics.** `rpm_filter_harmonics` = N enables harmonics 1…N and drops only from the top (`flight/rpm_filter.c`): it cannot remove the 2nd while keeping the 3rd; for that the harmonic weight in `rpm_filter_weights` is set to 0. The mechanism (course estimate, `f-frame-mech`): the 1st harmonic carries the motor and prop imbalance, and the harmonic whose number equals the blade count carries the blade-pass frequency. Hence the rule: for a two-blade prop N ≥ 2, for a three-blade N = 3 (the default, there is nowhere to go lower); for a four-blade (common on 65–75 mm whoops) the blade-pass frequency is the 4th harmonic, which the RPM filter does not cover at all: the dynamic notch catches it (`bf-filters`). The number of notches is motors × N per axis (on a quadcopter with N = 3 that is 12 per axis, 36 over three axes; an X8 has twice as many), so on an F411 with the `LOAD` flag you first zero the weight of the harmonic that has no line on the spectrogram, and lower N only if it is the top harmonic and it is not the blade-pass frequency. The check is the gyro spectrogram before and after the filter: the motor lines on the remaining harmonics are attenuated, and there was no line on the removed one (the method is in `bf-rpm-filter`).
-- **RPM filter at 4 kHz.** On F411 and G47x with an 8 kHz gyro the scheme is the same: DSHOT300, PID 4 kHz. With a BMI270 (3.2 kHz) the PID runs at 3.2 kHz. Filter setup is in `bf-rpm-filter`.
+- **RPM filter at 4 kHz.** On F411, F405 and G47x with an 8 kHz gyro the scheme is the same: DSHOT300, PID 4 kHz. With a BMI270 (3.2 kHz) the PID runs at 3.2 kHz. Filter setup is in `bf-rpm-filter`.
 - **LiHV and `vbat_max_cell_voltage`.** In `battery.c` the battery is considered connected only if the voltage is no higher than `vbat_max_cell_voltage` or is above 6.00 V. A fresh LiHV is 4.35 V. With the default 430 it lands in the 4.31–6.00 V “dead zone”: the cell count and the alarm thresholds are not computed until the voltage sags to 4.30 V. Set 440.
 
 {{lesson:bf-pid-reg-in-bf|What `thrust_linear`, dynamic idle and `vbat_sag_compensation` do to the motor output according to the code, and how to check it with the DYN_IDLE and BATTERY debug modes.}}

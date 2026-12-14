@@ -27,7 +27,7 @@ related:
 next:
   - eng-method-101
 source: content/foundation/f-components-choice.md
-source_hash: add44f031f94
+source_hash: 1d2215e9e9fc
 ---
 
 ## summary
@@ -55,7 +55,7 @@ The prop size determines everything else. Rule: the payload mass and time set th
 Frame: 4–5 mm carbon arms for a 5" (arm resonance 300–500 Hz, above the motor harmonics in hover), 5–6 mm or tubes for 10"+. On a 7" a 5 mm arm resonates at 150–250 Hz, within the band of the hover harmonics (`f-frame-mech`, “Natural frequencies”), and 6 mm instead of 5 raises the frequency by only ~20 %: thickness alone does not solve this problem. The rule for a 7": after assembly, tap the arm (method in `f-frame-mech`); if its frequency coincides with the 1st or 2nd hover harmonic, use a static notch or a different motor mounting point (worked example in `f-frame-mech`). Look at weight, free space for the battery and payload, protection of the electronics, availability of spare parts (an arm must be purchasable separately), a 20×20 or 30.5×30.5 mm stack.
 
 ### Step 2: motors and props
-From the manufacturer's thrust table for the chosen prop and voltage: the hover throttle must fall within the band for its class (`f-physics`, “Hover throttle”): for freestyle and racing (T/W ≥ 6) no higher than 30–41 %, for long range and cinematic (T/W 3–4) 41–58 %, for cargo (T/W 2–2.5) 56–71 %, and that is the limit; the current in hover must be no higher than 40 % of the continuous rating. KV follows the rule from `f-aero-props` (“KV for the prop and cell count”): a prop is designed for certain RPM, RPM ≈ k × KV × U, so with fewer cells the KV is higher. Oscar Liang's guidelines for 6S: 1700–2100 KV for a 5" (freestyle), 980–1300 for a 7" (long range) or 1200–1400 (freestyle), about 900 for a 10"; 2806/2807 motors for a 7", 3110/3115 for a 10". A 15" on 6S uses 4008–4114 at 320–400 KV (course estimate; the example table is MN4006 380KV in `f-aero-props`). The motor mass goes into the mass budget.
+From the manufacturer's thrust table for the chosen prop and voltage: the hover throttle must fall within the band for its class (`f-physics`, “Hover throttle”): for freestyle and racing (T/W ≥ 6) no higher than 30–41 %, for long range and cinematic (T/W 3–4) 41–58 %, for cargo (T/W 2–2.5) 56–71 %; the limit for any class is 65–71 % (T/W 2); the current in hover must be no higher than 40 % of the continuous rating. KV follows the rule from `f-aero-props` (“KV for the prop and cell count”): a prop is designed for certain RPM, RPM ≈ k × KV × U, so with fewer cells the KV is higher. Oscar Liang's guidelines for 6S: 1700–2100 KV for a 5" (freestyle), 980–1300 for a 7" (long range) or 1200–1400 (freestyle), about 900 for a 10"; 2806/2807 motors for a 7", 3110/3115 for a 10". A 15" on 6S uses 4008–4114 at 320–400 KV (course estimate; the example table is MN4006 380KV in `f-aero-props`). The motor mass goes into the mass budget.
 
 {{diagram:component-choice-tree|Powertrain guidelines for typical aircraft classes.}}
 

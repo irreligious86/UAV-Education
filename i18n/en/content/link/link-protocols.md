@@ -16,7 +16,7 @@ related:
 next:
   - link-elrs
 source: content/link/link-protocols.md
-source_hash: ecb1ee0a428e
+source_hash: 3da7daff7a31
 ---
 
 ## summary
@@ -50,7 +50,7 @@ Hence the practical rule: CRSF needs no inverter and works on any free UART of a
 
 ### CRSF inside (per the TBS specification)
 Frame: `[sync 0xC8 or address][length][type][payload][CRC8]`; length = frame size − 2 (valid range 2 to 62); the CRC8 uses polynomial 0xD5 and covers the type and the payload. The extended header adds destination and origin addresses (for device parameters, MSP over CRSF). Key frame types:
-- **0x16 RC Channels Packed**: 16 channels of 11 bits in 22 bytes; center = 992 ticks = 1500 µs, conversion `us = (ticks − 992)·5/8 + 1500` (so 172…1811 ticks ↔ 988…2012 µs). With the "cut" failsafe type the frames simply stop arriving; the specification recommends that the FC wait 1 s before starting its own failsafe routine.
+- **0x16 RC Channels Packed**: 16 channels of 11 bits in 22 bytes; center = 992 ticks = 1500 µs, conversion `us = (ticks − 992)·5/8 + 1500` (so 172…1811 ticks ↔ 988…2012 µs; EdgeTX sends 173 at −100 %, because of integer division, `link-edgetx`; Betaflight shows it as 989). With the "cut" failsafe type the frames simply stop arriving; the specification recommends that the FC wait 1 s before starting its own failsafe routine.
 - **0x14 Link Statistics**: uplink RSSI of antennas 1/2 (dBm × −1), uplink link quality (%), SNR (dB), active antenna, RF profile, TX power, downlink RSSI/LQ/SNR. This is where the OSD gets LQ and RSSI dBm.
 - Telemetry: 0x08 Battery Sensor, 0x02 GPS, 0x1E Attitude, 0x21 Flight Mode and others; the FC sends them to the receiver, which passes them to the radio.
 Routing: a device with more than one CRSF port forwards frames between them (a star network, no loops); that is how the radio sees the FC through the module.
@@ -136,7 +136,7 @@ save
 3. Provider `SBUS`. Touch `serialrx_inverted` only if the receiver outputs non-inverted SBUS.
 
 ### Step 3. Check
-Receiver tab: the channels move with the sticks, the channel order matches (AETR), the range is about 1000–2000.
+Receiver tab: the channels move with the sticks, the channel order matches (AETR), the ends are about 988–2012 (details in step 4).
 
 ### Step 4. What you should get and what to record
 - **CLI.** `get serialrx` prints every receiver setting with `serialrx` in its name. For CRSF expect `serialrx_provider = CRSF`, `serialrx_inverted = OFF`, `serialrx_halfduplex = OFF`. Record the output before and after the change.
