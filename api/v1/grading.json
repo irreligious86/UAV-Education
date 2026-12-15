@@ -1485,7 +1485,7 @@
     },
     {
       "id": "px4-logs",
-      "quiz": false,
+      "quiz": true,
       "tasks": 0,
       "lab": 5
     },

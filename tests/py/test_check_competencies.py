@@ -48,3 +48,12 @@ def test_ids_domains_and_text():
     assert any("unknown domain" in e for e in errors_after(lambda c: c["skills"][0].update(domain="nope")))
     assert any("can is empty" in e for e in errors_after(lambda c: c["skills"][0].update(can=" ")))
     assert any("unknown module" in e for e in errors_after(lambda c: c["skills"][0]["modules"].append("nope")))
+
+
+def test_module_without_quiz_or_tasks_cannot_join_a_skill():
+    # assets/grading.js counts a module as studied only by its quiz or its task bank, so a module with neither
+    # would keep its skill below ЗНАЕТ forever (found on px4-logs, 15 Dec 2026)
+    gradable = {p.stem for d in ("quiz", "tasks") for p in (ROOT / "content" / d).glob("*.json")}
+    assert cc.check(COMP, CUR, QUAL, gradable) == []
+    errs = cc.check(COMP, CUR, QUAL, gradable - {"px4-logs"})
+    assert any("px4-logs has no quiz and no task bank" in e for e in errs)
