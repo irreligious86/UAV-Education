@@ -47,7 +47,7 @@ and re-arms itself with it.
 
 | # | Step | From | Why now |
 |---|---|---|---|
-| 1 | The capstone in Ukrainian (and English): curriculum strings of `cap-end-to-end` and the worked-example note are translated already — check the capstone page in three languages and translate anything on it still Russian-only; then continue down the review's list: 63, 64, 65, eng-docs uk, 67, 68, 69+72, 70, electronics uk, 73–74, 75, 76, 77, reliability uk, 78–79, 80, 81 (rescoped), navigation uk, 83, weekly report | weekly review 13 Dec | the order for the next ~2 weeks |
+| 1 | Slot 64 — `eng-docs` part 2: theory B5 (bench protocol and record), B6 (fault log with FMEA link), B7 (technical report); B8/B9 cross-links; `## practice` (lab card, steps, self-check) and `## diagnostics` in ru and en; `lab` entry in curriculum; refresh the en hash; flip `status` to `published`. Then continue down the review's list: 65 (quiz, bank, path), eng-docs uk, 67, 68, 69+72, 70, electronics uk, 73–74, 75, 76, 77, reliability uk, 78–79, 80, 81 (rescoped), navigation uk, 83, weekly report | weekly review 13 Dec | the order for the next ~2 weeks |
 | 2 | Fix `scripts/i18n_extract.py`: on the current tree it rewrites all six catalogs (adds ≈120 empty lab-measure keys, drops ≈54 interface keys) and ignores `--help`; make it non-destructive (dry run by default, or keep unknown keys) and add a test | slot 63 agent, 15 Dec | a trap for every translation step |
 
 Then: L6 (the 1084 empty Ukrainian data strings, 4–5 steps plus a check) and the L7 pilot (`math` and
