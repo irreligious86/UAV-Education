@@ -126,7 +126,7 @@ def check_tasks(t: Path, src: Path, errors: list[str]) -> None:
                 continue   # units may be localised (ч -> год / h); everything that grades must match
             if x.get(k) != y.get(k):
                 errors.append(f"{rel}: task {x['id']}: {k} differs from the source")
-        for v in re.findall(r"\{([a-z0-9_]+)\}", x.get("statement", "")):
+        for v in re.findall(r"\{([A-Za-z0-9_]+)\}", x.get("statement", "")):
             if v not in y.get("params", {}):
                 errors.append(f"{rel}: task {x['id']}: statement uses unknown parameter {{{v}}}")
 
