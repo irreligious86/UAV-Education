@@ -1,11 +1,11 @@
 {
- "source_hash": "257756ae2390",
+ "source_hash": "8b7978c5c35a",
  "module": "bf-adjustments",
  "tasks": [
   {
    "id": "abs-value",
    "title": "Absolute adjustment with a pot",
-   "statement": "The slot `adjrange 2 0 2 1700 2100 18 4 {c} {s}` (ROLL_P, absolute mode). The pot on AUX5 outputs **{rc} µs**. What `p_roll` value will Betaflight 2025.12 set?",
+   "statement": "The slot `adjrange 2 0 2 1700 2100 18 4 {c} {s}` (ROLL_P, absolute mode). The AUX3 switch is within 1700–2100 µs, so the slot is active. The pot on AUX5 outputs **{rc} µs**. What `p_roll` value will Betaflight 2025.12 set?",
    "params": {
     "c": [
      35,
