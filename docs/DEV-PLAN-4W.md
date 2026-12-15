@@ -254,7 +254,7 @@ Slots 57–84, 17 Dec 19:20 to 24 Dec 13:20 UTC.
 | 59 | Fri 18 Dec 07:20 | [x] | End-to-end project, templates in `examples/capstone/`: requirements, bill of materials, power budget, wiring table, test protocol, technical report. |
 | 60 | Fri 18 Dec 13:20 | [x] | End-to-end project, worked reference example, part 1: requirements, architecture, component choice, propulsion and energy calculations. |
 | 61 | Fri 18 Dec 19:20 | [x] | End-to-end project, worked example, part 2: bench test protocols, compliance matrix against the requirements; build the project page. |
-| 62 | Sat 19 Dec 01:20 | [ ] | Independent check of every number in the reference example; fix findings. |
+| 62 | Sat 19 Dec 01:20 | [x] | Independent check of every number in the reference example; fix findings. |
 | 63 | Sat 19 Dec 07:20 | [ ] | Engineering documentation, part 1: schematics, block diagrams, connection and pinout tables, bill of materials. |
 | 64 | Sat 19 Dec 13:20 | [ ] | Engineering documentation, part 2: bench test protocols, fault logs, technical reports, document versioning, Git and change control. |
 | 65 | Sat 19 Dec 19:20 | [ ] | Fact-check of the documentation block; quiz and task bank. |

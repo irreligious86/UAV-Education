@@ -8,7 +8,7 @@ Blocks, the interfaces between them, and the four decisions that fix the vehicle
 ```mermaid
 flowchart LR
   BAT["Battery 6S3P Li-Ion P45B<br/>25.2 / 21.6 / 18.0 V"] -->|"XT90-S, 12 AWG, 20.0 A hover / 68.7 A peak"| BUS["Main bus + PDB<br/>50 V low-ESR cap at each ESC"]
-  BUS --> ESC["4 x ESC 6S, >= 22.1 A<br/>on the arms"]
+  BUS --> ESC["4 x ESC 6S, >= 22.1 A (bought >= 37.5 A)<br/>on the arms"]
   ESC -->|"3 phases"| MOT["4 x MN4014 KV330<br/>17x5.8"]
   BUS --> B5["Buck 5 V, >= 1.26 A"]
   BUS --> B12["Buck 12 V, >= 1.27 A<br/>+ LC filter"]
@@ -65,10 +65,13 @@ another voltage — no thrust table in the course, so it would need a different 
 ### ADR-003: H7 flight controller, separate ESCs on the arms
 Status: accepted (2026-12-15)
 Context: ArduPilot (the lab compares with `BAT`, `CTUN`, `MOT_THST_HOVER`); 17.0 A per motor at full throttle.
-Decision: FC of the H7 class with ≥ 4 UARTs and logging; four separate 6S ESCs rated ≥ 1.3 × 17.0 = 22.1 A.
+Decision: FC of the H7 class with ≥ 4 UARTs and logging; four separate 6S ESCs rated ≥ 1.3 × 17.0 = 22.1 A
+continuous (R-ESC-01, the flight rule of `f-components-choice` step 3), bought at ≥ 37.5 A so that the same ESC
+can run on the T-03 thrust stand (the stand rule of `des-thrust-stand`: ESC ≥ 1.5 × the stand's 25 A fuse).
 Consequences: on 65 of 82 F4 boards ArduPilot 4.7.3 is a `minimize_*.inc` build (no on-board FFT), on H7 2 of
 118 (`f-components-choice` step 5); separate ESCs need their own power runs and a capacitor each (`el-power-design`,
-row "10″ и X8"); ESC mass is the 30 g per motor estimate of des-sizing until weighed.
+row "10″ и X8"); ESC mass is the 30 g per motor estimate of des-sizing until weighed — a 37.5 A class ESC may
+weigh more, and every gram counts against R-PRF-01 (no mass margin, sizing.md item 4).
 Alternatives: F405 — cut build; 4-in-1 stack or AIO — the course's choice up to 7″, and one burnt channel means a
 new board (step 5a, "Цена отказа").
 
@@ -76,9 +79,12 @@ new board (step 5a, "Цена отказа").
 Status: accepted (2026-12-15)
 Context: R-LNK-01 — 12 dB at 3 km; line of sight over a hover point; `f-components-choice` step 5: 2.4 GHz for
 line of sight, 900 MHz for forest and long routes.
-Decision: ELRS 2.4 GHz, 250 Hz, 250 mW. Budget of `rf-link-budget` ("Пример RC") moved from 10 km to 3 km:
-FSPL drops by 20·log10(10/3) = 10.5 dB, so −98 dBm becomes −87.5 dBm against S = −108 dBm: **20.5 dB margin**.
-Video, the same lesson's 800 mW example at 3 km: −84 dBm + 20·log10(5/3) = −79.6 dBm against −90 dBm: 10.4 dB.
+Decision: ELRS 2.4 GHz, 250 Hz, 250 mW. Budget of `rf-link-budget` ("Пример RC": 24 dBm, antennas 2 and 0 dBi,
+1 dB cable, 3 dB polarisation) moved from 10 km to 3 km: FSPL at 2440 MHz (the lesson's script) is
+20·log10(3) + 20·log10(2440) + 32.44 = 109.7 dB, so 24 + 2 + 0 − 1 − 109.7 − 3 = −87.7 dBm against S = −108 dBm:
+**20.3 dB margin** (the script's 10 km row, 9.8 dB, plus 20·log10(10/3) = 10.5 dB; the lesson's prose rounds
+the 10 km figure to −98 dBm and 10 dB). Video, the same lesson's 800 mW example at 3 km: FSPL at 5800 MHz
+117.3 dB, 29 + 2 + 8 − 1.5 − 117.3 = −79.8 dBm against −90 dBm: 10.2 dB.
 Consequences: free-space figures; ground reflection, Fresnel zone and the field range test are not done (the
 lesson's "Почему расчёт не сходится с полем"); the RSSI warning goes at S + 10 = −98 dBm.
 Alternatives: ELRS 900 MHz — better through foliage, longer antenna and a regulatory domain; nothing in this

@@ -48,7 +48,7 @@ the rest are measurements. The other nine tests keep an empty result and date �
 R-LNK-01, all by analysis), **0 not met**, **9 not proven**. Among the nine: the 25 min endurance (R-MIS-01:
 the analysis spans 24.5–28.8 min), T/W ≥ 2.0 (R-PRF-01: 1.84 ± 0.24 once the course's correction for table data
 and the unweighed mass are applied — the no-mass-margin finding of `sizing.md` item 4), and the hover current
-(R-PWR-01: 1.2 % of margin on paper).
+(R-PWR-01: 1.4 % of margin on paper).
 
 ```
 python3 examples/capstone/check_package.py examples/capstone/worked

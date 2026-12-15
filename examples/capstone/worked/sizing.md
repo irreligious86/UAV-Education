@@ -27,7 +27,8 @@ prop 20 g and ESC 30 g per motor (estimates), avionics 250 g, frame 18 % of take
 
 ## Stage 5. Propulsion — the script output
 
-The rows of the real run that choose the vehicle (the full block is in the lesson):
+The first eighteen lines of the real run, the three layouts compared (the rest of the block — the parallel-count
+table and the wing — is in the lesson):
 
 ```
 --- 4 x MN4014 KV330 + 15x5: FM_sys per row 0.550 0.547 0.574 0.570 0.585
@@ -35,6 +36,7 @@ it1: m=3.000 kg  P=  281 W  E_need= 172 Wh  6S2P  m_bat=0.924  -> 3.729
 it2: m=3.729 kg  P=  386 W  E_need= 236 Wh  6S3P  m_bat=1.386  -> 4.293
 it3: m=4.293 kg  P=  474 W  E_need= 290 Wh  6S3P  m_bat=1.386  -> 4.293
 => m=4.29 kg, FM=0.557, hover 474 W, 6S3P (1.39 kg), endurance 25.1 min
+disc loading 92 N/m2, per motor 1073 g, P_table 475 W vs model 464 W (+10 W avionics)
 hover current 21.4 A @22.2 V; T/W at 20.4 V: 1.51; return at 15 m/s: drag 8.3 N, tilt 11.1 deg, thrust use 67 %
 VERDICT: FAIL (need T/W >= 2.0, thrust use <= 80 %, endurance >= 25 min)
 --- 4 x MN4014 KV330 + 17x5.8: FM_sys per row 0.529 0.574 0.597 0.560 0.570
@@ -44,6 +46,9 @@ hover current 19.4 A @22.2 V; T/W at 20.4 V: 2.05; return at 15 m/s: drag 8.3 N,
 VERDICT: PASS (need T/W >= 2.0, thrust use <= 80 %, endurance >= 25 min)
 --- 6 x MN4014 KV330 + 15x5: FM_sys per row 0.550 0.547 0.574 0.570 0.585
 => m=4.83 kg, FM=0.557, hover 462 W, 6S3P (1.39 kg), endurance 25.7 min
+disc loading 69 N/m2, per motor 805 g, P_table 458 W vs model 452 W (+10 W avionics)
+hover current 20.6 A @22.2 V; T/W at 20.4 V: 2.01; return at 15 m/s: drag 8.3 N, tilt 9.9 deg, thrust use 50 %
+VERDICT: PASS (need T/W >= 2.0, thrust use <= 80 %, endurance >= 25 min)
 ```
 
 **The vehicle:** quadcopter, 4 × T-Motor MN4014 KV330 with 17×5.8 props, 6S3P Li-Ion (Molicel P45B),
@@ -83,7 +88,7 @@ take-off mass 4.29 kg. Why the quad on 17″ and not the other two: ADR-001 in `
    FC + RX + GPS + LEDs and the analog VTX + camera) take 13.25 W from the pack in hover and 16.1 W at peak,
    before any gimbal. Endurance with the model's 403 W: 198.3 / (403 + 13.25) × 60 = **28.6 min**, still ≥ 25.
    The gimbal's current is not in any lesson: **datasheet needed**. The budget left for it at 25 min is
-   198.3 × 60 / 25 − 413 = 63 W at the model's figures — a large margin on paper, eaten by item 3.
+   198.3 × 60 / 25 − 403 − 13.25 = 60 W at the model's figures — a large margin on paper, eaten by item 3.
 2. **Model against table: 6 %.** The script's own line: model 403 W, table 430 W. With the table and 13.25 W of
    avionics: 198.3 / (430 + 13.25) × 60 = **26.8 min**. The lesson calls this acceptable for a sketch ("для
    эскиза годится, окончательные цифры — по таблице и логу").
