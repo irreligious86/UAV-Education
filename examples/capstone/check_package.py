@@ -12,7 +12,10 @@ What it checks (docs/END-TO-END-PROJECT.md, capstone `cap-end-to-end`):
      a test nobody requires, a requirement with no number in it (R34), a requirement with a vague word (R7);
   4. the bill of materials and the power budget add up to something: masses and currents are numbers, every row
      says why that part and not another, every branch names its converter rating;
-  5. the wiring table names a protocol and a voltage for every line.
+  5. the wiring table names a protocol and a voltage for every line;
+  6. the fault log (module eng-docs): every fault has a severity, an FMEA row or `new`, and a status that its
+     other cells support — no cause yet means `open`, a fix means an action and a test, `verified` means that
+     test is in tests.csv and passed.
 
 A folder whose README.md says "Stages covered: 1–N" is a project in progress: the files of stages after N are
 not demanded yet (examples/capstone/worked covers 1–7). A test with an empty result and date is a planned
@@ -39,12 +42,15 @@ COLUMNS = {
                          "wire_awg", "length_m", "drop_v", "note"],
     "wiring.csv": ["from", "from_pin", "to", "to_pin", "signal", "protocol", "voltage_v", "wire_awg_or_colour",
                    "note"],
+    "fault-log.csv": ["id", "date", "stage", "found_by", "symptom", "severity", "root_cause", "fmea", "action",
+                      "test", "status"],
 }
+STATUSES = ["open", "cause-found", "fixed", "verified"]
 DOCS = ["test-protocol.md", "technical-report.md"]
 # The first stage each file belongs to (README table). A folder whose README says "Stages covered: 1–7" is a
 # project in progress: files of later stages are not demanded yet, everything that is there is still checked.
 FIRST_STAGE = {"requirements.csv": 3, "tests.csv": 3, "bom.csv": 4, "power-budget.csv": 7, "wiring.csv": 9,
-               "test-protocol.md": 11, "technical-report.md": 16}
+               "fault-log.csv": 11, "test-protocol.md": 11, "technical-report.md": 16}
 
 
 def stages_covered(folder: pathlib.Path) -> int:
@@ -147,6 +153,43 @@ def check(folder: pathlib.Path) -> list[str]:
             errors.append(f"wiring {line}: no protocol")
         if not number(row["voltage_v"]):
             errors.append(f"wiring {line}: voltage is «{row['voltage_v']}», not a number")
+
+    results = {t["id"]: t["result"].strip() for t in tests}
+    seen: set[str] = set()
+    for row in read(folder, "fault-log.csv", errors):
+        fid = row["id"] or "(no id)"
+        if not re.fullmatch(r"FL-\d+", fid):
+            errors.append(f"fault {fid}: id is not FL-<number>")
+        if fid in seen:
+            errors.append(f"fault {fid}: the id is used twice")
+        seen.add(fid)
+        if not row["date"].strip():
+            errors.append(f"fault {fid}: no date")
+        if not row["symptom"].strip():
+            errors.append(f"fault {fid}: no symptom")
+        if not (number(row["severity"]) and 1 <= float(row["severity"]) <= 10):
+            errors.append(f"fault {fid}: severity «{row['severity']}» is not 1 to 10 (the S scale of the FMEA)")
+        if not row["fmea"].strip():
+            errors.append(f"fault {fid}: no FMEA row — name the row, or write «new» and add one")
+        status = row["status"].strip()
+        if status not in STATUSES:
+            errors.append(f"fault {fid}: status «{status}» is not one of {', '.join(STATUSES)}")
+            continue
+        level = STATUSES.index(status)
+        if level >= 1 and not row["root_cause"].strip():
+            errors.append(f"fault {fid}: status «{status}» with no root cause")
+        if level == 0 and row["root_cause"].strip():
+            errors.append(f"fault {fid}: a root cause is written, but the status is still «open»")
+        if level >= 2 and not row["action"].strip():
+            errors.append(f"fault {fid}: status «{status}» with no action")
+        if level >= 2 and not row["test"].strip():
+            errors.append(f"fault {fid}: status «{status}» with no test that shows the fix works")
+        if level == 3:
+            tid = row["test"].strip()
+            if tid and tid not in results:
+                errors.append(f"fault {fid}: verified by {tid}, which is not in tests.csv")
+            elif tid and results[tid] != "pass":
+                errors.append(f"fault {fid}: verified by {tid}, whose result is «{results[tid] or 'none'}», not pass")
     return errors
 
 

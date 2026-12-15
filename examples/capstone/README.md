@@ -1,6 +1,6 @@
 # Capstone templates — the end-to-end project
 
-Six templates and one checker for the capstone `cap-end-to-end` ("Сквозной проект: от ТЗ до сдачи",
+Seven templates and one checker for the capstone `cap-end-to-end` ("Сквозной проект: от ТЗ до сдачи",
 `docs/END-TO-END-PROJECT.md`). Copy this folder into your own project repository, replace the example rows with
 your own, and run the checker before you call a stage finished.
 
@@ -15,7 +15,8 @@ worked example — the 17″ quad that the sizing script of `des-sizing` converg
 | `bom.csv` | 4 | the bill of materials: what, how much, how heavy, why this part and which alternative was dropped |
 | `power-budget.csv` | 7 | the branches: voltage, typical and peak current, converter and its rating, wire, drop |
 | `wiring.csv` | 9 | the connection table: from, to, signal, protocol, voltage, wire |
-| `test-protocol.md` | 11 | one filled protocol, as an example of the shape: conditions, method, numbers, verdict, who checked |
+| `test-protocol.md` | 11 | one filled protocol, as an example of the shape: conditions, pass criterion, abort conditions, method, numbers, verdict, who checked |
+| `fault-log.csv` | 11–15 | the fault log: one row per fault, with its severity, the FMEA row it belongs to, the fix and the test that shows the fix works (module `eng-docs`) |
 | `technical-report.md` | 16 | the report's skeleton with the guidance for each section |
 
 The CSV columns are not decoration: `requirements.csv` and `tests.csv` use the columns of `trace_lab.py` from the
@@ -37,7 +38,9 @@ It exits 1 and prints what is wrong. What it looks for is what nobody notices by
   same list `trace_lab.py` uses;
 - a result with no date, a verdict that is neither `pass` nor `fail`;
 - a part with no reason and no rejected alternative — a choice with no alternative is not a choice;
-- a converter whose rating is below 1.5 × peak current, a peak below the typical, a wiring line with no protocol.
+- a converter whose rating is below 1.5 × peak current, a peak below the typical, a wiring line with no protocol;
+- a fault whose status its own cells do not support: a cause with no status change, a fix with no test, `verified`
+  by a test that is not in `tests.csv` or did not pass, no FMEA row and no `new`.
 
 To see it work, take the test id away from one requirement in `requirements.csv` and run it again:
 

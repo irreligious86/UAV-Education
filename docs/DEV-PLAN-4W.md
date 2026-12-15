@@ -256,7 +256,7 @@ Slots 57–84, 17 Dec 19:20 to 24 Dec 13:20 UTC.
 | 61 | Fri 18 Dec 19:20 | [x] | End-to-end project, worked example, part 2: bench test protocols, compliance matrix against the requirements; build the project page. |
 | 62 | Sat 19 Dec 01:20 | [x] | Independent check of every number in the reference example; fix findings. |
 | 63 | Sat 19 Dec 07:20 | [x] | Engineering documentation, part 1: schematics, block diagrams, connection and pinout tables, bill of materials. |
-| 64 | Sat 19 Dec 13:20 | [ ] | Engineering documentation, part 2: bench test protocols, fault logs, technical reports, document versioning, Git and change control. |
+| 64 | Sat 19 Dec 13:20 | [x] | Engineering documentation, part 2: bench test protocols, fault logs, technical reports, document versioning, Git and change control. Done 15 Dec in ru/en/uk; versioning and Git as cross-links (B8, B9 covered). |
 | 65 | Sat 19 Dec 19:20 | [ ] | Fact-check of the documentation block; quiz and task bank. |
 | 66 | Sun 20 Dec 01:20 | [ ] | Electronics, audit of the 11 existing modules against the brief's list; exact list of sections to add. |
 | 67 | Sun 20 Dec 07:20 | [ ] | Electronics: reverse-polarity, over-voltage and short-circuit protection; linear regulators against DC-DC converters; thermal calculation. |

@@ -1,0 +1,4 @@
+id,date,stage,found_by,symptom,severity,root_cause,fmea,action,test,status
+FL-01,2026-12-05,bench,T-02,"RC switched off: RTL started after 2.4 s, R-SAF-01 allows 1 s",9,"failsafe delay of the loaded preset was 2 s; nobody changed it after the preset",F-07,"delay set to 0.8 s; parameter file committed under tag cfg-v3",T-02,verified
+FL-02,2026-12-05,bench,T-07,"main lead drops 0.42 V at 80 A: 7 % of margin against the 20 % the design rule asks",4,"connector pair and lead warming are left out of the calculation",new,"10 AWG lead or an XT90 pair, then the drop recalculated",,cause-found
+FL-03,2026-12-06,bench,T-09,"one arm clamp screw turned a quarter turn after the 0.5 m drop",6,,new,,,open
