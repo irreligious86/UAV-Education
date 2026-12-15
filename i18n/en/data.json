@@ -2995,5 +2995,19 @@
  "Схема проводки": "Wiring schematic",
  "Чертёж всех проводов аппарата от пина до пина: питание и земля с калибром и пиковым током, сигналы с протоколом и направлением TX → RX, всё, что стоит в разрыве линии.": "A drawing of every wire of the vehicle from pin to pin: power and ground with gauge and peak current, signals with protocol and the TX → RX direction, and everything placed in a line.",
  "Таблица соединений": "Connection table",
- "Схема проводки строками (`wiring.csv`): один провод — одна строка с концами, сигналом, протоколом, напряжением и калибром; у каждой линии схемы ровно одна строка.": "The wiring schematic as rows (`wiring.csv`): one wire per row, with its ends, signal, protocol, voltage and gauge; every line of the schematic has exactly one row."
+ "Схема проводки строками (`wiring.csv`): один провод — одна строка с концами, сигналом, протоколом, напряжением и калибром; у каждой линии схемы ровно одна строка.": "The wiring schematic as rows (`wiring.csv`): one wire per row, with its ends, signal, protocol, voltage and gauge; every line of the schematic has exactly one row.",
+ "Логи PX4: ULog, Flight Review и свой разбор на pyulog": "PX4 logs: ULog, Flight Review and your own analysis with pyulog",
+ "найти по ULog провалы записи, вибрации и клиппинг, насыщение моторов, причину failsafe и отказ GPS": "find logging dropouts, vibration and clipping, motor saturation, the cause of a failsafe and a GPS failure in a ULog",
+ "прочитать Flight Review график за графиком и назвать норму для каждого": "read Flight Review plot by plot and name what is normal on each",
+ "сделать первый проход лога скриптом на pyulog и проверить его на логе с заложенными дефектами": "make a first pass of a log with a pyulog script and check it on a log with planted defects",
+ "Разбор ULog: синтетический лог, отказ GPS в SITL, реальный лог": "ULog analysis: a synthetic log, a GPS failure in SITL, a real log",
+ "Скрипт печатает вибрации, клиппинг и размах ускорения; на логе с дефектами код 1, на чистом — 0": "The script prints vibration, clipping and the acceleration peak-to-peak; exit code 1 on the log with defects, 0 on the clean one",
+ "Найдены провалы записи и сообщения WARNING и выше": "Logging dropouts and messages of WARNING and above are found",
+ "Оценены отслеживание угловой скорости и насыщение моторов": "Rate tracking and motor saturation are assessed",
+ "Проверены GPS и test ratios EKF2, в SITL найдены отказ GPS и действие failsafe": "GPS and the EKF2 test ratios are checked; in SITL the GPS failure and the failsafe action are found",
+ "Разбор на 5 строк с топиком, временем и числом сохранён рядом с логом": "A 5-line analysis with a topic, a time and a number is saved next to the log",
+ "Провал записи (dropout)": "Logging dropout",
+ "Пауза в записи лога: буфер логгера переполнился, обычно из-за медленной SD-карты. В ULog отмечается отдельным сообщением с длительностью потерянного отрезка.": "A pause in log writing: the logger buffer overflowed, usually because of a slow SD card. In a ULog it is marked by a separate message with the duration of the lost stretch.",
+ "Test ratio (EKF2)": "Test ratio (EKF2)",
+ "Отношение отфильтрованной инновации датчика к её воротам в EKF2: больше 1 — измерения этого датчика фильтр отбрасывает.": "The ratio of a sensor's filtered innovation to its gate in EKF2: above 1, the filter rejects that sensor's measurements."
 }

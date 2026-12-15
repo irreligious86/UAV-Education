@@ -349,6 +349,7 @@
             "px4-setup-scratch",
             "px4-safety-return",
             "px4-rc-tuning",
+            "px4-logs",
             "px4-outputs-servos",
             "px4-architecture",
             "px4-console-params",
@@ -5484,6 +5485,32 @@
             ]
           },
           "url": "m/px4-rc-tuning.html"
+        },
+        {
+          "id": "px4-logs",
+          "title": "Логи PX4: ULog, Flight Review и свой разбор на pyulog",
+          "level": "L3",
+          "hours": 3,
+          "status": "published",
+          "prerequisites": [
+            "px4-setup-scratch"
+          ],
+          "objectives": [
+            "найти по ULog провалы записи, вибрации и клиппинг, насыщение моторов, причину failsafe и отказ GPS",
+            "прочитать Flight Review график за графиком и назвать норму для каждого",
+            "сделать первый проход лога скриптом на pyulog и проверить его на логе с заложенными дефектами"
+          ],
+          "lab": {
+            "title": "Разбор ULog: синтетический лог, отказ GPS в SITL, реальный лог",
+            "criteria": [
+              "Скрипт печатает вибрации, клиппинг и размах ускорения; на логе с дефектами код 1, на чистом — 0",
+              "Найдены провалы записи и сообщения WARNING и выше",
+              "Оценены отслеживание угловой скорости и насыщение моторов",
+              "Проверены GPS и test ratios EKF2, в SITL найдены отказ GPS и действие failsafe",
+              "Разбор на 5 строк с топиком, временем и числом сохранён рядом с логом"
+            ]
+          },
+          "url": "m/px4-logs.html"
         },
         {
           "id": "px4-outputs-servos",

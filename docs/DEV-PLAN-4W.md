@@ -83,6 +83,7 @@ without blocking the rest.
 | P6 | [x] | Documents catch up: `MULTIUSER-PLAN.md` go-live section, README and CONTRIBUTING (the site lives on the VPS, GitHub Pages forwards), audit-register entries for today's defects (stale service worker, missing CORS, step-format mismatch). |
 | P7 | [x] | Light theme: one light palette, with every diagram, section colour and tag checked for contrast; added only if all pass. |
 | P8 | [ ] | *Alex*: **done 7 Dec** — SMTP key set (`set-smtp.sh`) and `signupOpen: true` in `assets/backend-config.js`. **Left:** sign-up, confirmation mail and password reset tested end to end on the live site. |
+| P9 | [~] | Logs across the four firmwares (Alex, 16 Dec): (a) `px4-logs` with `examples/px4-log-report` — done 16 Dec in ru/en/uk; (b) `inav-blackbox`; (c) a cross-firmware log workflow; then quiz and task bank for them. |
 
 ### Effects on the slot tables
 

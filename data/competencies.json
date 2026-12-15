@@ -391,6 +391,7 @@
     "px4-setup-scratch",
     "px4-safety-return",
     "px4-rc-tuning",
+    "px4-logs",
     "px4-outputs-servos",
     "px4-architecture",
     "px4-console-params",

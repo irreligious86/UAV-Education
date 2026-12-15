@@ -1711,6 +1711,24 @@
           ],
           "sourceFile": "content/px4/px4-setup-vtol.md",
           "type": "article"
+        },
+        {
+          "id": "px4-logs",
+          "title": "Логи PX4: ULog, Flight Review и свой разбор на pyulog",
+          "level": "L3",
+          "order": 14,
+          "readingTime": "40 мин",
+          "firmware": "PX4 1.18 (сверено с v1.18.0)",
+          "status": "published",
+          "tags": [
+            "PX4",
+            "ULog",
+            "логи",
+            "Flight Review",
+            "диагностика"
+          ],
+          "sourceFile": "content/px4/px4-logs.md",
+          "type": "article"
         }
       ]
     },

@@ -349,6 +349,7 @@
             "px4-setup-scratch",
             "px4-safety-return",
             "px4-rc-tuning",
+            "px4-logs",
             "px4-outputs-servos",
             "px4-architecture",
             "px4-console-params",
@@ -5484,6 +5485,32 @@
             ]
           },
           "url": "m/px4-rc-tuning.html"
+        },
+        {
+          "id": "px4-logs",
+          "title": "PX4 logs: ULog, Flight Review and your own analysis with pyulog",
+          "level": "L3",
+          "hours": 3,
+          "status": "published",
+          "prerequisites": [
+            "px4-setup-scratch"
+          ],
+          "objectives": [
+            "find logging dropouts, vibration and clipping, motor saturation, the cause of a failsafe and a GPS failure in a ULog",
+            "read Flight Review plot by plot and name what is normal on each",
+            "make a first pass of a log with a pyulog script and check it on a log with planted defects"
+          ],
+          "lab": {
+            "title": "ULog analysis: a synthetic log, a GPS failure in SITL, a real log",
+            "criteria": [
+              "The script prints vibration, clipping and the acceleration peak-to-peak; exit code 1 on the log with defects, 0 on the clean one",
+              "Logging dropouts and messages of WARNING and above are found",
+              "Rate tracking and motor saturation are assessed",
+              "GPS and the EKF2 test ratios are checked; in SITL the GPS failure and the failsafe action are found",
+              "A 5-line analysis with a topic, a time and a number is saved next to the log"
+            ]
+          },
+          "url": "m/px4-logs.html"
         },
         {
           "id": "px4-outputs-servos",
