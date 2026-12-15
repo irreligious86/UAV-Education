@@ -138,3 +138,52 @@ def test_the_worked_example_quotes_the_real_des_sizing_run():
     mass = sum(float(r["qty"]) * float(r["unit_mass_g"])
                for r in csv.DictReader((WORKED / "bom.csv").read_text(encoding="utf-8").splitlines()))
     assert abs(mass - 4293) < 1                      # the bom is the sizing's mass budget
+
+
+def _matrix_rows():
+    """compliance-matrix.md: one table row per requirement, `| R-XXX-NN — text | method | tests | evidence |
+    **verdict** | reason |`."""
+    rows = {}
+    for line in (WORKED / "compliance-matrix.md").read_text(encoding="utf-8").splitlines():
+        if not line.startswith("| R-"):
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        rid = cells[0].split()[0]
+        assert rid not in rows, f"{rid} appears twice in the matrix"
+        rows[rid] = {"tests": cells[2], "verdict": cells[4].strip("*")}
+    return rows
+
+
+def test_every_requirement_has_one_verdict_in_the_compliance_matrix():
+    """Plan slot 61: the matrix covers every requirement, with its tests and one of the three verdicts of
+    eng-method-101 §6; "met" only when every test the requirement names has passed."""
+    reqs = list(csv.DictReader((WORKED / "requirements.csv").read_text(encoding="utf-8").splitlines()))
+    tests = {t["id"]: t for t in csv.DictReader((WORKED / "tests.csv").read_text(encoding="utf-8").splitlines())}
+    rows = _matrix_rows()
+    assert set(rows) == {r["id"] for r in reqs}
+    for r in reqs:
+        row = rows[r["id"]]
+        assert row["verdict"] in ("met", "not met", "not proven"), r["id"]
+        tids = [t for t in r["test"].split(";") if t]
+        for tid in tids:
+            assert tid in row["tests"], f"{r['id']}: {tid} missing from the matrix row"
+        if row["verdict"] == "met":
+            assert all(tests[t]["result"] == "pass" for t in tids), f"{r['id']}: met with a test not passed"
+    assert rows["R-MIS-01"]["verdict"] == "not proven"      # 25 min: no hover log, analysis straddles the limit
+    summary = (WORKED / "compliance-matrix.md").read_text(encoding="utf-8")
+    for verdict in ("met", "not met", "not proven"):
+        n = sum(1 for v in rows.values() if v["verdict"] == verdict)
+        assert f"| {verdict} | {n} |" in summary, verdict
+
+
+def test_the_protocols_invent_no_measurement():
+    """No hardware run behind the worked example: a protocol whose test has no result says "to be measured"
+    and ends "not proven"; the measured tests stay empty in tests.csv."""
+    tests = {t["id"]: t for t in csv.DictReader((WORKED / "tests.csv").read_text(encoding="utf-8").splitlines())}
+    for name, ids in (("T-03.md", ["T-03"]), ("T-07-T-08.md", ["T-07", "T-08"]), ("T-10.md", ["T-10"])):
+        text = (WORKED / "protocols" / name).read_text(encoding="utf-8")
+        for tid in ids:
+            assert f"| Test id | {tid} |" in text, (name, tid)
+            assert tests[tid]["result"] == "" and tests[tid]["date"] == "", tid
+        assert "to be measured" in text
+        assert text.count("**Not proven — not run.**") == len(ids), name

@@ -6029,7 +6029,9 @@
             "good": "The change is traced along the chain: a motor 18 g heavier → mass +72 g → hover endurance −1.4 min → requirement REQ-07 moves to «not met» → the battery size is changed and stages 5 to 7 are recomputed"
           }
         ],
-        "templates": "examples/capstone"
+        "templates": "examples/capstone",
+        "worked": "examples/capstone/worked",
+        "workedNote": "The 17″ quadcopter the des-sizing calculation converges on: requirements, architecture, mass and power budgets, three bench protocols and the compliance matrix. The vehicle has not been built, so the folder holds no measured numbers — the expectations and limits are computed, and most verdicts are honestly “not proven”."
       },
       "modules": []
     },

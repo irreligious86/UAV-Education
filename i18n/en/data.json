@@ -2982,5 +2982,6 @@
  "читать состояния fix 5/6, возраст поправок и RTCMFU/RTCMFD в логе, снижать EK3_GPS_P_NSE под RTK осознанно": "read fix states 5/6, correction age and RTCMFU/RTCMFD in the log, and lower EK3_GPS_P_NSE for RTK deliberately",
  "читать спектрограмму и находить гармоники моторов и резонансы": "read a spectrogram and find motor harmonics and resonances",
  "читать топики uORB в работающей системе": "read uORB topics in a running system",
- "после Электроники; перед aero-stability — aero-wing, перед ctl-allocation — math-linalg-rot и px4-control": "after Electronics; aero-wing comes before aero-stability, math-linalg-rot and px4-control before ctl-allocation"
+ "после Электроники; перед aero-stability — aero-wing, перед ctl-allocation — math-linalg-rot и px4-control": "after Electronics; aero-wing comes before aero-stability, math-linalg-rot and px4-control before ctl-allocation",
+ "Квадрокоптер 17″, к которому сходится расчёт des-sizing: требования, архитектура, бюджеты массы и питания, три стендовых протокола и матрица соответствия. Аппарат не построен, поэтому измеренных чисел в папке нет — ожидания и пределы посчитаны, а большинство вердиктов честно «не доказано».": "The 17″ quadcopter the des-sizing calculation converges on: requirements, architecture, mass and power budgets, three bench protocols and the compliance matrix. The vehicle has not been built, so the folder holds no measured numbers — the expectations and limits are computed, and most verdicts are honestly “not proven”."
 }

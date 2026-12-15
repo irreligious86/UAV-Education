@@ -990,7 +990,10 @@ def render_capstone(g: dict, model: dict) -> str:
         f'<a href="{REPO_URL}/tree/main/{esc(c["templates"])}"><code>{esc(c["templates"])}</code></a>. '
         f'{_("Колонки таблиц — те же, что читают скрипты уроков, поэтому матрица прослеживаемости проверяется тем же кодом. ")}'
         f'<code>python3 check_package.py</code>{_(" завершается с кодом 1, если в матрице дыра, у детали нет отвергнутой альтернативы или преобразователь слабее 1.5 × пик.")}'
-        f'</div>'
+        + (f'<br><strong>{_("Разобранный пример.")}</strong> {esc(c.get("workedNote", ""))} '
+           f'<a href="{REPO_URL}/tree/main/{esc(c["worked"])}"><code>{esc(c["worked"])}</code></a>'
+           if c.get("worked") else "")
+        + f'</div>'
         if c.get("templates") else ""
     )
     stages_html = (

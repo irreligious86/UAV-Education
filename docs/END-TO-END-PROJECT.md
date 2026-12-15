@@ -46,7 +46,7 @@ difference between an engineering folder and a photo album.
 |---|---|
 | 59 | **done**: `examples/capstone/` — requirements and tests in the `trace_lab.py` columns, bill of materials, power budget in the `power_lab.py` branch shape, wiring table, a filled test protocol, the report's skeleton, and `check_package.py` |
 | 60 | **done**: `examples/capstone/worked/` — the `des-sizing` 17″ quad (4.29 kg, 1.0 kg payload, 6S3P) through stages 1–7: statement of work, architecture with four ADRs, 12 requirements and 12 tests (3 analyses closed, 9 planned), BOM as the sizing's mass budget, power budget, and `sizing.md` reconciling every figure with the lesson (on-board power 13.25 W against the assumed 10 W; endurance 24.5–28.8 min across the table's 5–10 % optimism; no mass margin); `check_package.py` now accepts a "Stages covered: 1–N" folder and an empty price |
-| 61 | the worked example, part 2: three filled bench protocols, the filled compliance matrix, the project page |
+| 61 | **done**: `worked/protocols/` — T-03 (thrust stand), T-07/T-08 (5 V ripple, main-lead drop), T-10 (failsafe without props) with expected values, limits and guard bands computed from the course and every measured cell left "to be measured" (no hardware run); `compliance-matrix.md`: 3 met, 0 not met, 9 not proven (25 min and T/W ≥ 2.0 not proven, no mass margin); the capstone page links the worked folder |
 | 62 | an independent check of every number in the worked example |
 | 63 | the `eng-docs` module, which stage 8 and the schematic templates point at |
 
