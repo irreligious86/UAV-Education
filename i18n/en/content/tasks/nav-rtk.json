@@ -1,5 +1,5 @@
 {
- "source_hash": "21ce3eada037",
+ "source_hash": "8665224aae83",
  "module": "nav-rtk",
  "tasks": [
   {
@@ -42,7 +42,7 @@
   {
    "id": "mb-baseline-check",
    "title": "The ArduPilot baseline check tolerance",
-   "statement": "The base antenna sits {a} cm left of the vehicle's center (**GPS1_POS_Y = −{a}/100 m**: the offsets are set in meters), the rover antenna {b} cm right of it (**GPS2_POS_Y = +{b}/100 m**). The receiver reports a baseline length of **{L} cm**. The ArduPilot driver allows a mismatch of no more than 20% of the smaller of the two lengths. Find the maximum allowed mismatch (cm).",
+   "statement": "The base antenna sits **{a} cm** left of the vehicle's center, the rover antenna **{b} cm** right of it (in the parameters that is GPS1_POS_Y < 0 and GPS2_POS_Y > 0, the offsets are set in meters). The receiver reports a baseline length of **{L} cm**. The ArduPilot driver allows the length from the offsets and the measured length to differ by no more than 20% of the smaller of the two. Find the maximum allowed mismatch (cm).",
    "params": {
     "a": {
      "min": 10,

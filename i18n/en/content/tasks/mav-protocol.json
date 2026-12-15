@@ -1,31 +1,31 @@
 {
- "source_hash": "88aa675925bc",
+ "source_hash": "d78f5770460f",
  "module": "mav-protocol",
  "tasks": [
   {
    "id": "frame-len",
    "title": "Frame size",
-   "statement": "A MAVLink 2 message with a payload of **{n}** bytes after zero truncation, sent **{s}**. How many bytes go out on the link?",
+   "statement": "A MAVLink 2 message with a payload of **{n}** bytes after zero truncation, sent **{sig}**. How many bytes go out on the link?",
    "params": {
     "n": {
      "min": 1,
      "max": 255,
      "step": 1
     },
-    "s": [
-     "без подписи",
-     "с подписью"
+    "sig": [
+     0,
+     1
     ]
    },
-   "answer": "10+n+2+(13 if s=='с подписью' else 0)",
+   "answer": "10+n+2+13*sig",
    "unit": "bytes",
    "tol": 0.001,
    "abs": 0.1,
    "solution": "10 bytes of header + payload + 2 bytes of CRC (+13 bytes of signature).",
    "labels": {
-    "s": {
-     "без подписи": "unsigned",
-     "с подписью": "signed"
+    "sig": {
+     "0": "unsigned",
+     "1": "signed"
     }
    }
   },
