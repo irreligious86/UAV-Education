@@ -1,0 +1,4 @@
+branch,voltage_v,i_typ_a,i_peak_a,converter,converter_rating_a,wire_awg,length_m,drop_v,note
+main,22.2,20.0,68.7,-,-,12,0.30,0.107,hover 430 W / 22.2 V = 19.4 A + converters 0.6 A; peak 4 x 377.40 W / 22.2 V = 68.0 A + 0.7 A; drop 5.21 mOhm/m x 0.30 m x 68.7 A
+5V,5.0,0.69,0.84,buck 88 %,2.0,20,0.30,0.008,FC + ELRS RX + GPS + 4 LEDs (power_lab.py B5); need >= 1.26 A; input 0.27 A at 18 V; 33.3 mOhm/m x 0.30 m x 0.84 A
+12V,12.0,0.70,0.85,buck 90 %,2.0,22,0.30,0.014,analog VTX 800 mW + camera (power_lab.py B12); need >= 1.27 A; input 0.63 A at 18 V; plus 0.042 V in the LC filter

@@ -1,0 +1,13 @@
+id,text,method,source,test
+R-MIS-01,With a 1.0 kg payload the vehicle shall hover for at least 25 min before the battery reaches its 20 % reserve,A;T,SOW 1 (des-sizing requirements in numbers),T-01;T-05
+R-MIS-02,While returning at 15 m/s airspeed against a 10 m/s wind the vehicle shall use no more than 80 % of its maximum thrust,A,SOW 1 (des-sizing wind and thrust margin),T-01
+R-PRF-01,The thrust-to-weight ratio at a pack voltage of 20.4 V shall be at least 2.0,A;T,SOW 1 (des-sizing),T-01;T-03;T-05
+R-MAS-01,The take-off mass weighed by groups shall be within 10 % of the 4.29 kg budget,I,des-sizing hardware criteria,T-02
+R-PWR-01,The average battery current in hover shall not exceed 20.25 A (1.5C on each of 3 parallel 4.5 Ah cells),A;T,el-battery-packs 1.5C rule,T-01;T-05
+R-PWR-02,Each on-board converter shall be rated at least 1.5 times the peak current of its branch,A,el-power-design BEC rating,T-06
+R-PWR-03,The 5 V branch ripple shall stay below 100 mV p-p at hover load,T,el-power-design hardware criteria,T-07
+R-PWR-04,The main lead shall drop no more than 0.222 V (1 % of 22.2 V) at the 68.7 A peak,A;T,el-power-design wire gauge criterion,T-06;T-08
+R-ESC-01,Each ESC shall be rated for 6S and at least 22.1 A continuous (1.3 x 17.0 A table maximum),A,f-components-choice step 3,T-04
+R-SAF-01,When the RC signal is lost for more than 1 s the vehicle shall switch to RTL,T,FMEA F-07 (eng-systems),T-09;T-10
+R-SAF-02,If the pack voltage under load stays below 18.0 V (3.0 V per cell) for more than 10 s then the vehicle shall switch to RTL,T,eng-systems EARS pattern; el-battery-packs landing voltage,T-11
+R-LNK-01,The RC link margin at 3 km in free space shall be at least 12 dB,A,eng-systems R-LNK-01 (mission 3 km),T-12
