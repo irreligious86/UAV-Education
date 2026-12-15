@@ -20,7 +20,7 @@ related:
 next:
   - ap-heavy
 source: content/ardupilot/ap-safety-fs.md
-source_hash: ccda89f0c211
+source_hash: b72e9e668d5c
 ---
 
 ## summary
@@ -65,7 +65,7 @@ Polygons are not entered as parameters: you draw them in Mission Planner on the 
 Selection rule: `FENCE_ALT_MAX` goes below the permitted altitude by the braking margin; `FENCE_RADIUS` is less than the distance the vehicle can fly home on the battery left after `BATT_LOW_MAH`; `FENCE_MARGIN` (2 m, 1–10) is the distance the automatic modes keep from the fence. Test: in SITL approach the boundary in Loiter at 3 m/s; you get a switch to RTL at the boundary, a message in Messages, and an `ERR` for the fence subsystem in the log.
 
 ### Rally points and SmartRTL
-A rally point is an alternate return location. If points are loaded on the vehicle (`RALLY_TOTAL` > 0), RTL does not necessarily fly home (`AP_Rally.cpp`): it takes the closest point; if every point is farther than `RALLY_LIMIT_KM` (default 0.3 km; 0 means no limit), it returns home; with `RALLY_INCL_HOME = 1` (the default) home is also a candidate, and whichever is closer is chosen. A copter lands at the chosen point. You place points in Mission Planner on the Plan screen (right-click → Rally Points → Set Rally Point, then upload them to the vehicle), and in QGC on the Rally tab. Rule: a leftover point from a different field is dangerous, so do not set `RALLY_LIMIT_KM` to zero, and clear the list after you move sites.
+A rally point is an alternate return location. If points are loaded on the vehicle (`RALLY_TOTAL` > 0), RTL does not necessarily fly home (`AP_Rally.cpp`): it takes the closest point; if every point is farther than `RALLY_LIMIT_KM` (default 0.3 km in Copter, 5 km in Plane; 0 means no limit), it returns home; with `RALLY_INCL_HOME = 1` (the Copter default; in Plane it is 0, `ap-setup-plane`) home is also a candidate, and whichever is closer is chosen. A copter lands at the chosen point. You place points in Mission Planner on the Plan screen (right-click → Rally Points → Set Rally Point, then upload them to the vehicle), and in QGC on the Rally tab. Rule: a leftover point from a different field is dangerous, so do not set `RALLY_LIMIT_KM` to zero, and clear the list after you move sites.
 
 SmartRTL records the path as points: a new point is added when the vehicle has moved more than `SRTL_ACCURACY` (default 2 m, 0–10), up to `SRTL_POINTS` (300, 0–500; 0 disables the mode; 100 points take about 3 kB of RAM). The path is simplified periodically, but if there is no room for longer than the timeout you get `SmartRTL deactivated: buffer full`, and with a bad position `SmartRTL deactivated: bad position`; after that the "SmartRTL or RTL" actions perform RTL. The fix for a long, winding route is `SRTL_POINTS` 500 or `SRTL_ACCURACY` 3–5 m; the check: a `SmartRTL Low on space!` message in the flight log means there is no margin.
 
