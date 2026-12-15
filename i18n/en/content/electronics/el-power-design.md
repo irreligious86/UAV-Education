@@ -2,7 +2,7 @@
 id: el-power-design
 title: "Onboard power circuit design"
 level: L2
-readingTime: 55 min
+readingTime: 60 min
 firmware: any firmware (the calculation does not depend on the firmware)
 status: published
 added: 2026-11-08
@@ -23,7 +23,7 @@ related:
 next:
   - el-measure
 source: content/electronics/el-power-design.md
-source_hash: 2d4452ed79e4
+source_hash: 1cb839b19da1
 ---
 
 ## summary
@@ -93,7 +93,13 @@ Rules: camera and VTX from one source, the video ground runs next to the video s
 ### Protection
 - **Smoke stopper**: a bulb or a resistor/current limiter in series with the positive at the first power-up. On a short circuit the bulb lights up and the aircraft does not smoke.
 - **Fuse**: on large aircraft, on the power bus (not on the motors: the current is too high and pulsed) and on the companion bus. Rating: ≥ 1.33 × the branch's maximum continuous current (I / 0.75), rounded up to the next standard rating, more in a hot frame (Littelfuse rule 3), a time-delay type; DC voltage rating ≥ the full-charge pack voltage and interrupting rating ≥ the pack's short-circuit current (rules 2 and 5); details in `el-redundancy`, "Fuses".
-- **Reverse polarity**: XT60/XT30 protect by their shape, but soldering them backwards kills a board in a second. A Schottky diode in series (0.3–0.5 V drop) or a P-MOSFET as an ideal diode for low-voltage branches. On a 2 A branch a Schottky with a 0.4 V drop dissipates 0.8 W, a 10 mΩ MOSFET 0.04 W.
+- **Reverse polarity**: XT60/XT30 protect by their shape, but soldering them backwards kills a board in a second. A Schottky diode in series (0.3–0.5 V drop) or a P-MOSFET in the positive line. On a 2 A branch a Schottky with a 0.4 V drop dissipates 0.8 W, a 10 mΩ MOSFET 0.04 W.
+  - **The P-MOSFET circuit** (TI SLVA139): the transistor sits in the positive line between the battery and the load, its body diode points in the direction of normal current, and the gate goes to the negative through a resistor. With the right polarity, current first flows through the body diode, the source rises almost to the pack voltage, VGS ≈ −U, the channel opens and bypasses the diode; with reversed polarity the gate ends up above the source, the transistor stays off and the body diode is reverse-biased.
+  - **The gate limit.** A 40 V P-MOSFET such as the AOD4185 has an absolute maximum VGS of ±20 V, and in this circuit on 6S VGS = −25.2 V: the gate breaks down the first time you plug in. On 4S (16.8 V) the circuit works as it is; on 6S you need a Zener diode between source and gate (Diodes AN1192: it keeps the gate below the maximum VGS). A 12 V Zener and a 10 kΩ resistor to the negative give VGS = −12 V, a Zener current of 1.32 mA and 16–17 mW in the Zener and in the resistor each (block 7 of the script). Don't pick a Zener voltage lower than the FET needs to turn fully on: the AOD4185 datasheet gives the channel resistance at −10 V (15 mΩ max) and at −4.5 V (20 mΩ max).
+- **Overvoltage and TVS.** The bus capacitor absorbs the L·dI/dt spike (above), but a pulse that enters the bus when the ESC brakes, a contact bounces or a wire breaks under current reaches the BEC input. A TVS diode between + and − at the BEC input is chosen by two datasheet figures (Littelfuse SMBJ).
+  - **Stand-off voltage VR** ("the maximum voltage that can be applied without operation") ≥ the fully charged pack voltage. For 6S (25.2 V) the SMBJ26A with VR 26 V fits, while the SMBJ24A with VR 24 V is already outside its datasheet at full charge.
+  - **Clamping voltage VC** at the rated pulse current ≤ the BEC's absolute maximum input. The SMBJ26A has VC = 42.1 V at 14.3 A: it doesn't protect a BEC rated for 36 V input, but it does protect one rated for 60 V (block 8 of the script). A higher VR means a higher VC too, so margin on VR calls for a BEC with margin on its input.
+  - **A pulse, not a steady current.** The SMBJ's 600 W is for a 10/1000 µs pulse. If you plug in an 8S pack by mistake (33.6 V, above the breakdown voltage of the SMBJ24A and SMBJ26A), the TVS conducts continuously, and a fuse upstream has to open the bus.
 - **Inrush current and antispark.** When the battery is plugged in, the power bus capacitor charges from zero; the current is limited only by the loop resistance, up to hundreds of amps: with a fresh 6S LiPo (12 mΩ pack + 2.5 mΩ lead + 20 mΩ ESR, as in the script) the upper bound is 730 A, with the Li-Ion 6S4P from the sag section (30–60 mΩ) it is 300–480 A; the wire inductance (0.3 µH) lowers the peak further. The energy in the capacitor is ½CU² = 0.33 J at 1040 µF and 25.2 V, and the same amount is lost in the wires and contacts while charging, as a spark on the connector pins. The spark burns the contacts, and their resistance rises with it (see the connector table below). Antispark means precharging through a resistor: a connector with an antispark pin (XT90-S and similar) or a button with a resistor. A 10 Ω resistor limits the current to 2.5 A, the time constant is τ = RC = 10.4 ms, after 5τ = 52 ms the capacitor is 99 % charged, and then the main contact closes. The resistor's 64 W peak power lasts milliseconds: you need a pulse-rated resistor, not an 0402 SMD.
 - **Connectors** (the course rule is the Amass datasheets, linked in the sources): continuous current is the datasheet's "recommended current" for your wire gauge at a temperature rise ≤ 60 K; short-term current (up to 1 min) must not exceed the datasheet's instantaneous figure. XT30: 15 A on 18 AWG (20 A on 16 AWG), up to 30 A short-term; XT60: 30 A continuous and 60 A instantaneous on 12 AWG (datasheet V1.2 gives no conditions; Holybro gives the same 30 A for 4 h and 60 A for 1 min at a rise < 60 K for 12 AWG); XT90: 45 A on 12 AWG, 50 A on 10 AWG, 55 A on 8 AWG, up to 60 A short-term (the UL1977 rating is 30 A; 40 A appears only in sellers' descriptions); AS150: 75 A on 8 AWG, which is the maximum from the Amass catalog at a rise < 85 K; the catalog gives no one-minute current. The catalog is older than the datasheets and gives different figures for the XT series (XT30 20 A, XT60 35 A, XT90 45 A, maximum at < 85 K); for the XT series the course uses the datasheets. A connector overloaded with current (rated below the real current) heats up, a heated one oxidizes, and an oxidized one heats up even more.
 
@@ -126,6 +132,8 @@ Where the numbers come from. Wire resistance R = ρ·L / A, with copper ρ = 1.7
 | LC quality factor | √(L/C) / (DCR + ESR) | 3.6 at ESR 0.01 Ω |
 | Capacitor energy | ½CU² | 1040 µF, 25.2 V: 0.33 J |
 | Precharge | τ = R·C, done in 5τ | 10 Ω: 10.4 ms, 52 ms |
+| P-MOSFET gate | without a Zener VGS = −U of the pack; Zener current (U − Uz) / R | 6S: −25.2 V against a ±20 V limit; 12 V and 10 kΩ: 1.32 mA |
+| TVS on the bus | VR ≥ U at full charge, VC ≤ the BEC input limit | SMBJ26A: 26 V ≥ 25.2 V, VC 42.1 V |
 
 ### Place in the system
 
@@ -151,11 +159,11 @@ Draw the tree for your build with the currents on each branch (from the table an
 For each branch: BEC type (buck/LDO), a rating ≥ 1.5 × the total, an input voltage with margin for a fully charged 6S (25.2 V). Wire gauge per the table.
 
 ### Step 3. Calculating the design with the script
-The main path is a calculation without hardware. The script calculates the worked 7″ 6S: the BEC branches, the power lead in four gauges and the connectors, the spike and the capacitor voltage, the video LC filter at four ESRs, the inrush current and precharge, and reverse polarity protection. Put your own loads into `B5` and `B12`, your wire length and currents, and you get your own design.
+The main path is a calculation without hardware. The script calculates the worked 7″ 6S: the BEC branches, the power lead in four gauges and the connectors, the spike and the capacitor voltage, the video LC filter at four ESRs, the inrush current and precharge, reverse polarity protection, the P-MOSFET gate and the TVS choice. Put your own loads into `B5` and `B12`, your wire length and currents, and you get your own design.
 
 ```python
 # power_lab.py — power distribution design for a 7" 6S quad: BEC sizing, wire drop,
-# capacitor, LC filter for analog video, inrush and precharge.  python3 power_lab.py
+# capacitor, LC filter for analog video, inrush and precharge, reverse polarity, TVS.  python3 power_lab.py
 import math
 
 V_FULL, V_NOM, V_MIN = 25.2, 22.2, 18.0      # 6S: full, nominal, empty under load (3.0 V/cell)
@@ -215,6 +223,27 @@ for Rp in (5.0, 10.0):
           f"P_peak {V_FULL ** 2 / Rp:.0f} W")
 # --- 6. Reverse polarity on a 2 A branch
 print(f"reverse protection 2 A: Schottky 0.4 V -> {0.4 * 2:.1f} W; P-MOSFET 10 mOhm -> {2 * 2 * 0.010:.2f} W")
+
+# --- 7. P-MOSFET gate on the 6S bus: VGS limit +-20 V (AOD4185), Zener clamp 12 V + gate resistor
+VGS_MAX, VZ, RG = 20.0, 12.0, 10e3
+print(f"P-MOSFET gate without clamp: VGS = -{V_FULL} V, limit +-{VGS_MAX:.0f} V -> "
+      f"{'OK' if V_FULL <= VGS_MAX else 'over the limit'}")
+iz = (V_FULL - VZ) / RG
+print(f"with {VZ:.0f} V Zener + {RG / 1e3:.0f} kOhm: VGS = -{VZ:.0f} V, Zener {iz * 1e3:.2f} mA, "
+      f"{VZ * iz * 1e3:.0f} mW, resistor {(V_FULL - VZ) * iz * 1e3:.0f} mW")
+
+# --- 8. TVS on the 6S bus (Littelfuse SMBJ, 600 W 10/1000 us): stand-off >= full charge,
+#        clamp at rated pulse current <= the BEC's absolute maximum input
+TVS = [("SMBJ24A", 24.0, 26.7, 29.5, 38.9), ("SMBJ26A", 26.0, 28.9, 31.9, 42.1), ("SMBJ28A", 28.0, 31.1, 34.4, 45.4)]
+for bec_max in (36.0, 60.0):
+    for name, vr, vbr, vbr_max, vc in TVS:
+        ok_vr = vr >= V_FULL; ok_vc = vc <= bec_max
+        print(f"{name} vs {V_FULL} V bus, BEC max {bec_max:.0f} V: VR {vr} V {'ok' if ok_vr else 'below full charge'}, "
+              f"VC {vc} V {'ok' if ok_vc else 'above BEC max'}")
+v8 = 8 * 4.2                                              # 8S pack plugged in by mistake
+for name, vr, vbr, vbr_max, vc in TVS:
+    state = "conducts" if v8 > vbr_max else ("may conduct" if v8 > vbr else "stays off")
+    print(f"8S pack {v8:.1f} V on {name} (VBR {vbr}-{vbr_max} V): {state}")
 ```
 
 Actual output of `python3 power_lab.py`:
@@ -243,6 +272,17 @@ inrush: I_peak <= 730 A (resistive limit), energy in cap 0.33 J, same 0.33 J los
 precharge 5 Ohm: I_peak 5.0 A, tau 5.2 ms, 5tau 26 ms, P_peak 127 W
 precharge 10 Ohm: I_peak 2.5 A, tau 10.4 ms, 5tau 52 ms, P_peak 64 W
 reverse protection 2 A: Schottky 0.4 V -> 0.8 W; P-MOSFET 10 mOhm -> 0.04 W
+P-MOSFET gate without clamp: VGS = -25.2 V, limit +-20 V -> over the limit
+with 12 V Zener + 10 kOhm: VGS = -12 V, Zener 1.32 mA, 16 mW, resistor 17 mW
+SMBJ24A vs 25.2 V bus, BEC max 36 V: VR 24.0 V below full charge, VC 38.9 V above BEC max
+SMBJ26A vs 25.2 V bus, BEC max 36 V: VR 26.0 V ok, VC 42.1 V above BEC max
+SMBJ28A vs 25.2 V bus, BEC max 36 V: VR 28.0 V ok, VC 45.4 V above BEC max
+SMBJ24A vs 25.2 V bus, BEC max 60 V: VR 24.0 V below full charge, VC 38.9 V ok
+SMBJ26A vs 25.2 V bus, BEC max 60 V: VR 26.0 V ok, VC 42.1 V ok
+SMBJ28A vs 25.2 V bus, BEC max 60 V: VR 28.0 V ok, VC 45.4 V ok
+8S pack 33.6 V on SMBJ24A (VBR 26.7-29.5 V): conducts
+8S pack 33.6 V on SMBJ26A (VBR 28.9-31.9 V): conducts
+8S pack 33.6 V on SMBJ28A (VBR 31.1-34.4 V): may conduct
 ```
 
 ### Step 4. Checking the formulas by hand
@@ -252,7 +292,7 @@ Recalculate four numbers without the script and compare them with the output:
 - the LC resonance: 1 / (2π√(22·10⁻⁶ × 470·10⁻⁶)) = **1565 Hz**; Q at ESR 0.01 Ω: 0.216 / 0.06 = **3.6**;
 - precharge through 10 Ω: τ = 10 × 1040·10⁻⁶ = **10.4 ms**, peak current 25.2 / 10 = **2.5 A**.
 
-Then decide for your build: which power lead gauge passes the ≤ 1 % criterion at the peak, which ESR the LC filter capacitor should have (a peak at resonance of ≤ 3 dB and an attenuation at the ESC frequency of ≥ 25 dB, a course guideline), and whether you need antispark (6S packs and above with a power capacitor of ≥ 1000 µF: yes (a course guideline), by the 0.33 J spark energy on every plug-in).
+Then decide for your build: which power lead gauge passes the ≤ 1 % criterion at the peak, which ESR the LC filter capacitor should have (a peak at resonance of ≤ 3 dB and an attenuation at the ESC frequency of ≥ 25 dB, a course guideline), whether you need antispark (6S packs and above with a power capacitor of ≥ 1000 µF: yes (a course guideline), by the 0.33 J spark energy on every plug-in) and which TVS goes at the BEC input (VR not below full charge, VC not above your BEC's input limit from its datasheet).
 
 ### Moving to real hardware
 Props are off for every step; until the first successful power-up the battery is connected only through a smoke stopper.
@@ -291,6 +331,12 @@ Self-check: the lab is done when (calculation path) the step 3 script produced o
 - **Symptom:** the flight controller reboots on a punch at the end of the flight, but not at the start
   - Possible cause: the pack voltage under load drops below the BEC's minimum input.
   - What to do: compare the BEC's minimum input from the datasheet with the voltage at the end of the flight at the peak; a BEC with a lower minimum input or a separate BEC for the FC.
+- **Symptom:** the BEC burned out during braking on 6S, although there is a TVS at its input
+  - Possible cause: the TVS clamping voltage at pulse current is above the BEC's input limit (SMBJ26A: 42.1 V, while the BEC is rated for 36 V).
+  - What to do: compare VC from the TVS datasheet with the BEC's absolute maximum input; use a BEC with a higher input limit, or a TVS with a lower VC while keeping VR at 25.2 V or above.
+- **Symptom:** the reverse polarity P-MOSFET died the first time it was powered on 6S, though it worked on 4S
+  - Possible cause: the gate has no Zener, so VGS = −25.2 V against a ±20 V limit.
+  - What to do: a 12 V Zener between source and gate and a 10 kΩ resistor to the negative; replace the transistor, since a broken-down gate doesn't recover.
 - **Symptom:** the receiver loses LQ when the video is switched on
   - Possible cause: a switching BEC or the VTX next to the receiver antenna.
   - What to do: separate them, shield, power the RX from a separate LDO.
@@ -306,6 +352,10 @@ Self-check: the lab is done when (calculation path) the step 3 script produced o
 - Amass — XT30UPB datasheet (UL1977 15 A; 30 A for 1 min; 15 A on 18 AWG, 20 A on 16 AWG at a 60 K rise) | https://atta.szlcsc.com/upload/public/pdf/source/20230412/7B5DFEF57C9EA5273853390C734B3AC5.pdf | primary | A
 - Amass — product catalog (AS150: 75 A MAX, 8 AWG, rise < 85 K) | https://www.rcscomponents.kiev.ua/datasheets/Amas-cat1.pdf | primary | B
 - Holybro — Connector & Wire Rating (XT60 12 AWG: 30 A for 4 h and 60 A for 1 min at a rise < 60 K) | https://docs.holybro.com/power-module-and-pdb/power-module/connector-and-wire-rating | secondary | B
+- Texas Instruments — Reverse Current/Battery Protection Circuits, SLVA139 (P-MOSFET in the positive line, body diode in the direction of current) | https://www.ti.com/lit/pdf/SLVA139 | primary | A
+- Diodes Incorporated — AN1192, Understanding the Different Approaches to Input Reverse Voltage Protection (a Zener keeps the gate below VGSS) | https://diodes.com/assets/App-Note-Files/AN1192_App-Note_Automotive-RVP.pdf | primary | A
+- Alpha & Omega — AOD4185 datasheet (−40 V, VGS ±20 V, RDS(on) ≤ 15 mΩ at −10 V) | https://www.aosmd.com/pdfs/datasheet/AOD4185.pdf | primary | A
+- Littelfuse — SMBJ series TVS datasheet (VR, VBR, VC at IPP; 600 W, 10/1000 µs) | https://www.littelfuse.com/assetdocs/tvs-diodes-smbj-series-datasheet?assetguid=ba555e99-a12d-4f72-a0b6-86b06c67171e | primary | A
 
 ## checklist
 - The power tree is drawn with the currents per branch
@@ -315,3 +365,5 @@ Self-check: the lab is done when (calculation path) the step 3 script produced o
 - A smoke stopper is used at the first power-up
 - The LC filter is calculated: f₀, Q and the attenuation at the ESC frequency
 - The inrush current is calculated, and antispark is chosen by the spark energy
+- Reverse polarity protection is chosen; on 6S the P-MOSFET has a Zener on its gate
+- The TVS is chosen: VR not below full charge, VC not above the BEC input limit
