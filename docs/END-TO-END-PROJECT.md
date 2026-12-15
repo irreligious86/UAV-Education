@@ -45,16 +45,17 @@ difference between an engineering folder and a photo album.
 | Slot | What |
 |---|---|
 | 59 | **done**: `examples/capstone/` — requirements and tests in the `trace_lab.py` columns, bill of materials, power budget in the `power_lab.py` branch shape, wiring table, a filled test protocol, the report's skeleton, and `check_package.py` |
-| 60 | the worked example, part 1: requirements, architecture, component choice around the `des-sizing` vehicle |
+| 60 | **done**: `examples/capstone/worked/` — the `des-sizing` 17″ quad (4.29 kg, 1.0 kg payload, 6S3P) through stages 1–7: statement of work, architecture with four ADRs, 12 requirements and 12 tests (3 analyses closed, 9 planned), BOM as the sizing's mass budget, power budget, and `sizing.md` reconciling every figure with the lesson (on-board power 13.25 W against the assumed 10 W; endurance 24.5–28.8 min across the table's 5–10 % optimism; no mass margin); `check_package.py` now accepts a "Stages covered: 1–N" folder and an empty price |
 | 61 | the worked example, part 2: three filled bench protocols, the filled compliance matrix, the project page |
 | 62 | an independent check of every number in the worked example |
 | 63 | the `eng-docs` module, which stage 8 and the schematic templates point at |
 
 ## The templates (slot 59)
 
-`examples/capstone/` holds the six files the capstone asks for and a checker. The example rows are the 7″ 6S quad
-with a 1.2 kg payload that `des-sizing` converges on, so slots 60 and 61 fill in the same vehicle rather than a
-second one.
+`examples/capstone/` holds the six files the capstone asks for and a checker. The template rows are a 7″ 6S quad
+with a 1.2 kg payload (the branches of `power_lab.py`), only to show the shape of a row; the worked example of
+slots 60 and 61 is the 17″ quad `des-sizing` converges on (corrected 15 Dec: the slot-59 text called the 7″ the
+`des-sizing` vehicle).
 
 The columns are not decoration. `requirements.csv` and `tests.csv` carry exactly the columns of `trace_lab.py`
 (`id,text,method,source,test` and `id,stage,result,date`), so the script the student already ran in `eng-systems`

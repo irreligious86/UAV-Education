@@ -14,6 +14,11 @@ What it checks (docs/END-TO-END-PROJECT.md, capstone `cap-end-to-end`):
      says why that part and not another, every branch names its converter rating;
   5. the wiring table names a protocol and a voltage for every line.
 
+A folder whose README.md says "Stages covered: 1–N" is a project in progress: the files of stages after N are
+not demanded yet (examples/capstone/worked covers 1–7). A test with an empty result and date is a planned
+test — the matrix shows it as open, the checker does not reject it. An empty unit price is allowed: a price
+nobody quoted is better than an invented one.
+
 Exit code 1 when anything above fails, so it can run in CI next to the course's own checks.
 Rules and the vague-word list are the ones of `trace_lab.py` in the module eng-systems.
 """
@@ -36,12 +41,24 @@ COLUMNS = {
                    "note"],
 }
 DOCS = ["test-protocol.md", "technical-report.md"]
+# The first stage each file belongs to (README table). A folder whose README says "Stages covered: 1–7" is a
+# project in progress: files of later stages are not demanded yet, everything that is there is still checked.
+FIRST_STAGE = {"requirements.csv": 3, "tests.csv": 3, "bom.csv": 4, "power-budget.csv": 7, "wiring.csv": 9,
+               "test-protocol.md": 11, "technical-report.md": 16}
+
+
+def stages_covered(folder: pathlib.Path) -> int:
+    readme = folder / "README.md"
+    m = re.search(r"Stages covered:\**\s*1\s*[-–]\s*(\d+)", readme.read_text(encoding="utf-8")) \
+        if readme.is_file() else None
+    return int(m.group(1)) if m else 16
 
 
 def read(folder: pathlib.Path, name: str, errors: list[str]) -> list[dict]:
     p = folder / name
     if not p.is_file():
-        errors.append(f"{name}: missing")
+        if FIRST_STAGE[name] <= stages_covered(folder):
+            errors.append(f"{name}: missing")
         return []
     rows = list(csv.DictReader(p.read_text(encoding="utf-8").splitlines()))
     want = COLUMNS[name]
@@ -63,7 +80,7 @@ def number(v: str) -> bool:
 def check(folder: pathlib.Path) -> list[str]:
     errors: list[str] = []
     for name in DOCS:
-        if not (folder / name).is_file():
+        if not (folder / name).is_file() and FIRST_STAGE[name] <= stages_covered(folder):
             errors.append(f"{name}: missing")
 
     reqs = read(folder, "requirements.csv", errors)
@@ -99,6 +116,8 @@ def check(folder: pathlib.Path) -> list[str]:
     for row in read(folder, "bom.csv", errors):
         what = row["part"] or "(no part)"
         for col in ("qty", "unit_mass_g", "unit_price"):
+            if col == "unit_price" and not row[col].strip():
+                continue                                   # a price nobody has quoted yet: empty, not invented
             if not number(row[col]):
                 errors.append(f"bom {what}: {col} is «{row[col]}», not a number")
         if not row["why"].strip():

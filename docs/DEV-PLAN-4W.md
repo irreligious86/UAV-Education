@@ -252,7 +252,7 @@ Slots 57–84, 17 Dec 19:20 to 24 Dec 13:20 UTC.
 | 57 | Thu 17 Dec 19:20 | [x] | Gap analysis. Map the brief's topics (end-to-end project, documentation, electronics, hardware diagnostics, reliability, navigation accuracy) onto existing modules. Decide per topic: already covered, add a section, or a new module. Output `docs/audit/GAPS.md` with a hard cap on new modules. Done 7 Dec: 50 sub-topics, 24 covered, 16 get a section, 10 go into two new modules (`eng-docs`, `el-bench-power`; cap was 4). Slots 58–81 follow `docs/audit/GAPS.md` section 3 (keep, shrink, merge). |
 | 58 | Fri 18 Dec 01:20 | [x] | End-to-end engineering project, specification: the 16 stages from requirements to compliance check, the artifact required at each stage, requirement traceability. |
 | 59 | Fri 18 Dec 07:20 | [x] | End-to-end project, templates in `examples/capstone/`: requirements, bill of materials, power budget, wiring table, test protocol, technical report. |
-| 60 | Fri 18 Dec 13:20 | [ ] | End-to-end project, worked reference example, part 1: requirements, architecture, component choice, propulsion and energy calculations. |
+| 60 | Fri 18 Dec 13:20 | [x] | End-to-end project, worked reference example, part 1: requirements, architecture, component choice, propulsion and energy calculations. |
 | 61 | Fri 18 Dec 19:20 | [ ] | End-to-end project, worked example, part 2: bench test protocols, compliance matrix against the requirements; build the project page. |
 | 62 | Sat 19 Dec 01:20 | [ ] | Independent check of every number in the reference example; fix findings. |
 | 63 | Sat 19 Dec 07:20 | [ ] | Engineering documentation, part 1: schematics, block diagrams, connection and pinout tables, bill of materials. |

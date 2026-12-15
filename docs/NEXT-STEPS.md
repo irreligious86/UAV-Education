@@ -47,8 +47,7 @@ and re-arms itself with it.
 
 | # | Step | From | Why now |
 |---|---|---|---|
-| 1 | Slot 60 (shrunk per GAPS §3: adopt the des-sizing vehicle for the capstone worked example) | DEV-PLAN-4W | week-3 content resumes |
-| 2 | Slot 61, then slot 62 (independent check of the numbers), then the capstone in Ukrainian; continue down the review's list: 63, 64, 65, eng-docs uk, 67, 68, 69+72, 70, electronics uk, 73–74, 75, 76, 77, reliability uk, 78–79, 80, 81 (rescoped), navigation uk, 83, weekly report | weekly review 13 Dec | the order for the next ~2 weeks |
+| 1 | Slot 61, then slot 62 (independent check of the numbers), then the capstone in Ukrainian; continue down the review's list: 63, 64, 65, eng-docs uk, 67, 68, 69+72, 70, electronics uk, 73–74, 75, 76, 77, reliability uk, 78–79, 80, 81 (rescoped), navigation uk, 83, weekly report | weekly review 13 Dec | the order for the next ~2 weeks |
 
 Then: L6 (the 1084 empty Ukrainian data strings, 4–5 steps plus a check) and the L7 pilot (`math` and
 `design`, 3 steps, to measure the translation rate) once D7 lands; the flip dry run in a worktree with
@@ -90,6 +89,7 @@ when Alex can answer fetch prompts.
 
 | When (UTC) | After | Change and reason |
 |---|---|---|
+| 2026-12-15 03:00 | Step: slot 60 — worked example part 1 in `examples/capstone/worked/` (stages 1–7 of the 17″ des-sizing quad: sizing reconciled with the lesson's real run, architecture with 4 ADRs, 12 requirements, BOM 4293 g, power budget; checker accepts partial folders; 3 new tests). Found: the slot-59 text called the 7″ template vehicle the des-sizing vehicle (corrected); the sizing has no mass margin and 25 min is not proven until T-03/T-05. PC offline, image skipped | Row 1 is slot 61 next (protocols, compliance matrix, project page); slot 62 checks the folder's own derived figures. |
 | 2026-12-14 21:00 | Step: the rf-antennas `polarization-loss` diagram now matches its caption (crossed linear −20…−30 dB, in flight −10…−20; opposite hands −15…−20 dB), strings in three languages — closes the A-120 leftover. PC offline, image skipped | Row closed; week-3 content (slot 60) is row 1. |
 | 2026-12-14 15:00 | Step: low findings A-107 (f-safety tip speed from f-frame-mech's 24–36k rpm), A-109 (F405 in the PID-denominator limit), A-110, A-112 (four cases, not five), A-115 (both bound margins) fixed in ru/en/uk (02a4d89); A-116 partly — the CRSF minimum 172 vs 173 needs the spec (fetch, Alex). PC offline, image skipped | Row closed; the polarization diagram is row 1. |
 | 2026-12-14 09:00 | Step: A-111 (ops-weather step 3 now +30 °C, as the theory, script and self-check) and A-114 (f-remote-id-security script on the direct SITL port 5763) fixed in ru/en/uk (9138366). PC offline, image skipped | Row closed; the six low findings of 10 Dec are row 1. |
@@ -101,4 +101,3 @@ when Alex can answer fetch prompts.
 | 2026-12-13 03:00 | Step: glossary sweep over all uk files — 60 fixes in 28 files («завантаження» → «навантаження» for load ×24, singular «показ» → «показання» for a reading ×31 with gender agreement, «прозвонка» ×4, «час усталення» ×1); the rules went into `i18n/uk/terms.md`. **Ukrainian closing check done — row 1 closed.** PC offline, image skipped | Rows renumbered: the Russian slips into the register are now row 1. |
 | 2026-12-12 21:00 | Step: row 1 last batch (4 ArduPilot lessons, 30 uk fixes) — second reading of the 26 early lessons done; PC offline, image skipped | Row 1 shrinks to the glossary sweep (now with «показ» → «показання»); ap-heavy and f-esc-firmware renders and the payload-gimbal reroll wait for the PC. |
 | 2026-12-12 15:00 | Step: row 1 batch 3 (6 lessons, 18 uk fixes); GPU: ap-heavy twice — quads with lettering, then a clean sprayer quad not published (the lesson is about X8 and octo, a quad would mislead) | ap-heavy goes to a three.js render; next GPU task payload-gimbal (an object with nothing to count). |
-| 2026-12-12 09:00 | Step: row 1 batch 2 (`tools`, 15 uk fixes); f-esc-firmware image rejected twice on the GPU (silkscreen gibberish) | Circuit boards go back to three.js; next GPU task aero-wing. Reader flags two Russian-source questions (ctl-theory «как аппарат», tools-overview PX4 SITL wording) for row 2. |

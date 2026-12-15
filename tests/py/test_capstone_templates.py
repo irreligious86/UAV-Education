@@ -104,3 +104,37 @@ def test_every_csv_row_has_the_same_width():
     for name in ("requirements.csv", "tests.csv", "bom.csv", "power-budget.csv", "wiring.csv"):
         rows = list(csv.reader((CAP / name).read_text(encoding="utf-8").splitlines()))
         assert len({len(r) for r in rows}) == 1, name
+
+
+WORKED = CAP / "worked"
+
+
+def test_the_worked_example_passes_the_checker():
+    """examples/capstone/worked: the des-sizing vehicle through stages 1-7 (plan slot 60)."""
+    for f in ("README.md", "requirements.csv", "tests.csv", "bom.csv", "power-budget.csv", "architecture.md",
+              "sizing.md"):
+        assert (WORKED / f).is_file(), f
+    assert cp.stages_covered(WORKED) == 7
+    assert cp.check(WORKED) == []
+
+
+def test_a_partial_folder_still_needs_its_own_stages(tmp_path):
+    d = tmp_path / "worked"
+    shutil.copytree(WORKED, d)
+    (d / "bom.csv").unlink()
+    assert any(e.startswith("bom.csv: missing") for e in cp.check(d))
+    (d / "README.md").unlink()                       # no "Stages covered" line: all sixteen stages are due
+    errs = cp.check(d)
+    assert any(e.startswith("wiring.csv: missing") for e in errs)
+    assert any(e.startswith("technical-report.md: missing") for e in errs)
+
+
+def test_the_worked_example_quotes_the_real_des_sizing_run():
+    lesson = (ROOT / "content/design/des-sizing.md").read_text(encoding="utf-8")
+    sizing = (WORKED / "sizing.md").read_text(encoding="utf-8")
+    for line in ("=> m=4.29 kg, FM=0.567, hover 413 W, 6S3P (1.39 kg), endurance 28.8 min",
+                 "hover current 19.4 A @22.2 V; T/W at 20.4 V: 2.05"):
+        assert line in lesson and line in sizing, line
+    mass = sum(float(r["qty"]) * float(r["unit_mass_g"])
+               for r in csv.DictReader((WORKED / "bom.csv").read_text(encoding="utf-8").splitlines()))
+    assert abs(mass - 4293) < 1                      # the bom is the sizing's mass budget

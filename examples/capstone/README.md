@@ -4,8 +4,9 @@ Six templates and one checker for the capstone `cap-end-to-end` ("Сквозно
 `docs/END-TO-END-PROJECT.md`). Copy this folder into your own project repository, replace the example rows with
 your own, and run the checker before you call a stage finished.
 
-The example rows are a real 7″ 6S quadcopter with a 1.2 kg payload, the vehicle the sizing script of `des-sizing`
-converges on. They are there to show the shape of a filled row, not to be kept.
+The example rows describe a 7″ 6S quadcopter with a 1.2 kg payload (its 5 V and 12 V branches are the ones of
+`power_lab.py` in `el-power-design`). They are there to show the shape of a filled row, not to be kept. The full
+worked example — the 17″ quad that the sizing script of `des-sizing` converges on — is in `worked/`.
 
 | File | Stage of the project | What it is |
 |---|---|---|
