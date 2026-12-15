@@ -23,7 +23,7 @@ related:
 next:
   - per-tracking
 source: content/companion/per-vision-pipeline.md
-source_hash: 1607bdee86d7
+source_hash: d368169013b9
 ---
 
 ## summary
@@ -81,7 +81,7 @@ The "pixel → ray → `R_bc` → `R_nb(roll, pitch, yaw)` → intersection with
 ### What to send the autopilot
 | Interface | When | ArduPilot 4.7 | PX4 1.18 |
 |---|---|---|---|
-| `LANDING_TARGET` | precision landing, Precision Loiter | `PLND_ENABLED = 1`, `PLND_TYPE = 1`; the angles `angle_x/angle_y`, or `position_valid = 1`, frame `MAV_FRAME_BODY_FRD`, `distance > 0`; `PLND_LAG` (0.02–0.25 s) = your glass-to-command | with `position_valid = 1`, only `MAV_FRAME_LOCAL_NED` and `x, y, z`; with `position_valid = 0` the angles go through as `irlock_report`; `PLD_BTOUT`, `PLD_SRCH_ALT` |
+| `LANDING_TARGET` | precision landing, Precision Loiter | `PLND_ENABLED = 1`, `PLND_TYPE = 1`; frame `MAV_FRAME_BODY_FRD` or `MAV_FRAME_LOCAL_FRD` for both the angles `angle_x/angle_y` and `position_valid = 1`, and for the latter also `distance > 0`; `PLND_LAG` (0.02–0.25 s) = your glass-to-command | with `position_valid = 1`, only `MAV_FRAME_LOCAL_NED` and `x, y, z`; with `position_valid = 0` the angles go through as `irlock_report`; `PLD_BTOUT`, `PLD_SRCH_ALT` |
 | `SET_POSITION_TARGET_LOCAL_NED`, velocities | tracking with your own controller | GUIDED, `type_mask = 3527`; without updates, `GUID_TIMEOUT` (3 s) → velocity 0 | Offboard, a stream of ≥ 2 Hz; `COM_OF_LOSS_T`, action `COM_OBL_RC_ACT` |
 | Target coordinates | tracking with the autopilot's controller | FOLLOW mode: `GLOBAL_POSITION_INT` or `FOLLOW_TARGET` from `FOLL_SYSID`; `FOLL_POS_P`, `FOLL_DIST_MAX`; the timeout is `FOLL_TIMEOUT`, 3 s (the parameter appeared in 4.7; in 4.6 the same 3 s are hard-coded) | Follow Me: `FOLLOW_TARGET`; `FLW_TGT_HT`, `FLW_TGT_DST` |
 
@@ -255,7 +255,7 @@ Self-check: the lab is done when (SITL): you have a table of p50/p95/max by stag
   - Possible cause: the throttle stick is down, or there is no radio.
   - What to do: the pilot holds the throttle at mid-stick; without a pilot, BRAKE or zero velocity in GUIDED.
 - **Symptom:** "Plnd: Frame not supported", or PX4 reports "Landing target: coordinate frame … unsupported"
-  - Possible cause: with `position_valid = 1`, ArduPilot accepts only `MAV_FRAME_BODY_FRD`, and PX4 only `MAV_FRAME_LOCAL_NED`.
+  - Possible cause: ArduPilot accepts only `MAV_FRAME_BODY_FRD` and `MAV_FRAME_LOCAL_FRD` (with the angles and with `position_valid = 1`), and PX4 with `position_valid = 1` only `MAV_FRAME_LOCAL_NED`.
   - What to do: a frame matching the stack; for ArduPilot the angles `angle_x/angle_y` and `distance` are simpler.
 - **Symptom:** FOLLOW is engaged, but the vehicle stays where it is
   - Possible cause: the target is beyond `FOLL_DIST_MAX`; `FOLL_SYSID` does not match the sender; messages come less often than once every 3 s.
