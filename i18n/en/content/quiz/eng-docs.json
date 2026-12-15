@@ -1,0 +1,106 @@
+{
+  "source_hash": "679e673e6d05",
+  "module": "eng-docs",
+  "pass": 80,
+  "questions": [
+    {
+      "q": "When is the pass criterion written into a test protocol?",
+      "options": [
+        "After the run, once the result is known",
+        "Before the run, with the rest of the protocol header",
+        "While writing the technical report for the whole project",
+        "Only if the test failed the first time"
+      ],
+      "answer": 1,
+      "explain": "The header down to the \"Abort if\" row is filled in before power-on. A criterion invented after the run is always met."
+    },
+    {
+      "q": "Requirement: the main lead drops no more than 0.45 V. Measured 0.42 V, expanded uncertainty U = 0.004 V. Verdict?",
+      "options": [
+        "Met",
+        "Not met",
+        "Not proven",
+        "Cannot be decided without a repeat run"
+      ],
+      "answer": 0,
+      "explain": "For an \"at most\" requirement it is met if y + U ≤ L: 0.424 ≤ 0.45 V."
+    },
+    {
+      "q": "Requirement: the 5 V branch stays at or above 4.85 V. Reading 4.87 V, U = 0.030 V. Verdict?",
+      "options": [
+        "Met: the reading of 4.87 V is above the 4.85 V limit",
+        "Not met: y − U is below the limit",
+        "Not proven: the interval y ± U crosses the limit",
+        "Met with a 0.4 % margin above the lower limit of 4.85 V"
+      ],
+      "answer": 2,
+      "explain": "y − U = 4.84 V is below the limit, y + U = 4.90 V is above it. The interval crosses 4.85 V: it needs a better instrument or margin in the design."
+    },
+    {
+      "q": "A fault in the log fits an existing FMEA row. What does that mean for the row?",
+      "options": [
+        "Nothing: the FMEA predicted the fault, so it is right",
+        "Its O or D is too low, and the row is recalculated",
+        "The row is deleted from the table as having done its job",
+        "The fault is still logged as `new`"
+      ],
+      "answer": 1,
+      "explain": "A predicted fault happened anyway: occurrence or detection was rated too well. `new` is for a fault that no row fits."
+    },
+    {
+      "q": "What does a fault need for the status `verified`?",
+      "options": [
+        "A cause written in the `root_cause` column",
+        "A fix in `action`, with no test needed after it",
+        "A test after the fix, in `tests.csv`, with `pass`",
+        "Two checkers' signatures in the header"
+      ],
+      "answer": 2,
+      "explain": "`cause-found` needs the cause, `fixed` the fix and a test, `verified` that test run and passed. The script `check_package.py` checks all three."
+    },
+    {
+      "q": "What goes into the `root_cause` column of the fault log?",
+      "options": [
+        "The most likely hypothesis about the cause",
+        "The name of whoever made the mistake",
+        "The number of the FMEA row",
+        "The fact found by a check"
+      ],
+      "answer": 3,
+      "explain": "A guess in this cell moves the fault to `cause-found` too early. The FMEA row goes into the `fmea` column, and nobody needs a culprit."
+    },
+    {
+      "q": "What is the test of a technical report?",
+      "options": [
+        "A stranger repeats the build from it and gets the same numbers",
+        "The customer has read all of it and signed at the very end of it",
+        "It runs to at least twenty illustrated pages",
+        "Its \"What is left\" section is empty: all closed"
+      ],
+      "answer": 0,
+      "explain": "A stranger is somebody who never saw the vehicle. Hence the traceability rule: every number with a reference to a protocol, a script or a log under a tag. An empty \"What is left\" usually means the search stopped."
+    },
+    {
+      "q": "When does a document need a separate revision line?",
+      "options": [
+        "Always, in every file of the repository, with no exception at all",
+        "When it leaves git: a PDF, a printout, a mail to a customer",
+        "Only for firmware and parameter files",
+        "Never: a date in the file name is enough"
+      ],
+      "answer": 1,
+      "explain": "In the repository the document's version is the commit, and the package's version is the baseline tag. A printout with no revision cannot say which build it describes."
+    },
+    {
+      "q": "In test T-07 the instruments eat 0.004 V of the 0.03 V margin, and the verdict is \"met\". Why does fault FL-02 stay in the log?",
+      "options": [
+        "7 % is under the 20 % rule, and heat takes it to the limit",
+        "The verdict is really \"not proven\", not \"met\" at all",
+        "The Fluke 115 multimeter missed its most recent calibration",
+        "Nobody else repeated the test, so it has no signature"
+      ],
+      "answer": 0,
+      "explain": "The test is met, but the design margin is small. The risk is not in the instruments but in the conditions: at 60 °C ambient the drop reaches 0.45 V."
+    }
+  ]
+}

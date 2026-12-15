@@ -1161,8 +1161,8 @@
     },
     {
       "id": "eng-docs",
-      "quiz": false,
-      "tasks": 0,
+      "quiz": true,
+      "tasks": 2,
       "lab": 3
     },
     {
