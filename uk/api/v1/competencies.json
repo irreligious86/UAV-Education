@@ -552,6 +552,7 @@
    "modules": [
     "tools-overview",
     "eng-method-101",
+    "eng-docs",
     "eng-systems",
     "eng-ci-configs",
     "fw-reading",

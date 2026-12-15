@@ -1844,6 +1844,23 @@
           "type": "article"
         },
         {
+          "id": "eng-docs",
+          "title": "Инженерная документация: схемы, таблицы, записи, отчёты",
+          "level": "L3",
+          "order": 31,
+          "readingTime": "20 мин",
+          "firmware": "любая прошивка",
+          "status": "draft",
+          "tags": [
+            "документация",
+            "схема проводки",
+            "распиновка",
+            "BOM"
+          ],
+          "sourceFile": "content/companion/eng-docs.md",
+          "type": "article"
+        },
+        {
           "id": "eng-systems",
           "title": "Системная инженерия: требования, FMEA, документация, тесты",
           "level": "L4",
