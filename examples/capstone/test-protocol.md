@@ -1,7 +1,8 @@
 # Test protocol T-07 — voltage drop on the main lead
 
-One protocol per test. Copy the file, keep the headings, fill in every line. A protocol with an empty
-"Result" or "Verdict" line is not a protocol: it is a plan.
+One protocol per test. Copy the file, keep the headings, fill in every line. The header down to "Abort if" is
+written before the run; "Result", "Verdict" and "Who checked" after it. A protocol with an empty "Result" or
+"Verdict" line is not a record: it is a plan.
 
 | Field | Value |
 |---|---|
@@ -13,6 +14,8 @@ One protocol per test. Copy the file, keep the headings, fill in every line. A p
 | Stage | bench, no propellers (thrust stand with a load bank) |
 | Instrument | Fluke 115 multimeter (cal. 2026-04), Mastech MS2108A clamp meter, 0.5 % shunt |
 | Conditions | 21 °C, battery at 24.9 V resting, two 0.15 m 12 AWG leads, XT60 pair |
+| Pass criterion | drop ≤ 0.45 V at 80 A, read at 8 s of the step; written before the run, not after |
+| Abort if | lead or connector above 80 °C, smell or smoke, load current above 85 A, anyone in front of the bench; the load is cut at the load bank switch |
 
 ## Method
 

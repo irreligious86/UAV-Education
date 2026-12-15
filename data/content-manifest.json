@@ -1848,14 +1848,17 @@
           "title": "Инженерная документация: схемы, таблицы, записи, отчёты",
           "level": "L3",
           "order": 31,
-          "readingTime": "20 мин",
+          "readingTime": "40 мин",
           "firmware": "любая прошивка",
-          "status": "draft",
+          "status": "published",
           "tags": [
             "документация",
             "схема проводки",
             "распиновка",
-            "BOM"
+            "BOM",
+            "протокол испытания",
+            "журнал отказов",
+            "технический отчёт"
           ],
           "sourceFile": "content/companion/eng-docs.md",
           "type": "article"

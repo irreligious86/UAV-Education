@@ -1160,6 +1160,12 @@
       "lab": 3
     },
     {
+      "id": "eng-docs",
+      "quiz": false,
+      "tasks": 0,
+      "lab": 3
+    },
+    {
       "id": "eng-systems",
       "quiz": true,
       "tasks": 2,

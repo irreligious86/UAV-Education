@@ -12,7 +12,7 @@ cp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cp)
 
 FILES = ["README.md", "requirements.csv", "tests.csv", "bom.csv", "power-budget.csv", "wiring.csv",
-         "test-protocol.md", "technical-report.md", "check_package.py"]
+         "fault-log.csv", "test-protocol.md", "technical-report.md", "check_package.py"]
 
 
 def copy(tmp_path):
@@ -101,9 +101,42 @@ def test_the_capstone_names_these_files():
 
 
 def test_every_csv_row_has_the_same_width():
-    for name in ("requirements.csv", "tests.csv", "bom.csv", "power-budget.csv", "wiring.csv"):
+    for name in ("requirements.csv", "tests.csv", "bom.csv", "power-budget.csv", "wiring.csv", "fault-log.csv"):
         rows = list(csv.reader((CAP / name).read_text(encoding="utf-8").splitlines()))
         assert len({len(r) for r in rows}) == 1, name
+
+
+def add_faults(d, *rows):
+    p = d / "fault-log.csv"
+    p.write_text(p.read_text(encoding="utf-8") + "".join(r + "\n" for r in rows), encoding="utf-8")
+    return cp.check(d)
+
+
+def test_the_fault_log_statuses_need_their_cells(tmp_path):
+    """eng-docs, "Журнал отказов": the status is what the other cells prove, not what the author hopes."""
+    d = copy(tmp_path)
+    errs = add_faults(d, 'FL-04,2026-12-07,field,pilot,"OSD showed 0 % for 3 s",5,,new,,,cause-found',
+                      'FL-05,2026-12-07,bench,T-06,"5 V rail at 4.80 V",7,"BEC too small",new,"VTX to 12 V",T-13,verified',
+                      'FL-06,2026-12-07,bench,T-07,"lead warm",4,"contact",,,,fixed',
+                      'FL-01,2026-12-08,bench,T-02,"repeat",11,,F-07,,,closed')
+    assert "fault FL-04: status «cause-found» with no root cause" in errs
+    assert "fault FL-05: verified by T-13, which is not in tests.csv" in errs
+    assert any(e.startswith("fault FL-06: no FMEA row") for e in errs)
+    assert "fault FL-06: status «fixed» with no action" in errs
+    assert "fault FL-06: status «fixed» with no test that shows the fix works" in errs
+    assert "fault FL-01: the id is used twice" in errs
+    assert any(e.startswith("fault FL-01: severity «11»") for e in errs)
+    assert any(e.startswith("fault FL-01: status «closed» is not one of") for e in errs)
+
+
+def test_verified_needs_a_passed_test(tmp_path):
+    d = copy(tmp_path)
+    p = d / "tests.csv"
+    p.write_text(p.read_text(encoding="utf-8") + "T-13,bench,,\n", encoding="utf-8")
+    r = d / "requirements.csv"
+    r.write_text(r.read_text(encoding="utf-8").replace(",T-07\n", ",T-07;T-13\n"), encoding="utf-8")
+    errs = add_faults(d, 'FL-05,2026-12-07,bench,T-06,"5 V rail at 4.80 V",7,"BEC too small",new,"VTX to 12 V",T-13,verified')
+    assert errs == ["fault FL-05: verified by T-13, whose result is «none», not pass"]
 
 
 WORKED = CAP / "worked"

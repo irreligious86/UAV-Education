@@ -4303,6 +4303,31 @@
           "url": "m/fw-reading.html"
         },
         {
+          "id": "eng-docs",
+          "title": "Engineering documentation: schematics, tables, records, reports",
+          "level": "L3",
+          "hours": 3,
+          "status": "published",
+          "prerequisites": [
+            "eng-method-101",
+            "el-power-design"
+          ],
+          "objectives": [
+            "draw a vehicle wiring schematic and keep the connection and pinout table and the bill of materials (BOM) consistent with it",
+            "write a bench test protocol and a test record (instruments, pass criteria, abort conditions, verdict) and keep a fault log whose entries link to FMEA rows",
+            "write a technical report in which every number traces to a log, a script and a baseline tag"
+          ],
+          "lab": {
+            "title": "Protocol, fault log and report",
+            "criteria": [
+              "A protocol with the criterion written before the run and a verdict by y ± U",
+              "Fault log: check_package.py prints 0 problem(s)",
+              "Sections 7–8 of the technical report with a revision line"
+            ]
+          },
+          "url": "m/eng-docs.html"
+        },
+        {
           "id": "eng-systems",
           "title": "Systems engineering: requirements, FMEA, documentation, tests",
           "level": "L4",
