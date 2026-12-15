@@ -1,11 +1,11 @@
 {
- "source_hash": "dc0bbed718bf",
+ "source_hash": "f1113b10a7e8",
  "module": "eng-method-101",
  "tasks": [
   {
    "id": "tw-conditions",
    "title": "T/W at the requirement's conditions",
-   "statement": "On the stand, one motor with its prop gave **{thr} g** at **{v0} V** under load and +20 °C. Requirement: T/W ≥ 2.5 at **{v} V** and air at **+{t} °C**. Takeoff mass **{m} g**, four motors, thrust at full throttle ∝ V^1.8, air density ∝ 1/T_abs at the same pressure. Find T/W at the requirement's conditions.",
+   "statement": "On the stand, one motor with its prop gave **{thr} g** at **{v0} V** under load and +20 °C. Requirement: T/W ≥ 2.5 at **{v} V** and air at **+{t} °C**. Takeoff mass **{m} g**, four motors, thrust at full throttle ∝ V^1.8, air density ∝ 1/T_abs at the same pressure, thrust ∝ air density. Find T/W at the requirement's conditions.",
    "params": {
     "thr": {
      "min": 600,

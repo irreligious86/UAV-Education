@@ -1,5 +1,5 @@
 {
-  "source_hash": "418fd688de1f",
+  "source_hash": "c260eb2bb947",
   "module": "aero-stability",
   "pass": 80,
   "questions": [
@@ -15,7 +15,7 @@
       "explain": "dCm/dCL = −SM, so ΔCm = −0.1·0.1 = −0.01. The nose-down moment brings the airplane back to its original angle of attack."
     },
     {
-      "q": "A swept wing: root chord 300 mm, tip chord 180 mm, leading-edge sweep 25°. The pilot put the CG at 75 mm (a quarter of the root chord). What happens?",
+      "q": "A swept wing: root chord 300 mm, tip chord 180 mm, semi-span 500 mm, leading-edge sweep 25°. The pilot put the CG at 75 mm (a quarter of the root chord). What happens?",
       "options": [
         "A normal CG, margin about 8 %",
         "Tail heavy: the CG is behind the NP, the wing is unstable",
