@@ -1697,7 +1697,9 @@ def search_index(model: dict) -> list[dict]:
             "group": m.get("groupTitle") or "", "level": m["level"],
             "summary": summary[:300], "headings": headings,
             "text": strip_md(body)[:6000],
-            "tags": " ".join(str(t) for t in (m["articleMeta"].get("tags") or [])),
+            # the module's own front matter: a translated module carries its tags in its language
+            "tags": " ".join(yaml_id_list(parse_front_matter(raw), "tags")
+                             or [str(t) for t in (m["articleMeta"].get("tags") or [])]),
         })
     gl = load_glossary()
     for t in gl["terms"]:
