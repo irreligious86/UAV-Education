@@ -429,6 +429,34 @@ def validate_quizzes(manifest_ids, status_by_id):
     return errors
 
 
+TASKS_DIR = ROOT / "content" / "tasks"
+
+
+def validate_task_banks():
+    """Every {name} in a task statement must be one of its params, and every param must appear in the
+    statement: the build substitutes them, and a param the student never sees makes the task unsolvable."""
+    import ast
+    import json
+    import re
+
+    errors = []
+    if not TASKS_DIR.is_dir():
+        return errors
+    for path in sorted(TASKS_DIR.glob("*.json")):
+        rel = path.relative_to(ROOT)
+        for t in json.loads(path.read_text(encoding="utf-8")).get("tasks", []):
+            params = set(t.get("params", {}))
+            shown = set(re.findall(r"\{([A-Za-z0-9_]+)\}", t.get("statement", "")))
+            for v in sorted(shown - params):
+                errors.append(f"{rel}: задача {t.get('id')} — в условии {{{v}}}, такого параметра нет")
+            for v in sorted(params - shown):
+                errors.append(f"{rel}: задача {t.get('id')} — параметр {v} не показан в условии")
+            names = {n.id for n in ast.walk(ast.parse(t.get("answer", "0"), mode="eval")) if isinstance(n, ast.Name)}
+            for v in sorted(names - params - {"math", "min", "max", "abs", "round"}):
+                errors.append(f"{rel}: задача {t.get('id')} — формула ответа использует неизвестное имя {v}")
+    return errors
+
+
 GLOSSARY_PATH = ROOT / "data" / "glossary.json"
 
 
@@ -521,6 +549,7 @@ def main():
     errs.extend(validate_curriculum(all_ids_set))
     status_by_id = {a["id"]: a.get("status") for sec in manifest.get("sections", []) for a in sec.get("articles", [])}
     errs.extend(validate_quizzes(all_ids_set, status_by_id))
+    errs.extend(validate_task_banks())
     errs.extend(validate_glossary(all_ids_set))
     track_ids = {t["id"] for t in json.loads((ROOT / "data" / "curriculum.json").read_text(encoding="utf-8")).get("tracks", [])}
     errs.extend(validate_projects(all_ids_set, track_ids))
