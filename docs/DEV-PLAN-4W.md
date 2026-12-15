@@ -257,7 +257,7 @@ Slots 57–84, 17 Dec 19:20 to 24 Dec 13:20 UTC.
 | 62 | Sat 19 Dec 01:20 | [x] | Independent check of every number in the reference example; fix findings. |
 | 63 | Sat 19 Dec 07:20 | [x] | Engineering documentation, part 1: schematics, block diagrams, connection and pinout tables, bill of materials. |
 | 64 | Sat 19 Dec 13:20 | [x] | Engineering documentation, part 2: bench test protocols, fault logs, technical reports, document versioning, Git and change control. Done 15 Dec in ru/en/uk; versioning and Git as cross-links (B8, B9 covered). |
-| 65 | Sat 19 Dec 19:20 | [ ] | Fact-check of the documentation block; quiz and task bank. |
+| 65 | Sat 19 Dec 19:20 | [x] | Fact-check of the documentation block; quiz and task bank. Done 16 Dec: quiz and task bank in ru/en/uk, `eng-docs` placed in the ArduPilot path; the facts were checked in slot 64. |
 | 66 | Sun 20 Dec 01:20 | [ ] | Electronics, audit of the 11 existing modules against the brief's list; exact list of sections to add. |
 | 67 | Sun 20 Dec 07:20 | [ ] | Electronics: reverse-polarity, over-voltage and short-circuit protection; linear regulators against DC-DC converters; thermal calculation. |
 | 68 | Sun 20 Dec 13:20 | [ ] | Electronics: supply filtering and ripple, oscilloscope measurement lab, electronic-load lab, lab power supply lab. |

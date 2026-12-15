@@ -278,6 +278,7 @@
             "eng-ci-configs",
             "comp-esp32",
             "fw-reading",
+            "eng-docs",
             "eng-systems"
           ]
         },

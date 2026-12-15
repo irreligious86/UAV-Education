@@ -1,0 +1,49 @@
+{
+ "source_hash": "56ad3862723c",
+ "module": "eng-docs",
+ "tasks": [
+  {
+   "id": "guard-low",
+   "title": "The lower end of the interval",
+   "statement": "Requirement: the 5 V branch stays at or above a limit L. A multimeter on its 6.000 V range, tolerance ±(0.5 % + 2 counts of the last digit), last digit 0.001 V; reading **{y}** V. Taking the tolerance as a uniform distribution and k = 2, find y − U.",
+   "params": {
+    "y": [
+     4.86,
+     4.87,
+     4.88,
+     4.9,
+     4.92,
+     4.95,
+     5.0
+    ]
+   },
+   "answer": "y - 2*(0.005*y + 0.002)/math.sqrt(3)",
+   "unit": "V",
+   "tol": 0.001,
+   "solution": "The tolerance a = 0.005·y + 0.002 V, u = a/√3, U = 2u ≈ 0.030 V. The module's example: y = 4.87 V → y − U = 4.84 V. For L = 4.85 V that is \"not proven\": y − U is below the limit, y + U = 4.90 V above it. \"Met\" starts just above 4.88 V: at 4.88 V, y − U = 4.8495 V, still a hair below the limit."
+  },
+  {
+   "id": "drop-u",
+   "title": "The uncertainty of a lead drop",
+   "statement": "A main lead drop of **{v}** mV is read on the 600.0 mV range: tolerance ±(0.5 % + 2 counts of the last digit), last digit 0.1 mV. The current is set through a shunt with a **{sh}** % tolerance, and the drop is proportional to the current. Both tolerances are uniform distributions, k = 2. Find the expanded uncertainty U of the drop.",
+   "params": {
+    "v": [
+     300,
+     350,
+     420,
+     450,
+     500
+    ],
+    "sh": [
+     0.25,
+     0.5,
+     1.0
+    ]
+   },
+   "answer": "2*math.sqrt(((0.005*v + 0.2)/math.sqrt(3))**2 + ((sh/100*v)/math.sqrt(3))**2)",
+   "unit": "mV",
+   "tol": 0.02,
+   "solution": "The instrument's share a₁ = 0.005·v + 0.2 mV, the shunt's share a₂ = sh/100·v. u_i = a_i/√3, u_c = √(u₁² + u₂²), U = 2u_c. The module's example T-07: 420 mV and a 0.5 % shunt → a₁ = 2.3, a₂ = 2.1 mV, u_c = 1.80, U = 3.6 mV. That is 0.004 V of the 0.03 V margin to 0.45 V: the risk is not in the instruments but in the conditions of the run."
+  }
+ ]
+}
