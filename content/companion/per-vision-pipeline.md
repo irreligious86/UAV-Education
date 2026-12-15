@@ -79,7 +79,7 @@ next:
 ### Что слать автопилоту
 | Интерфейс | Когда | ArduPilot 4.7 | PX4 1.18 |
 |---|---|---|---|
-| `LANDING_TARGET` | точная посадка, Precision Loiter | `PLND_ENABLED = 1`, `PLND_TYPE = 1`; углы `angle_x/angle_y` либо `position_valid = 1`, frame `MAV_FRAME_BODY_FRD`, `distance > 0`; `PLND_LAG` (0.02–0.25 с) = твоя glass-to-command | с `position_valid = 1` — только `MAV_FRAME_LOCAL_NED` и `x, y, z`; с `position_valid = 0` углы идут как `irlock_report`; `PLD_BTOUT`, `PLD_SRCH_ALT` |
+| `LANDING_TARGET` | точная посадка, Precision Loiter | `PLND_ENABLED = 1`, `PLND_TYPE = 1`; frame `MAV_FRAME_BODY_FRD` или `MAV_FRAME_LOCAL_FRD` и для углов `angle_x/angle_y`, и для `position_valid = 1`, во втором случае ещё `distance > 0`; `PLND_LAG` (0.02–0.25 с) = твоя glass-to-command | с `position_valid = 1` — только `MAV_FRAME_LOCAL_NED` и `x, y, z`; с `position_valid = 0` углы идут как `irlock_report`; `PLD_BTOUT`, `PLD_SRCH_ALT` |
 | `SET_POSITION_TARGET_LOCAL_NED`, скорости | слежение своим регулятором | GUIDED, `type_mask = 3527`; без обновлений `GUID_TIMEOUT` (3 с) → скорость 0 | Offboard, поток ≥ 2 Гц; `COM_OF_LOSS_T`, действие `COM_OBL_RC_ACT` |
 | Координаты цели | слежение регулятором автопилота | режим FOLLOW: `GLOBAL_POSITION_INT` или `FOLLOW_TARGET` от `FOLL_SYSID`; `FOLL_POS_P`, `FOLL_DIST_MAX`; таймаут — `FOLL_TIMEOUT`, 3 с (параметр появился в 4.7, в 4.6 те же 3 с зашиты в коде) | Follow Me: `FOLLOW_TARGET`; `FLW_TGT_HT`, `FLW_TGT_DST` |
 
@@ -253,7 +253,7 @@ heartbeat from sysid 1, firmware: 4.6.3
   - Возможная причина: стик газа внизу или пульта нет.
   - Что сделать: пилот держит газ в середине; без пилота — BRAKE или нулевая скорость в GUIDED.
 - **Симптом:** «Plnd: Frame not supported» либо PX4 пишет «Landing target: coordinate frame … unsupported»
-  - Возможная причина: ArduPilot с `position_valid = 1` принимает только `MAV_FRAME_BODY_FRD`, PX4 — только `MAV_FRAME_LOCAL_NED`.
+  - Возможная причина: ArduPilot принимает только `MAV_FRAME_BODY_FRD` и `MAV_FRAME_LOCAL_FRD` (и с углами, и с `position_valid = 1`), PX4 с `position_valid = 1` — только `MAV_FRAME_LOCAL_NED`.
   - Что сделать: frame под стек; для ArduPilot проще углы `angle_x/angle_y` и `distance`.
 - **Симптом:** FOLLOW включился, аппарат стоит на месте
   - Возможная причина: цель дальше `FOLL_DIST_MAX`; `FOLL_SYSID` не совпадает с отправителем; сообщения реже раза в 3 с.

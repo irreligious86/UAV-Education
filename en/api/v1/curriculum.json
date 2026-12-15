@@ -5902,7 +5902,7 @@
               "el-wiring"
             ],
             "artifact": "Wiring schematic: what connects to what, with which wire, where the ground and the fuse are",
-            "note": "The full standard for the schematic and its symbols is in the `eng-docs` module (planned)"
+            "note": "The wiring schematic conventions and symbols are in the `eng-docs` module, \"The vehicle wiring schematic\""
           },
           {
             "n": 9,

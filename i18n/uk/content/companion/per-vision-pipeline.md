@@ -23,7 +23,7 @@ related:
 next:
   - per-tracking
 source: content/companion/per-vision-pipeline.md
-source_hash: 1607bdee86d7
+source_hash: d368169013b9
 ---
 
 ## summary
@@ -81,7 +81,7 @@ source_hash: 1607bdee86d7
 ### Що надсилати автопілоту
 | Інтерфейс | Коли | ArduPilot 4.7 | PX4 1.18 |
 |---|---|---|---|
-| `LANDING_TARGET` | точна посадка, Precision Loiter | `PLND_ENABLED = 1`, `PLND_TYPE = 1`; кути `angle_x/angle_y` або `position_valid = 1`, frame `MAV_FRAME_BODY_FRD`, `distance > 0`; `PLND_LAG` (0.02–0.25 с) = твоя glass-to-command | з `position_valid = 1` — лише `MAV_FRAME_LOCAL_NED` і `x, y, z`; з `position_valid = 0` кути йдуть як `irlock_report`; `PLD_BTOUT`, `PLD_SRCH_ALT` |
+| `LANDING_TARGET` | точна посадка, Precision Loiter | `PLND_ENABLED = 1`, `PLND_TYPE = 1`; frame `MAV_FRAME_BODY_FRD` або `MAV_FRAME_LOCAL_FRD` і для кутів `angle_x/angle_y`, і для `position_valid = 1`, у другому випадку ще `distance > 0`; `PLND_LAG` (0.02–0.25 с) = твоя glass-to-command | з `position_valid = 1` — лише `MAV_FRAME_LOCAL_NED` і `x, y, z`; з `position_valid = 0` кути йдуть як `irlock_report`; `PLD_BTOUT`, `PLD_SRCH_ALT` |
 | `SET_POSITION_TARGET_LOCAL_NED`, швидкості | стеження своїм регулятором | GUIDED, `type_mask = 3527`; без оновлень `GUID_TIMEOUT` (3 с) → швидкість 0 | Offboard, потік ≥ 2 Гц; `COM_OF_LOSS_T`, дія `COM_OBL_RC_ACT` |
 | Координати цілі | стеження регулятором автопілота | режим FOLLOW: `GLOBAL_POSITION_INT` або `FOLLOW_TARGET` від `FOLL_SYSID`; `FOLL_POS_P`, `FOLL_DIST_MAX`; таймаут — `FOLL_TIMEOUT`, 3 с (параметр з'явився в 4.7, у 4.6 ті самі 3 с зашиті в коді) | Follow Me: `FOLLOW_TARGET`; `FLW_TGT_HT`, `FLW_TGT_DST` |
 
@@ -255,7 +255,7 @@ heartbeat from sysid 1, firmware: 4.6.3
   - Можлива причина: стік газу внизу або пульта немає.
   - Що зробити: пілот тримає газ посередині; без пілота — BRAKE або нульова швидкість у GUIDED.
 - **Симптом:** «Plnd: Frame not supported» або PX4 пише «Landing target: coordinate frame … unsupported»
-  - Можлива причина: ArduPilot з `position_valid = 1` приймає лише `MAV_FRAME_BODY_FRD`, PX4 — лише `MAV_FRAME_LOCAL_NED`.
+  - Можлива причина: ArduPilot приймає лише `MAV_FRAME_BODY_FRD` і `MAV_FRAME_LOCAL_FRD` (і з кутами, і з `position_valid = 1`), PX4 з `position_valid = 1` — лише `MAV_FRAME_LOCAL_NED`.
   - Що зробити: frame під стек; для ArduPilot простіше кути `angle_x/angle_y` і `distance`.
 - **Симптом:** FOLLOW увімкнувся, апарат стоїть на місці
   - Можлива причина: ціль далі за `FOLL_DIST_MAX`; `FOLL_SYSID` не збігається з відправником; повідомлення рідше ніж раз на 3 с.
