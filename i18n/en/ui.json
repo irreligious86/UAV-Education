@@ -1248,5 +1248,8 @@
  "Сервер не ответил за 30 секунд. Проверь связь и обнови страницу: если действие успело выполниться, это будет видно после обновления.": "The server did not answer within 30 seconds. Check the connection and reload the page: if the action went through, you will see it after reloading.",
  "рендер курса": "course render",
  "Разобранный пример.": "Worked example.",
- "12 мин": "12 min"
+ "12 мин": "12 min",
+ "Дальше по теме": "Next on this topic",
+ "Ссылаются на этот урок:": "Lessons that link here:",
+ "и ещё {n}": "and {n} more"
 }
