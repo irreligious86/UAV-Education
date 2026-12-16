@@ -11,6 +11,7 @@ with the slot number and commit; standing notes stay in "Standing".
 
 ## Standing
 
+- 2026-12-16 (Alex): **language rule** — «английский первичный, если первоисточник был на английском; русский и украинский — перевод из первоисточника; переводить на английский из других языков допустимо лишь если первоисточник не был на английском». English first from the source, Russian and Ukrainian translated from the English; the full wording is in `docs/I18N.md` (section "The language rule").
 - 2026-12-11 17:35 UTC (Alex): **cadence one step every 6 hours for the coming week** (to save usage limits). Each step: one queue row and one lesson render, kept small — no large parallel agent waves. Replaces the 3-hour cadence of 11 Dec 09:19; the next step is 21:00 UTC. The midnight audit stays. (Applied 11 Dec, `792d54b`; standing for the week; the cadence after about 18 Dec waits for Alex — review 13 Dec.)
 - 2026-12-11 09:17 UTC (Alex): **stop using Fable for any task** (usage limits). The session runs on `claude-opus-5-5`; every helper agent is launched with `model: "opus"`; the weekly review (7 Dec rule) also runs on opus — the midnight-audit prompt was updated. Agents stopped on Fable are not resumed: fresh opus agents pick their work up from disk. This answers the 10 Dec question on the translators' model. (Applied 11 Dec, `25a5478`.)
 - 2026-12-03 (Alex): run one plan step every hour, not every 6 hours. Keep the hourly chain armed (two tasks ahead) at the start of each run. (superseded 11 Dec: 6-hour cadence)

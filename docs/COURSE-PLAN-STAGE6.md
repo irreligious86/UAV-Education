@@ -225,7 +225,8 @@ Rough size: an iteration of 4–5 modules ≈ 25–30k words of Russian source p
 2. Exam banks: in the public repository while the course is in development; revisit when moving to a server.
 3. Hardware: SITL / calculation is the main path of every lab; each module has a separate
    «Переход на реальное железо» part (procedure and acceptance criteria) so students move to real hardware later.
-4. Languages (revised 2026-11-15, second revision the same day): **Russian is the only working language
+4. Languages (**superseded** by the decision of 2026-11-27 and the language rule of 2026-12-16 in `docs/I18N.md`:
+   English comes first when the original source is English; kept below as history). (Revised 2026-11-15, second revision the same day): **Russian is the only working language
    while the course is being filled.** New and changed modules are written in Russian only. Ukrainian and
    English are brought up to date in one pass after the content is complete; the experimental dialect
    versions (`uk-galych`, `uk-zakarpat`, `ru-odessa`) and Czech are decided after that. Until then every
