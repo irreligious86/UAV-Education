@@ -38,9 +38,9 @@ def test_csv_looks_like_blackbox_decode(tmp_path):
     assert "flightModeFlags2" not in header            # the decoder merges it into flightModeFlags
     assert header[-2:] == ["GPS_home_lat", "GPS_home_lon"] and "GPS_speed (m/s)" in header
     row = dict(zip(header, first))
-    assert row["flightModeFlags"] == "ARM|ANGLE" and row["failsafePhase"] == "IDLE"
+    assert row["flightModeFlags (flags)"] == "ARM|ANGLE" and row["failsafePhase (flags)"] == "IDLE"
     assert row["activeFlightModeFlags"] == "1"          # printed as a number
-    assert "MULTIROTOR" in row["stateFlags"]
+    assert "MULTIROTOR" in row["stateFlags (flags)"]
     assert open(str(path)[:-4] + ".event").read().startswith('{"name":"Sync beep"')
 
 
@@ -81,3 +81,44 @@ def test_missing_groups_are_skipped(tmp_path):
 def test_without_merge_gps(tmp_path):
     rc, out, _ = run(tmp_path, clean=True, drop=("GPS_", "navEPH", "navFlags"))
     assert "gps: skipped: no GPS columns (decode with --merge-gps)" in out
+
+
+def test_bench_log_without_battery_or_gps(tmp_path):
+    """A bench log (checked against a real INAV 9.1 SITL log): vbat 0 and no G frames must not crash."""
+    path = tmp_path / "LOG00001.01.csv"
+    make_bbcsv.write(str(path), True)
+    with open(path, newline="") as f:
+        rows = list(csv.reader(f))
+    v = rows[0].index("vbat (V)")
+    keep = [i for i, h in enumerate(rows[0]) if not h.startswith("GPS_")]
+    for r in rows[1:]:
+        r[v] = "0.000"
+    with open(path, "w", newline="") as f:
+        csv.writer(f).writerows([[r[i] for i in keep] for r in rows])
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        bb_report.main([str(path)])
+    text = out.getvalue()
+    assert "battery: skipped: vbat is 0" in text
+    assert "no GPS_numSat column" in text and "POS_TRUSTED" not in text
+
+
+def test_rc_loss_at_the_end_of_the_log(tmp_path):
+    """A DROP failsafe ends the log with failsafePhase still IDLE: point to the disarm reason."""
+    path = tmp_path / "LOG00001.01.csv"
+    make_bbcsv.write(str(path), True)
+    with open(path, newline="") as f:
+        rows = list(csv.reader(f))
+    h = rows[0]
+    t = h.index("time (us)")
+    rx = h.index("rxSignalReceived")
+    end = int(rows[-1][t])
+    for r in rows[1:]:
+        if end - int(r[t]) < 700_000:
+            r[rx] = "0"
+    with open(path, "w", newline="") as f:
+        csv.writer(f).writerows(rows)
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        bb_report.main([str(path)])
+    assert 'grep -a "End of log"' in out.getvalue()

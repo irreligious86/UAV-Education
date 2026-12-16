@@ -4,7 +4,8 @@
 Column names, their order and the number formats follow the INAV 9.1.0 field definitions
 (src/main/blackbox/blackbox.c) and the blackbox-tools decoder (src/blackbox_decode.c): main-frame
 fields, "energyCumulative (mAh)", the slow-frame (S) fields with flightModeFlags printed as box names
-and stateFlags / failsafePhase printed as names, then the GPS (G) fields and GPS_home_lat/lon.
+and stateFlags / failsafePhase printed as names (these three headers end in " (flags)", as the
+real decoder prints them), then the GPS (G) fields and GPS_home_lat/lon.
 Only a subset of the main-frame fields is written: the ones the report reads and a few neighbours.
 The format is checked against the decoder source, not against a decoder run.
 
@@ -54,7 +55,8 @@ MAIN = (["loopIteration", "time (us)"]
         + ["navState", "navFlags", "navEPH", "navEPV"]
         + [f"{n}[{i}]" for n in ("navPos", "navVel", "navTgtVel", "navTgtPos") for i in range(3)]
         + ["navTgtHdg", "navSurf"])
-SLOW = (["activeWpNumber", "flightModeFlags", "activeFlightModeFlags", "stateFlags", "failsafePhase",
+SLOW = (["activeWpNumber", "flightModeFlags (flags)", "activeFlightModeFlags", "stateFlags (flags)",
+         "failsafePhase (flags)",
          "rxSignalReceived", "rxFlightChannelsValid", "rxUpdateRate", "hwHealthStatus",
          "powerSupplyImpedance", "sagCompensatedVBat"] + [f"wind[{i}]" for i in range(3)]
         + ["mspOverrideFlags", "IMUTemperature", "baroTemperature"])

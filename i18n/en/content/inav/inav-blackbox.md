@@ -26,7 +26,7 @@ related:
 next:
   - inav-missions
 source: content/inav/inav-blackbox.md
-source_hash: 2128b90d516e
+source_hash: 5c2f17f98414
 ---
 
 ## summary
@@ -159,14 +159,16 @@ Take Explorer and the decoder from the `iNavFlight` repositories, not Betaflight
 `blackbox_decode --merge-gps LOG00001.TXT` gives:
 - `LOG00001.01.csv`: the main frames, then `energyCumulative (mAh)`, then the S-frame fields, then (with `--merge-gps`) the GPS fields and the home point; the separator is a comma;
 - `LOG00001.01.gps.csv` and `.gps.gpx`: the track;
-- `LOG00001.01.event`: one event per line, like `{"name":"Sync beep", "time":12080000}`.
+- `LOG00001.01.event`: one event per line, like `{"name":"Sync beep", "time":12080000}`. The file appears only if the log has events the decoder knows; a log without them has no `.event` file.
 
-Units in the CSV headers: `time (us)`, `vbat (V)`, `amperage (A)`, `BaroAlt (cm)`, `GPS_speed (m/s)`. Accelerations and angular rates are printed as logged by default (`--unit-rotation` and `--unit-acceleration` change that). `flightModeFlags` and `stateFlags` are printed as names, `failsafePhase` as the phase name (`--unit-flags raw` gives numbers back).
+Units in the CSV headers: `time (us)`, `vbat (V)`, `amperage (A)`, `BaroAlt (cm)`, `GPS_speed (m/s)`. Accelerations and angular rates are printed as logged by default (`--unit-rotation` and `--unit-acceleration` change that). `flightModeFlags` and `stateFlags` are printed as names, `failsafePhase` as the phase name (`--unit-flags raw` gives numbers back). The headers of these three columns end in `(flags)`: `flightModeFlags (flags)`, `stateFlags (flags)`, `failsafePhase (flags)`, so look a column up by the start of its name.
 
 Three limits of the decoder, visible in its source:
 - it does not know the `FLIGHTMODE` (30) and `IMU_FAILURE` (40) events, so they are not in the `.event` file: follow mode changes through the S-frames in the CSV;
-- it looks for the end of the log by the exact text `End of log`, while INAV appends the disarm reason to it, so `grep -a` is the more reliable way to get the reason;
+- it looks for the end of the log by the exact text `End of log` with a zero byte right after it, while INAV appends the disarm reason. So the decoder does not recognise the end of the log: its summary prints `2 frames failed to decode` (that is the tail with the text, not a damaged log) and it writes no `Log clean end` event. Get the disarm reason with `grep -a`;
 - its name for bit 10 of `stateFlags` is outdated (`PWM_DRIVER_AVAILABLE`); in INAV 9 it is `GPS_ESTIMATED_FIX`, an estimated position without GPS.
+
+What this looks like in a real log (INAV 9.1 SITL, decoder cf74006, failsafe `DROP`, `failsafe_delay` = 5): `rxSignalReceived` drops to 0 at 29.41 s and the log ends at 30.11 s, exactly 0.7 s later (200 ms + 5 × 100 ms); `failsafePhase` in the CSV stays `IDLE` to the end, and the file has `End of log (disarm reason:6)`. You will not see the `RX_LOSS_DETECTED` phase in the CSV: the disarm happens in the same cycle, and no slow frame with it gets written.
 
 Explorer's table of disarm reasons is taken from Betaflight, so the reason's name may not match the INAV code: check the number against the table above.
 
@@ -240,7 +242,7 @@ A question for this step: the clean flight also has an RTH, yet the report does 
 2. `set blackbox_arm_control = 5`, `save`. Arm, move the sticks for 20–30 s, disarm.
 3. Download the log (flash through Configurator, SD by taking the card out or with `msc`). In SITL with `blackbox_device = FILE` the file appears in the working directory: that way you can check decoding without a board at all.
 4. Without a decoder: `grep -a "^H Firmware revision" LOG00001.TXT`, `grep -a "H looptime" LOG00001.TXT`, `grep -a "End of log" LOG00001.TXT`. Write down the disarm reason and check it against the table: a disarm by switch is 4.
-5. `blackbox_decode --merge-gps LOG00001.TXT` and `python bb_report.py LOG00001.01.csv --acc1g <the number from H acc_1G>`. On the bench without GPS some checks are skipped: the script says which fields are missing.
+5. `blackbox_decode --merge-gps LOG00001.TXT` and `python bb_report.py LOG00001.01.csv --acc1g <the number from H acc_1G>`. On the bench without GPS and without a battery (powered from USB) the GPS and battery checks are skipped, and the script says so.
 6. Open the same log in INAV Blackbox Explorer and compare the duration and the end of the log: there should be about 5 s more after the disarm.
 
 ### Step 3. A failsafe on the bench without props
@@ -302,5 +304,5 @@ Self-check: the lab is done when on the synthetic log the report ended with exit
 
 ## notes
 - Logging settings, field groups, field names and units, the tables of `navState`, `navFlags`, modes, `hwHealthStatus` and disarm reasons are from the 9.1.0 tag sources (`blackbox.c`, `blackbox_io.c`, `settings.yaml`, `navigation_private.h`, `fc_core.h`, `runtime_config.h`); failsafe logic and delays are from `failsafe.c` 9.1.0.
-- The CSV format, output file names and decoder limits are from the source `src/blackbox_decode.c` of the iNavFlight/blackbox-tools repository (commit cf74006). The decoder was **not run** in this pass: the synthetic CSV is built from the source, not produced from a real log, and that the decoder does not recognise the disarm reason in `End of log` is inferred from the source, not tested. Explorer's behaviour is from the iNavFlight/blackbox-log-viewer v10.0.0 source.
-- The output of step 1 was taken by running the course scripts. Steps 2–4 on hardware and in SITL were not done in this pass: the exact failsafe delay on the bench, the chosen phase and the disarm reason depend on the settings and the receiver and are **not checked**, so step 3 gives what to look for rather than ready numbers. The name of the log download tab in INAV Configurator 9.1 was not checked.
+- The CSV format, output file names and decoder limits are from the source `src/blackbox_decode.c` of the iNavFlight/blackbox-tools repository (commit cf74006). The decoder was run: built from the same commit, on two real logs from INAV 9.1.0 SITL (built from the 9.1.0 tag, receiver over MSP, logging to a file): a disarm by the switch gave `End of log (disarm reason:4)`, a signal loss gave `disarm reason:6`. These logs confirmed the column names (including `(flags)`), how flags are printed, `2 frames failed to decode` from the text at the end of the log, and no `.event` file for a log without events. The SITL run had no GPS, motors or battery, so those columns are checked against the source only. Explorer's behaviour is from the iNavFlight/blackbox-log-viewer v10.0.0 source.
+- The output of step 1 was taken by running the course scripts. Steps 2–4 were not done on hardware: the 0.7 s failsafe delay and reason 6 are checked only in SITL with `DROP` and a receiver over MSP; with a real receiver, its own failsafe and the RTH procedure the numbers will differ, so step 3 gives what to look for rather than ready numbers. The name of the log download tab in INAV Configurator 9.1 was not checked.

@@ -191,6 +191,11 @@ def check_rx(rep, cols, t):
             later = [ti for ti, v in zip(t, fs) if ti >= start and v not in ("IDLE", "0")]
             if later:
                 text += f"; failsafe {later[0] - start:.1f} s after the loss (200 ms + failsafe_delay x 100 ms)"
+            elif t[-1] - lost[-1][1] < 0.1:
+                # The log ends while the signal is still lost: a DROP failsafe disarms in the same call
+                # that leaves IDLE, so no S frame with another phase is written. The raw file has the answer.
+                text += (f"; the log ends {t[-1] - lost[-1][0]:.1f} s after the loss with failsafePhase IDLE - "
+                         "read the disarm reason: grep -a \"End of log\" in the raw log (6 = failsafe)")
             else:
                 text += "; failsafePhase stayed IDLE - check failsafe_mission_delay and the receiver's failsafe"
         rep.line("FAIL", "rx", text)
@@ -291,8 +296,12 @@ def check_battery(rep, cols, t, air, lim, cells):
     if vb is None:
         rep.line("info", "battery", "skipped: no vbat column")
         return
+    top = max((v for v in vb if v is not None), default=0)
+    if top < 1:
+        rep.line("info", "battery", "skipped: vbat is 0 for the whole log (no battery, powered from USB?)")
+        return
     if not cells:
-        cells = math.ceil(max(v for v in vb if v is not None) / 4.35)
+        cells = math.ceil(top / 4.35)
     pts = [(ti, v / cells) for ti, v, a in zip(t, vb, air) if a and v is not None]
     if not pts:
         return
@@ -325,6 +334,11 @@ def check_gps(rep, cols, t, lim):
         emax = max(v for v in eph if v is not None)
         rep.line("FAIL" if bad else "info", "gps", f"navEPH max {emax:.0f} cm"
                  + (f", above inav_max_eph_epv {lim['max_eph_cm']} {fmt_spans(bad)}" if bad else ""))
+    if sats is None:
+        # No G frames: no GPS fitted (a bench log) or decoded without --merge-gps. Without GPS the
+        # estimator never trusts the position, so POS_TRUSTED tells nothing here.
+        rep.line("info", "gps", "no GPS_numSat column: no GPS fitted, or decoded without --merge-gps")
+        return
     if flags is not None:
         lost = spans(t, [v is not None and not int(v) >> 2 & 1 for v in flags])
         if lost:
