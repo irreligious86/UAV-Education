@@ -16,9 +16,9 @@ related:
   - ap-setup-scratch
   - ap-sensors
 next:
-  - ap-setup-scratch
+  - ap-quick-prearm
 source: content/ardupilot/ap-quick-calib.md
-source_hash: 1acb591376d4
+source_hash: db3b868640e5
 ---
 
 ## summary

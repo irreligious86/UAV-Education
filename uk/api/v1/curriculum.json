@@ -206,6 +206,7 @@
           "modules": [
             "ap-quick-firmware",
             "ap-quick-calib",
+            "ap-quick-prearm",
             "ap-setup-scratch",
             "ap-osd-video",
             "ap-outputs",
@@ -3173,6 +3174,29 @@
             ]
           },
           "url": "m/ap-quick-calib.html"
+        },
+        {
+          "id": "ap-quick-prearm",
+          "title": "ArduPilot коротко: чому коптер не армиться",
+          "level": "L1",
+          "hours": 1,
+          "status": "published",
+          "prerequisites": [
+            "ap-quick-calib"
+          ],
+          "objectives": [
+            "знайти за повідомленнями PreArm і Arm причину відмови арму та усунути її",
+            "пояснити, чому пропуск перевірки через ARMING_SKIPCHK прибирає повідомлення, але не причину"
+          ],
+          "lab": {
+            "title": "Відмови арму в SITL і на платі",
+            "criteria": [
+              "Дві відмови арму в SITL записано з точними текстами й префіксами та усунуто",
+              "Пояснено, чому апарат заармився з пропущеною групою АКБ",
+              "У підсумкових параметрах ARMING_SKIPCHK = 0"
+            ]
+          },
+          "url": "m/ap-quick-prearm.html"
         },
         {
           "id": "ap-intro",

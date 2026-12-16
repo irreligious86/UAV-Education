@@ -206,6 +206,7 @@
           "modules": [
             "ap-quick-firmware",
             "ap-quick-calib",
+            "ap-quick-prearm",
             "ap-setup-scratch",
             "ap-osd-video",
             "ap-outputs",
@@ -3173,6 +3174,29 @@
             ]
           },
           "url": "m/ap-quick-calib.html"
+        },
+        {
+          "id": "ap-quick-prearm",
+          "title": "ArduPilot in brief: why the copter will not arm",
+          "level": "L1",
+          "hours": 1,
+          "status": "published",
+          "prerequisites": [
+            "ap-quick-calib"
+          ],
+          "objectives": [
+            "find the reason for an arming refusal from the PreArm and Arm messages and remove it",
+            "explain why skipping a check with ARMING_SKIPCHK removes the message but not the cause"
+          ],
+          "lab": {
+            "title": "Arming refusals in SITL and on a board",
+            "criteria": [
+              "Two arming refusals in SITL are written down with their exact texts and prefixes and cleared",
+              "It is explained why the vehicle armed with the battery group skipped",
+              "The final parameters have ARMING_SKIPCHK = 0"
+            ]
+          },
+          "url": "m/ap-quick-prearm.html"
         },
         {
           "id": "ap-intro",

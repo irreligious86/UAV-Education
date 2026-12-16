@@ -3056,5 +3056,15 @@
  "Диапазоны каналов 1–4 записаны, полоса тангажа идёт против стика": "The ranges of channels 1–4 are written down, and the pitch bar moves against the stick",
  "Файл параметров после калибровок сохранён": "The parameter file after the calibrations is saved",
  "Calibrate Level (поправка горизонта ArduPilot)": "Calibrate Level (ArduPilot level trim)",
- "Кнопка Mission Planner, которая после полной или простой калибровки акселерометра запоминает текущее положение аппарата в раме как горизонт: исправляет только крен и тангаж, до 10°, рыскание не трогает.": "A Mission Planner button that, after a full or simple accelerometer calibration, stores the vehicle's current attitude in the frame as level: it corrects only roll and pitch, by up to 10°, and leaves yaw alone."
+ "Кнопка Mission Planner, которая после полной или простой калибровки акселерометра запоминает текущее положение аппарата в раме как горизонт: исправляет только крен и тангаж, до 10°, рыскание не трогает.": "A Mission Planner button that, after a full or simple accelerometer calibration, stores the vehicle's current attitude in the frame as level: it corrects only roll and pitch, by up to 10°, and leaves yaw alone.",
+ "ArduPilot коротко: почему коптер не армится": "ArduPilot in brief: why the copter will not arm",
+ "ArduPilot коротко: почему не армится": "ArduPilot in brief: why it will not arm",
+ "найти по сообщениям PreArm и Arm причину отказа арма и устранить её": "find the reason for an arming refusal from the PreArm and Arm messages and remove it",
+ "объяснить, почему пропуск проверки через ARMING_SKIPCHK убирает сообщение, но не причину": "explain why skipping a check with ARMING_SKIPCHK removes the message but not the cause",
+ "Отказы арма в SITL и на плате": "Arming refusals in SITL and on a board",
+ "Два отказа арма в SITL записаны с точными текстами и префиксами и устранены": "Two arming refusals in SITL are written down with their exact texts and prefixes and cleared",
+ "Объяснено, почему аппарат заармился с пропущенной группой АКБ": "It is explained why the vehicle armed with the battery group skipped",
+ "В итоговых параметрах ARMING_SKIPCHK = 0": "The final parameters have ARMING_SKIPCHK = 0",
+ "PreArm и Arm (сообщения проверок арма ArduPilot)": "PreArm and Arm (ArduPilot arming check messages)",
+ "Префиксы текстовых сообщений ArduPilot о непройденной проверке: PreArm: — из фонового прогона, пока аппарат не заармлен, Arm: — ответ на попытку арма, где добавляются проверки газа, наклона и кнопки безопасности. Одинаковый текст после разных префиксов означает одну причину.": "Prefixes of the ArduPilot text messages about a failed check: PreArm: comes from the background run while the vehicle is disarmed, Arm: is the answer to an arming attempt, which adds the throttle, lean and safety switch checks. The same text after different prefixes means the same cause."
 }

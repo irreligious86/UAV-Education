@@ -1558,6 +1558,23 @@
           ],
           "sourceFile": "content/ardupilot/ap-quick-calib.md",
           "type": "article"
+        },
+        {
+          "id": "ap-quick-prearm",
+          "title": "ArduPilot коротко: почему коптер не армится",
+          "level": "L1",
+          "order": 27,
+          "readingTime": "10 мин",
+          "firmware": "ArduCopter 4.7 · Mission Planner · SITL",
+          "status": "published",
+          "tags": [
+            "ArduPilot",
+            "Mission Planner",
+            "арм",
+            "коротко"
+          ],
+          "sourceFile": "content/ardupilot/ap-quick-prearm.md",
+          "type": "article"
         }
       ]
     },
