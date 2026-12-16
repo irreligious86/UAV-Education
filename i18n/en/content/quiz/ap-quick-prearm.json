@@ -1,0 +1,73 @@
+{
+  "source_hash": "8f34cbc646d4",
+  "module": "ap-quick-prearm",
+  "pass": 80,
+  "questions": [
+    {
+      "q": "The copter will not arm and the HUD shows one red line. Where do you see all the reasons at once?",
+      "options": [
+        "Only on the HUD, one at a time",
+        "In the Messages tab",
+        "In the status LED pattern",
+        "In the `ARMING_SKIPCHK` value"
+      ],
+      "answer": 1,
+      "explain": "The firmware runs every group of checks, so several reasons can arrive at once, but the HUD shows only the first. The Messages tab lists them all; the LED only says that something failed."
+    },
+    {
+      "q": "Messages shows `PreArm: Compass not calibrated`, and an arming attempt returns `Arm: Compass not calibrated`. What does that mean?",
+      "options": [
+        "Two different compass faults",
+        "The same problem, reported at two moments",
+        "The compass is fine, only arming failed",
+        "The second message cancels the first"
+      ],
+      "answer": 1,
+      "explain": "The prefix says when the check ran: `PreArm:` is the background run while disarmed, `Arm:` is the answer to an arming attempt. The same text means the same cause."
+    },
+    {
+      "q": "In Stabilize, an arming attempt returns `Arm: Throttle too high`. What is the fix?",
+      "options": [
+        "Lower the throttle stick fully",
+        "Raise `FS_THR_VALUE`",
+        "Skip the RC group in `ARMING_SKIPCHK`",
+        "Switch to Loiter"
+      ],
+      "answer": 0,
+      "explain": "In a manual-throttle mode such as Stabilize the throttle must be at zero to arm. If it already is, check the throttle channel on Radio Calibration: it may be uncalibrated or reversed."
+    },
+    {
+      "q": "Indoors, in Loiter, the copter reports `PreArm: Need Position Estimate`. What is the sensible first step?",
+      "options": [
+        "Replace the GPS module",
+        "Skip the GPS group in `ARMING_SKIPCHK` and stay in Loiter",
+        "Recalibrate the accelerometer",
+        "Arm in Stabilize, or go outdoors for a fix"
+      ],
+      "answer": 3,
+      "explain": "Loiter needs a position estimate, and indoors there is no GPS fix. That is not a GPS fault: arm in a mode that needs no position, such as Stabilize or AltHold, or go outdoors and wait for the fix."
+    },
+    {
+      "q": "In SITL the battery is at 12.6 V and `BATT_ARM_VOLT` is 13. You set `ARMING_SKIPCHK = 256` (the battery group). What happens?",
+      "options": [
+        "The voltage rises to 13 V",
+        "Arming is still refused",
+        "The message goes away and the copter arms on the low battery",
+        "`BATT_ARM_VOLT` resets to 0"
+      ],
+      "answer": 2,
+      "explain": "Skipping a group removes the message, not the cause: the voltage is still below the arming minimum, and the copter arms anyway. That is why the wiki allows a non-zero `ARMING_SKIPCHK` only for bench testing."
+    },
+    {
+      "q": "On the bench, powered from a laptop over USB, the board reports `PreArm: Board (4.1v) out of range 4.3-5.8v`. What is the likely cause?",
+      "options": [
+        "A weak USB port or cable",
+        "A failed barometer",
+        "An uncalibrated accelerometer",
+        "A wrong `BATT_ARM_VOLT`"
+      ],
+      "answer": 0,
+      "explain": "The board's own supply is below `BRD_VBUS_MIN` (4.3 V). On USB that is usually a weak port or a thin cable: try another one, or plug in the battery with the propellers off."
+    }
+  ]
+}

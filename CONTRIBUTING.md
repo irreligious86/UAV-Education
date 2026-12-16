@@ -11,7 +11,7 @@ and CI fails when generated files differ from what the sources produce.
 
 | Kind | Paths | Edit by hand? |
 |---|---|---|
-| Lesson sources (Russian today) | `content/<section>/<id>.md`, `content/quiz/<id>.json`, `content/tasks/<id>.json`, `content/pages/` | yes |
+| Lesson build sources (Russian files today) | `content/<section>/<id>.md`, `content/quiz/<id>.json`, `content/tasks/<id>.json`, `content/pages/` | yes |
 | Translations | `i18n/<lang>/content/…` (lessons, quizzes, task banks), `i18n/<lang>/{ui,data,diagrams}.json` | yes |
 | Course data | `data/` (`curriculum.json`, `content-manifest.json`, `glossary.json`, `formulas.json`, `projects.json`, `references.json`) | yes |
 | Site code and styles | `assets/` (except `assets/diagrams/`, `assets/i18n/` which are generated), `scripts/` | yes |
@@ -24,13 +24,16 @@ and CI fails when generated files differ from what the sources produce.
 
 ## Languages
 
-English is the source language in policy (`docs/I18N.md`): new and changed content is written in
-English first, from primary sources (firmware source, official documentation, datasheets), never
-back-translated from Russian. In the build, Russian is still the file source: `content/` is Russian,
+English is the base language whenever the original source is English (the language rule in
+`docs/I18N.md`): such content is written in English first, from the primary source (firmware source,
+official documentation, datasheets), and Russian and Ukrainian are translated from the English. Translating
+into English from another language is allowed only when the original source was not in English; the lesson's
+notes then name the source language. In the build, Russian is still the file source: `content/` is Russian,
 an English lesson carries `source:` and `source_hash:` (the Russian file's hash) in its front matter,
 and `check_i18n` reports it as stale when the Russian changes. Moving the build source is decision D3.
 Ukrainian must become a full translation (Alex, 7 December), and the freeze of 27 November is lifted
-(decision D7, 8 December): Ukrainian lessons are translated section by section, each batch independently checked. Where each language stands:
+(decision D7, 8 December): Ukrainian lessons are translated section by section, each batch independently checked;
+new and changed Ukrainian text is translated from the English when the source is English. Where each language stands:
 `docs/audit/LANGUAGES.md`.
 
 ## Lesson lifecycle

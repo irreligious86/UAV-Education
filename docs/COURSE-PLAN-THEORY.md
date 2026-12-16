@@ -156,7 +156,8 @@ firmware's maths unless that changes.
 ## 6. Phase 3 — languages
 
 Ukrainian and English in one pass after the content is complete; the dialect versions and Czech are decided
-after that (decision 4).
+after that (decision 4). **Superseded:** the dialects and Czech were removed on 27 November, Ukrainian is complete
+since 13 December, and the language rule in `docs/I18N.md` applies (English first when the source is English).
 
 ## 7. Cost estimate (rough)
 

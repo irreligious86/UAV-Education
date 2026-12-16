@@ -39,7 +39,8 @@ the primary-source rule and have not been checked against sources.
 1. One slot, one step. Open this file, take the first open item of the priority queue
    ("Plan correction"), then the step whose time has come. If earlier
    steps are open, do the earliest open one first; the buffers in week 4 absorb the slip.
-2. English first, from primary sources; then Russian and Ukrainian. Ukrainian was unfrozen on 8 Dec (D7) and is
+2. English first, from primary sources, whenever the original source is English; Russian and Ukrainian are
+   translated from the English (the language rule in `docs/I18N.md`). Ukrainian was unfrozen on 8 Dec (D7) and is
    complete since 13 Dec; new content ships in three languages (each content row is followed by its translation row).
 3. Facts are changed only with a verified source. A doubt goes to the audit register,
    not into the lesson.
