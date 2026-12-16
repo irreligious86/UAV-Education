@@ -1,0 +1,106 @@
+{
+ "source_hash": "fb6d62df6b15",
+ "module": "px4-logs",
+ "pass": 80,
+ "questions": [
+  {
+   "q": "PX4 1.18 with defaults (`SDLOG_MODE` = 0). The pilot powers the vehicle, waits two minutes on the ground for GPS, arms and flies. Where in the log are those two minutes on the ground?",
+   "options": [
+    "At the start of the same file: with defaults the log is written from flight controller boot",
+    "Nowhere: the file starts at arming and ends at disarming",
+    "In the small mission log in `mission_log/`",
+    "In a separate `sess001` file before the first arming"
+   ],
+   "answer": 1,
+   "explain": "`SDLOG_MODE` = 0 logs from arming to disarming. Modes 1 and 2 log from boot (1 is what SITL uses). `mission_log/` holds the mission message log (`SDLOG_MISSION`), not the flight before arming."
+  },
+  {
+   "q": "In Flight Review a quadcopter shows `accel_vibration_metric` of about 0.8 m/s² in hover. How do you judge that number?",
+   "options": [
+    "It is fine: in ArduPilot `VIBE` below 30 m/s² counts as good, and PX4 uses exactly the same scale",
+    "It is bad: the PX4 docs call any vibration above 0.5 m/s² on this metric severe",
+    "It is the acceleration peak-to-peak, so compare it with the 2–3 m/s² threshold",
+    "Compare it with the start of the same flight; the 2–3 m/s² threshold is for raw acceleration peak-to-peak"
+   ],
+   "answer": 3,
+   "explain": "The metric is a smoothed difference of consecutive samples: `m = 0.99·m + 0.01·|a − a_prev|`. It measures roughness, not peak-to-peak, and ArduPilot's `VIBE` thresholds do not apply to it. The docs threshold of more than 2–3 m/s² peak-to-peak is for the raw `sensor_combined.accelerometer_m_s2`."
+  },
+  {
+   "q": "The log report shows a 420 ms logging dropout at 41.0 s, and the failure being analysed happened at about 41.2 s. What follows from this?",
+   "options": [
+    "Nothing serious: a dropout only affects topics logged faster than 50 Hz, and events are always written",
+    "A dropout means a hard fault, so look for `fault_*.log`",
+    "The event itself may be missing from the log; that limits the analysis and goes into the conclusion",
+    "The logger restarted and the rest is in the next file"
+   ],
+   "answer": 2,
+   "explain": "An `O` message says how many milliseconds were lost in full, across all topics. That is why dropouts are the second step: a gap at the moment of the event hides the event. A hard fault cuts the log off entirely rather than leaving a gap mid-flight."
+  },
+  {
+   "q": "You need to analyse angular rate tracking while tuning and keep the default set. What value of `SDLOG_PROFILE` do you set?",
+   "options": [
+    "17",
+    "16",
+    "5",
+    "3"
+   ],
+   "answer": 0,
+   "explain": "It is a bit mask: bit 0 Default = 1, bit 4 High rate = 16, together 17. 16 turns Default off, 5 is Default plus thermal calibration (bit 2), 3 is Default plus EKF2 replay (bit 1). In the Default set angular rate is logged only every 20 ms."
+  },
+  {
+   "q": "The vehicle has a u-blox receiver, and in Flight Review the GPS Noise & Jamming plot shows the jamming indicator holding at about 95. What do the PX4 docs say to do?",
+   "options": [
+    "Nothing: for u-blox the indicator is normal up to 120, and jamming only starts above that number",
+    "Reflash the receiver: this is what old u-blox firmware looks like",
+    "Check the GPS installation: 80 and above calls for a look, and USB 3 nearby is a known source of interference",
+    "Raise `FD_IMB_PROP_THR` so the failure detector stops triggering"
+   ],
+   "answer": 2,
+   "explain": "Per Flight Review: about 40 or lower is good, 80 and above means check the installation; USB 3 is named as a source of interference. The thresholds are for the u-blox scale. `FD_IMB_PROP_THR` is the propeller imbalance threshold and has nothing to do with GPS."
+  },
+  {
+   "q": "The GCS shows the MAVLink `VIBRATION` message from PX4: `vibration_x` is clearly larger than `vibration_z`. What does that mean?",
+   "options": [
+    "The vibration on the accelerometer x axis is larger than on z",
+    "`vibration_x` is a coning metric from the delta angle, not an accelerometer axis; the accelerometer is in `vibration_z`",
+    "The message came from ArduPilot on another vehicle, not from PX4: PX4 has no `vibration_x` field at all",
+    "The flight controller is mounted rotated and the axes need remapping"
+   ],
+   "answer": 1,
+   "explain": "PX4 fills `VIBRATION` against the spec: x is coning, y is gyro vibration, z is accelerometer vibration. In ArduPilot x/y/z are accelerometer axes, so the two firmwares' numbers are not compared directly."
+  },
+  {
+   "q": "A `pyulog` script computes `np.mean(d[\"control[0]\"])` over the `actuator_motors` topic and gets `nan`. Why?",
+   "options": [
+    "`control[0]` is stored in percent and `numpy` does not understand the format",
+    "ULog does not flatten arrays, so you need the `control` field",
+    "`numpy` cannot average the `float32` arrays from ULog and always returns `nan` for them",
+    "While the vehicle is not armed `control` is `NaN`; the unarmed parts have to be filtered out"
+   ],
+   "answer": 3,
+   "explain": "`actuator_motors.control` is 0…1 in flight and `NaN` when disarmed. A single `NaN` makes the mean `nan`: filter by arming state or use `np.nanmean`. ULog does flatten arrays into indexed fields such as `control[0]`."
+  },
+  {
+   "q": "You need the gyro spectrum before the filters (Raw High-rate IMU in Flight Review). What do you set?",
+   "options": [
+    "`SDLOG_PROFILE` = 257 (Default plus bit 8), and leave `IMU_GYRO_RATEMAX` at its default so the filters stay untouched",
+    "`SDLOG_PROFILE` = 16 (High rate), leave the rest",
+    "Bit 8 of the profile with the other bits off, and `IMU_GYRO_RATEMAX` = 400",
+    "Bit 11 High rate sensors and `SDLOG_BACKEND` = 2"
+   ],
+   "answer": 2,
+   "explain": "The docs require `IMU_GYRO_RATEMAX` = 400 and bit 8 (gyro) or 9 (accelerometer) with the other bits off, otherwise the stream cannot keep up; only the first IMU is logged. High rate (bit 4) logs setpoints and angular rate, not raw FIFO samples."
+  },
+  {
+   "q": "On the Thrust and Magnetic Field plot the magnetic field norm rises with throttle. What does that mean?",
+   "options": [
+    "A power wire runs near the compass: the field from the current distorts the reading",
+    "The motors heat the compass, and a sensor thermal calibration is needed (bit 2 of the log profile)",
+    "That is normal: the Earth's field grows as the vehicle climbs",
+    "EKF2 rejected GPS and heading now comes from the compass"
+   ],
+   "answer": 0,
+   "explain": "Per Flight Review the field norm should stay constant and not depend on throttle. A rise with throttle is the magnetic field of the current in power wires near the compass. The Earth's field barely changes over flight altitudes."
+  }
+ ]
+}

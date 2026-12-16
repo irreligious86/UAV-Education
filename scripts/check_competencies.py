@@ -2,7 +2,8 @@
 """Check data/competencies.json (docs/COMPETENCIES.md, plan slot 51) against data/curriculum.json and
 data/qualifications.json: unique skill ids, known domains (each used), known modules, every module of the course in at
 least one skill, labs taken from the skill's own modules (at least one), gates that are gates of the qualification, and every
-qualification gate in at least one skill.
+qualification gate in at least one skill, and every module of a skill gradable as studied (a quiz or a task bank,
+otherwise the skill can never reach ЗНАЕТ: assets/grading.js).
 Exit code 1 on any error."""
 import json
 import sys
@@ -11,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def check(comp, cur, qual):
+def check(comp, cur, qual, gradable=None):
     errs = []
     mods = {m["id"] for t in cur["tracks"] + cur["electives"] for m in t["modules"]}
     gates = {(g["capstone"], g["criterion"]) for d in qual["directions"] for g in d["gates"]}
@@ -36,6 +37,8 @@ def check(comp, cur, qual):
         for m in ms:
             if m not in mods:
                 errs.append("%s: unknown module %s" % (sid, m))
+            elif gradable is not None and m not in gradable:
+                errs.append("%s: module %s has no quiz and no task bank, so it can never count as studied" % (sid, m))
         covered.update(ms)
         labs = s.get("labs", [])
         if not labs:
@@ -60,7 +63,9 @@ def check(comp, cur, qual):
 def main():
     load = lambda n: json.loads((ROOT / "data" / n).read_text(encoding="utf-8"))
     comp = load("competencies.json")
-    errs = check(comp, load("curriculum.json"), load("qualifications.json"))
+    content = ROOT / "content"
+    gradable = {p.stem for d in ("quiz", "tasks") for p in (content / d).glob("*.json")}
+    errs = check(comp, load("curriculum.json"), load("qualifications.json"), gradable)
     for e in errs:
         print("competencies: " + e)
     if errs:

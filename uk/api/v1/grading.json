@@ -1484,6 +1484,12 @@
       "lab": 4
     },
     {
+      "id": "px4-logs",
+      "quiz": true,
+      "tasks": 0,
+      "lab": 5
+    },
+    {
       "id": "px4-outputs-servos",
       "quiz": true,
       "tasks": 5,
