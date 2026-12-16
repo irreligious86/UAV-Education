@@ -205,6 +205,7 @@
           "title": "Setup from scratch",
           "modules": [
             "ap-quick-firmware",
+            "ap-quick-calib",
             "ap-setup-scratch",
             "ap-osd-video",
             "ap-outputs",
@@ -3149,6 +3150,29 @@
             ]
           },
           "url": "m/ap-quick-firmware.html"
+        },
+        {
+          "id": "ap-quick-calib",
+          "title": "ArduPilot in brief: accelerometer, compass and radio calibration",
+          "level": "L1",
+          "hours": 1,
+          "status": "published",
+          "prerequisites": [
+            "ap-quick-firmware"
+          ],
+          "objectives": [
+            "do the accelerometer, compass and radio calibrations in the right order",
+            "check from the PreArm messages and parameters that the firmware accepted the calibrations"
+          ],
+          "lab": {
+            "title": "The three mandatory calibrations",
+            "criteria": [
+              "The accelerometer and compass calibrations are finished and confirmed by a reboot",
+              "The ranges of channels 1–4 are written down, and the pitch bar moves against the stick",
+              "The parameter file after the calibrations is saved"
+            ]
+          },
+          "url": "m/ap-quick-calib.html"
         },
         {
           "id": "ap-intro",

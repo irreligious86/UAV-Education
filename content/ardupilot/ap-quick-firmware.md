@@ -16,7 +16,7 @@ related:
   - ap-intro
   - f-fc-sensors
 next:
-  - ap-setup-scratch
+  - ap-quick-calib
 ---
 
 ## summary

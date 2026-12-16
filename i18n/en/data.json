@@ -3046,5 +3046,15 @@
  "Версия и тип аппарата записаны, горизонт на HUD следует за платой": "Version and vehicle type written down, the HUD horizon follows the board",
  "Файл параметров по умолчанию сохранён до изменений": "The default parameter file saved before any change",
  "DFU (режим прошивки STM32)": "DFU (STM32 flashing mode)",
- "Режим, в котором микросхема STM32 принимает прошивку по USB встроенным в ПЗУ загрузчиком: плату включают с зажатой кнопкой BOOT, и она видна как STM32 BOOTLOADER. Через DFU один раз ставят ArduPilot на плату с Betaflight или INAV файлом _with_bl.hex.": "A mode in which an STM32 chip accepts firmware over USB through the bootloader built into its ROM: you power the board with the BOOT button held, and it shows up as STM32 BOOTLOADER. DFU is used once to install ArduPilot on a board with Betaflight or INAV, with the _with_bl.hex file."
+ "Режим, в котором микросхема STM32 принимает прошивку по USB встроенным в ПЗУ загрузчиком: плату включают с зажатой кнопкой BOOT, и она видна как STM32 BOOTLOADER. Через DFU один раз ставят ArduPilot на плату с Betaflight или INAV файлом _with_bl.hex.": "A mode in which an STM32 chip accepts firmware over USB through the bootloader built into its ROM: you power the board with the BOOT button held, and it shows up as STM32 BOOTLOADER. DFU is used once to install ArduPilot on a board with Betaflight or INAV, with the _with_bl.hex file.",
+ "ArduPilot коротко: калибровки акселерометра, компаса и радио": "ArduPilot in brief: accelerometer, compass and radio calibration",
+ "ArduPilot коротко: калибровки": "ArduPilot in brief: calibration",
+ "выполнить калибровки акселерометра, компаса и радио в правильном порядке": "do the accelerometer, compass and radio calibrations in the right order",
+ "проверить по сообщениям PreArm и параметрам, что прошивка приняла калибровки": "check from the PreArm messages and parameters that the firmware accepted the calibrations",
+ "Три обязательные калибровки": "The three mandatory calibrations",
+ "Калибровки акселерометра и компаса завершены и подтверждены перезагрузкой": "The accelerometer and compass calibrations are finished and confirmed by a reboot",
+ "Диапазоны каналов 1–4 записаны, полоса тангажа идёт против стика": "The ranges of channels 1–4 are written down, and the pitch bar moves against the stick",
+ "Файл параметров после калибровок сохранён": "The parameter file after the calibrations is saved",
+ "Calibrate Level (поправка горизонта ArduPilot)": "Calibrate Level (ArduPilot level trim)",
+ "Кнопка Mission Planner, которая после полной или простой калибровки акселерометра запоминает текущее положение аппарата в раме как горизонт: исправляет только крен и тангаж, до 10°, рыскание не трогает.": "A Mission Planner button that, after a full or simple accelerometer calibration, stores the vehicle's current attitude in the frame as level: it corrects only roll and pitch, by up to 10°, and leaves yaw alone."
 }

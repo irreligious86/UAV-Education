@@ -2914,6 +2914,31 @@
           "article": "ap-quick-firmware"
         },
         {
+          "id": "ap-quick-calib",
+          "title": "ArduPilot коротко: калибровки",
+          "level": "L1",
+          "hours": 1,
+          "prerequisites": [
+            "ap-quick-firmware"
+          ],
+          "objectives": [
+            "выполнить калибровки акселерометра, компаса и радио в правильном порядке",
+            "проверить по сообщениям PreArm и параметрам, что прошивка приняла калибровки"
+          ],
+          "lab": {
+            "title": "Три обязательные калибровки",
+            "criteria": [
+              "Калибровки акселерометра и компаса завершены и подтверждены перезагрузкой",
+              "Диапазоны каналов 1–4 записаны, полоса тангажа идёт против стика",
+              "Файл параметров после калибровок сохранён"
+            ]
+          },
+          "stacks": [
+            "ardupilot"
+          ],
+          "article": "ap-quick-calib"
+        },
+        {
           "id": "ap-intro",
           "title": "Введение в ArduPilot",
           "level": "L2",
@@ -6598,6 +6623,7 @@
           "title": "Настройка с нуля",
           "modules": [
             "ap-quick-firmware",
+            "ap-quick-calib",
             "ap-setup-scratch",
             "ap-osd-video",
             "ap-outputs",

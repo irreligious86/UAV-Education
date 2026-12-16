@@ -16,9 +16,9 @@ related:
   - ap-intro
   - f-fc-sensors
 next:
-  - ap-setup-scratch
+  - ap-quick-calib
 source: content/ardupilot/ap-quick-firmware.md
-source_hash: 5cc520ead8c7
+source_hash: f61ed3c817f4
 ---
 
 ## summary

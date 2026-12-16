@@ -1541,6 +1541,23 @@
           ],
           "sourceFile": "content/ardupilot/ap-quick-firmware.md",
           "type": "article"
+        },
+        {
+          "id": "ap-quick-calib",
+          "title": "ArduPilot коротко: калибровки акселерометра, компаса и радио",
+          "level": "L1",
+          "order": 26,
+          "readingTime": "12 мин",
+          "firmware": "ArduCopter 4.7 · Mission Planner",
+          "status": "published",
+          "tags": [
+            "ArduPilot",
+            "Mission Planner",
+            "калибровка",
+            "коротко"
+          ],
+          "sourceFile": "content/ardupilot/ap-quick-calib.md",
+          "type": "article"
         }
       ]
     },

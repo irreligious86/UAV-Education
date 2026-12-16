@@ -297,6 +297,7 @@
    "can": "Настраивает ArduPilot через Mission Planner: выходы, датчики, режимы, failsafe и геозону",
    "modules": [
     "ap-quick-firmware",
+    "ap-quick-calib",
     "ap-intro",
     "ap-setup-scratch",
     "ap-outputs",
