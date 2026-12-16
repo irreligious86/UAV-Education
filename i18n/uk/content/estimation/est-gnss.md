@@ -87,7 +87,7 @@ GPS (США, L1 C/A), GLONASS (Росія), Galileo (ЄС, L1 + E5), BeiDou (К�
 
 ### Налаштування u-blox, які мають значення
 - **Частота**: 5–10 Гц для коптера (ArduPilot `GPS1_RATE_MS = 200` → 5 Гц, допустимо 50–200 мс; до 4.6 — `GPS_RATE_MS`; вище 10 Гц не потрібно EKF і перевантажує UART/CPU). Швидкість UART під вибрану частоту — розрахунок навантаження в `el-peripherals`, «Скільки вміщується в лінію» (ArduPilot 4.7.3 сам переводить u-blox на 230400).
-- **Динамічна модель**: Airborne < 1g/2g/4g — фільтр усередині приймача під динаміку; Pedestrian/Automotive для дрона погані (згладжують і запізнюються). ArduPilot ставить `GPS_NAVFILTER` (типово 8 — Airborne 4G); PX4 — `GPS_UBX_DYNMODEL` (типово 7 — Airborne < 2g).
+- **Динамічна модель**: Airborne < 1g/2g/4g — фільтр усередині приймача під динаміку; Pedestrian/Automotive для дрона погані (згладжують і запізнюються). ArduPilot ставить `GPS_NAVFILTER` (типово 8, Airborne4G); PX4 — `GPS_UBX_DYNMODEL` (типово 7 — Airborne < 2g).
 - **Сузір'я** (`GPS1_GNSS_MODE`, до 4.6 — `GPS_GNSS_MODE`; бітмаска: 0 GPS, 1 SBAS, 2 Galileo, 3 BeiDou, 5 QZSS, 6 GLONASS; 0 — не чіпати налаштування приймача): GPS + Galileo + GLONASS або GPS + Galileo + BeiDou — не всі чотири одразу на M8 (частота падає). Яке третє (орієнтир курсу): у BeiDou, крім супутників на середніх орбітах, є геостаціонарні та IGSO над Азійсько-Тихоокеанським регіоном — там виграє він; орбіти GLONASS нахилені на 64.8° проти 55–56° у GPS і Galileo, тому у високих широтах його супутники вище над горизонтом. Вирішує перевірка на своєму майданчику: кількість супутників і HDOP за NAV-SAT або в лозі з кожним набором, за однієї й тієї самої частоти.
 - **SBAS** (`GPS_SBAS_MODE`, типово 2 — не змінювати налаштування приймача): корекції WAAS/EGNOS — трохи точніше, але в деяких регіонах заважає; вмикати там, де є покриття.
 - **Повідомлення**: UBX (бінарний) замість NMEA — компактніше, точніше, зі статусом якості; ArduPilot сам налаштовує приймач u-blox при `GPS_AUTO_CONFIG = 1`.
@@ -123,7 +123,7 @@ EKF отримує позицію, швидкість, їхні оцінки т�
 | `GPS1_GNSS_MODE` | ArduPilot 4.6+ | 0 (не змінювати) | `GPS_GNSS_MODE` |
 | `GPS1_DELAY_MS` | ArduPilot 4.6+ | 0 → драйвер: 120 мс (M8–F9), 220 мс (старі) | `GPS_DELAY_MS` |
 | `GPS1_POS_X/Y/Z` | ArduPilot 4.6+ | 0 м | `GPS_POS1_X/Y/Z` |
-| `GPS_NAVFILTER` | ArduPilot | 8 Airborne 4G | 6/7 — 1G/2G, 3 Pedestrian, 4 Automotive |
+| `GPS_NAVFILTER` | ArduPilot | 8 Airborne4G | 6/7 — 1G/2G, 3 Pedestrian, 4 Automotive |
 | `GPS_AUTO_CONFIG` | ArduPilot | 1 (лише serial) | 2 — і DroneCAN |
 | `GPS_SBAS_MODE` | ArduPilot | 2 (не змінювати) | 0 вимк., 1 увімк. |
 | `GPS_HDOP_GOOD` | ArduPilot Copter | 140 (HDOP 1.4) | 100–900 |
