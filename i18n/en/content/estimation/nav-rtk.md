@@ -73,6 +73,77 @@ From there the corrections travel to the vehicle over telemetry: **Mission Plann
 ### Fix states and correction age
 `GPS_RAW_INT.fix_type` and `GPS.Status` in the log use one scale, `AP_GPS::GPS_Status`: 0 no GPS, 1 no fix, 2 is 2D, 3 is 3D, 4 is DGPS, **5 is RTK float**, **6 is RTK fixed**. Float means the ambiguities are still real-valued, with accuracy on the order of 10–50 cm that "wanders" (a practical guideline; the u-blox data sheet gives no such figure); fixed means they are integers, 1–3 cm. On u-blox the status comes from `carrSoln` in UBX-NAV-PVT. Important: the ArduPilot u-blox driver does not fill `rtk_age_ms` (checked in the 4.6.3 and 4.7.3 source), so `GPS2_RAW.dgps_age` is always 0 for an F9P (`GPS_RAW_INT` has no such field at all); look at the correction age in Mission Planner (the RTK window) or through `RTCMFU`; only the ERB, NOVA and SBF drivers fill `dgps_age` properly. EKF3 does not distinguish float from fixed: it takes the position measurement noise as `max(GPA.HAcc, EK3_POSNE_M_NSE)²`, and `EK3_POSNE_M_NSE` defaults to 0.5 m on Copter (`AP_NavEKF3_PosVelFusion.cpp`, `R_OBS[3]`). The RTK centimeters reach the filter only if you lower this parameter (0.1–0.2 m for landing); the same goes for velocity, `EK3_VELNE_M_NSE` 0.3 m/s on Copter (0.5 on Plane and Rover).
 
+### Error budget: from range errors to a position error
+The budget uses the vocabulary of `eng-method-101`, section 6: every source is a standard uncertainty u (one standard deviation), independent sources combine as u_c = √(Σu_i²), correlated ones add linearly, and each row is ranked by its share of the variance u_i²/u_c². The table serves the same purpose as there: it shows which experiment or purchase moves the total and which does not. Below are two budgets, standalone GNSS and RTK fixed; the arithmetic is in the script after the table.
+
+**Standalone, single frequency, open sky.** The rows are those of `est-gnss`, "Errors and their size", with one value chosen per row and its origin stated. Orbit and clock: the GPS L1 C/A signal-in-space URE measured over 2020 was 1.23 m at 95 % (the ARL:UT analysis against the SPS Performance Standard, whose own limit for the constellation as a whole is ≤ 2.0 m at 95 %), so u = 1.23/1.96 = 0.63 m if the distribution is normal. Ionosphere: NovAtel's "An Introduction to GNSS" (3rd edition, table 13) gives ±5 m, and IS-GPS-200 (20.3.3.5.2.5) estimates that the broadcast Klobuchar model gives "at least a 50 percent reduction" in the single-frequency user's RMS error, so u = 2.5 m, assuming the ±5 m is the uncorrected delay. Troposphere 0.5 m, multipath 1 m and receiver noise 0.3 m are the values of the same table. The book does not say what its "±" means; we read each value as one u, a Type B judgement that belongs in the budget (the GUM rule for a tolerance of unknown shape, a/√3, would make these rows 1.7 times smaller). The result: UERE = u_c = √(0.63² + 2.5² + 0.5² + 1² + 0.3²) = 2.83 m, and the ionosphere alone is 78 % of the variance. That is the budget's verdict on the next purchase: a second frequency (a ZED-F9P measures the ionospheric delay instead of modelling it) is worth more than any antenna trick on the remaining 22 %.
+
+**From UERE to a position error, and which statistic you get.** `est-gnss` defines HDOP = √(Q₁₁ + Q₂₂), so HDOP·UERE is the horizontal RMS radius, DRMS: not a per-axis σ and not a CEP. With the open-sky model of `est-gnss` (HDOP 0.82, VDOP 1.29), DRMS = 0.82·2.83 = 2.32 m. If the error ellipse is close to a circle, σ per axis = DRMS/√2 = 1.64 m, and the other statistics follow from it: CEP (50 %) = 1.1774σ = 1.93 m, R95 = 2.4477σ = 4.01 m, and 2DRMS = 4.63 m, which holds 98 % for a circle and about 95 % for a long, thin ellipse. Vertically, VDOP·UERE = 3.64 m is one σ, and 95 % is 1.96σ ≈ 7.1 m. Checked against independent numbers: a CEP of 1.93 m is inside the 1.5–3 m of `est-gnss`; the ZED-F9P-04B data sheet gives 1.5 m CEP for standard PVT (24 hours static); the `est-gnss` lab uses UERE 3 m; the SPS Performance Standard promises ≤ 8 m horizontal and ≤ 13 m vertical at 95 % (global average). Compare like with like: "1.5 m" in a data sheet is a CEP, `GPA.HAcc` is the receiver's own estimate, and p95 from a log is a 95 % radius.
+
+**Where root-sum-square stops being true.** RSS assumes independent, zero-mean errors with a known spread, and HDOP·UERE also assumes the same u on every satellite. Three rows break this. The ionosphere and troposphere are correlated between satellites (one sky, a delay that depends on elevation) and in time over tens of minutes, so averaging a minute of fixes does not divide them by √n: the Type A rule u = s/√n holds only for independent samples. Multipath is not Gaussian: it comes in jumps from one reflected satellite, its tail is heavy ("1–10+ m, in jumps" in `est-gnss`), and 1.96σ understates the real 95 %. Low satellites have larger ionosphere, troposphere and multipath rows, which equal-weight DOP ignores. So use the budget to rank sources and choose the next experiment, and take the 95 % figure from a log (the `est-gnss` script prints p95).
+
+| Term (RTK fixed) | Typical size | Source | How to reduce it |
+|---|---|---|---|
+| Receiver carrier-phase noise | 0.5 mm (GPS L1 C/A, NovAtel OEM719); 0.5–1.8 mm for a 10 Hz PLL at 45 and 35 dB-Hz (computed) | OEM719 performance specifications; the PLL thermal-noise formula (Navipedia, after Kaplan and Hegarty, 2nd edition) | a good antenna and a high C/N0; the smallest row, not worth optimising |
+| The data sheet RTK figure | 0.01 m + 1 ppm, CEP horizontally and median vertically | ZED-F9P-04B data sheet, table 3: 1 km baseline, patch antennas with good ground planes, ppm valid up to 20 km, antenna phase center offset errors not included | it already contains the test site's noise and multipath, so do not add those twice |
+| Baseline (ppm × length) | 1 cm per 10 km | the same row | a closer base: your own at 1 km instead of an NTRIP station at 20 km |
+| Correction age | not specified; corrections older than 60 s are dropped (`CFG-NAVSPG-CONSTR_DGNSSTO`) | ZED-F9P integration manual, 3.1.5.4 | a steady link; measure hAcc against age in your own log (step 5) and enter it as a Type A row |
+| Antenna phase center offset and variation | ANN-MB, L1: offset < 5 mm horizontally and 8.9 mm up, variation < 5 mm (L2 < 10 mm), on a 120 mm ground plane | ANN-MB data sheet, table 7 | the same antenna type at both ends with the same orientation; a different antenna or ground plane does not cancel |
+| Antenna position on the frame (lever arm) | the whole offset if `GPSx_POS_X/Y/Z` are zero (0.10 m above the IMU at 20° of tilt is 3.4 cm); with offsets set, the tape error: ±1 cm per axis gives u = 0.58 cm | EKF3 `CorrectGPSForAntennaOffset()`, `AP_NavEKF3_PosVelFusion.cpp:404–425` at 4.7.3; computed | measure to the phase center, not to the case, and set `GPSx_POS_*` |
+| Carrier multipath | at most λ/4 = 4.8 cm at L1; 0.9 cm peak for a reflection of 0.3 of the direct amplitude | computed from λ = c/1575.42 MHz | the antenna above the frame on a ground plane, away from carbon arms and the battery |
+| Base position | survey-in: its accuracy limit (2 m in this lesson); a known point: what the surveyor states | integration manual 3.1.5.5.2: "Any error in the base station position will directly translate into rover position errors." | a known point, or PPK of the base against permanent stations; for relative tasks it does not matter |
+| Float instead of fixed | 10–50 cm, wandering | the practical guideline of the previous section, not a specification | wait for fix 6; gate a landing on `GPS.Status = 6` |
+
+**The RTK budget, worked.** Differencing base and rover removes what the two receivers share: orbit and clock, and most of the ionosphere and troposphere (the part left grows with the baseline, which is the ppm term). What remains is the table above. The example: a ZED-F9P rover, your own base 10 km away, ANN-MB antennas at both ends, offsets measured with a tape to ±1 cm, and a reflection of 0.3 from the frame. Every row is a horizontal DRMS: the data sheet CEP of (1 + 0.1·10) = 2 cm becomes 2·√2/1.1774 = 2.40 cm; the lever arm √2·1/√3 = 0.82 cm; the multipath 0.92/√2 ≈ 0.65 cm (the RMS of a sinusoid over the reflection phase); the phase center variation of ±0.5 cm at each end √2·0.5/√3 = 0.41 cm (taken as independent, which is pessimistic for identical antennas on a short baseline). The total is u_c = 2.65 cm, and the data sheet row is 82 % of the variance. The data sheet adds its 1 cm and its ppm linearly, as correlated terms, and the budget keeps that. The next experiment is again plain from the shares: a base 1 km away instead of 10 km brings u_c down to 1.73 cm, while a better antenna changes a row of 2.4 %.
+
+**Relative against absolute.** Add the base point to the same budget: after a survey-in to 2 m the base row is 200 cm and 99.98 % of the variance, so the rover is within 2.65 cm of the base and 2 m from the truth. With a surveyed point at 2 cm, the absolute u_c is √(2² + 2.65²) = 3.3 cm. Decide which number your requirement asks for before you buy anything: landing back on the same pad and the moving-baseline heading need only the relative one, while a map or a mission planned in a national grid needs the absolute one. Two rows have no number in any data sheet and must come from your own log: correction age (hAcc against age, step 5) and float (gate on fix 6). The last link of the chain is the filter: EKF3 uses `max(GPA.HAcc, EK3_POSNE_M_NSE)`, so a 2.65 cm budget reaches it only after you lower `EK3_POSNE_M_NSE` (previous section).
+
+```python
+# rtk_budget.py: two error budgets (standard uncertainties u, independent terms, RSS); Python 3, standard library
+import math
+def budget(title, rows, unit):
+    uc = math.sqrt(sum(u * u for _, u in rows))
+    print(f"{title}: u_c = sqrt({' + '.join(f'{u:.3g}^2' for _, u in rows)}) = {uc:.3g} {unit}")
+    for name, u in sorted(rows, key=lambda r: -r[1]):
+        print(f"   {name:<34s} {u:6.3g} {unit}  {u * u / uc / uc:7.2%}")
+    return uc
+# 1. standalone single-frequency GPS, open sky (est-gnss sky model: HDOP 0.82, VDOP 1.29)
+uere = budget("UERE", [("orbit+clock (1.23 m 95% / 1.96)", 1.23 / 1.96), ("ionosphere after Klobuchar (5*0.5)", 2.5),
+                       ("troposphere", 0.5), ("multipath, open sky", 1.0), ("receiver noise", 0.3)], "m")
+drms, sv = 0.82 * uere, 1.29 * uere
+s = drms / math.sqrt(2)                       # sigma per horizontal axis, circular case
+print(f"DRMS = 0.82*{uere:.2f} = {drms:.2f} m; sigma/axis {s:.2f}; CEP = 1.1774*s = {1.1774*s:.2f} m; "
+      f"R95 = 2.4477*s = {2.4477*s:.2f} m; 2DRMS = {2*drms:.2f} m; vertical 1.29*{uere:.2f} = {sv:.2f} m, 95% {1.96*sv:.1f} m")
+# 2. RTK fixed, F9P, baseline 10 km, horizontal, all terms as DRMS in cm
+lam = 299792458 / 1575.42e6 * 100            # L1 wavelength, cm
+k = math.sqrt(2) / 1.1774                     # CEP -> DRMS
+mp = lam / (2 * math.pi) * math.asin(0.3) / math.sqrt(2)   # carrier multipath, reflection amplitude 0.3, RMS of a sinusoid
+rel = budget("RTK relative to base", [("data sheet (1 + 0.1*10) cm CEP", (1 + 0.1 * 10) * k),
+             ("lever arm, tape +-1 cm/axis", math.sqrt(2) * 1 / math.sqrt(3)), ("carrier multipath on the frame", mp),
+             ("PCV +-0.5 cm at both ends", math.sqrt(2) * 0.5 / math.sqrt(3))], "cm")
+budget("RTK absolute", [("base after survey-in (2 m)", 200.0), ("relative, from above", rel)], "cm")
+```
+
+Output (run as is, unedited):
+
+```text
+UERE: u_c = sqrt(0.628^2 + 2.5^2 + 0.5^2 + 1^2 + 0.3^2) = 2.83 m
+   ionosphere after Klobuchar (5*0.5)    2.5 m   78.28%
+   multipath, open sky                     1 m   12.53%
+   orbit+clock (1.23 m 95% / 1.96)     0.628 m    4.93%
+   troposphere                           0.5 m    3.13%
+   receiver noise                        0.3 m    1.13%
+DRMS = 0.82*2.83 = 2.32 m; sigma/axis 1.64; CEP = 1.1774*s = 1.93 m; R95 = 2.4477*s = 4.01 m; 2DRMS = 4.63 m; vertical 1.29*2.83 = 3.64 m, 95% 7.1 m
+RTK relative to base: u_c = sqrt(2.4^2 + 0.816^2 + 0.653^2 + 0.408^2) = 2.65 cm
+   data sheet (1 + 0.1*10) cm CEP        2.4 cm   82.09%
+   lever arm, tape +-1 cm/axis         0.816 cm    9.48%
+   carrier multipath on the frame      0.653 cm    6.06%
+   PCV +-0.5 cm at both ends           0.408 cm    2.37%
+RTK absolute: u_c = sqrt(200^2 + 2.65^2) = 200 cm
+   base after survey-in (2 m)            200 cm   99.98%
+   relative, from above                 2.65 cm    0.02%
+```
+
 ### Moving baseline: heading from two antennas
 If the "base" sits on the frame itself, RTK solves the vector between the antennas to about a centimeter, and its direction is the heading. The error: σ_yaw ≈ atan(σ_rel / L); with σ_rel = 1 cm and L = 1 m that is 0.57°. The ZED-F9P-04B data sheet ("moving base" table) gives a heading accuracy of 0.4° without stating the baseline length in the table; the dependence on length is shown in a separate figure; for L = 30 cm the same formula gives about 2° (an estimate, not a specification). The ArduPilot wiki recommends ≥ 30 cm between the antennas (the code rejects only < 5 cm), and u-blox gives 20–30 cm for a drone. You get heading **standing on the ground**, an advantage over GSF (`EK3_SRC1_YAW = 8`), which needs motion, and over a compass near power wires.
 
@@ -101,7 +172,7 @@ ArduPilot 4.7 (the names with a receiver index date from 4.6; before 4.6 they ha
 > - **Equipment and software:** ArduCopter 4.6.3 SITL (`copter-gps-for-yaw.parm`), pymavlink, `rtk_mb_lab.py`, `rtk_mb_lab2.py`, `rtk_fixlog.py`; for the hardware part, two ZED-F9P units, two antennas with ground planes on a bar, an autopilot, Mission Planner, 4G for NTRIP
 > - **Input data:** `Tools/autotest/default_params/copter-gps-for-yaw.parm`; `rtk_fixlog.csv` (or your own CSV from u-center or from a `GPS`+`GPA` log); scripts and README in `examples/sitl-nav-labs/`
 > - **Steps:** 1–4 are SITL (parameters, fix 6 and heading, a broken baseline, accuracy and the log); 5 is recorded data (fix type against accuracy from the CSV); then come bench and cart tests without props (single RTK, your own base, moving baseline, log criteria)
-> - **Expected result:** `GPS2_RAW.fix_type`, `yaw` and `h_acc` over time; the switch to 65535; a log with `GPS.Status` and `XKF3.IYAW`; a "fix type → hAcc mean/p95" table, fixed share, time to fixed, worst correction age; on hardware, degradation times on NTRIP loss and heading against the markings
+> - **Expected result:** `GPS2_RAW.fix_type`, `yaw` and `h_acc` over time; the switch to 65535; a log with `GPS.Status` and `XKF3.IYAW`; a "fix type → hAcc mean/p95" table, fixed share, time to fixed, worst correction age; on hardware, degradation times on NTRIP loss and heading against the markings; an error budget of your own setup (the RTK table of "Error budget") with its largest row named
 > - **Pass criteria:** in SITL `GPS2_RAW.fix_type = 6` and `yaw` within ±1° of the home heading, the switch to 65535 shown; on hardware fix 6 with `h_acc` ≤ 30 mm, heading within 2° of the markings and 3° of the compass, own base fixed for 10 min, log criteria of item 4 met; in full in the self-check at the end
 > - **Typical errors:** a fix stuck at 5 means the base is too far, 1230 is missing or the antenna has no ground plane; `GPS2_RAW.yaw = 65535` means the baseline length from `GPSx_POS` differs from the measured one by > 20 %; a heading that differs from the compass by 90° or 180° means the `GPS1_POS_Y`/`GPS2_POS_Y` signs are swapped
 > - **Safety:** props off on every step; heading and RTK are checked on a bench and a cart, and no flight is needed
@@ -218,7 +289,7 @@ The bench consists of two ZED-F9P units (firmware ≥ 1.3.2), two antennas with 
 3. **Moving baseline.** Both modules on the frame: `GPS1_TYPE 17`, `GPS2_TYPE 18`, `GPS1_POS_Y −0.25`, `GPS2_POS_Y +0.25` (0.5 m across, measured with a tape to the phase centers), `GPS_AUTO_SWITCH 1`, `EK3_SRC1_YAW 3`, a UART2↔UART2 crossover and `GPS_DRV_OPTIONS = 1`. Criterion: `GPS2_RAW.yaw` ≠ 0 and ≠ 65535 for 5 min; turn the bar in 90° steps against marks on the bench, and `GPS.Yaw` differs from the marks by ≤ 2°; the calibrated compass (`ATTITUDE.yaw` with `EK3_SRC1_YAW = 1`) and the GPS heading disagree by ≤ 3°, accounting for declination. Then enter `GPS2_POS_Y 0.55`: the heading should disappear (65535), which proves the offsets are being read.
 4. **Log criteria** for all three: `GPS.Status` ≥ 5 at least 95% of the time, `GPA.Delta` ≈ 200 ms without gaps > 400 ms, `GPA.SAcc` < 0.1 m/s, `GPA.YAcc` < 2°, `XKF3.IYAW` < 5° in magnitude, `XKF4.SM` < 0.5, and no `EKF3 ... yaw re-aligned` in the messages after the first 30 s.
 
-Self-check: the lab is done when the following hold. In SITL, the script output shows `GPS2_RAW.fix_type = 6` and a `yaw` within ±1° of the home heading, and you have shown the switch to 65535 with a broken offset and with RELPOSNED disabled, with the EKF heading continuing. The log contains `GPS.Status = 6` and `XKF3.IYAW`, and the "fix type → hAcc mean/p95" table and the chart are built from the CSV with the fixed share and the worst correction age stated. On hardware, single RTK reached fix 6 with `h_acc` ≤ 30 mm and the degradation time during the NTRIP outage is recorded, your own base holds fixed for 10 min, moving baseline gives heading within 2° of the marks and 3° of the compass, and the log criteria of item 4 are met.
+Self-check: the lab is done when the following hold. In SITL, the script output shows `GPS2_RAW.fix_type = 6` and a `yaw` within ±1° of the home heading, and you have shown the switch to 65535 with a broken offset and with RELPOSNED disabled, with the EKF heading continuing. The log contains `GPS.Status = 6` and `XKF3.IYAW`, and the "fix type → hAcc mean/p95" table and the chart are built from the CSV with the fixed share and the worst correction age stated. On hardware, single RTK reached fix 6 with `h_acc` ≤ 30 mm and the degradation time during the NTRIP outage is recorded, your own base holds fixed for 10 min, moving baseline gives heading within 2° of the marks and 3° of the compass, and the log criteria of item 4 are met. Finally, the RTK error budget of your own setup is written down (your baseline, how the base point was set, how the antenna offsets were measured), its relative u_c is compared with the `h_acc` you saw on fix 6, and you have named the row you would reduce first and whether your task needs relative or absolute accuracy.
 
 ## diagnostics
 - **Symptom:** the fix is stuck at 5 (float), fixed never comes
@@ -258,6 +329,14 @@ Self-check: the lab is done when the following hold. In SITL, the script output 
 - PX4 source v1.18.0 — `src/drivers/gps/params.yaml`, `src/modules/ekf2/params_gnss.yaml` | https://github.com/PX4/PX4-Autopilot/tree/v1.18.0 | primary | A
 - Mission Planner source — `ConfigSerialInjectGPS.cs`, `ExtLibs/Utilities/ubx_m8p.cs` (survey-in, RTCM rates, GPS_RTCM_DATA fragments) | https://github.com/ArduPilot/MissionPlanner | primary | B
 - RTK2go — community NTRIP caster | http://rtk2go.com/ | secondary | B
+- ARL:UT — An Analysis of GPS SPS Performance for 2020, TR-SGL-21-02 (SPS PS 2020 standards in table 2.1; measured L1 C/A URE in table 3.4) | https://www.gps.gov/systems/gps/performance/2020-GPS-SPS-performance-analysis.pdf | primary | A
+- GPS Standard Positioning Service Performance Standard, 5th edition, April 2020 | https://www.gps.gov/technical/ps/2020-SPS-performance-standard.pdf | primary | A
+- IS-GPS-200H, 20.3.3.5.2.5 ionospheric model (Klobuchar, "at least a 50 percent reduction") | https://www.GPS.gov/technical/icwg/IS-GPS-200H.pdf | primary | A
+- NovAtel — An Introduction to GNSS, 3rd edition, chapter 4, table 13 (GNSS sources of errors) | https://novatel.com/an-introduction-to-gnss/gnss-error-sources | primary | B
+- NovAtel — OEM719 performance specifications (code and carrier measurement precision) | https://docs.novatel.com/OEM7/Content/Technical_Specs_Receiver/OEM719_Performance_Specs.htm | primary | A
+- u-blox — ANN-MB series Data sheet UBX-18049862 (phase center offset and variation, table 7) | https://content.u-blox.com/sites/default/files/documents/ANN-MB_DataSheet_UBX-18049862.pdf | primary | A
+- Navipedia (ESA) — Phase Lock Loop (PLL thermal noise jitter, after Kaplan and Hegarty) | https://gssc.esa.int/navipedia/index.php/Phase_Lock_Loop_(PLL) | secondary | B
+- ArduPilot source Copter-4.7.3 — EKF3 antenna offset correction (`libraries/AP_NavEKF3/AP_NavEKF3_PosVelFusion.cpp`, `CorrectGPSForAntennaOffset()`) | https://github.com/ArduPilot/ardupilot/tree/Copter-4.7.3 | primary | A
 
 ## checklist
 - I can tell RTK from PPK and know what to log for PPK
@@ -267,3 +346,4 @@ Self-check: the lab is done when the following hold. In SITL, the script output 
 - I can read fix 5/6 and the correction age; I know that `dgps_age` is not filled for u-blox (4.6 and 4.7)
 - I can set up moving baseline (`GPS1_TYPE 17/18`, `GPSx_POS`, `EK3_SRC1_YAW 2/3`) and understand the 5 cm / 20% checks
 - I checked the GPS heading in SITL and on the bench against marks and the compass
+- I can build a standalone and an RTK error budget, say which statistic HDOP·UERE gives (DRMS, not CEP), and tell relative accuracy from absolute
