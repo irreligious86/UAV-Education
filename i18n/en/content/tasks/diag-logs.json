@@ -1,0 +1,51 @@
+{
+  "source_hash": "300670380cb4",
+  "module": "diag-logs",
+  "tasks": [
+    {
+      "id": "bf-fs-disarm",
+      "title": "When Betaflight disarms by failsafe",
+      "statement": "Betaflight 2025.12, `failsafe_procedure` = DROP. The last valid RC data arrived at **{t} s**, and there is no link after that; `failsafe_delay` = **{d}**. At which second of the log do you expect a disarm event with reason 1 FAILSAFE?",
+      "params": {
+        "t": {
+          "min": 30,
+          "max": 240,
+          "step": 0.5
+        },
+        "d": [
+          5,
+          10,
+          15,
+          20
+        ]
+      },
+      "answer": "t+d/10",
+      "unit": "s",
+      "tol": 0.001,
+      "abs": 0.2,
+      "solution": "The failsafe procedure starts when there has been no valid data for longer than `failsafe_delay`, which is set in tenths of a second: the disarm is at about t + d/10. With the default 15, 1.5 s later. A disarm earlier than that has another cause: with the throttle at minimum for longer than `failsafe_throttle_low_delay`, Betaflight disarms at once."
+    },
+    {
+      "id": "ap-disarm-delay",
+      "title": "ArduPilot auto-disarm after landing",
+      "statement": "An ArduPilot Copter landed in AltHold, the throttle at zero and not touched again. `EV` 18 (LAND_COMPLETE) is logged at **{t} s**, `DISARM_DELAY` = **{d}**. At which second do you expect `ARM` with `Method` 17 (DISARMDELAY)?",
+      "params": {
+        "t": {
+          "min": 40,
+          "max": 600,
+          "step": 0.5
+        },
+        "d": [
+          5,
+          10,
+          15
+        ]
+      },
+      "answer": "t+d",
+      "unit": "s",
+      "tol": 0.001,
+      "abs": 0.2,
+      "solution": "The auto-disarm timer runs while the aircraft is on the ground with zero throttle, and disarms after `DISARM_DELAY` seconds (10 by default): t + d. Move the throttle and the timer starts again, which is why a log can show the disarm later. With the motor interlock off or an emergency stop the delay is half as long."
+    }
+  ]
+}

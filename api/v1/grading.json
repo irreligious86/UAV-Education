@@ -340,7 +340,7 @@
     {
       "id": "diag-logs",
       "quiz": true,
-      "tasks": 0,
+      "tasks": 2,
       "lab": 4
     },
     {
@@ -1324,7 +1324,7 @@
     {
       "id": "inav-blackbox",
       "quiz": true,
-      "tasks": 0,
+      "tasks": 1,
       "lab": 5
     },
     {

@@ -1,0 +1,28 @@
+{
+  "source_hash": "2b167629b637",
+  "module": "inav-blackbox",
+  "tasks": [
+    {
+      "id": "inav-fs-phase",
+      "title": "Коли INAV вмикає failsafe",
+      "statement": "INAV 9.1, `failsafe_procedure` = RTH. У лозі `rxSignalReceived` став 0 на **{t} с**, `failsafe_delay` = **{d}**. На якій секунді чекати, що `failsafePhase` зміниться з IDLE на RETURN_TO_HOME?",
+      "params": {
+        "t": {
+          "min": 20,
+          "max": 300,
+          "step": 0.5
+        },
+        "d": [
+          3,
+          5,
+          10
+        ]
+      },
+      "answer": "t+0.2+d/10",
+      "unit": "с",
+      "tol": 0.001,
+      "abs": 0.15,
+      "solution": "Failsafe спрацьовує через 200 мс плюс `failsafe_delay` × 100 мс після останніх валідних даних: t + 0.2 + d/10. За `failsafe_delay` = 5 — через 0.7 с. У лозі момент видно з точністю до кроку повільних кадрів, тому допуск 0.15 с. За DROP фазу в CSV не побачиш: у цей момент лог і закінчується, з причиною дизарму 6."
+    }
+  ]
+}
