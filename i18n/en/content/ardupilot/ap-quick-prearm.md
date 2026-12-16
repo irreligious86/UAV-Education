@@ -18,7 +18,7 @@ related:
 next:
   - ap-setup-scratch
 source: content/ardupilot/ap-quick-prearm.md
-source_hash: 0f54c89c9c10
+source_hash: fb19f8808806
 ---
 
 ## summary
@@ -78,7 +78,7 @@ If the repeated messages get in the way, `ARMING_OPTIONS = 1` stops the backgrou
 > - **Expected result:** in SITL, two refusals written down with their exact texts and both cleared; `ARMING_SKIPCHK` back to 0; on a board, no `PreArm` messages left
 > - **Pass criteria:** each refusal message is matched to its group and cause; you can explain why the vehicle armed with the battery group skipped although the voltage was still too low; the final parameters have `ARMING_SKIPCHK = 0`
 > - **Typical errors:** reading only the HUD and not Messages; taking `PreArm:` and `Arm:` for different problems; leaving `ARMING_SKIPCHK` non-zero after the test; trying to arm with propellers on
-> - **Safety:** propellers off on a real board; on a board, arm only to check that the messages are gone and disarm at once
+> - **Safety:** propellers off on a real board; on a board, arm only to check that the messages are gone and disarm at once; the first battery connection through a smoke stopper; disarm at once if a motor runs above idle
 
 ### Step 1. A clean arm in SITL
 Start `sim_vehicle.py -v ArduCopter --console --map` and wait until the console reports that the EKF uses GPS. Enter `mode stabilize`, then `arm throttle`. The vehicle should arm. Enter `disarm`. If it does not arm, read the message first: that is already the exercise.
