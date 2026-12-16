@@ -806,6 +806,24 @@
       "lab": 4
     },
     {
+      "id": "ap-quick-firmware",
+      "quiz": true,
+      "tasks": 0,
+      "lab": 3
+    },
+    {
+      "id": "ap-quick-calib",
+      "quiz": true,
+      "tasks": 0,
+      "lab": 3
+    },
+    {
+      "id": "ap-quick-prearm",
+      "quiz": true,
+      "tasks": 0,
+      "lab": 3
+    },
+    {
       "id": "ap-intro",
       "quiz": true,
       "tasks": 0,

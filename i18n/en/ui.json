@@ -1247,5 +1247,6 @@
  "минимум 8 символов": "at least 8 characters",
  "Сервер не ответил за 30 секунд. Проверь связь и обнови страницу: если действие успело выполниться, это будет видно после обновления.": "The server did not answer within 30 seconds. Check the connection and reload the page: if the action went through, you will see it after reloading.",
  "рендер курса": "course render",
- "Разобранный пример.": "Worked example."
+ "Разобранный пример.": "Worked example.",
+ "12 мин": "12 min"
 }

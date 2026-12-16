@@ -204,6 +204,9 @@
         {
           "title": "Setup from scratch",
           "modules": [
+            "ap-quick-firmware",
+            "ap-quick-calib",
+            "ap-quick-prearm",
             "ap-setup-scratch",
             "ap-osd-video",
             "ap-outputs",
@@ -3128,6 +3131,73 @@
         ]
       },
       "modules": [
+        {
+          "id": "ap-quick-firmware",
+          "title": "ArduPilot in brief: flashing and first connection to Mission Planner",
+          "level": "L1",
+          "hours": 1,
+          "status": "published",
+          "prerequisites": [],
+          "objectives": [
+            "identify the board's bootloader and choose the file and the flashing method",
+            "connect to Mission Planner and check the firmware on the HUD"
+          ],
+          "lab": {
+            "title": "Flashing and first connection",
+            "criteria": [
+              "The flashing path matches the board's bootloader",
+              "Version and vehicle type written down, the HUD horizon follows the board",
+              "The default parameter file saved before any change"
+            ]
+          },
+          "url": "m/ap-quick-firmware.html"
+        },
+        {
+          "id": "ap-quick-calib",
+          "title": "ArduPilot in brief: accelerometer, compass and radio calibration",
+          "level": "L1",
+          "hours": 1,
+          "status": "published",
+          "prerequisites": [
+            "ap-quick-firmware"
+          ],
+          "objectives": [
+            "do the accelerometer, compass and radio calibrations in the right order",
+            "check from the PreArm messages and parameters that the firmware accepted the calibrations"
+          ],
+          "lab": {
+            "title": "The three mandatory calibrations",
+            "criteria": [
+              "The accelerometer and compass calibrations are finished and confirmed by a reboot",
+              "The ranges of channels 1–4 are written down, and the pitch bar moves against the stick",
+              "The parameter file after the calibrations is saved"
+            ]
+          },
+          "url": "m/ap-quick-calib.html"
+        },
+        {
+          "id": "ap-quick-prearm",
+          "title": "ArduPilot in brief: why the copter will not arm",
+          "level": "L1",
+          "hours": 1,
+          "status": "published",
+          "prerequisites": [
+            "ap-quick-calib"
+          ],
+          "objectives": [
+            "find the reason for an arming refusal from the PreArm and Arm messages and remove it",
+            "explain why skipping a check with ARMING_SKIPCHK removes the message but not the cause"
+          ],
+          "lab": {
+            "title": "Arming refusals in SITL and on a board",
+            "criteria": [
+              "Two arming refusals in SITL are written down with their exact texts and prefixes and cleared",
+              "It is explained why the vehicle armed with the battery group skipped",
+              "The final parameters have ARMING_SKIPCHK = 0"
+            ]
+          },
+          "url": "m/ap-quick-prearm.html"
+        },
         {
           "id": "ap-intro",
           "title": "Introduction to ArduPilot",

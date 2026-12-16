@@ -1,0 +1,73 @@
+{
+  "source_hash": "11d173bc9cef",
+  "module": "ap-quick-firmware",
+  "pass": 80,
+  "questions": [
+    {
+      "q": "A board runs Betaflight. Which file and which method install ArduPilot the first time?",
+      "options": [
+        "`arducopter.apj` through Install Firmware",
+        "`arducopter_with_bl.hex` over DFU",
+        "`arducopter.abin` from an SD card",
+        "`arducopter.apj` over DFU"
+      ],
+      "answer": 1,
+      "explain": "The Betaflight bootloader does not accept firmware from a ground station, and only the ArduPilot bootloader understands `.apj`. The first time needs the file with the bootloader, `_with_bl.hex`, over DFU."
+    },
+    {
+      "q": "Device Manager shows the board as `CubeOrange+ (COM3)`. What does that mean?",
+      "options": [
+        "The board is in DFU mode",
+        "The board runs Betaflight",
+        "An ArduPilot bootloader is already there",
+        "The board driver is missing"
+      ],
+      "answer": 2,
+      "explain": "A COM port named after the board means an ArduPilot or PX4 compatible bootloader. You can flash straight from Mission Planner; no DFU is needed."
+    },
+    {
+      "q": "Which baud rate do you pick in Mission Planner for a USB connection?",
+      "options": [
+        "57600",
+        "9600",
+        "115200",
+        "420000"
+      ],
+      "answer": 2,
+      "explain": "Over USB it is 115200; 57600 is the usual rate of a SiK telemetry radio."
+    },
+    {
+      "q": "The board does not appear at all, neither as a COM port nor as DFU. What do you check first?",
+      "options": [
+        "Reinstall Mission Planner from scratch",
+        "The cable: it may be charge-only",
+        "Flash the board again over DFU",
+        "Change the port rate to 57600 and connect again"
+      ],
+      "answer": 1,
+      "explain": "Cables sold with chargers often have no data wires. While the computer cannot see the board at all, no program, baud rate or firmware will help."
+    },
+    {
+      "q": "The firmware is loaded and Mission Planner is connected. How do you quickly check that it runs and reads the IMU?",
+      "options": [
+        "Tilt the board: the HUD horizon follows it",
+        "Arm and add throttle without propellers",
+        "Wait until every `PreArm` has gone",
+        "Open the Full Parameter List and scroll it"
+      ],
+      "answer": 0,
+      "explain": "A HUD horizon that follows the tilt of the board shows that the firmware runs and reads its sensors. `PreArm` messages on a fresh board are expected: nothing is calibrated yet."
+    },
+    {
+      "q": "The board already runs ArduPilot, and you downloaded a `latest` build for it. Which file do you pick, and where in Mission Planner?",
+      "options": [
+        "`_with_bl.hex` in “Load custom firmware”",
+        "`.apj` in “Load custom firmware”",
+        "`.abin` on the Install Firmware screen",
+        "`.bin` through the Full Parameter List"
+      ],
+      "answer": 1,
+      "explain": "The Install Firmware icons install stable, and beta has its own option there. A downloaded build is an `.apj` through “Load custom firmware”; `.hex` files are only for DFU, JTAG or SWD."
+    }
+  ]
+}

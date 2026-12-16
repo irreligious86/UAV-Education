@@ -5,8 +5,8 @@ empty value in an English catalog.
 
 Errors:
   - catalog not a flat {string: string} object
-  - an empty value in an English catalog (ui, data, diagrams): English is becoming the source language
-    (docs/I18N.md), so every interface, data and diagram string must have its English text; other languages
+  - an empty value in an English catalog (ui, data, diagrams): English is the base language when the original
+    source is English (docs/I18N.md; the build still reads the Russian files), so every interface, data and diagram string must have its English text; other languages
     only count empty values as untranslated
   - a translation with different {placeholders}, or different leading/trailing spaces, than its key
   - a translated module: no source_hash, different section set, different diagram/widget directives,
