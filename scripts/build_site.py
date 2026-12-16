@@ -716,7 +716,8 @@ def topic_links(model: dict) -> dict:
     """Authored links between lessons, from the source front matter: {id: {"related": [...], "next": [...],
     "back": [...]}}. "back" are the lessons that list this one in their related or next but are not listed here,
     fewest inbound links first, so a lesson nobody else points to is shown before well-linked ones (plan slot 90:
-    every lesson gets an inbound link; scripts/check_navigation.py checks the built pages)."""
+    every lesson gets an inbound link; scripts/check_navigation.py checks the built pages). The model is built from
+    the Russian source front matter only, so the English and Ukrainian pages show the same links in the same order."""
     key = id(model)
     if key in _TOPIC_LINKS:
         return _TOPIC_LINKS[key]
@@ -761,9 +762,12 @@ def render_related(m: dict, model: dict) -> str:
         if t["back"]:
             shown = t["back"][:BACKLINKS_SHOWN]
             more = len(t["back"]) - len(shown)
-            links = ", ".join(f'<a href="{esc(i)}.html">{esc(mods[i]["title"])}</a>' for i in shown)
-            tail = " " + _("и ещё {n}", n=more) if more > 0 else ""
-            inner += f'<p class="gc-muted related__back">{_("Ссылаются на этот урок:")} {links}{tail}</p>'
+            link = lambda i: f'<a href="{esc(i)}.html">{esc(mods[i]["title"])}</a>'
+            inner += f'<p class="gc-muted related__back">{_("Ссылаются на этот урок:")} {", ".join(link(i) for i in shown)}</p>'
+            if more > 0:
+                rest = ", ".join(link(i) for i in t["back"][BACKLINKS_SHOWN:])
+                inner += (f'<details class="related__more"><summary class="gc-muted">{_("и ещё {n}", n=more)}</summary>'
+                          f'<p class="gc-muted related__back">{rest}</p></details>')
         parts.append(f'<section class="related" aria-label="{_("Смежные модули")}"><p class="gc-label gc-muted">{_("Смежные модули")}</p>{inner}</section>')
     return "".join(parts)
 

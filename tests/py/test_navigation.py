@@ -51,3 +51,17 @@ def test_lesson_page_shows_authored_next_and_backlinks():
         for target in v["related"] + v["next"]:
             back = t[target]
             assert mid in back["related"] + back["next"] + back["back"]
+
+
+def test_long_backlink_lists_keep_every_link_on_the_page():
+    import build_site
+    model = build_site.build_model()
+    t = build_site.topic_links(model)
+    many = [i for i, v in t.items() if len(v["back"]) > build_site.BACKLINKS_SHOWN]
+    if not many:
+        return
+    mid = many[0]
+    html = build_site.render_related(model["modules"][mid], model)
+    assert '<details class="related__more">' in html
+    for b in t[mid]["back"]:
+        assert f'href="{b}.html"' in html
