@@ -1,4 +1,5 @@
 {
+  "source_hash": "f9302f66d60d",
   "module": "px4-companion-jetson",
   "tasks": [
     {
