@@ -44,6 +44,8 @@ ap.add_argument("--truth", nargs=2, type=float, metavar=("LAT", "LON"), help="su
 ap.add_argument("--sitl", action="store_true", help="truth from the SIM messages of a SITL log")
 ap.add_argument("--selftest", action="store_true")
 a = ap.parse_args()
+if not a.selftest and not a.log:
+    ap.error("give a log or --selftest")
 if a.selftest:
     selftest(); raise SystemExit
 from pymavlink import DFReader
@@ -58,6 +60,10 @@ while (m := log.recv_match(type=["GPS", "SIM"])) is not None:
         continue
     pts.append((m.TimeUS, m.Lat, m.Lng))
     worst_hdop, min_sats = max(worst_hdop, m.HDop), min(min_sats, m.NSats)
+if not pts:
+    raise SystemExit("no GPS fixes with Status >= 3 in this log")
+if a.sitl and not sim:
+    raise SystemExit("--sitl needs a SITL log with SIM messages")
 lat0, lon0 = pts[0][1], pts[0][2]
 k = math.cos(math.radians(lat0))
 to_en = lambda la, lo: ((lo - lon0) * M_PER_DEG * k, (la - lat0) * M_PER_DEG)

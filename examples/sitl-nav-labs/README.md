@@ -9,11 +9,11 @@ stops SITL and keeps the run folder (`sitl.log`, `feed.log`, `logs/*.BIN`).
 |---|---|---|---|
 | `ros2-nav` | `oa_dijkstra_lab.py` | `oa.parm` (control: `oa_nofence.parm`) | `OA_TYPE = 2` flies around a 20 × 20 m exclusion square; prints path, max lateral offset, clearance |
 | `per-visual-nav` | `vio_fault_feed.py` | `extnav.parm` | ExternalNav only (`VISION_POSITION_ESTIMATE` from SITL truth); frozen pose, stopped feed, 5 m jump, frozen-pose detector |
-| `est-gnss` | `gnss_prearm.py` | none (extra params on the command line) | which GNSS check blocks arming: satellites, hAcc, `GPS_HDOP_GOOD` |
+| `est-gnss` | `gnss_prearm.py`; `hold_ground.py` (log analysis: `gnss_accuracy.py`, also `--selftest` without SITL) | none (extra params on the command line) | which GNSS check blocks arming: satellites, hAcc, `GPS_HDOP_GOOD`; Copter-4.7.3: CEP, DRMS, 2DRMS, R95 about the mean and against `SIM` truth with a fixed `SIM_GPS1_GLTCH_X/Y` offset |
 | `nav-indoor` | `extnav_feed.py` | `indoor.parm` (`VISO_DELAY_MS` overridden on the command line) | mocap bridge: `VISION_POSITION_ESTIMATE` from SITL truth with `--lag`/`--noise`; arm without GPS (`--no-origin`), square flight, delay sweep, source jump (`--jump 2`, `--jump-reset`), ENU/NED swap (`--swap-xy`) |
 | `nav-rtk` | `rtk_mb_lab.py`, `rtk_mb_lab2.py` | `$ARDUPILOT/Tools/autotest/default_params/copter-gps-for-yaw.parm` | moving-baseline yaw: `GPS2_RAW.yaw` vs EKF yaw, broken baseline (`GPS2_POS_Y`), RELPOSNED off (`SIM_GPS2_HDG 0`), simulated hAcc |
 | `nav-rtk` | `rtk_fixlog.py` (no SITL) | none | fix type vs hAcc, time to fixed, correction age; without arguments it generates the 300 s dataset that is also saved as `rtk_fixlog.csv` |
-| `ap-ekf` | `sensor_err_lab.py` (log analysis: `drift_check.py`) | none (`SIM_MAGn_ORIENT` on the command line) | Copter-4.7.3: accelerometer or gyro bias on both IMUs at a GPS loss in ALT_HOLD, biases learned with GPS first, a compass rotated 45° in LOITER; navigation error against `SIM` truth next to ½·b·t² and g·ω·t³/6 |
+| `ap-ekf` | `sensor_err_lab.py` (log analysis: `drift_check.py`) | none (`SIM_MAGn_ORIENT` on the command line) | Copter-4.7.3: accelerometer or gyro bias on both IMUs at a GPS loss in ALT_HOLD, biases learned with GPS first, a compass rotated 45° in LOITER; navigation error against `SIM` truth next to ½·b·t² and g·ω·t³/6; `drift_check.py --tilt-int` integrates the measured tilt error twice |
 
 Helpers: `oadj.py <log.BIN>` prints the Dijkstra `OADJ` records and OA/fence parameters; `logsum.py <log.BIN>`
 prints `XKF4.SP` (core 0) maxima per 5 s window and the `VISP` count. For `nav-indoor`: `analyze.py <log.BIN>`

@@ -3,7 +3,7 @@ id: est-gnss
 title: "GNSS: how GPS works, errors, RTK"
 level: L2
 readingTime: 50 min
-firmware: ArduPilot 4.7 (checked against 4.7.3; the lab was captured on SITL 4.7.2) · PX4 1.18 (parameters checked against v1.18.0) · u-blox M8/M9/M10/F9
+firmware: ArduPilot 4.7 (checked against 4.7.3; the step 2 runs were captured on SITL 4.7.2, the truth check on Copter-4.7.3) · PX4 1.18 (parameters checked against v1.18.0) · u-blox M8/M9/M10/F9
 status: published
 added: 2026-11-08
 image:
@@ -144,9 +144,9 @@ What this looks like in ArduCopter 4.7.2 SITL (practice step 2): with 5 satellit
 ## practice
 > **Lab card**
 > - **Goal:** solve position from pseudoranges and show how geometry drives DOP, reproduce the GPS pre-arm checks in SITL, measure position scatter at three places and justify the RTK decision
-> - **Equipment and software:** Python 3 with NumPy, ArduCopter 4.7.2 SITL and `examples/sitl-nav-labs/gnss_prearm.py` (pymavlink); for the hardware part, your vehicle with GPS and ArduPilot (`LOG_DISARMED = 1`, `GPS`, `GPA`, `XKF4` logs)
+> - **Equipment and software:** Python 3 with NumPy, ArduCopter 4.7.2 SITL and `examples/sitl-nav-labs/gnss_prearm.py` (pymavlink), Copter-4.7.3 SITL with `gnss_accuracy.py` and `hold_ground.py` for the accuracy metrics; for the hardware part, your vehicle with GPS and ArduPilot (`LOG_DISARMED = 1`, `GPS`, `GPA`, `XKF4` logs)
 > - **Input data:** none; the step 1 script builds the sky model, SITL runs follow the step 2 table (`./run_lab.sh`, README in the folder); the accuracy requirements of your task
-> - **Steps:** 1 is calculation (least squares and DOP for three skies); 2 is SITL (a baseline and five modified runs); 3 is paper work (deciding whether RTK is needed); then comes hardware on the ground without props, 5 minutes each in a field, by a wall and under trees
+> - **Steps:** 1 is calculation (least squares and DOP for three skies); 2 is SITL (a baseline and five modified runs, then one ground run with a fixed GPS offset against `SIM` truth); 3 is paper work (deciding whether RTK is needed); then comes hardware on the ground without props, 5 minutes each in a field, by a wall and under trees
 > - **Expected result:** HDOP and the scatter of 2000 solutions; the six arming table rows; a table of NSats, HDOP, HAcc, SAcc (mean and worst) and median, p95, max scatter for three places, with CEP, DRMS, 2DRMS and R95 about the mean, and against the truth where a surveyed mark or SITL gives one; receiver settings in the passport; the RTK decision
 > - **Pass criteria:** HDOP 0.82 / 3.48 / 3.98 and the scatter matches HDOP·σ within 5 %; all six rows reproduced; in the open field HDOP around 1 or below, at least 12 satellites, one to two meters scatter; next to the wall p95 and max several times higher than in the field; in full in the self-check at the end
 > - **Typical errors:** HDOP 1.53 means PDOP was computed; a wall scatter of 3 m means the noise was not multiplied by the geometry; expecting "GPS numsats" while arming says "AHRS: waiting for home"; confusing the `GPS_HDOP_GOOD` threshold with the EKF3 threshold of 2.5
@@ -297,6 +297,8 @@ ap.add_argument("--truth", nargs=2, type=float, metavar=("LAT", "LON"), help="su
 ap.add_argument("--sitl", action="store_true", help="truth from the SIM messages of a SITL log")
 ap.add_argument("--selftest", action="store_true")
 a = ap.parse_args()
+if not a.selftest and not a.log:
+    ap.error("give a log or --selftest")
 if a.selftest:
     selftest(); raise SystemExit
 from pymavlink import DFReader
@@ -311,6 +313,10 @@ while (m := log.recv_match(type=["GPS", "SIM"])) is not None:
         continue
     pts.append((m.TimeUS, m.Lat, m.Lng))
     worst_hdop, min_sats = max(worst_hdop, m.HDop), min(min_sats, m.NSats)
+if not pts:
+    raise SystemExit("no GPS fixes with Status >= 3 in this log")
+if a.sitl and not sim:
+    raise SystemExit("--sitl needs a SITL log with SIM messages")
 lat0, lon0 = pts[0][1], pts[0][2]
 k = math.cos(math.radians(lat0))
 to_en = lambda la, lo: ((lo - lon0) * M_PER_DEG * k, (la - lat0) * M_PER_DEG)
@@ -328,7 +334,7 @@ elif a.sitl:
     show("against SIM truth", metrics(e - te, n - tn, (0.0, 0.0)))
 ```
 
-Save it as `gnss_accuracy.py` and run it as `python3 gnss_accuracy.py 00000042.BIN`. The first line is the same as before; the second gives the named metrics about the mean; with `--truth LAT LON` or `--sitl` a third line gives the same metrics against a known point, with the bias. `--selftest` needs no log: it runs the metric function on seeded synthetic points. Its output (Python 3.13, NumPy 2.5.3):
+The script is `examples/sitl-nav-labs/gnss_accuracy.py`; run it as `python3 gnss_accuracy.py 00000042.BIN` from that folder. The first line is the same as before; the second gives the named metrics about the mean; with `--truth LAT LON` or `--sitl` a third line gives the same metrics against a known point, with the bias. `--selftest` needs no log: it runs the metric function on seeded synthetic points. Its output (Python 3.13, NumPy 2.5.3):
 
 ```text
 iid, about the mean : CEP 1.18  DRMS 1.42  2DRMS 2.83  R95 2.45  max 4.40 m; bias E +0.00 N +0.00 m
@@ -339,15 +345,15 @@ iid, against truth  : CEP 1.45  DRMS 1.70  2DRMS 3.40  R95 2.89  max 4.80 m; bia
 
 **The named metrics.** All four are radii of horizontal error. CEP (circular error probable) is the radius of a circle centered on the true position that contains 50% of the fixes, and R95 is the radius that contains 95%. DRMS (distance root mean square) is the square root of the mean squared horizontal error, √(σ_E² + σ_N²) for a zero-mean error, and 2DRMS is twice that. APN-029 lists 65% and 95% for these two, but no fixed probability belongs to either: it depends on the shape of the error (below). SEP (spherical error probable) is the 3D counterpart of CEP: a sphere that contains 50% of the fixes. These definitions are from NovAtel's application note APN-029 (Tables 1 and 3) and the National Research Council report of 1995 (Appendix D). The median that the script has always printed is CEP about the mean, and its p95 is R95 about the mean.
 
-**How they relate.** For a circular normal error with σ on each axis the distance from the center follows the Rayleigh distribution, P(r < kσ) = 1 − exp(−k²/2), which gives CEP = 1.1774σ, DRMS = 1.4142σ (63.2% of the fixes), 2DRMS = 2.8284σ (98.2%) and R95 = 2.4477σ; so R95 ≈ 2.08 CEP and 2DRMS ≈ 2.40 CEP (closed form; a seeded Monte Carlo of 2 million points agrees, and the first selftest line shows the same 1.18, 1.42, 2.83, 2.45 for σ = 1 m). When the error ellipse is elongated the ratios change. In the limit of a line DRMS contains 68.3% and 2DRMS 95.4%, and the NRC report gives "approximately 95.5 percent and 98.2 percent" as the range of 2DRMS, "depending on the degree of ellipticity". With the smaller σ at 0.3 of the larger one, our Monte Carlo gives CEP 0.750, R95 1.98 (in units of the larger σ) and 2DRMS containing 96.1%. The NRC approximation CEP ≈ 0.589(σ_N + σ_E) is within 2% of that down to a ratio of 0.3 and 5% low at 0.1. For a spherical 3D error SEP = 1.538σ, against the NRC approximation 0.513(σ_N + σ_E + σ_h) = 1.539σ. Compare like with like: a 2DRMS figure is about 2.4 times a CEP figure for the same receiver, and it is a 95% number only when the error is close to a line.
+**How they relate.** For a circular normal error with σ on each axis the distance from the center follows the Rayleigh distribution, P(r < kσ) = 1 − exp(−k²/2), which gives CEP = 1.1774σ, DRMS = 1.4142σ (63.2% of the fixes), 2DRMS = 2.8284σ (98.2%) and R95 = 2.4477σ; so R95 ≈ 2.08 CEP and 2DRMS ≈ 2.40 CEP (closed form; a seeded Monte Carlo of 2 million points agrees, and the first selftest line shows the same 1.18, 1.42, 2.83, 2.45 for σ = 1 m). When the error ellipse is elongated the ratios change. In the limit of a line DRMS contains 68.3% and 2DRMS 95.4%, and the NRC report gives "approximately 95.5 percent and 98.2 percent" as the range of 2DRMS, "depending on the degree of ellipticity". With the smaller σ at 0.3 of the larger one, our Monte Carlo gives CEP 0.750, R95 1.98 (in units of the larger σ) and 2DRMS containing 96.1%. The NRC approximation CEP ≈ 0.589(σ_N + σ_E) is at most about 2.2% high down to a ratio of 0.3 and 5% low at 0.1. For a spherical 3D error SEP = 1.538σ, against the NRC approximation 0.513(σ_N + σ_E + σ_h) = 1.539σ. Compare like with like: a 2DRMS figure is 2.4 times a CEP figure for a circular error and up to about 3.0 times for an error along a line, and it is a 95% number only when the error is close to a line.
 
-**What "1.5 m CEP" in a datasheet means.** The MAX-M10S data sheet (UBX-20035208, R08) gives 1.5 m CEP in every multi-constellation mode of Table 2, with two footnotes: "GPS is always in combination with SBAS and QZSS" and "CEP, 50%, 24 hours static, –130 dBm, > 6 SVs for each GNSS system". So the figure is for a static antenna over 24 hours at a fixed signal level with more than six satellites of each system, not for a drone in a field. The NEO-M9N Product Summary (UBX-19027207, R07) gives "1.5 m CEP (with SBAS) 2.0 m CEP (without SBAS)" and states no test conditions; the full NEO-M9N data sheet was not checked for this lesson. If that error were circular normal and unbiased (an assumption, not a datasheet statement), 1.5 m CEP would be σ = 1.27 m per axis, R95 = 3.1 m and 2DRMS = 3.6 m: even in datasheet conditions one fix in twenty would be more than 3 m off.
+**What "1.5 m CEP" in a datasheet means.** The MAX-M10S data sheet (UBX-20035208, R08) gives 1.5 m CEP in every multi-constellation mode of Table 2, with two footnotes: "GPS is always in combination with SBAS and QZSS" and "CEP, 50%, 24 hours static, –130 dBm, > 6 SVs for each GNSS system". So the figure is for a static antenna over 24 hours at a fixed signal level with more than six satellites of each system, not for a drone in a field. The NEO-M9N Product Summary (UBX-19027207, R07) gives "1.5 m CEP (with SBAS) 2.0 m CEP (without SBAS)" and states no test conditions; the full NEO-M9N data sheet was not checked for this lesson. If that error were circular normal and unbiased (an assumption, not a datasheet statement), 1.5 m CEP would be σ = 1.27 m per axis, R95 = 3.1 m and 2DRMS = 3.6 m: even in datasheet conditions one fix in twenty would be more than 3.1 m off.
 
 **Precision against accuracy.** The scatter about the mean of the fixes measures precision: how tightly they cluster. Accuracy is the error against the true position. The two differ by the bias, the vector from the true point to the mean of the fixes, and for the mean squared error the split is exact: (DRMS against the truth)² = (DRMS about the mean)² + |bias|² (selftest: 1.42² + 0.94² = 1.70²). A surveyed mark gives the truth on hardware: pass its coordinates, in the same coordinate system that the receiver reports, as `--truth LAT LON`. In SITL the truth is in the `SIM` messages (`--sitl`), the same `SIM.Lat` and `SIM.Lng` that `examples/sitl-nav-labs/analyze.py` reads.
 
-**Why five minutes understate the error.** GNSS errors are correlated in time. In a 2002 University of Calgary M.Sc. thesis, broadcast-orbit errors stayed highly correlated over 50 s (autocorrelation 0.978) and had largely decorrelated after 30 minutes (0.219 across track), and the ionospheric error showed "very little decorrelation" over 50 s (Olynik, sections 5.1.2 and 5.3.2). So a static receiver carries a slowly changing error through five minutes (our inference from those figures): the fixes cluster tightly around a mean that is itself off, and that mean wanders over the next hour. The last two selftest lines show it with an assumed error model (first-order Gauss–Markov with a 600 s correlation time and 1 m per axis, plus 0.3 m white noise; the model is ours, not a measurement): the 24-hour CEP against truth is 1.27 m, while the median five-minute CEP about the window mean is 0.55 m, against 1.23 m against truth for the same windows. The field scatter of "a meter or two" below is precision. To compare a receiver with its datasheet you need a known point and hours of data, which is why u-blox states 24 hours.
+**Why five minutes understate the error.** GNSS errors are correlated in time. In a 2002 University of Calgary M.Sc. thesis, broadcast-orbit errors stayed highly correlated over 50 s (autocorrelation 0.978) and had largely decorrelated after 30 minutes (0.219 across track), and the ionospheric error showed "very little decorrelation" over 50 s (Olynik, sections 5.1.2 and 5.3.2). So a static receiver carries a slowly changing error through five minutes (our inference from those figures): the fixes cluster tightly around a mean that is itself off, and that mean wanders over the next hour. The last two selftest lines show it with an assumed error model (first-order Gauss–Markov with a 600 s correlation time and 1 m per axis, plus 0.3 m white noise; the model is ours, not a measurement): the 24-hour CEP against truth is 1.27 m, while the median five-minute CEP about the window mean is 0.55 m, against 1.23 m against truth for the same windows. The field scatter of "a meter or two" below is precision. To compare a receiver with its datasheet you need a known point and hours of data; the datasheet's own condition is 24 hours static.
 
-**Checking the truth path in SITL (ground only, nothing armed).** Unless jamming is simulated (`SIM_GPS1_JAM`), the SITL GPS has no horizontal noise: `SIM_GPS.cpp` copies latitude and longitude from the simulated vehicle (lines 447–448 and 492–493 at Copter-4.7.3), and `SIM_GPS1_NOISE` only adds a sine wave to the altitude (line 499). So the scatter is zero, and the error you can create is a constant offset: `SIM_GPS1_GLTCH_X` and `SIM_GPS1_GLTCH_Y` add degrees to latitude and longitude (lines 558–560). SITL waits for a MAVLink connection before it starts ("Waiting for connection" in `sitl.log`), and `run_lab.sh` stops it when the client exits; this client keeps the link open for 4 minutes, sends no arm command and reports whether the vehicle was ever armed. Save it as `hold_ground.py` in `examples/sitl-nav-labs`, next to `gnss_accuracy.py`:
+**Checking the truth path in SITL (ground only, nothing armed).** Unless jamming is simulated (`SIM_GPS1_JAM`), the SITL GPS has no horizontal position noise: `SIM_GPS.cpp` copies latitude and longitude from the simulated vehicle (lines 447–448 and 492–493 at Copter-4.7.3), and `SIM_GPS1_NOISE` only adds a sine wave to the altitude (line 499). So the scatter is zero, and the error you can create is a constant offset: `SIM_GPS1_GLTCH_X` and `SIM_GPS1_GLTCH_Y` add degrees to latitude and longitude (lines 558–560). SITL waits for a MAVLink connection before it starts ("Waiting for connection" in `sitl.log`), and `run_lab.sh` stops it when the client exits; this client keeps the link open for 4 minutes, sends no arm command and reports whether the vehicle was ever armed. It is `examples/sitl-nav-labs/hold_ground.py`, next to `gnss_accuracy.py`:
 
 ```python
 """est-gnss: keep ArduCopter SITL on the ground, disarmed, with the MAVLink link open for --secs seconds."""
@@ -366,12 +372,13 @@ print(f"{a.secs} s on the ground, {'ARMED at some point' if armed else 'disarmed
 ```
 
 ```bash
+export ARDUPILOT=~/ardupilot          # checkout at Copter-4.7.3 with build/sitl/bin/arducopter
 cd examples/sitl-nav-labs
 ./run_lab.sh f1_bias - "LOG_DISARMED 1,SIM_GPS1_GLTCH_X 0.00001,SIM_GPS1_GLTCH_Y 0.00001" hold_ground.py
 python3 gnss_accuracy.py sitl-run/f1_bias/logs/00000001.BIN --sitl
 ```
 
-Output (ArduCopter Copter-4.7.3 SITL):
+Output (ArduCopter SITL, Copter-4.7.3):
 
 ```text
 240 s on the ground, disarmed throughout
@@ -404,7 +411,7 @@ The accuracy-metric part is done when `--selftest` prints the four lines above; 
 | Arming with 5 satellites | refused, "AHRS: waiting for home" | you expected "GPS numsats": that EKF3 text does not reach the arming message, which names the consequence |
 | `GPS_HDOP_GOOD 110` | "Arm: High GPS HDOP" at HDOP 1.21 | confused with the EKF3 threshold 2.5: the EKF accepted GPS, the refusal comes from Copter |
 | 1.5 m CEP as 2DRMS | about 3.6 m for a circular error (2.40 × CEP) | 3.0 m: 2DRMS taken as 2 × CEP; 2DRMS is twice DRMS, and DRMS is 1.2 × CEP |
-| Field CEP of 0.8 m against the datasheet's 1.5 m | not comparable: five minutes about the mean is precision, the datasheet is 24 hours against truth | "better than the datasheet": correlated errors hide the bias in a short static log |
+| Field CEP of 0.8 m against the datasheet's 1.5 m | not comparable: five minutes about the mean is precision; the datasheet figure is a 24-hour static CEP, and its error against a known point is what you would compare | "better than the datasheet": correlated errors hide the bias in a short static log |
 | SITL run with `SIM_GPS1_GLTCH_X/Y 0.00001` | 0.00 m about the mean, 1.44 m against `SIM` truth | no truth line, so "0.00 m, the GPS is perfect": `--sitl` left out, and only the scatter about the mean was printed |
 
 ## diagnostics
