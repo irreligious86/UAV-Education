@@ -2335,6 +2335,21 @@
       "term": "Test ratio (EKF2)",
       "def": "Отношение отфильтрованной инновации датчика к её воротам в EKF2: больше 1 — измерения этого датчика фильтр отбрасывает.",
       "module": "px4-logs"
+    },
+    {
+      "term": "Причина дизарма (disarm reason, INAV)",
+      "def": "Число в последней строке лога INAV «End of log (disarm reason:N)»: 4 — переключателем, 6 — failsafe, 8 — INAV сам обнаружил посадку. Читается командой grep -a без декодера.",
+      "module": "inav-blackbox"
+    },
+    {
+      "term": "activeFlightModeFlags (INAV)",
+      "def": "Поле медленного кадра Blackbox INAV с режимами, которые реально активны. В отличие от flightModeFlags (переключатели) показывает RTH и посадку, включённые failsafe, а не пилотом.",
+      "module": "inav-blackbox"
+    },
+    {
+      "term": "navEPH (INAV)",
+      "def": "Оценка горизонтальной точности позиции навигации INAV в сантиметрах; больше inav_max_eph_epv (по умолчанию 1000 см) — позиция считается недостоверной.",
+      "module": "inav-blackbox"
     }
   ]
 }

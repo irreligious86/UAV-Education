@@ -3009,5 +3009,21 @@
  "Провал записи (dropout)": "Logging dropout",
  "Пауза в записи лога: буфер логгера переполнился, обычно из-за медленной SD-карты. В ULog отмечается отдельным сообщением с длительностью потерянного отрезка.": "A pause in log writing: the logger buffer overflowed, usually because of a slow SD card. In a ULog it is marked by a separate message with the duration of the lost stretch.",
  "Test ratio (EKF2)": "Test ratio (EKF2)",
- "Отношение отфильтрованной инновации датчика к её воротам в EKF2: больше 1 — измерения этого датчика фильтр отбрасывает.": "The ratio of a sensor's filtered innovation to its gate in EKF2: above 1, the filter rejects that sensor's measurements."
+ "Отношение отфильтрованной инновации датчика к её воротам в EKF2: больше 1 — измерения этого датчика фильтр отбрасывает.": "The ratio of a sensor's filtered innovation to its gate in EKF2: above 1, the filter rejects that sensor's measurements.",
+ "Логи INAV: Blackbox, разбор навигации и failsafe, свой скрипт на CSV": "INAV logs: Blackbox, navigation and failsafe analysis, your own CSV script",
+ "настроить запись Blackbox в INAV и достать причину дизарма без декодера": "set up Blackbox logging in INAV and get the disarm reason without a decoder",
+ "отличить RTH по failsafe от RTH переключателем и восстановить по логу цепочку failsafe по времени": "tell RTH by failsafe from RTH by switch and rebuild the failsafe chain in time from the log",
+ "проверить по логу вибрации, моторы, питание, GPS, navEPH и доверие оценщика к позиции скриптом по CSV": "check vibration, motors, power, GPS, navEPH and the estimator's trust in the position with a CSV script",
+ "Разбор лога INAV: синтетический CSV с дефектами, лог и failsafe на столе, реальный полёт": "INAV log analysis: a synthetic CSV with defects, a log and a failsafe on the bench, a real flight",
+ "Скрипт по CSV находит все заложенные дефекты; на логе с дефектами код 1, на чистом — 0": "The CSV script finds every planted defect; exit code 1 on the log with defects, 0 on the clean one",
+ "Причина дизарма найдена grep -a по строке End of log и объяснена по таблице INAV": "The disarm reason is found with grep -a on the End of log line and explained with the INAV table",
+ "RTH по failsafe отличён от RTH переключателем по activeFlightModeFlags и flightModeFlags": "RTH by failsafe is told from RTH by switch with activeFlightModeFlags and flightModeFlags",
+ "В логе со стола найдены потеря сигнала, смена фазы failsafe и задержка между ними": "In the bench log, the signal loss, the failsafe phase change and the delay between them are found",
+ "Разбор на 5 строк с полем, временем и числом сохранён рядом с логом": "A 5-line analysis with a field, a time and a number is saved next to the log",
+ "Причина дизарма (disarm reason, INAV)": "Disarm reason (INAV)",
+ "Число в последней строке лога INAV «End of log (disarm reason:N)»: 4 — переключателем, 6 — failsafe, 8 — INAV сам обнаружил посадку. Читается командой grep -a без декодера.": "The number in the last line of an INAV log, “End of log (disarm reason:N)”: 4 means by switch, 6 failsafe, 8 INAV detected the landing itself. It is read with grep -a, without a decoder.",
+ "activeFlightModeFlags (INAV)": "activeFlightModeFlags (INAV)",
+ "Поле медленного кадра Blackbox INAV с режимами, которые реально активны. В отличие от flightModeFlags (переключатели) показывает RTH и посадку, включённые failsafe, а не пилотом.": "A slow-frame field of the INAV Blackbox with the modes that are really active. Unlike flightModeFlags (the switches), it shows RTH and landing started by failsafe rather than by the pilot.",
+ "navEPH (INAV)": "navEPH (INAV)",
+ "Оценка горизонтальной точности позиции навигации INAV в сантиметрах; больше inav_max_eph_epv (по умолчанию 1000 см) — позиция считается недостоверной.": "INAV navigation's estimate of horizontal position accuracy in centimetres; above inav_max_eph_epv (1000 cm by default) the position is treated as untrusted."
 }

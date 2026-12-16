@@ -1068,6 +1068,25 @@
           ],
           "sourceFile": "content/inav/inav-led-pinio-beeper.md",
           "type": "article"
+        },
+        {
+          "id": "inav-blackbox",
+          "title": "Логи INAV: Blackbox, разбор навигации и failsafe, свой скрипт на CSV",
+          "level": "L3",
+          "order": 17,
+          "readingTime": "40 мин",
+          "firmware": "INAV 9.1 (сверено с 9.1.0)",
+          "status": "published",
+          "tags": [
+            "INAV",
+            "Blackbox",
+            "логи",
+            "навигация",
+            "failsafe",
+            "диагностика"
+          ],
+          "sourceFile": "content/inav/inav-blackbox.md",
+          "type": "article"
         }
       ]
     },

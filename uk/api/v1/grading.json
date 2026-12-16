@@ -1316,6 +1316,12 @@
       "lab": 4
     },
     {
+      "id": "inav-blackbox",
+      "quiz": true,
+      "tasks": 0,
+      "lab": 5
+    },
+    {
       "id": "inav-cli-backup",
       "quiz": true,
       "tasks": 5,

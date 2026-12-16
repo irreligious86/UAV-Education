@@ -146,6 +146,7 @@
             "inav-sensors-extra",
             "inav-cli-backup",
             "inav-mc-tuning",
+            "inav-blackbox",
             "inav-setup-wing",
             "inav-osd-hd",
             "inav-adjustments",
@@ -4973,6 +4974,33 @@
             ]
           },
           "url": "m/inav-mc-tuning.html"
+        },
+        {
+          "id": "inav-blackbox",
+          "title": "INAV logs: Blackbox, navigation and failsafe analysis, your own CSV script",
+          "level": "L3",
+          "hours": 3,
+          "status": "published",
+          "prerequisites": [
+            "inav-setup-scratch",
+            "inav-gps"
+          ],
+          "objectives": [
+            "set up Blackbox logging in INAV and get the disarm reason without a decoder",
+            "tell RTH by failsafe from RTH by switch and rebuild the failsafe chain in time from the log",
+            "check vibration, motors, power, GPS, navEPH and the estimator's trust in the position with a CSV script"
+          ],
+          "lab": {
+            "title": "INAV log analysis: a synthetic CSV with defects, a log and a failsafe on the bench, a real flight",
+            "criteria": [
+              "The CSV script finds every planted defect; exit code 1 on the log with defects, 0 on the clean one",
+              "The disarm reason is found with grep -a on the End of log line and explained with the INAV table",
+              "RTH by failsafe is told from RTH by switch with activeFlightModeFlags and flightModeFlags",
+              "In the bench log, the signal loss, the failsafe phase change and the delay between them are found",
+              "A 5-line analysis with a field, a time and a number is saved next to the log"
+            ]
+          },
+          "url": "m/inav-blackbox.html"
         },
         {
           "id": "inav-cli-backup",

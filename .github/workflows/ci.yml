@@ -100,6 +100,9 @@ jobs:
           pip install --quiet pyulog
           python -m pytest -q -p no:cacheprovider examples/px4-log-report/tests
 
+      - name: INAV Blackbox CSV report (synthetic decoder CSV)
+        run: python -m pytest -q -p no:cacheprovider examples/inav-blackbox-report/tests
+
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
