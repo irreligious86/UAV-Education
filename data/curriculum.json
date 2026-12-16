@@ -2891,6 +2891,29 @@
       },
       "modules": [
         {
+          "id": "ap-quick-firmware",
+          "title": "ArduPilot коротко: прошивка и первое подключение",
+          "level": "L1",
+          "hours": 1,
+          "prerequisites": [],
+          "objectives": [
+            "определить загрузчик платы и выбрать файл и способ прошивки",
+            "подключиться к Mission Planner и проверить прошивку по HUD"
+          ],
+          "lab": {
+            "title": "Прошивка и первое подключение",
+            "criteria": [
+              "Путь прошивки совпадает с загрузчиком платы",
+              "Версия и тип аппарата записаны, горизонт на HUD следует за платой",
+              "Файл параметров по умолчанию сохранён до изменений"
+            ]
+          },
+          "stacks": [
+            "ardupilot"
+          ],
+          "article": "ap-quick-firmware"
+        },
+        {
           "id": "ap-intro",
           "title": "Введение в ArduPilot",
           "level": "L2",
@@ -6574,6 +6597,7 @@
         {
           "title": "Настройка с нуля",
           "modules": [
+            "ap-quick-firmware",
             "ap-setup-scratch",
             "ap-osd-video",
             "ap-outputs",

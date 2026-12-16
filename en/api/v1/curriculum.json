@@ -204,6 +204,7 @@
         {
           "title": "Setup from scratch",
           "modules": [
+            "ap-quick-firmware",
             "ap-setup-scratch",
             "ap-osd-video",
             "ap-outputs",
@@ -3128,6 +3129,27 @@
         ]
       },
       "modules": [
+        {
+          "id": "ap-quick-firmware",
+          "title": "ArduPilot in brief: flashing and first connection to Mission Planner",
+          "level": "L1",
+          "hours": 1,
+          "status": "published",
+          "prerequisites": [],
+          "objectives": [
+            "identify the board's bootloader and choose the file and the flashing method",
+            "connect to Mission Planner and check the firmware on the HUD"
+          ],
+          "lab": {
+            "title": "Flashing and first connection",
+            "criteria": [
+              "The flashing path matches the board's bootloader",
+              "Version and vehicle type written down, the HUD horizon follows the board",
+              "The default parameter file saved before any change"
+            ]
+          },
+          "url": "m/ap-quick-firmware.html"
+        },
         {
           "id": "ap-intro",
           "title": "Introduction to ArduPilot",

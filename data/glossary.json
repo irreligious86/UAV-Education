@@ -1032,6 +1032,11 @@
       "module": "ap-setup-scratch"
     },
     {
+      "term": "DFU (режим прошивки STM32)",
+      "def": "Режим, в котором микросхема STM32 принимает прошивку по USB встроенным в ПЗУ загрузчиком: плату включают с зажатой кнопкой BOOT, и она видна как STM32 BOOTLOADER. Через DFU один раз ставят ArduPilot на плату с Betaflight или INAV файлом _with_bl.hex.",
+      "module": "ap-quick-firmware"
+    },
+    {
       "term": "MOT_SPIN_ARM / MOT_SPIN_MIN",
       "def": "Доли выхода на моторы в ArduCopter: SPIN_ARM — обороты сразу после арма, SPIN_MIN — нижняя граница управляемой тяги (не меньше SPIN_ARM + 0.03). Подбираются по порогу трогания в Motor Test.",
       "module": "ap-setup-scratch"

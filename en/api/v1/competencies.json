@@ -295,6 +295,7 @@
    "title": "ArduPilot: setup and fault tolerance",
    "can": "Sets up ArduPilot in Mission Planner: outputs, sensors, modes, failsafe and geofence",
    "modules": [
+    "ap-quick-firmware",
     "ap-intro",
     "ap-setup-scratch",
     "ap-outputs",
