@@ -21,7 +21,13 @@ with the slot number and commit; standing notes stay in "Standing".
 - 2026-12-04 (Alex): the midnight audit is also sent to Alex by email (irreligious86@gmail.com, Gmail connector): a short summary in Russian with the link to the day's report in the repository. Nothing else is ever mailed without a new request.
 - 2026-12-08 (Alex): images are made every hour, not only while his desktop is linked: **each hourly run, besides the top row of the queue, styles one lesson with a hero image** (one lesson per hour). Images are rendered in the container (`tools/img/render3d/`, `docs/GRAPHIC-STYLE-PLAN.md` § "Hourly image"), next lesson from that section's order; each image goes to Alex with a link for approval. (superseded 11 Dec: 6-hour cadence; since 12 Dec images are drawn on Alex's local GPU and skipped when his PC is offline)
 
+- 2026-12-16 (Alex): **versioning after readiness** — lessons carry versions; a grade stays tied to the version passed; minor fixes leave progress alone; a major addition gets an "updated" badge and a delta quiz on the new material only; reference articles never affect grades. «пока еще вносим плановые правки, а вот с момента полной готовности начнём уже работать по этой схеме»: it starts at the ready tag (`docs/AUDIT-2026-12-16.md` §5, stage 8).
+
 ## Done
+
+- 2026-12-16 (Alex): detailed audit and a plan to finish development, with the two change streams after readiness — done in `docs/AUDIT-2026-12-16.md` (PR #21); «Утверждаю» 16 Dec 09:28 UTC, the stages of §6 order the queue. «Мержи» 09:42 UTC: #17–#21 merged.
+- 2026-12-16 (Alex): logs across the four firmwares, tools and methods — done as P9: `px4-logs`, `inav-blackbox`, `diag-logs` with quizzes and task banks.
+- 2026-12-16 (Alex): short beginner articles from ardupilot.org — P10: `ap-quick-firmware`, `ap-quick-calib`, `ap-quick-prearm` merged 16 Dec (PRs #17 → #19 → #20).
 
 - 2026-12-11 09:19 UTC (Alex): **cadence: one step of the plan every 3 hours** (send_later «UAV plan: step», each step arms the next at +3 h), **and every step makes one stylised render for a lesson that has none yet** — the hourly-image pause of 10 Dec ends. The hourly chain is retired. Ukrainian stays first in the queue; between steps the running translation and check batches continue. — **superseded 11 Dec 17:35 UTC** by the 6-hour cadence (note in Standing); the render per step moved to Alex's local GPU on 12 Dec; Ukrainian first is done (13 Dec).
 
