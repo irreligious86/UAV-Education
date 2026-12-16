@@ -84,6 +84,42 @@ Ratings mean nothing until the scale has anchors. The course scale (a course gui
 
 RPN = S·O·D has three known defects. First, the product of three numbers from 1–10 takes only 120 distinct values out of 1000 possible. Second, a single value hides different risks: RPN 72 comes from 24 different triples, from "S 9, O 4, D 2" to "S 2, O 4, D 9" (both counts are computed by the practice script). Third, high severity drowns when detection is good: a battery strap failure with S 10, O 2, D 3 gives RPN 60 and ends up at the bottom of the list. Hence the course rule: rows with S ≥ 9 are reviewed and closed with a mitigation regardless of RPN, and RPN sorts the rest. Industry took the next step: the AIAG & VDA FMEA Handbook (2019) replaced RPN with Action Priority tables (AP: high, medium, low) and introduced a seven-step approach. For a solo developer the S ≥ 9 rule plus recalculating RPN after the mitigations is enough.
 
+### Fault tree analysis: from one top event down
+An FMEA walks the parts one by one and asks what each failure does: it is an inductive, bottom-up method, and it looks at single faults, not at combinations of them. Fault tree analysis (FTA) goes the other way. It starts from one undesired state of the system, the **top event**, and works down to the combinations of events that are necessary and sufficient to cause it (NASA Fault Tree Handbook, §1.1–1.2 and §2.3–2.4; NUREG-0492, chapter I). That answers a question the FMEA table leaves open: row `F-07` has the effect "uncontrolled flight" and row `F-14` has S 9, but the table does not say that `F-07` needs a second failure (the failsafe not acting) and that `F-14` needs one only if a backup supply is fitted. A fault tree is a qualitative model that can also be evaluated with numbers, and it models the causes of its own top event, not every possible failure of the vehicle (same handbook, §1.2). The method is standardized in IEC 61025, which also gives its rules and symbols.
+
+Five elements are enough for every tree in this course (NUREG-0492, chapter IV):
+
+| Element | Meaning |
+|---|---|
+| Intermediate event (rectangle) | an event developed further by a gate below it; in this course the top event is drawn the same way |
+| Basic event (circle) | a fault that needs no further development: the bottom of the tree |
+| House event (house shape; NUREG-0492 calls it an external event) | an event that is normally expected to occur; here it describes a configuration, such as "no backup 5 V fitted", and is set on or off, as SAPHIRE sets house events TRUE or FALSE (NUREG/CR-5964, §5.7) |
+| OR gate | the output occurs if one or more of the inputs occur |
+| AND gate | the output occurs only if all the inputs occur |
+
+The same chapter also defines the diamond (an undeveloped event, a fault not developed further), the ellipse (a conditioning event, a condition that applies to a gate), the INHIBIT gate (an input causes the output only when a qualifying condition is met), the EXCLUSIVE OR gate (the output occurs only if exactly one input occurs), the PRIORITY AND gate (the output occurs only if all inputs occur in a specified order) and the transfer triangles. The trees in this module do not need them.
+
+Building the tree follows the eight steps of the NASA handbook (§3.1): objective, top event, scope, resolution, ground rules, construction, evaluation, interpretation. Three of them decide whether the tree is useful. The top event is defined by the criteria of its occurrence (§3.4); here "loss of controlled flight" means that neither the pilot nor a failsafe mode controls the vehicle's path any more, from arming to disarming (a course definition). The resolution is the level of detail where the best failure data are available (§3.1, step 4); for a solo project that is the level of the FMEA rows, so every basic event is an FMEA row with the same ID (a course guideline). Construction goes down one level at a time. Under each event, write the necessary and sufficient immediate events that cause it (§3.2) and choose the gate: OR when any one of them is enough, AND when all of them are needed. The tree for this module's FMEA (a quad; the six gates are the `TREE` dictionary in block 5 of the step 4 script):
+
+| Gate | Type | Inputs | Meaning |
+|---|---|---|---|
+| `TOP` | OR | `G-RC`, `G-5V`, `F-11`, `F-15` | loss of controlled flight |
+| `G-RC` | AND | `F-07`, `G-FS` | the RC link is lost and the failsafe does not act |
+| `G-FS` | OR | `F-12`, `F-16` | an update renamed the failsafe parameters, or the RC failsafe was never set up |
+| `G-5V` | OR | `G-BEC`, `CC-1` | the FC and the receiver lose 5 V |
+| `G-BEC` | AND | `F-14`, `G-BKP` | the main BEC fails and there is no working backup |
+| `G-BKP` | OR | `F-17`, `NO-BKP` | the backup BEC (ORed to the FC and the receiver, as in `el-redundancy`) fails, or no backup is fitted (house event) |
+
+`F-11` goes straight into the top gate because this tree is for a quad: there a motor phase that opens ends controlled flight (`el-redundancy`, "What each layout survives"). An X8 needs a tree of its own: whether one open phase ends controlled flight there depends on the thrust margin, so the FMEA effect "yaw departure (X8)" has to be checked against the X8's own failure table. Three basic events have no FMEA row: `F-16` (the RC failsafe never set up, an error during preparation), `F-17` (the backup BEC fails) and `CC-1` (an open contact in the one connector through which both BECs, after the ORing, feed the FC and the receiver). Building the tree found them, and that is the first payoff of running both analyses: give each of them an FMEA row.
+
+A **minimal cut set** is the smallest combination of basic events that causes the top event; the NASA handbook also calls it a minimal failure set (§1.3). Its **order** is the number of events in it, and cut sets are sorted by order (§3.1, step 7). An order-one cut set is a single failure that alone causes the top event (§1.3): a single point of failure. For the same top event and the same blocks, the failure table of `el-redundancy` should give the same list; a block that is on one list and not on the other is a gap in one of them. An order-two cut set needs two failures together, which is what redundancy buys. The sets are found from the top down with MOCUS (NUREG/CR-0670, §1.6.1): write the top gate as one row and replace each gate by its inputs, where an OR gate adds rows and an AND gate adds events to a row, until only basic events are left; then discard every row that contains another row, because it is not minimal (the absorption law, A + A·B = A). In the script a house event that is on drops out of its rows and one that is off removes them. With the backup fitted the tree above has three order-one sets (`CC-1`, `F-11`, `F-15`) and three order-two sets (`F-07+F-12`, `F-07+F-16`, `F-14+F-17`); without the backup, `F-14` becomes order one and absorbs `F-14+F-17`.
+
+With a probability for each basic event, the tree gives P(TOP). For independent events two rules do all the work: the probability of an AND is the product of the input probabilities (NUREG/CR-5964, eq. 4-8), and the probability of an OR follows the union formula (eq. 4-6), which for two events reads P(A) + P(B) − P(A)·P(B), the same as 1 − (1 − P(A))·(1 − P(B)). The usual shortcut, often called the rare-event approximation (the title of NUREG/CR-5964, §6.2.1), takes P(TOP) as the sum of the probabilities of the minimal cut sets (NASA handbook, §1.3; NRC Module F, slide F-24). The sum is a safe estimate under two conditions: the basic events are independent, and each cut-set probability is computed correctly, which the product of its event probabilities does only for independent events. Then the sum is never below the exact value, because a sum of probabilities is never smaller than the probability of their union (Boole's inequality), and the excess is made only of the cases in which two or more cut sets occur together, which stay rare while the cut sets themselves are rare. A common cause breaks the first condition, which is the next paragraph. The exact value comes from the same union formula applied to the cut sets (inclusion–exclusion): add the probability of every cut set, subtract that of every pair of sets occurring together, add that of every triple, and so on; the probability that a group of sets occurs together is the product of the probabilities of all the events in it, each counted once, so `F-07`, which is in both `F-07+F-12` and `F-07+F-16`, enters their pair only once. Block 5 of the script does this for six cut sets, 63 terms. The number of terms doubles with every set, so above 16 cut sets the script prints the sum only and says that it skipped the exact value. The assumptions are stated with the result: the basic events are independent (as the NRC's SAPHIRE manual assumes for basic events, NUREG/CR-5964, §3.2), every probability is per flight, and the numbers in the script are illustrative, not data. With the backup fitted the sum gives 1.3310e-03 per flight and the exact value is 1.3306e-03.
+
+**Common cause** is the trap that breaks an AND gate. `G-BEC` promises 1e-3 × 1e-3 = 1e-6, but only if the two BECs fail independently. If both feed the FC and the receiver through one connector, one bad contact cuts both at once, and that is an order-one cut set (`CC-1`, 2.0e-04 in the script), two hundred times as likely as the redundant pair. The NASA handbook warns that a minimal cut set of events with identical characteristics indicates a susceptibility to common cause that can negate a redundancy (§1.3); `F-14+F-17` is two identical BECs, so look for everything they share: the connector, the harness, the input bus, the heat, the production batch. Model the shared cause as a basic event of its own, as SAPHIRE does with common cause events (NUREG/CR-5964, §3.2), under an OR gate above the AND gate, not as one more input of the AND gate: an AND input would demand the shared fault and both BEC faults together. ORing the shared event into each input of the AND gate instead is also correct, because (A + C)·(B + C) reduces to A·B + C, the same order-one set. Then remove it from the vehicle where you can: separate connectors and separate paths turn `CC-1` back into two independent events. For every AND gate, ask which single thing would make all its inputs fail at once (a course guideline).
+
+Read the result together with the FMEA. With the backup fitted, the three order-one sets give 1.3e-03 of the 1.331e-03, and the whole RC branch adds 3.0e-05. Without the backup, `F-14` moves to order one and the exact P(TOP) rises to 2.3283e-03, 1.75 times as high. A backup that feeds only the receiver counts as no backup in this tree: the FC still loses 5 V, so `F-14` stays order one; that is why the BEC row of the worked example in the practice section gives the backup to the FC and the receiver. The row with the highest RPN, `F-12` (216), sits in an order-two set, because it causes harm only together with a link loss; the FMEA puts it first because it is hard to detect. The largest order-one contributor, `F-11`, has S 8, below the S ≥ 9 rule, yet alone it ends controlled flight. Both tools are right: the FMEA orders the rows for action, and the tree shows which single events and which combinations reach the top event. The course rule that combines them (a course guideline): every order-one cut set, whatever its S, gets an FMEA row and is closed either with a mitigation that adds redundancy (turning it into an order-two set, checked for a common cause) or lowers its probability, or with an explicit acceptance that gives the reason and says how the probability is kept low, as for a motor of a quad; rows with S ≥ 9 are still reviewed regardless of RPN; and every basic event of the tree has an FMEA row.
+
 ### ADR: a decision you can reread
 An Architecture Decision Record is a short file for each irreversible decision. Template:
 ```
@@ -151,18 +187,18 @@ Request → impact assessment on the requirements/FMEA → change in a branch �
 ### Place in the system
 
 - **Receives:** the "requirements → architecture → tests → documentation" cycle (`eng-method-101`); the list of failsafes as FMEA rows (`ap-safety-fs`); the power and link budgets (`el-power-design`, `rf-link-budget`).
-- **Provides:** requirements with a number and a criterion, to vehicle sizing (`des-sizing`); FMEA mitigations, to invariants and regression in CI (`eng-ci-configs`); redundancy decisions (`el-redundancy`).
+- **Provides:** requirements with a number and a criterion, to vehicle sizing (`des-sizing`); FMEA mitigations, to invariants and regression in CI (`eng-ci-configs`); redundancy decisions and the order-one cut sets of the fault tree, which are the list of single points of failure (`el-redundancy`).
 - **If you get this wrong:** a requirement without a number ("it flew a long time") → the battery and motors are picked at random, and the short endurance shows up in the field; recalculation is in `des-sizing`. An interface without a row in the table (payload power, levels, protocol) → during integration a BEC gets overloaded or a port burns out (`el-peripherals`).
 
 ## practice
 > **Lab card**
 > - **Goal:** build a traceable package for your vehicle: requirements with verification methods, architecture with ADRs, an FMEA with mitigations, a test plan with a matrix, checked by a script and a handover test
 > - **Equipment and software:** paper or an editor, Python 3 for `trace_lab.py`; no hardware needed
-> - **Input data:** your own vehicle; the module's worked example (`R-SAF-01`, `T-12`, an FMEA with RPN 216/168/162/72) and the script's built-in CSV blocks are in the text
-> - **Steps:** 1–3 are paper (20–40 requirements, architecture and 3 ADRs, an FMEA of 15+ rows and a test plan); 4 is the `trace_lab.py` script on the built-in data, then on your tables; 5 is the package and handover after a week
-> - **Expected result:** requirements with an ID, a number, an I/A/D/T method and a test; a traceability matrix; an FMEA with the recomputed RPN of the top three risks; the script output; README, CHANGELOG and the questions from a reading a week later
-> - **Pass criteria:** ≥ 5 safety requirements; on the built-in data, `holes: 4`, exit code 1, FMEA 216 → 168 → 162 → 72 → 60, and block 4 gives 120 values and 24 triples; on your tables, `holes: 0` and code 0; the full list is in the self-check at the end
-> - **Typical errors:** a requirement without a number, so the test is “by feel”; the script gives `holes: 3` because test `T-40` with an empty result was counted as passed; a serious failure “lost” at the bottom of the FMEA because of sorting by RPN only, without the S ≥ 9 rule
+> - **Input data:** your own vehicle; the module's worked example (`R-SAF-01`, `T-12`, an FMEA with RPN 216/168/162/72), the fault tree for "loss of controlled flight" on the same FMEA IDs, and the script's built-in CSV blocks and `TREE` dictionary are in the text
+> - **Steps:** 1–3 are paper (20–40 requirements, architecture and 3 ADRs, an FMEA of 15+ rows, a fault tree for one top event and a test plan); 4 is the `trace_lab.py` script on the built-in data, then on your tables; 5 is the package and handover after a week
+> - **Expected result:** requirements with an ID, a number, an I/A/D/T method and a test; a traceability matrix; an FMEA with the recomputed RPN of the top three risks; a fault tree with its minimal cut sets sorted by order; the script output; README, CHANGELOG and the questions from a reading a week later
+> - **Pass criteria:** ≥ 5 safety requirements; on the built-in data, `holes: 4`, exit code 1, FMEA 216 → 168 → 162 → 72 → 60, block 4 gives 120 values and 24 triples, and block 5 gives the order-one cut sets `CC-1`, `F-11`, `F-15` (and `F-14` without the backup 5 V) with an exact P(TOP) of 1.3306e-03 and 2.3283e-03; on your tables, `holes: 0` and code 0; the full list is in the self-check at the end
+> - **Typical errors:** a requirement without a number, so the test is “by feel”; the script gives `holes: 3` because test `T-40` with an empty result was counted as passed; a serious failure “lost” at the bottom of the FMEA because of sorting by RPN only, without the S ≥ 9 rule; two BECs under an AND gate with no common-cause event above it, so a shared connector never shows as an order-one cut set
 > - **Safety:** no hardware, so no physical risk; the example field test `T-12` only after the bench stage with props off, at 20 m with an observer, nobody within 15 m (30 m for 7″ and larger); take control if RTL has not started in 2 s
 
 ### Step 1. Requirements
@@ -172,17 +208,18 @@ Request → impact assessment on the requirements/FMEA → change in a branch �
 The block diagram, the interface table, the mass/power/link budgets, 3 ADRs using the template above (for example: Li-Ion vs LiPo; ELRS 900 vs 2.4; a Pi vs a Jetson companion).
 
 ### Step 3. FMEA and test plan
-A system FMEA (≥ 15 rows) in the format of the worked example: S/O/D/RPN, mitigation, a link to the requirement and the test; close the three risks with the highest RPN first and show how their O or D changed. The test plan by stages; the traceability matrix.
+A system FMEA (≥ 15 rows) in the format of the worked example: S/O/D/RPN, mitigation, a link to the requirement and the test; close the three risks with the highest RPN first and show how their O or D changed. Then draw one fault tree for the top event "loss of controlled flight" on the rows of your FMEA, as in the section "Fault tree analysis": list its minimal cut sets by order, check every AND gate for a common cause, give every basic event without an FMEA row a row, and close every order-one cut set with a mitigation or an explicit acceptance. The test plan by stages; the traceability matrix.
 
 ### Step 4. A script: requirements linter, matrix and FMEA ranking
-Checking the matrix by eye across 30 requirements is tedious and unreliable. The script below does it in a second and exits with code 1 if there is a hole, which means you can put it in CI. The data inside are the rows of the module's worked example (R-SAF-01, R-PWR-01, an FMEA with RPN 216/168/162/72) plus three deliberate mistakes: a vague requirement, a requirement without a test, and a test without a requirement. You only need Python 3. Save it as `trace_lab.py`, run `python3 trace_lab.py; echo $?`, then replace the three CSV blocks with your own tables (or read them from files in the repo).
+Checking the matrix by eye across 30 requirements is tedious and unreliable. The script below does it in a second and exits with code 1 if there is a hole, which means you can put it in CI. The data inside are the rows of the module's worked example (R-SAF-01, R-PWR-01, an FMEA with RPN 216/168/162/72) plus three deliberate mistakes: a vague requirement, a requirement without a test, and a test without a requirement. Block 5 holds the fault tree of the section "Fault tree analysis" on the same FMEA IDs, with illustrative probabilities per flight. You only need Python 3. Save it as `trace_lab.py`, run `python3 trace_lab.py; echo $?`, then replace the three CSV blocks, the `TREE` dictionary and the `P` probabilities with your own tables (or read them from files in the repo).
 
 ```python
 #!/usr/bin/env python3
 """Traceability and FMEA checker for module eng-systems (stdlib only).
 
 Keep requirements, tests, results and FMEA as CSV files in the project repo; this script is the
-self-check: it lints requirement wording, finds holes in the trace matrix and ranks FMEA rows.
+self-check: it lints requirement wording, finds holes in the trace matrix, ranks FMEA rows and
+finds the minimal cut sets of a small fault tree built on the same FMEA IDs.
 Exit code 1 when a hole is found, so the same script can run in CI (module eng-ci-configs).
 Run: python3 trace_lab.py
 """
@@ -268,6 +305,77 @@ distinct = {s * o * d for s in range(1, 11) for o in range(1, 11) for d in range
 print(f"4) RPN takes {len(distinct)} distinct values out of 1..1000; RPN 72 arises from "
       f"{sum(1 for s in range(1, 11) for o in range(1, 11) for d in range(1, 11) if s * o * d == 72)} (S,O,D) triples")
 
+# 5) A fault tree that shares the FMEA IDs (section "Fault tree analysis"). Gate -> (AND|OR, inputs);
+# an input that is not a gate is a basic event; NO-BKP is a house event, switched on or off per case.
+TREE = {
+    "TOP": ("OR", ["G-RC", "G-5V", "F-11", "F-15"]),   # loss of controlled flight
+    "G-RC": ("AND", ["F-07", "G-FS"]),                 # RC link lost AND the failsafe does not act
+    "G-FS": ("OR", ["F-12", "F-16"]),                  # parameters renamed OR failsafe never set up
+    "G-5V": ("OR", ["G-BEC", "CC-1"]),                 # the FC and the receiver lose 5 V
+    "G-BEC": ("AND", ["F-14", "G-BKP"]),               # main BEC fails AND no working backup
+    "G-BKP": ("OR", ["F-17", "NO-BKP"]),               # backup BEC (to FC and receiver) fails OR none
+}
+P = {"F-07": 5e-3, "F-11": 1e-3, "F-12": 1e-3, "F-14": 1e-3, "F-15": 1e-4,  # illustrative, per flight
+     "F-16": 5e-3, "F-17": 1e-3, "CC-1": 2e-4}
+
+
+def prod(events):
+    p = 1.0
+    for e in events:
+        p *= P[e]
+    return p
+
+
+def cut_sets(top, house):
+    """MOCUS-style expansion from the top: an OR gate adds rows, an AND gate adds events to a row."""
+    table = [[top]]
+    while any(e in TREE for row in table for e in row):
+        new = []
+        for row in table:
+            gate = next((e for e in row if e in TREE), None)
+            if gate is None:
+                new.append(row)
+                continue
+            kind, inputs = TREE[gate]
+            rest = [e for e in row if e != gate]
+            new += [rest + [i] for i in inputs] if kind == "OR" else [rest + inputs]
+        table = new
+    sets = {frozenset(e for e in row if e not in house)          # a house event that is on drops out
+            for row in table if all(house.get(e, True) for e in row)}  # one that is off kills the row
+    minimal = [s for s in sets if not any(o < s for o in sets)]  # absorption: A + A*B = A
+    return sorted(minimal, key=lambda s: (len(s), sorted(s)))
+
+
+MAX_SETS = 16  # inclusion-exclusion has 2^m - 1 terms for m cut sets; above this, the sum only
+
+
+def p_exact(sets):
+    """Exact P(TOP) for independent basic events, by inclusion-exclusion over the minimal cut sets:
+    + every set, - every pair together, + every triple together, ...; a group of sets occurs together
+    with the product of P over the union of its events (each event counted once). None if too many sets."""
+    if len(sets) > MAX_SETS:
+        return None
+    total = 0.0
+    for mask in range(1, 1 << len(sets)):
+        group = [s for k, s in enumerate(sets) if mask >> k & 1]
+        total += (-1) ** (len(group) + 1) * prod(frozenset().union(*group))
+    return total
+
+
+print("5) Fault tree, TOP = loss of controlled flight; minimal cut sets, P per flight (illustrative):")
+for label, house in (("backup 5 V fitted (NO-BKP off)", {"NO-BKP": False}),
+                     ("no backup 5 V (NO-BKP on)", {"NO-BKP": True})):
+    mcs = cut_sets("TOP", house)
+    print(f"   {label}")
+    for order in sorted({len(s) for s in mcs}):
+        row = ", ".join(f"{'+'.join(sorted(s))} {prod(s):.1e}" for s in mcs if len(s) == order)
+        print(f"     order {order}: {row}")
+    exact = p_exact(mcs)
+    print(f"     P(TOP) rare-event sum {sum(prod(s) for s in mcs):.4e}, "
+          + (f"exact {exact:.4e}" if exact is not None else f"exact skipped: {len(mcs)} cut sets > {MAX_SETS}"))
+missing = sorted(set(P) - {f["id"] for f in fmea})
+print(f"   basic events with no FMEA row yet: {', '.join(missing)}")
+
 print(f"holes: {holes}")
 sys.exit(1 if holes else 0)
 ```
@@ -295,10 +403,20 @@ The script output (Python 3, run while preparing the module; exit code 1):
    F-07 RPN  72 ->  72  S=9  <- S>=9: review regardless of RPN
    F-15 RPN  60 ->  60  S=10  <- S>=9: review regardless of RPN
 4) RPN takes 120 distinct values out of 1..1000; RPN 72 arises from 24 (S,O,D) triples
+5) Fault tree, TOP = loss of controlled flight; minimal cut sets, P per flight (illustrative):
+   backup 5 V fitted (NO-BKP off)
+     order 1: CC-1 2.0e-04, F-11 1.0e-03, F-15 1.0e-04
+     order 2: F-07+F-12 5.0e-06, F-07+F-16 2.5e-05, F-14+F-17 1.0e-06
+     P(TOP) rare-event sum 1.3310e-03, exact 1.3306e-03
+   no backup 5 V (NO-BKP on)
+     order 1: CC-1 2.0e-04, F-11 1.0e-03, F-14 1.0e-03, F-15 1.0e-04
+     order 2: F-07+F-12 5.0e-06, F-07+F-16 2.5e-05
+     P(TOP) rare-event sum 2.3300e-03, exact 2.3283e-03
+   basic events with no FMEA row yet: CC-1, F-16, F-17
 holes: 4
 ```
 
-How to read it. Block 1 catches `R-OPS-02` "fast and easy": that is a violation of R7 from the theory section; rewrite it along the lines of "battery swap ≤ 2 min without tools". Block 2 finds three holes: a requirement without a test (`R-PWR-03`), a test that has not been run (`T-40`) and a test without a requirement (`T-77`). Block 3 sorts the FMEA by RPN and flags the rows with S ≥ 9 and RPN below 100 that the sorting would otherwise bury: the battery strap failure (`F-15`, S = 10) comes last but is reviewed regardless. Block 4 is the proof of the RPN weakness from the theory section. The goal for your own project is `holes: 0` and exit code 0.
+How to read it. Block 1 catches `R-OPS-02` "fast and easy": that is a violation of R7 from the theory section; rewrite it along the lines of "battery swap ≤ 2 min without tools". Block 2 finds three holes: a requirement without a test (`R-PWR-03`), a test that has not been run (`T-40`) and a test without a requirement (`T-77`). Block 3 sorts the FMEA by RPN and flags the rows with S ≥ 9 and RPN below 100 that the sorting would otherwise bury: the battery strap failure (`F-15`, S = 10) comes last but is reviewed regardless. Block 4 is the proof of the RPN weakness from the theory section. Block 5 expands the fault tree twice. With the backup 5 V fitted it finds three order-one cut sets (`CC-1`, `F-11`, `F-15`), the single points of failure, and three order-two sets; with the house event `NO-BKP` on, `F-14` joins the order-one list and absorbs `F-14+F-17`. The rare-event sum and the exact value differ by less than 0.1 % (1.3310e-03 against 1.3306e-03, 2.3300e-03 against 2.3283e-03): the sum overcounts only the cases in which two or more cut sets occur together, and here those add up to less than 2e-06. The exact value is computed by inclusion–exclusion over the cut sets, 63 terms for six sets; on your own tree with more than 16 cut sets the script prints `exact skipped` next to the sum, which then stays the estimate, from above for independent basic events. The last line lists the basic events that the tree needs and the FMEA does not have yet; it is a note, not a hole, so `holes` and the exit code do not change. The goal for your own project is `holes: 0` and exit code 0.
 
 ### Step 5. Package and handover
 Assemble the package (items 1–9), put it aside for a week, then go through it yourself with the task "prepare the vehicle for flight from the documentation", looking at nothing but the package, and turn the list of questions that came up into fixes.
@@ -313,16 +431,16 @@ Assemble the package (items 1–9), put it aside for a week, then go through it 
 | R-SAF-01 | FMEA F-07 | T-12 (SITL), T-31 (field) | pass 2026-11-09 |
 | R-PWR-01 | power budget | T-05 (bench, hover current) | pass |
 
-- **FMEA:** RPN = S × O × D (each 1–10). The row "5 V BEC failure: S 9, O 3, D 6 → RPN 162; mitigation: backup power for the receiver, a voltage check in the preflight checklist → D 3, RPN 81".
+- **FMEA:** RPN = S × O × D (each 1–10). The row "5 V BEC failure: S 9, O 3, D 6 → RPN 162; mitigation: backup power for the FC and the receiver (a second BEC with ORing, as in `el-redundancy`), a voltage check in the preflight checklist → D 3, RPN 81".
 
 ### What you should end up with
 - Every requirement has an ID, a statement with a number, a verification method and at least one test. A requirement without a test and a test without a requirement are two kinds of the same hole.
 - The top three FMEA risks are closed with mitigations, and you can see how far their RPN dropped.
 - The README answers "how do I prepare the vehicle for flight" without the author around. The CHANGELOG is by date: what changed and why, with a link to a requirement or a test.
 
-Self-check: the lab is done when the requirements have IDs and are traced to tests in the matrix, the FMEA with 15+ rows and mitigations for the top three risks is ready, and the README and the changelog have survived your own rereading a week later: every question that came up is recorded and closed with an edit to the document. For the step 4 script (the hardware-free path): on the built-in data the output matches the reference: `R-OPS-02` is flagged "vague term, no number", the matrix has exactly three holes (`R-PWR-03` without a test, `T-40` not run, `T-77` without a requirement), the FMEA is sorted 216 → 168 → 162 → 72 → 60 with flags on `F-07` and `F-15`, block 4 prints 120 values and 24 triples, `holes: 4`, exit code 1. On your own tables: `holes: 0` and exit code 0.
+Self-check: the lab is done when the requirements have IDs and are traced to tests in the matrix, the FMEA with 15+ rows and mitigations for the top three risks is ready, the fault tree for "loss of controlled flight" lists its minimal cut sets by order, every one of its basic events has an FMEA row and every order-one set has a mitigation or an explicit acceptance, and the README and the changelog have survived your own rereading a week later: every question that came up is recorded and closed with an edit to the document. For the step 4 script (the hardware-free path): on the built-in data the output matches the reference: `R-OPS-02` is flagged "vague term, no number", the matrix has exactly three holes (`R-PWR-03` without a test, `T-40` not run, `T-77` without a requirement), the FMEA is sorted 216 → 168 → 162 → 72 → 60 with flags on `F-07` and `F-15`, block 4 prints 120 values and 24 triples, block 5 prints the order-one cut sets `CC-1`, `F-11`, `F-15` with the backup 5 V fitted and adds `F-14` without it, with an exact P(TOP) of 1.3306e-03 and 2.3283e-03 and `CC-1, F-16, F-17` as basic events with no FMEA row, `holes: 4`, exit code 1. On your own tables: `holes: 0` and exit code 0.
 
-**Reference answer for self-check.** Compare your rows with the worked example. A correct requirement looks like `R-SAF-01`: a number in the statement (signal lost for more than 1 s → RTL), a verification method, a source (FMEA row `F-07`) and a test with a numeric expectation (`T-12`: RTL within 1.5 s, landing within 3 m). A correct FMEA row: RPN = S × O × D recalculated after the mitigation and lowered through O or D, as in 162 → 81 with D 6 → 3. Common mistake #1: a requirement without a number, so its test ends up being "by feel"; rewrite it with a number and a method. Common mistake #2: the matrix still has a requirement without a test or a test without a requirement; that is a hole, not a formatting nit. Common mistake #3: the script printed `holes: 3` on the built-in data: test `T-40` with an empty result was counted as passed; "not run" is a hole too. Common mistake #4: a safety requirement closed only by a SITL test; by the NASA methods that is analysis, and it still needs a test on hardware.
+**Reference answer for self-check.** Compare your rows with the worked example. A correct requirement looks like `R-SAF-01`: a number in the statement (signal lost for more than 1 s → RTL), a verification method, a source (FMEA row `F-07`) and a test with a numeric expectation (`T-12`: RTL within 1.5 s, landing within 3 m). A correct FMEA row: RPN = S × O × D recalculated after the mitigation and lowered through O or D, as in 162 → 81 with D 6 → 3. Common mistake #1: a requirement without a number, so its test ends up being "by feel"; rewrite it with a number and a method. Common mistake #2: the matrix still has a requirement without a test or a test without a requirement; that is a hole, not a formatting nit. Common mistake #3: the script printed `holes: 3` on the built-in data: test `T-40` with an empty result was counted as passed; "not run" is a hole too. Common mistake #4: a safety requirement closed only by a SITL test; by the NASA methods that is analysis, and it still needs a test on hardware. A correct fault tree: every basic event is an FMEA row with the same ID, every order-one cut set is on the list of single points of failure and has a mitigation or an explicit acceptance whatever its S (`F-11` has S 8 and is still order one), and every AND gate has been checked for what its inputs share. Common mistake #5: the two BECs entered under an AND gate with nothing above it, so the tree shows only `F-14+F-17` at 1.0e-06 and misses the shared connector `CC-1` at 2.0e-04, which is order one.
 
 ## diagnostics
 - **Symptom:** there are requirements, but the tests are "by feel"
@@ -346,6 +464,12 @@ Self-check: the lab is done when the requirements have IDs and are traced to tes
 - **Symptom:** the FMEA was written once and went stale
   - Possible cause: there is no process for updating it after incidents.
   - What to do: an incident review ends with a row in the FMEA and a change to a mitigation.
+- **Symptom:** the fault tree shows two BECs under an AND gate, yet one connector fault still cut power to the FC and the receiver
+  - Possible cause: both BECs feed the FC and the receiver through one connector or harness, a common cause that the tree did not model.
+  - What to do: add the shared part as its own basic event under an OR gate above the AND gate and recompute the cut sets; on the vehicle, give the two supplies separate connectors and paths, so that the shared part is no longer an order-one cut set.
+- **Symptom:** the rare-event sum of the cut sets is far above the exact value, or above 1
+  - Possible cause: the cut sets are not rare, for example because the probabilities are per season or per hundred flights instead of per flight; then cut sets often occur together, and the sum counts those cases more than once.
+  - What to do: give the probabilities per flight and use the exact value that block 5 prints; if the script skipped it (more than 16 cut sets), report the sum as an estimate from above, valid for independent basic events, and name the cut sets that make up most of it.
 
 ## references
 - INCOSE — Technical publications (Systems Engineering Handbook) | https://www.incose.org/publications/products/technical-publications | secondary | B
@@ -357,6 +481,12 @@ Self-check: the lab is done when the requirements have IDs and are traced to tes
 - AIAG — FMEA: AIAG & VDA FMEA Handbook (7-step approach, Action Priority instead of RPN) | https://aiag.org/FMEA | primary | B
 - Michael Nygard — Documenting Architecture Decisions (2011) | https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions | primary | A
 - ArduPilot source, tag Copter-4.7.3: Tools/autotest/arducopter.py (ThrottleFailsafe) | https://github.com/ArduPilot/ardupilot/blob/Copter-4.7.3/Tools/autotest/arducopter.py | primary | A
+- NASA — Fault Tree Handbook with Aerospace Applications, Version 1.1 (Vesely, Stamatelatos et al., NASA OSMA, August 2002) | https://extapps.ksc.nasa.gov/reliability/Documents/Fault_Tree_Handbook_with_Aerospace_Applications_August_2002.pdf | primary | A
+- US NRC — NUREG-0492 Fault Tree Handbook (Vesely, Goldberg, Roberts, Haasl, 1981), chapter I: FMEA and FTA; chapter IV: fault tree symbols | https://www.nrc.gov/docs/ML1007/ML100780465.pdf | primary | A
+- US NRC — NUREG/CR-0670 A Modular Approach to Fault Tree Analysis (J. Olmos, L. Wolf, MIT, MITNE-209, 1979), §1.6.1: MOCUS | https://www.osti.gov/servlets/purl/6052603 | primary | B
+- US NRC — NUREG/CR-5964 SAPHIRE Technical Reference Manual (Russell, Atwood, Sattison, Rasmuson; EG&G Idaho / INEL, 1993): probability of intersection and union, absorption, common cause events, house events | https://www.osti.gov/servlets/purl/10120495 | primary | B
+- IEC 61025:2006 Fault tree analysis (FTA), ed. 2.0: abstract | https://webstore.iec.ch/publication/4311 | primary | B
+- US NRC — Module F: Systems Analysis Using Fault Trees (training slides; cut sets, absorption, the cut-set sum on slide F-24) | https://www.nrc.gov/docs/ML1216/ML12160A316.pdf | secondary | B
 
 ## checklist
 - Requirements with an ID, a criterion and a verification method
@@ -365,4 +495,5 @@ Self-check: the lab is done when the requirements have IDs and are traced to tes
 - A traceability matrix with no empty cells
 - The requirements pass INCOSE rules R7/R8/R18 and follow the EARS patterns, each with a method letter I/A/D/T
 - The trace script gives `holes: 0`; FMEA rows with S ≥ 9 are closed with a mitigation regardless of RPN
+- A fault tree for "loss of controlled flight" with minimal cut sets by order; every order-one set has an FMEA row and a mitigation or an explicit acceptance, and every AND gate is checked for a common cause
 - The documentation package passed the handover test
