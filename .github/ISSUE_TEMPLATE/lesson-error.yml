@@ -1,0 +1,60 @@
+name: "Ошибка в уроке"
+description: "Неточность, устаревший параметр, битая ссылка или непонятное место в уроке"
+title: "[content] "
+labels: ["content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо, что сообщаешь. Если пришёл по кнопке «Сообщить разработчику» на странице урока, урок и ссылка уже заполнены.
+        Заявка публичная: не пиши сюда личные данные.
+  - type: input
+    id: module
+    attributes:
+      label: Модуль
+      description: Идентификатор урока, например `bf-filters`
+    validations:
+      required: true
+  - type: input
+    id: lesson
+    attributes:
+      label: Название урока
+  - type: input
+    id: section
+    attributes:
+      label: Раздел урока
+      description: Заголовок раздела, если ошибка в одном месте
+  - type: input
+    id: page
+    attributes:
+      label: Ссылка на страницу
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Что случилось
+      options:
+        - Ошибка в фактах или параметрах
+        - Устарело (версия прошивки, интерфейс)
+        - Битая ссылка или картинка
+        - Непонятно написано
+        - Ошибка перевода
+        - Другое
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Что не так
+      description: Процитируй место и напиши, как должно быть
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Источник
+      description: Документация, исходный код прошивки, лог или измерение, на которые можно опереться
+  - type: input
+    id: lang
+    attributes:
+      label: Язык страницы
+      description: ru, uk или en

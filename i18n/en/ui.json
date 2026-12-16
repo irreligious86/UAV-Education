@@ -1248,5 +1248,7 @@
  "Сервер не ответил за 30 секунд. Проверь связь и обнови страницу: если действие успело выполниться, это будет видно после обновления.": "The server did not answer within 30 seconds. Check the connection and reload the page: if the action went through, you will see it after reloading.",
  "рендер курса": "course render",
  "Разобранный пример.": "Worked example.",
- "12 мин": "12 min"
+ "12 мин": "12 min",
+ "Без входа можно сообщить об ошибке на GitHub: откроется заявка, где уже указаны урок и страница. Заявка публичная, для неё нужен аккаунт GitHub.": "Without signing in, you can report an error on GitHub: an issue opens with the lesson and the page already filled in. The issue is public, and you need a GitHub account for it.",
+ "Открыть заявку на GitHub": "Open an issue on GitHub"
 }
