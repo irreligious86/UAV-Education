@@ -16,7 +16,7 @@ related:
   - ap-setup-scratch
   - ap-sensors
 next:
-  - ap-setup-scratch
+  - ap-quick-prearm
 ---
 
 ## summary

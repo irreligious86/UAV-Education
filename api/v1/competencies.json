@@ -297,6 +297,7 @@
    "modules": [
     "ap-quick-firmware",
     "ap-quick-calib",
+    "ap-quick-prearm",
     "ap-intro",
     "ap-setup-scratch",
     "ap-outputs",
