@@ -43,12 +43,13 @@ and re-arms itself with it.
 
 ## Queue
 
-**The staged plan of 16 Dec is in force** (`docs/AUDIT-2026-12-16.md` §6, approved by Alex on 16 Dec at 09:28 UTC). Stage 0 (clean start): Alex said «Мержи» at 09:42 UTC and #17 → #19 → #20, #18 and #21 are on `main`, each after green CI; `i18n_extract.py` is safe by default (PR #22), the seven newest labs are safety-reviewed (PR #23, 183/183; the ap-quick-prearm fix came with #20), and these plans are brought up to date (this PR).
+**The staged plan of 16 Dec is in force** (`docs/AUDIT-2026-12-16.md` §6, approved by Alex on 16 Dec at 09:28 UTC). Stage 0 (clean start): Alex said «Мержи» at 09:42 UTC and #17 → #19 → #20, #18 and #21 are on `main`, each after green CI; `i18n_extract.py` is safe by default (PR #22), the seven newest labs are safety-reviewed (PR #23, 183/183; the ap-quick-prearm fix came with #20), and these plans are brought up to date (PR #24). Alex said «Мержи и начинай» at 12:08 UTC: #22, #23 and #24 are on `main`, each after green CI and deploy, and stage 1 (D3c) has his yes. Since 12:00 UTC the work runs continuously with parallel helpers (Alex, 12:03 and 12:12–12:18 UTC), every PR goes through an independent review before it is offered to Alex for merge, and PRs merge one at a time.
 
 | # | Step | From | Why now |
 |---|---|---|---|
 | 1 | Stage 1, D3c part 1: `source:`/`source_hash:` of the Russian and Ukrainian lessons point at the English file; `check_i18n` reports staleness in that direction; English lessons carry no hash | audit §3.2, §6 stage 1 | English is the source in policy (rule of 16 Dec); the checks still point the other way |
 | 2 | Stage 1, D3c part 2: quizzes and task banks follow (bank `source_hash` from English), `stamp_bank_hash.py` and `docs/I18N.md` updated; catalogs stay keyed by Russian strings | audit §6 stage 1 | closes D3c |
+| 2a | `px4-logs` task bank (P9 left it out; review of #24) | review 16 Dec | the other two log lessons have one |
 | 3 | Stage 2, slots 69 + 72 part 1: connectors and contact quality, component temperature | audit §3.1 | the most common hardware faults a pilot meets |
 | 4 | Stage 2, slots 69 + 72 part 2: vibration analysis and sensor checks | audit §3.1 | same block |
 | 5 | Stage 2, slot 68 part 1: new `el-bench-power` (lab supply, electronic load) | audit §3.1, GAPS C5 | bench power is the base of every electrical lab |
@@ -62,8 +63,6 @@ Then the rest of stage 2 (73–74, 70, 78–81, 75–77, 83; 9 steps), stage 3 (
 
 | Item | What Alex does | Unblocks |
 |---|---|---|
-| Merges | say the word for #22, #23, #24 (#17–#21 merged 16 Dec) | the safe extractor, the safety fixes, these plans; `main` auto-deploys |
-| D3c | yes on "English is the hash source" (audit §3.2), recommended over D3a/D3b | stage 1 (queue rows 1–2) |
 | Production gate (D2, smallest form) | one server command, `docs/DEPLOY-VPS.md` § "Production gate" (his sudo) | the server deploys only CI-green commits (`production` exists since 13 Dec 21:08) |
 | Cadence after ~18 Dec | keep one step every 6 hours, or another | whether weeks 3–4 fit by 31 Dec (review 13 Dec: ~47 steps needed) |
 | Audit scope | a 20-lesson sample or all 164 unaudited | brief §9 criterion 1 (19/183 audited), stage 4 |
