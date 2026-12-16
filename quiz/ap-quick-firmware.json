@@ -58,7 +58,7 @@
       "explain": "Горизонт на HUD, который следует за наклоном платы, показывает, что прошивка запущена и читает датчики. Сообщения `PreArm` на свежей плате ожидаемы: калибровок ещё нет."
     },
     {
-      "q": "Плата уже на ArduPilot. Нужна beta-версия. Какой файл и где выбрать в Mission Planner?",
+      "q": "Плата уже на ArduPilot. Ты скачал для неё сборку `latest`. Какой файл и где выбрать в Mission Planner?",
       "options": [
         "`_with_bl.hex` в «Load custom firmware»",
         "`.apj` в «Load custom firmware»",
@@ -66,7 +66,7 @@
         "`.bin` через Full Parameter List"
       ],
       "answer": 1,
-      "explain": "Значки Install Firmware ставят только stable. Beta или своя сборка — это скачанный `.apj` через «Load custom firmware»; `.hex` предназначен для DFU и программаторов."
+      "explain": "Значки Install Firmware ставят stable, для beta там есть отдельный вариант. Скачанная сборка — это `.apj` через «Load custom firmware»; файлы `.hex` нужны только для DFU, JTAG или SWD."
     }
   ]
 }

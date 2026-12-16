@@ -1,5 +1,5 @@
 {
-  "source_hash": "014c986c17a6",
+  "source_hash": "11d173bc9cef",
   "module": "ap-quick-firmware",
   "pass": 80,
   "questions": [
@@ -59,7 +59,7 @@
       "explain": "Горизонт на HUD, що йде за нахилом плати, показує, що прошивка запущена й читає датчики. Повідомлення `PreArm` на свіжій платі очікувані: калібрувань ще немає."
     },
     {
-      "q": "Плата вже на ArduPilot. Потрібна beta-версія. Який файл і де вибрати в Mission Planner?",
+      "q": "Плата вже на ArduPilot. Ти завантажив для неї збірку `latest`. Який файл і де вибрати в Mission Planner?",
       "options": [
         "`_with_bl.hex` у «Load custom firmware»",
         "`.apj` у «Load custom firmware»",
@@ -67,7 +67,7 @@
         "`.bin` через Full Parameter List"
       ],
       "answer": 1,
-      "explain": "Значки Install Firmware ставлять лише stable. Beta або власна збірка — це завантажений `.apj` через «Load custom firmware»; `.hex` призначений для DFU і програматорів."
+      "explain": "Значки Install Firmware ставлять stable, для beta там є окремий варіант. Завантажена збірка — це `.apj` через «Load custom firmware»; файли `.hex` потрібні лише для DFU, JTAG або SWD."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "source_hash": "014c986c17a6",
+  "source_hash": "11d173bc9cef",
   "module": "ap-quick-firmware",
   "pass": 80,
   "questions": [
@@ -59,7 +59,7 @@
       "explain": "A HUD horizon that follows the tilt of the board shows that the firmware runs and reads its sensors. `PreArm` messages on a fresh board are expected: nothing is calibrated yet."
     },
     {
-      "q": "The board already runs ArduPilot and you need a beta. Which file do you pick, and where in Mission Planner?",
+      "q": "The board already runs ArduPilot, and you downloaded a `latest` build for it. Which file do you pick, and where in Mission Planner?",
       "options": [
         "`_with_bl.hex` in “Load custom firmware”",
         "`.apj` in “Load custom firmware”",
@@ -67,7 +67,7 @@
         "`.bin` through the Full Parameter List"
       ],
       "answer": 1,
-      "explain": "The Install Firmware icons install stable only. A beta or a custom build is a downloaded `.apj` through “Load custom firmware”; `.hex` is meant for DFU and programmers."
+      "explain": "The Install Firmware icons install stable, and beta has its own option there. A downloaded build is an `.apj` through “Load custom firmware”; `.hex` files are only for DFU, JTAG or SWD."
     }
   ]
 }

@@ -18,7 +18,7 @@ related:
 next:
   - ap-setup-scratch
 source: content/ardupilot/ap-quick-firmware.md
-source_hash: 75fd5effa9d1
+source_hash: 5cc520ead8c7
 ---
 
 ## summary
@@ -31,10 +31,10 @@ Firmware is put on the board by a small program that lives in flash permanently:
 
 | On the board now | How the computer sees the board | What to flash and with what |
 |---|---|---|
-| ArduPilot or PX4, a board from an ArduPilot partner | a COM port named after the board, for example `CubeOrange+ (COM3)` | Mission Planner → SETUP → Install Firmware, the file is picked for you |
+| ArduPilot or PX4, a board from an ArduPilot partner | a COM port named after the board, for example `CubeOrange+ (COM3)`; with `-BL` at the end the board is sitting in the bootloader, which is also fine | Mission Planner → SETUP → Install Firmware, the file is picked for you |
 | Betaflight, INAV, "factory" | a COM port named `Betaflight`, `INAV` or `STM32 Virtual ComPort` | once: `arducopter_with_bl.hex` over DFU with STM32CubeProgrammer |
 
-Checking is easy. Plug the board in the usual way, without the BOOT button. On Windows, open Device Manager → "Ports (COM & LPT)". On Linux, run `ls /dev/serial/by-id/`: a board with the ArduPilot bootloader shows up under its own name (`usb-CubePilot_CubeOrange+_…`), and in DFU mode it shows up only in `lsusb` as `0483:df11 STMicroelectronics STM Device in DFU Mode`.
+Checking is easy. Plug the board in the usual way, without the BOOT button. On Windows, open Device Manager → "Ports (COM & LPT)". If the entry reads only `USB Serial Device (COM3)`, open Properties → Details → "Bus reported device description": that is the name the board reports itself. On Linux, run `ls /dev/serial/by-id/`: a board with the ArduPilot bootloader shows up under its own name (`usb-CubePilot_CubeOrange+_…`; the first word is the manufacturer, `ArduPilot` unless the vendor set its own), and in DFU mode it shows up only in `lsusb` as `0483:df11 STMicroelectronics STM Device in DFU Mode`. On macOS, use `ls /dev/cu.usbmodem*`, and the board's name is in System Information → USB.
 
 ### Which file to take
 All firmware is on firmware.ardupilot.org: vehicle type (Copter, Plane, Rover) → `stable` → the folder whose name is closest to your board. The folder holds several files, and mixing them up is the main reason for "I flashed it and nothing works":
@@ -45,24 +45,24 @@ All firmware is on firmware.ardupilot.org: vehicle type (Copter, Plane, Rover) �
 | `arducopter_with_bl.hex` | bootloader and firmware together | over DFU, the first time on a board with Betaflight or INAV |
 | `arducopter.abin` | firmware for an SD card | only on boards that can update from a card |
 
-You cannot flash an `.apj` over DFU: only the ArduPilot bootloader understands it. And do not pick a `.hex` in Mission Planner's "Load custom firmware": it is for DFU and programmers. The `stable` version is what Mission Planner installs by default, and the right choice for almost everyone.
+You cannot flash an `.apj` over DFU: only the ArduPilot bootloader understands it. And do not pick a `.hex` in Mission Planner's "Load custom firmware": it is for DFU and programmers. The `stable` version is what Mission Planner installs by default, and the right choice for almost everyone. You only download a file by hand for DFU, for `latest` or for a custom build: Mission Planner installs `stable` itself and has a separate Beta firmware option on the same screen. A downloaded `.apj` goes in through "Load custom firmware"; if that link is not shown, set Config → Planner → Layout to Advanced.
 
 ### The first time: DFU
 A board with Betaflight moves to ArduPilot once; after that, updates go through the ground station:
 1. Install STM32CubeProgrammer (Windows, Linux, macOS; it may ask for Java).
-2. Hold the BOOT button (or bridge the BOOT pads), plug in USB, release the button.
+2. Hold the board's DFU (BOOT) button or bridge its BOOT pins, plug in USB, and release the button once the board is powered.
 3. `STM32 BOOTLOADER` should appear in Device Manager under "Universal Serial Bus devices".
 4. In STM32CubeProgrammer pick USB → Connect → Open file → `arducopter_with_bl.hex` → Download.
 5. Reboot the board. From now on it shows up as a COM port named after the board.
 
-The DFU loader of the STM32 chip itself is burned into ROM, so you can go back to Betaflight the same way over DFU; save `diff all` from the Betaflight CLI before you flash. The exception is boards with external flash, such as the SPRacing series: they have their own procedure, and installing the ArduPilot bootloader on them is one-way.
+The DFU loader of the STM32 chip itself is burned into ROM, so you can go back to Betaflight the same way over DFU; save `diff all` from the Betaflight CLI before you flash. The exception is boards with external flash, such as the SPRacing series: ArduPilot is first loaded there through a second-stage bootloader (SSBL) with `dfu-util` and the `.bin` file, Mission Planner cannot update them, and installing the ArduPilot bootloader on them is one-way, with no going back to Betaflight.
 
 ### Connecting to Mission Planner
 In the top right of Mission Planner there are two drop-down lists and a CONNECT button. The first holds the COM port (its number does not matter, Windows assigns it) or AUTO, the second the baud rate: **115200** for USB, **57600** for a SiK telemetry radio. Press CONNECT and the station downloads all parameters, and the button turns into DISCONNECT. You do not press CONNECT to flash: Install Firmware works with the station disconnected.
 
 Three things break the connection most often:
 - **A charge-only cable.** If the board does not show up at all, change the cable first and think about the board later.
-- **A hub and haste.** Use a port on the computer itself, not a hub. After power-up wait a couple of seconds: while the bootloader runs the connection drops, and sometimes only replugging USB helps.
+- **A hub and haste.** Use a port on the computer itself, not a hub, and if it does not work, try another physical port. After power-up wait a couple of seconds: while the bootloader runs the connection drops, and sometimes only replugging USB helps.
 - **A broken port protocol.** On F7/H7 boards with CAN the USB port is double (composite). If you load a parameter file from another board onto such a board and the protocol of its "own" `SERIALn` changes, the link is lost after a reboot. The fix is to switch to the Composite USB driver and set the protocol back to 2 (MAVLink2).
 
 ### How to tell that it worked
@@ -100,7 +100,7 @@ No board: build and start SITL as in the `ap-sitl` module and connect Mission Pl
 Wait a few seconds after flashing and press CONNECT. Write down the firmware version and vehicle type from the Messages tab. Open Flight Data and tilt the board forward, back and sideways: the HUD horizon should follow the movement. If it stands still or the connection drops, see the diagnostics section.
 
 ### Step 4. Save and write down
-Config → Full Parameter List → Save to file, with a name like `2026-12-16_defaults.param`. This is the rollback point: you come back to it when setup has gone the wrong way. Copy the `PreArm: …` messages from the Messages tab. A fresh board will show several of them, and that is expected: in the short article on `PreArm` you will go through each one.
+Config → Full Parameter List → Save to file, with a name like `2026-12-16_defaults.param`. This is the rollback point: you come back to it when setup has gone the wrong way. It is valid only for this firmware version: never load an old parameter file onto newer firmware. Copy the `PreArm: …` messages from the Messages tab. A fresh board will show several of them, and that is expected: in the short article on `PreArm` you will go through each one.
 
 Self-check: the lab is done when you have written down what was on the board and how it was flashed, you have the version line from Messages, the HUD horizon follows the board, and the dated `.param` file was saved before any change.
 
@@ -121,7 +121,7 @@ Self-check: the lab is done when you have written down what was on the board and
   - What to do: the Composite USB driver in Device Manager, connect to the second COM port, set the protocol back to 2 (MAVLink2).
 - **Symptom:** connected over radio, but parameters do not download and commands are not executed
   - Possible cause: MAVLink2 signing is enabled on the vehicle.
-  - What to do: connect over USB and check the signing settings.
+  - What to do: the "Stats…" link under the port box shows whether signing is active; connect over USB and check the signing settings.
 
 ## references
 - Loading Firmware — ArduPilot (accessed 2026-12-16) | https://ardupilot.org/copter/docs/common-loading-firmware.html | primary | A
@@ -140,3 +140,4 @@ Self-check: the lab is done when you have written down what was on the board and
 ## notes
 - This article retells in its own words the ArduPilot Wiki pages on flashing and connecting (listed in references). ArduPilot Wiki content is © ArduPilot Dev Team, licensed CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/); as an adaptation, this article is distributed under CC BY-SA 4.0, not under the course's general license.
 - Facts checked against the wiki source text (the ArduPilot/ardupilot_wiki repository, 2026-12-16); details, formulas and the SITL check are in the `ap-setup-scratch` module.
+- Language: the English version is written from the English primary sources above; the Russian and Ukrainian versions are translations of it. The build still keeps Russian in `content/` until the source flip described in `docs/I18N.md`.
