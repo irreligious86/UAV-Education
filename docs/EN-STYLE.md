@@ -1,6 +1,8 @@
 # English style pass (plan slots 53–54)
 
-The English lessons (`i18n/en/content/**`) were translated from Russian and keep Russian sentence shapes. The style
+The English lessons (`i18n/en/content/**`) written before 27 November were translated from Russian and keep Russian
+sentence shapes; that is history, not the rule. New and changed English text is written from the English primary
+sources and Russian and Ukrainian are translated from it (the language rule in `docs/I18N.md`). The style
 pass fixes wording only. Facts, numbers, parameter names, code and links stay exactly as they are;
 `scripts/en_style_guard.py` enforces that against the last commit.
 

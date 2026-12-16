@@ -2,7 +2,8 @@
 
 Survey asked for by Alex on 7 December 2026: how the three languages stand lesson by lesson and section by section,
 and what that means for the plan. **Priority: language work before new content. English is the source; Russian and
-Ukrainian are secondary but must be full translations, not stubs.**
+Ukrainian are secondary but must be full translations, not stubs.** Since 16 December the rule is precise: English
+comes first when the original source is English, and Russian and Ukrainian are translated from it (`docs/I18N.md`).
 
 **Refreshed 8 December** (queue row 1 after the weekly review, `docs/reviews/2026-12-07-progress-and-plan-review.md`).
 The first version of this file was written before the `foundation` pass and before the first Ukrainian catalog
