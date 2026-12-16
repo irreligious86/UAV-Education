@@ -25,9 +25,9 @@ with the slot number and commit; standing notes stay in "Standing".
 
 ## Done
 
-- 2026-12-16 (Alex): detailed audit and a plan to finish development, with the two change streams after readiness — done in `docs/AUDIT-2026-12-16.md` (PR #21); «Утверждаю» 16 Dec 09:28 UTC, the stages of §6 order the queue. Merges still need his word each.
+- 2026-12-16 (Alex): detailed audit and a plan to finish development, with the two change streams after readiness — done in `docs/AUDIT-2026-12-16.md` (PR #21); «Утверждаю» 16 Dec 09:28 UTC, the stages of §6 order the queue. «Мержи» 09:42 UTC: #17–#21 merged.
 - 2026-12-16 (Alex): logs across the four firmwares, tools and methods — done as P9: `px4-logs`, `inav-blackbox`, `diag-logs` with quizzes and task banks.
-- 2026-12-16 (Alex): short beginner articles from ardupilot.org — P10: `ap-quick-firmware`, `ap-quick-calib`, `ap-quick-prearm` (PRs #17 → #19 → #20, waiting for merge).
+- 2026-12-16 (Alex): short beginner articles from ardupilot.org — P10: `ap-quick-firmware`, `ap-quick-calib`, `ap-quick-prearm` merged 16 Dec (PRs #17 → #19 → #20).
 
 - 2026-12-11 09:19 UTC (Alex): **cadence: one step of the plan every 3 hours** (send_later «UAV plan: step», each step arms the next at +3 h), **and every step makes one stylised render for a lesson that has none yet** — the hourly-image pause of 10 Dec ends. The hourly chain is retired. Ukrainian stays first in the queue; between steps the running translation and check batches continue. — **superseded 11 Dec 17:35 UTC** by the 6-hour cadence (note in Standing); the render per step moved to Alex's local GPU on 12 Dec; Ukrainian first is done (13 Dec).
 

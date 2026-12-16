@@ -85,7 +85,7 @@ without blocking the rest.
 | P7 | [x] | Light theme: one light palette, with every diagram, section colour and tag checked for contrast; added only if all pass. |
 | P8 | [ ] | *Alex*: **done 7 Dec** — SMTP key set (`set-smtp.sh`) and `signupOpen: true` in `assets/backend-config.js`. **Left:** sign-up, confirmation mail and password reset tested end to end on the live site. |
 | P9 | [x] | Logs across the four firmwares (Alex, 16 Dec): (a) `px4-logs` with `examples/px4-log-report`; (b) `inav-blackbox` with `examples/inav-blackbox-report`; (c) `diag-logs`, one order of log analysis for all four firmwares; each in ru/en/uk with a quiz and task bank, done 16 Dec. Lab safety review of all three in stage 0 (16 Dec, PR #23). |
-| P10 | [~] | Short beginner ArduPilot articles from ardupilot.org (Alex, 16 Dec): `ap-quick-firmware`, `ap-quick-calib`, `ap-quick-prearm` in ru/en/uk with quizzes, in PRs #17 → #19 → #20, waiting for Alex's merge; lab-safety rows go in the register after the merge. |
+| P10 | [x] | Short beginner ArduPilot articles from ardupilot.org (Alex, 16 Dec): `ap-quick-firmware`, `ap-quick-calib`, `ap-quick-prearm` in ru/en/uk with quizzes, merged 16 Dec (PRs #17 → #19 → #20); lab safety reviewed in stage 0. |
 
 ### Effects on the slot tables
 
