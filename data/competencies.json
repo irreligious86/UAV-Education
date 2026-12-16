@@ -248,6 +248,7 @@
     "inav-setup-scratch",
     "inav-sensors-extra",
     "inav-mc-tuning",
+    "inav-blackbox",
     "inav-cli-backup",
     "inav-osd-hd",
     "inav-adjustments",

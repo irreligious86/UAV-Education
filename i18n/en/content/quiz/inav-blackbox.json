@@ -1,0 +1,106 @@
+{
+ "source_hash": "3673cdd7a479",
+ "module": "inav-blackbox",
+ "pass": 80,
+ "questions": [
+  {
+   "q": "INAV 9.1, `blackbox_arm_control` = 0 (the default). A quadcopter crashed, hit the ground and disarmed. What of what happened after the impact and the disarm is in the log?",
+   "options": [
+    "Another 5 seconds after the disarm: INAV always adds that much, whatever the setting",
+    "Nothing: with 0 logging ends at the disarm",
+    "Everything until power-off",
+    "Only a `LOGGING_RESUME` event"
+   ],
+   "answer": 1,
+   "explain": "With 0, logging runs from arm to disarm. To see seconds after the disarm, set 1–60 (seconds after the disarm); −1 logs from power-on to power-off."
+  },
+  {
+   "q": "A pilot wants the disarm reason straight from `LOG00001.TXT`, without a decoder. What helps?",
+   "options": [
+    "`grep -a \"End of log\" LOG00001.TXT`: INAV writes the reason as text at the end of the log",
+    "Only INAV Blackbox Explorer: the reason is encoded in a binary event, and the file has no text for it",
+    "The CLI `status` command after landing",
+    "The file size: a short log means a failsafe"
+   ],
+   "answer": 0,
+   "explain": "INAV writes the end-of-log event as the line `End of log (disarm reason:N)`, so a plain `grep -a` finds it. Check the codes against the INAV table: 4 switch, 6 failsafe, 8 landing."
+  },
+  {
+   "q": "The log ends with `End of log (disarm reason:6)`. What does that mean?",
+   "options": [
+    "A disarm by sticks",
+    "A disarm by timeout",
+    "A disarm by failsafe, for example after a landing on signal loss",
+    "INAV detected a normal landing itself and disarmed by `nav_disarm_on_landing`"
+   ],
+   "answer": 2,
+   "explain": "6 is `DISARM_FAILSAFE`: the `LANDED` phase under failsafe disarms with this reason. A normal landing with `nav_disarm_on_landing` gives 8, sticks 2, timeout 1."
+  },
+  {
+   "q": "In the log `navState` went to RTH at 70.6 s. At that time `flightModeFlags` is `ARM|ANGLE|NAVWP`, and the active modes include NAV_RTH and FAILSAFE. Who started RTH?",
+   "options": [
+    "The pilot, with the RTH switch",
+    "The failsafe: RTH is not among the switches, but the active modes show it",
+    "The mission: after the last point INAV always starts RTH itself, and the switches do not show it",
+    "You cannot tell without video"
+   ],
+   "answer": 1,
+   "explain": "`flightModeFlags` are the switches, `activeFlightModeFlags` is what is really active. RTH is active, there is no RTH switch, and FAILSAFE is active, so the failsafe took it home."
+  },
+  {
+   "q": "`rxSignalReceived` became 0 at 70.0 s, `failsafe_delay` = 5. When do you expect `failsafePhase` to leave IDLE?",
+   "options": [
+    "Immediately, at 70.0 s",
+    "At about 70.7 s: 200 ms plus 5 × 100 ms",
+    "After 5 seconds, at 75.0 s: `failsafe_delay` is in seconds, plus time to choose the procedure",
+    "Only when the GPS is lost"
+   ],
+   "answer": 1,
+   "explain": "The failsafe triggers 200 ms plus `failsafe_delay` × 100 ms after the last valid data. In the log it shows to within one step of the slow frames."
+  },
+  {
+   "q": "After a signal loss, a pilot looks for the `RX_LOSS_DETECTED` phase in the log and sees IDLE → RETURN_TO_HOME straight away. What does that mean?",
+   "options": [
+    "The log is damaged: the phase was lost",
+    "The failsafe worked incorrectly",
+    "That is how it should be: the procedure is chosen in the same call, the phase lasts less than one frame",
+    "The signal came back before the failsafe triggered, and the pilot started RTH with the switch"
+   ],
+   "answer": 2,
+   "explain": "`RX_LOSS_DETECTED` passes within one call: the firmware chooses the procedure at once. It is visible only with `failsafe_mission_delay` during a mission: then the mission carries on and the phase stays."
+  },
+  {
+   "q": "In POSHOLD the vehicle left the point by 8 m. At that time `GPS_numSat` is 5, `navEPH` is 1150 and the `POS_TRUSTED` bit in `navFlags` is cleared. What do you check first?",
+   "options": [
+    "The navigation PIDs: the vehicle holds the point poorly, so first raise P and I for velocity and position",
+    "GPS reception: the antenna installation and interference; the estimator itself did not trust the position",
+    "The compass: the compass is always to blame",
+    "The logging rate"
+   ],
+   "answer": 1,
+   "explain": "Fewer than `gps_min_sats` (6) satellites, `navEPH` above `inav_max_eph_epv` (1000 cm) and a cleared `POS_TRUSTED` mean navigation did not know where it was. Tuning PIDs with a poor position is pointless."
+  },
+  {
+   "q": "`accVib` in the middle of the flight is 3.5 times higher than in the first seconds, and the mean of `motor[2]` is 9 % above the other motors. What do you do before tuning filters?",
+   "options": [
+    "Raise the gyro filters",
+    "Enable the `GYRO_RAW` group and the FFT peaks, choose filters from the spectrum and look at the mechanics later",
+    "Check the prop, the motor and the mount on the arm of motor 3",
+    "Raise `blackbox_rate_denom`"
+   ],
+   "answer": 2,
+   "explain": "Vibration growing during the flight and a motor working above the others mean mechanics on one arm: a prop or a motor came loose. Until the mechanics are fixed, filters treat the symptom."
+  },
+  {
+   "q": "There is a log after the flight, but it holds only the header, although the vehicle flew for 5 minutes. The most likely cause?",
+   "options": [
+    "The `BLACKBOX` mode is assigned to a switch that was off",
+    "`blackbox_arm_control` = 0",
+    "The `NAV_POS` group is off",
+    "A `looptime` of 500 µs is too fast: the flash cannot keep up, and INAV writes only the header"
+   ],
+   "answer": 0,
+   "explain": "If the `BLACKBOX` mode is assigned, logging runs only while that switch is on; otherwise it pauses. `blackbox_arm_control` = 0 logs the whole flight until the disarm, and a disabled group removes only its own fields."
+  }
+ ]
+}

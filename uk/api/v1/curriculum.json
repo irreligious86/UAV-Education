@@ -146,6 +146,7 @@
             "inav-sensors-extra",
             "inav-cli-backup",
             "inav-mc-tuning",
+            "inav-blackbox",
             "inav-setup-wing",
             "inav-osd-hd",
             "inav-adjustments",
@@ -4973,6 +4974,33 @@
             ]
           },
           "url": "m/inav-mc-tuning.html"
+        },
+        {
+          "id": "inav-blackbox",
+          "title": "Логи INAV: Blackbox, розбір навігації та failsafe, власний скрипт на CSV",
+          "level": "L3",
+          "hours": 3,
+          "status": "published",
+          "prerequisites": [
+            "inav-setup-scratch",
+            "inav-gps"
+          ],
+          "objectives": [
+            "налаштувати запис Blackbox в INAV і дістати причину дизарму без декодера",
+            "відрізнити RTH від failsafe від RTH перемикачем і відновити за логом ланцюжок failsafe у часі",
+            "перевірити за логом вібрації, мотори, живлення, GPS, navEPH і довіру оцінювача до позиції скриптом по CSV"
+          ],
+          "lab": {
+            "title": "Розбір логу INAV: синтетичний CSV з дефектами, лог і failsafe на столі, реальний політ",
+            "criteria": [
+              "Скрипт по CSV знаходить усі закладені дефекти; на лозі з дефектами код 1, на чистому — 0",
+              "Причину дизарму знайдено grep -a за рядком End of log і пояснено за таблицею INAV",
+              "RTH від failsafe відрізнено від RTH перемикачем за activeFlightModeFlags і flightModeFlags",
+              "У лозі зі столу знайдено втрату сигналу, зміну фази failsafe і затримку між ними",
+              "Розбір на 5 рядків із полем, часом і числом збережено поруч із логом"
+            ]
+          },
+          "url": "m/inav-blackbox.html"
         },
         {
           "id": "inav-cli-backup",
