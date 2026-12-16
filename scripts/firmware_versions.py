@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TABLE_PATH = ROOT / "data" / "firmware-versions.json"
 MANIFEST_PATH = ROOT / "data" / "content-manifest.json"
 
-STATES = ("current", "older", "newer", "unpinned")
+STATES = ("current", "range", "older", "newer", "unpinned")
 _VERSION = r"v?(\d+(?:\.\d+)*)(\+)?"
 _ANY_VERSION = re.compile(r"(?<![\w.])v?(\d+(?:\.\d+)+)")
 
@@ -63,22 +63,24 @@ def parse(text: str, targets: list[dict] | None = None) -> list[dict]:
         m = re.match(r"\s+" + _VERSION, segment) or re.match(r"\s*\([^)\d]*?" + _VERSION, segment)
         line = version_tuple(t["line"])
         if not m:
-            entry = {"target": t["id"], "name": t["name"], "pinned": "", "state": "unpinned", "notes_current": False}
+            entry = {"target": t["id"], "name": t["name"], "pinned": "", "plus": False, "state": "unpinned", "notes_current": False}
         else:
             pinned, plus = m.group(1), bool(m.group(2))
             p = to_line(pinned, t["line"])
-            if p == line or (plus and p <= line):
+            if p == line:
                 state = "current"
+            elif plus and p < line:
+                state = "range"      # "4.5+": the course line is in the range, but the lesson was not checked on it
             elif p < line:
                 state = "older"
             else:
                 state = "newer"
             notes = state == "older" and any(to_line(v, t["line"]) == line for v in _ANY_VERSION.findall(segment[m.end():]))
-            entry = {"target": t["id"], "name": t["name"], "pinned": pinned, "state": state, "notes_current": notes}
+            entry = {"target": t["id"], "name": t["name"], "pinned": pinned, "plus": plus, "state": state, "notes_current": notes}
         prev = out.get(t["id"])
         # several names of one firmware in one stamp (ArduCopter ... · ArduPilot ...): a pinned entry wins over
-        # an unpinned one, and an older pin wins over a current one, so a warning is never hidden
-        rank = {"unpinned": 0, "current": 1, "newer": 2, "older": 3}
+        # an unpinned one, and an older pin wins over a current one or a range, so a warning is never hidden
+        rank = {"unpinned": 0, "current": 1, "range": 2, "newer": 3, "older": 4}
         if prev is None or rank[entry["state"]] > rank[prev["state"]]:
             out[t["id"]] = entry
     return list(out.values())

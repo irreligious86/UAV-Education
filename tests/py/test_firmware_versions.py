@@ -44,7 +44,10 @@ def test_the_note_belongs_to_its_own_firmware():
 
 
 def test_plus_means_this_and_newer():
-    assert states("ArduPilot 4.5+")["ardupilot"][0] == "current"
+    # "4.5+" covers the course line 4.7 but was not checked on it: a range, not "checked against the course"
+    assert states("ArduPilot 4.5+")["ardupilot"][0] == "range"
+    assert states("ArduPilot 4.7+")["ardupilot"][0] == "current"
+    assert [e["plus"] for e in fv.parse("PX4 1.15+ · ArduPilot 4.7", TABLE)] == [True, False]
     assert states("ArduPilot 4.8+")["ardupilot"][0] == "newer"
 
 
@@ -106,3 +109,13 @@ def test_stamp_prefers_the_front_matter(tmp_path):
     (tmp_path / "a.md").write_text("---\nid: a\nfirmware: PX4 1.18 (сверено с v1.18.0)\n---\nbody\n", encoding="utf-8")
     assert fv.stamp({"sourceFile": "a.md", "firmware": "PX4"}, tmp_path) == "PX4 1.18 (сверено с v1.18.0)"
     assert fv.stamp({"sourceFile": "none.md", "firmware": "PX4"}, tmp_path) == "PX4"
+
+
+def test_range_badge_keeps_the_plus_and_claims_no_check():
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_site
+    art = {"id": "x", "sourceFile": "", "firmware": "ArduPilot 4.5+"}
+    [badge] = build_site.firmware_badges(art, "../")
+    assert 'data-fw-state="range"' in badge and "ArduPilot 4.5+" in badge
+    assert "✓" not in badge and "Сверено" not in badge

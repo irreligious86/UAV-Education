@@ -137,11 +137,15 @@ def firmware_badges(art: dict, base: str) -> list[str]:
         if e["state"] == "unpinned":
             continue
         t = by_id[e["target"]]
-        label = f'{t["name"]} {e["pinned"]}'
+        label = f'{t["name"]} {e["pinned"]}{"+" if e.get("plus") else ""}'
         href = f'{base}pages/firmware.html#fw-{esc(t["id"])}'
         if e["state"] == "current":
             title = _("Сверено с версией курса {v}", v=t["line"])
             out.append(f'<a class="gc-tag fw-badge" data-state="ok" data-fw-state="current" href="{href}" title="{esc(title)}">{esc(label)} ✓</a>')
+        elif e["state"] == "range":
+            title = _("Урок написан для {p} и новее; версия курса {v} входит в этот диапазон, но с ней урок отдельно не сверялся", p=e["pinned"], v=t["line"])
+            out.append(f'<a class="gc-tag fw-badge" data-state="info" data-fw-state="range" href="{href}" title="{esc(title)}">'
+                       f'{esc(label)} · {esc(_("курс {v}", v=t["line"]))}</a>')
         elif e["state"] == "older":
             title = (_("Урок сверен с версией {p}, версия курса — {v}; отличия отмечены в тексте", p=e["pinned"], v=t["line"])
                      if e["notes_current"] else _("Урок сверен с версией {p}, версия курса — {v}", p=e["pinned"], v=t["line"]))
@@ -1320,11 +1324,11 @@ def render_firmware(model: dict) -> str:
         rows.append(
             f'<tr id="fw-{tid}"><td><a href="#fw-{tid}-lessons"><strong>{esc(t["name"])}</strong></a></td><td>{esc(t["line"])}</td>'
             f'<td>{esc(t["release"])}</td><td>{esc(t.get("previous") or "—")}</td><td>{esc(t["decided"])}</td>'
-            f'<td>{len(lessons["current"])}</td><td>{len(lessons["older"]) + len(lessons["newer"])}</td></tr>'
+            f'<td>{len(lessons["current"])}</td><td>{len(lessons["range"])}</td><td>{len(lessons["older"]) + len(lessons["newer"])}</td></tr>'
         )
         def links(items):
             return "".join(
-                f'<li><a href="{base}m/{esc(m["id"])}.html">{esc(m["title"])}</a> <span class="gc-muted">{esc(t["name"])} {esc(e["pinned"])}'
+                f'<li><a href="{base}m/{esc(m["id"])}.html">{esc(m["title"])}</a> <span class="gc-muted">{esc(t["name"])} {esc(e["pinned"])}{"+" if e.get("plus") else ""}'
                 + (f' · {_("отличия версии курса отмечены в тексте")}' if e.get("notes_current") else "") + "</span></li>"
                 for m, e in sorted(items, key=lambda x: x[0]["title"]))
         other = lessons["older"] + lessons["newer"]
@@ -1333,14 +1337,16 @@ def render_firmware(model: dict) -> str:
             for m, _e in sorted(lessons["current"], key=lambda x: x[0]["title"]))
         sections.append(
             f'<h2 id="fw-{tid}-lessons">{esc(t["name"])} {esc(t["line"])}</h2>'
-            + (f'<p>{_("Сверены с другой версией:")}</p><ul>{links(other)}</ul>' if other else f'<p class="gc-muted">{_("Все уроки с версией сверены с версией курса.")}</p>')
+            + (f'<p>{_("Сверены с другой версией:")}</p><ul>{links(other)}</ul>' if other else
+               f'<p class="gc-muted">{_("Все уроки с версией сверены с версией курса.")}</p>' if not lessons["range"] else "")
+            + (f'<p>{_("Написаны для диапазона версий, с версией курса отдельно не сверены:")}</p><ul>{links(lessons["range"])}</ul>' if lessons["range"] else "")
             + (f'<details><summary>{_("Сверены с версией курса: {n}", n=len(lessons["current"]))}</summary><div class="home-toc">{current}</div></details>' if current else "")
         )
     body = f"""    <p class="gc-breadcrumb"><a href="../ref/index.html">{_("Справочник")}</a><span>{_("Версии прошивок курса")}</span></p>
     <h1 class="gc-display">{_("Версии прошивок курса")}</h1>
-    <p class="gc-muted">{_("Курс пишется под текущие стабильные выпуски. Поле «прошивка» каждого урока называет версию, с которой урок сверен; значок на странице урока сравнивает её с этой таблицей. Где надёжные сведения есть только для старой версии, урок помечен ею. Переименования показываются для предыдущей версии. Источник — <code>data/firmware-versions.json</code>.")}</p>
+    <p class="gc-muted">{_("Курс пишется под текущие стабильные выпуски. Поле «прошивка» каждого урока называет версию, с которой урок сверен; значок на странице урока сравнивает её с этой таблицей. Где надёжные сведения есть только для старой версии, урок помечен ею. Штамп вида «4.5+» значит, что урок написан для этой версии и новее, но с версией курса отдельно не сверялся. Переименования показываются для одной-двух предыдущих версий; где предыдущая версия не указана, курс её не выбирал. Источник — <code>data/firmware-versions.json</code>.")}</p>
     <div class="md-table-wrap"><table class="md-table"><thead><tr><th>{_("Прошивка")}</th><th>{_("Версия курса")}</th><th>{_("Сверено с выпуском")}</th>
-    <th>{_("Предыдущая версия")}</th><th>{_("Решение от")}</th><th>{_("Уроков с версией курса")}</th><th>{_("Уроков с другой версией")}</th></tr></thead>
+    <th>{_("Предыдущая версия")}</th><th>{_("Решение от")}</th><th>{_("Уроков с версией курса")}</th><th>{_("Уроков с диапазоном «+»")}</th><th>{_("Уроков с другой версией")}</th></tr></thead>
     <tbody>{"".join(rows)}</tbody></table></div>
     <p class="gc-muted">{_('Сравнение возможностей прошивок — на странице <a href="compare.html">«Сравнение прошивок»</a>.')}</p>
     {"".join(sections)}"""
