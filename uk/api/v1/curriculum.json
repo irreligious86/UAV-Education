@@ -204,6 +204,7 @@
         {
           "title": "Налаштування з нуля",
           "modules": [
+            "ap-quick-firmware",
             "ap-setup-scratch",
             "ap-osd-video",
             "ap-outputs",
@@ -3128,6 +3129,27 @@
         ]
       },
       "modules": [
+        {
+          "id": "ap-quick-firmware",
+          "title": "ArduPilot коротко: прошивка і перше підключення до Mission Planner",
+          "level": "L1",
+          "hours": 1,
+          "status": "published",
+          "prerequisites": [],
+          "objectives": [
+            "визначити завантажувач плати й вибрати файл і спосіб прошивки",
+            "підключитися до Mission Planner і перевірити прошивку за HUD"
+          ],
+          "lab": {
+            "title": "Прошивка і перше підключення",
+            "criteria": [
+              "Шлях прошивки збігається із завантажувачем плати",
+              "Версію і тип апарата записано, горизонт на HUD іде за платою",
+              "Файл параметрів за замовчуванням збережено до змін"
+            ]
+          },
+          "url": "m/ap-quick-firmware.html"
+        },
         {
           "id": "ap-intro",
           "title": "Вступ до ArduPilot",

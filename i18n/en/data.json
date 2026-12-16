@@ -3036,5 +3036,15 @@
  "По четырём фрагментам названы причина, поле, где она видна, и следующий шаг": "For the four excerpts, the reason, the field where it shows and the next step are named",
  "Карточка своего лога заполнена, ненайденная причина помечена «не установлено»": "The card for your own log is filled in, and a reason not found is marked “not established”",
  "Карточка инцидента": "Incident card",
- "Короткий разбор лога после отказа по пяти вопросам: цел ли лог, кто остановил моторы, что изменилось до этого, что делала механика и навигация. В каждой строке — поле лога и время; ненайденная причина пишется как «не установлено».": "A short log analysis after a failure, by five questions: is the log whole, who stopped the motors, what changed before that, what the mechanics and the navigation did. Every line carries a log field and a time; a reason not found is written as “not established”."
+ "Короткий разбор лога после отказа по пяти вопросам: цел ли лог, кто остановил моторы, что изменилось до этого, что делала механика и навигация. В каждой строке — поле лога и время; ненайденная причина пишется как «не установлено».": "A short log analysis after a failure, by five questions: is the log whole, who stopped the motors, what changed before that, what the mechanics and the navigation did. Every line carries a log field and a time; a reason not found is written as “not established”.",
+ "ArduPilot коротко: прошивка и первое подключение к Mission Planner": "ArduPilot in brief: flashing and first connection to Mission Planner",
+ "ArduPilot коротко: прошивка и первое подключение": "ArduPilot in brief: flashing and first connection",
+ "определить загрузчик платы и выбрать файл и способ прошивки": "identify the board's bootloader and choose the file and the flashing method",
+ "подключиться к Mission Planner и проверить прошивку по HUD": "connect to Mission Planner and check the firmware on the HUD",
+ "Прошивка и первое подключение": "Flashing and first connection",
+ "Путь прошивки совпадает с загрузчиком платы": "The flashing path matches the board's bootloader",
+ "Версия и тип аппарата записаны, горизонт на HUD следует за платой": "Version and vehicle type written down, the HUD horizon follows the board",
+ "Файл параметров по умолчанию сохранён до изменений": "The default parameter file saved before any change",
+ "DFU (режим прошивки STM32)": "DFU (STM32 flashing mode)",
+ "Режим, в котором микросхема STM32 принимает прошивку по USB встроенным в ПЗУ загрузчиком: плату включают с зажатой кнопкой BOOT, и она видна как STM32 BOOTLOADER. Через DFU один раз ставят ArduPilot на плату с Betaflight или INAV файлом _with_bl.hex.": "A mode in which an STM32 chip accepts firmware over USB through the bootloader built into its ROM: you power the board with the BOOT button held, and it shows up as STM32 BOOTLOADER. DFU is used once to install ArduPilot on a board with Betaflight or INAV, with the _with_bl.hex file."
 }

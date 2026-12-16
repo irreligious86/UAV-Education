@@ -295,6 +295,7 @@
    "title": "ArduPilot: настройка и отказоустойчивость",
    "can": "Настраивает ArduPilot через Mission Planner: выходы, датчики, режимы, failsafe и геозону",
    "modules": [
+    "ap-quick-firmware",
     "ap-intro",
     "ap-setup-scratch",
     "ap-outputs",
