@@ -96,12 +96,12 @@ rows of `## references`, front matter, macro lines, whole-cell dashes and code b
 
 | Section | Lessons | EN ok | EN stale | EN missing | EN line diff | UK ok | UK stale | UK missing |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| foundation | 23 | 23 | 0 | 0 | 0 | 23 | 0 | 0 |
+| foundation | 24 | 24 | 0 | 0 | 0 | 24 | 0 | 0 |
 | betaflight | 23 | 23 | 0 | 0 | 0 | 23 | 0 | 0 |
-| inav | 16 | 16 | 0 | 0 | 0 | 16 | 0 | 0 |
+| inav | 17 | 17 | 0 | 0 | 0 | 17 | 0 | 0 |
 | ardupilot | 24 | 24 | 0 | 0 | 0 | 24 | 0 | 0 |
-| px4 | 13 | 13 | 0 | 0 | 0 | 13 | 0 | 0 |
-| companion | 30 | 30 | 0 | 0 | 0 | 30 | 0 | 0 |
+| px4 | 14 | 14 | 0 | 0 | 0 | 14 | 0 | 0 |
+| companion | 31 | 31 | 0 | 0 | 0 | 31 | 0 | 0 |
 | link | 7 | 7 | 0 | 0 | 0 | 7 | 0 | 0 |
 | tools | 7 | 7 | 0 | 0 | 0 | 7 | 0 | 0 |
 | electronics | 11 | 11 | 0 | 0 | 0 | 11 | 0 | 0 |
@@ -109,18 +109,18 @@ rows of `## references`, front matter, macro lines, whole-cell dashes and code b
 | math | 3 | 3 | 0 | 0 | 0 | 3 | 0 | 0 |
 | ros2 | 6 | 6 | 0 | 0 | 0 | 6 | 0 | 0 |
 | design | 4 | 4 | 0 | 0 | 0 | 4 | 0 | 0 |
-| **total** | **176** | **176** | **0** | **0** | **0** | **176** | **0** | **0** |
+| **total** | **180** | **180** | **0** | **0** | **0** | **180** | **0** | **0** |
 
 | Banks | EN | UK |
 |---|---|---|
-| quizzes | 176/176 | 176/176 |
-| task banks | 136/136 | 136/136 |
+| quizzes | 180/180 | 180/180 |
+| task banks | 139/139 | 139/139 |
 
 | Catalog | Language | Translated | Absent from the file | Needed (English keys) |
 |---|---|---:|---:|---:|
-| ui | en | 1248 | 0 | 1248 |
-| ui | uk | 1248 | 0 | 1248 |
-| data | en | 2984 | 0 | 2984 |
-| data | uk | 2984 | 0 | 2984 |
-| diagrams | en | 4718 | 0 | 4718 |
-| diagrams | uk | 4718 | 0 | 4718 |
+| ui | en | 1249 | 0 | 1249 |
+| ui | uk | 1249 | 0 | 1249 |
+| data | en | 3038 | 0 | 3038 |
+| data | uk | 3038 | 0 | 3038 |
+| diagrams | en | 4732 | 0 | 4732 |
+| diagrams | uk | 4732 | 0 | 4732 |

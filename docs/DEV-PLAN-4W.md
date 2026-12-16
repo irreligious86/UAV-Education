@@ -83,7 +83,8 @@ without blocking the rest.
 | P6 | [x] | Documents catch up: `MULTIUSER-PLAN.md` go-live section, README and CONTRIBUTING (the site lives on the VPS, GitHub Pages forwards), audit-register entries for today's defects (stale service worker, missing CORS, step-format mismatch). |
 | P7 | [x] | Light theme: one light palette, with every diagram, section colour and tag checked for contrast; added only if all pass. |
 | P8 | [ ] | *Alex*: **done 7 Dec** — SMTP key set (`set-smtp.sh`) and `signupOpen: true` in `assets/backend-config.js`. **Left:** sign-up, confirmation mail and password reset tested end to end on the live site. |
-| P9 | [~] | Logs across the four firmwares (Alex, 16 Dec): (a) `px4-logs` with `examples/px4-log-report` — done 16 Dec in ru/en/uk, with its 9-question quiz (a skill module needs a quiz or tasks, now checked by `check_competencies.py`); (b) `inav-blackbox` with `examples/inav-blackbox-report` — done 16 Dec in ru/en/uk with its 9-question quiz; (c) a cross-firmware log workflow; then quiz and task bank for them. |
+| P9 | [x] | Logs across the four firmwares (Alex, 16 Dec): (a) `px4-logs` with `examples/px4-log-report`; (b) `inav-blackbox` with `examples/inav-blackbox-report`; (c) `diag-logs`, one order of log analysis for all four firmwares; each in ru/en/uk with a quiz and task bank, done 16 Dec. Lab safety review of all three in stage 0 (16 Dec, PR #23). |
+| P10 | [~] | Short beginner ArduPilot articles from ardupilot.org (Alex, 16 Dec): `ap-quick-firmware`, `ap-quick-calib`, `ap-quick-prearm` in ru/en/uk with quizzes, in PRs #17 → #19 → #20, waiting for Alex's merge; lab-safety rows go in the register after the merge. |
 
 ### Effects on the slot tables
 
@@ -102,6 +103,8 @@ without blocking the rest.
 `docs/NEXT-STEPS.md`, and every run ends by re-planning that queue from its own results, Alex's notes
 in `PLAN-INBOX.md`, the audit register, CI and this backlog (rules in `NEXT-STEPS.md`). "The earliest
 open step" in a run's message means that top row. This file stays the backlog and the record.
+
+**Changed 2026-12-16 (Alex approved the audit plan): staged plan to the ready tag.** The order of work is the nine stages of `docs/AUDIT-2026-12-16.md` §6; the slot tables below stay the backlog that the stages draw from. Slots 85–87, 93–94, 97–98 and 101 are deferred and slot 106 is dropped, as that plan lists. A slot marked `[-]` is dropped.
 
 **Changed 2026-12-03 20:10 UTC (Alex): one step every hour instead of every 6 hours.** The slot
 numbers and the order of steps stay; the start times in the tables below are no longer binding.
@@ -259,7 +262,7 @@ Slots 57–84, 17 Dec 19:20 to 24 Dec 13:20 UTC.
 | 63 | Sat 19 Dec 07:20 | [x] | Engineering documentation, part 1: schematics, block diagrams, connection and pinout tables, bill of materials. |
 | 64 | Sat 19 Dec 13:20 | [x] | Engineering documentation, part 2: bench test protocols, fault logs, technical reports, document versioning, Git and change control. Done 15 Dec in ru/en/uk; versioning and Git as cross-links (B8, B9 covered). |
 | 65 | Sat 19 Dec 19:20 | [x] | Fact-check of the documentation block; quiz and task bank. Done 16 Dec: quiz and task bank in ru/en/uk, `eng-docs` placed in the ArduPilot path; the facts were checked in slot 64. |
-| 66 | Sun 20 Dec 01:20 | [ ] | Electronics, audit of the 11 existing modules against the brief's list; exact list of sections to add. |
+| 66 | Sun 20 Dec 01:20 | [ ] | Electronics, audit of the 11 existing modules against the brief's list; exact list of sections to add. The two urgent items (GAPS C1, C2) were folded into slot 67 on 16 Dec; the audit itself is still open and is part of stage 2 (`docs/AUDIT-2026-12-16.md` §3.1). |
 | 67 | Sun 20 Dec 07:20 | [x] | Electronics: reverse-polarity, over-voltage and short-circuit protection; linear regulators against DC-DC converters; thermal calculation. Done 16 Dec in ru/en/uk (GAPS C1 P-MOSFET gate, C2 TVS); linear against DC-DC and the fuse were already in `el-power-design`; C5 thermal moves to `el-bench-power` (slot 68). |
 | 68 | Sun 20 Dec 13:20 | [ ] | Electronics: supply filtering and ripple, oscilloscope measurement lab, electronic-load lab, lab power supply lab. |
 | 69 | Sun 20 Dec 19:20 | [ ] | Electronics: connectors, contact quality, assembly quality, choosing components by ratings. |
@@ -306,7 +309,7 @@ Slots 85–112, 24 Dec 19:20 to 31 Dec 13:20 UTC.
 | 103 | Tue 29 Dec 07:20 | [ ] | Audit register: every open finding is closed or reclassified with a reason. |
 | 104 | Tue 29 Dec 13:20 | [ ] | Independent audit of 20 randomly chosen modules by a fresh checker. |
 | 105 | Tue 29 Dec 19:20 | [ ] | Fixes from the random audit. |
-| 106 | Wed 30 Dec 01:20 | [ ] | Ukrainian (frozen): fix the invalid quiz, publish the list of stale lessons. No translation work. **Superseded** by the plan correction of 7 Dec (replaced by L5–L8; Ukrainian done 13 Dec); dropping the row waits for Alex — review 13 Dec. |
+| 106 | Wed 30 Dec 01:20 | [-] | Ukrainian (frozen): fix the invalid quiz, publish the list of stale lessons. No translation work. **Superseded** by the plan correction of 7 Dec (replaced by L5–L8; Ukrainian done 13 Dec); dropped with the plan Alex approved on 16 Dec (`docs/AUDIT-2026-12-16.md` §6) — review 13 Dec. |
 | 107 | Wed 30 Dec 07:20 | [ ] | Acceptance check against section 9 of the brief, item by item, with links to evidence. |
 | 108 | Wed 30 Dec 13:20 | [ ] | Buffer for steps that slipped. (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
 | 109 | Wed 30 Dec 19:20 | [ ] | Buffer for steps that slipped. (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
