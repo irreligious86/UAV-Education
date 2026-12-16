@@ -18,7 +18,7 @@ related:
 next:
   - ap-setup-scratch
 source: content/ardupilot/ap-quick-firmware.md
-source_hash: 150386ae91db
+source_hash: 75fd5effa9d1
 ---
 
 ## summary
@@ -66,7 +66,7 @@ Three things break the connection most often:
 - **A broken port protocol.** On F7/H7 boards with CAN the USB port is double (composite). If you load a parameter file from another board onto such a board and the protocol of its "own" `SERIALn` changes, the link is lost after a reboot. The fix is to switch to the Composite USB driver and set the protocol back to 2 (MAVLink2).
 
 ### How to tell that it worked
-After CONNECT, the Messages tab and the HUD show the firmware version and the vehicle type. On the Flight Data screen tilt the board: the HUD horizon should tilt the same way, which means the firmware runs and reads the IMU. `PreArm: …` messages on a fresh board are normal: the accelerometer, compass and radio are not calibrated yet. Calibrations and these messages are covered in the next short articles of this series.
+After CONNECT, the Messages tab and the HUD show the firmware version and the vehicle type. On the Flight Data screen tilt the board: the HUD horizon should tilt the same way, which means the firmware runs and reads the IMU. `PreArm: …` messages on a fresh board are normal: the accelerometer and compass are not calibrated yet, and without a receiver you get `RC not found`. Calibrations and these messages are covered in the next short articles of this series.
 
 {{lesson:ap-setup-scratch|Next in order: frame, ports, receiver, motors and calibrations, all 17 steps of setup from scratch.}}
 
@@ -104,7 +104,7 @@ Config → Full Parameter List → Save to file, with a name like `2026-12-16_de
 
 Self-check: the lab is done when you have written down what was on the board and how it was flashed, you have the version line from Messages, the HUD horizon follows the board, and the dated `.param` file was saved before any change.
 
-**Reference for the self-check.** A MatekH743 board with Betaflight shows up as `Betaflight` or `STM32 Virtual ComPort` → the DFU path, the file `arducopter_with_bl.hex` from `Copter/stable/MatekH743`; after a reboot it shows up as a COM port named after the board, Mission Planner connects at 115200, Messages shows `ArduCopter V4.7.x` and the board name, and the horizon follows the tilt. Among the messages of a fresh board, refusals for accelerometer, compass and radio calibration are expected; in SITL there are almost none, because the calibrations are already set by the simulator parameters (`copter.parm`).
+**Reference for the self-check.** A MatekH743 board with Betaflight shows up as `Betaflight` or `STM32 Virtual ComPort` → the DFU path, the file `arducopter_with_bl.hex` from `Copter/stable/MatekH743`; after a reboot it shows up as a COM port named after the board, Mission Planner connects at 115200, Messages shows `ArduCopter V4.7.x` and the board name, and the horizon follows the tilt. Among the messages of a fresh board, expect `3D Accel calibration needed`, `Compass not calibrated` and, if no receiver is connected, `RC not found`; in SITL there are almost none, because the calibrations are already set by the simulator parameters (`copter.parm`).
 
 ## diagnostics
 - **Symptom:** the board does not show up in the system at all
