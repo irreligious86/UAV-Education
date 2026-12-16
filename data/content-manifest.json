@@ -388,6 +388,25 @@
           ],
           "sourceFile": "content/foundation/ops-applications.md",
           "type": "article"
+        },
+        {
+          "id": "diag-logs",
+          "title": "Разбор лога после инцидента: один порядок для Betaflight, INAV, ArduPilot и PX4",
+          "level": "L2",
+          "order": 24,
+          "readingTime": "35 мин",
+          "firmware": "Betaflight 2025.12, INAV 9.1, ArduPilot 4.7, PX4 1.18",
+          "status": "published",
+          "tags": [
+            "логи",
+            "диагностика",
+            "Blackbox",
+            "DataFlash",
+            "ULog",
+            "разбор инцидента"
+          ],
+          "sourceFile": "content/foundation/diag-logs.md",
+          "type": "article"
         }
       ]
     },

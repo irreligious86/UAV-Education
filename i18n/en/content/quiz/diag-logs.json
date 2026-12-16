@@ -1,0 +1,106 @@
+{
+ "source_hash": "a4494ae59661",
+ "module": "diag-logs",
+ "pass": 80,
+ "questions": [
+  {
+   "q": "A quadcopter crashed in a field. You opened the log. Where do you start?",
+   "options": [
+    "From the PID plots and the noise spectrum: a crash is almost always explained by the filters",
+    "From log integrity and the disarm reason code",
+    "From the satellite count and GPS accuracy before the crash",
+    "From the route map in Explorer, to see exactly where it fell"
+   ],
+   "answer": 1,
+   "explain": "The order is the same for every firmware: is the log whole, who stopped the motors and why, what changed before that, mechanics, navigation. If the log ended in a failsafe, analysing the filters makes no sense."
+  },
+  {
+   "q": "The log is cut off in the air and there is no disarm event. What is most likely?",
+   "options": [
+    "A link failsafe with the DROP procedure: it always cuts the log off with no event",
+    "Power was lost or the flight controller rebooted",
+    "The crash detector triggered, and it disarms without recording a reason",
+    "The pilot bumped the arm switch"
+   ],
+   "answer": 1,
+   "explain": "Every firmware disarm, failsafe and crash detector included, is logged with a reason code. A log with no disarm event means power: the battery connector, the BEC, a brownout, a battery that came loose."
+  },
+  {
+   "q": "ArduPilot Copter: `MODE` with `ModeNum` 9 (Land) and `Rsn` 4, next to it `ERR` 6/1, then `ARM` with `ArmState` 0 and `Method` 13. Who stopped the motors?",
+   "options": [
+    "The battery failsafe: it cut the motors in the air, which is why `Method` is 13",
+    "The land detector after the Land that the battery failsafe started",
+    "The pilot, with the arm switch",
+    "The EKF failsafe, because `Rsn` 4 is the EKF"
+   ],
+   "answer": 1,
+   "explain": "`Rsn` 4 is the battery failsafe, which changed the mode to Land. `Method` 13 LANDED is a disarm after the landing. The EKF failsafe is `Rsn` 6, and it also lands rather than disarms."
+  },
+  {
+   "q": "What does the `flightModeFlags` field hold in a Betaflight log?",
+   "options": [
+    "The position of the mode switches, not the active mode",
+    "The active flight mode, with failsafe, GPS Rescue and landing included",
+    "The mode that GPS Rescue started",
+    "Failsafe stage flags, one bit per stage"
+   ],
+   "answer": 0,
+   "explain": "In Betaflight `flightModeFlags` is the switch mask. GPS Rescue by failsafe shows in `failsafePhase` = 6, not in this field."
+  },
+  {
+   "q": "INAV: `NAV_RTH` is in `activeFlightModeFlags`, but `NAVRTH` is not in `flightModeFlags`. What does that mean?",
+   "options": [
+    "The pilot started RTH with a switch",
+    "Something other than the pilot started RTH: a failsafe or other automation",
+    "A logging error: the two fields must always match",
+    "RTH was not really active: active modes are always logged one frame late"
+   ],
+   "answer": 1,
+   "explain": "`flightModeFlags` are the switches, `activeFlightModeFlags` is what is really running. A mode among the active ones and not among the switches was started by the firmware."
+  },
+  {
+   "q": "PX4: the RC is lost, `nav_state` 2 → 5 (AUTO_RTL), the aircraft lands, `latest_disarming_reason` = 6. Why not 14 FAILSAFE?",
+   "options": [
+    "It is a mistake: an RC loss always writes 14",
+    "The land detector stopped the motors, and the failsafe only changed the mode",
+    "In PX4 1.18, code 6 means the RC loss failsafe, and 14 the loss of the GCS link",
+    "The pilot disarmed with the sticks after the landing"
+   ],
+   "answer": 1,
+   "explain": "6 is ARM_DISARM_REASON_LANDING. The failsafe started the return, and the land detector did the disarm. It would be 14 if the failsafe had disarmed by itself."
+  },
+  {
+   "q": "ArduPilot: after power-up, several old logs are missing from the SD card. What could have happened?",
+   "options": [
+    "Mission Planner erases the logs on the card after every download over MAVLink",
+    "At boot ArduPilot deleted old `.BIN` files to keep `LOG_FILE_MB_FREE` of free space",
+    "The card is damaged: ArduPilot never deletes logs by itself, so the file system must have erased them",
+    "The logs moved to the flight controller memory"
+   ],
+   "answer": 1,
+   "explain": "At boot ArduPilot deletes the oldest logs while the free space is below `LOG_FILE_MB_FREE` (500 MB on an SD card by default). Take the log you need right after the flight."
+  },
+  {
+   "q": "INAV 9.1. You need to see 5 seconds after the disarm, for example after an impact. Which setting?",
+   "options": [
+    "`blackbox_arm_control = 5`",
+    "`blackbox_mode = ALWAYS`",
+    "`LOG_DISARMED = 1`",
+    "`failsafe_recovery_delay = 5`"
+   ],
+   "answer": 0,
+   "explain": "In INAV `blackbox_arm_control` from 1 to 60 is how many seconds logging continues after the disarm. `blackbox_mode` is a Betaflight setting, `LOG_DISARMED` ArduPilot, and `failsafe_recovery_delay` is the delay before leaving a failsafe, which has nothing to do with logging."
+  },
+  {
+   "q": "You want to post a log on a forum. What do you decide before posting?",
+   "options": [
+    "Remove the PID parameters from the log: without that the forum rejects the file as too large",
+    "Whether you are ready to show the take-off coordinates and the route",
+    "Nothing: logs hold no data about where you flew",
+    "Convert the log time to local time, or nobody can read it"
+   ],
+   "answer": 1,
+   "explain": "The logs of all four firmwares hold GPS: the take-off point and the route. Flight Review publishes a log openly by default. If you do not want to show the place, post the report output or a test log from somewhere else."
+  }
+ ]
+}

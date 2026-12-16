@@ -42,7 +42,8 @@
             "bf-hd-osd-video",
             "ops-field",
             "ops-case-studies",
-            "diag-troubleshooting"
+            "diag-troubleshooting",
+            "diag-logs"
           ]
         },
         {
@@ -157,7 +158,8 @@
             "inav-mixer-vtol",
             "inav-ipf",
             "inav-led-pinio-beeper",
-            "diag-troubleshooting"
+            "diag-troubleshooting",
+            "diag-logs"
           ]
         }
       ],
@@ -195,7 +197,8 @@
             "ap-sitl",
             "ap-missions",
             "ap-lua",
-            "diag-troubleshooting"
+            "diag-troubleshooting",
+            "diag-logs"
           ]
         },
         {
@@ -1496,6 +1499,31 @@
             ]
           },
           "url": "m/diag-troubleshooting.html"
+        },
+        {
+          "id": "diag-logs",
+          "title": "Розбір логу після інциденту: один порядок для Betaflight, INAV, ArduPilot і PX4",
+          "level": "L2",
+          "hours": 3,
+          "status": "published",
+          "prerequisites": [
+            "diag-troubleshooting"
+          ],
+          "objectives": [
+            "налаштувати запис логу до польоту й знайти код причини дизарму в Betaflight, INAV, ArduPilot і PX4",
+            "розбирати лог будь-якої з чотирьох прошивок в одному порядку: цілісність, причина дизарму, що змінилося перед нею, механіка, навігація",
+            "відрізняти перемикач від режиму і failsafe від дії пілота за полями логу"
+          ],
+          "lab": {
+            "title": "Розбір логу в одному порядку: дизарм на столі, синтетичний лог, чотири фрагменти, свій лог",
+            "criteria": [
+              "Код дизарму тумблером знайдено в лозі зі столу, і він збігся з таблицею",
+              "Картка інциденту за синтетичним логом відповідає на п’ять запитань, у кожному рядку поле й час",
+              "За чотирма фрагментами названо причину, поле, де її видно, і наступний крок",
+              "Картку свого логу заповнено, незнайдену причину позначено «не встановлено»"
+            ]
+          },
+          "url": "m/diag-logs.html"
         },
         {
           "id": "per-fpv-footage",
