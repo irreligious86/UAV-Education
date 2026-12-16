@@ -42,7 +42,8 @@
             "bf-hd-osd-video",
             "ops-field",
             "ops-case-studies",
-            "diag-troubleshooting"
+            "diag-troubleshooting",
+            "diag-logs"
           ]
         },
         {
@@ -157,7 +158,8 @@
             "inav-mixer-vtol",
             "inav-ipf",
             "inav-led-pinio-beeper",
-            "diag-troubleshooting"
+            "diag-troubleshooting",
+            "diag-logs"
           ]
         }
       ],
@@ -195,7 +197,8 @@
             "ap-sitl",
             "ap-missions",
             "ap-lua",
-            "diag-troubleshooting"
+            "diag-troubleshooting",
+            "diag-logs"
           ]
         },
         {
@@ -1496,6 +1499,31 @@
             ]
           },
           "url": "m/diag-troubleshooting.html"
+        },
+        {
+          "id": "diag-logs",
+          "title": "Reading a log after an incident: one order for Betaflight, INAV, ArduPilot and PX4",
+          "level": "L2",
+          "hours": 3,
+          "status": "published",
+          "prerequisites": [
+            "diag-troubleshooting"
+          ],
+          "objectives": [
+            "set up logging before the flight and find the disarm reason code in Betaflight, INAV, ArduPilot and PX4",
+            "read a log from any of the four firmwares in one order: integrity, disarm reason, what changed before it, mechanics, navigation",
+            "tell a switch from a mode and a failsafe from a pilot action by the log fields"
+          ],
+          "lab": {
+            "title": "Reading a log in one order: a bench disarm, a synthetic log, four excerpts, your own log",
+            "criteria": [
+              "The switch disarm code is found in the bench log and matches the table",
+              "The incident card for the synthetic log answers the five questions, with a field and a time on every line",
+              "For the four excerpts, the reason, the field where it shows and the next step are named",
+              "The card for your own log is filled in, and a reason not found is marked “not established”"
+            ]
+          },
+          "url": "m/diag-logs.html"
         },
         {
           "id": "per-fpv-footage",

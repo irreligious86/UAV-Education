@@ -16,10 +16,11 @@ related:
   - bf-failsafe
   - el-measure
   - ops-case-studies
+  - diag-logs
 next:
   - bf-blackbox
 source: content/foundation/diag-troubleshooting.md
-source_hash: bcd150a77954
+source_hash: 3cc056b67dfd
 ---
 
 ## summary
@@ -98,7 +99,7 @@ The aircraft disarmed, switched off or flew the wrong way. In the air the recove
 | Firmware | Where the reason is recorded | What else to look at |
 |---|---|---|
 | Betaflight 2025.12 | Blackbox: the disarm event carries a reason code (`flightLogDisarmReason_e` in `fc/core.h`): 0 ARMING_DISABLED, 1 FAILSAFE, 2 THROTTLE_TIMEOUT, 3 STICKS, 4 SWITCH, 5 CRASH_PROTECTION, 6 RUNAWAY_TAKEOFF, 7 GPS_RESCUE, 8 SERIAL_COMMAND, 9 LANDING, 10 CRASHFLIP | `failsafePhase`, `rssi`, `vbatLatest`, `eRPM[n]`, `motor[n]` in the last seconds |
-| ArduPilot 4.7 | DataFlash: `ARM` with `ArmState` = 0 and the `Method` field (2 switch, 7 battery failsafe, 12 crash check, 13 landing, 16 radio failsafe, 17 the `DISARM_DELAY` delay, 24 EKF failsafe); `ERR` with `Subsys`/`ECode` | `MODE.Rsn` (who changed the mode), `EV`, `MSG`, `POWR.VCC`, `BAT`, `XKF4`, `VIBE` |
+| ArduPilot 4.7 | DataFlash: `ARM` with `ArmState` = 0 and the `Method` field (2 switch, 7 battery failsafe, 12 crash check, 13 landing, 16 radio failsafe, 17 the `DISARM_DELAY` delay, 18 GCS failsafe; an EKF failsafe does not disarm by itself but lands: `MODE.Rsn` 6); `ERR` with `Subsys`/`ECode` | `MODE.Rsn` (who changed the mode), `EV`, `MSG`, `POWR.VCC`, `BAT`, `XKF4`, `VIBE` |
 | INAV 9.1 | the OSD statistics screen after disarming: the `DISARMED BY` line (TIMEOUT, STICKS, SWITCH, FAILSAFE, NAV SYS, LANDING); the Blackbox ends with the line `End of log (disarm reason:N)` with 1 TIMEOUT, 2 STICKS, 4 SWITCH, 6 FAILSAFE, 7 NAVIGATION, 8 LANDING | voltage, RSSI, navigation state before the end of the log |
 | PX4 1.18 | ULog, the `vehicle_status` topic: `latest_disarming_reason` (1 stick gesture, 2 RC switch, 3/4 command, 5 mission start, 6 landing, 7 preflight inaction, 8 kill switch, 13 RC button, 14 failsafe), the `failsafe` flag, `failure_detector_status` | Flight Review: power, vibration, position estimate |
 

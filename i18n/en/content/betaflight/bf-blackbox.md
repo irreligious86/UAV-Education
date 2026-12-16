@@ -39,10 +39,12 @@ related:
   - bf-cli
   - bf-tuning-method
   - bf-motor-balance
+  - bf-failsafe
+  - diag-logs
 next:
   - bf-custom
 source: content/betaflight/bf-blackbox.md
-source_hash: 0ccc006fa19e
+source_hash: ce7ef6d08830
 ---
 
 ## summary
@@ -131,6 +133,35 @@ Events in the log (E frames) include in-flight adjustments: a value change made 
 
 ### The fields needed most often
 `gyroADC[0..2]` (after the filters), `gyroUnfilt[0..2]` (before, when the field is enabled), `setpoint[0..3]`, `rcCommand[0..3]`, `axisP/I/D/F[0..2]`, `motor[0..3]`, `eRPM[0..3]`, `vbatLatest`, `amperageLatest`, `rssi`, `debug[0..7]`, `flightModeFlags`, `stateFlags`, `failsafePhase`; events (E frames): arm/disarm, flight mode change, failsafe. The log header contains about 190 key parameters (PIDs, rates, filters, motors), but not the whole `diff`: there is no `aux`, `serial`, OSD or failsafe, and only `diff all` is a full backup.
+
+### Failure analysis: disarm, failsafe and modes
+A log is not only for tuning. After “it fell on its own”, “it shut off in the air” or “it went into failsafe”, the log answers three questions: who stopped the motors, when the link was lost, and what the controller was really doing. Everything below was checked against the Betaflight 2025.12.5 source and Blackbox Explorer 10.0.0.
+
+**How a log ends.** On disarm the firmware writes a Disarm event with a reason code and closes the log (with `blackbox_mode = ALWAYS` it stays open). In Explorer it is a marker on the graph, `Disarm: <reason>`. A log that stops in the air without this marker means the board lost power, rebooted or ran out of flash. Look at `vbatLatest` over the last seconds and at `flash_info`.
+
+| Code | Reason | When it fires |
+|---|---|---|
+| 0 | ARMING_DISABLED | arming was disabled over MSP (configurator, OSD menu) |
+| 1 | FAILSAFE | failsafe stage 2: DROP or the end of a failsafe landing |
+| 2 | THROTTLE_TIMEOUT | `auto_disarm_delay`: throttle at minimum, only with MOTOR_STOP and without airmode |
+| 3 | STICKS | disarm with the sticks |
+| 4 | SWITCH | the ARM switch |
+| 5 | CRASH_PROTECTION | `crash_recovery = DISARM`, or an impact during GPS Rescue |
+| 6 | RUNAWAY_TAKEOFF | runaway takeoff protection |
+| 7 | GPS_RESCUE | an impact while landing in GPS Rescue |
+| 8 | SERIAL_COMMAND | the code is reserved; nothing in 2025.12.5 uses it |
+| 9 | LANDING | an impact after takeoff with centred sticks and zero throttle, threshold `landing_disarm_threshold` (default 0, off) |
+| 10 | CRASHFLIP | leaving crash flip (turtle) mode |
+
+Explorer 10.0.0 only knows the names up to 8, so it shows 9 and 10 as numbers: `Disarm: 9` means LANDING.
+
+**The failsafe phase** is written in S frames as the `failsafePhase` field, next to `rxSignalReceived` (are packets arriving) and `rxFlightChannelsValid` (are the channels usable). Values in 2025.12: 0 IDLE, 1 RX_LOSS_DETECTED, 2 LANDING, 3 LANDED, 4 RX_LOSS_MONITORING, 5 RX_LOSS_RECOVERED, 6 GPS_RESCUE. Explorer names only 0–3 and shows the rest as numbers.
+
+**How long failsafe takes.** When packets stop, the controller holds the last channel values for 300 ms, then substitutes the rxfail values (stage 1). When there has been no valid data for longer than `failsafe_delay` (default 15, that is 1.5 s), stage 2 starts according to `failsafe_procedure`; the default is DROP, which is a disarm with code 1. The exception: if the throttle was at minimum for longer than `failsafe_throttle_low_delay` (default 100, that is 10 s), the controller disarms at once, with no stage 1 (except with the GPS Rescue procedure). Leaving failsafe needs `failsafe_recovery_delay` of valid data (default 5, that is 0.5 s). So in a log “the link dropped for 1 s and came back” looks like `rxSignalReceived = 0` with no change of `failsafePhase` to 2–3, and “it fell 1.5 s after the link was lost” looks like a Disarm with code 1.
+
+**Switch versus mode.** The `flightModeFlags` field in S frames and the mode change event record the mask of modes switched on by the switches (`rcModeActivationMask`), not what the controller is doing. When failsafe starts GPS Rescue on its own, the mask will not show it; look for `failsafePhase = 6`. The other way round, ANGLE on the switch does not yet mean the mode was working.
+
+**Syncing with video.** On arming, when the beeper sounds, the firmware writes a Sync beep event. That beep on the video's sound track lets you line the video up with the log.
 
 ### A method for reading a log in 5 minutes
 1. Blackbox Explorer: an overview of gaps (dropped frames), `vbat` under load and `rssi/LQ`.
@@ -281,6 +312,12 @@ Self-check: the lab is complete when:
 - **Symptom:** the log has no gyro before the filters
   - Possible cause: `blackbox_disable_gyrounfilt`, or an old version without the field.
   - What to do: enable the field (`set blackbox_disable_gyrounfilt = OFF`); on 4.5 `debug_mode = GYRO_SCALED` also works.
+- **Symptom:** the log ends in the air with no `Disarm` marker
+  - Possible cause: the board lost power, rebooted or ran out of flash.
+  - What to do: look at `vbatLatest` over the last 2 s and at `flash_info`; check the BEC, the battery connector and the board's power soldering.
+- **Symptom:** `Disarm: 1` 1–2 s after `rxSignalReceived` became 0
+  - Possible cause: a link loss and the default failsafe (DROP).
+  - What to do: find why the link was lost (antennas, range, LQ in the log); if you need a return home, set GPS Rescue as the failsafe procedure (`bf-failsafe`).
 
 ## references
 

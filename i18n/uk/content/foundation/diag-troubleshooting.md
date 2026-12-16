@@ -16,10 +16,11 @@ related:
   - bf-failsafe
   - el-measure
   - ops-case-studies
+  - diag-logs
 next:
   - bf-blackbox
 source: content/foundation/diag-troubleshooting.md
-source_hash: bcd150a77954
+source_hash: 3cc056b67dfd
 ---
 
 ## summary
@@ -98,7 +99,7 @@ INAV: вкладка Status показує причини (Navigation is unsafe,
 | Прошивка | Де записано причину | Що ще дивитися |
 |---|---|---|
 | Betaflight 2025.12 | Blackbox: подія дизарму несе код причини (`flightLogDisarmReason_e` у `fc/core.h`): 0 ARMING_DISABLED, 1 FAILSAFE, 2 THROTTLE_TIMEOUT, 3 STICKS, 4 SWITCH, 5 CRASH_PROTECTION, 6 RUNAWAY_TAKEOFF, 7 GPS_RESCUE, 8 SERIAL_COMMAND, 9 LANDING, 10 CRASHFLIP | `failsafePhase`, `rssi`, `vbatLatest`, `eRPM[n]`, `motor[n]` в останні секунди |
-| ArduPilot 4.7 | DataFlash: `ARM` з `ArmState` = 0 і полем `Method` (2 тумблер, 7 failsafe АКБ, 12 crash check, 13 посадка, 16 радіо-failsafe, 17 затримка `DISARM_DELAY`, 24 EKF-failsafe); `ERR` із `Subsys`/`ECode` | `MODE.Rsn` (хто змінив режим), `EV`, `MSG`, `POWR.VCC`, `BAT`, `XKF4`, `VIBE` |
+| ArduPilot 4.7 | DataFlash: `ARM` з `ArmState` = 0 і полем `Method` (2 тумблер, 7 failsafe АКБ, 12 crash check, 13 посадка, 16 радіо-failsafe, 17 затримка `DISARM_DELAY`, 18 failsafe зв'язку з GCS; EKF-failsafe сам не дизармить, а саджає: `MODE.Rsn` 6); `ERR` із `Subsys`/`ECode` | `MODE.Rsn` (хто змінив режим), `EV`, `MSG`, `POWR.VCC`, `BAT`, `XKF4`, `VIBE` |
 | INAV 9.1 | екран статистики OSD після дизарму: рядок `DISARMED BY` (TIMEOUT, STICKS, SWITCH, FAILSAFE, NAV SYS, LANDING); Blackbox закінчується рядком `End of log (disarm reason:N)` — 1 TIMEOUT, 2 STICKS, 4 SWITCH, 6 FAILSAFE, 7 NAVIGATION, 8 LANDING | напруга, RSSI, стан навігації перед кінцем логу |
 | PX4 1.18 | ULog, топік `vehicle_status`: `latest_disarming_reason` (1 жест стіками, 2 тумблер, 3/4 команда, 5 старт місії, 6 посадка, 7 бездіяльність до зльоту, 8 kill switch, 13 кнопка на пульті, 14 failsafe), прапорець `failsafe`, `failure_detector_status` | Flight Review: живлення, вібрації, оцінка положення |
 

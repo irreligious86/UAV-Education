@@ -120,6 +120,7 @@
     "ops-case-studies",
     "ops-maintenance",
     "diag-troubleshooting",
+    "diag-logs",
     "f-remote-id-security"
    ],
    "labs": [

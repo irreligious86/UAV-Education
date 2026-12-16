@@ -13,10 +13,11 @@ tags:
 related:
   - ap-ekf
   - bf-blackbox
+  - diag-logs
 next:
   - ap-lua
 source: content/ardupilot/ap-logs.md
-source_hash: 27affc462f0a
+source_hash: a91e55425cfa
 ---
 
 ## summary
@@ -28,6 +29,14 @@ ArduPilot writes a binary DataFlash log (`.bin`) to the SD card with hundreds of
 - **Telemetry log** (`.tlog`): what the GCS saw over the radio. Lower rate and with gaps, but it exists even if the SD card burned together with the vehicle.
 
 The `LOG_BITMASK` parameter sets what is logged; `LOG_DISARMED` enables logging before arming (useful for analyzing pre-arm problems).
+
+### Where the logs are and how to get them
+Checked against the ArduPilot 4.7.2 source (`libraries/AP_Logger`).
+
+- **Where.** On the SD card of a ChibiOS board, in the `APM/LOGS` folder, as files `00000001.BIN`, `00000002.BIN` and so on; the number of the latest log is next to them in `LASTLOG.TXT`. The number grows up to `LOG_MAX_FILES` (default 500), then starts again.
+- **When a new file starts.** By default there is one file per power-up, and recording starts at the first arm. With `LOG_FILE_DSRMROT = 1` the file is closed at every disarm: one flight, one file. After a disarm recording goes on for another 15 s, so the landing and what happened right after it are in the log.
+- **Old logs are deleted on their own.** At boot ArduPilot erases the oldest `.BIN` files until `LOG_FILE_MB_FREE` is free on the card (default 500 MB for SD). Download the log of an important flight right away, or after a few power-ups it may be gone.
+- **How to get them.** Mission Planner: the DataFlash Logs tab, the Download DataFlash Log Via Mavlink button (fast over USB, slow over a telemetry radio). Or take the card out and copy the whole `APM/LOGS` folder. If the SD card burned along with the aircraft, the `.tlog` in the Mission Planner folder on the laptop is still there.
 
 ### Messages to start with
 - `VIBE`: vibration, with `VibeX`, `VibeY`, `VibeZ` (m/s²) and `Clip`, the accelerometer clipping counter. The general limits in the ArduPilot documentation: below 30 is normal, above 60 almost certainly means altitude and position problems; on large props the goal is stricter, below 15 (see ap-heavy). Clipping should be zero.
@@ -41,6 +50,45 @@ The `LOG_BITMASK` parameter sets what is logged; `LOG_DISARMED` enables logging 
 - `GPS`: `NSats`, `HDop`. An HDOP below 1.5 is good, above 2.0 is suspicious; fewer than 12 satellites is poor.
 - `XKF1…XKF4`: the internals of EKF3 per core, estimates and variances (`XKF4`: `SV`, `SP`, `SH`, `SM` for velocity, position, height, compass).
 - `POWR`: the board `Vcc`. Fluctuations of more than 0.1–0.15 V hint at power problems.
+
+### Event codes: ARM, EV, MODE and ERR
+The numbers in these messages are codes from the source, not text. The tables below were checked against ArduPilot 4.7.2 (`AP_Logger.h`, `ModeReason.h`, `AP_Arming.h`, `ArduCopter/mode.h`).
+
+**ARM** is written at every arm and disarm: `ArmState` (1 armed, 0 not), `Forced` (bypassing the checks) and `Method`, who did it. For a crash analysis this is the first line: a disarm with `Method` 16 (RADIOFAILSAFE), 12 (CRASH) or 7 (BATTERYFAILSAFE) tells you at once where to look. Other common ones in Copter: 0 RUDDER (with the stick), 1 MAVLINK (from the GCS), 2 AUXSWITCH (a switch), 13 LANDED (an automatic disarm after landing: the land detector, the end of Land or RTL), 17 DISARMDELAY (an automatic disarm on the ground with zero throttle after `DISARM_DELAY`, 10 s by default).
+
+**MODE**: `Mode` is the mode number (Copter: 0 Stabilize, 2 AltHold, 3 Auto, 5 Loiter, 6 RTL, 9 Land, 16 PosHold, 21 SmartRTL), and `Rsn` is why it was entered:
+
+| `Rsn` | Reason | `Rsn` | Reason |
+|---|---|---|---|
+| 1 | pilot's switch or stick | 7 | GPS glitch |
+| 2 | command from the GCS | 8 | end of mission |
+| 3 | radio failsafe | 10 | geofence breach |
+| 4 | battery failsafe | 19 | crash failsafe |
+| 5 | GCS failsafe | 25 | general failsafe |
+| 6 | EKF failsafe | 32 | Lua script |
+
+**ERR**: `Subsys` is the subsystem and `ECode` is what happened to it. For failsafe subsystems `ECode` 1 means "triggered" and 0 means "cleared"; the pair of lines gives the duration.
+
+| `Subsys` | Subsystem | Common `ECode` |
+|---|---|---|
+| 2 | radio | 2: receiver frames are late |
+| 5 | radio failsafe | 1 triggered / 0 cleared |
+| 6 | battery failsafe | 1 / 0 |
+| 8 | GCS failsafe | 1 / 0 |
+| 9 | geofence failsafe | 1 / 0 |
+| 10 | mode change | a mode could not be entered (the mode number is the code) |
+| 11 | GPS | 2: glitch |
+| 12 | crash check | 1: crash, 2: loss of control |
+| 16 | EKF check | 2: bad variance, 0: recovered |
+| 17 | EKF/INAV failsafe | 1 / 0 |
+| 18 | barometer | 2: glitch |
+| 24 | EKF primary core change | the number of the new core |
+| 25 | thrust loss | 1: detected |
+| 29 | vibration failsafe | 1 / 0 |
+
+**EV** holds events that are not errors, in the `Id` field: 10 ARMED, 11 DISARMED, 18 LAND_COMPLETE, 19 LOST_GPS, 25 SET_HOME, 54 MOTORS_EMERGENCY_STOPPED, 60 EKF_ALT_RESET, 62 EKF_YAW_RESET, 67 GPS_PRIMARY_CHANGED. An EKF altitude or yaw reset in mid-flight explains a "jump" in `CTUN.Alt` with no real movement.
+
+Mission Planner and UAV Log Viewer turn many codes into names, but not all of them and not always for your version. If a name does not match the table, trust the code and the source of your version.
 
 ### Order of analysis
 1. **Does the log end abruptly?** A log that ends in the air means a power loss or a reboot.
@@ -132,6 +180,12 @@ Experienced members of the ArduPilot forum judge the third type harshly in that 
 
 Apply suggested changes one at a time, with a log before and after. Never load an AI-generated parameter list wholesale. One more thing: the log contains your home coordinates and route, so before you hand a `.bin` to a cloud service, decide whether you are willing to share them.
 
+### Pitfalls
+- **Time.** `TimeUS` is microseconds since the board powered up, not the time of day. To line the log up with video, use the moment of arming (`ARM.ArmState` = 1) or GPS time from the `GPS` message (`GWk`, `GMS`).
+- **Several EKF cores.** `XKF1…XKF4` are written for each core (the `C` field). Look at the core that was primary when the problem happened, and find a primary core change in `ERR` with `Subsys` 24.
+- **Parameters in the log are as of boot.** `PARM` is written at the start of the log and on a change. If a parameter was changed in flight from the GCS, look for a second `PARM` entry with the same name.
+- **The log drops data.** With a slow SD card or a large `LOG_BITMASK`, the logger rejects messages and the graphs get gaps in time. The count of rejected writes is the `DSF.Dp` field: if it grows, the gaps come from the logger, not from the firmware. CPU load and the number of overrun loops are in `PM` (`Load`, `NLon`, bit 3 of `LOG_BITMASK`).
+
 ### Place in the system
 
 - **Receives:** messages from every subsystem: `XKF1…XKF4` from the EKF (`ap-ekf`), `BAT` from the battery monitor calibrated in `ap-setup-scratch`, `RATE` and `PIDx` from the control loops (`ap-tuning`); `LOG_BITMASK` sets what is logged and how often.
@@ -216,6 +270,12 @@ Self-check: the lab is done when the DFReader script prints the `VIBE` median an
 - **Symptom:** `ERR` 16/17 before a crash
   - Possible cause: bad EKF variances from the compass, GPS, or vibration.
   - What to do: `XKF4` at that moment, then find the cause as in the previous module.
+- **Symptom:** the log of the flight you need is not on the card
+  - Possible cause: ArduPilot erased old logs to free `LOG_FILE_MB_FREE`, or recording never started because the aircraft was not armed.
+  - What to do: download the log right after the flight; for ground checks use `LOG_DISARMED = 3`.
+- **Symptom:** the altitude in `CTUN.Alt` jumps by metres while the video shows a steady hover
+  - Possible cause: an EKF altitude reset (`EV` 60) or a primary core change (`ERR` with `Subsys` 24).
+  - What to do: find these events next to the jump; then look at `XKF4` and the baro of the right core (`ap-ekf`).
 
 ## references
 - Diagnosing problems using Logs — ArduPilot Copter | https://ardupilot.org/copter/docs/common-diagnosing-problems-using-logs.html | primary | A
