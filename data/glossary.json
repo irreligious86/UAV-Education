@@ -1037,6 +1037,11 @@
       "module": "ap-quick-firmware"
     },
     {
+      "term": "Calibrate Level (поправка горизонта ArduPilot)",
+      "def": "Кнопка Mission Planner, которая после полной или простой калибровки акселерометра запоминает текущее положение аппарата в раме как горизонт: исправляет только крен и тангаж, до 10°, рыскание не трогает.",
+      "module": "ap-quick-calib"
+    },
+    {
       "term": "MOT_SPIN_ARM / MOT_SPIN_MIN",
       "def": "Доли выхода на моторы в ArduCopter: SPIN_ARM — обороты сразу после арма, SPIN_MIN — нижняя граница управляемой тяги (не меньше SPIN_ARM + 0.03). Подбираются по порогу трогания в Motor Test.",
       "module": "ap-setup-scratch"

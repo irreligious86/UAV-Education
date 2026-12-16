@@ -812,6 +812,12 @@
       "lab": 3
     },
     {
+      "id": "ap-quick-calib",
+      "quiz": true,
+      "tasks": 0,
+      "lab": 3
+    },
+    {
       "id": "ap-intro",
       "quiz": true,
       "tasks": 0,

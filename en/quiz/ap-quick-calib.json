@@ -1,0 +1,73 @@
+{
+  "source_hash": "4bdafdfe3e17",
+  "module": "ap-quick-calib",
+  "pass": 80,
+  "questions": [
+    {
+      "q": "The arrow on the flight controller points to the right side of the frame. What do you do before the accelerometer calibration?",
+      "options": [
+        "Calibrate the compass first",
+        "Set `AHRS_ORIENTATION` and reboot",
+        "Run Calibrate Level only",
+        "Nothing: the calibration finds the orientation"
+      ],
+      "answer": 1,
+      "explain": "The accelerometer calibration assumes the board orientation is already set. With a wrong `AHRS_ORIENTATION` it learns the wrong \"up\", and the compass inside the board may fail to calibrate."
+    },
+    {
+      "q": "During the six-position accelerometer calibration, what matters most each time you press Click when Done?",
+      "options": [
+        "Each side is exactly 90° from level",
+        "You hold the vehicle firmly in your hands",
+        "The vehicle is completely still",
+        "The battery is connected"
+      ],
+      "answer": 2,
+      "explain": "The wiki says being still at the moment of pressing matters more than the exact angle: apart from level, each position may be up to 20° off. Holding it in your hands is exactly what makes it move."
+    },
+    {
+      "q": "A board was calibrated on the bench and is now mounted in the frame slightly tilted. What does Calibrate Level do here?",
+      "options": [
+        "Corrects roll and pitch up to 10°",
+        "Redoes the full six-position calibration",
+        "Corrects roll, pitch and yaw",
+        "Replaces the compass calibration"
+      ],
+      "answer": 0,
+      "explain": "Calibrate Level only corrects pitch and roll, by up to 10°, and needs a full or simple calibration first. It does not touch yaw and does not replace any other calibration."
+    },
+    {
+      "q": "Compass calibration keeps failing indoors at a metal desk, with a phone in your pocket. What do you try first?",
+      "options": [
+        "Choose the most relaxed Fitness",
+        "Raise `COMPASS_OFFS_MAX` to 3000",
+        "Disable every compass and arm",
+        "Move away and empty your pockets"
+      ],
+      "answer": 3,
+      "explain": "Interference is the usual cause, so the wiki's order is: change the place and remove electronics first, then a more relaxed Fitness, then a higher `COMPASS_OFFS_MAX`, and only then disable a compass you do not trust."
+    },
+    {
+      "q": "On Radio Calibration, moving the pitch stick forward moves the pitch bar the opposite way. What do you do?",
+      "options": [
+        "Reverse pitch in the transmitter",
+        "Nothing: pitch is meant to move opposite",
+        "Set `RC2_REVERSED = 1`",
+        "Swap channels 2 and 3"
+      ],
+      "answer": 1,
+      "explain": "For ArduPilot the pitch bar should move opposite to the stick, while roll, throttle and yaw follow it. Reversing here would make stick forward pull the vehicle backwards."
+    },
+    {
+      "q": "The radio was never calibrated: `RC1..4_MIN/MAX` are still 1100/1900. What does the ArduPilot 4.7 arming check say?",
+      "options": [
+        "`Throttle radio min too high`",
+        "`RC not calibrated`",
+        "Nothing about the radio: the defaults pass",
+        "`Roll radio max too low`"
+      ],
+      "answer": 2,
+      "explain": "Copter refuses to arm only if `RCn_MIN` is above 1300 or `RCn_MAX` below 1700 on one of the four main channels, and the defaults pass. The calibration is still needed for stick travel, hover throttle and the failsafe thresholds."
+    }
+  ]
+}

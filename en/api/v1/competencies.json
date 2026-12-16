@@ -296,6 +296,7 @@
    "can": "Sets up ArduPilot in Mission Planner: outputs, sensors, modes, failsafe and geofence",
    "modules": [
     "ap-quick-firmware",
+    "ap-quick-calib",
     "ap-intro",
     "ap-setup-scratch",
     "ap-outputs",
