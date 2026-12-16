@@ -26,7 +26,7 @@ related:
 next:
   - inav-missions
 source: content/inav/inav-blackbox.md
-source_hash: 5c2f17f98414
+source_hash: 9e832ba6fe63
 ---
 
 ## summary
@@ -44,6 +44,8 @@ INAV writes a Blackbox log to flash, an SD card or a serial port: main frames at
 | `FILE` | SITL only: a file `YYYY_MM_DD_HHMMSS.TXT` in the working directory | in the same place |
 
 The default depends on the board (`default_value: :target`): a board with flash usually has `SPIFLASH`, a board with a card slot `SDCARD`. Check with `get blackbox_device` rather than from memory.
+
+Logging runs only when the `BLACKBOX` feature is on: the CLI command `feature` must list it. The firmware does not turn it on by default on every board, only where the target sets it for flash. If it is missing: `feature BLACKBOX`, `save`. Without it no log appears at all, whatever the other settings are: in INAV 9.1 SITL the log file appeared only after this command.
 
 `blackbox_arm_control` sets when to log:
 - `0` (default): from arm to disarm. Nothing after the disarm goes into the log: the last frame is the moment of the disarm.
@@ -221,7 +223,7 @@ The conclusion in five lines: the prop or motor 3 from 40 s (`accVib` ×3.5, mot
 > - **Steps:** 1 is the synthetic log and report; 2 is recording and decoding on the bench; 3 is a failsafe on the bench without props; 4 is a real flight; 5 is the five-line analysis
 > - **Expected result:** on the synthetic log a report with exit code 1 and every defect found, on the clean flight no WARN or FAIL; your own log decoded, the disarm reason found with `grep -a`; in the bench log the signal loss, the failsafe phase change and the delay between them are visible; a five-line analysis next to each log
 > - **Pass criteria:** logging gaps and the disarm reason are found; RTH by failsafe is told from RTH by switch; vibration, rate tracking, motors and power are assessed; satellites, `navEPH` and `POS_TRUSTED` are checked; every analysis has five points with a field, a time and a number; in full in the "Self-check" at the end
-> - **Typical errors:** the log is empty because the `BLACKBOX` mode is on an unused channel; `flightModeFlags` is taken for the real mode; event times from `.event` are compared with the report's times without subtracting the log start time; multicopter thresholds on a plane
+> - **Typical errors:** there is no log because the `BLACKBOX` feature is off; the log is empty because the `BLACKBOX` mode is on an unused channel; `flightModeFlags` is taken for the real mode; event times from `.event` are compared with the report's times without subtracting the log start time; multicopter thresholds on a plane
 > - **Safety:** steps 2 and 3 only without props; the failsafe in step 3 is checked on the bench, the in-flight check is in `inav-setup-scratch`, in its order; do not post the Explorer map with your home coordinates publicly
 
 ### Step 1. Synthetic log and report
@@ -238,7 +240,7 @@ Compare the output with the worked example above. Then change one threshold (`--
 A question for this step: the clean flight also has an RTH, yet the report does not say `RTH by failsafe`. Why? The answer is in the clean flight's `flightModeFlags` after 70.6 s.
 
 ### Step 2. Recording and decoding on the bench
-1. Take the props off. In the CLI: `get blackbox_device`, `get blackbox_arm_control`, `blackbox` (the list of groups). Check that the `BLACKBOX` mode is not assigned, or is switched on.
+1. Take the props off. In the CLI: `feature` (`BLACKBOX` must be in the list), `get blackbox_device`, `get blackbox_arm_control`, `blackbox` (the list of groups). Check that the `BLACKBOX` mode is not assigned, or is switched on.
 2. `set blackbox_arm_control = 5`, `save`. Arm, move the sticks for 20–30 s, disarm.
 3. Download the log (flash through Configurator, SD by taking the card out or with `msc`). In SITL with `blackbox_device = FILE` the file appears in the working directory: that way you can check decoding without a board at all.
 4. Without a decoder: `grep -a "^H Firmware revision" LOG00001.TXT`, `grep -a "H looptime" LOG00001.TXT`, `grep -a "End of log" LOG00001.TXT`. Write down the disarm reason and check it against the table: a disarm by switch is 4.
@@ -263,6 +265,9 @@ Self-check: the lab is done when on the synthetic log the report ended with exit
 **Reference for the self-check.** A correct result: every statement of the analysis can be found in the CSV by field and time, as in the worked example. The answer to the question for step 1: in the clean flight after 70.6 s `NAVRTH` is among the switches, so the pilot started RTH. Typical wrong results: (1) "the pilot started RTH" because `navState` went to RTH: `navState` does not say who started it, the difference between `flightModeFlags` and `activeFlightModeFlags` does; (2) "the failsafe triggered late" because the `RX_LOSS_DETECTED` phase is not visible: it is not supposed to be visible; (3) "the GPS is broken" because at 54 s it left the point: the receiver lost satellites for 4 s, after 57 s the position is trusted again, and what needs fixing is the antenna installation and interference (`inav-gps`).
 
 ## diagnostics
+- **Symptom:** after an arm and a disarm there is no new log at all
+  - Possible cause: the `BLACKBOX` feature is off; `blackbox_device` points at the wrong storage.
+  - What to do: `feature` in the CLI, and if `BLACKBOX` is missing, `feature BLACKBOX`, `save`; `get blackbox_device`.
 - **Symptom:** the log holds only the header, or is much shorter than the flight
   - Possible cause: the `BLACKBOX` mode is assigned and its switch was off; the flash is full.
   - What to do: check the Modes tab and `flash_info`; download and erase the flash before flying.
@@ -295,7 +300,7 @@ Self-check: the lab is done when on the synthetic log the report ended with exit
 - INAV Blackbox Explorer | https://github.com/iNavFlight/blackbox-log-viewer | primary | A
 
 ## checklist
-- I know where the log goes (`blackbox_device`) and when (`blackbox_arm_control`, the `BLACKBOX` mode)
+- I know whether logging is on (the `BLACKBOX` feature), where the log goes (`blackbox_device`) and when (`blackbox_arm_control`, the `BLACKBOX` mode)
 - Before analysing a crash I set logging to continue 5–10 s after the disarm
 - I get the disarm reason with `grep -a "End of log"` and check it against the INAV table
 - I tell RTH by failsafe from RTH by switch with `activeFlightModeFlags`
