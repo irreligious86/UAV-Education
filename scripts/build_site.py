@@ -83,6 +83,12 @@ FIELD_KEYS = {
 TRANSLATION_STATE: dict[str, dict[str, str]] = {}   # lang -> module id -> "ok" | "stale" | "missing"
 
 
+
+# The status badge ("ОСВОЕН", "СДАН", "ЗАЧТЁН" ...) is an empty, hidden placeholder in the static page; assets/app.js
+# writes the label only when the visitor's own progress earns it (plan slot 92), so crawlers, text readers and a
+# new visitor never see a status that nobody earned.
+DONE_BADGE = '<span class="gc-tag" data-state="ok" data-done-badge hidden></span>'
+
 def localized_text(src: Path) -> str:
     """The current language's translation of a source file if it exists, else the source."""
     if i18n.lang() != i18n.SOURCE:
@@ -404,7 +410,7 @@ def module_row(m: dict, n: int, base: str, path_id: str | None = None, shared: b
         tags.append(f'<span class="gc-tag">{hours_text(m["hours"])}</span>')
     if planned:
         tags.append(status_tag("planned"))
-    tags.append(f'<span class="gc-tag" data-state="ok" data-done-badge hidden>{_("ПРОЙДЕН")}</span>')
+    tags.append(DONE_BADGE)
     sec_title = (m.get("articleMeta") or {}).get("stackTitle")
     if sec_title:
         tags.insert(0, f'<span class="gc-tag sec-chip"{sec_attr(module_section(m))}>{esc(sec_title)}</span>')
@@ -433,7 +439,7 @@ def render_group(g: dict, model: dict, base: str) -> str:
           <p class="gc-label gc-muted">{_("Итоговый проект")}</p>
           <strong>{esc(c['title'])}</strong>
           <div class="gc-muted">{_("Результат:")} {esc(c['result'])}</div>
-          <div class="gc-card__meta"><span class="gc-tag" data-state="ok" data-done-badge hidden>{_("СДАН")}</span></div>
+          <div class="gc-card__meta">{DONE_BADGE}</div>
         </a>"""
     goal = f'\n        <p class="track__goal">{esc(g["goal"])}</p>' if g.get("goal") else ""
     qual_link = (f'\n        <p class="track__control"><a href="{base}pages/qualification.html?dir=engineer">{_("Практическая квалификация")}</a> <span class="gc-muted">{_("— приёмка итоговых проектов: обязательные пункты, рубрика, защита")}</span></p>'
@@ -514,7 +520,7 @@ def render_path(p: dict, model: dict) -> str:
         g = next((g for g in model["groups"] if g.get("capstone", {}).get("id") == cid), None)
         if g:
             c = g["capstone"]
-            caps.append(f'<a class="gc-card capstone-card" href="{base}cap/{esc(cid)}.html" data-module-id="{esc(cid)}"><p class="gc-label gc-muted">{_("Итоговый проект")}</p><strong>{esc(c["title"])}</strong><div class="gc-muted">{esc(c["result"])}</div><div class="gc-card__meta"><span class="gc-tag" data-state="ok" data-done-badge hidden>{_("СДАН")}</span></div></a>')
+            caps.append(f'<a class="gc-card capstone-card" href="{base}cap/{esc(cid)}.html" data-module-id="{esc(cid)}"><p class="gc-label gc-muted">{_("Итоговый проект")}</p><strong>{esc(c["title"])}</strong><div class="gc-muted">{esc(c["result"])}</div><div class="gc-card__meta">{DONE_BADGE}</div></a>')
     caps_html = (f'<h2 class="gc-title section-title">{_("Итоговые проекты")}</h2>{"".join(caps)}'
                  f'<p class="track__control"><a href="{base}pages/qualification.html?dir={esc(p["id"])}">{_("Практическая квалификация")}</a> <span class="gc-muted">{_("— приёмка итоговых проектов: обязательные пункты, рубрика, защита")}</span></p>') if caps else ""
     body = f"""    <p class="gc-breadcrumb"><a href="{base}index.html">{_("Курс")}</a><span>{_("Путь: {t}", t=esc(p['title']))}</span></p>
@@ -936,7 +942,7 @@ def render_module(m: dict, model: dict) -> str:
       <p class="gc-breadcrumb">{''.join(crumbs)}</p>
       {module_hero(m, base)}
       <h1 class="module-title">{esc(m['title'])}</h1>
-      <div class="module-tags">{''.join(tags)}<span class="gc-tag" data-state="ok" data-done-badge hidden>{_("ОСВОЕН")}</span></div>
+      <div class="module-tags">{''.join(tags)}{DONE_BADGE}</div>
       <p class="gc-muted module-score" data-module-score></p>
       {lead}
       {''.join(blocks)}
@@ -1008,7 +1014,7 @@ def render_capstone(g: dict, model: dict) -> str:
     body = f"""    <article class="module" data-module-page="{esc(c['id'])}">
       <p class="gc-breadcrumb"><a href="{base}index.html">{_("Курс")}</a><a href="{base}index.html#track-{esc(g['id'])}">{esc(g['title'])}</a><span>{_("Итоговый проект")}</span></p>
       <h1 class="module-title">{esc(c['title'])}</h1>
-      <div class="module-tags"><span class="gc-tag">{_("Итоговый проект-электив") if g["kind"] == "elective" else _("Итоговый проект трека {n}", n=g['index'])}</span><span class="gc-tag" data-state="ok" data-done-badge hidden>{_("СДАН")}</span></div>
+      <div class="module-tags"><span class="gc-tag">{_("Итоговый проект-электив") if g["kind"] == "elective" else _("Итоговый проект трека {n}", n=g['index'])}</span>{DONE_BADGE}</div>
       <p class="module-lead">{_("Результат:")} {esc(c['result'])}</p>
       <div class="gc-prose module-body">
         <h2>{_("Что должно получиться")}</h2>
@@ -1051,7 +1057,7 @@ def project_card(p: dict, base: str) -> str:
             f'<p class="gc-label gc-muted">{_("Проект {n}", n=p["num"])} · {esc(p.get("level", ""))} · {_("~{h} ч", h=p.get("hours", "?"))}</p>'
             f'<strong>{esc(p["title"])}</strong><div class="gc-muted">{esc(stack)}</div>'
             f'<div class="gc-card__meta"><span class="gc-tag" data-state="{state}">{esc(label)}</span>'
-            f'<span class="gc-tag" data-state="ok" data-done-badge hidden>{_("СДАН")}</span></div></a>')
+            f'{DONE_BADGE}</div></a>')
 
 
 def render_projects_index(model: dict) -> str:
@@ -1104,7 +1110,7 @@ def render_project(p: dict, model: dict) -> str:
     body = f"""    <article class="module" data-module-page="{esc(p['id'])}">
       <p class="gc-breadcrumb"><a href="{base}index.html">{_("Курс")}</a><a href="index.html">{_("Проекты")}</a><span>{_("Проект {n}", n=p['num'])}</span></p>
       <h1 class="module-title">{esc(p['title'])}</h1>
-      <div class="module-tags"><span class="gc-tag">{_("Проект {n}", n=p['num'])}</span><span class="gc-tag">{esc(p.get('level', ''))}</span><span class="gc-tag">{_("~{h} ч", h=p.get('hours', '?'))}</span><span class="gc-tag" data-state="{state}">{esc(label)}</span><span class="gc-tag" data-state="ok" data-done-badge hidden>{_("СДАН")}</span></div>
+      <div class="module-tags"><span class="gc-tag">{_("Проект {n}", n=p['num'])}</span><span class="gc-tag">{esc(p.get('level', ''))}</span><span class="gc-tag">{_("~{h} ч", h=p.get('hours', '?'))}</span><span class="gc-tag" data-state="{state}">{esc(label)}</span>{DONE_BADGE}</div>
       <p class="module-lead">{esc(p['summary'])}</p>
       <div class="gc-prose module-body">
         {diagram}
@@ -1172,7 +1178,7 @@ def render_ref_stack(stack: dict, model: dict) -> str:
         cards.append(
             f'<a class="gc-card" href="../m/{esc(m["id"])}.html"{pending} data-module-id="{esc(m["id"])}">'
             f'<strong>{esc(m["title"])}</strong><div class="gc-card__meta">{level_tag(m["level"])}{status_tag(m["status"])}{where}'
-            f'<span class="gc-tag" data-state="ok" data-done-badge hidden>{_("ПРОЙДЕН")}</span></div></a>'
+            f'{DONE_BADGE}</div></a>'
         )
     body = f"""    <p class="gc-breadcrumb"><a href="index.html">{_("Справочник")}</a><span>{esc(stack['title'])}</span></p>
     <h1 class="gc-display">{esc(stack['title'])}</h1>
