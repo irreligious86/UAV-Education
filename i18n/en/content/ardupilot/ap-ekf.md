@@ -192,7 +192,7 @@ Self-check for step 5: the five runs have logs; in `dr_acc` the error at 10 s is
 - EKF3 states, bias noise and aiding timeouts (AP_NavEKF3 at Copter-4.7.3, GitHub) | https://github.com/ArduPilot/ardupilot/tree/Copter-4.7.3/libraries/AP_NavEKF3 | primary | A
 - SITL sensor fault parameters (SITL.cpp at Copter-4.7.3, GitHub) | https://github.com/ArduPilot/ardupilot/blob/Copter-4.7.3/libraries/SITL/SITL.cpp | primary | A
 - Diagnosing problems using Logs, compass interference — ArduPilot Copter | https://ardupilot.org/copter/docs/common-diagnosing-problems-using-logs.html | primary | A
-- BMI088 data sheet, BST-BMI088-DS000-19, rev. 1.9 — Bosch Sensortec | https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi088-ds001.pdf | primary | A
+- BMI088 data sheet, BST-BMI088-DS001, rev. 1.9 — Bosch Sensortec | https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi088-ds001.pdf | primary | A
 - ICM-42688-P datasheet, DS-000347, rev. 1.6 — TDK InvenSense | https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/ds-000347-icm-42688-p-v1.6.pdf | primary | A
 - P. D. Groves, Principles of GNSS, Inertial, and Multisensor Integrated Navigation Systems, 2nd ed., Artech House, 2013, section 5.7 | https://oeaw.ac.at/resources/Record/5001531533/TOC | primary | A
 - D. H. Titterton, J. L. Weston, Strapdown Inertial Navigation Technology, 2nd ed., chapter 12 | https://shop.theiet.org/strapdn-inertial-navig-t-2ed | primary | A

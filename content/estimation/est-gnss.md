@@ -3,7 +3,7 @@ id: est-gnss
 title: "GNSS: как работает GPS, ошибки, RTK"
 level: L2
 readingTime: 50 мин
-firmware: ArduPilot 4.7 (сверено с 4.7.3; лабораторная снята на SITL 4.7.2) · PX4 1.18 (параметры сверены с v1.18.0) · u-blox M8/M9/M10/F9
+firmware: ArduPilot 4.7 (сверено с 4.7.3; прогоны шага 2 сняты на SITL 4.7.2, проверка по истинной позиции выполнена на Copter-4.7.3) · PX4 1.18 (параметры сверены с v1.18.0) · u-blox M8/M9/M10/F9
 status: published
 added: 2026-11-08
 image:
@@ -146,10 +146,10 @@ EKF получает позицию, скорость, их оценки точ�
 ## practice
 > **Паспорт лабораторной**
 > - **Цель:** решить позицию по псевдодальностям и показать влияние геометрии на DOP, воспроизвести проверки GPS перед армом в SITL, измерить разброс позиции в трёх местах и обосновать решение о RTK
-> - **Оборудование и ПО:** Python 3 с NumPy, ArduCopter 4.7.2 SITL и `examples/sitl-nav-labs/gnss_prearm.py` (pymavlink); для железа — свой аппарат с GPS, ArduPilot (`LOG_DISARMED = 1`, логи `GPS`, `GPA`, `XKF4`)
+> - **Оборудование и ПО:** Python 3 с NumPy, ArduCopter 4.7.2 SITL и `examples/sitl-nav-labs/gnss_prearm.py` (pymavlink), Copter-4.7.3 SITL с `gnss_accuracy.py` и `hold_ground.py` для метрик точности; для железа — свой аппарат с GPS, ArduPilot (`LOG_DISARMED = 1`, логи `GPS`, `GPA`, `XKF4`)
 > - **Исходные данные:** нет; модель неба строит скрипт шага 1, прогоны SITL — по таблице шага 2 (`./run_lab.sh`, README в папке); требования точности своей задачи
-> - **Шаги:** 1 — расчёт: МНК и DOP для трёх небес; 2 — SITL: базовый прогон и пять изменённых; 3 — бумага: нужен ли RTK; затем железо на земле без винтов — по 5 минут в поле, у стены, под деревьями
-> - **Ожидаемый результат:** HDOP и разброс 2000 решений; шесть строк таблицы арма; таблица NSats, HDOP, HAcc, SAcc (среднее и худшее) и разброс median, p95, max для трёх мест; настройки приёмника в паспорте; решение о RTK
+> - **Шаги:** 1 — расчёт: МНК и DOP для трёх небес; 2 — SITL: базовый прогон и пять изменённых, затем один прогон на земле с постоянным смещением GPS относительно истинной позиции `SIM`; 3 — бумага: нужен ли RTK; затем железо на земле без винтов — по 5 минут в поле, у стены, под деревьями
+> - **Ожидаемый результат:** HDOP и разброс 2000 решений; шесть строк таблицы арма; таблица NSats, HDOP, HAcc, SAcc (среднее и худшее) и разброс median, p95, max для трёх мест, с CEP, DRMS, 2DRMS и R95 относительно среднего, а также относительно истинной позиции, если её даёт геодезический пункт или SITL; настройки приёмника в паспорте; решение о RTK
 > - **Критерии зачёта:** HDOP 0.82 / 3.48 / 3.98 и разброс совпал с HDOP·σ в пределах 5 %; все шесть строк воспроизведены; в поле HDOP около 1 и ниже, спутников не меньше 12, разброс метр–два; у стены p95 и максимум в разы выше, чем в поле; полностью — в «Самопроверке» в конце
 > - **Типичные ошибки:** HDOP 1.53 — посчитан PDOP; разброс у стены 3 м — шум не умножен на геометрию; ждали «GPS numsats», а арм пишет «AHRS: waiting for home»; путают порог `GPS_HDOP_GOOD` с порогом EKF3 2.5
 > - **Безопасность:** всё на земле без винтов; если для сравнения нужен полёт — никого ближе 15 м (7″ и крупнее — 30 м) от траектории, не ближе 10 м по горизонтали от стены и деревьев, первый полёт — в AltHold, Loiter — только при HDOP ≤ 1.4 и без «GPS glitch»
@@ -253,23 +253,143 @@ NOT armed after 60 s
 Аппарат на земле, винты сняты, `LOG_DISARMED = 1`, по 5 минут в каждом из трёх мест: открытое поле; у стены дома; под деревьями. Из `GPS`: `NSats`, `HDop`, `Status`; из `GPA`: `HAcc`, `SAcc`. Таблица: среднее и худшее по каждому условию. Во втором условии построй позицию (`GPS.Lat/Lng` → метры) за 5 минут на месте: разброс и скачки. Сравни с полем. Сопоставь скачки с `XKF4.SP` в логе (нормированная инновация позиции, √test ratio), если EKF работал. Проверь `GPS1_RATE_MS`, `GPS1_GNSS_MODE`, `GPS_NAVFILTER` (или аналоги в INAV/Betaflight: `gps_ublox_use_galileo` (в INAV 9.1 включён по умолчанию, до 9.1 — выключен), динамическая модель), `GPS_AUTO_CONFIG`. Запиши в паспорт сборки.
 
 ```python
-import math, sys
+"""est-gnss: GPS scatter from a DataFlash log, accuracy metrics about the mean and against truth.
+usage: gnss_accuracy.py LOG.BIN [--truth LAT LON | --sitl]      or      gnss_accuracy.py --selftest"""
+import argparse, math
+import numpy as np
+
+M_PER_DEG = 111_320.0
+
+
+def metrics(e, n, ref=None):
+    """CEP, DRMS, 2DRMS, R95 of horizontal points (m) about ref (E, N); ref None means about the mean."""
+    e, n = np.asarray(e, float), np.asarray(n, float)
+    ref = (e.mean(), n.mean()) if ref is None else ref
+    r = np.sort(np.hypot(e - ref[0], n - ref[1]))
+    drms = math.sqrt(np.mean(r ** 2))
+    return {"CEP": r[len(r) // 2], "DRMS": drms, "2DRMS": 2 * drms, "R95": r[int(len(r) * 0.95)],
+            "max": r[-1], "bias_E": e.mean() - ref[0], "bias_N": n.mean() - ref[1]}
+
+
+def show(name, m):
+    print(f"{name}: CEP {m['CEP']:.2f}  DRMS {m['DRMS']:.2f}  2DRMS {m['2DRMS']:.2f}  R95 {m['R95']:.2f}  "
+          f"max {m['max']:.2f} m; bias E {m['bias_E']:+.2f} N {m['bias_N']:+.2f} m")
+
+
+def selftest():
+    rng = np.random.default_rng(78)
+    e, n = rng.normal(0.8, 1.0, 20_000), rng.normal(-0.5, 1.0, 20_000)        # sigma 1 m, bias (0.8, -0.5)
+    show("iid, about the mean ", metrics(e, n))
+    show("iid, against truth  ", metrics(e, n, (0.0, 0.0)))
+    # 24 h at 1 Hz: Gauss-Markov error, tau 600 s, sigma 1 m per axis, plus 0.3 m white noise
+    a, t = math.exp(-1 / 600), 86_400
+    gm = np.zeros((t, 2)); w = rng.normal(0, math.sqrt(1 - a * a), (t, 2))
+    for k in range(1, t):
+        gm[k] = a * gm[k - 1] + w[k]
+    gm += rng.normal(0, 0.3, (t, 2))
+    show("24 h, against truth ", metrics(gm[:, 0], gm[:, 1], (0.0, 0.0)))
+    win = [(metrics(*gm[s:s + 300].T)["CEP"], metrics(*gm[s:s + 300].T, (0.0, 0.0))["CEP"]) for s in range(0, t, 300)]
+    sc, tr = np.median([x[0] for x in win]), np.median([x[1] for x in win])
+    print(f"288 five-minute windows: median CEP about the window mean {sc:.2f} m, against truth {tr:.2f} m")
+
+
+ap = argparse.ArgumentParser()
+ap.add_argument("log", nargs="?")
+ap.add_argument("--truth", nargs=2, type=float, metavar=("LAT", "LON"), help="surveyed point, degrees")
+ap.add_argument("--sitl", action="store_true", help="truth from the SIM messages of a SITL log")
+ap.add_argument("--selftest", action="store_true")
+a = ap.parse_args()
+if not a.selftest and not a.log:
+    ap.error("give a log or --selftest")
+if a.selftest:
+    selftest(); raise SystemExit
 from pymavlink import DFReader
 
-log = DFReader.DFReader_binary(sys.argv[1])
-pts, worst_hdop, min_sats = [], 0.0, 99
-while (m := log.recv_match(type="GPS")) is not None:
-    if m.Status < 3:                      # no 3D fix yet
+log = DFReader.DFReader_binary(a.log)
+pts, sim, worst_hdop, min_sats = [], [], 0.0, 99
+while (m := log.recv_match(type=["GPS", "SIM"])) is not None:
+    if m.get_type() == "SIM":
+        sim.append((m.TimeUS, m.Lat, m.Lng))
         continue
-    pts.append((m.Lat, m.Lng))
+    if m.Status < 3 or getattr(m, "I", 0) != 0:   # no 3D fix yet, or the second receiver
+        continue
+    pts.append((m.TimeUS, m.Lat, m.Lng))
     worst_hdop, min_sats = max(worst_hdop, m.HDop), min(min_sats, m.NSats)
-lat0, lon0 = pts[0]
-xy = [((la - lat0) * 111_320, (lo - lon0) * 111_320 * math.cos(math.radians(lat0))) for la, lo in pts]
-cx, cy = sum(p[0] for p in xy) / len(xy), sum(p[1] for p in xy) / len(xy)
-r = sorted(math.hypot(x - cx, y - cy) for x, y in xy)
-print(f"{len(r)} fixes, median {r[len(r) // 2]:.2f} m, p95 {r[int(len(r) * 0.95)]:.2f} m, max {r[-1]:.2f} m, "
+if not pts:
+    raise SystemExit("no GPS fixes with Status >= 3 in this log")
+if a.sitl and not sim:
+    raise SystemExit("--sitl needs a SITL log with SIM messages")
+lat0, lon0 = pts[0][1], pts[0][2]
+k = math.cos(math.radians(lat0))
+to_en = lambda la, lo: ((lo - lon0) * M_PER_DEG * k, (la - lat0) * M_PER_DEG)
+e, n = np.array([to_en(la, lo) for _, la, lo in pts]).T
+m = metrics(e, n)
+print(f"{len(e)} fixes, median {m['CEP']:.2f} m, p95 {m['R95']:.2f} m, max {m['max']:.2f} m, "
       f"worst HDOP {worst_hdop:.2f}, min sats {min_sats}")
+show("about the mean", m)
+if a.truth:
+    show("against truth ", metrics(e, n, to_en(*a.truth)))
+elif a.sitl:
+    st = np.array([s[0] for s in sim])                 # SIM truth at the time of each fix (latest before it)
+    idx = np.clip(np.searchsorted(st, [p[0] for p in pts], side="right") - 1, 0, len(sim) - 1)
+    te, tn = np.array([to_en(sim[i][1], sim[i][2]) for i in idx]).T
+    show("against SIM truth", metrics(e - te, n - tn, (0.0, 0.0)))
 ```
+
+Скрипт лежит в `examples/sitl-nav-labs/gnss_accuracy.py`; запускай его из этой папки как `python3 gnss_accuracy.py 00000042.BIN`. Первая строка вывода та же, что и раньше; вторая даёт именованные метрики относительно среднего; с `--truth LAT LON` или `--sitl` третья строка даёт те же метрики относительно известной точки, вместе со смещением. Режиму `--selftest` лог не нужен: он прогоняет функцию метрик на синтетических точках с фиксированным зерном генератора. Его вывод (Python 3.13, NumPy 2.5.3):
+
+```text
+iid, about the mean : CEP 1.18  DRMS 1.42  2DRMS 2.83  R95 2.45  max 4.40 m; bias E +0.00 N +0.00 m
+iid, against truth  : CEP 1.45  DRMS 1.70  2DRMS 3.40  R95 2.89  max 4.80 m; bias E +0.80 N -0.50 m
+24 h, against truth : CEP 1.27  DRMS 1.56  2DRMS 3.12  R95 2.76  max 4.70 m; bias E -0.01 N -0.20 m
+288 five-minute windows: median CEP about the window mean 0.55 m, against truth 1.23 m
+```
+
+**Именованные метрики.** Все четыре метрики задают радиус горизонтальной ошибки. CEP (circular error probable, круговое вероятное отклонение) равен радиусу круга с центром в истинной позиции, внутри которого лежат 50 % решений, а R95 равен радиусу, внутри которого лежат 95 %. DRMS (distance root mean square) равен квадратному корню из среднего квадрата горизонтальной ошибки, √(σ_E² + σ_N²) для ошибки с нулевым средним, а 2DRMS вдвое больше. APN-029 приписывает этим двум 65 % и 95 %, но фиксированной вероятности ни у одной из них нет: она зависит от формы ошибки (ниже). SEP (spherical error probable) является 3D-аналогом CEP: это сфера, внутри которой лежат 50 % решений. Определения взяты из application note NovAtel APN-029 (таблицы 1 и 3) и отчёта National Research Council 1995 года (приложение D). Медиана, которую скрипт печатал всегда, и есть CEP относительно среднего, а его p95 и есть R95 относительно среднего.
+
+**Как они связаны.** Для круговой нормальной ошибки с σ по каждой оси расстояние от центра подчиняется распределению Рэлея, P(r < kσ) = 1 − exp(−k²/2), откуда CEP = 1.1774σ, DRMS = 1.4142σ (63.2 % решений), 2DRMS = 2.8284σ (98.2 %) и R95 = 2.4477σ; значит, R95 ≈ 2.08 CEP и 2DRMS ≈ 2.40 CEP (в замкнутой форме; Монте-Карло на 2 миллионах точек с фиксированным зерном даёт то же, а первая строка самотеста показывает те же 1.18, 1.42, 2.83, 2.45 при σ = 1 м). Когда эллипс ошибки вытянут, отношения меняются. В пределе, когда эллипс вырождается в линию, внутри DRMS лежат 68.3 %, а внутри 2DRMS 95.4 %, и отчёт NRC даёт для 2DRMS диапазон «приблизительно от 95.5 до 98.2 процента» в зависимости, как там сказано, от «степени эллиптичности». Если меньшая σ составляет 0.3 от большей, наш Монте-Карло даёт CEP 0.750, R95 1.98 (в единицах большей σ), а внутри 2DRMS лежат 96.1 %. Приближение NRC CEP ≈ 0.589(σ_N + σ_E) завышает результат не более чем примерно на 2.2 % вплоть до отношения 0.3 и занижает его на 5 % при 0.1. Для сферической 3D-ошибки SEP = 1.538σ, против приближения NRC 0.513(σ_N + σ_E + σ_h) = 1.539σ. Сравнивай сопоставимое: число в 2DRMS в 2.4 раза больше числа в CEP для круговой ошибки и примерно до 3.0 раз больше для ошибки вдоль линии, а 95-процентным оно бывает только тогда, когда ошибка близка к линии.
+
+**Что значит «1.5 м CEP» в даташите.** Даташит MAX-M10S (UBX-20035208, R08) даёт 1.5 м CEP во всех многосозвездных режимах таблицы 2 с двумя сносками: «GPS всегда в сочетании с SBAS и QZSS» и «CEP, 50 %, 24 часа в статике, –130 дБм, > 6 спутников каждой системы GNSS». Значит, эта цифра относится к неподвижной антенне за 24 часа при фиксированном уровне сигнала, когда каждой системы видно больше шести спутников, а не к дрону в поле. Product Summary NEO-M9N (UBX-19027207, R07) даёт «1.5 м CEP (с SBAS), 2.0 м CEP (без SBAS)» и условий испытаний не называет; полный даташит NEO-M9N для этого урока не проверялся. Если бы эта ошибка была круговой нормальной и без смещения (это допущение, а не утверждение даташита), 1.5 м CEP соответствовали бы σ = 1.27 м по каждой оси, R95 = 3.1 м и 2DRMS = 3.6 м: даже в условиях даташита одно решение из двадцати отклонялось бы больше чем на 3.1 м.
+
+**Кучность против точности.** Разброс решений относительно их среднего измеряет кучность (precision): насколько плотно они группируются. Точность (accuracy) означает ошибку относительно истинной позиции. Их разделяет смещение (bias), то есть вектор от истинной точки к среднему решений, и для среднего квадрата ошибки разложение точное: (DRMS относительно истины)² = (DRMS относительно среднего)² + |смещение|² (самотест: 1.42² + 0.94² = 1.70²). На железе истинную позицию даёт геодезический пункт: передай его координаты, в той же системе координат, в которой их выдаёт приёмник, как `--truth LAT LON`. В SITL истинная позиция лежит в сообщениях `SIM` (`--sitl`): это те же `SIM.Lat` и `SIM.Lng`, которые читает `examples/sitl-nav-labs/analyze.py`.
+
+**Почему пять минут занижают ошибку.** Ошибки GNSS коррелированы во времени. В магистерской диссертации (M.Sc.) Университета Калгари 2002 года ошибки орбит из бортовых эфемерид оставались сильно коррелированными на интервале 50 с (автокорреляция 0.978) и в основном декоррелировались через 30 минут (0.219 для поперечной к орбите составляющей), а ионосферная ошибка показала «очень слабую декорреляцию» за 50 с (Olynik, разделы 5.1.2 и 5.3.2). Значит, неподвижный приёмник проносит через все пять минут медленно меняющуюся ошибку (это наш вывод из этих цифр): решения плотно группируются вокруг среднего, которое само смещено, и это среднее блуждает в течение следующего часа. Две последние строки самотеста показывают это на предполагаемой модели ошибки (гаусс-марковский процесс первого порядка со временем корреляции 600 с и 1 м по каждой оси плюс белый шум 0.3 м; модель наша, а не измерение): 24-часовой CEP относительно истины равен 1.27 м, тогда как медианный пятиминутный CEP относительно среднего окна равен 0.55 м, против 1.23 м относительно истины для тех же окон. Полевой разброс «метр–два» в списке ниже описывает кучность. Чтобы сравнить приёмник с его даташитом, нужны известная точка и многочасовые данные; собственное условие даташита: 24 часа в статике.
+
+**Проверка расчёта относительно истины в SITL (только на земле, без арма).** Если не моделируется глушение (`SIM_GPS1_JAM`), у GPS в SITL нет горизонтального шума позиции: `SIM_GPS.cpp` копирует широту и долготу из модели аппарата (строки 447–448 и 492–493 на Copter-4.7.3), а `SIM_GPS1_NOISE` только добавляет синусоиду к высоте (строка 499). Поэтому разброс нулевой, и задать можно лишь постоянное смещение: `SIM_GPS1_GLTCH_X` и `SIM_GPS1_GLTCH_Y` прибавляют градусы к широте и долготе (строки 558–560). SITL ждёт MAVLink-подключения, прежде чем стартовать («Waiting for connection» в `sitl.log`), а `run_lab.sh` останавливает его, когда клиент завершается; этот клиент держит связь открытой 4 минуты, не отправляет команду арма и сообщает, армился ли аппарат хоть раз. Это `examples/sitl-nav-labs/hold_ground.py`, он лежит рядом с `gnss_accuracy.py`:
+
+```python
+"""est-gnss: keep ArduCopter SITL on the ground, disarmed, with the MAVLink link open for --secs seconds."""
+import argparse, time
+from pymavlink import mavutil
+ap = argparse.ArgumentParser(); ap.add_argument("--port", type=int, default=5810); ap.add_argument("--secs", type=int, default=240)
+a = ap.parse_args()
+m = mavutil.mavlink_connection(f"tcp:127.0.0.1:{a.port}", source_system=255, source_component=190)
+m.wait_heartbeat()
+t0, armed = time.time(), False
+while time.time() - t0 < a.secs:
+    msg = m.recv_match(type="HEARTBEAT", blocking=True, timeout=1)
+    if msg is not None and msg.get_srcComponent() == 1:
+        armed |= bool(msg.base_mode & mavutil.mavlink.MAV_MODE_FLAG_SAFETY_ARMED)
+print(f"{a.secs} s on the ground, {'ARMED at some point' if armed else 'disarmed throughout'}")
+```
+
+```bash
+export ARDUPILOT=~/ardupilot          # checkout at Copter-4.7.3 with build/sitl/bin/arducopter
+cd examples/sitl-nav-labs
+./run_lab.sh f1_bias - "LOG_DISARMED 1,SIM_GPS1_GLTCH_X 0.00001,SIM_GPS1_GLTCH_Y 0.00001" hold_ground.py
+python3 gnss_accuracy.py sitl-run/f1_bias/logs/00000001.BIN --sitl
+```
+
+Вывод (ArduCopter SITL, Copter-4.7.3):
+
+```text
+240 s on the ground, disarmed throughout
+1156 fixes, median 0.00 m, p95 0.00 m, max 0.00 m, worst HDOP 1.21, min sats 10
+about the mean: CEP 0.00  DRMS 0.00  2DRMS 0.00  R95 0.00  max 0.00 m; bias E +0.00 N +0.00 m
+against SIM truth: CEP 1.44  DRMS 1.44  2DRMS 2.87  R95 1.44  max 1.44 m; bias E +0.91 N +1.11 m
+```
+
+Относительно среднего все метрики равны 0.00 м: идеальная кучность. Относительно истинной позиции из `SIM` CEP, DRMS и R95 все равны 1.44 м при смещении E +0.91 м и N +1.11 м, что соответствует 0.00001° широты (1.113 м) и долготы на 35.36° ю. ш. (0.908 м). Тот же прогон без смещения и относительно истины даёт 0.00 м. Идеально стабильный приёмник всё равно может отклоняться от истины на своё смещение, и показать это может только известная точка.
 
 Что должно получиться и что записать:
 
@@ -282,6 +402,8 @@ print(f"{len(r)} fixes, median {r[len(r) // 2]:.2f} m, p95 {r[int(len(r) * 0.95)
 
 Самопроверка: лабораторная выполнена, когда (расчёт и SITL) скрипт шага 1 дал HDOP 0.82 / 3.48 / 3.98 для трёх небес и разброс 2000 решений совпал с HDOP·σ в пределах 5 %; в шаге 2 воспроизведены все шесть строк таблицы — 5 спутников и hAcc 6 м не армятся с «waiting for home», 6 спутников и hAcc 4.5 м армятся, `GPS_HDOP_GOOD 110` даёт «High GPS HDOP»; (железо) HDOP, число спутников и разброс позиции (median, p95 и max из скрипта) записаны для трёх условий и в открытом поле попадают в эталон выше — HDOP около 1 и ниже, спутников не меньше 12 (20–30 у многосозвездного приёмника — типично, но порог самопроверки — 12), разброс на месте метр–два; многолучёвость показана числом: у стены p95 и max выросли кратно относительно поля; настройки приёмника записаны в паспорт; а решение о RTK выведено из сравнения требуемой точности с измеренным разбросом: задаче хватает ~2 м (полёт по точкам, FPV) — RTK не нужен; нужны сантиметры (точная посадка, геодезия, курс по двум GPS) — нужен, и при этом записано, что многолучёвость и потерю спутников он не лечит.
 
+Часть про метрики точности выполнена, когда `--selftest` печатает четыре строки выше; ты можешь сказать, какой метрикой является цифра из даташита, и пересчитать её для круговой ошибки (R95 ≈ 2.08 CEP, 2DRMS ≈ 2.40 CEP, так что 1.5 м CEP соответствуют примерно 3.1 м R95); в полевой таблице числа подписаны как разброс относительно среднего, то есть кучность за пять минут, а не точность приёмника; и, если у тебя был геодезический пункт или ты выполнил проверку в SITL, записаны ошибка относительно истинной позиции и вектор смещения (SITL со смещением 0.00001°: 0.00 м относительно среднего, 1.44 м относительно истины `SIM`, смещение E +0.91 м, N +1.11 м).
+
 **Эталон для самопроверки.**
 
 | Проверка | Верно | Типичная ошибка и причина |
@@ -290,6 +412,9 @@ print(f"{len(r)} fixes, median {r[len(r) // 2]:.2f} m, p95 {r[int(len(r) * 0.95)
 | Разброс у стены | 10.4 м ≈ 3.48 × 3 м | 3 м — шум не умножен на геометрию; «у стены 6 спутников, значит, вдвое хуже» — число спутников вместо HDOP |
 | Арм при 5 спутниках | отказ, «AHRS: waiting for home» | ожидали «GPS numsats»: этот текст EKF3 в сообщение арма не попадает, оно называет следствие |
 | `GPS_HDOP_GOOD 110` | «Arm: High GPS HDOP» при HDOP 1.21 | путают с порогом EKF3 2.5: EKF GPS принял, запрет — от Copter |
+| 1.5 м CEP в пересчёте на 2DRMS | около 3.6 м для круговой ошибки (2.40 × CEP) | 3.0 м: 2DRMS приняли за 2 × CEP; 2DRMS вдвое больше DRMS, а DRMS равен 1.2 × CEP |
+| Полевой CEP 0.8 м против 1.5 м из даташита | несопоставимы: пять минут относительно среднего дают кучность; цифра даташита задаёт CEP за 24 часа в статике, и сравнивать с ней надо ошибку относительно известной точки | «лучше даташита»: коррелированные ошибки прячут смещение в коротком статическом логе |
+| Прогон SITL с `SIM_GPS1_GLTCH_X/Y 0.00001` | 0.00 м относительно среднего, 1.44 м относительно истины `SIM` | строки с истиной нет, отсюда вывод «0.00 м, GPS идеален»: забыли `--sitl`, и напечатан только разброс относительно среднего |
 
 ## diagnostics
 - **Симптом:** долгий поиск спутников после включения
@@ -332,6 +457,10 @@ print(f"{len(r)} fixes, median {r[len(r) // 2]:.2f} m, p95 {r[int(len(r) * 0.95)
 - u-blox — NEO-M9N Product Summary UBX-19027207 | https://content.u-blox.com/sites/default/files/NEO-M9N_ProductSummary_UBX-19027207.pdf | primary | A
 - u-blox — NEO-M8 FW3 Data Sheet UBX-15031086 | https://www.mouser.lt/datasheet/3/3699/1/NEO_M8_FW3_DataSheet_UBX_15031086.pdf | primary | A
 - u-blox — ZED-F9P Product Summary (RTK, update rates) | https://incremental-content.u-blox.com/sites/default/files/ZED-F9P_ProductSummary_UBX-17005151.pdf | primary | A
+- National Research Council (1995) — The Global Positioning System: A Shared National Asset, Appendix D, Accuracy Definitions and Mathematical Relationships (CEP, SEP, 2 drms 95.5–98.2 %) | https://www.nap.edu/read/4920/chapter/111 | primary | A
+- NovAtel — APN-029 GPS Position Accuracy Measures, Rev 1, 2003 (CEP, DRMS, 2DRMS, R95, SEP; копия лежит на gnss.ca, а не на novatel.com) | https://www.gnss.ca/app_notes/APN-029_GPS_Position_Accuracy_Measures_Application_Note.html | primary | B
+- Olynik, M. C. (2002) — Temporal Characteristics of GPS Error Sources and Their Impact on Relative Positioning, M.Sc. thesis, University of Calgary, UCGE Report 20162 (разделы 5.1.2, 5.3.2) | https://www.ucalgary.ca/engo_webdocs/MEC/02.20162.MOlynik.pdf | primary | A
+- ArduPilot 4.7.3 — SIM_GPS.cpp (GPS в SITL: нет горизонтального шума, `NOISE` только на высоте, смещения `GLTCH`) | https://github.com/ArduPilot/ardupilot/blob/Copter-4.7.3/libraries/SITL/SIM_GPS.cpp | primary | A
 
 ## checklist
 - Понимаю псевдодальность, четвёртую неизвестную (часы), HDOP и почему скорость точнее позиции
