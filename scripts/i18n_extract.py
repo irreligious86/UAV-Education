@@ -6,15 +6,22 @@ Sources of keys:
   - T("...") literals in assets/*.js and assets/widgets/*.js
   - text of the diagram generators -> i18n/<lang>/diagrams.json (i18n/.diagram-keys.json, written by build_diagrams.py)
 
-For every non-source language, i18n/<lang>/ui.json is rewritten sorted: existing translations are kept,
-new keys are added with an empty value (empty = untranslated, the site shows the source), keys that no
-longer exist anywhere are dropped and listed.
+For every non-source language the catalogs are compared with the keys found: new keys would be added with an
+empty value (empty = untranslated, the site shows the source); keys found nowhere are obsolete.
 
-  python scripts/i18n_extract.py            update the catalogs
-  python scripts/i18n_extract.py --todo     also write i18n/<lang>/todo-ui.json with only the untranslated keys
+Safe by default (fixed 16 Dec 2026, after a run on the full tree rewrote all six catalogs):
+  python scripts/i18n_extract.py                  dry run: report only, writes nothing
+  python scripts/i18n_extract.py --write          add new keys; obsolete translations are kept and listed
+  python scripts/i18n_extract.py --write --prune  also drop obsolete translations
+  python scripts/i18n_extract.py --todo           with --write, also write i18n/<lang>/todo-<catalog>.json
+
+Lab measure specs (`lab.measure` in data/curriculum.json) are not data-catalog text: their `label` and `unit` are
+shown through T() and live in ui.json, and `source` is the criterion sentence that scripts/check_measure.py
+compares the limits with, never shown. The data walk skips them, so they are not added to data.json as empty keys.
 """
 from __future__ import annotations
 
+import argparse
 import ast
 import json
 import re
@@ -44,6 +51,8 @@ def data_keys() -> set[str]:
     """Text values of the data files, walked the same way i18n.tr_data translates them."""
     keys: set[str] = set()
     def walk(v, key=None):
+        if key == "measure":
+            return
         if isinstance(v, str):
             if key not in i18n.NON_TEXT_KEYS and re.search(r"[А-Яа-яЁё]", v):
                 keys.add(v)
@@ -86,34 +95,62 @@ def in_sources(key: str) -> bool:
     return key in _SOURCE_TEXT
 
 
-def update(code: str, name: str, keys: set[str], todo: bool) -> None:
+def merge(old: dict, keys: set[str], prune: bool) -> tuple[dict, list[str], list[str]]:
+    """The catalog after the merge, the obsolete translated keys, and the keys added empty.
+
+    Existing entries keep their place and value; new keys are appended sorted, so a run with nothing new leaves the
+    file byte for byte as it was. Obsolete keys (found nowhere) stay unless prune is set."""
+    live = keys | {k for k in old if not k.startswith("@") and k not in keys and old[k] and in_sources(k)}
+    obsolete = sorted(k for k in old if not k.startswith("@") and k not in live and old[k])
+    new = {k: v for k, v in old.items() if k.startswith("@") or k in live or (k in obsolete and not prune)}
+    added = sorted(k for k in keys if k not in old)
+    for k in added:
+        new[k] = ""
+    return new, obsolete, added
+
+
+def update(code: str, name: str, keys: set[str], write: bool, prune: bool, todo: bool) -> bool:
     p = ROOT / "i18n" / code / f"{name}.json"
     old = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
-    meta = {k: v for k, v in old.items() if k.startswith("@")}
-    kept = {k for k in old if not k.startswith("@") and k not in keys and old[k] and in_sources(k)}
-    dropped = sorted(k for k in old if not k.startswith("@") and k not in keys and old[k] and k not in kept)
-    new = {**meta, **{k: old.get(k, "") for k in sorted(keys | kept)}}
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    new, obsolete, added = merge(old, keys, prune)
+    changed = new != old or list(new) != list(old)
     untranslated = [k for k in sorted(keys) if not new.get(k)]
     print(f"{code}/{name}: {len(keys)} keys, {len(keys) - len(untranslated)} translated, {len(untranslated)} to do"
-          + (f", kept {len(kept)} still in the sources" if kept else "")
-          + (f", dropped {len(dropped)} obsolete" if dropped else ""))
-    for k in dropped[:20]:
-        print(f"  dropped: {k[:90]}")
+          + (f", {len(added)} new" if added else "")
+          + (f", {len(obsolete)} obsolete " + ("dropped" if prune else "kept (--prune drops them)") if obsolete else ""))
+    for k in added[:10]:
+        print(f"  new: {k[:90]}")
+    for k in obsolete[:10]:
+        print(f"  obsolete: {k[:90]}")
+    if not write:
+        return changed
+    if changed:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if todo:
         (p.parent / f"todo-{name}.json").write_text(json.dumps({k: "" for k in untranslated}, ensure_ascii=False, indent=1) + "\n",
                                                    encoding="utf-8")
+    return changed
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Compare the translation catalogs with the strings the site uses. "
+                                             "Dry run unless --write.")
+    ap.add_argument("--write", action="store_true", help="write the catalogs (default: report only)")
+    ap.add_argument("--prune", action="store_true", help="with --write, drop obsolete translations")
+    ap.add_argument("--todo", action="store_true", help="with --write, also write todo-<catalog>.json per language")
+    args = ap.parse_args(argv)
+    if (args.prune or args.todo) and not args.write:
+        ap.error("--prune and --todo need --write")
     keys = load_keys(".build-keys.json", ["scripts/build_site.py"]) | js_keys()
     keys = {k for k in keys if re.search(r"[А-Яа-яЁё]", k)}
     dkeys = load_keys(".diagram-keys.json", ["scripts/diagrams/build_diagrams.py"])
-    todo = "--todo" in sys.argv
+    changed = False
     for name, ks in (("ui", keys), ("data", data_keys()), ("diagrams", dkeys)):
         for l in i18n.LANGS[1:]:
-            update(l["code"], name, ks, todo)
+            changed |= update(l["code"], name, ks, args.write, args.prune, args.todo)
+    if not args.write:
+        print("dry run: nothing written" + (" (a --write run would change the catalogs)" if changed else ""))
     return 0
 
 
