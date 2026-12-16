@@ -18,8 +18,6 @@ related:
   - bf-hd-osd-video
 next:
   - bf-failsafe
-source: content/betaflight/bf-modes-osd.md
-source_hash: ce1ece437e0b
 ---
 
 ## summary

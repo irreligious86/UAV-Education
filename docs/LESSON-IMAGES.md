@@ -46,8 +46,9 @@ image:
 ```
 
 `scripts/build_site.py` (`module_hero`) reads the block, checks the file is there and writes the band between the
-breadcrumb and the lesson title. The English mirror carries the same block, so the EN file stays two lines longer
-than the Russian one (`docs/I18N.md`) and `i18n.source_hash` is updated with it.
+breadcrumb and the lesson title. Every language carries the same block, so the body lines stay aligned; after the
+block is added to the English original, `scripts/stamp_lesson_hash.py <id>` marks the Russian and Ukrainian files
+current again (`docs/I18N.md`).
 
 ## Credits
 

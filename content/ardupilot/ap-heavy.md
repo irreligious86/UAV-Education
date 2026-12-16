@@ -15,6 +15,8 @@ related:
   - f-physics
 next:
   - ap-quadplane
+source: i18n/en/content/ardupilot/ap-heavy.md
+source_hash: 1927ddf6d4aa
 ---
 
 ## summary

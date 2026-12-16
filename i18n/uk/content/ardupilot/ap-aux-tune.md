@@ -24,8 +24,8 @@ related:
   - link-edgetx
 next:
   - ap-tuning
-source: content/ardupilot/ap-aux-tune.md
-source_hash: 61dfdf751c7d
+source: i18n/en/content/ardupilot/ap-aux-tune.md
+source_hash: 752b639c42f1
 ---
 
 ## summary

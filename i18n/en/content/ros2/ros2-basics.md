@@ -18,8 +18,6 @@ related:
   - mav-sdk
 next:
   - ros2-px4
-source: content/ros2/ros2-basics.md
-source_hash: 1caed7507abc
 ---
 
 ## summary

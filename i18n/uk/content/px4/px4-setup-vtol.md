@@ -28,8 +28,8 @@ related:
   - px4-console-params
 next:
   - px4-safety-return
-source: content/px4/px4-setup-vtol.md
-source_hash: 28e307663d14
+source: i18n/en/content/px4/px4-setup-vtol.md
+source_hash: 9389a3a33b52
 ---
 
 ## summary

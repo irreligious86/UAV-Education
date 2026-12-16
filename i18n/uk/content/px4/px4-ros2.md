@@ -15,8 +15,8 @@ related:
   - ap-companion
 next:
   - px4-companion-jetson
-source: content/px4/px4-ros2.md
-source_hash: fc137b54307b
+source: i18n/en/content/px4/px4-ros2.md
+source_hash: de9672ae72c6
 ---
 
 ## summary

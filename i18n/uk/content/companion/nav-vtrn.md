@@ -21,8 +21,8 @@ related:
   - nav-resilience
 next:
   - per-mapping
-source: content/companion/nav-vtrn.md
-source_hash: 257791326f2f
+source: i18n/en/content/companion/nav-vtrn.md
+source_hash: 8566881ae651
 ---
 
 ## summary

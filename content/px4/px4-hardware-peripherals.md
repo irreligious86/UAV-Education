@@ -30,6 +30,8 @@ related:
   - inav-osd-hd
 next:
   - px4-outputs-servos
+source: i18n/en/content/px4/px4-hardware-peripherals.md
+source_hash: 534eaa9cc365
 ---
 
 ## summary

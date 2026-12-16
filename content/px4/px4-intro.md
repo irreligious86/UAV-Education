@@ -14,6 +14,8 @@ related:
   - px4-architecture
 next:
   - px4-architecture
+source: i18n/en/content/px4/px4-intro.md
+source_hash: 53ecef6ca5ad
 ---
 
 ## summary

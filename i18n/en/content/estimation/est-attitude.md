@@ -21,8 +21,6 @@ related:
   - ap-ahrs-choice
 next:
   - est-kalman
-source: content/estimation/est-attitude.md
-source_hash: ea359d4b1929
 ---
 
 ## summary

@@ -21,8 +21,8 @@ related:
   - bf-modes-osd
 next:
   - inav-missions
-source: content/inav/inav-setup-scratch.md
-source_hash: 886e76acf5f0
+source: i18n/en/content/inav/inav-setup-scratch.md
+source_hash: 1b2e58821a25
 ---
 
 ## summary

@@ -25,8 +25,6 @@ related:
   - bf-motor-balance
 next:
   - f-fc-sensors
-source: content/foundation/f-motors-esc.md
-source_hash: 92d55c30faa8
 ---
 
 ## summary

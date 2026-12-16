@@ -27,8 +27,6 @@ related:
   - ap-missions
 next:
   - per-mapping
-source: content/companion/per-depth-avoid.md
-source_hash: 61aeab510dd7
 ---
 
 ## summary

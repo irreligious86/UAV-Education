@@ -18,6 +18,8 @@ related:
   - est-attitude
 next:
   - est-attitude
+source: i18n/en/content/estimation/est-sensors.md
+source_hash: 678be40fbe58
 ---
 
 ## summary

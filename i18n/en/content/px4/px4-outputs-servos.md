@@ -1,7 +1,5 @@
 ---
 id: px4-outputs-servos
-source: content/px4/px4-outputs-servos.md
-source_hash: 000f452b5ceb
 title: "PX4 outputs: functions, timers, servos, control surfaces, relays"
 level: L2
 readingTime: 50 min

@@ -18,6 +18,8 @@ related:
   - mav-sdk
 next:
   - ros2-ardupilot
+source: i18n/en/content/ros2/ros2-px4.md
+source_hash: e6a07db3bd1c
 ---
 
 ## summary

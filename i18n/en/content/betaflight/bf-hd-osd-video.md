@@ -25,8 +25,6 @@ related:
   - ap-setup-scratch
   - bf-custom
 next: []
-source: content/betaflight/bf-hd-osd-video.md
-source_hash: a16d675ff15c
 ---
 
 ## summary

@@ -27,8 +27,8 @@ related:
   - px4-hardware-peripherals
 next:
   - ap-osd-video
-source: content/ardupilot/ap-notify.md
-source_hash: 6f610564401d
+source: i18n/en/content/ardupilot/ap-notify.md
+source_hash: bb5beb3486ce
 ---
 
 ## summary

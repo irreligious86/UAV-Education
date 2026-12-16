@@ -19,6 +19,8 @@ related:
   - per-mapping
 next:
   - per-landing
+source: i18n/en/content/companion/per-geometry.md
+source_hash: e9f140bb249c
 ---
 
 ## summary

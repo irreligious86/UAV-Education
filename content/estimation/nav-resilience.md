@@ -20,6 +20,8 @@ related:
   - rf-link-budget
 next:
   - ap-ekf
+source: i18n/en/content/estimation/nav-resilience.md
+source_hash: 5b92d17f7761
 ---
 
 ## summary

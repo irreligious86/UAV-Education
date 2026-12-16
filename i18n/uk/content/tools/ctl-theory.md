@@ -18,8 +18,8 @@ related:
   - px4-control
 next:
   - bf-pid
-source: content/tools/ctl-theory.md
-source_hash: 03919ce0e054
+source: i18n/en/content/tools/ctl-theory.md
+source_hash: 6bd9ac5b055c
 ---
 
 ## summary

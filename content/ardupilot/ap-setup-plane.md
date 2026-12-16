@@ -28,6 +28,8 @@ related:
   - ap-intro
 next:
   - ap-plane-tuning
+source: i18n/en/content/ardupilot/ap-setup-plane.md
+source_hash: cd69328b9eab
 ---
 
 ## summary

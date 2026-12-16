@@ -29,8 +29,8 @@ related:
   - f-regulations
 next:
   - bf-intro
-source: content/foundation/ops-pilot-training.md
-source_hash: 3609834f4844
+source: i18n/en/content/foundation/ops-pilot-training.md
+source_hash: 7f581443ff7c
 ---
 
 ## summary

@@ -20,6 +20,8 @@ related:
   - aero-wing
 next:
   - nav-resilience
+source: i18n/en/content/estimation/nav-terrain.md
+source_hash: 5dbebec6165d
 ---
 
 ## summary

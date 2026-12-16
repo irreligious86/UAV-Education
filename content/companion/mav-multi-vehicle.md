@@ -18,6 +18,8 @@ related:
   - ap-sitl
 next:
   - eng-systems
+source: i18n/en/content/companion/mav-multi-vehicle.md
+source_hash: a055cab075e5
 ---
 
 ## summary

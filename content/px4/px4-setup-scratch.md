@@ -21,6 +21,8 @@ related:
   - link-protocols
 next:
   - px4-control
+source: i18n/en/content/px4/px4-setup-scratch.md
+source_hash: 35609735d796
 ---
 
 ## summary

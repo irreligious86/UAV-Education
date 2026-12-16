@@ -17,8 +17,8 @@ related:
   - ap-safety-fs
 next:
   - ap-setup-scratch
-source: content/ardupilot/ap-quick-prearm.md
-source_hash: fb19f8808806
+source: i18n/en/content/ardupilot/ap-quick-prearm.md
+source_hash: 95d90afa5559
 ---
 
 ## summary

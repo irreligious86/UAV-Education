@@ -35,8 +35,8 @@ related:
   - el-power-design
 next:
   - per-mapping
-source: content/ardupilot/ap-payload.md
-source_hash: 1ded91871870
+source: i18n/en/content/ardupilot/ap-payload.md
+source_hash: b6f192f7eb33
 ---
 
 ## summary

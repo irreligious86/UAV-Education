@@ -25,6 +25,8 @@ related:
   - inav-adjustments
 next:
   - px4-control
+source: i18n/en/content/px4/px4-rc-tuning.md
+source_hash: 6de8712d0ecf
 ---
 
 ## summary

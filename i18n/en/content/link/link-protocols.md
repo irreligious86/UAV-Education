@@ -15,8 +15,6 @@ related:
   - bf-ports
 next:
   - link-elrs
-source: content/link/link-protocols.md
-source_hash: 3da7daff7a31
 ---
 
 ## summary

@@ -37,8 +37,6 @@ related:
   - bf-pid-reg-in-bf
 next:
   - bf-setup-scratch
-source: content/foundation/f-micro-whoop.md
-source_hash: 95a2ff042314
 ---
 
 ## summary

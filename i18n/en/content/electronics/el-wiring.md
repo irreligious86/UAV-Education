@@ -23,8 +23,6 @@ related:
   - f-frame-mech
 next:
   - el-emi
-source: content/electronics/el-wiring.md
-source_hash: 66de5ee02c3c
 ---
 
 ## summary

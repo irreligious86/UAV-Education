@@ -26,8 +26,8 @@ related:
   - eng-ci-configs
 next:
   - px4-hardware-peripherals
-source: content/px4/px4-console-params.md
-source_hash: 34bac355fcd7
+source: i18n/en/content/px4/px4-console-params.md
+source_hash: fff00dd1083e
 ---
 
 ## summary

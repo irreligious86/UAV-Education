@@ -31,8 +31,6 @@ related:
   - f-safety
 next:
   - f-components-choice
-source: content/foundation/f-starter-kit.md
-source_hash: 72202f106bc6
 ---
 
 ## summary

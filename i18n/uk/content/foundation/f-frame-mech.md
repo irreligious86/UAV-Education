@@ -23,8 +23,8 @@ related:
   - bf-filters
 next:
   - bf-pid-reg-in-bf
-source: content/foundation/f-frame-mech.md
-source_hash: 97563edc42b2
+source: i18n/en/content/foundation/f-frame-mech.md
+source_hash: d1372e6d982d
 ---
 
 ## summary

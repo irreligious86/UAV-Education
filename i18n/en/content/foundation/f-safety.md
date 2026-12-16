@@ -26,8 +26,6 @@ related:
   - ops-field
 next:
   - f-regulations
-source: content/foundation/f-safety.md
-source_hash: 96f12df07ca5
 ---
 
 ## summary

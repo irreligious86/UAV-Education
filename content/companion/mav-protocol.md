@@ -18,6 +18,8 @@ related:
   - emb-protocols
 next:
   - mav-services
+source: i18n/en/content/companion/mav-protocol.md
+source_hash: 62bbb7d3fe36
 ---
 
 ## summary

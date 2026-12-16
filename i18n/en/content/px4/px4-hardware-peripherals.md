@@ -1,7 +1,5 @@
 ---
 id: px4-hardware-peripherals
-source: content/px4/px4-hardware-peripherals.md
-source_hash: 71ac79182523
 title: "PX4 peripherals: GPS/compass, rangefinder, airspeed, telemetry, DroneCAN, OSD, LED and buzzer"
 level: L2
 readingTime: 60 min

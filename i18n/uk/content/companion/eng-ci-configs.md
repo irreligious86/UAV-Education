@@ -19,8 +19,8 @@ related:
   - eng-method-101
 next:
   - eng-systems
-source: content/companion/eng-ci-configs.md
-source_hash: fa16d1697fa3
+source: i18n/en/content/companion/eng-ci-configs.md
+source_hash: 622e12915f24
 ---
 
 ## summary

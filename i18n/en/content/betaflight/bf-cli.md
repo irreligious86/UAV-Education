@@ -42,8 +42,6 @@ related:
   - bf-ports
 next:
   - bf-custom
-source: content/betaflight/bf-cli.md
-source_hash: 5b790031dd72
 ---
 
 ## summary

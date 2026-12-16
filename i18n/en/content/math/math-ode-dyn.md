@@ -19,8 +19,6 @@ related:
   - ap-tuning
 next:
   - math-prob-est
-source: content/math/math-ode-dyn.md
-source_hash: 6e4c3f2ec297
 ---
 
 ## summary

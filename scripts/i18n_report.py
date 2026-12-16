@@ -5,9 +5,10 @@
     python3 scripts/i18n_report.py --write    # also rewrite docs/audit/LANGUAGES.md
 
 `check_i18n.py` answers "does anything break?"; this answers "how far is each language, and where exactly is the
-hole?". For every section it counts, per language: modules translated, stale (the Russian changed after the
-translation, by `source_hash`), missing, the quiz and task banks, and — for English, whose pages are read as the
-source — lessons whose line count does not match the Russian, which is how the line-by-line pairing breaks.
+hole?". English is the original of every lesson (the language rule, docs/I18N.md). For every section it counts,
+for Russian and Ukrainian: lessons current, stale (the English changed after the translation, by `source_hash`),
+missing; the quiz and task banks of English and Ukrainian; and lessons whose English body (after the front matter)
+has a different line count from the Russian one, which is how the line-by-line pairing breaks.
 """
 from __future__ import annotations
 
@@ -19,26 +20,25 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import i18n  # noqa: E402
-from content_pipeline import parse_front_matter  # noqa: E402
 
-LANGS = ["en", "uk"]
+LANGS = ["en", "uk"]          # bank columns
+LESSON_LANGS = ["ru", "uk"]   # lesson columns: the translations of the English original
 MANIFEST = json.loads((ROOT / "data/content-manifest.json").read_text(encoding="utf-8"))
-HASH = re.compile(r"^source_hash:\s*([0-9a-f]+)", re.M)
-# a translated lesson carries two extra front-matter lines (source_hash and the language), docs/I18N.md
-EXTRA_LINES = 2
+
+
+def body_lines(text: str) -> int:
+    """Lines after the front matter (the front matters differ by design: translations carry source: and source_hash:)."""
+    fm = i18n.front_matter_block(text)
+    return len(text.splitlines()) - (len(fm.splitlines()) + 2 if text.startswith("---\n") else 0)
 
 
 def state(src: Path, lang: str) -> tuple[str, int | None]:
-    """("ok" | "stale" | "missing", line difference against the source for a file that is there)."""
-    t = i18n.own_translated_path(src, lang)
-    if not t.is_file():
-        return "missing", None
-    raw = src.read_text(encoding="utf-8")
-    text = t.read_text(encoding="utf-8")
-    h = HASH.search(parse_front_matter(text) or "")
-    ok = bool(h and h.group(1) == i18n.source_hash(raw))
-    diff = len(text.splitlines()) - len(raw.splitlines()) - EXTRA_LINES
-    return ("ok" if ok else "stale"), diff
+    """("ok" | "stale" | "missing", body-line difference against the English original for a file that is there)."""
+    t = src if lang == i18n.SOURCE else i18n.own_translated_path(src, lang)
+    st = i18n.lesson_state(src, t)
+    if st == "missing":
+        return st, None
+    return st, body_lines(t.read_text(encoding="utf-8")) - body_lines(i18n.hash_origin(src).read_text(encoding="utf-8"))
 
 
 def bank(kind: str, mid: str, lang: str) -> str:
@@ -57,10 +57,11 @@ def collect() -> dict:
                 continue
             src = ROOT / a["sourceFile"]
             row = {"id": a["id"], "status": a.get("status", ""), "lines": len(src.read_text(encoding="utf-8").splitlines())}
-            for lang in LANGS:
+            for lang in LESSON_LANGS:
                 st, diff = state(src, lang)
                 row[lang] = st
                 row[lang + "_lines"] = diff
+            for lang in LANGS:
                 row[lang + "_quiz"] = bank("quiz", a["id"], lang)
                 row[lang + "_tasks"] = bank("tasks", a["id"], lang)
             rows.append(row)
@@ -93,25 +94,26 @@ def main(argv: list[str]) -> int:
     data = collect()
     lines = []
     tot = {lang: {"ok": 0, "stale": 0, "missing": 0, "quiz": 0, "tasks": 0, "quiz_all": 0, "tasks_all": 0,
-                  "offline": 0} for lang in LANGS}
-    lines.append("| Section | Lessons | EN ok | EN stale | EN missing | EN line diff | UK ok | UK stale | UK missing |")
+                  "offline": 0} for lang in set(LANGS) | set(LESSON_LANGS)}
+    lines.append("| Section | Lessons | RU ok | RU stale | RU missing | EN/RU line diff | UK ok | UK stale | UK missing |")
     lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
     for key, sec in data.items():
-        c = {lang: {s: sum(1 for r in sec["rows"] if r[lang] == s) for s in ("ok", "stale", "missing")} for lang in LANGS}
-        bad = sum(1 for r in sec["rows"] if r["en"] != "missing" and r["en_lines"])
-        for lang in LANGS:
+        c = {lang: {s: sum(1 for r in sec["rows"] if r[lang] == s) for s in ("ok", "stale", "missing")} for lang in LESSON_LANGS}
+        bad = sum(1 for r in sec["rows"] if r["ru"] != "missing" and r["ru_lines"])
+        for lang in LESSON_LANGS:
             for s in ("ok", "stale", "missing"):
                 tot[lang][s] += c[lang][s]
+        for lang in LANGS:
             tot[lang]["quiz"] += sum(1 for r in sec["rows"] if r[lang + "_quiz"] == "+")
             tot[lang]["quiz_all"] += sum(1 for r in sec["rows"] if r[lang + "_quiz"] != "-")
             tot[lang]["tasks"] += sum(1 for r in sec["rows"] if r[lang + "_tasks"] == "+")
             tot[lang]["tasks_all"] += sum(1 for r in sec["rows"] if r[lang + "_tasks"] != "-")
-        tot["en"]["offline"] += bad
-        lines.append(f"| {key} | {len(sec['rows'])} | {c['en']['ok']} | {c['en']['stale']} | {c['en']['missing']} "
+        tot["ru"]["offline"] += bad
+        lines.append(f"| {key} | {len(sec['rows'])} | {c['ru']['ok']} | {c['ru']['stale']} | {c['ru']['missing']} "
                      f"| {bad} | {c['uk']['ok']} | {c['uk']['stale']} | {c['uk']['missing']} |")
     n = sum(len(s["rows"]) for s in data.values())
-    lines.append(f"| **total** | **{n}** | **{tot['en']['ok']}** | **{tot['en']['stale']}** | **{tot['en']['missing']}** "
-                 f"| **{tot['en']['offline']}** | **{tot['uk']['ok']}** | **{tot['uk']['stale']}** | **{tot['uk']['missing']}** |")
+    lines.append(f"| **total** | **{n}** | **{tot['ru']['ok']}** | **{tot['ru']['stale']}** | **{tot['ru']['missing']}** "
+                 f"| **{tot['ru']['offline']}** | **{tot['uk']['ok']}** | **{tot['uk']['stale']}** | **{tot['uk']['missing']}** |")
     lines.append("")
     lines.append("| Banks | EN | UK |")
     lines.append("|---|---|---|")

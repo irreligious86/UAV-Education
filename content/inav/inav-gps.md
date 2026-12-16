@@ -15,6 +15,8 @@ related:
   - ap-ekf
 next:
   - inav-missions
+source: i18n/en/content/inav/inav-gps.md
+source_hash: d1d80197947c
 ---
 
 ## summary

@@ -24,8 +24,8 @@ related:
   - link-vtx
 next:
   - ap-safety-fs
-source: content/ardupilot/ap-osd-video.md
-source_hash: 73ebada467cd
+source: i18n/en/content/ardupilot/ap-osd-video.md
+source_hash: fa2d6eeabab6
 ---
 
 ## summary

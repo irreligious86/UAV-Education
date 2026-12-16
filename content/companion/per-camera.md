@@ -22,6 +22,8 @@ related:
   - link-vtx
 next:
   - per-cv
+source: i18n/en/content/companion/per-camera.md
+source_hash: 05aca6c29f60
 ---
 
 ## summary

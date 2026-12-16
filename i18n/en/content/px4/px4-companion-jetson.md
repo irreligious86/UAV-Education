@@ -18,8 +18,6 @@ related:
   - per-edge-ml
 next:
   - per-cv
-source: content/px4/px4-companion-jetson.md
-source_hash: 0832d61f2624
 ---
 
 ## summary

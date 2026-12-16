@@ -19,6 +19,8 @@ related:
   - bf-led-buzzer
 next:
   - bf-rpm-filter
+source: i18n/en/content/foundation/f-esc-firmware.md
+source_hash: 992540ee8685
 ---
 
 ## summary

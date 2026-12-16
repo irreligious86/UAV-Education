@@ -14,8 +14,8 @@ related:
   - ap-intro
 next:
   - comp-mavlink
-source: content/companion/comp-intro.md
-source_hash: a4efc681e1a2
+source: i18n/en/content/companion/comp-intro.md
+source_hash: 96600b928e7c
 ---
 
 ## summary

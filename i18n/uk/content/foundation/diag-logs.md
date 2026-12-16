@@ -21,8 +21,8 @@ related:
   - px4-logs
 next:
   - ops-case-studies
-source: content/foundation/diag-logs.md
-source_hash: 68ff60cf3295
+source: i18n/en/content/foundation/diag-logs.md
+source_hash: 58dfebbc91f6
 ---
 
 ## summary

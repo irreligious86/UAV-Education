@@ -29,8 +29,6 @@ related:
   - bf-features-tour
 next:
   - bf-cli
-source: content/betaflight/bf-pid-reg-in-bf.md
-source_hash: 23206c9c80ca
 ---
 
 ## summary

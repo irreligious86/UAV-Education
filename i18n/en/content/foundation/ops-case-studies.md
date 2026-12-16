@@ -26,8 +26,6 @@ related:
   - f-frame-mech
 next:
   - diag-troubleshooting
-source: content/foundation/ops-case-studies.md
-source_hash: e6b522342774
 ---
 
 ## summary

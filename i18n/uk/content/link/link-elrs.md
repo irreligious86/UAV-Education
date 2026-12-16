@@ -26,8 +26,8 @@ related:
   - tx-lua-widgets
 next:
   - link-vtx
-source: content/link/link-elrs.md
-source_hash: f218e8477589
+source: i18n/en/content/link/link-elrs.md
+source_hash: bdb3f63dcbad
 ---
 
 ## summary

@@ -15,8 +15,8 @@ related:
   - ops-field
 next:
   - tools-overview
-source: content/foundation/f-regulations.md
-source_hash: 24db134c5ad6
+source: i18n/en/content/foundation/f-regulations.md
+source_hash: 343399b44e06
 ---
 
 ## summary

@@ -23,8 +23,8 @@ related:
   - inav-mixer-vtol
 next:
   - ap-quadplane
-source: content/ardupilot/ap-vtol-anatomy.md
-source_hash: b67e7a72aa55
+source: i18n/en/content/ardupilot/ap-vtol-anatomy.md
+source_hash: cbc69baecc9e
 ---
 
 ## summary

@@ -17,8 +17,6 @@ related:
   - bf-pid-reg-in-bf
 next:
   - bf-cli-automation
-source: content/betaflight/bf-rpm-filter.md
-source_hash: cffc7bba2f61
 ---
 
 ## summary

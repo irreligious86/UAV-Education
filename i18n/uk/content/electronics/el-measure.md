@@ -29,8 +29,8 @@ related:
   - ctl-signals
 next:
   - el-emi
-source: content/electronics/el-measure.md
-source_hash: 554877490b8b
+source: i18n/en/content/electronics/el-measure.md
+source_hash: 50dc095a12fe
 ---
 
 ## summary

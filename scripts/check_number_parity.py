@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Numbers in a Russian lesson line and in its English translation must match.
 
-For every lesson whose English translation is current (front matter source_hash equals the Russian hash), each
-Russian line i is paired with English line i + 2 (the English front matter is two lines longer) and the
-multisets of numbers are compared. Used to check hand-written bilingual inserts (week-1 safety fixes).
+For every lesson whose Russian translation is current (its front matter source_hash equals the hash of the English
+original, docs/I18N.md), each Russian body line is paired with the English body line at the same offset after the
+front matter (the front matters differ: Russian carries source: and source_hash:) and the multisets of numbers are
+compared. Used to check hand-written bilingual inserts (week-1 safety fixes).
 Run: python3 scripts/check_number_parity.py [--since <commit>]   (only lines changed since that commit)
 Exit 1 if any changed line differs.
 """
@@ -19,7 +20,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import i18n  # noqa: E402
 
 NUM = re.compile(r"(?<![\w.])\d+(?:[.,]\d+)?")
-SKIP = re.compile(r"^\s*(```|\||source_hash:|translated_from:|- \[|\{\{diagram)")
+SKIP = re.compile(r"^\s*(```|\||source_hash:|source:|translated_from:|- \[|\{\{diagram)")
 
 
 def numbers(line):
@@ -49,20 +50,23 @@ def main():
         if not en.exists():
             continue
         rt, et = ru.read_text(), en.read_text()
-        m = re.search(r"^source_hash: (\w+)$", et, re.M)
-        if not m or m.group(1) != i18n.source_hash(rt):
+        if i18n.lesson_state(ru, ru) != "ok":
             continue
         rl, el = rt.split("\n"), et.split("\n")
         want = changed_ru_lines(ru, a.since)
-        body = rl.index("---", 1) + 1 if rl and rl[0] == "---" and "---" in rl[1:] else 0   # front matter differs by design
+
+        def body(ls):
+            return ls.index("---", 1) + 1 if ls and ls[0] == "---" and "---" in ls[1:] else 0   # front matter differs by design
+        rb, eb = body(rl), body(el)
         for i, line in enumerate(rl):
-            if i < body:
+            if i < rb:
                 continue
             if want is not None and (i + 1) not in want:
                 continue
-            if i + 2 >= len(el) or SKIP.match(line):
+            j = i - rb + eb
+            if j >= len(el) or SKIP.match(line):
                 continue
-            nr, ne = numbers(line), numbers(el[i + 2])
+            nr, ne = numbers(line), numbers(el[j])
             if nr != ne:
                 bad += 1
                 only_ru = sorted((nr - ne).elements()); only_en = sorted((ne - nr).elements())

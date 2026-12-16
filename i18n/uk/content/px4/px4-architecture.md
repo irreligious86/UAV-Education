@@ -14,8 +14,8 @@ related:
   - px4-ros2
 next:
   - px4-control
-source: content/px4/px4-architecture.md
-source_hash: d80a9e55f7de
+source: i18n/en/content/px4/px4-architecture.md
+source_hash: c1cd0f8c30e3
 ---
 
 ## summary

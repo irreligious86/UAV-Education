@@ -28,8 +28,6 @@ related:
   - math-ode-dyn
 next:
   - inav-missions
-source: content/inav/inav-mc-tuning.md
-source_hash: ab51536ba443
 ---
 
 ## summary

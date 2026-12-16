@@ -19,8 +19,8 @@ related:
   - comp-raspberry
 next:
   - per-tracking
-source: content/companion/per-edge-ml.md
-source_hash: eecf937427fa
+source: i18n/en/content/companion/per-edge-ml.md
+source_hash: b9e2cb065aae
 ---
 
 ## summary

@@ -21,8 +21,6 @@ related:
   - ap-logs
   - bf-blackbox
   - data-python
-source: content/px4/px4-logs.md
-source_hash: 87bc85a70313
 ---
 
 ## summary

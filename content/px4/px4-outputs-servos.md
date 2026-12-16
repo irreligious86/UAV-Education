@@ -21,6 +21,8 @@ related:
   - bf-servos-pwm
 next:
   - px4-safety-return
+source: i18n/en/content/px4/px4-outputs-servos.md
+source_hash: fdc568b21308
 ---
 
 ## summary

@@ -22,8 +22,6 @@ related:
   - ap-sitl
 next:
   - per-visual-nav
-source: content/estimation/nav-indoor.md
-source_hash: 7439292419a0
 ---
 
 ## summary

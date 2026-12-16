@@ -15,6 +15,8 @@ related:
   - bf-pid
 next:
   - px4-ros2
+source: i18n/en/content/px4/px4-control.md
+source_hash: 5bcdbb0175d8
 ---
 
 ## summary

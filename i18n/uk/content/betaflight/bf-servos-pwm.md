@@ -24,8 +24,8 @@ related:
   - bf-custom
 next:
   - payload-gimbal
-source: content/betaflight/bf-servos-pwm.md
-source_hash: 077e6e3b4bff
+source: i18n/en/content/betaflight/bf-servos-pwm.md
+source_hash: 32943e515462
 ---
 
 ## summary

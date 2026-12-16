@@ -24,8 +24,6 @@ related:
   - f-power
 next:
   - f-frame-mech
-source: content/foundation/f-aero-props.md
-source_hash: 9e5b460a5bcb
 ---
 
 ## summary

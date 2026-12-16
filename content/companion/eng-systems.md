@@ -19,6 +19,8 @@ related:
   - el-redundancy
 next:
   - eng-ci-configs
+source: i18n/en/content/companion/eng-systems.md
+source_hash: 9c4751eda4e2
 ---
 
 ## summary

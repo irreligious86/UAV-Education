@@ -15,8 +15,6 @@ related:
   - link-protocols
 next:
   - comp-raspberry
-source: content/companion/comp-esp32.md
-source_hash: 8b18d66efd71
 ---
 
 ## summary

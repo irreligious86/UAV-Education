@@ -15,6 +15,8 @@ related:
   - link-protocols
 next:
   - comp-raspberry
+source: i18n/en/content/companion/comp-esp32.md
+source_hash: 27b7b46fe93b
 ---
 
 ## summary
