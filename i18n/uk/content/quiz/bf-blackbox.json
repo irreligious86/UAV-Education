@@ -1,5 +1,5 @@
 {
-  "source_hash": "e851a3c6f907",
+  "source_hash": "ebb050a3bbdc",
   "module": "bf-blackbox",
   "pass": 80,
   "questions": [
@@ -103,6 +103,39 @@
       ],
       "answer": 1,
       "explain": "Частота логу = частота PID × blackbox_sample_rate: 8000 / 16 = 500 Гц. За Найквістом видно лише до 250 Гц — зону динамічного режектора і RPM-фільтра не видно; для фільтрів потрібно 2 кГц (1/4; 1/8 дає 1 кГц — лише для базового PID-аналізу). P-кадри при цьому пишуться: інтервал 16 циклів менший за інтервал I-кадрів (256 циклів)."
+    },
+    {
+      "q": "Explorer 10.0.0 показує подію `Disarm: 9`. Що це за причина в Betaflight 2025.12?",
+      "options": [
+        "LANDING: дизарм через ривок під час торкання, поріг `landing_disarm_threshold`",
+        "Помилка декодера: причини з кодом 9 у Betaflight немає",
+        "SERIAL_COMMAND: дизарм командою через MSP",
+        "Друга стадія failsafe"
+      ],
+      "answer": 0,
+      "explain": "Explorer 10.0.0 знає назви причин лише до 8, тому 9 і 10 показує числом. 9 — LANDING, 10 — CRASHFLIP. Код 8 SERIAL_COMMAND у 2025.12.5 нічим не викликається, а failsafe — це 1."
+    },
+    {
+      "q": "`failsafe_delay` = 15. У лозі `rxSignalReceived` = 0 на 0.8 с, потім знову 1, дизарму немає. Що сталося?",
+      "options": [
+        "Спрацював failsafe, але процедуру скасував пілот газом",
+        "Зв’язок зникав менше ніж на `failsafe_delay`: процедура failsafe не вмикалася",
+        "Лог пошкоджено: під час втрати зв’язку Betaflight завжди дизармить",
+        "Увімкнувся GPS Rescue і одразу вимкнувся"
+      ],
+      "answer": 1,
+      "explain": "Процедура за `failsafe_procedure` вмикається, коли валідних даних немає довше за `failsafe_delay` (15 = 1.5 с). До цього контролер тримає останні значення, а потім значення rxfail. 0.8 с — коротка втрата зв’язку без failsafe."
+    },
+    {
+      "q": "Як у лозі Betaflight відрізнити GPS Rescue, увімкнений failsafe, від GPS Rescue тумблером?",
+      "options": [
+        "За `flightModeFlags`: під час failsafe там з’являється окремий біт",
+        "За `failsafePhase` = 6 (GPS_RESCUE)",
+        "За подією дизарму з кодом 7",
+        "Ніяк: Betaflight не розрізняє їх у лозі"
+      ],
+      "answer": 1,
+      "explain": "`flightModeFlags` у Betaflight — це перемикачі, тому GPS Rescue через failsafe у ньому не видно. Його видно за фазою failsafe: 6 GPS_RESCUE. Код дизарму 7 — удар під час посадки в GPS Rescue, будь-якому."
     }
   ]
 }

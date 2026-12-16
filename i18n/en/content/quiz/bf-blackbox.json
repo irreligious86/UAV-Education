@@ -1,5 +1,5 @@
 {
-  "source_hash": "e851a3c6f907",
+  "source_hash": "ebb050a3bbdc",
   "module": "bf-blackbox",
   "pass": 80,
   "questions": [
@@ -103,6 +103,39 @@
       ],
       "answer": 1,
       "explain": "Log rate = PID rate × blackbox_sample_rate: 8000 / 16 = 500 Hz. By Nyquist only up to 250 Hz is visible, so the dynamic notch and RPM filter range is lost; filter work needs 2 kHz (1/4; 1/8 gives 1 kHz, enough only for basic PID analysis). P-frames are still written: the 16-cycle interval is shorter than the I-frame interval (256 cycles)."
+    },
+    {
+      "q": "Explorer 10.0.0 shows a `Disarm: 9` event. Which reason is that in Betaflight 2025.12?",
+      "options": [
+        "LANDING: a disarm on a jolt at touchdown, threshold `landing_disarm_threshold`",
+        "A decoder error: Betaflight has no reason with code 9",
+        "SERIAL_COMMAND: a disarm by an MSP command",
+        "The second failsafe stage"
+      ],
+      "answer": 0,
+      "explain": "Explorer 10.0.0 knows reason names only up to 8, so it shows 9 and 10 as numbers. 9 is LANDING, 10 CRASHFLIP. Code 8 SERIAL_COMMAND is not raised by anything in 2025.12.5, and failsafe is 1."
+    },
+    {
+      "q": "`failsafe_delay` = 15. In the log `rxSignalReceived` = 0 for 0.8 s, then 1 again, and there is no disarm. What happened?",
+      "options": [
+        "A failsafe triggered, but the pilot cancelled it with the throttle",
+        "The link was lost for less than `failsafe_delay`: the failsafe procedure never started",
+        "The log is damaged: Betaflight always disarms on a link loss",
+        "GPS Rescue started and stopped at once"
+      ],
+      "answer": 1,
+      "explain": "The `failsafe_procedure` starts when there has been no valid data for longer than `failsafe_delay` (15 = 1.5 s). Until then the controller holds the last values, then the rxfail values. 0.8 s is a short link loss with no failsafe."
+    },
+    {
+      "q": "How do you tell, in a Betaflight log, GPS Rescue started by a failsafe from GPS Rescue started by a switch?",
+      "options": [
+        "By `flightModeFlags`: a separate bit appears there in a failsafe",
+        "By `failsafePhase` = 6 (GPS_RESCUE)",
+        "By a disarm event with code 7",
+        "You cannot: Betaflight does not tell them apart in the log"
+      ],
+      "answer": 1,
+      "explain": "In Betaflight `flightModeFlags` are the switches, so GPS Rescue by failsafe does not show there. It shows in the failsafe phase: 6 GPS_RESCUE. Disarm code 7 is an impact on landing in GPS Rescue, whichever way it started."
     }
   ]
 }

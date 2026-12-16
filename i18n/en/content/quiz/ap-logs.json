@@ -1,5 +1,5 @@
 {
-  "source_hash": "35dcd69e0aba",
+  "source_hash": "19295c8dfa64",
   "module": "ap-logs",
   "pass": 80,
   "questions": [
@@ -90,6 +90,39 @@
       ],
       "answer": 1,
       "explain": "PID (PIDR/PIDP/PIDY) is already in the default mask, but at 10 Hz; bit 0, Fast Attitude, logs ANG/RATE/PID at the loop rate, and batch sampling (INS_LOG_BAT_MASK, not a LOG_BITMASK bit) gives the spectrum for the filters. Only while tuning; turn them off afterwards, because the log grows."
+    },
+    {
+      "q": "A Copter landed in AltHold, throttle at zero. 10 s later the log has `ARM` with `ArmState` 0 and `Method` 17. What is it?",
+      "options": [
+        "A ground station link failsafe",
+        "An auto-disarm on the ground with zero throttle after `DISARM_DELAY`",
+        "The crash detector",
+        "A disarm by switch"
+      ],
+      "answer": 1,
+      "explain": "17 is DISARMDELAY: the timer runs while the aircraft is on the ground with zero throttle and disarms after `DISARM_DELAY` (10 s by default). The GCS failsafe is 18, crash check 12, the switch 2."
+    },
+    {
+      "q": "A Copter in Loiter. The log has `ERR` with `Subsys` 17 and `ECode` 1, then `MODE` with `Rsn` 6. What did the aircraft do?",
+      "options": [
+        "Changed the mode by the EKF failsafe (to Land by default) without stopping the motors",
+        "Disarmed in the air with `Method` 24 EKFFAILSAFE",
+        "Switched to RTL on a GPS loss",
+        "Nothing: it is only a warning in the log"
+      ],
+      "answer": 0,
+      "explain": "The EKF failsafe in Copter does not disarm: it changes the mode by `FS_EKF_ACTION` (1 is Land if the mode needs a position), and `MODE.Rsn` = 6 shows it. Code 24 EKFFAILSAFE is not used in Copter."
+    },
+    {
+      "q": "You need to find out why a Copter will not arm: the log is needed from power-on, before arming. Which setting?",
+      "options": [
+        "`LOG_BITMASK = 180223`",
+        "`LOG_DISARMED = 3`",
+        "`LOG_BACKEND_TYPE = 0`",
+        "`DISARM_DELAY = 0`"
+      ],
+      "answer": 1,
+      "explain": "`LOG_DISARMED` turns on logging before arming: 1 always, 2 but not with USB connected, 3 logs but deletes a log with no arm at the next boot. For pre-arm problems 3 is the handiest. `LOG_BACKEND_TYPE = 0` turns logging off completely."
     }
   ]
 }
