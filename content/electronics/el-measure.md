@@ -28,9 +28,7 @@ related:
   - px4-setup-scratch
   - ctl-signals
 next:
-  - el-emi
-source: i18n/en/content/electronics/el-measure.md
-source_hash: 50dc095a12fe
+  - el-bench-power
 ---
 
 ## summary

@@ -1,0 +1,154 @@
+{
+  "source_hash": "b785f9836d80",
+  "module": "el-bench-power",
+  "pass": 80,
+  "questions": [
+    {
+      "q": "A bench supply is set to 12 V and 0.5 A. A solder bridge of 0.1 Ω shorts the board's input. What does the supply do?",
+      "options": [
+        "Holds 12 V and delivers 120 A until its fuse blows",
+        "Switches off and shows an error",
+        "Goes to CC: 0.5 A at 0.05 V",
+        "Holds 12 V but limits the power to 6 W"
+      ],
+      "answer": 2,
+      "explain": "The crossover resistance is R_c = 12 / 0.5 = 24 Ω. A load below R_c gets the set current: 0.5 A through 0.1 Ω is 0.05 V, and nothing burns."
+    },
+    {
+      "q": "Which current limit does the course use for a board's first power-up?",
+      "options": [
+        "The supply's maximum, so the board is not starved",
+        "1.5 × the expected current, and not below 0.1 A",
+        "Exactly the expected current",
+        "10 × the expected current, to cover the inrush"
+      ],
+      "answer": 1,
+      "explain": "1.5 × leaves room for normal peaks while a short still ends in CC at a harmless current; a limit equal to the expected current puts a good board in CC on its first peak."
+    },
+    {
+      "q": "At the first power-up the supply flicks into CC for a moment and then sits in CV. What does that mean?",
+      "options": [
+        "Normal: the bus capacitor charges at the limit for some milliseconds",
+        "A short that cleared itself; switch off and recheck the board before the next try",
+        "The limit is set too high for this board and should be lowered",
+        "The supply is faulty"
+      ],
+      "answer": 0,
+      "explain": "1000 µF charging to 15 V at 0.5 A takes C·V/I = 30 ms in CC. CC for more than 1 s, a rising current, a hot part or a smell is the abort rule: output off."
+    },
+    {
+      "q": "Why is an electronic load never put in CV mode on a battery?",
+      "options": [
+        "CV mode cannot record the capacity, so the test result is lost",
+        "The load draws whatever current it takes to pull the pack down to the set voltage",
+        "CV mode pushes current back into the battery and overcharges it while it holds",
+        "The load cannot measure the battery voltage while it regulates in CV mode"
+      ],
+      "answer": 1,
+      "explain": "In CV the load regulates the voltage at its input. A battery holds its voltage, so the load raises the current until the pack sags to the set point or the load hits its own limit: CC with a cut-off is the mode for a discharge."
+    },
+    {
+      "q": "What stops a battery discharge test at the cut-off voltage on a Rigol DL3000?",
+      "options": [
+        "Von, with Von Latch switched on so the threshold holds",
+        "The load's over-power protection, which trips at the end",
+        "The termination condition set in the battery-test function",
+        "The pack's balance lead, wired to the load's sense input"
+      ],
+      "answer": 2,
+      "explain": "Von is a start threshold; with Von Latch on the load keeps drawing below it. The cut-off belongs in the battery-test function and is tried on the lab supply before the pack is connected."
+    },
+    {
+      "q": "A BEC gives 5.0 V at 3 A from a 16 V supply drawing 1.06 A. What is its efficiency?",
+      "options": [
+        "31 %",
+        "62 %",
+        "106 %",
+        "88 %"
+      ],
+      "answer": 3,
+      "explain": "η = V_out·I_out / (V_in·I_in) = 15 W / 16.96 W = 88 %. 31 % is the ratio of voltages: what you get by using the output current on both sides."
+    },
+    {
+      "q": "A pack measured 3.93 Ah. How do you get its energy in Wh?",
+      "options": [
+        "Integrate V·I over the discharge, or use the average voltage",
+        "Multiply the Ah by the voltage at the start of the discharge",
+        "Multiply the Ah by the cut-off voltage, the worst case",
+        "Multiply the Ah by the nominal 3.7 V per cell only for LiPo"
+      ],
+      "answer": 0,
+      "explain": "The voltage falls during the discharge. The voltage at the start gives about 65 Wh instead of the 58.8 Wh measured."
+    },
+    {
+      "q": "The top of an IC's package reads 61.8 °C. What is its junction temperature?",
+      "options": [
+        "61.8 °C: the package top is the junction",
+        "T_A + P·θ_JA, ignoring the measurement",
+        "T_top + ψ_JT·P, a few kelvin higher",
+        "T_top − ψ_JT·P, a few kelvin lower"
+      ],
+      "answer": 2,
+      "explain": "ψ_JT is a characterisation parameter, not a true thermal resistance: T_J = T_top + ψ_JT·P. With 4.3 °C/W and 1.47 W the junction is 68.1 °C."
+    },
+    {
+      "q": "By the ECSS rule, what junction limit applies to a part whose T_J max is 125 °C?",
+      "options": [
+        "125 °C",
+        "110 °C",
+        "100 °C",
+        "85 °C"
+      ],
+      "answer": 3,
+      "explain": "ECSS-Q-ST-30-11C: 110 °C or T_J max − 40 °C, whichever is lower. 125 − 40 = 85 °C."
+    },
+    {
+      "q": "When is a component at steady state in a heat-up test?",
+      "options": [
+        "After 5τ of the heat-up curve",
+        "When its rise is no more than 3 K over 30 minutes",
+        "After 10 minutes at full load",
+        "When the thermocouple reading stops changing on the display"
+      ],
+      "answer": 1,
+      "explain": "IEC 62368-1 (B.1.6) uses 3 K in 30 min. In the lab 5τ is 26 min, while the 3 K / 30 min rule is met only at 44 min."
+    },
+    {
+      "q": "Which result is a design input for a 6S BEC: the LMR33630's absolute maximum input of 38 V or its recommended 36 V?",
+      "options": [
+        "38 V: up to the absolute maximum the part is guaranteed to work",
+        "36 V: designs stay inside the recommended conditions with margin",
+        "Neither: only the typical value in the datasheet table counts",
+        "Their average, 37 V"
+      ],
+      "answer": 1,
+      "explain": "The absolute maximum is a stress limit at which operation is not implied. The recommended operating conditions are where the datasheet's specifications hold, and the margin is taken from there."
+    },
+    {
+      "q": "Find the verdict for this heat-up result.",
+      "kind": "apply",
+      "fragment": "Heat-up log, BEC IC\nT_J moved to 40 C ambient: 107.0 C\nexpanded uncertainty U: 3.7 K\ndesign limit: 110 C (ECSS)",
+      "options": [
+        "Pass: 107.0 °C is below 110 °C",
+        "Fail: 107.0 + 3.7 is above 110 °C, so the part is overheating",
+        "Not proven: 107.0 + 3.7 is above 110 °C, but 107.0 − 3.7 is not",
+        "Pass: the uncertainty applies only on the bench, not in the frame"
+      ],
+      "answer": 2,
+      "explain": "Guard band: pass if y + U ≤ L, fail if y − U > L, otherwise not proven. 110.7 > 110 rules out pass; 103.3 ≤ 110 rules out fail. The next step is a better measurement or more copper."
+    },
+    {
+      "q": "What is wrong with this capacity test setup?",
+      "kind": "apply",
+      "fragment": "Bench note: 4S 4000 mAh LiPo capacity test\n1. balance-charged, cell spread 0.01 V\n2. load mode CV, set 13.2 V\n3. thermocouple on the middle cell, pack in a fireproof bag\n4. start, check back in an hour",
+      "options": [
+        "13.2 V is too high a cut-off for LiPo",
+        "The thermocouple belongs on the balance lead",
+        "A balance charge is not needed before a capacity test",
+        "CV on a battery, and nobody stays with the test"
+      ],
+      "answer": 3,
+      "explain": "In CV the load pulls the pack down to 13.2 V at whatever current that takes. The test is CC at the base current with a cut-off in the battery-test function, and a person stays for the whole run. 13.2 V is 3.3 V per cell, the course's LiPo cut-off."
+    }
+  ]
+}
