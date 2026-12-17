@@ -7,6 +7,8 @@ with the slot number and commit; standing notes stay in "Standing".
 
 ## Open
 
+
+- **2026-12-17 (Alex): «экономный» режим на 18–24.12** — 2 шага в день (09:00 и 21:00 по Киеву), аудит раз в двое суток без письма, письмо только с недельным пересмотром (ночь на 21.12), картинки только при живом ПК; 16.12 всё ставили на паузу. Список выброса из плана (обзор 13.12) — ещё ждёт ответа.
 - 2026-12-04 (Alex): token and workflow optimization plan saved in `docs/OPTIMIZATION-PLAN.md`; **do not adopt any item until Alex says which**.
 
 ## Standing

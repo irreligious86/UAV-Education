@@ -8,7 +8,9 @@ a finished step is still ticked there.
 
 **Rule (2026-12-05, from A-085/A-086):** a lab sentence that says what a script or node does on a real vehicle is checked against the code in `examples/` in the same run; abort clauses name only switches the lab assigns or points to.
 
-**Cadence (Alex, 2026-12-11 17:35 UTC):** one step every 6 hours for the coming week (saving limits), each with one lesson image; steps stay small, no large parallel agent waves.
+**Cadence (Alex, 2026-12-17, "economy" week 18–24 Dec):** two steps a day at 09:00 and 21:00 Kyiv (07:00 and 19:00 UTC), one queue row and at most one agent each; the audit every other night (00:00 Kyiv 19, 21, 23, 25 Dec), short, no email except with the weekly review in the night to Monday 21 Dec; images only when Alex's PC is online. All recurring tasks were paused 16 Dec. After 24 Dec a new plan with Alex. At ~14 steps the plan's weeks 3–4 (~45 steps) do not fit by 31 Dec — the drop/defer list of the 13 Dec review waits for Alex.
+
+Earlier — **Cadence (Alex, 2026-12-11 17:35 UTC):** one step every 6 hours for the coming week (saving limits), each with one lesson image; steps stay small, no large parallel agent waves.
 
 **Images on the local GPU (Alex, 2026-12-12):** lesson pictures are drawn by FLUX.1-schnell on Alex's PC (`D:\uav-imggen`); a step collects the finished contact sheet, picks or rejects, masks and captions the pick, and queues one new task. Technical pictures (ports, soldering, wiring) stay three.js renders. If the PC is offline the step skips the image. Procedure: `docs/LESSON-IMAGES.md` § "Generated on Alex's PC".
 
