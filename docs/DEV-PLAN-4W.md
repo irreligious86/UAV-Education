@@ -270,7 +270,7 @@ Slots 57–84, 17 Dec 19:20 to 24 Dec 13:20 UTC.
 | 70 | Mon 21 Dec 01:20 | [ ] | Fact-check of the electronics additions against datasheets and application notes; fix findings. |
 | 71 | Mon 21 Dec 07:20 | [ ] | Hardware diagnostics: supply under load, current measurement, voltage sag lab. Per GAPS.md: already covered; the controlled-load lab is done in slot 68, this slot is free for checking the `el-bench-power` labs. |
 | 72 | Mon 21 Dec 13:20 | [ ] | Hardware diagnostics: component temperature, vibration analysis, sensor checks. |
-| 73 | Mon 21 Dec 19:20 | [ ] | Hardware diagnostics: connection faults, assembly quality control, safe fault-finding method, comparing simulation with bench measurements. |
+| 73 | Mon 21 Dec 19:20 | [x] | Hardware diagnostics: connection faults, assembly quality control, safe fault-finding method, comparing simulation with bench measurements. |
 | 74 | Tue 22 Dec 01:20 | [ ] | Fact-check of the hardware diagnostics block; fix findings. |
 | 75 | Tue 22 Dec 07:20 | [ ] | Reliability: extend the FMEA material with fault tree analysis and single-point-of-failure analysis. |
 | 76 | Tue 22 Dec 13:20 | [ ] | Reliability: acceptance criteria, change management, repeatability of tests, remaining service life of components. |
