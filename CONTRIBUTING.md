@@ -27,10 +27,12 @@ and CI fails when generated files differ from what the sources produce.
 English is the base language whenever the original source is English (the language rule in
 `docs/I18N.md`): such content is written in English first, from the primary source (firmware source,
 official documentation, datasheets), and Russian and Ukrainian are translated from the English. Translating
-into English from another language is allowed only when the original source was not in English; the lesson's
-notes then name the source language. In the build, Russian is still the file source: `content/` is Russian,
-an English lesson carries `source:` and `source_hash:` (the Russian file's hash) in its front matter,
-and `check_i18n` reports it as stale when the Russian changes. Moving the build source is decision D3.
+into English from another language is allowed only when the original source was not in English (no lesson has
+such an original yet; see `docs/I18N.md` for what has to come first). In the build, Russian is still the file
+source: `content/` is Russian, but since D3c (16 December) the Russian and Ukrainian lessons carry `source:` and
+`source_hash:` of the English file in their front matter, the English carries neither, and `check_i18n` reports a
+translation as stale when the English changes. Moving the build source itself is decisions D3b and D3a
+(`docs/I18N.md`).
 Ukrainian must become a full translation (Alex, 7 December), and the freeze of 27 November is lifted
 (decision D7, 8 December): Ukrainian lessons are translated section by section, each batch independently checked;
 new and changed Ukrainian text is translated from the English when the source is English. Where each language stands:
