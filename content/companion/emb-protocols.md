@@ -19,7 +19,7 @@ related:
 next:
   - fw-reading
 source: i18n/en/content/companion/emb-protocols.md
-source_hash: c756693036f4
+source_hash: fefb0eacddca
 ---
 
 ## summary
@@ -29,7 +29,7 @@ source_hash: c756693036f4
 ### UART
 Асинхронный: нет тактовой линии, обе стороны знают скорость. Кадр: стартовый бит (0), 5–9 бит данных (LSB первым), опционально паритет, 1–2 стоповых (1). 8N1 на 115200 → 10 бит на байт → 11 520 байт/с. Приёмник сэмплирует в середине бита (обычно ×16 передискретизация); ошибка скорости до ~3–5% терпима, больше — **framing error**. Ошибки: framing (стоп-бит не 1 — неверная скорость/инверсия), overrun (не успели забрать байт — нужен DMA/прерывание), noise. Инверсия (SBUS): уровни перевёрнуты, idle = 0. Уровни 3.3 В TTL; RS-232/RS-485 — другие уровни/дифф. пара (длинные линии).
 
-Драйвер: кольцевой буфер приёма по прерыванию/DMA, парсер кадров протокола (CRSF: `[адрес][длина][тип][payload][CRC8 0xD5]`; MAVLink: magic 0xFD, длина, seq, sysid/compid, msgid, CRC16 с CRC_EXTRA), таймаут между байтами для ресинхронизации.
+Драйвер: кольцевой буфер приёма по прерыванию/DMA, парсер кадров протокола (CRSF: `[адрес][длина][тип][payload][CRC8 0xD5]`; MAVLink 2: magic 0xFD, длина, incompat_flags, compat_flags, seq, sysid/compid, 24-битный msgid, payload, CRC16 с CRC_EXTRA и необязательная 13-байтная подпись), таймаут между байтами для ресинхронизации.
 
 ### I2C
 Синхронный, две линии open-drain с подтяжками: SCL, SDA. Мастер генерирует такт; транзакция: START (SDA↓ при SCL=1) → 7-бит адрес + бит R/W → ACK от ведомого (SDA↓ на 9-м такте) → байты данных с ACK/NACK → STOP. Чтение регистра: START, адрес+W, номер регистра, **повторный START**, адрес+R, данные, NACK последнего, STOP. Скорости 100/400 кГц (fast), 1 МГц (fast-plus). Ограничения: ёмкость шины ≤ 400 пФ (до Fast-mode; в Fast-mode Plus — 550 пФ) → провода до ~30–50 см, подтяжки 2.2–4.7 кОм (меньше — круче фронты, больше ток). Ошибки: NACK на адрес (нет устройства/адрес/питание), NACK на данные, **зависшая шина** (ведомый держит SDA=0 после сбоя мастера — лечится 9 тактами SCL вручную, «bus recovery»), clock stretching (ведомый тянет SCL — мастер должен уметь ждать; у некоторых МК/датчиков проблемы).
@@ -93,6 +93,7 @@ esp_err_t bmp280_read(float *temp_c, float *press_pa) {
   uint8_t d[6]; esp_err_t e = rd(0xF7, d, 6); if (e != ESP_OK) { errors++; return e; }
   int32_t adc_p = (d[0] << 12) | (d[1] << 4) | (d[2] >> 4), adc_t = (d[3] << 12) | (d[4] << 4) | (d[5] >> 4);
   /* compensation formulas from the datasheet (bmp280_compensate_T/P) */ ...
+  errors = 0;                                                       // count only errors in a row
   return ESP_OK;
 }
 ```
@@ -136,6 +137,7 @@ DroneCAN GUI Tool через SLCAN-мост полётника: увидеть n
 - NXP — I2C-bus specification and user manual (UM10204) | https://www.nxp.com/docs/en/user-guide/UM10204.pdf | primary | A
 - DroneCAN — Specification | https://dronecan.github.io/Specification/1._Introduction | primary | A
 - Bosch — BMP280 datasheet BST-BMP280-DS001 (registers, compensation) | https://bluerobotics.com/wp-content/uploads/2022/05/BMP280-DATASHEET.pdf | primary | A
+- Espressif — ESP-IDF v6.0 migration guide, peripherals (legacy I2C driver EOL, FreeRTOS includes) | https://github.com/espressif/esp-idf/blob/v6.0/docs/en/migration-guides/release-6.x/6.0/peripherals.rst | primary | A
 
 ## checklist
 - Могу нарисовать кадр UART и транзакцию I2C с ACK/NACK

@@ -41,7 +41,7 @@ The main change for old scripts is pandas 3.0. First, Copy-on-Write is always on
 | `pd.merge_asof(a, b, on="t", direction="nearest", tolerance=…)` | joining messages logged at different rates | pandas 3.1.1 | both tables sorted by `t`; without `tolerance` it also joins across a gap in the log |
 | `mavutil.mavlink_connection("x.bin")` + `recv_match(type=[...])` | reading DataFlash | pymavlink 2.4.50 | read all the types you need in one pass, not one pass per type |
 | `msg.to_dict()` | message → table row | pymavlink 2.4.50 | the array fields `ISBD.x/y/z` arrive as `array('h')` |
-| `scipy.signal.welch(x, fs, nperseg, noverlap, window)` | power spectral density | scipy 1.18.1 | Δf = fs / nperseg; for two logs, the same fs and nperseg |
+| `scipy.signal.welch(x, fs=fs, window="hann", nperseg=…, noverlap=…)` | power spectral density | scipy 1.18.1 | Δf = fs / nperseg; for two logs, the same fs and nperseg |
 | `scipy.signal.spectrogram` | spectrum over time | scipy 1.18.1 | a shorter window gives sharper time, coarser frequency |
 | `blackbox_decode --unit-rotation deg/s` | gyro units | blackbox-tools, commit 49e18ca (Nov 23, 2026) | changes the column name to `gyroADC[0] (deg/s)` |
 | `blackbox_high_resolution` | Betaflight 4.5.3, 2025.12.5 | OFF by default | when ON, `gyroADC`, `gyroUnfilt`, `rcCommand[0–3]`, `setpoint[0–2]` ×10 (not `setpoint[3]`, which is throttle ×1000) |
