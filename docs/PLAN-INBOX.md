@@ -29,6 +29,7 @@ with the slot number and commit; standing notes stay in "Standing".
 
 ## Done
 
+- 2026-12-17 18:37 UTC (Alex): «Еще нужно подробнее о скриптах на пульт для разных прошивок» — new lesson `tx-lua-firmware` (P13) in en/ru/uk with the FMcall lab, as a PR through the independent reviewer; merge waits for Alex.
 - 2026-12-17 16:01 and 16:55 UTC (Alex): «Мержи #29, #31, #32», «Сначала ревьюер» — merged in order, each after the independent reviewer's pass and green CI: #29 830753f, #31 b44f334, #32 eea9e56 (D3c on `main`, 17:27 UTC).
 - 2026-12-17 15:38 and 15:39 UTC (Alex): «Давай ближайшие 4 шага прямо сейчас вне очереди», «И потом сразу ещё 4 шага вне очереди» — run out of schedule on 17 Dec, one after another; the scheduled chain is not shifted.
 - 2026-12-17 (Alex): «экономный» режим на 18–24.12 (two steps a day at 09:00 and 21:00, audit every other night) — **superseded the same day at 15:11 UTC** by four steps a day and a nightly audit (Standing).

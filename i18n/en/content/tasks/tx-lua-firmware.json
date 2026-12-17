@@ -1,0 +1,45 @@
+{
+ "module": "tx-lua-firmware",
+ "tasks": [
+  {
+   "id": "telem-rate",
+   "title": "Telemetry rate for passthrough",
+   "statement": "ELRS runs at **{r} Hz** packet rate with a telemetry ratio of **1:{k}**. How many telemetry packets per second reach the radio? (Yaapu passthrough on ArduPilot 4.2+ needs 25 or more.)",
+   "params": {
+    "r": [50, 100, 150, 200, 250, 333, 500],
+    "k": [2, 4, 8, 16, 32]
+   },
+   "answer": "r/k",
+   "unit": "Hz",
+   "tol": 0.01,
+   "abs": 0.1,
+   "solution": "The telemetry rate is the packet rate divided by the ratio: f = r / k. Compare it with 25 Hz: 50 Hz at 1:2 gives exactly 25, 200 Hz at 1:8 also 25, 250 Hz at 1:16 about 15.6, which is too sparse for passthrough. The Yaapu wiki lists 50 Hz 1:2, 100 Hz 1:2 and 1:4, 200 Hz 1:2, 1:4 and 1:8 as tested."
+  },
+  {
+   "id": "rc-options",
+   "title": "RC_OPTIONS for CRSF passthrough",
+   "statement": "`RC_OPTIONS` on an ArduPilot aircraft is **{v}**. You need passthrough over CRSF (bit 8) and the `*` on disarm (bit 12); neither is set yet. What value do you write?",
+   "params": {
+    "v": [0, 32, 2048, 8192, 10240, 2080]
+   },
+   "answer": "v + 256 + 4096",
+   "unit": "",
+   "tol": 0,
+   "abs": 0.5,
+   "solution": "RC_OPTIONS is a bitmask: bit 8 is 2^8 = 256, bit 12 is 2^12 = 4096. If neither bit is set, adding them keeps the other bits: v + 256 + 4096 = v + 4352. For example 8192 (bit 13, 420 kbaud for ELRS) becomes 12544. If a bit were already set, adding it again would carry into the next bit, so check first."
+  },
+  {
+   "id": "inav-sats",
+   "title": "Satellites from INAV sensor 480",
+   "statement": "An INAV aircraft on SmartPort sends sensor 480 = **{v}**. The last two digits are the number of satellites. How many satellites does the aircraft see?",
+   "params": {
+    "v": [3914, 3812, 1306, 7718, 3021]
+   },
+   "answer": "v % 100",
+   "unit": "satellites",
+   "tol": 0,
+   "abs": 0.5,
+   "solution": "Sensor 480 (formerly Tmp2) packs several values into decimal digits; the ones and tens are the satellite count: sats = v mod 100. 3914 → 14. The higher digits carry the fix and HDOP; their exact meaning is in the inav-telemetry-gcs module."
+  }
+ ]
+}

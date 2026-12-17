@@ -148,6 +148,7 @@
     "link-elrs-start",
     "link-elrs",
     "tx-lua-widgets",
+    "tx-lua-firmware",
     "link-telemetry-radios",
     "rf-antennas",
     "rf-link-budget"

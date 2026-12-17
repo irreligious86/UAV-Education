@@ -1,6 +1,7 @@
 # EdgeTX Lua examples
 
-Code from the course module `tx-lua-widgets` ("EdgeTX Lua widgets: your own telemetry screen").
+Code from the course modules `tx-lua-widgets` ("EdgeTX Lua widgets: your own telemetry screen", LinkBox)
+and `tx-lua-firmware` ("Radio scripts for each firmware", FMcall).
 
 ## LinkBox
 
@@ -43,5 +44,41 @@ numbers: leave margin around rounding boundaries.
 
 After editing a widget, restart the radio or the Companion simulator: widgets are read only at start
 (the simulator's F7 "Reload Lua Scripts" reloads mix/function/telemetry scripts, not widgets).
+
+## FMcall
+
+Code from the course module `tx-lua-firmware` ("Radio scripts for each firmware"). It reads the CRSF
+flight-mode sensor `FM`, decodes it for the model's firmware and turns it into sounds and a screen:
+
+- `FMcall/SCRIPTS/FMCALL/fmdec.lua`: the decoder. `decode(fw, s, apStar)` returns the mode name, the arm
+  state (`true`, `false` or `nil` when the string cannot tell), "ready to arm", failsafe and a short note,
+  for `bf` (Betaflight: suffix `*` ready, `!` arming disabled, `?` GPS rescue not ready; `!FS!` without a
+  suffix), `inav` (disarmed sends `OK`, `!ERR` or `WAIT` instead of the mode), `ap` (ArduPilot `name4()`
+  such as `LOIT` or `RTL ` with a trailing space; `*` when disarmed only with `RC_OPTIONS` bit 12) and `px4`
+  (full words, no arm state);
+- `FMcall/SCRIPTS/FUNCTIONS/fmcall.lua`: a function script, all radios. Switch ON: beeps on arm, disarm,
+  failsafe, mode change in the air and a haptic on telemetry loss; switch OFF: tracks the state quietly;
+- `FMcall/SCRIPTS/TELEMETRY/fmscr.lua`: a telemetry screen for black-and-white radios (128 × 64 and up).
+
+Set `FW` (and `AP_STAR` for ArduPilot) at the top of `fmcall.lua` and `fmscr.lua`.
+
+### Install
+
+1. Back up the whole SD card.
+2. Copy the contents of `FMcall/` to the SD card root, so that `/SCRIPTS/FMCALL/fmdec.lua`,
+   `/SCRIPTS/FUNCTIONS/fmcall.lua` and (black-and-white radios) `/SCRIPTS/TELEMETRY/fmscr.lua` exist.
+3. Model → Special Functions: a switch → `Lua Script` → `fmcall`.
+4. Black-and-white radios: Model → Display → a screen → `Script` → `fmscr`.
+5. Telemetry → Discover new with the aircraft powered, so that the `FM` sensor exists.
+
+### Test on a computer
+
+```
+luac5.3 -p FMcall/SCRIPTS/FMCALL/fmdec.lua FMcall/SCRIPTS/FUNCTIONS/fmcall.lua FMcall/SCRIPTS/TELEMETRY/fmscr.lua
+lua5.3 fm_harness.lua
+```
+
+`fm_harness.lua` checks 22 decoder cases, replays sessions for the four firmwares through `fmcall.lua`
+and draws `fmscr.lua` on a 128 × 64 stub. It exits with 0 when all decoder cases pass.
 
 License: same as the course content.
