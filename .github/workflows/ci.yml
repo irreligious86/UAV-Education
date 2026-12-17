@@ -55,6 +55,9 @@ jobs:
       - name: Rendering check (no raw Markdown tables, bold or headings in pages)
         run: python scripts/check_rendering.py
 
+      - name: Navigation between topics (no orphan lessons, no dead ends)
+        run: python scripts/check_navigation.py
+
       - name: Stable heading ids (notes, bookmarks, history anchors)
         run: |
           # numpy and pillow are for tests/py/test_hero_mask.py (tools/img/make_hero_mask.py)
