@@ -40,6 +40,12 @@
 }
 .site-brand__mark { color: var(--gc-accent-hud); }
 .site-main { padding-top: var(--gc-space-6); padding-bottom: var(--gc-space-8); }
+/* phones: a long unbreakable word (a parameter name like VISION_POSITION_ESTIMATE, a file path,
+   CRSF/SmartPort/LTM in a title) wraps instead of making the whole page wider than the screen.
+   break-word, not anywhere: it only breaks a word that would overflow and leaves grid and table sizing alone.
+   Code blocks keep their lines and scroll inside the block. */
+.site-main { overflow-wrap: break-word; }
+.site-main pre { max-width: 100%; overflow-x: auto; overflow-wrap: normal; }
 .site-main > * + * { margin-top: var(--gc-space-6); }
 .site-footer { padding-bottom: var(--gc-space-8); font-size: 13px; }
 .section-title { margin-top: var(--gc-space-8); }
@@ -82,6 +88,7 @@
 .track-module__title { color: var(--gc-ink) !important; text-decoration: none; font-weight: 600; }
 .track-module__title:hover { color: var(--gc-signal-cyan) !important; }
 .track-module__tags { grid-column: 2; display: flex; flex-wrap: wrap; gap: var(--gc-space-1); }
+.track-module__tags .gc-tag { white-space: normal; max-width: 100%; height: auto; }   /* long section names (EN) wrap on narrow phones */
 .track-module--planned .track-module__title { color: var(--gc-ink-muted) !important; font-weight: 400; }
 .track-module.is-done .track-module__num { color: var(--gc-accent-hud); }
 
