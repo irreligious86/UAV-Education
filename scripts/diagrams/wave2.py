@@ -126,7 +126,7 @@ def build(D: dict, arch) -> None:
 
     D["bf-uart-plan"] = arch("F405: пять устройств на четыре UART",
         [L("u1", ["UART1", "CRSF (ELRS)"], True), L("u2", ["UART2", "GPS"], True), L("u3", ["UART3 TX", "SmartAudio"]), L("u4", ["UART4 RX", "ESC Sensor"])],
-        [L("ss", ["SoftSerial 11", "RunCam (LED-пад)"], False, 3)],
+        [L("ss", ["SoftSerial 1", "RunCam (LED-пад)"], False, 3)],
         [("u4", "ss", "некритичное", False, "v")],
         notes=[(10, 150, "Порядок: полнодуплексные →", "m t"), (10, 164, "однопроводные → softserial", "m t")])
 

@@ -18,7 +18,7 @@ related:
 next:
   - ctl-signals
 source: i18n/en/content/tools/data-python.md
-source_hash: dabeff328bd7
+source_hash: 49f1ade1fc16
 ---
 
 ## summary
@@ -43,7 +43,7 @@ pip install pandas numpy scipy matplotlib pymavlink
 | `pd.merge_asof(a, b, on="t", direction="nearest", tolerance=…)` | склеювання повідомлень з різною частотою | pandas 3.1.1 | обидві таблиці відсортовано за `t`; без `tolerance` склеїть і через діру в лозі |
 | `mavutil.mavlink_connection("x.bin")` + `recv_match(type=[...])` | читання DataFlash | pymavlink 2.4.50 | читати всі потрібні типи за один прохід, а не по проходу на тип |
 | `msg.to_dict()` | повідомлення → рядок таблиці | pymavlink 2.4.50 | поля-масиви `ISBD.x/y/z` приходять як `array('h')` |
-| `scipy.signal.welch(x, fs, nperseg, noverlap, window)` | спектральна густина | scipy 1.18.1 | Δf = fs / nperseg; для двох логів — однакові fs і nperseg |
+| `scipy.signal.welch(x, fs=fs, window="hann", nperseg=…, noverlap=…)` | спектральна густина | scipy 1.18.1 | Δf = fs / nperseg; для двох логів — однакові fs і nperseg |
 | `scipy.signal.spectrogram` | спектр у часі | scipy 1.18.1 | вікно коротше — час точніший, частота грубіша |
 | `blackbox_decode --unit-rotation deg/s` | одиниці гіроскопа | blackbox-tools, коміт 49e18ca (23.11.2026) | змінює ім'я колонки на `gyroADC[0] (deg/s)` |
 | `blackbox_high_resolution` | Betaflight 4.5.3, 2025.12.5 | типово OFF | за ON `gyroADC`, `gyroUnfilt`, `rcCommand[0–3]`, `setpoint[0–2]` ×10 (не `setpoint[3]` — газ ×1000) |

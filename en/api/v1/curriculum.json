@@ -60,6 +60,7 @@
             "el-battery-packs",
             "el-wiring",
             "el-measure",
+            "el-bench-power",
             "el-emi",
             "el-peripherals",
             "rf-antennas",
@@ -1652,6 +1653,32 @@
             ]
           },
           "url": "m/el-measure.html"
+        },
+        {
+          "id": "el-bench-power",
+          "title": "Power on the bench: lab supply, electronic load and temperature",
+          "level": "L2",
+          "hours": 4,
+          "status": "published",
+          "prerequisites": [
+            "el-power-design",
+            "el-measure"
+          ],
+          "objectives": [
+            "set a bench supply's set points (CV/CC, current limit, OVP/OCP) and power up a board for the first time safely",
+            "measure a BEC's load curve and efficiency with an electronic load and measure battery capacity with a cut-off",
+            "estimate junction temperature from T_J = T_A + P·θ_JA and from a measured package top, with the ECSS margin",
+            "measure a component's temperature with a thermocouple to steady state and decide pass, fail or not proven with a guard band"
+          ],
+          "lab": {
+            "title": "Power and heating on the bench",
+            "criteria": [
+              "First power-up done with a current limit, CV/CC mode recorded",
+              "BEC load curve and efficiency measured, battery capacity measured with a cut-off",
+              "Component temperature measured to steady state and compared with the limit using a guard band"
+            ]
+          },
+          "url": "m/el-bench-power.html"
         },
         {
           "id": "el-battery-packs",
@@ -6132,10 +6159,10 @@
             "n": 11,
             "title": "Bench checks",
             "modules": [
-              "el-measure"
+              "el-measure",
+              "el-bench-power"
             ],
-            "artifact": "Bench test protocols: what was measured, with what, in which mode, with what result",
-            "note": "A lab supply, an electronic load and temperature rise are in the `el-bench-power` module (planned)"
+            "artifact": "Bench test protocols: what was measured, with what, in which mode, with what result"
           },
           {
             "n": 12,

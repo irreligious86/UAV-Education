@@ -57,6 +57,7 @@
     "f-power",
     "el-power-design",
     "el-measure",
+    "el-bench-power",
     "el-battery-packs",
     "el-wiring",
     "el-emi",
@@ -67,7 +68,8 @@
     "f-power",
     "el-measure",
     "el-power-design",
-    "el-emi"
+    "el-emi",
+    "el-bench-power"
    ],
    "gates": []
   },
