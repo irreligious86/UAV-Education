@@ -46,6 +46,8 @@ related:
   - bf-modes-osd
 next:
   - bf-modes-osd
+source: i18n/en/content/betaflight/bf-ports.md
+source_hash: 3f0f919d42e2
 ---
 
 ## summary
@@ -122,19 +124,19 @@ next:
 | Функция | Провода | Может делить порт с | Замечания |
 |---|---|---|---|
 | Serial RX (CRSF) | TX+RX | ни с чем | полный дуплекс, телеметрия в том же порту |
-| Serial RX (SBUS) | RX | — | инвертор на F4 |
+| Serial RX (SBUS) | RX | телеметрия FrSky Hub, LTM или MAVLink (на TX) | инвертор на F4 |
 | GPS | TX+RX | — | 57600 (умолчание; на 115200 по документации бывают потери кадров, `bf-gps-setup`), UBX; `gps_auto_config` |
-| MSP (конфигуратор/компьютер) | TX+RX | — | ≤ 3 портов с MSP |
-| MSP DisplayPort (HD OSD) | TX+RX | — | 115200, VTX-настройки через тот же порт |
+| MSP (конфигуратор/компьютер) | TX+RX | телеметрия или Blackbox; VTX_MSP | ≤ 3 портов с MSP |
+| MSP DisplayPort (HD OSD) | TX+RX | это уже MSP + VTX_MSP; плюс телеметрия или Blackbox | 115200, VTX-настройки через тот же порт |
 | ESC Sensor (телеметрия ESC) | RX | — | один общий провод от всех ESC |
 | VTX SmartAudio / Tramp | TX | — | один провод; SA 4800 бод |
-| Telemetry (SmartPort/MAVLink/LTM) | TX (или TX+RX) | — | для пульта/наземки |
-| Blackbox (внешний логгер OpenLog) | TX | — | редко |
+| Telemetry (SmartPort/MAVLink/LTM) | TX (или TX+RX) | MSP; FrSky Hub/LTM/MAVLink — ещё и с Serial RX типа SBUS | для пульта/наземки |
+| Blackbox (внешний логгер OpenLog) | TX | MSP | редко |
 | SoftSerial | любые 2 ноги | — | до 19200 (прошивка ограничивает), MSP и Serial RX на нём запрещены |
-Нет ресурсов на всё? `resource serial_tx 11 A09`/`resource serial_rx 11 A10` — softserial на свободных падах (LED, PPM), с оговоркой по CPU.
+Нет ресурсов на всё? `resource SOFTSERIAL_TX 1 <свободный пин>`/`resource SOFTSERIAL_RX 1 <свободный пин>` — softserial на свободных падах (LED, PPM), но не на пинах занятого UART (A09/A10 на F4 — это UART1), с оговоркой по CPU.
 
 ### Разобранный пример: распределить 5 устройств по 4 UART на F405
-Устройства: ELRS (CRSF), GPS, цифровой VTX (DisplayPort), ESC-телеметрия, SmartAudio-VTX — нет: цифровой и аналоговый VTX одновременно не бывает; пусть аналоговый VTX со SmartAudio + камера с RunCam-протоколом. UART1 — CRSF (не SBUS-порт нужен), UART2 — GPS, UART3 — SmartAudio (TX-пин), UART4 — ESC Sensor (RX-пин), RunCam Device — на SoftSerial 11 по LED-паду. Правило: сначала полнодуплексные (CRSF, GPS, DisplayPort), потом однопроводные, потом softserial для некритичного.
+Устройства: ELRS (CRSF), GPS, цифровой VTX (DisplayPort), ESC-телеметрия, SmartAudio-VTX — нет: цифровой и аналоговый VTX одновременно не бывает; пусть аналоговый VTX со SmartAudio + камера с RunCam-протоколом. UART1 — CRSF (не SBUS-порт нужен), UART2 — GPS, UART3 — SmartAudio (TX-пин), UART4 — ESC Sensor (RX-пин), RunCam Device — на SoftSerial 1 (`SOFT1`) по LED-паду. Правило: сначала полнодуплексные (CRSF, GPS, DisplayPort), потом однопроводные, потом softserial для некритичного.
 
 {{diagram:bf-uart-plan|Разобранный пример: пять устройств на четырёх UART F405 — сначала полнодуплексные, потом однопроводные, потом softserial.}}
 
@@ -255,7 +257,7 @@ next:
   - Что сделать: отключить **MSP** там, где не нужен; оставить не более трёх UART с MSP.
 - **Симптом:** после сохранения Ports конфигуратор «отваливается»
   - Возможная причина: отключён MSP на порту USB/VCP или включён MSP на 4-м порту.
-  - Что сделать: подключение через другой порт/DFU, `serial VCP 1 115200 …` (в 4.5 — `serial 20 1 115200 …`) для VCP.
+  - Что сделать: перезагрузить плату (переподключить питание): невалидная конфигурация портов при загрузке сбрасывается к умолчаниям, и USB VCP снова получает MSP; затем заново настроить Ports (или вставить сохранённый `diff`), оставив MSP на VCP и не более чем на трёх портах всего.
 - **Симптом:** ESC Sensor не даёт телеметрию
   - Возможная причина: провод на TX вместо RX, ESC без телеметрии, не включён `esc_sensor`.
   - Что сделать: RX-пин, прошивка ESC, `feature ESC_SENSOR` в CLI (или bidirectional DShot как альтернатива для RPM).

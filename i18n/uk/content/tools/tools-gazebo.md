@@ -18,8 +18,8 @@ related:
   - eng-ci-configs
 next:
   - per-cv
-source: content/tools/tools-gazebo.md
-source_hash: 5a973451cc74
+source: i18n/en/content/tools/tools-gazebo.md
+source_hash: 7e7becabf06c
 ---
 
 ## summary

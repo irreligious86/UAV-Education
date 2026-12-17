@@ -2,7 +2,7 @@
 id: el-power-design
 title: "Onboard power circuit design"
 level: L2
-readingTime: 60 min
+readingTime: 65 min
 firmware: any firmware (the calculation does not depend on the firmware)
 status: published
 added: 2026-11-08
@@ -22,12 +22,10 @@ related:
   - el-battery-packs
 next:
   - el-measure
-source: content/electronics/el-power-design.md
-source_hash: 1cb839b19da1
 ---
 
 ## summary
-An aircraft has several power buses with different requirements: the motor power bus tolerates sag and ripple, while the flight controller, receiver, GPS and camera do not. This module teaches you to calculate the currents per branch, choose a BEC for current and voltage, choose the wire gauge for current and length, understand where sag and ripple come from, and see why a low-ESR capacitor on the bus is not an option but part of the circuit. Separately: an LC filter for video (and why a capacitor that is too good makes it worse), ground loops, inrush current when the battery is plugged in and antispark, protection: smoke stopper, fuse, reverse polarity. Every formula comes with the numbers of a worked 7″ 6S example. The lab: calculating the power design with a script with its actual output, then fitting the capacitor and testing on hardware.
+An aircraft has several power buses with different requirements: the motor power bus tolerates sag and ripple, while the flight controller, receiver, GPS and camera do not. This module teaches you to calculate the currents per branch, choose a BEC for current and voltage, choose the wire gauge for current and length, understand where sag and ripple come from, and see why a low-ESR capacitor on the bus is not an option but part of the circuit. Separately: an LC filter for video (and why a capacitor that is too good makes it worse), ground loops, inrush current when the battery is plugged in and antispark, protection: smoke stopper, fuse, reverse polarity; and a reference table of rating margins, with the difference between absolute maximum and recommended operating conditions. Every formula comes with the numbers of a worked 7″ 6S example. The lab: calculating the power design with a script with its actual output, then fitting the capacitor and testing on hardware.
 
 ## theory
 ### Load map
@@ -61,7 +59,7 @@ Voltage under load is U = E − I·R_int. The R_int of a 6S Li-Ion 4P battery �
 Sag is dangerous not in itself but because the BEC on the flight controller gets an input voltage below its threshold (some bucks shut down below 7–8 V, which on 2S is 3.5–4.0 V per cell: the pack's working voltage, not an empty pack): the FC reboots in flight.
 
 ### Ripple and the capacitor
-ESCs switch the windings at tens of kHz, and the current in the battery wires jerks. The inductance of the wires L (≈1 µH per meter, a course guideline) turns dI/dt into voltage spikes: U = L·dI/dt. These are the **ripple and spikes** on the power bus that get into the FC supply, the gyro (noise in the log) and the video (lines). The solution is a low-ESR electrolytic or polymer capacitor right on the ESC/PDB power pads: 470–1000 µF at 35 V for 4S, 1000 µF at 50 V for 6S (≥ 30% voltage margin). It acts as a local source: it supplies energy on the edge and absorbs the spike. Keep the leads short, otherwise the lead inductance spoils the effect.
+ESCs switch the windings at tens of kHz, and the current in the battery wires jerks. The inductance of the wires L (≈1 µH per meter, a course guideline) turns dI/dt into voltage spikes: U = L·dI/dt. These are the **ripple and spikes** on the power bus that get into the FC supply, the gyro (noise in the log) and the video (lines). The solution is a low-ESR electrolytic or polymer capacitor right on the ESC/PDB power pads: 470–1000 µF at 35 V for 4S, 1000 µF at 50 V for 6S (about 2 × the full-charge voltage, see below). It acts as a local source: it supplies energy on the edge and absorbs the spike. Keep the leads short, otherwise the lead inductance spoils the effect.
 
 Orders of magnitude: a 0.3 m power lead loop is about 0.3 µH; if the ESC current changes by 30 A in 10 µs, the spike is 0.9 V, and in 1 µs it is already 9 V on top of 25.2 V. Hence the capacitor voltage: the "30 % on top" rule is only the minimum: 1.3 × 25.2 = 32.8 V for 6S. On 6S the spikes during motor braking exceed 35 V, so the course uses 50 V, 1.98 × full charge (for 4S: 35 V, 2.1 ×; a course guideline), and 35 V on 6S is a common cause of bulging capacitors. The second capacitor parameter is the allowed ripple current from the datasheet: the AC component of the ESC current flows through the capacitor on the power bus and heats it by I²·ESR; a hot capacitor loses capacitance and fails. If there are several ESCs on the power bus (an octocopter, individual ESCs), each one gets a capacitor.
 
@@ -98,7 +96,7 @@ Rules: camera and VTX from one source, the video ground runs next to the video s
   - **The gate limit.** A 40 V P-MOSFET such as the AOD4185 has an absolute maximum VGS of ±20 V, and in this circuit on 6S VGS = −25.2 V: the gate breaks down the first time you plug in. On 4S (16.8 V) the circuit works as it is; on 6S you need a Zener diode between source and gate (Diodes AN1192: it keeps the gate below the maximum VGS). A 12 V Zener and a 10 kΩ resistor to the negative give VGS = −12 V, a Zener current of 1.32 mA and 16–17 mW in the Zener and in the resistor each (block 7 of the script). Don't pick a Zener voltage lower than the FET needs to turn fully on: the AOD4185 datasheet gives the channel resistance at −10 V (15 mΩ max) and at −4.5 V (20 mΩ max).
 - **Overvoltage and TVS.** The bus capacitor absorbs the L·dI/dt spike (above), but a pulse that enters the bus when the ESC brakes, a contact bounces or a wire breaks under current reaches the BEC input. A TVS diode between + and − at the BEC input is chosen by two datasheet figures (Littelfuse SMBJ).
   - **Stand-off voltage VR** ("the maximum voltage that can be applied without operation") ≥ the fully charged pack voltage. For 6S (25.2 V) the SMBJ26A with VR 26 V fits, while the SMBJ24A with VR 24 V is already outside its datasheet at full charge.
-  - **Clamping voltage VC** at the rated pulse current ≤ the BEC's absolute maximum input. The SMBJ26A has VC = 42.1 V at 14.3 A: it doesn't protect a BEC rated for 36 V input, but it does protect one rated for 60 V (block 8 of the script). A higher VR means a higher VC too, so margin on VR calls for a BEC with margin on its input.
+  - **Clamping voltage VC** at the rated pulse current ≤ the BEC's absolute maximum input. The SMBJ26A has VC = 42.1 V at 14.3 A: it doesn't protect a BEC whose absolute maximum input is 38 V (the LMR33630, recommended up to 36 V), but it does protect one rated for 60 V (block 8 of the script). The difference between the two input figures is in "Absolute maximum and recommended operating conditions" below. A higher VR means a higher VC too, so margin on VR calls for a BEC with margin on its input.
   - **A pulse, not a steady current.** The SMBJ's 600 W is for a 10/1000 µs pulse. If you plug in an 8S pack by mistake (33.6 V, above the breakdown voltage of the SMBJ24A and SMBJ26A), the TVS conducts continuously, and a fuse upstream has to open the bus.
 - **Inrush current and antispark.** When the battery is plugged in, the power bus capacitor charges from zero; the current is limited only by the loop resistance, up to hundreds of amps: with a fresh 6S LiPo (12 mΩ pack + 2.5 mΩ lead + 20 mΩ ESR, as in the script) the upper bound is 730 A, with the Li-Ion 6S4P from the sag section (30–60 mΩ) it is 300–480 A; the wire inductance (0.3 µH) lowers the peak further. The energy in the capacitor is ½CU² = 0.33 J at 1040 µF and 25.2 V, and the same amount is lost in the wires and contacts while charging, as a spark on the connector pins. The spark burns the contacts, and their resistance rises with it (see the connector table below). Antispark means precharging through a resistor: a connector with an antispark pin (XT90-S and similar) or a button with a resistor. A 10 Ω resistor limits the current to 2.5 A, the time constant is τ = RC = 10.4 ms, after 5τ = 52 ms the capacitor is 99 % charged, and then the main contact closes. The resistor's 64 W peak power lasts milliseconds: you need a pulse-rated resistor, not an 0402 SMD.
 - **Connectors** (the course rule is the Amass datasheets, linked in the sources): continuous current is the datasheet's "recommended current" for your wire gauge at a temperature rise ≤ 60 K; short-term current (up to 1 min) must not exceed the datasheet's instantaneous figure. XT30: 15 A on 18 AWG (20 A on 16 AWG), up to 30 A short-term; XT60: 30 A continuous and 60 A instantaneous on 12 AWG (datasheet V1.2 gives no conditions; Holybro gives the same 30 A for 4 h and 60 A for 1 min at a rise < 60 K for 12 AWG); XT90: 45 A on 12 AWG, 50 A on 10 AWG, 55 A on 8 AWG, up to 60 A short-term (the UL1977 rating is 30 A; 40 A appears only in sellers' descriptions); AS150: 75 A on 8 AWG, which is the maximum from the Amass catalog at a rise < 85 K; the catalog gives no one-minute current. The catalog is older than the datasheets and gives different figures for the XT series (XT30 20 A, XT60 35 A, XT90 45 A, maximum at < 85 K); for the XT series the course uses the datasheets. A connector overloaded with current (rated below the real current) heats up, a heated one oxidizes, and an oxidized one heats up even more.
@@ -134,6 +132,47 @@ Where the numbers come from. Wire resistance R = ρ·L / A, with copper ρ = 1.7
 | Precharge | τ = R·C, done in 5τ | 10 Ω: 10.4 ms, 52 ms |
 | P-MOSFET gate | without a Zener VGS = −U of the pack; Zener current (U − Uz) / R | 6S: −25.2 V against a ±20 V limit; 12 V and 10 kΩ: 1.32 mA |
 | TVS on the bus | VR ≥ U at full charge, VC ≤ the BEC input limit | SMBJ26A: 26 V ≥ 25.2 V, VC 42.1 V |
+
+### Rating margins: a reference table
+The margins in this module and the next ones are spread over many sections. Here they are in one place, each with its condition and where it comes from. "Course rule" means that no primary source gives that factor: it is the course's choice, explained in the section named. Where a derating standard exists (NASA GSFC PD-ED-1201, NAVSEA SD-18, ECSS-Q-ST-30-11C, all written for spacecraft and military parts), it is given for comparison: hobby parts are usually run closer to their limits than these standards allow, and the table says where the course follows them and where it does not.
+
+| Part | Rule | Condition | Source |
+|---|---|---|---|
+| BEC, any rail except servos | rating ≥ 1.5 × the branch's peak total | heat inside the frame and load inrush are not in the datasheet rating; the minimum input voltage stays below the deepest sag at the end of the flight | course rule (section "Load map") |
+| BEC for servos | rating ≥ the sum of the servos' stall currents | it replaces the 1.5 × rule on this rail: a servo held against a load draws its stall current for seconds; separate BEC, common ground | course rule, `bf-servos-pwm` |
+| BEC or buck input | full charge plus ripple ≤ the recommended maximum input; spikes and the TVS clamp ≤ the absolute maximum input | see "Absolute maximum and recommended operating conditions" below | TI LMR33630, MPS MP1584 datasheets |
+| Inductor | I_sat ≥ 1.5 × the branch's peak current | the saturation current, not the heating (RMS) current | course rule (section "LC filter for video") |
+| Fuse | rating ≥ I_cont / 0.75 ≈ 1.33 ×, next standard value; at a higher ambient divide again by the rerating from the fuse's curve; time-delay type; DC voltage ≥ full charge; interrupting rating ≥ the pack's short-circuit current | the 0.75 is for 25 °C | Littelfuse, Fuseology Design Guide: Fuse Nominal Current Rating = Normal Operating Current / (0.75 × Percent of Rating) |
+| Bus capacitor, voltage | rating ≈ 2 × full charge: 50 V on 6S (1.98 ×), 35 V on 4S (2.1 ×); 1.3 × is only the floor | braking spikes on 6S exceed 35 V | course rule (section "Ripple and the capacitor"); for comparison NAVSEA allows aluminium electrolytics up to 70 % of rating below its derating temperature (40 % and then 20 % closer to the rated temperature) and PD-ED-1201 capacitors up to 60 %, which on 6S is 36 V and 42 V |
+| Bus capacitor, ripple current | the datasheet ripple current ≥ the AC part of the ESC current; a capacitor that is warm after a flight is over it | heats by I²·ESR; life halves for every 10 °C hotter (`el-bench-power`) | course rule; Nichicon application guidelines |
+| Ceramic capacitor (MLCC) | voltage rating ≥ 1 / 0.6 of the voltage across it (DC plus the peak of the ripple); X5R and X7R lose capacitance under DC bias, C0G does not | check the capacitance at the working voltage on the maker's DC-bias curve | NASA EEE-INST-002, Table 4 (0.60); Murata |
+| ESC current | continuous ≥ 1.3 × the motor's maximum current from the thrust table | the table is measured on a fresh pack in a short run; the ESC in the frame is hot | course rule at the top of T-Motor's 20–30 % (`f-components-choice`, Step 3) |
+| ESC voltage | rated above the full-charge voltage, not at it | 25.2 V on 6S | T-Motor |
+| Motor | hover current ≤ 40 % of the continuous current | then the punch current is short and can exceed the continuous rating | course rule (`f-components-choice`, Step 2) |
+| Power wire | continuous by the table in "Wire gauges"; the peak by a drop ≤ 1 % of the pack voltage across the pair | short on-board runs with silicone insulation; long runs on a wing one size up | course rule |
+| Connector | continuous = the datasheet's recommended current for the wire gauge at a rise ≤ 60 K; up to 1 min = its short-term figure; no further derating | PD-ED-1201 derates connectors to 50 % of the rated current; the course does not | Amass datasheets (section "Protection") |
+| TVS | stand-off voltage V_R ≥ full charge; clamping V_C at its pulse current ≤ the BEC's absolute maximum input | 600 W is a 10/1000 µs pulse, not a steady current | Littelfuse SMBJ |
+| MOSFET | \|V_GS\| ≤ the absolute maximum (±20 V on the AOD4185, a Zener on 6S); V_DS ≤ 75 % of rating for comparison (the AOD4185's 40 V on a 25.2 V bus is 63 %) | junction temperature ≤ min(110 °C, T_J max − 40 °C) | AOD4185 datasheet; PD-ED-1201; ECSS-Q-ST-30-11C |
+| Resistor | power ≤ 60 % of rating; a precharge resistor is rated for the pulse | — | PD-ED-1201 |
+| Semiconductor junction | T_J ≤ min(110 °C, T_J max − 40 °C) at the hottest ambient | how to estimate and measure it is in `el-bench-power` | ECSS-Q-ST-30-11C |
+| LiPo, Li-ion pack | the rules of `f-power` and `el-battery-packs` (capacity reserve, C rating, 1.5C per Li-ion cell on average) | — | course rules from the cell datasheets |
+
+### Absolute maximum and recommended operating conditions
+A datasheet gives three levels, and margins are counted from the right one.
+
+1. **Electrical characteristics:** the guaranteed performance, at the conditions printed in that table.
+2. **Recommended operating conditions:** TI (LMR33630 datasheet, SNVSAN3F): "conditions for which the device is intended to be functional, but do not ensure specific performance limits". The part works there, but only the electrical characteristics table promises numbers.
+3. **Absolute maximum ratings:** the same datasheet: "Stresses beyond those listed under Absolute Maximum Ratings may cause permanent damage to the device. These are stress ratings only, which do not imply functional operation of the device at these or any other conditions beyond those indicated under Recommended Operating Conditions. Exposure to absolute-maximum-rated conditions for extended periods may affect device reliability."
+
+The rule that follows (a course rule): the continuous worst case (full charge plus ripple) stays at or below the recommended maximum, short spikes and the TVS clamp at or below the absolute maximum, and nothing is designed to the absolute maximum.
+
+| Chip | Absolute maximum input | Recommended input | 6S full charge, 25.2 V |
+|---|---|---|---|
+| TI LMR33630 | −0.3 to 38 V | 3.8 to 36 V | 70 % of the recommended maximum: fits. The SMBJ26A's 42.1 V clamp is above the 38 V absolute maximum, so this TVS does not protect it. |
+| MPS MP1584 | −0.3 to 30 V | 4.5 to 28 V | 90 % of the recommended maximum, and braking spikes above 35 V exceed the absolute maximum, and no TVS with V_R ≥ 25.2 V clamps below 30 V at its rated pulse current (the course's conclusion from the SMBJ table). Not for a 6S bus; fine on 4S. MPS marks it not recommended for new designs. |
+| TI LM1117 (LDO) | 20 V | up to 15 V | above the recommended maximum: not on a 6S or even a 4S bus, only behind a buck. |
+
+MPS says the same in fewer words: "Exceeding these ratings may damage the device", and "The device is not guaranteed to function outside of its operating conditions."
 
 ### Place in the system
 
@@ -356,6 +395,17 @@ Self-check: the lab is done when (calculation path) the step 3 script produced o
 - Diodes Incorporated — AN1192, Understanding the Different Approaches to Input Reverse Voltage Protection (a Zener keeps the gate below VGSS) | https://diodes.com/assets/App-Note-Files/AN1192_App-Note_Automotive-RVP.pdf | primary | A
 - Alpha & Omega — AOD4185 datasheet (−40 V, VGS ±20 V, RDS(on) ≤ 15 mΩ at −10 V) | https://www.aosmd.com/pdfs/datasheet/AOD4185.pdf | primary | A
 - Littelfuse — SMBJ series TVS datasheet (VR, VBR, VC at IPP; 600 W, 10/1000 µs) | https://www.littelfuse.com/assetdocs/tvs-diodes-smbj-series-datasheet?assetguid=ba555e99-a12d-4f72-a0b6-86b06c67171e | primary | A
+- Littelfuse — Fuseology Design Guide (25 % derating at 25 °C, rerating for temperature) | https://info.littelfuse.com/hubfs/Fuseology%20Design%20Guide.pdf | primary | A
+- Texas Instruments — LMR33630 datasheet, SNVSAN3F (absolute maximum 38 V, recommended 3.8–36 V input) | https://www.ti.com/lit/gpn/lmr33630 | primary | A
+- MPS — MP1584 datasheet, Rev. 1.0 (absolute maximum 30 V, recommended 4.5–28 V) | https://www.monolithicpower.com/pub/media/document/MP1584_r1.1.pdf | primary | A
+- Texas Instruments — LM1117 datasheet (input 20 V absolute maximum, 15 V recommended) | https://www.ti.com/lit/gpn/lm1117 | primary | A
+- NASA GSFC — PD-ED-1201, EEE parts derating (Table 1) | https://extapps.ksc.nasa.gov/Reliability/Documents/Preferred_Practices/1201.pdf | primary | A
+- NAVSEA NSWC Crane — SD-18, Capacitors derating Rev B | https://www.navsea.navy.mil/Portals/103/Documents/NSWC_Crane/SD-18/PDFs/Products/Capacitors/CapacitorsDeratingRevB.pdf | primary | A
+- NASA — EEE-INST-002, Instructions for EEE parts selection, screening, qualification and derating (capacitors, Table 4); mirror copy | https://abbottaerospace.com/wp-content/uploads/2016/05/NASA-EEE-INST-002-Instructions-for-EEE-Parts-Selection-Screening-Qualification-and-Derating.pdf | primary | B
+- Nichicon — Application guidelines for aluminium electrolytic capacitors (life and temperature) | https://www.nichicon.co.jp/english/products/pdf/aluminum.pdf | primary | A
+- Murata — DC bias characteristics of MLCC (FAQ) | https://www.murata.com/en-us/support/faqs/products/capacitor/mlcc/char/0005 | primary | A
+- ESA — ECSS-Q-ST-30-11C Rev.2, Derating of EEE components | https://ecss.nl/standard/ecss-q-st-30-11c-rev-2-derating-eee-components-23-june-2021/ | primary | A
+- T-Motor — Multirotor UAV propulsion system matching guide (20–30 % ESC margin) | https://uav-en.tmotor.com/blog/multirotor-uav-propulsion-system-guide.html | primary | B
 
 ## checklist
 - The power tree is drawn with the currents per branch
@@ -367,3 +417,4 @@ Self-check: the lab is done when (calculation path) the step 3 script produced o
 - The inrush current is calculated, and antispark is chosen by the spark energy
 - Reverse polarity protection is chosen; on 6S the P-MOSFET has a Zener on its gate
 - The TVS is chosen: VR not below full charge, VC not above the BEC input limit
+- Each part has its margin from the reference table, counted from the recommended operating conditions, not from the absolute maximum

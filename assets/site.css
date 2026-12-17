@@ -138,6 +138,84 @@
 .legacy-page .checklist-card input { accent-color: var(--gc-accent-hud); margin-right: var(--gc-space-2); }
 .legacy-page .muted { color: var(--gc-ink-muted); }
 
+/* ---------- online tools page (content/pages/online-tools.html) ----------
+ * One card per tool in a responsive grid; each group borrows a section hue through data-section (--sec),
+ * so light themes get their darker hues for free. Text stays --gc-ink / --gc-ink-muted for contrast;
+ * the hue only marks edges, icons and focus. */
+.legacy-page .tools-toc { display: flex; flex-wrap: wrap; gap: var(--gc-space-2); margin: var(--gc-space-4) 0 var(--gc-space-5); }
+.legacy-page .tools-toc a {
+  display: inline-flex; align-items: center; gap: var(--gc-space-1);
+  padding: 4px 10px; border: 1px solid var(--gc-line); border-left: 3px solid var(--sec);
+  border-radius: var(--gc-radius-md); background: var(--gc-surface-100);
+  color: var(--gc-ink); text-decoration: none; font-size: 14px; line-height: 1.3;
+  transition: border-color .25s ease, background-color .25s ease;
+}
+.legacy-page .tools-toc a:hover, .legacy-page .tools-toc a:focus-visible {
+  border-color: color-mix(in srgb, var(--sec) 60%, var(--gc-line)); border-left-color: var(--sec);
+  background: color-mix(in srgb, var(--sec) 8%, var(--gc-surface-100));
+}
+.legacy-page .tools-toc__n { color: var(--gc-ink-muted); font-family: var(--gc-font-mono); font-size: 12px; }
+.legacy-page .tools-group { margin-top: var(--gc-space-6); scroll-margin-top: var(--gc-space-6); }
+.legacy-page .tools-group__title {
+  display: flex; align-items: center; gap: var(--gc-space-2);
+  margin: 0 0 var(--gc-space-3); padding-bottom: var(--gc-space-2);
+  border-bottom: 1px solid color-mix(in srgb, var(--sec) 45%, var(--gc-line)); font-size: 18px;
+  scroll-margin-top: var(--gc-space-6);
+}
+.legacy-page .tools-group__icon {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none;
+  border-radius: var(--gc-radius-md); background: color-mix(in srgb, var(--sec) 16%, transparent); font-size: 17px;
+}
+.legacy-page .tools-grid {
+  list-style: none; padding: 0 !important; margin: 0; display: grid; gap: var(--gc-space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+}
+.legacy-page .tool-card {
+  display: flex; flex-direction: column; gap: var(--gc-space-2); min-width: 0; margin: 0;
+  padding: var(--gc-space-3) var(--gc-space-4); border: 1px solid var(--gc-line);
+  border-top: 3px solid color-mix(in srgb, var(--sec) 70%, var(--gc-line));
+  border-radius: var(--gc-radius-md); background: var(--gc-surface-200);
+  transition: border-color .3s ease, box-shadow .3s ease, transform .3s cubic-bezier(.2, .6, .3, 1);
+}
+.legacy-page .tool-card:hover, .legacy-page .tool-card:focus-within {
+  border-color: color-mix(in srgb, var(--sec) 45%, var(--gc-line)); border-top-color: var(--sec);
+  box-shadow: 0 6px 18px -12px color-mix(in srgb, var(--sec) 45%, transparent); transform: translateY(-1px);
+}
+.legacy-page .tool-card > * { margin: 0; }
+.legacy-page .tool-card__name { font-size: 16px; line-height: 1.3; overflow-wrap: anywhere; }
+.legacy-page .tool-card__what { color: var(--gc-ink); font-size: 14px; line-height: 1.5; }
+.legacy-page .tool-card__runs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gc-space-1); }
+.legacy-page .tool-card__label { color: var(--gc-ink-muted); font-size: 12px; margin-right: var(--gc-space-1); }
+.legacy-page .tool-card__runs .gc-tag { white-space: normal; height: auto; max-width: 100%; line-height: 1.35; padding-top: 3px; padding-bottom: 3px; font-size: 12px; }
+.legacy-page .tool-card__watch {
+  padding: var(--gc-space-2) var(--gc-space-3); border-left: 2px solid var(--gc-signal-amber);
+  border-radius: 0 var(--gc-radius-sm) var(--gc-radius-sm) 0;
+  background: color-mix(in srgb, var(--gc-signal-amber) 4%, transparent);
+  color: var(--gc-ink); font-size: 13px; line-height: 1.45;
+}
+.legacy-page .tool-card__watch strong { color: var(--gc-ink); font-weight: 600; }
+.legacy-page .tool-card__link {
+  margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: var(--gc-space-1);
+  max-width: 100%; padding: 6px 12px; min-height: 36px; box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--sec) 55%, var(--gc-line)); border-radius: var(--gc-radius-md);
+  background: color-mix(in srgb, var(--sec) 6%, transparent);
+  color: var(--gc-ink); font-weight: 600; font-size: 14px; text-decoration: none;
+  transition: background-color .25s ease, border-color .25s ease;
+}
+.legacy-page .tool-card__link:hover, .legacy-page .tool-card__link:focus-visible {
+  background: color-mix(in srgb, var(--sec) 14%, transparent); border-color: var(--sec);
+}
+.legacy-page .tool-card__link:focus-visible { outline: 2px solid var(--sec); outline-offset: 2px; }
+.legacy-page .tool-card__host { color: var(--gc-ink); font-weight: 400; font-family: var(--gc-font-mono); font-size: 12px; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .legacy-page .tool-card { padding: var(--gc-space-3); }
+  .legacy-page .tool-card__link { align-self: stretch; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .legacy-page .tool-card, .legacy-page .tools-toc a, .legacy-page .tool-card__link { transition: none; }
+  .legacy-page .tool-card:hover, .legacy-page .tool-card:focus-within { transform: none; }
+}
+
 /* ---------- choose how to learn / paths ---------- */
 .choose > * + * { margin-top: var(--gc-space-3); }
 .path-card > * + * { margin-top: var(--gc-space-1); }
@@ -209,6 +287,9 @@
 .progress-caps { list-style: none; padding: 0; margin: 0; }
 .progress-caps li { display: flex; flex-wrap: wrap; gap: var(--gc-space-2); align-items: center; padding: var(--gc-space-2) 0; border-top: 1px solid var(--gc-line); }
 .progress-actions { display: flex; flex-wrap: wrap; gap: var(--gc-space-2); align-items: center; }
+.backup-guide { margin-top: var(--gc-space-3); }
+.backup-guide ol { margin: var(--gc-space-2) 0 0; padding-left: var(--gc-space-6); }
+.backup-guide li + li { margin-top: var(--gc-space-1); }
 
 /* ---------- interactive widgets ---------- */
 .widget { display: block; margin: var(--gc-space-6) 0; padding: var(--gc-space-4); border: 1px solid var(--gc-line); border-left: 3px solid var(--gc-signal-cyan); border-radius: var(--gc-radius-md); background: var(--gc-surface-200); }

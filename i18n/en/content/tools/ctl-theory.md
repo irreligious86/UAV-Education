@@ -18,8 +18,6 @@ related:
   - px4-control
 next:
   - bf-pid
-source: content/tools/ctl-theory.md
-source_hash: 03919ce0e054
 ---
 
 ## summary
@@ -87,7 +85,7 @@ Where the total delay T_d comes from and which link weighs the most: compute it 
 > - **Expected result:** P_max and frequency at two delays; a per-axis table — overshoot, t_s, ζ, ωₙ; median bounce-back and motor noise before and after the D change; oscillation frequency from `ATT`; notes on one page
 > - **Pass criteria:** at 5 ms P_max and frequency are lower than at 2 ms; the formulas give ζ ≈ 0.59 at 10 % overshoot and ωₙ ≈ 167 rad/s at t_s = 40 ms and ζ = 0.6; oscillation frequency taken from `ATT`; in full in the self-check at the end
 > - **Typical errors:** P_max at 5 ms not lower than at 2 ms — P_max not taken at the onset of sustained oscillation; ζ below 0.4 but the notes say "axis fine" — such a response rings; slow 0.5–3 Hz oscillation — the outer loop faster than allowed
-> - **Safety:** simulator and SITL — no hardware; if you fly step 3 yourself — a 30 s hover at 2–3 m, nobody closer than 15 m (30 m for 7″ and larger), check motor heat before sharp manoeuvres, land on oscillation or a new motor sound
+> - **Safety:** simulator and SITL — no hardware; if you fly step 3 yourself — a 30 s hover at 2–3 m, nobody closer than 15 m (30 m for 7″ and larger and for an X8) to the takeoff point and flight path, check motor heat before sharp manoeuvres, land on oscillation or a new motor sound
 
 ### Step 1. Simulator: the P limit at two delays
 In the interactive PID simulator (the "PID controller in Betaflight" module): with a 2 ms delay, raise P until sustained oscillations start, and record P_max and the frequency; repeat with a 5 ms delay. Expected: P_max is noticeably lower, and so is the oscillation frequency.
@@ -96,7 +94,7 @@ In the interactive PID simulator (the "PID controller in Betaflight" module): wi
 From the log (`data-python` → `step_metrics`): overshoot → ζ by the formula; settling time → ωₙ. Compare two axes.
 
 ### Step 3. Bounce-back ↔ D
-Take logs before/after changing D by 20% (if you fly them: after the change, a first 30 s hover at 2–3 m with nobody within 15 m (30 m for 7″ and larger), then land and check the motor temperature by hand before the stick-snap flight; abort: land on oscillation or a new motor sound): the median bounce-back and the motor noise. Explain it through ζ and delay.
+Take logs before/after changing D by 20% (if you fly them: after the change, a first 30 s hover at 2–3 m with nobody within 15 m (30 m for 7″ and larger and for an X8) of the takeoff point and flight path, then land, disarm, unplug the battery and only then check the motor temperature by hand before the stick-snap flight; abort: land on oscillation or a new motor sound): the median bounce-back and the motor noise. Explain it through ζ and delay.
 
 ### Step 4. Cascade
 ArduPilot SITL: raise `ATC_ANG_RLL_P` from 4.5 to 15 (deliberately above the documented 3–12 range) with a stock rate tune and watch the angle oscillate; explain it through the ratio of bandwidths.

@@ -29,8 +29,6 @@ related:
   - ap-logs
 next:
   - est-alt-sources
-source: content/ardupilot/ap-ahrs-choice.md
-source_hash: 772f7f661cc0
 ---
 
 ## summary

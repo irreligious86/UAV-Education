@@ -18,8 +18,8 @@ related:
   - est-alt-sources
 next:
   - mav-sdk
-source: content/companion/mav-component.md
-source_hash: 34932a46e172
+source: i18n/en/content/companion/mav-component.md
+source_hash: 1dfeda6b152c
 ---
 
 ## summary

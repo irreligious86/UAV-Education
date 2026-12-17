@@ -19,8 +19,6 @@ related:
   - ap-heavy
 next:
   - ap-safety-fs
-source: content/ardupilot/ap-tuning.md
-source_hash: a07728fa4a32
 ---
 
 ## summary

@@ -1,5 +1,5 @@
 {
- "source_hash": "c79749c0f94a",
+ "source_hash": "af4ae6e655f3",
  "module": "ap-notify",
  "pass": 80,
  "questions": [
@@ -92,7 +92,7 @@
    "explain": "За джерела `mavlink` `RGBLed::update` викликає лише `update_override`, а заданий колір типово — нулі. Червоний і зелений — це значення 2 (OutbackChallenge)."
   },
   {
-   "q": "Що з переліченого правильне для мелодії failsafe за батареєю (`LOUD_BATTERY_ALERT_CTS`) в ArduCopter 4.7.2?",
+   "q": "Що з переліченого правильне для мелодії failsafe за батареєю (`LOUD_BATTERY_ALERT_CTS`) в ArduCopter 4.7.3?",
    "options": [
     "Грає один раз при спрацюванні",
     "Повторюється, поки напруга не відновиться",

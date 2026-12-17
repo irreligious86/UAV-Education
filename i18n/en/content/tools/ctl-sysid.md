@@ -18,8 +18,6 @@ related:
   - bf-blackbox
 next:
   - ap-tuning
-source: content/tools/ctl-sysid.md
-source_hash: 884678db7853
 ---
 
 ## summary

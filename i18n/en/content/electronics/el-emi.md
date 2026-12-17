@@ -17,8 +17,6 @@ related:
   - ap-ekf
 next:
   - rf-antennas
-source: content/electronics/el-emi.md
-source_hash: 501cf4a96a42
 ---
 
 ## summary

@@ -43,6 +43,8 @@ related:
   - diag-logs
 next:
   - bf-custom
+source: i18n/en/content/betaflight/bf-blackbox.md
+source_hash: db24aa1e80fb
 ---
 
 ## summary

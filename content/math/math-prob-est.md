@@ -18,6 +18,8 @@ related:
   - est-sensors
 next:
   - est-kalman
+source: i18n/en/content/math/math-prob-est.md
+source_hash: 90438a596eef
 ---
 
 ## summary

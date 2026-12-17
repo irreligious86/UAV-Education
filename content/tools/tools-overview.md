@@ -15,6 +15,8 @@ related:
   - bf-cli-automation
 next:
   - bf-intro
+source: i18n/en/content/tools/tools-overview.md
+source_hash: 98527f293587
 ---
 
 ## summary

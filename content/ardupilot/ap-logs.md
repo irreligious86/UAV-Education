@@ -16,6 +16,8 @@ related:
   - diag-logs
 next:
   - ap-lua
+source: i18n/en/content/ardupilot/ap-logs.md
+source_hash: 483db0c8d84e
 ---
 
 ## summary

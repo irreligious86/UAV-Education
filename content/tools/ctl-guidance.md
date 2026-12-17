@@ -18,6 +18,8 @@ related:
   - ros2-nav
 next:
   - ap-plane-tuning
+source: i18n/en/content/tools/ctl-guidance.md
+source_hash: 563aaaef45fa
 ---
 
 ## summary

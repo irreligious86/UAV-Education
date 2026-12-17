@@ -15,6 +15,8 @@ related:
   - ap-lua
 next:
   - ap-missions
+source: i18n/en/content/ardupilot/ap-sitl.md
+source_hash: 4baeb4b59610
 ---
 
 ## summary

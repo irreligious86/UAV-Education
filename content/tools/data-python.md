@@ -17,6 +17,8 @@ related:
   - ap-logs
 next:
   - ctl-signals
+source: i18n/en/content/tools/data-python.md
+source_hash: 49f1ade1fc16
 ---
 
 ## summary
@@ -41,7 +43,7 @@ pip install pandas numpy scipy matplotlib pymavlink
 | `pd.merge_asof(a, b, on="t", direction="nearest", tolerance=…)` | склейка сообщений с разной частотой | pandas 3.1.1 | обе таблицы отсортированы по `t`; без `tolerance` склеит и через дыру в логе |
 | `mavutil.mavlink_connection("x.bin")` + `recv_match(type=[...])` | чтение DataFlash | pymavlink 2.4.50 | читать все нужные типы за один проход, а не по проходу на тип |
 | `msg.to_dict()` | сообщение → строка таблицы | pymavlink 2.4.50 | поля-массивы `ISBD.x/y/z` приходят как `array('h')` |
-| `scipy.signal.welch(x, fs, nperseg, noverlap, window)` | спектральная плотность | scipy 1.18.1 | Δf = fs / nperseg; при двух логах — одинаковые fs и nperseg |
+| `scipy.signal.welch(x, fs=fs, window="hann", nperseg=…, noverlap=…)` | спектральная плотность | scipy 1.18.1 | Δf = fs / nperseg; при двух логах — одинаковые fs и nperseg |
 | `scipy.signal.spectrogram` | спектр во времени | scipy 1.18.1 | окно короче — время точнее, частота грубее |
 | `blackbox_decode --unit-rotation deg/s` | единицы гироскопа | blackbox-tools, коммит 49e18ca (23.11.2026) | меняет имя колонки на `gyroADC[0] (deg/s)` |
 | `blackbox_high_resolution` | Betaflight 4.5.3, 2025.12.5 | по умолчанию OFF | при ON `gyroADC`, `gyroUnfilt`, `rcCommand[0–3]`, `setpoint[0–2]` ×10 (не `setpoint[3]` — газ ×1000) |

@@ -30,8 +30,8 @@ related:
   - inav-osd-hd
 next:
   - px4-outputs-servos
-source: content/px4/px4-hardware-peripherals.md
-source_hash: 71ac79182523
+source: i18n/en/content/px4/px4-hardware-peripherals.md
+source_hash: 0edb728ec831
 ---
 
 ## summary
@@ -179,7 +179,7 @@ PX4 запускає до трьох екземплярів MAVLink, у кожн
 | `MAV_n_FLOW_CTRL` | 2 | RTS/CTS: 0 вимк., 1 увімк., 2 авто |
 | `MAV_n_UDP_PRT` / `_REMOTE_PRT` / `_BROADCAST` | 14556 / 14550 / 1 в екземпляра 0 | мережа; fmu-v6x для екземпляра 2: 14550 / 14550 / 1 |
 
-Значення `MAV_n_MODE`: 0 Normal (наземна станція), 1 Custom (нічого не шле, потоки задаються командою), 2 Onboard (companion: високі частоти), 3 OSD, 4 Magic, 5 Config (USB), 7 Minimal, 8 External Vision, 10 Gimbal, 11 Onboard Low Bandwidth, 12 uAvionix, 13 Low Bandwidth (з 1.16).
+Значення `MAV_n_MODE`: 0 Normal (наземна станція), 1 Custom (нічого не шле, потоки задаються командою), 2 Onboard (companion: високі частоти), 3 OSD, 4 Magic, 5 Config (USB), 7 Minimal, 8 External Vision, 10 Gimbal, 11 Onboard Low Bandwidth, 12 ADS-B/Traffic (uAvionix), 13 Low Bandwidth (з 1.16).
 
 **Бод і байти.** На порту 8N1 байт займає 10 біт: стартовий, вісім даних, стоповий. Межа порту — `бод / 10` байт/с: 57600 бод — 5760 Б/с, 921600 — 92160 Б/с. `MAV_n_RATE` = 0 дає `бод / 20`: 2880 і 46080 Б/с. В екземпляра 0 типове значення не 0, а 1200 Б/с — близько п'ятої частини того, що пропускає порт на 57600.
 
@@ -228,7 +228,7 @@ PX4 запускає до трьох екземплярів MAVLink, у кожн
 
 - **Версії.** У 1.15 драйвер надсилав елементи DJI legacy MSP. З 1.16 його переписано на MSP DisplayPort, і він уміє читати налаштування VTX. З якими окулярами це працює (DJI O3/O4, Walksnail, HDZero), PX4 не документує — перевіряй на своєму комплекті.
 - **Збірка.** У стандартній прошивці fmu-v6x `msp_osd` є в усіх трьох версіях (рядок `CONFIG_DRIVERS_OSD_MSP_OSD=y`), як і у fmu-v5x. У fmu-v6c, Kakute H7 і Matek H743 його немає — там потрібна власна збірка.
-- **Аналоговий OSD.** Драйвер `atxxxx` (чип AT7456): `OSD_ATXXXX_CFG` 0 вимк., 1 NTSC, 2 PAL. У 1.17.0 його зібрано для Kakute F7, Kakute H7 Wing, Kakute H7 Dual IMU, fmu-v5, RadioLink PIX6, X-MAV AP-H743v2 і ще кількох плат; у стандартних прошивках Matek H743 і Kakute H7 / H7 v2 / H7 mini його немає, хоча чип на платі стоїть, — потрібна власна збірка. На fmu-v6x такого чипа немає.
+- **Аналоговий OSD.** Драйвер `atxxxx` (чип AT7456): `OSD_ATXXXX_CFG` 0 вимк., 1 NTSC, 2 PAL. У 1.17.0 і 1.18.0 його зібрано для Kakute F7, Kakute H7 Wing, Kakute H7 Dual IMU, fmu-v5, RadioLink PIX6, X-MAV AP-H743v2 і ще кількох плат; у стандартних прошивках Matek H743 і Kakute H7 / H7 v2 / H7 mini його немає, хоча чип на платі стоїть, — потрібна власна збірка. На fmu-v6x такого чипа немає.
 - **MAVLink-OSD.** Зовнішньому OSD, який читає MAVLink, дають екземпляр із `MAV_n_MODE` = 3.
 
 Сітки HD-систем і налаштування в інших прошивках — ap-osd-video та inav-osd-hd.
@@ -493,18 +493,18 @@ CAL_MAG1_ROT        -1
 - Значення кольорів LED і мелодій 2, 5, 7, 8 відомі до першого вильоту.
 
 ## references
-- PX4-Autopilot v1.17.0: Tools/serial/generate_config.py (номери портів, типові значення швидкостей) | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/Tools/serial/generate_config.py | primary | A
-- PX4-Autopilot v1.17.0: boards/px4/fmu-v6x/default.px4board (порти і драйвери збірки) | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/boards/px4/fmu-v6x/default.px4board | primary | A
-- PX4-Autopilot v1.17.0: src/modules/mavlink/module.yaml (MAV_n_*) | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/mavlink/module.yaml | primary | A
-- PX4-Autopilot v1.17.0: src/modules/mavlink/mavlink_main.cpp (ліміт потоку, множник, набори режимів) | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/mavlink/mavlink_main.cpp | primary | A
-- PX4-Autopilot v1.17.0: src/drivers/gps/params.c | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/drivers/gps/params.c | primary | A
-- PX4-Autopilot v1.17.0: src/modules/sensors/vehicle_gps_position/gps_blending.cpp | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/sensors/vehicle_gps_position/gps_blending.cpp | primary | A
-- PX4-Autopilot v1.17.0: ROMFS/px4fmu_common/init.d/rc.sensors (SENS_EN_*) | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/ROMFS/px4fmu_common/init.d/rc.sensors | primary | A
-- PX4-Autopilot v1.17.0: src/modules/airspeed_selector/airspeed_selector_params.c | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/airspeed_selector/airspeed_selector_params.c | primary | A
-- PX4-Autopilot v1.17.0: src/drivers/uavcan/uavcan_params.c | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/drivers/uavcan/uavcan_params.c | primary | A
-- PX4-Autopilot v1.17.0: src/drivers/osd/msp_osd/module.yaml | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/drivers/osd/msp_osd/module.yaml | primary | A
-- PX4-Autopilot v1.17.0: src/modules/commander/Commander.cpp (control_status_leds, updateTunes) | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/commander/Commander.cpp | primary | A
-- PX4-Autopilot v1.17.0: src/lib/tunes/tune_definition.desc | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/lib/tunes/tune_definition.desc | primary | A
+- PX4-Autopilot v1.18.0: Tools/serial/generate_config.py (номери портів, типові значення швидкостей) | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/Tools/serial/generate_config.py | primary | A
+- PX4-Autopilot v1.18.0: boards/px4/fmu-v6x/default.px4board (порти і драйвери збірки) | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/boards/px4/fmu-v6x/default.px4board | primary | A
+- PX4-Autopilot v1.18.0: src/modules/mavlink/module.yaml (MAV_n_*) | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/mavlink/module.yaml | primary | A
+- PX4-Autopilot v1.18.0: src/modules/mavlink/mavlink_main.cpp (ліміт потоку, множник, набори режимів) | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/mavlink/mavlink_main.cpp | primary | A
+- PX4-Autopilot v1.18.0: src/drivers/gps/params.yaml | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/drivers/gps/params.yaml | primary | A
+- PX4-Autopilot v1.18.0: src/modules/sensors/vehicle_gps_position/gps_blending.cpp | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/sensors/vehicle_gps_position/gps_blending.cpp | primary | A
+- PX4-Autopilot v1.18.0: ROMFS/px4fmu_common/init.d/rc.sensors (SENS_EN_*) | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/ROMFS/px4fmu_common/init.d/rc.sensors | primary | A
+- PX4-Autopilot v1.18.0: src/modules/airspeed_selector/airspeed_selector_params.yaml | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/airspeed_selector/airspeed_selector_params.yaml | primary | A
+- PX4-Autopilot v1.18.0: src/drivers/uavcan/uavcan_params.yaml | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/drivers/uavcan/uavcan_params.yaml | primary | A
+- PX4-Autopilot v1.18.0: src/drivers/osd/msp_osd/module.yaml | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/drivers/osd/msp_osd/module.yaml | primary | A
+- PX4-Autopilot v1.18.0: src/modules/commander/Commander.cpp (control_status_leds, updateTunes) | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/commander/Commander.cpp | primary | A
+- PX4-Autopilot v1.18.0: src/lib/tunes/tune_definition.desc | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/lib/tunes/tune_definition.desc | primary | A
 - MAVLink: message_definitions/v1.0/common.xml (довжини повідомлень) | https://github.com/mavlink/mavlink/blob/master/message_definitions/v1.0/common.xml | primary | A
 - PX4 Guide v1.18: Serial Port Configuration | https://docs.px4.io/v1.18/en/peripherals/serial_configuration | primary | A
 - PX4 Guide v1.18: MAVLink Peripherals (GCS/OSD/Companion) | https://docs.px4.io/v1.18/en/peripherals/mavlink_peripherals | primary | A
@@ -512,4 +512,4 @@ CAL_MAG1_ROT        -1
 - PX4 Guide v1.18: Holybro Pixhawk 6X (таблиця UART) | https://docs.px4.io/v1.18/en/flight_controller/pixhawk6x | primary | A
 
 ## notes
-Довжини повідомлень MAVLink взято з `common.xml`, `standard.xml` і `minimal.xml` репозиторію mavlink/mavlink: у дереві PX4 це підмодуль `src/modules/mavlink/mavlink`. Довжини звірено з master mavlink/mavlink на листопад 2026 року; звір із підмодулем своєї версії PX4, якщо рахуєш для іншої. Реальний кадр MAVLink 2 буває коротшим: нульові байти в кінці навантаження відкидаються, але прошивка в розрахунку множника бере повну довжину. Таблицю кольорів LED і список викликів мелодій знято з коду 1.17.0, а не зі сторінок настанови; у разі розбіжності має рацію вихідний код тега.
+Довжини повідомлень MAVLink взято з `common.xml`, `standard.xml` і `minimal.xml` репозиторію mavlink/mavlink: у дереві PX4 це підмодуль `src/modules/mavlink/mavlink`. Довжини звірено з master mavlink/mavlink на листопад 2026 року; звір із підмодулем своєї версії PX4, якщо рахуєш для іншої. Реальний кадр MAVLink 2 буває коротшим: нульові байти в кінці навантаження відкидаються, але прошивка в розрахунку множника бере повну довжину. Таблицю кольорів LED і список викликів мелодій знято з коду 1.17.0 і перевірено у v1.18.0, а не зі сторінок настанови; у разі розбіжності має рацію вихідний код тега.

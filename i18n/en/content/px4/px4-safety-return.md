@@ -1,7 +1,5 @@
 ---
 id: px4-safety-return
-source: content/px4/px4-safety-return.md
-source_hash: c8e01f519ff5
 title: "PX4: arming, failsafe, Return and geofence, the full matrix"
 level: L2
 readingTime: 60 min

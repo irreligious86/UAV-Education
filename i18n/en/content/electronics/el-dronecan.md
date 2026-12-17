@@ -18,8 +18,6 @@ related:
   - ap-heavy
 next:
   - el-redundancy
-source: content/electronics/el-dronecan.md
-source_hash: 20cf9a9ee544
 ---
 
 ## summary

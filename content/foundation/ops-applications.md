@@ -30,6 +30,8 @@ related:
   - per-mapping
 next:
   - des-sizing
+source: i18n/en/content/foundation/ops-applications.md
+source_hash: 2af8de408b73
 ---
 
 ## summary

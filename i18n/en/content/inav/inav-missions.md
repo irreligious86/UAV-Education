@@ -14,8 +14,6 @@ related:
   - ap-missions
 next:
   - inav-wing
-source: content/inav/inav-missions.md
-source_hash: ffa9efbccee3
 ---
 
 ## summary

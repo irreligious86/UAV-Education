@@ -24,6 +24,8 @@ related:
   - bf-tuning-method
 next:
   - bf-pid
+source: i18n/en/content/betaflight/bf-motor-balance.md
+source_hash: 74b348f556d6
 ---
 
 ## summary

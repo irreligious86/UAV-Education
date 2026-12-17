@@ -24,8 +24,6 @@ related:
   - bf-rates-rc
 next:
   - bf-blackbox
-source: content/betaflight/bf-adjustments.md
-source_hash: f55b2968171b
 ---
 
 ## summary

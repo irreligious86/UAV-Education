@@ -1,5 +1,4 @@
 {
- "source_hash": "4805d5741058",
  "module": "ap-setup-plane",
  "pass": 80,
  "questions": [
@@ -15,7 +14,7 @@
    "explain": "In FBWA the surfaces must bring the plane back: with a right bank the right elevon goes down and the left one up. If the stick in MANUAL still works correctly, both the output and the input are reversed: fix `SERVOn_REVERSED` (or swapped functions 77/78), then `RCn_REVERSED`."
   },
   {
-   "q": "Which functions are assigned to the halves of a V-tail, and how are they mixed in 4.7.2?",
+   "q": "Which functions are assigned to the halves of a V-tail, and how are they mixed in 4.7.3?",
    "options": [
     "79 and 80; left = (elevator + rudder) × `MIXING_GAIN`, right = (elevator − rudder) × `MIXING_GAIN`",
     "77 and 78; left = (elevator − aileron) × `MIXING_GAIN`, right = (elevator + aileron) × `MIXING_GAIN`",
@@ -37,7 +36,7 @@
    "explain": "(1800 − 2250) × 0.5 = −225; 225 × 500 / 4500 = 25; 1500 − 25 = 1475 µs. 1450 is what you get without `MIXING_GAIN`, 1725 is the right elevon (the sum), 1525 has the sign wrong."
   },
   {
-   "q": "ArduPlane 4.7.2, default values (`RC_FS_TIMEOUT = 1`, `FS_SHORT_ACTN = 0`, `FS_LONG_ACTN = 0`, `FS_LONG_TIMEOUT = 5`). In FBWA the receiver stops sending frames. What happens?",
+   "q": "ArduPlane 4.7.3, default values (`RC_FS_TIMEOUT = 1`, `FS_SHORT_ACTN = 0`, `FS_LONG_ACTN = 0`, `FS_LONG_TIMEOUT = 5`). In FBWA the receiver stops sending frames. What happens?",
    "options": [
     "After 1.5 s (`FS_SHORT_TIMEOUT`) CIRCLE, and after 5 s the plane continues in FBWA",
     "At about 1.2 s CIRCLE, at about 5 s RTL",

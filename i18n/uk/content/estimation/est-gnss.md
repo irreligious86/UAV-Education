@@ -27,8 +27,8 @@ related:
   - nav-resilience
 next:
   - ap-ekf
-source: content/estimation/est-gnss.md
-source_hash: f629c0f6792c
+source: i18n/en/content/estimation/est-gnss.md
+source_hash: 72667280f937
 ---
 
 ## summary

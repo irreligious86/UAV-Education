@@ -46,8 +46,6 @@ related:
   - bf-modes-osd
 next:
   - bf-modes-osd
-source: content/betaflight/bf-ports.md
-source_hash: 1ee6aeb5b4e1
 ---
 
 ## summary
@@ -124,19 +122,19 @@ On the FC side this is ordinary MSP on a UART: a free port with the MSP function
 | Function | Wires | Can share the port with | Notes |
 |---|---|---|---|
 | Serial RX (CRSF) | TX+RX | nothing | full duplex, telemetry on the same port |
-| Serial RX (SBUS) | RX | — | an inverter on F4 |
+| Serial RX (SBUS) | RX | FrSky Hub, LTM or MAVLink telemetry (on TX) | an inverter on F4 |
 | GPS | TX+RX | — | 57600 (the default; at 115200 the documentation reports dropped frames, `bf-gps-setup`), UBX; `gps_auto_config` |
-| MSP (configurator/computer) | TX+RX | — | ≤ 3 ports with MSP |
-| MSP DisplayPort (HD OSD) | TX+RX | — | 115200, the VTX settings go through the same port |
+| MSP (configurator/computer) | TX+RX | telemetry or Blackbox; VTX_MSP | ≤ 3 ports with MSP |
+| MSP DisplayPort (HD OSD) | TX+RX | it is already MSP + VTX_MSP; plus telemetry or Blackbox | 115200, the VTX settings go through the same port |
 | ESC Sensor (ESC telemetry) | RX | — | one shared wire from all the ESCs |
 | VTX SmartAudio / Tramp | TX | — | one wire; SA at 4800 baud |
-| Telemetry (SmartPort/MAVLink/LTM) | TX (or TX+RX) | — | for the radio/ground station |
-| Blackbox (an external OpenLog logger) | TX | — | rare |
+| Telemetry (SmartPort/MAVLink/LTM) | TX (or TX+RX) | MSP; FrSky Hub/LTM/MAVLink also with an SBUS-type Serial RX | for the radio/ground station |
+| Blackbox (an external OpenLog logger) | TX | MSP | rare |
 | SoftSerial | any 2 pins | — | up to 19200 (the firmware limits it), MSP and Serial RX are not allowed on it |
-Out of resources? Use `resource serial_tx 11 A09`/`resource serial_rx 11 A10` for softserial on free pads (LED, PPM), but watch the CPU load.
+Out of resources? Put softserial on a free pad (LED, PPM) with `resource SOFTSERIAL_TX 1 <free pin>`/`resource SOFTSERIAL_RX 1 <free pin>`, never on the pins of a UART that is in use (A09/A10 are UART1 on an F4), and watch the CPU load.
 
 ### A worked example: distributing 5 devices over 4 UARTs on an F405
-The devices: ELRS (CRSF), GPS, a digital VTX (DisplayPort), ESC telemetry, a SmartAudio VTX — no: a digital and an analog VTX are never fitted together; so take an analog VTX with SmartAudio + a camera with the RunCam protocol. UART1 takes CRSF (the SBUS port is not what we need), UART2 takes GPS, UART3 SmartAudio (the TX pin), UART4 ESC Sensor (the RX pin), and RunCam Device goes on SoftSerial 11 on the LED pad. The rule: full-duplex devices first (CRSF, GPS, DisplayPort), then single-wire ones, then softserial for anything non-critical.
+The devices: ELRS (CRSF), GPS, a digital VTX (DisplayPort), ESC telemetry, a SmartAudio VTX — no: a digital and an analog VTX are never fitted together; so take an analog VTX with SmartAudio + a camera with the RunCam protocol. UART1 takes CRSF (the SBUS port is not what we need), UART2 takes GPS, UART3 SmartAudio (the TX pin), UART4 ESC Sensor (the RX pin), and RunCam Device goes on SoftSerial 1 (`SOFT1`) on the LED pad. The rule: full-duplex devices first (CRSF, GPS, DisplayPort), then single-wire ones, then softserial for anything non-critical.
 
 {{diagram:bf-uart-plan|A worked example: five devices on the four UARTs of an F405 — full-duplex ones first, then single-wire ones, then softserial.}}
 
@@ -257,7 +255,7 @@ Self-check: the lab is complete when:
   - What to do: disable **MSP** where it is not needed; leave no more than three ports with MSP.
 - **Symptom:** after Ports is saved, the configurator “drops out”
   - Possible cause: MSP is disabled on the USB/VCP port, or MSP is enabled on a 4th port.
-  - What to do: connect through another port/DFU and set `serial VCP 1 115200 …` (in 4.5, `serial 20 1 115200 …`) for VCP.
+  - What to do: reboot the board (power cycle): an invalid port configuration is reset to defaults at boot, so USB VCP gets MSP back; then set up the Ports tab again (or paste the saved `diff`) with MSP on VCP and on no more than three ports in total.
 - **Symptom:** ESC Sensor gives no telemetry
   - Possible cause: the wire is on TX instead of RX, the ESC has no telemetry, `esc_sensor` is not enabled.
   - What to do: use the RX pin, check the ESC firmware, enable `feature ESC_SENSOR` in the CLI (or bidirectional DShot as an alternative for RPM).

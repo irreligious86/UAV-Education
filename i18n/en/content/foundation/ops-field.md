@@ -24,8 +24,6 @@ related:
   - link-vtx
 next:
   - bf-blackbox
-source: content/foundation/ops-field.md
-source_hash: eb0b8555939f
 ---
 
 ## summary

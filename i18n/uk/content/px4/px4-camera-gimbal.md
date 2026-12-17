@@ -22,8 +22,8 @@ related:
   - mav-services
 next:
   - per-mapping
-source: content/px4/px4-camera-gimbal.md
-source_hash: d577898c4b27
+source: i18n/en/content/px4/px4-camera-gimbal.md
+source_hash: c13b0bdf4e3a
 ---
 
 ## summary

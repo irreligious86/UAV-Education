@@ -14,8 +14,6 @@ related:
   - px4-architecture
 next:
   - px4-architecture
-source: content/px4/px4-intro.md
-source_hash: 6c35b7228bf4
 ---
 
 ## summary
@@ -168,7 +166,7 @@ Until November 27, 2026 the course was checked against PX4 v1.17.0; the table be
 | multicopter and hovering VTOL Return: always stops and descends to `RTL_DESCEND_ALT` | with `RTL_LAND_DELAY` = 0 the landing starts right from the return altitude | the stop at `RTL_DESCEND_ALT` with a wait happens only with a nonzero delay | 1.16 |
 | `COM_OBS_AVOID`, `TRAJECTORY_REPRESENTATION_*` messages | removed | the external obstacle avoidance planner interface is gone; Collision Prevention (`CP_*`) remains | 1.16 |
 | `rcS` picks the parameter file: `/fs/mtd_params` if present, otherwise the SD card | the board build sets the path (`CONFIG_BOARD_PARAM_FILE`, `/fs/mtd_params` by default) | some boards keep parameters on the SD card or in flash (`px4-console-params`) | 1.16 |
-| — | `SYS_PARAM_VER` | a mismatch with the airframe's `PARAM_DEFAULTS_VER` at boot sets `SYS_AUTOCONFIG` = 1: parameters are reset to defaults (except `SYS_AUTOSTART`, calibrations, `RC*`) and the board reboots | 1.16 |
+| — | `SYS_PARAM_VER` | a mismatch with the airframe's `PARAM_DEFAULTS_VER` at boot sets `SYS_AUTOCONFIG` = 1: parameters are reset to defaults (except `SYS_AUTOSTART` and the `CAL_*` calibrations; in v1.18.0 `RC*` is reset too, see the Airframe row) and the board reboots | 1.16 |
 | `SDLOG_MODE` = −1 (disabled) | `SDLOG_BACKEND` = 0 | new parameter: bit 0 SD card, bit 1 MAVLink, 3 by default | 1.17 |
 | `msg/VehicleCommand.msg` | `msg/versioned/VehicleCommand.msg` | versioned messages moved to `msg/versioned/` | 1.16 |
 | `/fmu/out/vehicle_status` | `/fmu/out/vehicle_status_v1` | a `_vN` suffix on topics whose message version is > 0 | 1.16 |
@@ -247,7 +245,7 @@ Unchanged and rechecked against v1.18.0: the same defaults as in the 1.17 list a
 
 ### Step 1. SITL and QGC
 ```
-git clone https://github.com/PX4/PX4-Autopilot.git --recursive
+git clone --branch v1.18.0 --recursive https://github.com/PX4/PX4-Autopilot.git
 cd PX4-Autopilot
 bash ./Tools/setup/ubuntu.sh
 make px4_sitl gz_x500

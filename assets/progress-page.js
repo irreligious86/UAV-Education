@@ -1,5 +1,24 @@
-/* Fills pages/progress.html from UAVGrading.load(); export / import / reset. */
+/* Fills pages/progress.html from UAVGrading.load(); export / import / reset, and the reminder to keep a file copy. */
 var T = (typeof window !== "undefined" && window.T) || function (s) { return s; };   // assets/i18n.js
+
+// When to remind about a file copy of the progress (plan slot 91). Pure: node test (tests/js/backup.test.js).
+var UAVBackup = {
+  AT: "uav-student:backup-at",          // ms of the last export
+  LATER: "uav-student:backup-later",    // ms of the last "remind me later"
+  DAYS: 30, LATER_DAYS: 7,
+  hasProgress: function (doc) {
+    if (!doc || typeof doc !== "object") return false;
+    var any = function (x) { return Array.isArray(x) ? x.length > 0 : !!x && typeof x === "object" && Object.keys(x).length > 0; };
+    return ["done", "checks", "labs", "quiz", "tasks", "evidence", "blocks", "quals"].some(function (k) { return any(doc[k]); });
+  },
+  due: function (doc, at, later, now) {
+    var day = 864e5;
+    if (!UAVBackup.hasProgress(doc)) return false;
+    if (later && now - later >= 0 && now - later < UAVBackup.LATER_DAYS * day) return false;
+    return !at || now - at >= UAVBackup.DAYS * day;
+  }
+};
+if (typeof module !== "undefined" && module.exports) module.exports = UAVBackup;
 (function () {
   "use strict";
   var base = document.body.getAttribute("data-base") || "../";
@@ -100,14 +119,39 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
         note.hidden = true; try { localStorage.setItem(NOTE, "1"); } catch (e) { /* storage off */ }
       });
     }
-    var exp = document.querySelector("[data-export]");
-    if (exp) exp.addEventListener("click", function () {
+    var LOCAL = "uav-student:progress:v1";
+    function stored() { try { return JSON.parse(localStorage.getItem(LOCAL) || "{}"); } catch (e) { return {}; } }
+    function num(k) { try { return Number(localStorage.getItem(k)) || 0; } catch (e) { return 0; } }
+    var remind = document.querySelector("[data-backup-note]");
+    function showReminder() {
+      if (!remind) return;
+      var at = num(UAVBackup.AT);
+      remind.hidden = !UAVBackup.due(stored(), at, num(UAVBackup.LATER), Date.now());
+      var txt = remind.querySelector("[data-backup-text]");
+      if (txt) txt.textContent = (at ? T("Последняя копия прогресса в файле: {d}.", { d: new Date(at).toLocaleDateString(document.documentElement.lang || undefined) })
+                                     : T("Копии прогресса в файле ещё нет.")) + " " +
+                                 T("Файл поможет вернуть прогресс, если данные браузера сотрутся или аккаунт будет недоступен.");
+    }
+    function exportFile() {
       var raw = "{}";
-      try { raw = window.localStorage.getItem("uav-student:progress:v1") || "{}"; } catch (e) {}
+      try { raw = window.localStorage.getItem(LOCAL) || "{}"; } catch (e) {}
       var blob = new Blob([raw], { type: "application/json" });
       var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
       a.download = "uav-student-progress-" + new Date().toISOString().slice(0, 10) + ".json"; a.click();
-    });
+      try { localStorage.setItem(UAVBackup.AT, String(Date.now())); } catch (e) { /* storage off */ }
+      showReminder();
+    }
+    var exp = document.querySelector("[data-export]");
+    if (exp) exp.addEventListener("click", exportFile);
+    if (remind) {
+      var now = remind.querySelector("[data-backup-now]"), later = remind.querySelector("[data-backup-later]");
+      if (now) now.addEventListener("click", exportFile);
+      if (later) later.addEventListener("click", function () {
+        try { localStorage.setItem(UAVBackup.LATER, String(Date.now())); } catch (e) { /* storage off */ }
+        showReminder();
+      });
+      showReminder();
+    }
     var imp = document.querySelector("[data-import]");
     if (imp) imp.addEventListener("change", function () {
       var f = imp.files[0]; if (!f) return;
@@ -116,7 +160,10 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
         if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("bad");
         // the same cleaning as the account sync: unknown keys dropped, grader marks become evidence
         if (window.UAVAccount && window.UAVAccount.merge) data = window.UAVAccount.merge(data, {});
-        try { window.localStorage.setItem("uav-student:progress:v1", JSON.stringify(data)); } catch (e) {}
+        // the file replaces what this browser holds: ask first when there is something to lose
+        if (UAVBackup.hasProgress(stored()) && !confirm(T("Заменить прогресс в этом браузере данными из файла?"))) return null;
+        try { window.localStorage.setItem(LOCAL, JSON.stringify(data)); } catch (e) {}
+        showReminder();
         return refresh();
       }).catch(function () { alert(T("Не удалось прочитать файл прогресса.")); });
       imp.value = "";                                   // the same file can be imported again

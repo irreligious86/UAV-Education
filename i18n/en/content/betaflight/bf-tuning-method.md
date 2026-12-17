@@ -22,8 +22,6 @@ related:
   - math-prob-est
 next:
   - bf-adjustments
-source: content/betaflight/bf-tuning-method.md
-source_hash: e74bb28b1d45
 ---
 
 ## summary

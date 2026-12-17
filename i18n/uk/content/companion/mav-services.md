@@ -18,8 +18,8 @@ related:
   - comp-mavlink
 next:
   - mav-routing
-source: content/companion/mav-services.md
-source_hash: b6c6f19de000
+source: i18n/en/content/companion/mav-services.md
+source_hash: 11a87995d5f8
 ---
 
 ## summary

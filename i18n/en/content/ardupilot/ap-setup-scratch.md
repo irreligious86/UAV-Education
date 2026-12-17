@@ -23,8 +23,6 @@ related:
   - f-motors-esc
 next:
   - ap-tuning
-source: content/ardupilot/ap-setup-scratch.md
-source_hash: 101bacf1eb1d
 ---
 
 ## summary

@@ -25,8 +25,8 @@ related:
   - el-measure
 next:
   - f-power
-source: content/foundation/f-electricity-101.md
-source_hash: bc67f274c193
+source: i18n/en/content/foundation/f-electricity-101.md
+source_hash: 93cae6a1d3d4
 ---
 
 ## summary

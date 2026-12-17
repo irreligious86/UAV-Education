@@ -23,8 +23,8 @@ related:
   - inav-ipf
 next:
   - inav-ipf
-source: content/inav/inav-geozones-landing.md
-source_hash: 0f9d493b5159
+source: i18n/en/content/inav/inav-geozones-landing.md
+source_hash: 5a0fa5e91ebd
 ---
 
 ## summary

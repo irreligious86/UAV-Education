@@ -18,6 +18,8 @@ related:
   - per-visual-nav
 next:
   - ros2-from-ros1
+source: i18n/en/content/ros2/ros2-nav.md
+source_hash: 64f6dc2db416
 ---
 
 ## summary

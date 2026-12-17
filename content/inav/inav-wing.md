@@ -15,6 +15,8 @@ related:
   - ap-quadplane
 next:
   - inav-ipf
+source: i18n/en/content/inav/inav-wing.md
+source_hash: c1beb9731efd
 ---
 
 ## summary

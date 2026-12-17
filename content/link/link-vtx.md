@@ -21,6 +21,8 @@ related:
   - link-elrs
   - bf-modes-osd
 next: []
+source: i18n/en/content/link/link-vtx.md
+source_hash: 705d037b208d
 ---
 
 ## summary

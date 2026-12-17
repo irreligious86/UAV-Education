@@ -19,6 +19,8 @@ related:
   - link-telemetry-radios
 next:
   - ops-field
+source: i18n/en/content/link/tx-lua-widgets.md
+source_hash: 8e0f1d5e4947
 ---
 
 ## summary

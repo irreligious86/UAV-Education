@@ -19,8 +19,6 @@ related:
   - px4-ros2
 next:
   - eng-systems
-source: content/companion/per-tracking.md
-source_hash: fcb74d45ea53
 ---
 
 ## summary

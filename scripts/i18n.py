@@ -4,8 +4,12 @@ Layout (docs/I18N.md):
   i18n/languages.json                       languages; the first one is the source language, built at the site root
   i18n/<lang>/ui.json                       {"<ru string>": "<translation>"} for the interface (build scripts, JS, diagrams)
   i18n/<lang>/data.json                     the same for text values in data/*.json and the curriculum
-  i18n/<lang>/content/<path>.md             a translated module; front matter `source_hash` = hash of the ru source
-  i18n/<lang>/content/quiz|tasks/<id>.json  translated quiz / task banks (same shape as the source)
+  i18n/<lang>/content/<path>.md             a module in that language. English is the original (the language rule,
+                                            docs/I18N.md): the Russian file content/<path>.md and the Ukrainian one carry
+                                            `source:` (the English path) and `source_hash` (its hash); English carries none
+  i18n/<lang>/content/quiz|tasks/<id>.json  quiz / task banks (same shape); as with modules, English is the original
+                                            and the Russian (content/quiz|tasks/) and Ukrainian banks carry its hash
+                                            as their first key "source_hash"
   i18n/<lang>/content/pages/<name>.html     translated hand-written pages
 
 Anything without a translation falls back to the source text, so a partly translated language always builds.
@@ -136,6 +140,66 @@ NON_TEXT_KEYS = {"id", "module", "modules", "prerequisites", "sourceFile", "stac
 
 def source_hash(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
+
+
+HASH_LINE = re.compile(r"^source_hash:\s*([0-9a-f]+)\s*$", re.M)
+SOURCE_LINE = re.compile(r"^source:\s*(\S+)\s*$", re.M)
+
+
+def front_matter_block(text: str) -> str:
+    """The front matter of a Markdown module without its --- fences ('' when there is none)."""
+    if not text.startswith("---\n"):
+        return ""
+    end = text.find("\n---", 3)
+    return text[4:end] if end != -1 else ""
+
+
+def carried_hash(text: str, kind: str = ".md") -> str | None:
+    """The `source_hash` a file carries: in a module's front matter, or as a bank's top-level "source_hash"."""
+    if kind == ".json":
+        h = json.loads(text).get("source_hash")
+        return h if isinstance(h, str) and h else None
+    m = HASH_LINE.search(front_matter_block(text))
+    return m.group(1) if m else None
+
+
+BANK_DIRS = ("quiz", "tasks")
+_FIRST_HASH_KEY = re.compile(r'\{(\s*)"source_hash":\s*"[0-9a-f]*",\s*')
+
+
+def without_hash_key(text: str) -> str:
+    """A bank's JSON text without its first key "source_hash" (translation bookkeeping), byte for byte otherwise."""
+    m = _FIRST_HASH_KEY.match(text)
+    return "{" + m.group(1) + text[m.end():] if m else text
+
+
+def english_original(src: Path) -> Path | None:
+    """The English file a lesson content/<path>.md, or a bank content/quiz|tasks/<id>.json, is translated from (the
+    language rule of 16 December 2026): its i18n/en/ counterpart. None when there is no English file yet (written in
+    Russian only so far) and for anything else (hand-written pages carry no hash)."""
+    rel = src.resolve().relative_to(ROOT)
+    if not (src.suffix == ".md" or (src.suffix == ".json" and len(rel.parts) == 3 and rel.parts[1] in BANK_DIRS)):
+        return None
+    p = I18N / "en" / rel
+    return p if p.is_file() else None
+
+
+def hash_origin(src: Path) -> Path:
+    """The file whose hash every other language of lesson `src` carries: the English original when there is one,
+    else `src` itself."""
+    return english_original(src) or src
+
+
+def lesson_state(src: Path, shown: Path) -> str:
+    """'ok' | 'stale' | 'missing' for the file `shown` that gives lesson or bank `src` (content/...) in some language.
+    The original is always 'ok'; any other file is 'ok' while it carries the original's current hash."""
+    origin = hash_origin(src)
+    if shown.resolve() == origin.resolve():
+        return "ok"
+    if not shown.is_file():
+        return "missing"
+    h = carried_hash(shown.read_text(encoding="utf-8"), src.suffix)
+    return "ok" if h == source_hash(origin.read_text(encoding="utf-8")) else "stale"
 
 
 import os as _os

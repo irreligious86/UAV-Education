@@ -19,8 +19,6 @@ related:
   - ops-pilot-training
 next:
   - eng-method-101
-source: content/companion/eng-career.md
-source_hash: 00d7c1fa9a5a
 ---
 
 ## summary

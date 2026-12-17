@@ -9,10 +9,15 @@ Errors:
     source is English (docs/I18N.md; the build still reads the Russian files), so every interface, data and diagram string must have its English text; other languages
     only count empty values as untranslated
   - a translation with different {placeholders}, or different leading/trailing spaces, than its key
-  - a translated module: no source_hash, different section set, different diagram/widget directives,
-    different number of fenced code blocks
+  - a translated module: no source_hash, a `source:` that does not name its original, different section set,
+    different diagram/widget directives, different number of fenced code blocks. English is the original of every
+    lesson that has an English file (the language rule, docs/I18N.md): the Russian file content/<path>.md and the
+    Ukrainian one carry the English file's path and hash, so editing English marks both stale; the English file
+    carries neither line (an error if it does). A lesson with no English file yet keeps Russian as its original
   - a translated quiz bank: different number of questions/options or a different correct answer index
-    (banks also carry a top-level "source_hash" of their source; a changed source shows as stale, not as an error)
+    (banks also carry a top-level "source_hash" of their original; a changed original shows as stale, not as an
+    error). As with lessons, the English bank is the original: the Russian (content/quiz|tasks/) and Ukrainian banks
+    are checked against it and carry its hash, and the English bank carries none (an error if it does)
   - a translated task bank: different ids, params, answer formulas, units or tolerances
   - a translated file with no source file
 """
@@ -70,33 +75,100 @@ def check_catalog(path: Path, errors: list[str], strict: bool = False) -> tuple[
     return done, total
 
 
-def check_module(t: Path, src: Path, errors: list[str]) -> str:
+def check_module(t: Path, origin: Path, errors: list[str]) -> str:
+    """Check the file `t` that translates lesson original `origin`; returns 'ok' or 'stale'."""
     rel = t.relative_to(ROOT)
-    tr, so = t.read_text(encoding="utf-8"), src.read_text(encoding="utf-8")
-    fm = parse_front_matter(tr) or ""
-    h = re.search(r"^source_hash:\s*([0-9a-f]+)", fm, flags=re.M)
+    tr, so = t.read_text(encoding="utf-8"), origin.read_text(encoding="utf-8")
+    fm = i18n.front_matter_block(tr)
+    h = i18n.HASH_LINE.search(fm)
     if not h:
         errors.append(f"{rel}: no source_hash in front matter")
+    named = i18n.SOURCE_LINE.search(fm)
+    want = origin.relative_to(ROOT).as_posix()
+    if not named or named.group(1) != want:
+        errors.append(f"{rel}: source: must name the original {want}")
     tb, sb = strip_front_matter(tr), strip_front_matter(so)
     if SECTION.findall(tb) != SECTION.findall(sb):
-        errors.append(f"{rel}: sections {SECTION.findall(tb)} differ from the source {SECTION.findall(sb)}")
+        errors.append(f"{rel}: sections {SECTION.findall(tb)} differ from the original {SECTION.findall(sb)}")
     if DIRECTIVE.findall(tb) != DIRECTIVE.findall(sb):
-        errors.append(f"{rel}: diagram/widget directives differ from the source")
+        errors.append(f"{rel}: diagram/widget directives differ from the original")
     state = "ok" if h and h.group(1) == i18n.source_hash(so) else "stale"
-    # a stale translation is shown with a notice and is expected to lag the source (a new code example in
-    # the source, say); code fences must match only once the translation claims to be current
+    # a stale translation is shown with a notice and is expected to lag the original (a new code example in
+    # it, say); code fences must match only once the translation claims to be current
     if state == "ok" and len(FENCE.findall(tb)) != len(FENCE.findall(sb)):
-        errors.append(f"{rel}: number of code fences differs from the source")
+        errors.append(f"{rel}: number of code fences differs from the original")
     return state
 
 
-def bank_state(t: Path, src: Path) -> str:
-    """'ok' when a translated quiz/task bank carries the hash of its current source, 'stale' when the
-    source changed since, 'unhashed' when it carries none (made before banks were hashed, 11 Dec 2026)."""
+def lessons() -> list[Path]:
+    return [p for p in sorted((ROOT / "content").rglob("*.md"))
+            if p.parent.name not in ("notes",) and p.name not in ("README.md", "article-template.md")]
+
+
+def module_states(errors: list[str]) -> dict[str, dict[str, int]]:
+    """Per language: how many lessons it shows as the original, as a current translation, as a stale one."""
+    out = {l["code"]: {"original": 0, "ok": 0, "stale": 0} for l in i18n.LANGS}
+    for src in lessons():
+        origin = i18n.hash_origin(src)
+        for l in i18n.LANGS:
+            code = l["code"]
+            t = src if code == i18n.SOURCE else i18n.own_translated_path(src, code)
+            if not t.is_file():
+                continue
+            if t.resolve() == origin.resolve():
+                out[code]["original"] += 1
+                fm = i18n.front_matter_block(t.read_text(encoding="utf-8"))
+                if i18n.HASH_LINE.search(fm) or i18n.SOURCE_LINE.search(fm):
+                    errors.append(f"{t.relative_to(ROOT)}: the original carries no source:/source_hash: lines")
+                continue
+            out[code][check_module(t, origin, errors)] += 1
+    return out
+
+
+def modules_part(st: dict[str, int], n_src: int) -> str:
+    done = st["original"] + st["ok"]
+    note = [f"{st['original']} original"] if st["original"] and st["ok"] else []
+    if st["stale"]:
+        note.append(f"+{st['stale']} stale")
+    return f"modules {done}/{n_src}" + (f" ({', '.join(note)})" if note else "")
+
+
+def bank_state(t: Path, origin: Path) -> str:
+    """'ok' when a translated quiz/task bank carries the hash of its current original, 'stale' when the
+    original changed since, 'unhashed' when it carries none (made before banks were hashed, 11 Dec 2026)."""
     h = json.loads(t.read_text(encoding="utf-8")).get("source_hash")
     if not h:
         return "unhashed"
-    return "ok" if h == i18n.source_hash(src.read_text(encoding="utf-8")) else "stale"
+    return "ok" if h == i18n.source_hash(origin.read_text(encoding="utf-8")) else "stale"
+
+
+def bank_states(errors: list[str]) -> dict[str, dict[str, int]]:
+    """Per language: quiz/task banks that are the original, current, stale or unhashed translations."""
+    out = {l["code"]: {"original": 0, "ok": 0, "stale": 0, "unhashed": 0} for l in i18n.LANGS}
+    for kind in i18n.BANK_DIRS:
+        for src in sorted((ROOT / "content" / kind).glob("*.json")):
+            origin = i18n.hash_origin(src)
+            for l in i18n.LANGS:
+                code = l["code"]
+                t = src if code == i18n.SOURCE else i18n.own_translated_path(src, code)
+                if not t.is_file():
+                    continue
+                if t.resolve() == origin.resolve():
+                    out[code]["original"] += 1
+                    if "source_hash" in json.loads(t.read_text(encoding="utf-8")):
+                        errors.append(f"{t.relative_to(ROOT)}: the original carries no \"source_hash\"")
+                    continue
+                (check_quiz if kind == "quiz" else check_tasks)(t, origin, errors)
+                out[code][bank_state(t, origin)] += 1
+    return out
+
+
+def banks_part(st: dict[str, int], n: int) -> str:
+    if st["original"] == n and not (st["ok"] or st["stale"] or st["unhashed"]):
+        return f"banks {n}/{n} original"
+    return (f"banks current {st['ok'] + st['original']}/{n}"
+            + (f" (+{st['stale']} stale)" if st["stale"] else "")
+            + (f" (+{st['unhashed']} unhashed)" if st["unhashed"] else ""))
 
 
 def check_quiz(t: Path, src: Path, errors: list[str]) -> None:
@@ -134,6 +206,12 @@ def check_tasks(t: Path, src: Path, errors: list[str]) -> None:
 def main() -> int:
     errors: list[str] = []
     report = []
+    n_src = len(lessons())
+    mstates = module_states(errors)
+    bstates = bank_states(errors)
+    n_banks = sum(len(list((ROOT / "content" / k).glob("*.json"))) for k in i18n.BANK_DIRS)
+    report.append(f"  {i18n.SOURCE}: " + modules_part(mstates[i18n.SOURCE], n_src) + ", "
+                  + banks_part(bstates[i18n.SOURCE], n_banks) + " (the build source)")
     for l in i18n.LANGS[1:]:
         base = ROOT / "i18n" / l["code"]
         parts = []
@@ -169,34 +247,14 @@ def main() -> int:
                          for x in re.findall(r"<(?:text|title)[^>]*>(.*?)</(?:text|title)>", f.read_text(encoding="utf-8"), re.S)}
                 whole += not (texts & missing)
             parts.append(f"whole diagrams {whole}/{len(svgs)}")
-        mods = {"ok": 0, "stale": 0}
-        n_src = 0
-        for src in sorted((ROOT / "content").rglob("*.md")):
-            if src.parent.name in ("notes",) or src.name in ("README.md", "article-template.md"):
-                continue
-            n_src += 1
-            t = i18n.own_translated_path(src, l["code"])
-            if t.is_file():
-                mods[check_module(t, src, errors)] += 1
-        banks = {"ok": 0, "stale": 0, "unhashed": 0}
         for t in sorted((base / "content").rglob("*")) if (base / "content").is_dir() else []:
-            if t.is_file():
-                src = ROOT / t.relative_to(base)
-                if not src.is_file():
-                    errors.append(f"{t.relative_to(ROOT)}: no source file {src.relative_to(ROOT)}")
-                elif t.parent.name == "quiz":
-                    check_quiz(t, src, errors)
-                    banks[bank_state(t, src)] += 1
-                elif t.parent.name == "tasks":
-                    check_tasks(t, src, errors)
-                    banks[bank_state(t, src)] += 1
+            if t.is_file() and not (ROOT / t.relative_to(base)).is_file():
+                errors.append(f"{t.relative_to(ROOT)}: no source file {(ROOT / t.relative_to(base)).relative_to(ROOT)}")
         nq = len(list((base / "content" / "quiz").glob("*.json"))) if (base / "content" / "quiz").is_dir() else 0
         nt = len(list((base / "content" / "tasks").glob("*.json"))) if (base / "content" / "tasks").is_dir() else 0
-        parts.append(f"modules {mods['ok']}/{n_src}" + (f" (+{mods['stale']} stale)" if mods["stale"] else ""))
+        parts.append(modules_part(mstates[l["code"]], n_src))
         parts.append(f"quizzes {nq}, task banks {nt}")
-        parts.append(f"banks current {banks['ok']}/{nq + nt}"
-                     + (f" (+{banks['stale']} stale)" if banks["stale"] else "")
-                     + (f" (+{banks['unhashed']} unhashed)" if banks["unhashed"] else ""))
+        parts.append(banks_part(bstates[l["code"]], nq + nt))
         report.append(f"  {l['code']}: " + ", ".join(parts))
     for e in errors:
         print(f"::error::{e}")

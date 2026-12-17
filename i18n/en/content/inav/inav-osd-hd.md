@@ -20,8 +20,6 @@ related:
   - link-vtx
 next:
   - inav-ipf
-source: content/inav/inav-osd-hd.md
-source_hash: 19bb5907374e
 ---
 
 ## summary

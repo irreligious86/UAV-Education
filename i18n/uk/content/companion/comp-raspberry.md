@@ -23,8 +23,8 @@ related:
   - ap-companion
 next:
   - ap-companion
-source: content/companion/comp-raspberry.md
-source_hash: dec27aafa3b9
+source: i18n/en/content/companion/comp-raspberry.md
+source_hash: 5c6eab76cce9
 ---
 
 ## summary

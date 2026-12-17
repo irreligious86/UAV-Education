@@ -18,8 +18,6 @@ related:
   - mav-sdk
 next:
   - per-tracking
-source: content/ros2/ros2-ardupilot.md
-source_hash: d227065c10fd
 ---
 
 ## summary

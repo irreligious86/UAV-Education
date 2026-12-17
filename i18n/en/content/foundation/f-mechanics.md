@@ -25,8 +25,6 @@ related:
   - bf-pid-reg-in-bf
 next:
   - f-aero-props
-source: content/foundation/f-mechanics.md
-source_hash: 035f6be7e55e
 ---
 
 ## summary

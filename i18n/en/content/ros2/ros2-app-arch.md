@@ -21,8 +21,6 @@ related:
   - comp-raspberry
 next:
   - ros2-nav
-source: content/ros2/ros2-app-arch.md
-source_hash: edd2a33856e0
 ---
 
 ## summary
@@ -207,7 +205,7 @@ The dates follow the Distributions page of the ROS 2 documentation and REP 2000;
 > **Lab card**
 > - **Goal:** build a four-node application with a watchdog, check QoS and the executor with models without ROS, handle perception and bridge failures in SITL and set up autostart
 > - **Equipment and software:** Python 3 and pytest; ROS 2 Jazzy and SITL (`examples/ros2-docker`), systemd or compose; for hardware — a companion with an autopilot, `stress-ng`, `tegrastats`, `htop`
-> - **Input data:** `test/test_watchdog.py` and `watchdog.py` in `examples/ros2-docker/ws/src/uav_ros2_labs`; bridge QoS profiles of PX4 1.17/1.18 and ArduPilot 4.7.2 in the QoS matrix script
+> - **Input data:** `test/test_watchdog.py` and `watchdog.py` in `examples/ros2-docker/ws/src/uav_ros2_labs`; bridge QoS profiles of PX4 1.17/1.18 and ArduPilot 4.7.3 in the QoS matrix script
 > - **Steps:** 1–3 — Python without ROS (watchdog tests, QoS matrix, executor model), 4–6 — SITL (four-node skeleton, failures, autostart); moving to hardware — bench without props, then a tethered flight
 > - **Expected result:** an explanation of `test_hysteresis_on_flapping_input`; the QoS matrix of your graph; the executor model output; logs of both failures in SITL; all four nodes in `ros2 node list` after a reboot
 > - **Pass criteria:** QoS example — exactly four NO, your graph — none; model — gap 402 / 402 / 50 ms, 115 / 115 / 0 skipped ticks, 45 frames; on hardware setpoints under load no lower than 18 Hz; in full in the self-check at the end
@@ -224,7 +222,7 @@ python -m pytest -q test/test_watchdog.py
 Result in the sandbox (Python 3.13): `5 passed in 0.01s`. Take apart `test_hysteresis_on_flapping_input`. The `targets` input disappeared for 1 s and came back for 0.5 s, and the level is still DEGRADED; after another 0.6 s it is OK. Explain why.
 
 ### Step 2. The QoS matrix of your graph without ROS
-Before running the nodes, check whether they will connect. The script below implements the RxO rules from the ROS 2 documentation (reliability, durability, deadline, liveliness, lease duration). The bridge profiles come from the source: PX4 1.17/1.18 `uxrce_dds_client/utilities.hpp`, ArduPilot 4.7.2 `AP_DDS_Topic_Table.h`. Add every topic of your application to `cases` with the profiles you intend to set.
+Before running the nodes, check whether they will connect. The script below implements the RxO rules from the ROS 2 documentation (reliability, durability, deadline, liveliness, lease duration). The bridge profiles come from the source: PX4 1.17/1.18 `uxrce_dds_client/utilities.hpp`, ArduPilot 4.7.3 `AP_DDS_Topic_Table.h`. Add every topic of your application to `cases` with the profiles you intend to set.
 
 ```python
 """Request-vs-offered QoS check (rules: ROS 2 docs, 'QoS compatibilities'). No ROS needed."""
@@ -400,7 +398,7 @@ Self-check: the lab is done when the watchdog tests pass and your explanation of
 - rmw — qos_profiles.h (sensor_data, default and parameters profiles) | https://github.com/ros2/rmw/blob/jazzy/rmw/include/rmw/qos_profiles.h | primary | A
 - rosbag2 — ros2bag record verb (flags -d, -b, --max-bag-files) | https://github.com/ros2/rosbag2/blob/rolling/ros2bag/ros2bag/verb/record.py | primary | A
 - PX4 v1.18 — uxrce_dds_client utilities.hpp (writer and reader QoS) | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/uxrce_dds_client/utilities.hpp | primary | A
-- ArduPilot 4.7.2 — AP_DDS_Topic_Table.h (QoS of the /ap/* topics) | https://github.com/ArduPilot/ardupilot/blob/Copter-4.7.2/libraries/AP_DDS/AP_DDS_Topic_Table.h | primary | A
+- ArduPilot 4.7.3 — AP_DDS_Topic_Table.h (QoS of the /ap/* topics) | https://github.com/ArduPilot/ardupilot/blob/Copter-4.7.3/libraries/AP_DDS/AP_DDS_Topic_Table.h | primary | A
 - ros2_tracing | https://github.com/ros2/ros2_tracing | primary | A
 - Nav2 — lifecycle manager | https://api.nav2.org/nav2-jazzy/html/md_nav2_lifecycle_manager_README.html | primary | A
 

@@ -14,12 +14,10 @@ related:
   - px4-ros2
 next:
   - px4-control
-source: content/px4/px4-architecture.md
-source_hash: d80a9e55f7de
 ---
 
 ## summary
-PX4 is not one program but a set of independent modules that exchange messages over the uORB bus using publish/subscribe. That explains almost everything about PX4: why you can restart a module in flight, why ROS 2 sees the autopilot's internals directly, and how data travels from a sensor to a motor. This module covers the flight stack and the middleware, `.msg` definitions, update rates and the tools for looking inside a running system.
+PX4 is not one program but a set of independent modules that exchange messages over the uORB bus using publish/subscribe. That explains almost everything about PX4: why a module can be stopped and restarted while the system runs (on the ground, disarmed), why ROS 2 sees the autopilot's internals directly, and how data travels from a sensor to a motor. This module covers the flight stack and the middleware, `.msg` definitions, update rates and the tools for looking inside a running system.
 
 ## theory
 ### Two layers
@@ -147,7 +145,7 @@ Self-check: the lab is done when you measured and wrote down the rates of the fo
 - PX4 Architectural Overview | https://docs.px4.io/v1.18/en/concept/architecture.html | primary | A
 - PX4 uORB Messaging | https://docs.px4.io/v1.18/en/middleware/uorb.html | primary | A
 - PX4 Control Allocation | https://docs.px4.io/v1.18/en/concept/control_allocation.html | primary | A
-- PX4-Autopilot msg definitions (GitHub) | https://github.com/PX4/PX4-Autopilot/tree/v1.17.0/msg | primary | A
+- PX4-Autopilot msg definitions (GitHub) | https://github.com/PX4/PX4-Autopilot/tree/v1.18.0/msg | primary | A
 
 ## checklist
 - I can name the chain of modules from the IMU to the motors

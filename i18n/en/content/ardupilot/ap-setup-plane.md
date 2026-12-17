@@ -28,8 +28,6 @@ related:
   - ap-intro
 next:
   - ap-plane-tuning
-source: content/ardupilot/ap-setup-plane.md
-source_hash: f6ef94f525dc
 ---
 
 ## summary
@@ -46,7 +44,7 @@ The common steps (firmware, ports, receiver, radio calibration, accelerometer, c
 
 {{lesson:ap-ahrs-choice|How a plane estimates wind and airspeed, when ArduPlane falls back to DCM, and why without an airspeed sensor the position error without GPS grows several times over.}}
 
-Version: ArduPlane 4.7, checked against the 4.7.2 source (`ArduPlane/version.h`: "ArduPlane V4.7.2"). The differences between 4.7 and 4.6.3 in this topic: `FS_SHORT_TIMEOUT` was removed; `ARMING_SKIPCHK` replaces `ARMING_CHECK` (opposite meaning, table in `ap-intro`); the new AUTOLAND mode (number 26) and the "AUTOLAND" values in the failsafe actions; the new `TKOFF_THR_IDLE`. The airspeed and angle names with explicit units appeared earlier, in 4.5; the old names are given once below, because old guides and other people's parameter files are full of them.
+Version: ArduPlane 4.7, checked against the 4.7.3 source (`ArduPlane/version.h`: "ArduPlane V4.7.3"). The differences between 4.7 and 4.6.3 in this topic: `FS_SHORT_TIMEOUT` was removed; `ARMING_SKIPCHK` replaces `ARMING_CHECK` (opposite meaning, table in `ap-intro`); the new AUTOLAND mode (number 26) and the "AUTOLAND" values in the failsafe actions; the new `TKOFF_THR_IDLE`. The airspeed and angle names with explicit units appeared earlier, in 4.5; the old names are given once below, because old guides and other people's parameter files are full of them.
 
 Which firmware to take for a first wing: INAV is simpler and runs on cheap FPV flight controllers (`inav-setup-wing`); ArduPlane is for when you need missions, detailed logs, an airspeed sensor, a QuadPlane. In both cases the first aircraft is a 900–1100 mm foam flying wing or a high-wing pusher: they forgive a rough landing.
 
@@ -256,7 +254,7 @@ The rest:
 - `RTL_AUTOLAND` (default 0): 1 flies home and then goes to the landing sequence of the mission from `DO_LAND_START`; 2 goes to it directly; 3 uses `DO_LAND_START` only for a go-around; 4 goes through `DO_RETURN_PATH_START`. With 0 and a `DO_LAND_START` in the mission, arming is refused.
 - Rally points: RTL goes to the nearest point within `RALLY_LIMIT_KM` (default 5 km) at its altitude; home is not included in the comparison while `RALLY_INCL_HOME = 0`. `RTL_CLIMB_MIN` (default 0): first climb this many meters with the bank limited to `LEVEL_ROLL_LIMIT`.
 - RTL on a plane is a loiter over home: without `RTL_AUTOLAND` or AUTOLAND it circles until the battery is flat.
-- Geofence: `FENCE_ENABLE` (0), `FENCE_TYPE` (the Plane default is 4, polygons only; bit 0 is the ceiling `FENCE_ALT_MAX`, bit 1 the circle `FENCE_RADIUS`, bit 3 the floor `FENCE_ALT_MIN`), `FENCE_ACTION` (0 Report Only, 1 RTL, 6 Guided, 7 Guided with manual throttle, 8 AUTOLAND or RTL), `FENCE_AUTOENABLE` (0 is off; 3 enables when armed; 1, after an auto takeoff, and 2 still work, but 4.7.2 prints "FENCE_AUTOENABLE is 1, will be removed in 4.7, use 3" once a minute, so use 3), `FENCE_RET_RALLY`. The Plane failsafe names and actions are collected in this section ("The fixed-wing failsafe"); `ap-safety-fs` is the companion module for Copter: the FMEA method and the ArduCopter failsafe map, with no plane parameters in it.
+- Geofence: `FENCE_ENABLE` (0), `FENCE_TYPE` (the Plane default is 4, polygons only; bit 0 is the ceiling `FENCE_ALT_MAX`, bit 1 the circle `FENCE_RADIUS`, bit 3 the floor `FENCE_ALT_MIN`), `FENCE_ACTION` (0 Report Only, 1 RTL, 6 Guided, 7 Guided with manual throttle, 8 AUTOLAND or RTL), `FENCE_AUTOENABLE` (0 is off; 3 enables when armed; 1, after an auto takeoff, and 2 still work, but 4.7.3 prints "FENCE_AUTOENABLE is 1, will be removed in 4.7, use 3" once a minute, so use 3), `FENCE_RET_RALLY`. The Plane failsafe names and actions are collected in this section ("The fixed-wing failsafe"); `ap-safety-fs` is the companion module for Copter: the FMEA method and the ArduCopter failsafe map, with no plane parameters in it.
 
 ### Arming and pre-arm checks
 - `ARMING_REQUIRE` (default 1): 0 means no arming is needed and the motor is ready right after power-up; 1 sends minimum throttle to the throttle output until armed; 2 sends no pulses until armed.
@@ -266,7 +264,7 @@ The rest:
 Checks that a copter does not have: "ROLL_LIMIT_DEG too small", "PTCH_LIM_MAX_DEG too small", "PTCH_LIM_MIN_DEG too large" (less than 3° in magnitude), "AIRSPEED_MIN too low" (less than 5), "Waiting for RC" (with `THR_FAILSAFE = 1` the receiver has not been seen even once), "Airspeed: 1 need pre-flight calibration" and "not healthy" (only with `ARSPD_USE` > 0), "DO_LAND_START set and RTL_AUTOLAND disabled", "In landing sequence".
 
 ### Takeoff
-TAKEOFF mode: full throttle, a climb at pitch `TKOFF_LVL_PITCH`, bank limited to `LEVEL_ROLL_LIMIT` (5°) up to the altitude `TKOFF_LVL_ALT`, then flight to a point at distance `TKOFF_DIST` on the takeoff heading and a loiter at `TKOFF_ALT`. All of these parameters exist in 4.7.2:
+TAKEOFF mode: full throttle, a climb at pitch `TKOFF_LVL_PITCH`, bank limited to `LEVEL_ROLL_LIMIT` (5°) up to the altitude `TKOFF_LVL_ALT`, then flight to a point at distance `TKOFF_DIST` on the takeoff heading and a loiter at `TKOFF_ALT`. All of these parameters exist in 4.7.3:
 
 | Parameter | Default | Meaning |
 |---|---|---|
@@ -317,7 +315,7 @@ In the log after the flight (`ap-logs`): `ATT` has the demanded and actual roll 
 ## practice
 > **Lab card**
 > - **Goal:** calculate surface pulses for three planes, find wrong reverses, build the failsafe timeline, calibrate the airspeed sensor and bank limits, find three mistakes in a file, then set up the plane on hardware
-> - **Equipment and software:** calculation without a flight controller or simulator (the arithmetic of firmware 4.7.2); for hardware — a plane, servos on a separate BEC, a transmitter, an airspeed sensor, SITL (`sim_vehicle.py -v ArduPlane`) for the failsafe
+> - **Equipment and software:** calculation without a flight controller or simulator (the arithmetic of firmware 4.7.3); for hardware — a plane, servos on a separate BEC, a transmitter, an airspeed sensor, SITL (`sim_vehicle.py -v ArduPlane`) for the failsafe
 > - **Input data:** the training files of planes A, B, C and D; the step 3 failsafe parameters; a 2 kg wing, 0.4 m², V_s = 8.5 m/s; the step 5 training file
 > - **Steps:** 1–5 — calculation on paper (pulses, reverses, failsafe, airspeed and bank, three mistakes); moving to hardware: 1–7 — bench without the prop (failsafe first in SITL), 8 — field, 9 — post-flight review
 > - **Expected result:** sixteen pulses with directions; correct reverses; failsafe event times; Δp, `ARSPD_RATIO`, banks, radius; three faulty lines
@@ -325,7 +323,7 @@ In the log after the flight (`ap-logs`): `ATT` has the demanded and actual roll 
 > - **Typical errors:** 1710 instead of 1310 — `SERVO5_REVERSED = 1` forgotten; 1450 and 1050 for the elevons — `MIXING_GAIN = 0.5` skipped; 2.22 instead of 2.47 — speed ratio not squared; scenario 4 "mission continues" — the action follows the mode at link loss
 > - **Safety:** prop off until item 8, servos from a separate BEC; failsafe first in SITL, then on the ground — throttle suppression can release without warning; `ARSPD_USE = 1` only after the blow test (above 6 m/s); transmitter-off test only after RTL from the switch passed, from 100 m within line of sight; no CIRCLE within 3 s or heading toward people — transmitter on, FBWA, land
 
-The lab is a calculation exercise: you need neither a flight controller nor a simulator. All parameter files below are a training example assembled by hand; they are not an export from a real vehicle. Every answer follows from the formulas and tables of the theory; the numbers were checked with a script that reproduces the arithmetic of firmware 4.7.2.
+The lab is a calculation exercise: you need neither a flight controller nor a simulator. All parameter files below are a training example assembled by hand; they are not an export from a real vehicle. Every answer follows from the formulas and tables of the theory; the numbers were checked with a script that reproduces the arithmetic of firmware 4.7.3.
 
 Common data for steps 1 and 2. RC inputs: `RCn_MIN = 1000`, `RCn_MAX = 2000`, `RCn_TRIM = 1500`, not reversed, expo `MAN_EXPO_*` = 0. In MANUAL the demand = 4500 × (pulse − 1500) / 500, that is 9 units per microsecond. The "mechanics" note says where the surface goes as the pulse width rises: that is a property of the servo installation, and you can only see it by eye.
 
@@ -587,8 +585,8 @@ Self-check: the lab is done when:
 - The `.BIN` and `01_after_setup.param` are saved
 
 ## references
-- ArduPilot source, tag Copter-4.7.2, directory ArduPlane (version.h "ArduPlane V4.7.2"; Parameters.cpp, servos.cpp, radio.cpp, events.cpp, system.cpp, takeoff.cpp, mode_takeoff.cpp, Attitude.cpp, AP_Arming_Plane.cpp) and libraries (AP_Airspeed, SRV_Channel, RC_Channel, AP_TECS, AC_Fence, AP_Rally) | https://github.com/ArduPilot/ardupilot/tree/Copter-4.7.2/ArduPlane | primary | A
-- ArduPlane Release Notes (4.7.0: FS_SHORT_TIMEOUT removed; 4.5.0: airspeed and angle renames) | https://github.com/ArduPilot/ardupilot/blob/Copter-4.7.2/ArduPlane/ReleaseNotes.txt | primary | A
+- ArduPilot source, tag Plane-4.7.3, directory ArduPlane (version.h "ArduPlane V4.7.3"; Parameters.cpp, servos.cpp, radio.cpp, events.cpp, system.cpp, takeoff.cpp, mode_takeoff.cpp, Attitude.cpp, AP_Arming_Plane.cpp) and libraries (AP_Airspeed, SRV_Channel, RC_Channel, AP_TECS, AC_Fence, AP_Rally) | https://github.com/ArduPilot/ardupilot/tree/Plane-4.7.3/ArduPlane | primary | A
+- ArduPlane Release Notes (4.7.0: FS_SHORT_TIMEOUT removed; 4.5.0: airspeed and angle renames) | https://github.com/ArduPilot/ardupilot/blob/Plane-4.7.3/ArduPlane/ReleaseNotes.txt | primary | A
 - Normal 4 Channel Plane (surface direction checks) — ArduPilot Plane | https://ardupilot.org/plane/docs/guide-four-channel-plane.html | primary | A
 - Elevon Planes — ArduPilot Plane | https://ardupilot.org/plane/docs/guide-elevon-plane.html | primary | A
 - VTail Planes — ArduPilot Plane | https://ardupilot.org/plane/docs/guide-vtail-plane.html | primary | A
@@ -602,6 +600,6 @@ Self-check: the lab is done when:
 - Starting up and calibrating Plane — ArduPilot Plane | https://ardupilot.org/plane/docs/starting-up-and-calibrating-arduplane.html | primary | A
 
 ## notes
-- The "Plane Failsafe Function" page on ardupilot.org gives the short failsafe threshold as "more than 0.5 s"; in the 4.7.2 source it is `RC_FS_TIMEOUT` (1 s) plus 10 radio read cycles for missing frames, and only the 10 cycles for low throttle. The module follows the source.
+- The "Plane Failsafe Function" page on ardupilot.org gives the short failsafe threshold as "more than 0.5 s"; in the 4.7.3 source it is `RC_FS_TIMEOUT` (1 s) plus 10 radio read cycles for missing frames, and only the 10 cycles for low throttle. The module follows the source.
 - In the `MIXING_OFFSET` metadata the unit is given as d% and the range as −1000…1000; the code (`servos.cpp`) uses the value as percent.
 - The "controller demand" numbers in the "tilt" case of step 1 are given by the problem statement and are not computed from PID gains.

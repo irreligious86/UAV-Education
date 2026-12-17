@@ -16,8 +16,8 @@ related:
   - ap-ahrs-choice
 next:
   - ap-ahrs-choice
-source: content/ardupilot/ap-ekf.md
-source_hash: f8810fa731a4
+source: i18n/en/content/ardupilot/ap-ekf.md
+source_hash: e040140bd3c3
 ---
 
 ## summary

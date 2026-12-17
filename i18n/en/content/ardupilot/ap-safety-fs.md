@@ -19,8 +19,6 @@ related:
   - eng-method-101
 next:
   - ap-heavy
-source: content/ardupilot/ap-safety-fs.md
-source_hash: b72e9e668d5c
 ---
 
 ## summary

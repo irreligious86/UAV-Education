@@ -26,8 +26,6 @@ related:
   - el-battery-packs
 next:
   - ops-field
-source: content/foundation/ops-weather.md
-source_hash: f5dbc83b238d
 ---
 
 ## summary

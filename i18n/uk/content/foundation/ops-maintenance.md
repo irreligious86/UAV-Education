@@ -27,8 +27,8 @@ related:
   - el-redundancy
 next:
   - diag-troubleshooting
-source: content/foundation/ops-maintenance.md
-source_hash: a6a0cfbcbc56
+source: i18n/en/content/foundation/ops-maintenance.md
+source_hash: 9bc71181017b
 ---
 
 ## summary

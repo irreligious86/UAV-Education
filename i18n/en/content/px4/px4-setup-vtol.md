@@ -1,7 +1,5 @@
 ---
 id: px4-setup-vtol
-source: content/px4/px4-setup-vtol.md
-source_hash: 28e307663d14
 title: "PX4 from scratch: plane and VTOL"
 level: L3
 readingTime: 75 min

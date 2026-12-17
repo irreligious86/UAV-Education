@@ -23,8 +23,8 @@ related:
   - f-motors-esc
 next:
   - f-motors-esc
-source: content/foundation/f-power.md
-source_hash: 4a1b8a3d195f
+source: i18n/en/content/foundation/f-power.md
+source_hash: 7f198b994b30
 ---
 
 ## summary

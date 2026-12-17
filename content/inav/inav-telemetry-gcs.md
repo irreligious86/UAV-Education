@@ -29,6 +29,8 @@ related:
   - bf-ports
 next:
   - inav-missions
+source: i18n/en/content/inav/inav-telemetry-gcs.md
+source_hash: c4d459a1e084
 ---
 
 ## summary

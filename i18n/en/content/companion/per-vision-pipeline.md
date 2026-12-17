@@ -22,8 +22,6 @@ related:
   - per-landing
 next:
   - per-tracking
-source: content/companion/per-vision-pipeline.md
-source_hash: d368169013b9
 ---
 
 ## summary

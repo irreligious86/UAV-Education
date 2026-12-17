@@ -19,8 +19,6 @@ related:
   - ap-sitl
 next:
   - eng-ci-configs
-source: content/companion/fw-reading.md
-source_hash: 82dc9a8fa5ab
 ---
 
 ## summary

@@ -16,6 +16,8 @@ related:
   - bf-rpm-filter
   - eng-ci-configs
 next: []
+source: i18n/en/content/betaflight/bf-cli-automation.md
+source_hash: 5faab84d7e32
 ---
 
 ## summary

@@ -31,8 +31,6 @@ related:
   - el-power-design
 next:
   - ap-ekf
-source: content/ardupilot/ap-sensors.md
-source_hash: f0c6ac9b072e
 ---
 
 ## summary

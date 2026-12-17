@@ -28,6 +28,8 @@ related:
   - f-safety
 next:
   - aero-stability
+source: i18n/en/content/design/des-thrust-stand.md
+source_hash: a3a0d10b374a
 ---
 
 ## summary

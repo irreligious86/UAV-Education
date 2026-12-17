@@ -23,8 +23,8 @@ related:
   - link-protocols
 next:
   - bf-pid-reg-in-bf
-source: content/foundation/f-fc-sensors.md
-source_hash: 92f0106e148e
+source: i18n/en/content/foundation/f-fc-sensors.md
+source_hash: d9d019604c24
 ---
 
 ## summary

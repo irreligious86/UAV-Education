@@ -25,8 +25,6 @@ related:
   - ap-setup-scratch
   - bf-custom
 next: []
-source: content/betaflight/bf-hd-osd-video.md
-source_hash: a16d675ff15c
 ---
 
 ## summary
@@ -159,7 +157,7 @@ The names and ranges of all the variables in the reference are the same in 4.5 a
 > - **Expected result:** your aircraft's `serial` line with the mask decomposed and the `validate()` verdict; a `set osd_*_pos` table for your canvas; the wiring table; `status` and `get osd_canvas`; a 60-second recording; `diff all`
 > - **Pass criteria:** `17 bits OK`; bits sum to the mask (131073 = MSP + VTX_MSP); VALID, DisplayPort on the right UART; a position recalculated by hand like (46, 1) → 3118; hardware: pad voltage in the wiring table, `status` and `get osd_canvas` recorded, OSD in the goggles, a 60-second recording; in full in the self-check at the end
 > - **Typical errors:** mask 131072 (VTX_MSP without MSP) or a fourth MSP port (all ports reset, the receiver disappears); an MSP-only mask (video but no OSD); a 53×20 layout on 50×18 (the voltage lands on mAh)
-> - **Safety:** propellers off except in flight; pad voltage via a smoke stopper with the air unit disconnected; antenna on and airflow before power (O4 at most 2.5 min without it), stop the bench session if the overheat protection trips; flight: nobody within 15 m, a 60 s hover then a 2–3 minute circuit; abort (land, disarm) on: smell, overheat, receiver gone, OSD blinking or lost
+> - **Safety:** propellers off except in flight; pad voltage via a smoke stopper with the air unit disconnected; antenna on and airflow before power (O4 at most 2.5 min without it), stop the bench session if the overheat protection trips; flight: nobody within 15 m (30 m for 7″ and larger and for an X8) of the takeoff point and the flight path, a 60 s hover then a 2–3 minute circuit; abort (land, disarm) on: smell, overheat, receiver gone, OSD blinking or lost
 
 ### Step 1. Port masks from the source
 Everything in the lab is Python that repeats the firmware logic. The script and the output were captured on the 4.5.x source (branch `4.5-maintenance`, commit `7dcc851`: `version.h` says 4.5.6, but there is no such release; the latest release is 4.5.5, and the `src/` code matches it except for the version number in `version.h`); `isSerialConfigValid()`, the search for the DisplayPort port, `telemetryCheckRxPortShared()` and the `OSD_POS` macros did not change in 2025.12 (only GIMBAL = 1 << 18 was added to the bit table, and MAVLINK to the list of receivers with telemetry on their own port), and the `serial` lines in the scenarios are written with port numbers, as in a 4.5 `diff`. SITL does not help here: it has no OSD and no VTX. The file `hd_osd_calc.py` consists of three blocks: this one, the block of step 3 and the `__main__` at the end of step 3. The first block decomposes a mask and validates a port config. On startup the bit table is checked against `src/main/io/serial.h`.
@@ -436,7 +434,7 @@ Propellers are off in all steps. Flying is needed only in step 6.
 3. **The first link and the OSD.** Link per the system's manual. After boot: `status` shows `OSD: MSP (… x …)`, `get osd_canvas` gives the size from the goggles (HDZero 50×18). On HDZero the blue LED blinked 3 times. The voltage, LQ and mode are visible in the goggles. Arming without propellers checks that the warnings (`ARMING_DISABLED`) are drawn, and that on HDZero/an MSP VTX the power leaves LP.
 4. **Power.** In CE mode set 25 mW. On HDZero check the Video Transmitter tab: type MSP, power from the table.
 5. **Recording.** Record 60 s on the bench. The file opens on a PC, and the OSD (if it is recorded) and the time are visible in it. Note where the recording goes: the air unit or the goggles.
-6. **Flight.** Open area, nobody within 15 m; on any abort sign land and disarm. A 60 s hover, then a circuit of 2–3 minutes. The OSD warnings are visible, and recording started by itself (`Auto Record on Takeoff` on DJI). Latency is measured by the method from `link-digital-video`.
+6. **Flight.** Open area, nobody within 15 m (30 m for 7″ and larger and for an X8) of the takeoff point and the flight path; on any abort sign land and disarm. A 60 s hover, then a circuit of 2–3 minutes. The OSD warnings are visible, and recording started by itself (`Auto Record on Takeoff` on DJI). Latency is measured by the method from `link-digital-video`.
 
 Abort on: a smell, the overheat protection blinking, the receiver disappearing after saving Ports (a sign of a config reset), the OSD blinking or disappearing in flight.
 

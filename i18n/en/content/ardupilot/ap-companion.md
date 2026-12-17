@@ -19,8 +19,6 @@ related:
   - mav-sdk
 next:
   - bf-custom
-source: content/ardupilot/ap-companion.md
-source_hash: bfccb6488c6f
 ---
 
 ## summary

@@ -25,6 +25,8 @@ related:
   - link-edgetx
 next:
   - bf-pid
+source: i18n/en/content/betaflight/bf-rates-rc.md
+source_hash: 51282a0e9df4
 ---
 
 ## summary
