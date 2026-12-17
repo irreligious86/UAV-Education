@@ -109,7 +109,7 @@ Several outputs hang off one hardware timer: a shared counter and a shared perio
 | Camera Trigger / Capture, PPS, RPM | no | yes |
 | `CENTn` (since 1.17) | since 1.18 | yes |
 | Latency | higher: the value goes FMU → IO over UART | lower |
-| If the FMU hangs while armed | after 0.5 s the IO outputs `FAILn` by itself (with `CBRK_FLIGHTTERM` = 0) | no backup: the FMU drives the outputs itself |
+| If the FMU hangs while armed | after 0.5 s the IO outputs `FAILn` by itself (with `CBRK_FLIGHTTERM` = 0; the default 121212 disables this) | no backup: the FMU drives the outputs itself |
 
 Where to connect ESCs on a Pixhawk with two rows of outputs: DShot only to AUX (on the Pixhawk 6X case that is "FMU PWM OUT", MAIN is "I/O PWM OUT"); PWM ESCs can go to MAIN too, but the documentation recommends AUX for its lower latency. Plane servos are often kept on MAIN: the DShot layout does not touch them there, but `CENTn` appeared there only in 1.18.
 
@@ -186,7 +186,7 @@ PX4 has no relay parameters like ArduPilot (`RELAYn_*`, module `ap-outputs`). Ev
 | Landing gear | Landing Gear | the `RC_MAP_GEAR_SW` switch, takeoff and landing automation | up = `MAX`, down = `MIN` |
 | Parachute | Parachute | flight termination | `MIN` in flight, `MAX` on termination |
 
-An on/off logic output comes from PWM: `MIN` and `MAX` are the two states, and a switch or relay with a PWM input sits outside. In a mission, Peripheral outputs are the "Set actuator" item in QGC; PX4 does not wait for the action and goes straight to the next waypoint. Two limitations: when disarmed and without prearm the command is stored, but the output stays at `DIS`; the `payload_deliverer` gripper module is not built into every firmware: in 1.17.0 it is in the fmu-v5x, ARK FMUv6X and SITL builds, but px4/fmu-v6x and fmu-v6c do not have it (you enable it with your own build via `boardconfig`).
+An on/off logic output comes from PWM: `MIN` and `MAX` are the two states, and a switch or relay with a PWM input sits outside. In a mission, Peripheral outputs are the "Set actuator" item in QGC; PX4 does not wait for the action and goes straight to the next waypoint. Two limitations: when disarmed and without prearm the command is stored, but the output stays at `DIS`; the `payload_deliverer` gripper module is not built into every firmware: in 1.17.0 and 1.18.0 it is in the fmu-v5x, ARK FMUv6X and SITL builds, but px4/fmu-v6x and fmu-v6c do not have it (you enable it with your own build via `boardconfig`).
 
 ### Testing without arming: `actuator_test`
 The syntax from the command's source:
@@ -207,7 +207,7 @@ While a test is running the other outputs sit at `DIS`; the servo's trim is adde
 > **Lab card**
 > - **Goal:** lay out motors, servos and a trigger across the fmu-v6x timer groups, calculate servo pulses, derive the `CA_SV_CSn_TRQ_*` signs and decode the `REV` mask
 > - **Equipment and software:** paper or an editor and a calculator; for hardware, a Pixhawk 6X, servos on a separate BEC, DShot ESCs, QGC (Actuators)
-> - **Input data:** `boards/px4/fmu-v6x/src/timer_config.cpp` (v1.17.0); airframe files `3000_generic_wing`, `2100_standard_plane`, `13100_generic_vtol_tiltrotor`; parameter excerpts and servo data in the lab text
+> - **Input data:** `boards/px4/fmu-v6x/src/timer_config.cpp` (v1.18.0); airframe files `3000_generic_wing`, `2100_standard_plane`, `13100_generic_vtol_tiltrotor`; parameter excerpts and servo data in the lab text
 > - **Steps:** 1–4 are paper (output plan, servo pulse, `CA_SV_CSn_TRQ_*` signs, `REV` mask and three errors); moving to hardware, items 1–5 are bench work without props
 > - **Expected result:** the group table and output plan; the four conflicts of the “wrong” plan; servo pulses for every case; a table of ten signs; the outputs of mask 48 and the mask for outputs 2, 3 and 5
 > - **Pass criteria:** three FMU groups 4 + 2 + 2 and CAP1, DShot on two; pulses ±1 µs; all ten signs match the airframe files; the mask gives outputs 5 and 6, the inverse task 22; three errors with rules; on the bench, the planned protocol on each output, surfaces deflect per the rule, no binding, and `DIS` neutral when disarmed; in full in the self-check at the end
@@ -217,7 +217,7 @@ While a test is running the other outputs sit at `DIS`; the servo's trim is adde
 An exercise without hardware or a simulator. You need paper or an editor and a calculator; all answers follow from the theory tables, and you check them against the reference at the end.
 
 ### Step 1. Output plan from `timer_config.cpp`
-The board is px4/fmu-v6x (Pixhawk 6X). Lines 59–77 of `boards/px4/fmu-v6x/src/timer_config.cpp` (v1.17.0; the file did not change in v1.18.0):
+The board is px4/fmu-v6x (Pixhawk 6X). Lines 59–77 of `boards/px4/fmu-v6x/src/timer_config.cpp` (v1.18.0; unchanged since v1.17.0):
 ```
 constexpr io_timers_t io_timers[MAX_IO_TIMERS] = {
 	initIOTimer(Timer::Timer5, DMA{DMA::Index1}),
@@ -274,7 +274,7 @@ Compute it yourself and write it down:
 ### Step 3. Signs of `CA_SV_CSn_TRQ_*`
 Derive the sign of each coefficient from the rule "a positive command moves the trailing edge up (a vertical surface to the right)" and the FRD axes. The reasoning for the left aileron: edge up → the left wing loses lift → the left wing goes down → that is a roll to the left, negative → `TRQ_R` < 0. Fill in the table for: the left and right elevon (roll and pitch), the elevator, the rudder, the left and right half of a V-tail (pitch and yaw). The magnitude is 1/N.
 
-Then compare with the PX4 airframe files (the `ROMFS/px4fmu_common/init.d/airframes/` directory, v1.17.0). `3000_generic_wing`, lines 17–23:
+Then compare with the PX4 airframe files (the `ROMFS/px4fmu_common/init.d/airframes/` directory, v1.18.0). `3000_generic_wing`, lines 15–21:
 ```
 param set-default CA_SV_CS_COUNT 2
 param set-default CA_SV_CS0_TYPE 5
@@ -284,7 +284,7 @@ param set-default CA_SV_CS1_TYPE 6
 param set-default CA_SV_CS1_TRQ_P 0.5
 param set-default CA_SV_CS1_TRQ_R 0.5
 ```
-`2100_standard_plane`, lines 16–24:
+`2100_standard_plane`, lines 15–23:
 ```
 param set-default CA_SV_CS_COUNT 4
 param set-default CA_SV_CS0_TYPE 1
@@ -417,7 +417,7 @@ The hardware criteria from the previous paragraph are not part of this self-chec
 - PX4-Autopilot v1.18.0: src/lib/mixer_module/mixer_module.cpp | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/lib/mixer_module/mixer_module.cpp | primary | A
 - PX4-Autopilot v1.18.0: src/drivers/pwm_out/PWMOut.cpp | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/drivers/pwm_out/PWMOut.cpp | primary | A
 - PX4-Autopilot v1.18.0: boards/px4/fmu-v6x/src/timer_config.cpp | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/boards/px4/fmu-v6x/src/timer_config.cpp | primary | A
-- PX4-Autopilot v1.17.0: src/modules/control_allocator/module.yaml | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/control_allocator/module.yaml | primary | A
+- PX4-Autopilot v1.18.0: src/modules/control_allocator/module.yaml | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/control_allocator/module.yaml | primary | A
 
 ## notes
-The 1.17 documentation lags behind the code in places: the Actuators page says the function list is "correct for v1.15" (no IC Engine or RPM Input) and lists 12 of the 18 surface types, and the "do not use `CA_SV_CSn_TRIM` for PWM servos" note is in the allocator's `module.yaml` but not in the parameter reference. Where they disagree, the v1.17.0 tag source wins.
+The 1.17 documentation lags behind the code in places: the Actuators page says the function list is "correct for v1.15" (no IC Engine or RPM Input) and lists 12 of the 18 surface types, and the "do not use `CA_SV_CSn_TRIM` for PWM servos" note is in the allocator's `module.yaml` but not in the parameter reference. Where they disagree, the v1.18.0 tag source wins.
