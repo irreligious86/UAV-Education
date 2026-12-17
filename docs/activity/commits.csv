@@ -1,4 +1,28 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-16T14:23:57+02:00,853e0a72,infra,,Merge pull request #24 from irreligious86/plans-stage0,0,0,0,0,0,0,0,
+2026-12-16T14:17:20+02:00,5bd65111,fix,foundation,Merge pull request #23 from irreligious86/lab-safety-new-lessons,2,0,2,2,0,0,0,diag-logs inav-blackbox
+2026-12-16T14:10:48+02:00,7c284e5a,fix,,Merge pull request #22 from irreligious86/fix-i18n-extract,0,0,0,0,0,0,0,
+2026-12-16T12:09:18+02:00,79810d6b,fix,,Merge pull request #21 from irreligious86/audit-completion-plan,0,0,0,0,0,0,0,
+2026-12-16T12:02:10+02:00,5de72dfb,infra,,Merge pull request #18 from irreligious86/lang-rule-en-primary,0,0,0,0,0,0,0,
+2026-12-16T11:55:40+02:00,2853e154,new,ardupilot,Merge pull request #20 from irreligious86/ap-quick-prearm,2,1,137,1,0,0,0,ap-quick-calib ap-quick-prearm
+2026-12-16T11:49:13+02:00,eabf84d8,new,ardupilot,Merge pull request #19 from irreligious86/ap-quick-calib,2,1,151,1,0,0,0,ap-quick-calib ap-quick-firmware
+2026-12-16T11:43:04+02:00,1d5a1d93,new,ardupilot,Merge pull request #17 from irreligious86/ap-quick-firmware,1,1,141,0,0,0,0,ap-quick-firmware
+2026-12-16T08:40:41+02:00,acfd2fca,i18n,,Merge pull request #16 from irreligious86/log-quizzes,0,0,0,0,0,0,0,
+2026-12-16T08:40:31+02:00,a5f1c520,new,foundation,Merge pull request #15 from irreligious86/diag-logs,4,1,304,1,0,0,0,ap-logs bf-blackbox diag-logs diag-troubleshooting
+2026-12-16T08:40:22+02:00,9feb7503,new,inav,Merge pull request #14 from irreligious86/inav-blackbox,1,1,311,0,0,0,0,inav-blackbox
+2026-12-16T08:40:12+02:00,8dc6311f,new,px4,Merge pull request #13 from irreligious86/px4-logs,1,1,287,0,0,0,0,px4-logs
+2026-12-16T08:39:56+02:00,eb769c3e,deepen,electronics,Merge pull request #12 from irreligious86/el-protection,1,0,57,5,0,0,0,el-power-design
+2026-12-16T01:00:26+02:00,1f6fa12f,i18n,,Merge pull request #11 from irreligious86/eng-docs-quiz,0,0,0,0,0,0,0,
+2026-12-16T01:00:13+02:00,f7070eee,deepen,companion,Merge pull request #10 from irreligious86/eng-docs-part2,1,0,156,7,0,0,0,eng-docs
+2026-12-16T01:00:01+02:00,4efb8ffb,fix,ardupilot,Merge pull request #9 from irreligious86/xref-review-2,1,0,1,1,0,0,0,ap-safety-fs
+2026-12-16T00:59:48+02:00,ea24e9bc,fix,companion,Merge pull request #8 from irreligious86/xref-review-1,1,0,2,2,0,0,0,per-vision-pipeline
+2026-12-16T00:59:35+02:00,ff9f5f2e,i18n,,Merge pull request #7 from irreligious86/quiz-task-review-2,0,0,0,0,0,0,0,
+2026-12-16T00:59:14+02:00,687801f0,i18n,,Merge pull request #6 from irreligious86/quiz-task-review-1,0,0,0,0,0,0,0,
+2026-12-16T00:59:01+02:00,8a4d1392,infra,,Merge pull request #5 from irreligious86/tasks-uppercase-params,0,0,0,0,0,0,0,
+2026-12-16T00:58:49+02:00,a1a26e3b,infra,,Merge pull request #4 from irreligious86/i18n-search-tags,0,0,0,0,0,0,0,
+2026-12-16T00:58:37+02:00,668674a2,i18n,,Merge pull request #3 from irreligious86/uk-eng-docs,0,0,0,0,0,0,0,
+2026-12-16T00:58:26+02:00,864f7b95,i18n,,Merge pull request #2 from irreligious86/uk-setup-cards,0,0,0,0,0,0,0,
+2026-12-15T21:17:21+00:00,b0c2bb33,infra,,Plan: queue row 1 is slot 64,0,0,0,0,0,0,0,
 2026-12-15T21:16:39+00:00,203541f3,new,companion,"Slot 63: new module eng-docs, part 1 (draft) — wiring schematic, connection table, BOM; template wiring.csv completed",1,1,98,0,0,0,0,eng-docs
 2026-12-15T15:09:57+00:00,f15c0dc5,fix,,"Slot 62: independent check of the worked example — four numbers fixed, ESC rule settled, A-164…A-166 logged",0,0,0,0,0,0,0,
 2026-12-15T09:12:26+00:00,3a270502,i18n,,"Slot 61: capstone worked example part 2 — bench protocols, compliance matrix, project page link",0,0,0,0,0,0,0,
@@ -110,11 +134,11 @@ date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,
 2026-12-10T17:01:44+00:00,dd8fea9c,infra,,"Plan inbox: limit note of 10 Dec, question on the translators' model",0,0,0,0,0,0,0,
 2026-12-10T16:23:40+00:00,eef0e642,i18n,,"Ukrainian betaflight, batch B (5 lessons: arming, failsafe, modes, rates, PID); checked by a fresh reader",0,0,0,0,0,0,0,
 2026-12-10T16:21:13+00:00,06ff7595,i18n,,"Ukrainian betaflight, batch A (5 lessons)",0,0,0,0,0,0,0,
-2026-12-10T16:18:44+00:00,e41eb667,fix,tools,"Ukrainian: rest of electronics, all of tools (10 lessons); data strings complete",2,0,9,1,0,0,0,ctl-signals ops-pilot-training
+2026-12-10T16:18:44+00:00,e41eb667,fix,foundation,"Ukrainian: rest of electronics, all of tools (10 lessons); data strings complete",2,0,9,1,0,0,0,ctl-signals ops-pilot-training
 2026-12-10T15:20:32+00:00,23b14ae5,infra,,Plan rule: steps and helper agents run on this model (Alex),0,0,0,0,0,0,0,
 2026-12-10T15:05:37+00:00,9a2d251f,fix,foundation,ops-maintenance image; hourly cadence back; model rule from Alex,1,0,8,0,0,0,0,ops-maintenance
 2026-12-10T14:48:00+00:00,7e01f2e9,infra,,Record Alex's approval of the 8 renders of 9-10 Dec,0,0,0,0,0,0,0,
-2026-12-10T12:22:41+00:00,bd6ec1d1,fix,electronics,L7 batch 5: Ukrainian electronics (8 lessons); ops-field image,2,0,9,1,0,0,0,el-dronecan ops-field
+2026-12-10T12:22:41+00:00,bd6ec1d1,fix,foundation,L7 batch 5: Ukrainian electronics (8 lessons); ops-field image,2,0,9,1,0,0,0,el-dronecan ops-field
 2026-12-10T09:20:54+00:00,bf85e15e,fix,foundation,L7 batch 4: Ukrainian link complete (7 lessons); ops-weather image,1,0,8,0,0,0,0,ops-weather
 2026-12-10T06:21:49+00:00,2b154fdd,fix,,Register: A-113 fixed in 2f26939,0,0,0,0,0,0,0,
 2026-12-10T06:21:18+00:00,2f269392,fix,foundation,L7 batch 3: Ukrainian foundation complete (23/23); f-components-choice image,2,0,9,1,0,0,0,f-components-choice f-esc-firmware
@@ -267,7 +291,7 @@ date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,
 2026-12-05T22:14:37+00:00,5a47fe60,deepen,foundation,Step headings in 11 more labs; check_labs fails a practice without step headings or the self-check line,21,0,105,85,0,0,0,ap-safety-fs bf-blackbox bf-cli bf-intro bf-pid-reg-in-bf ctl-signals el-emi el-redundancy el-wiring est-alt-sources est-kalman est-sensors f-fc-sensors f-motors-esc f-physics f-power f-safety link-elrs link-vtx nav-resilience rf-antennas
 2026-12-05T22:01:04+00:00,c36a0daa,fix,,Midnight audit 2026-12-05: daily report,0,0,0,0,0,0,0,
 2026-12-05T21:19:09+00:00,986ba605,infra,,"Re-plan: step headings for 11 more labs, then a check rule",0,0,0,0,0,0,0,
-2026-12-05T21:19:09+00:00,9cf15e6f,deepen,ardupilot,"Self-check lines and step headings where labs lacked them (59 edits, RU and EN)",20,0,74,48,0,0,0,ap-ekf ap-intro ap-logs ap-quadplane bf-failsafe bf-filters bf-pid comp-intro el-battery-packs emb-basics f-aero-props f-frame-mech f-mechanics f-power inav-intro inav-ipf inav-missions link-protocols per-tracking tools-overview
+2026-12-05T21:19:09+00:00,9cf15e6f,deepen,foundation,"Self-check lines and step headings where labs lacked them (59 edits, RU and EN)",20,0,74,48,0,0,0,ap-ekf ap-intro ap-logs ap-quadplane bf-failsafe bf-filters bf-pid comp-intro el-battery-packs emb-basics f-aero-props f-frame-mech f-mechanics f-power inav-intro inav-ipf inav-missions link-protocols per-tracking tools-overview
 2026-12-05T20:24:42+00:00,7ff69036,fix,,Register A-090 fixed; re-plan,0,0,0,0,0,0,0,
 2026-12-05T20:24:41+00:00,60b7ea2e,fix,inav,"Lab cards, multi-stage re-check part B (A-090): 75 fixes in 51 lessons",51,0,75,75,0,0,0,ap-notify ap-osd-video ap-outputs bf-cli-automation data-python el-power-design el-redundancy est-attitude est-gnss f-electricity-101 f-frame-mech f-micro-whoop f-power f-safety inav-adjustments inav-cli-backup inav-geozones-landing inav-gps inav-intro inav-led-pinio-beeper inav-mc-tuning inav-mixer-vtol inav-osd-hd inav-sensors-extra inav-setup-scratch inav-setup-wing inav-telemetry-gcs inav-wing link-elrs link-vtx nav-indoor nav-rtk nav-terrain ops-field ops-pilot-training px4-camera-gimbal px4-companion-jetson px4-console-params px4-control px4-hardware-peripherals px4-outputs-servos px4-rc-tuning px4-ros2 px4-safety-return px4-setup-scratch px4-setup-vtol ros2-app-arch ros2-ardupilot ros2-nav ros2-px4 tx-lua-widgets
 2026-12-05T19:22:50+00:00,f7e3f863,infra,,Re-plan: A-090 part B next,0,0,0,0,0,0,0,
