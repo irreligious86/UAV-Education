@@ -43,6 +43,7 @@ from content_pipeline import (  # noqa: E402
     LESSON_RE,
     strip_front_matter,
 )
+import firmware_versions  # noqa: E402
 
 ROOT = _scripts.parent
 CURRICULUM_PATH = ROOT / "data" / "curriculum.json"
@@ -59,6 +60,7 @@ PAGES = {  # titles are translated with _() where used
     "compare": "Сравнение прошивок",
     "resources": "Ресурсы и сообщества",
     "prerequisites": "Входные требования и тест",
+    "firmware": "Версии прошивок курса",
 }
 
 GENERATED_DIRS = ("m", "ref", "pages", "api", "quiz", "cap", "path", "tasks", "projects")
@@ -112,7 +114,7 @@ def module_source(m: dict) -> str:
 
 def module_firmware(m: dict) -> str:
     """The firmware/version tag of a module page: the translated module's own `firmware:` front matter when it has
-    one (the manifest value is source-language text), else the manifest's."""
+    one, else the source module's front matter (the manifest copy can lag behind it), else the manifest's."""
     art = m.get("articleMeta") or {}
     if i18n.lang() != i18n.SOURCE and art.get("sourceFile"):
         t = i18n.translated_path(ROOT / art["sourceFile"])
@@ -120,7 +122,39 @@ def module_firmware(m: dict) -> str:
             fw = re.search(r"^firmware:\s*(.+?)\s*$", parse_front_matter(t.read_text(encoding="utf-8")) or "", flags=re.M)
             if fw:
                 return fw.group(1).strip("\"'")
-    return str(art.get("firmware") or "")
+    return firmware_versions.stamp(art, ROOT)
+
+
+FIRMWARE_TARGETS = firmware_versions.load_table()
+
+
+def firmware_badges(art: dict, base: str) -> list[str]:
+    """One badge per firmware of data/firmware-versions.json that the lesson is pinned to, with its state against
+    the course's line. The state is read from the source-language stamp, so every language shows the same."""
+    by_id = {t["id"]: t for t in FIRMWARE_TARGETS}
+    out = []
+    for e in firmware_versions.parse(firmware_versions.stamp(art, ROOT), FIRMWARE_TARGETS):
+        if e["state"] == "unpinned":
+            continue
+        t = by_id[e["target"]]
+        label = f'{t["name"]} {e["pinned"]}{"+" if e.get("plus") else ""}'
+        href = f'{base}pages/firmware.html#fw-{esc(t["id"])}'
+        if e["state"] == "current":
+            title = _("Сверено с версией курса {v}", v=t["line"])
+            out.append(f'<a class="gc-tag fw-badge" data-state="ok" data-fw-state="current" href="{href}" title="{esc(title)}">{esc(label)} ✓</a>')
+        elif e["state"] == "range":
+            title = _("Урок написан для {p} и новее; версия курса {v} входит в этот диапазон, но с ней урок отдельно не сверялся", p=e["pinned"], v=t["line"])
+            out.append(f'<a class="gc-tag fw-badge" data-state="info" data-fw-state="range" href="{href}" title="{esc(title)}">'
+                       f'{esc(label)} · {esc(_("курс {v}", v=t["line"]))}</a>')
+        elif e["state"] == "older":
+            title = (_("Урок сверен с версией {p}, версия курса — {v}; отличия отмечены в тексте", p=e["pinned"], v=t["line"])
+                     if e["notes_current"] else _("Урок сверен с версией {p}, версия курса — {v}", p=e["pinned"], v=t["line"]))
+            out.append(f'<a class="gc-tag fw-badge" data-state="caution" data-fw-state="older" href="{href}" title="{esc(title)}">'
+                       f'{esc(label)} · {esc(_("курс {v}", v=t["line"]))}</a>')
+        else:
+            title = _("Урок сверен с версией {p}, она новее версии курса {v}", p=e["pinned"], v=t["line"])
+            out.append(f'<a class="gc-tag fw-badge" data-state="info" data-fw-state="newer" href="{href}" title="{esc(title)}">{esc(label)}</a>')
+    return out
 
 
 def translation_notice(m: dict) -> str:
@@ -709,20 +743,67 @@ def module_hero(m: dict, base: str) -> str:
             f' aria-label="{_("Об изображении")}"></summary>'
             f'<span>{esc(v.get("caption", ""))} · {credit}</span></details></figcaption></figure>')
 
+_TOPIC_LINKS: dict = {}
+
+
+def topic_links(model: dict) -> dict:
+    """Authored links between lessons, from the source front matter: {id: {"related": [...], "next": [...],
+    "back": [...]}}. "back" are the lessons that list this one in their related or next but are not listed here,
+    fewest inbound links first, so a lesson nobody else points to is shown before well-linked ones (plan slot 90:
+    every lesson gets an inbound link; scripts/check_navigation.py checks the built pages). The model is built from
+    the Russian source front matter only, so the English and Ukrainian pages show the same links in the same order."""
+    key = id(model)
+    if key in _TOPIC_LINKS:
+        return _TOPIC_LINKS[key]
+    mods = model["modules"]
+    out: dict = {}
+    for i, m in mods.items():
+        art = m.get("articleMeta")
+        fm = parse_front_matter((ROOT / art["sourceFile"]).read_text(encoding="utf-8")) if art else None
+        nxt = list(dict.fromkeys(x for x in yaml_id_list(fm, "next") if x in mods and x != i))
+        rel = list(dict.fromkeys(x for x in yaml_id_list(fm, "related") if x in mods and x != i and x not in nxt))
+        out[i] = {"related": rel, "next": nxt, "back": []}
+    inbound = {i: 0 for i in mods}
+    for i, v in out.items():
+        for t in set(v["related"] + v["next"] + [p for p in mods[i].get("prerequisites", []) if p in mods and p != i]):
+            inbound[t] += 1
+    for i, v in out.items():
+        for t in v["related"] + v["next"]:
+            if i not in out[t]["related"] and i not in out[t]["next"] and i not in out[t]["back"]:
+                out[t]["back"].append(i)
+    for v in out.values():
+        v["back"].sort(key=lambda x: (inbound[x], x))
+    _TOPIC_LINKS[key] = out
+    return out
+
+
+BACKLINKS_SHOWN = 8
+
+
 def render_related(m: dict, model: dict) -> str:
-    art = m.get("articleMeta")
-    if not art:
+    if not m.get("articleMeta"):
         return ""
-    fm = parse_front_matter((ROOT / art["sourceFile"]).read_text(encoding="utf-8"))
-    ids = [i for i in yaml_id_list(fm, "related") if i in model["modules"] and i != m["id"]]
-    if not ids:
-        return ""
-    links = "".join(
-        f'<a class="gc-card" href="{esc(i)}.html"><strong>{esc(model["modules"][i]["title"])}</strong>'
-        f'<div class="gc-card__meta">{level_tag(model["modules"][i]["level"])}{status_tag(model["modules"][i]["status"])}</div></a>'
-        for i in ids
-    )
-    return f'<section class="related" aria-label="{_("Смежные модули")}"><p class="gc-label gc-muted">{_("Смежные модули")}</p><div class="gc-grid ref-grid">{links}</div></section>'
+    t = topic_links(model).get(m["id"], {"related": [], "next": [], "back": []})
+    mods = model["modules"]
+    card = lambda i: (f'<a class="gc-card" href="{esc(i)}.html"><strong>{esc(mods[i]["title"])}</strong>'
+                      f'<div class="gc-card__meta">{level_tag(mods[i]["level"])}{status_tag(mods[i]["status"])}</div></a>')
+    parts = []
+    if t["next"]:
+        parts.append(f'<section class="related related--next" aria-label="{_("Дальше по теме")}"><p class="gc-label gc-muted">{_("Дальше по теме")}</p>'
+                     f'<div class="gc-grid ref-grid">{"".join(card(i) for i in t["next"])}</div></section>')
+    if t["related"] or t["back"]:
+        inner = f'<div class="gc-grid ref-grid">{"".join(card(i) for i in t["related"])}</div>' if t["related"] else ""
+        if t["back"]:
+            shown = t["back"][:BACKLINKS_SHOWN]
+            more = len(t["back"]) - len(shown)
+            link = lambda i: f'<a href="{esc(i)}.html">{esc(mods[i]["title"])}</a>'
+            inner += f'<p class="gc-muted related__back">{_("Ссылаются на этот урок:")} {", ".join(link(i) for i in shown)}</p>'
+            if more > 0:
+                rest = ", ".join(link(i) for i in t["back"][BACKLINKS_SHOWN:])
+                inner += (f'<details class="related__more"><summary class="gc-muted">{_("и ещё {n}", n=more)}</summary>'
+                          f'<p class="gc-muted related__back">{rest}</p></details>')
+        parts.append(f'<section class="related" aria-label="{_("Смежные модули")}"><p class="gc-label gc-muted">{_("Смежные модули")}</p>{inner}</section>')
+    return "".join(parts)
 
 
 SITL_MARKS = re.compile(r"SITL|sim_vehicle|make px4_sitl|gz sim|jmavsim")
@@ -849,6 +930,7 @@ def render_module(m: dict, model: dict) -> str:
         tags.append(f'<span class="gc-tag">{_("учёба {t}", t=hours_text(m["hours"]))}</span>')
     firmware = module_firmware(m)
     if firmware:
+        tags.extend(firmware_badges(art, base))
         tags.append(f'<span class="gc-tag">{esc(firmware)}</span>')
     if planned:
         tags.append(status_tag("planned"))
@@ -1272,6 +1354,50 @@ def render_formulas(model: dict) -> str:
     <div class="home-toc">{"".join(toc)}</div>
     <div class="fails">{"".join(sections)}</div>"""
     return layout(title=_("Формулы и команды"), base=base, body=body, active="ref")
+
+
+def render_firmware(model: dict) -> str:
+    """Central versions table: the line the course targets per firmware and which lessons are pinned elsewhere."""
+    base = "../"
+    states = firmware_versions.lesson_states(targets=FIRMWARE_TARGETS)
+    rows, sections = [], []
+    for t in FIRMWARE_TARGETS:
+        lessons = {s: [] for s in firmware_versions.STATES}
+        for mid, entries in states.items():
+            for e in entries:
+                if e["target"] == t["id"] and mid in model["modules"]:
+                    lessons[e["state"]].append((model["modules"][mid], e))
+        tid = esc(t["id"])
+        rows.append(
+            f'<tr id="fw-{tid}"><td><a href="#fw-{tid}-lessons"><strong>{esc(t["name"])}</strong></a></td><td>{esc(t["line"])}</td>'
+            f'<td>{esc(t["release"])}</td><td>{esc(t.get("previous") or "—")}</td><td>{esc(t["decided"])}</td>'
+            f'<td>{len(lessons["current"])}</td><td>{len(lessons["range"])}</td><td>{len(lessons["older"]) + len(lessons["newer"])}</td></tr>'
+        )
+        def links(items):
+            return "".join(
+                f'<li><a href="{base}m/{esc(m["id"])}.html">{esc(m["title"])}</a> <span class="gc-muted">{esc(t["name"])} {esc(e["pinned"])}{"+" if e.get("plus") else ""}'
+                + (f' · {_("отличия версии курса отмечены в тексте")}' if e.get("notes_current") else "") + "</span></li>"
+                for m, e in sorted(items, key=lambda x: x[0]["title"]))
+        other = lessons["older"] + lessons["newer"]
+        current = "".join(
+            f'<a class="gc-tag" href="{base}m/{esc(m["id"])}.html">{esc(m["title"])}</a>'
+            for m, _e in sorted(lessons["current"], key=lambda x: x[0]["title"]))
+        sections.append(
+            f'<h2 id="fw-{tid}-lessons">{esc(t["name"])} {esc(t["line"])}</h2>'
+            + (f'<p>{_("Сверены с другой версией:")}</p><ul>{links(other)}</ul>' if other else
+               f'<p class="gc-muted">{_("Все уроки с версией сверены с версией курса.")}</p>' if not lessons["range"] else "")
+            + (f'<p>{_("Написаны для диапазона версий, с версией курса отдельно не сверены:")}</p><ul>{links(lessons["range"])}</ul>' if lessons["range"] else "")
+            + (f'<details><summary>{_("Сверены с версией курса: {n}", n=len(lessons["current"]))}</summary><div class="home-toc">{current}</div></details>' if current else "")
+        )
+    body = f"""    <p class="gc-breadcrumb"><a href="../ref/index.html">{_("Справочник")}</a><span>{_("Версии прошивок курса")}</span></p>
+    <h1 class="gc-display">{_("Версии прошивок курса")}</h1>
+    <p class="gc-muted">{_("Курс пишется под текущие стабильные выпуски. Поле «прошивка» каждого урока называет версию, с которой урок сверен; значок на странице урока сравнивает её с этой таблицей. Где надёжные сведения есть только для старой версии, урок помечен ею. Штамп вида «4.5+» значит, что урок написан для этой версии и новее, но с версией курса отдельно не сверялся. Переименования показываются для одной-двух предыдущих версий; где предыдущая версия не указана, курс её не выбирал. Источник — <code>data/firmware-versions.json</code>.")}</p>
+    <div class="md-table-wrap"><table class="md-table"><thead><tr><th>{_("Прошивка")}</th><th>{_("Версия курса")}</th><th>{_("Сверено с выпуском")}</th>
+    <th>{_("Предыдущая версия")}</th><th>{_("Решение от")}</th><th>{_("Уроков с версией курса")}</th><th>{_("Уроков с диапазоном «+»")}</th><th>{_("Уроков с другой версией")}</th></tr></thead>
+    <tbody>{"".join(rows)}</tbody></table></div>
+    <p class="gc-muted">{_('Сравнение возможностей прошивок — на странице <a href="compare.html">«Сравнение прошивок»</a>.')}</p>
+    {"".join(sections)}"""
+    return layout(title=_("Версии прошивок курса"), base=base, body=body, active="ref")
 
 
 def render_glossary(model: dict) -> str:
@@ -2127,6 +2253,8 @@ def build_language(code: str) -> dict:
             write(out / "pages" / "formulas.html", render_formulas(model))
         elif name == "glossary":
             write(out / "pages" / "glossary.html", render_glossary(model))
+        elif name == "firmware":
+            write(out / "pages" / "firmware.html", render_firmware(model))
         else:
             write(out / "pages" / f"{name}.html", render_page(name, title))
     if QUIZ_SRC.is_dir():
