@@ -245,15 +245,15 @@ off in settings.
 ## 2.1 Sync with the existing backend
 
 All new practice state rides in the one `progress` row a signed-in student already has, under new keys of
-`progress.data`, exactly the way `blocks` (practice control tests, migration `0011`) and `evidence` (migration
-`0010`) were added. No new table, no new endpoint, no new access rule: the row's existing row level security
+`progress.data`, exactly the way `evidence` (migration `0010`), `blocks` (practice control tests, `0011`) and
+`quals` (`0013`, the current `progress_shape` check) were added. No new table, no new endpoint, no new access rule: the row's existing row level security
 (the student and the administration, `docs/MULTIUSER-PLAN.md` §3) covers the new keys.
 
 | Key in `progress.data` | Idea | Entry | Merge rule in `assets/account.js` `merge()` |
 |---|---|---|---|
 | `review` | 1 | `"<moduleId>:<index>": {box, due, fp, ts}` | per entry, the later `ts` wins; if the two `fp` differ, keep the one matching the current bank, else drop |
 | `drills` | 2 | `"<drillId>": {solved: true, ts}` | union (solved stays solved), like `tasks` |
-| `practice` | 3, 4, 6 | `"<kind>:<id>": {best, attempts, ts}` | per entry, best result and the sum of attempts, like `blocks` |
+| `practice` | 3, 4, 6 | `"<kind>:<id>": {best, attempts, ts}` | per entry, best result and the larger `attempts`, like `blocks` and `quiz` (`Math.max`: a sum would count the same attempts again on every login, because the merged result is pushed back) |
 | `evidence` (existing) | 5 | `"<module>:lab:<i>": {src: "exercise", ex, h, ch, ts}` | section 2.2: grader > record > exercise for the same criterion, then the later `ts` |
 
 Ideas 7 and 9 need nothing new: the formula sheet keeps no state, and explain-your-mistake writes ordinary notes,
@@ -263,18 +263,29 @@ What each step needs, all of it code in the repo and none of it a change on the 
 
 1. **Browser store.** `assets/progress-store.js` reads and writes the new keys; `getReview`/`setReview` and
    siblings. Guests and offline use stop here.
-2. **Merge.** `assets/account.js`: `norm*` and `merge()` learn the new keys with the rules above, unit-tested in
-   `tests/js/merge.test.js` (two devices, one offline for a week, both answering the same questions).
-3. **Database shape.** One migration, `00NN_progress_practice.sql`, extends the `progress_shape` check with the
-   new keys and adds `"exercise"` to the allowed evidence sources (today the check accepts only `record` and
-   `grader`, so without it a synced exercise entry would be refused). Tests in `supabase/tests/`, run by the
-   `database-access-rules` CI job.
+2. **Merge.** `assets/account.js`: `norm*` and `merge()` learn the new keys with the rules above, and
+   `normEntry()` accepts `src: "exercise"`; `pickEvidence()` becomes three-level (grader > record > exercise, then
+   the later `ts`). Unit-tested in `tests/js/merge.test.js` (two devices, one offline for a week, both answering
+   the same questions; merging twice gives the same result). **Steps 1 and 2 ship in one change.** Today `norm()`
+   and `merge()` return only the fixed keys, `normEntry()` drops evidence whose `src` is not `record` or `grader`,
+   and `syncDown()` writes the merged result back to the browser (`writeLocal`). A browser store that writes the
+   new keys without the new merge would lose review, drills, practice and exercise evidence on the student's next
+   sign-in.
+3. **Database shape.** One migration, `00NN_progress_practice.sql`, replaces the `progress_shape` check as it
+   stands after `0013_progress_quals.sql`. That check has no list of allowed keys, so `review`, `drills` and
+   `practice` would already pass; what it refuses is evidence with any `src` other than `record` or `grader`. The
+   migration adds `"exercise"` to that list and type checks for the three new keys (each an object of objects),
+   in the style of the `blocks` and `quals` lines. Tests in `supabase/tests/`, run by the `database-access-rules`
+   CI job.
 4. **Size.** The row is capped at 512 KB (migration `0010`). A full review schedule is about 1587 entries of ~60
    bytes, under 100 KB, so the cap holds; the migration notes the estimate. If the cap gets close, review entries
    in box 5 that are not due within 60 days are the first to be trimmed on the client.
-5. **Rollout.** Alex applies the migration on the VPS (as with every migration so far, `docs/DEPLOY-VPS.md`)
-   **before** the site version that writes the new keys goes live; until then the client keeps them local only,
-   so an old database never refuses a whole progress document.
+5. **Rollout.** Alex applies the migration on the VPS (as with every migration so far, `docs/DEPLOY-VPS.md`).
+   The client is safe in either order: `merge()` keeps every new key in the browser, but the document it pushes
+   leaves out evidence with `src: "exercise"` until the site config says the migration is in (a flag beside
+   `enabled` in `assets/backend-config.js`, set by Alex after he applies it). Only that evidence needs holding back,
+   because it is the only part the current check refuses, and a refused upsert would drop the whole document's
+   sync. The other new keys can be pushed from day one.
 
 Grades stay self-reported (`docs/MULTIUSER-PLAN.md` §6): synced practice is the student's own record, not an
 exam result, and log-exercise evidence counts the same way a typed record does today.
@@ -361,9 +372,11 @@ reviewer pass, merge on Alex's word.
    practice only.** Review, drills, widget challenges, scenarios, ordering and log exercises never change the
    module score or the meaning of "earned"; `grading.js` stays as it is.
 2. ~~May log exercises (idea 5) count as lab evidence?~~ **Alex, 17 December: they count, and the rule must be
-   worked out so it is rational and correct.** The rule is section 2.2; **Alex approved it on 17 December.** The kind pass over the 644 criteria is not
-   scheduled until he says so. This is the one
-   exception to answer 1: log exercises can move the lab part of the score, practice elsewhere cannot.
+   worked out so it is rational and correct.** The rule is section 2.2; **Alex approved it on 17 December.** The
+   kind pass over the 644 criteria is not scheduled until he says so. This does not break answer 1: an exercise
+   writes only an evidence entry (`src: "exercise"`), never a tick in `checks`. The module score in `grading.js`
+   counts ticks, so it does not move; what moves is the lab's evidence level (performed and verified) for the
+   `skill` criteria it covers, through `evidenceOf()`.
 3. ~~Review schedules: browser and export only, or sync later?~~ **Decided (Alex, 17 December): plan for sync.**
    Signed-in students sync the schedule through the existing progress document; guests keep it in the browser
    and the export file. How: section 2.1.
