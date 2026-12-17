@@ -205,7 +205,8 @@ def assign_heading_ids(page: str, source: list[tuple[str, str]] | None = None,
 # Interactive widgets: a line "{{widget:name}}" in Markdown becomes <uav-name></uav-name>.
 # Registered names only, so a typo fails validation instead of rendering a dead tag.
 WIDGETS = {"pid-sim", "filter-response", "elrs-calc", "tw-calc", "wire-drop", "link-latency", "attitude-3d",
-           "kalman-1d", "link-margin", "gsd-calc", "rpm-harmonics", "antenna-pol"}
+           "kalman-1d", "link-margin", "gsd-calc", "rpm-harmonics", "antenna-pol",
+           "rf-harmonics", "vswr-calc"}
 WIDGET_RE = re.compile(r"^\{\{widget:([a-z0-9-]+)\}\}$")
 
 # Diagrams: a line "{{diagram:id|Caption}}" inlines assets/diagrams/<id>.svg inside a <figure>.

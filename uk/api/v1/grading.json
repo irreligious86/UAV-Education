@@ -416,6 +416,12 @@
       "lab": 3
     },
     {
+      "id": "rf-link-quality",
+      "quiz": true,
+      "tasks": 0,
+      "lab": 3
+    },
+    {
       "id": "el-peripherals",
       "quiz": true,
       "tasks": 3,
