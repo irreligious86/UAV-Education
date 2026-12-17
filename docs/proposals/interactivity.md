@@ -27,7 +27,8 @@ Interaction is not starting from zero, so the ideas build on these pieces instea
 The gap is the same in most rows: the student **reads or sets**, the platform rarely **asks back, waits for a
 prediction, or brings material back later**. The ideas aim at that gap.
 
-Open platform PRs checked so the ideas do not duplicate them: #25 (firmware badges), #26 (guest issue link), #27
+Platform PRs of plan slots 88–92 checked so the ideas do not duplicate them (#25 is merged, the others are being
+merged on Alex's word of 17 December): #25 (firmware badges), #26 (guest issue link), #27
 (topic navigation and backlinks), #28 (progress backup reminder and round-trip test), #30 (status badges only when
 earned). Ideas 1, 2, 3 and 8 store new keys, so they depend on #28's round-trip test covering them; idea 8 builds on
 #30. Plan slots 85–86 (dependency map) are not repeated here.
@@ -67,11 +68,13 @@ EKF3). The material already exists: 1587 questions per language.
 **How it fits.** Pure functions in a new `assets/review.js` (scheduler, picker) unit-tested like
 `control-test.js`; a page `pages/review.html` built by `build_site.py`. Questions are addressed as
 `moduleId:index`, the same key the control tests use. Two new ProgressStore methods, `getReview()` and
-`setReview(key, state)`, stored under the existing progress key so export and import carry them. Offline: the
+`setReview(key, state)` (listed as proposed in the ProgressStore contract of `ARCHITECTURE.md`, so a future
+`ApiProgressStore` implements them too), stored under the existing progress key so export and import carry them. Offline: the
 banks are already precached by `sw.js`. Languages: the schedule is language-independent because the key is the
 question position, and D3c keeps RU and UK banks structure-checked against English, so position `i` is the same
 question in all three. To survive bank edits, each review entry stores a short fingerprint of the English
-question; `grading.json` (already precached) publishes the per-bank fingerprints, and an entry whose fingerprint no
+question; the build would publish the per-bank fingerprints in `grading.json` (already precached; the field does
+not exist yet and is part of this proposal), and an entry whose fingerprint no
 longer matches is reset to box 1 instead of serving a different question under an old schedule. Review results
 do **not** change the module score (`grading.js` stays as it is).
 
