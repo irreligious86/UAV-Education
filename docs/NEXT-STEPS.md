@@ -56,6 +56,7 @@ scheduled step never merges or pushes these branches to `main` itself.
 | # | Step | From | Why now |
 |---|---|---|---|
 | 1 | After D3c is on `main`: slots 68, 69, 72 from branch `el-bench-power-68-69-72` (d2c1099) — rebase, restamp hashes the new way, CI, PR, independent review | old rows 3–6 | written and checked on 16 Dec, held for D3c |
+| 1a | `px4-logs` task bank in en/ru/uk (the logs block P9 left it out; reviewer's note on #24) | review 16 Dec | the other two log lessons have one; needs no held branch |
 | 2 | After D3c: slots 73–74 from `slot-73-74-sitl-bench` (e33e8ad), same way; the SITL run waits for Alex's yes | audit §3.1 | same |
 | 3 | After D3c: slots 75–77 from `reliability-75-77` (56ad91f), same way | audit §3.1 | same |
 | 4 | After D3c: slots 78–81 from `nav-accuracy-78-81` (c73fcd2), same way | audit §3.1 | same |
