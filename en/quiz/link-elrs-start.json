@@ -14,7 +14,7 @@
    "explain": "4.x links only with 4.x. The first digit must match; no binding method fixes a version mismatch."
   },
   {
-   "q": "Which three settings must match for a module and a receiver to link?",
+   "q": "Which three settings must match for a module and a receiver to form a link that is also legal?",
    "options": [
     "Packet rate, telemetry ratio and power",
     "Major version, binding phrase and regulatory domain",
@@ -22,7 +22,7 @@
     "Configurator version, Lua version and EdgeTX version"
    ],
    "answer": 1,
-   "explain": "Same major version, same phrase, same domain. When one differs, the other two do not help."
+   "explain": "Version and phrase decide whether they link at all; the domain decides whether the link is legal. `ISM_2400` against `EU_CE_2400` may link, but the ISM side skips LBT and the 100 mW limit."
   },
   {
    "q": "How is the current ExpressLRS Lua package installed on an EdgeTX radio?",
@@ -55,7 +55,7 @@
     "Dynamic Power is turned off on the module"
    ],
    "answer": 1,
-   "explain": "A solid LED means the radio link is up. Check the crossover, Serial RX on the right UART, CRSF, and inversion and half duplex off."
+   "explain": "A solid LED usually means the radio link is up; it can also mean bootloader mode, often from a pull-down on the flight controller's RX pad (unplug RX and TX: a slow blink confirms it). Check the crossover, Serial RX on the right UART, CRSF, and inversion and half duplex off."
   },
   {
    "q": "The receiver LED does a triple blink, then a pause. What does it mean?",

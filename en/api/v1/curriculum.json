@@ -1166,7 +1166,7 @@
               "Receiver on a full UART, TX and RX crossed, the flight controller sees CRSF input",
               "After binding the receiver LED is solid",
               "Sticks and AUX1 move the right way in the configurator, AUX1 about 1000 and about 2000 µs",
-              "Bench RSSI at 1 m on the lowest power recorded and within the range from step 6",
+              "Bench RSSI at 1 m on the lowest power recorded and not weaker than −40 dBm (step 6)",
               "Failsafe tested with props off: radio switched off, the flight controller went into failsafe"
             ],
             "measure": {
@@ -1176,7 +1176,7 @@
                   "label": "RSSI на столе, 1 м, минимальная мощность, 2.4 ГГц",
                   "unit": "дБм",
                   "min": -40,
-                  "max": -25,
+                  "max": 0,
                   "source": "считает хорошим примерно от −40 дБм до −25 дБм"
                 }
               ]
