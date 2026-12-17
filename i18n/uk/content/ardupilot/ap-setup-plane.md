@@ -29,7 +29,7 @@ related:
 next:
   - ap-plane-tuning
 source: i18n/en/content/ardupilot/ap-setup-plane.md
-source_hash: cd69328b9eab
+source_hash: 1e14e63171a3
 ---
 
 ## summary
@@ -46,7 +46,7 @@ source_hash: cd69328b9eab
 
 {{lesson:ap-ahrs-choice|Як літак оцінює вітер і повітряну швидкість, коли ArduPlane відкочується на DCM і чому без датчика швидкості похибка позиції без GPS зростає в рази.}}
 
-Версія: ArduPlane 4.7, звірено з вихідним кодом 4.7.2 (`ArduPlane/version.h`: «ArduPlane V4.7.2»). Відмінності 4.7 від 4.6.3 у цій темі: видалено `FS_SHORT_TIMEOUT`; `ARMING_SKIPCHK` замість `ARMING_CHECK` (зміст обернений, таблиця в `ap-intro`); новий режим AUTOLAND (номер 26) і значення «AUTOLAND» у діях failsafe; новий `TKOFF_THR_IDLE`. Імена швидкостей і кутів у явних одиницях з'явилися раніше, у 4.5 — старі імена нижче подано один раз, бо ними повні старі посібники і чужі файли параметрів.
+Версія: ArduPlane 4.7, звірено з вихідним кодом 4.7.3 (`ArduPlane/version.h`: «ArduPlane V4.7.3»). Відмінності 4.7 від 4.6.3 у цій темі: видалено `FS_SHORT_TIMEOUT`; `ARMING_SKIPCHK` замість `ARMING_CHECK` (зміст обернений, таблиця в `ap-intro`); новий режим AUTOLAND (номер 26) і значення «AUTOLAND» у діях failsafe; новий `TKOFF_THR_IDLE`. Імена швидкостей і кутів у явних одиницях з'явилися раніше, у 4.5 — старі імена нижче подано один раз, бо ними повні старі посібники і чужі файли параметрів.
 
 Яку прошивку брати для першого крила: INAV простіший і живе на дешевих польотних контролерах для FPV (`inav-setup-wing`); ArduPlane — коли потрібні місії, докладні логи, датчик повітряної швидкості, QuadPlane. Перший апарат в обох випадках — пінопластове літаюче крило 900–1100 мм або високоплан зі штовхальним гвинтом: вони пробачають грубу посадку.
 
@@ -256,7 +256,7 @@ V_s — швидкість звалювання, розрахунок в `aero-w
 - `RTL_AUTOLAND` (типово 0): 1 — долетіти до дому і піти на посадкову послідовність місії від `DO_LAND_START`; 2 — одразу на неї; 3 — використовувати `DO_LAND_START` лише для відходу на друге коло; 4 — через `DO_RETURN_PATH_START`. При 0 і `DO_LAND_START` у місії арм заборонено.
 - Точки збору (rally): RTL іде до найближчої точки в межах `RALLY_LIMIT_KM` (типово 5 км) на її висоті; дім у порівняння не включається, поки `RALLY_INCL_HOME = 0`. `RTL_CLIMB_MIN` (типово 0) — спочатку набрати стільки метрів із креном не більше `LEVEL_ROLL_LIMIT`.
 - RTL у літака — це коло над домом: без `RTL_AUTOLAND` або AUTOLAND він кружлятиме, поки не сяде АКБ.
-- Геозона: `FENCE_ENABLE` (0), `FENCE_TYPE` (у Plane типово 4 — лише полігони; біт 0 — стеля `FENCE_ALT_MAX`, біт 1 — коло `FENCE_RADIUS`, біт 3 — нижня межа `FENCE_ALT_MIN`), `FENCE_ACTION` (0 — повідомити, 1 — RTL, 6 — Guided, 7 — Guided з ручним газом, 8 — AUTOLAND або RTL), `FENCE_AUTOENABLE` (0 — вимк.; 3 — вмикати при армі; 1 — після автозльоту і 2 ще працюють, але 4.7.2 раз на хвилину пише «FENCE_AUTOENABLE is 1, will be removed in 4.7, use 3» — бери 3), `FENCE_RET_RALLY`. Імена і дії failsafe Plane зібрано в цьому розділі («Failsafe крила»); `ap-safety-fs` — парний модуль для Copter: метод FMEA і карта failsafe ArduCopter, літакових параметрів у ньому немає.
+- Геозона: `FENCE_ENABLE` (0), `FENCE_TYPE` (у Plane типово 4 — лише полігони; біт 0 — стеля `FENCE_ALT_MAX`, біт 1 — коло `FENCE_RADIUS`, біт 3 — нижня межа `FENCE_ALT_MIN`), `FENCE_ACTION` (0 — повідомити, 1 — RTL, 6 — Guided, 7 — Guided з ручним газом, 8 — AUTOLAND або RTL), `FENCE_AUTOENABLE` (0 — вимк.; 3 — вмикати при армі; 1 — після автозльоту і 2 ще працюють, але 4.7.3 раз на хвилину пише «FENCE_AUTOENABLE is 1, will be removed in 4.7, use 3» — бери 3), `FENCE_RET_RALLY`. Імена і дії failsafe Plane зібрано в цьому розділі («Failsafe крила»); `ap-safety-fs` — парний модуль для Copter: метод FMEA і карта failsafe ArduCopter, літакових параметрів у ньому немає.
 
 ### Арм і передпольотні перевірки
 - `ARMING_REQUIRE` (типово 1): 0 — арм не потрібен, мотор готовий одразу після ввімкнення; 1 — до арму на вихід газу йде мінімум; 2 — до арму імпульсів немає.
@@ -266,7 +266,7 @@ V_s — швидкість звалювання, розрахунок в `aero-w
 Перевірки, яких немає в коптера: «ROLL_LIMIT_DEG too small», «PTCH_LIM_MAX_DEG too small», «PTCH_LIM_MIN_DEG too large» (менше 3° за модулем), «AIRSPEED_MIN too low» (менше 5), «Waiting for RC» (при `THR_FAILSAFE = 1` приймач ще жодного разу не був видимий), «Airspeed: 1 need pre-flight calibration» і «not healthy» (лише при `ARSPD_USE` > 0), «DO_LAND_START set and RTL_AUTOLAND disabled», «In landing sequence».
 
 ### Зліт
-Режим TAKEOFF: повний газ, набір із тангажем `TKOFF_LVL_PITCH`, крен обмежено `LEVEL_ROLL_LIMIT` (5°) до висоти `TKOFF_LVL_ALT`, потім політ до точки на відстані `TKOFF_DIST` за курсом зльоту і коло на `TKOFF_ALT`. Усі параметри є в 4.7.2:
+Режим TAKEOFF: повний газ, набір із тангажем `TKOFF_LVL_PITCH`, крен обмежено `LEVEL_ROLL_LIMIT` (5°) до висоти `TKOFF_LVL_ALT`, потім політ до точки на відстані `TKOFF_DIST` за курсом зльоту і коло на `TKOFF_ALT`. Усі параметри є в 4.7.3:
 
 | Параметр | Типово | Зміст |
 |---|---|---|
@@ -317,7 +317,7 @@ V_s — швидкість звалювання, розрахунок в `aero-w
 ## practice
 > **Паспорт лабораторної**
 > - **Мета:** розрахувати імпульси поверхонь трьох літаків, знайти неправильні реверси, побудувати хронологію фейлсейфа, відкалібрувати датчик швидкості і межі крену, знайти три помилки у файлі, потім налаштувати літак на залізі
-> - **Обладнання та ПЗ:** розрахунок без польотного контролера і симулятора (арифметика прошивки 4.7.2); для заліза — літак, серви від окремого BEC, пульт, датчик швидкості, SITL (`sim_vehicle.py -v ArduPlane`) для фейлсейфа
+> - **Обладнання та ПЗ:** розрахунок без польотного контролера і симулятора (арифметика прошивки 4.7.3); для заліза — літак, серви від окремого BEC, пульт, датчик швидкості, SITL (`sim_vehicle.py -v ArduPlane`) для фейлсейфа
 > - **Вихідні дані:** навчальні файли літаків A, B, C і D; параметри фейлсейфа кроку 3; крило 2 кг, 0.4 м², V_s = 8.5 м/с; навчальний файл кроку 5
 > - **Кроки:** 1–5 — розрахунок на папері (імпульси, реверси, фейлсейф, швидкість і крен, три помилки); перехід на залізо: 1–7 — стіл без пропелера (фейлсейф спочатку в SITL), 8 — поле, 9 — розбір після польоту
 > - **Очікуваний результат:** шістнадцять імпульсів із напрямками; правильні реверси; моменти подій фейлсейфа; Δp, `ARSPD_RATIO`, крени, радіус; три рядки з помилками
@@ -325,7 +325,7 @@ V_s — швидкість звалювання, розрахунок в `aero-w
 > - **Типові помилки:** 1710 замість 1310 — забуто `SERVO5_REVERSED = 1`; 1450 і 1050 для елевонів — пропущено `MIXING_GAIN = 0.5`; 2.22 замість 2.47 — відношення швидкостей не піднесено до квадрата; у сценарії 4 «місія продовжується» — дія береться за режимом у момент втрати зв'язку
 > - **Безпека:** пропелер знято до пункту 8, серви від окремого BEC; фейлсейф спочатку в SITL, потім на землі — придушення газу може знятися без попередження; `ARSPD_USE = 1` — лише після перевірки продуванням (вище 6 м/с); тест вимкненням пульта — лише після RTL з тумблера, від 100 м у прямій видимості; немає CIRCLE за 3 с або курс на людей — пульт, FBWA, посадка
 
-Лабораторна розрахункова: ні польотний контролер, ні симулятор не потрібні. Усі файли параметрів нижче — навчальний приклад, зібраний вручну; це не вивантаження з реального апарата. Усі відповіді випливають із формул і таблиць теорії; числа перевірено скриптом, що повторює арифметику прошивки 4.7.2.
+Лабораторна розрахункова: ні польотний контролер, ні симулятор не потрібні. Усі файли параметрів нижче — навчальний приклад, зібраний вручну; це не вивантаження з реального апарата. Усі відповіді випливають із формул і таблиць теорії; числа перевірено скриптом, що повторює арифметику прошивки 4.7.3.
 
 Спільні дані для кроків 1 і 2. Входи RC: `RCn_MIN = 1000`, `RCn_MAX = 2000`, `RCn_TRIM = 1500`, без реверсу, експонента `MAN_EXPO_*` = 0. У MANUAL команда = 4500 × (імпульс − 1500) / 500, тобто 9 одиниць на мікросекунду. Стовпець «механіка» каже, куди йде кермо при зростанні імпульсу: це властивість установки серви, її видно лише очима.
 
@@ -587,8 +587,8 @@ RTL_AUTOLAND,0
 - `.BIN` і `01_after_setup.param` збережено
 
 ## references
-- ArduPilot source, tag Copter-4.7.2, каталог ArduPlane (version.h «ArduPlane V4.7.2»; Parameters.cpp, servos.cpp, radio.cpp, events.cpp, system.cpp, takeoff.cpp, mode_takeoff.cpp, Attitude.cpp, AP_Arming_Plane.cpp) і libraries (AP_Airspeed, SRV_Channel, RC_Channel, AP_TECS, AC_Fence, AP_Rally) | https://github.com/ArduPilot/ardupilot/tree/Copter-4.7.2/ArduPlane | primary | A
-- ArduPlane Release Notes (4.7.0: видалено FS_SHORT_TIMEOUT; 4.5.0: перейменування швидкостей і кутів) | https://github.com/ArduPilot/ardupilot/blob/Copter-4.7.2/ArduPlane/ReleaseNotes.txt | primary | A
+- ArduPilot source, tag Plane-4.7.3, каталог ArduPlane (version.h «ArduPlane V4.7.3»; Parameters.cpp, servos.cpp, radio.cpp, events.cpp, system.cpp, takeoff.cpp, mode_takeoff.cpp, Attitude.cpp, AP_Arming_Plane.cpp) і libraries (AP_Airspeed, SRV_Channel, RC_Channel, AP_TECS, AC_Fence, AP_Rally) | https://github.com/ArduPilot/ardupilot/tree/Plane-4.7.3/ArduPlane | primary | A
+- ArduPlane Release Notes (4.7.0: видалено FS_SHORT_TIMEOUT; 4.5.0: перейменування швидкостей і кутів) | https://github.com/ArduPilot/ardupilot/blob/Plane-4.7.3/ArduPlane/ReleaseNotes.txt | primary | A
 - Normal 4 Channel Plane (перевірки напрямку керм) — ArduPilot Plane | https://ardupilot.org/plane/docs/guide-four-channel-plane.html | primary | A
 - Elevon Planes — ArduPilot Plane | https://ardupilot.org/plane/docs/guide-elevon-plane.html | primary | A
 - VTail Planes — ArduPilot Plane | https://ardupilot.org/plane/docs/guide-vtail-plane.html | primary | A
@@ -602,6 +602,6 @@ RTL_AUTOLAND,0
 - Starting up and calibrating Plane — ArduPilot Plane | https://ardupilot.org/plane/docs/starting-up-and-calibrating-arduplane.html | primary | A
 
 ## notes
-- Сторінка «Plane Failsafe Function» на ardupilot.org називає поріг короткого failsafe «більше 0.5 с»; у вихідному коді 4.7.2 це `RC_FS_TIMEOUT` (1 с) плюс 10 циклів читання радіо для зниклих кадрів і лише 10 циклів для низького газу. Модуль наслідує вихідний код.
+- Сторінка «Plane Failsafe Function» на ardupilot.org називає поріг короткого failsafe «більше 0.5 с»; у вихідному коді 4.7.3 це `RC_FS_TIMEOUT` (1 с) плюс 10 циклів читання радіо для зниклих кадрів і лише 10 циклів для низького газу. Модуль наслідує вихідний код.
 - У метаданих `MIXING_OFFSET` одиницю записано як d% і діапазон −1000…1000, код (`servos.cpp`) використовує значення як відсотки.
 - Числа «команда регулятора» у випадку «нахил» кроку 1 задано умовою задачі, а не пораховано з коефіцієнтів PID.

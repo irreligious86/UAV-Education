@@ -53,7 +53,7 @@ The course's conclusion: hours are a time estimate, not a criterion. The criteri
 ### Your own radio instead of a gamepad
 Simulators accept a gamepad and a keyboard, but learning on them is not worth it. Oscar Liang: “Avoid using Xbox controllers or keyboards for simulator training”. The reason is mechanical: on a gamepad both sticks are spring-loaded and the travel is short, while on a radio the throttle stick stays where it was left. You will have to buy a radio anyway, so muscle memory is built on it from the first hour.
 
-An EdgeTX radio (the current stable version is 2.12.5) connects with a USB cable as an HID joystick; no receiver or aircraft is needed:
+An EdgeTX radio (checked against 2.12.5; the current stable release is 2.12.6, December 2026) connects with a USB cable as an HID joystick; no receiver or aircraft is needed:
 - **Radio Setup → USB Mode**: `Ask`, `Joystick`, `Storage`, `Serial`, which set what the radio does when the cable is connected. With `Ask` the radio asks for the mode every time; this is the default value (2.12.5 source, `hal/usb_driver.h`).
 - **Model Setup → USB Joystick → Classic**: channels 1–8 go to the axes X, Y, Z, rotX, rotY, rotZ, Dial, Slider, channels 9–32 to buttons 1–24. The simulator will see the arm switch on channel 5 as an axis.
 - **Advanced**: `Interface mode` (`Joystick` / `Gamepad` / `MultiAxis`), `Circular cutout` and the mode of each channel (`None`, `Btn`, `Axis`, `Sim`). The manual advises starting with Classic. Windows may detect the radio only as a Joystick. After changing the settings the cable must be reconnected. Black-and-white radios with less than 1 MB of flash have no Advanced mode.
@@ -199,7 +199,7 @@ One line per session: the date; simulator or aircraft; minutes or number of batt
 > - **Expected result:** six profile numbers in the log; °/s at half and full stick; the chosen simulator profile; orbit parameters; a four-week plan; for hardware, a log line for the first session
 > - **Pass criteria:** profile 150 / 600 / 0.40 and 120 / 500 / 0.30; 145.3 °/s, 600 °/s and 128.3 °/s within 1 °/s; profile A chosen; orbit r = 4.4 m, ω = 65 °/s, n = 1.15; on hardware, a log line with the date, number of batteries, exercise and result in the criterion's units; in full in the self-check at the end
 > - **Typical errors:** B chosen means the same digits but the rate type ignored; 70.3 °/s instead of 145.3 means the C·x term was lost; “flew 5 hours” instead of a weekly criterion in exercise units
-> - **Safety:** propellers off on the bench; whoop indoors with no people or animals, hover at 0.5–1 m, disarm right after touchdown; in the field, nobody within 15 m (30 m for 7″ and larger), spotter named, props fitted at the site, exercise 9 done once on the ground before the first takeoff
+> - **Safety:** propellers off on the bench; whoop indoors with no people or animals, hover at 0.5–1 m, disarm right after touchdown; in the field, nobody within 15 m (30 m for 7″ and larger) of the takeoff point and flight path, pre-flight checklist done, spotter named, abort and land on lost orientation, video breakup, a warning or anyone entering the zone, props fitted at the site, exercise 9 done once on the ground before the first takeoff
 
 The practice is a calculation: no simulator or aircraft is needed, only a calculator. The configuration fragment below was composed for the exercise; it is not a dump from a specific aircraft.
 
@@ -255,8 +255,8 @@ In your own plan state: the hours per week, the simulator, the rate profile from
 ### Moving to real hardware
 1. Radio: a model for the simulator, USB Mode `Ask`, a cable with data lines. In the simulator after calibration all four axes reach their endpoints, and arm is assigned to the same switch as on the aircraft.
 2. Aircraft, **propellers off**: the Rateprofile Settings sub-tab of the PID Tuning tab in Betaflight App (Rate Profile Settings in App builds after 2025.12) shows the same six numbers as in the simulator; the arm switch is checked in the Modes tab.
-3. Whoop: the first battery in a room with no people or pets (`f-micro-whoop`), only hovering at 0.5–1 m and landings, disarm right after touchdown.
-4. Field: nobody within 15 m (30 m for 7″ and larger); the propellers are fitted at the site, the spotter is named, exercise 9 has been done once on the ground before the first takeoff.
+3. Whoop: the first battery in a room with no people or pets (`f-micro-whoop`), only hovering at 0.5–1 m and landings, disarm right after touchdown; abort: on a wall contact, a video breakup or lost orientation, throttle down and disarm at once.
+4. Field: nobody within 15 m (30 m for 7″ and larger and for an X8) of the takeoff point and the whole flight path; the pre-flight checklist from `f-safety` is done, the propellers are fitted at the site, the spotter is named and arming follows the "Clear to arm" call, exercise 9 has been done once on the ground before the first takeoff. The first 2–3 s after takeoff are a hover at 0.5–1 m. Abort and land at once (over grass near the ground, disarm if an impact is inevitable) on any oddity in that hover, lost orientation, video breakup or a failsafe/low-battery warning, the aircraft approaching the edge of the clear zone, or a person or animal entering it.
 
 The criterion for hardware: a log line with the date, the number of batteries, the exercise and the result in the units of the criterion.
 
@@ -305,7 +305,7 @@ Self-check: the lab is complete when: (1) the six profile numbers from step 1 ma
 - EdgeTX User Manual v2.12 — USB Joystick | https://manual.edgetx.org/color-radios/model-settings/model-setup/usb-joystick | primary | A
 - EdgeTX User Manual v2.12 — Radio Setup (USB Mode) | https://manual.edgetx.org/color-radios/radio-settings/radio-setup | primary | A
 - EdgeTX — Configure advanced joystick | https://manual.edgetx.org/edgetx-how-to/configure-advanced-joystick-with-edgetx | primary | A
-- EdgeTX — project site (current release 2.12.5) | https://edgetx.org/ | primary | A
+- EdgeTX — project site (current release 2.12.6; the module was checked against 2.12.5) | https://edgetx.org/ | primary | A
 - EdgeTX, source code, tag v2.12.5 — radio/src/hal/usb_driver.h (USB Mode `Ask` by default) | https://github.com/EdgeTX/edgetx/blob/v2.12.5/radio/src/hal/usb_driver.h | primary | A
 - Liftoff: FPV Drone Racing — Steam page (price, requirements) | https://store.steampowered.com/app/410340/Liftoff | primary | B
 - VelociDrone — shop (license price, minimum requirements) | https://velocidrone.com/shop | primary | B

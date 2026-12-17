@@ -27,7 +27,7 @@ The "Connecting Peripherals" module taught you to connect ready-made parts; this
 ### UART
 Asynchronous: there is no clock line; both sides know the baud rate. A frame: a start bit (0), 5–9 data bits (LSB first), an optional parity bit, 1–2 stop bits (1). 8N1 at 115200 → 10 bits per byte → 11 520 bytes/s. The receiver samples in the middle of each bit (usually with ×16 oversampling); a baud rate error up to ~3–5% is tolerated, beyond that you get a **framing error**. Errors: framing (the stop bit is not 1: wrong baud rate/inversion), overrun (a byte was not collected in time: you need DMA/interrupts), noise. Inversion (SBUS): the levels are flipped, idle = 0. Levels are 3.3 V TTL; RS-232/RS-485 use other levels/a differential pair (long lines).
 
-The driver: a receive ring buffer fed by an interrupt/DMA, a protocol frame parser (CRSF: `[address][length][type][payload][CRC8 0xD5]`; MAVLink: magic 0xFD, length, seq, sysid/compid, msgid, CRC16 with CRC_EXTRA), and an inter-byte timeout for resynchronization.
+The driver: a receive ring buffer fed by an interrupt/DMA, a protocol frame parser (CRSF: `[address][length][type][payload][CRC8 0xD5]`; MAVLink 2: magic 0xFD, length, incompat_flags, compat_flags, seq, sysid/compid, a 24-bit msgid, the payload, CRC16 with CRC_EXTRA, and an optional 13-byte signature), and an inter-byte timeout for resynchronization.
 
 ### I2C
 Synchronous, two open-drain lines with pull-ups: SCL and SDA. The master generates the clock; a transaction: START (SDA↓ while SCL=1) → a 7-bit address + the R/W bit → an ACK from the target (SDA↓ on the 9th clock) → data bytes with ACK/NACK → STOP. Reading a register: START, address+W, the register number, a **repeated START**, address+R, the data, NACK on the last byte, STOP. Speeds: 100/400 kHz (Fast-mode), 1 MHz (Fast-mode Plus). Limits: bus capacitance ≤ 400 pF (up to Fast-mode; 550 pF in Fast-mode Plus) → wires up to ~30–50 cm, pull-ups of 2.2–4.7 kΩ (lower values give sharper edges and more current). Errors: NACK on the address (no device/wrong address/no power), NACK on data, a **stuck bus** (the target holds SDA=0 after a master glitch; fixed by clocking SCL 9 times by hand, "bus recovery"), clock stretching (the target holds SCL low, and the master must be able to wait; some MCUs/sensors have trouble with this).
@@ -91,6 +91,7 @@ esp_err_t bmp280_read(float *temp_c, float *press_pa) {
   uint8_t d[6]; esp_err_t e = rd(0xF7, d, 6); if (e != ESP_OK) { errors++; return e; }
   int32_t adc_p = (d[0] << 12) | (d[1] << 4) | (d[2] >> 4), adc_t = (d[3] << 12) | (d[4] << 4) | (d[5] >> 4);
   /* compensation formulas from the datasheet (bmp280_compensate_T/P) */ ...
+  errors = 0;                                                       // count only errors in a row
   return ESP_OK;
 }
 ```
@@ -134,6 +135,7 @@ Self-check: the lab is done when your own driver reads the I2C sensor with a chi
 - NXP — I2C-bus specification and user manual (UM10204) | https://www.nxp.com/docs/en/user-guide/UM10204.pdf | primary | A
 - DroneCAN — Specification | https://dronecan.github.io/Specification/1._Introduction | primary | A
 - Bosch — BMP280 datasheet BST-BMP280-DS001 (registers, compensation) | https://bluerobotics.com/wp-content/uploads/2022/05/BMP280-DATASHEET.pdf | primary | A
+- Espressif — ESP-IDF v6.0 migration guide, peripherals (legacy I2C driver EOL, FreeRTOS includes) | https://github.com/espressif/esp-idf/blob/v6.0/docs/en/migration-guides/release-6.x/6.0/peripherals.rst | primary | A
 
 ## checklist
 - I can draw a UART frame and an I2C transaction with ACK/NACK

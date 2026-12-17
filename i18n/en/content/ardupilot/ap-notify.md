@@ -30,7 +30,7 @@ next:
 ---
 
 ## summary
-The LED and the buzzer are the only things that report the state of the flight controller when there is neither a ground station nor an OSD nearby: whether it has passed the pre-arm checks, whether it has a position, whether a failsafe has triggered. Working from the ArduCopter 4.7.2 source, this module goes through the `AP_Notify` library: every `NTF_*` parameter, the bits of `NTF_LED_TYPES` and `NTF_BUZZ_TYPES`, the table of colors and rhythms exactly as the sequences in `RGBLed.h` define it, the tunes from `ToneAlarm.cpp`, NeoPixel and ProfiLED strips on outputs 120–123 and 129–132, LEDs driven from a Lua script, motor beeps over DShot, and the lost vehicle sound. After the module you can name the vehicle state and your action from a color and a rhythm, build the masks for specific hardware, and place a strip so that it does not disable your servos. The lab is a calculation exercise with no hardware and no simulator: masks, six LED patterns, a strip plan for a MatekH743, and three mistakes in a parameter file.
+The LED and the buzzer are the only things that report the state of the flight controller when there is neither a ground station nor an OSD nearby: whether it has passed the pre-arm checks, whether it has a position, whether a failsafe has triggered. Working from the ArduCopter 4.7.3 source (`AP_Notify` is unchanged from 4.7.2), this module goes through the `AP_Notify` library: every `NTF_*` parameter, the bits of `NTF_LED_TYPES` and `NTF_BUZZ_TYPES`, the table of colors and rhythms exactly as the sequences in `RGBLed.h` define it, the tunes from `ToneAlarm.cpp`, NeoPixel and ProfiLED strips on outputs 120–123 and 129–132, LEDs driven from a Lua script, motor beeps over DShot, and the lost vehicle sound. After the module you can name the vehicle state and your action from a color and a rhythm, build the masks for specific hardware, and place a strip so that it does not disable your servos. The lab is a calculation exercise with no hardware and no simulator: masks, six LED patterns, a strip plan for a MatekH743, and three mistakes in a parameter file.
 
 ## theory
 ### What is in the module and in what order to read it
@@ -170,7 +170,7 @@ Scripts need `SCR_ENABLE = 1` (how to enable them and where the files go is in `
 
 The ready-made applet `leds_on_a_switch.lua` does not change the color: with a switch on `RCx_OPTION = 300` it changes `NTF_LED_BRIGHT`; the low position turns the LEDs off, the middle one sets brightness Low, the high one sets full brightness.
 
-Over MAVLink the color is set by the `LED_CONTROL` message: three RGB bytes and an optional fourth, the blink rate in hertz. It too works only with `NTF_LED_OVERRIDE = 1`. A tune is played by the `PLAY_TUNE` message (id 258) or by `notify:play_tune()` from a script; the string length in the firmware is up to 99 characters. Firmware 4.7.2 does not handle `PLAY_TUNE_V2`.
+Over MAVLink the color is set by the `LED_CONTROL` message: three RGB bytes and an optional fourth, the blink rate in hertz. It too works only with `NTF_LED_OVERRIDE = 1`. A tune is played by the `PLAY_TUNE` message (id 258) or by `notify:play_tune()` from a script; the string length in the firmware is up to 99 characters. Firmware 4.7.3 does not handle `PLAY_TUNE_V2`.
 
 ### Sound: two drivers and the table of tunes
 The firmware has two independent buzzers.
@@ -212,7 +212,7 @@ The tunes of `ToneAlarm.cpp` (the name is as in the source, without the `AP_NOTI
 | Calibration saved / failed | `QUIET_READY_OR_FINISHED` / `QUIET_NEG_FEEDBACK` | three rising notes / two low tones |
 | Power shutdown | `QUIET_SHUTDOWN` | a short fast tune |
 
-The loud tunes (`LOUD_`) are written an octave above the base octave, the quiet ones (`QUIET_`) below it. A repeating tune is interrupted by any other tune and resumes after 2 s. The tune `LOUD_LAND_WARNING_CTS` is in the source table, but nothing in 4.7.2 calls it.
+The loud tunes (`LOUD_`) are written an octave above the base octave, the quiet ones (`QUIET_`) below it. A repeating tune is interrupted by any other tune and resumes after 2 s. The tune `LOUD_LAND_WARNING_CTS` is in the source table, but nothing in 4.7.3 calls it.
 
 ### DShot: motor beeps, ESC LEDs and finding a crashed vehicle
 **Motor beeps.** With bit 1 of `NTF_BUZZ_TYPES` set, each note of a tune goes to all ESCs as a DShot command: a frequency below 1047 Hz is `BEEP1`, below 1175 is `BEEP2`, below 1319 is `BEEP3`, below 1397 is `BEEP4`, above that `BEEP5`. The conditions, from `AP_HAL_ChibiOS/Util.cpp` and `RCOutput_serial.cpp`:
@@ -307,7 +307,7 @@ Result.
 (a) Solid green. (b) Red, blue, green for 0.1 s each, three times in a row, and 0.1 s dark. (c) 0.5 s yellow, 0.5 s dark; the tune `LOUD_BATTERY_ALERT_CTS` repeats until disarm. The LED looks exactly the same on a radio loss and on a GCS loss. (d) 0.5 s yellow, 0.5 s blue.
 
 ### Step 3. A NeoPixel strip on a MatekH743 with DShot motors
-The board and its timer groups come from the practice of `ap-outputs` (the standard build, `hwdef.dat` of Copter-4.7.2): TIM8 has outputs 1, 2; TIM5 has 3, 4, 5, 6; TIM4 has 7, 8, 9, 10; TIM15 has 11, 12; TIM1 has 13 (marked `for WS2812 LED` in the `hwdef`). Motors on outputs 1–4, DShot600. Servos on outputs 7 and 8. A WS2812B strip as the status LED. The 5 V BEC is rated for 2 A, and the other loads of the branch draw 0.9 A.
+The board and its timer groups come from the practice of `ap-outputs` (the standard build, `hwdef.dat` of Copter-4.7.3): TIM8 has outputs 1, 2; TIM5 has 3, 4, 5, 6; TIM4 has 7, 8, 9, 10; TIM15 has 11, 12; TIM1 has 13 (marked `for WS2812 LED` in the `hwdef`). Motors on outputs 1–4, DShot600. Servos on outputs 7 and 8. A WS2812B strip as the status LED. The 5 V BEC is rated for 2 A, and the other loads of the branch draw 0.9 A.
 
 (a) Which output takes the strip, and which function do you assign to it? (b) Which outputs are ruled out, and why? (c) Which three `NTF_*` parameters do you write for a strip of 7 LEDs if the board LEDs are needed too? (d) How many LEDs can the BEC carry by the course rule? Do 8 pass? What BEC do 12 need? (e) What current do 8 LEDs draw in yellow at `NTF_LED_BRIGHT = 2` in the model "20 mA per channel at byte 255"?
 
@@ -335,7 +335,7 @@ SCR_ENABLE,0
 Result: there are exactly three mistakes. (1) `NTF_LED_LEN = 1`: only the first LED of the strip gets the color; it must be 8. (2) `NTF_LED_OVERRIDE = 1`: the RGB devices wait for a color from a script or the ground station, and there is none, so the strip is dark (the plain board LEDs of the MatekH743 do not depend on this parameter and blink as usual); it must be 0. (3) `NTF_BUZZ_TYPES = 1`: the DShot bit is missing and the motors do not beep; it must be 3. The rest is correct: `SERVO_DSHOT_ESC = 2` is BLHeli_S and BlueJay, and any nonzero value is enough for beeps; 257 is the board plus NeoPixel; output 13 is alone on TIM1; `NTF_BUZZ_PIN = -1` with a buzzer on the BUZZ pad is normal, since the tune driver serves the pad; `RC9_OPTION = 30` is the lost vehicle sound; `SCR_ENABLE = 0` is fine because there are no scripts.
 
 ### Moving to real hardware
-The propellers are off for the whole check. Motor beeps and ESC LEDs work only with the main battery connected: the vehicle is live and can be armed, so keep the arming switch off and the throttle at zero. Power the strip from the BEC sized in step 3, not from the flight controller 5 V.
+The propellers are off for the whole check. Motor beeps and ESC LEDs work only with the main battery connected: the vehicle is live and can be armed, so keep the arming switch off and the throttle at zero. Power the strip from the BEC sized in step 3, not from the flight controller 5 V. Before the first power-up with the new strip and BEC wiring, check the BEC output and the strip leads for shorts with a multimeter, and make that first power-up from the main battery through a smoke stopper (or from a current-limited bench supply).
 
 1. Save the full parameter list to a file. Write down the timer groups of the board from its `hwdef.dat` (`ap-outputs`).
 2. Assign the strip output, `NTF_LED_TYPES`, `NTF_LED_LEN`, and reboot. In the `RCOut:` line the strip output must be in `NeoP` mode, and Messages must not show `PreArm … on disabled channel`.
@@ -412,20 +412,20 @@ Self-check: the lab is done when:
 - [ ] On a vehicle with a safety switch: its LED flashing means outputs blocked, solid means the block is released and the motors can receive a signal
 
 ## references
-- ArduPilot Copter-4.7.2: AP_Notify.cpp — NTF_* parameters, the set of drivers | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.2/libraries/AP_Notify/AP_Notify.cpp | primary | A
-- ArduPilot Copter-4.7.2: RGBLed.h — color sequences | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.2/libraries/AP_Notify/RGBLed.h | primary | A
-- ArduPilot Copter-4.7.2: ToneAlarm.cpp — tunes and events | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.2/libraries/AP_Notify/ToneAlarm.cpp | primary | A
-- ArduPilot Copter-4.7.2: Buzzer.cpp — active buzzer on a GPIO | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.2/libraries/AP_Notify/Buzzer.cpp | primary | A
-- ArduPilot Copter-4.7.2: AP_HAL_ChibiOS/Util.cpp — motor beeps over DShot | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.2/libraries/AP_HAL_ChibiOS/Util.cpp | primary | A
-- ArduPilot Copter-4.7.2: RCOutput_serial.cpp — the DShot command queue | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.2/libraries/AP_HAL_ChibiOS/RCOutput_serial.cpp | primary | A
-- ArduPilot Copter-4.7.2: AP_Scripting docs.lua — serialLED, notify, LED | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.2/libraries/AP_Scripting/docs/docs.lua | primary | A
+- ArduPilot Copter-4.7.3: AP_Notify.cpp — NTF_* parameters, the set of drivers | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.3/libraries/AP_Notify/AP_Notify.cpp | primary | A
+- ArduPilot Copter-4.7.3: RGBLed.h — color sequences | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.3/libraries/AP_Notify/RGBLed.h | primary | A
+- ArduPilot Copter-4.7.3: ToneAlarm.cpp — tunes and events | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.3/libraries/AP_Notify/ToneAlarm.cpp | primary | A
+- ArduPilot Copter-4.7.3: Buzzer.cpp — active buzzer on a GPIO | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.3/libraries/AP_Notify/Buzzer.cpp | primary | A
+- ArduPilot Copter-4.7.3: AP_HAL_ChibiOS/Util.cpp — motor beeps over DShot | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.3/libraries/AP_HAL_ChibiOS/Util.cpp | primary | A
+- ArduPilot Copter-4.7.3: RCOutput_serial.cpp — the DShot command queue | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.3/libraries/AP_HAL_ChibiOS/RCOutput_serial.cpp | primary | A
+- ArduPilot Copter-4.7.3: AP_Scripting docs.lua — serialLED, notify, LED | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.3/libraries/AP_Scripting/docs/docs.lua | primary | A
 - MAVLink common.xml — the PLAY_TUNE message (id 258) | https://raw.githubusercontent.com/mavlink/mavlink/master/message_definitions/v1.0/common.xml | primary | A
 - MAVLink ardupilotmega.xml — the LED_CONTROL message | https://raw.githubusercontent.com/mavlink/mavlink/master/message_definitions/v1.0/ardupilotmega.xml | primary | A
 - ArduPilot wiki (page source): NeoPixel as a status LED, the diode in the supply | https://raw.githubusercontent.com/ArduPilot/ardupilot_wiki/master/common/source/docs/common-serial-led-neopixel.rst | primary | B
 - ArduPilot wiki (page source): Buzzer | https://raw.githubusercontent.com/ArduPilot/ardupilot_wiki/master/common/source/docs/common-buzzer.rst | primary | B
 
 ## notes
-- No firmware was built or run for this work: all behavior is described from reading the source at tag Copter-4.7.2 and the parameter metadata; the differences from 4.6.3 come from comparing the `libraries/AP_Notify` directories and the metadata files of the two releases.
+- No firmware was built or run for this work: all behavior is described from reading the source at tag Copter-4.7.3 and the parameter metadata; the differences from 4.6.3 come from comparing the `libraries/AP_Notify` directories and the metadata files of the two releases.
 - The "what it sounds like" descriptions in the table of tunes were written from the note strings in `ToneAlarm.cpp` and were not checked by ear. The durations for the plain board LEDs with two LEDs are approximate: the driver counts ticks of 60 ms while being called 50 times a second.
 - Not tested on hardware: the behavior of a strip placed in one timer group with DShot motors (per the source, the whole group switches to the strip mode, a motor gets the strip signal, and the pre-arm check does not test motors, which is why the module states it as a prohibition and not as advice); motor beeps with the safety switch block active; `NTF_LED_LEN` values above 32.
 - The 0.7 · VDD threshold for the data line comes from `bf-led-buzzer`; the ArduPilot documentation page names a worst case of 4.3 V with a 5 V supply, which does not change the diode recipe.
