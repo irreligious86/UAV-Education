@@ -80,8 +80,8 @@ do **not** change the module score (`grading.js` stays as it is).
 
 **Risks.** Question order changing in an English bank silently remaps schedules unless the fingerprint is in
 place (it must ship in the first version). Students who clear browser data lose the schedule (same as all local
-progress; #28's reminder covers it). Supabase sync for signed-in users is left out on purpose (no server work);
-the entries simply travel in the export file.
+progress; #28's reminder covers it). The first version has no sync (no server work); the entries travel in the
+export file and are shaped for a later account sync (section 5, answer 3).
 
 ### 2. "Fix this config" drills (M)
 
@@ -263,5 +263,11 @@ reviewer pass, merge on Alex's word.
    existing lab part. It never ticks a criterion it does not check (bench, field or safety steps), and the lab is
    earned only when all its criteria are covered, as today. The evidence source is new (`src: "exercise"`, with the
    exercise id), so the progress page can tell it apart from a typed record or a grader import.
-3. Review schedules stay in the browser and in the export file only, with no Supabase sync, in line with "no server
-   work". Is that right, or should signed-in users get sync later?
+3. ~~Review schedules: browser and export only, or sync later?~~ **Decided (Alex, 17 December): plan for sync.**
+   The first version keeps the schedule in the browser and the export file, with no server or sync code. The data
+   is shaped so that a later sync is a new table and a merge call, not a rewrite: one row per question key
+   (`moduleId:index`), each entry carrying `box`, `due`, `fp` and its own `ts`, so two devices merge entry by entry
+   (the entry with the later `ts` wins; a fingerprint mismatch resets to box 1 on either side). Sync would follow
+   the existing pattern of `assets/user-data.js` (merge at login and on focus, `docs/MULTIUSER-PLAN.md` §14) and
+   go through `getReview`/`setReview`, so pages do not change. The table and its access rules are server work and
+   wait for Alex's word, like the rest of the multi-user plan.
