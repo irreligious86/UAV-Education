@@ -1957,6 +1957,16 @@
       "module": "tx-lua-widgets"
     },
     {
+      "term": "MSP over CRSF",
+      "def": "Передача команд MSP Betaflight и INAV внутри кадров телеметрии CRSF: 0x7A запрос, 0x7B ответ кусками до 58 байт, 0x7C запись кусками по 8 байт. На ней работает Betaflight TX Lua; ответы идут в слотах телеметрии, поэтому при telemetry ratio Off скрипт не получает ответа.",
+      "module": "tx-lua-firmware"
+    },
+    {
+      "term": "Passthrough-телеметрия ArduPilot",
+      "def": "Собственные кадры ArduPilot с ориентацией, режимами, отказами и текстовыми сообщениями автопилота поверх S.Port, FPort или CRSF; их читает скрипт Yaapu. Включается SERIALn_PROTOCOL = 10 для S.Port или битом 8 RC_OPTIONS (+256) для CRSF.",
+      "module": "tx-lua-firmware"
+    },
+    {
       "term": "mavsdk-grpc",
       "def": "Пакет PyPI со старым gRPC-клиентом MAVSDK-Python (импорт mavsdk_grpc): с MAVSDK v4 имя mavsdk занято нативной привязкой, а прежний API живёт под этим именем.",
       "module": "mav-sdk"

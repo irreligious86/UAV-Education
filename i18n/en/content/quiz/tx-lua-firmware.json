@@ -1,0 +1,94 @@
+{
+ "module": "tx-lua-firmware",
+ "pass": 80,
+ "questions": [
+  {
+   "q": "How do you install Betaflight TX Lua Scripts 1.8.0 on the SD card?",
+   "options": [
+    "Clone the repository and copy its src folder to the card root",
+    "Copy the contents of the obj folder from the release zip to the card root",
+    "Copy bf.lua alone to /WIDGETS/bf/main.lua",
+    "Copy the zip file itself to /SCRIPTS/TOOLS and let the radio unpack it on the next start"
+   ],
+   "answer": 1,
+   "explain": "The README says not to copy the repository: take betaflight-tx-lua-scripts_1.8.0.zip and copy the contents of its obj folder to the SD card root. The install is right when bf.lua is in /SCRIPTS/TOOLS."
+  },
+  {
+   "q": "bf.lua shows \"Waiting for API version\" while the RSSI sensors on the radio work. What fits best?",
+   "options": [
+    "The receiver is not bound to the radio module, so the link never came up at all",
+    "The SD card is write-protected",
+    "The ELRS telemetry ratio is set to Off, so MSP answers have no slot",
+    "The radio screen resolution is not supported"
+   ],
+   "answer": 2,
+   "explain": "RSSI being there means the link is up, so the script got past \"Waiting for connection\". MSP answers travel in the telemetry slots: with the ratio Off (or feature TELEMETRY off on the flight controller) the API version request is never answered."
+  },
+  {
+   "q": "Which Betaflight TX Lua pages restart the flight controller after save page?",
+   "options": [
+    "PIDs and Rates, because a tuning change needs a clean restart of the PID loop",
+    "Battery, Failsafe and System / Motor",
+    "Filters and OSD Elements",
+    "VTX Settings only"
+   ],
+   "answer": 1,
+   "explain": "These pages are marked reboot = true: after MSP_EEPROM_WRITE the script also sends MSP_REBOOT. Save them only disarmed."
+  },
+  {
+   "q": "What does an INAV pilot get on the radio from the official INAV project?",
+   "options": [
+    "A telemetry display, INAV Lua Telemetry 2.4, and no setup tool",
+    "The Betaflight setup tool, which officially supports INAV aircraft since release 1.8.0",
+    "A setup tool inside the ExpressLRS Lua",
+    "Nothing: INAV sends no CRSF telemetry"
+   ],
+   "answer": 0,
+   "explain": "INAV's Telemetry.md points to the OpenTX Telemetry Widget (INAV Lua Telemetry). There is no official setup tool for the radio; the Betaflight scripts are not made for INAV."
+  },
+  {
+   "q": "Yaapu shows No telemetry on an ArduPilot aircraft with ELRS, but RQly and FM work on the radio. Which setting is most likely missing?",
+   "options": [
+    "SERIALn_PROTOCOL = 29 on the receiver port",
+    "OSD_TYPE = 4, so that the CRSF parameter menu and the telemetry frames switch on",
+    "RC_OPTIONS bit 8 (+256), passthrough over CRSF",
+    "RSSI_TYPE = 0"
+   ],
+   "answer": 2,
+   "explain": "Yaapu reads passthrough frames, not the standard sensors. Over CRSF ArduPilot sends them only with RC_OPTIONS bit 8; protocol 29 is Crossfire VTX control, and OSD_TYPE = 4 is about the parameter menu."
+  },
+  {
+   "q": "ELRS runs at 250 Hz with telemetry ratio 1:64 on an ArduPilot 4.7 aircraft. Is that enough for Yaapu passthrough?",
+   "options": [
+    "Yes: on ArduPilot 4.2 and newer any ratio works, because passthrough is compressed",
+    "No: about 4 Hz of telemetry, and the Yaapu wiki asks for 25 Hz or more",
+    "Yes, because 250 Hz is above the 50 Hz minimum",
+    "No, Yaapu does not work over ELRS at all"
+   ],
+   "answer": 1,
+   "explain": "The telemetry rate is the packet rate divided by the ratio: 250 / 64 ≈ 3.9 Hz. The Yaapu wiki asks for 25 Hz or more on ArduPilot 4.2+ (50 Hz on 4.1), for example 200 Hz at 1:8."
+  },
+  {
+   "q": "A Betaflight aircraft sends FM = \"!FS!\". What does it mean?",
+   "options": [
+    "Disarmed, arming disabled, in mode !FS",
+    "Failsafe",
+    "Disarmed and ready to arm",
+    "GPS Rescue is not ready"
+   ],
+   "answer": 1,
+   "explain": "!FS! is Betaflight's failsafe string and gets no suffix. It ends in !, so a script that tests the ! suffix first reads a failsafe as \"arming disabled\": test !FS! before the suffix."
+  },
+  {
+   "q": "An INAV aircraft on the bench sends FM = \"OK\". What state is it in?",
+   "options": [
+    "Armed in a mode called OK",
+    "Disarmed and ready to arm",
+    "Failsafe has ended",
+    "Waiting for a GPS fix"
+   ],
+   "answer": 1,
+   "explain": "Disarmed INAV sends OK (ready), !ERR (arming disabled) or WAIT (waiting for GPS) instead of the mode. A script written for Betaflight suffixes would take OK for an armed mode."
+  }
+ ]
+}

@@ -189,11 +189,13 @@ Built-in alarms (the `Rqly` section of the Telemetry page for CRSF): `Low alarm`
 | `/SCRIPTS/FUNCTIONS` | background scripts | the `Lua Script` special function |
 | `/SCRIPTS/MIXES` | mix scripts | Model → Mixer Scripts; do not use for the main channels: a killed script disables its mix line |
 
-- **ExpressLRS Lua** (`elrs.lua`): module and receiver setup: packet rate, telemetry ratio, power, binding, Wi-Fi. One file for all ELRS versions; `C` in the corner means the receiver is connected.
+- **ExpressLRS Lua** (`elrs.lua`): module and receiver setup: packet rate, telemetry ratio, power, binding, Wi-Fi. Since ExpressLRS/Lua v1.1.0 there are two packages: the new one for EdgeTX 2.12.1+ and ELRS 3.5.4+, and the legacy single-file `elrs.lua` for older radios; `C` in the corner means the receiver is connected.
 - **Betaflight Lua** (`bf.lua` + the `/SCRIPTS/BF` folder): PID, rates, VTX from the radio. It works through MSP packed into telemetry frames, so it needs: telemetry enabled in Betaflight, an ELRS telemetry ratio other than `Off`, EdgeTX 2.4.0+. The Betaflight project recommends 400k for CRSF; at higher speeds the script usually works too, but if you get link errors, start with 400k. With sparse telemetry (1:64 and slower) the pages load slowly; set the ratio to 1:8 or faster while tuning.
 - **Yaapu Telemetry**: a screen and widget for ArduPilot (horizon, mode, messages) over CRSF or FrSky passthrough; it is configured on the ArduPilot side and only mentioned here.
 
 {{lesson:tx-lua-widgets|Your own Lua telemetry widget for a color radio: the lifecycle, CRSF sensors, debugging in the simulator and a ready LinkBox with a test harness.}}
+
+{{lesson:tx-lua-firmware|What each flight firmware offers on the radio: Betaflight TX Lua, INAV Lua Telemetry, Yaapu for ArduPilot, the standard sensors for PX4, and the FMcall flight-mode decoder.}}
 
 ### External modules, CRSF speed, multiprotocol
 - **Bays.** JR (full-size: TX16S, Boxer), Nano / Lite (compact: Zorro, Pocket, X-Lite; the mechanics differ between manufacturers, so check the compatibility of the specific pair). The module is powered by the radio: a 1 W ELRS module noticeably shortens run time.

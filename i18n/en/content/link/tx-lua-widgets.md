@@ -167,6 +167,8 @@ What each sensor means and which thresholds people set is in the CRSF telemetry 
 - **Provides:** to the pilot, LQ with color, per-cell voltage, the flight controller mode and the time since the link loss; to the procedure for finding a crashed aircraft (`ops-field`), the last values on the screen.
 - **If you get this wrong:** a wrong cell count shows 4.2 V/cell on a pack that is really at 3.5 V/cell, and the pilot drains the battery to zero (`f-power`); a blank screen from `ERROR in refresh()` is something the pilot notices only at the field; a mix script instead of a widget disables a control channel when it crashes (`link-edgetx`, Mixer Scripts).
 
+{{lesson:tx-lua-firmware|The ready scripts for each flight firmware (Betaflight TX Lua, INAV Lua Telemetry, Yaapu) and the flight-mode string in four dialects, with the FMcall lab.}}
+
 ## practice
 > **Lab card**
 > - **Goal:** build the LinkBox Lua widget for EdgeTX, check its syntax, run it through a 14-frame test harness and compare it with the telemetry screen on the radio
