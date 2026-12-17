@@ -62,6 +62,7 @@
     <div class="gc-callout guest-only" data-state="info"><a href="account.html">Войди в кабинет</a>, чтобы видеть свой прогресс, закладки и конспекты на любом устройстве.</div>
     <div class="user-only">
     <p class="gc-muted">Балл модуля = 40% квиз (лучшая попытка) + 60% лабораторная; в модулях с задачами — 30% квиз + 30% задачи + 40% лабораторная. Статусы: «изучен» — квиз ≥ 80% и все задачи решены; «выполнен» — отмечены все пункты лабораторной; «проверен» — у каждого пункта есть результат: запись (✎) или файл грейдера (⚙); «зачтён» — изучен и проверен. Ручная отметка видна как «отмечен», это честно другое.</p>
+    <div class="gc-callout" data-state="caution" data-backup-note hidden><span data-backup-text></span> <span class="progress-actions"><button type="button" class="gc-tag" data-state="ok" data-backup-now>Скачать копию</button> <a class="gc-tag" href="#backup">Как восстановить</a> <button type="button" class="gc-tag" data-backup-later>Напомнить позже</button></span></div>
     <div class="gc-callout" data-state="info" data-status-note hidden>Зачёт теперь требует записанного результата или файла грейдера по каждому пункту лабораторной; прежние отметки сохранены и показаны как «выполнен». <button type="button" class="gc-tag" data-status-note-close>Понятно</button></div>
     <section class="gc-panel">
       <p class="gc-label gc-muted">Весь курс</p>
@@ -146,7 +147,7 @@
         <p class="gc-muted" data-group-summary="per-camera,per-geometry,per-cv,per-edge-ml,per-visual-nav,nav-vtrn,per-mapping,per-landing,per-depth-avoid,per-tracking,per-vision-pipeline"></p>
         <div class="table-wrap"><table class="progress-table"><thead><tr><th>Модуль</th><th>Квиз</th><th>Лаба</th><th>Балл</th><th>Статус</th></tr></thead><tbody><tr data-row="per-camera"><td><a href="../m/per-camera.html">Камеры и видеопоток на companion</a></td><td class="num" data-cell="quiz">—</td><td class="num" data-cell="lab">—</td><td class="num" data-cell="score">—</td><td data-cell="status"></td></tr><tr data-row="per-geometry"><td><a href="../m/per-geometry.html">Геометрия камеры: от пикселя до точки на земле</a></td><td class="num" data-cell="quiz">—</td><td class="num" data-cell="lab">—</td><td class="num" data-cell="score">—</td><td data-cell="status"></td></tr><tr data-row="per-cv"><td><a href="../m/per-cv.html">Компьютерное зрение: от OpenCV до нейросетей</a></td><td class="num" data-cell="quiz">—</td><td class="num" data-cell="lab">—</td><td class="num" data-cell="score">—</td><td data-cell="status"></td></tr><tr data-row="per-edge-ml"><td><a href="../m/per-edge-ml.html">ML на борту: бюджет, квантование, оценка, сопровождение</a></td><td class="num" data-cell="quiz">—</td><td class="num" data-cell="lab">—</td><td class="num" data-cell="score">—</td><td data-cell="status"></td></tr><tr data-row="per-visual-nav"><td><a href="../m/per-visual-nav.html">Визуальная навигация: оптический поток, VIO, SLAM обзорно</a></td><td class="num" data-cell="quiz">—</td><td class="num" data-cell="lab">—</td><td class="num" data-cell="score">—</td><td data-cell="status"></td></tr><tr data-row="nav-vtrn"><td><a href="../m/nav-vtrn.html">Ориентирование по местности камерой: кадр против карты, визуальная одометрия и возврат без GNSS</a></td><td class="num" data-cell="quiz">—</td><td class="num" data-cell="lab">—</td><td class="num" data-cell="score">—</td><td data-cell="status"></td></tr><tr data-row="per-mapping"><td><a href="../m/per-mapping.html">Картографирование: съёмка, геопривязка, фотограмметрия</a></td><td class="num" data-cell="quiz">—</td><td class="num" data-cell="lab">—</td><td class="num" data-cell="score">—</td><td data-cell="status"></td></tr><tr data-row="per-landing"><td><a href="../m/per-landing.html">Точная посадка по маркеру: ArUco, LANDING_TARGET, PLND</a></td><td class="num" data-cell="quiz">—</td><td class="num" data-cell="lab">—</td><td class="num" data-cell="score">—</td><td data-cell="status"></td></tr><tr data-row="per-depth-avoid"><td><a href="../m/per-depth-avoid.html">Глубина и обход препятствий: датчики, OBSTACLE_DISTANCE, алгоритмы</a></td><td class="num" data-cell="quiz">—</td><td class="num" data-cell="lab">—</td><td class="num" data-cell="score">—</td><td data-cell="status"></td></tr><tr data-row="per-tracking"><td><a href="../m/per-tracking.html">Слежение и управление по цели</a></td><td class="num" data-cell="quiz">—</td><td class="num" data-cell="lab">—</td><td class="num" data-cell="score">—</td><td data-cell="status"></td></tr><tr data-row="per-vision-pipeline"><td><a href="../m/per-vision-pipeline.html">Машинное зрение на борту от и до: калибровка → детекция → трекинг → геопривязка → команда</a></td><td class="num" data-cell="quiz">—</td><td class="num" data-cell="lab">—</td><td class="num" data-cell="score">—</td><td data-cell="status"></td></tr></tbody></table></div>
       </section>
-    <section class="gc-panel">
+    <section class="gc-panel" id="backup">
       <p class="gc-label gc-muted">Данные</p>
       <p class="gc-muted">Прогресс хранится в твоём аккаунте и виден на любом устройстве после входа. Экспорт — это копия в файле на всякий случай.</p>
       <div class="progress-actions">
@@ -154,6 +155,15 @@
         <label class="gc-tag" style="cursor:pointer">Импорт JSON <input type="file" accept="application/json" data-import hidden></label>
         <gc-button variant="secondary" data-reset>Сбросить всё</gc-button>
       </div>
+      <details class="backup-guide" data-backup-guide>
+        <summary>Как сделать копию и восстановить прогресс</summary>
+        <ol>
+          <li>Нажми «Скачать JSON». Сохранится файл uav-student-progress-ГГГГ-ММ-ДД.json: квизы, задачи, отметки и записи лабораторных, результаты грейдеров, контрольные тесты и загруженные квалификации.</li>
+          <li>Храни файл вне браузера, например в облаке или на другом устройстве. Новую копию стоит делать после заметного шага: зачтённого модуля или контрольного теста. Страница напомнит, если копии нет больше 30 дней.</li>
+          <li>Чтобы восстановить прогресс, открой эту страницу в нужном браузере и выбери файл в «Импорт JSON». Файл заменяет прогресс этого браузера, поэтому, если прогресс уже есть, страница сначала спросит.</li>
+          <li>Закладки, история и конспекты в этот файл не входят. После входа они хранятся в аккаунте, а конспекты можно выгрузить отдельным файлом .md в разделе «Конспекты».</li>
+        </ol>
+      </details>
     </section>
     <section class="gc-panel">
       <p class="gc-label gc-muted">Результаты грейдеров</p>
