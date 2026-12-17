@@ -86,6 +86,7 @@ without blocking the rest.
 | P8 | [ ] | *Alex*: **done 7 Dec** — SMTP key set (`set-smtp.sh`) and `signupOpen: true` in `assets/backend-config.js`. **Left:** sign-up, confirmation mail and password reset tested end to end on the live site. |
 | P9 | [x] | Logs across the four firmwares (Alex, 16 Dec): (a) `px4-logs` with `examples/px4-log-report`; (b) `inav-blackbox` with `examples/inav-blackbox-report`; (c) `diag-logs`, one order of log analysis for all four firmwares; each in ru/en/uk with a quiz, done 16 Dec; task banks for `inav-blackbox` and `diag-logs`, `px4-logs` has none yet (queued, found in the review of #24). Lab safety review of all three in stage 0 (16 Dec, PR #23). |
 | P10 | [x] | Short beginner ArduPilot articles from ardupilot.org (Alex, 16 Dec): `ap-quick-firmware`, `ap-quick-calib`, `ap-quick-prearm` in ru/en/uk with quizzes, merged 16 Dec (PRs #17 → #19 → #20); lab safety reviewed in stage 0. |
+| P11 | [~] branch `online-tools-bonus` | Bonus page **Online UAV tools** (Alex, 17 Dec): one hand-written reference page in en/ru/uk with the official online and desktop tools for UAV work, grouped by task (radio, control links, flight controllers, USB drivers, ESCs, video, logs, GNSS, ESP32, calculators, simulators, MAVLink, planning), each with its official link, what it does, where it runs and one caution. Linked from the reference index. |
 
 ### Effects on the slot tables
 
@@ -293,10 +294,10 @@ Slots 85–112, 24 Dec 19:20 to 31 Dec 13:20 UTC.
 | 86 | Fri 25 Dec 01:20 | [ ] | Dependency map: three languages, links to lessons, phone-width check, end-to-end test. (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
 | 87 | Fri 25 Dec 07:20 | [ ] | Material versioning: `updated` date and a per-lesson change history generated from Git at build time, shown on the lesson page. (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
 | 88 | Fri 25 Dec 13:20 | [x] | Firmware compatibility: a badge per lesson from the `firmware` field and a central versions table; validator warning for lessons pinned to an outdated version. |
-| 89 | Fri 25 Dec 19:20 | [ ] | Error reports: guests get a pre-filled GitHub issue link, signed-in users keep the existing feedback form; add an issue template. |
-| 90 | Sat 26 Dec 01:20 | [ ] | Navigation between related topics: find lessons with no inbound links and dead ends; fix. |
-| 91 | Sat 26 Dec 07:20 | [ ] | Progress backup: end-to-end test of the export and import round trip, a reminder to back up, a short guide. |
-| 92 | Sat 26 Dec 13:20 | [ ] | Status badges ("passed", "submitted") are present in static HTML and visible to crawlers and text readers; render them only when earned. |
+| 89 | Fri 25 Dec 19:20 | [x] | Error reports: guests get a pre-filled GitHub issue link, signed-in users keep the existing feedback form; add an issue template. |
+| 90 | Sat 26 Dec 01:20 | [x] | Navigation between related topics: find lessons with no inbound links and dead ends; fix. |
+| 91 | Sat 26 Dec 07:20 | [x] | Progress backup: end-to-end test of the export and import round trip, a reminder to back up, a short guide. |
+| 92 | Sat 26 Dec 13:20 | [x] | Status badges ("passed", "submitted") are present in static HTML and visible to crawlers and text readers; render them only when earned. |
 | 93 | Sat 26 Dec 19:20 | [ ] | CI: split the single job into separate jobs (content, site, browser tests, database rules) with caching; the set of checks stays the same. (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
 | 94 | Sun 27 Dec 01:20 | [ ] | CI: verify the split on a branch, compare run times, merge. (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
 | 95 | Sun 27 Dec 07:20 | [ ] | Documentation: one source of truth for the repository structure; correct the outdated architecture section in `PROJECT-DIRECTIVES.md`; review `archive/stubs`. |

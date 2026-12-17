@@ -1,0 +1,63 @@
+name: "Ошибка в уроке / Lesson error"
+description: "Неточность, устаревший параметр, битая ссылка или непонятное место в уроке / A mistake, outdated parameter, broken link or unclear passage in a lesson"
+title: "[content] "
+labels: ["content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо, что сообщаешь. Если пришёл по кнопке «Сообщить разработчику» на странице урока, урок и ссылка уже заполнены.
+        Заявка публичная: не пиши сюда личные данные.
+
+        Thank you for reporting. If you came from the "Report to the developer" button on a lesson page, the lesson and link are already filled in.
+        The issue is public: do not put personal data here.
+  - type: input
+    id: module
+    attributes:
+      label: Модуль / Module
+      description: Идентификатор урока, например `bf-filters` / Lesson id, for example `bf-filters`
+    validations:
+      required: true
+  - type: input
+    id: lesson
+    attributes:
+      label: Название урока / Lesson title
+  - type: input
+    id: section
+    attributes:
+      label: Раздел урока / Section
+      description: Заголовок раздела, если ошибка в одном месте / Section heading, if the error is in one place
+  - type: input
+    id: page
+    attributes:
+      label: Ссылка на страницу / Page link
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Что случилось / What happened
+      options:
+        - Ошибка в фактах или параметрах / Wrong fact or parameter
+        - Устарело (версия прошивки, интерфейс) / Outdated (firmware version, interface)
+        - Битая ссылка или картинка / Broken link or image
+        - Непонятно написано / Unclear wording
+        - Ошибка перевода / Translation error
+        - Другое / Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Что не так / What is wrong
+      description: Процитируй место и напиши, как должно быть / Quote the passage and say what it should be
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Источник / Source
+      description: Документация, исходный код прошивки, лог или измерение / Documentation, firmware source, a log or a measurement
+  - type: input
+    id: lang
+    attributes:
+      label: Язык страницы / Page language
+      description: ru, uk или en / ru, uk or en
