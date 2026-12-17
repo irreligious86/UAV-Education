@@ -2025,6 +2025,24 @@
           "type": "article"
         },
         {
+          "id": "per-yolo",
+          "title": "YOLO для дронов: от размеченных кадров до детектора на борту",
+          "level": "L4",
+          "order": 11,
+          "readingTime": "55 мин",
+          "firmware": "Ultralytics 8.4 · YOLO26",
+          "status": "published",
+          "tags": [
+            "YOLO",
+            "Ultralytics",
+            "датасет",
+            "метрики",
+            "экспорт"
+          ],
+          "sourceFile": "content/companion/per-yolo.md",
+          "type": "article"
+        },
+        {
           "id": "per-visual-nav",
           "title": "Визуальная навигация: оптический поток, VIO, SLAM обзорно",
           "level": "L4",
