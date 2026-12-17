@@ -55,6 +55,9 @@ jobs:
       - name: Rendering check (no raw Markdown tables, bold or headings in pages)
         run: python scripts/check_rendering.py
 
+      - name: Navigation between topics (no orphan lessons, no dead ends)
+        run: python scripts/check_navigation.py
+
       - name: Stable heading ids (notes, bookmarks, history anchors)
         run: |
           # numpy and pillow are for tests/py/test_hero_mask.py (tools/img/make_hero_mask.py)
@@ -126,6 +129,7 @@ jobs:
           NODE_PATH="$(npm root -g)" node tests/e2e/i18n.e2e.js http://localhost:8765
           NODE_PATH="$(npm root -g)" node tests/e2e/notes.e2e.js http://localhost:8765
           NODE_PATH="$(npm root -g)" node tests/e2e/statuses.e2e.js http://localhost:8765
+          NODE_PATH="$(npm root -g)" node tests/e2e/backup.e2e.js http://localhost:8765
           NODE_PATH="$(npm root -g)" node tests/e2e/control.e2e.js http://localhost:8765
           NODE_PATH="$(npm root -g)" node tests/e2e/config-check.e2e.js http://localhost:8765
           NODE_PATH="$(npm root -g)" node tests/e2e/qualification.e2e.js http://localhost:8765

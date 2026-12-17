@@ -13,6 +13,19 @@
  * Plain text only: notes and feedback are never rendered as HTML.
  */
 var T = (typeof window !== "undefined" && window.T) || function (s) { return s; };   // assets/i18n.js
+
+// Pre-filled GitHub issue for a guest's error report. The query keys are the field ids of the issue form
+// .github/ISSUE_TEMPLATE/lesson-error.yml (GitHub fills input and textarea fields from them). Pure: node test.
+var UAV_REPO = "https://github.com/irreligious86/UAV-Education";
+function uavIssueUrl(ctx, pageUrl, lang) {
+  var page = String(pageUrl || "").split("#")[0].split("?")[0];
+  var title = "[content] " + [ctx.module, ctx.heading].filter(Boolean).join(" · ");
+  var q = [["template", "lesson-error.yml"], ["labels", "content"], ["title", title.trim()], ["module", ctx.module || ""],
+           ["lesson", ctx.title || ""], ["section", ctx.heading || ""], ["page", page], ["lang", lang || ""]];
+  return UAV_REPO + "/issues/new?" + q.filter(function (kv) { return kv[1] !== ""; })
+    .map(function (kv) { return kv[0] + "=" + encodeURIComponent(kv[1]); }).join("&");
+}
+if (typeof module !== "undefined" && module.exports) module.exports = { issueUrl: uavIssueUrl };
 (function () {
   "use strict";
   var UD = window.UAVUserData;
@@ -53,8 +66,11 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     if (!s.enabled || !s.user) {
       dlg.append(el("p", null, T("Отправлять сообщения могут только вошедшие пользователи с подтверждённой почтой: так разработчик может разобраться в вопросе, а сообщения не тонут в спаме.")));
       if (!s.enabled) dlg.append(el("p", { class: "gc-muted" }, T("Аккаунты ещё не подключены к серверу — как только заработают, кнопка начнёт отправлять.")));
+      dlg.append(el("p", null, T("Без входа можно сообщить об ошибке на GitHub: откроется заявка, где уже указаны урок и страница. Заявка публичная, для неё нужен аккаунт GitHub.")));
       var row = el("div", { class: "progress-actions" });
-      row.append(el("a", { class: "gc-tag", "data-state": "ok", href: base() + "pages/account.html" }, T("Войти или зарегистрироваться")));
+      row.append(el("a", { class: "gc-tag", "data-state": "ok", "data-nb-issue": "", target: "_blank", rel: "noopener",
+                           href: uavIssueUrl(ctx, location.href, document.documentElement.getAttribute("data-lang") || "") }, T("Открыть заявку на GitHub")));
+      row.append(el("a", { class: "gc-tag", href: base() + "pages/account.html" }, T("Войти или зарегистрироваться")));
       var c = el("button", { type: "button", class: "gc-tag" }, T("Закрыть")); c.addEventListener("click", function () { dlg.close(); });
       row.append(c); dlg.append(row);
     } else {
