@@ -368,6 +368,12 @@
       "lab": 3
     },
     {
+      "id": "el-bench-power",
+      "quiz": true,
+      "tasks": 5,
+      "lab": 3
+    },
+    {
       "id": "el-battery-packs",
       "quiz": true,
       "tasks": 2,
