@@ -19,7 +19,7 @@ related:
 next:
   - ap-safety-fs
 source: i18n/en/content/ardupilot/ap-plane-tuning.md
-source_hash: 6711a7089555
+source_hash: 092988bd6650
 ---
 
 ## summary
@@ -151,7 +151,7 @@ TECS налаштовується *після* тангажу. Початков�
 - ArduPlane — TECS tuning guide | https://ardupilot.org/plane/docs/tecs-total-energy-control-system-for-speed-height-tuning-guide.html | primary | A
 - ArduPlane — Navigation tuning (L1) | https://ardupilot.org/plane/docs/navigation-tuning.html | primary | A
 - ArduPlane — Automatic landing | https://ardupilot.org/plane/docs/automatic-landing.html | primary | A
-- PX4 — Fixed-wing tuning | https://docs.px4.io/v1.17/en/config_fw/index.html | primary | A
+- PX4 — Fixed-wing tuning | https://docs.px4.io/v1.18/en/config_fw/index.html | primary | A
 - ArduPlane — Airspeed Sensor (місце трубки, типи, ARSPD_AUTOCAL; відкрито 2026-11-22) | https://ardupilot.org/plane/docs/airspeed.html | primary | A
 - ArduPilot Plane-4.7.2 — AP_Airspeed.cpp (ARSPD_OFF_PCNT, формула швидкості) | https://github.com/ArduPilot/ardupilot/blob/Copter-4.7.2/libraries/AP_Airspeed/AP_Airspeed.cpp | primary | A
 - ArduPilot Plane-4.7.2 — AP_Airspeed_SDP3X.cpp (датчик без калібрування нуля) | https://github.com/ArduPilot/ardupilot/blob/Copter-4.7.2/libraries/AP_Airspeed/AP_Airspeed_SDP3X.cpp | primary | A

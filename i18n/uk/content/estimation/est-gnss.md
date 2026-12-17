@@ -28,7 +28,7 @@ related:
 next:
   - ap-ekf
 source: i18n/en/content/estimation/est-gnss.md
-source_hash: 72667280f937
+source_hash: eaf4272681f5
 ---
 
 ## summary
@@ -322,7 +322,7 @@ print(f"{len(r)} fixes, median {r[len(r) // 2]:.2f} m, p95 {r[int(len(r) * 0.95)
   - Що зробити: `GPS1_GNSS_MODE` на GPS + Galileo (10 Гц) або 5 Гц як стандарт для коптера.
 
 ## references
-- IS-GPS-200N — Navstar GPS Space Segment / Navigation User Interfaces (потужність L1 C/A, код C/A) | https://www.gps.gov/technical/icwg/IS-GPS-200N.pdf | primary | A
+- IS-GPS-200N — Navstar GPS Space Segment / Navigation User Interfaces (потужність L1 C/A, код C/A) | https://www.gps.gov/sites/default/files/2025-07/IS-GPS-200N.pdf | primary | A
 - ArduPilot — GPS/Compass (landing page) | https://ardupilot.org/copter/docs/common-positioning-landing-page.html | primary | A
 - ArduPilot 4.7.3 — AP_GPS (AP_GPS.cpp, AP_GPS_Params.cpp, AP_GPS_UBLOX.cpp) | https://github.com/ArduPilot/ardupilot/tree/Copter-4.7.3/libraries/AP_GPS | primary | A
 - ArduPilot 4.7.3 — AP_NavEKF3_VehicleStatus.cpp (пороги GPS перед використанням) | https://github.com/ArduPilot/ardupilot/blob/Copter-4.7.3/libraries/AP_NavEKF3/AP_NavEKF3_VehicleStatus.cpp | primary | A

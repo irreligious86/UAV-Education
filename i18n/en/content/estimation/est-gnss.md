@@ -320,7 +320,7 @@ Self-check: the lab is done when all of the following hold. On the calculation a
   - What to do: set `GPS1_GNSS_MODE` to GPS + Galileo (10 Hz), or use 5 Hz as the copter standard.
 
 ## references
-- IS-GPS-200N — Navstar GPS Space Segment / Navigation User Interfaces (L1 C/A power, C/A code) | https://www.gps.gov/technical/icwg/IS-GPS-200N.pdf | primary | A
+- IS-GPS-200N — Navstar GPS Space Segment / Navigation User Interfaces (L1 C/A power, C/A code) | https://www.gps.gov/sites/default/files/2025-07/IS-GPS-200N.pdf | primary | A
 - ArduPilot — GPS/Compass (landing page) | https://ardupilot.org/copter/docs/common-positioning-landing-page.html | primary | A
 - ArduPilot 4.7.3 — AP_GPS (AP_GPS.cpp, AP_GPS_Params.cpp, AP_GPS_UBLOX.cpp) | https://github.com/ArduPilot/ardupilot/tree/Copter-4.7.3/libraries/AP_GPS | primary | A
 - ArduPilot 4.7.3 — AP_NavEKF3_VehicleStatus.cpp (GPS thresholds before use) | https://github.com/ArduPilot/ardupilot/blob/Copter-4.7.3/libraries/AP_NavEKF3/AP_NavEKF3_VehicleStatus.cpp | primary | A

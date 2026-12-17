@@ -22,7 +22,7 @@ related:
   - bf-modes-osd
 next: []
 source: i18n/en/content/link/link-vtx.md
-source_hash: 705d037b208d
+source_hash: 325956b9cff9
 ---
 
 ## summary
@@ -180,7 +180,7 @@ save
 
 ## references
 - VTX — Betaflight Development Docs | https://betaflight.com/docs/wiki/guides/current/VTX | primary | A
-- VTX Tables — Betaflight Documentation | https://betaflight.com/docs/wiki/guides/current/vtx-tables | primary | A
+- VTX Tables — Betaflight Documentation | https://betaflight.com/docs/wiki/guides/current/VTX | primary | A
 - How to Setup VTX Table in Betaflight — Oscar Liang | https://oscarliang.com/smartaudio-tramp-vtx-control-vtxtables/ | secondary | B
 - 5.8GHz FPV Channels & Frequency Chart (IMD: 2 × f1 − f2, example F2/F4/F6) — Oscar Liang | https://oscarliang.com/fpv-channels/ | secondary | B
 

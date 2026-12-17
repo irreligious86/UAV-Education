@@ -24,7 +24,7 @@ related:
 next:
   - f-motors-esc
 source: i18n/en/content/foundation/f-power.md
-source_hash: 7f198b994b30
+source_hash: 3f54f3f8e45b
 ---
 
 ## summary
@@ -230,7 +230,7 @@ U під навантаженням = E − I·R. LiPo 6S 1300 мА·год 100C
 - LiPo Battery Guide — Oscar Liang (посадка близько 3.5–3.6 В/ел. у польоті, відновлення після посадки, C-рейтинги завищені; дата звернення 2026-11-22) | https://oscarliang.com/lipo-battery-guide/ | secondary | B
 - LiHV Battery — Oscar Liang (заряд до 4.35 В/ел., нижні пороги як у LiPo; дата звернення 2026-11-22) | https://oscarliang.com/lihv-battery | secondary | B
 - Tattu (Grepow) — Important safety instructions (не нижче 3.0 В/ел. під навантаженням, відсічка 3.5 В/ел. для БпЛА, 4.2 В/ел. максимум; дата звернення 2026-11-22) | https://www.genstattu.com/content/Ordinary.pdf | primary | B
-- Gens Ace — LiPo Battery Charging/Discharging & Safety Information (автовідсічка 3.0 В/ел.; дата звернення 2026-11-22) | https://gensace.de/news/lipo-battery-charging-discharging-safety-info | primary | B
+- Gens Ace — LiPo Battery Guide (автовідсічка 3.0 В/ел.; дата звернення 2026-12-17) | https://gensace.de/pages/lipo-battery-guide | primary | B
 - Molicel INR21700-P42A datasheet V4 (відсічка 2.5 В, 45 А тривало; стандартний заряд 4.2 А CC-CV до 4.2 В, заряд при 0–45 °C; дата звернення 2026-11-27) | https://www.rcscomponents.kiev.ua/datasheets/INR21700P42A-V4-80092.pdf | primary | A
 - Battery Failsafe — ArduPilot Copter (`BATT_LOW_VOLT` 10.5 В типово, `BATT_LOW_MAH` близько 20 % ємності, RTL рекомендовано) | https://ardupilot.org/copter/docs/failsafe-battery.html | primary | A
 - Betaflight 2025.12.5 — вихідний код `sensors/battery.c`, `sensors/battery.h` (типові пороги, затримки, тривога за mAh) | https://github.com/betaflight/betaflight | primary | A

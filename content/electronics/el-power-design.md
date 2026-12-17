@@ -23,7 +23,7 @@ related:
 next:
   - el-measure
 source: i18n/en/content/electronics/el-power-design.md
-source_hash: 522a16101ed5
+source_hash: 7934847da99f
 ---
 
 ## summary
@@ -344,7 +344,7 @@ SMBJ28A vs 25.2 V bus, BEC max 60 V: VR 28.0 V ok, VC 45.4 V ok
 ## references
 - ArduPilot — Powering the Flight Controller (питание полётника, power module, резервирование) | https://ardupilot.org/copter/docs/common-powering-the-pixhawk.html | primary | A
 - Oscar Liang — Capacitors for noise filtering in mini quad | https://oscarliang.com/capacitors-mini-quad | secondary | B
-- FETtec — How to use caps and FETtec Spike Absorber (6S: не меньше 470 мкФ 50 В) | https://fettec.freshdesk.com/support/solutions/articles/60000468482-how-to-use-caps-and-fettec-spike-absorber- | primary | A
+- FETtec — 4in1 ESC 45A Manual (6S: не меньше 470 мкФ 50 В) | https://fettec.net/media/pdf/cf/1e/c0/FETtec_ESC_45a_Manual.pdf | primary | A
 - Holybro — Tekko32 F4 4in1 50A ESC spec (конденсатор 1000 мкФ 35 В в комплекте, «highly recommended for 6s») | https://cdn.shopify.com/s/files/1/0604/5905/7341/files/Holybro_Tekko32_F4_4in1_50A_ESC_spec_7f900ab6-7c29-483f-86a9-260c69b669fd.pdf | primary | A
 - INAV — Battery documentation | https://github.com/iNavFlight/inav/blob/master/docs/Battery.md | primary | A
 - Amass — XT90H-M datasheet (UL1977 30 А; 60 А 1 мин; рекомендуемый ток 45/50/55 А на 12/10/8 AWG при перегреве 60 K) | https://atta.szlcsc.com/upload/public/pdf/source/20220706/D6369ADC773D7B5378E901BEE0D5B60C.pdf | primary | A

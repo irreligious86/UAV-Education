@@ -228,7 +228,7 @@ Self-check: the lab is done when the flight time is estimated as 0.8 × capacity
 - LiPo Battery Guide — Oscar Liang (landing at about 3.5–3.6 V/cell in flight, recovery after landing, C ratings inflated; accessed 2026-11-22) | https://oscarliang.com/lipo-battery-guide/ | secondary | B
 - LiHV Battery — Oscar Liang (charge to 4.35 V/cell, lower thresholds as for LiPo; accessed 2026-11-22) | https://oscarliang.com/lihv-battery | secondary | B
 - Tattu (Grepow) — Important safety instructions (not below 3.0 V/cell under load, 3.5 V/cell cutoff for UAVs, 4.2 V/cell maximum; accessed 2026-11-22) | https://www.genstattu.com/content/Ordinary.pdf | primary | B
-- Gens Ace — LiPo Battery Charging/Discharging & Safety Information (automatic cutoff 3.0 V/cell; accessed 2026-11-22) | https://gensace.de/news/lipo-battery-charging-discharging-safety-info | primary | B
+- Gens Ace — LiPo Battery Guide (automatic cutoff 3.0 V/cell; accessed 2026-12-17) | https://gensace.de/pages/lipo-battery-guide | primary | B
 - Molicel INR21700-P42A datasheet V4 (cutoff 2.5 V, 45 A continuous; standard charge 4.2 A CC-CV to 4.2 V, charging at 0–45 °C; accessed 2026-11-27) | https://www.rcscomponents.kiev.ua/datasheets/INR21700P42A-V4-80092.pdf | primary | A
 - Battery Failsafe — ArduPilot Copter (`BATT_LOW_VOLT` 10.5 V by default, `BATT_LOW_MAH` about 20 % of capacity, RTL recommended) | https://ardupilot.org/copter/docs/failsafe-battery.html | primary | A
 - Betaflight 2025.12.5 — source `sensors/battery.c`, `sensors/battery.h` (threshold defaults, delays, mAh alarm) | https://github.com/betaflight/betaflight | primary | A
