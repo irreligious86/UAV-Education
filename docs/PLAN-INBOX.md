@@ -7,6 +7,7 @@ with the slot number and commit; standing notes stay in "Standing".
 
 ## Open
 
+- 2026-12-17 17:59 UTC (Alex): «Отдельным бонусом нужно сделать в проекте раздел где будут собраны онлайн инструменты для максимального количества задач связанных с бпла , прошивальщики, конфигураторы итд. Доя опен текст, для експрес лрс итд». Target: its own thread. **In progress** on branch `online-tools-bonus`: new hand-written page `pages/online-tools.html` (en first, ru and uk translated from it), 58 official tools in 13 groups, a PR through the reviewer; the merge waits for Alex.
 
 - 2026-12-04 (Alex): token and workflow optimization plan saved in `docs/OPTIMIZATION-PLAN.md`; **do not adopt any item until Alex says which**.
 
