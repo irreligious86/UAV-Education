@@ -5,13 +5,13 @@
     {
       "q": "A label file for a 1920×1080 frame holds the row `0 960 540 200 200`. What does Ultralytics do with it?",
       "options": [
-        "It rejects the row: the coordinates are not normalized to 0–1",
+        "It skips the whole image: the coordinates are not normalized",
         "It divides the values by the frame size and trains on them",
         "It reads the row as class 960 and ignores the rest",
         "It accepts it, because pixel and normalized rows can be mixed"
       ],
       "answer": 0,
-      "explain": "YOLO labels hold x_center, y_center, width and height divided by the image width and height. The label check stops at coordinates above 1.01 with `non-normalized or out of bounds coordinates`. The right row is `0 0.5 0.5 0.104167 0.185185`."
+      "explain": "YOLO labels hold x_center, y_center, width and height divided by the image width and height. The label check fails on coordinates above 1.01 with `non-normalized or out of bounds coordinates`, and Ultralytics skips the whole image as corrupt, not only this row. The right row is `0 0.5 0.5 0.104167 0.185185`."
     },
     {
       "q": "You want to fine-tune YOLO26n on your own frames. Which `model=` argument starts from COCO-pretrained weights?",
@@ -99,7 +99,7 @@
         "Hailo reads the NCNN export directly, so no separate export is needed"
       ],
       "answer": 1,
-      "explain": "Ultralytics states that Hailo export is supported only on Linux x86_64 and needs no Hailo hardware: `format=hailo name=hailo8l` writes `yolo26n.hef` in INT8. YOLO26 on Hailo supports detection, classification, semantic segmentation and depth, but not instance segmentation, pose or OBB."
+      "explain": "Ultralytics states that Hailo export is supported only on Linux x86_64 and needs no Hailo hardware: `format=hailo name=hailo8l` writes the INT8 model `yolo26n_hailo_model/yolo26n.hef` with a `metadata.yaml`. YOLO26 on Hailo supports detection, classification, semantic segmentation and depth, but not instance segmentation, pose or OBB."
     },
     {
       "q": "Find the fault in this dataset before training starts.",
