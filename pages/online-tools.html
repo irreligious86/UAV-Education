@@ -62,130 +62,483 @@
         <p>Официальные инструменты для прошивки, настройки и проверки оборудования БПЛА, сгруппированные по задачам. Каждая ссылка ведёт на сайт самого проекта или его официальную страницу на GitHub; сверено с этими страницами в декабре 2026 года. Версии и цены меняются: последнее слово всегда за страницей по ссылке.</p>
         <p>Веб-инструменты, которые работают с USB-портом, используют Web Serial или WebUSB. Они работают в настольных браузерах на Chromium (Chrome, Edge, Opera); Firefox поддерживает Web Serial на компьютере начиная с версии 151 (Mozilla, май 2026). Если страница инструмента сама называет браузер, это указано ниже.</p>
         <p>Перед любой прошивкой: сохраните <code>diff all</code> или файл параметров, выберите точный таргет своей платы, подключайте USB-кабель с данными напрямую к компьютеру и снимите пропеллеры.</p>
-        <p class="muted">На странице: <a href="#tools-radio">Прошивка и настройка пульта</a> · <a href="#tools-link">Линки управления: ExpressLRS и TBS</a> · <a href="#tools-fc">Полётные контроллеры</a> · <a href="#tools-usb">USB-драйверы и DFU</a> · <a href="#tools-esc">Регуляторы (ESC)</a> · <a href="#tools-video">Видео, VTX и OSD</a> · <a href="#tools-logs">Логи и анализ</a> · <a href="#tools-gnss">GNSS и GPS</a> · <a href="#tools-esp">ESP32 и прошивка самоделок</a> · <a href="#tools-calc">Калькуляторы и справочные таблицы</a> · <a href="#tools-sim">Симуляторы</a> · <a href="#tools-mav">MAVLink и инструменты разработчика</a> · <a href="#tools-plan">Планирование полётов и погода</a></p>
-        <div class="resources-category">
-          <h3 id="tools-radio">📻 Прошивка и настройка пульта</h3>
-          <ul>
-            <li><a href="https://edgetx.org/getedgetx/" target="_blank" rel="noopener noreferrer"><strong>EdgeTX Buddy</strong></a>: Веб-инструмент по адресу buddy.edgetx.org: скачивает EdgeTX и прошивает его в пульт вместе с содержимым SD-карты.<br><span class="muted">Где работает: браузер на Chromium (руководство EdgeTX называет Chrome, Edge, Brave и Opera); драйверы STM32.</span><br>⚠️ Осторожно: сначала сделайте копию SD-карты. Старые пульты на STM32 остаются на ветке 2.11, для неё отдельная ссылка Buddy.</li>
-            <li><a href="https://edgetx.org/getedgetx/" target="_blank" rel="noopener noreferrer"><strong>EdgeTX Companion</strong></a>: Программа для компьютера к EdgeTX, скачивается из релизов EdgeTX на GitHub.<br><span class="muted">Где работает: Windows 64-bit, macOS, Linux.</span><br>⚠️ Осторожно: старые пульты на STM32 используют релиз 2.11.9.</li>
-            <li><a href="https://manual.edgetx.org/" target="_blank" rel="noopener noreferrer"><strong>EdgeTX manual</strong></a>: Официальное руководство: установка и обновление, переход с OpenTX, все меню.<br><span class="muted">Где работает: любой браузер.</span><br>⚠️ Осторожно: для цветных и чёрно-белых пультов разные разделы.</li>
-            <li><a href="https://www.open-tx.org/" target="_blank" rel="noopener noreferrer"><strong>OpenTX Companion</strong></a>: Companion для старой прошивки OpenTX.<br><span class="muted">Где работает: загрузки для компьютера на open-tx.org.</span><br>⚠️ Осторожно: это устаревшая прошивка: последний релиз 2.3.15 (апрель 2022). Поддерживаемый преемник это EdgeTX, в его руководстве описан переход.</li>
+        <nav class="tools-toc" aria-label="На странице">
+          <a href="#tools-radio" data-section="companion"><span aria-hidden="true">📻</span> Прошивка и настройка пульта <span class="tools-toc__n">4</span></a>
+          <a href="#tools-link" data-section="link"><span aria-hidden="true">📡</span> Линки управления: ExpressLRS и TBS <span class="tools-toc__n">5</span></a>
+          <a href="#tools-fc" data-section="betaflight"><span aria-hidden="true">🧠</span> Полётные контроллеры <span class="tools-toc__n">8</span></a>
+          <a href="#tools-usb" data-section="tools"><span aria-hidden="true">🔌</span> USB-драйверы и DFU <span class="tools-toc__n">3</span></a>
+          <a href="#tools-esc" data-section="electronics"><span aria-hidden="true">⚡</span> Регуляторы (ESC) <span class="tools-toc__n">4</span></a>
+          <a href="#tools-video" data-section="px4"><span aria-hidden="true">🎥</span> Видео, VTX и OSD <span class="tools-toc__n">6</span></a>
+          <a href="#tools-logs" data-section="estimation"><span aria-hidden="true">📈</span> Логи и анализ <span class="tools-toc__n">7</span></a>
+          <a href="#tools-gnss" data-section="ardupilot"><span aria-hidden="true">🛰️</span> GNSS и GPS <span class="tools-toc__n">3</span></a>
+          <a href="#tools-esp" data-section="design"><span aria-hidden="true">🛠️</span> ESP32 и прошивка самоделок <span class="tools-toc__n">2</span></a>
+          <a href="#tools-calc" data-section="math"><span aria-hidden="true">🧮</span> Калькуляторы и справочные таблицы <span class="tools-toc__n">5</span></a>
+          <a href="#tools-sim" data-section="inav"><span aria-hidden="true">🎮</span> Симуляторы <span class="tools-toc__n">6</span></a>
+          <a href="#tools-mav" data-section="ros2"><span aria-hidden="true">🔗</span> MAVLink и инструменты разработчика <span class="tools-toc__n">3</span></a>
+          <a href="#tools-plan" data-section="foundation"><span aria-hidden="true">🌦️</span> Планирование полётов и погода <span class="tools-toc__n">2</span></a>
+        </nav>
+        <section class="tools-group" data-section="companion" aria-labelledby="tools-radio">
+          <h3 id="tools-radio" class="tools-group__title"><span class="tools-group__icon" aria-hidden="true">📻</span>Прошивка и настройка пульта</h3>
+          <ul class="tools-grid">
+            <li class="tool-card">
+              <h4 class="tool-card__name">EdgeTX Buddy</h4>
+              <p class="tool-card__what">Веб-инструмент по адресу buddy.edgetx.org: скачивает EdgeTX и прошивает его в пульт вместе с содержимым SD-карты.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">браузер на Chromium (руководство EdgeTX называет Chrome, Edge, Brave и Opera)</span><span class="gc-tag">драйверы STM32</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> сначала сделайте копию SD-карты. Старые пульты на STM32 остаются на ветке 2.11, для неё отдельная ссылка Buddy.</p>
+              <a class="tool-card__link" href="https://edgetx.org/getedgetx/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">edgetx.org</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">EdgeTX Companion</h4>
+              <p class="tool-card__what">Программа для компьютера к EdgeTX, скачивается из релизов EdgeTX на GitHub.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">Windows 64-bit, macOS, Linux</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> старые пульты на STM32 используют релиз 2.11.9.</p>
+              <a class="tool-card__link" href="https://edgetx.org/getedgetx/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">edgetx.org</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">EdgeTX manual</h4>
+              <p class="tool-card__what">Официальное руководство: установка и обновление, переход с OpenTX, все меню.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">любой браузер</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> для цветных и чёрно-белых пультов разные разделы.</p>
+              <a class="tool-card__link" href="https://manual.edgetx.org/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">manual.edgetx.org</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">OpenTX Companion</h4>
+              <p class="tool-card__what">Companion для старой прошивки OpenTX.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">загрузки для компьютера на open-tx.org</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> это устаревшая прошивка: последний релиз 2.3.15 (апрель 2022). Поддерживаемый преемник это EdgeTX, в его руководстве описан переход.</p>
+              <a class="tool-card__link" href="https://www.open-tx.org/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">open-tx.org</span> <span aria-hidden="true">↗</span></a>
+            </li>
           </ul>
-        </div>
-        <div class="resources-category">
-          <h3 id="tools-link">📡 Линки управления: ExpressLRS и TBS</h3>
-          <ul>
-            <li><a href="https://expresslrs.github.io/web-flasher/" target="_blank" rel="noopener noreferrer"><strong>ExpressLRS Web Flasher</strong></a>: Официальный веб-прошивальщик ExpressLRS 3.x и новее: UART, passthrough через Betaflight, passthrough через EdgeTX, ST-Link, Wi-Fi.<br><span class="muted">Где работает: браузер; страница не называет требований к браузеру.</span><br>⚠️ Осторожно: выбирайте точный таргет со страницы своего устройства на expresslrs.org.</li>
-            <li><a href="https://github.com/ExpressLRS/ExpressLRS-Configurator/releases/latest" target="_blank" rel="noopener noreferrer"><strong>ExpressLRS Configurator</strong></a>: Программа для компьютера: собирает и прошивает передатчики, приёмники и бэкпаки ELRS; способ, который рекомендует expresslrs.org.<br><span class="muted">Где работает: Windows, macOS (Intel и Apple silicon), Linux.</span><br>⚠️ Осторожно: перед прошивкой проверьте таргет на странице своего устройства на expresslrs.org.</li>
-            <li><a href="https://www.expresslrs.org/software/updating/wifi-updating/" target="_blank" rel="noopener noreferrer"><strong>ExpressLRS Wi-Fi update and Web UI</strong></a>: Обновление передатчика или приёмника через его собственную веб-страницу: подключиться к точке ExpressLRS TX или RX и открыть http://10.0.0.1/.<br><span class="muted">Где работает: любое устройство с Wi-Fi и браузером.</span><br>⚠️ Осторожно: загружайте только .bin, собранный под этот таргет, и не отключайте питание во время обновления.</li>
-            <li><a href="https://www.expresslrs.org/hardware/backpack/esp-backpack/" target="_blank" rel="noopener noreferrer"><strong>ExpressLRS Backpack</strong></a>: Дополнительный ESP-модуль, который связывает передатчик ELRS с очками по ESP-NOW, чтобы очки следовали за каналом VTX.<br><span class="muted">Где работает: прошивается из вкладки Backpack в Configurator.</span><br>⚠️ Осторожно: при загрузке по Wi-Fi не распаковывайте firmware.bin.gz.</li>
-            <li><a href="https://team-blacksheep.com/download" target="_blank" rel="noopener noreferrer"><strong>TBS Agent Web, Agent Desktop, Agent Lite</strong></a>: Инструменты TBS для обновления и настройки продуктов TBS; Agent Lite это Lua-скрипт на пульте.<br><span class="muted">Где работает: Agent Web: Chrome и USB-кабель с данными (Windows, macOS, Linux, Android). Desktop: Windows, macOS, Linux.</span><br>⚠️ Осторожно: TBS рекомендует Agent Web большинству пользователей; старого названия Agent X на странице загрузок больше нет.</li>
+        </section>
+        <section class="tools-group" data-section="link" aria-labelledby="tools-link">
+          <h3 id="tools-link" class="tools-group__title"><span class="tools-group__icon" aria-hidden="true">📡</span>Линки управления: ExpressLRS и TBS</h3>
+          <ul class="tools-grid">
+            <li class="tool-card">
+              <h4 class="tool-card__name">ExpressLRS Web Flasher</h4>
+              <p class="tool-card__what">Официальный веб-прошивальщик ExpressLRS 3.x и новее: UART, passthrough через Betaflight, passthrough через EdgeTX, ST-Link, Wi-Fi.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">браузер</span><span class="gc-tag">страница не называет требований к браузеру</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> выбирайте точный таргет со страницы своего устройства на expresslrs.org.</p>
+              <a class="tool-card__link" href="https://expresslrs.github.io/web-flasher/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">expresslrs.github.io</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">ExpressLRS Configurator</h4>
+              <p class="tool-card__what">Программа для компьютера: собирает и прошивает передатчики, приёмники и бэкпаки ELRS; способ, который рекомендует expresslrs.org.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">Windows, macOS (Intel и Apple silicon), Linux</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> перед прошивкой проверьте таргет на странице своего устройства на expresslrs.org.</p>
+              <a class="tool-card__link" href="https://github.com/ExpressLRS/ExpressLRS-Configurator/releases/latest" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">github.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">ExpressLRS Wi-Fi update and Web UI</h4>
+              <p class="tool-card__what">Обновление передатчика или приёмника через его собственную веб-страницу: подключиться к точке ExpressLRS TX или RX и открыть http://10.0.0.1/.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">любое устройство с Wi-Fi и браузером</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> загружайте только .bin, собранный под этот таргет, и не отключайте питание во время обновления.</p>
+              <a class="tool-card__link" href="https://www.expresslrs.org/software/updating/wifi-updating/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">expresslrs.org</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">ExpressLRS Backpack</h4>
+              <p class="tool-card__what">Дополнительный ESP-модуль, который связывает передатчик ELRS с очками по ESP-NOW, чтобы очки следовали за каналом VTX.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">прошивается из вкладки Backpack в Configurator</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> при загрузке по Wi-Fi не распаковывайте firmware.bin.gz.</p>
+              <a class="tool-card__link" href="https://www.expresslrs.org/hardware/backpack/esp-backpack/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">expresslrs.org</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">TBS Agent Web, Agent Desktop, Agent Lite</h4>
+              <p class="tool-card__what">Инструменты TBS для обновления и настройки продуктов TBS; Agent Lite это Lua-скрипт на пульте.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">Agent Web: Chrome и USB-кабель с данными (Windows, macOS, Linux, Android). Desktop: Windows, macOS, Linux</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> TBS рекомендует Agent Web большинству пользователей; старого названия Agent X на странице загрузок больше нет.</p>
+              <a class="tool-card__link" href="https://team-blacksheep.com/download" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">team-blacksheep.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
           </ul>
-        </div>
-        <div class="resources-category">
-          <h3 id="tools-fc">🧠 Полётные контроллеры</h3>
-          <ul>
-            <li><a href="https://app.betaflight.com/" target="_blank" rel="noopener noreferrer"><strong>Betaflight App</strong></a>: Инструмент настройки и управления Betaflight: PID и рейты, OSD, прошивка, просмотр blackbox и другое.<br><span class="muted">Где работает: настольный браузер на Chromium (Chrome, Edge) с WebSerial и WebUSB; ставится как приложение и работает офлайн; есть приложения для Android и iOS.</span><br>⚠️ Осторожно: Betaflight предупреждает, что Brave может работать ненадёжно. Старые версии есть только как обычные программы для Windows, macOS, Linux и Android на странице релизов.</li>
-            <li><a href="https://betaflight.com/docs/wiki/guides/current/Build-Options" target="_blank" rel="noopener noreferrer"><strong>Betaflight Cloud Build options</strong></a>: Как выбрать функции, которые попадут в прошивку, во вкладке Firmware Flasher; файл собирает облачный сервер.<br><span class="muted">Где работает: внутри Betaflight App; Custom Defines только в режиме эксперта.</span><br>⚠️ Осторожно: выберите протокол приёмника и нужный OSD (MAX7456 для аналога, MSP DisplayPort для цифры); слишком много опций и сборка не пройдёт.</li>
-            <li><a href="https://github.com/iNavFlight/inav-configurator/releases" target="_blank" rel="noopener noreferrer"><strong>INAV Configurator</strong></a>: Отдельная программа для компьютера, конфигуратор прошивки INAV.<br><span class="muted">Где работает: Windows, Linux (x64, arm64), macOS (Intel, Apple silicon); веб-версии нет.</span><br>⚠️ Осторожно: мажорная версия Configurator должна совпадать с прошивкой; сборка для Windows не подписана, официальные релизы для macOS подписаны.</li>
-            <li><a href="https://ardupilot.org/planner/" target="_blank" rel="noopener noreferrer"><strong>Mission Planner</strong></a>: Наземная станция ArduPilot: миссии, параметры, логи, SITL.<br><span class="muted">Где работает: сделана для Windows; на Linux через Mono работает нестабильно; стабильной версии для macOS нет.</span><br>⚠️ Осторожно: на Linux добавьте пользователя в группу dialout.</li>
-            <li><a href="https://qgroundcontrol.com/" target="_blank" rel="noopener noreferrer"><strong>QGroundControl</strong></a>: Наземная станция MAVLink для PX4 и ArduPilot.<br><span class="muted">Где работает: Windows, macOS, Linux, Android; iOS в бете.</span></li>
-            <li><a href="https://ardupilot.org/dev/docs/pre-built-binaries.html" target="_blank" rel="noopener noreferrer"><strong>ArduPilot pre-built firmware</strong></a>: Где лежат официальные бинарники (firmware.ardupilot.org): тип аппарата, затем stable, beta или latest, затем плата.<br><span class="muted">Где работает: .apj для наземной станции, _with_bl.hex для DFU.</span><br>⚠️ Осторожно: ArduPilot помечает latest как почти не тестированную: летайте на stable и прошивайте через кабель с данными напрямую в компьютер, без хаба.</li>
-            <li><a href="https://custom.ardupilot.org/" target="_blank" rel="noopener noreferrer"><strong>ArduPilot Custom Firmware Builder</strong></a>: Веб-приложение проекта ArduPilot: собирает прошивку только с выбранными функциями и выдаёт .apj.<br><span class="muted">Где работает: любой браузер.</span><br>⚠️ Осторожно: удаление функции удаляет и всё, что от неё зависит; слишком большой набор для платы не соберётся.</li>
-            <li><a href="https://docs.px4.io/main/en/config/firmware.html" target="_blank" rel="noopener noreferrer"><strong>PX4 firmware loading</strong></a>: Руководство PX4 по прошивке через QGroundControl: Vehicle Setup, Firmware, PX4 stable, beta, developer или свой файл.<br><span class="muted">Где работает: QGroundControl на компьютере.</span><br>⚠️ Осторожно: начинайте с отключённой платы без батареи, затем подключайте напрямую, без хаба.</li>
+        </section>
+        <section class="tools-group" data-section="betaflight" aria-labelledby="tools-fc">
+          <h3 id="tools-fc" class="tools-group__title"><span class="tools-group__icon" aria-hidden="true">🧠</span>Полётные контроллеры</h3>
+          <ul class="tools-grid">
+            <li class="tool-card">
+              <h4 class="tool-card__name">Betaflight App</h4>
+              <p class="tool-card__what">Инструмент настройки и управления Betaflight: PID и рейты, OSD, прошивка, просмотр blackbox и другое.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">настольный браузер на Chromium (Chrome, Edge) с WebSerial и WebUSB</span><span class="gc-tag">ставится как приложение и работает офлайн</span><span class="gc-tag">есть приложения для Android и iOS</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> Betaflight предупреждает, что Brave может работать ненадёжно. Старые версии есть только как обычные программы для Windows, macOS, Linux и Android на странице релизов.</p>
+              <a class="tool-card__link" href="https://app.betaflight.com/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">app.betaflight.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">Betaflight Cloud Build options</h4>
+              <p class="tool-card__what">Как выбрать функции, которые попадут в прошивку, во вкладке Firmware Flasher; файл собирает облачный сервер.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">внутри Betaflight App</span><span class="gc-tag">Custom Defines только в режиме эксперта</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> выберите протокол приёмника и нужный OSD (MAX7456 для аналога, MSP DisplayPort для цифры); слишком много опций и сборка не пройдёт.</p>
+              <a class="tool-card__link" href="https://betaflight.com/docs/wiki/guides/current/Build-Options" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">betaflight.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">INAV Configurator</h4>
+              <p class="tool-card__what">Отдельная программа для компьютера, конфигуратор прошивки INAV.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">Windows, Linux (x64, arm64), macOS (Intel, Apple silicon)</span><span class="gc-tag">веб-версии нет</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> мажорная версия Configurator должна совпадать с прошивкой; сборка для Windows не подписана, официальные релизы для macOS подписаны.</p>
+              <a class="tool-card__link" href="https://github.com/iNavFlight/inav-configurator/releases" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">github.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">Mission Planner</h4>
+              <p class="tool-card__what">Наземная станция ArduPilot: миссии, параметры, логи, SITL.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">сделана для Windows</span><span class="gc-tag">на Linux через Mono работает нестабильно</span><span class="gc-tag">стабильной версии для macOS нет</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> на Linux добавьте пользователя в группу dialout.</p>
+              <a class="tool-card__link" href="https://ardupilot.org/planner/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">ardupilot.org</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">QGroundControl</h4>
+              <p class="tool-card__what">Наземная станция MAVLink для PX4 и ArduPilot.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">Windows, macOS, Linux, Android</span><span class="gc-tag">iOS в бете</span></p>
+              <a class="tool-card__link" href="https://qgroundcontrol.com/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">qgroundcontrol.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">ArduPilot pre-built firmware</h4>
+              <p class="tool-card__what">Где лежат официальные бинарники (firmware.ardupilot.org): тип аппарата, затем stable, beta или latest, затем плата.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">.apj для наземной станции, _with_bl.hex для DFU</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> ArduPilot помечает latest как почти не тестированную: летайте на stable и прошивайте через кабель с данными напрямую в компьютер, без хаба.</p>
+              <a class="tool-card__link" href="https://ardupilot.org/dev/docs/pre-built-binaries.html" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">ardupilot.org</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">ArduPilot Custom Firmware Builder</h4>
+              <p class="tool-card__what">Веб-приложение проекта ArduPilot: собирает прошивку только с выбранными функциями и выдаёт .apj.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">любой браузер</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> удаление функции удаляет и всё, что от неё зависит; слишком большой набор для платы не соберётся.</p>
+              <a class="tool-card__link" href="https://custom.ardupilot.org/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">custom.ardupilot.org</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">PX4 firmware loading</h4>
+              <p class="tool-card__what">Руководство PX4 по прошивке через QGroundControl: Vehicle Setup, Firmware, PX4 stable, beta, developer или свой файл.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">QGroundControl на компьютере</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> начинайте с отключённой платы без батареи, затем подключайте напрямую, без хаба.</p>
+              <a class="tool-card__link" href="https://docs.px4.io/main/en/config/firmware.html" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">docs.px4.io</span> <span aria-hidden="true">↗</span></a>
+            </li>
           </ul>
-        </div>
-        <div class="resources-category">
-          <h3 id="tools-usb">🔌 USB-драйверы и DFU</h3>
-          <ul>
-            <li><a href="https://github.com/ImpulseRC/ImpulseRC_Driver_Fixer" target="_blank" rel="noopener noreferrer"><strong>ImpulseRC Driver Fixer</strong></a>: Ставит драйверы serial и DFU для полётных контроллеров STM32 F3, F4 и F7; на него ссылается страница Betaflight об установке прошивки.<br><span class="muted">Где работает: Windows.</span><br>⚠️ Осторожно: скачивайте только из этого репозитория: в поиске попадаются неофициальные копии.</li>
-            <li><a href="https://www.st.com/en/development-tools/stm32cubeprog.html" target="_blank" rel="noopener noreferrer"><strong>STM32CubeProgrammer</strong></a>: Программатор ST для STM32 через USB DFU, SWD, JTAG и UART; ArduPilot использует его для прошивки _with_bl.hex.<br><span class="muted">Где работает: Windows, Linux, macOS.</span><br>⚠️ Осторожно: ST выдаёт загрузку после заявки через форму, это может занять до 48 часов.</li>
-            <li><a href="https://zadig.akeo.ie/" target="_blank" rel="noopener noreferrer"><strong>Zadig</strong></a>: Ставит универсальные USB-драйверы (WinUSB, libusb-win32, libusbK) на выбранное устройство.<br><span class="muted">Где работает: Windows 7 и новее.</span><br>⚠️ Осторожно: проверьте, что программа подписана Akeo Consulting.</li>
+        </section>
+        <section class="tools-group" data-section="tools" aria-labelledby="tools-usb">
+          <h3 id="tools-usb" class="tools-group__title"><span class="tools-group__icon" aria-hidden="true">🔌</span>USB-драйверы и DFU</h3>
+          <ul class="tools-grid">
+            <li class="tool-card">
+              <h4 class="tool-card__name">ImpulseRC Driver Fixer</h4>
+              <p class="tool-card__what">Ставит драйверы serial и DFU для полётных контроллеров STM32 F3, F4 и F7; на него ссылается страница Betaflight об установке прошивки.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">Windows</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> скачивайте только из этого репозитория: в поиске попадаются неофициальные копии.</p>
+              <a class="tool-card__link" href="https://github.com/ImpulseRC/ImpulseRC_Driver_Fixer" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">github.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">STM32CubeProgrammer</h4>
+              <p class="tool-card__what">Программатор ST для STM32 через USB DFU, SWD, JTAG и UART; ArduPilot использует его для прошивки _with_bl.hex.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">Windows, Linux, macOS</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> ST выдаёт загрузку после заявки через форму, это может занять до 48 часов.</p>
+              <a class="tool-card__link" href="https://www.st.com/en/development-tools/stm32cubeprog.html" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">st.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">Zadig</h4>
+              <p class="tool-card__what">Ставит универсальные USB-драйверы (WinUSB, libusb-win32, libusbK) на выбранное устройство.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">Windows 7 и новее</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> проверьте, что программа подписана Akeo Consulting.</p>
+              <a class="tool-card__link" href="https://zadig.akeo.ie/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">zadig.akeo.ie</span> <span aria-hidden="true">↗</span></a>
+            </li>
           </ul>
-        </div>
-        <div class="resources-category">
-          <h3 id="tools-esc">⚡ Регуляторы (ESC)</h3>
-          <ul>
-            <li><a href="https://esc-configurator.com/" target="_blank" rel="noopener noreferrer"><strong>ESC Configurator</strong></a>: Прошивает и настраивает регуляторы BLHeli_S, Bluejay и AM32 из браузера, через полётный контроллер.<br><span class="muted">Где работает: браузер; страница не называет требований к браузеру.</span><br>⚠️ Осторожно: неудачная прошивка может окирпичить регулятор (README Bluejay отсылает к C2-прошивальщику для восстановления): пропеллеры снять, текущие настройки сначала прочитать.</li>
-            <li><a href="https://github.com/bird-sanctuary/bluejay" target="_blank" rel="noopener noreferrer"><strong>Bluejay</strong></a>: Открытый преемник BLHeli_S для регуляторов на EFM8 BB21/BB51, с двунаправленным DShot (телеметрия оборотов).<br><span class="muted">Где работает: прошивается через ESC Configurator.</span><br>⚠️ Осторожно: регуляторы на BB10 устарели, их последний релиз 0.18.1.</li>
-            <li><a href="https://github.com/am32-firmware/AM32" target="_blank" rel="noopener noreferrer"><strong>AM32</strong></a>: Открытая прошивка для регуляторов на ARM (STM32, GD32, AT32 и других); README ссылается на её веб-конфигуратор am32.ca.<br><span class="muted">Где работает: am32.ca или ESC Configurator; конфигураторы для Windows и Linux.</span><br>⚠️ Осторожно: пустому регулятору нужен загрузчик под его MCU и сигнальный пин, прошитый через ST-LINK или аналог.</li>
-            <li><a href="https://github.com/bitdump/BLHeli" target="_blank" rel="noopener noreferrer"><strong>BLHeliSuite (BLHeli and BLHeli_S)</strong></a>: Оригинальная программа для Windows для прошивки и настройки BLHeli и BLHeli_S; ссылка на загрузку в README.<br><span class="muted">Где работает: Windows.</span><br>⚠️ Осторожно: BLHeli_32 закрытая прошивка, её серверы, по сообщениям, отключены в июне 2024, поэтому прошить её больше нельзя (сообщает <a href="https://oscarliang.com/end-of-blheli_32/" target="_blank" rel="noopener noreferrer">Oscar Liang</a>; официальный репозиторий об этом молчит). Уже прошитые регуляторы продолжают работать.</li>
+        </section>
+        <section class="tools-group" data-section="electronics" aria-labelledby="tools-esc">
+          <h3 id="tools-esc" class="tools-group__title"><span class="tools-group__icon" aria-hidden="true">⚡</span>Регуляторы (ESC)</h3>
+          <ul class="tools-grid">
+            <li class="tool-card">
+              <h4 class="tool-card__name">ESC Configurator</h4>
+              <p class="tool-card__what">Прошивает и настраивает регуляторы BLHeli_S, Bluejay и AM32 из браузера, через полётный контроллер.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">браузер</span><span class="gc-tag">страница не называет требований к браузеру</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> неудачная прошивка может окирпичить регулятор (README Bluejay отсылает к C2-прошивальщику для восстановления): пропеллеры снять, текущие настройки сначала прочитать.</p>
+              <a class="tool-card__link" href="https://esc-configurator.com/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">esc-configurator.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">Bluejay</h4>
+              <p class="tool-card__what">Открытый преемник BLHeli_S для регуляторов на EFM8 BB21/BB51, с двунаправленным DShot (телеметрия оборотов).</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">прошивается через ESC Configurator</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> регуляторы на BB10 устарели, их последний релиз 0.18.1.</p>
+              <a class="tool-card__link" href="https://github.com/bird-sanctuary/bluejay" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">github.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">AM32</h4>
+              <p class="tool-card__what">Открытая прошивка для регуляторов на ARM (STM32, GD32, AT32 и других); README ссылается на её веб-конфигуратор am32.ca.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">am32.ca или ESC Configurator</span><span class="gc-tag">конфигураторы для Windows и Linux</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> пустому регулятору нужен загрузчик под его MCU и сигнальный пин, прошитый через ST-LINK или аналог.</p>
+              <a class="tool-card__link" href="https://github.com/am32-firmware/AM32" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">github.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">BLHeliSuite (BLHeli and BLHeli_S)</h4>
+              <p class="tool-card__what">Оригинальная программа для Windows для прошивки и настройки BLHeli и BLHeli_S; ссылка на загрузку в README.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">Windows</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> BLHeli_32 закрытая прошивка, её серверы, по сообщениям, отключены в июне 2024, поэтому прошить её больше нельзя (сообщает <a href="https://oscarliang.com/end-of-blheli_32/" target="_blank" rel="noopener noreferrer">Oscar Liang</a>; официальный репозиторий об этом молчит). Уже прошитые регуляторы продолжают работать.</p>
+              <a class="tool-card__link" href="https://github.com/bitdump/BLHeli" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">github.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
           </ul>
-        </div>
-        <div class="resources-category">
-          <h3 id="tools-video">🎥 Видео, VTX и OSD</h3>
-          <ul>
-            <li><a href="https://betaflight.com/docs/wiki/guides/current/VTX-Tables" target="_blank" rel="noopener noreferrer"><strong>Betaflight VTX tables</strong></a>: Готовые файлы vtxtable для SmartAudio, Tramp и RTC6705: во вкладке Video Transmitter Load from file, затем Save.<br><span class="muted">Где работает: Betaflight App.</span><br>⚠️ Осторожно: берите файл под свою модель VTX, протокол и регион и обрежьте каналы и мощность под местный закон.</li>
-            <li><a href="https://www.betaflight.com/docs/wiki/app/osd-tab" target="_blank" rel="noopener noreferrer"><strong>Betaflight OSD tab and Font Manager</strong></a>: Расставляет элементы OSD в трёх профилях, задаёт алармы, загружает шрифты и логотип загрузки.<br><span class="muted">Где работает: Betaflight App; аналог (MAX7456) или цифра (MSP DisplayPort).</span><br>⚠️ Осторожно: шрифт не записан, пока не нажата Upload Font; на аналоге PAL/NTSC должен совпадать с камерой.</li>
-            <li><a href="https://www.hd-zero.com/document" target="_blank" rel="noopener noreferrer"><strong>HDZero firmware and Programmer</strong></a>: Прошивки для VTX и очков HDZero и утилита HDZero Programmer.<br><span class="muted">Где работает: Programmer для Windows; VTX можно прошить и из очков.</span><br>⚠️ Осторожно: выбирайте точный тип VTX; разблокировка low band или 1 Вт зависит от региона и лицензии.</li>
-            <li><a href="https://www.caddxfpv.com/pages/download-center" target="_blank" rel="noopener noreferrer"><strong>Walksnail Avatar download center</strong></a>: Прошивки Avatar и Caddx PC Tool.<br><span class="muted">Где работает: PC Tool для Windows, macOS, Linux.</span><br>⚠️ Осторожно: страница не говорит, какой файл для очков, а какой для VTX: проверьте по инструкции к изделию.</li>
-            <li><a href="https://www.dji.com/downloads/softwares/dji-assistant-2-dji-fpv-series" target="_blank" rel="noopener noreferrer"><strong>DJI Assistant 2</strong></a>: Программа DJI для прошивки и управления устройствами.<br><span class="muted">Где работает: компьютер; на этой странице FPV-серии ОС не указаны, смотрите требования на странице загрузок своего изделия.</span><br>⚠️ Осторожно: у DJI несколько вариантов: берите тот, что указан на странице загрузок вашего изделия.</li>
-            <li><a href="https://fpv.wtf/" target="_blank" rel="noopener noreferrer"><strong>fpv.wtf (WTFOS)</strong></a>: Проект сообщества, не DJI: получает root на старых очках и эйр-юнитах DJI и ставит пакеты вроде msp-osd.<br><span class="muted">Где работает: веб-конфигуратор; Goggles V1/V2, Air Unit, Vista только на определённых прошивках.</span><br>⚠️ Осторожно: неофициально и на свой риск; O4, Goggles 2, Integra и Goggles 3 не поддерживаются.</li>
+        </section>
+        <section class="tools-group" data-section="px4" aria-labelledby="tools-video">
+          <h3 id="tools-video" class="tools-group__title"><span class="tools-group__icon" aria-hidden="true">🎥</span>Видео, VTX и OSD</h3>
+          <ul class="tools-grid">
+            <li class="tool-card">
+              <h4 class="tool-card__name">Betaflight VTX tables</h4>
+              <p class="tool-card__what">Готовые файлы vtxtable для SmartAudio, Tramp и RTC6705: во вкладке Video Transmitter Load from file, затем Save.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">Betaflight App</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> берите файл под свою модель VTX, протокол и регион и обрежьте каналы и мощность под местный закон.</p>
+              <a class="tool-card__link" href="https://betaflight.com/docs/wiki/guides/current/VTX-Tables" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">betaflight.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">Betaflight OSD tab and Font Manager</h4>
+              <p class="tool-card__what">Расставляет элементы OSD в трёх профилях, задаёт алармы, загружает шрифты и логотип загрузки.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">Betaflight App</span><span class="gc-tag">аналог (MAX7456) или цифра (MSP DisplayPort)</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> шрифт не записан, пока не нажата Upload Font; на аналоге PAL/NTSC должен совпадать с камерой.</p>
+              <a class="tool-card__link" href="https://www.betaflight.com/docs/wiki/app/osd-tab" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">betaflight.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">HDZero firmware and Programmer</h4>
+              <p class="tool-card__what">Прошивки для VTX и очков HDZero и утилита HDZero Programmer.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">Programmer для Windows</span><span class="gc-tag">VTX можно прошить и из очков</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> выбирайте точный тип VTX; разблокировка low band или 1 Вт зависит от региона и лицензии.</p>
+              <a class="tool-card__link" href="https://www.hd-zero.com/document" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">hd-zero.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">Walksnail Avatar download center</h4>
+              <p class="tool-card__what">Прошивки Avatar и Caddx PC Tool.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">PC Tool для Windows, macOS, Linux</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> страница не говорит, какой файл для очков, а какой для VTX: проверьте по инструкции к изделию.</p>
+              <a class="tool-card__link" href="https://www.caddxfpv.com/pages/download-center" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">caddxfpv.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">DJI Assistant 2</h4>
+              <p class="tool-card__what">Программа DJI для прошивки и управления устройствами.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">компьютер</span><span class="gc-tag">на этой странице FPV-серии ОС не указаны, смотрите требования на странице загрузок своего изделия</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> у DJI несколько вариантов: берите тот, что указан на странице загрузок вашего изделия.</p>
+              <a class="tool-card__link" href="https://www.dji.com/downloads/softwares/dji-assistant-2-dji-fpv-series" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">dji.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">fpv.wtf (WTFOS)</h4>
+              <p class="tool-card__what">Проект сообщества, не DJI: получает root на старых очках и эйр-юнитах DJI и ставит пакеты вроде msp-osd.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">веб-конфигуратор</span><span class="gc-tag">Goggles V1/V2, Air Unit, Vista только на определённых прошивках</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> неофициально и на свой риск; O4, Goggles 2, Integra и Goggles 3 не поддерживаются.</p>
+              <a class="tool-card__link" href="https://fpv.wtf/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">fpv.wtf</span> <span aria-hidden="true">↗</span></a>
+            </li>
           </ul>
-        </div>
-        <div class="resources-category">
-          <h3 id="tools-logs">📈 Логи и анализ</h3>
-          <ul>
-            <li><a href="https://betaflight.com/blog/2026/08/20/blackbox-explorer-is-now-part-of-the-app" target="_blank" rel="noopener noreferrer"><strong>Betaflight Blackbox Viewer</strong></a>: С версии 2026.6 просмотр blackbox это вкладка Betaflight App: в вебе, в версиях для компьютера и телефона.<br><span class="muted">Где работает: Betaflight App.</span><br>⚠️ Осторожно: старый сайт blackbox.betaflight.com это замороженная сборка без поддержки.</li>
-            <li><a href="https://github.com/iNavFlight/blackbox-log-viewer/releases" target="_blank" rel="noopener noreferrer"><strong>INAV Blackbox Explorer</strong></a>: Программа для просмотра логов blackbox INAV.<br><span class="muted">Где работает: релизы для компьютера на GitHub.</span><br>⚠️ Осторожно: сверяйте заметки к релизу со своей версией INAV.</li>
-            <li><a href="https://pidtoolbox.com/" target="_blank" rel="noopener noreferrer"><strong>PIDtoolbox</strong></a>: Анализ настройки по логам Betaflight, INAV, KISS и ArduPilot: спектры, step response.<br><span class="muted">Где работает: веб-приложение или программа (Windows, macOS, Linux).</span><br>⚠️ Осторожно: бесплатно есть Log Viewer, информация о настройках, синхронизация с видео и Lite-приложение; спектры и step response только на уровне Patreon.</li>
-            <li><a href="https://plot.ardupilot.org/" target="_blank" rel="noopener noreferrer"><strong>UAV Log Viewer</strong></a>: Веб-просмотрщик логов .bin и .tlog от ArduPilot: графики, 3D-повтор полёта, параметры.<br><span class="muted">Где работает: Chrome, Chromium или Firefox.</span><br>⚠️ Осторожно: по словам ArduPilot, почти все вычисления идут локально в браузере.</li>
-            <li><a href="https://ardupilot.org/copter/docs/common-webtools.html" target="_blank" rel="noopener noreferrer"><strong>ArduPilot WebTools</strong></a>: Инструменты в браузере на firmware.ardupilot.org: Hardware Report, MAGFit (калибровка компаса по логу), Filter Review, Filter Tool, PID Review.<br><span class="muted">Где работает: браузер.</span><br>⚠️ Осторожно: инструменты фильтров и PID ArduPilot помечает как продвинутые.</li>
-            <li><a href="https://logs.px4.io/" target="_blank" rel="noopener noreferrer"><strong>PX4 Flight Review</strong></a>: Загружаете ULog и получаете по ссылке отчёт с графиками и анализом.<br><span class="muted">Где работает: браузер.</span><br>⚠️ Осторожно: сайт показывает публичные логи: считайте загрузку потенциально публичной.</li>
-            <li><a href="https://www.plotjuggler.io/" target="_blank" rel="noopener noreferrer"><strong>PlotJuggler</strong></a>: Бесплатный открытый просмотрщик временных рядов; документация PX4 называет его одним из лучших инструментов для ULog.<br><span class="muted">Где работает: веб-приложение, Windows, macOS на Apple silicon, Linux.</span><br>⚠️ Осторожно: используйте только plotjuggler.io.</li>
+        </section>
+        <section class="tools-group" data-section="estimation" aria-labelledby="tools-logs">
+          <h3 id="tools-logs" class="tools-group__title"><span class="tools-group__icon" aria-hidden="true">📈</span>Логи и анализ</h3>
+          <ul class="tools-grid">
+            <li class="tool-card">
+              <h4 class="tool-card__name">Betaflight Blackbox Viewer</h4>
+              <p class="tool-card__what">С версии 2026.6 просмотр blackbox это вкладка Betaflight App: в вебе, в версиях для компьютера и телефона.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">Betaflight App</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> старый сайт blackbox.betaflight.com это замороженная сборка без поддержки.</p>
+              <a class="tool-card__link" href="https://betaflight.com/blog/2026/08/20/blackbox-explorer-is-now-part-of-the-app" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">betaflight.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">INAV Blackbox Explorer</h4>
+              <p class="tool-card__what">Программа для просмотра логов blackbox INAV.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">релизы для компьютера на GitHub</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> сверяйте заметки к релизу со своей версией INAV.</p>
+              <a class="tool-card__link" href="https://github.com/iNavFlight/blackbox-log-viewer/releases" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">github.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">PIDtoolbox</h4>
+              <p class="tool-card__what">Анализ настройки по логам Betaflight, INAV, KISS и ArduPilot: спектры, step response.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">веб-приложение или программа (Windows, macOS, Linux)</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> бесплатно есть Log Viewer, информация о настройках, синхронизация с видео и Lite-приложение; спектры и step response только на уровне Patreon.</p>
+              <a class="tool-card__link" href="https://pidtoolbox.com/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">pidtoolbox.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">UAV Log Viewer</h4>
+              <p class="tool-card__what">Веб-просмотрщик логов .bin и .tlog от ArduPilot: графики, 3D-повтор полёта, параметры.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">Chrome, Chromium или Firefox</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> по словам ArduPilot, почти все вычисления идут локально в браузере.</p>
+              <a class="tool-card__link" href="https://plot.ardupilot.org/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">plot.ardupilot.org</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">ArduPilot WebTools</h4>
+              <p class="tool-card__what">Инструменты в браузере на firmware.ardupilot.org: Hardware Report, MAGFit (калибровка компаса по логу), Filter Review, Filter Tool, PID Review.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">браузер</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> инструменты фильтров и PID ArduPilot помечает как продвинутые.</p>
+              <a class="tool-card__link" href="https://ardupilot.org/copter/docs/common-webtools.html" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">ardupilot.org</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">PX4 Flight Review</h4>
+              <p class="tool-card__what">Загружаете ULog и получаете по ссылке отчёт с графиками и анализом.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">браузер</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> сайт показывает публичные логи: считайте загрузку потенциально публичной.</p>
+              <a class="tool-card__link" href="https://logs.px4.io/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">logs.px4.io</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">PlotJuggler</h4>
+              <p class="tool-card__what">Бесплатный открытый просмотрщик временных рядов; документация PX4 называет его одним из лучших инструментов для ULog.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">веб-приложение, Windows, macOS на Apple silicon, Linux</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> используйте только plotjuggler.io.</p>
+              <a class="tool-card__link" href="https://www.plotjuggler.io/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">plotjuggler.io</span> <span aria-hidden="true">↗</span></a>
+            </li>
           </ul>
-        </div>
-        <div class="resources-category">
-          <h3 id="tools-gnss">🛰️ GNSS и GPS</h3>
-          <ul>
-            <li><a href="https://www.u-blox.com/en/product/u-center" target="_blank" rel="noopener noreferrer"><strong>u-blox u-center</strong></a>: Инструмент u-blox для проверки и настройки приёмников M8, M9 и F9.<br><span class="muted">Где работает: Windows.</span><br>⚠️ Осторожно: u-blox помечает продукт как больше недоступный, хотя ссылка на загрузку ещё есть; ArduPilot пишет, что обычным пользователям ручная настройка через u-center, как правило, не нужна.</li>
-            <li><a href="https://www.u-blox.com/en/u-center-2" target="_blank" rel="noopener noreferrer"><strong>u-blox u-center 2</strong></a>: Новый инструмент для приёмников M10, F10 и X20.<br><span class="muted">Где работает: Windows.</span><br>⚠️ Осторожно: u-blox помечает продукт как больше недоступный, хотя ссылка на загрузку ещё есть; M8, M9 и F9 он не поддерживает.</li>
-            <li><a href="https://ardupilot.org/copter/docs/common-positioning-landing-page.html" target="_blank" rel="noopener noreferrer"><strong>ArduPilot GPS and compass</strong></a>: Страницы ArduPilot про GPS: автонастройка, параметры u-blox Gen 9+, обновление прошивки F9P.<br><span class="muted">Где работает: любой браузер.</span></li>
+        </section>
+        <section class="tools-group" data-section="ardupilot" aria-labelledby="tools-gnss">
+          <h3 id="tools-gnss" class="tools-group__title"><span class="tools-group__icon" aria-hidden="true">🛰️</span>GNSS и GPS</h3>
+          <ul class="tools-grid">
+            <li class="tool-card">
+              <h4 class="tool-card__name">u-blox u-center</h4>
+              <p class="tool-card__what">Инструмент u-blox для проверки и настройки приёмников M8, M9 и F9.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">Windows</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> u-blox помечает продукт как больше недоступный, хотя ссылка на загрузку ещё есть; ArduPilot пишет, что обычным пользователям ручная настройка через u-center, как правило, не нужна.</p>
+              <a class="tool-card__link" href="https://www.u-blox.com/en/product/u-center" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">u-blox.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">u-blox u-center 2</h4>
+              <p class="tool-card__what">Новый инструмент для приёмников M10, F10 и X20.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">Windows</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> u-blox помечает продукт как больше недоступный, хотя ссылка на загрузку ещё есть; M8, M9 и F9 он не поддерживает.</p>
+              <a class="tool-card__link" href="https://www.u-blox.com/en/u-center-2" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">u-blox.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">ArduPilot GPS and compass</h4>
+              <p class="tool-card__what">Страницы ArduPilot про GPS: автонастройка, параметры u-blox Gen 9+, обновление прошивки F9P.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">любой браузер</span></p>
+              <a class="tool-card__link" href="https://ardupilot.org/copter/docs/common-positioning-landing-page.html" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">ardupilot.org</span> <span aria-hidden="true">↗</span></a>
+            </li>
           </ul>
-        </div>
-        <div class="resources-category">
-          <h3 id="tools-esp">🛠️ ESP32 и прошивка самоделок</h3>
-          <ul>
-            <li><a href="https://espressif.github.io/esptool-js/" target="_blank" rel="noopener noreferrer"><strong>ESP Tool (esptool-js)</strong></a>: Прошивальщик чипов Espressif в браузере: адреса и файлы, параметры флеша, стирание, консоль.<br><span class="muted">Где работает: браузер; страница пишет, что Safari не поддерживается.</span><br>⚠️ Осторожно: Erase all стирает весь флеш вместе с сохранёнными настройками.</li>
-            <li><a href="https://esphome.github.io/esp-web-tools/" target="_blank" rel="noopener noreferrer"><strong>ESP Web Tools</strong></a>: Библиотека ESPHome: кнопка Install на странице проекта, чтобы прошить ESP8266/ESP32 и настроить Wi-Fi.<br><span class="muted">Где работает: браузер с Web Serial; страница по HTTPS.</span><br>⚠️ Осторожно: это способ публиковать свою прошивку, а не универсальный прошивальщик.</li>
+        </section>
+        <section class="tools-group" data-section="design" aria-labelledby="tools-esp">
+          <h3 id="tools-esp" class="tools-group__title"><span class="tools-group__icon" aria-hidden="true">🛠️</span>ESP32 и прошивка самоделок</h3>
+          <ul class="tools-grid">
+            <li class="tool-card">
+              <h4 class="tool-card__name">ESP Tool (esptool-js)</h4>
+              <p class="tool-card__what">Прошивальщик чипов Espressif в браузере: адреса и файлы, параметры флеша, стирание, консоль.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">браузер</span><span class="gc-tag">страница пишет, что Safari не поддерживается</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> Erase all стирает весь флеш вместе с сохранёнными настройками.</p>
+              <a class="tool-card__link" href="https://espressif.github.io/esptool-js/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">espressif.github.io</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">ESP Web Tools</h4>
+              <p class="tool-card__what">Библиотека ESPHome: кнопка Install на странице проекта, чтобы прошить ESP8266/ESP32 и настроить Wi-Fi.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">браузер с Web Serial</span><span class="gc-tag">страница по HTTPS</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> это способ публиковать свою прошивку, а не универсальный прошивальщик.</p>
+              <a class="tool-card__link" href="https://esphome.github.io/esp-web-tools/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">esphome.github.io</span> <span aria-hidden="true">↗</span></a>
+            </li>
           </ul>
-        </div>
-        <div class="resources-category">
-          <h3 id="tools-calc">🧮 Калькуляторы и справочные таблицы</h3>
-          <ul>
-            <li><a href="https://www.ecalc.ch/xcoptercalc.php" target="_blank" rel="noopener noreferrer"><strong>eCalc xcopterCalc</strong></a>: Подбирает мотор, пропеллер, регулятор и батарею для мультикоптера и оценивает время висения, тяговооружённость и температуру мотора.<br><span class="muted">Где работает: браузер; бесплатное демо с неполной базой, полная версия платная.</span><br>⚠️ Осторожно: eCalc указывает точность около ±15 %.</li>
-            <li><a href="https://www.expresslrs.org/info/signal-health/" target="_blank" rel="noopener noreferrer"><strong>ExpressLRS signal health</strong></a>: Предел чувствительности для каждого packet rate и как читать LQ вместе с RSSI.<br><span class="muted">Где работает: любой браузер.</span><br>⚠️ Осторожно: ставьте аларм RSSI на 5–10 дБ выше предела чувствительности.</li>
-            <li><a href="https://www.expresslrs.org/quick-start/transmitters/lua-howto/#packet-rate-and-telemetry-ratio" target="_blank" rel="noopener noreferrer"><strong>ExpressLRS packet rate</strong></a>: Packet rate для каждого диапазона и компромисс: выше частота, меньше задержка, хуже чувствительность.<br><span class="muted">Где работает: любой браузер.</span><br>⚠️ Осторожно: не меняйте packet rate в полёте: связь пропадёт, пока TX и RX синхронизируются заново.</li>
-            <li><a href="https://betaflight.com/docs/wiki/app/pid-tuning-tab" target="_blank" rel="noopener noreferrer"><strong>Betaflight rates preview</strong></a>: Вкладка PID Tuning в Betaflight App показывает 3D-превью рейтов, которое следует за стиками.<br><span class="muted">Где работает: Betaflight App.</span></li>
-            <li><a href="https://irreligious86.github.io/FPV-Frequency-calc/" target="_blank" rel="noopener noreferrer"><strong>FPV Frequency Analyzer</strong></a>: Планировщик видеоканалов FPV для нескольких пилотов без взаимных помех, аналог или цифра, от автора курса; работает офлайн.<br><span class="muted">Где работает: любой браузер.</span><br>⚠️ Осторожно: проверьте, какие каналы разрешены в вашей стране.</li>
+        </section>
+        <section class="tools-group" data-section="math" aria-labelledby="tools-calc">
+          <h3 id="tools-calc" class="tools-group__title"><span class="tools-group__icon" aria-hidden="true">🧮</span>Калькуляторы и справочные таблицы</h3>
+          <ul class="tools-grid">
+            <li class="tool-card">
+              <h4 class="tool-card__name">eCalc xcopterCalc</h4>
+              <p class="tool-card__what">Подбирает мотор, пропеллер, регулятор и батарею для мультикоптера и оценивает время висения, тяговооружённость и температуру мотора.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">браузер</span><span class="gc-tag">бесплатное демо с неполной базой, полная версия платная</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> eCalc указывает точность около ±15 %.</p>
+              <a class="tool-card__link" href="https://www.ecalc.ch/xcoptercalc.php" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">ecalc.ch</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">ExpressLRS signal health</h4>
+              <p class="tool-card__what">Предел чувствительности для каждого packet rate и как читать LQ вместе с RSSI.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">любой браузер</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> ставьте аларм RSSI на 5–10 дБ выше предела чувствительности.</p>
+              <a class="tool-card__link" href="https://www.expresslrs.org/info/signal-health/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">expresslrs.org</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">ExpressLRS packet rate</h4>
+              <p class="tool-card__what">Packet rate для каждого диапазона и компромисс: выше частота, меньше задержка, хуже чувствительность.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">любой браузер</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> не меняйте packet rate в полёте: связь пропадёт, пока TX и RX синхронизируются заново.</p>
+              <a class="tool-card__link" href="https://www.expresslrs.org/quick-start/transmitters/lua-howto/#packet-rate-and-telemetry-ratio" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">expresslrs.org</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">Betaflight rates preview</h4>
+              <p class="tool-card__what">Вкладка PID Tuning в Betaflight App показывает 3D-превью рейтов, которое следует за стиками.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">Betaflight App</span></p>
+              <a class="tool-card__link" href="https://betaflight.com/docs/wiki/app/pid-tuning-tab" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">betaflight.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">FPV Frequency Analyzer</h4>
+              <p class="tool-card__what">Планировщик видеоканалов FPV для нескольких пилотов без взаимных помех, аналог или цифра, от автора курса; работает офлайн.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">любой браузер</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> проверьте, какие каналы разрешены в вашей стране.</p>
+              <a class="tool-card__link" href="https://irreligious86.github.io/FPV-Frequency-calc/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">irreligious86.github.io</span> <span aria-hidden="true">↗</span></a>
+            </li>
           </ul>
-        </div>
-        <div class="resources-category">
-          <h3 id="tools-sim">🎮 Симуляторы</h3>
-          <ul>
-            <li><a href="https://ardupilot.org/dev/docs/sitl-simulator-software-in-the-loop.html" target="_blank" rel="noopener noreferrer"><strong>ArduPilot SITL</strong></a>: Запускает прошивку Copter, Plane или Rover как программу на ПК с моделью динамики полёта.<br><span class="muted">Где работает: Linux и Windows; на Windows проще всего через Mission Planner.</span><br>⚠️ Осторожно: результат не лучше, чем симулированная физика.</li>
-            <li><a href="https://docs.px4.io/main/en/simulation/" target="_blank" rel="noopener noreferrer"><strong>PX4 simulation</strong></a>: Симуляторы PX4 (Gazebo, Gazebo Classic) для квадрокоптеров, VTOL, самолётов и роверов.<br><span class="muted">Где работает: Linux (Ubuntu); на Ubuntu 22.04 и новее новый Gazebo заменяет Gazebo Classic.</span><br>⚠️ Осторожно: PX4 по умолчанию общается с localhost; наземной станции на другой машине нужен mavlink-router или режим broadcast.</li>
-            <li><a href="https://betaflight.com/docs/development/SITL" target="_blank" rel="noopener noreferrer"><strong>Betaflight SITL</strong></a>: Betaflight, собранный для ПК (make TARGET=SITL), летает в Gazebo или RealFlight через мост.<br><span class="muted">Где работает: Linux или Windows с WSL2 для RealFlight (платный симулятор).</span><br>⚠️ Осторожно: это сборка для разработчика, а не тренажёр.</li>
-            <li><a href="https://store.steampowered.com/app/410340/Liftoff_FPV_Drone_Racing/" target="_blank" rel="noopener noreferrer"><strong>Liftoff: FPV Drone Racing</strong></a>: FPV-симулятор от LuGus Studios.<br><span class="muted">Где работает: Windows, macOS, SteamOS/Linux; платный; пульт работает как контроллер.</span></li>
-            <li><a href="https://www.velocidrone.com/" target="_blank" rel="noopener noreferrer"><strong>VelociDrone</strong></a>: FPV-симулятор гонок и фристайла.<br><span class="muted">Где работает: Windows, macOS, Linux; платная лицензия.</span></li>
-            <li><a href="https://store.steampowered.com/app/1682970/Uncrashed__FPV_Drone_Simulator/" target="_blank" rel="noopener noreferrer"><strong>Uncrashed: FPV Drone Simulator</strong></a>: FPV-симулятор фристайла от Luminite.<br><span class="muted">Где работает: Windows, macOS; платный; нужен пульт или контроллер.</span></li>
+        </section>
+        <section class="tools-group" data-section="inav" aria-labelledby="tools-sim">
+          <h3 id="tools-sim" class="tools-group__title"><span class="tools-group__icon" aria-hidden="true">🎮</span>Симуляторы</h3>
+          <ul class="tools-grid">
+            <li class="tool-card">
+              <h4 class="tool-card__name">ArduPilot SITL</h4>
+              <p class="tool-card__what">Запускает прошивку Copter, Plane или Rover как программу на ПК с моделью динамики полёта.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">Linux и Windows</span><span class="gc-tag">на Windows проще всего через Mission Planner</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> результат не лучше, чем симулированная физика.</p>
+              <a class="tool-card__link" href="https://ardupilot.org/dev/docs/sitl-simulator-software-in-the-loop.html" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">ardupilot.org</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">PX4 simulation</h4>
+              <p class="tool-card__what">Симуляторы PX4 (Gazebo, Gazebo Classic) для квадрокоптеров, VTOL, самолётов и роверов.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">Linux (Ubuntu)</span><span class="gc-tag">на Ubuntu 22.04 и новее новый Gazebo заменяет Gazebo Classic</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> PX4 по умолчанию общается с localhost; наземной станции на другой машине нужен mavlink-router или режим broadcast.</p>
+              <a class="tool-card__link" href="https://docs.px4.io/main/en/simulation/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">docs.px4.io</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">Betaflight SITL</h4>
+              <p class="tool-card__what">Betaflight, собранный для ПК (make TARGET=SITL), летает в Gazebo или RealFlight через мост.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">Linux или Windows с WSL2 для RealFlight (платный симулятор)</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> это сборка для разработчика, а не тренажёр.</p>
+              <a class="tool-card__link" href="https://betaflight.com/docs/development/SITL" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">betaflight.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">Liftoff: FPV Drone Racing</h4>
+              <p class="tool-card__what">FPV-симулятор от LuGus Studios.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">Windows, macOS, SteamOS/Linux</span><span class="gc-tag">платный</span><span class="gc-tag">пульт работает как контроллер</span></p>
+              <a class="tool-card__link" href="https://store.steampowered.com/app/410340/Liftoff_FPV_Drone_Racing/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">store.steampowered.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">VelociDrone</h4>
+              <p class="tool-card__what">FPV-симулятор гонок и фристайла.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">Windows, macOS, Linux</span><span class="gc-tag">платная лицензия</span></p>
+              <a class="tool-card__link" href="https://www.velocidrone.com/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">velocidrone.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">Uncrashed: FPV Drone Simulator</h4>
+              <p class="tool-card__what">FPV-симулятор фристайла от Luminite.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">Windows, macOS</span><span class="gc-tag">платный</span><span class="gc-tag">нужен пульт или контроллер</span></p>
+              <a class="tool-card__link" href="https://store.steampowered.com/app/1682970/Uncrashed__FPV_Drone_Simulator/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">store.steampowered.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
           </ul>
-        </div>
-        <div class="resources-category">
-          <h3 id="tools-mav">🔗 MAVLink и инструменты разработчика</h3>
-          <ul>
-            <li><a href="https://mavlink.io/en/" target="_blank" rel="noopener noreferrer"><strong>MAVLink Developer Guide</strong></a>: Справочник протокола: сообщения, диалекты, mavgen, pymavlink.<br><span class="muted">Где работает: любой браузер.</span></li>
-            <li><a href="https://docs.qgroundcontrol.com/master/en/qgc-user-guide/analyze_view/mavlink_inspector.html" target="_blank" rel="noopener noreferrer"><strong>QGroundControl MAVLink Inspector</strong></a>: Живой список принятых сообщений MAVLink: частота, ID компонента, поля и графики.<br><span class="muted">Где работает: только версии QGroundControl для компьютера.</span></li>
-            <li><a href="https://ardupilot.org/mavproxy/" target="_blank" rel="noopener noreferrer"><strong>MAVProxy</strong></a>: Модульная наземная станция MAVLink для командной строки, часто вместе с SITL.<br><span class="muted">Где работает: Python; Linux, macOS, Windows.</span></li>
+        </section>
+        <section class="tools-group" data-section="ros2" aria-labelledby="tools-mav">
+          <h3 id="tools-mav" class="tools-group__title"><span class="tools-group__icon" aria-hidden="true">🔗</span>MAVLink и инструменты разработчика</h3>
+          <ul class="tools-grid">
+            <li class="tool-card">
+              <h4 class="tool-card__name">MAVLink Developer Guide</h4>
+              <p class="tool-card__what">Справочник протокола: сообщения, диалекты, mavgen, pymavlink.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">любой браузер</span></p>
+              <a class="tool-card__link" href="https://mavlink.io/en/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">mavlink.io</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">QGroundControl MAVLink Inspector</h4>
+              <p class="tool-card__what">Живой список принятых сообщений MAVLink: частота, ID компонента, поля и графики.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">только версии QGroundControl для компьютера</span></p>
+              <a class="tool-card__link" href="https://docs.qgroundcontrol.com/master/en/qgc-user-guide/analyze_view/mavlink_inspector.html" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">docs.qgroundcontrol.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">MAVProxy</h4>
+              <p class="tool-card__what">Модульная наземная станция MAVLink для командной строки, часто вместе с SITL.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">Python</span><span class="gc-tag">Linux, macOS, Windows</span></p>
+              <a class="tool-card__link" href="https://ardupilot.org/mavproxy/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">ardupilot.org</span> <span aria-hidden="true">↗</span></a>
+            </li>
           </ul>
-        </div>
-        <div class="resources-category">
-          <h3 id="tools-plan">🌦️ Планирование полётов и погода</h3>
-          <ul>
-            <li><a href="https://www.uavforecast.com/" target="_blank" rel="noopener noreferrer"><strong>UAV Forecast</strong></a>: Сводит ветер, погоду, видимые спутники GPS и индекс Kp в отчёт: летим или нет.<br><span class="muted">Где работает: веб и iOS; бесплатный уровень и платные подписки.</span><br>⚠️ Осторожно: не полагайтесь на его слой воздушного пространства: сверяйтесь с правилами своей страны.</li>
-            <li><a href="https://www.windy.com/" target="_blank" rel="noopener noreferrer"><strong>Windy</strong></a>: Прогнозы ветра и погоды по нескольким моделям, радар, METAR и TAF аэропортов.<br><span class="muted">Где работает: веб и телефон.</span><br>⚠️ Осторожно: общая погода, сделано не для БПЛА.</li>
+        </section>
+        <section class="tools-group" data-section="foundation" aria-labelledby="tools-plan">
+          <h3 id="tools-plan" class="tools-group__title"><span class="tools-group__icon" aria-hidden="true">🌦️</span>Планирование полётов и погода</h3>
+          <ul class="tools-grid">
+            <li class="tool-card">
+              <h4 class="tool-card__name">UAV Forecast</h4>
+              <p class="tool-card__what">Сводит ветер, погоду, видимые спутники GPS и индекс Kp в отчёт: летим или нет.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">веб и iOS</span><span class="gc-tag">бесплатный уровень и платные подписки</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> не полагайтесь на его слой воздушного пространства: сверяйтесь с правилами своей страны.</p>
+              <a class="tool-card__link" href="https://www.uavforecast.com/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">uavforecast.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
+            <li class="tool-card">
+              <h4 class="tool-card__name">Windy</h4>
+              <p class="tool-card__what">Прогнозы ветра и погоды по нескольким моделям, радар, METAR и TAF аэропортов.</p>
+              <p class="tool-card__runs"><span class="tool-card__label">Где работает:</span> <span class="gc-tag">веб и телефон</span></p>
+              <p class="tool-card__watch"><span aria-hidden="true">⚠️</span> <strong>Осторожно:</strong> общая погода, сделано не для БПЛА.</p>
+              <a class="tool-card__link" href="https://www.windy.com/" target="_blank" rel="noopener noreferrer">Открыть <span class="tool-card__host">windy.com</span> <span aria-hidden="true">↗</span></a>
+            </li>
           </ul>
-        </div>
+        </section>
         <p>Правила для дронов устанавливает каждая страна (EASA и национальные органы, FAA и другие): ни один инструмент на этой странице не скажет, где и на какой высоте вам можно летать. Документация и сообщества: <a href="resources.html">Ресурсы и сообщества</a>.</p>
 
     </div>
