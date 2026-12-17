@@ -105,7 +105,7 @@ without blocking the rest.
 in `PLAN-INBOX.md`, the audit register, CI and this backlog (rules in `NEXT-STEPS.md`). "The earliest
 open step" in a run's message means that top row. This file stays the backlog and the record.
 
-**Changed 2026-12-16 (Alex approved the audit plan): staged plan to the ready tag.** The order of work is the nine stages of `docs/AUDIT-2026-12-16.md` §6; the slot tables below stay the backlog that the stages draw from. Slots 85–87, 93–94, 97–98 and 101 are deferred and slot 106 is dropped, as that plan lists. A slot marked `[-]` is dropped.
+**Changed 2026-12-16 (Alex approved the audit plan): staged plan to the ready tag.** The order of work is the nine stages of `docs/AUDIT-2026-12-16.md` §6; the slot tables below stay the backlog that the stages draw from. Slots 85–86, 93–94, 97–98 and 101 are deferred, slot 87 moves to stage 8 (after readiness, the versioning pieces of §5) and slot 106 is dropped, as that plan lists. A slot marked `[-]` is dropped.
 
 **Changed 2026-12-03 20:10 UTC (Alex): one step every hour instead of every 6 hours.** The slot
 numbers and the order of steps stay; the start times in the tables below are no longer binding.
@@ -291,7 +291,7 @@ Slots 85–112, 24 Dec 19:20 to 31 Dec 13:20 UTC.
 |---|---|---|---|
 | 85 | Thu 24 Dec 19:20 | [ ] | Dependency map, data and page: module prerequisites as a visual graph, built from existing `related`, `next` and prerequisite data, without heavy libraries. (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
 | 86 | Fri 25 Dec 01:20 | [ ] | Dependency map: three languages, links to lessons, phone-width check, end-to-end test. (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
-| 87 | Fri 25 Dec 07:20 | [ ] | Material versioning: `updated` date and a per-lesson change history generated from Git at build time, shown on the lesson page. (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
+| 87 | Fri 25 Dec 07:20 | [ ] | Material versioning: `updated` date and a per-lesson change history generated from Git at build time, shown on the lesson page. (Moved to stage 8 of `docs/AUDIT-2026-12-16.md`: built after readiness with the versioning rule Alex approved 16 Dec.) |
 | 88 | Fri 25 Dec 13:20 | [ ] | Firmware compatibility: a badge per lesson from the `firmware` field and a central versions table; validator warning for lessons pinned to an outdated version. |
 | 89 | Fri 25 Dec 19:20 | [ ] | Error reports: guests get a pre-filled GitHub issue link, signed-in users keep the existing feedback form; add an issue template. |
 | 90 | Sat 26 Dec 01:20 | [ ] | Navigation between related topics: find lessons with no inbound links and dead ends; fix. |
