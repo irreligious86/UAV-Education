@@ -177,7 +177,7 @@ PX4 runs up to three MAVLink instances, each with its own port, message set and 
 | `MAV_n_FLOW_CTRL` | 2 | RTS/CTS: 0 force off, 1 force on, 2 auto-detected |
 | `MAV_n_UDP_PRT` / `_REMOTE_PRT` / `_BROADCAST` | 14556 / 14550 / 1 on instance 0 | network; fmu-v6x for instance 2: 14550 / 14550 / 1 |
 
-`MAV_n_MODE` values: 0 Normal (ground station), 1 Custom (sends nothing, streams are set by command), 2 Onboard (companion: high rates), 3 OSD, 4 Magic, 5 Config (USB), 7 Minimal, 8 External Vision, 10 Gimbal, 11 Onboard Low Bandwidth, 12 uAvionix, 13 Low Bandwidth (since 1.16).
+`MAV_n_MODE` values: 0 Normal (ground station), 1 Custom (sends nothing, streams are set by command), 2 Onboard (companion: high rates), 3 OSD, 4 Magic, 5 Config (USB), 7 Minimal, 8 External Vision, 10 Gimbal, 11 Onboard Low Bandwidth, 12 ADS-B/Traffic (uAvionix), 13 Low Bandwidth (since 1.16).
 
 **Baud and bytes.** On an 8N1 port a byte takes 10 bits: start, eight data bits, stop. The port limit is `baud / 10` bytes/s: 57600 baud gives 5760 B/s, 921600 gives 92160 B/s. `MAV_n_RATE` = 0 gives `baud / 20`: 2880 and 46080 B/s. Instance 0 defaults not to 0 but to 1200 B/s, about a fifth of what a 57600 port carries.
 
@@ -226,7 +226,7 @@ The `msp_osd` driver sends telemetry to the video transmitter over MSP.
 
 - **Versions.** In 1.15 the driver sent DJI legacy MSP elements. Since 1.16 it has been rewritten for MSP DisplayPort and can read the VTX settings. PX4 does not document which goggles this works with (DJI O3/O4, Walksnail, HDZero), so test it on your own setup.
 - **Build.** The stock fmu-v6x firmware has `msp_osd` in all three versions (the `CONFIG_DRIVERS_OSD_MSP_OSD=y` line), as does fmu-v5x. fmu-v6c, Kakute H7 and Matek H743 do not have it; there you need your own build.
-- **Analog OSD.** The `atxxxx` driver (AT7456 chip): `OSD_ATXXXX_CFG` 0 disabled, 1 NTSC, 2 PAL. In 1.17.0 it is built for Kakute F7, Kakute H7 Wing, Kakute H7 Dual IMU, fmu-v5, RadioLink PIX6, X-MAV AP-H743v2 and a few more boards; the stock Matek H743 and Kakute H7 / H7 v2 / H7 mini firmware does not have it, even though the chip is on the board, so you need your own build. fmu-v6x has no such chip.
+- **Analog OSD.** The `atxxxx` driver (AT7456 chip): `OSD_ATXXXX_CFG` 0 disabled, 1 NTSC, 2 PAL. In 1.17.0 and 1.18.0 it is built for Kakute F7, Kakute H7 Wing, Kakute H7 Dual IMU, fmu-v5, RadioLink PIX6, X-MAV AP-H743v2 and a few more boards; the stock Matek H743 and Kakute H7 / H7 v2 / H7 mini firmware does not have it, even though the chip is on the board, so you need your own build. fmu-v6x has no such chip.
 - **MAVLink OSD.** An external OSD that reads MAVLink gets an instance with `MAV_n_MODE` = 3.
 
 HD system grids and setup in other firmware are in ap-osd-video and inav-osd-hd.
@@ -491,18 +491,18 @@ The hardware criteria from the previous paragraph are not part of this self-chec
 - You know the LED colors and tunes 2, 5, 7, 8 before the first flight.
 
 ## references
-- PX4-Autopilot v1.17.0: Tools/serial/generate_config.py (port numbers, default baud rates) | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/Tools/serial/generate_config.py | primary | A
-- PX4-Autopilot v1.17.0: boards/px4/fmu-v6x/default.px4board (ports and drivers in the build) | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/boards/px4/fmu-v6x/default.px4board | primary | A
-- PX4-Autopilot v1.17.0: src/modules/mavlink/module.yaml (MAV_n_*) | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/mavlink/module.yaml | primary | A
-- PX4-Autopilot v1.17.0: src/modules/mavlink/mavlink_main.cpp (rate limit, multiplier, mode stream sets) | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/mavlink/mavlink_main.cpp | primary | A
-- PX4-Autopilot v1.17.0: src/drivers/gps/params.c | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/drivers/gps/params.c | primary | A
-- PX4-Autopilot v1.17.0: src/modules/sensors/vehicle_gps_position/gps_blending.cpp | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/sensors/vehicle_gps_position/gps_blending.cpp | primary | A
-- PX4-Autopilot v1.17.0: ROMFS/px4fmu_common/init.d/rc.sensors (SENS_EN_*) | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/ROMFS/px4fmu_common/init.d/rc.sensors | primary | A
-- PX4-Autopilot v1.17.0: src/modules/airspeed_selector/airspeed_selector_params.c | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/airspeed_selector/airspeed_selector_params.c | primary | A
-- PX4-Autopilot v1.17.0: src/drivers/uavcan/uavcan_params.c | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/drivers/uavcan/uavcan_params.c | primary | A
-- PX4-Autopilot v1.17.0: src/drivers/osd/msp_osd/module.yaml | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/drivers/osd/msp_osd/module.yaml | primary | A
-- PX4-Autopilot v1.17.0: src/modules/commander/Commander.cpp (control_status_leds, updateTunes) | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/commander/Commander.cpp | primary | A
-- PX4-Autopilot v1.17.0: src/lib/tunes/tune_definition.desc | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/lib/tunes/tune_definition.desc | primary | A
+- PX4-Autopilot v1.18.0: Tools/serial/generate_config.py (port numbers, default baud rates) | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/Tools/serial/generate_config.py | primary | A
+- PX4-Autopilot v1.18.0: boards/px4/fmu-v6x/default.px4board (ports and drivers in the build) | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/boards/px4/fmu-v6x/default.px4board | primary | A
+- PX4-Autopilot v1.18.0: src/modules/mavlink/module.yaml (MAV_n_*) | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/mavlink/module.yaml | primary | A
+- PX4-Autopilot v1.18.0: src/modules/mavlink/mavlink_main.cpp (rate limit, multiplier, mode stream sets) | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/mavlink/mavlink_main.cpp | primary | A
+- PX4-Autopilot v1.18.0: src/drivers/gps/params.yaml | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/drivers/gps/params.yaml | primary | A
+- PX4-Autopilot v1.18.0: src/modules/sensors/vehicle_gps_position/gps_blending.cpp | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/sensors/vehicle_gps_position/gps_blending.cpp | primary | A
+- PX4-Autopilot v1.18.0: ROMFS/px4fmu_common/init.d/rc.sensors (SENS_EN_*) | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/ROMFS/px4fmu_common/init.d/rc.sensors | primary | A
+- PX4-Autopilot v1.18.0: src/modules/airspeed_selector/airspeed_selector_params.yaml | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/airspeed_selector/airspeed_selector_params.yaml | primary | A
+- PX4-Autopilot v1.18.0: src/drivers/uavcan/uavcan_params.yaml | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/drivers/uavcan/uavcan_params.yaml | primary | A
+- PX4-Autopilot v1.18.0: src/drivers/osd/msp_osd/module.yaml | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/drivers/osd/msp_osd/module.yaml | primary | A
+- PX4-Autopilot v1.18.0: src/modules/commander/Commander.cpp (control_status_leds, updateTunes) | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/commander/Commander.cpp | primary | A
+- PX4-Autopilot v1.18.0: src/lib/tunes/tune_definition.desc | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/lib/tunes/tune_definition.desc | primary | A
 - MAVLink: message_definitions/v1.0/common.xml (message lengths) | https://github.com/mavlink/mavlink/blob/master/message_definitions/v1.0/common.xml | primary | A
 - PX4 Guide v1.18: Serial Port Configuration | https://docs.px4.io/v1.18/en/peripherals/serial_configuration | primary | A
 - PX4 Guide v1.18: MAVLink Peripherals (GCS/OSD/Companion) | https://docs.px4.io/v1.18/en/peripherals/mavlink_peripherals | primary | A
@@ -510,4 +510,4 @@ The hardware criteria from the previous paragraph are not part of this self-chec
 - PX4 Guide v1.18: Holybro Pixhawk 6X (UART table) | https://docs.px4.io/v1.18/en/flight_controller/pixhawk6x | primary | A
 
 ## notes
-MAVLink message lengths are taken from `common.xml`, `standard.xml` and `minimal.xml` in the mavlink/mavlink repository; in the PX4 tree it is the `src/modules/mavlink/mavlink` submodule. The lengths were checked against mavlink/mavlink master as of November 2026; check them against the submodule of your PX4 version if you compute for another one. An actual MAVLink 2 frame can be shorter: trailing zero bytes of the payload are dropped, but the firmware uses the full length when computing the multiplier. The LED color table and the list of tune calls were taken from the 1.17.0 code, not from the guide pages; where they disagree, the tagged source wins.
+MAVLink message lengths are taken from `common.xml`, `standard.xml` and `minimal.xml` in the mavlink/mavlink repository; in the PX4 tree it is the `src/modules/mavlink/mavlink` submodule. The lengths were checked against mavlink/mavlink master as of November 2026; check them against the submodule of your PX4 version if you compute for another one. An actual MAVLink 2 frame can be shorter: trailing zero bytes of the payload are dropped, but the firmware uses the full length when computing the multiplier. The LED color table and the list of tune calls were taken from the 1.17.0 code and rechecked in v1.18.0, not from the guide pages; where they disagree, the tagged source wins.
