@@ -1,0 +1,47 @@
+{
+  "module": "per-yolo",
+  "tasks": [
+    {
+      "id": "yolo-xc",
+      "title": "Normalized x_center of a label",
+      "statement": "A box on a **{w}** px wide frame spans from x = **{x1}** px to x = **{x2}** px. What `x_center` goes into the YOLO label row (0–1, to 4 decimals)?",
+      "params": { "w": [640, 1280, 1920, 3840], "x1": { "min": 10, "max": 300, "step": 10 }, "x2": { "min": 320, "max": 620, "step": 20 } },
+      "answer": "(x1 + x2) / 2 / w",
+      "unit": "",
+      "tol": 0.001,
+      "abs": 0.0005,
+      "solution": "x_center = (x1 + x2) / 2 / W. Example from the module: (860 + 1060) / 2 / 1920 = 0.5. Width is (x2 − x1) / W, and y and height are divided by the frame height."
+    },
+    {
+      "id": "px-at-imgsz",
+      "title": "Object width after resizing to imgsz",
+      "statement": "A camera with a horizontal field of view of **{fov}°** and a **{iw}** px wide frame flies at **{h} m**. An object is **{s} m** wide. How many pixels wide is it after the frame is resized to `imgsz=640`?",
+      "params": { "fov": [70, 82, 94], "iw": [1920, 3840], "h": { "min": 20, "max": 120, "step": 10 }, "s": [0.5, 1.8, 4.5] },
+      "answer": "s / (2 * h * math.tan(math.radians(fov / 2)) / iw) * 640 / iw",
+      "unit": "px",
+      "tol": 0.02,
+      "solution": "Ground per pixel = 2·h·tan(FOV/2) / W. Object pixels = s / that. Resizing to 640 scales them by 640 / W, so the answer is s · 640 / (2·h·tan(FOV/2)). Example from the module: 0.5 m at 60 m with 82° and 1920 px gives 9.2 px native and 3.1 px at 640."
+    },
+    {
+      "id": "tile-count",
+      "title": "How many tiles",
+      "statement": "Ultralytics tiling with `tile={t}` and `tile_overlap=0.25` on a **{w}×{h}** frame. How many windows does it cut (8.4.240 rule: the window step is t·(1 − overlap), the last window is aligned to the edge)?",
+      "params": { "t": [640, 800, 1024], "w": [1920, 2560, 3840, 4000], "h": [1080, 1440, 2160, 3000] },
+      "answer": "(math.ceil((w - t) / (t * 0.75)) + 1 if w > t else 1) * (math.ceil((h - t) / (t * 0.75)) + 1 if h > t else 1)",
+      "unit": "",
+      "tol": 0.0001,
+      "abs": 0.5,
+      "solution": "Along each side: starts at 0, step, 2·step, … below L − t, plus one window ending at the edge, so ceil((L − t) / step) + 1 windows (1 if L ≤ t). Multiply the two sides. Example from the module (overlap 0.2): `tile=640` on 1920×1080 gives 4 × 2 = 8."
+    },
+    {
+      "id": "precision-recall",
+      "title": "Precision and recall at a threshold",
+      "statement": "Held-out flights contain **{n}** labeled objects. At the chosen confidence threshold the detector returns **{tp}** correct boxes and **{fp}** false ones. What is the F1 score (2·P·R / (P + R))?",
+      "params": { "n": { "min": 120, "max": 400, "step": 20 }, "tp": { "min": 80, "max": 110, "step": 5 }, "fp": { "min": 5, "max": 40, "step": 5 } },
+      "answer": "2 * (tp / (tp + fp)) * (tp / n) / ((tp / (tp + fp)) + (tp / n))",
+      "unit": "",
+      "tol": 0.01,
+      "solution": "P = TP / (TP + FP), R = TP / N, F1 = 2·P·R / (P + R), which simplifies to 2·TP / (2·TP + FP + FN) with FN = N − TP. Example from the lab: TP 5, FP 1, N 7 gives P 0.833, R 0.714, F1 0.769."
+    }
+  ]
+}

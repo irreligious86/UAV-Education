@@ -1,0 +1,138 @@
+{
+ "module": "link-elrs-start",
+ "pass": 80,
+ "questions": [
+  {
+   "q": "A module runs ELRS 4.1.0 and the receiver runs 3.6.4. What happens?",
+   "options": [
+    "They link, but telemetry is off",
+    "They do not link: the major versions differ",
+    "They link after a rebind with the phrase",
+    "They link, but only at 50 Hz and with lower range, because the receiver falls back to the old protocol"
+   ],
+   "answer": 1,
+   "explain": "4.x links only with 4.x. The first digit must match; no binding method fixes a version mismatch."
+  },
+  {
+   "q": "Which three settings must match for a module and a receiver to form a link that is also legal?",
+   "options": [
+    "Packet rate, telemetry ratio and power",
+    "Major version, binding phrase and regulatory domain",
+    "Model number, arm channel and power",
+    "Configurator version, Lua version and EdgeTX version"
+   ],
+   "answer": 1,
+   "explain": "Version and phrase decide whether they link at all; the domain decides whether the link is legal. `ISM_2400` against `EU_CE_2400` may link, but the ISM side skips LBT and the 100 mW limit."
+  },
+  {
+   "q": "How is the current ExpressLRS Lua package installed on an EdgeTX radio?",
+   "options": [
+    "Copy elrs.lua into SCRIPTS/TOOLS/ and keep the old scripts",
+    "Extract the zip onto the SD card root and delete the old ELRS scripts from SCRIPTS/TOOLS/",
+    "Flash it into the radio firmware with EdgeTX Buddy, then copy the main script from the zip into SCRIPTS/TOOLS/ by hand",
+    "Upload it to the module over Wi-Fi at 10.0.0.1"
+   ],
+   "answer": 1,
+   "explain": "The release zip goes onto the root of the card with its folders; elrs.lua, elrsV2.lua and elrsV3.lua (and .luac) are deleted."
+  },
+  {
+   "q": "How is a serial ELRS receiver wired to a flight controller UART?",
+   "options": [
+    "Receiver TX to FC RX and receiver RX to FC TX, on the same UART",
+    "Receiver TX to FC TX and receiver RX to FC RX, on the same UART",
+    "Receiver TX to an SBUS pad and RX to any free TX pad",
+    "Only receiver TX to the FC RX pad; the second wire is optional for CRSF"
+   ],
+   "answer": 0,
+   "explain": "A UART is crossed: TX to RX and RX to TX, both on one UART number. The second wire carries telemetry."
+  },
+  {
+   "q": "The receiver LED is solid, but the sticks do not move in Betaflight. What is the likely cause?",
+   "options": [
+    "The binding phrase is different on the two ends",
+    "The receiver is not talking to the flight controller: wiring, port or protocol",
+    "The module is on its lowest power",
+    "Dynamic Power is turned off on the module"
+   ],
+   "answer": 1,
+   "explain": "A solid LED usually means the radio link is up; it can also mean bootloader mode, often from a pull-down on the flight controller's RX pad (unplug RX and TX: a slow blink confirms it). Check the crossover, Serial RX on the right UART, CRSF, and inversion and half duplex off."
+  },
+  {
+   "q": "The receiver LED does a triple blink, then a pause. What does it mean?",
+   "options": [
+    "Wi-Fi mode is on",
+    "Bind mode is on and the receiver is waiting for a [Bind] press in the Lua script",
+    "Connected, but Model Match does not match",
+    "The radio chip is not detected"
+   ],
+   "answer": 2,
+   "explain": "Triple blink: connected to a transmitter, but the model-match configuration does not match. Double blink is bind mode, 25 ms is Wi-Fi."
+  },
+  {
+   "q": "Which ArduPilot settings put an ELRS receiver on a UART in the ordinary CRSF mode?",
+   "options": [
+    "SERIALn_PROTOCOL = 2, SERIALn_BAUD = 115 and RSSI_TYPE = 5",
+    "SERIALn_PROTOCOL = 23 and RSSI_TYPE = 0, with the port baud set to 420",
+    "SERIALn_PROTOCOL = 23, RSSI_TYPE = 3, RC_OPTIONS bits 9 and 13",
+    "RC_PROTOCOLS = 1 and SERIALn_PROTOCOL = 1 on the receiver's own port"
+   ],
+   "answer": 2,
+   "explain": "Protocol 23 (RCIN), RSSI from the receiver protocol, bit 13 for 420 kbaud and bit 9 to suppress the mode and rate message; the firmware sets the baud. Protocol 2 with RSSI_TYPE 5 is the MAVLink mode."
+  },
+  {
+   "q": "Why should the arm switch be on AUX1?",
+   "options": [
+    "AUX1 is the only channel the flight controller can read in CRSF",
+    "AUX1 is sent with every packet, so arm and disarm always get through",
+    "AUX1 has more resolution than the other AUX channels",
+    "Betaflight refuses to arm from any other channel when ELRS is used"
+   ],
+   "answer": 1,
+   "explain": "AUX1 is the low-latency two-position switch carried in every packet; another AUX channel may not be in a given packet."
+  },
+  {
+   "q": "You update the receiver over Wi-Fi. When may you remove power?",
+   "options": [
+    "As soon as the progress bar reaches 100 %",
+    "After the LED blinks slowly again",
+    "After 10 s, whatever the LED does",
+    "Only after the radio is switched back on"
+   ],
+   "answer": 1,
+   "explain": "Wait for the slow blink. A receiver cut off mid-update stays with a solid LED and needs its boot pads bridged and a reflash."
+  },
+  {
+   "q": "On the bench, 1 m apart, lowest power, 2.4 GHz: which RSSI reading is good by the ELRS pre-flight page?",
+   "options": [
+    "About −100 dBm, close to the sensitivity limit, which proves the link margin",
+    "About −80 dBm",
+    "From about −40 dBm up to −25 dBm",
+    "About +10 dBm"
+   ],
+   "answer": 2,
+   "explain": "The pre-flight page gives around −40 dBm up to −25 dBm on 2.4 GHz (about −20 dBm on 900 MHz). A much weaker reading points at the antenna side."
+  },
+  {
+   "q": "How is the failsafe test done before the first flight?",
+   "options": [
+    "In flight, by switching the radio off for a second at low altitude",
+    "With the props off: arm on the bench, switch off the radio's module, watch the flight controller",
+    "By lowering the module power to the minimum and walking away",
+    "By changing the packet rate in the Lua script while armed"
+   ],
+   "answer": 1,
+   "explain": "Props off, arm, kill the link, see the flight controller go into failsafe. Never change the packet rate in flight: it forces a disconnect."
+  },
+  {
+   "q": "Why check ExpressLRS Configurator before buying a module or a receiver?",
+   "options": [
+    "Configurator sets the price of the device",
+    "A device without a target in Configurator cannot be updated with it",
+    "Configurator registers the device and its serial number with the regulator of your country",
+    "Without Configurator the device cannot be bound with a phrase"
+   ],
+   "answer": 1,
+   "explain": "The quick start's first step: check that Configurator lists the device. Without a target you cannot flash it with Configurator."
+  }
+ ]
+}

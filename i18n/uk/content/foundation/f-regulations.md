@@ -16,7 +16,7 @@ related:
 next:
   - tools-overview
 source: i18n/en/content/foundation/f-regulations.md
-source_hash: 343399b44e06
+source_hash: 78f67e6aa3c0
 ---
 
 ## summary
@@ -189,7 +189,7 @@ source_hash: 343399b44e06
 - OIRA Unified Agenda — RIN 2120-AL82, Part 108 BVLOS (стадія й дати; дата звернення 2026-11-17) | https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&RIN=2120-AL82&operation=OPERATION_PRINT_RULE | primary | A
 - UK CAA — Registering to fly drones and model aircraft (Flyer ID, Operator ID; дата звернення 2026-11-17) | https://www.caa.co.uk/drones/open-category/getting-started-with-drones-and-model-aircraft/registering-to-fly-drones-and-model-aircraft/ | primary | A
 - UK CAA — Class marks (UK0–UK6, legacy, C-класи до 2027-12-31; дата звернення 2026-11-17) | https://www.caa.co.uk/drones/open-category/getting-started-with-drones-and-model-aircraft/class-marks/ | primary | A
-- UK CAA — The Drone Code, March 2026 (підкатегорії, FPV, ніч, страхування; дата звернення 2026-11-17) | https://www.caa.co.uk/media/mszna0xi/the-drone-code-march-2026.pdf | primary | A
+- UK CAA — The Drone Code, March 2026 (підкатегорії, FPV, ніч, страхування; дата звернення 2026-11-17) | https://www.caa.co.uk/media/csmfqbs1/the-drone-code-march-2026.pdf | primary | A
 - UK CAA — Remote ID (дати 2026 і 2028; дата звернення 2026-11-17) | https://www.caa.co.uk/drones/drone-regulations/policy-programmes/remote-id-rid/ | primary | A
 - EASA — FAQ: Open category (таблиця з 1 січня 2024 року, FPV і спостерігач; дата звернення 2026-11-17) | https://www.easa.europa.eu/en/the-agency/faqs/open-category | primary | A
 - FCC — Public Notice DA 25-1086 (UAS і компоненти в Covered List, 2025-12-22; дата звернення 2026-11-17) | https://docs.fcc.gov/public/attachments/DA-25-1086A1.txt | primary | A

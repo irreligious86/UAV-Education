@@ -428,8 +428,8 @@ Self-check: the lab is done when all of the following are true. For the calculat
 - Raspberry Pi — Camera hardware (table: sensor, pixel, f, HFOV) | https://www.raspberrypi.com/documentation/accessories/camera.html | primary | A
 - Raspberry Pi — Camera Module 3 (IMX708, 4608×2592, 1.4 µm) | https://www.raspberrypi.com/documentation/accessories/camera-module-3.html | primary | A
 - OpenCV — Camera calibration tutorial (Python) | https://github.com/opencv/opencv/blob/5.x/doc/py_tutorials/py_calib3d/py_calibration/py_calibration.markdown | primary | A
-- OpenCV — calib3d (calibrateCameraExtended, stdDeviationsIntrinsics) | https://docs.opencv.org/5.x/d9/d0c/group__calib3d.html | primary | A
-- QGroundControl — Video settings (UDP/RTSP sources) | https://docs.qgroundcontrol.com/Stable_V5.0/en/qgc-user-guide/settings_view/video.html | primary | A
+- OpenCV 5.0 — calib (calibrateCameraExtended, stdDeviationsIntrinsics) | https://docs.opencv.org/5.0/main_modules/calib.html | primary | A
+- QGroundControl — Video settings (UDP/RTSP sources) | https://docs.qgroundcontrol.com/Stable_V5.1/en/qgc-user-guide/settings_view/video.html | primary | A
 
 ## checklist
 - I know the differences between CSI/USB, rolling/global shutter and the formats

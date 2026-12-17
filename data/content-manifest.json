@@ -2025,6 +2025,24 @@
           "type": "article"
         },
         {
+          "id": "per-yolo",
+          "title": "YOLO для дронов: от размеченных кадров до детектора на борту",
+          "level": "L4",
+          "order": 11,
+          "readingTime": "55 мин",
+          "firmware": "Ultralytics 8.4 · YOLO26",
+          "status": "published",
+          "tags": [
+            "YOLO",
+            "Ultralytics",
+            "датасет",
+            "метрики",
+            "экспорт"
+          ],
+          "sourceFile": "content/companion/per-yolo.md",
+          "type": "article"
+        },
+        {
           "id": "per-visual-nav",
           "title": "Визуальная навигация: оптический поток, VIO, SLAM обзорно",
           "level": "L4",
@@ -2387,6 +2405,23 @@
             "CRSF"
           ],
           "sourceFile": "content/link/link-protocols.md",
+          "type": "article"
+        },
+        {
+          "id": "link-elrs-start",
+          "title": "ExpressLRS с нуля: железо, прошивка, бинд, полётный контроллер",
+          "level": "L1",
+          "order": 2,
+          "readingTime": "45 мин",
+          "firmware": "ExpressLRS 4.1 (сверено с 4.1.0)",
+          "status": "published",
+          "tags": [
+            "ExpressLRS",
+            "CRSF",
+            "binding",
+            "receiver"
+          ],
+          "sourceFile": "content/link/link-elrs-start.md",
           "type": "article"
         },
         {

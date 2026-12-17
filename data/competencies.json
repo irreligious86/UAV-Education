@@ -145,6 +145,7 @@
    "modules": [
     "link-protocols",
     "link-edgetx",
+    "link-elrs-start",
     "link-elrs",
     "tx-lua-widgets",
     "tx-lua-firmware",
@@ -607,6 +608,7 @@
     "per-camera",
     "per-geometry",
     "per-cv",
+    "per-yolo",
     "per-edge-ml",
     "per-vision-pipeline",
     "per-mapping"
