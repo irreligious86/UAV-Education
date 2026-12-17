@@ -7,7 +7,7 @@
 | **`stubs/*.md`** | Указатели со старых имён корневых файлов первого этапа на разделы `../PROJECT-DIRECTIVES.md`; `stubs/architecture.md` — на `../ARCHITECTURE.md`. |
 | **`references.json`** | Историческая база ссылок первого этапа (49 записей). Сборка её не читает; источники уроков — в их секциях `references`. |
 
-Указатели в `stubs/`: `project-concept`, `architecture`, `content-methodology`, `content-guidelines`, `article-template`, `source-policy`, `references-db`, `visual-style`, `style-guide`, `changelog`, `roadmap-notes`, `structure-drafts`. Сайт, данные и скрипты на них не ссылаются; по пути они упоминаются только в `PROJECT-DIRECTIVES.md` и здесь.
+Указатели в `stubs/`: `project-concept`, `architecture`, `content-methodology`, `content-guidelines`, `article-template`, `source-policy`, `references-db`, `visual-style`, `style-guide`. Сайт, данные и скрипты на них не ссылаются; по пути они упоминаются только в `PROJECT-DIRECTIVES.md` и здесь.
 
 Сырых ТЗ (`tz-texts/`) и резервного архива `uav-student-supplementary-backup.zip` в репозитории нет (`archive/*.zip` исключён в `.gitignore`).
 
