@@ -3070,7 +3070,6 @@
  "ELRS с нуля: от коробки до проверенного failsafe": "ELRS from zero: from the box to a tested failsafe",
  "ExpressLRS с нуля: железо, прошивка, бинд, полётный контроллер": "ExpressLRS from zero: hardware, flashing, binding, flight controller",
  "Failsafe проверен со снятыми пропеллерами: пульт выключен, полётник ушёл в failsafe": "Failsafe tested with props off: radio switched off, the flight controller went into failsafe",
- "RSSI на столе на 1 м при минимальной мощности записан и в диапазоне из шага 6": "Bench RSSI at 1 m on the lowest power recorded and within the range from step 6",
  "Версии модуля и приёмника начинаются с одной цифры, домен и binding phrase одинаковые — записано": "Module and receiver versions start with the same digit, the domain and binding phrase are the same, written down",
  "Набор частот и правил излучения, который вписывается в прошивку ExpressLRS при сборке: например ISM_2400, EU_CE_2400 (с LBT), FCC_915, EU_868. На модуле и приёмнике он должен совпадать, иначе связи не будет.": "The set of frequencies and transmission rules written into the ExpressLRS firmware when it is built: for example ISM_2400, EU_CE_2400 (with LBT), FCC_915, EU_868. It must be the same on the module and the receiver, or there is no link.",
  "После бинда светодиод приёмника горит постоянно": "After binding the receiver LED is solid",
@@ -3079,5 +3078,6 @@
  "Стики и AUX1 двигаются в конфигураторе в нужную сторону, AUX1 около 1000 и около 2000 мкс": "Sticks and AUX1 move the right way in the configurator, AUX1 about 1000 and about 2000 µs",
  "выбрать модуль, приёмник и диапазон и проверить их в Configurator до покупки": "choose a module, a receiver and a band and check them in Configurator before buying",
  "подключить serial-приёмник к полётнику и проверить failsafe со снятыми пропеллерами": "wire a serial receiver to the flight controller and test failsafe with the props off",
- "прошить оба конца одной версией 4.x с одним доменом и binding phrase": "flash both ends with the same 4.x version, domain and binding phrase"
+ "прошить оба конца одной версией 4.x с одним доменом и binding phrase": "flash both ends with the same 4.x version, domain and binding phrase",
+ "RSSI на столе на 1 м при минимальной мощности записан и не слабее −40 дБм (шаг 6)": "Bench RSSI at 1 m on the lowest power recorded and not weaker than −40 dBm (step 6)"
 }

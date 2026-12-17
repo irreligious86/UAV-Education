@@ -56,7 +56,7 @@ On many small all-in-one boards the ELRS radio chip sits on the flight controlle
 - **The Web UI** of the device itself, over Wi-Fi: settings, binding phrase, firmware upload.
 - **The ExpressLRS Lua script** on the radio: since the scripts moved to the ExpressLRS/Lua repository they have their own version (v1.1.0) and are no longer tied to a firmware version.
 
-The radio side needs OpenTX 2.3.12 or newer, or EdgeTX 2.4.0 or newer, and the external module bay set to `CRSF`. The current Lua package (`expresslrs-lua-v1.1.0.zip`) needs EdgeTX 2.12.1+ or 3.0+ and ELRS 3.5.4+ on the module; for older radios there is `expresslrs-lua-legacy.zip`. It is installed by extracting the zip onto the root of the SD card, keeping its folders. Old scripts (`elrs.lua`, `elrsV2.lua`, `elrsV3.lua` and their `.luac` files) are deleted from `SCRIPTS/TOOLS/`. In the Tools menu (SYS key) the script is called `ExpressLRS`.
+The radio side needs OpenTX 2.3.12 or newer, or EdgeTX 2.4.0 or newer, and the external module bay set to `CRSF`. The current Lua package (`expresslrs-lua-v1.1.0.zip`) needs EdgeTX 2.12.1+ or 3.0+ and ELRS 3.5.4+ on the module; for older radios there is `expresslrs-lua-legacy.zip`. It is installed by extracting the zip onto the root of the SD card, keeping its folders. Old scripts (`elrs.lua`, `elrsV2.lua`, `elrsV3.lua` and their `.luac` files) are deleted from `SCRIPTS/TOOLS/`. In the Tools menu (SYS key) the script is called `ExpressLRS`. In the model setup set Internal RF to `Off` and the external module's baud rate to 400K for packet rates up to 250 Hz, or 921K up to 500 Hz.
 
 ### The order of a first setup
 The ExpressLRS quick start gives this order, and the lab follows it:
@@ -92,7 +92,7 @@ Fit the receiver antenna before you power anything. The same goes for the module
 |---|---|---|
 | Betaflight | Ports: `Serial RX` on the receiver's UART; Receiver: mode `Serial`, provider `CRSF` (`serialrx_provider = CRSF`, the default); `serialrx_inverted = off`, `serialrx_halfduplex = off` (the defaults); telemetry on; `RSSI Channel` and `RSSI ADC` disabled | `bf-setup-scratch`, `bf-ports` |
 | ArduPilot 4.1+ | `SERIALn_PROTOCOL = 23` (RCIN); `RSSI_TYPE = 3`; `RC_OPTIONS` bit 13 (420 kbaud for ELRS) and bit 9 (suppress the CRSF mode and rate message); the firmware sets the port baud itself; reboot after changing `RC_OPTIONS` | `ap-setup-scratch` |
-| PX4 | `RC_CRSF_PRT_CFG` on the receiver's port (clear any `MAV_x_CONFIG` on it first); `RC_CRSF_TEL_EN` for telemetry; the driver sets the baud; if the parameter is missing, the `crsf_rc` driver is not in your board's build | `px4-setup-scratch` |
+| PX4 | `RC_CRSF_PRT_CFG` on the receiver's port (clear any `MAV_x_CONFIG` on it first); `RC_CRSF_TEL_EN` for telemetry; the driver sets the baud; the PX4 CRSF page says CRSF telemetry is not in PX4 firmware by default, so you need a build with `crsf_rc` enabled and `rc_input` disabled; if the parameter is missing, your build lacks `crsf_rc` | `px4-setup-scratch` |
 | INAV | receiver type `Serial`, provider `CRSF`; telemetry is on the `Configuration` tab | `inav-setup-scratch` |
 
 Arming: the ELRS pre-flight page asks for the arm switch on AUX1, a two-position switch with about 1000 µs as disarmed and about 2000 µs as armed. AUX1 is the low-latency switch sent with every packet; on another AUX channel there is no guarantee that a given packet carries it. In 4.x the radio can also send arm from a separate switch (`Arm using`, in `link-elrs`).
@@ -100,18 +100,18 @@ Arming: the ELRS pre-flight page asks for the arm switch on AUX1, a two-position
 ### Regulatory domain and binding phrase
 Two values are written into the firmware when you flash it in Configurator, and both ends must match:
 
-- **Regulatory domain.** When you flash the module, the domain is mandatory: choose the one for the country you fly in. 900 MHz: `AU_915`, `EU_868`, `IN_866`, `FCC_915`. 2.4 GHz: `ISM_2400`, `EU_CE_2400` (with LBT, listen before talk). Set the same domain on the module and the receiver.
+- **Regulatory domain.** When you flash the module, the domain is mandatory: choose the one for the country you fly in. 900 MHz: `AU_915`, `EU_868`, `IN_866`, `FCC_915`. 2.4 GHz: `ISM_2400`, `EU_CE_2400` (with LBT, listen before talk, and output limited to 100 mW). Set the same domain on the module and the receiver.
 - **Binding phrase.** Any module with the same phrase connects to any receiver with the same phrase, so make it unique. It is not a password and not encryption: it only selects the link address and the hopping pattern (how, in `link-elrs`). With the phrase flashed into both ends, no button presses are needed.
 
-Three things decide whether a module and a receiver link: the same major version, the same binding phrase, the same regulatory domain. When one differs, the other two do not help.
+Two things decide whether a module and a receiver link at all: the same major version and the same binding phrase. The domain must match too, for a legal link: `ISM_2400` against `EU_CE_2400` may still link, but the ISM side skips LBT and the 100 mW limit, so the pair no longer follows the CE rules (`link-elrs`).
 
-Without a phrase, or to bind a receiver by hand: power the receiver three times, removing power within about 2 s each time, until it enters bind mode; then press `[Bind]` in the ExpressLRS Lua script. Any receiver on 3.4.0 or newer can be put into bind mode this way, even with a phrase set. Since 4.1 the phrase can also be set from the radio (`ExpressLRS Bind`). The other binding methods are in `link-elrs`.
+Without a phrase, or to bind a receiver by hand: switch the radio off, power the receiver three times, removing power within about 2 s each time, until it enters bind mode (a quick double blink); then switch the radio on and press `[Bind]` in the ExpressLRS Lua script. Any receiver on 3.4.0 or newer can be put into bind mode this way, even with a phrase set. Since 4.1 the phrase can also be set from the radio (`ExpressLRS Bind`). The other binding methods are in `link-elrs`.
 
 ### Updating over Wi-Fi
 - **Module:** Lua → `WiFi Connectivity` → `Enable WiFi`.
 - **Receiver:** power it with the radio off and leave it for at least 60 s; it starts its own access point.
-- Connect to `ExpressLRS TX` or `ExpressLRS RX`, password `expresslrs`, open `http://10.0.0.1/`. On your home network the device is at `elrs_tx.local` or `elrs_rx.local`.
-- Upload the file Configurator built for this exact device and target, and do not remove power until the receiver LED blinks slowly again. A receiver cut off in the middle of an update stays with a solid LED and needs its boot pads bridged and a reflash over UART.
+- Connect to `ExpressLRS TX` or `ExpressLRS RX`, password `expresslrs`, open `http://10.0.0.1/`. Once you have saved your home Wi-Fi in the firmware options and the device has joined it, it is at `elrs_tx.local` or `elrs_rx.local`.
+- Upload the file Configurator built for this exact device and target, and do not remove power until the receiver LED blinks slowly again. A receiver cut off in the middle of an update stays with a solid LED and needs its boot pads bridged and a reflash over UART or `BetaflightPassthrough`.
 
 The other methods: `BetaflightPassthrough` for a receiver wired to a flight controller, `UART` over USB (best with the module out of the radio), and EdgeTX passthrough for an internal module.
 
@@ -141,7 +141,7 @@ Two rules from the ELRS FAQ for later: never change the packet rate in flight, b
 ### Place in the system
 - **Receives:** a radio with EdgeTX or OpenTX and a free module bay or an internal ELRS module (`link-edgetx`); a flight controller with a free full UART (`bf-ports`, `link-protocols`).
 - **Provides:** a bound link with matching versions, domain and phrase; channels and an arm switch on AUX1 in the flight controller; LQ and RSSI on the radio; a tested failsafe, to `bf-failsafe` and to the first flight.
-- **If you get this wrong:** one end on 3.x and the other on 4.x, or a different domain or phrase → slow blink, no link; the receiver on an inverted or half UART → solid LED, but the sticks do not move in the configurator; no failsafe test → the first real link loss is also the first test.
+- **If you get this wrong:** one end on 3.x and the other on 4.x, or a different phrase → slow blink, no link; `ISM_2400` on one end and `EU_CE_2400` on the other → it may link, but not legally; the receiver on an inverted or half UART → solid LED, but the sticks do not move in the configurator; no failsafe test → the first real link loss is also the first test.
 
 ## practice
 > **Lab card**
@@ -151,8 +151,8 @@ Two rules from the ELRS FAQ for later: never change the packet rate in flight, b
 > - **Steps:** 1 is the inventory and the Lua script; 2 is the module's version and update; 3 is the receiver wiring and the flight controller; 4 is the receiver's version and update; 5 is binding; 6 is the bench test of channels, arm and RSSI; 7 is the failsafe test with props off
 > - **Expected result:** module and receiver on the same 4.x version with the same domain and phrase; the receiver LED solid; all sticks and the arm switch moving in the configurator; bench RSSI recorded; failsafe seen in the flight controller when the radio is switched off
 > - **Pass criteria:** versions start with the same digit and the domain is the same on both ends (written down); sticks and AUX1 move in the configurator in the right direction; solid LED after binding; RSSI at 1 m on the lowest power within the range in step 6; failsafe triggered with props off; the full list is in the self-check at the end
-> - **Typical errors:** TX and RX wires on the same pad names instead of crossed; the receiver on an SBUS-inverted UART; the module flashed with `EU_CE_2400` and the receiver with `ISM_2400`; power removed during a Wi-Fi update
-> - **Safety:** props off for the whole lab, the battery connected only when a step needs it; antennas fitted on the module and the receiver before power; `Max Power` no higher than your country allows (`f-regulations`)
+> - **Typical errors:** TX and RX wires on the same pad names instead of crossed; the receiver on an SBUS-inverted UART; the module flashed with `EU_CE_2400` and the receiver with `ISM_2400`, a link that is not CE-compliant; power removed during a Wi-Fi update
+> - **Safety:** props off for the whole lab, the battery connected only when a step needs it; antennas fitted on the module and the receiver before power; `Max Power` no higher than your country allows (`f-regulations`), and on the bench the lowest power with the module's vents and fan left uncovered; before the first battery power check 5V to GND for a short with a multimeter and power up through a smoke stopper; abort on smoke, a burning smell, a hot receiver or flight controller, or any motor spin: unplug the battery at once; this lab has no flight and no range test, and the first flight follows the site rules (nobody within 15 m, 30 m for 7″ and larger and for the X8) in `ops-field` and `link-elrs`
 
 ### Step 1. Inventory and the Lua script
 Write down the exact device names printed on the module and the receiver, and find both in Configurator (Device Category, Device target). If either is missing, stop: it cannot be updated with Configurator. Download `expresslrs-lua-v1.1.0.zip` from the ExpressLRS/Lua releases, delete `elrs.lua`, `elrsV2.lua`, `elrsV3.lua` and their `.luac` files from `SCRIPTS/TOOLS/` on the radio's SD card, and extract the zip onto the root of the card. For an external module, set the external RF to `CRSF` in the model setup. Run SYS → `ExpressLRS`.
@@ -161,16 +161,16 @@ Write down the exact device names printed on the module and the receiver, and fi
 Read the module's firmware version in the Lua script (or in its Web UI). In Configurator pick the module's target, the latest 4.x release, your regulatory domain and your binding phrase, and flash it over Wi-Fi (Lua → `WiFi Connectivity` → `Enable WiFi`), USB or EdgeTX passthrough. Run the Lua script again and write down the new version.
 
 ### Step 3. The receiver and the flight controller
-Wire the receiver as in the table: receiver `TX` to flight controller `RX`, receiver `RX` to `TX`, both on one full UART; 5V and ground. Set up the flight controller from the table in the theory for your firmware and save. Do not move on until the port and the protocol are set: a receiver that is bound but not configured on the flight controller looks the same as a dead one.
+Before the first battery power, check 5V to GND for a short with a multimeter, then power up through a smoke stopper. Wire the receiver as in the table: receiver `TX` to flight controller `RX`, receiver `RX` to `TX`, both on one full UART; 5V and ground. Set up the flight controller from the table in the theory for your firmware and save. Do not move on until the port and the protocol are set: a receiver that is bound but not configured on the flight controller looks the same as a dead one.
 
 ### Step 4. The receiver: version and update
-Read the receiver's version (Web UI over Wi-Fi, or the Lua script once it is linked). Flash the same 4.x release with the same domain and the same phrase: over Wi-Fi (radio off, wait 60 s, `ExpressLRS RX`, `http://10.0.0.1/`) or with `BetaflightPassthrough`. Wait for the slow blink before you remove power.
+Read the receiver's version (Web UI over Wi-Fi, or the Lua script once it is linked). Flash the same 4.x release with the same domain and the same phrase: with `BetaflightPassthrough`, the surest way for a new receiver that is not bound yet, or over Wi-Fi (radio off, wait 60 s, `ExpressLRS RX`, `http://10.0.0.1/`). Wait for the slow blink before you remove power.
 
 ### Step 5. Binding
-Power the receiver with the radio on. With the same phrase on both ends, the LED goes solid by itself. If it keeps the slow blink, check the three things: major version, phrase, domain. To bind by hand, use three power-ups and `[Bind]` in the Lua script. If the LED shows the triple blink, Model Match is on and the model numbers differ (`link-elrs`).
+Power the receiver with the radio on. With the same phrase on both ends, the LED goes solid by itself. If it keeps the slow blink, check the major version and the phrase, then the domain. To bind by hand: radio off, three power-ups until the double blink, then radio on and `[Bind]` in the Lua script. If the LED shows the triple blink, Model Match is on and the model numbers differ (`link-elrs`).
 
 ### Step 6. Bench test: channels, arm, RSSI
-With props off, open the configurator's receiver view. Move every stick and switch and check each channel's direction and end points; the arm switch on AUX1 must go from about 1000 µs to about 2000 µs. Put the module on its lowest power, the radio 1 m from the receiver, and read RSSI in the Lua script or the radio's telemetry. On 2.4 GHz the ELRS pre-flight page gives around −40 dBm up to −25 dBm as good. Write the number down.
+With props off, open the configurator's receiver view. Move every stick and switch and check each channel's direction and end points; the arm switch on AUX1 must go from about 1000 µs to about 2000 µs. Put the module on its lowest power, the radio 1 m from the receiver, and read RSSI in the Lua script or the radio's telemetry. On 2.4 GHz the ELRS pre-flight page gives around −40 dBm up to −25 dBm as good, and a stronger reading is not a fault. Write the number down.
 
 ### Step 7. Failsafe with props off
 Remove the props. Arm on the bench, then switch off the radio's transmitter module or the radio. In Betaflight the OSD or the configurator shows `RXLOSS` and failsafe; in ArduPilot the radio failsafe message appears after `RC_FS_TIMEOUT`. Leave the radio off for at least 5 s, so that Betaflight's Stage 1 is over, then switch it back on and check that the link comes back. Write down what the flight controller did: Stage 1, Stage 2 (drop or landing), disarm.
@@ -185,11 +185,11 @@ Self-check: the lab is done when all of the following are true. The module and t
 
 ## diagnostics
 - **Symptom:** the receiver LED blinks slowly and never goes solid
-  - Possible cause: different major versions (3.x and 4.x), a different binding phrase or a different regulatory domain on the two ends.
+  - Possible cause: different major versions (3.x and 4.x) or a different binding phrase on the two ends (a different domain can still link, only not legally).
   - What to do: read both versions; reflash both from Configurator with the same 4.x release, domain and phrase.
 - **Symptom:** the LED is solid, but the sticks do not move in the configurator
-  - Possible cause: the receiver is not talking to the flight controller: TX and RX not crossed, the wrong UART set to Serial RX, an inverted or half-duplex port.
-  - What to do: check the crossover, `Serial RX` on the right UART, `serialrx_provider = CRSF`, `serialrx_inverted = off`, `serialrx_halfduplex = off`; on ArduPilot `SERIALn_PROTOCOL = 23` and a reboot.
+  - Possible cause: the receiver is not talking to the flight controller: TX and RX not crossed, the wrong UART set to Serial RX, an inverted or half-duplex port. If the radio shows no RSSI either, the receiver may be in bootloader mode, not bound: often a pull-down on the flight controller's RX pad holds it there.
+  - What to do: check the crossover, `Serial RX` on the right UART, `serialrx_provider = CRSF`, `serialrx_inverted = off`, `serialrx_halfduplex = off`; on ArduPilot `SERIALn_PROTOCOL = 23` and a reboot. For bootloader mode, unplug the receiver's RX and TX wires: if the LED now blinks slowly, move the receiver to another UART or fit a 300 Ω to 1 kΩ resistor between a 3.3 V pad and the flight controller's RX pad.
 - **Symptom:** the LED blinks three times, then pauses
   - Possible cause: Model Match is on and the receiver's model number differs from the model on the radio.
   - What to do: turn Model Match off or set the matching model ID (`link-elrs`).
@@ -198,7 +198,7 @@ Self-check: the lab is done when all of the following are true. The module and t
   - What to do: reflash the target that matches the device name in Configurator; if it persists, treat the receiver as faulty.
 - **Symptom:** after a Wi-Fi update the receiver has a solid LED and does not work
   - Possible cause: the update was cut short.
-  - What to do: bridge the boot pads, reflash over UART, and next time wait for the slow blink before removing power.
+  - What to do: bridge the boot pads, reflash over UART or `BetaflightPassthrough`, and next time wait for the slow blink before removing power.
 - **Symptom:** the Lua script shows no `ExpressLRS` tool or does not load
   - Possible cause: a single file copied instead of the whole zip, old scripts left in `SCRIPTS/TOOLS/`, or EdgeTX older than 2.12.1.
   - What to do: extract the whole zip to the SD root, delete the old scripts; on older firmware use `expresslrs-lua-legacy.zip`.
