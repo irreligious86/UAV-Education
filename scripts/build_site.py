@@ -1996,6 +1996,7 @@ def render_progress(model: dict) -> str:
     <div class="gc-callout guest-only" data-state="info"><a href="account.html">{_("Войди в кабинет")}</a>{_(", чтобы видеть свой прогресс, закладки и конспекты на любом устройстве.")}</div>
     <div class="user-only">
     <p class="gc-muted">{_("Балл модуля = 40% квиз (лучшая попытка) + 60% лабораторная; в модулях с задачами — 30% квиз + 30% задачи + 40% лабораторная. Статусы: «изучен» — квиз ≥ 80% и все задачи решены; «выполнен» — отмечены все пункты лабораторной; «проверен» — у каждого пункта есть результат: запись (✎) или файл грейдера (⚙); «зачтён» — изучен и проверен. Ручная отметка видна как «отмечен», это честно другое.")}</p>
+    <div class="gc-callout" data-state="caution" data-backup-note hidden><span data-backup-text></span> <span class="progress-actions"><button type="button" class="gc-tag" data-state="ok" data-backup-now>{_("Скачать копию")}</button> <a class="gc-tag" href="#backup">{_("Как восстановить")}</a> <button type="button" class="gc-tag" data-backup-later>{_("Напомнить позже")}</button></span></div>
     <div class="gc-callout" data-state="info" data-status-note hidden>{_("Зачёт теперь требует записанного результата или файла грейдера по каждому пункту лабораторной; прежние отметки сохранены и показаны как «выполнен».")} <button type="button" class="gc-tag" data-status-note-close>{_("Понятно")}</button></div>
     <section class="gc-panel">
       <p class="gc-label gc-muted">{_("Весь курс")}</p>
@@ -2028,7 +2029,7 @@ def render_progress(model: dict) -> str:
 {paths}
     <h2 class="gc-title section-title">{_("По навыкам")}</h2>
 {tracks}
-""" + tr_html("""    <section class="gc-panel">
+""" + tr_html("""    <section class="gc-panel" id="backup">
       <p class="gc-label gc-muted">Данные</p>
       <p class="gc-muted">Прогресс хранится в твоём аккаунте и виден на любом устройстве после входа. Экспорт — это копия в файле на всякий случай.</p>
       <div class="progress-actions">
@@ -2036,6 +2037,15 @@ def render_progress(model: dict) -> str:
         <label class="gc-tag" style="cursor:pointer">Импорт JSON <input type="file" accept="application/json" data-import hidden></label>
         <gc-button variant="secondary" data-reset>Сбросить всё</gc-button>
       </div>
+      <details class="backup-guide" data-backup-guide>
+        <summary>Как сделать копию и восстановить прогресс</summary>
+        <ol>
+          <li>Нажми «Скачать JSON». Сохранится файл uav-student-progress-ГГГГ-ММ-ДД.json: квизы, задачи, отметки и записи лабораторных, результаты грейдеров, контрольные тесты и загруженные квалификации.</li>
+          <li>Храни файл вне браузера, например в облаке или на другом устройстве. Новую копию стоит делать после заметного шага: зачтённого модуля или контрольного теста. Страница напомнит, если копии нет больше 30 дней.</li>
+          <li>Чтобы восстановить прогресс, открой эту страницу в нужном браузере и выбери файл в «Импорт JSON». Файл заменяет прогресс этого браузера, поэтому, если прогресс уже есть, страница сначала спросит.</li>
+          <li>Закладки, история и конспекты в этот файл не входят. После входа они хранятся в аккаунте, а конспекты можно выгрузить отдельным файлом .md в разделе «Конспекты».</li>
+        </ol>
+      </details>
     </section>
     <section class="gc-panel">
       <p class="gc-label gc-muted">Результаты грейдеров</p>

@@ -287,6 +287,9 @@
 .progress-caps { list-style: none; padding: 0; margin: 0; }
 .progress-caps li { display: flex; flex-wrap: wrap; gap: var(--gc-space-2); align-items: center; padding: var(--gc-space-2) 0; border-top: 1px solid var(--gc-line); }
 .progress-actions { display: flex; flex-wrap: wrap; gap: var(--gc-space-2); align-items: center; }
+.backup-guide { margin-top: var(--gc-space-3); }
+.backup-guide ol { margin: var(--gc-space-2) 0 0; padding-left: var(--gc-space-6); }
+.backup-guide li + li { margin-top: var(--gc-space-1); }
 
 /* ---------- interactive widgets ---------- */
 .widget { display: block; margin: var(--gc-space-6) 0; padding: var(--gc-space-4); border: 1px solid var(--gc-line); border-left: 3px solid var(--gc-signal-cyan); border-radius: var(--gc-radius-md); background: var(--gc-surface-200); }
