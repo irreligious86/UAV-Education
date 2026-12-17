@@ -21,7 +21,7 @@ related:
 next:
   - des-thrust-stand
 source: i18n/en/content/design/des-sizing.md
-source_hash: 07fca499f2b1
+source_hash: 94e71f554980
 ---
 
 ## summary
@@ -292,7 +292,7 @@ VTOL +25% mass: m=5.36 kg, cruise 201 W, hover 658 W x 2 min -> 55 min
 
 ## references
 - T-Motor MN4014 KV330 — специфікація й таблиця випробувань (report MN.00026) | https://store.tmotor.com/product/mn4014-kv330-motor-navigator-type.html | primary | A
-- Molicel INR-21700-P45B Product Data Sheet v1.2 | https://www.imrbatteries.com/content/molicel_p45b.pdf | primary | A
+- Molicel INR-21700-P45B Product Data Sheet v1.2 | https://www.molicel.com/wp-content/uploads/INR21700P45B_1.2_Product-Data-Sheet-of-INR-21700-P45B-80109.pdf | primary | A
 - Leishman J. G. Principles of Helicopter Aerodynamics, 2nd ed., Cambridge University Press (теорія імпульсів, FM) | https://openlibrary.org/books/OL3409514M/Principles_of_helicopter_aerodynamics | primary | A
 - Propeller Thrust — NASA Glenn Research Center (диск-актуатор) | https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/propeller-thrust/ | primary | A
 - ArduPilot: AP_MotorsMulticopter.cpp (`MOT_THST_HOVER`, `MOT_HOVER_LEARN`, `MOT_BAT_VOLT_MAX`) | https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Motors/AP_MotorsMulticopter.cpp | primary | A

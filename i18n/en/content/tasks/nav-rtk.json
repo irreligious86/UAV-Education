@@ -8,14 +8,14 @@
    "params": {
     "d": {
      "min": 1,
-     "max": 60,
+     "max": 20,
      "step": 1
     }
    },
    "answer": "1 + 0.1*d",
    "unit": "cm",
    "tol": 0.02,
-   "solution": "1 ppm = 1 mm per 1 km: error = 1 cm + 0.1 cm/km · d. At 20 km it is 3 cm, at 60 km 7 cm, which is why the station is chosen closer than 50–100 km."
+   "solution": "1 ppm = 1 mm per 1 km: error = 1 cm + 0.1 cm/km · d. At 20 km it is 3 cm; the data sheet limits the ppm term to baselines up to 20 km, so beyond that the formula is not a specification."
   },
   {
    "id": "mb-yaw-sigma",
@@ -36,7 +36,7 @@
    "answer": "math.degrees(math.atan(s/L))",
    "unit": "°",
    "tol": 0.02,
-   "solution": "σ_yaw = atan(σ_rel / L): 1 cm over 1 m gives 0.57°, the same 1 cm over 30 cm gives 1.9°. Hence the ArduPilot wiki's recommendation of ≥ 30 cm between the antennas (the code rejects only < 5 cm); the 0.4° in the F9P data sheet is given in a table without a baseline length (the length dependence is in a separate figure)."
+   "solution": "σ_yaw = atan(σ_rel / L): 1 cm over 1 m gives 0.57°, the same 1 cm over 30 cm gives 1.9°. Hence the ArduPilot wiki's recommendation of ≥ 30 cm between the antennas (the code rejects only < 5 cm); the 0.4° in the F9P data sheet is measured on a 1 m baseline (Table 6, footnote 13), and the dependence on length is in the data sheet's Figure 1."
   },
   {
    "id": "mb-baseline-check",
@@ -81,6 +81,31 @@
    "unit": "ms",
    "tol": 0.01,
    "solution": "T = 1000/f ms; the allowance is T − 50 ms: at 5 Hz that is 150 ms, at 1 Hz 950 ms. Hence a UART2↔UART2 crossover at 460800 baud for 5 Hz, and a relaxed 38400 baud for 1 Hz."
+  },
+  {
+   "id": "rtk-abs-budget",
+   "title": "Absolute RTK error budget",
+   "statement": "A ZED-F9P rover in RTK fixed works from your own base **{d} km** away, set up on a surveyed point with a horizontal error of **{b} cm** (DRMS). The data sheet gives 0.01 m + 1 ppm (CEP), and the rover antenna offsets GPS1_POS_X and GPS1_POS_Y were measured with a tape to ±**{a} cm** per axis, shape of the distribution unknown. Treat the three errors as independent and find the horizontal DRMS of the absolute position (cm), the root-sum-square of the three rows, each expressed as a horizontal DRMS.",
+   "params": {
+    "d": {
+     "min": 1,
+     "max": 20,
+     "step": 1
+    },
+    "a": [
+     1,
+     2
+    ],
+    "b": {
+     "min": 1,
+     "max": 3,
+     "step": 1
+    }
+   },
+   "answer": "math.sqrt(((1 + 0.1*d)*math.sqrt(2)/1.1774)**2 + 2*a**2/3 + b**2)",
+   "unit": "cm",
+   "tol": 0.01,
+   "solution": "First bring every row to the same statistic, a horizontal DRMS. Data sheet: CEP = (1 + 0.1·d) cm, because 1 ppm is 0.1 cm per km; for a circular error CEP = 1.1774σ per axis and DRMS = √2·σ, so DRMS = 1.201·CEP. Antenna offset: a ±a tolerance of unknown shape is taken as uniform, u = a/√3 per axis, and the two horizontal axes give u² = 2a²/3. Base point: its error moves the rover entirely, so it enters as b. Independent rows add in quadrature: u_c = √((1.201·(1 + 0.1·d))² + 2a²/3 + b²). For d = 10, a = 1, b = 2: √(2.40² + 0.67 + 2²) = 3.23 cm, and the base row is 38 % of the variance. The data sheet is valid for baselines up to 20 km, which is why d stops there."
   }
  ]
 }

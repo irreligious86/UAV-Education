@@ -290,7 +290,7 @@ Self-check: the lab is done when both paths are complete. Calculation path: the 
 
 ## references
 - T-Motor MN4014 KV330 — specification and test data (report MN.00026) | https://store.tmotor.com/product/mn4014-kv330-motor-navigator-type.html | primary | A
-- Molicel INR-21700-P45B Product Data Sheet v1.2 | https://www.imrbatteries.com/content/molicel_p45b.pdf | primary | A
+- Molicel INR-21700-P45B Product Data Sheet v1.2 | https://www.molicel.com/wp-content/uploads/INR21700P45B_1.2_Product-Data-Sheet-of-INR-21700-P45B-80109.pdf | primary | A
 - Leishman J. G. Principles of Helicopter Aerodynamics, 2nd ed., Cambridge University Press (momentum theory, FM) | https://openlibrary.org/books/OL3409514M/Principles_of_helicopter_aerodynamics | primary | A
 - Propeller Thrust — NASA Glenn Research Center (actuator disc) | https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/propeller-thrust/ | primary | A
 - ArduPilot: AP_MotorsMulticopter.cpp (`MOT_THST_HOVER`, `MOT_HOVER_LEARN`, `MOT_BAT_VOLT_MAX`) | https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Motors/AP_MotorsMulticopter.cpp | primary | A
