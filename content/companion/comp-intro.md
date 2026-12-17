@@ -15,7 +15,7 @@ related:
 next:
   - comp-mavlink
 source: i18n/en/content/companion/comp-intro.md
-source_hash: 96600b928e7c
+source_hash: 8802ccc65c67
 ---
 
 ## summary
@@ -143,7 +143,7 @@ with open("companion_track.csv", "a") as f:
 ## references
 - Companion Computers — ArduPilot Dev | https://ardupilot.org/dev/docs/companion-computers.html | primary | A
 - Communicating with Raspberry Pi via MAVLink — ArduPilot Dev | https://ardupilot.org/dev/docs/raspberry-pi-via-mavlink.html | primary | A
-- Companion Computers — PX4 User Guide | https://docs.px4.io/v1.17/en/companion_computer/index.html | primary | A
+- Companion Computers — PX4 User Guide | https://docs.px4.io/v1.18/en/companion_computer/index.html | primary | A
 
 ## checklist
 - Могу объяснить, что остаётся на FC и почему

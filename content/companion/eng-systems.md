@@ -20,7 +20,7 @@ related:
 next:
   - eng-ci-configs
 source: i18n/en/content/companion/eng-systems.md
-source_hash: 430a30926de7
+source_hash: e99991e646a9
 ---
 
 ## summary
@@ -480,7 +480,7 @@ holes: 4
 - NASA Systems Engineering Handbook, §5.3 Product Verification (methods: inspection, analysis, demonstration, test) | https://www.nasa.gov/seh/5-3-product-verification | primary | A
 - INCOSE Guide to Writing Requirements v4 (2023) — summary sheet: characteristics C1–C15, rules R1–R42 | https://www.incose.org/docs/default-source/working-groups/requirements-wg/guidetowritingrequirements/incose_rwg_gtwr_v4_summary_sheet.pdf | primary | A
 - Easy Approach to Requirements Syntax (EARS) — patterns and origin | https://en.wikipedia.org/wiki/Easy_Approach_to_Requirements_Syntax | secondary | B
-- AIAG — FMEA: AIAG & VDA FMEA Handbook (7-step approach, Action Priority instead of RPN) | https://aiag.org/FMEA | primary | B
+- AIAG — FMEA: AIAG & VDA FMEA Handbook (7-step approach, Action Priority instead of RPN) | https://blog.aiag.org/its-here...claim-your-copy-of-the-new-aiag-vda-fmea-handbook-today | primary | B
 - Michael Nygard — Documenting Architecture Decisions (2011) | https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions | primary | A
 - ArduPilot source, tag Copter-4.7.3: Tools/autotest/arducopter.py (ThrottleFailsafe) | https://github.com/ArduPilot/ardupilot/blob/Copter-4.7.3/Tools/autotest/arducopter.py | primary | A
 - NASA — Fault Tree Handbook with Aerospace Applications, Version 1.1 (Vesely, Stamatelatos et al., NASA OSMA, August 2002) | https://extapps.ksc.nasa.gov/reliability/Documents/Fault_Tree_Handbook_with_Aerospace_Applications_August_2002.pdf | primary | A

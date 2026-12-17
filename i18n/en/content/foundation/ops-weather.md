@@ -144,7 +144,7 @@ Self-check: the lab is done when the wind-by-height table is calculated, and the
   - What to do: move the takeoff point to the windward side or several obstacle heights away.
 
 ## references
-- WMO — Manual on Codes (METAR/TAF code forms) | https://library.wmo.int/idurl/4/35713 | primary | A
+- WMO — Manual on Codes (METAR/TAF code forms) | https://library.wmo.int/records/item/35713-manual-on-codes-international-codes-volume-i-1 | primary | A
 - NOAA Aviation Weather Center — decoded METAR/TAF | https://aviationweather.gov/data/metar/ | primary | A
 - NASA — Earth Atmosphere Model (standard atmosphere) | https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html | primary | B
 - FAA — Pilot's Handbook of Aeronautical Knowledge (Weather Theory, Density Altitude) | https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak | primary | A
