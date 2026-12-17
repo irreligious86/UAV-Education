@@ -4,10 +4,20 @@ Status: **design study, nothing implemented.** Requested by Alex on 17 December 
 interactivity between the student and the learning platform"). No lesson, bank or script changes in this PR.
 Every idea below is a candidate for a later plan row; none starts without Alex's word.
 
-Constraints taken as given: static PWA on GitHub Pages, offline-first, no framework or bundler
-(`ARCHITECTURE.md`), three languages with English as the source and the D3c hash rules (`docs/I18N.md`), all
-per-student state through `window.UAVProgress` (architecture rule 4), and **no new server work**: no new Supabase
-tables, no accounts required, no secrets. Everything here runs in the browser and works offline.
+Constraints taken as given: static PWA, offline-first, no framework or bundler (`ARCHITECTURE.md`), three
+languages with English as the source and the D3c hash rules (`docs/I18N.md`), and all per-student state through
+`window.UAVProgress` (architecture rule 4).
+
+**The backend already exists and the ideas use it.** Since 3 December the course runs on Alex's VPS at
+`learn.voron-cloud.uk` with a self-hosted Supabase core (PostgreSQL 17, GoTrue, PostgREST; `docs/DEPLOY-VPS.md`,
+`assets/backend-config.js`): accounts with e-mail sign-up, roles, and one `progress` row per user whose `data` jsonb
+has the same shape as the browser store and is merged on login (`docs/MULTIUSER-PLAN.md` §4–5,
+`assets/account.js` `merge()`). Notes, bookmarks, settings and reading history sync the same way (§14). So the
+rule here is: **guests and offline visitors keep everything in the browser and the export file; signed-in
+students get the new practice state synced through that existing progress document.** No new service, no secrets
+in the repo (only the public anon key, which is already there), and nothing in this proposal touches or deploys to
+the server: schema changes are migrations in `supabase/migrations/`, tested in CI (`database-access-rules`), and
+applied by Alex.
 
 ## 1. What already exists (checked on `main` at 8525662)
 
@@ -68,8 +78,8 @@ EKF3). The material already exists: 1587 questions per language.
 **How it fits.** Pure functions in a new `assets/review.js` (scheduler, picker) unit-tested like
 `control-test.js`; a page `pages/review.html` built by `build_site.py`. Questions are addressed as
 `moduleId:index`, the same key the control tests use. Two new ProgressStore methods, `getReview()` and
-`setReview(key, state)` (listed as proposed in the ProgressStore contract of `ARCHITECTURE.md`, so a future
-`ApiProgressStore` implements them too), stored under the existing progress key so export and import carry them. Offline: the
+`setReview(key, state)` (listed as proposed in the ProgressStore contract of `ARCHITECTURE.md`), stored as
+`data.review` in the existing progress document, so export, import and the account sync carry it (section 2.1). Offline: the
 banks are already precached by `sw.js`. Languages: the schedule is language-independent because the key is the
 question position, and D3c keeps RU and UK banks structure-checked against English, so position `i` is the same
 question in all three. To survive bank edits, each review entry stores a short fingerprint of the English
@@ -80,8 +90,8 @@ do **not** change the module score (`grading.js` stays as it is).
 
 **Risks.** Question order changing in an English bank silently remaps schedules unless the fingerprint is in
 place (it must ship in the first version). Students who clear browser data lose the schedule (same as all local
-progress; #28's reminder covers it). The first version has no sync (no server work); the entries travel in the
-export file and are shaped for a later account sync (section 5, answer 3).
+progress; #28's reminder covers it). For a signed-in student the schedule syncs with the account (section 2.1), so a
+cleared browser loses nothing; a guest keeps it in the browser and the export file.
 
 ### 2. "Fix this config" drills (M)
 
@@ -165,7 +175,7 @@ barrier; the full tools come after.
 **How it fits.** No log parsing in the browser: the Python graders in `examples/` already read logs, so a build
 script extracts short, downsampled windows into JSON (target under 50 KB per exercise so the precache stays small)
 and the page draws them with `plot.js`. Exercise text is translated with `source_hash`; the numbers are
-language-free. Results feed `setEvidence` for the lab criteria the exercise checks (decided, section 5, answer 2).
+language-free. Results can count as lab evidence, under the rule of section 2.2.
 
 **Risks.** Provenance and licence of every log must be recorded; use only course-made SITL and bench logs or logs
 with clear permission. Downsampling can hide the very event the exercise asks about, so each window needs a check
@@ -232,15 +242,108 @@ section a question tests, which banks do not carry yet. First version: attach th
 **Risks.** Prompts after every mistake get annoying; show it at most once per sitting and let the student turn it
 off in settings.
 
+## 2.1 Sync with the existing backend
+
+All new practice state rides in the one `progress` row a signed-in student already has, under new keys of
+`progress.data`, exactly the way `blocks` (practice control tests, migration `0011`) and `evidence` (migration
+`0010`) were added. No new table, no new endpoint, no new access rule: the row's existing row level security
+(the student and the administration, `docs/MULTIUSER-PLAN.md` §3) covers the new keys.
+
+| Key in `progress.data` | Idea | Entry | Merge rule in `assets/account.js` `merge()` |
+|---|---|---|---|
+| `review` | 1 | `"<moduleId>:<index>": {box, due, fp, ts}` | per entry, the later `ts` wins; if the two `fp` differ, keep the one matching the current bank, else drop |
+| `drills` | 2 | `"<drillId>": {solved: true, ts}` | union (solved stays solved), like `tasks` |
+| `practice` | 3, 4, 6 | `"<kind>:<id>": {best, attempts, ts}` | per entry, best result and the sum of attempts, like `blocks` |
+| `evidence` (existing) | 5 | `"<module>:lab:<i>": {src: "exercise", ex, h, ch, ts}` | section 2.2: grader > record > exercise for the same criterion, then the later `ts` |
+
+Ideas 7 and 9 need nothing new: the formula sheet keeps no state, and explain-your-mistake writes ordinary notes,
+which already sync (`user_notes`, §14).
+
+What each step needs, all of it code in the repo and none of it a change on the VPS by a helper:
+
+1. **Browser store.** `assets/progress-store.js` reads and writes the new keys; `getReview`/`setReview` and
+   siblings. Guests and offline use stop here.
+2. **Merge.** `assets/account.js`: `norm*` and `merge()` learn the new keys with the rules above, unit-tested in
+   `tests/js/merge.test.js` (two devices, one offline for a week, both answering the same questions).
+3. **Database shape.** One migration, `00NN_progress_practice.sql`, extends the `progress_shape` check with the
+   new keys and adds `"exercise"` to the allowed evidence sources (today the check accepts only `record` and
+   `grader`, so without it a synced exercise entry would be refused). Tests in `supabase/tests/`, run by the
+   `database-access-rules` CI job.
+4. **Size.** The row is capped at 512 KB (migration `0010`). A full review schedule is about 1587 entries of ~60
+   bytes, under 100 KB, so the cap holds; the migration notes the estimate. If the cap gets close, review entries
+   in box 5 that are not due within 60 days are the first to be trimmed on the client.
+5. **Rollout.** Alex applies the migration on the VPS (as with every migration so far, `docs/DEPLOY-VPS.md`)
+   **before** the site version that writes the new keys goes live; until then the client keeps them local only,
+   so an old database never refuses a whole progress document.
+
+Grades stay self-reported (`docs/MULTIUSER-PLAN.md` §6): synced practice is the student's own record, not an
+exam result, and log-exercise evidence counts the same way a typed record does today.
+
+## 2.2 When a log exercise counts toward a lab (rule proposed for Alex's OK)
+
+The question "whole lab or only some criteria" has a sharper version: **whose log is it?** A course exercise uses a
+sample log. Reading it correctly proves the student *can* read a log; it does not prove anything about the
+student's own drone. The 644 lab criteria (`docs/PROGRESS-STATUSES.md`) mix both kinds, often in one lab. The
+`f-physics` lab is a good example: "hover throttle from the log compared with 1/(T/W)" is about *their* quad,
+while a criterion like "can find hover throttle in a log" would be a skill. Counting a sample-log exercise for
+the first kind gives a tick for a measurement nobody made, the same problem as a tick for a bench never seen.
+
+**The rule.**
+
+1. **Criteria get a kind.** Each lab criterion is one of: `skill` (reading, interpreting, choosing, computing from
+   given data), `measure` (a value from the student's own drone, bench or log), `act` (a bench, field or safety step
+   done by hand). The kind lives in `data/curriculum.json` next to the existing `measure` specs, keyed by criterion
+   index so ids never shift. It is assigned by hand in one reviewed pass, lesson by lesson, not guessed by a script;
+   an unassigned criterion counts as `act`, the strictest kind.
+2. **An exercise covers only `skill` criteria.** Its file declares `covers: ["<module>:lab:<i>", …]`; the
+   validator (beside `check_measure.py`) fails the build if a covered criterion does not exist or is not `skill`.
+   So a log exercise can never close a `measure` or `act` criterion, whatever the exercise says.
+3. **A whole lab closes from exercises only when all its criteria are `skill`.** Typical for paper and log-reading
+   labs (`diag-logs`, `px4-logs`, `ap-logs` are candidates). Otherwise the lab stays open until the student adds a
+   record (✎) or a grader import (⚙) of their own for the `measure` and `act` criteria, exactly as today.
+4. **Strength order for one criterion:** grader (their own log, machine-checked) > record (their own entry) >
+   exercise (sample log). Exercise evidence counts as *verified* for a `skill` criterion, shown with its own mark
+   (▣), so the progress page and the admin table see where each tick came from. A stronger source replaces a
+   weaker one and is never replaced by it.
+5. **The student sees what is still open.** Under the lab card, each criterion shows its kind and its state:
+   "▣ closed by exercise", "needs your own log or record", "do on the bench, then record". After an exercise the
+   result screen lists the criteria it closed and the ones still open in that lab, with a link to each.
+
+**Lesson versions and the "updated" notice.** Lessons already carry hashes (D3c), and a dated change history is
+plan slot 87, not yet built. The rule uses what exists:
+
+- An exercise entry stores `h`, the hash of the English exercise file it was solved against, and `ch`, the hash of
+  the English text of each covered criterion at that moment.
+- If a covered criterion's text changes (its meaning may have changed), the evidence is kept but stops counting:
+  the criterion shows "updated, redo the exercise" and the lab drops back from verified until it is redone. This is
+  the only case where a student loses a verified mark, and the page says why.
+- If only the exercise changes (wording, translation, a new log window) the evidence keeps counting; the exercise
+  shows "updated" and offers a retry. A changed answer key is a new exercise id, so old answers never match new
+  data by accident.
+- When slot 87 lands, the lesson's "updated" date can say "1 lab criterion to redo" for a signed-in or local
+  student who has such an entry; nothing here depends on slot 87.
+
+**Sync for signed-in students.** The entries are ordinary `progress.data.evidence` items, so they travel through
+the existing merge (`assets/account.js`) and the export file. Merge for one criterion: the stronger source wins;
+for the same source, the later `ts`. Statuses stay computed, never stored (`docs/PROGRESS-STATUSES.md`), so a rule
+change needs no data migration. The one schema change is the `"exercise"` source in the `progress_shape` check
+(section 2.1, step 3). As with every grade today, this is self-reported (`docs/MULTIUSER-PLAN.md` §6): fine for
+self-study and for an admin who wants to see who is working, not an exam.
+
+**Cost.** The kind pass over 644 criteria is the real work: about two plan slots with a reviewer pass, and it pays
+off beyond exercises, because it also tells every lab which criteria a grader or a record can ever close.
+
 ## 3. Considered and not recommended now
 
 - **A simulated Betaflight CLI or configurator.** High fidelity is expensive and drifts with every firmware
   release; low fidelity teaches commands that do not behave as shown. Idea 2 covers reading and fixing configs
   with rules that are already reviewed against firmware source. The real Betaflight SITL is already used in the
   labs for anything beyond that.
-- **Leaderboards, cohorts, peer review.** Need a server and accounts; out of scope by Alex's "no server work".
-  Instructor views are plan slot 101's design.
-- **AI tutor in the page.** Needs an API key or a server; out of scope for the same reason.
+- **Leaderboards and peer review.** Accounts and cohorts exist (`docs/MULTIUSER-PLAN.md` §12), so this is
+  possible, but public ranking of self-graded practice rewards gaming more than learning (§6 of that plan: grades
+  are self-reported). Instructor views of the new practice belong to plan slot 101's design.
+- **AI tutor in the page.** Would need a model API key held on the server and a paid quota per student; a
+  separate decision for Alex, not part of this proposal.
 
 ## 4. Suggested order if Alex says yes
 
@@ -257,17 +360,9 @@ reviewer pass, merge on Alex's word.
 1. ~~Should the new practice count toward the module score in `grading.js`?~~ **Decided (Alex, 17 December):
    practice only.** Review, drills, widget challenges, scenarios, ordering and log exercises never change the
    module score or the meaning of "earned"; `grading.js` stays as it is.
-2. ~~May log exercises (idea 5) count as lab evidence?~~ **Decided (Alex, 17 December): they count.** This is the
-   one exception to answer 1. A solved log exercise is recorded through `setEvidence` for the lab criteria it
-   actually checks (for example "hover throttle read from the log"), so it does move the module score through the
-   existing lab part. It never ticks a criterion it does not check (bench, field or safety steps), and the lab is
-   earned only when all its criteria are covered, as today. The evidence source is new (`src: "exercise"`, with the
-   exercise id), so the progress page can tell it apart from a typed record or a grader import.
+2. ~~May log exercises (idea 5) count as lab evidence?~~ **Alex, 17 December: they count, and the rule must be
+   worked out so it is rational and correct.** The rule is section 2.2; it waits for his OK. This is the one
+   exception to answer 1: log exercises can move the lab part of the score, practice elsewhere cannot.
 3. ~~Review schedules: browser and export only, or sync later?~~ **Decided (Alex, 17 December): plan for sync.**
-   The first version keeps the schedule in the browser and the export file, with no server or sync code. The data
-   is shaped so that a later sync is a new table and a merge call, not a rewrite: one row per question key
-   (`moduleId:index`), each entry carrying `box`, `due`, `fp` and its own `ts`, so two devices merge entry by entry
-   (the entry with the later `ts` wins; a fingerprint mismatch resets to box 1 on either side). Sync would follow
-   the existing pattern of `assets/user-data.js` (merge at login and on focus, `docs/MULTIUSER-PLAN.md` §14) and
-   go through `getReview`/`setReview`, so pages do not change. The table and its access rules are server work and
-   wait for Alex's word, like the rest of the multi-user plan.
+   Signed-in students sync the schedule through the existing progress document; guests keep it in the browser
+   and the export file. How: section 2.1.
