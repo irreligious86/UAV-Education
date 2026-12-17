@@ -383,7 +383,7 @@ Self-check: the lab is done when (calculation path) the step 3 script produced o
 ## references
 - ArduPilot — Powering the Flight Controller (flight controller power, power module, redundancy) | https://ardupilot.org/copter/docs/common-powering-the-pixhawk.html | primary | A
 - Oscar Liang — Capacitors for noise filtering in mini quad | https://oscarliang.com/capacitors-mini-quad | secondary | B
-- FETtec — How to use caps and FETtec Spike Absorber (6S: at least 470 µF 50 V) | https://fettec.freshdesk.com/support/solutions/articles/60000468482-how-to-use-caps-and-fettec-spike-absorber- | primary | A
+- FETtec — 4in1 ESC 45A Manual (6S: at least 470 µF 50 V) | https://fettec.net/media/pdf/cf/1e/c0/FETtec_ESC_45a_Manual.pdf | primary | A
 - Holybro — Tekko32 F4 4in1 50A ESC spec (1000 µF 35 V capacitor included, "highly recommended for 6s") | https://cdn.shopify.com/s/files/1/0604/5905/7341/files/Holybro_Tekko32_F4_4in1_50A_ESC_spec_7f900ab6-7c29-483f-86a9-260c69b669fd.pdf | primary | A
 - INAV — Battery documentation | https://github.com/iNavFlight/inav/blob/master/docs/Battery.md | primary | A
 - Amass — XT90H-M datasheet (UL1977 30 A; 60 A for 1 min; recommended current 45/50/55 A on 12/10/8 AWG at a 60 K rise) | https://atta.szlcsc.com/upload/public/pdf/source/20220706/D6369ADC773D7B5378E901BEE0D5B60C.pdf | primary | A

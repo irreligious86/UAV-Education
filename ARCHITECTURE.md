@@ -116,6 +116,10 @@ getChecks(prefix)       -> Promise<Set<checkId>>     checkId = "<moduleId>:<kind
 setCheck(id, bool)      -> Promise<void>
 getQuiz(moduleId)       -> Promise<{correct,total,ts}|null>
 setQuiz(moduleId, res)  -> Promise<void>
+
+Proposed, not implemented (docs/proposals/interactivity.md, idea 1 "spaced review"):
+getReview()             -> Promise<{"<moduleId>:<index>": {box, due, fp, ts}}>   ts per entry: later sync merges entry by entry
+setReview(key, state)   -> Promise<void>     state null deletes the entry
 ```
 
 Today: `LocalProgressStore` (localStorage, one browser). Later: `ApiProgressStore` with the
