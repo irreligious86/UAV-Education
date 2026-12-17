@@ -1,7 +1,10 @@
 # UAV Student — единый документ проектных директив и ТЗ
 
-> **Назначение:** единая точка входа для развития проекта, протокола курса, стандартов контента, UI и учёта изменений.  
-> **Вспомогательные материалы** (указатели `*.md`, `references.json`, сырые ТЗ `tz-texts/`) перенесены в **`archive/`** — см. **`archive/README.md`**. Резервная копия: **`archive/uav-student-supplementary-backup.zip`**.
+> **Назначение (первый этап):** единая точка входа для развития проекта, протокола курса, стандартов контента, UI и учёта изменений.  
+> **Статус:** исторические директивы первого этапа. При расхождении с `docs/` действует `docs/` (см. **`CONTRIBUTING.md`**).  
+> **Структура репозитория** (что исходник, что генерируется, что чем собирается) — только в **`ARCHITECTURE.md`**; здесь она не дублируется.  
+> Упоминания `index.html` как ручной вёрстки, `style.css` и сборки по маркерам `AUTO:*` относятся к первому этапу: сайт генерируется `scripts/publish.py`, `style.css` удалён (Changelog, 2026-11-07), свои стили — `assets/site.css`, общие — Ground Control UI (`lib/ground-control-ui`).  
+> **Вспомогательные материалы** (указатели `archive/stubs/*.md`, `archive/references.json`) — в **`archive/`**, см. **`archive/README.md`**. Сырых ТЗ `tz-texts/` и резервного архива `.zip` в репозитории нет.
 
 ---
 
@@ -27,26 +30,20 @@
 
 # UAV Student
 
-## Структура (упрощённая)
+## Структура
 
-| Что | Где |
-|-----|-----|
-| **Проект сайта** | **`index.html`** + **`style.css`** в корне — только эти два файла для вёрстки. |
-| **Идея курса (не сайт)** | Папка **`curriculum/`** — `curriculum.html` + `curriculum.css`, отдельно от проекта. |
-| **Тексты ТЗ (временно)** | **`archive/tz-texts/`** — сырые `.txt` (импорт). |
-| **Документация** | **`PROJECT-DIRECTIVES.md`** — единый свод; короткие указатели — **`archive/stubs/*.md`**. |
-| **База ссылок (опционально)** | **`archive/references.json`** — не обязательна для работы `index.html`. |
+Структура репозитория — **`ARCHITECTURE.md`** (раздел *Repository layout*). Вход в проект и команды — **`README.md`**; как вносить изменения — **`CONTRIBUTING.md`**.
 
 ### Как открыть
 
-- Сайт: **`index.html`** в браузере — подключает только **`style.css`**.
-- Идея программы: **`curriculum/curriculum.html`** — вкладка **«ТЗ: документация»** отражает структуру проекта и ссылку на единый документ.
+- Сайт: **`https://learn.voron-cloud.uk`** или локально — собрать `python scripts/publish.py` и открыть **`index.html`**.
+- Обзор курса для разработчиков: **`curriculum/curriculum.html`** (генерируется `scripts/build_curriculum_page.py`).
 
 ### Индекс документации
 
-Основной источник: этот файл (**`PROJECT-DIRECTIVES.md`**). Имена вроде `project-concept.md` сохранены как файлы-указатели в **`archive/stubs/`**.
+Основной источник директив первого этапа: этот файл (**`PROJECT-DIRECTIVES.md`**). Имена вроде `project-concept.md` сохранены как файлы-указатели в **`archive/stubs/`**.
 
-**Как добавлять статьи:** разделы *content-methodology*, *article-template*, *content-guidelines*, *source-policy* в этом файле.
+**Как добавлять статьи:** порядок — **`CONTRIBUTING.md`** (*Lesson lifecycle*); правила — разделы *content-methodology*, *article-template*, *content-guidelines*, *source-policy* в этом файле.
 
 
 ---
@@ -55,7 +52,7 @@
 
 # UAV Student — концепция проекта
 
-Единый вектор развития: согласован с **`architecture.md`**, **`content-methodology.md`**, **`source-policy.md`**. Структура репозитория **временно плоская** (корень проекта) — см. **`architecture.md`**.
+Единый вектор развития: согласован с разделами *content-methodology* и *source-policy* этого файла. Структура репозитория — **`ARCHITECTURE.md`**.
 
 ---
 
@@ -83,27 +80,18 @@
 
 | Уровень | Где | Что показывает |
 |--------|-----|----------------|
-| **Идея программы курса** | папка **`curriculum/`** (`curriculum.html` + `curriculum.css`) | Вкладки уровня *программы*: обзор, методология, треки… **Не часть сайта.** |
-| **Проект сайта** | **`index.html`** + **`style.css`** (корень) | Вкладки по **стекам** (в перспективе): Betaflight, INAV, ArduPilot, PX4, Companion. См. раздел 6. |
+| **Обзор программы курса** | **`curriculum/curriculum.html`** (генерируется `scripts/build_curriculum_page.py`) | Состав, оценивание, проекты, стандарты, состояние планов — для разработчиков и администрации. **Не учебная часть сайта.** |
+| **Сайт курса** | `index.html`, `m/`, `ref/`, `pages/` и др. (генерируются `scripts/build_site.py`) | Карта курса по трекам, страницы модулей, справочник по стекам. См. раздел 6. |
 
-Обе схемы **последовательны**: папка **`curriculum/`** — идея курса; **`index.html`** + **`style.css`** — сайт. Подробнее — **`architecture.md`**.
+Где что лежит и что из чего собирается — **`ARCHITECTURE.md`**.
 
 ---
 
-## 3. Целевая файловая структура сайта
+## 3. Файловая структура сайта
 
-Сайт собирается из **двух файлов** в корне:
+На первом этапе сайт был парой **`index.html`** + **`style.css`** в корне. Сейчас он целиком генерируется из `content/`, `i18n/` и `data/` командой **`python scripts/publish.py`**; структура и правила (руками правятся только исходники) — **`ARCHITECTURE.md`**.
 
-```
-index.html
-style.css
-```
-
-Опционально: **`archive/references.json`** (формат — раздел *references-db* ниже). Сырые тексты ТЗ — **`archive/tz-texts/`** (временно).
-
-**Принцип:** разметка и стили без обязательного JS. При необходимости позже — скрипты и **graceful degradation** (например, паттерн CSS+radio как в `curriculum/curriculum.html`). См. `content-methodology.md` (content-first).
-
-Черновики статей — отдельные `.md` или HTML; перенос в `index.html` — по мере готовности (запись в раздел Changelog **`PROJECT-DIRECTIVES.md`**).
+**Принцип:** без фреймворков и бандлеров — HTML, CSS и небольшие скрипты; содержимое читается и без JS, скрипты (квизы, прогресс, поиск, виджеты) — с **graceful degradation**.
 
 ---
 
@@ -173,20 +161,12 @@ style.css
 
 | Файл | Роль |
 |------|------|
-| **`PROJECT-DIRECTIVES.md`** | **Единый свод:** концепция, архитектура, методология, гайды, шаблоны, политика источников, стиль, changelog, roadmap, черновики. |
+| **`ARCHITECTURE.md`** | **Единственное описание структуры репозитория**, слои и контракты |
 | **`README.md`** | Краткий вход в корне |
-| **`archive/stubs/project-concept.md`** | Указатель на раздел концепции |
-| **`archive/stubs/architecture.md`** | Указатель на раздел архитектуры |
-| **`archive/stubs/content-methodology.md`** | Указатель на методологию контента |
-| **`archive/stubs/content-guidelines.md`** | Указатель на правила контента |
-| **`archive/stubs/article-template.md`** | Указатель на шаблон статьи |
-| **`archive/stubs/source-policy.md`** | Указатель на политику источников |
-| **`archive/stubs/references-db.md`** | Указатель на формат базы ссылок |
-| **`archive/stubs/visual-style.md`** | Указатель на визуальный стиль |
-| **`archive/stubs/style-guide.md`** | Указатель на style guide |
-| **`archive/stubs/changelog.md`** | Указатель на раздел Changelog в `PROJECT-DIRECTIVES.md` |
-| **`archive/stubs/roadmap-notes.md`** | Указатель на заметки дорожной карты |
-| **`archive/stubs/structure-drafts.md`** | Указатель на черновики структуры курса |
+| **`CONTRIBUTING.md`** | Исходники и генерируемые файлы, жизненный цикл урока, проверки, где лежат планы |
+| **`ROADMAP.md`**, **`docs/`** | Текущие планы и решения; при расхождении с этим файлом действует `docs/` |
+| **`PROJECT-DIRECTIVES.md`** | Исторический свод первого этапа: концепция, методология, гайды, шаблоны, политика источников, стиль, changelog |
+| **`archive/stubs/*.md`** | Указатели со старых имён файлов (`project-concept.md`, `source-policy.md` и др.) на разделы этого файла; `architecture.md` — на `ARCHITECTURE.md`. Список — **`archive/README.md`** |
 
 ---
 
@@ -203,39 +183,9 @@ style.css
 
 # Архитектура репозитория
 
-Целостная концепция — **`project-concept.md`**.
+Структура репозитория, исходники и генерируемые каталоги, что чем собирается, где лежат тесты, CI, примеры, инструменты и схема базы данных — **только в [`ARCHITECTURE.md`](ARCHITECTURE.md)** (раздел *Repository layout*). Там же — контракты слоёв (статический API, ProgressStore, оценивание) и офлайн-режим.
 
----
-
-## Текущая структура
-
-```
-UAV_Student/
-├── index.html
-├── style.css
-├── PROJECT-DIRECTIVES.md
-├── README.md
-├── curriculum/
-│   ├── curriculum.html
-│   └── curriculum.css
-└── archive/            # вспомогательные материалы + резервная копия
-    ├── tz-texts/       # сырые тексты ТЗ
-    ├── stubs/          # короткие *.md-указатели на разделы PROJECT-DIRECTIVES
-    ├── references.json # опционально
-    └── uav-student-supplementary-backup.zip
-```
-
-| Что | Назначение |
-|-----|------------|
-| **`index.html` + `style.css`** | Единственная связка **проекта сайта**. |
-| **`curriculum/`** | Прототип учебной программы, **не** входит в сайт. |
-| **`archive/`** | Сырые ТЗ, указатели, JSON; не нужны для открытия сайта в браузере. |
-
----
-
-## Связанные документы
-
-См. **`README.md`**, **`PROJECT-DIRECTIVES.md`**, при необходимости — **`archive/stubs/project-concept.md`**.
+Прежнее описание «временно плоской» структуры первого этапа (`index.html` + `style.css`, `curriculum/`, `archive/tz-texts/`) устарело и удалено; история — в разделе Changelog ниже.
 
 
 ---
@@ -246,7 +196,7 @@ UAV_Student/
 
 Документ задаёт **устойчивый, повторяемый процесс** добавления статей и модулей. Детальные правила текстов и уровней — **`content-guidelines.md`**. Источники — **`source-policy.md`**. Каркас темы в Markdown — **`article-template.md`**. Концепция сайта — **`project-concept.md`**.
 
-Статус папки **`curriculum/`** (идея курса, не сборка `index.html`) — см. раздел **«Приложение: curriculum/»** внизу.
+Статус папки **`curriculum/`** (обзор курса для разработчиков, генерируется) — см. раздел **«Приложение: статус `curriculum/`»** внизу.
 
 ---
 
@@ -589,56 +539,17 @@ save</code></pre>
 
 ## 6. Организация файлов для контента
 
-### 6.1 Предлагаемая структура
+### 6.1 Где лежат файлы
 
-Имена файлов черновиков **совпадают с `id` статьи** в `index.html` (см. §2.3), чтобы не плодить расхождений при сборке.
-
-```text
-UAV_Student/
-├── index.html
-├── style.css
-├── content/                      # черновики → потом сборка в index.html
-│   ├── betaflight/
-│   │   ├── bf-pid.md
-│   │   ├── bf-blackbox.md
-│   │   └── bf-custom.md
-│   ├── inav/
-│   │   ├── inav-gps.md
-│   │   ├── inav-wing.md
-│   │   └── inav-missions.md
-│   ├── ardupilot/
-│   ├── px4/
-│   ├── companion/
-│   ├── tools/
-│   │   └── tools-overview.md
-│   └── notes/                    # опционально: обзоры secondary, не дублируя чужие тексты
-│       ├── oscar-liang/
-│       └── joshua-bardwell/
-├── data/
-│   ├── content-manifest.json     # источник правды: таб, id, порядок TOC, путь к .md
-│   └── references.json           # опционально: общий реестр ссылок (может дублировать archive/)
-├── scripts/
-│   ├── build-content.py          # пока: TOC по manifest; далее — рендер в HTML
-│   ├── validate-content.py       # id, файлы published, related/next, обязательные секции .md
-│   ├── generate_content_stubs.py # черновики .md для записей без файла
-│   └── _manifest_data.py         # генерация manifest (опционально)
-├── archive/references.json       # исторический реестр (см. раздел *references-db*)
-└── PROJECT-DIRECTIVES.md
-```
-
-Папка **`content/`** может быть создана заранее (пустые каталоги + `.gitkeep`) или по мере появления материалов. **Уже сейчас** держите именование так, как будто структура существует — иначе позже придётся выковыривать десятки фрагментов из одного `index.html`.
+Где лежат уроки, квизы, банки задач, переводы и данные курса — **`ARCHITECTURE.md`**. Правило именования остаётся: имя файла урока **совпадает с `id` статьи** (см. §2.3): `content/<раздел>/<id>.md`.
 
 ### 6.2 Процесс через Markdown
 
-1. Создать `.md` в `content/<раздел>/` по шаблону **`content/article-template.md`** или командой **`python scripts/new_article.py`**; имя файла = **`id`** карточки (`bf-pid.md` и т.д.).
-2. Добавить статью в **`data/content-manifest.json`** (таб, `id`, `order`, `sourceFile`, статус).
-3. Запустить **`python scripts/validate_content.py`** или сразу **`python scripts/publish.py`** (валидация + вставка в `index.html` по маркерам `AUTO:TOC:*` / `AUTO:ARTICLES:*` / `AUTO:PROGRESS:*`).
-4. Добавить записи в **`data/references.json`** или **`archive/references.json`** (если ведёте реестр).
-5. Собрать HTML в **`index.html`** (пока вручную; далее — расширение `build-content.py`).
+Жизненный цикл урока (создание `scripts/new_article.py`, разделы, квиз, место в `data/curriculum.json`, проверка, статус `published`) — **`CONTRIBUTING.md`**, раздел *Lesson lifecycle*; правила разметки — **`content/README.md`**. Сборка и все проверки — **`python scripts/publish.py`**.
 
-### 6.3 Контент-пайплайн (этап 11)
+### 6.3 Контент-пайплайн
 
-**Источник правды по навигации:** `data/content-manifest.json` (описание вкладок и статей). **Источник правды по тексту модуля:** `content/<stack>/<id>.md` с YAML front matter и секциями `summary` / `theory` / `practice` / `diagnostics` / `references` (плюс опционально `checklist`, `lab`, `selfcheck`, `notes`). Скрипт **`validate-content.py`** проверяет уникальность `id`, наличие файла для `status: published`, небитые `related` / `next` и обязательные заголовки в теле.
+**Источник правды по навигации:** `data/content-manifest.json` и `data/curriculum.json`. **Источник правды по тексту модуля:** `content/<stack>/<id>.md` с YAML front matter и секциями `summary` / `theory` / `practice` / `diagnostics` / `references` (плюс опционально `checklist`, `lab`, `selfcheck`, `notes`). Скрипт **`scripts/validate_content.py`** проверяет уникальность `id`, наличие файла для `status: published`, небитые `related` / `next` и обязательные заголовки в теле.
 
 ### 6.4 Secondary-заметки в HTML
 
@@ -695,7 +606,7 @@ UAV_Student/
 | 1 | Тема и уровень | Запись в roadmap / задача |
 | 2 | Черновик `.md` | Файл в `content/` или корне |
 | 3 | Манифест | запись в `data/content-manifest.json` |
-| 4 | Валидация | `python scripts/validate-content.py` |
+| 4 | Валидация | `python scripts/validate_content.py` |
 | 5 | Ссылки | `data/references.json` или `archive/references.json` |
 | 6 | Чек-лист §4.1 | Отметки |
 | 7 | Вёрстка | `index.html` |
@@ -709,7 +620,7 @@ UAV_Student/
 
 ## Приложение: статус `curriculum/`
 
-Папка **`curriculum/`** (`curriculum.html`, `curriculum.css`) — **прототип идеи программы курса**, отдельно от **`index.html`**. Задаёт IA, иерархию, визуальные идеи; **не** является частью автоматической сборки сайта. Остаётся в репозитории для справки.
+**`curriculum/curriculum.html`** — обзор курса для разработчиков и администрации; генерируется `scripts/build_curriculum_page.py` (входит в `publish.py`) из данных репозитория. `curriculum.css`, `growth.html`, `growth.css` правятся руками. Подробнее — **`ARCHITECTURE.md`**.
 
 ---
 
@@ -717,7 +628,7 @@ UAV_Student/
 
 - **Тон:** технический, ясный; без воды; утверждения по возможности с опорой на источники A.
 - **Сайт:** статический, JS опционален (табы, якоря, таблицы); см. `project-concept.md`.
-- **Визуал:** `visual-style.md`, стили компонентов — `style.css`.
+- **Визуал:** раздел *visual-style*; стили — Ground Control UI и `assets/site.css`.
 
 
 ---
