@@ -124,7 +124,7 @@ turns exploration into a small engineering task.
 (most already compute them for display) and the helper checks a target expression against them. Challenges live
 next to the widget call, e.g. `{{widget:pid-sim challenge=overshoot-10}}`, with the target table in a small JSON
 per widget so `build_site.py` can validate it. Strings go through the existing catalogs (keyed by the Russian
-string under D3b, with EN and UK entries in `i18n/<lang>/ui.json`). Results recorded as practice only.
+string under D3b, with EN and UK entries in `i18n/<lang>/ui.json`). Results recorded as practice only (decided, section 5).
 
 **Risks.** A widget's model is a teaching model (pid-sim is a rigid body with drag and torque limit, not a real
 quad). A challenge must say that the number holds for the model, not for the student's quad, or it teaches false
@@ -255,8 +255,9 @@ reviewer pass, merge on Alex's word.
 
 ## 5. Questions for Alex
 
-1. Should the new practice (review, drills, challenges, scenarios) stay practice only, or count toward the module
-   score in `grading.js`? This proposal assumes practice only, so the meaning of "earned" does not change.
+1. ~~Should the new practice count toward the module score in `grading.js`?~~ **Decided (Alex, 17 December):
+   practice only.** Review, drills, widget challenges, scenarios, ordering and log exercises never change the
+   module score or the meaning of "earned"; `grading.js` stays as it is.
 2. May log exercises (idea 5) count as lab evidence through `setEvidence`, or stay separate from labs?
 3. Review schedules stay in the browser and in the export file only, with no Supabase sync, in line with "no server
    work". Is that right, or should signed-in users get sync later?
