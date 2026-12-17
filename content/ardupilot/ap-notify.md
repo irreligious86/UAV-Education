@@ -28,11 +28,11 @@ related:
 next:
   - ap-osd-video
 source: i18n/en/content/ardupilot/ap-notify.md
-source_hash: bb5beb3486ce
+source_hash: 660ffb6cfb5c
 ---
 
 ## summary
-Светодиод и пищалка — единственное, что сообщает состояние полётника, когда рядом нет ни наземной станции, ни OSD: прошёл ли он проверки перед армом, есть ли позиция, сработал ли failsafe. Модуль разбирает на исходнике ArduCopter 4.7.2 библиотеку `AP_Notify`: все параметры `NTF_*`, биты `NTF_LED_TYPES` и `NTF_BUZZ_TYPES`, таблицу цветов и ритмов в том виде, в каком её задают последовательности в `RGBLed.h`, мелодии из `ToneAlarm.cpp`, ленты NeoPixel и ProfiLED на выходах 120–123 и 129–132, светодиоды из скрипта Lua, писк моторами по DShot и звук поиска упавшего аппарата. После модуля ты по цвету и ритму называешь состояние аппарата и своё действие, собираешь маски под конкретное железо и ставишь ленту так, чтобы она не отключила сервы. Лабораторная расчётная, без железа и симулятора: маски, шесть картинок светодиода, план ленты на MatekH743 и три ошибки в файле параметров.
+Светодиод и пищалка — единственное, что сообщает состояние полётника, когда рядом нет ни наземной станции, ни OSD: прошёл ли он проверки перед армом, есть ли позиция, сработал ли failsafe. Модуль разбирает на исходнике ArduCopter 4.7.3 (в `AP_Notify` нет изменений относительно 4.7.2) библиотеку `AP_Notify`: все параметры `NTF_*`, биты `NTF_LED_TYPES` и `NTF_BUZZ_TYPES`, таблицу цветов и ритмов в том виде, в каком её задают последовательности в `RGBLed.h`, мелодии из `ToneAlarm.cpp`, ленты NeoPixel и ProfiLED на выходах 120–123 и 129–132, светодиоды из скрипта Lua, писк моторами по DShot и звук поиска упавшего аппарата. После модуля ты по цвету и ритму называешь состояние аппарата и своё действие, собираешь маски под конкретное железо и ставишь ленту так, чтобы она не отключила сервы. Лабораторная расчётная, без железа и симулятора: маски, шесть картинок светодиода, план ленты на MatekH743 и три ошибки в файле параметров.
 
 ## theory
 ### Что в модуле и в каком порядке читать
@@ -172,7 +172,7 @@ source_hash: bb5beb3486ce
 
 Готовый applet `leds_on_a_switch.lua` цвет не меняет: тумблером с `RCx_OPTION = 300` он переключает `NTF_LED_BRIGHT` — нижнее положение гасит светодиоды, среднее ставит яркость Low, верхнее — полную.
 
-По MAVLink цвет задаёт сообщение `LED_CONTROL`: три байта RGB и необязательный четвёртый — частота мигания в герцах. Оно тоже действует только при `NTF_LED_OVERRIDE = 1`. Мелодию проигрывает сообщение `PLAY_TUNE` (id 258) или `notify:play_tune()` из скрипта; длина строки в прошивке — до 99 символов. `PLAY_TUNE_V2` прошивка 4.7.2 не обрабатывает.
+По MAVLink цвет задаёт сообщение `LED_CONTROL`: три байта RGB и необязательный четвёртый — частота мигания в герцах. Оно тоже действует только при `NTF_LED_OVERRIDE = 1`. Мелодию проигрывает сообщение `PLAY_TUNE` (id 258) или `notify:play_tune()` из скрипта; длина строки в прошивке — до 99 символов. `PLAY_TUNE_V2` прошивка 4.7.3 не обрабатывает.
 
 ### Звук: два драйвера и таблица мелодий
 В прошивке две независимые пищалки.
@@ -214,7 +214,7 @@ source_hash: bb5beb3486ce
 | Калибровка сохранена / не удалась | `QUIET_READY_OR_FINISHED` / `QUIET_NEG_FEEDBACK` | три ноты вверх / два низких тона |
 | Выключение питания | `QUIET_SHUTDOWN` | короткая быстрая мелодия |
 
-Громкие мелодии (`LOUD_`) записаны на октаву выше базовой, тихие (`QUIET_`) — ниже базовой. Повторяющаяся мелодия прерывается любой другой и возобновляется через 2 с. Мелодия `LOUD_LAND_WARNING_CTS` в таблице исходника есть, но в 4.7.2 её никто не вызывает.
+Громкие мелодии (`LOUD_`) записаны на октаву выше базовой, тихие (`QUIET_`) — ниже базовой. Повторяющаяся мелодия прерывается любой другой и возобновляется через 2 с. Мелодия `LOUD_LAND_WARNING_CTS` в таблице исходника есть, но в 4.7.3 её никто не вызывает.
 
 ### DShot: писк моторами, светодиоды ESC и поиск упавшего аппарата
 **Писк моторами.** При включённом бите 1 в `NTF_BUZZ_TYPES` каждая нота мелодии уходит на все ESC командой DShot: частота ниже 1047 Гц — `BEEP1`, ниже 1175 — `BEEP2`, ниже 1319 — `BEEP3`, ниже 1397 — `BEEP4`, выше — `BEEP5`. Условия по `AP_HAL_ChibiOS/Util.cpp` и `RCOutput_serial.cpp`:
@@ -309,7 +309,7 @@ source_hash: bb5beb3486ce
 (а) Зелёный горит постоянно. (б) Красный, синий, зелёный по 0.1 с три раза подряд и 0.1 с темно. (в) 0.5 с жёлтый, 0.5 с темно; мелодия `LOUD_BATTERY_ALERT_CTS` повторяется до дизарма. Точно так же светодиод выглядит при потере радио и связи со станцией. (г) 0.5 с жёлтый, 0.5 с синий.
 
 ### Шаг 3. Лента NeoPixel на MatekH743 с моторами на DShot
-Плата и её таймерные группы — из практики `ap-outputs` (стандартная сборка, `hwdef.dat` Copter-4.7.2): TIM8 — выходы 1, 2; TIM5 — 3, 4, 5, 6; TIM4 — 7, 8, 9, 10; TIM15 — 11, 12; TIM1 — 13 (в `hwdef` помечен `for WS2812 LED`). Моторы на выходах 1–4, DShot600. Сервы на выходах 7 и 8. Лента WS2812B как светодиод состояния. BEC 5 В рассчитан на 2 А, остальные потребители ветки берут 0.9 А.
+Плата и её таймерные группы — из практики `ap-outputs` (стандартная сборка, `hwdef.dat` Copter-4.7.3): TIM8 — выходы 1, 2; TIM5 — 3, 4, 5, 6; TIM4 — 7, 8, 9, 10; TIM15 — 11, 12; TIM1 — 13 (в `hwdef` помечен `for WS2812 LED`). Моторы на выходах 1–4, DShot600. Сервы на выходах 7 и 8. Лента WS2812B как светодиод состояния. BEC 5 В рассчитан на 2 А, остальные потребители ветки берут 0.9 А.
 
 (а) На какой выход ставить ленту и какую функцию ему назначить? (б) Какие выходы нельзя и почему? (в) Какие три параметра `NTF_*` записать для ленты из 7 светодиодов, если светодиоды платы тоже нужны? (г) Сколько светодиодов выдержит BEC по правилу курса? Пройдут ли 8? Какой BEC нужен для 12? (д) Какой ток потребляют 8 светодиодов жёлтым при `NTF_LED_BRIGHT = 2` в модели «20 мА на канал при байте 255»?
 
@@ -337,7 +337,7 @@ SCR_ENABLE,0
 Результат — ошибок ровно три. (1) `NTF_LED_LEN = 1`: цвет получит только первый светодиод ленты; нужно 8. (2) `NTF_LED_OVERRIDE = 1`: цвет RGB-устройств ждут от скрипта или станции, а их нет — лента не горит (простые светодиоды платы MatekH743 от этого параметра не зависят и мигают как обычно); нужно 0. (3) `NTF_BUZZ_TYPES = 1`: бита DShot нет, моторы не пищат; нужно 3. Остальное верно: `SERVO_DSHOT_ESC = 2` — это BLHeli_S и Bluejay, для писка достаточно любого ненулевого значения; 257 — плата и NeoPixel; выход 13 один на TIM1; `NTF_BUZZ_PIN = -1` при пищалке на паде BUZZ — норма, пад обслуживает драйвер мелодий; `RC9_OPTION = 30` — звук поиска; `SCR_ENABLE = 0` допустим, раз скриптов нет.
 
 ### Переход на реальное железо
-Пропеллеры сняты на всё время проверки. Писк моторами и светодиоды ESC работают только при подключённой силовой батарее: аппарат под напряжением и может быть заармлен, поэтому тумблер арма держи выключенным, а газ — в нуле. Ленту питай от BEC, рассчитанного в шаге 3, а не от 5 В полётника.
+Пропеллеры сняты на всё время проверки. Писк моторами и светодиоды ESC работают только при подключённой силовой батарее: аппарат под напряжением и может быть заармлен, поэтому тумблер арма держи выключенным, а газ — в нуле. Ленту питай от BEC, рассчитанного в шаге 3, а не от 5 В полётника. Перед первым включением с новой проводкой ленты и BEC прозвони мультиметром выход BEC и провода ленты на КЗ, а первое включение от силовой батареи делай через smoke stopper (или от лабораторного блока с ограничением тока).
 
 1. Сохрани полный список параметров в файл. Выпиши таймерные группы платы из её `hwdef.dat` (`ap-outputs`).
 2. Назначь выход ленты, `NTF_LED_TYPES`, `NTF_LED_LEN`, перезагрузи. В строке `RCOut:` выход ленты должен быть в режиме `NeoP`, в Messages не должно быть `PreArm … on disabled channel`.
@@ -414,20 +414,20 @@ SCR_ENABLE,0
 - [ ] На аппарате с кнопкой безопасности: вспышки её светодиода — выходы заблокированы, ровный свет — блокировка снята и моторы могут получить сигнал
 
 ## references
-- ArduPilot Copter-4.7.2: AP_Notify.cpp — параметры NTF_*, набор драйверов | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.2/libraries/AP_Notify/AP_Notify.cpp | primary | A
-- ArduPilot Copter-4.7.2: RGBLed.h — последовательности цветов | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.2/libraries/AP_Notify/RGBLed.h | primary | A
-- ArduPilot Copter-4.7.2: ToneAlarm.cpp — мелодии и события | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.2/libraries/AP_Notify/ToneAlarm.cpp | primary | A
-- ArduPilot Copter-4.7.2: Buzzer.cpp — активная пищалка на GPIO | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.2/libraries/AP_Notify/Buzzer.cpp | primary | A
-- ArduPilot Copter-4.7.2: AP_HAL_ChibiOS/Util.cpp — писк моторами по DShot | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.2/libraries/AP_HAL_ChibiOS/Util.cpp | primary | A
-- ArduPilot Copter-4.7.2: RCOutput_serial.cpp — очередь команд DShot | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.2/libraries/AP_HAL_ChibiOS/RCOutput_serial.cpp | primary | A
-- ArduPilot Copter-4.7.2: AP_Scripting docs.lua — serialLED, notify, LED | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.2/libraries/AP_Scripting/docs/docs.lua | primary | A
+- ArduPilot Copter-4.7.3: AP_Notify.cpp — параметры NTF_*, набор драйверов | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.3/libraries/AP_Notify/AP_Notify.cpp | primary | A
+- ArduPilot Copter-4.7.3: RGBLed.h — последовательности цветов | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.3/libraries/AP_Notify/RGBLed.h | primary | A
+- ArduPilot Copter-4.7.3: ToneAlarm.cpp — мелодии и события | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.3/libraries/AP_Notify/ToneAlarm.cpp | primary | A
+- ArduPilot Copter-4.7.3: Buzzer.cpp — активная пищалка на GPIO | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.3/libraries/AP_Notify/Buzzer.cpp | primary | A
+- ArduPilot Copter-4.7.3: AP_HAL_ChibiOS/Util.cpp — писк моторами по DShot | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.3/libraries/AP_HAL_ChibiOS/Util.cpp | primary | A
+- ArduPilot Copter-4.7.3: RCOutput_serial.cpp — очередь команд DShot | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.3/libraries/AP_HAL_ChibiOS/RCOutput_serial.cpp | primary | A
+- ArduPilot Copter-4.7.3: AP_Scripting docs.lua — serialLED, notify, LED | https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.3/libraries/AP_Scripting/docs/docs.lua | primary | A
 - MAVLink common.xml — сообщение PLAY_TUNE (id 258) | https://raw.githubusercontent.com/mavlink/mavlink/master/message_definitions/v1.0/common.xml | primary | A
 - MAVLink ardupilotmega.xml — сообщение LED_CONTROL | https://raw.githubusercontent.com/mavlink/mavlink/master/message_definitions/v1.0/ardupilotmega.xml | primary | A
 - ArduPilot wiki (исходник страницы): NeoPixel как светодиод состояния, диод в питании | https://raw.githubusercontent.com/ArduPilot/ardupilot_wiki/master/common/source/docs/common-serial-led-neopixel.rst | primary | B
 - ArduPilot wiki (исходник страницы): Buzzer | https://raw.githubusercontent.com/ArduPilot/ardupilot_wiki/master/common/source/docs/common-buzzer.rst | primary | B
 
 ## notes
-- Прошивка в этой работе не собиралась и не запускалась: всё поведение описано по чтению исходника тега Copter-4.7.2 и метаданных параметров; отличия от 4.6.3 — по сравнению каталогов `libraries/AP_Notify` и файлов метаданных двух выпусков.
+- Прошивка в этой работе не собиралась и не запускалась: всё поведение описано по чтению исходника тега Copter-4.7.3 и метаданных параметров; отличия от 4.6.3 — по сравнению каталогов `libraries/AP_Notify` и файлов метаданных двух выпусков.
 - Описания «как звучит» в таблице мелодий составлены по нотной записи в `ToneAlarm.cpp`, на слух не проверялись. Длительности у простых светодиодов платы с двумя светодиодами даны приближённо: драйвер считает такты по 60 мс при вызове 50 раз в секунду.
 - Не проверялось на железе: поведение ленты, поставленной в одну таймерную группу с моторами на DShot (по исходнику группа целиком переходит в режим ленты, мотор получает сигнал ленты, а проверка перед армом моторы не проверяет — поэтому в модуле это запрет, а не совет); писк моторами при включённой блокировке кнопкой безопасности; значения `NTF_LED_LEN` больше 32.
 - Порог 0.7 · VDD для линии данных взят из `bf-led-buzzer`; страница документации ArduPilot называет худший случай 4.3 В при питании 5 В — рецепт с диодом от этого не меняется.
