@@ -29,7 +29,7 @@ related:
 next:
   - link-elrs
 source: i18n/en/content/link/link-edgetx.md
-source_hash: 08006e11009f
+source_hash: 06bb7a46cdc3
 ---
 
 ## summary
@@ -191,11 +191,13 @@ EdgeTX — форк OpenTX (2021), сейчас основная прошивк�
 | `/SCRIPTS/FUNCTIONS` | фоновые скрипты | Special function `Lua Script` |
 | `/SCRIPTS/MIXES` | скрипты-миксы | Model → Mixer Scripts; для основных каналов не использовать — убитый скрипт отключает строку микса |
 
-- **ExpressLRS Lua** (`elrs.lua`) — настройка модуля и приёмника: packet rate, telemetry ratio, мощность, привязка, Wi-Fi. Один файл для всех версий ELRS; `C` в углу — приёмник на связи.
+- **ExpressLRS Lua** (`elrs.lua`) — настройка модуля и приёмника: packet rate, telemetry ratio, мощность, привязка, Wi-Fi. С ExpressLRS/Lua v1.1.0 пакетов два: новый для EdgeTX 2.12.1+ и ELRS 3.5.4+ и старый однофайловый `elrs.lua` (legacy) для более старых пультов; `C` в углу — приёмник на связи.
 - **Betaflight Lua** (`bf.lua` + папка `/SCRIPTS/BF`) — PID, рейты, VTX с пульта. Работает через MSP, упакованный в кадры телеметрии, поэтому ему нужны: включённая телеметрия в Betaflight, telemetry ratio не `Off` в ELRS, EdgeTX 2.4.0+. Проект Betaflight рекомендует 400k для CRSF; на более высоких скоростях скрипт обычно тоже работает, при ошибках связи начни с 400k. При редкой телеметрии (1:64 и реже) страницы грузятся долго — на время настройки поставь ratio 1:8 или чаще.
 - **Yaapu Telemetry** — экран и виджет для ArduPilot (горизонт, режим, сообщения) поверх CRSF или FrSky passthrough; настраивается на стороне ArduPilot, здесь только упоминается.
 
 {{lesson:tx-lua-widgets|Свой Lua-виджет телеметрии для цветного пульта: жизненный цикл, сенсоры CRSF, отладка в симуляторе и готовый LinkBox с тестовой обвязкой.}}
+
+{{lesson:tx-lua-firmware|Что даёт на пульте каждая прошивка: Betaflight TX Lua, INAV Lua Telemetry, Yaapu для ArduPilot, стандартные сенсоры для PX4 и декодер режима полёта FMcall.}}
 
 ### Внешние модули, скорость CRSF, мультипротокол
 - **Отсеки.** JR (полноразмерный: TX16S, Boxer), Nano / Lite (компактные: Zorro, Pocket, X-Lite; у разных производителей механика различается — проверяй совместимость конкретной пары). Модуль питается от пульта: 1 Вт ELRS заметно сокращает время работы.
