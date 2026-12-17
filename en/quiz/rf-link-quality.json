@@ -1,0 +1,116 @@
+{
+  "module": "rf-link-quality",
+  "pass": 80,
+  "questions": [
+    {
+      "q": "LQ drops to 70 % at a range where RSSI is still 20 dB above the sensitivity of the mode. What is the most likely cause?",
+      "options": [
+        "The transmitter power is too low",
+        "Interference in the band or from the aircraft itself",
+        "The packet rate is too low",
+        "The receiver sensitivity is wrong in the table"
+      ],
+      "answer": 1,
+      "explain": "ExpressLRS: interference shows as a drop in LQ well before the sensitivity limit. A weak signal would show low RSSI first."
+    },
+    {
+      "q": "What share of the power is reflected at VSWR 2.0?",
+      "options": [
+        "2 %",
+        "50 %, half of the power returns",
+        "25 %",
+        "11 %"
+      ],
+      "answer": 3,
+      "explain": "Γ = (2 − 1)/(2 + 1) = 1/3, Γ² ≈ 0.11. The mismatch loss is only ≈ 0.5 dB."
+    },
+    {
+      "q": "Why does the course keep SWR ≤ 1.5 on the channel, if SWR 2 costs only half a decibel?",
+      "options": [
+        "Because the range drops by half already at SWR 2, as the free-space formula shows",
+        "For the health of the transmitter and as a margin for a bent antenna or nearby carbon",
+        "Because the regulations for 5.8 GHz video require it for every transmitter",
+        "Because the NanoVNA cannot measure above 1.5"
+      ],
+      "answer": 1,
+      "explain": "The reflected power returns to the output stage and heats it; a new antenna at 1.5 leaves room before it degrades on the aircraft."
+    },
+    {
+      "q": "A 1.2 GHz VTX at 1240 MHz and a 2.4 GHz ELRS receiver on the same frame. Which mechanism is the main threat?",
+      "options": [
+        "The image channel of the VTX",
+        "Passive intermodulation in the frame bolts and the carbon plates",
+        "Co-channel interference from Wi-Fi",
+        "The 2nd harmonic of the VTX at 2480 MHz"
+      ],
+      "answer": 3,
+      "explain": "2 × 1240 = 2480 MHz, inside the 2.4 GHz ISM band (2400–2483.5 MHz), right where the control receiver listens."
+    },
+    {
+      "q": "How wide is the 2nd harmonic of a signal 20 MHz wide?",
+      "options": [
+        "10 MHz",
+        "20 MHz",
+        "40 MHz",
+        "400 MHz"
+      ],
+      "answer": 2,
+      "explain": "Every frequency of the signal doubles, so the band from f − 10 to f + 10 MHz becomes 2f − 20 to 2f + 20."
+    },
+    {
+      "q": "VTX at 1240 MHz, ELRS on FCC915 (903.5–926.9 MHz). Where does the 3rd-order product 2f₁ − f₂ fall?",
+      "options": [
+        "A product at 1553.1–1576.5 MHz, overlapping GPS L1 (1575.42)",
+        "On the 5.8 GHz video band",
+        "On the 2.4 GHz band",
+        "Nowhere: 3rd-order products are always far too weak to matter on board"
+      ],
+      "answer": 0,
+      "explain": "2 × 1240 − 926.9 = 1553.1 and 2 × 1240 − 903.5 = 1576.5 MHz are the centres; the product is ≈ 40 MHz wide and covers GPS L1 at 1575.42 MHz."
+    },
+    {
+      "q": "Pilots on R1 (5658) and R3 (5732). Which channel gets their 3rd-order product?",
+      "options": [
+        "R2",
+        "R4",
+        "R5 (5806)",
+        "None, the spacing is 74 MHz"
+      ],
+      "answer": 2,
+      "explain": "2 × 5732 − 5658 = 5806 MHz = R5. On an even grid the product lands one pair spacing above R3: on R5."
+    },
+    {
+      "q": "The harmonics calculator shows a product on your GNSS band. What does that mean?",
+      "options": [
+        "The GPS will certainly fail",
+        "Nothing at all, because the calculator ignores power and distance",
+        "It is a reason to measure with the transmitter off and on",
+        "The VTX must be replaced"
+      ],
+      "answer": 2,
+      "explain": "The calculator shows where a product falls, not how strong it is; the level depends on filters, power and distance."
+    },
+    {
+      "q": "The GPS loses satellites when the onboard VTX powers up, but no harmonic or IMD product lands on L1. What is the likely mechanism?",
+      "options": [
+        "Blocking or desensitisation of the GNSS front end by the strong nearby signal",
+        "The image channel of the GPS",
+        "A wrong regulatory domain selected in the ExpressLRS receiver configuration",
+        "Too low an SWR"
+      ],
+      "answer": 0,
+      "explain": "A strong signal outside the channel can compress the receiver's input amplifier; the transmitter's own wideband noise looks the same. The remedy is distance between antennas or a filter in front of the victim."
+    },
+    {
+      "q": "A digital video system switches from a 40 MHz to a 10 MHz channel. By how much does the thermal noise in the receiver fall?",
+      "options": [
+        "≈ 3 dB",
+        "It does not change: thermal noise depends only on temperature",
+        "≈ 10 dB",
+        "≈ 6 dB"
+      ],
+      "answer": 3,
+      "explain": "N = −174 + 10·lg B: a quarter of the bandwidth is 10·lg 4 ≈ 6 dB less noise, paid for with bitrate."
+    }
+  ]
+}
