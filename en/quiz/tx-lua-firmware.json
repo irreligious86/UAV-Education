@@ -18,11 +18,11 @@
    "options": [
     "The receiver is not bound to the radio module, so the link never came up at all",
     "The SD card is write-protected",
-    "The ELRS telemetry ratio is set to Off, so MSP answers have no slot",
+    "feature TELEMETRY is off on the flight controller, so nobody answers MSP",
     "The radio screen resolution is not supported"
    ],
    "answer": 2,
-   "explain": "RSSI being there means the link is up, so the script got past \"Waiting for connection\". MSP answers travel in the telemetry slots: with the ratio Off (or feature TELEMETRY off on the flight controller) the API version request is never answered."
+   "explain": "RSSI being there means the link is up: the ELRS receiver sends its own link statistics, so the script got past \"Waiting for connection\". The MSP answers come from the flight controller, and with feature TELEMETRY off it never answers the API version request. A telemetry ratio of Off gives the other symptom: the module gets no downlink, EdgeTX resets RSSI, and the script stops at \"Waiting for connection\"."
   },
   {
    "q": "Which Betaflight TX Lua pages restart the flight controller after save page?",

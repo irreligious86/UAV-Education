@@ -1,5 +1,5 @@
 {
- "source_hash": "0aa30b800cbb",
+ "source_hash": "0251b1c342ed",
  "module": "tx-lua-firmware",
  "pass": 80,
  "questions": [
@@ -19,11 +19,11 @@
    "options": [
     "Приёмник не забинден к модулю пульта, поэтому линк вообще не поднялся",
     "SD-карта защищена от записи",
-    "Telemetry ratio ELRS стоит на Off, и ответам MSP негде идти",
+    "В полётнике выключен feature TELEMETRY, и на MSP никто не отвечает",
     "Разрешение экрана пульта не поддерживается"
    ],
    "answer": 2,
-   "explain": "Раз RSSI есть, линк поднят, и скрипт прошёл \"Waiting for connection\". Ответы MSP идут в слотах телеметрии: при ratio Off (или выключенном feature TELEMETRY в полётнике) на запрос версии API никто не отвечает."
+   "explain": "Раз RSSI есть, линк поднят: приёмник ELRS сам шлёт свою статистику линка, поэтому скрипт прошёл \"Waiting for connection\". Ответы MSP приходят от полётника, а с выключенным feature TELEMETRY он на запрос версии API не отвечает. Telemetry ratio Off даёт другой симптом: модуль не получает обратного канала, EdgeTX сбрасывает RSSI, и скрипт останавливается на \"Waiting for connection\"."
   },
   {
    "q": "Какие страницы Betaflight TX Lua перезагружают полётник после save page?",
