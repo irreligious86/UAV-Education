@@ -744,20 +744,67 @@ def module_hero(m: dict, base: str) -> str:
             f' aria-label="{_("Об изображении")}"></summary>'
             f'<span>{esc(v.get("caption", ""))} · {credit}</span></details></figcaption></figure>')
 
+_TOPIC_LINKS: dict = {}
+
+
+def topic_links(model: dict) -> dict:
+    """Authored links between lessons, from the source front matter: {id: {"related": [...], "next": [...],
+    "back": [...]}}. "back" are the lessons that list this one in their related or next but are not listed here,
+    fewest inbound links first, so a lesson nobody else points to is shown before well-linked ones (plan slot 90:
+    every lesson gets an inbound link; scripts/check_navigation.py checks the built pages). The model is built from
+    the Russian source front matter only, so the English and Ukrainian pages show the same links in the same order."""
+    key = id(model)
+    if key in _TOPIC_LINKS:
+        return _TOPIC_LINKS[key]
+    mods = model["modules"]
+    out: dict = {}
+    for i, m in mods.items():
+        art = m.get("articleMeta")
+        fm = parse_front_matter((ROOT / art["sourceFile"]).read_text(encoding="utf-8")) if art else None
+        nxt = list(dict.fromkeys(x for x in yaml_id_list(fm, "next") if x in mods and x != i))
+        rel = list(dict.fromkeys(x for x in yaml_id_list(fm, "related") if x in mods and x != i and x not in nxt))
+        out[i] = {"related": rel, "next": nxt, "back": []}
+    inbound = {i: 0 for i in mods}
+    for i, v in out.items():
+        for t in set(v["related"] + v["next"] + [p for p in mods[i].get("prerequisites", []) if p in mods and p != i]):
+            inbound[t] += 1
+    for i, v in out.items():
+        for t in v["related"] + v["next"]:
+            if i not in out[t]["related"] and i not in out[t]["next"] and i not in out[t]["back"]:
+                out[t]["back"].append(i)
+    for v in out.values():
+        v["back"].sort(key=lambda x: (inbound[x], x))
+    _TOPIC_LINKS[key] = out
+    return out
+
+
+BACKLINKS_SHOWN = 8
+
+
 def render_related(m: dict, model: dict) -> str:
-    art = m.get("articleMeta")
-    if not art:
+    if not m.get("articleMeta"):
         return ""
-    fm = parse_front_matter((ROOT / art["sourceFile"]).read_text(encoding="utf-8"))
-    ids = [i for i in yaml_id_list(fm, "related") if i in model["modules"] and i != m["id"]]
-    if not ids:
-        return ""
-    links = "".join(
-        f'<a class="gc-card" href="{esc(i)}.html"><strong>{esc(model["modules"][i]["title"])}</strong>'
-        f'<div class="gc-card__meta">{level_tag(model["modules"][i]["level"])}{status_tag(model["modules"][i]["status"])}</div></a>'
-        for i in ids
-    )
-    return f'<section class="related" aria-label="{_("Смежные модули")}"><p class="gc-label gc-muted">{_("Смежные модули")}</p><div class="gc-grid ref-grid">{links}</div></section>'
+    t = topic_links(model).get(m["id"], {"related": [], "next": [], "back": []})
+    mods = model["modules"]
+    card = lambda i: (f'<a class="gc-card" href="{esc(i)}.html"><strong>{esc(mods[i]["title"])}</strong>'
+                      f'<div class="gc-card__meta">{level_tag(mods[i]["level"])}{status_tag(mods[i]["status"])}</div></a>')
+    parts = []
+    if t["next"]:
+        parts.append(f'<section class="related related--next" aria-label="{_("Дальше по теме")}"><p class="gc-label gc-muted">{_("Дальше по теме")}</p>'
+                     f'<div class="gc-grid ref-grid">{"".join(card(i) for i in t["next"])}</div></section>')
+    if t["related"] or t["back"]:
+        inner = f'<div class="gc-grid ref-grid">{"".join(card(i) for i in t["related"])}</div>' if t["related"] else ""
+        if t["back"]:
+            shown = t["back"][:BACKLINKS_SHOWN]
+            more = len(t["back"]) - len(shown)
+            link = lambda i: f'<a href="{esc(i)}.html">{esc(mods[i]["title"])}</a>'
+            inner += f'<p class="gc-muted related__back">{_("Ссылаются на этот урок:")} {", ".join(link(i) for i in shown)}</p>'
+            if more > 0:
+                rest = ", ".join(link(i) for i in t["back"][BACKLINKS_SHOWN:])
+                inner += (f'<details class="related__more"><summary class="gc-muted">{_("и ещё {n}", n=more)}</summary>'
+                          f'<p class="gc-muted related__back">{rest}</p></details>')
+        parts.append(f'<section class="related" aria-label="{_("Смежные модули")}"><p class="gc-label gc-muted">{_("Смежные модули")}</p>{inner}</section>')
+    return "".join(parts)
 
 
 SITL_MARKS = re.compile(r"SITL|sim_vehicle|make px4_sitl|gz sim|jmavsim")
