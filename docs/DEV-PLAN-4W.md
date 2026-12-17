@@ -296,7 +296,7 @@ Slots 85–112, 24 Dec 19:20 to 31 Dec 13:20 UTC.
 | 89 | Fri 25 Dec 19:20 | [x] | Error reports: guests get a pre-filled GitHub issue link, signed-in users keep the existing feedback form; add an issue template. |
 | 90 | Sat 26 Dec 01:20 | [x] | Navigation between related topics: find lessons with no inbound links and dead ends; fix. |
 | 91 | Sat 26 Dec 07:20 | [x] | Progress backup: end-to-end test of the export and import round trip, a reminder to back up, a short guide. |
-| 92 | Sat 26 Dec 13:20 | [ ] | Status badges ("passed", "submitted") are present in static HTML and visible to crawlers and text readers; render them only when earned. |
+| 92 | Sat 26 Dec 13:20 | [x] | Status badges ("passed", "submitted") are present in static HTML and visible to crawlers and text readers; render them only when earned. |
 | 93 | Sat 26 Dec 19:20 | [ ] | CI: split the single job into separate jobs (content, site, browser tests, database rules) with caching; the set of checks stays the same. (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
 | 94 | Sun 27 Dec 01:20 | [ ] | CI: verify the split on a branch, compare run times, merge. (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
 | 95 | Sun 27 Dec 07:20 | [ ] | Documentation: one source of truth for the repository structure; correct the outdated architecture section in `PROJECT-DIRECTIVES.md`; review `archive/stubs`. |
