@@ -1250,6 +1250,31 @@
           "url": "m/tx-lua-widgets.html"
         },
         {
+          "id": "tx-lua-firmware",
+          "title": "Radio scripts for each firmware: Betaflight, INAV, ArduPilot, PX4",
+          "level": "L2",
+          "hours": 4,
+          "status": "published",
+          "prerequisites": [
+            "tx-lua-widgets"
+          ],
+          "objectives": [
+            "choose a radio script for the flight firmware: Betaflight TX Lua, INAV Lua Telemetry, Yaapu for ArduPilot or the standard sensors for PX4",
+            "install a package on the SD card for the EdgeTX version and screen type, and turn on the telemetry it needs on the flight controller",
+            "decode the CRSF flight-mode string of the four firmwares and test your own script on a harness"
+          ],
+          "lab": {
+            "title": "FMcall: a flight-mode voice for four firmwares",
+            "criteria": [
+              "luac5.3 -p on fmdec.lua, fmcall.lua and fmscr.lua prints nothing",
+              "The harness prints decoder: 22 of 22 cases pass and exits with 0; the Betaflight session matches the module's reference (ANGL: an 1800 Hz tone, !FS!: a 400 Hz alarm and vibration, ACRO*: two 900 Hz tones)",
+              "Your own flight controller's strings from step 1 are added to the harness as cases and pass",
+              "Hardware (if available): arm, disarm, mode change, failsafe and telemetry loss give five different sounds, and nothing sounds at power-up"
+            ]
+          },
+          "url": "m/tx-lua-firmware.html"
+        },
+        {
           "id": "link-vtx",
           "title": "VTX tables and changing the video channel",
           "level": "L2",

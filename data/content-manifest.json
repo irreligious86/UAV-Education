@@ -2522,6 +2522,24 @@
           ],
           "sourceFile": "content/link/tx-lua-widgets.md",
           "type": "article"
+        },
+        {
+          "id": "tx-lua-firmware",
+          "title": "Скрипты пульта для каждой прошивки: Betaflight, INAV, ArduPilot, PX4",
+          "level": "L2",
+          "order": 8,
+          "readingTime": "50 мин",
+          "firmware": "EdgeTX 2.12 (сверено с 2.12.6) · Betaflight 2025.12 · INAV 9.1 · ArduPilot 4.7 · PX4 1.18 · ExpressLRS 4.1",
+          "status": "published",
+          "tags": [
+            "EdgeTX",
+            "Lua",
+            "telemetry",
+            "CRSF",
+            "пульт"
+          ],
+          "sourceFile": "content/link/tx-lua-firmware.md",
+          "type": "article"
         }
       ]
     },
