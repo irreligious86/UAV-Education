@@ -124,7 +124,7 @@ Self-check: the lab is done when the 1.4 kg example matches (hover 1400 gf, 3 m/
   - What to do: reweigh, check against the table for your voltage, inspect the props.
 
 ## references
-- Controller Diagrams — PX4 Autopilot documentation (further reading: how the flight stack turns these forces into cascaded control loops; not a source for the equations here) | https://docs.px4.io/v1.17/en/flight_stack/controller_diagrams.html | primary | A
+- Controller Diagrams — PX4 Autopilot documentation (further reading: how the flight stack turns these forces into cascaded control loops; not a source for the equations here) | https://docs.px4.io/v1.18/en/flight_stack/controller_diagrams.html | primary | A
 - Beard, R. W., "Quadrotor Dynamics and Control, Rev 0.1", BYU Faculty Publications 1325, 2008 (lecture notes; Newton–Euler dynamics) | https://scholarsarchive.byu.edu/facpub/1325/ | primary | A
 - Newton's laws and drag — NASA Glenn Beginner's Guide to Aeronautics | https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ | secondary | B
 - Betaflight 2025.12.5: flight/imu.c, fc/core.c (`thr_corr_value`, `thr_corr_angle`) | https://github.com/betaflight/betaflight/blob/2025.12.5/src/main/flight/imu.c | primary | A

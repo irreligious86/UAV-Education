@@ -606,6 +606,7 @@
     "per-camera",
     "per-geometry",
     "per-cv",
+    "per-yolo",
     "per-edge-ml",
     "per-vision-pipeline",
     "per-mapping"

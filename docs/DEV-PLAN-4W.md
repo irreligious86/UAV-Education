@@ -88,6 +88,7 @@ without blocking the rest.
 | P10 | [x] | Short beginner ArduPilot articles from ardupilot.org (Alex, 16 Dec): `ap-quick-firmware`, `ap-quick-calib`, `ap-quick-prearm` in ru/en/uk with quizzes, merged 16 Dec (PRs #17 → #19 → #20); lab safety reviewed in stage 0. |
 | P11 | [~] branch `online-tools-bonus` | Bonus page **Online UAV tools** (Alex, 17 Dec): one hand-written reference page in en/ru/uk with the official online and desktop tools for UAV work, grouped by task (radio, control links, flight controllers, USB drivers, ESCs, video, logs, GNSS, ESP32, calculators, simulators, MAVLink, planning), each with its official link, what it does, where it runs and one caution. Linked from the reference index. |
 | P12 | [~] PR open, merge waits for Alex | Beginner ExpressLRS lesson (Alex, 17 Dec: «Важно добавить подробное знакомство с Yolo, elrs»): `link-elrs-start` (L1, before `link-elrs` in the operator track and the Betaflight, INAV and PX4 paths), a props-off bench lab from the box to a tested failsafe in the order of the ExpressLRS quick start, a 12-question quiz; English original checked against ExpressLRS 4.1.0, Configurator v1.8.3 and ExpressLRS/Lua v1.1.0, ru and uk translated from it; lab safety reviewed by the author; A-213 opened for the old `elrs.lua` steps in `link-elrs`. The YOLO lesson is P11 in its own PR. |
+| P13 | [~] PR open, merge waits for Alex | Detailed YOLO lesson (Alex, 17 Dec: «Важно добавить подробное знакомство с Yolo, elrs»): `per-yolo` (L4, after `per-cv`) with `examples/yolo-intro`, a 12-question quiz and a 4-task bank, English original checked against Ultralytics 8.4.240, ru and uk translated from it; lab safety reviewed by the author; A-211 and A-212 opened for the older Orin Nano numbers in `per-cv` and `comp-jetson-nano`. The ELRS lesson follows as P12 in its own PR. |
 
 ### Effects on the slot tables
 
@@ -272,7 +273,7 @@ Slots 57–84, 17 Dec 19:20 to 24 Dec 13:20 UTC.
 | 70 | Mon 21 Dec 01:20 | [ ] | Fact-check of the electronics additions against datasheets and application notes; fix findings. |
 | 71 | Mon 21 Dec 07:20 | [ ] | Hardware diagnostics: supply under load, current measurement, voltage sag lab. Per GAPS.md: already covered; the controlled-load lab is done in slot 68, this slot is free for checking the `el-bench-power` labs. |
 | 72 | Mon 21 Dec 13:20 | [x] | Hardware diagnostics: component temperature, vibration analysis, sensor checks. Done 16 Dec in en/ru/uk: GAPS D4 as the last part of `el-bench-power` (thermocouple method, emissivity, steady state, limits by component, guard-band verdict); D5 and D6 were already covered. |
-| 73 | Mon 21 Dec 19:20 | [ ] | Hardware diagnostics: connection faults, assembly quality control, safe fault-finding method, comparing simulation with bench measurements. |
+| 73 | Mon 21 Dec 19:20 | [x] | Hardware diagnostics: connection faults, assembly quality control, safe fault-finding method, comparing simulation with bench measurements. |
 | 74 | Tue 22 Dec 01:20 | [ ] | Fact-check of the hardware diagnostics block; fix findings. |
 | 75 | Tue 22 Dec 07:20 | [ ] | Reliability: extend the FMEA material with fault tree analysis and single-point-of-failure analysis. |
 | 76 | Tue 22 Dec 13:20 | [ ] | Reliability: acceptance criteria, change management, repeatability of tests, remaining service life of components. |
