@@ -28,7 +28,7 @@ related:
   - px4-setup-scratch
   - ctl-signals
 next:
-  - el-emi
+  - el-bench-power
 ---
 
 ## summary
