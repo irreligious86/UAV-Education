@@ -772,6 +772,47 @@
           "article": "link-edgetx"
         },
         {
+          "id": "link-elrs-start",
+          "title": "ExpressLRS с нуля: железо, прошивка, бинд, полётный контроллер",
+          "level": "L1",
+          "hours": 2,
+          "prerequisites": [
+            "link-protocols"
+          ],
+          "objectives": [
+            "выбрать модуль, приёмник и диапазон и проверить их в Configurator до покупки",
+            "прошить оба конца одной версией 4.x с одним доменом и binding phrase",
+            "подключить serial-приёмник к полётнику и проверить failsafe со снятыми пропеллерами"
+          ],
+          "lab": {
+            "title": "ELRS с нуля: от коробки до проверенного failsafe",
+            "criteria": [
+              "Версии модуля и приёмника начинаются с одной цифры, домен и binding phrase одинаковые — записано",
+              "Приёмник на полном UART, TX и RX крест-накрест, полётник видит вход CRSF",
+              "После бинда светодиод приёмника горит постоянно",
+              "Стики и AUX1 двигаются в конфигураторе в нужную сторону, AUX1 около 1000 и около 2000 мкс",
+              "RSSI на столе на 1 м при минимальной мощности записан и в диапазоне из шага 6",
+              "Failsafe проверен со снятыми пропеллерами: пульт выключен, полётник ушёл в failsafe"
+            ],
+            "measure": {
+              "4": [
+                {
+                  "key": "bench_rssi",
+                  "label": "RSSI на столе, 1 м, минимальная мощность, 2.4 ГГц",
+                  "unit": "дБм",
+                  "min": -40,
+                  "max": -25,
+                  "source": "считает хорошим примерно от −40 дБм до −25 дБм"
+                }
+              ]
+            }
+          },
+          "stacks": [
+            "link"
+          ],
+          "article": "link-elrs-start"
+        },
+        {
           "id": "link-elrs",
           "title": "ExpressLRS: packet rate, телеметрия, LQ",
           "level": "L2",
@@ -6472,6 +6513,7 @@
             "bf-modes-osd",
             "bf-failsafe",
             "link-edgetx",
+            "link-elrs-start",
             "link-elrs",
             "link-vtx",
             "link-digital-video",
@@ -6565,6 +6607,7 @@
             "eng-method-101",
             "link-protocols",
             "link-edgetx",
+            "link-elrs-start",
             "link-elrs",
             "rf-antennas",
             "f-motors-esc",
@@ -6786,6 +6829,7 @@
             "f-regulations",
             "link-protocols",
             "link-edgetx",
+            "link-elrs-start",
             "link-elrs"
           ]
         },
