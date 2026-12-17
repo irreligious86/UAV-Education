@@ -252,6 +252,12 @@
       }
     },
     {
+      "id": "tx-lua-firmware",
+      "quiz": true,
+      "tasks": 3,
+      "lab": 4
+    },
+    {
       "id": "link-vtx",
       "quiz": true,
       "tasks": 4,
