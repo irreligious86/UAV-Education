@@ -1238,6 +1238,12 @@
       "lab": 3
     },
     {
+      "id": "per-yolo",
+      "quiz": true,
+      "tasks": 4,
+      "lab": 4
+    },
+    {
       "id": "per-edge-ml",
       "quiz": true,
       "tasks": 2,

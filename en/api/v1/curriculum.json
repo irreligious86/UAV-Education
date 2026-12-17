@@ -303,6 +303,7 @@
             "per-camera",
             "per-geometry",
             "per-cv",
+            "per-yolo",
             "per-edge-ml",
             "per-visual-nav",
             "nav-vtrn",
@@ -398,6 +399,7 @@
             "per-geometry",
             "nav-vtrn",
             "per-cv",
+            "per-yolo",
             "per-edge-ml",
             "per-landing",
             "per-depth-avoid",
@@ -4681,6 +4683,32 @@
             ]
           },
           "url": "m/per-cv.html"
+        },
+        {
+          "id": "per-yolo",
+          "title": "YOLO for drones: from labeled frames to an onboard detector",
+          "level": "L4",
+          "hours": 5,
+          "status": "published",
+          "prerequisites": [
+            "per-cv"
+          ],
+          "objectives": [
+            "choose a YOLO version and size with the license in mind",
+            "build a dataset in YOLO format with a split by flight",
+            "fine-tune a model and read P, R, mAP50 and mAP50-95 together with the threshold",
+            "export the model to a companion computer and check it there"
+          ],
+          "lab": {
+            "title": "Your own YOLO detector",
+            "criteria": [
+              "Split by flight with no overlap",
+              "Metrics on held-out flights for the .pt and the exported model",
+              "Inference time measured on the target board",
+              "Operating threshold chosen by the cost of an error"
+            ]
+          },
+          "url": "m/per-yolo.html"
         },
         {
           "id": "per-edge-ml",

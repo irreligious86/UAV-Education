@@ -1,0 +1,140 @@
+{
+  "module": "per-yolo",
+  "pass": 80,
+  "questions": [
+    {
+      "q": "A label file for a 1920×1080 frame holds the row `0 960 540 200 200`. What does Ultralytics do with it?",
+      "options": [
+        "It skips the whole image: the coordinates are not normalized",
+        "It divides the values by the frame size and trains on them",
+        "It reads the row as class 960 and ignores the rest",
+        "It accepts it, because pixel and normalized rows can be mixed"
+      ],
+      "answer": 0,
+      "explain": "YOLO labels hold x_center, y_center, width and height divided by the image width and height. The label check fails on coordinates above 1.01 with `non-normalized or out of bounds coordinates`, and Ultralytics skips the whole image as corrupt, not only this row. The right row is `0 0.5 0.5 0.104167 0.185185`."
+    },
+    {
+      "q": "You want to fine-tune YOLO26n on your own frames. Which `model=` argument starts from COCO-pretrained weights?",
+      "options": [
+        "`model=yolo26n.yaml`",
+        "`model=yolo26n.pt`",
+        "`model=coco8.yaml`",
+        "`model=yolo26n.onnx`"
+      ],
+      "answer": 1,
+      "explain": "A `.pt` file loads pretrained weights (transfer learning). A `.yaml` model file builds the architecture with random weights, which means training from scratch. `coco8.yaml` is a dataset, not a model, and an ONNX file is an export for inference."
+    },
+    {
+      "q": "2400 frames from six flights were shuffled and split 80/20 by frame. Validation mAP50 is 0.93, but on a new flight the model misses half of the objects. What is the most likely cause?",
+      "options": [
+        "Too few epochs: the model has not converged and needs a few hundred more of them",
+        "Validation frames have near copies from the same flights in training",
+        "The confidence threshold of 0.25 is too high for a new flight",
+        "mAP50 is the wrong metric, mAP50-95 would have shown the problem"
+      ],
+      "answer": 1,
+      "explain": "Neighbouring video frames are near copies. In the lab's example a random split leaves 96 % of validation frames with a neighbour frame in training, so the score measures memory. Split by flight (or site and day) and the validation score predicts the new flight."
+    },
+    {
+      "q": "On the same validation set a model scores mAP50 = 0.92 and mAP50-95 = 0.40. What does that say about its boxes?",
+      "options": [
+        "It finds the objects, but the boxes are loose",
+        "It misses about 60 % of the objects",
+        "It has many false positives at a high confidence",
+        "The two numbers come from different validation sets"
+      ],
+      "answer": 0,
+      "explain": "mAP50 asks for IoU ≥ 0.5, a rough overlap; mAP50-95 averages AP over IoU thresholds 0.50 to 0.95 and rewards tight boxes. A large gap means objects are found in the right place, but the boxes do not fit them closely. The lab's example gives 0.916 and 0.398."
+    },
+    {
+      "q": "`yolo detect val` printed P = 0.91 for your model. In the air, at the default `predict` settings, you see far more false alarms than 9 %. Why can both be true?",
+      "options": [
+        "`predict` runs NMS, `val` does not, so `predict` keeps more boxes, and every extra one is a false alarm",
+        "`val` reports P at the confidence that maximizes F1, `predict` uses `conf=0.25`",
+        "`val` counts only boxes with IoU above 0.95 as detections",
+        "P in `val` is averaged over classes, so one class hides the others"
+      ],
+      "answer": 1,
+      "explain": "`val` keeps predictions down to `conf=0.001` to draw the whole precision–recall curve, and the printed P and R are taken at the best-F1 confidence. `predict` defaults to `conf=0.25`. Choose the deployment threshold yourself and measure P and R at it."
+    },
+    {
+      "q": "With an 82° lens and a 1920 px frame at 60 m, a person is about 9 px wide. The model runs at `imgsz=640`. What is the first thing to try?",
+      "options": [
+        "Raise the confidence threshold so the remaining detections are reliable",
+        "Train longer at `imgsz=640` with heavy augmentation, since the model will learn the small shapes",
+        "Run and train with a larger `imgsz` or with `tile`, and compare speed and recall",
+        "Switch from YOLO26n to YOLO26x at the same `imgsz`"
+      ],
+      "answer": 2,
+      "explain": "Resizing 1920 px to 640 px leaves the person about 3 px wide, which no detector finds reliably. A larger `imgsz` or tiling (`tile=640` cuts 8 windows from a 1920×1080 frame) gives the object its pixels back. A larger model at the same input does not add pixels."
+    },
+    {
+      "q": "You built `best.engine` on a desktop with an RTX card and copied it to a Jetson Orin Nano. It does not load. What should you do?",
+      "options": [
+        "Rename it to `.onnx`, since TensorRT reads ONNX files directly at load time",
+        "Reinstall TensorRT 11 on the Jetson to match the desktop",
+        "Export the engine on the Jetson itself from `best.pt` or ONNX",
+        "Run the `.pt` file on the Jetson CPU instead"
+      ],
+      "answer": 2,
+      "explain": "TensorRT tunes an engine for the GPU and TensorRT version it is built on, so engines do not carry over between devices. Export on the Jetson (`yolo export model=best.pt format=engine quantize=16`). Ultralytics advises keeping the TensorRT 10.x of JetPack 6 or 7, not replacing it with TensorRT 11."
+    },
+    {
+      "q": "A company wants to ship a closed-source drone whose companion computer runs a YOLO26 model fine-tuned with the `ultralytics` package. What do the Ultralytics license terms say?",
+      "options": [
+        "Nothing applies: only the training code is AGPL-3.0, trained weights belong to whoever trained them and are free to ship",
+        "Exported models (ONNX, TensorRT) are outside the license, so export is enough",
+        "Embedded closed-source use needs an Enterprise license, or the project must be open-source under AGPL-3.0",
+        "Only cloud services are covered, so a drone needs no license"
+      ],
+      "answer": 2,
+      "explain": "The license page says trained models fall under AGPL-3.0 by default and lists embedded deployments in edge devices and robotics among the Enterprise triggers. The YOLO26 page adds that closed-source use, including exported models, needs an Enterprise license unless another agreement grants the rights."
+    },
+    {
+      "q": "Which statement about exporting YOLO26 for a Raspberry Pi 5 with an AI HAT+ (Hailo-8L) is correct?",
+      "options": [
+        "The `.hef` file is compiled on the Pi itself, like a TensorRT engine on a Jetson",
+        "The export runs on an x86_64 Linux PC and produces an INT8 `.hef` file",
+        "Hailo runs every YOLO26 task, pose and OBB included",
+        "Hailo reads the NCNN export directly, so no separate export is needed"
+      ],
+      "answer": 1,
+      "explain": "Ultralytics states that Hailo export is supported only on Linux x86_64 and needs no Hailo hardware: `format=hailo name=hailo8l` writes the INT8 model `yolo26n_hailo_model/yolo26n.hef` with a `metadata.yaml`. YOLO26 on Hailo supports detection, classification, semantic segmentation and depth, but not instance segmentation, pose or OBB."
+    },
+    {
+      "q": "Find the fault in this dataset before training starts.",
+      "kind": "apply",
+      "fragment": "# my-drone.yaml\npath: my-drone\ntrain: images/train\nval: images/val\nnames:\n  0: person\n  1: car\n\n# labels/train/flight2_000417.txt\n1 0.412 0.533 0.061 0.040\n2 0.701 0.219 0.033 0.075",
+      "options": [
+        "The second row uses class 2, but the YAML defines only classes 0 and 1",
+        "The `test:` split is missing, so training cannot start",
+        "The boxes are too small: YOLO rejects widths below 0.05",
+        "Label files must sit in `images/train`, right next to the images they describe"
+      ],
+      "answer": 0,
+      "explain": "Classes are zero-indexed and must be below the number of `names`. Ultralytics reports `Label class 2 exceeds dataset class count 2`. Either the YAML misses a class or the labeling tool numbered classes from 1. `test:` is optional, small boxes are allowed, and labels go in the sibling `labels/` folder."
+    },
+    {
+      "q": "Your dataset has 300 frames with no object of interest (an empty field, a road). How do you include them as background images?",
+      "options": [
+        "Give each of them a label row with class -1",
+        "Leave out their label files, or add empty ones",
+        "Put them in a separate `background:` split in the YAML",
+        "Draw one box over the whole frame with a `background` class in the YAML"
+      ],
+      "answer": 1,
+      "explain": "An image with no objects needs no label file, and an empty file is counted as background too. The training tips suggest about 0–10 % background images to reduce false positives. A negative class or a whole-frame box would teach the model something wrong."
+    },
+    {
+      "q": "Which split of the VisDrone2019-DET images does `VisDrone.yaml` use for training, and what kind of data is it?",
+      "options": [
+        "6,471 static images from drones, 10 classes from pedestrian to bus",
+        "261,908 video frames, one class (person)",
+        "2,806 aerial images with oriented boxes, 15 classes from plane to harbor",
+        "8,629 images labeled for academic use only, 18 classes"
+      ],
+      "answer": 0,
+      "explain": "VisDrone (AISKYEYE team, Tianjin University) has 6,471 training, 548 validation and 1,610 test-dev static images with 10 classes; `VisDrone.yaml` uses only the static images, not the 288 video clips. 2,806 images with 15 oriented-box classes is DOTA v1.0."
+    }
+  ]
+}

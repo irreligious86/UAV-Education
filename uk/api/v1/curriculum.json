@@ -303,6 +303,7 @@
             "per-camera",
             "per-geometry",
             "per-cv",
+            "per-yolo",
             "per-edge-ml",
             "per-visual-nav",
             "nav-vtrn",
@@ -398,6 +399,7 @@
             "per-geometry",
             "nav-vtrn",
             "per-cv",
+            "per-yolo",
             "per-edge-ml",
             "per-landing",
             "per-depth-avoid",
@@ -4681,6 +4683,32 @@
             ]
           },
           "url": "m/per-cv.html"
+        },
+        {
+          "id": "per-yolo",
+          "title": "YOLO для дронів: від розмічених кадрів до детектора на борту",
+          "level": "L4",
+          "hours": 5,
+          "status": "published",
+          "prerequisites": [
+            "per-cv"
+          ],
+          "objectives": [
+            "обирати версію і розмір YOLO з урахуванням ліцензії",
+            "збирати датасет у форматі YOLO зі сплітом за польотами",
+            "донавчати модель і читати P, R, mAP50 та mAP50-95 разом із порогом",
+            "експортувати модель на companion-комп'ютер і перевіряти її там"
+          ],
+          "lab": {
+            "title": "Власний детектор YOLO",
+            "criteria": [
+              "Спліт за польотами без перетинів",
+              "Метрики на відкладених польотах для .pt і експортованої моделі",
+              "Час інференсу виміряно на цільовій платі",
+              "Робочий поріг обрано за ціною помилки"
+            ]
+          },
+          "url": "m/per-yolo.html"
         },
         {
           "id": "per-edge-ml",
