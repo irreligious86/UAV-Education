@@ -89,6 +89,50 @@
       ],
       "answer": 3,
       "explain": "A continuity check and a current-limited bench supply save both the board and the battery."
+    },
+    {
+      "q": "A symbol on a KiCad schematic is labelled R?. What does the question mark mean?",
+      "options": [
+        "The value of the resistor is unknown",
+        "The schematic has not been annotated yet",
+        "The part is not fitted (DNP)",
+        "The resistor has no footprint"
+      ],
+      "answer": 1,
+      "explain": "Until annotation KiCad shows ? in place of the designator number; annotation numbers R1, R2 and so on."
+    },
+    {
+      "q": "Two pins on different sheets carry local labels with the same name, VBUS. Are they connected?",
+      "options": [
+        "Yes, a label with the same name connects anywhere",
+        "Only if a PWR_FLAG sits on the net",
+        "Only after ERC",
+        "No: a local label connects only within its own sheet"
+      ],
+      "answer": 3,
+      "explain": "Local labels connect within one sheet; across sheets you need a global label, or a hierarchical label and a sheet pin."
+    },
+    {
+      "q": "MP1584: R1 = 127 kΩ from the output to FB, R2 = 40.2 kΩ from FB to ground, reference 0.8 V. What is U_out?",
+      "options": [
+        "about 1.0 V",
+        "about 2.5 V",
+        "about 3.3 V",
+        "about 5.0 V"
+      ],
+      "answer": 2,
+      "explain": "U_out = 0.8 · (127 + 40.2) / 40.2 = 3.33 V, the datasheet's 3.3 V example."
+    },
+    {
+      "q": "A capacitor is marked DNP on the schematic. What does the board get?",
+      "options": [
+        "The footprint, without the part fitted",
+        "Nothing: neither footprint nor part",
+        "The part, but outside the BOM",
+        "A jumper in place of the capacitor"
+      ],
+      "answer": 0,
+      "explain": "Do not populate: the footprint stays on the board, the part is not attached. Exclude from board is the attribute that leaves the footprint out."
     }
   ]
 }
