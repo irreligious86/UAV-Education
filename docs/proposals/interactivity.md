@@ -279,7 +279,7 @@ What each step needs, all of it code in the repo and none of it a change on the 
 Grades stay self-reported (`docs/MULTIUSER-PLAN.md` §6): synced practice is the student's own record, not an
 exam result, and log-exercise evidence counts the same way a typed record does today.
 
-## 2.2 When a log exercise counts toward a lab (rule proposed for Alex's OK)
+## 2.2 When a log exercise counts toward a lab (rule approved by Alex, 17 December)
 
 The question "whole lab or only some criteria" has a sharper version: **whose log is it?** A course exercise uses a
 sample log. Reading it correctly proves the student *can* read a log; it does not prove anything about the
@@ -361,7 +361,8 @@ reviewer pass, merge on Alex's word.
    practice only.** Review, drills, widget challenges, scenarios, ordering and log exercises never change the
    module score or the meaning of "earned"; `grading.js` stays as it is.
 2. ~~May log exercises (idea 5) count as lab evidence?~~ **Alex, 17 December: they count, and the rule must be
-   worked out so it is rational and correct.** The rule is section 2.2; it waits for his OK. This is the one
+   worked out so it is rational and correct.** The rule is section 2.2; **Alex approved it on 17 December.** The kind pass over the 644 criteria is not
+   scheduled until he says so. This is the one
    exception to answer 1: log exercises can move the lab part of the score, practice elsewhere cannot.
 3. ~~Review schedules: browser and export only, or sync later?~~ **Decided (Alex, 17 December): plan for sync.**
    Signed-in students sync the schedule through the existing progress document; guests keep it in the browser
