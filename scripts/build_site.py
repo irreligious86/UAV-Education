@@ -2121,7 +2121,8 @@ def build_language(code: str) -> dict:
             write(out / "pages" / f"{name}.html", render_page(name, title))
     if QUIZ_SRC.is_dir():
         for q in QUIZ_SRC.glob("*.json"):
-            write(out / "quiz" / q.name, localized_text(q))
+            # served without "source_hash": that key is translation bookkeeping, not part of the quiz
+            write(out / "quiz" / q.name, i18n.without_hash_key(localized_text(q)))
     if TASKS_SRC.is_dir():
         for t in sorted(TASKS_SRC.glob("*.json")):
             bank = json.loads(localized_text(t))

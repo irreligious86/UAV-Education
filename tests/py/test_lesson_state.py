@@ -38,3 +38,20 @@ def test_set_lines_replaces_the_pair_and_strips_it():
     assert stamp_lesson_hash.set_lines(text, None) == "---\nid: x\nnext:\n  - y\n---\n\nbody\n"
     out = stamp_lesson_hash.set_lines(text, [("source", "b"), ("source_hash", "2")])
     assert out == "---\nid: x\nnext:\n  - y\nsource: b\nsource_hash: 2\n---\n\nbody\n"
+
+
+def test_banks_hash_from_english():
+    for kind in ("quiz", "tasks"):
+        src = ROOT / "content" / kind / "f-power.json"
+        en = ROOT / "i18n" / "en" / "content" / kind / "f-power.json"
+        assert i18n.hash_origin(src) == en
+        assert i18n.carried_hash(en.read_text(encoding="utf-8"), ".json") is None
+        for t in (src, i18n.own_translated_path(src, "uk")):
+            assert i18n.lesson_state(src, t) == "ok"
+
+
+def test_unstamp_keeps_the_rest_byte_for_byte():
+    import stamp_bank_hash
+    text = '{\n  "source_hash": "abc123",\n  "module": "x"\n}\n'
+    assert stamp_bank_hash.unstamp(text) == '{\n  "module": "x"\n}\n'
+    assert stamp_bank_hash.stamp_text('{\n  "module": "x"\n}\n', "ff") == '{\n  "source_hash": "ff",\n  "module": "x"\n}\n'

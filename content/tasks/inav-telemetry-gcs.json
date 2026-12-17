@@ -1,4 +1,5 @@
 {
+ "source_hash": "1c9f3809c0ce",
  "module": "inav-telemetry-gcs",
  "tasks": [
   {
