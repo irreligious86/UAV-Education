@@ -137,6 +137,7 @@
 .legacy-page .checklist-card ul { list-style: none; padding-left: 0; }
 .legacy-page .checklist-card input { accent-color: var(--gc-accent-hud); margin-right: var(--gc-space-2); }
 .legacy-page .muted { color: var(--gc-ink-muted); }
+.legacy-page > .resources-category + .resources-category { margin-top: var(--gc-space-3); }
 
 /* ---------- choose how to learn / paths ---------- */
 .choose > * + * { margin-top: var(--gc-space-3); }

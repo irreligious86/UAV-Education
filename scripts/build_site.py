@@ -59,6 +59,7 @@ PAGES = {  # titles are translated with _() where used
     "setup-cards": "Карточки настройки с нуля",
     "compare": "Сравнение прошивок",
     "resources": "Ресурсы и сообщества",
+    "online-tools": "Онлайн-инструменты для БПЛА",
     "prerequisites": "Входные требования и тест",
     "firmware": "Версии прошивок курса",
 }
