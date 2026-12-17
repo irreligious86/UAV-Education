@@ -229,6 +229,7 @@ R4 repository review B (all in `docs/reviews/2026-12-03/`), or `slot N` for a fi
 | A-207 | ctl-theory | Step 3: check motor temperature by hand after the hover | safety | medium | stage 4 sample 17 Dec; f-safety «“Armed” means the props are spinning», «The site and people» | No disarm and unplug before touching; radius lacked X8 and the reference points | Land, disarm, unplug, then touch; 30 m for 7″+/X8 from takeoff point and path; ru, en, uk | fixed e532a97 |
 | A-208 | data-python | `welch` arguments in the wrong order | code | low | stage 4 sample 17 Dec; SciPy 1.18.0 signal.welch | Order is x, fs, window, nperseg, noverlap | Use the right order with keywords; ru, en, uk | fixed e532a97 |
 | A-209 | docs | No lesson says in its notes which language it was written from | translation | low | stage 4 sample 17 Dec; docs/I18N.md | I18N.md asks lessons written from English sources to say so; none does | D3c (16 Dec) moved the hashes but left this sentence; either add a source-language line to every lesson's notes or drop the sentence from I18N.md (Alex to decide) | open |
+| A-210 | diag-logs | Lab card «Safety»: the step 4 flight has a site radius but no abort rule | safety | low | review of #23, 16 Dec | Confirmed against f-safety and the A-167 wording in inav-blackbox: a flight step needs an abort condition | Add «land at once on oscillation or drift»; ru, en, uk | fixed ad7c3e922 |
 
 ## Audit log
 
