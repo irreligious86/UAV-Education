@@ -17,11 +17,11 @@
       "q": "What share of the power is reflected at VSWR 2.0?",
       "options": [
         "2 %",
-        "11 %",
+        "50 %, half of the power returns",
         "25 %",
-        "50 %, half of the power returns"
+        "11 %"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Γ = (2 − 1)/(2 + 1) = 1/3, Γ² ≈ 0.11. The mismatch loss is only ≈ 0.5 dB."
     },
     {
@@ -39,11 +39,11 @@
       "q": "A 1.2 GHz VTX at 1240 MHz and a 2.4 GHz ELRS receiver on the same frame. Which mechanism is the main threat?",
       "options": [
         "The image channel of the VTX",
-        "The 2nd harmonic of the VTX at 2480 MHz",
+        "Passive intermodulation in the frame bolts and the carbon plates",
         "Co-channel interference from Wi-Fi",
-        "Passive intermodulation in the frame bolts and the carbon plates"
+        "The 2nd harmonic of the VTX at 2480 MHz"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "2 × 1240 = 2480 MHz, inside the 2.4 GHz ISM band (2400–2483.5 MHz), right where the control receiver listens."
     },
     {
@@ -77,7 +77,7 @@
         "None, the spacing is 74 MHz"
       ],
       "answer": 2,
-      "explain": "2 × 5732 − 5658 = 5806 MHz = R5. On an even grid the product lands on the next channel of the grid."
+      "explain": "2 × 5732 − 5658 = 5806 MHz = R5. On an even grid the product lands one pair spacing above R3: on R5."
     },
     {
       "q": "The harmonics calculator shows a product on your GNSS band. What does that mean?",
@@ -105,11 +105,11 @@
       "q": "A digital video system switches from a 40 MHz to a 10 MHz channel. By how much does the thermal noise in the receiver fall?",
       "options": [
         "≈ 3 dB",
-        "≈ 6 dB",
+        "It does not change: thermal noise depends only on temperature",
         "≈ 10 dB",
-        "It does not change: thermal noise depends only on temperature"
+        "≈ 6 dB"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "N = −174 + 10·lg B: a quarter of the bandwidth is 10·lg 4 ≈ 6 dB less noise, paid for with bitrate."
     }
   ]

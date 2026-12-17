@@ -120,7 +120,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
 
   var VICTIMS = [
     { key: "gnssL1", name: T("GNSS L1: GPS L1, Galileo E1, BeiDou B1, ГЛОНАСС G1"), lo: 1559, hi: 1610, on: true },
-    { key: "gnssL2", name: T("GNSS L2/L5: GPS L2/L5, Galileo E5/E6, BeiDou B2/B3, ГЛОНАСС G2/G3"), lo: 1164, hi: 1300, on: true },
+    { key: "gnssL2", name: T("Нижний диапазон GNSS 1164–1300: GPS L2/L5, Galileo E5/E6, BeiDou B2/B3, ГЛОНАСС G2/G3"), lo: 1164, hi: 1300, on: true },
     { key: "rx24", name: T("Приёмник ELRS 2.4 ГГц"), lo: 2400.4, hi: 2479.4, bw: 0.8, on: false },
     { key: "rx915", name: T("Приёмник ELRS 900 (FCC915)"), lo: 903.5, hi: 926.9, bw: 0.5, on: true },
     { key: "rx868", name: T("Приёмник ELRS 868 (EU868)"), lo: 863.275, hi: 869.575, bw: 0.5, on: false },

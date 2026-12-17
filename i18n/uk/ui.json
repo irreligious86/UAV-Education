@@ -1299,7 +1299,7 @@
  "<p class=\"widget__hint gc-muted\">Сдвинь КСВ или введи Return Loss из NanoVNA. Потери на рассогласование малы даже при КСВ 2; КСВ важен как признак здоровья антенны и тракта и как мощность, которая возвращается в выходной каскад передатчика.</p>": "<p class=\"widget__hint gc-muted\">Посунь КСХ або введи Return Loss із NanoVNA. Втрати на неузгодженість малі навіть при КСХ 2; КСХ важливий як ознака здоров'я антени й тракту і як потужність, що повертається у вихідний каскад передавача.</p>",
  "ELRS 2.4 ГГц (ISM2G4)": "ELRS 2.4 ГГц (ISM2G4)",
  "GNSS L1: GPS L1, Galileo E1, BeiDou B1, ГЛОНАСС G1": "GNSS L1: GPS L1, Galileo E1, BeiDou B1, ГЛОНАСС G1",
- "GNSS L2/L5: GPS L2/L5, Galileo E5/E6, BeiDou B2/B3, ГЛОНАСС G2/G3": "GNSS L2/L5: GPS L2/L5, Galileo E5/E6, BeiDou B2/B3, ГЛОНАСС G2/G3",
+ "Нижний диапазон GNSS 1164–1300: GPS L2/L5, Galileo E5/E6, BeiDou B2/B3, ГЛОНАСС G2/G3": "Нижній діапазон GNSS 1164–1300: GPS L2/L5, Galileo E5/E6, BeiDou B2/B3, ГЛОНАСС G2/G3",
  "Return Loss, дБ": "Return Loss, дБ",
  "VTX 1.2 ГГц + ELRS 2.4": "VTX 1.2 ГГц + ELRS 2.4",
  "Wi-Fi 2.4 ГГц": "Wi-Fi 2.4 ГГц",
