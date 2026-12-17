@@ -91,7 +91,7 @@
    "explain": "With the `mavlink` source `RGBLed::update` calls only `update_override`, and the default color is all zeros. Red and green is value 2 (OutbackChallenge)."
   },
   {
-   "q": "Which of these is true of the battery failsafe tune (`LOUD_BATTERY_ALERT_CTS`) in ArduCopter 4.7.2?",
+   "q": "Which of these is true of the battery failsafe tune (`LOUD_BATTERY_ALERT_CTS`) in ArduCopter 4.7.3?",
    "options": [
     "It plays once when the failsafe triggers",
     "It repeats until the voltage recovers",

@@ -362,6 +362,12 @@
       "lab": 3
     },
     {
+      "id": "el-bench-power",
+      "quiz": true,
+      "tasks": 5,
+      "lab": 3
+    },
+    {
       "id": "el-battery-packs",
       "quiz": true,
       "tasks": 2,
@@ -790,7 +796,7 @@
     {
       "id": "nav-rtk",
       "quiz": true,
-      "tasks": 4,
+      "tasks": 5,
       "lab": 4
     },
     {
@@ -832,7 +838,7 @@
     {
       "id": "ap-sitl",
       "quiz": true,
-      "tasks": 3,
+      "tasks": 4,
       "lab": 4
     },
     {
@@ -1516,7 +1522,7 @@
     {
       "id": "px4-logs",
       "quiz": true,
-      "tasks": 0,
+      "tasks": 2,
       "lab": 5
     },
     {

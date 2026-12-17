@@ -86,6 +86,7 @@ without blocking the rest.
 | P8 | [ ] | *Alex*: **done 7 Dec** — SMTP key set (`set-smtp.sh`) and `signupOpen: true` in `assets/backend-config.js`. **Left:** sign-up, confirmation mail and password reset tested end to end on the live site. |
 | P9 | [x] | Logs across the four firmwares (Alex, 16 Dec): (a) `px4-logs` with `examples/px4-log-report`; (b) `inav-blackbox` with `examples/inav-blackbox-report`; (c) `diag-logs`, one order of log analysis for all four firmwares; each in ru/en/uk with a quiz, done 16 Dec; task banks for `inav-blackbox` and `diag-logs`, `px4-logs` has none yet (queued, found in the review of #24). Lab safety review of all three in stage 0 (16 Dec, PR #23). |
 | P10 | [x] | Short beginner ArduPilot articles from ardupilot.org (Alex, 16 Dec): `ap-quick-firmware`, `ap-quick-calib`, `ap-quick-prearm` in ru/en/uk with quizzes, merged 16 Dec (PRs #17 → #19 → #20); lab safety reviewed in stage 0. |
+| P11 | [~] branch `online-tools-bonus` | Bonus page **Online UAV tools** (Alex, 17 Dec): one hand-written reference page in en/ru/uk with the official online and desktop tools for UAV work, grouped by task (radio, control links, flight controllers, USB drivers, ESCs, video, logs, GNSS, ESP32, calculators, simulators, MAVLink, planning), each with its official link, what it does, where it runs and one caution. Linked from the reference index. |
 
 ### Effects on the slot tables
 
@@ -105,7 +106,7 @@ without blocking the rest.
 in `PLAN-INBOX.md`, the audit register, CI and this backlog (rules in `NEXT-STEPS.md`). "The earliest
 open step" in a run's message means that top row. This file stays the backlog and the record.
 
-**Changed 2026-12-16 (Alex approved the audit plan): staged plan to the ready tag.** The order of work is the nine stages of `docs/AUDIT-2026-12-16.md` §6; the slot tables below stay the backlog that the stages draw from. Slots 85–87, 93–94, 97–98 and 101 are deferred and slot 106 is dropped, as that plan lists. A slot marked `[-]` is dropped.
+**Changed 2026-12-16 (Alex approved the audit plan): staged plan to the ready tag.** The order of work is the nine stages of `docs/AUDIT-2026-12-16.md` §6; the slot tables below stay the backlog that the stages draw from. Slots 85–86, 93–94, 97–98 and 101 are deferred, slot 87 moves to stage 8 (after readiness, the versioning pieces of §5) and slot 106 is dropped, as that plan lists. A slot marked `[-]` is dropped.
 
 **Changed 2026-12-03 20:10 UTC (Alex): one step every hour instead of every 6 hours.** The slot
 numbers and the order of steps stay; the start times in the tables below are no longer binding.
@@ -265,12 +266,12 @@ Slots 57–84, 17 Dec 19:20 to 24 Dec 13:20 UTC.
 | 65 | Sat 19 Dec 19:20 | [x] | Fact-check of the documentation block; quiz and task bank. Done 16 Dec: quiz and task bank in ru/en/uk, `eng-docs` placed in the ArduPilot path; the facts were checked in slot 64. |
 | 66 | Sun 20 Dec 01:20 | [ ] | Electronics, audit of the 11 existing modules against the brief's list; exact list of sections to add. The two urgent items (GAPS C1, C2) were folded into slot 67 on 16 Dec; the audit itself is still open and is part of stage 2 (`docs/AUDIT-2026-12-16.md` §3.1). |
 | 67 | Sun 20 Dec 07:20 | [x] | Electronics: reverse-polarity, over-voltage and short-circuit protection; linear regulators against DC-DC converters; thermal calculation. Done 16 Dec in ru/en/uk (GAPS C1 P-MOSFET gate, C2 TVS); linear against DC-DC and the fuse were already in `el-power-design`; C5 thermal moves to `el-bench-power` (slot 68). |
-| 68 | Sun 20 Dec 13:20 | [ ] | Electronics: supply filtering and ripple, oscilloscope measurement lab, electronic-load lab, lab power supply lab. |
-| 69 | Sun 20 Dec 19:20 | [ ] | Electronics: connectors, contact quality, assembly quality, choosing components by ratings. |
+| 68 | Sun 20 Dec 13:20 | [x] | Electronics: supply filtering and ripple, oscilloscope measurement lab, electronic-load lab, lab power supply lab. Done 16 Dec in en/ru/uk (English first): new module `el-bench-power` with GAPS C9 (lab supply, CV/CC, first power-up), C8 (electronic load: BEC load curve, efficiency, ripple, load step, battery capacity with a cut-off) and C5 (junction temperature, ECSS derating); C6 and C7 were already covered (`el-power-design`, `el-measure`). Quiz (13 questions) and task bank (5 tasks) shipped with it. |
+| 69 | Sun 20 Dec 19:20 | [x] | Electronics: connectors, contact quality, assembly quality, choosing components by ratings. Done 16 Dec in en/ru/uk: GAPS C12 in `el-power-design`, an 18-row rating-margins table and a section on absolute maximum against recommended operating conditions; C10 and C11 were already covered (`el-wiring`). |
 | 70 | Mon 21 Dec 01:20 | [ ] | Fact-check of the electronics additions against datasheets and application notes; fix findings. |
 | 71 | Mon 21 Dec 07:20 | [ ] | Hardware diagnostics: supply under load, current measurement, voltage sag lab. Per GAPS.md: already covered; the controlled-load lab is done in slot 68, this slot is free for checking the `el-bench-power` labs. |
-| 72 | Mon 21 Dec 13:20 | [ ] | Hardware diagnostics: component temperature, vibration analysis, sensor checks. |
-| 73 | Mon 21 Dec 19:20 | [ ] | Hardware diagnostics: connection faults, assembly quality control, safe fault-finding method, comparing simulation with bench measurements. |
+| 72 | Mon 21 Dec 13:20 | [x] | Hardware diagnostics: component temperature, vibration analysis, sensor checks. Done 16 Dec in en/ru/uk: GAPS D4 as the last part of `el-bench-power` (thermocouple method, emissivity, steady state, limits by component, guard-band verdict); D5 and D6 were already covered. |
+| 73 | Mon 21 Dec 19:20 | [x] | Hardware diagnostics: connection faults, assembly quality control, safe fault-finding method, comparing simulation with bench measurements. |
 | 74 | Tue 22 Dec 01:20 | [ ] | Fact-check of the hardware diagnostics block; fix findings. |
 | 75 | Tue 22 Dec 07:20 | [ ] | Reliability: extend the FMEA material with fault tree analysis and single-point-of-failure analysis. |
 | 76 | Tue 22 Dec 13:20 | [ ] | Reliability: acceptance criteria, change management, repeatability of tests, remaining service life of components. |
@@ -291,12 +292,12 @@ Slots 85–112, 24 Dec 19:20 to 31 Dec 13:20 UTC.
 |---|---|---|---|
 | 85 | Thu 24 Dec 19:20 | [ ] | Dependency map, data and page: module prerequisites as a visual graph, built from existing `related`, `next` and prerequisite data, without heavy libraries. (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
 | 86 | Fri 25 Dec 01:20 | [ ] | Dependency map: three languages, links to lessons, phone-width check, end-to-end test. (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
-| 87 | Fri 25 Dec 07:20 | [ ] | Material versioning: `updated` date and a per-lesson change history generated from Git at build time, shown on the lesson page. (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
-| 88 | Fri 25 Dec 13:20 | [ ] | Firmware compatibility: a badge per lesson from the `firmware` field and a central versions table; validator warning for lessons pinned to an outdated version. |
-| 89 | Fri 25 Dec 19:20 | [ ] | Error reports: guests get a pre-filled GitHub issue link, signed-in users keep the existing feedback form; add an issue template. |
-| 90 | Sat 26 Dec 01:20 | [ ] | Navigation between related topics: find lessons with no inbound links and dead ends; fix. |
-| 91 | Sat 26 Dec 07:20 | [ ] | Progress backup: end-to-end test of the export and import round trip, a reminder to back up, a short guide. |
-| 92 | Sat 26 Dec 13:20 | [ ] | Status badges ("passed", "submitted") are present in static HTML and visible to crawlers and text readers; render them only when earned. |
+| 87 | Fri 25 Dec 07:20 | [ ] | Material versioning: `updated` date and a per-lesson change history generated from Git at build time, shown on the lesson page. (Moved to stage 8 of `docs/AUDIT-2026-12-16.md`: built after readiness with the versioning rule Alex approved 16 Dec.) |
+| 88 | Fri 25 Dec 13:20 | [x] | Firmware compatibility: a badge per lesson from the `firmware` field and a central versions table; validator warning for lessons pinned to an outdated version. |
+| 89 | Fri 25 Dec 19:20 | [x] | Error reports: guests get a pre-filled GitHub issue link, signed-in users keep the existing feedback form; add an issue template. |
+| 90 | Sat 26 Dec 01:20 | [x] | Navigation between related topics: find lessons with no inbound links and dead ends; fix. |
+| 91 | Sat 26 Dec 07:20 | [x] | Progress backup: end-to-end test of the export and import round trip, a reminder to back up, a short guide. |
+| 92 | Sat 26 Dec 13:20 | [x] | Status badges ("passed", "submitted") are present in static HTML and visible to crawlers and text readers; render them only when earned. |
 | 93 | Sat 26 Dec 19:20 | [ ] | CI: split the single job into separate jobs (content, site, browser tests, database rules) with caching; the set of checks stays the same. (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
 | 94 | Sun 27 Dec 01:20 | [ ] | CI: verify the split on a branch, compare run times, merge. (Proposed deferral to the next cycle, waits for Alex — review 13 Dec.) |
 | 95 | Sun 27 Dec 07:20 | [ ] | Documentation: one source of truth for the repository structure; correct the outdated architecture section in `PROJECT-DIRECTIVES.md`; review `archive/stubs`. |

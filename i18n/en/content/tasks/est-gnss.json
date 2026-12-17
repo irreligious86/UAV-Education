@@ -4,7 +4,7 @@
   {
    "id": "hdop",
    "title": "Position error from geometry",
-   "statement": "The range error to a satellite (UERE) is **{u} m**, HDOP = **{h}**. Estimate the horizontal position error (m, 1σ).",
+   "statement": "The range error to a satellite (UERE) is **{u} m**, HDOP = **{h}**. Estimate the horizontal position error (m, DRMS, the RMS radius).",
    "params": {
     "u": {
      "min": 1,
@@ -20,7 +20,7 @@
    "answer": "u*h",
    "unit": "m",
    "tol": 0.01,
-   "solution": "σ_hor ≈ HDOP · σ_UERE: the geometry multiplies the measurement error. The same receiver next to a house wall with HDOP 3 is three times as wrong as in the open."
+   "solution": "DRMS ≈ HDOP · σ_UERE: the geometry multiplies the measurement error. It is a radius, √(σ_E² + σ_N²), not a per-axis σ. The same receiver next to a house wall with HDOP 3 is three times as wrong as in the open."
   },
   {
    "id": "lag",
