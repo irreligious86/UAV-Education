@@ -141,7 +141,7 @@ Self-check: the lab is done when the process with its own `component_id` shows i
 ## references
 - Companion Computers — ArduPilot Dev | https://ardupilot.org/dev/docs/companion-computers.html | primary | A
 - Communicating with Raspberry Pi via MAVLink — ArduPilot Dev | https://ardupilot.org/dev/docs/raspberry-pi-via-mavlink.html | primary | A
-- Companion Computers — PX4 User Guide | https://docs.px4.io/v1.17/en/companion_computer/index.html | primary | A
+- Companion Computers — PX4 User Guide | https://docs.px4.io/v1.18/en/companion_computer/index.html | primary | A
 
 ## checklist
 - I can explain what stays on the FC and why

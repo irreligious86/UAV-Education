@@ -26,7 +26,7 @@ related:
 next:
   - f-aero-props
 source: i18n/en/content/foundation/f-mechanics.md
-source_hash: cfe632cb0306
+source_hash: 393d7ec50490
 ---
 
 ## summary
@@ -126,7 +126,7 @@ I за креном/тангажем: мотори+пропи на L, АКБ і 
   - Що зробити: переважити, звіритися з таблицею на своїй напрузі, оглянути пропи.
 
 ## references
-- Controller Diagrams — PX4 Autopilot documentation (further reading: how the flight stack turns these forces into cascaded control loops; not a source for the equations here) | https://docs.px4.io/v1.17/en/flight_stack/controller_diagrams.html | primary | A
+- Controller Diagrams — PX4 Autopilot documentation (further reading: how the flight stack turns these forces into cascaded control loops; not a source for the equations here) | https://docs.px4.io/v1.18/en/flight_stack/controller_diagrams.html | primary | A
 - Beard, R. W., "Quadrotor Dynamics and Control, Rev 0.1", BYU Faculty Publications 1325, 2008 (lecture notes; Newton–Euler dynamics) | https://scholarsarchive.byu.edu/facpub/1325/ | primary | A
 - Newton's laws and drag — NASA Glenn Beginner's Guide to Aeronautics | https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ | secondary | B
 - Betaflight 2025.12.5: flight/imu.c, fc/core.c (`thr_corr_value`, `thr_corr_angle`) | https://github.com/betaflight/betaflight/blob/2025.12.5/src/main/flight/imu.c | primary | A
