@@ -2408,6 +2408,23 @@
           "type": "article"
         },
         {
+          "id": "link-elrs-start",
+          "title": "ExpressLRS с нуля: железо, прошивка, бинд, полётный контроллер",
+          "level": "L1",
+          "order": 2,
+          "readingTime": "45 мин",
+          "firmware": "ExpressLRS 4.1 (сверено с 4.1.0)",
+          "status": "published",
+          "tags": [
+            "ExpressLRS",
+            "CRSF",
+            "binding",
+            "receiver"
+          ],
+          "sourceFile": "content/link/link-elrs-start.md",
+          "type": "article"
+        },
+        {
           "id": "link-elrs",
           "title": "ExpressLRS: packet rate, телеметрия, LQ",
           "level": "L2",

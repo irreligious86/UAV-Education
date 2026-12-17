@@ -36,6 +36,7 @@
             "bf-modes-osd",
             "bf-failsafe",
             "link-edgetx",
+            "link-elrs-start",
             "link-elrs",
             "link-vtx",
             "link-digital-video",
@@ -126,6 +127,7 @@
             "eng-method-101",
             "link-protocols",
             "link-edgetx",
+            "link-elrs-start",
             "link-elrs",
             "rf-antennas",
             "f-motors-esc",
@@ -340,6 +342,7 @@
             "f-regulations",
             "link-protocols",
             "link-edgetx",
+            "link-elrs-start",
             "link-elrs"
           ]
         },
@@ -1144,6 +1147,45 @@
             ]
           },
           "url": "m/link-edgetx.html"
+        },
+        {
+          "id": "link-elrs-start",
+          "title": "ExpressLRS from zero: hardware, flashing, binding, flight controller",
+          "level": "L1",
+          "hours": 2,
+          "status": "published",
+          "prerequisites": [
+            "link-protocols"
+          ],
+          "objectives": [
+            "choose a module, a receiver and a band and check them in Configurator before buying",
+            "flash both ends with the same 4.x version, domain and binding phrase",
+            "wire a serial receiver to the flight controller and test failsafe with the props off"
+          ],
+          "lab": {
+            "title": "ELRS from zero: from the box to a tested failsafe",
+            "criteria": [
+              "Module and receiver versions start with the same digit, the domain and binding phrase are the same, written down",
+              "Receiver on a full UART, TX and RX crossed, the flight controller sees CRSF input",
+              "After binding the receiver LED is solid",
+              "Sticks and AUX1 move the right way in the configurator, AUX1 about 1000 and about 2000 µs",
+              "Bench RSSI at 1 m on the lowest power recorded and not weaker than −40 dBm (step 6)",
+              "Failsafe tested with props off: radio switched off, the flight controller went into failsafe"
+            ],
+            "measure": {
+              "4": [
+                {
+                  "key": "bench_rssi",
+                  "label": "RSSI на столе, 1 м, минимальная мощность, 2.4 ГГц",
+                  "unit": "дБм",
+                  "min": -40,
+                  "max": 0,
+                  "source": "считает хорошим примерно от −40 дБм до −25 дБм"
+                }
+              ]
+            }
+          },
+          "url": "m/link-elrs-start.html"
         },
         {
           "id": "link-elrs",
