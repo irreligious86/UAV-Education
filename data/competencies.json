@@ -147,13 +147,15 @@
     "tx-lua-widgets",
     "link-telemetry-radios",
     "rf-antennas",
-    "rf-link-budget"
+    "rf-link-budget",
+    "rf-link-quality"
    ],
    "labs": [
     "link-edgetx",
     "link-elrs",
     "rf-antennas",
-    "rf-link-budget"
+    "rf-link-budget",
+    "rf-link-quality"
    ],
    "gates": []
   },

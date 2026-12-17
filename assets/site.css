@@ -233,6 +233,20 @@
 .widget__table tr.is-current td { color: var(--gc-accent-hud); }
 @media (max-width: 480px) { .widget__slider { grid-template-columns: 5.5em 1fr auto; } }
 
+/* <uav-rf-harmonics>, <uav-vswr-calc>: signal rows, victim checkboxes, numeric fields */
+.rfh__lab { font-size: 13px; align-self: center; }
+.rfh__victims { display: flex; flex-wrap: wrap; gap: var(--gc-space-2) var(--gc-space-4); margin: 0; padding: var(--gc-space-2) var(--gc-space-3); border: 1px solid var(--gc-line); border-radius: var(--gc-radius-sm); font-size: 13px; }
+.rfh__victims legend { padding: 0 4px; color: var(--gc-ink-muted); font-size: 12px; }
+.rfh__check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.rfh__check input { accent-color: var(--gc-accent-hud); }
+.rfh__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gc-space-2); padding: 4px 0; border-bottom: 1px solid var(--gc-line); font-size: 13px; }
+.rfh__num { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.rfh__name, .rfh__f, .rfh__num input, .rfh select { font: inherit; font-family: var(--gc-font-mono); color: var(--gc-ink); background: var(--gc-surface-000); border: 1px solid var(--gc-line); border-radius: var(--gc-radius-sm); padding: 3px 6px; min-height: 28px; }
+.rfh__name { width: 9em; }
+.rfh__f, .rfh__num input { width: 6.5em; }
+.rfh__name:focus, .rfh__f:focus, .rfh__num input:focus, .rfh select:focus { outline: 2px solid var(--gc-accent-hud); outline-offset: 1px; }
+.rfh__row button { cursor: pointer; }
+
 /* firmware paths */
 .path-card__continue { margin-top: var(--gc-space-2); font-size: 14px; }
 .path-card__link { color: var(--gc-accent, inherit); cursor: pointer; }

@@ -1753,6 +1753,34 @@
           "url": "m/rf-link-budget.html"
         },
         {
+          "id": "rf-link-quality",
+          "title": "Radio link quality: interference, harmonics, SWR and the settings that matter",
+          "level": "L2",
+          "hours": 3,
+          "status": "published",
+          "prerequisites": [
+            "rf-antennas",
+            "rf-link-budget",
+            "link-elrs",
+            "link-vtx",
+            "el-emi"
+          ],
+          "objectives": [
+            "tell interference from a weak signal by LQ and RSSI",
+            "calculate SWR, reflected power, harmonics and intermodulation of the onboard transmitters",
+            "choose ExpressLRS and video settings for link quality, not maximum power"
+          ],
+          "lab": {
+            "title": "Frequency plan and onboard interference",
+            "criteria": [
+              "Aircraft frequency plan: every transmitter and receiver with its band",
+              "Calculator hits confirmed or ruled out by the off/on test",
+              "SWR of each antenna measured on its channel"
+            ]
+          },
+          "url": "m/rf-link-quality.html"
+        },
+        {
           "id": "el-peripherals",
           "title": "Connecting peripherals: UART, I2C, CAN in practice",
           "level": "L2",
