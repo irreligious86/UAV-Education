@@ -22,7 +22,7 @@ related:
 next:
   - px4-safety-return
 source: i18n/en/content/px4/px4-outputs-servos.md
-source_hash: fdc568b21308
+source_hash: 4a6bf668135a
 ---
 
 ## summary

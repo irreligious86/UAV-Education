@@ -30,7 +30,7 @@ related:
 next:
   - bf-intro
 source: i18n/en/content/foundation/ops-pilot-training.md
-source_hash: 7f581443ff7c
+source_hash: e06d2b931a27
 ---
 
 ## summary

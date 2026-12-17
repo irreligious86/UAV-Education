@@ -26,7 +26,7 @@ related:
   - bf-custom
 next: []
 source: i18n/en/content/betaflight/bf-hd-osd-video.md
-source_hash: 327dcf1ef985
+source_hash: 1f17ee615185
 ---
 
 ## summary

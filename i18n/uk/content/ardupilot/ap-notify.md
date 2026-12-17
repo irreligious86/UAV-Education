@@ -28,7 +28,7 @@ related:
 next:
   - ap-osd-video
 source: i18n/en/content/ardupilot/ap-notify.md
-source_hash: bb5beb3486ce
+source_hash: 660ffb6cfb5c
 ---
 
 ## summary

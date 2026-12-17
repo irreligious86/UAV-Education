@@ -47,7 +47,7 @@ related:
 next:
   - bf-modes-osd
 source: i18n/en/content/betaflight/bf-ports.md
-source_hash: 14e7c1223d3d
+source_hash: 3f0f919d42e2
 ---
 
 ## summary

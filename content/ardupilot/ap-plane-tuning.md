@@ -19,7 +19,7 @@ related:
 next:
   - ap-safety-fs
 source: i18n/en/content/ardupilot/ap-plane-tuning.md
-source_hash: 6711a7089555
+source_hash: 711872a7d636
 ---
 
 ## summary

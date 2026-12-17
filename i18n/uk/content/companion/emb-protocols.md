@@ -19,7 +19,7 @@ related:
 next:
   - fw-reading
 source: i18n/en/content/companion/emb-protocols.md
-source_hash: c756693036f4
+source_hash: fefb0eacddca
 ---
 
 ## summary

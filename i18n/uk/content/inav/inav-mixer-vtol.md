@@ -27,7 +27,7 @@ related:
 next:
   - inav-ipf
 source: i18n/en/content/inav/inav-mixer-vtol.md
-source_hash: 7bddbe6cbd4d
+source_hash: 020ad184e05b
 ---
 
 ## summary

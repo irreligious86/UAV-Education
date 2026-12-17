@@ -15,7 +15,7 @@ related:
 next:
   - px4-control
 source: i18n/en/content/px4/px4-architecture.md
-source_hash: c1cd0f8c30e3
+source_hash: 92795e162961
 ---
 
 ## summary
