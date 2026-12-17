@@ -228,6 +228,24 @@
       "lab": 4
     },
     {
+      "id": "link-elrs-start",
+      "quiz": true,
+      "tasks": 0,
+      "lab": 6,
+      "measure": {
+        "4": [
+          {
+            "key": "bench_rssi",
+            "label": "RSSI на столе, 1 м, минимальная мощность, 2.4 ГГц",
+            "unit": "дБм",
+            "min": -40,
+            "max": -25,
+            "source": "считает хорошим примерно от −40 дБм до −25 дБм"
+          }
+        ]
+      }
+    },
+    {
       "id": "link-elrs",
       "quiz": true,
       "tasks": 6,
