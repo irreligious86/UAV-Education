@@ -285,7 +285,9 @@ What each step needs, all of it code in the repo and none of it a change on the 
    leaves out evidence with `src: "exercise"` until the site config says the migration is in (a flag beside
    `enabled` in `assets/backend-config.js`, set by Alex after he applies it). Only that evidence needs holding back,
    because it is the only part the current check refuses, and a refused upsert would drop the whole document's
-   sync. The other new keys can be pushed from day one.
+   sync. The other new keys can be pushed from day one. `syncDown()` then compares the server row with the stripped
+   document it would push, not with the full merged one, so a student with exercise entries does not trigger a
+   push on every sign-in.
 
 Grades stay self-reported (`docs/MULTIUSER-PLAN.md` §6): synced practice is the student's own record, not an
 exam result, and log-exercise evidence counts the same way a typed record does today.
