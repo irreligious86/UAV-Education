@@ -18,8 +18,6 @@ related:
   - emb-protocols
 next:
   - ap-heavy
-source: content/electronics/el-kicad.md
-source_hash: fbfff0e25ac8
 ---
 
 ## summary

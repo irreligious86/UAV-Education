@@ -26,6 +26,8 @@ related:
   - rf-link-budget
 next:
   - ops-field
+source: i18n/en/content/link/link-digital-video.md
+source_hash: e41d4534ca2c
 ---
 
 ## summary

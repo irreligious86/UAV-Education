@@ -16,8 +16,6 @@ related:
   - bf-hd-osd-video
   - bf-led-buzzer
 next: []
-source: content/betaflight/bf-custom.md
-source_hash: c067d9d25b53
 ---
 
 ## summary

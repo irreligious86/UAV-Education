@@ -15,8 +15,8 @@ related:
   - bf-led-buzzer
 next:
   - bf-rpm-filter
-source: content/betaflight/bf-failsafe.md
-source_hash: 5d0606e833d5
+source: i18n/en/content/betaflight/bf-failsafe.md
+source_hash: 13815f45b4eb
 ---
 
 ## summary

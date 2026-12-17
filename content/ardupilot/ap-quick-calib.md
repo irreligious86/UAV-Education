@@ -17,6 +17,8 @@ related:
   - ap-sensors
 next:
   - ap-quick-prearm
+source: i18n/en/content/ardupilot/ap-quick-calib.md
+source_hash: f72f67ebceb7
 ---
 
 ## summary

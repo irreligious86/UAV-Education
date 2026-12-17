@@ -1,7 +1,5 @@
 ---
 id: px4-setup-scratch
-source: content/px4/px4-setup-scratch.md
-source_hash: da7331dc3f40
 title: "PX4 from scratch: Vehicle Setup in QGroundControl"
 level: L2
 readingTime: 55 min

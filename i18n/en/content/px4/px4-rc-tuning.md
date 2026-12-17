@@ -1,7 +1,5 @@
 ---
 id: px4-rc-tuning
-source: content/px4/px4-rc-tuning.md
-source_hash: 36c57cd745d4
 title: "PX4: modes on switches, AUX channels and in-flight tuning (RC_MAP_PARAM)"
 level: L2
 readingTime: 55 min

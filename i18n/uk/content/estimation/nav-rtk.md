@@ -29,8 +29,8 @@ related:
   - per-landing
 next:
   - per-landing
-source: content/estimation/nav-rtk.md
-source_hash: 00abc1226729
+source: i18n/en/content/estimation/nav-rtk.md
+source_hash: 5da70d82d1c5
 ---
 
 ## summary

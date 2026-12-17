@@ -54,6 +54,8 @@ related:
   - bf-cli
 next:
   - bf-ports
+source: i18n/en/content/betaflight/bf-intro.md
+source_hash: c461c6bc2eb9
 ---
 
 ## summary

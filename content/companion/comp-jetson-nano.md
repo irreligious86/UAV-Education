@@ -23,6 +23,8 @@ related:
   - mav-routing
 next:
   - per-edge-ml
+source: i18n/en/content/companion/comp-jetson-nano.md
+source_hash: 406157448670
 ---
 
 ## summary

@@ -18,6 +18,8 @@ related:
   - rf-link-budget
 next:
   - mav-component
+source: i18n/en/content/companion/mav-routing.md
+source_hash: 5c8c46f77624
 ---
 
 ## summary

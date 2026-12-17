@@ -18,6 +18,8 @@ related:
   - el-peripherals
 next:
   - nav-resilience
+source: i18n/en/content/estimation/est-alt-sources.md
+source_hash: 6ba34dfe02b7
 ---
 
 ## summary

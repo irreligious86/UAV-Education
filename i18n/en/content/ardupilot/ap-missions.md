@@ -15,8 +15,6 @@ related:
   - ap-ekf
 next:
   - ap-ekf
-source: content/ardupilot/ap-missions.md
-source_hash: 3fe6dfaac2a5
 ---
 
 ## summary

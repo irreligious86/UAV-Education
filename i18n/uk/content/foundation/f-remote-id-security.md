@@ -19,8 +19,8 @@ related:
   - mav-component
 next:
   - mav-component
-source: content/foundation/f-remote-id-security.md
-source_hash: 94ed19b8d4f5
+source: i18n/en/content/foundation/f-remote-id-security.md
+source_hash: 67cf7e40dd70
 ---
 
 ## summary

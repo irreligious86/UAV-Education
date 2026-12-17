@@ -18,6 +18,8 @@ related:
   - bf-motor-balance
 next:
   - bf-cli
+source: i18n/en/content/betaflight/bf-pid.md
+source_hash: d47a646cd042
 ---
 
 ## summary

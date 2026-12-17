@@ -14,8 +14,6 @@ related:
   - ap-intro
 next:
   - inav-gps
-source: content/inav/inav-intro.md
-source_hash: e38b500e8971
 ---
 
 ## summary

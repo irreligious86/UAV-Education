@@ -19,8 +19,6 @@ related:
   - el-redundancy
 next:
   - eng-ci-configs
-source: content/companion/eng-systems.md
-source_hash: adddb336ecfe
 ---
 
 ## summary

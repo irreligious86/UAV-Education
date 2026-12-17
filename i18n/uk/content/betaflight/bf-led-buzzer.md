@@ -24,8 +24,8 @@ related:
   - f-esc-firmware
 next:
   - bf-hd-osd-video
-source: content/betaflight/bf-led-buzzer.md
-source_hash: 96a53b64feb7
+source: i18n/en/content/betaflight/bf-led-buzzer.md
+source_hash: 4080be2111c6
 ---
 
 ## summary

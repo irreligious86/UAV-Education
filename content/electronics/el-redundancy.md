@@ -17,6 +17,8 @@ related:
   - ap-heavy
 next:
   - rf-antennas
+source: i18n/en/content/electronics/el-redundancy.md
+source_hash: 2038c9cfb911
 ---
 
 ## summary

@@ -17,8 +17,8 @@ related:
   - f-physics
 next:
   - math-ode-dyn
-source: content/math/math-linalg-rot.md
-source_hash: 8e140ea7e2f8
+source: i18n/en/content/math/math-linalg-rot.md
+source_hash: 3e921aa032f6
 ---
 
 ## summary

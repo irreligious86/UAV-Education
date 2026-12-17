@@ -26,8 +26,8 @@ related:
   - rf-antennas
 next:
   - mav-routing
-source: content/link/link-telemetry-radios.md
-source_hash: 9d7f4fe1bcfa
+source: i18n/en/content/link/link-telemetry-radios.md
+source_hash: 8964af956e2e
 ---
 
 ## summary

@@ -24,6 +24,8 @@ related:
   - inav-mixer-vtol
 next:
   - ap-tuning
+source: i18n/en/content/ardupilot/ap-vtol-modes.md
+source_hash: e14cc97f094a
 ---
 
 ## summary

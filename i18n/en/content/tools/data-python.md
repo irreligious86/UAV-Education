@@ -17,8 +17,6 @@ related:
   - ap-logs
 next:
   - ctl-signals
-source: content/tools/data-python.md
-source_hash: 21bdc0cb8707
 ---
 
 ## summary

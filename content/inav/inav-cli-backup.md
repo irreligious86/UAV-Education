@@ -22,6 +22,8 @@ related:
   - bf-cli-automation
 next:
   - inav-mixer-vtol
+source: i18n/en/content/inav/inav-cli-backup.md
+source_hash: 0aea83d793f6
 ---
 
 ## summary

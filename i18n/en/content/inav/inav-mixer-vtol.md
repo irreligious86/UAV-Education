@@ -26,8 +26,6 @@ related:
   - ap-quadplane
 next:
   - inav-ipf
-source: content/inav/inav-mixer-vtol.md
-source_hash: aa5223f87a91
 ---
 
 ## summary

@@ -27,8 +27,6 @@ related:
   - nav-indoor
 next:
   - inav-ipf
-source: content/inav/inav-sensors-extra.md
-source_hash: 3adbabf6c28a
 ---
 
 ## summary

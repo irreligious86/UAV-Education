@@ -18,8 +18,8 @@ related:
   - el-emi
 next:
   - rf-antennas
-source: content/electronics/el-peripherals.md
-source_hash: 5ed059bbcf27
+source: i18n/en/content/electronics/el-peripherals.md
+source_hash: 924d78531ed7
 ---
 
 ## summary

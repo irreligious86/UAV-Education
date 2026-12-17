@@ -21,8 +21,8 @@ related:
   - f-frame-mech
 next:
   - ctl-sysid
-source: content/design/ctl-allocation.md
-source_hash: f026532d798c
+source: i18n/en/content/design/ctl-allocation.md
+source_hash: 5ada45c0ea67
 ---
 
 ## summary

@@ -25,6 +25,8 @@ related:
   - el-measure
 next:
   - el-measure
+source: i18n/en/content/electronics/el-battery-packs.md
+source_hash: dd53478e2d14
 ---
 
 ## summary

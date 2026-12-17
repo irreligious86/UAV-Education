@@ -26,8 +26,8 @@ related:
   - el-power-design
 next:
   - inav-ipf
-source: content/inav/inav-led-pinio-beeper.md
-source_hash: 2711d12afd8b
+source: i18n/en/content/inav/inav-led-pinio-beeper.md
+source_hash: 4fb4e79a9b0f
 ---
 
 ## summary

@@ -22,6 +22,8 @@ related:
   - f-safety
 next:
   - px4-control
+source: i18n/en/content/px4/px4-safety-return.md
+source_hash: 0f665f4c48dc
 ---
 
 ## summary

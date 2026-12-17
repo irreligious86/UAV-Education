@@ -25,8 +25,6 @@ related:
   - rf-link-budget
 next:
   - rf-link-budget
-source: content/electronics/rf-antennas.md
-source_hash: 63a8a24ca9f3
 ---
 
 ## summary

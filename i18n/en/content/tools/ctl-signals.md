@@ -18,8 +18,6 @@ related:
   - f-frame-mech
 next:
   - bf-blackbox
-source: content/tools/ctl-signals.md
-source_hash: ec41918ff0da
 ---
 
 ## summary

@@ -27,6 +27,8 @@ related:
   - per-visual-nav
 next:
   - per-edge-ml
+source: i18n/en/content/companion/per-mapping.md
+source_hash: 89e4246b7e38
 ---
 
 ## summary

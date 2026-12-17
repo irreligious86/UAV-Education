@@ -25,8 +25,6 @@ related:
   - ap-vtol-modes
 next:
   - ap-vtol-modes
-source: content/ardupilot/ap-quadplane.md
-source_hash: 45bb84ee33a3
 ---
 
 ## summary

@@ -37,6 +37,8 @@ related:
 next:
   - bf-filters
   - bf-blackbox
+source: i18n/en/content/betaflight/bf-setup-scratch.md
+source_hash: 609488ae8eb6
 ---
 
 ## summary

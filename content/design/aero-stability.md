@@ -20,6 +20,8 @@ related:
   - f-aero-props
 next:
   - ap-plane-tuning
+source: i18n/en/content/design/aero-stability.md
+source_hash: 6207ae63ed89
 ---
 
 ## summary

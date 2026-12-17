@@ -18,8 +18,8 @@ related:
   - el-peripherals
 next:
   - fw-reading
-source: content/companion/emb-protocols.md
-source_hash: fbabaab3a5e1
+source: i18n/en/content/companion/emb-protocols.md
+source_hash: c756693036f4
 ---
 
 ## summary

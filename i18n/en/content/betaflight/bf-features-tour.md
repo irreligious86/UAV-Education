@@ -30,8 +30,6 @@ related:
   - bf-led-buzzer
 next:
   - bf-blackbox
-source: content/betaflight/bf-features-tour.md
-source_hash: a8e4109cfcf3
 ---
 
 ## summary

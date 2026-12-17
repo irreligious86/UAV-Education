@@ -19,6 +19,8 @@ related:
   - per-mapping
 next:
   - per-mapping
+source: i18n/en/content/companion/payload-gimbal.md
+source_hash: 2c1b7948cce5
 ---
 
 ## summary

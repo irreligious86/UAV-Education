@@ -96,18 +96,18 @@ def module_source(m: dict) -> str:
     """Markdown of a module in the current language; untranslated modules fall back to the source."""
     src = ROOT / m["articleMeta"]["sourceFile"]
     raw = src.read_text(encoding="utf-8")
+    state = TRANSLATION_STATE.setdefault(i18n.lang(), {})
     if i18n.lang() == i18n.SOURCE:
+        # the Russian file is what the build reads, but English is the original (docs/I18N.md, language rule):
+        # a Russian page that lags the English file gets the same notice as any stale translation
+        state[m["id"]] = i18n.lesson_state(src, src)
         return raw
     t = i18n.translated_path(src)
-    state = TRANSLATION_STATE.setdefault(i18n.lang(), {})
     if not t.is_file():
         state[m["id"]] = "missing"
         return raw
-    text = t.read_text(encoding="utf-8")
-    fm = parse_front_matter(text) or ""
-    h = re.search(r"^source_hash:\s*([0-9a-f]+)", fm, flags=re.M)
-    state[m["id"]] = "ok" if h and h.group(1) == i18n.source_hash(raw) else "stale"
-    return text
+    state[m["id"]] = i18n.lesson_state(src, t)
+    return t.read_text(encoding="utf-8")
 
 
 def module_firmware(m: dict) -> str:
@@ -744,8 +744,7 @@ def sitl_note(m: dict) -> str:
     if i18n.lang() != i18n.SOURCE:   # a stale translation of the target lesson may not have the table yet
         target = ROOT / "content" / "ardupilot" / f"{SITL_TABLE[0]}.md"
         t = i18n.translated_path(target)
-        h = re.search(r"^source_hash:\s*([0-9a-f]+)", parse_front_matter(t.read_text(encoding="utf-8")) or "", flags=re.M) if t.is_file() else None
-        if t.is_file() and not (h and h.group(1) == i18n.source_hash(target.read_text(encoding="utf-8"))):
+        if t.is_file() and not (i18n.lesson_state(target, t) == "ok" and i18n.lesson_state(target, target) == "ok"):
             href = f"{SITL_TABLE[0]}.html"
     return (f'<div class="gc-callout" data-state="info" data-sitl-limits><p>{_("Эта практика идёт в SITL.")} '
             f'<a href="{href}">{_("Что прогон в симуляторе доказывает, а что требует стенда, настоящих датчиков или полёта")}</a>.</p></div>\n')
@@ -821,7 +820,10 @@ def with_heading_ids(page: str, rel: str, module_id: str | None = None) -> str:
         SOURCE_HEADINGS[rel] = ids
         return page
     assert SOURCE_HEADINGS, "the source language must be built first (main(): i18n.LANGS[0])"
-    fresh = module_id is None or TRANSLATION_STATE.get(i18n.lang(), {}).get(module_id, "missing") in ("ok", "missing")
+    # the ids come from the Russian page: shared whole only when this page and the Russian one both match the
+    # English original (then they translate the same text)
+    fresh = module_id is None or (TRANSLATION_STATE.get(i18n.lang(), {}).get(module_id, "missing") in ("ok", "missing")
+                                  and TRANSLATION_STATE.get(i18n.SOURCE, {}).get(module_id, "ok") == "ok")
     page, _ids = assign_heading_ids(page, SOURCE_HEADINGS.get(rel), fresh=fresh)
     return page
 
@@ -2185,8 +2187,9 @@ def main() -> None:
         if l["code"] == i18n.SOURCE:
             n_quiz = len(list(QUIZ_SRC.glob("*.json"))) if QUIZ_SRC.is_dir() else 0
             n_tasks = sum(task_count(p.stem) for p in TASKS_SRC.glob("*.json")) if TASKS_SRC.is_dir() else 0
+            stale = sum(1 for v in st.values() if v == "stale")
             stats.append(f"built: {len(model['modules'])} module pages ({n_pub} written, {n_quiz} with quiz, {n_tasks} numeric tasks), "
-                         f"{len(model['stacks'])} stacks, {len(PAGES)} pages")
+                         f"{len(model['stacks'])} stacks, {len(PAGES)} pages" + (f"; {stale} Russian lessons lag English" if stale else ""))
         else:
             ok = sum(1 for v in st.values() if v == "ok")
             stale = sum(1 for v in st.values() if v == "stale")

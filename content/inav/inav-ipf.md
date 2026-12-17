@@ -14,6 +14,8 @@ related:
   - inav-missions
   - ap-lua
 next: []
+source: i18n/en/content/inav/inav-ipf.md
+source_hash: 21e39ea7ff1c
 ---
 
 ## summary

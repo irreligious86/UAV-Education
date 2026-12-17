@@ -26,8 +26,8 @@ related:
   - el-emi
   - link-vtx
 next: []
-source: content/betaflight/bf-gps-setup.md
-source_hash: 7ce1043cbd3b
+source: i18n/en/content/betaflight/bf-gps-setup.md
+source_hash: af5bd9a0efd7
 ---
 
 ## summary

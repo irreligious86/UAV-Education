@@ -21,8 +21,6 @@ related:
   - comp-raspberry
 next:
   - ros2-nav
-source: content/ros2/ros2-app-arch.md
-source_hash: edd2a33856e0
 ---
 
 ## summary

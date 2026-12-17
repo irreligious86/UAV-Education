@@ -18,8 +18,8 @@ related:
   - ap-companion
 next:
   - per-tracking
-source: content/companion/mav-sdk.md
-source_hash: 860452cfbcf9
+source: i18n/en/content/companion/mav-sdk.md
+source_hash: b69c3f10e98a
 ---
 
 ## summary

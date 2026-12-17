@@ -95,7 +95,7 @@ rows of `## references`, front matter, macro lines, whole-cell dashes and code b
 
 <!-- generated: scripts/i18n_report.py -->
 
-| Section | Lessons | EN ok | EN stale | EN missing | EN line diff | UK ok | UK stale | UK missing |
+| Section | Lessons | RU ok | RU stale | RU missing | EN/RU line diff | UK ok | UK stale | UK missing |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | foundation | 24 | 24 | 0 | 0 | 0 | 24 | 0 | 0 |
 | betaflight | 23 | 23 | 0 | 0 | 0 | 23 | 0 | 0 |

@@ -24,8 +24,6 @@ related:
   - bf-adjustments
 next:
   - inav-mc-tuning
-source: content/inav/inav-adjustments.md
-source_hash: 01f22d8c59dd
 ---
 
 ## summary

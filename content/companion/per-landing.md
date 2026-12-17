@@ -27,6 +27,8 @@ related:
   - ap-companion
 next:
   - per-depth-avoid
+source: i18n/en/content/companion/per-landing.md
+source_hash: 20ab6128de46
 ---
 
 ## summary

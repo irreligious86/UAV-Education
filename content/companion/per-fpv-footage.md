@@ -34,6 +34,8 @@ related:
   - f-regulations
 next:
   - ops-field
+source: i18n/en/content/companion/per-fpv-footage.md
+source_hash: 182b3d792855
 ---
 
 ## summary

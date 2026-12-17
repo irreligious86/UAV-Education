@@ -18,6 +18,8 @@ related:
   - ap-logs
 next:
   - ap-safety-fs
+source: i18n/en/content/ardupilot/ap-plane-tuning.md
+source_hash: 6711a7089555
 ---
 
 ## summary

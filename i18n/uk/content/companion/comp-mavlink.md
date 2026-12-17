@@ -15,8 +15,8 @@ related:
   - comp-esp32
 next:
   - comp-esp32
-source: content/companion/comp-mavlink.md
-source_hash: 3d176670e8d2
+source: i18n/en/content/companion/comp-mavlink.md
+source_hash: 14d56daa839d
 ---
 
 ## summary

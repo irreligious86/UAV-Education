@@ -20,8 +20,8 @@ related:
   - ap-quadplane
 next:
   - des-thrust-stand
-source: content/design/des-sizing.md
-source_hash: adb7c02f433b
+source: i18n/en/content/design/des-sizing.md
+source_hash: 07fca499f2b1
 ---
 
 ## summary

@@ -15,8 +15,6 @@ related:
   - bf-intro
 next:
   - ap-sitl
-source: content/ardupilot/ap-intro.md
-source_hash: 513ad97acbda
 ---
 
 ## summary

@@ -27,8 +27,6 @@ related:
   - ap-quadplane
 next:
   - ap-heavy
-source: content/ardupilot/aero-wing.md
-source_hash: 86ee77551db1
 ---
 
 ## summary

@@ -1,7 +1,5 @@
 ---
 id: px4-camera-gimbal
-source: content/px4/px4-camera-gimbal.md
-source_hash: d577898c4b27
 title: "PX4: gimbal, camera trigger and geotags"
 level: L2
 readingTime: 55 min

@@ -21,8 +21,8 @@ related:
   - des-thrust-stand
 next:
   - tools-overview
-source: content/foundation/eng-method-101.md
-source_hash: abad0170c313
+source: i18n/en/content/foundation/eng-method-101.md
+source_hash: 360b4985f602
 ---
 
 ## summary

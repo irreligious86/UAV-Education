@@ -19,8 +19,6 @@ related:
   - diag-logs
 next:
   - bf-blackbox
-source: content/foundation/diag-troubleshooting.md
-source_hash: 3cc056b67dfd
 ---
 
 ## summary

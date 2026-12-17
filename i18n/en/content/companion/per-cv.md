@@ -18,8 +18,6 @@ related:
   - per-visual-nav
 next:
   - per-visual-nav
-source: content/companion/per-cv.md
-source_hash: cf2bb39f592f
 ---
 
 ## summary

@@ -25,8 +25,6 @@ related:
   - link-vtx
 next:
   - el-wiring
-source: content/electronics/rf-link-budget.md
-source_hash: be7d3ea6738c
 ---
 
 ## summary

@@ -27,8 +27,6 @@ related:
   - el-power-design
 next:
   - ap-tuning
-source: content/ardupilot/ap-outputs.md
-source_hash: 8be1fecdab2c
 ---
 
 ## summary

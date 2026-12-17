@@ -26,6 +26,8 @@ related:
   - eng-method-101
 next:
   - eng-method-101
+source: i18n/en/content/foundation/f-components-choice.md
+source_hash: f62bd616a39a
 ---
 
 ## summary

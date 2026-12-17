@@ -17,6 +17,8 @@ related:
   - data-python
 next:
   - est-gnss
+source: i18n/en/content/estimation/est-kalman.md
+source_hash: 31d2cf67d223
 ---
 
 ## summary

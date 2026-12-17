@@ -25,8 +25,8 @@ related:
   - data-python
 next:
   - inav-missions
-source: content/inav/inav-blackbox.md
-source_hash: 7af55dc58e2f
+source: i18n/en/content/inav/inav-blackbox.md
+source_hash: 8a086674cc1b
 ---
 
 ## summary

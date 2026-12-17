@@ -35,6 +35,8 @@ related:
   - bf-tuning-method
 next:
   - bf-rpm-filter
+source: i18n/en/content/betaflight/bf-filters.md
+source_hash: c818249049cd
 ---
 
 ## summary

@@ -19,8 +19,6 @@ related:
   - ap-ekf
 next:
   - per-tracking
-source: content/companion/per-visual-nav.md
-source_hash: 4555af34ee5a
 ---
 
 ## summary

@@ -22,8 +22,8 @@ related:
   - el-battery-packs
 next:
   - el-measure
-source: content/electronics/el-power-design.md
-source_hash: 1cb839b19da1
+source: i18n/en/content/electronics/el-power-design.md
+source_hash: 522a16101ed5
 ---
 
 ## summary

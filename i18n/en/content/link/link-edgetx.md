@@ -28,8 +28,6 @@ related:
   - tx-lua-widgets
 next:
   - link-elrs
-source: content/link/link-edgetx.md
-source_hash: 8094e63f55c1
 ---
 
 ## summary

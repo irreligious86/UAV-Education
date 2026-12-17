@@ -26,8 +26,6 @@ related:
   - bf-led-buzzer
 next:
   - bf-filters
-source: content/betaflight/bf-arming-safety.md
-source_hash: c55cfd661d23
 ---
 
 ## summary

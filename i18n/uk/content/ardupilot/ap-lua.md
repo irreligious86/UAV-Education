@@ -15,8 +15,8 @@ related:
   - ap-heavy
 next:
   - ap-heavy
-source: content/ardupilot/ap-lua.md
-source_hash: 108884ace73f
+source: i18n/en/content/ardupilot/ap-lua.md
+source_hash: 3d576e0708bf
 ---
 
 ## summary

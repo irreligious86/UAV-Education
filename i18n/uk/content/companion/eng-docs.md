@@ -24,8 +24,8 @@ related:
   - des-sizing
 next:
   - eng-systems
-source: content/companion/eng-docs.md
-source_hash: 2abf24f4fba9
+source: i18n/en/content/companion/eng-docs.md
+source_hash: 530bb08581fc
 ---
 
 ## summary

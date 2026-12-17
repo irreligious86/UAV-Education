@@ -22,6 +22,8 @@ related:
   - bf-pid-reg-in-bf
 next:
   - f-power
+source: i18n/en/content/foundation/f-physics.md
+source_hash: 9c315935d8be
 ---
 
 ## summary

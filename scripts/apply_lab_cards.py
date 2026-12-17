@@ -3,8 +3,8 @@
 
 The JSON maps lesson id -> {"ru": [9 lines], "en": [9 lines]}. The card goes right after `## practice` in the
 Russian original and in the English translation, followed by one blank line, so both files gain the same number of
-lines and the EN = RU + 2 alignment holds. An existing card is replaced. The English source_hash is updated when the
-translation was current before the change.
+lines and their body lines stay aligned. An existing card is replaced. English is the original (docs/I18N.md): when
+the Russian file was current before the change, its source_hash is moved to the new English hash.
 Run: python3 scripts/apply_lab_cards.py docs/audit/lab-cards/foundation.json
 """
 import json
@@ -41,11 +41,10 @@ def main():
         ru_p = next((ROOT / "content").glob(f"*/{lid}.md"))
         en_p = ROOT / "i18n/en/content" / ru_p.relative_to(ROOT / "content")
         ru = ru_p.read_text(encoding="utf-8"); en = en_p.read_text(encoding="utf-8")
-        current = re.search(r"^source_hash: (\w+)$", en, re.M)
-        current = current and current.group(1) == i18n.source_hash(ru)
+        current = i18n.lesson_state(ru_p, ru_p) == "ok"
         nr, ne = put(ru, c["ru"], RU_HEAD), put(en, c["en"], EN_HEAD)
         if current:
-            ne = re.sub(r"^source_hash: \w+$", "source_hash: " + i18n.source_hash(nr), ne, count=1, flags=re.M)
+            nr = re.sub(r"^source_hash: \w+$", "source_hash: " + i18n.source_hash(ne), nr, count=1, flags=re.M)
         ru_p.write_text(nr, encoding="utf-8"); en_p.write_text(ne, encoding="utf-8")
         print(f"{lid}: card {'replaced' if RU_HEAD in ru else 'added'}{'' if current else ' (translation was stale)'}")
     return 0

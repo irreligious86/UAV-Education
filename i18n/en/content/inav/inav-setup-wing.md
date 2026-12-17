@@ -21,8 +21,6 @@ related:
 next:
   - inav-wing
   - inav-missions
-source: content/inav/inav-setup-wing.md
-source_hash: 6ca42ef26f73
 ---
 
 ## summary
