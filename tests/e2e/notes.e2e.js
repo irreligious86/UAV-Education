@@ -84,11 +84,16 @@ const NOTES = "uav-student:notes:v1", MARKS = "uav-student:bookmarks:v1";
     assert.ok(await noteBtn.evaluate((b) => b === document.activeElement), "focus back on the heading button");
     ok(`${width}px: notes panel — autosave, saved state, counter, section note marker, Escape`);
 
-    // feedback for a guest: explained, link to the account page, modal, Escape
+    // feedback for a guest: explained, a pre-filled GitHub issue, link to the account page, modal, Escape
     await p.click(".nb-bar >> text=Сообщить разработчику");
     assert.ok(await p.isVisible("dialog.nb-dialog[open]"));
     assert.match(await p.textContent("dialog.nb-dialog"), /только вошедшие пользователи/);
     assert.ok((await p.getAttribute('dialog.nb-dialog a[href$="pages/account.html"]', "href")) !== null);
+    const issue = new URL(await p.getAttribute("dialog.nb-dialog a[data-nb-issue]", "href"));
+    assert.strictEqual(issue.pathname, "/irreligious86/UAV-Education/issues/new");
+    assert.strictEqual(issue.searchParams.get("template"), "lesson-error.yml");
+    assert.strictEqual(issue.searchParams.get("module"), "bf-pid");
+    assert.ok(issue.searchParams.get("page").endsWith("/m/bf-pid.html"), "issue links the lesson page");
     assert.strictEqual(await p.evaluate(() => !!document.activeElement.closest("dialog")), true, "focus inside the dialog");
     if (width < 1100) await noSideScroll(p, width, "lesson with the dialog open");
     await p.screenshot({ path: path.join(process.env.SHOTS || "/tmp", `notes-dialog-${width}.png`) });
@@ -96,7 +101,7 @@ const NOTES = "uav-student:notes:v1", MARKS = "uav-student:bookmarks:v1";
     assert.ok(!(await p.isVisible("dialog.nb-dialog")));
     assert.strictEqual(await p.locator('.module-body [aria-label^="Сообщить о разделе"]').count(), 0, "feedback only once per lesson");
     await noSideScroll(p, width, "lesson");
-    ok(`${width}px: feedback — guests see why sign-in is needed, dialog is modal and closes on Escape`);
+    ok(`${width}px: feedback — guests see why sign-in is needed and get a GitHub issue link, dialog is modal and closes on Escape`);
 
     // progress page: lists, search, section filter, edit in place, delete, export
     await p.goto(`${BASE}/pages/progress.html#notes`, { waitUntil: "networkidle" });
