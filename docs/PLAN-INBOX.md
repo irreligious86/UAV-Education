@@ -7,10 +7,13 @@ with the slot number and commit; standing notes stay in "Standing".
 
 ## Open
 
+
 - 2026-12-04 (Alex): token and workflow optimization plan saved in `docs/OPTIMIZATION-PLAN.md`; **do not adopt any item until Alex says which**.
 
 ## Standing
 
+- 2026-12-17 15:11 UTC (Alex): **cadence 18–24 Dec** — «Шаг разработки — четыре раза в день, 05:00, 11:00, 17:00 и 23:00 по Киеву, до 24.12 включительно … Аудит — каждую ночь в 00:00 по Киеву … В ночь на 21.12 — ещё и недельный пересмотр плана (docs/reviews/), с письмом мне … В остальные ночи — без письма. Спорное не решай сам — выноси мне.» Model: no Fable. Replaces the «экономный» note written earlier the same day (two steps a day, audit every other night). (Applied 17 Dec, `NEXT-STEPS.md` cadence paragraph.)
+- 2026-12-17 15:13 UTC (Alex): «К пк пока нет доступа, все что с пк пока на паузе» — local images (`D:\uav-imggen`) and anything else on his PC are skipped until he says the PC is back.
 - 2026-12-16 (Alex): **language rule** — «английский первичный, если первоисточник был на английском; русский и украинский — перевод из первоисточника; переводить на английский из других языков допустимо лишь если первоисточник не был на английском». English first from the source, Russian and Ukrainian translated from the English; the full wording is in `docs/I18N.md` (section "The language rule").
 - 2026-12-11 17:35 UTC (Alex): **cadence one step every 6 hours for the coming week** (to save usage limits). Each step: one queue row and one lesson render, kept small — no large parallel agent waves. Replaces the 3-hour cadence of 11 Dec 09:19; the next step is 21:00 UTC. The midnight audit stays. (Applied 11 Dec, `792d54b`; standing for the week; the cadence after about 18 Dec waits for Alex — review 13 Dec.)
 - 2026-12-11 09:17 UTC (Alex): **stop using Fable for any task** (usage limits). The session runs on `claude-opus-5-5`; every helper agent is launched with `model: "opus"`; the weekly review (7 Dec rule) also runs on opus — the midnight-audit prompt was updated. Agents stopped on Fable are not resumed: fresh opus agents pick their work up from disk. This answers the 10 Dec question on the translators' model. (Applied 11 Dec, `25a5478`.)
@@ -25,6 +28,8 @@ with the slot number and commit; standing notes stay in "Standing".
 
 ## Done
 
+- 2026-12-17 15:38 and 15:39 UTC (Alex): «Давай ближайшие 4 шага прямо сейчас вне очереди», «И потом сразу ещё 4 шага вне очереди» — run out of schedule on 17 Dec, one after another; the scheduled chain is not shifted.
+- 2026-12-17 (Alex): «экономный» режим на 18–24.12 (two steps a day at 09:00 and 21:00, audit every other night) — **superseded the same day at 15:11 UTC** by four steps a day and a nightly audit (Standing).
 - 2026-12-16 (Alex): detailed audit and a plan to finish development, with the two change streams after readiness — done in `docs/AUDIT-2026-12-16.md` (PR #21); «Утверждаю» 16 Dec 09:28 UTC, the stages of §6 order the queue. «Мержи» 09:42 UTC: #17–#21 merged.
 - 2026-12-16 (Alex): logs across the four firmwares, tools and methods — done as P9: `px4-logs`, `inav-blackbox`, `diag-logs` with quizzes; task banks for `inav-blackbox` and `diag-logs`, the `px4-logs` bank is queued.
 - 2026-12-16 (Alex): short beginner articles from ardupilot.org — P10: `ap-quick-firmware`, `ap-quick-calib`, `ap-quick-prearm` merged 16 Dec (PRs #17 → #19 → #20).
