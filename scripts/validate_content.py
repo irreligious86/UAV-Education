@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -15,6 +16,8 @@ if hasattr(sys.stdout, "reconfigure"):
         pass
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import firmware_versions  # noqa: E402
 MANIFEST_PATH = ROOT / "data" / "content-manifest.json"
 REQUIRED_ARTICLE_KEYS = ("id", "title", "level", "order", "status", "sourceFile", "type")
 REQUIRED_MD_HEADINGS = ("summary", "theory", "practice", "diagnostics", "references")
@@ -553,6 +556,7 @@ def main():
     errs.extend(validate_glossary(all_ids_set))
     track_ids = {t["id"] for t in json.loads((ROOT / "data" / "curriculum.json").read_text(encoding="utf-8")).get("tracks", [])}
     errs.extend(validate_projects(all_ids_set, track_ids))
+    errs.extend(firmware_versions.check_table())
 
     status_by_file = {}
     for sec in manifest.get("sections", []):
@@ -588,6 +592,13 @@ def main():
     print("  " + ", ".join(f"{k}: {v}" for k, v in sorted(counts.items())))
     if QUIZ_DIR.is_dir():
         print(f"  квизов: {len(list(QUIZ_DIR.glob('*.json')))}")
+    # lessons pinned to a firmware line other than data/firmware-versions.json: a warning, not an error (the
+    # fallback rule allows older facts when they are marked with their version; pages/firmware.html lists them)
+    fw_warn = firmware_versions.warnings()
+    if fw_warn:
+        print(f"  предупреждения, версия прошивки не совпадает с версией курса: {len(fw_warn)}")
+        for w in fw_warn:
+            print(f"::warning title=firmware version::{w}" if os.environ.get("GITHUB_ACTIONS") else f"    warning: {w}")
 
 
 if __name__ == "__main__":
