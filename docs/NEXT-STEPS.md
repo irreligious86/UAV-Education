@@ -58,7 +58,7 @@ scheduled step never merges or pushes these branches to `main` itself.
 | 1 | After D3c is on `main`: slots 68, 69, 72 from branch `el-bench-power-68-69-72` (d2c1099) — rebase, restamp hashes the new way, CI, PR, independent review | old rows 3–6 | written and checked on 16 Dec, held for D3c |
 | 1a | `px4-logs` task bank in en/ru/uk (the logs block P9 left it out; reviewer's note on #24) | review 16 Dec | the other two log lessons have one; needs no held branch |
 | 2 | After D3c: slots 73–74 from `slot-73-74-sitl-bench` (e33e8ad), same way; the SITL run waits for Alex's yes | audit §3.1 | same |
-| 3 | After D3c: slots 75–77 from `reliability-75-77` (56ad91f), same way | audit §3.1 | same |
+| 3 | Slots 75–77: rebased on D3c and restamped, PR from `reliability-75-77` open; waits for the independent review and Alex's merge | audit §3.1 | written and checked on 16 Dec, rebased 17 Dec |
 | 4 | After D3c: slots 78–81 from `nav-accuracy-78-81` (c73fcd2), same way | audit §3.1 | same |
 | 5 | After D3c: stage 4 fixes — the 31 findings of the 20-lesson sample (2 high: the `bf-ports` soft-serial resource line; in-air steps without abort criteria in `ops-pilot-training`) and the seven task findings A-170…A-176 of the cold-reader sample, register rows, one PR | audit §6 stage 4, `docs/audit/reviews/2026-12-17-cold-reader-tasks.md` | checked, held for D3c |
 | 6 | After row 1 is on `main`: slot 70, fact-check of the electronics additions against datasheets and application notes | audit §3.1 | the check step after the content step |

@@ -272,9 +272,9 @@ Slots 57–84, 17 Dec 19:20 to 24 Dec 13:20 UTC.
 | 72 | Mon 21 Dec 13:20 | [ ] | Hardware diagnostics: component temperature, vibration analysis, sensor checks. |
 | 73 | Mon 21 Dec 19:20 | [ ] | Hardware diagnostics: connection faults, assembly quality control, safe fault-finding method, comparing simulation with bench measurements. |
 | 74 | Tue 22 Dec 01:20 | [ ] | Fact-check of the hardware diagnostics block; fix findings. |
-| 75 | Tue 22 Dec 07:20 | [ ] | Reliability: extend the FMEA material with fault tree analysis and single-point-of-failure analysis. |
-| 76 | Tue 22 Dec 13:20 | [ ] | Reliability: acceptance criteria, change management, repeatability of tests, remaining service life of components. |
-| 77 | Tue 22 Dec 19:20 | [ ] | Fact-check of the reliability block; fix findings. |
+| 75 | Tue 22 Dec 07:20 | [x] | Reliability: extend the FMEA material with fault tree analysis and single-point-of-failure analysis. Done 17 Dec in ru/en/uk: FTA section and minimal cut sets in `trace_lab.py` (`eng-systems`, GAPS E1), SPOF method and column (`el-redundancy`, E2). |
+| 76 | Tue 22 Dec 13:20 | [x] | Reliability: acceptance criteria, change management, repeatability of tests, remaining service life of components. Done 17 Dec in ru/en/uk: acceptance criteria and remaining life with a step 3b trend script in `ops-maintenance` (E3, E6); change management and repeatability as cross-links to `eng-method-101` (E4, E5). |
+| 77 | Tue 22 Dec 19:20 | [x] | Fact-check of the reliability block; fix findings. Done 17 Dec: three independent checks (drafts, fixes, translations), every High and Medium finding fixed. |
 | 78 | Wed 23 Dec 01:20 | [ ] | Navigation: positioning accuracy lab from logs (error statistics, dilution of precision). |
 | 79 | Wed 23 Dec 07:20 | [ ] | Navigation: GNSS against RTK comparison and an error budget. |
 | 80 | Wed 23 Dec 13:20 | [ ] | Navigation: influence of sensor errors, comparing sources (estimator innovations), limits of each navigation system. |

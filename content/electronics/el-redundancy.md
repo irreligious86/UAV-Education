@@ -19,7 +19,7 @@ related:
 next:
   - rf-antennas
 source: i18n/en/content/electronics/el-redundancy.md
-source_hash: 2038c9cfb911
+source_hash: 42103202d2f8
 ---
 
 ## summary
