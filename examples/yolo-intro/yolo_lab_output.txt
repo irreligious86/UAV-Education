@@ -8,9 +8,16 @@ a broken label file (nc = 2):
   | 2 0.3 0.4 0.05 0.05
   | 1 0.2 0.2 0.1
   | 0 0.500000 0.500000 0.104167 0.185185
+every problem in it (this script, for teaching):
   -> row 2: non-normalized or out of bounds coordinates (max 960)
   -> row 3: label class 2 exceeds dataset class count 2
   -> row 4: labels require 5 columns, 4 columns detected
+  -> 1 duplicate labels removed
+what Ultralytics prints: the first failure skips the whole image
+  -> ignoring corrupt image/label: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (5,) + inhomogeneous part.
+the same file without the 4-column row:
+  -> ignoring corrupt image/label: non-normalized or out of bounds coordinates [960. 540. 200. 200.]
+a valid file with one row repeated:
   -> 1 duplicate labels removed
 an empty file -> empty file: the image counts as background (allowed)
 

@@ -38,7 +38,7 @@ The number after "YOLO" is not one product line. Different groups released versi
 | Version | Released | Authors | License of the reference repo | In Ultralytics 8.4 |
 |---|---|---|---|---|
 | YOLOv1 | 2015 | Redmon et al. (Darknet) | several license files in the repo | no |
-| YOLOv3 | 2018 | Redmon, Farhadi (Darknet) | several license files in the repo | as an updated configuration |
+| YOLOv3 | 2018 | Redmon, Farhadi (Darknet) | several license files in the repo | as YOLOv3u, with updated weights |
 | YOLOv4 | 2020 | Bochkovskiy, Wang, Liao (Darknet fork) | Unlicense | architecture reference only |
 | YOLOv5 | June 2020 | Ultralytics | AGPL-3.0 (GPL-3.0 before April 2023) | yes (as YOLOv5u) |
 | YOLOv7 | 2022 | Wang, Bochkovskiy, Liao | GPL-3.0 | prediction from ONNX/TensorRT exports only |
@@ -52,24 +52,24 @@ The number after "YOLO" is not one product line. Different groups released versi
 Ultralytics lists YOLO27 as a preview expected in early 2027 with no weights yet. Treat any "YOLO27 model" you find before then as someone else's naming.
 
 ### Which one to take in December 2026
-For a new drone project the Ultralytics models page says "Start here for new projects" about **YOLO26**, and its page says "Start with `yolo26n.pt` for detection." What changed in YOLO26, in the docs' words: native end-to-end inference without a separate NMS pass, Distribution Focal Loss (DFL) removed to simplify the head and the export, the MuSGD optimizer (SGD combined with Muon), ProgLoss, and STAL, which "improves positive label coverage for small objects". Ultralytics claims YOLO26n runs up to 43 % faster on a CPU than YOLO11n.
+For a new drone project the Ultralytics models page says "Start here for new projects" about **YOLO26**, and its page says "Start with `yolo26n.pt` for detection." What changed in YOLO26, in the docs' words: native end-to-end inference without a separate NMS pass, Distribution Focal Loss (DFL) removed to simplify the head and the export, the MuSGD optimizer (SGD combined with Muon), ProgLoss, and STAL, which "improves positive label coverage for small objects". On speed the page says: "YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores."
 
 YOLO11 stays a sound choice when your toolchain (an accelerator SDK, an older export path) supports it and not YOLO26 yet. YOLO12 is kept "primarily for benchmarking and research": Ultralytics warns of training instability, higher memory use and slower CPU throughput, so it is not a first choice for a drone.
 
-Every model comes in five sizes. The COCO table from the YOLO26 page (640 px input; the CPU column is ONNX Runtime FP32 on 8 AMD EPYC 9655 cores, the GPU column TensorRT FP16 on an RTX PRO 6000, so neither is your companion computer):
+Every model comes in five sizes. The COCO table from the YOLO26 page (640 px input; the CPU column is ONNX Runtime FP32 on 8 AMD EPYC 9655 cores, the GPU column TensorRT FP16 on an RTX PRO 6000, so neither is your companion computer; the first mAP column is for the head that needs NMS, the E2E column for the NMS-free head):
 
-| Model | mAP50-95 | CPU ONNX, ms | GPU TensorRT FP16, ms | Parameters, M | FLOPs, B |
-|---|---|---|---|---|---|
-| YOLO26n | 40.9 | 5.49 | 0.447 | 2.4 | 5.5 |
-| YOLO26s | 48.6 | 15.83 | 0.592 | 9.5 | 20.9 |
-| YOLO26m | 53.1 | 47.82 | 0.924 | 20.4 | 68.4 |
-| YOLO26l | 55.0 | 59.54 | 1.251 | 24.8 | 86.8 |
-| YOLO26x | 57.5 | 125.82 | 1.859 | 55.7 | 194.4 |
+| Model | mAP50-95 | mAP50-95 E2E | CPU ONNX, ms | GPU TensorRT FP16, ms | Parameters, M | FLOPs, B |
+|---|---|---|---|---|---|---|
+| YOLO26n | 40.9 | 40.1 | 5.49 | 0.447 | 2.4 | 5.5 |
+| YOLO26s | 48.6 | 47.8 | 15.83 | 0.592 | 9.5 | 20.9 |
+| YOLO26m | 53.1 | 52.5 | 47.82 | 0.924 | 20.4 | 68.4 |
+| YOLO26l | 55.0 | 54.4 | 59.54 | 1.251 | 24.8 | 86.8 |
+| YOLO26x | 57.5 | 56.9 | 125.82 | 1.859 | 55.7 | 194.4 |
 
 On a Raspberry Pi or a Jetson Orin Nano the realistic sizes are n and s; the measured times on those boards are in the export section below.
 
 ### Tasks beyond boxes
-The same family covers seven tasks, each with its own weights file: detection (`yolo26n.pt`), instance segmentation (`yolo26n-seg.pt`), semantic segmentation (`yolo26n-sem.pt`), depth estimation (`yolo26n-depth.pt`), classification (`yolo26n-cls.pt`), pose (`yolo26n-pose.pt`) and oriented boxes (`yolo26n-obb.pt`). For a camera looking straight down, **OBB** is often the right task: a car or a ship seen from above is long and rotated, and an axis-aligned box around it is mostly background. The aerial dataset DOTA is labeled with oriented quadrilaterals for exactly that reason (the label row is `class x1 y1 x2 y2 x3 y3 x4 y4`).
+The same family covers seven tasks, each with its own weights file: detection (`yolo26n.pt`), instance segmentation (`yolo26n-seg.pt`), semantic segmentation (`yolo26n-sem.pt`), depth estimation (`yolo26n-depth.pt`), classification (`yolo26n-cls.pt`), pose (`yolo26n-pose.pt`) and oriented boxes (`yolo26n-obb.pt`). For a camera looking straight down, **OBB** is often the right task: a car or a ship seen from above is long and rotated, and an axis-aligned box around it is mostly background. The aerial dataset DOTA is labeled with oriented quadrilaterals for exactly that reason (Ultralytics stores it in its OBB format as `class x1 y1 x2 y2 x3 y3 x4 y4`, normalized 0–1).
 
 ### The license, before you write any code
 The `ultralytics` package is AGPL-3.0, and so are the models you train with it: "All Ultralytics YOLO trained models fall under the AGPL-3.0 License by default." AGPL-3.0 requires you to publish the source of the whole project that uses it, including when users reach it over a network. The Ultralytics license page lists the cases that need a paid Enterprise license instead, among them "Embedded deployments in hardware, edge devices, robotics, cameras, or appliances" and closed-source software. A detector inside a closed-source drone or companion computer is such a case.
@@ -107,7 +107,7 @@ names:
   1: car
 ```
 
-Before training, Ultralytics checks every label file and reports what is wrong: a row without exactly 5 columns, coordinates above 1.01 (pixels exported instead of normalized values), negative values, a non-integer class, a class index not below the number of names in the YAML, and duplicate rows (removed with a warning). The lab script runs the same checks on a broken file, so you know the messages before you meet them.
+Before training, Ultralytics checks every label file, one check after another: exactly 5 columns per row, coordinates not above 1.01 (pixels exported instead of normalized values), no negative values (down to −0.01 is tolerated when width and height are not negative), an integer class, and a class index below the number of names in the YAML. The first failed check skips the whole image as corrupt with one line, `ignoring corrupt image/label: <reason>`, and the scan counts it under `corrupt`: Ultralytics never lists every problem in a file. Rows with different column counts fail even earlier, in NumPy, with an inhomogeneous-shape error. Duplicate rows are removed with a warning only in a file that passed every check. The lab script lists all the problems of a broken file at once for teaching, then prints the one line Ultralytics would print.
 
 ### How much data, and how to label it
 The Ultralytics guidance: "A few hundred annotated objects per class is enough to start experimenting with transfer learning", and for reliable real-world performance at least 1,500 images and 10,000 labeled instances per class. The rules from its training tips that matter most on drones:
@@ -130,10 +130,10 @@ A detector needs pixels. A camera with a horizontal field of view θ at height h
 
 Three ways to give small objects their pixels back:
 - **A larger `imgsz`** (1280, 1920): slower in proportion to the pixel count, and the model should be trained at the size it will run at ("If there are many small objects then custom datasets will benefit from training at native or higher resolution").
-- **Tiling**: the built-in `tile` argument (Ultralytics 8.4; the separate SAHI guide is now marked deprecated) cuts the frame into windows of `tile` source pixels that overlap by `tile_overlap` (0.2 by default), runs each window at full resolution and merges the results. It works in train, val, predict and track. On a 1920×1080 frame `tile=640` makes 8 windows. In the Ultralytics benchmarks, on DOTAv1 `tile=1024` scored 64.4 mAP in 40.8 ms against 61.1 mAP in 60.9 ms for `imgsz=4096`; on VisDrone `imgsz=1920` (23.7) beat `tile=640` (21.7). Measure both on your own data.
+- **Tiling**: the built-in `tile` argument (Ultralytics 8.4; the separate SAHI guide is now marked deprecated) cuts the frame into windows of `tile` source pixels that overlap by `tile_overlap` (0.2 by default), runs each window at full resolution and merges the results. It works in train, val, predict and track. On a 1920×1080 frame `tile=640` makes 8 windows. In the tiling guide's benchmarks (YOLO26s-obb on DOTAv1 and YOLO26s on VisDrone, mAP50-95, PyTorch FP32 on one RTX PRO 6000), on DOTAv1 `tile=1024` scored 64.4 mAP in 40.8 ms against 61.1 mAP in 60.9 ms for `imgsz=4096`; on VisDrone `imgsz=1920` (23.7) beat `tile=640` (21.7). Measure both on your own data.
 - **A model built for it**: YOLO26's STAL improves label assignment for small objects; the `yolo26-p2.yaml` configuration adds a higher-resolution detection level but ships without pretrained weights.
 
-Aerial datasets to start from: **VisDrone** (Tianjin University; 10 classes from pedestrian to bus; 6,471 training, 548 validation and 1,610 test-dev images; `data=VisDrone.yaml`) and **DOTA** (oriented boxes; v1.0 has 15 classes in 2,806 images of 800 to 20,000 px; academic use only).
+Aerial datasets to start from: **VisDrone** (Tianjin University; 10 classes from pedestrian to bus; 6,471 training, 548 validation and 1,610 test-dev images; `data=VisDrone.yaml`) and **DOTA** (oriented boxes; v1.0 has 15 classes in 2,806 images of about 4,000 × 4,000 px, v2.0 has 18 classes in 11,268 images, and across the versions images range from 800 to 20,000 px; academic use only).
 
 ### Export: from a `.pt` file to the companion computer
 `best.pt` is a PyTorch checkpoint, and PyTorch is the slowest way to run it on a small board. Export converts the model to the runtime of the target:
@@ -145,7 +145,7 @@ yolo export model=best.pt format=ncnn            # Raspberry Pi and other ARM CP
 
 The arguments that matter: `format` (`onnx`, `engine`, `ncnn`, `openvino`, `litert` for `.tflite`, `coreml`, `hailo`, `rknn` and others), `imgsz`, `quantize` (32, 16 or 8; it replaces the deprecated `half` and `int8` flags) with `data=` for the INT8 calibration frames, `dynamic`, `batch`, and `nms` (`False` selects the NMS-free head of YOLO26).
 - **NVIDIA Jetson:** TensorRT is the Ultralytics recommendation for every Jetson. Build the engine on the Jetson itself: "TensorRT profiles and tunes an engine on its build GPU", so an engine built on a desktop does not carry over. Calibrate INT8 on the target device with your own frames, and keep the TensorRT 10.x that ships with JetPack 6 or 7. The current guide's table for an Orin Nano Super (JetPack 7.2, Ultralytics 8.4.230, YOLO26n, COCO val2017): FP32 6.80 ms at mAP50-95 0.404, FP16 3.80 ms at 0.404, INT8 3.18 ms at 0.385. Inference only, without capture and preprocessing.
-- **Raspberry Pi 5:** NCNN is the recommended format. The guide's table (YOLO26n, 640 px, Ultralytics 8.4.239, inference only): PyTorch 357.77 ms, ONNX 123.24 ms, OpenVINO 93.31 ms, NCNN 65.21 ms, LiteRT INT8 55.69 ms (faster, but INT8 costs mAP). 65 ms is about 15 frames per second before capture and preprocessing.
+- **Raspberry Pi 5:** NCNN is the recommended format and the fastest FP32 one. The guide's table (YOLO26n, 640 px, Ultralytics 8.4.239, inference only): PyTorch 357.77 ms, ONNX 123.24 ms, OpenVINO 93.31 ms, NCNN 65.21 ms, ExecuTorch FP16 64.60 ms, LiteRT INT8 55.69 ms (faster, but INT8 costs mAP). 65 ms is about 15 frames per second before capture and preprocessing. The Pi guide reproduces its numbers on COCO128 and the Jetson table uses COCO val2017, so the mAP values of the two boards are not comparable.
 - **Hailo** (Raspberry Pi AI HAT+ with Hailo-8L or Hailo-8, AI HAT+ 2 with Hailo-10H): `yolo export model=yolo26n.pt format=hailo name=hailo8l` writes an INT8 `.hef` file. The export itself runs only on an x86_64 Linux PC (Python 3.10–3.12, the Hailo Dataflow Compiler, 32 GB of RAM recommended), not on the Pi, and YOLO26 on Hailo supports detection, classification, semantic segmentation and depth, but not instance segmentation, pose or OBB.
 
 Validate the exported model, not the `.pt` file: `yolo detect val model=best.engine data=my-drone.yaml` on the device shows whether quantization cost you accuracy (`per-edge-ml` goes deeper into quantization and latency budgets).
@@ -157,7 +157,7 @@ Validate the exported model, not the `.pt` file: `yolo detect val model=best.eng
 - **Search and rescue:** people and vehicles in fields, forests and water, from altitude. Small objects, so tiling or a larger `imgsz`; recall matters more than precision, because an operator checks the alerts.
 - **Counting and monitoring:** vehicles in a car park, livestock, boats in a harbour. OBB from a nadir camera; counts come from the tracker, not from per-frame detections.
 - **Inspection:** insulators, solar panel defects, cracks. Few public datasets, so labeling your own frames is most of the work; segmentation often fits better than boxes.
-- **Following a target:** detection plus tracking feeds the velocity loop (`per-tracking`); the false-positive rate decides whether the aircraft chases a shadow.
+- **Following a target:** detection plus tracking feeds the velocity loop (`per-tracking`); the false-positive rate decides whether the aircraft chases a shadow. Any loop that moves the aircraft on detections runs in SITL first, then with a geofence, a safe radius, an abort on target loss or low confidence, and the pilot holding a mode or kill switch that overrides the companion computer.
 
 Where YOLO is the wrong tool: a known marker for precision landing (ArUco or AprilTag give the pose directly and cheaply, `per-cv`, `per-landing`), and any distance or 3D question on its own (a box has no depth; see `per-geometry` and `per-depth-avoid`).
 
@@ -176,7 +176,7 @@ Where YOLO is the wrong tool: a known marker for precision landing (ArUco or Apr
 > - **Expected result:** the script's output matching the saved file; a dataset YAML with a split by flight; `results.csv` and `best.pt`; P, R, mAP50 and mAP50-95 on held-out flights for the `.pt` and the exported model; inference time on the target; a chosen confidence threshold with a reason
 > - **Pass criteria:** script output identical to `yolo_lab_output.txt`; no flight in both train and val; validation metrics recorded for the `.pt` and the exported model, with the mAP50-95 difference stated; inference time measured on the target board, not on the PC; the full list is in the self-check at the end
 > - **Typical errors:** pixel coordinates in labels give `non-normalized or out of bounds coordinates`; a random split by frame gives a high mAP that drops on a new flight; a TensorRT engine built on the PC fails or is slow on the Jetson
-> - **Safety:** footage is shot in manual flight with nobody within 15 m (30 m for 7″ and larger), the object on a stand or a pole, not in someone's hands; film people only with their consent and keep the frames off public datasets unless they agreed
+> - **Safety:** footage is shot in manual flight with nobody within 15 m (30 m for 7″ and larger and for the X8), the object on a stand or a pole, not in someone's hands; film people only with their consent and keep the frames off public datasets unless they agreed
 
 ### Step 1. The rules, without a GPU
 Run the lab script and compare its output with the saved file:
@@ -185,7 +185,7 @@ python3 examples/yolo-intro/yolo_lab.py > /tmp/yolo_out.txt
 diff /tmp/yolo_out.txt examples/yolo-intro/yolo_lab_output.txt && echo identical
 ```
 
-Then work through it with the module open. Section 1: convert the box (860, 440, 1060, 640) on a 1920×1080 frame by hand and get `0 0.500000 0.500000 0.104167 0.185185`; read the four messages for the broken file and say what produced each one. Section 2: recompute precision and recall at `conf >= 0.5` from the counts (5/(5+1) = 0.833, 5/7 = 0.714), and explain why mAP50 (0.916) is so far above mAP50-95 (0.398). Section 3: recompute the 9.2 px for a person at 60 m from the formula in the theory. Section 4: explain the 96 % in one sentence.
+Then work through it with the module open. Section 1: convert the box (860, 440, 1060, 640) on a 1920×1080 frame by hand and get `0 0.500000 0.500000 0.104167 0.185185`; read the four problems the lab lists for the broken file and say what produced each one, then the one line Ultralytics prints for it and why it stops there. Section 2: recompute precision and recall at `conf >= 0.5` from the counts (5/(5+1) = 0.833, 5/7 = 0.714), and explain why mAP50 (0.916) is so far above mAP50-95 (0.398). Section 3: recompute the 9.2 px for a person at 60 m from the formula in the theory. Section 4: explain the 96 % in one sentence.
 
 ### Step 2. A pretrained model on your own frames
 In a virtual environment on the PC: `pip install ultralytics`, then `yolo predict model=yolo26n.pt source=<a folder of 20 frames from your camera>`. The results land in `runs/detect/predict`. Look at what the COCO model already finds (people, cars) and what it does not know at all (your object). Note the altitude at which people stop being detected. This is the baseline that fine-tuning has to beat.
@@ -217,7 +217,7 @@ Jetson: copy `best.pt` to the board and export there, `yolo export model=best.pt
 Self-check: the lab is done when all of the following are true. The lab script's output is identical to `yolo_lab_output.txt`, and you can explain every number in sections 2 and 3 by hand. The dataset YAML exists, and no flight appears in both train and val. `results.csv` and `best.pt` from your own training run exist. P, R, mAP50 and mAP50-95 on held-out flights are recorded for the `.pt` and for the exported model on the target, and the difference in mAP50-95 is stated. The inference time is measured on the target board, both inference only and with the camera. A deployment confidence threshold is chosen and justified by the cost of an error.
 
 ## diagnostics
-- **Symptom:** training stops with `non-normalized or out of bounds coordinates`
+- **Symptom:** the scan reports `N corrupt` with `ignoring corrupt image/label: non-normalized or out of bounds coordinates`, and those images are silently left out of training
   - Possible cause: the labels hold pixel coordinates; the tool exported another format.
   - What to do: export in YOLO format, or divide x and width by the image width and y and height by the image height.
 - **Symptom:** `Label class 2 exceeds dataset class count 2`

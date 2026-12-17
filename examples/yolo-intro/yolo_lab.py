@@ -5,7 +5,10 @@ Every rule below is ported from the Ultralytics source, version 8.4.240 (PyPI, 1
 so the numbers match what `yolo train/val/predict` would do with the same inputs:
 
 - label checks: ultralytics/data/utils.py, verify_image_label() (5 columns, coordinates <= 1.01,
-  no negative values, integer class, class < nc, duplicate rows removed, empty or missing file = background);
+  no negative values below -0.01, integer class, class < nc, duplicate rows removed, empty or missing
+  file = background). Ultralytics runs these as a chain of asserts: the FIRST failure skips the whole
+  image as corrupt and prints one line. For teaching, check_label_text() lists every problem at once,
+  and ultralytics_verdict() shows the one line Ultralytics itself would print;
 - AP: ultralytics/utils/metrics.py, compute_ap() (precision envelope, 101 recall points as in COCO);
   mAP50-95 averages AP over the 10 IoU thresholds 0.50, 0.55, ..., 0.95;
 - matching: ultralytics/utils/metrics.py, _match_iou() (predictions ranked by confidence, each takes the
@@ -29,7 +32,7 @@ def to_yolo(box, img_w, img_h):
 
 
 def check_label_text(text, nc):
-    """Return (rows, problems) following verify_image_label() of Ultralytics 8.4.240."""
+    """Return (rows, problems): every problem verify_image_label() of Ultralytics 8.4.240 checks, all at once."""
     rows, problems = [], []
     lines = [ln.split() for ln in text.strip().splitlines() if ln.strip()]
     if not lines:
@@ -42,7 +45,7 @@ def check_label_text(text, nc):
         cls, coords = vals[0], vals[1:]
         if max(coords) > 1.01:
             problems.append(f"row {n}: non-normalized or out of bounds coordinates (max {max(coords):g})")
-        if min(vals) < 0:
+        if min(vals) < 0 and not (min(vals) >= -0.01 and min(coords[2:]) >= 0):
             problems.append(f"row {n}: negative label values")
         if cls % 1 != 0:
             problems.append(f"row {n}: non-integer class label {cls:g}")
@@ -53,6 +56,37 @@ def check_label_text(text, nc):
     if len(unique) < len(rows):
         problems.append(f"{len(rows) - len(unique)} duplicate labels removed")
     return unique, problems
+
+
+def ultralytics_verdict(text, nc):
+    """The one line verify_image_label() of Ultralytics 8.4.240 prints for a detection label file.
+
+    The checks run in this order and the first failure skips the whole image as corrupt. Rows with
+    different column counts already fail in np.array() with an inhomogeneous-shape error.
+    """
+    lines = [ln.split() for ln in text.strip().splitlines() if ln.strip()]
+    if not lines:
+        return "label empty: the image is kept as background"
+    corrupt = "ignoring corrupt image/label: "
+    if len({len(r) for r in lines}) > 1:
+        return corrupt + ("setting an array element with a sequence. The requested array has an inhomogeneous"
+                          f" shape after 1 dimensions. The detected shape was ({len(lines)},) + inhomogeneous part.")
+    if len(lines[0]) != 5:
+        return corrupt + f"labels require 5 columns, {len(lines[0])} columns detected"
+    rows = [tuple(float(v) for v in r) for r in lines]
+    points = [v for r in rows for v in r[1:]]
+    if max(points) > 1.01:
+        bad = " ".join(f"{v:.0f}." if v.is_integer() else f"{v:g}" for v in points if v > 1.01)
+        return corrupt + f"non-normalized or out of bounds coordinates [{bad}]"
+    low = min(v for r in rows for v in r)
+    if not (low >= 0 or (low >= -0.01 and min(v for r in rows for v in r[3:5]) >= 0)):
+        return corrupt + "negative label values"
+    if any(r[0] % 1 for r in rows):
+        return corrupt + "non-integer class labels"
+    if max(r[0] for r in rows) >= nc:
+        return corrupt + f"Label class {int(max(r[0] for r in rows))} exceeds dataset class count {nc}"
+    dup = len(rows) - len(set(rows))
+    return f"{dup} duplicate labels removed" if dup else "OK"
 
 
 def section_labels():
@@ -72,8 +106,17 @@ def section_labels():
     for ln in bad.splitlines():
         print("  | " + ln)
     _, problems = check_label_text(bad, nc=2)
+    print("every problem in it (this script, for teaching):")
     for p in problems:
         print("  -> " + p)
+    print("what Ultralytics prints: the first failure skips the whole image")
+    print("  -> " + ultralytics_verdict(bad, nc=2))
+    no_short = "\n".join(ln for ln in bad.splitlines() if len(ln.split()) == 5)
+    print("the same file without the 4-column row:")
+    print("  -> " + ultralytics_verdict(no_short, nc=2))
+    good = "\n".join([bad.splitlines()[0]] * 2)
+    print("a valid file with one row repeated:")
+    print("  -> " + ultralytics_verdict(good, nc=2))
     _, problems = check_label_text("", nc=2)
     print("an empty file -> " + problems[0])
     print()

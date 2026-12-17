@@ -11,8 +11,8 @@ python3 examples/yolo-intro/yolo_lab.py     # Python 3.9+, standard library only
 
 The output is saved in `yolo_lab_output.txt`; a re-run must match it byte for byte. Sections:
 
-1. pixel corners → `class x_center y_center width height` (normalized 0–1) and a broken label file with the
-   messages Ultralytics prints for it;
+1. pixel corners → `class x_center y_center width height` (normalized 0–1) and a broken label file: every
+   problem in it, then the checks Ultralytics runs (it stops at the first failure per file and skips that image);
 2. IoU, precision and recall at two confidence thresholds, AP at the 10 IoU thresholds, mAP50 and mAP50-95 on four
    held-out frames (one class);
 3. ground coverage and object size in pixels at 30, 60 and 120 m, before and after resizing to `imgsz=640`, and
