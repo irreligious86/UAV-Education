@@ -21,7 +21,7 @@ related:
 next:
   - ap-ekf
 source: i18n/en/content/estimation/nav-resilience.md
-source_hash: 5b92d17f7761
+source_hash: 2f64cfdefcfd
 ---
 
 ## summary

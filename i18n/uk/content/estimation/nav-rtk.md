@@ -30,7 +30,7 @@ related:
 next:
   - per-landing
 source: i18n/en/content/estimation/nav-rtk.md
-source_hash: 5da70d82d1c5
+source_hash: ad056399c515
 ---
 
 ## summary
