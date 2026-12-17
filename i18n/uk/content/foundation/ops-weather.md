@@ -27,7 +27,7 @@ related:
 next:
   - ops-field
 source: i18n/en/content/foundation/ops-weather.md
-source_hash: bf3e14480217
+source_hash: 0f86ddaf7ea1
 ---
 
 ## summary
@@ -146,7 +146,7 @@ print(f"DA {da:.0f} м, ρ/ρ0 {r:.2f}, тяга {r:.0%}, потужність �
   - Що зробити: перенести точку зльоту на навітряний бік або на відстань кількох висот перешкоди.
 
 ## references
-- WMO — Manual on Codes (METAR/TAF code forms) | https://library.wmo.int/idurl/4/35713 | primary | A
+- WMO — Manual on Codes (METAR/TAF code forms) | https://library.wmo.int/records/item/35713-manual-on-codes-international-codes-volume-i-1 | primary | A
 - NOAA Aviation Weather Center — decoded METAR/TAF | https://aviationweather.gov/data/metar/ | primary | A
 - NASA — Earth Atmosphere Model (standard atmosphere) | https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html | primary | B
 - FAA — Pilot's Handbook of Aeronautical Knowledge (Weather Theory, Density Altitude) | https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak | primary | A

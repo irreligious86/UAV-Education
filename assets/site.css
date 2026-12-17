@@ -53,6 +53,13 @@
   .site-lang { grid-column: 2; grid-row: 1; }
   .lang-switch { grid-column: 3; grid-row: 1; position: relative; }
   .site-header .gc-nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; overflow: visible; }
+  /* the brand column may shrink (ellipsis), so the language picker and the gear never push the page
+     wider than a small or zoomed phone screen (it overflowed below 341 px) */
+  .site-header__inner { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .site-brand { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 400px) {
+  .site-lang select { max-width: 8.5rem; }
 }
 @media (max-width: 560px) {
   .site-header .gc-nav { gap: 0; }
@@ -186,7 +193,11 @@
 .legacy-page .tool-card__what { color: var(--gc-ink); font-size: 14px; line-height: 1.5; }
 .legacy-page .tool-card__runs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gc-space-1); }
 .legacy-page .tool-card__label { color: var(--gc-ink-muted); font-size: 12px; margin-right: var(--gc-space-1); }
-.legacy-page .tool-card__runs .gc-tag { white-space: normal; height: auto; max-width: 100%; line-height: 1.35; padding-top: 3px; padding-bottom: 3px; font-size: 12px; }
+.legacy-page .tool-chip {   /* own chip, not .gc-tag: gc-tag is nowrap, and a stale gc-tag rule made the page 800 px wide on phones */
+  display: inline-block; max-width: 100%; box-sizing: border-box; padding: 3px var(--gc-space-2);
+  border: 1px solid var(--gc-line); border-radius: var(--gc-radius-sm);
+  color: var(--gc-ink-muted); font-family: var(--gc-font-mono); font-size: 12px; line-height: 1.35; overflow-wrap: anywhere;
+}
 .legacy-page .tool-card__watch {
   padding: var(--gc-space-2) var(--gc-space-3); border-left: 2px solid var(--gc-signal-amber);
   border-radius: 0 var(--gc-radius-sm) var(--gc-radius-sm) 0;

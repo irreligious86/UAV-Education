@@ -405,7 +405,7 @@ Common wrong answers: leaving line 1 as is makes the base D 44 instead of 33, an
 - Betaflight Configurator — GitHub Releases | https://github.com/betaflight/betaflight-configurator/releases | primary | A
 - Betaflight FAQ — How to Start | https://www.betaflight.com/docs/wiki/guides/current/FAQ | primary | A
 - Betaflight Advanced Guide — iFlight | https://help.iflight-rc.eu/en-US/betaflight-advanced-guide-951396 | secondary | B
-- GPS Rescue 4.5 — Betaflight Documentation | https://betaflight.com/docs/wiki/guides/current/gps-rescue-v4-5 | primary | A
+- GPS Rescue (4.4 and later) — Betaflight Documentation | https://betaflight.com/docs/wiki/guides/current/GPS-Rescue | primary | A
 - Betaflight — Arming sequence and safety (arming flags) | https://www.betaflight.com/docs/wiki/guides/current/Arming-Sequence-And-Safety | secondary | B
 - Joshua Bardwell — Betaflight Setup Tutorial | https://www.youtube.com/watch?v=xSzO6HP6yzs | secondary | B
 
