@@ -1,16 +1,14 @@
 # Архив вспомогательных материалов
 
-Здесь лежат файлы, **не нужные** для открытия сайта в браузере (`index.html`), но полезные как ссылки, база URL и черновики ТЗ.
+Файлы первого этапа, которые **не нужны** для сборки и работы сайта: короткие указатели со старых имён файлов и историческая база ссылок. Структура всего репозитория — **[`ARCHITECTURE.md`](../ARCHITECTURE.md)**.
 
 | Путь | Содержимое |
 |------|------------|
-| **`stubs/*.md`** | Короткие указатели на разделы `../PROJECT-DIRECTIVES.md` (совместимость имён файлов). |
-| **`references.json`** | Опциональная база ссылок для модулей (сайт её не подгружает). |
-| **`tz-texts/*.txt`** | Сырые импорты ТЗ. |
+| **`stubs/*.md`** | Указатели со старых имён корневых файлов первого этапа на разделы `../PROJECT-DIRECTIVES.md`; `stubs/architecture.md` — на `../ARCHITECTURE.md`. |
+| **`references.json`** | Историческая база ссылок первого этапа (49 записей). Сборка её не читает; источники уроков — в их секциях `references`. |
 
-## Восстановить «как раньше» в корень
+Указатели в `stubs/`: `project-concept`, `architecture`, `content-methodology`, `content-guidelines`, `article-template`, `source-policy`, `references-db`, `visual-style`, `style-guide`, `changelog`, `roadmap-notes`, `structure-drafts`. Сайт, данные и скрипты на них не ссылаются; по пути они упоминаются только в `PROJECT-DIRECTIVES.md` и здесь.
 
-1. Скопировать `archive/stubs/*.md` → в корень проекта.
-2. При желании вернуть `references.json` и папку `tz-texts/` в корень из `archive/`.
+Сырых ТЗ (`tz-texts/`) и резервного архива `uav-student-supplementary-backup.zip` в репозитории нет (`archive/*.zip` исключён в `.gitignore`).
 
-Полные тексты правил и история изменений по-прежнему в **`PROJECT-DIRECTIVES.md`** в корне.
+Полные тексты правил первого этапа и история изменений — в **`PROJECT-DIRECTIVES.md`** в корне; при расхождении с `docs/` действует `docs/` (см. `CONTRIBUTING.md`).

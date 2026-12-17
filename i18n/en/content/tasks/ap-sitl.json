@@ -75,6 +75,32 @@
       "tol": 0.0001,
       "abs": 0.5,
       "solution": "`SITL_State.h`: SERIAL0 is `tcp:0:wait` (base + 0), SERIAL1 is `tcp:2` (base + 2), SERIAL2 is `tcp:3` (base + 3). Base = 5760 + 10·instance (`SITL_cmdline.cpp`)."
+    },
+    {
+      "id": "fs-bench-margin",
+      "title": "Extra distance before the RC failsafe",
+      "statement": "In SITL (Copter 4.7) the radio failsafe came **{s} s** after `SIM_RC_FAIL = 1`. On the props-off bench the median from switching the transmitter off to \"Radio Failsafe\" was **{b} s**. In flight the link is lost and the vehicle keeps cruising at **{v} m/s** until the failsafe. How many metres farther does it fly before the failsafe action starts than the SITL number predicts?",
+      "params": {
+        "s": [
+          1.0,
+          1.1
+        ],
+        "b": {
+          "min": 1.15,
+          "max": 1.6,
+          "step": 0.05
+        },
+        "v": {
+          "min": 5,
+          "max": 20,
+          "step": 1
+        }
+      },
+      "answer": "v*(b-s)",
+      "unit": "m",
+      "tol": 0.03,
+      "abs": 0.05,
+      "solution": "SITL has no receiver: its time is `RC_FS_TIMEOUT` only. The bench time adds the receiver's own detection delay and the path to the GCS screen. Extra distance = v·(b − s). It is an upper estimate, because the GCS part of the delay does not exist in flight; use the bench number, not the SITL one, when you size a margin to a geofence or to people. A difference above 0.5 s needs a named cause before you accept it (step 6)."
     }
   ]
 }
