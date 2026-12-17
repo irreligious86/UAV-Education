@@ -1,0 +1,65 @@
+{
+  "@about": "Central table of the firmware versions the course targets. A lesson's `firmware:` front matter names the line it was checked against; scripts/firmware_versions.py compares it with this table, the module page shows one badge per firmware, the validator warns about lessons pinned to an older line, and pages/firmware.html lists everything. Change a line here only by a recorded decision (the `source` of each row).",
+  "targets": [
+    {
+      "id": "ardupilot",
+      "name": "ArduPilot",
+      "aliases": ["ArduPilot", "ArduCopter", "ArduPlane", "ArduRover", "ArduSub"],
+      "line": "4.7",
+      "release": "4.7.3",
+      "previous": "4.6",
+      "decided": "2026-11-27",
+      "source": "docs/COURSE-PLAN-STAGE6.md, rule 5"
+    },
+    {
+      "id": "px4",
+      "name": "PX4",
+      "aliases": ["PX4"],
+      "line": "1.18",
+      "release": "1.18.0",
+      "previous": "1.17",
+      "decided": "2026-11-27",
+      "source": "docs/COURSE-PLAN-STAGE6.md, rule 5"
+    },
+    {
+      "id": "betaflight",
+      "name": "Betaflight",
+      "aliases": ["Betaflight"],
+      "line": "2025.12",
+      "release": "2025.12.5",
+      "previous": "4.5",
+      "decided": "2026-11-17",
+      "source": "docs/COURSE-PLAN-STAGE6.md, rule 5"
+    },
+    {
+      "id": "inav",
+      "name": "INAV",
+      "aliases": ["INAV"],
+      "line": "9.1",
+      "release": "9.1.0",
+      "previous": "",
+      "decided": "2026-11-17",
+      "source": "docs/COURSE-PLAN-STAGE6.md, rule 5"
+    },
+    {
+      "id": "expresslrs",
+      "name": "ExpressLRS",
+      "aliases": ["ExpressLRS", "ELRS"],
+      "line": "4.1",
+      "release": "4.1.0",
+      "previous": "3",
+      "decided": "2026-11-17",
+      "source": "docs/COURSE-PLAN-STAGE6.md, rule 5"
+    },
+    {
+      "id": "edgetx",
+      "name": "EdgeTX",
+      "aliases": ["EdgeTX"],
+      "line": "2.12",
+      "release": "2.12.5",
+      "previous": "",
+      "decided": "2026-11-24",
+      "source": "docs/COURSE-PLAN-TUNING.md, rules for every wave"
+    }
+  ]
+}
