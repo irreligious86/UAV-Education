@@ -378,10 +378,10 @@ Items 1–4 are the computer path; item 5 applies only if you have a radio and a
 
 ## diagnostics
 - **Symptom:** `bf.lua` stays on `Waiting for API version`.
-  Possible cause: RSSI is there (the receiver sends its own link statistics) but MSP gets no answer: `feature TELEMETRY` is off on the flight controller; the module baud rate is not the one the README asks for (400K).
+  Possible cause: RSSI is there (the receiver sends its own link statistics) but MSP gets no answer: `feature TELEMETRY` is off on the flight controller; the telemetry wire between the receiver and the flight controller is missing; the module baud rate is not the one the README asks for (400K).
   What to do: `feature TELEMETRY` and `save` in the Betaflight CLI; set 400K in the module settings and try again.
 - **Symptom:** `bf.lua` shows `Waiting for connection` and a blinking `No Telemetry`.
-  Possible cause: no link, or the link carries no telemetry: the receiver is not bound, the radio module is off, the ELRS telemetry ratio is `Off` (the module then gets no downlink and EdgeTX resets RSSI), the telemetry wire from the receiver to the flight controller is missing.
+  Possible cause: no link, or the link carries no telemetry: the receiver is not bound, the radio module is off, the ELRS telemetry ratio is `Off` (the module then gets no downlink and EdgeTX resets RSSI).
   What to do: check `C` in the ExpressLRS Lua header; set a telemetry ratio other than `Off`, 1:8 or faster while tuning; check that the radio's telemetry screen shows `1RSS` and `RQly`; then the flight-controller side.
 - **Symptom:** after `save page` on the Battery or Failsafe page the link drops for a few seconds.
   Possible cause: these pages send `MSP_REBOOT` after the write: the flight controller restarts, as designed.
