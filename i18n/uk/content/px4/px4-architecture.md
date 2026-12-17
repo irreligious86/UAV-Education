@@ -3,7 +3,7 @@ id: px4-architecture
 title: "Архітектура PX4: модулі та uORB"
 level: L3
 readingTime: 25 хв
-firmware: PX4 1.18 (параметри звірено з v1.18.0; модулі та uORB — за вихідним кодом v1.17.0)
+firmware: PX4 1.18 (параметри, модулі та uORB звірено з v1.18.0)
 status: published
 added: 2026-11-08
 tags:
@@ -15,11 +15,11 @@ related:
 next:
   - px4-control
 source: i18n/en/content/px4/px4-architecture.md
-source_hash: c1cd0f8c30e3
+source_hash: 92795e162961
 ---
 
 ## summary
-PX4 — не одна програма, а набір незалежних модулів, які обмінюються повідомленнями через шину uORB за схемою publish/subscribe. Це пояснює майже все в PX4: чому модуль можна перезапустити в польоті, чому ROS 2 бачить нутрощі автопілота напряму, як влаштовано шлях від датчика до мотора. Модуль розбирає flight stack і middleware, повідомлення `.msg`, частоти оновлення та інструменти для підглядання всередину системи, що працює.
+PX4 — не одна програма, а набір незалежних модулів, які обмінюються повідомленнями через шину uORB за схемою publish/subscribe. Це пояснює майже все в PX4: чому модуль можна зупинити й перезапустити на працюючій системі (на землі, без арму), чому ROS 2 бачить нутрощі автопілота напряму, як влаштовано шлях від датчика до мотора. Модуль розбирає flight stack і middleware, повідомлення `.msg`, частоти оновлення та інструменти для підглядання всередину системи, що працює.
 
 ## theory
 ### Два шари
@@ -147,7 +147,7 @@ pxh> listener sensor_combined -n 1
 - PX4 Architectural Overview | https://docs.px4.io/v1.18/en/concept/architecture.html | primary | A
 - PX4 uORB Messaging | https://docs.px4.io/v1.18/en/middleware/uorb.html | primary | A
 - PX4 Control Allocation | https://docs.px4.io/v1.18/en/concept/control_allocation.html | primary | A
-- PX4-Autopilot msg definitions (GitHub) | https://github.com/PX4/PX4-Autopilot/tree/v1.17.0/msg | primary | A
+- PX4-Autopilot msg definitions (GitHub) | https://github.com/PX4/PX4-Autopilot/tree/v1.18.0/msg | primary | A
 
 ## checklist
 - Можу назвати ланцюжок модулів від IMU до моторів

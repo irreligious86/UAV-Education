@@ -18,7 +18,7 @@ related:
 next:
   - ros2-app-arch
 source: i18n/en/content/ros2/ros2-from-ros1.md
-source_hash: 01118151b237
+source_hash: 1dea707d090d
 ---
 
 ## summary
@@ -49,10 +49,10 @@ ROS 1 Noetic завершив підтримку 31 травня 2025 року, 
 | Humble (LTS) | 23.05.2022 | травень 2027 | 22.04 | підтримується, пів року до EOL |
 | Iron | 23.05.2023 | 04.12.2024 | 22.04 | EOL |
 | Jazzy (LTS) | 23.05.2024 | травень 2029 | 24.04 | підтримується |
-| Kilted | 23.05.2025 | грудень 2026 (у REP 2000 — листопад 2026) | 24.04 | доживає останні тижні |
+| Kilted | 23.05.2025 | 30.11.2026 | 24.04 | доживає останні дні (EOL 30.11.2026) |
 | Lyrical (LTS) | 22.05.2026 | травень 2031 | 26.04 (24.04 — Tier 3, лише з вихідного коду) | підтримується, найсвіжіший LTS |
 
-Як вибрати ціль для перенесення дронового проєкту. Ціль задає не найновіший дистрибутив, а найбільш «вузька» залежність. AP_DDS в ArduPilot 4.7 офіційно підтримує лише Humble (`ros2-ardupilot`), документація PX4 (main) рекомендує Jazzy на Ubuntu 24.04, а документація релізів до v1.18 включно — Humble на 22.04 (`ros2-px4`), MAVROS 2.17.0 випущено для Humble, Jazzy, Kilted і Lyrical (rosdistro, листопад 2026). Звідси правило курсу: ArduPilot через AP_DDS — Humble, але з планом переїзду до травня 2027; PX4 або MAVROS — Jazzy; Lyrical — для нового проєкту, якщо всі потрібні пакети вже випущено під нього (перевіряється в `distribution.yaml` rosdistro). Kilted як ціль перенесення не беруть: його підтримка закінчується в грудні 2026.
+Як вибрати ціль для перенесення дронового проєкту. Ціль задає не найновіший дистрибутив, а найбільш «вузька» залежність. AP_DDS в ArduPilot 4.7 офіційно підтримує лише Humble (`ros2-ardupilot`), документація PX4 (main) рекомендує Jazzy на Ubuntu 24.04, а документація релізів до v1.18 включно — Humble на 22.04 (`ros2-px4`), MAVROS 2.18.0 (12.12.2026) випущено для Humble, Jazzy і Lyrical, а в Kilted лишився 2.17.0 (rosdistro, грудень 2026). Звідси правило курсу: ArduPilot через AP_DDS — Humble, але з планом переїзду до травня 2027; PX4 або MAVROS — Jazzy; Lyrical — для нового проєкту, якщо всі потрібні пакети вже випущено під нього (перевіряється в `distribution.yaml` rosdistro). Kilted як ціль перенесення не беруть: його підтримка закінчилася 30.11.2026.
 
 {{diagram:ros2-distro-timeline|Вікна підтримки за роками: у листопаді 2026 живі Humble (до травня 2027), Jazzy, Lyrical і Kilted, що відходить; Noetic і міст до нього вже за межею.}}
 
@@ -377,7 +377,7 @@ OK  transient_local publisher -> default subscriber (no old samples)
 - ROS 2 Documentation (Lyrical) — Migrating launch files from ROS 1 | https://github.com/ros2/ros2_documentation/blob/lyrical/source/Migration-and-Upgrades/Migrating-from-ROS1/Migrating-Launch-Files.rst | primary | A
 - ROS 2 Documentation — About Quality of Service settings (сумісність політик) | https://github.com/ros2/ros2_documentation/blob/rolling/source/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.rst | primary | A
 - ros2/rmw — qos_profiles.h (профілі default і sensor data) | https://github.com/ros2/rmw/blob/jazzy/rmw/include/rmw/qos_profiles.h | primary | A
-- rosdistro — distribution.yaml (mavros 2.17.0, ros1_bridge без релізу в Humble/Jazzy/Kilted/Lyrical) | https://github.com/ros/rosdistro/blob/master/jazzy/distribution.yaml | primary | A
+- rosdistro — distribution.yaml (mavros 2.18.0 у Humble/Jazzy/Lyrical, 2.17.0 у Kilted; ros1_bridge без релізу в Humble/Jazzy/Kilted/Lyrical) | https://github.com/ros/rosdistro/blob/master/jazzy/distribution.yaml | primary | A
 
 ## checklist
 - Знаю відповідності понять ROS 1 → ROS 2 і що змінюється по суті
