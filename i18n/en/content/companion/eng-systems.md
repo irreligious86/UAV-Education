@@ -199,7 +199,7 @@ Request → impact assessment on the requirements/FMEA → change in a branch �
 > - **Expected result:** requirements with an ID, a number, an I/A/D/T method and a test; a traceability matrix; an FMEA with the recomputed RPN of the top three risks; a fault tree with its minimal cut sets sorted by order; the script output; README, CHANGELOG and the questions from a reading a week later
 > - **Pass criteria:** ≥ 5 safety requirements; on the built-in data, `holes: 4`, exit code 1, FMEA 216 → 168 → 162 → 72 → 60, block 4 gives 120 values and 24 triples, and block 5 gives the order-one cut sets `CC-1`, `F-11`, `F-15` (and `F-14` without the backup 5 V) with an exact P(TOP) of 1.3306e-03 and 2.3283e-03; on your tables, `holes: 0` and code 0; the full list is in the self-check at the end
 > - **Typical errors:** a requirement without a number, so the test is “by feel”; the script gives `holes: 3` because test `T-40` with an empty result was counted as passed; a serious failure “lost” at the bottom of the FMEA because of sorting by RPN only, without the S ≥ 9 rule; two BECs under an AND gate with no common-cause event above it, so a shared connector never shows as an order-one cut set
-> - **Safety:** no hardware, so no physical risk; the example field test `T-12` only after the bench stage with props off, at 20 m with an observer, nobody within 15 m (30 m for 7″ and larger); take control if RTL has not started in 2 s
+> - **Safety:** no hardware, so no physical risk; the example field test `T-12` only after the bench stage with props off, at 20 m altitude, with an observer; nobody within 15 m (30 m for 7″ and larger and for an X8); take control if RTL has not started in 2 s
 
 ### Step 1. Requirements
 20–40 requirements for your own vehicle in this structure; ≥ 5 safety requirements from the FMEA (the EARS "IF … THEN" pattern); each with a verification method (the letter I/A/D/T) and without the words from rule R7.
@@ -423,7 +423,7 @@ Assemble the package (items 1–9), put it aside for a week, then go through it 
 
 ### Worked example: requirement, test, traceability
 - **Requirement:** `R-SAF-01` says that when the RC signal is lost for more than 1 s, the vehicle performs RTL; it is verified by test. Source: FMEA row `F-07` "RC link loss".
-- **Test:** `T-12` is a SITL test that switches off the RC input in LOITER 50 m from home; the expected result is RTL mode within 1.5 s and landing within 3 m of home. Stage 2 is a field test after the bench stage with the props off: at 20 m altitude with an observer, nobody within 15 m (30 m for 7″ and larger) of the flight path, RTL first from a switch (`RCx_OPTION = 4` on a free channel, assigned and checked on the bench as in `ap-safety-fs`), then the transmitter off. Abort: switch the transmitter on and take control if RTL has not started within 2 s.
+- **Test:** `T-12` is a SITL test that switches off the RC input in LOITER 50 m from home; the expected result is RTL mode within 1.5 s and landing within 3 m of home. Stage 2 is a field test after the bench stage with the props off: at 20 m altitude with an observer, nobody within 15 m (30 m for 7″ and larger and for an X8) of the flight path, RTL first from a switch (`RCx_OPTION = 4` on a free channel, assigned and checked on the bench as in `ap-safety-fs`), then the transmitter off. Abort: switch the transmitter on and take control if RTL has not started within 2 s.
 - **Traceability** (a fragment of the matrix):
 
 | Requirement | Source | Test | Result |
