@@ -29,6 +29,8 @@ related:
   - ctl-signals
 next:
   - el-bench-power
+source: i18n/en/content/electronics/el-measure.md
+source_hash: fe70cec33d6b
 ---
 
 ## summary

@@ -25,6 +25,8 @@ related:
   - eng-method-101
 next:
   - el-emi
+source: i18n/en/content/electronics/el-bench-power.md
+source_hash: 32013e7688d0
 ---
 
 ## summary

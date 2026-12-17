@@ -23,7 +23,7 @@ related:
 next:
   - el-measure
 source: i18n/en/content/electronics/el-power-design.md
-source_hash: 522a16101ed5
+source_hash: b50109b94632
 ---
 
 ## summary
