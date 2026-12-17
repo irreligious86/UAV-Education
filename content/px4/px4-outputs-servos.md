@@ -111,7 +111,7 @@ source_hash: fdc568b21308
 | Camera Trigger / Capture, PPS, RPM | нет | да |
 | `CENTn` (с 1.17) | с 1.18 | да |
 | Задержка | выше: значение идёт FMU → IO по UART | ниже |
-| Если FMU завис при арме | через 0.5 с IO сам выдаёт `FAILn` (при `CBRK_FLIGHTTERM` = 0) | подстраховки нет: выходами управляет сам FMU |
+| Если FMU завис при арме | через 0.5 с IO сам выдаёт `FAILn` (при `CBRK_FLIGHTTERM` = 0; умолчание 121212 это отключает) | подстраховки нет: выходами управляет сам FMU |
 
 Куда подключать ESC на Pixhawk с двумя рядами выходов: DShot — только в AUX (на корпусе Pixhawk 6X это «FMU PWM OUT», MAIN — «I/O PWM OUT»), PWM-ESC можно и в MAIN, но документация советует AUX из-за меньшей задержки. Сервы самолёта часто держат на MAIN: там их не задевает раскладка DShot, но `CENTn` там появился только в 1.18.
 
@@ -188,7 +188,7 @@ source_hash: fdc568b21308
 | Шасси | Landing Gear | тумблер `RC_MAP_GEAR_SW`, автоматика взлёта и посадки | убрано = `MAX`, выпущено = `MIN` |
 | Парашют | Parachute | flight termination | `MIN` в полёте, `MAX` при termination |
 
-Логический выход «включить/выключить» получается из PWM: `MIN` и `MAX` — два положения, ключ или реле с PWM-входом стоит снаружи. Peripheral-выходы в миссии — пункт «Set actuator» в QGC; PX4 не ждёт срабатывания и сразу идёт к следующей точке. Два ограничения: без арма и без prearm команда запоминается, но выход остаётся в `DIS`; модуль захвата `payload_deliverer` собран не во все прошивки — в 1.17.0 он есть в сборках fmu-v5x, ARK FMUv6X и SITL, а в px4/fmu-v6x и fmu-v6c его нет (включается своей сборкой через `boardconfig`).
+Логический выход «включить/выключить» получается из PWM: `MIN` и `MAX` — два положения, ключ или реле с PWM-входом стоит снаружи. Peripheral-выходы в миссии — пункт «Set actuator» в QGC; PX4 не ждёт срабатывания и сразу идёт к следующей точке. Два ограничения: без арма и без prearm команда запоминается, но выход остаётся в `DIS`; модуль захвата `payload_deliverer` собран не во все прошивки — в 1.17.0 и 1.18.0 он есть в сборках fmu-v5x, ARK FMUv6X и SITL, а в px4/fmu-v6x и fmu-v6c его нет (включается своей сборкой через `boardconfig`).
 
 ### Проверка без арма: `actuator_test`
 Синтаксис из исходника команды:
@@ -209,7 +209,7 @@ source_hash: fdc568b21308
 > **Паспорт лабораторной**
 > - **Цель:** разложить моторы, сервы и триггер по группам таймеров fmu-v6x, рассчитать импульсы сервы, вывести знаки `CA_SV_CSn_TRQ_*` и раскодировать маску `REV`
 > - **Оборудование и ПО:** бумага или редактор и калькулятор; для железа — Pixhawk 6X, сервы от отдельного BEC, ESC DShot, QGC (Actuators)
-> - **Исходные данные:** `boards/px4/fmu-v6x/src/timer_config.cpp` (v1.17.0); airframe-файлы `3000_generic_wing`, `2100_standard_plane`, `13100_generic_vtol_tiltrotor`; фрагменты параметров и данные сервы в тексте лабораторной
+> - **Исходные данные:** `boards/px4/fmu-v6x/src/timer_config.cpp` (v1.18.0); airframe-файлы `3000_generic_wing`, `2100_standard_plane`, `13100_generic_vtol_tiltrotor`; фрагменты параметров и данные сервы в тексте лабораторной
 > - **Шаги:** 1–4 — бумага (план выходов, импульс сервы, знаки `CA_SV_CSn_TRQ_*`, маска `REV` и три ошибки); переход на железо: пункты 1–5 — стол без пропов
 > - **Ожидаемый результат:** таблица групп и план выходов; четыре конфликта «неправильного» плана; импульсы сервы для всех случаев; таблица десяти знаков; выходы маски 48 и маска для выходов 2, 3 и 5
 > - **Критерии зачёта:** три группы FMU 4 + 2 + 2 и CAP1, DShot у двух; импульсы ±1 мкс; знаки десяти коэффициентов совпали с airframe-файлами; маска — выходы 5 и 6, обратная задача — 22; три ошибки с правилами; на стенде протокол из плана на каждом выходе, поверхности отклоняются по правилу, серва не упирается, без арма — нейтраль `DIS`; полностью — в «Самопроверке» в конце
@@ -219,7 +219,7 @@ source_hash: fdc568b21308
 Упражнение без железа и симулятора. Нужны бумага или редактор и калькулятор; все ответы выводятся из таблиц теории и сверяются с эталоном в конце.
 
 ### Шаг 1. План выходов по `timer_config.cpp`
-Плата — px4/fmu-v6x (Pixhawk 6X). Строки 59–77 файла `boards/px4/fmu-v6x/src/timer_config.cpp` (v1.17.0; в v1.18.0 файл не изменился):
+Плата — px4/fmu-v6x (Pixhawk 6X). Строки 59–77 файла `boards/px4/fmu-v6x/src/timer_config.cpp` (v1.18.0; с v1.17.0 не менялся):
 ```
 constexpr io_timers_t io_timers[MAX_IO_TIMERS] = {
 	initIOTimer(Timer::Timer5, DMA{DMA::Index1}),
@@ -276,7 +276,7 @@ PWM_AUX_FUNC8  203
 ### Шаг 3. Знаки `CA_SV_CSn_TRQ_*`
 Выведи знак каждого коэффициента из правила «положительная команда — задняя кромка вверх (вертикальная поверхность — вправо)» и осей FRD. Рассуждение для левого элерона: кромка вверх → подъёмная сила левого крыла падает → левое крыло идёт вниз → это крен влево, отрицательный → `TRQ_R` < 0. Заполни таблицу для: левого и правого элевона (крен и тангаж), руля высоты, руля направления, левой и правой половины V-хвоста (тангаж и рыскание). Модуль — 1/N.
 
-Потом сверь с airframe-файлами PX4 (каталог `ROMFS/px4fmu_common/init.d/airframes/`, v1.17.0). `3000_generic_wing`, строки 17–23:
+Потом сверь с airframe-файлами PX4 (каталог `ROMFS/px4fmu_common/init.d/airframes/`, v1.18.0). `3000_generic_wing`, строки 15–21:
 ```
 param set-default CA_SV_CS_COUNT 2
 param set-default CA_SV_CS0_TYPE 5
@@ -286,7 +286,7 @@ param set-default CA_SV_CS1_TYPE 6
 param set-default CA_SV_CS1_TRQ_P 0.5
 param set-default CA_SV_CS1_TRQ_R 0.5
 ```
-`2100_standard_plane`, строки 16–24:
+`2100_standard_plane`, строки 15–23:
 ```
 param set-default CA_SV_CS_COUNT 4
 param set-default CA_SV_CS0_TYPE 1
@@ -419,7 +419,7 @@ PWM_AUX_FAIL5      -1
 - PX4-Autopilot v1.18.0: src/lib/mixer_module/mixer_module.cpp | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/lib/mixer_module/mixer_module.cpp | primary | A
 - PX4-Autopilot v1.18.0: src/drivers/pwm_out/PWMOut.cpp | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/drivers/pwm_out/PWMOut.cpp | primary | A
 - PX4-Autopilot v1.18.0: boards/px4/fmu-v6x/src/timer_config.cpp | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/boards/px4/fmu-v6x/src/timer_config.cpp | primary | A
-- PX4-Autopilot v1.17.0: src/modules/control_allocator/module.yaml | https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/control_allocator/module.yaml | primary | A
+- PX4-Autopilot v1.18.0: src/modules/control_allocator/module.yaml | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/control_allocator/module.yaml | primary | A
 
 ## notes
-Документация 1.17 местами отстаёт от кода: страница Actuators пишет, что список функций «верен для v1.15» (нет IC Engine и RPM Input) и перечисляет 12 типов поверхностей из 18, а пометка «не использовать `CA_SV_CSn_TRIM` для PWM-серв» есть в `module.yaml` аллокатора, но не в справочнике параметров. При расхождении прав исходник тега v1.17.0.
+Документация 1.17 местами отстаёт от кода: страница Actuators пишет, что список функций «верен для v1.15» (нет IC Engine и RPM Input) и перечисляет 12 типов поверхностей из 18, а пометка «не использовать `CA_SV_CSn_TRIM` для PWM-серв» есть в `module.yaml` аллокатора, но не в справочнике параметров. При расхождении прав исходник тега v1.18.0.

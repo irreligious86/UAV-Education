@@ -207,7 +207,7 @@ Executor решает, какой готовый колбэк и в каком �
 > **Паспорт лабораторной**
 > - **Цель:** собрать приложение из четырёх узлов с watchdog, проверить QoS и executor моделями без ROS, отработать отказы восприятия и моста в SITL и настроить автозапуск
 > - **Оборудование и ПО:** Python 3 и pytest; ROS 2 Jazzy и SITL (`examples/ros2-docker`), systemd или compose; для железа — companion с автопилотом, `stress-ng`, `tegrastats`, `htop`
-> - **Исходные данные:** `test/test_watchdog.py` и `watchdog.py` в `examples/ros2-docker/ws/src/uav_ros2_labs`; профили QoS мостов PX4 1.17/1.18 и ArduPilot 4.7.2 в скрипте QoS-матрицы
+> - **Исходные данные:** `test/test_watchdog.py` и `watchdog.py` в `examples/ros2-docker/ws/src/uav_ros2_labs`; профили QoS мостов PX4 1.17/1.18 и ArduPilot 4.7.3 в скрипте QoS-матрицы
 > - **Шаги:** 1–3 — Python без ROS (тесты watchdog, QoS-матрица, модель executor), 4–6 — SITL (скелет из четырёх узлов, отказы, автозапуск); переход на железо — стол без пропов, затем привязной полёт
 > - **Ожидаемый результат:** объяснение `test_hysteresis_on_flapping_input`; QoS-матрица своего графа; вывод модели executor; логи обоих отказов в SITL; все четыре узла в `ros2 node list` после перезагрузки
 > - **Критерии зачёта:** пример QoS — ровно четыре NO, свой граф — ни одного; модель — разрыв 402 / 402 / 50 мс, 115 / 115 / 0 пропущенных тиков, 45 кадров; на железе уставки под нагрузкой не ниже 18 Гц; полностью — в «Самопроверке» в конце
@@ -224,7 +224,7 @@ python -m pytest -q test/test_watchdog.py
 Результат в песочнице (Python 3.13): `5 passed in 0.01s`. Разбери `test_hysteresis_on_flapping_input`. Вход `targets` пропал на 1 с, вернулся на 0.5 с — уровень всё ещё DEGRADED; ещё 0.6 с — OK. Объясни, почему.
 
 ### Шаг 2. QoS-матрица своего графа без ROS
-Прежде чем запускать узлы, проверь, соединятся ли они. Скрипт ниже реализует правила RxO из документации ROS 2 (reliability, durability, deadline, liveliness, lease duration). Профили мостов взяты из исходников: PX4 1.17/1.18 `uxrce_dds_client/utilities.hpp`, ArduPilot 4.7.2 `AP_DDS_Topic_Table.h`. Добавь в `cases` все топики своего приложения с профилями, которые ты собираешься задать.
+Прежде чем запускать узлы, проверь, соединятся ли они. Скрипт ниже реализует правила RxO из документации ROS 2 (reliability, durability, deadline, liveliness, lease duration). Профили мостов взяты из исходников: PX4 1.17/1.18 `uxrce_dds_client/utilities.hpp`, ArduPilot 4.7.3 `AP_DDS_Topic_Table.h`. Добавь в `cases` все топики своего приложения с профилями, которые ты собираешься задать.
 
 ```python
 """Request-vs-offered QoS check (rules: ROS 2 docs, 'QoS compatibilities'). No ROS needed."""
@@ -400,7 +400,7 @@ MultiThreaded(2), inference in own ME group   max gap  50 ms  p99 late   0 ms  s
 - rmw — qos_profiles.h (профили sensor_data, default, parameters) | https://github.com/ros2/rmw/blob/jazzy/rmw/include/rmw/qos_profiles.h | primary | A
 - rosbag2 — ros2bag record verb (флаги -d, -b, --max-bag-files) | https://github.com/ros2/rosbag2/blob/rolling/ros2bag/ros2bag/verb/record.py | primary | A
 - PX4 v1.18 — uxrce_dds_client utilities.hpp (QoS писателей и читателей) | https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/uxrce_dds_client/utilities.hpp | primary | A
-- ArduPilot 4.7.2 — AP_DDS_Topic_Table.h (QoS топиков /ap/*) | https://github.com/ArduPilot/ardupilot/blob/Copter-4.7.2/libraries/AP_DDS/AP_DDS_Topic_Table.h | primary | A
+- ArduPilot 4.7.3 — AP_DDS_Topic_Table.h (QoS топиков /ap/*) | https://github.com/ArduPilot/ardupilot/blob/Copter-4.7.3/libraries/AP_DDS/AP_DDS_Topic_Table.h | primary | A
 - ros2_tracing | https://github.com/ros2/ros2_tracing | primary | A
 - Nav2 — lifecycle manager | https://api.nav2.org/nav2-jazzy/html/md_nav2_lifecycle_manager_README.html | primary | A
 

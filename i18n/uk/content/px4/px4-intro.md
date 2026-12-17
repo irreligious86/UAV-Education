@@ -168,7 +168,7 @@ QGroundControl: прошивка, вибір airframe, калібрування,
 | Return мультиротора і VTOL у зависанні: завжди зупинка і зниження до `RTL_DESCEND_ALT` | при `RTL_LAND_DELAY` = 0 посадка починається прямо з висоти повернення | зупинка на `RTL_DESCEND_ALT` з очікуванням — лише за ненульової затримки | 1.16 |
 | `COM_OBS_AVOID`, повідомлення `TRAJECTORY_REPRESENTATION_*` | вилучено | інтерфейс зовнішнього планувальника обходу прибрано; Collision Prevention (`CP_*`) залишився | 1.16 |
 | файл параметрів вибирає `rcS`: `/fs/mtd_params`, якщо є, інакше SD | шлях задає збірка плати (`CONFIG_BOARD_PARAM_FILE`, типово `/fs/mtd_params`) | на частині плат параметри на SD або у flash (`px4-console-params`) | 1.16 |
-| — | `SYS_PARAM_VER` | розбіжність із `PARAM_DEFAULTS_VER` airframe під час завантаження ставить `SYS_AUTOCONFIG` = 1: параметри скидаються до типових значень (крім `SYS_AUTOSTART`, калібрувань, `RC*`), плата перезавантажується | 1.16 |
+| — | `SYS_PARAM_VER` | розбіжність із `PARAM_DEFAULTS_VER` airframe під час завантаження ставить `SYS_AUTOCONFIG` = 1: параметри скидаються до типових значень (крім `SYS_AUTOSTART` і калібрувань `CAL_*`; у v1.18.0 `RC*` теж скидаються, див. рядок Airframe), плата перезавантажується | 1.16 |
 | `SDLOG_MODE` = −1 (вимкнено) | `SDLOG_BACKEND` = 0 | новий параметр: біт 0 — SD, біт 1 — MAVLink, типово 3 | 1.17 |
 | `msg/VehicleCommand.msg` | `msg/versioned/VehicleCommand.msg` | версіоновані повідомлення перенесено в `msg/versioned/` | 1.16 |
 | `/fmu/out/vehicle_status` | `/fmu/out/vehicle_status_v1` | суфікс `_vN` у топіків із версією повідомлення > 0 | 1.16 |
@@ -247,7 +247,7 @@ PX4 v1.18.0 (тег від 23 листопада 2026, коміт 935addf) — �
 
 ### Крок 1. SITL і QGC
 ```
-git clone https://github.com/PX4/PX4-Autopilot.git --recursive
+git clone --branch v1.18.0 --recursive https://github.com/PX4/PX4-Autopilot.git
 cd PX4-Autopilot
 bash ./Tools/setup/ubuntu.sh
 make px4_sitl gz_x500

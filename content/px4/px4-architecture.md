@@ -3,7 +3,7 @@ id: px4-architecture
 title: "Архитектура PX4: модули и uORB"
 level: L3
 readingTime: 25 мин
-firmware: PX4 1.18 (параметры сверены с v1.18.0; модули и uORB — по исходникам v1.17.0)
+firmware: PX4 1.18 (параметры, модули и uORB сверены с v1.18.0)
 status: published
 added: 2026-11-08
 tags:
@@ -19,7 +19,7 @@ source_hash: c1cd0f8c30e3
 ---
 
 ## summary
-PX4 — не одна программа, а набор независимых модулей, которые обмениваются сообщениями через шину uORB по схеме publish/subscribe. Это объясняет почти всё в PX4: почему модуль можно перезапустить в полёте, почему ROS 2 видит внутренности автопилота напрямую, как устроен путь от датчика до мотора. Модуль разбирает flight stack и middleware, сообщения `.msg`, частоты обновления и инструменты для подглядывания внутрь работающей системы.
+PX4 — не одна программа, а набор независимых модулей, которые обмениваются сообщениями через шину uORB по схеме publish/subscribe. Это объясняет почти всё в PX4: почему модуль можно остановить и перезапустить на работающей системе (на земле, без арма), почему ROS 2 видит внутренности автопилота напрямую, как устроен путь от датчика до мотора. Модуль разбирает flight stack и middleware, сообщения `.msg`, частоты обновления и инструменты для подглядывания внутрь работающей системы.
 
 ## theory
 ### Два слоя
@@ -147,7 +147,7 @@ pxh> listener sensor_combined -n 1
 - PX4 Architectural Overview | https://docs.px4.io/v1.18/en/concept/architecture.html | primary | A
 - PX4 uORB Messaging | https://docs.px4.io/v1.18/en/middleware/uorb.html | primary | A
 - PX4 Control Allocation | https://docs.px4.io/v1.18/en/concept/control_allocation.html | primary | A
-- PX4-Autopilot msg definitions (GitHub) | https://github.com/PX4/PX4-Autopilot/tree/v1.17.0/msg | primary | A
+- PX4-Autopilot msg definitions (GitHub) | https://github.com/PX4/PX4-Autopilot/tree/v1.18.0/msg | primary | A
 
 ## checklist
 - Могу назвать цепочку модулей от IMU до моторов

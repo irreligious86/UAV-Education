@@ -1,4 +1,5 @@
 {
+  "source_hash": "0ebe109b8d96",
   "module": "ap-plane-tuning",
   "pass": 80,
   "questions": [
@@ -33,7 +34,7 @@
         "After the flight controller reboots"
       ],
       "answer": 2,
-      "explain": "P and D when an axis finishes, FF and I when you leave the mode."
+      "explain": "When an axis reports \"Finished\", all its gains (FF, P, I, D, IMAX, the filters, TCONST, RMAX) are written at once. Leaving the mode saves an axis only if its P and D limits have already been found; otherwise its gains from the start of the tune come back."
     },
     {
       "q": "What does RLL2SRV_TCONST set?",
