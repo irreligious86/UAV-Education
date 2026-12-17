@@ -57,6 +57,7 @@ rule of 16 Dec), so a scheduled step never merges or pushes a content branch to 
 |---|---|---|---|
 | 1 | Slots 68, 69, 72 from branch `el-bench-power-68-69-72` (d2c1099): rebase, restamp hashes the new way, CI, PR, independent review — **taken by its helper thread** | old rows 3–6 | D3c is on `main` |
 | 1a | `px4-logs` task bank in en/ru/uk (the logs block P9 left it out; reviewer's note on #24) — **on branch `px4-logs-task-bank`, its own thread** | review 16 Dec | the other two log lessons have one |
+| 1b | Bonus page **Online UAV tools** (`pages/online-tools.html`, en/ru/uk): official flashers, configurators, log viewers, calculators and simulators by task, each link checked on the project's own page — **on branch `online-tools-bonus`, its own thread**, PR through the reviewer | Alex, 17 Dec 17:59 UTC | his request |
 | 2 | Slots 73–74 from `slot-73-74-sitl-bench` (e33e8ad), same way, **its helper thread**; the SITL run waits for Alex's yes | audit §3.1 | same |
 | 3 | Slots 75–77 from `reliability-75-77` (56ad91f), same way, **its helper thread** | audit §3.1 | same |
 | 4 | Slots 78–81 from `nav-accuracy-78-81` (c73fcd2), same way, **its helper thread** | audit §3.1 | same |

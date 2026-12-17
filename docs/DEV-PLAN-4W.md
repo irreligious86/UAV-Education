@@ -86,6 +86,7 @@ without blocking the rest.
 | P8 | [ ] | *Alex*: **done 7 Dec** — SMTP key set (`set-smtp.sh`) and `signupOpen: true` in `assets/backend-config.js`. **Left:** sign-up, confirmation mail and password reset tested end to end on the live site. |
 | P9 | [x] | Logs across the four firmwares (Alex, 16 Dec): (a) `px4-logs` with `examples/px4-log-report`; (b) `inav-blackbox` with `examples/inav-blackbox-report`; (c) `diag-logs`, one order of log analysis for all four firmwares; each in ru/en/uk with a quiz, done 16 Dec; task banks for `inav-blackbox` and `diag-logs`, `px4-logs` has none yet (queued, found in the review of #24). Lab safety review of all three in stage 0 (16 Dec, PR #23). |
 | P10 | [x] | Short beginner ArduPilot articles from ardupilot.org (Alex, 16 Dec): `ap-quick-firmware`, `ap-quick-calib`, `ap-quick-prearm` in ru/en/uk with quizzes, merged 16 Dec (PRs #17 → #19 → #20); lab safety reviewed in stage 0. |
+| P11 | [~] branch `online-tools-bonus` | Bonus page **Online UAV tools** (Alex, 17 Dec): one hand-written reference page in en/ru/uk with the official online and desktop tools for UAV work, grouped by task (radio, control links, flight controllers, USB drivers, ESCs, video, logs, GNSS, ESP32, calculators, simulators, MAVLink, planning), each with its official link, what it does, where it runs and one caution. Linked from the reference index. |
 
 ### Effects on the slot tables
 
