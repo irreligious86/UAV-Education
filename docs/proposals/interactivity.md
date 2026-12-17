@@ -165,8 +165,7 @@ barrier; the full tools come after.
 **How it fits.** No log parsing in the browser: the Python graders in `examples/` already read logs, so a build
 script extracts short, downsampled windows into JSON (target under 50 KB per exercise so the precache stays small)
 and the page draws them with `plot.js`. Exercise text is translated with `source_hash`; the numbers are
-language-free. Results are practice only; they could later feed `setEvidence` for a lab criterion, but only if
-Alex wants that (question 2 below).
+language-free. Results feed `setEvidence` for the lab criteria the exercise checks (decided, section 5, answer 2).
 
 **Risks.** Provenance and licence of every log must be recorded; use only course-made SITL and bench logs or logs
 with clear permission. Downsampling can hide the very event the exercise asks about, so each window needs a check
@@ -258,6 +257,11 @@ reviewer pass, merge on Alex's word.
 1. ~~Should the new practice count toward the module score in `grading.js`?~~ **Decided (Alex, 17 December):
    practice only.** Review, drills, widget challenges, scenarios, ordering and log exercises never change the
    module score or the meaning of "earned"; `grading.js` stays as it is.
-2. May log exercises (idea 5) count as lab evidence through `setEvidence`, or stay separate from labs?
+2. ~~May log exercises (idea 5) count as lab evidence?~~ **Decided (Alex, 17 December): they count.** This is the
+   one exception to answer 1. A solved log exercise is recorded through `setEvidence` for the lab criteria it
+   actually checks (for example "hover throttle read from the log"), so it does move the module score through the
+   existing lab part. It never ticks a criterion it does not check (bench, field or safety steps), and the lab is
+   earned only when all its criteria are covered, as today. The evidence source is new (`src: "exercise"`, with the
+   exercise id), so the progress page can tell it apart from a typed record or a grader import.
 3. Review schedules stay in the browser and in the export file only, with no Supabase sync, in line with "no server
    work". Is that right, or should signed-in users get sync later?
