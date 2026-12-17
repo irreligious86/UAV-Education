@@ -190,23 +190,23 @@
 .legacy-page .tool-card__watch {
   padding: var(--gc-space-2) var(--gc-space-3); border-left: 2px solid var(--gc-signal-amber);
   border-radius: 0 var(--gc-radius-sm) var(--gc-radius-sm) 0;
-  background: color-mix(in srgb, var(--gc-signal-amber) 7%, transparent);
-  color: var(--gc-ink-muted); font-size: 13px; line-height: 1.45;
+  background: color-mix(in srgb, var(--gc-signal-amber) 4%, transparent);
+  color: var(--gc-ink); font-size: 13px; line-height: 1.45;
 }
 .legacy-page .tool-card__watch strong { color: var(--gc-ink); font-weight: 600; }
 .legacy-page .tool-card__link {
   margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: var(--gc-space-1);
   max-width: 100%; padding: 6px 12px; min-height: 36px; box-sizing: border-box;
   border: 1px solid color-mix(in srgb, var(--sec) 55%, var(--gc-line)); border-radius: var(--gc-radius-md);
-  background: color-mix(in srgb, var(--sec) 10%, transparent);
+  background: color-mix(in srgb, var(--sec) 6%, transparent);
   color: var(--gc-ink); font-weight: 600; font-size: 14px; text-decoration: none;
   transition: background-color .25s ease, border-color .25s ease;
 }
 .legacy-page .tool-card__link:hover, .legacy-page .tool-card__link:focus-visible {
-  background: color-mix(in srgb, var(--sec) 22%, transparent); border-color: var(--sec);
+  background: color-mix(in srgb, var(--sec) 14%, transparent); border-color: var(--sec);
 }
 .legacy-page .tool-card__link:focus-visible { outline: 2px solid var(--sec); outline-offset: 2px; }
-.legacy-page .tool-card__host { color: var(--gc-ink-muted); font-weight: 400; font-family: var(--gc-font-mono); font-size: 12px; overflow-wrap: anywhere; }
+.legacy-page .tool-card__host { color: var(--gc-ink); font-weight: 400; font-family: var(--gc-font-mono); font-size: 12px; overflow-wrap: anywhere; }
 @media (max-width: 480px) {
   .legacy-page .tool-card { padding: var(--gc-space-3); }
   .legacy-page .tool-card__link { align-self: stretch; justify-content: center; }
