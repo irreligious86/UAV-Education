@@ -1,0 +1,61 @@
+{
+  "module": "px4-logs",
+  "tasks": [
+    {
+      "id": "accel-vibe-metric",
+      "title": "How fast the PX4 vibration metric rises",
+      "statement": "PX4 updates `vehicle_imu_status.accel_vibration_metric` with every new IMU sample: m ← 0.99·m + 0.01·|a − a_prev|, where |a − a_prev| is the length of the difference between the current and the previous acceleration vector (m/s²). The metric was steady at **{m0} m/s²**. Then a propeller gets chipped, and from the next sample on |a − a_prev| stays at **{c} m/s²**. What is the metric after **{n}** such updates?",
+      "params": {
+        "m0": {
+          "min": 0.2,
+          "max": 1.0,
+          "step": 0.1
+        },
+        "c": {
+          "min": 2,
+          "max": 8,
+          "step": 0.5
+        },
+        "n": [
+          20,
+          50,
+          100,
+          200,
+          300
+        ]
+      },
+      "answer": "c+(m0-c)*0.99**n",
+      "unit": "m/s²",
+      "tol": 0.01,
+      "solution": "Each update closes 1 % of the gap to c: the gap is multiplied by 0.99 per update, so after n updates m = c + (m0 − c)·0.99ⁿ. After 100 updates about 37 % of the gap is still there (0.99¹⁰⁰ ≈ 0.366), so the metric is a slow, smoothed \"roughness\", not a peak-to-peak value: a short knock barely moves it. That is why it is compared with the start of the same flight, and clipping and the raw acceleration peak-to-peak are checked as well."
+    },
+    {
+      "id": "log-time-after-arming",
+      "title": "Time since boot, log start and arming",
+      "statement": "PX4 SITL with `SDLOG_MODE` = 1, so the log starts before arming. Every ULog timestamp is in microseconds since boot; the header holds the start time of the log, **{t0} µs**. Your `pyulog` script counts seconds from the start of the log as `(timestamp - start_timestamp) / 1e6`, and in it arming is at **{ta} s**. `ulog_messages` prints `WARNING: GPS jamming detected` with a time since boot of **{tm} s**. How many seconds after arming did the warning come?",
+      "params": {
+        "t0": [
+          5000000,
+          12500000,
+          20000000,
+          31250000
+        ],
+        "ta": {
+          "min": 2,
+          "max": 30,
+          "step": 0.5
+        },
+        "tm": {
+          "min": 70,
+          "max": 300,
+          "step": 0.5
+        }
+      },
+      "answer": "tm-t0/1e6-ta",
+      "unit": "s",
+      "tol": 0.001,
+      "abs": 0.05,
+      "solution": "Bring everything to one clock. The log starts t0/10⁶ s after boot, so the warning is at tm − t0/10⁶ s from the start of the log; arming is at ta s from the start, so the warning came tm − t0/10⁶ − ta s after arming. Copying the `ulog_messages` time into an analysis as flight time is the typical mistake: it is time since boot, here larger by t0/10⁶ + ta s."
+    }
+  ]
+}
