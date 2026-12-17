@@ -33,7 +33,7 @@
         "DShot"
       ],
       "answer": 2,
-      "explain": "The satellite signal is extremely weak; USB 3.0/HDMI/buck harmonics at 1.5 GHz swamp it."
+      "explain": "The satellite signal is extremely weak; broadband noise from USB 3.0, HDMI or a buck that reaches the GPS band swamps it."
     },
     {
       "q": "What does compassmot show in ArduPilot?",

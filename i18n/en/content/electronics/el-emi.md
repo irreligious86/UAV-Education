@@ -49,7 +49,7 @@ Satellite count and HDOP drop late. The first thing to react to interference is 
 
 ### Victims and their symptoms
 - **Compass**: heading changes with throttle; in ArduPilot `compassmot` shows the interference in %; in the log `MAG.MagX/Y/Z` correlate with `CTUN.ThO`. Above 30 % is the gray zone, above 60 % separation is mandatory.
-- **GPS**: the satellite count drops when the VTX/companion is switched on and HDOP rises, `GPS.NSats`, `GPS.HDop`. Typical culprits: USB 3.0 (harmonics at 1.5 GHz), cameras, HDMI, a buck near the GPS antenna.
+- **GPS**: the satellite count drops when the VTX/companion is switched on and HDOP rises, `GPS.NSats`, `GPS.HDop`. Typical culprits: USB 3.0 (broadband noise from the devices and cables: Intel documents it in the 2.4 GHz band, and Basler gives a lost GPS signal as an example), cameras, HDMI, a buck near the GPS antenna.
 - **Receiver**: LQ drops while RSSI is normal: a broadband noise source near the antenna (VTX, companion). Sometimes RSSI "rises" from the interference: the receiver sees the noise as signal.
 - **Gyro**: noise in the log at the buck switching frequency; rare, but it happens with poor layout.
 - **Video**: lines under throttle are conducted ripple; "snow" is radiation.
@@ -119,7 +119,7 @@ Self-check: the lab is done when the source has been found by measurement (compa
   - Possible cause: the magnetic field of the power wires at the compass.
   - What to do: compass on a mast, twist the wires, compassmot/external compass.
 - **Symptom:** satellites drop out when the companion/camera is switched on
-  - Possible cause: radiation from USB 3.0/HDMI/buck at 1.5 GHz.
+  - Possible cause: broadband radiation from USB 3.0/HDMI/a buck that reaches the GPS band.
   - What to do: shielding, ferrites, GPS on a mast, USB 2.0 cables where possible.
 - **Symptom:** LQ drops near the VTX
   - Possible cause: broadband VTX noise at the RX antenna.
@@ -134,6 +134,8 @@ Self-check: the lab is done when the source has been found by measurement (compa
 - ArduPilot — GPS: How it works, mounting and interference | https://ardupilot.org/copter/docs/common-positioning-landing-page.html | primary | A
 - ExpressLRS — Signal Health (LQ/RSSI meaning) | https://www.expresslrs.org/info/signal-health/ | primary | A
 - ArduPilot — CompassMot and COMPASS_MOTCT (parameter reference) | https://ardupilot.org/copter/docs/parameters.html | primary | A
+- Intel — USB 3.0 radio frequency interference impact on 2.4 GHz wireless devices (white paper) | https://www.intel.com/content/www/us/en/content-details/841692/usb-3-0-radio-frequency-interference-impact-on-2-4-ghz-wireless-devices-white-paper.html | primary | A
+- Basler — possible interference of USB 3.0 on 2.4 GHz wireless devices (GPS example, mitigation) | https://docs.baslerweb.com/knowledge/possible-interference-of-the-usb-30-radio-frequency-on-24-ghz-wireless-devices | secondary | B
 
 ## checklist
 - I know the three interference paths and their typical victims

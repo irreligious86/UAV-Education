@@ -51,7 +51,7 @@ source_hash: 30c69237df7e
 
 ### Жертви та їхні симптоми
 - **Компас**: курс змінюється з газом; в ArduPilot — `compassmot` показує % завади; у логу `MAG.MagX/Y/Z` корелюють із `CTUN.ThO`. Вище 30 % — сіра зона, вище 60 % рознесення обов'язкове.
-- **GPS**: кількість супутників падає з увімкненням VTX/companion, HDOP зростає, `GPS.NSats`, `GPS.HDop`. Типові винуватці: USB 3.0 (гармоніки в 1.5 ГГц), камери, HDMI, buck поруч з антеною GPS.
+- **GPS**: кількість супутників падає з увімкненням VTX/companion, HDOP зростає, `GPS.NSats`, `GPS.HDop`. Типові винуватці: USB 3.0 (широкосмуговий шум від пристроїв і кабелів: Intel описує його в діапазоні 2.4 ГГц, а Basler наводить зникнення сигналу GPS як приклад), камери, HDMI, buck поруч з антеною GPS.
 - **Приймач**: LQ падає, RSSI в нормі — джерело широкосмугового шуму поруч з антеною (VTX, companion). Іноді RSSI «зростає» від завади: приймач бачить шум як сигнал.
 - **Гіроскоп**: шум у логу на частоті комутації buck — рідко, але буває за поганого розведення.
 - **Відео**: смуги на газу — кондуктивні пульсації; «сніг» — випромінювання.
@@ -121,7 +121,7 @@ print(f"|B| at rest {b[cur < 2].mean():.0f} mGauss, slope {k:.2f} mGauss/A, "
   - Можлива причина: магнітне поле силових дротів на компасі.
   - Що зробити: компас на щоглу, скрутити дроти, compassmot/зовнішній компас.
 - **Симптом:** супутники зникають з увімкненням companion/камери
-  - Можлива причина: випромінювання USB 3.0/HDMI/buck на 1.5 ГГц.
+  - Можлива причина: широкосмугове випромінювання USB 3.0/HDMI/buck, що сягає діапазону GPS.
   - Що зробити: екран, ферити, GPS на щоглу, кабелі USB 2.0, де можливо.
 - **Симптом:** LQ падає поруч із VTX
   - Можлива причина: широкосмуговий шум VTX біля антени RX.
@@ -136,6 +136,8 @@ print(f"|B| at rest {b[cur < 2].mean():.0f} mGauss, slope {k:.2f} mGauss/A, "
 - ArduPilot — GPS: How it works, mounting and interference | https://ardupilot.org/copter/docs/common-positioning-landing-page.html | primary | A
 - ExpressLRS — Signal Health (LQ/RSSI meaning) | https://www.expresslrs.org/info/signal-health/ | primary | A
 - ArduPilot — CompassMot and COMPASS_MOTCT (parameter reference) | https://ardupilot.org/copter/docs/parameters.html | primary | A
+- Intel — USB 3.0 radio frequency interference impact on 2.4 GHz wireless devices (white paper) | https://www.intel.com/content/www/us/en/content-details/841692/usb-3-0-radio-frequency-interference-impact-on-2-4-ghz-wireless-devices-white-paper.html | primary | A
+- Basler — possible interference of USB 3.0 on 2.4 GHz wireless devices (приклад із GPS, заходи захисту) | https://docs.baslerweb.com/knowledge/possible-interference-of-the-usb-30-radio-frequency-on-24-ghz-wireless-devices | secondary | B
 
 ## checklist
 - Знаю три шляхи завад та їхні типові жертви
