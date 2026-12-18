@@ -15,6 +15,7 @@ related:
   - el-power-design
   - f-aero-props
   - ap-heavy
+  - eng-systems
 next:
   - rf-antennas
 ---
@@ -59,7 +60,7 @@ The drop across a 30 cm 12 AWG arm wire at 32 A: R = 0.0172 × 0.6 / 3.31 ≈ 3.
 ### Place in the system
 
 - **Receives:** T/W and the frame layout, which determine what is left after a motor failure (`f-physics`, `ctl-allocation`); the motor currents from the thrust table (`f-aero-props`); component failure rates (`ops-maintenance`).
-- **Provides:** a power layout with two batteries, fuses and dual BECs (`el-power-design`); the failure table to the failsafe setup (`ap-safety-fs`); motor failure scenarios to testing in the simulator (`ap-sitl`, `ap-lua`).
+- **Provides:** a power layout with two batteries, fuses and dual BECs (`el-power-design`); the failure table with its SPOF column to the failsafe setup (`ap-safety-fs`) and to the fault tree (`eng-systems`); motor failure scenarios to testing in the simulator (`ap-sitl`, `ap-lua`).
 - **If you get this wrong:** a hexa without T/W ≥ 2 margin on five motors → on a motor failure the mixer saturates, yaw is lost, the aircraft descends; in the log one `RCOU` channel sits at maximum (`ap-logs`). One power bus and one BEC → a connector failure cuts the log off without a disarm event (tree 6 in `diag-troubleshooting`).
 
 ## practice
@@ -67,14 +68,28 @@ The drop across a 30 cm 12 AWG arm wire at 32 A: R = 0.0172 × 0.6 / 3.31 ≈ 3.
 > - **Goal:** build a failure table for your vehicle, design a redundant power layout and show in SITL how a hexa or X8 and a quad survive a motor failure
 > - **Equipment and software:** ArduPilot SITL (`-f hexa`, `-f octa-quad`, `-f quad`), the voltage-drop widget from the Electricity 101 module; for the stand — your vehicle, clamped, without props
 > - **Input data:** your own wiring: motors, ESCs, battery, BEC, receiver, GPS, compass, IMU; the parameters `SIM_ENGINE_FAIL` (bit mask) and `SIM_ENGINE_MUL = 0` are in the text of step 3
-> - **Steps:** 1–2 — paper: failure table and power layout with drop calculation; 3 — SITL: motor failure on a hexa/X8 and on a quad; 4 — stand: disconnecting one ESC signal without props
-> - **Expected result:** a failure table with a remedy column; a power layout with currents, gauges and drops; the SITL motor failure in numbers: altitude loss, yaw rotation rate, `RCOU` outputs; a log for `check_lab_log.py`
-> - **Pass criteria:** every row has a remedy; drops calculated; hexa and X8 hold altitude (loss < 5 m), on `-f quad` the vehicle falls; log check — roll tracking p99 < 15°; in full in the self-check at the end
+> - **Steps:** 1–2 are paper (a failure table with a SPOF column and a power layout with drop calculation); 3 is SITL (motor failure on a hexa/X8 and on a quad); 4 is the stand (disconnecting one ESC signal without props)
+> - **Expected result:** a failure table with "SPOF?" and remedy columns; a power layout with currents, gauges and drops; the SITL motor failure in numbers: altitude loss, yaw rotation rate, `RCOU` outputs; a log for `check_lab_log.py`
+> - **Pass criteria:** every row has a SPOF mark and a remedy, and every shared part behind a redundant pair has its own row; drops calculated; hexa and X8 hold altitude (loss < 5 m), on `-f quad` the vehicle falls; the log check gives roll tracking p99 < 15°; in full in the self-check at the end
 > - **Typical errors:** failure not visible — `SIM_ENGINE_FAIL` holds the motor number instead of the mask (motor 3 is 4); the hexa loses altitude or spins — T/W on the remaining motors < 2, a conclusion about thrust margin, not a tuning error
-> - **Safety:** stand — frame clamped, props off, throttle at idle, signal off at a plug with an insulated tool; props only on the stand: ring or mesh, glasses, nobody in the prop plane, throttle ≤ hover, disarm switch, nobody within 15 m (30 m for 7″+) except the operator behind a shield; disarm if the frame or a clamp moves, a prop touches anything or a motor sounds different
+> - **Safety:** stand — frame clamped, props off, throttle at idle, signal off at a plug with an insulated tool; props only on the stand: ring or mesh, glasses, nobody in the prop plane, throttle ≤ hover, disarm switch, nobody within 15 m (30 m for 7″ and larger and for an X8) except the operator behind a shield; disarm if the frame or a clamp moves, a prop touches anything or a motor sounds different
 
 ### Step 1. Failure table
 For your layout: failure of a motor (in each position), ESC, battery/connector, BEC, receiver, GPS, compass, IMU → survives or not / what is noticeable / what to do. A "remedy" column: redundancy, detection, failsafe.
+
+Then ask the single-point question for every block, not only for the ones on this list. MIL-STD-1629A (§3.1.19) defines a single failure point as the failure of an item that would result in failure of the system and is not compensated for by redundancy or an alternative operational procedure; in this table "failure of the system" means loss of controlled flight. Walk two drawings. The power tree: from the battery connector and the battery strap through the power module, the buses, every BEC and every connector to each consumer. The data diagram: from the transmitter through the receiver, its UART and the FC to every ESC signal and motor, plus the sensors that the flight mode depends on. Mark every block whose loss alone ends controlled flight, and count the passive parts too: a connector, a solder joint on a motor phase, the strap.
+
+Give the table one more column, "SPOF?", with yes or no, and fill it in before the remedy:
+
+| Failure | Survives? | What is noticeable | SPOF? | Remedy |
+|---|---|---|---|---|
+| motor 3 (quad) | no | crash | yes | none by layout; build checks against a cold joint on a motor phase |
+| motor 3 (X8) | yes | one `RCOU` channel at maximum, its neighbor at minimum | no | thrust margin |
+| BEC, a single one | no | the FC and the receiver lose power | yes | a second BEC with ORing |
+| the connector that both BECs share | no | the FC and the receiver lose power | yes | separate connectors and paths |
+| receiver | yes, if the RC failsafe is set up and tested | the failsafe mode in the log | no | failsafe; a second receiver |
+
+A "yes" that the layout cannot remove (any motor of a quad) stays on the list as an accepted risk, and its remedy says how its likelihood is kept low. The SPOF list should be the same list as the order-one cut sets of the fault tree for the top event "loss of controlled flight" (`eng-systems`, "Fault tree analysis", a later module): walking the blocks is the quick way to get it, and the tree checks it; a block that is on one list and not the other is a gap in one of them. The check matters wherever a "no" relies on redundancy: the walk marks the BEC "no" once a second one is fitted, but the tree, with the shared connector as a basic event above the AND gate, still finds an order-one set. So for every "no" that rests on two parts, ask what the two parts share, and if it is one part, give that part its own row.
 
 ### Step 2. Power layout
 Draw the buses with fuses, dual BECs (ORing), separate branches for the companion/payload. The currents per arm, wire gauges, connectors, capacitors. Check the drops by calculation (the widget in the "Electricity 101" module).
@@ -83,11 +98,11 @@ Draw the buses with fuses, dual BECs (ORing), separate branches for the companio
 ArduPilot SITL: `SIM_ENGINE_FAIL` is a bitmask of motors (motor 1 → 1, motor 3 → 4; in the code `engine_fail & (1<<i)`), `SIM_ENGINE_MUL = 0` is a complete failure (0.5 is a loss of half the thrust), in Loiter on a hexa/X8 (`-f hexa` / `-f octa-quad`); watch `RCOU`, altitude, yaw. Record: whether it held altitude, the yaw rotation rate, whether a higher T/W is needed. Repeat with `-f quad` to see the difference.
 
 ### Step 4. Test stand
-The aircraft tied down, no props: disconnect one ESC signal and make sure the firmware does not panic and the others respond. Pull the signal at a plug-in connector (never by unsoldering), with the throttle at idle, using an insulated tool, with fingers clear of the spinning bells; tape the loose end so that it cannot touch the power pads. With props, only with the frame bolted or clamped to a stand that cannot tip or rotate (never a free or tethered hover), a ring or mesh around every disc, safety glasses, nobody in the plane of the props and nobody within 15 m (30 m for 7″ and larger) except the operator behind a screen, the disarm switch under the operator's finger and the throttle no higher than hover. Abort: disarm if the frame or a clamp moves, a prop touches anything, or a remaining motor sounds different.
+The aircraft tied down, no props: disconnect one ESC signal and make sure the firmware does not panic and the others respond. Pull the signal at a plug-in connector (never by unsoldering), with the throttle at idle, using an insulated tool, with fingers clear of the spinning bells; tape the loose end so that it cannot touch the power pads. With props, only with the frame bolted or clamped to a stand that cannot tip or rotate (never a free or tethered hover), a ring or mesh around every disc, safety glasses, nobody in the plane of the props and nobody within 15 m (30 m for 7″ and larger and for an X8) except the operator behind a screen, the disarm switch under the operator's finger and the throttle no higher than hover. Abort: disarm if the frame or a clamp moves, a prop touches anything, or a remaining motor sounds different.
 
-Self-check: the lab is done when every row of the failure table has the "remedy" column filled in, the drops in the power layout are calculated, and the SITL motor failure is recorded in numbers (altitude loss, yaw rotation rate, the `RCOU` outputs) for a hexa or X8 and for a quad.
+Self-check: the lab is done when every row of the failure table has the "SPOF?" and "remedy" columns filled in, the drops in the power layout are calculated, and the SITL motor failure is recorded in numbers (altitude loss, yaw rotation rate, the `RCOU` outputs) for a hexa or X8 and for a quad.
 
-**Reference answer for self-check.** The table: a quad does not survive the failure of any motor (redundancy is geometrically impossible); a hexa holds altitude and roll/pitch but slowly rotates in yaw, and needs T/W ≥ 2 on the remaining motors; an X8 compensates both thrust and torque with the coaxial partner and the opposite pair. The layout: check the drop calculation against the X8 arm example: 30 cm of 12 AWG at 32 A ≈ 3.1 mΩ, 0.10 V and 3.2 W; a fuse on each battery rated ≥ 1.33 × the branch's maximum continuous current (rounded up to the next standard rating), no fuses on the motors. SITL: in `RCOU` one channel at maximum, its neighbor at minimum; on a hexa and an X8 the altitude is held (a loss of < 5 m, the same threshold as in the automatic check below), and with `-f quad` the aircraft falls. Common wrong results: the failure "does not show", because `SIM_ENGINE_FAIL` was given the motor number instead of the mask (motor 3 is 4); the hexa loses altitude, which means not enough thrust margin, a conclusion about T/W, not a setup error.
+**Reference answer for self-check.** The table: a quad does not survive the failure of any motor (redundancy is geometrically impossible); a hexa holds altitude and roll/pitch but slowly rotates in yaw, and needs T/W ≥ 2 on the remaining motors; an X8 compensates both thrust and torque with the coaxial partner and the opposite pair. The SPOF column: on a quad every motor, ESC and motor phase joint is "yes"; on a hexa or X8 a single motor is "no" only if the remaining motors have the thrust margin (T/W ≥ 2 on a hexa), otherwise it is "yes"; a single BEC with no backup is "yes", and with two BECs the connector they share is still "yes" until the supplies get separate connectors; this list should match the order-one cut sets of the fault tree in `eng-systems`. The layout: check the drop calculation against the X8 arm example: 30 cm of 12 AWG at 32 A ≈ 3.1 mΩ, 0.10 V and 3.2 W; a fuse on each battery rated ≥ 1.33 × the branch's maximum continuous current (rounded up to the next standard rating), no fuses on the motors. SITL: in `RCOU` one channel at maximum, its neighbor at minimum; on a hexa and an X8 the altitude is held (a loss of < 5 m, the same threshold as in the automatic check below), and with `-f quad` the aircraft falls. Common wrong results: the failure "does not show", because `SIM_ENGINE_FAIL` was given the motor number instead of the mask (motor 3 is 4); the hexa loses altitude, which means not enough thrust margin, a conclusion about T/W, not a setup error.
 
 **Automatic log check (SITL):** `check_lab_log.py <log.bin> --lab motorfail`: the failure is visible (a saturated output), altitude is held (a loss of < 5 m), roll tracking p99 < 15°.
 
@@ -118,10 +133,12 @@ Self-check: the lab is done when every row of the failure table has the "remedy"
 - Amass — product catalog (AS150: 75 A MAX, 8 AWG, rise < 85 K) | https://www.rcscomponents.kiev.ua/datasheets/Amas-cat1.pdf | primary | B
 - Holybro — Connector & Wire Rating (XT60 12 AWG: 30 A for 4 h and 60 A for 1 min at a rise < 60 K) | https://docs.holybro.com/power-module-and-pdb/power-module/connector-and-wire-rating | secondary | B
 - Littelfuse (B. Shenoy) — The Twelve Cardinal Rules of Fuseology (rule 1: derate the rating by 25 % at 25 °C; rule 6: inrush currents call for a time-delay fuse, checked against I²t) | https://www.allaboutcircuits.com/industry-articles/the-twelve-cardinal-rules-of-fuseology/ | primary | B
+- MIL-STD-1629A — Procedures for Performing a Failure Mode, Effects and Criticality Analysis (1980), §3.1.19 single failure point | https://extapps.ksc.nasa.gov/reliability/Documents/milstd1629_FMEA.pdf | primary | A
 
 ## checklist
 - I know which failure breaks which layout and why
 - The failure table for my aircraft is filled in
+- Every block whose loss alone ends controlled flight is marked as a SPOF, and every SPOF has a remedy or is accepted with a reason
 - The power is designed with fuses and dual BECs
 - The currents per arm are calculated, wire gauges and connectors have margin
 - A motor failure was simulated in SITL and the behavior described
