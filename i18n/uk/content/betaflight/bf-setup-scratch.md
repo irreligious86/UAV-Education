@@ -38,7 +38,7 @@ next:
   - bf-filters
   - bf-blackbox
 source: i18n/en/content/betaflight/bf-setup-scratch.md
-source_hash: c0cac1989d8e
+source_hash: 0d1e1e99c773
 ---
 
 ## summary
@@ -423,4 +423,4 @@ set craft_name = SCRATCH5
 - Betaflight Configurator: діалог Motor direction (команди 7/8 + 12) | https://github.com/betaflight/betaflight-configurator/blob/master/src/composables/motors/escDshotDirection/EscDshotDirectionMotorDriver.ts | primary | A
 
 ## notes
-GPS Rescue: сторінка документації 4.5 називає мінімальну дистанцію запуску 30 м, а вихідний код (`pg/gps_rescue.c` у 4.5, `pg/gps_rescue_multirotor.c` у 2025.12.5) задає `minStartDistM = 15` (діапазон 10–30). Вір вихідному коду своєї прошивки: `get gps_rescue_min_start_dist`.
+GPS Rescue: вихідний код (`pg/gps_rescue.c` у 4.5, `pg/gps_rescue_multirotor.c` у 2025.12.5) задає `minStartDistM = 15` (діапазон 10–30); поточна сторінка документації значення за замовчуванням не називає, тож посібник з іншим числом застарів. Вір вихідному коду своєї прошивки: `get gps_rescue_min_start_dist`.
