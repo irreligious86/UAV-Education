@@ -57,7 +57,7 @@ Satellite count and HDOP drop late. The first thing to react to interference is 
 ### Techniques
 - **Twist** power + and −: the opposing currents cancel the magnetic field; twisting signal wires with ground reduces pickup.
 - **Separate**: compass and GPS on a mast pointing up (10–15 cm of distance gives ×3–5 on the field), receiver antennas away from the VTX and companion, preferably at the other end of the frame.
-- **Shield**: copper foil or shielding fabric on the companion and camera, grounded at a single point; ferrite cores on USB/HDMI cables (turns through the core: more turns, stronger suppression). Choose the core material for the interference frequency found with an analyzer or SDR: for Fair-Rite, material 31 suppresses 1–300 MHz, 43 suppresses 25–300 MHz, 61 suppresses 200–1000 MHz; interference on GNSS at 1.2–1.6 GHz lies above all these ranges, so it is handled with shielding and separation, not with a ferrite on the cable (the course's conclusion from the ranges above). Verify with the same before/after measurement.
+- **Shield**: copper foil or shielding fabric on the companion and camera, grounded at a single point; ferrite cores on USB/HDMI cables (turns through the core: more turns, stronger suppression). Choose the core material for the interference frequency found with an analyzer or SDR: Fair-Rite gives the optimal suppression range of material 31 as 1–300 MHz, of 43 as 20–300 MHz and of 61 as 200+ MHz with no upper limit stated; no Fair-Rite cable material is rated for GNSS at 1.2–1.6 GHz, so that interference is handled with shielding and separation, not with a ferrite on the cable (the course's conclusion; for a specific part, check its impedance curve). Verify with the same before/after measurement.
 - **Filter**: an LC filter on the VTX/camera supply (how to choose L, C, ESR and the inductor saturation current is in `el-power-design`, "LC filter for video"; verify with a scope on the VTX input before and after the filter under throttle, `el-measure`), a capacitor on the power bus (see the power circuit design), an LDO for the receiver.
 - **Single ground**: a star from the PDB, not a daisy chain; a cable shield grounded at one end (otherwise you get a ground loop).
 
@@ -129,7 +129,7 @@ Self-check: the lab is done when the source has been found by measurement (compa
   - What to do: LC filter, capacitor, single star ground.
 
 ## references
-- Fair-Rite — Cable Snap-Its (suppression ranges by material: 31: 1–300 MHz, 43/44: 25–300 MHz, 61: 200–1000 MHz) | https://www.mouser.com/new/fair-rite/fair-rite-cable-snap-its | primary | B
+- Fair-Rite — General Considerations: Suppression (optimal suppression range by material: 31: 1–300 MHz, 43 and 44: 20–300 MHz, 61: 200+ MHz) | https://fair-rite.com/general-considerations-suppression/ | primary | A
 - ArduPilot — Advanced Compass Setup (CompassMot section) | https://ardupilot.org/copter/docs/common-compass-setup-advanced.html | primary | A
 - ArduPilot — GPS: How it works, mounting and interference | https://ardupilot.org/copter/docs/common-positioning-landing-page.html | primary | A
 - ExpressLRS — Signal Health (LQ/RSSI meaning) | https://www.expresslrs.org/info/signal-health/ | primary | A
