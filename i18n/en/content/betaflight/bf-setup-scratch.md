@@ -421,4 +421,4 @@ Self-check: the lab is complete when:
 - Betaflight Configurator: the Motor direction dialog (commands 7/8 + 12) | https://github.com/betaflight/betaflight-configurator/blob/master/src/composables/motors/escDshotDirection/EscDshotDirectionMotorDriver.ts | primary | A
 
 ## notes
-GPS Rescue: the 4.5 documentation page gives a minimum start distance of 30 m, while the source (`pg/gps_rescue.c` in 4.5, `pg/gps_rescue_multirotor.c` in 2025.12.5) sets `minStartDistM = 15` (range 10–30). Trust the source of your own firmware: `get gps_rescue_min_start_dist`.
+GPS Rescue: the source (`pg/gps_rescue.c` in 4.5, `pg/gps_rescue_multirotor.c` in 2025.12.5) sets `minStartDistM = 15` (range 10–30); the current documentation page gives no default, so a guide that quotes another number is out of date. Trust the source of your own firmware: `get gps_rescue_min_start_dist`.

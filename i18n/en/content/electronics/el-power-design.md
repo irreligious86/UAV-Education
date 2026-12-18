@@ -63,13 +63,13 @@ ESCs switch the windings at tens of kHz, and the current in the battery wires je
 
 Orders of magnitude: a 0.3 m power lead loop is about 0.3 µH; if the ESC current changes by 30 A in 10 µs, the spike is 0.9 V, and in 1 µs it is already 9 V on top of 25.2 V. Hence the capacitor voltage: the "30 % on top" rule is only the minimum: 1.3 × 25.2 = 32.8 V for 6S. On 6S the spikes during motor braking exceed 35 V, so the course uses 50 V, 1.98 × full charge (for 4S: 35 V, 2.1 ×; a course guideline), and 35 V on 6S is a common cause of bulging capacitors. The second capacitor parameter is the allowed ripple current from the datasheet: the AC component of the ESC current flows through the capacitor on the power bus and heats it by I²·ESR; a hot capacitor loses capacitance and fails. If there are several ESCs on the power bus (an octocopter, individual ESCs), each one gets a capacitor.
 
-**Which capacitor for which class.** ESC manufacturers give a minimum, not a calculation: FETtec for its 35/45 A 4-in-1 ESCs on 6S specifies at least 470 µF at 50 V together with its own spike absorber (Spike Absorber); Holybro ships a 1000 µF 35 V capacitor with the Tekko32 F4 4-in-1 50 A and "highly recommends" it for 6S. On 6S the course uses 50 V per the calculation above (35 V is only 1.39 × the 25.2 V full charge): the 35 V from the Holybro kit is the manufacturer's minimum, not a margin.
+**Which capacitor for which class.** ESC manufacturers give a minimum, not a calculation: FETtec makes an additional capacitor mandatory on 6S: at least 330 µF at 50 V with ESR < 1 Ω for its 4-in-1 35 A (the 337CKE050M is supplied) and at least 470 µF at 50 V for the 4-in-1 45 A; Holybro ships a 1000 µF 35 V capacitor with the Tekko32 F4 4-in-1 50 A and "highly recommends" it for 6S. On 6S the course uses 50 V per the calculation above (35 V is only 1.39 × the 25.2 V full charge): the 35 V from the Holybro kit is the manufacturer's minimum, not a margin.
 
 | Class | Capacitor (course guideline) | Why |
 |---|---|---|
 | Whoop and AIO 1–2S | usually no separate one (an estimate) | low voltage and current, ceramics on the board |
 | 3–5" on 4S | 470–1000 µF, 35 V, low ESR | 35 V = 2.1 × 16.8 V |
-| 5–7" on 6S, 4-in-1 stack | 1000 µF, 50 V, low ESR (the FETtec minimum is 470 µF 50 V) | braking spikes above 35 V |
+| 5–7" on 6S, 4-in-1 stack | 1000 µF, 50 V, low ESR (the FETtec minimum is 330 µF 50 V for the 35 A, 470 µF 50 V for the 45 A) | braking spikes above 35 V |
 | 10" and X8, individual ESCs | a capacitor at each ESC, voltage with the same margin over full charge | a long bus, each ESC has its own wire inductance |
 
 Add a second capacitor in parallel if the gyro noise above 300 Hz did not drop after the first one (the criterion is in the practice) or if the capacitor is warm after a flight, meaning the ripple current exceeds its rated ripple current. The check after fitting is the same: the gyro spectrum before and after, and a cold capacitor body after a flight.
@@ -383,6 +383,7 @@ Self-check: the lab is done when (calculation path) the step 3 script produced o
 ## references
 - ArduPilot — Powering the Flight Controller (flight controller power, power module, redundancy) | https://ardupilot.org/copter/docs/common-powering-the-pixhawk.html | primary | A
 - Oscar Liang — Capacitors for noise filtering in mini quad | https://oscarliang.com/capacitors-mini-quad | secondary | B
+- FETtec — 4in1 ESC 35A Manual, p. 5 (6S: mandatory, at least 330 µF 50 V, ESR < 1 Ω, 337CKE050M supplied) | https://fettec.net/media/pdf/02/ef/6e/FETtec_ESC_35A_Manual.pdf | primary | A
 - FETtec — 4in1 ESC 45A Manual (6S: at least 470 µF 50 V) | https://fettec.net/media/pdf/cf/1e/c0/FETtec_ESC_45a_Manual.pdf | primary | A
 - Holybro — Tekko32 F4 4in1 50A ESC spec (1000 µF 35 V capacitor included, "highly recommended for 6s") | https://cdn.shopify.com/s/files/1/0604/5905/7341/files/Holybro_Tekko32_F4_4in1_50A_ESC_spec_7f900ab6-7c29-483f-86a9-260c69b669fd.pdf | primary | A
 - INAV — Battery documentation | https://github.com/iNavFlight/inav/blob/master/docs/Battery.md | primary | A
