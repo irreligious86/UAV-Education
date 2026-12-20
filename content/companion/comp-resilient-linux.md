@@ -116,7 +116,7 @@ After=uav-telemetry.service
 WantedBy=multi-user.target
 ```
 
-Проверка: `sudo systemctl stop uav-detector`, после чего `systemctl is-active mavlink-router uav-telemetry` должен дважды напечатать `active`. Заставьте детектор падать в цикле (`ExecStart=/bin/false` в тестовом drop-in) и посмотрите в `systemctl status uav-detector`, как он упирается в ограничение запусков, пока два других остаются активными.
+Проверка: `sudo systemctl stop uav-detector`, после чего `systemctl is-active mavlink-router uav-telemetry` должен дважды напечатать `active`. Заставьте детектор падать в цикле (тестовый drop-in из `sudo systemctl edit uav-detector`: `[Service]`, пустая строка `ExecStart=`, затем `ExecStart=/bin/false` и `Restart=on-failure`) и посмотрите в `systemctl status uav-detector`, как он упирается в ограничение запусков, пока два других остаются активными.
 
 ### Шаг 2. Store-and-forward
 Сначала симуляция на ноутбуке или Pi: `python3 examples/store-forward/spool.py simulate`. Отчёт должен совпасть со `spool_output.txt`. Разберите три его прогона:
