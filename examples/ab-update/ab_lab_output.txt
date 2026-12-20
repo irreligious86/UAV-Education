@@ -1,0 +1,35 @@
+1. good update, trial boot, health check, commit
+  update written to slot B while slot A keeps running
+  reboot '0 tryboot': boots partition 3 (slot B, v2 good)
+  health check passes: autoboot.txt rewritten, slot B is the new default
+  next power on: boots partition 3 (slot B, v2 good)
+  result: default slot B = v2 good
+
+2. update whose kernel hangs, trial boot
+  update written to slot B while slot A keeps running
+  reboot '0 tryboot': boots partition 3 (slot B, v2 kernel hangs)
+  kernel hangs, nothing pings the watchdog, kernel_watchdog_timeout resets the SoC
+  watchdog reset: boots partition 2 (slot A, v1 good)
+  result: default slot A = v1 good
+
+3. update that boots but breaks the onboard app
+  update written to slot B while slot A keeps running
+  reboot '0 tryboot': boots partition 3 (slot B, v2 app broken)
+  health check fails (no FC heartbeat through the router): plain reboot, no commit
+  reboot: boots partition 2 (slot A, v1 good)
+  result: default slot A = v1 good
+
+4. power cut while the update is written
+  power cut while writing slot B
+  power on: boots partition 2 (slot A, v1 good)
+  result: default slot A = v1 good
+
+5. the same hanging update, committed at install time
+  update written to slot B while slot A keeps running
+  autoboot.txt switched to slot B at install time, no trial boot
+  reboot: boots partition 3 (slot B, v2 kernel hangs)
+  kernel hangs, watchdog reset
+  watchdog reset: boots partition 3 (slot B, v2 kernel hangs)
+  the default is the bad slot: it hangs again on every boot
+  result: default slot B = v2 kernel hangs
+

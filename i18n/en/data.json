@@ -3157,5 +3157,20 @@
  "Очередь записей на диске: каждая запись сначала сохраняется, потом отправляется, а удаляется только после подтверждения от земли. Переживает обрыв линка и отключение питания; записи различаются по (boot, seq), чтобы номера не повторялись после перезагрузки.": "A queue of records on disk: each record is saved first, sent second and deleted only after the ground acknowledges it. It survives a link loss and a power cut; records are told apart by (boot, seq) so that numbers are not reused after a reboot.",
  "RuntimeWatchdogSec (аппаратный watchdog в systemd)": "RuntimeWatchdogSec (the hardware watchdog in systemd)",
  "Настройка systemd: открыть аппаратный сторожевой таймер (/dev/watchdog0) и пинговать его не реже раза в половину таймаута. Если зависнет systemd или ядро, таймер перезагрузит компьютер; значение не может превышать аппаратный максимум (на Raspberry Pi 1–4 — 15 с).": "A systemd setting: open the hardware watchdog timer (/dev/watchdog0) and ping it at least once per half of the timeout. If systemd or the kernel hangs, the timer reboots the computer; the value cannot exceed the hardware maximum (15 s on Raspberry Pi 1 to 4).",
- "надёжность": "reliability"
+ "надёжность": "reliability",
+ "Обновления в поле: A/B-слоты, пробная загрузка и откат без кирпича": "Updates in the field: A/B slots, trial boot and rollback without bricking the drone",
+ "выбирать способ обновления бортового компьютера по тому, что оставляет отключение питания посередине": "choose how to update an onboard computer by what a power cut in the middle leaves behind",
+ "строить откат из трёх частей: одноразовой пробной загрузки, watchdog и проверки здоровья": "build a rollback from three parts: a one-shot trial boot, a watchdog and a health check",
+ "пользоваться autoboot.txt и tryboot Raspberry Pi и сравнивать RAUC, SWUpdate и Mender": "use the Raspberry Pi's autoboot.txt and tryboot and compare RAUC, SWUpdate and Mender",
+ "Пробная загрузка и откат на Raspberry Pi": "Trial boot and rollback on a Raspberry Pi",
+ "Пробная загрузка увидена и откатилась без правки файлов": "The trial boot was seen and reverted with no file edited",
+ "Упавшее пробное ядро сброшено watchdog и вернулось в обычную загрузку": "The crashed trial kernel was reset by the watchdog and came back in a normal boot",
+ "Проверка здоровья отвергла пробу со сломанным стеком": "The health check refused a trial with a broken stack",
+ "Составлен план разделов полной A/B-разметки": "A partition plan for the full A/B layout is written",
+ "загрузчик Raspberry Pi (tryboot)": "Raspberry Pi bootloader (tryboot)",
+ "A/B-обновление": "A/B update",
+ "tryboot (Raspberry Pi)": "tryboot (Raspberry Pi)",
+ "Две копии системы (слоты A и B): обновление пишется только в неработающий слот, новый слот получает одну пробную загрузку, а основным становится только после проверки здоровья. Отключение питания в любой момент оставляет одну рабочую копию.": "Two copies of the system (slots A and B): the update is written only to the slot that is not running, the new slot gets one trial boot and becomes the default only after a health check. A power cut at any moment leaves one working copy.",
+ "Одноразовый флаг загрузчика Raspberry Pi: `reboot '0 tryboot'` загружает пробную конфигурацию (tryboot.txt или раздел из [tryboot] в autoboot.txt). Флаг сбрасывается до запуска прошивки, поэтому любой сброс во время пробы возвращает исходную конфигурацию.": "A one-shot flag of the Raspberry Pi bootloader: `reboot '0 tryboot'` loads the trial configuration (tryboot.txt, or the partition under [tryboot] in autoboot.txt). The flag is cleared before the firmware starts, so any reset during the trial brings back the original configuration.",
+ "Raspberry Pi OS · загрузчик Raspberry Pi (tryboot)": "Raspberry Pi OS · Raspberry Pi bootloader (tryboot)"
 }

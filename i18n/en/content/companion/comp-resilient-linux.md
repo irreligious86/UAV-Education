@@ -17,7 +17,7 @@ related:
   - emb-basics
   - comp-jetson-nano
 next:
-  - ap-companion
+  - comp-field-updates
 ---
 
 ## summary
