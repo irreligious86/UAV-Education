@@ -1178,6 +1178,12 @@
       "lab": 4
     },
     {
+      "id": "comp-own-distro",
+      "quiz": true,
+      "tasks": 2,
+      "lab": 4
+    },
+    {
       "id": "comp-jetson-nano",
       "quiz": true,
       "tasks": 3,
