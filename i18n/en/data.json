@@ -3142,5 +3142,20 @@
  "Тест-стенд печатает decoder: 22 of 22 cases pass и завершается с кодом 0; сессия Betaflight совпадает с эталоном модуля (ANGL — тон 1800 Гц, !FS! — тревога 400 Гц и вибрация, ACRO* — два тона 900 Гц)": "The harness prints decoder: 22 of 22 cases pass and exits with 0; the Betaflight session matches the module's reference (ANGL: an 1800 Hz tone, !FS!: a 400 Hz alarm and vibration, ACRO*: two 900 Hz tones)",
  "выбрать скрипт на пульт под прошивку полётника: Betaflight TX Lua, INAV Lua Telemetry, Yaapu для ArduPilot или стандартные сенсоры для PX4": "choose a radio script for the flight firmware: Betaflight TX Lua, INAV Lua Telemetry, Yaapu for ArduPilot or the standard sensors for PX4",
  "разобрать строку полётного режима CRSF четырёх прошивок и проверить свой скрипт на тест-стенде": "decode the CRSF flight-mode string of the four firmwares and test your own script on a harness",
- "установить пакет на SD-карту под версию EdgeTX и тип экрана и включить нужную телеметрию на полётнике": "install a package on the SD card for the EdgeTX version and screen type, and turn on the telemetry it needs on the flight controller"
+ "установить пакет на SD-карту под версию EdgeTX и тип экрана и включить нужную телеметрию на полётнике": "install a package on the SD card for the EdgeTX version and screen type, and turn on the telemetry it needs on the flight controller",
+ "Живучий бортовой Linux: деградация, store-and-forward, read-only root, watchdog": "Resilient onboard Linux: degradation, store-and-forward, read-only root, watchdogs",
+ "составлять таблицу деградации бортового стека и выражать её зависимостями юнитов systemd": "draw up a degradation table of the onboard stack and express it in systemd unit dependencies",
+ "передавать логи и телеметрию через спул на диске, который переживает обрыв линка и отключение питания": "send logs and telemetry through a spool on disk that survives a link loss and a power cut",
+ "держать корень только для чтения с отдельным диском данных, который не ломает загрузку": "keep a read-only root with a separate data drive that does not break the boot",
+ "измерять время загрузки и проверять цепочку watchdog до аппаратного таймера": "measure the boot time and test the watchdog chain down to the hardware timer",
+ "Компаньон, который переживает отказы": "A companion that survives failures",
+ "Остановка необязательного сервиса не трогает роутер и логгер": "Stopping an optional service leaves the router and the logger running",
+ "Счёт спула сходится после обрыва и отключения питания": "The spool count balances after a link loss and a power cut",
+ "Корень на overlay, данные на /data, загрузка без флешки завершается": "Root on the overlay, data on /data, the boot finishes without the stick",
+ "Время загрузки измерено от питания, падение ядра заканчивается перезагрузкой по watchdog": "Boot time measured from power-on, a kernel crash ends in a watchdog reboot",
+ "Store-and-forward (спул)": "Store-and-forward (spool)",
+ "Очередь записей на диске: каждая запись сначала сохраняется, потом отправляется, а удаляется только после подтверждения от земли. Переживает обрыв линка и отключение питания; записи различаются по (boot, seq), чтобы номера не повторялись после перезагрузки.": "A queue of records on disk: each record is saved first, sent second and deleted only after the ground acknowledges it. It survives a link loss and a power cut; records are told apart by (boot, seq) so that numbers are not reused after a reboot.",
+ "RuntimeWatchdogSec (аппаратный watchdog в systemd)": "RuntimeWatchdogSec (the hardware watchdog in systemd)",
+ "Настройка systemd: открыть аппаратный сторожевой таймер (/dev/watchdog0) и пинговать его не реже раза в половину таймаута. Если зависнет systemd или ядро, таймер перезагрузит компьютер; значение не может превышать аппаратный максимум (на Raspberry Pi 1–4 — 15 с).": "A systemd setting: open the hardware watchdog timer (/dev/watchdog0) and ping it at least once per half of the timeout. If systemd or the kernel hangs, the timer reboots the computer; the value cannot exceed the hardware maximum (15 s on Raspberry Pi 1 to 4).",
+ "надёжность": "reliability"
 }

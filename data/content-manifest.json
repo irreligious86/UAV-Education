@@ -1866,6 +1866,22 @@
           "type": "article"
         },
         {
+          "id": "comp-resilient-linux",
+          "title": "Живучий бортовой Linux: деградация, store-and-forward, read-only root, watchdog",
+          "level": "L3",
+          "order": 32,
+          "readingTime": "45 мин",
+          "firmware": "Raspberry Pi OS · systemd",
+          "status": "published",
+          "tags": [
+            "Linux",
+            "systemd",
+            "надёжность"
+          ],
+          "sourceFile": "content/companion/comp-resilient-linux.md",
+          "type": "article"
+        },
+        {
           "id": "comp-esp32",
           "title": "ESP32 и периферия",
           "level": "L2",
