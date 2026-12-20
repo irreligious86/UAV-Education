@@ -1898,6 +1898,22 @@
           "type": "article"
         },
         {
+          "id": "comp-own-distro",
+          "title": "Свой бортовой дистрибутив: Buildroot, Yocto или собранная Raspberry Pi OS",
+          "level": "L3",
+          "order": 34,
+          "readingTime": "45 мин",
+          "firmware": "Buildroot 2026.11 · Yocto Project Wrynose · rpi-image-gen",
+          "status": "published",
+          "tags": [
+            "Linux",
+            "Buildroot",
+            "Yocto"
+          ],
+          "sourceFile": "content/companion/comp-own-distro.md",
+          "type": "article"
+        },
+        {
           "id": "comp-esp32",
           "title": "ESP32 и периферия",
           "level": "L2",

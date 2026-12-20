@@ -1,0 +1,49 @@
+{
+  "module": "comp-own-distro",
+  "tasks": [
+    {
+      "id": "flash-time",
+      "title": "Time to write an image to a card",
+      "statement": "An image is **{S} MB**, and the card writes **{w} MB/s**. How many seconds does `dd` take?",
+      "params": {
+        "S": [
+          256,
+          512,
+          1024,
+          4096
+        ],
+        "w": [
+          10,
+          20,
+          40,
+          80
+        ]
+      },
+      "answer": "S / w",
+      "unit": "s",
+      "tol": 0.02,
+      "solution": "Time = size / write speed. A small Buildroot image writes in seconds, a full Raspberry Pi OS image in minutes, which matters when you reflash a fleet."
+    },
+    {
+      "id": "boot-gain",
+      "title": "Boot time saved by a minimal image",
+      "statement": "Raspberry Pi OS needs **{T} s** from power-on to the first heartbeat, the minimal image **{t} s**. By how many percent is the boot shorter?",
+      "params": {
+        "T": {
+          "min": 20,
+          "max": 60,
+          "step": 2
+        },
+        "t": {
+          "min": 4,
+          "max": 18,
+          "step": 1
+        }
+      },
+      "answer": "(T - t) / T * 100",
+      "unit": "%",
+      "tol": 0.01,
+      "solution": "Saving = (T − t) / T · 100 %. Measure both from power-on, as in the lab, not with `systemd-analyze` alone."
+    }
+  ]
+}

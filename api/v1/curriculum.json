@@ -285,6 +285,7 @@
             "comp-raspberry",
             "comp-resilient-linux",
             "comp-field-updates",
+            "comp-own-distro",
             "comp-jetson-nano",
             "ap-companion",
             "eng-ci-configs",
@@ -4349,6 +4350,31 @@
             ]
           },
           "url": "m/comp-field-updates.html"
+        },
+        {
+          "id": "comp-own-distro",
+          "title": "Свой бортовой дистрибутив: Buildroot, Yocto или собранная Raspberry Pi OS",
+          "level": "L3",
+          "hours": 6,
+          "status": "published",
+          "prerequisites": [
+            "comp-field-updates"
+          ],
+          "objectives": [
+            "выбирать между Buildroot, Yocto и rpi-image-gen по парку, вариантам и сопровождению",
+            "собирать минимальный образ Raspberry Pi 5 из зафиксированного релиза и хранить конфигурацию в git",
+            "делать корень только для чтения и мерить размер и время загрузки против Raspberry Pi OS"
+          ],
+          "lab": {
+            "title": "Минимальный образ для Raspberry Pi 5",
+            "criteria": [
+              "Стоковый образ Buildroot загружен на Pi 5, время загрузки измерено от питания",
+              "Пересобранный образ с Python и корнем только для чтения",
+              "Сохранённый defconfig пересобирает тот же образ из свежей копии",
+              "Образ второго инструмента загружен, выбор записан"
+            ]
+          },
+          "url": "m/comp-own-distro.html"
         },
         {
           "id": "comp-jetson-nano",

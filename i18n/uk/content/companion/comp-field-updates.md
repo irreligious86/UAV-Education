@@ -16,9 +16,9 @@ related:
   - comp-raspberry
   - comp-intro
 next:
-  - ap-companion
+  - comp-own-distro
 source: i18n/en/content/companion/comp-field-updates.md
-source_hash: c99040f23440
+source_hash: cd844c916683
 ---
 
 ## summary
