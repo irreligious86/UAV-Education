@@ -3,7 +3,7 @@
   "pass": 80,
   "questions": [
     {
-      "q": "A detector service crashes in a loop, and the logger and mavlink-router stop with it. Which line in the logger unit most likely causes this?",
+      "q": "Every time you restart the detector service by hand, the logger restarts with it. Which line in the logger unit causes this?",
       "options": [
         "`Requires=uav-detector.service`",
         "`Wants=uav-detector.service`",

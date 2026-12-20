@@ -75,7 +75,7 @@ A companion that needs a minute to boot is not ready when the pilot is, and afte
 Each watchdog covers the level above it, and the chain is only as strong as its lowest working link:
 
 1. **Your loop → systemd:** `WatchdogSec=` with `WATCHDOG=1` from the main loop catches a hung process (the setup and its trap are in `comp-raspberry`, step 3).
-2. **systemd → the hardware timer:** `RuntimeWatchdogSec=` in `/etc/systemd/system.conf` makes systemd open the hardware watchdog (`/dev/watchdog0`) and ping it at least every half of the timeout; if systemd or the kernel hangs, the timer reboots the computer. The hardware may not support every value and the closest one is used. On Raspberry Pi 1 to 4 the timer is the SoC's PM block (driver `bcm2835_wdt`), whose hardware maximum is 15 s; `wdctl` prints the device, its identity and its limits on any board, the Pi 5 included.
+2. **systemd → the hardware timer:** `RuntimeWatchdogSec=` in `/etc/systemd/system.conf` makes systemd open the hardware watchdog (`/dev/watchdog0`) and ping it at least every half of the timeout; if systemd or the kernel hangs, the timer reboots the computer. The hardware may not support every value and the closest one is used. On Raspberry Pi 1 to 5 the timer is the SoC's PM block driven by `bcm2835_wdt` (on the Pi 5 the BCM2712 PM block uses the same driver), and its hardware maximum is 15 s. The driver does not clamp a larger value: it writes the timeout into a 20-bit field of 1/65536 s ticks, so 16 s becomes 0 and 20 s becomes 4 s. `wdctl` prints the device, its identity and the timeout in use.
 3. **The companion → the FC:** the autopilot does not see a hardware reset; it sees the companion's heartbeat stop. What it does then (keep flying, hold, return) is the FC's failsafe, set on the FC (`comp-intro`, `ap-companion`).
 
 The same idea on a microcontroller (an independent watchdog fed only from the main loop) is in `emb-basics`.
@@ -129,7 +129,7 @@ B. as A plus a 5 s power cut at 120.0 s
 
 Run A (a 120 s outage, no power cut) delivers all 3000 records; 198 deliveries were repeats because acks were lost, and the ground dropped them. Run B loses the 9 records written after the last `fsync` and cuts a 7-byte torn tail; nothing else. Run C shows a spool that is too small: 600 records hold 60 s at 10 Hz, the outage is 120 s, and 542 records are dropped. Size check: 120 s × 10 records/s = 1200 records; at 64 bytes each that is 77 kB, so the spool size is never a storage problem, only a decision.
 
-Then the real link. On the laptop: `python3 spool.py ground --listen 0.0.0.0:14600 > ground.txt`. On the Pi (after step 3, or in a temporary directory for now): `python3 spool.py air --spool /data/spool --ground <laptop IP>:14600`. Stop the ground side for 2 min (Ctrl+C) and start it again: the backlog arrives at the 20 records per packet the script sends. Then pull the Pi's power during a second outage, power it back and start `air` again: its first line reports the unsent records found on disk and the torn tail. Count at the ground: `awk '{print $1}' ground.txt | sort | uniq -c` gives the records per boot; the numbers per boot must have no gaps except the last records before the cut.
+Then the real link. On the laptop: `python3 spool.py ground --listen 0.0.0.0:14600 > ground.txt`. On the Pi (after step 3, or in a temporary directory for now): `python3 spool.py air --spool /data/spool --ground <laptop IP>:14600`. Stop the ground side for 2 min (Ctrl+C) and start it again with `>> ground.txt`, so the file is appended to and not overwritten: the backlog arrives at the 20 records per packet the script sends. Then pull the Pi's power during a second outage, power it back and start `air` again: its first line reports the unsent records found on disk and the torn tail. Count at the ground: `sort -u -k1,1n -k2,2n ground.txt | awk '{print $1}' | uniq -c` gives the records per boot (`sort -u` drops records printed twice, because a restarted ground side forgets what it has seen); the numbers per boot must have no gaps except the last records before the cut.
 
 ### Step 3. Read-only root and /data
 Plug in the USB stick, find it with `lsblk` (here `/dev/sda`; check that it is the stick and not your SSD), and format it: `sudo mkfs.ext4 -L UAVDATA /dev/sda1` after creating one partition with `sudo fdisk /dev/sda`. Add to `/etc/fstab`:
@@ -138,13 +138,30 @@ Plug in the USB stick, find it with `lsblk` (here `/dev/sda`; check that it is t
 LABEL=UAVDATA  /data  ext4  defaults,noatime,nofail,x-systemd.device-timeout=5s  0  2
 ```
 
-`sudo mkdir /data && sudo mount -a && findmnt /data`. Add `RequiresMountsFor=/data` to the spool service. Now turn on the overlay: `sudo raspi-config` → Performance Options → Overlay File System → yes, reboot. Check: `findmnt /` shows the file system type `overlay`, `cat /proc/cmdline` starts with `overlayroot=tmpfs`, and `findmnt /data` still shows `ext4` on the stick; if `/data` shows `overlay` too, the overlay took it over, and `/etc/overlayroot.conf` (from the `overlayroot` package) is where its handling of other mounts is set. Write a file to your home directory and one to `/data`, reboot: the first is gone, the second is there. Boot once without the stick: the boot must finish, and only the spool service must be failed (`systemctl --failed`). To change the system later, turn the overlay off in `raspi-config`, reboot, change, turn it on again.
+`sudo mkdir /data && sudo mount -a && findmnt /data`, then `sudo chown pilot: /data` (your user from `comp-raspberry`) so the spool can write there. Copy the lab script with `sudo cp examples/store-forward/spool.py /opt/uav/` and run the spool as a service that needs the drive:
+
+```ini
+# /etc/systemd/system/uav-spool.service
+[Unit]
+Description=Store-and-forward spool
+RequiresMountsFor=/data
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/uav/spool.py air --spool /data/spool --ground <laptop IP>:14600
+Restart=always
+User=pilot
+
+[Install]
+WantedBy=multi-user.target
+```
+
+`sudo systemctl enable --now uav-spool`; stop it while you run `air` by hand in step 2, so that only one process writes to `/data/spool`. Now turn on the overlay: `sudo raspi-config` → Performance Options → Overlay File System → yes, reboot. Check: `findmnt /` shows the file system type `overlay`, `cat /proc/cmdline` starts with `overlayroot=tmpfs`, and `findmnt /data` still shows `ext4` on the stick; if `/data` shows `overlay` too, overlayroot has overlaid the other `fstab` mounts as well (its `recurse` option): turn the overlay off in `raspi-config`, reboot, put `overlayroot=tmpfs:recurse=0 ` at the start of the single line in `/boot/firmware/cmdline.txt` instead, and reboot. `raspi-config` only recognises the exact text `overlayroot=tmpfs `, so it can no longer turn this overlay off; remove the word from `cmdline.txt` by hand when you need to. Write a file to your home directory and one to `/data`, reboot: the first is gone, the second is there. Boot once without the stick: the boot must finish, and only `uav-spool` must stay down: `systemctl status uav-spool` shows it inactive, and `journalctl -b | grep 'Dependency failed'` names it (a unit whose dependency failed is not listed by `systemctl --failed`). To change the system later, turn the overlay off in `raspi-config`, reboot, change, turn it on again.
 
 ### Step 4. Boot time
-On the image as it is now: `systemd-analyze time`, `systemd-analyze blame | head -15`, `systemd-analyze critical-chain uav-telemetry.service`. Then the stopwatch: from plugging in the power to the first record at the ground (step 2) or the first heartbeat in the GCS through the router. Record both. Find the slowest unit on the chain of your service; if it is a wait for the network, remove `network-online.target` from your units if they do not need it, disable the services the vehicle does not use (`systemctl disable --now <unit>`, one at a time, checking after each), and measure again. Write the table: before, after, what you changed, why it was safe.
+The overlay from step 3 is on, so every change to the system in this step and the next one is gone after a reboot: turn the overlay off before you change units or settings, and on again when you are done. On the image as it is now: `systemd-analyze time`, `systemd-analyze blame | head -15`, `systemd-analyze critical-chain uav-telemetry.service`. Then the stopwatch: from plugging in the power to the first record at the ground (step 2) or the first heartbeat in the GCS through the router. Record both. Find the slowest unit on the chain of your service; if it is a wait for the network, remove `network-online.target` from your units if they do not need it, disable the services the vehicle does not use (`systemctl disable --now <unit>`, one at a time, checking after each), and measure again. Write the table: before, after, what you changed, why it was safe.
 
 ### Step 5. The watchdog chain
-`sudo wdctl` prints the hardware watchdog device and its limits; write down the timeout and the maximum it reports. Create `/etc/systemd/system.conf.d/watchdog.conf`:
+`sudo wdctl` prints the hardware watchdog device, its identity and its timeout; write them down. Create `/etc/systemd/system.conf.d/watchdog.conf`:
 
 ```ini
 [Manager]
@@ -152,7 +169,7 @@ RuntimeWatchdogSec=10s
 RebootWatchdogSec=2min
 ```
 
-Keep `RuntimeWatchdogSec` below the maximum `wdctl` reports (15 s on Pi 1 to 4). Reboot; `systemctl show -p RuntimeWatchdogUSec` prints the value systemd uses, and `journalctl -b | grep -i watchdog` shows the device it opened. Test the levels from the top:
+Keep `RuntimeWatchdogSec` at 15 s or less on any Raspberry Pi: the driver wraps a larger value around (see the watchdog chain in the theory). Reboot; `systemctl show -p RuntimeWatchdogUSec` prints the value systemd uses, and `journalctl -b | grep -i watchdog` shows the device it opened. Test the levels from the top:
 
 - `sudo kill -STOP $(systemctl show -p MainPID --value uav-telemetry)`: `Watchdog timeout` in the journal and a restart (the level from `comp-raspberry`); time it.
 - `echo c | sudo tee /proc/sysrq-trigger`: a kernel crash; writing to this file is allowed for root whatever `kernel.sysrq` says. Nothing pings the hardware timer any more, and the Pi must reboot by itself. Time from the crash to the first record at the ground. If the Pi reboots much sooner than RuntimeWatchdogSec, the kernel's own panic timeout did it (`sysctl kernel.panic`); for this test set it to 0 and repeat to see the watchdog alone.
