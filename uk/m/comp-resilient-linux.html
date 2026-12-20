@@ -110,7 +110,7 @@ After=uav-telemetry.service
 
 [Install]
 WantedBy=multi-user.target</code></pre>
-<p>Перевірка: <code>sudo systemctl stop uav-detector</code>, після чого <code>systemctl is-active mavlink-router uav-telemetry</code> має двічі надрукувати <code>active</code>. Змусьте детектор падати в циклі (<code>ExecStart=/bin/false</code> у тестовому drop-in) і подивіться в <code>systemctl status uav-detector</code>, як він упирається в обмеження запусків, поки два інші лишаються активними.</p>
+<p>Перевірка: <code>sudo systemctl stop uav-detector</code>, після чого <code>systemctl is-active mavlink-router uav-telemetry</code> має двічі надрукувати <code>active</code>. Змусьте детектор падати в циклі (тестовий drop-in із <code>sudo systemctl edit uav-detector</code>: <code>[Service]</code>, порожній рядок <code>ExecStart=</code>, потім <code>ExecStart=/bin/false</code> і <code>Restart=on-failure</code>) і подивіться в <code>systemctl status uav-detector</code>, як він упирається в обмеження запусків, поки два інші лишаються активними.</p>
 <h4 id="krok-2-store-and-forward" class="md-subheading">Крок 2. Store-and-forward</h4>
 <p>Спершу симуляція на ноутбуці або Pi: <code>python3 examples/store-forward/spool.py simulate</code>. Звіт має збігтися зі <code>spool_output.txt</code>. Розберіть три його прогони:</p>
 <pre class="cli-block"><code>B. as A plus a 5 s power cut at 120.0 s

@@ -109,7 +109,7 @@ After=uav-telemetry.service
 
 [Install]
 WantedBy=multi-user.target</code></pre>
-<p>Check: <code>sudo systemctl stop uav-detector</code>, then <code>systemctl is-active mavlink-router uav-telemetry</code> must print <code>active</code> twice. Make the detector crash in a loop (<code>ExecStart=/bin/false</code> in a test drop-in) and watch it hit the start limit in <code>systemctl status uav-detector</code> while the other two stay active.</p>
+<p>Check: <code>sudo systemctl stop uav-detector</code>, then <code>systemctl is-active mavlink-router uav-telemetry</code> must print <code>active</code> twice. Make the detector crash in a loop (a test drop-in from <code>sudo systemctl edit uav-detector</code>: <code>[Service]</code>, an empty <code>ExecStart=</code>, then <code>ExecStart=/bin/false</code> and <code>Restart=on-failure</code>) and watch it hit the start limit in <code>systemctl status uav-detector</code> while the other two stay active.</p>
 <h4 id="step-2-store-and-forward" class="md-subheading">Step 2. Store-and-forward</h4>
 <p>First the simulation on the laptop or the Pi: <code>python3 examples/store-forward/spool.py simulate</code>. The report must match <code>spool_output.txt</code>. Read its three runs:</p>
 <pre class="cli-block"><code>B. as A plus a 5 s power cut at 120.0 s
