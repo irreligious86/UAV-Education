@@ -16,7 +16,7 @@ related:
   - comp-raspberry
   - comp-intro
 next:
-  - ap-companion
+  - comp-own-distro
 ---
 
 ## summary

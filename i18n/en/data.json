@@ -3172,5 +3172,18 @@
  "tryboot (Raspberry Pi)": "tryboot (Raspberry Pi)",
  "Две копии системы (слоты A и B): обновление пишется только в неработающий слот, новый слот получает одну пробную загрузку, а основным становится только после проверки здоровья. Отключение питания в любой момент оставляет одну рабочую копию.": "Two copies of the system (slots A and B): the update is written only to the slot that is not running, the new slot gets one trial boot and becomes the default only after a health check. A power cut at any moment leaves one working copy.",
  "Одноразовый флаг загрузчика Raspberry Pi: `reboot '0 tryboot'` загружает пробную конфигурацию (tryboot.txt или раздел из [tryboot] в autoboot.txt). Флаг сбрасывается до запуска прошивки, поэтому любой сброс во время пробы возвращает исходную конфигурацию.": "A one-shot flag of the Raspberry Pi bootloader: `reboot '0 tryboot'` loads the trial configuration (tryboot.txt, or the partition under [tryboot] in autoboot.txt). The flag is cleared before the firmware starts, so any reset during the trial brings back the original configuration.",
- "Raspberry Pi OS · загрузчик Raspberry Pi (tryboot)": "Raspberry Pi OS · Raspberry Pi bootloader (tryboot)"
+ "Raspberry Pi OS · загрузчик Raspberry Pi (tryboot)": "Raspberry Pi OS · Raspberry Pi bootloader (tryboot)",
+ "Свой бортовой дистрибутив: Buildroot, Yocto или собранная Raspberry Pi OS": "Your own onboard distribution: Buildroot, Yocto or a customised Raspberry Pi OS",
+ "выбирать между Buildroot, Yocto и rpi-image-gen по парку, вариантам и сопровождению": "choose between Buildroot, Yocto and rpi-image-gen by fleet, variants and maintenance",
+ "собирать минимальный образ Raspberry Pi 5 из зафиксированного релиза и хранить конфигурацию в git": "build a minimal Raspberry Pi 5 image from a pinned release and keep the configuration in git",
+ "делать корень только для чтения и мерить размер и время загрузки против Raspberry Pi OS": "make the root read-only and measure size and boot time against Raspberry Pi OS",
+ "Минимальный образ для Raspberry Pi 5": "A minimal image for the Raspberry Pi 5",
+ "Стоковый образ Buildroot загружен на Pi 5, время загрузки измерено от питания": "The stock Buildroot image booted on the Pi 5, boot time measured from power-on",
+ "Пересобранный образ с Python и корнем только для чтения": "The rebuilt image has Python and a read-only root",
+ "Сохранённый defconfig пересобирает тот же образ из свежей копии": "The saved defconfig rebuilds the same image from a fresh copy",
+ "Образ второго инструмента загружен, выбор записан": "The second tool's image booted, the choice is written",
+ "Buildroot": "Buildroot",
+ "Yocto Project (слои, MACHINE)": "Yocto Project (layers, MACHINE)",
+ "Система сборки встраиваемого Linux: по одному файлу конфигурации (Kconfig, сохраняется через make savedefconfig) собирает тулчейн, ядро и пакеты из исходников в один образ. Изменения конфигурации не отслеживает: когда нужна полная пересборка, решает пользователь.": "A build system for embedded Linux: from one configuration file (Kconfig, saved with make savedefconfig) it builds the toolchain, the kernel and the packages from source into one image. It does not track configuration changes: the user decides when a full rebuild is needed.",
+ "Набор инструментов для сборки своего дистрибутива Linux: BitBake собирает образ из слоёв рецептов (openembedded-core, слой платы вроде meta-raspberrypi, ваш слой), MACHINE выбирает плату, DISTRO — политику. Все слои берутся из одной серии релизов; кэш общего состояния переиспользует готовые результаты задач.": "A set of tools to build your own Linux distribution: BitBake builds an image from layers of recipes (openembedded-core, a board layer such as meta-raspberrypi, your layer), MACHINE picks the board, DISTRO the policy. All layers come from one release series; the shared state cache reuses finished task results."
 }
