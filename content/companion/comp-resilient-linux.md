@@ -17,9 +17,9 @@ related:
   - emb-basics
   - comp-jetson-nano
 next:
-  - ap-companion
+  - comp-field-updates
 source: i18n/en/content/companion/comp-resilient-linux.md
-source_hash: f69fab0f2128
+source_hash: a8b8bed8276c
 ---
 
 ## summary

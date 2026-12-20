@@ -1882,6 +1882,22 @@
           "type": "article"
         },
         {
+          "id": "comp-field-updates",
+          "title": "Обновления в поле: A/B-слоты, пробная загрузка и откат без кирпича",
+          "level": "L3",
+          "order": 33,
+          "readingTime": "40 мин",
+          "firmware": "Raspberry Pi OS · загрузчик Raspberry Pi (tryboot)",
+          "status": "published",
+          "tags": [
+            "Linux",
+            "OTA",
+            "надёжность"
+          ],
+          "sourceFile": "content/companion/comp-field-updates.md",
+          "type": "article"
+        },
+        {
           "id": "comp-esp32",
           "title": "ESP32 и периферия",
           "level": "L2",

@@ -4160,6 +4160,33 @@
           "article": "comp-resilient-linux"
         },
         {
+          "id": "comp-field-updates",
+          "title": "Обновления в поле: A/B-слоты, пробная загрузка и откат без кирпича",
+          "level": "L3",
+          "hours": 4,
+          "prerequisites": [
+            "comp-resilient-linux"
+          ],
+          "objectives": [
+            "выбирать способ обновления бортового компьютера по тому, что оставляет отключение питания посередине",
+            "строить откат из трёх частей: одноразовой пробной загрузки, watchdog и проверки здоровья",
+            "пользоваться autoboot.txt и tryboot Raspberry Pi и сравнивать RAUC, SWUpdate и Mender"
+          ],
+          "lab": {
+            "title": "Пробная загрузка и откат на Raspberry Pi",
+            "criteria": [
+              "Пробная загрузка увидена и откатилась без правки файлов",
+              "Упавшее пробное ядро сброшено watchdog и вернулось в обычную загрузку",
+              "Проверка здоровья отвергла пробу со сломанным стеком",
+              "Составлен план разделов полной A/B-разметки"
+            ]
+          },
+          "stacks": [
+            "companion"
+          ],
+          "article": "comp-field-updates"
+        },
+        {
           "id": "comp-jetson-nano",
           "title": "Jetson Nano как компаньон: что он может, чего нет и как выжать максимум",
           "level": "L2",
@@ -6910,6 +6937,7 @@
             "emb-protocols",
             "comp-raspberry",
             "comp-resilient-linux",
+            "comp-field-updates",
             "comp-jetson-nano",
             "ap-companion",
             "eng-ci-configs",
