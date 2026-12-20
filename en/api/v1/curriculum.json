@@ -284,6 +284,7 @@
             "emb-protocols",
             "comp-raspberry",
             "comp-resilient-linux",
+            "comp-field-updates",
             "comp-jetson-nano",
             "ap-companion",
             "eng-ci-configs",
@@ -4323,6 +4324,31 @@
             ]
           },
           "url": "m/comp-resilient-linux.html"
+        },
+        {
+          "id": "comp-field-updates",
+          "title": "Updates in the field: A/B slots, trial boot and rollback without bricking the drone",
+          "level": "L3",
+          "hours": 4,
+          "status": "published",
+          "prerequisites": [
+            "comp-resilient-linux"
+          ],
+          "objectives": [
+            "choose how to update an onboard computer by what a power cut in the middle leaves behind",
+            "build a rollback from three parts: a one-shot trial boot, a watchdog and a health check",
+            "use the Raspberry Pi's autoboot.txt and tryboot and compare RAUC, SWUpdate and Mender"
+          ],
+          "lab": {
+            "title": "Trial boot and rollback on a Raspberry Pi",
+            "criteria": [
+              "The trial boot was seen and reverted with no file edited",
+              "The crashed trial kernel was reset by the watchdog and came back in a normal boot",
+              "The health check refused a trial with a broken stack",
+              "A partition plan for the full A/B layout is written"
+            ]
+          },
+          "url": "m/comp-field-updates.html"
         },
         {
           "id": "comp-jetson-nano",
