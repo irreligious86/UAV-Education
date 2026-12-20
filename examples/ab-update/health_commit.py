@@ -12,6 +12,7 @@ Needs pymavlink (the ~/uav venv from comp-raspberry).
 import os
 import subprocess
 import sys
+import time
 
 AUTOBOOT = "/mnt/autoboot/autoboot.txt"   # partition 1 of the A/B layout, mounted read-write here
 CORE = ["mavlink-router", "uav-telemetry"]
@@ -33,7 +34,12 @@ def healthy():
         return False
     from pymavlink import mavutil
     m = mavutil.mavlink_connection("tcp:127.0.0.1:5760")
-    return m.wait_heartbeat(timeout=30) is not None
+    deadline = time.monotonic() + 30
+    while (left := deadline - time.monotonic()) > 0:   # the router also forwards GCS heartbeats: skip them
+        hb = m.recv_match(type="HEARTBEAT", blocking=True, timeout=left)
+        if hb is not None and hb.autopilot != mavutil.mavlink.MAV_AUTOPILOT_INVALID:
+            return True
+    return False
 
 
 def commit(booted_part):
