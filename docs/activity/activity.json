@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-21T21:45:27+00:00",
- "head": "027384f6",
+ "generated_at": "2026-12-21T22:40:15+00:00",
+ "head": "a0b284a3",
  "totals": {
   "day": "2026-12-21",
   "date": "2026-12-21T23:59:59Z",
-  "commits": 16,
+  "commits": 15,
   "modules_added": 0,
   "modules_touched": 10,
   "content_lines_added": 41,
@@ -15,7 +15,7 @@
   "modules_total": 191,
   "words_total": 847186,
   "diagrams_total": 385,
-  "commits_total": 825,
+  "commits_total": 824,
   "fc_errors_total": 241,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -579,7 +579,7 @@
   {
    "day": "2026-12-21",
    "date": "2026-12-21T23:59:59Z",
-   "commits": 16,
+   "commits": 15,
    "modules_added": 0,
    "modules_touched": 10,
    "content_lines_added": 41,
@@ -6134,7 +6134,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "comp-esp32",
     "comp-raspberry",
@@ -6754,7 +6754,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "link",
+   "section": "companion",
    "modules": [
     "link-telemetry-radios",
     "mav-multi-vehicle"
@@ -7098,7 +7098,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "companion",
    "modules": [
     "bf-blackbox",
     "bf-pid",
@@ -7188,7 +7188,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -7214,7 +7214,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "tools",
    "modules": [
     "ap-logs",
     "data-python",
@@ -7240,7 +7240,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "tools",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -7292,7 +7292,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "companion",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -7345,7 +7345,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "comp-intro",
     "eng-systems",
@@ -8282,7 +8282,7 @@
    "diagram_scripts": 0,
    "task_banks": 3,
    "quiz_banks": 4,
-   "section": "foundation",
+   "section": "electronics",
    "modules": [
     "diag-troubleshooting",
     "el-measure",
@@ -8317,7 +8317,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "math",
+   "section": "estimation",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -20051,7 +20051,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "electronics",
    "modules": [
     "el-dronecan",
     "ops-field"
@@ -20140,7 +20140,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "tools",
    "modules": [
     "ctl-signals",
     "ops-pilot-training"
@@ -24468,31 +24468,10 @@
    "kind": "fix"
   },
   {
-   "sha": "71ee8337",
-   "date": "2026-12-21T20:25:07+00:00",
+   "sha": "e8b25a61",
+   "date": "2026-12-21T22:29:12+02:00",
    "day": "2026-12-21",
-   "subject": "Audit register: f-micro-whoop lesson audit, clean; rebuild",
-   "modules_touched": 0,
-   "content_lines_added": 0,
-   "content_lines_removed": 0,
-   "i18n_files": 0,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "",
-   "modules": [],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "fix"
-  },
-  {
-   "sha": "7d16cb57",
-   "date": "2026-12-21T20:31:16+00:00",
-   "day": "2026-12-21",
-   "subject": "Merge remote-tracking branch 'origin/main' into audit/f-micro-whoop",
+   "subject": "Merge pull request #72 from irreligious86/audit/rf-antennas",
    "modules_touched": 1,
    "content_lines_added": 2,
    "content_lines_removed": 2,
@@ -24512,10 +24491,10 @@
    "kind": "fix"
   },
   {
-   "sha": "e86ce888",
-   "date": "2026-12-21T20:32:34+00:00",
+   "sha": "8e412b5c",
+   "date": "2026-12-21T23:43:28+02:00",
    "day": "2026-12-21",
-   "subject": "Rebuild after merging main",
+   "subject": "Merge pull request #73 from irreligious86/audit/f-starter-kit",
    "modules_touched": 0,
    "content_lines_added": 0,
    "content_lines_removed": 0,
@@ -24530,13 +24509,13 @@
    "fc_nits": 0,
    "modules_added": 0,
    "modules_added_ids": [],
-   "kind": "infra"
+   "kind": "fix"
   },
   {
-   "sha": "027384f6",
-   "date": "2026-12-21T21:43:31+00:00",
+   "sha": "a0b284a3",
+   "date": "2026-12-21T23:51:28+02:00",
    "day": "2026-12-21",
-   "subject": "Merge remote-tracking branch 'origin/main' into audit/f-micro-whoop",
+   "subject": "Merge pull request #74 from irreligious86/audit/f-micro-whoop",
    "modules_touched": 0,
    "content_lines_added": 0,
    "content_lines_removed": 0,
