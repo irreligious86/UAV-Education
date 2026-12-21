@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-21T09:49:15+00:00",
- "head": "55dbf7a1",
+ "generated_at": "2026-12-21T10:41:17+00:00",
+ "head": "ae1cde27",
  "totals": {
   "day": "2026-12-21",
   "date": "2026-12-21T23:59:59Z",
-  "commits": 7,
+  "commits": 3,
   "modules_added": 0,
-  "modules_touched": 2,
+  "modules_touched": 3,
   "content_lines_added": 14,
-  "content_lines_removed": 13,
+  "content_lines_removed": 14,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 191,
-  "words_total": 846490,
+  "words_total": 846477,
   "diagrams_total": 385,
-  "commits_total": 816,
+  "commits_total": 812,
   "fc_errors_total": 241,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -579,16 +579,16 @@
   {
    "day": "2026-12-21",
    "date": "2026-12-21T23:59:59Z",
-   "commits": 7,
+   "commits": 3,
    "modules_added": 0,
-   "modules_touched": 2,
+   "modules_touched": 3,
    "content_lines_added": 14,
-   "content_lines_removed": 13,
+   "content_lines_removed": 14,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 191,
-   "words_total": 846490,
+   "words_total": 846477,
    "diagrams_total": 385
   }
  ],
@@ -3783,7 +3783,7 @@
    "section": "betaflight",
    "title": "Betaflight",
    "modules": 23,
-   "words": 133399
+   "words": 133386
   },
   {
    "day": "2026-12-21",
@@ -4073,7 +4073,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-cli-automation",
     "bf-failsafe",
@@ -4519,7 +4519,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-filters",
     "link-elrs"
@@ -7098,7 +7098,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "companion",
    "modules": [
     "bf-blackbox",
     "bf-pid",
@@ -7188,7 +7188,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "ardupilot",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -7214,7 +7214,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "ardupilot",
    "modules": [
     "ap-logs",
     "data-python",
@@ -7240,7 +7240,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "ardupilot",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -7372,7 +7372,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "ardupilot",
    "modules": [
     "ap-companion",
     "ap-ekf",
@@ -8282,7 +8282,7 @@
    "diagram_scripts": 0,
    "task_banks": 3,
    "quiz_banks": 4,
-   "section": "foundation",
+   "section": "electronics",
    "modules": [
     "diag-troubleshooting",
     "el-measure",
@@ -8317,7 +8317,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "estimation",
+   "section": "math",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -9167,7 +9167,7 @@
    "diagram_scripts": 6,
    "task_banks": 6,
    "quiz_banks": 6,
-   "section": "estimation",
+   "section": "companion",
    "modules": [
     "comp-jetson-nano",
     "nav-indoor",
@@ -10652,7 +10652,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "electronics",
    "modules": [
     "el-wiring",
     "est-sensors",
@@ -11267,7 +11267,7 @@
    "diagram_scripts": 2,
    "task_banks": 2,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-custom",
     "link-elrs"
@@ -11761,7 +11761,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "ardupilot",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -16725,7 +16725,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "ardupilot",
    "modules": [
     "ap-ekf",
     "ap-intro",
@@ -20051,7 +20051,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "electronics",
    "modules": [
     "el-dronecan",
     "ops-field"
@@ -23747,7 +23747,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "ardupilot",
    "modules": [
     "ap-sitl",
     "diag-troubleshooting"
@@ -24065,7 +24065,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "electronics",
    "modules": [
     "bf-setup-scratch",
     "el-power-design"
@@ -24199,119 +24199,10 @@
    "kind": "new"
   },
   {
-   "sha": "238893a1",
-   "date": "2026-12-21T08:32:20+00:00",
+   "sha": "3327ad3a",
+   "date": "2026-12-21T11:45:25+02:00",
    "day": "2026-12-21",
-   "subject": "el-battery-packs audit: source label and a capital letter (ru, en, uk)",
-   "modules_touched": 1,
-   "content_lines_added": 3,
-   "content_lines_removed": 3,
-   "i18n_files": 2,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "electronics",
-   "modules": [
-    "el-battery-packs"
-   ],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "fix"
-  },
-  {
-   "sha": "2af76824",
-   "date": "2026-12-21T08:34:27+00:00",
-   "day": "2026-12-21",
-   "subject": "Audit register: el-battery-packs lesson audit (A-216 to A-220) and rebuild",
-   "modules_touched": 0,
-   "content_lines_added": 0,
-   "content_lines_removed": 0,
-   "i18n_files": 0,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "",
-   "modules": [],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "fix"
-  },
-  {
-   "sha": "86d5c8f2",
-   "date": "2026-12-21T09:22:10+00:00",
-   "day": "2026-12-21",
-   "subject": "el-battery-packs: charge temperature 0–45 °C and LiFePO4 Wh/kg from a datasheet (ru, en, uk)",
-   "modules_touched": 1,
-   "content_lines_added": 5,
-   "content_lines_removed": 4,
-   "i18n_files": 2,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "electronics",
-   "modules": [
-    "el-battery-packs"
-   ],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "fix"
-  },
-  {
-   "sha": "cf087d73",
-   "date": "2026-12-21T09:23:02+00:00",
-   "day": "2026-12-21",
-   "subject": "Audit register: A-218 and A-220 fixed (Alex's answers of 21 Dec) and rebuild",
-   "modules_touched": 0,
-   "content_lines_added": 0,
-   "content_lines_removed": 0,
-   "i18n_files": 0,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "",
-   "modules": [],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "fix"
-  },
-  {
-   "sha": "26ece28e",
-   "date": "2026-12-21T09:25:32+00:00",
-   "day": "2026-12-21",
-   "subject": "Audit register: A-219 rejected, quiz renderers shuffle options (course-wide check)",
-   "modules_touched": 0,
-   "content_lines_added": 0,
-   "content_lines_removed": 0,
-   "i18n_files": 0,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "",
-   "modules": [],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "fix"
-  },
-  {
-   "sha": "778f9c01",
-   "date": "2026-12-21T09:46:42+00:00",
-   "day": "2026-12-21",
-   "subject": "Merge remote-tracking branch 'origin/main' into audit/el-battery-packs",
+   "subject": "Merge pull request #61 from irreligious86/audit/el-power-design",
    "modules_touched": 1,
    "content_lines_added": 6,
    "content_lines_removed": 6,
@@ -24331,25 +24222,50 @@
    "kind": "fix"
   },
   {
-   "sha": "55dbf7a1",
-   "date": "2026-12-21T09:47:21+00:00",
+   "sha": "0a87f26f",
+   "date": "2026-12-21T11:56:20+02:00",
    "day": "2026-12-21",
-   "subject": "Rebuild after merging main (#61)",
-   "modules_touched": 0,
-   "content_lines_added": 0,
-   "content_lines_removed": 0,
-   "i18n_files": 0,
+   "subject": "Merge pull request #60 from irreligious86/audit/el-battery-packs",
+   "modules_touched": 1,
+   "content_lines_added": 7,
+   "content_lines_removed": 6,
+   "i18n_files": 2,
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "",
-   "modules": [],
+   "section": "electronics",
+   "modules": [
+    "el-battery-packs"
+   ],
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_added": 0,
    "modules_added_ids": [],
-   "kind": "infra"
+   "kind": "fix"
+  },
+  {
+   "sha": "ae1cde27",
+   "date": "2026-12-21T10:39:48+00:00",
+   "day": "2026-12-21",
+   "subject": "bf-failsafe audit: drop the duplicate Failsafe tab reference (ru, en, uk)",
+   "modules_touched": 1,
+   "content_lines_added": 1,
+   "content_lines_removed": 2,
+   "i18n_files": 2,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "betaflight",
+   "modules": [
+    "bf-failsafe"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
   }
  ]
 }
