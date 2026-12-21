@@ -26,7 +26,7 @@ related:
 next:
   - el-measure
 source: i18n/en/content/electronics/el-battery-packs.md
-source_hash: dd53478e2d14
+source_hash: 36b0b8cceb94
 ---
 
 ## summary
@@ -115,7 +115,7 @@ BMS защищает: перезаряд, переразряд, перегруз
 
 ### Шаг 4. Тест пакета
 1. Полная зарядка с балансом, всё время под присмотром, сборка в огнеупорном пакете или коробке на негорючей поверхности, ток не выше стандартного зарядного по паспорту элемента; сборку с помятым элементом, порванной термоусадкой, горячей сваркой или напряжением группы, не совпадающим с остальными, не заряжать. Запись напряжений групп.
-2. Разряд под постоянной нагрузкой до 3.0 В/эл.: разрядник с отсечкой по напряжению или резистор, рассчитанный на напряжение сборки × ток теста, на негорючей поверхности, сборка в огнеупорном пакете или коробке и всё время под присмотром; датчик термометра приклеен к середине сборки, разряд сразу прекращается, если сборка нагрелась выше 60 °C (ориентир курса), пахнет, шипит или вздувается. Или полёт с логом тока, никого ближе 15 м (для 7″ и крупнее — 30 м) от траектории, посадка на 3.0 В/эл. под нагрузкой. интеграл I·dt = реальная ёмкость. Сравнить с паспортом × P: норма ≥ 90%.
+2. Разряд под постоянной нагрузкой до 3.0 В/эл.: разрядник с отсечкой по напряжению или резистор, рассчитанный на напряжение сборки × ток теста, на негорючей поверхности, сборка в огнеупорном пакете или коробке и всё время под присмотром; датчик термометра приклеен к середине сборки, разряд сразу прекращается, если сборка нагрелась выше 60 °C (ориентир курса), пахнет, шипит или вздувается. Или полёт с логом тока, никого ближе 15 м (для 7″ и крупнее — 30 м) от траектории, посадка на 3.0 В/эл. под нагрузкой. Интеграл I·dt = реальная ёмкость. Сравнить с паспортом × P: норма ≥ 90%.
 3. Просадка: напряжение без нагрузки и под 1C через 10 с — R пакета = ΔU/I. Сравнить с расчётом.
 4. Температура пакета после разряда ≤ 45 °C.
 
@@ -143,7 +143,7 @@ BMS защищает: перезаряд, переразряд, перегруз
 ## references
 - ArduPilot — Battery Monitors (voltage/current, failsafe context) | https://ardupilot.org/copter/docs/common-powermodule-landingpage.html | primary | A
 - Molicel — INR21700-P42A product data sheet (V4) | https://www.rcscomponents.kiev.ua/datasheets/INR21700P42A-V4-80092.pdf | primary | A
-- Battery Design — Specific heat capacity of lithium-ion cells (measured values, 18650 and 21700) | https://www.batterydesign.net/specific-heat-capacity-of-lithium-ion-cells/ | secondary | B
+- Battery Design — Specific heat capacity of lithium-ion cells (measured values, 18650) | https://www.batterydesign.net/specific-heat-capacity-of-lithium-ion-cells/ | secondary | B
 - Battery University — Types of Lithium-ion | https://batteryuniversity.com/article/types-of-lithium-ion | secondary | B
 - Battery University — BU-302: Series and Parallel Battery Configurations | https://batteryuniversity.com/article/serial-and-parallel-battery-configurations | secondary | B
 

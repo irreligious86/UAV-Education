@@ -113,7 +113,7 @@ Drawing: cell layout, strip direction, run cross-section for the group current, 
 
 ### Step 4. Test the pack
 1. Full balance charge, supervised the whole time, with the pack in a fireproof bag or box on a non-flammable surface, at no more than the cell datasheet's standard charge current; a pack with a dented cell, a torn wrap, a hot weld or a group voltage that does not match the others is not charged. Record the group voltages.
-2. Discharge at a constant load to 3.0 V per cell: a discharger with a voltage cut-off, or a resistor rated for the pack voltage × the test current, on a non-flammable surface, with the pack in a fireproof bag or box and supervised the whole time; a thermometer probe taped to the middle of the pack, and the discharge stops at once if the pack passes 60 °C (a course guideline) or smells, hisses or swells. Or a flight with a current log, with nobody within 15 m (30 m for 7″ and larger) of the flight path, landed at 3.0 V per cell under load. the integral of I·dt is the real capacity. Compare with datasheet × P: ≥ 90% is normal.
+2. Discharge at a constant load to 3.0 V per cell: a discharger with a voltage cut-off, or a resistor rated for the pack voltage × the test current, on a non-flammable surface, with the pack in a fireproof bag or box and supervised the whole time; a thermometer probe taped to the middle of the pack, and the discharge stops at once if the pack passes 60 °C (a course guideline) or smells, hisses or swells. Or a flight with a current log, with nobody within 15 m (30 m for 7″ and larger) of the flight path, landed at 3.0 V per cell under load. The integral of I·dt is the real capacity. Compare with datasheet × P: ≥ 90% is normal.
 3. Sag: voltage at no load and under 1C after 10 s; pack R = ΔU/I. Compare with the calculation.
 4. Pack temperature after the discharge ≤ 45 °C.
 
@@ -141,7 +141,7 @@ Self-check: the lab is done when the step 2 formulas match on the worked 6S4P P4
 ## references
 - ArduPilot — Battery Monitors (voltage/current, failsafe context) | https://ardupilot.org/copter/docs/common-powermodule-landingpage.html | primary | A
 - Molicel — INR21700-P42A product data sheet (V4) | https://www.rcscomponents.kiev.ua/datasheets/INR21700P42A-V4-80092.pdf | primary | A
-- Battery Design — Specific heat capacity of lithium-ion cells (measured values, 18650 and 21700) | https://www.batterydesign.net/specific-heat-capacity-of-lithium-ion-cells/ | secondary | B
+- Battery Design — Specific heat capacity of lithium-ion cells (measured values, 18650) | https://www.batterydesign.net/specific-heat-capacity-of-lithium-ion-cells/ | secondary | B
 - Battery University — Types of Lithium-ion | https://batteryuniversity.com/article/types-of-lithium-ion | secondary | B
 - Battery University — BU-302: Series and Parallel Battery Configurations | https://batteryuniversity.com/article/serial-and-parallel-battery-configurations | secondary | B
 

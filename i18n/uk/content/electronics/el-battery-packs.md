@@ -26,7 +26,7 @@ related:
 next:
   - el-measure
 source: i18n/en/content/electronics/el-battery-packs.md
-source_hash: dd53478e2d14
+source_hash: 36b0b8cceb94
 ---
 
 ## summary
@@ -143,7 +143,7 @@ BMS захищає: перезаряд, переразряд, переванта
 ## references
 - ArduPilot — Battery Monitors (voltage/current, failsafe context) | https://ardupilot.org/copter/docs/common-powermodule-landingpage.html | primary | A
 - Molicel — INR21700-P42A product data sheet (V4) | https://www.rcscomponents.kiev.ua/datasheets/INR21700P42A-V4-80092.pdf | primary | A
-- Battery Design — Specific heat capacity of lithium-ion cells (measured values, 18650 and 21700) | https://www.batterydesign.net/specific-heat-capacity-of-lithium-ion-cells/ | secondary | B
+- Battery Design — Specific heat capacity of lithium-ion cells (measured values, 18650) | https://www.batterydesign.net/specific-heat-capacity-of-lithium-ion-cells/ | secondary | B
 - Battery University — Types of Lithium-ion | https://batteryuniversity.com/article/types-of-lithium-ion | secondary | B
 - Battery University — BU-302: Series and Parallel Battery Configurations | https://batteryuniversity.com/article/serial-and-parallel-battery-configurations | secondary | B
 
