@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-21T17:14:34+00:00",
- "head": "cac47520",
+ "generated_at": "2026-12-21T14:41:10+00:00",
+ "head": "1bea2103",
  "totals": {
   "day": "2026-12-21",
   "date": "2026-12-21T23:59:59Z",
-  "commits": 8,
+  "commits": 4,
   "modules_added": 0,
-  "modules_touched": 4,
-  "content_lines_added": 19,
-  "content_lines_removed": 19,
+  "modules_touched": 3,
+  "content_lines_added": 14,
+  "content_lines_removed": 14,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 191,
-  "words_total": 846483,
+  "words_total": 846477,
   "diagrams_total": 385,
-  "commits_total": 817,
+  "commits_total": 813,
   "fc_errors_total": 241,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -579,16 +579,16 @@
   {
    "day": "2026-12-21",
    "date": "2026-12-21T23:59:59Z",
-   "commits": 8,
+   "commits": 4,
    "modules_added": 0,
-   "modules_touched": 4,
-   "content_lines_added": 19,
-   "content_lines_removed": 19,
+   "modules_touched": 3,
+   "content_lines_added": 14,
+   "content_lines_removed": 14,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 191,
-   "words_total": 846483,
+   "words_total": 846477,
    "diagrams_total": 385
   }
  ],
@@ -3783,7 +3783,7 @@
    "section": "betaflight",
    "title": "Betaflight",
    "modules": 23,
-   "words": 133392
+   "words": 133386
   },
   {
    "day": "2026-12-21",
@@ -4073,7 +4073,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-cli-automation",
     "bf-failsafe",
@@ -4519,7 +4519,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-filters",
     "link-elrs"
@@ -4710,7 +4710,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 6,
-   "section": "tools",
+   "section": "electronics",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -6002,7 +6002,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "inav",
+   "section": "px4",
    "modules": [
     "inav-gps",
     "inav-intro",
@@ -6754,7 +6754,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "companion",
+   "section": "link",
    "modules": [
     "link-telemetry-radios",
     "mav-multi-vehicle"
@@ -7188,7 +7188,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "foundation",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -7214,7 +7214,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "px4",
    "modules": [
     "ap-logs",
     "data-python",
@@ -7240,7 +7240,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "px4",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -7292,7 +7292,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "estimation",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -7345,7 +7345,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "foundation",
    "modules": [
     "comp-intro",
     "eng-systems",
@@ -7372,7 +7372,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "electronics",
    "modules": [
     "ap-companion",
     "ap-ekf",
@@ -8282,7 +8282,7 @@
    "diagram_scripts": 0,
    "task_banks": 3,
    "quiz_banks": 4,
-   "section": "foundation",
+   "section": "electronics",
    "modules": [
     "diag-troubleshooting",
     "el-measure",
@@ -8317,7 +8317,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "px4",
+   "section": "estimation",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -9167,7 +9167,7 @@
    "diagram_scripts": 6,
    "task_banks": 6,
    "quiz_banks": 6,
-   "section": "companion",
+   "section": "estimation",
    "modules": [
     "comp-jetson-nano",
     "nav-indoor",
@@ -9642,7 +9642,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "px4",
    "modules": [
     "ap-intro",
     "bf-intro",
@@ -10652,7 +10652,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "electronics",
    "modules": [
     "el-wiring",
     "est-sensors",
@@ -11267,7 +11267,7 @@
    "diagram_scripts": 2,
    "task_banks": 2,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-custom",
     "link-elrs"
@@ -11761,7 +11761,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "electronics",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -11786,7 +11786,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 3,
-   "section": "companion",
+   "section": "estimation",
    "modules": [
     "est-gnss",
     "per-visual-nav",
@@ -16725,7 +16725,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-ekf",
     "ap-intro",
@@ -20051,7 +20051,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "electronics",
    "modules": [
     "el-dronecan",
     "ops-field"
@@ -24020,7 +24020,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "companion",
+   "section": "electronics",
    "modules": [
     "el-kicad",
     "eng-docs"
@@ -24065,7 +24065,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "electronics",
    "modules": [
     "bf-setup-scratch",
     "el-power-design"
@@ -24281,94 +24281,6 @@
    "quiz_banks": 0,
    "section": "",
    "modules": [],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "fix"
-  },
-  {
-   "sha": "6943bcd0",
-   "date": "2026-12-21T16:41:57+00:00",
-   "day": "2026-12-21",
-   "subject": "Audit register: bf-arming-safety lesson audit, A-223 (lab card tether weight) for Alex",
-   "modules_touched": 0,
-   "content_lines_added": 0,
-   "content_lines_removed": 0,
-   "i18n_files": 0,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "",
-   "modules": [],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "fix"
-  },
-  {
-   "sha": "8f841429",
-   "date": "2026-12-21T16:53:22+00:00",
-   "day": "2026-12-21",
-   "subject": "bf-arming-safety: lab card tether matches step 4 (A-223)",
-   "modules_touched": 1,
-   "content_lines_added": 2,
-   "content_lines_removed": 2,
-   "i18n_files": 2,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "betaflight",
-   "modules": [
-    "bf-arming-safety"
-   ],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "fix"
-  },
-  {
-   "sha": "9b434b5c",
-   "date": "2026-12-21T16:55:25+00:00",
-   "day": "2026-12-21",
-   "subject": "Audit register: A-223 fixed (bf-arming-safety lab card tether); rebuild",
-   "modules_touched": 0,
-   "content_lines_added": 0,
-   "content_lines_removed": 0,
-   "i18n_files": 0,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "",
-   "modules": [],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "fix"
-  },
-  {
-   "sha": "cac47520",
-   "date": "2026-12-21T17:13:35+00:00",
-   "day": "2026-12-21",
-   "subject": "bf-arming-safety: 1.5x margin on lab card, drop 3x caveat in step 4 (A-223)",
-   "modules_touched": 1,
-   "content_lines_added": 3,
-   "content_lines_removed": 3,
-   "i18n_files": 2,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "betaflight",
-   "modules": [
-    "bf-arming-safety"
-   ],
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
