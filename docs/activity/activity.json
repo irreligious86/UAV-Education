@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-21T20:06:10+00:00",
- "head": "64447f28",
+ "generated_at": "2026-12-21T20:14:17+00:00",
+ "head": "94e1d881",
  "totals": {
   "day": "2026-12-21",
   "date": "2026-12-21T23:59:59Z",
-  "commits": 12,
+  "commits": 11,
   "modules_added": 0,
   "modules_touched": 9,
   "content_lines_added": 39,
@@ -15,7 +15,7 @@
   "modules_total": 191,
   "words_total": 847170,
   "diagrams_total": 385,
-  "commits_total": 821,
+  "commits_total": 820,
   "fc_errors_total": 241,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -579,7 +579,7 @@
   {
    "day": "2026-12-21",
    "date": "2026-12-21T23:59:59Z",
-   "commits": 12,
+   "commits": 11,
    "modules_added": 0,
    "modules_touched": 9,
    "content_lines_added": 39,
@@ -4073,7 +4073,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-cli-automation",
     "bf-failsafe",
@@ -4519,7 +4519,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-filters",
     "link-elrs"
@@ -4710,7 +4710,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 6,
-   "section": "tools",
+   "section": "electronics",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -6002,7 +6002,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "px4",
+   "section": "inav",
    "modules": [
     "inav-gps",
     "inav-intro",
@@ -6134,7 +6134,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "comp-esp32",
     "comp-raspberry",
@@ -6754,7 +6754,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "link",
+   "section": "companion",
    "modules": [
     "link-telemetry-radios",
     "mav-multi-vehicle"
@@ -7098,7 +7098,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "companion",
    "modules": [
     "bf-blackbox",
     "bf-pid",
@@ -7188,7 +7188,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -7292,7 +7292,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -7345,7 +7345,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "comp-intro",
     "eng-systems",
@@ -7372,7 +7372,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "electronics",
    "modules": [
     "ap-companion",
     "ap-ekf",
@@ -8282,7 +8282,7 @@
    "diagram_scripts": 0,
    "task_banks": 3,
    "quiz_banks": 4,
-   "section": "foundation",
+   "section": "electronics",
    "modules": [
     "diag-troubleshooting",
     "el-measure",
@@ -9642,7 +9642,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "px4",
    "modules": [
     "ap-intro",
     "bf-intro",
@@ -11267,7 +11267,7 @@
    "diagram_scripts": 2,
    "task_banks": 2,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-custom",
     "link-elrs"
@@ -11761,7 +11761,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "companion",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -11786,7 +11786,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 3,
-   "section": "ros2",
+   "section": "companion",
    "modules": [
     "est-gnss",
     "per-visual-nav",
@@ -16725,7 +16725,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "ardupilot",
    "modules": [
     "ap-ekf",
     "ap-intro",
@@ -20051,7 +20051,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "electronics",
    "modules": [
     "el-dronecan",
     "ops-field"
@@ -24020,7 +24020,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "electronics",
+   "section": "companion",
    "modules": [
     "el-kicad",
     "eng-docs"
@@ -24380,31 +24380,10 @@
    "kind": "fix"
   },
   {
-   "sha": "2d56d654",
-   "date": "2026-12-21T19:34:34+00:00",
+   "sha": "236fc6b0",
+   "date": "2026-12-21T21:34:58+02:00",
    "day": "2026-12-21",
-   "subject": "Audit register: el-measure lesson audit, clean; rebuild",
-   "modules_touched": 0,
-   "content_lines_added": 0,
-   "content_lines_removed": 0,
-   "i18n_files": 0,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "",
-   "modules": [],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "fix"
-  },
-  {
-   "sha": "71caded1",
-   "date": "2026-12-21T19:35:11+00:00",
-   "day": "2026-12-21",
-   "subject": "Merge remote-tracking branch 'origin/main' into audit/el-measure",
+   "subject": "Merge pull request #68 from irreligious86/audit/el-wiring",
    "modules_touched": 1,
    "content_lines_added": 2,
    "content_lines_removed": 2,
@@ -24424,10 +24403,10 @@
    "kind": "fix"
   },
   {
-   "sha": "190a94ec",
-   "date": "2026-12-21T19:36:24+00:00",
+   "sha": "165e4bf7",
+   "date": "2026-12-21T19:43:00+00:00",
    "day": "2026-12-21",
-   "subject": "Rebuild after merging main",
+   "subject": "Audit register: el-redundancy lesson audit, clean; rebuild",
    "modules_touched": 0,
    "content_lines_added": 0,
    "content_lines_removed": 0,
@@ -24442,13 +24421,13 @@
    "fc_nits": 0,
    "modules_added": 0,
    "modules_added_ids": [],
-   "kind": "infra"
+   "kind": "fix"
   },
   {
-   "sha": "64447f28",
-   "date": "2026-12-21T20:04:44+00:00",
+   "sha": "94e1d881",
+   "date": "2026-12-21T20:12:46+00:00",
    "day": "2026-12-21",
-   "subject": "Merge remote-tracking branch 'origin/main' into audit/el-measure",
+   "subject": "Merge remote-tracking branch 'origin/main' into audit/el-redundancy",
    "modules_touched": 1,
    "content_lines_added": 4,
    "content_lines_removed": 4,
