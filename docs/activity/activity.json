@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-21T20:25:06+00:00",
- "head": "55a66837",
+ "generated_at": "2026-12-21T20:22:48+00:00",
+ "head": "d6fca044",
  "totals": {
   "day": "2026-12-21",
   "date": "2026-12-21T23:59:59Z",
-  "commits": 12,
+  "commits": 14,
   "modules_added": 0,
-  "modules_touched": 9,
-  "content_lines_added": 39,
-  "content_lines_removed": 27,
+  "modules_touched": 10,
+  "content_lines_added": 41,
+  "content_lines_removed": 29,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 191,
-  "words_total": 847170,
+  "words_total": 847186,
   "diagrams_total": 385,
-  "commits_total": 821,
+  "commits_total": 823,
   "fc_errors_total": 241,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -579,16 +579,16 @@
   {
    "day": "2026-12-21",
    "date": "2026-12-21T23:59:59Z",
-   "commits": 12,
+   "commits": 14,
    "modules_added": 0,
-   "modules_touched": 9,
-   "content_lines_added": 39,
-   "content_lines_removed": 27,
+   "modules_touched": 10,
+   "content_lines_added": 41,
+   "content_lines_removed": 29,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 191,
-   "words_total": 847170,
+   "words_total": 847186,
    "diagrams_total": 385
   }
  ],
@@ -3804,7 +3804,7 @@
    "section": "electronics",
    "title": "Электроника и радио",
    "modules": 13,
-   "words": 57690
+   "words": 57706
   },
   {
    "day": "2026-12-21",
@@ -4073,7 +4073,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-cli-automation",
     "bf-failsafe",
@@ -4519,7 +4519,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-filters",
     "link-elrs"
@@ -4710,7 +4710,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 6,
-   "section": "electronics",
+   "section": "tools",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -6002,7 +6002,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "px4",
+   "section": "inav",
    "modules": [
     "inav-gps",
     "inav-intro",
@@ -7098,7 +7098,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "companion",
    "modules": [
     "bf-blackbox",
     "bf-pid",
@@ -7188,7 +7188,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "companion",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -8317,7 +8317,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "math",
+   "section": "px4",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -9642,7 +9642,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "px4",
    "modules": [
     "ap-intro",
     "bf-intro",
@@ -10652,7 +10652,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "link",
    "modules": [
     "el-wiring",
     "est-sensors",
@@ -11267,7 +11267,7 @@
    "diagram_scripts": 2,
    "task_banks": 2,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-custom",
     "link-elrs"
@@ -20051,7 +20051,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "foundation",
    "modules": [
     "el-dronecan",
     "ops-field"
@@ -23071,7 +23071,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "inav",
    "modules": [
     "diag-logs",
     "inav-blackbox"
@@ -23747,7 +23747,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-sitl",
     "diag-troubleshooting"
@@ -24020,7 +24020,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "electronics",
+   "section": "companion",
    "modules": [
     "el-kicad",
     "eng-docs"
@@ -24065,7 +24065,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "electronics",
    "modules": [
     "bf-setup-scratch",
     "el-power-design"
@@ -24447,10 +24447,54 @@
    "kind": "fix"
   },
   {
-   "sha": "55a66837",
-   "date": "2026-12-21T22:20:33+02:00",
+   "sha": "f3095c77",
+   "date": "2026-12-21T20:15:40+00:00",
    "day": "2026-12-21",
-   "subject": "Merge pull request #71 from irreligious86/audit/el-redundancy",
+   "subject": "rf-antennas: Backpack telemetry ratio as the ELRS docs give it (A-227)",
+   "modules_touched": 1,
+   "content_lines_added": 2,
+   "content_lines_removed": 2,
+   "i18n_files": 2,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "electronics",
+   "modules": [
+    "rf-antennas"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "9b9bd901",
+   "date": "2026-12-21T20:17:24+00:00",
+   "day": "2026-12-21",
+   "subject": "Audit register: rf-antennas lesson audit, A-227 fixed; rebuild",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "d6fca044",
+   "date": "2026-12-21T20:21:25+00:00",
+   "day": "2026-12-21",
+   "subject": "Merge remote-tracking branch 'origin/main' into audit/rf-antennas",
    "modules_touched": 0,
    "content_lines_added": 0,
    "content_lines_removed": 0,
