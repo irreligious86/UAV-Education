@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-21T19:29:24+00:00",
- "head": "41ecebc1",
+ "generated_at": "2026-12-21T19:38:47+00:00",
+ "head": "236fc6b0",
  "totals": {
   "day": "2026-12-21",
   "date": "2026-12-21T23:59:59Z",
-  "commits": 10,
+  "commits": 9,
   "modules_added": 0,
   "modules_touched": 8,
   "content_lines_added": 35,
@@ -15,7 +15,7 @@
   "modules_total": 191,
   "words_total": 847124,
   "diagrams_total": 385,
-  "commits_total": 819,
+  "commits_total": 818,
   "fc_errors_total": 241,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -579,7 +579,7 @@
   {
    "day": "2026-12-21",
    "date": "2026-12-21T23:59:59Z",
-   "commits": 10,
+   "commits": 9,
    "modules_added": 0,
    "modules_touched": 8,
    "content_lines_added": 35,
@@ -4073,7 +4073,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-cli-automation",
     "bf-failsafe",
@@ -4519,7 +4519,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-filters",
     "link-elrs"
@@ -6134,7 +6134,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "foundation",
    "modules": [
     "comp-esp32",
     "comp-raspberry",
@@ -6754,7 +6754,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "companion",
+   "section": "link",
    "modules": [
     "link-telemetry-radios",
     "mav-multi-vehicle"
@@ -7098,7 +7098,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "betaflight",
    "modules": [
     "bf-blackbox",
     "bf-pid",
@@ -7188,7 +7188,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "ardupilot",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -7214,7 +7214,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "ardupilot",
    "modules": [
     "ap-logs",
     "data-python",
@@ -7240,7 +7240,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "ardupilot",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -7292,7 +7292,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "foundation",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -7345,7 +7345,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "foundation",
    "modules": [
     "comp-intro",
     "eng-systems",
@@ -8317,7 +8317,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "math",
+   "section": "foundation",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -9167,7 +9167,7 @@
    "diagram_scripts": 6,
    "task_banks": 6,
    "quiz_banks": 6,
-   "section": "companion",
+   "section": "estimation",
    "modules": [
     "comp-jetson-nano",
     "nav-indoor",
@@ -10136,7 +10136,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "math",
+   "section": "estimation",
    "modules": [
     "est-kalman",
     "math-ode-dyn"
@@ -11267,7 +11267,7 @@
    "diagram_scripts": 2,
    "task_banks": 2,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-custom",
     "link-elrs"
@@ -11761,7 +11761,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "electronics",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -11786,7 +11786,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 3,
-   "section": "companion",
+   "section": "estimation",
    "modules": [
     "est-gnss",
     "per-visual-nav",
@@ -16725,7 +16725,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-ekf",
     "ap-intro",
@@ -20140,7 +20140,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "foundation",
    "modules": [
     "ctl-signals",
     "ops-pilot-training"
@@ -23071,7 +23071,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "inav",
+   "section": "foundation",
    "modules": [
     "diag-logs",
     "inav-blackbox"
@@ -23747,7 +23747,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "ardupilot",
    "modules": [
     "ap-sitl",
     "diag-troubleshooting"
@@ -24020,7 +24020,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "companion",
+   "section": "electronics",
    "modules": [
     "el-kicad",
     "eng-docs"
@@ -24065,7 +24065,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "electronics",
    "modules": [
     "bf-setup-scratch",
     "el-power-design"
@@ -24356,54 +24356,10 @@
    "kind": "fix"
   },
   {
-   "sha": "855872c6",
-   "date": "2026-12-21T18:39:25+00:00",
+   "sha": "759d4761",
+   "date": "2026-12-21T21:27:38+02:00",
    "day": "2026-12-21",
-   "subject": "el-wiring: the 5\" 14 AWG drop checked against the 1 % rule on 6S and 4S (A-225)",
-   "modules_touched": 1,
-   "content_lines_added": 2,
-   "content_lines_removed": 2,
-   "i18n_files": 2,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "electronics",
-   "modules": [
-    "el-wiring"
-   ],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "fix"
-  },
-  {
-   "sha": "0eb1fda4",
-   "date": "2026-12-21T18:40:36+00:00",
-   "day": "2026-12-21",
-   "subject": "Audit register: el-wiring lesson audit, A-225 fixed; rebuild",
-   "modules_touched": 0,
-   "content_lines_added": 0,
-   "content_lines_removed": 0,
-   "i18n_files": 0,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "",
-   "modules": [],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "fix"
-  },
-  {
-   "sha": "41ecebc1",
-   "date": "2026-12-21T19:27:58+00:00",
-   "day": "2026-12-21",
-   "subject": "Merge remote-tracking branch 'origin/main' into audit/el-wiring",
+   "subject": "Merge pull request #67 from irreligious86/claude/project-thread-9soi0p",
    "modules_touched": 2,
    "content_lines_added": 15,
    "content_lines_removed": 3,
@@ -24415,6 +24371,29 @@
    "modules": [
     "f-power",
     "ops-weather"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "236fc6b0",
+   "date": "2026-12-21T21:34:58+02:00",
+   "day": "2026-12-21",
+   "subject": "Merge pull request #68 from irreligious86/audit/el-wiring",
+   "modules_touched": 1,
+   "content_lines_added": 2,
+   "content_lines_removed": 2,
+   "i18n_files": 2,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "electronics",
+   "modules": [
+    "el-wiring"
    ],
    "fc_errors": 0,
    "fc_imprecise": 0,
