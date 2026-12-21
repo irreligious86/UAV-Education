@@ -196,7 +196,6 @@ Self-check: the lab is done when, without props, the switch gives `RXLOSS` in th
 ## references
 - Failsafe — Betaflight Documentation | https://betaflight.com/docs/wiki/guides/current/Failsafe | primary | A
 - Failsafe tab — Betaflight App | https://betaflight.com/docs/wiki/app/failsafe-tab | primary | A
-- Betaflight — Failsafe tab | https://betaflight.com/docs/wiki/app/failsafe-tab | secondary | B
 - Betaflight 2025.12.5 — source: `flight/failsafe.c` (the AUTO-LAND timer and disarm), `rx/rx.c` (substitution of `failsafe_throttle`), `flight/alt_hold_multirotor.c` (the descent in failsafe), `flight/pid.c` (`disarmOnImpact`) | https://github.com/betaflight/betaflight | primary | A
 
 ## checklist

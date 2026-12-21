@@ -16,7 +16,7 @@ related:
 next:
   - bf-rpm-filter
 source: i18n/en/content/betaflight/bf-failsafe.md
-source_hash: 13815f45b4eb
+source_hash: 5c6db7cbfe01
 ---
 
 ## summary
@@ -198,7 +198,6 @@ save
 ## references
 - Failsafe — Betaflight Documentation | https://betaflight.com/docs/wiki/guides/current/Failsafe | primary | A
 - Failsafe tab — Betaflight App | https://betaflight.com/docs/wiki/app/failsafe-tab | primary | A
-- Betaflight — Failsafe tab | https://betaflight.com/docs/wiki/app/failsafe-tab | secondary | B
 - Betaflight 2025.12.5 — вихідний код: `flight/failsafe.c` (таймер і дизарм AUTO-LAND), `rx/rx.c` (підставляння `failsafe_throttle`), `flight/alt_hold_multirotor.c` (зниження у failsafe), `flight/pid.c` (`disarmOnImpact`) | https://github.com/betaflight/betaflight | primary | A
 
 ## checklist
