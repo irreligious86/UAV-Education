@@ -27,7 +27,7 @@ related:
 next:
   - ops-field
 source: i18n/en/content/foundation/ops-weather.md
-source_hash: 0f86ddaf7ea1
+source_hash: e291bc90de7d
 ---
 
 ## summary
@@ -57,6 +57,7 @@ source_hash: 0f86ddaf7ea1
 
 ### Холод и батареи
 - Внутреннее сопротивление литиевых элементов на холоде растёт в разы: под нагрузкой напряжение проседает сильнее, полётник раньше видит «низкое напряжение», а реально отданная ёмкость падает.
+- Насколько: батарея, которая при 27 °C отдаёт 100 % ёмкости, при −18 °C обычно отдаёт только около 50 % (BU-501); ёмкость возвращается, когда банки прогреются.
 - Правила: батареи держать в тепле (внутренний карман, термосумка, грелка) до 20–25 °C перед взлётом; первые 30–60 с — висение на малом газу, пока банки греются собственным током; порог предупреждения по напряжению не снижать «чтобы не пищало»; время полёта планировать на 20–30 % короче летнего (30–60 с и 20–30 % — ориентиры курса; потеря зависит от температуры банок и химии — проверяй, сколько мА·ч заряжатель вернул после зимнего полёта).
 - LiPo **не заряжать** холодными (ниже ~5–10 °C: порог зависит от производителя, у Gens Ace — 10 °C, см. f-power) — литий осаждается на аноде, банка деградирует и становится опасной.
 - Механика и электроника: густая смазка, хрупкий пластик, конденсат при заносе холодного аппарата в тепло — дать прогреться в закрытом кейсе, прежде чем включать.
@@ -150,6 +151,7 @@ print(f"DA {da:.0f} м, ρ/ρ0 {r:.2f}, тяга {r:.0%}, мощность ви�
 - NOAA Aviation Weather Center — decoded METAR/TAF | https://aviationweather.gov/data/metar/ | primary | A
 - NASA — Earth Atmosphere Model (standard atmosphere) | https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html | primary | B
 - FAA — Pilot's Handbook of Aeronautical Knowledge (Weather Theory, Density Altitude) | https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak | primary | A
+- Battery University — BU-501: Discharging at High and Low Temperatures (ёмкость при −18 °C около 50 % от ёмкости при 27 °C; дата обращения 2026-12-20) | https://batteryuniversity.com/article/bu-501-discharging-at-high-and-low-temperatures | secondary | B
 
 ## checklist
 - Считаю ветер на рабочей высоте по ветру на 10 м и учитываю порывы

@@ -55,6 +55,7 @@ A propeller's thrust is proportional to the air density ρ, and the power needed
 
 ### Cold and batteries
 - The internal resistance of lithium cells grows several times in the cold: under load the voltage sags more, the flight controller sees “low voltage” sooner, and the capacity actually delivered falls.
+- How much: a battery that gives 100 % of its capacity at 27 °C typically gives only about 50 % at −18 °C (BU-501); the capacity comes back when the cells warm up.
 - Rules: keep batteries warm (an inside pocket, an insulated bag, a heat pack) at 20–25 °C before takeoff; for the first 30–60 s hover at low throttle while the cells warm up from their own current; do not lower the voltage warning threshold “so it stops beeping”; plan the flight time 20–30 % shorter than in summer (the 30–60 s and 20–30 % are course guidelines; the loss depends on the cell temperature and chemistry, so check the mAh the charger puts back after a winter flight).
 - **Do not charge** LiPo when cold (below ~5–10 °C: the threshold depends on the manufacturer, Gens Ace says 10 °C, see f-power), because lithium plates on the anode, the cell degrades and becomes dangerous.
 - Mechanics and electronics: thickened grease, brittle plastic, condensation when you bring a cold aircraft into the warmth; let it warm up in a closed case before powering it on.
@@ -148,6 +149,7 @@ Self-check: the lab is done when the wind-by-height table is calculated, and the
 - NOAA Aviation Weather Center — decoded METAR/TAF | https://aviationweather.gov/data/metar/ | primary | A
 - NASA — Earth Atmosphere Model (standard atmosphere) | https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html | primary | B
 - FAA — Pilot's Handbook of Aeronautical Knowledge (Weather Theory, Density Altitude) | https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak | primary | A
+- Battery University — BU-501: Discharging at High and Low Temperatures (capacity at −18 °C about 50 % of that at 27 °C; accessed 2026-12-20) | https://batteryuniversity.com/article/bu-501-discharging-at-high-and-low-temperatures | secondary | B
 
 ## checklist
 - I calculate the wind at the working altitude from the wind at 10 m and account for gusts
