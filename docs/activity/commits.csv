@@ -1,6 +1,10 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
-2026-12-21T09:23:32+00:00,6e81200d,fix,electronics,"el-power-design: compare the TVS clamp with the 38 V absolute maximum (ru, en, uk)",1,0,6,6,0,0,0,el-power-design
-2026-12-21T08:40:35+00:00,77156275,fix,,"Audit register: el-power-design lesson audit (clean, A-221 low) and rebuild",0,0,0,0,0,0,0,
+2026-12-21T09:46:42+00:00,778f9c01,fix,electronics,Merge remote-tracking branch 'origin/main' into audit/el-battery-packs,1,0,6,6,0,0,0,el-power-design
+2026-12-21T09:25:32+00:00,26ece28e,fix,,"Audit register: A-219 rejected, quiz renderers shuffle options (course-wide check)",0,0,0,0,0,0,0,
+2026-12-21T09:23:02+00:00,cf087d73,fix,,Audit register: A-218 and A-220 fixed (Alex's answers of 21 Dec) and rebuild,0,0,0,0,0,0,0,
+2026-12-21T09:22:10+00:00,86d5c8f2,fix,electronics,"el-battery-packs: charge temperature 0–45 °C and LiFePO4 Wh/kg from a datasheet (ru, en, uk)",1,0,5,4,0,0,0,el-battery-packs
+2026-12-21T08:34:27+00:00,2af76824,fix,,Audit register: el-battery-packs lesson audit (A-216 to A-220) and rebuild,0,0,0,0,0,0,0,
+2026-12-21T08:32:20+00:00,238893a1,fix,electronics,"el-battery-packs audit: source label and a capital letter (ru, en, uk)",1,0,3,3,0,0,0,el-battery-packs
 2026-12-20T21:50:38+02:00,fa75378a,new,companion,Merge pull request #59 from irreligious86/claude/project-thread-ayrspj-own-distro,2,1,199,2,0,0,0,comp-field-updates comp-own-distro
 2026-12-20T21:50:05+02:00,4da717e3,new,companion,Merge pull request #58 from irreligious86/claude/project-thread-ayrspj,2,1,214,2,0,0,0,comp-field-updates comp-resilient-linux
 2026-12-20T21:02:17+02:00,46eadbc0,new,companion,Merge pull request #57 from irreligious86/claude/project-thread-ayrspj,1,1,246,0,0,0,0,comp-resilient-linux
@@ -8,7 +12,7 @@ date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,
 2026-12-19T01:37:14+02:00,d12fbe97,fix,electronics,Merge pull request #55 from irreligious86/claude/project-thread-au6w2s,1,0,3,3,0,0,0,el-emi
 2026-12-18T19:05:55+02:00,931e416d,fix,betaflight,Merge pull request #54 from irreligious86/claude/project-thread-au6w2s,2,0,6,5,0,0,0,bf-setup-scratch el-power-design
 2026-12-17T23:57:32+00:00,5e80013b,infra,,Plan: record the 17 Dec merge run (24 PRs on main),0,0,0,0,0,0,0,
-2026-12-18T01:48:49+02:00,ca3d8a0d,deepen,electronics,Merge pull request #44 from irreligious86/schematics-s3,2,0,41,5,0,0,0,el-kicad eng-docs
+2026-12-18T01:48:49+02:00,ca3d8a0d,deepen,companion,Merge pull request #44 from irreligious86/schematics-s3,2,0,41,5,0,0,0,el-kicad eng-docs
 2026-12-18T01:34:51+02:00,859c3af4,new,electronics,Merge pull request #53 from irreligious86/link-rf-quality,1,1,260,0,0,0,0,rf-link-quality
 2026-12-18T01:28:03+02:00,b2094530,infra,,Merge pull request #45 from irreligious86/stubs-cleanup,0,0,0,0,0,0,0,
 2026-12-18T01:18:51+02:00,d7725729,fix,betaflight,Merge pull request #50 from irreligious86/a214-bf-gps-wait,1,0,2,2,0,0,0,bf-gps-setup
