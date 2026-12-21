@@ -274,7 +274,7 @@ print(f"with {VZ:.0f} V Zener + {RG / 1e3:.0f} kOhm: VGS = -{VZ:.0f} V, Zener {i
 # --- 8. TVS on the 6S bus (Littelfuse SMBJ, 600 W 10/1000 us): stand-off >= full charge,
 #        clamp at rated pulse current <= the BEC's absolute maximum input
 TVS = [("SMBJ24A", 24.0, 26.7, 29.5, 38.9), ("SMBJ26A", 26.0, 28.9, 31.9, 42.1), ("SMBJ28A", 28.0, 31.1, 34.4, 45.4)]
-for bec_max in (36.0, 60.0):
+for bec_max in (38.0, 60.0):
     for name, vr, vbr, vbr_max, vc in TVS:
         ok_vr = vr >= V_FULL; ok_vc = vc <= bec_max
         print(f"{name} vs {V_FULL} V bus, BEC max {bec_max:.0f} V: VR {vr} V {'ok' if ok_vr else 'below full charge'}, "
@@ -313,9 +313,9 @@ precharge 10 Ohm: I_peak 2.5 A, tau 10.4 ms, 5tau 52 ms, P_peak 64 W
 reverse protection 2 A: Schottky 0.4 V -> 0.8 W; P-MOSFET 10 mOhm -> 0.04 W
 P-MOSFET gate without clamp: VGS = -25.2 V, limit +-20 V -> over the limit
 with 12 V Zener + 10 kOhm: VGS = -12 V, Zener 1.32 mA, 16 mW, resistor 17 mW
-SMBJ24A vs 25.2 V bus, BEC max 36 V: VR 24.0 V below full charge, VC 38.9 V above BEC max
-SMBJ26A vs 25.2 V bus, BEC max 36 V: VR 26.0 V ok, VC 42.1 V above BEC max
-SMBJ28A vs 25.2 V bus, BEC max 36 V: VR 28.0 V ok, VC 45.4 V above BEC max
+SMBJ24A vs 25.2 V bus, BEC max 38 V: VR 24.0 V below full charge, VC 38.9 V above BEC max
+SMBJ26A vs 25.2 V bus, BEC max 38 V: VR 26.0 V ok, VC 42.1 V above BEC max
+SMBJ28A vs 25.2 V bus, BEC max 38 V: VR 28.0 V ok, VC 45.4 V above BEC max
 SMBJ24A vs 25.2 V bus, BEC max 60 V: VR 24.0 V below full charge, VC 38.9 V ok
 SMBJ26A vs 25.2 V bus, BEC max 60 V: VR 26.0 V ok, VC 42.1 V ok
 SMBJ28A vs 25.2 V bus, BEC max 60 V: VR 28.0 V ok, VC 45.4 V ok
@@ -371,7 +371,7 @@ Self-check: the lab is done when (calculation path) the step 3 script produced o
   - Possible cause: the pack voltage under load drops below the BEC's minimum input.
   - What to do: compare the BEC's minimum input from the datasheet with the voltage at the end of the flight at the peak; a BEC with a lower minimum input or a separate BEC for the FC.
 - **Symptom:** the BEC burned out during braking on 6S, although there is a TVS at its input
-  - Possible cause: the TVS clamping voltage at pulse current is above the BEC's input limit (SMBJ26A: 42.1 V, while the BEC is rated for 36 V).
+  - Possible cause: the TVS clamping voltage at pulse current is above the BEC's input limit (SMBJ26A: 42.1 V, while the LMR33630's absolute maximum input is 38 V).
   - What to do: compare VC from the TVS datasheet with the BEC's absolute maximum input; use a BEC with a higher input limit, or a TVS with a lower VC while keeping VR at 25.2 V or above.
 - **Symptom:** the reverse polarity P-MOSFET died the first time it was powered on 6S, though it worked on 4S
   - Possible cause: the gate has no Zener, so VGS = −25.2 V against a ±20 V limit.

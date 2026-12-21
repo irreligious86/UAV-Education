@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-21T09:25:31+00:00",
- "head": "cf087d73",
+ "generated_at": "2026-12-21T09:24:13+00:00",
+ "head": "6e81200d",
  "totals": {
   "day": "2026-12-21",
   "date": "2026-12-21T23:59:59Z",
-  "commits": 4,
+  "commits": 2,
   "modules_added": 0,
   "modules_touched": 1,
-  "content_lines_added": 8,
-  "content_lines_removed": 7,
+  "content_lines_added": 6,
+  "content_lines_removed": 6,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 191,
-  "words_total": 846489,
+  "words_total": 846402,
   "diagrams_total": 385,
-  "commits_total": 81,
+  "commits_total": 79,
   "fc_errors_total": 0,
   "fc_imprecise_total": 0,
   "fc_nits_total": 0
@@ -144,16 +144,16 @@
   {
    "day": "2026-12-21",
    "date": "2026-12-21T23:59:59Z",
-   "commits": 4,
+   "commits": 2,
    "modules_added": 0,
    "modules_touched": 1,
-   "content_lines_added": 8,
-   "content_lines_removed": 7,
+   "content_lines_added": 6,
+   "content_lines_removed": 6,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 191,
-   "words_total": 846489,
+   "words_total": 846402,
    "diagrams_total": 385
   }
  ],
@@ -919,7 +919,7 @@
    "section": "electronics",
    "title": "Электроника и радио",
    "modules": 13,
-   "words": 57608
+   "words": 57521
   },
   {
    "day": "2026-12-21",
@@ -2164,7 +2164,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "inav",
+   "section": "foundation",
    "modules": [
     "diag-logs",
     "inav-blackbox"
@@ -3292,33 +3292,10 @@
    "kind": "new"
   },
   {
-   "sha": "238893a1",
-   "date": "2026-12-21T08:32:20+00:00",
+   "sha": "77156275",
+   "date": "2026-12-21T08:40:35+00:00",
    "day": "2026-12-21",
-   "subject": "el-battery-packs audit: source label and a capital letter (ru, en, uk)",
-   "modules_touched": 1,
-   "content_lines_added": 3,
-   "content_lines_removed": 3,
-   "i18n_files": 2,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "electronics",
-   "modules": [
-    "el-battery-packs"
-   ],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "fix"
-  },
-  {
-   "sha": "2af76824",
-   "date": "2026-12-21T08:34:27+00:00",
-   "day": "2026-12-21",
-   "subject": "Audit register: el-battery-packs lesson audit (A-216 to A-220) and rebuild",
+   "subject": "Audit register: el-power-design lesson audit (clean, A-221 low) and rebuild",
    "modules_touched": 0,
    "content_lines_added": 0,
    "content_lines_removed": 0,
@@ -3336,42 +3313,21 @@
    "kind": "fix"
   },
   {
-   "sha": "86d5c8f2",
-   "date": "2026-12-21T09:22:10+00:00",
+   "sha": "6e81200d",
+   "date": "2026-12-21T09:23:32+00:00",
    "day": "2026-12-21",
-   "subject": "el-battery-packs: charge temperature 0–45 °C and LiFePO4 Wh/kg from a datasheet (ru, en, uk)",
+   "subject": "el-power-design: compare the TVS clamp with the 38 V absolute maximum (ru, en, uk)",
    "modules_touched": 1,
-   "content_lines_added": 5,
-   "content_lines_removed": 4,
+   "content_lines_added": 6,
+   "content_lines_removed": 6,
    "i18n_files": 2,
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
    "section": "electronics",
    "modules": [
-    "el-battery-packs"
+    "el-power-design"
    ],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "fix"
-  },
-  {
-   "sha": "cf087d73",
-   "date": "2026-12-21T09:23:02+00:00",
-   "day": "2026-12-21",
-   "subject": "Audit register: A-218 and A-220 fixed (Alex's answers of 21 Dec) and rebuild",
-   "modules_touched": 0,
-   "content_lines_added": 0,
-   "content_lines_removed": 0,
-   "i18n_files": 0,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "",
-   "modules": [],
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
