@@ -23,7 +23,7 @@ related:
 next:
   - el-measure
 source: i18n/en/content/electronics/el-power-design.md
-source_hash: afa8efc1f1c9
+source_hash: 370be1ae45b8
 ---
 
 ## summary
@@ -276,7 +276,7 @@ print(f"with {VZ:.0f} V Zener + {RG / 1e3:.0f} kOhm: VGS = -{VZ:.0f} V, Zener {i
 # --- 8. TVS on the 6S bus (Littelfuse SMBJ, 600 W 10/1000 us): stand-off >= full charge,
 #        clamp at rated pulse current <= the BEC's absolute maximum input
 TVS = [("SMBJ24A", 24.0, 26.7, 29.5, 38.9), ("SMBJ26A", 26.0, 28.9, 31.9, 42.1), ("SMBJ28A", 28.0, 31.1, 34.4, 45.4)]
-for bec_max in (36.0, 60.0):
+for bec_max in (38.0, 60.0):
     for name, vr, vbr, vbr_max, vc in TVS:
         ok_vr = vr >= V_FULL; ok_vc = vc <= bec_max
         print(f"{name} vs {V_FULL} V bus, BEC max {bec_max:.0f} V: VR {vr} V {'ok' if ok_vr else 'below full charge'}, "
@@ -315,9 +315,9 @@ precharge 10 Ohm: I_peak 2.5 A, tau 10.4 ms, 5tau 52 ms, P_peak 64 W
 reverse protection 2 A: Schottky 0.4 V -> 0.8 W; P-MOSFET 10 mOhm -> 0.04 W
 P-MOSFET gate without clamp: VGS = -25.2 V, limit +-20 V -> over the limit
 with 12 V Zener + 10 kOhm: VGS = -12 V, Zener 1.32 mA, 16 mW, resistor 17 mW
-SMBJ24A vs 25.2 V bus, BEC max 36 V: VR 24.0 V below full charge, VC 38.9 V above BEC max
-SMBJ26A vs 25.2 V bus, BEC max 36 V: VR 26.0 V ok, VC 42.1 V above BEC max
-SMBJ28A vs 25.2 V bus, BEC max 36 V: VR 28.0 V ok, VC 45.4 V above BEC max
+SMBJ24A vs 25.2 V bus, BEC max 38 V: VR 24.0 V below full charge, VC 38.9 V above BEC max
+SMBJ26A vs 25.2 V bus, BEC max 38 V: VR 26.0 V ok, VC 42.1 V above BEC max
+SMBJ28A vs 25.2 V bus, BEC max 38 V: VR 28.0 V ok, VC 45.4 V above BEC max
 SMBJ24A vs 25.2 V bus, BEC max 60 V: VR 24.0 V below full charge, VC 38.9 V ok
 SMBJ26A vs 25.2 V bus, BEC max 60 V: VR 26.0 V ok, VC 42.1 V ok
 SMBJ28A vs 25.2 V bus, BEC max 60 V: VR 28.0 V ok, VC 45.4 V ok
@@ -373,7 +373,7 @@ SMBJ28A vs 25.2 V bus, BEC max 60 V: VR 28.0 V ok, VC 45.4 V ok
   - Можлива причина: напруга пакета під навантаженням падає нижче за мінімальний вхід BEC.
   - Що зробити: звірити мінімальний вхід BEC із даташита з напругою наприкінці польоту на піку; BEC з нижчим входом або окремий BEC для FC.
 - **Симптом:** BEC згорів під час гальмування на 6S, хоча на вході стоїть TVS
-  - Можлива причина: напруга обмеження TVS за імпульсного струму вища за межу входу BEC (SMBJ26A — 42.1 В, а BEC розрахований на 36 В).
+  - Можлива причина: напруга обмеження TVS за імпульсного струму вища за межу входу BEC (SMBJ26A — 42.1 В, а абсолютний максимум входу LMR33630 — 38 В).
   - Що зробити: звірити VC із паспорта TVS з абсолютним максимумом входу BEC; BEC із більшою межею входу або TVS із меншою VC за VR не нижче 25.2 В.
 - **Симптом:** P-MOSFET захисту від переплутаної полярності помер під час першого ввімкнення на 6S, а на 4S працював
   - Можлива причина: затвор без стабілітрона, VGS = −25.2 В за межі ±20 В.
