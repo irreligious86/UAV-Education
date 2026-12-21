@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-21T08:40:25+00:00",
- "head": "fa75378a",
+ "generated_at": "2026-12-21T09:24:13+00:00",
+ "head": "6e81200d",
  "totals": {
-  "day": "2026-12-20",
-  "date": "2026-12-20T23:59:59Z",
-  "commits": 4,
-  "modules_added": 3,
-  "modules_touched": 3,
-  "content_lines_added": 659,
-  "content_lines_removed": 4,
+  "day": "2026-12-21",
+  "date": "2026-12-21T23:59:59Z",
+  "commits": 2,
+  "modules_added": 0,
+  "modules_touched": 1,
+  "content_lines_added": 6,
+  "content_lines_removed": 6,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 191,
-  "words_total": 846401,
+  "words_total": 846402,
   "diagrams_total": 385,
-  "commits_total": 77,
+  "commits_total": 79,
   "fc_errors_total": 0,
   "fc_imprecise_total": 0,
   "fc_nits_total": 0
@@ -139,6 +139,21 @@
    "fc_nits": 0,
    "modules_total": 191,
    "words_total": 846401,
+   "diagrams_total": 385
+  },
+  {
+   "day": "2026-12-21",
+   "date": "2026-12-21T23:59:59Z",
+   "commits": 2,
+   "modules_added": 0,
+   "modules_touched": 1,
+   "content_lines_added": 6,
+   "content_lines_removed": 6,
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_total": 191,
+   "words_total": 846402,
    "diagrams_total": 385
   }
  ],
@@ -866,6 +881,97 @@
   },
   {
    "day": "2026-12-20",
+   "section": "tools",
+   "title": "Инструменты",
+   "modules": 7,
+   "words": 20685
+  },
+  {
+   "day": "2026-12-21",
+   "section": "ardupilot",
+   "title": "ArduPilot",
+   "modules": 27,
+   "words": 131304
+  },
+  {
+   "day": "2026-12-21",
+   "section": "betaflight",
+   "title": "Betaflight",
+   "modules": 23,
+   "words": 133399
+  },
+  {
+   "day": "2026-12-21",
+   "section": "companion",
+   "title": "Companion",
+   "modules": 35,
+   "words": 115370
+  },
+  {
+   "day": "2026-12-21",
+   "section": "design",
+   "title": "Конструктор",
+   "modules": 4,
+   "words": 18331
+  },
+  {
+   "day": "2026-12-21",
+   "section": "electronics",
+   "title": "Электроника и радио",
+   "modules": 13,
+   "words": 57521
+  },
+  {
+   "day": "2026-12-21",
+   "section": "estimation",
+   "title": "Навигация и оценка состояния",
+   "modules": 9,
+   "words": 42904
+  },
+  {
+   "day": "2026-12-21",
+   "section": "foundation",
+   "title": "Фундамент",
+   "modules": 24,
+   "words": 89874
+  },
+  {
+   "day": "2026-12-21",
+   "section": "inav",
+   "title": "INAV",
+   "modules": 17,
+   "words": 81357
+  },
+  {
+   "day": "2026-12-21",
+   "section": "link",
+   "title": "Радиолинк",
+   "modules": 9,
+   "words": 45766
+  },
+  {
+   "day": "2026-12-21",
+   "section": "math",
+   "title": "Математика",
+   "modules": 3,
+   "words": 8417
+  },
+  {
+   "day": "2026-12-21",
+   "section": "px4",
+   "title": "PX4",
+   "modules": 14,
+   "words": 76625
+  },
+  {
+   "day": "2026-12-21",
+   "section": "ros2",
+   "title": "ROS 2",
+   "modules": 6,
+   "words": 24849
+  },
+  {
+   "day": "2026-12-21",
    "section": "tools",
    "title": "Инструменты",
    "modules": 7,
@@ -2058,7 +2164,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "inav",
+   "section": "foundation",
    "modules": [
     "diag-logs",
     "inav-blackbox"
@@ -2734,7 +2840,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-sitl",
     "diag-troubleshooting"
@@ -3184,6 +3290,50 @@
     "comp-own-distro"
    ],
    "kind": "new"
+  },
+  {
+   "sha": "77156275",
+   "date": "2026-12-21T08:40:35+00:00",
+   "day": "2026-12-21",
+   "subject": "Audit register: el-power-design lesson audit (clean, A-221 low) and rebuild",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "6e81200d",
+   "date": "2026-12-21T09:23:32+00:00",
+   "day": "2026-12-21",
+   "subject": "el-power-design: compare the TVS clamp with the 38 V absolute maximum (ru, en, uk)",
+   "modules_touched": 1,
+   "content_lines_added": 6,
+   "content_lines_removed": 6,
+   "i18n_files": 2,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "electronics",
+   "modules": [
+    "el-power-design"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
   }
  ]
 }
