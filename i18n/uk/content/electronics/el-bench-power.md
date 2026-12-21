@@ -26,7 +26,7 @@ related:
 next:
   - el-emi
 source: i18n/en/content/electronics/el-bench-power.md
-source_hash: 3698d272b9e5
+source_hash: f9c4e3d4bc78
 ---
 
 ## summary
