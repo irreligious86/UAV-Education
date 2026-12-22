@@ -14,10 +14,9 @@
   function on() { return settings().lessonTips !== false; }
 
   var cards = null, loading = null, pop = null, owner = null;
-  function base() {
-    var s = document.querySelector('script[src$="assets/lesson-ref.js"]');
-    return s ? s.getAttribute("src").replace(/assets\/lesson-ref\.js$/, "") : "";
-  }
+  // the page's own language tree ("../" on m/ in every language), as in assets/nav.js; the script's src would
+  // point at the shared assets and so at the Russian index
+  function base() { return document.body.getAttribute("data-base") || ""; }
   function load() {
     if (cards) return Promise.resolve(cards);
     if (!loading) loading = fetch(base() + "api/v1/lessons.json").then(function (r) { return r.json(); })
@@ -34,10 +33,10 @@
   }
   function place(a) {
     var r = a.getBoundingClientRect(), w = Math.min(320, document.documentElement.clientWidth - 24);
-    var left = Math.max(12, Math.min(r.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - w - 12));
-    pop.style.width = w + "px";
+    var left = Math.max(12, Math.min(r.left, document.documentElement.clientWidth - w - 12));
+    pop.style.width = w + "px";                  // position: fixed, so viewport coordinates wherever the card sits in the DOM
     pop.style.left = left + "px";
-    pop.style.top = (r.bottom + window.scrollY + 6) + "px";
+    pop.style.top = (r.bottom + 6) + "px";
   }
   function open(a) {
     close(false);
@@ -48,7 +47,8 @@
     pop.setAttribute("role", "dialog");
     pop.setAttribute("aria-label", T("Подсказка об уроке"));
     pop.appendChild(el("p", "gc-muted lesson-pop__meta", T("Загружаю…")));
-    document.body.appendChild(pop);
+    a.insertAdjacentElement("afterend", pop);   // in the Tab order right after the link
+    pop.addEventListener("focusout", function (e) { if (pop && !pop.contains(e.relatedTarget) && e.relatedTarget !== owner) close(false); });
     a.setAttribute("aria-expanded", "true");
     a.setAttribute("aria-controls", "lesson-pop");
     place(a);
@@ -88,6 +88,7 @@
     if (e.key === "Escape" && pop) { e.preventDefault(); close(true); }
   });
   window.addEventListener("resize", function () { if (pop && owner) place(owner); });
+  window.addEventListener("scroll", function () { if (pop && owner) place(owner); }, { passive: true });
 
   function initSetting() {
     var box = document.querySelector("[data-lesson-tips]");
