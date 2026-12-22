@@ -137,6 +137,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     sync.setAttribute("data-state", s.sync === "saved" ? "ok" : s.sync === "offline" ? "caution" : "");
     var again = $("[data-acc-sync-now]"); if (again) again.hidden = !(s.sync === "offline" || s.sync === "error");   // saving is automatic; the button appears only when it failed
     $("[data-acc-admin]").hidden = !s.isStaff;
+    $("[data-acc-super]").hidden = !s.isSuperadmin;   // the 3D course structure (pages/course-3d.html): the superadmin only, for now
     loadGroups(s);
     loadFeedback(s);
     var rename = document.querySelector('[data-form="rename"] input');
