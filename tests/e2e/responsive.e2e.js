@@ -45,7 +45,7 @@ const NO_THEMES = new Set(["curriculum/curriculum.html"]);
   let n = 0;
   for (const theme of THEMES) {
     for (const size of SIZES) {
-      const ctx = await browser.newContext({ viewport: { width: size.width, height: size.height } });
+      const ctx = await browser.newContext({ locale: "ru-RU", viewport: { width: size.width, height: size.height } });
       await ctx.addInitScript(FAKE);
       await ctx.addInitScript((t) => {
         try { localStorage.setItem("uav-student:settings", JSON.stringify({ theme: t })); } catch (e) { /* storage off */ }
@@ -98,7 +98,7 @@ const NO_THEMES = new Set(["curriculum/curriculum.html"]);
   // the lesson contents rail stays left of the text on any wide screen (it slid under the title on 1900px, Alex 22 Dec)
   for (const theme of ["dark", "soft-dark"]) {
     for (const width of [1280, 1920, 2560]) {
-      const ctx = await browser.newContext({ viewport: { width, height: 900 } });
+      const ctx = await browser.newContext({ locale: "ru-RU", viewport: { width, height: 900 } });
       await ctx.addInitScript(FAKE);
       await ctx.addInitScript((t) => { localStorage.setItem("uav-student:settings", JSON.stringify({ theme: t })); }, theme);
       const page = await ctx.newPage();
@@ -113,9 +113,38 @@ const NO_THEMES = new Set(["curriculum/curriculum.html"]);
       const where = `m/f-power.html @ ${width}px, theme ${theme}`;
       if (r.tocRight > r.textLeft - 8) problems.push(`${where}: contents rail (right ${r.tocRight}) runs into the text (left ${r.textLeft})`);
       if (r.gap > 48) problems.push(`${where}: ${r.gap}px between the lesson bar and the lesson`);
+      // back to the top (Alex, 22 Dec): hidden at the top, shown a screen down, takes the page back
+      if (await page.isVisible(".to-top")) problems.push(`${where}: the back-to-top button shows at the top`);
+      await page.evaluate(() => window.scrollTo(0, innerHeight * 2));
+      await page.waitForSelector(".to-top", { state: "visible", timeout: 3000 }).catch(() => problems.push(`${where}: no back-to-top button a screen down`));
+      if (await page.isVisible(".to-top")) {
+        await page.click(".to-top");
+        await page.waitForFunction(() => window.scrollY === 0, null, { timeout: 5000 }).catch(() => problems.push(`${where}: back-to-top did not reach the top`));
+      }
       await ctx.close();
       console.log(`ok ${++n} - lesson contents rail beside the text at ${width}px, theme ${theme}`);
     }
+  }
+  // on a phone the button is small and sits above the tab bar and the soft lesson bar (Alex, 22 Dec)
+  for (const theme of ["dark", "soft-dark"]) {
+    const ctx = await browser.newContext({ locale: "ru-RU", viewport: { width: 360, height: 780 } });
+    await ctx.addInitScript(FAKE);
+    await ctx.addInitScript((t) => { localStorage.setItem("uav-student:settings", JSON.stringify({ theme: t })); }, theme);
+    const page = await ctx.newPage();
+    await page.goto(`${BASE}/m/f-power.html`, { waitUntil: "networkidle" });
+    await page.evaluate(() => window.scrollTo(0, innerHeight));
+    const where = `m/f-power.html @ phone 360px, theme ${theme}`;
+    await page.waitForSelector(".to-top", { state: "visible", timeout: 3000 }).catch(() => problems.push(`${where}: no back-to-top button`));
+    const r = await page.evaluate(() => {
+      const b = document.querySelector(".to-top").getBoundingClientRect();
+      const bars = [...document.querySelectorAll(".site-header .gc-nav, .lesson-bar")].map((e) => e.getBoundingClientRect())
+        .filter((e) => e.height && e.top > innerHeight / 2);   // the bars at the bottom of the screen
+      return { w: b.width, bottom: b.bottom, top: Math.min(...bars.map((e) => e.top), innerHeight) };
+    });
+    if (r.w < 40) problems.push(`${where}: back-to-top tap area ${r.w}px`);
+    if (r.bottom > r.top + 1) problems.push(`${where}: back-to-top (bottom ${r.bottom}) covers a bottom bar (top ${r.top})`);
+    await ctx.close();
+    console.log(`ok ${++n} - back-to-top on a phone above the bottom bars, theme ${theme}`);
   }
   await browser.close();
   if (problems.length) {

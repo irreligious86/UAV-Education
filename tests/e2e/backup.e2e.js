@@ -32,7 +32,7 @@ const DOC = { done: [], checks: [LAB(0), LAB(1), LAB(2), LAB(3)],
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "uav-backup-"));
 
   const device = async () => {
-    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+    const ctx = await browser.newContext({ locale: "ru-RU", viewport: { width: 1280, height: 900 }, acceptDownloads: true });
     await ctx.addInitScript(() => { window.UAV_BACKEND = { enabled: false, url: "", anonKey: "" }; });
     const p = await ctx.newPage();
     p.on("pageerror", (e) => errors.push(e.message));

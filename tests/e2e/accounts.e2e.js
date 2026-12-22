@@ -17,7 +17,7 @@ const LOCAL = "uav-student:progress:v1";
 
   // 1. flag off: nothing changes (the live config has accounts on, so switch them off for this block)
   {
-    const ctx = await browser.newContext();
+    const ctx = await browser.newContext({ locale: "ru-RU" });
     await ctx.addInitScript(() => { window.UAV_BACKEND = { enabled: false, url: "", anonKey: "" }; });
     const p = await ctx.newPage(); watch(p);
     await p.goto(`${BASE}/pages/account.html`, { waitUntil: "networkidle" });
@@ -39,7 +39,7 @@ const LOCAL = "uav-student:progress:v1";
 
   // 1b. sign-up closed (signupOpen: false while the server cannot send mail): no register tab, a note instead
   {
-    const ctx = await browser.newContext();
+    const ctx = await browser.newContext({ locale: "ru-RU" });
     await ctx.addInitScript(FAKE);
     await ctx.addInitScript(() => { window.UAV_BACKEND.signupOpen = false; });
     const p = await ctx.newPage(); watch(p);
@@ -54,7 +54,7 @@ const LOCAL = "uav-student:progress:v1";
   // 1c. the form says what is wrong itself (docs/MULTIUSER-PLAN.md §15): the phone keyboard capitalises the name,
   // and a case-sensitive pattern used to stop the form with no message anyone could read on a phone.
   {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 860 } });
+    const ctx = await browser.newContext({ locale: "ru-RU", viewport: { width: 390, height: 860 } });
     await ctx.addInitScript(FAKE);
     const p = await ctx.newPage(); watch(p);
     await p.goto(`${BASE}/pages/account.html`, { waitUntil: "networkidle" });
@@ -83,7 +83,7 @@ const LOCAL = "uav-student:progress:v1";
     await ctx.close(); ok("register: the page names a bad field itself; a name keeps its case, Cyrillic and inner punctuation");
   }
 
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 860 } });
+  const ctx = await browser.newContext({ locale: "ru-RU", viewport: { width: 390, height: 860 } });
   await ctx.addInitScript(FAKE);
   const p = await ctx.newPage(); watch(p);
   await p.goto(`${BASE}/index.html`, { waitUntil: "networkidle" });
@@ -329,7 +329,7 @@ const LOCAL = "uav-student:progress:v1";
   // 10. the invitee's side of the letter: the link signs him in with a password nobody knows, so the account page
   // asks for one of his own, and stops asking once he has set it
   {
-    const c2 = await browser.newContext();
+    const c2 = await browser.newContext({ locale: "ru-RU" });
     await c2.addInitScript(FAKE);
     const q = await c2.newPage(); watch(q);
     await q.goto(`${BASE}/index.html`, { waitUntil: "networkidle" });
@@ -352,7 +352,7 @@ const LOCAL = "uav-student:progress:v1";
 
   // 11. the code from a letter (Alex, 8 December: the link gave a 404 and there was nowhere to type the code)
   {
-    const c3 = await browser.newContext({ viewport: { width: 390, height: 860 } });
+    const c3 = await browser.newContext({ locale: "ru-RU", viewport: { width: 390, height: 860 } });
     await c3.addInitScript(FAKE);
     const q = await c3.newPage(); const errs3 = []; q.on("pageerror", (e) => errs3.push(e.message));
     await q.goto(`${BASE}/index.html`, { waitUntil: "networkidle" });

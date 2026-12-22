@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Следование рельефу: terrain data, дальномер, TERRAIN_*, безопасность — UAV Education</title>
   <meta name="description" content="различать высоту AMSL, над домом и над рельефом и выбирать источник рельефа: база TERRAIN_* или дальномер (WPNAV_RFND_USE, SURFTRAK_MODE) проверять загрузку тайлов до вылета и настраивать RTL_ALT_TYPE / RTL_ALT под гребень на пути домой находить в логе просадку высоты над землёй на склоне и terrain failsafe (ERR 23, MODE.Rsn 11, RFND.Stat) и объяснять их причины">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UAV Education">
+  <meta property="og:title" content="Следование рельефу: terrain data, дальномер, TERRAIN_*, безопасность — UAV Education">
+  <meta property="og:description" content="различать высоту AMSL, над домом и над рельефом и выбирать источник рельефа: база TERRAIN_* или дальномер (WPNAV_RFND_USE, SURFTRAK_MODE) проверять загрузку тайлов до вылета и настраивать RTL_ALT_TYPE / RTL_ALT под гребень на пути домой находить в логе просадку высоты над землёй на склоне и terrain failsafe (ERR 23, MODE.Rsn 11, RFND.Stat) и объяснять их причины">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="../manifest.webmanifest">
   <meta name="theme-color" content="#0b0f14">
@@ -13,7 +21,8 @@
   <link rel="alternate" hreflang="ru" href="../m/nav-terrain.html">
   <link rel="alternate" hreflang="uk" href="../uk/m/nav-terrain.html">
   <link rel="alternate" hreflang="en" href="../en/m/nav-terrain.html">
-  <script>/* go to the visitor's chosen language before anything paints (assets/i18n.js) */(function(){try{var c=localStorage.getItem('uav-lang'),h=document.documentElement.getAttribute('data-lang');if(!c||c===h||/[?&]lang=keep\b/.test(location.search))return;var l=document.querySelector('link[rel=alternate][hreflang="'+c+'"]');if(l)location.replace(l.href+location.search+location.hash)}catch(e){}})();</script>
+  <link rel="alternate" hreflang="x-default" href="../en/m/nav-terrain.html">
+  <script>/* go to the visitor's chosen language before anything paints (assets/i18n.js) */(function(){try{var c=localStorage.getItem('uav-lang'),h=document.documentElement.getAttribute('data-lang');if(/[?&]lang=keep\b/.test(location.search))return;if(!c&&h==='ru'&&!/\bbot\b|bot\/|crawl|spider|slurp|facebookexternalhit|preview/i.test(navigator.userAgent)){c='en';var u=navigator.userAgent,w=navigator.languages||[navigator.language||''];if(/FBAN\/|FBAV\/|FB_IAB\/|Instagram /.test(u)){var a=/FBLC\/([a-z]{2})_/.exec(u)||/Instagram [^(]*\([^)]*?; ([a-z]{2})_[A-Z]{2};/.exec(u);w=a?[a[1]]:[]}for(var i=0;i<w.length;i++){var m=/^(en|uk|ru)\b/i.exec(w[i]||'');if(m){c=m[1].toLowerCase();break}}}if(!c||c===h)return;var l=document.querySelector('link[rel=alternate][hreflang="'+c+'"]');if(l)location.replace(l.href+location.search+location.hash)}catch(e){}})();</script>
   <link rel="stylesheet" href="../lib/ground-control-ui/dist/ground-control.css">
   <link rel="stylesheet" href="../assets/site.css">
   <script src="../lib/ground-control-ui/dist/ground-control.js" defer></script>
@@ -45,10 +54,10 @@
         <a href="../pages/search.html" data-nav="search">Поиск</a>
       </nav>
       <button type="button" class="quick-open" data-quick-open hidden aria-label="Быстрый переход" title="Быстрый переход"><span aria-hidden="true">⌕</span><kbd aria-hidden="true">/</kbd></button>
-      <label class="site-lang"><span class="visually-hidden">Язык</span><select data-lang-select aria-label="Язык"><option value="ru" lang="ru" selected>RU · Русский</option><option value="uk" lang="uk">UK · Українська</option><option value="en" lang="en">EN · English</option></select></label>
+      <label class="site-lang"><span class="visually-hidden">Язык</span><select data-lang-select aria-label="Язык"><option value="en" lang="en">EN · English</option><option value="uk" lang="uk">UK · Українська</option><option value="ru" lang="ru" selected>RU · Русский</option></select></label>
       <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="Настройки" title="Настройки"><span aria-hidden="true">⚙</span></summary>
         <div class="site-settings__panel">
-          <label class="site-settings__row site-settings__lang"><span class="gc-label gc-muted">Язык</span><select data-lang-select><option value="ru" lang="ru" selected>RU · Русский</option><option value="uk" lang="uk">UK · Українська</option><option value="en" lang="en">EN · English</option></select></label>
+          <label class="site-settings__row site-settings__lang"><span class="gc-label gc-muted">Язык</span><select data-lang-select><option value="en" lang="en">EN · English</option><option value="uk" lang="uk">UK · Українська</option><option value="ru" lang="ru" selected>RU · Русский</option></select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">Оформление</span><select data-setting="theme"><option value="dark">Штатный — зелёный, по умолчанию</option><option value="blue-horizon">Высотный — сине-голубой</option><option value="pcb">Плата — паяльная маска и медь</option><option value="amber-crt">Янтарный терминал</option><option value="neural">Нейроядро — фиолетовый</option><option value="cryo">Криорежим — холодная сталь</option><option value="night-ops">Ночной вылет — красная подсветка</option><option value="daylight">Дневной — светлый чертёж</option><option value="contrast">Высокий контраст</option><option value="soft-light">Мягкий — светлый</option><option value="soft-dark">Мягкий — тёмный</option></select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">Мой путь по прошивке</span><select data-setting="firmwarePath"><option value="">не выбран</option><option value="betaflight">Betaflight</option><option value="inav">INAV</option><option value="ardupilot">ArduPilot</option><option value="px4">PX4</option></select></label>
           <label class="acc-check"><input type="checkbox" data-lesson-tips checked> Показывать подсказки к ссылкам на уроки</label>

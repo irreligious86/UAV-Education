@@ -186,9 +186,26 @@ def lang_head(a: str) -> str:
     return "\n  <!--LANG-ALTERNATES-->"
 
 
+# The order of the language list (Alex, 22 Dec): English first, then Ukrainian, then Russian. English is also the
+# language for a visitor who has chosen none and whose browser asks for neither Ukrainian nor Russian.
+LANG_ORDER = ("en", "uk", "ru")
+DEFAULT_LANG = LANG_ORDER[0]
+
+# Before anything paints: an explicit choice (assets/i18n.js) moves every page to that language. Without one, a page
+# of the source tree (the site root, whose URL names no language, as in a link shared on Facebook) goes to the
+# browser's language (inside the Facebook or Instagram app: the app's language): uk -> /uk/, ru stays, anything
+# else -> /en/. A page under /uk/ or /en/ opens as sent, and
+# ?lang=keep or a crawler (it indexes every tree through hreflang) are never moved.
 LANG_REDIRECT = ("<script>/* go to the visitor's chosen language before anything paints (assets/i18n.js) */"
                  "(function(){try{var c=localStorage.getItem('uav-lang'),h=document.documentElement.getAttribute('data-lang');"
-                 "if(!c||c===h||/[?&]lang=keep\\b/.test(location.search))return;"
+                 "if(/[?&]lang=keep\\b/.test(location.search))return;"
+                 "if(!c&&h==='" + i18n.SOURCE + "'&&!/\\bbot\\b|bot\\/|crawl|spider|slurp|facebookexternalhit|preview/i.test(navigator.userAgent)){"
+                 "c='" + DEFAULT_LANG + "';var u=navigator.userAgent,w=navigator.languages||[navigator.language||''];"
+                 # Facebook's and Instagram's own browsers: the app's language (FBLC/uk_UA; Instagram (...; uk_UA; ...)),
+                 # else the default (Alex, 22 Dec), not the phone's
+                 "if(/FBAN\\/|FBAV\\/|FB_IAB\\/|Instagram /.test(u)){var a=/FBLC\\/([a-z]{2})_/.exec(u)||/Instagram [^(]*\\([^)]*?; ([a-z]{2})_[A-Z]{2};/.exec(u);w=a?[a[1]]:[]}"
+                 "for(var i=0;i<w.length;i++){var m=/^(en|uk|ru)\\b/i.exec(w[i]||'');if(m){c=m[1].toLowerCase();break}}}"
+                 "if(!c||c===h)return;"
                  "var l=document.querySelector('link[rel=alternate][hreflang=\"'+c+'\"]');"
                  "if(l)location.replace(l.href+location.search+location.hash)}catch(e){}})();</script>")
 
@@ -282,7 +299,7 @@ def lang_switch(base: str = "") -> str:
     langs = "".join(
         f'<option value="{l["code"]}" lang="{l["htmlLang"]}"' + (" selected" if l is cur else "")
         + f'>{esc(l["short"])} · {esc(l["name"])}</option>'
-        for l in i18n.LANGS)
+        for l in sorted(i18n.LANGS, key=lambda l: LANG_ORDER.index(l["code"])))
     themes = "".join(f'<option value="{tid}">{esc(_(label))}</option>' for tid, label, _c in THEMES)
     paths = "".join(f'<option value="{v}">{t}</option>' for v, t in
                     (("", esc(_("не выбран"))), ("betaflight", "Betaflight"), ("inav", "INAV"), ("ardupilot", "ArduPilot"), ("px4", "PX4")))
@@ -378,7 +395,13 @@ BRAND_MARK = ('<svg class="site-brand__mark" viewBox="0 0 24 24" width="20" heig
               '<circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg>')
 
 
-def layout(*, title: str, base: str, body: str, active: str, description: str = "", extra_head: str = "", section: str = "", subbar: str = "") -> str:
+# Link cards (Facebook, Instagram, messengers): their robots read the page itself with no browser language, so the
+# root home page, the address people share, describes the course in English, the default language (Alex, 22 Dec).
+OG_LOCALE = {"ru": "ru_RU", "uk": "uk_UA", "en": "en_US"}
+HOME_CARD_EN = "UAV engineering course: from flight physics to your own firmware and companion computers."
+
+
+def layout(*, title: str, base: str, body: str, active: str, description: str = "", extra_head: str = "", section: str = "", subbar: str = "", home: bool = False) -> str:
     nav_items = [
         ("course", f"{base}index.html", _("Курс")),
         ("ref", f"{base}ref/index.html", _("Справочник")),
@@ -394,13 +417,22 @@ def layout(*, title: str, base: str, body: str, active: str, description: str = 
     full_title = SITE_TITLE if title == SITE_TITLE else f"{title} — {SITE_TITLE}"
     a = base + up()   # shared assets live at the repository root, above the language tree
     L = i18n.BY_CODE[i18n.lang()]
+    desc = description or _('Инженерный курс по БПЛА: от физики полёта до своих прошивок и бортовых компьютеров.')
+    card_lang = L["code"]
+    if home and card_lang == i18n.SOURCE:
+        desc, card_lang = HOME_CARD_EN, DEFAULT_LANG
+    card = (f'\n  <meta property="og:type" content="website">\n  <meta property="og:site_name" content="{SITE_TITLE}">'
+            f'\n  <meta property="og:title" content="{esc(full_title)}">\n  <meta property="og:description" content="{esc(desc)}">'
+            f'\n  <meta property="og:locale" content="{OG_LOCALE[card_lang]}">'
+            + "".join(f'\n  <meta property="og:locale:alternate" content="{OG_LOCALE[c]}">' for c in LANG_ORDER if c != card_lang)
+            + '\n  <meta name="twitter:card" content="summary">')
     return f"""<!doctype html>
 <html lang="{L['htmlLang']}" data-theme="dark" data-lang="{L['code']}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(full_title)}</title>
-  <meta name="description" content="{esc(description or _('Инженерный курс по БПЛА: от физики полёта до своих прошивок и бортовых компьютеров.'))}">
+  <meta name="description" content="{esc(desc)}">{card}
   <link rel="icon" href="{a}assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="{a}manifest.webmanifest">
   <meta name="theme-color" content="#0b0f14">
@@ -700,7 +732,7 @@ def render_home(model: dict) -> str:
       if (h && ids.indexOf(h) !== -1) location.replace("m/" + h + ".html");
     })();
   </script>""" % json.dumps(sorted(model["modules"]))
-    return layout(title=SITE_TITLE, base=base, body=body, active="course", extra_head=redirect)
+    return layout(title=SITE_TITLE, base=base, body=body, active="course", extra_head=redirect, home=True)
 
 
 # ---------------------------------------------------------------- module page
@@ -2386,6 +2418,7 @@ def write(path: Path, text: str) -> None:
         tree = ROOT / i18n.lang_dir() if i18n.lang_dir() else ROOT
         alts = alternates_for(path.relative_to(tree).as_posix())
         head = "".join(f'\n  <link rel="alternate" hreflang="{i18n.BY_CODE[c]["htmlLang"]}" href="{u}">' for c, u in alts.items())
+        head += f'\n  <link rel="alternate" hreflang="x-default" href="{alts[DEFAULT_LANG]}">'   # the language for everyone else
         text = text.replace("\n  <!--LANG-ALTERNATES-->", head + "\n  " + LANG_REDIRECT, 1)
         for c, u in alts.items():
             text = text.replace(f'href="#lang-{c}"', f'href="{u}"', 1)

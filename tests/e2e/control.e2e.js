@@ -15,7 +15,7 @@ const LOCAL = "uav-student:progress:v1";
   let n = 0; const ok = (name) => console.log(`ok ${++n} - ${name}`);
 
   for (const width of [1280, 400]) {
-    const ctx = await browser.newContext({ viewport: { width, height: 900 } });
+    const ctx = await browser.newContext({ locale: "ru-RU", viewport: { width, height: 900 } });
     await ctx.addInitScript(() => { window.UAV_BACKEND = { enabled: false, url: "", anonKey: "" }; });
     const p = await ctx.newPage();
     p.on("pageerror", (e) => errors.push(e.message));
@@ -78,7 +78,7 @@ const LOCAL = "uav-student:progress:v1";
 
   // English tree
   {
-    const ctx = await browser.newContext();
+    const ctx = await browser.newContext({ locale: "ru-RU" });
     await ctx.addInitScript(() => { window.UAV_BACKEND = { enabled: false, url: "", anonKey: "" }; });
     const p = await ctx.newPage(); p.on("pageerror", (e) => errors.push(e.message));
     await p.goto(`${BASE}/en/pages/control.html?block=math`, { waitUntil: "networkidle" });

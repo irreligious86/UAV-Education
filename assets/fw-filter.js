@@ -96,7 +96,7 @@
     if (!blk) return;
     var b = blk.previousElementSibling;
     if (blk.matches(".fw-block") && b && b.matches("[data-fw-others]") && b.getAttribute("aria-expanded") !== "true") b.click();
-    t.scrollIntoView();
+    var r = document.documentElement.style; r.scrollBehavior = "auto"; t.scrollIntoView(); r.scrollBehavior = "";   // land at once, no glide
   }
 
   function init() {

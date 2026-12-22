@@ -103,7 +103,8 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
                  anchor: "", heading: "", at: Date.now() };
     var heads = headings(article);
     // an old link (history, bookmark lists, feedback) may still say "#sec-N": land on that heading and fix the address
-    var go = function (target) { if (target) setTimeout(function () { target.scrollIntoView(); }, 0); };
+    // a jump, not the glide of site.css scroll-behavior: the page lands on its heading at once
+    var go = function (target) { if (target) setTimeout(function () { var r = document.documentElement.style; r.scrollBehavior = "auto"; target.scrollIntoView(); r.scrollBehavior = ""; }, 0); };
     go(location.hash ? hashTarget(heads, item.id) || document.getElementById(hashAnchor()) : null);   // at load, as before
     window.addEventListener("hashchange", function () { if (isLegacyHash()) go(hashTarget(heads, item.id)); });
 

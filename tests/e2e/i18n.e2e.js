@@ -38,7 +38,7 @@ async function waitURL(page, want, opts) {
   const watch = (p) => { p.on("pageerror", (e) => errors.push(e.message)); p.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); }); };
 
   // 1. a guest: every language tree builds; switching keeps the same page and is remembered
-  const guest = await browser.newContext({ viewport: { width: 390, height: 860 } });
+  const guest = await browser.newContext({ locale: "ru-RU", viewport: { width: 390, height: 860 } });
   const g = await guest.newPage(); watch(g);
   for (const l of LANGS) {
     await g.goto(`${BASE}/${tree(l.code)}m/f-power.html?lang=keep`, { waitUntil: "networkidle" });
@@ -75,7 +75,7 @@ async function waitURL(page, want, opts) {
   ok("an untranslated module shows a notice and the original text; a translated one does not");
 
   // 3. the account's language follows the user to a new device
-  const dev1 = await browser.newContext(); await dev1.addInitScript(FAKE);
+  const dev1 = await browser.newContext({ locale: "ru-RU" }); await dev1.addInitScript(FAKE);
   const a = await dev1.newPage(); watch(a); a.on("dialog", (d) => d.accept());
   await a.goto(`${BASE}/index.html`, { waitUntil: "networkidle" });
   await a.evaluate(() => window.__fakeSeed([{ id: "u-ola", email: "ola@example.org", username: "ola", password: "studentpass1", role: "student", created_at: "2026-11-01T00:00:00Z" }]));
@@ -98,7 +98,7 @@ async function waitURL(page, want, opts) {
 
   // "another device": a fresh browser without a stored choice, same backend data
   const db = await a.evaluate(() => localStorage.getItem("fake-supabase-db"));
-  const dev2 = await browser.newContext(); await dev2.addInitScript(FAKE);
+  const dev2 = await browser.newContext({ locale: "ru-RU" }); await dev2.addInitScript(FAKE);
   await dev2.addInitScript((d) => { if (!localStorage.getItem("fake-supabase-db")) localStorage.setItem("fake-supabase-db", d); }, db);
   const b = await dev2.newPage(); watch(b);
   await b.goto(`${BASE}/pages/account.html`, { waitUntil: "networkidle" });
@@ -139,6 +139,46 @@ async function waitURL(page, want, opts) {
   await b.waitForFunction((c) => JSON.parse(localStorage.getItem("fake-supabase-db")).users[0].lang === c, third, { timeout: 10000 });
   await b.waitForFunction(() => !localStorage.getItem("uav-lang-pending"), null, { timeout: 5000 });
   ok("the language switch is instant; a refused save never reverts the page and is retried until the server holds it");
+
+  // 4. no choice yet (a link opened in Facebook's own browser, Alex 22 Dec): the site root goes to the browser's
+  // language, English for anything but Ukrainian or Russian; a language in the URL, ?lang=keep or a choice win
+  for (const [locale, want] of [["en-US", "en"], ["de-DE", "en"], ["uk-UA", "uk"], ["ru-RU", "ru"]]) {
+    const c = await browser.newContext({ locale });
+    const q = await c.newPage(); watch(q);
+    await q.goto(`${BASE}/m/f-power.html`);
+    await waitURL(q, (u) => u.pathname.endsWith(`/${tree(want)}m/f-power.html`));
+    await q.waitForLoadState("networkidle");
+    assert.strictEqual(await q.getAttribute("html", "data-lang"), want, `${locale} opens in ${want}`);
+    await c.close();
+  }
+  // inside the Facebook or Instagram app: the app's language, not the phone's; without one, English
+  const IOS = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148";
+  for (const [ua, want] of [[IOS + " [FBAN/FBIOS;FBAV/450.0;FBLC/uk_UA;FBOP/5]", "uk"],
+                            [IOS + " Instagram 300.0.0.0 (iPhone14,2; iOS 17_0; ru_RU; ru; scale=3.00; 1170x2532; 1)", "ru"],
+                            ["Mozilla/5.0 (Linux; Android 14; wv) Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/450.0;]", "en"]]) {
+    const c = await browser.newContext({ locale: "ru-RU", userAgent: ua });
+    const q = await c.newPage(); watch(q);
+    await q.goto(`${BASE}/m/f-power.html`);
+    await waitURL(q, (u) => u.pathname.endsWith(`/${tree(want)}m/f-power.html`));
+    await q.waitForLoadState("networkidle");
+    assert.strictEqual(await q.getAttribute("html", "data-lang"), want, `${ua.slice(-40)} opens in ${want}`);
+    await c.close();
+  }
+  {
+    const c = await browser.newContext({ locale: "en-US" });
+    const q = await c.newPage(); watch(q);
+    await q.goto(`${BASE}/uk/m/f-power.html`, { waitUntil: "networkidle" });
+    assert.strictEqual(await q.getAttribute("html", "data-lang"), "uk", "a page under /uk/ opens as sent");
+    await q.goto(`${BASE}/m/f-power.html?lang=keep`, { waitUntil: "networkidle" });
+    assert.strictEqual(await q.getAttribute("html", "data-lang"), "ru", "?lang=keep keeps the source page");
+    await q.evaluate(() => localStorage.setItem("uav-lang", "ru"));
+    await q.goto(`${BASE}/m/f-power.html`, { waitUntil: "networkidle" });
+    assert.strictEqual(await q.getAttribute("html", "data-lang"), "ru", "a chosen language beats the browser's");
+    const order = await q.$$eval(".site-lang [data-lang-select] option", (o) => o.map((x) => x.value));
+    assert.deepStrictEqual(order, ["en", "uk", "ru"], "the language list reads EN, UK, RU");
+    await c.close();
+  }
+  ok("without a choice the site root follows the browser (uk, ru, otherwise en); a URL language, ?lang=keep and a choice win; the list reads EN, UK, RU");
 
   assert.deepStrictEqual(errors, [], "console errors: " + errors.join(" | "));
   ok("no console errors");

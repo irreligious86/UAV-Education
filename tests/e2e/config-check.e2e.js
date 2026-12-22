@@ -13,7 +13,7 @@ const fx = (f) => fs.readFileSync(path.join(__dirname, "..", "fixtures", "config
   const browser = await chromium.launch();
   const errors = [];
   let n = 0; const ok = (name) => console.log(`ok ${++n} - ${name}`);
-  const p = await browser.newPage({ viewport: { width: 400, height: 900 } });
+  const p = await browser.newPage({ locale: "ru-RU", viewport: { width: 400, height: 900 } });
   p.on("pageerror", (e) => errors.push(e.message));
 
   await p.goto(`${BASE}/pages/config-check.html`, { waitUntil: "networkidle" });
