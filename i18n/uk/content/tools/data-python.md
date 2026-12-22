@@ -18,7 +18,7 @@ related:
 next:
   - ctl-signals
 source: i18n/en/content/tools/data-python.md
-source_hash: 9262e3a78f2f
+source_hash: 9d4547539df2
 ---
 
 ## summary
@@ -305,7 +305,7 @@ print("log:", bins[-1], os.path.getsize(os.path.join(work, "logs", bins[-1])), "
 Перша версія сценарію тримала крен 55° по 1.5 с між правою й лівою сходинкою — апарат в ACRO з газом «посередині» втрачав висоту й чотири рази вдарився об землю (`SIM Hit ground` у повідомленнях `MSG`). Тому пауза між сходинками в парі коротка, а висота зльоту 30 м: сценарій маневру — частина вимірювання, і його теж перевіряють за логом.
 
 ### Крок 3. Прочитати лог і порахувати метрики
-`uavlog.py` — модуль із функцій теорії плюс `read_ap`, `rate_stats`, `batch_gyro` і `spectrum`. Запуск: `python3 -I uavlog.py run/logs/00000001.BIN`. Вікно аналізу сходинок — між входом в ACRO (`MODE.Mode = 1`) і LAND (`Mode = 9`).
+`uavlog.py` — модуль із функцій теорії плюс `read_ap`, `rate_stats`, `batch_gyro` і `spectrum`. Збережи його в ту саму теку, що й `make_log.py`, щоб спрацював відносний шлях до логу. Запуск: `python3 -I uavlog.py run/logs/00000001.BIN`. Вікно аналізу сходинок — між входом в ACRO (`MODE.Mode = 1`) і LAND (`Mode = 9`).
 
 ```python
 """uavlog.py - read an ArduPilot DataFlash .bin into pandas and compute the module's metrics.

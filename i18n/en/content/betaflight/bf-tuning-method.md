@@ -469,7 +469,7 @@ if __name__ == "__main__":
 ```
 
 ### Step 3. A run on synthetic data
-**How to run it.** Open a terminal in the `ab-test` folder (`cd ab-test`) and type the command below (on Windows, `py` instead of `python3`). `--demo` tells the script to invent the flights itself: it generates ten synthetic flights in which the true effect of B is known in advance, so you can watch the method find it before you trust it with your own logs.
+**How to run it.** Open a terminal in the `ab-test` folder (`cd ab-test`) and type the command below (on Windows, `py` instead of `python3`). `--demo` tells the script to invent the flights itself: it generates a session of ten flights in ABBA order, ten more flights flown in blocks (AAAAABBBBB), and three pools of 30 flights (A, B and a second A) for the power estimate, 110 flights in all, all with a true effect of B known in advance (that is why the run takes about a minute), so you can watch the method find it before you trust it with your own logs.
 
 `python3 ab_compare.py --demo`. The generator is deterministic (`random.Random(seed)`), the run takes about a minute, and the output must match to the hundredths:
 
@@ -522,7 +522,7 @@ Analysis. **One pair**: propwash −13.2 %, which looks like the truth, but next
 ### Step 4. Your own logs
 {{lesson:bf-blackbox|Recording a log, the rate, the `blackbox_disable_*` fields and decoding to CSV are covered there: without the `setpoint` and `motor` fields the script has nothing to compute.}}
 
-**What to do with your own flights.** Fly the session from the next section, copy the `.BFL` log files from the flight controller into the `ab-test` folder and convert each one to CSV with `blackbox_decode` (a program from Betaflight's blackbox-tools). Then give the script the CSV files of tune A after `--a` and those of tune B after `--b`, as in the commands below. It prints the same kind of table as in Step 3, and you read it the same way: if the `DECISION` line says to accept B, keep B; if it says the effect is not shown, keep A or fly more pairs.
+**What to do with your own flights.** Fly the session from the next section, copy the `.BFL` log files from the flight controller into the `ab-test` folder and convert each one to CSV with `blackbox_decode` (a program from Betaflight's blackbox-tools). Then give the script the CSV files of tune A after `--a` and those of tune B after `--b`, as in the commands below. It prints the same kind of table as in Step 3, and you read it the same way: if the `DECISION` line says to accept B, keep B; if it says the effect is not shown, keep A or fly more pairs; if it says trade-off, B improves the target but worsens another metric, and you choose by what matters more for your flying.
 
 `blackbox_decode LOG00001.BFL` gives `LOG00001.01.csv` and `LOG00001.01.event`. If `grep -a blackbox_high_resolution LOG00001.BFL` = 1, run with `--hires`; the motor range comes from `grep -a motorOutput LOG00001.BFL` → `--motor-range`. Separate flights: `python3 ab_compare.py --a A1.csv A4.csv A5.csv A8.csv A9.csv --b B2.csv B3.csv B6.csv B7.csv B10.csv`. A switch in one flight: the event time from `.event` minus the first `time (us)` of the CSV, divided by 10⁶, gives the seconds from the start of the log, and you pass them as windows: `--a LOG.01.csv@40-75 LOG.01.csv@110-145 --b LOG.01.csv@75-110 …`; every window holds the whole program. A `segments h/m/d/p` line with a zero means that a maneuver was not recognized and its metric will be `nan`.
 
