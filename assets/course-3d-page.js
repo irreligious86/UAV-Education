@@ -26,6 +26,10 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
   var cam = { yaw: YAW, pitch: PITCH, dist: 40, target: [0, 0, 0] }, camGoal = null;
   var W = 0, H = 0, hits = [], frame = 0, last = 0, colors = null, sprites = {};
   var spin = null;                         // {vx, vy} px per ms left over from a flick, slowly dying out
+  // Focus (Alex, 22 Dec): opening a node folds every other open branch; the rest of the tree turns into faint ghosts
+  // while the opened node and everything in it are drawn bright, in colour and with a glow: the accent is inside the
+  // box that was opened. op = current opacity per node, opGoal = target, role = "focus" | "path" | "ghost".
+  var OPACITY = { focus: 1, path: 0.4, ghost: 0.1 }, focus = null, op = {}, opGoal = {}, role = {};
   function ratio() { return Math.min(window.devicePixelRatio || 1, 2); }   // sharper than 2x costs fill rate, not detail
 
   // ------------------------------------------------------------------ theme
@@ -78,6 +82,14 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
       next[id] = reduce ? goal[id].slice() : from.slice();
     });
     pos = next;
+    var nextOp = {};
+    role = C.roles(root, focus);
+    opGoal = {};
+    Object.keys(goal).forEach(function (id) {
+      opGoal[id] = OPACITY[role[id]];
+      nextOp[id] = reduce || !(id in op) ? opGoal[id] : op[id];   // a node that just appeared takes its look at once
+    });
+    op = nextOp;
     if (selected && !goal[selected]) select(null);
     if (refit && W) { camGoal = C.fit(Object.keys(goal).map(function (id) { return goal[id]; }), cam, W, H); if (reduce) settleCamera(); }
     kick();
@@ -86,12 +98,18 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
 
   function setExpanded(id, open) {
     if (expanded.has(id) === open) return;
-    if (open) expanded.add(id); else expanded.delete(id);
+    var n = byId[id];
+    if (open) { C.openAlone(n, expanded); focus = n; }   // the siblings fold; the rest fades
+    else {
+      expanded.delete(id);
+      for (var a = focus; a; a = a.parent) if (a === n) { focus = null; break; }   // folding the focus (or above it) clears it
+    }
     syncTree();
     relayout(true);
   }
   function setAll(open) {
     expanded = C.defaultExpanded(root);
+    focus = null;
     if (open) C.walk(root, function (n) { if (n.children.length) expanded.add(n.id); });
     syncTree();
     relayout(true);
@@ -112,7 +130,10 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
       moving = true;
       return cur + d * k;
     }
-    Object.keys(goal).forEach(function (id) { for (var i = 0; i < 3; i++) pos[id][i] = ease(pos[id][i], goal[id][i], 0.01); });
+    Object.keys(goal).forEach(function (id) {
+      for (var i = 0; i < 3; i++) pos[id][i] = ease(pos[id][i], goal[id][i], 0.01);
+      op[id] = ease(op[id], opGoal[id], 0.01);
+    });
     if (spin) {   // a flick: keep orbiting with the release speed, losing it over a quarter of a second
       var dt = Math.min(now - (spin.t || now), 32);
       spin.t = now;
@@ -176,9 +197,9 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
       var shade = [[], [], [], []];
       nodes.forEach(function (n) {
         var p = pos[n.id], sh = C.project([p[0], floor, p[2]], cam, W, H);
-        if (!sh) return;
-        var h = p[1] - floor, rx = Math.max(RADIUS[n.kind] * sh.f * (1 + h * 0.04), 1.5);   // higher: wider and fainter
-        var k = Math.max(0.15, 1 - h / 40) * fade(sh.z);
+        if (!sh || op[n.id] < 0.5) return;   // ghosts cast no shadow
+        var h = p[1] - floor, rx = Math.min(Math.max(RADIUS[n.kind] * sh.f * (1 + h * 0.04), 1.5), 28);   // higher: wider and fainter; capped, or a node near the lens drops a grey blob
+        var k = Math.max(0.15, 1 - h / 40) * fade(sh.z) * op[n.id];
         shade[Math.min(3, Math.floor(k * 4))].push([sh.x, sh.y, rx, Math.max(rx * Math.sin(cam.pitch), 0.8)]);
       });
       ctx.fillStyle = "#000";
@@ -194,24 +215,24 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
     // edges: parent -> child, thinner and dimmer further away; the modules of a group hang on a vertical spine under it.
     // Batched by strength and width, so a fully open tree is a few dozen strokes, not hundreds.
     var batch = {};
-    function edge(a, b, alpha, w) {
+    function edge(a, b, alpha, w, hot) {   // hot: inside the opened node, drawn in the accent colour
       if (!a || !b) return;
-      var key = Math.round(alpha * 8) + ":" + Math.round(w * 2);
+      var key = Math.round(alpha * 8) + ":" + Math.round(w * 2) + ":" + (hot ? 1 : 0);
       (batch[key] = batch[key] || []).push(a.x, a.y, b.x, b.y);
     }
     function width(s) { return Math.max(0.6, Math.min(2.5, s.f * 0.06)); }
     nodes.forEach(function (n) {
       var p = n.parent, a = scr[n.id];
       if (!p || !a) return;
-      if (n.kind !== "module") return edge(scr[p.id], a, 0.7 * fade(a.z), width(a));
+      var o = op[n.id], hot = focus && role[n.id] === "focus" && role[p.id] === "focus";
+      if (n.kind !== "module") return edge(scr[p.id], a, 0.7 * fade(a.z) * o, width(a), hot);
       var pp = pos[p.id], on = C.project([pp[0], pos[n.id][1], pp[2]], cam, W, H);
-      edge(on, a, 0.55 * fade(a.z), width(a) * 0.7);
-      if (n === p.children[p.children.length - 1]) edge(scr[p.id], on, 0.7 * fade(a.z), width(a));
+      edge(on, a, (hot ? 0.8 : 0.55) * fade(a.z) * o, width(a) * 0.7, hot);
+      if (n === p.children[p.children.length - 1]) edge(scr[p.id], on, 0.7 * fade(a.z) * o, width(a), hot);
     });
-    ctx.strokeStyle = colors.muted;
     Object.keys(batch).forEach(function (key) {
       var k = key.split(":"), xy = batch[key];
-      ctx.globalAlpha = k[0] / 8; ctx.lineWidth = k[1] / 2;
+      ctx.globalAlpha = k[0] / 8; ctx.lineWidth = k[1] / 2; ctx.strokeStyle = k[2] === "1" ? colors.accent : colors.muted;
       ctx.beginPath();
       for (var i = 0; i < xy.length; i += 4) { ctx.moveTo(xy[i], xy[i + 1]); ctx.lineTo(xy[i + 2], xy[i + 3]); }
       ctx.stroke();
@@ -224,17 +245,22 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
       var s = scr[n.id], mod = n.kind === "module", r = Math.max(RADIUS[n.kind] * s.f, mod ? 2.5 : 5);
       var open = expanded.has(n.id), stroke = n.kind === "course" ? colors.accent : colors.ink;
       var fill = mod ? (colors[n.level.slice(0, 2)] || colors.muted) : n.children.length && !open ? stroke : colors.surface;
-      if (n.id === selected || n.kind === "course") {
-        ctx.globalAlpha = n.id === selected ? 1 : 0.6;
+      var o = op[n.id], lit = focus && role[n.id] === "focus";
+      if (lit && !mod) { fill = colors.accent; stroke = colors.accent; }
+      if (n.id === selected || (n.kind === "course" && !focus) || (lit && !mod)) {
+        ctx.globalAlpha = n.id === selected || lit ? 1 : 0.6;
         ctx.drawImage(sprite(colors.accent, true), s.x - r * 2.6, s.y - r * 2.6, r * 5.2, r * 5.2);
+      } else if (lit) {   // a module of the opened node: a soft halo of its own level colour
+        ctx.globalAlpha = 0.7 * o;
+        ctx.drawImage(sprite(fill, true), s.x - r * 2, s.y - r * 2, r * 4, r * 4);
       }
-      ctx.globalAlpha = fade(s.z);
+      ctx.globalAlpha = fade(s.z) * o;
       ctx.drawImage(sprite(fill, false), s.x - r, s.y - r, r * 2, r * 2);
       if (!mod) {
         if (open || !n.children.length) { ctx.lineWidth = 2; ctx.strokeStyle = stroke; ctx.beginPath(); ctx.arc(s.x, s.y, r, 0, Math.PI * 2); ctx.stroke(); }
         if (n.children.length && r >= 6) {   // "+" on a collapsed branch, "−" on an open one
           var g = r * 0.5;
-          ctx.lineWidth = 2; ctx.strokeStyle = open ? stroke : colors.bg;
+          ctx.lineWidth = 2; ctx.strokeStyle = open && !lit ? stroke : colors.bg;   // on the lit (accent) sphere the sign is dark
           ctx.beginPath(); ctx.moveTo(s.x - g, s.y); ctx.lineTo(s.x + g, s.y);
           if (!open) { ctx.moveTo(s.x, s.y - g); ctx.lineTo(s.x, s.y + g); }
           ctx.stroke();
@@ -250,12 +276,14 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
     // labels: the selected node first, then branches, then modules, near to far. A label goes on the outer side of
     // its node (away from the parent), is cut to the room it has, and is left out where it would cover another one.
     var taken = [];
-    function rank(n) { return n.id === selected ? 0 : n.kind === "module" ? 2 : 1; }
+    function rank(n) { return (n.id === selected ? 0 : n.kind === "module" ? 2 : 1) + (op[n.id] < 0.6 ? 3 : 0); }   // faded ones last
     function free(box) { return !taken.some(function (t) { return box[0] < t[0] + t[2] && t[0] < box[0] + box[2] && box[1] < t[1] + t[3] && t[1] < box[1] + box[3]; }); }
     ctx.textBaseline = "middle";
     order.slice().sort(function (a, b) { return rank(a) - rank(b) || scr[a.id].z - scr[b.id].z; }).forEach(function (n) {
       var s = scr[n.id], mod = n.kind === "module", sel = n.id === selected, r = Math.max(RADIUS[n.kind] * s.f, mod ? 2.5 : 5);
       if (mod && r < 3.5 && !sel) return;   // too far to read anyway
+      if (!sel && op[n.id] < (mod ? 0.6 : 0.3)) return;   // a ghost's label would only add noise
+      var o = sel ? 1 : op[n.id], lit = focus && role[n.id] === "focus";
       ctx.font = (mod ? "12px " : "600 13px ") + colors.font;
       var ps = n.parent && scr[n.parent.id], right = !ps || s.x >= ps.x;
       [right, !right].some(function (toRight) {   // the outer side first, then the other one
@@ -266,9 +294,9 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
         var x = toRight ? s.x + r + 6 : s.x - r - 6 - tw, box = [x - 3, s.y - 9, tw + 6, 18];
         if (!sel && !free(box)) return false;
         taken.push(box);
-        ctx.globalAlpha = 0.8; ctx.fillStyle = colors.bg; ctx.fillRect(box[0], box[1], box[2], box[3]);
-        ctx.globalAlpha = sel ? 1 : Math.max(0.6, fade(s.z));
-        ctx.fillStyle = mod && !sel ? colors.muted : colors.ink;
+        ctx.globalAlpha = 0.8 * o; ctx.fillStyle = colors.bg; ctx.fillRect(box[0], box[1], box[2], box[3]);
+        ctx.globalAlpha = sel ? 1 : Math.max(0.6, fade(s.z)) * o;
+        ctx.fillStyle = mod && !sel && !lit ? colors.muted : colors.ink;
         ctx.fillText(text, x, s.y);
         return true;
       });

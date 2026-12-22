@@ -95,3 +95,23 @@ test("floor sits half a level below the lowest node; colour mixing for light and
   assert.deepStrictEqual(C.mix([100, 200, 0], [0, 0, 0], 1), [0, 0, 0]);
   assert.deepStrictEqual(C.mix([10, 20, 30], [0, 0, 0], 0), [10, 20, 30]);
 });
+
+test("focus: opening a node folds the other open branches; the rest of the tree turns to ghosts", () => {
+  const root = C.buildTree(small, labels), byId = {};
+  C.walk(root, (n) => { byId[n.id] = n; });
+  const expanded = C.defaultExpanded(root);
+  expanded.add("g:e"); expanded.add("g:z");
+  C.openAlone(byId["g:e"], expanded);
+  assert.ok(expanded.has("g:e") && !expanded.has("g:z"));   // the sibling folds
+  assert.ok(expanded.has("core") && expanded.has("electives"));   // other levels stay as they were
+  const r = C.roles(root, byId["g:e"]);
+  const by = (role) => Object.keys(r).filter((id) => r[id] === role).sort();
+  assert.deepStrictEqual(by("ghost"), ["core", "g:a", "g:z", "m:a1", "m:a2"]);
+  assert.deepStrictEqual(by("path"), ["course", "electives"]);
+  assert.deepStrictEqual(by("focus"), ["g:e", "m:e1"]);
+  assert.ok(Object.values(C.roles(root, null)).every((x) => x === "focus"));
+  C.openAlone(byId["g:a"], expanded);   // a group in the other branch: the open one there folds too
+  assert.ok(expanded.has("g:a") && !expanded.has("g:e") && expanded.has("electives"));
+  C.openAlone(byId["core"], expanded);   // a branch: the other branch and all its groups fold
+  assert.ok(!expanded.has("electives") && !expanded.has("g:e"));
+});
