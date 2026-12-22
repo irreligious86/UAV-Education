@@ -52,3 +52,14 @@ def test_quick_jump_index_lists_every_lesson_and_path():
         lessons = {f"m/{p.name}" for p in (ROOT / tree / "m").glob("*.html")}
         assert lessons <= set(urls), f"{tree}: lessons missing from the quick jump: {sorted(lessons - set(urls))[:3]}"
         assert sum(u.startswith("path/") for u in urls) == len(list((ROOT / tree / "path").glob("*.html")))
+
+
+def test_firmware_filter_is_on_every_page_with_lesson_lists():
+    """assets/fw-filter.js folds other firmwares' lessons; every page whose lists carry data-section loads it."""
+    for tree in TREES:
+        for rel in ("index.html", "ref/index.html", "path/betaflight.html", "m/link-elrs.html"):
+            html = (ROOT / tree / rel).read_text(encoding="utf-8")
+            assert 'assets/fw-filter.js"' in html, f"{tree}{rel}: no firmware filter script"
+        home = (ROOT / tree / "index.html").read_text(encoding="utf-8")
+        for fw in ("betaflight", "inav", "ardupilot", "px4"):
+            assert re.search(rf'class="track-module[^"]*" data-module-id="[^"]+" data-section="{fw}"', home), f"{tree}: no {fw} lessons marked"

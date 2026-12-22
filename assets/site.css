@@ -347,6 +347,14 @@
 .ready-filter input { margin-right: 6px; }
 body.ready-only .track-module--planned, body.ready-only .gc-card[data-state="pending"] { display: none; }
 
+/* "my firmware path" filter (assets/fw-filter.js): other firmwares' lessons fold into one grey bar per list */
+[data-fw-folded][hidden] { display: none !important; }
+.fw-others { display: block; width: 100%; margin: var(--gc-space-2) 0; padding: var(--gc-space-2) var(--gc-space-3); text-align: left;
+  font: inherit; font-size: 14px; color: var(--gc-ink-muted); background: var(--gc-surface-100); border: 1px dashed var(--gc-line);
+  border-radius: var(--gc-radius-md); cursor: pointer; }
+.fw-others::before { content: "▸ "; }
+.fw-others[aria-expanded="true"]::before { content: "▾ "; }
+
 /* capstone rubric */
 .rubric { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
 .rubric th, .rubric td { border: 1px solid var(--gc-surface-200, #1b231e); padding: 8px 10px; vertical-align: top; text-align: left; }
