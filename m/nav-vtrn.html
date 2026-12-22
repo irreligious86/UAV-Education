@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ориентирование по местности камерой: кадр против карты, визуальная одометрия и возврат без GNSS — UAV Education</title>
   <meta name="description" content="объяснить, почему VO/VIO дрейфует (масштаб, курс), а привязка к карте даёт абсолютную позицию, и посчитать бюджет дрейфа между привязками собрать конвейер привязки: rectify по AGL и курсу, ORB/AKAZE, гомография с RANSAC, проверки, lat/lon и σ, VPR с геометрической проверкой, слияние с VO через ворота подать оценку в автопилот (GPS_INPUT ≥ 5 Гц с horiz_accuracy, наборы EK3_SRC; PX4 EKF2_EV_CTRL / EKF2_AGP0_CTRL, до 1.18 — EKF2_AGP_CTRL) и проверить по логу, что EKF её принимает и отбрасывает ложную">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UAV Education">
+  <meta property="og:title" content="Ориентирование по местности камерой: кадр против карты, визуальная одометрия и возврат без GNSS — UAV Education">
+  <meta property="og:description" content="объяснить, почему VO/VIO дрейфует (масштаб, курс), а привязка к карте даёт абсолютную позицию, и посчитать бюджет дрейфа между привязками собрать конвейер привязки: rectify по AGL и курсу, ORB/AKAZE, гомография с RANSAC, проверки, lat/lon и σ, VPR с геометрической проверкой, слияние с VO через ворота подать оценку в автопилот (GPS_INPUT ≥ 5 Гц с horiz_accuracy, наборы EK3_SRC; PX4 EKF2_EV_CTRL / EKF2_AGP0_CTRL, до 1.18 — EKF2_AGP_CTRL) и проверить по логу, что EKF её принимает и отбрасывает ложную">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="../manifest.webmanifest">
   <meta name="theme-color" content="#0b0f14">

@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Navigating by terrain with a camera: frame vs map, visual odometry and return without GNSS — UAV Education</title>
   <meta name="description" content="explain why VO/VIO drifts (scale, heading) while map matching gives an absolute position, and calculate the drift budget between fixes build a map-matching pipeline: rectify by AGL and heading, ORB/AKAZE, a homography with RANSAC, checks, lat/lon and σ, VPR with a geometric check, fusion with VO through gates feed the estimate to the autopilot (GPS_INPUT ≥ 5 Hz with horiz_accuracy, EK3_SRC sets; PX4 EKF2_EV_CTRL / EKF2_AGP0_CTRL, before 1.18 — EKF2_AGP_CTRL) and check in the log that the EKF accepts it and rejects a false one">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UAV Education">
+  <meta property="og:title" content="Navigating by terrain with a camera: frame vs map, visual odometry and return without GNSS — UAV Education">
+  <meta property="og:description" content="explain why VO/VIO drifts (scale, heading) while map matching gives an absolute position, and calculate the drift budget between fixes build a map-matching pipeline: rectify by AGL and heading, ORB/AKAZE, a homography with RANSAC, checks, lat/lon and σ, VPR with a geometric check, fusion with VO through gates feed the estimate to the autopilot (GPS_INPUT ≥ 5 Hz with horiz_accuracy, EK3_SRC sets; PX4 EKF2_EV_CTRL / EKF2_AGP0_CTRL, before 1.18 — EKF2_AGP_CTRL) and check in the log that the EKF accepts it and rejects a false one">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="../../manifest.webmanifest">
   <meta name="theme-color" content="#0b0f14">

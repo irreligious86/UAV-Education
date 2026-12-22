@@ -395,7 +395,13 @@ BRAND_MARK = ('<svg class="site-brand__mark" viewBox="0 0 24 24" width="20" heig
               '<circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg>')
 
 
-def layout(*, title: str, base: str, body: str, active: str, description: str = "", extra_head: str = "", section: str = "", subbar: str = "") -> str:
+# Link cards (Facebook, Instagram, messengers): their robots read the page itself with no browser language, so the
+# root home page, the address people share, describes the course in English, the default language (Alex, 22 Dec).
+OG_LOCALE = {"ru": "ru_RU", "uk": "uk_UA", "en": "en_US"}
+HOME_CARD_EN = "UAV engineering course: from flight physics to your own firmware and companion computers."
+
+
+def layout(*, title: str, base: str, body: str, active: str, description: str = "", extra_head: str = "", section: str = "", subbar: str = "", home: bool = False) -> str:
     nav_items = [
         ("course", f"{base}index.html", _("Курс")),
         ("ref", f"{base}ref/index.html", _("Справочник")),
@@ -411,13 +417,22 @@ def layout(*, title: str, base: str, body: str, active: str, description: str = 
     full_title = SITE_TITLE if title == SITE_TITLE else f"{title} — {SITE_TITLE}"
     a = base + up()   # shared assets live at the repository root, above the language tree
     L = i18n.BY_CODE[i18n.lang()]
+    desc = description or _('Инженерный курс по БПЛА: от физики полёта до своих прошивок и бортовых компьютеров.')
+    card_lang = L["code"]
+    if home and card_lang == i18n.SOURCE:
+        desc, card_lang = HOME_CARD_EN, DEFAULT_LANG
+    card = (f'\n  <meta property="og:type" content="website">\n  <meta property="og:site_name" content="{SITE_TITLE}">'
+            f'\n  <meta property="og:title" content="{esc(full_title)}">\n  <meta property="og:description" content="{esc(desc)}">'
+            f'\n  <meta property="og:locale" content="{OG_LOCALE[card_lang]}">'
+            + "".join(f'\n  <meta property="og:locale:alternate" content="{OG_LOCALE[c]}">' for c in LANG_ORDER if c != card_lang)
+            + '\n  <meta name="twitter:card" content="summary">')
     return f"""<!doctype html>
 <html lang="{L['htmlLang']}" data-theme="dark" data-lang="{L['code']}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(full_title)}</title>
-  <meta name="description" content="{esc(description or _('Инженерный курс по БПЛА: от физики полёта до своих прошивок и бортовых компьютеров.'))}">
+  <meta name="description" content="{esc(desc)}">{card}
   <link rel="icon" href="{a}assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="{a}manifest.webmanifest">
   <meta name="theme-color" content="#0b0f14">
@@ -717,7 +732,7 @@ def render_home(model: dict) -> str:
       if (h && ids.indexOf(h) !== -1) location.replace("m/" + h + ".html");
     })();
   </script>""" % json.dumps(sorted(model["modules"]))
-    return layout(title=SITE_TITLE, base=base, body=body, active="course", extra_head=redirect)
+    return layout(title=SITE_TITLE, base=base, body=body, active="course", extra_head=redirect, home=True)
 
 
 # ---------------------------------------------------------------- module page
