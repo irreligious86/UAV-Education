@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-22T07:48:41+00:00",
- "head": "44fa105a",
+ "generated_at": "2026-12-22T09:05:28+00:00",
+ "head": "6b2cd49c",
  "totals": {
   "day": "2026-12-22",
   "date": "2026-12-22T23:59:59Z",
@@ -4816,7 +4816,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 6,
-   "section": "tools",
+   "section": "electronics",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -6108,7 +6108,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "inav",
+   "section": "px4",
    "modules": [
     "inav-gps",
     "inav-intro",
@@ -7320,7 +7320,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "foundation",
    "modules": [
     "ap-logs",
     "data-python",
@@ -7346,7 +7346,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "foundation",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -8388,7 +8388,7 @@
    "diagram_scripts": 0,
    "task_banks": 3,
    "quiz_banks": 4,
-   "section": "foundation",
+   "section": "electronics",
    "modules": [
     "diag-troubleshooting",
     "el-measure",
@@ -8423,7 +8423,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "foundation",
+   "section": "px4",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -10242,7 +10242,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "estimation",
+   "section": "math",
    "modules": [
     "est-kalman",
     "math-ode-dyn"
@@ -10758,7 +10758,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "electronics",
    "modules": [
     "el-wiring",
     "est-sensors",
@@ -16831,7 +16831,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "ardupilot",
    "modules": [
     "ap-ekf",
     "ap-intro",
@@ -20246,7 +20246,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "foundation",
    "modules": [
     "ctl-signals",
     "ops-pilot-training"
@@ -23177,7 +23177,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "inav",
+   "section": "foundation",
    "modules": [
     "diag-logs",
     "inav-blackbox"
@@ -24729,10 +24729,10 @@
    "kind": "fix"
   },
   {
-   "sha": "44fa105a",
-   "date": "2026-12-22T07:46:55+00:00",
+   "sha": "6b2cd49c",
+   "date": "2026-12-22T10:56:44+02:00",
    "day": "2026-12-22",
-   "subject": "First hover and turtle: nobody within 15 m (30 m for 7\" and larger)",
+   "subject": "Merge pull request #79 from irreligious86/audit/a232-site-radius",
    "modules_touched": 3,
    "content_lines_added": 9,
    "content_lines_removed": 9,
