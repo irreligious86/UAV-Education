@@ -661,7 +661,7 @@ def render_home(model: dict) -> str:
       <p class="home-hero__lead">{_("От «почему он летает» до настройки по логам, автономных миссий и своего кода на борту.")}
       {_('Выбери прошивку и иди по шагам от простого к сложному — или пройди инженерный путь по трекам. Нужна конкретная тема — <a href="pages/search.html">поиск</a> или <a href="ref/index.html">справочник</a>.')}</p>
       <div class="home-hero__stats">
-        <span class="gc-tag">{_("{n} модулей: {c} в ядре + {e} по выбору", n=len(model["modules"]), c=len(core), e=len(model["modules"]) - len(core))}</span>
+        <span class="gc-tag">{_("Модулей: {n} ({c} в ядре + {e} по выбору)", n=len(model["modules"]), c=len(core), e=len(model["modules"]) - len(core))}</span>
         <span class="gc-tag" data-state="ok">{_("написано {n}", n=len(all_published))}</span>
         {f'<span class="gc-tag" data-state="caution">{_("в работе {n}", n=len(model["modules"]) - len(all_published))}</span>' if len(model["modules"]) > len(all_published) else ""}
       </div>
