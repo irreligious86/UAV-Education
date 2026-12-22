@@ -1,6 +1,6 @@
 # Architecture
 
-UAV Student is a **modular monolith on static hosting**: one build, one deploy, strict internal
+UAV Education is a **modular monolith on static hosting**: one build, one deploy, strict internal
 boundaries. The site is static HTML committed to `main`; the VPS (`learn.voron-cloud.uk`) serves it
 together with a small accounts backend (`docs/DEPLOY-VPS.md`), and the GitHub Pages copy only forwards
 visitors there. This document is the **single source of truth for the repository layout**: which

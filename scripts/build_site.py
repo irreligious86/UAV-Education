@@ -50,7 +50,7 @@ ROOT = _scripts.parent
 CURRICULUM_PATH = ROOT / "data" / "curriculum.json"
 GC = "lib/ground-control-ui/dist"
 REPO_URL = "https://github.com/irreligious86/UAV-Education"
-SITE_TITLE = "UAV Student"
+SITE_TITLE = "UAV Education"
 
 PAGES = {  # titles are translated with _() where used
     "glossary": "Глоссарий",
@@ -204,7 +204,7 @@ THEMES = (
     ("amber-crt", "Янтарный терминал", "#0d0a05"),
     ("neural", "Нейроядро — фиолетовый", "#0d0a17"),
     ("cryo", "Криорежим — холодная сталь", "#0e1318"),
-    ("night-ops", "Ночной вылет — красная подсветка", "#0c0707"),
+    ("night-ops", "Ночной вылет — красная подсветка", "#080000"),
     ("daylight", "Дневной — светлый чертёж", "#ffffff"),
     ("contrast", "Высокий контраст", "#000000"),
 )
@@ -481,12 +481,6 @@ def module_row(m: dict, n: int, base: str, path_id: str | None = None, shared: b
           </li>"""
 
 
-def boot_log(*lines: str) -> str:
-    """The console's start-up lines in the title block of a hub page. Decoration in the console's own language
-    (English, like the sheet code above it) and hidden from screen readers: every figure is also in the tags below."""
-    return ('<ul class="boot-log" aria-hidden="true">' + "".join(f"<li>{esc(x)}</li>" for x in lines)
-            + "<li>awaiting pilot input</li></ul>")
-
 
 def route_chart(legs: list[tuple[str, str, str, str, list[str]]], label: str, code: str) -> str:
     """The chart of a hub page: one cell per leg (track or path stage) with its number, name, a line of facts and the
@@ -617,9 +611,8 @@ def render_path(p: dict, model: dict) -> str:
     <section class="home-hero">
       <p class="gc-label gc-muted sheet-code">UAV-EDU // ROUTE {esc(p['id']).upper()}</p>
       <h1 class="gc-display">{esc(p['title'])}</h1>
-      {boot_log(f"route {p['id']} loaded", f"stages: {len(p['stages'])} / steps: {path_step_count(p)} / online: {len(pub)}")}
       <p class="home-hero__lead">{esc(p['goal'])}</p>
-      <div class="home-hero__stats"><span class="gc-tag" data-path-total="{path_step_count(p)}">{_("{n} шагов", n=path_step_count(p))}</span><span class="gc-tag" data-state="ok">{_("написано {n}", n=len(pub))}</span><span class="gc-tag" data-state="caution">{_("в работе {n}", n=len(mods) - len(pub))}</span></div>
+      <div class="home-hero__stats"><span class="gc-tag" data-path-total="{path_step_count(p)}">{_("{n} шагов", n=path_step_count(p))}</span><span class="gc-tag" data-state="ok">{_("написано {n}", n=len(pub))}</span>{f'<span class="gc-tag" data-state="caution">{_("в работе {n}", n=len(mods) - len(pub))}</span>' if len(mods) > len(pub) else ""}</div>
       <p class="gc-label gc-muted progress-ui">{_("Твой прогресс")} <span data-progress-label="{esc(','.join(pub))}"></span></p>
       <div class="gc-progress" role="progressbar" aria-label="{_("Прогресс по пути")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(pub))}" style="--gc-value: 0%"></div>
       <p class="ready-filter"><label class="gc-muted"><input type="checkbox" data-ready-only> {_("Показывать только готовые модули")}</label></p>
@@ -639,7 +632,6 @@ def render_home(model: dict) -> str:
     electives = [g for g in model["groups"] if g["kind"] == "elective"]
     all_published = [m["id"] for m in model["modules"].values() if m["status"] == "published"]
     core = [i for g in tracks for i in g["moduleIds"]]
-    core_written = sum(1 for i in core if model["modules"][i]["status"] == "published")
     legs = [(f"track-{g['id']}", f"{g['index']:02d}", g["title"],
              f'{g.get("level", "")} · ' + _("{n} модулей", n=len(g["moduleIds"])), published_ids(g["moduleIds"], model)) for g in tracks]
     cap = model["curriculum"].get("capstoneElective")
@@ -648,13 +640,12 @@ def render_home(model: dict) -> str:
     <section class="home-hero">
       <p class="gc-label gc-muted sheet-code">UAV-EDU // MISSION CONTROL</p>
       <h1 class="gc-display">{_("Инженерный курс по БПЛА")}</h1>
-      {boot_log(f"course core online: {core_written} / {len(core)} modules", f"missions: {len(tracks)} / firmware routes: {len(model['paths'])}")}
       <p class="home-hero__lead">{_("От «почему он летает» до настройки по логам, автономных миссий и своего кода на борту.")}
       {_('Выбери прошивку и иди по шагам от простого к сложному — или пройди инженерный путь по трекам. Нужна конкретная тема — <a href="pages/search.html">поиск</a> или <a href="ref/index.html">справочник</a>.')}</p>
       <div class="home-hero__stats">
-        <span class="gc-tag">{_("{n} модулей в ядре", n=len(core))}</span>
-        <span class="gc-tag" data-state="ok">{_("написано {n}", n=core_written)}</span>
-        <span class="gc-tag" data-state="caution">{_("в работе {n}", n=len(core) - core_written)}</span>
+        <span class="gc-tag">{_("Модулей: {n} ({c} в ядре + {e} по выбору)", n=len(model["modules"]), c=len(core), e=len(model["modules"]) - len(core))}</span>
+        <span class="gc-tag" data-state="ok">{_("написано {n}", n=len(all_published))}</span>
+        {f'<span class="gc-tag" data-state="caution">{_("в работе {n}", n=len(model["modules"]) - len(all_published))}</span>' if len(model["modules"]) > len(all_published) else ""}
       </div>
       <p class="gc-label gc-muted progress-ui">{_("Твой прогресс")} <span data-progress-label="{esc(','.join(all_published))}"></span></p>
       <div class="gc-progress" role="progressbar" aria-label="{_("Твой прогресс по курсу")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(all_published))}" style="--gc-value: 0%"></div>
@@ -1098,13 +1089,13 @@ def render_module(m: dict, model: dict) -> str:
     # an arrow with no neighbour is a link without href: assets/nav.js gives it one when the active path has a step there
     step = lambda x, cls, label, arrow: (
         f'<a class="lesson-bar__btn" {cls}' + (f' href="{esc(x["id"])}.html" title="{esc(x["title"])}"' if x else "")
-        + f' aria-label="{label}"><span aria-hidden="true">{arrow}</span></a>')
+        + f' aria-label="{label}">{arrow}</a>')
     subbar = f"""  <div class="lesson-bar" data-lesson-bar>
     <nav class="gc-container lesson-bar__inner" aria-label="{_("Навигация урока")}">
       <p class="gc-breadcrumb lesson-bar__crumbs">{''.join(crumbs)}</p>
-      <button type="button" class="lesson-bar__btn lesson-bar__toc" data-toc-toggle aria-controls="lesson-toc" aria-expanded="false" aria-label="{_("Содержание урока")}" title="{_("Содержание урока")}" hidden><span aria-hidden="true">☰</span></button>
-      {step(prev, "data-bar-prev", _("Предыдущий урок"), "←")}
-      {step(nxt, "data-bar-next", _("Следующий урок"), "→")}
+      <button type="button" class="lesson-bar__btn lesson-bar__toc" data-toc-toggle aria-controls="lesson-toc" aria-expanded="false" aria-label="{_("Содержание урока")}" title="{_("Содержание урока")}" hidden>{BAR_ICONS["toc"]}</button>
+      {step(prev, "data-bar-prev", _("Предыдущий урок"), BAR_ICONS["prev"])}
+      {step(nxt, "data-bar-next", _("Следующий урок"), BAR_ICONS["next"])}
     </nav>
     <div class="lesson-bar__progress" aria-hidden="true"><span data-read-progress></span></div>
     {LESSON_TOC}
@@ -1528,6 +1519,14 @@ def module_map_tag(model: dict) -> str:
         out[p["id"]] = {"t": p["title"], "u": f"projects/{p['id']}.html", "s": "", "st": _("Проекты")}
     data = json.dumps(out, ensure_ascii=False, sort_keys=True).replace("</", "<\\/")
     return f'\n    <script type="application/json" id="nb-modules">{data}</script>'
+
+
+# Lesson bar icons: inline SVG, so the three buttons share one size and stroke whatever font the glyphs would fall into
+# (the text arrows "←" and "→" came from different fonts on phones; Alex, 22 Dec).
+_BAR_SVG = '<svg class="lesson-bar__icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="{}"/></svg>'
+BAR_ICONS = {"toc": _BAR_SVG.format("M2.5 4h11M2.5 8h11M2.5 12h11"),
+             "prev": _BAR_SVG.format("M10 3 5 8l5 5"),
+             "next": _BAR_SVG.format("M6 3l5 5-5 5")}
 
 
 HEADING_ID_RE = re.compile(r'<h[2-4] id="([^"]+)"[^>]*>(.*?)</h[2-4]>', re.S)
@@ -2333,7 +2332,7 @@ self.addEventListener("fetch", (event) => {{
 """
     write(ROOT / "sw.js", sw)
     manifest = {
-        "name": SITE_TITLE, "short_name": "UAV Student", "lang": "ru", "start_url": "./index.html",
+        "name": SITE_TITLE, "short_name": "UAV Education", "lang": "ru", "start_url": "./index.html",
         "scope": "./", "display": "standalone", "background_color": "#0b0f14", "theme_color": "#0b0f14",
         "description": "Инженерный курс по БПЛА: от физики полёта до своих прошивок и бортовых компьютеров.",
         "icons": [{"src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}],

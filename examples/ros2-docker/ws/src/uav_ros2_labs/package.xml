@@ -2,8 +2,8 @@
 <package format="3">
   <name>uav_ros2_labs</name>
   <version>0.1.0</version>
-  <description>ROS 2 labs for the UAV Student course: telemetry logger, PX4 offboard square, ArduPilot AP_DDS square.</description>
-  <maintainer email="noreply@example.com">UAV Student</maintainer>
+  <description>ROS 2 labs for the UAV Education course: telemetry logger, PX4 offboard square, ArduPilot AP_DDS square.</description>
+  <maintainer email="noreply@example.com">UAV Education</maintainer>
   <license>MIT</license>
   <exec_depend>rclpy</exec_depend>
   <exec_depend>geometry_msgs</exec_depend>
