@@ -290,6 +290,7 @@ def lang_switch(base: str = "") -> str:
       <label class="site-lang"><span class="visually-hidden">{_("Язык")}</span><select data-lang-select aria-label="{_("Язык")}">{langs}</select></label>
       <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="{_("Настройки")}" title="{_("Настройки")}"><span aria-hidden="true">⚙</span></summary>
         <div class="site-settings__panel">
+          <label class="site-settings__row site-settings__lang"><span class="gc-label gc-muted">{_("Язык")}</span><select data-lang-select>{langs}</select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">{_("Оформление")}</span><select data-setting="theme">{themes}</select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">{_("Мой путь по прошивке")}</span><select data-setting="firmwarePath">{paths}</select></label>
           <label class="acc-check"><input type="checkbox" data-lesson-tips checked> {_("Показывать подсказки к ссылкам на уроки")}</label>
@@ -387,7 +388,7 @@ def layout(*, title: str, base: str, body: str, active: str, description: str = 
     ]   # progress, exams and the admin page live in the account area ("Кабинет", added by assets/account.js)
     current = ' aria-current="page"'
     nav = "\n".join(
-        f'        <a href="{href}"{current if key == active else ""}>{label}</a>'
+        f'        <a href="{href}" data-nav="{key}"{current if key == active else ""}>{label}</a>'
         for key, href, label in nav_items
     )
     full_title = SITE_TITLE if title == SITE_TITLE else f"{title} — {SITE_TITLE}"
