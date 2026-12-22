@@ -268,8 +268,8 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     });
   }
 
-  // screens under about 10 inches (Alex, 22 Dec): scrolling down hides the site header; a translucent triangle at the
-  // top centre brings it back. Scrolling up does not. The query is the one in assets/site.css ("compact navigation").
+  // screens under about 10 inches (Alex, 22 Dec): the site header scrolls away with the page; a translucent triangle at
+  // the top centre pins it to the top until the next scroll down. Scrolling up does not bring it. The query is the one in assets/site.css ("compact navigation").
   var COMPACT = "not all and (min-width: 768px) and (min-height: 600px)";
   function initNavAutoHide() {
     var hdr = document.querySelector(".site-header");
@@ -281,25 +281,29 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     btn.innerHTML = '<svg viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M1 1h22L12 11z"/></svg>';
     document.body.appendChild(btn);
     function measure() { root.style.setProperty("--hdr-h", hdr.offsetHeight + "px"); }
-    function up(on) { root.classList.toggle("nav-up", !!on); if (!on) measure(); }
-    measure();
-    window.addEventListener("resize", measure);
+    // the header scrolls with the page like any block (no animation, so it never lags behind or covers the lesson
+    // title, Alex 22 Dec); the triangle pins it to the top, scrolling down unpins it; near the top it is simply in place
+    function pin(on) { root.classList.toggle("nav-pin", !!on); if (on) measure(); }
+    function away() { root.classList.toggle("nav-away", mq.matches && window.scrollY > hdr.offsetTop + hdr.offsetHeight); }
+    measure(); away();
+    window.addEventListener("resize", function () { measure(); away(); });
     window.addEventListener("scroll", function () {
       var y = window.scrollY, down = y - last > 4;
       if (Math.abs(y - last) > 4) last = y;
-      if (!mq.matches || y < hdr.offsetHeight) { up(false); return; }
-      // an open menu (language, settings) or a field being used in the header keeps it in place; a tapped summary
-      // or link keeps focus after its panel closes (Chrome Android), and that alone must not pin the header
+      away();
+      if (!mq.matches) { pin(false); return; }
+      // an open menu (language, settings) or a field being used in the header keeps it pinned; a tapped summary
+      // or link keeps focus after its panel closes (Chrome Android), and that alone must not keep it
       var a = document.activeElement, busy = hdr.contains(a) && a.matches && a.matches("select, input, textarea");
-      if (down && !hdr.querySelector("details[open]") && !busy) up(true);
+      if (down && !hdr.querySelector("details[open]") && !busy) pin(false);
     }, { passive: true });
     btn.addEventListener("click", function () {
       var kb = btn.matches(":focus-visible");   // keyboard, not a tap
-      up(false);
+      pin(true);
       if (kb) { var first = hdr.querySelector("a[href], button, summary, select"); if (first) first.focus(); }   // the triangle hides under focus
     });
-    hdr.addEventListener("focusin", function () { up(false); });
-    if (mq.addEventListener) mq.addEventListener("change", function () { if (!mq.matches) up(false); });
+    hdr.addEventListener("focusin", function () { if (root.classList.contains("nav-away")) pin(true); });
+    if (mq.addEventListener) mq.addEventListener("change", function () { if (!mq.matches) pin(false); away(); });
   }
 
   function init() {
