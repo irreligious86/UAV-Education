@@ -1200,6 +1200,29 @@ a.lesson-bar__btn[href]:hover, button.lesson-bar__btn:hover, .lesson-bar__btn[ar
 .lesson-bar__progress { height: 2px; background: var(--gc-line); }
 .lesson-bar__progress span { display: block; height: 100%; background: var(--sec, var(--gc-accent-hud)); transform: scaleX(0); transform-origin: left; }
 @media (max-width: 560px) { .lesson-bar__crumbs > a:first-child { display: none; } .lesson-bar__crumbs > a:first-child + *::before { content: none; } }
+
+/* --- compact navigation (Alex, 22 Dec): screens under about 10 inches. The bound is a 10-inch tablet in portrait
+   (800 CSS px wide and more) and in landscape (600 px high and more): phones in either orientation, small tablets
+   (8 inches: 744 px) and folded or unfolded foldables stay below it. assets/app.js initNavAutoHide uses the same query.
+   No breadcrumbs (the lesson bar keeps its buttons, its empty crumbs keep them on the right); scrolling down hides the
+   site header, the triangle at the top centre brings it back. */
+.nav-reveal { display: none; }
+@media not all and (min-width: 768px) and (min-height: 600px) {
+  .gc-breadcrumb:not(.lesson-bar__crumbs) { display: none; }
+  .lesson-bar__crumbs > *, .lesson-bar__crumbs::before { display: none; }
+  .site-header, body.has-lessonbar .site-header { position: sticky; top: 0; transition: transform .2s ease; }
+  :where(html.nav-up) .site-header { transform: translateY(-100%); }
+  :where(html:not(.nav-up)) .lesson-bar { top: var(--hdr-h, 0px); }
+  .lesson-bar { transition: top .2s ease; }
+  :where(html.nav-up) .nav-reveal {
+    display: grid; place-items: center; position: fixed; z-index: 11; top: 0; left: 50%; transform: translateX(-50%);
+    width: 56px; height: 28px; padding: 0; border: 0; border-radius: 0 0 8px 8px; cursor: pointer;
+    background: transparent; color: var(--gc-ink); opacity: .55; }
+  .nav-reveal svg { display: block; fill: color-mix(in srgb, var(--gc-surface-100) 60%, transparent); stroke: currentColor; stroke-width: 1.25; stroke-linejoin: round; }
+  .nav-reveal:hover, .nav-reveal:focus-visible { opacity: .9; }
+  .nav-reveal:focus-visible { outline: 2px solid var(--gc-accent-hud); outline-offset: -2px; }
+}
+@media (prefers-reduced-motion: reduce) { .site-header, .lesson-bar { transition: none; } }
 .page-lesson .module-body :is(h2, h3, h4)[id] { scroll-margin-top: 64px; }
 
 /* contents of the lesson: a list that drops from the bar; a rail beside the text on a wide screen */
