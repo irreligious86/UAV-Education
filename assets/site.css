@@ -1434,7 +1434,8 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
    Phone (narrow, or any screen under 480 px high): one thin top row (mark, quick jump, gear; the language moves into the
    gear panel) and a tab bar at the bottom, under the thumb: Course, Reference, Search, Account; Glossary and Failures
    are reached from Reference. Tablet (600-1023 px wide): the same links as a rail of icons down the left edge.
-   Desktop (1024 px and wider): one row, as before. One <nav> in the header serves all three; nothing on these
+   Desktop (1024 px and wider): one row, as before. One <nav> in the header serves all three (the icons win over the
+   soft themes' "no ::before" rule with :root:root); nothing on these
    screens may give the header a transform, a filter or a backdrop filter, or the fixed bar would move with it. */
 .site-header .gc-nav a[data-nav="course"] { --nav-ico: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M4 19c2.5-5 5.5-3 8-7.5S16 5.5 20 5%27/%3E%3Ccircle cx=%274%27 cy=%2719%27 r=%271.7%27/%3E%3Ccircle cx=%2720%27 cy=%275%27 r=%271.7%27/%3E%3C/svg%3E"); }
 .site-header .gc-nav a[data-nav="ref"] { --nav-ico: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M5 4.5h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z%27/%3E%3Cpath d=%27M5 17a3 3 0 0 1 3-3h10M9 8.5h5%27/%3E%3C/svg%3E"); }
@@ -1444,7 +1445,7 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
 #nav-account { --nav-ico: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%2712%27 cy=%278.5%27 r=%273.6%27/%3E%3Cpath d=%27M5 20c1-3.8 3.8-6 7-6s6 2.2 7 6%27/%3E%3C/svg%3E"); }
 .site-settings__lang { display: none; }
 @media (max-width: 599px), (max-height: 479px), (min-width: 600px) and (max-width: 1023px) {
-  :root .site-header .gc-nav a::before { content: ""; flex: none; width: 22px; height: 22px; background: currentColor;
+  :root:root .site-header .gc-nav a::before { content: ""; flex: none; width: 22px; height: 22px; background: currentColor;
     -webkit-mask: var(--nav-ico) center / 22px 22px no-repeat; mask: var(--nav-ico) center / 22px 22px no-repeat; }
   #nav-account:has(.nav-avatar)::before { display: none; }
   .site-header .gc-nav #nav-account .nav-avatar { width: 22px; height: 22px; margin: 0; }
@@ -1453,6 +1454,8 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
     min-height: 0; padding: 6px 2px; border: 0; border-radius: 0; background: none; font: 500 10px/12px var(--gc-font-mono);
     letter-spacing: .02em; text-transform: none; text-align: center; color: var(--gc-ink-muted); white-space: nowrap; }
   .site-header .gc-nav a[aria-current="page"] { color: var(--gc-accent-hud); background: none; border: 0; }
+  :root:root .site-header .gc-nav a { border-radius: 0; }   /* over the soft pill: a tab or rail item is a square cell */
+  .site-header .quick-open { margin-left: auto; }   /* the nav no longer fills the header row */
   .site-header .gc-nav a:focus-visible { outline: 2px solid var(--gc-accent-hud); outline-offset: -2px; }
 }
 /* phone: the tab bar */
@@ -1480,4 +1483,5 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
   .site-header .gc-nav a[aria-current="page"]::after { content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 2px; background: currentColor; }
   .site-header .gc-nav #nav-account { margin-top: auto; }
   body.gc-root { padding-left: 76px; }
+  :root[data-theme|="soft"] .lesson-bar { left: 76px; }   /* the soft lesson bar is fixed to the bottom up to 640 px */
 }
