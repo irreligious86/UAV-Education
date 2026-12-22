@@ -305,6 +305,7 @@ def lang_switch(base: str = "") -> str:
           <label class="site-settings__row"><span class="gc-label gc-muted">{_("Стиль интерфейса")}</span><select data-skin-select>{skins}</select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">{_("Мой путь по прошивке")}</span><select data-setting="firmwarePath">{paths}</select></label>
           <label class="acc-check"><input type="checkbox" data-ready-only> {_("Показывать только готовые модули")}</label>
+          <label class="acc-check"><input type="checkbox" data-lesson-tips checked> {_("Показывать подсказки к ссылкам на уроки")}</label>
           <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> {_("Открывать курс сразу на уроке, где я остановился")}</label>
           <label class="acc-check user-only"><input type="checkbox" data-setting="notesPanel"> {_("Открывать панель конспекта на странице урока")}</label>
           <p class="gc-muted site-settings__note guest-only">{_("Ты без аккаунта: настройки и язык хранятся только в этом браузере. Войди в кабинет — и они будут с тобой на любом устройстве.")}</p>
@@ -426,6 +427,7 @@ def layout(*, title: str, base: str, body: str, active: str, description: str = 
   <script src="{a}assets/grading.js" defer></script>
   <script src="{a}assets/app.js" defer></script>
   <script src="{a}assets/fw-filter.js" defer></script>
+  <script src="{a}assets/lesson-ref.js" defer></script>
   <script src="{a}assets/uav-quiz.js" defer></script>
   <script src="{a}assets/uav-tasks.js" defer></script>
   <script src="{a}assets/offline.js" defer></script>
@@ -999,6 +1001,39 @@ def lesson_toc(page: str) -> str:
                                     f'<p class="gc-label gc-muted">{_("Содержание")}</p><ol>{lis}</ol></nav>')
 
 
+_REF_SKIP_RE = re.compile(r"(<a\b.*?</a>|<pre\b.*?</pre>)", re.S)
+_REF_CODE_RE = re.compile(r"<code>([a-z0-9]+(?:-[a-z0-9]+)+)</code>")
+
+
+def lesson_refs(html_text: str, model: dict, self_id: str) -> str:
+    """Inline code that names a published lesson (`f-physics`) becomes a link to it with a hint card
+    (assets/lesson-ref.js, Alex 22 Dec). Code inside links and code blocks stays as it is; so does the page's own id."""
+    pub = {k for k, v in model["modules"].items() if v["status"] == "published"} - {self_id}
+
+    def one(mm):
+        i = mm.group(1)
+        if i not in pub:
+            return mm.group(0)
+        return f'<a class="lesson-ref" href="{esc(i)}.html" data-lesson-ref="{esc(i)}"><code>{esc(i)}</code></a>'
+    return "".join(part if _REF_SKIP_RE.fullmatch(part) else _REF_CODE_RE.sub(one, part)
+                   for part in _REF_SKIP_RE.split(html_text))
+
+
+def lesson_cards(model: dict) -> dict:
+    """id -> [title, where it belongs, level label, one-line summary] for the hint cards (api/v1/lessons.json)."""
+    out = {}
+    for m in model["modules"].values():
+        if m["status"] != "published":
+            continue
+        body = strip_front_matter(module_source(m))
+        summary = " ".join(" ".join(l for l in extract_section(body, "summary").splitlines() if not LESSON_RE.match(l.strip())).split())
+        summary = re.sub(r"[*`]", "", summary)
+        first = re.split(r"(?<=[.!?])\s", summary, maxsplit=1)[0]
+        out[m["id"]] = [m["title"], m.get("groupTitle") or (m.get("articleMeta") or {}).get("stackTitle") or "",
+                        _(LEVEL_LABELS.get(m["level"], m["level"])), first[:220]]
+    return out
+
+
 def render_module(m: dict, model: dict) -> str:
     base = "../"
     planned = m["status"] == "planned"
@@ -1127,7 +1162,7 @@ def render_module(m: dict, model: dict) -> str:
       {lead}
       {''.join(blocks)}
       <div class="gc-prose module-body">
-{content}
+{lesson_refs(content, model, m["id"])}
       </div>
       {done_toggle}
       {related_html}
@@ -2443,6 +2478,7 @@ def build_language(code: str) -> dict:
     jump += [[f"m/{m['id']}.html", m["title"], m["groupTitle"] or (m.get("articleMeta") or {}).get("stackTitle") or ""]
              for m in model["modules"].values() if m["status"] == "published"]
     write(out / "api" / "v1" / "nav.json", json.dumps(jump, ensure_ascii=False, separators=(",", ":")) + "\n")
+    write(out / "api" / "v1" / "lessons.json", json.dumps(lesson_cards(model), ensure_ascii=False, separators=(",", ":")) + "\n")
     return model
 
 

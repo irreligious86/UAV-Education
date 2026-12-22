@@ -25,6 +25,7 @@
   <script src="../../assets/grading.js" defer></script>
   <script src="../../assets/app.js" defer></script>
   <script src="../../assets/fw-filter.js" defer></script>
+  <script src="../../assets/lesson-ref.js" defer></script>
   <script src="../../assets/uav-quiz.js" defer></script>
   <script src="../../assets/uav-tasks.js" defer></script>
   <script src="../../assets/offline.js" defer></script>
@@ -52,6 +53,7 @@
           <label class="site-settings__row"><span class="gc-label gc-muted">Стиль інтерфейсу</span><select data-skin-select><option value="console">Бортова консоль, за замовчуванням</option><option value="soft-light">М&#x27;який, світлий</option><option value="soft-dark">М&#x27;який, темний</option></select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">Мій шлях за прошивкою</span><select data-setting="firmwarePath"><option value="">не вибрано</option><option value="betaflight">Betaflight</option><option value="inav">INAV</option><option value="ardupilot">ArduPilot</option><option value="px4">PX4</option></select></label>
           <label class="acc-check"><input type="checkbox" data-ready-only> Показувати тільки готові модулі</label>
+          <label class="acc-check"><input type="checkbox" data-lesson-tips checked> Показувати підказки до посилань на уроки</label>
           <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> Відкривати курс одразу на уроці, де я зупинився</label>
           <label class="acc-check user-only"><input type="checkbox" data-setting="notesPanel"> Відкривати панель конспекту на сторінці уроку</label>
           <p class="gc-muted site-settings__note guest-only">Ти без акаунта: налаштування й мова зберігаються лише в цьому браузері. Увійди в кабінет — і вони будуть з тобою на будь-якому пристрої.</p>
@@ -98,7 +100,7 @@
 <p><strong>FM = P_ід / P_вал, P_ід = T^1.5 / √(2·ρ·A), A = π·D²/4.</strong></p>
 <p>Через коефіцієнти з n і D: FM = C_T^1.5 / (√(π/2)·C_P). Відому формулу C_T^1.5 / (√2·C_P) з вертолітних підручників можна брати лише з вертолітними C_T і C_P, нормованими на Ω·R. Якщо підставити в неї пропелерні коефіцієнти, отримаєш FM на 11 % нижчий за справжній. Без датчика моменту в тебе є лише P_ел, і P_ід / P_ел = FM·η_приводу — це системний ККД, а не якість пропа.</p>
 <h4 id="mesto-v-sisteme" class="md-subheading">Місце в системі</h4>
-<ul><li><strong>Отримує:</strong> мотор, ESC і проп як одну зв&#x27;язку (<code>f-motors-esc</code>); eRPM за bidirectional DShot (<code>f-esc-firmware</code>); прийоми вимірювання струму й напруги (<code>el-measure</code>); ESP32 з його перериваннями (<code>comp-esp32</code>).</li><li><strong>Віддає:</strong> виміряні г/Вт, C_T і системний FM — розрахунку апарата (<code>des-sizing</code>); реальний максимум тяги своєї зв&#x27;язки — перевірці T/W.</li><li><strong>Якщо помилитися тут:</strong> тару не знято до і після прогону → дрейф нуля від нагрівання йде в тягу, FM неправильний, і розрахунковий час польоту не збігається з логом (<code>des-sizing</code>). Дільник eRPM за неправильною кількістю полюсів → оберти й C_T неправильні; та сама помилка в <code>motor_poles</code> ставить RPM-фільтр повз шум (<code>bf-rpm-filter</code>).</li></ul>
+<ul><li><strong>Отримує:</strong> мотор, ESC і проп як одну зв&#x27;язку (<a class="lesson-ref" href="f-motors-esc.html" data-lesson-ref="f-motors-esc"><code>f-motors-esc</code></a>); eRPM за bidirectional DShot (<a class="lesson-ref" href="f-esc-firmware.html" data-lesson-ref="f-esc-firmware"><code>f-esc-firmware</code></a>); прийоми вимірювання струму й напруги (<a class="lesson-ref" href="el-measure.html" data-lesson-ref="el-measure"><code>el-measure</code></a>); ESP32 з його перериваннями (<a class="lesson-ref" href="comp-esp32.html" data-lesson-ref="comp-esp32"><code>comp-esp32</code></a>).</li><li><strong>Віддає:</strong> виміряні г/Вт, C_T і системний FM — розрахунку апарата (<a class="lesson-ref" href="des-sizing.html" data-lesson-ref="des-sizing"><code>des-sizing</code></a>); реальний максимум тяги своєї зв&#x27;язки — перевірці T/W.</li><li><strong>Якщо помилитися тут:</strong> тару не знято до і після прогону → дрейф нуля від нагрівання йде в тягу, FM неправильний, і розрахунковий час польоту не збігається з логом (<a class="lesson-ref" href="des-sizing.html" data-lesson-ref="des-sizing"><code>des-sizing</code></a>). Дільник eRPM за неправильною кількістю полюсів → оберти й C_T неправильні; та сама помилка в <code>motor_poles</code> ставить RPM-фільтр повз шум (<a class="lesson-ref" href="bf-rpm-filter.html" data-lesson-ref="bf-rpm-filter"><code>bf-rpm-filter</code></a>).</li></ul>
 
 <h2 id="praktika">Практика</h2>
 <div class="gc-callout lab-card" data-state="info"><p><strong>Паспорт лабораторної</strong></p>

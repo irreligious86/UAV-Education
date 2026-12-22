@@ -25,6 +25,7 @@
   <script src="../../assets/grading.js" defer></script>
   <script src="../../assets/app.js" defer></script>
   <script src="../../assets/fw-filter.js" defer></script>
+  <script src="../../assets/lesson-ref.js" defer></script>
   <script src="../../assets/uav-quiz.js" defer></script>
   <script src="../../assets/uav-tasks.js" defer></script>
   <script src="../../assets/offline.js" defer></script>
@@ -52,6 +53,7 @@
           <label class="site-settings__row"><span class="gc-label gc-muted">Interface style</span><select data-skin-select><option value="console">Onboard console, default</option><option value="soft-light">Soft, light</option><option value="soft-dark">Soft, dark</option></select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">My firmware path</span><select data-setting="firmwarePath"><option value="">not chosen</option><option value="betaflight">Betaflight</option><option value="inav">INAV</option><option value="ardupilot">ArduPilot</option><option value="px4">PX4</option></select></label>
           <label class="acc-check"><input type="checkbox" data-ready-only> Show only ready modules</label>
+          <label class="acc-check"><input type="checkbox" data-lesson-tips checked> Show hint cards on links to lessons</label>
           <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> Open the course straight at the lesson where I stopped</label>
           <label class="acc-check user-only"><input type="checkbox" data-setting="notesPanel"> Open the notes panel on lesson pages</label>
           <p class="gc-muted site-settings__note guest-only">You are not signed in: settings and language are kept only in this browser. Sign in to your account and they follow you to any device.</p>
@@ -98,7 +100,7 @@
 <p><strong>FM = P_id / P_shaft, P_id = T^1.5 / √(2·ρ·A), A = π·D²/4.</strong></p>
 <p>In terms of coefficients based on n and D: FM = C_T^1.5 / (√(π/2)·C_P). The well-known formula C_T^1.5 / (√2·C_P) from helicopter textbooks may be used only with helicopter C_T and C_P, normalized by Ω·R. If you plug propeller coefficients into it, you get an FM 11 % below the truth. Without a torque sensor all you have is P_el, and P_id / P_el = FM·η_drive: that is a system efficiency, not the quality of the prop.</p>
 <h4 id="mesto-v-sisteme" class="md-subheading">Place in the system</h4>
-<ul><li><strong>Receives:</strong> the motor, ESC and prop as one combination (<code>f-motors-esc</code>); eRPM over bidirectional DShot (<code>f-esc-firmware</code>); the methods of measuring current and voltage (<code>el-measure</code>); the ESP32 with its interrupts (<code>comp-esp32</code>).</li><li><strong>Provides:</strong> the measured g/W, C_T and system FM to the vehicle sizing (<code>des-sizing</code>); the real maximum thrust of your combination to the T/W check.</li><li><strong>If you get it wrong here:</strong> no tare before and after the run → the zero drift from warming goes into the thrust, the FM is wrong, and the calculated flight time does not match the log (<code>des-sizing</code>). An eRPM divider from the wrong pole count → RPM and C_T are wrong; the same mistake in <code>motor_poles</code> puts the RPM filter off the noise (<code>bf-rpm-filter</code>).</li></ul>
+<ul><li><strong>Receives:</strong> the motor, ESC and prop as one combination (<a class="lesson-ref" href="f-motors-esc.html" data-lesson-ref="f-motors-esc"><code>f-motors-esc</code></a>); eRPM over bidirectional DShot (<a class="lesson-ref" href="f-esc-firmware.html" data-lesson-ref="f-esc-firmware"><code>f-esc-firmware</code></a>); the methods of measuring current and voltage (<a class="lesson-ref" href="el-measure.html" data-lesson-ref="el-measure"><code>el-measure</code></a>); the ESP32 with its interrupts (<a class="lesson-ref" href="comp-esp32.html" data-lesson-ref="comp-esp32"><code>comp-esp32</code></a>).</li><li><strong>Provides:</strong> the measured g/W, C_T and system FM to the vehicle sizing (<a class="lesson-ref" href="des-sizing.html" data-lesson-ref="des-sizing"><code>des-sizing</code></a>); the real maximum thrust of your combination to the T/W check.</li><li><strong>If you get it wrong here:</strong> no tare before and after the run → the zero drift from warming goes into the thrust, the FM is wrong, and the calculated flight time does not match the log (<a class="lesson-ref" href="des-sizing.html" data-lesson-ref="des-sizing"><code>des-sizing</code></a>). An eRPM divider from the wrong pole count → RPM and C_T are wrong; the same mistake in <code>motor_poles</code> puts the RPM filter off the noise (<a class="lesson-ref" href="bf-rpm-filter.html" data-lesson-ref="bf-rpm-filter"><code>bf-rpm-filter</code></a>).</li></ul>
 
 <h2 id="praktika">Practice</h2>
 <div class="gc-callout lab-card" data-state="info"><p><strong>Lab card</strong></p>

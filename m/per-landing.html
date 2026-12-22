@@ -24,6 +24,7 @@
   <script src="../assets/grading.js" defer></script>
   <script src="../assets/app.js" defer></script>
   <script src="../assets/fw-filter.js" defer></script>
+  <script src="../assets/lesson-ref.js" defer></script>
   <script src="../assets/uav-quiz.js" defer></script>
   <script src="../assets/uav-tasks.js" defer></script>
   <script src="../assets/offline.js" defer></script>
@@ -51,6 +52,7 @@
           <label class="site-settings__row"><span class="gc-label gc-muted">Стиль интерфейса</span><select data-skin-select><option value="console">Бортовая консоль, по умолчанию</option><option value="soft-light">Мягкий — светлый</option><option value="soft-dark">Мягкий — тёмный</option></select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">Мой путь по прошивке</span><select data-setting="firmwarePath"><option value="">не выбран</option><option value="betaflight">Betaflight</option><option value="inav">INAV</option><option value="ardupilot">ArduPilot</option><option value="px4">PX4</option></select></label>
           <label class="acc-check"><input type="checkbox" data-ready-only> Показывать только готовые модули</label>
+          <label class="acc-check"><input type="checkbox" data-lesson-tips checked> Показывать подсказки к ссылкам на уроки</label>
           <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> Открывать курс сразу на уроке, где я остановился</label>
           <label class="acc-check user-only"><input type="checkbox" data-setting="notesPanel"> Открывать панель конспекта на странице урока</label>
           <p class="gc-muted site-settings__note guest-only">Ты без аккаунта: настройки и язык хранятся только в этом браузере. Войди в кабинет — и они будут с тобой на любом устройстве.</p>
@@ -101,7 +103,7 @@
 <h4 id="chto-lomaet-tochnuyu-posadku" class="md-subheading">Что ломает точную посадку</h4>
 <ul><li>Блики и тень аппарата на маркере в солнечный день — матовый материал, маркер в тени не всегда спасает; IR-LOCK устойчивее.</li><li>Маркер повёрнут относительно кадра — не проблема для ArUco, но курс из PnP на малой высоте шумит; не надо крутить аппарат за курсом маркера ниже 1–2 м.</li><li>Ошибка знака или осей в <code>LANDING_TARGET</code> — аппарат уходит от цели и делает «спираль»: это первое, что проверяют в SITL.</li><li>Дальномер ловит маркер, траву или собственные ноги шасси — проверяют <code>RFND</code> в логе на последнем метре.</li></ul>
 <h4 id="mesto-v-sisteme" class="md-subheading">Место в системе</h4>
-<ul><li><strong>Получает:</strong> позу маркера из PnP и углы от оптической оси (<code>per-geometry</code>); кадр с меткой времени экспозиции (<code>per-camera</code>); высоту по дальномеру (<code>est-alt-sources</code>).</li><li><strong>Отдаёт:</strong> <code>LANDING_TARGET</code> автопилоту — посадку по цели в LAND, на посадочном этапе RTL и в миссии (<code>ap-missions</code>); точность 10–15 см вместо метра-двух по GPS.</li><li><strong>Если ошибиться здесь:</strong> знак или оси в <code>LANDING_TARGET</code> перепутаны → аппарат уходит от цели «спиралью»; первым делом ловится в симуляторе (<code>tools-gazebo</code>). <code>PLND_LAG</code> не равен реальной задержке камеры → раскачка над целью, похожая на плохой тюнинг позиции; задержку меряют по стадиям в <code>per-vision-pipeline</code>.</li></ul>
+<ul><li><strong>Получает:</strong> позу маркера из PnP и углы от оптической оси (<a class="lesson-ref" href="per-geometry.html" data-lesson-ref="per-geometry"><code>per-geometry</code></a>); кадр с меткой времени экспозиции (<a class="lesson-ref" href="per-camera.html" data-lesson-ref="per-camera"><code>per-camera</code></a>); высоту по дальномеру (<a class="lesson-ref" href="est-alt-sources.html" data-lesson-ref="est-alt-sources"><code>est-alt-sources</code></a>).</li><li><strong>Отдаёт:</strong> <code>LANDING_TARGET</code> автопилоту — посадку по цели в LAND, на посадочном этапе RTL и в миссии (<a class="lesson-ref" href="ap-missions.html" data-lesson-ref="ap-missions"><code>ap-missions</code></a>); точность 10–15 см вместо метра-двух по GPS.</li><li><strong>Если ошибиться здесь:</strong> знак или оси в <code>LANDING_TARGET</code> перепутаны → аппарат уходит от цели «спиралью»; первым делом ловится в симуляторе (<a class="lesson-ref" href="tools-gazebo.html" data-lesson-ref="tools-gazebo"><code>tools-gazebo</code></a>). <code>PLND_LAG</code> не равен реальной задержке камеры → раскачка над целью, похожая на плохой тюнинг позиции; задержку меряют по стадиям в <a class="lesson-ref" href="per-vision-pipeline.html" data-lesson-ref="per-vision-pipeline"><code>per-vision-pipeline</code></a>.</li></ul>
 
 <h2 id="praktika">Практика</h2>
 <div class="gc-callout" data-state="info" data-sitl-limits><p>Эта практика идёт в SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">Что прогон в симуляторе доказывает, а что требует стенда, настоящих датчиков или полёта</a>.</p></div>

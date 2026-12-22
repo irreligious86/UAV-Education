@@ -1385,5 +1385,7 @@
  "Трёхмерное дерево курса. Та же структура списком — ниже на странице.": "A three-dimensional tree of the course. The same structure as a list is further down the page.",
  "Цвет модуля — уровень:": "Module colour shows the level:",
  "дерево курса: треки, элективы и модули": "the course tree: tracks, electives and modules",
- "опубликован": "published"
+ "опубликован": "published",
+ "Подсказка об уроке": "About this lesson",
+ "Показывать подсказки к ссылкам на уроки": "Show hint cards on links to lessons"
 }
