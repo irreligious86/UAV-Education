@@ -302,7 +302,23 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     if (mq.addEventListener) mq.addEventListener("change", function () { if (!mq.matches) up(false); });
   }
 
+  // the folded lab (scripts/build_site.py): "2/4" in its summary once something is ticked; a link to a criterion opens it
+  function labCounts() {
+    document.querySelectorAll("details.lab").forEach(function (d) {
+      var all = d.querySelectorAll("input[data-check-id]"), n = 0, out = d.querySelector("[data-lab-count]");
+      all.forEach(function (b) { if (b.checked) n++; });
+      if (out) out.textContent = n ? n + "/" + all.length : "";
+    });
+  }
+  function openLabForHash() {
+    var t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    var d = t && t.closest && t.closest("details.lab");
+    if (d) d.open = true;
+  }
+
   function init() {
+    openLabForHash();
+    window.addEventListener("hashchange", openLabForHash);
     initNavAutoHide();
     initReadyFilter();
     initSettings();
@@ -325,9 +341,11 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
         boxes.forEach(function (box) {
           box.checked = checked.has(box.getAttribute("data-check-id"));
           box.addEventListener("change", function () {
+            labCounts();
             window.UAVProgress.setCheck(box.getAttribute("data-check-id"), box.checked).then(refresh);
           });
         });
+        labCounts();
       });
     }
 

@@ -1057,10 +1057,12 @@ def render_module(m: dict, model: dict) -> str:
             for i, c in enumerate(lab.get("criteria", []))
         )
         blocks.append(
-            f'<div class="gc-callout lab"><p class="gc-label gc-muted">{_("Лабораторная")}</p><strong>{esc(lab["title"])}</strong>'
+            # folded by default (Alex, 22 Dec): the summary shows the lab's name and how many criteria are ticked
+            f'<details class="gc-callout lab"><summary class="lab__summary"><span class="gc-label gc-muted">{_("Лабораторная")}'
+            f' <span class="lab__count" data-lab-count></span></span><strong class="lab__title">{esc(lab["title"])}</strong></summary>'
             f'<p class="gc-muted lab__hint">{_("Зачтено, когда у каждого пункта есть результат: запись (✎) или файл грейдера (⚙); одна галочка — только «выполнено»:")}</p><ul class="gc-checklist">{items}</ul>'
             + (f'<p class="lab__hint"><a href="{base}pages/config-check.html">{_("Проверить свой diff all или .param")}</a></p>' if m["id"] in CONFIG_CHECK_LABS else "")
-            + '</div>'
+            + '</details>'
         )
     elif lab:
         blocks.append(f'<div class="gc-callout"><strong>{_("Лабораторная")}</strong><div>{esc(lab)}</div></div>')

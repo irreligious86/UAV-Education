@@ -236,6 +236,14 @@
 
 /* ---------- lab + capstone ---------- */
 .lab > * + * { margin-top: var(--gc-space-2); }
+.lab__summary { display: grid; gap: 2px; padding-right: 28px; position: relative; cursor: pointer; list-style: none; }
+.lab__summary::-webkit-details-marker { display: none; }
+.lab__summary::after { content: ""; position: absolute; right: 2px; top: 50%; width: 9px; height: 9px; margin-top: -7px;
+  border: solid currentColor; border-width: 0 1.75px 1.75px 0; transform: rotate(45deg); color: var(--gc-ink-muted); transition: transform .15s ease; }
+.lab[open] > .lab__summary::after { transform: rotate(-135deg); margin-top: -2px; }
+.lab__summary:focus-visible { outline: 2px solid var(--gc-accent-hud); outline-offset: 4px; }
+.lab__count:not(:empty) { margin-left: 6px; color: var(--gc-accent-hud); }
+@media (prefers-reduced-motion: reduce) { .lab__summary::after { transition: none; } }
 .lab__hint { font-size: 13px; }
 .capstone-card { margin-top: var(--gc-space-4); border-left: 3px solid var(--gc-accent-hud); }
 .capstone-card > * + * { margin-top: var(--gc-space-1); }
