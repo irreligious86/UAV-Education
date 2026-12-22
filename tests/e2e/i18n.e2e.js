@@ -151,6 +151,19 @@ async function waitURL(page, want, opts) {
     assert.strictEqual(await q.getAttribute("html", "data-lang"), want, `${locale} opens in ${want}`);
     await c.close();
   }
+  // inside the Facebook or Instagram app: the app's language, not the phone's; without one, English
+  const IOS = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148";
+  for (const [ua, want] of [[IOS + " [FBAN/FBIOS;FBAV/450.0;FBLC/uk_UA;FBOP/5]", "uk"],
+                            [IOS + " Instagram 300.0.0.0 (iPhone14,2; iOS 17_0; ru_RU; ru; scale=3.00; 1170x2532; 1)", "ru"],
+                            ["Mozilla/5.0 (Linux; Android 14; wv) Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/450.0;]", "en"]]) {
+    const c = await browser.newContext({ locale: "ru-RU", userAgent: ua });
+    const q = await c.newPage(); watch(q);
+    await q.goto(`${BASE}/m/f-power.html`);
+    await waitURL(q, (u) => u.pathname.endsWith(`/${tree(want)}m/f-power.html`));
+    await q.waitForLoadState("networkidle");
+    assert.strictEqual(await q.getAttribute("html", "data-lang"), want, `${ua.slice(-40)} opens in ${want}`);
+    await c.close();
+  }
   {
     const c = await browser.newContext({ locale: "en-US" });
     const q = await c.newPage(); watch(q);

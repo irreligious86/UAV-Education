@@ -199,7 +199,7 @@ DEFAULT_LANG = LANG_ORDER[0]
 LANG_REDIRECT = ("<script>/* go to the visitor's chosen language before anything paints (assets/i18n.js) */"
                  "(function(){try{var c=localStorage.getItem('uav-lang'),h=document.documentElement.getAttribute('data-lang');"
                  "if(/[?&]lang=keep\\b/.test(location.search))return;"
-                 "if(!c&&h==='" + i18n.SOURCE + "'&&!/bot|crawl|spider|slurp|facebookexternalhit|preview/i.test(navigator.userAgent)){"
+                 "if(!c&&h==='" + i18n.SOURCE + "'&&!/\\bbot\\b|bot\\/|crawl|spider|slurp|facebookexternalhit|preview/i.test(navigator.userAgent)){"
                  "c='" + DEFAULT_LANG + "';var u=navigator.userAgent,w=navigator.languages||[navigator.language||''];"
                  # Facebook's and Instagram's own browsers: the app's language (FBLC/uk_UA; Instagram (...; uk_UA; ...)),
                  # else the default (Alex, 22 Dec), not the phone's
