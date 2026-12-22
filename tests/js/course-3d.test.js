@@ -87,3 +87,11 @@ test("camera: the target projects to the centre, fit() keeps every node inside t
   }
   assert.strictEqual(C.project([0, 0, -100], { yaw: 0, pitch: 0, dist: 10, target: [0, 0, 0] }, 100, 100), null);   // behind the camera
 });
+
+test("floor sits half a level below the lowest node; colour mixing for light and shade", () => {
+  assert.strictEqual(C.floorY([[0, 0, 0], [1, -6, 2], [3, -12.4, 1]]), -15.4);
+  assert.strictEqual(C.floorY([]), -3);
+  assert.deepStrictEqual(C.mix([100, 200, 0], [255, 255, 255], 0.5), [178, 228, 128]);
+  assert.deepStrictEqual(C.mix([100, 200, 0], [0, 0, 0], 1), [0, 0, 0]);
+  assert.deepStrictEqual(C.mix([10, 20, 30], [0, 0, 0], 0), [10, 20, 30]);
+});

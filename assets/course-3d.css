@@ -1,7 +1,8 @@
 /* pages/course-3d.html (assets/course-3d-page.js): the 3D course structure and the plain tree under it.
    Loaded by that page only; colours are Ground Control tokens, so every theme applies. */
 .c3d { position: relative; height: min(72vh, 720px); min-height: 320px; margin: var(--gc-space-4) 0; overflow: hidden;
-  background: var(--gc-surface-000); border: 1px solid var(--gc-line); border-radius: var(--gc-radius-md); }
+  background: var(--gc-surface-000); border: 1px solid var(--gc-line); border-radius: var(--gc-radius-md);
+  background-image: radial-gradient(ellipse at 50% 30%, var(--gc-surface-100), var(--gc-surface-000) 75%); }   /* a lit centre: depth */
 .c3d[hidden] { display: none; }
 .c3d__canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 .c3d__bar { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; pointer-events: none; }
