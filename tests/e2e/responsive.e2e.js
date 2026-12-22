@@ -95,6 +95,28 @@ const NO_THEMES = new Set(["curriculum/curriculum.html"]);
       console.log(`ok ${++n} - ${PAGES.length} pages at ${size.name} ${size.width}px, theme ${theme}`);
     }
   }
+  // the lesson contents rail stays left of the text on any wide screen (it slid under the title on 1900px, Alex 22 Dec)
+  for (const theme of ["dark", "soft-dark"]) {
+    for (const width of [1280, 1920, 2560]) {
+      const ctx = await browser.newContext({ viewport: { width, height: 900 } });
+      await ctx.addInitScript(FAKE);
+      await ctx.addInitScript((t) => { localStorage.setItem("uav-student:settings", JSON.stringify({ theme: t })); }, theme);
+      const page = await ctx.newPage();
+      await page.goto(`${BASE}/m/f-power.html`, { waitUntil: "networkidle" });
+      const r = await page.evaluate(() => {
+        const toc = document.querySelector(".lesson-toc").getBoundingClientRect();
+        const title = document.querySelector(".module-title").getBoundingClientRect();
+        const article = document.querySelector("article.module").getBoundingClientRect();
+        const bar = document.querySelector(".lesson-bar").getBoundingClientRect();
+        return { tocRight: toc.right, textLeft: title.left, gap: article.top - bar.bottom };
+      });
+      const where = `m/f-power.html @ ${width}px, theme ${theme}`;
+      if (r.tocRight > r.textLeft - 8) problems.push(`${where}: contents rail (right ${r.tocRight}) runs into the text (left ${r.textLeft})`);
+      if (r.gap > 48) problems.push(`${where}: ${r.gap}px between the lesson bar and the lesson`);
+      await ctx.close();
+      console.log(`ok ${++n} - lesson contents rail beside the text at ${width}px, theme ${theme}`);
+    }
+  }
   await browser.close();
   if (problems.length) {
     console.error(problems.join("\n"));

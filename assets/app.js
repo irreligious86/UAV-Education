@@ -256,14 +256,17 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   var READY_KEY = "uav-student:ready-only";
   function initReadyFilter() {
     var boxes = document.querySelectorAll("[data-ready-only]");
-    var on = false;
-    try { on = localStorage.getItem(READY_KEY) === "1"; } catch (e) { /* storage unavailable */ }
-    document.body.classList.toggle("ready-only", on);
+    var acc = window.UAVAccount;
+    function stored() { try { return localStorage.getItem(READY_KEY) === "1"; } catch (e) { return false; /* storage unavailable */ } }
+    // the superadmin's switch alone (Alex, 22 Dec): a flag left on a student's account from before hides nothing
+    function apply() { var s = acc && acc.state ? acc.state() : null; document.body.classList.toggle("ready-only", stored() && !!(s && s.isSuperadmin)); }
+    apply();
+    if (acc && acc.onChange) acc.onChange(apply);
     boxes.forEach(function (box) {
-      box.checked = on;
+      box.checked = stored();
       box.addEventListener("change", function () {
-        document.body.classList.toggle("ready-only", box.checked);
         try { localStorage.setItem(READY_KEY, box.checked ? "1" : "0"); } catch (e) { /* storage unavailable */ }
+        apply();
       });
     });
   }
@@ -283,7 +286,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     function measure() { root.style.setProperty("--hdr-h", hdr.offsetHeight + "px"); }
     // the header scrolls with the page like any block (no animation, so it never lags behind or covers the lesson
     // title, Alex 22 Dec); the triangle pins it to the top, scrolling down unpins it; near the top it is simply in place
-    function pin(on) { root.classList.toggle("nav-pin", !!on); if (on) measure(); }
+    function pin(on) { root.classList.toggle("nav-pin", !!on); if (on) measure(); away(); }   // a single jump (PageDown) gets one scroll event
     function away() { root.classList.toggle("nav-away", mq.matches && window.scrollY > hdr.offsetTop + hdr.offsetHeight); }
     measure(); away();
     window.addEventListener("resize", function () { measure(); away(); });
@@ -302,7 +305,11 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       pin(true);
       if (kb) { var first = hdr.querySelector("a[href], button, summary, select"); if (first) first.focus(); }   // the triangle hides under focus
     });
-    hdr.addEventListener("focusin", function () { if (root.classList.contains("nav-away")) pin(true); });
+    hdr.addEventListener("focusin", function (e) {
+      var nav = e.target.closest && e.target.closest(".gc-nav");   // the phone tab bar and the tablet rail stay on screen: focus there needs no header
+      if (nav && getComputedStyle(nav).position === "fixed") return;
+      if (root.classList.contains("nav-away")) pin(true);
+    });
     if (mq.addEventListener) mq.addEventListener("change", function () { if (!mq.matches) pin(false); away(); });
   }
 

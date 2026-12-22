@@ -827,11 +827,11 @@ a.gc-card:hover strong { color: color-mix(in srgb, var(--glow) 70%, var(--gc-ink
   --uav-sec-ros2: #a85b47;
   --uav-sec-design: #657632;
 }
-:root[data-theme="daylight"] .lang-switch__menu a:hover,
-:root[data-theme="daylight"] .lang-switch__menu a:focus-visible { background: rgba(20, 35, 58, .06); }
-:root[data-theme="daylight"] .site-settings__panel { box-shadow: 0 8px 24px rgba(20, 35, 58, .14); }
-:root[data-theme="daylight"] .nb-panel { box-shadow: -8px 0 24px rgba(20, 35, 58, .12); }
-:root[data-theme="daylight"] .nb-dialog::backdrop { background: rgba(20, 35, 58, .35); }
+:root:is([data-theme="daylight"], [data-theme="soft-light"]) .lang-switch__menu a:hover,
+:root:is([data-theme="daylight"], [data-theme="soft-light"]) .lang-switch__menu a:focus-visible { background: rgba(20, 35, 58, .06); }
+:root:is([data-theme="daylight"], [data-theme="soft-light"]) .site-settings__panel { box-shadow: 0 8px 24px rgba(20, 35, 58, .14); }
+:root:is([data-theme="daylight"], [data-theme="soft-light"]) .nb-panel { box-shadow: -8px 0 24px rgba(20, 35, 58, .12); }
+:root:is([data-theme="daylight"], [data-theme="soft-light"]) .nb-dialog::backdrop { background: rgba(20, 35, 58, .35); }
 
 /* profile picture (account page, header) */
 .acc-id { display: flex; align-items: center; gap: var(--gc-space-4); }
@@ -925,6 +925,7 @@ html[data-auth="guest"] [data-path-continue] { display: none !important; }
   border-color: transparent; background: color-mix(in srgb, var(--gc-ink) 5%, var(--gc-surface-100)); }
 :root:not([data-theme="contrast"]) :is(.gc-panel, .gc-card, .gc-callout) a.gc-card:not([data-state]):not([data-section]):is(:hover, :focus-visible) { border-color: var(--gc-ink-muted); }
 @media (prefers-reduced-motion: reduce) {
+  :root:not([data-theme="contrast"]) :is(button.gc-tag, .lesson-bar__btn[href], button.lesson-bar__btn, .lang-switch > summary.gc-tag, [data-tab].gc-tag) { transition: none; }
   :root :is(button.gc-tag, .lesson-bar__btn, .lang-switch > summary.gc-tag, [data-tab].gc-tag):active { transform: none; } }
 .acc-avatar-hint { font-size: 12px; line-height: 17px; margin: 6px 0 0; }
 .acc-avatar-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
@@ -1136,7 +1137,7 @@ a.gc-card:hover::before, a.gc-card:hover::after, a.gc-card:focus-visible::before
 /* --- quick jump dialog (assets/nav.js) */
 .quick { width: min(560px, calc(100vw - 24px)); box-sizing: border-box; margin-top: 10vh; padding: 0; background: var(--gc-surface-100); color: var(--gc-ink); border: 1px solid var(--gc-line); }
 .quick::backdrop { background: rgba(0, 0, 0, .6); }
-:root[data-theme="daylight"] .quick::backdrop { background: rgba(20, 35, 58, .35); }
+:root:is([data-theme="daylight"], [data-theme="soft-light"]) .quick::backdrop { background: rgba(20, 35, 58, .35); }
 .quick__input { display: block; width: 100%; max-width: none; box-sizing: border-box; padding: 14px var(--gc-space-4); border: 0; border-bottom: 1px solid var(--gc-line); background: none; color: var(--gc-ink); font: inherit; font-size: 16px; }
 .quick__input:focus { outline: 2px solid var(--gc-accent-hud); outline-offset: -2px; }
 .quick__list { list-style: none; margin: 0; padding: 0; max-height: min(56vh, 420px); overflow-y: auto; }
@@ -1244,7 +1245,9 @@ a.lesson-bar__btn[href]:hover, button.lesson-bar__btn:hover, .lesson-bar__btn[ar
 .gc-root .lesson-toc a[aria-current] { color: var(--gc-ink); border-left-color: var(--sec, var(--gc-accent-hud)); }
 @media (min-width: 1240px) {
   body.has-lessonbar .gc-container { max-width: 1140px; }
-  body.has-lessonbar .site-main, body.has-lessonbar .site-footer { padding-left: calc(var(--gc-space-4) + 260px); }
+  /* border-box: the 260px rail sits inside the 1140px column, so the text starts right of the rail at any width
+     (content-box centred the padded box and slid the text under the rail on wide screens, Alex 22 Dec) */
+  body.has-lessonbar .site-main, body.has-lessonbar .site-footer { box-sizing: border-box; padding-left: calc(var(--gc-space-4) + 260px); }
   .lesson-bar__toc { display: none; }
   .lesson-toc, .lesson-toc.is-open { display: block; left: max(var(--gc-space-4), calc(50% - 570px + var(--gc-space-4))); right: auto; top: calc(100% + var(--gc-space-6)); width: 228px; max-height: calc(100vh - 120px); padding: 0; background: none; border-bottom: 0; }
 }
@@ -1396,7 +1399,7 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
 :root[data-theme|="soft"] :is(.page-wide .gc-display, .site-brand, .site-header .gc-nav a, .path-card > strong, .acc-subnav__title) {
   font-family: var(--gc-font-sans); text-transform: none; letter-spacing: normal; }
 :root[data-theme|="soft"] .gc-display { font-weight: 700; font-size: clamp(30px, 8vw, 52px); line-height: 1.08; letter-spacing: -.01em; }
-:root[data-theme|="soft"] .site-main > :first-child, :root[data-theme|="soft"] .home-hero { margin-top: clamp(16px, 7vh, 64px); }
+:root[data-theme|="soft"] body:not(.page-lesson) .site-main > :first-child, :root[data-theme|="soft"] .home-hero { margin-top: clamp(16px, 7vh, 64px); }   /* a lesson starts under its bar */
 :root[data-theme|="soft"] .module-title { font-size: clamp(28px, 6.5vw, 42px); line-height: 1.12; font-weight: 700; }
 
 /* the console's decorations stay with the console */
