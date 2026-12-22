@@ -207,22 +207,12 @@ THEMES = (
     ("night-ops", "Ночной вылет — красная подсветка", "#080000"),
     ("daylight", "Дневной — светлый чертёж", "#ffffff"),
     ("contrast", "Высокий контраст", "#000000"),
+    # "soft-*" (Alex, 22 Dec): an experiment inspired by phone interfaces, which changes the shape as well as the
+    # colours: rounded cards, a large title with air above it, pill buttons, the lesson bar at the bottom of a phone
+    # screen. It was a separate "interface style" switch until Alex asked for it to be two themes in this list.
+    ("soft-light", "Мягкий — светлый", "#f2f3f7"),
+    ("soft-dark", "Мягкий — тёмный", "#0f1115"),
 )
-# Interface skins (assets/site.css [data-skin=...]): the shape of the interface, on top of or instead of the colour
-# theme. "console" is the default look. "soft-*" is an experiment inspired by phone interfaces (Alex, 22 Dec):
-# rounded cards, a large title with air above it, pill buttons, controls at the bottom of a phone screen, its own
-# light and dark palette. Stored as settings.skin and synced with the account (supabase/migrations/0017).
-SKINS = (
-    ("console", "Бортовая консоль, по умолчанию"),
-    ("soft-light", "Мягкий — светлый"),
-    ("soft-dark", "Мягкий — тёмный"),
-)
-SKIN_BOOT = ("<script>/* interface skin before first paint (settings.skin, assets/app.js initSkin) */"
-             "(function(){try{var k=(JSON.parse(localStorage.getItem('uav-student:settings')||'{}')||{}).skin;"
-             "if(" + " || ".join(f"k==='{sid}'" for sid, _l in SKINS[1:]) + ")"
-             "{document.documentElement.setAttribute('data-skin',k);"
-             "var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',k==='soft-light'?'#f2f3f7':'#0f1115')}"
-             "}catch(e){}})();</script>")
 # Theme ids the site used to offer (palettes of editor colour schemes, retired 2026-12-22) and the mode each one
 # becomes, so a stored choice keeps working. The same table is in assets/user-data.js (THEME_ALIAS) for settings
 # that arrive from the account; tests/py/test_themes.py keeps the two equal.
@@ -266,6 +256,7 @@ THEME_BOOT = ("<script>/* colour theme before first paint (account settings, ass
               "(function(){try{var s=JSON.parse(localStorage.getItem('uav-student:settings')||'{}')||{},t=s.theme,"
               "ok=" + json.dumps({t[0]: t[2] for t in THEMES}, separators=(",", ":")) + ","
               "was=" + json.dumps(THEME_ALIASES, separators=(",", ":")) + ";"
+              "if(/^soft-(light|dark)$/.test(s.skin)){t=s.theme=s.skin;delete s.skin;localStorage.setItem('uav-student:settings',JSON.stringify(s))}"
               "if(t&&was[t]){t=s.theme=was[t];localStorage.setItem('uav-student:settings',JSON.stringify(s))}"
               "if(t&&ok[t]){document.documentElement.setAttribute('data-theme',t);"
               "var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',ok[t])}}catch(e){}})();</script>")
@@ -293,7 +284,6 @@ def lang_switch(base: str = "") -> str:
         + f'>{esc(l["short"])} · {esc(l["name"])}</option>'
         for l in i18n.LANGS)
     themes = "".join(f'<option value="{tid}">{esc(_(label))}</option>' for tid, label, _c in THEMES)
-    skins = "".join(f'<option value="{sid}">{esc(_(label))}</option>' for sid, label in SKINS)
     paths = "".join(f'<option value="{v}">{t}</option>' for v, t in
                     (("", esc(_("не выбран"))), ("betaflight", "Betaflight"), ("inav", "INAV"), ("ardupilot", "ArduPilot"), ("px4", "PX4")))
     return f"""
@@ -301,7 +291,6 @@ def lang_switch(base: str = "") -> str:
       <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="{_("Настройки")}" title="{_("Настройки")}"><span aria-hidden="true">⚙</span></summary>
         <div class="site-settings__panel">
           <label class="site-settings__row"><span class="gc-label gc-muted">{_("Оформление")}</span><select data-setting="theme">{themes}</select></label>
-          <label class="site-settings__row"><span class="gc-label gc-muted">{_("Стиль интерфейса")}</span><select data-skin-select>{skins}</select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">{_("Мой путь по прошивке")}</span><select data-setting="firmwarePath">{paths}</select></label>
           <label class="acc-check"><input type="checkbox" data-ready-only> {_("Показывать только готовые модули")}</label>
           <label class="acc-check"><input type="checkbox" data-lesson-tips checked> {_("Показывать подсказки к ссылкам на уроки")}</label>
@@ -416,7 +405,7 @@ def layout(*, title: str, base: str, body: str, active: str, description: str = 
   <link rel="manifest" href="{a}manifest.webmanifest">
   <meta name="theme-color" content="#0b0f14">
   {SITE_MOVE}
-  {THEME_BOOT}{SKIN_BOOT}{AUTH_BOOT}{lang_head(a)}
+  {THEME_BOOT}{AUTH_BOOT}{lang_head(a)}
   <link rel="stylesheet" href="{a}{GC}/ground-control.css">
   <link rel="stylesheet" href="{a}assets/site.css">
   <script src="{a}{GC}/ground-control.js" defer></script>{i18n_script(a)}
