@@ -27,7 +27,7 @@ related:
 next:
   - mav-routing
 source: i18n/en/content/link/link-telemetry-radios.md
-source_hash: 8964af956e2e
+source_hash: 1fac25e72f1d
 ---
 
 ## summary
@@ -102,6 +102,8 @@ RC-лінк керує апаратом, а телеметрія зв'язує �
 
 Як перевірити: наземка під'єдналася через UDP і завантажила параметри приблизно за t із кроку 4; у `RADIO_STATUS` поле `txbuf` не тримається біля нуля. Поле `rssi` тут — це LQ × 2.55 (вихідний код `SerialMavlink.cpp` ELRS 4.1.0), а `remrssi` — RSSI антени 1 приймача в дБм зі знятим мінусом (85 = −85 дБм); формула SiK «дБм ≈ RSSI / 1.9 − 127» до ELRS не застосовується. Backpack передає в ефір 2.4 ГГц поруч із лінком керування; на гонках пересилання вимикають.
 
+{{fw:px4}}
+
 ### Порт польотного контролера PX4 під радіомодем
 PX4 1.18 (звірено з `mavlink/module.yaml` і `Tools/serial/generate_config.py` v1.18.0). Модем SiK під'єднують до TELEM1: це порт екземпляра MAVLink 0, і його типово ввімкнено.
 
@@ -114,6 +116,8 @@ PX4 1.18 (звірено з `mavlink/module.yaml` і `Tools/serial/generate_conf
 | `MAV_0_MODE` | 0 Normal | набір потоків | вузький канал (LoRa, ELRS на низькому packet rate) — 13 Low Bandwidth (з 1.16) або 7 Minimal |
 
 Усі п'ять читаються під час запуску MAVLink: після зміни — перезавантаження. Перевірка: у MAVLink Console `mavlink status` — в екземпляра на потрібному пристрої `tx rate max` дорівнює `MAV_0_RATE` (або baud / 20 за 0), `tx` не вищий за нього, `type: RADIO Link` (модем надсилає `RADIO_STATUS`, інакше `MAV_0_RADIO_CTL` марний), а `txbuf` не тримається біля нуля. Номери портів на конкретній платі й другий екземпляр MAVLink — `px4-hardware-peripherals`.
+
+{{/fw}}
 
 ### Як вибрати
 | Задача | Канал |

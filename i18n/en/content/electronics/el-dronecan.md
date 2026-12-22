@@ -48,6 +48,8 @@ DroneCAN (formerly UAVCAN v0) defines **what** travels in the frames: the 29-bit
 
 Cyphal (UAVCAN v1) is the next, incompatible version of the protocol; ArduPilot and most peripherals use DroneCAN, and PX4 supports both. When buying peripherals, check that they speak DroneCAN.
 
+{{fw:ardupilot}}
+
 ### ArduPilot setup
 | What | Parameters | Value |
 |---|---|---|
@@ -64,6 +66,10 @@ Cyphal (UAVCAN v1) is the next, incompatible version of the protocol; ArduPilot 
 
 A node's compass is picked up automatically (it appears in the compass list). Reboot after changing `CAN_*`. In Mission Planner, Setup → Optional Hardware → DroneCAN/UAVCAN shows the nodes, their parameters and firmware update; the same page has the SLCAN mode, which turns the flight controller into a USB-CAN adapter for the DroneCAN GUI Tool.
 
+{{/fw}}
+
+{{fw:px4}}
+
 ### PX4 setup
 PX4 1.18 (checked against `uavcan_params.yaml` and `module.yaml` v1.18.0). By default `UAVCAN_ENABLE` = 0: the bus driver is not started, and a CAN GPS stays silent even if it works. Choosing the value:
 
@@ -75,6 +81,8 @@ PX4 1.18 (checked against `uavcan_params.yaml` and `module.yaml` v1.18.0). By de
 | 3 | Sensors and Actuators (ESCs) Automatic Config: the same plus ESC and servo outputs over CAN | ESCs or servos on the bus |
 
 The rest needs a reboot after each change: `UAVCAN_NODE_ID` = 1 (the flight controller's ID), `UAVCAN_BITRATE` = 1 000 000 bit/s, which must match the bit rate of the nodes. Default subscriptions: only `UAVCAN_SUB_GPS`, `UAVCAN_SUB_GPS_R` and `UAVCAN_SUB_MAG` are enabled (= 1); the current sensor (`UAVCAN_SUB_BAT`), baro, rangefinder, airspeed, flow and the rest are 0 and must be enabled by hand, otherwise the node is visible but no data comes from it. The flight controller forwards RTK corrections to a CAN GPS only with `UAVCAN_PUB_RTCM` = 1 (default 0; RTK is covered in `nav-rtk`). With value 3 the Actuators screen shows the `UAVCAN_EC_FUNCn` outputs (ESC 1…12, command 1…8191) and `UAVCAN_SV_FUNCn` (servos 1…15, 0…1000, disarmed 500); functions are assigned the same way as for PWM outputs. Check in the console: `uavcan status` lists the nodes and the error counters. The full `UAVCAN_*` table and the "node not visible" troubleshooting are in `px4-hardware-peripherals`.
+
+{{/fw}}
 
 ### ESCs over CAN and bus load
 The ESC command (`esc.RawCommand`) carries 14 bits per motor: for 8 motors that is 14 bytes of payload, a multi-frame transfer of ~3 frames. At 400 Hz that is ~1200 frames/s. A CAN frame with 8 data bytes and an extended identifier is ~130–150 bits with bit stuffing, so at 1 Mbit/s the bus carries ~7000 frames/s. The ESC commands take ~15–20 %, plus the ESC telemetry coming back, the GPS, the compass and the current sensor. Rule (a course guideline: headroom for retransmissions, telemetry bursts and added nodes; check the real load against the frame count calculated above): keep bus load below ~50 %, and put the ESCs and the navigation sensors on different buses if there are many nodes.

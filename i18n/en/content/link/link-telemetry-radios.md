@@ -100,6 +100,8 @@ Procedure:
 
 How to check: the ground station connected over UDP and downloaded the parameters in about the t from step 4; in `RADIO_STATUS` the `txbuf` field does not sit at zero. The `rssi` field here is LQ × 2.55 (ELRS 4.1.0 source, `SerialMavlink.cpp`), and `remrssi` is the RSSI of the receiver's antenna 1 in dBm with the minus sign dropped (85 = −85 dBm); the SiK formula "dBm ≈ RSSI / 1.9 − 127" does not apply to ELRS. The Backpack transmits in 2.4 GHz next to the control link; at races, forwarding is turned off.
 
+{{fw:px4}}
+
 ### A PX4 flight controller port for a telemetry radio
 PX4 1.18 (checked against `mavlink/module.yaml` and `Tools/serial/generate_config.py` v1.18.0). A SiK radio goes on TELEM1: that is the port of MAVLink instance 0, and it is enabled by default.
 
@@ -112,6 +114,8 @@ PX4 1.18 (checked against `mavlink/module.yaml` and `Tools/serial/generate_confi
 | `MAV_0_MODE` | 0 Normal | the set of streams | a narrow link (LoRa, ELRS at a low packet rate): 13 Low Bandwidth (since 1.16) or 7 Minimal |
 
 All five are read when MAVLink starts: reboot after a change. Check: in the MAVLink Console, `mavlink status` for the instance on the right device shows `tx rate max` equal to `MAV_0_RATE` (or baud / 20 with 0), `tx` no higher than that, `type: RADIO Link` (the radio sends `RADIO_STATUS`; otherwise `MAV_0_RADIO_CTL` is useless), and `txbuf` not sitting at zero. Port numbers on a specific board and the second MAVLink instance are in `px4-hardware-peripherals`.
+
+{{/fw}}
 
 ### How to choose
 | Job | Link |
