@@ -29,11 +29,12 @@
   <script src="../assets/history.js" defer></script>
   <script src="../assets/user-data.js" defer></script>
   <script src="../assets/notes.js" defer></script>
+  <script src="../assets/nav.js" defer></script>
 </head>
-<body class="gc-root" data-base="../" data-root="../" data-section="companion">
+<body class="gc-root page-lesson has-lessonbar" data-base="../" data-root="../" data-section="companion">
   <header class="site-header">
     <div class="gc-container site-header__inner">
-      <a class="site-brand" href="../index.html"><span class="site-brand__mark" aria-hidden="true">◆</span> UAV Student</a>
+      <a class="site-brand" href="../index.html"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Student</span></a>
       <nav class="gc-nav" aria-label="Разделы сайта">
         <a href="../index.html" aria-current="page">Курс</a>
         <a href="../ref/index.html">Справочник</a>
@@ -41,6 +42,7 @@
         <a href="../pages/fails.html">Фейлы</a>
         <a href="../pages/search.html">Поиск</a>
       </nav>
+      <button type="button" class="quick-open" data-quick-open hidden aria-label="Быстрый переход" title="Быстрый переход"><span aria-hidden="true">⌕</span><kbd aria-hidden="true">/</kbd></button>
       <label class="site-lang"><span class="visually-hidden">Язык</span><select data-lang-select aria-label="Язык"><option value="ru" lang="ru" selected>RU · Русский</option><option value="uk" lang="uk">UK · Українська</option><option value="en" lang="en">EN · English</option></select></label>
       <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="Настройки" title="Настройки"><span aria-hidden="true">⚙</span></summary>
         <div class="site-settings__panel">
@@ -55,9 +57,18 @@
       </details>
     </div>
   </header>
+  <div class="lesson-bar" data-lesson-bar>
+    <nav class="gc-container lesson-bar__inner" aria-label="Навигация урока">
+      <p class="gc-breadcrumb lesson-bar__crumbs"><a href="../index.html">Курс</a><a href="../index.html#track-perception">Восприятие и интеллект</a><span aria-current="page">Геометрия камеры: от пикселя до точки на земле</span></p>
+      <button type="button" class="lesson-bar__btn lesson-bar__toc" data-toc-toggle aria-controls="lesson-toc" aria-expanded="false" aria-label="Содержание урока" title="Содержание урока" hidden><span aria-hidden="true">☰</span></button>
+      <a class="lesson-bar__btn" data-bar-prev href="per-camera.html" title="Камеры и видеопоток на companion" aria-label="Предыдущий урок"><span aria-hidden="true">←</span></a>
+      <a class="lesson-bar__btn" data-bar-next href="per-cv.html" title="Компьютерное зрение: от OpenCV до нейросетей" aria-label="Следующий урок"><span aria-hidden="true">→</span></a>
+    </nav>
+    <div class="lesson-bar__progress" aria-hidden="true"><span data-read-progress></span></div>
+    <nav class="lesson-toc" id="lesson-toc" aria-label="Содержание урока"><p class="gc-label gc-muted">Содержание</p><ol><li><a href="#teoriya">Теория</a></li><li><a href="#praktika">Практика</a></li><li><a href="#diagnostika">Диагностика</a></li><li><a href="#chek-list">Чек-лист</a></li><li><a href="#istochniki">Источники</a></li><li><a href="#zadachi-s-chislovym-otvetom">Задачи с числовым ответом</a></li><li><a href="#prover-sebya">Проверь себя</a></li></ol></nav>
+  </div>
   <main class="gc-container site-main">
     <article class="module" data-module-page="per-geometry">
-      <p class="gc-breadcrumb"><a href="../index.html">Курс</a><a href="../index.html#track-perception">Восприятие и интеллект</a><span>Геометрия камеры: от пикселя до точки на земле</span></p>
       
       <h1 class="module-title">Геометрия камеры: от пикселя до точки на земле</h1>
       <div class="module-tags"><a class="gc-tag sec-chip" href="../ref/companion.html" data-section="companion">Companion</a><span class="gc-tag" title="Уровень">L3 — Специалист</span><span class="gc-tag">чтение 45 мин</span><span class="gc-tag">учёба ~4 ч</span><a class="gc-tag fw-badge" data-state="ok" data-fw-state="current" href="../pages/firmware.html#fw-ardupilot" title="Сверено с версией курса 4.7">ArduPilot 4.7 ✓</a><span class="gc-tag">ArduPilot 4.7 (сверено с 4.7.3) · PX4 · companion</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></div>

@@ -30,11 +30,12 @@
   <script src="../../assets/history.js" defer></script>
   <script src="../../assets/user-data.js" defer></script>
   <script src="../../assets/notes.js" defer></script>
+  <script src="../../assets/nav.js" defer></script>
 </head>
 <body class="gc-root page-wide" data-base="../" data-root="../../">
   <header class="site-header">
     <div class="gc-container site-header__inner">
-      <a class="site-brand" href="../index.html"><span class="site-brand__mark" aria-hidden="true">◆</span> UAV Student</a>
+      <a class="site-brand" href="../index.html"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Student</span></a>
       <nav class="gc-nav" aria-label="Site sections">
         <a href="../index.html" aria-current="page">Course</a>
         <a href="../ref/index.html">Reference</a>
@@ -42,6 +43,7 @@
         <a href="../pages/fails.html">Failures</a>
         <a href="../pages/search.html">Search</a>
       </nav>
+      <button type="button" class="quick-open" data-quick-open hidden aria-label="Quick jump" title="Quick jump"><span aria-hidden="true">⌕</span><kbd aria-hidden="true">/</kbd></button>
       <label class="site-lang"><span class="visually-hidden">Language</span><select data-lang-select aria-label="Language"><option value="ru" lang="ru">RU · Русский</option><option value="uk" lang="uk">UK · Українська</option><option value="en" lang="en" selected>EN · English</option></select></label>
       <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="Settings" title="Settings"><span aria-hidden="true">⚙</span></summary>
         <div class="site-settings__panel">
@@ -59,6 +61,7 @@
   <main class="gc-container site-main">
     <p class="gc-breadcrumb"><a href="../index.html">Course</a><span>Path: INAV</span></p>
     <section class="home-hero">
+      <p class="gc-label gc-muted sheet-code">UAV-EDU // ROUTE INAV</p>
       <h1 class="gc-display">INAV</h1>
       <p class="home-hero__lead">Move from manual flight to position hold, return to home and missions; set up a wing.</p>
       <div class="home-hero__stats"><span class="gc-tag" data-path-total="38">38 steps</span><span class="gc-tag" data-state="ok">written 38</span><span class="gc-tag" data-state="caution">in progress 0</span></div>
@@ -68,8 +71,16 @@
       <p class="path-continue"><a class="gc-card" data-path-continue="inav" data-path-steps="f-physics|1|How a multirotor flies;;f-mechanics|1|Flight mechanics: forces, moments, equations of motion;;f-aero-props|1|Propeller aerodynamics and power system selection;;f-electricity-101|1|Electricity and measurements 101;;f-power|1|Power: LiPo, Li-Ion, BEC;;f-fc-sensors|1|Flight controller and sensors;;f-safety|1|Safety and the preflight check;;f-regulations|1|Rules, zones and operator responsibility;;tools-overview|1|Tools: Configurator, GCS, git;;eng-method-101|1|Engineering Method 101: requirements, architecture, tests, documentation;;link-protocols|1|SBUS, CRSF and UART inversion;;link-edgetx|1|EdgeTX radio: models, mixes, telemetry and modules;;link-elrs-start|1|ExpressLRS from zero: hardware, flashing, binding, flight controller;;link-elrs|1|ExpressLRS: packet rate, telemetry, LQ;;rf-antennas|1|Antennas, polarization and radiation patterns;;f-motors-esc|1|Motors, ESCs and DShot;;link-vtx|1|VTX tables and changing the video channel;;aero-wing|1|Wing aerodynamics and plane flight modes;;aero-stability|1|The plane: stability, CG, static margin, drag polar;;inav-intro|1|Introduction to INAV;;inav-gps|1|GPS, compass and RTH in INAV;;inav-setup-scratch|1|INAV from scratch: a GPS quadcopter;;inav-sensors-extra|1|Additional INAV sensors: rangefinder and SURFACE, optical flow, pitot, temperature;;inav-cli-backup|1|INAV CLI: all commands, diff/dump and profiles, backup, restore and migration 7 → 8 → 9;;inav-mc-tuning|1|Multirotor tuning in INAV: PIDs, rates, filters, EZ Tune and navigation PIDs;;inav-blackbox|1|INAV logs: Blackbox, navigation and failsafe analysis, your own CSV script;;inav-setup-wing|1|INAV from scratch: a flying wing;;inav-osd-hd|1|OSD in INAV: analog and HD (DJI O3/O4, Walksnail, HDZero), layouts, alarms, custom elements;;inav-adjustments|1|INAV in-flight adjustments: adjrange, stick commands, profiles, the OSD menu;;inav-telemetry-gcs|1|INAV telemetry and links: CRSF/SmartPort/LTM/MAVLink, MSP RC, Bluetooth and ground stations;;inav-missions|1|INAV missions: waypoints and CLI wp;;inav-wing|1|Wing on INAV: mixer, auto launch, autotune;;inav-geozones-landing|1|Geozones, safehome, trackback and fixed-wing autoland in INAV;;inav-mixer-vtol|1|The INAV mixer in full: mmix/smix, outputs and timers, flaperons, gimbals, mixer profiles and VTOL;;inav-ipf|1|INAV Programming Framework;;inav-led-pinio-beeper|1|Lights, PINIO, the beeper and a camera trigger in INAV;;diag-troubleshooting|1|Troubleshooting tree: the drone won&#x27;t take off;;diag-logs|1|Reading a log after an incident: one order for Betaflight, INAV, ArduPilot and PX4" hidden></a></p>
       <p class="gc-muted home-hero__note">Go in order: each step builds on the previous ones. Modules tagged “shared” are part of other paths too — complete one once and it counts everywhere. Open lessons from here: then the “back/next” buttons follow the steps of this path.</p>
     </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Stage</p>
+    <h2 class="gc-title section-title" id="stages">Stages</h2>
+    <nav class="route" aria-label="Stages">
+      <ol class="route__legs">
+        <li><a class="route__leg" href="#stage-1"><span class="route__n">01</span><span class="route__name">Foundations</span><span class="route__meta gc-muted">17 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="f-physics,f-mechanics,f-aero-props,f-electricity-101,f-power,f-fc-sensors,f-safety,f-regulations,tools-overview,eng-method-101,link-protocols,link-edgetx,link-elrs-start,link-elrs,rf-antennas,f-motors-esc,link-vtx" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-2"><span class="route__n">02</span><span class="route__name">Wing</span><span class="route__meta gc-muted">2 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="aero-wing,aero-stability" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-3"><span class="route__n">03</span><span class="route__name">INAV</span><span class="route__meta gc-muted">19 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="inav-intro,inav-gps,inav-setup-scratch,inav-sensors-extra,inav-cli-backup,inav-mc-tuning,inav-blackbox,inav-setup-wing,inav-osd-hd,inav-adjustments,inav-telemetry-gcs,inav-missions,inav-wing,inav-geozones-landing,inav-mixer-vtol,inav-ipf,inav-led-pinio-beeper,diag-troubleshooting,diag-logs" style="--gc-value: 0%"></span></a></li>
+      </ol>
+    </nav>
+      <section class="track gc-panel" id="stage-1">
+        <p class="gc-label gc-muted track__kicker"><span>Stage 1</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">Foundations</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="f-physics" data-section="foundation">
@@ -159,8 +170,8 @@
           </li>
         </ol>
       </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Stage</p>
+      <section class="track gc-panel" id="stage-2">
+        <p class="gc-label gc-muted track__kicker"><span>Stage 2</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">Wing</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="aero-wing" data-section="ardupilot">
@@ -175,8 +186,8 @@
           </li>
         </ol>
       </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Stage</p>
+      <section class="track gc-panel" id="stage-3">
+        <p class="gc-label gc-muted track__kicker"><span>Stage 3</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">INAV</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="inav-intro" data-section="inav">

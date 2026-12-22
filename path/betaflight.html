@@ -29,11 +29,12 @@
   <script src="../assets/history.js" defer></script>
   <script src="../assets/user-data.js" defer></script>
   <script src="../assets/notes.js" defer></script>
+  <script src="../assets/nav.js" defer></script>
 </head>
 <body class="gc-root page-wide" data-base="../" data-root="../">
   <header class="site-header">
     <div class="gc-container site-header__inner">
-      <a class="site-brand" href="../index.html"><span class="site-brand__mark" aria-hidden="true">◆</span> UAV Student</a>
+      <a class="site-brand" href="../index.html"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Student</span></a>
       <nav class="gc-nav" aria-label="Разделы сайта">
         <a href="../index.html" aria-current="page">Курс</a>
         <a href="../ref/index.html">Справочник</a>
@@ -41,6 +42,7 @@
         <a href="../pages/fails.html">Фейлы</a>
         <a href="../pages/search.html">Поиск</a>
       </nav>
+      <button type="button" class="quick-open" data-quick-open hidden aria-label="Быстрый переход" title="Быстрый переход"><span aria-hidden="true">⌕</span><kbd aria-hidden="true">/</kbd></button>
       <label class="site-lang"><span class="visually-hidden">Язык</span><select data-lang-select aria-label="Язык"><option value="ru" lang="ru" selected>RU · Русский</option><option value="uk" lang="uk">UK · Українська</option><option value="en" lang="en">EN · English</option></select></label>
       <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="Настройки" title="Настройки"><span aria-hidden="true">⚙</span></summary>
         <div class="site-settings__panel">
@@ -58,6 +60,7 @@
   <main class="gc-container site-main">
     <p class="gc-breadcrumb"><a href="../index.html">Курс</a><span>Путь: Betaflight</span></p>
     <section class="home-hero">
+      <p class="gc-label gc-muted sheet-code">UAV-EDU // ROUTE BETAFLIGHT</p>
       <h1 class="gc-display">Betaflight</h1>
       <p class="home-hero__lead">Собрать, настроить и тюнить квадрокоптер на Betaflight осознанно: порты, режимы, failsafe, фильтры, PID по данным, автоматизация.</p>
       <div class="home-hero__stats"><span class="gc-tag" data-path-total="63">63 шагов</span><span class="gc-tag" data-state="ok">написано 63</span><span class="gc-tag" data-state="caution">в работе 0</span></div>
@@ -67,8 +70,20 @@
       <p class="path-continue"><a class="gc-card" data-path-continue="betaflight" data-path-steps="f-physics|1|Как летает мультиротор;;f-mechanics|1|Механика полёта: силы, моменты, уравнения движения;;f-aero-props|1|Аэродинамика пропеллера и подбор силовой установки;;f-electricity-101|1|Электричество и измерения 101;;f-power|1|Питание: LiPo, Li-Ion, BEC;;f-motors-esc|1|Моторы, ESC и DShot;;f-fc-sensors|1|Полётный контроллер и сенсоры;;f-frame-mech|1|Рама, механика и вибрации;;f-safety|1|Безопасность и предполётный чек;;f-regulations|1|Правила, зоны и ответственность оператора;;f-components-choice|1|Выбор компонентов под задачу и бюджет;;f-starter-kit|1|Первый комплект: пульт, очки, аппарат и бюджет;;f-micro-whoop|1|Вупы и микро: 1S/2S, AIO, SPI-приёмники и разъёмы;;tools-overview|1|Инструменты: Configurator, GCS, git;;eng-method-101|1|Инженерный метод 101: требования, архитектура, тесты, документация;;ops-pilot-training|1|Как научиться летать: симулятор, акро и первые сто батарей;;bf-intro|1|Введение в Betaflight;;bf-ports|1|Порты и приёмник;;link-protocols|1|SBUS, CRSF и инверсия UART;;bf-modes-osd|1|Режимы и OSD;;bf-failsafe|1|Failsafe: стадии и тест по свитчу;;link-edgetx|1|Пульт на EdgeTX: модели, миксы, телеметрия и модули;;link-elrs-start|1|ExpressLRS с нуля: железо, прошивка, бинд, полётный контроллер;;link-elrs|1|ExpressLRS: packet rate, телеметрия, LQ;;link-vtx|1|VTX-таблицы и смена видеоканала;;link-digital-video|1|Цифровое FPV-видео: DJI, Walksnail, HDZero, OpenIPC;;bf-hd-osd-video|1|Цифровое видео на Betaflight: DJI, Walksnail, HDZero — подключение, OSD и настройка;;ops-field|1|Полевые операции и работа команды;;ops-case-studies|1|Разбор реальных аварий;;diag-troubleshooting|1|Дерево диагностики: дрон не взлетает;;diag-logs|1|Разбор лога после инцидента: один порядок для Betaflight, INAV, ArduPilot и PX4;;bf-setup-scratch|1|Betaflight с нуля: от пустой платы до первого висения;;bf-arming-safety|1|Почему не армится и как не улететь: флаги арма, runaway takeoff, yaw spin recovery;;el-power-design|1|Схемотехника питания борта;;el-battery-packs|1|Сборки Li-Ion и LiFePO4: элементы, сварка, BMS;;el-wiring|1|Пайка, жгуты и надёжность соединений;;el-measure|1|Измерения: мультиметр, осциллограф, логический анализатор;;el-bench-power|1|Питание на стенде: лабораторный блок питания, электронная нагрузка и температура;;el-emi|1|Помехи и электромагнитная совместимость;;el-peripherals|1|Подключение периферии: UART, I2C, CAN на практике;;rf-antennas|1|Антенны, поляризация и диаграммы направленности;;rf-link-budget|1|Бюджет радиолинка и дальность;;des-sizing|1|Проектирование под задачу: ТЗ → масса, энергия, тяга, конфигурация;;des-thrust-stand|1|Тяговый стенд: тензодатчик + HX711, ток, обороты, КПД;;bf-pid-reg-in-bf|1|PID-регулятор в Betaflight;;data-python|1|Python для анализа полётных данных;;ctl-signals|1|Сигналы и спектры: что видит гироскоп;;bf-blackbox|1|Blackbox;;bf-filters|1|Фильтры;;bf-rpm-filter|1|RPM-фильтр: кейс «свистящего» 10&quot;;;ctl-theory|1|Теория управления: устойчивость, запасы, каскады;;bf-pid|1|Настройка PID по данным;;bf-rates-rc|1|Рейты, RC smoothing и feedforward: от стика до setpoint;;bf-adjustments|1|Подстройки в полёте: вкладка Adjustments, `adjrange` и VTX на тумблере;;bf-features-tour|1|Остальные режимы и функции Betaflight: turtle, launch control, 3D, acro trainer, Angle/Horizon, dynamic idle, camera control;;bf-cli|1|CLI и remap;;bf-cli-automation|1|Автоматизация CLI по serial;;bf-gps-setup|1|GPS в Betaflight: модули M8/M10, конфигурация, точность и домашняя точка;;bf-servos-pwm|1|Сервы, PWM и таймеры: `resource SERVO`, `servo`, `smix`, SERVO_TILT и channel forwarding;;bf-led-buzzer|1|Светодиоды, пищалка и маячки: LED_STRIP, `led` / `color` / `mode_color`, beeper, DShot beacon;;emb-basics|1|Embedded: прерывания, таймеры, DMA, RTOS;;bf-custom|1|Свои сборки прошивок;;fw-reading|1|Как читать исходники прошивки: Betaflight и ArduPilot" hidden></a></p>
       <p class="gc-muted home-hero__note">Иди по порядку: каждый шаг опирается на предыдущие. Модули с тегом «общий» входят и в другие пути — пройденный один раз, такой модуль засчитан везде. Открывай уроки отсюда: тогда кнопки «назад/дальше» ведут по шагам именно этого пути.</p>
     </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Этап</p>
+    <h2 class="gc-title section-title" id="stages">Этапы</h2>
+    <nav class="route" aria-label="Этапы">
+      <ol class="route__legs">
+        <li><a class="route__leg" href="#stage-1"><span class="route__n">01</span><span class="route__name">Основа</span><span class="route__meta gc-muted">15 шагов</span><span class="gc-progress" aria-hidden="true" data-progress-of="f-physics,f-mechanics,f-aero-props,f-electricity-101,f-power,f-motors-esc,f-fc-sensors,f-frame-mech,f-safety,f-regulations,f-components-choice,f-starter-kit,f-micro-whoop,tools-overview,eng-method-101" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-2"><span class="route__n">02</span><span class="route__name">Первый полёт</span><span class="route__meta gc-muted">16 шагов</span><span class="gc-progress" aria-hidden="true" data-progress-of="ops-pilot-training,bf-intro,bf-ports,link-protocols,bf-modes-osd,bf-failsafe,link-edgetx,link-elrs-start,link-elrs,link-vtx,link-digital-video,bf-hd-osd-video,ops-field,ops-case-studies,diag-troubleshooting,diag-logs" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-3"><span class="route__n">03</span><span class="route__name">Настройка с нуля</span><span class="route__meta gc-muted">2 шагов</span><span class="gc-progress" aria-hidden="true" data-progress-of="bf-setup-scratch,bf-arming-safety" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-4"><span class="route__n">04</span><span class="route__name">Электроника и радио</span><span class="route__meta gc-muted">9 шагов</span><span class="gc-progress" aria-hidden="true" data-progress-of="el-power-design,el-battery-packs,el-wiring,el-measure,el-bench-power,el-emi,el-peripherals,rf-antennas,rf-link-budget" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-5"><span class="route__n">05</span><span class="route__name">Конструктор</span><span class="route__meta gc-muted">2 шагов</span><span class="gc-progress" aria-hidden="true" data-progress-of="des-sizing,des-thrust-stand" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-6"><span class="route__n">06</span><span class="route__name">Настройка по данным</span><span class="route__meta gc-muted">11 шагов</span><span class="gc-progress" aria-hidden="true" data-progress-of="bf-pid-reg-in-bf,data-python,ctl-signals,bf-blackbox,bf-filters,bf-rpm-filter,ctl-theory,bf-pid,bf-rates-rc,bf-adjustments,bf-features-tour" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-7"><span class="route__n">07</span><span class="route__name">Продвинутое</span><span class="route__meta gc-muted">8 шагов</span><span class="gc-progress" aria-hidden="true" data-progress-of="bf-cli,bf-cli-automation,bf-gps-setup,bf-servos-pwm,bf-led-buzzer,emb-basics,bf-custom,fw-reading" style="--gc-value: 0%"></span></a></li>
+      </ol>
+    </nav>
+      <section class="track gc-panel" id="stage-1">
+        <p class="gc-label gc-muted track__kicker"><span>Этап 1</span> <a class="track__up" href="#stages">↑ к карте</a></p>
         <h2 class="gc-title">Основа</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="f-physics" data-section="foundation">
@@ -148,8 +163,8 @@
           </li>
         </ol>
       </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Этап</p>
+      <section class="track gc-panel" id="stage-2">
+        <p class="gc-label gc-muted track__kicker"><span>Этап 2</span> <a class="track__up" href="#stages">↑ к карте</a></p>
         <h2 class="gc-title">Первый полёт</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="ops-pilot-training" data-section="foundation">
@@ -234,8 +249,8 @@
           </li>
         </ol>
       </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Этап</p>
+      <section class="track gc-panel" id="stage-3">
+        <p class="gc-label gc-muted track__kicker"><span>Этап 3</span> <a class="track__up" href="#stages">↑ к карте</a></p>
         <h2 class="gc-title">Настройка с нуля</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="bf-setup-scratch" data-section="betaflight">
@@ -250,8 +265,8 @@
           </li>
         </ol>
       </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Этап</p>
+      <section class="track gc-panel" id="stage-4">
+        <p class="gc-label gc-muted track__kicker"><span>Этап 4</span> <a class="track__up" href="#stages">↑ к карте</a></p>
         <h2 class="gc-title">Электроника и радио</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="el-power-design" data-section="electronics">
@@ -301,8 +316,8 @@
           </li>
         </ol>
       </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Этап</p>
+      <section class="track gc-panel" id="stage-5">
+        <p class="gc-label gc-muted track__kicker"><span>Этап 5</span> <a class="track__up" href="#stages">↑ к карте</a></p>
         <h2 class="gc-title">Конструктор</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="des-sizing" data-section="design">
@@ -317,8 +332,8 @@
           </li>
         </ol>
       </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Этап</p>
+      <section class="track gc-panel" id="stage-6">
+        <p class="gc-label gc-muted track__kicker"><span>Этап 6</span> <a class="track__up" href="#stages">↑ к карте</a></p>
         <h2 class="gc-title">Настройка по данным</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="bf-pid-reg-in-bf" data-section="betaflight">
@@ -378,8 +393,8 @@
           </li>
         </ol>
       </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Этап</p>
+      <section class="track gc-panel" id="stage-7">
+        <p class="gc-label gc-muted track__kicker"><span>Этап 7</span> <a class="track__up" href="#stages">↑ к карте</a></p>
         <h2 class="gc-title">Продвинутое</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="bf-cli" data-section="betaflight">

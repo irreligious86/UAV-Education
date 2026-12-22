@@ -1355,5 +1355,16 @@
  "Основные частоты передатчиков тоже проверяются: против приёмников других линков и против каналов друг друга. Каналы самих передатчиков служат приёмниками для продуктов остальных: продукты двух пилотов могут лечь на канал третьего.": "The transmitters' fundamental frequencies are checked too: against the receivers of other links and against each other's channels. The transmitters' own channels act as receivers for the others' products: the products of two pilots can land on the channel of a third.",
  "Центры, МГц": "Centres, MHz",
  "до антенны доходит ≈ ": "reaches the antenna ≈ ",
- "основная частота": "fundamental"
+ "основная частота": "fundamental",
+ "Быстрый переход": "Quick jump",
+ "Быстрый переход к уроку": "Quick jump to a lesson",
+ "Искать по всему тексту курса": "Search the whole course text",
+ "Навигация урока": "Lesson navigation",
+ "Название урока или пути": "Lesson or path title",
+ "Предыдущий урок": "Previous lesson",
+ "Путь": "Path",
+ "Следующий урок": "Next lesson",
+ "Содержание": "Contents",
+ "Содержание урока": "Lesson contents",
+ "к карте": "to the chart"
 }
