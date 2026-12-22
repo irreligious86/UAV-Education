@@ -30,6 +30,10 @@
     try { var s = JSON.parse(localStorage.getItem("uav-student:settings") || "{}"); return (s && s.firmwarePath) || ""; }
     catch (e) { return ""; }
   }
+  // an item the "only ready modules" filter already hides (assets/site.css body.ready-only)
+  function readyHidden(el) {
+    return document.body.classList.contains("ready-only") && el.matches(".track-module--planned, .gc-card[data-state=\"pending\"]");
+  }
   function bar(label, onToggle) {
     var b = document.createElement("button");
     b.type = "button";
@@ -62,7 +66,8 @@
     });
     groups.forEach(function (g) {
       g.items.forEach(function (el) { el.hidden = true; el.setAttribute("data-fw-folded", ""); });
-      var shown = g.items.length;
+      var shown = g.items.filter(function (el) { return !readyHidden(el); }).length;
+      if (!shown) return;
       // a whole track of another firmware (course map): fold its stats and progress too, keep the title
       var track = g.items.length === g.parent.children.length && g.parent.closest(".track");
       if (track) track.classList.add("fw-track-folded");
@@ -98,6 +103,9 @@
     apply();
     document.addEventListener("change", function (e) {
       if (e.target && e.target.matches && e.target.matches('[data-setting="firmwarePath"]')) setTimeout(apply, 0);   // after app.js saved it
+    });
+    document.addEventListener("change", function (e) {
+      if (e.target && e.target.matches && e.target.matches("[data-ready-only]")) setTimeout(apply, 0);   // the counts follow "only ready"
     });
     window.addEventListener("hashchange", openTarget);
     document.addEventListener("uav-userdata", function (e) { if (e.detail && e.detail.what === "settings") apply(); });   // account settings arrived

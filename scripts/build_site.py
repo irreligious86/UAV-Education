@@ -1908,6 +1908,11 @@ def render_admin(model: dict) -> str:
         </form>
         <ul class="progress-labs" data-adm-cohorts></ul>
       </div>
+      <div class="gc-panel" data-adm-super-panel hidden>
+        <p class="gc-label gc-muted">Отображение курса</p>
+        <label class="acc-check"><input type="checkbox" data-ready-only> Показывать только готовые модули</label>
+        <p class="gc-muted">Прячет на курсе и на путях модули, которые ещё не написаны (тег «СКОРО»). Действует для твоего аккаунта; у студентов этой настройки нет.</p>
+      </div>
       <div class="gc-panel" data-adm-invites-panel hidden>
         <p class="gc-label gc-muted">Добавить пользователя</p>
         <p class="gc-muted">Запись говорит, кого ждём: почта, имя, роль и группа. С галочкой «Отправить письмо» на почту сразу уходит письмо от noreply@voron-cloud.uk: ссылка из него создаёт аккаунт с этими именем, ролью и группой, открывает «Кабинет» и просит студента придумать пароль. Без галочки студент регистрируется сам на странице «Кабинет» и получает из записи то же самое; письмо можно отправить и позже — кнопкой в списке.</p>

@@ -342,6 +342,9 @@
 .path-pos li.is-active { color: var(--gc-text, inherit); font-weight: 600; }
 .pager[hidden] { display: none; }
 
+/* ready-only filter: the superadmin's switch on pages/admin.html (assets/app.js initReadyFilter) */
+body.ready-only .track-module--planned, body.ready-only .gc-card[data-state="pending"] { display: none; }
+
 
 /* "my firmware path" filter (assets/fw-filter.js): other firmwares' lessons fold into one grey bar per list */
 [data-fw-folded][hidden] { display: none !important; }
