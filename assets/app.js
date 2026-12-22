@@ -253,22 +253,6 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     });
   }
 
-  // interface skin (scripts/build_site.py SKINS): settings.skin, synced with the account (supabase/migrations/0017)
-  function initSkin() {
-    var sel = document.querySelector("[data-skin-select]");
-    if (!sel) return;
-    var cur = document.documentElement.getAttribute("data-skin") || "console";
-    sel.value = cur;
-    sel.addEventListener("change", function () {
-      var v = sel.value;
-      if (v === "console") document.documentElement.removeAttribute("data-skin");
-      else document.documentElement.setAttribute("data-skin", v);
-      var next = readSettings();
-      if (v === "console") delete next.skin; else next.skin = v;
-      try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(next)); } catch (e) { /* storage off */ }
-    });
-  }
-
   var READY_KEY = "uav-student:ready-only";
   function initReadyFilter() {
     var boxes = document.querySelectorAll("[data-ready-only]");
@@ -287,7 +271,6 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   function init() {
     initReadyFilter();
     initSettings();
-    initSkin();
     applyPathContext();
     if (!window.UAVProgress || !window.UAVGrading) return;
 

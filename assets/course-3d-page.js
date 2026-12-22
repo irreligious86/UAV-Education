@@ -424,7 +424,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
     resize();
     if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas); else window.addEventListener("resize", resize);
     // the scene takes its colours from the theme: repaint when the visitor picks another one
-    new MutationObserver(function () { readColors(); kick(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-skin"] });
+    new MutationObserver(function () { readColors(); kick(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }).catch(function (e) {
     console.error(e);
     var err = document.querySelector("[data-c3d-error]"); if (err) err.hidden = false;
