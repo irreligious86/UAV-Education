@@ -159,6 +159,8 @@ mkdir -p fakesdk/bin && for t in gcc g++ gdb objcopy objdump readelf size; do
                                                                      # -> obj/betaflight_2025.12.5_SITL
 ```
 
+**What you need and where to run it.** Linux or WSL with `git`, `make` and `gcc`. Make a folder, for example `bf-lab`, and get the two versions into it: `git clone --depth 1 --branch 4.5.3 https://github.com/betaflight/betaflight.git bf453` and `git clone --depth 1 --branch 2025.12.5 https://github.com/betaflight/betaflight.git bf2025`. Run the block from `bf-lab`: the first two lines make a `fakesdk` folder with links that carry the ARM compiler's names but point to the system tools, then each version is built. The result in each checkout is `obj/main/betaflight_SITL.elf`, the firmware as an ordinary Linux program; step 2 needs the paths of both.
+
 ### Step 2. The lab script
 The script does six steps: (1) identification over MSP; (2) a batch of `set` and `save` on 4.5.3; (3) a search by `MSP_NAME` after the “reboot”, re-reading every key and downloading `diff all`; (4) pasting this `diff all` into 2025.12.5 as is; (5) a “port” by renaming `d_min_roll → d_max_roll`, `save noreboot`, a re-read, a non-interactive STX/ETX request; (6) a comparison of the two `diff all` outputs by key. To run it: `python3 -I bf_cli_lab.py <SITL 4.5.3> <SITL 2025.12.5> work`; port 5761 must be free (the script checks this itself), otherwise someone else's SITL would answer (that is what happened on the first run: a leftover 2025.12 process answered instead of the fresh 4.5.3).
 
@@ -374,6 +376,8 @@ if __name__ == "__main__":
             if pr.poll() is None:
                 pr.terminate()
 ```
+
+**How to run it and how to read it.** Save the block as `bf_cli_lab.py` in `bf-lab`, install pyserial once (`python3 -m pip install pyserial`, in a virtual environment if pip answers `externally-managed-environment`, as in `tools-overview`) and run `python3 -I bf_cli_lab.py bf453/obj/main/betaflight_SITL.elf bf2025/obj/main/betaflight_SITL.elf work`. You don't start SITL yourself: the script starts each version as needed, in `work/fc453` and `work/fc2025`, and saves both `diff all` files into `work`. The output has six sections, one per step of the script; in the re-read lines, `OK` or `FAIL` says whether the value read back equals the value written, and step 3 below goes through them.
 
 ```text
 == 1. MSP identify (no CLI, no reboot)

@@ -17,7 +17,7 @@ related:
   - eng-ci-configs
 next: []
 source: i18n/en/content/betaflight/bf-cli-automation.md
-source_hash: 5faab84d7e32
+source_hash: fc4ed2f96b39
 ---
 
 ## summary
@@ -160,6 +160,8 @@ mkdir -p fakesdk/bin && for t in gcc g++ gdb objcopy objdump readelf size; do
 (cd bf2025 && mkdir -p src/config/configs && make SITL ARM_SDK_DIR=$PWD/../fakesdk -j8)
                                                                      # -> obj/betaflight_2025.12.5_SITL
 ```
+
+**Що потрібно і де запускати.** Linux або WSL з `git`, `make` і `gcc`. Зроби теку, наприклад `bf-lab`, і отримай у неї обидві версії: `git clone --depth 1 --branch 4.5.3 https://github.com/betaflight/betaflight.git bf453` і `git clone --depth 1 --branch 2025.12.5 https://github.com/betaflight/betaflight.git bf2025`. Виконуй блок із `bf-lab`: перші два рядки роблять теку `fakesdk` із посиланнями, які мають імена ARM-компілятора, а ведуть на системні інструменти, потім збирається кожна версія. Результат у кожній копії — `obj/main/betaflight_SITL.elf`, прошивка у вигляді звичайної програми Linux; кроку 2 потрібні шляхи до обох.
 
 ### Крок 2. Лабораторний скрипт
 Скрипт робить шість кроків: (1) розпізнавання через MSP; (2) пакет `set` і `save` на 4.5.3; (3) пошук за `MSP_NAME` після «перезавантаження», перечитування кожного ключа і вивантаження `diff all`; (4) вставлення цього `diff all` у 2025.12.5 як є; (5) «перенесення» перейменуванням `d_min_roll → d_max_roll`, `save noreboot`, перечитування, неінтерактивний запит STX/ETX; (6) порівняння двох `diff all` за ключами. Запуск: `python3 -I bf_cli_lab.py <SITL 4.5.3> <SITL 2025.12.5> work`; порт 5761 має бути вільний — скрипт перевіряє це сам, інакше відповів би чужий SITL (так і сталося під час першого прогону: процес 2025.12, що лишився, відповідав замість свіжого 4.5.3).
@@ -376,6 +378,8 @@ if __name__ == "__main__":
             if pr.poll() is None:
                 pr.terminate()
 ```
+
+**Як запустити і як читати.** Збережи блок як `bf_cli_lab.py` у `bf-lab`, один раз постав pyserial (`python3 -m pip install pyserial`, у віртуальному оточенні, якщо pip відповідає `externally-managed-environment`, як у `tools-overview`) і запусти `python3 -I bf_cli_lab.py bf453/obj/main/betaflight_SITL.elf bf2025/obj/main/betaflight_SITL.elf work`. Сам SITL запускати не треба: скрипт запускає кожну версію, коли потрібно, у `work/fc453` і `work/fc2025`, і зберігає обидва файли `diff all` у `work`. У виводі шість розділів, по одному на крок скрипта; у рядках перечитування `OK` або `FAIL` каже, чи збіглося прочитане значення із записаним, а крок 3 нижче розбирає їх.
 
 ```text
 == 1. MSP identify (no CLI, no reboot)
