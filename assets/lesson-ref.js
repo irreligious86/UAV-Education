@@ -4,13 +4,14 @@
  * or Enter: the lesson's title, where it belongs, its level, one line about it and an "Open" link. Esc or a tap
  * elsewhere closes it and focus goes back to the link. Without JS, or with the setting off, it is a plain link.
  * Card data: api/v1/lessons.json of the page's language, fetched on the first tap.
- * Setting: "uav-student:lesson-tips" = "0" turns the cards off (this browser only, like the skin).
+ * Setting: settings.lessonTips = false turns the cards off; synced with the account (supabase/migrations/0017).
  */
 (function () {
   "use strict";
-  var KEY = "uav-student:lesson-tips";
+  var KEY = "uav-student:settings";
   var T = window.T || function (s) { return s; };   // assets/i18n.js
-  function on() { try { return localStorage.getItem(KEY) !== "0"; } catch (e) { return true; } }
+  function settings() { try { var v = JSON.parse(localStorage.getItem(KEY) || "{}"); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; } }
+  function on() { return settings().lessonTips !== false; }
 
   var cards = null, loading = null, pop = null, owner = null;
   // the page's own language tree ("../" on m/ in every language), as in assets/nav.js; the script's src would
@@ -96,7 +97,9 @@
     if (!box) return;
     box.checked = on();
     box.addEventListener("change", function () {
-      try { if (box.checked) localStorage.removeItem(KEY); else localStorage.setItem(KEY, "0"); } catch (e) { /* storage off */ }
+      var s = settings();
+      if (box.checked) delete s.lessonTips; else s.lessonTips = false;
+      try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* storage off */ }
       if (!box.checked) close(false);
     });
   }

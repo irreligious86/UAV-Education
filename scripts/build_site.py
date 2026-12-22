@@ -211,15 +211,14 @@ THEMES = (
 # Interface skins (assets/site.css [data-skin=...]): the shape of the interface, on top of or instead of the colour
 # theme. "console" is the default look. "soft-*" is an experiment inspired by phone interfaces (Alex, 22 Dec):
 # rounded cards, a large title with air above it, pill buttons, controls at the bottom of a phone screen, its own
-# light and dark palette. Kept in this browser only (key uav-student:skin): the account settings on the server accept
-# a fixed set of keys (supabase/migrations/0008), so a synced skin would need a migration first.
+# light and dark palette. Stored as settings.skin and synced with the account (supabase/migrations/0017).
 SKINS = (
     ("console", "Бортовая консоль, по умолчанию"),
     ("soft-light", "Мягкий — светлый"),
     ("soft-dark", "Мягкий — тёмный"),
 )
-SKIN_BOOT = ("<script>/* interface skin before first paint (assets/app.js initSkin) */"
-             "(function(){try{var k=localStorage.getItem('uav-student:skin');"
+SKIN_BOOT = ("<script>/* interface skin before first paint (settings.skin, assets/app.js initSkin) */"
+             "(function(){try{var k=(JSON.parse(localStorage.getItem('uav-student:settings')||'{}')||{}).skin;"
              "if(" + " || ".join(f"k==='{sid}'" for sid, _l in SKINS[1:]) + ")"
              "{document.documentElement.setAttribute('data-skin',k);"
              "var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',k==='soft-light'?'#f2f3f7':'#0f1115')}"
