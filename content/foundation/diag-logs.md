@@ -22,7 +22,7 @@ related:
 next:
   - ops-case-studies
 source: i18n/en/content/foundation/diag-logs.md
-source_hash: 2b9dbd2bf274
+source_hash: 9fcddc7e7cd2
 ---
 
 ## summary
@@ -46,7 +46,7 @@ source_hash: 2b9dbd2bf274
 | Куда пишет | `blackbox_device`: SPIFLASH, SDCARD, SERIAL | функция `BLACKBOX` включена (`feature`), `blackbox_device`: SPIFLASH, SDCARD, SERIAL | `LOG_BACKEND_TYPE`, обычно файл на карте: `/APM/LOGS/00000042.BIN` | `SDLOG_BACKEND`: бит 0 — карта, бит 1 — MAVLink |
 | Что и как часто | `blackbox_sample_rate` (1/1, 1/2, … от частоты PID), группы полей | `blackbox_rate_num`/`denom`, группы полей (`blackbox` в CLI) | `LOG_BITMASK` (Copter: 180222 по умолчанию) | `SDLOG_PROFILE` (по умолчанию 1, Default) |
 | Когда | от арма до дизарма; `blackbox_mode = ALWAYS` — всегда | `blackbox_arm_control`: 0 — до дизарма, 1…60 — ещё столько секунд после, −1 — всегда | от арма и ещё 15 с после дизарма; `LOG_DISARMED` — и до арма | `SDLOG_MODE`: 0 — от арма до дизарма, 1 — от загрузки до дизарма, 2 — до выключения |
-| Как забрать | Configurator, вкладка Blackbox, режим USB-диска | Configurator; карта или CLI `msc` | вынуть карту; Mission Planner: DataFlash Logs, Download DataFlash Log Via Mavlink | вынуть карту; QGC: Analyze Tools, Log Download |
+| Как забрать | Betaflight App, вкладка Blackbox, режим USB-диска | Configurator; карта или CLI `msc` | вынуть карту; Mission Planner: DataFlash Logs, Download DataFlash Log Via Mavlink | вынуть карту; QGC: Analyze Tools, Log Download |
 | Формат | `.BBL` (Blackbox) | `.TXT` (Blackbox INAV) | `.BIN` (DataFlash) | `.ulg` (ULog) |
 
 Две настройки стоит поменять до первого серьёзного полёта:
@@ -82,7 +82,7 @@ source_hash: 2b9dbd2bf274
 ### Инструменты
 | Прошивка | Первый взгляд | Свой разбор | Пример курса |
 |---|---|---|---|
-| Betaflight | Blackbox Explorer (betaflight/blackbox-log-viewer) | `blackbox_decode` из betaflight/blackbox-tools → CSV; PIDscope для тюнинга | `examples/blackbox-grader` |
+| Betaflight | вкладка Blackbox Viewer в Betaflight App (с 2026.6; отдельный Blackbox Explorer, betaflight/blackbox-log-viewer, заморожен) | `blackbox_decode` из betaflight/blackbox-tools → CSV; PIDscope для тюнинга | `examples/blackbox-grader` |
 | INAV | INAV Blackbox Explorer (iNavFlight/blackbox-log-viewer) | `blackbox_decode --merge-gps` из iNavFlight/blackbox-tools → CSV | `examples/inav-blackbox-report` |
 | ArduPilot | Mission Planner, UAV Log Viewer | MAVExplorer, `mavlogdump.py --format csv`, `pymavlink` | `examples/log-report` |
 | PX4 | Flight Review | `pyulog`: `ulog_info`, `ulog_messages`, `ulog_params`, `ulog2csv`; PlotJuggler | `examples/px4-log-report` |
@@ -91,7 +91,7 @@ source_hash: 2b9dbd2bf274
 
 ### Ловушки, общие для всех прошивок
 - **Время лога — не время на часах.** Отсчёт идёт от загрузки или от начала записи. Чтобы сопоставить лог с видео, ищи общее событие: звуковой сигнал арма (`SYNC_BEEP` в Betaflight и INAV), момент взлёта, удар.
-- **Имя кода в программе может не совпасть с прошивкой.** Explorer Betaflight 10.0.0 называет причины дизарма только до 8, а 9 и 10 показывает числом; Explorer INAV взял таблицу причин у Betaflight. Сверяй число с таблицей из исходников.
+- **Имя кода в программе может не совпасть с прошивкой.** Отдельный Explorer Betaflight 2025.12.1 называет причины дизарма только до 8, а 9 и 10 показывает числом; Explorer INAV взял таблицу причин у Betaflight. Сверяй число с таблицей из исходников.
 - **Переключатель — не режим.** Это правило выше, но ошибаются в нём чаще всего.
 - **Детектор аварии — следствие.** Дизарм по CRASH или RUNAWAY_TAKEOFF говорит, что прошивка увидела потерю управления; причина — выше по логу: мотор, ESC, пропеллер.
 - **Дыра в записи прячет событие.** Если в момент отказа во времени дыра, сначала носитель (флеш полна, медленная карта), потом выводы.
@@ -184,6 +184,8 @@ python bb_report.py LOG00001.01.csv --acc1g 4096
 - Betaflight 2025.12.5 — src/main/fc/core.h, причины дизарма (дата обращения 2026-12-16) | https://github.com/betaflight/betaflight/blob/2025.12.5/src/main/fc/core.h | primary | A
 - Betaflight 2025.12.5 — src/main/blackbox/blackbox.c (дата обращения 2026-12-16) | https://github.com/betaflight/betaflight/blob/2025.12.5/src/main/blackbox/blackbox.c | primary | A
 - Blackbox flight data recorder — Betaflight Documentation | https://betaflight.com/docs/wiki/guides/current/Black-Box-logging-and-usage | primary | A
+- Blackbox Explorer Is Now Part of the App — Betaflight blog, 2026-08-20 (accessed 2026-12-21) | https://betaflight.com/blog/2026/08/20/blackbox-explorer-is-now-part-of-the-app | primary | A
+- betaflight/blackbox-log-viewer 2025.12.1 — src/flightlog_fielddefs.js, FLIGHT_LOG_DISARM_REASON (accessed 2026-12-21) | https://github.com/betaflight/blackbox-log-viewer/blob/2025.12.1/src/flightlog_fielddefs.js | primary | A
 - INAV 9.1.0 — src/main/fc/fc_core.h, disarmReason_t (дата обращения 2026-12-16) | https://github.com/iNavFlight/inav/blob/9.1.0/src/main/fc/fc_core.h | primary | A
 - INAV 9.1.0 — src/main/blackbox/blackbox.c (дата обращения 2026-12-16) | https://github.com/iNavFlight/inav/blob/9.1.0/src/main/blackbox/blackbox.c | primary | A
 - ArduPilot Copter-4.7.2 — libraries/AP_Arming/AP_Arming.h, поле Method (дата обращения 2026-12-16) | https://github.com/ArduPilot/ardupilot/blob/Copter-4.7.2/libraries/AP_Arming/AP_Arming.h | primary | A

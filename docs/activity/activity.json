@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-21T22:47:28+00:00",
- "head": "db571185",
+ "generated_at": "2026-12-22T05:15:09+00:00",
+ "head": "9e54a51f",
  "totals": {
-  "day": "2026-12-21",
-  "date": "2026-12-21T23:59:59Z",
-  "commits": 16,
+  "day": "2026-12-22",
+  "date": "2026-12-22T23:59:59Z",
+  "commits": 1,
   "modules_added": 0,
-  "modules_touched": 11,
-  "content_lines_added": 43,
-  "content_lines_removed": 31,
+  "modules_touched": 0,
+  "content_lines_added": 0,
+  "content_lines_removed": 0,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 191,
-  "words_total": 847207,
+  "words_total": 847264,
   "diagrams_total": 385,
-  "commits_total": 825,
+  "commits_total": 827,
   "fc_errors_total": 241,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -579,16 +579,31 @@
   {
    "day": "2026-12-21",
    "date": "2026-12-21T23:59:59Z",
-   "commits": 16,
+   "commits": 17,
    "modules_added": 0,
    "modules_touched": 11,
-   "content_lines_added": 43,
-   "content_lines_removed": 31,
+   "content_lines_added": 47,
+   "content_lines_removed": 33,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 191,
-   "words_total": 847207,
+   "words_total": 847264,
+   "diagrams_total": 385
+  },
+  {
+   "day": "2026-12-22",
+   "date": "2026-12-22T23:59:59Z",
+   "commits": 1,
+   "modules_added": 0,
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_total": 191,
+   "words_total": 847264,
    "diagrams_total": 385
   }
  ],
@@ -3811,14 +3826,14 @@
    "section": "estimation",
    "title": "Навигация и оценка состояния",
    "modules": 9,
-   "words": 42925
+   "words": 42904
   },
   {
    "day": "2026-12-21",
    "section": "foundation",
    "title": "Фундамент",
    "modules": 24,
-   "words": 90480
+   "words": 90558
   },
   {
    "day": "2026-12-21",
@@ -3857,6 +3872,97 @@
   },
   {
    "day": "2026-12-21",
+   "section": "tools",
+   "title": "Инструменты",
+   "modules": 7,
+   "words": 20685
+  },
+  {
+   "day": "2026-12-22",
+   "section": "ardupilot",
+   "title": "ArduPilot",
+   "modules": 27,
+   "words": 131304
+  },
+  {
+   "day": "2026-12-22",
+   "section": "betaflight",
+   "title": "Betaflight",
+   "modules": 23,
+   "words": 133392
+  },
+  {
+   "day": "2026-12-22",
+   "section": "companion",
+   "title": "Companion",
+   "modules": 35,
+   "words": 115370
+  },
+  {
+   "day": "2026-12-22",
+   "section": "design",
+   "title": "Конструктор",
+   "modules": 4,
+   "words": 18331
+  },
+  {
+   "day": "2026-12-22",
+   "section": "electronics",
+   "title": "Электроника и радио",
+   "modules": 13,
+   "words": 57706
+  },
+  {
+   "day": "2026-12-22",
+   "section": "estimation",
+   "title": "Навигация и оценка состояния",
+   "modules": 9,
+   "words": 42904
+  },
+  {
+   "day": "2026-12-22",
+   "section": "foundation",
+   "title": "Фундамент",
+   "modules": 24,
+   "words": 90558
+  },
+  {
+   "day": "2026-12-22",
+   "section": "inav",
+   "title": "INAV",
+   "modules": 17,
+   "words": 81357
+  },
+  {
+   "day": "2026-12-22",
+   "section": "link",
+   "title": "Радиолинк",
+   "modules": 9,
+   "words": 45766
+  },
+  {
+   "day": "2026-12-22",
+   "section": "math",
+   "title": "Математика",
+   "modules": 3,
+   "words": 8417
+  },
+  {
+   "day": "2026-12-22",
+   "section": "px4",
+   "title": "PX4",
+   "modules": 14,
+   "words": 76625
+  },
+  {
+   "day": "2026-12-22",
+   "section": "ros2",
+   "title": "ROS 2",
+   "modules": 6,
+   "words": 24849
+  },
+  {
+   "day": "2026-12-22",
    "section": "tools",
    "title": "Инструменты",
    "modules": 7,
@@ -4073,7 +4179,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "betaflight",
    "modules": [
     "bf-cli-automation",
     "bf-failsafe",
@@ -4519,7 +4625,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "betaflight",
    "modules": [
     "bf-filters",
     "link-elrs"
@@ -4710,7 +4816,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 6,
-   "section": "electronics",
+   "section": "tools",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -6754,7 +6860,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "link",
+   "section": "companion",
    "modules": [
     "link-telemetry-radios",
     "mav-multi-vehicle"
@@ -7188,7 +7294,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "betaflight",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -8282,7 +8388,7 @@
    "diagram_scripts": 0,
    "task_banks": 3,
    "quiz_banks": 4,
-   "section": "foundation",
+   "section": "electronics",
    "modules": [
     "diag-troubleshooting",
     "el-measure",
@@ -9167,7 +9273,7 @@
    "diagram_scripts": 6,
    "task_banks": 6,
    "quiz_banks": 6,
-   "section": "estimation",
+   "section": "companion",
    "modules": [
     "comp-jetson-nano",
     "nav-indoor",
@@ -10652,7 +10758,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "link",
    "modules": [
     "el-wiring",
     "est-sensors",
@@ -11267,7 +11373,7 @@
    "diagram_scripts": 2,
    "task_banks": 2,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "betaflight",
    "modules": [
     "bf-custom",
     "link-elrs"
@@ -11761,7 +11867,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "companion",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -11786,7 +11892,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 3,
-   "section": "estimation",
+   "section": "ros2",
    "modules": [
     "est-gnss",
     "per-visual-nav",
@@ -16725,7 +16831,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-ekf",
     "ap-intro",
@@ -24020,7 +24126,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "electronics",
+   "section": "companion",
    "modules": [
     "el-kicad",
     "eng-docs"
@@ -24065,7 +24171,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "betaflight",
    "modules": [
     "bf-setup-scratch",
     "el-power-design"
@@ -24533,21 +24639,63 @@
    "kind": "fix"
   },
   {
-   "sha": "db571185",
-   "date": "2026-12-21T22:46:24+00:00",
+   "sha": "cf8d11fe",
+   "date": "2026-12-21T22:40:27+00:00",
    "day": "2026-12-21",
-   "subject": "est-sensors: CompassMot row says how the props go on",
+   "subject": "diag-logs: Betaflight App Blackbox Viewer, standalone Explorer 2025.12.1",
    "modules_touched": 1,
-   "content_lines_added": 2,
-   "content_lines_removed": 2,
+   "content_lines_added": 6,
+   "content_lines_removed": 4,
    "i18n_files": 2,
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "estimation",
+   "section": "foundation",
    "modules": [
-    "est-sensors"
+    "diag-logs"
    ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "8fc3aa08",
+   "date": "2026-12-21T22:41:49+00:00",
+   "day": "2026-12-21",
+   "subject": "Audit diag-logs: register finding A-228 and log row",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "9e54a51f",
+   "date": "2026-12-22T05:13:26+00:00",
+   "day": "2026-12-22",
+   "subject": "Merge remote-tracking branch 'origin/main' into audit/diag-logs",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
