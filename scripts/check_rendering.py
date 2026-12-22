@@ -29,7 +29,7 @@ PATTERNS = [
     (re.compile(r"(?:^|\s)#{2,4} \S"), "unrendered Markdown heading"),
     (re.compile(r"```"), "unrendered code fence"),
     (re.compile(r"\{\{(?:diagram|widget):"), "unrendered {{diagram/widget}} tag"),
-    (re.compile(r"\{\{(?:fw:[a-z]|/fw\}\})"), "unrendered {{fw:…}} firmware block marker"),
+    (re.compile(r"\{\{(?:fw:[A-Za-z]|/fw\}\})"), "unrendered {{fw:…}} firmware block marker"),
 ]
 
 

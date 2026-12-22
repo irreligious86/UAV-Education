@@ -85,6 +85,18 @@
       blk.setAttribute("data-fw-folded", "");
       blk.parentNode.insertBefore(bar(T("Про другую прошивку") + ": " + (NAMES[f] || f), function (open) { blk.hidden = !open; }), blk);
     });
+    openTarget();
+  }
+
+  // a link to a heading inside a folded block (bookmarks, history, notes, feedback) opens that block first
+  function openTarget() {
+    var id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+    var t = id && document.getElementById(id), blk = t && t.closest("[data-fw-folded]");
+    if (!blk) return;
+    var b = blk.previousElementSibling;
+    if (blk.matches(".fw-block") && b && b.matches("[data-fw-others]") && b.getAttribute("aria-expanded") !== "true") b.click();
+    t.scrollIntoView();
   }
 
   function init() {
@@ -95,6 +107,7 @@
     document.addEventListener("change", function (e) {
       if (e.target && e.target.matches && e.target.matches("[data-ready-only]")) setTimeout(apply, 0);   // the counts follow "only ready"
     });
+    window.addEventListener("hashchange", openTarget);
     document.addEventListener("uav-userdata", function (e) { if (e.detail && e.detail.what === "settings") apply(); });   // account settings arrived
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

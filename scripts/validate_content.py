@@ -225,7 +225,7 @@ def validate_heading_levels(md_path):
     return errs
 
 
-FW_MARK = re.compile(r"^\{\{(fw:[a-z0-9-]*|/fw)\}\}$")
+FW_MARK = re.compile(r"^\{\{(fw:[A-Za-z0-9-]*|/fw)\}\}$")
 FW_NAMES = {"betaflight", "inav", "ardupilot", "px4"}
 
 
