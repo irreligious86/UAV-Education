@@ -35,6 +35,7 @@ from content_pipeline import (  # noqa: E402
     extract_section,
     format_inline,
     load_manifest,
+    module_body_span,
     parse_front_matter,
     parse_pipe_references,
     parse_yaml_references,
@@ -349,7 +350,13 @@ def module_section(m: dict) -> str:
     return art.get("stack") or (m.get("stacks") or [""])[0]
 
 
-def layout(*, title: str, base: str, body: str, active: str, description: str = "", extra_head: str = "", section: str = "") -> str:
+# the site mark: a quadcopter seen from above, drawn in the current colour (assets/site.css .site-brand__mark)
+BRAND_MARK = ('<svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">'
+              '<path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/>'
+              '<circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg>')
+
+
+def layout(*, title: str, base: str, body: str, active: str, description: str = "", extra_head: str = "", section: str = "", subbar: str = "") -> str:
     nav_items = [
         ("course", f"{base}index.html", _("Курс")),
         ("ref", f"{base}ref/index.html", _("Справочник")),
@@ -390,18 +397,20 @@ def layout(*, title: str, base: str, body: str, active: str, description: str = 
   <script src="{a}assets/offline.js" defer></script>
   <script src="{a}assets/history.js" defer></script>
   <script src="{a}assets/user-data.js" defer></script>
-  <script src="{a}assets/notes.js" defer></script>{extra_head}
+  <script src="{a}assets/notes.js" defer></script>
+  <script src="{a}assets/nav.js" defer></script>{extra_head}
 </head>
-<body class="gc-root{'' if '<article class="module"' in body else ' page-wide'}" data-base="{base}" data-root="{a}"{sec_attr(section)}>
+<body class="gc-root{' page-lesson' if '<article class="module"' in body else ' page-wide'}{' has-lessonbar' if subbar else ''}" data-base="{base}" data-root="{a}"{sec_attr(section)}>
   <header class="site-header">
     <div class="gc-container site-header__inner">
-      <a class="site-brand" href="{base}index.html"><span class="site-brand__mark" aria-hidden="true">◆</span> {SITE_TITLE}</a>
+      <a class="site-brand" href="{base}index.html">{BRAND_MARK}<span class="site-brand__name">{SITE_TITLE}</span></a>
       <nav class="gc-nav" aria-label="{_('Разделы сайта')}">
 {nav}
-      </nav>{lang_switch(base)}
+      </nav>
+      <button type="button" class="quick-open" data-quick-open hidden aria-label="{_('Быстрый переход')}" title="{_('Быстрый переход')}"><span aria-hidden="true">⌕</span><kbd aria-hidden="true">/</kbd></button>{lang_switch(base)}
     </div>
   </header>
-  <main class="gc-container site-main">
+{subbar}  <main class="gc-container site-main">
 {body}
   </main>
   <footer class="gc-container site-footer gc-muted">
@@ -456,6 +465,25 @@ def module_row(m: dict, n: int, base: str, path_id: str | None = None, shared: b
           </li>"""
 
 
+def route_chart(legs: list[tuple[str, str, str, str, list[str]]], label: str) -> str:
+    """The chart of a hub page: one cell per leg (track or path stage) with its number, name, a line of facts and the
+    reader's progress, linked to the leg's section. legs: (anchor, number, name, facts, published module ids)."""
+    cells = "\n".join(
+        f'        <li><a class="route__leg" href="#{esc(anchor)}"><span class="route__n">{esc(n)}</span><span class="route__name">{esc(name)}</span>'
+        f'<span class="route__meta gc-muted">{esc(facts)}</span>'
+        f'<span class="gc-progress" aria-hidden="true" data-progress-of="{esc(",".join(ids))}" style="--gc-value: 0%"></span></a></li>'
+        for anchor, n, name, facts, ids in legs)
+    return f"""    <nav class="route" aria-label="{label}">
+      <ol class="route__legs">
+{cells}
+      </ol>
+    </nav>"""
+
+
+def published_ids(module_ids: list[str], model: dict) -> list[str]:
+    return [i for i in module_ids if i in model["modules"] and model["modules"][i]["status"] == "published"]
+
+
 def render_group(g: dict, model: dict, base: str) -> str:
     mods = [model["modules"][i] for i in g["moduleIds"]]
     published_ids = [m["id"] for m in mods if m["status"] == "published"]
@@ -481,7 +509,7 @@ def render_group(g: dict, model: dict, base: str) -> str:
                  if g["id"] == "engineer" else "")
     written = sum(1 for m in mods if m["status"] == "published")
     return f"""      <section class="track gc-panel" id="track-{esc(g['id'])}" aria-labelledby="track-{esc(g['id'])}-title">
-        <p class="gc-label gc-muted">{kicker}</p>
+        <p class="gc-label gc-muted track__kicker"><span>{kicker}</span> <a class="track__up" href="#tracks">↑ {_("к карте")}</a></p>
         <h2 class="gc-title" id="track-{esc(g['id'])}-title">{esc(g['title'])}</h2>{goal}
         <div class="track__stats gc-muted">
           <span>{_("{n} модулей", n=len(mods))} · {hours_text(total_h)} · {_("написано {n}", n=written)}</span>
@@ -535,7 +563,8 @@ def render_path(p: dict, model: dict) -> str:
     shared = shared_module_ids(model)
     n = 0
     stages = []
-    for st in p["stages"]:
+    legs = []
+    for k, st in enumerate(p["stages"], start=1):
         rows = []
         for mid in st["modules"]:
             if mid not in model["modules"]:
@@ -543,8 +572,9 @@ def render_path(p: dict, model: dict) -> str:
             n += 1
             m = model["modules"][mid]
             rows.append(module_row(m, n, base, path_id=p["id"], shared=mid in shared))
-        stages.append(f"""      <section class="track gc-panel">
-        <p class="gc-label gc-muted">{_("Этап")}</p>
+        legs.append((f"stage-{k}", f"{k:02d}", st["title"], _("{n} шагов", n=len(rows)), published_ids(st["modules"], model)))
+        stages.append(f"""      <section class="track gc-panel" id="stage-{k}">
+        <p class="gc-label gc-muted track__kicker"><span>{_("Этап")} {k}</span> <a class="track__up" href="#stages">↑ {_("к карте")}</a></p>
         <h2 class="gc-title">{esc(st['title'])}</h2>
         <ol class="track__modules">
 {chr(10).join(rows)}
@@ -560,6 +590,7 @@ def render_path(p: dict, model: dict) -> str:
                  f'<p class="track__control"><a href="{base}pages/qualification.html?dir={esc(p["id"])}">{_("Практическая квалификация")}</a> <span class="gc-muted">{_("— приёмка итоговых проектов: обязательные пункты, рубрика, защита")}</span></p>') if caps else ""
     body = f"""    <p class="gc-breadcrumb"><a href="{base}index.html">{_("Курс")}</a><span>{_("Путь: {t}", t=esc(p['title']))}</span></p>
     <section class="home-hero">
+      <p class="gc-label gc-muted sheet-code">UAV-EDU // ROUTE {esc(p['id']).upper()}</p>
       <h1 class="gc-display">{esc(p['title'])}</h1>
       <p class="home-hero__lead">{esc(p['goal'])}</p>
       <div class="home-hero__stats"><span class="gc-tag" data-path-total="{path_step_count(p)}">{_("{n} шагов", n=path_step_count(p))}</span><span class="gc-tag" data-state="ok">{_("написано {n}", n=len(pub))}</span><span class="gc-tag" data-state="caution">{_("в работе {n}", n=len(mods) - len(pub))}</span></div>
@@ -569,6 +600,8 @@ def render_path(p: dict, model: dict) -> str:
       <p class="path-continue"><a class="gc-card" data-path-continue="{esc(p['id'])}" data-path-steps="{path_steps_attr(p, model)}" hidden></a></p>
       <p class="gc-muted home-hero__note">{_("Иди по порядку: каждый шаг опирается на предыдущие. Модули с тегом «общий» входят и в другие пути — пройденный один раз, такой модуль засчитан везде. Открывай уроки отсюда: тогда кнопки «назад/дальше» ведут по шагам именно этого пути.")}</p>
     </section>
+    <h2 class="gc-title section-title" id="stages">{_("Этапы")}</h2>
+{route_chart(legs, _("Этапы"))}
 {chr(10).join(stages)}
     {caps_html}"""
     return layout(title=_("Путь {t}", t=p['title']), base=base, body=body, active="course", description=p["goal"])
@@ -581,13 +614,13 @@ def render_home(model: dict) -> str:
     all_published = [m["id"] for m in model["modules"].values() if m["status"] == "published"]
     core = [i for g in tracks for i in g["moduleIds"]]
     core_written = sum(1 for i in core if model["modules"][i]["status"] == "published")
-    toc = "\n".join(
-        f'          <a class="gc-tag" href="#track-{esc(g["id"])}">{g["index"]}. {esc(g["title"])}</a>' for g in tracks
-    )
+    legs = [(f"track-{g['id']}", f"{g['index']:02d}", g["title"],
+             f'{g.get("level", "")} · ' + _("{n} модулей", n=len(g["moduleIds"])), published_ids(g["moduleIds"], model)) for g in tracks]
     cap = model["curriculum"].get("capstoneElective")
     backlog = ", ".join(model["curriculum"].get("backlogTopics", []))
     body = f"""    <a class="gc-card resume-card" data-resume hidden></a>
     <section class="home-hero">
+      <p class="gc-label gc-muted sheet-code">UAV-EDU // COURSE CHART</p>
       <h1 class="gc-display">{_("Инженерный курс по БПЛА")}</h1>
       <p class="home-hero__lead">{_("От «почему он летает» до настройки по логам, автономных миссий и своего кода на борту.")}
       {_('Выбери прошивку и иди по шагам от простого к сложному — или пройди инженерный путь по трекам. Нужна конкретная тема — <a href="pages/search.html">поиск</a> или <a href="ref/index.html">справочник</a>.')}</p>
@@ -601,6 +634,7 @@ def render_home(model: dict) -> str:
       <p class="gc-muted home-hero__note progress-ui">{_("Прогресс хранится в аккаунте")} · <a href="pages/progress.html">{_("подробная ведомость")}</a></p>
       <p class="gc-muted home-hero__note guest-only"><a href="pages/account.html">{_("Войди в кабинет")}</a>{_(", чтобы видеть свой прогресс, закладки и конспекты на любом устройстве.")}</p>
       <p class="ready-filter"><label class="gc-muted"><input type="checkbox" data-ready-only> {_("Показывать только готовые модули")}</label></p>
+      <button type="button" class="quick-open quick-open--wide" data-quick-open hidden><span aria-hidden="true">⌕</span> {_("Быстрый переход к уроку")}</button>
     </section>
 
     <section class="choose" aria-labelledby="choose-title">
@@ -623,9 +657,7 @@ def render_home(model: dict) -> str:
     </section>
 
     <h2 class="gc-title section-title" id="tracks">{_("По навыкам: треки")}</h2>
-    <nav class="home-toc" aria-label="{_("Треки")}">
-{toc}
-    </nav>
+{route_chart(legs, _("Треки"))}
 
 {chr(10).join(render_group(g, model, base) for g in tracks)}
 
@@ -916,6 +948,21 @@ def with_heading_ids(page: str, rel: str, module_id: str | None = None) -> str:
     return page
 
 
+LESSON_TOC = "<!--lesson-toc-->"
+
+
+def lesson_toc(page: str) -> str:
+    """Fill the contents list of the lesson bar from the h2 headings of the lesson body; runs after with_heading_ids,
+    so every entry points at the stable id of its section."""
+    span = module_body_span(page)
+    items = [(i, re.sub(r"<[^>]+>", "", t).strip()) for i, t in HEADING_ID_RE.findall(page, *span) if f'<h2 id="{i}"' in page] if span else []
+    if len(items) < 2:
+        return page.replace(LESSON_TOC, "")
+    lis = "".join(f'<li><a href="#{esc(i)}">{t}</a></li>' for i, t in items)
+    return page.replace(LESSON_TOC, f'<nav class="lesson-toc" id="lesson-toc" aria-label="{_("Содержание урока")}">'
+                                    f'<p class="gc-label gc-muted">{_("Содержание")}</p><ol>{lis}</ol></nav>')
+
+
 def render_module(m: dict, model: dict) -> str:
     base = "../"
     planned = m["status"] == "planned"
@@ -926,7 +973,7 @@ def render_module(m: dict, model: dict) -> str:
         crumbs.append(f'<a href="{base}index.html#track-{esc(m["group"])}">{esc(m["groupTitle"])}</a>')
     elif art:
         crumbs.append(f'<a href="{base}ref/{esc(art["stack"])}.html">{esc(art["stackTitle"])}</a>')
-    crumbs.append(f"<span>{esc(m['title'])}</span>")
+    crumbs.append(f'<span aria-current="page">{esc(m["title"])}</span>')
 
     tags = [f'<span class="gc-tag" title="{_("Уровень")}">{esc(_(LEVEL_LABELS.get(m["level"], m["level"])))}</span>']
     if art.get("stack"):
@@ -1021,8 +1068,22 @@ def render_module(m: dict, model: dict) -> str:
     related_html = render_related(m, model)
 
     lead = f'<p class="module-lead">{summary_html}</p>' if summary_html else ""
+    # an arrow with no neighbour is a link without href: assets/nav.js gives it one when the active path has a step there
+    step = lambda x, cls, label, arrow: (
+        f'<a class="lesson-bar__btn" {cls}' + (f' href="{esc(x["id"])}.html" title="{esc(x["title"])}"' if x else "")
+        + f' aria-label="{label}"><span aria-hidden="true">{arrow}</span></a>')
+    subbar = f"""  <div class="lesson-bar" data-lesson-bar>
+    <nav class="gc-container lesson-bar__inner" aria-label="{_("Навигация урока")}">
+      <p class="gc-breadcrumb lesson-bar__crumbs">{''.join(crumbs)}</p>
+      <button type="button" class="lesson-bar__btn lesson-bar__toc" data-toc-toggle aria-controls="lesson-toc" aria-expanded="false" aria-label="{_("Содержание урока")}" title="{_("Содержание урока")}" hidden><span aria-hidden="true">☰</span></button>
+      {step(prev, "data-bar-prev", _("Предыдущий урок"), "←")}
+      {step(nxt, "data-bar-next", _("Следующий урок"), "→")}
+    </nav>
+    <div class="lesson-bar__progress" aria-hidden="true"><span data-read-progress></span></div>
+    {LESSON_TOC}
+  </div>
+"""
     body = f"""    <article class="module" data-module-page="{esc(m['id'])}">
-      <p class="gc-breadcrumb">{''.join(crumbs)}</p>
       {module_hero(m, base)}
       <h1 class="module-title">{esc(m['title'])}</h1>
       <div class="module-tags">{''.join(tags)}{DONE_BADGE}</div>
@@ -1036,8 +1097,9 @@ def render_module(m: dict, model: dict) -> str:
       {related_html}
       {pager_html}
     </article>"""
-    return with_heading_ids(layout(title=m["title"], base=base, body=body, active="course", description=" ".join(m.get("objectives", [])),
-                                   section=module_section(m), extra_head=widget_scripts(content if not planned else "", base)), f"m/{m['id']}.html", m["id"])
+    return lesson_toc(with_heading_ids(layout(title=m["title"], base=base, body=body, active="course", description=" ".join(m.get("objectives", [])),
+                                              section=module_section(m), extra_head=widget_scripts(content if not planned else "", base), subbar=subbar),
+                                       f"m/{m['id']}.html", m["id"]))
 
 
 # ---------------------------------------------------------------- capstone
@@ -2289,6 +2351,11 @@ def build_language(code: str) -> dict:
     # current name in the page's language, not by the text saved with the bookmark (assets/notes.js)
     write(out / "api" / "v1" / "headings.json", json.dumps(HEADINGS, ensure_ascii=False, separators=(",", ":")) + "\n")
     write(out / "api" / "v1" / "curriculum.json", json.dumps(api_payload(model), ensure_ascii=False, indent=2) + "\n")
+    # titles only, for the quick jump in the header (assets/nav.js): [url, title, where it belongs]
+    jump = [[f"path/{p['id']}.html", p["title"], _("Путь")] for p in model["paths"]]
+    jump += [[f"m/{m['id']}.html", m["title"], m["groupTitle"] or (m.get("articleMeta") or {}).get("stackTitle") or ""]
+             for m in model["modules"].values() if m["status"] == "published"]
+    write(out / "api" / "v1" / "nav.json", json.dumps(jump, ensure_ascii=False, separators=(",", ":")) + "\n")
     return model
 
 

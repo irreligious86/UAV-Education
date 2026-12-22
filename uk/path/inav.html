@@ -30,11 +30,12 @@
   <script src="../../assets/history.js" defer></script>
   <script src="../../assets/user-data.js" defer></script>
   <script src="../../assets/notes.js" defer></script>
+  <script src="../../assets/nav.js" defer></script>
 </head>
 <body class="gc-root page-wide" data-base="../" data-root="../../">
   <header class="site-header">
     <div class="gc-container site-header__inner">
-      <a class="site-brand" href="../index.html"><span class="site-brand__mark" aria-hidden="true">◆</span> UAV Student</a>
+      <a class="site-brand" href="../index.html"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Student</span></a>
       <nav class="gc-nav" aria-label="Розділи сайту">
         <a href="../index.html" aria-current="page">Курс</a>
         <a href="../ref/index.html">Довідник</a>
@@ -42,6 +43,7 @@
         <a href="../pages/fails.html">Фейли</a>
         <a href="../pages/search.html">Пошук</a>
       </nav>
+      <button type="button" class="quick-open" data-quick-open hidden aria-label="Швидкий перехід" title="Швидкий перехід"><span aria-hidden="true">⌕</span><kbd aria-hidden="true">/</kbd></button>
       <label class="site-lang"><span class="visually-hidden">Мова</span><select data-lang-select aria-label="Мова"><option value="ru" lang="ru">RU · Русский</option><option value="uk" lang="uk" selected>UK · Українська</option><option value="en" lang="en">EN · English</option></select></label>
       <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="Налаштування" title="Налаштування"><span aria-hidden="true">⚙</span></summary>
         <div class="site-settings__panel">
@@ -59,6 +61,7 @@
   <main class="gc-container site-main">
     <p class="gc-breadcrumb"><a href="../index.html">Курс</a><span>Шлях: INAV</span></p>
     <section class="home-hero">
+      <p class="gc-label gc-muted sheet-code">UAV-EDU // ROUTE INAV</p>
       <h1 class="gc-display">INAV</h1>
       <p class="home-hero__lead">Перейти від ручного польоту до утримання позиції, повернення додому та місій; налаштувати крило.</p>
       <div class="home-hero__stats"><span class="gc-tag" data-path-total="38">38 кроків</span><span class="gc-tag" data-state="ok">написано 38</span><span class="gc-tag" data-state="caution">в роботі 0</span></div>
@@ -68,8 +71,16 @@
       <p class="path-continue"><a class="gc-card" data-path-continue="inav" data-path-steps="f-physics|1|Як літає мультиротор;;f-mechanics|1|Механіка польоту: сили, моменти, рівняння руху;;f-aero-props|1|Аеродинаміка пропелера та підбір силової установки;;f-electricity-101|1|Електрика та вимірювання 101;;f-power|1|Живлення: LiPo, Li-Ion, BEC;;f-fc-sensors|1|Польотний контролер і сенсори;;f-safety|1|Безпека та передпольотна перевірка;;f-regulations|1|Правила, зони та відповідальність оператора;;tools-overview|1|Інструменти: Configurator, GCS, git;;eng-method-101|1|Інженерний метод 101: вимоги, архітектура, тести, документація;;link-protocols|1|SBUS, CRSF та інверсія UART;;link-edgetx|1|Пульт на EdgeTX: моделі, мікси, телеметрія і модулі;;link-elrs-start|1|ExpressLRS з нуля: залізо, прошивка, бінд, польотний контролер;;link-elrs|1|ExpressLRS: packet rate, телеметрія, LQ;;rf-antennas|1|Антени, поляризація та діаграми спрямованості;;f-motors-esc|1|Мотори, ESC і DShot;;link-vtx|1|VTX-таблиці та зміна відеоканалу;;aero-wing|1|Аеродинаміка крила та літакові режими;;aero-stability|1|Літак: стійкість, центрування, статичний запас, поляра;;inav-intro|1|Вступ до INAV;;inav-gps|1|GPS, компас і RTH в INAV;;inav-setup-scratch|1|INAV з нуля: GPS-квадрокоптер;;inav-sensors-extra|1|Додаткові датчики INAV: далекомір і SURFACE, оптичний потік, піто, температура;;inav-cli-backup|1|CLI INAV: усі команди, diff/dump і профілі, бекап, відновлення та переїзд 7 → 8 → 9;;inav-mc-tuning|1|Налаштування мультиротора в INAV: PID, рейти, фільтри, EZ Tune і навігаційні PID;;inav-blackbox|1|Логи INAV: Blackbox, розбір навігації та failsafe, власний скрипт на CSV;;inav-setup-wing|1|INAV з нуля: крило;;inav-osd-hd|1|OSD в INAV: аналог і HD (DJI O3/O4, Walksnail, HDZero), розкладки, тривоги, власні елементи;;inav-adjustments|1|Підлаштування в польоті INAV: adjrange, стік-команди, профілі, OSD-меню;;inav-telemetry-gcs|1|Телеметрія і зв&#x27;язок INAV: CRSF/SmartPort/LTM/MAVLink, MSP RC, Bluetooth і наземні станції;;inav-missions|1|Місії INAV: waypoints і CLI wp;;inav-wing|1|Крило на INAV: міксер, автозапуск, autotune;;inav-geozones-landing|1|Геозони, safehome, trackback і автопосадка крила в INAV;;inav-mixer-vtol|1|Мікшер INAV цілком: mmix/smix, виходи й таймери, флаперони, підвіси, mixer profiles і VTOL;;inav-ipf|1|INAV Programming Framework;;inav-led-pinio-beeper|1|Світло, PINIO, пищалка і тригер камери в INAV;;diag-troubleshooting|1|Дерево діагностики: дрон не злітає;;diag-logs|1|Розбір логу після інциденту: один порядок для Betaflight, INAV, ArduPilot і PX4" hidden></a></p>
       <p class="gc-muted home-hero__note">Іди по порядку: кожен крок спирається на попередні. Модулі з тегом «спільний» входять і в інші шляхи — пройдений один раз, такий модуль зараховано всюди. Відкривай уроки звідси: тоді кнопки «назад/далі» ведуть кроками саме цього шляху.</p>
     </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Етап</p>
+    <h2 class="gc-title section-title" id="stages">Етапи</h2>
+    <nav class="route" aria-label="Етапи">
+      <ol class="route__legs">
+        <li><a class="route__leg" href="#stage-1"><span class="route__n">01</span><span class="route__name">Основа</span><span class="route__meta gc-muted">17 кроків</span><span class="gc-progress" aria-hidden="true" data-progress-of="f-physics,f-mechanics,f-aero-props,f-electricity-101,f-power,f-fc-sensors,f-safety,f-regulations,tools-overview,eng-method-101,link-protocols,link-edgetx,link-elrs-start,link-elrs,rf-antennas,f-motors-esc,link-vtx" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-2"><span class="route__n">02</span><span class="route__name">Крило</span><span class="route__meta gc-muted">2 кроків</span><span class="gc-progress" aria-hidden="true" data-progress-of="aero-wing,aero-stability" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-3"><span class="route__n">03</span><span class="route__name">INAV</span><span class="route__meta gc-muted">19 кроків</span><span class="gc-progress" aria-hidden="true" data-progress-of="inav-intro,inav-gps,inav-setup-scratch,inav-sensors-extra,inav-cli-backup,inav-mc-tuning,inav-blackbox,inav-setup-wing,inav-osd-hd,inav-adjustments,inav-telemetry-gcs,inav-missions,inav-wing,inav-geozones-landing,inav-mixer-vtol,inav-ipf,inav-led-pinio-beeper,diag-troubleshooting,diag-logs" style="--gc-value: 0%"></span></a></li>
+      </ol>
+    </nav>
+      <section class="track gc-panel" id="stage-1">
+        <p class="gc-label gc-muted track__kicker"><span>Етап 1</span> <a class="track__up" href="#stages">↑ до карти</a></p>
         <h2 class="gc-title">Основа</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="f-physics" data-section="foundation">
@@ -159,8 +170,8 @@
           </li>
         </ol>
       </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Етап</p>
+      <section class="track gc-panel" id="stage-2">
+        <p class="gc-label gc-muted track__kicker"><span>Етап 2</span> <a class="track__up" href="#stages">↑ до карти</a></p>
         <h2 class="gc-title">Крило</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="aero-wing" data-section="ardupilot">
@@ -175,8 +186,8 @@
           </li>
         </ol>
       </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Етап</p>
+      <section class="track gc-panel" id="stage-3">
+        <p class="gc-label gc-muted track__kicker"><span>Етап 3</span> <a class="track__up" href="#stages">↑ до карти</a></p>
         <h2 class="gc-title">INAV</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="inav-intro" data-section="inav">
