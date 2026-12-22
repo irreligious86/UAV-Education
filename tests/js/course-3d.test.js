@@ -95,3 +95,19 @@ test("floor sits half a level below the lowest node; colour mixing for light and
   assert.deepStrictEqual(C.mix([100, 200, 0], [0, 0, 0], 1), [0, 0, 0]);
   assert.deepStrictEqual(C.mix([10, 20, 30], [0, 0, 0], 0), [10, 20, 30]);
 });
+
+test("focus: opening a node folds its siblings and dims everything outside its branch", () => {
+  const root = C.buildTree(small, labels), byId = {};
+  C.walk(root, (n) => { byId[n.id] = n; });
+  const expanded = C.defaultExpanded(root);
+  expanded.add("g:e"); expanded.add("g:z");
+  C.openAlone(byId["g:e"], expanded);
+  assert.ok(expanded.has("g:e") && !expanded.has("g:z"));   // the sibling folds
+  assert.ok(expanded.has("core") && expanded.has("electives"));   // other levels stay as they were
+  const dim = C.dimmed(root, byId["g:e"]);
+  assert.deepStrictEqual([...dim].sort(), ["core", "g:a", "g:z", "m:a1", "m:a2"]);
+  assert.ok(!dim.has("course") && !dim.has("electives") && !dim.has("m:e1"));
+  assert.strictEqual(C.dimmed(root, null).size, 0);
+  C.openAlone(byId["core"], expanded);   // a branch: the other branch and all its groups fold
+  assert.ok(!expanded.has("electives") && !expanded.has("g:e"));
+});

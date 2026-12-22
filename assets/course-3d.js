@@ -14,6 +14,8 @@
  *   fit(points, cam, w, h)          camera target and the nearest distance that shows all points at cam's yaw and pitch
  *   floorY(points)                  height of the floor under the scene: a little below the lowest node
  *   mix(rgb, to, k)                 [r, g, b] moved k (0..1) of the way towards `to`: light and shade of the spheres
+ *   openAlone(node, expanded)       opens `node` and folds its siblings (and everything under them), in place
+ *   dimmed(root, focus)             Set of ids outside the focused branch: not the focus, its ancestors or its subtree
  */
 (function () {
   "use strict";
@@ -135,9 +137,27 @@
     return rgb.map(function (c, i) { return Math.round(c + (to[i] - c) * k); });
   }
 
+  function openAlone(node, expanded) {
+    expanded.add(node.id);
+    if (!node.parent) return;
+    node.parent.children.forEach(function (sib) {
+      if (sib !== node) walk(sib, function (x) { expanded.delete(x.id); });
+    });
+  }
+
+  function dimmed(root, focus) {
+    var out = new Set();
+    if (!focus) return out;
+    var keep = new Set();
+    walk(focus, function (x) { keep.add(x.id); });
+    for (var a = focus.parent; a; a = a.parent) keep.add(a.id);
+    walk(root, function (x) { if (!keep.has(x.id)) out.add(x.id); });
+    return out;
+  }
+
   var api = { buildTree: buildTree, walk: walk, count: count, defaultExpanded: defaultExpanded, visibleNodes: visibleNodes,
               layout: layout, project: project, fit: fit, toCamera: toCamera, focal: focal,
-              floorY: floorY, mix: mix };
+              floorY: floorY, mix: mix, openAlone: openAlone, dimmed: dimmed };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") window.UAVCourse3D = api;
 })();
