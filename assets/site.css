@@ -898,6 +898,27 @@ html[data-auth="guest"] [data-path-continue] { display: none !important; }
 /* profile picture: click or drop on the picture, ready-made pictures */
 .acc-avatar[role="button"] { cursor: pointer; transition: border-color .2s ease, box-shadow .2s ease; }
 .acc-avatar[role="button"]:hover, .acc-avatar[role="button"]:focus-visible, .acc-avatar[data-drop] { border-color: var(--gc-accent-hud); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gc-accent-hud) 30%, transparent); outline: none; }
+
+/* ================================================================ depth (Alex, 22 Dec: "buttons look flat; borders of
+   nested blocks pile up; add volume, but not many levels of shadow")
+   One level only: a button sits slightly above the page (one soft shadow and a faint top highlight) and goes down
+   when pressed; a plain info tag is a filled chip without a frame; a block inside another framed block drops its
+   own frame and is set apart by its fill. Frames that carry meaning stay: state (ok, caution, critical, pending),
+   section colour, callout edge, and every frame in the high-contrast theme. */
+:root { --depth-shadow: 0 1px 0 rgb(255 255 255 / .05) inset, 0 2px 6px -1px rgb(0 0 0 / .45); --depth-press: inset 0 2px 4px rgb(0 0 0 / .4); }
+:root:is([data-theme="daylight"], [data-theme="soft-light"]) { --depth-shadow: 0 1px 0 rgb(255 255 255 / .8) inset, 0 1px 3px rgb(20 35 58 / .16); --depth-press: inset 0 1px 3px rgb(20 35 58 / .18); }
+:root[data-theme="night-ops"] { --depth-shadow: 0 2px 6px -1px rgb(0 0 0 / .7); }   /* red only: no white highlight */
+:root:not([data-theme="contrast"]) :is(button.gc-tag, .lesson-bar__btn[href], button.lesson-bar__btn, .lang-switch > summary.gc-tag, [data-tab].gc-tag) {
+  box-shadow: var(--depth-shadow); transition: transform .12s ease, box-shadow .12s ease, border-color .15s ease, color .15s ease; }
+:root:not([data-theme="contrast"]) :is(button.gc-tag, .lesson-bar__btn[href], button.lesson-bar__btn, .lang-switch > summary.gc-tag, [data-tab].gc-tag):active {
+  transform: translateY(1px); box-shadow: var(--depth-press); }
+:root:not([data-theme="contrast"]) span.gc-tag:not([data-state]) { border-color: transparent; background: color-mix(in srgb, var(--gc-ink) 6%, transparent); }
+:root[data-theme="night-ops"] span.gc-tag:not([data-state]) { color: var(--gc-ink); }   /* its muted ink has no margin left over a tinted chip */
+:root:not([data-theme="contrast"]) :is(.gc-panel, .gc-card, .gc-callout) :is(.gc-panel, .gc-card):not([data-state]):not([data-section]) {
+  border-color: transparent; background: color-mix(in srgb, var(--gc-ink) 5%, var(--gc-surface-100)); }
+:root:not([data-theme="contrast"]) :is(.gc-panel, .gc-card, .gc-callout) a.gc-card:not([data-state]):not([data-section]):is(:hover, :focus-visible) { border-color: var(--gc-ink-muted); }
+@media (prefers-reduced-motion: reduce) {
+  :root :is(button.gc-tag, .lesson-bar__btn, .lang-switch > summary.gc-tag, [data-tab].gc-tag):active { transform: none; } }
 .acc-avatar-hint { font-size: 12px; line-height: 17px; margin: 6px 0 0; }
 .acc-avatar-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .acc-avatar-preset { width: 44px; height: 44px; padding: 0; border: 2px solid var(--gc-line); border-radius: 50%; overflow: hidden; cursor: pointer; background: none; }

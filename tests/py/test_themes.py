@@ -43,3 +43,25 @@ def test_soft_themes_and_the_old_skin_setting():
     # a choice stored as settings.skin while the soft look was a separate switch becomes the theme before paint
     assert "t=s.theme=s.skin;delete s.skin" in build_site.THEME_BOOT
     assert "data-skin" not in (ROOT / "assets/site.css").read_text(encoding="utf-8")
+
+
+def test_filled_info_chips_keep_readable_text_in_every_theme():
+    """site.css "depth": a plain span.gc-tag is a chip filled with 6 % of the ink; its muted text (night-ops: ink)
+    must keep 4.5:1 on that fill over every surface it sits on."""
+    import check_contrast as cc
+    css = (ROOT / "assets/site.css").read_text(encoding="utf-8")
+    assert "span.gc-tag:not([data-state]) { border-color: transparent; background: color-mix(in srgb, var(--gc-ink) 6%, transparent); }" in css
+
+    def ratio(a, b):
+        hi, lo = sorted((cc.luminance(a), cc.luminance(b)), reverse=True)
+        return (hi + .05) / (lo + .05)
+
+    for name, t in cc.themes().items():
+        if name == "contrast":   # keeps its frames, no fill
+            continue
+        ink = cc.rgb(t["--gc-ink"])
+        text = ink if name == "night-ops" else cc.rgb(t["--gc-ink-muted"])
+        for surf in ("--gc-surface-000", "--gc-surface-100", "--gc-surface-200"):
+            bg = cc.rgb(t[surf])
+            chip = tuple(ink[i] * .06 + bg[i] * .94 for i in range(3))
+            assert ratio(text, chip) >= 4.5, (name, surf, round(ratio(text, chip), 2))
