@@ -31,7 +31,7 @@ echo "PostgreSQL $PGV"
 
 step "2/8 PostgreSQL sized for 1 GB RAM"
 cat > /etc/postgresql/$PGV/main/conf.d/uav.conf <<C
-# UAV-Education: small footprint next to Koss (docs/DEPLOY-VPS.md)
+# UAV Student: small footprint next to Koss (docs/DEPLOY-VPS.md)
 listen_addresses = 'localhost'
 max_connections = 30
 shared_buffers = 64MB
@@ -136,7 +136,7 @@ GOTRUE_SMTP_PORT=587
 GOTRUE_SMTP_USER=
 GOTRUE_SMTP_PASS=
 GOTRUE_SMTP_ADMIN_EMAIL=noreply@voron-cloud.uk
-GOTRUE_SMTP_SENDER_NAME=UAV Education
+GOTRUE_SMTP_SENDER_NAME=UAV Student
 C
 cat > $ETC/postgrest.conf <<C
 db-uri = "postgres://authenticator:$API_DB_PASSWORD@127.0.0.1:5432/uav"
@@ -155,10 +155,10 @@ chmod 750 $ETC; chmod 640 $ETC/auth.env $ETC/smtp.env $ETC/postgrest.conf; chmod
 for unit in auth postgrest; do
   if [ $unit = auth ]; then
     exec_start="$B/auth/auth"; env="EnvironmentFile=$ETC/auth.env
-EnvironmentFile=$ETC/smtp.env"; wd="WorkingDirectory=$B/auth"; desc="Supabase Auth for UAV-Education"; mem="MemoryHigh=60M
+EnvironmentFile=$ETC/smtp.env"; wd="WorkingDirectory=$B/auth"; desc="Supabase Auth for UAV Student"; mem="MemoryHigh=60M
 MemoryMax=100M"
   else
-    exec_start="$B/bin/postgrest $ETC/postgrest.conf"; env=""; wd="WorkingDirectory=$B"; desc="PostgREST for UAV-Education"; mem="MemoryHigh=80M
+    exec_start="$B/bin/postgrest $ETC/postgrest.conf"; env=""; wd="WorkingDirectory=$B"; desc="PostgREST for UAV Student"; mem="MemoryHigh=80M
 MemoryMax=150M"
   fi
   cat > /etc/systemd/system/uav-$unit.service <<U

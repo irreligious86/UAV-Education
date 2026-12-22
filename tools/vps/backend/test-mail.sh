@@ -17,7 +17,7 @@ env = dict(l.split("=", 1) for l in open("/etc/uav-backend/smtp.env").read().spl
 to = sys.argv[1]; frm = env.get("GOTRUE_SMTP_ADMIN_EMAIL", "")
 m = email.message.EmailMessage()
 m["From"] = email.utils.formataddr((env.get("GOTRUE_SMTP_SENDER_NAME", ""), frm)); m["To"] = to
-m["Subject"] = "UAV Education: SMTP test"; m["Date"] = email.utils.formatdate(); m["Message-ID"] = email.utils.make_msgid(domain=frm.split("@")[-1])
+m["Subject"] = "UAV Student: SMTP test"; m["Date"] = email.utils.formatdate(); m["Message-ID"] = email.utils.make_msgid(domain=frm.split("@")[-1])
 m.set_content("This is a test letter sent by tools/vps/backend/test-mail.sh.")
 step = "connect"
 try:

@@ -25,7 +25,7 @@ echo "site at $(sudo -u uaved git -C "$BASE/site" log -1 --format='%h %cd' --dat
 echo "== update timer"
 cat > /etc/systemd/system/uav-site-update.service <<'U'
 [Unit]
-Description=Pull the UAV-Education site from GitHub
+Description=Pull the UAV Student site from GitHub
 After=network-online.target
 Wants=network-online.target
 [Service]
@@ -39,7 +39,7 @@ TimeoutStartSec=10min
 U
 cat > /etc/systemd/system/uav-site-update.timer <<'U'
 [Unit]
-Description=Pull the UAV-Education site every 10 minutes
+Description=Pull the UAV Student site every 10 minutes
 [Timer]
 OnBootSec=2min
 OnUnitActiveSec=10min

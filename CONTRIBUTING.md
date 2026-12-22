@@ -1,4 +1,4 @@
-# Contributing to UAV-Education
+# Contributing to UAV Student
 
 This file tells a new contributor, human or AI agent, where things live, what may be edited
 by hand, and how a change gets from an idea to the published site.

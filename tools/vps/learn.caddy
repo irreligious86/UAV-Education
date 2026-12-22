@@ -1,4 +1,4 @@
-# UAV-Education: static site plus the accounts API. Installed as /etc/caddy/sites/learn.caddy by
+# UAV Student: static site plus the accounts API. Installed as /etc/caddy/sites/learn.caddy by
 # tools/vps/install-site.sh (site) and tools/vps/backend/setup-superadmin.sh (API routes).
 # Cloudflare proxied (orange cloud), SSL mode Full (strict); the Koss Origin CA certificate
 # already covers *.voron-cloud.uk.
