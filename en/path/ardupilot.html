@@ -9,7 +9,7 @@
   <link rel="manifest" href="../../manifest.webmanifest">
   <meta name="theme-color" content="#0b0f14">
   <script>/* GitHub Pages copy -> https://learn.voron-cloud.uk (docs/DEPLOY-VPS.md) */(function(){try{if(location.hostname!=='irreligious86.github.io')return;var to='https://learn.voron-cloud.uk'+location.pathname.replace(/^\/UAV-Education/,'')+location.search,h=location.hash,skip=["uav-student:owner","uav-student:settings-owner","uav-student:sync-pending","uav-student:userdata-sync","uav-student:resumed"],d={},n=0;if(!localStorage.getItem('uav-moved')){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^uav-/.test(k)&&skip.indexOf(k)<0&&k.indexOf('exam-draft')<0){d[k]=localStorage.getItem(k);n++}}if(n){var p=btoa(unescape(encodeURIComponent(JSON.stringify(d))));if(p.length<1500000)h='#uav-import='+p}localStorage.setItem('uav-moved','1')}location.replace(to+h)}catch(e){}})();(function(){try{var m=/^#uav-import=(.+)$/.exec(location.hash);if(!m)return;var d=JSON.parse(decodeURIComponent(escape(atob(m[1]))));Object.keys(d).forEach(function(k){if(/^uav-/.test(k)&&localStorage.getItem(k)===null)localStorage.setItem(k,d[k])});history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();</script>
-  <script>/* colour theme before first paint (account settings, assets/account-page.js) */(function(){try{var t=(JSON.parse(localStorage.getItem('uav-student:settings')||'{}')||{}).theme,ok={"dark":"#0b0f0c","blue-horizon":"#070d16","contrast":"#000000","dracula":"#21222c","nord":"#2e3440","tokyo-night":"#16161e","catppuccin-mocha":"#181825","one-dark":"#21252b","solarized-dark":"#002b36","github-dark":"#0d1117","github-light":"#ffffff"};if(t&&ok[t]){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',ok[t])}}catch(e){}})();</script><script>/* guest or signed in, before first paint (assets/account.js keeps it current) */(function(){try{var u=false;for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i))){u=true;break}}document.documentElement.setAttribute('data-auth',u?'user':'guest')}catch(e){}})();</script>
+  <script>/* colour theme before first paint (account settings, assets/account-page.js) */(function(){try{var s=JSON.parse(localStorage.getItem('uav-student:settings')||'{}')||{},t=s.theme,ok={"dark":"#0b0f0c","blue-horizon":"#070d16","pcb":"#07140f","amber-crt":"#0d0a05","neural":"#0d0a17","cryo":"#0e1318","night-ops":"#0c0707","daylight":"#ffffff","contrast":"#000000"},was={"dracula":"neural","catppuccin-mocha":"neural","nord":"cryo","one-dark":"cryo","tokyo-night":"blue-horizon","github-dark":"blue-horizon","solarized-dark":"pcb","github-light":"daylight"};if(t&&was[t]){t=s.theme=was[t];localStorage.setItem('uav-student:settings',JSON.stringify(s))}if(t&&ok[t]){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',ok[t])}}catch(e){}})();</script><script>/* guest or signed in, before first paint (assets/account.js keeps it current) */(function(){try{var u=false;for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i))){u=true;break}}document.documentElement.setAttribute('data-auth',u?'user':'guest')}catch(e){}})();</script>
   <link rel="alternate" hreflang="ru" href="../../path/ardupilot.html">
   <link rel="alternate" hreflang="uk" href="../../uk/path/ardupilot.html">
   <link rel="alternate" hreflang="en" href="../../en/path/ardupilot.html">
@@ -48,7 +48,7 @@
       <label class="site-lang"><span class="visually-hidden">Language</span><select data-lang-select aria-label="Language"><option value="ru" lang="ru">RU · Русский</option><option value="uk" lang="uk">UK · Українська</option><option value="en" lang="en" selected>EN · English</option></select></label>
       <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="Settings" title="Settings"><span aria-hidden="true">⚙</span></summary>
         <div class="site-settings__panel">
-          <label class="site-settings__row"><span class="gc-label gc-muted">Appearance</span><select data-setting="theme"><option value="dark">Ground Control — green, default</option><option value="blue-horizon">Blue Horizon — blue and cyan</option><option value="contrast">High contrast</option><option value="dracula">Dracula</option><option value="nord">Nord</option><option value="tokyo-night">Tokyo Night</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="one-dark">One Dark</option><option value="solarized-dark">Solarized Dark</option><option value="github-dark">GitHub Dark</option><option value="github-light">GitHub Light — light</option></select></label>
+          <label class="site-settings__row"><span class="gc-label gc-muted">Appearance</span><select data-setting="theme"><option value="dark">Nominal — green, default</option><option value="blue-horizon">High altitude — blue and cyan</option><option value="pcb">Circuit board — solder mask and copper</option><option value="amber-crt">Amber terminal</option><option value="neural">Neural core — violet</option><option value="cryo">Cryo mode — cold steel</option><option value="night-ops">Night sortie — red cockpit light</option><option value="daylight">Daylight — light blueprint</option><option value="contrast">High contrast</option></select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">My firmware path</span><select data-setting="firmwarePath"><option value="">not chosen</option><option value="betaflight">Betaflight</option><option value="inav">INAV</option><option value="ardupilot">ArduPilot</option><option value="px4">PX4</option></select></label>
           <label class="acc-check"><input type="checkbox" data-ready-only> Show only ready modules</label>
           <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> Open the course straight at the lesson where I stopped</label>
@@ -64,6 +64,7 @@
     <section class="home-hero">
       <p class="gc-label gc-muted sheet-code">UAV-EDU // ROUTE ARDUPILOT</p>
       <h1 class="gc-display">ArduPilot</h1>
+      <ul class="boot-log" aria-hidden="true"><li>route ardupilot loaded</li><li>stages: 10 / steps: 96 / online: 96</li><li>awaiting pilot input</li></ul>
       <p class="home-hero__lead">Build and verify autonomous scenarios: first in a simulator, then on an octo and a VTOL, with log analysis.</p>
       <div class="home-hero__stats"><span class="gc-tag" data-path-total="96">96 steps</span><span class="gc-tag" data-state="ok">written 96</span><span class="gc-tag" data-state="caution">in progress 0</span></div>
       <p class="gc-label gc-muted progress-ui">Your progress <span data-progress-label="f-physics,f-mechanics,f-aero-props,f-electricity-101,f-power,f-motors-esc,f-fc-sensors,f-frame-mech,f-safety,f-regulations,f-components-choice,f-starter-kit,tools-overview,eng-method-101,ap-intro,ops-case-studies,ap-sitl,ap-missions,ap-lua,diag-troubleshooting,diag-logs,ap-quick-firmware,ap-quick-calib,ap-quick-prearm,ap-setup-scratch,ap-osd-video,ap-outputs,ap-sensors,ap-notify,math-linalg-rot,math-ode-dyn,math-prob-est,est-sensors,est-attitude,est-kalman,est-gnss,ap-ekf,est-alt-sources,nav-resilience,nav-rtk,nav-indoor,nav-terrain,data-python,ctl-signals,ap-logs,ap-tuning,ap-aux-tune,ap-payload,ap-safety-fs,aero-wing,aero-stability,ap-heavy,ap-setup-plane,ap-quadplane,el-power-design,el-redundancy,el-battery-packs,des-sizing,des-thrust-stand,el-emi,el-peripherals,rf-link-budget,comp-intro,comp-mavlink,mav-protocol,mav-services,mav-routing,mav-component,mav-sdk,emb-basics,emb-protocols,comp-raspberry,comp-resilient-linux,comp-field-updates,comp-own-distro,comp-jetson-nano,ap-companion,eng-ci-configs,comp-esp32,fw-reading,eng-docs,eng-systems,ros2-basics,ros2-ardupilot,per-camera,per-geometry,per-cv,per-yolo,per-edge-ml,per-visual-nav,nav-vtrn,per-mapping,per-landing,per-depth-avoid,per-tracking,per-vision-pipeline"></span></p>
@@ -75,20 +76,20 @@
     <h2 class="gc-title section-title" id="stages">Stages</h2>
     <nav class="route" aria-label="Stages">
       <ol class="route__legs">
-        <li><a class="route__leg" href="#stage-1"><span class="route__n">01</span><span class="route__name">Foundations</span><span class="route__meta gc-muted">14 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="f-physics,f-mechanics,f-aero-props,f-electricity-101,f-power,f-motors-esc,f-fc-sensors,f-frame-mech,f-safety,f-regulations,f-components-choice,f-starter-kit,tools-overview,eng-method-101" style="--gc-value: 0%"></span></a></li>
-        <li><a class="route__leg" href="#stage-2"><span class="route__n">02</span><span class="route__name">Simulator</span><span class="route__meta gc-muted">7 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="ap-intro,ops-case-studies,ap-sitl,ap-missions,ap-lua,diag-troubleshooting,diag-logs" style="--gc-value: 0%"></span></a></li>
-        <li><a class="route__leg" href="#stage-3"><span class="route__n">03</span><span class="route__name">Setup from scratch</span><span class="route__meta gc-muted">8 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="ap-quick-firmware,ap-quick-calib,ap-quick-prearm,ap-setup-scratch,ap-osd-video,ap-outputs,ap-sensors,ap-notify" style="--gc-value: 0%"></span></a></li>
-        <li><a class="route__leg" href="#stage-4"><span class="route__n">04</span><span class="route__name">Math</span><span class="route__meta gc-muted">3 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="math-linalg-rot,math-ode-dyn,math-prob-est" style="--gc-value: 0%"></span></a></li>
-        <li><a class="route__leg" href="#stage-5"><span class="route__n">05</span><span class="route__name">Sensors and state estimation</span><span class="route__meta gc-muted">10 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="est-sensors,est-attitude,est-kalman,est-gnss,ap-ekf,est-alt-sources,nav-resilience,nav-rtk,nav-indoor,nav-terrain" style="--gc-value: 0%"></span></a></li>
-        <li><a class="route__leg" href="#stage-6"><span class="route__n">06</span><span class="route__name">Logs, tuning, fault tolerance</span><span class="route__meta gc-muted">7 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="data-python,ctl-signals,ap-logs,ap-tuning,ap-aux-tune,ap-payload,ap-safety-fs" style="--gc-value: 0%"></span></a></li>
-        <li><a class="route__leg" href="#stage-7"><span class="route__n">07</span><span class="route__name">Platforms</span><span class="route__meta gc-muted">13 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="aero-wing,aero-stability,ap-heavy,ap-setup-plane,ap-quadplane,el-power-design,el-redundancy,el-battery-packs,des-sizing,des-thrust-stand,el-emi,el-peripherals,rf-link-budget" style="--gc-value: 0%"></span></a></li>
-        <li><a class="route__leg" href="#stage-8"><span class="route__n">08</span><span class="route__name">Your own code on board</span><span class="route__meta gc-muted">20 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="comp-intro,comp-mavlink,mav-protocol,mav-services,mav-routing,mav-component,mav-sdk,emb-basics,emb-protocols,comp-raspberry,comp-resilient-linux,comp-field-updates,comp-own-distro,comp-jetson-nano,ap-companion,eng-ci-configs,comp-esp32,fw-reading,eng-docs,eng-systems" style="--gc-value: 0%"></span></a></li>
-        <li><a class="route__leg" href="#stage-9"><span class="route__n">09</span><span class="route__name">ROS 2 (recommended)</span><span class="route__meta gc-muted">2 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="ros2-basics,ros2-ardupilot" style="--gc-value: 0%"></span></a></li>
-        <li><a class="route__leg" href="#stage-10"><span class="route__n">10</span><span class="route__name">Perception</span><span class="route__meta gc-muted">12 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="per-camera,per-geometry,per-cv,per-yolo,per-edge-ml,per-visual-nav,nav-vtrn,per-mapping,per-landing,per-depth-avoid,per-tracking,per-vision-pipeline" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-1"><span class="route__n" data-code="STG">01</span><span class="route__name">Foundations</span><span class="route__meta gc-muted">14 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="f-physics,f-mechanics,f-aero-props,f-electricity-101,f-power,f-motors-esc,f-fc-sensors,f-frame-mech,f-safety,f-regulations,f-components-choice,f-starter-kit,tools-overview,eng-method-101" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-2"><span class="route__n" data-code="STG">02</span><span class="route__name">Simulator</span><span class="route__meta gc-muted">7 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="ap-intro,ops-case-studies,ap-sitl,ap-missions,ap-lua,diag-troubleshooting,diag-logs" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-3"><span class="route__n" data-code="STG">03</span><span class="route__name">Setup from scratch</span><span class="route__meta gc-muted">8 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="ap-quick-firmware,ap-quick-calib,ap-quick-prearm,ap-setup-scratch,ap-osd-video,ap-outputs,ap-sensors,ap-notify" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-4"><span class="route__n" data-code="STG">04</span><span class="route__name">Math</span><span class="route__meta gc-muted">3 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="math-linalg-rot,math-ode-dyn,math-prob-est" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-5"><span class="route__n" data-code="STG">05</span><span class="route__name">Sensors and state estimation</span><span class="route__meta gc-muted">10 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="est-sensors,est-attitude,est-kalman,est-gnss,ap-ekf,est-alt-sources,nav-resilience,nav-rtk,nav-indoor,nav-terrain" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-6"><span class="route__n" data-code="STG">06</span><span class="route__name">Logs, tuning, fault tolerance</span><span class="route__meta gc-muted">7 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="data-python,ctl-signals,ap-logs,ap-tuning,ap-aux-tune,ap-payload,ap-safety-fs" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-7"><span class="route__n" data-code="STG">07</span><span class="route__name">Platforms</span><span class="route__meta gc-muted">13 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="aero-wing,aero-stability,ap-heavy,ap-setup-plane,ap-quadplane,el-power-design,el-redundancy,el-battery-packs,des-sizing,des-thrust-stand,el-emi,el-peripherals,rf-link-budget" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-8"><span class="route__n" data-code="STG">08</span><span class="route__name">Your own code on board</span><span class="route__meta gc-muted">20 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="comp-intro,comp-mavlink,mav-protocol,mav-services,mav-routing,mav-component,mav-sdk,emb-basics,emb-protocols,comp-raspberry,comp-resilient-linux,comp-field-updates,comp-own-distro,comp-jetson-nano,ap-companion,eng-ci-configs,comp-esp32,fw-reading,eng-docs,eng-systems" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-9"><span class="route__n" data-code="STG">09</span><span class="route__name">ROS 2 (recommended)</span><span class="route__meta gc-muted">2 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="ros2-basics,ros2-ardupilot" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-10"><span class="route__n" data-code="STG">10</span><span class="route__name">Perception</span><span class="route__meta gc-muted">12 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="per-camera,per-geometry,per-cv,per-yolo,per-edge-ml,per-visual-nav,nav-vtrn,per-mapping,per-landing,per-depth-avoid,per-tracking,per-vision-pipeline" style="--gc-value: 0%"></span></a></li>
       </ol>
     </nav>
       <section class="track gc-panel" id="stage-1">
-        <p class="gc-label gc-muted track__kicker"><span>Stage 1</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">STG-01</b> Stage 1</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">Foundations</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="f-physics" data-section="foundation">
@@ -164,7 +165,7 @@
         </ol>
       </section>
       <section class="track gc-panel" id="stage-2">
-        <p class="gc-label gc-muted track__kicker"><span>Stage 2</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">STG-02</b> Stage 2</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">Simulator</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="ap-intro" data-section="ardupilot">
@@ -205,7 +206,7 @@
         </ol>
       </section>
       <section class="track gc-panel" id="stage-3">
-        <p class="gc-label gc-muted track__kicker"><span>Stage 3</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">STG-03</b> Stage 3</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">Setup from scratch</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="ap-quick-firmware" data-section="ardupilot">
@@ -251,7 +252,7 @@
         </ol>
       </section>
       <section class="track gc-panel" id="stage-4">
-        <p class="gc-label gc-muted track__kicker"><span>Stage 4</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">STG-04</b> Stage 4</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">Math</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="math-linalg-rot" data-section="math">
@@ -272,7 +273,7 @@
         </ol>
       </section>
       <section class="track gc-panel" id="stage-5">
-        <p class="gc-label gc-muted track__kicker"><span>Stage 5</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">STG-05</b> Stage 5</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">Sensors and state estimation</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="est-sensors" data-section="estimation">
@@ -328,7 +329,7 @@
         </ol>
       </section>
       <section class="track gc-panel" id="stage-6">
-        <p class="gc-label gc-muted track__kicker"><span>Stage 6</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">STG-06</b> Stage 6</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">Logs, tuning, fault tolerance</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="data-python" data-section="tools">
@@ -369,7 +370,7 @@
         </ol>
       </section>
       <section class="track gc-panel" id="stage-7">
-        <p class="gc-label gc-muted track__kicker"><span>Stage 7</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">STG-07</b> Stage 7</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">Platforms</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="aero-wing" data-section="ardupilot">
@@ -440,7 +441,7 @@
         </ol>
       </section>
       <section class="track gc-panel" id="stage-8">
-        <p class="gc-label gc-muted track__kicker"><span>Stage 8</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">STG-08</b> Stage 8</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">Your own code on board</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="comp-intro" data-section="companion">
@@ -546,7 +547,7 @@
         </ol>
       </section>
       <section class="track gc-panel" id="stage-9">
-        <p class="gc-label gc-muted track__kicker"><span>Stage 9</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">STG-09</b> Stage 9</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">ROS 2 (recommended)</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="ros2-basics" data-section="ros2">
@@ -562,7 +563,7 @@
         </ol>
       </section>
       <section class="track gc-panel" id="stage-10">
-        <p class="gc-label gc-muted track__kicker"><span>Stage 10</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">STG-10</b> Stage 10</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">Perception</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="per-camera" data-section="companion">

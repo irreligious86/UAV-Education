@@ -85,8 +85,8 @@ async function waitURL(page, want, opts) {
 
   // the colour theme chosen in the gear panel goes to the account too
   await a.click(".site-settings > summary");
-  await a.selectOption('[data-setting="theme"]', "github-light");
-  await a.waitForFunction(() => { const d = JSON.parse(localStorage.getItem("fake-supabase-db")); return JSON.stringify(d).includes("github-light"); }, null, { timeout: 10000 });
+  await a.selectOption('[data-setting="theme"]', "daylight");
+  await a.waitForFunction(() => { const d = JSON.parse(localStorage.getItem("fake-supabase-db")); return JSON.stringify(d).includes("daylight"); }, null, { timeout: 10000 });
 
   // "another device": a fresh browser without a stored choice, same backend data
   const db = await a.evaluate(() => localStorage.getItem("fake-supabase-db"));
@@ -100,7 +100,7 @@ async function waitURL(page, want, opts) {
   await Promise.all([waitURL(b, new RegExp(`/${tree(target)}pages/account\\.html`)), b.click('[data-form="login"] gc-button[type=submit]')]);
   await b.goto(`${BASE}/m/f-power.html`);
   await waitURL(b, new RegExp(`/${tree(target)}m/f-power\\.html`));
-  assert.strictEqual(await b.getAttribute("html", "data-theme"), "github-light", "the account's colour theme follows to the new device");
+  assert.strictEqual(await b.getAttribute("html", "data-theme"), "daylight", "the account's colour theme follows to the new device");
   ok("on a new device the account's language and colour theme are applied right after login and stick");
 
   // a language picked in the header before the profile has loaded must win, not bounce back (Alex, 2026-12-04):

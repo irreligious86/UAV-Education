@@ -116,13 +116,17 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     return { items: items, last: items.length ? items[0].id : undefined };
   }
 
+  // theme ids retired on 2026-12-22 and the mode each one became (scripts/build_site.py THEME_ALIASES, kept equal
+  // by tests/py/test_themes.py): an account that still stores an old id gets the new theme, not the default
+  var THEME_ALIAS = { "dracula": "neural", "catppuccin-mocha": "neural", "nord": "cryo", "one-dark": "cryo", "tokyo-night": "blue-horizon", "github-dark": "blue-horizon", "solarized-dark": "pcb", "github-light": "daylight" };
+
   // settings as the server stores them: known keys only, right types
   function cleanSettings(s) {
     var o = {};
     s = isRow(s) ? s : {};
     ["readyOnly", "resumeOnOpen", "notesPanel"].forEach(function (k) { if (typeof s[k] === "boolean") o[k] = s[k]; });
     if (typeof s.firmwarePath === "string" && /^[a-z0-9-]{0,64}$/.test(s.firmwarePath)) o.firmwarePath = s.firmwarePath;
-    if (typeof s.theme === "string" && /^[a-z0-9-]{1,32}$/.test(s.theme)) o.theme = s.theme;
+    if (typeof s.theme === "string" && /^[a-z0-9-]{1,32}$/.test(s.theme)) o.theme = THEME_ALIAS[s.theme] || s.theme;
     return o;
   }
 

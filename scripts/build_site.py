@@ -195,19 +195,32 @@ LANG_REDIRECT = ("<script>/* go to the visitor's chosen language before anything
 
 # Colour themes (assets/site.css, [data-theme=...]). The first is the default. Adding one: an entry here,
 # a block in site.css, the id in supabase user_settings (pattern, no migration needed) and its label in i18n.
+# The names are the operating modes of the onboard console (identity "onboard console", site.css), not the
+# names of editor colour schemes: the palettes are the site's own.
 THEMES = (
-    ("dark", "Ground Control — зелёная, по умолчанию", "#0b0f0c"),
-    ("blue-horizon", "Blue Horizon — сине-голубая", "#070d16"),
+    ("dark", "Штатный — зелёный, по умолчанию", "#0b0f0c"),
+    ("blue-horizon", "Высотный — сине-голубой", "#070d16"),
+    ("pcb", "Плата — паяльная маска и медь", "#07140f"),
+    ("amber-crt", "Янтарный терминал", "#0d0a05"),
+    ("neural", "Нейроядро — фиолетовый", "#0d0a17"),
+    ("cryo", "Криорежим — холодная сталь", "#0e1318"),
+    ("night-ops", "Ночной вылет — красная подсветка", "#0c0707"),
+    ("daylight", "Дневной — светлый чертёж", "#ffffff"),
     ("contrast", "Высокий контраст", "#000000"),
-    ("dracula", "Dracula", "#21222c"),
-    ("nord", "Nord", "#2e3440"),
-    ("tokyo-night", "Tokyo Night", "#16161e"),
-    ("catppuccin-mocha", "Catppuccin Mocha", "#181825"),
-    ("one-dark", "One Dark", "#21252b"),
-    ("solarized-dark", "Solarized Dark", "#002b36"),
-    ("github-dark", "GitHub Dark", "#0d1117"),
-    ("github-light", "GitHub Light — светлая", "#ffffff"),
 )
+# Theme ids the site used to offer (palettes of editor colour schemes, retired 2026-12-22) and the mode each one
+# becomes, so a stored choice keeps working. The same table is in assets/user-data.js (THEME_ALIAS) for settings
+# that arrive from the account; tests/py/test_themes.py keeps the two equal.
+THEME_ALIASES = {
+    "dracula": "neural",
+    "catppuccin-mocha": "neural",
+    "nord": "cryo",
+    "one-dark": "cryo",
+    "tokyo-night": "blue-horizon",
+    "github-dark": "blue-horizon",
+    "solarized-dark": "pcb",
+    "github-light": "daylight",
+}
 # The GitHub Pages copy forwards every visitor to the server, same page, and carries this browser's study data
 # (progress, notes, bookmarks, settings, history, language) along once, in the URL fragment; the server side
 # takes it in only where it has nothing yet. Runs before anything paints.
@@ -235,8 +248,10 @@ AUTH_BOOT = ("<script>/* guest or signed in, before first paint (assets/account.
              "(function(){try{var u=false;for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i))){u=true;break}}"
              "document.documentElement.setAttribute('data-auth',u?'user':'guest')}catch(e){}})();</script>")
 THEME_BOOT = ("<script>/* colour theme before first paint (account settings, assets/account-page.js) */"
-              "(function(){try{var t=(JSON.parse(localStorage.getItem('uav-student:settings')||'{}')||{}).theme,"
-              "ok=" + json.dumps({t[0]: t[2] for t in THEMES}, separators=(",", ":")) + ";"
+              "(function(){try{var s=JSON.parse(localStorage.getItem('uav-student:settings')||'{}')||{},t=s.theme,"
+              "ok=" + json.dumps({t[0]: t[2] for t in THEMES}, separators=(",", ":")) + ","
+              "was=" + json.dumps(THEME_ALIASES, separators=(",", ":")) + ";"
+              "if(t&&was[t]){t=s.theme=was[t];localStorage.setItem('uav-student:settings',JSON.stringify(s))}"
               "if(t&&ok[t]){document.documentElement.setAttribute('data-theme',t);"
               "var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',ok[t])}}catch(e){}})();</script>")
 
@@ -466,11 +481,19 @@ def module_row(m: dict, n: int, base: str, path_id: str | None = None, shared: b
           </li>"""
 
 
-def route_chart(legs: list[tuple[str, str, str, str, list[str]]], label: str) -> str:
+def boot_log(*lines: str) -> str:
+    """The console's start-up lines in the title block of a hub page. Decoration in the console's own language
+    (English, like the sheet code above it) and hidden from screen readers: every figure is also in the tags below."""
+    return ('<ul class="boot-log" aria-hidden="true">' + "".join(f"<li>{esc(x)}</li>" for x in lines)
+            + "<li>awaiting pilot input</li></ul>")
+
+
+def route_chart(legs: list[tuple[str, str, str, str, list[str]]], label: str, code: str) -> str:
     """The chart of a hub page: one cell per leg (track or path stage) with its number, name, a line of facts and the
-    reader's progress, linked to the leg's section. legs: (anchor, number, name, facts, published module ids)."""
+    reader's progress, linked to the leg's section. legs: (anchor, number, name, facts, published module ids).
+    code: the console's short name for a leg (MSN for a track, STG for a path stage), shown over the number."""
     cells = "\n".join(
-        f'        <li><a class="route__leg" href="#{esc(anchor)}"><span class="route__n">{esc(n)}</span><span class="route__name">{esc(name)}</span>'
+        f'        <li><a class="route__leg" href="#{esc(anchor)}"><span class="route__n" data-code="{code}">{esc(n)}</span><span class="route__name">{esc(name)}</span>'
         f'<span class="route__meta gc-muted">{esc(facts)}</span>'
         f'<span class="gc-progress" aria-hidden="true" data-progress-of="{esc(",".join(ids))}" style="--gc-value: 0%"></span></a></li>'
         for anchor, n, name, facts, ids in legs)
@@ -489,7 +512,8 @@ def render_group(g: dict, model: dict, base: str) -> str:
     mods = [model["modules"][i] for i in g["moduleIds"]]
     published_ids = [m["id"] for m in mods if m["status"] == "published"]
     total_h = sum(float(m.get("hours") or 0) for m in mods)
-    kicker = (
+    code = f'<b class="track__code" aria-hidden="true">{"MSN-%02d" % g["index"] if g["kind"] == "track" else "OPT"}</b> '
+    kicker = code + (
         _("Трек {n}", n=g["index"]) + f' · {esc(g.get("level", ""))} · {esc(g.get("audience", ""))}'
         if g["kind"] == "track"
         else _("Электив")
@@ -575,7 +599,7 @@ def render_path(p: dict, model: dict) -> str:
             rows.append(module_row(m, n, base, path_id=p["id"], shared=mid in shared))
         legs.append((f"stage-{k}", f"{k:02d}", st["title"], _("{n} шагов", n=len(rows)), published_ids(st["modules"], model)))
         stages.append(f"""      <section class="track gc-panel" id="stage-{k}">
-        <p class="gc-label gc-muted track__kicker"><span>{_("Этап")} {k}</span> <a class="track__up" href="#stages">↑ {_("к карте")}</a></p>
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">STG-{k:02d}</b> {_("Этап")} {k}</span> <a class="track__up" href="#stages">↑ {_("к карте")}</a></p>
         <h2 class="gc-title">{esc(st['title'])}</h2>
         <ol class="track__modules">
 {chr(10).join(rows)}
@@ -593,6 +617,7 @@ def render_path(p: dict, model: dict) -> str:
     <section class="home-hero">
       <p class="gc-label gc-muted sheet-code">UAV-EDU // ROUTE {esc(p['id']).upper()}</p>
       <h1 class="gc-display">{esc(p['title'])}</h1>
+      {boot_log(f"route {p['id']} loaded", f"stages: {len(p['stages'])} / steps: {path_step_count(p)} / online: {len(pub)}")}
       <p class="home-hero__lead">{esc(p['goal'])}</p>
       <div class="home-hero__stats"><span class="gc-tag" data-path-total="{path_step_count(p)}">{_("{n} шагов", n=path_step_count(p))}</span><span class="gc-tag" data-state="ok">{_("написано {n}", n=len(pub))}</span><span class="gc-tag" data-state="caution">{_("в работе {n}", n=len(mods) - len(pub))}</span></div>
       <p class="gc-label gc-muted progress-ui">{_("Твой прогресс")} <span data-progress-label="{esc(','.join(pub))}"></span></p>
@@ -602,7 +627,7 @@ def render_path(p: dict, model: dict) -> str:
       <p class="gc-muted home-hero__note">{_("Иди по порядку: каждый шаг опирается на предыдущие. Модули с тегом «общий» входят и в другие пути — пройденный один раз, такой модуль засчитан везде. Открывай уроки отсюда: тогда кнопки «назад/дальше» ведут по шагам именно этого пути.")}</p>
     </section>
     <h2 class="gc-title section-title" id="stages">{_("Этапы")}</h2>
-{route_chart(legs, _("Этапы"))}
+{route_chart(legs, _("Этапы"), "STG")}
 {chr(10).join(stages)}
     {caps_html}"""
     return layout(title=_("Путь {t}", t=p['title']), base=base, body=body, active="course", description=p["goal"])
@@ -621,8 +646,9 @@ def render_home(model: dict) -> str:
     backlog = ", ".join(model["curriculum"].get("backlogTopics", []))
     body = f"""    <a class="gc-card resume-card" data-resume hidden></a>
     <section class="home-hero">
-      <p class="gc-label gc-muted sheet-code">UAV-EDU // COURSE CHART</p>
+      <p class="gc-label gc-muted sheet-code">UAV-EDU // MISSION CONTROL</p>
       <h1 class="gc-display">{_("Инженерный курс по БПЛА")}</h1>
+      {boot_log(f"course core online: {core_written} / {len(core)} modules", f"missions: {len(tracks)} / firmware routes: {len(model['paths'])}")}
       <p class="home-hero__lead">{_("От «почему он летает» до настройки по логам, автономных миссий и своего кода на борту.")}
       {_('Выбери прошивку и иди по шагам от простого к сложному — или пройди инженерный путь по трекам. Нужна конкретная тема — <a href="pages/search.html">поиск</a> или <a href="ref/index.html">справочник</a>.')}</p>
       <div class="home-hero__stats">
@@ -658,7 +684,7 @@ def render_home(model: dict) -> str:
     </section>
 
     <h2 class="gc-title section-title" id="tracks">{_("По навыкам: треки")}</h2>
-{route_chart(legs, _("Треки"))}
+{route_chart(legs, _("Треки"), "MSN")}
 
 {chr(10).join(render_group(g, model, base) for g in tracks)}
 
