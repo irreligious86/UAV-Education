@@ -33,3 +33,14 @@ def test_every_theme_has_a_css_block_and_no_retired_id_is_styled():
     css = (ROOT / "assets/site.css").read_text(encoding="utf-8")
     styled = set(re.findall(r':root\[data-theme="([a-z0-9-]+)"\]', css))
     assert styled == {t[0] for t in build_site.THEMES} - {"dark"}
+
+
+def test_every_skin_has_a_palette_and_the_boot_script_knows_it():
+    css = (ROOT / "assets/site.css").read_text(encoding="utf-8")
+    ids = [s[0] for s in build_site.SKINS]
+    assert ids[0] == "console"   # the default needs no attribute and no CSS block
+    for sid in ids[1:]:
+        assert f':root[data-skin="{sid}"] {{' in css, sid
+        assert f"k==='{sid}'" in build_site.SKIN_BOOT, sid
+    for name in ("samsung", "one ui", "oneui"):   # an own name, no borrowed brand
+        assert all(name not in label.lower() for _sid, label in build_site.SKINS)

@@ -1366,5 +1366,9 @@
  "Содержание урока": "Lesson contents",
  "к карте": "to the chart",
  "Другие прошивки": "Other firmwares",
- "Про другую прошивку": "About another firmware"
+ "Про другую прошивку": "About another firmware",
+ "Стиль интерфейса": "Interface style",
+ "Бортовая консоль, по умолчанию": "Onboard console, default",
+ "Мягкий — светлый": "Soft, light",
+ "Мягкий — тёмный": "Soft, dark"
 }
