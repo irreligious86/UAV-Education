@@ -239,9 +239,11 @@ def render_diagram(name: str, caption: str) -> str:
     svg = diagram_svg(name)
     if svg is None:
         return ""
-    return (f'<figure class="diagram" data-diagram="{name}"><div class="diagram__svg">{svg}</div>'
-            f'<figcaption class="gc-muted">{format_inline(caption)}</figcaption>'
-            f'<div class="diagram__hint">{html.escape(i18n._("Схему можно прокрутить по горизонтали"))}</div></figure>')
+    # the hint comes before the picture, so that on a phone it is read before the cut edge (Alex, 22 Dec)
+    return (f'<figure class="diagram" data-diagram="{name}">'
+            f'<div class="diagram__hint"><span aria-hidden="true">⇆ </span>{html.escape(i18n._("Схему можно прокрутить по горизонтали"))}</div>'
+            f'<div class="diagram__svg">{svg}</div>'
+            f'<figcaption class="gc-muted">{format_inline(caption)}</figcaption></figure>')
 
 
 # Lesson cards: a line "{{lesson:id|Why to read it}}" becomes a highlighted link card to another module

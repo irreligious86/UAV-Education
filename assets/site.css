@@ -376,10 +376,15 @@ body.ready-only .track-module--planned, body.ready-only .gc-card[data-state="pen
 .widget__metrics code { font-size: 12px; overflow-wrap: anywhere; }
 
 /* Diagrams (assets/diagrams/*.svg, inlined by content_pipeline) */
-.diagram { margin: var(--gc-space-6) 0; padding: var(--gc-space-4); border: 1px solid var(--gc-line); border-radius: var(--gc-radius-md); background: var(--gc-surface-100); min-width: 0; max-width: 100%; overflow-x: auto; }
-.diagram__svg { color: var(--gc-ink); }
+.diagram { margin: var(--gc-space-6) 0; padding: var(--gc-space-4); border: 1px solid var(--gc-line); border-radius: var(--gc-radius-md); background: var(--gc-surface-100); min-width: 0; max-width: 100%; }
+/* the picture scrolls on its own, caption and hint stay put; the edge shadows show there is more to the side */
+.diagram__svg { color: var(--gc-ink); overflow-x: auto; overscroll-behavior-x: contain;
+  background: linear-gradient(to right, var(--gc-surface-100) 30%, transparent) left / 24px 100% no-repeat local,
+              linear-gradient(to left, var(--gc-surface-100) 30%, transparent) right / 24px 100% no-repeat local,
+              radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--gc-ink) 28%, transparent), transparent) left / 12px 100% no-repeat scroll,
+              radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--gc-ink) 28%, transparent), transparent) right / 12px 100% no-repeat scroll; }
 .diagram__svg svg { display: block; width: 100%; height: auto; min-width: 600px; }
-.diagram__hint { display: none; margin-top: var(--gc-space-2); font-size: 12px; color: var(--gc-ink-muted); }
+.diagram__hint { display: none; margin-bottom: var(--gc-space-2); font-size: 12px; color: var(--gc-ink-muted); }
 .diagram figcaption { margin-top: var(--gc-space-3); font-size: 13px; line-height: 18px; }
 @media (max-width: 719px) { .diagram__hint { display: block; } }
 @media (min-width: 720px) { .diagram__svg svg { min-width: 0; } }
@@ -753,18 +758,28 @@ a.gc-card:hover strong { color: color-mix(in srgb, var(--glow) 70%, var(--gc-ink
   --gc-signal-red: #f08a8a;
   --gc-danger: #f07a7d;
 }
-:root[data-theme="night-ops"] {   /* a night sortie: red cockpit light that spares dark-adapted eyes */
-  --gc-surface-000: #0c0707;
-  --gc-surface-100: #150d0c;
-  --gc-surface-200: #1f1412;
-  --gc-line: #40231f;
-  --gc-ink: #f3dcd4;
-  --gc-ink-muted: #b89288;
-  --gc-accent-hud: #ff8a3d;
-  --gc-signal-cyan: #7fc7b8;
-  --gc-signal-amber: #ffc24a;
-  --gc-signal-red: #ff5470;
+:root[data-theme="night-ops"] {   /* a night sortie: red-only light that keeps dark-adapted eyes (Alex, 22 Dec) */
+  /* Everything is a shade of red on near-black: no white, blue or beige. Importance is told by brightness and
+     weight, not by hue. Text contrast on every surface: ink 6.4:1 or more, muted 4.6:1 or more. */
+  --gc-surface-000: #080000;
+  --gc-surface-100: #100202;
+  --gc-surface-200: #1a0505;
+  --gc-line: #4d1010;
+  --gc-ink: #ff5a4a;
+  --gc-ink-muted: #d9473a;
+  --gc-accent-hud: #ff3324;
+  --gc-signal-cyan: #ff8070;
+  --gc-signal-amber: #ff8a7a;
+  --gc-signal-red: #ff2d1f;
+  --uav-sec-foundation: #ff5a4a; --uav-sec-betaflight: #ff5a4a; --uav-sec-inav: #ff5a4a; --uav-sec-ardupilot: #ff5a4a;
+  --uav-sec-px4: #ff5a4a; --uav-sec-companion: #ff5a4a; --uav-sec-link: #ff5a4a; --uav-sec-tools: #ff5a4a;
+  --uav-sec-electronics: #ff5a4a; --uav-sec-estimation: #ff5a4a; --uav-sec-math: #ff5a4a; --uav-sec-ros2: #ff5a4a;
+  --uav-sec-design: #ff5a4a;
 }
+:root[data-theme="night-ops"] .gc-root a { text-decoration-thickness: 2px; }   /* links differ from text by weight */
+:root[data-theme="night-ops"] .gc-tag[data-state="caution"] { border-width: 2px; }
+:root[data-theme="night-ops"] .gc-tag[data-state="critical"] { font-weight: 700; border-width: 2px; }
+:root[data-theme="night-ops"] img { filter: grayscale(1) sepia(1) saturate(6) hue-rotate(-50deg) brightness(.7); }   /* photos lose their colour too */
 
 /* ---------------------------------------------------------------- light mode (plan queue P7)
    Daylight: a light blueprint, blue ink on cool paper. Section hues are the dark-mode hues darkened just enough.
