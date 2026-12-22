@@ -1245,7 +1245,9 @@ a.lesson-bar__btn[href]:hover, button.lesson-bar__btn:hover, .lesson-bar__btn[ar
 .gc-root .lesson-toc a[aria-current] { color: var(--gc-ink); border-left-color: var(--sec, var(--gc-accent-hud)); }
 @media (min-width: 1240px) {
   body.has-lessonbar .gc-container { max-width: 1140px; }
-  body.has-lessonbar .site-main, body.has-lessonbar .site-footer { padding-left: calc(var(--gc-space-4) + 260px); }
+  /* border-box: the 260px rail sits inside the 1140px column, so the text starts right of the rail at any width
+     (content-box centred the padded box and slid the text under the rail on wide screens, Alex 22 Dec) */
+  body.has-lessonbar .site-main, body.has-lessonbar .site-footer { box-sizing: border-box; padding-left: calc(var(--gc-space-4) + 260px); }
   .lesson-bar__toc { display: none; }
   .lesson-toc, .lesson-toc.is-open { display: block; left: max(var(--gc-space-4), calc(50% - 570px + var(--gc-space-4))); right: auto; top: calc(100% + var(--gc-space-6)); width: 228px; max-height: calc(100vh - 120px); padding: 0; background: none; border-bottom: 0; }
 }
@@ -1397,7 +1399,7 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
 :root[data-theme|="soft"] :is(.page-wide .gc-display, .site-brand, .site-header .gc-nav a, .path-card > strong, .acc-subnav__title) {
   font-family: var(--gc-font-sans); text-transform: none; letter-spacing: normal; }
 :root[data-theme|="soft"] .gc-display { font-weight: 700; font-size: clamp(30px, 8vw, 52px); line-height: 1.08; letter-spacing: -.01em; }
-:root[data-theme|="soft"] .site-main > :first-child, :root[data-theme|="soft"] .home-hero { margin-top: clamp(16px, 7vh, 64px); }
+:root[data-theme|="soft"] body:not(.page-lesson) .site-main > :first-child, :root[data-theme|="soft"] .home-hero { margin-top: clamp(16px, 7vh, 64px); }   /* a lesson starts under its bar */
 :root[data-theme|="soft"] .module-title { font-size: clamp(28px, 6.5vw, 42px); line-height: 1.12; font-weight: 700; }
 
 /* the console's decorations stay with the console */
