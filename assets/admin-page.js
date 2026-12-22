@@ -347,6 +347,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
         A.deleteCohort(d.getAttribute("data-cohort-del")).then(function () { return load(T("Группа удалена.")); }).catch(fail);
       });
       if (s.isSuperadmin) {
+        $("[data-adm-super-panel]").hidden = false;   // "only ready modules" (assets/app.js initReadyFilter): the superadmin's alone
         $("[data-adm-invites-panel]").hidden = false;
         var form = $("[data-adm-invite-form]");
         form.noValidate = true;                               // the page says what is wrong itself (§15)

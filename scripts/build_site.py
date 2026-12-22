@@ -292,7 +292,6 @@ def lang_switch(base: str = "") -> str:
         <div class="site-settings__panel">
           <label class="site-settings__row"><span class="gc-label gc-muted">{_("Оформление")}</span><select data-setting="theme">{themes}</select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">{_("Мой путь по прошивке")}</span><select data-setting="firmwarePath">{paths}</select></label>
-          <label class="acc-check"><input type="checkbox" data-ready-only> {_("Показывать только готовые модули")}</label>
           <label class="acc-check"><input type="checkbox" data-lesson-tips checked> {_("Показывать подсказки к ссылкам на уроки")}</label>
           <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> {_("Открывать курс сразу на уроке, где я остановился")}</label>
           <label class="acc-check user-only"><input type="checkbox" data-setting="notesPanel"> {_("Открывать панель конспекта на странице урока")}</label>
@@ -534,12 +533,11 @@ def render_group(g: dict, model: dict, base: str) -> str:
     goal = f'\n        <p class="track__goal">{esc(g["goal"])}</p>' if g.get("goal") else ""
     qual_link = (f'\n        <p class="track__control"><a href="{base}pages/qualification.html?dir=engineer">{_("Практическая квалификация")}</a> <span class="gc-muted">{_("— приёмка итоговых проектов: обязательные пункты, рубрика, защита")}</span></p>'
                  if g["id"] == "engineer" else "")
-    written = sum(1 for m in mods if m["status"] == "published")
     return f"""      <section class="track gc-panel" id="track-{esc(g['id'])}" aria-labelledby="track-{esc(g['id'])}-title">
         <p class="gc-label gc-muted track__kicker"><span>{kicker}</span> <a class="track__up" href="#tracks">↑ {_("к карте")}</a></p>
         <h2 class="gc-title" id="track-{esc(g['id'])}-title">{esc(g['title'])}</h2>{goal}
         <div class="track__stats gc-muted">
-          <span>{_("{n} модулей", n=len(mods))} · {hours_text(total_h)} · {_("написано {n}", n=written)}</span>
+          <span>{_("{n} модулей", n=len(mods))} · {hours_text(total_h)}</span>
           <span data-progress-label="{esc(','.join(published_ids))}"></span>
         </div>
         <div class="gc-progress" role="progressbar" aria-label="{_("Пройдено в треке «{t}»", t=esc(g['title']))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(published_ids))}" style="--gc-value: 0%"></div>
@@ -569,7 +567,7 @@ def render_path_card(p: dict, model: dict, base: str) -> str:
           <strong>{esc(p['title'])}</strong>
           <div class="gc-muted">{esc(p['subtitle'])}</div>
           <div class="path-card__continue gc-muted" data-path-continue="{esc(p['id'])}" data-path-steps="{path_steps_attr(p, model)}" hidden></div>
-          <div class="gc-card__meta"><span class="gc-tag" data-path-total="{path_step_count(p)}">{_("{n} шагов", n=path_step_count(p))}</span><span class="gc-tag" data-state="ok">{_("написано {n}", n=len(pub))}</span><span class="gc-tag" data-progress-label="{esc(','.join(pub))}"></span></div>
+          <div class="gc-card__meta"><span class="gc-tag" data-path-total="{path_step_count(p)}">{_("{n} шагов", n=path_step_count(p))}</span><span class="gc-tag" data-progress-label="{esc(','.join(pub))}"></span></div>
           <div class="gc-progress" role="progressbar" aria-label="{_("Прогресс по пути {t}", t=esc(p['title']))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(pub))}" style="--gc-value: 0%"></div>
         </a>"""
 
@@ -620,10 +618,9 @@ def render_path(p: dict, model: dict) -> str:
       <p class="gc-label gc-muted sheet-code">UAV-EDU // ROUTE {esc(p['id']).upper()}</p>
       <h1 class="gc-display">{esc(p['title'])}</h1>
       <p class="home-hero__lead">{esc(p['goal'])}</p>
-      <div class="home-hero__stats"><span class="gc-tag" data-path-total="{path_step_count(p)}">{_("{n} шагов", n=path_step_count(p))}</span><span class="gc-tag" data-state="ok">{_("написано {n}", n=len(pub))}</span>{f'<span class="gc-tag" data-state="caution">{_("в работе {n}", n=len(mods) - len(pub))}</span>' if len(mods) > len(pub) else ""}</div>
+      <div class="home-hero__stats"><span class="gc-tag" data-path-total="{path_step_count(p)}">{_("{n} шагов", n=path_step_count(p))}</span></div>
       <p class="gc-label gc-muted progress-ui">{_("Твой прогресс")} <span data-progress-label="{esc(','.join(pub))}"></span></p>
       <div class="gc-progress" role="progressbar" aria-label="{_("Прогресс по пути")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(pub))}" style="--gc-value: 0%"></div>
-      <p class="ready-filter"><label class="gc-muted"><input type="checkbox" data-ready-only> {_("Показывать только готовые модули")}</label></p>
       <p class="path-continue"><a class="gc-card" data-path-continue="{esc(p['id'])}" data-path-steps="{path_steps_attr(p, model)}" hidden></a></p>
       <p class="gc-muted home-hero__note">{_("Иди по порядку: каждый шаг опирается на предыдущие. Модули с тегом «общий» входят и в другие пути — пройденный один раз, такой модуль засчитан везде. Открывай уроки отсюда: тогда кнопки «назад/дальше» ведут по шагам именно этого пути.")}</p>
     </section>
@@ -652,14 +649,11 @@ def render_home(model: dict) -> str:
       {_('Выбери прошивку и иди по шагам от простого к сложному — или пройди инженерный путь по трекам. Нужна конкретная тема — <a href="pages/search.html">поиск</a> или <a href="ref/index.html">справочник</a>.')}</p>
       <div class="home-hero__stats">
         <span class="gc-tag">{_("Модулей: {n} ({c} в ядре + {e} по выбору)", n=len(model["modules"]), c=len(core), e=len(model["modules"]) - len(core))}</span>
-        <span class="gc-tag" data-state="ok">{_("написано {n}", n=len(all_published))}</span>
-        {f'<span class="gc-tag" data-state="caution">{_("в работе {n}", n=len(model["modules"]) - len(all_published))}</span>' if len(model["modules"]) > len(all_published) else ""}
       </div>
       <p class="gc-label gc-muted progress-ui">{_("Твой прогресс")} <span data-progress-label="{esc(','.join(all_published))}"></span></p>
       <div class="gc-progress" role="progressbar" aria-label="{_("Твой прогресс по курсу")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(all_published))}" style="--gc-value: 0%"></div>
       <p class="gc-muted home-hero__note progress-ui">{_("Прогресс хранится в аккаунте")} · <a href="pages/progress.html">{_("подробная ведомость")}</a></p>
       <p class="gc-muted home-hero__note guest-only"><a href="pages/account.html">{_("Войди в кабинет")}</a>{_(", чтобы видеть свой прогресс, закладки и конспекты на любом устройстве.")}</p>
-      <p class="ready-filter"><label class="gc-muted"><input type="checkbox" data-ready-only> {_("Показывать только готовые модули")}</label></p>
       <button type="button" class="quick-open quick-open--wide" data-quick-open hidden><span aria-hidden="true">⌕</span> {_("Быстрый переход к уроку")}</button>
     </section>
 
@@ -1350,11 +1344,9 @@ def render_ref_index(model: dict) -> str:
     cards = []
     for s in model["stacks"]:
         mods = [model["modules"][i] for i in s["ids"] if i in model["modules"]]
-        done = sum(1 for m in mods if m["status"] == "published")
         cards.append(
             f'<a class="gc-card" href="{esc(s["key"])}.html"{sec_attr(s["key"])}><strong>{esc(s["title"])}</strong>'
-            f'<div class="gc-card__meta"><span class="gc-tag" data-state="ok">{_("написано {n}", n=done)}</span>'
-            f'<span class="gc-tag">{_("всего {n}", n=len(mods))}</span></div></a>'
+            f'<div class="gc-card__meta"><span class="gc-tag">{_("{n} модулей", n=len(mods))}</span></div></a>'
         )
     pages = "".join(f'<a class="gc-card" href="../pages/{k}.html"><strong>{esc(_(v))}</strong></a>' for k, v in PAGES.items())
     if model.get("projects"):
@@ -1915,6 +1907,11 @@ def render_admin(model: dict) -> str:
           <button type="submit" class="gc-tag">создать группу</button>
         </form>
         <ul class="progress-labs" data-adm-cohorts></ul>
+      </div>
+      <div class="gc-panel" data-adm-super-panel hidden>
+        <p class="gc-label gc-muted">Отображение курса</p>
+        <label class="acc-check"><input type="checkbox" data-ready-only> Показывать только готовые модули</label>
+        <p class="gc-muted">Прячет на курсе и на путях модули, которые ещё не написаны (тег «СКОРО»). Действует для твоего аккаунта; у студентов этой настройки нет.</p>
       </div>
       <div class="gc-panel" data-adm-invites-panel hidden>
         <p class="gc-label gc-muted">Добавить пользователя</p>

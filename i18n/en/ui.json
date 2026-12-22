@@ -705,7 +705,7 @@
  "Показать более старые": "Show older",
  "Показать пример кабинета": "Show a sample account",
  "Показать решение": "Show solution",
- "Показывать только готовые модули": "Show only ready modules",
+ "Показывать только готовые модули": "Show only finished modules",
  "Поле заполнено не так, как ждёт форма: проверь подсказку под ним.": "The field does not match what the form expects: check the hint under it.",
  "Понятно": "Got it",
  "Поперечное перекрытие": "Side overlap",
@@ -984,7 +984,6 @@
  "без раздела": "no section",
  "блоки, p": "blocks, p",
  "в работе": "in progress",
- "в работе {n}": "in progress {n}",
  "верхний упор": "high endpoint",
  "верхний упор, худший из 4 каналов": "high endpoint, worst of the 4 channels",
  "взаимная проверка": "peer review",
@@ -1001,7 +1000,6 @@
  "все разделы": "all sections",
  "все статусы": "all statuses",
  "все типы": "all types",
- "всего {n}": "total {n}",
  "выкл": "off",
  "высота, м": "altitude, m",
  "выход PID": "PID output",
@@ -1088,7 +1086,6 @@
  "на 30 % газа ниже rpm_filter_min_hz — RPM-фильтр не ловит": "below rpm_filter_min_hz at 30 % throttle — the RPM filter doesn't catch it",
  "название, например «Весна-2027»": "name, e.g. “Spring-2027”",
  "наибольшее расхождение со скриптом": "largest difference from the script",
- "написано {n}": "written {n}",
  "например: rpm_filter_min_hz, failsafe, инверсия": "e.g. rpm_filter_min_hz, failsafe, inversion",
  "не выбран": "not chosen",
  "не на сервере": "not on the server",
@@ -1386,5 +1383,7 @@
  "опубликован": "published",
  "Подсказка об уроке": "About this lesson",
  "Показывать подсказки к ссылкам на уроки": "Show hint cards on links to lessons",
- "Показать меню": "Show the menu"
+ "Показать меню": "Show the menu",
+ "Отображение курса": "Course display",
+ "Прячет на курсе и на путях модули, которые ещё не написаны (тег «СКОРО»). Действует для твоего аккаунта; у студентов этой настройки нет.": "Hides modules that are not written yet (the “SOON” tag) on the course and path pages. Applies to your account; students don't have this setting."
 }
