@@ -111,7 +111,7 @@ Thrust is roughly proportional to the square of the RPM, and the RPM to the thro
 > - **Expected result:** a SITL `diff all` in your repository; the arming and failsafe script log; the channel table; the voltage error at two points; Stage 2 failsafe recorded; a 60 s hover log and the hover throttle in the aircraft log
 > - **Pass criteria:** an arm with motors at 0.07, the `THROTTLE` block, `FAILSAFE`/`BOXFAILSAFE`, then `ARMSWITCH`; calibration 112, 230 mA, 351; a voltage error under 0.05 V per cell; mAh within 5 %; hover throttle 12–60 %; the full criteria are in the self-check at the end
 > - **Typical errors:** the `ANGLE` flag in SITL means the script is not feeding FDM; if failsafe does not disarm at once, `failsafe_switch_mode = STAGE2` is missing; if the aircraft flips at takeoff, the motor order or direction is wrong
-> - **Safety:** props off until item 13, the first power-up through a smoke stopper; ESC calibration only with all props off; the first hover over grass, people beyond 10 m, the pilot 5 m behind, at 1–1.5 m for 60 s; disarm on a roll or spin at liftoff; land on oscillation, throttle above 60 % or below 12 %, or a hot motor; GPS Rescue only after item 13, from a switch at 30–50 m
+> - **Safety:** props off until item 13, the first power-up through a smoke stopper; ESC calibration only with all props off; the first hover over grass, nobody within 15 m (30 m for 7″ and larger), the pilot 5 m behind, at 1–1.5 m for 60 s; disarm on a roll or spin at liftoff; land on oscillation, throttle above 60 % or below 12 %, or a hot motor; GPS Rescue only after item 13, from a switch at 30–50 m
 
 ### Step 1. Build SITL, connect Betaflight App, save the initial config
 Step 1 of 17. The commands and the output were captured on the 4.5-maintenance branch (commit 7dcc851). The branch moves, so clone the tag `-b 4.5.5`: it has the same `src/` code except for the version number, and SITL will call itself 4.5.5. For 2025.12 take `-b 2025.12.5`; the ELF size will be different. The build on gcc 13.3 took about a minute:
@@ -347,7 +347,7 @@ Props off until item 13. The first power-up after soldering goes through a smoke
 - the OSD shows 4.15–4.20 V per cell;
 - Blackbox is erased, the mode is ANGLE.
 
-The site: grass, 10 × 10 m clear, people no closer than 10 m, the pilot 5 m behind the aircraft. Fly the first time in line of sight, without goggles. Arm → raise the throttle smoothly to liftoff → hover at 1–1.5 m for 60 s → land → disarm. **Disarm immediately** if at liftoff the aircraft rolls or spins in place: that is the motor order or direction, not PID. Land and investigate if:
+The site: grass, 10 × 10 m clear, nobody within 15 m (30 m for 7″ and larger), the pilot 5 m behind the aircraft. Fly the first time in line of sight, without goggles. Arm → raise the throttle smoothly to liftoff → hover at 1–1.5 m for 60 s → land → disarm. **Disarm immediately** if at liftoff the aircraft rolls or spins in place: that is the motor order or direction, not PID. Land and investigate if:
 - oscillations can be heard or seen;
 - the hover throttle is above 60 % or below 12 %;
 - in ANGLE without stick input the aircraft drifts more than 1 m in 5 s in calm air (trim the accelerometer);
