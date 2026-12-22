@@ -106,12 +106,13 @@ const NO_THEMES = new Set(["curriculum/curriculum.html"]);
       const r = await page.evaluate(() => {
         const toc = document.querySelector(".lesson-toc").getBoundingClientRect();
         const title = document.querySelector(".module-title").getBoundingClientRect();
+        const article = document.querySelector("article.module").getBoundingClientRect();
         const bar = document.querySelector(".lesson-bar").getBoundingClientRect();
-        return { tocRight: toc.right, textLeft: title.left, gap: title.top - bar.bottom };
+        return { tocRight: toc.right, textLeft: title.left, gap: article.top - bar.bottom };
       });
       const where = `m/f-power.html @ ${width}px, theme ${theme}`;
       if (r.tocRight > r.textLeft - 8) problems.push(`${where}: contents rail (right ${r.tocRight}) runs into the text (left ${r.textLeft})`);
-      if (r.gap > 96) problems.push(`${where}: ${r.gap}px between the lesson bar and the title`);
+      if (r.gap > 48) problems.push(`${where}: ${r.gap}px between the lesson bar and the lesson`);
       await ctx.close();
       console.log(`ok ${++n} - lesson contents rail beside the text at ${width}px, theme ${theme}`);
     }
