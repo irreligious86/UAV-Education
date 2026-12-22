@@ -118,7 +118,7 @@
 <p>Підняти mavlink-router (або <code>--out</code> MAVProxy) так, щоб наземна станція, супервізор і логер отримували потік усіх трьох. Записати схему: sysid, порти, хто куди під&#x27;єднаний.</p>
 <h4 id="shag-3-supervizor" class="md-subheading">Крок 3. Супервізор</h4>
 <p>Скрипт стежить за парними дистанціями й під час конфлікту переводить у LOITER нижчий за пріоритетом апарат пари — той, у кого sysid більший (правило лабораторної: менший номер — вищий пріоритет; у коді це <code>b</code>, другий елемент відсортованої пари):</p>
-<pre class="cli-block"><code>import math, time
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 28 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>import math, time
 from pymavlink import mavutil
 
 m = mavutil.mavlink_connection(&quot;udpin:0.0.0.0:14560&quot;, source_system=250)
@@ -145,7 +145,7 @@ while True:
                 print(f&quot;конфликт {a}-{b}: {h:.1f} м / {v:.1f} м → LOITER для {b}&quot;)
                 m.mav.command_long_send(b, 1, mavutil.mavlink.MAV_CMD_DO_SET_MODE, 0,
                     mavutil.mavlink.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, LOITER, 0, 0, 0, 0, 0)
-                held.add(b)</code></pre>
+                held.add(b)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Влаштувати конфлікт: два апарати в GUIDED назустріч на одній висоті. Перевірити, що супервізор спрацьовує, і записати дистанцію в момент спрацювання та мінімальну дистанцію після нього. Лабораторна — лише в SITL: супервізор командує кожним апаратом, чия телеметрія доходить до порту 14560, тому його ніколи не запускають на машині чи маршрутизаторі, через який іде реальний апарат; перед запуском перевір у GCS, що видно лише три sysid екземплярів SITL.</p>
 <h4 id="shag-4-follow" class="md-subheading">Крок 4. FOLLOW</h4>
 <p>Апарат 3: <code>FOLL_ENABLE = 1</code> (перезавантаження параметрів), <code>FOLL_SYSID = 2</code>, <code>FOLL_OFS_X = -10</code>, <code>FOLL_OFS_Z = -5</code> (на 5 м вище), <code>FOLL_OFS_TYPE = 1</code>. Апарат 2 виконує місію, апарат 3 — у режимі FOLLOW. Записати відставання веденого за логом на прямих і поворотах. Потім вимкнути апарат 2 (або його лінк) і описати поведінку веденого. Лише SITL: на залізі ведений сам летить поруч з іншим апаратом, і втрачений ведучий або хибний знак зміщення зводять їх разом; реальний політ у FOLLOW до цього модуля не входить.</p>

@@ -100,9 +100,9 @@
 <p>Поворот — лінійне перетворення, що зберігає довжини й кути. Його матриця R (3×3) має такі властивості: Rᵀ R = I (стовпці ортонормовані), det R = +1. Множина таких матриць — група SO(3). Найкорисніше прочитання: <strong>стовпці R — це осі повернутого базису, записані у вихідному</strong>. Якщо R_nb переводить із body в NED (v_ned = R_nb · v_body), то перший стовпець R_nb — це те, куди дивиться ніс апарата в NED-координатах.</p>
 <p>Обернений поворот — транспонування: R⁻¹ = Rᵀ. Тому v_body = R_nbᵀ · v_ned, і жодних обернень матриць у коді орієнтації бути не повинно.</p>
 <p>Елементарні повороти навколо осей (кут φ, правило правої руки — додатний поворот проти годинникової стрілки, якщо дивитися з кінця осі):</p>
-<pre class="cli-block"><code>Rx(φ) = [[1, 0, 0], [0, cos φ, −sin φ], [0, sin φ, cos φ]]
+<div class="code-block"><pre class="cli-block"><code>Rx(φ) = [[1, 0, 0], [0, cos φ, −sin φ], [0, sin φ, cos φ]]
 Ry(θ) = [[cos θ, 0, sin θ], [0, 1, 0], [−sin θ, 0, cos θ]]
-Rz(ψ) = [[cos ψ, −sin ψ, 0], [sin ψ, cos ψ, 0], [0, 0, 1]]</code></pre>
+Rz(ψ) = [[cos ψ, −sin ψ, 0], [sin ψ, cos ψ, 0], [0, 0, 1]]</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="kompozitsiya-poryadok-vazhen" class="md-subheading">Композиція: порядок важливий</h4>
 <p>Повороти не комутують: Rx(90°)·Ry(90°) ≠ Ry(90°)·Rx(90°) — переконайся на кубику або в лабораторній. Правило читання добутку R = A·B·v: спочатку до вектора застосовується B, потім A. Аерокосмічна послідовність кутів Ейлера «yaw → pitch → roll» (ZYX) дає матрицю з body в NED:</p>
 <p>R_nb = Rz(ψ) · Ry(θ) · Rx(φ)</p>
@@ -130,7 +130,7 @@ Rz(ψ) = [[cos ψ, −sin ψ, 0], [sin ψ, cos ψ, 0], [0, 0, 1]]</code></pre>
 <ul><li><strong>Мета:</strong> написати власну бібліотеку поворотів (матриці, кути Ейлера, кватерніони), перевірити її автотестом і на ній показати гравітацію в осях борту, некомутативність поворотів та інтегрування гіроскопа</li><li><strong>Обладнання та ПЗ:</strong> Python 3 (<code>math</code> і списки або <code>numpy</code>), власний модуль <code>rot.py</code> і автотест із кроку 1</li><li><strong>Вихідні дані:</strong> немає; кути кроку 2 (roll = 20°, pitch = −10°, yaw = 135°) і ω(t) = (0, 0, 1 рад/с) для кроку 4 — у тексті</li><li><strong>Кроки:</strong> 1–4 — розрахунок: бібліотека <code>rot.py</code> з автотестом, гравітація в осях FRD, некомутативність на 90° і 1°, інтегрування гіроскопа з кроком 1 мс і 50 мс</li><li><strong>Очікуваний результат:</strong> <code>rot.py</code> з 14 функцій; показання акселерометра у FRD і пояснення, чому yaw не впливає; обидва результати поворотів та їх різниця для 1°; кватерніон через 2π с і норма |q| з нормуванням і без нього</li><li><strong>Критерії зарахування:</strong> автотест проходить тисячу разів на випадкових кутах; акселерометр ≈ (−1.70, −3.30, −9.08) м/с²; для 1° різниця близько 3·10⁻⁴; при 1 мс кватерніон приходить до (−1, 0, 0, 0); повністю — у «Самоперевірці» наприкінці</li><li><strong>Типові помилки:</strong> відповідь кроку 2 змінюється з yaw — застосовано R_nb замість R_nbᵀ; поворот «майже правильний, але дзеркальний» — переплутано порядок (w, x, y, z) і (x, y, z, w); |q| зростає — кватерніон не нормується</li><li><strong>Безпека:</strong> робота без заліза — ризиків немає</li></ul></div>
 <h4 id="shag-1-biblioteka-rot-py" class="md-subheading">Крок 1. Бібліотека <code>rot.py</code></h4>
 <p>Напиши без бібліотек (лише <code>math</code> і списки або <code>numpy</code>) 14 функцій: <code>dot</code>, <code>cross</code>, <code>norm</code>, <code>rot_x/rot_y/rot_z(angle)</code>, <code>euler_to_R(roll, pitch, yaw)</code>, <code>R_to_euler(R)</code>, <code>quat_mul(q1, q2)</code>, <code>quat_conj(q)</code>, <code>quat_to_R(q)</code>, <code>R_to_quat(R)</code>, <code>rotate_vec(q, v)</code>, <code>small_angle_update(q, omega, dt)</code>.</p>
-<pre class="cli-block"><code>import numpy as np
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 15 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>import numpy as np
 from scipy.spatial.transform import Rotation as Rot
 import rot
 
@@ -144,7 +144,7 @@ for _ in range(1000):
     assert np.allclose(np.abs(q), np.abs([q_ref[3], *q_ref[:3]]), atol=1e-9)        # sign-agnostic
     v = np.random.randn(3)
     assert np.allclose(rot.rotate_vec(q, v), R @ v, atol=1e-9)
-print(&quot;rot.py: all checks passed&quot;)</code></pre>
+print(&quot;rot.py: all checks passed&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Тест має проходити тисячу разів на випадкових кутах. Якщо провалюється лише <code>R_to_euler</code> при |θ| → 90°, — це не помилка, це gimbal lock, і тест його навмисно обходить.</p>
 <h4 id="shag-2-gravitatsiya-v-osyakh-borta" class="md-subheading">Крок 2. Гравітація в осях борту</h4>
 <p>Апарат із кутами roll = 20°, pitch = −10°, yaw = 135°. Знайди, що має показувати акселерометр (у м/с², осі FRD) у зависанні без прискорення. Відповідь перевір через <code>R_nbᵀ · (0, 0, −9.81)</code>: акселерометр вимірює питому силу (−g), тому в горизонті у FRD він показує (0, 0, −9.81). Зверни увагу, що yaw на результат не впливає, — поясни чому.</p>

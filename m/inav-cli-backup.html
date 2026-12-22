@@ -137,7 +137,7 @@
 <p>Железо и симулятор не нужны: всё решается по таблицам модуля. Фрагмент ниже — <strong>учебный пример, собран вручную</strong> по формату <code>printConfig()</code> и <code>settings.yaml</code> 8.0.1 (все имена настроек проверены скриптом по дереву 8.0.1 и лежат в своих разделах); это не вывод реального аппарата. Аппарат — VTOL «4+1» из <a class="lesson-ref" href="inav-mixer-vtol.html" data-lesson-ref="inav-mixer-vtol"><code>inav-mixer-vtol</code></a>: три control-профиля, два профиля миксера, активны профили 1/1/1.</p>
 <h4 id="shag-1-razmet-69-strok-dlya-9-1" class="md-subheading">Шаг 1. Разметь 69 строк для 9.1</h4>
 <p>В файле 91 строка: 69 командных и 22 комментария. Для каждой командной строки реши: вставить как есть, переименовать (во что), удалить или пересмотреть.</p>
-<pre class="cli-block"><code># version
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 91 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code># version
 # INAV/MATEKH743 8.0.1 &lt;дата и время сборки&gt; (&lt;ревизия git&gt;)
 # start the command batch
 batch start
@@ -227,9 +227,9 @@ control_profile 1
 mixer_profile 1
 battery_profile 1
 # save configuration
-save</code></pre>
+save</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Свою разметку сверь с конвертером. Его правила — три переименования из <code>8_to_9.json</code>, одно удаление и три настройки «пересмотреть» из таблицы переезда. Я запускал его на этом файле:</p>
-<pre class="cli-block"><code>#!/usr/bin/env python3
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 32 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>#!/usr/bin/env python3
 &quot;&quot;&quot;INAV diff all 8.0.x -&gt; 9.1: rename / drop / flag. Usage: convert_8_to_9.py old.txt &gt; new.txt&quot;&quot;&quot;
 import sys
 
@@ -260,15 +260,15 @@ print(&quot;\n&quot;.join(out))
 cmds = [l for l in out if l.strip() and not l.startswith(&quot;#&quot;)]
 print(&quot;\n&quot;.join(log), file=sys.stderr)
 print(f&quot;command lines out: {len(cmds)}, renamed: {sum(&#x27;RENAME&#x27; in l for l in log)}, &quot;
-      f&quot;dropped: {sum(&#x27;DROP&#x27; in l for l in log)}, review: {sum(&#x27;REVIEW&#x27; in l for l in log)}&quot;, file=sys.stderr)</code></pre>
+      f&quot;dropped: {sum(&#x27;DROP&#x27; in l for l in log)}, review: {sum(&#x27;REVIEW&#x27; in l for l in log)}&quot;, file=sys.stderr)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Вывод в stderr (номера — строки файла вместе с комментариями):</p>
-<pre class="cli-block"><code>18: DROP   set reboot_character = 114
+<div class="code-block"><pre class="cli-block"><code>18: DROP   set reboot_character = 114
 19: REVIEW set inav_w_z_baro_v = 0.200
 20: RENAME osd_pan_servo_pwm2centideg -&gt; osd_pan_servo_range_decadegrees
 42: RENAME mixer_pid_profile_linking -&gt; mixer_control_profile_linking
 59: RENAME mixer_pid_profile_linking -&gt; mixer_control_profile_linking
 82: RENAME controlrate_profile -&gt; use_control_profile
-command lines out: 68, renamed: 4, dropped: 1, review: 1</code></pre>
+command lines out: 68, renamed: 4, dropped: 1, review: 1</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Итог: 63 строки как есть, 4 переименовать, 1 удалить, 1 пересмотреть. Все имена итогового файла проверены тем же скриптом по <code>settings.yaml</code> 9.1.0. Конвертер не знает переезда 7 → 8 и не заменяет чтение вывода CLI: он правит только строки <code>set</code>.</p>
 <p>Допиши к разметке то, чего в файле нет. <code>set gps_ublox_use_galileo = ON</code> в 9.1 совпадает с умолчанием — строка безвредна, но лишняя. Строк <code>gps_ublox_nav_hz</code>, <code>gps_ublox_use_beidou</code>, <code>nav_fw_pos_z_ff</code> в файле нет: в 8.0.1 они стояли на умолчаниях 10, OFF и 10, а в 9.1 станут 8, ON и 30. Если прежнее поведение нужно — добавь строки сам.</p>
 <h4 id="shag-2-chto-poteryal-by-diff" class="md-subheading">Шаг 2. Что потерял бы <code>diff</code></h4>
@@ -280,8 +280,8 @@ command lines out: 68, renamed: 4, dropped: 1, review: 1</code></pre>
 <p>Затем найди три ошибки в такой процедуре: «(1) На 8.0.1 выполнил <code>diff</code>, сохранил вывод. (2) Прошил 9.1 без Full chip erase, чтобы настройки остались. (3) Вставил файл, увидел две строки <code>### ERROR: Invalid name</code>, набрал <code>save</code> дважды — со второго раза сохранилось. (4) Снял <code>diff all</code> и сохранил как новый бэкап».</p>
 <h4 id="shag-4-stroka-flagov" class="md-subheading">Шаг 4. Строка флагов</h4>
 <p>Ниже — строки, составленные по формату <code>cliStatus()</code> (не вывод аппарата). Назови каждую причину блокировки, биты, десятичную и шестнадцатеричную маску <code>armingFlags</code> и скажи, какие флаги уйдут сами, а какие требуют работы.</p>
-<pre class="cli-block"><code>Arming disabled flags: ANGLE NAV COMPASS ACC RX CLI
-  WAITING FOR GPS FIX</code></pre>
+<div class="code-block"><pre class="cli-block"><code>Arming disabled flags: ANGLE NAV COMPASS ACC RX CLI
+  WAITING FOR GPS FIX</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Переход на реальное железо</h4>
 <p>Пропы сняты на всё время. На своей плате: <code>version</code>, затем <code>diff all</code> → файл; посчитай блоки профилей (должно быть 3 + 2 + 3, на F411 — 3 + 1 + 3). Проверь бэкап делом: <code>defaults</code>, вставь файл, <code>save</code>, снова <code>diff all</code> — файлы должны совпасть построчно, кроме <code>stats_*</code>. При переезде на 9.1 прогони конвертер или миграцию Configurator, вставь, добейся вывода без <code>### ERROR</code>, сравни <code>diff all</code>, проверь выходы на вкладке Outputs и флаги в <code>status</code>. Перед первым полётом на восстановленном или перенесённом конфиге: направления рулей и моторов (пропы сняты) и проверка failsafe на столе. Критерий на железе: в <code>status</code> после выхода из CLI нет флагов, кроме ожидаемых на столе (<code>NAV</code> без фикса в помещении, <code>RX</code> при выключенном пульте).</p>
 <p>Самопроверка: лабораторная выполнена, когда:</p>

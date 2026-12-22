@@ -116,11 +116,11 @@
 <ul><li><strong>Goal:</strong> build a minimal Raspberry Pi 5 image with Buildroot from a pinned release, add a read-only root and Python as a saved configuration, boot it, and compare its size and boot time with Raspberry Pi OS; then build the same idea with Yocto or rpi-image-gen</li><li><strong>Equipment and software:</strong> a Linux PC (Debian or Ubuntu) with the Buildroot mandatory packages and tens of GB of free disk, a Raspberry Pi 5, a spare SD card, an HDMI screen or the Pi 5 debug UART for the console, a stopwatch; the Raspberry Pi OS card and boot times from <a class="lesson-ref" href="comp-resilient-linux.html" data-lesson-ref="comp-resilient-linux"><code>comp-resilient-linux</code></a></li><li><strong>Input data:</strong> none; the commands and the configuration fragment are in steps 1 to 4</li><li><strong>Steps:</strong> 1 build the stock Pi 5 image; 2 boot it and measure; 3 read-only root and Python as a saved defconfig; 4 the same with Yocto or rpi-image-gen; 5 compare and decide</li><li><strong>Expected result:</strong> <code>sdcard.img</code> from Buildroot 2026.11; a table with image size, root size, number of running processes and boot time for the Buildroot image and Raspberry Pi OS; <code>/proc/mounts</code> showing a read-only root; a saved defconfig in git; the second image built; a written choice for your companion</li><li><strong>Pass criteria:</strong> the stock image boots on the Pi 5 and its boot time is measured from power-on to the login prompt; the rebuilt image has Python and a root that <code>/proc/mounts</code> reports as <code>ro</code>; the defconfig rebuilds the same image from a clean checkout; the second tool&#x27;s image boots; the choice names its reason in terms of your vehicle</li><li><strong>Typical errors:</strong> building from Buildroot&#x27;s <code>master</code> instead of a release; changing the toolchain and running only <code>make</code>; editing <code>output/target</code> by hand; mixing Yocto layers from different release series; accepting a license flag without reading it; writing the image to the wrong device with <code>dd</code></li><li><strong>Safety:</strong> no props, no FC power needed in this lab; check the SD card&#x27;s device name twice with <code>lsblk</code> before writing an image, because <code>dd</code> or <code>bmaptool</code> overwrites whatever it is given; keep the flight card aside and use a spare one</li></ul></div>
 <h4 id="shag-1-stokovyy-obraz-pi-5" class="md-subheading">Step 1. The stock Pi 5 image</h4>
 <p>Install the mandatory packages the Buildroot manual lists (on Debian or Ubuntu <code>sudo apt install build-essential bc cpio file rsync unzip wget</code>; the rest are usually there already), then build from a release (a tarball from the download page, or the Git repository at the tag <code>2026.11</code>), not from <code>master</code>:</p>
-<pre class="cli-block"><code>wget https://buildroot.org/downloads/buildroot-2026.11.tar.gz
+<div class="code-block"><pre class="cli-block"><code>wget https://buildroot.org/downloads/buildroot-2026.11.tar.gz
 tar xf buildroot-2026.11.tar.gz &amp;&amp; cd buildroot-2026.11
 make raspberrypi5_defconfig
 time make 2&gt;&amp;1 | tee build.log
-ls -lh output/images/sdcard.img output/images/rootfs.ext4</code></pre>
+ls -lh output/images/sdcard.img output/images/rootfs.ext4</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Write down the build time and both sizes. The first build downloads every source and the toolchain; a second <code>make</code> with nothing changed is much faster, because only the final steps that assemble the images run again.</p>
 <h4 id="shag-2-zagruzit-i-izmerit" class="md-subheading">Step 2. Boot and measure</h4>
 <p><code>lsblk</code>, find the spare card (here <code>/dev/sdX</code>; check the size matches the card), then <code>sudo dd if=output/images/sdcard.img of=/dev/sdX bs=4M conv=fsync status=progress</code>. Boot the Pi 5 with the HDMI screen or the debug UART (the console is on <code>ttyAMA10</code>). With a stopwatch, time power-on to the login prompt. Log in as <code>root</code> (the stock configuration sets no password: this image is for the bench only) and record <code>df -h /</code>, <code>ps | wc -l</code> and <code>cat /proc/uptime</code>. Put the numbers next to the Raspberry Pi OS card from <a class="lesson-ref" href="comp-resilient-linux.html" data-lesson-ref="comp-resilient-linux"><code>comp-resilient-linux</code></a>: image size, root used, number of processes, time to a prompt.</p>
@@ -131,7 +131,7 @@ ls -lh output/images/sdcard.img output/images/rootfs.ext4</code></pre>
 <h4 id="shag-4-to-zhe-samoe-vtorym-instrumentom" class="md-subheading">Step 4. The same idea with a second tool</h4>
 <p>Pick one, by what you would use for your fleet.</p>
 <p><strong>Yocto (Wrynose), the first build takes hours:</strong></p>
-<pre class="cli-block"><code>mkdir ~/yocto &amp;&amp; cd ~/yocto
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 14 · expand to read, or copy</summary><pre class="cli-block"><code>mkdir ~/yocto &amp;&amp; cd ~/yocto
 git clone -b 2.18 https://git.openembedded.org/bitbake
 git clone -b wrynose https://git.openembedded.org/openembedded-core
 git clone -b wrynose https://git.yoctoproject.org/meta-yocto
@@ -144,13 +144,13 @@ DISTRO = &quot;poky&quot;
 INIT_MANAGER = &quot;systemd&quot;
 EXTRA_IMAGE_FEATURES += &quot;read-only-rootfs&quot;
 EOF
-time bitbake core-image-minimal</code></pre>
+time bitbake core-image-minimal</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Before the build, read <code>meta-raspberrypi/docs/ipcompliance.md</code> and decide about the <code>synaptics-killswitch</code> flag (theory). The image is a <code>.wic.bz2</code> with a <code>.bmap</code> in <code>tmp/deploy/images/raspberrypi5/</code>; write it with <code>bmaptool copy &lt;image&gt;.wic.bz2 /dev/sdX</code> after the same <code>lsblk</code> check. A second <code>bitbake core-image-minimal</code> with nothing changed finishes in a fraction of the first build&#x27;s time: that is the shared state cache.</p>
 <p><strong>rpi-image-gen, on a Raspberry Pi with 64-bit Raspberry Pi OS:</strong></p>
-<pre class="cli-block"><code>git clone https://github.com/raspberrypi/rpi-image-gen.git
+<div class="code-block"><pre class="cli-block"><code>git clone https://github.com/raspberrypi/rpi-image-gen.git
 cd rpi-image-gen
 sudo ./install_deps.sh
-./rpi-image-gen build -c ./config/trixie-minbase.yaml</code></pre>
+./rpi-image-gen build -c ./config/trixie-minbase.yaml</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The image is in <code>./work/image-deb13-arm64-min/deb13-arm64-min.img</code>; the project notes that this image has login passwords disabled.</p>
 <p>Boot the second image and measure it the same way as in step 2.</p>
 <h4 id="shag-5-sravnit-i-reshit" class="md-subheading">Step 5. Compare and decide</h4>

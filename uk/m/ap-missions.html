@@ -141,7 +141,7 @@
 <ol><li>Запусти SITL: <code>sim_vehicle.py -v ArduCopter --console --map</code>.</li><li>У Mission Planner (Plan) або QGC (Plan) постав TAKEOFF 20 м, три точки, RTL.</li><li>Запиши місію в апарат, збережи файл <code>.waypoints</code>.</li><li>Арм, режим AUTO, спостерігай. Потім спробуй перемкнутися в LOITER посеред маршруту і повернутися в AUTO.</li></ol>
 <h4 id="shag-2-ta-zhe-missiya-iz-koda" class="md-subheading">Крок 2. Та сама місія з коду</h4>
 <p>Маршрут — дані, сценарій — команди. Приклад завантаження маршруту через pymavlink:</p>
-<pre class="cli-block"><code>from pymavlink import mavutil
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 28 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>from pymavlink import mavutil
 
 ROUTE = [  # (lat, lon, alt_m) — data only, no commands here
     (-35.3630, 149.1652, 30),
@@ -168,13 +168,13 @@ for _ in items:
     req = m.recv_match(type=[&quot;MISSION_REQUEST&quot;, &quot;MISSION_REQUEST_INT&quot;], blocking=True)
     m.mav.send(items[req.seq])
 ack = m.recv_match(type=&quot;MISSION_ACK&quot;, blocking=True)
-print(&quot;mission upload:&quot;, ack.type)  # 0 = MAV_MISSION_ACCEPTED</code></pre>
+print(&quot;mission upload:&quot;, ack.type)  # 0 = MAV_MISSION_ACCEPTED</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Завантаження місії — діалог: апарат сам запитує кожну точку за номером, тому відправляти їх «пачкою» не можна.</p>
 <h4 id="shag-3-stsenarii-poverkh-marshruta" class="md-subheading">Крок 3. Сценарії поверх маршруту</h4>
 <p>Напиши три сценарії, які приймають маршрут як параметр: «пролетіти», «пролетіти і зробити фото на кожній точці» (<code>DO_DIGICAM_CONTROL</code>), «пролетіти з відмовою мотора на другій точці» (тумблер із модуля про Lua). Один маршрут — три сценарії без правки координат. Сценарій із відмовою мотора — лише в SITL (рама гекса або X8); на реальному апараті — лише на октокоптері, за кроком 3 <a class="lesson-ref" href="ap-heavy.html" data-lesson-ref="ap-heavy"><code>ap-heavy</code></a>: від 20 м, без вантажу, нікого ближче 30 м, зі спостерігачем.</p>
 <h4 id="shag-4-do-jump-do-change-speed-i-konets-spiska-progon-v-sitl" class="md-subheading">Крок 4. DO_JUMP, DO_CHANGE_SPEED і кінець списку — прогін у SITL</h4>
 <p>Цей крок виконано на ArduCopter 4.7.2 SITL (рама <code>+</code>, <code>--speedup 10</code>, pymavlink 2.4.50) без MAVProxy і без GCS. Маршрут — квадрат 100 × 100 м на 20 м, словник <code>ROUTE</code> (дані); план — список команд (сценарій): зліт, швидкість 5 м/с, точки A і B, <code>DO_JUMP</code> на A з повтором 1, швидкість 10 м/с, точки C і D. RTL у кінці <strong>немає</strong> навмисно — щоб побачити, що Copter робить, коли список закінчився. Скрипт завантажує місію, вивантажує її назад у файл <code>QGC WPL 110</code>, летить і друкує час кожної ділянки та максимальну швидкість на ній. Запуск: <code>mkdir run &amp;&amp; cd run &amp;&amp; python3 ../mission_lab.py ~/ardupilot</code>, близько 1 хв реального часу.</p>
-<pre class="cli-block"><code>&quot;&quot;&quot;Mission lab: upload, download to a QGC WPL 110 file and fly a mission with DO_CHANGE_SPEED and DO_JUMP
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 82 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>&quot;&quot;&quot;Mission lab: upload, download to a QGC WPL 110 file and fly a mission with DO_CHANGE_SPEED and DO_JUMP
 in ArduCopter 4.7.2 SITL; no RTL at the end, to see what the copter does when the list runs out.
 Usage: python3 mission_lab.py ~/ardupilot   (run from an empty folder)&quot;&quot;&quot;
 import math, subprocess, sys, time
@@ -255,9 +255,9 @@ while (r := m.recv_match(type=&quot;GLOBAL_POSITION_INT&quot;, blocking=True)).t
 hb = m.recv_match(type=&quot;HEARTBEAT&quot;, blocking=True)
 print(f&quot;+20 s after the last item: mode {mavutil.mode_string_v10(hb)}, armed {bool(hb.base_mode &amp; 128)}, &quot;
       f&quot;alt {r.relative_alt / 1000:.1f} m, speed {math.hypot(r.vx, r.vy) / 100:.2f} m/s&quot;)
-sitl.terminate()</code></pre>
+sitl.terminate()</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Вивід прогону (2026-11-26):</p>
-<pre class="cli-block"><code>upload: MISSION_ACK type 0 (0 = MAV_MISSION_ACCEPTED)
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 28 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>upload: MISSION_ACK type 0 (0 = MAV_MISSION_ACCEPTED)
 QGC WPL 110
 0	1	0	16	0	0	0	0	0.0000000	0.0000000	0	1
 1	0	3	22	0	0	0	0	-35.3632610	149.1652300	20	1
@@ -284,7 +284,7 @@ QGC WPL 110
 [ 112.0 s] Reached command #7  leg  14.0 s, top speed  9.9 m/s
 [ 112.0 s] Mission: 8 WP
 [ 126.8 s] Reached command #8  leg  14.8 s, top speed  9.9 m/s
-+20 s after the last item: mode AUTO, armed True, alt 20.0 m, speed 0.01 m/s</code></pre>
++20 s after the last item: mode AUTO, armed True, alt 20.0 m, speed 0.01 m/s</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Що читати у виводі. <code>MISSION_ACK type 0</code> — завантаження прийнято. Вивантажений файл збігається з планом: <code>seq</code> 2 — <code>178 1 5 -1</code> (шляхова швидкість 5 м/с, газ не змінювати), <code>seq</code> 5 — <code>177 3 1</code> (стрибок на 3, повтор 1), координати точок — дім плюс 100 м (−35.3623626 = −35.3632610 + 100 / 111319.5; сама ArduPilot рахує за сферичною константою 111318.845 м на градус, різниця в сьомому знаку). Рядок 0 — нулі: дім ще не встановлено в момент завантаження. Порядок проходження 3, 4, <code>Jump 1/1</code>, 3, 4, 6, 7, 8 — один повтор дав два проходи A–B. Швидкість на ділянках після <code>DO_CHANGE_SPEED 5</code> — 5.0 м/с, після <code>DO_CHANGE_SPEED 10</code> — 9.9 м/с, хоча <code>WP_SPD</code> = 10 увесь час. Ділянки без зупинки тривають близько d/v плюс поворот; формула з теорії — для ділянки із зупинками. Останній рядок — апарат висить в AUTO на 20 м: без <code>NAV_RETURN_TO_LAUNCH</code> місія «закінчилася», а політ — ні.</p>
 <p><strong>Автоперевірка логу:</strong> <code>check_lab_log.py &lt;лог.bin&gt; --lab mission</code> — AUTO ввімкнено, ≥ 3 навігаційних команд, повідомлення «Reached», RTL/LAND у кінці, супутники ≥ 6, немає помилок EKF/GPS.</p>
 <p><strong>Еталон для самоперевірки.</strong> Крок 2: скрипт друкує <code>mission upload: 0</code> — це <code>MAV_MISSION_ACCEPTED</code>; якщо він завис на завантаженні, точки пішли «пачкою», без очікування запитів: апарат сам запитує кожну за номером; якщо друкує 13 (<code>MAV_MISSION_INVALID_SEQUENCE</code>) — поле <code>seq</code> пункту не збігається з його позицією у списку: точки маршруту починаються з seq 2, після дому і TAKEOFF. Крок 3: усі три сценарії отримують один і той самий <code>ROUTE</code> як параметр, і в коді сценаріїв немає жодної координати — зміна маршруту не потребує правки сценарію. Автоперевірка на лозі кожного прогону проходить за всіма пунктами: AUTO ввімкнено, не менше трьох навігаційних команд, є «Reached», у кінці RTL/LAND. Крок 4: типові неправильні результати — (1) після стрибка точки 3–4 пролітаються тричі: у <code>param2</code> стоїть 2 (повтор N дає N + 1 прохід); (2) швидкість на першій ділянці 10 м/с замість 5 — <code>DO_CHANGE_SPEED</code> поставлено після точки A, а не перед нею, і діє лише з наступної ділянки; (3) апарат «завис» після точки D — це не збій, а кінець списку без RTL; (4) завантаження отримало відмову — скрипт відправив <code>MISSION_COUNT</code> у перші секунди після старту SITL.</p>

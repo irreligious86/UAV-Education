@@ -122,7 +122,7 @@
 <p>На записаному відео посадки (або знятому згори телефоном над роздрукованим маркером 15 см) знайди маркер <code>cv2.aruco.ArucoDetector</code>, оціни позу <code>solvePnP</code> з калібруванням із модуля про геометрію. Побудуй графік відстані до маркера й порівняй із рулеткою на трьох висотах. Познач, із якої висоти маркер губиться (сторона &lt; 20 px) — це межа для вкладеного маркера.</p>
 <h4 id="shag-2-landing-target-v-sitl" class="md-subheading">Крок 2. LANDING_TARGET у SITL</h4>
 <p>Запусти ArduPilot SITL з <code>PLND_ENABLED = 1</code>, <code>PLND_TYPE = 1</code>, <code>PLND_EST_TYPE = 1</code>, далекоміром (<code>RNGFND1_TYPE = 100</code> — SITL). Напиши відправник:</p>
-<pre class="cli-block"><code>import math, time
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 12 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>import math, time
 from pymavlink import mavutil
 import camgeo as cg   # examples/perception
 
@@ -133,7 +133,7 @@ K = cg.K_matrix(600, 600, 320, 240)
 def send_target(u, v, t_exposure_s, distance_m=0.0):
     ax, ay = cg.landing_target_angles(u, v, K)
     m.mav.landing_target_send(int(t_exposure_s * 1e6), 0, mavutil.mavlink.MAV_FRAME_BODY_FRD,
-                              ax, ay, distance_m, 0.0, 0.0)</code></pre>
+                              ax, ay, distance_m, 0.0, 0.0)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>У SITL без Gazebo подавай синтетичну ціль: піксель цілі обчислюй із заданої точки на землі функцією <code>ground_to_pixel</code> за поточними ATT і висотою з телеметрії. Переведи апарат у LAND із 10 м. У логу перевір <code>PL</code>: <code>TAcq = 1</code>, <code>pX/pY</code> сходяться до нуля під час вирівнювання, <code>LastMeasMS</code> оновлюється.</p>
 <h4 id="shag-3-otkazy" class="md-subheading">Крок 3. Відмови</h4>
 <p>Повтори посадку 10 разів із випадковим початковим зміщенням 2–4 м і вітром (<code>SIM_WIND_SPD = 4</code>). Запиши похибку торкання. Потім «впусти» ціль на 6 с (довше за <code>PLND_TIMEOUT</code> = 4 с, інакше STRICT 1 і 2 не встигнуть розійтися) на висоті 4 м і на висоті 0.5 м за <code>PLND_STRICT</code> = 0, 1, 2 — опиши поведінку й звір із документацією параметрів.</p>

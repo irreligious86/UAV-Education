@@ -126,7 +126,7 @@
 <h4 id="shag-2-chek-list-arkhitektury-pered-proektom" class="md-subheading">Step 2. Architecture checklist before a project</h4>
 <ol><li>What does the vehicle do if the companion shuts down in flight? The answer must be &quot;it switches to mode X after a timeout&quot;.</li><li>Which port and what baud rate carry MAVLink? Is there enough bandwidth for telemetry and commands?</li><li>How is the companion powered? Not from the FC telemetry port.</li><li>Who logs what: the FC to its SD card, the companion its own logs. Do the timestamps line up?</li><li>How do you update the companion software in the field?</li></ol>
 <h4 id="shag-3-kod-nablyudatelya-i-chto-dolzhno-poluchitsya" class="md-subheading">Step 3. Observer code and what you should see</h4>
-<pre class="cli-block"><code>import time
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 18 · expand to read, or copy</summary><pre class="cli-block"><code>import time
 from pymavlink import mavutil
 
 # own identity: system 1 (this vehicle), component 191 = onboard computer
@@ -143,7 +143,7 @@ with open(&quot;companion_track.csv&quot;, &quot;a&quot;) as f:
         p = m.recv_match(type=&quot;GLOBAL_POSITION_INT&quot;, blocking=True, timeout=1)
         if p:
             f.write(f&quot;{time.monotonic():.3f},{p.lat / 1e7:.7f},{p.lon / 1e7:.7f},{p.relative_alt / 1000:.1f}\n&quot;)
-            f.flush()</code></pre>
+            f.flush()</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <ul><li>In the GCS (MAVLink Inspector) a second participant appears: component 191 of the same system. That is how a companion looks to the rest of the network.</li><li>On port 5762 (SERIAL1) Copter&#x27;s streams are off by default (<code>MAV2_POSITION = 0</code>; <code>SR1_POSITION</code> before 4.7), so without a request the file stays empty. First request a <code>GLOBAL_POSITION_INT</code> interval of 1 000 000 µs (<code>MAV_CMD_SET_MESSAGE_INTERVAL</code>); then the file gets one line per second.</li><li><strong>Failure.</strong> Stop the process (Ctrl+C or <code>kill</code>) while flying in LOITER. The vehicle keeps doing what it was doing, because it was not waiting for anything from the companion. Write that down as a fact. If the companion had been in control (GUIDED), stopping it would have made the targets time out; that is the next module.</li></ul>
 <h4 id="shag-4-companion-kak-otdelnyy-protsess-v-sitl" class="md-subheading">Step 4. The companion as a separate process in SITL</h4>
 <p>In SITL, start a &quot;companion&quot; as a separate pymavlink process (its own <code>component_id</code>) that reads <code>GLOBAL_POSITION_INT</code> once a second and writes it to a file. Stop the process in flight and confirm the vehicle did not notice.</p>

@@ -134,7 +134,7 @@
 <p>На землі рознести модеми на 100–200 м (або закрити пряму видимість). Записати RSSI, noise і запас на завмирання. Оцінити дальність із запасом 6–10 дБ на випадок розвороту антен і завад (орієнтир курсу; це менше, ніж 10–15 дБ для RC у <a class="lesson-ref" href="rf-link-budget.html" data-lesson-ref="rf-link-budget"><code>rf-link-budget</code></a>, бо телеметрія не керує апаратом: її втрата не призводить до його падіння, якщо за нею не налаштовано failsafe GCS; якщо налаштовано або лінком іде керування — запас як для RC). Повторити з <code>AIR_SPEED = 32</code> на обох кінцях; порівняти з моделлю (+3 дБ на зменшення вдвічі).</p>
 <h4 id="shag-4-zagruzka-kanala" class="md-subheading">Крок 4. Навантаження каналу</h4>
 <p>Скрипт на pymavlink рахує байти на секунду й друкує вільне місце в буфері <code>RADIO_STATUS.txbuf</code>:</p>
-<pre class="cli-block"><code>from pymavlink import mavutil
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 12 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>from pymavlink import mavutil
 import time
 m = mavutil.mavlink_connection(&quot;/dev/ttyUSB0&quot;, baud=57600); m.wait_heartbeat()
 t0, nbytes = time.time(), 0
@@ -145,7 +145,7 @@ while time.time() - t0 &lt; 30:
     nbytes += len(msg.get_msgbuf())
     if msg.get_type() == &quot;RADIO_STATUS&quot;:
         print(f&quot;rssi {msg.rssi} rem {msg.remrssi} noise {msg.noise} буфер вільний {msg.txbuf}%&quot;)
-print(f&quot;{nbytes / 30 / 1024:.1f} КБ/с униз&quot;)</code></pre>
+print(f&quot;{nbytes / 30 / 1024:.1f} КБ/с униз&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Порівняти потік із пропускною здатністю свого <code>AIR_SPEED</code>. Завантажити параметри — як падає вільне місце <code>txbuf</code>?</p>
 <p>Самоперевірка: лабораторну виконано, коли пару модемів налаштовано з унікальним <code>NETID</code> і діапазоном за правилами країни (<code>ATI5</code> і <code>RTI5</code> збігаються за <code>AIR_SPEED</code>, <code>NETID</code>, <code>ECC</code>, <code>MIN/MAX_FREQ</code>, <code>NUM_CHANNELS</code>), <code>RADIO_STATUS</code> прочитано й перераховано в дБм (RSSI / 1.9 − 127) і в запас на завмирання ((RSSI − noise) / 2), на 1 м RSSI з обох боків більший за ~190 (орієнтир курсу), тест на дистанції проведено на двох <code>AIR_SPEED</code> і порівняно з моделлю, а виміряний потік у КБ/с записано поруч із пропускною здатністю ефіру.</p>
 <p><strong>Еталон для самоперевірки.</strong> Контроль формул: RSSI 190 — це −27 дБм; 18 дБ запасу на тестовій дистанції — приблизно ×8 за дальністю. Під час переходу з <code>AIR_SPEED</code> 64 на 32 запас має зрости приблизно на 3 дБ; звичайний потік MAVLink — одиниці КБ/с за стелі близько 8 КБ/с на 64 кбіт/с, а під час завантаження параметрів <code>txbuf</code> падає. На 1 м RSSI помітно менший за 190 (орієнтир курсу) — пошкоджено антену або модем, далі міряти безглуздо. Віддалений модем не відповідає на <code>RTI5</code> після зміни параметрів — пара розійшлася за <code>AIR_SPEED</code>, <code>NETID</code> або частотами: спершу змінюють віддалений (<code>RT&amp;W</code>, <code>RTZ</code>), потім локальний.</p>

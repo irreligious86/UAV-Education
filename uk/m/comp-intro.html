@@ -126,7 +126,7 @@
 <h4 id="shag-2-chek-list-arkhitektury-pered-proektom" class="md-subheading">Крок 2. Чек-лист архітектури перед проєктом</h4>
 <ol><li>Що робить апарат, якщо companion вимкнувся в польоті? Відповідь має бути «переходить у режим X за таймаутом».</li><li>Яким портом і на якій швидкості йде MAVLink? Чи вистачає смуги під телеметрію і команди?</li><li>Як живиться companion? Не з телеметрійного порту FC.</li><li>Хто логує: FC на SD-карту, companion — свої логи. Чи збігаються мітки часу?</li><li>Як оновлювати софт companion у полі?</li></ol>
 <h4 id="shag-3-kod-nablyudatelya-i-chto-dolzhno-poluchitsya" class="md-subheading">Крок 3. Код спостерігача і що має вийти</h4>
-<pre class="cli-block"><code>import time
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 18 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>import time
 from pymavlink import mavutil
 
 # own identity: system 1 (this vehicle), component 191 = onboard computer
@@ -143,7 +143,7 @@ with open(&quot;companion_track.csv&quot;, &quot;a&quot;) as f:
         p = m.recv_match(type=&quot;GLOBAL_POSITION_INT&quot;, blocking=True, timeout=1)
         if p:
             f.write(f&quot;{time.monotonic():.3f},{p.lat / 1e7:.7f},{p.lon / 1e7:.7f},{p.relative_alt / 1000:.1f}\n&quot;)
-            f.flush()</code></pre>
+            f.flush()</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <ul><li>У наземній станції (MAVLink Inspector) з&#x27;являється другий учасник: компонент 191 тієї самої системи. Саме так companion виглядає для решти мережі.</li><li>На порту 5762 (SERIAL1) у Copter потоки типово вимкнено (<code>MAV2_POSITION = 0</code>; до 4.7 — <code>SR1_POSITION</code>), тому без запиту файл лишиться порожнім. Спершу запроси інтервал <code>GLOBAL_POSITION_INT</code> 1 000 000 мкс (<code>MAV_CMD_SET_MESSAGE_INTERVAL</code>) — тоді у файлі буде один рядок на секунду.</li><li><strong>Відмова.</strong> Зупини процес (Ctrl+C або <code>kill</code>) у польоті в LOITER. Апарат продовжує робити те, що робив, бо нічого від companion не чекав. Запиши це як факт. Якби companion керував (GUIDED), зупинка призвела б до таймауту уставок — це наступний модуль.</li></ul>
 <h4 id="shag-4-companion-kak-otdelnyy-protsess-v-sitl" class="md-subheading">Крок 4. Companion як окремий процес у SITL</h4>
 <p>У SITL підніми «companion» як окремий процес на pymavlink (окремий <code>component_id</code>), який раз на секунду читає <code>GLOBAL_POSITION_INT</code> і пише у файл. Зупини процес у польоті й переконайся, що апарат нічого не помітив.</p>

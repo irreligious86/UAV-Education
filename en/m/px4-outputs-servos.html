@@ -149,7 +149,7 @@
 <p>An exercise without hardware or a simulator. You need paper or an editor and a calculator; all answers follow from the theory tables, and you check them against the reference at the end.</p>
 <h4 id="shag-1-plan-vykhodov-po-timer-config-cpp" class="md-subheading">Step 1. Output plan from <code>timer_config.cpp</code></h4>
 <p>The board is px4/fmu-v6x (Pixhawk 6X). Lines 59–77 of <code>boards/px4/fmu-v6x/src/timer_config.cpp</code> (v1.18.0; unchanged since v1.17.0):</p>
-<pre class="cli-block"><code>constexpr io_timers_t io_timers[MAX_IO_TIMERS] = {
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 19 · expand to read, or copy</summary><pre class="cli-block"><code>constexpr io_timers_t io_timers[MAX_IO_TIMERS] = {
 	initIOTimer(Timer::Timer5, DMA{DMA::Index1}),
 	initIOTimer(Timer::Timer4, DMA{DMA::Index1}),
 	initIOTimer(Timer::Timer12),
@@ -167,11 +167,11 @@ constexpr timer_io_channels_t timer_io_channels[MAX_TIMER_IO_CHANNELS] = {
 	initIOTimerChannel(io_timers, {Timer::Timer12, Timer::Channel1}, {GPIO::PortH, GPIO::Pin6}),
 	initIOTimerChannel(io_timers, {Timer::Timer12, Timer::Channel2}, {GPIO::PortH, GPIO::Pin9}),
 	initIOTimerChannelCapture(io_timers, {Timer::Timer1, Timer::Channel2}, {GPIO::PortE, GPIO::Pin11}),
-};</code></pre>
+};</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>How to read it. The order of lines in the second array is the output number: the first line is AUX1, the eighth AUX8, the ninth the CAP1 capture input. The order of lines in the first array is the timer index in the <code>PWM_AUX_TIMn</code> name. <code>DMA{…}</code> in a timer line means &quot;DShot possible&quot;.</p>
 <p>Task A. Make a table of the groups: timer, outputs, <code>TIMn</code> parameter, whether DShot is available. Then lay out: 4 DShot600 motors, 3 servos at 50 Hz, one camera trigger. Do not use the CAP1 input. The board has IO: outputs MAIN1–8 are available (groups MAIN1–2, MAIN3–4, MAIN5–8, PWM and OneShot only).</p>
 <p>Task B. Find four conflicts in the plan (a teaching example, put together by hand):</p>
-<pre class="cli-block"><code>PWM_AUX_TIM0   -3
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 11 · expand to read, or copy</summary><pre class="cli-block"><code>PWM_AUX_TIM0   -3
 PWM_AUX_TIM1   50
 PWM_AUX_TIM2   -3
 PWM_AUX_FUNC1  101
@@ -181,7 +181,7 @@ PWM_AUX_FUNC4  201
 PWM_AUX_FUNC5  202
 PWM_AUX_FUNC6  2000
 PWM_AUX_FUNC7  104
-PWM_AUX_FUNC8  203</code></pre>
+PWM_AUX_FUNC8  203</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="shag-2-impuls-servy" class="md-subheading">Step 2. Servo pulse</h4>
 <p>The elevator is Servo 2 on output MAIN2 of a plane (an IO output, <code>PWM_MAIN_CENT2</code> = −1, not set): <code>PWM_MAIN_MIN2</code> = 1050, <code>PWM_MAIN_MAX2</code> = 1900, <code>PWM_MAIN_DIS2</code> = 1500, <code>PWM_MAIN_FAIL2</code> = −1, <code>CA_SV_CS1_TRIM</code> = 0.08. The allocator outputs <code>v = clamp(TRIM + u, −1, 1)</code>, where u is the loop command.</p>
 <p>A worked example, u = +0.40, <code>REV</code> bit cleared: v = 0.48; µs = 1050 + (0.48 + 1) / 2 · 850 = 1050 + 629 = <strong>1679</strong>. In the code&#x27;s arithmetic the same thing is written as a = 850 / 2 = 425, b = 1050 + 425 = 1475, µs = 425 · 0.48 + 1475 = 1679.</p>
@@ -190,15 +190,15 @@ PWM_AUX_FUNC8  203</code></pre>
 <h4 id="shag-3-znaki-ca-sv-csn-trq" class="md-subheading">Step 3. Signs of <code>CA_SV_CSn_TRQ_*</code></h4>
 <p>Derive the sign of each coefficient from the rule &quot;a positive command moves the trailing edge up (a vertical surface to the right)&quot; and the FRD axes. The reasoning for the left aileron: edge up → the left wing loses lift → the left wing goes down → that is a roll to the left, negative → <code>TRQ_R</code> &lt; 0. Fill in the table for: the left and right elevon (roll and pitch), the elevator, the rudder, the left and right half of a V-tail (pitch and yaw). The magnitude is 1/N.</p>
 <p>Then compare with the PX4 airframe files (the <code>ROMFS/px4fmu_common/init.d/airframes/</code> directory, v1.18.0). <code>3000_generic_wing</code>, lines 15–21:</p>
-<pre class="cli-block"><code>param set-default CA_SV_CS_COUNT 2
+<div class="code-block"><pre class="cli-block"><code>param set-default CA_SV_CS_COUNT 2
 param set-default CA_SV_CS0_TYPE 5
 param set-default CA_SV_CS0_TRQ_P 0.5
 param set-default CA_SV_CS0_TRQ_R -0.5
 param set-default CA_SV_CS1_TYPE 6
 param set-default CA_SV_CS1_TRQ_P 0.5
-param set-default CA_SV_CS1_TRQ_R 0.5</code></pre>
+param set-default CA_SV_CS1_TRQ_R 0.5</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><code>2100_standard_plane</code>, lines 15–23:</p>
-<pre class="cli-block"><code>param set-default CA_SV_CS_COUNT 4
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 9 · expand to read, or copy</summary><pre class="cli-block"><code>param set-default CA_SV_CS_COUNT 4
 param set-default CA_SV_CS0_TYPE 1
 param set-default CA_SV_CS0_TRQ_R -0.5
 param set-default CA_SV_CS1_TRQ_R 0.5
@@ -206,17 +206,17 @@ param set-default CA_SV_CS1_TYPE 2
 param set-default CA_SV_CS2_TRQ_P 1
 param set-default CA_SV_CS2_TYPE 3
 param set-default CA_SV_CS3_TRQ_Y 1
-param set-default CA_SV_CS3_TYPE 4</code></pre>
+param set-default CA_SV_CS3_TYPE 4</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><code>13100_generic_vtol_tiltrotor</code>, lines 36–41 (V-tail):</p>
-<pre class="cli-block"><code>param set-default CA_SV_CS2_TYPE 7
+<div class="code-block"><pre class="cli-block"><code>param set-default CA_SV_CS2_TYPE 7
 param set-default CA_SV_CS2_TRQ_P 0.5
 param set-default CA_SV_CS2_TRQ_Y 0.5
 param set-default CA_SV_CS3_TYPE 8
 param set-default CA_SV_CS3_TRQ_P 0.5
-param set-default CA_SV_CS3_TRQ_Y -0.5</code></pre>
+param set-default CA_SV_CS3_TRQ_Y -0.5</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="shag-4-maska-rev-i-tri-oshibki" class="md-subheading">Step 4. The <code>REV</code> mask and three errors</h4>
 <p>A parameter fragment of a flying wing on fmu-v6x (a teaching example, put together by hand). The servos are analog, rated for 50 Hz.</p>
-<pre class="cli-block"><code>CA_AIRFRAME        1
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 20 · expand to read, or copy</summary><pre class="cli-block"><code>CA_AIRFRAME        1
 CA_SV_CS_COUNT     2
 CA_SV_CS0_TYPE     5
 CA_SV_CS0_TRQ_R   -0.5
@@ -235,7 +235,7 @@ PWM_AUX_FUNC8      301
 PWM_AUX_REV        48
 PWM_AUX_DIS5       1500
 PWM_AUX_DIS6       1500
-PWM_AUX_FAIL5      -1</code></pre>
+PWM_AUX_FAIL5      -1</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Do three things: decode <code>PWM_AUX_REV</code> = 48 into output numbers; write the mask for the case where outputs 2, 3 and 5 need reversing; find three configuration errors and name, for each, the rule from the theory that it breaks.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Moving to real hardware</h4>
 <p>Only after all four steps check out. The propellers stay off until the end of the procedure.</p>

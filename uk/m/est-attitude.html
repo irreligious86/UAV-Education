@@ -132,7 +132,7 @@
 <p>Основний шлях — розрахунок без заліза: Python-модель IMU з відомою істинною орієнтацією, на якій видно кожен механізм із теорії. Потім той самий фільтр — на твоєму записі.</p>
 <h4 id="shag-1-model-datchikov-i-pyat-otsenshchikov" class="md-subheading">Крок 1. Модель датчиків і п&#x27;ять оцінювачів</h4>
 <p>Скрипт моделює 120 с польоту при 250 Гц: зависання 0–20 с, плавні нахили ±20°/±15° (20–60 с), ривки розгону 4 м/с² (60–80 с), координований віраж із креном 30° на 15 м/с (80–100 с), знову зависання. Гіроскоп: істина + bias (0.5, −0.3, 0.2) °/с + шум 0.005 °/с/√Гц. Акселерометр: питома сила + вібрація 2 м/с² на 117 Гц з 5-ї секунди + шум; перед оцінювачами — PT2 25 Гц, як <code>acc_lpf_hz</code> у Betaflight. Похибка — кут між істинним і оціненим «низом», тобто похибка нахилу без курсу. Лише стандартна бібліотека Python 3.</p>
-<pre class="cli-block"><code># att_lab.py — attitude estimation lab: simulated IMU, five estimators, numbers.
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">att_lab.py · Python · рядків: 165 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code># att_lab.py — attitude estimation lab: simulated IMU, five estimators, numbers.
 # python3 att_lab.py   (pure Python 3, no packages)
 import math, random
 
@@ -296,10 +296,10 @@ if __name__ == &quot;__main__&quot;:
         e1, _ = run(imu, &quot;mahony&quot;, kp=kp)
         e2, _ = run(imu, &quot;mahony&quot;, kp=kp, gate=None)
         print(f&quot;  kp={kp:&lt;5} gate: {stats(e1, 0, T)[0]:5.2f}/{stats(e1, 0, T)[1]:5.2f}&quot;
-              f&quot;   no gate: {stats(e2, 0, T)[0]:5.2f}/{stats(e2, 0, T)[1]:5.2f}&quot;)</code></pre>
+              f&quot;   no gate: {stats(e2, 0, T)[0]:5.2f}/{stats(e2, 0, T)[1]:5.2f}&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="shag-2-progon-i-chtenie-rezultata" class="md-subheading">Крок 2. Прогін і читання результату</h4>
 <p><code>python3 att_lab.py</code> (3 с на звичайному ноутбуці, seed зафіксовано — числа відтворюються до останнього знака). Реальний вивід:</p>
-<pre class="cli-block"><code>gimbal lock: Euler-rate factor 1/cos(theta) = 60 deg: 2.0, 80 deg: 5.8, 85 deg: 11.5, 89 deg: 57.3
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 21 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>gimbal lock: Euler-rate factor 1/cos(theta) = 60 deg: 2.0, 80 deg: 5.8, 85 deg: 11.5, 89 deg: 57.3
 bias 0.5 deg/s -&gt; yaw/tilt drift 30.0 deg/min; noise only, 120 s: 0.055 deg (N*sqrt(t))
 tilt error RMS / max, deg      hover 0-20    tilts 20-60   sprint 60-80    turn 80-100  hover 100-120
 gyro only                    6.72/11.66    24.06/34.54    40.27/45.81    45.92/47.36    53.17/58.83  
@@ -319,7 +319,7 @@ kp sweep (Mahony, gate 0.9-1.1 g, ki=0): kp -&gt; RMS whole flight / max, deg
   kp=1.0   gate:  3.30/12.58   no gate: 11.60/27.89
   kp=2.5   gate:  4.81/19.74   no gate: 12.94/29.57
   kp=5.0   gate:  5.65/21.95   no gate: 13.41/29.91
-  kp=10.0  gate:  6.07/22.31   no gate: 13.62/30.05</code></pre>
+  kp=10.0  gate:  6.07/22.31   no gate: 13.62/30.05</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Як читати таблицю. Рядок «gyro only» — чистий дрейф: до 20-ї секунди 11.7°, до кінця 59° (bias × час до віражу; віраж повертає накопичену похибку навколо вертикалі, тому не 0.583 × 120 = 70°). «accel only» на зависанні точніший за всіх (0.37°), але в розгоні бреше на 22° (рівно atan(4/9.81); пік 33° у таблиці — перехідний відлік на 60-й секунді, де модель стрибком змінює тангаж з +14° на −22°), а у віражі показує 30° похибки — рівно крен віражу, бо координований віраж для акселерометра не відрізнити від горизонту. «Mahony BF» (Kp = 0.25, Ki = 0, захист 0.9–1.1 g — як Betaflight) тримає похибку 2–5° в усіх режимах; сталі 1.95–2.33° на зависанні — це b/Kp. Той самий фільтр без захисту помиляється у віражі на 18.8°: модуль 1.155 g проходить без перевірки. Ki = 0.02 прибирає сталу похибку (0.29° на нахилах) і знаходить bias за X і Y.</p>
 <h4 id="shag-3-sverka-s-formulami-teorii" class="md-subheading">Крок 3. Звірка з формулами теорії</h4>
 <p>Порахуй вручну й порівняй із виводом:</p>
@@ -330,7 +330,7 @@ kp sweep (Mahony, gate 0.9-1.1 g, ki=0): kp -&gt; RMS whole flight / max, deg
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Перехід на реальне залізо</h4>
 <p>Пропи знято на всіх кроках, крім запису польоту; політ — на відкритому місці, нікого ближче 15 м (для 7″ і більших — 30 м), режим Angle/Stabilize, 2–3 хвилини з нахилами й зависанням на 2–5 м; переривання: посадка, якщо апарат зносить або він розгойдується.</p>
 <p><strong>1. Запис IMU.</strong> ArduPilot: лог з <code>IMU</code> (gyro, accel) і <code>ATT</code>; <code>LOG_BITMASK</code> з IMU_RAW не потрібен — 50–400 Гц IMU достатньо (орієнтир курсу). Betaflight 2025.12: поле <code>imuQuaternion</code> у звичайному лозі (або <code>debug_mode = ATTITUDE</code> — кути) і gyro + acc. Апарат нерухомий 5 с після ввімкнення — інакше калібрування гіроскопа запише обертання в bias. <strong>2. Свій фільтр на записі.</strong> Для масивів із логу зручна та сама логіка на numpy:</p>
-<pre class="cli-block"><code>import numpy as np
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 26 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>import numpy as np
 def qmul(a, b):
     w1,x1,y1,z1 = a; w2,x2,y2,z2 = b
     return np.array([w1*w2-x1*x2-y1*y2-z1*z2, w1*x2+x1*w2+y1*z2-z1*y2,
@@ -355,7 +355,7 @@ def mahony(gyro, acc, dt, kp=0.5, ki=0.01):
         w,x,y,z = q
         out.append([np.degrees(np.arctan2(2*(w*x+y*z), 1-2*(x*x+y*y))),
                     np.degrees(np.arcsin(np.clip(2*(w*y-z*x), -1, 1)))])
-    return np.array(out)</code></pre>
+    return np.array(out)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Прогнати на своєму записі; побудувати roll/pitch проти <code>ATT.Roll/Pitch</code> (ArduPilot) або кутів із debug-логу. Порахувати RMS різниці за креном і тангажем. <strong>3. kp і ki.</strong> Збільш <code>kp</code> у 10 разів — оцінка почне смикатися разом із вібраціями акселерометра. Зменш у 10 разів — вона поволі відпливе з дрейфом гіроскопа. Це та сама крива, що kp sweep у кроці 2. <strong>4. Yaw.</strong> Проінтегрувати gyro Z без корекції — записати дрейф за хвилину; порівняти з <code>ATT.Yaw</code>. Оцінити bias за нерухомою ділянкою логу (середнє gyro Z за 5 с) і порахувати очікуваний дрейф за політ: bias × час.</p>
 <p>Критерії для заліза: на зависанні й плавних нахилах RMS різниці з <code>ATT.Roll</code>/<code>ATT.Pitch</code> — одиниці градусів, без систематичного відходу; дрейф інтеграла gyro Z за хвилину збігається з bias × 60 с у межах 30 % (обидва пороги — орієнтир курсу). Перервати дослід, якщо в Angle горизонт в OSD розходиться з реальним більше ніж на 5° на землі (орієнтир курсу) — спершу калібрування акселерометра (<a class="lesson-ref" href="est-sensors.html" data-lesson-ref="est-sensors"><code>est-sensors</code></a>).</p>
 <p>Самоперевірка: лабораторну виконано, коли (розрахунковий шлях) <code>att_lab.py</code> дав вивід, що збігається з наведеним до сотих, і чотири ручні перевірки кроку 3 зійшлися з ним: 2.33°, 1.17° (проти 1.18), 22.2° і 1.155 g, 11.7°; в експерименті кроку 4 з <code>BIAS = [0.0, 0.0, 0.0]</code> похибка Mahony на зависанні стала меншою за 0.5°; (залізо) RMS різниці твого фільтра з <code>ATT</code> — одиниці градусів на зависанні й плавних нахилах, а дрейф рискання за хвилину збігся з bias × 60 с у межах 30 %.</p>

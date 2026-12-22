@@ -244,6 +244,28 @@
 .lab__summary:focus-visible { outline: 2px solid var(--gc-accent-hud); outline-offset: 4px; }
 .lab__count:not(:empty) { margin-left: 6px; color: var(--gc-accent-hud); }
 @media (prefers-reduced-motion: reduce) { .lab__summary::after { transition: none; } }
+
+/* code blocks (scripts/content_pipeline.py code_block): a long one folds under a line that says what it is; the copy
+   button sits in the top right corner, folded or not */
+.code-block { position: relative; margin: var(--gc-space-4) 0; }
+.code-block > .cli-block, .code-block__fold > .cli-block { margin: 0; padding-right: 44px; }
+.code-block__fold { border: 1px solid var(--gc-line); border-radius: var(--gc-radius-md); background: var(--gc-surface-100); }
+.code-block__fold > .cli-block { border: 0; border-top: 1px solid var(--gc-line); border-radius: 0 0 var(--gc-radius-md) var(--gc-radius-md); }
+.code-block__head { position: relative; padding: 10px 76px 10px 36px; cursor: pointer; list-style: none; font: 13px/20px var(--gc-font-mono); color: var(--gc-ink-muted); }
+.code-block__head::-webkit-details-marker { display: none; }
+.code-block__head::before { content: ""; position: absolute; left: 14px; top: 50%; width: 7px; height: 7px; margin-top: -5px;
+  border: solid currentColor; border-width: 0 1.75px 1.75px 0; transform: rotate(-45deg); transition: transform .15s ease; }
+.code-block__fold[open] > .code-block__head::before { transform: rotate(45deg); margin-top: -6px; }
+.code-block__head:hover { color: var(--gc-ink); }
+.code-block__head:focus-visible { outline: 2px solid var(--gc-accent-hud); outline-offset: -2px; }
+.code-block__copy { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; cursor: pointer;
+  border: 0; border-radius: var(--gc-radius-md); background: transparent; color: var(--gc-ink-muted); }
+.code-block__copy svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linejoin: round; }
+.code-block__copy:hover, .code-block__copy:focus-visible { color: var(--sec, var(--gc-accent-hud)); }
+.code-block__copy:focus-visible { outline: 2px solid var(--gc-accent-hud); outline-offset: -2px; }
+.code-block__copy.is-done { color: var(--gc-accent-hud); }
+@media (prefers-reduced-motion: reduce) { .code-block__head::before { transition: none; } }
+@media print { .code-block__copy { display: none; } }
 .lab__hint { font-size: 13px; }
 .capstone-card { margin-top: var(--gc-space-4); border-left: 3px solid var(--gc-accent-hud); }
 .capstone-card > * + * { margin-top: var(--gc-space-1); }

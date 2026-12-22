@@ -118,17 +118,17 @@
 <ul><li><strong>Goal:</strong> set up an INAV flying wing from scratch: mixer, ports, modes, failsafe, RTH and launch, CG and throw calculation in SITL; bench, throw, autotrim, Autotune and RTH on hardware</li><li><strong>Equipment and software:</strong> INAV SITL (Configurator, RealFlight or X-Plane with “AR Wing”); for hardware, a 1.2 m, 1.6 kg wing, ELRS, ESC, servos, GPS and compass, a multimeter, a ruler, glasses</li><li><strong>Input data:</strong> the “Flying Wing” preset from <code>js/model.js</code>; the wing: span 1.20 m, chords 280 and 170 mm, tip sweep 200 mm; a 4S2P 6000 mAh pack; the failsafe, RTH and launch configs of steps 10–12</li><li><strong>Steps:</strong> 1–13: SITL and calculation (mixer, ports, servos, CG, battery, modes, failsafe, RTH, launch, backup); hardware: B1–B8 bench without the prop, F1–F6 field</li><li><strong>Expected result:</strong> the servo table; CG and throws in mm; <code>inav-wing-sitl.txt</code> with <code>diff all</code>; launch and RTH logs; the final <code>diff all</code> after autotune and autotrim</li><li><strong>Pass criteria:</strong> no reversals in the servo table; CG 126–138 mm; voltage &lt; 0.05 V/cell, mAh &lt; 5 %; FAILSAFE after 0.7–0.8 s; 0.5 s delay and throttle 1700; radius 60 ± 15 m; in full in the self-check at the end</li><li><strong>Typical errors:</strong> a reversal done on the radio, so stabilisation deflects the surface the wrong way; <code>failsafe_throttle_low_delay</code> not 0, so the wing disarms in the air while gliding; an ESC that does not understand <code>ONESHOT125</code>, so the motor will not spin</li><li><strong>Safety:</strong> prop off until F2; battery only holding the wing; glasses; wind ≤ 5 m/s; nobody within 30 m; arm ready to throw, fingers clear of the prop; bank &gt; 45° or nose drop in first 2 s: MANUAL, throttle zero; no climb in 5 s: land; autotune at ≥ 50 m; failsafe switch first, then radio off at 150–300 m; no RTH in 2 s, heading to people: MANUAL</li></ul></div>
 <h4 id="shag-1-proshivka-bekap-i-zapusk-sitl" class="md-subheading">Step 1. Firmware, backup and starting SITL</h4>
 <p>On hardware: before flashing, save the <code>diff all</code> of the old firmware to a file (if it ran INAV or Betaflight), flash the target of your board with Full chip erase, with a Configurator of the same major version as the firmware. In SITL: the SITL tab → the profile “[Standard] Configurator” (in Configurator 8.x its name had a typo: “Confgurator”) → Start → Connect. The console message from the SITL.md documentation (not run here):</p>
-<pre class="cli-block"><code>INAV 6.1.0 SITL
+<div class="code-block"><pre class="cli-block"><code>INAV 6.1.0 SITL
 [SYSTEM] Init...
 [SIM] No interface specified. Configurator only.
 [EEPROM] Loaded &#x27;eeprom.bin&#x27; (32768 of 32768 bytes)
 [SOCKET] Bind TCP :: port 5760 to UART1
 [SOCKET] Bind TCP :: port 5761 to UART2
-[SOCKET] ::1 connected to UART1</code></pre>
+[SOCKET] ::1 connected to UART1</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>For flight, use the profile “[Standard] RealFlight Flying Wing” (RealFlight with RealFlight Link enabled) or X-Plane with the “AR Wing” aircraft.</p>
 <h4 id="shag-2-platforma-i-mikser" class="md-subheading">Step 2. Platform and mixer</h4>
 <p>The Mixer tab: the Airplane platform, the “Flying Wing” preset, Load and apply. The same result in the CLI uses the preset rules from <code>js/model.js</code> of Configurator 9.1.0 (the same in 8.0.1):</p>
-<pre class="cli-block"><code>set platform_type = AIRPLANE
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 9 · expand to read, or copy</summary><pre class="cli-block"><code>set platform_type = AIRPLANE
 mmix reset
 mmix 0 1.0 0.0 0.0 0.0
 smix reset
@@ -136,7 +136,7 @@ smix 0 1 0 50 0 -1
 smix 1 1 1 50 0 -1
 smix 2 2 0 -50 0 -1
 smix 3 2 1 50 0 -1
-save</code></pre>
+save</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Elevon 1 gets +50 % roll and +50 % pitch, elevon 2 gets −50 % roll and +50 % pitch: with full roll and full pitch the sum does not exceed 100 %. For an airplane with a tail the preset is “Airplane”: the elevator is 100 % pitch (servo 1), the ailerons are 100 % roll on servos 2 and 3, the rudder is 100 % yaw (servo 4). Check on the Mixer diagram which output the servo physically needs: in INAV 7+ the outputs of one timer must have the same function, and <code>timer_output_mode</code> switches a whole timer to AUTO, MOTORS, SERVOS or LED (an output for an LED strip).</p>
 <h4 id="shag-3-porty" class="md-subheading">Step 3. Ports</h4>
 <p>Ports: the receiver&#x27;s UART → Serial RX, the GPS UART → GPS, and, with digital video, MSP DisplayPort. In SITL, UART1 and UART2 are already taken by MSP; a receiver on a USB adapter goes to UART3 by default (the profile&#x27;s <code>serialUart: 3</code>).</p>
@@ -148,56 +148,56 @@ save</code></pre>
 <p>The test is in MANUAL (no stabilization), then in ANGLE. Before that set the mechanical center: all servos at 1500 in Outputs, the servo arms perpendicular to the pushrods. Then fill in the table (this is the first artifact of the lab):</p>
 <div class="table-wrap md-table-wrap" tabindex="0"><table class="md-table"><thead><tr><th>Input</th><th>Left elevon</th><th>Right elevon</th><th>Result</th></tr></thead><tbody><tr><td data-label="Input">roll stick right</td><td data-label="Left elevon">down</td><td data-label="Right elevon">up</td><td data-label="Result">✓ / reversed</td></tr><tr><td data-label="Input">pitch stick back</td><td data-label="Left elevon">up</td><td data-label="Right elevon">up</td><td data-label="Result">✓ / reversed</td></tr><tr><td data-label="Input">ANGLE, roll the wing right</td><td data-label="Left elevon">up</td><td data-label="Right elevon">down</td><td data-label="Result">✓ / reversed</td></tr><tr><td data-label="Input">ANGLE, lower the nose</td><td data-label="Left elevon">up</td><td data-label="Right elevon">up</td><td data-label="Result">✓ / reversed</td></tr></tbody></table></div>
 <p>The last two rows check stabilization: the surfaces must oppose the tilt. Endpoints: give full roll plus full pitch and adjust <code>min</code>/<code>max</code> so that the servo does not hit a stop (if it buzzes under load, it is stalled), for example <code>servo 2 1100 1900 1500 -100</code>. Measure the throws with a ruler at the trailing edge of the elevon: h = c·sin δ. The calculation for an elevon with a 60 mm chord (actual script output):</p>
-<pre class="cli-block"><code>elevon  8 deg -&gt; 8.4 mm at trailing edge
+<div class="code-block"><pre class="cli-block"><code>elevon  8 deg -&gt; 8.4 mm at trailing edge
 elevon 12 deg -&gt; 12.5 mm at trailing edge
-elevon 15 deg -&gt; 15.5 mm at trailing edge</code></pre>
+elevon 15 deg -&gt; 15.5 mm at trailing edge</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Take the throws from the wing&#x27;s manual; if there is none, the guideline for the first flight is ±12° in roll. Reduce them through <code>manual_roll_rate</code>/<code>manual_pitch_rate</code> for MANUAL and through <code>roll_rate</code>/<code>pitch_rate</code> for the stabilized modes. Do not cut <code>min</code>/<code>max</code> instead of the throws: then the sum of roll and pitch gets clipped.</p>
 <h4 id="shag-7-akselerometr-orientatsiya-platy-i-tsentrovka" class="md-subheading">Step 7. Accelerometer, board alignment and CG</h4>
 <p>Accelerometer calibration: 6 positions (inav-intro). Board alignment: on the Status tab the model must follow the tilts of the wing; if the board is mounted rotated, you need <code>align_board_yaw</code> (decidegrees, 900 = 90°). Put the wing in its flight attitude per the manual: roll and pitch on Status are 0 ± 1°. The level-flight pitch in ANGLE is later adjusted with <code>fw_level_pitch_trim</code> (degrees, + = nose higher).</p>
 <p>The CG is calculated from the geometry (the formulas are in the aero-wing module). The wing: span 1.20 m, root chord 280 mm, tip chord 170 mm, the tip leading edge 200 mm behind the root one. The script <code>wing_setup.py</code> (actual script output):</p>
-<pre class="cli-block"><code>CG at 15% MAC: 126 mm from root LE
+<div class="code-block"><pre class="cli-block"><code>CG at 15% MAC: 126 mm from root LE
 CG at 18% MAC: 133 mm from root LE
 CG at 20% MAC: 138 mm from root LE
-MAC = 229 mm at y = 276 mm, MAC LE = 92 mm behind root LE</code></pre>
+MAC = 229 mm at y = 276 mm, MAC LE = 92 mm behind root LE</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Mark 126–138 mm on the root chord and aim for 133 mm. Balance with the battery, GPS and camera installed; the forward end of the range is safer for the first flight.</p>
 <h4 id="shag-8-batareya" class="md-subheading">Step 8. Battery</h4>
 <p>A 4S2P Li-Ion 21700 pack, 6000 mAh:</p>
-<pre class="cli-block"><code>set bat_cells = 4
+<div class="code-block"><pre class="cli-block"><code>set bat_cells = 4
 set vbat_max_cell_voltage = 420
 set vbat_warning_cell_voltage = 330
 set vbat_min_cell_voltage = 300
 set battery_capacity = 6000
 set battery_capacity_warning = 1500
-set battery_capacity_critical = 900</code></pre>
+set battery_capacity_critical = 900</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The calibration is done on hardware (Moving, B4). An example with the numbers from the script: multimeter 16.42 V, OSD 16.08 V, the old <code>vbat_scale</code> 1100 → 1100 × 16.42 / 16.08 = <strong>1123</strong>. After the flight, the flight controller counted 2860 mAh, the charger put in 3180 → 250 × 2860 / 3180 = <strong>225</strong>.</p>
 <h4 id="shag-9-rezhimy-i-arm" class="md-subheading">Step 9. Modes and arming</h4>
 <p>Modes (SITL verifies the assignments): ARM on a separate two-position switch; MANUAL on a separate switch, always available; ANGLE / NAV CRUISE / NAV RTH on a three-position switch; NAV LAUNCH on a separate switch (or <code>feature FW_LAUNCH</code>, and then the launch is enabled on every arm); AUTO TUNE and SERVO AUTOTRIM on a free channel (SERVO AUTOTRIM appears in the list only without <code>feature FW_AUTOTRIM</code>). Look up the reason for an arming block in <code>status</code> (inav-intro).</p>
 <h4 id="shag-10-failsafe" class="md-subheading">Step 10. Failsafe</h4>
-<pre class="cli-block"><code>set failsafe_procedure = RTH
+<div class="code-block"><pre class="cli-block"><code>set failsafe_procedure = RTH
 set failsafe_delay = 5
 set failsafe_throttle_low_delay = 0
 set failsafe_fw_roll_angle = -200
 set failsafe_fw_pitch_angle = 100
-set failsafe_fw_yaw_rate = -45</code></pre>
+set failsafe_fw_yaw_rate = -45</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><code>failsafe_delay</code> is in tenths of a second: 5 = 0.5 s (the firmware adds a fixed 200 ms, so failsafe activates 0.7 s after the last valid frame). <code>failsafe_throttle_low_delay = 0</code> is mandatory for a wing: otherwise, in a glide at zero throttle, failsafe decides that the aircraft is on the ground and simply disarms it in the air (Failsafe.md). The last three lines are the default values for the LAND spiral (without GPS, RTH turns into an emergency landing): −20° of bank to the left, a 10° dive, −45 °/s. They are written out explicitly so that they get into <code>diff all</code> as a deliberate decision. In SITL with a simulator, failsafe is triggered with the FAILSAFE mode switch. On hardware it is triggered by turning the radio off (B6).</p>
 <h4 id="shag-11-osd-gps-rth-i-kruzhenie" class="md-subheading">Step 11. OSD, GPS, RTH and the loiter</h4>
 <p>For GPS and compass see inav-gps; for the OSD see inav-intro and link-vtx (the minimum: voltage, mAh, satellites, the distance and arrow to home, the mode, throttle). Fixed-wing RTH:</p>
-<pre class="cli-block"><code>set nav_rth_alt_mode = AT_LEAST
+<div class="code-block"><pre class="cli-block"><code>set nav_rth_alt_mode = AT_LEAST
 set nav_rth_altitude = 5000
 set nav_rth_climb_first = ON
 set nav_rth_allow_landing = NEVER
 set nav_fw_loiter_radius = 6000
-set fw_loiter_direction = RIGHT</code></pre>
+set fw_loiter_direction = RIGHT</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><code>NEVER</code> means that over home the wing loiters and does not land. You land by hand. The same prohibition also turns off the <code>fwapproach</code> landing: even with a filled-in slot the wing stays in the circle (<a class="lesson-ref" href="inav-geozones-landing.html" data-lesson-ref="inav-geozones-landing"><code>inav-geozones-landing</code></a>). A radius of 60 m at a 15 m/s cruise requires 20.9° of bank (tan φ = 225 / (9.81·60)), so there is margin to 35° even in wind.</p>
 <h4 id="shag-12-avtozapusk" class="md-subheading">Step 12. Autolaunch</h4>
 <p>The default values are covered in inav-wing. For a 1.2 m, 1.6 kg wing:</p>
-<pre class="cli-block"><code>set nav_fw_launch_thr = 1700
+<div class="code-block"><pre class="cli-block"><code>set nav_fw_launch_thr = 1700
 set nav_fw_launch_motor_delay = 500
 set nav_fw_launch_climb_angle = 18
 set nav_fw_launch_timeout = 5000
 set nav_fw_launch_max_altitude = 3000
 set nav_fw_launch_max_angle = 45
-save</code></pre>
+save</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>With the 500 ms delay, the propeller of a pusher wing starts when the hand is already behind. <code>nav_fw_launch_max_altitude = 3000</code> ends the launch at 30 m. In RealFlight SITL, practice the throw itself: arm in NAV LAUNCH, throw, climb, exit to ANGLE with the sticks.</p>
 <h4 id="shag-13-bekap-sitl-chasti" class="md-subheading">Step 13. Backup of the SITL part</h4>
 <p><code>diff all</code> in the CLI → the file <code>inav-wing-sitl.txt</code>. Check that it has <code>mixer_profile 1</code> with <code>platform_type</code> and <code>smix</code>, the <code>servo</code> block, <code>failsafe_*</code>, <code>nav_fw_*</code>. This is the template for hardware: move it to the board and recalibrate the sensors, the battery and the servos.</p>

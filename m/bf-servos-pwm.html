@@ -138,16 +138,16 @@
 <ul><li><strong>Цель:</strong> по карте таймеров выбрать пад для сервы, не ломающий DShot, рассчитать импульс подвеса и <code>smix</code>, затем подключить серву от отдельного BEC и проверить стабилизацию камеры</li><li><strong>Оборудование и ПО:</strong> Python (<code>bf-servos-pwm.servo_lab.py</code>), конфиг платы из <code>betaflight/config</code> и исходник 4.5; плата (пример — SPEEDYBEEF405V4), серва, отдельный BEC 5–6 В, конденсатор, мультиметр, сервотестер или осциллограф</li><li><strong>Исходные данные:</strong> таблица <code>fullTimerHardware[]</code> и константы <code>servos.h</code>; даташит сервы (мкс/°); правила <code>smix</code> элевонов летающего крыла</li><li><strong>Шаги:</strong> 1–6 — расчёт на Python-модели (таймеры, пады, выходы, CAMSTAB, <code>smix</code>, частота кадров); железо: 1–7 — стол без пропов (сборка, <code>resource</code>, питание, импульс, Servos, моторы, подвес); полёт — по желанию</li><li><strong>Ожидаемый результат:</strong> таблица таймеров в заметках; выбранный пад; расчёт <code>rate</code> и импульса при 10° и 20°; <code>timer show</code> после <code>save</code>; ток сервы при упоре; угол камеры при наклоне рамы</li><li><strong>Критерии зачёта:</strong> серва 11.11 мкс/° даёт <code>rate</code> 56, 1612 и 1724 мкс; период 20 мс и 1500 ± 5 мкс; моторы без ошибок; наклон рамы на 20° компенсирован с ошибкой ≤ 3°; полностью — в «Самопроверке» в конце</li><li><strong>Типичные ошибки:</strong> пад сервы на канале таймера моторов — два мотора не крутятся или дёргаются; M5 при включённом <code>dshot_bitbang</code>; <code>rate</code> оставлен 100 — камера уходит на 36°; серва от 5 В полётника — перезагрузка</li><li><strong>Безопасность:</strong> стол — пропы сняты, АКБ через «дымоуловитель»; прерывание (снять питание, вернуть <code>diff all</code> «до») — запах, горячий BEC или серва, перезагрузка полётника, моторы дёргаются, серва гудит дольше 2 с; полёт — 1–2 м в ANGLE, никого ближе 15 м; прерывание — картинка трясётся сильнее, чем без стабилизации, сброс полётника, просадка 5 В в OSD</li></ul></div>
 <p>Основной путь — Python-модель. Скрипт и вывод сняты на исходнике 4.5.x (ветка <code>4.5-maintenance</code>, коммит <code>7dcc851</code>: в <code>version.h</code> стоит 4.5.6, но такого выпуска нет; последний выпуск 4.5.5, код <code>src/</code> совпадает с ним, кроме номера версии в <code>version.h</code>) и конфиге ветки <code>4.5-config</code>; формулы <code>servos.c</code> (<code>servoTable()</code>, <code>servoMixer()</code>, <code>writeServos()</code>) в 2025.12 не изменились, а драйверы таймеров переехали из <code>src/main/drivers/stm32/</code> в <code>src/platform/STM32/</code>, поэтому путь к <code>timer_stm32f4xx.c</code> для дерева 2025.12 другой. Betaflight SITL (4.5 и 2025.12) собран без <code>USE_SERVOS</code> (условие <code>!defined(SITL)</code> в <code>common_pre.h</code>), а сборка SITL в этой среде всё равно запрещена политикой. Скрипт <code>bf-servos-pwm.servo_lab.py</code> (рабочая папка курса, этап 6) читает конфиг платы из <code>betaflight/config</code> ветки <code>4.5-config</code> и исходник 4.5: таблицу <code>fullTimerHardware[]</code> (<code>timer_stm32f4xx.c</code>), константы <code>servos.h</code>, <code>servos.c</code>, <code>dshot_dpwm.h</code>. Затем он повторяет <code>timerGetByTagAndIndex()</code>, <code>servoDevInit()</code>, <code>writeServos()</code>, <code>servoTable()</code> и <code>servoMixer()</code> с целочисленной арифметикой C. Всё ниже — реальный прогон.</p>
 <h4 id="shag-1-karta-taymerov-nastoyashchey-platy" class="md-subheading">Шаг 1. Карта таймеров настоящей платы</h4>
-<pre class="cli-block"><code>python3 -I bf-servos-pwm.servo_lab.py configs/SPEEDYBEEF405V4/config.h ~/src/betaflight-4.5/src/main</code></pre>
+<div class="code-block"><pre class="cli-block"><code>python3 -I bf-servos-pwm.servo_lab.py configs/SPEEDYBEEF405V4/config.h ~/src/betaflight-4.5/src/main</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Ядро разбора — номер вхождения пина в таблице таймеров (<code>TIMER_PIN_MAP(i, pin, occurrence, dmaopt)</code>):</p>
-<pre class="cli-block"><code>def timer_by_occurrence(rows, pin, occ):
+<div class="code-block"><pre class="cli-block"><code>def timer_by_occurrence(rows, pin, occ):
     n = 0
     for p, tim, ch in rows:
         if p == pin:
             n += 1
             if n == occ:
-                return tim, ch</code></pre>
-<pre class="cli-block"><code>== 2. Timer map of SPEEDYBEEF405V4 (STM32F405), dshot_bitbang default DSHOT_BITBANG_OFF ==
+                return tim, ch</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 14 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>== 2. Timer map of SPEEDYBEEF405V4 (STM32F405), dshot_bitbang default DSHOT_BITBANG_OFF ==
 resource         pin   timer  ch       clock  dmaopt
 MOTOR1           B06   TIM4   CH1      84 MHz    0
 MOTOR2           B07   TIM4   CH2      84 MHz    0
@@ -160,10 +160,10 @@ MOTOR8           A15   TIM2   CH1      84 MHz    0
 SERVO1           B15   TIM12  CH2      84 MHz   -1
 CAMERA_CONTROL   B14   TIM12  CH1      84 MHz   -1
 LED_STRIP        A08   TIM1   CH1     168 MHz    0
-RX_PPM/UART2_RX  A03   TIM9   CH2     168 MHz   -1</code></pre>
+RX_PPM/UART2_RX  A03   TIM9   CH2     168 MHz   -1</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Пад S9 (B15) уже назначен как <code>SERVO 1</code> в конфиге платы, но делит TIM12 с CAMERA_CONTROL (B14). <code>USE_CAMERA_CONTROL</code> включается автоматически, если у платы есть <code>CAMERA_CONTROL_PIN</code> и в сборке есть VTX (<code>common_post.h</code>).</p>
 <h4 id="shag-2-kakie-pady-vyderzhat-50-gts-pri-dshot600" class="md-subheading">Шаг 2. Какие пады выдержат 50 Гц при DShot600</h4>
-<pre class="cli-block"><code>TIM3: DShot600 needs PSC 6 ARR 19 (bit 1.667 us); a 50 Hz servo needs PSC 83 ARR 19999 (frame 20 ms) -&gt; one timer cannot do both
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 11 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>TIM3: DShot600 needs PSC 6 ARR 19 (bit 1.667 us); a 50 Hz servo needs PSC 83 ARR 19999 (frame 20 ms) -&gt; one timer cannot do both
 pad/resource     timer  shares timer with  timer DShot (board)          dshot_bitbang = ON
 MOTOR5           TIM8   MOTOR6             OK                           RISK: bitbang pacer
 MOTOR7           TIM2   MOTOR8             OK                           OK
@@ -173,45 +173,45 @@ LED_STRIP        TIM1   -                  OK                           RISK: bi
 RX_PPM/UART2_RX  TIM9   -                  NO: UART RX pin              NO: UART RX pin
 == 4. servoDevInit(): outputs are taken in order until the first empty SERVO resource ==
 SERVO 1 NONE, SERVO 2 B10              -&gt; active: none
-SERVO 1 B15, SERVO 2 NONE, SERVO 3 A15 -&gt; active: SERVO 1=B15</code></pre>
+SERVO 1 B15, SERVO 2 NONE, SERVO 3 A15 -&gt; active: SERVO 1=B15</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Вывод: для подвеса из двух серв лучшие пады — S9 (TIM12, после отвязки камеры) и M7 (TIM2). M7 надёжнее M5: TIM2 не трогает ни DShot на TIM3/TIM4, ни bitbang, если его кто-то включит позже. Готовый конфиг (ответ на частый вопрос «как перенести серву на свободный пад, не сломав DShot»):</p>
-<pre class="cli-block"><code>resource CAMERA_CONTROL NONE
+<div class="code-block"><pre class="cli-block"><code>resource CAMERA_CONTROL NONE
 resource MOTOR 7 NONE
 resource SERVO 2 B10
 feature SERVO_TILT
 servo 0 1000 2000 1500 56 -1
 servo 1 1000 2000 1500 56 -1
-save</code></pre>
+save</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>После перезагрузки <code>timer show</code> должен показать <code>TIM2: CH3 : SERVO 2</code>, <code>TIM12: CH2 : SERVO 1</code>, моторы на TIM3/TIM4 (формат строк — по <code>showTimers()</code> в <code>cli.c</code>).</p>
 <h4 id="shag-3-chto-okazhetsya-na-kazhdom-vykhode" class="md-subheading">Шаг 3. Что окажется на каждом выходе</h4>
-<pre class="cli-block"><code>QUADX + SERVO_TILT + CHANNEL_FORWARDING:
+<div class="code-block"><pre class="cli-block"><code>QUADX + SERVO_TILT + CHANNEL_FORWARDING:
    SERVO 1 &lt;- servo[0] GIMBAL_PITCH; SERVO 2 &lt;- servo[1] GIMBAL_ROLL; SERVO 3 &lt;- rcData[4] = AUX1 raw, not constrained; SERVO 4 &lt;- rcData[5] = AUX2 raw, not constrained ...
 CUSTOMAIRPLANE (no features):
-   SERVO 1 &lt;- servo[2] FLAPS; SERVO 2 &lt;- servo[3] FLAPPERON_1; SERVO 3 &lt;- servo[4] FLAPPERON_2; SERVO 4 &lt;- servo[5] RUDDER ...</code></pre>
+   SERVO 1 &lt;- servo[2] FLAPS; SERVO 2 &lt;- servo[3] FLAPPERON_1; SERVO 3 &lt;- servo[4] FLAPPERON_2; SERVO 4 &lt;- servo[5] RUDDER ...</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Пан (рысканье) камеры в SERVO_TILT нет. Для пан/тилт без стабилизации проще CHANNEL_FORWARDING: крутилка AUX1 → SERVO 1 (тилт), AUX2 → SERVO 2 (пан). Для тилта со стабилизацией — SERVO_TILT, а пан через forwarding ляжет на SERVO 3.</p>
 <h4 id="shag-4-impuls-podvesa-v-camstab" class="md-subheading">Шаг 4. Импульс подвеса в CAMSTAB</h4>
-<pre class="cli-block"><code>servo: 90 deg over 1000 us -&gt; 11.11 us/deg; firmware adds rate/5 us per deg -&gt; rate = 5*11.11 = 56
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 8 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>servo: 90 deg over 1000 us -&gt; 11.11 us/deg; firmware adds rate/5 us per deg -&gt; rate = 5*11.11 = 56
  pitch |  rate 100 servo° |   rate 56  error
   -30° |   1000 us -45.0° |   1164 us  -0.2°
   -10° |   1300 us -18.0° |   1388 us  -0.1°
    10° |   1700 us +18.0° |   1612 us  +0.1°
    20° |   1900 us +36.0° |   1724 us  +0.2°
    30° |   2000 us +45.0° |   1836 us  +0.2°
-forward AUX pot at 1300 us as tilt offset, pitch +10 deg, rate 56: 1412 us; CAMSTAB off: 1300 us</code></pre>
+forward AUX pot at 1300 us as tilt offset, pitch +10 deg, rate 56: 1412 us; CAMSTAB off: 1300 us</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>С rate 100 при наклоне 20° серва уходит на 36° — камера «клюёт» в обратную сторону. Rate 56 держит горизонт с ошибкой ≤ 0.3°. Forward-канал (<code>servo 0 1000 2000 1500 56 4</code>) задаёт пилоту угол тилта крутилкой, стабилизация прибавляется сверху.</p>
 <h4 id="shag-5-smix-na-samoletnom-miksere" class="md-subheading">Шаг 5. <code>smix</code> на самолётном миксере</h4>
 <p>Элевоны летающего крыла из RC-источников: <code>smix 0 3 4 100 0 0 100 0</code>, <code>smix 1 3 5 100 0 0 100 0</code>, <code>smix 2 4 4 -100 0 0 100 0</code>, <code>smix 3 4 5 100 0 0 100 0</code>.</p>
-<pre class="cli-block"><code>RC roll 1700 pitch 1300 -&gt; servo3 (SERVO 2 pad) 1500 us, servo4 (SERVO 3 pad) 1100 us
+<div class="code-block"><pre class="cli-block"><code>RC roll 1700 pitch 1300 -&gt; servo3 (SERVO 2 pad) 1500 us, servo4 (SERVO 3 pad) 1100 us
 servo 3 1100 1900 1480 60 -1, roll 1700 pitch 1300 -&gt; servo3 1480 us (rate 60 % of 0, middle 1480)
 same servo, roll 2000 pitch 2000 -&gt; servo3 1900 us (each rule clamped to +-400 = width/2, 800*60/100 = 480, 1480+480 = 1960 -&gt; max 1900)
 rule min 30 max 70 (width 1000 -&gt; limits -200..+200), roll 2000 -&gt; servo3 1700 us
 smix reverse 4 5 r, pitch 1300 -&gt; servo3 1300 us, servo4 1700 us (servo 4 pitch reversed)
 rule 1 with rate 0 -&gt; table ends there: 1 of 4 rules active
-speed 10, PID 8000 Hz: 0 -&gt; 500 (1500 -&gt; 2000 us) in 50 loops =    6.2 ms</code></pre>
+speed 10, PID 8000 Hz: 0 -&gt; 500 (1500 -&gt; 2000 us) in 50 loops =    6.2 ms</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Цепочка такая: правило → обрезка min/max правила → сумма → × <code>rate</code> сервы → + <code>middle</code> → обрезка min/max сервы. Серва 3 (FLAPPERON_1) выходит на пад SERVO 2: первый физический выход занят FLAPS.</p>
 <h4 id="shag-6-chastota-kadrov" class="md-subheading">Шаг 6. Частота кадров</h4>
-<pre class="cli-block"><code>333 Hz: period  3003 us, ARR  3002; 1000-2000 us: OK; CLI max OK
-498 Hz: period  2008 us, ARR  2007; 1000-2000 us: OK; CLI max max 2500 us &gt;= period</code></pre>
+<div class="code-block"><pre class="cli-block"><code>333 Hz: period  3003 us, ARR  3002; 1000-2000 us: OK; CLI max OK
+498 Hz: period  2008 us, ARR  2007; 1000-2000 us: OK; CLI max max 2500 us &gt;= period</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Переход на реальное железо</h4>
 <p><strong>Стол, пропы сняты, АКБ через «дымоуловитель».</strong></p>
 <ol><li><code>diff all</code> → файл «до». Проверь сборку: <code>servo</code> и <code>smix</code> есть в <code>help</code> (список опций — по BUILD KEY из <code>status</code>). Нет — пересобери с SERVOS.</li><li>Введи конфиг шага 2 под свою плату: сначала <code>timer &lt;pin&gt; list</code> и <code>resource show all</code>. Пад сервы не должен делить таймер с моторами, LED_STRIP, CAMERA_CONTROL и пейсером bitbang. После <code>save</code> проверь <code>timer show</code>.</li><li>Питание: отдельный BEC 5–6 В (по серве), земля BEC ↔ GND полётника, сигнал с пада. Конденсатор 470–1000 мкФ на шине. Мультиметром на упоре (рукой придержи качалку на 1 с) запиши ток. Он должен быть меньше номинала BEC.</li><li>Импульс: тестер серв в режиме измерения или осциллограф/логический анализатор на паде. Ожидаемо: период 20.0 мс (50 Гц), ширина 1500 ± 5 мкс в центре. Пульт → AUX: 1000/2000 мкс на краях forward-канала.</li><li>Betaflight App → Servos (номера с 0) или Motors: значения совпадают с замером. Подбери <code>min</code>/<code>max</code> так, чтобы серва не упиралась в механику: гул и ток на краю — признак упора. Сократи ход на 20–50 мкс.</li><li>Моторы: на вкладке Motors без пропов каждый мотор крутится от своего ползунка, DShot-ошибок нет. Серва при этом не дёргается.</li><li>Подвес: <code>feature SERVO_TILT</code>, CAMSTAB на тумблер. Наклони раму рукой на 20° по тангажу — камера должна остаться горизонтальной (уровень или приложение-уровнемер на камере, допуск ±3°). Уходит вдвое дальше — уменьши <code>rate</code>. Уходит не в ту сторону — смени знак.</li></ol>

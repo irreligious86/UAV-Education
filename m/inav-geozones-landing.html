@@ -161,7 +161,7 @@
 <p>Лабораторная без железа и без симулятора: все ответы выводятся из формул и правил теории. Конфиги ниже — <strong>учебный пример, собран вручную</strong> из имён и форматов 9.1.0. Нужны калькулятор и лист в клетку.</p>
 <p>Точка арма и начало локальных координат: 50.0000000° с. ш., 30.0000000° в. д. (<code>500000000</code>, <code>300000000</code>). cos 50° = 0.64279, поэтому север N = Δlat × 0.01113195 м, восток E = Δlon × 0.0071555 м.</p>
 <h4 id="shag-1-dekodiruy-zony" class="md-subheading">Шаг 1. Декодируй зоны</h4>
-<pre class="cli-block"><code>feature GEOZONE
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 12 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>feature GEOZONE
 geozone 0 1 1 0 12000 0 1 4
 geozone 1 0 0 0 8000 0 2 2
 geozone 2 0 0 3000 0 0 3 2
@@ -172,23 +172,23 @@ geozone vertex 0 3 500036000 299958000
 geozone vertex 1 0 500031500 300014000
 geozone vertex 1 1 12000 0
 geozone vertex 2 0 499991000 299979000
-geozone vertex 2 1 6000 0</code></pre>
+geozone vertex 2 1 6000 0</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Для каждой зоны выпиши форму, тип, диапазон высот в метрах, действие. Переведи вершины в локальные метры. У зоны 0 северная сторона наклонная: найди её уравнение N(E).</p>
 <h4 id="shag-2-vosem-polozheniy" class="md-subheading">Шаг 2. Восемь положений</h4>
 <p>Остальные настройки <code>geozone_*</code> — по умолчанию, платформа — крыло. Для каждого положения определи: в каких зонах аппарат находится (с учётом высоты) и что сделает INAV.</p>
 <div class="table-wrap md-table-wrap" tabindex="0"><table class="md-table"><thead><tr><th>№</th><th>lat</th><th>lon</th><th>высота, м</th><th>состояние</th></tr></thead><tbody><tr><td data-label="№">1</td><td data-label="lat">500000000</td><td data-label="lon">300000000</td><td data-label="высота, м">0</td><td data-label="состояние">на земле, попытка арма</td></tr><tr><td data-label="№">2</td><td data-label="lat">500031500</td><td data-label="lon">300021000</td><td data-label="высота, м">50</td><td data-label="состояние">полёт в ANGLE</td></tr><tr><td data-label="№">3</td><td data-label="lat">500031500</td><td data-label="lon">300021000</td><td data-label="высота, м">100</td><td data-label="состояние">полёт в ANGLE</td></tr><tr><td data-label="№">4</td><td data-label="lat">500046800</td><td data-label="lon">299994600</td><td data-label="высота, м">60</td><td data-label="состояние">полёт в ANGLE</td></tr><tr><td data-label="№">5</td><td data-label="lat">500046800</td><td data-label="lon">300021000</td><td data-label="высота, м">60</td><td data-label="состояние">полёт в ANGLE</td></tr><tr><td data-label="№">6</td><td data-label="lat">499990100</td><td data-label="lon">299981800</td><td data-label="высота, м">0</td><td data-label="состояние">на земле, попытка арма</td></tr><tr><td data-label="№">7</td><td data-label="lat">499990100</td><td data-label="lon">299981800</td><td data-label="высота, м">40</td><td data-label="состояние">полёт в ACRO</td></tr><tr><td data-label="№">8</td><td data-label="lat">500000000</td><td data-label="lon">300000000</td><td data-label="высота, м">135</td><td data-label="состояние">полёт в ANGLE после набора в ACRO</td></tr></tbody></table></div>
 <p>Дополнительно: (а) что изменится в положении 1, если из конфига пропадёт строка <code>geozone vertex 0 3 …</code>? (б) что изменится в положении 8, если ANGLE включён не на 135, а на 125 м?</p>
 <h4 id="shag-3-vyberi-safehome" class="md-subheading">Шаг 3. Выбери safehome</h4>
-<pre class="cli-block"><code>safehome 0 1 500013000 300021000
+<div class="code-block"><pre class="cli-block"><code>safehome 0 1 500013000 300021000
 safehome 1 1 499988000 300016000
 safehome 2 0 500004500 300007000
-safehome 3 1 500012600 299986000</code></pre>
+safehome 3 1 500012600 299986000</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Арм в начале координат, <code>safehome_max_distance = 20000</code>. Посчитай расстояния, назови выбранный индекс. Куда прилетит аппарат при <code>safehome_usage_mode = RTH_FS</code> и RTH тумблером? Что будет при <code>safehome_max_distance = 15000</code>?</p>
 <h4 id="shag-4-postroy-zakhod" class="md-subheading">Шаг 4. Построй заход</h4>
 <p>Выбран safehome 3; дальше координаты считай от него: точка посадки (0; 0), первая координата — север, вторая — восток, метры. Конфиг: <code>fwapproach 3 5000 0 1 270 -180 0</code>, <code>nav_fw_land_approach_length = 40000</code>, <code>nav_fw_loiter_radius = 7500</code>, остальные <code>nav_fw_land_*</code> по умолчанию, дальномера нет.</p>
 <ol><li>Ветер дует с 120° со скоростью 5 м/с. Какой посадочный курс выберет INAV?</li><li>Посчитай h_fa, координаты и высоты <code>WP_FINAL_APPROACH</code>, <code>WP_LAND</code>, <code>WP_TURN</code>, длину отрезка base.</li><li>Найди наклон глиссады γ, расстояние от <code>WP_FINAL_APPROACH</code>, на котором линия цели касается земли и на котором выключается мотор. Где начнётся flare?</li><li>Тот же ветер, но 1 м/с: какой курс и какая попутная составляющая?</li><li>Ветер с 350°, 5 м/с: курс и координаты трёх точек.</li><li>Слот заменён на <code>fwapproach 3 5000 0 1 -270 -180 0</code>, ветер с 60°, 5 м/с. Что произойдёт?</li></ol>
 <h4 id="shag-5-naydi-tri-oshibki" class="md-subheading">Шаг 5. Найди три ошибки</h4>
-<pre class="cli-block"><code>feature GEOZONE
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 9 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>feature GEOZONE
 geozone 0 1 1 0 12000 0 1 4
 geozone vertex 0 0 499982000 299958000
 geozone vertex 0 1 499982000 300042000
@@ -196,7 +196,7 @@ geozone vertex 0 2 500054000 300042000
 safehome 3 1 500012600 299986000
 fwapproach 0 5000 0 1 270 -180 0
 set nav_rth_allow_landing = NEVER
-set safehome_usage_mode = RTH</code></pre>
+set safehome_usage_mode = RTH</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Владелец ждёт: зона держит крыло внутри поля, по RTH оно садится на safehome 3 заходом с курсом 270° или 180°. Назови три причины, по которым не произойдёт ни то, ни другое. (Запрет посадки <code>nav_rth_allow_landing = NEVER</code> как настройку failsafe крыла разбирает <a class="lesson-ref" href="inav-setup-wing.html" data-lesson-ref="inav-setup-wing"><code>inav-setup-wing</code></a>.)</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Переход на реальное железо</h4>
 <p>Порядок, если крыло есть. Пропеллер снят до пункта 4.</p>

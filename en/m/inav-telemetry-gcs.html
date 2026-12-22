@@ -161,13 +161,13 @@
 <p>The lab is a calculation exercise: no flight controller and no simulator. All the configurations below are a teaching example assembled by hand, not the output of a real aircraft. The numbers were recomputed with a script using the formulas from the theory.</p>
 <h4 id="shag-1-rasshifruy-damp-portov" class="md-subheading">Step 1. Decode the port dump</h4>
 <p>A fixed wing on an F405, six UARTs.</p>
-<pre class="cli-block"><code>serial 20 1 115200 115200 0 115200
+<div class="code-block"><pre class="cli-block"><code>serial 20 1 115200 115200 0 115200
 serial 0 64 115200 115200 0 115200
 serial 1 2 115200 115200 0 115200
 serial 2 17 57600 115200 9600 115200
 serial 3 288 115200 115200 57600 115200
 serial 4 33554433 115200 115200 0 115200
-serial 5 1 9600 115200 0 115200</code></pre>
+serial 5 1 9600 115200 0 115200</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Write down for each line: the port, the functions, at what baud rate and when each one works. Find the rule violations and write the corrected lines, keeping Bluetooth on UART6, LTM on UART3 and MAVLink on UART4.</p>
 <p>Answer. VCP is MSP. UART1 (64) is the receiver; with CRSF the baud rate is 420000, and the field is not used. UART2 (2) is GPS, 115200. UART3 (17 = 16 + 1) is MSP at 57600 while disarmed and LTM at 9600 while armed: the pair is allowed. UART4 (288 = 256 + 32) is MAVLink and SmartPort: two telemetry protocols on one port, not allowed. UART5 (33554433 = 33554432 + 1) is DisplayPort and MSP: not allowed. UART6 (1) is MSP at 9600, Bluetooth. There are four ports with MSP: VCP, UART3, UART5, UART6, which is more than three. The result: three violations, and after <code>save</code> and a reboot the whole table is reset to the default. The fix: <code>serial 3 256 115200 115200 57600 115200</code> and <code>serial 4 33554432 115200 115200 0 115200</code>; three MSP ports remain.</p>
 <h4 id="shag-2-byudzhet-mavlink" class="md-subheading">Step 2. The MAVLink budget</h4>
@@ -183,7 +183,7 @@ serial 5 1 9600 115200 0 115200</code></pre>
 <p>Choose the protocol and write down the settings: (a) a fixed wing with ELRS and an EdgeTX radio; (b) FrSky X-series: SBUS on UART1, S.Port on UART3, an F7 board; (c) an antenna tracker through a 9600 baud modem on UART4; (d) a companion on UART5, 115200.</p>
 <p>Answer. (a) CRSF: <code>serial 0 64 …</code>, <code>serialrx_provider = CRSF</code>, <code>feature TELEMETRY</code>; there is no separate port function; the telemetry ratio is in the ELRS Lua. (b) SmartPort: <code>serial 2 32 …</code>, a wire on TX, <code>telemetry_inverted = OFF</code>, <code>telemetry_halfduplex = ON</code>; for Lua dashboards <code>frsky_pitch_roll = ON</code>. (c) LTM: <code>serial 3 16 115200 115200 9600 115200</code>, <code>ltm_update_rate = NORMAL</code>: 303 bytes/s with 960 available. (d) MAVLink: <code>serial 4 256 115200 115200 115200 115200</code>, <code>mavlink_version = 2</code>, the rates per the budget.</p>
 <p>Now find three errors in the config of an aircraft that has (b), (c) and (d) all at once:</p>
-<pre class="cli-block"><code>feature -TELEMETRY
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 10 · expand to read, or copy</summary><pre class="cli-block"><code>feature -TELEMETRY
 serial 0 64 115200 115200 0 115200
 serial 2 32 115200 115200 0 115200
 serial 3 16 115200 115200 9600 115200
@@ -192,7 +192,7 @@ set serialrx_provider = SBUS
 set telemetry_inverted = OFF
 set telemetry_halfduplex = OFF
 set ltm_update_rate = NORMAL
-set mavlink_version = 2</code></pre>
+set mavlink_version = 2</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Answer. (1) <code>feature -TELEMETRY</code>: the telemetry task is not started, and all three protocols are silent. (2) <code>telemetry_halfduplex = OFF</code> with a single wire on TX: the port is opened as separate lines, the flight controller does not hear the receiver polls, and SmartPort is silent. (3) The MAVLink port has a telemetry baud rate of 0, which is <code>AUTO</code>, 57600, while the companion expects 115200. The LTM line is fine.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Moving to real hardware</h4>
 <p>The propellers stay off for all items.</p>

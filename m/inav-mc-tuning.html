@@ -95,10 +95,10 @@
 <ul><li>фильтры гироскопа (<code>gyro_*</code>, <code>dynamic_gyro_notch_*</code>, <code>setpoint_kalman_*</code>, <code>rpm_gyro_*</code>) и <code>looptime</code> — общие для всех профилей;</li><li><code>nav_mc_hover_thr</code> — в батарейном профиле (<code>battery_profile</code>);</li><li>ограничения навигации (<code>nav_mc_bank_angle</code>, скорости, <code>nav_mc_braking_*</code>) — общие.</li></ul>
 <h4 id="rate-kontur-ot-tselogo-chisla-k-koeffitsientu" class="md-subheading">Rate-контур: от целого числа к коэффициенту</h4>
 <p><code>pid_type = AUTO</code> (значения <code>NONE</code>, <code>PID</code>, <code>PIFF</code>, <code>AUTO</code>) на мультироторе выбирает регулятор PID с Control Derivative, на самолёте, ровере и лодке — PIFF. Регулятор работает в °/с и считает во float; целые числа из профиля делятся на константы <code>flight/pid.h</code>:</p>
-<pre class="cli-block"><code>kP  = mc_p_*  / 31      ед. / (°/с)       P = kP · (setpoint − gyro)
+<div class="code-block"><pre class="cli-block"><code>kP  = mc_p_*  / 31      ед. / (°/с)       P = kP · (setpoint − gyro)
 kI  = mc_i_*  / 4       ед. / (°/с · с)   I += kI · ошибка · dt
 kD  = mc_d_*  / 1905    ед. / (°/с²)      D = −kD · d(gyro)/dt · dBoost
-kCD = mc_cd_* / 7270    ед. / (°/с²)      CD = kCD · d(setpoint)/dt</code></pre>
+kCD = mc_cd_* / 7270    ед. / (°/с²)      CD = kCD · d(setpoint)/dt</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>«Ед.» — единицы <code>axisPID</code>: сумма ограничена ±500 по крену и тангажу и ±400 по рысканию, ±500 — полный ход оси в миксере (<a class="lesson-ref" href="inav-mixer-vtol.html" data-lesson-ref="inav-mixer-vtol"><code>inav-mixer-vtol</code></a>). CD — аналог feedforward Betaflight: реагирует на движение стика, а не на ошибку; сигнал setpoint перед ним сглаживает PT3 <code>mc_cd_lpf_hz</code> (30 Гц). D считается только по гироскопу.</p>
 <div class="table-wrap md-table-wrap" tabindex="0"><table class="md-table"><thead><tr><th>Ось</th><th>P</th><th>I</th><th>D</th><th>CD</th><th>kP</th><th>kI</th><th>kD</th><th>kCD</th></tr></thead><tbody><tr><td data-label="Ось">Крен, тангаж (<code>mc_*_roll</code>, <code>mc_*_pitch</code>)</td><td data-label="P">40</td><td data-label="I">30</td><td data-label="D">23</td><td data-label="CD">60</td><td data-label="kP">1.290</td><td data-label="kI">7.5</td><td data-label="kD">0.01207</td><td data-label="kCD">0.00825</td></tr><tr><td data-label="Ось">Рыскание (<code>mc_*_yaw</code>)</td><td data-label="P">85</td><td data-label="I">45</td><td data-label="D">0</td><td data-label="CD">60</td><td data-label="kP">2.742</td><td data-label="kI">11.25</td><td data-label="kD">0</td><td data-label="kCD">0.00825</td></tr></tbody></table></div>
 <p>Диапазон каждого числа 0…255. Пример: ошибка 50 °/с при <code>mc_p_roll = 40</code> даёт P = 64.5 ед., то есть 13 % хода. Масштабы в 8.0.1 те же.</p>
@@ -108,8 +108,8 @@ kCD = mc_cd_* / 7270    ед. / (°/с²)      CD = kCD · d(setpoint)/dt</code>
 <p><strong>Предупреждение: на мультироторе `tpa_rate` не больше 100.</strong> Диапазон до 200 в 9.x сделан для самолётной ветки, где множитель зажат в пределах 0.3…2.0. В мультироторной ветке нижней границы нет: множитель проходит через ноль на газе breakpoint + (2000 − breakpoint) · 100 / <code>tpa_rate</code> и дальше отрицателен. Пример для <code>tpa_rate</code> = 150 и breakpoint 1500: на газе 1700 множитель (100 − 150 · 200 / 500) / 100 = 0.40; около 1833 он равен нулю — P, D и CD выключены; на 1900 — (100 − 150 · 400 / 500) / 100 = −0.20, на 1999 — −0.50. Отрицательный множитель меняет знак P, D и CD: регулятор усиливает ошибку вместо того, чтобы её убирать, и аппарат на большом газу раскачивает и переворачивает сам себя; I при этом работает как обычно и не спасает. При <code>tpa_rate</code> = 200 ноль наступает уже на газе 1750, а на 1999 множитель почти −1. CLI такое значение принимает молча. И ровно 100 — не безопасный максимум: на полном газу множитель 0, стабилизации по P и D нет. Подстройка в полёте ограничена теми же 0…200: функция 54 в <code>adjrange</code> на мультироторе может увести <code>tpa_rate</code> за 100 прямо в воздухе (<a class="lesson-ref" href="inav-adjustments.html" data-lesson-ref="inav-adjustments"><code>inav-adjustments</code></a>). Новые в 9.x <code>apa_pow</code> и <code>tpa_pitch_compensation</code> относятся к самолёту.</p>
 <h4 id="reyty-i-expo" class="md-subheading">Рейты и expo</h4>
 <p><code>roll_rate</code>, <code>pitch_rate</code> (4…180) и <code>yaw_rate</code> (1…180) заданы в десятках °/с: умолчание 20 — это 200 °/с на полном стике. Число из Betaflight сюда переносить нельзя. <code>rc_expo</code> = 70 и <code>rc_yaw_expo</code> = 20 (0…100) меняют только форму кривой. Формула из <code>fc/rc_curves.c</code>, s — отклонение стика от −1 до 1 после мёртвой зоны (<code>deadband</code> = 2), e = expo / 100:</p>
-<pre class="cli-block"><code>rcCommand = lrint(500 · s · (1 − e · (1 − s²)))        −500…500, целое
-ω = rcCommand / 500 · rate · 10                        °/с</code></pre>
+<div class="code-block"><pre class="cli-block"><code>rcCommand = lrint(500 · s · (1 − e · (1 − s²)))        −500…500, целое
+ω = rcCommand / 500 · rate · 10                        °/с</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>При умолчаниях половина стика даёт 119 / 500 · 200 = 47.6 °/с, а не 100: expo 70 сильно «прижимает» центр. <code>manual_roll_rate</code>, <code>manual_pitch_rate</code>, <code>manual_yaw_rate</code> (в процентах) и <code>manual_rc_expo</code> работают только в режиме MANUAL, которого на мультироторе нет, — их не трогай. <code>thr_mid</code> = 50 и <code>thr_expo</code> = 0 задают кривую газа.</p>
 <h4 id="angle-i-horizon" class="md-subheading">ANGLE и HORIZON</h4>
 <p>Угловой контур — один P: setpoint скорости = ошибка угла × <code>mc_p_level</code> / 6.56, ограничение — рейт оси. При умолчании 20 это 3.05 1/с: ошибка 10° даёт 30.5 °/с. Остальные два числа — не I и не D:</p>
@@ -154,7 +154,7 @@ kCD = mc_cd_* / 7270    ед. / (°/с²)      CD = kCD · d(setpoint)/dt</code>
 <p>Железо и симулятор не нужны: хватит калькулятора. Все числа ниже получены скриптом, который повторяет арифметику <code>ez_tune.c</code>, <code>rc_curves.c</code> и <code>pid.c</code>; фрагменты конфигов — учебные примеры, собранные вручную по именам 9.1.0, это не вывод реального аппарата.</p>
 <h4 id="shag-1-koeffitsienty-i-reyt-po-fragmentu-diff" class="md-subheading">Шаг 1. Коэффициенты и рейт по фрагменту <code>diff</code></h4>
 <p>Учебный пример, собран вручную:</p>
-<pre class="cli-block"><code># control_profile
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 19 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code># control_profile
 control_profile 1
 
 set mc_p_pitch = 48
@@ -172,7 +172,7 @@ set tpa_breakpoint = 1600
 set rc_expo = 60
 set roll_rate = 36
 set pitch_rate = 36
-set yaw_rate = 25</code></pre>
+set yaw_rate = 25</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Найди: а) kP, kI, kD и kCD крена и тангажа; б) P-составляющую крена при ошибке 50 °/с и её долю от предела; в) скорость крена на полном стике и на 60 % хода; г) во сколько раз TPA ослабит P и D при газе 1800 и что станет с I; д) setpoint скорости в ANGLE при ошибке угла 10° и предел угла в градусах. <code>diff</code> печатает только отличия от умолчаний: чего в нём нет, то берётся из таблицы умолчаний.</p>
 <h4 id="shag-2-ez-tune-tri-nabora-polzunkov" class="md-subheading">Шаг 2. EZ Tune: три набора ползунков</h4>
 <p>Посчитай значения, которые запишет EZ Tune, для наборов A, B и C и заполни таблицу (PID трёх осей, рейты, expo, пять значений фильтров, <code>d_boost_min</code>). Дробную часть отбрасывай.</p>
@@ -183,7 +183,7 @@ set yaw_rate = 25</code></pre>
 <ol><li>POSHOLD. Летишь 10 м/с, отпускаешь стик. Аппарат останавливается через 16 м, потом возвращается на 4 м назад. <code>nav_mc_pos_deceleration_time = 120</code>.</li><li>RTH. Набор до высоты возврата идёт со скоростью 1.5 м/с, газ около 1600 из 2000. В <code>diff</code> стоит <code>nav_mc_auto_climb_rate = 150</code>.</li><li>POSHOLD. Аппарат кружит вокруг точки, радиус растёт с 2 до 6 м за 20 с. В ANGLE летает нормально. В логе <code>navTgtPos</code> постоянна, <code>navPos</code> описывает спираль.</li><li>ALTHOLD после обновления с 8.0. Высота колеблется на ±0.5 м с периодом около 1 с, <code>rcCommand[3]</code> качается на ±150 вокруг 1480. В <code>diff</code>: <code>nav_mc_vel_z_p = 150</code>, <code>nav_mc_hover_thr</code> не задан.</li></ol>
 <h4 id="shag-4-tri-oshibki-v-konfige" class="md-subheading">Шаг 4. Три ошибки в конфиге</h4>
 <p>Учебный пример, собран вручную. Квадрокоптер 7 дюймов, владелец пришёл с Betaflight. Найди три ошибки и последствия каждой.</p>
-<pre class="cli-block"><code>serial 1 2 115200 115200 0 115200
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 18 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>serial 1 2 115200 115200 0 115200
 serial 2 64 115200 115200 0 115200
 set looptime = 500
 set gyro_main_lpf_hz = 110
@@ -200,7 +200,7 @@ set max_angle_inclination_rll = 300
 set max_angle_inclination_pit = 300
 set ez_enabled = ON
 set ez_filter_hz = 90
-set ez_response = 80</code></pre>
+set ez_response = 80</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Переход на реальное железо</h4>
 <p>Порядок тот же, что в таблице «Порядок настройки GPS-коптера». Пропы снимаются на всё время работы с CLI и ставятся только перед полётом. Перед первым вылетом после смены PID или фильтров: бэкап <code>diff all</code> (<a class="lesson-ref" href="inav-cli-backup.html" data-lesson-ref="inav-cli-backup"><code>inav-cli-backup</code></a>), тумблер ANGLE на известной позиции, никого ближе 15 м (для 7″+ — 30 м), на 7″+ назначен тумблер PREARM. Высота: в ручных режимах — не больше 3 м, проверки навигационных режимов (ALTHOLD, POSHOLD, остановки со скорости) — на 5–10 м. При осцилляциях или уводе — ANGLE и посадка. После 30 секунд висения — посадка и проверка моторов рукой. Горячие моторы означают, что фильтры пропускают шум: верни прежний срез. За один вылет меняй одну группу настроек. Критерии для железа: в логе висения <code>gyroADC</code> повторяет <code>axisRate</code> без колебаний; в ALTHOLD высота держится в пределах ±0.5 м; после отпускания стика в POSHOLD аппарат не возвращается назад больше чем на 1 м.</p>
 <p>Самопроверка: лабораторная выполнена, когда:</p>

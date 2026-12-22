@@ -91,7 +91,7 @@
       <div class="gc-prose module-body">
 <h2 id="teoriya">Theory</h2>
 <h4 id="chto-khranit" class="md-subheading">What to store</h4>
-<pre class="cli-block"><code>fleet/                     # repository root: CI runs every path below from here
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 15 · expand to read, or copy</summary><pre class="cli-block"><code>fleet/                     # repository root: CI runs every path below from here
   fleet.yaml               # manifest: site, craft list, firmware versions, config paths
   schema/fleet.schema.json # JSON Schema for fleet.yaml
   viking2/
@@ -105,7 +105,7 @@
     check_configs.py       # invariant checks
     sitl_fs_test.py        # failsafe autotest in SITL
   .yamllint
-  .github/workflows/config-ci.yml</code></pre>
+  .github/workflows/config-ci.yml</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Rules: one commit is one change with a reason (&quot;D roll 38→42: bounce-back 18%→9%, log 2026-11-08-03&quot;); no reason, no commit. Binary logs do not go into the repository (Git LFS or releases).</p>
 <p>The <code>fleet.yaml</code> manifest is the only place that records which aircraft flies which firmware and which file is its config. The check script takes the firmware version and the site&#x27;s obstacle height from there instead of guessing them; that is why the manifest is itself validated against a schema, and a typo in it breaks CI before the config checks even run.</p>
 <h4 id="snyat-konfig-avtomaticheski" class="md-subheading">Exporting the config automatically</h4>
@@ -147,7 +147,7 @@
 <p>The main path is a local run of the same commands as in the workflow, on real files: <code>viking2/betaflight/diff-all.txt</code> is a <code>diff all</code> from Betaflight 4.5.3 SITL (the lab of the CLI automation module: <code>failsafe_delay = 10</code>, <code>failsafe_procedure = GPS-RESCUE</code>, <code>d_roll = 30</code>, <code>d_min_roll = 20</code>, <code>feature -GPS</code>); <code>hex1/ardupilot/params.param</code> is 1015 ArduCopter 4.7.2 parameters from a SITL log (the lab of the &quot;Python for flight data analysis&quot; module, where <code>FS_THR_ENABLE = 0</code> for the sake of RC override). Environment: Python 3.13, <code>pip install yamllint==1.38.0 check-jsonschema==0.39.0</code> (PyYAML 6.0.4 comes in as a dependency).</p>
 <h4 id="shag-1-repozitoriy" class="md-subheading">Step 1. Repository</h4>
 <p>The structure above; the first commit is the current configs with a README (hardware, versions). <code>.gitattributes</code> for LFS on <code>.bin/.BFL</code>. The manifest, the schema and the linter settings:</p>
-<pre class="cli-block"><code># --- fleet.yaml ---
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 55 · expand to read, or copy</summary><pre class="cli-block"><code># --- fleet.yaml ---
 # Fleet manifest: one entry per aircraft; CI validates it against schema/fleet.schema.json
 site:
   name: field-north
@@ -201,12 +201,12 @@ rules:
   line-length: {max: 120}
   truthy: {allowed-values: [&quot;true&quot;, &quot;false&quot;], check-keys: false}
   comments: {min-spaces-from-content: 1}
-  document-start: disable</code></pre>
+  document-start: disable</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="shag-2-eksport-skriptom" class="md-subheading">Step 2. Export by script</h4>
 <p><code>export_bf.py</code> or <code>param save</code> on command; commit &quot;snapshot before tuning&quot;. For the lab the export is already done: the files above come from two SITL runs with no manual edits (only the <code>SIM_*</code> lines were removed from the <code>.param</code>).</p>
 <h4 id="shag-3-invarianty-ci" class="md-subheading">Step 3. Invariants + CI</h4>
 <p>Write <code>check_configs.py</code> with 5+ rules and <code>.github/workflows/config-ci.yml</code> with the same four checks you run locally. Break a rule on purpose → CI goes red → fix it.</p>
-<pre class="cli-block"><code>&quot;&quot;&quot;Check every config listed in fleet.yaml against invariants. Exit 1 on any ERROR.
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 87 · expand to read, or copy</summary><pre class="cli-block"><code>&quot;&quot;&quot;Check every config listed in fleet.yaml against invariants. Exit 1 on any ERROR.
 Betaflight: `diff all` text (4.5.x / 2025.12.x). ArduPilot: .param (&quot;NAME,VALUE&quot; or &quot;NAME VALUE&quot;).
 &quot;&quot;&quot;
 import os, re, sys
@@ -292,8 +292,8 @@ if __name__ == &quot;__main__&quot;:
         for e in errs:
             print(&quot;   ERROR&quot;, e)
         bad += len(errs)
-    sys.exit(1 if bad else 0)</code></pre>
-<pre class="cli-block"><code># .github/workflows/config-ci.yml
+    sys.exit(1 if bad else 0)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">YAML · lines: 26 · expand to read, or copy</summary><pre class="cli-block"><code># .github/workflows/config-ci.yml
 name: config-ci
 on:
   pull_request:
@@ -318,11 +318,11 @@ jobs:
       - name: Workflow schema
         run: check-jsonschema --builtin-schema vendor.github-workflows .github/workflows/*.yml
       - name: Config invariants
-        run: python3 tools/check_configs.py fleet.yaml</code></pre>
+        run: python3 tools/check_configs.py fleet.yaml</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Keep rules whose parameters were renamed between versions (<code>RTL_ALT</code> → <code>RTL_ALT_M</code> in 4.7) with both names, or check the firmware version from the aircraft&#x27;s README. For Betaflight, the same approach on the <code>set name = value</code> lines of the <code>diff all</code>.</p>
 <h4 id="shag-4-prognat-ci-lokalno-pyat-sluchaev" class="md-subheading">Step 4. Run CI locally: five cases</h4>
 <p>The script below runs the chain of checks from the workflow (with <code>&amp;&amp;</code>, as in the job) five times: (A) the snapshot as exported; (B) the fix: RC and battery failsafe, geofence, RTL 30 m, notch, Betaflight failsafe <code>DROP</code>; (C) a mutation test: <code>FS_THR_ENABLE</code> back to 0; (D) in the manifest the viking2 firmware was bumped to 2025.12.5 while the <code>diff all</code> was left from 4.5.3; (E) a typo in the manifest. Run it as <code>bash run_ci_lab.sh &lt;copy of fleet/&gt;</code>: a copy, because the script edits files with <code>sed</code>.</p>
-<pre class="cli-block"><code>#!/bin/bash
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Bash · lines: 20 · expand to read, or copy</summary><pre class="cli-block"><code>#!/bin/bash
 # Local run of the config-ci job, step by step (same commands as .github/workflows/config-ci.yml).
 cd &quot;$1&quot; || exit 2
 ci() { yamllint --strict . &amp;&amp; check-jsonschema --schemafile schema/fleet.schema.json fleet.yaml \
@@ -341,8 +341,8 @@ sed -i &#x27;s/^FS_THR_ENABLE,0$/FS_THR_ENABLE,1/&#x27; $p
 echo &quot;== D. firmware bumped in fleet.yaml, diff left from 4.5.3&quot;
 sed -i &#x27;s/firmware: &quot;4.5.3&quot;/firmware: &quot;2025.12.5&quot;/&#x27; fleet.yaml; ci
 echo &quot;== E. typo in the manifest: stack: inav, firmware: 4.7&quot;
-sed -i -e &#x27;s/stack: ardupilot/stack: inav/&#x27; -e &#x27;s/firmware: &quot;4.7.2&quot;/firmware: &quot;4.7&quot;/&#x27; fleet.yaml; ci</code></pre>
-<pre class="cli-block"><code>== A. snapshot as exported
+sed -i -e &#x27;s/stack: ardupilot/stack: inav/&#x27; -e &#x27;s/firmware: &quot;4.7.2&quot;/firmware: &quot;4.7&quot;/&#x27; fleet.yaml; ci</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 38 · expand to read, or copy</summary><pre class="cli-block"><code>== A. snapshot as exported
 ok -- validation done
 ok -- validation done
 viking2  betaflight 4.5.3     1 ERROR(S)
@@ -379,11 +379,11 @@ CI exit code: 1
 Schema validation errors were encountered.
   fleet.yaml::$.craft[1].stack: &#x27;inav&#x27; is not one of [&#x27;betaflight&#x27;, &#x27;ardupilot&#x27;]
   fleet.yaml::$.craft[1].firmware: &#x27;4.7&#x27; does not match &#x27;^[0-9]+\\.[0-9]+\\.[0-9]+$&#x27;
-CI exit code: 1</code></pre>
+CI exit code: 1</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>What the output proves. In case A all six violations present in the files are caught: five for <code>hex1</code> and the silent failsafe fix for <code>viking2</code>; exit code 1, so a PR with this snapshot will not merge. B is green, and it is the only green one, so the rules are not &quot;always red&quot;. C gives exactly one error for exactly one mutation. In D the version check fired before the rules: a 4.5.3 file for 2025.12.5 firmware gives both the version mismatch and the obsolete name <code>d_min_roll</code>. In E the schema stopped the job before the config checks, pointing to the path <code>$.craft[1].stack</code>.</p>
 <h4 id="shag-5-sitl-test-failsafe-na-konfige-parka" class="md-subheading">Step 5. A SITL failsafe test on the fleet config</h4>
 <p><code>sitl_fs_test.py</code> is a test that does not touch <code>FS_THR_ENABLE</code> but loads the aircraft&#x27;s <code>.param</code> through <code>--defaults</code>. Run it on the fixed config and on the mutant:</p>
-<pre class="cli-block"><code>&quot;&quot;&quot;RC-failsafe test of the FLEET config in ArduCopter SITL: loads copter.parm + the aircraft&#x27;s .param,
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 57 · expand to read, or copy</summary><pre class="cli-block"><code>&quot;&quot;&quot;RC-failsafe test of the FLEET config in ArduCopter SITL: loads copter.parm + the aircraft&#x27;s .param,
 never sets FS_THR_ENABLE itself. Exit 0 = RTL/LAND within 5 s of SIM_RC_FAIL=1, else 1.
 Usage: python3 -I sitl_fs_test.py &lt;arducopter&gt; &lt;copter.parm&gt; &lt;aircraft.param&gt; &lt;workdir&gt;
 &quot;&quot;&quot;
@@ -439,7 +439,7 @@ sys.exit(code)
 # PASS: mode RTL 1.0 s after RC loss          exit=0, 60 s
 # python3 -I sitl_fs_test.py arducopter copter.parm mut.param fs_mut                     (FS_THR_ENABLE,0)
 # FS_THR_ENABLE in SITL = 0.0
-# FAIL: mode still GUIDED 5 s after RC loss   exit=1, 64 s</code></pre>
+# FAIL: mode still GUIDED 5 s after RC loss   exit=1, 64 s</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Compare it with the teaching example in the course repository: [examples/sitl-pymavlink](https://github.com/irreligious86/UAV-Education/tree/main/examples/sitl-pymavlink) (<code>test_failsafe.py</code> + <code>ci.yml</code>). The example sets <code>FS_THR_ENABLE = 1</code> itself and pins <code>actions/checkout@v4</code> by tag; for a fleet, take the approach from <code>sitl_fs_test.py</code> and the SHAs from the theory table. One PR with a parameter change, a description, CI and a merge.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Moving to real hardware</h4>
 <p>CI checks files, not the aircraft, so the last step is to confirm that the aircraft has the same thing as git. Props off. Betaflight: after flashing the config, take a <code>diff all</code> with the same command as for the repository and compare it with the file from the tag by key (<code>parse_diff</code> from the CLI automation module); the difference must be empty, and if the firmware fixed something on <code>save</code>, the difference will show it. ArduPilot: <code>param fetch</code> + <code>param save</code> and a <code>diff</code> against the file from the tag; then the failsafe stages of <a class="lesson-ref" href="f-safety.html" data-lesson-ref="f-safety"><code>f-safety</code></a> («Testing failsafe: four stages») as in <a class="lesson-ref" href="ap-safety-fs.html" data-lesson-ref="ap-safety-fs"><code>ap-safety-fs</code></a>: on the bench, props off, armed in STABILIZE with the throttle at zero, transmitter off → disarm within about 1 s; then at 5 m with nobody within 15 m (30 m for 7″ and larger) and a spotter, first RTL from a switch (<code>RCx_OPTION = 4</code>), and only then the transmitter off; the expected mode is RTL or LAND within <code>RC_FS_TIMEOUT</code>. Abort: if the mode has not changed to RTL or LAND within 2 × <code>RC_FS_TIMEOUT</code> (2 s), switch the transmitter on, change the mode and land by hand. For the Betaflight craft (failsafe DROP) the check ends on the bench: DROP is never tested in flight. Abort: if the file on the aircraft differs from the tag in any way, do not fly until the difference is explained. Criteria on hardware: the &quot;aircraft − tag&quot; difference is empty for both stacks; the release tag points to a commit with green CI; the field failsafe test gives the mode that SITL checked.</p>

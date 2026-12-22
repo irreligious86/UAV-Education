@@ -107,9 +107,9 @@
 <h4 id="metriki-kanala-i-kak-ikh-merit" class="md-subheading">Link metrics and how to measure them</h4>
 <ul><li><strong>RTT</strong>, from sending to the reply: <code>TIMESYNC</code>, or <code>MAV_CMD_REQUEST_MESSAGE</code> and its reply, or a heartbeat echo through a message of your own. Use the median and the 95th percentile, not the mean.</li><li><strong>Loss</strong>, from gaps in seq (the mav-protocol module) and from <code>RADIO_STATUS.rxerrors</code>.</li><li><strong>Jitter</strong>, the spread of the intervals between packets of a stream with a nominal rate.</li><li><strong>Throughput</strong>, the sum of frame sizes per second; compare it with the link budget.</li></ul>
 <p>You can reproduce impairment on Linux without a radio:</p>
-<pre class="cli-block"><code>sudo tc qdisc add dev lo root netem delay 120ms 40ms distribution normal loss 5%
+<div class="code-block"><pre class="cli-block"><code>sudo tc qdisc add dev lo root netem delay 120ms 40ms distribution normal loss 5%
 # ... measurements ...
-sudo tc qdisc del dev lo root</code></pre>
+sudo tc qdisc del dev lo root</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="bezopasnost-kanala" class="md-subheading">Link security</h4>
 <p>MAVLink signing protects against spoofed commands, a VPN against eavesdropping and spoofing on the IP segment, frequency hopping and AES in the radio on the radio segment. None of these protects against jamming; what protects you there are failsafe procedures and autonomy (the nav-resilience module).</p>
 <h4 id="mesto-v-sisteme" class="md-subheading">Place in the system</h4>

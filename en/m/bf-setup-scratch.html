@@ -118,16 +118,16 @@
 <ul><li><strong>Goal:</strong> go through a from-scratch Betaflight setup in SITL (modes, arming, failsafe, backup and restore), compute the battery calibration, then repeat it on your aircraft up to the first hover</li><li><strong>Equipment and software:</strong> Betaflight 4.5.5 or 2025.12.5 SITL, Betaflight App 2025.12 via websockify, Python; your Quad X, an ELRS radio, a multimeter, an ammeter, a charger, Blackbox</li><li><strong>Input data:</strong> a 6S 1300 mAh example: multimeter 24.42 V vs 24.04 V on the FC, quiescent 0.42 A vs 0.19 A, 905 mAh in the OSD vs 1032 mAh from the charger; <code>vbat_scale</code> 110, <code>ibata_scale</code> 400</li><li><strong>Steps:</strong> 1–7: SITL and the Python calculation; hardware: 1–12 on the bench without props (firmware, ports, channels, motors, calibrations, modes, failsafe, OSD, GPS Rescue), 13: the first hover in the field, 14: the first tuning and the backup</li><li><strong>Expected result:</strong> a SITL <code>diff all</code> in your repository; the arming and failsafe script log; the channel table; the voltage error at two points; Stage 2 failsafe recorded; a 60 s hover log and the hover throttle in the aircraft log</li><li><strong>Pass criteria:</strong> an arm with motors at 0.07, the <code>THROTTLE</code> block, <code>FAILSAFE</code>/<code>BOXFAILSAFE</code>, then <code>ARMSWITCH</code>; calibration 112, 230 mA, 351; a voltage error under 0.05 V per cell; mAh within 5 %; hover throttle 12–60 %; the full criteria are in the self-check at the end</li><li><strong>Typical errors:</strong> the <code>ANGLE</code> flag in SITL means the script is not feeding FDM; if failsafe does not disarm at once, <code>failsafe_switch_mode = STAGE2</code> is missing; if the aircraft flips at takeoff, the motor order or direction is wrong</li><li><strong>Safety:</strong> props off until item 13, the first power-up through a smoke stopper; ESC calibration only with all props off; the first hover over grass, nobody within 15 m (30 m for 7″ and larger), the pilot 5 m behind, at 1–1.5 m for 60 s; disarm on a roll or spin at liftoff; land on oscillation, throttle above 60 % or below 12 %, or a hot motor; GPS Rescue only after item 13, from a switch at 30–50 m</li></ul></div>
 <h4 id="shag-1-sobrat-sitl-podklyuchit-betaflight-app-sokhranit" class="md-subheading">Step 1. Build SITL, connect Betaflight App, save the initial config</h4>
 <p>Step 1 of 17. The commands and the output were captured on the 4.5-maintenance branch (commit 7dcc851). The branch moves, so clone the tag <code>-b 4.5.5</code>: it has the same <code>src/</code> code except for the version number, and SITL will call itself 4.5.5. For 2025.12 take <code>-b 2025.12.5</code>; the ELF size will be different. The build on gcc 13.3 took about a minute:</p>
-<pre class="cli-block"><code>git clone --depth 1 -b 4.5.5 https://github.com/betaflight/betaflight.git &amp;&amp; cd betaflight
+<div class="code-block"><pre class="cli-block"><code>git clone --depth 1 -b 4.5.5 https://github.com/betaflight/betaflight.git &amp;&amp; cd betaflight
 make arm_sdk_install        # the Makefile checks for arm-none-eabi-gcc even for SITL
 make TARGET=SITL            # -&gt; obj/main/betaflight_SITL.elf
-mkdir -p ~/bfsitl &amp;&amp; cd ~/bfsitl &amp;&amp; ~/betaflight/obj/main/betaflight_SITL.elf</code></pre>
+mkdir -p ~/bfsitl &amp;&amp; cd ~/bfsitl &amp;&amp; ~/betaflight/obj/main/betaflight_SITL.elf</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Without the ARM toolchain <code>make</code> stops with <code>arm-none-eabi-gcc not in the PATH</code>. This compiler is not used for SITL, so a dummy <code>arm-none-eabi-gcc</code> script in the PATH that prints <code>10.3.1</code> is enough. That is how I built it:</p>
-<pre class="cli-block"><code>   text	   data	    bss	    dec	    hex	filename
- 291764	  16456	  73832	 382052	  5d464	./obj/main/betaflight_SITL.elf</code></pre>
+<div class="code-block"><pre class="cli-block"><code>   text	   data	    bss	    dec	    hex	filename
+ 291764	  16456	  73832	 382052	  5d464	./obj/main/betaflight_SITL.elf</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The official way to connect is Betaflight App 2025.12 (the web version) through websockify. Turn on “Enable manual connection mode” in Options and enter <code>ws://127.0.0.1:6761</code> in the port field:</p>
-<pre class="cli-block"><code>pip3 install --user websockify
-python3 -m websockify 127.0.0.1:6761 127.0.0.1:5761</code></pre>
+<div class="code-block"><pre class="cli-block"><code>pip3 install --user websockify
+python3 -m websockify 127.0.0.1:6761 127.0.0.1:5761</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>I checked the bridge with MSP requests over the websocket: <code>MSP_API_VERSION</code> returned 1.46 (that is 4.5; SITL from the branch calls itself 4.5.6), and <code>MSP_FC_VARIANT</code> returned <code>BTFL</code>. The CLI is available without the application too: send <code>#</code> to TCP 5761. The first thing to do is run <code>diff all</code> and save the result. On a real board this is the backup of the old config before flashing.</p>
 <h4 id="shag-2-quad-x-orientatsiya-porty" class="md-subheading">Step 2. Quad X, orientation, ports</h4>
 <p>Steps 2–3. In SITL <code>mixer</code> answers <code>Mixer: QUADX</code>, <code>align_board_yaw = 0</code>. The ports in SITL are set up only with the <code>serial</code> command (function 64 = Serial RX), but the build has no serial receiver. So work out the UART allocation for ELRS, GPS and the VTX from the table in bf-ports, and check it on the board.</p>
@@ -136,7 +136,7 @@ python3 -m websockify 127.0.0.1:6761 127.0.0.1:5761</code></pre>
 <h4 id="shag-4-raschet-kalibrovki-akb" class="md-subheading">Step 4. The battery calibration calculation</h4>
 <p>Step 10, the calculation part. The measurements are made on hardware, but you check the formulas before that. An example: 6S 1300 mAh. The multimeter on the XT60 showed 24.42 V, and the FC 24.04 V. On the bench (the motors stopped, the VTX at 25 mW) the ammeter showed 0.42 A, and the FC 0.19 A. After a flight with the offset already corrected, the OSD showed 905 mAh, and the charger put back 1032 mAh.</p>
 <p>The formulas of the script did not change in 2025.12 (<code>sensors/voltage.c</code>, <code>sensors/current.c</code>).</p>
-<pre class="cli-block"><code># Betaflight 4.5 battery-sensor calibration (formulas from sensors/voltage.c and sensors/current.c)
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 22 · expand to read, or copy</summary><pre class="cli-block"><code># Betaflight 4.5 battery-sensor calibration (formulas from sensors/voltage.c and sensors/current.c)
 # V ~ vbat_scale (linear)      -&gt;  new = old * V_meter / V_fc
 # I = 10000*mV/ibata_scale + ibata_offset [mA]   -&gt;  slope ~ 1/scale  -&gt;  new = old * mAh_fc / mAh_charger
 def vbat(old, v_meter, v_fc, cells):
@@ -157,15 +157,15 @@ print(f&quot;one vbat_scale step = {100/new:.2f} % = {24.42/new/6*1000:.0f} mV/c
 print(f&quot;ibata_offset: 0 -&gt; {ibat_offset(0, 0.42, 0.19)} mA&quot;)
 new_i, mah_after = ibat_scale(400, 905, 1032)
 print(f&quot;ibata_scale: 400 -&gt; {new_i}; same flight would read {mah_after:.0f} mAh &quot;
-      f&quot;({(mah_after/1032-1)*100:+.1f} % vs charger)&quot;)</code></pre>
-<pre class="cli-block"><code>vbat_scale: 110 -&gt; 112; FC would show 24.48 V; error 10 mV/cell
+      f&quot;({(mah_after/1032-1)*100:+.1f} % vs charger)&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><pre class="cli-block"><code>vbat_scale: 110 -&gt; 112; FC would show 24.48 V; error 10 mV/cell
 one vbat_scale step = 0.89 % = 36 mV/cell on a full 6S
 ibata_offset: 0 -&gt; 230 mA
-ibata_scale: 400 -&gt; 351; same flight would read 1031 mAh (-0.1 % vs charger)</code></pre>
+ibata_scale: 400 -&gt; 351; same flight would read 1031 mAh (-0.1 % vs charger)</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Strictly speaking, the offset is part of the mAh too: 0.23 A for the 6 minutes from power-up to disconnection is 23 mAh. The exact formula 400 × (905 − 23) / (1032 − 23) gives 350 instead of 351, a difference of 0.3 %. The current in flight is tens of times the quiescent current, so the offset is set first, then the scale, and a control flight checks both corrections.</p>
 <h4 id="shag-5-rezhimy-i-arm" class="md-subheading">Step 5. Modes and arming</h4>
 <p>Step 11. Setup from a clean <code>eeprom.bin</code> in a single CLI batch: ARM on AUX1 (1700–2100), ANGLE on AUX2, the FAILSAFE mode (id 27) on AUX3, the PWM protocol (SITL has no DShot). The actual output, with the <code>Allowed …</code> lines removed:</p>
-<pre class="cli-block"><code># status
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 16 · expand to read, or copy</summary><pre class="cli-block"><code># status
 GYRO=VIRTUAL, ACC=VIRTUAL, BARO=VIRTUAL
 Arming disable flags: RXLOSS ANGLE BOOTGRACE CLI MOTOR_PROTO
 # mixer
@@ -180,12 +180,12 @@ failsafe_switch_mode set to STAGE2
 # set craft_name = SCRATCH5
 # save
 Rebooting
-SITL exit code after save: 0</code></pre>
+SITL exit code after save: 0</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Five arming disable flags are five reasons why the aircraft will not arm: no RC, the horizon is unknown, the boot time has not elapsed, the CLI is open, no motor protocol is selected. Each following step clears its own flag.</p>
 <h4 id="shag-6-arm-i-failsafe-po-tumbleru" class="md-subheading">Step 6. Arming and failsafe from a switch</h4>
 <p>Step 12. The script starts SITL and does three things: it sends RC packets (a <code>double</code> timestamp + 16 × <code>uint16</code>) to UDP 9004, feeds the FDM of a stationary aircraft to 9003 and reads the motor outputs from 9002. It takes the arming flags from <code>MSP_STATUS_EX</code> (150) over TCP 5761:</p>
 <p>The script and the output were captured on 4.5-maintenance; in 2025.12 the last flag is called <code>ARM_SWITCH</code> and is on bit 28, and bits 25–27 are <code>FLIP_SWITCH</code>, <code>ALT_HOLD_SW</code>, <code>POS_HOLD_SW</code>, so the <code>NAMES</code> table has to be extended for 2025.12.</p>
-<pre class="cli-block"><code># Betaflight SITL: arming + failsafe check over MSP (TCP 5761) with RC over UDP 9004
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 53 · expand to read, or copy</summary><pre class="cli-block"><code># Betaflight SITL: arming + failsafe check over MSP (TCP 5761) with RC over UDP 9004
 import socket, struct, subprocess, threading, time, sys
 NAMES=(&quot;NOGYRO FAILSAFE RXLOSS NOT_DISARMED BOXFAILSAFE RUNAWAY CRASH THROTTLE ANGLE BOOTGRACE NOPREARM LOAD &quot;
        &quot;CALIB CLI CMS BST MSP PARALYZE GPS RESCUE_SW DSHOT_TELEM REBOOT_REQD DSHOT_BBANG NO_ACC_CAL &quot;
@@ -237,8 +237,8 @@ time.sleep(1.0); show(&quot;FAILSAFE switch on, 1.1 s&quot;)
 rc[6]=1000; rc[2]=1000; time.sleep(0.5); show(&quot;switch off, arm switch still high&quot;)
 rc[4]=1000; time.sleep(0.5); show(&quot;arm switch low&quot;)
 rc[4]=1800; time.sleep(0.5); show(&quot;re-arm&quot;)
-sitl.terminate()</code></pre>
-<pre class="cli-block"><code>t=  1.0s boot: RC + FDM, arm switch low     armed=0 motors=[0.0, 0.0, 0.0, 0.0] disable=[&#x27;BOOTGRACE&#x27;]
+sitl.terminate()</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 10 · expand to read, or copy</summary><pre class="cli-block"><code>t=  1.0s boot: RC + FDM, arm switch low     armed=0 motors=[0.0, 0.0, 0.0, 0.0] disable=[&#x27;BOOTGRACE&#x27;]
 t=  4.0s after gyro calibration             armed=0 motors=[0.0, 0.0, 0.0, 0.0] disable=[]
 t=  4.5s arm attempt, throttle 1300         armed=0 motors=[0.0, 0.0, 0.0, 0.0] disable=[&#x27;THROTTLE&#x27;, &#x27;ARMSWITCH&#x27;]
 t=  5.4s arm, throttle 1000 (idle)          armed=1 motors=[0.07, 0.07, 0.07, 0.07] disable=[]
@@ -247,12 +247,12 @@ t=  6.0s FAILSAFE switch on, 0.1 s          armed=0 motors=[0.0, 0.0, 0.0, 0.0] 
 t=  7.0s FAILSAFE switch on, 1.1 s          armed=0 motors=[0.0, 0.0, 0.0, 0.0] disable=[&#x27;FAILSAFE&#x27;, &#x27;RXLOSS&#x27;, &#x27;BOXFAILSAFE&#x27;, &#x27;ARMSWITCH&#x27;]
 t=  7.5s switch off, arm switch still high  armed=0 motors=[0.0, 0.0, 0.0, 0.0] disable=[&#x27;ARMSWITCH&#x27;]
 t=  8.1s arm switch low                     armed=0 motors=[0.0, 0.0, 0.0, 0.0] disable=[]
-t=  8.6s re-arm                             armed=1 motors=[0.07, 0.07, 0.07, 0.07] disable=[]</code></pre>
+t=  8.6s re-arm                             armed=1 motors=[0.07, 0.07, 0.07, 0.07] disable=[]</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>What the output shows:</p>
 <ul><li>Without FDM the <code>ANGLE</code> flag is set: the horizon is not estimated. With FDM it disappears, and <code>BOOTGRACE</code> goes away after 3–4 s. On hardware the same flag is set by tilt: <code>isUpright()</code> in <code>flight/imu.c</code> requires an established attitude <strong>and</strong> a tilt of less than <code>small_angle</code> (25° by default, 0–180). The flag is not set while FLIP OVER AFTER CRASH is on.</li><li>Throttle at 1300 on arming gives <code>THROTTLE</code>: arming is possible only with the throttle below <code>min_check</code> (1050).</li><li>The idle of 0.07 is <code>min_throttle</code> 1070 on the 1000–2000 scale (SITL 4.5 with the PWM protocol; 2025.12 has no <code>min_throttle</code>, and idle is set by <code>motor_idle</code>). At a throttle of 1400 the output is 0.412 = 0.07 + 0.93 × (1400 − 1050) / (2000 − 1050).</li><li>With <code>failsafe_switch_mode = STAGE2</code> the switch starts Stage 2 immediately. The default procedure is <code>DROP</code>, so after 0.1 s the aircraft is disarmed. The <code>ARMSWITCH</code> flag (in 2025.12, <code>ARM_SWITCH</code>) prevents re-arming until the arm switch is lowered. This is protection against an accidental motor restart after the link recovers.</li></ul>
 <h4 id="shag-7-pervaya-nastroyka-i-bekap" class="md-subheading">Step 7. The first tuning and the backup</h4>
 <p>Steps 16–17. The default filters and PID are fine for the first hover. Without a physical model SITL cannot check them; they are tuned from a log (bf-filters, bf-pid). <code>diff all</code> from SITL contains only what you changed:</p>
-<pre class="cli-block"><code># name: SCRATCH5
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 9 · expand to read, or copy</summary><pre class="cli-block"><code># name: SCRATCH5
 feature -GPS
 feature -TELEMETRY
 aux 0 0 0 1700 2100 0 0
@@ -260,7 +260,7 @@ aux 1 1 1 1300 2100 0 0
 aux 2 27 2 1700 2100 0 0
 set motor_pwm_protocol = PWM
 set failsafe_switch_mode = STAGE2
-set craft_name = SCRATCH5</code></pre>
+set craft_name = SCRATCH5</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The restore check: delete <code>eeprom.bin</code>, paste the diff into the CLI of a new SITL (<code>batch start</code>, <code>defaults nosave</code>, the commands, <code>save</code>) and run <code>diff all</code> again. For me the <code>set</code>/<code>aux</code>/<code>feature</code> lines matched completely. That is exactly how you will restore the aircraft after reflashing.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Moving to real hardware</h4>
 <p>Props off until item 13. The first power-up after soldering goes through a smoke stopper. Before the battery is connected, a multimeter between + and − must show at least hundreds of ohms.</p>

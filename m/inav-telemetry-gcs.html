@@ -160,13 +160,13 @@
 <p>Лабораторная расчётная: без полётника и симулятора. Все конфигурации ниже — учебный пример, собран вручную, это не вывод реального аппарата. Числа пересчитаны скриптом по формулам из теории.</p>
 <h4 id="shag-1-rasshifruy-damp-portov" class="md-subheading">Шаг 1. Расшифруй дамп портов</h4>
 <p>Крыло на F405, шесть UART.</p>
-<pre class="cli-block"><code>serial 20 1 115200 115200 0 115200
+<div class="code-block"><pre class="cli-block"><code>serial 20 1 115200 115200 0 115200
 serial 0 64 115200 115200 0 115200
 serial 1 2 115200 115200 0 115200
 serial 2 17 57600 115200 9600 115200
 serial 3 288 115200 115200 57600 115200
 serial 4 33554433 115200 115200 0 115200
-serial 5 1 9600 115200 0 115200</code></pre>
+serial 5 1 9600 115200 0 115200</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Запиши для каждой строки: порт, функции, на какой скорости и когда работает каждая. Найди нарушения правил и напиши исправленные строки, сохранив Bluetooth на UART6, LTM на UART3 и MAVLink на UART4.</p>
 <p>Ответ. VCP — MSP. UART1 (64) — приёмник; при CRSF скорость 420000, поле не используется. UART2 (2) — GPS, 115200. UART3 (17 = 16 + 1) — MSP на 57600 в дизарме и LTM на 9600 в арме: пара допустима. UART4 (288 = 256 + 32) — MAVLink и SmartPort: два протокола телеметрии на одном порту, недопустимо. UART5 (33554433 = 33554432 + 1) — DisplayPort и MSP: недопустимо. UART6 (1) — MSP на 9600, Bluetooth. Портов с MSP четыре: VCP, UART3, UART5, UART6 — больше трёх. Итог: три нарушения, после <code>save</code> и перезагрузки вся таблица сбросится к умолчанию. Исправление: <code>serial 3 256 115200 115200 57600 115200</code> и <code>serial 4 33554432 115200 115200 0 115200</code>; MSP-портов остаётся три.</p>
 <h4 id="shag-2-byudzhet-mavlink" class="md-subheading">Шаг 2. Бюджет MAVLink</h4>
@@ -182,7 +182,7 @@ serial 5 1 9600 115200 0 115200</code></pre>
 <p>Выбери протокол и запиши настройки: (а) крыло с ELRS и пультом на EdgeTX; (б) FrSky X-серии: SBUS на UART1, S.Port на UART3, плата F7; (в) антенный трекер через модем 9600 бод на UART4; (г) компаньон на UART5, 115200.</p>
 <p>Ответ. (а) CRSF: <code>serial 0 64 …</code>, <code>serialrx_provider = CRSF</code>, <code>feature TELEMETRY</code>; отдельной функции порта нет; отношение телеметрии — в Lua ELRS. (б) SmartPort: <code>serial 2 32 …</code>, провод на TX, <code>telemetry_inverted = OFF</code>, <code>telemetry_halfduplex = ON</code>; для Lua-панелей <code>frsky_pitch_roll = ON</code>. (в) LTM: <code>serial 3 16 115200 115200 9600 115200</code>, <code>ltm_update_rate = NORMAL</code> — 303 байт/с при 960 доступных. (г) MAVLink: <code>serial 4 256 115200 115200 115200 115200</code>, <code>mavlink_version = 2</code>, частоты по бюджету.</p>
 <p>Теперь найди три ошибки в конфиге аппарата, на котором собрано сразу (б), (в) и (г):</p>
-<pre class="cli-block"><code>feature -TELEMETRY
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 10 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>feature -TELEMETRY
 serial 0 64 115200 115200 0 115200
 serial 2 32 115200 115200 0 115200
 serial 3 16 115200 115200 9600 115200
@@ -191,7 +191,7 @@ set serialrx_provider = SBUS
 set telemetry_inverted = OFF
 set telemetry_halfduplex = OFF
 set ltm_update_rate = NORMAL
-set mavlink_version = 2</code></pre>
+set mavlink_version = 2</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Ответ. (1) <code>feature -TELEMETRY</code>: задача телеметрии не запускается, молчат все три протокола. (2) <code>telemetry_halfduplex = OFF</code> при одном проводе на TX: порт открыт раздельно, опросы приёмника полётник не слышит, SmartPort молчит. (3) У порта MAVLink скорость телеметрии 0 — это <code>AUTO</code>, 57600, а компаньон ждёт 115200. Строка LTM исправна.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Переход на реальное железо</h4>
 <p>Пропеллеры сняты на всех пунктах.</p>

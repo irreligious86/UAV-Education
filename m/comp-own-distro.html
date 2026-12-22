@@ -115,11 +115,11 @@
 <ul><li><strong>Цель:</strong> собрать минимальный образ Raspberry Pi 5 на Buildroot из зафиксированного релиза, добавить корень только для чтения и Python как сохранённую конфигурацию, загрузить его и сравнить его размер и время загрузки с Raspberry Pi OS; затем собрать то же самое на Yocto или rpi-image-gen</li><li><strong>Оборудование и ПО:</strong> ПК с Linux (Debian или Ubuntu) с обязательными пакетами Buildroot и десятками ГБ свободного места, Raspberry Pi 5, запасная SD-карта, экран HDMI или отладочный UART Pi 5 для консоли, секундомер; карта с Raspberry Pi OS и времена загрузки из <a class="lesson-ref" href="comp-resilient-linux.html" data-lesson-ref="comp-resilient-linux"><code>comp-resilient-linux</code></a></li><li><strong>Исходные данные:</strong> нет; команды и фрагмент конфигурации — в шагах 1–4</li><li><strong>Шаги:</strong> 1 собрать стоковый образ Pi 5; 2 загрузить и измерить; 3 корень только для чтения и Python как сохранённый defconfig; 4 то же на Yocto или rpi-image-gen; 5 сравнить и решить</li><li><strong>Ожидаемый результат:</strong> <code>sdcard.img</code> из Buildroot 2026.11; таблица с размером образа, размером корня, числом работающих процессов и временем загрузки для образа Buildroot и Raspberry Pi OS; <code>/proc/mounts</code> с корнем только для чтения; сохранённый defconfig в git; собранный второй образ; записанный выбор для вашего компаньона</li><li><strong>Критерии зачёта:</strong> стоковый образ грузится на Pi 5, и его время загрузки измерено от подачи питания до приглашения входа; в пересобранном образе есть Python и корень, который <code>/proc/mounts</code> показывает как <code>ro</code>; defconfig пересобирает тот же образ с чистого клона; образ второго инструмента грузится; в выборе названа причина в терминах вашего аппарата</li><li><strong>Типичные ошибки:</strong> сборка из <code>master</code> Buildroot вместо релиза; смена тулчейна и запуск только <code>make</code>; правка <code>output/target</code> руками; смешивание слоёв Yocto из разных серий релизов; принятие лицензионного флага без чтения; запись образа не на то устройство через <code>dd</code></li><li><strong>Безопасность:</strong> пропеллеры и питание FC в этой лабораторной не нужны; дважды проверьте имя устройства SD-карты через <code>lsblk</code> перед записью образа, потому что <code>dd</code> или <code>bmaptool</code> перезапишет всё, что им дали; полётную карту отложите и работайте с запасной</li></ul></div>
 <h4 id="shag-1-stokovyy-obraz-pi-5" class="md-subheading">Шаг 1. Стоковый образ Pi 5</h4>
 <p>Установите обязательные пакеты, которые перечисляет мануал Buildroot (на Debian или Ubuntu <code>sudo apt install build-essential bc cpio file rsync unzip wget</code>; остальное обычно уже стоит), затем собирайте из релиза (архив со страницы загрузки или репозиторий Git на теге <code>2026.11</code>), а не из <code>master</code>:</p>
-<pre class="cli-block"><code>wget https://buildroot.org/downloads/buildroot-2026.11.tar.gz
+<div class="code-block"><pre class="cli-block"><code>wget https://buildroot.org/downloads/buildroot-2026.11.tar.gz
 tar xf buildroot-2026.11.tar.gz &amp;&amp; cd buildroot-2026.11
 make raspberrypi5_defconfig
 time make 2&gt;&amp;1 | tee build.log
-ls -lh output/images/sdcard.img output/images/rootfs.ext4</code></pre>
+ls -lh output/images/sdcard.img output/images/rootfs.ext4</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Запишите время сборки и оба размера. Первая сборка скачивает все исходники и тулчейн; второй <code>make</code> без изменений намного быстрее, потому что заново выполняются только финальные шаги, которые собирают образы.</p>
 <h4 id="shag-2-zagruzit-i-izmerit" class="md-subheading">Шаг 2. Загрузить и измерить</h4>
 <p><code>lsblk</code>, найдите запасную карту (здесь <code>/dev/sdX</code>; проверьте, что размер совпадает с картой), затем <code>sudo dd if=output/images/sdcard.img of=/dev/sdX bs=4M conv=fsync status=progress</code>. Загрузите Pi 5 с экраном HDMI или отладочным UART (консоль на <code>ttyAMA10</code>). Секундомером засеките время от подачи питания до приглашения входа. Войдите как <code>root</code> (стоковая конфигурация не задаёт пароля: этот образ только для стенда) и запишите <code>df -h /</code>, <code>ps | wc -l</code> и <code>cat /proc/uptime</code>. Поставьте числа рядом с картой Raspberry Pi OS из <a class="lesson-ref" href="comp-resilient-linux.html" data-lesson-ref="comp-resilient-linux"><code>comp-resilient-linux</code></a>: размер образа, занятое в корне, число процессов, время до приглашения.</p>
@@ -130,7 +130,7 @@ ls -lh output/images/sdcard.img output/images/rootfs.ext4</code></pre>
 <h4 id="shag-4-to-zhe-samoe-vtorym-instrumentom" class="md-subheading">Шаг 4. То же самое вторым инструментом</h4>
 <p>Выберите один — тот, которым воспользовались бы для своего парка.</p>
 <p><strong>Yocto (Wrynose), первая сборка идёт часами:</strong></p>
-<pre class="cli-block"><code>mkdir ~/yocto &amp;&amp; cd ~/yocto
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 14 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>mkdir ~/yocto &amp;&amp; cd ~/yocto
 git clone -b 2.18 https://git.openembedded.org/bitbake
 git clone -b wrynose https://git.openembedded.org/openembedded-core
 git clone -b wrynose https://git.yoctoproject.org/meta-yocto
@@ -143,13 +143,13 @@ DISTRO = &quot;poky&quot;
 INIT_MANAGER = &quot;systemd&quot;
 EXTRA_IMAGE_FEATURES += &quot;read-only-rootfs&quot;
 EOF
-time bitbake core-image-minimal</code></pre>
+time bitbake core-image-minimal</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>До сборки прочитайте <code>meta-raspberrypi/docs/ipcompliance.md</code> и решите насчёт флага <code>synaptics-killswitch</code> (теория). Образ — <code>.wic.bz2</code> с <code>.bmap</code> в <code>tmp/deploy/images/raspberrypi5/</code>; запишите его через <code>bmaptool copy &lt;image&gt;.wic.bz2 /dev/sdX</code> после той же проверки <code>lsblk</code>. Второй <code>bitbake core-image-minimal</code> без изменений заканчивается за долю времени первой сборки: это кэш общего состояния.</p>
 <p><strong>rpi-image-gen, на Raspberry Pi с 64-битной Raspberry Pi OS:</strong></p>
-<pre class="cli-block"><code>git clone https://github.com/raspberrypi/rpi-image-gen.git
+<div class="code-block"><pre class="cli-block"><code>git clone https://github.com/raspberrypi/rpi-image-gen.git
 cd rpi-image-gen
 sudo ./install_deps.sh
-./rpi-image-gen build -c ./config/trixie-minbase.yaml</code></pre>
+./rpi-image-gen build -c ./config/trixie-minbase.yaml</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Образ лежит в <code>./work/image-deb13-arm64-min/deb13-arm64-min.img</code>; проект отмечает, что в этом образе пароли входа отключены.</p>
 <p>Загрузите второй образ и измерьте его так же, как в шаге 2.</p>
 <h4 id="shag-5-sravnit-i-reshit" class="md-subheading">Шаг 5. Сравнить и решить</h4>

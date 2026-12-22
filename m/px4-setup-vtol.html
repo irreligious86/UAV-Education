@@ -99,14 +99,14 @@
 <p>Тип аппарата задаёт airframe-скрипт (<code>ROMFS/px4fmu_common/init.d/airframes/</code>, v1.18.0): он подключает <code>rc.fw_defaults</code> или <code>rc.vtol_defaults</code> и пишет геометрию. Номер файла — значение <code>SYS_AUTOSTART</code>.</p>
 <div class="table-wrap md-table-wrap" tabindex="0"><table class="md-table"><thead><tr><th><code>SYS_AUTOSTART</code></th><th>Файл</th><th><code>CA_AIRFRAME</code></th><th><code>VT_TYPE</code></th><th>Исполнители по умолчанию</th></tr></thead><tbody><tr><td data-label="SYS_AUTOSTART">2100</td><td data-label="Файл"><code>2100_standard_plane</code></td><td data-label="CA_AIRFRAME">1 Fixed-wing</td><td data-label="VT_TYPE">—</td><td data-label="Исполнители по умолчанию">1 мотор, элероны L/R, руль высоты, руль направления</td></tr><tr><td data-label="SYS_AUTOSTART">3000</td><td data-label="Файл"><code>3000_generic_wing</code></td><td data-label="CA_AIRFRAME">1 Fixed-wing</td><td data-label="VT_TYPE">—</td><td data-label="Исполнители по умолчанию">1 мотор, элевоны L/R</td></tr><tr><td data-label="SYS_AUTOSTART">13000</td><td data-label="Файл"><code>13000_generic_vtol_standard</code></td><td data-label="CA_AIRFRAME">2 Standard VTOL</td><td data-label="VT_TYPE">2 Standard</td><td data-label="Исполнители по умолчанию">4 подъёмных + 1 тянущий, элероны, руль высоты, руль направления</td></tr><tr><td data-label="SYS_AUTOSTART">13100</td><td data-label="Файл"><code>13100_generic_vtol_tiltrotor</code></td><td data-label="CA_AIRFRAME">3 Tiltrotor VTOL</td><td data-label="VT_TYPE">1 Tiltrotor</td><td data-label="Исполнители по умолчанию">4 мотора, 2 tilt-сервы, элероны, V-хвост</td></tr><tr><td data-label="SYS_AUTOSTART">13030</td><td data-label="Файл"><code>13030_generic_vtol_quad_tiltrotor</code></td><td data-label="CA_AIRFRAME">3 Tiltrotor VTOL</td><td data-label="VT_TYPE">1</td><td data-label="Исполнители по умолчанию">вариант с четырьмя наклоняемыми моторами</td></tr><tr><td data-label="SYS_AUTOSTART">13200</td><td data-label="Файл"><code>13200_generic_vtol_tailsitter</code></td><td data-label="CA_AIRFRAME">4 Tailsitter VTOL</td><td data-label="VT_TYPE">0 Tailsitter</td><td data-label="Исполнители по умолчанию">2 мотора, элевоны</td></tr></tbody></table></div>
 <p>Пятый ротор стандартного VTOL смотрит вперёд — <code>13000_generic_vtol_standard</code>, строки 15–18:</p>
-<pre class="cli-block"><code>param set-default CA_AIRFRAME 2
+<div class="code-block"><pre class="cli-block"><code>param set-default CA_AIRFRAME 2
 param set-default CA_ROTOR_COUNT 5
 param set-default CA_ROTOR4_AX 1
-param set-default CA_ROTOR4_AZ 0</code></pre>
+param set-default CA_ROTOR4_AZ 0</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>и строка 28: <code>param set-default VT_TYPE 2</code>. У tailsitter (<code>13200_generic_vtol_tailsitter</code>, строки 32–34) прошивка сама снимает блокировку рулей в висении и укорачивает переход назад:</p>
-<pre class="cli-block"><code>param set-default VT_TYPE 0
+<div class="code-block"><pre class="cli-block"><code>param set-default VT_TYPE 0
 param set-default VT_ELEV_MC_LOCK 0
-param set-default VT_B_TRANS_DUR 5</code></pre>
+param set-default VT_B_TRANS_DUR 5</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Остальные значения <code>CA_AIRFRAME</code>: 0 Multirotor, 5–6 Rover, 7 Motors (6DOF), 8 Multirotor with Tilt, 9 Custom, 10–12 вертолёты, 13 Rover (Mecanum), 14–15 Spacecraft. Положение роторов (<code>CA_ROTORn_PX/PY</code>, оси <code>AX/AZ</code>, <code>KM</code>) и поверхностей (<code>CA_SV_CSn_*</code>, <code>CA_SV_TLn_*</code>) правится на экране Actuators — смысл полей в <a class="lesson-ref" href="px4-outputs-servos.html" data-lesson-ref="px4-outputs-servos"><code>px4-outputs-servos</code></a>. Airframe-файлы 13000, 13100, 13200 в 1.15.4–1.18.0 одинаковы; у 2100 и 3000 в 1.18 строка <code>CA_AIRFRAME 1</code> перенесена в <code>rc.fw_defaults</code>. <code>rc.vtol_defaults</code> ставит <code>SYS_HAS_NUM_ASPD</code> 1, <code>MIS_TKO_LAND_REQ</code> 2, <code>MIS_TAKEOFF_ALT</code> 20 м, <code>RTL_TYPE</code> 1, <code>WV_EN</code> 1; <code>rc.fw_defaults</code> — <code>CA_AIRFRAME</code> 1 (с 1.18), <code>SYS_HAS_NUM_ASPD</code> 1, <code>MIS_TKO_LAND_REQ</code> 2, <code>RTL_TYPE</code> 1, <code>MIS_TAKEOFF_ALT</code> 25 м, <code>RTL_RETURN_ALT</code> и <code>RTL_DESCEND_ALT</code> 100 м, <code>COM_DISARM_PRFLT</code> −1 (без <code>WV_EN</code>).</p>
 <h4 id="kakoy-tip-vybrat" class="md-subheading">Какой тип выбрать</h4>
 <p>Инженерная оценка, не правило прошивки (вопрос J5 сообщества):</p>
@@ -186,7 +186,7 @@ param set-default VT_B_TRANS_DUR 5</code></pre>
 <p>Результат. (а) V_s = √(2 · 4.5 · 9.81 / (1.225 · 0.75 · 1.2)) = √80.08 = <strong>8.95 м/с</strong>. (б) STALL = <strong>9.0</strong>; MIN: 1.25 · 8.95 = 11.19 → <strong>11.5</strong>; TRIM: 1.5 · 8.95 = 13.42, а 11.5 · 1.247 = 14.34 → max → <strong>14.5</strong>; MAX: 0.9 · 24 = 21.6 → вниз до 0.5 → <strong>21.5</strong>. (в) 50°: n = 1/cos 50° = <strong>1.556</strong>, V_s(50°) = 8.95 · 1.247 = <strong>11.16 м/с</strong>; 30°: n = <strong>1.155</strong>, V_s = <strong>9.62 м/с</strong>; TECS в вираже 50°: 11.5 · 1.247 = <strong>14.34 м/с</strong>. (г) TRANS = MIN = <strong>11.5</strong>; BLEND: 1.1 · 8.95 = 9.84 → <strong>10.0</strong> (до TRANS 1.5 м/с — правило выполнено). (д) 11.5 · √(5.4/4.5) = <strong>12.60 м/с</strong>.</p>
 <h4 id="shag-2-khronologiya-perekhoda" class="md-subheading">Шаг 2. Хронология перехода</h4>
 <p>Параметры (учебный пример, собран вручную):</p>
-<pre class="cli-block"><code>VT_ARSP_BLEND     10.0
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 10 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>VT_ARSP_BLEND     10.0
 VT_ARSP_TRANS     11.5
 VT_TRANS_MIN_TM    4.0
 VT_F_TR_OL_TM      8.0
@@ -195,7 +195,7 @@ VT_PSHER_SLEW      0.33
 VT_F_TRANS_THR     0.9
 VT_B_DEC_MSS       2.0
 VT_B_TRANS_DUR    10.0
-MPC_XY_CRUISE      5.0</code></pre>
+MPC_XY_CRUISE      5.0</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Воздушная скорость после включения тумблера (ρ = 1.225, множитель времени 1):</p>
 <div class="table-wrap md-table-wrap" tabindex="0"><table class="md-table"><thead><tr><th>t, с</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody><tr><td data-label="t, с">V, м/с</td><td data-label="0">0</td><td data-label="1">1.5</td><td data-label="2">3.5</td><td data-label="3">5.5</td><td data-label="4">7.2</td><td data-label="5">8.6</td><td data-label="6">9.8</td><td data-label="7">10.6</td><td data-label="8">11.2</td><td data-label="9">11.7</td><td data-label="10">12.1</td></tr></tbody></table></div>
 <p>Найди, считая скорость линейной между отсчётами: (а) когда тянущий мотор выйдет на заданный газ; (б) когда начнётся смешивание и вес w на 7 и 8 с; (в) когда завершится переход; (г) то же без датчика скорости (<code>FW_USE_AIRSPD</code> = 0): когда подъёмные моторы потеряют вес и когда аппарат станет самолётом; (д) вариант Б: слабый тянущий мотор, на 8.0 с V = 9.2 м/с — что и когда произойдёт; (е) вариант В: без датчика и <code>VT_F_TR_OL_TM</code> = 18 — что произойдёт; (ж) переход назад с путевой скорости 16 м/с: с какой дистанции миссия начнёт его перед точкой посадки, когда и где он закончится по коду.</p>
@@ -203,7 +203,7 @@ MPC_XY_CRUISE      5.0</code></pre>
 <p>Правило знаков и коэффициенты <code>CA_SV_CSn_TRQ_*</code> выведены в <a class="lesson-ref" href="px4-outputs-servos.html" data-lesson-ref="px4-outputs-servos"><code>px4-outputs-servos</code></a> (шаг 3 практики, airframe 3000 и 2100): положительная команда — задняя кромка (ЗК) вверх, руль направления — вправо; элевоны: левый = −крен + тангаж, правый = +крен + тангаж.</p>
 <p>(а) Заполни таблицу для стандартного VTOL с элеронами и для крыла с элевонами: стик крена вправо, стик тангажа на себя, стик рыскания вправо (Manual); в Stabilized — нос рукой вниз, правую консоль рукой вниз.</p>
 <p>(б) Геометрия крыла (учебный пример, собран вручную):</p>
-<pre class="cli-block"><code>CA_SV_CS_COUNT   2
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 10 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>CA_SV_CS_COUNT   2
 CA_SV_CS0_TYPE   5
 CA_SV_CS0_TRQ_R  0.5
 CA_SV_CS0_TRQ_P  0.5
@@ -212,11 +212,11 @@ CA_SV_CS1_TRQ_R  0.5
 CA_SV_CS1_TRQ_P  0.5
 PWM_AUX_FUNC5    201
 PWM_AUX_FUNC6    202
-PWM_AUX_REV      0</code></pre>
+PWM_AUX_REV      0</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Найди ошибку геометрии. (в) Геометрию исправили. На столе, после перехода в FW без арма, в Manual увидели: крен вправо — обе ЗК вниз; тангаж на себя — левая ЗК вверх, правая вниз. Какая серва перевёрнута и какое число записать в <code>PWM_AUX_REV</code>?</p>
 <h4 id="shag-4-tri-oshibki-v-fayle-parametrov" class="md-subheading">Шаг 4. Три ошибки в файле параметров</h4>
 <p>Владелец собирается первые полёты сделать без датчика, потом включить его (учебный пример, собран вручную). Опорный полёт с датчиком: переход длился 8.6 с, как в шаге 2. V_s = 9.0 м/с.</p>
-<pre class="cli-block"><code>FW_AIRSPD_STALL    9.0
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 19 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>FW_AIRSPD_STALL    9.0
 FW_AIRSPD_MIN     11.5
 FW_AIRSPD_TRIM    14.5
 FW_R_LIM          50
@@ -234,7 +234,7 @@ VT_FW_QC_P         0
 VT_FW_QC_R         0
 COM_QC_ACT         0
 NAV_FORCE_VT       1
-WV_EN              1</code></pre>
+WV_EN              1</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Найди три ошибки, для каждой — правило из теории и исправленное значение.</p>
 <p>Самопроверка: лабораторная выполнена, когда:</p>
 <ul><li>шаг 1: V_s = 8.95 ± 0.02 м/с; STALL 9.0, MIN 11.5, TRIM 14.5, MAX 21.5 точно; n 1.556 и 1.155 ± 0.002; V_s в вираже 11.16 и 9.62 ± 0.02 м/с; 14.34 ± 0.02 м/с; TRANS 11.5, BLEND 10.0; 12.60 ± 0.02 м/с;</li><li>шаг 2: 2.73 ± 0.02 с; 6.25 ± 0.02 с, w = 0.60 и 0.20; 8.60 ± 0.02 с; без датчика — вес с 2.0 до 0 к 4.0 с, самолёт на 8.0 с; вариант Б — quad-chute по таймауту на 8.0 с; вариант В — quad-chute на 15.0 с; 64.0 м, 5.5 с, 57.75 ± 0.1 м;</li><li>шаг 3: десять ячеек таблицы совпали с эталоном; ошибка — знак <code>CA_SV_CS0_TRQ_R</code>; перевёрнут AUX6, <code>PWM_AUX_REV</code> = 32;</li><li>шаг 4: найдены ровно три ошибки из эталона, у каждой — исправленное значение по правилу.</li></ul>

@@ -174,7 +174,7 @@
 <p>For each plane find the pulse width of each output and the surface direction in two cases.</p>
 <p>The &quot;stick&quot; case, MANUAL: roll channel 1750 µs, pitch channel 1700 µs, rudder channel 1800 µs (plane B has no rudder connected).</p>
 <p>The &quot;tilt&quot; case, FBWA, sticks centered: the plane was banked to the right and its nose raised; the controllers output an aileron demand of −1400 and an elevator demand of −1000 (the numbers are given by the problem: in real life they depend on the gains), <code>KFF_RDDRMIX = 0.5</code>.</p>
-<pre class="cli-block"><code># training example, assembled by hand: plane A, conventional tail
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 21 · expand to read, or copy</summary><pre class="cli-block"><code># training example, assembled by hand: plane A, conventional tail
 SERVO1_FUNCTION,4     # left aileron;  mechanics: pulse rises, surface down
 SERVO1_MIN,1100
 SERVO1_TRIM,1500
@@ -194,8 +194,8 @@ SERVO4_FUNCTION,21    # rudder; mechanics: pulse rises, trailing edge right
 SERVO4_MIN,1100
 SERVO4_TRIM,1500
 SERVO4_MAX,1900
-SERVO4_REVERSED,0</code></pre>
-<pre class="cli-block"><code># training example, assembled by hand: plane B, flying wing
+SERVO4_REVERSED,0</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 13 · expand to read, or copy</summary><pre class="cli-block"><code># training example, assembled by hand: plane B, flying wing
 MIXING_GAIN,0.5
 MIXING_OFFSET,0
 SERVO1_FUNCTION,77    # left elevon;  mechanics: pulse rises, surface up
@@ -207,8 +207,8 @@ SERVO2_FUNCTION,78    # right elevon; mechanics: pulse rises, surface down
 SERVO2_MIN,1000
 SERVO2_TRIM,1500
 SERVO2_MAX,2000
-SERVO2_REVERSED,1</code></pre>
-<pre class="cli-block"><code># training example, assembled by hand: plane C, V-tail (ailerons as on A)
+SERVO2_REVERSED,1</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 12 · expand to read, or copy</summary><pre class="cli-block"><code># training example, assembled by hand: plane C, V-tail (ailerons as on A)
 MIXING_GAIN,0.5
 SERVO2_FUNCTION,79    # left half;  mechanics: pulse rises, surface up
 SERVO2_MIN,1100
@@ -219,14 +219,14 @@ SERVO4_FUNCTION,80    # right half; mechanics: pulse rises, surface up
 SERVO4_MIN,1100
 SERVO4_TRIM,1540
 SERVO4_MAX,1900
-SERVO4_REVERSED,0</code></pre>
+SERVO4_REVERSED,0</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Result. The stick demands: aileron 9 × 250 = +2250, elevator 9 × 200 = +1800, rudder 9 × 300 = +2700.</p>
 <div class="table-wrap md-table-wrap" tabindex="0"><table class="md-table"><thead><tr><th>Plane, output</th><th>Stick: output demand → pulse → surface</th><th>Tilt: output demand → pulse → surface</th></tr></thead><tbody><tr><td data-label="Plane, output">A, left aileron</td><td data-label="Stick: output demand → pulse → surface">+2250 → 1500 + 200 = <strong>1700</strong> → down</td><td data-label="Tilt: output demand → pulse → surface">−1400 → 1500 − 124 = <strong>1376</strong> → up</td></tr><tr><td data-label="Plane, output">A, right aileron (reversed)</td><td data-label="Stick: output demand → pulse → surface">−2250 → 1520 − 210 = <strong>1310</strong> → up</td><td data-label="Tilt: output demand → pulse → surface">+1400 → 1520 + 118 = <strong>1638</strong> → down</td></tr><tr><td data-label="Plane, output">A, elevator (reversed)</td><td data-label="Stick: output demand → pulse → surface">−1800 → 1480 − 192 = <strong>1288</strong> → up</td><td data-label="Tilt: output demand → pulse → surface">+1000 → 1480 + 115 = <strong>1595</strong> → down</td></tr><tr><td data-label="Plane, output">A, rudder</td><td data-label="Stick: output demand → pulse → surface">+2700 → 1500 + 240 = <strong>1740</strong> → right</td><td data-label="Tilt: output demand → pulse → surface">−700 → 1500 − 62 = <strong>1438</strong> → left</td></tr><tr><td data-label="Plane, output">B, left elevon</td><td data-label="Stick: output demand → pulse → surface">(1800 − 2250) × 0.5 = −225 → <strong>1475</strong> → down</td><td data-label="Tilt: output demand → pulse → surface">(−1000 + 1400) × 0.5 = +200 → <strong>1522</strong> → up</td></tr><tr><td data-label="Plane, output">B, right elevon (reversed)</td><td data-label="Stick: output demand → pulse → surface">(1800 + 2250) × 0.5 = +2025, after reversing −2025 → <strong>1275</strong> → up</td><td data-label="Tilt: output demand → pulse → surface">−1200, after reversing +1200 → <strong>1633</strong> → down</td></tr><tr><td data-label="Plane, output">C, left half</td><td data-label="Stick: output demand → pulse → surface">(1800 + 2700) × 0.5 = +2250 → <strong>1700</strong> → up</td><td data-label="Tilt: output demand → pulse → surface">(−1000 + 0) × 0.5 = −500 → <strong>1456</strong> → down</td></tr><tr><td data-label="Plane, output">C, right half</td><td data-label="Stick: output demand → pulse → surface">(1800 − 2700) × 0.5 = −450 → 1540 − 44 = <strong>1496</strong> → down</td><td data-label="Tilt: output demand → pulse → surface">−500 → 1540 − 48 = <strong>1492</strong> → down</td></tr></tbody></table></div>
 <p>Fractions are dropped: 1400 × 400 / 4500 = 124.4 → 124; 1400 × 380 / 4500 = 118.2 → 118; 1000 × 520 / 4500 = 115.6 → 115; 700 × 400 / 4500 = 62.2 → 62; 200 × 500 / 4500 = 22.2 → 22; 1200 × 500 / 4500 = 133.3 → 133; 500 × 400 / 4500 = 44.4 → 44; 500 × 440 / 4500 = 48.9 → 48. All directions agree with the two tables of the theory: the three files are set up correctly. For plane C the rudder input to the V-tail mixer in the &quot;tilt&quot; case was taken as zero to show the pure pitch response; with the −700 share from the ailerons the halves would get −850 and −150.</p>
 <p>In addition for plane B, the &quot;stick&quot; case: with <code>MIXING_GAIN = 1.0</code> the demands are −450 and +4050 and the pulses <strong>1450</strong> and <strong>1050</strong>; with <code>MIXING_GAIN = 0.5</code> and <code>MIXING_OFFSET = 20</code> the aileron becomes 2250 × 1.2 = 2700, the demands are −450 and +2250, and the pulses <strong>1450</strong> and <strong>1250</strong>.</p>
 <h4 id="shag-2-perevernutye-ruli-v-nevernom-fayle" class="md-subheading">Step 2. Reversed surfaces in a wrong file</h4>
 <p>Plane D, a V-tail and two ailerons. Find the outputs with a wrong <code>SERVOn_REVERSED</code>, write the correct values, and say what the pilot sees in MANUAL (stick back, 1700 µs; roll right, 1750 µs) and in FBWA (nose raised, elevator demand −1000).</p>
-<pre class="cli-block"><code># training example, assembled by hand: plane D (wrong file)
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 11 · expand to read, or copy</summary><pre class="cli-block"><code># training example, assembled by hand: plane D (wrong file)
 MIXING_GAIN,0.5
 SERVO1_FUNCTION,4     # left aileron;    mechanics: pulse rises, surface down
 SERVO1_REVERSED,0
@@ -236,7 +236,7 @@ SERVO2_FUNCTION,79    # left half;  mechanics: pulse rises, surface down
 SERVO2_REVERSED,0
 SERVO4_FUNCTION,80    # right half; mechanics: pulse rises, surface up
 SERVO4_REVERSED,1
-# all four outputs have MIN 1100, TRIM 1500, MAX 1900</code></pre>
+# all four outputs have MIN 1100, TRIM 1500, MAX 1900</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Result. Three outputs are wrong: <code>SERVO5_REVERSED</code> must be 1, <code>SERVO2_REVERSED</code> must be 1, <code>SERVO4_REVERSED</code> must be 0. Only output 1 is right.</p>
 <ul><li>Stick back: both halves get (1800 + 0) × 0.5 = +900. Output 2: 1500 + 80 = 1580, the pulse rose, surface down. Output 4, reversed: 1500 − 80 = 1420, the pulse fell, surface down. Both halves go down instead of up.</li><li>Roll right: both ailerons get +2250 → 1700, both down. There is no roll; the ailerons act as flaps.</li><li>FBWA, nose up: the demand is −500. Output 2: 1456, surface up; output 4: 1544, surface up. The autopilot increases the pitch instead of removing it.</li></ul>
 <p>If you &quot;fix&quot; pitch through <code>RC2_REVERSED = 1</code>, the stick works correctly in MANUAL while the FBWA response stays reversed: that is exactly why check 2 comes first.</p>
@@ -255,7 +255,7 @@ SERVO4_REVERSED,1
 <p>Result. (a) The GPS mean is (17.0 + 19.0) / 2 = 18.0 m/s: opposite legs cancel the wind. Δp = 16.2² / 2.0 = <strong>131.2 Pa</strong>. The new value is 2.0 × (18.0 / 16.2)² = <strong>2.47</strong>; check: √(131.2 × 2.47) = 18.0 m/s. It is inside the range 1.5–3.0. (b) 1.2 × 8.5 = 10.2 → <code>AIRSPEED_MIN</code> is an integer, so 11 fits; 1.5 × 11 = 16.5 ≤ 20, fits; 14 lies between 11 and 20 and above the guide value 1.4 × 8.5 = 11.9, fits. (c) 12 m/s: n = (12 / 11)² = 1.19, arccos(1 / 1.19) = <strong>32.8°</strong>; 14 m/s: n = 1.62, 51.9°, so <code>ROLL_LIMIT_DEG</code> applies, <strong>45°</strong>; 11 m/s: n = 1, the lower bound, <strong>25°</strong>. (d) tan φ = 14² / (9.81 × 60) = 0.333, φ = <strong>18.4°</strong>; at 45° R = 196 / 9.81 = <strong>20 m</strong>.</p>
 <h4 id="shag-5-tri-oshibki-v-fayle-parametrov" class="md-subheading">Step 5. Three mistakes in a parameter file</h4>
 <p>The same wing: a pusher prop, hand launch in TAKEOFF mode, an MS4525 sensor is fitted and is meant to control airspeed, and the receiver stops sending frames on link loss. Find the lines that make the plane dangerous or make it work differently from what was intended.</p>
-<pre class="cli-block"><code># training example, assembled by hand
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 29 · expand to read, or copy</summary><pre class="cli-block"><code># training example, assembled by hand
 THR_FAILSAFE,1
 THR_FS_VALUE,950
 RC3_MIN,940
@@ -283,7 +283,7 @@ ARMING_REQUIRE,1
 ARMING_RUDDER,1
 ARMING_SKIPCHK,0
 RTL_ALTITUDE,100
-RTL_AUTOLAND,0</code></pre>
+RTL_AUTOLAND,0</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Result: there are exactly three mistakes. (1) <code>RC3_MIN = 940</code> is below <code>THR_FS_VALUE = 950</code>: the throttle stick at the bottom is detected as a link loss, and 0.2 s later the plane goes into CIRCLE; raise the idle throttle in the transmitter to 990–1000 µs and recalibrate, or lower the threshold to 40–50 µs below idle. (2) <code>ARSPD_USE = 0</code>: the sensor only displays airspeed; it must be 1. (3) <code>TKOFF_THR_MINACC = 0</code> and <code>TKOFF_THR_MINSPD = 0</code>: in TAKEOFF the motor starts 0.2 s after arming, while the plane is still in your hand; for a throw with a pusher prop use 15 and 4. The rest is correct: <code>FS_SHORT_ACTN = 0</code> with <code>FS_LONG_ACTN = 1</code> give CIRCLE and RTL, the airspeeds were checked in step 4, <code>ARSPD_RATIO = 2.2</code> is within 1.5–3.0, <code>ARSPD_AUTOCAL = 0</code> after the calibration, <code>ARMING_RUDDER = 1</code> is the Plane default, <code>RTL_ALTITUDE = 100</code> is in meters, and <code>RTL_AUTOLAND = 0</code> with no <code>DO_LAND_START</code> in the mission is acceptable.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Moving to real hardware</h4>
 <p>The propeller stays off until item 8. The servos are powered from a separate BEC.</p>

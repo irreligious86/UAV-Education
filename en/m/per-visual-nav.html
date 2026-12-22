@@ -125,7 +125,7 @@
 <ul><li><strong>Goal:</strong> fly an external-navigation hover in SITL and three pose-source failures (a frozen pose, a stopped stream and a 5 m jump), read them through <code>XKF4.SP</code>, and add a freeze detector on the companion</li><li><strong>Equipment and software:</strong> ArduCopter 4.7.2 SITL (<code>run_lab.sh</code>, <code>extnav.parm</code>), Python and pymavlink; for hardware, a global-shutter camera with an IMU, OpenVINS or VINS-Fusion, Kalibr, a flight controller</li><li><strong>Input data:</strong> none; the <code>vio_fault_feed.py</code> and <code>logsum.py</code> scripts are in <code>examples/sitl-nav-labs/</code>; a 3 m/s wind from the south, 2 cm noise and a 50 ms delay are set by the script</li><li><strong>Steps:</strong> 1–6 are SITL (launch, baseline hover, frozen pose, stopped stream, jump, detector); moving to hardware: calibration and VIO on the bench, then without props carried by hand, then an indoor takeoff to 1–1.5 m</li><li><strong>Expected result:</strong> run output with <code>gap</code>, <code>drift</code> and <code>ratio</code>; <code>XKF4.SP</code> maxima from the log; time to failsafe and drift to touchdown for each failure; on hardware, VIO loop-closure error and the recorded failures</li><li><strong>Pass criteria:</strong> in the hover, discrepancy and ratio ≤ 0.05; with a frozen pose, ratio no more than 0.05 and drift 5–12 m; with a stopped stream, Land within 5–10 s; with a jump, a discrepancy of 5 ± 0.3 m; the detector fires after 0.5 s; on hardware, reprojection &lt; 0.5 px, 60 s Loiter drift ≤ 0.3 m, and with the bridge stopped, an EKF message and Land/AltHold in 5–10 s; in full in the self-check at the end</li><li><strong>Typical errors:</strong> <code>SP</code> above 1 at once with a frozen pose comes from sending a jump or not updating the timestamp; no Land comes from <code>FS_EKF_ACTION = 0</code>; a jump accepted instantly comes from a changed <code>reset_counter</code>; more than 0.1 m in the baseline hover means a delay or axis error</li><li><strong>Safety:</strong> frozen pose and jump in SITL only; on hardware only the stopped stream, at 1 m on AltHold; first props off, a hand-carried 3 × 3 m square, <code>XKF1</code> error below 0.3 m; indoor takeoff over a textured floor to 1–1.5 m, pilot on AltHold, nobody within 15 m (30 m for 7″+) or a cage; if the position is over 0.5 m off in 5 s or EKF variance appears, switch to AltHold and land</li></ul></div>
 <h4 id="shag-1-sitl-na-vneshney-navigatsii" class="md-subheading">Step 1. SITL on external navigation</h4>
 <p>The scripts are in <code>examples/sitl-nav-labs/</code> (with a README). <code>run_lab.sh</code> starts ArduCopter 4.7.2 SITL (<code>arducopter -w -S --model + --speedup 1</code>) with <code>Tools/autotest/default_params/copter.parm</code> plus the lab file and saves a run folder with the log. The <code>extnav.parm</code> file: GPS off, all EKF3 sources on ExternalNav, a 3 m/s wind from the south so that the estimate error turns into real drift:</p>
-<pre class="cli-block"><code># per-visual-nav: ExternalNav only (ArduCopter 4.7.2 SITL)
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 22 · expand to read, or copy</summary><pre class="cli-block"><code># per-visual-nav: ExternalNav only (ArduCopter 4.7.2 SITL)
 SIM_GPS1_ENABLE 0
 GPS1_TYPE 0
 AHRS_EKF_TYPE 3
@@ -146,9 +146,9 @@ COMPASS_USE3 0
 FS_EKF_ACTION 1
 LOG_DISARMED 0
 SIM_WIND_SPD 3
-SIM_WIND_DIR 180</code></pre>
+SIM_WIND_DIR 180</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The pose source is <code>vio_fault_feed.py</code> (162 lines, pymavlink), built like the bridge from <a class="lesson-ref" href="nav-indoor.html" data-lesson-ref="nav-indoor"><code>nav-indoor</code></a>: it reads the <code>SIM_STATE</code> truth at 50 Hz, converts it to NED from the first point, adds 2 cm of noise and a 50 ms delay on the flight controller clock, and sends <code>VISION_POSITION_ESTIMATE</code> at 30 Hz with <code>covariance[0] = NaN</code>. Then an automatic sequence: <code>SET_GPS_GLOBAL_ORIGIN</code> → a 25 s wait → arm in Loiter → takeoff in Guided to 3 m → Loiter. After 10 s of hovering one failure is switched on for 20 s, followed by 15 s of observation. Once a second it prints the truth, the EKF estimate (<code>LOCAL_POSITION_NED</code>), <code>gap</code> (the estimate versus the truth), <code>drift</code> (how far the vehicle has moved from the point where it was hovering on entering Loiter) and <code>ratio</code>, the <code>pos_horiz_variance</code> from <code>EKF_STATUS_REPORT</code>, which in ArduPilot is √(position innovation ratio), the same as <code>XKF4.SP</code> (<code>AP_NavEKF3_Outputs.cpp:504</code>). The failure core (condensed from <code>vio_fault_feed.py:108–127</code>, without the <code>--detector</code> branch):</p>
-<pre class="cli-block"><code>while queue and queue[0][0] &lt;= t_boot:          # deliver lagged samples (FC time)
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 12 · expand to read, or copy</summary><pre class="cli-block"><code>while queue and queue[0][0] &lt;= t_boot:          # deliver lagged samples (FC time)
     s = queue.popleft()[1]
     if fault_on and args.fault == &quot;stop&quot;:
         continue                                  # companion went silent
@@ -159,12 +159,12 @@ SIM_WIND_DIR 180</code></pre>
     else:
         last_pose = s
     t_us, n, e, d, r, p, y = s
-    m.mav.vision_position_estimate_send(t_us, n, e, d, r, p, y, [float(&quot;nan&quot;)] + [0.0] * 20, 0)</code></pre>
+    m.mav.vision_position_estimate_send(t_us, n, e, d, r, p, y, [float(&quot;nan&quot;)] + [0.0] * 20, 0)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="shag-2-bazovoe-visenie" class="md-subheading">Step 2. Baseline hover</h4>
 <p>The first 10 s of every run are a control without a failure: the gap between the estimate and the truth is 0.00–0.04 m, the ratio 0.00–0.04. If you see more than 0.1 m and more than 0.3, look for a delay or axis error (<a class="lesson-ref" href="nav-indoor.html" data-lesson-ref="nav-indoor"><code>nav-indoor</code></a>) and do not move on to the failures.</p>
 <h4 id="shag-3-zamerzshaya-poza" class="md-subheading">Step 3. Frozen pose</h4>
 <p><code>./run_lab.sh freeze extnav.parm &quot;&quot; vio_fault_feed.py --fault freeze --fault-at 10 --fault-len 20</code>. Output (every fifth line during the failure and the lines after it):</p>
-<pre class="cli-block"><code>[   49.9s] &gt;&gt;&gt; fault ON (freeze)
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 9 · expand to read, or copy</summary><pre class="cli-block"><code>[   49.9s] &gt;&gt;&gt; fault ON (freeze)
 [   54.1s] t+ 14.1 truth N  -0.07 E  +0.15 | est N  -0.01 E  +0.00 | gap  0.16 | drift  0.15 m | ratio 0.01 | LOITER FAULT
 [   59.1s] t+ 19.2 truth N  -0.31 E  +0.94 | est N  -0.01 E  +0.00 | gap  0.99 | drift  0.97 m | ratio 0.01 | LOITER FAULT
 [   64.1s] t+ 24.2 truth N  -0.73 E  +2.78 | est N  -0.01 E  +0.00 | gap  2.87 | drift  2.85 m | ratio 0.01 | LOITER FAULT
@@ -172,30 +172,30 @@ SIM_WIND_DIR 180</code></pre>
 [   69.9s] &lt;&lt;&lt; fault OFF
 [   70.2s] t+ 30.3 truth N  -1.49 E  +6.99 | est N  -0.01 E  -0.00 | gap  7.15 | drift  7.12 m | ratio 4.68 | LOITER
 [   76.3s] t+ 36.3 truth N  -2.24 E +13.51 | est N  -0.03 E  +0.01 | gap 13.68 | drift 13.67 m | ratio 1.52 | LOITER
-[   77.3s] t+ 37.3 truth N  -2.30 E +14.81 | est N  -2.32 E +14.55 | gap  0.26 | drift 14.96 m | ratio 0.04 | LOITER</code></pre>
+[   77.3s] t+ 37.3 truth N  -2.30 E +14.81 | est N  -2.32 E +14.55 | gap  0.26 | drift 14.96 m | ratio 0.04 | LOITER</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The estimate stays at (−0.01, 0.00), the truth moves away, the ratio does not grow. After the failure ends the honest data is rejected (4.68 → 1.52), and only 7.4 s later does the estimate jump to the source. <code>python3 logsum.py sitl-run/freeze/logs/00000001.BIN</code>: the maxima of <code>XKF4.SP</code> (core 0) in 5 s windows from arming: 0.00 in all windows of the failure, 4.76 and 1.92 after it, 0.05 after the reset.</p>
 <h4 id="shag-4-ostanovka-publikatsii" class="md-subheading">Step 4. Stopped feed</h4>
 <p><code>--fault stop</code>. The key lines:</p>
-<pre class="cli-block"><code>[   49.9s] &gt;&gt;&gt; fault ON (stop)
+<div class="code-block"><pre class="cli-block"><code>[   49.9s] &gt;&gt;&gt; fault ON (stop)
 [   57.8s] MSG EKF variance
 [   57.8s] MSG EKF Failsafe: changed to Land Mode
 [   64.9s] MSG EKF3 IMU0 stopped aiding
 [   68.3s] MSG SIM Hit ground at 0.488822 m/s
 [   69.2s] t+ 29.3 truth N  +5.59 E  -2.10 | est N  +1.70 E  +0.83 | gap  4.87 | drift  5.97 m | ratio 0.01 | LAND FAULT
-[   70.0s] MSG EKF3 IMU0 is using external nav data</code></pre>
+[   70.0s] MSG EKF3 IMU0 is using external nav data</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Failsafe after 7.9 s, touchdown after 18.4 s, a drift of 6.0 m from the hover point, and the EKF estimate was off by 4.9 m. When the source came back, the EKF took it at once (&quot;is using external nav data&quot;) and moved the position.</p>
 <h4 id="shag-5-skachok-na-5-m" class="md-subheading">Step 5. A 5 m jump</h4>
 <p><code>--fault jump --jump 5</code>. The ratio is 3.41 0.2 s after the jump and 1.13 after 4.3 s; after 5.3 s the estimate is already +5.49 m to the north, and after 6.3 s the truth is at −3.17 m: the vehicle lurched by 3.2 m. Until the end of the failure the estimate and the truth differ by 5.0 m (the estimate follows the offset source). The reverse jump at the end of the failure behaves the same way: 3.31 → 0.99 in 4.5 s, then accepted. From the <code>XKF4.SP</code> log: 3.40 and 0.41 for the first jump, 3.39 and 0.44 for the second.</p>
 <h4 id="shag-6-detektor-zamerzaniya-na-companion" class="md-subheading">Step 6. Freeze detector on the companion</h4>
 <p>A live pose never repeats to the millimeter: the VIO noise (2 cm in the bridge) changes it in every frame. A frozen pose repeats exactly. So the simplest detector in the bridge is &quot;the pose has not moved more than 1 mm in 0.5 s → stop publishing; it moved → publish again&quot; (the <code>--detector</code> flag, about ten lines). Step 3 repeated with the detector:</p>
-<pre class="cli-block"><code>[   49.9s] &gt;&gt;&gt; fault ON (freeze)
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 8 · expand to read, or copy</summary><pre class="cli-block"><code>[   49.9s] &gt;&gt;&gt; fault ON (freeze)
 [   50.4s] detector: pose frozen 0.5 s, stop publishing
 [   58.3s] MSG EKF variance
 [   58.3s] MSG EKF Failsafe: changed to Land Mode
 [   65.4s] MSG EKF3 IMU0 stopped aiding
 [   68.8s] MSG SIM Hit ground at 0.490478 m/s
 [   70.0s] detector: pose moves again, publishing
-[   70.3s] t+ 30.3 truth N  +6.14 E  -1.97 | est N  +6.13 E  -1.97 | gap  0.01 | drift  6.45 m | ratio 0.04 | LAND</code></pre>
+[   70.3s] t+ 30.3 truth N  +6.14 E  -1.97 | est N  +6.13 E  -1.97 | gap  0.01 | drift  6.45 m | ratio 0.04 | LAND</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The frozen pose has turned into the step 4 failure: the detector fired after 0.5 s, the failsafe and Land came 8.4 s after the start of the failure. The drift until touchdown is still 6.4 m, the same as without the detector over the same 20 s: in a 3 m/s wind, Land without a position holds the horizontal only on inertial navigation. The detector replaces &quot;confidently standing in the wrong place&quot; with &quot;knows there is no position and lands&quot; and removes the aftermath: without it the vehicle kept drifting for another 7 s after the end of the failure, up to 15 m. To avoid the drift as well you need a second source in <code>EK3_SRC2_*</code> (GPS or flow). The 1 mm and 0.5 s thresholds are a course guideline; with a real VIO lying still on a table, check that its own noise exceeds 1 mm, otherwise the detector will fire falsely, and then use the tracking status and the number of features that the VIO itself reports.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Moving to real hardware</h4>
 <p>Calibration: the camera intrinsic calibration (<code>cv2.calibrateCamera</code> on a checkerboard, reprojection error &lt; 0.5 px); for VIO, the camera–IMU calibration (Kalibr) with the time offset. Write the parameters into the engineering folder.</p>

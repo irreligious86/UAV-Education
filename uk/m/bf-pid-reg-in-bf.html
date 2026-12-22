@@ -169,17 +169,17 @@
 <p>Програмні вимоги: Betaflight App 2025.12 (для прошивки 4.5 — Configurator 10.10), Blackbox Explorer.</p>
 <h4 id="shag-2-nastroyka-pered-tyuningom" class="md-subheading">Крок 2. Налаштування перед тюнінгом</h4>
 <ol><li>Увімкни RPM Filtering: у вкладці Motors увімкни <strong>Bidirectional DShot</strong> і задай Motor poles (RPM-фільтр увімкнеться сам); <code>rpm_filter_q = 500</code> — типове значення (CLI).</li><li>Налаштуй Blackbox: вибери частоту запису 2 кГц. Поля gyro, PID, setpoint, motor пишуться типово — перевір, що відповідні <code>blackbox_disable_*</code> = OFF. <code>GYRO_SCALED</code> зі старих інструкцій — це значення <code>debug_mode</code> у 4.5 (у 2025.12 його немає, сирий гіроскоп пише поле <code>gyroUnfilt</code>); для цього тюнінгу він не потрібен.</li><li>Встанови базові параметри фільтрації:</li></ol>
-<pre class="cli-block"><code>set gyro_lpf2_static_hz = 300
+<div class="code-block"><pre class="cli-block"><code>set gyro_lpf2_static_hz = 300
 set gyro_lpf2_type = PT2
 set dterm_lpf2_static_hz = 150
 set dterm_lpf2_type = PT2
 set dyn_notch_max_hz = 600
 set dyn_notch_q = 250
-save</code></pre>
+save</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <a class="gc-callout lesson-card" data-state="ok" href="../m/bf-tuning-method.html"><span class="gc-label gc-muted">Окремий урок →</span><strong class="lesson-card__title">Метод A/B: тюнінг як експеримент</strong><span class="lesson-card__why">Щоб кроки нижче давали висновок, а не враження: одна змінна за політ, контрольний політ, одна програма маневрів і порівняння двох логів скриптом.</span></a>
 <h4 id="shag-3-poshagovaya-nastroyka" class="md-subheading">Крок 3. Покрокове налаштування</h4>
 <ol><li>Визнач стартові значення (для рами 5&quot; з моторами 2207–2306): починай із типових значень 2025.12 (<code>flight/pid.h</code>) — на такому 5&quot; вони вже літають, а занижені «чужі» цифри без причини лише відводять від базису. CLI приймає одну пару <code>ім&#x27;я = значення</code> на команду <code>set</code>, по одній на рядок:</li></ol>
-<pre class="cli-block"><code>set p_roll = 45
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 12 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>set p_roll = 45
 set i_roll = 80
 set d_roll = 30
 set d_max_roll = 40
@@ -190,7 +190,7 @@ set d_max_pitch = 46
 set p_yaw = 45
 set i_yaw = 80
 set d_yaw = 0
-save</code></pre>
+save</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>У 2025.12 <code>d_roll</code>/<code>d_pitch</code> — базовий D, <code>d_max_roll</code>/<code>d_max_pitch</code> — піковий. На 4.5 той самий апарат задається інакше: <code>d_roll = 40</code>, <code>d_min_roll = 30</code>, <code>d_pitch = 46</code>, <code>d_min_pitch = 34</code> (там <code>d_*</code> — пік, <code>d_min_*</code> — база); блок з однієї версії в іншу не вставляти.</p>
 <p><strong>Типові значення 2025.12</strong> (<code>flight/pid.h</code>, <code>resetPidProfile()</code> у <code>flight/pid.c</code>; усе — параметри PID-профілю, у кожного з 4 профілів свої):</p>
 <div class="table-wrap md-table-wrap" tabindex="0"><table class="md-table"><thead><tr><th>Параметр</th><th>Roll</th><th>Pitch</th><th>Yaw</th><th>Що це</th></tr></thead><tbody><tr><td data-label="Параметр"><code>p_*</code></td><td data-label="Roll">45</td><td data-label="Pitch">47</td><td data-label="Yaw">45</td><td data-label="Що це">P</td></tr><tr><td data-label="Параметр"><code>i_*</code></td><td data-label="Roll">80</td><td data-label="Pitch">84</td><td data-label="Yaw">80</td><td data-label="Що це">I</td></tr><tr><td data-label="Параметр"><code>d_*</code></td><td data-label="Roll">30</td><td data-label="Pitch">34</td><td data-label="Yaw">0</td><td data-label="Що це">базовий D у спокійному польоті (у 4.5 це <code>d_min_*</code>)</td></tr><tr><td data-label="Параметр"><code>d_max_*</code></td><td data-label="Roll">40</td><td data-label="Pitch">46</td><td data-label="Yaw">0</td><td data-label="Що це">D max — піковий D на різких рухах (у 4.5 це <code>d_*</code>); <code>d_max_gain</code> 37, <code>d_max_advance</code> 20 (у 2026.6 — 0 і 35: пік лише від стіка)</td></tr><tr><td data-label="Параметр"><code>f_*</code></td><td data-label="Roll">120</td><td data-label="Pitch">125</td><td data-label="Yaw">120</td><td data-label="Що це">підсилення feedforward (0 = FF вимкнено на осі); налаштування самого FF — <code>feedforward_*</code> (bf-rates-rc)</td></tr></tbody></table></div>
@@ -212,7 +212,7 @@ save</code></pre>
 <h4 id="shag-6-uprazhnenie-2-trakt-gaza-v-tsifrakh" class="md-subheading">Крок 6. Вправа 2: тракт газу в цифрах</h4>
 <p>Залізо не потрібне: Python повторює формули 4.5.3 з розділу «Тракт газу» (<code>thrust_linear</code> — <code>pid.c:328–342</code>, TPA — <code>pid.c:280–296</code> і <code>pid_init.c:427–434</code>, <code>vbat_sag</code> — <code>mixer.c:248–256</code>, нижня межа — <code>drivers/dshot.c:68</code> і <code>mixer_init.c:343</code>). Повна версія з dynamic idle, throttle boost і anti-gravity лежить у лабораторній модуля, тут — її ядро.</p>
 <p><strong>Частина 1.</strong> Запусти скрипт:</p>
-<pre class="cli-block"><code># Тракт газу Betaflight 4.5.3: flight/pid.c, pid_init.c, mixer.c, mixer_init.c
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 28 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code># Тракт газу Betaflight 4.5.3: flight/pid.c, pid_init.c, mixer.c, mixer_init.c
 def tl(x, k):                                   # pidApplyThrustLinearization
     return x * (1 + k * (1 - x) ** 2)
 
@@ -239,16 +239,16 @@ for thr in (1000, 1500, 2000):
 for warn in (3.50, 3.00):
     print(f&quot;sag 100, warn {warn:.2f}: 4.20 В -&gt; {sag(4.20, 100, warn)*100:.1f} %,&quot;
           f&quot; 3.80 В -&gt; {sag(3.80, 100, warn)*100:.1f} %, 3.30 В -&gt; {sag(3.30, 100, warn)*100:.1f} %&quot;)
-print(&quot;dyn idle 30 -&gt;&quot;, 30 * 100 / 60, &quot;об/с; нижня межа DShot:&quot;, round(48 + 0.055 * 1999, 1), &quot;-&gt; 48&quot;)</code></pre>
+print(&quot;dyn idle 30 -&gt;&quot;, 30 * 100 / 60, &quot;об/с; нижня межа DShot:&quot;, round(48 + 0.055 * 1999, 1), &quot;-&gt; 48&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Вивід (Python 3, реальний запуск):</p>
-<pre class="cli-block"><code>TL 40: x=0.10 -&gt; 0.132 | x=0.50 -&gt; 0.55
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 8 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>TL 40: x=0.10 -&gt; 0.132 | x=0.50 -&gt; 0.55
 TL 40, зависання 0.30: газ після компенсації 0.2593 вихід 0.3162
 TPA 1000: до проходу 1050 0.800, після 1.000
 TPA 1500: до проходу 1050 0.850, після 0.850
 TPA 2000: до проходу 1050 0.350, після 0.350
 sag 100, warn 3.50: 4.20 В -&gt; 16.7 %, 3.80 В -&gt; 7.1 %, 3.30 В -&gt; 0.0 %
 sag 100, warn 3.00: 4.20 В -&gt; 28.6 %, 3.80 В -&gt; 19.0 %, 3.30 В -&gt; 7.1 %
-dyn idle 30 -&gt; 50.0 об/с; нижня межа DShot: 157.9 -&gt; 48</code></pre>
+dyn idle 30 -&gt; 50.0 об/с; нижня межа DShot: 157.9 -&gt; 48</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><strong>Частина 2.</strong> Підстав свої значення і дай відповідь на чотири запитання:</p>
 <ol><li>У скільки разів <code>thrust_linear</code> = 40 підсилює команду при x = 0.10 і при x = 0.50?</li><li>Який множник D буде при газі 1750 з типовими значеннями TPA і з <code>tpa_rate</code> 80 / <code>tpa_breakpoint</code> 1250?</li><li>Яку частку верху зріже <code>vbat_sag_compensation</code> = 100 на свіжому Li-Ion (4.20 В), якщо <code>vbat_warning_cell_voltage</code> = 300?</li><li>Якою буде нижня межа <code>motorOutput</code> у заголовку логу до і після <code>set dyn_idle_min_rpm = 30</code> при робочому bidirectional DShot?</li></ol>
 <p>Самоперевірка: лабораторну виконано, коли відповіді збіглися з еталоном із точністю до 1 %. Це перевіряється без заліза. На залізі перевір додатково дві речі. У заголовку Blackbox після ввімкнення dynamic idle стоїть <code>motorOutput:48,2047</code>. У <code>debug_mode = BATTERY</code> канал [2] на свіжому LiPo з <code>vbat_sag_compensation</code> = 100 дорівнює 100 (придатність 1.00) і падає до 0 до 3.50 В.</p>

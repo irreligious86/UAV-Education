@@ -123,7 +123,7 @@
 <p>Завести журнал аппарата и журнал батарей (CSV или таблица): поля из теории. Пронумеровать батареи наклейками. Внести последние полёты, которые можно восстановить по логам.</p>
 <h4 id="shag-2-batarei" class="md-subheading">Шаг 2. Батареи</h4>
 <p>Для каждой батареи — IR каждой банки (зарядное с функцией IR, при комнатной температуре), напряжения банок после зарядки (балансирный заряд 1C в несгораемом мешке на негорючей поверхности, под присмотром, при 10–45 °C; вздутую или повреждённую АКБ не заряжают, а списывают) и 30 мин отдыха. Отметить батареи на грани списания по критериям. Скрипт для журнала:</p>
-<pre class="cli-block"><code>import csv
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 11 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>import csv
 LIMIT_IR_RATIO, LIMIT_DV = 1.5, 0.04
 for row in csv.DictReader(open(&quot;batteries.csv&quot;)):
     ir = [float(x) for x in row[&quot;ir_mohm&quot;].split(&quot;/&quot;)]          # &quot;3.1/3.0/3.4/3.2&quot;
@@ -133,7 +133,7 @@ for row in csv.DictReader(open(&quot;batteries.csv&quot;)):
     flags = []
     if worst &gt;= LIMIT_IR_RATIO: flags.append(f&quot;IR x{worst:.1f}&quot;)
     if max(v) - min(v) &gt; LIMIT_DV: flags.append(f&quot;дисбаланс {max(v) - min(v):.2f} В&quot;)
-    print(row[&quot;id&quot;], &quot;OK&quot; if not flags else &quot;ПРОВЕРИТЬ: &quot; + &quot;, &quot;.join(flags))</code></pre>
+    print(row[&quot;id&quot;], &quot;OK&quot; if not flags else &quot;ПРОВЕРИТЬ: &quot; + &quot;, &quot;.join(flags))</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="shag-3-trend-iz-logov" class="md-subheading">Шаг 3. Тренд из логов</h4>
 <p>Взять 5+ логов одного аппарата за период (ArduPilot <code>.bin</code> или Blackbox). Для каждого: средние вибрации на висении и средний выход каждого мотора на висении. Построить тренд (pandas/matplotlib, модуль «Данные и Python»). Есть ли мотор, который стабильно выше? Растут ли вибрации?</p>
 <h4 id="shag-4-reglament-i-fmea" class="md-subheading">Шаг 4. Регламент и FMEA</h4>

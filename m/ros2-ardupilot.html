@@ -125,14 +125,14 @@
 <p>Шаги 1–3 выполнены в окружении автора (ArduPilot 4.7.2, Python 3); шаги 4–7 требуют ROS 2 Humble и сборки SITL с <code>--enable-DDS</code> — их там не было, поэтому команды взяты из ArduPilot dev wiki и <code>libraries/AP_DDS/README.md</code> 4.7.2 и помечены как не прогонявшиеся. Критерии самопроверки ниже разделены так же.</p>
 <h4 id="shag-1-est-li-ap-dds-v-tvoey-sborke" class="md-subheading">Шаг 1. Есть ли AP_DDS в твоей сборке</h4>
 <p>Прежде чем искать ошибку в ROS, убедись, что клиент вообще вкомпилирован. Два способа: параметр <code>DDS_ENABLE</code> (в наземке или скриптом аудита из модуля ap-companion) и строки DDS-топиков в бинарнике SITL:</p>
-<pre class="cli-block"><code>strings build/sitl/bin/arducopter | grep -c &quot;rt/ap/&quot;      # stock 4.7.2 SITL build (./waf copter)
+<div class="code-block"><pre class="cli-block"><code>strings build/sitl/bin/arducopter | grep -c &quot;rt/ap/&quot;      # stock 4.7.2 SITL build (./waf copter)
 # 0
 # param audit of the same SITL (companion_lab.py from ap-companion):
-# DDS_ENABLE        = None</code></pre>
+# DDS_ENABLE        = None</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Ноль строк и отсутствующий параметр — сборка без <code>--enable-DDS</code>. В сборке с DDS <code>strings</code> найдёт имена из <code>AP_DDS_Topic_Table.h</code> (<code>rt/ap/pose/filtered</code> и др.), а <code>DDS_ENABLE</code> будет равен 1 без всякой настройки.</p>
 <h4 id="shag-2-preobrazovaniya-kadrov-chislenno" class="md-subheading">Шаг 2. Преобразования кадров — численно</h4>
 <p>Скрипт повторяет формулы AP_DDS 4.7.2 (<code>AP_DDS_Client.cpp</code> для <code>/ap/pose/filtered</code>, <code>AP_DDS_ExternalControl.cpp</code> для <code>/ap/cmd_vel</code>) и прогоняет их на простых случаях, где ответ известен заранее. Для <code>base_link</code> взят горизонтальный полёт (поворот только по курсу), как в коде через <code>body_to_earth</code>.</p>
-<pre class="cli-block"><code>&quot;&quot;&quot;Re-implementation of the AP_DDS frame conversions of ArduPilot 4.7.2 (AP_DDS_Client.cpp,
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 49 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>&quot;&quot;&quot;Re-implementation of the AP_DDS frame conversions of ArduPilot 4.7.2 (AP_DDS_Client.cpp,
 AP_DDS_ExternalControl.cpp) to check by numbers what a ROS 2 node sends and receives.&quot;&quot;&quot;
 import math
 
@@ -180,8 +180,8 @@ for hdg in (0, 90):
     print(f&quot;cmd_vel frame &#x27;base_link&#x27;, heading {hdg} deg: linear.y = +1 (REP-103: to the LEFT)&quot;)
     v, _ = cmd_vel_in(&quot;base_link&quot;, (0, 1, 0), 0, math.radians(hdg))
     print(f&quot;  -&gt; NED velocity ({v[0]:.2f}, {v[1]:.2f}, {v[2]:.2f})&quot;)
-print(&quot;cmd_vel frame &#x27;odom&#x27; -&gt;&quot;, cmd_vel_in(&quot;odom&quot;, (1, 0, 0), 0, 0))</code></pre>
-<pre class="cli-block"><code>pose: vehicle 10 m north, 5 m east, 20 m up, heading north (NED yaw 0)
+print(&quot;cmd_vel frame &#x27;odom&#x27; -&gt;&quot;, cmd_vel_in(&quot;odom&quot;, (1, 0, 0), 0, 0))</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 10 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>pose: vehicle 10 m north, 5 m east, 20 m up, heading north (NED yaw 0)
   /ap/pose/filtered position ENU = (5, 10, 20), ENU yaw = 90.0 deg
   heading east (NED yaw 90): ENU yaw = 0.0 deg
 cmd_vel frame &#x27;map&#x27;: linear (x=1 east, y=2 north, z=0.5 up), angular.z = 0.3 rad/s (CCW)
@@ -190,13 +190,13 @@ cmd_vel frame &#x27;base_link&#x27;, heading 0 deg: linear.y = +1 (REP-103: to t
   -&gt; NED velocity (0.00, 1.00, 0.00)
 cmd_vel frame &#x27;base_link&#x27;, heading 90 deg: linear.y = +1 (REP-103: to the LEFT)
   -&gt; NED velocity (-1.00, 0.00, 0.00)
-cmd_vel frame &#x27;odom&#x27; -&gt; None</code></pre>
+cmd_vel frame &#x27;odom&#x27; -&gt; None</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Читаем. Поза: 10 м на север и 5 м на восток в NED стали (5, 10, 20) в ENU — x восток, y север, z вверх; курс «на север» по ENU — 90°, «на восток» — 0°, как требует REP-103. <code>cmd_vel</code> в <code>map</code>: (1 на восток, 2 на север, 0.5 вверх) → NED (2, 1, −0.5), рысканье 0.3 рад/с против часовой → −0.3 по NED. <code>base_link</code>, <code>linear.y = +1</code>: при курсе 0° аппарат получает скорость на восток (вправо), при курсе 90° — на юг (тоже вправо), хотя по REP-103 +y — влево. Это и есть оговорка из теории. <code>frame_id = odom</code> → None: уставка отброшена.</p>
 <h4 id="shag-3-gonka-zagruzki-raschet" class="md-subheading">Шаг 3. Гонка загрузки — расчёт</h4>
 <p>Исходные: FC инициализирует DDS на 2-й секунде, <code>DDS_TIMEOUT_MS = 1000</code>, <code>DDS_MAX_RETRY = 10</code>, агент на companion готов на 35-й секунде. Пачка — 10 × 1 с = 10 с, сообщения «exiting» — на 12, 22 и 32 с, то есть ⌊(35 − 2) / 10⌋ = 3 штуки; сессия — при первом пинге после 35 с. С <code>DDS_MAX_RETRY = 40</code> пачка длится 40 с: агент, поднявшийся на 35-й секунде, подключится внутри первой пачки, и «exiting» не будет вовсе (оно появилось бы на 42-й секунде, только если агента нет и к тому времени). Если агент отвалится в полёте, клиент заметит это после 3 пропущенных пингов по 500 мс — за 1.5–2 с в зависимости от фазы (ответ на пинг проверяется на следующем такте).</p>
 <h4 id="shag-4-sitl-s-dds-i-agent-ne-progonyalos-zdes" class="md-subheading">Шаг 4. SITL с DDS и агент (не прогонялось здесь)</h4>
 <p>Нативно, по ArduPilot dev wiki («Install ROS 2», «ROS 2 with SITL»; ROS 2 Humble на Ubuntu 22.04), для ArduPilot 4.7.x:</p>
-<pre class="cli-block"><code>mkdir -p ~/ardu_ws/src &amp;&amp; cd ~/ardu_ws
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Bash · строк: 21 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>mkdir -p ~/ardu_ws/src &amp;&amp; cd ~/ardu_ws
 vcs import --recursive --input https://raw.githubusercontent.com/ArduPilot/ardupilot/master/Tools/ros2/ros2.repos src
 (cd src/ardupilot &amp;&amp; git checkout Copter-4.7.2 &amp;&amp; git submodule update --init --recursive)   # match firmware and ardupilot_msgs
 sudo apt update &amp;&amp; rosdep update &amp;&amp; source /opt/ros/humble/setup.bash
@@ -216,7 +216,7 @@ ros2 topic list | grep /ap/
 ros2 topic echo /ap/status --once
 ros2 service call /ap/mode_switch ardupilot_msgs/srv/ModeSwitch &quot;{mode: 4}&quot;
 ros2 service call /ap/arm_motors ardupilot_msgs/srv/ArmMotors &quot;{arm: True}&quot;
-ros2 service call /ap/experimental/takeoff ardupilot_msgs/srv/Takeoff &quot;{alt: 10.5}&quot;</code></pre>
+ros2 service call /ap/experimental/takeoff ardupilot_msgs/srv/Takeoff &quot;{alt: 10.5}&quot;</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Курсовой вариант с Docker — <code>examples/ros2-docker</code> (<code>docker compose --profile ardupilot up --build</code>). Без лаунча вручную: агент <code>ros2 run micro_ros_agent micro_ros_agent udp4 -p 2019</code>, SITL — <code>sim_vehicle.py -v ArduCopter --enable-DDS</code> с <code>DDS_ENABLE 1</code>. Ожидаемое (по README 4.7.2): узел <code>/ap</code>, сервисы <code>/ap/arm_motors</code>, <code>/ap/mode_switch</code>, <code>/ap/prearm_check</code>, <code>/ap/experimental/takeoff</code>; в MAVProxy — <code>DDS: Initialization passed</code>. Прерывание: если за 60 с после старта агента нет <code>/ap</code> в <code>ros2 node list</code> — сверить <code>DDS_DOMAIN_ID</code> с <code>ROS_DOMAIN_ID</code> и порт агента с <code>DDS_UDP_PORT</code>, а не пересобирать.</p>
 <h4 id="shag-5-kvadrat-cherez-ap-dds-ne-progonyalos-zdes" class="md-subheading">Шаг 5. Квадрат через AP_DDS (не прогонялось здесь)</h4>
 <p><code>ros2 launch uav_ros2_labs ap_square.launch.py</code>. Сверь переходы автомата в логе с режимами в Mission Planner/QGC. Построй траекторию из <code>/tmp/ap_flight.csv</code>. Останови узел посреди квадрата и измерь по логу ArduPilot, через сколько аппарат остановился — сравни с <code>GUID_TIMEOUT</code>.</p>

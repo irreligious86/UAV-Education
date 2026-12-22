@@ -113,7 +113,7 @@
 <p>У лозі є координати точки зльоту й маршрут: поля GPS у Blackbox, повідомлення <code>GPS</code> і <code>POS</code> у DataFlash, <code>vehicle_global_position</code> і <code>sensor_gps</code> в ULog. Flight Review за замовчуванням публікує лог відкрито на logs.px4.io. Перш ніж викласти лог на форум, виріши, чи готовий показати, де живеш і літаєш; якщо ні — злітай для тестового логу в іншому місці або викладай вивід звіту, а не файл.</p>
 <h4 id="kartochka-intsidenta" class="md-subheading">Картка інциденту</h4>
 <p>Після будь-якого розбору заповни одну картку. Вона коротша за звіт і змушує відповісти на всі п’ять запитань.</p>
-<pre class="cli-block"><code>Апарат, прошивка:         квадрокоптер 5&quot;, INAV 9.1
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 11 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>Апарат, прошивка:         квадрокоптер 5&quot;, INAV 9.1
 Що бачив пілот:           у місії сам пішов додому, сів
 Лог:                      LOG00001.TXT, 104 с, діра 304 мс на 63 с
 Хто зупинив мотори:       disarm reason 6 (failsafe), посадка вдома
@@ -123,7 +123,7 @@
 Навігація:                52–56 с 5 супутників, navEPH 11.5 м, відхід на 8.6 м
 Висновок:                 зв’язок — антена приймача; пропелер або мотор 3; GPS — установка антени
 Що полагодити й перевірити: пропелер 3 і вібрації — висіння 1 хв, accVib у нормі;
-                          приймач — перевірка дальності; GPS — 10 хв на землі, супутники &gt;= 8</code></pre>
+                          приймач — перевірка дальності; GPS — 10 хв на землі, супутники &gt;= 8</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Якщо причину знайти не вдалося, так і пиши: «не встановлено». Картка з чесним «не встановлено» корисніша за вигадану причину: вона лишається відкритою, і наступний лог доповнить її.</p>
 <h4 id="mesto-v-sisteme" class="md-subheading">Місце в системі</h4>
 <ul><li><strong>Отримує:</strong> логи та їхній формат із модулів прошивок (<a class="lesson-ref" href="bf-blackbox.html" data-lesson-ref="bf-blackbox"><code>bf-blackbox</code></a>, <a class="lesson-ref" href="inav-blackbox.html" data-lesson-ref="inav-blackbox"><code>inav-blackbox</code></a>, <a class="lesson-ref" href="ap-logs.html" data-lesson-ref="ap-logs"><code>ap-logs</code></a>, <a class="lesson-ref" href="px4-logs.html" data-lesson-ref="px4-logs"><code>px4-logs</code></a>); запитання, з якого починати, — з дерева діагностики (<a class="lesson-ref" href="diag-troubleshooting.html" data-lesson-ref="diag-troubleshooting"><code>diag-troubleshooting</code></a>, дерево 6).</li><li><strong>Віддає:</strong> картку інциденту в журнал апарата (<a class="lesson-ref" href="ops-maintenance.html" data-lesson-ref="ops-maintenance"><code>ops-maintenance</code></a>) і в розбір випадків (<a class="lesson-ref" href="ops-case-studies.html" data-lesson-ref="ops-case-studies"><code>ops-case-studies</code></a>); причину — у свою підсистему: зв’язок, живлення, механіка, навігація.</li><li><strong>Якщо помилитися тут:</strong> почав із графіків PID → розбираєш фільтри, а лог закінчився через failsafe зв’язку. Сприйняв перемикач за режим → шукаєш несправність пульта, а RTH увімкнув failsafe. Не ввімкнув хвіст після дизарму → після удару нічого дивитися. Увімкнув і перепрошив апарат до копіювання логу → логу більше немає.</li></ul>
@@ -135,9 +135,9 @@
 <h4 id="shag-1-zapis-i-dizarm-na-stole" class="md-subheading">Крок 1. Запис і дизарм на столі</h4>
 <p>Зніми пропелери. Перевір запис за таблицею «Увімкнути запис до польоту» для своєї прошивки: носій, коли пише, чи є місце. В INAV постав <code>blackbox_arm_control = 5</code>. Арм тумблером, 20–30 секунд поворуши стіками, дизарм тумблером. Скачай лог і знайди в ньому код дизарму: Betaflight — подія дизарму в Explorer, INAV — <code>grep -a &quot;End of log&quot; LOG00001.TXT</code>, ArduPilot — повідомлення <code>ARM</code> з <code>ArmState</code> = 0, PX4 — <code>latest_disarming_reason</code> в <code>ulog_messages</code> або Flight Review. Якщо апарата немає, зроби те саме в SITL: арм і дизарм із пульта або з наземної станції.</p>
 <h4 id="shag-2-kartochka-po-sinteticheskomu-logu" class="md-subheading">Крок 2. Картка за синтетичним логом</h4>
-<pre class="cli-block"><code>cd examples/inav-blackbox-report
+<div class="code-block"><pre class="cli-block"><code>cd examples/inav-blackbox-report
 python make_bbcsv.py LOG00001.01.csv
-python bb_report.py LOG00001.01.csv --acc1g 4096</code></pre>
+python bb_report.py LOG00001.01.csv --acc1g 4096</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Заповни картку інциденту за звітом, ідучи п’ятьма запитаннями: цілісність, хто зупинив мотори, що змінилося, механіка, навігація. У синтетиці немає файлу <code>.TXT</code>, тому причину дизарму візьми з уроку <a class="lesson-ref" href="inav-blackbox.html" data-lesson-ref="inav-blackbox"><code>inav-blackbox</code></a>: failsafe-посадка закінчує лог причиною 6.</p>
 <h4 id="shag-3-chetyre-fragmenta-kto-ostanovil-motory-i-pochemu" class="md-subheading">Крок 3. Чотири фрагменти: хто зупинив мотори і чому</h4>
 <p>Для кожного фрагмента дай відповідь: хто зупинив мотори, чому, у якому полі це видно і що робити далі.</p>

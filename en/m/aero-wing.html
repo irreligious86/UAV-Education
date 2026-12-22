@@ -131,7 +131,7 @@
 <p>Find the neutral point (a calculator for a wing, or 25% MAC for a conventional layout ignoring the tailplane; with it the formula is more involved, so use a calculator), choose a 10% margin, mark the CG point, and balance the aircraft with the battery. Record the mass, the CG, and the margin.</p>
 <h4 id="shag-3-skript-formuly-arduplane-na-tvoikh-chislakh" class="md-subheading">Step 3. Script: ArduPlane&#x27;s formulas on your numbers</h4>
 <p>So that the justification of the parameters in step 4 is not by eye, run the calculation with a script. It repeats the module&#x27;s example and three functions of the 4.7.2 firmware covered in the theory: the roll limit in <code>apply_load_factor_roll_limits()</code>, the higher TECS minimum airspeed in a turn, and the <code>TECS_CLMB_MAX</code>/<code>TECS_SINK_MIN</code> energy model. All you need is Python 3. Save it as <code>wing_lab.py</code>, run <code>python3 wing_lab.py</code>, then replace <code>m, S, CL</code> and the speeds with your own.</p>
-<pre class="cli-block"><code>#!/usr/bin/env python3
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 78 · expand to read, or copy</summary><pre class="cli-block"><code>#!/usr/bin/env python3
 &quot;&quot;&quot;Wing lab for module aero-wing: the module&#x27;s worked example plus the ArduPlane 4.7.2 formulas
 for stall prevention and the TECS energy split (stdlib only). Run: python3 wing_lab.py
 
@@ -208,9 +208,9 @@ print(f&quot;   slowing {v1:.0f} -&gt; {v2:.0f} m/s frees dh = (v1^2 - v2^2)/(2g
 clmb, sink = 5.0, 2.0     # TECS_CLMB_MAX, TECS_SINK_MIN defaults (AP_TECS.cpp:27,35)
 print(f&quot;   STEdot_max = CLMB_MAX*g = {clmb * G:.1f} W/kg, STEdot_min = -SINK_MIN*g = {-sink * G:.1f} W/kg&quot;)
 print(f&quot;   climb demand 5 m/s while accelerating 1 m/s^2 at 12 m/s needs &quot;
-      f&quot;{5 * G + 12 * 1.0:.1f} W/kg &gt; STEdot_max -&gt; speed or height has to give&quot;)</code></pre>
+      f&quot;{5 * G + 12 * 1.0:.1f} W/kg &gt; STEdot_max -&gt; speed or height has to give&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The script output (Python 3, run while the module was being prepared):</p>
-<pre class="cli-block"><code>1) W/S = 5.0 kg/m^2 = 50 g/dm^2; V_s = 8.53 m/s; cruise 1.4*V_s = 11.9 m/s; AIRSPEED_MIN &gt;= 1.2*V_s = 10.2 m/s
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 25 · expand to read, or copy</summary><pre class="cli-block"><code>1) W/S = 5.0 kg/m^2 = 50 g/dm^2; V_s = 8.53 m/s; cruise 1.4*V_s = 11.9 m/s; AIRSPEED_MIN &gt;= 1.2*V_s = 10.2 m/s
    bank 30 deg: n = 1.15 g, V_s(bank) = 9.17 m/s
    bank 45 deg: n = 1.41 g, V_s(bank) = 10.15 m/s
    bank 60 deg: n = 2.00 g, V_s(bank) = 12.07 m/s
@@ -234,7 +234,7 @@ print(f&quot;   climb demand 5 m/s while accelerating 1 m/s^2 at 12 m/s needs &q
 5) Energy trade at cruise:
    slowing 12 -&gt; 10 m/s frees dh = (v1^2 - v2^2)/(2g) = 2.24 m
    STEdot_max = CLMB_MAX*g = 49.1 W/kg, STEdot_min = -SINK_MIN*g = -19.6 W/kg
-   climb demand 5 m/s while accelerating 1 m/s^2 at 12 m/s needs 61.1 W/kg &gt; STEdot_max -&gt; speed or height has to give</code></pre>
+   climb demand 5 m/s while accelerating 1 m/s^2 at 12 m/s needs 61.1 W/kg &gt; STEdot_max -&gt; speed or height has to give</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>How to read it. Line 1 is the step 1 table for the example: 50 g/dm², V_s 8.53 m/s, cruise 11.9, and a lower bound for <code>AIRSPEED_MIN</code> of 10.2. Block 2 shows that only TAS grows with altitude: in EAS, that is, in the units of <code>AIRSPEED_*</code>, the stall stays at 8.53 m/s. Block 3 is the main one for setup: with <code>AIRSPEED_STALL</code> = 0 the wing gets 34.3° of roll at 11 m/s instead of 45°. Block 4 is the same for airspeed: in a 45° turn TECS will not let it fly slower than 11.89 m/s. Block 5 converts energy into meters and shows when a demand exceeds the <code>TECS_CLMB_MAX</code> model.</p>
 <h4 id="shag-4-parametry" class="md-subheading">Step 4. Parameters</h4>
 <p>ArduPlane: <code>AIRSPEED_MIN/CRUISE/MAX</code>, <code>AIRSPEED_STALL</code> (after step 5, the measured stall speed), starting <code>TECS_*</code>, <code>TRIM_THROTTLE</code>, <code>ARSPD_*</code> if you have a pitot tube (and <code>ARSPD_USE</code> = 1). INAV: <code>nav_fw_*</code>. Justify every number with the calculation from steps 1 and 3.</p>

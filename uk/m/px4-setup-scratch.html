@@ -123,52 +123,52 @@
 <h4 id="shag-1-proshivka-sborka-sitl-shag-1-iz-17" class="md-subheading">Крок 1. Прошивка → збірка SITL (крок 1 із 17)</h4>
 <p>Замість прошивання — збірка SITL. Я збирав v1.15.4 у контейнері (2 ядра, 7 ГБ): <code>make px4_sitl_default</code> — 1024 цілі. Python-залежності ставив у venv за <code>Tools/setup/requirements.txt</code>, а не скриптом <code>ubuntu.sh</code>. Gazebo в контейнері немає, тому основний шлях тут — SIH: фізика рахується всередині самого PX4. З Gazebo команда та сама, що в px4-intro: <code>make px4_sitl gz_x500</code>.</p>
 <p>Вивід знято на v1.15.4; у 1.17 і 1.18 цілі <code>sihsim_quadx</code> і <code>gz_x500</code> називаються так само, для цільового релізу клонуй <code>--branch v1.18.0</code> (SITL v1.18.0 з <code>sihsim_quadx</code> зібрано і запущено під час підготовки переходу на 1.18; сам вивід нижче не перезнімався; 1.18 друкує той самий рядок 250 Hz і ще <code>Simulation with 1.0x speedup. Loop with (4000 us wall time interval)</code>).</p>
-<pre class="cli-block"><code>git clone --branch v1.15.4 --recursive https://github.com/PX4/PX4-Autopilot.git
+<div class="code-block"><pre class="cli-block"><code>git clone --branch v1.15.4 --recursive https://github.com/PX4/PX4-Autopilot.git
 cd PX4-Autopilot &amp;&amp; bash ./Tools/setup/ubuntu.sh --no-nuttx
-HEADLESS=1 make px4_sitl sihsim_quadx</code></pre>
-<pre class="cli-block"><code>INFO  [init] found model autostart file as SYS_AUTOSTART=10040
+HEADLESS=1 make px4_sitl sihsim_quadx</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><pre class="cli-block"><code>INFO  [init] found model autostart file as SYS_AUTOSTART=10040
 INFO  [simulator_sih] Simulation loop with 250 Hz (4000 us sim time interval)
 INFO  [logger] Opened full log file: ./log/2026-11-10/20_22_32.ulg
-pxh&gt; INFO  [commander] Ready for takeoff!</code></pre>
+pxh&gt; INFO  [commander] Ready for takeoff!</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>QGC підключається сама через UDP 14550. Усі команди нижче вводяться в <code>pxh&gt;</code> або в QGC → Analyze Tools → MAVLink Console.</p>
 <h4 id="shag-2-airframe-i-geometriya-2" class="md-subheading">Крок 2. Airframe і геометрія (2)</h4>
 <p>Airframe задається <code>SYS_AUTOSTART</code>: 10040 — SIH Quad X, 4001 — gz_x500, на залізі 4001 — Generic Quadcopter. Зміна airframe перезаписує параметри. Перевір геометрію:</p>
-<pre class="cli-block"><code>pxh&gt; param show CA_ROTOR0_KM
-x   CA_ROTOR0_KM [132,252] : 0.0500</code></pre>
+<div class="code-block"><pre class="cli-block"><code>pxh&gt; param show CA_ROTOR0_KM
+x   CA_ROTOR0_KM [132,252] : 0.0500</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <div class="table-wrap md-table-wrap" tabindex="0"><table class="md-table"><thead><tr><th>Мотор</th><th><code>PX</code></th><th><code>PY</code></th><th><code>KM</code></th><th>Де і куди</th></tr></thead><tbody><tr><td data-label="Мотор">1</td><td data-label="PX">1</td><td data-label="PY">1</td><td data-label="KM">0.05</td><td data-label="Де і куди">перед-право, CCW</td></tr><tr><td data-label="Мотор">2</td><td data-label="PX">−1</td><td data-label="PY">−1</td><td data-label="KM">0.05</td><td data-label="Де і куди">зад-ліво, CCW</td></tr><tr><td data-label="Мотор">3</td><td data-label="PX">1</td><td data-label="PY">−1</td><td data-label="KM">−0.05</td><td data-label="Де і куди">перед-ліво, CW</td></tr><tr><td data-label="Мотор">4</td><td data-label="PX">−1</td><td data-label="PY">1</td><td data-label="KM">−0.05</td><td data-label="Де і куди">зад-право, CW</td></tr></tbody></table></div>
 <p>Це нумерація PX4, не Betaflight: там мотор 1 — зад-право. <code>PWM_MAIN_FUNC1…4</code> = 101…104.</p>
 <h4 id="shag-3-porty-priemnik-radio-protokol-36-chego-sitl-ne-umeet" class="md-subheading">Крок 3. Порти, приймач, радіо, протокол (3–6) — чого SITL не вміє</h4>
 <p>У SITL немає UART: MAVLink іде через UDP, вхід RC — джойстик QGC (<code>COM_RC_IN_MODE</code> = 1). Кроки 3–6, 8–10 і 13 SITL не проходить. Вони нижче, у «Переході на реальне залізо».</p>
 <h4 id="shag-4-test-motorov-7" class="md-subheading">Крок 4. Тест моторів (7)</h4>
-<pre class="cli-block"><code>pxh&gt; actuator_test set -m 3 -v 0.15 -t 3
+<div class="code-block"><pre class="cli-block"><code>pxh&gt; actuator_test set -m 3 -v 0.15 -t 3
 pxh&gt; listener actuator_outputs -n 1
-    output: [900.00000, 900.00000, 1150.00000, 900.00000, ...]</code></pre>
+    output: [900.00000, 900.00000, 1150.00000, 900.00000, ...]</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Крутиться лише вихід 3: 900 мкс — disarmed, 1000 + 0.15 × 1000 = 1150 мкс. У QGC це Actuators → Enable sliders. Запиши таблицю «слайдер → який мотор → куди крутиться». У SITL перевіряється лише номер, напрямок — на столі.</p>
 <h4 id="shag-5-rezhimy-i-arm-11-shagi-810-tolko-zhelezo" class="md-subheading">Крок 5. Режими й арм (11; кроки 8–10 — лише залізо)</h4>
-<pre class="cli-block"><code>pxh&gt; commander check
-INFO  [commander] Preflight check: OK</code></pre>
+<div class="code-block"><pre class="cli-block"><code>pxh&gt; commander check
+INFO  [commander] Preflight check: OK</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>У QGC → Flight Modes: канал <code>RC_MAP_FLTMODE</code>, слоти <code>COM_FLTMODE1…6</code> (0 Manual, 1 Altitude, 2 Position, 4 Hold, 5 Return, 8 Stabilized; у 1.17 додано 16 — Altitude Cruise). Арм-тумблер — <code>RC_MAP_ARM_SW</code>, <code>COM_ARM_SWISBTN</code> = 0 (тумблер) або 1 (кнопка). Kill — <code>RC_MAP_KILL_SW</code>. Без зльоту PX4 сам зніме арм через <code>COM_DISARM_PRFLT</code> = 10 с.</p>
 <h4 id="shag-6-failsafe-s-inektsiey-otkazov-12-14" class="md-subheading">Крок 6. Failsafe з ін&#x27;єкцією відмов (12, 14)</h4>
 <p>Ін&#x27;єкція працює при <code>SYS_FAILURE_EN</code> = 1 (у SITL — типово). <code>failure rc_signal off</code> у SIH не реалізовано. Вивід цього кроку знято на v1.15.4; у 1.17 обробника <code>rc_signal</code> теж немає (батарею обробляє <code>battery_simulator</code>, мотори — <code>FailureInjector</code>), а в 1.18 новий <code>failure_injection_manager</code> явно відхиляє її (у консолі <code>ERROR [failure] Result: 3</code>, UNSUPPORTED; підтримано датчики, GPS, повітряну швидкість, мотори, батарею):</p>
-<pre class="cli-block"><code>pxh&gt; failure rc_signal off
-ERROR [failure] Timeout waiting for ack</code></pre>
+<div class="code-block"><pre class="cli-block"><code>pxh&gt; failure rc_signal off
+ERROR [failure] Timeout waiting for ack</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Тому втрату RC я робив чесно: скрипт pymavlink (<code>udpin:0.0.0.0:14550</code>) шле <code>MANUAL_CONTROL</code> 20 Гц як джойстик, зліт, Position, через 25 с надсилання припиняється. Реальний журнал:</p>
-<pre class="cli-block"><code>[  38.0 s] &gt;&gt;&gt; joystick (manual control) stopped
+<div class="code-block"><pre class="cli-block"><code>[  38.0 s] &gt;&gt;&gt; joystick (manual control) stopped
 [  39.4 s] mode=HOLD armed=True
 [  44.5 s] mode=RTL armed=True
 [  54.6 s] mode=POSCTL armed=False
 WARN  [failsafe] Failsafe activated: entering Hold for 5 seconds
 INFO  [navigator] RTL: start return at 35 m (3 m above destination)
-INFO  [commander] Disarmed by landing</code></pre>
+INFO  [commander] Disarmed by landing</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Ланцюжок: 0.5 с <code>COM_RC_LOSS_T</code> (плюс затримка детектора) → Hold на <code>COM_FAIL_ACT_T</code> = 5 с → <code>NAV_RCL_ACT</code> = 2 (Return) → посадка → дизарм після посадки (<code>COM_DISARM_LAND</code> = 2 с). Апарат був за 3 м від дому, тому RTL не набирав <code>RTL_RETURN_ALT</code>. У 1.18 у мультиротора <code>NAV_ACC_RAD</code> = 10 м (в 1.15–1.17 — 2 м), і ближче ніж 10 м до дому висота повернення рахується як 2·d (<a class="lesson-ref" href="px4-safety-return.html" data-lesson-ref="px4-safety-return"><code>px4-safety-return</code></a>): число в рядку <code>RTL: start return</code> буде іншим.</p>
 <p>Батарея: <code>failure battery off</code> підмінює напругу на 3.6 В/ел (14.4 В). З типовими значеннями 1.15 (<code>BAT_CRIT_THR</code> 0.07) у зависанні приходить лише LOW: компенсація навантаження <code>BAT1_V_LOAD_DROP</code> додає 0.49 × 0.1 = 0.049 В, залишок (3.649 − 3.6)/0.45 = 0.109. У 1.17 і 1.18 цього параметра немає (поправка — <code>R · I</code> за струмом), а SITL сам ставить <code>COM_LOW_BAT_ACT</code> = 3, тому рівні й часи на 1.17 і 1.18 будуть іншими — журнал нижче знято на v1.15.4. У 1.18 значення 3 вмикає ще й повернення за залишком часу польоту, але в SITL <code>BAT1_CAPACITY</code> = −1 (перевірено <code>param show</code> на v1.18.0), оцінки часу немає, і воно не спрацьовує. Для тесту я поставив <code>COM_LOW_BAT_ACT 3</code>, <code>BAT_CRIT_THR 0.12</code>, <code>BAT_LOW_THR 0.20</code>:</p>
-<pre class="cli-block"><code>[  38.0 s] failure cmd output: WARN  [failure] inject failure unit: battery (100), type: off (1), instance: 0
+<div class="code-block"><pre class="cli-block"><code>[  38.0 s] failure cmd output: WARN  [failure] inject failure unit: battery (100), type: off (1), instance: 0
 [  40.1 s] vehicle_status: nav_state=POSCTL armed; battery 14.40000 V warning=1
 [  42.2 s] vehicle_status: nav_state=AUTO_LOITER(Hold) armed; battery 14.40000 V warning=2
 [  47.2 s] vehicle_status: nav_state=AUTO_RTL armed; battery 14.40000 V warning=2
 [  59.4 s] vehicle_status: nav_state=AUTO_RTL armed; battery 14.40000 V warning=3
 [  60.0 s] vehicle_status: nav_state=AUTO_LAND armed; battery 14.40000 V warning=3
-[  62.5 s] vehicle_status: nav_state=POSCTL disarmed; battery 14.40000 V warning=3</code></pre>
+[  62.5 s] vehicle_status: nav_state=POSCTL disarmed; battery 14.40000 V warning=3</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Висновок: пороги перевіряють на реальній напрузі під навантаженням, а не за таблицею.</p>
 <h4 id="shag-7-visenie-autotune-log-i-bekap-1517" class="md-subheading">Крок 7. Зависання, autotune, лог і бекап (15–17)</h4>
 <p>Розрахунок для SIH: <code>SIH_MASS</code> 1 кг, <code>SIH_T_MAX</code> 5 Н на мотор → T/W = 20 / 9.81 = 2.04 → частка зависання 0.4905. Оцінювач у лозі:</p>
@@ -177,11 +177,11 @@ INFO  [commander] Disarmed by landing</code></pre>
 <div class="table-wrap md-table-wrap" tabindex="0"><table class="md-table"><thead><tr><th>Параметр</th><th>До</th><th>Після</th></tr></thead><tbody><tr><td data-label="Параметр"><code>MC_ROLLRATE_P</code></td><td data-label="До">0.1500</td><td data-label="Після">0.1564</td></tr><tr><td data-label="Параметр"><code>MC_ROLLRATE_D</code></td><td data-label="До">0.0030</td><td data-label="Після">0.0001</td></tr><tr><td data-label="Параметр"><code>MC_PITCHRATE_P</code></td><td data-label="До">0.1500</td><td data-label="Після">0.1567</td></tr><tr><td data-label="Параметр"><code>MC_ROLL_P</code></td><td data-label="До">6.5000</td><td data-label="Після">6.1074</td></tr></tbody></table></div>
 <p>D біля нуля — властивість SIH: модель без затримок і шуму. На реальній рамі так не буває.</p>
 <p>Бекап. <code>param save &lt;файл&gt;</code> пише бінарний BSON. Текстовий <code>.params</code> зберігає QGC → Parameters → Tools → Save to file. Зміни відносно airframe в консолі:</p>
-<pre class="cli-block"><code>pxh&gt; param show-for-airframe
+<div class="code-block"><pre class="cli-block"><code>pxh&gt; param show-for-airframe
 param set-default BAT_CRIT_THR 0.1200
 param set-default COM_LOW_BAT_ACT 3
 param set-default MC_ROLLRATE_P 0.1564
-# Make sure to add all params from the current airframe (ID=10040) as well</code></pre>
+# Make sure to add all params from the current airframe (ID=10040) as well</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Лог SITL лежить у <code>build/px4_sitl_default/rootfs/log/&lt;дата&gt;/</code>, із заліза — QGC → Analyze Tools → Log Download, потім завантаження на review.px4.io.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Перехід на реальне залізо</h4>
 <p>Приклад: рама 450–500 мм, Pixhawk FMUv6, 4S 5000 мА·год, злітна маса 1.6 кг, ESC з PWM або DShot. <strong>Пропи знято до пункту 13.</strong></p>

@@ -144,7 +144,7 @@
 <p>То же для видеосистемы с реальной чувствительностью приёмника/очков. Сравнить пределы: что отказывает первым.</p>
 <h4 id="shag-3-skript-byudzheta-svobodnoe-prostranstvo-zemlya" class="md-subheading">Шаг 3. Скрипт бюджета: свободное пространство, земля, горизонт</h4>
 <p>Таблицу из шагов 1–2 удобно считать не вручную, а скриптом — тогда смена режима или антенны пересчитывается за секунду. Скрипт ниже берёт пример теории (ELRS 2.4 ГГц, 250 Гц, S = −108 дБм, 250 мВт, антенны 2 и 0 дБи, кабель 1 дБ, поляризация 3 дБ) и считает: EIRP, запас по дистанциям, дальность при запасе 12 и 0 дБ, чувствительность из шума против таблицы ELRS, зону Френеля, радиогоризонт, потери от отражения земли и пороги Dynamic Power для ветки RSSI (FLRC) и ветки SNR (LoRa). Нужен только Python 3, без пакетов. Сохрани как <code>link_lab.py</code> и запусти <code>python3 link_lab.py</code>.</p>
-<pre class="cli-block"><code>#!/usr/bin/env python3
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 83 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>#!/usr/bin/env python3
 &quot;&quot;&quot;Link budget lab for module rf-link-budget (stdlib only).
 
 Inputs = the module&#x27;s worked example: ExpressLRS 2.4 GHz, 250 Hz (sensitivity -108 dBm,
@@ -226,9 +226,9 @@ S_FLRC = -104.0   # F1000/F500/D500/D250 have no SNR thresholds -&gt; RSSI branc
 print(f&quot;   FLRC/DVDA (S {S_FLRC:.0f}): RSSI branch, raise below {S_FLRC + 15:.0f} dBm, &quot;
       f&quot;lower above {S_FLRC + 21:.0f} dBm with LQ_avg &gt;= 95&quot;)
 print(f&quot;   LoRa 250 Hz (S {S:.0f}): SNR branch, SNR raise gated by RSSI &lt;= {S + 21:.0f} dBm or LQ_avg &lt;= 95; &quot;
-      f&quot;course warning S+10 = {S + 10:.0f} dBm&quot;)</code></pre>
+      f&quot;course warning S+10 = {S + 10:.0f} dBm&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Вывод скрипта (Python 3, запущен при подготовке модуля):</p>
-<pre class="cli-block"><code>1) 250 mW = 24.0 dBm; EIRP = 25.0 dBm; 100 mW = 20.0 dBm; 1 W = 30.0 dBm
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 30 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>1) 250 mW = 24.0 dBm; EIRP = 25.0 dBm; 100 mW = 20.0 dBm; 1 W = 30.0 dBm
 2) Budget vs distance (free space):
    d_km  FSPL_dB  Prx_dBm  margin_dB
       1    100.2    -78.2       29.8
@@ -257,7 +257,7 @@ print(f&quot;   LoRa 250 Hz (S {S:.0f}): SNR branch, SNR raise gated by RSSI &lt
    aircraft 120 m: breakpoint  5.86 km | extra loss vs FSPL: 1km  +5.0  2km  -6.0  5km  -5.7  10km  -4.0
 7) ELRS 4.1 dynamic power (src/src/dynpower.cpp:166-252):
    FLRC/DVDA (S -104): RSSI branch, raise below -89 dBm, lower above -83 dBm with LQ_avg &gt;= 95
-   LoRa 250 Hz (S -108): SNR branch, SNR raise gated by RSSI &lt;= -87 dBm or LQ_avg &lt;= 95; course warning S+10 = -98 dBm</code></pre>
+   LoRa 250 Hz (S -108): SNR branch, SNR raise gated by RSSI &lt;= -87 dBm or LQ_avg &lt;= 95; course warning S+10 = -98 dBm</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Как читать вывод. Строка 2 — свободное пространство: запас 12 дБ кончается на 7.8 км, ноль — на 30.9 км. Строка 6 говорит, что на высоте 10 м к 5 км добавляется 10.3 дБ потерь: запас 15.8 дБ превращается в 5.5 дБ, ниже минимума 10–15. Строка 3 показывает, что таблица ELRS не «маркетинг»: она на 0.5–4 дБ осторожнее физики. Блок 7 напоминает, что у режима 250 Гц (LoRa) нет порога подъёма мощности по RSSI: работает ветка SNR с воротами −87 дБм, а пара порогов по RSSI относится к режимам FLRC/DVDA. Теперь поменяй входы на свои — <code>P_TX</code>, антенны, <code>S</code> своего режима, <code>F_MHZ</code> (915 для 900 МГц, 5800 для видео) — и сохрани вывод рядом с паспортом аппарата. Для режима 150 Гц (S = −112) все запасы вырастут на 4 дБ: это разобранный пример ниже.</p>
 <h4 id="shag-4-porogi" class="md-subheading">Шаг 4. Пороги</h4>
 <p>Выставить в пульте предупреждение RSSI dBm = S + 10 и LQ; записать в паспорт аппарата. Failsafe в прошивке проверен.</p>

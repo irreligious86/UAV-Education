@@ -142,7 +142,7 @@
 <p>Основний шлях — Python, що повторює математику прошивки порядково: ті самі формули, константи й типові значення 4.5 (SITL Betaflight тут не збирається). Що з цього чинне для 2025.12: крок 1 (Angle, Horizon) — формули не змінилися у 2025.12; крок 2 (dynamic idle) — регулятор той самий, але межа до зльоту там <code>motor_idle</code> (5.5 %), а не <code>dyn_idle_start_increase</code> (5 %); крок 3 (turtle) — алгоритм 4.5, у 2025.12 його замінено (кривої <code>crashflip_expo</code> і віднімання 20 одиниць DShot немає). Моделі апарата і мотора — навчальні заглушки, так і позначені. Три блоки нижче склеюються в один файл <code>lab.py</code>.</p>
 <h4 id="shag-1-zakon-angle-i-sila-horizon-iz-pidlevel" class="md-subheading">Крок 1. Закон Angle і сила Horizon із <code>pidLevel()</code></h4>
 <p>Мета: побачити, що рейти змінюють Angle, що <code>angle_p_gain</code> — це стала часу, і як Horizon 4.5 змішує ACRO та Angle.</p>
-<pre class="cli-block"><code># bf-features-tour lab: Betaflight 4.5 maths reproduced from the source (4.5-maintenance 7dcc851; version.h says 4.5.6, not a release; src/ equals 4.5.5 except the version number in version.h).
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 73 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code># bf-features-tour lab: Betaflight 4.5 maths reproduced from the source (4.5-maintenance 7dcc851; version.h says 4.5.6, not a release; src/ equals 4.5.5 except the version number in version.h).
 # Part 1: Angle/Horizon setpoint law (flight/pid.c pidLevel, calcHorizonLevelStrength; flight/pid_init.c gains).
 import math
 
@@ -214,8 +214,8 @@ while True:
     if st &gt;= 0.632 * 0.75: break
 print(f&quot;  horizon_delay_ms 500: after the stick returns to centre, strength reaches 63 % of 0.75 in {t*1e3:.0f} ms&quot;)
 for a in (10, 30, 45):
-    print(f&quot;  angle_earth_ref 100, angle target {a:2d} deg: yaw setpoint x {math.cos(math.radians(a)):.3f}&quot;)</code></pre>
-<pre class="cli-block"><code>Part 1a. Angle target vs stick (angle_limit 60)
+    print(f&quot;  angle_earth_ref 100, angle target {a:2d} deg: yaw setpoint x {math.cos(math.radians(a)):.3f}&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 25 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>Part 1a. Angle target vs stick (angle_limit 60)
  stick | setpoint 7/67 | target 4.5 defaults | target if rc_rate = srate (linear) | 4.4 level_limit 55 * stick
   0.10 |   13.0 deg/s  |    1.2 deg          |    6.0 deg                          |   5.5 deg
   0.25 |   55.0 deg/s  |    4.9 deg          |   15.0 deg                          |  13.8 deg
@@ -239,12 +239,12 @@ Part 1c. Horizon level strength (4.5 defaults: level 75, limit_sticks 75, limit_
   horizon_delay_ms 500: after the stick returns to centre, strength reaches 63 % of 0.75 in 500 ms
   angle_earth_ref 100, angle target 10 deg: yaw setpoint x 0.985
   angle_earth_ref 100, angle target 30 deg: yaw setpoint x 0.866
-  angle_earth_ref 100, angle target 45 deg: yaw setpoint x 0.707</code></pre>
+  angle_earth_ref 100, angle target 45 deg: yaw setpoint x 0.707</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Що видно:</p>
 <ul><li><strong>1a.</strong> Повний стік — ті самі 60°, але пів стіка — лише 16.6°. «Мертвий» центр в Angle — це рейти, а не <code>angle_p_gain</code>. Лінійний Angle дає <code>roll_rc_rate</code> = <code>roll_srate</code>, але це змінює й ACRO; окремий профіль рейтів перемикається через <code>adjrange</code> (bf-adjustments).</li><li><strong>1b.</strong> <code>angle_p_gain</code> 50 — стала часу близько 1/5 с (63 % за 205 мс). Подвоєння прискорює в 1.8 раза, не у 2: заважають PT3 50 Гц і внутрішній контур. Перерегулювання немає. Мілісекунди модельні, співвідношення переносяться.</li><li><strong>1c.</strong> Це графік із теорії. На спині Horizon не вирівнює; після фліпа 63 % сили набирається за 0.5 с.</li></ul>
 <h4 id="shag-2-dynamic-idle-na-sinteticheskikh-oborotakh" class="md-subheading">Крок 2. Dynamic idle на синтетичних обертах</h4>
 <p>Регулятор — із <code>calculateThrottleAndCurrentMotorEndpoints()</code>, коефіцієнти — з <code>mixerInitProfile()</code> (PID 8 кГц), фільтр обертів — PT1 <code>rpm_filter_lpf_hz</code> 150 Гц (<code>dshot.c</code>). Мотор — спрощена модель: 26000·√u об/хв (u — частка діапазону DShot), інерція 40 мс, у плоскому падінні потік знизу віднімає 4000 об/хв. Сценарій: 0–0.3 с арм на землі (airmode не защепнуто), 0.3–0.8 с набір на 35 %, газ у нуль, 0.9–1.6 с плоске падіння.</p>
-<pre class="cli-block"><code># Part 2: dynamic idle controller (flight/mixer.c calculateThrottleAndCurrentMotorEndpoints; mixer_init.c gains)
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 65 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code># Part 2: dynamic idle controller (flight/mixer.c calculateThrottleAndCurrentMotorEndpoints; mixer_init.c gains)
 #         on a synthetic motor (the motor model is NOT from Betaflight, it is a stand-in to close the loop).
 PID_HZ = 8000; DT = 1 / PID_HZ
 def dyn_idle_gains(min_rpm=30, p=50, i=50, d=50, max_inc=150, start_inc=50):   # mixer_init.c mixerInitProfile
@@ -308,8 +308,8 @@ print(&quot;   t s | static idle 5.5 %: rpm  drive | dynamic idle 30: rpm  drive
 for a, b in zip(st_rows, dy_rows):
     print(f&quot;  {a[0]:4.1f} | {a[1]:21.0f} {a[2]*100:5.1f} % | {b[1]:19.0f} {b[2]*100:5.1f} %  {b[3]*100:6.2f} %&quot;
           f&quot;  {b[4]*100:6.2f} %  {b[5]*100:5.2f} %&quot;)
-print(f&quot;  lowest rpm after 0.2 s: static idle {st_low:.0f}, dynamic idle {dy_low:.0f} (target 3000)&quot;)</code></pre>
-<pre class="cli-block"><code>Part 2a. Dynamic idle gains (dyn_idle_min_rpm 30, P/I/D 50, max 150, start 50; PID 8 kHz)
+print(f&quot;  lowest rpm after 0.2 s: static idle {st_low:.0f}, dynamic idle {dy_low:.0f} (target 3000)&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 32 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>Part 2a. Dynamic idle gains (dyn_idle_min_rpm 30, P/I/D 50, max 150, start 50; PID 8 kHz)
   target 50.0 rps = 3000 rpm; P 0.0075 /rps; I 6.250e-05 /rps per loop; D 0.120; limits 15 % (airmode) / 5 % (before airmode)
   slowest motor 2900 rpm: error  1.67 rps -&gt; P alone  1.25 % of motor range (cap  1.25 %)
   slowest motor 2500 rpm: error  8.33 rps -&gt; P alone  6.25 % of motor range (cap  6.25 %)
@@ -340,12 +340,12 @@ Part 2b. Slowest motor, synthetic flight: ground idle 0-0.3 s, climb 0.3-0.8 s, 
    1.8 |                  6071   5.5 % |                3371   1.7 %    0.67 %   -4.65 %   5.31 %
    1.9 |                  6095   5.5 % |                3334   1.6 %    0.64 %   -4.19 %   4.81 %
    2.0 |                  6097   5.5 % |                3297   1.6 %    0.60 %   -3.72 %   4.31 %
-  lowest rpm after 0.2 s: static idle 2098, dynamic idle 2734 (target 3000)</code></pre>
+  lowest rpm after 0.2 s: static idle 2098, dynamic idle 2734 (target 3000)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Розбір:</p>
 <ul><li><strong>2a.</strong> 100 об/хв недобору — 1.25 % тяги від самого P; межі 15 % (<code>dyn_idle_max_increase</code>) сам P досягає при недоборі 1200 об/хв (мотор на 1800). При довгому desync це береже решту моторів.</li><li><strong>2b, земля.</strong> Регулятор <strong>знижує</strong> холостий хід: 3000 об/хв при 1.3 % тяги проти 6100 при 5.5 %. До airmode надбавка не більша за 5 %.</li><li><strong>2b, падіння.</strong> Статичний idle просідає до 2100 об/хв, dynamic idle тримає 3000 ціною 6.3 % надбавки — її тримає I, P при нульовій похибці ≈ 0. Провал до 2734 об/хв — затримка фільтра й інерція мотора.</li><li><strong>2b, після.</strong> I спускається повільно (−0.1 об/с у похибці), але від&#x27;ємний P одразу гасить надбавку.</li></ul>
 <h4 id="shag-3-turtle-chto-poluchaet-kazhdyy-motor" class="md-subheading">Крок 3. Turtle: що отримує кожен мотор</h4>
 <p>Вивід знято на алгоритмі 4.5; у 2025.12 функція називається <code>applyCrashFlipModeToMotors()</code>, <code>crashflip_expo</code> немає, потужність дорівнює відхиленню стіка вище мертвої зони 15 %, повний стік дає 2047. Перенесення <code>applyFlipOverAfterCrashModeToMotors()</code> для QUADX (<code>mixerQuadX</code>: M1 задній правий, M2 передній правий, M3 задній лівий, M4 передній лівий), без dynamic idle, <code>dshot_idle_value</code> 5.5 % → нижня межа 157.9.</p>
-<pre class="cli-block"><code># Part 3: crash flip motor outputs (flight/mixer.c applyFlipOverAfterCrashModeToMotors, QUADX mixer).
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 39 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code># Part 3: crash flip motor outputs (flight/mixer.c applyFlipOverAfterCrashModeToMotors, QUADX mixer).
 QUADX = [(-1.0, 1.0, -1.0), (-1.0, -1.0, 1.0), (1.0, 1.0, 1.0), (1.0, -1.0, -1.0)]  # roll, pitch, yaw: M1 RR, M2 FR, M3 RL, M4 FL
 DSHOT_MIN, DSHOT_MAX = 48, 2047
 def crashflip(roll, pitch, yaw, expo=35, motor_pct=0, idle=IDLE, yaw_reversed=False):
@@ -383,8 +383,8 @@ cases = [((0.10, 0, 0), {}), ((0.30, 0, 0), {}), ((0.60, 0, 0), {}), ((1.0, 0, 0
 for (r, p, y), kw in cases:
     out, pw = crashflip(r, p, y, **kw)
     tag = (&quot; &quot; + &quot;,&quot;.join(f&quot;{k}={v}&quot; for k, v in kw.items())) if kw else &quot;&quot;
-    print(f&quot;  ({r:4.2f}, {p:4.2f}, {y:4.2f}){tag:15s} | &quot; + &quot;  &quot;.join(f&quot;{o:5d}&quot; for o in out) + f&quot; | {pw:5.3f}&quot;)</code></pre>
-<pre class="cli-block"><code>Part 3. Crash flip DShot outputs (0 = stop; 48..2047 throttle), crashflip_expo 35, dshot_idle_value 5.5 %
+    print(f&quot;  ({r:4.2f}, {p:4.2f}, {y:4.2f}){tag:15s} | &quot; + &quot;  &quot;.join(f&quot;{o:5d}&quot; for o in out) + f&quot; | {pw:5.3f}&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 11 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>Part 3. Crash flip DShot outputs (0 = stop; 48..2047 throttle), crashflip_expo 35, dshot_idle_value 5.5 %
   stick (roll, pitch, yaw)       | M1 RR  M2 FR  M3 RL  M4 FL | flip power
   (0.10, 0.00, 0.00)                |     0      0      0      0 | 0.000
   (0.30, 0.00, 0.00)                |   360    360      0      0 | 0.117
@@ -394,11 +394,11 @@ for (r, p, y), kw in cases:
   (0.00, 0.00, 0.80)                |     0   1397   1397      0 | 0.666
   (0.70, 0.70, 0.00)                |     0   2027      0      0 | 0.793
   (0.60, 0.00, 0.00) motor_pct=30   |   907    907    369    369 | 0.407
-  (0.60, 0.00, 0.00) expo=0         |  1138   1138      0      0 | 0.529</code></pre>
+  (0.60, 0.00, 0.00) expo=0         |  1138   1138      0      0 | 0.529</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Що видно: 10 % стіка — мертва зона. Крен вправо — права пара, тангаж уперед — передня, діагональ — один M2, рискання — M2+M3. Повний стік — 2027 із 2047, майже повний газ в упертий гвинт. <code>crashflip_motor_percent = 30</code> розкручує другий бік на 30 % від першого. <code>crashflip_expo = 0</code> дає на 60 % стіка потужність 0.53 замість 0.41: expo пом&#x27;якшує початок ходу, але не обмежує максимум.</p>
 <h4 id="shag-4-konfiguratsiya-v-cli-protsedura-po-iskhodniku-ne" class="md-subheading">Крок 4. Конфігурація в CLI (процедура за вихідним кодом, не запускалася на залізі)</h4>
 <p>Формат рядків — <code>cliAux()</code> (<code>cli/cli.c</code>), значення — за таблицею режимів. Приклад розкладки: ARM на AUX1, ANGLE/HORIZON на трипозиційному AUX2, turtle на AUX3, launch control на AUX4, BEEPER на AUX5, PARALYZE на AUX6.</p>
-<pre class="cli-block"><code>aux 0 0 0 1700 2100 0 0
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 14 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>aux 0 0 0 1700 2100 0 0
 aux 1 1 1 1300 1700 0 0
 aux 2 2 1 1700 2100 0 0
 aux 3 35 2 1700 2100 0 0
@@ -411,7 +411,7 @@ set dyn_idle_min_rpm = 30
 set crashflip_motor_percent = 0
 set crashflip_rate = 0
 set launch_trigger_throttle_percent = 20
-save</code></pre>
+save</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><code>dyn_idle_*</code> і <code>launch_*</code> — змінні профілю PID: вони записуються в поточний профіль (<code>profile</code>), решта три PID-профілі залишаються з типовими значеннями. Після <code>save</code> перевір <code>get dyn_idle_min_rpm</code> у кожному профілі, яким літаєш.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Перехід на реальне залізо</h4>
 <p>Пропи знято до пункту 3. АКБ на столі — через smoke stopper. Арм — без підключеного Betaflight App (інакше прапорець <code>MSP</code>).</p>

@@ -121,16 +121,16 @@
 <p>The table from the theory for your own aircraft: which channels exist, what is currently open (port, protocol, password, address). Mark the three most dangerous items.</p>
 <h4 id="shag-2-podpis-v-sitl" class="md-subheading">Step 2. Signing in SITL</h4>
 <p>Start ArduPilot SITL with MAVProxy. Enable signing:</p>
-<pre class="cli-block"><code>signing setup mysecretphrase</code></pre>
+<div class="code-block"><pre class="cli-block"><code>signing setup mysecretphrase</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>MAVProxy will pass the key to the autopilot and start signing its packets. Then, from a separate script without the key, try to change the mode:</p>
-<pre class="cli-block"><code>from pymavlink import mavutil
+<div class="code-block"><pre class="cli-block"><code>from pymavlink import mavutil
 m = mavutil.mavlink_connection(&quot;tcp:127.0.0.1:5763&quot;); m.wait_heartbeat()
 m.set_mode(&quot;GUIDED&quot;)                       # unsigned
-print(m.recv_match(type=&quot;COMMAND_ACK&quot;, blocking=True, timeout=3))</code></pre>
+print(m.recv_match(type=&quot;COMMAND_ACK&quot;, blocking=True, timeout=3))</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The script connects directly to a SITL port (<code>tcp:127.0.0.1:5763</code>, SERIAL2), not through MAVProxy: MAVProxy is connected to SITL&#x27;s SERIAL0 (<code>tcp:127.0.0.1:5760</code>), and ArduPilot treats channel 0 as secure (like USB) and accepts unsigned packets, so through a MAVProxy <code>--out</code> the command passes without a key and signing shows nothing. Write down whether the mode was accepted without the key, then with the key:</p>
-<pre class="cli-block"><code>import hashlib
+<div class="code-block"><pre class="cli-block"><code>import hashlib
 key = hashlib.sha256(b&quot;mysecretphrase&quot;).digest()   # MAVProxy derives the key the same way
-m.setup_signing(key, sign_outgoing=True)</code></pre>
+m.setup_signing(key, sign_outgoing=True)</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Check that with the key the mode changes. Separately check that downlink telemetry is readable even without the key, because signing does not encrypt.</p>
 <h4 id="shag-3-companion" class="md-subheading">Step 3. Companion</h4>
 <p>On your companion (or a virtual machine), run <code>ss -tulpn</code> to see which ports are listening and on which addresses. Close what isn&#x27;t needed, set SSH to keys only, and send telemetry to the exact address of the GCS. For ROS 2, check <code>ros2 node list</code> from another machine on the same network before and after <code>ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST</code>.</p>

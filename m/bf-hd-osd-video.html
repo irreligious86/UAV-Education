@@ -134,7 +134,7 @@
 <ul><li><strong>Цель:</strong> разложить маску порта, проверить конфиг портов так, как это делает прошивка, перенести раскладку OSD на канву своей системы и подключить цифровой модуль с OSD и записью</li><li><strong>Оборудование и ПО:</strong> Python (<code>hd_osd_calc.py</code>), исходник <code>serial.h</code> ветки 4.5; свой аппарат с цифровым модулем (O3/O4, Walksnail, HDZero, DJI V1 с WTFOS), очки, мультиметр, вентилятор</li><li><strong>Исходные данные:</strong> таблица 17 битов функций; пять конфигов <code>serial</code> (A–E) для 5″ 6S; аналоговая раскладка PAL 30×16 профиля 1</li><li><strong>Шаги:</strong> 1–3 — расчёт на Python (маски, конфиги портов, канва); 4 — конфиг для трёх систем; железо: 1–5 — стол без пропеллеров (прозвонка, обдув, линк и OSD, мощность, запись), 6 — полёт</li><li><strong>Ожидаемый результат:</strong> строка <code>serial</code> своего аппарата с разложенной маской и вердиктом <code>validate()</code>; таблица <code>set osd_*_pos</code> для своей канвы; таблица проводки; <code>status</code> и <code>get osd_canvas</code>; 60-секундная запись; <code>diff all</code></li><li><strong>Критерии зачёта:</strong> <code>17 bits OK</code>; сумма битов равна маске (131073 = MSP + VTX_MSP); VALID, DisplayPort на нужном UART; позиция пересчитана вручную, как (46, 1) → 3118; на железе — напряжение пада в таблице проводки, <code>status</code> и <code>get osd_canvas</code> записаны, OSD в очках, запись 60 с; полностью — в «Самопроверке» в конце</li><li><strong>Типичные ошибки:</strong> маска 131072 (VTX_MSP без MSP) или четвёртый порт с MSP — сброс всех портов, приёмник пропал; маска только MSP — видео есть, OSD нет; раскладка 53×20 на 50×18 — напряжение ложится на mAh</li><li><strong>Безопасность:</strong> пропеллеры сняты везде, кроме полёта; напряжение пада — через «дымоуловитель» при отключённом модуле; антенна и обдув до питания (O4 без обдува не дольше 2.5 мин), при срабатывании защиты от перегрева — остановить сессию; полёт — никого ближе 15 м (для 7″ и крупнее и для X8 — 30 м) от точки взлёта и траектории полёта, 60 с висения, затем круг 2–3 мин; прерывание (посадка, дизарм) — запах, перегрев, пропал приёмник, OSD мигает или пропал</li></ul></div>
 <h4 id="shag-1-maski-portov-iz-iskhodnika" class="md-subheading">Шаг 1. Маски портов из исходника</h4>
 <p>Всё в лабораторной — Python, который повторяет логику прошивки. Скрипт и вывод сняты на исходнике 4.5.x (ветка <code>4.5-maintenance</code>, коммит <code>7dcc851</code>: в <code>version.h</code> стоит 4.5.6, но такого выпуска нет; последний выпуск 4.5.5, код <code>src/</code> совпадает с ним, кроме номера версии в <code>version.h</code>); <code>isSerialConfigValid()</code>, поиск порта DisplayPort, <code>telemetryCheckRxPortShared()</code> и макросы <code>OSD_POS</code> в 2025.12 не изменились (в таблицу битов добавлен только GIMBAL = 1 &lt;&lt; 18, в список приёмников с телеметрией на своём порту — MAVLINK), а строки <code>serial</code> в сценариях записаны номерами портов, как в <code>diff</code> 4.5. SITL здесь не помогает: в нём нет OSD и VTX. Файл <code>hd_osd_calc.py</code> состоит из трёх блоков: этот, блок шага 3 и <code>__main__</code> в конце шага 3. Первый блок раскладывает маску и проверяет конфиг портов. Таблица битов при запуске сверяется с <code>src/main/io/serial.h</code>.</p>
-<pre class="cli-block"><code>import re, sys
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 84 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>import re, sys
 
 FUNC = {  # Betaflight 4.5 io/serial.h, serialPortFunction_e
     &quot;MSP&quot;: 1 &lt;&lt; 0, &quot;GPS&quot;: 1 &lt;&lt; 1, &quot;TELEMETRY_FRSKY_HUB&quot;: 1 &lt;&lt; 2, &quot;TELEMETRY_HOTT&quot;: 1 &lt;&lt; 3,
@@ -217,9 +217,9 @@ def validate(lines, provider=&quot;CRSF&quot;):
         baud = next(b for pid, _, b in ports if pid == dp)
         if baud != 115200:
             notes.append(f&quot;{PORT_NAME[dp]}: MSP baud {baud}; DJI, Walksnail and HDZero Race V3 expect 115200&quot;)
-    return True, notes, dp</code></pre>
+    return True, notes, dp</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Запуск: <code>python3 hd_osd_calc.py betaflight/src/main/io/serial.h</code> (клон ветки 4.5-maintenance; на <code>serial.h</code> из 2025.12.5 скрипт сообщит о лишнем бите GIMBAL). Начало вывода:</p>
-<pre class="cli-block"><code>function table == main/io/serial.h: 17 bits OK
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 9 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>function table == main/io/serial.h: 17 bits OK
 
 == 1. masks
  131073 = MSP + VTX_MSP
@@ -227,11 +227,11 @@ def validate(lines, provider=&quot;CRSF&quot;):
      64 = RX_SERIAL
  131201 = MSP + BLACKBOX + VTX_MSP
    2048 = VTX_SMARTAUDIO
-encode(MSP, VTX_MSP) = 131073</code></pre>
+encode(MSP, VTX_MSP) = 131073</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Таблица из 17 битов совпала с исходником. Запиши в свои заметки маску своего порта видео и её разложение.</p>
 <h4 id="shag-2-pyat-konfigov-portov-kakoy-zagruzitsya" class="md-subheading">Шаг 2. Пять конфигов портов: какой загрузится</h4>
 <p>Разобранный пример — 5″ 6S: ELRS на UART1, воздушный модуль на UART4. Пять вариантов <code>serial</code> прогоняются через <code>validate()</code>:</p>
-<pre class="cli-block"><code>== 2. port configs (serialrx_provider shown in brackets)
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 9 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>== 2. port configs (serialrx_provider shown in brackets)
 A good: ELRS UART1 + HD on UART4 [CRSF]: VALID; DisplayPort on UART4
 B VTX bit only on UART4 [CRSF]: INVALID -&gt; whole serial config reset to defaults
     UART4: VTX_MSP alone -&gt; INVALID (must share with MSP or Serial RX)
@@ -239,12 +239,12 @@ C DJI SBUS on UART2, MSP only on UART4 [SBUS]: VALID; no DisplayPort port
 D four MSP ports [CRSF]: INVALID -&gt; whole serial config reset to defaults
     4 MSP ports (allowed 1..3) -&gt; INVALID
 E HD on UART4 at 230400 [CRSF]: VALID; DisplayPort on UART4
-    UART4: MSP baud 230400; DJI, Walksnail and HDZero Race V3 expect 115200</code></pre>
+    UART4: MSP baud 230400; DJI, Walksnail and HDZero Race V3 expect 115200</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Что из этого следует:</p>
 <ul><li>B — маска 131072, взятая из таблицы битов без MSP. Прошивка сбросит <strong>все</strong> порты, и приёмник пропадёт вместе с OSD. Это самая неприятная ошибка: со стороны выглядит как «слетели настройки».</li><li>C — стоковый старый DJI (Vista/Air Unit): порт только MSP, OSD рисует сама DJI. Для O3/O4 и WTFOS этот же конфиг означает «видео есть, OSD нет».</li><li>E — конфиг загрузится, но Race V3 работает только на 115200. Другие HDZero сами перебирают 115200/230400, DJI и Walksnail по документации ждут 115200.</li><li>D — MSP на VCP, UART1, UART2 и UART4: четвёртый порт с MSP недопустим.</li></ul>
 <h4 id="shag-3-kanva-iz-analoga-v-hd-i-mezhdu-sistemami" class="md-subheading">Шаг 3. Канва: из аналога в HD и между системами</h4>
 <p>Вторая часть файла переносит раскладку элементов. Функции <code>osd_pos</code>/<code>osd_xy</code> — это макросы <code>OSD_POS</code>/<code>OSD_X</code>/<code>OSD_Y</code>. <code>fw_clamp</code> повторяет то, что делает <code>osdInit()</code>. <code>edge_map</code> — собственное правило калькулятора, в прошивке его нет: элементы в крайних четвертях сохраняют расстояние до своего края, центральная половина сдвигается вместе с центром.</p>
-<pre class="cli-block"><code>def osd_pos(x, y, profiles=(1,), typ=0):
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 28 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>def osd_pos(x, y, profiles=(1,), typ=0):
     v = (x &amp; 31) | ((x &lt;&lt; 5) &amp; 0x400) | ((y &amp; 31) &lt;&lt; 5)      # OSD_POS(x, y): x bit 5 -&gt; bit 10
     for p in profiles:
         v |= 1 &lt;&lt; (p - 1 + 11)                               # OSD_PROFILE_FLAG(p)
@@ -271,9 +271,9 @@ def edge_map(v, src, dst):
     x, y = osd_xy(v)
     nx = x if x &lt; sc / 4 else (dc - (sc - x) if x &gt;= 3 * sc / 4 else x + (dc - sc) // 2)
     ny = y if y &lt; sr / 4 else (dr - (sr - y) if y &gt;= 3 * sr / 4 else y + (dr - sr) // 2)
-    return (v &amp; (0x3800 | 0xC000)) | osd_pos(nx, ny, profiles=())</code></pre>
+    return (v &amp; (0x3800 | 0xC000)) | osd_pos(nx, ny, profiles=())</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Блок <code>__main__</code> — те же вызовы с данными примера:</p>
-<pre class="cli-block"><code>if __name__ == &quot;__main__&quot;:
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 52 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>if __name__ == &quot;__main__&quot;:
     if len(sys.argv) &gt; 1:
         check_source(sys.argv[1])
 
@@ -324,9 +324,9 @@ def edge_map(v, src, dst):
 
     print(&quot;\n== 5. CLI for the 53x20 layout&quot;)
     for name, v in hd53.items():
-        print(f&quot;set {name} = {v}&quot;)</code></pre>
+        print(f&quot;set {name} = {v}&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Исходные данные: раскладка аналогового PAL 30×16 из профиля 1. Вывод:</p>
-<pre class="cli-block"><code>== 3. OSD positions: analog PAL 30x16 layout -&gt; HD
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 27 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>== 3. OSD positions: analog PAL 30x16 layout -&gt; HD
 element                     SD x,y  value  53x20 edge  value  50x18 edge  value
 osd_craft_name_pos          11,0     2059        22,0   2070        21,0   2069
 osd_link_quality_pos        23,1     2103        46,1   3118        43,1   3115
@@ -352,16 +352,16 @@ set osd_flymode_pos = 2648
 set osd_avg_cell_voltage_pos = 2625
 set osd_mah_drawn_pos = 2593
 set osd_tim_2_pos = 3662
-set osd_warnings_pos = 2452</code></pre>
+set osd_warnings_pos = 2452</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Проверка вручную: LQ в точке (46, 1) даёт 46 &amp; 31 = 14, бит 5 от x = 1 → 1024, y = 1 → 32, профиль 1 → 2048. Сумма 3118 — совпадает. Выводы:</p>
 <ol><li>При переходе из аналога в HD прошивка ничего не прижимает: 30×16 целиком помещается в 53×20, но вся раскладка остаётся в левом верхнем углу. Переставлять элементы надо самому, по таблице или в OSD-вкладке.</li><li>Раскладка под 53×20, загруженная на HDZero 50×18, ломается: <code>osdInit()</code> прижимает напряжение (1,18) к строке 17, и оно ложится на mAh (1,17). Под каждую систему нужна своя раскладка. Держи её в отдельном <code>diff</code>, OSD-профили для этого не годятся: канва у них общая.</li><li>Тот же HD-конфиг на аналоге: LQ и таймер прижимаются к столбцу 29, и текст обрезается правым краем.</li></ol>
 <h4 id="shag-4-konfig-dlya-trekh-sistem-protsedura-po-dokumentatsii" class="md-subheading">Шаг 4. Конфиг для трёх систем (процедура по документации)</h4>
 <p>Betaflight App: Ports → UART4 → Peripherals «VTX (MSP + Displayport)», MSP включён, 115200 → Save and Reboot; Configuration → OSD включён; OSD → Video Format HD. То же в CLI (общая часть для O3/O4, Walksnail, HDZero и DJI V1 с WTFOS):</p>
-<pre class="cli-block"><code>serial UART4 131073 115200 57600 0 115200
+<div class="code-block"><pre class="cli-block"><code>serial UART4 131073 115200 57600 0 115200
 set osd_displayport_device = MSP
 set vcd_video_system = HD
 set displayport_msp_fonts = 0,1,2,3
-save</code></pre>
+save</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>На 4.5 первая строка пишется номером порта: <code>serial 3 131073 115200 57600 0 115200</code>. DJI с управлением от пульта DJI: добавить <code>serial UART2 64 115200 57600 0 115200</code> (в 4.5 — <code>serial 1 64 …</code>; UART2, на который заведён S.Bus-пад) и <code>set serialrx_provider = SBUS</code>. HDZero: VTX-таблицу не вводить, её загрузит VTX. Для гонок — <code>set vtx_low_power_disarm = UNTIL_FIRST_ARM</code>. Сохрани три <code>diff all</code> и сравни их построчно: различаться должны только приёмник, раскладка <code>osd_*_pos</code> и <code>vtx_*</code>.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Переход на реальное железо</h4>
 <p>Пропеллеры сняты на всех шагах. Летать нужно только на шаге 6.</p>

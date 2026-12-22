@@ -95,7 +95,7 @@
 <ul><li><strong>ArduPilot</strong>: плагин <code>ardupilot_gazebo</code> (система <code>ArduPilotPlugin</code> в модели). Gazebo считает физику и датчики, плагин отправляет состояние в SITL и получает от него команды моторам/сервам; обмен — JSON по UDP, в режиме lockstep (симуляция ждёт автопилот, время согласовано). Запуск: в одном терминале <code>gz sim -v4 -r iris_runway.sdf</code>, в другом <code>sim_vehicle.py -v ArduCopter -f gazebo-iris --model JSON --map --console</code>. Связь с Gazebo даёт модель <code>JSON</code> (<code>--model JSON</code>), а фрейм <code>gazebo-iris</code> только подгружает параметры Iris (<code>default_params/gazebo-iris.parm</code>).</li><li><strong>PX4</strong>: Gazebo встроен в сборку SITL: <code>make px4_sitl gz_x500</code>; варианты моделей с датчиками (например <code>gz_x500_depth</code>, <code>gz_x500_mono_cam</code>) и самолёты/VTOL; мир выбирается переменной <code>PX4_GZ_WORLD</code>.</li><li>Переменные окружения: <code>GZ_SIM_SYSTEM_PLUGIN_PATH</code> — где искать плагины (сборка <code>ardupilot_gazebo</code>), <code>GZ_SIM_RESOURCE_PATH</code> — модели и миры.</li></ul>
 <h4 id="mir-na-sdf" class="md-subheading">Мир на SDF</h4>
 <p>Мир — XML-файл SDF: физика (шаг, например 1 мс), освещение, земля, модели. Модель — звенья (<code>link</code>) с геометрией столкновений (<code>collision</code>) и видимой (<code>visual</code>), массой и инерцией, суставы (<code>joint</code>), датчики (<code>sensor</code>) и системы-плагины. Препятствие — статическая модель:</p>
-<pre class="cli-block"><code>&lt;model name=&quot;pole&quot;&gt;
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">XML · строк: 12 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>&lt;model name=&quot;pole&quot;&gt;
   &lt;static&gt;true&lt;/static&gt;
   &lt;pose&gt;10 0 5 0 0 0&lt;/pose&gt;
   &lt;link name=&quot;link&quot;&gt;
@@ -106,7 +106,7 @@
       &lt;geometry&gt;&lt;cylinder&gt;&lt;radius&gt;0.3&lt;/radius&gt;&lt;length&gt;10&lt;/length&gt;&lt;/cylinder&gt;&lt;/geometry&gt;
     &lt;/visual&gt;
   &lt;/link&gt;
-&lt;/model&gt;</code></pre>
+&lt;/model&gt;</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Столб 10 м высотой, в 10 м к востоку от начала координат мира (ENU: x — восток, y — север, z — вверх).</p>
 <h4 id="datchiki-i-most-v-ros-2" class="md-subheading">Датчики и мост в ROS 2</h4>
 <ul><li>Камеры, камеры глубины, лидары (<code>gpu_lidar</code>), IMU — элементы <code>sensor</code> в модели; публикуют в шину Gazebo (gz-transport), список — <code>gz topic -l</code>.</li><li><strong>ros_gz_bridge</strong> переносит топики между Gazebo и ROS 2: <code>ros2 run ros_gz_bridge parameter_bridge /camera@sensor_msgs/msg/Image@gz.msgs.Image</code> — имя топика, тип ROS 2, тип Gazebo; <code>@</code> — в обе стороны, <code>[</code> — из Gazebo в ROS, <code>]</code> — из ROS в Gazebo.</li><li>Отдельный плагин <code>GstCameraPlugin</code> из <code>ardupilot_gazebo</code> отдаёт видео с камеры по GStreamer (H.264, UDP 5600) — как настоящая камера на companion; поток включается сообщением в топик <code>.../enable_streaming</code>. Пример мира с подвесом и камерой — <code>gimbal.sdf</code>; подвес Iris в <code>iris_runway.sdf</code> (SITL с <code>gazebo-iris-gimbal.parm</code>) управляется каналами RC6–RC8.</li><li>Реализм: идеальная камера без шума и размытия обманывает — алгоритмы зрения стоит проверять с шумом, сменой освещения и размытием движения (параметры шума в описании датчика).</li></ul>
@@ -133,7 +133,7 @@
 <p>Запустить мир с камерой (<code>gimbal.sdf</code> или модель с камерой), найти топик изображения (<code>gz topic -l</code>), поднять мост в ROS 2 и проверить <code>ros2 topic hz</code> и <code>rqt_image_view</code> (или <code>ros2 run image_tools showimage</code>). Записать частоту кадров и разрешение.</p>
 <h4 id="shag-4-stsenarnyy-test" class="md-subheading">Шаг 4. Сценарный тест</h4>
 <p>pytest-сценарий против SITL (Gazebo без графики: <code>gz sim -s -r мир.sdf</code>):</p>
-<pre class="cli-block"><code>import time
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 22 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>import time
 from pymavlink import mavutil
 
 def test_takeoff_hold_land():
@@ -154,7 +154,7 @@ def test_takeoff_hold_land():
             alts.append(p.relative_alt / 1000)
     assert max(alts) &gt; 9.0, f&quot;не набрал высоту: {max(alts):.1f} м&quot;
     assert abs(alts[-1] - 10) &lt; 1.0, f&quot;не держит высоту: {alts[-1]:.1f} м&quot;
-    m.set_mode(&quot;LAND&quot;)</code></pre>
+    m.set_mode(&quot;LAND&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Добавить второй тест: геозона (<code>FENCE_ENABLE = 1</code>, радиус 50 м) и полёт в точку за ней — аппарат должен уйти в действие геозоны. Записать время прогона каждого теста.</p>
 <p>Самопроверка: лабораторная выполнена, когда Iris взлетает в Gazebo на 10 м из MAVProxy и RTF при висении записан, свой мир со столбом загружается и точка перенесена так, что маршрут проходит в 3 м от столба, изображение с камеры видно в ROS 2, а частота кадров по <code>ros2 topic hz</code> и разрешение записаны, оба сценарных теста проходят под pytest без графики (взлёт–удержание–посадка — выше 9 м и держит 10 ± 1 м; геозона 50 м — аппарат уходит в действие геозоны) и время прогона каждого записано.</p>
 <p><strong>Эталон для самопроверки.</strong> Верный результат: тест отвечает pass/fail сам, без взгляда на экран. Типичные неверные: (1) аппарат «висит» на земле, SITL не видит Gazebo — не выставлен <code>GZ_SIM_SYSTEM_PLUGIN_PATH</code> или SITL запущен не с моделью <code>JSON</code>; (2) RTF заметно ниже 1 — камеры и лидары на слабой машине или рендеринг в окне: запускай сервер без графики; (3) мост запущен, а топика изображения в ROS 2 нет — неверное имя или тип, сверь с <code>gz topic -l</code>.</p>

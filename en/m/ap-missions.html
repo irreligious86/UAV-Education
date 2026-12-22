@@ -141,7 +141,7 @@
 <ol><li>Start SITL: <code>sim_vehicle.py -v ArduCopter --console --map</code>.</li><li>In Mission Planner (Plan) or QGC (Plan) place a TAKEOFF to 20 m, three waypoints, and an RTL.</li><li>Write the mission to the vehicle and save the <code>.waypoints</code> file.</li><li>Arm, switch to AUTO, and watch. Then try switching to LOITER in the middle of the route and back to AUTO.</li></ol>
 <h4 id="shag-2-ta-zhe-missiya-iz-koda" class="md-subheading">Step 2. The same mission from code</h4>
 <p>The route is data, the scenario is commands. An example of uploading a route with pymavlink:</p>
-<pre class="cli-block"><code>from pymavlink import mavutil
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 28 · expand to read, or copy</summary><pre class="cli-block"><code>from pymavlink import mavutil
 
 ROUTE = [  # (lat, lon, alt_m) — data only, no commands here
     (-35.3630, 149.1652, 30),
@@ -168,13 +168,13 @@ for _ in items:
     req = m.recv_match(type=[&quot;MISSION_REQUEST&quot;, &quot;MISSION_REQUEST_INT&quot;], blocking=True)
     m.mav.send(items[req.seq])
 ack = m.recv_match(type=&quot;MISSION_ACK&quot;, blocking=True)
-print(&quot;mission upload:&quot;, ack.type)  # 0 = MAV_MISSION_ACCEPTED</code></pre>
+print(&quot;mission upload:&quot;, ack.type)  # 0 = MAV_MISSION_ACCEPTED</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>A mission upload is a dialog: the vehicle requests every item by number itself, so you cannot send them in one batch.</p>
 <h4 id="shag-3-stsenarii-poverkh-marshruta" class="md-subheading">Step 3. Scenarios on top of a route</h4>
 <p>Write three scenarios that take the route as a parameter: &quot;fly it&quot;, &quot;fly it and take a photo at every waypoint&quot; (<code>DO_DIGICAM_CONTROL</code>), &quot;fly it with a motor failure at the second waypoint&quot; (the switch from the Lua module). One route, three scenarios, and no coordinate edits. Run the motor-failure scenario in SITL only (a hexa or an X8 frame); on a real vehicle only on an octocopter, per <a class="lesson-ref" href="ap-heavy.html" data-lesson-ref="ap-heavy"><code>ap-heavy</code></a> step 3: 20 m or more, no payload, nobody within 30 m, a spotter.</p>
 <h4 id="shag-4-do-jump-do-change-speed-i-konets-spiska-progon-v-sitl" class="md-subheading">Step 4. DO_JUMP, DO_CHANGE_SPEED, and the end of the list: a SITL run</h4>
 <p>This step was run on ArduCopter 4.7.2 SITL (the <code>+</code> frame, <code>--speedup 10</code>, pymavlink 2.4.50) with no MAVProxy and no GCS. The route is a 100 × 100 m square at 20 m, the <code>ROUTE</code> dictionary (data); the plan is a list of commands (the scenario): takeoff, a speed of 5 m/s, waypoints A and B, a <code>DO_JUMP</code> to A with a repeat count of 1, a speed of 10 m/s, waypoints C and D. There is deliberately <strong>no</strong> RTL at the end, so you can see what Copter does when the list runs out. The script uploads the mission, downloads it back into a <code>QGC WPL 110</code> file, flies it, and prints the time of every leg and the top speed on it. Run it with <code>mkdir run &amp;&amp; cd run &amp;&amp; python3 ../mission_lab.py ~/ardupilot</code>; it takes about 1 min of real time.</p>
-<pre class="cli-block"><code>&quot;&quot;&quot;Mission lab: upload, download to a QGC WPL 110 file and fly a mission with DO_CHANGE_SPEED and DO_JUMP
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 82 · expand to read, or copy</summary><pre class="cli-block"><code>&quot;&quot;&quot;Mission lab: upload, download to a QGC WPL 110 file and fly a mission with DO_CHANGE_SPEED and DO_JUMP
 in ArduCopter 4.7.2 SITL; no RTL at the end, to see what the copter does when the list runs out.
 Usage: python3 mission_lab.py ~/ardupilot   (run from an empty folder)&quot;&quot;&quot;
 import math, subprocess, sys, time
@@ -255,9 +255,9 @@ while (r := m.recv_match(type=&quot;GLOBAL_POSITION_INT&quot;, blocking=True)).t
 hb = m.recv_match(type=&quot;HEARTBEAT&quot;, blocking=True)
 print(f&quot;+20 s after the last item: mode {mavutil.mode_string_v10(hb)}, armed {bool(hb.base_mode &amp; 128)}, &quot;
       f&quot;alt {r.relative_alt / 1000:.1f} m, speed {math.hypot(r.vx, r.vy) / 100:.2f} m/s&quot;)
-sitl.terminate()</code></pre>
+sitl.terminate()</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Output of the run (2026-11-26):</p>
-<pre class="cli-block"><code>upload: MISSION_ACK type 0 (0 = MAV_MISSION_ACCEPTED)
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 28 · expand to read, or copy</summary><pre class="cli-block"><code>upload: MISSION_ACK type 0 (0 = MAV_MISSION_ACCEPTED)
 QGC WPL 110
 0	1	0	16	0	0	0	0	0.0000000	0.0000000	0	1
 1	0	3	22	0	0	0	0	-35.3632610	149.1652300	20	1
@@ -284,7 +284,7 @@ QGC WPL 110
 [ 112.0 s] Reached command #7  leg  14.0 s, top speed  9.9 m/s
 [ 112.0 s] Mission: 8 WP
 [ 126.8 s] Reached command #8  leg  14.8 s, top speed  9.9 m/s
-+20 s after the last item: mode AUTO, armed True, alt 20.0 m, speed 0.01 m/s</code></pre>
++20 s after the last item: mode AUTO, armed True, alt 20.0 m, speed 0.01 m/s</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>What to read in the output. <code>MISSION_ACK type 0</code> means the upload was accepted. The downloaded file matches the plan: <code>seq</code> 2 is <code>178 1 5 -1</code> (ground speed 5 m/s, throttle unchanged), <code>seq</code> 5 is <code>177 3 1</code> (jump to 3, repeat 1), and the waypoint coordinates are home plus 100 m (−35.3623626 = −35.3632610 + 100 / 111319.5; ArduPilot itself uses the spherical constant of 111318.845 m per degree, a difference in the seventh decimal place). Line 0 is zeros: home was not yet set at the time of the upload. The order flown is 3, 4, <code>Jump 1/1</code>, 3, 4, 6, 7, 8, so one repeat gave two A–B passes. The speed on the legs after <code>DO_CHANGE_SPEED 5</code> is 5.0 m/s and after <code>DO_CHANGE_SPEED 10</code> it is 9.9 m/s, although <code>WP_SPD</code> = 10 the whole time. Legs without a stop last about d/v plus the turn; the formula from the theory is for a leg with stops. The last line shows the vehicle hovering in AUTO at 20 m: without <code>NAV_RETURN_TO_LAUNCH</code> the mission is &quot;over&quot;, but the flight is not.</p>
 <p><strong>Automatic log check:</strong> <code>check_lab_log.py &lt;log.bin&gt; --lab mission</code> checks that AUTO was engaged, there are ≥ 3 navigation commands, there are &quot;Reached&quot; messages, there is an RTL/LAND at the end, satellites ≥ 6, and there are no EKF/GPS errors.</p>
 <p><strong>Reference for the self-check.</strong> Step 2: the script prints <code>mission upload: 0</code>, which is <code>MAV_MISSION_ACCEPTED</code>; if it hangs on the upload, the items were sent in one batch without waiting for the requests: the vehicle requests each one by number itself; if it prints 13 (<code>MAV_MISSION_INVALID_SEQUENCE</code>), the <code>seq</code> field of an item does not match its position in the list: the waypoints start at seq 2, after home and TAKEOFF. Step 3: all three scenarios receive the same <code>ROUTE</code> as a parameter, and there is not a single coordinate in the scenario code, so changing the route requires no scenario edits. The automatic check passes on every item for the log of every run: AUTO engaged, at least three navigation commands, &quot;Reached&quot; present, RTL/LAND at the end. Step 4, typical wrong results: (1) after the jump waypoints 3–4 are flown three times, because <code>param2</code> is 2 (N repeats give N + 1 passes); (2) the speed on the first leg is 10 m/s instead of 5, because <code>DO_CHANGE_SPEED</code> was placed after waypoint A and not before it, so it applies only from the next leg; (3) the vehicle &quot;hung&quot; after waypoint D, which is not a fault but the end of a list with no RTL; (4) the upload was refused, because the script sent <code>MISSION_COUNT</code> in the first seconds after SITL started.</p>

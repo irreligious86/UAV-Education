@@ -181,7 +181,7 @@
 <p>Упражнение без железа и симулятора. Нужны бумага или редактор и калькулятор. Все ответы выводятся из формул и таблиц теории и сверяются с эталоном в конце. Значения <code>gimbal_controls</code> для шага 1 (кроме импульсов с <code>CENT</code>, которых в SITL нет) проверены в SITL v1.18.0 (SIH): совпали с эталоном до 0.002.</p>
 <h4 id="shag-1-impuls-servy-podvesa-i-ruchka" class="md-subheading">Шаг 1. Импульс сервы подвеса и ручка</h4>
 <p>Двухосный сервоподвес, тангаж на выходе AUX6 платы fmu-v6x (учебный пример, собран вручную, PX4 1.18):</p>
-<pre class="cli-block"><code>MNT_MODE_IN       1
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 16 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>MNT_MODE_IN       1
 MNT_MODE_OUT      0
 MNT_DO_STAB       1
 MNT_MIN_PITCH     -60
@@ -196,7 +196,7 @@ RC_MAP_AUX2       7
 PWM_AUX_FUNC6     421
 PWM_AUX_MIN6      1100
 PWM_AUX_MAX6      1900
-PWM_AUX_CENT6     1460</code></pre>
+PWM_AUX_CENT6     1460</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Рама считается горизонтальной, поэтому поправка <code>MNT_DO_STAB</code> = 1 на наклон равна нулю (а без неё в 1.18 уставки в мировой системе не прошли бы на выход). <code>PWM_AUX_CENT6</code> = 1460 — трим: при этом импульсе камера на столе смотрит строго вперёд. <code>MNT_TAU</code> = 0, чтобы ручка в режиме скорости работала с паспортной скоростью. Разобранный пример, в полёте, уставка θ = −30°: ограничение −60…+60° не срабатывает; c = −30 / 60 = −0.5; c &lt; 0 → мкс = 1460 + (−0.5) · (1460 − 1100) = 1460 − 180 = <strong>1280</strong>.</p>
 <p>Посчитай сам:</p>
 <ol><li>Импульс в полёте для θ = 0°, −45°, −75°, +70°.</li><li>Импульс для θ = −45°, когда аппарат заармлен и стоит на земле (или дизармлен при <code>COM_PREARM_MODE</code> = 2).</li><li>Режим скорости, начальный угол 0°. Ручку держат на −0.5 в течение 3 с — какой угол? Ручку держат на −1.0 в течение 4 с — какой угол и через сколько секунд он перестал меняться?</li><li><code>MNT_RC_IN_MODE</code> переключили в 0. Какой угол даст ручка в положении −0.5 и какой — в положении −1.0?</li><li>Какое значение <code>MNT_MIN_PITCH</code> нужно, чтобы подвес принял команду «надир», что при этом происходит с верхним пределом и сколько градусов тогда придётся на 1 мкс на нижней половине хода при тех же <code>MIN</code> и <code>CENT</code>? А на верхней?</li><li><code>MNT_TAU</code> вернули к умолчанию 0.3. Что станет с ответами задания 3 и почему не изменятся ответы заданий 1, 2 и 4?</li></ol>
@@ -210,7 +210,7 @@ PWM_AUX_CENT6     1460</code></pre>
 <p>Часть А. Для каждой нагрузки запиши <code>MNT_MODE_IN</code>, <code>MNT_MODE_OUT</code>, <code>MNT_DO_STAB</code>, <code>TRIG_INTERFACE</code> и чем занят порт или выход:</p>
 <ol><li>Две сервы без контроллера (крен и тангаж), оператор крутит тангаж ручкой, наземка подвесом не управляет. Камера со спуском через кабель с PWM-входом.</li><li>Бесколлекторный подвес со своим контроллером и PWM-входом тангажа; нужны и ручка, и ROI в миссии. Промышленная камера с входом trigger логического уровня и выходом strobe; координаты кадров нужны с точностью PPK.</li><li>Подвес с камерой, объявляющий себя Gimbal v2 device, на TELEM2; управление только из наземки и миссии. Камера — MAVLink-компонент на том же устройстве.</li></ol>
 <p>Часть Б. Фрагмент параметров съёмочного коптера на fmu-v6x: <code>TRIG_DISTANCE</code> и скорость — из шага 2, цикл камеры 1.2 с (учебный пример, собран вручную). Найди три ошибки и назови для каждой правило из теории.</p>
-<pre class="cli-block"><code>MNT_MODE_IN        1
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 15 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>MNT_MODE_IN        1
 MNT_MODE_OUT       0
 MNT_MAN_PITCH      2
 RC_MAP_AUX2        0
@@ -224,7 +224,7 @@ TRIG_INTERFACE     4
 TRIG_DISTANCE      18
 TRIG_MIN_INTERVA   2000
 TRIG_ACT_TIME      40
-CAM_CAP_FBACK      0</code></pre>
+CAM_CAP_FBACK      0</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Переход на реальное железо</h4>
 <p>Только после того, как сошлись все четыре шага. Пропеллеры сняты до конца процедуры.</p>
 <ol><li>Сервы подвеса — от отдельного BEC, земля общая с полётником (<a class="lesson-ref" href="px4-outputs-servos.html" data-lesson-ref="px4-outputs-servos"><code>px4-outputs-servos</code></a>). Назначь функции 420…422, выставь <code>MNT_MODE_IN</code> и <code>MNT_MODE_OUT</code>, перезагрузи плату.</li><li>Убери руки и кабели из зоны хода подвеса. В консоли: <code>gimbal status</code>, затем <code>gimbal test pitch -30</code> (в 1.18 угол из <code>gimbal test</code> проходит только при <code>MNT_DO_STAB</code> ≠ 0). Без арма серва сдвинется только при включённом prearm (<code>COM_PREARM_MODE</code>); измерь импульс и сравни с расчётом шага 1.</li><li>Ноль — <code>PWM_AUX_CENTn</code> (импульс, при котором камера смотрит вперёд), упоры — <code>MIN</code> / <code>MAX</code> выхода; затем <code>MNT_MIN_PITCH</code> / <code>MNT_MAX_PITCH</code> (и <code>MNT_RANGE_ROLL</code> / <code>_YAW</code>) по измеренному ходу от нуля до упоров. Проверь, что на земле камера не достаёт до грунта, иначе задай <code>MNT_LND_P_MIN</code> / <code>MNT_LND_P_MAX</code>.</li><li>Триггер: до подключения камеры измерь уровень покоя на пине мультиметром. <code>TRIG_MODE</code> = 4, перезагрузка, <code>camera_trigger test</code> — один кадр.</li><li>Обратная связь: <code>CAM_CAP_FBACK</code> = 1, функция 2032, перезагрузка; после десяти тестовых кадров <code>camera_capture status</code> показывает «Frame sequence : 10».</li><li>Пролёт одного галса — только после пунктов 13–14 <a class="lesson-ref" href="px4-setup-scratch.html" data-lesson-ref="px4-setup-scratch"><code>px4-setup-scratch</code></a>: в прямой видимости, на высоте съёмки из плана, никого ближе 15 м (для 7″ и крупнее — 30 м) от галса, геозона включена. Прерывание: Position (или Return), если аппарат ушёл с галса больше чем на 10 м, идёт на людей или АКБ дошла до резерва. Проверка: число файлов на карте памяти равно числу записей <code>camera_capture</code> в логе.</li></ol>

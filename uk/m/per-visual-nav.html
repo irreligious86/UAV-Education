@@ -125,7 +125,7 @@
 <ul><li><strong>Мета:</strong> провести в SITL зависання на зовнішній навігації й три відмови джерела пози — застиглу позу, зупинку публікації та стрибок на 5 м, — прочитати їх за <code>XKF4.SP</code> і додати в компаньйон детектор застигання</li><li><strong>Обладнання та ПЗ:</strong> ArduCopter 4.7.2 SITL (<code>run_lab.sh</code>, <code>extnav.parm</code>), Python і pymavlink; для заліза — камера global shutter з IMU, OpenVINS або VINS-Fusion, Kalibr, польотний контролер</li><li><strong>Вихідні дані:</strong> немає; скрипти <code>vio_fault_feed.py</code> і <code>logsum.py</code> — у <code>examples/sitl-nav-labs/</code>; вітер 3 м/с із півдня, шум 2 см і затримку 50 мс задає скрипт</li><li><strong>Кроки:</strong> 1–6 — SITL (запуск, базове зависання, застигла поза, зупинка публікації, стрибок, детектор); перехід на залізо: калібрування й VIO на столі, потім без гвинтів з апаратом у руках, потім зліт у приміщенні на 1–1.5 м</li><li><strong>Очікуваний результат:</strong> вивід прогонів з <code>gap</code>, <code>drift</code> і <code>ratio</code>; максимуми <code>XKF4.SP</code> за логом; час до failsafe і знесення до торкання для кожної відмови; на залізі — похибка замикання VIO і запис відмов</li><li><strong>Критерії зарахування:</strong> зависання — розбіжність і відношення ≤ 0.05; застигла поза — відношення не вище 0.05, знесення 5–12 м; зупинка — Land за 5–10 с; стрибок — розбіжність 5 ± 0.3 м; детектор спрацьовує через 0.5 с; на залізі — перепроєкція &lt; 0.5 px, знесення за 60 с Loiter ≤ 0.3 м, міст зупинено — повідомлення EKF і Land/AltHold за 5–10 с; повністю — у «Самоперевірці» наприкінці</li><li><strong>Типові помилки:</strong> за застиглої пози <code>SP</code> одразу вище 1 — надіслано стрибок або не оновлюється мітка часу; Land не настав — <code>FS_EKF_ACTION = 0</code>; стрибок прийнято миттєво — змінено <code>reset_counter</code>; на базовому зависанні більше 0.1 м — помилка в затримці або осях</li><li><strong>Безпека:</strong> застигла поза й стрибок — лише SITL, на залізі — тільки зупинка публікації, у зависанні на 1 м на AltHold; спершу без гвинтів, перенесення руками по квадрату 3 × 3 м, похибка <code>XKF1</code> менша за 0.3 м; зліт у приміщенні над текстурованою підлогою на 1–1.5 м, пілот на AltHold, нікого ближче за 15 м (7″+ — 30 м) або клітка; розбіжність понад 0.5 м за 5 с або EKF variance — AltHold, посадка</li></ul></div>
 <h4 id="shag-1-sitl-na-vneshney-navigatsii" class="md-subheading">Крок 1. SITL на зовнішній навігації</h4>
 <p>Скрипти — в <code>examples/sitl-nav-labs/</code> (README там само). <code>run_lab.sh</code> запускає ArduCopter 4.7.2 SITL (<code>arducopter -w -S --model + --speedup 1</code>) з <code>Tools/autotest/default_params/copter.parm</code> плюс файлом лабораторної і зберігає теку прогону з логом. Файл <code>extnav.parm</code>: GPS вимкнено, усі джерела EKF3 — ExternalNav, вітер 3 м/с із півдня, щоб похибка оцінки перетворювалася на реальне знесення:</p>
-<pre class="cli-block"><code># per-visual-nav: ExternalNav only (ArduCopter 4.7.2 SITL)
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 22 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code># per-visual-nav: ExternalNav only (ArduCopter 4.7.2 SITL)
 SIM_GPS1_ENABLE 0
 GPS1_TYPE 0
 AHRS_EKF_TYPE 3
@@ -146,9 +146,9 @@ COMPASS_USE3 0
 FS_EKF_ACTION 1
 LOG_DISARMED 0
 SIM_WIND_SPD 3
-SIM_WIND_DIR 180</code></pre>
+SIM_WIND_DIR 180</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Джерело пози — <code>vio_fault_feed.py</code> (162 рядки, pymavlink), влаштоване як міст із <a class="lesson-ref" href="nav-indoor.html" data-lesson-ref="nav-indoor"><code>nav-indoor</code></a>: читає істину <code>SIM_STATE</code> на 50 Гц, переводить у NED від першої точки, додає шум 2 см і затримку 50 мс за годинником польотного контролера й надсилає <code>VISION_POSITION_ESTIMATE</code> на 30 Гц з <code>covariance[0] = NaN</code>. Далі автомат: <code>SET_GPS_GLOBAL_ORIGIN</code> → 25 с очікування → армінг у Loiter → зліт у Guided на 3 м → Loiter. Через 10 с зависання вмикається одна відмова на 20 с, потім 15 с спостереження. Раз на секунду друкуються істина, оцінка EKF (<code>LOCAL_POSITION_NED</code>), <code>gap</code> — розбіжність оцінки з істиною, <code>drift</code> — знесення апарата від точки, де він висів на вході в Loiter, і <code>ratio</code> — <code>pos_horiz_variance</code> з <code>EKF_STATUS_REPORT</code>, в ArduPilot це √(відношення інновації позиції), те саме, що <code>XKF4.SP</code> (<code>AP_NavEKF3_Outputs.cpp:504</code>). Ядро відмов (скорочено з <code>vio_fault_feed.py:108–127</code>, без гілки <code>--detector</code>):</p>
-<pre class="cli-block"><code>while queue and queue[0][0] &lt;= t_boot:          # deliver lagged samples (FC time)
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 12 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>while queue and queue[0][0] &lt;= t_boot:          # deliver lagged samples (FC time)
     s = queue.popleft()[1]
     if fault_on and args.fault == &quot;stop&quot;:
         continue                                  # companion went silent
@@ -159,12 +159,12 @@ SIM_WIND_DIR 180</code></pre>
     else:
         last_pose = s
     t_us, n, e, d, r, p, y = s
-    m.mav.vision_position_estimate_send(t_us, n, e, d, r, p, y, [float(&quot;nan&quot;)] + [0.0] * 20, 0)</code></pre>
+    m.mav.vision_position_estimate_send(t_us, n, e, d, r, p, y, [float(&quot;nan&quot;)] + [0.0] * 20, 0)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="shag-2-bazovoe-visenie" class="md-subheading">Крок 2. Базове зависання</h4>
 <p>Перші 10 с кожного прогону — контроль без відмови: розбіжність оцінки з істиною 0.00–0.04 м, відношення 0.00–0.04. Якщо в тебе більше 0.1 м і більше 0.3 — шукай помилку в затримці або осях (<a class="lesson-ref" href="nav-indoor.html" data-lesson-ref="nav-indoor"><code>nav-indoor</code></a>), до відмов не переходь.</p>
 <h4 id="shag-3-zamerzshaya-poza" class="md-subheading">Крок 3. Застигла поза</h4>
 <p><code>./run_lab.sh freeze extnav.parm &quot;&quot; vio_fault_feed.py --fault freeze --fault-at 10 --fault-len 20</code>. Вивід (кожен п&#x27;ятий рядок під час відмови й рядки після):</p>
-<pre class="cli-block"><code>[   49.9s] &gt;&gt;&gt; fault ON (freeze)
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 9 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>[   49.9s] &gt;&gt;&gt; fault ON (freeze)
 [   54.1s] t+ 14.1 truth N  -0.07 E  +0.15 | est N  -0.01 E  +0.00 | gap  0.16 | drift  0.15 m | ratio 0.01 | LOITER FAULT
 [   59.1s] t+ 19.2 truth N  -0.31 E  +0.94 | est N  -0.01 E  +0.00 | gap  0.99 | drift  0.97 m | ratio 0.01 | LOITER FAULT
 [   64.1s] t+ 24.2 truth N  -0.73 E  +2.78 | est N  -0.01 E  +0.00 | gap  2.87 | drift  2.85 m | ratio 0.01 | LOITER FAULT
@@ -172,30 +172,30 @@ SIM_WIND_DIR 180</code></pre>
 [   69.9s] &lt;&lt;&lt; fault OFF
 [   70.2s] t+ 30.3 truth N  -1.49 E  +6.99 | est N  -0.01 E  -0.00 | gap  7.15 | drift  7.12 m | ratio 4.68 | LOITER
 [   76.3s] t+ 36.3 truth N  -2.24 E +13.51 | est N  -0.03 E  +0.01 | gap 13.68 | drift 13.67 m | ratio 1.52 | LOITER
-[   77.3s] t+ 37.3 truth N  -2.30 E +14.81 | est N  -2.32 E +14.55 | gap  0.26 | drift 14.96 m | ratio 0.04 | LOITER</code></pre>
+[   77.3s] t+ 37.3 truth N  -2.30 E +14.81 | est N  -2.32 E +14.55 | gap  0.26 | drift 14.96 m | ratio 0.04 | LOITER</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Оцінка стоїть на (−0.01, 0.00), істина йде, відношення не зростає. Після кінця відмови чесні дані відкидаються (4.68 → 1.52), і лише через 7.4 с оцінка стрибає на джерело. <code>python3 logsum.py sitl-run/freeze/logs/00000001.BIN</code> — максимуми <code>XKF4.SP</code> (ядро 0) по 5 с від армінгу: 0.00 в усіх вікнах відмови, 4.76 і 1.92 після, 0.05 після скидання.</p>
 <h4 id="shag-4-ostanovka-publikatsii" class="md-subheading">Крок 4. Зупинка публікації</h4>
 <p><code>--fault stop</code>. Ключові рядки:</p>
-<pre class="cli-block"><code>[   49.9s] &gt;&gt;&gt; fault ON (stop)
+<div class="code-block"><pre class="cli-block"><code>[   49.9s] &gt;&gt;&gt; fault ON (stop)
 [   57.8s] MSG EKF variance
 [   57.8s] MSG EKF Failsafe: changed to Land Mode
 [   64.9s] MSG EKF3 IMU0 stopped aiding
 [   68.3s] MSG SIM Hit ground at 0.488822 m/s
 [   69.2s] t+ 29.3 truth N  +5.59 E  -2.10 | est N  +1.70 E  +0.83 | gap  4.87 | drift  5.97 m | ratio 0.01 | LAND FAULT
-[   70.0s] MSG EKF3 IMU0 is using external nav data</code></pre>
+[   70.0s] MSG EKF3 IMU0 is using external nav data</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Failsafe через 7.9 с, торкання через 18.4 с, знесення 6.0 м від точки зависання, а оцінка EKF помилилася на 4.9 м. Коли джерело повернулося, EKF одразу взяв його («is using external nav data») і переставив позицію.</p>
 <h4 id="shag-5-skachok-na-5-m" class="md-subheading">Крок 5. Стрибок на 5 м</h4>
 <p><code>--fault jump --jump 5</code>. Відношення 3.41 через 0.2 с після стрибка, 1.13 через 4.3 с; через 5.3 с оцінка вже +5.49 м на північ, а через 6.3 с істина на −3.17 м — апарат смикнувся на 3.2 м. До кінця відмови оцінка й істина розходяться на 5.0 м (оцінка йде за зміщеним джерелом). Зворотний стрибок наприкінці відмови поводиться так само: 3.31 → 0.99 за 4.5 с, потім прийнято. За логом <code>XKF4.SP</code>: 3.40 і 0.41 для першого стрибка, 3.39 і 0.44 для другого.</p>
 <h4 id="shag-6-detektor-zamerzaniya-na-companion" class="md-subheading">Крок 6. Детектор застигання в компаньйоні</h4>
 <p>Жива поза ніколи не повторюється до міліметра: шум VIO (у мості — 2 см) змінює її в кожному кадрі. Застигла поза повторюється точно. Тому найпростіший детектор у мості — «поза не зсунулася більше ніж на 1 мм за 0.5 с → перестати публікувати, зсунулася → знову публікувати» (прапорець <code>--detector</code>, близько десяти рядків). Повтор кроку 3 з детектором:</p>
-<pre class="cli-block"><code>[   49.9s] &gt;&gt;&gt; fault ON (freeze)
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 8 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>[   49.9s] &gt;&gt;&gt; fault ON (freeze)
 [   50.4s] detector: pose frozen 0.5 s, stop publishing
 [   58.3s] MSG EKF variance
 [   58.3s] MSG EKF Failsafe: changed to Land Mode
 [   65.4s] MSG EKF3 IMU0 stopped aiding
 [   68.8s] MSG SIM Hit ground at 0.490478 m/s
 [   70.0s] detector: pose moves again, publishing
-[   70.3s] t+ 30.3 truth N  +6.14 E  -1.97 | est N  +6.13 E  -1.97 | gap  0.01 | drift  6.45 m | ratio 0.04 | LAND</code></pre>
+[   70.3s] t+ 30.3 truth N  +6.14 E  -1.97 | est N  +6.13 E  -1.97 | gap  0.01 | drift  6.45 m | ratio 0.04 | LAND</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Застигла поза перетворилася на відмову кроку 4: детектор спрацював через 0.5 с, failsafe і Land — через 8.4 с від початку відмови. Знесення до торкання все одно 6.4 м — стільки ж, скільки без детектора за ті самі 20 с: за вітру 3 м/с Land без позиції тримає горизонталь лише на ІНС. Детектор змінює «впевнено стоїть не там» на «знає, що позиції немає, і сідає» та прибирає продовження: без нього апарат після кінця відмови ще 7 с зносило до 15 м. Щоб іще й не зносило, потрібне друге джерело в <code>EK3_SRC2_*</code> (GPS або потік). Пороги 1 мм і 0.5 с — орієнтир курсу; на реальному VIO, нерухомому на столі, перевір, що його власний шум більший за 1 мм, інакше детектор спрацює хибно, і тоді використовуй статус трекінгу й кількість ознак, які видає сам VIO.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Перехід на реальне залізо</h4>
 <p>Калібрування: внутрішнє калібрування камери (<code>cv2.calibrateCamera</code> за шаховою дошкою, reprojection error &lt; 0.5 px); для VIO — камера–IMU (Kalibr) із часовим зсувом. Записати параметри в інженерну теку.</p>

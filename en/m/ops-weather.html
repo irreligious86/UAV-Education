@@ -105,7 +105,7 @@
 <ul><li>Conditions: visible moisture (fog, drizzle, clouds, wet snow) and a temperature from roughly +2 to −20 °C, most severe from 0 to −10 °C; the most dangerous is supercooled drizzle and fog around 0 °C.</li><li>Ice on the props builds up within minutes: thrust drops, vibration grows, the props become unbalanced; on a plane the stall speed rises. Small UAVs without anti-icing systems do not fly in such conditions.</li><li>The sign in a report: a temperature/dew point spread of 0–2 °C at a negative or near-zero temperature means that fog and icing are likely.</li></ul>
 <h4 id="svodki-metar-i-taf" class="md-subheading">Reports: METAR and TAF</h4>
 <p>METAR is the actual weather at an aerodrome, TAF is the forecast. An example report:</p>
-<pre class="cli-block"><code>METAR XXXX 081230Z 27012G22KT 9999 BKN015 04/01 Q1013</code></pre>
+<div class="code-block"><pre class="cli-block"><code>METAR XXXX 081230Z 27012G22KT 9999 BKN015 04/01 Q1013</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <ul><li><code>27012G22KT</code> is wind from 270° (westerly), 12 knots, gusts 22 knots (1 knot ≈ 0.51 m/s: 6 m/s, gusts 11 m/s);</li><li><code>9999</code> is visibility 10 km or more; <code>BKN015</code> broken clouds, base at 1500 feet (~450 m);</li><li><code>04/01</code> is temperature +4 °C, dew point +1 °C (a 3 °C spread means damp and cold, with fog possible toward evening);</li><li><code>Q1013</code> is a QNH pressure of 1013 hPa (for barometric altitude).</li></ul>
 <p>The wind at flight altitude comes from the winds-aloft forecast (weather services with a breakdown by levels, or the wind at 925 hPa ≈ 750 m) and, above all, from an anemometer at the site.</p>
 <h4 id="list-letim-ne-letim" class="md-subheading">The “go / no-go” sheet</h4>
@@ -122,7 +122,7 @@
 <p>From a flight log in wind (or tethered in front of a fan, roughly; the props are on, so the flight rules apply: the tether anchored to a heavy base, nobody within 15 m (30 m for 7″ and larger), the pilot in safety glasses; abort: disarm with the ARM switch): the hover throttle and the mean tilt. Find the aircraft&#x27;s maximum horizontal speed in a position-holding mode (documentation or a flight: nobody within 15 m (30 m for 7″ and larger) of the whole path; abort: sticks to center — the position-holding mode stops the aircraft — and land). Calculate the gust limit and compare it with the table from step 1: at what height you must not fly today.</p>
 <h4 id="shag-3-plotnostnaya-vysota" class="md-subheading">Step 3. Density altitude</h4>
 <p>For your own site (elevation, typical summer temperature) and for a trip to the mountains (2000 m, +30 °C), calculate the density altitude, the density ratio and the change in thrust-to-weight ratio and hover time of your aircraft. A script for checking:</p>
-<pre class="cli-block"><code>def rho(h):              # ISA, h is density altitude, m
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 11 · expand to read, or copy</summary><pre class="cli-block"><code>def rho(h):              # ISA, h is density altitude, m
     return 1.225 * (1 - 2.25577e-5 * h) ** 4.2559
 
 def density_alt(field_m, oat_c):
@@ -132,7 +132,7 @@ def density_alt(field_m, oat_c):
 da = density_alt(2000, 30)
 r = rho(da) / 1.225
 print(f&quot;DA {da:.0f} m, ρ/ρ0 {r:.2f}, thrust {r:.0%}, hover power {1 / r ** 0.5:.0%}&quot;)
-# DA 3025 m, ρ/ρ0 0.74, thrust 74%, hover power 116%</code></pre>
+# DA 3025 m, ρ/ρ0 0.74, thrust 74%, hover power 116%</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="shag-4-razbor-svodki" class="md-subheading">Step 4. Decoding a report</h4>
 <p>Take the current METAR and TAF of the nearest aerodrome, decode them item by item, convert the wind to m/s, assess the risk of fog and icing from the temperature/dew point spread.</p>
 <h4 id="shag-5-svoy-list-letim-ne-letim" class="md-subheading">Step 5. Your own “go / no-go” sheet</h4>

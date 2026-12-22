@@ -121,16 +121,16 @@
 <p>Таблиця з теорії для свого апарата: які канали є, що зараз відкрито (порт, протокол, пароль, адреса). Позначити три найнебезпечніші пункти.</p>
 <h4 id="shag-2-podpis-v-sitl" class="md-subheading">Крок 2. Підпис у SITL</h4>
 <p>Запустити ArduPilot SITL з MAVProxy. Увімкнути підпис:</p>
-<pre class="cli-block"><code>signing setup mysecretphrase</code></pre>
+<div class="code-block"><pre class="cli-block"><code>signing setup mysecretphrase</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>MAVProxy передасть ключ автопілотові й почне підписувати свої пакети. Потім з окремого скрипту без ключа спробувати змінити режим:</p>
-<pre class="cli-block"><code>from pymavlink import mavutil
+<div class="code-block"><pre class="cli-block"><code>from pymavlink import mavutil
 m = mavutil.mavlink_connection(&quot;tcp:127.0.0.1:5763&quot;); m.wait_heartbeat()
 m.set_mode(&quot;GUIDED&quot;)                       # без підпису
-print(m.recv_match(type=&quot;COMMAND_ACK&quot;, blocking=True, timeout=3))</code></pre>
+print(m.recv_match(type=&quot;COMMAND_ACK&quot;, blocking=True, timeout=3))</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Скрипт підключається до порту SITL напряму (<code>tcp:127.0.0.1:5763</code>, SERIAL2), не через MAVProxy: MAVProxy підключено до SERIAL0 SITL (<code>tcp:127.0.0.1:5760</code>), а канал 0 ArduPilot вважає захищеним (як USB) і приймає непідписані пакети, — через <code>--out</code> MAVProxy команда без ключа пройде, і підпис нічого не покаже. Записати: чи прийнято режим без ключа, потім — із ключем:</p>
-<pre class="cli-block"><code>import hashlib
+<div class="code-block"><pre class="cli-block"><code>import hashlib
 key = hashlib.sha256(b&quot;mysecretphrase&quot;).digest()   # MAVProxy робить ключ так само
-m.setup_signing(key, sign_outgoing=True)</code></pre>
+m.setup_signing(key, sign_outgoing=True)</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Перевірити, що з ключем режим змінюється. Окремо перевірити, що телеметрія вниз читається й без ключа — підпис не шифрує.</p>
 <h4 id="shag-3-companion" class="md-subheading">Крок 3. Companion</h4>
 <p>На своєму companion (або віртуальній машині): <code>ss -tulpn</code> — які порти слухають і на яких адресах. Закрити зайве, SSH — лише за ключем, телеметрію — на конкретну адресу наземної станції. Для ROS 2 — перевірити <code>ros2 node list</code> з іншої машини в тій самій мережі до й після <code>ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST</code>.</p>

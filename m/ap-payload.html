@@ -175,7 +175,7 @@
 <p>Квадрокоптер на MatekH743, моторы DShot600 на выходах 1–4. Группы из <a class="lesson-ref" href="ap-outputs.html" data-lesson-ref="ap-outputs"><code>ap-outputs</code></a>: {1, 2}, {3, 4, 5, 6}, {7, 8, 9, 10}, {11, 12}, {13}; номер ножки GPIO выхода n равен 49 + n. Нужно: серва захвата, серва наклона подвеса, спуск камеры через реле и обратная связь затвора.</p>
 <p>(а) Составь план выходов и параметры. (б) Тот же план перенесён на плату с кнопкой безопасности и той же нумерацией. <code>BRD_SAFETY_MASK</code> не трогали. Какие из четырёх выходов работают при включённой блокировке? Какое значение записать, чтобы при блокировке двигался только подвес? (в) Напиши миссию: взлёт на 30 м, прилёт в точку, камера вниз, кадр, сброс, через 2 с ещё кадр, возврат. (г) Что изменится, если последняя навигационная команда перед возвратом длится 1 с?</p>
 <p>Результат. (а) Выходы 5 и 6 отключены: они в группе с моторами 3 и 4. Группа {7, 8, 9, 10} свободна:</p>
-<pre class="cli-block"><code># учебный пример, собран вручную
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 12 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code># учебный пример, собран вручную
 SERVO7_FUNCTION,28
 GRIP_ENABLE,1
 GRIP_TYPE,1
@@ -186,14 +186,14 @@ RELAY1_FUNCTION,4
 RELAY1_PIN,58
 CAM1_TYPE,2
 SERVO10_FUNCTION,-1
-CAM1_FEEDBAK_PIN,59</code></pre>
+CAM1_FEEDBAK_PIN,59</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>(б) Умолчание — 16383 − 15 = <strong>16368</strong>, выходы 5–14. Биты выходов 7 (64) и 8 (128) установлены: захват и подвес двигаются при блокировке. Выходы 9 и 10 — ножки GPIO, кнопка на них не действует: реле камеры тоже сработает. Только подвес — <strong>128</strong>; ничего из PWM — <strong>0</strong>.</p>
 <p>(в) Одна из верных последовательностей:</p>
 <div class="table-wrap md-table-wrap" tabindex="0"><table class="md-table"><thead><tr><th>№</th><th>Команда</th><th>Параметры</th><th>Когда исполняется</th></tr></thead><tbody><tr><td data-label="№">1</td><td data-label="Команда"><code>NAV_TAKEOFF</code></td><td data-label="Параметры">высота 30 м</td><td data-label="Когда исполняется"></td></tr><tr><td data-label="№">2</td><td data-label="Команда"><code>NAV_WAYPOINT</code></td><td data-label="Параметры">точка сброса, p1 = 3 с</td><td data-label="Когда исполняется"></td></tr><tr><td data-label="№">3</td><td data-label="Команда"><code>DO_GIMBAL_MANAGER_PITCHYAW</code></td><td data-label="Параметры">p1 = −90, p2 = 0, p5 = 0, p7 = 0</td><td data-label="Когда исполняется">когда команда 2 завершена</td></tr><tr><td data-label="№">4</td><td data-label="Команда"><code>DO_DIGICAM_CONTROL</code></td><td data-label="Параметры">p5 = 1</td><td data-label="Когда исполняется">следом</td></tr><tr><td data-label="№">5</td><td data-label="Команда"><code>DO_GRIPPER</code></td><td data-label="Параметры">p1 = 1, p2 = 0</td><td data-label="Когда исполняется">следом</td></tr><tr><td data-label="№">6</td><td data-label="Команда"><code>CONDITION_DELAY</code></td><td data-label="Параметры">p1 = 2 с</td><td data-label="Когда исполняется">ждёт 2 с</td></tr><tr><td data-label="№">7</td><td data-label="Команда"><code>DO_DIGICAM_CONTROL</code></td><td data-label="Параметры">p5 = 1</td><td data-label="Когда исполняется">после задержки</td></tr><tr><td data-label="№">8</td><td data-label="Команда"><code>NAV_LOITER_TIME</code></td><td data-label="Параметры">p1 = 6 с, координаты нулевые</td><td data-label="Когда исполняется">стартует вместе с командой 3 и держит точку</td></tr><tr><td data-label="№">9</td><td data-label="Команда"><code>NAV_RETURN_TO_LAUNCH</code></td><td data-label="Параметры"></td><td data-label="Когда исполняется"></td></tr></tbody></table></div>
 <p>(г) Команды 3–7 исполняются, пока идёт команда 8. Если она длится 1 с, она завершится раньше, чем истечёт задержка 2 с, и остаток — второй кадр — будет отброшен. Сброс при этом состоится.</p>
 <h4 id="shag-4-tri-oshibki-v-fayle-parametrov" class="md-subheading">Шаг 4. Три ошибки в файле параметров</h4>
 <p>Аппарат из шага 3. Подвес — две сервы без контроллера. Камера спускается замыканием контакта через оптрон, с башмака вспышки приходит импульс «вниз». Захват — серва со штифтом. Найди строки, из-за которых система работает не так, как задумано.</p>
-<pre class="cli-block"><code># учебный пример, собран вручную
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 31 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code># учебный пример, собран вручную
 MNT1_TYPE,1
 MNT1_DEFLT_MODE,3
 MNT1_PITCH_MIN,-90
@@ -223,7 +223,7 @@ GRIP_RELEASE,1100
 GRIP_NEUTRAL,1500
 SERVO7_FUNCTION,28
 RC7_OPTION,19
-FS_OPTIONS,16</code></pre>
+FS_OPTIONS,16</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Результат — ошибок ровно три. (1) <code>RELAY1_FUNCTION,1</code>: драйвер камеры ищет реле с функцией 4 и не находит; ножка не меняется, но спуск считается выполненным, и в лог пишется запись на каждый «кадр». Нужно 4. (2) <code>SERVO10_FUNCTION,0</code> при <code>CAM1_FEEDBAK_PIN,59</code>: ножка 59 — это выход 10, он остался выходом таймера, а не входом; обратной связи нет, и прошивка об этом не сообщает. Нужно −1. (3) <code>GRIP_TYPE,2</code> для сервы: драйвер EPM через 0.5 с после захвата вернёт выход на <code>GRIP_NEUTRAL</code> = 1500 мкс — серва уйдёт в среднее положение, штифт наполовину выйдет. Нужно 1.</p>
 <p>Остальное верно: <code>CAM1_TRIGG_DIST = 0</code> — шаг задаст миссия; <code>CAM1_FEEDBAK_POL = 0</code> соответствует импульсу «вниз»; <code>SERVO8_TRIM</code> в расчёте подвеса не участвует; <code>MNT1_RC_RATE = 0</code> — стик задаёт угол; <code>FS_OPTIONS = 16</code> — это бит 4 (умолчание), бит 5 «отпустить захват» не установлен.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Переход на реальное железо</h4>

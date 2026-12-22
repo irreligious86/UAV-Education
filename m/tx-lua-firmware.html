@@ -174,7 +174,7 @@
 <div class="table-wrap md-table-wrap" tabindex="0"><table class="md-table"><thead><tr><th>Состояние</th><th>Твоя строка</th><th>Ожидается для твоей прошивки</th></tr></thead><tbody><tr><td data-label="Состояние">дизарм, арм запрещён</td><td data-label="Твоя строка"></td><td data-label="Ожидается для твоей прошивки"><code>ACRO!</code> / <code>!ERR</code> / <code>STAB*</code> (бит 12) / <code>Manual</code></td></tr><tr><td data-label="Состояние">дизарм, готов</td><td data-label="Твоя строка"></td><td data-label="Ожидается для твоей прошивки"><code>ACRO*</code> / <code>OK</code> / <code>STAB*</code> / <code>Manual</code></td></tr><tr><td data-label="Состояние">арм, основной режим</td><td data-label="Твоя строка"></td><td data-label="Ожидается для твоей прошивки"><code>ACRO</code> / <code>ANGL</code> / <code>STAB</code> / <code>Position</code></td></tr><tr><td data-label="Состояние">арм, второй режим</td><td data-label="Твоя строка"></td><td data-label="Ожидается для твоей прошивки"></td></tr><tr><td data-label="Состояние">failsafe</td><td data-label="Твоя строка"></td><td data-label="Ожидается для твоей прошивки"><code>!FS!</code> / <code>!FS!</code> / <code>RTL </code> или <code>LAND</code> / <code>Return</code> или <code>Auto</code></td></tr></tbody></table></div>
 <h4 id="shag-2-prochitay-kod" class="md-subheading">Шаг 2. Прочитай код</h4>
 <p>Декодер, <code>tools/lua/FMcall/SCRIPTS/FMCALL/fmdec.lua</code>:</p>
-<pre class="cli-block"><code>local M = {}
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Lua · строк: 34 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>local M = {}
 
 local function decode(fw, s, apStar)
   if type(s) ~= &quot;string&quot; or s == &quot;&quot; then return nil end
@@ -207,10 +207,10 @@ local function decode(fw, s, apStar)
 end
 
 M.decode = decode
-return M</code></pre>
+return M</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Он возвращает пять значений вместо таблицы: при каждом вызове таблица не создаётся. У <code>armed</code> три состояния — <code>true</code>, <code>false</code> и <code>nil</code>, — и <code>nil</code> сам по себе ответ: по строке этого не понять. Для Betaflight суффикс <code>?</code> даёт «готов», потому что Betaflight проверяет <code>!</code> первым: при <code>?</code> арм не запрещён, не готов только GPS Rescue.</p>
 <p>Function-скрипт, <code>tools/lua/FMcall/SCRIPTS/FUNCTIONS/fmcall.lua</code>:</p>
-<pre class="cli-block"><code>local FW = &quot;bf&quot;        -- &quot;bf&quot;, &quot;inav&quot;, &quot;ap&quot; or &quot;px4&quot;: the firmware of this model
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Lua · строк: 41 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>local FW = &quot;bf&quot;        -- &quot;bf&quot;, &quot;inav&quot;, &quot;ap&quot; or &quot;px4&quot;: the firmware of this model
 local AP_STAR = false  -- ArduPilot only: true if RC_OPTIONS has bit 12 (+4096) set
 
 local decode
@@ -250,15 +250,15 @@ return {
   init = init,
   run = function() poll(true) end,         -- while the special function&#x27;s switch is ON
   background = function() poll(false) end, -- while it is OFF: keep the state, no sound
-}</code></pre>
+}</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Обрати внимание на три решения. Тумблер специальной функции — это выключатель звука: когда он выключен, <code>background</code> продолжает следить за состоянием, поэтому включение тумблера не объявляет то, что случилось минуту назад. Первое значение после включения только задаёт состояние (<code>seen</code>), поэтому подключение к аппарату, который уже в арме, не даёт сигнала арма. Смена режима объявляется, только если не известно, что аппарат в дизарме: на земле ты щёлкаешь тумблерами режимов без писка; для ArduPilot без бита 12 и для PX4 пищит каждая смена, потому что состояние арма неизвестно. Тоны — <code>playTone(frequency, duration, pause)</code> в Гц и мс, вибрация — <code>playHaptic(duration, pause)</code> (EdgeTX Lua reference, Audio). Монохромный экран <code>fmscr.lua</code> использует тот же декодер и рисует сырую строку, режим крупными буквами (инверсно при failsafe), <code>ARMED</code> / <code>DISARMED</code> / <code>arm state ?</code> и примечание.</p>
 <h4 id="shag-3-proverka-sintaksisa-i-test-stend" class="md-subheading">Шаг 3. Проверка синтаксиса и тест-стенд</h4>
 <p>Из <code>tools/lua</code> в репозитории:</p>
-<pre class="cli-block"><code>luac5.3 -p FMcall/SCRIPTS/FMCALL/fmdec.lua FMcall/SCRIPTS/FUNCTIONS/fmcall.lua FMcall/SCRIPTS/TELEMETRY/fmscr.lua
+<div class="code-block"><pre class="cli-block"><code>luac5.3 -p FMcall/SCRIPTS/FMCALL/fmdec.lua FMcall/SCRIPTS/FUNCTIONS/fmcall.lua FMcall/SCRIPTS/TELEMETRY/fmscr.lua
 lua5.3 fm_harness.lua
-echo $?</code></pre>
+echo $?</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><code>luac5.3 -p</code> ничего не печатает, если синтаксис в порядке. Стенд подменяет <code>getValue</code>, <code>getTime</code>, <code>playTone</code>, <code>playHaptic</code>, <code>loadScript</code> и <code>lcd</code> подставными функциями и состоит из трёх частей. Часть 1 прогоняет 22 случая декодера (строки из таблицы теории) и заканчивается строкой <code>decoder: 22 of 22 cases pass</code>. Часть 2 проигрывает сессии через <code>fmcall.lua</code>; эталонный вывод первой:</p>
-<pre class="cli-block"><code>Betaflight:
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 11 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>Betaflight:
   on   FM=0           -
   on   FM=&quot;ACRO!&quot;     -
   on   FM=&quot;ANGL*&quot;     -
@@ -268,7 +268,7 @@ echo $?</code></pre>
   on   FM=&quot;ACRO&quot;      tone 1300 Hz 60 ms
   on   FM=&quot;ACRO*&quot;     tone 900 Hz 120 ms, tone 900 Hz 120 ms
   on   FM=0           haptic 400 ms, haptic 400 ms
-  on   FM=&quot;ACRO*&quot;     -</code></pre>
+  on   FM=&quot;ACRO*&quot;     -</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Читай построчно: <code>ACRO!</code> и <code>ANGL*</code> — дизарм, поэтому переключение с ACRO на ANGLE на земле проходит молча; <code>ANGL</code> без суффикса — арм; <code>!FS!</code> — сигнал failsafe, а не дизарм; <code>0</code> — потеря телеметрии. Вторая сессия выключает специальную функцию на время арма и потом включает снова: устаревшего сигнала арма нет. Сессия ArduPilot без бита 12 пищит на каждую смену режима и никогда не сообщает об арме; с битом 12 сообщает. Стенд печатает наибольшее число инструкций виртуальной машины Lua за вызов (78 для эталонного кода; считаются только <code>fmcall.lua</code> и <code>fmdec.lua</code>). Часть 3 рисует <code>fmscr.lua</code> на подставном экране 128 × 64 для шести случаев, среди них <code>(2,14) DBL|INVERS !FS!</code> для failsafe Betaflight. Код выхода 0, только если проходят все случаи декодера.</p>
 <h4 id="shag-4-svoi-sluchai" class="md-subheading">Шаг 4. Свои случаи</h4>
 <p>Добавь строки из шага 1 в таблицу <code>cases</code> в начале <code>fm_harness.lua</code>, по одной строке на случай: прошивка, строка, <code>apStar</code>, ожидаемый режим, <code>armed</code>, <code>ready</code>, <code>fs</code>. Запусти стенд снова. Если случай не проходит, реши, что неверно: твоё ожидание или декодер. Два случая, которые стоит добавить и без железа: <code>PHFL</code> из Betaflight 2026.12 (position hold failed, в арме) и <code>HRST</code> из INAV (home reset, отправляется до четырёх раз, затем снова режим: скрипт пищит дважды, на входе и на выходе, — известное ограничение объявления каждой смены).</p>

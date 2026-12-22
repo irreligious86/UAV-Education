@@ -158,7 +158,7 @@
 <p><strong>Exercise without hardware: thresholds and stick commands.</strong> Answer in writing, relying only on the theory of the module. (1) The OSD config is at defaults, and the link is ELRS: LQ has dropped to 60 %, RSSI is −75 dBm. Which link warnings will appear in the goggles, and what has to be changed? (2) <code>osd_cap_alarm</code> is left at the default, and the OVER_CAP warning is enabled. When will it appear on a 1300 mAh battery, and when on a 5000 mAh battery? (3) While disarmed you give the “Save the config” command, but pitch stopped at 1060 µs. Which command will be executed, and how many beeps will sound?</p>
 <h4 id="shag-3-pozitsii-i-maski-raschet-po-osd-h" class="md-subheading">Step 3. Positions and masks: the calculation per <code>osd.h</code></h4>
 <p>A model of the macros <code>OSD_POS</code>, <code>OSD_X</code>, <code>OSD_Y</code>, <code>OSD_PROFILE_FLAG</code> and <code>OSD_TYPE</code> takes two functions (the full lab <code>bf-modes-osd.pos_lab.py</code> from the course working folder, stage 6, checks the constants against <code>osd.h</code> of the 4.5.3 and 2025.12.5 trees, prints the bit tables and compares a Python copy of the Configurator 10.10 packer (<code>OSD.msp.helpers.pack.position</code>) with the firmware macros; there are no differences):</p>
-<pre class="cli-block"><code>def osd_pos(x, y, profiles=(), variant=0):          # OSD_POS + OSD_PROFILE_FLAG, osd/osd.h
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 13 · expand to read, or copy</summary><pre class="cli-block"><code>def osd_pos(x, y, profiles=(), variant=0):          # OSD_POS + OSD_PROFILE_FLAG, osd/osd.h
     v = (x &amp; 31) | ((x &lt;&lt; 5) &amp; 0x400) | ((y &amp; 31) &lt;&lt; 5)
     for p in profiles:
         v |= 1 &lt;&lt; (p - 1 + 11)
@@ -170,10 +170,10 @@ def osd_decode(v):                                   # OSD_X, OSD_Y, profile bit
 
 print(osd_pos(40, 17, profiles=(1, 3)))              # avg cell voltage, HD 53x20
 print(osd_decode(21665))
-print(osd_decode(341), osd_decode(14772))            # defaults of an HD build</code></pre>
-<pre class="cli-block"><code>11816
+print(osd_decode(341), osd_decode(14772))            # defaults of an HD build</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><pre class="cli-block"><code>11816
 (33, 5, [2], 1)
-(21, 10, [], 0) (20, 13, [1, 2, 3], 0)</code></pre>
+(21, 10, [], 0) (20, 13, [1, 2, 3], 0)</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The first line is the example from the theory (the bit diagram). The second: 21665 is an element at (33, 5), visible only in profile 2, variant 1. The third shows the defaults of an HD build: any element is hidden at (21, 10), and the warnings are at (20, 13) in all profiles.</p>
 <p><strong>Exercise without hardware: positions, masks, the switch.</strong> Calculate it yourself (by hand or with the functions above) and compare with the reference. (a) The LQ element on the 53×20 canvas is in column 46, row 18, visible only in profile 2: what number goes into <code>set osd_link_quality_pos = …</code>? (b) A <code>diff</code> has <code>set osd_warnings_pos = 14772</code>: where is the element, and in which profiles is it visible? (c) On 2025.12 the LINK_QUALITY and RSSI_DBM warnings have to be added to the default: what is the <code>osd_warn_bitmask</code> value? (d) Write the <code>adjrange</code> line for the OSD profile on the three-position switch AUX4 (slot 3), and say which profile will be active at 988, 1500 and 2012 µs.</p>
 <h4 id="shag-4-test-na-zemle" class="md-subheading">Step 4. The ground test</h4>

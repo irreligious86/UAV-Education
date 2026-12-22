@@ -93,13 +93,13 @@
 <h4 id="zachem-tablitsa" class="md-subheading">Навіщо таблиця</h4>
 <p>Протоколи керування VTX (SmartAudio, IRC Tramp, MSP) передають або номер band/channel, або частоту. Щоб OSD і пульт показували правильні значення, Betaflight зберігає таблицю: список бендів, по 8 каналів у кожному, і список рівнів потужності.</p>
 <h4 id="sintaksis" class="md-subheading">Синтаксис</h4>
-<pre class="cli-block"><code>vtxtable bands 5
+<div class="code-block"><pre class="cli-block"><code>vtxtable bands 5
 vtxtable channels 8
 vtxtable band 1 BOSCAM_A A FACTORY 5865 5845 5825 5805 5785 5765 5745 5725
 vtxtable band 5 RACEBAND R FACTORY 5658 5695 5732 5769 5806 5843 5880 5917
 vtxtable powerlevels 3
 vtxtable powervalues 14 20 26
-vtxtable powerlabels 25 100 400</code></pre>
+vtxtable powerlabels 25 100 400</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Поля рядка band: номер, ім&#x27;я, літера, режим, вісім частот. Частота <code>0</code> блокує канал.</p>
 <h4 id="factory-protiv-custom" class="md-subheading">FACTORY проти CUSTOM</h4>
 <ul><li>FACTORY: Betaflight надсилає VTX номер бенду й каналу, VTX використовує свою вбудовану таблицю. Частоти в таблиці FC потрібні лише для відображення — тому вони мусять збігатися з реальною таблицею VTX.</li><li>CUSTOM: Betaflight надсилає саму частоту. Можна задати будь-які частоти в межах можливостей VTX. IRC Tramp і RTC6705 працюють лише в CUSTOM.</li><li>Що вибрати: таблицю від виробника свого VTX, у тому режимі, у якому її дано; якщо таблиці немає — CUSTOM, бо з ним частота в OSD завжди дорівнює реальній (FACTORY з чужою таблицею показує один канал, а працює на іншому — помилка нижче). Перевірка — частотомір або сканер окулярів на землі.</li></ul>
@@ -134,12 +134,12 @@ vtxtable powerlabels 25 100 400</code></pre>
 <h4 id="shag-1-algoritm-smeny-kanala-kogda-tvoy-zanyat" class="md-subheading">Крок 1. Алгоритм зміни каналу, коли твій зайнятий</h4>
 <ol><li>Вмикай VTX лише з антеною й у pit mode або на мінімальній потужності, доки не переконався, що канал вільний: VTX на повній потужності на зайнятому каналі може «засліпити» пілота в повітрі.</li><li>Дізнайся зайняті частоти: свої сусіди, інші пілоти на майданчику, апарат, що впав і «транслює».</li><li>Перерахуй усі зайняті канали в МГц за таблицею їхніх VTX — не за літерою.</li><li>Вибери вільну частоту, дозволену у твоїй країні, на потужності в межах ліміту EIRP, із максимально можливим рознесенням від сусідів. Орієнтир для аналогу — не менше ~37 МГц, як між сусідніми каналами Raceband: ближчі канали помітно заважають один одному.</li><li>Знайди цю частоту у своїй таблиці й запиши band і channel.</li><li>Зміни спершу на одному-двох передавачах/дронах, перевір картинку й завади сусідам.</li><li>Лише після успішного тесту — на всіх інших бортах.</li></ol>
 <h4 id="shag-2-smena-cherez-cli" class="md-subheading">Крок 2. Зміна через CLI</h4>
-<pre class="cli-block"><code>get vtx
+<div class="code-block"><pre class="cli-block"><code>get vtx
 set vtx_band = 4
 set vtx_channel = 1
 set vtx_power = 1
 set vtx_low_power_disarm = ON
-save</code></pre>
+save</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><code>ON</code> у прикладі — для польотів групою; одному на полі — <code>UNTIL_FIRST_ARM</code> (правило в теорії). Відеоприймач (окуляри, наземка) перемкни на ту саму частоту. Для цифрових систем (Walksnail, DJI, HDZero) канал змінюється в їхньому меню, логіка вибору та сама.</p>
 <h4 id="shag-3-proverka" class="md-subheading">Крок 3. Перевірка</h4>
 <ol><li>В OSD або в окулярах видно нову частоту.</li><li>Сусіди підтверджують, що завад немає.</li><li>Записати нову частоту в журнал дрона й у спільну таблицю розподілу каналів.</li></ol>

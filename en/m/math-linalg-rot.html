@@ -100,9 +100,9 @@
 <p>A rotation is a linear transformation that preserves lengths and angles. Its matrix R (3×3) has the properties Rᵀ R = I (orthonormal columns) and det R = +1. The set of such matrices is the group SO(3). The most useful reading: <strong>the columns of R are the axes of the rotated basis, written in the original one</strong>. If R_nb takes body to NED (v_ned = R_nb · v_body), then the first column of R_nb is where the vehicle&#x27;s nose points, in NED coordinates.</p>
 <p>The inverse rotation is the transpose: R⁻¹ = Rᵀ. So v_body = R_nbᵀ · v_ned, and there should be no matrix inversions in attitude code.</p>
 <p>Elementary rotations about the axes (angle φ; right-hand rule: a positive rotation is counterclockwise when viewed from the tip of the axis):</p>
-<pre class="cli-block"><code>Rx(φ) = [[1, 0, 0], [0, cos φ, −sin φ], [0, sin φ, cos φ]]
+<div class="code-block"><pre class="cli-block"><code>Rx(φ) = [[1, 0, 0], [0, cos φ, −sin φ], [0, sin φ, cos φ]]
 Ry(θ) = [[cos θ, 0, sin θ], [0, 1, 0], [−sin θ, 0, cos θ]]
-Rz(ψ) = [[cos ψ, −sin ψ, 0], [sin ψ, cos ψ, 0], [0, 0, 1]]</code></pre>
+Rz(ψ) = [[cos ψ, −sin ψ, 0], [sin ψ, cos ψ, 0], [0, 0, 1]]</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="kompozitsiya-poryadok-vazhen" class="md-subheading">Composition: order matters</h4>
 <p>Rotations do not commute: Rx(90°)·Ry(90°) ≠ Ry(90°)·Rx(90°); check it with a cube or in the lab. The rule for reading a product R = A·B·v: B is applied to the vector first, then A. The aerospace Euler sequence &quot;yaw → pitch → roll&quot; (ZYX) gives the matrix from body to NED:</p>
 <p>R_nb = Rz(ψ) · Ry(θ) · Rx(φ)</p>
@@ -130,7 +130,7 @@ Rz(ψ) = [[cos ψ, −sin ψ, 0], [sin ψ, cos ψ, 0], [0, 0, 1]]</code></pre>
 <ul><li><strong>Goal:</strong> write your own rotation library (matrices, Euler angles, quaternions), check it with an auto-test and use it to show gravity in body axes, non-commuting rotations and gyro integration</li><li><strong>Equipment and software:</strong> Python 3 (<code>math</code> and lists or <code>numpy</code>), your own <code>rot.py</code> module and the step 1 auto-test</li><li><strong>Input data:</strong> none; the step 2 angles (roll = 20°, pitch = −10°, yaw = 135°) and ω(t) = (0, 0, 1 rad/s) for step 4 are in the text</li><li><strong>Steps:</strong> 1–4 are calculation: the <code>rot.py</code> library with an auto-test, gravity in FRD axes, non-commutativity at 90° and 1°, gyro integration with 1 ms and 50 ms steps</li><li><strong>Expected result:</strong> <code>rot.py</code> with 14 functions; accelerometer readings in FRD and why yaw does not matter; both rotation results and their difference at 1°; the quaternion after 2π s and the norm |q| with and without normalization</li><li><strong>Pass criteria:</strong> the auto-test passes a thousand times on random angles; accelerometer ≈ (−1.70, −3.30, −9.08) m/s²; difference about 3·10⁻⁴ at 1°; at 1 ms the quaternion arrives at (−1, 0, 0, 0); the full list is in the self-check at the end</li><li><strong>Typical errors:</strong> if the step 2 answer changes with yaw, R_nb was used instead of R_nbᵀ; if a rotation is &quot;almost right but mirrored&quot;, the order (w, x, y, z) was mixed with (x, y, z, w); if |q| grows, the quaternion is not normalized</li><li><strong>Safety:</strong> no hardware, so no physical risk</li></ul></div>
 <h4 id="shag-1-biblioteka-rot-py" class="md-subheading">Step 1. The <code>rot.py</code> library</h4>
 <p>Write 14 functions without libraries (only <code>math</code> and lists, or <code>numpy</code>): <code>dot</code>, <code>cross</code>, <code>norm</code>, <code>rot_x/rot_y/rot_z(angle)</code>, <code>euler_to_R(roll, pitch, yaw)</code>, <code>R_to_euler(R)</code>, <code>quat_mul(q1, q2)</code>, <code>quat_conj(q)</code>, <code>quat_to_R(q)</code>, <code>R_to_quat(R)</code>, <code>rotate_vec(q, v)</code>, <code>small_angle_update(q, omega, dt)</code>.</p>
-<pre class="cli-block"><code>import numpy as np
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 15 · expand to read, or copy</summary><pre class="cli-block"><code>import numpy as np
 from scipy.spatial.transform import Rotation as Rot
 import rot
 
@@ -144,7 +144,7 @@ for _ in range(1000):
     assert np.allclose(np.abs(q), np.abs([q_ref[3], *q_ref[:3]]), atol=1e-9)        # sign-agnostic
     v = np.random.randn(3)
     assert np.allclose(rot.rotate_vec(q, v), R @ v, atol=1e-9)
-print(&quot;rot.py: all checks passed&quot;)</code></pre>
+print(&quot;rot.py: all checks passed&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The test must pass a thousand times on random angles. If only <code>R_to_euler</code> fails as |θ| → 90°, that is not a bug but gimbal lock, and the test deliberately avoids it.</p>
 <h4 id="shag-2-gravitatsiya-v-osyakh-borta" class="md-subheading">Step 2. Gravity in body axes</h4>
 <p>A vehicle at roll = 20°, pitch = −10°, yaw = 135°. Find what the accelerometer should read (in m/s², FRD axes) in a hover with no acceleration. Check the answer with <code>R_nbᵀ · (0, 0, −9.81)</code>: the accelerometer measures specific force (−g), so when level it reads (0, 0, −9.81) in FRD. Note that yaw does not affect the result; explain why.</p>

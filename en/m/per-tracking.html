@@ -118,7 +118,7 @@
 <p>In the script the target moves in a circle with R = 10 m at 0.5 m/s; a downward &quot;camera&quot; has a 90° FOV, and the error in the frame = (target − vehicle position)/(h·tan45°), clipped to [−1, 1]; the detection is &quot;lost&quot; with a 5% probability per frame plus a 3 s &quot;blind&quot; window once a minute. The rate is 20 Hz.</p>
 <h4 id="shag-2-predel-usileniya-raschet-i-simulyatsiya" class="md-subheading">Step 2. The gain limit: calculation and simulation</h4>
 <p>Before flying, do the math. In this module &quot;flying&quot; means SITL: the tracking loop is not flown on hardware here. A real flight follows the hardware passes of <a class="lesson-ref" href="per-vision-pipeline.html" data-lesson-ref="per-vision-pipeline"><code>per-vision-pipeline</code></a> (bench with the props off, then a tether or a 3 m hover, the pilot arming by hand and holding the Loiter switch). Here is a one-dimensional loop model, in which the error from the frame with a delay T_d → a velocity command K_p·e → the autopilot tracks the velocity with a time constant τ and limits:</p>
-<pre class="cli-block"><code>import math
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 38 · expand to read, or copy</summary><pre class="cli-block"><code>import math
 
 def run(kp, delay, tau_v=0.4, v_max=3.0, a_max=3.0, dt=0.01, T=30.0):
     &quot;&quot;&quot;1-D loop: delayed image error -&gt; velocity command -&gt; autopilot velocity lag tau_v.
@@ -155,7 +155,7 @@ for d in (0.1, 0.3):
     print(f&quot;T_d = {d * 1000:.0f} ms: no dynamics {math.pi / (2 * d):4.1f}, &quot;
           f&quot;with τ = 0.4 s {analytic_kp(d):4.1f}, with v and a limits {critical_kp(d):4.1f}  (1/s)&quot;)
 # T_d = 100 ms: no dynamics 15.7, with τ = 0.4 s 10.4, with v and a limits  7.8  (1/s)
-# T_d = 300 ms: no dynamics  5.2, with τ = 0.4 s  3.7, with v and a limits  2.8  (1/s)</code></pre>
+# T_d = 300 ms: no dynamics  5.2, with τ = 0.4 s  3.7, with v and a limits  2.8  (1/s)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Change τ (0.2 and 0.8 s: that is the difference between a light and a heavy vehicle) and <code>a_max</code>, and record how the limit shifts. Choose K_p for your own latency with a margin of 3–5 times.</p>
 <h4 id="shag-3-kontur-v-sitl" class="md-subheading">Step 3. The loop in SITL</h4>
 <p>Run a P velocity controller in GUIDED (<code>BODY_OFFSET_NED</code>) or Offboard from <code>examples/ros2-skeleton</code> with the chosen K_p, v_max = 2, a_max = 2. Record the error over time; add an artificial delay of 100 and 300 ms and raise K_p until it oscillates, then compare the limit you found with the step 2 simulation.</p>

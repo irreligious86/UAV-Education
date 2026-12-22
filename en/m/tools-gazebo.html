@@ -96,7 +96,7 @@
 <ul><li><strong>ArduPilot</strong>: the <code>ardupilot_gazebo</code> plugin (the <code>ArduPilotPlugin</code> system in the model). Gazebo computes the physics and sensors, the plugin sends the state to SITL and receives motor/servo commands from it; the exchange is JSON over UDP in lockstep mode (the simulation waits for the autopilot, and time stays consistent). Launch: in one terminal <code>gz sim -v4 -r iris_runway.sdf</code>, in another <code>sim_vehicle.py -v ArduCopter -f gazebo-iris --model JSON --map --console</code>. The link to Gazebo comes from the <code>JSON</code> model (<code>--model JSON</code>), while the <code>gazebo-iris</code> frame only loads the Iris parameters (<code>default_params/gazebo-iris.parm</code>).</li><li><strong>PX4</strong>: Gazebo is built into the SITL build: <code>make px4_sitl gz_x500</code>; there are model variants with sensors (for example <code>gz_x500_depth</code>, <code>gz_x500_mono_cam</code>) and planes/VTOL; the world is selected with the <code>PX4_GZ_WORLD</code> variable.</li><li>Environment variables: <code>GZ_SIM_SYSTEM_PLUGIN_PATH</code> is where to look for plugins (the <code>ardupilot_gazebo</code> build), <code>GZ_SIM_RESOURCE_PATH</code> is for models and worlds.</li></ul>
 <h4 id="mir-na-sdf" class="md-subheading">A world in SDF</h4>
 <p>A world is an SDF XML file: physics (the step, for example 1 ms), lighting, the ground, models. A model consists of links (<code>link</code>) with collision geometry (<code>collision</code>) and visual geometry (<code>visual</code>), mass and inertia, joints (<code>joint</code>), sensors (<code>sensor</code>) and system plugins. An obstacle is a static model:</p>
-<pre class="cli-block"><code>&lt;model name=&quot;pole&quot;&gt;
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">XML · lines: 12 · expand to read, or copy</summary><pre class="cli-block"><code>&lt;model name=&quot;pole&quot;&gt;
   &lt;static&gt;true&lt;/static&gt;
   &lt;pose&gt;10 0 5 0 0 0&lt;/pose&gt;
   &lt;link name=&quot;link&quot;&gt;
@@ -107,7 +107,7 @@
       &lt;geometry&gt;&lt;cylinder&gt;&lt;radius&gt;0.3&lt;/radius&gt;&lt;length&gt;10&lt;/length&gt;&lt;/cylinder&gt;&lt;/geometry&gt;
     &lt;/visual&gt;
   &lt;/link&gt;
-&lt;/model&gt;</code></pre>
+&lt;/model&gt;</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>A pole 10 m tall, 10 m east of the world origin (ENU: x is east, y is north, z is up).</p>
 <h4 id="datchiki-i-most-v-ros-2" class="md-subheading">Sensors and the bridge to ROS 2</h4>
 <ul><li>Cameras, depth cameras, lidars (<code>gpu_lidar</code>) and IMUs are <code>sensor</code> elements in a model; they publish on the Gazebo bus (gz-transport), and <code>gz topic -l</code> lists them.</li><li><strong>ros_gz_bridge</strong> carries topics between Gazebo and ROS 2: <code>ros2 run ros_gz_bridge parameter_bridge /camera@sensor_msgs/msg/Image@gz.msgs.Image</code> is the topic name, the ROS 2 type, the Gazebo type; <code>@</code> means both directions, <code>[</code> from Gazebo to ROS, <code>]</code> from ROS to Gazebo.</li><li>A separate <code>GstCameraPlugin</code> from <code>ardupilot_gazebo</code> streams the camera video over GStreamer (H.264, UDP 5600), like a real camera on a companion; the stream is turned on with a message to the <code>.../enable_streaming</code> topic. An example world with a gimbal and camera is <code>gimbal.sdf</code>; the Iris gimbal in <code>iris_runway.sdf</code> (SITL with <code>gazebo-iris-gimbal.parm</code>) is controlled with channels RC6–RC8.</li><li>Realism: an ideal camera with no noise or blur is misleading; check vision algorithms with noise, lighting changes and motion blur (the noise parameters go in the sensor description).</li></ul>
@@ -134,7 +134,7 @@
 <p>Launch a world with a camera (<code>gimbal.sdf</code> or a model with a camera), find the image topic (<code>gz topic -l</code>), bring up the bridge to ROS 2 and check <code>ros2 topic hz</code> and <code>rqt_image_view</code> (or <code>ros2 run image_tools showimage</code>). Record the frame rate and resolution.</p>
 <h4 id="shag-4-stsenarnyy-test" class="md-subheading">Step 4. A scenario test</h4>
 <p>A pytest scenario against SITL (headless Gazebo: <code>gz sim -s -r world.sdf</code>):</p>
-<pre class="cli-block"><code>import time
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 22 · expand to read, or copy</summary><pre class="cli-block"><code>import time
 from pymavlink import mavutil
 
 def test_takeoff_hold_land():
@@ -155,7 +155,7 @@ def test_takeoff_hold_land():
             alts.append(p.relative_alt / 1000)
     assert max(alts) &gt; 9.0, f&quot;did not climb: {max(alts):.1f} m&quot;
     assert abs(alts[-1] - 10) &lt; 1.0, f&quot;not holding altitude: {alts[-1]:.1f} m&quot;
-    m.set_mode(&quot;LAND&quot;)</code></pre>
+    m.set_mode(&quot;LAND&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Add a second test: a geofence (<code>FENCE_ENABLE = 1</code>, 50 m radius) and a flight to a point outside it; the vehicle must take the fence action. Record how long each test takes to run.</p>
 <p>Self-check: the lab is done when Iris takes off in Gazebo to 10 m from MAVProxy and the RTF in hover is recorded, your world with the pole loads and the waypoint is moved so the route passes 3 m from the pole, the camera image is visible in ROS 2 and the frame rate from <code>ros2 topic hz</code> and the resolution are recorded, both scenario tests pass under pytest headless (takeoff–hold–land: climbs above 9 m and holds 10 ± 1 m; 50 m geofence: the vehicle takes the fence action) and the run time of each is recorded.</p>
 <p><strong>Reference answer for self-check.</strong> Correct result: the test answers pass/fail by itself, without anyone looking at a screen. Typical wrong results: (1) the vehicle &quot;hangs&quot; on the ground and SITL does not see Gazebo: <code>GZ_SIM_SYSTEM_PLUGIN_PATH</code> is not set, or SITL was not started with the <code>JSON</code> model; (2) the RTF is well below 1: cameras and lidars on a weak machine, or rendering in a window; run the server without a GUI; (3) the bridge is running but there is no image topic in ROS 2: wrong name or type; check against <code>gz topic -l</code>.</p>

@@ -90,7 +90,7 @@
       <div class="gc-prose module-body">
 <h2 id="teoriya">Теория</h2>
 <h4 id="chto-khranit" class="md-subheading">Что хранить</h4>
-<pre class="cli-block"><code>fleet/                     # repository root: CI runs every path below from here
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 15 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>fleet/                     # repository root: CI runs every path below from here
   fleet.yaml               # manifest: site, craft list, firmware versions, config paths
   schema/fleet.schema.json # JSON Schema for fleet.yaml
   viking2/
@@ -104,7 +104,7 @@
     check_configs.py       # проверки инвариантов
     sitl_fs_test.py        # автотест failsafe в SITL
   .yamllint
-  .github/workflows/config-ci.yml</code></pre>
+  .github/workflows/config-ci.yml</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Правила: один коммит — одно изменение с причиной («D roll 38→42: bounce-back 18%→9%, лог 2026-11-08-03»); без причины — не коммит. Бинарные логи — не в репозиторий (Git LFS или релизы).</p>
 <p>Манифест <code>fleet.yaml</code> — единственное место, где записано, какой аппарат на какой прошивке летает и какой файл — его конфиг. Скрипт проверки берёт оттуда версию прошивки и высоту препятствий площадки, а не угадывает их; поэтому манифест сам проверяется схемой, и опечатка в нём ломает CI раньше, чем дойдёт до проверки конфигов.</p>
 <h4 id="snyat-konfig-avtomaticheski" class="md-subheading">Снять конфиг автоматически</h4>
@@ -146,7 +146,7 @@
 <p>Главный путь — локальный прогон тех же команд, что в workflow, на настоящих файлах: <code>viking2/betaflight/diff-all.txt</code> — <code>diff all</code> из SITL Betaflight 4.5.3 (лабораторная модуля про автоматизацию CLI: <code>failsafe_delay = 10</code>, <code>failsafe_procedure = GPS-RESCUE</code>, <code>d_roll = 30</code>, <code>d_min_roll = 20</code>, <code>feature -GPS</code>); <code>hex1/ardupilot/params.param</code> — 1015 параметров ArduCopter 4.7.2 из лога SITL (лабораторная модуля «Python для анализа полётных данных», там <code>FS_THR_ENABLE = 0</code> ради RC override). Окружение: Python 3.13, <code>pip install yamllint==1.38.0 check-jsonschema==0.39.0</code> (PyYAML 6.0.4 приходит зависимостью).</p>
 <h4 id="shag-1-repozitoriy" class="md-subheading">Шаг 1. Репозиторий</h4>
 <p>Структура выше; первый коммит — текущие конфиги с README (железо, версии). <code>.gitattributes</code> для LFS на <code>.bin/.BFL</code>. Манифест, схема и настройки линтера:</p>
-<pre class="cli-block"><code># --- fleet.yaml ---
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 55 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code># --- fleet.yaml ---
 # Fleet manifest: one entry per aircraft; CI validates it against schema/fleet.schema.json
 site:
   name: field-north
@@ -200,12 +200,12 @@ rules:
   line-length: {max: 120}
   truthy: {allowed-values: [&quot;true&quot;, &quot;false&quot;], check-keys: false}
   comments: {min-spaces-from-content: 1}
-  document-start: disable</code></pre>
+  document-start: disable</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="shag-2-eksport-skriptom" class="md-subheading">Шаг 2. Экспорт скриптом</h4>
 <p><code>export_bf.py</code> или <code>param save</code> по команде; коммит «snapshot before tuning». Для лабораторной экспорт уже сделан: файлы выше взяты из двух SITL-прогонов без правки руками (у <code>.param</code> удалены только строки <code>SIM_*</code>).</p>
 <h4 id="shag-3-invarianty-ci" class="md-subheading">Шаг 3. Инварианты + CI</h4>
 <p><code>check_configs.py</code> с 5+ правилами; <code>.github/workflows/config-ci.yml</code>: те же четыре проверки, что ты гоняешь локально. Сломать правило нарочно → CI красный → починить.</p>
-<pre class="cli-block"><code>&quot;&quot;&quot;Check every config listed in fleet.yaml against invariants. Exit 1 on any ERROR.
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 87 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>&quot;&quot;&quot;Check every config listed in fleet.yaml against invariants. Exit 1 on any ERROR.
 Betaflight: `diff all` text (4.5.x / 2025.12.x). ArduPilot: .param (&quot;NAME,VALUE&quot; or &quot;NAME VALUE&quot;).
 &quot;&quot;&quot;
 import os, re, sys
@@ -291,8 +291,8 @@ if __name__ == &quot;__main__&quot;:
         for e in errs:
             print(&quot;   ERROR&quot;, e)
         bad += len(errs)
-    sys.exit(1 if bad else 0)</code></pre>
-<pre class="cli-block"><code># .github/workflows/config-ci.yml
+    sys.exit(1 if bad else 0)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">YAML · строк: 26 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code># .github/workflows/config-ci.yml
 name: config-ci
 on:
   pull_request:
@@ -317,11 +317,11 @@ jobs:
       - name: Workflow schema
         run: check-jsonschema --builtin-schema vendor.github-workflows .github/workflows/*.yml
       - name: Config invariants
-        run: python3 tools/check_configs.py fleet.yaml</code></pre>
+        run: python3 tools/check_configs.py fleet.yaml</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Правила, чьи параметры переименованы между версиями (<code>RTL_ALT</code> → <code>RTL_ALT_M</code> в 4.7), держи с обоими именами, или проверяй версию прошивки из README аппарата. Для Betaflight — тот же подход по строкам <code>set name = value</code> из <code>diff all</code>.</p>
 <h4 id="shag-4-prognat-ci-lokalno-pyat-sluchaev" class="md-subheading">Шаг 4. Прогнать CI локально: пять случаев</h4>
 <p>Скрипт ниже выполняет цепочку проверок из workflow (через <code>&amp;&amp;</code>, как в job) пять раз: (A) снимок как выгружен; (B) починка — RC- и батарейный failsafe, геозона, RTL 30 м, notch, failsafe Betaflight <code>DROP</code>; (C) mutation test — <code>FS_THR_ENABLE</code> обратно в 0; (D) в манифесте прошивку viking2 подняли до 2025.12.5, а <code>diff all</code> оставили от 4.5.3; (E) опечатка в манифесте. Запуск: <code>bash run_ci_lab.sh &lt;копия fleet/&gt;</code> — копия, потому что скрипт правит файлы через <code>sed</code>.</p>
-<pre class="cli-block"><code>#!/bin/bash
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Bash · строк: 20 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>#!/bin/bash
 # Local run of the config-ci job, step by step (same commands as .github/workflows/config-ci.yml).
 cd &quot;$1&quot; || exit 2
 ci() { yamllint --strict . &amp;&amp; check-jsonschema --schemafile schema/fleet.schema.json fleet.yaml \
@@ -340,8 +340,8 @@ sed -i &#x27;s/^FS_THR_ENABLE,0$/FS_THR_ENABLE,1/&#x27; $p
 echo &quot;== D. firmware bumped in fleet.yaml, diff left from 4.5.3&quot;
 sed -i &#x27;s/firmware: &quot;4.5.3&quot;/firmware: &quot;2025.12.5&quot;/&#x27; fleet.yaml; ci
 echo &quot;== E. typo in the manifest: stack: inav, firmware: 4.7&quot;
-sed -i -e &#x27;s/stack: ardupilot/stack: inav/&#x27; -e &#x27;s/firmware: &quot;4.7.2&quot;/firmware: &quot;4.7&quot;/&#x27; fleet.yaml; ci</code></pre>
-<pre class="cli-block"><code>== A. snapshot as exported
+sed -i -e &#x27;s/stack: ardupilot/stack: inav/&#x27; -e &#x27;s/firmware: &quot;4.7.2&quot;/firmware: &quot;4.7&quot;/&#x27; fleet.yaml; ci</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 38 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>== A. snapshot as exported
 ok -- validation done
 ok -- validation done
 viking2  betaflight 4.5.3     1 ERROR(S)
@@ -378,11 +378,11 @@ CI exit code: 1
 Schema validation errors were encountered.
   fleet.yaml::$.craft[1].stack: &#x27;inav&#x27; is not one of [&#x27;betaflight&#x27;, &#x27;ardupilot&#x27;]
   fleet.yaml::$.craft[1].firmware: &#x27;4.7&#x27; does not match &#x27;^[0-9]+\\.[0-9]+\\.[0-9]+$&#x27;
-CI exit code: 1</code></pre>
+CI exit code: 1</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Что доказывает вывод. В случае A пойманы все шесть нарушений, которые есть в файлах: пять у <code>hex1</code> и тихое исправление failsafe у <code>viking2</code>; exit code 1 — PR с таким снимком не сольётся. B — зелёный, и это единственный зелёный: значит, правила не «всегда красные». C — ровно одна ошибка на ровно одну мутацию. D — проверка версии сработала раньше правил: файл 4.5.3 под прошивку 2025.12.5 даёт и несовпадение версии, и устаревшее имя <code>d_min_roll</code>. E — схема остановила job до проверки конфигов, с указанием пути <code>$.craft[1].stack</code>.</p>
 <h4 id="shag-5-sitl-test-failsafe-na-konfige-parka" class="md-subheading">Шаг 5. SITL-тест failsafe на конфиге парка</h4>
 <p><code>sitl_fs_test.py</code> — тест, который не трогает <code>FS_THR_ENABLE</code>, а грузит <code>.param</code> аппарата через <code>--defaults</code>. Запуск на исправленном конфиге и на мутанте:</p>
-<pre class="cli-block"><code>&quot;&quot;&quot;RC-failsafe test of the FLEET config in ArduCopter SITL: loads copter.parm + the aircraft&#x27;s .param,
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 57 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>&quot;&quot;&quot;RC-failsafe test of the FLEET config in ArduCopter SITL: loads copter.parm + the aircraft&#x27;s .param,
 never sets FS_THR_ENABLE itself. Exit 0 = RTL/LAND within 5 s of SIM_RC_FAIL=1, else 1.
 Usage: python3 -I sitl_fs_test.py &lt;arducopter&gt; &lt;copter.parm&gt; &lt;aircraft.param&gt; &lt;workdir&gt;
 &quot;&quot;&quot;
@@ -438,7 +438,7 @@ sys.exit(code)
 # PASS: mode RTL 1.0 s after RC loss          exit=0, 60 s
 # python3 -I sitl_fs_test.py arducopter copter.parm mut.param fs_mut                     (FS_THR_ENABLE,0)
 # FS_THR_ENABLE in SITL = 0.0
-# FAIL: mode still GUIDED 5 s after RC loss   exit=1, 64 s</code></pre>
+# FAIL: mode still GUIDED 5 s after RC loss   exit=1, 64 s</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Сравнить с учебной заготовкой из репозитория курса: [examples/sitl-pymavlink](https://github.com/irreligious86/UAV-Education/tree/main/examples/sitl-pymavlink) (<code>test_failsafe.py</code> + <code>ci.yml</code>). Заготовка сама ставит <code>FS_THR_ENABLE = 1</code> и закреплена на <code>actions/checkout@v4</code> по тегу — для парка возьми подход из <code>sitl_fs_test.py</code> и SHA из таблицы теории. Один PR с изменением параметра, описанием, CI и мержем.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Переход на реальное железо</h4>
 <p>CI проверяет файлы, а не аппарат, поэтому последний шаг — сверить, что на аппарате то же, что в git. Пропеллеры сняты. Betaflight: после заливки конфига снять <code>diff all</code> той же командой, что и для репозитория, и сравнить с файлом из тега по ключам (<code>parse_diff</code> из модуля про автоматизацию CLI) — разница должна быть пустой; если прошивка что-то исправила при <code>save</code>, разница это покажет. ArduPilot: <code>param fetch</code> + <code>param save</code> и <code>diff</code> с файлом из тега; затем этапы проверки failsafe из <a class="lesson-ref" href="f-safety.html" data-lesson-ref="f-safety"><code>f-safety</code></a> («Проверка failsafe: четыре этапа») как в <a class="lesson-ref" href="ap-safety-fs.html" data-lesson-ref="ap-safety-fs"><code>ap-safety-fs</code></a>: на столе, пропы сняты, арм в STABILIZE с газом в ноль, пульт выключить → дизарм примерно через 1 с; затем на 5 м, никого ближе 15 м (для 7″ и крупнее — 30 м), с наблюдателем, сначала RTL с тумблера (<code>RCx_OPTION = 4</code>), и только потом выключение пульта; ожидаемый режим — RTL или LAND за время <code>RC_FS_TIMEOUT</code>. Прерывание: если за 2 × <code>RC_FS_TIMEOUT</code> (2 с) режим не сменился на RTL или LAND — включить пульт, сменить режим и садиться вручную. Для аппарата на Betaflight (failsafe DROP) проверка заканчивается на столе: DROP в полёте никогда не проверяют. Прервать: любое отличие файла на аппарате от тега — не летать, пока не объяснено. Критерии на железе: разница «аппарат − тег» пустая для обоих стеков; тег релиза указывает на коммит с зелёным CI; полевой failsafe-тест даёт тот режим, который проверял SITL.</p>

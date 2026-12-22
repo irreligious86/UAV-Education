@@ -155,7 +155,7 @@
 <p>Fill in three tables: Inputs (4 lines: source, weight, expo, trim), Mixes (8 lines: channel, source, weight, offset) and Outputs (8 lines: Min, Max, Subtrim, center, reverse). Channel assignment: CH1–CH4 AETR, CH5 arm (<code>SA</code>), CH6 ACRO / ANGLE / HORIZON mode (<code>SB</code>), CH7 PREARM (<code>SD</code>), CH8 BEEPER (<code>SC</code>). Expected result: Inputs are 100 / 0 / <code>OFF</code> everywhere, Mixes have weight 100 and offset 0 everywhere, Outputs are at the defaults. If something came out differently, write down why.</p>
 <h4 id="shag-2-znacheniya-kanalov" class="md-subheading">Step 2. Channel values</h4>
 <p>Compute by hand with the formulas from the theory (<code>us = 1500 + 5.12·p</code>, <code>crsf = 992 + trunc(10.24·p·4/5)</code>, <code>BF = 0.62477·crsf + 881</code>) the values for the positions in the table below, then compare. The table was produced by a script that reproduces the integer arithmetic of <code>mixer.cpp</code> and <code>crossfire.cpp</code> (run while preparing the module; a hand calculation may differ by 1 unit):</p>
-<pre class="cli-block"><code>channel and position                       %   int.    us  CRSF   BF, us
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 14 · expand to read, or copy</summary><pre class="cli-block"><code>channel and position                       %   int.    us  CRSF   BF, us
 CH1 Ail  stick +50 %, expo 0            50.0    512  1756  1401   1756.3
 CH1 Ail  stick +50 %, expo 40           35.1    359  1679  1279   1680.1
 CH2 Ele  stick -100 %                 -100.0  -1024   988   173    989.1
@@ -168,7 +168,7 @@ CH5 SA up, weight 50 + offset 50         0.0      0  1500   992   1500.8
 CH6 SB middle                            0.0      0  1500   992   1500.8
 CH8 SC up, weight 80                   -80.0   -819  1091   337   1091.5
 CH8 SC down, weight 80                  80.0    819  1909  1647   1910.0
-expo 40: 25 % -&gt; 15.6 | 50 % -&gt; 35.1 | 75 % -&gt; 61.9 | 100 % -&gt; 100.0</code></pre>
+expo 40: 25 % -&gt; 15.6 | 50 % -&gt; 35.1 | 75 % -&gt; 61.9 | 100 % -&gt; 100.0</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Answer three questions in writing. (a) By how many degrees per second does the roll command change at 50 % stick if Betaflight has linear rates with a 670 deg/s maximum and someone set expo 40 in the radio? Answer: 335 → 235 deg/s, and the configurator does not show it. (b) What is dangerous about the &quot;weight 50 + offset 50&quot; line on CH5? Answer: &quot;off&quot; = 992, and ELRS treats anything strictly above 992 as armed, a margin of zero units. (c) Do 1091 and 1909 µs (weight 80 on CH8) fall into the mode ranges 900–1300 and 1700–2100? Yes, with a margin of 209 µs to the inner bounds 1300 and 1700 and 191 µs to the outer bounds 900 and 2100: weight 80 is acceptable for a switch, but it gains nothing.</p>
 <h4 id="shag-3-tri-logicheskikh-pereklyuchatelya" class="md-subheading">Step 3. Three logical switches</h4>
 <p>Design the alarms and write them as a table: function, V1, V2, AND switch, Delay, and the related Special function. A sample with the threshold calculation:</p>
