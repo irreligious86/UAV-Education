@@ -47,7 +47,9 @@
     pop.setAttribute("role", "dialog");
     pop.setAttribute("aria-label", T("Подсказка об уроке"));
     pop.appendChild(el("p", "gc-muted lesson-pop__meta", T("Загружаю…")));
-    a.insertAdjacentElement("afterend", pop);   // in the Tab order right after the link
+    // in the Tab order right after the link, but outside a checklist <label>: a click on the card's text inside
+    // the label would tick the box
+    (a.closest("label") || a).insertAdjacentElement("afterend", pop);
     pop.addEventListener("focusout", function (e) { if (pop && !pop.contains(e.relatedTarget) && e.relatedTarget !== owner) close(false); });
     a.setAttribute("aria-expanded", "true");
     a.setAttribute("aria-controls", "lesson-pop");
