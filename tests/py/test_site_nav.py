@@ -63,3 +63,17 @@ def test_firmware_filter_is_on_every_page_with_lesson_lists():
         home = (ROOT / tree / "index.html").read_text(encoding="utf-8")
         for fw in ("betaflight", "inav", "ardupilot", "px4"):
             assert re.search(rf'class="track-module[^"]*" data-module-id="[^"]+" data-section="{fw}"', home), f"{tree}: no {fw} lessons marked"
+
+
+def test_firmware_blocks_render_and_split():
+    """{{fw:…}} … {{/fw}} in a shared lesson becomes <div class="fw-block" data-fw="…">, also around code fences."""
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from content_pipeline import split_fw_blocks
+    parts = split_fw_blocks("intro\n\n{{fw:px4}}\n\n### PX4\n\n```\n{{/fw}}\n```\n\ntext\n\n{{/fw}}\n\noutro")
+    assert [fw for fw, _ in parts] == [None, "px4", None]
+    assert "{{/fw}}" in parts[1][1], "a marker inside a code fence is text, not the end of the block"
+    for tree in TREES:
+        html = (ROOT / tree / "m" / "tx-lua-firmware.html").read_text(encoding="utf-8")
+        assert re.findall(r'<div class="fw-block" data-fw="([a-z0-9]+)">', html) == ["betaflight", "inav", "ardupilot", "px4"], tree
+        assert "{{fw:" not in html and "{{/fw}}" not in html

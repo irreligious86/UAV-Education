@@ -62,6 +62,8 @@ EKF3 has three source sets (`EK3_SRC1_*`, `SRC2`, `SRC3`), switched by an RC swi
 
 `EK3_SRC_OPTIONS = 1` is FuseAllVelocities (fuse the velocities from all configured sources at once; the default is 0 in 4.7, it was 1 in 4.6). Without GPS and without flow you only have Stabilize/AltHold; Loiter and Auto are unavailable (the pre-arm check "PreArm: Need Position Estimate").
 
+{{fw:inav}}
+
 ### INAV
 Optical flow (`opflow_hardware`, scale `opflow_scale`) and the rangefinder (`rangefinder_hardware`) feed the INAV position estimator through the weights `inav_w_xy_flow_p` / `inav_w_xy_flow_v` (the weight of flow in position and in velocity); for indoor flow-based flying the setting description recommends `inav_allow_dead_reckoning = ON` ("May also be useful for indoors OPFLOW navigation"). Position hold without GPS is the POSHOLD mode with flow and a rangefinder set up, over a textured surface.
 
@@ -72,6 +74,8 @@ Height above the surface in INAV 9.1.0 is the **SURFACE** mode (id 33), not a so
 {{diagram:inav-surface-limits|Full throttle in SURFACE must give a height below inav_max_surface_altitude: with 250 above the 200 limit, the top 20% of the throttle travel takes the vehicle where the rangefinder is no longer used.}}
 
 A "flow + lidar" board over MSP: one UART with the MSP function, `rangefinder_hardware = MSP` and `opflow_hardware = MSP`, then calibrate `opflow_scale` on the Calibration tab. How to check it, the OSD warnings "(SURFACE)" / "(!SURFACE UNRELIABLE!)" and the message format are covered in `inav-sensors-extra`.
+
+{{/fw}}
 
 ### Place in the system
 

@@ -20,7 +20,7 @@ related:
 next:
   - per-mapping
 source: i18n/en/content/companion/payload-gimbal.md
-source_hash: 2c1b7948cce5
+source_hash: 9a048fc1b2b1
 ---
 
 ## summary
@@ -39,6 +39,8 @@ source_hash: 2c1b7948cce5
 - **Клиенты** — GCS, companion, миссия, пульт — шлют команды менеджеру: `MAV_CMD_DO_GIMBAL_MANAGER_PITCHYAW` или поток `GIMBAL_MANAGER_SET_PITCHYAW` (ArduPilot; PX4 потоком принимает только `GIMBAL_MANAGER_SET_ATTITUDE`), а захват управления — `MAV_CMD_DO_GIMBAL_MANAGER_CONFIGURE`.
 
 Флаги углов важны: рысканье можно задать «относительно аппарата» (follow) или «относительно севера» (lock). Для облёта объекта нужен lock или ROI, иначе камера уйдёт вместе с разворотом аппарата.
+
+{{fw:ardupilot}}
 
 ### ArduPilot: `MNT1_*`
 | Что | Параметр | Комментарий |
@@ -65,6 +67,10 @@ source_hash: 2c1b7948cce5
 
 Подвес по MAVLink должен появиться как отдельный компонент (`MAV_COMP_ID_GIMBAL`, 154) — видно в инспекторе MAVLink наземки. Нет компонента — нет и управления.
 
+{{/fw}}
+
+{{fw:px4}}
+
 ### PX4: `MNT_*`
 Порядок для PX4 1.18 (сверено с v1.18.0; полный разбор с арифметикой «угол → мкс» и отличиями от 1.17 — `px4-camera-gimbal`):
 
@@ -75,6 +81,8 @@ source_hash: 2c1b7948cce5
 5. **Проверка.** `gimbal status` — модуль жив; `gimbal test pitch -45` — подвес наклоняется вниз на 45° (руки и кабели из зоны хода; для выхода AUX в 1.18 — при `MNT_DO_STAB` ≠ 0, иначе угол из `gimbal test` на выход не проходит). Не наклоняется до надира — `MNT_MIN_PITCH` выше −90 (умолчание −45; до 1.18 то же давал `MNT_RANGE_PITCH` = 90). Ручка в режиме скорости ползёт еле-еле — в 1.18 виноват фильтр `MNT_TAU` (0.3 с), для ручки ставят 0.
 
 {{diagram:gimbal-control-paths|В ArduPilot подвес слушает пульт сразу после загрузки (MNT1_DEFLT_MODE = 3), в PX4 по умолчанию модуль gimbal даже не запущен (MNT_MODE_IN = −1), а MAVLink-подвес без GIMBAL_DEVICE_INFORMATION получает уставки без адреса.}}
+
+{{/fw}}
 
 ### Камера: захват по команде и по дистанции
 - ArduPilot: `CAM1_TYPE` — как спускать затвор: 1 серво, 2 реле, 4 через драйвер подвеса (Siyi, Topotek, Viewpro, Xacti — камера внутри «умного» подвеса), 5 MAVLink (`DO_DIGICAM_CONTROL`), 6 MAVLink Camera v2, 7 скрипт, 8 RunCam; подробно — `ap-payload`. `CAM1_TRIGG_DIST` или команда миссии `DO_SET_CAM_TRIGG_DIST` — снимок каждые N метров. Каждый снимок пишется в лог (`CAM`) с координатами — это основа геопривязки в картографии.

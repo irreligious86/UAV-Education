@@ -354,6 +354,8 @@ body.ready-only .track-module--planned, body.ready-only .gc-card[data-state="pen
   border-radius: var(--gc-radius-md); cursor: pointer; }
 .fw-others::before { content: "▸ "; }
 .fw-others[aria-expanded="true"]::before { content: "▾ "; }
+.fw-track-folded .track__stats, .fw-track-folded .gc-progress { display: none; }
+.fw-others[aria-expanded="true"] + .fw-block { border-left: 2px dashed var(--gc-line); padding-left: var(--gc-space-3); }
 
 /* capstone rubric */
 .rubric { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }

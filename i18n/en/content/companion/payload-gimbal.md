@@ -38,6 +38,8 @@ The old protocol (`MOUNT_CONTROL`, `DO_MOUNT_CONTROL`) sent commands straight to
 
 The angle flags matter: yaw can be set "relative to the vehicle" (follow) or "relative to north" (lock). Orbiting an object needs lock or an ROI, otherwise the camera turns along with the vehicle.
 
+{{fw:ardupilot}}
+
 ### ArduPilot: `MNT1_*`
 | What | Parameter | Comment |
 |---|---|---|
@@ -63,6 +65,10 @@ Check: after a reboot there is no `PreArm: Mount: …`, and the stick of the cha
 
 A MAVLink gimbal must show up as a separate component (`MAV_COMP_ID_GIMBAL`, 154), visible in the GCS MAVLink inspector. No component, no control.
 
+{{/fw}}
+
+{{fw:px4}}
+
 ### PX4: `MNT_*`
 The order for PX4 1.18 (checked against v1.18.0; the full walkthrough with the "angle → µs" arithmetic and the differences from 1.17 is in `px4-camera-gimbal`):
 
@@ -73,6 +79,8 @@ The order for PX4 1.18 (checked against v1.18.0; the full walkthrough with the "
 5. **Check.** `gimbal status`: the module is alive; `gimbal test pitch -45`: the gimbal tilts down by 45° (keep hands and cables out of the range of motion; for the AUX output in 1.18 only with `MNT_DO_STAB` ≠ 0, otherwise the angle from `gimbal test` does not reach the output). It does not tilt down to nadir: `MNT_MIN_PITCH` is above −90 (default −45; before 1.18 the same came from `MNT_RANGE_PITCH` = 90). The stick in rate mode creeps barely at all: in 1.18 the culprit is the `MNT_TAU` filter (0.3 s); for stick control set it to 0.
 
 {{diagram:gimbal-control-paths|In ArduPilot the gimbal listens to the transmitter right after boot (MNT1_DEFLT_MODE = 3), in PX4 the gimbal module is not even started by default (MNT_MODE_IN = −1), and a MAVLink gimbal without GIMBAL_DEVICE_INFORMATION gets setpoints with no address.}}
+
+{{/fw}}
 
 ### Camera: capture on command and by distance
 - ArduPilot: `CAM1_TYPE` is how the shutter is triggered: 1 Servo, 2 Relay, 4 through the mount driver (Siyi, Topotek, Viewpro, Xacti: the camera inside a "smart" gimbal), 5 MAVLink (`DO_DIGICAM_CONTROL`), 6 MAVLink Camera v2, 7 Scripting, 8 RunCam; details in `ap-payload`. `CAM1_TRIGG_DIST` or the mission command `DO_SET_CAM_TRIGG_DIST`: a shot every N meters. Every shot is logged (`CAM`) with its coordinates, which is the basis of georeferencing in mapping.

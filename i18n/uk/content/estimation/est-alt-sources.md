@@ -19,7 +19,7 @@ related:
 next:
   - nav-resilience
 source: i18n/en/content/estimation/est-alt-sources.md
-source_hash: 6ba34dfe02b7
+source_hash: 7552bef3ff61
 ---
 
 ## summary
@@ -64,6 +64,8 @@ EKF3 має три набори джерел (`EK3_SRC1_*`, `SRC2`, `SRC3`), я�
 
 `EK3_SRC_OPTIONS = 1` — fuse all velocities (використовувати швидкості з усіх налаштованих джерел одночасно; у 4.7 типово 0, у 4.6 було 1). Політ без GPS і без потоку — лише Stabilize/AltHold; Loiter/Auto недоступні (preflight check «PreArm: Need Position Estimate»).
 
+{{fw:inav}}
+
 ### INAV
 Оптичний потік (`opflow_hardware`, масштаб `opflow_scale`) і далекомір (`rangefinder_hardware`) входять в оцінювач позиції INAV через ваги `inav_w_xy_flow_p` / `inav_w_xy_flow_v` (вага потоку в позиції та швидкості); для польотів у приміщенні за потоком документація рекомендує `inav_allow_dead_reckoning = ON` («може бути корисно для навігації в приміщенні за OPFLOW»). Утримання позиції без GPS — режим POSHOLD з налаштованим потоком і далекоміром над текстурною поверхнею.
 
@@ -74,6 +76,8 @@ EKF3 має три набори джерел (`EK3_SRC1_*`, `SRC2`, `SRC3`), я�
 {{diagram:inav-surface-limits|Повний газ у SURFACE має давати висоту, нижчу за inav_max_surface_altitude: при 250 над межею 200 верхні 20 % ходу газу відводять туди, де далекомір уже не враховується.}}
 
 Плата «потік + лідар» по MSP: один UART з функцією MSP, `rangefinder_hardware = MSP` і `opflow_hardware = MSP`, потім калібрування `opflow_scale` на вкладці Calibration. Перевірка, попередження OSD «(SURFACE)» / «(!SURFACE UNRELIABLE!)» і формат повідомлень — у `inav-sensors-extra`.
+
+{{/fw}}
 
 ### Місце в системі
 

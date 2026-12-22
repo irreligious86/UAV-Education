@@ -41,8 +41,12 @@ This works and is flight-proven, so start with it. You need your own navigation 
 
 {{lesson:per-depth-avoid|Which depth sensor sees what, how a depth map becomes 72 `OBSTACLE_DISTANCE` sectors, and how to check stopping in front of a wall in SITL.}}
 
+{{fw:px4}}
+
 ### PX4 1.17: what exists and what is gone
 Collision prevention works **only in Position mode**, as the description of every one of its parameters says (`collisionprevention_params.c:50–86`). `CP_DIST` defaults to −1, that is, disabled; `CP_DELAY` = 0.4 s is the combined sensor and controller delay, which enters the braking distance calculation; `CP_GUIDE_ANG` = 30° is how far it may turn the setpoint toward a free sector; `CP_GO_NO_DATA = 0` forbids moving where the sensor does not see. In Mission and Offboard PX4 does not avoid obstacles. The PX4-Avoidance external planner interface with the `COM_OBS_AVOID` parameter existed in 1.15.4 (`commander_params.c:707`) and is already absent from the 1.16.2 and 1.17.0 trees (a conclusion from the code). So for PX4, avoidance in automatic flight is always your own node on the companion computer publishing `TrajectorySetpoint`.
+
+{{/fw}}
 
 ### Map representations
 - **Occupancy grid**, 2D: a cell holds the probability of being occupied (in ROS `nav_msgs/OccupancyGrid`: 0–100, −1 means unknown). It is updated along rangefinder/lidar beams: free along the beam, occupied at its end (log-odds, to accumulate evidence).
