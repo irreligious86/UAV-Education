@@ -253,23 +253,8 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     });
   }
 
-  var READY_KEY = "uav-student:ready-only";
-  function initReadyFilter() {
-    var boxes = document.querySelectorAll("[data-ready-only]");
-    var on = false;
-    try { on = localStorage.getItem(READY_KEY) === "1"; } catch (e) { /* storage unavailable */ }
-    document.body.classList.toggle("ready-only", on);
-    boxes.forEach(function (box) {
-      box.checked = on;
-      box.addEventListener("change", function () {
-        document.body.classList.toggle("ready-only", box.checked);
-        try { localStorage.setItem(READY_KEY, box.checked ? "1" : "0"); } catch (e) { /* storage unavailable */ }
-      });
-    });
-  }
 
   function init() {
-    initReadyFilter();
     initSettings();
     applyPathContext();
     if (!window.UAVProgress || !window.UAVGrading) return;

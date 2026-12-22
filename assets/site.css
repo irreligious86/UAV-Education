@@ -342,10 +342,6 @@
 .path-pos li.is-active { color: var(--gc-text, inherit); font-weight: 600; }
 .pager[hidden] { display: none; }
 
-/* ready-only filter */
-.ready-filter { margin-top: var(--gc-space-3); font-size: 14px; }
-.ready-filter input { margin-right: 6px; }
-body.ready-only .track-module--planned, body.ready-only .gc-card[data-state="pending"] { display: none; }
 
 /* "my firmware path" filter (assets/fw-filter.js): other firmwares' lessons fold into one grey bar per list */
 [data-fw-folded][hidden] { display: none !important; }
@@ -1351,6 +1347,8 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
   --gc-radius-lg: 22px;
 }
 :root[data-theme|="soft"] .gc-root { --uav-tick: 0px; --uav-glow: transparent; font-family: var(--gc-font-sans); }
+:root[data-theme|="soft"] .gc-card::before, :root[data-theme|="soft"] a.gc-card::after,
+:root[data-theme|="soft"] .home-hero::before, :root[data-theme|="soft"] .home-hero::after { content: none; }   /* the console corner marks: a zero-size mark still drew its 2px border as a dot */
 
 /* shape: rounded, borderless cards with a soft shadow; pills for chips and buttons */
 :root[data-theme|="soft"] :is(.gc-card, .gc-panel, .gc-callout, .uav-quiz, .uav-tasks__task, .diagram, .widget, .lesson-hero, .acc-subnav) {

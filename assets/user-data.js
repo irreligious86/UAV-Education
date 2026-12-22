@@ -13,7 +13,7 @@
  *     server yet, del = deleted here, the server row still to delete, err = why the server refused this row.
  *     anchor = a heading id from the build (assets/history.js headings()), "" = the whole lesson; old positional
  *     "sec-N" anchors are moved on the lesson page (migrateRows).
- *   uav-student:settings, uav-student:ready-only   (assets/account-page.js, assets/app.js)
+ *   uav-student:settings   (assets/account-page.js, assets/app.js)
  *   uav-student:settings-owner  user id whose settings these are ('' or absent = a guest's)
  *   uav-student:history:v1    (assets/history.js)
  *   uav-student:userdata-sync {settings: {dirty, srv, at}, history: {dirty}}
@@ -33,7 +33,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   "use strict";
 
   var NOTES = "uav-student:notes:v1", MARKS = "uav-student:bookmarks:v1", META = "uav-student:userdata-sync";
-  var SETTINGS = "uav-student:settings", READY = "uav-student:ready-only", HISTORY = "uav-student:history:v1";
+  var SETTINGS = "uav-student:settings", HISTORY = "uav-student:history:v1";
   var SETTINGS_OWNER = "uav-student:settings-owner";
   var NOTE_MAX = 8000, NOTE_ROWS = 2000, MARK_ROWS = 1000, LABEL_MAX = 160, HISTORY_MAX = 30;
   var MODULE_RE = /^[a-z0-9-]{1,64}$/, ANCHOR_RE = /^[A-Za-z0-9_-]{0,80}$/;   // the server's checks (0007)
@@ -261,7 +261,6 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
 
   function readSettings() {
     var s = cleanSettings(get(SETTINGS, {}));
-    try { var r = localStorage.getItem(READY); if (r != null) s.readyOnly = r === "1"; } catch (e) { /* storage off */ }
     return s;
   }
   function applySettings(s) {
@@ -269,10 +268,6 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     if (!isRow(cur)) cur = {};
     ["resumeOnOpen", "notesPanel", "firmwarePath", "theme", "lessonTips"].forEach(function (k) { if (k in s) cur[k] = s[k]; else delete cur[k]; });
     put(SETTINGS, cur);
-    var ready = !!s.readyOnly;
-    try { localStorage.setItem(READY, ready ? "1" : "0"); } catch (e) { /* storage off */ }
-    document.body.classList.toggle("ready-only", ready);
-    document.querySelectorAll("[data-ready-only]").forEach(function (b) { b.checked = ready; });
     document.querySelectorAll("[data-setting]").forEach(function (el) {
       var k = el.getAttribute("data-setting");
       if (el.type === "checkbox") el.checked = !!s[k]; else el.value = s[k] != null ? s[k] : "";
@@ -401,10 +396,10 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   }
 
   // ------------------------------------------------------------------ hooks into the rest of the site
-  // settings controls (account page, ready-only filter anywhere): mark dirty, push; a guest's change makes them a guest's
+  // settings controls (header settings panel): mark dirty, push; a guest's change makes them a guest's
   document.addEventListener("change", function (e) {
     var t = e.target;
-    if (!t || !t.matches || !t.matches("[data-setting], [data-ready-only], [data-lesson-tips]")) return;
+    if (!t || !t.matches || !t.matches("[data-setting], [data-lesson-tips]")) return;
     setMeta("settings", { dirty: true, at: Date.now() });
     put(SETTINGS_OWNER, me() || "");
     // the page has already changed (theme, filter); the account is told at once, not after the 1.5 s batch

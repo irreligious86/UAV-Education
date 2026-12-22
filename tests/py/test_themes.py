@@ -65,3 +65,12 @@ def test_filled_info_chips_keep_readable_text_in_every_theme():
             bg = cc.rgb(t[surf])
             chip = tuple(ink[i] * .06 + bg[i] * .94 for i in range(3))
             assert ratio(text, chip) >= 4.5, (name, surf, round(ratio(text, chip), 2))
+
+
+def test_soft_themes_draw_no_corner_marks():
+    """The console corner marks (site.css "shapes") shrink to zero in the soft themes, but their 2px border still
+    showed as a dot on the rounded corners (Alex, 22 Dec): the soft themes remove them."""
+    css = (ROOT / "assets/site.css").read_text(encoding="utf-8")
+    for sel in (".gc-card::before", "a.gc-card::after", ".home-hero::before", ".home-hero::after"):
+        assert f':root[data-theme|="soft"] {sel}' in css, sel
+    assert 'content: none; }   /* the console corner marks' in css
