@@ -771,6 +771,10 @@ a.gc-card:hover strong { color: color-mix(in srgb, var(--glow) 70%, var(--gc-ink
   --gc-signal-cyan: #ff8070;
   --gc-signal-amber: #ff8a7a;
   --gc-signal-red: #ff2d1f;
+  --gc-success: #ff8070;
+  --gc-danger: #ff2d1f;
+  --gc-border: #4d1010;
+  --gc-surface-2: #100202;
   --uav-sec-foundation: #ff5a4a; --uav-sec-betaflight: #ff5a4a; --uav-sec-inav: #ff5a4a; --uav-sec-ardupilot: #ff5a4a;
   --uav-sec-px4: #ff5a4a; --uav-sec-companion: #ff5a4a; --uav-sec-link: #ff5a4a; --uav-sec-tools: #ff5a4a;
   --uav-sec-electronics: #ff5a4a; --uav-sec-estimation: #ff5a4a; --uav-sec-math: #ff5a4a; --uav-sec-ros2: #ff5a4a;
@@ -779,6 +783,9 @@ a.gc-card:hover strong { color: color-mix(in srgb, var(--glow) 70%, var(--gc-ink
 :root[data-theme="night-ops"] .gc-root a { text-decoration-thickness: 2px; }   /* links differ from text by weight */
 :root[data-theme="night-ops"] .gc-tag[data-state="caution"] { border-width: 2px; }
 :root[data-theme="night-ops"] .gc-tag[data-state="critical"] { font-weight: 700; border-width: 2px; }
+:root[data-theme="night-ops"] .rubric__good { font-weight: 700; }   /* good and bad differ by weight, not hue */
+:root[data-theme="night-ops"] .lesson-hero__art--duo::after { background: linear-gradient(168deg, #ff5a4a 0%, #ff3324 70%, #c01a10 110%); }   /* no white highlights */
+:root[data-theme="night-ops"] .lang-switch__menu a:hover, :root[data-theme="night-ops"] .lang-switch__menu a:focus-visible { background: rgba(255, 51, 36, .10); }
 :root[data-theme="night-ops"] img { filter: grayscale(1) sepia(1) saturate(6) hue-rotate(-50deg) brightness(.7); }   /* photos lose their colour too */
 
 /* ---------------------------------------------------------------- light mode (plan queue P7)
