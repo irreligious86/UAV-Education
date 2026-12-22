@@ -1645,6 +1645,7 @@ def render_account(model: dict) -> str:
         <a class="gc-card" href="progress.html#notes"><strong>Конспекты</strong><div class="gc-muted">твои заметки к урокам и разделам, поиск и выгрузка</div></a>
         <a class="gc-card" href="exam.html" data-acc-exams><strong>Экзамены</strong><div class="gc-muted">экзамены курса: начать, сдать, посмотреть результат</div></a>
         <a class="gc-card" href="admin.html" data-acc-admin hidden><strong>Админка</strong><div class="gc-muted">роли, группы, экзамены, обратная связь</div></a>
+        <a class="gc-card" href="course-3d.html" data-acc-super hidden><strong>Структура курса в 3D</strong><div class="gc-muted">дерево курса: треки, элективы и модули</div></a>
       </div>
       <div class="acc-lists">
         <div><p class="gc-label gc-muted">Последние закладки</p><div data-nb-list="bookmarks" data-nb-compact="5"></div></div>
@@ -1797,6 +1798,47 @@ def render_competencies() -> str:
     return layout(title=_("Карта компетенций"), base=base, body=body, active="progress",
                   extra_head=f'\n  <script src="{base}{up()}assets/competencies.js" defer></script>'
                              f'\n  <script src="{base}{up()}assets/competencies-page.js" defer></script>')
+
+
+def render_course_3d(model: dict) -> str:
+    """Course structure as a 3D tree (assets/course-3d.js, assets/course-3d-page.js), opened from the account page by
+    the superadmin. The <details> tree is the same structure without scripts; the scene reads api/v1/curriculum.json."""
+    base = "../"
+
+    def group(g: dict) -> str:
+        mods = [model["modules"][i] for i in g["moduleIds"]]
+        rows = "".join(f'\n            <li><a href="{base}m/{esc(m["id"])}.html">{esc(m["title"])}</a> {level_tag(m["level"])}</li>' for m in mods)
+        return (f'\n        <details data-c3d-node="g:{esc(g["id"])}"><summary>{esc(g["title"])} <span class="gc-muted">· {len(mods)}</span></summary>'
+                f'\n          <ul>{rows}\n          </ul>\n        </details>')
+
+    def branch(node: str, title: str, elective: bool) -> str:
+        groups = [g for g in model["groups"] if (g["kind"] == "elective") == elective]
+        n = sum(len(g["moduleIds"]) for g in groups)
+        return (f'\n      <details data-c3d-node="{node}" open><summary>{title} <span class="gc-muted">· {n}</span></summary>'
+                + "".join(group(g) for g in groups) + "\n      </details>")
+
+    keys = "".join(f'<span class="c3d__key" data-level="{lv}">{lv}</span>' for lv in ("L1", "L2", "L3", "L4"))
+    body = f"""    <h1 class="gc-display">{_("Структура курса в 3D")}</h1>
+    <p class="gc-muted">{_("Курс деревом: треки и элективы, в них модули. Нажми на ветку, чтобы развернуть или свернуть её, на модуль — чтобы увидеть сведения о нём. Вращение: тяни одним пальцем или мышью; масштаб: щипок или колесо; сдвиг: двумя пальцами или с клавишей Shift.")}</p>
+    <div class="c3d" data-c3d hidden>
+      <canvas class="c3d__canvas" role="img" aria-label="{_("Трёхмерное дерево курса. Та же структура списком — ниже на странице.")}"></canvas>
+      <div class="c3d__bar">
+        <button type="button" class="gc-tag" data-c3d-act="expand">{_("Развернуть всё")}</button>
+        <button type="button" class="gc-tag" data-c3d-act="collapse">{_("Свернуть всё")}</button>
+        <button type="button" class="gc-tag" data-c3d-act="reset">{_("Сбросить вид")}</button>
+        <button type="button" class="gc-tag" data-c3d-act="full" aria-pressed="false">{_("На весь экран")}</button>
+      </div>
+      <div class="c3d__info" data-c3d-info aria-live="polite" hidden></div>
+    </div>
+    <p class="gc-callout" data-state="critical" data-c3d-error hidden>{_("Не удалось загрузить данные курса.")}</p>
+    <p class="c3d__keys gc-muted"><span>{_("Цвет модуля — уровень:")}</span>{keys}</p>
+    <section class="c3d-tree">
+      <h2 class="gc-title">{_("Дерево курса")}</h2>{branch("core", _("Треки"), False)}{branch("electives", _("Элективы"), True)}
+    </section>"""
+    return layout(title=_("Структура курса в 3D"), base=base, body=body, active="course",
+                  extra_head=f'\n  <link rel="stylesheet" href="{base}{up()}assets/course-3d.css">'
+                             f'\n  <script src="{base}{up()}assets/course-3d.js" defer></script>'
+                             f'\n  <script src="{base}{up()}assets/course-3d-page.js" defer></script>')
 
 
 CONFIG_CHECK_LABS = {"bf-setup-scratch", "inav-setup-scratch", "ap-setup-scratch", "px4-setup-scratch"}   # labs the configuration checker has rules for
@@ -2387,6 +2429,7 @@ def build_language(code: str) -> dict:
     write(out / "pages" / "config-check.html", render_config_check())
     write(out / "pages" / "qualification.html", render_qualification())
     write(out / "pages" / "competencies.html", render_competencies())
+    write(out / "pages" / "course-3d.html", render_course_3d(model))
     write(out / "api" / "v1" / "grading.json", json.dumps(grading_meta(model), ensure_ascii=False, indent=2) + "\n")
     write(out / "api" / "v1" / "qualifications.json", json.dumps(qualifications_api(), ensure_ascii=False, indent=1) + "\n")
     write(out / "api" / "v1" / "competencies.json", json.dumps(competencies_api(), ensure_ascii=False, indent=1) + "\n")
