@@ -2,7 +2,9 @@
  * pages/course-3d.html: the course structure as a 3D tree (course -> tracks and electives -> groups -> modules) on a
  * 2D canvas. Data: api/v1/curriculum.json; tree, layout and camera maths: assets/course-3d.js. Branches collapse and
  * expand on a tap; the <details> tree under the scene (written by the build, works without scripts) shows the same
- * structure and follows the same open/closed state. Drawn on demand: nothing moves unless the visitor moves it.
+ * structure and follows the same open/closed state. Drawn on demand: nothing moves unless the visitor moves it (a
+ * flick keeps turning for a moment). Depth cues: lit spheres (pre-drawn sprites, cheap on phones), a floor grid with
+ * the nodes' shadows, edges thinner and dimmer with distance, a halo on the selected node.
  */
 var T = (typeof window !== "undefined" && window.T) || function (s, v) { return v ? s.replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }) : s; };
 (function () {
@@ -22,7 +24,9 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
   var root, byId = {}, expanded, selected = null;
   var pos = {}, goal = {};                 // current (animated) and target positions of the visible nodes
   var cam = { yaw: YAW, pitch: PITCH, dist: 40, target: [0, 0, 0] }, camGoal = null;
-  var W = 0, H = 0, hits = [], frame = 0, last = 0, colors = null;
+  var W = 0, H = 0, hits = [], frame = 0, last = 0, colors = null, sprites = {};
+  var spin = null;                         // {vx, vy} px per ms left over from a flick, slowly dying out
+  function ratio() { return Math.min(window.devicePixelRatio || 1, 2); }   // sharper than 2x costs fill rate, not detail
 
   // ------------------------------------------------------------------ theme
   function readColors() {
@@ -32,6 +36,34 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
                bg: tok("--gc-surface-000", "#0b0f14"), surface: tok("--gc-surface-100", "#141a20"), accent: tok("--gc-accent-hud", "#9be564"),
                L1: tok("--gc-accent-hud", "#9be564"), L2: tok("--gc-signal-cyan", "#5ad0ff"), L3: tok("--gc-signal-amber", "#ffb547"),
                L4: tok("--gc-signal-red", "#ff5d5d"), font: tok("--gc-font-sans", "sans-serif") };
+    sprites = {};
+  }
+  var probe = document.createElement("canvas").getContext("2d");
+  function rgb(color) {   // any CSS colour -> [r, g, b], through a 1x1 canvas
+    probe.clearRect(0, 0, 1, 1); probe.fillStyle = "#000"; probe.fillStyle = color; probe.fillRect(0, 0, 1, 1);
+    var d = probe.getImageData(0, 0, 1, 1).data;
+    return [d[0], d[1], d[2]];
+  }
+  function css(c, a) { return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + (a == null ? 1 : a) + ")"; }
+  // A lit sphere (light from the upper left) or a soft glow, drawn once per colour at 64 px and scaled with drawImage:
+  // one gradient per colour instead of one per node per frame.
+  function sprite(color, glow) {
+    var key = (glow ? "g" : "s") + color;
+    if (sprites[key]) return sprites[key];
+    var c = document.createElement("canvas"); c.width = c.height = 64;
+    var g = c.getContext("2d"), base = rgb(color), grad;
+    if (glow) {
+      grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0, css(base, 0.55)); grad.addColorStop(0.45, css(base, 0.18)); grad.addColorStop(1, css(base, 0));
+    } else {
+      grad = g.createRadialGradient(22, 20, 1, 30, 30, 32);
+      grad.addColorStop(0, css(C.mix(base, [255, 255, 255], 0.65)));
+      grad.addColorStop(0.3, css(base));
+      grad.addColorStop(0.85, css(C.mix(base, [0, 0, 0], 0.55)));
+      grad.addColorStop(1, css(C.mix(base, [0, 0, 0], 0.75)));
+    }
+    g.fillStyle = grad; g.beginPath(); g.arc(32, 32, 32, 0, Math.PI * 2); g.fill();
+    return (sprites[key] = c);
   }
 
   // ------------------------------------------------------------------ state
@@ -78,6 +110,14 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
       return cur + d * k;
     }
     Object.keys(goal).forEach(function (id) { for (var i = 0; i < 3; i++) pos[id][i] = ease(pos[id][i], goal[id][i], 0.01); });
+    if (spin) {   // a flick: keep orbiting with the release speed, losing it over a quarter of a second
+      var dt = Math.min(now - (spin.t || now), 32);
+      spin.t = now;
+      orbit(spin.vx * dt, spin.vy * dt);
+      var decay = Math.exp(-dt / 250);
+      spin.vx *= decay; spin.vy *= decay;
+      if (Math.abs(spin.vx) + Math.abs(spin.vy) < 0.02) spin = null; else moving = true;
+    }
     if (camGoal) {
       var nodesMoving = moving; moving = false;
       for (var i = 0; i < 3; i++) cam.target[i] = ease(cam.target[i], camGoal.target[i], 0.01);
@@ -90,7 +130,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
   }
 
   function resize() {
-    var w = canvas.clientWidth, h = canvas.clientHeight, dpr = window.devicePixelRatio || 1;
+    var w = canvas.clientWidth, h = canvas.clientHeight, dpr = ratio();
     if (!w || !h) return;
     W = w; H = h; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     if (root) { camGoal = C.fit(Object.keys(goal).map(function (id) { return goal[id]; }), cam, W, H); settleCamera(); }
@@ -104,43 +144,94 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
 
   function draw() {
     if (!root || !W) return;
-    var dpr = window.devicePixelRatio || 1;
+    var dpr = ratio();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     var nodes = C.visibleNodes(root, expanded), scr = {};
     nodes.forEach(function (n) { scr[n.id] = C.project(pos[n.id], cam, W, H); });
     function fade(z) { return Math.max(0.35, Math.min(1, cam.dist / z)); }   // far nodes are dimmer
-    function line(a, b, alpha) {
-      if (!a || !b) return;
-      ctx.globalAlpha = alpha; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+
+    // floor: a grid under the lowest node, fading out with distance, and every node's shadow straight below it
+    var floor = C.floorY(nodes.map(function (n) { return pos[n.id]; }));
+    if (cam.pitch > 0.05) {   // seen from above only; from below the floor would hide the tree
+      var step = 4, span = 12, cx = Math.round(cam.target[0] / step) * step, cz = Math.round(cam.target[2] / step) * step;
+      ctx.strokeStyle = colors.line; ctx.lineWidth = 1;
+      for (var axis = 0; axis < 2; axis++) for (var i = -span; i <= span; i++) {
+        // one path per grid line, cut where a piece falls behind the camera; dimmer the further the line runs
+        var prev = null, zs = 0, nz = 0;
+        ctx.beginPath();
+        for (var j = -span; j <= span; j += 4) {
+          var u = i * step, v = j * step;
+          var pt = C.project(axis ? [cx + u, floor, cz + v] : [cx + v, floor, cz + u], cam, W, H);
+          if (pt) { if (prev) ctx.lineTo(pt.x, pt.y); else ctx.moveTo(pt.x, pt.y); zs += pt.z; nz++; }
+          prev = pt;
+        }
+        ctx.globalAlpha = nz ? 0.45 * Math.max(0, 1 - zs / nz / (cam.dist * 2.2)) : 0;
+        ctx.stroke();
+      }
+      // shadows in four strengths, one path each: a couple of hundred small ellipses cost four fills, not two hundred
+      var shade = [[], [], [], []];
+      nodes.forEach(function (n) {
+        var p = pos[n.id], sh = C.project([p[0], floor, p[2]], cam, W, H);
+        if (!sh) return;
+        var h = p[1] - floor, rx = Math.max(RADIUS[n.kind] * sh.f * (1 + h * 0.04), 1.5);   // higher: wider and fainter
+        var k = Math.max(0.15, 1 - h / 40) * fade(sh.z);
+        shade[Math.min(3, Math.floor(k * 4))].push([sh.x, sh.y, rx, Math.max(rx * Math.sin(cam.pitch), 0.8)]);
+      });
+      ctx.fillStyle = "#000";
+      shade.forEach(function (list, b) {
+        if (!list.length) return;
+        ctx.globalAlpha = 0.3 * (b + 0.5) / 4;
+        ctx.beginPath();
+        list.forEach(function (e) { ctx.moveTo(e[0] + e[2], e[1]); ctx.ellipse(e[0], e[1], e[2], e[3], 0, 0, Math.PI * 2); });
+        ctx.fill();
+      });
     }
 
-    // edges: parent -> child; the modules of a group hang on a vertical spine under it
-    ctx.strokeStyle = colors.muted; ctx.lineWidth = 1;
+    // edges: parent -> child, thinner and dimmer further away; the modules of a group hang on a vertical spine under it.
+    // Batched by strength and width, so a fully open tree is a few dozen strokes, not hundreds.
+    var batch = {};
+    function edge(a, b, alpha, w) {
+      if (!a || !b) return;
+      var key = Math.round(alpha * 8) + ":" + Math.round(w * 2);
+      (batch[key] = batch[key] || []).push(a.x, a.y, b.x, b.y);
+    }
+    function width(s) { return Math.max(0.6, Math.min(2.5, s.f * 0.06)); }
     nodes.forEach(function (n) {
       var p = n.parent, a = scr[n.id];
       if (!p || !a) return;
-      if (n.kind !== "module") return line(scr[p.id], a, 0.7 * fade(a.z));
+      if (n.kind !== "module") return edge(scr[p.id], a, 0.7 * fade(a.z), width(a));
       var pp = pos[p.id], on = C.project([pp[0], pos[n.id][1], pp[2]], cam, W, H);
-      line(on, a, 0.6 * fade(a.z));
-      if (n === p.children[p.children.length - 1]) line(scr[p.id], on, 0.7 * fade(a.z));
+      edge(on, a, 0.55 * fade(a.z), width(a) * 0.7);
+      if (n === p.children[p.children.length - 1]) edge(scr[p.id], on, 0.7 * fade(a.z), width(a));
+    });
+    ctx.strokeStyle = colors.muted;
+    Object.keys(batch).forEach(function (key) {
+      var k = key.split(":"), xy = batch[key];
+      ctx.globalAlpha = k[0] / 8; ctx.lineWidth = k[1] / 2;
+      ctx.beginPath();
+      for (var i = 0; i < xy.length; i += 4) { ctx.moveTo(xy[i], xy[i + 1]); ctx.lineTo(xy[i + 2], xy[i + 3]); }
+      ctx.stroke();
     });
 
-    // nodes, far to near
+    // nodes, far to near: lit spheres; a collapsed branch is solid, an open one dark with a ring
     hits = [];
     var order = nodes.filter(function (n) { return scr[n.id]; }).sort(function (a, b) { return scr[b.id].z - scr[a.id].z; });
     order.forEach(function (n) {
       var s = scr[n.id], mod = n.kind === "module", r = Math.max(RADIUS[n.kind] * s.f, mod ? 2.5 : 5);
       var open = expanded.has(n.id), stroke = n.kind === "course" ? colors.accent : colors.ink;
+      var fill = mod ? (colors[n.level.slice(0, 2)] || colors.muted) : n.children.length && !open ? stroke : colors.surface;
+      if (n.id === selected || n.kind === "course") {
+        ctx.globalAlpha = n.id === selected ? 1 : 0.6;
+        ctx.drawImage(sprite(colors.accent, true), s.x - r * 2.6, s.y - r * 2.6, r * 5.2, r * 5.2);
+      }
       ctx.globalAlpha = fade(s.z);
-      ctx.beginPath(); ctx.arc(s.x, s.y, r, 0, Math.PI * 2);
-      ctx.fillStyle = mod ? (colors[n.level.slice(0, 2)] || colors.muted) : n.children.length && !open ? stroke : colors.surface;
-      ctx.fill();
+      ctx.drawImage(sprite(fill, false), s.x - r, s.y - r, r * 2, r * 2);
       if (!mod) {
-        ctx.lineWidth = 2; ctx.strokeStyle = stroke; ctx.stroke();
+        if (open || !n.children.length) { ctx.lineWidth = 2; ctx.strokeStyle = stroke; ctx.beginPath(); ctx.arc(s.x, s.y, r, 0, Math.PI * 2); ctx.stroke(); }
         if (n.children.length && r >= 6) {   // "+" on a collapsed branch, "−" on an open one
           var g = r * 0.5;
-          ctx.strokeStyle = open ? stroke : colors.bg;
+          ctx.lineWidth = 2; ctx.strokeStyle = open ? stroke : colors.bg;
           ctx.beginPath(); ctx.moveTo(s.x - g, s.y); ctx.lineTo(s.x + g, s.y);
           if (!open) { ctx.moveTo(s.x, s.y - g); ctx.lineTo(s.x, s.y + g); }
           ctx.stroke();
@@ -234,12 +325,13 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
   }
   function zoom(factor) { cam.dist = Math.max(4, Math.min(600, cam.dist * factor)); }
 
-  var ptrs = new Map(), moved = 0, multi = false, pinch = null;
+  var ptrs = new Map(), moved = 0, multi = false, pinch = null, vel = {};
   function at(e) { var r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
   canvas.addEventListener("pointerdown", function (e) {
     canvas.setPointerCapture(e.pointerId);
     ptrs.set(e.pointerId, at(e));
-    if (ptrs.size === 1) { moved = 0; multi = false; } else { multi = true; pinch = null; }
+    spin = null;
+    if (ptrs.size === 1) { moved = 0; multi = false; vel = {}; } else { multi = true; pinch = null; }
   });
   canvas.addEventListener("pointermove", function (e) {
     var p = at(e), prev = ptrs.get(e.pointerId);
@@ -250,7 +342,9 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
       var dx = p.x - prev.x, dy = p.y - prev.y;
       moved += Math.abs(dx) + Math.abs(dy);
       if (moved <= 6) return;
-      if (e.shiftKey || (e.buttons & 6)) pan(dx, dy); else orbit(dx, dy);   // right or middle button, or Shift: pan
+      var t = e.timeStamp || 0, dtm = Math.max(t - (vel.t || t - 16), 1);
+      vel = { t: t, vx: dx / dtm, vy: dy / dtm, orbit: false };
+      if (e.shiftKey || (e.buttons & 6)) pan(dx, dy); else { orbit(dx, dy); vel.orbit = true; }   // right or middle button, or Shift: pan
     } else if (ptrs.size === 2) {
       var pts = Array.from(ptrs.values());
       var now = { d: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y), x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
@@ -263,6 +357,10 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
     var had = ptrs.delete(e.pointerId);
     pinch = null;
     if (had && e.type === "pointerup" && !multi && moved <= 6) { var p = at(e); tap(p.x, p.y, e.pointerType !== "mouse"); }
+    else if (had && e.type === "pointerup" && !multi && vel.orbit && !reduce && (e.timeStamp || 0) - vel.t < 80) {
+      spin = { vx: vel.vx, vy: vel.vy, t: 0 };   // a flick, not a drag that stopped before the finger lifted
+      kick();
+    }
   }
   canvas.addEventListener("pointerup", release);
   canvas.addEventListener("pointercancel", release);
