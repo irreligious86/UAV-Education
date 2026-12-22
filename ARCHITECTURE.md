@@ -30,6 +30,7 @@ Sources (edited by hand)
                            references.json (empty, unused by the build)
   assets/                  site CSS/JS: site.css, app.js, progress-store.js, grading.js, account.js, user-data.js,
                            uav-quiz.js, uav-tasks.js, search.js, nav.js (quick jump, lesson bar), offline.js, *-page.js, widgets/*.js,
+                           course-3d.js + course-3d.css (3D course structure, pages/course-3d.html; loaded by that page only),
                            vendor/supabase/, img/lessons/ (lesson header masks, docs/LESSON-IMAGES.md),
                            backend-config.js (public anon key only)
   scripts/                 build and checks (publish.py runs them in order); scripts/diagrams/ = diagram sources

@@ -1366,5 +1366,20 @@
  "Содержание урока": "Lesson contents",
  "к карте": "to the chart",
  "Другие прошивки": "Other firmwares",
- "Про другую прошивку": "About another firmware"
+ "Про другую прошивку": "About another firmware",
+ "Выйти из полного экрана": "Exit full screen",
+ "Дерево курса": "Course tree",
+ "Курс деревом: треки и элективы, в них модули. Нажми на ветку, чтобы развернуть или свернуть её, на модуль — чтобы увидеть сведения о нём. Вращение: тяни одним пальцем или мышью; масштаб: щипок или колесо; сдвиг: двумя пальцами или с клавишей Shift.": "The course as a tree: tracks and electives, and the modules in them. Tap a branch to expand or collapse it, or a module to see its details. Rotate: drag with one finger or the mouse; zoom: pinch or the wheel; move: two fingers or hold Shift.",
+ "Модулей: {n}": "Modules: {n}",
+ "На весь экран": "Full screen",
+ "Открыть в курсе": "Open in the course",
+ "Открыть урок": "Open the lesson",
+ "Развернуть всё": "Expand all",
+ "Сбросить вид": "Reset the view",
+ "Свернуть всё": "Collapse all",
+ "Структура курса в 3D": "Course structure in 3D",
+ "Трёхмерное дерево курса. Та же структура списком — ниже на странице.": "A three-dimensional tree of the course. The same structure as a list is further down the page.",
+ "Цвет модуля — уровень:": "Module colour shows the level:",
+ "дерево курса: треки, элективы и модули": "the course tree: tracks, electives and modules",
+ "опубликован": "published"
 }
