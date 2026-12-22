@@ -302,7 +302,7 @@
  "nav_rth_alt_mode = CURRENT: возврат идёт на текущей высоте, nav_rth_altitude не используется.": "nav_rth_alt_mode = CURRENT: the return flies at the current altitude, nav_rth_altitude is not used.",
  "vbat_scale не менялся (умолчание платы): сверь напряжение с мультиметром; если ошибка больше 50 мВ на банку — откалибруй.": "vbat_scale is unchanged (board default): compare the voltage with a multimeter and calibrate if it is off by more than 50 mV per cell.",
  "{n} модулей": "{n} modules",
- "{n} модулей: {c} в ядре + {e} по выбору": "{n} modules: {c} core + {e} electives",
+ "Модулей: {n} ({c} в ядре + {e} по выбору)": "Modules: {n} ({c} core + {e} electives)",
  "{n} случаев из разделов «Диагностика» всех написанных модулей, по схеме симптом → причина → что видно в логе или приборе → последствия → исправление. Собирается автоматически при сборке сайта; чтобы добавить кейс — допиши диагностику в модуль. Разборы реальных инцидентов — в модуле <a href=\"../m/ops-case-studies.html\">«Разбор реальных аварий»</a>.": "{n} cases from the “Troubleshooting” sections of all written modules, following the pattern symptom → cause → what you see in the log or on the instrument → consequences → fix. Collected automatically when the site is built; to add a case, extend the troubleshooting section of a module. Breakdowns of real incidents are in the module <a href=\"../m/ops-case-studies.html\">“Real crash case studies”</a>.",
  "{n} терминов. Каждый ведёт к модулю, где объясняется подробно.": "{n} terms. Each one links to the module where it's explained in detail.",
  "{n} шагов": "{n} steps",
