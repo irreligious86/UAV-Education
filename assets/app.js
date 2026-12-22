@@ -313,6 +313,25 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     if (mq.addEventListener) mq.addEventListener("change", function () { if (!mq.matches) pin(false); away(); });
   }
 
+  // back to the top (Alex, 22 Dec): a button in the bottom right corner once the page has scrolled two thirds of a
+  // screen, a small one on phones (site.css); the glide comes from site.css scroll-behavior, so "reduce motion" jumps
+  function initToTop() {
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "to-top"; btn.hidden = true;
+    btn.setAttribute("aria-label", T("Наверх")); btn.title = T("Наверх");
+    btn.innerHTML = '<svg class="lesson-bar__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6"/></svg>';
+    document.body.appendChild(btn);
+    function show() { btn.hidden = window.scrollY < window.innerHeight * 2 / 3; }
+    show();
+    window.addEventListener("scroll", show, { passive: true });
+    window.addEventListener("resize", show);
+    btn.addEventListener("click", function () {
+      window.scrollTo(0, 0);
+      var first = document.querySelector(".site-header a[href], .site-header button");   // keyboard users start at the top too
+      if (first && btn.matches(":focus-visible")) first.focus({ preventScroll: true });
+    });
+  }
+
   // the folded lab (scripts/build_site.py): "2/4" in its summary once something is ticked; a link to a criterion opens it
   function labCounts() {
     document.querySelectorAll("details.lab").forEach(function (d) {
@@ -331,6 +350,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     openLabForHash();
     window.addEventListener("hashchange", openLabForHash);
     initNavAutoHide();
+    initToTop();
     initReadyFilter();
     initSettings();
     applyPathContext();

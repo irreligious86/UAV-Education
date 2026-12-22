@@ -51,7 +51,7 @@ const OLD_DOC = { done: [], checks: [LAB(0), LAB(1), LAB(2), LAB(3)], quiz: { [M
 
   // ------------------------------------------------------------------ part 1: accounts off
   for (const width of [1280, 400]) {
-    const ctx = await browser.newContext({ viewport: { width, height: 900 }, acceptDownloads: true });
+    const ctx = await browser.newContext({ locale: "ru-RU", viewport: { width, height: 900 }, acceptDownloads: true });
     await ctx.addInitScript(() => { window.UAV_BACKEND = { enabled: false, url: "", anonKey: "" }; });
     const p = await ctx.newPage(); watch(p);
     await p.goto(`${BASE}/index.html`, { waitUntil: "networkidle" });
@@ -146,7 +146,7 @@ const OLD_DOC = { done: [], checks: [LAB(0), LAB(1), LAB(2), LAB(3)], quiz: { [M
 
   // ------------------------------------------------------------------ part 2: signed in
   {
-    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const ctx = await browser.newContext({ locale: "ru-RU", viewport: { width: 1280, height: 900 } });
     await ctx.addInitScript(FAKE);
     const p = await ctx.newPage(); watch(p);
     await p.goto(`${BASE}/index.html`, { waitUntil: "networkidle" });

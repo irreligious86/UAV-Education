@@ -186,9 +186,26 @@ def lang_head(a: str) -> str:
     return "\n  <!--LANG-ALTERNATES-->"
 
 
+# The order of the language list (Alex, 22 Dec): English first, then Ukrainian, then Russian. English is also the
+# language for a visitor who has chosen none and whose browser asks for neither Ukrainian nor Russian.
+LANG_ORDER = ("en", "uk", "ru")
+DEFAULT_LANG = LANG_ORDER[0]
+
+# Before anything paints: an explicit choice (assets/i18n.js) moves every page to that language. Without one, a page
+# of the source tree (the site root, whose URL names no language, as in a link shared on Facebook) goes to the
+# browser's language (inside the Facebook or Instagram app: the app's language): uk -> /uk/, ru stays, anything
+# else -> /en/. A page under /uk/ or /en/ opens as sent, and
+# ?lang=keep or a crawler (it indexes every tree through hreflang) are never moved.
 LANG_REDIRECT = ("<script>/* go to the visitor's chosen language before anything paints (assets/i18n.js) */"
                  "(function(){try{var c=localStorage.getItem('uav-lang'),h=document.documentElement.getAttribute('data-lang');"
-                 "if(!c||c===h||/[?&]lang=keep\\b/.test(location.search))return;"
+                 "if(/[?&]lang=keep\\b/.test(location.search))return;"
+                 "if(!c&&h==='" + i18n.SOURCE + "'&&!/bot|crawl|spider|slurp|facebookexternalhit|preview/i.test(navigator.userAgent)){"
+                 "c='" + DEFAULT_LANG + "';var u=navigator.userAgent,w=navigator.languages||[navigator.language||''];"
+                 # Facebook's and Instagram's own browsers: the app's language (FBLC/uk_UA; Instagram (...; uk_UA; ...)),
+                 # else the default (Alex, 22 Dec), not the phone's
+                 "if(/FBAN\\/|FBAV\\/|FB_IAB\\/|Instagram /.test(u)){var a=/FBLC\\/([a-z]{2})_/.exec(u)||/Instagram [^(]*\\([^)]*?; ([a-z]{2})_[A-Z]{2};/.exec(u);w=a?[a[1]]:[]}"
+                 "for(var i=0;i<w.length;i++){var m=/^(en|uk|ru)\\b/i.exec(w[i]||'');if(m){c=m[1].toLowerCase();break}}}"
+                 "if(!c||c===h)return;"
                  "var l=document.querySelector('link[rel=alternate][hreflang=\"'+c+'\"]');"
                  "if(l)location.replace(l.href+location.search+location.hash)}catch(e){}})();</script>")
 
@@ -282,7 +299,7 @@ def lang_switch(base: str = "") -> str:
     langs = "".join(
         f'<option value="{l["code"]}" lang="{l["htmlLang"]}"' + (" selected" if l is cur else "")
         + f'>{esc(l["short"])} · {esc(l["name"])}</option>'
-        for l in i18n.LANGS)
+        for l in sorted(i18n.LANGS, key=lambda l: LANG_ORDER.index(l["code"])))
     themes = "".join(f'<option value="{tid}">{esc(_(label))}</option>' for tid, label, _c in THEMES)
     paths = "".join(f'<option value="{v}">{t}</option>' for v, t in
                     (("", esc(_("не выбран"))), ("betaflight", "Betaflight"), ("inav", "INAV"), ("ardupilot", "ArduPilot"), ("px4", "PX4")))
@@ -2386,6 +2403,7 @@ def write(path: Path, text: str) -> None:
         tree = ROOT / i18n.lang_dir() if i18n.lang_dir() else ROOT
         alts = alternates_for(path.relative_to(tree).as_posix())
         head = "".join(f'\n  <link rel="alternate" hreflang="{i18n.BY_CODE[c]["htmlLang"]}" href="{u}">' for c, u in alts.items())
+        head += f'\n  <link rel="alternate" hreflang="x-default" href="{alts[DEFAULT_LANG]}">'   # the language for everyone else
         text = text.replace("\n  <!--LANG-ALTERNATES-->", head + "\n  " + LANG_REDIRECT, 1)
         for c, u in alts.items():
             text = text.replace(f'href="#lang-{c}"', f'href="{u}"', 1)

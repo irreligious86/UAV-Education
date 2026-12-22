@@ -1232,6 +1232,27 @@ a.lesson-bar__btn[href]:hover, button.lesson-bar__btn:hover, .lesson-bar__btn[ar
   .nav-reveal:focus-visible { outline: 2px solid var(--gc-accent-hud); outline-offset: -2px; }
 }
 .page-lesson .module-body :is(h2, h3, h4)[id] { scroll-margin-top: 64px; }
+/* a link to a heading or a section glides there instead of jumping (Alex, 22 Dec); "reduce motion" keeps the jump */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* back to the top (assets/app.js initToTop): bottom right, the lesson bar's thin icon; small on phones and tablets */
+.to-top { position: fixed; z-index: 8; right: var(--gc-space-4); bottom: var(--gc-space-4); display: grid; place-items: center;
+  width: 40px; height: 40px; box-sizing: border-box; padding: 0; cursor: pointer; border: 1px solid var(--gc-line);
+  border-radius: var(--gc-radius-md); background: var(--gc-surface-200); color: var(--gc-ink); opacity: .85; }
+.to-top[hidden] { display: none; }
+.to-top:hover, .to-top:focus-visible { opacity: 1; border-color: var(--sec, var(--gc-accent-hud)); color: var(--sec, var(--gc-accent-hud)); }
+:root[data-theme|="soft"] .to-top { border-radius: 999px; border-color: transparent; box-shadow: var(--soft-shadow); }
+@media print { .to-top { display: none; } }
+/* under ~10": a 28px disc inside a 40px tap area, over the bottom tab bar and the soft lesson bar, never on them */
+@media not all and (min-width: 768px) and (min-height: 600px) {
+  .to-top, :root[data-theme|="soft"] .to-top { right: 6px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); border: 0; box-shadow: none; opacity: .75;
+    background: radial-gradient(circle closest-side, var(--gc-surface-200) calc(100% - 7px), var(--gc-line) calc(100% - 7px), var(--gc-line) calc(100% - 6px), transparent calc(100% - 6px)); }
+  .to-top svg { width: 14px; height: 14px; }
+}
+@media (max-width: 640px) { :root[data-theme|="soft"] body.has-lessonbar .to-top { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); } }
+@media (max-width: 599px), (max-height: 479px) {
+  .to-top, :root[data-theme|="soft"] .to-top { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  :root[data-theme|="soft"] body.has-lessonbar .to-top { bottom: calc(136px + env(safe-area-inset-bottom, 0px)); }
+}
 
 /* contents of the lesson: a list that drops from the bar; a rail beside the text on a wide screen */
 .lesson-toc { display: none; position: absolute; left: 0; right: 0; top: 100%; max-height: 70vh; overflow-y: auto; box-sizing: border-box; padding: var(--gc-space-3) var(--gc-space-4) var(--gc-space-4); background: var(--gc-surface-100); border-bottom: 1px solid var(--gc-line); }
