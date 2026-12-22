@@ -91,6 +91,10 @@ A `STATUSTEXT` explains the rejection alongside it ("PreArm: …"). MAVSDK does 
 > - **Safety:** the code arms and climbs to 15 m, so run it in SITL only; on a real vehicle run it only on the bench with the props off and without the `MAV_CMD_NAV_TAKEOFF` line; companion flights on hardware follow `ap-companion`: the pilot arms and takes off by hand
 
 ### Step 1. Listen to telemetry
+**What this is and what you need.** These are short Python scripts that talk to the autopilot the way a ground station or a companion computer does, over MAVLink. You run them on your computer against SITL, the simulated ArduCopter from `ap-sitl`, so nothing real moves. Start SITL as described there and leave it running: it accepts MAVLink clients on TCP port 5762, its second serial port, which is what `tcp:127.0.0.1:5762` in the code means. Install the library once with `python3 -m pip install pymavlink` (on Windows, `py -m pip install pymavlink`), save the block below as `listen.py` and run `python3 listen.py` in a second terminal.
+
+**What it prints.** First `system 1 component 1`: the autopilot has answered with its heartbeat. Then twenty lines with the vehicle's roll, pitch and yaw in radians (0 is level, 0.1 rad is about 6°), or a text message from the flight controller after `FC says:`. If nothing comes after the first line, see step 1 in "What you should see and what to write down".
+
 ```python
 from pymavlink import mavutil
 
@@ -114,6 +118,9 @@ for _ in range(20):
 
 ### Step 2. An acknowledged command
 SITL only: this code arms the motors and climbs to 15 m. On a real vehicle run it only on the bench with the props off and without the `MAV_CMD_NAV_TAKEOFF` line (a successful arm spins the motors at idle). A companion flight on hardware follows `ap-companion` step 3: the pilot arms and takes off by hand, and the code never arms by itself.
+
+**How to run it.** Add this block to the end of `listen.py` (it uses the same connection `m`), or put it in a file of its own under the `import`, `mavlink_connection` and `wait_heartbeat` lines of step 1, and run it while SITL is running. If everything goes through, it prints nothing: the vehicle switches to GUIDED, arms and climbs to 15 m, which you see on the SITL map or in MAVProxy. If a command is refused, the script stops with `command … rejected: result N`; what N means is listed under step 2 in "What you should see and what to write down".
+
 ```python
 def command(m, cmd, *params):
     m.mav.command_long_send(m.target_system, m.target_component, cmd, 0, *params)
@@ -135,7 +142,11 @@ p = m.recv_match(type="PARAM_VALUE", blocking=True)
 print(p.param_id, p.param_value)
 ```
 
+**What it prints.** The name `FS_THR_ENABLE` and its current value. MAVLink carries every parameter as a floating-point number, so a whole-number setting prints as, say, `1.0`. Add this block to the same script as the others; it needs the connection `m`.
+
 ### Step 4. Listen to the link
+**What MAVProxy is.** A ground station that runs in a terminal. If `sim_vehicle.py` did not install it already, install it with `python3 -m pip install MAVProxy`.
+
 Run `mavproxy.py --master=tcp:127.0.0.1:5762` and the `watch ATTITUDE` command: you see the live message stream. That is the best way to understand what actually travels over the link before you write code.
 
 ### What you should see and what to write down
