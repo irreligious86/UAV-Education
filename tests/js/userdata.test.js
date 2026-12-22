@@ -103,6 +103,9 @@ test("history: newest at per lesson, newest first, at most 30", () => {
 test("settings: only known keys with the right types reach the server", () => {
   assert.deepStrictEqual(cleanSettings({ readyOnly: true, notesPanel: false, firmwarePath: "inav", theme: "blue-horizon", fontSize: 3 }), { readyOnly: true, notesPanel: false, firmwarePath: "inav", theme: "blue-horizon" });
   assert.deepStrictEqual(cleanSettings({ theme: "Blue Horizon!" }), {});
+  // a theme id the site no longer offers becomes the mode that replaced it
+  assert.deepStrictEqual(cleanSettings({ theme: "github-light" }), { theme: "daylight" });
+  assert.deepStrictEqual(cleanSettings({ theme: "dracula" }), { theme: "neural" });
   assert.deepStrictEqual(cleanSettings({ readyOnly: "no", notesPanel: 1 }), {});   // no coercion
   assert.deepStrictEqual(cleanSettings({ firmwarePath: "Bad Path" }), {});
 });

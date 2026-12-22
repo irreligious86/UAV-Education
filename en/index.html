@@ -9,7 +9,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <meta name="theme-color" content="#0b0f14">
   <script>/* GitHub Pages copy -> https://learn.voron-cloud.uk (docs/DEPLOY-VPS.md) */(function(){try{if(location.hostname!=='irreligious86.github.io')return;var to='https://learn.voron-cloud.uk'+location.pathname.replace(/^\/UAV-Education/,'')+location.search,h=location.hash,skip=["uav-student:owner","uav-student:settings-owner","uav-student:sync-pending","uav-student:userdata-sync","uav-student:resumed"],d={},n=0;if(!localStorage.getItem('uav-moved')){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^uav-/.test(k)&&skip.indexOf(k)<0&&k.indexOf('exam-draft')<0){d[k]=localStorage.getItem(k);n++}}if(n){var p=btoa(unescape(encodeURIComponent(JSON.stringify(d))));if(p.length<1500000)h='#uav-import='+p}localStorage.setItem('uav-moved','1')}location.replace(to+h)}catch(e){}})();(function(){try{var m=/^#uav-import=(.+)$/.exec(location.hash);if(!m)return;var d=JSON.parse(decodeURIComponent(escape(atob(m[1]))));Object.keys(d).forEach(function(k){if(/^uav-/.test(k)&&localStorage.getItem(k)===null)localStorage.setItem(k,d[k])});history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();</script>
-  <script>/* colour theme before first paint (account settings, assets/account-page.js) */(function(){try{var t=(JSON.parse(localStorage.getItem('uav-student:settings')||'{}')||{}).theme,ok={"dark":"#0b0f0c","blue-horizon":"#070d16","contrast":"#000000","dracula":"#21222c","nord":"#2e3440","tokyo-night":"#16161e","catppuccin-mocha":"#181825","one-dark":"#21252b","solarized-dark":"#002b36","github-dark":"#0d1117","github-light":"#ffffff"};if(t&&ok[t]){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',ok[t])}}catch(e){}})();</script><script>/* guest or signed in, before first paint (assets/account.js keeps it current) */(function(){try{var u=false;for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i))){u=true;break}}document.documentElement.setAttribute('data-auth',u?'user':'guest')}catch(e){}})();</script>
+  <script>/* colour theme before first paint (account settings, assets/account-page.js) */(function(){try{var s=JSON.parse(localStorage.getItem('uav-student:settings')||'{}')||{},t=s.theme,ok={"dark":"#0b0f0c","blue-horizon":"#070d16","pcb":"#07140f","amber-crt":"#0d0a05","neural":"#0d0a17","cryo":"#0e1318","night-ops":"#0c0707","daylight":"#ffffff","contrast":"#000000"},was={"dracula":"neural","catppuccin-mocha":"neural","nord":"cryo","one-dark":"cryo","tokyo-night":"blue-horizon","github-dark":"blue-horizon","solarized-dark":"pcb","github-light":"daylight"};if(t&&was[t]){t=s.theme=was[t];localStorage.setItem('uav-student:settings',JSON.stringify(s))}if(t&&ok[t]){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',ok[t])}}catch(e){}})();</script><script>/* guest or signed in, before first paint (assets/account.js keeps it current) */(function(){try{var u=false;for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i))){u=true;break}}document.documentElement.setAttribute('data-auth',u?'user':'guest')}catch(e){}})();</script>
   <link rel="alternate" hreflang="ru" href="../index.html">
   <link rel="alternate" hreflang="uk" href="../uk/index.html">
   <link rel="alternate" hreflang="en" href="../en/index.html">
@@ -56,7 +56,7 @@
       <label class="site-lang"><span class="visually-hidden">Language</span><select data-lang-select aria-label="Language"><option value="ru" lang="ru">RU · Русский</option><option value="uk" lang="uk">UK · Українська</option><option value="en" lang="en" selected>EN · English</option></select></label>
       <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="Settings" title="Settings"><span aria-hidden="true">⚙</span></summary>
         <div class="site-settings__panel">
-          <label class="site-settings__row"><span class="gc-label gc-muted">Appearance</span><select data-setting="theme"><option value="dark">Ground Control — green, default</option><option value="blue-horizon">Blue Horizon — blue and cyan</option><option value="contrast">High contrast</option><option value="dracula">Dracula</option><option value="nord">Nord</option><option value="tokyo-night">Tokyo Night</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="one-dark">One Dark</option><option value="solarized-dark">Solarized Dark</option><option value="github-dark">GitHub Dark</option><option value="github-light">GitHub Light — light</option></select></label>
+          <label class="site-settings__row"><span class="gc-label gc-muted">Appearance</span><select data-setting="theme"><option value="dark">Nominal — green, default</option><option value="blue-horizon">High altitude — blue and cyan</option><option value="pcb">Circuit board — solder mask and copper</option><option value="amber-crt">Amber terminal</option><option value="neural">Neural core — violet</option><option value="cryo">Cryo mode — cold steel</option><option value="night-ops">Night sortie — red cockpit light</option><option value="daylight">Daylight — light blueprint</option><option value="contrast">High contrast</option></select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">My firmware path</span><select data-setting="firmwarePath"><option value="">not chosen</option><option value="betaflight">Betaflight</option><option value="inav">INAV</option><option value="ardupilot">ArduPilot</option><option value="px4">PX4</option></select></label>
           <label class="acc-check"><input type="checkbox" data-ready-only> Show only ready modules</label>
           <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> Open the course straight at the lesson where I stopped</label>
@@ -70,8 +70,9 @@
   <main class="gc-container site-main">
     <a class="gc-card resume-card" data-resume hidden></a>
     <section class="home-hero">
-      <p class="gc-label gc-muted sheet-code">UAV-EDU // COURSE CHART</p>
+      <p class="gc-label gc-muted sheet-code">UAV-EDU // MISSION CONTROL</p>
       <h1 class="gc-display">UAV engineering course</h1>
+      <ul class="boot-log" aria-hidden="true"><li>course core online: 151 / 151 modules</li><li>missions: 9 / firmware routes: 4</li><li>awaiting pilot input</li></ul>
       <p class="home-hero__lead">From “why does it fly” to log-based tuning, autonomous missions and your own code on board.
       Pick a firmware and go step by step from simple to complex — or take the engineering path by tracks. Need a specific topic? Use <a href="pages/search.html">search</a> or the <a href="ref/index.html">reference</a>.</p>
       <div class="home-hero__stats">
@@ -140,20 +141,20 @@
     <h2 class="gc-title section-title" id="tracks">By skill: tracks</h2>
     <nav class="route" aria-label="Tracks">
       <ol class="route__legs">
-        <li><a class="route__leg" href="#track-foundation"><span class="route__n">00</span><span class="route__name">Foundations</span><span class="route__meta gc-muted">L1 · 16 modules</span><span class="gc-progress" aria-hidden="true" data-progress-of="f-physics,f-mechanics,f-electricity-101,f-power,f-motors-esc,f-aero-props,f-fc-sensors,f-frame-mech,bf-pid-reg-in-bf,f-safety,f-regulations,f-components-choice,f-starter-kit,f-micro-whoop,eng-method-101,tools-overview" style="--gc-value: 0%"></span></a></li>
-        <li><a class="route__leg" href="#track-operator"><span class="route__n">01</span><span class="route__name">Operator</span><span class="route__meta gc-muted">L1 · 24 modules</span><span class="gc-progress" aria-hidden="true" data-progress-of="ops-pilot-training,bf-intro,bf-ports,link-protocols,bf-modes-osd,bf-failsafe,link-edgetx,link-elrs-start,link-elrs,tx-lua-widgets,tx-lua-firmware,link-vtx,bf-setup-scratch,bf-arming-safety,link-digital-video,bf-hd-osd-video,link-telemetry-radios,ops-weather,ops-field,ops-case-studies,ops-maintenance,diag-troubleshooting,diag-logs,per-fpv-footage" style="--gc-value: 0%"></span></a></li>
-        <li><a class="route__leg" href="#track-electronics"><span class="route__n">02</span><span class="route__name">Electronics and radio</span><span class="route__meta gc-muted">L2 · 13 modules</span><span class="gc-progress" aria-hidden="true" data-progress-of="el-power-design,el-measure,el-bench-power,el-battery-packs,el-emi,rf-antennas,rf-link-budget,rf-link-quality,el-peripherals,el-dronecan,el-wiring,el-redundancy,el-kicad" style="--gc-value: 0%"></span></a></li>
-        <li><a class="route__leg" href="#track-designer"><span class="route__n">03</span><span class="route__name">Designer</span><span class="route__meta gc-muted">L2–L3 · 4 modules</span><span class="gc-progress" aria-hidden="true" data-progress-of="des-sizing,des-thrust-stand,aero-stability,ctl-allocation" style="--gc-value: 0%"></span></a></li>
-        <li><a class="route__leg" href="#track-integrator"><span class="route__n">04</span><span class="route__name">Integrator</span><span class="route__meta gc-muted">L2 · 19 modules</span><span class="gc-progress" aria-hidden="true" data-progress-of="data-python,ctl-signals,bf-blackbox,bf-motor-balance,bf-filters,f-esc-firmware,bf-rpm-filter,ctl-theory,ctl-sysid,bf-pid,bf-tuning-method,bf-rates-rc,bf-adjustments,bf-features-tour,bf-cli,bf-cli-automation,bf-gps-setup,bf-servos-pwm,bf-led-buzzer" style="--gc-value: 0%"></span></a></li>
-        <li><a class="route__leg" href="#track-estimation"><span class="route__n">05</span><span class="route__name">State estimation and navigation</span><span class="route__meta gc-muted">L3 · 11 modules</span><span class="gc-progress" aria-hidden="true" data-progress-of="est-sensors,est-attitude,est-kalman,est-gnss,ap-ekf,ap-ahrs-choice,est-alt-sources,nav-resilience,nav-rtk,nav-indoor,nav-terrain" style="--gc-value: 0%"></span></a></li>
-        <li><a class="route__leg" href="#track-autonomy"><span class="route__n">06</span><span class="route__name">Autonomy</span><span class="route__meta gc-muted">L2–L3 · 26 modules</span><span class="gc-progress" aria-hidden="true" data-progress-of="ap-quick-firmware,ap-quick-calib,ap-quick-prearm,ap-intro,ap-sitl,ap-setup-scratch,ap-osd-video,ap-outputs,ap-sensors,ap-notify,tools-gazebo,ap-missions,ctl-guidance,ap-logs,ap-lua,ap-heavy,aero-wing,ap-setup-plane,ap-vtol-anatomy,ap-quadplane,ap-vtol-modes,ap-tuning,ap-aux-tune,ap-payload,ap-plane-tuning,ap-safety-fs" style="--gc-value: 0%"></span></a></li>
-        <li><a class="route__leg" href="#track-engineer"><span class="route__n">07</span><span class="route__name">Engineer: code on board</span><span class="route__meta gc-muted">L3–L4 · 26 modules</span><span class="gc-progress" aria-hidden="true" data-progress-of="comp-intro,comp-mavlink,mav-protocol,mav-services,mav-sdk,comp-esp32,emb-basics,emb-protocols,comp-raspberry,comp-resilient-linux,comp-field-updates,comp-own-distro,comp-jetson-nano,mav-routing,f-remote-id-security,mav-component,payload-gimbal,ap-companion,mav-multi-vehicle,bf-custom,fw-reading,eng-docs,eng-systems,eng-ci-configs,eng-career,ops-applications" style="--gc-value: 0%"></span></a></li>
-        <li><a class="route__leg" href="#track-perception"><span class="route__n">08</span><span class="route__name">Perception and intelligence</span><span class="route__meta gc-muted">L4 · 12 modules</span><span class="gc-progress" aria-hidden="true" data-progress-of="per-camera,per-geometry,per-cv,per-yolo,per-edge-ml,per-visual-nav,nav-vtrn,per-mapping,per-landing,per-depth-avoid,per-tracking,per-vision-pipeline" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#track-foundation"><span class="route__n" data-code="MSN">00</span><span class="route__name">Foundations</span><span class="route__meta gc-muted">L1 · 16 modules</span><span class="gc-progress" aria-hidden="true" data-progress-of="f-physics,f-mechanics,f-electricity-101,f-power,f-motors-esc,f-aero-props,f-fc-sensors,f-frame-mech,bf-pid-reg-in-bf,f-safety,f-regulations,f-components-choice,f-starter-kit,f-micro-whoop,eng-method-101,tools-overview" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#track-operator"><span class="route__n" data-code="MSN">01</span><span class="route__name">Operator</span><span class="route__meta gc-muted">L1 · 24 modules</span><span class="gc-progress" aria-hidden="true" data-progress-of="ops-pilot-training,bf-intro,bf-ports,link-protocols,bf-modes-osd,bf-failsafe,link-edgetx,link-elrs-start,link-elrs,tx-lua-widgets,tx-lua-firmware,link-vtx,bf-setup-scratch,bf-arming-safety,link-digital-video,bf-hd-osd-video,link-telemetry-radios,ops-weather,ops-field,ops-case-studies,ops-maintenance,diag-troubleshooting,diag-logs,per-fpv-footage" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#track-electronics"><span class="route__n" data-code="MSN">02</span><span class="route__name">Electronics and radio</span><span class="route__meta gc-muted">L2 · 13 modules</span><span class="gc-progress" aria-hidden="true" data-progress-of="el-power-design,el-measure,el-bench-power,el-battery-packs,el-emi,rf-antennas,rf-link-budget,rf-link-quality,el-peripherals,el-dronecan,el-wiring,el-redundancy,el-kicad" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#track-designer"><span class="route__n" data-code="MSN">03</span><span class="route__name">Designer</span><span class="route__meta gc-muted">L2–L3 · 4 modules</span><span class="gc-progress" aria-hidden="true" data-progress-of="des-sizing,des-thrust-stand,aero-stability,ctl-allocation" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#track-integrator"><span class="route__n" data-code="MSN">04</span><span class="route__name">Integrator</span><span class="route__meta gc-muted">L2 · 19 modules</span><span class="gc-progress" aria-hidden="true" data-progress-of="data-python,ctl-signals,bf-blackbox,bf-motor-balance,bf-filters,f-esc-firmware,bf-rpm-filter,ctl-theory,ctl-sysid,bf-pid,bf-tuning-method,bf-rates-rc,bf-adjustments,bf-features-tour,bf-cli,bf-cli-automation,bf-gps-setup,bf-servos-pwm,bf-led-buzzer" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#track-estimation"><span class="route__n" data-code="MSN">05</span><span class="route__name">State estimation and navigation</span><span class="route__meta gc-muted">L3 · 11 modules</span><span class="gc-progress" aria-hidden="true" data-progress-of="est-sensors,est-attitude,est-kalman,est-gnss,ap-ekf,ap-ahrs-choice,est-alt-sources,nav-resilience,nav-rtk,nav-indoor,nav-terrain" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#track-autonomy"><span class="route__n" data-code="MSN">06</span><span class="route__name">Autonomy</span><span class="route__meta gc-muted">L2–L3 · 26 modules</span><span class="gc-progress" aria-hidden="true" data-progress-of="ap-quick-firmware,ap-quick-calib,ap-quick-prearm,ap-intro,ap-sitl,ap-setup-scratch,ap-osd-video,ap-outputs,ap-sensors,ap-notify,tools-gazebo,ap-missions,ctl-guidance,ap-logs,ap-lua,ap-heavy,aero-wing,ap-setup-plane,ap-vtol-anatomy,ap-quadplane,ap-vtol-modes,ap-tuning,ap-aux-tune,ap-payload,ap-plane-tuning,ap-safety-fs" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#track-engineer"><span class="route__n" data-code="MSN">07</span><span class="route__name">Engineer: code on board</span><span class="route__meta gc-muted">L3–L4 · 26 modules</span><span class="gc-progress" aria-hidden="true" data-progress-of="comp-intro,comp-mavlink,mav-protocol,mav-services,mav-sdk,comp-esp32,emb-basics,emb-protocols,comp-raspberry,comp-resilient-linux,comp-field-updates,comp-own-distro,comp-jetson-nano,mav-routing,f-remote-id-security,mav-component,payload-gimbal,ap-companion,mav-multi-vehicle,bf-custom,fw-reading,eng-docs,eng-systems,eng-ci-configs,eng-career,ops-applications" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#track-perception"><span class="route__n" data-code="MSN">08</span><span class="route__name">Perception and intelligence</span><span class="route__meta gc-muted">L4 · 12 modules</span><span class="gc-progress" aria-hidden="true" data-progress-of="per-camera,per-geometry,per-cv,per-yolo,per-edge-ml,per-visual-nav,nav-vtrn,per-mapping,per-landing,per-depth-avoid,per-tracking,per-vision-pipeline" style="--gc-value: 0%"></span></a></li>
       </ol>
     </nav>
 
       <section class="track gc-panel" id="track-foundation" aria-labelledby="track-foundation-title">
-        <p class="gc-label gc-muted track__kicker"><span>Track 0 · L1 · starting from zero</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">MSN-00</b> Track 0 · L1 · starting from zero</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
         <h2 class="gc-title" id="track-foundation-title">Foundations</h2>
         <p class="track__goal">Understand why a drone flies, what it is made of, and how not to hurt yourself, before your first flash.</p>
         <div class="track__stats gc-muted">
@@ -252,7 +253,7 @@
         <p class="track__control"><a href="pages/control.html?block=foundation">Block control test</a> <span class="gc-muted">— questions from every module of the track, a self-check</span></p>
       </section>
       <section class="track gc-panel" id="track-operator" aria-labelledby="track-operator-title">
-        <p class="gc-label gc-muted track__kicker"><span>Track 1 · L1 · a pilot setting up a drone for the first time; runs in parallel with Foundations</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">MSN-01</b> Track 1 · L1 · a pilot setting up a drone for the first time; runs in parallel with Foundations</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
         <h2 class="gc-title" id="track-operator-title">Operator</h2>
         <p class="track__goal">Set up a Betaflight quadcopter from scratch and fly it for the first time safely.</p>
         <div class="track__stats gc-muted">
@@ -391,7 +392,7 @@
         <p class="track__control"><a href="pages/control.html?block=operator">Block control test</a> <span class="gc-muted">— questions from every module of the track, a self-check</span></p>
       </section>
       <section class="track gc-panel" id="track-electronics" aria-labelledby="track-electronics-title">
-        <p class="gc-label gc-muted track__kicker"><span>Track 2 · L2 · wants to understand the hardware, not just plug it in</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">MSN-02</b> Track 2 · L2 · wants to understand the hardware, not just plug it in</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
         <h2 class="gc-title" id="track-electronics-title">Electronics and radio</h2>
         <p class="track__goal">Design and troubleshoot onboard electronics and the radio link: power, interference, antennas, link budget.</p>
         <div class="track__stats gc-muted">
@@ -475,7 +476,7 @@
         <p class="track__control"><a href="pages/control.html?block=electronics">Block control test</a> <span class="gc-muted">— questions from every module of the track, a self-check</span></p>
       </section>
       <section class="track gc-panel" id="track-designer" aria-labelledby="track-designer-title">
-        <p class="gc-label gc-muted track__kicker"><span>Track 3 · L2–L3 · after Electronics; aero-wing comes before aero-stability, math-linalg-rot and px4-control before ctl-allocation</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">MSN-03</b> Track 3 · L2–L3 · after Electronics; aero-wing comes before aero-stability, math-linalg-rot and px4-control before ctl-allocation</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
         <h2 class="gc-title" id="track-designer-title">Designer</h2>
         <p class="track__goal">Design an aircraft for a mission: calculate mass, energy and thrust, test the powertrain on a thrust stand, ensure stability and build a mixer for your own frame.</p>
         <div class="track__stats gc-muted">
@@ -514,7 +515,7 @@
         <p class="track__control"><a href="pages/control.html?block=designer">Block control test</a> <span class="gc-muted">— questions from every module of the track, a self-check</span></p>
       </section>
       <section class="track gc-panel" id="track-integrator" aria-labelledby="track-integrator-title">
-        <p class="gc-label gc-muted track__kicker"><span>Track 4 · L2 · already flies, wants to understand things and tune from data</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">MSN-04</b> Track 4 · L2 · already flies, wants to understand things and tune from data</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
         <h2 class="gc-title" id="track-integrator-title">Integrator</h2>
         <p class="track__goal">Tune a drone from logs, not by feel, and understand the math behind it.</p>
         <div class="track__stats gc-muted">
@@ -628,7 +629,7 @@
         <p class="track__control"><a href="pages/control.html?block=integrator">Block control test</a> <span class="gc-muted">— questions from every module of the track, a self-check</span></p>
       </section>
       <section class="track gc-panel" id="track-estimation" aria-labelledby="track-estimation-title">
-        <p class="gc-label gc-muted track__kicker"><span>Track 5 · L3 · wants to understand how the autopilot knows where it is</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">MSN-05</b> Track 5 · L3 · wants to understand how the autopilot knows where it is</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
         <h2 class="gc-title" id="track-estimation-title">State estimation and navigation</h2>
         <p class="track__goal">Understand sensors, their errors, and the algorithms that turn them into position and attitude.</p>
         <div class="track__stats gc-muted">
@@ -702,7 +703,7 @@
         <p class="track__control"><a href="pages/control.html?block=estimation">Block control test</a> <span class="gc-muted">— questions from every module of the track, a self-check</span></p>
       </section>
       <section class="track gc-panel" id="track-autonomy" aria-labelledby="track-autonomy-title">
-        <p class="gc-label gc-muted track__kicker"><span>Track 6 · L2–L3 · ready for missions and large platforms</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">MSN-06</b> Track 6 · L2–L3 · ready for missions and large platforms</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
         <h2 class="gc-title" id="track-autonomy-title">Autonomy</h2>
         <p class="track__goal">Build and verify autonomous scenarios on ArduPilot: first in SITL, then in the air.</p>
         <div class="track__stats gc-muted">
@@ -851,7 +852,7 @@
         <p class="track__control"><a href="pages/control.html?block=autonomy">Block control test</a> <span class="gc-muted">— questions from every module of the track, a self-check</span></p>
       </section>
       <section class="track gc-panel" id="track-engineer" aria-labelledby="track-engineer-title">
-        <p class="gc-label gc-muted track__kicker"><span>Track 7 · L3–L4 · writes code and builds their own stuff</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">MSN-07</b> Track 7 · L3–L4 · writes code and builds their own stuff</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
         <h2 class="gc-title" id="track-engineer-title">Engineer: code on board</h2>
         <p class="track__goal">Connect the FC, the companion computer and your own peripherals; build and read firmware.</p>
         <div class="track__stats gc-muted">
@@ -1001,7 +1002,7 @@
         <p class="track__control"><a href="pages/qualification.html?dir=engineer">Practical qualification</a> <span class="gc-muted">— acceptance of capstone projects: required items, rubric, defense</span></p>
       </section>
       <section class="track gc-panel" id="track-perception" aria-labelledby="track-perception-title">
-        <p class="gc-label gc-muted track__kicker"><span>Track 8 · L4 · specialization: heading for autonomy with a camera</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">MSN-08</b> Track 8 · L4 · specialization: heading for autonomy with a camera</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
         <h2 class="gc-title" id="track-perception-title">Perception and intelligence</h2>
         <p class="track__goal">Give the vehicle eyes: cameras, vision, onboard neural networks, GPS-free navigation. This is a specialization, not a required step: tracks 0–6 make a complete engineer without it.</p>
         <div class="track__stats gc-muted">
@@ -1083,7 +1084,7 @@
     <h2 class="gc-title section-title">Electives</h2>
     <p class="gc-muted">Optional branches: other firmware built on the same principles.</p>
       <section class="track gc-panel" id="track-inav" aria-labelledby="track-inav-title">
-        <p class="gc-label gc-muted track__kicker"><span>Elective</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">OPT</b> Elective</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
         <h2 class="gc-title" id="track-inav-title">Elective: INAV</h2>
         <div class="track__stats gc-muted">
           <span>17 modules · ~73 h · written 17</span>
@@ -1186,7 +1187,7 @@
         <p class="track__control"><a href="pages/control.html?block=inav">Block control test</a> <span class="gc-muted">— questions from every module of the track, a self-check</span></p>
       </section>
       <section class="track gc-panel" id="track-px4" aria-labelledby="track-px4-title">
-        <p class="gc-label gc-muted track__kicker"><span>Elective</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">OPT</b> Elective</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
         <h2 class="gc-title" id="track-px4-title">Elective: PX4</h2>
         <div class="track__stats gc-muted">
           <span>14 modules · ~62 h · written 14</span>
@@ -1274,7 +1275,7 @@
         <p class="track__control"><a href="pages/control.html?block=px4">Block control test</a> <span class="gc-muted">— questions from every module of the track, a self-check</span></p>
       </section>
       <section class="track gc-panel" id="track-endtoend" aria-labelledby="track-endtoend-title">
-        <p class="gc-label gc-muted track__kicker"><span>Elective</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">OPT</b> Elective</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
         <h2 class="gc-title" id="track-endtoend-title">Elective: the end-to-end engineering project</h2>
         <div class="track__stats gc-muted">
           <span>0 modules · ~0 h · written 0</span>
@@ -1293,7 +1294,7 @@
         <p class="track__control"><a href="pages/control.html?block=endtoend">Block control test</a> <span class="gc-muted">— questions from every module of the track, a self-check</span></p>
       </section>
       <section class="track gc-panel" id="track-math" aria-labelledby="track-math-title">
-        <p class="gc-label gc-muted track__kicker"><span>Elective</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">OPT</b> Elective</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
         <h2 class="gc-title" id="track-math-title">Elective: Mathematical foundations</h2>
         <div class="track__stats gc-muted">
           <span>3 modules · ~13 h · written 3</span>
@@ -1320,7 +1321,7 @@
         <p class="track__control"><a href="pages/control.html?block=math">Block control test</a> <span class="gc-muted">— questions from every module of the track, a self-check</span></p>
       </section>
       <section class="track gc-panel" id="track-ros2" aria-labelledby="track-ros2-title">
-        <p class="gc-label gc-muted track__kicker"><span>Elective</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">OPT</b> Elective</span> <a class="track__up" href="#tracks">↑ to the chart</a></p>
         <h2 class="gc-title" id="track-ros2-title">Elective: ROS 2 on board</h2>
         <div class="track__stats gc-muted">
           <span>6 modules · ~29 h · written 6</span>
