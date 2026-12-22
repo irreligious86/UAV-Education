@@ -64,6 +64,8 @@ Example: a stereo camera with a reliable range of 6 m, a 2 m margin, a = 3 m/s²
 
 {{diagram:chart-avoid-stop-distance|v_max is where the stopping distance reaches the sensor range: with 6 m and a 2 m margin, a 0.3 s latency lowers the limit from 4.9 to 4.1 m/s, and 0.5 s lowers it to 3.6 m/s.}}
 
+{{fw:ardupilot}}
+
 ### ArduPilot: two levels
 **Simple avoidance** works in pilot-controlled modes (Loiter, PosHold and others; AltHold has a caveat at the end of this paragraph): the vehicle will not let itself get closer to an obstacle than `AVOID_MARGIN` (m), either sliding along it (`AVOID_BEHAVE = 0`, Slide) or stopping (`AVOID_BEHAVE = 1`, Stop). The sources are enabled by the bits of `AVOID_ENABLE`: 0 UseFence, 1 UseProximitySensor, 2 UseBeaconFence. In non-GPS modes (AltHold) the push-back is done by leaning: `AVOID_DIST_MAX` is the distance at which it starts, `AVOID_ANG_MAX` is the maximum lean angle (degrees; before ArduPilot 4.7 it was `AVOID_ANGLE_MAX` in centidegrees). Since 4.7 this part is left out of standard Copter builds: there is no avoidance in AltHold unless the firmware is built on the custom build server with that option; in Loiter and the other position modes everything works as before. There is an acceleration limit `AVOID_ACCEL_MAX` and back-away parameters (`AVOID_BACKUP_SPD`).
 
@@ -74,12 +76,18 @@ Example: a stereo camera with a reliable range of 6 m, a 2 m margin, a = 3 m/s²
 
 The data source is `PRX1_TYPE` (2 MAVLink, in which case the companion sends `OBSTACLE_DISTANCE` or `DISTANCE_SENSOR`; there are also direct lidar drivers), with `PRX1_ORIENT` and `PRX1_YAW_CORR` for the mounting.
 
+{{/fw}}
+
+{{fw:px4}}
+
 ### PX4: Collision Prevention
 It works on multicopters in Position mode (in PX4 1.18 only with `MPC_POS_MODE` = Acceleration based, which is the default). The data comes from `OBSTACLE_DISTANCE` sent by a companion, from rangefinders over MAVLink or from rangefinders on the flight controller; the data from all sensors is fused into 72 sectors around the vehicle, each holding the distance and when it was last observed, or a "no data" marker. Behavior: the velocity is reduced as the vehicle approaches and goes to zero at the minimum distance.
 - `CP_DIST` is the minimum distance (a negative value disables the feature). It is measured to the **sensor**, not to the propeller tips: add half the span.
 - `CP_DELAY` is the delay from the sensor data to the velocity response; it is taken into account when braking.
 - `CP_GUIDE_ANG` is how many degrees to each side the vehicle may deviate from the commanded direction if there is more room there.
 - `CP_GO_NO_DATA`: 0 (default) means **no movement into directions without data**; 1 allows it. That is the right philosophy: without a rear sensor you do not fly backward.
+
+{{/fw}}
 
 ### Where avoidance is actually useful
 Autopilot obstacle avoidance is reliable for **slow** flight in a known environment: inspection next to a structure, flying near trees at 2–3 m/s, preventing "the pilot didn't notice the wall in Loiter". It does not turn the vehicle into an autonomous machine for a forest at 10 m/s: that needs a 3D map, planning (the module on navigation in ROS 2) and sensors that see wires. An honest wording for a requirements spec: "prevents collisions with large obstacles within the sensor field of view at speeds up to v_max".

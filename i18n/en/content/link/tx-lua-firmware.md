@@ -48,6 +48,8 @@ One EdgeTX rule matters for both. A tool (a One-Time script) suspends the other 
 
 The sections below go through the rows. The flight-mode string, which all four send over CRSF and which the lab decodes, has its own section after them.
 
+{{fw:betaflight}}
+
 ### Betaflight: the TX Lua Scripts
 The current release is 1.8.0 (the tagged commit is from 11 December 2025; the release files are dated 23 January 2026). Requirements from its README: telemetry enabled in Betaflight and supported by the receiver and the radio module; EdgeTX 2.4.0 or newer (OpenTX 2.3.12 or newer); ExpressLRS 2.0.1 or newer, TBS Crossfire/Tracer 2.11 or newer; FrSky SmartPort with updated receiver firmware; ImmersionRC Ghost in the `Race250` mode; the radio's module baud rate set to 400K for Crossfire, Tracer and ExpressLRS. The README gives no list of supported Betaflight versions, only "use the most recent stable release". In practice each page checks the MSP API version that the flight controller reports and hides itself if the firmware is too old (`pages.lua`).
 
@@ -90,12 +92,16 @@ The first run after an install or an upgrade compiles the scripts and returns to
 
 The causes in the right column are a reading of the code (`ui_init.lua`, `api_version.lua`, `mcu_id.lua`, `features_info.lua`, `PAGES/vtx.lua`, `protocols.lua`), not an official list: the README has no troubleshooting section.
 
+{{/fw}}
+
 ### How the tool talks to the flight controller
 MSP over CRSF uses three frame types: 0x7A a request, 0x7B an answer (in chunks of up to 58 bytes), 0x7C a write (in chunks of 8 bytes, the old OpenTX limit on outgoing telemetry). The script sends from address 0xEA (the radio) to 0xC8 (the flight controller). Each chunk has a status byte: a sequence number in bits 0–3, a start-of-message flag in bit 4, the MSP version in bits 5–6, an error flag in bit 7. An XOR checksum follows the payload in the last chunk, and the script checks it on MSP v1 answers (`MSP/common.lua`). Over SmartPort and FPort MSP goes in frames 0x30 (request) and 0x32 (answer) with 6 bytes of payload each; over GHST in 0x21, 0x22 and 0x28. The script tries SmartPort, then CRSF, then GHST, by whichever push function the radio has (`protocols.lua`).
 
 Two practical consequences. First, everything the tool does is paced by the telemetry slots: one answer chunk per slot, and a page of 30–60 bytes takes one or a few slots, so at 250 Hz and 1:64 (one slot every 256 ms, `link-elrs`) a page loads noticeably slower than at 1:8. Second, after `MSP_EEPROM_WRITE` Betaflight ignores the next 5 telemetry requests while the flash is written (`TELEMETRY_REQUEST_SKIPS_AFTER_EEPROMWRITE` in `telemetry/msp_shared.c`), which is why "Saving..." can take a moment and turn into "Retrying" on a sparse link.
 
 INAV uses the same three CRSF frame types for MSP. That is why the question "does `bf.lua` work with INAV" comes up. The script's README does not mention INAV. INAV 9.1.0 reports MSP API 2.5, which the script reads as 2.05 and takes as newer than any Betaflight, so it would show every Betaflight page and send Betaflight's MSP layouts. INAV also has no CRSF displayport, so `bfCms.lua` has nothing to talk to. Do not use the Betaflight scripts on INAV.
+
+{{fw:inav}}
 
 ### INAV: a telemetry display, no setup tool
 INAV has no official setup tool for the radio. Its own `docs/Telemetry.md` points radio users to one thing, the OpenTX Telemetry Widget, which is still called INAV Lua Telemetry (repository `iNavFlight/OpenTX-Telemetry-Widget`, tag 2.4 of 9 July 2026). The older project `iNavFlight/LuaTelemetry` (and `teckel12/LuaTelemetry`) ends at v1.7.5 from February 2021 with requirements of INAV 2.1 and OpenTX 2.2.3; guides that tell you to copy `iNav.lua` from there are describing that old version.
@@ -113,6 +119,10 @@ Discover the sensors after the GPS has a fix, otherwise the GPS sensors are not 
 **What INAV must send.** Unlike Betaflight, INAV does not turn telemetry on by default: `feature TELEMETRY` is off unless the board's target sets it. For CRSF set `serialrx_provider = CRSF`; telemetry then goes back over the same UART at 420000 baud, no separate port. INAV 9.1.0 always sends attitude, battery and flight mode over CRSF, GPS with `feature GPS`, vario and barometric altitude with a barometer, RPM with the ESC sensor, airspeed with a pitot. Over SmartPort the widget also reads INAV's two mode sensors: 470 (seven digits: modes, failsafe, arm state) and 480 (GPS fix, HDOP, satellites). Before INAV 8.0 they were called `Tmp1` and `Tmp2`; the widget reads both names. What each digit means and all the INAV telemetry settings are in `inav-telemetry-gcs`.
 
 {{lesson:inav-telemetry-gcs|INAV telemetry in full: ports and protocols, sensors 470/480 digit by digit, the CRSF flight-mode list and the bandwidth of each link.}}
+
+{{/fw}}
+
+{{fw:ardupilot}}
 
 ### ArduPilot: Yaapu and passthrough telemetry
 Yaapu (FrskyTelemetryScript) is the telemetry display for ArduPilot, and only for ArduPilot: its README says it does not work with INAV, Betaflight or any other flight stack. It does not read the standard sensors. It reads ArduPilot **passthrough** telemetry: ArduPilot-specific frames with attitude, altitude, modes, failsafes and the text messages the autopilot sends (the same messages a ground station shows). Passthrough goes over S.Port, FPort or CRSF; with CRSF, ArduPilot packs it into CRSF frames of its own.
@@ -148,6 +158,10 @@ After copying, power-cycle the radio: widgets are read only at startup. If the g
 
 {{lesson:ap-lua|Lua on the ArduPilot autopilot: SCR_ENABLE, APM/scripts, the ready applets and fault injection; not to be confused with Lua on the radio.}}
 
+{{/fw}}
+
+{{fw:px4}}
+
 ### PX4: the standard sensors only
 PX4 has no transmitter script of its own. The PX4 v1.18 documentation does not name any for CRSF; its FrSky page mentions only the third-party LuaPilot for Taranis, and notes that there are no sound files for PX4 flight modes. (This is a negative finding: nothing official was found, which is not the same as proof that nothing exists.)
 
@@ -157,6 +171,8 @@ What PX4 can send:
 - **FrSky D and S.Port.** The `frsky_telemetry` driver on the port set in `TEL_FRSKY_CONFIG`: voltage, current, altitude, vario, fuel, GPS, and the flight mode as a number in `Tmp1`, satellites and fix in `Tmp2`. PX4 also sends two custom IDs, 0x5000 (`nav_state`) and 0x5001 (GPS fix); ArduPilot passthrough uses 0x5000 for text messages, so PX4 telemetry is not passthrough, and Yaapu cannot read it.
 
 On the radio this means: the standard sensors, logical switches, voice on values, and, if you want more, your own widget or script. PX4's CRSF flight mode is a full word ("Position", "Return", "Mission"; landing, loiter and takeoff all show as "Auto"), longer than the four characters of the other firmwares, so a layout made for "ANGL" may cut it off.
+
+{{/fw}}
 
 ### Link tools: the ExpressLRS Lua and TBS Agent Lite
 The link tools configure the radio module and the receiver, whatever the flight firmware. Two changes from the older guides:

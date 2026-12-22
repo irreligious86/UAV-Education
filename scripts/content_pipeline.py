@@ -344,10 +344,42 @@ def render_table(run: list[str]) -> str:
             f"<thead><tr>{thead}</tr></thead><tbody>{''.join(body)}</tbody></table></div>")
 
 
+# Firmware blocks: lines "{{fw:betaflight}}" … "{{/fw}}" around a part of a shared lesson that is about one firmware.
+# Rendered as <div class="fw-block" data-fw="…">; assets/fw-filter.js folds the blocks of other firmwares when the
+# reader has chosen a firmware path. Without a choice or without JS the text reads as before.
+FIRMWARES = ("betaflight", "inav", "ardupilot", "px4")
+FW_OPEN_RE = re.compile(r"^\{\{fw:(" + "|".join(FIRMWARES) + r")\}\}$")
+FW_CLOSE = "{{/fw}}"
+
+
+def split_fw_blocks(block: str) -> list[tuple[str | None, str]]:
+    """Split a section into (firmware or None, text) parts at {{fw:…}} / {{/fw}} lines outside code fences."""
+    parts: list[tuple[str | None, list[str]]] = [(None, [])]
+    fence = False
+    for ln in block.splitlines():
+        s = ln.strip()
+        if s.startswith("```"):
+            fence = not fence
+        m = None if fence else FW_OPEN_RE.match(s)
+        if m and parts[-1][0] is None:
+            parts.append((m.group(1), []))
+            continue
+        if not fence and s == FW_CLOSE and parts[-1][0] is not None:
+            parts.append((None, []))
+            continue
+        parts[-1][1].append(ln)
+    return [(fw, "\n".join(lines)) for fw, lines in parts if "\n".join(lines).strip()]
+
+
 def block_to_paragraphs(block: str) -> str:
     block = block.strip()
     if not block:
         return ""
+    if "{{fw:" in block:
+        return "\n".join(
+            (f'<div class="fw-block" data-fw="{fw}">' + block_to_paragraphs(text) + "</div>") if fw
+            else block_to_paragraphs(text)
+            for fw, text in split_fw_blocks(block))
     chunks: list[str] = []
 
     def render_text_chunk(text: str) -> None:

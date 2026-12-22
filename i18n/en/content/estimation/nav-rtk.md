@@ -157,8 +157,12 @@ ArduPilot 4.7 (the names with a receiver index date from 4.6; before 4.6 they ha
 - `EK3_SRC1_YAW = 2` (GPS) or `3` (GPS with Compass Fallback). EKF3 clamps the reported accuracy from below at 5° (`min_yaw_accuracy_deg`), and the gate is `EK3_YAW_I_GATE`. In the log: `GPS.Yaw`, `GPA.YAcc`, `XKF3.IYAW` (degrees), `XKF4.SM`.
 - `GPS2_RAW.yaw`: 0 means heading is not configured, 65535 configured but currently unavailable, 1…36000 hundredths of a degree (36000 = north). An F9H as the rover reports a dummy length of 1 m, so the baseline-length check does not work with it.
 
+{{fw:px4}}
+
 ### PX4 in brief
 `GPS_UBX_MODE = 2` on the base and `1` on the rover (UART1 of both to the autopilot, the base UART2 → the rover UART2, 5 Hz; modes 3/4 carry RTCM over UART1), `GPS_YAW_OFFSET` is the angle of the "base→rover" baseline from the nose (0 means the rover is in front, 90 on the right), `EKF2_GPS_CTRL` bit 3 "Dual antenna heading" (default 7, 15 with heading). Corrections come from QGroundControl through `GPS_RTCM_DATA`; QGC configures the base for 1005 (0.2 Hz), 1077, 1087, 1097, 1127 and 1230 (1 Hz).
+
+{{/fw}}
 
 ### Place in the system
 

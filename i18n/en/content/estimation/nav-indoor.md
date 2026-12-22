@@ -80,6 +80,8 @@ Without GPS the EKF has no lat/lon origin, and without one there is no "home": p
 ### Mocap through ROS 2
 The chain: cameras → tracking software (Motive, Tracker) → network (NatNet / VRPN) → a ROS 2 node publishing the rigid body's `PoseStamped` → MAVROS `vision_pose` or AP_DDS `/ap/tf` → the flight controller. Each link has its own delay (the author's estimates, except the camera): camera and tracking 5–10 ms (the OptiTrack PrimeX 22 is rated at 2.8 ms per camera, plus reconstruction in software), Wi-Fi 5–50 ms with outliers, UART at 921600 about 1.4 ms per packet (`VISION_POSITION_ESTIMATE` in MAVLink 2 ≈ 130 bytes × 10 bits). A 300 ms Wi-Fi outlier means "source unhealthy" to the EKF; the bridge must stop publishing when the mocap loses the rigid body, not repeat the last pose (per-visual-nav, source failure). Put the rigid-body center at the IMU or set `VISO_POS_X/Y/Z`.
 
+{{fw:px4}}
+
 ### PX4 in brief
 EKF2 (1.18): `EKF2_EV_CTRL` is a bitmask (0 horizontal position, 1 vertical position, 2 velocity, 3 yaw; the default is 0, off, and you set the bits you need; in 1.15 the default was 15), `EKF2_HGT_REF` (0 baro, 1 GPS, 2 range sensor, 3 vision), `EKF2_EV_DELAY` (0 ms by default, maximum 300) with the overall `EKF2_DELAY_MAX` of 200 ms, `EKF2_GPS_CTRL = 0` turns GNSS off. Flow: `EKF2_OF_CTRL = 1` (the default since 1.16; in 1.15 it was 0), `EKF2_OF_DELAY` 20 ms, a rangefinder is mandatory. `VISION_POSITION_ESTIMATE` and `ODOMETRY` (pose `frame_id` `MAV_FRAME_LOCAL_NED` or `LOCAL_FRD`; `LOCAL_ENU`/`LOCAL_FLU` are converted by the receiver, but their covariance is not rotated) are accepted at 30–50 Hz; `VICON_POSITION_ESTIMATE` and `GLOBAL_VISION_POSITION_ESTIMATE` are not supported.
 
@@ -98,6 +100,8 @@ Flow with a rangefinder on PX4 is a chain of three links, and every one is off b
 | EKF2 fusion | `EKF2_OF_CTRL`; `EKF2_RNG_CTRL` | 1 (since 1.16, before that 0); 1 (conditional mode) | on 1.15, set 1 by hand; on 1.16+ flow is fused as soon as it is present |
 
 If a `SENS_EN_*` parameter is missing in QGC, the driver is not in the board's build: for example, the default builds of fmu-v5, fmu-v6c and fmu-v6x v1.18.0 contain no flow driver at all (in v1.17.0 fmu-v6c and fmu-v5 had them); then use flow over CAN, MAVLink or your own build. The rule: the input is the sensor and the bus; the decision is a row of the table; the check after a reboot is that `listener vehicle_optical_flow` and `listener distance_sensor` show fresh messages and `listener estimator_status_flags` shows `cs_opt_flow: True`. On 1.16+ the `EKF2_OF_CTRL` = 1 default has a downside: flow connected "just to try it" on a vehicle with GPS will also be fused; if you do not need it, set 0. Adjust the `SENS_FLOW_SCALE` scale last: first `SENS_FLOW_ROT` and the rangefinder height, because a rotation error looks like a scale error on one axis.
+
+{{/fw}}
 
 ### Place in the system
 

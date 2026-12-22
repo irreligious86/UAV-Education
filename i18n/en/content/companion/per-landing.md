@@ -53,6 +53,8 @@ Angles for a downward camera: angle_x = atan(x_n), angle_y = atan(y_n), where (x
 
 {{diagram:landing-loop|The precision landing loop: camera → detector → pose → LANDING_TARGET with the exposure timestamp → target filter in the autopilot → position loop during descent.}}
 
+{{fw:ardupilot}}
+
 ### ArduPilot: PLND
 Enabling: `PLND_ENABLED = 1`, source `PLND_TYPE` (1 MAVLink from a companion, 2 IR-LOCK, 3/4 SITL). Landing on the target works in LAND, in the landing phase of RTL, and in a mission on a LAND command. The parameters that decide the outcome:
 - `PLND_EST_TYPE`: 0 RawSensor, 1 KalmanFilter (the target filter smooths and survives short dropouts; recommended).
@@ -67,6 +69,10 @@ In practice a rangefinder is mandatory: both for converting angles into meters a
 
 {{diagram:precland-lost-target|With no target, the rangefinder height decides: above PLND_ALT_MAX it is not yet a problem, below PLND_ALT_MIN the landing continues, and in between PLND_STRICT decides: 0 lands right away, 1 and 2 retry after PLND_TIMEOUT and differ only in whether they land without the target.}}
 
+{{/fw}}
+
+{{fw:px4}}
+
 ### PX4: precision landing
 The standard path is the IR-LOCK infrared beacon: the `irlock` driver → `landing_target_estimator` → the `landing_target_pose` topic. Newer versions add the Vision Target Estimator for visual targets; check the documentation for your version for the supported sources (including targets sent by a companion over MAVLink). The modes are set by `param2` of the `MAV_CMD_NAV_LAND` command: 0 normal landing, 1 **Opportunistic** (precision landing only if the beacon is visible when landing is initiated), 2 **Required** (if it is not visible, search for it). Parameters:
 - `PLD_HACC_RAD`: the horizontal acceptance radius: while the offset is larger, the vehicle approaches horizontally instead of descending.
@@ -75,6 +81,8 @@ The standard path is the IR-LOCK infrared beacon: the `irlock` driver → `landi
 - `PLD_BTOUT`: how long the beacon may go unobserved before a search starts (Required) or a normal landing (Opportunistic).
 
 Note the logic both autopilots share: above a threshold, losing the target is a reason to stop and search; below it, keep going. That is not a coincidence but the only sensible answer to the physics: near the ground the camera goes blind from its own shadow and the short range, and climbing away from 30 cm is riskier than landing.
+
+{{/fw}}
 
 ### Landing phases and timing
 A typical sequence from 10 m: acquire the target (large marker) → center over the target until the error is < `XY_DIST_MAX` → descend at 0.5–1 m/s while holding → switch to the small marker at 2–3 m → final descent at 0.3 m/s → touchdown. With a 30 frames/s camera, 60 ms of latency and a 0.5 m/s descent, the vehicle drops 3 cm between the frame and the command. Wind does not push the vehicle off by "wind × latency": the autopilot's inertial loop holds the position, and the camera only refines where the target is. But for that the target filter has to compare the measurement with the vehicle position **at the time of the frame**, hence the exposure timestamp (which removes the jitter) and `PLND_LAG` (the constant part of the latency, used by ArduPilot to pick the attitude and position from its history). In the ArduPilot log you see it in the `PL` message: `Heal` (precision landing healthy), `TAcq` (acquired), `pX/pY` (estimated target position), `mX/mY/mZ` (measurement), `LastMeasMS`.
