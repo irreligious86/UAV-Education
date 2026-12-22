@@ -1203,17 +1203,18 @@ a.lesson-bar__btn[href]:hover, button.lesson-bar__btn:hover, .lesson-bar__btn[ar
 /* --- compact navigation (Alex, 22 Dec): screens under about 10 inches. The bound is a 10-inch tablet in portrait
    (800 CSS px wide and more) and in landscape (600 px high and more): phones in either orientation, small tablets
    (8 inches: 744 px) and folded or unfolded foldables stay below it. assets/app.js initNavAutoHide uses the same query.
-   No breadcrumbs (the lesson bar keeps its buttons, its empty crumbs keep them on the right); scrolling down hides the
-   site header, the triangle at the top centre brings it back. */
+   No breadcrumbs (the lesson bar keeps its buttons, its empty crumbs keep them on the right); the site header scrolls
+   away with the page, the triangle at the top centre pins it back to the top. */
 .nav-reveal { display: none; }
 @media not all and (min-width: 768px) and (min-height: 600px) {
   .gc-breadcrumb:not(.lesson-bar__crumbs) { display: none; }
   .lesson-bar__crumbs > *, .lesson-bar__crumbs::before { display: none; }
-  .site-header, body.has-lessonbar .site-header { position: sticky; top: 0; transition: top .2s ease; }
-  :where(html.nav-up) .site-header { top: calc(-1 * var(--hdr-h, 120px)); }   /* not a transform: the tab bar inside stays fixed to the screen */
-  :where(html:not(.nav-up)) .lesson-bar { top: var(--hdr-h, 0px); }
-  .lesson-bar { transition: top .2s ease; }
-  :where(html.nav-up) .nav-reveal {
+  /* the header is an ordinary block that scrolls with the page, so it reaches its place and leaves it together with
+     the content, never late; the triangle pins it (sticky) until the next scroll down */
+  .site-header, body.has-lessonbar .site-header { position: relative; }
+  html.nav-pin .site-header, html.nav-pin body.has-lessonbar .site-header { position: sticky; top: 0; }
+  :where(html.nav-pin) .lesson-bar { top: var(--hdr-h, 0px); }
+  :where(html.nav-away:not(.nav-pin)) .nav-reveal {
     display: grid; place-items: center; position: fixed; z-index: 11; top: 0; left: 50%; transform: translateX(-50%);
     width: 56px; height: 28px; padding: 0; border: 0; border-radius: 0 0 8px 8px; cursor: pointer;
     background: transparent; color: var(--gc-ink); opacity: .55; }
@@ -1221,7 +1222,6 @@ a.lesson-bar__btn[href]:hover, button.lesson-bar__btn:hover, .lesson-bar__btn[ar
   .nav-reveal:hover, .nav-reveal:focus-visible { opacity: .9; }
   .nav-reveal:focus-visible { outline: 2px solid var(--gc-accent-hud); outline-offset: -2px; }
 }
-@media (prefers-reduced-motion: reduce) { .site-header, .lesson-bar { transition: none; } }
 .page-lesson .module-body :is(h2, h3, h4)[id] { scroll-margin-top: 64px; }
 
 /* contents of the lesson: a list that drops from the bar; a rail beside the text on a wide screen */
