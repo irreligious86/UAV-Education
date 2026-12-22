@@ -12,6 +12,8 @@
  *                                   below the parent), modules as a helix hanging under their group
  *   project(p, cam, w, h)           world point -> {x, y, z (depth), f (pixels per unit at that depth)} or null
  *   fit(points, cam, w, h)          camera target and the nearest distance that shows all points at cam's yaw and pitch
+ *   floorY(points)                  height of the floor under the scene: a little below the lowest node
+ *   mix(rgb, to, k)                 [r, g, b] moved k (0..1) of the way towards `to`: light and shade of the spheres
  */
 (function () {
   "use strict";
@@ -123,8 +125,19 @@
     return { target: view.target, dist: dist };
   }
 
+  function floorY(points) {
+    var lo = Infinity;
+    points.forEach(function (p) { lo = Math.min(lo, p[1]); });
+    return (lo === Infinity ? 0 : lo) - LEVEL * 0.5;
+  }
+
+  function mix(rgb, to, k) {
+    return rgb.map(function (c, i) { return Math.round(c + (to[i] - c) * k); });
+  }
+
   var api = { buildTree: buildTree, walk: walk, count: count, defaultExpanded: defaultExpanded, visibleNodes: visibleNodes,
-              layout: layout, project: project, fit: fit, toCamera: toCamera, focal: focal };
+              layout: layout, project: project, fit: fit, toCamera: toCamera, focal: focal,
+              floorY: floorY, mix: mix };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") window.UAVCourse3D = api;
 })();
