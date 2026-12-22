@@ -209,6 +209,8 @@ for h in (30, 50, 100):
     print(f"0.5 m object at {h} m: {0.5/(h*p/f):.0f} px  (wide lens 2.75 mm: {0.5/(h*p/2.75e-3):.0f} px)")
 ```
 
+**How to run it and how to read it.** Save the block as `optics.py` and run `python3 optics.py` (on Windows, `py optics.py`); it uses only the standard library. The first three lines are the cameras from the table: sensor width, horizontal field of view and focal length in pixels at full resolution. Then come, for the CM3 in 2304×1296: the ground size of one pixel (GSD) and the frame footprint at three heights, the motion blur in pixels for several exposure times, the rolling shutter skew, and how many pixels a 0.5 m object gets. To try your own camera, change the numbers in `cams` and in the `W, Hh, p, f = ...` line.
+
 ```text
 CM3 (IMX708) 4.74 mm: sensor 6.45 mm, HFOV 68.5 deg, f_px(full 4608) 3386
 CM3 Wide 2.75 mm: sensor 6.45 mm, HFOV 99.1 deg, f_px(full 4608) 1964
@@ -332,6 +334,8 @@ if __name__ == "__main__":
     print(f"no distortion model: corner pixel (1270,710) really maps to ({a[0]:.1f},{a[1]:.1f}) -> error {np.hypot(1270-a[0],710-a[1]):.1f} px")
 ```
 
+**How to run it and how to read it.** Save the block as `calib_lab.py`, install the two libraries once (`python3 -m pip install numpy opencv-python-headless==5.0.0.93`; if pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), first make a virtual environment in that folder, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`) and run `python3 calib_lab.py`. It needs no camera: it draws the board views itself, calibrates three sets (A, B, C) and compares each result with the known truth. In each group: in how many views OpenCV found the board and how much of the frame they cover; the RMS reprojection error in pixels; the focal lengths fx, fy and the principal point cx, cy, with σ in brackets and the truth at the end; the distortion k1, k2; and how far a corner pixel lands from the truth after undistortion. The last line shows the same pixel with no distortion model at all.
+
 ```text
 [A: 25 views, tilt up to 40 deg] views used 25/25, coverage 55% of 40px cells
   RMS reprojection 0.297 px
@@ -359,6 +363,8 @@ Print a 9×6 board with 25 mm squares and check with a ruler that a square is ex
 ### Step 3. Capture
 USB or CSI: the code above, 640×480, fixed exposure; 30 s for the average FPS and drops. Compare BUFFERSIZE 1 and 4.
 
+**What to run.** "The code above" is the OpenCV + V4L2 block in the "Capture with minimal latency" section. Save it on the board with the camera as `capture.py`, install OpenCV (`python3 -m pip install opencv-python`, in a virtual environment as in step 2; on Raspberry Pi OS `sudo apt install python3-opencv` also works) and run `python3 capture.py`. It prints the average fps every 60 frames until you stop it with Ctrl+C. For BUFFERSIZE 4, change the number in the `CAP_PROP_BUFFERSIZE` line and run it again. For a CSI camera on a Pi or a Jetson, open it the way the line under that block shows.
+
 ### Step 4. Glass-to-glass latency
 A stopwatch on a phone → a photo of "screen vs OpenCV window" ×5 → the average. Then with display through `cv2.imshow` turned off (capture + a timestamp on the frame only), estimate the share of the display.
 
@@ -380,6 +386,8 @@ for k in range(20):
 print(f"latency median {np.median(lat):.0f} ms, p95 {np.percentile(lat, 95):.0f} ms")
 ```
 Point the camera so that the window fills almost the whole frame; the result also includes the latency of the monitor itself (5–20 ms), which does not matter when comparing options (USB versus CSI, MJPEG versus YUYV, BUFFERSIZE 1 versus 4).
+
+**How to run the flashing-screen test.** Save the block as `flash_latency.py` on a computer with a screen (this one needs the full `opencv-python`, not `-headless`, because it opens a window) and run `python3 flash_latency.py`. It switches the window 20 times and prints one line: the median and the 95th percentile of the latency in milliseconds. Run it once per option you compare.
 
 ### Step 5. Stream to QGC
 GStreamer UDP H.264 to QGC; glass-to-glass latency to the GCS screen; bitrate versus quality/latency (2 Mbit vs 8 Mbit).

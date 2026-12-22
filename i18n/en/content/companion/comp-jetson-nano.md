@@ -179,6 +179,8 @@ RAM 3100/3957MB (lfb 18x1MB) SWAP 535/4096MB (cached 22MB) CPU [95%@918,100%@918
 
 Format: `CPU [load%@MHz]` per core (`off` means the core is offline), `GR3D_FREQ` is GPU load and clock, `X@YC` are zone temperatures, `POM_5V_IN a/b` is the instantaneous and average power in mW.
 
+**Where to put it.** Make a folder `lab` and save the three lines into `tegrastats_sample.txt` in it, each sample on a single line, exactly as shown. All the scripts of this lab go into the same folder.
+
 ### Step 2. The parser
 `cc_health.py`, first half:
 
@@ -235,6 +237,8 @@ def lines_tegrastats(period):
     p = subprocess.Popen(["tegrastats", "--interval", str(int(period * 1000))], stdout=subprocess.PIPE, text=True)
     yield from (line.rstrip() for line in p.stdout)
 ```
+
+**How to put the script together.** `cc_health.py` is printed in two halves: save the block above and then the first block of step 3 one after the other into one file, `cc_health.py`, in the `lab` folder (the `main()` that reads the options is in the second half). With `--parse` the script only reads the file and prints one dictionary per sample, so it needs no pymavlink yet. The keys: RAM used in %, average CPU load in %, CPU clock in MHz, number of cores online, GPU load in % and, when the line has one, the GPU clock in MHz, the hottest temperature zone in °C and the input power in W.
 
 `python3 cc_health.py --parse tegrastats_sample.txt`:
 
@@ -360,6 +364,8 @@ python3 cc_health.py --link tcp:127.0.0.1:5813 --replay tegrastats_sample.txt --
 python3 sitl_tools.py nval ../sitl5/logs/00000001.BIN      # after stopping SITL
 ```
 
+**What you need and how to run it.** ArduCopter SITL built as in `ap-sitl`; the commands assume the checkout is in `/tmp/ardupilot`, so put your own path there. Save the second block as `sitl_tools.py` in `lab` and install pymavlink once (`python3 -m pip install pymavlink`, in a virtual environment if pip answers `externally-managed-environment`). `-I 5` starts SITL as instance 5, which moves all its ports up by 50: SERIAL0 to 5810 and SERIAL2 to 5813. Run the lines in order, starting in the folder that holds `lab` (the first line creates `sitl5` next to it): SITL starts in the background (`&`), `logon` turns on logging, `gcs 10` listens on the ground station port for 10 s in the background and writes `gcs_out.txt`, and the bridge sends six cycles from the sample file. Then stop SITL (for example `kill %1` in the same terminal) and run `nval` on its log. In the bridge output, `autopilot=3` means ArduPilot answered, and each `[n]` line is one sample sent: the hottest temperature, CPU, GPU load@clock (`None` when the sample has no clock), RAM and input power.
+
 Bridge output:
 
 ```
@@ -423,6 +429,8 @@ RestartSec=2
 [Install]
 WantedBy=multi-user.target
 ```
+
+**What this file is and how to use it.** A systemd unit, like the agent's in `px4-companion-jetson`: it starts the bridge at boot and restarts it. `Type=notify` with `WatchdogSec=10` means systemd waits for the script's `READY=1` and restarts it if `WATCHDOG=1` stops coming for 10 s. Copy `cc_health.py` to `/opt/uav/` (the path in `ExecStart`), create the unit with `sudo nano /etc/systemd/system/cc-health.service`, then run `sudo systemctl daemon-reload` and `sudo systemctl enable --now cc-health`; `journalctl -u cc-health -f` shows its output. TCP 5760 in `ExecStart` is `mavlink-router`'s port, so that service has to be set up first.
 
 `READY=1` goes out after the first flight controller heartbeat, `WATCHDOG=1` on every `tegrastats` line: if `tegrastats` or the port hangs, systemd restarts the service after 10 s. Record in your notes the table of the three lines from step 2 and the `NVAL` count from your own log.
 
