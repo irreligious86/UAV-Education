@@ -1455,7 +1455,7 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
     letter-spacing: .02em; text-transform: none; text-align: center; color: var(--gc-ink-muted); white-space: nowrap; }
   .site-header .gc-nav a[aria-current="page"] { color: var(--gc-accent-hud); background: none; border: 0; }
   :root:root .site-header .gc-nav a { border-radius: 0; }   /* over the soft pill: a tab or rail item is a square cell */
-  .site-header .quick-open { margin-left: auto; }   /* the nav no longer fills the header row */
+  .site-header .quick-open, .site-header .quick-open[hidden] + .site-lang { margin-left: auto; }   /* the nav no longer fills the header row */
   .site-header .gc-nav a:focus-visible { outline: 2px solid var(--gc-accent-hud); outline-offset: -2px; }
 }
 /* phone: the tab bar */
