@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Структура курса в 3D — UAV Education</title>
+  <meta name="description" content="Инженерный курс по БПЛА: от физики полёта до своих прошивок и бортовых компьютеров.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0b0f14">
+  <script>/* GitHub Pages copy -> https://learn.voron-cloud.uk (docs/DEPLOY-VPS.md) */(function(){try{if(location.hostname!=='irreligious86.github.io')return;var to='https://learn.voron-cloud.uk'+location.pathname.replace(/^\/UAV-Education/,'')+location.search,h=location.hash,skip=["uav-student:owner","uav-student:settings-owner","uav-student:sync-pending","uav-student:userdata-sync","uav-student:resumed"],d={},n=0;if(!localStorage.getItem('uav-moved')){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^uav-/.test(k)&&skip.indexOf(k)<0&&k.indexOf('exam-draft')<0){d[k]=localStorage.getItem(k);n++}}if(n){var p=btoa(unescape(encodeURIComponent(JSON.stringify(d))));if(p.length<1500000)h='#uav-import='+p}localStorage.setItem('uav-moved','1')}location.replace(to+h)}catch(e){}})();(function(){try{var m=/^#uav-import=(.+)$/.exec(location.hash);if(!m)return;var d=JSON.parse(decodeURIComponent(escape(atob(m[1]))));Object.keys(d).forEach(function(k){if(/^uav-/.test(k)&&localStorage.getItem(k)===null)localStorage.setItem(k,d[k])});history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();</script>
+  <script>/* colour theme before first paint (account settings, assets/account-page.js) */(function(){try{var s=JSON.parse(localStorage.getItem('uav-student:settings')||'{}')||{},t=s.theme,ok={"dark":"#0b0f0c","blue-horizon":"#070d16","pcb":"#07140f","amber-crt":"#0d0a05","neural":"#0d0a17","cryo":"#0e1318","night-ops":"#080000","daylight":"#ffffff","contrast":"#000000"},was={"dracula":"neural","catppuccin-mocha":"neural","nord":"cryo","one-dark":"cryo","tokyo-night":"blue-horizon","github-dark":"blue-horizon","solarized-dark":"pcb","github-light":"daylight"};if(t&&was[t]){t=s.theme=was[t];localStorage.setItem('uav-student:settings',JSON.stringify(s))}if(t&&ok[t]){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',ok[t])}}catch(e){}})();</script><script>/* interface skin before first paint (assets/app.js initSkin) */(function(){try{var k=localStorage.getItem('uav-student:skin');if(k==='soft-light' || k==='soft-dark'){document.documentElement.setAttribute('data-skin',k);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',k==='soft-light'?'#f2f3f7':'#0f1115')}}catch(e){}})();</script><script>/* guest or signed in, before first paint (assets/account.js keeps it current) */(function(){try{var u=false;for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i))){u=true;break}}document.documentElement.setAttribute('data-auth',u?'user':'guest')}catch(e){}})();</script>
+  <link rel="alternate" hreflang="ru" href="../pages/course-3d.html">
+  <link rel="alternate" hreflang="uk" href="../uk/pages/course-3d.html">
+  <link rel="alternate" hreflang="en" href="../en/pages/course-3d.html">
+  <script>/* go to the visitor's chosen language before anything paints (assets/i18n.js) */(function(){try{var c=localStorage.getItem('uav-lang'),h=document.documentElement.getAttribute('data-lang');if(!c||c===h||/[?&]lang=keep\b/.test(location.search))return;var l=document.querySelector('link[rel=alternate][hreflang="'+c+'"]');if(l)location.replace(l.href+location.search+location.hash)}catch(e){}})();</script>
+  <link rel="stylesheet" href="../lib/ground-control-ui/dist/ground-control.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../lib/ground-control-ui/dist/ground-control.js" defer></script>
+  <script src="../assets/i18n.js"></script>
+  <script src="../assets/progress-store.js" defer></script>
+  <script src="../assets/backend-config.js" defer></script>
+  <script src="../assets/account.js" defer></script>
+  <script src="../assets/grading.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+  <script src="../assets/fw-filter.js" defer></script>
+  <script src="../assets/lesson-ref.js" defer></script>
+  <script src="../assets/uav-quiz.js" defer></script>
+  <script src="../assets/uav-tasks.js" defer></script>
+  <script src="../assets/offline.js" defer></script>
+  <script src="../assets/history.js" defer></script>
+  <script src="../assets/user-data.js" defer></script>
+  <script src="../assets/notes.js" defer></script>
+  <script src="../assets/nav.js" defer></script>
+  <link rel="stylesheet" href="../assets/course-3d.css">
+  <script src="../assets/course-3d.js" defer></script>
+  <script src="../assets/course-3d-page.js" defer></script>
+</head>
+<body class="gc-root page-wide" data-base="../" data-root="../">
+  <header class="site-header">
+    <div class="gc-container site-header__inner">
+      <a class="site-brand" href="../index.html"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Education</span></a>
+      <nav class="gc-nav" aria-label="Разделы сайта">
+        <a href="../index.html" aria-current="page">Курс</a>
+        <a href="../ref/index.html">Справочник</a>
+        <a href="../pages/glossary.html">Глоссарий</a>
+        <a href="../pages/fails.html">Фейлы</a>
+        <a href="../pages/search.html">Поиск</a>
+      </nav>
+      <button type="button" class="quick-open" data-quick-open hidden aria-label="Быстрый переход" title="Быстрый переход"><span aria-hidden="true">⌕</span><kbd aria-hidden="true">/</kbd></button>
+      <label class="site-lang"><span class="visually-hidden">Язык</span><select data-lang-select aria-label="Язык"><option value="ru" lang="ru" selected>RU · Русский</option><option value="uk" lang="uk">UK · Українська</option><option value="en" lang="en">EN · English</option></select></label>
+      <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="Настройки" title="Настройки"><span aria-hidden="true">⚙</span></summary>
+        <div class="site-settings__panel">
+          <label class="site-settings__row"><span class="gc-label gc-muted">Оформление</span><select data-setting="theme"><option value="dark">Штатный — зелёный, по умолчанию</option><option value="blue-horizon">Высотный — сине-голубой</option><option value="pcb">Плата — паяльная маска и медь</option><option value="amber-crt">Янтарный терминал</option><option value="neural">Нейроядро — фиолетовый</option><option value="cryo">Криорежим — холодная сталь</option><option value="night-ops">Ночной вылет — красная подсветка</option><option value="daylight">Дневной — светлый чертёж</option><option value="contrast">Высокий контраст</option></select></label>
+          <label class="site-settings__row"><span class="gc-label gc-muted">Стиль интерфейса</span><select data-skin-select><option value="console">Бортовая консоль, по умолчанию</option><option value="soft-light">Мягкий — светлый</option><option value="soft-dark">Мягкий — тёмный</option></select></label>
+          <label class="site-settings__row"><span class="gc-label gc-muted">Мой путь по прошивке</span><select data-setting="firmwarePath"><option value="">не выбран</option><option value="betaflight">Betaflight</option><option value="inav">INAV</option><option value="ardupilot">ArduPilot</option><option value="px4">PX4</option></select></label>
+          <label class="acc-check"><input type="checkbox" data-ready-only> Показывать только готовые модули</label>
+          <label class="acc-check"><input type="checkbox" data-lesson-tips checked> Показывать подсказки к ссылкам на уроки</label>
+          <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> Открывать курс сразу на уроке, где я остановился</label>
+          <label class="acc-check user-only"><input type="checkbox" data-setting="notesPanel"> Открывать панель конспекта на странице урока</label>
+          <p class="gc-muted site-settings__note guest-only">Ты без аккаунта: настройки и язык хранятся только в этом браузере. Войди в кабинет — и они будут с тобой на любом устройстве.</p>
+          <p class="gc-muted site-settings__note user-only-note" data-setting-saved aria-live="polite">Настройки и язык хранятся в твоём аккаунте и применяются на любом устройстве после входа.</p>
+        </div>
+      </details>
+    </div>
+  </header>
+  <main class="gc-container site-main">
+    <h1 class="gc-display">Структура курса в 3D</h1>
+    <p class="gc-muted">Курс деревом: треки и элективы, в них модули. Нажми на ветку, чтобы развернуть или свернуть её, на модуль — чтобы увидеть сведения о нём. Вращение: тяни одним пальцем или мышью; масштаб: щипок или колесо; сдвиг: двумя пальцами или с клавишей Shift.</p>
+    <div class="c3d" data-c3d hidden>
+      <canvas class="c3d__canvas" role="img" aria-label="Трёхмерное дерево курса. Та же структура списком — ниже на странице."></canvas>
+      <div class="c3d__bar">
+        <button type="button" class="gc-tag" data-c3d-act="expand">Развернуть всё</button>
+        <button type="button" class="gc-tag" data-c3d-act="collapse">Свернуть всё</button>
+        <button type="button" class="gc-tag" data-c3d-act="reset">Сбросить вид</button>
+        <button type="button" class="gc-tag" data-c3d-act="full" aria-pressed="false">На весь экран</button>
+      </div>
+      <div class="c3d__info" data-c3d-info aria-live="polite" hidden></div>
+    </div>
+    <p class="gc-callout" data-state="critical" data-c3d-error hidden>Не удалось загрузить данные курса.</p>
+    <p class="c3d__keys gc-muted"><span>Цвет модуля — уровень:</span><span class="c3d__key" data-level="L1">L1</span><span class="c3d__key" data-level="L2">L2</span><span class="c3d__key" data-level="L3">L3</span><span class="c3d__key" data-level="L4">L4</span></p>
+    <section class="c3d-tree">
+      <h2 class="gc-title">Дерево курса</h2>
+      <details data-c3d-node="core" open><summary>Треки <span class="gc-muted">· 151</span></summary>
+        <details data-c3d-node="g:foundation"><summary>Фундамент <span class="gc-muted">· 16</span></summary>
+          <ul>
+            <li><a href="../m/f-physics.html">Как летает мультиротор</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/f-mechanics.html">Механика полёта: силы, моменты, уравнения движения</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/f-electricity-101.html">Электричество и измерения 101</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/f-power.html">Питание: LiPo, Li-Ion, BEC</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/f-motors-esc.html">Моторы, ESC и DShot</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/f-aero-props.html">Аэродинамика пропеллера и подбор силовой установки</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/f-fc-sensors.html">Полётный контроллер и сенсоры</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/f-frame-mech.html">Рама, механика и вибрации</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/bf-pid-reg-in-bf.html">PID-регулятор в Betaflight</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/f-safety.html">Безопасность и предполётный чек</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/f-regulations.html">Правила, зоны и ответственность оператора</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/f-components-choice.html">Выбор компонентов под задачу и бюджет</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/f-starter-kit.html">Первый комплект: пульт, очки, аппарат и бюджет</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/f-micro-whoop.html">Вупы и микро: 1S/2S, AIO, SPI-приёмники и разъёмы</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/eng-method-101.html">Инженерный метод 101: требования, архитектура, тесты, документация</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/tools-overview.html">Инструменты: Configurator, GCS, git</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+          </ul>
+        </details>
+        <details data-c3d-node="g:operator"><summary>Оператор <span class="gc-muted">· 24</span></summary>
+          <ul>
+            <li><a href="../m/ops-pilot-training.html">Как научиться летать: симулятор, акро и первые сто батарей</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/bf-intro.html">Введение в Betaflight</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/bf-ports.html">Порты и приёмник</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/link-protocols.html">SBUS, CRSF и инверсия UART</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/bf-modes-osd.html">Режимы и OSD</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/bf-failsafe.html">Failsafe: стадии и тест по свитчу</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/link-edgetx.html">Пульт на EdgeTX: модели, миксы, телеметрия и модули</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/link-elrs-start.html">ExpressLRS с нуля: железо, прошивка, бинд, полётный контроллер</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/link-elrs.html">ExpressLRS: packet rate, телеметрия, LQ</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/tx-lua-widgets.html">Lua-виджеты EdgeTX: свой экран телеметрии</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/tx-lua-firmware.html">Скрипты пульта для каждой прошивки: Betaflight, INAV, ArduPilot, PX4</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/link-vtx.html">VTX-таблицы и смена видеоканала</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/bf-setup-scratch.html">Betaflight с нуля: от пустой платы до первого висения</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/bf-arming-safety.html">Почему не армится и как не улететь: флаги арма, runaway takeoff, yaw spin recovery</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/link-digital-video.html">Цифровое FPV-видео: DJI, Walksnail, HDZero, OpenIPC</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/bf-hd-osd-video.html">Цифровое видео на Betaflight: DJI, Walksnail, HDZero — подключение, OSD и настройка</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/link-telemetry-radios.html">Телеметрийные радиомодемы: SiK, RFD900, ELRS MAVLink, IP-радио и LTE</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/ops-weather.html">Погода и планирование полёта: ветер, плотностная высота, холод, обледенение</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/ops-field.html">Полевые операции и работа команды</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/ops-case-studies.html">Разбор реальных аварий</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/ops-maintenance.html">Обслуживание и надёжность: журналы, ресурс батарей, регламент, MTBF</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/diag-troubleshooting.html">Дерево диагностики: дрон не взлетает</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/diag-logs.html">Разбор лога после инцидента: один порядок для Betaflight, INAV, ArduPilot и PX4</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/per-fpv-footage.html">Съёмка с FPV: экшн-камера, ND-фильтры, Gyroflow и DVR</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+          </ul>
+        </details>
+        <details data-c3d-node="g:electronics"><summary>Электроника и радио <span class="gc-muted">· 13</span></summary>
+          <ul>
+            <li><a href="../m/el-power-design.html">Схемотехника питания борта</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/el-measure.html">Измерения: мультиметр, осциллограф, логический анализатор</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/el-bench-power.html">Питание на стенде: лабораторный блок питания, электронная нагрузка и температура</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/el-battery-packs.html">Сборки Li-Ion и LiFePO4: элементы, сварка, BMS</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/el-emi.html">Помехи и электромагнитная совместимость</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/rf-antennas.html">Антенны, поляризация и диаграммы направленности</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/rf-link-budget.html">Бюджет радиолинка и дальность</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/rf-link-quality.html">Качество радиолинка: помехи, гармоники, КСВ и настройки, которые решают</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/el-peripherals.html">Подключение периферии: UART, I2C, CAN на практике</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/el-dronecan.html">DroneCAN: шина CAN на борту, узлы, ESC и прошивка периферии</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/el-wiring.html">Пайка, жгуты и надёжность соединений</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/el-redundancy.html">Резервирование на борту: X8, гекса, питание и сигналы</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/el-kicad.html">Проектирование платы в KiCad: от схемы до заказа, разводка для ЭМС</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+          </ul>
+        </details>
+        <details data-c3d-node="g:designer"><summary>Конструктор <span class="gc-muted">· 4</span></summary>
+          <ul>
+            <li><a href="../m/des-sizing.html">Проектирование под задачу: ТЗ → масса, энергия, тяга, конфигурация</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/des-thrust-stand.html">Тяговый стенд: тензодатчик + HX711, ток, обороты, КПД</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/aero-stability.html">Самолёт: устойчивость, центровка, статический запас, поляра</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/ctl-allocation.html">Миксер и распределение управления: матрица, насыщение, PX4 Control Allocation, наклонные моторы</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+          </ul>
+        </details>
+        <details data-c3d-node="g:integrator"><summary>Интегратор <span class="gc-muted">· 19</span></summary>
+          <ul>
+            <li><a href="../m/data-python.html">Python для анализа полётных данных</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/ctl-signals.html">Сигналы и спектры: что видит гироскоп</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/bf-blackbox.html">Blackbox</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/bf-motor-balance.html">Механика до PID: баланс моторов по логу</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/bf-filters.html">Фильтры</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/f-esc-firmware.html">Прошивка ESC: Bluejay, AM32, BLHeli_32 и настройка регулятора</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/bf-rpm-filter.html">RPM-фильтр: кейс «свистящего» 10&quot;</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/ctl-theory.html">Теория управления: устойчивость, запасы, каскады</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/ctl-sysid.html">Идентификация системы: чирп, частотная характеристика, модель для тюнинга</a> <span class="gc-tag" title="L4 — Эксперт">L4</span></li>
+            <li><a href="../m/bf-pid.html">Настройка PID по данным</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/bf-tuning-method.html">Метод A/B: тюнинг как эксперимент</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/bf-rates-rc.html">Рейты, RC smoothing и feedforward: от стика до setpoint</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/bf-adjustments.html">Подстройки в полёте: вкладка Adjustments, `adjrange` и VTX на тумблере</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/bf-features-tour.html">Остальные режимы и функции Betaflight: turtle, launch control, 3D, acro trainer, Angle/Horizon, dynamic idle, camera control</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/bf-cli.html">CLI и remap</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/bf-cli-automation.html">Автоматизация CLI по serial</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/bf-gps-setup.html">GPS в Betaflight: модули M8/M10, конфигурация, точность и домашняя точка</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/bf-servos-pwm.html">Сервы, PWM и таймеры: `resource SERVO`, `servo`, `smix`, SERVO_TILT и channel forwarding</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/bf-led-buzzer.html">Светодиоды, пищалка и маячки: LED_STRIP, `led` / `color` / `mode_color`, beeper, DShot beacon</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+          </ul>
+        </details>
+        <details data-c3d-node="g:estimation"><summary>Оценка состояния и навигация <span class="gc-muted">· 11</span></summary>
+          <ul>
+            <li><a href="../m/est-sensors.html">Датчики IMU: физика, ошибки, калибровка</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/est-attitude.html">Ориентация: углы Эйлера, кватернионы, комплементарный фильтр</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/est-kalman.html">Фильтр Калмана на пальцах и EKF</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/est-gnss.html">GNSS: как работает GPS, ошибки, RTK</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/ap-ekf.html">EKF и навигация</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/ap-ahrs-choice.html">EKF3, EKF2 или DCM: как ArduPilot оценивает положение и что выбрать</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/est-alt-sources.html">Высота и позиция без GPS: баро, дальномер, оптический поток</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/nav-resilience.html">Устойчивость навигации и связи к помехам</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/nav-rtk.html">RTK/PPK: база и ровер, NTRIP, moving baseline, GPS yaw</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/nav-indoor.html">Без GNSS: оптический поток, UWB, motion capture и внешняя навигация в EKF</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/nav-terrain.html">Следование рельефу: terrain data, дальномер, TERRAIN_*, безопасность</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+          </ul>
+        </details>
+        <details data-c3d-node="g:autonomy"><summary>Автономия <span class="gc-muted">· 26</span></summary>
+          <ul>
+            <li><a href="../m/ap-quick-firmware.html">ArduPilot коротко: прошивка и первое подключение к Mission Planner</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/ap-quick-calib.html">ArduPilot коротко: калибровки акселерометра, компаса и радио</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/ap-quick-prearm.html">ArduPilot коротко: почему коптер не армится</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/ap-intro.html">Введение в ArduPilot</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/ap-sitl.html">SITL: дрон без дрона</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/ap-setup-scratch.html">ArduPilot с нуля: Copter через Mission Planner / QGC</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/ap-osd-video.html">OSD и видео в ArduPilot: MAX7456, MSP DisplayPort (DJI, Walksnail, HDZero), экраны OSDn, VTX</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/ap-outputs.html">Выходы ArduPilot: SERVOn_FUNCTION, таймерные группы, DShot/BDShot, BLHeli, сервы, GPIO и реле</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/ap-sensors.html">Датчики ArduPilot на столе: компас (MagFit, Large Vehicle), airspeed, несколько АКБ</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/ap-notify.html">Светодиоды и пищалка в ArduPilot: NTF_*, NeoPixel/ProfiLED, buzzer, DShot-маяк</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/tools-gazebo.html">Симуляция в Gazebo: миры, датчики, камера в ROS 2 и сценарные тесты</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/ap-missions.html">Миссии и планирование</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/ctl-guidance.html">Наведение и траектории: pure pursuit, L1, S-кривые, minimum snap</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/ap-logs.html">Логи ArduPilot: разбор полёта</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/ap-lua.html">Lua: сценарии и fault injection</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/ap-heavy.html">Тяжёлые платформы: X8 и окто</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/aero-wing.html">Аэродинамика крыла и самолётные режимы</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/ap-setup-plane.html">ArduPlane с нуля: сервы, рули, airspeed, failsafe крыла</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/ap-vtol-anatomy.html">QuadPlane изнутри: где самолёт, а где коптер</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/ap-quadplane.html">QuadPlane и tilt-rotor VTOL</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/ap-vtol-modes.html">Режимы и переходы VTOL в ArduPilot</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/ap-tuning.html">Тюнинг ArduPilot: AUTOTUNE, фильтры, notch по ESC</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/ap-aux-tune.html">Тумблеры и крутилки: RCx_OPTION, TUNE и подстройка в полёте</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/ap-payload.html">Полезная нагрузка в ArduPilot: камера, подвес, реле, сброс и лебёдка — проводка и параметры</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/ap-plane-tuning.html">Тюнинг ArduPlane: AUTOTUNE крыла, TECS, навигация L1, посадка</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/ap-safety-fs.html">Отказоустойчивость: failsafe, геозона, FMEA полёта</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+          </ul>
+        </details>
+        <details data-c3d-node="g:engineer"><summary>Инженер: код на борту <span class="gc-muted">· 26</span></summary>
+          <ul>
+            <li><a href="../m/comp-intro.html">Companion: зачем и где граница</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/comp-mavlink.html">MAVLink и MAVSDK</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/mav-protocol.html">MAVLink изнутри: кадр, CRC, диалекты, подпись</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/mav-services.html">Микросервисы MAVLink: команды, параметры, миссии, потоки</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/mav-sdk.html">Библиотеки над MAVLink: pymavlink, MAVSDK, MAVROS — что и когда</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/comp-esp32.html">ESP32 и периферия</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/emb-basics.html">Embedded: прерывания, таймеры, DMA, RTOS</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/emb-protocols.html">UART, I2C, SPI, CAN на уровне сигналов и драйверов</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/comp-raspberry.html">Raspberry Pi + ArduPilot</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/comp-resilient-linux.html">Живучий бортовой Linux: деградация, store-and-forward, read-only root, watchdog</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/comp-field-updates.html">Обновления в поле: A/B-слоты, пробная загрузка и откат без кирпича</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/comp-own-distro.html">Свой бортовой дистрибутив: Buildroot, Yocto или собранная Raspberry Pi OS</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/comp-jetson-nano.html">Jetson Nano как компаньон: что он может, чего нет и как выжать максимум</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/mav-routing.html">Маршрутизация и транспорт MAVLink: радио, 4G, несколько GCS</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/f-remote-id-security.html">Remote ID и безопасность аппарата: трансляция, подпись MAVLink, защита прошивки</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/mav-component.html">Свой компонент MAVLink: датчик, параметры, сообщения</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/payload-gimbal.html">Подвесы и полезная нагрузка: MAVLink Gimbal v2, камера, сброс</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/ap-companion.html">Companion + ArduPilot: управление из кода</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/mav-multi-vehicle.html">Несколько аппаратов: адресация, разнесение, строй и супервизор</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/bf-custom.html">Свои сборки прошивок</a> <span class="gc-tag" title="L4 — Эксперт">L4</span></li>
+            <li><a href="../m/fw-reading.html">Как читать исходники прошивки: Betaflight и ArduPilot</a> <span class="gc-tag" title="L4 — Эксперт">L4</span></li>
+            <li><a href="../m/eng-docs.html">Инженерная документация: схемы, таблицы, записи, отчёты</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/eng-systems.html">Системная инженерия: требования, FMEA, документация, тесты</a> <span class="gc-tag" title="L4 — Эксперт">L4</span></li>
+            <li><a href="../m/eng-ci-configs.html">CI и версионирование конфигов и кода</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/eng-career.html">Профессия в беспилотниках: роли, навыки, сертификаты, портфолио</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/ops-applications.html">Прикладные сегменты: агро, инспекция, доставка, шоу</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+          </ul>
+        </details>
+        <details data-c3d-node="g:perception"><summary>Восприятие и интеллект <span class="gc-muted">· 12</span></summary>
+          <ul>
+            <li><a href="../m/per-camera.html">Камеры и видеопоток на companion</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/per-geometry.html">Геометрия камеры: от пикселя до точки на земле</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/per-cv.html">Компьютерное зрение: от OpenCV до нейросетей</a> <span class="gc-tag" title="L4 — Эксперт">L4</span></li>
+            <li><a href="../m/per-yolo.html">YOLO для дронов: от размеченных кадров до детектора на борту</a> <span class="gc-tag" title="L4 — Эксперт">L4</span></li>
+            <li><a href="../m/per-edge-ml.html">ML на борту: бюджет, квантование, оценка, сопровождение</a> <span class="gc-tag" title="L4 — Эксперт">L4</span></li>
+            <li><a href="../m/per-visual-nav.html">Визуальная навигация: оптический поток, VIO, SLAM обзорно</a> <span class="gc-tag" title="L4 — Эксперт">L4</span></li>
+            <li><a href="../m/nav-vtrn.html">Ориентирование по местности камерой: кадр против карты, визуальная одометрия и возврат без GNSS</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/per-mapping.html">Картографирование: съёмка, геопривязка, фотограмметрия</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/per-landing.html">Точная посадка по маркеру: ArUco, LANDING_TARGET, PLND</a> <span class="gc-tag" title="L4 — Эксперт">L4</span></li>
+            <li><a href="../m/per-depth-avoid.html">Глубина и обход препятствий: датчики, OBSTACLE_DISTANCE, алгоритмы</a> <span class="gc-tag" title="L4 — Эксперт">L4</span></li>
+            <li><a href="../m/per-tracking.html">Слежение и управление по цели</a> <span class="gc-tag" title="L4 — Эксперт">L4</span></li>
+            <li><a href="../m/per-vision-pipeline.html">Машинное зрение на борту от и до: калибровка → детекция → трекинг → геопривязка → команда</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+          </ul>
+        </details>
+      </details>
+      <details data-c3d-node="electives" open><summary>Элективы <span class="gc-muted">· 40</span></summary>
+        <details data-c3d-node="g:inav"><summary>Электив: INAV <span class="gc-muted">· 17</span></summary>
+          <ul>
+            <li><a href="../m/inav-intro.html">Введение в INAV</a> <span class="gc-tag" title="L1 — Оператор">L1</span></li>
+            <li><a href="../m/inav-gps.html">GPS, компас и RTH в INAV</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/inav-setup-scratch.html">INAV с нуля: GPS-квадрокоптер</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/inav-sensors-extra.html">Дополнительные датчики INAV: дальномер и SURFACE, оптический поток, пито, температура</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/inav-mc-tuning.html">Настройка мультиротора в INAV: PID, рейты, фильтры, EZ Tune и навигационные PID</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/inav-blackbox.html">Логи INAV: Blackbox, разбор навигации и failsafe, свой скрипт на CSV</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/inav-cli-backup.html">CLI INAV: все команды, diff/dump и профили, бэкап, восстановление и переезд 7 → 8 → 9</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/inav-setup-wing.html">INAV с нуля: крыло</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/inav-osd-hd.html">OSD в INAV: аналог и HD (DJI O3/O4, Walksnail, HDZero), раскладки, тревоги, свои элементы</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/inav-adjustments.html">Подстройки в полёте INAV: adjrange, стик-команды, профили, OSD-меню</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/inav-telemetry-gcs.html">Телеметрия и связь INAV: CRSF/SmartPort/LTM/MAVLink, MSP RC, Bluetooth и наземные станции</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/inav-missions.html">Миссии INAV: waypoints и CLI wp</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/inav-wing.html">Крыло на INAV: миксер, автозапуск, autotune</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/inav-geozones-landing.html">Геозоны, safehome, trackback и автопосадка крыла в INAV</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/inav-mixer-vtol.html">Миксер INAV целиком: mmix/smix, выходы и таймеры, флапероны, подвесы, mixer profiles и VTOL</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/inav-ipf.html">INAV Programming Framework</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/inav-led-pinio-beeper.html">Свет, PINIO, пищалка и триггер камеры в INAV</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+          </ul>
+        </details>
+        <details data-c3d-node="g:px4"><summary>Электив: PX4 <span class="gc-muted">· 14</span></summary>
+          <ul>
+            <li><a href="../m/px4-intro.html">Введение в PX4</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/px4-setup-scratch.html">PX4 с нуля: Vehicle Setup в QGroundControl</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/px4-safety-return.html">PX4: арм, failsafe, Return и геозона — полная матрица</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/px4-rc-tuning.html">PX4: режимы на тумблерах, AUX-каналы и подстройка в полёте (RC_MAP_PARAM)</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/px4-logs.html">Логи PX4: ULog, Flight Review и свой разбор на pyulog</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/px4-outputs-servos.html">Выходы PX4: функции, таймеры, сервы, поверхности, реле</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/px4-architecture.html">Архитектура PX4: модули и uORB</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/px4-console-params.html">Консоль и параметры PX4: nsh/pxh, param, listener, status, бэкап</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/px4-hardware-peripherals.html">Периферия PX4: GPS/компас, дальномер, airspeed, телеметрия, DroneCAN, OSD, LED и пищалка</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/px4-camera-gimbal.html">PX4: подвес, триггер камеры и геотеги</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/px4-setup-vtol.html">PX4 с нуля: самолёт и VTOL</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/px4-control.html">Контуры управления и тюнинг PX4</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/px4-ros2.html">PX4 и ROS 2: uXRCE-DDS и offboard</a> <span class="gc-tag" title="L4 — Эксперт">L4</span></li>
+            <li><a href="../m/px4-companion-jetson.html">PX4 + Jetson Orin: companion по UART, MAVLink и uXRCE-DDS</a> <span class="gc-tag" title="L4 — Эксперт">L4</span></li>
+          </ul>
+        </details>
+        <details data-c3d-node="g:endtoend"><summary>Электив: сквозной инженерный проект <span class="gc-muted">· 0</span></summary>
+          <ul>
+          </ul>
+        </details>
+        <details data-c3d-node="g:math"><summary>Электив: Математический фундамент <span class="gc-muted">· 3</span></summary>
+          <ul>
+            <li><a href="../m/math-linalg-rot.html">Векторы, матрицы и вращения: язык ориентации</a> <span class="gc-tag" title="L2 — Интегратор">L2</span></li>
+            <li><a href="../m/math-ode-dyn.html">Дифференциальные уравнения и динамика: от мотора до контура</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/math-prob-est.html">Вероятность и оценивание: шум, гауссианы, слияние</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+          </ul>
+        </details>
+        <details data-c3d-node="g:ros2"><summary>Электив: ROS 2 на борту <span class="gc-muted">· 6</span></summary>
+          <ul>
+            <li><a href="../m/ros2-basics.html">ROS 2 для борта: узлы, топики, QoS, tf2, bag</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/ros2-px4.html">ROS 2 + PX4: uXRCE-DDS, offboard-узел как автомат состояний</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/ros2-ardupilot.html">ROS 2 + ArduPilot: AP_DDS и MAVROS, один узел — два маршрута</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/ros2-app-arch.html">Архитектура бортового приложения на ROS 2: узлы, lifecycle, watchdog</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/ros2-nav.html">Навигация и обход препятствий: карты, планировщики, уставки</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+            <li><a href="../m/ros2-from-ros1.html">Из ROS 1 в ROS 2: читать старые проекты и переносить их</a> <span class="gc-tag" title="L3 — Специалист">L3</span></li>
+          </ul>
+        </details>
+      </details>
+    </section>
+  </main>
+  <footer class="gc-container site-footer gc-muted">
+    <p>Открытый курс · <a href="https://github.com/irreligious86/UAV-Education">исходники на GitHub</a> · <a href="https://github.com/irreligious86/UAV-Education/blob/main/ROADMAP.md">план развития</a> · <a href="../curriculum/curriculum.html">для разработчика</a> · <a href="../curriculum/growth.html">рост курса</a> · CC BY-NC-SA 4.0</p>
+  </footer>
+</body>
+</html>
