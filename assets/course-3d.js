@@ -14,6 +14,9 @@
  *   fit(points, cam, w, h)          camera target and the nearest distance that shows all points at cam's yaw and pitch
  *   floorY(points)                  height of the floor under the scene: a little below the lowest node
  *   mix(rgb, to, k)                 [r, g, b] moved k (0..1) of the way towards `to`: light and shade of the spheres
+ *   openAlone(node, expanded)       opens `node` and folds every other node at its depth or deeper, in place
+ *   roles(root, focus)              id -> "focus" (the opened node and its subtree), "path" (its ancestors) or "ghost";
+ *                                   with no focus every node is "focus"
  */
 (function () {
   "use strict";
@@ -135,9 +138,28 @@
     return rgb.map(function (c, i) { return Math.round(c + (to[i] - c) * k); });
   }
 
+  function depth(n) { var d = 0; for (var a = n.parent; a; a = a.parent) d++; return d; }
+
+  function openAlone(node, expanded) {   // folds every other node at node's depth or deeper, in either branch
+    expanded.add(node.id);
+    var top = node; while (top.parent) top = top.parent;
+    var keep = new Set(), d = depth(node);
+    walk(node, function (x) { keep.add(x.id); });
+    walk(top, function (x) { if (!keep.has(x.id) && depth(x) >= d) expanded.delete(x.id); });
+  }
+
+  function roles(root, focus) {   // "focus" for the opened node and all inside it, "path" above it, "ghost" for the rest
+    var out = {};
+    walk(root, function (x) { out[x.id] = focus ? "ghost" : "focus"; });
+    if (!focus) return out;
+    walk(focus, function (x) { out[x.id] = "focus"; });
+    for (var a = focus.parent; a; a = a.parent) out[a.id] = "path";
+    return out;
+  }
+
   var api = { buildTree: buildTree, walk: walk, count: count, defaultExpanded: defaultExpanded, visibleNodes: visibleNodes,
               layout: layout, project: project, fit: fit, toCamera: toCamera, focal: focal,
-              floorY: floorY, mix: mix };
+              floorY: floorY, mix: mix, openAlone: openAlone, roles: roles };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") window.UAVCourse3D = api;
 })();
