@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-22T11:41:07+00:00",
- "head": "01c17e70",
+ "generated_at": "2026-12-22T13:08:07+00:00",
+ "head": "1855008e",
  "totals": {
   "day": "2026-12-22",
   "date": "2026-12-22T23:59:59Z",
-  "commits": 8,
+  "commits": 10,
   "modules_added": 0,
   "modules_touched": 6,
   "content_lines_added": 20,
@@ -15,7 +15,7 @@
   "modules_total": 191,
   "words_total": 847300,
   "diagrams_total": 385,
-  "commits_total": 832,
+  "commits_total": 834,
   "fc_errors_total": 241,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -594,7 +594,7 @@
   {
    "day": "2026-12-22",
    "date": "2026-12-22T23:59:59Z",
-   "commits": 8,
+   "commits": 10,
    "modules_added": 0,
    "modules_touched": 6,
    "content_lines_added": 20,
@@ -4816,7 +4816,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 6,
-   "section": "electronics",
+   "section": "tools",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -6108,7 +6108,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "inav",
+   "section": "px4",
    "modules": [
     "inav-gps",
     "inav-intro",
@@ -6240,7 +6240,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "foundation",
    "modules": [
     "comp-esp32",
     "comp-raspberry",
@@ -7294,7 +7294,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "betaflight",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -7320,7 +7320,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-logs",
     "data-python",
@@ -7346,7 +7346,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -7398,7 +7398,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "estimation",
+   "section": "foundation",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -7451,7 +7451,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "foundation",
    "modules": [
     "comp-intro",
     "eng-systems",
@@ -8388,7 +8388,7 @@
    "diagram_scripts": 0,
    "task_banks": 3,
    "quiz_banks": 4,
-   "section": "electronics",
+   "section": "foundation",
    "modules": [
     "diag-troubleshooting",
     "el-measure",
@@ -11892,7 +11892,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 3,
-   "section": "ros2",
+   "section": "estimation",
    "modules": [
     "est-gnss",
     "per-visual-nav",
@@ -16831,7 +16831,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-ekf",
     "ap-intro",
@@ -20157,7 +20157,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "foundation",
    "modules": [
     "el-dronecan",
     "ops-field"
@@ -20246,7 +20246,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "foundation",
    "modules": [
     "ctl-signals",
     "ops-pilot-training"
@@ -23177,7 +23177,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "inav",
+   "section": "foundation",
    "modules": [
     "diag-logs",
     "inav-blackbox"
@@ -23853,7 +23853,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-sitl",
     "diag-troubleshooting"
@@ -24171,7 +24171,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "betaflight",
    "modules": [
     "bf-setup-scratch",
     "el-power-design"
@@ -24815,6 +24815,48 @@
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "fix"
+  },
+  {
+   "sha": "6948d80b",
+   "date": "2026-12-22T13:47:06+02:00",
+   "day": "2026-12-22",
+   "subject": "Merge pull request #83 from irreligious86/audit/batch-2026-12-22e",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "1855008e",
+   "date": "2026-12-22T13:05:39+00:00",
+   "day": "2026-12-22",
+   "subject": "Fix bf-modes-osd quiz: ANGLE on a switch is not a condition of the failsafe landing (A-233)",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 2,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 1,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "i18n"
   }
  ]
 }
