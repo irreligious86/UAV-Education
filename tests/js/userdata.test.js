@@ -108,8 +108,9 @@ test("settings: only known keys with the right types reach the server", () => {
   assert.deepStrictEqual(cleanSettings({ theme: "dracula" }), { theme: "neural" });
   assert.deepStrictEqual(cleanSettings({ readyOnly: "no", notesPanel: 1 }), {});   // no coercion
   assert.deepStrictEqual(cleanSettings({ firmwarePath: "Bad Path" }), {});
-  // the skin and the hint-card switch (supabase/migrations/0017)
-  assert.deepStrictEqual(cleanSettings({ skin: "soft-dark", lessonTips: false }), { skin: "soft-dark", lessonTips: false });
+  // the hint-card switch (supabase/migrations/0017); the old soft "skin" becomes the theme
+  assert.deepStrictEqual(cleanSettings({ skin: "soft-dark", lessonTips: false }), { theme: "soft-dark", lessonTips: false });
+  assert.deepStrictEqual(cleanSettings({ theme: "dark", skin: "soft-light" }), { theme: "soft-light" });
   assert.deepStrictEqual(cleanSettings({ skin: "Soft Dark", lessonTips: "off" }), {});
 });
 
