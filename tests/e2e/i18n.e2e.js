@@ -27,6 +27,12 @@ async function waitURL(page, want, opts) {
 
 (async () => {
   const browser = await chromium.launch();
+  // the language dropdown a reader can reach: the header one, or on a phone the one in the gear panel
+  const langSel = async (p) => {
+    if (await p.isVisible(".site-lang [data-lang-select]")) return ".site-lang [data-lang-select]";
+    if (!(await p.isVisible("details.site-settings [data-lang-select]"))) await p.click("details.site-settings > summary");
+    return "details.site-settings [data-lang-select]";
+  };
   const errors = [];
   let n = 0; const ok = (name) => console.log(`ok ${++n} - ${name}`);
   const watch = (p) => { p.on("pageerror", (e) => errors.push(e.message)); p.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); }); };
@@ -38,22 +44,24 @@ async function waitURL(page, want, opts) {
     await g.goto(`${BASE}/${tree(l.code)}m/f-power.html?lang=keep`, { waitUntil: "networkidle" });
     assert.strictEqual(await g.getAttribute("html", "lang"), l.htmlLang);
     assert.strictEqual(await g.$eval("[data-lang-select]", (s) => s.value), l.code);
-    assert.strictEqual(await g.$("details.site-settings [data-lang-to], details.site-settings [data-lang-select]"), null, "language lives outside the gear panel");
+    // phones: the language lives in the gear panel (the header has one row and a tab bar); wider screens: in the header
+    assert.ok(!(await g.isVisible(".site-lang [data-lang-select]")), "the header copy is hidden on a phone");
+    assert.ok(await g.$("details.site-settings [data-lang-select]"), "the gear panel has the language on a phone");
     const sw = await g.evaluate(() => document.documentElement.scrollWidth);
     assert.ok(sw <= 390, `${l.code}: scrollWidth ${sw}`);
   }
-  ok("every language tree renders the module page, the header dropdown shows its language (outside the gear panel), no horizontal scroll at 390 px");
+  ok("every language tree renders the module page, the language dropdown shows its language (in the gear panel on a phone), no horizontal scroll at 390 px");
 
   await g.goto(`${BASE}/m/f-power.html`, { waitUntil: "networkidle" });
   const target = LANGS[1].code;
-  await Promise.all([waitURL(g, new RegExp(`/${tree(target)}m/f-power\\.html$`)), g.selectOption("[data-lang-select]", target, { noWaitAfter: true })]);
+  await Promise.all([waitURL(g, new RegExp(`/${tree(target)}m/f-power\\.html$`)), g.selectOption(await langSel(g), target, { noWaitAfter: true })]);
   await g.goto(`${BASE}/index.html`);
   await waitURL(g, new RegExp(`/${tree(target)}index\\.html$`));
   await g.goto(`${BASE}/pages/glossary.html#top`);
   await waitURL(g, new RegExp(`/${tree(target)}pages/glossary\\.html#top$`));
   ok(`a chosen language (${target}) sticks: later links to the source tree open in ${target}`);
 
-  await Promise.all([waitURL(g, (u) => !u.pathname.includes(`/${LANGS[1].dir}/`), { waitUntil: "commit" }), g.selectOption("[data-lang-select]", LANGS[0].code, { noWaitAfter: true })]);
+  await Promise.all([waitURL(g, (u) => !u.pathname.includes(`/${LANGS[1].dir}/`), { waitUntil: "commit" }), g.selectOption(await langSel(g), LANGS[0].code, { noWaitAfter: true })]);
   assert.ok(!g.url().includes(`/${LANGS[1].dir}/`), g.url());
   ok("switching back to the source language works and is remembered");
 
@@ -78,7 +86,7 @@ async function waitURL(page, want, opts) {
   await a.waitForSelector('[data-acc="user"]:not([hidden])');
   // the first login stores the language in use (the source one); now pick another in the header dropdown (the only language control)
   await a.waitForFunction(() => JSON.parse(localStorage.getItem("fake-supabase-db")).users[0].lang === "ru");
-  await Promise.all([waitURL(a, new RegExp(`/${tree(target)}pages/account\\.html`)), a.selectOption("[data-lang-select]", target)]);
+  await Promise.all([waitURL(a, new RegExp(`/${tree(target)}pages/account\\.html`)), a.selectOption(await langSel(a), target)]);
   const stored = await a.evaluate(() => JSON.parse(localStorage.getItem("fake-supabase-db")).users[0].lang);
   assert.strictEqual(stored, target);
   ok("signed in, the header dropdown saves the language in the profile and moves the page to it");
@@ -118,7 +126,7 @@ async function waitURL(page, want, opts) {
   const third = LANGS.find((l) => l.code !== other).code;
   await b.evaluate(() => { window.__fakeLangFail = true; });
   await b.addInitScript(() => { window.__fakeLangFail = true; });
-  await Promise.all([waitURL(b, (u) => u.pathname.includes(`/${tree(third)}m/f-power.html`) || (tree(third) === "" && !/\/(en|uk)\//.test(u.pathname))), b.selectOption("[data-lang-select]", third, { noWaitAfter: true })]);
+  await Promise.all([waitURL(b, (u) => u.pathname.includes(`/${tree(third)}m/f-power.html`) || (tree(third) === "" && !/\/(en|uk)\//.test(u.pathname))), b.selectOption(await langSel(b), third, { noWaitAfter: true })]);
   await b.waitForLoadState("networkidle");
   await b.waitForTimeout(800);
   assert.strictEqual(await b.getAttribute("html", "data-lang"), third, "the page moved at once and stayed");
