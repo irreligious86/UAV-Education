@@ -1,4 +1,4 @@
-"""Counters on the built site agree with data/curriculum.json (plan slot 2, docs/DEV-PLAN-4W.md):
+"""Counters on the built site agree with data/curriculum.json (plan slot 2, archive/plans-2026-12/DEV-PLAN-4W.md):
 the number of tracks on the home page, and each firmware path's step count on the home card, the path page
 and the lesson pagers. Run after scripts/publish.py: python -m pytest -q tests/py"""
 import json

@@ -3,8 +3,8 @@
 Audit of the 11 modules in `content/electronics/` (Russian sources) and their mirrors in
 `i18n/en/content/electronics/` against the electronics list of the brief,
 `docs/reviews/2026-12-03/02-audit-and-development-brief.ru.md`, §3.4 "Электроника и схемотехника" (14 topics and
-4 lab instruments). Inputs: `docs/audit/GAPS.md` section C (C1–C12), `docs/AUDIT-2026-12-16.md` §3.1,
-`docs/DEV-PLAN-4W.md` slots 66–72. Base: main 830753f, 17 Dec 2026.
+4 lab instruments). Inputs: `docs/audit/GAPS.md` section C (C1–C12), `archive/plans-2026-12/AUDIT-2026-12-16.md` §3.1,
+`archive/plans-2026-12/DEV-PLAN-4W.md` slots 66–72. Base: main 830753f, 17 Dec 2026.
 
 Method. Every `###` heading of the 11 English mirrors was listed; the sections that bear on §3.4 were read in
 full in English and the quoted lines were checked in the Russian source. Formulas and worked numbers in those
@@ -91,7 +91,7 @@ dipole pattern table, SWR losses, FSPL table, RG178 3.6 dB/m at 5.8 GHz; CAN 60 
   "принципиальные электрические схемы" as component-level circuit schematics, which `eng-docs` itself
   distinguishes from the wiring schematic; the owner should confirm S3 before it is scheduled.
 - The exact contents of slots 68 and 69 on the other branch were not read; the boundaries above follow the slot
-  texts in `docs/DEV-PLAN-4W.md` and GAPS C5, C8, C9, C12. If slot 69's ratings table already explains UVLO or
+  texts in `archive/plans-2026-12/DEV-PLAN-4W.md` and GAPS C5, C8, C9, C12. If slot 69's ratings table already explains UVLO or
   the absolute maximum of a BEC, S1 part (b) shrinks to a cross-link.
 - The MP1584 is marked "not recommended for new designs" by MPS. It stays a good reading example because it is
   in many hobby BEC modules; if a current part is preferred, the S1 worked case can move to MPS's suggested

@@ -293,7 +293,7 @@ lib/ground-control-ui   design system (pinned release)"""
 {table(["Файл", "О чём"], [[f"<code>docs/{e(n)}</code>", e(t)] for n, t in d["docs"]] + [
     ["<code>README.md</code>", "вход в проект, команды"], ["<code>ARCHITECTURE.md</code>", "слои сайта и путь к собственному серверу"],
     ["<code>content/README.md</code>", "как писать модули, таблицы, проверки"],
-    ["<code>PROJECT-DIRECTIVES.md</code>, <code>archive/</code>", "исторические директивы первого этапа; при расхождении действует docs/"]])}
+    ["<code>archive/</code>", "исторические директивы первого этапа и отменённые планы (plans-2026-12/); при расхождении действует docs/"]])}
 </section>
 <section id="plans">
 <h2>Планы развития: статус итераций</h2>
