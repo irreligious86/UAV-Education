@@ -57,7 +57,10 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
       grad.addColorStop(0, css(base, 0.55)); grad.addColorStop(0.45, css(base, 0.18)); grad.addColorStop(1, css(base, 0));
     } else {
       grad = g.createRadialGradient(22, 20, 1, 30, 30, 32);
-      grad.addColorStop(0, css(C.mix(base, [255, 255, 255], 0.65)));
+      // the night sortie theme keeps every light red: its highlight brightens the colour's own hue instead of adding white
+      var night = document.documentElement.getAttribute("data-theme") === "night-ops", top = Math.max(1, base[0], base[1], base[2]);
+      var light = night ? base.map(function (c) { return Math.round(c * 255 / top); }) : [255, 255, 255];
+      grad.addColorStop(0, css(C.mix(base, light, 0.65)));
       grad.addColorStop(0.3, css(base));
       grad.addColorStop(0.85, css(C.mix(base, [0, 0, 0], 0.55)));
       grad.addColorStop(1, css(C.mix(base, [0, 0, 0], 0.75)));
