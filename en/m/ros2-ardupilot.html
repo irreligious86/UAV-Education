@@ -126,14 +126,14 @@
 <p>Steps 1–3 were run in the author&#x27;s environment (ArduPilot 4.7.2, Python 3); steps 4–7 need ROS 2 Humble and a SITL build with <code>--enable-DDS</code>, which that environment did not have, so their commands are taken from the ArduPilot dev wiki and <code>libraries/AP_DDS/README.md</code> 4.7.2 and marked as not run. The self-check criteria below are split the same way.</p>
 <h4 id="shag-1-est-li-ap-dds-v-tvoey-sborke" class="md-subheading">Step 1. Does your build have AP_DDS</h4>
 <p>Before looking for a bug in ROS, make sure the client is compiled in at all. Two ways: the <code>DDS_ENABLE</code> parameter (in the ground station, or with the audit script from the ap-companion module) and the DDS topic strings in the SITL binary:</p>
-<pre class="cli-block"><code>strings build/sitl/bin/arducopter | grep -c &quot;rt/ap/&quot;      # stock 4.7.2 SITL build (./waf copter)
+<div class="code-block"><pre class="cli-block"><code>strings build/sitl/bin/arducopter | grep -c &quot;rt/ap/&quot;      # stock 4.7.2 SITL build (./waf copter)
 # 0
 # param audit of the same SITL (companion_lab.py from ap-companion):
-# DDS_ENABLE        = None</code></pre>
+# DDS_ENABLE        = None</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Zero strings and a missing parameter mean a build without <code>--enable-DDS</code>. In a DDS build <code>strings</code> finds the names from <code>AP_DDS_Topic_Table.h</code> (<code>rt/ap/pose/filtered</code> and others), and <code>DDS_ENABLE</code> equals 1 without any setup.</p>
 <h4 id="shag-2-preobrazovaniya-kadrov-chislenno" class="md-subheading">Step 2. Frame conversions, by the numbers</h4>
 <p>The script reproduces the AP_DDS 4.7.2 formulas (<code>AP_DDS_Client.cpp</code> for <code>/ap/pose/filtered</code>, <code>AP_DDS_ExternalControl.cpp</code> for <code>/ap/cmd_vel</code>) and runs them on simple cases where the answer is known in advance. For <code>base_link</code> it assumes level flight (rotation by heading only), as the code does through <code>body_to_earth</code>.</p>
-<pre class="cli-block"><code>&quot;&quot;&quot;Re-implementation of the AP_DDS frame conversions of ArduPilot 4.7.2 (AP_DDS_Client.cpp,
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 49 · expand to read, or copy</summary><pre class="cli-block"><code>&quot;&quot;&quot;Re-implementation of the AP_DDS frame conversions of ArduPilot 4.7.2 (AP_DDS_Client.cpp,
 AP_DDS_ExternalControl.cpp) to check by numbers what a ROS 2 node sends and receives.&quot;&quot;&quot;
 import math
 
@@ -181,8 +181,8 @@ for hdg in (0, 90):
     print(f&quot;cmd_vel frame &#x27;base_link&#x27;, heading {hdg} deg: linear.y = +1 (REP-103: to the LEFT)&quot;)
     v, _ = cmd_vel_in(&quot;base_link&quot;, (0, 1, 0), 0, math.radians(hdg))
     print(f&quot;  -&gt; NED velocity ({v[0]:.2f}, {v[1]:.2f}, {v[2]:.2f})&quot;)
-print(&quot;cmd_vel frame &#x27;odom&#x27; -&gt;&quot;, cmd_vel_in(&quot;odom&quot;, (1, 0, 0), 0, 0))</code></pre>
-<pre class="cli-block"><code>pose: vehicle 10 m north, 5 m east, 20 m up, heading north (NED yaw 0)
+print(&quot;cmd_vel frame &#x27;odom&#x27; -&gt;&quot;, cmd_vel_in(&quot;odom&quot;, (1, 0, 0), 0, 0))</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 10 · expand to read, or copy</summary><pre class="cli-block"><code>pose: vehicle 10 m north, 5 m east, 20 m up, heading north (NED yaw 0)
   /ap/pose/filtered position ENU = (5, 10, 20), ENU yaw = 90.0 deg
   heading east (NED yaw 90): ENU yaw = 0.0 deg
 cmd_vel frame &#x27;map&#x27;: linear (x=1 east, y=2 north, z=0.5 up), angular.z = 0.3 rad/s (CCW)
@@ -191,13 +191,13 @@ cmd_vel frame &#x27;base_link&#x27;, heading 0 deg: linear.y = +1 (REP-103: to t
   -&gt; NED velocity (0.00, 1.00, 0.00)
 cmd_vel frame &#x27;base_link&#x27;, heading 90 deg: linear.y = +1 (REP-103: to the LEFT)
   -&gt; NED velocity (-1.00, 0.00, 0.00)
-cmd_vel frame &#x27;odom&#x27; -&gt; None</code></pre>
+cmd_vel frame &#x27;odom&#x27; -&gt; None</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Reading it. Pose: 10 m north and 5 m east in NED became (5, 10, 20) in ENU, with x east, y north, z up; a heading &quot;north&quot; is 90° in ENU and &quot;east&quot; is 0°, as REP-103 requires. <code>cmd_vel</code> in <code>map</code>: (1 east, 2 north, 0.5 up) → NED (2, 1, −0.5), and a yaw rate of 0.3 rad/s counterclockwise → −0.3 in NED. <code>base_link</code>, <code>linear.y = +1</code>: at heading 0° the vehicle gets a velocity to the east (to the right), at heading 90° to the south (also to the right), although per REP-103 +y is to the left. That is the caveat from the theory. <code>frame_id = odom</code> → None: the setpoint is dropped.</p>
 <h4 id="shag-3-gonka-zagruzki-raschet" class="md-subheading">Step 3. The boot race, by calculation</h4>
 <p>Given: the FC initializes DDS at second 2, <code>DDS_TIMEOUT_MS = 1000</code>, <code>DDS_MAX_RETRY = 10</code>, the agent on the companion computer is ready at second 35. A batch is 10 × 1 s = 10 s, so the &quot;exiting&quot; messages come at 12, 22 and 32 s, that is ⌊(35 − 2) / 10⌋ = 3 of them; the session is created on the first ping after 35 s. With <code>DDS_MAX_RETRY = 40</code> a batch lasts 40 s: an agent that comes up at second 35 connects within the first batch, and there is no &quot;exiting&quot; at all (it would appear at second 42 only if the agent were still missing by then). If the agent drops out in flight, the client notices after 3 missed pings at 500 ms, within 1.5–2 s depending on the phase (the ping reply is checked on the next cycle).</p>
 <h4 id="shag-4-sitl-s-dds-i-agent-ne-progonyalos-zdes" class="md-subheading">Step 4. SITL with DDS and the agent (not run here)</h4>
 <p>Natively, per the ArduPilot dev wiki (&quot;Install ROS 2&quot;, &quot;ROS 2 with SITL&quot;; ROS 2 Humble on Ubuntu 22.04), for ArduPilot 4.7.x:</p>
-<pre class="cli-block"><code>mkdir -p ~/ardu_ws/src &amp;&amp; cd ~/ardu_ws
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Bash · lines: 21 · expand to read, or copy</summary><pre class="cli-block"><code>mkdir -p ~/ardu_ws/src &amp;&amp; cd ~/ardu_ws
 vcs import --recursive --input https://raw.githubusercontent.com/ArduPilot/ardupilot/master/Tools/ros2/ros2.repos src
 (cd src/ardupilot &amp;&amp; git checkout Copter-4.7.2 &amp;&amp; git submodule update --init --recursive)   # match firmware and ardupilot_msgs
 sudo apt update &amp;&amp; rosdep update &amp;&amp; source /opt/ros/humble/setup.bash
@@ -217,7 +217,7 @@ ros2 topic list | grep /ap/
 ros2 topic echo /ap/status --once
 ros2 service call /ap/mode_switch ardupilot_msgs/srv/ModeSwitch &quot;{mode: 4}&quot;
 ros2 service call /ap/arm_motors ardupilot_msgs/srv/ArmMotors &quot;{arm: True}&quot;
-ros2 service call /ap/experimental/takeoff ardupilot_msgs/srv/Takeoff &quot;{alt: 10.5}&quot;</code></pre>
+ros2 service call /ap/experimental/takeoff ardupilot_msgs/srv/Takeoff &quot;{alt: 10.5}&quot;</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The course&#x27;s Docker variant is <code>examples/ros2-docker</code> (<code>docker compose --profile ardupilot up --build</code>). By hand without the launch file: the agent <code>ros2 run micro_ros_agent micro_ros_agent udp4 -p 2019</code>, SITL <code>sim_vehicle.py -v ArduCopter --enable-DDS</code> with <code>DDS_ENABLE 1</code>. Expected (per the 4.7.2 README): the node <code>/ap</code>, the services <code>/ap/arm_motors</code>, <code>/ap/mode_switch</code>, <code>/ap/prearm_check</code>, <code>/ap/experimental/takeoff</code>; in MAVProxy, <code>DDS: Initialization passed</code>. Abort criterion: if <code>/ap</code> is not in <code>ros2 node list</code> within 60 s of the agent starting, compare <code>DDS_DOMAIN_ID</code> with <code>ROS_DOMAIN_ID</code> and the agent port with <code>DDS_UDP_PORT</code>, rather than rebuilding.</p>
 <h4 id="shag-5-kvadrat-cherez-ap-dds-ne-progonyalos-zdes" class="md-subheading">Step 5. A square through AP_DDS (not run here)</h4>
 <p><code>ros2 launch uav_ros2_labs ap_square.launch.py</code>. Compare the state machine transitions in the log with the modes in Mission Planner/QGC. Plot the trajectory from <code>/tmp/ap_flight.csv</code>. Stop the node in the middle of the square and measure in the ArduPilot log how long it takes the vehicle to stop; compare that with <code>GUID_TIMEOUT</code>.</p>

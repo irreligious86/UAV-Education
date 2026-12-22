@@ -122,7 +122,7 @@
 <p>On a recorded landing video (or one shot from above with a phone over a printed 15 cm marker), detect the marker with <code>cv2.aruco.ArucoDetector</code> and estimate the pose with <code>solvePnP</code> using the calibration from the geometry module. Plot the distance to the marker and compare it with a tape measure at three heights. Note the height at which the marker is lost (side &lt; 20 px): that is the boundary for the nested marker.</p>
 <h4 id="shag-2-landing-target-v-sitl" class="md-subheading">Step 2. LANDING_TARGET in SITL</h4>
 <p>Run ArduPilot SITL with <code>PLND_ENABLED = 1</code>, <code>PLND_TYPE = 1</code>, <code>PLND_EST_TYPE = 1</code> and a rangefinder (<code>RNGFND1_TYPE = 100</code>, SITL). Write a sender:</p>
-<pre class="cli-block"><code>import math, time
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 12 · expand to read, or copy</summary><pre class="cli-block"><code>import math, time
 from pymavlink import mavutil
 import camgeo as cg   # examples/perception
 
@@ -133,7 +133,7 @@ K = cg.K_matrix(600, 600, 320, 240)
 def send_target(u, v, t_exposure_s, distance_m=0.0):
     ax, ay = cg.landing_target_angles(u, v, K)
     m.mav.landing_target_send(int(t_exposure_s * 1e6), 0, mavutil.mavlink.MAV_FRAME_BODY_FRD,
-                              ax, ay, distance_m, 0.0, 0.0)</code></pre>
+                              ax, ay, distance_m, 0.0, 0.0)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>In SITL without Gazebo, feed a synthetic target: compute the target pixel from a given ground point with <code>ground_to_pixel</code>, using the current ATT and the altitude from telemetry. Switch the vehicle to LAND from 10 m. In the log check <code>PL</code>: <code>TAcq = 1</code>, <code>pX/pY</code> converge to zero as the vehicle centers, <code>LastMeasMS</code> keeps updating.</p>
 <h4 id="shag-3-otkazy" class="md-subheading">Step 3. Failures</h4>
 <p>Repeat the landing 10 times with a random initial offset of 2–4 m and wind (<code>SIM_WIND_SPD = 4</code>). Record the touchdown error. Then &quot;drop&quot; the target for 6 s (longer than <code>PLND_TIMEOUT</code> = 4 s, otherwise STRICT 1 and 2 have no time to diverge) at a height of 4 m and at 0.5 m with <code>PLND_STRICT</code> = 0, 1, 2; describe the behavior and compare it with the parameter documentation.</p>

@@ -118,16 +118,16 @@
 <ul><li><strong>Мета:</strong> пройти налаштування Betaflight з нуля в SITL (режими, арм, failsafe, бекап і відновлення), порахувати калібрування АКБ, потім повторити його на своєму апараті до першого зависання</li><li><strong>Обладнання та ПЗ:</strong> SITL Betaflight 4.5.5 або 2025.12.5, Betaflight App 2025.12 через websockify, Python; свій апарат Quad X, пульт з ELRS, мультиметр, амперметр, зарядний пристрій, Blackbox</li><li><strong>Вихідні дані:</strong> приклад 6S 1300 мА·год: мультиметр 24.42 В при 24.04 В на FC, струм спокою 0.42 А при 0.19 А, 905 мА·год в OSD проти 1032 мА·год від зарядного пристрою; <code>vbat_scale</code> 110, <code>ibata_scale</code> 400</li><li><strong>Кроки:</strong> 1–7 — SITL і розрахунок на Python; залізо: 1–12 — стіл без пропів (прошивка, порти, канали, мотори, калібрування, режими, failsafe, OSD, GPS Rescue), 13 — перше зависання в полі, 14 — перше налаштування і бекап</li><li><strong>Очікуваний результат:</strong> <code>diff all</code> із SITL у репозиторії; лог скрипта арму і failsafe; таблиця каналів; похибка напруги у двох точках; Stage 2 failsafe на записі; лог зависання 60 с і газ зависання в журналі</li><li><strong>Критерії зарахування:</strong> арм із моторами 0.07, блок <code>THROTTLE</code>, <code>FAILSAFE</code>/<code>BOXFAILSAFE</code>, потім <code>ARMSWITCH</code>; калібрування 112, 230 мА, 351; похибка менше 0.05 В на банку; мА·год у межах 5 %; газ зависання 12–60 %; повністю — у «Самоперевірці» наприкінці</li><li><strong>Типові помилки:</strong> прапорець <code>ANGLE</code> у SITL — скрипт не подає FDM; failsafe не дизармить одразу — немає <code>failsafe_switch_mode = STAGE2</code>; апарат перевертається на зльоті — порядок або напрямок моторів</li><li><strong>Безпека:</strong> пропи знято до пункту 13, перше живлення через «димовловлювач»; калібрування ESC — лише з усіма знятими пропами; перше зависання — трава, нікого ближче 15 м (7″ і більші — 30 м), пілот за 5 м позаду, 1–1.5 м 60 с; дизарм при крені або обертанні на відриві; посадка при осциляціях, газі вище 60 % або нижче 12 %, гарячому моторі; GPS Rescue — після пункту 13, з тумблера на 30–50 м</li></ul></div>
 <h4 id="shag-1-sobrat-sitl-podklyuchit-betaflight-app-sokhranit" class="md-subheading">Крок 1. Зібрати SITL, підключити Betaflight App, зберегти початковий конфіг</h4>
 <p>Крок 1 із 17. Команди й вивід знято на гілці 4.5-maintenance (коміт 7dcc851). Гілка рухається, тому клонуй тег <code>-b 4.5.5</code>: у ньому той самий код <code>src/</code>, крім номера версії, і SITL назве себе 4.5.5. Для 2025.12 бери <code>-b 2025.12.5</code>, розмір ELF буде іншим. Збірка на gcc 13.3 зайняла близько хвилини:</p>
-<pre class="cli-block"><code>git clone --depth 1 -b 4.5.5 https://github.com/betaflight/betaflight.git &amp;&amp; cd betaflight
+<div class="code-block"><pre class="cli-block"><code>git clone --depth 1 -b 4.5.5 https://github.com/betaflight/betaflight.git &amp;&amp; cd betaflight
 make arm_sdk_install        # Makefile перевіряє arm-none-eabi-gcc навіть для SITL
 make TARGET=SITL            # -&gt; obj/main/betaflight_SITL.elf
-mkdir -p ~/bfsitl &amp;&amp; cd ~/bfsitl &amp;&amp; ~/betaflight/obj/main/betaflight_SITL.elf</code></pre>
+mkdir -p ~/bfsitl &amp;&amp; cd ~/bfsitl &amp;&amp; ~/betaflight/obj/main/betaflight_SITL.elf</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Без ARM-тулчейна <code>make</code> зупиняється з <code>arm-none-eabi-gcc not in the PATH</code>. Для SITL цей компілятор не використовується, тому вистачає фіктивного скрипта <code>arm-none-eabi-gcc</code> у PATH, який друкує <code>10.3.1</code>. Я збирав так:</p>
-<pre class="cli-block"><code>   text	   data	    bss	    dec	    hex	filename
- 291764	  16456	  73832	 382052	  5d464	./obj/main/betaflight_SITL.elf</code></pre>
+<div class="code-block"><pre class="cli-block"><code>   text	   data	    bss	    dec	    hex	filename
+ 291764	  16456	  73832	 382052	  5d464	./obj/main/betaflight_SITL.elf</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Офіційний шлях підключення — Betaflight App 2025.12 (вебверсія) через websockify. Увімкни в Options «Enable manual connection mode» і в поле порту впиши <code>ws://127.0.0.1:6761</code>:</p>
-<pre class="cli-block"><code>pip3 install --user websockify
-python3 -m websockify 127.0.0.1:6761 127.0.0.1:5761</code></pre>
+<div class="code-block"><pre class="cli-block"><code>pip3 install --user websockify
+python3 -m websockify 127.0.0.1:6761 127.0.0.1:5761</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Міст я перевірив MSP-запитами через websocket: <code>MSP_API_VERSION</code> повернув 1.46 (це 4.5; SITL із гілки називає себе 4.5.6), <code>MSP_FC_VARIANT</code> — <code>BTFL</code>. CLI доступний і без застосунку: надішли <code>#</code> у TCP 5761. Насамперед виконай <code>diff all</code> і збережи результат. На реальній платі це бекап старого конфігу перед прошиванням.</p>
 <h4 id="shag-2-quad-x-orientatsiya-porty" class="md-subheading">Крок 2. Quad X, орієнтація, порти</h4>
 <p>Кроки 2–3. У SITL <code>mixer</code> відповідає <code>Mixer: QUADX</code>, <code>align_board_yaw = 0</code>. Порти в SITL налаштовуються лише командою <code>serial</code> (функція 64 = Serial RX), але послідовного приймача у збірці немає. Тому розподіл UART для ELRS, GPS і VTX відпрацьовуй за таблицею з bf-ports, а перевіряй уже на платі.</p>
@@ -136,7 +136,7 @@ python3 -m websockify 127.0.0.1:6761 127.0.0.1:5761</code></pre>
 <h4 id="shag-4-raschet-kalibrovki-akb" class="md-subheading">Крок 4. Розрахунок калібрування АКБ</h4>
 <p>Крок 10, розрахункова частина. Вимірювання робляться на залізі, але формули перевіряєш до цього. Приклад: 6S 1300 мА·год. Мультиметр на XT60 показав 24.42 В, FC — 24.04 В. На столі (мотори стоять, VTX 25 мВт) амперметр показав 0.42 А, FC — 0.19 А. Після польоту з уже виправленим offset в OSD було 905 мА·год, зарядний пристрій залив 1032 мА·год.</p>
 <p>Формули скрипта не змінилися у 2025.12 (<code>sensors/voltage.c</code>, <code>sensors/current.c</code>).</p>
-<pre class="cli-block"><code># Betaflight 4.5 battery-sensor calibration (formulas from sensors/voltage.c and sensors/current.c)
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 22 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code># Betaflight 4.5 battery-sensor calibration (formulas from sensors/voltage.c and sensors/current.c)
 # V ~ vbat_scale (linear)      -&gt;  new = old * V_meter / V_fc
 # I = 10000*mV/ibata_scale + ibata_offset [mA]   -&gt;  slope ~ 1/scale  -&gt;  new = old * mAh_fc / mAh_charger
 def vbat(old, v_meter, v_fc, cells):
@@ -157,15 +157,15 @@ print(f&quot;one vbat_scale step = {100/new:.2f} % = {24.42/new/6*1000:.0f} mV/c
 print(f&quot;ibata_offset: 0 -&gt; {ibat_offset(0, 0.42, 0.19)} mA&quot;)
 new_i, mah_after = ibat_scale(400, 905, 1032)
 print(f&quot;ibata_scale: 400 -&gt; {new_i}; same flight would read {mah_after:.0f} mAh &quot;
-      f&quot;({(mah_after/1032-1)*100:+.1f} % vs charger)&quot;)</code></pre>
-<pre class="cli-block"><code>vbat_scale: 110 -&gt; 112; FC would show 24.48 V; error 10 mV/cell
+      f&quot;({(mah_after/1032-1)*100:+.1f} % vs charger)&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><pre class="cli-block"><code>vbat_scale: 110 -&gt; 112; FC would show 24.48 V; error 10 mV/cell
 one vbat_scale step = 0.89 % = 36 mV/cell on a full 6S
 ibata_offset: 0 -&gt; 230 mA
-ibata_scale: 400 -&gt; 351; same flight would read 1031 mAh (-0.1 % vs charger)</code></pre>
+ibata_scale: 400 -&gt; 351; same flight would read 1031 mAh (-0.1 % vs charger)</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Строго кажучи, offset теж входить у мА·год: 0.23 А за 6 хвилин від увімкнення до від&#x27;єднання — це 23 мА·год. Точна формула 400 × (905 − 23) / (1032 − 23) дає 350 замість 351, різниця 0.3 %. Струм у польоті в десятки разів більший за струм спокою, тому спочатку виставляють offset, потім scale, а контрольний політ перевіряє обидві поправки.</p>
 <h4 id="shag-5-rezhimy-i-arm" class="md-subheading">Крок 5. Режими й арм</h4>
 <p>Крок 11. Налаштування з чистого <code>eeprom.bin</code> одним пакетом CLI: ARM на AUX1 (1700–2100), ANGLE на AUX2, режим FAILSAFE (id 27) на AUX3, протокол PWM (DShot у SITL немає). Реальний вивід, рядки <code>Allowed …</code> прибрано:</p>
-<pre class="cli-block"><code># status
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 16 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code># status
 GYRO=VIRTUAL, ACC=VIRTUAL, BARO=VIRTUAL
 Arming disable flags: RXLOSS ANGLE BOOTGRACE CLI MOTOR_PROTO
 # mixer
@@ -180,12 +180,12 @@ failsafe_switch_mode set to STAGE2
 # set craft_name = SCRATCH5
 # save
 Rebooting
-SITL exit code after save: 0</code></pre>
+SITL exit code after save: 0</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>П&#x27;ять прапорців блокування — п&#x27;ять причин, через які апарат не армиться: немає RC, невідомий горизонт, не минув час завантаження, відкрито CLI, не вибрано протокол моторів. Кожен наступний крок знімає свій прапорець.</p>
 <h4 id="shag-6-arm-i-failsafe-po-tumbleru" class="md-subheading">Крок 6. Арм і failsafe за тумблером</h4>
 <p>Крок 12. Скрипт запускає SITL і робить три речі: шле RC-пакети (<code>double</code> timestamp + 16 × <code>uint16</code>) на UDP 9004, подає FDM нерухомого апарата на 9003 і читає виходи моторів із 9002. Прапорці арму він бере з <code>MSP_STATUS_EX</code> (150) через TCP 5761:</p>
 <p>Скрипт і вивід знято на 4.5-maintenance; у 2025.12 останній прапорець називається <code>ARM_SWITCH</code> і стоїть на біті 28, на бітах 25–27 — <code>FLIP_SWITCH</code>, <code>ALT_HOLD_SW</code>, <code>POS_HOLD_SW</code>, тому таблицю <code>NAMES</code> для 2025.12 потрібно доповнити.</p>
-<pre class="cli-block"><code># Betaflight SITL: arming + failsafe check over MSP (TCP 5761) with RC over UDP 9004
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 53 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code># Betaflight SITL: arming + failsafe check over MSP (TCP 5761) with RC over UDP 9004
 import socket, struct, subprocess, threading, time, sys
 NAMES=(&quot;NOGYRO FAILSAFE RXLOSS NOT_DISARMED BOXFAILSAFE RUNAWAY CRASH THROTTLE ANGLE BOOTGRACE NOPREARM LOAD &quot;
        &quot;CALIB CLI CMS BST MSP PARALYZE GPS RESCUE_SW DSHOT_TELEM REBOOT_REQD DSHOT_BBANG NO_ACC_CAL &quot;
@@ -237,8 +237,8 @@ time.sleep(1.0); show(&quot;FAILSAFE switch on, 1.1 s&quot;)
 rc[6]=1000; rc[2]=1000; time.sleep(0.5); show(&quot;switch off, arm switch still high&quot;)
 rc[4]=1000; time.sleep(0.5); show(&quot;arm switch low&quot;)
 rc[4]=1800; time.sleep(0.5); show(&quot;re-arm&quot;)
-sitl.terminate()</code></pre>
-<pre class="cli-block"><code>t=  1.0s boot: RC + FDM, arm switch low     armed=0 motors=[0.0, 0.0, 0.0, 0.0] disable=[&#x27;BOOTGRACE&#x27;]
+sitl.terminate()</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 10 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>t=  1.0s boot: RC + FDM, arm switch low     armed=0 motors=[0.0, 0.0, 0.0, 0.0] disable=[&#x27;BOOTGRACE&#x27;]
 t=  4.0s after gyro calibration             armed=0 motors=[0.0, 0.0, 0.0, 0.0] disable=[]
 t=  4.5s arm attempt, throttle 1300         armed=0 motors=[0.0, 0.0, 0.0, 0.0] disable=[&#x27;THROTTLE&#x27;, &#x27;ARMSWITCH&#x27;]
 t=  5.4s arm, throttle 1000 (idle)          armed=1 motors=[0.07, 0.07, 0.07, 0.07] disable=[]
@@ -247,12 +247,12 @@ t=  6.0s FAILSAFE switch on, 0.1 s          armed=0 motors=[0.0, 0.0, 0.0, 0.0] 
 t=  7.0s FAILSAFE switch on, 1.1 s          armed=0 motors=[0.0, 0.0, 0.0, 0.0] disable=[&#x27;FAILSAFE&#x27;, &#x27;RXLOSS&#x27;, &#x27;BOXFAILSAFE&#x27;, &#x27;ARMSWITCH&#x27;]
 t=  7.5s switch off, arm switch still high  armed=0 motors=[0.0, 0.0, 0.0, 0.0] disable=[&#x27;ARMSWITCH&#x27;]
 t=  8.1s arm switch low                     armed=0 motors=[0.0, 0.0, 0.0, 0.0] disable=[]
-t=  8.6s re-arm                             armed=1 motors=[0.07, 0.07, 0.07, 0.07] disable=[]</code></pre>
+t=  8.6s re-arm                             armed=1 motors=[0.07, 0.07, 0.07, 0.07] disable=[]</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Що видно у виводі:</p>
 <ul><li>Без FDM висить прапорець <code>ANGLE</code>: горизонт не оцінено. З FDM він зникає, <code>BOOTGRACE</code> іде через 3–4 с. На залізі той самий прапорець ставить нахил: <code>isUpright()</code> у <code>flight/imu.c</code> вимагає оцінений горизонт <strong>і</strong> нахил менше <code>small_angle</code> (25° типово, 0–180). Прапорець не ставиться, поки ввімкнено FLIP OVER AFTER CRASH.</li><li>Газ 1300 при армі дає <code>THROTTLE</code>: армити можна лише при газі нижче <code>min_check</code> (1050).</li><li>Холостий хід 0.07 — це <code>min_throttle</code> 1070 у шкалі 1000–2000 (SITL 4.5 з протоколом PWM; у 2025.12 <code>min_throttle</code> немає, холостий хід задає <code>motor_idle</code>). При газі 1400 вихід 0.412 = 0.07 + 0.93 × (1400 − 1050) / (2000 − 1050).</li><li>З <code>failsafe_switch_mode = STAGE2</code> тумблер одразу запускає Stage 2. Процедура типово <code>DROP</code>, тому через 0.1 с арм знято. Прапорець <code>ARMSWITCH</code> (у 2025.12 — <code>ARM_SWITCH</code>) не дає переармитися, поки тумблер арму не опущено. Це захист від випадкового рестарту моторів після відновлення зв&#x27;язку.</li></ul>
 <h4 id="shag-7-pervaya-nastroyka-i-bekap" class="md-subheading">Крок 7. Перше налаштування і бекап</h4>
 <p>Кроки 16–17. Фільтри й PID типово годяться для першого зависання. Без фізичної моделі SITL їх не перевірить, вони налаштовуються за логом (bf-filters, bf-pid). <code>diff all</code> із SITL містить лише те, що ти змінив:</p>
-<pre class="cli-block"><code># name: SCRATCH5
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 9 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code># name: SCRATCH5
 feature -GPS
 feature -TELEMETRY
 aux 0 0 0 1700 2100 0 0
@@ -260,7 +260,7 @@ aux 1 1 1 1300 2100 0 0
 aux 2 27 2 1700 2100 0 0
 set motor_pwm_protocol = PWM
 set failsafe_switch_mode = STAGE2
-set craft_name = SCRATCH5</code></pre>
+set craft_name = SCRATCH5</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Перевірка відновлення: видали <code>eeprom.bin</code>, встав diff у CLI нового SITL (<code>batch start</code>, <code>defaults nosave</code>, команди, <code>save</code>) і знову зроби <code>diff all</code>. У мене рядки <code>set</code>/<code>aux</code>/<code>feature</code> збіглися повністю. Саме так ти відновиш апарат після перепрошивання.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Перехід на реальне залізо</h4>
 <p>Пропи знято до пункту 13. Перше ввімкнення після паяння — через smoke stopper. Перед підключенням АКБ мультиметр між + і − має показувати не менше сотень Ом.</p>

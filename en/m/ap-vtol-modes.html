@@ -148,17 +148,17 @@
 <div class="gc-callout lab-card" data-state="info"><p><strong>Lab card</strong></p>
 <ul><li><strong>Goal:</strong> analyze SITL QuadPlane runs: forward transition, Q-assist in CRUISE, back transition, mission landing stages, a stuck airspeed sensor and QRTL, check the formulas, then fly a transition on hardware</li><li><strong>Equipment and software:</strong> SITL ArduPlane 4.7.2 (quadplane model, 4× speedup), a pymavlink script; for hardware — a QuadPlane after <a class="lesson-ref" href="ap-quadplane.html" data-lesson-ref="ap-quadplane"><code>ap-quadplane</code></a>, a log with <code>QTUN.Trn</code></li><li><strong>Input data:</strong> SITL defaults: <code>AIRSPEED_MIN</code> 13, <code>AIRSPEED_CRUISE</code> 25, <code>Q_ASSIST_SPEED</code> 18, <code>Q_TRANSITION_MS</code> 5000, <code>Q_TRANS_DECEL</code> 2; the step 4 mission</li><li><strong>Steps:</strong> 1–6 — SITL (forward transition, Q-assist, back transition, mission landing, airspeed sensor failure, RTL); moving to hardware: 1–2 — ground with props off, 3 — field (first transition), 4 — log review</li><li><strong>Expected result:</strong> threshold, time and distance of the transition; explanation of the Q-assist cycle; altitude gain and braking distance; the airbrake calculation; time and action of <code>Q_TRANS_FAIL</code>; the QRTL distance</li><li><strong>Pass criteria:</strong> 18.3 m/s, 9.2 s, 159 ± 10 m; the rule <code>Q_ASSIST_SPEED</code> &lt; <code>AIRSPEED_MIN</code>; 19.5 ± 1 m and 91 ± 5 m; 130.6 against 130 m; 8 s and QLAND; 158.8 m; hardware — <code>Trn = 2</code> within <code>Q_TRANS_FAIL</code>, <code>Q_TRANSITION_MS</code> ± 0.2 s, airspeed not below <code>AIRSPEED_MIN</code>, <code>QTUN.Ast</code> = 0 in cruise, back transition at least 20 m below the ceiling; in full in the self-check at the end</li><li><strong>Typical errors:</strong> &quot;the transition takes 5 s&quot; — the AIRSPEED_WAIT phase (4.2 s) forgotten; airbrake 92 m — the 2V allowance forgotten; &quot;QLOITER decelerates at <code>Q_TRANS_DECEL</code>&quot; — with the switch braking is set by <code>Q_BACKTRANS_MS</code> and <code>Q_A_ANGLE_MAX</code></li><li><strong>Safety:</strong> SITL — no physical risk; on hardware only after a confident hover per <a class="lesson-ref" href="ap-quadplane.html" data-lesson-ref="ap-quadplane"><code>ap-quadplane</code></a>, props on only for the flight step; before it <code>Q_TRANS_FAIL</code> ≈ 2 × the expected time, <code>Q_TRANS_FAIL_ACT</code> 0 or 1, <code>Q_RTL_MODE</code> = 1; first transition from 60 m, into the wind, throttle &gt; 50 % in FBWA, a 200 m corridor, nobody within 30 m; no &quot;Transition airspeed reached&quot; within <code>Q_TRANS_FAIL</code> or bank over 30° — QHOVER</li></ul></div>
 <p>All outputs below are real SITL runs of ArduPlane 4.7.2 (<code>./waf plane</code>, <code>arduplane --model quadplane --defaults Tools/autotest/default_params/quadplane.parm</code>, speedup 4×). A pymavlink script changed modes and sent RC overrides; the time comes from <code>time_boot_ms</code>, so it is simulator time. The columns: mode, airspeed <code>asp</code>, ground speed <code>gs</code>, altitude <code>alt</code>, forward-motor throttle <code>thr</code> in %, the mean PWM of the VTOL motors (outputs 5–8) <code>vtol_pwm</code>, pitch. The SITL default parameters: <code>AIRSPEED_MIN</code> 13, <code>AIRSPEED_CRUISE</code> 25, <code>Q_ASSIST_SPEED</code> 18, <code>Q_TRANSITION_MS</code> 5000, <code>Q_TRANS_DECEL</code> 2. The key fragment of the script for steps 1–3:</p>
-<pre class="cli-block"><code>    RC[2] = 2000
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 8 · expand to read, or copy</summary><pre class="cli-block"><code>    RC[2] = 2000
     mode(&#x27;FBWA&#x27;)
     t_start = S[&#x27;t&#x27;]; lat0, lon0 = S[&#x27;lat&#x27;], S[&#x27;lon&#x27;]
     wait_until(lambda: False, 25, sample=0.5)
     print(&#x27;         FBWA forward transition window: %.1f s&#x27; % (S[&#x27;t&#x27;] - t_start))
     RC[2] = 1000
     mode(&#x27;CRUISE&#x27;)
-    wait_until(lambda: False, 40, sample=1.0)</code></pre>
+    wait_until(lambda: False, 40, sample=1.0)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="shag-1-perekhod-vpered-v-fbwa" class="md-subheading">Step 1. Forward transition in FBWA</h4>
 <p>A hover in QLOITER at 62 m, throttle stick to maximum, mode FBWA:</p>
-<pre class="cli-block"><code>  69.73  &gt;&gt;&gt;&gt; set mode FBWA
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 13 · expand to read, or copy</summary><pre class="cli-block"><code>  69.73  &gt;&gt;&gt;&gt; set mode FBWA
   69.73  MODE FBWA
   69.73  MSG  Transition started airspeed 0.7   [asp 0.7 gs 0.0 alt 62.5]
   70.73  ---- FBWA       asp   0.6  gs   2.2  alt   62.5  thr  89  vtol_pwm   1705  pitch  -0.1
@@ -170,11 +170,11 @@
   76.73  ---- FBWA       asp  25.4  gs  26.1  alt   64.7  thr 100  vtol_pwm   1172  pitch   0.2
   78.83  ---- FBWA       asp  27.9  gs  28.5  alt   67.6  thr 100  vtol_pwm   1172  pitch   0.2
   78.93  MSG  Transition done   [asp 28.1 gs 28.6 alt 67.9]
-  79.83  ---- FBWA       asp  28.6  gs  29.2  alt   69.0  thr 100  vtol_pwm   1000  pitch  -0.6</code></pre>
+  79.83  ---- FBWA       asp  28.6  gs  29.2  alt   69.0  thr 100  vtol_pwm   1000  pitch  -0.6</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Read it like this. The threshold is 18.3 m/s, not <code>AIRSPEED_MIN</code> 13: between 13 and 18 m/s speed-based Q-assist was active, and the state could not leave AIRSPEED_WAIT. From &quot;started&quot; to &quot;reached&quot; it took 4.2 s; the mean acceleration from the start of motion (70.23, 0.4 m/s) to 18.5 m/s over 3.6 s is about 5 m/s². The timer is exactly 5.0 s (<code>Q_TRANSITION_MS</code>). The VTOL motors drop from 1705 to 1172 while still in the acceleration phase (the wing starts to carry the load) and to 1000 after &quot;done&quot;; by the threshold they are already near minimum, so the linear throttle reduction over the timer is barely visible in the PWM. Integrating <code>gs</code> over the samples gives 35 m to the threshold and 159 m to &quot;done&quot;. The altitude rose by 5 m during the transition. A lower bound for planning the site: d ≥ V_thr² / (2·a) + V_thr · T, where V_thr = max(<code>AIRSPEED_MIN</code>, <code>Q_ASSIST_SPEED</code>), T = <code>Q_TRANSITION_MS</code>: 18² / (2 · 5) + 18 · 5 = 32.4 + 90 = 122 m. SITL produced 159 m because the vehicle kept accelerating to 28 m/s during the timer, so the formula gives a lower bound.</p>
 <h4 id="shag-2-q-assist-v-cruise-s-gazom-v-nol" class="md-subheading">Step 2. Q-assist in CRUISE with the throttle at zero</h4>
 <p>From 30 m/s: CRUISE, throttle stick to minimum (the demanded airspeed = <code>AIRSPEED_MIN</code> 13):</p>
-<pre class="cli-block"><code> 111.83  ---- CRUISE     asp  18.5  gs  18.6  alt   95.1  thr  24  vtol_pwm   1000  pitch  -0.6
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 12 · expand to read, or copy</summary><pre class="cli-block"><code> 111.83  ---- CRUISE     asp  18.5  gs  18.6  alt   95.1  thr  24  vtol_pwm   1000  pitch  -0.6
  112.43  MSG  Transition started airspeed 17.9   [asp 18.0 gs 18.1 alt 95.1]
  112.83  ---- CRUISE     asp  17.8  gs  18.1  alt   95.1  thr  45  vtol_pwm   1166  pitch  -2.1
  113.13  MSG  Transition airspeed reached 18.0   [asp 17.9 gs 18.4 alt 94.9]
@@ -185,22 +185,22 @@
  128.23  MSG  Transition started airspeed 18.0   [asp 18.1 gs 18.0 alt 103.2]
  129.43  MSG  Transition airspeed reached 18.1   [asp 18.0 gs 18.6 alt 102.3]
  134.43  MSG  Transition done   [asp 19.2 gs 19.6 alt 104.4]
- 136.83  MSG  Transition started airspeed 17.9   [asp 18.1 gs 18.0 alt 104.0]</code></pre>
+ 136.83  MSG  Transition started airspeed 17.9   [asp 18.1 gs 18.0 alt 104.0]</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Assistance starts instantly at 17.9 m/s (the speed trigger has no delay), the VTOL motors push the vehicle back above 18, then 5 s of timer again, and 1.7–2.4 s later it starts over: four cycles in 25 s. CRUISE faithfully holds the demanded 13 m/s, and Q-assist faithfully refuses to let the airspeed drop below 18. The conclusion: <code>Q_ASSIST_SPEED</code> must be below <code>AIRSPEED_MIN</code> (SITL is set the other way on purpose; on your own vehicle it is a mistake).</p>
 <h4 id="shag-3-obratnyy-perekhod-tumblerom-v-qloiter" class="md-subheading">Step 3. Back transition into QLOITER with the switch</h4>
 <p>From 27.7 m/s in CRUISE: QLOITER:</p>
-<pre class="cli-block"><code> 149.93  MODE QLOITER
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 8 · expand to read, or copy</summary><pre class="cli-block"><code> 149.93  MODE QLOITER
  150.43  ---- QLOITER    asp  27.8  gs  28.1  alt   87.8  thr   0  vtol_pwm   1160  pitch   1.7
  151.53  ---- QLOITER    asp  24.1  gs  22.3  alt   91.6  thr   0  vtol_pwm   1156  pitch  12.7
  152.43  ---- QLOITER    asp  19.3  gs  16.8  alt   96.9  thr   0  vtol_pwm   1161  pitch  21.6
  153.53  ---- QLOITER    asp  13.2  gs  10.6  alt  103.4  thr   0  vtol_pwm   1167  pitch  29.5
  154.93  ---- QLOITER    asp   6.8  gs   6.1  alt  107.3  thr   1  vtol_pwm   1175  pitch  24.5
  156.03  ---- QLOITER    asp   2.7  gs   2.0  alt  105.3  thr  66  vtol_pwm   1779  pitch  18.3
-         QLOITER: groundspeed &lt; 1 m/s after 6.3 s</code></pre>
+         QLOITER: groundspeed &lt; 1 m/s after 6.3 s</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The pitch grows at about 9° per second up to 29.7°: that is the <code>Q_BACKTRANS_MS</code> 3000 ms envelope up to min(<code>Q_A_ANGLE_MAX</code> 30°, <code>PTCH_LIM_MAX_DEG</code> 30° from <code>quadplane.parm</code>); with the firmware default <code>PTCH_LIM_MAX_DEG</code> of 20° the limit for the first 3 s would be 20°. The braking comes from the wing at a high angle of attack, so the VTOL motors are almost at idle (1160) down to 6 m/s, and the altitude rises from 87.8 to 107.3 m, a gain of 19.5 m. The distance is 91 m in 6.1 s (down to 2 m/s), an average of about 4.2 m/s², twice as hard as <code>Q_TRANS_DECEL</code>: with the switch you do not get the planned deceleration of a mission.</p>
 <h4 id="shag-4-missiya-etapy-posadki-i-proverka-formuly" class="md-subheading">Step 4. Mission: landing stages and a check of the formula</h4>
 <p>The mission: <code>NAV_VTOL_TAKEOFF</code> to 40 m → two waypoints at 60 m, 800 m from home → <code>NAV_VTOL_LAND</code> at home:</p>
-<pre class="cli-block"><code>  44.43  MSG  Transition started airspeed 0.4   [asp 0.1 gs 0.0 alt 40.2]
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 12 · expand to read, or copy</summary><pre class="cli-block"><code>  44.43  MSG  Transition started airspeed 0.4   [asp 0.1 gs 0.0 alt 40.2]
   48.93  MSG  Transition airspeed reached 18.3   [asp 18.0 gs 19.0 alt 42.4]
   53.93  MSG  Transition done   [asp 23.5 gs 23.9 alt 45.0]
   90.43  MSG  Mission: 4 VTOLLand   [asp 25.0 gs 25.3 alt 59.9]
@@ -211,34 +211,34 @@
  144.33  MSG  Land descend started   [asp 0.2 gs 1.1 alt 60.3]
  183.33  MSG  Land final started   [asp 0.7 gs 0.1 alt 6.0]
  201.13  MSG  Land complete   [asp 0.3 gs 0.0 alt 0.2]
- 202.03  landed 0.1 m from home</code></pre>
+ 202.03  landed 0.1 m from home</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Check the numbers yourself: approach speed 19 m/s = (25 + 13) / 2; airbrake from 19.2²/(2·2) + 2·19.2 = 130.6 m, 130 in the log; POSITION1 1.6 s later, when the airspeed fell to 18.0 = max(13 − 2, 18); POSITION2 at 9.5 m and 6.5 m/s (the conditions are &lt; 10 m and &lt; 9 m/s); from 60.3 to 6.0 m in 39 s ≈ 1.4 m/s (<code>Q_WP_SPD_DN</code> 1.5 with a slowdown near the boundary); the final stage 6.0 m → touchdown in 11.5 s ≈ 0.5 m/s (<code>Q_LAND_FINAL_SPD</code>).</p>
 <h4 id="shag-5-datchik-skorosti-zastyl-na-3-m-s" class="md-subheading">Step 5. The airspeed sensor stuck at 3 m/s</h4>
 <p><code>SIM_ARSPD_FAIL = 3</code> (the sensor reads 2.6 m/s), <code>Q_TRANS_FAIL = 8</code>, from QLOITER at 60 m into FBWA at full throttle:</p>
-<pre class="cli-block"><code>  64.83  MSG  Transition started airspeed 2.6   [asp 2.6 gs 0.0 alt 60.1]
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 8 · expand to read, or copy</summary><pre class="cli-block"><code>  64.83  MSG  Transition started airspeed 2.6   [asp 2.6 gs 0.0 alt 60.1]
   68.83  ---- FBWA       asp   2.6  gs  18.1  alt   62.0  thr 100  vtol_pwm   1310  pitch  -0.7
   70.83  ---- FBWA       asp   2.6  gs  24.3  alt   62.7  thr 100  vtol_pwm   1158  pitch  -0.1
   72.83  MODE QLAND
   72.83  MSG  Transition failed, exceeded time limit   [asp 2.6 gs 27.6 alt 65.2]
   76.83  ---- QLAND      asp   2.6  gs   8.9  alt   83.6  thr   0  vtol_pwm   1166  pitch  29.6
   79.43  ---- QLAND      asp   2.6  gs   0.7  alt   81.4  thr  55  vtol_pwm   1711  pitch  14.2
- 149.33  MSG  Land complete   [asp 2.6 gs 0.0 alt 0.1]</code></pre>
+ 149.33  MSG  Land complete   [asp 2.6 gs 0.0 alt 0.1]</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Exactly 8.0 s after &quot;started&quot;: QLAND. In that time the vehicle flew 128 m and accelerated to 27.6 m/s over the ground, and while braking in QLAND it climbed from 65 to 85.8 m. Without <code>Q_TRANS_FAIL</code> the &quot;failed&quot; line would never have appeared. A control run with <code>ARSPD_WIND_MAX = 10</code> and <code>Q_TRANS_FAIL = 0</code>:</p>
-<pre class="cli-block"><code>  64.73  MSG  Transition started airspeed 2.6   [asp 2.6 gs 0.0 alt 60.2]
+<div class="code-block"><pre class="cli-block"><code>  64.73  MSG  Transition started airspeed 2.6   [asp 2.6 gs 0.0 alt 60.2]
   67.83  MSG  Airspeed 1 warning 10.7m/s air to gnd speed diff   [asp 2.6 gs 14.5 alt 61.9]
   74.03  MSG  Airspeed sensor 1 failure. Disabling   [asp 2.6 gs 28.8 alt 67.1]
   94.83  ---- FBWA       asp   2.6  gs  30.7  alt  101.7  thr 100  vtol_pwm   1154  pitch  -0.0
-  ARSPD_USE now 0.0</code></pre>
+  ARSPD_USE now 0.0</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The sensor is disabled, but &quot;Transition airspeed reached&quot; still did not arrive in 30 s: the VTOL motors ran for the whole stretch. In the log of this run (<code>.BIN</code>): <code>CTUN.As</code> after &quot;Disabling&quot; is 10.8 m/s and 12.3 m/s by 94 s, <code>DCM.VWN</code> = 18.4 m/s, <code>XKF2.VWN</code> = 0; the synthetic DCM airspeed is biased low by the wind &quot;learned&quot; from the false sensor.</p>
 <h4 id="shag-6-rtl-s-q-rtl-mode-1" class="md-subheading">Step 6. RTL with <code>Q_RTL_MODE = 1</code></h4>
 <p>The mission took the vehicle 700+ m away; mode RTL at 25 m/s:</p>
-<pre class="cli-block"><code>  75.23  MODE RTL
+<div class="code-block"><pre class="cli-block"><code>  75.23  MODE RTL
  103.83  MODE QRTL
  103.83  MSG  VTOL airbrake v=25.2 d=158 sd=158 h=32.0   [asp 24.9 gs 25.2 alt 32.1]
  104.83  MSG  VTOL position1 v=23.9 d=135.5 h=31.7 dc=19.1   [asp 24.3 gs 24.0 alt 31.6]
  113.43  MSG  VTOL position2 started v=6.8 d=9.9 h=34.7   [asp 7.1 gs 7.0 alt 34.7]
  149.63  MSG  Land complete   [asp 0.7 gs 0.0 alt 0.2]
- 150.03  landed 0.0 m from home</code></pre>
+ 150.03  landed 0.0 m from home</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The RTL → QRTL switch is at 158 m = 25.2² / 4 = 158.8 m (the stopping distance is greater than the 60 m radius). Compare with step 4: at 25 m/s airbrake would have started from 158.8 + 50.4 = 209 m, but QRTL enters airbrake at once, because inside 1.5 × d_stop(<code>AIRSPEED_CRUISE</code>) = 234 m no approach is flown.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Moving to real hardware</h4>
 <p>The order on a real vehicle, after the bring-up and a confident hover per <a class="lesson-ref" href="ap-quadplane.html" data-lesson-ref="ap-quadplane"><code>ap-quadplane</code></a>, with propellers on only at the flight step, and the site and people per <a class="lesson-ref" href="f-safety.html" data-lesson-ref="f-safety"><code>f-safety</code></a>:</p>

@@ -100,14 +100,14 @@
 <p>The vehicle type comes from the airframe script (<code>ROMFS/px4fmu_common/init.d/airframes/</code>, v1.18.0): it sources <code>rc.fw_defaults</code> or <code>rc.vtol_defaults</code> and writes the geometry. The file number is the <code>SYS_AUTOSTART</code> value.</p>
 <div class="table-wrap md-table-wrap" tabindex="0"><table class="md-table"><thead><tr><th><code>SYS_AUTOSTART</code></th><th>File</th><th><code>CA_AIRFRAME</code></th><th><code>VT_TYPE</code></th><th>Default actuators</th></tr></thead><tbody><tr><td data-label="SYS_AUTOSTART">2100</td><td data-label="File"><code>2100_standard_plane</code></td><td data-label="CA_AIRFRAME">1 Fixed-wing</td><td data-label="VT_TYPE">—</td><td data-label="Default actuators">1 motor, left/right ailerons, elevator, rudder</td></tr><tr><td data-label="SYS_AUTOSTART">3000</td><td data-label="File"><code>3000_generic_wing</code></td><td data-label="CA_AIRFRAME">1 Fixed-wing</td><td data-label="VT_TYPE">—</td><td data-label="Default actuators">1 motor, left/right elevons</td></tr><tr><td data-label="SYS_AUTOSTART">13000</td><td data-label="File"><code>13000_generic_vtol_standard</code></td><td data-label="CA_AIRFRAME">2 Standard VTOL</td><td data-label="VT_TYPE">2 Standard</td><td data-label="Default actuators">4 lift + 1 pusher, ailerons, elevator, rudder</td></tr><tr><td data-label="SYS_AUTOSTART">13100</td><td data-label="File"><code>13100_generic_vtol_tiltrotor</code></td><td data-label="CA_AIRFRAME">3 Tiltrotor VTOL</td><td data-label="VT_TYPE">1 Tiltrotor</td><td data-label="Default actuators">4 motors, 2 tilt servos, ailerons, V-tail</td></tr><tr><td data-label="SYS_AUTOSTART">13030</td><td data-label="File"><code>13030_generic_vtol_quad_tiltrotor</code></td><td data-label="CA_AIRFRAME">3 Tiltrotor VTOL</td><td data-label="VT_TYPE">1</td><td data-label="Default actuators">a variant with four tilting motors</td></tr><tr><td data-label="SYS_AUTOSTART">13200</td><td data-label="File"><code>13200_generic_vtol_tailsitter</code></td><td data-label="CA_AIRFRAME">4 Tailsitter VTOL</td><td data-label="VT_TYPE">0 Tailsitter</td><td data-label="Default actuators">2 motors, elevons</td></tr></tbody></table></div>
 <p>The fifth rotor of the standard VTOL points forward, <code>13000_generic_vtol_standard</code>, lines 15–18:</p>
-<pre class="cli-block"><code>param set-default CA_AIRFRAME 2
+<div class="code-block"><pre class="cli-block"><code>param set-default CA_AIRFRAME 2
 param set-default CA_ROTOR_COUNT 5
 param set-default CA_ROTOR4_AX 1
-param set-default CA_ROTOR4_AZ 0</code></pre>
+param set-default CA_ROTOR4_AZ 0</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>and line 28: <code>param set-default VT_TYPE 2</code>. On a tailsitter (<code>13200_generic_vtol_tailsitter</code>, lines 32–34) the airframe itself unlocks the surfaces in hover and shortens the back transition:</p>
-<pre class="cli-block"><code>param set-default VT_TYPE 0
+<div class="code-block"><pre class="cli-block"><code>param set-default VT_TYPE 0
 param set-default VT_ELEV_MC_LOCK 0
-param set-default VT_B_TRANS_DUR 5</code></pre>
+param set-default VT_B_TRANS_DUR 5</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The other <code>CA_AIRFRAME</code> values: 0 Multirotor, 5–6 Rover, 7 Motors (6DOF), 8 Multirotor with Tilt, 9 Custom, 10–12 helicopters, 13 Rover (Mecanum), 14–15 Spacecraft. Rotor positions (<code>CA_ROTORn_PX/PY</code>, axes <code>AX/AZ</code>, <code>KM</code>) and surfaces (<code>CA_SV_CSn_*</code>, <code>CA_SV_TLn_*</code>) are edited on the Actuators screen; the fields are explained in <a class="lesson-ref" href="px4-outputs-servos.html" data-lesson-ref="px4-outputs-servos"><code>px4-outputs-servos</code></a>. The airframe files 13000, 13100, 13200 are identical in 1.15.4–1.18.0; in 2100 and 3000 the <code>CA_AIRFRAME 1</code> line moved to <code>rc.fw_defaults</code> in 1.18. <code>rc.vtol_defaults</code> sets <code>SYS_HAS_NUM_ASPD</code> 1, <code>MIS_TKO_LAND_REQ</code> 2, <code>MIS_TAKEOFF_ALT</code> 20 m, <code>RTL_TYPE</code> 1, <code>WV_EN</code> 1; <code>rc.fw_defaults</code> sets <code>CA_AIRFRAME</code> 1 (since 1.18), <code>SYS_HAS_NUM_ASPD</code> 1, <code>MIS_TKO_LAND_REQ</code> 2, <code>RTL_TYPE</code> 1, <code>MIS_TAKEOFF_ALT</code> 25 m, <code>RTL_RETURN_ALT</code> and <code>RTL_DESCEND_ALT</code> 100 m, <code>COM_DISARM_PRFLT</code> −1 (and no <code>WV_EN</code>).</p>
 <h4 id="kakoy-tip-vybrat" class="md-subheading">Which type to choose</h4>
 <p>An engineering estimate, not a firmware rule (community question J5):</p>
@@ -187,7 +187,7 @@ param set-default VT_B_TRANS_DUR 5</code></pre>
 <p>Result. (a) V_s = √(2 · 4.5 · 9.81 / (1.225 · 0.75 · 1.2)) = √80.08 = <strong>8.95 m/s</strong>. (b) STALL = <strong>9.0</strong>; MIN: 1.25 · 8.95 = 11.19 → <strong>11.5</strong>; TRIM: 1.5 · 8.95 = 13.42, but 11.5 · 1.247 = 14.34 → max → <strong>14.5</strong>; MAX: 0.9 · 24 = 21.6 → down to 0.5 → <strong>21.5</strong>. (c) 50°: n = 1/cos 50° = <strong>1.556</strong>, V_s(50°) = 8.95 · 1.247 = <strong>11.16 m/s</strong>; 30°: n = <strong>1.155</strong>, V_s = <strong>9.62 m/s</strong>; TECS in a 50° bank: 11.5 · 1.247 = <strong>14.34 m/s</strong>. (d) TRANS = MIN = <strong>11.5</strong>; BLEND: 1.1 · 8.95 = 9.84 → <strong>10.0</strong> (1.5 m/s below TRANS, so the rule holds). (e) 11.5 · √(5.4/4.5) = <strong>12.60 m/s</strong>.</p>
 <h4 id="shag-2-khronologiya-perekhoda" class="md-subheading">Step 2. Transition timeline</h4>
 <p>Parameters (a worked example, assembled by hand):</p>
-<pre class="cli-block"><code>VT_ARSP_BLEND     10.0
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 10 · expand to read, or copy</summary><pre class="cli-block"><code>VT_ARSP_BLEND     10.0
 VT_ARSP_TRANS     11.5
 VT_TRANS_MIN_TM    4.0
 VT_F_TR_OL_TM      8.0
@@ -196,7 +196,7 @@ VT_PSHER_SLEW      0.33
 VT_F_TRANS_THR     0.9
 VT_B_DEC_MSS       2.0
 VT_B_TRANS_DUR    10.0
-MPC_XY_CRUISE      5.0</code></pre>
+MPC_XY_CRUISE      5.0</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Airspeed after flipping the switch (ρ = 1.225, time factor 1):</p>
 <div class="table-wrap md-table-wrap" tabindex="0"><table class="md-table"><thead><tr><th>t, s</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody><tr><td data-label="t, s">V, m/s</td><td data-label="0">0</td><td data-label="1">1.5</td><td data-label="2">3.5</td><td data-label="3">5.5</td><td data-label="4">7.2</td><td data-label="5">8.6</td><td data-label="6">9.8</td><td data-label="7">10.6</td><td data-label="8">11.2</td><td data-label="9">11.7</td><td data-label="10">12.1</td></tr></tbody></table></div>
 <p>Find, treating airspeed as linear between samples: (a) when the pusher motor reaches its target throttle; (b) when blending starts, and the weight w at 7 and 8 s; (c) when the transition completes; (d) the same without an airspeed sensor (<code>FW_USE_AIRSPD</code> = 0): when the lift motors lose their weight and when the vehicle becomes a fixed-wing; (e) variant B, a weak pusher motor, at 8.0 s V = 9.2 m/s: what happens, and when; (f) variant C, no sensor and <code>VT_F_TR_OL_TM</code> = 18: what happens; (g) a back transition from a groundspeed of 16 m/s: at what distance before the landing point the mission starts it, and when and where it ends by the code.</p>
@@ -204,7 +204,7 @@ MPC_XY_CRUISE      5.0</code></pre>
 <p>The sign convention and the <code>CA_SV_CSn_TRQ_*</code> coefficients are derived in <a class="lesson-ref" href="px4-outputs-servos.html" data-lesson-ref="px4-outputs-servos"><code>px4-outputs-servos</code></a> (practice step 3, airframes 3000 and 2100): a positive command is trailing edge (TE) up, rudder to the right; elevons: left = −roll + pitch, right = +roll + pitch.</p>
 <p>(a) Fill in the table for a standard VTOL with ailerons and for a wing with elevons: roll stick right, pitch stick back, yaw stick right (Manual); in Stabilized, push the nose down by hand, push the right wing down by hand.</p>
 <p>(b) Wing geometry (a worked example, assembled by hand):</p>
-<pre class="cli-block"><code>CA_SV_CS_COUNT   2
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 10 · expand to read, or copy</summary><pre class="cli-block"><code>CA_SV_CS_COUNT   2
 CA_SV_CS0_TYPE   5
 CA_SV_CS0_TRQ_R  0.5
 CA_SV_CS0_TRQ_P  0.5
@@ -213,11 +213,11 @@ CA_SV_CS1_TRQ_R  0.5
 CA_SV_CS1_TRQ_P  0.5
 PWM_AUX_FUNC5    201
 PWM_AUX_FUNC6    202
-PWM_AUX_REV      0</code></pre>
+PWM_AUX_REV      0</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Find the geometry error. (c) The geometry was fixed. On the bench, after a transition to FW without arming, in Manual you see: roll right gives both TEs down; pitch back gives the left TE up and the right TE down. Which servo is reversed, and what number goes into <code>PWM_AUX_REV</code>?</p>
 <h4 id="shag-4-tri-oshibki-v-fayle-parametrov" class="md-subheading">Step 4. Three errors in a parameter file</h4>
 <p>The owner plans to do the first flights without a sensor and enable it later (a worked example, assembled by hand). Reference flight with the sensor: the transition took 8.6 s, as in step 2. V_s = 9.0 m/s.</p>
-<pre class="cli-block"><code>FW_AIRSPD_STALL    9.0
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 19 · expand to read, or copy</summary><pre class="cli-block"><code>FW_AIRSPD_STALL    9.0
 FW_AIRSPD_MIN     11.5
 FW_AIRSPD_TRIM    14.5
 FW_R_LIM          50
@@ -235,7 +235,7 @@ VT_FW_QC_P         0
 VT_FW_QC_R         0
 COM_QC_ACT         0
 NAV_FORCE_VT       1
-WV_EN              1</code></pre>
+WV_EN              1</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Find three errors, and for each one give the rule from the theory and the corrected value.</p>
 <p>Self-check: the lab is done when:</p>
 <ul><li>step 1: V_s = 8.95 ± 0.02 m/s; STALL 9.0, MIN 11.5, TRIM 14.5, MAX 21.5 exactly; n 1.556 and 1.155 ± 0.002; V_s in a turn 11.16 and 9.62 ± 0.02 m/s; 14.34 ± 0.02 m/s; TRANS 11.5, BLEND 10.0; 12.60 ± 0.02 m/s;</li><li>step 2: 2.73 ± 0.02 s; 6.25 ± 0.02 s, w = 0.60 and 0.20; 8.60 ± 0.02 s; without a sensor, the weight goes from 2.0 s down to 0 by 4.0 s, fixed-wing at 8.0 s; variant B, quad-chute on the timeout at 8.0 s; variant C, quad-chute at 15.0 s; 64.0 m, 5.5 s, 57.75 ± 0.1 m;</li><li>step 3: all ten table cells match the reference; the error is the sign of <code>CA_SV_CS0_TRQ_R</code>; AUX6 is reversed, <code>PWM_AUX_REV</code> = 32;</li><li>step 4: exactly the three errors from the reference are found, each with a value corrected by its rule.</li></ul>

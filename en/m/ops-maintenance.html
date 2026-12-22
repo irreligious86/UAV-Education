@@ -124,7 +124,7 @@
 <p>Start an aircraft logbook and a battery logbook (CSV or a table): the fields from the theory. Number the batteries with stickers. Enter the recent flights that can be reconstructed from the logs.</p>
 <h4 id="shag-2-batarei" class="md-subheading">Step 2. Batteries</h4>
 <p>For each battery, measure the IR of each cell (a charger with an IR function, at room temperature), the cell voltages after charging (balance charge at 1C in a fireproof bag on a non-flammable surface, under supervision, at 10–45 °C; a swollen or damaged pack is not charged but retired) and 30 min of rest. Mark the batteries on the verge of retirement by the criteria. A script for the logbook:</p>
-<pre class="cli-block"><code>import csv
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 11 · expand to read, or copy</summary><pre class="cli-block"><code>import csv
 LIMIT_IR_RATIO, LIMIT_DV = 1.5, 0.04
 for row in csv.DictReader(open(&quot;batteries.csv&quot;)):
     ir = [float(x) for x in row[&quot;ir_mohm&quot;].split(&quot;/&quot;)]          # &quot;3.1/3.0/3.4/3.2&quot;
@@ -134,7 +134,7 @@ for row in csv.DictReader(open(&quot;batteries.csv&quot;)):
     flags = []
     if worst &gt;= LIMIT_IR_RATIO: flags.append(f&quot;IR x{worst:.1f}&quot;)
     if max(v) - min(v) &gt; LIMIT_DV: flags.append(f&quot;imbalance {max(v) - min(v):.2f} V&quot;)
-    print(row[&quot;id&quot;], &quot;OK&quot; if not flags else &quot;CHECK: &quot; + &quot;, &quot;.join(flags))</code></pre>
+    print(row[&quot;id&quot;], &quot;OK&quot; if not flags else &quot;CHECK: &quot; + &quot;, &quot;.join(flags))</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="shag-3-trend-iz-logov" class="md-subheading">Step 3. A trend from the logs</h4>
 <p>Take 5+ logs of one aircraft over a period (ArduPilot <code>.bin</code> or Blackbox). For each: the mean vibration in hover and the mean output of each motor in hover. Plot the trend (pandas/matplotlib, the “Data and Python” module). Is there a motor that is consistently higher? Is vibration growing?</p>
 <h4 id="shag-4-reglament-i-fmea" class="md-subheading">Step 4. Schedule and FMEA</h4>

@@ -123,7 +123,7 @@
 <p><code>RC6_OPTION = 213</code> (тангаж), <code>RC8_OPTION = 214</code> (рыскание), <code>MNT1_RC_RATE = 0</code>. Проверить, что стик задаёт угол, а пределы соблюдаются. Переключить <code>MNT1_RC_RATE = 30</code> — теперь стик задаёт скорость. Решить, что удобнее оператору, и записать.</p>
 <h4 id="shag-3-iz-koda-companion" class="md-subheading">Шаг 3. Из кода companion</h4>
 <p>Python + pymavlink: отправить <code>COMMAND_LONG</code> с <code>MAV_CMD_DO_GIMBAL_MANAGER_PITCHYAW</code> (param1 — тангаж, param2 — рыскание, param5 — флаги, param7 — id устройства, 0 = все).</p>
-<pre class="cli-block"><code>from pymavlink import mavutil
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 10 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>from pymavlink import mavutil
 m = mavutil.mavlink_connection(&quot;udpin:0.0.0.0:14550&quot;); m.wait_heartbeat()
 def look(pitch, yaw, lock_yaw=False):
     flags = mavutil.mavlink.GIMBAL_MANAGER_FLAGS_YAW_LOCK if lock_yaw else 0
@@ -132,7 +132,7 @@ def look(pitch, yaw, lock_yaw=False):
         pitch, yaw, float(&quot;nan&quot;), float(&quot;nan&quot;), flags, 0, 0)
     print(m.recv_match(type=&quot;COMMAND_ACK&quot;, blocking=True, timeout=3))
 look(-90, 0)          # надир
-look(-30, 45, True)   # 45° от севера, удерживать при развороте</code></pre>
+look(-30, 45, True)   # 45° от севера, удерживать при развороте</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Проверить <code>COMMAND_ACK</code> = ACCEPTED и положение в <code>GIMBAL_DEVICE_ATTITUDE_STATUS</code>. Развернуть аппарат по курсу в обоих режимах и описать разницу. На PX4 без предварительной <code>MAV_CMD_DO_GIMBAL_MANAGER_CONFIGURE</code> (взять управление своим sysid/compid) ответ будет <code>DENIED</code>: команды принимаются только от источника, у которого управление (<a class="lesson-ref" href="px4-camera-gimbal.html" data-lesson-ref="px4-camera-gimbal"><code>px4-camera-gimbal</code></a>).</p>
 <h4 id="shag-4-missiya-s-roi-i-semkoy" class="md-subheading">Шаг 4. Миссия с ROI и съёмкой</h4>
 <p>Миссия: взлёт → <code>DO_SET_ROI_LOCATION</code> на объект → три точки вокруг объекта → <code>DO_SET_CAM_TRIGG_DIST</code> 5 м на прямом отрезке (param3 = 1 — первый кадр сразу) → <code>DO_SET_ROI_NONE</code> → RTL. После полёта (SITL) в логе найти сообщения <code>CAM</code> и посчитать, совпадает ли число снимков с ⌈длина отрезка / 5 м⌉: первый кадр — по команде, дальше каждые 5 м с небольшим перелётом, поэтому кадр ровно на конце отрезка уже за ним. Без param3 = 1 первого кадра нет: прошивка лишь запоминает точку (<a class="lesson-ref" href="ap-payload.html" data-lesson-ref="ap-payload"><code>ap-payload</code></a>).</p>

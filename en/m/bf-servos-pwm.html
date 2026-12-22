@@ -139,16 +139,16 @@
 <ul><li><strong>Goal:</strong> use the timer map to choose a servo pad that does not break DShot, compute the gimbal pulse and <code>smix</code>, then power the servo from a separate BEC and check camera stabilization</li><li><strong>Equipment and software:</strong> Python (<code>bf-servos-pwm.servo_lab.py</code>), the board config from <code>betaflight/config</code> and the 4.5 source; a board (for example, SPEEDYBEEF405V4), a servo, a separate 5–6 V BEC, a capacitor, a multimeter, a servo tester or oscilloscope</li><li><strong>Input data:</strong> the <code>fullTimerHardware[]</code> table and the <code>servos.h</code> constants; the servo datasheet (µs/°); the <code>smix</code> rules for flying-wing elevons</li><li><strong>Steps:</strong> 1–6, calculation on the Python model (timers, pads, outputs, CAMSTAB, <code>smix</code>, frame rate); hardware 1–7, bench without props (build, <code>resource</code>, power, pulse, Servos, motors, gimbal); the flight is optional</li><li><strong>Expected result:</strong> the timer table in your notes; the chosen pad; <code>rate</code> and the pulse at 10° and 20° computed; <code>timer show</code> after <code>save</code>; the servo stall current; the camera angle when the frame is tilted</li><li><strong>Pass criteria:</strong> an 11.11 µs/° servo gives a <code>rate</code> of 56, 1612 and 1724 µs; a 20 ms period and 1500 ± 5 µs; motors without errors; a 20° frame tilt compensated within ≤ 3°; in full in the self-check at the end</li><li><strong>Typical errors:</strong> the servo pad on a motor timer channel (two motors do not spin or twitch); M5 with <code>dshot_bitbang</code> enabled; <code>rate</code> left at 100 (the camera goes to 36°); the servo on the flight controller&#x27;s 5 V (a reboot)</li><li><strong>Safety:</strong> bench: props off, battery through a current limiter; abort (remove power, restore the “before” <code>diff all</code>) on: smell, hot BEC or servo, flight controller reboot, motors twitch, servo hums for over 2 s; flight: 1–2 m in ANGLE, nobody within 15 m; abort on: picture shakes more than without stabilization, a flight controller reset, a 5 V sag in the OSD</li></ul></div>
 <p>The main path is a Python model. The script and the output were captured on the 4.5.x source (the <code>4.5-maintenance</code> branch, commit <code>7dcc851</code>: <code>version.h</code> says 4.5.6, but there is no such release; the latest release is 4.5.5, and the <code>src/</code> code matches it except for the version number in <code>version.h</code>) and the config of the <code>4.5-config</code> branch; the <code>servos.c</code> formulas (<code>servoTable()</code>, <code>servoMixer()</code>, <code>writeServos()</code>) did not change in 2025.12, while the timer drivers moved from <code>src/main/drivers/stm32/</code> to <code>src/platform/STM32/</code>, so the path to <code>timer_stm32f4xx.c</code> is different for the 2025.12 tree. Betaflight SITL (4.5 and 2025.12) is built without <code>USE_SERVOS</code> (the <code>!defined(SITL)</code> condition in <code>common_pre.h</code>), and building SITL in this environment is prohibited by policy anyway. The script <code>bf-servos-pwm.servo_lab.py</code> (the course working folder, stage 6) reads the board config from <code>betaflight/config</code> of the <code>4.5-config</code> branch and the 4.5 source: the <code>fullTimerHardware[]</code> table (<code>timer_stm32f4xx.c</code>) and the constants of <code>servos.h</code>, <code>servos.c</code>, <code>dshot_dpwm.h</code>. It then repeats <code>timerGetByTagAndIndex()</code>, <code>servoDevInit()</code>, <code>writeServos()</code>, <code>servoTable()</code> and <code>servoMixer()</code> with C integer arithmetic. Everything below is an actual run.</p>
 <h4 id="shag-1-karta-taymerov-nastoyashchey-platy" class="md-subheading">Step 1. The timer map of a real board</h4>
-<pre class="cli-block"><code>python3 -I bf-servos-pwm.servo_lab.py configs/SPEEDYBEEF405V4/config.h ~/src/betaflight-4.5/src/main</code></pre>
+<div class="code-block"><pre class="cli-block"><code>python3 -I bf-servos-pwm.servo_lab.py configs/SPEEDYBEEF405V4/config.h ~/src/betaflight-4.5/src/main</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The core of the parsing is the occurrence number of the pin in the timer table (<code>TIMER_PIN_MAP(i, pin, occurrence, dmaopt)</code>):</p>
-<pre class="cli-block"><code>def timer_by_occurrence(rows, pin, occ):
+<div class="code-block"><pre class="cli-block"><code>def timer_by_occurrence(rows, pin, occ):
     n = 0
     for p, tim, ch in rows:
         if p == pin:
             n += 1
             if n == occ:
-                return tim, ch</code></pre>
-<pre class="cli-block"><code>== 2. Timer map of SPEEDYBEEF405V4 (STM32F405), dshot_bitbang default DSHOT_BITBANG_OFF ==
+                return tim, ch</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 14 · expand to read, or copy</summary><pre class="cli-block"><code>== 2. Timer map of SPEEDYBEEF405V4 (STM32F405), dshot_bitbang default DSHOT_BITBANG_OFF ==
 resource         pin   timer  ch       clock  dmaopt
 MOTOR1           B06   TIM4   CH1      84 MHz    0
 MOTOR2           B07   TIM4   CH2      84 MHz    0
@@ -161,10 +161,10 @@ MOTOR8           A15   TIM2   CH1      84 MHz    0
 SERVO1           B15   TIM12  CH2      84 MHz   -1
 CAMERA_CONTROL   B14   TIM12  CH1      84 MHz   -1
 LED_STRIP        A08   TIM1   CH1     168 MHz    0
-RX_PPM/UART2_RX  A03   TIM9   CH2     168 MHz   -1</code></pre>
+RX_PPM/UART2_RX  A03   TIM9   CH2     168 MHz   -1</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The S9 pad (B15) is already assigned as <code>SERVO 1</code> in the board config, but it shares TIM12 with CAMERA_CONTROL (B14). <code>USE_CAMERA_CONTROL</code> is enabled automatically if the board has a <code>CAMERA_CONTROL_PIN</code> and the build has a VTX (<code>common_post.h</code>).</p>
 <h4 id="shag-2-kakie-pady-vyderzhat-50-gts-pri-dshot600" class="md-subheading">Step 2. Which pads can do 50 Hz with DShot600</h4>
-<pre class="cli-block"><code>TIM3: DShot600 needs PSC 6 ARR 19 (bit 1.667 us); a 50 Hz servo needs PSC 83 ARR 19999 (frame 20 ms) -&gt; one timer cannot do both
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 11 · expand to read, or copy</summary><pre class="cli-block"><code>TIM3: DShot600 needs PSC 6 ARR 19 (bit 1.667 us); a 50 Hz servo needs PSC 83 ARR 19999 (frame 20 ms) -&gt; one timer cannot do both
 pad/resource     timer  shares timer with  timer DShot (board)          dshot_bitbang = ON
 MOTOR5           TIM8   MOTOR6             OK                           RISK: bitbang pacer
 MOTOR7           TIM2   MOTOR8             OK                           OK
@@ -174,45 +174,45 @@ LED_STRIP        TIM1   -                  OK                           RISK: bi
 RX_PPM/UART2_RX  TIM9   -                  NO: UART RX pin              NO: UART RX pin
 == 4. servoDevInit(): outputs are taken in order until the first empty SERVO resource ==
 SERVO 1 NONE, SERVO 2 B10              -&gt; active: none
-SERVO 1 B15, SERVO 2 NONE, SERVO 3 A15 -&gt; active: SERVO 1=B15</code></pre>
+SERVO 1 B15, SERVO 2 NONE, SERVO 3 A15 -&gt; active: SERVO 1=B15</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The conclusion: for a gimbal with two servos the best pads are S9 (TIM12, after the camera is unassigned) and M7 (TIM2). M7 is safer than M5: TIM2 touches neither DShot on TIM3/TIM4 nor bitbang, should someone enable it later. A ready config (the answer to the frequent question “how do I move a servo to a free pad without breaking DShot”):</p>
-<pre class="cli-block"><code>resource CAMERA_CONTROL NONE
+<div class="code-block"><pre class="cli-block"><code>resource CAMERA_CONTROL NONE
 resource MOTOR 7 NONE
 resource SERVO 2 B10
 feature SERVO_TILT
 servo 0 1000 2000 1500 56 -1
 servo 1 1000 2000 1500 56 -1
-save</code></pre>
+save</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>After the reboot, <code>timer show</code> should show <code>TIM2: CH3 : SERVO 2</code>, <code>TIM12: CH2 : SERVO 1</code>, and the motors on TIM3/TIM4 (the line format is per <code>showTimers()</code> in <code>cli.c</code>).</p>
 <h4 id="shag-3-chto-okazhetsya-na-kazhdom-vykhode" class="md-subheading">Step 3. What ends up on each output</h4>
-<pre class="cli-block"><code>QUADX + SERVO_TILT + CHANNEL_FORWARDING:
+<div class="code-block"><pre class="cli-block"><code>QUADX + SERVO_TILT + CHANNEL_FORWARDING:
    SERVO 1 &lt;- servo[0] GIMBAL_PITCH; SERVO 2 &lt;- servo[1] GIMBAL_ROLL; SERVO 3 &lt;- rcData[4] = AUX1 raw, not constrained; SERVO 4 &lt;- rcData[5] = AUX2 raw, not constrained ...
 CUSTOMAIRPLANE (no features):
-   SERVO 1 &lt;- servo[2] FLAPS; SERVO 2 &lt;- servo[3] FLAPPERON_1; SERVO 3 &lt;- servo[4] FLAPPERON_2; SERVO 4 &lt;- servo[5] RUDDER ...</code></pre>
+   SERVO 1 &lt;- servo[2] FLAPS; SERVO 2 &lt;- servo[3] FLAPPERON_1; SERVO 3 &lt;- servo[4] FLAPPERON_2; SERVO 4 &lt;- servo[5] RUDDER ...</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>SERVO_TILT has no camera pan (yaw). For pan/tilt without stabilization, CHANNEL_FORWARDING is simpler: the AUX1 pot → SERVO 1 (tilt), AUX2 → SERVO 2 (pan). For tilt with stabilization use SERVO_TILT, and pan through forwarding lands on SERVO 3.</p>
 <h4 id="shag-4-impuls-podvesa-v-camstab" class="md-subheading">Step 4. The gimbal pulse in CAMSTAB</h4>
-<pre class="cli-block"><code>servo: 90 deg over 1000 us -&gt; 11.11 us/deg; firmware adds rate/5 us per deg -&gt; rate = 5*11.11 = 56
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 8 · expand to read, or copy</summary><pre class="cli-block"><code>servo: 90 deg over 1000 us -&gt; 11.11 us/deg; firmware adds rate/5 us per deg -&gt; rate = 5*11.11 = 56
  pitch |  rate 100 servo° |   rate 56  error
   -30° |   1000 us -45.0° |   1164 us  -0.2°
   -10° |   1300 us -18.0° |   1388 us  -0.1°
    10° |   1700 us +18.0° |   1612 us  +0.1°
    20° |   1900 us +36.0° |   1724 us  +0.2°
    30° |   2000 us +45.0° |   1836 us  +0.2°
-forward AUX pot at 1300 us as tilt offset, pitch +10 deg, rate 56: 1412 us; CAMSTAB off: 1300 us</code></pre>
+forward AUX pot at 1300 us as tilt offset, pitch +10 deg, rate 56: 1412 us; CAMSTAB off: 1300 us</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>With rate 100 at a 20° tilt, the servo goes to 36°, and the camera “dips” the other way. Rate 56 holds the horizon with an error of ≤ 0.3°. A forward channel (<code>servo 0 1000 2000 1500 56 4</code>) lets the pilot set the tilt angle with a pot, and stabilization is added on top.</p>
 <h4 id="shag-5-smix-na-samoletnom-miksere" class="md-subheading">Step 5. <code>smix</code> on an airplane mixer</h4>
 <p>The elevons of a flying wing from RC sources: <code>smix 0 3 4 100 0 0 100 0</code>, <code>smix 1 3 5 100 0 0 100 0</code>, <code>smix 2 4 4 -100 0 0 100 0</code>, <code>smix 3 4 5 100 0 0 100 0</code>.</p>
-<pre class="cli-block"><code>RC roll 1700 pitch 1300 -&gt; servo3 (SERVO 2 pad) 1500 us, servo4 (SERVO 3 pad) 1100 us
+<div class="code-block"><pre class="cli-block"><code>RC roll 1700 pitch 1300 -&gt; servo3 (SERVO 2 pad) 1500 us, servo4 (SERVO 3 pad) 1100 us
 servo 3 1100 1900 1480 60 -1, roll 1700 pitch 1300 -&gt; servo3 1480 us (rate 60 % of 0, middle 1480)
 same servo, roll 2000 pitch 2000 -&gt; servo3 1900 us (each rule clamped to +-400 = width/2, 800*60/100 = 480, 1480+480 = 1960 -&gt; max 1900)
 rule min 30 max 70 (width 1000 -&gt; limits -200..+200), roll 2000 -&gt; servo3 1700 us
 smix reverse 4 5 r, pitch 1300 -&gt; servo3 1300 us, servo4 1700 us (servo 4 pitch reversed)
 rule 1 with rate 0 -&gt; table ends there: 1 of 4 rules active
-speed 10, PID 8000 Hz: 0 -&gt; 500 (1500 -&gt; 2000 us) in 50 loops =    6.2 ms</code></pre>
+speed 10, PID 8000 Hz: 0 -&gt; 500 (1500 -&gt; 2000 us) in 50 loops =    6.2 ms</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The chain is: the rule → clipping to the rule&#x27;s min/max → the sum → × the servo <code>rate</code> → + <code>middle</code> → clipping to the servo&#x27;s min/max. Servo 3 (FLAPPERON_1) comes out on the SERVO 2 pad: the first physical output is taken by FLAPS.</p>
 <h4 id="shag-6-chastota-kadrov" class="md-subheading">Step 6. The frame rate</h4>
-<pre class="cli-block"><code>333 Hz: period  3003 us, ARR  3002; 1000-2000 us: OK; CLI max OK
-498 Hz: period  2008 us, ARR  2007; 1000-2000 us: OK; CLI max max 2500 us &gt;= period</code></pre>
+<div class="code-block"><pre class="cli-block"><code>333 Hz: period  3003 us, ARR  3002; 1000-2000 us: OK; CLI max OK
+498 Hz: period  2008 us, ARR  2007; 1000-2000 us: OK; CLI max max 2500 us &gt;= period</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Moving to real hardware</h4>
 <p><strong>The bench, props off, the battery through a current limiter.</strong></p>
 <ol><li><code>diff all</code> → a “before” file. Check the build: <code>servo</code> and <code>smix</code> are in <code>help</code> (look up the option list by the BUILD KEY from <code>status</code>). If not, rebuild with SERVOS.</li><li>Enter the config of step 2 for your own board: first <code>timer &lt;pin&gt; list</code> and <code>resource show all</code>. The servo pad must not share a timer with the motors, LED_STRIP, CAMERA_CONTROL or the bitbang pacer. After <code>save</code> check <code>timer show</code>.</li><li>Power: a separate 5–6 V BEC (per the servo), the BEC ground ↔ the flight controller&#x27;s GND, the signal from the pad. A 470–1000 µF capacitor on the rail. Measure the stall current with a multimeter (hold the servo horn by hand for 1 s) and write it down. It must be below the BEC rating.</li><li>The pulse: a servo tester in measurement mode or an oscilloscope/logic analyzer on the pad. Expected: a period of 20.0 ms (50 Hz), a width of 1500 ± 5 µs at the center. The radio → AUX: 1000/2000 µs at the ends of the forward channel.</li><li>Betaflight App → Servos (numbered from 0) or Motors: the values match the measurement. Choose <code>min</code>/<code>max</code> so that the servo does not hit the mechanical stop: humming and current draw at the end of the travel are a sign of a stop. Shorten the travel by 20–50 µs.</li><li>The motors: in the Motors tab without props every motor spins from its own slider, and there are no DShot errors. The servo does not twitch while this happens.</li><li>The gimbal: <code>feature SERVO_TILT</code>, CAMSTAB on a switch. Tilt the frame by hand by 20° in pitch: the camera should stay level (a spirit level or a level app on the camera, a tolerance of ±3°). If it goes twice as far, reduce <code>rate</code>. If it goes the wrong way, change the sign.</li></ol>

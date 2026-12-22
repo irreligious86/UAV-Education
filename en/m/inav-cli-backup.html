@@ -138,7 +138,7 @@
 <p>No hardware or simulator is needed: everything is solved from the tables of this module. The fragment below is a <strong>teaching example assembled by hand</strong> following the format of <code>printConfig()</code> and <code>settings.yaml</code> 8.0.1 (all the setting names were checked with a script against the 8.0.1 tree and sit in their own sections); it is not the output of a real aircraft. The aircraft is the “4+1” VTOL from <a class="lesson-ref" href="inav-mixer-vtol.html" data-lesson-ref="inav-mixer-vtol"><code>inav-mixer-vtol</code></a>: three control profiles, two mixer profiles, profiles 1/1/1 active.</p>
 <h4 id="shag-1-razmet-69-strok-dlya-9-1" class="md-subheading">Step 1. Mark up the 69 lines for 9.1</h4>
 <p>The file has 91 lines: 69 command lines and 22 comments. For each command line, decide: paste as is, rename (to what), delete or review.</p>
-<pre class="cli-block"><code># version
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 91 · expand to read, or copy</summary><pre class="cli-block"><code># version
 # INAV/MATEKH743 8.0.1 &lt;build date and time&gt; (&lt;git revision&gt;)
 # start the command batch
 batch start
@@ -228,9 +228,9 @@ control_profile 1
 mixer_profile 1
 battery_profile 1
 # save configuration
-save</code></pre>
+save</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Check your markup against the converter. Its rules are the three renames from <code>8_to_9.json</code>, one deletion and three “review” settings from the migration table. I ran it on this file:</p>
-<pre class="cli-block"><code>#!/usr/bin/env python3
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 32 · expand to read, or copy</summary><pre class="cli-block"><code>#!/usr/bin/env python3
 &quot;&quot;&quot;INAV diff all 8.0.x -&gt; 9.1: rename / drop / flag. Usage: convert_8_to_9.py old.txt &gt; new.txt&quot;&quot;&quot;
 import sys
 
@@ -261,15 +261,15 @@ print(&quot;\n&quot;.join(out))
 cmds = [l for l in out if l.strip() and not l.startswith(&quot;#&quot;)]
 print(&quot;\n&quot;.join(log), file=sys.stderr)
 print(f&quot;command lines out: {len(cmds)}, renamed: {sum(&#x27;RENAME&#x27; in l for l in log)}, &quot;
-      f&quot;dropped: {sum(&#x27;DROP&#x27; in l for l in log)}, review: {sum(&#x27;REVIEW&#x27; in l for l in log)}&quot;, file=sys.stderr)</code></pre>
+      f&quot;dropped: {sum(&#x27;DROP&#x27; in l for l in log)}, review: {sum(&#x27;REVIEW&#x27; in l for l in log)}&quot;, file=sys.stderr)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The stderr output (the numbers are lines of the file including comments):</p>
-<pre class="cli-block"><code>18: DROP   set reboot_character = 114
+<div class="code-block"><pre class="cli-block"><code>18: DROP   set reboot_character = 114
 19: REVIEW set inav_w_z_baro_v = 0.200
 20: RENAME osd_pan_servo_pwm2centideg -&gt; osd_pan_servo_range_decadegrees
 42: RENAME mixer_pid_profile_linking -&gt; mixer_control_profile_linking
 59: RENAME mixer_pid_profile_linking -&gt; mixer_control_profile_linking
 82: RENAME controlrate_profile -&gt; use_control_profile
-command lines out: 68, renamed: 4, dropped: 1, review: 1</code></pre>
+command lines out: 68, renamed: 4, dropped: 1, review: 1</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The result: 63 lines as is, 4 to rename, 1 to delete, 1 to review. All the names of the resulting file were checked with the same script against <code>settings.yaml</code> 9.1.0. The converter knows nothing about the 7 → 8 migration and does not replace reading the CLI output: it edits only <code>set</code> lines.</p>
 <p>Add to your markup what is not in the file. <code>set gps_ublox_use_galileo = ON</code> equals the default in 9.1, so the line is harmless but redundant. The file has no <code>gps_ublox_nav_hz</code>, <code>gps_ublox_use_beidou</code> or <code>nav_fw_pos_z_ff</code> lines: in 8.0.1 they were at the defaults 10, OFF and 10, and in 9.1 they become 8, ON and 30. If you need the old behavior, add the lines yourself.</p>
 <h4 id="shag-2-chto-poteryal-by-diff" class="md-subheading">Step 2. What <code>diff</code> would have lost</h4>
@@ -281,8 +281,8 @@ command lines out: 68, renamed: 4, dropped: 1, review: 1</code></pre>
 <p>Then find three errors in this procedure: “(1) On 8.0.1, I ran <code>diff</code> and saved the output. (2) I flashed 9.1 without Full chip erase so that the settings would stay. (3) I pasted the file, saw two <code>### ERROR: Invalid name</code> lines, typed <code>save</code> twice, and the second time it saved. (4) I took a <code>diff all</code> and saved it as the new backup”.</p>
 <h4 id="shag-4-stroka-flagov" class="md-subheading">Step 4. A flag line</h4>
 <p>Below are lines composed following the format of <code>cliStatus()</code> (not the output of an aircraft). Name each cause of the block, the bits, the decimal and hexadecimal <code>armingFlags</code> mask, and say which flags will clear by themselves and which require work.</p>
-<pre class="cli-block"><code>Arming disabled flags: ANGLE NAV COMPASS ACC RX CLI
-  WAITING FOR GPS FIX</code></pre>
+<div class="code-block"><pre class="cli-block"><code>Arming disabled flags: ANGLE NAV COMPASS ACC RX CLI
+  WAITING FOR GPS FIX</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Moving to real hardware</h4>
 <p>The props stay off the whole time. On your board: <code>version</code>, then <code>diff all</code> → a file; count the profile blocks (there should be 3 + 2 + 3, on an F411, 3 + 1 + 3). Prove the backup in practice: <code>defaults</code>, paste the file, <code>save</code>, <code>diff all</code> again; the files must match line by line, except <code>stats_*</code>. When moving to 9.1, run the converter or the Configurator migration, paste, get an output without <code>### ERROR</code>, compare <code>diff all</code>, check the outputs on the Outputs tab and the flags in <code>status</code>. Before the first flight on a restored or migrated config: surface and motor directions (props off) and the bench failsafe test. The criterion on hardware: after leaving the CLI, <code>status</code> has no flags other than those expected on the bench (<code>NAV</code> without a fix indoors, <code>RX</code> with the radio off).</p>
 <p>Self-check: the lab is done when:</p>

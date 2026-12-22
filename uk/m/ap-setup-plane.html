@@ -174,7 +174,7 @@
 <p>Для кожного літака знайди імпульс кожного виходу і напрямок керма у двох випадках.</p>
 <p>Випадок «стік», MANUAL: канал крену 1750 мкс, канал тангажа 1700 мкс, канал керма напрямку 1800 мкс (для літака B кермо напрямку не під&#x27;єднано).</p>
 <p>Випадок «нахил», FBWA, стіки в центрі: літак накренили вправо і підняли ніс; регулятори видали команду елеронів −1400 і керма висоти −1000 (числа задано умовою: у житті вони залежать від коефіцієнтів), <code>KFF_RDDRMIX = 0.5</code>.</p>
-<pre class="cli-block"><code># навчальний приклад, зібраний вручну — літак A, класичний хвіст
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 21 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code># навчальний приклад, зібраний вручну — літак A, класичний хвіст
 SERVO1_FUNCTION,4     # лівий елерон;  механіка: імпульс росте — кермо вниз
 SERVO1_MIN,1100
 SERVO1_TRIM,1500
@@ -194,8 +194,8 @@ SERVO4_FUNCTION,21    # кермо напрямку; механіка: імпу�
 SERVO4_MIN,1100
 SERVO4_TRIM,1500
 SERVO4_MAX,1900
-SERVO4_REVERSED,0</code></pre>
-<pre class="cli-block"><code># навчальний приклад, зібраний вручну — літак B, літаюче крило
+SERVO4_REVERSED,0</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 13 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code># навчальний приклад, зібраний вручну — літак B, літаюче крило
 MIXING_GAIN,0.5
 MIXING_OFFSET,0
 SERVO1_FUNCTION,77    # лівий елевон;  механіка: імпульс росте — кермо вгору
@@ -207,8 +207,8 @@ SERVO2_FUNCTION,78    # правий елевон; механіка: імпул�
 SERVO2_MIN,1000
 SERVO2_TRIM,1500
 SERVO2_MAX,2000
-SERVO2_REVERSED,1</code></pre>
-<pre class="cli-block"><code># навчальний приклад, зібраний вручну — літак C, V-хвіст (елерони як в A)
+SERVO2_REVERSED,1</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 12 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code># навчальний приклад, зібраний вручну — літак C, V-хвіст (елерони як в A)
 MIXING_GAIN,0.5
 SERVO2_FUNCTION,79    # ліва половина;  механіка: імпульс росте — кермо вгору
 SERVO2_MIN,1100
@@ -219,14 +219,14 @@ SERVO4_FUNCTION,80    # права половина; механіка: імпу�
 SERVO4_MIN,1100
 SERVO4_TRIM,1540
 SERVO4_MAX,1900
-SERVO4_REVERSED,0</code></pre>
+SERVO4_REVERSED,0</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Результат. Команди зі стіків: елерони 9 × 250 = +2250, кермо висоти 9 × 200 = +1800, кермо напрямку 9 × 300 = +2700.</p>
 <div class="table-wrap md-table-wrap" tabindex="0"><table class="md-table"><thead><tr><th>Літак, вихід</th><th>Стік: команда виходу → імпульс → кермо</th><th>Нахил: команда виходу → імпульс → кермо</th></tr></thead><tbody><tr><td data-label="Літак, вихід">A, лівий елерон</td><td data-label="Стік: команда виходу → імпульс → кермо">+2250 → 1500 + 200 = <strong>1700</strong> → вниз</td><td data-label="Нахил: команда виходу → імпульс → кермо">−1400 → 1500 − 124 = <strong>1376</strong> → вгору</td></tr><tr><td data-label="Літак, вихід">A, правий елерон (реверс)</td><td data-label="Стік: команда виходу → імпульс → кермо">−2250 → 1520 − 210 = <strong>1310</strong> → вгору</td><td data-label="Нахил: команда виходу → імпульс → кермо">+1400 → 1520 + 118 = <strong>1638</strong> → вниз</td></tr><tr><td data-label="Літак, вихід">A, кермо висоти (реверс)</td><td data-label="Стік: команда виходу → імпульс → кермо">−1800 → 1480 − 192 = <strong>1288</strong> → вгору</td><td data-label="Нахил: команда виходу → імпульс → кермо">+1000 → 1480 + 115 = <strong>1595</strong> → вниз</td></tr><tr><td data-label="Літак, вихід">A, кермо напрямку</td><td data-label="Стік: команда виходу → імпульс → кермо">+2700 → 1500 + 240 = <strong>1740</strong> → вправо</td><td data-label="Нахил: команда виходу → імпульс → кермо">−700 → 1500 − 62 = <strong>1438</strong> → вліво</td></tr><tr><td data-label="Літак, вихід">B, лівий елевон</td><td data-label="Стік: команда виходу → імпульс → кермо">(1800 − 2250) × 0.5 = −225 → <strong>1475</strong> → вниз</td><td data-label="Нахил: команда виходу → імпульс → кермо">(−1000 + 1400) × 0.5 = +200 → <strong>1522</strong> → вгору</td></tr><tr><td data-label="Літак, вихід">B, правий елевон (реверс)</td><td data-label="Стік: команда виходу → імпульс → кермо">(1800 + 2250) × 0.5 = +2025, після реверсу −2025 → <strong>1275</strong> → вгору</td><td data-label="Нахил: команда виходу → імпульс → кермо">−1200, після реверсу +1200 → <strong>1633</strong> → вниз</td></tr><tr><td data-label="Літак, вихід">C, ліва половина</td><td data-label="Стік: команда виходу → імпульс → кермо">(1800 + 2700) × 0.5 = +2250 → <strong>1700</strong> → вгору</td><td data-label="Нахил: команда виходу → імпульс → кермо">(−1000 + 0) × 0.5 = −500 → <strong>1456</strong> → вниз</td></tr><tr><td data-label="Літак, вихід">C, права половина</td><td data-label="Стік: команда виходу → імпульс → кермо">(1800 − 2700) × 0.5 = −450 → 1540 − 44 = <strong>1496</strong> → вниз</td><td data-label="Нахил: команда виходу → імпульс → кермо">−500 → 1540 − 48 = <strong>1492</strong> → вниз</td></tr></tbody></table></div>
 <p>Дроби відкинуто: 1400 × 400 / 4500 = 124.4 → 124; 1400 × 380 / 4500 = 118.2 → 118; 1000 × 520 / 4500 = 115.6 → 115; 700 × 400 / 4500 = 62.2 → 62; 200 × 500 / 4500 = 22.2 → 22; 1200 × 500 / 4500 = 133.3 → 133; 500 × 400 / 4500 = 44.4 → 44; 500 × 440 / 4500 = 48.9 → 48. Усі напрямки збігаються з двома таблицями теорії: три файли налаштовано правильно. У літака C кермо напрямку у випадку «нахил» у змішувач V-хвоста взято рівним нулю, щоб показати чисту реакцію за тангажем; з часткою від елеронів −700 половини отримали б −850 і −150.</p>
 <p>Додатково для літака B, випадок «стік»: при <code>MIXING_GAIN = 1.0</code> команди −450 і +4050, імпульси <strong>1450</strong> і <strong>1050</strong>; при <code>MIXING_GAIN = 0.5</code> і <code>MIXING_OFFSET = 20</code> елерони стають 2250 × 1.2 = 2700, команди −450 і +2250, імпульси <strong>1450</strong> і <strong>1250</strong>.</p>
 <h4 id="shag-2-perevernutye-ruli-v-nevernom-fayle" class="md-subheading">Крок 2. Перевернуті керма в неправильному файлі</h4>
 <p>Літак D, V-хвіст і два елерони. Знайди виходи з неправильним <code>SERVOn_REVERSED</code>, запиши правильні значення і скажи, що побачить пілот у MANUAL (стік на себе, 1700 мкс; крен управо, 1750 мкс) і у FBWA (ніс підняли, команда керма висоти −1000).</p>
-<pre class="cli-block"><code># навчальний приклад, зібраний вручну — літак D (неправильний файл)
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 11 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code># навчальний приклад, зібраний вручну — літак D (неправильний файл)
 MIXING_GAIN,0.5
 SERVO1_FUNCTION,4     # лівий елерон;    механіка: імпульс росте — кермо вниз
 SERVO1_REVERSED,0
@@ -236,7 +236,7 @@ SERVO2_FUNCTION,79    # ліва половина;  механіка: імпул
 SERVO2_REVERSED,0
 SERVO4_FUNCTION,80    # права половина; механіка: імпульс росте — кермо вгору
 SERVO4_REVERSED,1
-# у всіх чотирьох виходів MIN 1100, TRIM 1500, MAX 1900</code></pre>
+# у всіх чотирьох виходів MIN 1100, TRIM 1500, MAX 1900</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Результат. Неправильні три виходи: <code>SERVO5_REVERSED</code> має бути 1, <code>SERVO2_REVERSED</code> — 1, <code>SERVO4_REVERSED</code> — 0. Правильний лише вихід 1.</p>
 <ul><li>Стік на себе: обидві половини отримують (1800 + 0) × 0.5 = +900. Вихід 2: 1500 + 80 = 1580, імпульс зріс — кермо вниз. Вихід 4 з реверсом: 1500 − 80 = 1420, імпульс упав — кермо вниз. Обидві половини вниз замість угору.</li><li>Крен управо: обидва елерони отримують +2250 → 1700 — обидва вниз. Крену немає, елерони працюють як закрилки.</li><li>FBWA, ніс угору: команда −500. Вихід 2: 1456 — кермо вгору; вихід 4: 1544 — кермо вгору. Автопілот збільшує тангаж замість того, щоб його прибирати.</li></ul>
 <p>Якщо «полагодити» тангаж через <code>RC2_REVERSED = 1</code>, у MANUAL стік запрацює правильно, а реакція FBWA залишиться оберненою: перевірка 2 робиться першою саме тому.</p>
@@ -255,7 +255,7 @@ SERVO4_REVERSED,1
 <p>Результат. (а) Середнє GPS (17.0 + 19.0) / 2 = 18.0 м/с — зустрічні ділянки прибирають вітер. Δp = 16.2² / 2.0 = <strong>131.2 Па</strong>. Нове значення 2.0 × (18.0 / 16.2)² = <strong>2.47</strong>; перевірка: √(131.2 × 2.47) = 18.0 м/с. У діапазон 1.5–3.0 потрапляє. (б) 1.2 × 8.5 = 10.2 → <code>AIRSPEED_MIN</code> ціле, 11 підходить; 1.5 × 11 = 16.5 ≤ 20 — підходить; 14 лежить між 11 і 20 і вище орієнтира 1.4 × 8.5 = 11.9 — підходить. (в) 12 м/с: n = (12 / 11)² = 1.19, arccos(1 / 1.19) = <strong>32.8°</strong>; 14 м/с: n = 1.62, 51.9° — діє <code>ROLL_LIMIT_DEG</code>, <strong>45°</strong>; 11 м/с: n = 1 — нижня межа <strong>25°</strong>. (г) tg φ = 14² / (9.81 × 60) = 0.333, φ = <strong>18.4°</strong>; при 45° R = 196 / 9.81 = <strong>20 м</strong>.</p>
 <h4 id="shag-5-tri-oshibki-v-fayle-parametrov" class="md-subheading">Крок 5. Три помилки у файлі параметрів</h4>
 <p>Те саме крило: штовхальний гвинт, запуск з руки в режимі TAKEOFF, датчик MS4525 встановлено, і він має керувати швидкістю, приймач при втраті зв&#x27;язку перестає слати кадри. Знайди рядки, через які літак небезпечний або працює не так, як задумано.</p>
-<pre class="cli-block"><code># навчальний приклад, зібраний вручну
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 29 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code># навчальний приклад, зібраний вручну
 THR_FAILSAFE,1
 THR_FS_VALUE,950
 RC3_MIN,940
@@ -283,7 +283,7 @@ ARMING_REQUIRE,1
 ARMING_RUDDER,1
 ARMING_SKIPCHK,0
 RTL_ALTITUDE,100
-RTL_AUTOLAND,0</code></pre>
+RTL_AUTOLAND,0</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Результат — помилок рівно три. (1) <code>RC3_MIN = 940</code> нижче <code>THR_FS_VALUE = 950</code>: стік газу вниз розпізнається як втрата зв&#x27;язку, через 0.2 с літак іде в CIRCLE; треба підняти холостий газ у пульті до 990–1000 мкс і перекалібрувати або опустити поріг нижче холостого на 40–50 мкс. (2) <code>ARSPD_USE = 0</code>: датчик лише показує швидкість; потрібно 1. (3) <code>TKOFF_THR_MINACC = 0</code> і <code>TKOFF_THR_MINSPD = 0</code>: у TAKEOFF мотор увімкнеться через 0.2 с після арму, поки літак у руці; для кидка зі штовхальним гвинтом — 15 і 4. Решта правильна: <code>FS_SHORT_ACTN = 0</code> з <code>FS_LONG_ACTN = 1</code> дають CIRCLE і RTL, швидкості перевірено в кроці 4, <code>ARSPD_RATIO = 2.2</code> у діапазоні 1.5–3.0, <code>ARSPD_AUTOCAL = 0</code> після калібрування, <code>ARMING_RUDDER = 1</code> — типове значення Plane, <code>RTL_ALTITUDE = 100</code> у метрах, <code>RTL_AUTOLAND = 0</code> без <code>DO_LAND_START</code> у місії допустимий.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Перехід на реальне залізо</h4>
 <p>Пропелер знято до пункту 8. Серви живляться від окремого BEC.</p>

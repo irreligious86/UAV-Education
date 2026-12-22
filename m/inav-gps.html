@@ -136,10 +136,10 @@
 <h4 id="shag-2-kalibrovka-kompasa" class="md-subheading">Шаг 2. Калибровка компаса</h4>
 <p>На открытом месте, без металла рядом, вращать по всем осям в течение калибровки. Проверить <code>align_mag</code>: при повороте аппарата по часовой курс в конфигураторе растёт.</p>
 <h4 id="shag-3-rth" class="md-subheading">Шаг 3. RTH</h4>
-<pre class="cli-block"><code>set nav_rth_alt_mode = AT_LEAST
+<div class="code-block"><pre class="cli-block"><code>set nav_rth_alt_mode = AT_LEAST
 set nav_rth_altitude = 5000
 set nav_rth_allow_landing = ALWAYS
-save</code></pre>
+save</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Высота в сантиметрах: 5000 = 50 м. Для посадки — <code>nav_rth_allow_landing</code>; для крыла обычно <code>FS_ONLY</code> или NEVER с кружением.</p>
 <p><strong>Упражнение без железа: что сделает RTH.</strong> Все ответы следуют из теории модуля; считай на бумаге.</p>
 <ol><li><code>nav_rth_altitude = 5000</code>, наибольшая высота за полёт — 95 м. Заполни таблицу 2 × 5: на какой высоте аппарат пойдёт домой, если RTH включён на 30 м и если на 70 м, для каждого из пяти значений <code>nav_rth_alt_mode</code> (CURRENT, EXTRA, FIXED, MAX, AT_LEAST).</li><li>Переведи в метры и ответь. Умолчания: <code>nav_min_rth_distance</code> = 500, <code>nav_auto_speed</code> = 500, <code>nav_rth_abort_threshold</code> = 50000, <code>inav_max_eph_epv</code> = 1000. Что сделает мультиротор, если RTH включён в 3 м от дома и в 8 м от дома? Сколько секунд займёт полёт домой с 600 м? При какой неопределённости позиции навигационные режимы отключатся?</li><li>Safehome задан и включён, <code>safehome_max_distance</code> по умолчанию, <code>safehome_usage_mode = RTH_FS</code>. Куда прилетит аппарат в четырёх случаях: арм в 150 м от safehome и RTH тумблером; тот же арм и RTH по failsafe; арм в 250 м от safehome и RTH по failsafe; арм в 150 м, но <code>safehome_usage_mode = OFF</code>, RTH по failsafe?</li><li>Есть ли у аппарата курс: крыло без компаса, 3D-фикс, 5 спутников, 12 м/с; крыло, 8 спутников, 2 м/с; крыло, 8 спутников, 4 м/с; мультиротор с подключённым, но неоткалиброванным компасом — что с армом?</li></ol>

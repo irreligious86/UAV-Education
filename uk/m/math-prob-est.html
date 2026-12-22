@@ -120,7 +120,7 @@
 <h4 id="shag-1-pasport-giroskopa-iz-zapisi" class="md-subheading">Крок 1. Паспорт гіроскопа із запису</h4>
 <p>Запиши 10–30 хвилин IMU у спокої (<code>IMU</code> у DataFlash ArduPilot, а з бітом raw IMU у <code>LOG_BITMASK</code> — сирі <code>GYR</code>/<code>ACC</code> на частоті датчика; або <code>sensor_gyro</code> в ulog; або Blackbox без арму на столі). Для кожної осі: bias, σ, гістограма з накладеною гауссіаною. Перевір частку відліків за межами ±3σ — для гауссіани це 0.3 %.</p>
 <h4 id="shag-2-allan-deviation" class="md-subheading">Крок 2. Allan deviation</h4>
-<pre class="cli-block"><code>import numpy as np
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 12 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>import numpy as np
 
 def allan_dev(x, fs, taus):
     &quot;&quot;&quot;Overlapping Allan deviation of a rate signal x (sampled at fs) for averaging times taus (s).&quot;&quot;&quot;
@@ -131,7 +131,7 @@ def allan_dev(x, fs, taus):
         if m &lt; 1 or 3 * m &gt; len(theta): out.append(np.nan); continue
         d = theta[2*m:] - 2*theta[m:-m] + theta[:-2*m]
         out.append(np.sqrt(np.mean(d**2) / (2 * tau**2)))
-    return np.array(out)</code></pre>
+    return np.array(out)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Побудуй у log-log за τ від 0.01 до 300 с. Знайди ARW (значення на нахилі −½ при τ = 1 с) і bias instability (мінімум). Порівняй з паспортом чипа (ICM-42688: ~0.0028 °/с/√Гц). Переведи в рад/с/√Гц (0.0028 °/с/√Гц = 4.9·10⁻⁵ рад/с/√Гц), а потім у СКЗ швидкості в рад/с у смузі датчика (× √смуги, наприклад × √200 ≈ 7·10⁻⁴ рад/с) — це одиниці <code>EK3_GYRO_P_NSE</code> (рад/с): типове значення 0.015 приблизно у 20 разів більше — запас на вібрації й помилки моделі.</p>
 <h4 id="shag-3-sliyanie-vruchnuyu" class="md-subheading">Крок 3. Злиття вручну</h4>
 <p>Барометр дає 101.3 м з σ = 0.5 м, далекомір — 100.2 м з σ = 0.1 м. Знайди оптимальну оцінку та її σ (відповідь: ≈100.24 м, σ ≈ 0.098 м). Потім «зламай» далекомір: 95 м з тією самою σ. Фільтр з воротами 3σ має відкинути вимірювання — перевір розрахунком, чому (інновація 6.3 м при S = √(0.5² + 0.1²) ≈ 0.51 м).</p>

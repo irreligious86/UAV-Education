@@ -130,7 +130,7 @@
 <p>Найти нейтральную точку (калькулятор для крыла или 25% MAC для классики без учёта стабилизатора — с ним формула сложнее, использовать калькулятор), выбрать запас 10%, отметить точку ЦТ, сбалансировать с АКБ. Записать массу, ЦТ и запас.</p>
 <h4 id="shag-3-skript-formuly-arduplane-na-tvoikh-chislakh" class="md-subheading">Шаг 3. Скрипт: формулы ArduPlane на твоих числах</h4>
 <p>Чтобы обоснование параметров в шаге 4 было не «на глаз», прогони расчёт скриптом. Он повторяет пример модуля и три функции прошивки 4.7.2, разобранные в теории: ограничение крена <code>apply_load_factor_roll_limits()</code>, подъём минимальной скорости TECS в вираже и модель энергии <code>TECS_CLMB_MAX</code>/<code>TECS_SINK_MIN</code>. Нужен только Python 3. Сохрани как <code>wing_lab.py</code>, запусти <code>python3 wing_lab.py</code>, потом замени <code>m, S, CL</code> и скорости на свои.</p>
-<pre class="cli-block"><code>#!/usr/bin/env python3
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 78 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>#!/usr/bin/env python3
 &quot;&quot;&quot;Wing lab for module aero-wing: the module&#x27;s worked example plus the ArduPlane 4.7.2 formulas
 for stall prevention and the TECS energy split (stdlib only). Run: python3 wing_lab.py
 
@@ -207,9 +207,9 @@ print(f&quot;   slowing {v1:.0f} -&gt; {v2:.0f} m/s frees dh = (v1^2 - v2^2)/(2g
 clmb, sink = 5.0, 2.0     # TECS_CLMB_MAX, TECS_SINK_MIN defaults (AP_TECS.cpp:27,35)
 print(f&quot;   STEdot_max = CLMB_MAX*g = {clmb * G:.1f} W/kg, STEdot_min = -SINK_MIN*g = {-sink * G:.1f} W/kg&quot;)
 print(f&quot;   climb demand 5 m/s while accelerating 1 m/s^2 at 12 m/s needs &quot;
-      f&quot;{5 * G + 12 * 1.0:.1f} W/kg &gt; STEdot_max -&gt; speed or height has to give&quot;)</code></pre>
+      f&quot;{5 * G + 12 * 1.0:.1f} W/kg &gt; STEdot_max -&gt; speed or height has to give&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Вывод скрипта (Python 3, запущен при подготовке модуля):</p>
-<pre class="cli-block"><code>1) W/S = 5.0 kg/m^2 = 50 g/dm^2; V_s = 8.53 m/s; cruise 1.4*V_s = 11.9 m/s; AIRSPEED_MIN &gt;= 1.2*V_s = 10.2 m/s
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 25 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>1) W/S = 5.0 kg/m^2 = 50 g/dm^2; V_s = 8.53 m/s; cruise 1.4*V_s = 11.9 m/s; AIRSPEED_MIN &gt;= 1.2*V_s = 10.2 m/s
    bank 30 deg: n = 1.15 g, V_s(bank) = 9.17 m/s
    bank 45 deg: n = 1.41 g, V_s(bank) = 10.15 m/s
    bank 60 deg: n = 2.00 g, V_s(bank) = 12.07 m/s
@@ -233,7 +233,7 @@ print(f&quot;   climb demand 5 m/s while accelerating 1 m/s^2 at 12 m/s needs &q
 5) Energy trade at cruise:
    slowing 12 -&gt; 10 m/s frees dh = (v1^2 - v2^2)/(2g) = 2.24 m
    STEdot_max = CLMB_MAX*g = 49.1 W/kg, STEdot_min = -SINK_MIN*g = -19.6 W/kg
-   climb demand 5 m/s while accelerating 1 m/s^2 at 12 m/s needs 61.1 W/kg &gt; STEdot_max -&gt; speed or height has to give</code></pre>
+   climb demand 5 m/s while accelerating 1 m/s^2 at 12 m/s needs 61.1 W/kg &gt; STEdot_max -&gt; speed or height has to give</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Как читать. Строка 1 — таблица шага 1 для примера: 50 г/дм², V_s 8.53 м/с, крейсер 11.9, нижняя граница <code>AIRSPEED_MIN</code> 10.2. Блок 2 показывает, что с высотой растёт только TAS: в EAS, то есть в единицах <code>AIRSPEED_*</code>, сваливание остаётся 8.53 м/с. Блок 3 — главный для настройки: с <code>AIRSPEED_STALL</code> = 0 крыло на 11 м/с получает 34.3° крена вместо 45°. Блок 4 — то же для скорости: в вираже 45° TECS не даст лететь медленнее 11.89 м/с. Блок 5 переводит энергию в метры и показывает, когда запрос превышает модель <code>TECS_CLMB_MAX</code>.</p>
 <h4 id="shag-4-parametry" class="md-subheading">Шаг 4. Параметры</h4>
 <p>ArduPlane: <code>AIRSPEED_MIN/CRUISE/MAX</code>, <code>AIRSPEED_STALL</code> (после шага 5 — измеренная скорость сваливания), <code>TECS_*</code> стартовые, <code>TRIM_THROTTLE</code>, <code>ARSPD_*</code> если есть трубка (и <code>ARSPD_USE</code> = 1). INAV: <code>nav_fw_*</code>. Обосновать каждую цифру расчётом из шагов 1 и 3.</p>

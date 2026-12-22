@@ -117,17 +117,17 @@
 <ul><li><strong>Цель:</strong> настроить летающее крыло INAV с нуля: в SITL — миксер, порты, режимы, failsafe, RTH и автозапуск, расчёт ЦТ и расходов; на железе — стол, бросок, autotrim, Autotune и RTH</li><li><strong>Оборудование и ПО:</strong> SITL INAV (Configurator, RealFlight или X-Plane с «AR Wing»); для железа — крыло 1.2 м, 1.6 кг, ELRS, ESC, сервы, GPS и компас, мультиметр, линейка, очки</li><li><strong>Исходные данные:</strong> пресет «Flying Wing» из <code>js/model.js</code>; крыло: размах 1.20 м, хорды 280 и 170 мм, сдвиг законцовки 200 мм; пакет 4S2P 6000 мА·ч; конфиги failsafe, RTH и автозапуска шагов 10–12</li><li><strong>Шаги:</strong> 1–13 — SITL и расчёт (миксер, порты, сервы, ЦТ, батарея, режимы, failsafe, RTH, автозапуск, бэкап); железо: Б1–Б8 — стол без пропа, П1–П6 — поле</li><li><strong>Ожидаемый результат:</strong> таблица серв; ЦТ и расходы в мм; <code>inav-wing-sitl.txt</code> с <code>diff all</code>; логи автозапуска и RTH; итоговый <code>diff all</code> после autotune и autotrim</li><li><strong>Критерии зачёта:</strong> в таблице серв нет реверсов; ЦТ 126–138 мм; напряжение &lt; 0.05 В/банку, мА·ч &lt; 5 %; FAILSAFE через 0.7–0.8 с; задержка 0.5 с и газ 1700; радиус 60 ± 15 м; полностью — в «Самопроверке» в конце</li><li><strong>Типичные ошибки:</strong> реверс сделан на пульте — стабилизация отклоняет руль в обратную сторону; <code>failsafe_throttle_low_delay</code> не 0 — дизарм в воздухе при планировании; ESC не понимает <code>ONESHOT125</code> — мотор не крутится</li><li><strong>Безопасность:</strong> проп снят до П2; АКБ — только держа крыло; очки; ветер ≤ 5 м/с; никого ближе 30 м; арм только с крылом в руке для броска, пальцы вне пропа; крен &gt; 45° или клевок в первые 2 с — MANUAL, газ в ноль; нет набора за 5 с — посадка; autotune на ≥ 50 м; failsafe сначала тумблером, затем пульт выключить на 150–300 м; нет RTH за 2 с или курс на людей — MANUAL</li></ul></div>
 <h4 id="shag-1-proshivka-bekap-i-zapusk-sitl" class="md-subheading">Шаг 1. Прошивка, бэкап и запуск SITL</h4>
 <p>На железе: перед прошивкой сохрани <code>diff all</code> старой прошивки в файл (если там был INAV или Betaflight), прошей таргет своей платы с Full chip erase, Configurator той же мажорной версии, что и прошивка. В SITL: вкладка SITL → профиль «[Standard] Configurator» (в Configurator 8.x он назывался с опечаткой — «Confgurator») → Start → Connect. Сообщение консоли из документации SITL.md (здесь не запускалось):</p>
-<pre class="cli-block"><code>INAV 6.1.0 SITL
+<div class="code-block"><pre class="cli-block"><code>INAV 6.1.0 SITL
 [SYSTEM] Init...
 [SIM] No interface specified. Configurator only.
 [EEPROM] Loaded &#x27;eeprom.bin&#x27; (32768 of 32768 bytes)
 [SOCKET] Bind TCP :: port 5760 to UART1
 [SOCKET] Bind TCP :: port 5761 to UART2
-[SOCKET] ::1 connected to UART1</code></pre>
+[SOCKET] ::1 connected to UART1</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Для полёта — профиль «[Standard] RealFlight Flying Wing» (RealFlight с включённым RealFlight Link) или X-Plane с самолётом «AR Wing».</p>
 <h4 id="shag-2-platforma-i-mikser" class="md-subheading">Шаг 2. Платформа и миксер</h4>
 <p>Вкладка Mixer: платформа Airplane, пресет «Flying Wing», Load and apply. Тот же результат в CLI — правила пресета из <code>js/model.js</code> Configurator 9.1.0 (в 8.0.1 те же):</p>
-<pre class="cli-block"><code>set platform_type = AIRPLANE
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 9 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>set platform_type = AIRPLANE
 mmix reset
 mmix 0 1.0 0.0 0.0 0.0
 smix reset
@@ -135,7 +135,7 @@ smix 0 1 0 50 0 -1
 smix 1 1 1 50 0 -1
 smix 2 2 0 -50 0 -1
 smix 3 2 1 50 0 -1
-save</code></pre>
+save</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Элевон 1 получает +50 % крена и +50 % тангажа, элевон 2 — −50 % крена и +50 % тангажа: при полном крене и полном тангаже сумма не выходит за 100 %. Для самолёта с хвостом пресет «Airplane»: руль высоты 100 % тангажа (серва 1), элероны 100 % крена на сервы 2 и 3, руль направления 100 % рыскания (серва 4). Выход, который физически нужен серве, проверь на схеме Mixer: в INAV 7+ выходы одного таймера обязаны иметь одну функцию, а <code>timer_output_mode</code> переключает таймер целиком в AUTO, MOTORS, SERVOS или LED (выход под LED-ленту).</p>
 <h4 id="shag-3-porty" class="md-subheading">Шаг 3. Порты</h4>
 <p>Ports: UART приёмника → Serial RX, UART GPS → GPS, при цифровом видео — MSP DisplayPort. В SITL UART1 и UART2 уже заняты MSP; приёмник с USB-адаптера по умолчанию идёт на UART3 (профиль <code>serialUart: 3</code>).</p>
@@ -147,56 +147,56 @@ save</code></pre>
 <p>Тест — в MANUAL (без стабилизации), затем в ANGLE. Перед этим выстави механический центр: в Outputs все сервы на 1500, качалки перпендикулярно тягам. Затем заполни таблицу (это первый артефакт лабораторной):</p>
 <div class="table-wrap md-table-wrap" tabindex="0"><table class="md-table"><thead><tr><th>Вход</th><th>Левый элевон</th><th>Правый элевон</th><th>Итог</th></tr></thead><tbody><tr><td data-label="Вход">стик крена вправо</td><td data-label="Левый элевон">вниз</td><td data-label="Правый элевон">вверх</td><td data-label="Итог">✓ / реверс</td></tr><tr><td data-label="Вход">стик тангажа на себя</td><td data-label="Левый элевон">вверх</td><td data-label="Правый элевон">вверх</td><td data-label="Итог">✓ / реверс</td></tr><tr><td data-label="Вход">ANGLE, крыло наклонить вправо</td><td data-label="Левый элевон">вверх</td><td data-label="Правый элевон">вниз</td><td data-label="Итог">✓ / реверс</td></tr><tr><td data-label="Вход">ANGLE, нос опустить</td><td data-label="Левый элевон">вверх</td><td data-label="Правый элевон">вверх</td><td data-label="Итог">✓ / реверс</td></tr></tbody></table></div>
 <p>Последние две строки проверяют стабилизацию: поверхности должны противодействовать наклону. Конечные точки: дай полный крен плюс полный тангаж и подбери <code>min</code>/<code>max</code>, чтобы серва не упиралась (гудит под нагрузкой — значит, упирается), например <code>servo 2 1100 1900 1500 -100</code>. Расходы измеряй линейкой на задней кромке элевона: h = c·sin δ. Расчёт для элевона с хордой 60 мм (запускался):</p>
-<pre class="cli-block"><code>elevon  8 deg -&gt; 8.4 mm at trailing edge
+<div class="code-block"><pre class="cli-block"><code>elevon  8 deg -&gt; 8.4 mm at trailing edge
 elevon 12 deg -&gt; 12.5 mm at trailing edge
-elevon 15 deg -&gt; 15.5 mm at trailing edge</code></pre>
+elevon 15 deg -&gt; 15.5 mm at trailing edge</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Расходы бери из инструкции к крылу; если её нет, ориентир для первого полёта — ±12° по крену. Уменьшай через <code>manual_roll_rate</code>/<code>manual_pitch_rate</code> для MANUAL и через <code>roll_rate</code>/<code>pitch_rate</code> для стабилизированных режимов. Не урезай <code>min</code>/<code>max</code> вместо расходов: тогда клипуется сумма крена и тангажа.</p>
 <h4 id="shag-7-akselerometr-orientatsiya-platy-i-tsentrovka" class="md-subheading">Шаг 7. Акселерометр, ориентация платы и центровка</h4>
 <p>Калибровка акселерометра — 6 положений (inav-intro). Ориентация платы: на вкладке Status модель должна повторять наклоны крыла; если плата стоит повёрнутой, нужен <code>align_board_yaw</code> (децградусы, 900 = 90°). Положи крыло в полётное положение по инструкции: крен и тангаж в Status — 0 ± 1°. Тангаж горизонтального полёта в ANGLE потом подправляется <code>fw_level_pitch_trim</code> (градусы, + = нос выше).</p>
 <p>ЦТ считается по геометрии (формулы — модуль aero-wing). Крыло: размах 1.20 м, корневая хорда 280 мм, концевая 170 мм, передняя кромка законцовки на 200 мм позади корневой. Скрипт <code>wing_setup.py</code> (запускался):</p>
-<pre class="cli-block"><code>CG at 15% MAC: 126 mm from root LE
+<div class="code-block"><pre class="cli-block"><code>CG at 15% MAC: 126 mm from root LE
 CG at 18% MAC: 133 mm from root LE
 CG at 20% MAC: 138 mm from root LE
-MAC = 229 mm at y = 276 mm, MAC LE = 92 mm behind root LE</code></pre>
+MAC = 229 mm at y = 276 mm, MAC LE = 92 mm behind root LE</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Отметь на корневой хорде 126–138 мм, целься в 133 мм. Балансируй с установленной батареей, GPS и камерой; передний край диапазона безопаснее для первого полёта.</p>
 <h4 id="shag-8-batareya" class="md-subheading">Шаг 8. Батарея</h4>
 <p>Пакет 4S2P Li-Ion 21700, 6000 мА·ч:</p>
-<pre class="cli-block"><code>set bat_cells = 4
+<div class="code-block"><pre class="cli-block"><code>set bat_cells = 4
 set vbat_max_cell_voltage = 420
 set vbat_warning_cell_voltage = 330
 set vbat_min_cell_voltage = 300
 set battery_capacity = 6000
 set battery_capacity_warning = 1500
-set battery_capacity_critical = 900</code></pre>
+set battery_capacity_critical = 900</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Калибровка — на железе (Переход, Б4). Пример с числами из скрипта: мультиметр 16.42 В, OSD 16.08 В, старый <code>vbat_scale</code> 1100 → 1100 × 16.42 / 16.08 = <strong>1123</strong>. После полёта полётник насчитал 2860 мА·ч, зарядка залила 3180 → 250 × 2860 / 3180 = <strong>225</strong>.</p>
 <h4 id="shag-9-rezhimy-i-arm" class="md-subheading">Шаг 9. Режимы и арм</h4>
 <p>Modes (SITL проверяет назначения): ARM — отдельный двухпозиционный тумблер; MANUAL — отдельный тумблер, всегда доступный; трёхпозиционный — ANGLE / NAV CRUISE / NAV RTH; NAV LAUNCH — отдельный тумблер (или <code>feature FW_LAUNCH</code>, тогда запуск включается при каждом арме); AUTO TUNE и SERVO AUTOTRIM — на свободный канал (SERVO AUTOTRIM появляется в списке только без <code>feature FW_AUTOTRIM</code>). Причину блокировки арма смотри в <code>status</code> (inav-intro).</p>
 <h4 id="shag-10-failsafe" class="md-subheading">Шаг 10. Failsafe</h4>
-<pre class="cli-block"><code>set failsafe_procedure = RTH
+<div class="code-block"><pre class="cli-block"><code>set failsafe_procedure = RTH
 set failsafe_delay = 5
 set failsafe_throttle_low_delay = 0
 set failsafe_fw_roll_angle = -200
 set failsafe_fw_pitch_angle = 100
-set failsafe_fw_yaw_rate = -45</code></pre>
+set failsafe_fw_yaw_rate = -45</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><code>failsafe_delay</code> в десятых секунды: 5 = 0.5 с (прошивка прибавляет фиксированные 200 мс: failsafe включается через 0.7 с после последнего валидного кадра). <code>failsafe_throttle_low_delay = 0</code> обязателен для крыла: иначе при планировании на нуле газа failsafe решит, что аппарат на земле, и просто дизармит его в воздухе (Failsafe.md). Последние три строки — значения по умолчанию для LAND-спирали (без GPS RTH превращается в аварийную посадку): −20° крена влево, 10° пикирования, −45 °/с. Записаны явно, чтобы попали в <code>diff all</code> как осознанное решение. В SITL с симулятором failsafe вызывается тумблером режима FAILSAFE. На железе — выключением пульта (Б6).</p>
 <h4 id="shag-11-osd-gps-rth-i-kruzhenie" class="md-subheading">Шаг 11. OSD, GPS, RTH и кружение</h4>
 <p>GPS и компас — inav-gps; OSD — inav-intro и link-vtx (минимум: напряжение, мА·ч, спутники, расстояние и стрелка домой, режим, газ). RTH крыла:</p>
-<pre class="cli-block"><code>set nav_rth_alt_mode = AT_LEAST
+<div class="code-block"><pre class="cli-block"><code>set nav_rth_alt_mode = AT_LEAST
 set nav_rth_altitude = 5000
 set nav_rth_climb_first = ON
 set nav_rth_allow_landing = NEVER
 set nav_fw_loiter_radius = 6000
-set fw_loiter_direction = RIGHT</code></pre>
+set fw_loiter_direction = RIGHT</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><code>NEVER</code> — над домом крыло кружит, а не садится. Сажаешь вручную. Тот же запрет отключает и посадку заходом по <code>fwapproach</code>: даже с заполненным слотом крыло останется в круге (<a class="lesson-ref" href="inav-geozones-landing.html" data-lesson-ref="inav-geozones-landing"><code>inav-geozones-landing</code></a>). Радиус 60 м при крейсере 15 м/с требует 20.9° крена (tan φ = 225 / (9.81·60)) — запас до 35° есть даже при ветре.</p>
 <h4 id="shag-12-avtozapusk" class="md-subheading">Шаг 12. Автозапуск</h4>
 <p>Значения по умолчанию разобраны в inav-wing. Для крыла 1.2 м, 1.6 кг:</p>
-<pre class="cli-block"><code>set nav_fw_launch_thr = 1700
+<div class="code-block"><pre class="cli-block"><code>set nav_fw_launch_thr = 1700
 set nav_fw_launch_motor_delay = 500
 set nav_fw_launch_climb_angle = 18
 set nav_fw_launch_timeout = 5000
 set nav_fw_launch_max_altitude = 3000
 set nav_fw_launch_max_angle = 45
-save</code></pre>
+save</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Задержка 500 мс — пропеллер толкающего крыла запускается, когда рука уже позади. <code>nav_fw_launch_max_altitude = 3000</code> завершает запуск на 30 м. В RealFlight-SITL отработай сам бросок: арм в NAV LAUNCH, бросок, набор, выход в ANGLE стиками.</p>
 <h4 id="shag-13-bekap-sitl-chasti" class="md-subheading">Шаг 13. Бэкап SITL-части</h4>
 <p><code>diff all</code> в CLI → файл <code>inav-wing-sitl.txt</code>. Проверь, что в нём есть <code>mixer_profile 1</code> с <code>platform_type</code> и <code>smix</code>, блок <code>servo</code>, <code>failsafe_*</code>, <code>nav_fw_*</code>. Это шаблон для железа: перенеси его на плату и перекалибруй датчики, батарею и сервы.</p>

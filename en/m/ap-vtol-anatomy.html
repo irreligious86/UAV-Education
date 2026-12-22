@@ -142,7 +142,7 @@
 <p>The practice uses ArduPlane 4.7.2 SITL (built with <code>./waf plane</code>, the <code>quadplane</code> model, default parameters from <code>Tools/autotest/default_params/quadplane.parm</code>) and the source. Everything in the code blocks below is real output; you can reproduce it with <code>sim_vehicle.py -v ArduPlane -f quadplane</code> from <a class="lesson-ref" href="ap-sitl.html" data-lesson-ref="ap-sitl"><code>ap-sitl</code></a>.</p>
 <h4 id="shag-1-chto-proshivka-naznachila-sama" class="md-subheading">Step 1. What the firmware assigned by itself</h4>
 <p>Start SITL and read the parameters (through MAVProxy <code>param show</code>, a ground station, or pymavlink). The output of our run:</p>
-<pre class="cli-block"><code>  Q_ENABLE         1
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 14 · expand to read, or copy</summary><pre class="cli-block"><code>  Q_ENABLE         1
   Q_FRAME_CLASS    1
   Q_FRAME_TYPE     1
   AIRSPEED_MIN     13
@@ -155,17 +155,17 @@
   SERVO6_FUNCTION  34
   SERVO7_FUNCTION  35
   SERVO8_FUNCTION  36
-  Q_M_THST_HOVER   0.35</code></pre>
+  Q_M_THST_HOVER   0.35</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><code>quadplane.parm</code> does not set a single <code>SERVOn_FUNCTION</code>, yet outputs 5–8 have 33–36 (Motor1–Motor4): <code>setup_default_channels(4)</code> assigned them for the Quad frame. Output 3 is the cruise throttle (70), and it belongs to the plane half. Note for yourself which outputs of your aircraft were free (function 0) before <code>Q_ENABLE</code>: that is exactly where the motors will land.</p>
 <p>Notice the pair <code>AIRSPEED_MIN = 13</code> and <code>Q_ASSIST_SPEED = 18</code>: in SITL assistance comes on above the minimum airspeed. That is a deliberate setting of the test aircraft, but on your aircraft it would mean that the transition completes not at 13 but at 18 m/s, which you can see in the practice of <a class="lesson-ref" href="ap-vtol-modes.html" data-lesson-ref="ap-vtol-modes"><code>ap-vtol-modes</code></a>.</p>
 <h4 id="shag-2-karta-prefiksov-svoimi-rukami" class="md-subheading">Step 2. The prefix map with your own hands</h4>
 <p>The script counts parameters by prefix in the official ArduPlane 4.7.2 definitions file (<code>plane-4.7.2.pdef.json</code> from firmware.ardupilot.org):</p>
-<pre class="cli-block"><code>import json, sys
+<div class="code-block"><pre class="cli-block"><code>import json, sys
 d = json.load(open(sys.argv[1]))
 names = [n for g in d.values() for n in g]
 for pre in (&quot;Q_A_&quot;, &quot;Q_P_&quot;, &quot;Q_M_&quot;, &quot;Q_TILT_&quot;, &quot;Q_TAILSIT_&quot;, &quot;Q_ASSIST_&quot;, &quot;RLL_RATE_&quot;, &quot;TECS_&quot;):
-    print(pre, sum(n.startswith(pre) for n in names))</code></pre>
-<pre class="cli-block"><code>all parameters: 5722, Q_*: 231
+    print(pre, sum(n.startswith(pre) for n in names))</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 9 · expand to read, or copy</summary><pre class="cli-block"><code>all parameters: 5722, Q_*: 231
 Q_A_          61  e.g. Q_A_ACC_P_MAX, Q_A_ACC_R_MAX, Q_A_ACC_Y_MAX
 Q_P_          32  e.g. Q_P_ANGLE_MAX, Q_P_D_ACC_D, Q_P_D_ACC_D_FF
 Q_M_          25  e.g. Q_M_BAT_CURR_MAX, Q_M_BAT_CURR_TC, Q_M_BAT_IDX
@@ -173,21 +173,21 @@ Q_TILT_       10  e.g. Q_TILT_ENABLE, Q_TILT_FIX_ANGLE, Q_TILT_FIX_GAIN
 Q_TAILSIT_    20  e.g. Q_TAILSIT_ANGLE, Q_TAILSIT_ANG_VT, Q_TAILSIT_DSKLD
 Q_ASSIST_      5  e.g. Q_ASSIST_ALT, Q_ASSIST_ANGLE, Q_ASSIST_DELAY
 RLL_RATE_     13  e.g. RLL_RATE_D, RLL_RATE_D_FF, RLL_RATE_FF
-TECS_         34  e.g. TECS_APPR_SMAX, TECS_CLMB_MAX, TECS_FLARE_HGT</code></pre>
+TECS_         34  e.g. TECS_APPR_SMAX, TECS_CLMB_MAX, TECS_FLARE_HGT</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>(The output is from the full version of the script, with example names; the short version prints the same numbers.) In ArduCopter 4.7.2 SITL there are 61 <code>ATC_</code> parameters, 32 <code>PSC_</code>, and 24 <code>MOT_</code>: the same library. If your station shows noticeably fewer <code>Q_*</code> parameters than 231, the list was not refreshed after <code>Q_ENABLE</code>, or <code>Q_TILT_ENABLE</code>/<code>Q_TAILSIT_ENABLE</code> are off (their groups are then hidden: with <code>Q_TILT_ENABLE = 0</code> the only <code>Q_TILT_</code> parameter you see is <code>Q_TILT_ENABLE</code> itself).</p>
 <h4 id="shag-3-vosem-simptomov-po-storonam" class="md-subheading">Step 3. Eight symptoms by side</h4>
 <p>For each symptom, decide from the &quot;Which side to tune from&quot; table which side it is and which parameter comes first:</p>
 <ol><li>A hover in QLOITER, frequent pitch shaking, throttle jerking in <code>QTUN</code>.</li><li>FBWA, 25 m/s, lift motors at minimum, a slow roll oscillation with a period of ~2 s.</li><li>Right after &quot;Transition done&quot; the aircraft loses 8 m, and the airspeed falls to 12 m/s with a V_s of 11 m/s.</li><li>CRUISE with zero throttle, the lift motors come on every few seconds, and the log shows <code>QTUN.Ast = 5</code>.</li><li>QHOVER, the stick centered, the aircraft slowly descends.</li><li>AUTO, a straight leg at cruise, the altitude oscillates by ±12 m with a period of 15 s.</li><li>In hover the ailerons deflect in a gust.</li><li>At the start of the transition from QHOVER to FBWA the aircraft rolls by 20°, although the cruise motors are fine.</li></ol>
 <h4 id="shag-4-tri-oshibki-v-fayle-parametrov" class="md-subheading">Step 4. Three errors in a parameter file</h4>
 <p>A fragment of the file of a 4+1 aircraft after &quot;carrying the settings over from a copter&quot;:</p>
-<pre class="cli-block"><code>Q_ENABLE,1
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 8 · expand to read, or copy</summary><pre class="cli-block"><code>Q_ENABLE,1
 Q_FRAME_CLASS,1
 ATC_RAT_RLL_P,0.12
 Q_ASSIST_SPEED,0
 SERVO5_FUNCTION,4
 RTL_AUTOLAND,1
 Q_RTL_MODE,1
-SCHED_LOOP_RATE,300</code></pre>
+SCHED_LOOP_RATE,300</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Find the three entries that will keep the aircraft from arming or make it dangerous on the bench, and the one that will simply not be applied.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Moving to real hardware</h4>
 <p>On a real aircraft the steps are the same, but with the rule &quot;propellers off until the step that needs them&quot; (<a class="lesson-ref" href="f-safety.html" data-lesson-ref="f-safety"><code>f-safety</code></a>):</p>

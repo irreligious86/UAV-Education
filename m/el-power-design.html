@@ -147,7 +147,7 @@
 <p>Для каждой ветки: тип BEC (buck/LDO), номинал ≥ 1.5 × сумма, входное напряжение с запасом на 6S полный заряд (25.2 В). Сечение провода — по таблице.</p>
 <h4 id="shag-3-raschet-proekta-skriptom" class="md-subheading">Шаг 3. Расчёт проекта скриптом</h4>
 <p>Основной путь — расчёт без железа. Скрипт считает разобранный 7″ 6S: ветки BEC, силовой провод четырёх калибров и разъёмы, выброс и напряжение конденсатора, LC-фильтр видео при четырёх ESR, бросок тока и предзаряд, защиту от переполюсовки, затвор P-MOSFET и выбор TVS. Подставь свои потребители в <code>B5</code> и <code>B12</code>, длину провода и токи — получишь свой проект.</p>
-<pre class="cli-block"><code># power_lab.py — power distribution design for a 7&quot; 6S quad: BEC sizing, wire drop,
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">power_lab.py · Python · строк: 82 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code># power_lab.py — power distribution design for a 7&quot; 6S quad: BEC sizing, wire drop,
 # capacitor, LC filter for analog video, inrush and precharge, reverse polarity, TVS.  python3 power_lab.py
 import math
 
@@ -228,9 +228,9 @@ for bec_max in (38.0, 60.0):
 v8 = 8 * 4.2                                              # 8S pack plugged in by mistake
 for name, vr, vbr, vbr_max, vc in TVS:
     state = &quot;conducts&quot; if v8 &gt; vbr_max else (&quot;may conduct&quot; if v8 &gt; vbr else &quot;stays off&quot;)
-    print(f&quot;8S pack {v8:.1f} V on {name} (VBR {vbr}-{vbr_max} V): {state}&quot;)</code></pre>
+    print(f&quot;8S pack {v8:.1f} V on {name} (VBR {vbr}-{vbr_max} V): {state}&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Реальный вывод <code>python3 power_lab.py</code>:</p>
-<pre class="cli-block"><code>BEC 5 V: typ 0.69 A, peak 0.84 A -&gt; rating &gt;= 1.26 A; buck input at 18.0 V: 0.27 A, at 25.2 V: 0.19 A
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 34 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>BEC 5 V: typ 0.69 A, peak 0.84 A -&gt; rating &gt;= 1.26 A; buck input at 18.0 V: 0.27 A, at 25.2 V: 0.19 A
    LDO instead from 25.2 V: 17.0 W of heat (buck loss 0.57 W)
 BEC 12 V: typ 0.70 A, peak 0.85 A -&gt; rating &gt;= 1.27 A; buck input at 18.0 V: 0.63 A, at 25.2 V: 0.45 A
    LDO instead from 25.2 V: 11.2 W of heat (buck loss 1.13 W)
@@ -263,7 +263,7 @@ SMBJ26A vs 25.2 V bus, BEC max 60 V: VR 26.0 V ok, VC 42.1 V ok
 SMBJ28A vs 25.2 V bus, BEC max 60 V: VR 28.0 V ok, VC 45.4 V ok
 8S pack 33.6 V on SMBJ24A (VBR 26.7-29.5 V): conducts
 8S pack 33.6 V on SMBJ26A (VBR 28.9-31.9 V): conducts
-8S pack 33.6 V on SMBJ28A (VBR 31.1-34.4 V): may conduct</code></pre>
+8S pack 33.6 V on SMBJ28A (VBR 31.1-34.4 V): may conduct</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="shag-4-sverka-s-formulami-vruchnuyu" class="md-subheading">Шаг 4. Сверка с формулами вручную</h4>
 <p>Пересчитай без скрипта четыре числа и сравни с выводом:</p>
 <ul><li>входной ток buck 5 В в конце полёта: 5 × 0.84 / (0.88 × 18) = <strong>0.27 А</strong>;</li><li>падение на 14 AWG, петля 0.3 м, 80 А: 8.28 мОм/м × 0.3 × 80 = <strong>0.199 В</strong>;</li><li>резонанс LC: 1 / (2π√(22·10⁻⁶ × 470·10⁻⁶)) = <strong>1565 Гц</strong>; Q при ESR 0.01 Ом: 0.216 / 0.06 = <strong>3.6</strong>;</li><li>предзаряд 10 Ом: τ = 10 × 1040·10⁻⁶ = <strong>10.4 мс</strong>, пиковый ток 25.2 / 10 = <strong>2.5 А</strong>.</li></ul>

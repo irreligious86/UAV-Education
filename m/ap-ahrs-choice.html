@@ -154,7 +154,7 @@
 <p>Главный путь — SITL ArduCopter и ArduPlane 4.7.2 (сборка <code>./waf configure --board sitl &amp;&amp; ./waf copter plane</code>, как в <a class="lesson-ref" href="ap-sitl.html" data-lesson-ref="ap-sitl"><code>ap-sitl</code></a>). Время в выводе — секунды от загрузки; при тех же параметрах времена событий в SITL повторяются с точностью до 0.1–0.5 с, а уход по <code>SIM</code> — с точностью около метра (полностью детерминированным SITL не является).</p>
 <h4 id="shag-1-kto-aktiven-pri-zagruzke" class="md-subheading">Шаг 1. Кто активен при загрузке</h4>
 <p>Скрипт ниже (опыты шагов 3–5; шаги 2 и 6 выполнены теми же функциями <code>pump</code>, <code>setp</code>, <code>mode</code> с командами, перечисленными в шаге) запускает SITL, ведёт аппарат и печатает <code>STATUSTEXT</code>, смену режима и <code>EKF_STATUS_REPORT</code> (вариации и флаги). Положи его в корень дерева ArduPilot; для опыта <code>flow</code> рядом нужен <code>flow.parm</code> (шаг 4). Последний аргумент — номер экземпляра SITL.</p>
-<pre class="cli-block"><code>&quot;&quot;&quot;EKF3 behaviour in ArduCopter 4.7.2 SITL: GPS loss, source set switch, IMU fault.
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 75 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>&quot;&quot;&quot;EKF3 behaviour in ArduCopter 4.7.2 SITL: GPS loss, source set switch, IMU fault.
 Run: python3 ahrs_lab.py gpsloss|flow|lane [instance]   (arducopter built with ./waf copter; flow.parm next to it for &#x27;flow&#x27;).&quot;&quot;&quot;
 import subprocess, sys, time
 from pymavlink import mavutil
@@ -228,9 +228,9 @@ elif exp == &#x27;flow&#x27;:
 elif exp == &#x27;lane&#x27;:
     pump(10)
     setp(&#x27;SIM_ACC1_BIAS_Z&#x27;, 3); pump(30, every=3)       # first IMU gets +3 m/s^2 on Z
-sitl.terminate()</code></pre>
+sitl.terminate()</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Загрузка (первые 45 с, в моём прогоне печатались без <code>quiet</code>):</p>
-<pre class="cli-block"><code>    0.0 s  MSG  AHRS: DCM active
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 9 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>    0.0 s  MSG  AHRS: DCM active
     4.3 s  MSG  EKF3 IMU0 initialised
     4.3 s  MSG  EKF3 IMU1 initialised
     4.3 s  MSG  AHRS: EKF3 active
@@ -238,21 +238,21 @@ sitl.terminate()</code></pre>
     5.8 s  MSG  EKF3 IMU0 MAG0 initial yaw alignment complete
    19.8 s  MSG  EKF3 IMU0 origin set
    41.5 s  MSG  EKF3 IMU0 is using GPS
-   41.5 s  MSG  EKF3 IMU1 is using GPS</code></pre>
+   41.5 s  MSG  EKF3 IMU1 is using GPS</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Два ядра — потому что в SITL два IMU и <code>EK3_IMU_MASK = 3</code>. Первые 4.3 с активен DCM — это единственная штатная его роль у Copter: армить в это время нельзя, EKF3 ещё не стартовал.</p>
 <h4 id="shag-2-ahrs-ekf-type-0-na-koptere" class="md-subheading">Шаг 2. AHRS_EKF_TYPE = 0 на коптере</h4>
 <p>На земле, после <code>is using GPS</code>: <code>AHRS_EKF_TYPE = 0</code>, попытка арма в STABILIZE.</p>
-<pre class="cli-block"><code>   46.0 s  SET  AHRS_EKF_TYPE = 0
+<div class="code-block"><pre class="cli-block"><code>   46.0 s  SET  AHRS_EKF_TYPE = 0
    46.0 s  MSG  AHRS: DCM active
    47.0 s  MSG  EKF variance
    47.0 s  MSG  Arm: EKF attitude is bad
    47.0 s  MSG  Arm: AHRS: not using configured AHRS type
    52.3 s  SET  AHRS_EKF_TYPE = 3
-   52.3 s  MSG  AHRS: EKF3 active</code></pre>
+   52.3 s  MSG  AHRS: EKF3 active</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Коптер не армится даже в STABILIZE. Особенность SITL: в нём вкомпилирован EKF2, поэтому 0 превратился в «EKF2», который выключен (<code>EK2_ENABLE = 0</code>), — и активным стал DCM. На плате без EKF2 активным останется EKF3, но строка <code>not using configured AHRS type</code> будет та же: pre-arm сравнивает сохранённое значение с фактическим.</p>
 <h4 id="shag-3-poterya-gps-v-loiter" class="md-subheading">Шаг 3. Потеря GPS в Loiter</h4>
 <p><code>python3 ahrs_lab.py gpsloss</code>: взлёт в GUIDED на 20 м, LOITER, затем <code>SIM_GPS1_ENABLE = 0</code> (до 4.7 — <code>SIM_GPS_DISABLE = 1</code>).</p>
-<pre class="cli-block"><code>   69.8 s  SET  SIM_GPS1_ENABLE = 0
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 12 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>   69.8 s  SET  SIM_GPS1_ENABLE = 0
    76.1 s  EKF  vel=0.01 pos=0.01 hgt=0.00 mag=0.01 flags=0x033f
    77.8 s  MSG  EKF3 lane switch 1
    77.8 s  MSG  EKF primary changed:1
@@ -263,11 +263,11 @@ sitl.terminate()</code></pre>
    85.1 s  MSG  EKF3 IMU1 stopped aiding
    85.1 s  MSG  EKF3 IMU0 stopped aiding
    86.6 s  EKF  vel=0.00 pos=0.00 hgt=0.00 mag=0.01 flags=0x00a7
-   92.1 s  MSG  SmartRTL deactivated: bad position</code></pre>
+   92.1 s  MSG  SmartRTL deactivated: bad position</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Расшифровка флагов (<code>EKF_STATUS_FLAGS</code>): 0x033f — ориентация, обе скорости, относительная и абсолютная позиция, высота, прогноз позиции; 0x0025 — осталось только 1 + 4 + 32: ориентация, вертикальная скорость, высота; 0x00a7 = 0x0025 + 2 + 128 — добавились горизонтальная скорость (2) и режим постоянной позиции (128). Вариации ни разу не поднялись выше 0.01, а failsafe сработал по пункту «нет позиции»: в выводе скрипта через 8.3 с, по логу точнее — <code>PARM SIM_GPS1_ENABLE</code> в 70.06 с, <code>ERR</code> 17/1 в 78.14 с, то есть 8.1 с (печатное время отстаёт на 0.2–0.3 с: <code>SYSTEM_TIME</code> приходит несколько раз в секунду). Переключение ядра в 78.04 с, за 0.1 с до failsafe, — та самая попытка <code>check_lane_switch</code>, бесполезная при общем отказе. <code>stopped aiding</code> пришло в 85.21 с, через 15.2 с, — тайм-аут 15 с без источника наклона. По <code>SIM</code> в логе аппарат к моменту failsafe ушёл от точки на 1.2 м, к 16-й секунде — на 4.3 м (ветра нет): Land без GPS позицию не держит.</p>
 <h4 id="shag-4-nabor-istochnikov-2-opticheskiy-potok" class="md-subheading">Шаг 4. Набор источников 2 — оптический поток</h4>
 <p><code>flow.parm</code> (поток SITL и дальномер, как в <code>Tools/autotest/default_params/copter-optflow.parm</code>, но поток — в наборе 2):</p>
-<pre class="cli-block"><code>FLOW_TYPE 10
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 13 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>FLOW_TYPE 10
 SIM_FLOW_ENABLE 1
 RNGFND1_TYPE 1
 RNGFND1_MIN 0
@@ -279,45 +279,45 @@ EK3_SRC2_VELXY 5
 EK3_SRC2_POSZ 1
 EK3_SRC2_VELZ 0
 EK3_SRC2_YAW 1
-RC7_OPTION 90</code></pre>
+RC7_OPTION 90</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><code>python3 ahrs_lab.py flow</code>: Loiter на 10 м по GPS, тумблер RC7 в середину, потом выключение GPS.</p>
-<pre class="cli-block"><code>   69.8 s  EKF  vel=0.01 pos=0.01 hgt=0.00 mag=0.02 flags=0x037f
+<div class="code-block"><pre class="cli-block"><code>   69.8 s  EKF  vel=0.01 pos=0.01 hgt=0.00 mag=0.02 flags=0x037f
    70.3 s  MSG  Using EKF Source Set 2
    70.3 s  MSG  EKF3 IMU1 fusing optical flow
    70.3 s  MSG  EKF3 IMU0 fusing optical flow
    79.8 s  SET  SIM_GPS1_ENABLE = 0
    84.8 s  EKF  vel=0.01 pos=0.01 hgt=0.00 mag=0.01 flags=0x016f
-  115.1 s  EKF  vel=0.01 pos=0.01 hgt=0.00 mag=0.01 flags=0x016f</code></pre>
+  115.1 s  EKF  vel=0.01 pos=0.01 hgt=0.00 mag=0.01 flags=0x016f</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>0x016f = 1 + 2 + 4 + 8 + 32 + 64 + 256: абсолютная позиция ушла (сняты флаги 16 и 512), относительная осталась, режим LOITER, failsafe нет 35 с. Истинный уход от точки по <code>SIM</code> — около 1 м (без ветра; в трёх прогонах максимум 0.8–1.4 м за 36–40 с). Сравни с шагом 3: тот же отказ GPS, но запасной набор источников превратил посадку в продолжение полёта.</p>
 <h4 id="shag-5-otkaz-odnogo-imu-i-yadra" class="md-subheading">Шаг 5. Отказ одного IMU и ядра</h4>
 <p><code>python3 ahrs_lab.py lane</code>: в Loiter на 20 м первому IMU добавляется <code>SIM_ACC1_BIAS_Z = 3</code> м/с².</p>
-<pre class="cli-block"><code>   79.8 s  SET  SIM_ACC1_BIAS_Z = 3
+<div class="code-block"><pre class="cli-block"><code>   79.8 s  SET  SIM_ACC1_BIAS_Z = 3
    80.8 s  MSG  EKF3 lane switch 1
    80.8 s  MSG  EKF primary changed:1
-   82.8 s  EKF  vel=0.01 pos=0.01 hgt=0.00 mag=0.02 flags=0x033f</code></pre>
+   82.8 s  EKF  vel=0.01 pos=0.01 hgt=0.00 mag=0.02 flags=0x033f</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Лог (<code>XKF4</code> двух ядер, тот же прогон):</p>
-<pre class="cli-block"><code> 80.06 PARM SIM_ACC1_BIAS_Z 3.0
+<div class="code-block"><pre class="cli-block"><code> 80.06 PARM SIM_ACC1_BIAS_Z 3.0
  80.64 XKF4 C=0 SV=0.44 SP=0.00 SH=0.01 PI=0
  80.64 XKF4 C=1 SV=0.02 SP=0.00 SH=0.00 PI=0
  80.81 MSG EKF3 lane switch 1
  80.81 ERR Subsys=24 ECode=1
  81.84 XKF4 C=0 SV=1.32 SP=0.00 SH=0.24 PI=1
- 81.84 XKF4 C=1 SV=0.02 SP=0.00 SH=0.00 PI=1</code></pre>
+ 81.84 XKF4 C=1 SV=0.02 SP=0.00 SH=0.00 PI=1</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Ядро 0 переключено через 0.75 с после применения параметра (80.06 → 80.81 с). Последняя запись перед переключением — <code>SV</code> = 0.44; к моменту переключения error score ядра 0 (<code>XKF3.ErSc</code>) дошёл до 0.21, это ½·SV² при SV ≈ 0.65. Разница с исправным ядром превысила <code>EK3_ERR_THRESH</code> = 0.2, относительная ошибка ядра 1 за доли секунды упёрлась в −1 (<code>XKF3.RErr</code>) — сработало правило «кандидат стабильно лучше», а не score &gt; 1. Ещё через секунду <code>SV</code> испорченного ядра дошёл до 1.32: его измерения скорости уже отбрасывались бы. Посчитай руками, что значит 0.44: при <code>EK3_VEL_I_GATE = 500</code> инновация скорости равна 0.44 · 5 = 2.2σ. Аппарат режим не менял: на исправном IMU EKF здоров.</p>
 <h4 id="shag-6-kopter-bez-kompasa" class="md-subheading">Шаг 6. Коптер без компаса</h4>
 <p>Тот же SITL с <code>COMPASS_USE</code>, <code>COMPASS_USE2</code>, <code>COMPASS_USE3</code> = 0 и <code>EK3_SRC1_YAW = 8</code>. Арм в LOITER, затем в ALT_HOLD, подъём 6 с, тангаж 1300 мкс (полёт вперёд).</p>
-<pre class="cli-block"><code>   47.0 s  MSG  Arm: Need Position Estimate
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 8 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>   47.0 s  MSG  Arm: Need Position Estimate
    51.0 s  MODE ALT_HOLD
    52.0 s  MSG  Arming motors
    60.0 s  EKF  vel=0.00 pos=0.00 hgt=0.00 mag=0.00 flags=0x00a7
    62.8 s  MSG  EKF3 IMU1 yaw aligned using GPS
    62.8 s  MSG  EKF3 IMU0 yaw aligned using GPS
    62.8 s  MSG  EKF3 IMU0 is using GPS
-   63.0 s  EKF  vel=0.00 pos=0.00 hgt=0.00 mag=0.00 flags=0x033f</code></pre>
+   63.0 s  EKF  vel=0.00 pos=0.00 hgt=0.00 mag=0.00 flags=0x033f</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>По логу <code>XKY0</code> (курс истинный 0°): в 60.5 с <code>YC</code> = 273.6°, <code>YCS</code> = 14.4°; в 61.0 с, при 1.0 м/с, — 356.3° и 5.1°; в 61.5 с — 357.3° и 2.6°; в 62.5 с — 357.8° и 1.5°. Курс принят в 62.8 с на скорости около 3.2 м/с, пройдено около 4.5 м от начала разгона (по <code>GPS</code>: 2.4 м/с и 2.2 м к 62.0 с, 3.4 м/с и 5.1 м к 63.0 с). После этого LOITER включился без отказа.</p>
 <h4 id="shag-7-samolet-bez-gps-v-vetre" class="md-subheading">Шаг 7. Самолёт без GPS в ветре</h4>
 <p>ArduPlane SITL (<code>--model plane</code>, <code>Tools/autotest/models/plane.parm</code>), <code>SIM_WIND_SPD 8</code>, <code>SIM_WIND_DIR 270</code>. Ветер в SITL растёт с высотой по корню до <code>SIM_WIND_T_ALT</code> = 60 м, поэтому на 50 м он 8 · √(50/60) = 7.30 м/с. Взлёт в TAKEOFF до 50 м, LOITER, <code>SIM_GPS1_ENABLE = 0</code> на 60 с. Два прогона: <code>ARSPD_USE = 1</code> и <code>ARSPD_USE = 0</code>. Ошибку позиции EKF3 к истине считает скрипт:</p>
-<pre class="cli-block"><code>&quot;&quot;&quot;EKF position error against SITL truth: python3 poserr.py &lt;run dir&gt; &lt;t0 s&gt; &lt;t1 s&gt; &lt;step s&gt;.
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 25 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>&quot;&quot;&quot;EKF position error against SITL truth: python3 poserr.py &lt;run dir&gt; &lt;t0 s&gt; &lt;t1 s&gt; &lt;step s&gt;.
 POS = AHRS position (EKF3 when active), SIM = simulator truth, XKF2.VWE = EKF wind estimate (moving-to-East).&quot;&quot;&quot;
 import glob, math, sys
 from pymavlink import mavutil
@@ -341,16 +341,16 @@ while (r := log.recv_match(type=[&#x27;SIM&#x27;, &#x27;POS&#x27;, &#x27;XKF2&#x
         dn = (r.Lat - sim.Lat) * 111320                                   # degrees -&gt; metres
         de = (r.Lng - sim.Lng) * 111320 * math.cos(math.radians(sim.Lat))
         print(f&#x27;{t:7.1f} POS err vs truth {math.hypot(dn, de):.1f} m wind_est N={wind[0]:.1f} E={wind[1]:.1f}&#x27;
-              f&#x27; SS=0x{xkf4.SS:x}&#x27;)</code></pre>
+              f&#x27; SS=0x{xkf4.SS:x}&#x27;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Вывод (GPS выключен в 110.0 с, включён в 170.0 с) — выборка из двух прогонов рядом, часть строк и поля <code>N=</code> и <code>SS</code> опущены:</p>
-<pre class="cli-block"><code>ARSPD_USE = 1                                         ARSPD_USE = 0
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 8 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>ARSPD_USE = 1                                         ARSPD_USE = 0
   110.0 POS err vs truth 1.0 m wind_est E=7.1           110.0 POS err vs truth 1.0 m wind_est E=6.0
   125.1 POS err vs truth 2.2 m SS=0x5812f               117.3 MSG AHRS: DCM active
   140.1 POS err vs truth 6.9 m                          117.3 MSG AHRS: EKF3 active
   155.2 POS err vs truth 7.8 m                          125.1 POS err vs truth 17.7 m SS=0x5812f
   165.3 POS err vs truth 11.8 m                         140.1 POS err vs truth 39.7 m
   170.3 POS err vs truth 11.5 m                         155.2 POS err vs truth 75.0 m
-                                                        170.3 POS err vs truth 96.3 m</code></pre>
+                                                        170.3 POS err vs truth 96.3 m</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><code>SS = 0x5812f</code> — биты 0–3, 5, 8, 15, 16 и 18: позиция относительная, флаг счисления (бит 18) поднят, абсолютной позиции нет. С датчиком ветер оценён в 7.1 м/с при истинных 7.3; оценка ошибки Δw · t = 0.2 · 60 = 12 м совпала с измеренными 11.5–11.8 м. Без датчика восточная составляющая ветра 6.0 м/с (как в выводе; N опущена), а ошибка 96.3 м — больше, чем объяснила бы одна ошибка ветра (1.3 · 60 = 78 м): неизвестна ещё и сама воздушная скорость.</p>
 <figure class="diagram" data-diagram="chart-ahrs-deadreckon"><div class="diagram__hint"><span aria-hidden="true">⇆ </span>Схему можно прокрутить по горизонтали</div><div class="diagram__svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="100%" role="img" aria-labelledby="t" style="max-width:720px;display:block;margin:0 auto"><title id="t">Самолёт без GPS в ветре 7.3 м/с: ошибка позиции EKF3</title><style>text{font-family: var(--gc-font-mono, ui-monospace, Menlo, monospace); font-size: 12px;fill:currentColor} .m{fill:var(--gc-ink-muted, #8a93a3)} .a{fill:var(--gc-accent-hud, #5ef1d2)} .w{fill:var(--gc-signal-amber, #f0b24c)} .d{fill:var(--gc-signal-red, #e8636b)} .box{fill:var(--gc-surface-200, rgba(128,128,128,0.08));stroke:currentColor;stroke-width:1.2} .boxa{fill:var(--gc-surface-200, rgba(128,128,128,0.08));stroke:var(--gc-accent-hud, #5ef1d2);stroke-width:1.6} .ln{stroke:currentColor;stroke-width:1.2;fill:none} .lna{stroke:var(--gc-accent-hud, #5ef1d2);stroke-width:1.6;fill:none} .lnm{stroke:var(--gc-ink-muted, #8a93a3);stroke-width:1;fill:none;stroke-dasharray:4 3} .t{font-size:11px} .b{font-weight:600}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--gc-accent-hud, #5ef1d2)"/></marker></defs><text x="64" y="20" text-anchor="start" class="b" style="font-size:13px">Самолёт без GPS в ветре 7.3 м/с: ошибка позиции EKF3</text><line x1="64.0" y1="36" x2="64.0" y2="312" stroke="var(--gc-ink-muted, #8a93a3)" stroke-width="0.5" opacity="0.4"/><text x="64.0" y="328" text-anchor="middle" class="m t">0</text><line x1="169.3" y1="36" x2="169.3" y2="312" stroke="var(--gc-ink-muted, #8a93a3)" stroke-width="0.5" opacity="0.4"/><text x="169.33333333333331" y="328" text-anchor="middle" class="m t">10</text><line x1="274.7" y1="36" x2="274.7" y2="312" stroke="var(--gc-ink-muted, #8a93a3)" stroke-width="0.5" opacity="0.4"/><text x="274.66666666666663" y="328" text-anchor="middle" class="m t">20</text><line x1="380.0" y1="36" x2="380.0" y2="312" stroke="var(--gc-ink-muted, #8a93a3)" stroke-width="0.5" opacity="0.4"/><text x="380.0" y="328" text-anchor="middle" class="m t">30</text><line x1="485.3" y1="36" x2="485.3" y2="312" stroke="var(--gc-ink-muted, #8a93a3)" stroke-width="0.5" opacity="0.4"/><text x="485.3333333333333" y="328" text-anchor="middle" class="m t">40</text><line x1="590.7" y1="36" x2="590.7" y2="312" stroke="var(--gc-ink-muted, #8a93a3)" stroke-width="0.5" opacity="0.4"/><text x="590.6666666666667" y="328" text-anchor="middle" class="m t">50</text><line x1="696.0" y1="36" x2="696.0" y2="312" stroke="var(--gc-ink-muted, #8a93a3)" stroke-width="0.5" opacity="0.4"/><text x="696.0" y="328" text-anchor="middle" class="m t">60</text><line x1="64" y1="312.0" x2="696" y2="312.0" stroke="var(--gc-ink-muted, #8a93a3)" stroke-width="0.5" opacity="0.4"/><text x="58" y="316.0" text-anchor="end" class="m t">0</text><line x1="64" y1="256.8" x2="696" y2="256.8" stroke="var(--gc-ink-muted, #8a93a3)" stroke-width="0.5" opacity="0.4"/><text x="58" y="260.8" text-anchor="end" class="m t">20</text><line x1="64" y1="201.6" x2="696" y2="201.6" stroke="var(--gc-ink-muted, #8a93a3)" stroke-width="0.5" opacity="0.4"/><text x="58" y="205.6" text-anchor="end" class="m t">40</text><line x1="64" y1="146.4" x2="696" y2="146.4" stroke="var(--gc-ink-muted, #8a93a3)" stroke-width="0.5" opacity="0.4"/><text x="58" y="150.4" text-anchor="end" class="m t">60</text><line x1="64" y1="91.2" x2="696" y2="91.2" stroke="var(--gc-ink-muted, #8a93a3)" stroke-width="0.5" opacity="0.4"/><text x="58" y="95.19999999999999" text-anchor="end" class="m t">80</text><line x1="64" y1="36.0" x2="696" y2="36.0" stroke="var(--gc-ink-muted, #8a93a3)" stroke-width="0.5" opacity="0.4"/><text x="58" y="40.0" text-anchor="end" class="m t">100</text><rect x="64" y="36" width="632" height="276" fill="none" stroke="currentColor" stroke-width="1"/><text x="380.0" y="350" text-anchor="middle" class="m">время после SIM_GPS1_ENABLE = 0, с</text><text transform="translate(16 174.0) rotate(-90)" text-anchor="middle" class="m">ошибка позиции к истине, м</text><clipPath id="pc7ec0578e"><rect x="64" y="36" width="632" height="276"/></clipPath><path d="M64.0 309.2 L116.7 308.4 L169.3 306.5 L222.0 263.1 L274.7 247.1 L327.3 229.5 L380.0 202.4 L432.7 183.7 L485.3 142.0 L538.0 105.0 L590.7 94.2 L643.3 71.3 L696.0 46.2" fill="none" stroke="var(--gc-signal-red, #e8636b)" stroke-width="2" clip-path="url(#pc7ec0578e)"/><text x="481.3333333333333" y="131.984" text-anchor="end" class="d t b">ARSPD_USE = 0</text><path d="M64.0 309.2 L116.7 308.1 L169.3 309.0 L222.0 305.9 L274.7 296.5 L327.3 294.1 L380.0 293.0 L432.7 294.6 L485.3 299.0 L538.0 290.5 L590.7 280.8 L643.3 279.4 L696.0 280.3" fill="none" stroke="var(--gc-accent-hud, #5ef1d2)" stroke-width="2" clip-path="url(#pc7ec0578e)"/><text x="692.0" y="268.26" text-anchor="end" class="a t b">ARSPD_USE = 1</text><path d="M64.0 312.0 L69.3 311.7 L74.5 311.4 L79.8 311.2 L85.1 310.9 L90.3 310.6 L95.6 310.3 L100.9 310.1 L106.1 309.8 L111.4 309.5 L116.7 309.2 L121.9 309.0 L127.2 308.7 L132.5 308.4 L137.7 308.1 L143.0 307.9 L148.3 307.6 L153.5 307.3 L158.8 307.0 L164.1 306.8 L169.3 306.5 L174.6 306.2 L179.9 305.9 L185.1 305.7 L190.4 305.4 L195.7 305.1 L200.9 304.8 L206.2 304.5 L211.5 304.3 L216.7 304.0 L222.0 303.7 L227.3 303.4 L232.5 303.2 L237.8 302.9 L243.1 302.6 L248.3 302.3 L253.6 302.1 L258.9 301.8 L264.1 301.5 L269.4 301.2 L274.7 301.0 L279.9 300.7 L285.2 300.4 L290.5 300.1 L295.7 299.9 L301.0 299.6 L306.3 299.3 L311.5 299.0 L316.8 298.8 L322.1 298.5 L327.3 298.2 L332.6 297.9 L337.9 297.6 L343.1 297.4 L348.4 297.1 L353.7 296.8 L358.9 296.5 L364.2 296.3 L369.5 296.0 L374.7 295.7 L380.0 295.4 L385.3 295.2 L390.5 294.9 L395.8 294.6 L401.1 294.3 L406.3 294.1 L411.6 293.8 L416.9 293.5 L422.1 293.2 L427.4 293.0 L432.7 292.7 L437.9 292.4 L443.2 292.1 L448.5 291.9 L453.7 291.6 L459.0 291.3 L464.3 291.0 L469.5 290.7 L474.8 290.5 L480.1 290.2 L485.3 289.9 L490.6 289.6 L495.9 289.4 L501.1 289.1 L506.4 288.8 L511.7 288.5 L516.9 288.3 L522.2 288.0 L527.5 287.7 L532.7 287.4 L538.0 287.2 L543.3 286.9 L548.5 286.6 L553.8 286.3 L559.1 286.1 L564.3 285.8 L569.6 285.5 L574.9 285.2 L580.1 285.0 L585.4 284.7 L590.7 284.4 L595.9 284.1 L601.2 283.8 L606.5 283.6 L611.7 283.3 L617.0 283.0 L622.3 282.7 L627.5 282.5 L632.8 282.2 L638.1 281.9 L643.3 281.6 L648.6 281.4 L653.9 281.1 L659.1 280.8 L664.4 280.5 L669.7 280.3 L674.9 280.0 L680.2 279.7 L685.5 279.4 L690.7 279.2 L696.0 278.9" fill="none" stroke="var(--gc-ink-muted, #8a93a3)" stroke-width="2" stroke-dasharray="6 4" clip-path="url(#pc7ec0578e)"/><text x="76" y="70" text-anchor="start" class="m t">ArduPlane 4.7.2 SITL, LOITER на 50 м; к 60-й секунде 11.5 и 96.3 м</text><text x="76" y="88" text-anchor="start" class="m t">пунктир — оценка Δw·t при Δw = 0.2 м/с (ветер 7.3, оценка EKF 7.1)</text></svg></div><figcaption class="gc-muted">С датчиком воздушной скорости ошибка счисления за минуту без GPS укладывается в оценку Δw·t ≈ 12 м, без датчика она в восемь раз больше — это и решает, нужен ли датчик.</figcaption></figure>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Переход на реальное железо</h4>

@@ -122,7 +122,7 @@
 <ul><li><strong>Goal:</strong> calculate the Jetson link and power budget, find the working UART, bring up MAVLink and uXRCE-DDS links to PX4 with agent autostart and check the Jetson for throttling under load</li><li><strong>Equipment and software:</strong> Python 3 (<code>link_lab.py</code>); a Jetson Orin Nano, a Pixhawk (TELEM2), a jumper on pins 8 and 10, a separate DC-DC; pymavlink, <code>MicroXRCEAgent</code>, ROS 2, systemd, <code>tegrastats</code></li><li><strong>Input data:</strong> results of the <a class="lesson-ref" href="px4-ros2.html" data-lesson-ref="px4-ros2"><code>px4-ros2</code></a> lab for PX4 1.17.0 in the script: <code>DDS_ALL_CAPS</code> = 107495 B/s and <code>DDS_TYPICAL</code></li><li><strong>Steps:</strong> 0 is the calculation (link and power budget), 1–6 are bench work without props (Jetson preparation, UART loopback, MAVLink, uXRCE-DDS, agent autostart, heat under load)</li><li><strong>Expected result:</strong> the <code>link_lab.py</code> output; the power mode; “your” port; ATTITUDE and LOCAL_POSITION_NED rates; the <code>vehicle_attitude</code> rate and <code>Payload tx</code>; the agent recovery time; a <code>tegra.log</code> with the throttling moment and detection latency before and after</li><li><strong>Pass criteria:</strong> 92160 and 46080 B/s for 921600; 117 % / 72 % / 36 %; −1062731518 for 192.168.1.2; 2.53 A for 25 W on 4S; loopback OK on one port; <code>Payload tx</code> under 50 % of capacity; the agent recovers itself; after 20 min of the detector in the case, the throttling onset is found (or shown to be absent) and the latency before and after is written down; the full criteria are in the self-check at the end</li><li><strong>Typical errors:</strong> if no port answers OK, the pins are wrong or the UART is disabled in the device tree; if MAVLink works but DDS does not, <code>MAV_1_CONFIG</code> is not Disabled, the baud rate differs or the agent is v3.x; if detection latency doubled, the Jetson is throttling in a case without airflow</li><li><strong>Safety:</strong> props off for the whole bench; the Jetson on its own DC-DC; stop on a Jetson input sag over 5 %, a Jetson reboot on the bench, <code>Payload tx</code> over 50 %, an agent session drop or <code>timesync converged: false</code>; before flight set <code>COM_OBL_RC_ACT</code> (0 Position or 4 Land), then fly per pass 3 of <a class="lesson-ref" href="px4-ros2.html" data-lesson-ref="px4-ros2"><code>px4-ros2</code></a></li></ul></div>
 <h4 id="shag-0-byudzhet-kanala-i-pitaniya-raschet-bez-zheleza" class="md-subheading">Step 0. Link and power budget (calculation, no hardware)</h4>
 <p>Before soldering, work out exactly what will go over the wire and how much current the Jetson will draw. The script below runs on any computer with Python 3; the <code>DDS_ALL_CAPS</code> and <code>DDS_TYPICAL</code> numbers are the result of the <a class="lesson-ref" href="px4-ros2.html" data-lesson-ref="px4-ros2"><code>px4-ros2</code></a> lab for PX4 1.17.0. Save it as <code>link_lab.py</code>:</p>
-<pre class="cli-block"><code>&quot;&quot;&quot;Jetson &lt;-&gt; PX4 link budget: UART capacity, MAVLink auto rate, uXRCE-DDS load, agent IP, latency, power.&quot;&quot;&quot;
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 40 · expand to read, or copy</summary><pre class="cli-block"><code>&quot;&quot;&quot;Jetson &lt;-&gt; PX4 link budget: UART capacity, MAVLink auto rate, uXRCE-DDS load, agent IP, latency, power.&quot;&quot;&quot;
 import ipaddress
 import struct
 
@@ -161,9 +161,9 @@ print(&quot;\n6) Battery-side current of the Jetson DC-DC (module + 5 W carrier/
 for mode_w in (15, 25):
     for cells, vmin in ((4, 13.2), (6, 19.8)):
         i = (mode_w + 5) / 0.9 / vmin
-        print(f&quot;   {mode_w} W mode, {cells}S at {vmin} V: {i:.2f} A, size the converter for {1.5 * (mode_w + 5):.0f} W&quot;)</code></pre>
+        print(f&quot;   {mode_w} W mode, {cells}S at {vmin} V: {i:.2f} A, size the converter for {1.5 * (mode_w + 5):.0f} W&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Output of <code>python3 link_lab.py</code> (2026-11-26):</p>
-<pre class="cli-block"><code>1) UART capacity (8N1 = 10 bit per byte) and MAV_1_RATE = 0 (PX4 uses baud/20):
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 30 · expand to read, or copy</summary><pre class="cli-block"><code>1) UART capacity (8N1 = 10 bit per byte) and MAV_1_RATE = 0 (PX4 uses baud/20):
      921600 baud:  92160 B/s raw, MAVLink auto rate  46080 B/s
     1500000 baud: 150000 B/s raw, MAVLink auto rate  75000 B/s
     3000000 baud: 300000 B/s raw, MAVLink auto rate 150000 B/s
@@ -192,28 +192,28 @@ for mode_w in (15, 25):
    15 W mode, 4S at 13.2 V: 1.68 A, size the converter for 30 W
    15 W mode, 6S at 19.8 V: 1.12 A, size the converter for 30 W
    25 W mode, 4S at 13.2 V: 2.53 A, size the converter for 45 W
-   25 W mode, 6S at 19.8 V: 1.68 A, size the converter for 45 W</code></pre>
+   25 W mode, 6S at 19.8 V: 1.68 A, size the converter for 45 W</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>How to read it. Item 1 is the wire capacity and the bandwidth MAVLink takes by itself with <code>MAV_1_RATE</code> = 0. Item 2 is the baud rate decision: at 921600 the full set of DDS topics does not fit, at 1.5 Mbaud it takes 72 %, at 3 Mbaud 36 %; if the Pixhawk and the Jetson run reliably at 3 Mbaud over your cable (check with the step 2 loopback at that speed), that is the simplest headroom. Item 4 gives the values for <code>UXRCE_DDS_AG_IP</code> for an Ethernet link: the first two match the examples in the PX4 parameter description, so the formula is confirmed. Item 6 decides the choice of DC-DC converter and the wire gauge for the Jetson&#x27;s power.</p>
 <h4 id="shag-1-podgotovka-jetson" class="md-subheading">Step 1. Preparing the Jetson</h4>
-<pre class="cli-block"><code>sudo usermod -aG dialout $USER        # access to serial ports (log out and in)
+<div class="code-block"><pre class="cli-block"><code>sudo usermod -aG dialout $USER        # access to serial ports (log out and in)
 systemctl status nvgetty              # on boards where the header UART is a console, stop it:
 sudo systemctl disable --now nvgetty
-sudo nvpmodel -q                      # current power mode</code></pre>
+sudo nvpmodel -q                      # current power mode</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Write down the power mode. An Orin Nano 8 GB flashed with the Super configuration should list the 15 W, 25 W and MAXN SUPER modes; if the list has only 7 and 15 W, the board was flashed without Super (the &quot;Which Jetson and which system&quot; section).</p>
 <h4 id="shag-2-nayti-svoy-uart-petley" class="md-subheading">Step 2. Find &quot;your&quot; UART with a loopback</h4>
 <p>A jumper between pins 8 and 10, the Pixhawk disconnected. For each candidate:</p>
-<pre class="cli-block"><code>import serial, sys
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 8 · expand to read, or copy</summary><pre class="cli-block"><code>import serial, sys
 for dev in (&quot;/dev/ttyTHS0&quot;, &quot;/dev/ttyTHS1&quot;):
     try:
         with serial.Serial(dev, 921600, timeout=0.2) as s:
             s.reset_input_buffer(); s.write(b&quot;loopback-test\n&quot;)
             print(dev, &quot;OK&quot; if s.readline() == b&quot;loopback-test\n&quot; else &quot;no echo&quot;)
     except serial.SerialException as e:
-        print(dev, &quot;error:&quot;, e)</code></pre>
+        print(dev, &quot;error:&quot;, e)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Exactly one port should answer OK: that is pins 8/10 on your system. &quot;Permission denied&quot; means the dialout group or a console on the port; &quot;no echo&quot; on both means the wrong pins or the UART disabled in the device tree (Jetson-IO: <code>sudo /opt/nvidia/jetson-io/jetson-io.py</code>). If you plan to use 3 Mbaud, repeat the loopback with <code>3000000</code> instead of <code>921600</code>: the loopback tests the Jetson UART but not the cable to the Pixhawk, so the final speed check is in step 4, by the <code>Payload tx</code> counter with no session drops.</p>
 <h4 id="shag-3-mavlink-kanal" class="md-subheading">Step 3. The MAVLink link</h4>
 <p>PX4 parameters in QGC: <code>MAV_1_CONFIG = TELEM 2</code>, <code>MAV_1_MODE = Onboard</code>, <code>SER_TEL2_BAUD = 921600</code>, reboot. Remove the jumper and connect TX/RX/GND (the Jetson powered from its own DC-DC, propellers off for all of steps 3–6). Check:</p>
-<pre class="cli-block"><code>from pymavlink import mavutil
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 9 · expand to read, or copy</summary><pre class="cli-block"><code>from pymavlink import mavutil
 m = mavutil.mavlink_connection(&quot;/dev/ttyTHS1&quot;, baud=921600)   # your port from step 2
 m.wait_heartbeat(); print(&quot;sys&quot;, m.target_system, &quot;comp&quot;, m.target_component)
 import time, collections
@@ -221,18 +221,18 @@ cnt, t0 = collections.Counter(), time.time()
 while time.time() - t0 &lt; 10:
     msg = m.recv_match(type=[&quot;ATTITUDE&quot;, &quot;LOCAL_POSITION_NED&quot;], blocking=True, timeout=1)
     if msg: cnt[msg.get_type()] += 1
-print({k: v / 10 for k, v in cnt.items()}, &quot;Hz&quot;)</code></pre>
+print({k: v / 10 for k, v in cnt.items()}, &quot;Hz&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Write down the ATTITUDE and LOCAL_POSITION_NED rates.</p>
 <h4 id="shag-4-uxrce-dds-kanal" class="md-subheading">Step 4. The uXRCE-DDS link</h4>
 <p><code>MAV_1_CONFIG = Disabled</code>, <code>UXRCE_DDS_CFG = TELEM2</code>, reboot. On the Jetson:</p>
-<pre class="cli-block"><code>MicroXRCEAgent serial --dev /dev/ttyTHS1 -b 921600   # your port from step 2
+<div class="code-block"><pre class="cli-block"><code>MicroXRCEAgent serial --dev /dev/ttyTHS1 -b 921600   # your port from step 2
 ros2 topic list | grep fmu                     # versioned names, e.g. ..._v1 since PX4 1.16/1.17
 ros2 topic hz /fmu/out/vehicle_attitude
-ros2 topic echo --once /fmu/out/timesync_status</code></pre>
+ros2 topic echo --once /fmu/out/timesync_status</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Compare the <code>vehicle_attitude</code> rate with ATTITUDE from step 3. In the PX4 console (the MAVLink console in QGC over USB) run <code>uxrce_dds_client status</code>: write down <code>Payload tx</code> and compare it with half the capacity from step 0 (~46 000 of 92 160 bytes/s at 921600, since <code>Payload tx</code> does not count headers).</p>
 <h4 id="shag-5-avtozapusk-agenta" class="md-subheading">Step 5. Starting the agent automatically</h4>
 <p><code>/etc/systemd/system/xrce-agent.service</code> (in <code>ExecStart</code>, your own port from step 2, <code>ttyTHS0</code> or <code>ttyTHS1</code>):</p>
-<pre class="cli-block"><code>[Unit]
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">INI · lines: 12 · expand to read, or copy</summary><pre class="cli-block"><code>[Unit]
 Description=Micro XRCE-DDS Agent for PX4
 After=network.target
 
@@ -243,7 +243,7 @@ RestartSec=2
 User=nvidia
 
 [Install]
-WantedBy=multi-user.target</code></pre>
+WantedBy=multi-user.target</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><code>sudo systemctl enable --now xrce-agent</code>; check that after <code>sudo kill</code> of the agent the topics come back on their own within ~10 s (a course guideline: 2 s of <code>RestartSec</code> + ~3 s for three missed pings + recreating the session); measure and write down your time. The binary path, the user and the port are your own. The PX4 client reconnects by itself: when the agent disappears, it recreates the session after three missed pings (~3 s), so you do not need to reboot the flight controller (read from the code; if <code>/fmu/in/*</code> does not get through after a restart, enable <code>UXRCE_DDS_RX_TO</code>).</p>
 <h4 id="shag-6-teplo-pod-nagruzkoy" class="md-subheading">Step 6. Heat under load</h4>
 <p>Run the detector (the &quot;Computer vision&quot; module) for 20 minutes in the case, logging <code>tegrastats --interval 1000 --logfile tegra.log</code>. Find the moment throttling starts (the GPU clock drops, the temperature is at the limit) and the detection latency before and after.</p>

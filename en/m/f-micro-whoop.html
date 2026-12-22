@@ -151,7 +151,7 @@
 <p>Before calculating, write down: the wire resistance (0.080 m × 52.96 mΩ/m), the resistance of the connector circuit for each case (twice the contact resistance) and two currents, 3.5 A (hover) and 10 A (a sharp throttle punch).</p>
 <h4 id="shag-2-padenie-na-razeme-i-napryazhenie-na-plate" class="md-subheading">Step 2. The drop across the connector and the voltage at the board</h4>
 <p>Calculate by hand U connector = I · 2 · R contact, the power P = I² · R and U at the board = E − I · (R cell + R wire + R connector). Compare with the script output:</p>
-<pre class="cli-block"><code>wire: 4.24 mOhm
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 13 · expand to read, or copy</summary><pre class="cli-block"><code>wire: 4.24 mOhm
 --- I = 3.5 A; cell sag 0.210 V, wire 0.015 V
 PH2.0 new   (JST: 10 mOhm max/contact): drop 0.070 V, heat 0.24 W, V at board 3.605 V
 PH2.0 aged  (JST: 20 mOhm max/contact): drop 0.140 V, heat 0.49 W, V at board 3.535 V
@@ -163,13 +163,13 @@ A30         (GNB: 1.6 mOhm/contact)   : drop 0.032 V, heat 0.32 W, V at board 3.
 --- current at which the board sees 3.30 V/3.50 V
 PH2.0 new   (JST: 10 mOhm max/contact): 3.50 V at 4.75 A, 3.30 V at 7.12 A
 PH2.0 aged  (JST: 20 mOhm max/contact): 3.50 V at 3.84 A, 3.30 V at 5.76 A
-A30         (GNB: 1.6 mOhm/contact)   : 3.50 V at 5.93 A, 3.30 V at 8.90 A</code></pre>
+A30         (GNB: 1.6 mOhm/contact)   : 3.50 V at 5.93 A, 3.30 V at 8.90 A</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>What follows from this. The cell makes the main contribution: 0.6 V out of 3.9 V at 10 A. But an aged PH2.0 adds another 0.40 V and dissipates 4 W in a contact the size of a match head. With the Betaflight defaults (warning 3.50 V, critical threshold 3.30 V) a whoop on such a connector will show LAND NOW at 5.8 A with a half-full cell. With an A30 the same threshold is reached at 8.9 A.</p>
 <h4 id="shag-3-vremya-poleta" class="md-subheading">Step 3. Flight time</h4>
 <p>t (min) = capacity (Ah) × fraction used × 60 / average current. A check against the datasheet: 480 mAh in 6:50 is 4.21 A at 100 % depletion and 3.37 A at 80 %. Now your own case: 300 mAh, 80 %, average current 3.6 A → 0.3 × 0.8 × 60 / 3.6 = 4.0 min. Calculate the same for an average current of 5 A (active flying) and write down the answer.</p>
 <h4 id="shag-4-tri-oshibki-v-diff" class="md-subheading">Step 4. Three errors in the <code>diff</code></h4>
 <p>Below is a <strong>training example composed by the module&#x27;s author</strong>: it is not the output of a real board. The parameter names and ranges are verified against the Betaflight 2025.12.5 source. The aircraft: a 65 mm whoop, 1S LiHV, 0702 motors (9N12P), an F411 board with an 8 kHz gyro and an ELRS SPI receiver.</p>
-<pre class="cli-block"><code># training example: a diff fragment for a 65 mm 1S whoop
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 15 · expand to read, or copy</summary><pre class="cli-block"><code># training example: a diff fragment for a 65 mm 1S whoop
 set rx_spi_protocol = EXPRESSLRS
 set expresslrs_uid = 250,207,69,233,211,154
 set motor_pwm_protocol = DSHOT300
@@ -183,7 +183,7 @@ set force_battery_cell_count = 2
 set pid_process_denom = 2
 profile 0
 set vbat_sag_compensation = 100
-set thrust_linear = 30</code></pre>
+set thrust_linear = 30</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Find three errors and for each one write down what the pilot will see. Answers:</p>
 <ol><li><code>motor_poles = 9</code>. In the designation 9N12P, nine is the stator teeth, and there are 12 magnets. Betaflight divides eRPM by the number of pole pairs, so the RPM is overstated by a factor of 12/9 = 1.33: at a real 30,000 RPM the notch will sit at 667 Hz instead of 500 Hz. Noise gets through, the motors heat up. It should be 12.</li><li><code>force_battery_cell_count = 2</code> on 1S. The thresholds are multiplied by 2: warning 7.00 V, critical 6.60 V with a 4.35 V pack. The OSD shows a cell voltage of 2.17 V and a constant LAND NOW. It should be 1.</li><li>The thresholds are swapped: the warning at 330 is below the critical at 350. By the logic of <code>battery.c</code> the WARNING state will occur only at 3.29 V, and CRITICAL right after it (the condition ≤ 3.49 V is already met). There is no early warning. It should be, for example, 340 and 320.</li></ol>
 <p>The remaining lines are correct: DSHOT300 and <code>pid_process_denom = 2</code> are the mandatory combination for an F411 with bidir, and 440 is the right maximum for LiHV.</p>

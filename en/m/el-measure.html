@@ -139,7 +139,7 @@
 <p>Capture a DShot frame at low throttle without props: decode the 16 bits by hand, calculate the throttle value (DShot 48–2047) and check the CRC. Capture CRSF between the receiver and the FC at 420000 baud: find the channels frame (type 0x16).</p>
 <h4 id="shag-5-kalibrovka-datchikov-napryazheniya-i-toka-raschet" class="md-subheading">Step 5. Calibrating the voltage and current sensors (calculation)</h4>
 <p>The main path for this step is a calculation without hardware, from bench measurements. Input data: the multimeter on the XT60 reads 24.12 V, the flight controller 23.71 V; the DC clamp on the power wire reads 2, 10 and 25 A (the load is a resistor bank or a motor test without props), and three flight controllers with their boards&#x27; defaults showed the currents recorded in the script. The sensor is the same one: 50 mV + 27.5 mV/A. The script calculates the new factors for Betaflight, ArduPilot and PX4, compares a one-flight (mAh) calibration with a two-point one, and checks the aliasing from the theory.</p>
-<pre class="cli-block"><code># calib_lab.py — FC voltage/current sensor calibration for Betaflight, ArduPilot and PX4.
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">calib_lab.py · Python · lines: 45 · expand to read, or copy</summary><pre class="cli-block"><code># calib_lab.py — FC voltage/current sensor calibration for Betaflight, ArduPilot and PX4.
 # python3 calib_lab.py   (pure Python 3). Inputs = bench measurements, props off.
 V_METER, V_FC = 24.12, 23.71            # multimeter on XT60 vs FC reading (all three FCs read the same)
 I_CLAMP = [2.0, 10.0, 25.0]             # DC clamp meter, A (bench load: resistor bank / motor test, props off)
@@ -183,9 +183,9 @@ print(&quot;ALIASING: what a sampled reading shows&quot;)
 for f, fs, who in ((24000, 10000, &quot;scope 100 ms/div, 10 kpts&quot;), (24000, 50, &quot;BF current task 50 Hz&quot;),
                    (117, 100, &quot;BF attitude task 100 Hz, 117 Hz vibration&quot;), (1010, 1000, &quot;1 kHz log&quot;)):
     fa = abs(f - round(f / fs) * fs)
-    print(f&quot;  {f} Hz sampled at {fs} Hz ({who}) -&gt; looks like {fa:g} Hz&quot;)</code></pre>
+    print(f&quot;  {f} Hz sampled at {fs} Hz ({who}) -&gt; looks like {fa:g} Hz&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Actual output of <code>python3 calib_lab.py</code>:</p>
-<pre class="cli-block"><code>VOLTAGE (proportional in all three)
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 18 · expand to read, or copy</summary><pre class="cli-block"><code>VOLTAGE (proportional in all three)
   BF vbat_scale     110    -&gt; 111.9 -&gt; 112 (uint8); check: 24.14 V vs 24.12 V
   AP BATT_VOLT_MULT 11.0   -&gt; 11.190
   PX4 BAT1_V_DIV    18.1   -&gt; 18.413
@@ -202,7 +202,7 @@ ALIASING: what a sampled reading shows
   24000 Hz sampled at 10000 Hz (scope 100 ms/div, 10 kpts) -&gt; looks like 4000 Hz
   24000 Hz sampled at 50 Hz (BF current task 50 Hz) -&gt; looks like 0 Hz
   117 Hz sampled at 100 Hz (BF attitude task 100 Hz, 117 Hz vibration) -&gt; looks like 17 Hz
-  1010 Hz sampled at 1000 Hz (1 kHz log) -&gt; looks like 10 Hz</code></pre>
+  1010 Hz sampled at 1000 Hz (1 kHz log) -&gt; looks like 10 Hz</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>How to read it. Voltage in all three firmwares is corrected with one proportion; in Betaflight <code>vbat_scale</code> is an integer (uint8), so 111.9 rounds to 112 and an error of 0.02 V remains (less than 4 mV per cell on 6S). Current: Betaflight gets a new <code>ibata_scale</code> = 400 / 1.4548 = 275, which is <strong>smaller</strong> than the old one even though the flight controller was reading low: the reading is inversely proportional to the parameter. ArduPilot and PX4 recover the sensor&#x27;s properties directly: 36.36 A/V (= 1/27.5 mV/A) and an offset of 0.050 V. The &quot;scale-only&quot; lines show the cost of a one-point calibration on a sensor with an offset.</p>
 <h4 id="shag-6-tablitsa-izmereniy" class="md-subheading">Step 6. Measurement table</h4>
 <p>Table: point, instrument, value, normal range, conclusion.</p>

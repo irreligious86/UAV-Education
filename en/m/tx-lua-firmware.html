@@ -175,7 +175,7 @@
 <div class="table-wrap md-table-wrap" tabindex="0"><table class="md-table"><thead><tr><th>State</th><th>Your string</th><th>Expected for your firmware</th></tr></thead><tbody><tr><td data-label="State">disarmed, arming blocked</td><td data-label="Your string"></td><td data-label="Expected for your firmware"><code>ACRO!</code> / <code>!ERR</code> / <code>STAB*</code> (bit 12) / <code>Manual</code></td></tr><tr><td data-label="State">disarmed, ready</td><td data-label="Your string"></td><td data-label="Expected for your firmware"><code>ACRO*</code> / <code>OK</code> / <code>STAB*</code> / <code>Manual</code></td></tr><tr><td data-label="State">armed, main mode</td><td data-label="Your string"></td><td data-label="Expected for your firmware"><code>ACRO</code> / <code>ANGL</code> / <code>STAB</code> / <code>Position</code></td></tr><tr><td data-label="State">armed, second mode</td><td data-label="Your string"></td><td data-label="Expected for your firmware"></td></tr><tr><td data-label="State">failsafe</td><td data-label="Your string"></td><td data-label="Expected for your firmware"><code>!FS!</code> / <code>!FS!</code> / <code>RTL </code> or <code>LAND</code> / <code>Return</code> or <code>Auto</code></td></tr></tbody></table></div>
 <h4 id="shag-2-prochitay-kod" class="md-subheading">Step 2. Read the code</h4>
 <p>The decoder, <code>tools/lua/FMcall/SCRIPTS/FMCALL/fmdec.lua</code>:</p>
-<pre class="cli-block"><code>local M = {}
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Lua · lines: 34 · expand to read, or copy</summary><pre class="cli-block"><code>local M = {}
 
 local function decode(fw, s, apStar)
   if type(s) ~= &quot;string&quot; or s == &quot;&quot; then return nil end
@@ -208,10 +208,10 @@ local function decode(fw, s, apStar)
 end
 
 M.decode = decode
-return M</code></pre>
+return M</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>It returns five values instead of a table: no table is created on each call. <code>armed</code> has three states, <code>true</code>, <code>false</code> and <code>nil</code>, and <code>nil</code> is an answer in itself: the string cannot tell. For Betaflight the <code>?</code> suffix gives &quot;ready&quot; because Betaflight checks <code>!</code> first: with <code>?</code> arming is not blocked, only GPS Rescue is not ready.</p>
 <p>The function script, <code>tools/lua/FMcall/SCRIPTS/FUNCTIONS/fmcall.lua</code>:</p>
-<pre class="cli-block"><code>local FW = &quot;bf&quot;        -- &quot;bf&quot;, &quot;inav&quot;, &quot;ap&quot; or &quot;px4&quot;: the firmware of this model
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Lua · lines: 41 · expand to read, or copy</summary><pre class="cli-block"><code>local FW = &quot;bf&quot;        -- &quot;bf&quot;, &quot;inav&quot;, &quot;ap&quot; or &quot;px4&quot;: the firmware of this model
 local AP_STAR = false  -- ArduPilot only: true if RC_OPTIONS has bit 12 (+4096) set
 
 local decode
@@ -251,15 +251,15 @@ return {
   init = init,
   run = function() poll(true) end,         -- while the special function&#x27;s switch is ON
   background = function() poll(false) end, -- while it is OFF: keep the state, no sound
-}</code></pre>
+}</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Three decisions to notice. The special function&#x27;s switch is a mute: with it off, <code>background</code> keeps tracking the state, so turning it on does not announce something that happened a minute ago. The first value after power-up only sets the state (<code>seen</code>), so connecting to an armed aircraft does not beep &quot;armed&quot;. A mode change is announced only when the aircraft is not known to be disarmed: on the ground you flip mode switches without beeps; for ArduPilot without bit 12 and for PX4 every change beeps, because the arm state is unknown. The tones are <code>playTone(frequency, duration, pause)</code> in Hz and ms, the vibration <code>playHaptic(duration, pause)</code> (EdgeTX Lua reference, Audio). The black-and-white screen <code>fmscr.lua</code> uses the same decoder and draws the raw string, the mode in large letters (inverted in failsafe), <code>ARMED</code> / <code>DISARMED</code> / <code>arm state ?</code> and the note.</p>
 <h4 id="shag-3-proverka-sintaksisa-i-test-stend" class="md-subheading">Step 3. Syntax check and the test harness</h4>
 <p>From <code>tools/lua</code> in the repository:</p>
-<pre class="cli-block"><code>luac5.3 -p FMcall/SCRIPTS/FMCALL/fmdec.lua FMcall/SCRIPTS/FUNCTIONS/fmcall.lua FMcall/SCRIPTS/TELEMETRY/fmscr.lua
+<div class="code-block"><pre class="cli-block"><code>luac5.3 -p FMcall/SCRIPTS/FMCALL/fmdec.lua FMcall/SCRIPTS/FUNCTIONS/fmcall.lua FMcall/SCRIPTS/TELEMETRY/fmscr.lua
 lua5.3 fm_harness.lua
-echo $?</code></pre>
+echo $?</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><code>luac5.3 -p</code> prints nothing when the syntax is fine. The harness stubs <code>getValue</code>, <code>getTime</code>, <code>playTone</code>, <code>playHaptic</code>, <code>loadScript</code> and <code>lcd</code>, and has three parts. Part 1 runs 22 decoder cases (strings from the theory table) and ends with <code>decoder: 22 of 22 cases pass</code>. Part 2 replays sessions through <code>fmcall.lua</code>; the reference output for the first one:</p>
-<pre class="cli-block"><code>Betaflight:
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 11 · expand to read, or copy</summary><pre class="cli-block"><code>Betaflight:
   on   FM=0           -
   on   FM=&quot;ACRO!&quot;     -
   on   FM=&quot;ANGL*&quot;     -
@@ -269,7 +269,7 @@ echo $?</code></pre>
   on   FM=&quot;ACRO&quot;      tone 1300 Hz 60 ms
   on   FM=&quot;ACRO*&quot;     tone 900 Hz 120 ms, tone 900 Hz 120 ms
   on   FM=0           haptic 400 ms, haptic 400 ms
-  on   FM=&quot;ACRO*&quot;     -</code></pre>
+  on   FM=&quot;ACRO*&quot;     -</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Read it line by line: <code>ACRO!</code> and <code>ANGL*</code> are disarmed, so the switch from ACRO to ANGLE on the ground is silent; <code>ANGL</code> without the suffix is armed; <code>!FS!</code> is the failsafe alarm, not a disarm; <code>0</code> is telemetry lost. The second session switches the special function off while arming and on again: no stale &quot;armed&quot; beep. The ArduPilot session without bit 12 beeps on each mode change and never says &quot;armed&quot;; with bit 12 it does. The harness prints the largest number of Lua VM instructions per call (78 for the reference code; it counts only <code>fmcall.lua</code> and <code>fmdec.lua</code>). Part 3 draws <code>fmscr.lua</code> on a 128 × 64 stub for six cases, among them <code>(2,14) DBL|INVERS !FS!</code> for a Betaflight failsafe. The exit code is 0 only if every decoder case passes.</p>
 <h4 id="shag-4-svoi-sluchai" class="md-subheading">Step 4. Your own cases</h4>
 <p>Add the strings from step 1 to the <code>cases</code> table at the top of <code>fm_harness.lua</code>, one line each: firmware, string, <code>apStar</code>, the mode you expect, <code>armed</code>, <code>ready</code>, <code>fs</code>. Run the harness again. If a case fails, decide which is wrong: your expectation or the decoder. Two cases worth adding even without hardware: Betaflight 2026.12&#x27;s <code>PHFL</code> (position hold failed, armed) and INAV&#x27;s <code>HRST</code> (home reset, sent up to four times and then back to the mode: the script beeps twice, once in and once out, which is a known limit of announcing every change).</p>

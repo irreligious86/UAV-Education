@@ -138,7 +138,7 @@
 <p>Снять кадр DShot на малом газу без пропов: декодировать вручную 16 бит, посчитать значение газа (DShot 48–2047) и проверить CRC. Снять CRSF между приёмником и FC на 420000 бод: найти кадр каналов (тип 0x16).</p>
 <h4 id="shag-5-kalibrovka-datchikov-napryazheniya-i-toka-raschet" class="md-subheading">Шаг 5. Калибровка датчиков напряжения и тока (расчёт)</h4>
 <p>Основной путь этого шага — расчёт без железа по стендовым измерениям. Исходные данные: мультиметр на XT60 показывает 24.12 В, полётник — 23.71 В; DC-клещи на силовом проводе — 2, 10 и 25 А (нагрузка — блок резисторов или тест моторов без пропов), а три полётника с умолчаниями своих плат показали токи, записанные в скрипте. Датчик один и тот же: 50 мВ + 27.5 мВ/А. Скрипт считает новые коэффициенты для Betaflight, ArduPilot и PX4, сравнивает калибровку по одному полёту (мА·ч) с двухточечной и проверяет алиасинг из теории.</p>
-<pre class="cli-block"><code># calib_lab.py — FC voltage/current sensor calibration for Betaflight, ArduPilot and PX4.
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">calib_lab.py · Python · строк: 45 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code># calib_lab.py — FC voltage/current sensor calibration for Betaflight, ArduPilot and PX4.
 # python3 calib_lab.py   (pure Python 3). Inputs = bench measurements, props off.
 V_METER, V_FC = 24.12, 23.71            # multimeter on XT60 vs FC reading (all three FCs read the same)
 I_CLAMP = [2.0, 10.0, 25.0]             # DC clamp meter, A (bench load: resistor bank / motor test, props off)
@@ -182,9 +182,9 @@ print(&quot;ALIASING: what a sampled reading shows&quot;)
 for f, fs, who in ((24000, 10000, &quot;scope 100 ms/div, 10 kpts&quot;), (24000, 50, &quot;BF current task 50 Hz&quot;),
                    (117, 100, &quot;BF attitude task 100 Hz, 117 Hz vibration&quot;), (1010, 1000, &quot;1 kHz log&quot;)):
     fa = abs(f - round(f / fs) * fs)
-    print(f&quot;  {f} Hz sampled at {fs} Hz ({who}) -&gt; looks like {fa:g} Hz&quot;)</code></pre>
+    print(f&quot;  {f} Hz sampled at {fs} Hz ({who}) -&gt; looks like {fa:g} Hz&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Реальный вывод <code>python3 calib_lab.py</code>:</p>
-<pre class="cli-block"><code>VOLTAGE (proportional in all three)
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 18 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>VOLTAGE (proportional in all three)
   BF vbat_scale     110    -&gt; 111.9 -&gt; 112 (uint8); check: 24.14 V vs 24.12 V
   AP BATT_VOLT_MULT 11.0   -&gt; 11.190
   PX4 BAT1_V_DIV    18.1   -&gt; 18.413
@@ -201,7 +201,7 @@ ALIASING: what a sampled reading shows
   24000 Hz sampled at 10000 Hz (scope 100 ms/div, 10 kpts) -&gt; looks like 4000 Hz
   24000 Hz sampled at 50 Hz (BF current task 50 Hz) -&gt; looks like 0 Hz
   117 Hz sampled at 100 Hz (BF attitude task 100 Hz, 117 Hz vibration) -&gt; looks like 17 Hz
-  1010 Hz sampled at 1000 Hz (1 kHz log) -&gt; looks like 10 Hz</code></pre>
+  1010 Hz sampled at 1000 Hz (1 kHz log) -&gt; looks like 10 Hz</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Как читать. Напряжение во всех трёх прошивках правится одной пропорцией; у Betaflight <code>vbat_scale</code> целый (uint8), поэтому 111.9 округляется до 112 и остаётся ошибка 0.02 В (меньше 4 мВ на банку 6S). Ток: Betaflight получает новый <code>ibata_scale</code> = 400 / 1.4548 = 275 — он <strong>меньше</strong> старого, хотя полётник занижал ток: показание обратно пропорционально параметру. ArduPilot и PX4 восстанавливают свойства датчика напрямую: 36.36 А/В (= 1/27.5 мВ/А) и смещение 0.050 В. Строки «scale-only» показывают цену одноточечной калибровки при датчике со смещением.</p>
 <h4 id="shag-6-tablitsa-izmereniy" class="md-subheading">Шаг 6. Таблица измерений</h4>
 <p>Таблица: точка, прибор, значение, норма, вывод.</p>

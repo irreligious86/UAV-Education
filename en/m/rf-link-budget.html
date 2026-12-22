@@ -145,7 +145,7 @@
 <p>The same for the video system with the real sensitivity of the receiver/goggles. Compare the limits: which fails first.</p>
 <h4 id="shag-3-skript-byudzheta-svobodnoe-prostranstvo-zemlya" class="md-subheading">Step 3. Budget script: free space, ground, horizon</h4>
 <p>It is easier to calculate the table from steps 1–2 with a script than by hand: then a change of mode or antenna is recalculated in a second. The script below takes the example from the theory (ELRS 2.4 GHz, 250 Hz, S = −108 dBm, 250 mW, 2 and 0 dBi antennas, 1 dB of cable, 3 dB of polarization) and calculates: EIRP, the margin by distance, the range at a margin of 12 and 0 dB, the sensitivity from noise against the ELRS table, the Fresnel zone, the radio horizon, the ground reflection loss and the Dynamic Power thresholds for the RSSI branch (FLRC) and the SNR branch (LoRa). It needs only Python 3, no packages. Save it as <code>link_lab.py</code> and run <code>python3 link_lab.py</code>.</p>
-<pre class="cli-block"><code>#!/usr/bin/env python3
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 83 · expand to read, or copy</summary><pre class="cli-block"><code>#!/usr/bin/env python3
 &quot;&quot;&quot;Link budget lab for module rf-link-budget (stdlib only).
 
 Inputs = the module&#x27;s worked example: ExpressLRS 2.4 GHz, 250 Hz (sensitivity -108 dBm,
@@ -227,9 +227,9 @@ S_FLRC = -104.0   # F1000/F500/D500/D250 have no SNR thresholds -&gt; RSSI branc
 print(f&quot;   FLRC/DVDA (S {S_FLRC:.0f}): RSSI branch, raise below {S_FLRC + 15:.0f} dBm, &quot;
       f&quot;lower above {S_FLRC + 21:.0f} dBm with LQ_avg &gt;= 95&quot;)
 print(f&quot;   LoRa 250 Hz (S {S:.0f}): SNR branch, SNR raise gated by RSSI &lt;= {S + 21:.0f} dBm or LQ_avg &lt;= 95; &quot;
-      f&quot;course warning S+10 = {S + 10:.0f} dBm&quot;)</code></pre>
+      f&quot;course warning S+10 = {S + 10:.0f} dBm&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Script output (Python 3, run while preparing the module):</p>
-<pre class="cli-block"><code>1) 250 mW = 24.0 dBm; EIRP = 25.0 dBm; 100 mW = 20.0 dBm; 1 W = 30.0 dBm
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 30 · expand to read, or copy</summary><pre class="cli-block"><code>1) 250 mW = 24.0 dBm; EIRP = 25.0 dBm; 100 mW = 20.0 dBm; 1 W = 30.0 dBm
 2) Budget vs distance (free space):
    d_km  FSPL_dB  Prx_dBm  margin_dB
       1    100.2    -78.2       29.8
@@ -258,7 +258,7 @@ print(f&quot;   LoRa 250 Hz (S {S:.0f}): SNR branch, SNR raise gated by RSSI &lt
    aircraft 120 m: breakpoint  5.86 km | extra loss vs FSPL: 1km  +5.0  2km  -6.0  5km  -5.7  10km  -4.0
 7) ELRS 4.1 dynamic power (src/src/dynpower.cpp:166-252):
    FLRC/DVDA (S -104): RSSI branch, raise below -89 dBm, lower above -83 dBm with LQ_avg &gt;= 95
-   LoRa 250 Hz (S -108): SNR branch, SNR raise gated by RSSI &lt;= -87 dBm or LQ_avg &lt;= 95; course warning S+10 = -98 dBm</code></pre>
+   LoRa 250 Hz (S -108): SNR branch, SNR raise gated by RSSI &lt;= -87 dBm or LQ_avg &lt;= 95; course warning S+10 = -98 dBm</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>How to read the output. Item 2 is free space: the 12 dB margin runs out at 7.8 km, zero at 30.9 km. Item 6 says that at a height of 10 m, 10.3 dB of loss is added by 5 km: the 15.8 dB margin turns into 5.5 dB, below the 10–15 minimum. Item 3 shows that the ELRS table is not &quot;marketing&quot;: it is 0.5–4 dB more cautious than the physics. Block 7 reminds you that the 250 Hz (LoRa) mode has no RSSI-based power-raise threshold: the SNR branch works with a −87 dBm gate, and the pair of RSSI thresholds belongs to the FLRC/DVDA modes. Now change the inputs to your own (<code>P_TX</code>, the antennas, the <code>S</code> of your mode, <code>F_MHZ</code>: 915 for 900 MHz, 5800 for video) and save the output next to the aircraft&#x27;s logbook. For the 150 Hz mode (S = −112) all margins grow by 4 dB: that is the worked example below.</p>
 <h4 id="shag-4-porogi" class="md-subheading">Step 4. Thresholds</h4>
 <p>Set the RSSI dBm warning = S + 10 and the LQ warning on the transmitter; record them in the aircraft&#x27;s logbook. The failsafe in the firmware has been tested.</p>

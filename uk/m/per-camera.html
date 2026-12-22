@@ -96,7 +96,7 @@
 <h4 id="zakhvat-s-minimalnoy-zaderzhkoy" class="md-subheading">Захоплення з мінімальною затримкою</h4>
 <p>Принципи: (1) не копіювати зайвий раз, (2) коротка черга буферів (1–2 кадри), (3) брати <strong>останній</strong> кадр, а не перший із черги, (4) роздільність — за задачею (детекторові вистачає 640×480), (5) фіксована експозиція/підсилення — інакше автоекспозиція дає ривки.</p>
 <p>OpenCV + V4L2 (USB):</p>
-<pre class="cli-block"><code>import cv2, time
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 11 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>import cv2, time
 cap = cv2.VideoCapture(0, cv2.CAP_V4L2)
 cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*&quot;MJPG&quot;))
 cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640); cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
@@ -106,17 +106,17 @@ while True:
     ok, frame = cap.read()                 # with BUFFERSIZE=1 this is the latest frame
     if not ok: break
     n += 1
-    if n % 60 == 0: print(f&quot;{n / (time.perf_counter() - t0):.1f} fps&quot;)</code></pre>
+    if n % 60 == 0: print(f&quot;{n / (time.perf_counter() - t0):.1f} fps&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Pi CSI: <code>picamera2</code> (<code>Picamera2().configure(create_video_configuration(main={&quot;size&quot;: (640, 480), &quot;format&quot;: &quot;RGB888&quot;}, buffer_count=2))</code>, <code>capture_array()</code>); Jetson: GStreamer-пайплайн <code>nvarguscamerasrc ! nvvidconv ! video/x-raw,format=BGRx ! videoconvert ! video/x-raw,format=BGR ! appsink drop=true max-buffers=1</code> через <code>cv2.VideoCapture(pipeline, cv2.CAP_GSTREAMER)</code>.</p>
 <h4 id="izmerit-zaderzhku" class="md-subheading">Виміряти затримку</h4>
 <p>«Glass-to-glass»: на екрані телефона секундомір із мілісекундами (або блимальний LED з таймером), камера дивиться на нього, програма показує кадр поруч — фото обох: різниця = затримка захоплення+обробки+виведення. Для передавання в GCS — те саме з екраном GCS. Зазвичай: CSI + OpenCV локально 30–60 мс; USB MJPEG 60–120 мс; RTSP H.264 до QGC через Wi-Fi 150–300 мс (буферизація плеєра — головний внесок; у QGC і GStreamer-приймачі зменшувати <code>latency</code>).</p>
 <p>FPS — рахувати за часом між кадрами, а не за заявленим; пропуски кадрів — за різницею номерів кадрів/timestamp.</p>
 <h4 id="potok-v-gcs" class="md-subheading">Потік у GCS</h4>
 <p>GStreamer на борту (Pi 4, апаратний H.264 через <code>v4l2h264enc</code>; Jetson — <code>nvv4l2h264enc</code>):</p>
-<pre class="cli-block"><code># UDP/RTP to the GCS (QGC: Video Source = UDP h.264, port 5600)
+<div class="code-block"><pre class="cli-block"><code># UDP/RTP to the GCS (QGC: Video Source = UDP h.264, port 5600)
 gst-launch-1.0 libcamerasrc ! video/x-raw,width=1280,height=720,framerate=30/1,format=NV12,interlace-mode=progressive \
   ! v4l2h264enc extra-controls=&quot;controls,repeat_sequence_header=1,video_bitrate=2000000&quot; ! &#x27;video/x-h264,level=(string)4&#x27; \
-  ! h264parse ! rtph264pay config-interval=1 pt=96 ! udpsink host=192.168.1.10 port=5600 sync=false</code></pre>
+  ! h264parse ! rtph264pay config-interval=1 pt=96 ! udpsink host=192.168.1.10 port=5600 sync=false</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>На Pi 5 (апаратного кодера немає) замість <code>v4l2h264enc</code> і caps <code>video/x-h264,level=(string)4</code> після нього — <code>x264enc tune=zerolatency speed-preset=ultrafast bitrate=2000</code>. RTSP-сервер (QGC: RTSP URL): <code>gst-rtsp-server</code> (<code>test-launch</code> з examples) або <code>mediamtx</code> з тим самим пайплайном; RTSP зручний для кількох клієнтів і перепідключень, UDP — мінімальна затримка. Бітрейт — за бюджетом лінку (2–4 Мбіт/с для 720p30 на Wi-Fi/4G; для далеких лінків 0.5–1 Мбіт/с з 480p). Ключові кадри частіше (<code>iframe period</code> 1 с) — швидше відновлення після втрат.</p>
 <h4 id="kamera-i-avtopilot" class="md-subheading">Камера й автопілот</h4>
 <p>Час кадру має зіставлятися з даними польоту: timestamp кадру (монотонний годинник) + MAVLink <code>SYSTEM_TIME</code>/<code>TIMESYNC</code> для синхронізації з FC; зміщення й орієнтація камери відносно IMU (<code>CAM_*</code>/extrinsics) — для будь-якої геометрії (VIO, стеження). Companion живиться від свого BEC (модуль про периферію), камера й шлейф — далеко від силових дротів.</p>
@@ -158,7 +158,7 @@ gst-launch-1.0 libcamerasrc ! video/x-raw,width=1280,height=720,framerate=30/1,f
 <p>Кроки 1–2 не потребують камери: розрахунок оптики й справжнє калібрування OpenCV на шаховій дошці, намальованій кодом. Їх запущено в пісочниці курсу (Python 3.13, NumPy 2.5, OpenCV 5.0.0: <code>pip install opencv-python-headless==5.0.0.93</code>), вивід вставлено без правок. Крокові 2 потрібен OpenCV 5.x: у <code>cv2.undistortPoints(..., criteria=...)</code> у 4.x немає такого аргументу (TypeError «unexpected keyword argument &#x27;criteria&#x27;»; у 4.x — <code>cv2.undistortPointsIter(pix, K_true, D_true, None, None, criteria)</code>); новіша 5.x може відрізнятися в останніх знаках (5.1.0.95: σ(f_x) 78.5 замість 79.0 у прогоні B). Крокам 3–6 потрібні камера й companion.</p>
 <h4 id="shag-1-optika-v-chislakh" class="md-subheading">Крок 1. Оптика в числах</h4>
 <p>Скрипт рахує за паспортними даними Raspberry Pi кут огляду, f_px, GSD і слід кадру, змаз і перекіс rolling shutter, пікселі на об&#x27;єкті 0.5 м. Підстав свою камеру (ширину сенсора, роздільність режиму, піксель, f), висоту й швидкість своєї задачі.</p>
-<pre class="cli-block"><code>&quot;&quot;&quot;per-camera: sensor/lens arithmetic with the module&#x27;s worked numbers.&quot;&quot;&quot;
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 30 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>&quot;&quot;&quot;per-camera: sensor/lens arithmetic with the module&#x27;s worked numbers.&quot;&quot;&quot;
 import math
 cams = {  # name: (sensor width mm, W px full, pixel um, focal mm)   -- RPi camera docs, hardware table
     &quot;CM3 (IMX708) 4.74 mm&quot;: (6.45, 4608, 1.4, 4.74),
@@ -187,8 +187,8 @@ for fps in (30, 60):
           f&quot;10 m/s at 50 m -&gt; {10*tr/gsd:.1f} px&quot;)
 # object 0.5 m wide: pixels on target
 for h in (30, 50, 100):
-    print(f&quot;0.5 m object at {h} m: {0.5/(h*p/f):.0f} px  (wide lens 2.75 mm: {0.5/(h*p/2.75e-3):.0f} px)&quot;)</code></pre>
-<pre class="cli-block"><code>CM3 (IMX708) 4.74 mm: sensor 6.45 mm, HFOV 68.5 deg, f_px(full 4608) 3386
+    print(f&quot;0.5 m object at {h} m: {0.5/(h*p/f):.0f} px  (wide lens 2.75 mm: {0.5/(h*p/2.75e-3):.0f} px)&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 21 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>CM3 (IMX708) 4.74 mm: sensor 6.45 mm, HFOV 68.5 deg, f_px(full 4608) 3386
 CM3 Wide 2.75 mm: sensor 6.45 mm, HFOV 99.1 deg, f_px(full 4608) 1964
 GS (IMX296) + 6 mm: sensor 5.02 mm, HFOV 45.4 deg, f_px(full 1456) 1739
 
@@ -208,11 +208,11 @@ rolling shutter, readout &lt;= 1/30 s: roll/pitch 90 deg/s -&gt; skew top-to-bot
 rolling shutter, readout &lt;= 1/60 s: roll/pitch 90 deg/s -&gt; skew top-to-bottom up to 44 px; 10 m/s at 50 m -&gt; 5.6 px
 0.5 m object at 30 m: 28 px  (wide lens 2.75 mm: 16 px)
 0.5 m object at 50 m: 17 px  (wide lens 2.75 mm: 10 px)
-0.5 m object at 100 m: 8 px  (wide lens 2.75 mm: 5 px)</code></pre>
+0.5 m object at 100 m: 8 px  (wide lens 2.75 mm: 5 px)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Звір із теорією: GSD 2.95 см/px на 50 м, змаз 0.68 / 5.32 px за 1/500 с, перекіс 89 px за 30 кадр/с. Потім розв&#x27;яжи задачу вибору: треба шукати об&#x27;єкт 0.5 м, детекторові потрібно ≥ 20 px. CM3 на 50 м дає 17 px — мало. Варіанти: висота ≤ 42 м (0.5 / 20 = 2.5 см/px → h = 0.025·4.74/0.0028 = 42 м) або повна роздільність 4608×2592 (34 px на 50 м, але вчетверо більше пікселів на інференс). Ширококутна CM3 Wide на тій самій висоті дає 10 px і не підходить зовсім.</p>
 <h4 id="shag-2-kalibrovka-na-sinteticheskoy-doske" class="md-subheading">Крок 2. Калібрування на синтетичній дошці</h4>
 <p>Камера з відомою істиною: 1280×720, f = 900 px, головна точка (652, 355), бочкоподібна дисторсія k₁ = −0.28, k₂ = 0.09. Кожен кадр малюється оберненим відображенням. Для кожного пікселя знімається дисторсія, будується промінь, шукається його перетин із площиною дошки 9×6 (клітинка 25 мм) і береться колір клітинки. Потім трохи розмиття й шум σ = 2. Далі справжній конвеєр: <code>findChessboardCorners</code> → <code>cornerSubPix</code> → <code>calibrateCameraExtended</code> (k₃ зафіксовано). Три прогони калібрування — (A) 25 кадрів із нахилом дошки до 40°; (B) 25 майже фронтальних кадрів, до 3°; (C) як A, але з горизонтальним змазом 7 px — і перевірка без моделі дисторсії. Час прогону — близько 20 с.</p>
-<pre class="cli-block"><code>&quot;&quot;&quot;per-camera lab: real OpenCV calibration on checkerboard images rendered in code.
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 91 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>&quot;&quot;&quot;per-camera lab: real OpenCV calibration on checkerboard images rendered in code.
 
 Truth: 1280x720 camera, f = 900 px, c = (652, 355), k1 = -0.28, k2 = 0.09 (barrel, wide lens).
 Board 9x6 inner corners, 25 mm squares. Each view: random pose -&gt; exact projection with distortion
@@ -302,8 +302,8 @@ if __name__ == &quot;__main__&quot;:
     # ignoring distortion entirely: how far is a corner-of-frame point?
     corner = np.array([[[1270.0, 710.0]]])
     a = cv2.undistortPoints(corner, K_true, D_true, P=K_true).ravel()
-    print(f&quot;no distortion model: corner pixel (1270,710) really maps to ({a[0]:.1f},{a[1]:.1f}) -&gt; error {np.hypot(1270-a[0],710-a[1]):.1f} px&quot;)</code></pre>
-<pre class="cli-block"><code>[A: 25 views, tilt up to 40 deg] views used 25/25, coverage 55% of 40px cells
+    print(f&quot;no distortion model: corner pixel (1270,710) really maps to ({a[0]:.1f},{a[1]:.1f}) -&gt; error {np.hypot(1270-a[0],710-a[1]):.1f} px&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 16 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>[A: 25 views, tilt up to 40 deg] views used 25/25, coverage 55% of 40px cells
   RMS reprojection 0.297 px
   fx 899.4 (+-0.8)  fy 900.2  cx 653.2 (+-1.4)  cy 352.7   truth 900/900/652/355
   k1 -0.2793 k2 +0.0874   truth -0.2800 +0.0900
@@ -318,7 +318,7 @@ if __name__ == &quot;__main__&quot;:
   fx 899.6 (+-1.2)  fy 899.4  cx 654.0 (+-1.7)  cy 356.4   truth 900/900/652/355
   k1 -0.2808 k2 +0.0929   truth -0.2800 +0.0900
   corner pixel (1270,710) after undistort: error 5.51 px vs truth
-no distortion model: corner pixel (1270,710) really maps to (1409.0,789.9) -&gt; error 160.3 px</code></pre>
+no distortion model: corner pixel (1270,710) really maps to (1409.0,789.9) -&gt; error 160.3 px</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Що читати. У прогоні A все сходиться з істиною в межах σ: f_x 899.4 ± 0.8, k₁ −0.2793. У прогоні B RMS майже той самий (0.42 px), а f_x відхилився на 20 px із σ = 79 px. За одним RMS «погане» калібрування не відрізнити, треба дивитися на σ параметрів. Багатопотоковий OpenCV змінював σ у B від запуску до запуску на десяті частки пікселя. Тому в скрипті стоїть <code>cv2.setNumThreads(1)</code>: вивід збігається до останньої цифри за кожного запуску (правило відтворюваності з <a class="lesson-ref" href="eng-method-101.html" data-lesson-ref="eng-method-101"><code>eng-method-101</code></a>). Прогін C показує, що симетричний змаз 7 px на синтетиці майже не шкодить: кут клітинки зміщується симетрично. На реальній камері змаз приходить разом із rolling shutter і змінює форму дошки, тому кадри зі змазом відкидають. Останній рядок — ціна забутої дисторсії: 160 px у куті кадру.</p>
 <h4 id="perekhod-na-realnoe-zhelezo-kalibrovka-svoey-kamery" class="md-subheading">Перехід на реальне залізо: калібрування своєї камери</h4>
 <p>Роздрукуй дошку 9×6 із клітинкою 25 мм і перевір лінійкою, що клітинка саме 25.0 мм: принтер масштабує, і похибка розміру клітинки йде в масштаб t, а не в K. Наклей на жорстку пласку основу. Камеру переведи в робочий режим (та сама роздільність і біннінг, що в польоті), автофокус вимкни й зафіксуй (<code>LensPosition</code>), експозицію зроби короткою й фіксованою. Зніми 25–40 різких кадрів: нахил до 40°, дошка в кожному куті кадру, різні відстані. Запусти той самий конвеєр із <code>calibrateCameraExtended</code>. Приймання (орієнтир курсу): RMS &lt; 0.5 px (до 1 px допустимо), σ(f_x) &lt; 1 % від f_x, f_x ≈ f_y у межах 1–2 %, f_x у межах ~5 % від паспортної оцінки (для CM3 у 2304×1296 — між 1693 і 1774 px), головна точка в межах ~5 % від центру. Якщо σ(f_x) велика — додай нахилених кадрів. Якщо RMS великий — викинь змазані кадри й перевір площинність дошки. Камера на дроні: калібруй до встановлення або зі знятими пропелерами, АКБ не підключено.</p>
@@ -327,7 +327,7 @@ no distortion model: corner pixel (1270,710) really maps to (1409.0,789.9) -&gt;
 <h4 id="shag-4-zaderzhka-glass-to-glass" class="md-subheading">Крок 4. Затримка glass-to-glass</h4>
 <p>Секундомір на телефоні → фото «екран vs вікно OpenCV» ×5 → середнє. Потім із вимкненим виведенням через <code>cv2.imshow</code> (лише захоплення + timestamp на кадрі) — оцінити внесок виведення.</p>
 <p>Точніше й без фото — блимальний екран. Камера дивиться на вікно, яке програма перемикає між чорним і білим; затримка = момент, коли камера побачила зміну, мінус момент перемикання (той самий годинник, тому синхронізація не потрібна):</p>
-<pre class="cli-block"><code>import cv2, numpy as np, time
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 14 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>import cv2, numpy as np, time
 cap = cv2.VideoCapture(0); cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
 cv2.namedWindow(&quot;flash&quot;, cv2.WINDOW_NORMAL)
 lat = []
@@ -340,7 +340,7 @@ for k in range(20):
         if ok and (f.mean() &gt; 128) == white:          # the camera now sees the new colour
             lat.append((time.perf_counter() - t_switch) * 1000); break
     time.sleep(0.3)
-print(f&quot;latency median {np.median(lat):.0f} ms, p95 {np.percentile(lat, 95):.0f} ms&quot;)</code></pre>
+print(f&quot;latency median {np.median(lat):.0f} ms, p95 {np.percentile(lat, 95):.0f} ms&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Камеру спрямувати так, щоб вікно займало майже весь кадр; у результат входить і затримка самого монітора (5–20 мс) — для порівняння варіантів (USB проти CSI, MJPEG проти YUYV, BUFFERSIZE 1 проти 4) це не заважає.</p>
 <h4 id="shag-5-potok-v-qgc" class="md-subheading">Крок 5. Потік у QGC</h4>
 <p>GStreamer UDP H.264 на QGC; затримка glass-to-glass до екрана GCS; бітрейт проти якості/затримки (2 Мбіт vs 8 Мбіт).</p>

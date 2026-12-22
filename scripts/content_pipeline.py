@@ -373,6 +373,33 @@ def split_fw_blocks(block: str) -> list[tuple[str | None, str]]:
     return [(fw, "\n".join(lines)) for fw, lines in parts if "\n".join(lines).strip()]
 
 
+
+# Code blocks (Alex, 22 Dec): a header line says what the block is (the file named in its first comment line, or the
+# language) and how long it is, and a long block starts folded under it; every block has a button that copies it whole
+# (assets/app.js initCodeCopy). The words a lesson says about a block are content and belong to the lesson.
+CODE_LANGS = {"python": "Python", "bash": "Bash", "sh": "Bash", "lua": "Lua", "ini": "INI", "c": "C", "cpp": "C++",
+              "yaml": "YAML", "xml": "XML", "json": "JSON"}
+CODE_FOLD_LINES = 8
+_CODE_FILE = re.compile(r"^\s*(?:#|//|--|;)\s*([\w.-]+\.[A-Za-z]{1,5})\b")
+
+
+def code_block(code: str, info: str = "") -> str:
+    import i18n   # the header words are interface strings (i18n/<lang>/ui.json)
+    lines = code.count("\n") + 1
+    f = _CODE_FILE.match(code)
+    lang = CODE_LANGS.get(info.split()[0].lower() if info else "", "")
+    name = " · ".join(x for x in ((f.group(1) if f else ""), lang) if x) or i18n._("Код")
+    fold = lines >= CODE_FOLD_LINES
+    caption = " · ".join(html.escape(x) for x in (name, i18n._("строк: {n}", n=lines), i18n._("разверни, чтобы прочитать, или скопируй")))
+    copy = html.escape(i18n._("Скопировать код"))
+    pre = '<pre class="cli-block"><code>' + html.escape(code) + "</code></pre>"
+    body = f'<details class="code-block__fold"><summary class="code-block__head">{caption}</summary>{pre}</details>' if fold else pre
+    return ('<div class="code-block">' + body +
+            f'<button type="button" class="code-block__copy" data-code-copy aria-label="{copy}" title="{copy}">'
+            '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/>'
+            '<path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>')
+
+
 def block_to_paragraphs(block: str) -> str:
     block = block.strip()
     if not block:
@@ -449,17 +476,15 @@ def block_to_paragraphs(block: str) -> str:
 
     # Поддержка fenced code blocks: ```lang ... ```
     # Если блоков нет, рендерим как раньше.
-    fence_re = re.compile(r"```[^\r\n]*\r?\n(.*?)\r?\n```", re.DOTALL)
+    fence_re = re.compile(r"```([^\r\n]*)\r?\n(.*?)\r?\n```", re.DOTALL)
     pos = 0
     for m in fence_re.finditer(block):
         before = block[pos : m.start()]
         if before.strip():
             render_text_chunk(before)
-        code = m.group(1).rstrip("\n")
+        code = m.group(2).rstrip("\n")
         if code.strip():
-            chunks.append(
-                '<pre class="cli-block"><code>' + html.escape(code) + "</code></pre>"
-            )
+            chunks.append(code_block(code, m.group(1).strip()))
         pos = m.end()
     tail = block[pos:]
     if tail.strip():

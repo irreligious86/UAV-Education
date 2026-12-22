@@ -127,17 +127,17 @@
 <h4 id="shag-1-missiya-v-konfiguratore" class="md-subheading">Шаг 1. Миссия в конфигураторе</h4>
 <ol><li>Вкладка Mission Control: поставить 3–4 точки, высота 30 м относительно дома.</li><li>Последняя — RTH с посадкой (или без для крыла).</li><li>Сохранить в FC (Save mission to FC) и в файл.</li></ol>
 <h4 id="shag-2-ta-zhe-missiya-v-cli" class="md-subheading">Шаг 2. Та же миссия в CLI</h4>
-<pre class="cli-block"><code>wp reset
+<div class="code-block"><pre class="cli-block"><code>wp reset
 wp 0 1 505000000 304000000 3000 0 0 0 0
 wp 1 1 505005000 304005000 3000 0 0 0 0
 wp 2 3 505010000 304000000 3000 20 0 0 0
 wp 3 4 0 0 0 1 0 0 165
 wp save
-wp</code></pre>
+wp</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Точка 2 — POSHOLD_TIME 20 с, точка 3 — RTH с посадкой, последний флаг 165.</p>
 <h4 id="shag-2b-generator-cli-iz-spiska-koordinat" class="md-subheading">Шаг 2б. Генератор CLI из списка координат</h4>
 <p>Руками переводить градусы в «× 10⁷» и сантиметры — верный способ ошибиться на порядок. Скрипт:</p>
-<pre class="cli-block"><code>def wp_cli(points, alt_m=30, rth_land=True):
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 11 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>def wp_cli(points, alt_m=30, rth_land=True):
     # points: [(lat, lon), ...] in degrees -&gt; INAV CLI lines; altitude relative to home
     lines = [&quot;wp reset&quot;]
     for i, (lat, lon) in enumerate(points):
@@ -147,7 +147,7 @@ wp</code></pre>
     lines += [&quot;wp save&quot;, &quot;wp&quot;]
     return &quot;\n&quot;.join(lines)
 
-print(wp_cli([(50.4500000, 30.5200000), (50.4505000, 30.5205000), (50.4510000, 30.5200000)]))</code></pre>
+print(wp_cli([(50.4500000, 30.5200000), (50.4505000, 30.5205000), (50.4510000, 30.5200000)]))</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Вывод вставить в CLI, затем сравнить с тем, что показывает вкладка Mission Control. Расхождение в координатах на 7-м знаке — норма округления; на 1–2-м — ошибка в порядке lat/lon.</p>
 <h4 id="shag-3-polet" class="md-subheading">Шаг 3. Полёт</h4>
 <ol><li>3D-фикс, дом записан, миссия загружена (<code>wp</code> показывает список).</li><li>Только после проверенных RTH и failsafe (<a class="lesson-ref" href="inav-gps.html" data-lesson-ref="inav-gps"><code>inav-gps</code></a>, <a class="lesson-ref" href="inav-setup-scratch.html" data-lesson-ref="inav-setup-scratch"><code>inav-setup-scratch</code></a>), с <code>nav_rth_altitude</code> выше всех препятствий на маршруте, записанным <code>failsafe_mission_delay</code>, всем маршрутом в прямой видимости и никого ближе 15 м от любого отрезка: арм, ANGLE, взлёт вручную на безопасную высоту.</li><li>Включить NAV WP тумблером. Следить за прохождением точек в OSD.</li><li>В любой момент — выключить NAV WP и забрать управление.</li></ol>

@@ -117,7 +117,7 @@
 <p>Скрипт: цель движется по кругу R = 10 м, 0.5 м/с; «камера» вниз с FOV 90°: ошибка в кадре = (цель − позиция аппарата)/(h·tan45°), ограничена [−1, 1]; детекция «теряется» с вероятностью 5% на кадр + «слепое» окно 3 с раз в минуту. 20 Гц.</p>
 <h4 id="shag-2-predel-usileniya-raschet-i-simulyatsiya" class="md-subheading">Шаг 2. Предел усиления: расчёт и симуляция</h4>
 <p>Прежде чем лететь — посчитать. «Лететь» в этом модуле означает SITL: на железе контур слежения здесь не летают. Реальный полёт — по аппаратным заходам из <a class="lesson-ref" href="per-vision-pipeline.html" data-lesson-ref="per-vision-pipeline"><code>per-vision-pipeline</code></a> (стол со снятыми пропами, затем привязь или висение на 3 м, пилот армит вручную и держит тумблер Loiter). Одномерная модель контура: ошибка из кадра с задержкой T_d → команда скорости K_p·e → автопилот отрабатывает скорость с постоянной времени τ и лимитами:</p>
-<pre class="cli-block"><code>import math
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 38 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>import math
 
 def run(kp, delay, tau_v=0.4, v_max=3.0, a_max=3.0, dt=0.01, T=30.0):
     &quot;&quot;&quot;1-D loop: delayed image error -&gt; velocity command -&gt; autopilot velocity lag tau_v.
@@ -154,7 +154,7 @@ for d in (0.1, 0.3):
     print(f&quot;T_d = {d * 1000:.0f} мс: без динамики {math.pi / (2 * d):4.1f}, &quot;
           f&quot;с τ = 0.4 с {analytic_kp(d):4.1f}, с лимитами v и a {critical_kp(d):4.1f}  (1/с)&quot;)
 # T_d = 100 мс: без динамики 15.7, с τ = 0.4 с 10.4, с лимитами v и a  7.8  (1/с)
-# T_d = 300 мс: без динамики  5.2, с τ = 0.4 с  3.7, с лимитами v и a  2.8  (1/с)</code></pre>
+# T_d = 300 мс: без динамики  5.2, с τ = 0.4 с  3.7, с лимитами v и a  2.8  (1/с)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Поменять τ (0.2 и 0.8 с — так отличаются лёгкий и тяжёлый аппарат) и <code>a_max</code>, записать, как сдвигается предел. Выбрать K_p для своей задержки с запасом в 3–5 раз.</p>
 <h4 id="shag-3-kontur-v-sitl" class="md-subheading">Шаг 3. Контур в SITL</h4>
 <p>P-регулятор скорости в GUIDED (<code>BODY_OFFSET_NED</code>) или Offboard из <code>examples/ros2-skeleton</code>: выбранный K_p, v_max = 2, a_max = 2. Записать ошибку во времени; добавить искусственную задержку 100 и 300 мс и поднимать K_p до раскачки — сравнить найденный предел с симуляцией шага 2.</p>

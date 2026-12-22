@@ -175,7 +175,7 @@
 <p>Лабораторная расчётная: ни полётник, ни симулятор не нужны. Все выдержки параметров и таблицы показаний — учебный пример, собран вручную; это не выгрузки с аппарата. Ответы полностью определены формулами теории.</p>
 <h4 id="shag-1-pomekha-ot-toka-i-proverka-kalibrovki" class="md-subheading">Шаг 1. Помеха от тока и проверка калибровки</h4>
 <p>Квадрокоптер 5″, компас в модуле GPS над батареей, внешний, в слоте 1. После калибровки вращением:</p>
-<pre class="cli-block"><code># учебный пример, собран вручную
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 11 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code># учебный пример, собран вручную
 COMPASS_OFS_X,112
 COMPASS_OFS_Y,-48
 COMPASS_OFS_Z,205
@@ -185,7 +185,7 @@ COMPASS_DIA_Z,1
 COMPASS_SCALE,1.0
 COMPASS_CAL_FIT,16
 COMPASS_OFFS_MAX,1800
-COMPASS_MOTCT,0</code></pre>
+COMPASS_MOTCT,0</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Отчёт калибровки: fitness первого компаса 14.2, второго (внутреннего) 27.5. Аппарат закреплён, показания <code>MAG</code> первого компаса при разном токе:</p>
 <div class="table-wrap md-table-wrap" tabindex="0"><table class="md-table"><thead><tr><th>Ток, А</th><th>MagX</th><th>MagY</th><th>MagZ</th></tr></thead><tbody><tr><td data-label="Ток, А">0</td><td data-label="MagX">210</td><td data-label="MagY">−35</td><td data-label="MagZ">420</td></tr><tr><td data-label="Ток, А">10</td><td data-label="MagX">228</td><td data-label="MagY">−41</td><td data-label="MagZ">451</td></tr><tr><td data-label="Ток, А">20</td><td data-label="MagX">246</td><td data-label="MagY">−47</td><td data-label="MagZ">482</td></tr><tr><td data-label="Ток, А">30</td><td data-label="MagX">264</td><td data-label="MagY">−53</td><td data-label="MagZ">513</td></tr><tr><td data-label="Ток, А">40</td><td data-label="MagX">282</td><td data-label="MagY">−59</td><td data-label="MagZ">544</td></tr></tbody></table></div>
 <p>Найди: (а) прошла ли калибровка обоих компасов по fitness; (б) вектор <code>COMPASS_MOT_X/Y/Z</code> и значение <code>COMPASS_MOTCT</code>; (в) исправленное поле при 30 А после записи; (г) процент помехи, если 40 А получены на полном газе, и вывод; (д) пройдёт ли арм по длине смещений и по длине поля; (е) что будет с вектором смещений (640, −1310, 1150).</p>
@@ -200,7 +200,7 @@ COMPASS_MOTCT,0</code></pre>
 <h4 id="shag-4-vybor-sposoba-i-tri-oshibki" class="md-subheading">Шаг 4. Выбор способа и три ошибки</h4>
 <p>(а) Назови способ калибровки компаса и раскладку мониторов для трёх аппаратов: A — квадрокоптер 5″, компас в модуле GPS в 3 см над батареей, одна батарея, датчик тока на плате; B — октокоптер 25 кг, компас на мачте 15 см, две батареи с датчиками и батарея авионики; C — VTOL-крыло, которое поднимают вдвоём, компас в законцовке, силовая 6S и авионика 3S, трубка MS4525.</p>
 <p>(б) Найди ошибки в выдержке аппарата B:</p>
-<pre class="cli-block"><code># учебный пример, собран вручную
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 22 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code># учебный пример, собран вручную
 COMPASS_USE,1
 COMPASS_USE2,0
 COMPASS_EXTERNAL,1
@@ -221,7 +221,7 @@ BATT3_MONITOR,4
 BATT4_MONITOR,10
 BATT4_SUM_MASK,0
 BATT4_CAPACITY,20000
-BATT4_LOW_MAH,5000</code></pre>
+BATT4_LOW_MAH,5000</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Результат. (а) A — вращением, затем CompassMot или MagFit с током; <code>BATT_MONITOR = 4</code>. B — Large Vehicle MagCal с вручную заданным <code>COMPASS_ORIENT</code>, после первого полёта MagFit; <code>BATT</code> — сумма с маской 6, <code>BATT2</code>, <code>BATT3</code> — датчики, <code>BATT4</code> — авионика, тип 3. C — Large Vehicle MagCal (или вращение вдвоём), MagFit на участке висения; <code>BATT</code> — силовая, тип 4, <code>BATT2</code> — авионика, тип 3; ноль трубки под колпачком, проверка утечки.</p>
 <p>(б) Ошибок ровно три. (1) <code>COMPASS_MOTCT = 2</code> при <code>BATT_MONITOR = 3</code>: у первого монитора нет тока, компенсация равна нулю. (2) <code>BATT4_SUM_MASK = 0</code> у монитора 4: «все с номером больше моего» — таких нет, сумма неисправна, <code>PreArm: Battery 4 unhealthy</code>; нужно сделать сумму первым монитором с маской 6 (или здесь — маску 6 на мониторе 4, но тогда остаётся ошибка 1). (3) <code>BATT2_CRT_VOLT = 22.2</code> выше <code>BATT2_LOW_VOLT = 21.6</code>: <code>PreArm: Battery 2 voltage failsafe critical &gt;= low</code>. Остальное верно: <code>COMPASS_USE2 = 0</code> отключает внутренний компас, <code>COMPASS_LEARN = 0</code>, таймер 10 с.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Переход на реальное железо</h4>

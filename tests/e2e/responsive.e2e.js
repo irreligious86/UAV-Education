@@ -125,6 +125,28 @@ const NO_THEMES = new Set(["curriculum/curriculum.html"]);
       console.log(`ok ${++n} - lesson contents rail beside the text at ${width}px, theme ${theme}`);
     }
   }
+  // code blocks (Alex, 22 Dec): a long one starts folded under its caption, the copy button copies it whole
+  {
+    const ctx = await browser.newContext({ locale: "ru-RU", viewport: { width: 1280, height: 900 } });
+    await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
+    await ctx.addInitScript(FAKE);
+    const page = await ctx.newPage();
+    await page.goto(`${BASE}/m/ctl-allocation.html`, { waitUntil: "networkidle" });
+    const where = "m/ctl-allocation.html code blocks";
+    const r = await page.evaluate(() => {
+      const f = document.querySelector(".code-block__fold");
+      return { folded: f && !f.open, head: f && f.querySelector(".code-block__head").textContent, code: f && f.querySelector("pre code").textContent };
+    });
+    if (!r.folded) problems.push(`${where}: a long block is not folded by default`);
+    if (!/alloc\.py · Python · строк: \d+/.test(r.head || "")) problems.push(`${where}: caption "${r.head}"`);
+    await page.click(".code-block__fold + .code-block__copy");
+    const clip = await page.evaluate(() => navigator.clipboard.readText());
+    if (clip !== r.code) problems.push(`${where}: the copy button copied ${clip.length} of ${(r.code || "").length} characters`);
+    await page.click(".code-block__fold > summary");
+    if (!(await page.isVisible(".code-block__fold pre"))) problems.push(`${where}: the block does not unfold`);
+    await ctx.close();
+    console.log(`ok ${++n} - a long code block starts folded under its caption and copies whole`);
+  }
   // on a phone the button is small and sits above the tab bar and the soft lesson bar (Alex, 22 Dec)
   for (const theme of ["dark", "soft-dark"]) {
     const ctx = await browser.newContext({ locale: "ru-RU", viewport: { width: 360, height: 780 } });

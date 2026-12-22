@@ -123,52 +123,52 @@
 <h4 id="shag-1-proshivka-sborka-sitl-shag-1-iz-17" class="md-subheading">Step 1. Firmware → SITL build (step 1 of 17)</h4>
 <p>Instead of flashing, a SITL build. I built v1.15.4 in a container (2 cores, 7 GB): <code>make px4_sitl_default</code> is 1024 targets. I installed the Python dependencies in a venv from <code>Tools/setup/requirements.txt</code>, not with the <code>ubuntu.sh</code> script. There is no Gazebo in the container, so the main path here is SIH: the physics is computed inside PX4 itself. With Gazebo the command is the same as in px4-intro: <code>make px4_sitl gz_x500</code>.</p>
 <p>The output was captured on v1.15.4; in 1.17 and 1.18 the <code>sihsim_quadx</code> and <code>gz_x500</code> targets have the same names; for the target release clone <code>--branch v1.18.0</code> (SITL v1.18.0 with <code>sihsim_quadx</code> was built and run while preparing the move to 1.18; the output below was not recaptured; 1.18 prints the same 250 Hz line plus <code>Simulation with 1.0x speedup. Loop with (4000 us wall time interval)</code>).</p>
-<pre class="cli-block"><code>git clone --branch v1.15.4 --recursive https://github.com/PX4/PX4-Autopilot.git
+<div class="code-block"><pre class="cli-block"><code>git clone --branch v1.15.4 --recursive https://github.com/PX4/PX4-Autopilot.git
 cd PX4-Autopilot &amp;&amp; bash ./Tools/setup/ubuntu.sh --no-nuttx
-HEADLESS=1 make px4_sitl sihsim_quadx</code></pre>
-<pre class="cli-block"><code>INFO  [init] found model autostart file as SYS_AUTOSTART=10040
+HEADLESS=1 make px4_sitl sihsim_quadx</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><pre class="cli-block"><code>INFO  [init] found model autostart file as SYS_AUTOSTART=10040
 INFO  [simulator_sih] Simulation loop with 250 Hz (4000 us sim time interval)
 INFO  [logger] Opened full log file: ./log/2026-11-10/20_22_32.ulg
-pxh&gt; INFO  [commander] Ready for takeoff!</code></pre>
+pxh&gt; INFO  [commander] Ready for takeoff!</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>QGC connects by itself over UDP 14550. All the commands below are typed in <code>pxh&gt;</code> or in QGC → Analyze Tools → MAVLink Console.</p>
 <h4 id="shag-2-airframe-i-geometriya-2" class="md-subheading">Step 2. Airframe and geometry (2)</h4>
 <p>The airframe is set by <code>SYS_AUTOSTART</code>: 10040 is SIH Quad X, 4001 is gz_x500, and on hardware 4001 is Generic Quadcopter. Changing the airframe overwrites the parameters. Check the geometry:</p>
-<pre class="cli-block"><code>pxh&gt; param show CA_ROTOR0_KM
-x   CA_ROTOR0_KM [132,252] : 0.0500</code></pre>
+<div class="code-block"><pre class="cli-block"><code>pxh&gt; param show CA_ROTOR0_KM
+x   CA_ROTOR0_KM [132,252] : 0.0500</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <div class="table-wrap md-table-wrap" tabindex="0"><table class="md-table"><thead><tr><th>Motor</th><th><code>PX</code></th><th><code>PY</code></th><th><code>KM</code></th><th>Where and which way</th></tr></thead><tbody><tr><td data-label="Motor">1</td><td data-label="PX">1</td><td data-label="PY">1</td><td data-label="KM">0.05</td><td data-label="Where and which way">front right, CCW</td></tr><tr><td data-label="Motor">2</td><td data-label="PX">−1</td><td data-label="PY">−1</td><td data-label="KM">0.05</td><td data-label="Where and which way">rear left, CCW</td></tr><tr><td data-label="Motor">3</td><td data-label="PX">1</td><td data-label="PY">−1</td><td data-label="KM">−0.05</td><td data-label="Where and which way">front left, CW</td></tr><tr><td data-label="Motor">4</td><td data-label="PX">−1</td><td data-label="PY">1</td><td data-label="KM">−0.05</td><td data-label="Where and which way">rear right, CW</td></tr></tbody></table></div>
 <p>This is PX4 numbering, not Betaflight: there motor 1 is rear right. <code>PWM_MAIN_FUNC1…4</code> = 101…104.</p>
 <h4 id="shag-3-porty-priemnik-radio-protokol-36-chego-sitl-ne-umeet" class="md-subheading">Step 3. Ports, receiver, radio, protocol (3–6): what SITL cannot do</h4>
 <p>SITL has no UART: MAVLink goes over UDP, and the RC input is the QGC joystick (<code>COM_RC_IN_MODE</code> = 1). SITL does not cover steps 3–6, 8–10 and 13. They are below, in &quot;Moving to real hardware&quot;.</p>
 <h4 id="shag-4-test-motorov-7" class="md-subheading">Step 4. Motor test (7)</h4>
-<pre class="cli-block"><code>pxh&gt; actuator_test set -m 3 -v 0.15 -t 3
+<div class="code-block"><pre class="cli-block"><code>pxh&gt; actuator_test set -m 3 -v 0.15 -t 3
 pxh&gt; listener actuator_outputs -n 1
-    output: [900.00000, 900.00000, 1150.00000, 900.00000, ...]</code></pre>
+    output: [900.00000, 900.00000, 1150.00000, 900.00000, ...]</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Only output 3 spins: 900 µs is disarmed, 1000 + 0.15 × 1000 = 1150 µs. In QGC this is Actuators → Enable sliders. Write down the table &quot;slider → which motor → which way it spins&quot;. SITL checks only the number; the direction is checked on the bench.</p>
 <h4 id="shag-5-rezhimy-i-arm-11-shagi-810-tolko-zhelezo" class="md-subheading">Step 5. Modes and arming (11; steps 8–10 are hardware only)</h4>
-<pre class="cli-block"><code>pxh&gt; commander check
-INFO  [commander] Preflight check: OK</code></pre>
+<div class="code-block"><pre class="cli-block"><code>pxh&gt; commander check
+INFO  [commander] Preflight check: OK</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>In QGC → Flight Modes: the <code>RC_MAP_FLTMODE</code> channel, the <code>COM_FLTMODE1…6</code> slots (0 Manual, 1 Altitude, 2 Position, 4 Hold, 5 Return, 8 Stabilized; 1.17 added 16, Altitude Cruise). The arm switch is <code>RC_MAP_ARM_SW</code>, <code>COM_ARM_SWISBTN</code> = 0 (switch) or 1 (button). Kill is <code>RC_MAP_KILL_SW</code>. Without a takeoff PX4 disarms by itself after <code>COM_DISARM_PRFLT</code> = 10 s.</p>
 <h4 id="shag-6-failsafe-s-inektsiey-otkazov-12-14" class="md-subheading">Step 6. Failsafe with failure injection (12, 14)</h4>
 <p>Injection works with <code>SYS_FAILURE_EN</code> = 1 (the default in SITL). <code>failure rc_signal off</code> is not implemented in SIH. The output of this step was captured on v1.15.4; in 1.17 there is no <code>rc_signal</code> handler either (the battery is handled by <code>battery_simulator</code>, the motors by <code>FailureInjector</code>), and in 1.18 the new <code>failure_injection_manager</code> rejects it explicitly (the console prints <code>ERROR [failure] Result: 3</code>, UNSUPPORTED; supported are the sensors, GPS, airspeed, motors, battery):</p>
-<pre class="cli-block"><code>pxh&gt; failure rc_signal off
-ERROR [failure] Timeout waiting for ack</code></pre>
+<div class="code-block"><pre class="cli-block"><code>pxh&gt; failure rc_signal off
+ERROR [failure] Timeout waiting for ack</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>So I did the RC loss honestly: a pymavlink script (<code>udpin:0.0.0.0:14550</code>) sends <code>MANUAL_CONTROL</code> at 20 Hz like a joystick, takeoff, Position, and after 25 s the sending stops. The real log:</p>
-<pre class="cli-block"><code>[  38.0 s] &gt;&gt;&gt; joystick (manual control) stopped
+<div class="code-block"><pre class="cli-block"><code>[  38.0 s] &gt;&gt;&gt; joystick (manual control) stopped
 [  39.4 s] mode=HOLD armed=True
 [  44.5 s] mode=RTL armed=True
 [  54.6 s] mode=POSCTL armed=False
 WARN  [failsafe] Failsafe activated: entering Hold for 5 seconds
 INFO  [navigator] RTL: start return at 35 m (3 m above destination)
-INFO  [commander] Disarmed by landing</code></pre>
+INFO  [commander] Disarmed by landing</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The chain: 0.5 s of <code>COM_RC_LOSS_T</code> (plus the detector delay) → Hold for <code>COM_FAIL_ACT_T</code> = 5 s → <code>NAV_RCL_ACT</code> = 2 (Return) → landing → disarm on landing (<code>COM_DISARM_LAND</code> = 2 s). The vehicle was 3 m from home, so RTL did not climb to <code>RTL_RETURN_ALT</code>. In 1.18 the multirotor <code>NAV_ACC_RAD</code> = 10 m (2 m in 1.15–1.17), and closer than 10 m to home the return altitude is computed as 2·d (<a class="lesson-ref" href="px4-safety-return.html" data-lesson-ref="px4-safety-return"><code>px4-safety-return</code></a>): the number in the <code>RTL: start return</code> line will be different.</p>
 <p>Battery: <code>failure battery off</code> substitutes a voltage of 3.6 V/cell (14.4 V). With the 1.15 defaults (<code>BAT_CRIT_THR</code> 0.07), in a hover only LOW arrives: the <code>BAT1_V_LOAD_DROP</code> load compensation adds 0.49 × 0.1 = 0.049 V, and the remaining charge is (3.649 − 3.6)/0.45 = 0.109. 1.17 and 1.18 have no such parameter (the correction is <code>R · I</code> from the current), and SITL sets <code>COM_LOW_BAT_ACT</code> = 3 by itself, so the levels and times on 1.17 and 1.18 will differ; the log below was captured on v1.15.4. In 1.18 value 3 also enables the return on remaining flight time, but in SITL <code>BAT1_CAPACITY</code> = −1 (checked with <code>param show</code> on v1.18.0), there is no time estimate, and it does not trigger. For the test I set <code>COM_LOW_BAT_ACT 3</code>, <code>BAT_CRIT_THR 0.12</code>, <code>BAT_LOW_THR 0.20</code>:</p>
-<pre class="cli-block"><code>[  38.0 s] failure cmd output: WARN  [failure] inject failure unit: battery (100), type: off (1), instance: 0
+<div class="code-block"><pre class="cli-block"><code>[  38.0 s] failure cmd output: WARN  [failure] inject failure unit: battery (100), type: off (1), instance: 0
 [  40.1 s] vehicle_status: nav_state=POSCTL armed; battery 14.40000 V warning=1
 [  42.2 s] vehicle_status: nav_state=AUTO_LOITER(Hold) armed; battery 14.40000 V warning=2
 [  47.2 s] vehicle_status: nav_state=AUTO_RTL armed; battery 14.40000 V warning=2
 [  59.4 s] vehicle_status: nav_state=AUTO_RTL armed; battery 14.40000 V warning=3
 [  60.0 s] vehicle_status: nav_state=AUTO_LAND armed; battery 14.40000 V warning=3
-[  62.5 s] vehicle_status: nav_state=POSCTL disarmed; battery 14.40000 V warning=3</code></pre>
+[  62.5 s] vehicle_status: nav_state=POSCTL disarmed; battery 14.40000 V warning=3</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The conclusion: check the thresholds on the real voltage under load, not from a table.</p>
 <h4 id="shag-7-visenie-autotune-log-i-bekap-1517" class="md-subheading">Step 7. Hover, autotune, log and backup (15–17)</h4>
 <p>The calculation for SIH: <code>SIH_MASS</code> 1 kg, <code>SIH_T_MAX</code> 5 N per motor → T/W = 20 / 9.81 = 2.04 → hover fraction 0.4905. The estimator in the log:</p>
@@ -177,11 +177,11 @@ INFO  [commander] Disarmed by landing</code></pre>
 <div class="table-wrap md-table-wrap" tabindex="0"><table class="md-table"><thead><tr><th>Parameter</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td data-label="Parameter"><code>MC_ROLLRATE_P</code></td><td data-label="Before">0.1500</td><td data-label="After">0.1564</td></tr><tr><td data-label="Parameter"><code>MC_ROLLRATE_D</code></td><td data-label="Before">0.0030</td><td data-label="After">0.0001</td></tr><tr><td data-label="Parameter"><code>MC_PITCHRATE_P</code></td><td data-label="Before">0.1500</td><td data-label="After">0.1567</td></tr><tr><td data-label="Parameter"><code>MC_ROLL_P</code></td><td data-label="Before">6.5000</td><td data-label="After">6.1074</td></tr></tbody></table></div>
 <p>D near zero is a property of SIH: a model with no delays or noise. That does not happen on a real frame.</p>
 <p>Backup. <code>param save &lt;file&gt;</code> writes binary BSON. QGC → Parameters → Tools → Save to file saves a text <code>.params</code>. The changes relative to the airframe, in the console:</p>
-<pre class="cli-block"><code>pxh&gt; param show-for-airframe
+<div class="code-block"><pre class="cli-block"><code>pxh&gt; param show-for-airframe
 param set-default BAT_CRIT_THR 0.1200
 param set-default COM_LOW_BAT_ACT 3
 param set-default MC_ROLLRATE_P 0.1564
-# Make sure to add all params from the current airframe (ID=10040) as well</code></pre>
+# Make sure to add all params from the current airframe (ID=10040) as well</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The SITL log is in <code>build/px4_sitl_default/rootfs/log/&lt;date&gt;/</code>; from hardware, QGC → Analyze Tools → Log Download, then upload it to review.px4.io.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Moving to real hardware</h4>
 <p>Example: a 450–500 mm frame, a Pixhawk FMUv6, 4S 5000 mAh, a 1.6 kg takeoff weight, ESCs with PWM or DShot. <strong>Props stay off until item 13.</strong></p>

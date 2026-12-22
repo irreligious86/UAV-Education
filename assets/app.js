@@ -332,6 +332,29 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     });
   }
 
+  // the copy button of a code block (scripts/content_pipeline.py code_block): the whole code, folded or not
+  function initCodeCopy() {
+    function fallback(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) { /* not allowed */ }
+      ta.remove(); return ok ? Promise.resolve() : Promise.reject(new Error("copy"));
+    }
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest && e.target.closest("[data-code-copy]");
+      var code = btn && btn.parentElement.querySelector("pre code");
+      if (!code) return;
+      var text = code.textContent;
+      var done = navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(text).catch(function () { return fallback(text); }) : fallback(text);
+      var label = T("Скопировать код");
+      done.then(function () {
+        btn.classList.add("is-done"); btn.setAttribute("aria-label", T("Скопировано")); btn.title = T("Скопировано");
+        setTimeout(function () { btn.classList.remove("is-done"); btn.setAttribute("aria-label", label); btn.title = label; }, 1500);
+      }, function () { /* nothing copied: the code is still there to select by hand */ });
+    });
+  }
+
   // the folded lab (scripts/build_site.py): "2/4" in its summary once something is ticked; a link to a criterion opens it
   function labCounts() {
     document.querySelectorAll("details.lab").forEach(function (d) {
@@ -351,6 +374,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     window.addEventListener("hashchange", openLabForHash);
     initNavAutoHide();
     initToTop();
+    initCodeCopy();
     initReadyFilter();
     initSettings();
     applyPathContext();

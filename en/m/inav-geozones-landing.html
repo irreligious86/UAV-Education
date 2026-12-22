@@ -162,7 +162,7 @@
 <p>The lab needs no hardware and no simulator: all the answers are derived from the formulas and rules of the theory. The configs below are a <strong>teaching example assembled by hand</strong> from the 9.1.0 names and formats. You need a calculator and a sheet of graph paper.</p>
 <p>The arming point and the origin of the local coordinates: 50.0000000° N, 30.0000000° E (<code>500000000</code>, <code>300000000</code>). cos 50° = 0.64279, so north N = Δlat × 0.01113195 m, east E = Δlon × 0.0071555 m.</p>
 <h4 id="shag-1-dekodiruy-zony" class="md-subheading">Step 1. Decode the zones</h4>
-<pre class="cli-block"><code>feature GEOZONE
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 12 · expand to read, or copy</summary><pre class="cli-block"><code>feature GEOZONE
 geozone 0 1 1 0 12000 0 1 4
 geozone 1 0 0 0 8000 0 2 2
 geozone 2 0 0 3000 0 0 3 2
@@ -173,23 +173,23 @@ geozone vertex 0 3 500036000 299958000
 geozone vertex 1 0 500031500 300014000
 geozone vertex 1 1 12000 0
 geozone vertex 2 0 499991000 299979000
-geozone vertex 2 1 6000 0</code></pre>
+geozone vertex 2 1 6000 0</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>For each zone write down the shape, the type, the altitude range in meters, the action. Convert the vertices to local meters. Zone 0 has a slanted northern side: find its equation N(E).</p>
 <h4 id="shag-2-vosem-polozheniy" class="md-subheading">Step 2. Eight positions</h4>
 <p>The other <code>geozone_*</code> settings are at their defaults, the platform is a fixed wing. For each position determine: which zones the aircraft is in (taking altitude into account) and what INAV does.</p>
 <div class="table-wrap md-table-wrap" tabindex="0"><table class="md-table"><thead><tr><th>No.</th><th>lat</th><th>lon</th><th>altitude, m</th><th>state</th></tr></thead><tbody><tr><td data-label="No.">1</td><td data-label="lat">500000000</td><td data-label="lon">300000000</td><td data-label="altitude, m">0</td><td data-label="state">on the ground, an arming attempt</td></tr><tr><td data-label="No.">2</td><td data-label="lat">500031500</td><td data-label="lon">300021000</td><td data-label="altitude, m">50</td><td data-label="state">flying in ANGLE</td></tr><tr><td data-label="No.">3</td><td data-label="lat">500031500</td><td data-label="lon">300021000</td><td data-label="altitude, m">100</td><td data-label="state">flying in ANGLE</td></tr><tr><td data-label="No.">4</td><td data-label="lat">500046800</td><td data-label="lon">299994600</td><td data-label="altitude, m">60</td><td data-label="state">flying in ANGLE</td></tr><tr><td data-label="No.">5</td><td data-label="lat">500046800</td><td data-label="lon">300021000</td><td data-label="altitude, m">60</td><td data-label="state">flying in ANGLE</td></tr><tr><td data-label="No.">6</td><td data-label="lat">499990100</td><td data-label="lon">299981800</td><td data-label="altitude, m">0</td><td data-label="state">on the ground, an arming attempt</td></tr><tr><td data-label="No.">7</td><td data-label="lat">499990100</td><td data-label="lon">299981800</td><td data-label="altitude, m">40</td><td data-label="state">flying in ACRO</td></tr><tr><td data-label="No.">8</td><td data-label="lat">500000000</td><td data-label="lon">300000000</td><td data-label="altitude, m">135</td><td data-label="state">flying in ANGLE after a climb in ACRO</td></tr></tbody></table></div>
 <p>In addition: (a) what changes in position 1 if the line <code>geozone vertex 0 3 …</code> disappears from the config? (b) what changes in position 8 if ANGLE is enabled not at 135 but at 125 m?</p>
 <h4 id="shag-3-vyberi-safehome" class="md-subheading">Step 3. Select the safehome</h4>
-<pre class="cli-block"><code>safehome 0 1 500013000 300021000
+<div class="code-block"><pre class="cli-block"><code>safehome 0 1 500013000 300021000
 safehome 1 1 499988000 300016000
 safehome 2 0 500004500 300007000
-safehome 3 1 500012600 299986000</code></pre>
+safehome 3 1 500012600 299986000</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Arming at the origin, <code>safehome_max_distance = 20000</code>. Calculate the distances and name the selected index. Where does the aircraft go with <code>safehome_usage_mode = RTH_FS</code> and RTH from the switch? What happens with <code>safehome_max_distance = 15000</code>?</p>
 <h4 id="shag-4-postroy-zakhod" class="md-subheading">Step 4. Build the approach</h4>
 <p>Safehome 3 is selected; from here on count coordinates from it: the landing point is (0; 0), the first coordinate is north, the second is east, in meters. The config: <code>fwapproach 3 5000 0 1 270 -180 0</code>, <code>nav_fw_land_approach_length = 40000</code>, <code>nav_fw_loiter_radius = 7500</code>, the other <code>nav_fw_land_*</code> at their defaults, no rangefinder.</p>
 <ol><li>The wind blows from 120° at 5 m/s. Which landing heading does INAV choose?</li><li>Calculate h_fa, the coordinates and altitudes of <code>WP_FINAL_APPROACH</code>, <code>WP_LAND</code>, <code>WP_TURN</code>, and the length of the base leg.</li><li>Find the glide slope γ, the distance from <code>WP_FINAL_APPROACH</code> at which the target line touches the ground and at which the motor is cut. Where does the flare start?</li><li>The same wind but 1 m/s: which heading and what tailwind component?</li><li>Wind from 350°, 5 m/s: the heading and the coordinates of the three points.</li><li>The slot is replaced with <code>fwapproach 3 5000 0 1 -270 -180 0</code>, wind from 60°, 5 m/s. What happens?</li></ol>
 <h4 id="shag-5-naydi-tri-oshibki" class="md-subheading">Step 5. Find three errors</h4>
-<pre class="cli-block"><code>feature GEOZONE
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 9 · expand to read, or copy</summary><pre class="cli-block"><code>feature GEOZONE
 geozone 0 1 1 0 12000 0 1 4
 geozone vertex 0 0 499982000 299958000
 geozone vertex 0 1 499982000 300042000
@@ -197,7 +197,7 @@ geozone vertex 0 2 500054000 300042000
 safehome 3 1 500012600 299986000
 fwapproach 0 5000 0 1 270 -180 0
 set nav_rth_allow_landing = NEVER
-set safehome_usage_mode = RTH</code></pre>
+set safehome_usage_mode = RTH</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The owner expects: the zone keeps the wing inside the field, and on RTH it lands at safehome 3 with an approach heading of 270° or 180°. Name three reasons why neither will happen. (The landing prohibition <code>nav_rth_allow_landing = NEVER</code> as a fixed-wing failsafe setting is covered in <a class="lesson-ref" href="inav-setup-wing.html" data-lesson-ref="inav-setup-wing"><code>inav-setup-wing</code></a>.)</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Moving to real hardware</h4>
 <p>The order, if you have a wing. The propeller stays off until item 4.</p>

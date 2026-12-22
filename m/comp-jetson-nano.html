@@ -111,11 +111,11 @@
 <p>Devkit Nano: модуль 15 г, модуль с радиатором 61 г (ответ сотрудника NVIDIA на форуме), плата 77 г — пересчёт пользователя форума по elinux (138 − 61); итого 138 г без проводов, не из спецификации. Orin Nano devkit по Carrier Board Specification: несущая плата 100 × 79 мм, devkit в сборе 103 × 90.5 × 34.8 мм и 175 г; всё равно взвесь свой. В списке companion-плат ArduPilot есть несущие под модули Jetson: ARK Jetson PAB Carrier, Holybro Pixhawk Jetson Baseboard, Aerium Lumen. Разъём у Nano и Orin Nano одинаковый, но совместимость конкретной платы с конкретным модулем проверяй по её документации.</p>
 <h4 id="kamery-i-video" class="md-subheading">Камеры и видео</h4>
 <ul><li><strong>CSI</strong>: IMX219 (Raspberry Pi Camera v2, 8 Мп) работает на Nano из коробки; IMX477 (HQ, 12.3 Мп) — с JetPack 4.6 через Jetson-IO (<code>sudo /opt/nvidia/jetson-io/jetson-io.py</code>). На Orin Nano разъёмы 22-контактные: для 15-контактного шлейфа нужен переходной кабель.</li><li><strong>USB</strong>: <code>v4l2src</code>; MJPEG приходится декодировать, это лишние десятки миллисекунд (модуль «Камеры и видеопоток на companion»).</li><li><strong>Захват</strong>: <code>nvarguscamerasrc</code> отдаёт кадры в памяти GPU (<code>memory:NVMM</code>), без копирования в CPU.</li><li><strong>Кодирование на Nano</strong> — аппаратное, <code>nvv4l2h264enc</code> (старый <code>omxh264enc</code> из gst-omx объявлен устаревшим). Для малой задержки: постоянный битрейт, без B-кадров, частый ключевой кадр, SPS/PPS перед каждым IDR:</li></ul>
-<pre class="cli-block"><code>gst-launch-1.0 nvarguscamerasrc sensor-id=0 \
+<div class="code-block"><pre class="cli-block"><code>gst-launch-1.0 nvarguscamerasrc sensor-id=0 \
   ! &#x27;video/x-raw(memory:NVMM),width=1280,height=720,framerate=60/1,format=NV12&#x27; \
   ! nvv4l2h264enc bitrate=4000000 control-rate=1 iframeinterval=30 insert-sps-pps=true \
       maxperf-enable=true preset-level=1 \
-  ! h264parse ! rtph264pay config-interval=1 pt=96 ! udpsink host=192.168.1.10 port=5600 sync=false</code></pre>
+  ! h264parse ! rtph264pay config-interval=1 pt=96 ! udpsink host=192.168.1.10 port=5600 sync=false</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <ul><li><strong>На Orin Nano</strong> кодера нет: вместо <code>nvv4l2h264enc</code> ставят <code>nvvidconv ! &#x27;video/x-raw,format=I420&#x27; ! x264enc tune=zerolatency speed-preset=ultrafast bitrate=4000</code>. В документации NVIDIA (libx264 через libav, а не этот конвейер GStreamer: 10 Мбит/с CBR, разрешение не указано) <code>ultrafast</code> на потоке с камеры 30 к/с даёт 30.66 к/с при 38 % загрузки на ядро (все шесть ядер) — эти ядра уже не достанутся постобработке детектора.</li></ul>
 <p>Конвейеры на плате не запускались (Jetson нет): свойства кодера сверены с руководством Accelerated GStreamer, свойство <code>sensor-id</code> (оно же <code>sensor_id</code>) — по примерам JetsonHacks CSI-Camera; имя сенсора и режимы проверь по <code>gst-inspect-1.0 nvarguscamerasrc</code> и выводу камеры.</p>
 <h4 id="stek-inferensa-i-benchmarki" class="md-subheading">Стек инференса и бенчмарки</h4>
@@ -143,13 +143,13 @@
 <p>Основной путь — без Jetson: настоящие строки <code>tegrastats</code>, SITL ArduCopter 4.6.3 (<code>-I 5</code>), pymavlink 2.4.50. Всё ниже запускалось, вывод настоящий.</p>
 <h4 id="shag-1-obrazets-tegrastats" class="md-subheading">Шаг 1. Образец tegrastats</h4>
 <p><code>tegrastats_sample.txt</code>: строки 1–2 — реальные с форума NVIDIA (камера без нагрузки; TensorRT), строка 3 — <strong>синтетика</strong>: вторая строка, руками доведённая до программного троттлинга (97.5 °C, частоты срезаны). Замером она не является.</p>
-<pre class="cli-block"><code>RAM 1698/3965MB (lfb 99x4MB) CPU [16%@921,10%@921,10%@921,11%@921] EMC_FREQ 0% GR3D_FREQ 0% PLL@32.5C CPU@36C PMIC@100C GPU@33.5C AO@42.5C thermal@34.75C POM_5V_IN 2915/2915 POM_5V_GPU 40/40 POM_5V_CPU 319/319
+<div class="code-block"><pre class="cli-block"><code>RAM 1698/3965MB (lfb 99x4MB) CPU [16%@921,10%@921,10%@921,11%@921] EMC_FREQ 0% GR3D_FREQ 0% PLL@32.5C CPU@36C PMIC@100C GPU@33.5C AO@42.5C thermal@34.75C POM_5V_IN 2915/2915 POM_5V_GPU 40/40 POM_5V_CPU 319/319
 RAM 3100/3957MB (lfb 18x1MB) SWAP 535/4096MB (cached 22MB) IRAM 0/252kB(lfb 252kB) CPU [79%@1428,100%@1428,81%@1428,83%@1428] EMC_FREQ 22%@1600 GR3D_FREQ 99%@844 APE 25 PLL@44.5C CPU@48.5C PMIC@100C GPU@43.5C AO@51C thermal@46C POM_5V_IN 7700/4490 POM_5V_GPU 2408/523 POM_5V_CPU 1224/613
-RAM 3100/3957MB (lfb 18x1MB) SWAP 535/4096MB (cached 22MB) CPU [95%@918,100%@918,97%@918,98%@918] EMC_FREQ 22%@1600 GR3D_FREQ 99%@537 PLL@93.5C CPU@97.5C PMIC@100C GPU@98C AO@99C thermal@97.75C POM_5V_IN 5200/4900 POM_5V_GPU 1600/900 POM_5V_CPU 700/650</code></pre>
+RAM 3100/3957MB (lfb 18x1MB) SWAP 535/4096MB (cached 22MB) CPU [95%@918,100%@918,97%@918,98%@918] EMC_FREQ 22%@1600 GR3D_FREQ 99%@537 PLL@93.5C CPU@97.5C PMIC@100C GPU@98C AO@99C thermal@97.75C POM_5V_IN 5200/4900 POM_5V_GPU 1600/900 POM_5V_CPU 700/650</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Формат: <code>CPU [загрузка%@МГц]</code> по ядрам (<code>off</code> — ядро выключено), <code>GR3D_FREQ</code> — загрузка и частота GPU, <code>X@YC</code> — температуры зон, <code>POM_5V_IN a/b</code> — мгновенная и средняя мощность в мВт.</p>
 <h4 id="shag-2-parser" class="md-subheading">Шаг 2. Парсер</h4>
 <p><code>cc_health.py</code>, первая половина:</p>
-<pre class="cli-block"><code>#!/usr/bin/env python3
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 51 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>#!/usr/bin/env python3
 &quot;&quot;&quot;Companion health: tegrastats -&gt; dict -&gt; MAVLink HEARTBEAT + NAMED_VALUE_FLOAT + STATUSTEXT.
 Jetson:  cc_health.py --link /dev/ttyTHS1 --baud 921600
 No Jetson: cc_health.py --link tcp:127.0.0.1:5813 --replay tegrastats_sample.txt   (or --parse FILE)&quot;&quot;&quot;
@@ -199,15 +199,15 @@ def lines_replay(path, period, loop=True):
 
 def lines_tegrastats(period):
     p = subprocess.Popen([&quot;tegrastats&quot;, &quot;--interval&quot;, str(int(period * 1000))], stdout=subprocess.PIPE, text=True)
-    yield from (line.rstrip() for line in p.stdout)</code></pre>
+    yield from (line.rstrip() for line in p.stdout)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><code>python3 cc_health.py --parse tegrastats_sample.txt</code>:</p>
-<pre class="cli-block"><code>{&#x27;ram_pct&#x27;: 42.8, &#x27;cpu_pct&#x27;: 11.8, &#x27;cpu_mhz&#x27;: 921, &#x27;cores&#x27;: 4, &#x27;gpu_pct&#x27;: 0, &#x27;t_max&#x27;: 36.0, &#x27;p_in_w&#x27;: 2.915}
+<div class="code-block"><pre class="cli-block"><code>{&#x27;ram_pct&#x27;: 42.8, &#x27;cpu_pct&#x27;: 11.8, &#x27;cpu_mhz&#x27;: 921, &#x27;cores&#x27;: 4, &#x27;gpu_pct&#x27;: 0, &#x27;t_max&#x27;: 36.0, &#x27;p_in_w&#x27;: 2.915}
 {&#x27;ram_pct&#x27;: 78.3, &#x27;cpu_pct&#x27;: 85.8, &#x27;cpu_mhz&#x27;: 1428, &#x27;cores&#x27;: 4, &#x27;gpu_pct&#x27;: 99, &#x27;gpu_mhz&#x27;: 844, &#x27;t_max&#x27;: 48.5, &#x27;p_in_w&#x27;: 7.7}
-{&#x27;ram_pct&#x27;: 78.3, &#x27;cpu_pct&#x27;: 97.5, &#x27;cpu_mhz&#x27;: 918, &#x27;cores&#x27;: 4, &#x27;gpu_pct&#x27;: 99, &#x27;gpu_mhz&#x27;: 537, &#x27;t_max&#x27;: 98.0, &#x27;p_in_w&#x27;: 5.2}</code></pre>
+{&#x27;ram_pct&#x27;: 78.3, &#x27;cpu_pct&#x27;: 97.5, &#x27;cpu_mhz&#x27;: 918, &#x27;cores&#x27;: 4, &#x27;gpu_pct&#x27;: 99, &#x27;gpu_mhz&#x27;: 537, &#x27;t_max&#x27;: 98.0, &#x27;p_in_w&#x27;: 5.2}</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Проверь руками: 1698 / 3965 = 42.8 %; среднее (79 + 100 + 81 + 83) / 4 = 85.8 %; <code>PMIC@100C</code> отброшен — на Nano это константа, без этой строки <code>t_max</code> был бы 100 °C всегда. В первой строке у <code>GR3D_FREQ</code> нет частоты — поле <code>gpu_mhz</code> просто отсутствует, и мост его не шлёт. Признак троттлинга в третьей строке — не температура сама по себе, а 537 МГц при 99 % загрузки GPU против 844 МГц во второй. Формат Orin (зоны <code>cpu@</code>, <code>gpu@</code>, <code>tj@</code> строчными, <code>VDD_IN 5171mW/5171mW</code>) в выражениях учтён, но проверен только на строке, составленной по сообщениям форума, не на плате.</p>
 <h4 id="shag-3-most-v-mavlink-i-sitl" class="md-subheading">Шаг 3. Мост в MAVLink и SITL</h4>
 <p>Вторая половина <code>cc_health.py</code>. Мост представляется отдельным компонентом той же системы: sysid полётника, compid 191 (<code>MAV_COMP_ID_ONBOARD_COMPUTER</code>), свой <code>HEARTBEAT</code> раз в секунду. Имя в <code>NAMED_VALUE_FLOAT</code> — не длиннее 10 символов.</p>
-<pre class="cli-block"><code>def sd_notify(msg):
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 53 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>def sd_notify(msg):
     &quot;&quot;&quot;READY=1 / WATCHDOG=1 for systemd Type=notify; no-op when started by hand.&quot;&quot;&quot;
     if addr := os.environ.get(&quot;NOTIFY_SOCKET&quot;):
         with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as s:
@@ -259,9 +259,9 @@ def main():
 
 
 if __name__ == &quot;__main__&quot;:
-    main()</code></pre>
+    main()</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>SITL: SERIAL0 (TCP 5810) — «наземка», SERIAL2 (TCP 5813) — «TELEM2», куда на борту приходит UART Jetson; <code>SERIAL2_PROTOCOL</code> в SITL уже 2. Вспомогательный <code>sitl_tools.py</code>: <code>logon</code> ставит <code>LOG_DISARMED = 1</code> (лог без арминга), <code>gcs</code> считает на порту наземки сообщения от compid 191, <code>nval</code> читает DataFlash.</p>
-<pre class="cli-block"><code>&quot;&quot;&quot;SITL helpers: sitl_tools.py logon | gcs SECONDS | nval LOGFILE&quot;&quot;&quot;
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 39 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>&quot;&quot;&quot;SITL helpers: sitl_tools.py logon | gcs SECONDS | nval LOGFILE&quot;&quot;&quot;
 import sys, time
 from pymavlink import mavutil
 
@@ -299,32 +299,32 @@ else:                                           # gcs: count what arrives from t
             print(f&quot;{t}: name={msg.name} value={msg.value:.2f} time_boot_ms={msg.time_boot_ms}&quot;)
         if t == &quot;STATUSTEXT&quot;:
             print(f&quot;{t}: severity={msg.severity} text={msg.text}&quot;)
-    print(&quot;from compid 191:&quot;, seen)</code></pre>
-<pre class="cli-block"><code>mkdir sitl5 &amp;&amp; cd sitl5
+    print(&quot;from compid 191:&quot;, seen)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Bash · строк: 8 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>mkdir sitl5 &amp;&amp; cd sitl5
 /tmp/ardupilot/build/sitl/bin/arducopter -w -S -I 5 --model + --speedup 1 \
   --home -35.363261,149.165230,584,353 --defaults /tmp/ardupilot/Tools/autotest/default_params/copter.parm &amp;
 cd ../lab
 python3 sitl_tools.py logon                    # -&gt; LOG_DISARMED 1.0
 python3 sitl_tools.py gcs 10 &gt; gcs_out.txt &amp;
 python3 cc_health.py --link tcp:127.0.0.1:5813 --replay tegrastats_sample.txt --count 6
-python3 sitl_tools.py nval ../sitl5/logs/00000001.BIN      # after stopping SITL</code></pre>
+python3 sitl_tools.py nval ../sitl5/logs/00000001.BIN      # after stopping SITL</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Вывод моста:</p>
-<pre class="cli-block"><code>FC heartbeat: sysid=1 compid=1 autopilot=3
+<div class="code-block"><pre class="cli-block"><code>FC heartbeat: sysid=1 compid=1 autopilot=3
 [1] T=36.0C cpu=11.8% gpu=0%@None ram=42.8% P=2.915W
 [2] T=48.5C cpu=85.8% gpu=99%@844 ram=78.3% P=7.7W
 [3] T=98.0C cpu=97.5% gpu=99%@537 ram=78.3% P=5.2W
 [4] T=36.0C cpu=11.8% gpu=0%@None ram=42.8% P=2.915W
 [5] T=48.5C cpu=85.8% gpu=99%@844 ram=78.3% P=7.7W
-[6] T=98.0C cpu=97.5% gpu=99%@537 ram=78.3% P=5.2W</code></pre>
+[6] T=98.0C cpu=97.5% gpu=99%@537 ram=78.3% P=5.2W</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Сторона наземки (<code>gcs_out.txt</code>):</p>
-<pre class="cli-block"><code>NAMED_VALUE_FLOAT: name=CC_TEMP value=36.00 time_boot_ms=0
+<div class="code-block"><pre class="cli-block"><code>NAMED_VALUE_FLOAT: name=CC_TEMP value=36.00 time_boot_ms=0
 NAMED_VALUE_FLOAT: name=CC_CPU value=11.80 time_boot_ms=0
 NAMED_VALUE_FLOAT: name=CC_GPU value=0.00 time_boot_ms=0
 STATUSTEXT: severity=4 text=CC hot 98.0C gpu 537MHz
 STATUSTEXT: severity=4 text=CC hot 98.0C gpu 537MHz
-from compid 191: {&#x27;HEARTBEAT&#x27;: 6, &#x27;NAMED_VALUE_FLOAT&#x27;: 34, &#x27;STATUSTEXT&#x27;: 2}</code></pre>
+from compid 191: {&#x27;HEARTBEAT&#x27;: 6, &#x27;NAMED_VALUE_FLOAT&#x27;: 34, &#x27;STATUSTEXT&#x27;: 2}</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>34 = 6 циклов × 6 полей − 2 (в строках без частоты GPU поле <code>CC_GPU_MHZ</code> не отправлялось). Полётник переслал сообщения companion на SERIAL0 сам — это штатная маршрутизация ArduPilot. И главное — DataFlash (<code>sitl_tools.py nval</code>, сообщения <code>NVAL</code> и <code>MSG</code>):</p>
-<pre class="cli-block"><code>NVAL TimeUS=5229574 TimeBootMS=0 Name=CC_TEMP    Value=36.00 SSys=1 SCom=191
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 13 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>NVAL TimeUS=5229574 TimeBootMS=0 Name=CC_TEMP    Value=36.00 SSys=1 SCom=191
 NVAL TimeUS=5229574 TimeBootMS=0 Name=CC_CPU     Value=11.80 SSys=1 SCom=191
 NVAL TimeUS=5229574 TimeBootMS=0 Name=CC_GPU     Value=0.00 SSys=1 SCom=191
 NVAL TimeUS=5229574 TimeBootMS=0 Name=CC_RAM     Value=42.80 SSys=1 SCom=191
@@ -336,11 +336,11 @@ MSG  TimeUS=7234605 SRC=1/191:CC hot 98.0C gpu 537MHz
 NVAL TimeUS=9237137 TimeBootMS=4002 Name=CC_GPU_MHZ Value=844.00 SSys=1 SCom=191
 NVAL TimeUS=10236737 TimeBootMS=5002 Name=CC_GPU_MHZ Value=537.00 SSys=1 SCom=191
 MSG  TimeUS=10236737 SRC=1/191:CC hot 98.0C gpu 537MHz
-NVAL rows: 34</code></pre>
+NVAL rows: 34</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Что это даёт: температура и частота GPU companion лежат в одном логе с <code>ATT</code> и <code>CTUN</code> на общей оси <code>TimeUS</code> — после полёта видно, совпал ли срыв слежения с троттлингом. <code>TimeBootMS</code> — время скрипта, а не полётника; для привязки бери <code>TimeUS</code>. В PX4 то же сообщение попадает в uORB-топик <code>debug_key_value</code>; в ULog он пишется при включённом бите 5 (Debug) в <code>SDLOG_PROFILE</code>, а до наземки доходит при <code>MAV_1_FORWARD = 1</code> (на PX4 SITL не проверялось).</p>
 <h4 id="shag-4-yunit-so-storozhevym-taymerom" class="md-subheading">Шаг 4. Юнит со сторожевым таймером</h4>
 <p><code>/etc/systemd/system/cc-health.service</code> (синтаксис проверен <code>systemd-analyze verify</code>; на плате не запускался):</p>
-<pre class="cli-block"><code>[Unit]
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">INI · строк: 15 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>[Unit]
 Description=Companion health to MAVLink (tegrastats)
 After=mavlink-router.service
 Wants=mavlink-router.service
@@ -354,7 +354,7 @@ Restart=always
 RestartSec=2
 
 [Install]
-WantedBy=multi-user.target</code></pre>
+WantedBy=multi-user.target</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><code>READY=1</code> уходит после первого heartbeat полётника, <code>WATCHDOG=1</code> — на каждой строке <code>tegrastats</code>: зависнет <code>tegrastats</code> или порт — через 10 с systemd перезапустит сервис. Запиши в свои заметки таблицу трёх строк из шага 2 и число <code>NVAL</code> из своего лога.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Переход на реальное железо</h4>
 <p>Пропеллеры сняты до последнего пункта; полётник на столе, питание Jetson — от лабораторного блока или того BEC, что пойдёт на борт.</p>

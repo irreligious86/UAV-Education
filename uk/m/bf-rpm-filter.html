@@ -142,27 +142,27 @@
 <ul><li><strong>Мета:</strong> увімкнути bidirectional DShot і перевірити телеметрію, знайти за логом реальний діапазон частот моторів, підібрати <code>rpm_filter_min_hz</code> і розрахунком перевірити покриття гармонік</li><li><strong>Обладнання та ПЗ:</strong> апарат з ESC з bidir-прошивкою (Bluejay/AM32/BLHeli_32), CLI, Blackbox ≥ 1 кГц, Blackbox Explorer або PID Toolbox, Python, грейдер <code>check_bf_log.py</code></li><li><strong>Вихідні дані:</strong> кількість магнітів (<code>motor_poles = 14</code>); оберти зависання і мінімальні оберти зі свого логу; випадок із теорії — зависання 84–96 Гц</li><li><strong>Кроки:</strong> 1 — телеметрія на столі без пропів з АКБ; 2 — політ із логом у полі; 3–4 — <code>rpm_filter_min_hz</code> і видалення статичних режекторів; 5 — розрахунок на Python без заліза</li><li><strong>Очікуваний результат:</strong> <code>dshot_telemetry_info</code> для всіх моторів; мінімальна частота моторів у зависанні та на скиданні газу; ваги трьох гармонік для своїх обертів; лог із <code>debug_mode = DSHOT_RPM_ERRORS</code></li><li><strong>Критерії зарахування:</strong> вивід скрипта збігся; випадок теорії — 30 Гц при fade 50 або 50 Гц при fade 30; <code>Invalid</code> ≤ 1 %, канали помилок ≤ 100; піки моторів ослаблено ≥ 20 дБ; повністю — у «Самоперевірці» наприкінці</li><li><strong>Типові помилки:</strong> «min_hz 80 вистачить» — забуто fade, вага при 84 Гц лише 0.08; частота із сирого eRPM без множення на 100; <code>motor_poles</code> = 9 за кількістю зубців статора; bidir мовчки повернувся в OFF після перезавантаження</li><li><strong>Безпека:</strong> пропи зняти до під&#x27;єднання АКБ; політ із логом — відкрите місце, нікого ближче 15 м (для 7″+ — 30 м), посадка при осциляціях або гарячих моторах; розрахунок — без заліза, ризиків немає</li></ul></div>
 <h4 id="shag-1-vklyuchit-i-proverit-telemetriyu" class="md-subheading">Крок 1. Увімкнути й перевірити телеметрію</h4>
 <p>Зніми пропи, потім під&#x27;єднай АКБ (без неї вкладка Motors покаже <code>E: 100%</code>) і виконай у CLI:</p>
-<pre class="cli-block"><code>set dshot_bidir = ON
+<div class="code-block"><pre class="cli-block"><code>set dshot_bidir = ON
 set motor_poles = 14
-save</code></pre>
+save</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Після перезавантаження — обов&#x27;язково перечитай значення. Betaflight може тихо скоригувати несумісну комбінацію (наприклад, протокол DShot на конкретній платі):</p>
-<pre class="cli-block"><code>get dshot_bidir
+<div class="code-block"><pre class="cli-block"><code>get dshot_bidir
 get motor_pwm_protocol
-status</code></pre>
+status</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Команда <code>dshot_telemetry_info</code> має показати телеметрію по всіх моторах із майже нульовими помилками (<code>status</code> її не виводить).</p>
 <h4 id="shag-2-uznat-realnyy-diapazon-chastot-motorov" class="md-subheading">Крок 2. Дізнатися реальний діапазон частот моторів</h4>
 <ol><li>Увімкни Blackbox із частотою логування не нижче 1 кГц і зроби звичайний політ із зависанням (відкрите місце, нікого ближче 15 м, для 7″+ — 30 м; при осциляціях або гарячих моторах — посадка).</li><li>У Blackbox Explorer або PID Toolbox подивися поле <code>eRPM</code> (або спектр gyro) і знайди мінімальну частоту на зависанні та на скиданні газу.</li><li>Сире поле <code>eRPM[n]</code> (blackbox_decode/orangebox) зберігається в одиницях по 100 eRPM: <code>Гц = eRPM × 100 / (motor_poles / 2) / 60</code>; Blackbox Explorer сам показує rpm і Гц.</li></ol>
 <h4 id="shag-3-podognat-nizhnyuyu-granitsu" class="md-subheading">Крок 3. Підігнати нижню межу</h4>
 <p>Постав <code>rpm_filter_min_hz</code> нижче мінімальної робочої частоти мотора із запасом:</p>
-<pre class="cli-block"><code>get rpm_filter
+<div class="code-block"><pre class="cli-block"><code>get rpm_filter
 set rpm_filter_min_hz = 50
-save</code></pre>
+save</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Для 5&quot; зазвичай вистачає типового значення; для 7–10&quot; перевір явно — межа легко виявляється вищою за оберти.</p>
 <h4 id="shag-4-ubrat-kostyli" class="md-subheading">Крок 4. Прибрати милиці</h4>
 <p>Статичні notch, поставлені «за старим логом» до ввімкнення RPM-фільтра, видали: після RPM-фільтра вони часто ріжуть не те і додають затримку.</p>
 <h4 id="shag-5-proverit-pokrytie-garmonik-raschetom" class="md-subheading">Крок 5. Перевірити покриття гармонік розрахунком</h4>
 <p>Залізо не потрібне. Скрипт повторює <code>rpmFilterUpdate()</code> і перерахунок eRPM з <code>drivers/dshot.c</code> (4.5.3) і показує, які гармоніки працюють на заданих обертах:</p>
-<pre class="cli-block"><code># RPM-фільтр Betaflight 4.5.3: drivers/dshot.c (eRPM -&gt; Гц), flight/rpm_filter.c (вага notch), common/filter.c
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 22 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code># RPM-фільтр Betaflight 4.5.3: drivers/dshot.c (eRPM -&gt; Гц), flight/rpm_filter.c (вага notch), common/filter.c
 import math
 
 def motor_hz(erpm_raw, poles=14):                 # erpmToHz = 100 / 60 / (poles / 2)
@@ -183,9 +183,9 @@ for min_hz in (100, 50):
         print(f&quot;min_hz {min_hz}, {rpm} об/хв ({rpm/60:.0f} Гц): ваги 1-ї/2-ї/3-ї = {ws}&quot;)
 for w in (1.0, 0.8, 0.5):
     depth = &quot;без межі&quot; if w == 1 else f&quot;{20 * math.log10(1 - w):.1f} дБ&quot;
-    print(f&quot;rpm_filter_weights {int(w*100)}: глибина в центрі notch {depth}&quot;)</code></pre>
+    print(f&quot;rpm_filter_weights {int(w*100)}: глибина в центрі notch {depth}&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Вивід (Python 3, реальний запуск):</p>
-<pre class="cli-block"><code>eRPM raw 350, 14 магнітів -&gt; 83.3 Гц; при motor_poles 12 -&gt; 97.2 Гц
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 15 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>eRPM raw 350, 14 магнітів -&gt; 83.3 Гц; при motor_poles 12 -&gt; 97.2 Гц
 цикл 8000 Гц: maxHz 3840 Гц, notch-оновлень за цикл 2
 цикл 4000 Гц: maxHz 1920 Гц, notch-оновлень за цикл 3
 цикл 3200 Гц: maxHz 1536 Гц, notch-оновлень за цикл 4
@@ -199,7 +199,7 @@ min_hz 50, 6000 об/хв (100 Гц): ваги 1-ї/2-ї/3-ї = [1.0, 1.0, 1.0]
 min_hz 50, 9000 об/хв (150 Гц): ваги 1-ї/2-ї/3-ї = [1.0, 1.0, 1.0]
 rpm_filter_weights 100: глибина в центрі notch без межі
 rpm_filter_weights 80: глибина в центрі notch -14.0 дБ
-rpm_filter_weights 50: глибина в центрі notch -6.0 дБ</code></pre>
+rpm_filter_weights 50: глибина в центрі notch -6.0 дБ</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Підстав оберти свого зависання і мінімальні оберти з логу (крок 2), а також свій <code>dyn_idle_min_rpm</code> × 100. Знайди найменший <code>rpm_filter_min_hz</code> (крок 5 Гц), при якому 1-ша гармоніка на зависанні має вагу 1.0. Для кейсу з теорії (зависання 84–96 Гц, тобто 5040–5760 об/хв) відповідь — 30 Гц. Це нижня межа діапазону параметра: min_hz + fade = 80 Гц ≤ 84 Гц. При 50 Гц, як у кейсі, вага на 84 Гц дорівнює 0.68. Отже, у такого апарата треба або жити з частковою глибиною на нижньому краю зависання, або зменшувати <code>rpm_filter_fade_range_hz</code>: при 50/30 вага на 84 Гц уже 1.0.</p>
 <h4 id="avtoproverka-loga" class="md-subheading">Автоперевірка логу</h4>
 <p>Розшифруй лог <code>blackbox_decode</code> і прожени грейдер курсу: <code>python examples/blackbox-grader/check_bf_log.py LOG.01.csv --lab rpm --motor-range &lt;motorOutput із заголовка логу&gt;</code>. Він видає PASS/FAIL за кожною перевіркою (rpm, filters) зі значенням, порогом і поясненням; пороги — орієнтири для 5&quot;, їх можна перевизначити через <code>--set</code>, записавши причину. Потренуватися до своїх логів можна на синтетиці: <code>make_bf_fixture.py --kind noisy</code> (або <code>sluggish</code>, <code>oscillating</code>, <code>saturated</code>, <code>imbalanced</code>, <code>no_rpm</code>).</p>

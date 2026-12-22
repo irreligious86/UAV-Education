@@ -149,7 +149,7 @@
 <ul><li><strong>Цель:</strong> составить план выходов по группам таймеров и найти конфликты, собрать и расшифровать маски, посчитать импульс сервы в арифметике прошивки, найти три ошибки и пересчитать eRPM в обороты, затем проверить на железе</li><li><strong>Оборудование и ПО:</strong> расчёт без полётника и симулятора; для железа — своя плата и её <code>hwdef.dat</code>, отдельный BEC для серв и ленты, MAVFTP, программа настройки ESC</li><li><strong>Исходные данные:</strong> таблица выходов MatekH743 из <code>libraries/AP_HAL_ChibiOS/hwdef/MatekH743/hwdef.dat</code>; задача шага 1 (четыре мотора DShot600, две сервы 50 Гц, лента, реле); учебные файлы шагов 1 и 4</li><li><strong>Шаги:</strong> 1–4 — расчёт на бумаге (план и конфликты, маски, импульс сервы, три ошибки); переход на железо: 1–6 — стол без пропов</li><li><strong>Ожидаемый результат:</strong> группы и рабочий план, три конфликта с сообщениями; значения и расшифровки масок; шесть импульсов; три ошибки, обороты и частота</li><li><strong>Критерии зачёта:</strong> группы {1, 2}, {3, 4, 5, 6}, {7, 8, 9, 10}, {11, 12}, {13}; 15, 207, 768, 4288; 1646, 1347, 1347, 1900, 1380, 1669 мкс без допуска; 21000 об/мин и 350 Гц; на железе <code>RCOut:</code> совпал с планом, нет <code>Chan … failed</code> и отказов <code>PreArm</code> по выходам, каждый мотор отдаёт обороты, реле меняет уровень на паде; полностью — в «Самопроверке» в конце</li><li><strong>Типичные ошибки:</strong> 1647 и 1381 — дробь округлена, а прошивка её отбрасывает; сервы оставлены на выходах 5 и 6 — режим задаётся на таймер; 1536 — вес 2^n вместо 2^(n − 1); 10500 об/мин — деление на число полюсов, а не пар</li><li><strong>Безопасность:</strong> расчёт — рисков нет; на железе пропеллеры сняты на всю проверку; сервы и лента — от отдельного BEC, не от 5 В полётника; Motor Test на 5–10%; passthrough — в дизарме, с аккумулятором</li></ul></div>
 <p>Лабораторная расчётная: ни полётник, ни симулятор не нужны. Все файлы параметров ниже — учебный пример, собран вручную; это не выгрузка с реального аппарата. Все ответы следуют из таблиц и формул теории.</p>
 <p>Исходные данные — таблица выходов платы MatekH743 из исходников Copter-4.7.2, файл <code>libraries/AP_HAL_ChibiOS/hwdef/MatekH743/hwdef.dat</code>, строки 145–157:</p>
-<pre class="cli-block"><code>PB0  TIM8_CH2N TIM8  PWM(1)  GPIO(50)
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 13 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>PB0  TIM8_CH2N TIM8  PWM(1)  GPIO(50)
 PB1  TIM8_CH3N TIM8  PWM(2)  GPIO(51)
 PA0  TIM5_CH1  TIM5  PWM(3)  GPIO(52)
 PA1  TIM5_CH2  TIM5  PWM(4)  GPIO(53)
@@ -161,12 +161,12 @@ PD14 TIM4_CH3 TIM4 PWM(9) GPIO(58)
 PD15 TIM4_CH4 TIM4 PWM(10) GPIO(59)
 PE5  TIM15_CH1 TIM15 PWM(11) GPIO(60)
 PE6  TIM15_CH2 TIM15 PWM(12) GPIO(61)
-PA8 TIM1_CH1 TIM1 PWM(13) GPIO(62) # for WS2812 LED</code></pre>
+PA8 TIM1_CH1 TIM1 PWM(13) GPIO(62) # for WS2812 LED</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>У всех пяти таймеров этой сборки есть канал DMA, IOMCU и кнопки безопасности на плате нет.</p>
 <h4 id="shag-1-plan-vykhodov-i-tri-konflikta" class="md-subheading">Шаг 1. План выходов и три конфликта</h4>
 <p>Задача: квадрокоптер, четыре мотора с DShot600, две аналоговые сервы на 50 Гц (захват — функция 28, наклон подвеса — функция 7), лента NeoPixel (120) и одно реле.</p>
 <p>(а) Выпиши группы: какие выходы на каком таймере. (б) Моторы стоят на выходах 1–4. Какие выходы после этого нельзя отдать сервам? (в) Составь рабочий план. (г) Найди конфликты в плане ниже и для каждого назови сообщение, которым прошивка запретит арм.</p>
-<pre class="cli-block"><code># учебный пример, собран вручную (неверный план)
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 12 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code># учебный пример, собран вручную (неверный план)
 MOT_PWM_TYPE,6
 SERVO1_FUNCTION,33
 SERVO2_FUNCTION,34
@@ -177,7 +177,7 @@ SERVO7_FUNCTION,7
 SERVO8_FUNCTION,120
 SERVO9_FUNCTION,0
 RELAY1_FUNCTION,1
-RELAY1_PIN,58</code></pre>
+RELAY1_PIN,58</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Результат. (а) TIM8 — выходы 1, 2; TIM5 — 3, 4, 5, 6; TIM4 — 7, 8, 9, 10; TIM15 — 11, 12; TIM1 — 13. (б) Выходы 5 и 6: они на TIM5 вместе с моторами 3 и 4, вся группа работает в DShot. (в) Моторы 1–4; захват на 7, подвес на 8 (TIM4, 50 Гц); реле на выходе 9: <code>SERVO9_FUNCTION = -1</code>, <code>RELAY1_PIN = 58</code>; лента на 13 (TIM1, одна в группе). Сервы на 11 и 12 — тоже верный вариант. (г) Конфликтов три:</p>
 <div class="table-wrap md-table-wrap" tabindex="0"><table class="md-table"><thead><tr><th>Строка</th><th>Почему не работает</th><th>Сообщение</th></tr></thead><tbody><tr><td data-label="Строка"><code>SERVO5_FUNCTION,28</code></td><td data-label="Почему не работает">выход 5 в группе TIM5 с моторами на DShot — отключён</td><td data-label="Сообщение"><code>PreArm: SERVO5_FUNCTION=28 on disabled channel</code></td></tr><tr><td data-label="Строка"><code>SERVO8_FUNCTION,120</code></td><td data-label="Почему не работает">лента переводит TIM4 в свой режим и отключает серву на выходе 7</td><td data-label="Сообщение"><code>PreArm: SERVO7_FUNCTION=7 on disabled channel</code></td></tr><tr><td data-label="Строка"><code>RELAY1_PIN,58</code> при <code>SERVO9_FUNCTION,0</code></td><td data-label="Почему не работает">ножка 58 — это выход 9, а он не переведён в GPIO</td><td data-label="Сообщение"><code>PreArm: RELAY1_PIN=58, set SERVO9_FUNCTION=-1</code></td></tr></tbody></table></div>
 <h4 id="shag-2-bitovye-maski" class="md-subheading">Шаг 2. Битовые маски</h4>
@@ -189,7 +189,7 @@ RELAY1_PIN,58</code></pre>
 <p>Результат. Угол: 1500 · 380 / 4500 = 126.67 → 126, импульс 1520 + 126 = <strong>1646</strong>; 1500 · 520 / 4500 = 173.33 → 173, импульс 1520 − 173 = <strong>1347</strong>; разворот меняет знак, получается то же <strong>1347</strong>; 6000 обрезается до 4500 — <strong>1900</strong>. Диапазон: 33 · 850 / 100 = 280.5 → 280, импульс <strong>1380</strong>; с разворотом s = 67: 67 · 850 / 100 = 569.5 → 569, импульс <strong>1669</strong>. Сумма 1380 + 1669 = 3049, а не 3050: обе дроби отброшены.</p>
 <h4 id="shag-4-tri-oshibki-v-fayle-parametrov" class="md-subheading">Шаг 4. Три ошибки в файле параметров</h4>
 <p>Квадрокоптер на MatekH743-bdshot, моторы на выходах 1–4, ESC с BLHeli32, моторы 12N14P (14 полюсов). Моторы 2 и 4 нужно развернуть командой DShot, обороты всех четырёх нужны фильтру. Захват на выходе 7, реле на выходе 9 от тумблера канала 8. Найди строки, из-за которых аппарат не заармится или будет работать не так, как задумано.</p>
-<pre class="cli-block"><code># учебный пример, собран вручную
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 20 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code># учебный пример, собран вручную
 MOT_PWM_TYPE,6
 RC_SPEED,490
 SERVO_RATE,50
@@ -208,7 +208,7 @@ RELAY1_FUNCTION,1
 RELAY1_PIN,58
 RC8_OPTION,28
 BRD_SAFETY_DEFLT,0
-INS_HNTCH_MODE,3</code></pre>
+INS_HNTCH_MODE,3</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Результат — ошибок ровно три. (1) <code>SERVO_DSHOT_ESC = 0</code>: команды DShot не посылаются, <code>SERVO_BLH_RVMASK = 10</code> не развернёт моторы 2 и 4; нужно 1. (2) <code>SERVO_BLH_BDMASK = 3</code>: обороты придут только от моторов 1 и 2; нужно 15. (3) <code>SERVO7_MIN = 1600</code> больше <code>SERVO7_TRIM = 1500</code>: арм запрещён сообщением <code>PreArm: SERVO7_MIN is greater than SERVO7_TRIM</code>. Остальное верно: <code>RC_SPEED</code> при DShot не используется, <code>SERVO_DSHOT_RATE = 2</code> при цикле 400 Гц даёт 800 Гц, реле на ножке 58 с выходом 9 в режиме GPIO и тумблером 28 настроено правильно, <code>BRD_SAFETY_DEFLT = 0</code> для платы без кнопки — то, что нужно (<code>BRD_SAFETY_MASK</code> без кнопки ни на что не влияет).</p>
 <p>Дополнительно: ESC сообщает E = 1470 (147 000 eRPM). Обороты при 14 полюсах: 1470 · 200 / 14 = <strong>21000 об/мин</strong>, то есть 350 Гц. Если бы в <code>SERVO_BLH_POLES</code> стояло 12, прошивка насчитала бы 24500 об/мин (408 Гц) и поставила фильтр на 58 Гц выше настоящего шума.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Переход на реальное железо</h4>

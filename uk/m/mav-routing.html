@@ -107,9 +107,9 @@
 <h4 id="metriki-kanala-i-kak-ikh-merit" class="md-subheading">Метрики каналу і як їх вимірювати</h4>
 <ul><li><strong>RTT</strong> — від відправлення до відповіді: <code>TIMESYNC</code> або <code>MAV_CMD_REQUEST_MESSAGE</code>/відповідь, або heartbeat-ехо через власне повідомлення. Медіана й 95-й перцентиль, а не середнє.</li><li><strong>Втрати</strong> — за розривами seq (модуль mav-protocol) і за <code>RADIO_STATUS.rxerrors</code>.</li><li><strong>Джитер</strong> — розкид інтервалів між пакетами потоку з номінальною частотою.</li><li><strong>Пропускна здатність</strong> — сума розмірів кадрів за секунду; порівнювати з бюджетом каналу.</li></ul>
 <p>Завади можна відтворити на Linux без радіо:</p>
-<pre class="cli-block"><code>sudo tc qdisc add dev lo root netem delay 120ms 40ms distribution normal loss 5%
+<div class="code-block"><pre class="cli-block"><code>sudo tc qdisc add dev lo root netem delay 120ms 40ms distribution normal loss 5%
 # ... вимірювання ...
-sudo tc qdisc del dev lo root</code></pre>
+sudo tc qdisc del dev lo root</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="bezopasnost-kanala" class="md-subheading">Безпека каналу</h4>
 <p>Підпис MAVLink захищає від підміни команд, VPN — від прослуховування й підміни на IP-сегменті, стрибки частоти й AES у радіомодемі — на радіосегменті. Ніщо з цього не захищає від глушіння — від нього захищають failsafe-процедури й автономність (модуль nav-resilience).</p>
 <h4 id="mesto-v-sisteme" class="md-subheading">Місце в системі</h4>

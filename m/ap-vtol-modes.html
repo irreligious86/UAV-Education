@@ -147,17 +147,17 @@
 <div class="gc-callout lab-card" data-state="info"><p><strong>Паспорт лабораторной</strong></p>
 <ul><li><strong>Цель:</strong> разобрать прогоны SITL QuadPlane: прямой переход, Q-assist в CRUISE, обратный переход, этапы посадки в миссии, залипший датчик скорости и QRTL, проверить формулы и затем выполнить переход на железе</li><li><strong>Оборудование и ПО:</strong> SITL ArduPlane 4.7.2 (модель quadplane, ускорение 4×), скрипт pymavlink; для железа — QuadPlane после <a class="lesson-ref" href="ap-quadplane.html" data-lesson-ref="ap-quadplane"><code>ap-quadplane</code></a>, лог с <code>QTUN.Trn</code></li><li><strong>Исходные данные:</strong> параметры SITL по умолчанию: <code>AIRSPEED_MIN</code> 13, <code>AIRSPEED_CRUISE</code> 25, <code>Q_ASSIST_SPEED</code> 18, <code>Q_TRANSITION_MS</code> 5000, <code>Q_TRANS_DECEL</code> 2; миссия шага 4</li><li><strong>Шаги:</strong> 1–6 — SITL (прямой переход, Q-assist, обратный переход, посадка в миссии, отказ датчика скорости, RTL); переход на железо: 1–2 — земля без пропов, 3 — поле (первый переход), 4 — разбор лога</li><li><strong>Ожидаемый результат:</strong> порог, время и дистанция перехода; объяснение цикла Q-assist; набор высоты и путь торможения; расчёт airbrake; время и действие <code>Q_TRANS_FAIL</code>; дистанция QRTL</li><li><strong>Критерии зачёта:</strong> 18.3 м/с, 9.2 с, 159 ± 10 м; правило <code>Q_ASSIST_SPEED</code> &lt; <code>AIRSPEED_MIN</code>; 19.5 ± 1 м и 91 ± 5 м; 130.6 против 130 м; 8 с и QLAND; 158.8 м; на железе — <code>Trn = 2</code> не позже <code>Q_TRANS_FAIL</code>, <code>Q_TRANSITION_MS</code> ± 0.2 с, скорость не ниже <code>AIRSPEED_MIN</code>, <code>QTUN.Ast</code> = 0 в крейсере, обратный переход с запасом не меньше 20 м под потолком; полностью — в «Самопроверке» в конце</li><li><strong>Типичные ошибки:</strong> «переход длится 5 с» — забыта фаза AIRSPEED_WAIT (4.2 с); airbrake 92 м — забыта добавка 2V; «QLOITER тормозит с <code>Q_TRANS_DECEL</code>» — с тумблера торможение задают <code>Q_BACKTRANS_MS</code> и <code>Q_A_ANGLE_MAX</code></li><li><strong>Безопасность:</strong> SITL — рисков нет; на железе только после уверенного висения по <a class="lesson-ref" href="ap-quadplane.html" data-lesson-ref="ap-quadplane"><code>ap-quadplane</code></a>, пропеллеры только на полётном шаге; перед ним <code>Q_TRANS_FAIL</code> ≈ 2 × ожидаемого времени, <code>Q_TRANS_FAIL_ACT</code> 0 или 1, <code>Q_RTL_MODE</code> = 1; первый переход от 60 м, против ветра, газ &gt; 50 % в FBWA, коридор не меньше 200 м, никого ближе 30 м; нет «Transition airspeed reached» за <code>Q_TRANS_FAIL</code> или крен больше 30° — QHOVER</li></ul></div>
 <p>Все выводы ниже — реальные прогоны SITL ArduPlane 4.7.2 (<code>./waf plane</code>, <code>arduplane --model quadplane --defaults Tools/autotest/default_params/quadplane.parm</code>, ускорение 4×). Скрипт на pymavlink переключал режимы и давал RC override; время — из <code>time_boot_ms</code>, то есть время симулятора. Колонки: режим, воздушная скорость <code>asp</code>, путевая <code>gs</code>, высота <code>alt</code>, газ маршевого <code>thr</code> в %, средний ШИМ подъёмных моторов (выходы 5–8) <code>vtol_pwm</code>, тангаж. Параметры по умолчанию SITL: <code>AIRSPEED_MIN</code> 13, <code>AIRSPEED_CRUISE</code> 25, <code>Q_ASSIST_SPEED</code> 18, <code>Q_TRANSITION_MS</code> 5000, <code>Q_TRANS_DECEL</code> 2. Ключевой фрагмент сценария шагов 1–3:</p>
-<pre class="cli-block"><code>    RC[2] = 2000
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 8 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>    RC[2] = 2000
     mode(&#x27;FBWA&#x27;)
     t_start = S[&#x27;t&#x27;]; lat0, lon0 = S[&#x27;lat&#x27;], S[&#x27;lon&#x27;]
     wait_until(lambda: False, 25, sample=0.5)
     print(&#x27;         FBWA forward transition window: %.1f s&#x27; % (S[&#x27;t&#x27;] - t_start))
     RC[2] = 1000
     mode(&#x27;CRUISE&#x27;)
-    wait_until(lambda: False, 40, sample=1.0)</code></pre>
+    wait_until(lambda: False, 40, sample=1.0)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="shag-1-perekhod-vpered-v-fbwa" class="md-subheading">Шаг 1. Переход вперёд в FBWA</h4>
 <p>Висение в QLOITER на 62 м, газ стика в максимум, режим FBWA:</p>
-<pre class="cli-block"><code>  69.73  &gt;&gt;&gt;&gt; set mode FBWA
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 13 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>  69.73  &gt;&gt;&gt;&gt; set mode FBWA
   69.73  MODE FBWA
   69.73  MSG  Transition started airspeed 0.7   [asp 0.7 gs 0.0 alt 62.5]
   70.73  ---- FBWA       asp   0.6  gs   2.2  alt   62.5  thr  89  vtol_pwm   1705  pitch  -0.1
@@ -169,11 +169,11 @@
   76.73  ---- FBWA       asp  25.4  gs  26.1  alt   64.7  thr 100  vtol_pwm   1172  pitch   0.2
   78.83  ---- FBWA       asp  27.9  gs  28.5  alt   67.6  thr 100  vtol_pwm   1172  pitch   0.2
   78.93  MSG  Transition done   [asp 28.1 gs 28.6 alt 67.9]
-  79.83  ---- FBWA       asp  28.6  gs  29.2  alt   69.0  thr 100  vtol_pwm   1000  pitch  -0.6</code></pre>
+  79.83  ---- FBWA       asp  28.6  gs  29.2  alt   69.0  thr 100  vtol_pwm   1000  pitch  -0.6</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Читай так. Порог — 18.3 м/с, а не <code>AIRSPEED_MIN</code> 13: при 13…18 м/с работал Q-assist по скорости, и выйти из AIRSPEED_WAIT было нельзя. От «started» до «reached» 4.2 с; среднее ускорение от начала движения (70.23, 0.4 м/с) до 18.5 м/с за 3.6 с — около 5 м/с². Таймер — ровно 5.0 с (<code>Q_TRANSITION_MS</code>). Подъёмные моторы падают с 1705 до 1172 ещё в фазе разгона (крыло начинает нести) и в 1000 — после «done»; к порогу они уже около минимума, поэтому линейный сброс газа за таймер на ШИМ почти не виден. Интегрирование <code>gs</code> по выборкам даёт 35 м до порога и 159 м до «done». Высота за переход выросла на 5 м. Оценка снизу для планирования площадки: d ≥ V_пор² / (2·a) + V_пор · T, где V_пор = max(<code>AIRSPEED_MIN</code>, <code>Q_ASSIST_SPEED</code>), T = <code>Q_TRANSITION_MS</code>: 18² / (2 · 5) + 18 · 5 = 32.4 + 90 = 122 м. В SITL вышло 159 м, потому что на таймере аппарат продолжал разгоняться до 28 м/с, — формула даёт нижнюю границу.</p>
 <h4 id="shag-2-q-assist-v-cruise-s-gazom-v-nol" class="md-subheading">Шаг 2. Q-assist в CRUISE с газом в ноль</h4>
 <p>С 30 м/с — CRUISE, газ стика в минимум (заданная скорость = <code>AIRSPEED_MIN</code> 13):</p>
-<pre class="cli-block"><code> 111.83  ---- CRUISE     asp  18.5  gs  18.6  alt   95.1  thr  24  vtol_pwm   1000  pitch  -0.6
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 12 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code> 111.83  ---- CRUISE     asp  18.5  gs  18.6  alt   95.1  thr  24  vtol_pwm   1000  pitch  -0.6
  112.43  MSG  Transition started airspeed 17.9   [asp 18.0 gs 18.1 alt 95.1]
  112.83  ---- CRUISE     asp  17.8  gs  18.1  alt   95.1  thr  45  vtol_pwm   1166  pitch  -2.1
  113.13  MSG  Transition airspeed reached 18.0   [asp 17.9 gs 18.4 alt 94.9]
@@ -184,22 +184,22 @@
  128.23  MSG  Transition started airspeed 18.0   [asp 18.1 gs 18.0 alt 103.2]
  129.43  MSG  Transition airspeed reached 18.1   [asp 18.0 gs 18.6 alt 102.3]
  134.43  MSG  Transition done   [asp 19.2 gs 19.6 alt 104.4]
- 136.83  MSG  Transition started airspeed 17.9   [asp 18.1 gs 18.0 alt 104.0]</code></pre>
+ 136.83  MSG  Transition started airspeed 17.9   [asp 18.1 gs 18.0 alt 104.0]</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Помощь включается мгновенно при 17.9 м/с (у скоростного триггера нет задержки), подъёмные моторы разгоняют аппарат выше 18, снова 5 с таймера — и через 1.7–2.4 с всё сначала: четыре цикла за 25 с. CRUISE честно держит заданные 13 м/с, Q-assist честно не даёт опуститься ниже 18. Вывод: <code>Q_ASSIST_SPEED</code> должен быть ниже <code>AIRSPEED_MIN</code> (в SITL так задано намеренно, на своём аппарате — ошибка).</p>
 <h4 id="shag-3-obratnyy-perekhod-tumblerom-v-qloiter" class="md-subheading">Шаг 3. Обратный переход тумблером в QLOITER</h4>
 <p>С 27.7 м/с в CRUISE — QLOITER:</p>
-<pre class="cli-block"><code> 149.93  MODE QLOITER
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 8 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code> 149.93  MODE QLOITER
  150.43  ---- QLOITER    asp  27.8  gs  28.1  alt   87.8  thr   0  vtol_pwm   1160  pitch   1.7
  151.53  ---- QLOITER    asp  24.1  gs  22.3  alt   91.6  thr   0  vtol_pwm   1156  pitch  12.7
  152.43  ---- QLOITER    asp  19.3  gs  16.8  alt   96.9  thr   0  vtol_pwm   1161  pitch  21.6
  153.53  ---- QLOITER    asp  13.2  gs  10.6  alt  103.4  thr   0  vtol_pwm   1167  pitch  29.5
  154.93  ---- QLOITER    asp   6.8  gs   6.1  alt  107.3  thr   1  vtol_pwm   1175  pitch  24.5
  156.03  ---- QLOITER    asp   2.7  gs   2.0  alt  105.3  thr  66  vtol_pwm   1779  pitch  18.3
-         QLOITER: groundspeed &lt; 1 m/s after 6.3 s</code></pre>
+         QLOITER: groundspeed &lt; 1 m/s after 6.3 s</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Тангаж растёт примерно на 9° в секунду до 29.7° — это огибающая <code>Q_BACKTRANS_MS</code> 3000 мс до min(<code>Q_A_ANGLE_MAX</code> 30°, <code>PTCH_LIM_MAX_DEG</code> 30° из <code>quadplane.parm</code>); с заводским <code>PTCH_LIM_MAX_DEG</code> 20° предел первых 3 с был бы 20°. Торможение даёт крыло на большом угле атаки, поэтому подъёмные моторы почти на холостом (1160) до 6 м/с, а высота растёт с 87.8 до 107.3 м — на 19.5 м. Путь — 91 м за 6.1 с (до 2 м/с), то есть в среднем около 4.2 м/с², вдвое резче <code>Q_TRANS_DECEL</code>: тумблером ты не получаешь планового торможения миссии.</p>
 <h4 id="shag-4-missiya-etapy-posadki-i-proverka-formuly" class="md-subheading">Шаг 4. Миссия: этапы посадки и проверка формулы</h4>
 <p>Миссия <code>NAV_VTOL_TAKEOFF</code> 40 м → две точки на 60 м в 800 м от дома → <code>NAV_VTOL_LAND</code> дома:</p>
-<pre class="cli-block"><code>  44.43  MSG  Transition started airspeed 0.4   [asp 0.1 gs 0.0 alt 40.2]
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 12 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>  44.43  MSG  Transition started airspeed 0.4   [asp 0.1 gs 0.0 alt 40.2]
   48.93  MSG  Transition airspeed reached 18.3   [asp 18.0 gs 19.0 alt 42.4]
   53.93  MSG  Transition done   [asp 23.5 gs 23.9 alt 45.0]
   90.43  MSG  Mission: 4 VTOLLand   [asp 25.0 gs 25.3 alt 59.9]
@@ -210,34 +210,34 @@
  144.33  MSG  Land descend started   [asp 0.2 gs 1.1 alt 60.3]
  183.33  MSG  Land final started   [asp 0.7 gs 0.1 alt 6.0]
  201.13  MSG  Land complete   [asp 0.3 gs 0.0 alt 0.2]
- 202.03  landed 0.1 m from home</code></pre>
+ 202.03  landed 0.1 m from home</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Проверь числа сам: скорость захода 19 м/с = (25 + 13) / 2; airbrake с 19.2²/(2·2) + 2·19.2 = 130.6 м — в логе 130; POSITION1 через 1.6 с, когда воздушная скорость упала до 18.0 = max(13 − 2, 18); POSITION2 на 9.5 м и 6.5 м/с (условия &lt; 10 м и &lt; 9 м/с); от 60.3 до 6.0 м за 39 с ≈ 1.4 м/с (<code>Q_WP_SPD_DN</code> 1.5 с замедлением у границы); финал 6.0 м → касание за 11.5 с ≈ 0.5 м/с (<code>Q_LAND_FINAL_SPD</code>).</p>
 <h4 id="shag-5-datchik-skorosti-zastyl-na-3-m-s" class="md-subheading">Шаг 5. Датчик скорости застыл на 3 м/с</h4>
 <p><code>SIM_ARSPD_FAIL = 3</code> (датчик показывает 2.6 м/с), <code>Q_TRANS_FAIL = 8</code>, из QLOITER на 60 м — FBWA с полным газом:</p>
-<pre class="cli-block"><code>  64.83  MSG  Transition started airspeed 2.6   [asp 2.6 gs 0.0 alt 60.1]
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 8 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>  64.83  MSG  Transition started airspeed 2.6   [asp 2.6 gs 0.0 alt 60.1]
   68.83  ---- FBWA       asp   2.6  gs  18.1  alt   62.0  thr 100  vtol_pwm   1310  pitch  -0.7
   70.83  ---- FBWA       asp   2.6  gs  24.3  alt   62.7  thr 100  vtol_pwm   1158  pitch  -0.1
   72.83  MODE QLAND
   72.83  MSG  Transition failed, exceeded time limit   [asp 2.6 gs 27.6 alt 65.2]
   76.83  ---- QLAND      asp   2.6  gs   8.9  alt   83.6  thr   0  vtol_pwm   1166  pitch  29.6
   79.43  ---- QLAND      asp   2.6  gs   0.7  alt   81.4  thr  55  vtol_pwm   1711  pitch  14.2
- 149.33  MSG  Land complete   [asp 2.6 gs 0.0 alt 0.1]</code></pre>
+ 149.33  MSG  Land complete   [asp 2.6 gs 0.0 alt 0.1]</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Ровно через 8.0 с после «started» — QLAND. За это время аппарат пролетел 128 м и разогнался до 27.6 м/с по земле, а при торможении QLAND поднялся с 65 до 85.8 м. Без <code>Q_TRANS_FAIL</code> первая строка «failed» не появилась бы никогда. Контрольный прогон с <code>ARSPD_WIND_MAX = 10</code> и <code>Q_TRANS_FAIL = 0</code>:</p>
-<pre class="cli-block"><code>  64.73  MSG  Transition started airspeed 2.6   [asp 2.6 gs 0.0 alt 60.2]
+<div class="code-block"><pre class="cli-block"><code>  64.73  MSG  Transition started airspeed 2.6   [asp 2.6 gs 0.0 alt 60.2]
   67.83  MSG  Airspeed 1 warning 10.7m/s air to gnd speed diff   [asp 2.6 gs 14.5 alt 61.9]
   74.03  MSG  Airspeed sensor 1 failure. Disabling   [asp 2.6 gs 28.8 alt 67.1]
   94.83  ---- FBWA       asp   2.6  gs  30.7  alt  101.7  thr 100  vtol_pwm   1154  pitch  -0.0
-  ARSPD_USE now 0.0</code></pre>
+  ARSPD_USE now 0.0</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Датчик отключён, но «Transition airspeed reached» так и не пришло за 30 с: подъёмные моторы работали весь отрезок. В логе этого прогона (<code>.BIN</code>): <code>CTUN.As</code> после «Disabling» — 10.8 м/с и к 94 с 12.3 м/с, <code>DCM.VWN</code> = 18.4 м/с, <code>XKF2.VWN</code> = 0 — синтетическая скорость DCM занижена ветром, «выученным» по ложному датчику.</p>
 <h4 id="shag-6-rtl-s-q-rtl-mode-1" class="md-subheading">Шаг 6. RTL с <code>Q_RTL_MODE = 1</code></h4>
 <p>Миссия увела аппарат на 700+ м, режим RTL на 25 м/с:</p>
-<pre class="cli-block"><code>  75.23  MODE RTL
+<div class="code-block"><pre class="cli-block"><code>  75.23  MODE RTL
  103.83  MODE QRTL
  103.83  MSG  VTOL airbrake v=25.2 d=158 sd=158 h=32.0   [asp 24.9 gs 25.2 alt 32.1]
  104.83  MSG  VTOL position1 v=23.9 d=135.5 h=31.7 dc=19.1   [asp 24.3 gs 24.0 alt 31.6]
  113.43  MSG  VTOL position2 started v=6.8 d=9.9 h=34.7   [asp 7.1 gs 7.0 alt 34.7]
  149.63  MSG  Land complete   [asp 0.7 gs 0.0 alt 0.2]
- 150.03  landed 0.0 m from home</code></pre>
+ 150.03  landed 0.0 m from home</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Переключение RTL → QRTL на 158 м = 25.2² / 4 = 158.8 м (дистанция остановки больше радиуса 60 м). Сравни с шагом 4: на 25 м/с airbrake начался бы с 158.8 + 50.4 = 209 м, но QRTL входит в airbrake сразу, потому что ближе 1.5 × d_ост(<code>AIRSPEED_CRUISE</code>) = 234 м заход не строится.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Переход на реальное железо</h4>
 <p>Порядок на реальном аппарате — после bring-up и уверенного висения по <a class="lesson-ref" href="ap-quadplane.html" data-lesson-ref="ap-quadplane"><code>ap-quadplane</code></a>, пропеллеры только на шаге полёта, площадка и люди по <a class="lesson-ref" href="f-safety.html" data-lesson-ref="f-safety"><code>f-safety</code></a>:</p>

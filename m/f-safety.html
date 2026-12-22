@@ -143,7 +143,7 @@
 <ol><li>Дизарм, отключить АКБ, и только потом выключить пульт (последним, не первым!).</li><li>Температура моторов и ESC рукой; осмотр пропов и рамы.</li><li>Запись в журнал аппарата: что менял, как летел, что заметил; лог — если тестовый.</li></ol>
 <h4 id="shag-1-laboratornaya-1-vypolneno-v-sitl-chto-znachit" class="md-subheading">Шаг 1. Лабораторная 1 (выполнено в SITL): что значит «заармлен» и что делает потеря RC</h4>
 <p>Железо не нужно: ArduCopter 4.7.2 SITL и <code>pymavlink</code>. Скрипт армит аппарат на земле в STABILIZE с газом 1000 мкс и читает PWM моторов, затем «выключает приёмник» (<code>SIM_RC_FAIL = 1</code>, кадры перестают приходить) — сначала на земле, потом в GUIDED на 10 м — и печатает смену режима со временем. Запуск: <code>arducopter -S --model + -I 6 -w --defaults Tools/autotest/default_params/copter.parm --home -35.363261,149.165230,584,353</code>, в другом терминале — <code>python3 fs_bench.py tcp:127.0.0.1:5820</code> (порт 5760 + 10 × номер экземпляра).</p>
-<pre class="cli-block"><code>&quot;&quot;&quot;f-safety lab: ArduCopter 4.7.2 SITL — what &#x27;armed&#x27; means on the bench, and what an RC loss does
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 70 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>&quot;&quot;&quot;f-safety lab: ArduCopter 4.7.2 SITL — what &#x27;armed&#x27; means on the bench, and what an RC loss does
 (1) on the ground, armed;  (2) in the air at 10 m in GUIDED.  RC loss = SIM_RC_FAIL=1 (no pulses).&quot;&quot;&quot;
 import sys, time
 from pymavlink import mavutil
@@ -212,9 +212,9 @@ while time.time() &lt; end:
     else:
         md = mavutil.mode_string_v10(msg)
         if md != last: print(f&quot;    +{dt:4.2f}s mode={md}&quot;); last = md
-setp(&quot;SIM_RC_FAIL&quot;, 0); print(f&quot;{T()} RC restored (SIM_RC_FAIL=0)&quot;); drain(3, &quot;   &quot;)</code></pre>
+setp(&quot;SIM_RC_FAIL&quot;, 0); print(f&quot;{T()} RC restored (SIM_RC_FAIL=0)&quot;); drain(3, &quot;   &quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Вывод прогона в окружении автора (ArduCopter 4.7.2 SITL, pymavlink 2.4.50):</p>
-<pre class="cli-block"><code>param MOT_SPIN_ARM = 0.1
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 21 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>param MOT_SPIN_ARM = 0.1
 param MOT_SPIN_MIN = 0.15
 param FS_THR_ENABLE = 1
 param FS_THR_VALUE = 975
@@ -234,11 +234,11 @@ t=  50.8s (2) GUIDED, 10 m reached; now SIM_RC_FAIL=1
     +0.99s STATUSTEXT: Radio Failsafe
 t=  57.9s RC restored (SIM_RC_FAIL=0)
 t=  57.9s     STATUSTEXT: Radio Failsafe Cleared
-t=  58.0s     armed=True mode=RTL</code></pre>
+t=  58.0s     armed=True mode=RTL</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Что здесь видно. Через секунду после арма PWM ≈ 1020–1030 (зависит от момента замера на раскрутке; в этом прогоне 1026), через две — 1100: моторы раскрутились до <code>MOT_SPIN_ARM</code> = 0.1 при стике газа в нуле — с пропами это уже режущее вращение. Потеря RC на земле дала «Radio Failsafe - Disarming» примерно через 1 с (<code>RC_FS_TIMEOUT</code>), и до возврата связи арм запрещён («PreArm: Radio failsafe on»). В воздухе RTL включился через 0.99 с, а после возврата связи («Radio Failsafe Cleared») аппарат остался в RTL: управление возвращается только переключением режима.</p>
 <h4 id="shag-2-laboratornaya-2-vypolneno-energiya-akb-perevozka" class="md-subheading">Шаг 2. Лабораторная 2 (выполнено): энергия АКБ, перевозка, заряд, энергия пропа</h4>
 <p>Числа теории посчитаны этим скриптом (Python 3, без библиотек): Вт·ч и категория IATA, ток 1C и мощность зарядки, энергия пропа в модели стержня, допуск по температуре перед зарядом.</p>
-<pre class="cli-block"><code>import math
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 20 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>import math
 # 1) Energy of a pack and the IATA passenger category (Wh = Ah x V nominal; LiPo/Li-Ion 3.6-3.7 V per cell)
 def wh(s, mah, v_cell): return s * v_cell * mah / 1000
 def iata(e): return &quot;&lt;=100 Wh: ручная кладь, без согласования&quot; if e &lt;= 100 else (
@@ -257,8 +257,8 @@ for d_in, m_g, rpm in [(5, 4, 14000), (5, 4, 30000), (7, 9, 9000), (10, 18, 6000
     print(f&#x27;{d_in}&quot; {m_g} g @ {rpm} rpm: tip {math.pi*L*rpm/60:5.0f} m/s, E = {0.5*I*w*w:5.1f} J&#x27;)
 # 4) Temperature gate before charging (Gens Ace 10-45 C, course rule)
 for t in (5, 25, 52):
-    print(f&quot;pack {t} C:&quot;, &quot;заряжать&quot; if 10 &lt;= t &lt;= 45 else &quot;не заряжать: ждать/греть до 10-45 C&quot;)</code></pre>
-<pre class="cli-block"><code>6S 1300 LiPo         28.9 Wh  &lt;=100 Wh: ручная кладь, без согласования
+    print(f&quot;pack {t} C:&quot;, &quot;заряжать&quot; if 10 &lt;= t &lt;= 45 else &quot;не заряжать: ждать/греть до 10-45 C&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 14 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>6S 1300 LiPo         28.9 Wh  &lt;=100 Wh: ручная кладь, без согласования
 6S 2200 LiPo         48.8 Wh  &lt;=100 Wh: ручная кладь, без согласования
 4S 5200 LiPo         77.0 Wh  &lt;=100 Wh: ручная кладь, без согласования
 6S2P P42A Li-Ion    181.4 Wh  &gt;160 Wh: пассажиру нельзя, только груз
@@ -271,7 +271,7 @@ for t in (5, 25, 52):
 10&quot; 18 g @ 6000 rpm: tip    80 m/s, E =  19.1 J
 pack 5 C: не заряжать: ждать/греть до 10-45 C
 pack 25 C: заряжать
-pack 52 C: не заряжать: ждать/греть до 10-45 C</code></pre>
+pack 52 C: не заряжать: ждать/греть до 10-45 C</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="shag-3-perekhod-na-realnoe-zhelezo-failsafe-test-bez-propov" class="md-subheading">Шаг 3. Переход на реальное железо: failsafe-тест без пропов</h4>
 <p>Этот шаг в окружении автора не выполнялся (нужен свой аппарат); порядок — по <a class="lesson-ref" href="bf-failsafe.html" data-lesson-ref="bf-failsafe"><code>bf-failsafe</code></a> и <a class="lesson-ref" href="ap-safety-fs.html" data-lesson-ref="ap-safety-fs"><code>ap-safety-fs</code></a>.</p>
 <ol><li>Пропы сняты, аппарат закреплён или лежит на столе, АКБ заряжена, в журнале записаны версия прошивки и <code>diff all</code> / <code>.param</code>, а также этап 1 «Проверки failsafe»: выбранное действие failsafe и что выдаёт приёмник при потере связи (CRSF — кадры прекращаются; PWM/SBUS — «No Pulses»).</li><li>Пульт включён, арм тумблером. Betaflight: моторы на холостых; ArduPilot: PWM ≈ <code>MOT_PWM_MIN</code> + 0.1 × диапазон, как в лабораторной 1.</li><li>Betaflight: газ приподнять до ~30 %, выключить пульт и засечь время секундомером или по логу. ArduPilot: газ в нуле (как в лабораторной 1), режим STABILIZE, выключить пульт. С поднятым газом Copter считает, что взлетел: в STABILIZE/ACRO он дизармит по потере RC только при нулевом газе или после посадки (<code>should_disarm_on_failsafe()</code> в <code>events.cpp</code>), иначе выполняет действие <code>FS_THR_ENABLE</code> (RTL или LAND) с работающими моторами — такой сценарий проверяют только в SITL, как в лабораторной 1.</li><li><strong>Критерии приёмки:</strong> Betaflight с DROP — моторы остановились не позже чем через ~1.5 с (<code>failsafe_delay</code> = 15) и в OSD <code>FAILSAFE</code>/<code>RXLOSS</code>; ArduPilot с газом в нуле — дизарм через ~1 с и «Radio Failsafe - Disarming» в сообщениях; в Betaflight после включения пульта повторный арм возможен только после возврата тумблера ARM в «выкл» (флаг <code>ARM_SWITCH</code>).</li><li><strong>Прервать и отключить АКБ</strong>, если при выполнении пункта 3 так, как он написан, моторы крутятся дольше 3 с после выключения пульта, или аппарат армится при поднятом тумблере ARM. Частая причина — приёмник держит последние значения: по CRSF приёмник ELRS при потере связи перестаёт слать кадры, и полётник это видит; на PWM/SBUS-выходах выставь «No Pulses». Если в ArduPilot моторы продолжают крутиться при поднятом газе, это не отказ failsafe, а действие RTL/LAND: значит, шаг 3 выполнен неверно. Не летать, пока причина не найдена.</li><li>Записать в журнал аппарата дату теста, время реакции и действие.</li></ol>

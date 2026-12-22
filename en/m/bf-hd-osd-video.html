@@ -135,7 +135,7 @@
 <ul><li><strong>Goal:</strong> decompose a port mask, check a port config the way the firmware does, move an OSD layout to your system&#x27;s canvas and connect a digital air unit with OSD and recording</li><li><strong>Equipment and software:</strong> Python (<code>hd_osd_calc.py</code>), the 4.5 branch <code>serial.h</code>; your aircraft with a digital air unit (O3/O4, Walksnail, HDZero, DJI V1 with WTFOS), goggles, a multimeter, a fan</li><li><strong>Input data:</strong> the table of 17 function bits; five <code>serial</code> configs (A–E) for a 5″ 6S; an analog PAL 30×16 layout from profile 1</li><li><strong>Steps:</strong> 1–3, calculation in Python (masks, port configs, canvas); 4, a config for three systems; hardware: 1–5, bench without propellers (continuity, airflow, link and OSD, power, recording); 6, flight</li><li><strong>Expected result:</strong> your aircraft&#x27;s <code>serial</code> line with the mask decomposed and the <code>validate()</code> verdict; a <code>set osd_*_pos</code> table for your canvas; the wiring table; <code>status</code> and <code>get osd_canvas</code>; a 60-second recording; <code>diff all</code></li><li><strong>Pass criteria:</strong> <code>17 bits OK</code>; bits sum to the mask (131073 = MSP + VTX_MSP); VALID, DisplayPort on the right UART; a position recalculated by hand like (46, 1) → 3118; hardware: pad voltage in the wiring table, <code>status</code> and <code>get osd_canvas</code> recorded, OSD in the goggles, a 60-second recording; in full in the self-check at the end</li><li><strong>Typical errors:</strong> mask 131072 (VTX_MSP without MSP) or a fourth MSP port (all ports reset, the receiver disappears); an MSP-only mask (video but no OSD); a 53×20 layout on 50×18 (the voltage lands on mAh)</li><li><strong>Safety:</strong> propellers off except in flight; pad voltage via a smoke stopper with the air unit disconnected; antenna on and airflow before power (O4 at most 2.5 min without it), stop the bench session if the overheat protection trips; flight: nobody within 15 m (30 m for 7″ and larger and for an X8) of the takeoff point and the flight path, a 60 s hover then a 2–3 minute circuit; abort (land, disarm) on: smell, overheat, receiver gone, OSD blinking or lost</li></ul></div>
 <h4 id="shag-1-maski-portov-iz-iskhodnika" class="md-subheading">Step 1. Port masks from the source</h4>
 <p>Everything in the lab is Python that repeats the firmware logic. The script and the output were captured on the 4.5.x source (branch <code>4.5-maintenance</code>, commit <code>7dcc851</code>: <code>version.h</code> says 4.5.6, but there is no such release; the latest release is 4.5.5, and the <code>src/</code> code matches it except for the version number in <code>version.h</code>); <code>isSerialConfigValid()</code>, the search for the DisplayPort port, <code>telemetryCheckRxPortShared()</code> and the <code>OSD_POS</code> macros did not change in 2025.12 (only GIMBAL = 1 &lt;&lt; 18 was added to the bit table, and MAVLINK to the list of receivers with telemetry on their own port), and the <code>serial</code> lines in the scenarios are written with port numbers, as in a 4.5 <code>diff</code>. SITL does not help here: it has no OSD and no VTX. The file <code>hd_osd_calc.py</code> consists of three blocks: this one, the block of step 3 and the <code>__main__</code> at the end of step 3. The first block decomposes a mask and validates a port config. On startup the bit table is checked against <code>src/main/io/serial.h</code>.</p>
-<pre class="cli-block"><code>import re, sys
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 84 · expand to read, or copy</summary><pre class="cli-block"><code>import re, sys
 
 FUNC = {  # Betaflight 4.5 io/serial.h, serialPortFunction_e
     &quot;MSP&quot;: 1 &lt;&lt; 0, &quot;GPS&quot;: 1 &lt;&lt; 1, &quot;TELEMETRY_FRSKY_HUB&quot;: 1 &lt;&lt; 2, &quot;TELEMETRY_HOTT&quot;: 1 &lt;&lt; 3,
@@ -218,9 +218,9 @@ def validate(lines, provider=&quot;CRSF&quot;):
         baud = next(b for pid, _, b in ports if pid == dp)
         if baud != 115200:
             notes.append(f&quot;{PORT_NAME[dp]}: MSP baud {baud}; DJI, Walksnail and HDZero Race V3 expect 115200&quot;)
-    return True, notes, dp</code></pre>
+    return True, notes, dp</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>To run it: <code>python3 hd_osd_calc.py betaflight/src/main/io/serial.h</code> (a clone of the 4.5-maintenance branch; on the <code>serial.h</code> from 2025.12.5 the script will report the extra GIMBAL bit). The beginning of the output:</p>
-<pre class="cli-block"><code>function table == main/io/serial.h: 17 bits OK
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 9 · expand to read, or copy</summary><pre class="cli-block"><code>function table == main/io/serial.h: 17 bits OK
 
 == 1. masks
  131073 = MSP + VTX_MSP
@@ -228,11 +228,11 @@ def validate(lines, provider=&quot;CRSF&quot;):
      64 = RX_SERIAL
  131201 = MSP + BLACKBOX + VTX_MSP
    2048 = VTX_SMARTAUDIO
-encode(MSP, VTX_MSP) = 131073</code></pre>
+encode(MSP, VTX_MSP) = 131073</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The table of 17 bits matched the source. Write down in your notes the mask of your own video port and its decomposition.</p>
 <h4 id="shag-2-pyat-konfigov-portov-kakoy-zagruzitsya" class="md-subheading">Step 2. Five port configs: which one will load</h4>
 <p>A worked example, a 5″ 6S: ELRS on UART1, the air unit on UART4. Five <code>serial</code> variants are run through <code>validate()</code>:</p>
-<pre class="cli-block"><code>== 2. port configs (serialrx_provider shown in brackets)
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 9 · expand to read, or copy</summary><pre class="cli-block"><code>== 2. port configs (serialrx_provider shown in brackets)
 A good: ELRS UART1 + HD on UART4 [CRSF]: VALID; DisplayPort on UART4
 B VTX bit only on UART4 [CRSF]: INVALID -&gt; whole serial config reset to defaults
     UART4: VTX_MSP alone -&gt; INVALID (must share with MSP or Serial RX)
@@ -240,12 +240,12 @@ C DJI SBUS on UART2, MSP only on UART4 [SBUS]: VALID; no DisplayPort port
 D four MSP ports [CRSF]: INVALID -&gt; whole serial config reset to defaults
     4 MSP ports (allowed 1..3) -&gt; INVALID
 E HD on UART4 at 230400 [CRSF]: VALID; DisplayPort on UART4
-    UART4: MSP baud 230400; DJI, Walksnail and HDZero Race V3 expect 115200</code></pre>
+    UART4: MSP baud 230400; DJI, Walksnail and HDZero Race V3 expect 115200</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>What follows from this:</p>
 <ul><li>B is the mask 131072, taken from the bit table without MSP. The firmware will reset <strong>all</strong> the ports, and the receiver will disappear together with the OSD. This is the nastiest error: from the outside it looks like “the settings got wiped”.</li><li>C is a stock old DJI (Vista/Air Unit): the port is MSP only, and DJI draws the OSD itself. For the O3/O4 and WTFOS the same config means “there is video but no OSD”.</li><li>In E the config will load, but the Race V3 works only at 115200. The other HDZero units cycle through 115200/230400 themselves, and DJI and Walksnail, per the documentation, expect 115200.</li><li>D has MSP on VCP, UART1, UART2 and UART4: a fourth port with MSP is not allowed.</li></ul>
 <h4 id="shag-3-kanva-iz-analoga-v-hd-i-mezhdu-sistemami" class="md-subheading">Step 3. The canvas: from analog to HD and between systems</h4>
 <p>The second part of the file moves a layout of elements. The functions <code>osd_pos</code>/<code>osd_xy</code> are the macros <code>OSD_POS</code>/<code>OSD_X</code>/<code>OSD_Y</code>. <code>fw_clamp</code> repeats what <code>osdInit()</code> does. <code>edge_map</code> is the calculator&#x27;s own rule; the firmware does not have it: elements in the outer quarters keep their distance to their edge, and the central half shifts together with the center.</p>
-<pre class="cli-block"><code>def osd_pos(x, y, profiles=(1,), typ=0):
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 28 · expand to read, or copy</summary><pre class="cli-block"><code>def osd_pos(x, y, profiles=(1,), typ=0):
     v = (x &amp; 31) | ((x &lt;&lt; 5) &amp; 0x400) | ((y &amp; 31) &lt;&lt; 5)      # OSD_POS(x, y): x bit 5 -&gt; bit 10
     for p in profiles:
         v |= 1 &lt;&lt; (p - 1 + 11)                               # OSD_PROFILE_FLAG(p)
@@ -272,9 +272,9 @@ def edge_map(v, src, dst):
     x, y = osd_xy(v)
     nx = x if x &lt; sc / 4 else (dc - (sc - x) if x &gt;= 3 * sc / 4 else x + (dc - sc) // 2)
     ny = y if y &lt; sr / 4 else (dr - (sr - y) if y &gt;= 3 * sr / 4 else y + (dr - sr) // 2)
-    return (v &amp; (0x3800 | 0xC000)) | osd_pos(nx, ny, profiles=())</code></pre>
+    return (v &amp; (0x3800 | 0xC000)) | osd_pos(nx, ny, profiles=())</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The <code>__main__</code> block makes the same calls with the data of the example:</p>
-<pre class="cli-block"><code>if __name__ == &quot;__main__&quot;:
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 52 · expand to read, or copy</summary><pre class="cli-block"><code>if __name__ == &quot;__main__&quot;:
     if len(sys.argv) &gt; 1:
         check_source(sys.argv[1])
 
@@ -325,9 +325,9 @@ def edge_map(v, src, dst):
 
     print(&quot;\n== 5. CLI for the 53x20 layout&quot;)
     for name, v in hd53.items():
-        print(f&quot;set {name} = {v}&quot;)</code></pre>
+        print(f&quot;set {name} = {v}&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Input data: an analog PAL 30×16 layout from profile 1. The output:</p>
-<pre class="cli-block"><code>== 3. OSD positions: analog PAL 30x16 layout -&gt; HD
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 27 · expand to read, or copy</summary><pre class="cli-block"><code>== 3. OSD positions: analog PAL 30x16 layout -&gt; HD
 element                     SD x,y  value  53x20 edge  value  50x18 edge  value
 osd_craft_name_pos          11,0     2059        22,0   2070        21,0   2069
 osd_link_quality_pos        23,1     2103        46,1   3118        43,1   3115
@@ -353,16 +353,16 @@ set osd_flymode_pos = 2648
 set osd_avg_cell_voltage_pos = 2625
 set osd_mah_drawn_pos = 2593
 set osd_tim_2_pos = 3662
-set osd_warnings_pos = 2452</code></pre>
+set osd_warnings_pos = 2452</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>A check by hand: LQ at the point (46, 1) gives 46 &amp; 31 = 14, bit 5 of x = 1 → 1024, y = 1 → 32, profile 1 → 2048. The sum is 3118, which matches. Conclusions:</p>
 <ol><li>When moving from analog to HD the firmware clamps nothing: 30×16 fits entirely within 53×20, but the whole layout stays in the top left corner. You have to rearrange the elements yourself, from the table or in the OSD tab.</li><li>A layout made for 53×20 and loaded onto an HDZero at 50×18 breaks: <code>osdInit()</code> clamps the voltage (1,18) to row 17, and it lands on mAh (1,17). Each system needs its own layout. Keep it in a separate <code>diff</code>; OSD profiles are no good for this: they share one canvas.</li><li>The same HD config on analog: LQ and the timer are clamped to column 29, and the text is cut off by the right edge.</li></ol>
 <h4 id="shag-4-konfig-dlya-trekh-sistem-protsedura-po-dokumentatsii" class="md-subheading">Step 4. A config for the three systems (a procedure from the documentation)</h4>
 <p>Betaflight App: Ports → UART4 → Peripherals “VTX (MSP + Displayport)”, MSP enabled, 115200 → Save and Reboot; Configuration → OSD enabled; OSD → Video Format HD. The same in the CLI (the common part for O3/O4, Walksnail, HDZero and DJI V1 with WTFOS):</p>
-<pre class="cli-block"><code>serial UART4 131073 115200 57600 0 115200
+<div class="code-block"><pre class="cli-block"><code>serial UART4 131073 115200 57600 0 115200
 set osd_displayport_device = MSP
 set vcd_video_system = HD
 set displayport_msp_fonts = 0,1,2,3
-save</code></pre>
+save</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>On 4.5 the first line is written with the port number: <code>serial 3 131073 115200 57600 0 115200</code>. DJI with control from a DJI radio: add <code>serial UART2 64 115200 57600 0 115200</code> (in 4.5, <code>serial 1 64 …</code>; UART2, to which the S.Bus pad is routed) and <code>set serialrx_provider = SBUS</code>. HDZero: do not enter a VTX table; the VTX will load it. For racing, <code>set vtx_low_power_disarm = UNTIL_FIRST_ARM</code>. Save three <code>diff all</code> outputs and compare them line by line: only the receiver, the <code>osd_*_pos</code> layout and <code>vtx_*</code> should differ.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Moving to real hardware</h4>
 <p>Propellers are off in all steps. Flying is needed only in step 6.</p>

@@ -169,17 +169,17 @@
 <p>Software requirements: Betaflight App 2025.12 (Configurator 10.10 for 4.5 firmware), Blackbox Explorer.</p>
 <h4 id="shag-2-nastroyka-pered-tyuningom" class="md-subheading">Step 2. Setup before tuning</h4>
 <ol><li>Enable RPM filtering: in the Motors tab enable <strong>Bidirectional DShot</strong> and set Motor poles (the RPM filter turns on by itself); <code>rpm_filter_q = 500</code> is the default (CLI).</li><li>Set up Blackbox: select a logging rate of 2 kHz. The gyro, PID, setpoint and motor fields are logged by default; check that the corresponding <code>blackbox_disable_*</code> = OFF. <code>GYRO_SCALED</code> from old instructions is a <code>debug_mode</code> value in 4.5 (it does not exist in 2025.12, where the raw gyro is written to the <code>gyroUnfilt</code> field); it is not needed for this tuning.</li><li>Set the basic filtering parameters:</li></ol>
-<pre class="cli-block"><code>set gyro_lpf2_static_hz = 300
+<div class="code-block"><pre class="cli-block"><code>set gyro_lpf2_static_hz = 300
 set gyro_lpf2_type = PT2
 set dterm_lpf2_static_hz = 150
 set dterm_lpf2_type = PT2
 set dyn_notch_max_hz = 600
 set dyn_notch_q = 250
-save</code></pre>
+save</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <a class="gc-callout lesson-card" data-state="ok" href="../m/bf-tuning-method.html"><span class="gc-label gc-muted">Separate lesson →</span><strong class="lesson-card__title">The A/B method: tuning as an experiment</strong><span class="lesson-card__why">So that the steps below give a conclusion and not an impression: one variable per flight, a control flight, one maneuver program and a comparison of two logs by a script.</span></a>
 <h4 id="shag-3-poshagovaya-nastroyka" class="md-subheading">Step 3. Step-by-step tuning</h4>
 <ol><li>Determine the starting values (for a 5&quot; frame with 2207–2306 motors): start from the 2025.12 defaults (<code>flight/pid.h</code>): such a 5&quot; already flies on them, and lowered numbers borrowed from someone else only take you away from the baseline for no reason. The CLI accepts one <code>name = value</code> pair per <code>set</code> command, one per line:</li></ol>
-<pre class="cli-block"><code>set p_roll = 45
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 12 · expand to read, or copy</summary><pre class="cli-block"><code>set p_roll = 45
 set i_roll = 80
 set d_roll = 30
 set d_max_roll = 40
@@ -190,7 +190,7 @@ set d_max_pitch = 46
 set p_yaw = 45
 set i_yaw = 80
 set d_yaw = 0
-save</code></pre>
+save</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>In 2025.12 <code>d_roll</code>/<code>d_pitch</code> are the base D and <code>d_max_roll</code>/<code>d_max_pitch</code> the peak D. On 4.5 the same aircraft is set differently: <code>d_roll = 40</code>, <code>d_min_roll = 30</code>, <code>d_pitch = 46</code>, <code>d_min_pitch = 34</code> (there <code>d_*</code> is the peak and <code>d_min_*</code> the base); do not paste a block from one version into the other.</p>
 <p><strong>The 2025.12 defaults</strong> (<code>flight/pid.h</code>, <code>resetPidProfile()</code> in <code>flight/pid.c</code>; all of them are PID-profile parameters, and each of the 4 profiles has its own):</p>
 <div class="table-wrap md-table-wrap" tabindex="0"><table class="md-table"><thead><tr><th>Parameter</th><th>Roll</th><th>Pitch</th><th>Yaw</th><th>What it is</th></tr></thead><tbody><tr><td data-label="Parameter"><code>p_*</code></td><td data-label="Roll">45</td><td data-label="Pitch">47</td><td data-label="Yaw">45</td><td data-label="What it is">P</td></tr><tr><td data-label="Parameter"><code>i_*</code></td><td data-label="Roll">80</td><td data-label="Pitch">84</td><td data-label="Yaw">80</td><td data-label="What it is">I</td></tr><tr><td data-label="Parameter"><code>d_*</code></td><td data-label="Roll">30</td><td data-label="Pitch">34</td><td data-label="Yaw">0</td><td data-label="What it is">the base D in calm flight (in 4.5 this is <code>d_min_*</code>)</td></tr><tr><td data-label="Parameter"><code>d_max_*</code></td><td data-label="Roll">40</td><td data-label="Pitch">46</td><td data-label="Yaw">0</td><td data-label="What it is">D max: the peak D on sharp movements (in 4.5 this is <code>d_*</code>); <code>d_max_gain</code> 37, <code>d_max_advance</code> 20 (0 and 35 in 2026.6: the peak comes from the stick only)</td></tr><tr><td data-label="Parameter"><code>f_*</code></td><td data-label="Roll">120</td><td data-label="Pitch">125</td><td data-label="Yaw">120</td><td data-label="What it is">the feedforward gain (0 = FF is off on the axis); FF itself is tuned with <code>feedforward_*</code> (bf-rates-rc)</td></tr></tbody></table></div>
@@ -212,7 +212,7 @@ save</code></pre>
 <h4 id="shag-6-uprazhnenie-2-trakt-gaza-v-tsifrakh" class="md-subheading">Step 6. Exercise 2: the throttle path in numbers</h4>
 <p>No hardware is needed: Python repeats the 4.5.3 formulas from the section “The throttle path” (<code>thrust_linear</code>: <code>pid.c:328–342</code>; TPA: <code>pid.c:280–296</code> and <code>pid_init.c:427–434</code>; <code>vbat_sag</code>: <code>mixer.c:248–256</code>; the lower limit: <code>drivers/dshot.c:68</code> and <code>mixer_init.c:343</code>). The full version with dynamic idle, throttle boost and anti-gravity is in the module&#x27;s lab; here is its core.</p>
 <p><strong>Part 1.</strong> Run the script:</p>
-<pre class="cli-block"><code># Betaflight 4.5.3 throttle path: flight/pid.c, pid_init.c, mixer.c, mixer_init.c
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 28 · expand to read, or copy</summary><pre class="cli-block"><code># Betaflight 4.5.3 throttle path: flight/pid.c, pid_init.c, mixer.c, mixer_init.c
 def tl(x, k):                                   # pidApplyThrustLinearization
     return x * (1 + k * (1 - x) ** 2)
 
@@ -239,16 +239,16 @@ for thr in (1000, 1500, 2000):
 for warn in (3.50, 3.00):
     print(f&quot;sag 100, warn {warn:.2f}: 4.20 V -&gt; {sag(4.20, 100, warn)*100:.1f} %,&quot;
           f&quot; 3.80 V -&gt; {sag(3.80, 100, warn)*100:.1f} %, 3.30 V -&gt; {sag(3.30, 100, warn)*100:.1f} %&quot;)
-print(&quot;dyn idle 30 -&gt;&quot;, 30 * 100 / 60, &quot;rev/s; DShot lower limit:&quot;, round(48 + 0.055 * 1999, 1), &quot;-&gt; 48&quot;)</code></pre>
+print(&quot;dyn idle 30 -&gt;&quot;, 30 * 100 / 60, &quot;rev/s; DShot lower limit:&quot;, round(48 + 0.055 * 1999, 1), &quot;-&gt; 48&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The output (Python 3, an actual run):</p>
-<pre class="cli-block"><code>TL 40: x=0.10 -&gt; 0.132 | x=0.50 -&gt; 0.55
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 8 · expand to read, or copy</summary><pre class="cli-block"><code>TL 40: x=0.10 -&gt; 0.132 | x=0.50 -&gt; 0.55
 TL 40, hover 0.30: throttle after compensation 0.2593 output 0.3162
 TPA 1000: before passing 1050 0.800, after 1.000
 TPA 1500: before passing 1050 0.850, after 0.850
 TPA 2000: before passing 1050 0.350, after 0.350
 sag 100, warn 3.50: 4.20 V -&gt; 16.7 %, 3.80 V -&gt; 7.1 %, 3.30 V -&gt; 0.0 %
 sag 100, warn 3.00: 4.20 V -&gt; 28.6 %, 3.80 V -&gt; 19.0 %, 3.30 V -&gt; 7.1 %
-dyn idle 30 -&gt; 50.0 rev/s; DShot lower limit: 157.9 -&gt; 48</code></pre>
+dyn idle 30 -&gt; 50.0 rev/s; DShot lower limit: 157.9 -&gt; 48</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><strong>Part 2.</strong> Substitute your own values and answer four questions:</p>
 <ol><li>By what factor does <code>thrust_linear</code> = 40 increase the command at x = 0.10 and at x = 0.50?</li><li>What will the D factor be at a throttle of 1750 with the TPA defaults and with <code>tpa_rate</code> 80 / <code>tpa_breakpoint</code> 1250?</li><li>What fraction of the top will <code>vbat_sag_compensation</code> = 100 cut on a fresh Li-Ion (4.20 V), if <code>vbat_warning_cell_voltage</code> = 300?</li><li>What will the lower limit of <code>motorOutput</code> in the log header be before and after <code>set dyn_idle_min_rpm = 30</code> with bidirectional DShot working?</li></ol>
 <p>Self-check: the lab is complete when the answers match the reference to within 1 %. This is checked without hardware. On hardware check two more things. After dynamic idle is enabled the Blackbox header has <code>motorOutput:48,2047</code>. In <code>debug_mode = BATTERY</code> channel [2] on a fresh LiPo with <code>vbat_sag_compensation</code> = 100 equals 100 (goodness 1.00) and falls to 0 by 3.50 V.</p>

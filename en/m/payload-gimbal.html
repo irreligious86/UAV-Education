@@ -124,7 +124,7 @@
 <p><code>RC6_OPTION = 213</code> (pitch), <code>RC8_OPTION = 214</code> (yaw), <code>MNT1_RC_RATE = 0</code>. Check that the stick sets the angle and the limits are respected. Switch to <code>MNT1_RC_RATE = 30</code>: now the stick sets the rate. Decide which is more convenient for the operator and write it down.</p>
 <h4 id="shag-3-iz-koda-companion" class="md-subheading">Step 3. From companion code</h4>
 <p>Python + pymavlink: send a <code>COMMAND_LONG</code> with <code>MAV_CMD_DO_GIMBAL_MANAGER_PITCHYAW</code> (param1 pitch, param2 yaw, param5 flags, param7 the device id, 0 = all).</p>
-<pre class="cli-block"><code>from pymavlink import mavutil
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 10 · expand to read, or copy</summary><pre class="cli-block"><code>from pymavlink import mavutil
 m = mavutil.mavlink_connection(&quot;udpin:0.0.0.0:14550&quot;); m.wait_heartbeat()
 def look(pitch, yaw, lock_yaw=False):
     flags = mavutil.mavlink.GIMBAL_MANAGER_FLAGS_YAW_LOCK if lock_yaw else 0
@@ -133,7 +133,7 @@ def look(pitch, yaw, lock_yaw=False):
         pitch, yaw, float(&quot;nan&quot;), float(&quot;nan&quot;), flags, 0, 0)
     print(m.recv_match(type=&quot;COMMAND_ACK&quot;, blocking=True, timeout=3))
 look(-90, 0)          # nadir
-look(-30, 45, True)   # 45° from north, held while the vehicle turns</code></pre>
+look(-30, 45, True)   # 45° from north, held while the vehicle turns</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Check that <code>COMMAND_ACK</code> = ACCEPTED and the orientation in <code>GIMBAL_DEVICE_ATTITUDE_STATUS</code>. Turn the vehicle in yaw in both modes and describe the difference. On PX4, without a prior <code>MAV_CMD_DO_GIMBAL_MANAGER_CONFIGURE</code> (taking control with your sysid/compid) the answer will be <code>DENIED</code>: commands are accepted only from the source that has control (<a class="lesson-ref" href="px4-camera-gimbal.html" data-lesson-ref="px4-camera-gimbal"><code>px4-camera-gimbal</code></a>).</p>
 <h4 id="shag-4-missiya-s-roi-i-semkoy" class="md-subheading">Step 4. A mission with an ROI and capture</h4>
 <p>Mission: takeoff → <code>DO_SET_ROI_LOCATION</code> on the object → three waypoints around the object → <code>DO_SET_CAM_TRIGG_DIST</code> 5 m on the straight leg (param3 = 1: first shot immediately) → <code>DO_SET_ROI_NONE</code> → RTL. After the flight (SITL) find the <code>CAM</code> messages in the log and count whether the number of shots matches ⌈leg length / 5 m⌉: the first shot is on the command, then every 5 m with a small overshoot, so a shot exactly at the end of the leg already falls past it. Without param3 = 1 there is no first shot: the firmware only remembers the point (<a class="lesson-ref" href="ap-payload.html" data-lesson-ref="ap-payload"><code>ap-payload</code></a>).</p>

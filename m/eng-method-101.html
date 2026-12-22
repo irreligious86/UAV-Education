@@ -107,14 +107,14 @@
 <p>Правило регрессии: после любого изменения конфигурации прогоняются наземные тесты и тот полётный тест, которого касается изменение. Таблица тестов — живой документ.</p>
 <h4 id="4-dokumentatsiya-i-zhurnal-izmeneniy" class="md-subheading">4. Документация и журнал изменений</h4>
 <p>Минимальная инженерная папка (репозиторий git):</p>
-<pre class="cli-block"><code>my-drone/
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 8 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>my-drone/
   README.md          — что это, для чего, текущее состояние, как запустить
   requirements.md    — таблица требований
   architecture.md    — схемы питания/данных/механики (картинки + текст)
   tests.md           — таблица тестов с результатами
   config/            — diff all / параметры с датой и версией прошивки
   logs/              — ключевые логи с заметкой, что в них
-  CHANGELOG.md       — дата, что изменено, зачем, чем проверено</code></pre>
+  CHANGELOG.md       — дата, что изменено, зачем, чем проверено</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Журнал изменений — одна строка на изменение: <code>2026-11-08 — D-term 25→30 на roll; цель: убрать bounce-back; проверка: лог 0042, overshoot 12%→6%</code>. Это и есть «настройка по данным».</p>
 <h4 id="trassiruemost" class="md-subheading">Трассируемость</h4>
 <p>Нить требование → архитектурное решение → тест → результат. Если её нет — проект нельзя считать законченным: непонятно, что доказано. В рубрике самооценки итоговых проектов это отдельная строка — «Системность».</p>
@@ -168,7 +168,7 @@
 <h4 id="shag-6-byudzhet-oshibok-dlya-r-02" class="md-subheading">Шаг 6. Бюджет ошибок для R-02</h4>
 <p>Требование R-02 переписано с условиями (раздел 5 теории): T/W ≥ 2.5 при 3.5 В/эл. под нагрузкой (4S → 14.0 В) и воздухе до +35 °C. Исходные данные разобранного примера: на стенде измерен один мотор с пропом при 16.0 В (4.0 В/эл. под нагрузкой) и +20 °C, тяга T₁ = 750 г; взлётная масса 860 г на весах ±2 г. Пересчёт на условия требования — две поправки. Плотность воздуха при том же давлении обратно пропорциональна абсолютной температуре: 293.15/308.15 = 0.951. Поправка консервативна: в разреженном воздухе проп разгружается, обороты растут, и тяга падает меньше, чем плотность; давление (высота площадки) и влажность здесь не учтены. Тяга на полном газе растёт с напряжением примерно как Vᵃ: в идеале a = 2 (обороты ∝ V, тяга ∝ n²), под нагрузкой меньше; берём a = 1.8 в пределах 1.6–2.0 (ориентир курса — уточняется стендом при двух напряжениях). Разброс экземпляров мотор + проп — 3 % на штуку относительно среднего партии (ориентир курса). Измерен один из четырёх установленных моторов, поэтому его отклонение входит во все четыре: u = 3 %·√12/4 = 2.60 % (теория, раздел 6). Напряжение под нагрузкой в конце полёта известно до ±0.2 В (равномерное распределение; ориентир курса — точность вольтметра FC и разброс просадки): u = a·0.2/√3/14 = 1.48 %. Неопределённость стенда — 0.61 % при k = 2 из <a class="lesson-ref" href="des-thrust-stand.html" data-lesson-ref="des-thrust-stand"><code>des-thrust-stand</code></a>.</p>
 <p>Скрипт считает поправки, бюджет по вкладам, расширенную неопределённость, решение по правилу с защитной полосой, проверяет линейную модель методом Монте-Карло и показывает, что даст каждый следующий эксперимент. Запуск: <code>python3 tw_budget.py</code> (Python 3.13, NumPy 2.5).</p>
-<pre class="cli-block"><code>&quot;&quot;&quot;eng-method-101: error budget for requirement R-02 (T/W &gt;= 2.5) with GUM-style propagation + Monte Carlo.
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 54 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>&quot;&quot;&quot;eng-method-101: error budget for requirement R-02 (T/W &gt;= 2.5) with GUM-style propagation + Monte Carlo.
 
 Measured: one of the four installed motor+prop units on the stand at 16.0 V (4.0 V/cell under load), 20 C: T1 = 750 g.
 Its own deviation from the batch mean enters all four motors at once: u = 3% * sqrt(12)/4 = 2.60%.
@@ -221,9 +221,9 @@ def comb(skip):
 for label, skip in [(&quot;measure all four motors on the stand&quot;, &quot;motor/prop&quot;), (&quot;measure at 14.0 V directly&quot;, &quot;exponent&quot;),
                     (&quot;buy a 0.1 g scale&quot;, &quot;scale&quot;), (&quot;all four motors AND at 14.0 V&quot;, (&quot;motor/prop&quot;, &quot;exponent&quot;))]:
     c = comb(skip)
-    print(f&quot;next experiment: {label:&lt;38s} -&gt; U(k=2) = {2*c*TW:.3f}, lower bound {TW-2*c*TW:.3f}&quot;)</code></pre>
+    print(f&quot;next experiment: {label:&lt;38s} -&gt; U(k=2) = {2*c*TW:.3f}, lower bound {TW-2*c*TW:.3f}&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Вывод (запущено, без правок):</p>
-<pre class="cli-block"><code>corrections: voltage (14/16)^1.8 = 0.7863, air density 293.15/308.15 = 0.9513
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 19 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>corrections: voltage (14/16)^1.8 = 0.7863, air density 293.15/308.15 = 0.9513
 T/W at requirement conditions = 4*750*0.7863*0.9513/860 = 2.610
 
  contribution                                              u_rel     share of variance
@@ -241,7 +241,7 @@ Monte Carlo 200000: mean 2.612, sd 0.089, 95% interval 2.44 ... 2.79, P(TW&lt;2.
 next experiment: measure all four motors on the stand   -&gt; U(k=2) = 0.113, lower bound 2.496
 next experiment: measure at 14.0 V directly             -&gt; U(k=2) = 0.157, lower bound 2.452
 next experiment: buy a 0.1 g scale                      -&gt; U(k=2) = 0.176, lower bound 2.433
-next experiment: all four motors AND at 14.0 V          -&gt; U(k=2) = 0.079, lower bound 2.530</code></pre>
+next experiment: all four motors AND at 14.0 V          -&gt; U(k=2) = 0.079, lower bound 2.530</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Что здесь читать. Среднее 2.610 выше предела на 4 %, а нижняя граница 2.43 ниже: решение — «не доказано». Монте-Карло совпал с линейной моделью до сотой (95 %: 2.44…2.79 против 2.43…2.79), значит, линейного сложения здесь достаточно. Больше половины дисперсии даёт разброс экземпляров. Обмер всех четырёх моторов убирает его и поднимает нижнюю границу до 2.496 — почти, но не до предела. Замер при 14.0 В в одиночку даёт 2.452, точные весы — 2.433. Оба первых эксперимента вместе дают 2.530, и это уже «выполнено». Если бы T₁ было средним партии по многим замерам, разброс дал бы только 1.5 % (σ/√4) — проверь, поменяв строку в <code>rows</code>.</p>
 <h4 id="shag-7-reshenie-i-zapis-v-zhurnal" class="md-subheading">Шаг 7. Решение и запись в журнал</h4>
 <p>Запиши решение в формате раздела 7: «2026-11-26 — R-02: T/W = 2.61 ± 0.18 (k = 2) при 14.0 В и +35 °C → не доказано; гипотеза: после обмера четырёх моторов и стенда при 14.0 В нижняя граница ≥ 2.5; проверка: стенд, логи 0051–0055; откат не нужен (конфиг не менялся)». Затем подставь свои данные: тягу со стенда (мотор зажат на стенде, защита винта, защитные очки, никого в плоскости винта, арм и дизарм тумблером на расстоянии — <a class="lesson-ref" href="des-thrust-stand.html" data-lesson-ref="des-thrust-stand"><code>des-thrust-stand</code></a>) или из таблицы производителя, свою массу, напряжение конца полёта. Если тяга взята из паспорта, а не со стенда, замени строку «stand calibration» на расхождение паспорта с твоей связкой. По <a class="lesson-ref" href="des-thrust-stand.html" data-lesson-ref="des-thrust-stand"><code>des-thrust-stand</code></a> связка обычно слабее паспорта на 5–15 %. Такое одностороннее расхождение — известный систематический эффект: введи поправку −10 % к тяге и неопределённость ±5 % (u = 5/√3 ≈ 2.9 %). Если знак расхождения неизвестен, возьми полуширину 15 % (u = 15/√3 ≈ 8.7 %; ориентир курса). Посмотри, как изменилось решение.</p>

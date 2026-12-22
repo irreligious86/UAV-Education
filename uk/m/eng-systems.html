@@ -114,12 +114,12 @@
 <p>RPN = S·O·D має три відомі вади. Перша: добуток трьох чисел 1–10 набуває всього 120 різних значень із 1000 можливих. Друга: одне значення приховує різні ризики — RPN 72 дають 24 різні трійки, від «S 9, O 4, D 2» до «S 2, O 4, D 9» (обидва числа пораховано скриптом практики). Третя: висока тяжкість тоне при доброму виявленні — обрив кріплення АКБ із S 10, O 2, D 3 дає RPN 60 і стоїть у кінці списку. Тому правило курсу: рядки з S ≥ 9 розбираються й закриваються заходом незалежно від RPN, а RPN сортує решту. У промисловості зробили наступний крок: посібник AIAG &amp; VDA FMEA (2019) замінив RPN таблицями пріоритету дій (Action Priority, AP: високий, середній, низький) і запровадив процес із семи кроків. Для одиночного розробника досить правила S ≥ 9 і перерахунку RPN після заходів.</p>
 <h4 id="adr-reshenie-kotoroe-mozhno-perechitat" class="md-subheading">ADR: рішення, яке можна перечитати</h4>
 <p>Architecture Decision Record — короткий файл на кожне незворотне рішення. Шаблон:</p>
-<pre class="cli-block"><code># ADR-003: Li-Ion 6S2P instead of LiPo for the survey airframe
+<div class="code-block"><pre class="cli-block"><code># ADR-003: Li-Ion 6S2P instead of LiPo for the survey airframe
 Status: accepted (2026-11-08)
 Context: requirement R-PWR-03 (25 min hover with 500 g); hover current 16 A (R-PWR-01); LiPo 6S 5000 gives 15 min at 80 % DoD.
 Decision: 6S2P P42A, 8.4 Ah: 6.7 Ah usable at 80 % DoD / 16 A = 25 min.
 Consequences: +180 g, sag under punch ~1.5 V, no aggressive manoeuvres; BATT_* thresholds for Li-Ion.
-Alternatives: LiPo 6S 8000 (heavier, hover ~18 A, 21 min at 80 % DoD), hybrid (out of budget).</code></pre>
+Alternatives: LiPo 6S 8000 (heavier, hover ~18 A, 21 min at 80 % DoD), hybrid (out of budget).</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>За пів року питання «чому тут Li-Ion?» має відповідь у файлі, а не в пам&#x27;яті. Формат запропонував Майкл Найгард (Michael Nygard, 2011): заголовок, контекст, рішення, статус, наслідки. Статуси: «запропоновано» (proposed), «прийнято» (accepted), «застаріло» (deprecated) або «замінено» (superseded) з посиланням на новий ADR. Старий ADR не переписують і не видаляють, а позначають заміненим: історія рішень і є цінністю. Файли зберігають у репозиторії проєкту, по одному на рішення, з номером (<code>doc/arch/adr-003.md</code> у Найгарда).</p>
 <h4 id="verifikatsiya-i-validatsiya" class="md-subheading">Верифікація і валідація</h4>
 <ul><li><strong>Верифікація</strong> — «чи зробили правильно?»: кожна вимога → тест із методом; план тестів за ступенями: аналіз/розрахунок → SITL → стенд (без пропелерів) → прив&#x27;язний/низький політ → політ. Результат кожного тесту — запис із датою, конфігом (тег!), логом, вердиктом.</li><li><strong>Чотири методи</strong> (NASA Systems Engineering Handbook, §5.3): <strong>огляд</strong> (I, inspection) — візуальна перевірка готового виробу; <strong>аналіз</strong> (A, analysis) — математична модель чи розрахунок передбачає придатність проєкту; <strong>демонстрація</strong> (D, demonstration) — показати, що виріб виконує вимогу, без докладних вимірювань; <strong>випробування</strong> (T, test) — робота виробу з отриманням докладних даних. SITL — це аналіз, а не випробування: перевіряється модель із прошивкою, а не твій апарат (висновок з означень). Тому вимога безпеки, закрита лише SITL, ще не закрита: потрібен ступінь на залізі. Метод — колонка в таблиці вимог, літери I/A/D/T.</li><li><strong>Валідація</strong> — «чи зробили те?»: прогін реальної задачі із замовником/користувачем; часто виявляє вимоги, яких не було.</li><li>Матриця трасування: вимога ↔ тест ↔ результат. Порожні клітинки — незакриті вимоги; тести без вимог — зайві, або вимогу забуто.</li><li>Регресія: після будь-якої зміни — набір обов&#x27;язкових тестів (SITL-автотест із модуля про CI + короткий польотний чек-лист).</li></ul>
@@ -154,7 +154,7 @@ Alternatives: LiPo 6S 8000 (heavier, hover ~18 A, 21 min at 80 % DoD), hybrid (o
 <p>Системна FMEA (≥ 15 рядків) у форматі розібраного прикладу: S/O/D/RPN, захід, посилання на вимогу й тест; три ризики з найбільшим RPN закрити першими й показати, як змінилися їхні O або D. План тестів за ступенями; матриця трасування.</p>
 <h4 id="shag-4-skript-linter-trebovaniy-matritsa-i-ranzhirovanie" class="md-subheading">Крок 4. Скрипт: лінтер вимог, матриця і ранжування FMEA</h4>
 <p>Перевіряти матрицю очима на 30 вимогах нудно й ненадійно. Скрипт нижче робить це за секунду й завершується з кодом 1, якщо є дірка, — отже, його можна поставити в CI. Дані всередині — рядки розібраного прикладу модуля (R-SAF-01, R-PWR-01, FMEA з RPN 216/168/162/72) плюс три навмисні помилки: розмита вимога, вимога без тесту і тест без вимоги. Потрібен лише Python 3. Збережи як <code>trace_lab.py</code>, запусти <code>python3 trace_lab.py; echo $?</code>, потім заміни три CSV-блоки своїми таблицями (або читай їх із файлів репо).</p>
-<pre class="cli-block"><code>#!/usr/bin/env python3
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 92 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>#!/usr/bin/env python3
 &quot;&quot;&quot;Traceability and FMEA checker for module eng-systems (stdlib only).
 
 Keep requirements, tests, results and FMEA as CSV files in the project repo; this script is the
@@ -245,9 +245,9 @@ print(f&quot;4) RPN takes {len(distinct)} distinct values out of 1..1000; RPN 72
       f&quot;{sum(1 for s in range(1, 11) for o in range(1, 11) for d in range(1, 11) if s * o * d == 72)} (S,O,D) triples&quot;)
 
 print(f&quot;holes: {holes}&quot;)
-sys.exit(1 if holes else 0)</code></pre>
+sys.exit(1 if holes else 0)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Вивід скрипта (Python 3, запущено під час підготовки модуля; код виходу 1):</p>
-<pre class="cli-block"><code>1) Requirement lint (INCOSE R7 vague terms, R34 measurable, method in I/A/D/T):
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 21 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>1) Requirement lint (INCOSE R7 vague terms, R34 measurable, method in I/A/D/T):
    R-SAF-01   OK
    R-PWR-01   OK
    R-PWR-03   OK
@@ -267,7 +267,7 @@ sys.exit(1 if holes else 0)</code></pre>
    F-07 RPN  72 -&gt;  72  S=9  &lt;- S&gt;=9: review regardless of RPN
    F-15 RPN  60 -&gt;  60  S=10  &lt;- S&gt;=9: review regardless of RPN
 4) RPN takes 120 distinct values out of 1..1000; RPN 72 arises from 24 (S,O,D) triples
-holes: 4</code></pre>
+holes: 4</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Як читати. Блок 1 ловить <code>R-OPS-02</code> «швидко й легко» — це порушення R7 з теорії; перепиши за зразком «заміна АКБ ≤ 2 хв без інструмента». Блок 2 знаходить три дірки: вимогу без тесту (<code>R-PWR-03</code>), тест, який не запускався (<code>T-40</code>), і тест без вимоги (<code>T-77</code>). Блок 3 сортує FMEA за RPN і позначає рядки з S ≥ 9 і RPN нижче 100, які сортування втопило б, — обрив кріплення АКБ (<code>F-15</code>, S = 10) стоїть останнім, але розбирається обов&#x27;язково. Блок 4 — доказ слабкості RPN з теорії. Мета для власного проєкту — <code>holes: 0</code> і код виходу 0.</p>
 <h4 id="shag-5-paket-i-peredacha" class="md-subheading">Крок 5. Пакет і передача</h4>
 <p>Зібрати пакет (п. 1–9), відкласти на тиждень і самому пройти його із задачею «підготуй до польоту за документацією», не заглядаючи нікуди, крім пакета, — список запитань, що виникли, → виправлення.</p>

@@ -149,7 +149,7 @@
 <p>Вправа без заліза й симулятора. Потрібні папір або редактор і калькулятор; усі відповіді виводяться з таблиць теорії і звіряються з еталоном наприкінці.</p>
 <h4 id="shag-1-plan-vykhodov-po-timer-config-cpp" class="md-subheading">Крок 1. План виходів за <code>timer_config.cpp</code></h4>
 <p>Плата — px4/fmu-v6x (Pixhawk 6X). Рядки 59–77 файла <code>boards/px4/fmu-v6x/src/timer_config.cpp</code> (v1.18.0; з v1.17.0 не змінювався):</p>
-<pre class="cli-block"><code>constexpr io_timers_t io_timers[MAX_IO_TIMERS] = {
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 19 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>constexpr io_timers_t io_timers[MAX_IO_TIMERS] = {
 	initIOTimer(Timer::Timer5, DMA{DMA::Index1}),
 	initIOTimer(Timer::Timer4, DMA{DMA::Index1}),
 	initIOTimer(Timer::Timer12),
@@ -167,11 +167,11 @@ constexpr timer_io_channels_t timer_io_channels[MAX_TIMER_IO_CHANNELS] = {
 	initIOTimerChannel(io_timers, {Timer::Timer12, Timer::Channel1}, {GPIO::PortH, GPIO::Pin6}),
 	initIOTimerChannel(io_timers, {Timer::Timer12, Timer::Channel2}, {GPIO::PortH, GPIO::Pin9}),
 	initIOTimerChannelCapture(io_timers, {Timer::Timer1, Timer::Channel2}, {GPIO::PortE, GPIO::Pin11}),
-};</code></pre>
+};</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Як читати. Порядок рядків у другому масиві — номер виходу: перший рядок — AUX1, восьмий — AUX8, дев&#x27;ятий — вхід захоплення CAP1. Порядок рядків у першому масиві — індекс таймера в імені <code>PWM_AUX_TIMn</code>. <code>DMA{…}</code> у рядку таймера означає «DShot можливий».</p>
 <p>Задача А. Склади таблицю груп: таймер, виходи, параметр <code>TIMn</code>, чи доступний DShot. Потім розклади: 4 мотори DShot600, 3 серви 50 Гц, один тригер камери. Вхід CAP1 не використовувати. Плата з IO: виходи MAIN1–8 доступні (групи MAIN1–2, MAIN3–4, MAIN5–8, лише PWM і OneShot).</p>
 <p>Задача Б. Знайди чотири конфлікти в плані (навчальний приклад, зібрано вручну):</p>
-<pre class="cli-block"><code>PWM_AUX_TIM0   -3
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 11 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>PWM_AUX_TIM0   -3
 PWM_AUX_TIM1   50
 PWM_AUX_TIM2   -3
 PWM_AUX_FUNC1  101
@@ -181,7 +181,7 @@ PWM_AUX_FUNC4  201
 PWM_AUX_FUNC5  202
 PWM_AUX_FUNC6  2000
 PWM_AUX_FUNC7  104
-PWM_AUX_FUNC8  203</code></pre>
+PWM_AUX_FUNC8  203</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="shag-2-impuls-servy" class="md-subheading">Крок 2. Імпульс серви</h4>
 <p>Кермо висоти — Servo 2 на виході MAIN2 літака (вихід IO, <code>PWM_MAIN_CENT2</code> = −1, не задано): <code>PWM_MAIN_MIN2</code> = 1050, <code>PWM_MAIN_MAX2</code> = 1900, <code>PWM_MAIN_DIS2</code> = 1500, <code>PWM_MAIN_FAIL2</code> = −1, <code>CA_SV_CS1_TRIM</code> = 0.08. Алокатор віддає <code>v = clamp(TRIM + u, −1, 1)</code>, де u — команда контуру.</p>
 <p>Розібраний приклад, u = +0.40, біт <code>REV</code> знято: v = 0.48; мкс = 1050 + (0.48 + 1) / 2 · 850 = 1050 + 629 = <strong>1679</strong>. В арифметиці коду те саме записано як a = 850 / 2 = 425, b = 1050 + 425 = 1475, мкс = 425 · 0.48 + 1475 = 1679.</p>
@@ -190,15 +190,15 @@ PWM_AUX_FUNC8  203</code></pre>
 <h4 id="shag-3-znaki-ca-sv-csn-trq" class="md-subheading">Крок 3. Знаки <code>CA_SV_CSn_TRQ_*</code></h4>
 <p>Виведи знак кожного коефіцієнта з правила «додатна команда — задня кромка вгору (вертикальна поверхня — праворуч)» і осей FRD. Міркування для лівого елерона: кромка вгору → підйомна сила лівого крила падає → ліве крило йде вниз → це крен ліворуч, від&#x27;ємний → <code>TRQ_R</code> &lt; 0. Заповни таблицю для: лівого і правого елевона (крен і тангаж), керма висоти, керма напрямку, лівої і правої половини V-хвоста (тангаж і рискання). Модуль — 1/N.</p>
 <p>Потім звір з airframe-файлами PX4 (каталог <code>ROMFS/px4fmu_common/init.d/airframes/</code>, v1.18.0). <code>3000_generic_wing</code>, рядки 15–21:</p>
-<pre class="cli-block"><code>param set-default CA_SV_CS_COUNT 2
+<div class="code-block"><pre class="cli-block"><code>param set-default CA_SV_CS_COUNT 2
 param set-default CA_SV_CS0_TYPE 5
 param set-default CA_SV_CS0_TRQ_P 0.5
 param set-default CA_SV_CS0_TRQ_R -0.5
 param set-default CA_SV_CS1_TYPE 6
 param set-default CA_SV_CS1_TRQ_P 0.5
-param set-default CA_SV_CS1_TRQ_R 0.5</code></pre>
+param set-default CA_SV_CS1_TRQ_R 0.5</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><code>2100_standard_plane</code>, рядки 15–23:</p>
-<pre class="cli-block"><code>param set-default CA_SV_CS_COUNT 4
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 9 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>param set-default CA_SV_CS_COUNT 4
 param set-default CA_SV_CS0_TYPE 1
 param set-default CA_SV_CS0_TRQ_R -0.5
 param set-default CA_SV_CS1_TRQ_R 0.5
@@ -206,17 +206,17 @@ param set-default CA_SV_CS1_TYPE 2
 param set-default CA_SV_CS2_TRQ_P 1
 param set-default CA_SV_CS2_TYPE 3
 param set-default CA_SV_CS3_TRQ_Y 1
-param set-default CA_SV_CS3_TYPE 4</code></pre>
+param set-default CA_SV_CS3_TYPE 4</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><code>13100_generic_vtol_tiltrotor</code>, рядки 36–41 (V-хвіст):</p>
-<pre class="cli-block"><code>param set-default CA_SV_CS2_TYPE 7
+<div class="code-block"><pre class="cli-block"><code>param set-default CA_SV_CS2_TYPE 7
 param set-default CA_SV_CS2_TRQ_P 0.5
 param set-default CA_SV_CS2_TRQ_Y 0.5
 param set-default CA_SV_CS3_TYPE 8
 param set-default CA_SV_CS3_TRQ_P 0.5
-param set-default CA_SV_CS3_TRQ_Y -0.5</code></pre>
+param set-default CA_SV_CS3_TRQ_Y -0.5</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="shag-4-maska-rev-i-tri-oshibki" class="md-subheading">Крок 4. Маска <code>REV</code> і три помилки</h4>
 <p>Фрагмент параметрів літаючого крила на fmu-v6x (навчальний приклад, зібрано вручну). Серви аналогові, за паспортом 50 Гц.</p>
-<pre class="cli-block"><code>CA_AIRFRAME        1
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 20 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>CA_AIRFRAME        1
 CA_SV_CS_COUNT     2
 CA_SV_CS0_TYPE     5
 CA_SV_CS0_TRQ_R   -0.5
@@ -235,7 +235,7 @@ PWM_AUX_FUNC8      301
 PWM_AUX_REV        48
 PWM_AUX_DIS5       1500
 PWM_AUX_DIS6       1500
-PWM_AUX_FAIL5      -1</code></pre>
+PWM_AUX_FAIL5      -1</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Зроби три речі: розкодуй <code>PWM_AUX_REV</code> = 48 у номери виходів; запиши маску для випадку, коли розвернути треба виходи 2, 3 і 5; знайди три помилки конфігурації і назви для кожної правило з теорії, яке вона порушує.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Перехід на реальне залізо</h4>
 <p>Лише після того, як зійшлися всі чотири кроки. Пропелери знято до кінця процедури.</p>

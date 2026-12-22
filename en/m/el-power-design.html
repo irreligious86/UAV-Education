@@ -148,7 +148,7 @@
 <p>For each branch: BEC type (buck/LDO), a rating ≥ 1.5 × the total, an input voltage with margin for a fully charged 6S (25.2 V). Wire gauge per the table.</p>
 <h4 id="shag-3-raschet-proekta-skriptom" class="md-subheading">Step 3. Calculating the design with the script</h4>
 <p>The main path is a calculation without hardware. The script calculates the worked 7″ 6S: the BEC branches, the power lead in four gauges and the connectors, the spike and the capacitor voltage, the video LC filter at four ESRs, the inrush current and precharge, reverse polarity protection, the P-MOSFET gate and the TVS choice. Put your own loads into <code>B5</code> and <code>B12</code>, your wire length and currents, and you get your own design.</p>
-<pre class="cli-block"><code># power_lab.py — power distribution design for a 7&quot; 6S quad: BEC sizing, wire drop,
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">power_lab.py · Python · lines: 82 · expand to read, or copy</summary><pre class="cli-block"><code># power_lab.py — power distribution design for a 7&quot; 6S quad: BEC sizing, wire drop,
 # capacitor, LC filter for analog video, inrush and precharge, reverse polarity, TVS.  python3 power_lab.py
 import math
 
@@ -229,9 +229,9 @@ for bec_max in (38.0, 60.0):
 v8 = 8 * 4.2                                              # 8S pack plugged in by mistake
 for name, vr, vbr, vbr_max, vc in TVS:
     state = &quot;conducts&quot; if v8 &gt; vbr_max else (&quot;may conduct&quot; if v8 &gt; vbr else &quot;stays off&quot;)
-    print(f&quot;8S pack {v8:.1f} V on {name} (VBR {vbr}-{vbr_max} V): {state}&quot;)</code></pre>
+    print(f&quot;8S pack {v8:.1f} V on {name} (VBR {vbr}-{vbr_max} V): {state}&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Actual output of <code>python3 power_lab.py</code>:</p>
-<pre class="cli-block"><code>BEC 5 V: typ 0.69 A, peak 0.84 A -&gt; rating &gt;= 1.26 A; buck input at 18.0 V: 0.27 A, at 25.2 V: 0.19 A
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 34 · expand to read, or copy</summary><pre class="cli-block"><code>BEC 5 V: typ 0.69 A, peak 0.84 A -&gt; rating &gt;= 1.26 A; buck input at 18.0 V: 0.27 A, at 25.2 V: 0.19 A
    LDO instead from 25.2 V: 17.0 W of heat (buck loss 0.57 W)
 BEC 12 V: typ 0.70 A, peak 0.85 A -&gt; rating &gt;= 1.27 A; buck input at 18.0 V: 0.63 A, at 25.2 V: 0.45 A
    LDO instead from 25.2 V: 11.2 W of heat (buck loss 1.13 W)
@@ -264,7 +264,7 @@ SMBJ26A vs 25.2 V bus, BEC max 60 V: VR 26.0 V ok, VC 42.1 V ok
 SMBJ28A vs 25.2 V bus, BEC max 60 V: VR 28.0 V ok, VC 45.4 V ok
 8S pack 33.6 V on SMBJ24A (VBR 26.7-29.5 V): conducts
 8S pack 33.6 V on SMBJ26A (VBR 28.9-31.9 V): conducts
-8S pack 33.6 V on SMBJ28A (VBR 31.1-34.4 V): may conduct</code></pre>
+8S pack 33.6 V on SMBJ28A (VBR 31.1-34.4 V): may conduct</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="shag-4-sverka-s-formulami-vruchnuyu" class="md-subheading">Step 4. Checking the formulas by hand</h4>
 <p>Recalculate four numbers without the script and compare them with the output:</p>
 <ul><li>the 5 V buck input current at the end of the flight: 5 × 0.84 / (0.88 × 18) = <strong>0.27 A</strong>;</li><li>the drop across 14 AWG, a 0.3 m loop, 80 A: 8.28 mΩ/m × 0.3 × 80 = <strong>0.199 V</strong>;</li><li>the LC resonance: 1 / (2π√(22·10⁻⁶ × 470·10⁻⁶)) = <strong>1565 Hz</strong>; Q at ESR 0.01 Ω: 0.216 / 0.06 = <strong>3.6</strong>;</li><li>precharge through 10 Ω: τ = 10 × 1040·10⁻⁶ = <strong>10.4 ms</strong>, peak current 25.2 / 10 = <strong>2.5 A</strong>.</li></ul>

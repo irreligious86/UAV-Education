@@ -138,7 +138,7 @@
 <p>Таблица: что заменено, сколько строк логики стало тестируемыми без ROS, какие различия в поведении найдены (обычно — QoS и время).</p>
 <h4 id="shag-5-razobrannyy-perenos-na-sinteticheskom-polete" class="md-subheading">Шаг 5. Разобранный перенос на синтетическом полёте (выполнено, без ROS)</h4>
 <p>Шаги 1–4 требуют настоящего проекта и ROS; этот шаг проходится на любой машине с Python 3 и показывает весь цикл на маленьком узле. Узел «защита снижения» подписан на позу MAVROS и 20 раз в секунду публикует вертикальную скорость: не быстрее 1.5 м/с, ниже 2 м — не быстрее 0.3 м/с, на земле — 0. Старый узел на rospy (для чтения, не запускался):</p>
-<pre class="cli-block"><code># ROS 1 (rospy) — the node being ported; shown for reading, not run (no ROS 1 here)
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 19 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code># ROS 1 (rospy) — the node being ported; shown for reading, not run (no ROS 1 here)
 import rospy
 from geometry_msgs.msg import PoseStamped
 from std_msgs.msg import Float32
@@ -156,23 +156,23 @@ rate = rospy.Rate(20)
 while not rospy.is_shutdown():
     if z is not None:
         pub.publish(Float32(descent_cmd(z)))
-    rate.sleep()</code></pre>
+    rate.sleep()</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Логика без ROS вынесена в модуль и покрыта тестами — она переносится без единой правки:</p>
-<pre class="cli-block"><code>&quot;&quot;&quot;ROS-free logic of the ported node: vertical speed command for a guarded descent (ENU, up positive).&quot;&quot;&quot;
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 8 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>&quot;&quot;&quot;ROS-free logic of the ported node: vertical speed command for a guarded descent (ENU, up positive).&quot;&quot;&quot;
 def descent_cmd(z, z_land=0.0, k=0.5, v_max=1.5, slow_alt=2.0, v_slow=0.3):
     &quot;&quot;&quot;z — altitude above the landing point, m. Returns vz, m/s (negative = down).&quot;&quot;&quot;
     err = z - z_land
     if err &lt;= 0.05:
         return 0.0
     limit = v_slow if err &lt; slow_alt else v_max
-    return -min(k * err, limit)</code></pre>
-<pre class="cli-block"><code>from descent_guard import descent_cmd
+    return -min(k * err, limit)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><pre class="cli-block"><code>from descent_guard import descent_cmd
 def test_high_altitude_is_limited():   assert descent_cmd(10.0) == -1.5
 def test_proportional_zone():           assert descent_cmd(2.4) == -1.2
 def test_slow_zone_below_2m():          assert descent_cmd(1.0) == -0.3
-def test_stop_on_ground():              assert descent_cmd(0.03) == 0.0</code></pre>
+def test_stop_on_ground():              assert descent_cmd(0.03) == 0.0</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Обёртка на rclpy (синтаксис проверен <code>py_compile</code>; в окружении автора ROS 2 нет, поэтому не запускалась). Обрати внимание на QoS подписки и таймер вместо цикла:</p>
-<pre class="cli-block"><code># ROS 2 (rclpy) — thin wrapper around the same logic; syntax checked, not run (no ROS 2 here)
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 33 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code># ROS 2 (rclpy) — thin wrapper around the same logic; syntax checked, not run (no ROS 2 here)
 import rclpy
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
@@ -204,9 +204,9 @@ def main():
 
 
 if __name__ == &quot;__main__&quot;:
-    main()</code></pre>
+    main()</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Проверка поведения без ROS: скрипт пишет ROS 1 bag (поза 30 Гц, 10 с снижения с 8 м со скоростью 1 м/с, плюс эталонный выход старого узла на сетке 20 Гц), конвертирует его <code>rosbags-convert</code> в ROS 2 bag в MCAP с типами Jazzy, читает обратно и прогоняет логику двумя способами: как таймер на той же сетке и «наивно» — публикацией прямо в колбэке позы. Нужен только <code>pip install rosbags pytest</code>.</p>
-<pre class="cli-block"><code>&quot;&quot;&quot;ros2-from-ros1 lab without ROS: ROS 1 bag (reference) -&gt; rosbags-convert -&gt; ROS 2 bag -&gt; ported logic -&gt; compare.&quot;&quot;&quot;
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 57 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>&quot;&quot;&quot;ros2-from-ros1 lab without ROS: ROS 1 bag (reference) -&gt; rosbags-convert -&gt; ROS 2 bag -&gt; ported logic -&gt; compare.&quot;&quot;&quot;
 import subprocess, sys, shutil
 from pathlib import Path
 from rosbags.rosbag1 import Writer as W1
@@ -262,9 +262,9 @@ import struct
 f32 = lambda v: struct.unpack(&quot;f&quot;, struct.pack(&quot;f&quot;, v))[0]     # Float32 on the wire
 for name, out in ((&quot;timer port&quot;, timer_port()), (&quot;callback port&quot;, callback_port())):
     same = len(out) == len(ref) and all(abs(f32(a[1]) - b[1]) &lt; 1e-6 and a[0] == b[0] for a, b in zip(out, ref))
-    print(f&quot;{name:13s}: {len(out)} outputs vs {len(ref)} reference -&gt; {&#x27;MATCH&#x27; if same else &#x27;DIFFERENT&#x27;}&quot;)</code></pre>
+    print(f&quot;{name:13s}: {len(out)} outputs vs {len(ref)} reference -&gt; {&#x27;MATCH&#x27; if same else &#x27;DIFFERENT&#x27;}&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Последний скрипт — правила совместимости QoS из документации ROS 2 на типовых случаях переноса:</p>
-<pre class="cli-block"><code>&quot;&quot;&quot;Request-vs-offered QoS rules from the ROS 2 docs (reliability, durability) applied to typical migration cases.&quot;&quot;&quot;
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 17 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>&quot;&quot;&quot;Request-vs-offered QoS rules from the ROS 2 docs (reliability, durability) applied to typical migration cases.&quot;&quot;&quot;
 RANK_REL = {&quot;best_effort&quot;: 0, &quot;reliable&quot;: 1}
 RANK_DUR = {&quot;volatile&quot;: 0, &quot;transient_local&quot;: 1}
 def compatible(pub, sub):
@@ -280,9 +280,9 @@ cases = [
     (&quot;transient_local publisher -&gt; default subscriber (no old samples)&quot;, LATCHED, DEFAULT),
 ]
 for name, pub, sub in cases:
-    print(f&quot;{&#x27;OK &#x27; if compatible(pub, sub) else &#x27;NO &#x27;} {name}&quot;)</code></pre>
+    print(f&quot;{&#x27;OK &#x27; if compatible(pub, sub) else &#x27;NO &#x27;} {name}&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Вывод в окружении автора (Python 3.13, rosbags 0.11.10, pytest 9.2.0):</p>
-<pre class="cli-block"><code>$ python -m pytest -q test_descent_guard.py
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 14 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>$ python -m pytest -q test_descent_guard.py
 4 passed in 0.01s
 $ python migrate_lab.py ./work
 rosbags-convert exit 0 -&gt; [&#x27;flight_ros2.mcap&#x27;, &#x27;metadata.yaml&#x27;]
@@ -295,7 +295,7 @@ NO  MAVROS 2 telemetry (sensor data) -&gt; port with default QoS
 OK  MAVROS 2 telemetry (sensor data) -&gt; port with sensor data
 OK  default publisher -&gt; sensor-data subscriber
 NO  ROS 1 latched map, ported as default -&gt; late subscriber wants transient_local
-OK  transient_local publisher -&gt; default subscriber (no old samples)</code></pre>
+OK  transient_local publisher -&gt; default subscriber (no old samples)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Что здесь видно. Логика прошла тесты и дала на сконвертированном bag те же 200 значений в те же моменты, что эталон, — когда таймер тикает на сетке старого <code>rospy.Rate(20)</code>. «Наивный» перенос в колбэк дал 300 выходов: частота выхода стала частотой входа (30 Гц), и сравнение с эталоном не проходит — это пример «различия во времени» без единой ошибки в логике. Подписка с профилем по умолчанию на телеметрию MAVROS 2 (best effort) несовместима; на опоздавший «защёлкнутый» топик подписчик с transient local получит что-то, только если издатель тоже transient local.</p>
 <p>Самопроверка: лабораторная выполнена, когда <strong>(шаг 5, без ROS)</strong> 4 теста проходят, <code>rosbags-convert</code> завершился с кодом 0 и создал <code>flight_ros2.mcap</code>, в ROS 2 bag 300 сообщений позы и 200 эталонных, «timer port» даёт 200 выходов и MATCH, «callback port» — 300 и DIFFERENT, а <code>qos_check.py</code> печатает NO ровно для двух случаев: sensor data → default и default → transient local; <strong>(свой проект, шаги 1–4)</strong> нарисован граф исходного проекта (узлы, топики, зависимости и место, где проект управляет аппаратом), перенесённый узел — тонкая обёртка <code>rclpy</code> вокруг модуля логики без ROS, тесты логики проходят через pytest, выходы перенесённого узла на сконвертированном bag совпадают с эталонными выходами из шага 2, а в таблице шага 4 каждое найденное различие в поведении отнесено к причине.</p>
 <p><strong>Эталон для самопроверки.</strong> Верный результат: на одних и тех же входах старый и новый узел дают одинаковые выходы, а различия объясняются QoS и временем. Типичные неверные: (1) перенесённый узел «зависает» на вызове сервиса — синхронный вызов внутри колбэка, нужен <code>call_async</code>; (2) узел не получает телеметрию или параметры «не применяются» — подписка не совместима с QoS издателя либо параметр не объявлен через <code>declare_parameter</code>; (3) в узле остался цикл <code>while</code> с <code>rate.sleep()</code> — в ROS 2 его заменяют таймер и колбэки; (4) в шаге 5 у тебя «timer port» дал 199 или 201 выход — сетка таймера сдвинута относительно эталона (старт не с T0 или шаг не 50 мс); (5) <code>rosbags-convert</code> падает на своём типе — тип не зарегистрирован в typestore.</p>

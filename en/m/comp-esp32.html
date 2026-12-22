@@ -126,7 +126,7 @@
 <h4 id="shag-1-ekho-mezhdu-pultom-i-esp32" class="md-subheading">Step 1. Echo between the radio and the ESP32</h4>
 <ol><li>On the radio: Hardware → AUX1 → Lua mode, 115200.</li><li>The script <code>/SCRIPTS/TOOLS/echo.lua</code> on the radio sends a line and prints the reply.</li><li>On the PC, instead of the ESP32: a USB-UART and a terminal (<code>picocom -b 115200 /dev/ttyUSB0</code>). Pass criterion: a line of 200+ characters makes the round trip without loss.</li><li>Only after that, the ESP32.</li></ol>
 <h4 id="shag-2-karkas-proshivki-esp32-platformio-arduino" class="md-subheading">Step 2. ESP32 firmware skeleton (PlatformIO, Arduino)</h4>
-<pre class="cli-block"><code>#include &lt;Arduino.h&gt;
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">C++ · lines: 58 · expand to read, or copy</summary><pre class="cli-block"><code>#include &lt;Arduino.h&gt;
 #include &lt;WiFi.h&gt;
 #include &lt;esp_wifi.h&gt;
 
@@ -183,9 +183,9 @@ void loop() {
     disarmedSince = 0;                // a gap breaks &quot;continuously disarmed&quot;
     if (mode == Mode::GROUND) enterFlight();   // lost the radio: fail safe
   }
-}</code></pre>
+}</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="shag-3-vidzhet-edgetx-s-obshchim-tick" class="md-subheading">Step 3. An EdgeTX widget with a shared tick()</h4>
-<pre class="cli-block"><code>-- companion.lua (widget): send the S-line every 500 ms whether visible or not
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">companion.lua · Lua · lines: 25 · expand to read, or copy</summary><pre class="cli-block"><code>-- companion.lua (widget): send the S-line every 500 ms whether visible or not
 -- protocol: S,&lt;mode&gt;,&lt;armed&gt;,&lt;vbat&gt;,&lt;rssi&gt;\n  (see docs/protocol.md)
 local lastSend = 0
 
@@ -209,7 +209,7 @@ local function refresh(widget, event, touch)
   lcd.drawText(widget.zone.x, widget.zone.y, &quot;companion link&quot;, SMLSIZE)
 end
 
-return { name = &quot;Companion&quot;, create = create, update = update, refresh = refresh, background = background }</code></pre>
+return { name = &quot;Companion&quot;, create = create, update = update, refresh = refresh, background = background }</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The source of truth for &quot;arm&quot; is the switch plus the heartbeat, not the state from CRSF telemetry: that may be missing or late.</p>
 <h4 id="shag-4-struktura-repozitoriya" class="md-subheading">Step 4. Repository layout</h4>
 <p><code>firmware/</code> (PlatformIO), <code>lua/</code> (radio scripts), <code>web/</code> (the settings page, served by the ESP32), <code>docs/</code> (the message protocol). The protocol is a separate document: every line, its fields, and who is allowed to send it.</p>

@@ -139,7 +139,7 @@
 <p>A table: what was replaced, how many lines of logic became testable without ROS, which behavior differences you found (usually QoS and time).</p>
 <h4 id="shag-5-razobrannyy-perenos-na-sinteticheskom-polete" class="md-subheading">Step 5. A worked port on a synthetic flight (done, without ROS)</h4>
 <p>Steps 1–4 need a real project and ROS; this step runs on any machine with Python 3 and shows the whole cycle on a small node. A &quot;descent guard&quot; node subscribes to the MAVROS pose and publishes a vertical speed 20 times a second: no faster than 1.5 m/s, below 2 m no faster than 0.3 m/s, on the ground 0. The old rospy node (for reading, not run):</p>
-<pre class="cli-block"><code># ROS 1 (rospy) — the node being ported; shown for reading, not run (no ROS 1 here)
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 19 · expand to read, or copy</summary><pre class="cli-block"><code># ROS 1 (rospy) — the node being ported; shown for reading, not run (no ROS 1 here)
 import rospy
 from geometry_msgs.msg import PoseStamped
 from std_msgs.msg import Float32
@@ -157,23 +157,23 @@ rate = rospy.Rate(20)
 while not rospy.is_shutdown():
     if z is not None:
         pub.publish(Float32(descent_cmd(z)))
-    rate.sleep()</code></pre>
+    rate.sleep()</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The ROS-free logic is moved into a module and covered by tests; it carries over without a single change:</p>
-<pre class="cli-block"><code>&quot;&quot;&quot;ROS-free logic of the ported node: vertical speed command for a guarded descent (ENU, up positive).&quot;&quot;&quot;
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 8 · expand to read, or copy</summary><pre class="cli-block"><code>&quot;&quot;&quot;ROS-free logic of the ported node: vertical speed command for a guarded descent (ENU, up positive).&quot;&quot;&quot;
 def descent_cmd(z, z_land=0.0, k=0.5, v_max=1.5, slow_alt=2.0, v_slow=0.3):
     &quot;&quot;&quot;z — altitude above the landing point, m. Returns vz, m/s (negative = down).&quot;&quot;&quot;
     err = z - z_land
     if err &lt;= 0.05:
         return 0.0
     limit = v_slow if err &lt; slow_alt else v_max
-    return -min(k * err, limit)</code></pre>
-<pre class="cli-block"><code>from descent_guard import descent_cmd
+    return -min(k * err, limit)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><pre class="cli-block"><code>from descent_guard import descent_cmd
 def test_high_altitude_is_limited():   assert descent_cmd(10.0) == -1.5
 def test_proportional_zone():           assert descent_cmd(2.4) == -1.2
 def test_slow_zone_below_2m():          assert descent_cmd(1.0) == -0.3
-def test_stop_on_ground():              assert descent_cmd(0.03) == 0.0</code></pre>
+def test_stop_on_ground():              assert descent_cmd(0.03) == 0.0</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The rclpy wrapper (syntax checked with <code>py_compile</code>; the author&#x27;s environment has no ROS 2, so it was not run). Note the subscription QoS and the timer instead of the loop:</p>
-<pre class="cli-block"><code># ROS 2 (rclpy) — thin wrapper around the same logic; syntax checked, not run (no ROS 2 here)
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 33 · expand to read, or copy</summary><pre class="cli-block"><code># ROS 2 (rclpy) — thin wrapper around the same logic; syntax checked, not run (no ROS 2 here)
 import rclpy
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
@@ -205,9 +205,9 @@ def main():
 
 
 if __name__ == &quot;__main__&quot;:
-    main()</code></pre>
+    main()</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Checking the behavior without ROS: the script writes a ROS 1 bag (pose at 30 Hz, a 10 s descent from 8 m at 1 m/s, plus the reference output of the old node on a 20 Hz grid), converts it with <code>rosbags-convert</code> into a ROS 2 bag in MCAP with Jazzy types, reads it back and runs the logic two ways: as a timer on the same grid and &quot;naively&quot;, publishing directly in the pose callback. All you need is <code>pip install rosbags pytest</code>.</p>
-<pre class="cli-block"><code>&quot;&quot;&quot;ros2-from-ros1 lab without ROS: ROS 1 bag (reference) -&gt; rosbags-convert -&gt; ROS 2 bag -&gt; ported logic -&gt; compare.&quot;&quot;&quot;
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 57 · expand to read, or copy</summary><pre class="cli-block"><code>&quot;&quot;&quot;ros2-from-ros1 lab without ROS: ROS 1 bag (reference) -&gt; rosbags-convert -&gt; ROS 2 bag -&gt; ported logic -&gt; compare.&quot;&quot;&quot;
 import subprocess, sys, shutil
 from pathlib import Path
 from rosbags.rosbag1 import Writer as W1
@@ -263,9 +263,9 @@ import struct
 f32 = lambda v: struct.unpack(&quot;f&quot;, struct.pack(&quot;f&quot;, v))[0]     # Float32 on the wire
 for name, out in ((&quot;timer port&quot;, timer_port()), (&quot;callback port&quot;, callback_port())):
     same = len(out) == len(ref) and all(abs(f32(a[1]) - b[1]) &lt; 1e-6 and a[0] == b[0] for a, b in zip(out, ref))
-    print(f&quot;{name:13s}: {len(out)} outputs vs {len(ref)} reference -&gt; {&#x27;MATCH&#x27; if same else &#x27;DIFFERENT&#x27;}&quot;)</code></pre>
+    print(f&quot;{name:13s}: {len(out)} outputs vs {len(ref)} reference -&gt; {&#x27;MATCH&#x27; if same else &#x27;DIFFERENT&#x27;}&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The last script applies the QoS compatibility rules from the ROS 2 documentation to typical porting cases:</p>
-<pre class="cli-block"><code>&quot;&quot;&quot;Request-vs-offered QoS rules from the ROS 2 docs (reliability, durability) applied to typical migration cases.&quot;&quot;&quot;
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 17 · expand to read, or copy</summary><pre class="cli-block"><code>&quot;&quot;&quot;Request-vs-offered QoS rules from the ROS 2 docs (reliability, durability) applied to typical migration cases.&quot;&quot;&quot;
 RANK_REL = {&quot;best_effort&quot;: 0, &quot;reliable&quot;: 1}
 RANK_DUR = {&quot;volatile&quot;: 0, &quot;transient_local&quot;: 1}
 def compatible(pub, sub):
@@ -281,9 +281,9 @@ cases = [
     (&quot;transient_local publisher -&gt; default subscriber (no old samples)&quot;, LATCHED, DEFAULT),
 ]
 for name, pub, sub in cases:
-    print(f&quot;{&#x27;OK &#x27; if compatible(pub, sub) else &#x27;NO &#x27;} {name}&quot;)</code></pre>
+    print(f&quot;{&#x27;OK &#x27; if compatible(pub, sub) else &#x27;NO &#x27;} {name}&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Output in the author&#x27;s environment (Python 3.13, rosbags 0.11.10, pytest 9.2.0):</p>
-<pre class="cli-block"><code>$ python -m pytest -q test_descent_guard.py
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 14 · expand to read, or copy</summary><pre class="cli-block"><code>$ python -m pytest -q test_descent_guard.py
 4 passed in 0.01s
 $ python migrate_lab.py ./work
 rosbags-convert exit 0 -&gt; [&#x27;flight_ros2.mcap&#x27;, &#x27;metadata.yaml&#x27;]
@@ -296,7 +296,7 @@ NO  MAVROS 2 telemetry (sensor data) -&gt; port with default QoS
 OK  MAVROS 2 telemetry (sensor data) -&gt; port with sensor data
 OK  default publisher -&gt; sensor-data subscriber
 NO  ROS 1 latched map, ported as default -&gt; late subscriber wants transient_local
-OK  transient_local publisher -&gt; default subscriber (no old samples)</code></pre>
+OK  transient_local publisher -&gt; default subscriber (no old samples)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>What this shows. The logic passed its tests and produced, on the converted bag, the same 200 values at the same times as the reference, when the timer ticks on the grid of the old <code>rospy.Rate(20)</code>. The &quot;naive&quot; port into the callback produced 300 outputs: the output rate became the input rate (30 Hz), and the comparison with the reference fails. That is an example of a &quot;timing difference&quot; without a single error in the logic. A default-profile subscription to MAVROS 2 telemetry (best effort) is incompatible; on a late &quot;latched&quot; topic a transient local subscriber gets anything only if the publisher is transient local too.</p>
 <p>Self-check: the lab is done when <strong>(step 5, without ROS)</strong> the 4 tests pass, <code>rosbags-convert</code> exited with code 0 and created <code>flight_ros2.mcap</code>, the ROS 2 bag holds 300 pose messages and 200 reference messages, &quot;timer port&quot; gives 200 outputs and MATCH, &quot;callback port&quot; 300 and DIFFERENT, and <code>qos_check.py</code> prints NO for exactly two cases: sensor data → default and default → transient local; <strong>(your own project, steps 1–4)</strong> the graph of the original project is drawn (nodes, topics, dependencies and the place where the project controls the vehicle), the ported node is a thin <code>rclpy</code> wrapper around a ROS-free logic module, the logic tests pass under pytest, the outputs of the ported node on the converted bag match the reference outputs from step 2, and in the step 4 table every behavior difference you found is attributed to a cause.</p>
 <p><strong>Reference for the self-check.</strong> The correct result: on the same inputs the old and the new node give the same outputs, and the differences are explained by QoS and time. Typical wrong results: (1) the ported node &quot;hangs&quot; on a service call: a synchronous call inside a callback, you need <code>call_async</code>; (2) the node gets no telemetry, or parameters &quot;do not apply&quot;: the subscription is incompatible with the publisher&#x27;s QoS, or the parameter was not declared with <code>declare_parameter</code>; (3) a <code>while</code> loop with <code>rate.sleep()</code> remained in the node: in ROS 2 it is replaced by a timer and callbacks; (4) in step 5 your &quot;timer port&quot; gave 199 or 201 outputs: the timer grid is shifted relative to the reference (it does not start at T0, or the step is not 50 ms); (5) <code>rosbags-convert</code> fails on your own type: the type is not registered in the typestore.</p>

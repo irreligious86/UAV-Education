@@ -120,14 +120,14 @@
 <div class="gc-callout lab-card" data-state="info"><p><strong>Паспорт лабораторної</strong></p>
 <ul><li><strong>Мета:</strong> підняти на Raspberry Pi зв&#x27;язок із FC через <code>mavlink-router</code>, власний systemd-сервіс зі сторожовим таймером, перевірити живлення і температуру під навантаженням і відпрацювати відмову живлення Pi</li><li><strong>Обладнання і ПЗ:</strong> Raspberry Pi з UART <code>/dev/serial0</code> на 921600, FC на столі, BEC, Python venv <code>~/uav</code> (pymavlink, MAVProxy), <code>mavlink-router</code>, systemd, <code>stress-ng</code>, <code>vcgencmd</code>; радіатор або обдув</li><li><strong>Вихідні дані:</strong> немає; конфігурація <code>/etc/mavlink-router/main.conf</code>, скрипт <code>/opt/uav/telemetry_logger.py</code> і юніт <code>uav-telemetry.service</code> — у тексті кроків 2–3</li><li><strong>Кроки:</strong> 1–3 — стіл (порт, маршрутизатор, сервіс зі сторожовим таймером); 4 — стіл під навантаженням (живлення і температура); 5 — стіл без пропелерів (10 вимкнень живлення Pi поспіль)</li><li><strong>Очікуваний результат:</strong> heartbeat через маршрутизатор у кількох клієнтів; <code>Watchdog timeout</code> у журналі й перезапуск; бюджет живлення; таблиця температури і <code>get_throttled</code> раз на 10 с; підсумок 10 вимкнень</li><li><strong>Критерії зарахування:</strong> GCS на 14550 і скрипт на 14551 або 5760 одночасно; <code>Watchdog timeout</code> через 10 с після <code>kill -STOP</code>; на роз&#x27;ємі Pi не менше ~4.9 В; <code>0x0</code> у <code>get_throttled</code>; 10 вимкнень без ручного втручання; повністю — у «Самоперевірці» наприкінці</li><li><strong>Типові помилки:</strong> сервіс перезапускається без помилок у лозі — <code>WatchdogSec</code> задано, а скрипт не надсилає <code>WATCHDOG=1</code>; другий скрипт не відкриває порт — <code>/dev/serial0</code> зайнятий першим; алгоритм на борту повільніший — тротлінг через температуру або просідання живлення</li><li><strong>Безпека:</strong> <code>arm throttle</code> на столі — лише без пропелерів; Pi на BEC від польотної батареї — пропелери зняті на весь тест; <code>TcpServerPort=5760</code> відкритий для всієї Wi-Fi: пароль на Wi-Fi, <code>TcpServerPort=0</code> під час роботи лише через 14551, перед польотом перевірити <code>ss -tn</code></li></ul></div>
 <h4 id="shag-1-port-i-proverka" class="md-subheading">Крок 1. Порт і перевірка</h4>
-<pre class="cli-block"><code>sudo raspi-config        # Interface Options -&gt; Serial Port: login shell NO, hardware YES
+<div class="code-block"><pre class="cli-block"><code>sudo raspi-config        # Interface Options -&gt; Serial Port: login shell NO, hardware YES
 sudo reboot
 python3 -m venv ~/uav &amp;&amp; . ~/uav/bin/activate &amp;&amp; pip install pymavlink MAVProxy
-mavproxy.py --master=/dev/serial0 --baudrate 921600</code></pre>
+mavproxy.py --master=/dev/serial0 --baudrate 921600</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Починаючи з Bookworm, <code>pip</code> поза віртуальним оточенням пакети не встановлює (<code>externally-managed-environment</code>), тому — venv <code>~/uav</code>. Побачив heartbeat і параметри — зв&#x27;язок є. Команду <code>arm throttle</code> на столі давати лише без пропелерів.</p>
 <h4 id="shag-2-marshrutizator" class="md-subheading">Крок 2. Маршрутизатор</h4>
 <p>Приклад конфігурації <code>mavlink-router</code> (<code>/etc/mavlink-router/main.conf</code>):</p>
-<pre class="cli-block"><code>[General]
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 17 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>[General]
 TcpServerPort=5760
 ReportStats=false
 
@@ -143,11 +143,11 @@ Port=14550
 [UdpEndpoint local]
 Mode=Server
 Address=127.0.0.1
-Port=14551</code></pre>
+Port=14551</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>GCS на ноутбуці отримує потік на 14550, локальні скрипти підключаються до <code>udpout:127.0.0.1:14551</code> або <code>tcp:127.0.0.1:5760</code>. <code>TcpServerPort=5760</code> слухає на всіх мережевих інтерфейсах Pi, а не лише на 127.0.0.1: будь-який пристрій у тій самій Wi-Fi може підключитися як друга GCS і командувати апаратом. Захисти Wi-Fi паролем, постав <code>TcpServerPort=0</code>, якщо локальні скрипти використовують лише 14551, і перед кожним польотом перевір <code>ss -tn</code>, що підключено лише очікуваних клієнтів.</p>
 <h4 id="shag-3-svoy-servis-so-storozhevym-taymerom" class="md-subheading">Крок 3. Власний сервіс зі сторожовим таймером</h4>
 <p><code>/opt/uav/telemetry_logger.py</code> — пише позицію і батарею в CSV і раз на цикл повідомляє systemd, що живий:</p>
-<pre class="cli-block"><code>import csv, os, socket, time
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 27 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>import csv, os, socket, time
 from pymavlink import mavutil
 
 def sd_notify(msg: str) -&gt; bool:
@@ -173,9 +173,9 @@ with open(&quot;/var/log/uav/telemetry.csv&quot;, &quot;a&quot;, newline=&quot;&
         if msg is not None:
             w.writerow([time.monotonic(), msg.get_type(), msg.to_dict()])
             f.flush()
-        sd_notify(&quot;WATCHDOG=1&quot;)             # the loop is alive even when no message came</code></pre>
+        sd_notify(&quot;WATCHDOG=1&quot;)             # the loop is alive even when no message came</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><code>/etc/systemd/system/uav-telemetry.service</code>:</p>
-<pre class="cli-block"><code>[Unit]
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">INI · рядків: 17 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>[Unit]
 Description=UAV telemetry logger
 After=mavlink-router.service
 Requires=mavlink-router.service
@@ -191,10 +191,10 @@ User=pilot
 LogsDirectory=uav
 
 [Install]
-WantedBy=multi-user.target</code></pre>
-<pre class="cli-block"><code>sudo systemctl daemon-reload
+WantedBy=multi-user.target</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><pre class="cli-block"><code>sudo systemctl daemon-reload
 sudo systemctl enable --now uav-telemetry
-journalctl -u uav-telemetry -f</code></pre>
+journalctl -u uav-telemetry -f</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><code>pilot</code> — умовне ім&#x27;я: з 2022 року в Raspberry Pi OS немає типового користувача <code>pi</code>, підстав у <code>User=</code> і в шлях <code>ExecStart=</code> користувача, створеного в Raspberry Pi Imager. <code>LogsDirectory=uav</code> — systemd сам створює <code>/var/log/uav</code> і власником робить цього користувача; без цього скрипт без прав root не зможе створити каталог у <code>/var/log</code>, і сервіс піде в цикл перезапусків. Перевірка сторожового таймера: <code>sudo kill -STOP $(systemctl show -p MainPID --value uav-telemetry)</code> заморожує процес — через 10 с у журналі буде <code>Watchdog timeout</code>, і systemd перезапустить сервіс.</p>
 <h4 id="shag-4-pitanie-i-temperatura-pod-nagruzkoy" class="md-subheading">Крок 4. Живлення і температура під навантаженням</h4>
 <p>Навантажити CPU (<code>stress-ng --cpu 4 --timeout 300s</code> або власний алгоритм зору) і раз на 10 с записувати <code>vcgencmd measure_temp</code> і <code>vcgencmd get_throttled</code>. Записати: через скільки секунд почався тротлінг (якщо почався), чи було просідання живлення. Повторити з радіатором або обдувом та з іншим BEC. Якщо Pi живиться від BEC апарата на польотній батареї — пропелери зняті на весь тест.</p>

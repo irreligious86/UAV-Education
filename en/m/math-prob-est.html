@@ -120,7 +120,7 @@
 <h4 id="shag-1-pasport-giroskopa-iz-zapisi" class="md-subheading">Step 1. A gyro datasheet from a recording</h4>
 <p>Record 10–30 minutes of IMU data at rest (<code>IMU</code> in ArduPilot DataFlash, or, with the raw IMU bit in <code>LOG_BITMASK</code>, raw <code>GYR</code>/<code>ACC</code> at the sensor rate; or <code>sensor_gyro</code> in a ulog; or Blackbox on the bench without arming). For each axis, find the bias and σ and plot a histogram with a Gaussian overlaid. Check the fraction of samples beyond ±3σ; for a Gaussian it is 0.3 %.</p>
 <h4 id="shag-2-allan-deviation" class="md-subheading">Step 2. Allan deviation</h4>
-<pre class="cli-block"><code>import numpy as np
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 12 · expand to read, or copy</summary><pre class="cli-block"><code>import numpy as np
 
 def allan_dev(x, fs, taus):
     &quot;&quot;&quot;Overlapping Allan deviation of a rate signal x (sampled at fs) for averaging times taus (s).&quot;&quot;&quot;
@@ -131,7 +131,7 @@ def allan_dev(x, fs, taus):
         if m &lt; 1 or 3 * m &gt; len(theta): out.append(np.nan); continue
         d = theta[2*m:] - 2*theta[m:-m] + theta[:-2*m]
         out.append(np.sqrt(np.mean(d**2) / (2 * tau**2)))
-    return np.array(out)</code></pre>
+    return np.array(out)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Plot it log-log for τ from 0.01 to 300 s. Find the ARW (the value on the −½ slope at τ = 1 s) and the bias instability (the minimum). Compare with the chip datasheet (ICM-42688: ~0.0028 °/s/√Hz). Convert it to rad/s/√Hz (0.0028 °/s/√Hz = 4.9·10⁻⁵ rad/s/√Hz) and then to an rms rate in rad/s over the sensor bandwidth (× √bandwidth, e.g. × √200 ≈ 7·10⁻⁴ rad/s), which are the units of <code>EK3_GYRO_P_NSE</code> (rad/s). The default 0.015 is about 20 times larger, which is the margin for vibration and model errors.</p>
 <h4 id="shag-3-sliyanie-vruchnuyu" class="md-subheading">Step 3. Fusion by hand</h4>
 <p>The barometer gives 101.3 m with σ = 0.5 m, the rangefinder 100.2 m with σ = 0.1 m. Find the optimal estimate and its σ (answer: ≈100.24 m, σ ≈ 0.098 m). Then &quot;break&quot; the rangefinder: 95 m with the same σ. A filter with 3σ gates should reject the measurement; check by calculation why (an innovation of 6.3 m with S = √(0.5² + 0.1²) ≈ 0.51 m).</p>

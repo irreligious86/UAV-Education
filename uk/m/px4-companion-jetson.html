@@ -122,7 +122,7 @@
 <ul><li><strong>Мета:</strong> розрахувати бюджет каналу і живлення Jetson, знайти робочий UART, підняти канали MAVLink і uXRCE-DDS до PX4 з автозапуском агента і перевірити Jetson на тротлінг під навантаженням</li><li><strong>Обладнання та ПЗ:</strong> Python 3 (<code>link_lab.py</code>); Jetson Orin Nano, Pixhawk (TELEM2), перемичка на піни 8 і 10, окремий DC-DC; pymavlink, <code>MicroXRCEAgent</code>, ROS 2, systemd, <code>tegrastats</code></li><li><strong>Вихідні дані:</strong> результати лабораторної <a class="lesson-ref" href="px4-ros2.html" data-lesson-ref="px4-ros2"><code>px4-ros2</code></a> для PX4 1.17.0 у скрипті: <code>DDS_ALL_CAPS</code> = 107495 B/s і <code>DDS_TYPICAL</code></li><li><strong>Кроки:</strong> 0 — розрахунок (бюджет каналу і живлення), 1–6 — стенд без пропів (підготовка Jetson, петля UART, MAVLink, uXRCE-DDS, автозапуск агента, тепло під навантаженням)</li><li><strong>Очікуваний результат:</strong> вивід <code>link_lab.py</code>; режим потужності; «свій» порт; частоти ATTITUDE і LOCAL_POSITION_NED; частота <code>vehicle_attitude</code> і <code>Payload tx</code>; час повернення агента; <code>tegra.log</code> із моментом тротлінгу і затримкою детекції до і після</li><li><strong>Критерії зарахування:</strong> 92160 і 46080 B/s для 921600; 117 % / 72 % / 36 %; −1062731518 для 192.168.1.2; 2.53 A для 25 Вт на 4S; петля OK на одному порту; <code>Payload tx</code> нижче 50 % ємності; агент повертається сам; 20 хвилин детектора в корпусі — момент тротлінгу знайдено або його немає, затримку до і після записано; повністю — у «Самоперевірці» наприкінці</li><li><strong>Типові помилки:</strong> OK немає на жодному порту — піни не ті або UART вимкнено в device tree; MAVLink працює, а DDS ні — <code>MAV_1_CONFIG</code> не Disabled, інша швидкість або агент v3.x; затримка детекції виросла вдвічі — тротлінг у корпусі без обдуву</li><li><strong>Безпека:</strong> пропелери знято до кінця стенда; Jetson — від свого DC-DC; відбій при просіданні входу Jetson більше ніж на 5 %, перезавантаженні Jetson на стенді, <code>Payload tx</code> вище 50 %, обриві сесії агента або <code>timesync converged: false</code>; перед польотом задати <code>COM_OBL_RC_ACT</code> (0 Position або 4 Land), політ — за заходом 3 <a class="lesson-ref" href="px4-ros2.html" data-lesson-ref="px4-ros2"><code>px4-ros2</code></a></li></ul></div>
 <h4 id="shag-0-byudzhet-kanala-i-pitaniya-raschet-bez-zheleza" class="md-subheading">Крок 0. Бюджет каналу і живлення (розрахунок, без заліза)</h4>
 <p>Перед паянням порахуй, що саме піде по проводу і скільки струму візьме Jetson. Скрипт нижче запускається на будь-якому комп&#x27;ютері з Python 3; числа <code>DDS_ALL_CAPS</code> і <code>DDS_TYPICAL</code> — результат лабораторної <a class="lesson-ref" href="px4-ros2.html" data-lesson-ref="px4-ros2"><code>px4-ros2</code></a> для PX4 1.17.0. Збережи як <code>link_lab.py</code>:</p>
-<pre class="cli-block"><code>&quot;&quot;&quot;Jetson &lt;-&gt; PX4 link budget: UART capacity, MAVLink auto rate, uXRCE-DDS load, agent IP, latency, power.&quot;&quot;&quot;
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 40 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>&quot;&quot;&quot;Jetson &lt;-&gt; PX4 link budget: UART capacity, MAVLink auto rate, uXRCE-DDS load, agent IP, latency, power.&quot;&quot;&quot;
 import ipaddress
 import struct
 
@@ -161,9 +161,9 @@ print(&quot;\n6) Battery-side current of the Jetson DC-DC (module + 5 W carrier/
 for mode_w in (15, 25):
     for cells, vmin in ((4, 13.2), (6, 19.8)):
         i = (mode_w + 5) / 0.9 / vmin
-        print(f&quot;   {mode_w} W mode, {cells}S at {vmin} V: {i:.2f} A, size the converter for {1.5 * (mode_w + 5):.0f} W&quot;)</code></pre>
+        print(f&quot;   {mode_w} W mode, {cells}S at {vmin} V: {i:.2f} A, size the converter for {1.5 * (mode_w + 5):.0f} W&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Вивід <code>python3 link_lab.py</code> (2026-11-26):</p>
-<pre class="cli-block"><code>1) UART capacity (8N1 = 10 bit per byte) and MAV_1_RATE = 0 (PX4 uses baud/20):
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · рядків: 30 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>1) UART capacity (8N1 = 10 bit per byte) and MAV_1_RATE = 0 (PX4 uses baud/20):
      921600 baud:  92160 B/s raw, MAVLink auto rate  46080 B/s
     1500000 baud: 150000 B/s raw, MAVLink auto rate  75000 B/s
     3000000 baud: 300000 B/s raw, MAVLink auto rate 150000 B/s
@@ -192,28 +192,28 @@ for mode_w in (15, 25):
    15 W mode, 4S at 13.2 V: 1.68 A, size the converter for 30 W
    15 W mode, 6S at 19.8 V: 1.12 A, size the converter for 30 W
    25 W mode, 4S at 13.2 V: 2.53 A, size the converter for 45 W
-   25 W mode, 6S at 19.8 V: 1.68 A, size the converter for 45 W</code></pre>
+   25 W mode, 6S at 19.8 V: 1.68 A, size the converter for 45 W</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Як читати. Пункт 1 — ємність проводу і смуга, яку MAVLink візьме сам при <code>MAV_1_RATE</code> = 0. Пункт 2 — рішення щодо швидкості: на 921600 повний набір DDS-топіків не вміщується, на 1.5 Мбод займає 72 %, на 3 Мбод — 36 %; якщо Pixhawk і Jetson на твоєму кабелі стійко працюють на 3 Мбод (перевіряється петлею кроку 2 на цій швидкості), це найпростіший запас. Пункт 4 — значення для <code>UXRCE_DDS_AG_IP</code>, якщо зв&#x27;язок через Ethernet: перші два збігаються з прикладами з опису параметра в PX4, тож формулу перевірено. Пункт 6 — від нього залежить вибір DC-DC і переріз проводу живлення Jetson.</p>
 <h4 id="shag-1-podgotovka-jetson" class="md-subheading">Крок 1. Підготовка Jetson</h4>
-<pre class="cli-block"><code>sudo usermod -aG dialout $USER        # access to serial ports (log out and in)
+<div class="code-block"><pre class="cli-block"><code>sudo usermod -aG dialout $USER        # access to serial ports (log out and in)
 systemctl status nvgetty              # on boards where the header UART is a console, stop it:
 sudo systemctl disable --now nvgetty
-sudo nvpmodel -q                      # current power mode</code></pre>
+sudo nvpmodel -q                      # current power mode</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Запиши режим потужності. Для Orin Nano 8 ГБ, прошитого конфігурацією Super, очікувані режими 15 Вт, 25 Вт і MAXN SUPER; якщо у списку лише 7 і 15 Вт — плату прошито без Super (розділ «Який Jetson і яка система»).</p>
 <h4 id="shag-2-nayti-svoy-uart-petley" class="md-subheading">Крок 2. Знайти «свій» UART петлею</h4>
 <p>Перемичка між пінами 8 і 10, Pixhawk не підключено. Для кожного кандидата:</p>
-<pre class="cli-block"><code>import serial, sys
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 8 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>import serial, sys
 for dev in (&quot;/dev/ttyTHS0&quot;, &quot;/dev/ttyTHS1&quot;):
     try:
         with serial.Serial(dev, 921600, timeout=0.2) as s:
             s.reset_input_buffer(); s.write(b&quot;loopback-test\n&quot;)
             print(dev, &quot;OK&quot; if s.readline() == b&quot;loopback-test\n&quot; else &quot;no echo&quot;)
     except serial.SerialException as e:
-        print(dev, &quot;error:&quot;, e)</code></pre>
+        print(dev, &quot;error:&quot;, e)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Рівно один порт має відповісти OK — це і є піни 8/10 на твоїй системі. «Permission denied» — група dialout або консоль на порту; «no echo» на обох — піни не ті або UART вимкнено в device tree (Jetson-IO: <code>sudo /opt/nvidia/jetson-io/jetson-io.py</code>). Якщо плануєш 3 Мбод, повтори петлю з <code>3000000</code> замість <code>921600</code>: петля перевіряє UART Jetson, але не кабель до Pixhawk — фінальна перевірка швидкості робиться в кроці 4 за лічильником <code>Payload tx</code> без обривів сесії.</p>
 <h4 id="shag-3-mavlink-kanal" class="md-subheading">Крок 3. MAVLink-канал</h4>
 <p>Параметри PX4 у QGC: <code>MAV_1_CONFIG = TELEM 2</code>, <code>MAV_1_MODE = Onboard</code>, <code>SER_TEL2_BAUD = 921600</code>, перезавантаження. Перемичку зняти, підключити TX/RX/GND (живлення Jetson — від свого DC-DC, пропелери знято на весь час кроків 3–6). Перевірка:</p>
-<pre class="cli-block"><code>from pymavlink import mavutil
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · рядків: 9 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>from pymavlink import mavutil
 m = mavutil.mavlink_connection(&quot;/dev/ttyTHS1&quot;, baud=921600)   # your port from step 2
 m.wait_heartbeat(); print(&quot;sys&quot;, m.target_system, &quot;comp&quot;, m.target_component)
 import time, collections
@@ -221,18 +221,18 @@ cnt, t0 = collections.Counter(), time.time()
 while time.time() - t0 &lt; 10:
     msg = m.recv_match(type=[&quot;ATTITUDE&quot;, &quot;LOCAL_POSITION_NED&quot;], blocking=True, timeout=1)
     if msg: cnt[msg.get_type()] += 1
-print({k: v / 10 for k, v in cnt.items()}, &quot;Hz&quot;)</code></pre>
+print({k: v / 10 for k, v in cnt.items()}, &quot;Hz&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Записати частоти ATTITUDE і LOCAL_POSITION_NED.</p>
 <h4 id="shag-4-uxrce-dds-kanal" class="md-subheading">Крок 4. uXRCE-DDS-канал</h4>
 <p><code>MAV_1_CONFIG = Disabled</code>, <code>UXRCE_DDS_CFG = TELEM2</code>, перезавантаження. На Jetson:</p>
-<pre class="cli-block"><code>MicroXRCEAgent serial --dev /dev/ttyTHS1 -b 921600   # your port from step 2
+<div class="code-block"><pre class="cli-block"><code>MicroXRCEAgent serial --dev /dev/ttyTHS1 -b 921600   # your port from step 2
 ros2 topic list | grep fmu                     # versioned names, e.g. ..._v1 since PX4 1.16/1.17
 ros2 topic hz /fmu/out/vehicle_attitude
-ros2 topic echo --once /fmu/out/timesync_status</code></pre>
+ros2 topic echo --once /fmu/out/timesync_status</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Порівняти частоту <code>vehicle_attitude</code> з ATTITUDE з кроку 3. У консолі PX4 (MAVLink Shell у QGC через USB) — <code>uxrce_dds_client status</code>: записати <code>Payload tx</code> і порівняти з половиною ємності з кроку 0 (~46 000 із 92 160 байт/с при 921600: <code>Payload tx</code> не рахує заголовки).</p>
 <h4 id="shag-5-avtozapusk-agenta" class="md-subheading">Крок 5. Автозапуск агента</h4>
 <p><code>/etc/systemd/system/xrce-agent.service</code> (в <code>ExecStart</code> — свій порт із кроку 2, <code>ttyTHS0</code> або <code>ttyTHS1</code>):</p>
-<pre class="cli-block"><code>[Unit]
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">INI · рядків: 12 · розгорни, щоб прочитати, або скопіюй</summary><pre class="cli-block"><code>[Unit]
 Description=Micro XRCE-DDS Agent for PX4
 After=network.target
 
@@ -243,7 +243,7 @@ RestartSec=2
 User=nvidia
 
 [Install]
-WantedBy=multi-user.target</code></pre>
+WantedBy=multi-user.target</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><code>sudo systemctl enable --now xrce-agent</code>; перевірити, що після <code>sudo kill</code> агента топіки повертаються самі — у межах ~10 с (орієнтир курсу: 2 с <code>RestartSec</code> + ~3 с на три пропущені пінги + перестворення сесії); заміряй і запиши свій час. Шлях до бінарника, користувач і порт — свої. Клієнт PX4 перепідключається сам: при зникненні агента після трьох пропущених пінгів (~3 с) він перестворює сесію, тож FC перезавантажувати не потрібно (висновок із коду; якщо <code>/fmu/in/*</code> після перезапуску не доходять — увімкни <code>UXRCE_DDS_RX_TO</code>).</p>
 <h4 id="shag-6-teplo-pod-nagruzkoy" class="md-subheading">Крок 6. Тепло під навантаженням</h4>
 <p>Запустити детектор (модуль «Комп&#x27;ютерний зір») на 20 хвилин у корпусі, писати <code>tegrastats --interval 1000 --logfile tegra.log</code>. Знайти момент тротлінгу (частота GPU падає, температура біля межі) і затримку детекції до і після.</p>

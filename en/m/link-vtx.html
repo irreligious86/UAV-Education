@@ -93,13 +93,13 @@
 <h4 id="zachem-tablitsa" class="md-subheading">Why a table</h4>
 <p>VTX control protocols (SmartAudio, IRC Tramp, MSP) send either a band/channel number or a frequency. So that the OSD and the radio show the right values, Betaflight keeps a table: a list of bands, 8 channels in each, and a list of power levels.</p>
 <h4 id="sintaksis" class="md-subheading">Syntax</h4>
-<pre class="cli-block"><code>vtxtable bands 5
+<div class="code-block"><pre class="cli-block"><code>vtxtable bands 5
 vtxtable channels 8
 vtxtable band 1 BOSCAM_A A FACTORY 5865 5845 5825 5805 5785 5765 5745 5725
 vtxtable band 5 RACEBAND R FACTORY 5658 5695 5732 5769 5806 5843 5880 5917
 vtxtable powerlevels 3
 vtxtable powervalues 14 20 26
-vtxtable powerlabels 25 100 400</code></pre>
+vtxtable powerlabels 25 100 400</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Fields of a band line: number, name, letter, mode, eight frequencies. A frequency of <code>0</code> blocks that channel.</p>
 <h4 id="factory-protiv-custom" class="md-subheading">FACTORY versus CUSTOM</h4>
 <ul><li>FACTORY: Betaflight sends the VTX the band and channel number, and the VTX uses its built-in table. The frequencies in the FC table are for display only, which is why they must match the VTX&#x27;s real table.</li><li>CUSTOM: Betaflight sends the frequency itself. You can set any frequencies within the VTX&#x27;s capabilities. IRC Tramp and RTC6705 work only in CUSTOM.</li><li>What to choose: your VTX manufacturer&#x27;s table, in the mode it ships with. If there is no table, use CUSTOM, because then the frequency in the OSD always matches the real one (FACTORY with someone else&#x27;s table shows one channel and transmits on another; see the error below). Check with a frequency counter or the goggles&#x27; scanner on the ground.</li></ul>
@@ -134,12 +134,12 @@ vtxtable powerlabels 25 100 400</code></pre>
 <h4 id="shag-1-algoritm-smeny-kanala-kogda-tvoy-zanyat" class="md-subheading">Step 1. Procedure for changing channel when yours is taken</h4>
 <ol><li>Power the VTX only with the antenna on, and in pit mode or at the lowest power until your channel is confirmed free: a full-power VTX on a taken channel can black out a pilot in the air.</li><li>Find out which frequencies are taken: your neighbors, other pilots at the field, a crashed aircraft still &quot;transmitting&quot;.</li><li>Convert every taken channel to MHz using the table of its VTX, not by letter.</li><li>Pick a free frequency permitted in your country, at a power within your EIRP limit, with the largest possible spacing from the neighbors. A guideline for analog: no less than ~37 MHz, as between neighboring Raceband channels; closer channels interfere noticeably.</li><li>Find that frequency in your table and write down the band and channel.</li><li>Change it on one or two transmitters/drones first, check the picture and interference to neighbors.</li><li>Change the other aircraft only after that test succeeds.</li></ol>
 <h4 id="shag-2-smena-cherez-cli" class="md-subheading">Step 2. Changing it in the CLI</h4>
-<pre class="cli-block"><code>get vtx
+<div class="code-block"><pre class="cli-block"><code>get vtx
 set vtx_band = 4
 set vtx_channel = 1
 set vtx_power = 1
 set vtx_low_power_disarm = ON
-save</code></pre>
+save</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><code>ON</code> in the example is for group flying; when flying alone, use <code>UNTIL_FIRST_ARM</code> (the rule is in the theory). Switch the video receiver (goggles, ground station) to the same frequency. For digital systems (Walksnail, DJI, HDZero) the channel is changed in their menu; the selection logic is the same.</p>
 <h4 id="shag-3-proverka" class="md-subheading">Step 3. Check</h4>
 <ol><li>The OSD or the goggles show the new frequency.</li><li>The neighbors confirm there is no interference.</li><li>Write the new frequency in the drone&#x27;s logbook and in the shared channel allocation table.</li></ol>
