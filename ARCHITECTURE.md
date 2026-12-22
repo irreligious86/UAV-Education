@@ -5,7 +5,7 @@ boundaries. The site is static HTML committed to `main`; the VPS (`learn.voron-c
 together with a small accounts backend (`docs/DEPLOY-VPS.md`), and the GitHub Pages copy only forwards
 visitors there. This document is the **single source of truth for the repository layout**: which
 directories are sources, which are generated, what builds what, and the contracts between the layers.
-Other files (`README.md`, `CONTRIBUTING.md`, `PROJECT-DIRECTIVES.md`, `archive/`, `content/README.md`)
+Other files (`README.md`, `CONTRIBUTING.md`, `archive/`, `content/README.md`)
 point here instead of repeating the tree.
 
 ## Repository layout
@@ -43,8 +43,8 @@ Sources (edited by hand)
   docs/                    plans, audit (docs/audit/), reviews, daily notes, reports; see CONTRIBUTING.md
   .github/                 workflows/ (CI) and ISSUE_TEMPLATE/
   archive/                 first-stage leftovers: stubs/*.md (old file names), references.json (archive/README.md)
-  root files               README.md, CONTRIBUTING.md, ARCHITECTURE.md, ROADMAP.md, PROJECT-DIRECTIVES.md
-                           (historical), LICENSE, AI-ARTICLE-PROMPT.txt, publish.sh / publish.bat, .nojekyll
+  root files               README.md, CONTRIBUTING.md, ARCHITECTURE.md, ROADMAP.md (pointer to docs/PLAN.md),
+                           LICENSE, AI-ARTICLE-PROMPT.txt, publish.sh / publish.bat, .nojekyll
 
 Generated (committed, served as-is, never edited by hand)
   index.html               course map                     m/<id>.html       one page per module

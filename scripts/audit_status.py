@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate docs/audit/REGISTER.md and print the audit summary (plan, docs/DEV-PLAN-4W.md slot 3).
+"""Validate docs/audit/REGISTER.md and print the audit summary (plan, archive/plans-2026-12/DEV-PLAN-4W.md slot 3).
 
 Checks: unique ids, known severity and status values, module is a lesson id or a known area, a fixed
 row names a commit, a planned row names a slot, a decision row names D1-D5. Prints open findings by

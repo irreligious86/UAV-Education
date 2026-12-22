@@ -7,7 +7,7 @@ The course site lives at **https://learn.voron-cloud.uk** (Alex's VPS, accounts 
 | **Структура репозитория** | `ARCHITECTURE.md` — исходники, генерируемые каталоги (`index.html`, `m/`, `ref/`, `pages/`, `api/v1/`, `en/`, `uk/` …), что чем собирается |
 | **Программа курса** | `data/curriculum.json` — треки, модули, prerequisites, цели |
 | **Дизайн** | Ground Control UI — submodule `lib/ground-control-ui`, закреплён на теге; свои стили — `assets/site.css` |
-| **Полное ТЗ и директивы** | `PROJECT-DIRECTIVES.md` — исторические директивы первого этапа; при расхождении действует `docs/` |
+| **Полное ТЗ и директивы** | `archive/plans-2026-12/PROJECT-DIRECTIVES.md` — исторические директивы первого этапа (архив); при расхождении действует `docs/` |
 | **Черновики статей (имя файла = id статьи)** | `content/` — см. `content/README.md` |
 | **Манифест навигации и статей** | `data/content-manifest.json` |
 | **Сборка** | `python scripts/publish.py` — схемы, валидация, сайт, все проверки (шаги — `ARCHITECTURE.md`) |
@@ -33,7 +33,7 @@ The course site lives at **https://learn.voron-cloud.uk** (Alex's VPS, accounts 
 | **Оценки** | `assets/grading.js` + `api/v1/grading.json`; ведомость `pages/progress.html` (см. ARCHITECTURE.md) |
 | **Поиск** | `pages/search.html` по `api/v1/search.json` (генерируется) |
 | **Архитектура** | `ARCHITECTURE.md` — структура репозитория, слои, контракты, сервер |
-| **План развития** | `ROADMAP.md` |
+| **План развития** | `docs/PLAN.md` — единственный действующий план; прежние планы — в `archive/plans-2026-12/` |
 | **Страница разработчика (отдельно от сайта)** | `curriculum/curriculum.html` — генерируется `scripts/build_curriculum_page.py`; рост курса — `curriculum/growth.html` |
 | **Шаблон новой статьи** | `content/article-template.md` |
 | **Архив вспомогательных файлов** | `archive/` — см. `archive/README.md` |

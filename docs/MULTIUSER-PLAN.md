@@ -1,5 +1,7 @@
 # Multi-user system: accounts, roles, progress on a server
 
+This is the specification of the accounts system as built. What is still to do: `docs/PLAN.md`.
+
 Status: phases 1–3 implemented behind a feature flag (2026-11-09); notes, bookmarks, settings sync, reading history
 sync and feedback added 2026-11-26 (section 14). The site keeps working exactly as
 before until a backend is configured in `assets/backend-config.js`.

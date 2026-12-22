@@ -1,7 +1,7 @@
 # Audit register
 
 One row per finding. Every claim from the external reviews in `docs/reviews/2026-12-03/` is entered
-with a verdict, and every later check adds its findings here (plan rule 7, `docs/DEV-PLAN-4W.md`).
+with a verdict, and every later check adds its findings here (plan rule 7, `archive/plans-2026-12/DEV-PLAN-4W.md`).
 `python3 scripts/audit_status.py` validates the tables and prints the summary.
 
 **Severity** (brief, section 7): `critical` dangerous or fundamentally wrong advice · `high` significant
