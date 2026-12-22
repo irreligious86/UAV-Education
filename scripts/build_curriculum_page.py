@@ -312,13 +312,13 @@ lib/ground-control-ui   design system (pinned release)"""
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UAV Student — Учебная программа</title>
+  <title>UAV Education — Учебная программа</title>
   <link rel="stylesheet" href="curriculum.css">
 </head>
 <body>
   <div class="wrap">
     <header class="hero">
-      <h1>UAV Student — Учебная программа</h1>
+      <h1>UAV Education — Учебная программа</h1>
       <p class="muted">Обзор курса для администрации и разработчиков: состав, оценивание, проекты, стандарты и состояние планов. Для студентов — <a href="{SITE}">сайт курса</a>. Как курс растёт по дням — <a href="growth.html">рост курса</a>.</p>
       <p>
         <span class="tag">{n_mod} модулей</span>

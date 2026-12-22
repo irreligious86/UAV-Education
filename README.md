@@ -1,4 +1,4 @@
-# UAV Student
+# UAV Education
 
 The course site lives at **https://learn.voron-cloud.uk** (Alex's VPS, accounts included); the GitHub Pages copy only forwards visitors there. How to contribute: `CONTRIBUTING.md`. Deployment: `docs/DEPLOY-VPS.md`. Repository layout (sources, generated directories, what builds what): `ARCHITECTURE.md`.
 

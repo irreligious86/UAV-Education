@@ -420,7 +420,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
 
   // plain-text export of every note (progress page): lesson, section, text
   function exportNotes(titleOf) {
-    var out = [T("Конспекты UAV Student · {d}", { d: new Date().toISOString().slice(0, 10) }), ""];
+    var out = [T("Конспекты UAV Education · {d}", { d: new Date().toISOString().slice(0, 10) }), ""];
     notes.list().sort(function (x, y) { return (x.m + "#" + x.a).localeCompare(y.m + "#" + y.a); }).forEach(function (r) {
       out.push("### " + ((titleOf && titleOf(r.m)) || r.title || r.m) + (r.a ? " · " + (r.label || r.a) : ""));
       out.push(r.body, "");
