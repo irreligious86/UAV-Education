@@ -48,7 +48,7 @@ Antennas, from the shortest range to the longest by the same guide: ceramic, min
 Current devices use ESP32 (including C3 and S3) or ESP8285 processors. The ELRS quick start gives one rule before you buy anything: check that ExpressLRS Configurator lists the device. A device without a target in Configurator cannot be updated with it.
 
 ### SPI receivers: a different case
-On many small all-in-one boards the ELRS radio chip sits on the flight controller's SPI bus, and the ELRS protocol is run by Betaflight, not by the ExpressLRS firmware. Such a receiver is not updated with Configurator: its version comes with the flight controller firmware. It is bound from Betaflight, and it runs only the LoRa 50, 150, 250 and 500 Hz rates: no D or Full Res modes, and F modes only from Betaflight 4.5.1. Which ELRS major version a given Betaflight build speaks, and what to do when your module is on 4.x, is covered in `link-elrs`. This module assumes a serial receiver.
+On many small all-in-one boards the ELRS radio chip sits on the flight controller's SPI bus, and the ELRS protocol is run by Betaflight, not by the ExpressLRS firmware. Such a receiver is not updated with Configurator: its version comes with the flight controller firmware. It is bound from Betaflight, and it runs only the LoRa 50, 150, 250 and 500 Hz rates: no D or Full Res modes, and F modes (F500, F1000) only from Betaflight 2025.12. Which ELRS major version a given Betaflight build speaks, and what to do when your module is on 4.x, is covered in `link-elrs`. This module assumes a serial receiver.
 
 ### The software
 - **ExpressLRS Configurator** (v1.8.3): the recommended tool. It builds and flashes the firmware for the device you pick, with your binding phrase and regulatory domain written in.
@@ -132,7 +132,7 @@ The ELRS pre-flight check: radio and receiver 1 m apart, the module on its lowes
 
 A link that works on the bench is not yet a safe link. What the aircraft does when the link drops is set in the flight controller, and it has to be tested:
 
-- Betaflight counts the link as lost after more than 100 ms without valid data, then runs failsafe Stage 1 and Stage 2 (`bf-failsafe`).
+- Betaflight counts the link as lost after 150 ms without valid data (100 ms in 4.5), then runs failsafe Stage 1 and Stage 2 (`bf-failsafe`).
 - ArduPilot's radio failsafe triggers when the receiver stops sending; `RC_FS_TIMEOUT` is 1 s by default.
 - Test it with the props removed: arm, then switch off the radio's transmitter module (or the radio), and watch the flight controller go into failsafe.
 

@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-22T05:22:49+00:00",
- "head": "62958a50",
+ "generated_at": "2026-12-22T06:37:23+00:00",
+ "head": "54ba8271",
  "totals": {
   "day": "2026-12-22",
   "date": "2026-12-22T23:59:59Z",
-  "commits": 1,
+  "commits": 4,
   "modules_added": 0,
-  "modules_touched": 1,
-  "content_lines_added": 6,
-  "content_lines_removed": 4,
+  "modules_touched": 3,
+  "content_lines_added": 11,
+  "content_lines_removed": 9,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 191,
-  "words_total": 847285,
+  "words_total": 847289,
   "diagrams_total": 385,
-  "commits_total": 827,
+  "commits_total": 828,
   "fc_errors_total": 241,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -579,31 +579,31 @@
   {
    "day": "2026-12-21",
    "date": "2026-12-21T23:59:59Z",
-   "commits": 17,
+   "commits": 15,
    "modules_added": 0,
-   "modules_touched": 11,
-   "content_lines_added": 43,
-   "content_lines_removed": 31,
+   "modules_touched": 10,
+   "content_lines_added": 41,
+   "content_lines_removed": 29,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 191,
-   "words_total": 847207,
+   "words_total": 847186,
    "diagrams_total": 385
   },
   {
    "day": "2026-12-22",
    "date": "2026-12-22T23:59:59Z",
-   "commits": 1,
+   "commits": 4,
    "modules_added": 0,
-   "modules_touched": 1,
-   "content_lines_added": 6,
-   "content_lines_removed": 4,
+   "modules_touched": 3,
+   "content_lines_added": 11,
+   "content_lines_removed": 9,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 191,
-   "words_total": 847285,
+   "words_total": 847289,
    "diagrams_total": 385
   }
  ],
@@ -3826,7 +3826,7 @@
    "section": "estimation",
    "title": "Навигация и оценка состояния",
    "modules": 9,
-   "words": 42925
+   "words": 42904
   },
   {
    "day": "2026-12-21",
@@ -3938,7 +3938,7 @@
    "section": "link",
    "title": "Радиолинк",
    "modules": 9,
-   "words": 45766
+   "words": 45770
   },
   {
    "day": "2026-12-22",
@@ -4816,7 +4816,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 6,
-   "section": "electronics",
+   "section": "tools",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -6240,7 +6240,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "comp-esp32",
     "comp-raspberry",
@@ -6860,7 +6860,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "link",
+   "section": "companion",
    "modules": [
     "link-telemetry-radios",
     "mav-multi-vehicle"
@@ -7204,7 +7204,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "companion",
    "modules": [
     "bf-blackbox",
     "bf-pid",
@@ -7294,7 +7294,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "companion",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -7320,7 +7320,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "ardupilot",
    "modules": [
     "ap-logs",
     "data-python",
@@ -7346,7 +7346,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "ardupilot",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -7398,7 +7398,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "estimation",
+   "section": "px4",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -7451,7 +7451,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "comp-intro",
     "eng-systems",
@@ -7478,7 +7478,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "ardupilot",
    "modules": [
     "ap-companion",
     "ap-ekf",
@@ -8388,7 +8388,7 @@
    "diagram_scripts": 0,
    "task_banks": 3,
    "quiz_banks": 4,
-   "section": "electronics",
+   "section": "foundation",
    "modules": [
     "diag-troubleshooting",
     "el-measure",
@@ -8423,7 +8423,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "estimation",
+   "section": "foundation",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -9273,7 +9273,7 @@
    "diagram_scripts": 6,
    "task_banks": 6,
    "quiz_banks": 6,
-   "section": "estimation",
+   "section": "companion",
    "modules": [
     "comp-jetson-nano",
     "nav-indoor",
@@ -10242,7 +10242,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "estimation",
+   "section": "math",
    "modules": [
     "est-kalman",
     "math-ode-dyn"
@@ -10758,7 +10758,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "link",
    "modules": [
     "el-wiring",
     "est-sensors",
@@ -11867,7 +11867,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "companion",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -11892,7 +11892,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 3,
-   "section": "estimation",
+   "section": "companion",
    "modules": [
     "est-gnss",
     "per-visual-nav",
@@ -16831,7 +16831,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-ekf",
     "ap-intro",
@@ -20157,7 +20157,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "foundation",
    "modules": [
     "el-dronecan",
     "ops-field"
@@ -20246,7 +20246,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "foundation",
    "modules": [
     "ctl-signals",
     "ops-pilot-training"
@@ -24126,7 +24126,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "electronics",
+   "section": "companion",
    "modules": [
     "el-kicad",
     "eng-docs"
@@ -24171,7 +24171,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "betaflight",
    "modules": [
     "bf-setup-scratch",
     "el-power-design"
@@ -24639,10 +24639,54 @@
    "kind": "fix"
   },
   {
-   "sha": "db571185",
-   "date": "2026-12-21T22:46:24+00:00",
-   "day": "2026-12-21",
-   "subject": "est-sensors: CompassMot row says how the props go on",
+   "sha": "7a13913d",
+   "date": "2026-12-22T07:13:17+02:00",
+   "day": "2026-12-22",
+   "subject": "Merge pull request #75 from irreligious86/audit/rf-link-budget",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "f92643f9",
+   "date": "2026-12-22T07:21:15+02:00",
+   "day": "2026-12-22",
+   "subject": "Merge pull request #76 from irreligious86/audit/diag-logs",
+   "modules_touched": 1,
+   "content_lines_added": 6,
+   "content_lines_removed": 4,
+   "i18n_files": 2,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "foundation",
+   "modules": [
+    "diag-logs"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "14c9f0bb",
+   "date": "2026-12-22T08:09:58+02:00",
+   "day": "2026-12-22",
+   "subject": "Merge pull request #77 from irreligious86/audit/est-sensors",
    "modules_touched": 1,
    "content_lines_added": 2,
    "content_lines_removed": 2,
@@ -24662,41 +24706,20 @@
    "kind": "fix"
   },
   {
-   "sha": "8094e11b",
-   "date": "2026-12-21T22:47:37+00:00",
-   "day": "2026-12-21",
-   "subject": "Audit est-sensors: register finding A-229 and log row",
-   "modules_touched": 0,
-   "content_lines_added": 0,
-   "content_lines_removed": 0,
-   "i18n_files": 0,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "",
-   "modules": [],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "fix"
-  },
-  {
-   "sha": "62958a50",
-   "date": "2026-12-22T05:21:18+00:00",
+   "sha": "54ba8271",
+   "date": "2026-12-22T06:31:03+00:00",
    "day": "2026-12-22",
-   "subject": "Merge remote-tracking branch 'origin/main' into audit/est-sensors",
+   "subject": "link-elrs-start: Betaflight RX loss after 150 ms; SPI F modes from 2025.12",
    "modules_touched": 1,
-   "content_lines_added": 6,
-   "content_lines_removed": 4,
+   "content_lines_added": 3,
+   "content_lines_removed": 3,
    "i18n_files": 2,
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "link",
    "modules": [
-    "diag-logs"
+    "link-elrs-start"
    ],
    "fc_errors": 0,
    "fc_imprecise": 0,
