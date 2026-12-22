@@ -90,6 +90,10 @@ With r = 0.246 m and KM = 0.05, a 10° tilt gives ×1.84 in yaw at the cost of 1
 The main path is Python 3 + numpy/scipy (numpy 2.5.3, scipy 1.18.1) and PX4 SITL. PX4 was not built in the author's container (2 cores, an incomplete source tree), so the SITL commands are taken from the PX4 1.17 documentation and marked as quotes. The Python code was run, and its output is pasted unedited.
 
 ### Step 1. An allocator as in PX4
+**What this file is.** Many times a second the flight controller decides how hard to roll, pitch, yaw and climb, and then a block called the mixer (in PX4, control allocation) turns that into a command for each motor. `alloc.py` is that block rewritten as a short Python program: you run it on your computer, give it the geometry of any frame and see the numbers the firmware would use, with no vehicle at all. It prints nothing by itself; the script of step 2 imports it.
+
+**Where to put it and what to install.** Create a folder, for example `alloc-lab`, and save the code below there as `alloc.py` (in a plain-text editor such as VS Code or Notepad++, not Word). You need Python 3 and two libraries for the numbers: `python3 -m pip install numpy scipy` (on Windows, `py -m pip install numpy scipy`).
+
 The file `alloc.py` is a direct port of three PX4 functions: `computeEffectivenessMatrix`, `updateControlAllocationMatrixScale` and `ControlAllocationSequentialDesaturation`.
 
 ```python
@@ -152,6 +156,8 @@ def allocate(M, sp, method="seq", airmode=0):
 ### Step 2. Your own frame: a 7" dead cat
 The front arms of such a frame are wider and shorter, and the CG is shifted aft. The code blocks of steps 2–5 are one file, `demo.py`; run it with `python3 demo.py`.
 
+**How to work through steps 2–5.** Paste the code blocks of steps 2, 3, 4 and 5 one after another into one file, `demo.py`, in the same folder as `alloc.py`, and run `python3 demo.py` there (on Windows, `py demo.py`). Each block prints its part of the output, shown under it. To compute your own frame, measure where each motor is relative to the centre of gravity, in metres with x forward and y to the right, and put those numbers into `cat` instead of the dead cat's; the sign of `km` is the spin direction (plus for counter-clockwise, as in the comments).
+
 ```python
 import numpy as np
 from scipy.optimize import linprog
@@ -178,6 +184,8 @@ mix [roll pitch yaw thrust]:
 hover u: [0.536 0.464 0.536 0.464] front/rear: 1.154
 ```
 
+**How to read it.** The matrix has one row per motor, in the order of the list `cat` (0 front right, 1 rear left, 2 front left, 3 rear right), and four columns: how much that motor changes for a roll command, a pitch command, a yaw command and a thrust command. Plus means it speeds up, minus means it slows down; the thrust column is negative because in PX4 the z axis points down, so "up" is a negative number. `hover u` is the command of each motor (0 = stopped, 1 = full) for a hover at half thrust, and `front/rear` divides a front motor by a rear one.
+
 In hover the front motors are loaded 15.4 % more than the rear ones, and that is exactly 0.15/0.13, the ratio of the arms to the CG. Roll is done by the left and right pairs of motors (all coefficients 0.707), and yaw loads the rear motors more (1.0 against 0.647).
 
 ### Step 3. Saturation
@@ -202,6 +210,8 @@ seq, MC_AIRMODE=0    roll 1.00  yaw 0.15  thrust 0.90
 low thr, AIRMODE=0   roll 0.16  yaw  -    thrust 1.00
 low thr, AIRMODE=1   roll 1.00  yaw  -    thrust 6.09
 ```
+
+**How to read it.** `ideal u` is what each of the four motors would have to give to carry out the command exactly. A value above 1 or below 0 is impossible, so the motors saturate. Each line after it is one way of dealing with that, and its three numbers say what share of the requested roll, yaw and thrust the motors really produce: 1.00 is all of it, and `-` means nothing was requested.
 
 Clipping gives 61 % of the roll and a spurious pitch. Desaturation gives 100 % of the roll, while yaw drops to 15 % and thrust to 90 %. At 5 % throttle without airmode, 16 % of the roll is left: that is how a vehicle tumbles on a descent. With `MC_AIRMODE` = 1 the roll is full, but the thrust grows 6 times: the vehicle jumps up. That is why PX4 tells you to keep airmode off while tuning.
 
@@ -237,6 +247,8 @@ lost M4: PNPNPN [0.   1.5  1.73 1.73 0.   0.1 ]  PPNNPN [1.   1.   1.73 1.73 0.1
 lost M5: PNPNPN [0.   1.5  0.   1.73 0.1  0.  ]  PPNNPN [1.   1.   0.58 1.73 0.03 0.1 ]
 ```
 
+**How to read it.** The first line is the command of each of the six motors (0 = stopped, 1 = full) when motor M0 is cut and the vehicle hovers. Each `lost Mk` line cuts one motor and shows, for the two spin layouts, six numbers: how much torque the remaining motors can still give in each direction, in the order +roll, −roll, +pitch, −pitch, +yaw, −yaw. A 0 means the vehicle cannot turn that way at all.
+
 For PNPNPN the pseudo-inverse (at T/W = 2, W = 3) sets the opposite motor M3 to 0, and the other four run at 75 %. With any failure at least two zeros remain, always in one roll direction and one yaw direction. The vehicle hovers, but it has nothing left to counter a gust from the "zero" side. PPNNPN survives the failure of M0, M1, M4 and M5 with a margin in all six directions, and with M2 or M3 lost it also ends up with zeros. The conclusion for a design: a hexacopter by itself does not protect you from a motor failure. You need a rotation layout checked with a calculation like this, and thrust margin: with PNPNPN, four motors carry the whole weight, that is, each carries 1.5 times its normal load.
 
 ### Step 5. Tilting the motors
@@ -260,6 +272,8 @@ tilt 10 deg: yaw x1.84  Fz x0.985
 tilt 15 deg: yaw x2.24  Fz x0.966
 CA_ROTOR0_AX/AY/AZ @10 deg: [-0.123  0.123 -0.985]
 ```
+
+**How to read it.** Each line tilts the four motors by the given angle: `yaw x` is how many times the yaw torque grows, and `Fz x` is the share of the vertical thrust that is left. The last line is the motor axis to enter in PX4 for motor 0 tilted by 10°.
 
 {{diagram:chart-alloc-tilt|Tilting the motors tangentially by 10° gives ×1.84 in yaw torque at the cost of 1.5 % of vertical thrust. Because of the PX4 normalization, the physical gain of the yaw loop grows by the same factor, so the yaw tuning has to be checked again.}}
 

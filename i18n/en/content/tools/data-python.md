@@ -194,6 +194,8 @@ The main path needs no hardware: synthetic data with a known answer, then a real
 ### Step 1. Check the spectrum on synthetic data
 Before you trust the spectrum of your own log, check the function on a signal with a known answer: a 210 Hz sine plus noise must give a peak exactly there. The second line is the same recording with the wrong `fs`: the peak moves by a factor of two.
 
+**How to run it.** Save the block in any folder, for example as `check_spectrum.py`, and run `python3 check_spectrum.py` in a terminal there (on Windows, `py check_spectrum.py`), with the libraries from "Stack and installation" already installed. It prints two lines: the strongest frequency of the signal with the correct sample rate, and where that peak ends up when the sample rate is given wrong. If the first line is not 210 Hz, the spectrum function itself is broken, and it is too early to trust it with real logs.
+
 ```python
 import numpy as np
 from scipy.signal import welch
@@ -212,6 +214,8 @@ print(f"wrong fs: peak at {f[np.argmax(p)]:.0f} Hz")
 
 ### Step 2. Generate a log in SITL
 The script runs `arducopter` 4.7.2 (a built SITL, `build/sitl/bin/arducopter`) with the defaults from `Tools/autotest/default_params/copter.parm` plus its own parameters, takes off in GUIDED to 30 m, switches to ACRO, makes six pairs of steps through RC override and lands in LAND. `FS_THR_ENABLE = 0` is here only because RC comes from a MAVLink override rather than a transmitter; this config is not fit for the field, and CI catches that in the "CI and config versioning" module. Instance 23 (TCP 5990) is chosen to avoid colliding with another SITL on the machine. Run: `python3 -I make_log.py <arducopter> <copter.parm> run`, about 1.5 min.
+
+**Where `arducopter` comes from.** It is the ArduPilot flight software built to run on your computer instead of on a flight controller (SITL). Building it is covered in `ap-sitl`; after the build the program is `build/sitl/bin/arducopter` inside the ArduPilot source folder. Save the script below there as `make_log.py` and run it as its first lines say: `python3 -I make_log.py build/sitl/bin/arducopter Tools/autotest/default_params/copter.parm run`. It flies the whole scenario by itself and leaves the log `run/logs/00000001.BIN`, which step 3 reads.
 
 ```python
 """Fly ArduCopter 4.7.2 SITL: GUIDED takeoff 30 m, ACRO roll steps, LAND. Leaves logs/00000001.BIN.
@@ -416,6 +420,8 @@ batch gyro X: 33 batches, fs=1000 Hz, nperseg=256: df=3.91 Hz, peak 164.1 Hz, -2
 batch gyro X: 33 batches, fs=1000 Hz, nperseg=1024: df=0.98 Hz, peak 166.0 Hz, -22.6 dB
 IMU GyrX at 400 Hz: peak 166.1 Hz (165 Hz injected; Nyquist 200 Hz)
 ```
+
+**How to read it.** The first line gives the library versions and how many rows of each log message were read. The `IMU`, `RATE` and `ATT` lines give the real recording rate of each message, measured from its timestamps (`fs_hz`), the mean and spread of the time between samples and the number of gaps. The table has one row per roll step: when it happened (`t_s`), its size in °/s, the overshoot in percent, and the rise, settling and lag times in milliseconds (`NaN` means that value could not be measured for that step); the medians over all steps are under it. `bounce-back %` is the bounce-back of each step, and the `batch gyro` and `IMU GyrX` lines say at which frequency the gyro spectrum peaks: here it must be close to the injected 165 Hz.
 
 What this checks. The message rates were obtained from the timestamps and match what follows from `LOG_BITMASK`: 400 Hz for `IMU` and `RATE`, 10 Hz for `ATT`. All twelve steps were found, six in each direction; the median is taken over all twelve, and `NaN` values do not enter the median. The batch-sampler spectrum found the injected 165 Hz at both `nperseg` values, and the difference in peak position (164.1 and 166.0 Hz) is within two bins. A bounce-back of about 2 % reflects the soft SITL controller with no rebound, not a "perfect tune": the SITL model does not reproduce the mechanics of your vehicle.
 
