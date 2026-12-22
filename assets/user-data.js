@@ -271,7 +271,8 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     put(SETTINGS, cur);
     var ready = !!s.readyOnly;
     try { localStorage.setItem(READY, ready ? "1" : "0"); } catch (e) { /* storage off */ }
-    document.body.classList.toggle("ready-only", ready);
+    var sa = A() && A().state ? A().state() : null;
+    document.body.classList.toggle("ready-only", ready && !!(sa && sa.isSuperadmin));   // the superadmin's switch alone (assets/app.js initReadyFilter)
     document.querySelectorAll("[data-ready-only]").forEach(function (b) { b.checked = ready; });
     document.querySelectorAll("[data-setting]").forEach(function (el) {
       var k = el.getAttribute("data-setting");
