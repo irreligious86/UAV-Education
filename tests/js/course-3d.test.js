@@ -108,6 +108,8 @@ test("focus: opening a node folds its siblings and dims everything outside its b
   assert.deepStrictEqual([...dim].sort(), ["core", "g:a", "g:z", "m:a1", "m:a2"]);
   assert.ok(!dim.has("course") && !dim.has("electives") && !dim.has("m:e1"));
   assert.strictEqual(C.dimmed(root, null).size, 0);
+  C.openAlone(byId["g:a"], expanded);   // a group in the other branch: the open one there folds too
+  assert.ok(expanded.has("g:a") && !expanded.has("g:e") && expanded.has("electives"));
   C.openAlone(byId["core"], expanded);   // a branch: the other branch and all its groups fold
   assert.ok(!expanded.has("electives") && !expanded.has("g:e"));
 });

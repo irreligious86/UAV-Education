@@ -14,7 +14,7 @@
  *   fit(points, cam, w, h)          camera target and the nearest distance that shows all points at cam's yaw and pitch
  *   floorY(points)                  height of the floor under the scene: a little below the lowest node
  *   mix(rgb, to, k)                 [r, g, b] moved k (0..1) of the way towards `to`: light and shade of the spheres
- *   openAlone(node, expanded)       opens `node` and folds its siblings (and everything under them), in place
+ *   openAlone(node, expanded)       opens `node` and folds every other node at its depth or deeper, in place
  *   dimmed(root, focus)             Set of ids outside the focused branch: not the focus, its ancestors or its subtree
  */
 (function () {
@@ -137,12 +137,14 @@
     return rgb.map(function (c, i) { return Math.round(c + (to[i] - c) * k); });
   }
 
-  function openAlone(node, expanded) {
+  function depth(n) { var d = 0; for (var a = n.parent; a; a = a.parent) d++; return d; }
+
+  function openAlone(node, expanded) {   // folds every other node at node's depth or deeper, in either branch
     expanded.add(node.id);
-    if (!node.parent) return;
-    node.parent.children.forEach(function (sib) {
-      if (sib !== node) walk(sib, function (x) { expanded.delete(x.id); });
-    });
+    var top = node; while (top.parent) top = top.parent;
+    var keep = new Set(), d = depth(node);
+    walk(node, function (x) { keep.add(x.id); });
+    walk(top, function (x) { if (!keep.has(x.id) && depth(x) >= d) expanded.delete(x.id); });
   }
 
   function dimmed(root, focus) {
