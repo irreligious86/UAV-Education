@@ -253,8 +253,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     });
   }
 
-  // interface skin (scripts/build_site.py SKINS): this browser only, the account settings have no key for it yet
-  var SKIN_KEY = "uav-student:skin";
+  // interface skin (scripts/build_site.py SKINS): settings.skin, synced with the account (supabase/migrations/0017)
   function initSkin() {
     var sel = document.querySelector("[data-skin-select]");
     if (!sel) return;
@@ -264,7 +263,9 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       var v = sel.value;
       if (v === "console") document.documentElement.removeAttribute("data-skin");
       else document.documentElement.setAttribute("data-skin", v);
-      try { if (v === "console") localStorage.removeItem(SKIN_KEY); else localStorage.setItem(SKIN_KEY, v); } catch (e) { /* storage off */ }
+      var next = readSettings();
+      if (v === "console") delete next.skin; else next.skin = v;
+      try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(next)); } catch (e) { /* storage off */ }
     });
   }
 

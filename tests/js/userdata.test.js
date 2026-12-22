@@ -108,6 +108,9 @@ test("settings: only known keys with the right types reach the server", () => {
   assert.deepStrictEqual(cleanSettings({ theme: "dracula" }), { theme: "neural" });
   assert.deepStrictEqual(cleanSettings({ readyOnly: "no", notesPanel: 1 }), {});   // no coercion
   assert.deepStrictEqual(cleanSettings({ firmwarePath: "Bad Path" }), {});
+  // the skin and the hint-card switch (supabase/migrations/0017)
+  assert.deepStrictEqual(cleanSettings({ skin: "soft-dark", lessonTips: false }), { skin: "soft-dark", lessonTips: false });
+  assert.deepStrictEqual(cleanSettings({ skin: "Soft Dark", lessonTips: "off" }), {});
 });
 
 // ---- old positional anchors ("sec-N") -> heading ids (migrateRows; the lesson page supplies `to`)

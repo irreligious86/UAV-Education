@@ -127,6 +127,16 @@ def test_settings_known_keys_only(db, users):
         savepoint_raises(db, errors.CheckViolation, "update public.user_settings set data = %s", (json.dumps(bad),))
 
 
+def test_settings_skin_and_lesson_tips(db, users):
+    # 0017: the interface skin and the hint-card switch sync with the account; the old keys keep their rules
+    act(db, users["alice"])
+    good = {"theme": "neural", "skin": "soft-dark", "lessonTips": False, "readyOnly": True}
+    db.execute("insert into public.user_settings (user_id, data) values (auth.uid(), %s)", (json.dumps(good),))
+    assert db.execute("select data from public.user_settings").fetchone() == (good,)
+    for bad in ({"skin": "Soft Dark"}, {"skin": ""}, {"skin": "x" * 33}, {"skin": 1}, {"lessonTips": "no"}, {"lessonTips": 0}):
+        savepoint_raises(db, errors.CheckViolation, "update public.user_settings set data = %s", (json.dumps(bad),))
+
+
 def test_history_shape(db, users):
     act(db, users["alice"])
     items = [{"id": f"m{i}", "path": f"m/m{i}.html", "title": "t", "anchor": "sec-1", "heading": "h", "at": 1700000000000 + i} for i in range(30)]
