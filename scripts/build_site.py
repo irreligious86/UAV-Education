@@ -50,7 +50,7 @@ ROOT = _scripts.parent
 CURRICULUM_PATH = ROOT / "data" / "curriculum.json"
 GC = "lib/ground-control-ui/dist"
 REPO_URL = "https://github.com/irreligious86/UAV-Education"
-SITE_TITLE = "UAV Student"
+SITE_TITLE = "UAV Education"
 
 PAGES = {  # titles are translated with _() where used
     "glossary": "Глоссарий",
@@ -1098,13 +1098,13 @@ def render_module(m: dict, model: dict) -> str:
     # an arrow with no neighbour is a link without href: assets/nav.js gives it one when the active path has a step there
     step = lambda x, cls, label, arrow: (
         f'<a class="lesson-bar__btn" {cls}' + (f' href="{esc(x["id"])}.html" title="{esc(x["title"])}"' if x else "")
-        + f' aria-label="{label}"><span aria-hidden="true">{arrow}</span></a>')
+        + f' aria-label="{label}">{arrow}</a>')
     subbar = f"""  <div class="lesson-bar" data-lesson-bar>
     <nav class="gc-container lesson-bar__inner" aria-label="{_("Навигация урока")}">
       <p class="gc-breadcrumb lesson-bar__crumbs">{''.join(crumbs)}</p>
-      <button type="button" class="lesson-bar__btn lesson-bar__toc" data-toc-toggle aria-controls="lesson-toc" aria-expanded="false" aria-label="{_("Содержание урока")}" title="{_("Содержание урока")}" hidden><span aria-hidden="true">☰</span></button>
-      {step(prev, "data-bar-prev", _("Предыдущий урок"), "←")}
-      {step(nxt, "data-bar-next", _("Следующий урок"), "→")}
+      <button type="button" class="lesson-bar__btn lesson-bar__toc" data-toc-toggle aria-controls="lesson-toc" aria-expanded="false" aria-label="{_("Содержание урока")}" title="{_("Содержание урока")}" hidden>{BAR_ICONS["toc"]}</button>
+      {step(prev, "data-bar-prev", _("Предыдущий урок"), BAR_ICONS["prev"])}
+      {step(nxt, "data-bar-next", _("Следующий урок"), BAR_ICONS["next"])}
     </nav>
     <div class="lesson-bar__progress" aria-hidden="true"><span data-read-progress></span></div>
     {LESSON_TOC}
@@ -1528,6 +1528,14 @@ def module_map_tag(model: dict) -> str:
         out[p["id"]] = {"t": p["title"], "u": f"projects/{p['id']}.html", "s": "", "st": _("Проекты")}
     data = json.dumps(out, ensure_ascii=False, sort_keys=True).replace("</", "<\\/")
     return f'\n    <script type="application/json" id="nb-modules">{data}</script>'
+
+
+# Lesson bar icons: inline SVG, so the three buttons share one size and stroke whatever font the glyphs would fall into
+# (the text arrows "←" and "→" came from different fonts on phones; Alex, 22 Dec).
+_BAR_SVG = '<svg class="lesson-bar__icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="{}"/></svg>'
+BAR_ICONS = {"toc": _BAR_SVG.format("M2.5 4h11M2.5 8h11M2.5 12h11"),
+             "prev": _BAR_SVG.format("M10 3 5 8l5 5"),
+             "next": _BAR_SVG.format("M6 3l5 5-5 5")}
 
 
 HEADING_ID_RE = re.compile(r'<h[2-4] id="([^"]+)"[^>]*>(.*?)</h[2-4]>', re.S)
@@ -2291,7 +2299,7 @@ self.addEventListener("fetch", (event) => {{
 """
     write(ROOT / "sw.js", sw)
     manifest = {
-        "name": SITE_TITLE, "short_name": "UAV Student", "lang": "ru", "start_url": "./index.html",
+        "name": SITE_TITLE, "short_name": "UAV Education", "lang": "ru", "start_url": "./index.html",
         "scope": "./", "display": "standalone", "background_color": "#0b0f14", "theme_color": "#0b0f14",
         "description": "Инженерный курс по БПЛА: от физики полёта до своих прошивок и бортовых компьютеров.",
         "icons": [{"src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}],

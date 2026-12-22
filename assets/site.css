@@ -557,6 +557,9 @@ body[data-section] .module-body a { color: var(--sec); }
 /* ---------------------------------------------------------------- bookmarks, notes, feedback (assets/notes.js) */
 .nb-bar { display: flex; flex-wrap: wrap; gap: var(--gc-space-2); align-items: center; margin: var(--gc-space-2) 0 var(--gc-space-3); }
 .nb-bar button.gc-tag { cursor: pointer; }
+/* a <button> with .gc-tag got the browser's light button face on dark themes (bookmark, notes, report) */
+button.gc-tag { background: var(--gc-surface-100); }
+.nb-bar button.gc-tag:hover, .nb-bar button.gc-tag:focus-visible { color: var(--gc-ink); border-color: var(--gc-accent-hud); }
 .nb-mark[aria-pressed="true"] { color: var(--sec, var(--gc-accent-hud)); border-color: var(--sec, var(--gc-accent-hud)); }
 .nb-bar__msg { flex-basis: 100%; min-height: 0; }
 /* section bookmark: no star until the pointer or the keyboard is on the heading; a set bookmark stays visible.
@@ -1147,6 +1150,8 @@ body.has-lessonbar .site-header { position: static; }
 .lesson-bar__crumbs > [aria-current] { flex: 1 1 0; color: var(--gc-ink); }
 .lesson-bar__btn { flex: none; display: inline-grid; place-items: center; width: 36px; height: 32px; box-sizing: border-box; padding: 0; cursor: pointer; background: var(--gc-surface-200); color: var(--gc-ink); border: 1px solid var(--gc-line); font: 16px/1 var(--gc-font-mono); text-decoration: none; }
 .gc-root a.lesson-bar__btn { color: var(--gc-ink); }
+.lesson-bar__icon { display: block; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: square; stroke-linejoin: miter; }
+a.lesson-bar__btn[href]:focus-visible, button.lesson-bar__btn:focus-visible { border-color: var(--sec, var(--gc-accent-hud)); color: var(--sec, var(--gc-accent-hud)); }
 a.lesson-bar__btn[href]:hover, button.lesson-bar__btn:hover, .lesson-bar__btn[aria-expanded="true"] { border-color: var(--sec, var(--gc-accent-hud)); color: var(--sec, var(--gc-accent-hud)); }
 .gc-root a.lesson-bar__btn:not([href]) { cursor: default; color: var(--gc-ink-muted); border-style: dashed; border-color: var(--gc-line); }
 .lesson-bar__progress { height: 2px; background: var(--gc-line); }
@@ -1231,7 +1236,7 @@ body.page-wide::after {
 
 /* the chart: every leg is a mission tile with its code over the number */
 .route__n { display: grid; justify-items: center; gap: 3px; }
-.route__n::before { content: attr(data-code); font-size: 9px; line-height: 1; letter-spacing: .14em; color: var(--gc-ink-muted); }
+.route__n::before { content: attr(data-code); content: attr(data-code) / ""; font-size: 9px; line-height: 1; letter-spacing: .14em; color: var(--gc-ink-muted); }
 a.route__leg:hover, a.route__leg:focus-visible { box-shadow: inset 0 0 0 1px var(--gc-accent-hud), inset 0 0 24px -10px var(--uav-glow); }
 a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow: 0 0 12px var(--uav-glow); }
 .track__code { margin-right: var(--gc-space-2); font-weight: 500; color: var(--gc-accent-hud); }

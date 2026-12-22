@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Betaflight from scratch: from a blank board to the first hover — UAV Student</title>
+  <title>Betaflight from scratch: from a blank board to the first hover — UAV Education</title>
   <meta name="description" content="set up Betaflight 4.5 in 17 steps, checking the config and failsafe in SITL calibrate vbat_scale, ibata_offset and ibata_scale against a multimeter and a charger check motor order and direction and do the first hover with abort criteria">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="../../manifest.webmanifest">
@@ -36,7 +36,7 @@
 <body class="gc-root page-lesson has-lessonbar" data-base="../" data-root="../../" data-section="betaflight">
   <header class="site-header">
     <div class="gc-container site-header__inner">
-      <a class="site-brand" href="../index.html"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Student</span></a>
+      <a class="site-brand" href="../index.html"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Education</span></a>
       <nav class="gc-nav" aria-label="Site sections">
         <a href="../index.html" aria-current="page">Course</a>
         <a href="../ref/index.html">Reference</a>
@@ -62,9 +62,9 @@
   <div class="lesson-bar" data-lesson-bar>
     <nav class="gc-container lesson-bar__inner" aria-label="Lesson navigation">
       <p class="gc-breadcrumb lesson-bar__crumbs"><a href="../index.html">Course</a><a href="../index.html#track-operator">Operator</a><span aria-current="page">Betaflight from scratch: from a blank board to the first hover</span></p>
-      <button type="button" class="lesson-bar__btn lesson-bar__toc" data-toc-toggle aria-controls="lesson-toc" aria-expanded="false" aria-label="Lesson contents" title="Lesson contents" hidden><span aria-hidden="true">☰</span></button>
-      <a class="lesson-bar__btn" data-bar-prev href="link-vtx.html" title="VTX tables and changing the video channel" aria-label="Previous lesson"><span aria-hidden="true">←</span></a>
-      <a class="lesson-bar__btn" data-bar-next href="bf-arming-safety.html" title="Why it won&#x27;t arm and how not to fly away: arming flags, runaway takeoff, yaw spin recovery" aria-label="Next lesson"><span aria-hidden="true">→</span></a>
+      <button type="button" class="lesson-bar__btn lesson-bar__toc" data-toc-toggle aria-controls="lesson-toc" aria-expanded="false" aria-label="Lesson contents" title="Lesson contents" hidden><svg class="lesson-bar__icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg></button>
+      <a class="lesson-bar__btn" data-bar-prev href="link-vtx.html" title="VTX tables and changing the video channel" aria-label="Previous lesson"><svg class="lesson-bar__icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3 5 8l5 5"/></svg></a>
+      <a class="lesson-bar__btn" data-bar-next href="bf-arming-safety.html" title="Why it won&#x27;t arm and how not to fly away: arming flags, runaway takeoff, yaw spin recovery" aria-label="Next lesson"><svg class="lesson-bar__icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 3l5 5-5 5"/></svg></a>
     </nav>
     <div class="lesson-bar__progress" aria-hidden="true"><span data-read-progress></span></div>
     <nav class="lesson-toc" id="lesson-toc" aria-label="Lesson contents"><p class="gc-label gc-muted">Contents</p><ol><li><a href="#teoriya">Theory</a></li><li><a href="#praktika">Practice</a></li><li><a href="#diagnostika">Troubleshooting</a></li><li><a href="#zametki">Notes</a></li><li><a href="#chek-list">Checklist</a></li><li><a href="#istochniki">Sources</a></li><li><a href="#zadachi-s-chislovym-otvetom">Numeric problems</a></li><li><a href="#prover-sebya">Test yourself</a></li></ol></nav>
