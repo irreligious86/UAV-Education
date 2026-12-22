@@ -392,6 +392,7 @@ def layout(*, title: str, base: str, body: str, active: str, description: str = 
   <script src="{a}assets/account.js" defer></script>
   <script src="{a}assets/grading.js" defer></script>
   <script src="{a}assets/app.js" defer></script>
+  <script src="{a}assets/fw-filter.js" defer></script>
   <script src="{a}assets/uav-quiz.js" defer></script>
   <script src="{a}assets/uav-tasks.js" defer></script>
   <script src="{a}assets/offline.js" defer></script>
