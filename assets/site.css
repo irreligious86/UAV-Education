@@ -70,8 +70,7 @@
 /* ---------- home ---------- */
 .home-hero > * + * { margin-top: var(--gc-space-3); }
 .home-hero__lead { font-size: 17px; line-height: 26px; }
-.home-hero__stats, .home-toc { display: flex; flex-wrap: wrap; gap: var(--gc-space-2); }
-.home-toc a { text-decoration: none; }
+.home-hero__stats { display: flex; flex-wrap: wrap; gap: var(--gc-space-2); }
 .home-hero__note { font-size: 13px; }
 
 .track > * + * { margin-top: var(--gc-space-3); }
@@ -669,33 +668,21 @@ h2 > .nb-tools [data-nb-mark]:not([aria-pressed="true"]) { display: none; }
 /* active page in the header: Ground Control underlines it; make it unmistakable */
 .site-header .gc-nav a[aria-current="page"] { color: var(--gc-accent-hud); border-bottom-color: var(--gc-accent-hud); background: color-mix(in srgb, var(--gc-accent-hud) 10%, transparent); }
 
-/* ---------------------------------------------------------------- motion: livelier cards and links
-   Linked cards lift, glow in their section colour (or the accent) and sweep a light edge on hover and
-   keyboard focus. Everything is off for people who ask the system for reduced motion. */
+/* ---------------------------------------------------------------- motion
+   Linked cards answer the pointer and the keyboard by drawing their frame in the section colour (or the accent)
+   and growing the corner marks (see "identity" at the end of this file). Off for people who ask the system for
+   reduced motion. */
 a.gc-card, .track-module a, .gc-nav a, gc-button, .gc-tag {
-  transition: transform .3s cubic-bezier(.2, .6, .3, 1), box-shadow .3s ease, border-color .3s ease, background-color .3s ease, color .3s ease;
+  transition: border-color .2s ease, background-color .2s ease, color .2s ease;
 }
-a.gc-card { position: relative; overflow: hidden; --glow: var(--sec, var(--gc-accent-hud)); }
-a.gc-card::after {               /* light sweep across the card */
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(105deg, transparent 40%, color-mix(in srgb, var(--glow) 7%, transparent) 50%, transparent 60%);
-  transform: translateX(-120%); transition: transform .9s cubic-bezier(.2, .6, .3, 1);
-}
-a.gc-card:hover, a.gc-card:focus-visible {
-  transform: translateY(-1px);
-  border-color: color-mix(in srgb, var(--glow) 60%, var(--gc-line));
-  box-shadow: 0 6px 18px -12px color-mix(in srgb, var(--glow) 45%, transparent);
-}
-a.gc-card:hover::after, a.gc-card:focus-visible::after { transform: translateX(120%); }
-a.gc-card:active { transform: none; }
+a.gc-card { --glow: var(--sec, var(--gc-accent-hud)); }
+a.gc-card:hover, a.gc-card:focus-visible { border-color: color-mix(in srgb, var(--glow) 60%, var(--gc-line)); }
 a.gc-card:hover strong { color: color-mix(in srgb, var(--glow) 70%, var(--gc-ink)); }
 .track-module a:hover { color: var(--sec, var(--gc-accent-hud)); }
 .gc-nav a:hover { color: var(--gc-ink); background: color-mix(in srgb, var(--gc-ink) 6%, transparent); }
 .gc-progress { transition: --gc-value .6s ease; }
 @media (prefers-reduced-motion: reduce) {
-  a.gc-card, a.gc-card::after, .track-module a, .gc-nav a, gc-button, .gc-tag { transition: none; }
-  a.gc-card:hover, a.gc-card:focus-visible { transform: none; }
-  a.gc-card::after { display: none; }
+  a.gc-card, a.gc-card::before, a.gc-card::after, .track-module a, .gc-nav a, gc-button, .gc-tag { transition: none; }
 }
 
 /* ---------------------------------------------------------------- editor-classic themes
@@ -1059,3 +1046,159 @@ html[data-auth="guest"] body.nb-panel-open { margin-right: 0; }
 
 /* a button whose letter has just gone out: plainly inactive until the server will send another (account-page.js) */
 gc-button[data-sent] { filter: grayscale(1) brightness(.8); opacity: .7; cursor: not-allowed; }
+
+/* ================================================================ identity: "flight plan" (Alex, 2026-12-22)
+   One visual language for the whole site, borrowed from the papers of the trade. Pages where you choose
+   (body.page-wide: course map, paths, reference, account) are a route chart: squared paper, ruled cells, numbered
+   waypoints on a route line. Pages where you read (body.page-lesson) are a sheet of the manual: no grid, the site
+   header scrolls away and a slim lesson bar stays (where you are, contents, reading progress, previous / next).
+   Shapes, type and ornament only: every colour still comes from the theme tokens, so all themes follow. */
+.gc-root { --uav-tick: 10px; }
+.quick-open[hidden], .lesson-bar__btn[hidden] { display: none; }
+
+/* --- shapes: square corners and corner marks instead of rounded cards */
+.gc-card, .gc-panel, .gc-callout, .gc-tag, .gc-progress, .uav-quiz, .uav-quiz__opt, .uav-tasks__task, .diagram, .widget, .lesson-hero { border-radius: 0; }
+.gc-card { position: relative; }
+.gc-card::before, a.gc-card::after, .home-hero::before, .home-hero::after {
+  content: ""; position: absolute; width: var(--uav-tick); height: var(--uav-tick); pointer-events: none;
+  border: 0 solid var(--glow, var(--sec, var(--gc-accent-hud))); transition: width .2s ease, height .2s ease;
+}
+.gc-card::before, .home-hero::before { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+a.gc-card::after, .home-hero::after { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+a.gc-card:hover::before, a.gc-card:hover::after, a.gc-card:focus-visible::before, a.gc-card:focus-visible::after { width: calc(2 * var(--uav-tick)); height: calc(2 * var(--uav-tick)); }
+/* progress bars read as an instrument tape: a mark every tenth */
+.gc-progress { background-image: repeating-linear-gradient(to right, transparent 0 calc(10% - 1px), var(--gc-line) calc(10% - 1px) 10%); }
+
+/* --- type: the monospace face carries labels, numbers and the headings of chart pages; lessons keep the sans */
+.gc-label { font-family: var(--gc-font-mono); font-weight: 500; font-size: 11px; letter-spacing: .1em; }
+.page-wide .gc-display { font-family: var(--gc-font-mono); font-weight: 500; text-transform: uppercase; letter-spacing: 0; font-size: clamp(24px, 5.2vw, 40px); line-height: 1.12; overflow-wrap: anywhere; }
+.page-wide .gc-title { font-family: var(--gc-font-mono); font-weight: 500; font-size: 19px; line-height: 26px; }
+.gc-breadcrumb { font-family: var(--gc-font-mono); font-size: 12px; }
+.gc-breadcrumb > * + *::before { content: "/"; }
+.site-footer { margin-top: var(--gc-space-6); padding-top: var(--gc-space-4); border-top: 1px solid var(--gc-line); font-family: var(--gc-font-mono); font-size: 12px; }
+
+/* --- header: the mark, the name in capitals, numbered sections */
+.site-brand { display: inline-flex; align-items: center; gap: var(--gc-space-2); font-family: var(--gc-font-mono); font-weight: 500; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+.site-brand__mark { flex: none; }
+.site-brand__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.site-header .gc-nav { counter-reset: nav; }
+.site-header .gc-nav a { counter-increment: nav; gap: 6px; padding-left: 10px; padding-right: 10px; font-family: var(--gc-font-mono); font-weight: 500; font-size: 12px; text-transform: uppercase; }
+.site-header .quick-open kbd { display: none; }
+@media (max-width: 560px) { .site-brand { font-size: 12px; letter-spacing: .04em; } }
+/* the section numbers and the key hint need the wide container (1140 px and up); the 880 px header is full without them */
+@media (min-width: 1240px) {
+  :is(.page-wide, .has-lessonbar) .site-header .gc-nav a::before { content: counter(nav, decimal-leading-zero); font-size: 10px; color: var(--gc-ink-muted); }
+  :is(.page-wide, .has-lessonbar) .site-header .quick-open kbd { display: inline; }
+}
+.quick-open {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 var(--gc-space-2); cursor: pointer;
+  background: var(--gc-surface-200); color: var(--gc-ink-muted); border: 1px solid var(--gc-line);
+  font: 500 13px/1 var(--gc-font-mono);
+}
+.quick-open:hover, .quick-open:focus-visible { color: var(--gc-ink); border-color: var(--gc-accent-hud); }
+.quick-open kbd, .quick__hint kbd { font: 11px/16px var(--gc-font-mono); padding: 0 4px; border: 1px solid var(--gc-line); }
+.quick-open--wide { width: 100%; min-height: 44px; justify-content: flex-start; padding: 0 var(--gc-space-3); font-size: 14px; }
+@media (max-width: 560px) { .site-header .quick-open { display: none; } }   /* phones: the wide button on the course map, the search page elsewhere */
+@media (min-width: 561px) and (max-width: 960px) {
+  .site-header__inner { grid-template-columns: minmax(0, 1fr) auto auto auto; }
+  .site-header .quick-open { grid-column: 2; grid-row: 1; }
+  .site-lang { grid-column: 3; }
+  .lang-switch { grid-column: 4; }
+}
+
+/* --- quick jump dialog (assets/nav.js) */
+.quick { width: min(560px, calc(100vw - 24px)); box-sizing: border-box; margin-top: 10vh; padding: 0; background: var(--gc-surface-100); color: var(--gc-ink); border: 1px solid var(--gc-line); }
+.quick::backdrop { background: rgba(0, 0, 0, .6); }
+:root[data-theme="github-light"] .quick::backdrop { background: rgba(31, 35, 40, .35); }
+.quick__input { display: block; width: 100%; max-width: none; box-sizing: border-box; padding: 14px var(--gc-space-4); border: 0; border-bottom: 1px solid var(--gc-line); background: none; color: var(--gc-ink); font: inherit; font-size: 16px; }
+.quick__input:focus { outline: 2px solid var(--gc-accent-hud); outline-offset: -2px; }
+.quick__list { list-style: none; margin: 0; padding: 0; max-height: min(56vh, 420px); overflow-y: auto; }
+.quick__list a { display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr); gap: var(--gc-space-3); align-items: baseline; padding: var(--gc-space-2) var(--gc-space-4); color: var(--gc-ink); text-decoration: none; overflow-wrap: anywhere; }
+.quick__list li[aria-selected="true"] a, .quick__list a:hover { background: color-mix(in srgb, var(--gc-accent-hud) 14%, transparent); }
+.quick__where { font: 12px/18px var(--gc-font-mono); color: var(--gc-ink-muted); }
+.quick__list .quick__all a { display: block; border-top: 1px solid var(--gc-line); color: var(--gc-signal-cyan); }
+.quick__hint { margin: 0; padding: var(--gc-space-2) var(--gc-space-4); border-top: 1px solid var(--gc-line); font-size: 12px; }
+@media (max-width: 480px) { .quick__list a { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+
+/* --- chart pages: squared paper behind the content, fading out down the page */
+body.page-wide::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(to right, color-mix(in srgb, var(--gc-line) 45%, transparent) 1px, transparent 1px),
+                    linear-gradient(to bottom, color-mix(in srgb, var(--gc-line) 45%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask: linear-gradient(to bottom, #000, transparent 90%); mask: linear-gradient(to bottom, #000, transparent 90%);
+}
+/* the title block of a chart page */
+.home-hero { position: relative; padding: var(--gc-space-5) var(--gc-space-4) var(--gc-space-4); border: 1px solid var(--gc-line); background: var(--gc-surface-100); }
+.sheet-code { margin: 0; }
+.path-card > strong { font-family: var(--gc-font-mono); font-weight: 500; font-size: 20px; letter-spacing: .02em; text-transform: uppercase; }
+
+/* the chart itself: one ruled cell per leg (track or path stage) */
+.route__legs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); border-top: 1px solid var(--gc-line); border-left: 1px solid var(--gc-line); background: var(--gc-surface-100); }
+.route__legs > li { min-width: 0; border-right: 1px solid var(--gc-line); border-bottom: 1px solid var(--gc-line); }
+a.route__leg { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px var(--gc-space-3); align-content: start; height: 100%; box-sizing: border-box; padding: var(--gc-space-3); color: var(--gc-ink); text-decoration: none; transition: background-color .2s ease; }
+a.route__leg:hover, a.route__leg:focus-visible { background: color-mix(in srgb, var(--gc-accent-hud) 10%, transparent); }
+.route__n { grid-row: 1 / span 2; align-self: center; font: 500 20px/1 var(--gc-font-mono); color: var(--gc-accent-hud); }
+.route__name { font-weight: 600; overflow-wrap: anywhere; }
+.route__meta { font: 12px/18px var(--gc-font-mono); }
+.route__leg .gc-progress { grid-column: 1 / -1; display: block; height: 4px; margin-top: var(--gc-space-2); }
+.track, .section-title { scroll-margin-top: 64px; }   /* the sticky header: one row on a desktop, two or three on a phone */
+@media (max-width: 960px) { .track, .section-title { scroll-margin-top: 128px; } }
+.track__kicker { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--gc-space-1) var(--gc-space-3); }
+.track__up { text-decoration: none; white-space: nowrap; }
+
+/* waypoints: every module is a numbered node on the route line of its leg; a credited one is filled */
+.track-module, .track-module[data-section] { position: relative; grid-template-columns: 34px minmax(0, 1fr); gap: var(--gc-space-1) var(--gc-space-3); padding: 10px 0; border-top: 0; box-shadow: none; }
+.track-module::before { content: ""; position: absolute; left: 17px; top: 0; bottom: 0; width: 1px; background: var(--gc-line); }
+.track-module:first-child::before { top: 21px; }
+.track-module:last-child::before { bottom: calc(100% - 21px); }
+.track-module__num { position: relative; z-index: 1; display: grid; place-items: center; width: 34px; height: 22px; box-sizing: border-box; padding: 0; font-size: 12px; line-height: 1; background: var(--gc-surface-200); border: 1px solid var(--sec, var(--gc-line)); }
+.track-module--planned .track-module__num { border-style: dashed; }
+.track-module.is-done .track-module__num, .track-module[data-section].is-done .track-module__num { background: var(--gc-accent-hud); border-color: var(--gc-accent-hud); color: var(--gc-surface-000); }
+
+/* --- lesson pages: a sheet of the manual */
+body.page-lesson .site-main { background: none; }
+.page-lesson article.module[data-module-page]::before { content: attr(data-module-page); display: block; font: 500 12px/16px var(--gc-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--sec, var(--gc-accent-hud)); margin-bottom: var(--gc-space-2); }
+.page-lesson .module-body { counter-reset: sec; }
+.page-lesson .module-body > h2 { counter-increment: sec; }
+body.page-lesson .module-body > h2::before { content: counter(sec, decimal-leading-zero); display: inline-block; width: auto; height: auto; margin-right: var(--gc-space-3); background: none; border-radius: 0; font: 500 14px/1 var(--gc-font-mono); color: var(--sec, var(--gc-accent-hud)); vertical-align: 2px; }
+
+/* the lesson bar: sticks to the top while the site header scrolls away */
+body.has-lessonbar .site-header { position: static; }
+.lesson-bar { position: sticky; top: 0; z-index: 9; background: var(--gc-surface-100); border-bottom: 1px solid var(--gc-line); }
+.lesson-bar__inner { display: flex; align-items: center; gap: var(--gc-space-2); min-height: 44px; }
+.lesson-bar__crumbs { flex: 1 1 0; min-width: 0; margin: 0; flex-wrap: nowrap; }
+.lesson-bar__crumbs > * { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lesson-bar__crumbs > a { flex-shrink: 2; }
+.lesson-bar__crumbs > [aria-current] { flex: 1 1 0; color: var(--gc-ink); }
+.lesson-bar__btn { flex: none; display: inline-grid; place-items: center; width: 36px; height: 32px; box-sizing: border-box; padding: 0; cursor: pointer; background: var(--gc-surface-200); color: var(--gc-ink); border: 1px solid var(--gc-line); font: 16px/1 var(--gc-font-mono); text-decoration: none; }
+.gc-root a.lesson-bar__btn { color: var(--gc-ink); }
+a.lesson-bar__btn[href]:hover, button.lesson-bar__btn:hover, .lesson-bar__btn[aria-expanded="true"] { border-color: var(--sec, var(--gc-accent-hud)); color: var(--sec, var(--gc-accent-hud)); }
+.gc-root a.lesson-bar__btn:not([href]) { cursor: default; color: var(--gc-ink-muted); border-style: dashed; border-color: var(--gc-line); }
+.lesson-bar__progress { height: 2px; background: var(--gc-line); }
+.lesson-bar__progress span { display: block; height: 100%; background: var(--sec, var(--gc-accent-hud)); transform: scaleX(0); transform-origin: left; }
+@media (max-width: 560px) { .lesson-bar__crumbs > a:first-child { display: none; } .lesson-bar__crumbs > a:first-child + *::before { content: none; } }
+.page-lesson .module-body :is(h2, h3, h4)[id] { scroll-margin-top: 64px; }
+
+/* contents of the lesson: a list that drops from the bar; a rail beside the text on a wide screen */
+.lesson-toc { display: none; position: absolute; left: 0; right: 0; top: 100%; max-height: 70vh; overflow-y: auto; box-sizing: border-box; padding: var(--gc-space-3) var(--gc-space-4) var(--gc-space-4); background: var(--gc-surface-100); border-bottom: 1px solid var(--gc-line); }
+.lesson-toc.is-open { display: block; }
+.lesson-toc > .gc-label { margin: 0 0 var(--gc-space-2); }
+.lesson-toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
+.lesson-toc li { counter-increment: toc; }
+.gc-root .lesson-toc a { display: grid; grid-template-columns: 2em minmax(0, 1fr); padding: 6px var(--gc-space-2); border-left: 2px solid var(--gc-line); color: var(--gc-ink-muted); text-decoration: none; font-size: 14px; line-height: 20px; overflow-wrap: anywhere; }
+.lesson-toc a::before { content: counter(toc, decimal-leading-zero); font: 12px/20px var(--gc-font-mono); }
+.gc-root .lesson-toc a:hover { color: var(--gc-ink); }
+.gc-root .lesson-toc a[aria-current] { color: var(--gc-ink); border-left-color: var(--sec, var(--gc-accent-hud)); }
+@media (min-width: 1240px) {
+  body.has-lessonbar .gc-container { max-width: 1140px; }
+  body.has-lessonbar .site-main, body.has-lessonbar .site-footer { padding-left: calc(var(--gc-space-4) + 260px); }
+  .lesson-bar__toc { display: none; }
+  .lesson-toc, .lesson-toc.is-open { display: block; left: max(var(--gc-space-4), calc(50% - 570px + var(--gc-space-4))); right: auto; top: calc(100% + var(--gc-space-6)); width: 228px; max-height: calc(100vh - 120px); padding: 0; background: none; border-bottom: 0; }
+}
+/* the notes panel takes a third of a mid-size screen: the rail gives its room back to the text */
+@media (min-width: 1240px) and (max-width: 1679px) {
+  body.nb-panel-open .lesson-toc { display: none; }
+  body.nb-panel-open.has-lessonbar .site-main, body.nb-panel-open.has-lessonbar .site-footer { padding-left: var(--gc-space-4); }
+}
+@media print { .lesson-bar { display: none; } }

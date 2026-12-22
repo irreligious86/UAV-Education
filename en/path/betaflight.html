@@ -30,11 +30,12 @@
   <script src="../../assets/history.js" defer></script>
   <script src="../../assets/user-data.js" defer></script>
   <script src="../../assets/notes.js" defer></script>
+  <script src="../../assets/nav.js" defer></script>
 </head>
 <body class="gc-root page-wide" data-base="../" data-root="../../">
   <header class="site-header">
     <div class="gc-container site-header__inner">
-      <a class="site-brand" href="../index.html"><span class="site-brand__mark" aria-hidden="true">◆</span> UAV Student</a>
+      <a class="site-brand" href="../index.html"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Student</span></a>
       <nav class="gc-nav" aria-label="Site sections">
         <a href="../index.html" aria-current="page">Course</a>
         <a href="../ref/index.html">Reference</a>
@@ -42,6 +43,7 @@
         <a href="../pages/fails.html">Failures</a>
         <a href="../pages/search.html">Search</a>
       </nav>
+      <button type="button" class="quick-open" data-quick-open hidden aria-label="Quick jump" title="Quick jump"><span aria-hidden="true">⌕</span><kbd aria-hidden="true">/</kbd></button>
       <label class="site-lang"><span class="visually-hidden">Language</span><select data-lang-select aria-label="Language"><option value="ru" lang="ru">RU · Русский</option><option value="uk" lang="uk">UK · Українська</option><option value="en" lang="en" selected>EN · English</option></select></label>
       <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="Settings" title="Settings"><span aria-hidden="true">⚙</span></summary>
         <div class="site-settings__panel">
@@ -59,6 +61,7 @@
   <main class="gc-container site-main">
     <p class="gc-breadcrumb"><a href="../index.html">Course</a><span>Path: Betaflight</span></p>
     <section class="home-hero">
+      <p class="gc-label gc-muted sheet-code">UAV-EDU // ROUTE BETAFLIGHT</p>
       <h1 class="gc-display">Betaflight</h1>
       <p class="home-hero__lead">Build, set up and tune a Betaflight quadcopter deliberately: ports, modes, failsafe, filters, data-driven PID, automation.</p>
       <div class="home-hero__stats"><span class="gc-tag" data-path-total="63">63 steps</span><span class="gc-tag" data-state="ok">written 63</span><span class="gc-tag" data-state="caution">in progress 0</span></div>
@@ -68,8 +71,20 @@
       <p class="path-continue"><a class="gc-card" data-path-continue="betaflight" data-path-steps="f-physics|1|How a multirotor flies;;f-mechanics|1|Flight mechanics: forces, moments, equations of motion;;f-aero-props|1|Propeller aerodynamics and power system selection;;f-electricity-101|1|Electricity and measurements 101;;f-power|1|Power: LiPo, Li-Ion, BEC;;f-motors-esc|1|Motors, ESCs and DShot;;f-fc-sensors|1|Flight controller and sensors;;f-frame-mech|1|Frame, mechanics and vibration;;f-safety|1|Safety and the preflight check;;f-regulations|1|Rules, zones and operator responsibility;;f-components-choice|1|Choosing components for the task and budget;;f-starter-kit|1|The first kit: radio, goggles, aircraft and budget;;f-micro-whoop|1|Whoops and micros: 1S/2S, AIO, SPI receivers and connectors;;tools-overview|1|Tools: Configurator, GCS, git;;eng-method-101|1|Engineering Method 101: requirements, architecture, tests, documentation;;ops-pilot-training|1|How to learn to fly: simulator, acro and the first hundred batteries;;bf-intro|1|Introduction to Betaflight;;bf-ports|1|Ports and receiver;;link-protocols|1|SBUS, CRSF and UART inversion;;bf-modes-osd|1|Modes and OSD;;bf-failsafe|1|Failsafe: stages and switch test;;link-edgetx|1|EdgeTX radio: models, mixes, telemetry and modules;;link-elrs-start|1|ExpressLRS from zero: hardware, flashing, binding, flight controller;;link-elrs|1|ExpressLRS: packet rate, telemetry, LQ;;link-vtx|1|VTX tables and changing the video channel;;link-digital-video|1|Digital FPV video: DJI, Walksnail, HDZero, OpenIPC;;bf-hd-osd-video|1|Digital video on Betaflight: DJI, Walksnail, HDZero — wiring, OSD and setup;;ops-field|1|Field operations and teamwork;;ops-case-studies|1|Analysis of real crashes;;diag-troubleshooting|1|Troubleshooting tree: the drone won&#x27;t take off;;diag-logs|1|Reading a log after an incident: one order for Betaflight, INAV, ArduPilot and PX4;;bf-setup-scratch|1|Betaflight from scratch: from a blank board to the first hover;;bf-arming-safety|1|Why it won&#x27;t arm and how not to fly away: arming flags, runaway takeoff, yaw spin recovery;;el-power-design|1|Onboard power circuit design;;el-battery-packs|1|Li-Ion and LiFePO4 packs: cells, welding, BMS;;el-wiring|1|Soldering, harnesses and connection reliability;;el-measure|1|Measurements: multimeter, oscilloscope, logic analyzer;;el-bench-power|1|Power on the bench: lab supply, electronic load and temperature;;el-emi|1|Interference and electromagnetic compatibility;;el-peripherals|1|Connecting peripherals: UART, I2C, CAN in practice;;rf-antennas|1|Antennas, polarization and radiation patterns;;rf-link-budget|1|Radio link budget and range;;des-sizing|1|Designing for a mission: spec → mass, energy, thrust, configuration;;des-thrust-stand|1|Thrust stand: load cell + HX711, current, RPM, efficiency;;bf-pid-reg-in-bf|1|PID controller in Betaflight;;data-python|1|Python for flight data analysis;;ctl-signals|1|Signals and spectra: what the gyro sees;;bf-blackbox|1|Blackbox;;bf-filters|1|Filters;;bf-rpm-filter|1|RPM filter: the case of the &quot;whistling&quot; 10&quot;;;ctl-theory|1|Control theory: stability, margins, cascades;;bf-pid|1|Data-driven PID tuning;;bf-rates-rc|1|Rates, RC smoothing and feedforward: from the stick to the setpoint;;bf-adjustments|1|In-flight adjustments: the Adjustments tab, `adjrange` and the VTX on a switch;;bf-features-tour|1|The other Betaflight modes and features: turtle, launch control, 3D, acro trainer, Angle/Horizon, dynamic idle, camera control;;bf-cli|1|CLI and remap;;bf-cli-automation|1|CLI automation over serial;;bf-gps-setup|1|GPS in Betaflight: M8/M10 modules, configuration, accuracy and the home point;;bf-servos-pwm|1|Servos, PWM and timers: `resource SERVO`, `servo`, `smix`, SERVO_TILT and channel forwarding;;bf-led-buzzer|1|LEDs, the beeper and beacons: LED_STRIP, `led` / `color` / `mode_color`, beeper, DShot beacon;;emb-basics|1|Embedded: interrupts, timers, DMA, RTOS;;bf-custom|1|Your own firmware builds;;fw-reading|1|How to read firmware source code: Betaflight and ArduPilot" hidden></a></p>
       <p class="gc-muted home-hero__note">Go in order: each step builds on the previous ones. Modules tagged “shared” are part of other paths too — complete one once and it counts everywhere. Open lessons from here: then the “back/next” buttons follow the steps of this path.</p>
     </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Stage</p>
+    <h2 class="gc-title section-title" id="stages">Stages</h2>
+    <nav class="route" aria-label="Stages">
+      <ol class="route__legs">
+        <li><a class="route__leg" href="#stage-1"><span class="route__n">01</span><span class="route__name">Foundations</span><span class="route__meta gc-muted">15 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="f-physics,f-mechanics,f-aero-props,f-electricity-101,f-power,f-motors-esc,f-fc-sensors,f-frame-mech,f-safety,f-regulations,f-components-choice,f-starter-kit,f-micro-whoop,tools-overview,eng-method-101" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-2"><span class="route__n">02</span><span class="route__name">First flight</span><span class="route__meta gc-muted">16 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="ops-pilot-training,bf-intro,bf-ports,link-protocols,bf-modes-osd,bf-failsafe,link-edgetx,link-elrs-start,link-elrs,link-vtx,link-digital-video,bf-hd-osd-video,ops-field,ops-case-studies,diag-troubleshooting,diag-logs" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-3"><span class="route__n">03</span><span class="route__name">Setup from scratch</span><span class="route__meta gc-muted">2 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="bf-setup-scratch,bf-arming-safety" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-4"><span class="route__n">04</span><span class="route__name">Electronics and radio</span><span class="route__meta gc-muted">9 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="el-power-design,el-battery-packs,el-wiring,el-measure,el-bench-power,el-emi,el-peripherals,rf-antennas,rf-link-budget" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-5"><span class="route__n">05</span><span class="route__name">Designer</span><span class="route__meta gc-muted">2 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="des-sizing,des-thrust-stand" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-6"><span class="route__n">06</span><span class="route__name">Data-driven tuning</span><span class="route__meta gc-muted">11 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="bf-pid-reg-in-bf,data-python,ctl-signals,bf-blackbox,bf-filters,bf-rpm-filter,ctl-theory,bf-pid,bf-rates-rc,bf-adjustments,bf-features-tour" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-7"><span class="route__n">07</span><span class="route__name">Advanced</span><span class="route__meta gc-muted">8 steps</span><span class="gc-progress" aria-hidden="true" data-progress-of="bf-cli,bf-cli-automation,bf-gps-setup,bf-servos-pwm,bf-led-buzzer,emb-basics,bf-custom,fw-reading" style="--gc-value: 0%"></span></a></li>
+      </ol>
+    </nav>
+      <section class="track gc-panel" id="stage-1">
+        <p class="gc-label gc-muted track__kicker"><span>Stage 1</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">Foundations</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="f-physics" data-section="foundation">
@@ -149,8 +164,8 @@
           </li>
         </ol>
       </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Stage</p>
+      <section class="track gc-panel" id="stage-2">
+        <p class="gc-label gc-muted track__kicker"><span>Stage 2</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">First flight</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="ops-pilot-training" data-section="foundation">
@@ -235,8 +250,8 @@
           </li>
         </ol>
       </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Stage</p>
+      <section class="track gc-panel" id="stage-3">
+        <p class="gc-label gc-muted track__kicker"><span>Stage 3</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">Setup from scratch</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="bf-setup-scratch" data-section="betaflight">
@@ -251,8 +266,8 @@
           </li>
         </ol>
       </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Stage</p>
+      <section class="track gc-panel" id="stage-4">
+        <p class="gc-label gc-muted track__kicker"><span>Stage 4</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">Electronics and radio</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="el-power-design" data-section="electronics">
@@ -302,8 +317,8 @@
           </li>
         </ol>
       </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Stage</p>
+      <section class="track gc-panel" id="stage-5">
+        <p class="gc-label gc-muted track__kicker"><span>Stage 5</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">Designer</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="des-sizing" data-section="design">
@@ -318,8 +333,8 @@
           </li>
         </ol>
       </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Stage</p>
+      <section class="track gc-panel" id="stage-6">
+        <p class="gc-label gc-muted track__kicker"><span>Stage 6</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">Data-driven tuning</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="bf-pid-reg-in-bf" data-section="betaflight">
@@ -379,8 +394,8 @@
           </li>
         </ol>
       </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Stage</p>
+      <section class="track gc-panel" id="stage-7">
+        <p class="gc-label gc-muted track__kicker"><span>Stage 7</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">Advanced</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="bf-cli" data-section="betaflight">

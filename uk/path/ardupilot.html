@@ -30,11 +30,12 @@
   <script src="../../assets/history.js" defer></script>
   <script src="../../assets/user-data.js" defer></script>
   <script src="../../assets/notes.js" defer></script>
+  <script src="../../assets/nav.js" defer></script>
 </head>
 <body class="gc-root page-wide" data-base="../" data-root="../../">
   <header class="site-header">
     <div class="gc-container site-header__inner">
-      <a class="site-brand" href="../index.html"><span class="site-brand__mark" aria-hidden="true">◆</span> UAV Student</a>
+      <a class="site-brand" href="../index.html"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Student</span></a>
       <nav class="gc-nav" aria-label="Розділи сайту">
         <a href="../index.html" aria-current="page">Курс</a>
         <a href="../ref/index.html">Довідник</a>
@@ -42,6 +43,7 @@
         <a href="../pages/fails.html">Фейли</a>
         <a href="../pages/search.html">Пошук</a>
       </nav>
+      <button type="button" class="quick-open" data-quick-open hidden aria-label="Швидкий перехід" title="Швидкий перехід"><span aria-hidden="true">⌕</span><kbd aria-hidden="true">/</kbd></button>
       <label class="site-lang"><span class="visually-hidden">Мова</span><select data-lang-select aria-label="Мова"><option value="ru" lang="ru">RU · Русский</option><option value="uk" lang="uk" selected>UK · Українська</option><option value="en" lang="en">EN · English</option></select></label>
       <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="Налаштування" title="Налаштування"><span aria-hidden="true">⚙</span></summary>
         <div class="site-settings__panel">
@@ -59,6 +61,7 @@
   <main class="gc-container site-main">
     <p class="gc-breadcrumb"><a href="../index.html">Курс</a><span>Шлях: ArduPilot</span></p>
     <section class="home-hero">
+      <p class="gc-label gc-muted sheet-code">UAV-EDU // ROUTE ARDUPILOT</p>
       <h1 class="gc-display">ArduPilot</h1>
       <p class="home-hero__lead">Будувати й перевіряти автономні сценарії: спочатку в симуляторі, потім на окто та VTOL, з розбором логів.</p>
       <div class="home-hero__stats"><span class="gc-tag" data-path-total="96">96 кроків</span><span class="gc-tag" data-state="ok">написано 96</span><span class="gc-tag" data-state="caution">в роботі 0</span></div>
@@ -68,8 +71,23 @@
       <p class="path-continue"><a class="gc-card" data-path-continue="ardupilot" data-path-steps="f-physics|1|Як літає мультиротор;;f-mechanics|1|Механіка польоту: сили, моменти, рівняння руху;;f-aero-props|1|Аеродинаміка пропелера та підбір силової установки;;f-electricity-101|1|Електрика та вимірювання 101;;f-power|1|Живлення: LiPo, Li-Ion, BEC;;f-motors-esc|1|Мотори, ESC і DShot;;f-fc-sensors|1|Польотний контролер і сенсори;;f-frame-mech|1|Рама, механіка та вібрації;;f-safety|1|Безпека та передпольотна перевірка;;f-regulations|1|Правила, зони та відповідальність оператора;;f-components-choice|1|Вибір компонентів під задачу та бюджет;;f-starter-kit|1|Перший комплект: пульт, окуляри, апарат і бюджет;;tools-overview|1|Інструменти: Configurator, GCS, git;;eng-method-101|1|Інженерний метод 101: вимоги, архітектура, тести, документація;;ap-intro|1|Вступ до ArduPilot;;ops-case-studies|1|Розбір реальних аварій;;ap-sitl|1|SITL: дрон без дрона;;ap-missions|1|Місії та планування;;ap-lua|1|Lua: сценарії та fault injection;;diag-troubleshooting|1|Дерево діагностики: дрон не злітає;;diag-logs|1|Розбір логу після інциденту: один порядок для Betaflight, INAV, ArduPilot і PX4;;ap-quick-firmware|1|ArduPilot коротко: прошивка і перше підключення до Mission Planner;;ap-quick-calib|1|ArduPilot коротко: калібрування акселерометра, компаса і радіо;;ap-quick-prearm|1|ArduPilot коротко: чому коптер не армиться;;ap-setup-scratch|1|ArduPilot з нуля: Copter через Mission Planner / QGC;;ap-osd-video|1|OSD і відео в ArduPilot: MAX7456, MSP DisplayPort (DJI, Walksnail, HDZero), екрани OSDn, VTX;;ap-outputs|1|Виходи ArduPilot: SERVOn_FUNCTION, таймерні групи, DShot/BDShot, BLHeli, серви, GPIO і реле;;ap-sensors|1|Датчики ArduPilot на столі: компас (MagFit, Large Vehicle), airspeed, кілька АКБ;;ap-notify|1|Світлодіоди й пищалка в ArduPilot: NTF_*, NeoPixel/ProfiLED, buzzer, DShot-маяк;;math-linalg-rot|1|Вектори, матриці та обертання: мова орієнтації;;math-ode-dyn|1|Диференціальні рівняння та динаміка: від мотора до контуру;;math-prob-est|1|Ймовірність і оцінювання: шум, гауссіани, злиття;;est-sensors|1|Датчики IMU: фізика, похибки, калібрування;;est-attitude|1|Орієнтація: кути Ейлера, кватерніони, комплементарний фільтр;;est-kalman|1|Фільтр Калмана на пальцях і EKF;;est-gnss|1|GNSS: як працює GPS, похибки, RTK;;ap-ekf|1|EKF і навігація;;est-alt-sources|1|Висота й позиція без GPS: баро, далекомір, оптичний потік;;nav-resilience|1|Стійкість навігації та зв&#x27;язку до завад;;nav-rtk|1|RTK/PPK: база й ровер, NTRIP, moving baseline, GPS yaw;;nav-indoor|1|Без GNSS: оптичний потік, UWB, motion capture і зовнішня навігація в EKF;;nav-terrain|1|Огинання рельєфу: terrain data, далекомір, TERRAIN_*, безпека;;data-python|1|Python для аналізу польотних даних;;ctl-signals|1|Сигнали та спектри: що бачить гіроскоп;;ap-logs|1|Логи ArduPilot: розбір польоту;;ap-tuning|1|Тюнінг ArduPilot: AUTOTUNE, фільтри, notch за ESC;;ap-aux-tune|1|Тумблери й крутилки: RCx_OPTION, TUNE і підлаштування в польоті;;ap-payload|1|Корисне навантаження в ArduPilot: камера, підвіс, реле, скидання й лебідка — проводка та параметри;;ap-safety-fs|1|Відмовостійкість: failsafe, геозона, FMEA польоту;;aero-wing|1|Аеродинаміка крила та літакові режими;;aero-stability|1|Літак: стійкість, центрування, статичний запас, поляра;;ap-heavy|1|Важкі платформи: X8 і окто;;ap-setup-plane|1|ArduPlane з нуля: серви, керма, airspeed, failsafe крила;;ap-quadplane|1|QuadPlane і tilt-rotor VTOL;;el-power-design|1|Схемотехніка живлення борту;;el-redundancy|1|Резервування на борту: X8, гекса, живлення та сигнали;;el-battery-packs|1|Збірки Li-Ion і LiFePO4: елементи, зварювання, BMS;;des-sizing|1|Проєктування під задачу: ТЗ → маса, енергія, тяга, конфігурація;;des-thrust-stand|1|Тяговий стенд: тензодатчик + HX711, струм, оберти, ККД;;el-emi|1|Завади та електромагнітна сумісність;;el-peripherals|1|Підключення периферії: UART, I2C, CAN на практиці;;rf-link-budget|1|Бюджет радіолінку та дальність;;comp-intro|1|Companion: навіщо і де межа;;comp-mavlink|1|MAVLink і MAVSDK;;mav-protocol|1|MAVLink зсередини: кадр, CRC, діалекти, підпис;;mav-services|1|Мікросервіси MAVLink: команди, параметри, місії, потоки;;mav-routing|1|Маршрутизація та транспорт MAVLink: радіо, 4G, кілька GCS;;mav-component|1|Власний компонент MAVLink: датчик, параметри, повідомлення;;mav-sdk|1|Бібліотеки над MAVLink: pymavlink, MAVSDK, MAVROS — що й коли;;emb-basics|1|Embedded: переривання, таймери, DMA, RTOS;;emb-protocols|1|UART, I2C, SPI, CAN на рівні сигналів і драйверів;;comp-raspberry|1|Raspberry Pi + ArduPilot;;comp-resilient-linux|1|Живучий бортовий Linux: деградація, store-and-forward, read-only root, watchdog;;comp-field-updates|1|Оновлення в полі: A/B-слоти, пробне завантаження і відкат без цеглини;;comp-own-distro|1|Власний бортовий дистрибутив: Buildroot, Yocto або зібрана Raspberry Pi OS;;comp-jetson-nano|1|Jetson Nano як компаньйон: що він може, чого ні і як вичавити максимум;;ap-companion|1|Companion + ArduPilot: керування з коду;;eng-ci-configs|1|CI та версіонування конфігів і коду;;comp-esp32|1|ESP32 і периферія;;fw-reading|1|Як читати вихідний код прошивки: Betaflight і ArduPilot;;eng-docs|1|Інженерна документація: схеми, таблиці, записи, звіти;;eng-systems|1|Системна інженерія: вимоги, FMEA, документація, тести;;ros2-basics|1|ROS 2 для борту: вузли, топіки, QoS, tf2, bag;;ros2-ardupilot|1|ROS 2 + ArduPilot: AP_DDS і MAVROS, один вузол — два маршрути;;per-camera|1|Камери та відеопотік на companion;;per-geometry|1|Геометрія камери: від пікселя до точки на землі;;per-cv|1|Комп&#x27;ютерний зір: від OpenCV до нейромереж;;per-yolo|1|YOLO для дронів: від розмічених кадрів до детектора на борту;;per-edge-ml|1|ML на борту: бюджет, квантування, оцінювання, супровід;;per-visual-nav|1|Візуальна навігація: оптичний потік, VIO, SLAM оглядово;;nav-vtrn|1|Орієнтування на місцевості камерою: кадр проти карти, візуальна одометрія та повернення без GNSS;;per-mapping|1|Картографування: зйомка, геоприв&#x27;язка, фотограмметрія;;per-landing|1|Точна посадка за маркером: ArUco, LANDING_TARGET, PLND;;per-depth-avoid|1|Глибина та обхід перешкод: датчики, OBSTACLE_DISTANCE, алгоритми;;per-tracking|1|Стеження та керування за ціллю;;per-vision-pipeline|1|Машинний зір на борту від і до: калібрування → детекція → трекінг → геоприв&#x27;язка → команда" hidden></a></p>
       <p class="gc-muted home-hero__note">Іди по порядку: кожен крок спирається на попередні. Модулі з тегом «спільний» входять і в інші шляхи — пройдений один раз, такий модуль зараховано всюди. Відкривай уроки звідси: тоді кнопки «назад/далі» ведуть кроками саме цього шляху.</p>
     </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Етап</p>
+    <h2 class="gc-title section-title" id="stages">Етапи</h2>
+    <nav class="route" aria-label="Етапи">
+      <ol class="route__legs">
+        <li><a class="route__leg" href="#stage-1"><span class="route__n">01</span><span class="route__name">Основа</span><span class="route__meta gc-muted">14 кроків</span><span class="gc-progress" aria-hidden="true" data-progress-of="f-physics,f-mechanics,f-aero-props,f-electricity-101,f-power,f-motors-esc,f-fc-sensors,f-frame-mech,f-safety,f-regulations,f-components-choice,f-starter-kit,tools-overview,eng-method-101" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-2"><span class="route__n">02</span><span class="route__name">Симулятор</span><span class="route__meta gc-muted">7 кроків</span><span class="gc-progress" aria-hidden="true" data-progress-of="ap-intro,ops-case-studies,ap-sitl,ap-missions,ap-lua,diag-troubleshooting,diag-logs" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-3"><span class="route__n">03</span><span class="route__name">Налаштування з нуля</span><span class="route__meta gc-muted">8 кроків</span><span class="gc-progress" aria-hidden="true" data-progress-of="ap-quick-firmware,ap-quick-calib,ap-quick-prearm,ap-setup-scratch,ap-osd-video,ap-outputs,ap-sensors,ap-notify" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-4"><span class="route__n">04</span><span class="route__name">Математика</span><span class="route__meta gc-muted">3 кроків</span><span class="gc-progress" aria-hidden="true" data-progress-of="math-linalg-rot,math-ode-dyn,math-prob-est" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-5"><span class="route__n">05</span><span class="route__name">Датчики та оцінювання стану</span><span class="route__meta gc-muted">10 кроків</span><span class="gc-progress" aria-hidden="true" data-progress-of="est-sensors,est-attitude,est-kalman,est-gnss,ap-ekf,est-alt-sources,nav-resilience,nav-rtk,nav-indoor,nav-terrain" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-6"><span class="route__n">06</span><span class="route__name">Логи, тюнінг, відмовостійкість</span><span class="route__meta gc-muted">7 кроків</span><span class="gc-progress" aria-hidden="true" data-progress-of="data-python,ctl-signals,ap-logs,ap-tuning,ap-aux-tune,ap-payload,ap-safety-fs" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-7"><span class="route__n">07</span><span class="route__name">Платформи</span><span class="route__meta gc-muted">13 кроків</span><span class="gc-progress" aria-hidden="true" data-progress-of="aero-wing,aero-stability,ap-heavy,ap-setup-plane,ap-quadplane,el-power-design,el-redundancy,el-battery-packs,des-sizing,des-thrust-stand,el-emi,el-peripherals,rf-link-budget" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-8"><span class="route__n">08</span><span class="route__name">Власний код на борту</span><span class="route__meta gc-muted">20 кроків</span><span class="gc-progress" aria-hidden="true" data-progress-of="comp-intro,comp-mavlink,mav-protocol,mav-services,mav-routing,mav-component,mav-sdk,emb-basics,emb-protocols,comp-raspberry,comp-resilient-linux,comp-field-updates,comp-own-distro,comp-jetson-nano,ap-companion,eng-ci-configs,comp-esp32,fw-reading,eng-docs,eng-systems" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-9"><span class="route__n">09</span><span class="route__name">ROS 2 (рекомендовано)</span><span class="route__meta gc-muted">2 кроків</span><span class="gc-progress" aria-hidden="true" data-progress-of="ros2-basics,ros2-ardupilot" style="--gc-value: 0%"></span></a></li>
+        <li><a class="route__leg" href="#stage-10"><span class="route__n">10</span><span class="route__name">Сприйняття</span><span class="route__meta gc-muted">12 кроків</span><span class="gc-progress" aria-hidden="true" data-progress-of="per-camera,per-geometry,per-cv,per-yolo,per-edge-ml,per-visual-nav,nav-vtrn,per-mapping,per-landing,per-depth-avoid,per-tracking,per-vision-pipeline" style="--gc-value: 0%"></span></a></li>
+      </ol>
+    </nav>
+      <section class="track gc-panel" id="stage-1">
+        <p class="gc-label gc-muted track__kicker"><span>Етап 1</span> <a class="track__up" href="#stages">↑ до карти</a></p>
         <h2 class="gc-title">Основа</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="f-physics" data-section="foundation">
@@ -144,8 +162,8 @@
           </li>
         </ol>
       </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Етап</p>
+      <section class="track gc-panel" id="stage-2">
+        <p class="gc-label gc-muted track__kicker"><span>Етап 2</span> <a class="track__up" href="#stages">↑ до карти</a></p>
         <h2 class="gc-title">Симулятор</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="ap-intro" data-section="ardupilot">
@@ -185,8 +203,8 @@
           </li>
         </ol>
       </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Етап</p>
+      <section class="track gc-panel" id="stage-3">
+        <p class="gc-label gc-muted track__kicker"><span>Етап 3</span> <a class="track__up" href="#stages">↑ до карти</a></p>
         <h2 class="gc-title">Налаштування з нуля</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="ap-quick-firmware" data-section="ardupilot">
@@ -231,8 +249,8 @@
           </li>
         </ol>
       </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Етап</p>
+      <section class="track gc-panel" id="stage-4">
+        <p class="gc-label gc-muted track__kicker"><span>Етап 4</span> <a class="track__up" href="#stages">↑ до карти</a></p>
         <h2 class="gc-title">Математика</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="math-linalg-rot" data-section="math">
@@ -252,8 +270,8 @@
           </li>
         </ol>
       </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Етап</p>
+      <section class="track gc-panel" id="stage-5">
+        <p class="gc-label gc-muted track__kicker"><span>Етап 5</span> <a class="track__up" href="#stages">↑ до карти</a></p>
         <h2 class="gc-title">Датчики та оцінювання стану</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="est-sensors" data-section="estimation">
@@ -308,8 +326,8 @@
           </li>
         </ol>
       </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Етап</p>
+      <section class="track gc-panel" id="stage-6">
+        <p class="gc-label gc-muted track__kicker"><span>Етап 6</span> <a class="track__up" href="#stages">↑ до карти</a></p>
         <h2 class="gc-title">Логи, тюнінг, відмовостійкість</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="data-python" data-section="tools">
@@ -349,8 +367,8 @@
           </li>
         </ol>
       </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Етап</p>
+      <section class="track gc-panel" id="stage-7">
+        <p class="gc-label gc-muted track__kicker"><span>Етап 7</span> <a class="track__up" href="#stages">↑ до карти</a></p>
         <h2 class="gc-title">Платформи</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="aero-wing" data-section="ardupilot">
@@ -420,8 +438,8 @@
           </li>
         </ol>
       </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Етап</p>
+      <section class="track gc-panel" id="stage-8">
+        <p class="gc-label gc-muted track__kicker"><span>Етап 8</span> <a class="track__up" href="#stages">↑ до карти</a></p>
         <h2 class="gc-title">Власний код на борту</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="comp-intro" data-section="companion">
@@ -526,8 +544,8 @@
           </li>
         </ol>
       </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Етап</p>
+      <section class="track gc-panel" id="stage-9">
+        <p class="gc-label gc-muted track__kicker"><span>Етап 9</span> <a class="track__up" href="#stages">↑ до карти</a></p>
         <h2 class="gc-title">ROS 2 (рекомендовано)</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="ros2-basics" data-section="ros2">
@@ -542,8 +560,8 @@
           </li>
         </ol>
       </section>
-      <section class="track gc-panel">
-        <p class="gc-label gc-muted">Етап</p>
+      <section class="track gc-panel" id="stage-10">
+        <p class="gc-label gc-muted track__kicker"><span>Етап 10</span> <a class="track__up" href="#stages">↑ до карти</a></p>
         <h2 class="gc-title">Сприйняття</h2>
         <ol class="track__modules">
           <li class="track-module" data-module-id="per-camera" data-section="companion">

@@ -30,11 +30,12 @@
   <script src="../../assets/history.js" defer></script>
   <script src="../../assets/user-data.js" defer></script>
   <script src="../../assets/notes.js" defer></script>
+  <script src="../../assets/nav.js" defer></script>
 </head>
-<body class="gc-root" data-base="../" data-root="../../" data-section="foundation">
+<body class="gc-root page-lesson has-lessonbar" data-base="../" data-root="../../" data-section="foundation">
   <header class="site-header">
     <div class="gc-container site-header__inner">
-      <a class="site-brand" href="../index.html"><span class="site-brand__mark" aria-hidden="true">◆</span> UAV Student</a>
+      <a class="site-brand" href="../index.html"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Student</span></a>
       <nav class="gc-nav" aria-label="Розділи сайту">
         <a href="../index.html" aria-current="page">Курс</a>
         <a href="../ref/index.html">Довідник</a>
@@ -42,6 +43,7 @@
         <a href="../pages/fails.html">Фейли</a>
         <a href="../pages/search.html">Пошук</a>
       </nav>
+      <button type="button" class="quick-open" data-quick-open hidden aria-label="Швидкий перехід" title="Швидкий перехід"><span aria-hidden="true">⌕</span><kbd aria-hidden="true">/</kbd></button>
       <label class="site-lang"><span class="visually-hidden">Мова</span><select data-lang-select aria-label="Мова"><option value="ru" lang="ru">RU · Русский</option><option value="uk" lang="uk" selected>UK · Українська</option><option value="en" lang="en">EN · English</option></select></label>
       <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="Налаштування" title="Налаштування"><span aria-hidden="true">⚙</span></summary>
         <div class="site-settings__panel">
@@ -56,9 +58,18 @@
       </details>
     </div>
   </header>
+  <div class="lesson-bar" data-lesson-bar>
+    <nav class="gc-container lesson-bar__inner" aria-label="Навігація уроку">
+      <p class="gc-breadcrumb lesson-bar__crumbs"><a href="../index.html">Курс</a><a href="../index.html#track-operator">Оператор</a><span aria-current="page">Дерево діагностики: дрон не злітає</span></p>
+      <button type="button" class="lesson-bar__btn lesson-bar__toc" data-toc-toggle aria-controls="lesson-toc" aria-expanded="false" aria-label="Зміст уроку" title="Зміст уроку" hidden><span aria-hidden="true">☰</span></button>
+      <a class="lesson-bar__btn" data-bar-prev href="ops-maintenance.html" title="Обслуговування та надійність: журнали, ресурс батарей, регламент, MTBF" aria-label="Попередній урок"><span aria-hidden="true">←</span></a>
+      <a class="lesson-bar__btn" data-bar-next href="diag-logs.html" title="Розбір логу після інциденту: один порядок для Betaflight, INAV, ArduPilot і PX4" aria-label="Наступний урок"><span aria-hidden="true">→</span></a>
+    </nav>
+    <div class="lesson-bar__progress" aria-hidden="true"><span data-read-progress></span></div>
+    <nav class="lesson-toc" id="lesson-toc" aria-label="Зміст уроку"><p class="gc-label gc-muted">Зміст</p><ol><li><a href="#teoriya">Теорія</a></li><li><a href="#praktika">Практика</a></li><li><a href="#diagnostika">Діагностика</a></li><li><a href="#chek-list">Чек-лист</a></li><li><a href="#istochniki">Джерела</a></li><li><a href="#prover-sebya">Перевір себе</a></li></ol></nav>
+  </div>
   <main class="gc-container site-main">
     <article class="module" data-module-page="diag-troubleshooting">
-      <p class="gc-breadcrumb"><a href="../index.html">Курс</a><a href="../index.html#track-operator">Оператор</a><span>Дерево діагностики: дрон не злітає</span></p>
       
       <h1 class="module-title">Дерево діагностики: дрон не злітає</h1>
       <div class="module-tags"><a class="gc-tag sec-chip" href="../ref/foundation.html" data-section="foundation">Фундамент</a><span class="gc-tag" title="Рівень">L1 — Оператор</span><span class="gc-tag">читання 40 хв</span><span class="gc-tag">навчання ~3 год</span><span class="gc-tag">будь-яка прошивка</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></div>

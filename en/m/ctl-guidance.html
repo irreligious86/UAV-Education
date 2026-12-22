@@ -30,11 +30,12 @@
   <script src="../../assets/history.js" defer></script>
   <script src="../../assets/user-data.js" defer></script>
   <script src="../../assets/notes.js" defer></script>
+  <script src="../../assets/nav.js" defer></script>
 </head>
-<body class="gc-root" data-base="../" data-root="../../" data-section="tools">
+<body class="gc-root page-lesson has-lessonbar" data-base="../" data-root="../../" data-section="tools">
   <header class="site-header">
     <div class="gc-container site-header__inner">
-      <a class="site-brand" href="../index.html"><span class="site-brand__mark" aria-hidden="true">◆</span> UAV Student</a>
+      <a class="site-brand" href="../index.html"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Student</span></a>
       <nav class="gc-nav" aria-label="Site sections">
         <a href="../index.html" aria-current="page">Course</a>
         <a href="../ref/index.html">Reference</a>
@@ -42,6 +43,7 @@
         <a href="../pages/fails.html">Failures</a>
         <a href="../pages/search.html">Search</a>
       </nav>
+      <button type="button" class="quick-open" data-quick-open hidden aria-label="Quick jump" title="Quick jump"><span aria-hidden="true">⌕</span><kbd aria-hidden="true">/</kbd></button>
       <label class="site-lang"><span class="visually-hidden">Language</span><select data-lang-select aria-label="Language"><option value="ru" lang="ru">RU · Русский</option><option value="uk" lang="uk">UK · Українська</option><option value="en" lang="en" selected>EN · English</option></select></label>
       <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="Settings" title="Settings"><span aria-hidden="true">⚙</span></summary>
         <div class="site-settings__panel">
@@ -56,9 +58,18 @@
       </details>
     </div>
   </header>
+  <div class="lesson-bar" data-lesson-bar>
+    <nav class="gc-container lesson-bar__inner" aria-label="Lesson navigation">
+      <p class="gc-breadcrumb lesson-bar__crumbs"><a href="../index.html">Course</a><a href="../index.html#track-autonomy">Autonomy</a><span aria-current="page">Guidance and trajectories: pure pursuit, L1, S-curves, minimum snap</span></p>
+      <button type="button" class="lesson-bar__btn lesson-bar__toc" data-toc-toggle aria-controls="lesson-toc" aria-expanded="false" aria-label="Lesson contents" title="Lesson contents" hidden><span aria-hidden="true">☰</span></button>
+      <a class="lesson-bar__btn" data-bar-prev href="ap-missions.html" title="Missions and planning" aria-label="Previous lesson"><span aria-hidden="true">←</span></a>
+      <a class="lesson-bar__btn" data-bar-next href="ap-logs.html" title="ArduPilot logs: flight analysis" aria-label="Next lesson"><span aria-hidden="true">→</span></a>
+    </nav>
+    <div class="lesson-bar__progress" aria-hidden="true"><span data-read-progress></span></div>
+    <nav class="lesson-toc" id="lesson-toc" aria-label="Lesson contents"><p class="gc-label gc-muted">Contents</p><ol><li><a href="#teoriya">Theory</a></li><li><a href="#praktika">Practice</a></li><li><a href="#diagnostika">Troubleshooting</a></li><li><a href="#chek-list">Checklist</a></li><li><a href="#istochniki">Sources</a></li><li><a href="#zadachi-s-chislovym-otvetom">Numeric problems</a></li><li><a href="#prover-sebya">Test yourself</a></li></ol></nav>
+  </div>
   <main class="gc-container site-main">
     <article class="module" data-module-page="ctl-guidance">
-      <p class="gc-breadcrumb"><a href="../index.html">Course</a><a href="../index.html#track-autonomy">Autonomy</a><span>Guidance and trajectories: pure pursuit, L1, S-curves, minimum snap</span></p>
       
       <h1 class="module-title">Guidance and trajectories: pure pursuit, L1, S-curves, minimum snap</h1>
       <div class="module-tags"><a class="gc-tag sec-chip" href="../ref/tools.html" data-section="tools">Tools</a><span class="gc-tag" title="Level">L3 — Specialist</span><span class="gc-tag">reading 40 min</span><span class="gc-tag">study ~3 h</span><a class="gc-tag fw-badge" data-state="info" data-fw-state="range" href="../pages/firmware.html#fw-ardupilot" title="Written for 4.5 and newer; the course version 4.7 is in that range, but the lesson was not checked against it separately">ArduPilot 4.5+ · course 4.7</a><a class="gc-tag fw-badge" data-state="info" data-fw-state="range" href="../pages/firmware.html#fw-px4" title="Written for 1.15 and newer; the course version 1.18 is in that range, but the lesson was not checked against it separately">PX4 1.15+ · course 1.18</a><span class="gc-tag">ArduPilot 4.5+ (checked against 4.7.3) · PX4 1.15+ (checked against v1.18.0) · Python 3</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></div>
