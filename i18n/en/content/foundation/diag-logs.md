@@ -44,7 +44,7 @@ A log that does not exist cannot be analysed. The most common reasons for an emp
 | Where it writes | `blackbox_device`: SPIFLASH, SDCARD, SERIAL | the `BLACKBOX` feature is on (`feature`), `blackbox_device`: SPIFLASH, SDCARD, SERIAL | `LOG_BACKEND_TYPE`, usually a file on the card: `/APM/LOGS/00000042.BIN` | `SDLOG_BACKEND`: bit 0 is the card, bit 1 MAVLink |
 | What and how often | `blackbox_sample_rate` (1/1, 1/2, … of the PID rate), field groups | `blackbox_rate_num`/`denom`, field groups (`blackbox` in the CLI) | `LOG_BITMASK` (Copter: 180222 by default) | `SDLOG_PROFILE` (1, Default, by default) |
 | When | from arm to disarm; `blackbox_mode = ALWAYS` means always | `blackbox_arm_control`: 0 stops at disarm, 1…60 adds that many seconds after it, −1 means always | from arm and for another 15 s after disarm; `LOG_DISARMED` also before arm | `SDLOG_MODE`: 0 from arm to disarm, 1 from boot to disarm, 2 until power-off |
-| How to get it | Configurator, Blackbox tab, USB mass storage mode | Configurator; the card or the CLI `msc` command | take the card out; Mission Planner: DataFlash Logs, Download DataFlash Log Via Mavlink | take the card out; QGC: Analyze Tools, Log Download |
+| How to get it | Betaflight App, Blackbox tab, USB mass storage mode | Configurator; the card or the CLI `msc` command | take the card out; Mission Planner: DataFlash Logs, Download DataFlash Log Via Mavlink | take the card out; QGC: Analyze Tools, Log Download |
 | Format | `.BBL` (Blackbox) | `.TXT` (INAV Blackbox) | `.BIN` (DataFlash) | `.ulg` (ULog) |
 
 Two settings are worth changing before the first serious flight:
@@ -80,7 +80,7 @@ The mode and the reason it changed are equally easy to mix up on every firmware.
 ### Tools
 | Firmware | First look | Your own analysis | Course example |
 |---|---|---|---|
-| Betaflight | Blackbox Explorer (betaflight/blackbox-log-viewer) | `blackbox_decode` from betaflight/blackbox-tools → CSV; PIDscope for tuning | `examples/blackbox-grader` |
+| Betaflight | the Blackbox Viewer tab of the Betaflight App (since 2026.6; the standalone Blackbox Explorer, betaflight/blackbox-log-viewer, is feature-frozen) | `blackbox_decode` from betaflight/blackbox-tools → CSV; PIDscope for tuning | `examples/blackbox-grader` |
 | INAV | INAV Blackbox Explorer (iNavFlight/blackbox-log-viewer) | `blackbox_decode --merge-gps` from iNavFlight/blackbox-tools → CSV | `examples/inav-blackbox-report` |
 | ArduPilot | Mission Planner, UAV Log Viewer | MAVExplorer, `mavlogdump.py --format csv`, `pymavlink` | `examples/log-report` |
 | PX4 | Flight Review | `pyulog`: `ulog_info`, `ulog_messages`, `ulog_params`, `ulog2csv`; PlotJuggler | `examples/px4-log-report` |
@@ -89,7 +89,7 @@ Use the tool of your own firmware. The Betaflight Explorer and decoder open an I
 
 ### Pitfalls shared by all firmwares
 - **Log time is not clock time.** It counts from boot or from the start of logging. To line a log up with video, look for a shared event: the arm beep (`SYNC_BEEP` in Betaflight and INAV), the moment of take-off, an impact.
-- **The name of a code in the tool may not match the firmware.** Betaflight Explorer 10.0.0 names disarm reasons only up to 8 and shows 9 and 10 as numbers; the INAV Explorer took its reason table from Betaflight. Check the number against the table from the source.
+- **The name of a code in the tool may not match the firmware.** The standalone Betaflight Explorer 2025.12.1 names disarm reasons only up to 8 and shows 9 and 10 as numbers; the INAV Explorer took its reason table from Betaflight. Check the number against the table from the source.
 - **A switch is not a mode.** This is the rule above, but it is the most common mistake.
 - **A crash detector is a consequence.** A disarm by CRASH or RUNAWAY_TAKEOFF says the firmware saw a loss of control; the cause is earlier in the log: a motor, an ESC, a propeller.
 - **A gap in the log hides the event.** If there is a gap in time at the moment of the failure, check the storage first (a full flash, a slow card), conclusions second.
@@ -182,6 +182,8 @@ Self-check: the lab is done when the switch disarm code is found in the bench lo
 - Betaflight 2025.12.5 — src/main/fc/core.h, disarm reasons (accessed 2026-12-16) | https://github.com/betaflight/betaflight/blob/2025.12.5/src/main/fc/core.h | primary | A
 - Betaflight 2025.12.5 — src/main/blackbox/blackbox.c (accessed 2026-12-16) | https://github.com/betaflight/betaflight/blob/2025.12.5/src/main/blackbox/blackbox.c | primary | A
 - Blackbox flight data recorder — Betaflight Documentation | https://betaflight.com/docs/wiki/guides/current/Black-Box-logging-and-usage | primary | A
+- Blackbox Explorer Is Now Part of the App — Betaflight blog, 2026-08-20 (accessed 2026-12-21) | https://betaflight.com/blog/2026/08/20/blackbox-explorer-is-now-part-of-the-app | primary | A
+- betaflight/blackbox-log-viewer 2025.12.1 — src/flightlog_fielddefs.js, FLIGHT_LOG_DISARM_REASON (accessed 2026-12-21) | https://github.com/betaflight/blackbox-log-viewer/blob/2025.12.1/src/flightlog_fielddefs.js | primary | A
 - INAV 9.1.0 — src/main/fc/fc_core.h, disarmReason_t (accessed 2026-12-16) | https://github.com/iNavFlight/inav/blob/9.1.0/src/main/fc/fc_core.h | primary | A
 - INAV 9.1.0 — src/main/blackbox/blackbox.c (accessed 2026-12-16) | https://github.com/iNavFlight/inav/blob/9.1.0/src/main/blackbox/blackbox.c | primary | A
 - ArduPilot Copter-4.7.2 — libraries/AP_Arming/AP_Arming.h, the Method field (accessed 2026-12-16) | https://github.com/ArduPilot/ardupilot/blob/Copter-4.7.2/libraries/AP_Arming/AP_Arming.h | primary | A

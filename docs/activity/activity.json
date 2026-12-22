@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-21T22:29:09+00:00",
- "head": "a0b284a3",
+ "generated_at": "2026-12-22T05:15:09+00:00",
+ "head": "9e54a51f",
  "totals": {
-  "day": "2026-12-21",
-  "date": "2026-12-21T23:59:59Z",
-  "commits": 15,
+  "day": "2026-12-22",
+  "date": "2026-12-22T23:59:59Z",
+  "commits": 1,
   "modules_added": 0,
-  "modules_touched": 10,
-  "content_lines_added": 41,
-  "content_lines_removed": 29,
+  "modules_touched": 0,
+  "content_lines_added": 0,
+  "content_lines_removed": 0,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 191,
-  "words_total": 847186,
+  "words_total": 847264,
   "diagrams_total": 385,
-  "commits_total": 824,
+  "commits_total": 827,
   "fc_errors_total": 241,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -579,16 +579,31 @@
   {
    "day": "2026-12-21",
    "date": "2026-12-21T23:59:59Z",
-   "commits": 15,
+   "commits": 17,
    "modules_added": 0,
-   "modules_touched": 10,
-   "content_lines_added": 41,
-   "content_lines_removed": 29,
+   "modules_touched": 11,
+   "content_lines_added": 47,
+   "content_lines_removed": 33,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 191,
-   "words_total": 847186,
+   "words_total": 847264,
+   "diagrams_total": 385
+  },
+  {
+   "day": "2026-12-22",
+   "date": "2026-12-22T23:59:59Z",
+   "commits": 1,
+   "modules_added": 0,
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_total": 191,
+   "words_total": 847264,
    "diagrams_total": 385
   }
  ],
@@ -3818,7 +3833,7 @@
    "section": "foundation",
    "title": "Фундамент",
    "modules": 24,
-   "words": 90480
+   "words": 90558
   },
   {
    "day": "2026-12-21",
@@ -3857,6 +3872,97 @@
   },
   {
    "day": "2026-12-21",
+   "section": "tools",
+   "title": "Инструменты",
+   "modules": 7,
+   "words": 20685
+  },
+  {
+   "day": "2026-12-22",
+   "section": "ardupilot",
+   "title": "ArduPilot",
+   "modules": 27,
+   "words": 131304
+  },
+  {
+   "day": "2026-12-22",
+   "section": "betaflight",
+   "title": "Betaflight",
+   "modules": 23,
+   "words": 133392
+  },
+  {
+   "day": "2026-12-22",
+   "section": "companion",
+   "title": "Companion",
+   "modules": 35,
+   "words": 115370
+  },
+  {
+   "day": "2026-12-22",
+   "section": "design",
+   "title": "Конструктор",
+   "modules": 4,
+   "words": 18331
+  },
+  {
+   "day": "2026-12-22",
+   "section": "electronics",
+   "title": "Электроника и радио",
+   "modules": 13,
+   "words": 57706
+  },
+  {
+   "day": "2026-12-22",
+   "section": "estimation",
+   "title": "Навигация и оценка состояния",
+   "modules": 9,
+   "words": 42904
+  },
+  {
+   "day": "2026-12-22",
+   "section": "foundation",
+   "title": "Фундамент",
+   "modules": 24,
+   "words": 90558
+  },
+  {
+   "day": "2026-12-22",
+   "section": "inav",
+   "title": "INAV",
+   "modules": 17,
+   "words": 81357
+  },
+  {
+   "day": "2026-12-22",
+   "section": "link",
+   "title": "Радиолинк",
+   "modules": 9,
+   "words": 45766
+  },
+  {
+   "day": "2026-12-22",
+   "section": "math",
+   "title": "Математика",
+   "modules": 3,
+   "words": 8417
+  },
+  {
+   "day": "2026-12-22",
+   "section": "px4",
+   "title": "PX4",
+   "modules": 14,
+   "words": 76625
+  },
+  {
+   "day": "2026-12-22",
+   "section": "ros2",
+   "title": "ROS 2",
+   "modules": 6,
+   "words": 24849
+  },
+  {
+   "day": "2026-12-22",
    "section": "tools",
    "title": "Инструменты",
    "modules": 7,
@@ -6002,7 +6108,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "inav",
+   "section": "px4",
    "modules": [
     "inav-gps",
     "inav-intro",
@@ -6754,7 +6860,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "link",
+   "section": "companion",
    "modules": [
     "link-telemetry-radios",
     "mav-multi-vehicle"
@@ -7214,7 +7320,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "px4",
    "modules": [
     "ap-logs",
     "data-python",
@@ -7240,7 +7346,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "px4",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -7292,7 +7398,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "estimation",
+   "section": "px4",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -7372,7 +7478,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "ardupilot",
    "modules": [
     "ap-companion",
     "ap-ekf",
@@ -8282,7 +8388,7 @@
    "diagram_scripts": 0,
    "task_banks": 3,
    "quiz_banks": 4,
-   "section": "foundation",
+   "section": "electronics",
    "modules": [
     "diag-troubleshooting",
     "el-measure",
@@ -8317,7 +8423,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "foundation",
+   "section": "math",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -9167,7 +9273,7 @@
    "diagram_scripts": 6,
    "task_banks": 6,
    "quiz_banks": 6,
-   "section": "estimation",
+   "section": "companion",
    "modules": [
     "comp-jetson-nano",
     "nav-indoor",
@@ -9642,7 +9748,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "px4",
    "modules": [
     "ap-intro",
     "bf-intro",
@@ -10136,7 +10242,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "estimation",
+   "section": "math",
    "modules": [
     "est-kalman",
     "math-ode-dyn"
@@ -11786,7 +11892,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 3,
-   "section": "estimation",
+   "section": "ros2",
    "modules": [
     "est-gnss",
     "per-visual-nav",
@@ -20140,7 +20246,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "foundation",
    "modules": [
     "ctl-signals",
     "ops-pilot-training"
@@ -23071,7 +23177,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "inav",
+   "section": "foundation",
    "modules": [
     "diag-logs",
     "inav-blackbox"
@@ -24020,7 +24126,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "electronics",
+   "section": "companion",
    "modules": [
     "el-kicad",
     "eng-docs"
@@ -24516,6 +24622,71 @@
    "date": "2026-12-21T23:51:28+02:00",
    "day": "2026-12-21",
    "subject": "Merge pull request #74 from irreligious86/audit/f-micro-whoop",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "cf8d11fe",
+   "date": "2026-12-21T22:40:27+00:00",
+   "day": "2026-12-21",
+   "subject": "diag-logs: Betaflight App Blackbox Viewer, standalone Explorer 2025.12.1",
+   "modules_touched": 1,
+   "content_lines_added": 6,
+   "content_lines_removed": 4,
+   "i18n_files": 2,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "foundation",
+   "modules": [
+    "diag-logs"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "8fc3aa08",
+   "date": "2026-12-21T22:41:49+00:00",
+   "day": "2026-12-21",
+   "subject": "Audit diag-logs: register finding A-228 and log row",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "9e54a51f",
+   "date": "2026-12-22T05:13:26+00:00",
+   "day": "2026-12-22",
+   "subject": "Merge remote-tracking branch 'origin/main' into audit/diag-logs",
    "modules_touched": 0,
    "content_lines_added": 0,
    "content_lines_removed": 0,
