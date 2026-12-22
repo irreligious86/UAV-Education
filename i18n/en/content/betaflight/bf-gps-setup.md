@@ -161,6 +161,10 @@ The `gps_*` variables are the same in 4.5 and 2025.12 (according to `cli/setting
 > - **Safety:** propellers off for items 1–5, GPS Rescue only after this procedure; first flight with Rescue off: nobody along the 100 m path, 5–10 m high; abort (turn back, land) on: arrow unsettled after 80 m, under 8 satellites, `RESCUE N/A`, hover speed over 1 m/s in calm air
 
 ### Step 1. A UBX parser following the 4.5 rules and a check on a real recording
+**What this lab is.** The GPS module of a quad sends its position to the flight controller as binary UBX messages. `gps_lab.py` is a Python program that reads those messages exactly the way Betaflight 4.5 does, so on your computer, with no drone, you see what the flight controller would see: how many satellites, how precise the position is, how long the first fix takes and how loaded the serial port is.
+
+**Where to put it and what to install.** Create a folder, for example `gps-lab`, and paste the four code blocks of this lab one after another into one file there, `gps_lab.py`. It needs Python 3 and numpy (`python3 -m pip install numpy`; on Windows, `py -m pip install numpy`). Download the test recording with the `curl` command below into the same folder and run `python3 gps_lab.py out pygpsdata-MIXED.log`: `out` is the folder where the script writes its synthetic files, and the second argument is the real recording to check.
+
 The script and the output of the whole lab were captured from `io/gps.c` of 4.5-maintenance; the frame parsing in 2025.12 was not re-checked line by line (phase 2 will rerun the lab). The Betaflight 4.5 SITL has no GPS (2025.12 has a virtual one), so the lab is Python that reads UBX the same way as `UBLOX_parse_gps()`. The file `gps_lab.py` is the four blocks of this module one after another. Block 1: frames with the checksum, the NAV-PVT and NAV-SAT fields, DOP from the geometry.
 
 ```python
@@ -260,6 +264,8 @@ real capture pygpsdata-MIXED.log: HW UBX-M8030 00080000, NAV-PVT 39, NAV-SAT 28,
      473645  13 {'G': 6, 'R': 7}    0.96 /  0.97 /  1.02              1.68 /  1.68 /  1.74
      473648  14 {'G': 7, 'R': 7}    0.94 /  0.94 /  1.00              1.66 /  1.66 /  1.73
 ```
+
+**How to read it.** The first line says what is in the recording: the receiver model and how many messages of each kind were read, with no damaged ones. `Betaflight view` is what the flight controller would show: a 3D fix in every message, 13–15 satellites, the PDOP (how good the satellite geometry is; lower is better), the accuracy the receiver claims (`hAcc`) and how far the position wandered while the receiver stood still. In the table each row is one moment (`epoch`): how many satellites of each system were used, and the HDOP and PDOP reported by the receiver (`rx`) next to the same values the script computed in two ways.
 
 5 of the 14 epochs are shown; the rest are the same. The “single clock” model reproduces the receiver's DOP to within 0.02; “a clock per system” with 13–14 satellites gives 5–23 % more, so the reported DOP of the M8 in this recording is computed with a single clock. The receiver estimates hAcc at 6–7 m, while over 38 s the position moved by 0.88 m: a short recording does not measure accuracy; the error changes over minutes. That is why on hardware we record 10 minutes.
 
@@ -394,6 +400,8 @@ M10 default, hot start                   998    0.5    0.6  28   28  0.87  0.46 
 
 {{diagram:chart-bf-gps-cold-sats|A cold start from the synthetic logs: GPS+GLONASS and the M10 pass the 8-satellite threshold 1–2 s after the fix, GPS only — after 6 s. VTX noise of +10 dB leaves 9 satellites in the solution out of 28 visible.}}
 
+**How to read it.** The header lists the assumptions of the made-up sky. Each row of the table is one scenario: a receiver and settings, or a disturbance such as VTX noise. Read it from left to right: `TTFF s` is the seconds from power-on to the first 3D fix, `8sat s` is when the receiver reaches 8 satellites, the `gps_rescue_min_sats = 8` threshold used in this lab, `trk` is how many satellites are heard and `sats` how many are used, `PDOP` and `HDOP` describe the geometry (lower is better), `CEP50` and `R95` are the radii in metres that hold half and 95 % of the positions, `v95` is the false speed shown while standing still (cm/s), and `bad` counts damaged frames. The line under the table repeats these definitions.
+
 What the table shows (the numbers are properties of the model, the causes are physical):
 1. **Constellations.** GPS only: 10 satellites, PDOP 1.57, R95 2.6 m; with GLONASS, 16 and 1.38; with Galileo, 24 and 1.06, R95 0.9 m versus 1.3 m. An M10 out of the box has better geometry than an M8 out of the box. TTFF is 25–29 s for all of them: it is set by the ephemeris decoding, not by the number of satellites.
 2. **The GPS flag.** “GPS only” reaches 8 satellites 6 s after the fix (32.8 versus 26.7 s), with two systems, after 1 s.
@@ -407,6 +415,8 @@ UART load, 10 Hz NAV-PVT + NAV-SAT 1:5 (disarmed):
   28 SVs in NAV-SAT:  17040 bit/s -> 9600: 177.5%  19200:  88.8%  38400:  44.4%  57600:  29.6%  115200:  14.8%
   32 SVs in NAV-SAT:  18000 bit/s -> 9600: 187.5%  19200:  93.8%  38400:  46.9%  57600:  31.2%  115200:  15.6%
 ```
+
+**How to read it.** Each line is one amount of satellite data (10, 28 or 32 satellites in NAV-SAT): how many bits per second the GPS sends, and what share of the port that is at each baud rate. Anything near or above 100 % means messages are lost.
 
 At 9600 with 10 Hz even NAV-PVT does not fit. At 19200 (the SoftSerial limit) the load is 89–94 % before arming, so frames will be lost. 57600 (the default) is 30 %; at 115200 the documentation notes packet loss and advises 57600.
 
