@@ -221,7 +221,9 @@ SKINS = (
 SKIN_BOOT = ("<script>/* interface skin before first paint (assets/app.js initSkin) */"
              "(function(){try{var k=localStorage.getItem('uav-student:skin');"
              "if(" + " || ".join(f"k==='{sid}'" for sid, _l in SKINS[1:]) + ")"
-             "document.documentElement.setAttribute('data-skin',k)}catch(e){}})();</script>")
+             "{document.documentElement.setAttribute('data-skin',k);"
+             "var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',k==='soft-light'?'#f2f3f7':'#0f1115')}"
+             "}catch(e){}})();</script>")
 # Theme ids the site used to offer (palettes of editor colour schemes, retired 2026-12-22) and the mode each one
 # becomes, so a stored choice keeps working. The same table is in assets/user-data.js (THEME_ALIAS) for settings
 # that arrive from the account; tests/py/test_themes.py keeps the two equal.
