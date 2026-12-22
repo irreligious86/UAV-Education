@@ -481,12 +481,6 @@ def module_row(m: dict, n: int, base: str, path_id: str | None = None, shared: b
           </li>"""
 
 
-def boot_log(*lines: str) -> str:
-    """The console's start-up lines in the title block of a hub page. Decoration in the console's own language
-    (English, like the sheet code above it) and hidden from screen readers: every figure is also in the tags below."""
-    return ('<ul class="boot-log" aria-hidden="true">' + "".join(f"<li>{esc(x)}</li>" for x in lines)
-            + "<li>awaiting pilot input</li></ul>")
-
 
 def route_chart(legs: list[tuple[str, str, str, str, list[str]]], label: str, code: str) -> str:
     """The chart of a hub page: one cell per leg (track or path stage) with its number, name, a line of facts and the
@@ -617,9 +611,8 @@ def render_path(p: dict, model: dict) -> str:
     <section class="home-hero">
       <p class="gc-label gc-muted sheet-code">UAV-EDU // ROUTE {esc(p['id']).upper()}</p>
       <h1 class="gc-display">{esc(p['title'])}</h1>
-      {boot_log(f"route {p['id']} loaded", f"stages: {len(p['stages'])} / steps: {path_step_count(p)} / online: {len(pub)}")}
       <p class="home-hero__lead">{esc(p['goal'])}</p>
-      <div class="home-hero__stats"><span class="gc-tag" data-path-total="{path_step_count(p)}">{_("{n} шагов", n=path_step_count(p))}</span><span class="gc-tag" data-state="ok">{_("написано {n}", n=len(pub))}</span><span class="gc-tag" data-state="caution">{_("в работе {n}", n=len(mods) - len(pub))}</span></div>
+      <div class="home-hero__stats"><span class="gc-tag" data-path-total="{path_step_count(p)}">{_("{n} шагов", n=path_step_count(p))}</span><span class="gc-tag" data-state="ok">{_("написано {n}", n=len(pub))}</span>{f'<span class="gc-tag" data-state="caution">{_("в работе {n}", n=len(mods) - len(pub))}</span>' if len(mods) > len(pub) else ""}</div>
       <p class="gc-label gc-muted progress-ui">{_("Твой прогресс")} <span data-progress-label="{esc(','.join(pub))}"></span></p>
       <div class="gc-progress" role="progressbar" aria-label="{_("Прогресс по пути")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(pub))}" style="--gc-value: 0%"></div>
       <p class="ready-filter"><label class="gc-muted"><input type="checkbox" data-ready-only> {_("Показывать только готовые модули")}</label></p>
@@ -639,7 +632,6 @@ def render_home(model: dict) -> str:
     electives = [g for g in model["groups"] if g["kind"] == "elective"]
     all_published = [m["id"] for m in model["modules"].values() if m["status"] == "published"]
     core = [i for g in tracks for i in g["moduleIds"]]
-    core_written = sum(1 for i in core if model["modules"][i]["status"] == "published")
     legs = [(f"track-{g['id']}", f"{g['index']:02d}", g["title"],
              f'{g.get("level", "")} · ' + _("{n} модулей", n=len(g["moduleIds"])), published_ids(g["moduleIds"], model)) for g in tracks]
     cap = model["curriculum"].get("capstoneElective")
@@ -648,13 +640,12 @@ def render_home(model: dict) -> str:
     <section class="home-hero">
       <p class="gc-label gc-muted sheet-code">UAV-EDU // MISSION CONTROL</p>
       <h1 class="gc-display">{_("Инженерный курс по БПЛА")}</h1>
-      {boot_log(f"course core online: {core_written} / {len(core)} modules", f"missions: {len(tracks)} / firmware routes: {len(model['paths'])}")}
       <p class="home-hero__lead">{_("От «почему он летает» до настройки по логам, автономных миссий и своего кода на борту.")}
       {_('Выбери прошивку и иди по шагам от простого к сложному — или пройди инженерный путь по трекам. Нужна конкретная тема — <a href="pages/search.html">поиск</a> или <a href="ref/index.html">справочник</a>.')}</p>
       <div class="home-hero__stats">
-        <span class="gc-tag">{_("{n} модулей в ядре", n=len(core))}</span>
-        <span class="gc-tag" data-state="ok">{_("написано {n}", n=core_written)}</span>
-        <span class="gc-tag" data-state="caution">{_("в работе {n}", n=len(core) - core_written)}</span>
+        <span class="gc-tag">{_("{n} модулей: {c} в ядре + {e} по выбору", n=len(model["modules"]), c=len(core), e=len(model["modules"]) - len(core))}</span>
+        <span class="gc-tag" data-state="ok">{_("написано {n}", n=len(all_published))}</span>
+        {f'<span class="gc-tag" data-state="caution">{_("в работе {n}", n=len(model["modules"]) - len(all_published))}</span>' if len(model["modules"]) > len(all_published) else ""}
       </div>
       <p class="gc-label gc-muted progress-ui">{_("Твой прогресс")} <span data-progress-label="{esc(','.join(all_published))}"></span></p>
       <div class="gc-progress" role="progressbar" aria-label="{_("Твой прогресс по курсу")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(all_published))}" style="--gc-value: 0%"></div>
