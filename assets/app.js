@@ -288,10 +288,16 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       var y = window.scrollY, down = y - last > 4;
       if (Math.abs(y - last) > 4) last = y;
       if (!mq.matches || y < hdr.offsetHeight) { up(false); return; }
-      // an open menu (language, settings) or focus inside the header keeps it in place
-      if (down && !hdr.querySelector("details[open]") && !hdr.contains(document.activeElement)) up(true);
+      // an open menu (language, settings) or a field being used in the header keeps it in place; a tapped summary
+      // or link keeps focus after its panel closes (Chrome Android), and that alone must not pin the header
+      var a = document.activeElement, busy = hdr.contains(a) && a.matches && a.matches("select, input, textarea");
+      if (down && !hdr.querySelector("details[open]") && !busy) up(true);
     }, { passive: true });
-    btn.addEventListener("click", function () { up(false); });
+    btn.addEventListener("click", function () {
+      var kb = btn.matches(":focus-visible");   // keyboard, not a tap
+      up(false);
+      if (kb) { var first = hdr.querySelector("a[href], button, summary, select"); if (first) first.focus(); }   // the triangle hides under focus
+    });
     hdr.addEventListener("focusin", function () { up(false); });
     if (mq.addEventListener) mq.addEventListener("change", function () { if (!mq.matches) up(false); });
   }
