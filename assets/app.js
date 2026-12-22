@@ -268,7 +268,42 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     });
   }
 
+  // screens under about 10 inches (Alex, 22 Dec): scrolling down hides the site header; a translucent triangle at the
+  // top centre brings it back. Scrolling up does not. The query is the one in assets/site.css ("compact navigation").
+  var COMPACT = "not all and (min-width: 768px) and (min-height: 600px)";
+  function initNavAutoHide() {
+    var hdr = document.querySelector(".site-header");
+    if (!hdr || !window.matchMedia) return;
+    var mq = window.matchMedia(COMPACT), root = document.documentElement, last = window.scrollY;
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "nav-reveal";
+    btn.setAttribute("aria-label", T("Показать меню")); btn.title = T("Показать меню");
+    btn.innerHTML = '<svg viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M1 1h22L12 11z"/></svg>';
+    document.body.appendChild(btn);
+    function measure() { root.style.setProperty("--hdr-h", hdr.offsetHeight + "px"); }
+    function up(on) { root.classList.toggle("nav-up", !!on); if (!on) measure(); }
+    measure();
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", function () {
+      var y = window.scrollY, down = y - last > 4;
+      if (Math.abs(y - last) > 4) last = y;
+      if (!mq.matches || y < hdr.offsetHeight) { up(false); return; }
+      // an open menu (language, settings) or a field being used in the header keeps it in place; a tapped summary
+      // or link keeps focus after its panel closes (Chrome Android), and that alone must not pin the header
+      var a = document.activeElement, busy = hdr.contains(a) && a.matches && a.matches("select, input, textarea");
+      if (down && !hdr.querySelector("details[open]") && !busy) up(true);
+    }, { passive: true });
+    btn.addEventListener("click", function () {
+      var kb = btn.matches(":focus-visible");   // keyboard, not a tap
+      up(false);
+      if (kb) { var first = hdr.querySelector("a[href], button, summary, select"); if (first) first.focus(); }   // the triangle hides under focus
+    });
+    hdr.addEventListener("focusin", function () { up(false); });
+    if (mq.addEventListener) mq.addEventListener("change", function () { if (!mq.matches) up(false); });
+  }
+
   function init() {
+    initNavAutoHide();
     initReadyFilter();
     initSettings();
     applyPathContext();
