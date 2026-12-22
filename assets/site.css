@@ -890,6 +890,13 @@ html[data-auth="guest"] .user-only-note { display: none !important; }
 .acc-subnav a[hidden] { display: none; }
 .acc-subnav a:hover { color: var(--gc-ink); background: color-mix(in srgb, var(--gc-ink) 7%, transparent); }
 .acc-subnav a[aria-current="page"] { color: var(--gc-accent-hud); background: color-mix(in srgb, var(--gc-accent-hud) 12%, transparent); }
+/* on a phone the row wrapped into a ragged grid (Alex, 22 Dec): one item per line instead */
+@media (max-width: 640px) {
+  .acc-subnav { flex-direction: column; align-items: stretch; gap: 2px; }
+  .acc-subnav__title { padding: 6px 12px 8px; }
+  .acc-subnav a { padding: 10px 12px; border-left: 2px solid transparent; }
+  .acc-subnav a[aria-current="page"] { border-left-color: var(--gc-accent-hud); }
+}
 
 /* guest on a lesson page: no bookmark, notes or "done" controls (nothing personal without an account) */
 html[data-auth="guest"] .nb-bar .nb-mark,
