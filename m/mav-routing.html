@@ -24,6 +24,7 @@
   <script src="../assets/grading.js" defer></script>
   <script src="../assets/app.js" defer></script>
   <script src="../assets/fw-filter.js" defer></script>
+  <script src="../assets/lesson-ref.js" defer></script>
   <script src="../assets/uav-quiz.js" defer></script>
   <script src="../assets/uav-tasks.js" defer></script>
   <script src="../assets/offline.js" defer></script>
@@ -51,6 +52,7 @@
           <label class="site-settings__row"><span class="gc-label gc-muted">Стиль интерфейса</span><select data-skin-select><option value="console">Бортовая консоль, по умолчанию</option><option value="soft-light">Мягкий — светлый</option><option value="soft-dark">Мягкий — тёмный</option></select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">Мой путь по прошивке</span><select data-setting="firmwarePath"><option value="">не выбран</option><option value="betaflight">Betaflight</option><option value="inav">INAV</option><option value="ardupilot">ArduPilot</option><option value="px4">PX4</option></select></label>
           <label class="acc-check"><input type="checkbox" data-ready-only> Показывать только готовые модули</label>
+          <label class="acc-check"><input type="checkbox" data-lesson-tips checked> Показывать подсказки к ссылкам на уроки</label>
           <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> Открывать курс сразу на уроке, где я остановился</label>
           <label class="acc-check user-only"><input type="checkbox" data-setting="notesPanel"> Открывать панель конспекта на странице урока</label>
           <p class="gc-muted site-settings__note guest-only">Ты без аккаунта: настройки и язык хранятся только в этом браузере. Войди в кабинет — и они будут с тобой на любом устройстве.</p>
@@ -102,7 +104,7 @@ sudo tc qdisc del dev lo root</code></pre>
 <h4 id="bezopasnost-kanala" class="md-subheading">Безопасность канала</h4>
 <p>Подпись MAVLink защищает от подмены команд, VPN — от прослушивания и подмены на IP-сегменте, частотные хопы и AES в радиомодеме — на радиосегменте. Ни одно из этого не защищает от глушения — от него защищают failsafe-процедуры и автономия (модуль nav-resilience).</p>
 <h4 id="mesto-v-sisteme" class="md-subheading">Место в системе</h4>
-<ul><li><strong>Получает:</strong> кадры с sysid/compid и seq (<code>mav-protocol</code>); heartbeat каждого участника — без него маршрута нет; пропускную способность транспорта (<code>link-telemetry-radios</code>, <code>rf-link-budget</code>).</li><li><strong>Отдаёт:</strong> копию потока каждому клиенту — GCS, скриптам, логгеру (<code>comp-raspberry</code>); адресные команды компонентам борта (<code>mav-component</code>); метрики RTT, потерь и джиттера.</li><li><strong>Если ошибиться здесь:</strong> скрипт на companion молчит → маршрута до него нет, адресные команды GCS не доходят; выглядит как «компонент завис» (<code>mav-component</code>). TCP поверх 4G при потерях → телеметрия «из прошлого» с секундной задержкой, оператор реагирует на устаревшую картину; выбор канала — <code>link-telemetry-radios</code>.</li></ul>
+<ul><li><strong>Получает:</strong> кадры с sysid/compid и seq (<a class="lesson-ref" href="mav-protocol.html" data-lesson-ref="mav-protocol"><code>mav-protocol</code></a>); heartbeat каждого участника — без него маршрута нет; пропускную способность транспорта (<a class="lesson-ref" href="link-telemetry-radios.html" data-lesson-ref="link-telemetry-radios"><code>link-telemetry-radios</code></a>, <a class="lesson-ref" href="rf-link-budget.html" data-lesson-ref="rf-link-budget"><code>rf-link-budget</code></a>).</li><li><strong>Отдаёт:</strong> копию потока каждому клиенту — GCS, скриптам, логгеру (<a class="lesson-ref" href="comp-raspberry.html" data-lesson-ref="comp-raspberry"><code>comp-raspberry</code></a>); адресные команды компонентам борта (<a class="lesson-ref" href="mav-component.html" data-lesson-ref="mav-component"><code>mav-component</code></a>); метрики RTT, потерь и джиттера.</li><li><strong>Если ошибиться здесь:</strong> скрипт на companion молчит → маршрута до него нет, адресные команды GCS не доходят; выглядит как «компонент завис» (<a class="lesson-ref" href="mav-component.html" data-lesson-ref="mav-component"><code>mav-component</code></a>). TCP поверх 4G при потерях → телеметрия «из прошлого» с секундной задержкой, оператор реагирует на устаревшую картину; выбор канала — <a class="lesson-ref" href="link-telemetry-radios.html" data-lesson-ref="link-telemetry-radios"><code>link-telemetry-radios</code></a>.</li></ul>
 
 <h2 id="praktika">Практика</h2>
 <div class="gc-callout" data-state="info" data-sitl-limits><p>Эта практика идёт в SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">Что прогон в симуляторе доказывает, а что требует стенда, настоящих датчиков или полёта</a>.</p></div>

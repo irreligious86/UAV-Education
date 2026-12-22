@@ -25,6 +25,7 @@
   <script src="../../assets/grading.js" defer></script>
   <script src="../../assets/app.js" defer></script>
   <script src="../../assets/fw-filter.js" defer></script>
+  <script src="../../assets/lesson-ref.js" defer></script>
   <script src="../../assets/uav-quiz.js" defer></script>
   <script src="../../assets/uav-tasks.js" defer></script>
   <script src="../../assets/offline.js" defer></script>
@@ -52,6 +53,7 @@
           <label class="site-settings__row"><span class="gc-label gc-muted">Стиль інтерфейсу</span><select data-skin-select><option value="console">Бортова консоль, за замовчуванням</option><option value="soft-light">М&#x27;який, світлий</option><option value="soft-dark">М&#x27;який, темний</option></select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">Мій шлях за прошивкою</span><select data-setting="firmwarePath"><option value="">не вибрано</option><option value="betaflight">Betaflight</option><option value="inav">INAV</option><option value="ardupilot">ArduPilot</option><option value="px4">PX4</option></select></label>
           <label class="acc-check"><input type="checkbox" data-ready-only> Показувати тільки готові модулі</label>
+          <label class="acc-check"><input type="checkbox" data-lesson-tips checked> Показувати підказки до посилань на уроки</label>
           <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> Відкривати курс одразу на уроці, де я зупинився</label>
           <label class="acc-check user-only"><input type="checkbox" data-setting="notesPanel"> Відкривати панель конспекту на сторінці уроку</label>
           <p class="gc-muted site-settings__note guest-only">Ти без акаунта: налаштування й мова зберігаються лише в цьому браузері. Увійди в кабінет — і вони будуть з тобою на будь-якому пристрої.</p>
@@ -105,7 +107,7 @@
 <h4 id="gde-obkhod-realno-polezen" class="md-subheading">Де обхід справді корисний</h4>
 <p>Обхід перешкод автопілотами надійний для <strong>повільного</strong> польоту у відомому середовищі: інспекція біля споруди, політ біля дерев на 2–3 м/с, запобігання «пілот не помітив стіну в Loiter». Він не перетворює апарат на автономну машину для лісу на 10 м/с: для цього потрібні 3D-карта, планування (модуль про навігацію в ROS 2) і датчики, які бачать дроти. Чесне формулювання в ТЗ: «запобігає зіткненням із великими перешкодами в секторі огляду датчика за швидкості до v_max».</p>
 <h4 id="mesto-v-sisteme" class="md-subheading">Місце в системі</h4>
-<ul><li><strong>Отримує:</strong> карту глибини стерео з похибкою ∝ Z² (<code>per-geometry</code>); канал доставки <code>OBSTACLE_DISTANCE</code> від компонента (<code>mav-component</code>); реально досяжне сповільнення апарата.</li><li><strong>Віддає:</strong> 72 сектори відстаней — proximity ArduPilot і Collision Prevention PX4; v_max для конкретного датчика — у ТЗ і швидкість місії (<code>ap-missions</code>); заділ для 3D-планування (<code>ros2-nav</code>).</li><li><strong>Якщо помилитися тут:</strong> сектор без даних передано як «вільно», а не 65535 → автопілот веде апарат туди, куди датчик не дивиться; ловиться сценарієм зі стіною в симуляторі (<code>tools-gazebo</code>). Затримка companion зросла через тротлінг → L більша за розрахункову, d_stop довша, колишня v_max уже небезпечна (<code>per-edge-ml</code>).</li></ul>
+<ul><li><strong>Отримує:</strong> карту глибини стерео з похибкою ∝ Z² (<a class="lesson-ref" href="per-geometry.html" data-lesson-ref="per-geometry"><code>per-geometry</code></a>); канал доставки <code>OBSTACLE_DISTANCE</code> від компонента (<a class="lesson-ref" href="mav-component.html" data-lesson-ref="mav-component"><code>mav-component</code></a>); реально досяжне сповільнення апарата.</li><li><strong>Віддає:</strong> 72 сектори відстаней — proximity ArduPilot і Collision Prevention PX4; v_max для конкретного датчика — у ТЗ і швидкість місії (<a class="lesson-ref" href="ap-missions.html" data-lesson-ref="ap-missions"><code>ap-missions</code></a>); заділ для 3D-планування (<a class="lesson-ref" href="ros2-nav.html" data-lesson-ref="ros2-nav"><code>ros2-nav</code></a>).</li><li><strong>Якщо помилитися тут:</strong> сектор без даних передано як «вільно», а не 65535 → автопілот веде апарат туди, куди датчик не дивиться; ловиться сценарієм зі стіною в симуляторі (<a class="lesson-ref" href="tools-gazebo.html" data-lesson-ref="tools-gazebo"><code>tools-gazebo</code></a>). Затримка companion зросла через тротлінг → L більша за розрахункову, d_stop довша, колишня v_max уже небезпечна (<a class="lesson-ref" href="per-edge-ml.html" data-lesson-ref="per-edge-ml"><code>per-edge-ml</code></a>).</li></ul>
 
 <h2 id="praktika">Практика</h2>
 <div class="gc-callout" data-state="info" data-sitl-limits><p>Ця практика йде в SITL. <a href="ap-sitl.html#chto-dokazyvaet-sitl-a-chto-trebuet-stenda-nastoyashchikh">Що прогін у симуляторі доводить, а що потребує стенда, справжніх датчиків або польоту</a>.</p></div>

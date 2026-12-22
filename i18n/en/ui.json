@@ -1370,5 +1370,8 @@
  "Стиль интерфейса": "Interface style",
  "Бортовая консоль, по умолчанию": "Onboard console, default",
  "Мягкий — светлый": "Soft, light",
- "Мягкий — тёмный": "Soft, dark"
+ "Мягкий — тёмный": "Soft, dark",
+ "Подсказка об уроке": "About this lesson",
+ "Открыть урок": "Open the lesson",
+ "Показывать подсказки к ссылкам на уроки": "Show hint cards on links to lessons"
 }

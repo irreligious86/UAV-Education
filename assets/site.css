@@ -1358,3 +1358,16 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
   :root[data-skin|="soft"] a.gc-card { transition: transform .2s ease, box-shadow .2s ease; }
   :root[data-skin|="soft"] a.gc-card:hover, :root[data-skin|="soft"] a.gc-card:focus-visible { transform: translateY(-2px); }
 }
+
+/* ---------- links to other lessons in lesson text, with a hint card (assets/lesson-ref.js) */
+.gc-root a.lesson-ref { text-decoration: none; }
+.gc-root a.lesson-ref code { color: var(--gc-signal-cyan); border-bottom: 1px dotted currentColor; }
+.gc-root a.lesson-ref:hover code, .gc-root a.lesson-ref:focus-visible code, .gc-root a.lesson-ref[aria-expanded="true"] code { border-bottom-style: solid; }
+.lesson-pop { position: absolute; z-index: 40; box-sizing: border-box; padding: var(--gc-space-3) var(--gc-space-4); color: var(--gc-ink);
+  background: var(--gc-surface-100); border: 1px solid var(--gc-line); border-top: 3px solid var(--gc-signal-cyan); border-radius: var(--gc-radius-lg);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .35); font-size: 14px; line-height: 20px; }
+.lesson-pop__title { display: block; font-size: 15px; }
+.lesson-pop__meta { margin: 2px 0 0; font-size: 13px; }
+.lesson-pop__text { margin: var(--gc-space-2) 0 0; }
+.lesson-pop__actions { display: flex; gap: var(--gc-space-2); margin: var(--gc-space-3) 0 0; }
+.lesson-pop__actions .gc-tag { cursor: pointer; }
