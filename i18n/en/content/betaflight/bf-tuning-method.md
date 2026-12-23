@@ -173,7 +173,11 @@ The main path needs no hardware. The script cuts the CSV from `blackbox_decode` 
 Work it out by hand before the flights. The minimum p = 2 / C(2n, n): n = 4 → 2/70 = 0.0286, n = 3 → 2/20 = 0.100. The plan n ≈ 16 · (CV/Δ)²: CV 8 %, Δ 15 % → 4.55 → 5 flights; CV 10 %, Δ 20 % → 4.0 → 4. With this test, fewer than 4 flights per arm make no sense whatever the effect.
 
 ### Step 2. The script
-Save it as `ab_compare.py`. `make_flight` writes a CSV with the `blackbox_decode` columns (`time (us)`, `rcCommand[3]`, `setpoint[0..3]`, `gyroADC[0..2]`, `motor[0..3]`), 1 kHz. The gyro response is a second-order system (16 Hz, a damping ratio of 0.55), and propwash is a 30–45 Hz sine that builds up after the throttle chop and decays with a 0.2 s time constant, starting 0.3 s after the catch. The band-pass filter is a biquad run forward and backward, with no phase shift.
+**What this file is.** `ab_compare.py` is a small Python program that runs on your computer, not on the quad. It does the bookkeeping of the experiment for you: it reads the logs of the flights with tune A and with tune B, finds the same maneuvers in every flight, measures each one and says whether B is really better or the difference is noise. You don't need to understand every line to use it; the paragraph after the next one says what its parts do.
+
+**Where to put it and what to install.** Create an empty folder, for example `ab-test`. Open a plain-text editor (VS Code, Notepad++ or gedit, not Word), paste the whole block below and save it in that folder as `ab_compare.py`. You need Python 3.8 or newer: `python3 --version` in a terminal shows the version (on Windows the command is `py --version`); if there is no such command, install Python from python.org. The script uses only the standard library, so there is nothing to install with `pip`.
+
+`make_flight` writes a CSV with the `blackbox_decode` columns (`time (us)`, `rcCommand[3]`, `setpoint[0..3]`, `gyroADC[0..2]`, `motor[0..3]`), 1 kHz. The gyro response is a second-order system (16 Hz, a damping ratio of 0.55), and propwash is a 30–45 Hz sine that builds up after the throttle chop and decays with a 0.2 s time constant, starting 0.3 s after the catch. The band-pass filter is a biquad run forward and backward, with no phase shift.
 
 ```python
 #!/usr/bin/env python3
@@ -465,6 +469,8 @@ if __name__ == "__main__":
 ```
 
 ### Step 3. A run on synthetic data
+**How to run it.** Open a terminal in the `ab-test` folder (`cd ab-test`) and type the command below (on Windows, `py` instead of `python3`). `--demo` tells the script to invent the flights itself: it generates a session of ten flights in ABBA order, ten more flights flown in blocks (AAAAABBBBB), and three pools of 30 flights (A, B and a second A) for the power estimate, 110 flights in all, all with a true effect of B known in advance (that is why the run takes about a minute), so you can watch the method find it before you trust it with your own logs.
+
 `python3 ab_compare.py --demo`. The generator is deterministic (`random.Random(seed)`), the run takes about a minute, and the output must match to the hundredths:
 
 ```text
@@ -509,10 +515,14 @@ session 1, order ABBAABBAAB, wind rising +3 % propwash per flight:
       8             100.0 %        -16.7 %     -21.0 ..  -11.6 %                         7.8 %
 ```
 
+**How to read it.** The first lines describe the invented session: what B truly does, how many maneuvers of each kind the script found in a flight, and the propwash of each of the ten flights in the order they were flown. Each line that starts with `==` opens one comparison. In its table a row is one metric: `A mean` and `B mean` are the averages over the flights of each tune, `B-A` is the change in percent, `s_p` is the spread from flight to flight, `|d|/SE` is the change measured in standard errors, and `p` is the chance of seeing such a change if B did nothing. A change counts only when `|d|/SE` is above 2 and `p` is below 0.05. The `verdict` column says it in words (higher is better for headroom, lower for the other metrics), and the `DECISION` line is the answer for the target metric. The last block, `power`, shows how often a series of n flights per tune finds the true effect at all, and how often it raises a false alarm when both tunes are the same.
+
 Analysis. **One pair**: propwash −13.2 %, which looks like the truth, but next to it are overshoot −31.7 % and headroom −33.0 %, which B does not change. Without the spread within an arm these numbers cannot be told apart, p = 1.000. **ABBA, 5 + 5**: propwash −20.5 %, |Δ|/SE = 3.73, p = 0.016, B is accepted. The +6 % of noise built into B stayed “within noise”, and it is covered by the rule about motor temperature. −20.5 % against a truth of −15 % is the ordinary spread of a series: at n = 5, 90 % of the estimates lie between −22.3 and −10.1 %. **Blocks** with the same wind: −3.1 %, p = 0.595, the effect is lost: the drift is +6 % for A and +21 % for B. **Power**: at n ≤ 3 there are 0 % detections (the limit of the test), 67 % at n = 4 and 92.5 % at n = 5. The false alarm rate of A against A2 is about 5 % (3–8.5 %), the price of the p < 0.05 threshold. Even pools of 30 flights give a median of −16…−17 %, not exactly −15 %.
 
 ### Step 4. Your own logs
 {{lesson:bf-blackbox|Recording a log, the rate, the `blackbox_disable_*` fields and decoding to CSV are covered there: without the `setpoint` and `motor` fields the script has nothing to compute.}}
+
+**What to do with your own flights.** Fly the session from the next section, copy the `.BFL` log files from the flight controller into the `ab-test` folder and convert each one to CSV with `blackbox_decode` (a program from Betaflight's blackbox-tools). Then give the script the CSV files of tune A after `--a` and those of tune B after `--b`, as in the commands below. It prints the same kind of table as in Step 3, and you read it the same way: if the `DECISION` line says to accept B, keep B; if it says the effect is not shown, keep A or fly more pairs; if it says trade-off, B improves the target but worsens another metric, and you choose by what matters more for your flying.
 
 `blackbox_decode LOG00001.BFL` gives `LOG00001.01.csv` and `LOG00001.01.event`. If `grep -a blackbox_high_resolution LOG00001.BFL` = 1, run with `--hires`; the motor range comes from `grep -a motorOutput LOG00001.BFL` → `--motor-range`. Separate flights: `python3 ab_compare.py --a A1.csv A4.csv A5.csv A8.csv A9.csv --b B2.csv B3.csv B6.csv B7.csv B10.csv`. A switch in one flight: the event time from `.event` minus the first `time (us)` of the CSV, divided by 10⁶, gives the seconds from the start of the log, and you pass them as windows: `--a LOG.01.csv@40-75 LOG.01.csv@110-145 --b LOG.01.csv@75-110 …`; every window holds the whole program. A `segments h/m/d/p` line with a zero means that a maneuver was not recognized and its metric will be `nan`.
 
