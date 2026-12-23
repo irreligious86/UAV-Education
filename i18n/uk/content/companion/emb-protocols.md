@@ -19,7 +19,7 @@ related:
 next:
   - fw-reading
 source: i18n/en/content/companion/emb-protocols.md
-source_hash: fefb0eacddca
+source_hash: 7910c9840a83
 ---
 
 ## summary
@@ -98,6 +98,8 @@ esp_err_t bmp280_read(float *temp_c, float *press_pa) {
 }
 ```
 Читати 50 Гц, виводити; після 5 помилок поспіль — переініціалізація з логом.
+
+**Як зібрати й запустити.** Блок — лише драйвер; налаштування шини, формули компенсації й цикл на 50 Гц додаєш ти. Потрібні ESP-IDF (інсталятор Espressif або його розширення для VS Code), плата ESP32 на USB і модуль BMP280: VCC до 3.3 В, GND до GND, SDA і SCL до двох вільних GPIO; вивід SDO модуля на GND дає адресу 0x76, на 3.3 В — 0x77. У терміналі створи проєкт командою `idf.py create-project bmp_lab`, встав блок у `main/bmp_lab.c` і додай над ним: `#include <stdio.h>`, `#include "driver/i2c.h"`, `#include "esp_check.h"`, `#include "freertos/FreeRTOS.h"`, `#include "freertos/task.h"`, `#define ADDR 0x76`, `static const char *TAG = "bmp";`, `static uint8_t calib[24];`, `static int errors;`. У `app_main` один раз налаштуй шину викликом `i2c_param_config(I2C_NUM_0, &conf)`, де `conf.mode = I2C_MODE_MASTER`, `conf.sda_io_num` і `conf.scl_io_num` — твої два виводи, а `conf.master.clk_speed = 400000`, потім `i2c_driver_install(I2C_NUM_0, I2C_MODE_MASTER, 0, 0, 0)`. Виклич `bmp280_init()` один раз, потім цикл: `bmp280_read()`, `printf` обох значень, `vTaskDelay(pdMS_TO_TICKS(20))` для 50 Гц. Замість рядка з `...` встав цілочисельний код `bmp280_compensate_T_int32` і `bmp280_compensate_P_int64` з даташита BMP280 у джерелах: з калібрувальними байтами він переводить `adc_t` і `adc_p` у °C × 100 і Па × 256. Потім виконай `idf.py set-target esp32` і `idf.py -p PORT flash monitor` (PORT — це `/dev/ttyUSB0` у Linux, `COM3` або схожий у Windows; Ctrl+] закриває монітор). Робочий драйвер друкує кімнатну температуру й близько 100 000 Па (1000 гПа) приблизно 50 разів за секунду. Якщо `bmp280_init()` повертає `ESP_ERR_NOT_FOUND`, надрукуй `id`: 0x60 означає BME280. Помилка ще до id означає, що чип не відповів ACK: перевір дроти, підтяжки й `ADDR`. Цей драйвер — вихідна точка для кроків 2 і 3.
 
 ### Крок 2. Аналізатор
 Зняти транзакцію: START, адреса+W, 0xF7, повторний START, адреса+R, 6 байт, NACK, STOP. Зіставити байти з виводом. Записати тривалість транзакції при 400 кГц (очікувано ~0.2 мс).
