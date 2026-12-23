@@ -91,7 +91,9 @@
       <div class="gc-prose module-body">
 <h2 id="teoriya">Theory</h2>
 <h4 id="kopter-govorit-pochemu-prochitay" class="md-subheading">The copter tells you why, read it</h4>
-<p>Before every arm ArduPilot runs the pre-arm safety checks: calibrations, sensors, GPS, radio, battery, parameters. If one fails, the motors do not start. The firmware never refuses silently: it sends the reason as text. Where to look:</p>
+<p>Before every arm ArduPilot runs the pre-arm safety checks:</p>
+<ul><li>calibrations</li><li>sensors</li><li>GPS</li><li>radio</li><li>battery</li><li>parameters</li></ul>
+<p>If one fails, the motors do not start. The firmware never refuses silently: it sends the reason as text. Where to look:</p>
 <ul><li><strong>LED:</strong> while a check is failing, the status LED flashes yellow (the patterns are in <a class="lesson-ref" href="ap-notify.html" data-lesson-ref="ap-notify"><code>ap-notify</code></a>). That tells you only that something is wrong.</li><li><strong>HUD in Mission Planner:</strong> connect over USB or telemetry and try to arm. The first reason is shown in red on the HUD.</li><li><strong>Messages tab:</strong> there you see all the reasons, not only the first one. The firmware runs every group of checks, so several messages can arrive at once. While disarmed, failing checks are repeated about every 30 s.</li></ul>
 <p>The prefix says when the check ran, not what failed. <code>PreArm:</code> comes from the background run while the vehicle is disarmed. <code>Arm:</code> is the answer to an arming attempt: the same checks plus a few that run only at that moment, such as throttle, lean angle and the safety switch. So <code>PreArm: Compass not calibrated</code> and <code>Arm: Compass not calibrated</code> mean the same problem.</p>
 <p>To arm, hold throttle down and yaw right for about 5 seconds, but not longer than 15, or AutoTrim starts; a switch assigned with <code>RCx_OPTION</code> also works. Try with the propellers off until the messages are gone.</p>

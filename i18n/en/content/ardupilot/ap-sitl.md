@@ -121,7 +121,12 @@ where h is the current altitude, d is the horizontal distance to home, and `RTL_
 Logs are written to `logs/` in the working folder (`.BIN`) and are read with the same tools as real ones (`mavexplorer.py`, Mission Planner, `pymavlink`; see the "Python for data" module). That is the point of SITL: to practice the **method** of analysis before real flights.
 
 ### Worked example: testing a mission with a failure
-`sim_vehicle.py -v ArduCopter -f hexa --console --map --speedup 5`; load the mission (`wp load mission.txt`), `mode auto`, `arm throttle`; at the third waypoint `param set SIM_ENGINE_FAIL 4` (motor 3, a bitmask) and watch `RCOU`, the altitude, and the yaw; set it back to `0`; then `param set SIM_RC_FAIL 1` in Loiter to test `FS_THR_ENABLE`. The result goes into the test log (see the "Fault tolerance" module): scenario, expectation, actual result, log. You can write the scenario as a pymavlink script; a starting point is in `examples/sitl-pymavlink` in the course repository.
+`sim_vehicle.py -v ArduCopter -f hexa --console --map --speedup 5`; load the mission (`wp load mission.txt`), `mode auto`, `arm throttle`; at the third waypoint `param set SIM_ENGINE_FAIL 4` (motor 3, a bitmask) and watch `RCOU`, the altitude, and the yaw; set it back to `0`; then `param set SIM_RC_FAIL 1` in Loiter to test `FS_THR_ENABLE`. The result goes into the test log (see the "Fault tolerance" module):
+- scenario
+- expectation
+- actual result
+- log
+You can write the scenario as a pymavlink script; a starting point is in `examples/sitl-pymavlink` in the course repository.
 
 ### Where SITL lies
 There is no vibration or motor noise until you enable it through `SIM_VIB_*`, and even then it is a sine wave at a set frequency, not the spectrum of your frame (you cannot tune filters in SITL); the mechanics are ideal, the ESCs have no delay, the GPS has the noise you specify, and the compass sees no interference except what is modeled. PID tuning parameters from SITL do **not carry over** to a real vehicle; logic, missions, scripts, failsafes, and analysis skills do.
@@ -141,7 +146,11 @@ A SITL run proves that the firmware decides correctly on the inputs it was given
 | Power (voltage sag, brownout, BEC margin, endurance) | the failsafe reaction to the voltage you feed it, or to a simple charge-curve and I·R sag model (`SIM_BATT_CAP_AH`) | real sag under load, BEC dropout, connector heating, the capacity you actually get | thrust stand or bench under load, then flight logs (`BAT`, `POWR`) |
 | Temperature (IMU drift, cold battery, ESC heat) | the IMU and baro temperature drift you configure (`SIM_IMUT*`, `SIM_TEMP_*`), enough to test temperature calibration | your sensors' real drift with temperature, a cold pack's lower voltage, ESC and motor heating | ground warm-up with logging, flights in the real conditions |
 
-The rule this gives: SITL answers "does the logic do what I meant?"; the bench answers "does the hardware do what the logic commands?"; only a controlled flight answers "does the vehicle behave as intended in real air?". A failsafe that worked in SITL counts as tested only after the bench and the staged flight test.
+The rule this gives:
+- SITL answers "does the logic do what I meant?"
+- the bench answers "does the hardware do what the logic commands?"
+- only a controlled flight answers "does the vehicle behave as intended in real air?"
+A failsafe that worked in SITL counts as tested only after the bench and the staged flight test.
 
 {{diagram:sitl-arch|SITL: the same ArduCopter code gets its sensors from a physics model; MAVProxy forwards MAVLink to the GCS and to scripts, and logs are written as in flight.}}
 
@@ -386,7 +395,12 @@ Write a "takeoff → circuit → landing" scenario so that the coordinates are i
 
 Self-check: the lab is done when `run_sitl.sh` brings up SITL with the right frame and the ground station connects with no manual commands, in step 2 `takeoff 10` gave 10 m, `mode rtl` above home landed the vehicle from 10 m with no climb and 40 m from home it landed after a climb to `RTL_ALT_M` (15 m by default) with the times and altitudes recorded, your step 5 prints a speedup of 10× ± 1 (if it is lower, the machine cannot keep up, which is not a script error), an average tilt in the 8 m/s wind within 5–8° against less than 1° in calm air, case A no higher than 10.5 m, and case B 20 ± 0.5 m with RTL 1–1.5 s after `SIM_RC_FAIL = 1`, the step 3 script reaches 9.5 m by itself and prints a climb time of 5–9 s on the firmware clock (6.6 s in the run), for step 6 the row SITL / bench / difference / cause is filled in with the bench median of five runs, and the difference is at most 0.5 s or has a named cause (without hardware the bench cell says "not done", which does not block the lab), the routes are in `routes/` in the `north_m,east_m,alt_m` format, and the "takeoff → circuit → landing" scenario flew two different routes without a single edit to the scenario code, arriving within a 1 m radius of every point, with the time for each recorded.
 
-**Reference for the self-check.** A correct result: to change the route, only the file name from `routes/` changes. Typical wrong results: (1) the step 3 script is silent and hangs on `recv_match`, because the `MAV_CMD_SET_MESSAGE_INTERVAL` request was dropped from the code and on Copter the `GLOBAL_POSITION_INT` stream on SERIAL1 is off by default; (2) arming is rejected with a `PreArm` message, because the EKF has not started using GPS yet: wait 10–20 s after startup; (3) you had to edit the scenario for the second route, because the coordinates stayed in the code and not in `routes/`. (4) In step 5 case B climbed to 15 m and not to 20 m, because an old `eeprom.bin` was left in the working folder without `-w`, or `lab.parm` is not last in `--defaults`. (5) Case A climbed to 20 m, because RTL was engaged away from home: first wait until the vehicle is back at the takeoff point.
+**Reference for the self-check.** A correct result: to change the route, only the file name from `routes/` changes. Typical wrong results:
+1. the step 3 script is silent and hangs on `recv_match`, because the `MAV_CMD_SET_MESSAGE_INTERVAL` request was dropped from the code and on Copter the `GLOBAL_POSITION_INT` stream on SERIAL1 is off by default
+2. arming is rejected with a `PreArm` message, because the EKF has not started using GPS yet: wait 10–20 s after startup
+3. you had to edit the scenario for the second route, because the coordinates stayed in the code and not in `routes/`.
+4. In step 5 case B climbed to 15 m and not to 20 m, because an old `eeprom.bin` was left in the working folder without `-w`, or `lab.parm` is not last in `--defaults`.
+5. Case A climbed to 20 m, because RTL was engaged away from home: first wait until the vehicle is back at the takeoff point.
 
 ## diagnostics
 - **Symptom:** `sim_vehicle.py: command not found`
