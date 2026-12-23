@@ -1391,5 +1391,11 @@
  "Скопировать код": "Copy the code",
  "Скопировано": "Copied",
  "Отображение курса": "Course display",
- "Прячет на курсе и на путях модули, которые ещё не написаны (тег «СКОРО»). Действует для твоего аккаунта; у студентов этой настройки нет.": "Hides modules that are not written yet (the “SOON” tag) on the course and path pages. Applies to your account; students don't have this setting."
+ "Прячет на курсе и на путях модули, которые ещё не написаны (тег «СКОРО»). Действует для твоего аккаунта; у студентов этой настройки нет.": "Hides modules that are not written yet (the “SOON” tag) on the course and path pages. Applies to your account; students don't have this setting.",
+ " · скрыто ": " · hidden ",
+ "Показаны уроки для {fw} и общие: {n} из {total}": "Showing lessons for {fw} and shared ones: {n} of {total}",
+ "Этот урок про {a}, у тебя выбран {b}. В списках он свёрнут, читать можно.": "This lesson is about {a}; your chosen firmware is {b}. It is folded in the lists, but you can still read it.",
+ "другая прошивка": "another firmware",
+ "показать все": "show all",
+ "сменить прошивку": "change firmware"
 }
