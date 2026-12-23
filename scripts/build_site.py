@@ -698,20 +698,20 @@ def course_map(model: dict, base: str) -> str:
     home = f"{base}index.html"
     fws = "".join(
         f'<a class="gc-card cmap__node cmap__node--fw" href="{base}path/{esc(p["id"])}.html"{sec_attr(p["id"])}{fw_attr(p["id"])}>'
-        f'<strong>{esc(p["title"])}</strong><span>{esc(p["subtitle"])}</span>'
+        f'<strong>{esc(p["title"])}</strong> <span>{esc(p["subtitle"])}</span> '
         f'<span class="cmap__meta">{_("{n} шагов", n=path_step_count(p))}</span></a>' for p in model["paths"])
     skills = "".join(
-        f'<li><a class="gc-card cmap__node cmap__node--step" href="{home}#track-{esc(g["id"])}"><b>{g["index"] + 1:02d}</b>'
-        f'<strong>{esc(g["title"])}</strong><span class="cmap__meta">{esc(g.get("level", ""))}</span></a></li>' for g in rest)
+        f'<li><a class="gc-card cmap__node cmap__node--step" href="{home}#track-{esc(g["id"])}"><b>{g["index"] + 1:02d}</b> '
+        f'<strong>{esc(g["title"])}</strong> <span class="cmap__meta">{esc(g.get("level", ""))}</span></a></li>' for g in rest)
     n_caps = sum(1 for g in model["groups"] if g.get("capstone"))
     return f"""    <figure class="cmap" aria-label="{_("Как устроен курс")}">
       <div class="cmap__row">
-        <p class="cmap__label"><b>1</b>{_("Основа — нужна всем")}</p>
+        <p class="cmap__label"><b>1</b> {_("Основа — нужна всем")}</p>
         <a class="gc-card cmap__node cmap__node--base" href="{home}#track-{esc(first["id"])}"><strong>{esc(first["title"])}</strong>
-          <span>{esc(first.get("goal", ""))}</span><span class="cmap__meta">{esc(first.get("level", ""))} · {_("{n} модулей", n=len(first["moduleIds"]))}</span></a>
+          <span>{esc(first.get("goal", ""))}</span> <span class="cmap__meta">{esc(first.get("level", ""))} · {_("{n} модулей", n=len(first["moduleIds"]))}</span></a>
       </div>
       <div class="cmap__row cmap__row--fork">
-        <p class="cmap__label"><b>2</b>{_("Дальше — одним из двух способов")}</p>
+        <p class="cmap__label"><b>2</b> {_("Дальше — одним из двух способов")}</p>
         <div class="cmap__fork">
           <section class="cmap__way"><h3>{_("По прошивке")}</h3>
             <p>{_("Выбираешь свою прошивку и идёшь по шагам к результату: аппарат настроен и летает.")}</p>
@@ -724,11 +724,11 @@ def course_map(model: dict, base: str) -> str:
         <p class="cmap__note">{_("Уроки одни и те же: пройденный засчитывается и в пути, и в треке.")}</p>
       </div>
       <div class="cmap__row">
-        <p class="cmap__label"><b>3</b>{_("Закрепи практикой")}</p>
+        <p class="cmap__label"><b>3</b> {_("Закрепи практикой")}</p>
         <div class="cmap__ends">
-          <a class="gc-card cmap__node" href="{base}projects/index.html"><strong>{_("Проекты")}</strong><span class="cmap__meta">{_("{n} программных проектов", n=len(model.get("projects", [])))}</span></a>
-          <a class="gc-card cmap__node" href="{home}#tracks"><strong>{_("Итоговые проекты треков")}</strong><span class="cmap__meta">{n_caps}</span></a>
-          <a class="gc-card cmap__node" href="{base}pages/qualification.html"><strong>{_("Практическая квалификация")}</strong><span class="cmap__meta">{_("зачёт по делу")}</span></a>
+          <a class="gc-card cmap__node" href="{base}projects/index.html"><strong>{_("Проекты")}</strong> <span class="cmap__meta">{_("{n} программных проектов", n=len(model.get("projects", [])))}</span></a>
+          <a class="gc-card cmap__node" href="{home}#tracks"><strong>{_("Итоговые проекты треков")}</strong> <span class="cmap__meta">{n_caps}</span></a>
+          <a class="gc-card cmap__node" href="{base}pages/qualification.html"><strong>{_("Практическая квалификация")}</strong> <span class="cmap__meta">{_("зачёт по делу")}</span></a>
         </div>
       </div>
     </figure>"""
@@ -789,10 +789,8 @@ def render_home(model: dict) -> str:
     </section>
 
     <section class="choose" aria-labelledby="choose-title">
-      <h2 class="gc-title" id="choose-title">{_("Как устроен курс")}</h2>
-{course_map(model, base)}
-      <p class="gc-muted"><a href="pages/about.html">{_("Как учиться и что где лежит")} →</a></p>
-      <h2 class="gc-title section-title" id="paths">{_("Пути по прошивкам")}</h2>
+      <h2 class="gc-title" id="choose-title">{_("Пути по прошивкам")}</h2>
+      <p class="gc-muted"><a href="pages/about.html">{_("Как устроен курс и как учиться")} →</a></p>
       <div class="gc-grid path-grid">
 {chr(10).join(render_path_card(p, model, base) for p in model["paths"])}
       </div>

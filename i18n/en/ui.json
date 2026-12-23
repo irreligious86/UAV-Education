@@ -1434,7 +1434,6 @@
  "Идёшь по трекам подряд, все прошивки вперемешку: чтобы понимать, а не только настраивать.": "Go through the tracks in order, all firmwares mixed: to understand, not only to tune.",
  "Итоговые проекты треков": "Track capstones",
  "Как устроен курс": "How the course is built",
- "Как учиться и что где лежит": "How to study and where things are",
  "О курсе": "About the course",
  "Основа — нужна всем": "The base — for everyone",
  "Открыть карту курса": "Open the course map",
@@ -1453,5 +1452,6 @@
  "{a} выключен в настройках: страница открыта для просмотра, а в курсе, поиске и счётчиках этих уроков нет. Чтобы учиться по ней, включи {a} в настройках.": "{a} is switched off in settings: this page is open as a preview, while the course, search and counters leave its lessons out. To study it, switch {a} on in settings.",
  "Применить": "Apply",
  "Изменения ещё не применены.": "Changes are not applied yet.",
- "Применяю…": "Applying…"
+ "Применяю…": "Applying…",
+ "Как устроен курс и как учиться": "How the course is built and how to study"
 }
