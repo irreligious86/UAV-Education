@@ -66,7 +66,12 @@ A bad solder joint or an old connector is 1–5 mΩ instead of a fraction of a m
 A crimp made with the right tool is a gas-tight connection that does not fear vibration; soldering a crimp makes the strands stiff at the edge, and the wire breaks next to it. Signs of a bad crimp: strands sticking out of the barrel, the insulation not gripped by the second pair of tabs, the wire rotates. Test: pull with 2–3 kg of force for 26–28 AWG (a course guideline; it must stay below the crimp tensile strength that the terminal maker's specification gives for that gauge — check it there); it must not come out.
 
 ### Connectors
-Soldering an XT30/XT60: keep the connector mated (so that the plastic does not warp), heat the pads until the solder flows, insert the wire, add solder. JST-SH/GH pins are crimped, not soldered; crimp them with the right tool or buy ready-made harnesses. Secure connectors exposed to vibration (a drop of hot glue on the housing, not on the pins).
+Soldering an XT30/XT60:
+1. keep the connector mated (so that the plastic does not warp)
+2. heat the pads until the solder flows
+3. insert the wire
+4. add solder
+JST-SH/GH pins are crimped, not soldered; crimp them with the right tool or buy ready-made harnesses. Secure connectors exposed to vibration (a drop of hot glue on the housing, not on the pins).
 
 ### Harnesses and vibration
 - A wire breaks where one point is stiff and the next is not: at the joint, at the cable tie. Secure it 3–5 cm from the joint, not right next to it.
@@ -125,7 +130,11 @@ On a scrap board/old ESC: 10 joints with 20 AWG, 10 joints with 28 AWG. Solder w
 XT60 → PDB/ESC in 14 AWG. Before the first battery connection: no short between + and − on the multimeter, the polarity checked against the XT60 markings, props off, and the first power-up through a smoke stopper. Check: pull test, continuity, heating under load (after a flight or under a 20–30 A bench load).
 
 ### Step 3. Signal harness
-Receiver → FC (5 V, GND, TX, RX): twist the wires, leave length for bending, secure 3–5 cm from the joint, heat-shrink.
+Receiver → FC (5 V, GND, TX, RX):
+- twist the wires
+- leave length for bending
+- secure 3–5 cm from the joint
+- heat-shrink
 
 ### Step 3b. Connection resistance by the voltage-drop method
 A multimeter cannot measure fractions of a milliohm, but a current plus a millivoltmeter can. A bench power supply in current-limit mode at 5 A, the current passed through the power connection (XT60 + solder joint), the multimeter probes in mV mode right on both sides of the connection.
