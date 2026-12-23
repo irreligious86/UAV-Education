@@ -57,6 +57,8 @@ The syntax: `mmix <n> <throttle> <roll> <pitch> <yaw>`, `n` = 0…11 (`MAX_SUPPO
 motor[n] = pitch·P + roll·R − yaw·Y + constrain(throttle command · throttle)
 ```
 
+**What this block is.** The input data of the task, not something to type into a board: you calculate with it on paper or in Python. A `servo` line is the servo number, `min`, `max`, center and rate in percent (a negative rate reverses it). A `smix` line is the rule number, the servo, the input source, the rate, the speed and a logic condition, where `-1` means the rule always works. Inputs 23 and 24 are the positive and negative halves of roll (that is how the differential is built), input 14 is FLAPERON, and its speed 20 is how fast it moves when switched on. You need the `servos.c` arithmetic from the theory for each case.
+
 P, R, Y are `axisPID`, ±500. The signs of the weights per `docs/Mixer.md`: a positive `roll` means the motor speeds up on a roll to the right (so it is on the left); a positive `pitch` means it speeds up when the nose goes down (it is at the rear); a positive `yaw` means it speeds up on a clockwise turn, that is, its prop spins counterclockwise. The minus before yaw in the formula is not a mistake: `rcCommand[YAW]` is the stick with the opposite sign (`fc_core.c:404`). The setting `motor_direction_inverted = ON` flips the sign of the whole yaw column at once (props-out), and the table does not have to be touched.
 
 A line from the geometry: for a motor on an arm at azimuth φ clockwise from the nose, with all arms of the same length, `roll = −sin φ` and `pitch = −cos φ`. For Quad X (φ = 45°, 135°, 225°, 315°) that gives ±0.707; the preset scales the table to ±1, because the PIDs compensate for the common factor of an axis, and what matters is the ratios between the motors.
@@ -67,6 +69,8 @@ mmix 1  1.000 -1.000 -1.000  1.000   # front right
 mmix 2  1.000  1.000  1.000  1.000   # rear left
 mmix 3  1.000  1.000 -1.000 -1.000   # front left
 ```
+
+**How to read this table.** It is copied from the INAV source on GitHub; for your own board open `src/main/target/<your board>/target.c` at the tag of your firmware version. Each `DEF_TIM` line is one output pad: the timer, its channel, the processor pin and the use, where `TIM_USE_OUTPUT_AUTO` means a motor or a servo. The comment at the end gives the label on the board (S1, S2…) and its DMA; `DMA NONE` means no DShot on that pad. Outputs with the same timer, for example the four TIM2 lines, form one group: they all become motors or all become servos.
 
 The check: throttle 1500, a roll request of +100 → the right motors at 1400, the left at 1600, and the aircraft rolls right.
 
@@ -114,6 +118,8 @@ s   = trunc(sum · rate / 100)
 s   = trunc(s · (max − mid) / 500)  if s > 0,  otherwise  trunc(s · (mid − min) / 500)
 out = constrain(mid + s, min, max)
 ```
+
+**What this block is.** A config with three deliberate errors, for reading only: do not paste it into a real board, because on that aircraft it gives a stall on the transition. Read it line by line against the correct hover profile from the theory. `mixer_profile 2` opens the hover profile, the `set` lines are the profile switching settings, `mmix 0`–`3` are the four lift motors, `mmix 4` is the pusher motor, and the `smix` lines are the servos in hover. For each line ask what it does in the transition, then write the three errors with their consequences.
 
 A sum of ±500 takes the servo exactly to `max`/`min`: the endpoints scale the travel; they do not clip it. Clipping starts when the sum of the rules goes beyond ±500 (the sum of the weights is more than 100). Reversing: a negative `rate` reverses the whole servo, the sign of a weight reverses one axis (the rule for choosing is in inav-setup-wing). A servo without rules in the current profile sits at `mid`.
 
