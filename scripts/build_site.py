@@ -1198,8 +1198,33 @@ def lesson_refs(html_text: str, model: dict, self_id: str) -> str:
         if i not in pub:
             return mm.group(0)
         return f'<a class="lesson-ref" href="{esc(i)}.html" data-lesson-ref="{esc(i)}"><code>{esc(i)}</code></a>'
-    return "".join(part if _REF_SKIP_RE.fullmatch(part) else _REF_CODE_RE.sub(one, part)
-                   for part in _REF_SKIP_RE.split(html_text))
+    out = "".join(part if _REF_SKIP_RE.fullmatch(part) else _REF_CODE_RE.sub(one, part)
+                  for part in _REF_SKIP_RE.split(html_text))
+    return _bare_lesson_refs(out, pub)
+
+
+_REF_TAG_RE = re.compile(r"(<[^>]+>)")
+_REF_NO_TEXT = ("a", "code", "pre", "svg", "script", "style", "button", "textarea", "select", "title")
+
+
+def _bare_lesson_refs(html_text: str, pub: set[str]) -> str:
+    """A lesson id written as plain text ("подробно: bf-ports" in a table cell) is the same kind of pointer as one in
+    backticks: a bare id told the reader nothing and led nowhere (Alex 23 Dec). It becomes the same link with the hint
+    card. Text inside links, code, diagrams and form controls is left alone."""
+    if not pub:
+        return html_text
+    word = re.compile(r"(?<![\w/#.=-])(" + "|".join(sorted(map(re.escape, pub), key=len, reverse=True)) + r")(?![\w/-]|\.[a-z])")
+    link = lambda mm: f'<a class="lesson-ref" href="{esc(mm.group(1))}.html" data-lesson-ref="{esc(mm.group(1))}"><code>{esc(mm.group(1))}</code></a>'
+    depth, parts = 0, []
+    for part in _REF_TAG_RE.split(html_text):
+        if part.startswith("<"):
+            name = re.match(r"</?([a-zA-Z0-9]+)", part)
+            if name and name.group(1).lower() in _REF_NO_TEXT and not part.endswith("/>"):
+                depth += -1 if part.startswith("</") else 1
+            parts.append(part)
+        else:
+            parts.append(word.sub(link, part) if depth <= 0 and "-" in part else part)
+    return "".join(parts)
 
 
 def lesson_cards(model: dict) -> dict:

@@ -503,6 +503,19 @@ body.ready-only .track-module--planned, body.ready-only .gc-card[data-state="pen
 .diagram__svg svg { display: block; width: 100%; height: auto; min-width: 600px; }
 .diagram__hint { display: none; margin-bottom: var(--gc-space-2); font-size: 12px; color: var(--gc-ink-muted); }
 .diagram figcaption { margin-top: var(--gc-space-3); font-size: 13px; line-height: 18px; }
+/* a closer look at a diagram (assets/app.js): the ⤢ button on the figure, the three-times copy over the page */
+.diagram { position: relative; }
+.diagram__zoom { position: absolute; top: 6px; right: 6px; padding: 2px 8px; border: 1px solid var(--gc-line); background: var(--gc-surface-200); color: var(--gc-ink-muted);
+  font: 500 12px/18px var(--gc-font-mono); cursor: zoom-in; opacity: .55; transition: opacity .15s ease; }
+.diagram:hover .diagram__zoom, .diagram__zoom:focus-visible { opacity: 1; color: var(--gc-ink); border-color: var(--gc-accent-hud); }
+.diagram .diagram__svg { cursor: zoom-in; }
+.diagram-zoom { position: fixed; inset: 0; z-index: 60; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--gc-surface-000, var(--gc-surface-100)); }
+.diagram-zoom__bar { margin: 0; padding: var(--gc-space-2) var(--gc-space-4); display: flex; flex-wrap: wrap; gap: var(--gc-space-3); align-items: center; font-size: 13px; color: var(--gc-ink-muted); border-bottom: 1px solid var(--gc-line); }
+.diagram-zoom__bar button { cursor: pointer; }
+.diagram-zoom__pane { overflow: auto; padding: var(--gc-space-4); cursor: zoom-out; overscroll-behavior: contain; touch-action: pan-x pan-y; }
+.diagram-zoom__pane svg { display: block; max-width: none; height: auto; }
+html.diagram-zoomed { overflow: hidden; }
+@media print { .diagram__zoom { display: none; } }
 @media (max-width: 719px) { .diagram__hint { display: block; } }
 @media (min-width: 720px) { .diagram__svg svg { min-width: 0; } }
 
