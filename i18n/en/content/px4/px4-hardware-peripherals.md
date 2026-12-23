@@ -430,7 +430,7 @@ CAL_MAG0_ROT        0
 CAL_MAG1_PRIO       50
 CAL_MAG1_ROT        -1
 ```
-**What this block is.** A second hand-made parameter list for the same vehicle, in the same form: the name on the left, the value on the right. You read it and do not type it anywhere; on a real board the same names are on the Parameters screen of QGroundControl. The `SYS_HAS_NUM_*`, `SENS_*`, `ASPD_*` and `GPS_*` lines say which sensors the vehicle expects and where they are connected, the `UAVCAN_*` lines set up the DroneCAN bus, and the `CAL_MAG*` lines are the compass priorities and rotations. Three errors are planted on purpose, and some correct lines only look suspicious: for each line you mark, name the rule from the theory, then compare with the reference for the self-check at the end of the practice.
+**What this block is.** A second hand-made parameter list for the same vehicle, in the same form: the name on the left, the value on the right. You read it and do not type it anywhere; on a real board the same names are on the Parameters screen of QGroundControl. The `SYS_HAS_NUM_*`, `SENS_*`, `ASPD_*` and `GPS_*` lines describe the sensors: how many the vehicle expects, which are enabled and on which port, which airspeed source is primary, and how the GPS data is used, the `UAVCAN_*` lines set up the DroneCAN bus, and the `CAL_MAG*` lines are the compass priorities and rotations. Three errors are planted on purpose, and some correct lines only look suspicious: for each line you mark, name the rule from the theory, then compare with the reference for the self-check at the end of the practice.
 
 ### Moving to real hardware
 Only after all four steps check out. The propellers stay off until the end of the procedure.

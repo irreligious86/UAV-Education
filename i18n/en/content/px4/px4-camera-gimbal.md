@@ -399,7 +399,7 @@ TRIG_MIN_INTERVA   2000
 TRIG_ACT_TIME      40
 CAM_CAP_FBACK      0
 ```
-**What this block is.** Another hand-made parameter list in the same form: the name on the left, the value on the right. It is not taken from a real vehicle, and three errors are planted in it on purpose, so do not copy it into QGroundControl. Go through it line by line with the theory tables: the `MNT_*` and `RC_MAP_AUX2` lines set up the gimbal and its manual control, the `PWM_*` lines assign outputs and their pulse rate, and the `TRIG_*` and `CAM_CAP_FBACK` lines set up the camera trigger. Write down what you think is wrong and the rule each error breaks, then compare with the reference for the self-check at the end of the practice.
+**What this block is.** Another hand-made parameter list in the same form: the name on the left, the value on the right. It is not taken from a real vehicle, and three errors are planted in it on purpose, so do not copy it into QGroundControl. Go through it line by line with the theory tables: the `MNT_*` and `RC_MAP_AUX2` lines set up the gimbal and its manual control, the `PWM_*` lines assign outputs and their pulse rate, and the `TRIG_*` and `CAM_CAP_FBACK` lines set up the camera trigger and its feedback. Write down what you think is wrong and the rule each error breaks, then compare with the reference for the self-check at the end of the practice.
 
 ### Moving to real hardware
 Only after all four steps check out. The propellers stay off until the end of the procedure.
