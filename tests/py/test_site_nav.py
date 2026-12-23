@@ -47,9 +47,9 @@ def test_quick_jump_index_lists_every_lesson_and_path():
         rows = json.loads((ROOT / tree / "api/v1/nav.json").read_text(encoding="utf-8"))
         urls = [r[0] for r in rows]
         assert len(urls) == len(set(urls))
-        for url, title, where, section in rows:
+        for url, title, where, fw in rows:
             assert title and (ROOT / tree / url).is_file(), f"{tree}{url}"
-            assert section or url.startswith("path/"), f"{tree}{url}: no section key"
+            assert all(f in FIRMWARES for f in fw.split()), f"{tree}{url}: {fw}"
         lessons = {f"m/{p.name}" for p in (ROOT / tree / "m").glob("*.html")}
         assert lessons <= set(urls), f"{tree}: lessons missing from the quick jump: {sorted(lessons - set(urls))[:3]}"
         assert sum(u.startswith("path/") for u in urls) == len(list((ROOT / tree / "path").glob("*.html")))
@@ -112,28 +112,39 @@ def manifest_sections():
     return {a["id"]: s["sectionKey"] for s in data["sections"] for a in s["articles"]}
 
 
-def test_quick_jump_and_search_carry_the_section_of_every_lesson():
-    """assets/nav.js and assets/search.js put lessons of the other firmwares last by this key (assets/fw-filter.js)."""
-    want = manifest_sections()
+def firmware_tags() -> dict:
+    return json.loads((ROOT / "data" / "firmware-tags.json").read_text(encoding="utf-8"))["lessons"]
+
+
+def test_quick_jump_and_search_carry_the_firmwares_of_every_lesson():
+    """assets/nav.js and assets/search.js leave out lessons of switched-off firmwares by this key (assets/fw-filter.js)."""
+    tags = firmware_tags()
     for tree in TREES:
         rows = json.loads((ROOT / tree / "api/v1/nav.json").read_text(encoding="utf-8"))
         lessons = {r[0][2:-5]: r[3] for r in rows if r[0].startswith("m/")}
-        assert all(len(r) == 4 for r in rows) and all(r[3] == "" for r in rows if r[0].startswith("path/")), tree
-        assert lessons == {i: want[i] for i in lessons}, tree
+        assert all(len(r) == 4 for r in rows), tree
+        assert {r[0][5:-5]: r[3] for r in rows if r[0].startswith("path/")} == {f: f for f in FIRMWARES}, tree
+        assert lessons == {i: " ".join(tags.get(i, [])) for i in lessons}, tree
         docs = json.loads((ROOT / tree / "api/v1/search.json").read_text(encoding="utf-8"))
-        mods = {d["id"]: d.get("section") for d in docs if d["type"] == "module"}
-        assert mods == lessons, tree
-        assert all("section" not in d for d in docs if d["type"] != "module"), tree
-        # what the status line of the course map says per firmware: all lessons minus the other three sections
-        for fw in FIRMWARES:
-            others = sum(1 for s in lessons.values() if s in FIRMWARES and s != fw)
-            assert 0 < others < len(lessons) and sum(1 for s in lessons.values() if s == fw), f"{tree}{fw}"
+        assert {d["id"]: d.get("fw") for d in docs if d["type"] == "module"} == lessons, tree
+        assert all("fw" not in d for d in docs if d["type"] != "module"), tree
+        for fw in FIRMWARES:   # every firmware has lessons of its own, and switching one off leaves the rest
+            own = sum(1 for t in lessons.values() if t.split() == [fw])
+            assert 0 < own < len(lessons), f"{tree}{fw}"
+
+
+def test_settings_have_one_checkbox_per_firmware_and_no_select():
+    """The settings panel is the only place the firmwares are chosen (Alex 23 Dec): four checkboxes, ticked by default."""
+    for tree in TREES:
+        home = (ROOT / tree / "index.html").read_text(encoding="utf-8")
+        assert re.findall(r'<input type="checkbox" data-fw-toggle="([a-z0-9]+)" checked>', home) == list(FIRMWARES), tree
+        assert 'data-setting="firmwarePath"' not in home, tree
 
 
 def test_firmware_filter_adds_nothing_without_js():
-    """The build only marks: the status line is an empty hidden paragraph, no lesson is hidden, a prerequisite of a
-    firmware carries its section and a link to a shared lesson is the plain link it was."""
-    want = manifest_sections()
+    """The build only marks: the status line is an empty hidden paragraph, no lesson is hidden, a prerequisite that
+    belongs to firmwares carries them and a link to a shared lesson is the plain link it was."""
+    want = firmware_tags()
     for tree in TREES:
         home = (ROOT / tree / "index.html").read_text(encoding="utf-8")
         assert home.count('<p class="fw-status" data-fw-status hidden></p>') == 1, tree
@@ -144,8 +155,8 @@ def test_firmware_filter_adds_nothing_without_js():
             assert "data-fw-note" not in html and "data-fw-tag" not in html and "data-fw-status" not in html, p
             for para in re.findall(r'<p class="gc-muted">[^<]*((?:<a href="[a-z0-9-]+\.html"[^>]*>[^<]*</a>(?:, )?)+)</p>', html):
                 for target, attrs in re.findall(r'<a href="([a-z0-9-]+)\.html"([^>]*)>', para):
-                    sec = want.get(target, "")
-                    assert attrs == (f' data-prereq-section="{sec}"' if sec in FIRMWARES else ""), f"{p}: {target}"
+                    fw = " ".join(want.get(target, []))
+                    assert attrs == (f' data-prereq-fw="{fw}"' if fw else ""), f"{p}: {target}"
                     marked += bool(attrs)
         assert marked, f"{tree}: no prerequisite of a firmware marked"
     # the lesson arrows follow the chosen firmware: fw-filter.js (window.UAVFw) is there before app.js reads it

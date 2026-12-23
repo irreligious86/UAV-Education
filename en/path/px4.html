@@ -43,7 +43,7 @@
   <script src="../../assets/notes.js" defer></script>
   <script src="../../assets/nav.js" defer></script>
 </head>
-<body class="gc-root page-wide" data-base="../" data-root="../../">
+<body class="gc-root page-wide" data-base="../" data-root="../../" data-fw-page="px4">
   <header class="site-header">
     <div class="gc-container site-header__inner">
       <a class="site-brand" href="../index.html"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Education</span></a>
@@ -60,7 +60,8 @@
         <div class="site-settings__panel">
           <label class="site-settings__row site-settings__lang"><span class="gc-label gc-muted">Language</span><select data-lang-select><option value="en" lang="en" selected>EN · English</option><option value="uk" lang="uk">UK · Українська</option><option value="ru" lang="ru">RU · Русский</option></select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">Appearance</span><select data-setting="theme"><option value="dark">Nominal — green, default</option><option value="blue-horizon">High altitude — blue and cyan</option><option value="pcb">Circuit board — solder mask and copper</option><option value="amber-crt">Amber terminal</option><option value="neural">Neural core — violet</option><option value="cryo">Cryo mode — cold steel</option><option value="night-ops">Night sortie — red cockpit light</option><option value="daylight">Daylight — light blueprint</option><option value="contrast">High contrast</option><option value="soft-light">Soft — light</option><option value="soft-dark">Soft — dark</option></select></label>
-          <label class="site-settings__row"><span class="gc-label gc-muted">My firmware path</span><select data-setting="firmwarePath"><option value="">all firmwares</option><option value="betaflight">Betaflight</option><option value="inav">INAV</option><option value="ardupilot">ArduPilot</option><option value="px4">PX4</option></select></label>
+          <fieldset class="site-settings__fw"><legend class="gc-label gc-muted">My firmwares</legend><label class="acc-check"><input type="checkbox" data-fw-toggle="betaflight" checked> Betaflight</label><label class="acc-check"><input type="checkbox" data-fw-toggle="inav" checked> INAV</label><label class="acc-check"><input type="checkbox" data-fw-toggle="ardupilot" checked> ArduPilot</label><label class="acc-check"><input type="checkbox" data-fw-toggle="px4" checked> PX4</label>
+            <p class="gc-muted site-settings__note">Lessons of unticked firmwares are removed from the pages. Shared lessons always stay.</p></fieldset>
           <label class="acc-check"><input type="checkbox" data-lesson-tips checked> Show hint cards on links to lessons</label>
           <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> Open the course straight at the lesson where I stopped</label>
           <label class="acc-check user-only"><input type="checkbox" data-setting="notesPanel"> Open the notes panel on lesson pages</label>
@@ -137,15 +138,15 @@
             <a class="track-module__title" href="../m/est-attitude.html?path=px4">Attitude: Euler angles, quaternions, complementary filter</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="estimation">Navigation and state estimation</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="comp-intro" data-section="companion">
+          <li class="track-module" data-module-id="comp-intro" data-section="companion" data-fw="ardupilot">
             <span class="track-module__num">09</span>
             <a class="track-module__title" href="../m/comp-intro.html?path=px4">Companion: why, and where the boundary is</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~2 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~2 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="comp-mavlink" data-section="companion">
+          <li class="track-module" data-module-id="comp-mavlink" data-section="companion" data-fw="ardupilot px4">
             <span class="track-module__num">10</span>
             <a class="track-module__title" href="../m/comp-mavlink.html?path=px4">MAVLink and MAVSDK</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~3 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~3 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
           <li class="track-module" data-module-id="f-power" data-section="foundation">
             <span class="track-module__num">11</span>
@@ -209,62 +210,62 @@
         <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">STG-03</b> Stage 3</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">PX4</h2>
         <ol class="track__modules">
-          <li class="track-module" data-module-id="px4-intro" data-section="px4">
+          <li class="track-module" data-module-id="px4-intro" data-section="px4" data-fw="px4">
             <span class="track-module__num">21</span>
             <a class="track-module__title" href="../m/px4-intro.html?path=px4">Introduction to PX4</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag">~2 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-setup-scratch" data-section="px4">
+          <li class="track-module" data-module-id="px4-setup-scratch" data-section="px4" data-fw="px4">
             <span class="track-module__num">22</span>
             <a class="track-module__title" href="../m/px4-setup-scratch.html?path=px4">PX4 from scratch: Vehicle Setup in QGroundControl</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag">~7 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-safety-return" data-section="px4">
+          <li class="track-module" data-module-id="px4-safety-return" data-section="px4" data-fw="px4">
             <span class="track-module__num">23</span>
             <a class="track-module__title" href="../m/px4-safety-return.html?path=px4">PX4: arming, failsafe, Return and geofence — the full matrix</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag">~6 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-rc-tuning" data-section="px4">
+          <li class="track-module" data-module-id="px4-rc-tuning" data-section="px4" data-fw="px4">
             <span class="track-module__num">24</span>
             <a class="track-module__title" href="../m/px4-rc-tuning.html?path=px4">PX4: modes on switches, AUX channels and in-flight tuning (RC_MAP_PARAM)</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-logs" data-section="px4">
+          <li class="track-module" data-module-id="px4-logs" data-section="px4" data-fw="px4">
             <span class="track-module__num">25</span>
             <a class="track-module__title" href="../m/px4-logs.html?path=px4">PX4 logs: ULog, Flight Review and your own analysis with pyulog</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag">~3 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-outputs-servos" data-section="px4">
+          <li class="track-module" data-module-id="px4-outputs-servos" data-section="px4" data-fw="px4">
             <span class="track-module__num">26</span>
             <a class="track-module__title" href="../m/px4-outputs-servos.html?path=px4">PX4 outputs: functions, timers, servos, control surfaces, relays</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag">~5 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-architecture" data-section="px4">
+          <li class="track-module" data-module-id="px4-architecture" data-section="px4" data-fw="px4">
             <span class="track-module__num">27</span>
             <a class="track-module__title" href="../m/px4-architecture.html?path=px4">PX4 architecture: modules and uORB</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag">~3 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-console-params" data-section="px4">
+          <li class="track-module" data-module-id="px4-console-params" data-section="px4" data-fw="px4">
             <span class="track-module__num">28</span>
             <a class="track-module__title" href="../m/px4-console-params.html?path=px4">PX4 console and parameters: nsh/pxh, param, listener, status, backup</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-hardware-peripherals" data-section="px4">
+          <li class="track-module" data-module-id="px4-hardware-peripherals" data-section="px4" data-fw="px4">
             <span class="track-module__num">29</span>
             <a class="track-module__title" href="../m/px4-hardware-peripherals.html?path=px4">PX4 peripherals: GPS/compass, rangefinder, airspeed, telemetry, DroneCAN, OSD, LED and buzzer</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag">~6 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-camera-gimbal" data-section="px4">
+          <li class="track-module" data-module-id="px4-camera-gimbal" data-section="px4" data-fw="px4">
             <span class="track-module__num">30</span>
             <a class="track-module__title" href="../m/px4-camera-gimbal.html?path=px4">PX4: gimbal, camera trigger and geotags</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag">~5 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-setup-vtol" data-section="px4">
+          <li class="track-module" data-module-id="px4-setup-vtol" data-section="px4" data-fw="px4">
             <span class="track-module__num">31</span>
             <a class="track-module__title" href="../m/px4-setup-vtol.html?path=px4">PX4 from scratch: plane and VTOL</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag">~6 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-control" data-section="px4">
+          <li class="track-module" data-module-id="px4-control" data-section="px4" data-fw="px4">
             <span class="track-module__num">32</span>
             <a class="track-module__title" href="../m/px4-control.html?path=px4">PX4 control loops and tuning</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag">~3 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -274,20 +275,20 @@
             <a class="track-module__title" href="../m/ctl-allocation.html?path=px4">Mixer and control allocation: the matrix, saturation, PX4 Control Allocation, tilted motors</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="design">Designer</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-ros2" data-section="px4">
+          <li class="track-module" data-module-id="px4-ros2" data-section="px4" data-fw="px4">
             <span class="track-module__num">34</span>
             <a class="track-module__title" href="../m/px4-ros2.html?path=px4">PX4 and ROS 2: uXRCE-DDS and offboard</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L4 — Expert">L4</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-companion-jetson" data-section="px4">
+          <li class="track-module" data-module-id="px4-companion-jetson" data-section="px4" data-fw="px4">
             <span class="track-module__num">35</span>
             <a class="track-module__title" href="../m/px4-companion-jetson.html?path=px4">PX4 + Jetson Orin: companion over UART, MAVLink and uXRCE-DDS</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L4 — Expert">L4</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="eng-ci-configs" data-section="companion">
+          <li class="track-module" data-module-id="eng-ci-configs" data-section="companion" data-fw="betaflight ardupilot">
             <span class="track-module__num">36</span>
             <a class="track-module__title" href="../m/eng-ci-configs.html?path=px4">CI and versioning of configs and code</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~3 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">Betaflight</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~3 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
         </ol>
       </section>
@@ -295,30 +296,30 @@
         <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">STG-04</b> Stage 4</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">MAVLink</h2>
         <ol class="track__modules">
-          <li class="track-module" data-module-id="mav-protocol" data-section="companion">
+          <li class="track-module" data-module-id="mav-protocol" data-section="companion" data-fw="ardupilot px4">
             <span class="track-module__num">37</span>
             <a class="track-module__title" href="../m/mav-protocol.html?path=px4">MAVLink internals: frame, CRC, dialects, signing</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="mav-services" data-section="companion">
+          <li class="track-module" data-module-id="mav-services" data-section="companion" data-fw="ardupilot px4">
             <span class="track-module__num">38</span>
             <a class="track-module__title" href="../m/mav-services.html?path=px4">MAVLink microservices: commands, parameters, missions, streams</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~5 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~5 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="mav-routing" data-section="companion">
+          <li class="track-module" data-module-id="mav-routing" data-section="companion" data-fw="ardupilot px4">
             <span class="track-module__num">39</span>
             <a class="track-module__title" href="../m/mav-routing.html?path=px4">MAVLink routing and transport: radio, 4G, multiple GCSs</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="mav-component" data-section="companion">
+          <li class="track-module" data-module-id="mav-component" data-section="companion" data-fw="ardupilot px4">
             <span class="track-module__num">40</span>
             <a class="track-module__title" href="../m/mav-component.html?path=px4">Your own MAVLink component: sensor, parameters, messages</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~5 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~5 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="mav-sdk" data-section="companion">
+          <li class="track-module" data-module-id="mav-sdk" data-section="companion" data-fw="ardupilot px4">
             <span class="track-module__num">41</span>
             <a class="track-module__title" href="../m/mav-sdk.html?path=px4">Libraries on top of MAVLink: pymavlink, MAVSDK, MAVROS: what to use and when</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
         </ol>
       </section>
@@ -326,30 +327,30 @@
         <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">STG-05</b> Stage 5</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">ROS 2</h2>
         <ol class="track__modules">
-          <li class="track-module" data-module-id="ros2-basics" data-section="ros2">
+          <li class="track-module" data-module-id="ros2-basics" data-section="ros2" data-fw="ardupilot px4">
             <span class="track-module__num">42</span>
             <a class="track-module__title" href="../m/ros2-basics.html?path=px4">ROS 2 onboard: nodes, topics, QoS, tf2, bag</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ros2">ROS 2</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~5 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ros2">ROS 2</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~5 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ros2-px4" data-section="ros2">
+          <li class="track-module" data-module-id="ros2-px4" data-section="ros2" data-fw="px4">
             <span class="track-module__num">43</span>
             <a class="track-module__title" href="../m/ros2-px4.html?path=px4">ROS 2 + PX4: uXRCE-DDS, an offboard node as a state machine</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ros2">ROS 2</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag">~6 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ros2">ROS 2</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag">~6 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ros2-ardupilot" data-section="ros2">
+          <li class="track-module" data-module-id="ros2-ardupilot" data-section="ros2" data-fw="ardupilot">
             <span class="track-module__num">44</span>
             <a class="track-module__title" href="../m/ros2-ardupilot.html?path=px4">ROS 2 + ArduPilot: AP_DDS and MAVROS, one node, two routes</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ros2">ROS 2</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~5 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ros2">ROS 2</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~5 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ros2-app-arch" data-section="ros2">
+          <li class="track-module" data-module-id="ros2-app-arch" data-section="ros2" data-fw="ardupilot px4">
             <span class="track-module__num">45</span>
             <a class="track-module__title" href="../m/ros2-app-arch.html?path=px4">Architecture of an onboard ROS 2 application: nodes, lifecycle, watchdog</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ros2">ROS 2</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag">~5 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ros2">ROS 2</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag">~5 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ros2-nav" data-section="ros2">
+          <li class="track-module" data-module-id="ros2-nav" data-section="ros2" data-fw="ardupilot px4">
             <span class="track-module__num">46</span>
             <a class="track-module__title" href="../m/ros2-nav.html?path=px4">Navigation and obstacle avoidance: maps, planners, setpoints</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ros2">ROS 2</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag">~5 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ros2">ROS 2</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag">~5 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
         </ol>
       </section>
@@ -367,10 +368,10 @@
             <a class="track-module__title" href="../m/per-geometry.html?path=px4">Camera geometry: from a pixel to a point on the ground</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="nav-vtrn" data-section="companion">
+          <li class="track-module" data-module-id="nav-vtrn" data-section="companion" data-fw="ardupilot px4">
             <span class="track-module__num">49</span>
             <a class="track-module__title" href="../m/nav-vtrn.html?path=px4">Navigating by terrain with a camera: frame vs map, visual odometry and return without GNSS</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~6 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~6 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
           <li class="track-module" data-module-id="per-cv" data-section="companion">
             <span class="track-module__num">50</span>
@@ -387,25 +388,25 @@
             <a class="track-module__title" href="../m/per-edge-ml.html?path=px4">Onboard ML: budget, quantization, evaluation, maintenance</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L4 — Expert">L4</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="per-landing" data-section="companion">
+          <li class="track-module" data-module-id="per-landing" data-section="companion" data-fw="ardupilot px4">
             <span class="track-module__num">53</span>
             <a class="track-module__title" href="../m/per-landing.html?path=px4">Precision landing on a marker: ArUco, LANDING_TARGET, PLND</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L4 — Expert">L4</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~5 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L4 — Expert">L4</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~5 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="per-depth-avoid" data-section="companion">
+          <li class="track-module" data-module-id="per-depth-avoid" data-section="companion" data-fw="ardupilot px4">
             <span class="track-module__num">54</span>
             <a class="track-module__title" href="../m/per-depth-avoid.html?path=px4">Depth and obstacle avoidance: sensors, OBSTACLE_DISTANCE, algorithms</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L4 — Expert">L4</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~5 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L4 — Expert">L4</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~5 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="per-tracking" data-section="companion">
+          <li class="track-module" data-module-id="per-tracking" data-section="companion" data-fw="ardupilot px4">
             <span class="track-module__num">55</span>
             <a class="track-module__title" href="../m/per-tracking.html?path=px4">Tracking and target-based control</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L4 — Expert">L4</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L4 — Expert">L4</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="per-vision-pipeline" data-section="companion">
+          <li class="track-module" data-module-id="per-vision-pipeline" data-section="companion" data-fw="ardupilot px4">
             <span class="track-module__num">56</span>
             <a class="track-module__title" href="../m/per-vision-pipeline.html?path=px4">Onboard computer vision end to end: calibration → detection → tracking → geolocation → command</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~8 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~8 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
         </ol>
       </section>

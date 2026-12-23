@@ -405,7 +405,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   // settings controls (account page, ready-only filter anywhere): mark dirty, push; a guest's change makes them a guest's
   document.addEventListener("change", function (e) {
     var t = e.target;
-    if (!t || !t.matches || !t.matches("[data-setting], [data-ready-only], [data-lesson-tips]")) return;
+    if (!t || !t.matches || !t.matches("[data-setting], [data-ready-only], [data-lesson-tips], [data-fw-toggle]")) return;
     setMeta("settings", { dirty: true, at: Date.now() });
     put(SETTINGS_OWNER, me() || "");
     // the page has already changed (theme, filter); the account is told at once, not after the 1.5 s batch

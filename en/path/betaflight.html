@@ -43,7 +43,7 @@
   <script src="../../assets/notes.js" defer></script>
   <script src="../../assets/nav.js" defer></script>
 </head>
-<body class="gc-root page-wide" data-base="../" data-root="../../">
+<body class="gc-root page-wide" data-base="../" data-root="../../" data-fw-page="betaflight">
   <header class="site-header">
     <div class="gc-container site-header__inner">
       <a class="site-brand" href="../index.html"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Education</span></a>
@@ -60,7 +60,8 @@
         <div class="site-settings__panel">
           <label class="site-settings__row site-settings__lang"><span class="gc-label gc-muted">Language</span><select data-lang-select><option value="en" lang="en" selected>EN · English</option><option value="uk" lang="uk">UK · Українська</option><option value="ru" lang="ru">RU · Русский</option></select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">Appearance</span><select data-setting="theme"><option value="dark">Nominal — green, default</option><option value="blue-horizon">High altitude — blue and cyan</option><option value="pcb">Circuit board — solder mask and copper</option><option value="amber-crt">Amber terminal</option><option value="neural">Neural core — violet</option><option value="cryo">Cryo mode — cold steel</option><option value="night-ops">Night sortie — red cockpit light</option><option value="daylight">Daylight — light blueprint</option><option value="contrast">High contrast</option><option value="soft-light">Soft — light</option><option value="soft-dark">Soft — dark</option></select></label>
-          <label class="site-settings__row"><span class="gc-label gc-muted">My firmware path</span><select data-setting="firmwarePath"><option value="">all firmwares</option><option value="betaflight">Betaflight</option><option value="inav">INAV</option><option value="ardupilot">ArduPilot</option><option value="px4">PX4</option></select></label>
+          <fieldset class="site-settings__fw"><legend class="gc-label gc-muted">My firmwares</legend><label class="acc-check"><input type="checkbox" data-fw-toggle="betaflight" checked> Betaflight</label><label class="acc-check"><input type="checkbox" data-fw-toggle="inav" checked> INAV</label><label class="acc-check"><input type="checkbox" data-fw-toggle="ardupilot" checked> ArduPilot</label><label class="acc-check"><input type="checkbox" data-fw-toggle="px4" checked> PX4</label>
+            <p class="gc-muted site-settings__note">Lessons of unticked firmwares are removed from the pages. Shared lessons always stay.</p></fieldset>
           <label class="acc-check"><input type="checkbox" data-lesson-tips checked> Show hint cards on links to lessons</label>
           <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> Open the course straight at the lesson where I stopped</label>
           <label class="acc-check user-only"><input type="checkbox" data-setting="notesPanel"> Open the notes panel on lesson pages</label>
@@ -158,10 +159,10 @@
             <a class="track-module__title" href="../m/f-starter-kit.html?path=betaflight">The first kit: radio, goggles, aircraft and budget</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="foundation">Foundations</span><span class="gc-tag" title="L1 — Operator">L1</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="f-micro-whoop" data-section="foundation">
+          <li class="track-module" data-module-id="f-micro-whoop" data-section="foundation" data-fw="betaflight">
             <span class="track-module__num">13</span>
             <a class="track-module__title" href="../m/f-micro-whoop.html?path=betaflight">Whoops and micros: 1S/2S, AIO, SPI receivers and connectors</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="foundation">Foundations</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="foundation">Foundations</span><span class="gc-tag fw-chip">Betaflight</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
           <li class="track-module" data-module-id="tools-overview" data-section="tools">
             <span class="track-module__num">14</span>
@@ -184,12 +185,12 @@
             <a class="track-module__title" href="../m/ops-pilot-training.html?path=betaflight">How to learn to fly: simulator, acro and the first hundred batteries</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="foundation">Foundations</span><span class="gc-tag" title="L1 — Operator">L1</span><span class="gc-tag">~5 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-intro" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-intro" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">17</span>
             <a class="track-module__title" href="../m/bf-intro.html?path=betaflight">Introduction to Betaflight</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L1 — Operator">L1</span><span class="gc-tag">~2 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-ports" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-ports" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">18</span>
             <a class="track-module__title" href="../m/bf-ports.html?path=betaflight">Ports and receiver</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L1 — Operator">L1</span><span class="gc-tag">~2 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -199,12 +200,12 @@
             <a class="track-module__title" href="../m/link-protocols.html?path=betaflight">SBUS, CRSF and UART inversion</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="link">Radio link</span><span class="gc-tag" title="L1 — Operator">L1</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~1.5 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-modes-osd" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-modes-osd" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">20</span>
             <a class="track-module__title" href="../m/bf-modes-osd.html?path=betaflight">Modes and OSD</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L1 — Operator">L1</span><span class="gc-tag">~2 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-failsafe" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-failsafe" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">21</span>
             <a class="track-module__title" href="../m/bf-failsafe.html?path=betaflight">Failsafe: stages and switch test</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L1 — Operator">L1</span><span class="gc-tag">~2 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -234,7 +235,7 @@
             <a class="track-module__title" href="../m/link-digital-video.html?path=betaflight">Digital FPV video: DJI, Walksnail, HDZero, OpenIPC</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="link">Radio link</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag" data-state="caution" title="Not needed for the track's goal: take it if the topic is yours (digital video, your own widgets, telemetry, filming)">optional</span><span class="gc-tag">~2 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-hd-osd-video" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-hd-osd-video" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">27</span>
             <a class="track-module__title" href="../m/bf-hd-osd-video.html?path=betaflight">Digital video on Betaflight: DJI, Walksnail, HDZero — wiring, OSD and setup</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag" data-state="caution" title="Not needed for the track's goal: take it if the topic is yours (digital video, your own widgets, telemetry, filming)">optional</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -265,12 +266,12 @@
         <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">STG-03</b> Stage 3</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">Setup from scratch</h2>
         <ol class="track__modules">
-          <li class="track-module" data-module-id="bf-setup-scratch" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-setup-scratch" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">32</span>
             <a class="track-module__title" href="../m/bf-setup-scratch.html?path=betaflight">Betaflight from scratch: from a blank board to the first hover</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag">~7 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-arming-safety" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-arming-safety" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">33</span>
             <a class="track-module__title" href="../m/bf-arming-safety.html?path=betaflight">Why it won&#x27;t arm and how not to fly away: arming flags, runaway takeoff, yaw spin recovery</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -348,7 +349,7 @@
         <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">STG-06</b> Stage 6</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">Data-driven tuning</h2>
         <ol class="track__modules">
-          <li class="track-module" data-module-id="bf-pid-reg-in-bf" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-pid-reg-in-bf" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">45</span>
             <a class="track-module__title" href="../m/bf-pid-reg-in-bf.html?path=betaflight">PID controller in Betaflight</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L1 — Operator">L1</span><span class="gc-tag">~2 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -363,17 +364,17 @@
             <a class="track-module__title" href="../m/ctl-signals.html?path=betaflight">Signals and spectra: what the gyro sees</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="tools">Tools</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~3 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-blackbox" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-blackbox" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">48</span>
             <a class="track-module__title" href="../m/bf-blackbox.html?path=betaflight">Blackbox</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag">~3 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-filters" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-filters" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">49</span>
             <a class="track-module__title" href="../m/bf-filters.html?path=betaflight">Filters</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag">~3 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-rpm-filter" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-rpm-filter" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">50</span>
             <a class="track-module__title" href="../m/bf-rpm-filter.html?path=betaflight">RPM filter: the case of the &quot;whistling&quot; 10&quot;</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag">~2 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -383,22 +384,22 @@
             <a class="track-module__title" href="../m/ctl-theory.html?path=betaflight">Control theory: stability, margins, cascades</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="tools">Tools</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-pid" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-pid" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">52</span>
             <a class="track-module__title" href="../m/bf-pid.html?path=betaflight">Data-driven PID tuning</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-rates-rc" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-rates-rc" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">53</span>
             <a class="track-module__title" href="../m/bf-rates-rc.html?path=betaflight">Rates, RC smoothing and feedforward: from the stick to the setpoint</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag">~3 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-adjustments" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-adjustments" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">54</span>
             <a class="track-module__title" href="../m/bf-adjustments.html?path=betaflight">In-flight adjustments: the Adjustments tab, `adjrange` and the VTX on a switch</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag">~3 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-features-tour" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-features-tour" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">55</span>
             <a class="track-module__title" href="../m/bf-features-tour.html?path=betaflight">The other Betaflight modes and features: turtle, launch control, 3D, acro trainer, Angle/Horizon, dynamic idle, camera control</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -409,27 +410,27 @@
         <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">STG-07</b> Stage 7</span> <a class="track__up" href="#stages">↑ to the chart</a></p>
         <h2 class="gc-title">Advanced</h2>
         <ol class="track__modules">
-          <li class="track-module" data-module-id="bf-cli" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-cli" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">56</span>
             <a class="track-module__title" href="../m/bf-cli.html?path=betaflight">CLI and remap</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag">~2 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-cli-automation" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-cli-automation" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">57</span>
             <a class="track-module__title" href="../m/bf-cli-automation.html?path=betaflight">CLI automation over serial</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag">~3 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-gps-setup" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-gps-setup" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">58</span>
             <a class="track-module__title" href="../m/bf-gps-setup.html?path=betaflight">GPS in Betaflight: M8/M10 modules, configuration, accuracy and the home point</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-servos-pwm" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-servos-pwm" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">59</span>
             <a class="track-module__title" href="../m/bf-servos-pwm.html?path=betaflight">Servos, PWM and timers: `resource SERVO`, `servo`, `smix`, SERVO_TILT and channel forwarding</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag">~3 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-led-buzzer" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-led-buzzer" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">60</span>
             <a class="track-module__title" href="../m/bf-led-buzzer.html?path=betaflight">LEDs, the beeper and beacons: LED_STRIP, `led` / `color` / `mode_color`, beeper, DShot beacon</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Integrator">L2</span><span class="gc-tag">~3 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -439,15 +440,15 @@
             <a class="track-module__title" href="../m/emb-basics.html?path=betaflight">Embedded: interrupts, timers, DMA, RTOS</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L3 — Specialist">L3</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-custom" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-custom" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">62</span>
             <a class="track-module__title" href="../m/bf-custom.html?path=betaflight">Your own firmware builds</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L4 — Expert">L4</span><span class="gc-tag">~3 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="fw-reading" data-section="companion">
+          <li class="track-module" data-module-id="fw-reading" data-section="companion" data-fw="betaflight ardupilot">
             <span class="track-module__num">63</span>
             <a class="track-module__title" href="../m/fw-reading.html?path=betaflight">How to read firmware source code: Betaflight and ArduPilot</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L4 — Expert">L4</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">Betaflight</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag" title="L4 — Expert">L4</span><span class="gc-tag" title="Shared module: counts in every path that includes it">shared</span><span class="gc-tag">~4 h</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
         </ol>
       </section>
