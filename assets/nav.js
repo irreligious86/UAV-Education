@@ -43,6 +43,9 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
         '<li role="option" id="quick-' + i + '" aria-selected="' + (i === sel) + '"><a href="' + base + it[0] + '" tabindex="-1">' +
         '<span class="quick__where">' + esc(it[2]) + '</span><span>' + esc(it[1]) + "</span></a></li>";
     }).join("");
+    // a first-time reader sees what the box is for: an empty field shows the paths, typing filters the lessons
+    if (!q) html = '<li class="quick__intro" role="presentation">' + T("Начни вводить название урока или тему — например, PID, GPS, failsafe. Пока поле пустое, ниже — пути по прошивкам.") + "</li>" + html;
+    else if (items && !hits.length) html = '<li class="quick__intro" role="presentation">' + T("Урока с таким названием нет — поищи по всему тексту курса:") + "</li>";
     if (q) html += '<li class="quick__all"><a href="' + base + "pages/search.html?q=" + encodeURIComponent(q) + '">' + T("Искать по всему тексту курса") + " →</a></li>";
     list.innerHTML = html;
     input.setAttribute("aria-activedescendant", hits.length ? "quick-" + sel : "");
@@ -52,7 +55,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     dlg = document.createElement("dialog");
     dlg.className = "quick";
     dlg.setAttribute("aria-label", T("Быстрый переход"));
-    dlg.innerHTML = '<input class="quick__input" type="search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="quick-list" placeholder="' + T("Название урока или пути") + '">' +
+    dlg.innerHTML = '<input class="quick__input" type="search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="quick-list" placeholder="' + T("Например: PID, failsafe, GPS") + '">' +
       '<ul class="quick__list" id="quick-list" role="listbox"></ul>' +
       '<p class="quick__hint gc-muted"><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd> · <kbd>Esc</kbd></p>';
     document.body.appendChild(dlg);

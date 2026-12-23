@@ -690,7 +690,7 @@ def render_home(model: dict) -> str:
       <div class="gc-progress" role="progressbar" aria-label="{_("Твой прогресс по курсу")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(all_published))}" style="--gc-value: 0%"></div>
       <p class="gc-muted home-hero__note progress-ui">{_("Прогресс хранится в аккаунте")} · <a href="pages/progress.html">{_("подробная ведомость")}</a></p>
       <p class="gc-muted home-hero__note guest-only"><a href="pages/account.html">{_("Войди в кабинет")}</a>{_(", чтобы видеть свой прогресс, закладки и конспекты на любом устройстве.")}</p>
-      <button type="button" class="quick-open quick-open--wide" data-quick-open hidden><span aria-hidden="true">⌕</span> {_("Быстрый переход к уроку")}</button>
+      <button type="button" class="quick-open quick-open--wide" data-quick-open hidden><span aria-hidden="true">⌕</span> {_("Найти урок по названию или теме")}<kbd>/</kbd></button>
     </section>
 
     <section class="choose" aria-labelledby="choose-title">

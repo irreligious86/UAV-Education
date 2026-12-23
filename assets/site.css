@@ -389,6 +389,9 @@ body.ready-only .track-module--planned, body.ready-only .gc-card[data-state="pen
 .fw-note { padding: var(--gc-space-2) var(--gc-space-3); background: var(--gc-surface-100); border: 1px dashed var(--gc-line); border-radius: var(--gc-radius-md); }
 .fw-link { padding: 0; border: 0; background: none; font: inherit; color: var(--gc-signal-cyan); text-decoration: underline; cursor: pointer; }
 .fw-tag { margin-left: var(--gc-space-1); }
+.quick__list .quick__intro { padding: var(--gc-space-3) var(--gc-space-4); font-size: 13px; line-height: 1.45; color: var(--gc-ink-muted); border-bottom: 1px solid var(--gc-line); }
+.quick-open--wide kbd { margin-left: auto; }
+@media (max-width: 560px) { .quick-open--wide kbd { display: none; } }   /* no "/" key to press on a phone */
 .quick__list .quick__fw { padding: var(--gc-space-1) var(--gc-space-4); border-top: 1px dashed var(--gc-line); font-size: 12px; color: var(--gc-ink-muted); }
 
 /* capstone rubric */
@@ -581,6 +584,9 @@ body[data-section] .module-body blockquote { border-left-color: var(--sec); }
 /* ---------- reading history: continue card and recent lessons ---------- */
 .resume-card { display: grid; gap: 2px; text-decoration: none; border-left: 3px solid var(--gc-accent-hud); }
 .resume-card strong { font-size: 17px; }
+/* the card opens the page: no extra top margin, and the hero follows it closely (Alex 23 Dec: too much empty space) */
+.site-main > .resume-card { margin-top: 0; }
+.site-main > .resume-card + .home-hero { margin-top: var(--gc-space-4); }
 .history-list { margin: 0 0 var(--gc-space-3); padding-left: 1.4em; display: grid; gap: 4px; }
 
 /* ---------- section hues, stronger ---------- */
@@ -1439,6 +1445,10 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
 :root[data-theme|="soft"] :is(.gc-card, .gc-panel, .gc-callout, .uav-quiz, .uav-tasks__task, .diagram, .widget, .lesson-hero, .acc-subnav) {
   border-radius: var(--gc-radius-lg); background: var(--gc-surface-100); box-shadow: var(--soft-shadow); }   /* borders stay: they carry state (caution, solved, section) */
 :root[data-theme|="soft"] :is(.gc-tag, .lesson-bar__btn, .uav-quiz__opt, .acc-subnav a, .site-header .gc-nav a) { border-radius: 999px; }
+/* a pill only fits one line: a tag that wraps (the "verified with" line) gets soft corners instead of round ends,
+   and a header tab gets room on the sides, or the pill closes into a circle around the word (Alex 23 Dec) */
+:root[data-theme|="soft"] .gc-tag { border-radius: 12px; padding-inline: 10px; }
+:root[data-theme|="soft"] .site-header .gc-nav a { padding: 6px 16px; align-self: center; }
 :root[data-theme|="soft"] .gc-progress { border-radius: 999px; overflow: hidden; }
 :root[data-theme|="soft"] button.gc-tag { padding: 6px 14px; background: var(--gc-surface-200); border-color: transparent; color: var(--gc-ink); }
 :root[data-theme|="soft"] :is(select, input[type="text"], input[type="email"], input[type="password"], input[type="search"], textarea) { border-radius: var(--gc-radius-md); }
@@ -1447,7 +1457,9 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
 :root[data-theme|="soft"] :is(.page-wide .gc-display, .site-brand, .site-header .gc-nav a, .path-card > strong, .acc-subnav__title) {
   font-family: var(--gc-font-sans); text-transform: none; letter-spacing: normal; }
 :root[data-theme|="soft"] .gc-display { font-weight: 700; font-size: clamp(30px, 8vw, 52px); line-height: 1.08; letter-spacing: -.01em; }
-:root[data-theme|="soft"] body:not(.page-lesson) .site-main > :first-child, :root[data-theme|="soft"] .home-hero { margin-top: clamp(16px, 7vh, 64px); }   /* a lesson starts under its bar */
+:root[data-theme|="soft"] body:not(.page-lesson) .site-main > :first-child { margin-top: clamp(8px, 2vh, 24px); }   /* a lesson starts under its bar */
+/* the hero follows the crumbs or the resume card closely: 7vh of "air" above both left a hole (Alex 23 Dec) */
+:root[data-theme|="soft"] body .site-main > * + .home-hero { margin-top: var(--gc-space-4); }
 :root[data-theme|="soft"] .module-title { font-size: clamp(28px, 6.5vw, 42px); line-height: 1.12; font-weight: 700; }
 
 /* the console's decorations stay with the console */
@@ -1456,11 +1468,17 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
 :root[data-theme|="soft"] .home-hero .gc-display::before, :root[data-theme|="soft"] .lesson-bar__crumbs::before,
 :root[data-theme|="soft"] .site-footer p::before, :root[data-theme|="soft"] .site-header .gc-nav a::before { content: none; }
 :root[data-theme|="soft"] .sheet-code { display: none; }
+:root[data-theme|="soft"] .home-hero > .sheet-code + * { margin-top: 0; }   /* the hidden code line left its gap above the title */
+:root[data-theme|="soft"] .site-settings__panel { padding: var(--gc-space-4) var(--gc-space-4) var(--gc-space-4) 20px; }
 :root[data-theme|="soft"] .home-hero { border: 0; background: transparent; box-shadow: none; padding-left: 0; padding-right: 0; }
 
 /* bars: translucent glass over the page */
 :root[data-theme|="soft"] :is(.site-header, .lesson-bar) { background: var(--soft-glass); -webkit-backdrop-filter: saturate(1.4) blur(16px); backdrop-filter: saturate(1.4) blur(16px); border-color: transparent; }
 :root[data-theme|="soft"] .lesson-toc { border-radius: var(--gc-radius-lg); box-shadow: var(--soft-shadow); border: 0; }
+/* desktop rail: the console rail has no padding, but the soft card's rounded corner then clipped the title (Alex 23 Dec) */
+@media (min-width: 1240px) {
+  :root[data-theme|="soft"] .lesson-toc, :root[data-theme|="soft"] .lesson-toc.is-open { padding: var(--gc-space-3) var(--gc-space-3) var(--gc-space-3) var(--gc-space-4); }
+}
 
 /* phone: the lesson controls sit at the bottom, where the thumb is */
 @media (max-width: 640px) {
