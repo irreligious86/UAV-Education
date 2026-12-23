@@ -30,7 +30,7 @@ related:
 next:
   - per-landing
 source: i18n/en/content/estimation/nav-rtk.md
-source_hash: 8b3ff92f7f24
+source_hash: 7d7d52a2922c
 ---
 
 ## summary
@@ -73,7 +73,15 @@ source_hash: 8b3ff92f7f24
 Дальше поправки едут в аппарат по телеметрии: **Mission Planner → Setup → Optional Hardware → RTK/GPS Inject** режет поток на пакеты `GPS_RTCM_DATA` (id 233; `flags`: бит 0 — фрагментирован, биты 1–2 — номер фрагмента, биты 3–7 — sequence id; `data[180]`). Старый `GPS_INJECT_DATA` (id 123, 110 байт) в MAVLink помечен superseded с 2022-05, ArduPilot его ещё принимает. На борту `AP_GPS::handle_gps_rtcm_fragment()` собирает фрагменты и пишет байты в UART приёмника, выбранного `GPS_INJECT_TO` (0 — первый, 1 — второй, 127 — все). `GPA.RTCMFU/RTCMFD` в логе — фрагменты использованные/выброшенные. При двух источниках RTCM драйвер начинает полный разбор сообщений; бит 6 `GPS_DRV_OPTIONS` включает его принудительно, бит 7 — запрещает. Альтернатива без GCS: радиомодем базы прямо в UART2 ровера.
 
 ### Состояния fix и возраст поправок
-`GPS_RAW_INT.fix_type` и `GPS.Status` в логе — одна шкала `AP_GPS::GPS_Status`: 0 нет GPS, 1 нет fix, 2 — 2D, 3 — 3D, 4 — DGPS, **5 — RTK float**, **6 — RTK fixed**. Float — неоднозначности ещё вещественные, точность порядка 10–50 см и «плывёт» (практический ориентир, в data sheet u-blox такой цифры нет); fixed — целочисленные, 1–3 см. У u-blox статус берётся из `carrSoln` в UBX-NAV-PVT. Важно: драйвер u-blox в ArduPilot не заполняет `rtk_age_ms` (проверено по исходнику 4.6.3 и 4.7.3), поэтому `GPS2_RAW.dgps_age` для F9P всегда 0 (в `GPS_RAW_INT` такого поля нет вовсе) — возраст поправок смотри в Mission Planner (окно RTK) или по `RTCMFU`; `dgps_age` честно заполняют только драйверы ERB, NOVA и SBF. EKF3 не различает float и fixed: шум измерения позиции он берёт как `max(GPA.HAcc, EK3_POSNE_M_NSE)²`, а `EK3_POSNE_M_NSE` у Copter по умолчанию 0.5 м (`AP_NavEKF3_PosVelFusion.cpp`, `R_OBS[3]`). Сантиметры RTK попадают в фильтр, только если снизить этот параметр (0.1–0.2 м для посадки); то же для скорости — `EK3_VELNE_M_NSE` 0.3 м/с у Copter (0.5 у Plane и Rover).
+`GPS_RAW_INT.fix_type` и `GPS.Status` в логе — одна шкала `AP_GPS::GPS_Status`:
+- 0 нет GPS
+- 1 нет fix
+- 2 — 2D
+- 3 — 3D
+- 4 — DGPS
+- **5 — RTK float**
+- **6 — RTK fixed**
+Float — неоднозначности ещё вещественные, точность порядка 10–50 см и «плывёт» (практический ориентир, в data sheet u-blox такой цифры нет); fixed — целочисленные, 1–3 см. У u-blox статус берётся из `carrSoln` в UBX-NAV-PVT. Важно: драйвер u-blox в ArduPilot не заполняет `rtk_age_ms` (проверено по исходнику 4.6.3 и 4.7.3), поэтому `GPS2_RAW.dgps_age` для F9P всегда 0 (в `GPS_RAW_INT` такого поля нет вовсе) — возраст поправок смотри в Mission Planner (окно RTK) или по `RTCMFU`; `dgps_age` честно заполняют только драйверы ERB, NOVA и SBF. EKF3 не различает float и fixed: шум измерения позиции он берёт как `max(GPA.HAcc, EK3_POSNE_M_NSE)²`, а `EK3_POSNE_M_NSE` у Copter по умолчанию 0.5 м (`AP_NavEKF3_PosVelFusion.cpp`, `R_OBS[3]`). Сантиметры RTK попадают в фильтр, только если снизить этот параметр (0.1–0.2 м для посадки); то же для скорости — `EK3_VELNE_M_NSE` 0.3 м/с у Copter (0.5 у Plane и Rover).
 
 ### Бюджет ошибок: от ошибок дальности к ошибке позиции
 Бюджет говорит на языке `eng-method-101`, раздел 6: каждый источник задан стандартной неопределённостью u (одно стандартное отклонение), независимые источники складываются как u_c = √(Σu_i²), коррелированные складываются линейно, и каждая строка ранжируется по доле дисперсии u_i²/u_c². Таблица нужна для того же, что и там: она показывает, какой эксперимент или какая покупка сдвигает итог, а какие нет. Ниже два бюджета, автономный GNSS и RTK fixed; арифметика в скрипте после таблицы.
@@ -186,7 +194,17 @@ ArduPilot 4.7 (имена с индексом приёмника — с 4.6; д�
 Главный путь — SITL ArduCopter 4.6.3 (`arducopter -S --model + --defaults copter.parm,copter-gps-for-yaw.parm`). Симулятор u-blox всегда отдаёт `carrSoln = fixed` (`SIM_GPS_UBLOX.cpp`, `pvt.flags = 0b10000011`), поэтому `fix_type = 6` появляется без базы — конвенция SITL, не достижение. Зато moving baseline честный: при `SIM_GPS2_HDG = 1` второй приёмник считает RELPOSNED из `SIM_GPS_POS_Y`/`SIM_GPS2_POS_Y` и истинного курса модели. SIM-параметры первого приёмника в 4.6.3 без индекса (`SIM_GPS_ACC`), второго — с индексом (`SIM_GPS2_ACC`). В 4.7.3 (как и в 4.7.2) индекс есть у обоих (`SIM_GPS1_POS_Y`, `SIM_GPS1_ACC`, `SIM_GPS1_HDG`), `SIM_GPS2_DISABLE 0` стал `SIM_GPS2_ENABLE 1`, а в эталонный файл добавлен `SIM_GPS1_HDG 4` — первый приёмник объявлен базой moving baseline.
 
 ### Шаг 1. Параметры стенда
-`Tools/autotest/default_params/copter-gps-for-yaw.parm` — эталон: `EK3_SRC1_YAW 2`, `GPS_AUTO_CONFIG 0`, `GPS1_TYPE 17`, `GPS2_TYPE 18`, `GPS1_POS_Y -0.2`, `GPS2_POS_Y 0.2`, те же `SIM_GPS_POS_Y`/`SIM_GPS2_POS_Y`, `SIM_GPS2_DISABLE 0`, `SIM_GPS2_HDG 1` (файл из 4.6.3; в 4.7.3 в нём `SIM_GPS1_POS_Y`, `SIM_GPS2_POS_Y`, `SIM_GPS2_ENABLE 1`, `SIM_GPS2_HDG 1`, `SIM_GPS1_HDG 4`). Линия 0.4 м поперёк рамы: база слева, ровер справа. Читаем параметры через pymavlink (скрипты `examples/sitl-nav-labs/rtk_mb_lab.py` и `rtk_mb_lab2.py`, запуск — в README папки; фрагмент вывода):
+`Tools/autotest/default_params/copter-gps-for-yaw.parm` — эталон:
+- `EK3_SRC1_YAW 2`
+- `GPS_AUTO_CONFIG 0`
+- `GPS1_TYPE 17`
+- `GPS2_TYPE 18`
+- `GPS1_POS_Y -0.2`
+- `GPS2_POS_Y 0.2`
+- те же `SIM_GPS_POS_Y`/`SIM_GPS2_POS_Y`
+- `SIM_GPS2_DISABLE 0`
+- `SIM_GPS2_HDG 1` (файл из 4.6.3; в 4.7.3 в нём `SIM_GPS1_POS_Y`, `SIM_GPS2_POS_Y`, `SIM_GPS2_ENABLE 1`, `SIM_GPS2_HDG 1`, `SIM_GPS1_HDG 4`)
+Линия 0.4 м поперёк рамы: база слева, ровер справа. Читаем параметры через pymavlink (скрипты `examples/sitl-nav-labs/rtk_mb_lab.py` и `rtk_mb_lab2.py`, запуск — в README папки; фрагмент вывода):
 
 **Как запустить шаги 1–4.** Нужны ArduCopter SITL, собранный как в `ap-sitl`, pymavlink (`python3 -m pip install pymavlink`) и папка `examples/sitl-nav-labs` из репозитория курса; команды запускай из этой папки. Если pip отвечает `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), сначала сделай в этой папке виртуальное окружение, как в `tools-overview`: `python3 -m venv .venv`, затем `source .venv/bin/activate`, и поставь снова. `run_lab.sh` запускает SITL с `copter.parm` плюс указанным файлом параметров, гоняет против него один скрипт и снова останавливает SITL; он сразу останавливается, если переменная `ARDUPILOT` не указывает на твою копию ArduPilot. Вывод ниже снят с курсом дома 353°, а `run_lab.sh` ставит 0°, если `HOME_LOC` не говорит иного, поэтому для тех же чисел:
 
@@ -301,7 +319,11 @@ samples with correction age >= 10 s: 17, worst age 26 s, fix during them: ['3D',
 
 {{diagram:chart-rtk-fix-hacc|Точность скачет на два порядка между состояниями: float 25 см не годится для посадки с порогом 5 см, а 25-секундный обрыв поправок отбрасывает ровер к метрам — следи за возрастом поправок, а не только за флагом fixed.}}
 
-Для паспорта: доля fixed (здесь 69 %), время до fixed (40 с), худший возраст поправок (26 с) и состояние во время обрыва.
+Для паспорта:
+- доля fixed (здесь 69 %)
+- время до fixed (40 с)
+- худший возраст поправок (26 с)
+- состояние во время обрыва
 
 ### Переход на реальное железо
 Стенд: два ZED-F9P (прошивка ≥ 1.3.2), две антенны с ground plane ≥ 40 мм на рейке 50 см, автопилот с двумя свободными UART, Mission Planner, 4G для NTRIP. **Пропы сняты на всех шагах** — курс и RTK проверяются на столе и тележке, полёт не нужен.

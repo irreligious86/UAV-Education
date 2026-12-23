@@ -22,7 +22,7 @@ related:
   - bf-modes-osd
 next: []
 source: i18n/en/content/link/link-vtx.md
-source_hash: 325956b9cff9
+source_hash: 287b28207636
 ---
 
 ## summary
@@ -43,7 +43,13 @@ vtxtable powervalues 14 20 26
 vtxtable powerlabels 25 100 400
 ```
 
-Поля рядка band: номер, ім'я, літера, режим, вісім частот. Частота `0` блокує канал.
+Поля рядка band:
+- номер
+- ім'я
+- літера
+- режим
+- вісім частот
+Частота `0` блокує канал.
 
 ### FACTORY проти CUSTOM
 - FACTORY: Betaflight надсилає VTX номер бенду й каналу, VTX використовує свою вбудовану таблицю. Частоти в таблиці FC потрібні лише для відображення — тому вони мусять збігатися з реальною таблицею VTX.
@@ -76,7 +82,10 @@ vtxtable powerlabels 25 100 400
 - **SmartAudio** (TBS, версії 1/2/2.1): один провід TX-пін FC → VTX, 4800 бод, інверсія не потрібна, але частині VTX потрібна підтяжка (Betaflight завжди надсилає 2 стоп-біти); версії ламають сумісність — у CLI `vtx_info` показує, що VTX відповів.
 - **IRC Tramp**: теж один провід, свої команди, завжди CUSTOM-частоти.
 - **MSP** (цифрові системи через MSP DisplayPort): VTX-налаштування йдуть тим самим UART, що й OSD; таблиця будується за тим, що повідомляє air unit.
-Перевірка: CLI `get vtx` → `vtx_band/channel/power/freq`; `vtx_info` → що повідомив пристрій; `vtxtable` → таблиця.
+Перевірка:
+- CLI `get vtx` → `vtx_band/channel/power/freq`
+- `vtx_info` → що повідомив пристрій
+- `vtxtable` → таблиця
 
 ### VTX в INAV 9.1: що інакше, ніж вище
 Усе сказане про `vtxtable` до INAV не стосується: такої команди в INAV немає, бенди (1 A, 2 B, 3 E, 4 F, 5 Race) і канали 1–8 зашито в прошивку (`settings.yaml`, `drivers/vtx_common.h` 9.1.0). Правило переходу «хочу N мВт» → налаштування:

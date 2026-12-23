@@ -18,7 +18,7 @@ related:
 next:
   - ros2-app-arch
 source: i18n/en/content/ros2/ros2-from-ros1.md
-source_hash: 6b5f19229484
+source_hash: bfdbe8c5eaea
 ---
 
 ## summary
@@ -52,7 +52,11 @@ ROS 1 Noetic закончил поддержку 31 мая 2025 года, в т�
 | Kilted | 23.05.2025 | 30.11.2026 | 24.04 | доживает последние дни (EOL 30.11.2026) |
 | Lyrical (LTS) | 22.05.2026 | май 2031 | 26.04 (24.04 — Tier 3, только из исходников) | поддерживается, самый свежий LTS |
 
-Как выбрать цель для переноса дронового проекта. Цель задаёт не самый новый дистрибутив, а самая «узкая» зависимость. AP_DDS в ArduPilot 4.7 официально поддерживает только Humble (`ros2-ardupilot`), документация PX4 (main) рекомендует Jazzy на Ubuntu 24.04, а документация релизов до v1.18 включительно — Humble на 22.04 (`ros2-px4`), MAVROS 2.18.0 (12.12.2026) выпущен для Humble, Jazzy и Lyrical, а в Kilted остался 2.17.0 (rosdistro, декабрь 2026). Отсюда правило курса: ArduPilot через AP_DDS — Humble, но с планом переезда до мая 2027; PX4 или MAVROS — Jazzy; Lyrical — для нового проекта, если все нужные пакеты уже выпущены под него (проверяется в `distribution.yaml` rosdistro). Kilted как цель переноса не берут: его поддержка закончилась 30.11.2026.
+Как выбрать цель для переноса дронового проекта. Цель задаёт не самый новый дистрибутив, а самая «узкая» зависимость. AP_DDS в ArduPilot 4.7 официально поддерживает только Humble (`ros2-ardupilot`), документация PX4 (main) рекомендует Jazzy на Ubuntu 24.04, а документация релизов до v1.18 включительно — Humble на 22.04 (`ros2-px4`), MAVROS 2.18.0 (12.12.2026) выпущен для Humble, Jazzy и Lyrical, а в Kilted остался 2.17.0 (rosdistro, декабрь 2026). Отсюда правило курса:
+- ArduPilot через AP_DDS — Humble, но с планом переезда до мая 2027
+- PX4 или MAVROS — Jazzy
+- Lyrical — для нового проекта, если все нужные пакеты уже выпущены под него (проверяется в `distribution.yaml` rosdistro)
+Kilted как цель переноса не берут: его поддержка закончилась 30.11.2026.
 
 {{diagram:ros2-distro-timeline|Окна поддержки по годам: в ноябре 2026 живы Humble (до мая 2027), Jazzy, Lyrical и уходящий Kilted; Noetic и мост к нему уже за чертой.}}
 
@@ -78,7 +82,12 @@ ROS 1 почти всегда передавал по TCPROS — по сути, 
 {{lesson:ros2-basics|Узлы, топики, QoS и discovery в ROS 2 с нуля — основа, на которую ложится перенос.}}
 
 ### Сборка и launch: catkin → colcon, XML → Python
-**Сборка.** catkin заменён на ament (система сборки пакета) и colcon (инструмент сборки воркспейса). Пакет на Python теперь — обычный setuptools-пакет: в `package.xml` (формат 3; формат 2 тоже принимается) `<build_type>ament_python</build_type>`, узлы объявляются как `console_scripts` в `setup.py`; пакет на C++ — `ament_cmake`. Команды: `colcon build --symlink-install` вместо `catkin_make` (с `--symlink-install` правки Python-кода не требуют пересборки), `colcon build --packages-select <pkg>` для одного пакета, `source install/setup.bash` вместо `devel/setup.bash`, `colcon test` и `colcon test-result --verbose` для тестов. Каталога `devel/` больше нет: только `build/`, `install/`, `log/`.
+**Сборка.** catkin заменён на ament (система сборки пакета) и colcon (инструмент сборки воркспейса). Пакет на Python теперь — обычный setuptools-пакет: в `package.xml` (формат 3; формат 2 тоже принимается) `<build_type>ament_python</build_type>`, узлы объявляются как `console_scripts` в `setup.py`; пакет на C++ — `ament_cmake`. Команды:
+- `colcon build --symlink-install` вместо `catkin_make` (с `--symlink-install` правки Python-кода не требуют пересборки)
+- `colcon build --packages-select <pkg>` для одного пакета
+- `source install/setup.bash` вместо `devel/setup.bash`
+- `colcon test` и `colcon test-result --verbose` для тестов
+Каталога `devel/` больше нет: только `build/`, `install/`, `log/`.
 
 **Launch.** ROS 2 читает launch-файлы на Python, XML и YAML, но XML ROS 1 не совместим один в один (руководство по миграции launch-файлов): атрибут `type` стал `exec`, `ns` — `namespace`, `required="true"` — `on_exit="shutdown"`, `$(find pkg)` — `$(find-pkg-share pkg)`, `<rosparam>` заменён атрибутом `from` у `<param>`, глобальных параметров нет — каждый параметр принадлежит узлу. Минимальный перенос — XML с этими заменами; Python-launch нужен, когда появляется логика: условия, циклы по аппаратам, вычисляемые параметры. Пример Python-launch для перенесённого узла: `Node(package="descent_guard", executable="guard", name="guard", parameters=[{"k": 0.5}], remappings=[("pose", "/mavros/local_position/pose")])` внутри `LaunchDescription([...])`.
 
@@ -117,7 +126,11 @@ ROS 1 почти всегда передавал по TCPROS — по сути, 
 {{diagram:ros2-sync-call-deadlock|Синхронный cli.call() в колбэке занимает единственный поток executor: ответ некому доставить, тики таймера пропадают; call_async() возвращается сразу, и уставки идут каждые 50 мс.}}
 
 ### MAVROS 1 → MAVROS 2
-Имена топиков в основном те же (`/mavros/state`, `/mavros/local_position/pose`, `/mavros/setpoint_position/local`), но: QoS телеметрии — sensor data; некоторые сервисы и параметры переименованы; запуск — `ros2 launch mavros apm.launch fcu_url:=...` (или `px4.launch`). Для PX4 в ROS 2 вместо MAVROS обычно переходят на uXRCE-DDS (модуль ros2-px4), для ArduPilot — на AP_DDS там, где его функций хватает (модуль ros2-ardupilot).
+Имена топиков в основном те же (`/mavros/state`, `/mavros/local_position/pose`, `/mavros/setpoint_position/local`), но:
+- QoS телеметрии — sensor data
+- некоторые сервисы и параметры переименованы
+- запуск — `ros2 launch mavros apm.launch fcu_url:=...` (или `px4.launch`)
+Для PX4 в ROS 2 вместо MAVROS обычно переходят на uXRCE-DDS (модуль ros2-px4), для ArduPilot — на AP_DDS там, где его функций хватает (модуль ros2-ardupilot).
 
 {{diagram:ros1-migration|Что делать со старым проектом ROS 1: временный мост, перенос, MAVROS 2 или переписать по идеям.}}
 
@@ -343,7 +356,12 @@ OK  transient_local publisher -> default subscriber (no old samples)
 
 Самопроверка: лабораторная выполнена, когда **(шаг 5, без ROS)** 4 теста проходят, `rosbags-convert` завершился с кодом 0 и создал `flight_ros2.mcap`, в ROS 2 bag 300 сообщений позы и 200 эталонных, «timer port» даёт 200 выходов и MATCH, «callback port» — 300 и DIFFERENT, а `qos_check.py` печатает NO ровно для двух случаев: sensor data → default и default → transient local; **(свой проект, шаги 1–4)** нарисован граф исходного проекта (узлы, топики, зависимости и место, где проект управляет аппаратом), перенесённый узел — тонкая обёртка `rclpy` вокруг модуля логики без ROS, тесты логики проходят через pytest, выходы перенесённого узла на сконвертированном bag совпадают с эталонными выходами из шага 2, а в таблице шага 4 каждое найденное различие в поведении отнесено к причине.
 
-**Эталон для самопроверки.** Верный результат: на одних и тех же входах старый и новый узел дают одинаковые выходы, а различия объясняются QoS и временем. Типичные неверные: (1) перенесённый узел «зависает» на вызове сервиса — синхронный вызов внутри колбэка, нужен `call_async`; (2) узел не получает телеметрию или параметры «не применяются» — подписка не совместима с QoS издателя либо параметр не объявлен через `declare_parameter`; (3) в узле остался цикл `while` с `rate.sleep()` — в ROS 2 его заменяют таймер и колбэки; (4) в шаге 5 у тебя «timer port» дал 199 или 201 выход — сетка таймера сдвинута относительно эталона (старт не с T0 или шаг не 50 мс); (5) `rosbags-convert` падает на своём типе — тип не зарегистрирован в typestore.
+**Эталон для самопроверки.** Верный результат: на одних и тех же входах старый и новый узел дают одинаковые выходы, а различия объясняются QoS и временем. Типичные неверные:
+1. перенесённый узел «зависает» на вызове сервиса — синхронный вызов внутри колбэка, нужен `call_async`
+2. узел не получает телеметрию или параметры «не применяются» — подписка не совместима с QoS издателя либо параметр не объявлен через `declare_parameter`
+3. в узле остался цикл `while` с `rate.sleep()` — в ROS 2 его заменяют таймер и колбэки
+4. в шаге 5 у тебя «timer port» дал 199 или 201 выход — сетка таймера сдвинута относительно эталона (старт не с T0 или шаг не 50 мс)
+5. `rosbags-convert` падает на своём типе — тип не зарегистрирован в typestore.
 
 ## diagnostics
 - **Симптом:** перенесённый узел «зависает» на вызове сервиса

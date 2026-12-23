@@ -101,7 +101,12 @@ In the lab, Madgwick with β = 0.05 is more accurate in hover (0.11° against 1.
 | PX4 1.18.0 | Q filter | `ATT_EN`, `ATT_W_ACC`, `ATT_W_GYRO_BIAS` | 0, 0.2, 0.1 | unsupported; accelerometer and bias weights |
 
 ### Why yaw is special
-Gravity carries no heading information: without a compass or GPS course, yaw drifts with the Z gyro bias. In hover that is ~3°/min, unnoticeable; over 10 minutes it is 30°, and Loiter starts moving in a spiral ("toilet bowling" is the classic symptom). The complementary filter's integrator will not find the Z bias: in the lab the estimate is 0.006 °/s against the true 0.2. Yaw sources: the compass (interference), GPS course while moving (not in hover; for a vehicle that flies forward, a plane or a rover, ArduPilot DCM switches to the GPS course above 3 m/s if the compass disagrees with it by more than 45° for longer than 2 s while the wind is below 80% of ground speed; on a copter DCM always uses the compass), dual GPS (moving baseline), EKF-GSF (an estimate from motion, ArduPilot `EK3_SRC1_YAW = 8`), external navigation.
+Gravity carries no heading information: without a compass or GPS course, yaw drifts with the Z gyro bias. In hover that is ~3°/min, unnoticeable; over 10 minutes it is 30°, and Loiter starts moving in a spiral ("toilet bowling" is the classic symptom). The complementary filter's integrator will not find the Z bias: in the lab the estimate is 0.006 °/s against the true 0.2. Yaw sources:
+- the compass (interference)
+- GPS course while moving (not in hover; for a vehicle that flies forward, a plane or a rover, ArduPilot DCM switches to the GPS course above 3 m/s if the compass disagrees with it by more than 45° for longer than 2 s while the wind is below 80% of ground speed; on a copter DCM always uses the compass)
+- dual GPS (moving baseline)
+- EKF-GSF (an estimate from motion, ArduPilot `EK3_SRC1_YAW = 8`)
+- external navigation
 
 {{diagram:complementary-filter|Complementary filter: the gyro integral is accurate over short intervals, the accelerometer angle over long ones; the weights α and 1 − α blend them.}}
 

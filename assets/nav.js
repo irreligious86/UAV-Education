@@ -43,6 +43,9 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
         '<li role="option" id="quick-' + i + '" aria-selected="' + (i === sel) + '"><a href="' + base + it[0] + '" tabindex="-1">' +
         '<span class="quick__where">' + esc(it[2]) + '</span><span>' + esc(it[1]) + "</span></a></li>";
     }).join("");
+    // a first-time reader sees what the box is for: an empty field shows the paths, typing filters the lessons
+    if (!q) html = '<li class="quick__intro" role="presentation">' + T("Начни вводить название урока или тему — например, PID, GPS, failsafe. Пока поле пустое, ниже — пути по прошивкам.") + "</li>" + html;
+    else if (items && !hits.length) html = '<li class="quick__intro" role="presentation">' + T("Урока с таким названием нет — поищи по всему тексту курса:") + "</li>";
     if (q) html += '<li class="quick__all"><a href="' + base + "pages/search.html?q=" + encodeURIComponent(q) + '">' + T("Искать по всему тексту курса") + " →</a></li>";
     list.innerHTML = html;
     input.setAttribute("aria-activedescendant", hits.length ? "quick-" + sel : "");
@@ -52,7 +55,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     dlg = document.createElement("dialog");
     dlg.className = "quick";
     dlg.setAttribute("aria-label", T("Быстрый переход"));
-    dlg.innerHTML = '<input class="quick__input" type="search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="quick-list" placeholder="' + T("Название урока или пути") + '">' +
+    dlg.innerHTML = '<input class="quick__input" type="search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="quick-list" placeholder="' + T("Например: PID, failsafe, GPS") + '">' +
       '<ul class="quick__list" id="quick-list" role="listbox"></ul>' +
       '<p class="quick__hint gc-muted"><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd> · <kbd>Esc</kbd></p>';
     document.body.appendChild(dlg);
@@ -87,6 +90,23 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       var typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
       var hot = (e.key === "k" && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey);
       if (hot && !document.querySelector("dialog[open]")) { e.preventDefault(); openQuick(); }
+    });
+  }
+
+  /* --- glossary filter: cards whose term or definition holds every typed word -------- */
+  var gf = document.querySelector("[data-glossary-filter]");
+  if (gf) {
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".glossary-entry"));
+    var hay = cards.map(function (c) { return norm(c.textContent); });
+    var count = document.querySelector("[data-glossary-count]");
+    document.querySelector("[data-glossary-filter-wrap]").hidden = false;
+    gf.addEventListener("input", function () {
+      var words = norm(gf.value).split(/\s+/).filter(Boolean), shown = 0;
+      cards.forEach(function (c, i) {
+        var ok = words.every(function (w) { return hay[i].indexOf(w) >= 0; });
+        c.hidden = !ok; if (ok) shown++;
+      });
+      count.textContent = words.length ? T("Найдено: {n}").replace("{n}", shown) : "";
     });
   }
 
