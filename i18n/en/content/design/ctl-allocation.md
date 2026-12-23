@@ -92,7 +92,7 @@ The main path is Python 3 + numpy/scipy (numpy 2.5.3, scipy 1.18.1) and PX4 SITL
 ### Step 1. An allocator as in PX4
 **What this file is.** Many times a second the flight controller decides how hard to roll, pitch, yaw and climb, and then a block called the mixer (in PX4, control allocation) turns that into a command for each motor. `alloc.py` is that block rewritten as a short Python program: you run it on your computer, give it the geometry of any frame and see the numbers the firmware would use, with no vehicle at all. It prints nothing by itself; the script of step 2 imports it.
 
-**Where to put it and what to install.** Create a folder, for example `alloc-lab`, and save the code below there as `alloc.py` (in a plain-text editor such as VS Code or Notepad++, not Word). You need Python 3 and two libraries for the numbers: `python3 -m pip install numpy scipy` (on Windows, `py -m pip install numpy scipy`).
+**Where to put it and what to install.** Create a folder, for example `alloc-lab`, and save the code below there as `alloc.py` (in a plain-text editor such as VS Code or Notepad++, not Word). You need Python 3 and two libraries for the numbers: `python3 -m pip install numpy scipy` (on Windows, `py -m pip install numpy scipy`). If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment in that folder first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again.
 
 The file `alloc.py` is a direct port of three PX4 functions: `computeEffectivenessMatrix`, `updateControlAllocationMatrixScale` and `ControlAllocationSequentialDesaturation`.
 

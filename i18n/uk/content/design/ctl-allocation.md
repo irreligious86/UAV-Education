@@ -22,7 +22,7 @@ related:
 next:
   - ctl-sysid
 source: i18n/en/content/design/ctl-allocation.md
-source_hash: 50feefae3584
+source_hash: 919d519b8c09
 ---
 
 ## summary
@@ -94,7 +94,7 @@ Betaflight і ArduPilot отримують готові коефіцієнти r
 ### Крок 1. Алокатор як у PX4
 **Що це за файл.** Багато разів на секунду польотний контролер вирішує, наскільки сильно накренитися, нахилитися за тангажем, повернутися за рисканням і піднятися, а потім блок під назвою міксер (у PX4 — control allocation) перетворює це на команду кожному мотору. `alloc.py` — цей блок, переписаний короткою програмою на Python: ти запускаєш її на своєму комп'ютері, задаєш геометрію будь-якої рами і бачиш числа, якими користувалася б прошивка, взагалі без апарата. Сам по собі він нічого не друкує; його підключає скрипт кроку 2.
 
-**Куди покласти і що встановити.** Створи теку, наприклад `alloc-lab`, і збережи в неї код нижче як `alloc.py` (у текстовому редакторі на кшталт VS Code або Notepad++, не у Word). Потрібні Python 3 і дві бібліотеки для розрахунків: `python3 -m pip install numpy scipy` (у Windows `py -m pip install numpy scipy`).
+**Куди покласти і що встановити.** Створи теку, наприклад `alloc-lab`, і збережи в неї код нижче як `alloc.py` (у текстовому редакторі на кшталт VS Code або Notepad++, не у Word). Потрібні Python 3 і дві бібліотеки для розрахунків: `python3 -m pip install numpy scipy` (у Windows `py -m pip install numpy scipy`). Якщо pip відповідає `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), спочатку зроби в цій теці віртуальне оточення, як у `tools-overview`: `python3 -m venv .venv`, потім `source .venv/bin/activate`, і постав знову.
 
 Файл `alloc.py` — це прямий перенос трьох функцій PX4: `computeEffectivenessMatrix`, `updateControlAllocationMatrixScale` і `ControlAllocationSequentialDesaturation`.
 
