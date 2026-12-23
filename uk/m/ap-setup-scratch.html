@@ -151,7 +151,9 @@ params received: 1397 of 1397
   after reboot MOT_PWM_TYPE = 6</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Виходи однієї таймерної групи мають бути одного типу: DShot і PWM в одній групі не змішуються.</p>
 <h4 id="shag-7-poryadok-motorov-motor-test" class="md-subheading">Крок 7. Порядок моторів — Motor Test</h4>
-<p>Літери Motor Test ідуть за годинниковою стрілкою від першого мотора праворуч від носа, а не за номерами виходів. Для Quad X номери моторів: 1 — передній правий (CCW), 2 — задній лівий (CCW), 3 — передній лівий (CW), 4 — задній правий (CW). Тест 10 % на 2 с (<code>MAV_CMD_DO_MOTOR_TEST</code>; MAVProxy <code>motortest 1 0 10 2</code>):</p>
+<p>Літери Motor Test ідуть за годинниковою стрілкою від першого мотора праворуч від носа, а не за номерами виходів. Для Quad X номери моторів:</p>
+<ul><li>1 — передній правий (CCW)</li><li>2 — задній лівий (CCW)</li><li>3 — передній лівий (CW)</li><li>4 — задній правий (CW)</li></ul>
+<p>Тест 10 % на 2 с (<code>MAV_CMD_DO_MOTOR_TEST</code>; MAVProxy <code>motortest 1 0 10 2</code>):</p>
 <div class="code-block"><pre class="cli-block"><code>  idle SERVO1-4 = [1000, 1000, 1000, 1000]
   seq 1 (A): ack 0, SERVO1-4 = [1100, 1000, 1000, 1000] -&gt; output [1]
   seq 2 (B): ack 0, SERVO1-4 = [1000, 1000, 1000, 1100] -&gt; output [4]
