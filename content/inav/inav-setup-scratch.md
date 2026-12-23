@@ -22,7 +22,7 @@ related:
 next:
   - inav-missions
 source: i18n/en/content/inav/inav-setup-scratch.md
-source_hash: 16a713691cb6
+source_hash: 3760522903ab
 ---
 
 ## summary
@@ -105,7 +105,7 @@ mkdir build_SITL && cd build_SITL && cmake -GNinja -DSITL=ON .. && ninja
 ./inav_8.0.1_SITL          # в отдельной папке: там появится eeprom.bin
 ```
 
-**Где это запускать.** В терминале Linux (Ubuntu или WSL на Windows). Для сборки нужны `git`, `cmake`, `ninja` и gcc 13 или новее; на Ubuntu это `sudo apt install git cmake ninja-build gcc g++`. Первая строка скачивает только исходники 8.0.1, вторая собирает симулятор в `inav/build_SITL`. Запускай результат из отдельной пустой папки, например `mkdir ~/sitl && cd ~/sitl && ~/inav/build_SITL/inav_8.0.1_SITL`: SITL хранит настройки в `eeprom.bin` в той папке, откуда его запустили, поэтому твой конфиг будет жить именно там. Терминал не закрывай: закроешь — симулятор остановится. Потом в Configurator выбери SITL в списке портов и нажми Connect. Вывод ниже — то, что печатает первый запуск: `Unable to load eeprom.bin` значит только то, что настроек пока нет. Следующий шаг — вкладка CLI, `diff all` и Save to File.
+**Где это запускать.** В терминале Linux (Ubuntu или WSL на Windows). Для сборки нужны `git`, `cmake`, `ninja`, `ruby` и gcc (рекомендуется 13 или новее); на Ubuntu это `sudo apt install git cmake ninja-build ruby gcc g++`. Первая строка скачивает только исходники 8.0.1, вторая собирает симулятор в `inav/build_SITL`. Запускай результат из отдельной пустой папки, например `mkdir ~/sitl && cd ~/sitl && ~/inav/build_SITL/inav_8.0.1_SITL`: SITL хранит настройки в `eeprom.bin` в той папке, откуда его запустили, поэтому твой конфиг будет жить именно там. Терминал не закрывай: закроешь — симулятор остановится. Потом в Configurator выбери SITL в списке портов и нажми Connect. Вывод ниже — то, что печатает первый запуск: `Unable to load eeprom.bin` значит только то, что настроек пока нет. Следующий шаг — вкладка CLI, `diff all` и Save to File.
 
 ```text
 INAV 8.0.1 SITL (ae47bcba)

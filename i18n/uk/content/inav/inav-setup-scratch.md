@@ -22,7 +22,7 @@ related:
 next:
   - inav-missions
 source: i18n/en/content/inav/inav-setup-scratch.md
-source_hash: 16a713691cb6
+source_hash: 3760522903ab
 ---
 
 ## summary
@@ -105,7 +105,7 @@ mkdir build_SITL && cd build_SITL && cmake -GNinja -DSITL=ON .. && ninja
 ./inav_8.0.1_SITL          # в окремій теці: там з'явиться eeprom.bin
 ```
 
-**Де це запускати.** У терміналі Linux (Ubuntu або WSL на Windows). Для збирання потрібні `git`, `cmake`, `ninja` і gcc 13 або новіший; на Ubuntu це `sudo apt install git cmake ninja-build gcc g++`. Перший рядок завантажує лише сирці 8.0.1, другий збирає симулятор у `inav/build_SITL`. Запускай результат з окремої порожньої теки, наприклад `mkdir ~/sitl && cd ~/sitl && ~/inav/build_SITL/inav_8.0.1_SITL`: SITL зберігає налаштування в `eeprom.bin` у тій теці, звідки його запустили, тож твій конфіг житиме саме там. Термінал не закривай: закриєш — симулятор зупиниться. Потім у Configurator вибери SITL у списку портів і натисни Connect. Вивід нижче — те, що друкує перший запуск: `Unable to load eeprom.bin` означає лише те, що налаштувань поки немає. Наступний крок — вкладка CLI, `diff all` і Save to File.
+**Де це запускати.** У терміналі Linux (Ubuntu або WSL на Windows). Для збирання потрібні `git`, `cmake`, `ninja`, `ruby` і gcc (рекомендовано 13 або новіший); на Ubuntu це `sudo apt install git cmake ninja-build ruby gcc g++`. Перший рядок завантажує лише сирці 8.0.1, другий збирає симулятор у `inav/build_SITL`. Запускай результат з окремої порожньої теки, наприклад `mkdir ~/sitl && cd ~/sitl && ~/inav/build_SITL/inav_8.0.1_SITL`: SITL зберігає налаштування в `eeprom.bin` у тій теці, звідки його запустили, тож твій конфіг житиме саме там. Термінал не закривай: закриєш — симулятор зупиниться. Потім у Configurator вибери SITL у списку портів і натисни Connect. Вивід нижче — те, що друкує перший запуск: `Unable to load eeprom.bin` означає лише те, що налаштувань поки немає. Наступний крок — вкладка CLI, `diff all` і Save to File.
 
 ```text
 INAV 8.0.1 SITL (ae47bcba)
