@@ -107,10 +107,14 @@ cd examples/mavlink
 python -m pytest -q tests/test_services.py
 ```
 
+**What this is.** `examples/mavlink` is a folder of the course repository, so run the block from the repository root. `fake_vehicle.py` plays a vehicle over UDP on your computer and can drop a given share of packets; `tests/test_services.py` runs `mav_client.py` against it: a command with its ACK, a rejected command, a parameter round trip with 30 % loss, and a mission upload and download at 0 and 25 % loss. Install `python3 -m pip install pymavlink pytest`. If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again. Inside the virtual environment `python` exists; outside it, on Ubuntu, type `python3`. A good run ends with `5 passed`.
+
 Read `mission_upload`: the client answers every `MISSION_REQUEST_INT` (and `MISSION_REQUEST`), repeats included, and restarts the `MISSION_COUNT` transaction if the vehicle goes silent.
 
 ### Step 2. Your own mission client
 Write **your own** implementation of `mission_upload/mission_download` (do not copy), plug it into the test in place of `mav_client`, and make it pass at `loss=0.25`. Then add a test: the vehicle answers with a `MISSION_ACK` carrying an error, and the client must raise an exception rather than report a "silent success".
+
+**How to plug your client in.** Put your code in `examples/mavlink/my_client.py`, start it with `from mav_client import *` and define your own `mission_upload(m, items, …)` and `mission_download(m, …)` with the same arguments as in `mav_client.py`; everything else then still comes from the reference. Copy the test to `tests/test_my_client.py` and change one line in the copy, `import mav_client as mc`, to `import my_client as mc`. `tests/conftest.py` puts `examples/mavlink` on the import path, so the import works. Run `python -m pytest -q tests/test_my_client.py`.
 
 ### Step 3. In SITL
 With the same client, upload a 10-waypoint mission to ArduPilot SITL, download it, and compare item by item; then do the same for a geofence (`mission_type = 1`, `MAV_CMD_NAV_FENCE_POLYGON_VERTEX_INCLUSION` commands). Make sure Mission Planner sees both.
