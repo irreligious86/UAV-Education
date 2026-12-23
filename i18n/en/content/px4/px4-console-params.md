@@ -68,7 +68,10 @@ The board build sets the command list, in `boards/<vendor>/<board>/default.px4bo
 | `failure` | no | yes |
 | `shutdown`, `list_tasks`, `list_files` | no | yes |
 
-This holds for all three releases 1.15–1.17 (and for the v1.18.0 board files). Consequences: `top` does not work in SITL, so check the load there with `listener cpuload` and `work_queue status`; the stock flight controller build has no `failure` (px4-safety-return); testing the card with `sd_bench` on a Pixhawk 6X needs a custom build.
+This holds for all three releases 1.15–1.17 (and for the v1.18.0 board files). Consequences:
+- `top` does not work in SITL, so check the load there with `listener cpuload` and `work_queue status`
+- the stock flight controller build has no `failure` (px4-safety-return)
+- testing the card with `sd_bench` on a Pixhawk 6X needs a custom build
 
 ### Where a parameter value comes from
 A parameter has three layers (`src/lib/parameters/parameters.cpp`), and a module gets the value of the topmost non-empty one:
@@ -140,7 +143,16 @@ The last option works through `SYS_AUTOCONFIG`: QGC writes a nonzero value to it
 After `param reset_all` the airframe defaults stay in RAM until the reboot. After it `SYS_AUTOSTART` = 0, no airframe is selected, `rcS` prints `No airframe file found` and plays the error tune. Check after any reset: `param show -c` and the `storage array` line in `param status`.
 
 ### Reboots and "missing" parameters
-`reboot_required` is parameter metadata; the firmware does not check it. QGC shows it on the parameter card and reminds you to reboot; the console does not. A reboot is needed for parameters that a startup script or a module reads at start: ports (`*_CONFIG`, `SER_*_BAUD`), `SYS_AUTOSTART`, `SENS_EN_*`, `SENS_BOARD_ROT`, the output group protocol, `SDLOG_MODE`, `SDLOG_PROFILE`, `SYS_USB_AUTO`. Controller gains and failsafe thresholds take effect immediately.
+`reboot_required` is parameter metadata; the firmware does not check it. QGC shows it on the parameter card and reminds you to reboot; the console does not. A reboot is needed for parameters that a startup script or a module reads at start:
+- ports (`*_CONFIG`, `SER_*_BAUD`)
+- `SYS_AUTOSTART`
+- `SENS_EN_*`
+- `SENS_BOARD_ROT`
+- the output group protocol
+- `SDLOG_MODE`
+- `SDLOG_PROFILE`
+- `SYS_USB_AUTO`
+Controller gains and failsafe thresholds take effect immediately.
 
 QGC gets only the **used** parameters from the firmware, the ones some module or script has accessed at least once. That gives three reasons why a parameter is "missing":
 
@@ -169,7 +181,12 @@ Rule of thumb. For a change history in git (eng-ci-configs), use `.params`: it a
 When loading a `.params` file, QGC rejects a file with a different System Id, skips names that do not exist on the vehicle and shows a list of them. Values are written one at a time in file order, which is alphabetical.
 
 ### What must not be carried over
-**Calibrations.** `CAL_ACCn_ID`, `CAL_GYROn_ID`, `CAL_MAGn_ID` are device IDs: bus type, bus number, address and chip type. There is no serial number in them. The arming check only requires the sensor's ID to be found in `CAL_*_ID`. So someone else's file on a board of the same model passes the check: the IDs match, while the offsets and scales come from another unit, giving a level and heading error without a single warning. On a board of another model the IDs do not match and the firmware asks for a calibration. Do not carry over `CAL_*`, `TC_*`, `RC*` or the level offsets `SENS_BOARD_X_OFF` / `SENS_BOARD_Y_OFF`.
+**Calibrations.** `CAL_ACCn_ID`, `CAL_GYROn_ID`, `CAL_MAGn_ID` are device IDs:
+- bus type
+- bus number
+- address
+- chip type
+There is no serial number in them. The arming check only requires the sensor's ID to be found in `CAL_*_ID`. So someone else's file on a board of the same model passes the check: the IDs match, while the offsets and scales come from another unit, giving a level and heading error without a single warning. On a board of another model the IDs do not match and the firmware asks for a calibration. Do not carry over `CAL_*`, `TC_*`, `RC*` or the level offsets `SENS_BOARD_X_OFF` / `SENS_BOARD_Y_OFF`.
 
 **Output write order.** When an output's function changes from Disabled to Motor or Servo, the output driver itself writes the motor `MIN`/`MAX` and the servo `DIS` (px4-outputs-servos). When you load a file into fresh firmware, these writes compete with the values from the file; after loading, check `PWM_*_MINn`, `MAXn`, `DISn` against the file and reboot the board.
 
@@ -197,7 +214,19 @@ When loading a `.params` file, QGC rejects a file with a different System Id, sk
 
 `listener` details. Without `-n` it does not wait for new data, it prints the last published message, and the sensor may have died a minute ago. Check freshness: `listener <topic> -n 5` waits for new messages and after 2 s of silence prints `Waited for 2.0 seconds without a message. Giving up.` With `-r R` and no `-n` it prints `30 · R` messages. Exit with Ctrl+C, Esc or Q.
 
-`ver all` belongs at the top of any bug report: `HW arch` (the build target), `HW type`, `HW version`, `HW revision` (board revision from resistors or EEPROM), `PX4 git-hash`, `PX4 version`, `OS version` (NuttX), `Build datetime`, `Build variant`, `Toolchain`, `PX4GUID` (a unique board ID from the MCU UID), `MCU`.
+`ver all` belongs at the top of any bug report:
+- `HW arch` (the build target)
+- `HW type`
+- `HW version`
+- `HW revision` (board revision from resistors or EEPROM)
+- `PX4 git-hash`
+- `PX4 version`
+- `OS version` (NuttX)
+- `Build datetime`
+- `Build variant`
+- `Toolchain`
+- `PX4GUID` (a unique board ID from the MCU UID)
+- `MCU`
 
 ### Module status and dangerous commands
 Every module has `<module> status`; one that is not running answers `not running`. What to look for:
@@ -340,7 +369,15 @@ On a Pixhawk 6X the companion is connected to TELEM2 (`/dev/ttyS4`). A card with
 - (b) `SDLOG_PROFILE` = 1 always, whatever is written from QGC;
 - (c) a `HIGHRES_IMU` stream on TELEM2 at 100 Hz.
 
-Write both files. Then put these in execution order: `extras.txt`, starting `commander`, `param import`, `rc.serial`, the airframe, `config.txt`, starting the logger. Explain why (a) takes effect on the same boot.
+Write both files. Then put these in execution order:
+1. `extras.txt`
+2. starting `commander`
+3. `param import`
+4. `rc.serial`
+5. the airframe
+6. `config.txt`
+7. starting the logger
+Explain why (a) takes effect on the same boot.
 
 ### Step 4. Three dangerous steps in a procedure
 A training example, put together by hand. Find the three dangerous or broken steps; the rest are correct.
@@ -365,7 +402,10 @@ Propellers off for every item; `commander arm`, `actuator_test` and `reboot` are
 6. `top once` and `listener cpuload`: `load` plus the `idle` fraction is close to 1.
 7. `logger status` before and after a minute of `logger on` / `logger off`.
 
-Hardware criteria: the value from item 4 survived the reboot and disappeared after `param reset`; the three backups hold different numbers of parameters, explained by the "Three backups" table; `idle` and `load` agree to within 0.05.
+Hardware criteria:
+- the value from item 4 survived the reboot and disappeared after `param reset`
+- the three backups hold different numbers of parameters, explained by the "Three backups" table
+- `idle` and `load` agree to within 0.05
 
 Self-check: the lab is done when
 - step 1: the record count and the BSON size matched the reference exactly; the lists for questions 2–6 matched the reference name by name;

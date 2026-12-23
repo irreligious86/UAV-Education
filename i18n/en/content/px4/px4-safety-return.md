@@ -204,7 +204,32 @@ The mission next to Return: `MIS_TKO_LAND_REQ` (0; FW and VTOL 2, a landing is r
 From touchdown to the motors stopping is about 1 + `COM_DISARM_LAND` = 1 + 2 = 3 s. Auto-disarm works only after a takeoff and does not work while an unfinished mission is running (intermediate landings).
 
 ### Failure injection in SITL
-`SYS_FAILURE_EN` = 0 on a flight controller, 1 in SITL (`init.d-posix/rcS`). The console command is `failure <unit> <type> [-i instance]`. Units: `gyro`, `accel`, `mag`, `baro`, `gps`, `optical_flow`, `vio`, `distance_sensor`, `airspeed`, `battery`, `motor`, `servo`, `avoidance`, `rc_signal`, `mavlink_signal`. Types: `ok` (clear), `off`, `stuck`, `garbage`, `wrong`, `slow`, `delayed`, `intermittent`. Not every unit–type pair is implemented; ready-made chains with output are in px4-setup-scratch, step 6. Never enable the parameter on a real vehicle.
+`SYS_FAILURE_EN` = 0 on a flight controller, 1 in SITL (`init.d-posix/rcS`). The console command is `failure <unit> <type> [-i instance]`. Units:
+- `gyro`
+- `accel`
+- `mag`
+- `baro`
+- `gps`
+- `optical_flow`
+- `vio`
+- `distance_sensor`
+- `airspeed`
+- `battery`
+- `motor`
+- `servo`
+- `avoidance`
+- `rc_signal`
+- `mavlink_signal`
+Types:
+- `ok` (clear)
+- `off`
+- `stuck`
+- `garbage`
+- `wrong`
+- `slow`
+- `delayed`
+- `intermittent`
+Not every unit–type pair is implemented; ready-made chains with output are in px4-setup-scratch, step 6. Never enable the parameter on a real vehicle.
 
 ### PX4 and ArduPilot: matching concepts
 ArduPilot names are Copter 4.7.3; details are in ap-safety-fs.
@@ -313,7 +338,11 @@ Self-check: the lab is done when:
 - **Configuration errors:** all three from the reference below are named, each with the parameter and the new value.
 - **Hardware (if available):** bench items 1–3 passed without props; the RC loss flag went up after 0.5 s, the kill disarm after 5 s (tolerance 1 s).
 
-**Reference for the self-check.** The three errors: (1) `RTL_RETURN_ALT` 40 m is above `GF_MAX_VER_DIST` 30 m, so every Return breaks the ceiling; with `GF_ACTION` = 4 that would stop the motors. The fix: a ceiling above the return altitude with a margin, for example 60 m. (2) Between critical and emergency there are 36 s, while returning from 305 m at 5 m/s takes 5 s of Hold, 5 s of climb and 61 s of flight, 71 s in total: the vehicle will not land at home. In the timeline at second 270 there are still 7.5 m to go, and only because Return started earlier, on RC loss; had it started at the critical level at second 234, 175 m would remain to home (36 − 5 − 5 = 26 s of flight, 130 m of 305). The fix: raise `BAT_CRIT_THR` so the gap covers a return from the working range, or reduce the range. (3) `COM_RCL_EXCEPT` = 1 with `NAV_DLL_ACT` = 0: in a mission the loss of both the transmitter and the ground station triggers nothing until the end of the mission. The fix: `NAV_DLL_ACT` = 2, or remove the exception. Typical wrong answers: "at second 60, Hold after 5 s": the delay applies only to RTL, Land and Descend; "at second 270, first Hold for 5 s": the vehicle is already in a failsafe, so the delay is skipped; "at 25 m the altitude is 40 m": the cone was forgotten, or the default `RTL_MIN_DIST` was used.
+**Reference for the self-check.** The three errors:
+1. `RTL_RETURN_ALT` 40 m is above `GF_MAX_VER_DIST` 30 m, so every Return breaks the ceiling; with `GF_ACTION` = 4 that would stop the motors. The fix: a ceiling above the return altitude with a margin, for example 60 m.
+2. Between critical and emergency there are 36 s, while returning from 305 m at 5 m/s takes 5 s of Hold, 5 s of climb and 61 s of flight, 71 s in total: the vehicle will not land at home. In the timeline at second 270 there are still 7.5 m to go, and only because Return started earlier, on RC loss; had it started at the critical level at second 234, 175 m would remain to home (36 − 5 − 5 = 26 s of flight, 130 m of 305). The fix: raise `BAT_CRIT_THR` so the gap covers a return from the working range, or reduce the range.
+3. `COM_RCL_EXCEPT` = 1 with `NAV_DLL_ACT` = 0: in a mission the loss of both the transmitter and the ground station triggers nothing until the end of the mission. The fix: `NAV_DLL_ACT` = 2, or remove the exception.
+Typical wrong answers: "at second 60, Hold after 5 s": the delay applies only to RTL, Land and Descend; "at second 270, first Hold for 5 s": the vehicle is already in a failsafe, so the delay is skipped; "at 25 m the altitude is 40 m": the cone was forgotten, or the default `RTL_MIN_DIST` was used.
 
 ## diagnostics
 - **Symptom:** the vehicle will not arm, QGC shows "Preflight Fail" or a red readiness indicator.
