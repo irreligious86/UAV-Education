@@ -22,7 +22,12 @@ A UAV engineer is responsible not only for making the aircraft fly, but also for
 
 ## theory
 ### The common logic of regulation
-Most countries build their rules around **risk**: the aircraft's mass, proximity to people and infrastructure, altitude, visibility. Typical elements:
+Most countries build their rules around **risk**:
+- the aircraft's mass
+- proximity to people and infrastructure
+- altitude
+- visibility
+Typical elements:
 
 - **Registration** of the operator and/or the aircraft above a certain mass.
 - **Operation categories**: from “open” (small aircraft, within line of sight, away from people) to “specific” and “certified” (authorizations, risk assessment).
@@ -49,7 +54,14 @@ The minimum that professionals keep:
 ### How two “reference” systems work (so you understand your own)
 - **EASA (EU)** has three categories: **Open** (up to 25 kg, VLOS, ≤ 120 m, subcategories A1/A2/A3 by proximity to people and by aircraft class C0–C4 (classes C5/C6 are for the STS standard scenarios in the Specific category); operator registration from 250 g or with a camera; an online A1/A3 exam, an additional one for A2), **Specific** (SORA risk assessment, an authorization from the national authority or the STS standard scenarios; this is where BVLOS, heavy aircraft and flights over assemblies of people fall, which Open prohibits, Regulation (EU) 2019/947, Art. 4), **Certified** (like crewed aviation). Home-built aircraft fall into Open only in A1 (< 250 g) or A3 (away from people), otherwise into Specific.
 - **FAA (USA)**. **Part 107** covers any flights not for recreation: commercial, government, volunteer (an exam, a Remote Pilot certificate, ≤ 400 feet, VLOS, registration of every aircraft regardless of mass, Remote ID); **Recreational** is an exception for flights purely for fun (the TRUST test, the rules of an FAA-recognized community-based organization (CBO), registration from 250 g, 400 feet in class G, Remote ID for registered aircraft); authorizations for flights in controlled airspace go via LAANC or DroneZone; BVLOS needs a waiver. Updates as of November 2026 are in the subsection below.
-What both have in common: registration and identification (Remote ID / class C), a risk-based category, an altitude of ~120 m/400 feet, VLOS, zones, operator responsibility. Check your own country against the same structure: “what category, what registration threshold, what altitude, what identification, what about BVLOS”.
+What both have in common:
+- registration and identification (Remote ID / class C)
+- a risk-based category
+- an altitude of ~120 m/400 feet
+- VLOS
+- zones
+- operator responsibility
+Check your own country against the same structure: “what category, what registration threshold, what altitude, what identification, what about BVLOS”.
 
 ### What changed by November 2026: USA, United Kingdom, EU
 Checked against the regulators' pages on 2026-11-17. Rules change: before flying, open the official page from the table at the end of this subsection, not this text. This is an overview for an engineer, not legal advice.
@@ -136,7 +148,13 @@ Find the official zone map (many regulators have a service or an app). Mark the 
 Two files in your drone repository: `operator-log.md` and `<drone>/log.md`. Make the first entry today.
 
 ### Step 4. Site risk assessment
-A one-page checklist: people and animals, obstacles and wires, zone and altitude, weather (wind, precipitation, battery temperature), the plan on loss of link (where it falls on DROP, where it flies on RTH), emergency services contacts.
+A one-page checklist:
+- people and animals
+- obstacles and wires
+- zone and altitude
+- weather (wind, precipitation, battery temperature)
+- the plan on loss of link (where it falls on DROP, where it flies on RTH)
+- emergency services contacts
 
 ### Template for a summary of the rules
 | Item | What the rule says | Link (document, clause) | Date checked |
