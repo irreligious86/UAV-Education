@@ -71,7 +71,15 @@ A 1 Hz stream with four constellations is a few kB/s; the F9P raises MB to 5 Hz,
 From there the corrections travel to the vehicle over telemetry: **Mission Planner → Setup → Optional Hardware → RTK/GPS Inject** cuts the stream into `GPS_RTCM_DATA` packets (id 233; `flags`: bit 0 means fragmented, bits 1–2 are the fragment number, bits 3–7 the sequence id; `data[180]`). The old `GPS_INJECT_DATA` (id 123, 110 bytes) has been marked superseded in MAVLink since 2022-05, and ArduPilot still accepts it. On board, `AP_GPS::handle_gps_rtcm_fragment()` reassembles the fragments and writes the bytes to the UART of the receiver selected by `GPS_INJECT_TO` (0 the first, 1 the second, 127 all). `GPA.RTCMFU/RTCMFD` in the log are the fragments used and discarded. With two RTCM sources the driver switches to full message parsing; bit 6 of `GPS_DRV_OPTIONS` forces it on, and bit 7 disables it. An alternative without a GCS: the base's radio modem straight into the rover's UART2.
 
 ### Fix states and correction age
-`GPS_RAW_INT.fix_type` and `GPS.Status` in the log use one scale, `AP_GPS::GPS_Status`: 0 no GPS, 1 no fix, 2 is 2D, 3 is 3D, 4 is DGPS, **5 is RTK float**, **6 is RTK fixed**. Float means the ambiguities are still real-valued, with accuracy on the order of 10–50 cm that "wanders" (a practical guideline; the u-blox data sheet gives no such figure); fixed means they are integers, 1–3 cm. On u-blox the status comes from `carrSoln` in UBX-NAV-PVT. Important: the ArduPilot u-blox driver does not fill `rtk_age_ms` (checked in the 4.6.3 and 4.7.3 source), so `GPS2_RAW.dgps_age` is always 0 for an F9P (`GPS_RAW_INT` has no such field at all); look at the correction age in Mission Planner (the RTK window) or through `RTCMFU`; only the ERB, NOVA and SBF drivers fill `dgps_age` properly. EKF3 does not distinguish float from fixed: it takes the position measurement noise as `max(GPA.HAcc, EK3_POSNE_M_NSE)²`, and `EK3_POSNE_M_NSE` defaults to 0.5 m on Copter (`AP_NavEKF3_PosVelFusion.cpp`, `R_OBS[3]`). The RTK centimeters reach the filter only if you lower this parameter (0.1–0.2 m for landing); the same goes for velocity, `EK3_VELNE_M_NSE` 0.3 m/s on Copter (0.5 on Plane and Rover).
+`GPS_RAW_INT.fix_type` and `GPS.Status` in the log use one scale, `AP_GPS::GPS_Status`:
+- 0 no GPS
+- 1 no fix
+- 2 is 2D
+- 3 is 3D
+- 4 is DGPS
+- **5 is RTK float**
+- **6 is RTK fixed**
+Float means the ambiguities are still real-valued, with accuracy on the order of 10–50 cm that "wanders" (a practical guideline; the u-blox data sheet gives no such figure); fixed means they are integers, 1–3 cm. On u-blox the status comes from `carrSoln` in UBX-NAV-PVT. Important: the ArduPilot u-blox driver does not fill `rtk_age_ms` (checked in the 4.6.3 and 4.7.3 source), so `GPS2_RAW.dgps_age` is always 0 for an F9P (`GPS_RAW_INT` has no such field at all); look at the correction age in Mission Planner (the RTK window) or through `RTCMFU`; only the ERB, NOVA and SBF drivers fill `dgps_age` properly. EKF3 does not distinguish float from fixed: it takes the position measurement noise as `max(GPA.HAcc, EK3_POSNE_M_NSE)²`, and `EK3_POSNE_M_NSE` defaults to 0.5 m on Copter (`AP_NavEKF3_PosVelFusion.cpp`, `R_OBS[3]`). The RTK centimeters reach the filter only if you lower this parameter (0.1–0.2 m for landing); the same goes for velocity, `EK3_VELNE_M_NSE` 0.3 m/s on Copter (0.5 on Plane and Rover).
 
 ### Error budget: from range errors to a position error
 The budget uses the vocabulary of `eng-method-101`, section 6: every source is a standard uncertainty u (one standard deviation), independent sources combine as u_c = √(Σu_i²), correlated ones add linearly, and each row is ranked by its share of the variance u_i²/u_c². The table serves the same purpose as there: it shows which experiment or purchase moves the total and which does not. Below are two budgets, standalone GNSS and RTK fixed; the arithmetic is in the script after the table.
@@ -184,7 +192,17 @@ ArduPilot 4.7 (the names with a receiver index date from 4.6; before 4.6 they ha
 The main path is ArduCopter 4.6.3 SITL (`arducopter -S --model + --defaults copter.parm,copter-gps-for-yaw.parm`). The u-blox simulator always outputs `carrSoln = fixed` (`SIM_GPS_UBLOX.cpp`, `pvt.flags = 0b10000011`), so `fix_type = 6` appears without a base; it is a SITL convention, not an achievement. The moving baseline, on the other hand, is honest: with `SIM_GPS2_HDG = 1` the second receiver computes RELPOSNED from `SIM_GPS_POS_Y`/`SIM_GPS2_POS_Y` and the model's true heading. In 4.6.3 the SIM parameters of the first receiver have no index (`SIM_GPS_ACC`), and those of the second do (`SIM_GPS2_ACC`). In 4.7.3 (as in 4.7.2) both have an index (`SIM_GPS1_POS_Y`, `SIM_GPS1_ACC`, `SIM_GPS1_HDG`), `SIM_GPS2_DISABLE 0` became `SIM_GPS2_ENABLE 1`, and the reference file adds `SIM_GPS1_HDG 4`, declaring the first receiver the moving-baseline base.
 
 ### Step 1. The bench parameters
-`Tools/autotest/default_params/copter-gps-for-yaw.parm` is the reference: `EK3_SRC1_YAW 2`, `GPS_AUTO_CONFIG 0`, `GPS1_TYPE 17`, `GPS2_TYPE 18`, `GPS1_POS_Y -0.2`, `GPS2_POS_Y 0.2`, the same `SIM_GPS_POS_Y`/`SIM_GPS2_POS_Y`, `SIM_GPS2_DISABLE 0`, `SIM_GPS2_HDG 1` (the file from 4.6.3; in 4.7.3 it has `SIM_GPS1_POS_Y`, `SIM_GPS2_POS_Y`, `SIM_GPS2_ENABLE 1`, `SIM_GPS2_HDG 1`, `SIM_GPS1_HDG 4`). A 0.4 m baseline across the frame: base on the left, rover on the right. We read the parameters through pymavlink (the scripts `examples/sitl-nav-labs/rtk_mb_lab.py` and `rtk_mb_lab2.py`, run commands in the folder's README; an excerpt of the output):
+`Tools/autotest/default_params/copter-gps-for-yaw.parm` is the reference:
+- `EK3_SRC1_YAW 2`
+- `GPS_AUTO_CONFIG 0`
+- `GPS1_TYPE 17`
+- `GPS2_TYPE 18`
+- `GPS1_POS_Y -0.2`
+- `GPS2_POS_Y 0.2`
+- the same `SIM_GPS_POS_Y`/`SIM_GPS2_POS_Y`
+- `SIM_GPS2_DISABLE 0`
+- `SIM_GPS2_HDG 1` (the file from 4.6.3; in 4.7.3 it has `SIM_GPS1_POS_Y`, `SIM_GPS2_POS_Y`, `SIM_GPS2_ENABLE 1`, `SIM_GPS2_HDG 1`, `SIM_GPS1_HDG 4`)
+A 0.4 m baseline across the frame: base on the left, rover on the right. We read the parameters through pymavlink (the scripts `examples/sitl-nav-labs/rtk_mb_lab.py` and `rtk_mb_lab2.py`, run commands in the folder's README; an excerpt of the output):
 
 **How to run steps 1–4.** You need ArduCopter SITL built as in `ap-sitl`, pymavlink (`python3 -m pip install pymavlink`) and the `examples/sitl-nav-labs` folder of the course repository; run the commands from that folder. If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment in that folder first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again. `run_lab.sh` starts SITL with `copter.parm` plus the parameter file you give it, runs one script against it and stops SITL again; it stops at once unless `ARDUPILOT` points to your ArduPilot checkout. The output below was taken with the home heading at 353°, while `run_lab.sh` puts it at 0° unless `HOME_LOC` says otherwise, so for the same numbers:
 
@@ -299,7 +317,11 @@ samples with correction age >= 10 s: 17, worst age 26 s, fix during them: ['3D',
 
 {{diagram:chart-rtk-fix-hacc|Accuracy jumps by two orders of magnitude between states: a 25 cm float is no good for a landing with a 5 cm threshold, and a 25-second correction outage throws the rover back to meters; watch the correction age, not just the fixed flag.}}
 
-For the passport: the fixed share (69% here), the time to fixed (40 s), the worst correction age (26 s) and the state during the outage.
+For the passport:
+- the fixed share (69% here)
+- the time to fixed (40 s)
+- the worst correction age (26 s)
+- the state during the outage
 
 ### Moving to real hardware
 The bench consists of two ZED-F9P units (firmware ≥ 1.3.2), two antennas with ground planes ≥ 40 mm on a 50 cm bar, an autopilot with two free UARTs, Mission Planner, 4G for NTRIP. **Props off for every step**: heading and RTK are checked on a bench and a cart, and no flight is needed.

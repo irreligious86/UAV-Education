@@ -102,10 +102,27 @@ Configurator 10.10 also **hides tabs** based on the option list: GPS, LED Strip,
 {{lesson:bf-cli|How to save `diff all`, read `dump` and automate CLI checks — covered there in detail.}}
 
 ### What is not in the build is not anywhere
-The main risk of a custom build is that the errors are silent. A `USE_*` flag removes code entirely: settings, CLI commands, OSD elements, modes. The firmware still boots and flies; the feature is simply not there. The most insidious part is the value tables: the protocol names in `serialrx_provider` and `motor_pwm_protocol` are the same for all builds. So `set serialrx_provider = CRSF` and `set motor_pwm_protocol = DSHOT600` are accepted without an error even in a build without CRSF or DShot, while the receiver and the motors stay silent, and that looks like a wiring fault (`bf-ports`). What disappears completely is the subsystem's settings (`dshot_bidir`, `gps_*`) and commands (`servo`, `smix`, `led`, `gpspassthrough`). If the build does not fit, the GNU ld linker reports that the `FLASH1` region overflowed by N bytes; the usage of each region is printed by `-Wl,--print-memory-usage` (`Makefile:295`).
+The main risk of a custom build is that the errors are silent. A `USE_*` flag removes code entirely:
+- settings
+- CLI commands
+- OSD elements
+- modes
+The firmware still boots and flies; the feature is simply not there. The most insidious part is the value tables: the protocol names in `serialrx_provider` and `motor_pwm_protocol` are the same for all builds. So `set serialrx_provider = CRSF` and `set motor_pwm_protocol = DSHOT600` are accepted without an error even in a build without CRSF or DShot, while the receiver and the motors stay silent, and that looks like a wiring fault (`bf-ports`). What disappears completely is the subsystem's settings (`dshot_bidir`, `gps_*`) and commands (`servo`, `smix`, `led`, `gpspassthrough`). If the build does not fit, the GNU ld linker reports that the `FLASH1` region overflowed by N bytes; the usage of each region is printed by `-Wl,--print-memory-usage` (`Makefile:295`).
 
 ### Restoring the config after changing the build
-`diff all` is structured like this (`cli.c:6197–6376`): the version line, `batch start`, `defaults nosave` (a reset to defaults), then `board_name`, `manufacturer_id`, `resource`, `feature`, `serial`, `set` lines by section, the profiles and `save` at the end. While a batch is running, **any** error marks the whole batch. A line with a nonexistent setting gives `INVALID NAME`, a missing command gives `###ERROR IN input: UNKNOWN COMMAND, TRY 'HELP'###`. Then the `save` at the end saves nothing and prints:
+`diff all` is structured like this (`cli.c:6197–6376`):
+1. the version line
+2. `batch start`
+3. `defaults nosave` (a reset to defaults)
+4. then `board_name`
+5. `manufacturer_id`
+6. `resource`
+7. `feature`
+8. `serial`
+9. `set` lines by section
+10. the profiles
+11. `save` at the end
+While a batch is running, **any** error marks the whole batch. A line with a nonexistent setting gives `INVALID NAME`, a missing command gives `###ERROR IN input: UNKNOWN COMMAND, TRY 'HELP'###`. Then the `save` at the end saves nothing and prints:
 
 - `###ERROR IN save: ERRORS WERE DETECTED - PLEASE REVIEW BEFORE CONTINUING###`
 - `###ERROR IN save: PLEASE FIX ERRORS THEN 'SAVE'###`
@@ -203,7 +220,18 @@ ls build/MatekF405-Wing/bin/             # arduplane.apj / .bin / .hex
 Disabling a feature: add a line of the form `define AP_<FEATURE>_ENABLED 0` to the board's `hwdef.dat` (or to a separate extra hwdef file), rebuild, and check the size in the build output. For a first attempt the Custom Firmware Builder on the website is easier.
 
 ### Step 1. An exercise without hardware: moving a `diff all` into another build
-The situation. An F405 had a 4.5.3 cloud build with GPS, an LED strip, DShot and analog OSD. The GPS was removed, the strip and the servos too, and new firmware was built without `GPS`, `LED_STRIP` and `SERVOS`. The old `diff all` is pasted into the new build; among other things it has these lines: `feature GPS`, `feature LED_STRIP`, `led 0 0,0::C:0`, `set serialrx_provider = CRSF`, `set motor_pwm_protocol = DSHOT600`, `set dshot_bidir = ON`, `set gps_provider = UBLOX`, `set gps_rescue_min_sats = 7`, `set ledstrip_profile = STATUS`, `set osd_vbat_pos = 2401`, and `save` at the end.
+The situation. An F405 had a 4.5.3 cloud build with GPS, an LED strip, DShot and analog OSD. The GPS was removed, the strip and the servos too, and new firmware was built without `GPS`, `LED_STRIP` and `SERVOS`. The old `diff all` is pasted into the new build; among other things it has these lines:
+- `feature GPS`
+- `feature LED_STRIP`
+- `led 0 0,0::C:0`
+- `set serialrx_provider = CRSF`
+- `set motor_pwm_protocol = DSHOT600`
+- `set dshot_bidir = ON`
+- `set gps_provider = UBLOX`
+- `set gps_rescue_min_sats = 7`
+- `set ledstrip_profile = STATUS`
+- `set osd_vbat_pos = 2401`
+- `save` at the end
 
 Predict for every line: accepted, `unavailable`, `INVALID NAME` or `UNKNOWN COMMAND`, and whether the config will be saved. Then check your prediction with the script.
 

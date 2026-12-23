@@ -129,7 +129,12 @@ Choosing a module (an M10 with a compass, on a mast, away from the power wiring 
 | DroneCAN | `UAVCAN_SUB_RNG` = 1; `UAVCAN_RNG_MIN` / `_MAX` = 0 / 999 m (in 1.15: 0.3 / 200) | CAN | yes |
 | MAVLink | the `DISTANCE_SENSOR` message from a companion | any MAVLink instance | yes |
 
-**Orientation.** The drivers that the boot script starts are started without the `-R` flag and assume the sensor faces down (code 25). Only some families have their own orientation parameter: `SENS_CM8JL65_R_0`, `SF45_ORIENT_CFG`, `SENS_MB12_n_ROT`, `SENS_MPDTn_ROT`. Codes for `SENS_CM8JL65_R_0` (`SF45_ORIENT_CFG` takes only 24 and 25): 25 down, 24 up, 0 forward, 4 backward, 6 left, 2 right; `SENS_MB12_n_ROT` and `SENS_MPDTn_ROT` take a yaw rotation 0…7 instead.
+**Orientation.** The drivers that the boot script starts are started without the `-R` flag and assume the sensor faces down (code 25). Only some families have their own orientation parameter:
+- `SENS_CM8JL65_R_0`
+- `SF45_ORIENT_CFG`
+- `SENS_MB12_n_ROT`
+- `SENS_MPDTn_ROT`
+Codes for `SENS_CM8JL65_R_0` (`SF45_ORIENT_CFG` takes only 24 and 25): 25 down, 24 up, 0 forward, 4 backward, 6 left, 2 right; `SENS_MB12_n_ROT` and `SENS_MPDTn_ROT` take a yaw rotation 0…7 instead.
 
 `SYS_HAS_NUM_DIST` (default 0) is how many rangefinders with healthy data the preflight check requires. How rangefinder height enters the estimate (`EKF2_RNG_CTRL`, `EKF2_RNG_POS_*`) and terrain following are in nav-terrain.
 
@@ -177,7 +182,19 @@ PX4 runs up to three MAVLink instances, each with its own port, message set and 
 | `MAV_n_FLOW_CTRL` | 2 | RTS/CTS: 0 force off, 1 force on, 2 auto-detected |
 | `MAV_n_UDP_PRT` / `_REMOTE_PRT` / `_BROADCAST` | 14556 / 14550 / 1 on instance 0 | network; fmu-v6x for instance 2: 14550 / 14550 / 1 |
 
-`MAV_n_MODE` values: 0 Normal (ground station), 1 Custom (sends nothing, streams are set by command), 2 Onboard (companion: high rates), 3 OSD, 4 Magic, 5 Config (USB), 7 Minimal, 8 External Vision, 10 Gimbal, 11 Onboard Low Bandwidth, 12 ADS-B/Traffic (uAvionix), 13 Low Bandwidth (since 1.16).
+`MAV_n_MODE` values:
+- 0 Normal (ground station)
+- 1 Custom (sends nothing, streams are set by command)
+- 2 Onboard (companion: high rates)
+- 3 OSD
+- 4 Magic
+- 5 Config (USB)
+- 7 Minimal
+- 8 External Vision
+- 10 Gimbal
+- 11 Onboard Low Bandwidth
+- 12 ADS-B/Traffic (uAvionix)
+- 13 Low Bandwidth (since 1.16)
 
 **Baud and bytes.** On an 8N1 port a byte takes 10 bits: start, eight data bits, stop. The port limit is `baud / 10` bytes/s: 57600 baud gives 5760 B/s, 921600 gives 92160 B/s. `MAV_n_RATE` = 0 gives `baud / 20`: 2880 and 46080 B/s. Instance 0 defaults not to 0 but to 1200 B/s, about a fifth of what a 57600 port carries.
 
@@ -208,7 +225,13 @@ Versions: `MAV_PROTO_VER` defaults to 2 in 1.17 (0 in 1.15–1.16). The Pixhawk 
 
 With `UAVCAN_ENABLE` = 3 the Actuators screen shows the `UAVCAN_EC_FUNCn` outputs (ESC 1…12, values 1…8191) and `UAVCAN_SV_FUNCn` (servos 1…15, 0…1000, disarmed 500); in 1.17 there were 8 of each. Functions are assigned the same way as for PWM outputs (`px4-outputs-servos`); do not assign one motor to CAN and PWM at the same time. Check with `uavcan status`; a node's parameters are `uavcan param list <node ID>`.
 
-If a node does not show up: `UAVCAN_ENABLE` is still 0; the node's bitrate differs from `UAVCAN_BITRATE`; there are no terminators at the ends of the bus; with value 1 two nodes have the same ID, or an ID matches `UAVCAN_NODE_ID`; the node is visible but there is no data: its `UAVCAN_SUB_*` is off. Bus physics, terminators and node IDs are in el-dronecan. The `CANNODE_*` parameters belong not to the flight controller but to PX4 firmware running on the CAN node itself. Cyphal is a separate driver (`CYPHAL_ENABLE`); do not mix it with DroneCAN.
+If a node does not show up:
+- `UAVCAN_ENABLE` is still 0
+- the node's bitrate differs from `UAVCAN_BITRATE`
+- there are no terminators at the ends of the bus
+- with value 1 two nodes have the same ID, or an ID matches `UAVCAN_NODE_ID`
+- the node is visible but there is no data: its `UAVCAN_SUB_*` is off
+Bus physics, terminators and node IDs are in el-dronecan. The `CANNODE_*` parameters belong not to the flight controller but to PX4 firmware running on the CAN node itself. Cyphal is a separate driver (`CYPHAL_ENABLE`); do not mix it with DroneCAN.
 
 ### OSD
 The `msp_osd` driver sends telemetry to the video transmitter over MSP.
@@ -247,7 +270,13 @@ PX4 drives one RGB status LED, usually located in the GPS module (the `rgbled`, 
 | Yellow, fast blink | ready to throw (throw launch) |
 | Three fast flashes in 0.7 s | event: green for success, home set, mission accepted; white for neutral; yellow for a mission with a warning; red for failure |
 
-Priority in the code, top down: overload, ready to throw, armed, failed checks, ready. The failsafe color beats the battery color, and the battery color beats the position color.
+Priority in the code, top down:
+1. overload
+2. ready to throw
+3. armed
+4. failed checks
+5. ready
+The failsafe color beats the battery color, and the battery color beats the position color.
 
 **Emergency does not look like an emergency.** The red color and tune 8 are tied to the Critical level exactly. When the battery drains further, to Emergency (`BAT_EMERGEN_THR`), with `COM_LOW_BAT_ACT` = 0 (the default, warning only) the LED turns from red back to green or blue and the battery tune stops: the vehicle looks healthy exactly when you must land immediately. With `COM_LOW_BAT_ACT` = 2, 3 or 5 (5 since 1.18) a failsafe triggers: the LED is purple and the buzzer beeps rapidly. The rule: a red LED that "went away by itself" is not a battery recovery; read the level in QGC or on the OSD, not from the LED (`px4-safety-return`).
 
@@ -308,7 +337,12 @@ The vehicle: a VTOL plane on a Pixhawk 6X, PX4 1.18. You need to connect:
 - four ESCs over DroneCAN;
 - a video transmitter with MSP DisplayPort.
 
-Task A. Make a table: device, port or bus, parameter and its value, baud rate. Do not use port 300: on the Pixhawk 6X it is the IO processor line.
+Task A. Make a table:
+- device
+- port or bus
+- parameter and its value
+- baud rate
+Do not use port 300: on the Pixhawk 6X it is the IO processor line.
 
 Task B. Find three errors in this fragment (a teaching example, put together by hand):
 ```
@@ -406,7 +440,11 @@ Only after all four steps check out. The propellers stay off until the end of th
 5. Telemetry: `mavlink status`; write down `tx rate max` (this is `MAV_0_RATE`, or `baud / 20` at 0) and `tx rate mult`. The multiplier will not match the number from step 2, and it should not: step 2 counted eleven streams, while Normal mode configures about fifty, and a stream whose topic nobody publishes yet counts as zero. What you check is something else: that the multiplier follows from the real list. `mavlink status streams` prints, for each stream, the configured rate, the current rate in parentheses, and the message size; only active streams have a size. Add up "configured rate × size" over the rows that have a size, except `HEARTBEAT` and `PING` (they are constant-rate: 21 and 2.6 B/s), skip the "unlimited" rows, and compute (`tx rate max` − 23.6) / sum. The result should match `tx rate mult` within 10 %, and the current `ATTITUDE` rate in parentheses should equal 15 × mult. If `tx rate mult` is clearly below your figure, what throttles the stream is no longer the budget but the link: look at the radio's `txbuf` and the `txerr` line. You cannot predict the multiplier in advance without this list: the set of active streams depends on which sensors and modules run on your vehicle, and it also dips briefly whenever a text message goes out. A ballpark for `MAV_0_RATE` = 1200 on a vehicle with one GPS, no gimbal and no ESC telemetry is 0.3–0.45 (an estimate from the source code, not a measurement).
 6. DroneCAN: `uavcan status` lists the ESC nodes; test the motors with the sliders as in `px4-outputs-servos`.
 
-Hardware criteria: every driver answers `status`; every topic updates; `dmesg` has no `Conflicting config`; the LED breathes green outdoors with a 3D fix.
+Hardware criteria:
+- every driver answers `status`
+- every topic updates
+- `dmesg` has no `Conflicting config`
+- the LED breathes green outdoors with a 3D fix
 
 Self-check: the lab is done when
 - step 1: in the table each of the six UART devices has its own port, no port repeats, airspeed and the ESCs do not take a UART; exactly three errors are named in the fragment;

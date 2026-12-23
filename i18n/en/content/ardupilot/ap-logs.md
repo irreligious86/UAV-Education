@@ -52,7 +52,12 @@ Checked against the ArduPilot 4.7.2 source (`libraries/AP_Logger`).
 ### Event codes: ARM, EV, MODE and ERR
 The numbers in these messages are codes from the source, not text. The tables below were checked against ArduPilot 4.7.2 (`AP_Logger.h`, `ModeReason.h`, `AP_Arming.h`, `ArduCopter/mode.h`).
 
-**ARM** is written at every arm and disarm: `ArmState` (1 armed, 0 not), `Forced` (bypassing the checks) and `Method`, who did it. For a crash analysis this is the first line: a disarm with `Method` 16 (RADIOFAILSAFE), 12 (CRASH) or 7 (BATTERYFAILSAFE) tells you at once where to look. Other common ones in Copter: 0 RUDDER (with the stick), 1 MAVLINK (from the GCS), 2 AUXSWITCH (a switch), 13 LANDED (an automatic disarm after landing: the land detector, the end of Land or RTL), 17 DISARMDELAY (an automatic disarm on the ground with zero throttle after `DISARM_DELAY`, 10 s by default).
+**ARM** is written at every arm and disarm: `ArmState` (1 armed, 0 not), `Forced` (bypassing the checks) and `Method`, who did it. For a crash analysis this is the first line: a disarm with `Method` 16 (RADIOFAILSAFE), 12 (CRASH) or 7 (BATTERYFAILSAFE) tells you at once where to look. Other common ones in Copter:
+- 0 RUDDER (with the stick)
+- 1 MAVLINK (from the GCS)
+- 2 AUXSWITCH (a switch)
+- 13 LANDED (an automatic disarm after landing: the land detector, the end of Land or RTL)
+- 17 DISARMDELAY (an automatic disarm on the ground with zero throttle after `DISARM_DELAY`, 10 s by default)
 
 **MODE**: `Mode` is the mode number (Copter: 0 Stabilize, 2 AltHold, 3 Auto, 5 Loiter, 6 RTL, 9 Land, 16 PosHold, 21 SmartRTL), and `Rsn` is why it was entered:
 
@@ -84,7 +89,17 @@ The numbers in these messages are codes from the source, not text. The tables be
 | 25 | thrust loss | 1: detected |
 | 29 | vibration failsafe | 1 / 0 |
 
-**EV** holds events that are not errors, in the `Id` field: 10 ARMED, 11 DISARMED, 18 LAND_COMPLETE, 19 LOST_GPS, 25 SET_HOME, 54 MOTORS_EMERGENCY_STOPPED, 60 EKF_ALT_RESET, 62 EKF_YAW_RESET, 67 GPS_PRIMARY_CHANGED. An EKF altitude or yaw reset in mid-flight explains a "jump" in `CTUN.Alt` with no real movement.
+**EV** holds events that are not errors, in the `Id` field:
+- 10 ARMED
+- 11 DISARMED
+- 18 LAND_COMPLETE
+- 19 LOST_GPS
+- 25 SET_HOME
+- 54 MOTORS_EMERGENCY_STOPPED
+- 60 EKF_ALT_RESET
+- 62 EKF_YAW_RESET
+- 67 GPS_PRIMARY_CHANGED
+An EKF altitude or yaw reset in mid-flight explains a "jump" in `CTUN.Alt` with no real movement.
 
 Mission Planner and UAV Log Viewer turn many codes into names, but not all of them and not always for your version. If a name does not match the table, trust the code and the source of your version.
 
@@ -98,7 +113,16 @@ Mission Planner and UAV Log Viewer turn many codes into names, but not all of th
 7. **Navigation** (`GPS`, `XKF4`): position quality and variances at the moment of the problem.
 
 ### Tools
-Mission Planner (Review a Log), MAVExplorer from the MAVProxy package (plots by field name, for example `graph ATT.Roll ATT.DesRoll`), UAV Log Viewer in the browser. For automation use `pymavlink.DFReader`, which reads a `.bin` directly in Python. ArduPilot WebTools (firmware.ardupilot.org/Tools/WebTools, the "ArduPilot WebTools" wiki page) is a set of browser tools, and the log is not uploaded anywhere: Hardware Report (which sensors and firmware were on board, health, sensor offsets, from a log or a `.param` file), Filter Review (the gyro spectrum from batch sampling or raw IMU logging, with trial application of filters), Filter Tool (Bode plots of the filters from a `.param` file), PID Review (step response from a log), MAGFit (compass calibration from a log, see `ap-sensors`). How to choose: "what was on board" is Hardware Report; "what to filter with" is Filter Review; "how the rate loop is tuned" is PID Review.
+Mission Planner (Review a Log), MAVExplorer from the MAVProxy package (plots by field name, for example `graph ATT.Roll ATT.DesRoll`), UAV Log Viewer in the browser. For automation use `pymavlink.DFReader`, which reads a `.bin` directly in Python. ArduPilot WebTools (firmware.ardupilot.org/Tools/WebTools, the "ArduPilot WebTools" wiki page) is a set of browser tools, and the log is not uploaded anywhere:
+- Hardware Report (which sensors and firmware were on board, health, sensor offsets, from a log or a `.param` file)
+- Filter Review (the gyro spectrum from batch sampling or raw IMU logging, with trial application of filters)
+- Filter Tool (Bode plots of the filters from a `.param` file)
+- PID Review (step response from a log)
+- MAGFit (compass calibration from a log, see `ap-sensors`)
+How to choose:
+- "what was on board" is Hardware Report
+- "what to filter with" is Filter Review
+- "how the rate loop is tuned" is PID Review
 
 ### Worked example: analyzing "a 3 m altitude drop in Loiter"
 1. `VIBE.VibeZ` is 12 m/s², `Clip` is 0 → not vibration.
@@ -153,7 +177,11 @@ The `LOG_BITMASK` bits in ArduCopter 4.7.2 (`ArduCopter/defines.h`; the default 
 
 Breaking down the default: 180222 = 131072 + 32768 + 8192 + 4096 + 2048 + 1024 + 512 + 256 + 128 + 64 + 32 + 16 + 8 + 4 + 2, which is bits 1–13, 15, and 17 (bit 14 is obsolete and unused). For tuning: 180222 + 1 = 180223 (Fast Attitude); for choosing filters also set `INS_LOG_BAT_MASK = 1` (batch sampling) or bit 19. To check yourself, subtract powers of two from the value starting with the largest: every power you subtract is an enabled bit.
 
-`LOG_DISARMED` (default 0): 1 logs at all times, including on the ground; 2 logs while disarmed, but not when a USB connection is detected (connecting to download logs or change parameters does not generate extra files); 3 logs while disarmed, and a log in which the vehicle never armed is discarded on the next boot (for the filesystem backend). For analyzing startup and pre-arm problems use 3: the log of the flight you need stays, and "sat on the bench" logs do not pile up. Bits 0 and 19 grow the log several times over; go back to 180222 after tuning.
+`LOG_DISARMED` (default 0):
+- 1 logs at all times, including on the ground
+- 2 logs while disarmed, but not when a USB connection is detected (connecting to download logs or change parameters does not generate extra files)
+- 3 logs while disarmed, and a log in which the vehicle never armed is discarded on the next boot (for the filesystem backend)
+For analyzing startup and pre-arm problems use 3: the log of the flight you need stays, and "sat on the bench" logs do not pile up. Bits 0 and 19 grow the log several times over; go back to 180222 after tuning.
 
 {{diagram:log-triage|Where to start analyzing a log: the symptom determines the first message, which is VIBE, BAT/POWR, XKF4/GPS, RATE/ATT, or MODE/ERR/EV.}}
 

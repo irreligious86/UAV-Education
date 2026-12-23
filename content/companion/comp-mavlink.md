@@ -16,7 +16,7 @@ related:
 next:
   - comp-esp32
 source: i18n/en/content/companion/comp-mavlink.md
-source_hash: 8ef7aa7c5d18
+source_hash: f83e782417d1
 ---
 
 ## summary
@@ -30,7 +30,12 @@ MAVLink 2 — бинарный протокол поверх UART, UDP или TC
 `system_id` — аппарат (по умолчанию 1), `component_id` — что внутри: автопилот (1), камера, гимбал, бортовой компьютер. GCS обычно система 255. Команды адресуются паре система+компонент; бортовой компьютер — это отдельный компонент той же системы.
 
 ### Heartbeat
-`HEARTBEAT` (ID 0) раз в секунду от каждого участника: тип аппарата, автопилот, режим, состояние арма. Пока нет heartbeat, нет и связи — поэтому любой клиент начинается с `wait_heartbeat()`. Отсутствие heartbeat от GCS дольше таймаута — это GCS-failsafe.
+`HEARTBEAT` (ID 0) раз в секунду от каждого участника:
+- тип аппарата
+- автопилот
+- режим
+- состояние арма
+Пока нет heartbeat, нет и связи — поэтому любой клиент начинается с `wait_heartbeat()`. Отсутствие heartbeat от GCS дольше таймаута — это GCS-failsafe.
 
 ### Основные сообщения
 - Телеметрия от аппарата: `SYS_STATUS` (1), `ATTITUDE` (30), `GLOBAL_POSITION_INT` (33), `RC_CHANNELS` (65), `BATTERY_STATUS` (147), `STATUSTEXT` (253 — текстовые сообщения, в том числе pre-arm).

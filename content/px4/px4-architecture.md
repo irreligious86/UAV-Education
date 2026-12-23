@@ -15,7 +15,7 @@ related:
 next:
   - px4-control
 source: i18n/en/content/px4/px4-architecture.md
-source_hash: 92795e162961
+source_hash: aae0d8d4cc0b
 ---
 
 ## summary
@@ -35,7 +35,11 @@ PX4 — не одна программа, а набор независимых �
 6. **Control allocation** переводит моменты и тягу в команды конкретным моторам/сервам по геометрии рамы (`CA_AIRFRAME`, `CA_ROTOR*`).
 7. Драйверы выходов — PWM/DShot.
 
-**Commander** — «арбитр»: арм/дизарм, смена режимов, проверки готовности, failsafe.
+**Commander** — «арбитр»:
+- арм/дизарм
+- смена режимов
+- проверки готовности
+- failsafe
 
 ### uORB
 Каждый модуль публикует топики и подписывается на чужие. Топик описан файлом `.msg` (CamelCase имя → snake_case топик: `VehicleAttitude.msg` → `vehicle_attitude`), обязательное поле — `uint64 timestamp`. Один `.msg` может задавать несколько топиков (`# TOPICS ...`). Шина асинхронна: подписчик просыпается, когда появились новые данные, поэтому частоту модуля задаёт тот, кто публикует.
@@ -51,7 +55,22 @@ PX4 — не одна программа, а набор независимых �
 - Логи ULog — просто запись топиков; анализируя их, ты читаешь те же сообщения.
 
 ### Модули по именам (где искать в коде)
-`src/modules/`: `sensors` (сбор датчиков, `sensor_combined`), `ekf2` (оценка состояния), `commander` (арм, режимы, failsafe, pre-arm), `navigator` (миссии, RTL, геозона, `position_setpoint_triplet`), `mc_pos_control` (позиция → ориентация+тяга), `mc_att_control` (угол → угловая скорость), `mc_rate_control` (скорость → моменты, `vehicle_torque_setpoint`/`vehicle_thrust_setpoint`), `control_allocator` (моменты → `actuator_motors`/`actuator_servos`), `logger`, `mavlink`, `uxrce_dds_client`, `land_detector`, `battery_status`, `mc_autotune_attitude_control`. Драйверы — `src/drivers/` (imu, gps, barometer, dshot, pwm_out). Путь IMU → мотор: `sensors` → `ekf2` → `mc_pos_control` → `mc_att_control` → `mc_rate_control` → `control_allocator` → `dshot`/`pwm_out`.
+`src/modules/`:
+- `sensors` (сбор датчиков, `sensor_combined`)
+- `ekf2` (оценка состояния)
+- `commander` (арм, режимы, failsafe, pre-arm)
+- `navigator` (миссии, RTL, геозона, `position_setpoint_triplet`)
+- `mc_pos_control` (позиция → ориентация+тяга)
+- `mc_att_control` (угол → угловая скорость)
+- `mc_rate_control` (скорость → моменты, `vehicle_torque_setpoint`/`vehicle_thrust_setpoint`)
+- `control_allocator` (моменты → `actuator_motors`/`actuator_servos`)
+- `logger`
+- `mavlink`
+- `uxrce_dds_client`
+- `land_detector`
+- `battery_status`
+- `mc_autotune_attitude_control`
+Драйверы — `src/drivers/` (imu, gps, barometer, dshot, pwm_out). Путь IMU → мотор: `sensors` → `ekf2` → `mc_pos_control` → `mc_att_control` → `mc_rate_control` → `control_allocator` → `dshot`/`pwm_out`.
 
 ### Исполнение: work queue и приоритеты
 На NuttX большинство модулей — не отдельные потоки, а элементы **work queue** с приоритетами (`wq:rate_ctrl` выше, `wq:nav_and_controllers`, `wq:hp_default`, `wq:lp_default` ниже): быстрые задачи (rate control) просыпаются по приходу данных гироскопа и выполняются первыми; `work_queue status` показывает их. Отдельные задачи — logger, mavlink; EKF2 тоже работает в work queue (ScheduledWorkItem). `top` в консоли — загрузка CPU по задачам; перегрузка видна как рост задержек и предупреждения. Жёсткая граница в прошивке одна: при загрузке выше `COM_CPU_MAX` (95 %) дольше 2 с арм запрещён; другой «нормы» загрузки в исходниках нет, запас под свою сборку оценивают по `top` на земле и по логу.

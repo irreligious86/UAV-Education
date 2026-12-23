@@ -40,7 +40,13 @@ Optical flow is covered in the module "Altitude and position without GPS". This 
 3. Optimization: an EKF (MSCKF) or a sliding window (bundle adjustment: VINS-Mono/Fusion, OpenVINS, ORB-SLAM3 in VIO mode, Kimera).
 4. Output: pose and velocity with covariance in the frame of the first image (the "odom" frame), at the camera rate (20–60 Hz) with a latency of 20–80 ms.
 
-What breaks VIO: **too little texture** (a white wall, water, snow, featureless grass), **bad light** (night, glare, exposure changes), **fast rotation** (blur, features leaving the frame; a global shutter and the IMU help), **rolling shutter**, **moving objects** in the frame (people, cars; rejected by RANSAC), **bad calibration** (the camera intrinsics, distortion and, above all, the camera pose relative to the IMU and the time synchronization; a 5 ms timing error means noticeable drift).
+What breaks VIO:
+- **too little texture** (a white wall, water, snow, featureless grass)
+- **bad light** (night, glare, exposure changes)
+- **fast rotation** (blur, features leaving the frame; a global shutter and the IMU help)
+- **rolling shutter**
+- **moving objects** in the frame (people, cars; rejected by RANSAC)
+- **bad calibration** (the camera intrinsics, distortion and, above all, the camera pose relative to the IMU and the time synchronization; a 5 ms timing error means noticeable drift)
 
 ### What VIO fundamentally cannot observe
 A camera + IMU determine the scale, roll and pitch unambiguously: gravity gives the vertical, and accelerations in m/s² give meters. Four quantities are unobservable: the position x, y, z and the heading relative to the outside world. VIO knows them only relative to the first frame, and their error grows without bound; that is the drift. Three practical consequences follow.
@@ -86,7 +92,12 @@ Details people trip over on the first run:
 | `EKF2_HGT_REF` | PX4 | 1 (GNSS) | 0 baro, 2 range sensor, 3 vision |
 
 ### Source failure
-VIO can silently output garbage (tracking lost → the pose "freezes" or jumps). Safeguards: (1) the companion watches the tracking status and **stops sending** when tracking is lost (the EKF goes to inertial-only, then failsafe/dead reckoning); (2) the EKF gates (`EK3_POS_I_GATE`, default 500, five sigma) reject **jumps**, a measurement far from the prediction; a "frozen" pose that keeps arriving is not caught by the gates. With every measurement the filter is pulled to the same point, the innovation stays small, the EKF believes the vehicle is stationary while the real vehicle drifts away (and even a source rejected by the gates is accepted again by the EKF after the position timeout, 7 s without velocity measurements, 10 s with them, resetting the position to it). The autopilot itself judges the "health" of the visual source only by whether messages arrive (no older than 300 ms); it does not check the content; the exception is the `quality` field of `ODOMETRY`, and when it is below `VISO_QUAL_MIN`, the measurement is not passed to the EKF; (3) a backup source set (GPS/flow) and `FS_EKF_ACTION`; (4) a pilot with AltHold on a switch. Check it all in SITL before the field.
+VIO can silently output garbage (tracking lost → the pose "freezes" or jumps). Safeguards:
+1. the companion watches the tracking status and **stops sending** when tracking is lost (the EKF goes to inertial-only, then failsafe/dead reckoning)
+2. the EKF gates (`EK3_POS_I_GATE`, default 500, five sigma) reject **jumps**, a measurement far from the prediction; a "frozen" pose that keeps arriving is not caught by the gates. With every measurement the filter is pulled to the same point, the innovation stays small, the EKF believes the vehicle is stationary while the real vehicle drifts away (and even a source rejected by the gates is accepted again by the EKF after the position timeout, 7 s without velocity measurements, 10 s with them, resetting the position to it). The autopilot itself judges the "health" of the visual source only by whether messages arrive (no older than 300 ms); it does not check the content; the exception is the `quality` field of `ODOMETRY`, and when it is below `VISO_QUAL_MIN`, the measurement is not passed to the EKF
+3. a backup source set (GPS/flow) and `FS_EKF_ACTION`
+4. a pilot with AltHold on a switch.
+Check it all in SITL before the field.
 
 {{diagram:vio-failure-tree|Of the four VIO failure scenarios only one is dangerous, a frozen pose arriving at the usual rate: the gates do not catch it, so the companion must stop publishing on its own.}}
 

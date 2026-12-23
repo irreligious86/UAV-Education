@@ -364,7 +364,12 @@ python3 cc_health.py --link tcp:127.0.0.1:5813 --replay tegrastats_sample.txt --
 python3 sitl_tools.py nval ../sitl5/logs/00000001.BIN      # after stopping SITL
 ```
 
-**What you need and how to run it.** ArduCopter SITL built as in `ap-sitl`; the commands assume the checkout is in `/tmp/ardupilot`, so put your own path there. Save the second block as `sitl_tools.py` in `lab` and install pymavlink once (`python3 -m pip install pymavlink`, in a virtual environment if pip answers `externally-managed-environment`). `-I 5` starts SITL as instance 5, which moves all its ports up by 50: SERIAL0 to 5810 and SERIAL2 to 5813. Run the lines in order, starting in the folder that holds `lab` (the first line creates `sitl5` next to it): SITL starts inside `sitl5` in the background (`&`), so its logs land there, `cd ../lab` takes you back to the scripts, `logon` turns on logging, `gcs 10` listens on the ground station port for 10 s in the background and writes `gcs_out.txt`, and the bridge sends six cycles from the sample file. Then stop SITL (for example `kill %1` in the same terminal) and run `nval` on its log. In the bridge output, `autopilot=3` means ArduPilot answered, and each `[n]` line is one sample sent: the hottest temperature, CPU, GPU load@clock (`None` when the sample has no clock), RAM and input power.
+**What you need and how to run it.** ArduCopter SITL built as in `ap-sitl`; the commands assume the checkout is in `/tmp/ardupilot`, so put your own path there. Save the second block as `sitl_tools.py` in `lab` and install pymavlink once (`python3 -m pip install pymavlink`, in a virtual environment if pip answers `externally-managed-environment`). `-I 5` starts SITL as instance 5, which moves all its ports up by 50: SERIAL0 to 5810 and SERIAL2 to 5813. Run the lines in order, starting in the folder that holds `lab` (the first line creates `sitl5` next to it): SITL starts inside `sitl5` in the background (`&`), so its logs land there, `cd ../lab` takes you back to the scripts, `logon` turns on logging, `gcs 10` listens on the ground station port for 10 s in the background and writes `gcs_out.txt`, and the bridge sends six cycles from the sample file. Then stop SITL (for example `kill %1` in the same terminal) and run `nval` on its log. In the bridge output, `autopilot=3` means ArduPilot answered, and each `[n]` line is one sample sent:
+- the hottest temperature
+- CPU
+- GPU load@clock (`None` when the sample has no clock)
+- RAM
+- input power
 
 Bridge output:
 
@@ -444,7 +449,13 @@ Props off until the last item; the flight controller on the desk, the Jetson pow
 5. **Failures.** Freeze the service (`sudo kill -STOP <PID>`), and it restarts after 10 s. Pull the Jetson's power: the flight controller keeps working, and the ground station sees the heartbeat of component 191 disappear. Ten cold starts in a row: the service comes up by itself every time.
 6. **With props**: only a tethered or netted hover at 1–2 m, 5 minutes, with the detector under load, nobody within 15 m (30 m for 7″ and larger) or everyone outside the net. Abort: land if the vehicle oscillates or drifts, a `CC hot` STATUSTEXT appears, or the battery reaches its landing reserve. Afterwards, check `NVAL` in the log.
 
-Hardware criteria: the board voltage ≥ 4.75 V at peak (Nano); the maximum temperature over 20 minutes at least 10 °C below software throttling (≤ 87 °C Nano, ≤ 89 °C Orin Nano); fps in the twentieth minute no lower than 90 % of the first; the GPU clock at ≥ 90 % load in the twentieth minute no lower than in the first; the UART loopback 100 out of 100 lines; `NVAL` with `SCom = 191` in the flight controller's log arrives at 1 Hz with no gaps longer than 3 s.
+Hardware criteria:
+- the board voltage ≥ 4.75 V at peak (Nano)
+- the maximum temperature over 20 minutes at least 10 °C below software throttling (≤ 87 °C Nano, ≤ 89 °C Orin Nano)
+- fps in the twentieth minute no lower than 90 % of the first
+- the GPU clock at ≥ 90 % load in the twentieth minute no lower than in the first
+- the UART loopback 100 out of 100 lines
+- `NVAL` with `SCom = 191` in the flight controller's log arrives at 1 Hz with no gaps longer than 3 s
 
 Self-check: the lab is done when (SITL) the parser gives the same values as above on the three sample lines, and you can recompute `ram_pct` and `cpu_pct` by hand; the bridge in SITL produces `NVAL` with `SCom = 191` in the DataFlash log, a `HEARTBEAT` from component 191 and a `STATUSTEXT` on the ground station side, and the `NVAL` count is explained; the power budget of your build and the board voltage for your wire have been calculated with the formula; (hardware, if you have a board) the `nvpmodel` mode table is filled in and the hardware criteria above are met.
 

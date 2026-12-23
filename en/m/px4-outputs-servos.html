@@ -169,7 +169,9 @@ constexpr timer_io_channels_t timer_io_channels[MAX_TIMER_IO_CHANNELS] = {
 	initIOTimerChannelCapture(io_timers, {Timer::Timer1, Timer::Channel2}, {GPIO::PortE, GPIO::Pin11}),
 };</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>How to read it. The order of lines in the second array is the output number: the first line is AUX1, the eighth AUX8, the ninth the CAP1 capture input. The order of lines in the first array is the timer index in the <code>PWM_AUX_TIMn</code> name. <code>DMA{…}</code> in a timer line means &quot;DShot possible&quot;.</p>
-<p>Task A. Make a table of the groups: timer, outputs, <code>TIMn</code> parameter, whether DShot is available. Then lay out: 4 DShot600 motors, 3 servos at 50 Hz, one camera trigger. Do not use the CAP1 input. The board has IO: outputs MAIN1–8 are available (groups MAIN1–2, MAIN3–4, MAIN5–8, PWM and OneShot only).</p>
+<p>Task A. Make a table of the groups:</p>
+<ul><li>timer</li><li>outputs</li><li><code>TIMn</code> parameter</li><li>whether DShot is available</li></ul>
+<p>Then lay out: 4 DShot600 motors, 3 servos at 50 Hz, one camera trigger. Do not use the CAP1 input. The board has IO: outputs MAIN1–8 are available (groups MAIN1–2, MAIN3–4, MAIN5–8, PWM and OneShot only).</p>
 <p>Task B. Find four conflicts in the plan (a teaching example, put together by hand):</p>
 <div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 11 · expand to read, or copy</summary><pre class="cli-block"><code>PWM_AUX_TIM0   -3
 PWM_AUX_TIM1   50

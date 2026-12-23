@@ -131,7 +131,10 @@ Add a second test: a geofence (`FENCE_ENABLE = 1`, 50 m radius) and a flight to 
 
 Self-check: the lab is done when Iris takes off in Gazebo to 10 m from MAVProxy and the RTF in hover is recorded, your world with the pole loads and the waypoint is moved so the route passes 3 m from the pole, the camera image is visible in ROS 2 and the frame rate from `ros2 topic hz` and the resolution are recorded, both scenario tests pass under pytest headless (takeoff–hold–land: climbs above 9 m and holds 10 ± 1 m; 50 m geofence: the vehicle takes the fence action) and the run time of each is recorded.
 
-**Reference answer for self-check.** Correct result: the test answers pass/fail by itself, without anyone looking at a screen. Typical wrong results: (1) the vehicle "hangs" on the ground and SITL does not see Gazebo: `GZ_SIM_SYSTEM_PLUGIN_PATH` is not set, or SITL was not started with the `JSON` model; (2) the RTF is well below 1: cameras and lidars on a weak machine, or rendering in a window; run the server without a GUI; (3) the bridge is running but there is no image topic in ROS 2: wrong name or type; check against `gz topic -l`.
+**Reference answer for self-check.** Correct result: the test answers pass/fail by itself, without anyone looking at a screen. Typical wrong results:
+1. the vehicle "hangs" on the ground and SITL does not see Gazebo: `GZ_SIM_SYSTEM_PLUGIN_PATH` is not set, or SITL was not started with the `JSON` model
+2. the RTF is well below 1: cameras and lidars on a weak machine, or rendering in a window; run the server without a GUI
+3. the bridge is running but there is no image topic in ROS 2: wrong name or type; check against `gz topic -l`.
 
 ## diagnostics
 - **Symptom:** SITL does not see Gazebo, the vehicle "hangs" on the ground

@@ -70,7 +70,12 @@ The gains from the configurator (“45”) are multiplied by the scale factors i
 - **Air mode**: PID works at zero throttle as well (`feature AIRMODE` or the AIR MODE mode), with a minimum idle (`motor_idle`; before 2025.12, `dshot_idle_value`); otherwise, the aircraft is uncontrollable in a zero-throttle descent.
 
 ### A worked example: where bounce-back comes from
-The log: after a sharp stick stop in roll, the gyro goes to −18% of the maneuver amplitude. Check in order: (1) are the D filters too low (delay)? `dterm_lpf1_dyn_max_hz` is 150, OK; (2) is there enough D? Moving the Damping slider 1.0 → 1.15 cuts bounce-back 18 → 11%, and the motors are warm; (3) is I-term relax on (`iterm_relax = RP`)? Yes; (4) the mechanics: the spectrum is clean. The result: Damping 1.15, an entry in the decision table. If the motors were running hot, the path would be the opposite: filters/mechanics, not D.
+The log: after a sharp stick stop in roll, the gyro goes to −18% of the maneuver amplitude. Check in order:
+1. are the D filters too low (delay)? `dterm_lpf1_dyn_max_hz` is 150, OK
+2. is there enough D? Moving the Damping slider 1.0 → 1.15 cuts bounce-back 18 → 11%, and the motors are warm
+3. is I-term relax on (`iterm_relax = RP`)? Yes
+4. the mechanics: the spectrum is clean
+The result: Damping 1.15, an entry in the decision table. If the motors were running hot, the path would be the opposite: filters/mechanics, not D.
 
 {{diagram:bf-pid-terms|PID in Betaflight: P and I from the error, D from the gyro (with D max), FF from the derivative of the setpoint; everything adds up to pidSum.}}
 
@@ -121,7 +126,12 @@ The Dynamic Idle page in the betaflight.com documentation (`docs/wiki/guides/cur
 ### thrust_linear: more gain at low throttle
 The formula (`flight/pid.c:338–342`, k = `thrust_linear`/100, `pid_init.c:392`): **output = x · (1 + k · (1 − x)²)**, where x is the throttle plus the PID correction, as a fraction of the motor range. Prop thrust grows roughly as the square of the RPM, so at low throttle 1 % of command hardly changes the thrust, and PID is “weak” there. Linearization raises the slope at zero to 1 + k (1.2 at 20, 1.4 at 40). At x = 1/3 the slope is 1 again, and above 1/3 it is **less** than 1: at 40 it drops to 0.87 at x = 2/3. This follows directly from the derivative 1 + k(1 − x)(1 − 3x).
 
-So that the hover point does not move, the collective throttle is divided in advance by 1 + (k − k²/2)·(1 − t)² (`pid.c:328–335`, `pid_init.c:393`). The compensation is approximate. With a hover at 0.30 and `thrust_linear` = 40 the throttle after compensation is 0.2593, the output 0.3162 (+5.4 %), and the local slope ≈ 1.07 (1.06 for +1 % of correction). The conclusion: on a 5″ that hovers at about 30 %, linearization changes almost nothing. It works in the zone x < 0.2: idle, falls, whoops, ESCs with 48–96 kHz PWM (`f-esc-firmware`). The description of the PID Tuning tab in the betaflight.com documentation (`docs/wiki/app/pid-tuning-tab.mdx`) calls 30–40 % a common value.
+So that the hover point does not move, the collective throttle is divided in advance by 1 + (k − k²/2)·(1 − t)² (`pid.c:328–335`, `pid_init.c:393`). The compensation is approximate. With a hover at 0.30 and `thrust_linear` = 40 the throttle after compensation is 0.2593, the output 0.3162 (+5.4 %), and the local slope ≈ 1.07 (1.06 for +1 % of correction). The conclusion: on a 5″ that hovers at about 30 %, linearization changes almost nothing. It works in the zone x < 0.2:
+- idle
+- falls
+- whoops
+- ESCs with 48–96 kHz PWM (`f-esc-firmware`)
+The description of the PID Tuning tab in the betaflight.com documentation (`docs/wiki/app/pid-tuning-tab.mdx`) calls 30–40 % a common value.
 
 The price: above a third of the range PID authority is slightly reduced, and the low end of the throttle travel feels different. The motor balance analysis in `bf-motor-balance` assumes `thrust_linear` = 0.
 

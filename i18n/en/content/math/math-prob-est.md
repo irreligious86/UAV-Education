@@ -32,7 +32,10 @@ The mean of N independent samples has variance σ²/N: averaging 100 samples red
 ### The Gaussian and why it is everywhere
 The density N(μ, σ²): p(x) = (1/(σ√(2π)))·exp(−(x − μ)²/(2σ²)). Within ±1σ lie 68 % of the values, within ±2σ 95 %, within ±3σ 99.7 %. The EKF innovation gates (`EK3_*_I_GATE`) are exactly "reject everything further than kσ." The Gaussian arises from the central limit theorem: the sum of many small independent contributions (thermal noise, vibration, quantization) is almost normally distributed, whatever the individual contributions look like. The second argument is practical: a Gaussian is fully described by two numbers, and linear operations on Gaussians give Gaussians. For a filter this means the state can be stored as (mean, covariance) rather than as a histogram.
 
-Where the Gaussian model breaks down: outliers (GPS multipath, a magnetic anomaly), with tails heavier than normal, hence the gates; quantization and saturation; noise that depends on the operating mode (vibration under throttle).
+Where the Gaussian model breaks down:
+- outliers (GPS multipath, a magnetic anomaly), with tails heavier than normal, hence the gates
+- quantization and saturation
+- noise that depends on the operating mode (vibration under throttle)
 
 ### Two measurements of the same thing
 Measurements z₁ with variance σ₁² and z₂ with σ₂² of the same quantity x. The best (minimum-variance, unbiased) linear estimate weights them by their inverse variances:

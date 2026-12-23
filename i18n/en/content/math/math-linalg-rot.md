@@ -102,7 +102,19 @@ FRD → FLU: (x, y, z) → (x, −y, −z). NED → ENU: (n, e, d) → (e, n, �
 > - **Safety:** no hardware, so no physical risk
 
 ### Step 1. The `rot.py` library
-Write 14 functions without libraries (only `math` and lists, or `numpy`): `dot`, `cross`, `norm`, `rot_x/rot_y/rot_z(angle)`, `euler_to_R(roll, pitch, yaw)`, `R_to_euler(R)`, `quat_mul(q1, q2)`, `quat_conj(q)`, `quat_to_R(q)`, `R_to_quat(R)`, `rotate_vec(q, v)`, `small_angle_update(q, omega, dt)`.
+Write 14 functions without libraries (only `math` and lists, or `numpy`):
+- `dot`
+- `cross`
+- `norm`
+- `rot_x/rot_y/rot_z(angle)`
+- `euler_to_R(roll, pitch, yaw)`
+- `R_to_euler(R)`
+- `quat_mul(q1, q2)`
+- `quat_conj(q)`
+- `quat_to_R(q)`
+- `R_to_quat(R)`
+- `rotate_vec(q, v)`
+- `small_angle_update(q, omega, dt)`
 
 ```python
 import numpy as np

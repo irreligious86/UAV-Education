@@ -43,10 +43,20 @@ ArduPilot: `RNGFND1_TYPE = 10` (MAVLink), `RNGFND1_ORIENT = 25` (down), `RNGFND1
 - `VISION_POSITION_ESTIMATE` (102), `VISION_SPEED_ESTIMATE` (103), `ODOMETRY` (331): pose/velocity from VIO or motion capture → the ArduPilot EKF as ExternalNav (`EK3_SRC1_POSXY = 6`), PX4 as external vision (`EKF2_EV_CTRL`). Time matters here (`usec` timestamps, TIMESYNC), and so do coordinate frames (FRD/NED vs FLU/ENU: the math-linalg-rot module).
 
 ### Debug messages
-To show your own value in the GCS and in the log without a dialect of your own: `NAMED_VALUE_FLOAT` (251), a name of up to 10 characters and a float; `NAMED_VALUE_INT` (252); `DEBUG_VECT` (250), a name and three floats. Mission Planner shows them in the Quick tab and graphs, ArduPilot writes received `NAMED_VALUE_FLOAT` messages to the log (`NVAL`), PX4 writes them to the ulog as debug topics. For a permanent integration, use your own dialect (the mav-protocol module) or `TUNNEL` (385).
+To show your own value in the GCS and in the log without a dialect of your own:
+- `NAMED_VALUE_FLOAT` (251), a name of up to 10 characters and a float
+- `NAMED_VALUE_INT` (252)
+- `DEBUG_VECT` (250), a name and three floats
+Mission Planner shows them in the Quick tab and graphs, ArduPilot writes received `NAMED_VALUE_FLOAT` messages to the log (`NVAL`), PX4 writes them to the ulog as debug topics. For a permanent integration, use your own dialect (the mav-protocol module) or `TUNNEL` (385).
 
 ### A Python implementation
-`examples/mavlink/virtual_rangefinder.py` is a complete component: its own compid (`MAV_COMP_ID_PERIPHERAL`), a heartbeat, reading `GLOBAL_POSITION_INT` to simulate a measurement, publishing `DISTANCE_SENSOR` at a set rate, range clamping. The structure (polling, sending at a fixed rate, the heartbeat separately) is the same for any sensor: replace `measurement_cm()` with reading a real lidar over UART/I2C, and you have a working driver.
+`examples/mavlink/virtual_rangefinder.py` is a complete component:
+- its own compid (`MAV_COMP_ID_PERIPHERAL`)
+- a heartbeat
+- reading `GLOBAL_POSITION_INT` to simulate a measurement
+- publishing `DISTANCE_SENSOR` at a set rate
+- range clamping
+The structure (polling, sending at a fixed rate, the heartbeat separately) is the same for any sensor: replace `measurement_cm()` with reading a real lidar over UART/I2C, and you have a working driver.
 
 ### An ESP32 implementation (C)
 On a microcontroller you use a generated C library (the header-only `c_library_v2` or your own from mavgen):
@@ -69,7 +79,11 @@ static void send_distance(uart_port_t uart, uint16_t dist_cm) {
 Receiving is byte by byte with `mavlink_parse_char(chan, byte, &msg, &status)` in the task that reads the UART. A separate FreeRTOS task sends the heartbeat once a second; sending from several tasks needs a mutex, or frames get interleaved on the UART. The ESP-IDF and UART details are in the comp-esp32 module.
 
 ### Testing a component
-A component is tested at three levels: (1) unit, the measurement/packing function (`test_component.py`, range clamping); (2) integration with a fake vehicle, checking the message arrives with the right compid and orientation; (3) SITL, checking the autopilot actually uses the data (`RFND.Dist` in the log matches what you sent, `RNGFND1` shows healthy in the status). Only the third level proves that the autopilot parameters and the message agree.
+A component is tested at three levels:
+1. unit, the measurement/packing function (`test_component.py`, range clamping)
+2. integration with a fake vehicle, checking the message arrives with the right compid and orientation
+3. SITL, checking the autopilot actually uses the data (`RFND.Dist` in the log matches what you sent, `RNGFND1` shows healthy in the status).
+Only the third level proves that the autopilot parameters and the message agree.
 
 {{diagram:mav-component-seq|The minimum for a "well-behaved" component: a HEARTBEAT with its own compid, the sensor data, parameters on request, and an answer to every command.}}
 

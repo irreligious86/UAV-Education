@@ -100,7 +100,11 @@ Relative (above home, `MAV_FRAME_GLOBAL_RELATIVE_ALT`, the default), absolute (a
 {{diagram:mission-jump-order|Execution order of the step 4 mission: DO commands run at leg boundaries, a DO_JUMP with a repeat count of 1 gives a second A–B pass, and with no RTL at the end the vehicle hovers in AUTO.}}
 
 ### Worked example: surveying a 300×200 m area
-Mission Planner → Survey (Grid): camera (sensor, focal length), altitude 80 m, overlap 75/65% → the planner calculates the line spacing and `DO_SET_CAM_TRIGG_DIST` itself; speed 8 m/s (from the camera's exposure time: blur ≤ 1 px → v·t_exp ≤ GSD); `NAV_TAKEOFF` 80, the survey lines, `DO_SET_CAM_TRIGG_DIST 0` at the end, `NAV_RETURN_TO_LAUNCH`. Checks: the elevation profile, the mission time against the battery capacity (`BATT_LOW_MAH` with a margin for RTL plus reserve capacity for the return), a geofence around the area. A run in SITL with the same mission file is mandatory.
+Mission Planner → Survey (Grid):
+- camera (sensor, focal length), altitude 80 m, overlap 75/65% → the planner calculates the line spacing and `DO_SET_CAM_TRIGG_DIST` itself
+- speed 8 m/s (from the camera's exposure time: blur ≤ 1 px → v·t_exp ≤ GSD)
+- `NAV_TAKEOFF` 80, the survey lines, `DO_SET_CAM_TRIGG_DIST 0` at the end, `NAV_RETURN_TO_LAUNCH`
+Checks: the elevation profile, the mission time against the battery capacity (`BATT_LOW_MAH` with a margin for RTL plus reserve capacity for the return), a geofence around the area. A run in SITL with the same mission file is mandatory.
 
 {{diagram:mission-alt-frames|Choosing the altitude frame in a mission: Relative for a flat area, Terrain when the terrain varies, Absolute when an altitude above mean sea level is specified.}}
 
@@ -166,7 +170,11 @@ print("mission upload:", ack.type)  # 0 = MAV_MISSION_ACCEPTED
 A mission upload is a dialog: the vehicle requests every item by number itself, so you cannot send them in one batch.
 
 ### Step 3. Scenarios on top of a route
-Write three scenarios that take the route as a parameter: "fly it", "fly it and take a photo at every waypoint" (`DO_DIGICAM_CONTROL`), "fly it with a motor failure at the second waypoint" (the switch from the Lua module). One route, three scenarios, and no coordinate edits. Run the motor-failure scenario in SITL only (a hexa or an X8 frame); on a real vehicle only on an octocopter, per `ap-heavy` step 3: 20 m or more, no payload, nobody within 30 m, a spotter.
+Write three scenarios that take the route as a parameter: "fly it", "fly it and take a photo at every waypoint" (`DO_DIGICAM_CONTROL`), "fly it with a motor failure at the second waypoint" (the switch from the Lua module). One route, three scenarios, and no coordinate edits. Run the motor-failure scenario in SITL only (a hexa or an X8 frame); on a real vehicle only on an octocopter, per `ap-heavy` step 3:
+- 20 m or more
+- no payload
+- nobody within 30 m
+- a spotter
 
 ### Step 4. DO_JUMP, DO_CHANGE_SPEED, and the end of the list: a SITL run
 This step was run on ArduCopter 4.7.2 SITL (the `+` frame, `--speedup 10`, pymavlink 2.4.50) with no MAVProxy and no GCS. The route is a 100 × 100 m square at 20 m, the `ROUTE` dictionary (data); the plan is a list of commands (the scenario): takeoff, a speed of 5 m/s, waypoints A and B, a `DO_JUMP` to A with a repeat count of 1, a speed of 10 m/s, waypoints C and D. There is deliberately **no** RTL at the end, so you can see what Copter does when the list runs out. The script uploads the mission, downloads it back into a `QGC WPL 110` file, flies it, and prints the time of every leg and the top speed on it. Run it with `mkdir run && cd run && python3 ../mission_lab.py ~/ardupilot`; it takes about 1 min of real time.
@@ -295,7 +303,11 @@ What to read in the output. `MISSION_ACK type 0` means the upload was accepted. 
 
 **Automatic log check:** `check_lab_log.py <log.bin> --lab mission` checks that AUTO was engaged, there are ≥ 3 navigation commands, there are "Reached" messages, there is an RTL/LAND at the end, satellites ≥ 6, and there are no EKF/GPS errors.
 
-**Reference for the self-check.** Step 2: the script prints `mission upload: 0`, which is `MAV_MISSION_ACCEPTED`; if it hangs on the upload, the items were sent in one batch without waiting for the requests: the vehicle requests each one by number itself; if it prints 13 (`MAV_MISSION_INVALID_SEQUENCE`), the `seq` field of an item does not match its position in the list: the waypoints start at seq 2, after home and TAKEOFF. Step 3: all three scenarios receive the same `ROUTE` as a parameter, and there is not a single coordinate in the scenario code, so changing the route requires no scenario edits. The automatic check passes on every item for the log of every run: AUTO engaged, at least three navigation commands, "Reached" present, RTL/LAND at the end. Step 4, typical wrong results: (1) after the jump waypoints 3–4 are flown three times, because `param2` is 2 (N repeats give N + 1 passes); (2) the speed on the first leg is 10 m/s instead of 5, because `DO_CHANGE_SPEED` was placed after waypoint A and not before it, so it applies only from the next leg; (3) the vehicle "hung" after waypoint D, which is not a fault but the end of a list with no RTL; (4) the upload was refused, because the script sent `MISSION_COUNT` in the first seconds after SITL started.
+**Reference for the self-check.** Step 2: the script prints `mission upload: 0`, which is `MAV_MISSION_ACCEPTED`; if it hangs on the upload, the items were sent in one batch without waiting for the requests: the vehicle requests each one by number itself; if it prints 13 (`MAV_MISSION_INVALID_SEQUENCE`), the `seq` field of an item does not match its position in the list: the waypoints start at seq 2, after home and TAKEOFF. Step 3: all three scenarios receive the same `ROUTE` as a parameter, and there is not a single coordinate in the scenario code, so changing the route requires no scenario edits. The automatic check passes on every item for the log of every run: AUTO engaged, at least three navigation commands, "Reached" present, RTL/LAND at the end. Step 4, typical wrong results:
+1. after the jump waypoints 3–4 are flown three times, because `param2` is 2 (N repeats give N + 1 passes)
+2. the speed on the first leg is 10 m/s instead of 5, because `DO_CHANGE_SPEED` was placed after waypoint A and not before it, so it applies only from the next leg
+3. the vehicle "hung" after waypoint D, which is not a fault but the end of a list with no RTL
+4. the upload was refused, because the script sent `MISSION_COUNT` in the first seconds after SITL started.
 
 Self-check: the lab is done when in step 2 the script prints `mission upload: 0`; in step 3 three scenarios use one `ROUTE` with no coordinates in the code; in step 4 you get `MISSION_ACK type 0`, the downloaded file matches the plan table line by line (codes 16, 22, 178, 16, 16, 177, 178, 16, 16), the order of `Reached` is 3, 4, 3, 4, 7, 8, the speed on legs 3–4 is 5.0 ± 0.2 m/s and on legs 7–8 it is 10 ± 0.3 m/s, the time of the 100-meter legs is 20–23 s at 5 m/s and 13.5–15.5 s at 10 m/s, and 20 s after waypoint 8 the mode is AUTO with the vehicle armed at 20 ± 0.5 m; if you add `NAV_RETURN_TO_LAUNCH` at the end and run it again, the vehicle lands at home and disarms.
 

@@ -76,7 +76,15 @@ python -m pymavlink.tools.mavgen --lang=Python3 --wire-protocol=2.0 --output=myd
 python -m pymavlink.tools.mavgen --lang=C --wire-protocol=2.0 --output=generated/ mydialect.xml
 ```
 
-Rules that save days of debugging: the msgid of a new message must not collide with existing ones; after changing the XML, rebuild **every** side (autopilot, companion, GCS); check the generated CRC_EXTRA in both places. For experiments without rebuilding the autopilot there are ready-made general-purpose messages: `NAMED_VALUE_FLOAT` (251), `NAMED_VALUE_INT` (252), `DEBUG_VECT` (250), `TUNNEL` (385, arbitrary bytes with a payload type).
+Rules that save days of debugging:
+- the msgid of a new message must not collide with existing ones
+- after changing the XML, rebuild **every** side (autopilot, companion, GCS)
+- check the generated CRC_EXTRA in both places
+For experiments without rebuilding the autopilot there are ready-made general-purpose messages:
+- `NAMED_VALUE_FLOAT` (251)
+- `NAMED_VALUE_INT` (252)
+- `DEBUG_VECT` (250)
+- `TUNNEL` (385, arbitrary bytes with a payload type)
 
 ### Packet signing
 A signed frame (incompat_flags bit 0) carries 13 bytes: link_id (1), timestamp (6 bytes, in units of 10 µs since January 1, 2015), signature (the first 6 bytes of a SHA-256 hash of "secret key + header + payload + CRC + link_id + timestamp"). The receiver checks the signature and that the timestamp increases monotonically: this protects against both spoofing and replay of a captured frame.

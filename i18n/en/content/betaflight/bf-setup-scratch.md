@@ -185,7 +185,12 @@ ibata_scale: 400 -> 351; same flight would read 1031 mAh (-0.1 % vs charger)
 Strictly speaking, the offset is part of the mAh too: 0.23 A for the 6 minutes from power-up to disconnection is 23 mAh. The exact formula 400 × (905 − 23) / (1032 − 23) gives 350 instead of 351, a difference of 0.3 %. The current in flight is tens of times the quiescent current, so the offset is set first, then the scale, and a control flight checks both corrections.
 
 ### Step 5. Modes and arming
-Step 11. Setup from a clean `eeprom.bin` in a single CLI batch: ARM on AUX1 (1700–2100), ANGLE on AUX2, the FAILSAFE mode (id 27) on AUX3, the PWM protocol (SITL has no DShot). The actual output, with the `Allowed …` lines removed:
+Step 11. Setup from a clean `eeprom.bin` in a single CLI batch:
+- ARM on AUX1 (1700–2100)
+- ANGLE on AUX2
+- the FAILSAFE mode (id 27) on AUX3
+- the PWM protocol (SITL has no DShot)
+The actual output, with the `Allowed …` lines removed:
 
 ```text
 # status
@@ -206,7 +211,13 @@ Rebooting
 SITL exit code after save: 0
 ```
 
-Five arming disable flags are five reasons why the aircraft will not arm: no RC, the horizon is unknown, the boot time has not elapsed, the CLI is open, no motor protocol is selected. Each following step clears its own flag.
+Five arming disable flags are five reasons why the aircraft will not arm:
+- no RC
+- the horizon is unknown
+- the boot time has not elapsed
+- the CLI is open
+- no motor protocol is selected
+Each following step clears its own flag.
 
 ### Step 6. Arming and failsafe from a switch
 Step 12. The script starts SITL and does three things: it sends RC packets (a `double` timestamp + 16 × `uint16`) to UDP 9004, feeds the FDM of a stationary aircraft to 9003 and reads the motor outputs from 9002. It takes the arming flags from `MSP_STATUS_EX` (150) over TCP 5761:
@@ -310,7 +321,10 @@ Props off until item 13. The first power-up after soldering goes through a smoke
 
 **1. Firmware (step 1).** Save the `diff all` of the old firmware to a file. In Betaflight App: the board target, a Cloud Build with the options for this aircraft (CRSF, DShot, OSD SD or HD, GPS, a magnetometer if there is one, the VTX protocol), Full chip erase (bf-intro; the checklist for moving from 4.5 is there too).
 
-**2. Orientation and ports (steps 2–3).** In the Setup tab tilt the aircraft: the model must follow the movement. If the board is rotated, set `align_board_yaw`. In Ports: the receiver UART → Serial Rx; GPS (if there is one) → GPS; VTX → Peripherals: SmartAudio or Tramp for analog, MSP + `osd_displayport_device = MSP` for HD (bf-ports, link-vtx).
+**2. Orientation and ports (steps 2–3).** In the Setup tab tilt the aircraft: the model must follow the movement. If the board is rotated, set `align_board_yaw`. In Ports:
+- the receiver UART → Serial Rx
+- GPS (if there is one) → GPS
+- VTX → Peripherals: SmartAudio or Tramp for analog, MSP + `osd_displayport_device = MSP` for HD (bf-ports, link-vtx)
 
 **3. Receiver and channels (steps 4–5).** Receiver: Serial, `serialrx_provider = CRSF`. ELRS bind: a binding phrase, and the major ELRS versions on the TX and the RX must match (4.x with 4.x; 3.x and 4.x do not link with each other). An on-board SPI receiver under Betaflight 2025.12 is ELRS 3, so a module on 4.x needs a separate receiver on a UART (link-elrs). The radio: `map AETR1234`. CRSF in Betaflight gives 988–2012 µs (`rx/crsf.c`: 172 → 988, 1811 → 2012). Fill in the channel table:
 
@@ -363,7 +377,12 @@ Self-check: the lab is complete when:
 - **SITL**: Betaflight SITL is built (the lab was captured on 4.5-maintenance). Your repository holds a `diff all` with `aux` for ARM, ANGLE and FAILSAFE and `failsafe_switch_mode`; its `set`/`aux`/`feature` lines match step 7. The script log shows the same sequence as in step 6: an arm (`armed=1`, motors 0.07), the `THROTTLE` block, the triggering of `FAILSAFE`/`BOXFAILSAFE` and the `ARMSWITCH` block (in 2025.12, `ARM_SWITCH`) after failsafe. Restoring the diff into a clean SITL was checked: the repeated `diff all` matched the original. The calculation of `vbat_scale`, `ibata_offset` and `ibata_scale` was done with the formulas from the source and on the example data gives 112, 230 mA and 351.
 - **Hardware**: the channel table is filled in, the motor order and direction correspond to `QUADX`, and calibration is done for PWM ESCs. The voltage error is less than 0.05 V per cell at two points, and the FC's mAh is within 5 % of the charger. Stage 2 failsafe is recorded. The Blackbox log of a 60-second hover and the `diff all` from the real aircraft are saved; the hover throttle (the median of `rcCommand[3]`) is written in the aircraft log and lies between 12 and 60 %.
 
-**Reference for self-check.** The SITL part is correct if the log lines match step 6 in meaning: an arm attempt with the throttle at 1300 gives `armed=0` and `['THROTTLE', 'ARMSWITCH']`; throttle 1400 while armed gives an output of 0.412; the FAILSAFE switch gives `armed=0` already after 0.1 s; after it, arming is possible only through a lowered switch. If the `ANGLE` flag remains and there is no arm at all, the script is not feeding FDM, and the horizon is not estimated. If failsafe did not disarm immediately, the config does not have `failsafe_switch_mode = STAGE2`. An `ibata_scale` of 350 instead of 351 in the battery calculation is not a mistake: that is the exact formula with the offset taken into account (a difference of 0.3 %). On hardware the hover throttle of a typical 5″ on 6S is 20–35 %; a value outside 12–60 % means a problem with the propulsion system or the weight, not with the setup.
+**Reference for self-check.** The SITL part is correct if the log lines match step 6 in meaning:
+- an arm attempt with the throttle at 1300 gives `armed=0` and `['THROTTLE', 'ARMSWITCH']`
+- throttle 1400 while armed gives an output of 0.412
+- the FAILSAFE switch gives `armed=0` already after 0.1 s
+- after it, arming is possible only through a lowered switch
+If the `ANGLE` flag remains and there is no arm at all, the script is not feeding FDM, and the horizon is not estimated. If failsafe did not disarm immediately, the config does not have `failsafe_switch_mode = STAGE2`. An `ibata_scale` of 350 instead of 351 in the battery calculation is not a mistake: that is the exact formula with the offset taken into account (a difference of 0.3 %). On hardware the hover throttle of a typical 5″ on 6S is 20–35 %; a value outside 12–60 % means a problem with the propulsion system or the weight, not with the setup.
 
 ## diagnostics
 - **Symptom:** `make TARGET=SITL` stops with `arm-none-eabi-gcc not in the PATH`

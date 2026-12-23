@@ -105,7 +105,18 @@ The FAILSAFE mode on an AUX channel lets you trigger failsafe without turning th
 ### GPS Rescue: what it needs to work
 A GPS with a fix of ≥ `gps_rescue_min_sats` (8 by default) **before arming** (home is recorded on arming), `gps_rescue_min_start_dist` (the minimum distance; closer than that, the plain landing/DROP logic applies), the return altitude `gps_rescue_alt_mode` (MAX_ALT / FIXED_ALT / CURRENT_ALT) and `gps_rescue_return_alt`, the speeds `gps_rescue_ground_speed`, `gps_rescue_ascend_rate/descend_rate`, the descent and landing `gps_rescue_descent_dist` (the distance from which the descent begins), `gps_rescue_descend_rate`, `gps_rescue_disarm_threshold` (disarm on impact), `gps_rescue_initial_climb`; without a compass the heading is taken from GPS while moving, which is why Rescue first climbs and flies, “feeling out” the heading; with a compass (`mag_hardware`) it is more reliable. The sanity checks (`gps_rescue_sanity_checks`) abort Rescue if the distance is growing or the aircraft is falling. Test only in an open area, with the GPS RESCUE switch, at a moderate altitude and distance, with a finger on the mode switch and a spotter; leave `gps_rescue_allow_arming_without_fix` OFF, because otherwise Rescue has no home and is useless.
 
-**Where to start.** The Betaflight 2025.12.5 defaults (`pg/gps_rescue_multirotor.c`): `gps_rescue_min_start_dist` 15 m, `gps_rescue_alt_mode` MAX_ALT, `gps_rescue_initial_climb` 10 m, `gps_rescue_return_alt` 30 m, `gps_rescue_ground_speed` 750 (7.5 m/s), `gps_rescue_ascend_rate` 750 (7.5 m/s), `gps_rescue_descent_dist` 20 m, `gps_rescue_descend_rate` 150 (1.5 m/s), `gps_rescue_disarm_threshold` 30, `gps_rescue_min_sats` 8. Change them for the site (a course guideline): set the return altitude above the tallest obstacle on the route with a margin, and the return speed below what the aircraft can hold against the wind (`ops-weather`); leave the rest until a switch test shows a reason. The next subsection gives an example of the changes for a 7".
+**Where to start.** The Betaflight 2025.12.5 defaults (`pg/gps_rescue_multirotor.c`):
+- `gps_rescue_min_start_dist` 15 m
+- `gps_rescue_alt_mode` MAX_ALT
+- `gps_rescue_initial_climb` 10 m
+- `gps_rescue_return_alt` 30 m
+- `gps_rescue_ground_speed` 750 (7.5 m/s)
+- `gps_rescue_ascend_rate` 750 (7.5 m/s)
+- `gps_rescue_descent_dist` 20 m
+- `gps_rescue_descend_rate` 150 (1.5 m/s)
+- `gps_rescue_disarm_threshold` 30
+- `gps_rescue_min_sats` 8
+Change them for the site (a course guideline): set the return altitude above the tallest obstacle on the route with a margin, and the return speed below what the aircraft can hold against the wind (`ops-weather`); leave the rest until a switch test shows a reason. The next subsection gives an example of the changes for a 7".
 
 ### A worked example: 7" long range
 `failsafe_procedure = GPS-RESCUE`, `failsafe_delay = 10` (1 s: at 250 Hz that is 250 lost packets, an unmistakable loss), `gps_rescue_min_sats = 8`, `gps_rescue_alt_mode = MAX_ALT` (return at the maximum altitude of the flight + a margin), `gps_rescue_return_alt = 50`, `gps_rescue_ground_speed = 1000` (10 m/s), `gps_rescue_descend_rate = 150`, `rxfail 5 s 1700` (the ANGLE channel), ELRS: over CRSF the receiver itself stops sending channels on link loss; on an SBUS output both modes are suitable, `No Pulses` (no frames) and `Last Position` (frames keep coming with the failsafe flag, and Betaflight reads it in `rx/sbus_channels.c`); “No Pulses” is mandatory only where there is no flag (PWM/PPM outputs), otherwise Stage 1 will not start; the LQ warning in the OSD. The check: on the ground without props, turn the radio off (without arming, failsafe does not start, and the OSD shows only `RXLOSS`); test the stages with the FAILSAFE switch while armed without props; in the field, test with the switch at 30 m of altitude and 60 m from home, with a spotter, ready to take over.

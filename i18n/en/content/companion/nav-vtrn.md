@@ -216,7 +216,12 @@ The output was recorded on Copter-4.6.3; in 4.7.x `SIM_GPS_DISABLE = 1` is calle
    vision estimate vs truth at frame time (TRACKING): median 0.44 m, p90 0.77 m, max 2.14 m; heading correction learned from the map +2.0 deg
 ```
 
-What to write down. (1) The `GPS2(vision)-vs-truth` column of 2.2 m is the age of the measurement: `GPS2_RAW` describes the middle of the VO step, 0.2–0.3 s ago at 10 m/s; the error of the estimate itself at frame time is 0.44 m. (2) After the GNSS loss the EKF stays within 2 m of the truth. (3) The EKF did not accept the false +60 m for 4 s: the `EKF_GPS_GLITCHING` flag (0x8000) was set, the error grew from 0.4 to 1.8 m on inertial navigation and came back after `Glitch cleared`. (4) RTL brought the vehicle back to the takeoff point with an error of about 1 m at 100 m altitude; the last 45 m used the `EK3_SRC2` set (optical flow + rangefinder), with touchdown at 4.1 m. The dataflash log shows the same (`python3 dfsum.py sitl-run/logs/00000001.BIN`, in `examples/nav-vtrn/`):
+What to write down.
+1. The `GPS2(vision)-vs-truth` column of 2.2 m is the age of the measurement: `GPS2_RAW` describes the middle of the VO step, 0.2–0.3 s ago at 10 m/s; the error of the estimate itself at frame time is 0.44 m.
+2. After the GNSS loss the EKF stays within 2 m of the truth.
+3. The EKF did not accept the false +60 m for 4 s: the `EKF_GPS_GLITCHING` flag (0x8000) was set, the error grew from 0.4 to 1.8 m on inertial navigation and came back after `Glitch cleared`.
+4. RTL brought the vehicle back to the takeoff point with an error of about 1 m at 100 m altitude; the last 45 m used the `EK3_SRC2` set (optical flow + rangefinder), with touchdown at 4.1 m.
+The dataflash log shows the same (`python3 dfsum.py sitl-run/logs/00000001.BIN`, in `examples/nav-vtrn/`):
 
 ```text
 on GPS2 (vision) from t = 127.7 s: 1498 XKF4 samples, SP max 8.13, SP median 0.04, SV max 0.95; samples with SP > 1: 42; |IPE| max 60.2 m
