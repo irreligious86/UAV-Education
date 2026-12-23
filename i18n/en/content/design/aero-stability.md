@@ -211,7 +211,11 @@ The polar: (L/D)max = 11.3 at 10.8 m/s, but that is only 1.15·V_s. Set `AIRSPEE
 5. **Glide test:** at 100 m, in calm air or into the wind, set the throttle to zero and hold a constant speed for 15–20 s. Repeat for 10, 12 and 14 m/s. L/D = V/w (airspeed from `CTUN.As`, sink rate from the barometric altitude `BARO.Alt`). Plug the L/D into `cd0_from_glide()` and recompute the polar with the real C_D0. Keep in mind that in FBWA, with the throttle below `TRIM_THROTTLE`, `STAB_PITCH_DOWN` (2° by default) is added to the pitch, so hold the speed with the stick, not by pitch angle.
 6. **Log:** record a stretch of steady cruise of ≥ 30 s in FBWA. Read the mean `PIDP.I` and the offset of the elevator output in `RCOU` from `SERVOn_TRIM` (on INAV, the pitch I term in Blackbox).
 
-Hardware criteria: the CG within ±3 mm of the calculated point; the airplane recovers from the dive test by itself; in cruise the mean `PIDP.I` is close to zero and does not systematically change sign (as an estimate, no more than ~10 % of the elevator range); the measured L/D differs from the calculated one by no more than 25 %, otherwise recompute C_D0.
+Hardware criteria:
+- the CG within ±3 mm of the calculated point
+- the airplane recovers from the dive test by itself
+- in cruise the mean `PIDP.I` is close to zero and does not systematically change sign (as an estimate, no more than ~10 % of the elevator range)
+- the measured L/D differs from the calculated one by no more than 25 %, otherwise recompute C_D0
 
 Self-check: the lab is done when both parts are complete. Calculation (no hardware): the script has been run for your airframe or for the Skywalker 1830 example, and you have recorded the MAC, V_h, NP, the CG for a 10 % margin, and (L/D)max, V_md, V_mp, V_s (for the Skywalker 1830 example the numbers match the step 2 output and the step 3 discussion: NP at 115 mm for V_h = 0.6, margin 11 % at 90 mm and 6.6 % at 100 mm, (L/D)max = 11.3 at 10.8 m/s; for your own airframe the margin falls within 5–15 %), and `AIRSPEED_MIN` and `AIRSPEED_CRUISE` are justified by the polar. Hardware: the airplane is balanced at the calculated point ±3 mm, the dive test and the glide test with the C_D0 recalculation are done, and the sign and size of `PIDP.I` in the cruise log are explained by the CG or the trim.
 

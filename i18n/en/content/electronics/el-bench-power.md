@@ -331,7 +331,23 @@ Output off. Fix one thermocouple on the top of the BEC's IC with paste and polyi
 Only with a load, a pack with a balance lead and the safety rules from the card. Balance-charge the pack to full. Check the polarity with the multimeter, fuse in the positive lead, cell checker on the balance lead, thermocouple on the middle cell's wrap, pack in the fireproof bag. Load in CC (never CV) at the base current from part 4: at most 1C and at most half the load's envelope at full charge. Set the cut-off for the chemistry in the load's battery-test function and test it first on the lab supply (Von alone does not stop the discharge when Von Latch is on). A sample of the voltage every minute or the load's own log. Ah, Wh, mean voltage; a short step to twice the current for the DC resistance (2C at a 1C base, so it must stay within the cell's continuous rating), read 1 s after the step. Stop on any of the card's abort signs. Write the current, the cut-off and the room temperature, then put the pack on storage charge.
 
 ### Step 6. The table
-One row per measurement: point, instrument, set value, measured value, norm (datasheet or course rule), conclusion. For the temperatures: part, sensor and where it sat, air temperature, steady-state temperature, rise, T_J at 40 °C, limit, U, verdict.
+One row per measurement:
+- point
+- instrument
+- set value
+- measured value
+- norm (datasheet or course rule)
+- conclusion
+For the temperatures:
+- part
+- sensor and where it sat
+- air temperature
+- steady-state temperature
+- rise
+- T_J at 40 °C
+- limit
+- U
+- verdict
 
 ### What should come out and what to write down
 - **First power-up:** CV within 1 s, the current within the expected value; if not, where the short was.
