@@ -1,6 +1,7 @@
 """Tests of lab.py on a tiny synthetic source tree shaped like Betaflight 4.5.3.
 
-Set BF_SRC to a real 4.5.3 checkout to also check the lesson's numbers on the real tables.
+Set BF_SRC_45 to src/main of a real 4.5.x checkout (with src/link next to it) to also check the lesson's numbers
+on the real tables; the same variable the other bf-* labs use.
 """
 import os
 import subprocess
@@ -172,9 +173,13 @@ def test_flash_budget(tree, capsys):
     assert "490 KB on F411: does not fit, the linker reports FLASH1 overflowed by 10 KB" in out
 
 
-@pytest.mark.skipif(not os.environ.get("BF_SRC"), reason="set BF_SRC to a Betaflight 4.5.3 checkout")
+REAL = Path(os.environ["BF_SRC_45"]).resolve().parents[1] if os.environ.get("BF_SRC_45") else None
+
+
+@pytest.mark.skipif(REAL is None or not (REAL / "src" / "link").is_dir(),
+                    reason="set BF_SRC_45 to src/main of a Betaflight 4.5.x checkout that also has src/link")
 def test_lesson_numbers_on_real_tree():
-    out = subprocess.run([sys.executable, "-I", str(LAB), os.environ["BF_SRC"]],
+    out = subprocess.run([sys.executable, "-I", str(LAB), str(REAL)],
                          capture_output=True, text=True, check=True).stdout
     for expected in ["feature GPS                        -> unavailable",
                      "-> Enabled LED_STRIP",

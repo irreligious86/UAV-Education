@@ -32,5 +32,6 @@ ones that go with them (`GPS` takes `GPS_RESCUE`, `GPS_UBLOX`, `GPS_NMEA`, `GPS_
 `GPS_LAP_TIMER`; `LED_STRIP` takes `LED_STRIP_STATUS_MODE`, which the `led` command needs). Commands other
 than `batch`, `feature`, `set ... = ...` and `save` are only checked for existence.
 
-Tests: `python3 -m pytest -q examples/bf-custom/tests` (a small synthetic tree; set `BF_SRC` to a 4.5.3
-checkout to also check the lesson's numbers on the real tables).
+Tests: `python3 -m pytest -q examples/bf-custom/tests` (a small synthetic tree; set `BF_SRC_45` to `src/main` of a
+4.5.x checkout that also has `src/link` to check the lesson's numbers on the real tables; the output is the same
+on 4.5.3 and 4.5.5).
