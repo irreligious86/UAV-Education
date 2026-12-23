@@ -99,6 +99,8 @@ Why the ESP32 hits a ceiling: code executes from external SPI flash through a ca
 3. On the PC, instead of the ESP32: a USB-UART and a terminal (`picocom -b 115200 /dev/ttyUSB0`). Pass criterion: a line of 200+ characters makes the round trip without loss.
 4. Only after that, the ESP32.
 
+**Wiring and the terminal.** The USB-UART adapter goes to the radio's AUX1 port: adapter TX to the port's RX, adapter RX to the port's TX, ground to ground; the adapter's power pin stays unconnected. On the PC, install the terminal once (`sudo apt install picocom`) and find the adapter with `ls /dev/ttyUSB*` (it may also appear as `/dev/ttyACM0`). If picocom answers `Permission denied`, add yourself to the `dialout` group (`sudo usermod -aG dialout $USER`, then log out and back in). Ctrl+A, then Ctrl+X closes picocom. The course does not include `echo.lua` yet. Until it does, check the direction this lab actually uses, radio to ESP32: put the step 3 widget on the radio, and picocom shows one `S,…` line every half second, for example `S,,0,0.00,0` (the second field is the flight mode name of your model and may be empty; with no aircraft there is no telemetry, so battery and RSSI are 0).
+
 ### Step 2. ESP32 firmware skeleton (PlatformIO, Arduino)
 ```cpp
 #include <Arduino.h>
@@ -161,6 +163,8 @@ void loop() {
 }
 ```
 
+**Where to put it and how to flash it.** This block is the ESP32's whole program. Make a PlatformIO project for your board with the Arduino framework (in VS Code: PlatformIO → New Project, or `pio project init --board <your board> --project-option "framework=arduino"`), put the block into `src/main.cpp` in place of what is there, and change pins 18 and 17 in `Serial1.begin` to pins that are free on your board. `pio run -t upload` builds and flashes it; `pio device monitor -b 115200` shows the debug port. As written, the skeleton prints nothing, so the monitor stays empty. To see the stream and the transition times that the results section asks for, add `Serial.printf("%lu %s\n", now, line.c_str());` right after the `readStringUntil` line, and `Serial.printf("%lu GROUND\n", millis());` and `Serial.printf("%lu FLIGHT\n", millis());` at the end of `enterGround()` and `enterFlight()`. On an ESP32-S3 board whose USB goes straight into the chip (no separate USB-UART chip), `Serial` goes to USB only with `build_flags = -DARDUINO_USB_CDC_ON_BOOT=1` in `platformio.ini`. Replace `change-me` with your own password of at least 8 characters, or `softAP` refuses it.
+
 ### Step 3. An EdgeTX widget with a shared tick()
 ```lua
 -- companion.lua (widget): send the S-line every 500 ms whether visible or not
@@ -189,6 +193,8 @@ end
 
 return { name = "Companion", create = create, update = update, refresh = refresh, background = background }
 ```
+
+**Where to put it on the radio.** Widgets work only on radios with a color screen. EdgeTX looks for each widget in its own folder on the SD card, in a file named `main.lua`, and the folder name may be at most 8 characters: save this block as `/WIDGETS/COMPAN/main.lua` (`companion.lua` in its first line is only its name in the course). Copy it with the SD card in a card reader, or with the radio plugged in over USB as a storage device. Then add the widget to one of the model's screens: pick a zone in the screen setup and choose `Companion`. AUX1 must be in Lua mode at 115200, as in step 1, or `serialWrite` sends nothing. Arm here is switch SA: `getValue("sa")` gives −1024 or 1024 in the end positions (0 in the middle of a three-position switch), so `> 0` is one end. With no aircraft powered, flip SA and watch picocom: the third field must become 1 in your arm position; if you arm with another switch, put its name in place of `"sa"`.
 
 The source of truth for "arm" is the switch plus the heartbeat, not the state from CRSF telemetry: that may be missing or late.
 
