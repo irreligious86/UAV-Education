@@ -16,7 +16,7 @@ related:
 next:
   - bf-intro
 source: i18n/en/content/tools/tools-overview.md
-source_hash: 98527f293587
+source_hash: 5e5f8993e943
 ---
 
 ## summary
@@ -219,6 +219,8 @@ git("commit", "-q", "-am", "sitl-copter: RTL_ALT_M 15->30: return above 25 m tre
 print(git("log", "--oneline"))
 print(git("diff", "-U0", "HEAD~1", "--", "drones"))
 ```
+
+**Куди покласти і як запустити.** Збережи блок як `tools_lab.py` у будь-якій теці. Потрібні два термінали. У першому запусти SITL з кореня своєї копії ArduPilot (`cd ~/ardupilot`, щоб знайшовся `Tools/…` з команди); якщо `arducopter` немає в PATH, пиши замість нього `build/sitl/bin/arducopter`. У другому, з активованим venv, запусти `python3 tools_lab.py tcp:127.0.0.1:5820 ~/lab-repo`: екземпляр `-I 6` слухає TCP 5760 + 10 · 6 = 5820, а `~/lab-repo` — нова тека, яку скрипт створює і робить git-репозиторієм, з ім'ям і поштою-заглушкою лише всередині нього. Через дві паузи прогін триває півтори хвилини й довше; після нього `git -C ~/lab-repo log --oneline` показує два коміти.
 
 Вивід прогону в оточенні автора (ArduCopter 4.7.2 SITL, Python 3.13):
 

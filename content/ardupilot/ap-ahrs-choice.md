@@ -30,7 +30,7 @@ related:
 next:
   - est-alt-sources
 source: i18n/en/content/ardupilot/ap-ahrs-choice.md
-source_hash: 9cf4581d496e
+source_hash: fb78a0380608
 ---
 
 ## summary
@@ -289,6 +289,8 @@ elif exp == 'lane':
 sitl.terminate()
 ```
 
+**Как запустить.** Сохрани блок как `ahrs_lab.py` в корне своей копии ArduPilot (`~/ardupilot`) и запускай оттуда: он стартует `build/sitl/bin/arducopter` и читает `Tools/autotest/default_params/copter.parm` по этим относительным путям. Нужен только pymavlink (`python3 -m pip install pymavlink`). Если pip отвечает `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), сначала сделай виртуальное окружение, как в `tools-overview`: `python3 -m venv .venv`, затем `source .venv/bin/activate`, и поставь снова. Скрипт сам запускает SITL, без MAVProxy: `python3 ahrs_lab.py gpsloss` для шага 3, `flow` для шага 4 (с `flow.parm` из шага 4 в той же папке) и `lane` для шага 5; второй аргумент меняет экземпляр (по умолчанию 5, TCP 5810), если другой SITL уже работает. Прогон идёт около двух минут реального времени и в конце останавливает SITL. Строки загрузки ниже появятся, только если в строке `pump(45, …)` поменять `quiet=True` на `quiet=False`. У шагов 2 и 6 своего режима нет: замени строки между `pump(45, quiet=True)` и `sitl.terminate()` командами шага, для шага 2 например `setp('AHRS_EKF_TYPE', 0); mode('STABILIZE'); m.arducopter_arm(); pump(10)`. Логи dataflash, с записями `XKF4` шага 5, ложатся в `logs/` той же папки, и `mavlogdump.py --types XKF4 logs/<самый новый>.BIN` их печатает (`logs/LASTLOG.TXT` хранит номер самого нового).
+
 Загрузка (первые 45 с, в моём прогоне печатались без `quiet`):
 
 ```
@@ -443,6 +445,8 @@ while (r := log.recv_match(type=['SIM', 'POS', 'XKF2', 'XKF4', 'MSG'])) is not N
         print(f'{t:7.1f} POS err vs truth {math.hypot(dn, de):.1f} m wind_est N={wind[0]:.1f} E={wind[1]:.1f}'
               f' SS=0x{xkf4.SS:x}')
 ```
+
+**Как запустить.** Сохрани этот блок как `poserr.py`. Первый аргумент — папка, из которой ты запускал SITL самолёта (скрипт читает самый новый `.BIN` в её `logs/`), дальше начало и конец окна в секундах с загрузки и шаг печати, например `python3 poserr.py ~/plane-run 100 180 5` вокруг провала GPS 110–170 с. Готового скрипта для самого полёта самолёта в уроке нет: из пустой папки запусти `~/ardupilot/build/sitl/bin/arduplane -S -w --model plane --defaults ~/ardupilot/Tools/autotest/models/plane.parm`, выставь `SIM_WIND_SPD`, `SIM_WIND_DIR` и `ARSPD_USE`, как написано выше, и пролети TAKEOFF и LOITER из MAVProxy или строками pymavlink, как в `ap-sitl`.
 
 Вывод (GPS выключен в 110.0 с, включён в 170.0 с) — выборка из двух прогонов рядом, часть строк и поля `N=` и `SS` опущены:
 
