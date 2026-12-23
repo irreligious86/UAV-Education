@@ -40,6 +40,7 @@ class FakeVehicle:
 
     def send(self, fn, *args, **kw):
         if self._maybe_drop():
+            self.m.mav.seq = (self.m.mav.seq + 1) % 256   # a lost packet still used its seq on the wire
             return
         with self._lock:
             fn(*args, **kw)
