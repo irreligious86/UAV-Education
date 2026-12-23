@@ -46,7 +46,7 @@ All active slots are processed at the same time: you can turn four parameters wi
 
 ### Three modes
 - **Step (STEP)**: `center = 0`, the function is not from the select group. The adjustment channel above `mid_rc + 200` (1700 µs with `mid_rc` 1500) → +1, below `mid_rc − 200` (1300) → −1. The step equals 1 for all functions. While held, the value repeats **every 500 ms** (`RESET_FREQUENCY_2HZ`); a return to center “re-arms” the slot immediately, so quick taps are faster than holding. The beeper: 2 short beeps for up, 1 equally short beep for down (`beeperConfirmationBeeps(2)` / `(1)`).
-- **Absolute (ABSOLUTE)**: `center ≠ 0`, a step function. The value = `center + (rc − 1500) × scale / 500` (C integer division, truncates toward zero), applied on every change of the channel. A pot at 1000 gives `center − scale`, and at 2000, `center + scale`. While the slot is inactive, the “last channel value” is reset to 0, so at the moment the slot turns on, the value **jumps** to the pot position.
+- **Absolute (ABSOLUTE)**: `center ≠ 0`, a step function. The value = `center + (rc − 1500) × scale / 500` (`rcData` is a float; the fraction is dropped toward zero only when the result is stored in an int), applied on every change of the channel. A pot at 1000 gives `center − scale`, and at 2000, `center + scale`. While the slot is inactive, the “last channel value” is reset to 0, so at the moment the slot turns on, the value **jumps** to the pot position.
 - **Select (SELECT)**: functions 12, 24, 25, 29, 30 (in 2025.12 also 31). The 900–2099 range is divided into N equal parts: `position = (rc − 900) / (1200 / N)`. RATE_PROFILE: N = 3, or 6 with `rate_6pos_switch = ON` (but there are 4 rate profiles, so positions 5–6 have nothing to switch to). OSD_PROFILE: N = 3, position + 1 is written (`osd_profile` 1…3). LED_PROFILE: N = 3 (RACE / BEACON / STATUS). PID_AUDIO: N = 7. HORIZON_STRENGTH: N = 255.
 
 Limits: P/I/D 0–200 (although `set p_roll` accepts up to 250), F 0–2000 (`set f_roll` accepts up to 1000), RC rate 1–255, expo 0–100, super rate 0–255, `thr_expo` 0–100, `feedforward_transition` 1–100.
@@ -159,7 +159,7 @@ Legality: power and frequencies are limited by the country's rules (in the EU, o
 ## practice
 > **Lab card**
 > - **Goal:** take apart the step, absolute and select adjustment modes and the VTX on a switch on a firmware model, then build your own `adjrange`/`vtx` config and check it on the bench and in a hover
-> - **Equipment and software:** Python and the Betaflight 4.5 or 2025.12 source (`bf-adjustments.adj_lab.py`); for hardware: your aircraft, a radio with a selector, a momentary switch and a pot, goggles, Blackbox
+> - **Equipment and software:** Python and the Betaflight 4.5 or 2025.12 source (`examples/bf-adjustments/adj_lab.py`); for hardware: your aircraft, a radio with a selector, a momentary switch and a pot, goggles, Blackbox
 > - **Input data:** the `rc_adjustments.c` source (`enum adjustmentFunction_e`, `defaultAdjustmentConfigs[]`); the ready `adjrange` and `vtx` lines from steps 2–7
 > - **Steps:** 1–7: calculation on the Python model (function table, step, absolute and select modes, VTX, save sticks, your own config); hardware: 1–5 on the bench without props, 6–9 hovering in the field
 > - **Expected result:** the output of steps 1–6 in your notes; selector and pot positions calculated for your config; “before” and “after” `diff all`; adjustment events in Blackbox matched to the tap times
@@ -167,28 +167,38 @@ Legality: power and frequencies are limited by the country's rules (in the EU, o
 > - **Typical errors:** the function number taken from the enum (the wrong parameter changes); the switch off center (the value grows every half second); the pot off center when the slot is enabled (the value jumps); not saved (settings came back)
 > - **Safety:** bench: props off, battery through a current limiter; 400 mW no longer than 30 s without airflow; hover at 1.5–2 m, wind < 5 m/s, nobody within 15 m (30 m for 7″+), flips only above 10 m; abort (oscillation or ringing, hot motors after 30 s, no adjustment in the OSD, value off by more than 2 steps): selector to “nothing”, land, no saving
 
-The main path is a Python model that repeats the firmware logic. Betaflight SITL cannot be built in this environment (the session permission policy), so the script reads the source and reproduces `processStepwiseAdjustments()`, `processContinuosAdjustments()`, `vtxUpdateActivatedChannel()` and the stick parsing. Everything in the output below is a real run on the 4.5-maintenance source. The logic of these functions has not changed in 2025.12 (the diff of `rc_adjustments.c` between 4.5.3 and 2025.12.5 is only LED_DIMMER and the labels), but `d_roll`/`d_pitch` in 2025.12 are the base D with defaults of 30/34, not the peak 40/46: the same run of step 2 would start there from 30/34.
+The main path is a Python model that repeats the firmware logic. The script reads the source and reproduces `processStepwiseAdjustments()`, `processContinuosAdjustments()`, `vtxUpdateActivatedChannel()` and the stick parsing. Everything in the output below is a real run on the 4.5.5 source (the 4.5-maintenance branch gives the same output). The logic of these functions has not changed in 2025.12 (the diff of `rc_adjustments.c` between 4.5.3 and 2025.12.5 is only LED_DIMMER and the labels), but `d_roll`/`d_pitch` in 2025.12 are the base D with defaults of 30/34, not the peak 40/46: the same run of step 2 would start there from 30/34.
 
 ### Step 1. The function table from the source
-The script `bf-adjustments.adj_lab.py` (the course working folder, stage 6) parses `enum adjustmentFunction_e` and the `defaultAdjustmentConfigs[]` array with regular expressions:
+**What this file is and how to run it.** `examples/bf-adjustments/adj_lab.py` in the course files (this lesson's “Lab files” button, or a `git clone` of the course) is the model of steps 1–6. It needs only Python 3: no packages, no flight controller. The script reads the Betaflight source, so download it once (about 170 MB) with the first command below. Run the second one from the course folder, the one that holds `examples/`, and give it the path to the source's `src/main` folder. For 2025.12 it is the same with `-b 2025.12.5` and a folder of its own. The script prints six sections, `== 1.` to `== 6.`, one for each step below, and saves nothing. If a line differs from the module, first check which version you downloaded. If the script stops with `expected firmware code not found`, this firmware changed a piece of logic the model repeats, and the model no longer fits that tree. In step 1 the script parses `enum adjustmentFunction_e` and the `defaultAdjustmentConfigs[]` array with regular expressions:
 
-```
-python3 -I bf-adjustments.adj_lab.py ~/src/betaflight-4.5/src/main
+```bash
+git clone --depth 1 -b 4.5.5 https://github.com/betaflight/betaflight.git ~/src/betaflight-4.5
+python3 -I examples/bf-adjustments/adj_lab.py ~/src/betaflight-4.5/src/main
 ```
 
 ```text
+== 1. function table
 enum adjustmentFunction_e: 35 names, ADJUSTMENT_FUNCTION_COUNT = 35
 defaultAdjustmentConfigs[]: 34 slots, 30 initialised; CLI accepts 0..34
- 24 | HORIZON_STRENGTH                  | SELECT |  255 | 24
- 25 | PID_AUDIO                         | SELECT | ARRAYLEN(pidAudioPositionToModeMap) | 29  <- CLI != enum
- 26 | PITCH_F                           | STEP   |    1 | 30  <- CLI != enum
- 29 | OSD_PROFILE                       | SELECT |    3 | 33  <- CLI != enum
- 30 | LED_PROFILE                       | SELECT |    3 | 34  <- CLI != enum
- 31 | NONE (zero-filled)                | STEP   |    0 |  0  <- CLI != enum
+   1..23: CLI number = enum value
+ CLI | slot function                     | mode   | data | enum value
+  24 | HORIZON_STRENGTH                  | SELECT |  255 | 24
+  25 | PID_AUDIO                         | SELECT | ARRAYLEN(pidAudioPositionToModeMap) | 29  <- CLI != enum
+  26 | PITCH_F                           | STEP   |    1 | 30  <- CLI != enum
+  27 | ROLL_F                            | STEP   |    1 | 31  <- CLI != enum
+  28 | YAW_F                             | STEP   |    1 | 32  <- CLI != enum
+  29 | OSD_PROFILE                       | SELECT |    3 | 33  <- CLI != enum
+  30 | LED_PROFILE                       | SELECT |    3 | 34  <- CLI != enum
+  31 | NONE (zero-filled)                | STEP   |    0 |  0  <- CLI != enum
+  32 | NONE (zero-filled)                | STEP   |    0 |  0  <- CLI != enum
+  33 | NONE (zero-filled)                | STEP   |    0 |  0  <- CLI != enum
+  34 | NONE (zero-filled)                | STEP   |    0 |  0  <- CLI != enum
 not reachable from adjrange: ['ROLL_RC_RATE', 'PITCH_RC_RATE', 'ROLL_RC_EXPO', 'PITCH_RC_EXPO']
+
 ```
 
-The conclusion (4.5-maintenance): from number 25 on CLI ≠ enum, and numbers 31–34 are accepted but empty. The same script on the 2025.12 branch prints `31 | LED_DIMMER | SELECT | 100 | 35`, and 32–35 remain empty.
+The conclusion (4.5.5): from number 25 on CLI ≠ enum, and numbers 31–34 are accepted but empty. The same script on the 2025.12 branch prints `31 | LED_DIMMER | SELECT | 100 | 35`, and 32–35 remain empty.
 
 ### Step 2. Step mode and timing
 The slot `adjrange 0 0 1 900 1300 8 3 0 0`: AUX2 down enables PITCH_ROLL_D, AUX4 is a momentary switch. The model ticks every 10 ms:
@@ -204,6 +214,8 @@ else:
 ```
 
 ```text
+== 2. step mode: adjrange 0 0 1 900 1300 8 3 0 0 (AUX2 low, momentary AUX4)
+start: d_pitch=46 d_roll=40 (PID_PITCH/ROLL_DEFAULT D)
 t=  200 ms  AUX4=2000  d_pitch=47 d_roll=41  beep 2 short  OSD 'PITCH/ROLL D:  41'
 t=  700 ms  AUX4=2000  d_pitch=48 d_roll=42  beep 2 short  OSD 'PITCH/ROLL D:  42'
 t= 1200 ms  AUX4=2000  d_pitch=49 d_roll=43  beep 2 short  OSD 'PITCH/ROLL D:  43'
@@ -212,7 +224,11 @@ t= 2190 ms  AUX4=2000  d_pitch=51 d_roll=45  beep 2 short  OSD 'PITCH/ROLL D:  4
 t= 2690 ms  AUX4=2000  d_pitch=52 d_roll=46  beep 2 short  OSD 'PITCH/ROLL D:  46'
 t= 3200 ms  AUX4=1000  d_pitch=51 d_roll=45  beep 1 short  OSD 'PITCH/ROLL D:  45'
 t= 3690 ms  AUX4=1000  d_pitch=50 d_roll=44  beep 1 short  OSD 'PITCH/ROLL D:  44'
-thresholds: up if rc > 1700 us, down if rc < 1300 us; 1690 us -> no change
+threshold check: AUX4=1700 us -> no change
+threshold check: AUX4=1701 us -> +1
+threshold check: AUX4=1300 us -> no change
+threshold check: AUX4=1299 us -> -1
+
 ```
 
 Two taps of 200 ms gave +2 in 0.5 s; a hold of 1.6 s gave +4 (a step immediately, then after 490 and every 500 ms). Both axes move together: from the 4.5 defaults of 40/46 to 46/52 (in 2025.12 the `d_roll`/`d_pitch` defaults are 30/34). The thresholds are strict: exactly 1700 µs is not yet a step, it has to be > 1700.
@@ -223,23 +239,26 @@ Two taps of 200 ms gave +2 in 0.5 s; a hold of 1.6 s gave +4 (a step immediately
 The slot `adjrange 1 0 2 1700 2100 14 4 67 20`: AUX3 up enables the AUX5 pot on `roll_srate` around 67 (the default in both 4.5 and 2025.12) ±20.
 
 ```text
-pot 1000 us -> roll_srate 47  (Python // would give 47)
-pot 1251 us -> roll_srate 58  (Python // would give 57)
-pot 1500 us -> roll_srate 67  (Python // would give 67)
-pot 1749 us -> roll_srate 76  (Python // would give 76)
-pot 2000 us -> roll_srate 87  (Python // would give 87)
+== 3. absolute mode: adjrange 1 0 2 1700 2100 14 4 67 20 (AUX3 high, pot on AUX5)
+pot 1000 us -> roll_srate 47  (integer quotient first would give 47)
+pot 1251 us -> roll_srate 57  (integer quotient first would give 58)
+pot 1500 us -> roll_srate 67  (integer quotient first would give 67)
+pot 1749 us -> roll_srate 76  (integer quotient first would give 76)
+pot 2000 us -> roll_srate 87  (integer quotient first would give 87)
 ROLL_P pot, adjrange 2 0 2 1700 2100 18 4 45 15: {1000: 30, 1500: 45, 2000: 60}
 frame 1: AUX3=1000 pot=1900 -> range inactive, value stays 67
 frame 2: AUX3=2000 pot=1900 -> applied roll_srate=83
 ```
 
-C divides with truncation toward zero: at 1251 µs it comes out as 58, not 57. The main thing is frame 2: the pot was at 1900, the slot turned on, and `roll_srate` instantly jumped from 67 to 83 (from 670 to 830 °/s in Actual rates). The rule: center the pot before enabling the slot.
+`rcData` is a float in the firmware, so the whole sum is fractional, 67 − 9.96 = 57.04, and only storing it in an `int` drops the fraction toward zero: at 1251 µs the value is 57. Had the quotient been cut first, as in C integer arithmetic, it would be 58: that is the second column of the output. The main thing is frame 2: the pot was at 1900, the slot turned on, and `roll_srate` instantly jumped from 67 to 83 (from 670 to 830 °/s in Actual rates). The rule: center the pot before enabling the slot.
 
 ### Step 4. Select mode
 ```text
+== 4. select mode
 RATE_PROFILE (3)                   width 400 us: {988: 0, 1299: 0, 1300: 1, 1500: 1, 1699: 1, 1700: 2, 2012: 2}
 RATE_PROFILE rate_6pos_switch=ON   width 200 us: {988: 0, 1299: 1, 1300: 2, 1500: 3, 1699: 3, 1700: 4, 2012: 5}
 OSD_PROFILE -> osd_profile         width 400 us: {988: 1, 1299: 1, 1300: 2, 1500: 2, 1699: 2, 1700: 3, 2012: 3}
+
 ```
 
 A three-position switch (988/1500/2012 µs with ELRS) lands in positions 0/1/2 with a margin of ≥ 200 µs from the 1300 and 1700 boundaries. CLI rate profiles are numbered from 0, and in Betaflight App from 1.
@@ -248,25 +267,29 @@ A three-position switch (988/1500/2012 µs with ELRS) lands in positions 0/1/2 w
 The table from the VTX module (3 levels: 25/100/400 mW), `vtx_low_power_disarm = UNTIL_FIRST_ARM`, power slots 0–2 on AUX4 and a band R1 slot on AUX5:
 
 ```text
-boot, AUX4 high, AUX5 low                cfg band=1 ch=1 power=3  -> sent 25 mW  locked=False
-arm                                      cfg band=1 ch=1 power=3  -> sent 400 mW  locked=True
-AUX4 mid in flight                       cfg band=1 ch=1 power=2  -> sent 100 mW  locked=True
-AUX5 high in flight (band R ch1 slot)    cfg band=1 ch=1 power=2  -> sent 100 mW  locked=True
-AUX4 low in flight                       cfg band=1 ch=1 power=1  -> sent 25 mW  locked=True
+== 5. VTX on a switch (25/100/400 mW, vtx_low_power_disarm = UNTIL_FIRST_ARM)
+vtx 0 3 0 0 1 900 1300 / vtx 1 3 0 0 2 1300 1700 / vtx 2 3 0 0 3 1700 2100 / vtx 3 4 5 1 0 1700 2100
+boot, AUX4 high, AUX5 low                cfg band=4 ch=1 power=3  -> sent 25 mW  locked=False
+arm                                      cfg band=4 ch=1 power=3  -> sent 400 mW  locked=True
+AUX4 mid in flight                       cfg band=4 ch=1 power=2  -> sent 100 mW  locked=True
+AUX5 high in flight (band R ch1 slot)    cfg band=4 ch=1 power=2  -> sent 100 mW  locked=True
+AUX4 low in flight                       cfg band=4 ch=1 power=1  -> sent 25 mW  locked=True
 slot 3 (AUX5) is skipped only while it is lastIndex; called every RX frame, two active slots alternate (band locked here)
 
 --- same table, band slot moved to index 0: vtx 0 4 5 1 0 1700 2100 ---
 boot, AUX5 high (disarmed)               cfg band=5 ch=1 power=1  -> sent 25 mW  locked=False
 arm                                      cfg band=5 ch=1 power=3  -> sent 400 mW  locked=True
 AUX5 high in flight                      cfg band=5 ch=1 power=3  -> sent 400 mW  locked=True
+
 ```
 
 The main trap is that a band on a switch works only before the first arm: in flight slot 3 is processed (every other frame, alternating with the active power slot), but the `locked` latch does not let the band change. The model calls the function once per line; in the firmware it runs on every RC frame, so two simultaneously active slots alternate rather than “the first one wins forever”. Power slots must not overlap.
 
 ### Step 6. The save sticks
 ```text
+== 6. save sticks (min_check 1050, max_check 1900)
 T1000 Y1000 P1000 R2000 armed=False -> SAVE (saveConfigAndNotify: writeEEPROM, readEEPROM, 1 beep)
-T1000 Y1000 P1000 R2000 armed=True  -> ignored: armed
+T1000 Y1000 P1000 R2000 armed=True -> ignored: armed
 T1000 Y1000 P1060 R2000 armed=False -> PID profile 3
 ```
 
@@ -309,7 +332,7 @@ Self-check: the lab is complete when:
 - (hardware) on the bench you saw for yourself that the adjustment is visible in the OSD/CLI and disappears after a reboot without `save` (`get p_roll`: 45 → 47 → 45 again after the reboot), and `get vtx_power` by the switch goes 1 → 2 → 3;
 - (hardware) after the hover the “before” and “after” `diff all` are saved, the only difference between them is `d_roll`, and an adjustment event is found in Blackbox whose time matches your taps.
 
-**Reference for self-check.** The function number in `adjrange` is the slot number in `defaultAdjustmentConfigs[]`, not the enum value: from number 25 on they diverge, slot 26 refers to enum 30, PITCH_F, and ROLL_RC_RATE is in the “not reachable from adjrange” list. If the pot at 1251 µs gave 57 instead of 58, the model still has Python's `//` division, while C truncates toward zero. If after the reboot `get p_roll` shows 47 and not 45, the value was saved (the stick gesture of step 6 or `save`), and the “disappears without `save`” experiment has to be repeated. If more than one line differs in the “after” `diff all`, something besides the adjustment was changed between the backups; find the extra change before the next flight.
+**Reference for self-check.** The function number in `adjrange` is the slot number in `defaultAdjustmentConfigs[]`, not the enum value: from number 25 on they diverge, slot 26 refers to enum 30, PITCH_F, and ROLL_RC_RATE is in the “not reachable from adjrange” list. If the pot at 1251 µs gave 58 instead of 57, the model cut the quotient before adding `center`, as integer arithmetic would, while `rcData` is a float and only the final sum is cut toward zero. If after the reboot `get p_roll` shows 47 and not 45, the value was saved (the stick gesture of step 6 or `save`), and the “disappears without `save`” experiment has to be repeated. If more than one line differs in the “after” `diff all`, something besides the adjustment was changed between the backups; find the extra change before the next flight.
 
 ## diagnostics
 - **Symptom:** the adjustment switch changes nothing
