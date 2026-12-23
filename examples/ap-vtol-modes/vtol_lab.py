@@ -72,10 +72,13 @@ def sample():
 
 
 def wait_until(cond, seconds, sample_every=None):
-    """Run for up to `seconds` of simulator time or until cond() is true; print a sample every sample_every s."""
-    t0 = S["t"]
+    """Run for up to `seconds` of simulator time or until cond() is true; print a sample every sample_every s.
+    Stops with an error if SITL exits or the simulator clock stalls (wall-clock cap)."""
+    t0, wall_end = S["t"], time.time() + 3 * seconds / 4 + 30
     next_s = t0
     while S["t"] - t0 < seconds:
+        assert sitl.poll() is None, "SITL exited, see sitl.out"
+        assert time.time() < wall_end, "simulator time stopped advancing, see sitl.out"
         pump()
         if sample_every and S["t"] >= next_s:
             sample()
@@ -147,63 +150,71 @@ def landed():
     return "Land complete" in S["texts"]
 
 
-if SCENARIO == "transitions":                    # steps 1-3
-    arm_and_climb()
-    RC[2] = 2000
-    mode("FBWA")
-    t_start = S["t"]
-    wait_until(lambda: False, 25, sample_every=1.0)
-    print("         FBWA forward transition window: %.1f s" % (S["t"] - t_start))
-    RC[2] = 1000
-    mode("CRUISE")
-    wait_until(lambda: False, 40, sample_every=1.0)
-    RC[2] = 2000                                 # speed up again before the back transition
-    wait_until(lambda: S["asp"] > 27.5, 30)
-    RC[2] = 1500
-    mode("QLOITER")
-    t_start = S["t"]
-    wait_until(lambda: S["gs"] < 1.0, 30, sample_every=0.5)
-    print("         QLOITER: groundspeed < 1 m/s after %.1f s" % (S["t"] - t_start))
-elif SCENARIO == "mission":                      # step 4
-    fly_mission([wp(0, C.MAV_CMD_NAV_WAYPOINT),
-                 wp(1, C.MAV_CMD_NAV_VTOL_TAKEOFF, alt=40),
-                 wp(2, C.MAV_CMD_NAV_WAYPOINT, 800, 0, 60),
-                 wp(3, C.MAV_CMD_NAV_WAYPOINT, 800, 200, 60),
-                 wp(4, C.MAV_CMD_NAV_VTOL_LAND, 0, 0, 0)])
-    wait_until(landed, 400)
-    wait_until(lambda: False, 1)
-    print("%7.2f  landed %.1f m from home" % (S["t"], dist_home()))
-elif SCENARIO in ("arspd-fail", "arspd-control"):  # step 5 and its control run
-    # fail the sensor only after its zero calibration at boot, or the offset would absorb the fault
-    wait_until(lambda: "Airspeed 1 calibrated" in S["texts"], 30)
-    setp("SIM_ARSPD_FAIL", 3)
-    if SCENARIO == "arspd-fail":
-        setp("Q_TRANS_FAIL", 8)
-    else:
-        setp("ARSPD_WIND_MAX", 10)
-        setp("Q_TRANS_FAIL", 0)
-    arm_and_climb()
-    RC[2] = 2000
-    mode("FBWA")
-    if SCENARIO == "arspd-fail":
-        wait_until(lambda: S["mode"] == "QLAND", 30, sample_every=2.0)
-        wait_until(lambda: S["gs"] < 1.0, 30, sample_every=2.0)
+def run_scenario():
+    if SCENARIO == "transitions":                    # steps 1-3
+        arm_and_climb()
+        RC[2] = 2000
+        mode("FBWA")
+        t_start = S["t"]
+        wait_until(lambda: False, 25, sample_every=1.0)
+        print("         FBWA forward transition window: %.1f s" % (S["t"] - t_start))
+        RC[2] = 1000
+        mode("CRUISE")
+        wait_until(lambda: False, 40, sample_every=1.0)
+        RC[2] = 2000                                 # speed up again before the back transition
+        wait_until(lambda: S["asp"] > 27.5, 30)
+        RC[2] = 1500
+        mode("QLOITER")
+        t_start = S["t"]
+        wait_until(lambda: S["gs"] < 1.0, 30, sample_every=0.5)
+        print("         QLOITER: groundspeed < 1 m/s after %.1f s" % (S["t"] - t_start))
+    elif SCENARIO == "mission":                      # step 4
+        fly_mission([wp(0, C.MAV_CMD_NAV_WAYPOINT),
+                     wp(1, C.MAV_CMD_NAV_VTOL_TAKEOFF, alt=40),
+                     wp(2, C.MAV_CMD_NAV_WAYPOINT, 800, 0, 60),
+                     wp(3, C.MAV_CMD_NAV_WAYPOINT, 800, 200, 60),
+                     wp(4, C.MAV_CMD_NAV_VTOL_LAND, 0, 0, 0)])
+        wait_until(landed, 400)
+        wait_until(lambda: False, 1)
+        print("%7.2f  landed %.1f m from home" % (S["t"], dist_home()))
+    elif SCENARIO in ("arspd-fail", "arspd-control"):  # step 5 and its control run
+        # fail the sensor only after its zero calibration at boot, or the offset would absorb the fault
+        wait_until(lambda: "Airspeed 1 calibrated" in S["texts"], 30)
+        setp("SIM_ARSPD_FAIL", 3)
+        if SCENARIO == "arspd-fail":
+            setp("Q_TRANS_FAIL", 8)
+        else:
+            setp("ARSPD_WIND_MAX", 10)
+            setp("Q_TRANS_FAIL", 0)
+        arm_and_climb()
+        RC[2] = 2000
+        mode("FBWA")
+        if SCENARIO == "arspd-fail":
+            wait_until(lambda: S["mode"] == "QLAND", 30, sample_every=2.0)
+            wait_until(lambda: S["gs"] < 1.0, 30, sample_every=2.0)
+            wait_until(landed, 300)
+        else:
+            wait_until(lambda: False, 30, sample_every=2.0)
+            m.param_fetch_one("ARSPD_USE")
+            r = m.recv_match(type="PARAM_VALUE", blocking=True, timeout=5,
+                             condition='PARAM_VALUE.param_id == "ARSPD_USE"')
+            print("  ARSPD_USE now %.1f" % r.param_value)
+    elif SCENARIO == "rtl":                          # step 6
+        setp("Q_RTL_MODE", 1)
+        fly_mission([wp(0, C.MAV_CMD_NAV_WAYPOINT),
+                     wp(1, C.MAV_CMD_NAV_VTOL_TAKEOFF, alt=30),
+                     wp(2, C.MAV_CMD_NAV_WAYPOINT, 1500, 0, 30)])
+        wait_until(lambda: dist_home() > 700 and S["asp"] > 24, 200)
+        mode("RTL")
         wait_until(landed, 300)
+        wait_until(lambda: False, 1)
+        print("%7.2f  landed %.1f m from home" % (S["t"], dist_home()))
     else:
-        wait_until(lambda: False, 30, sample_every=2.0)
-        m.param_fetch_one("ARSPD_USE")
-        r = m.recv_match(type="PARAM_VALUE", blocking=True, timeout=5)
-        print("  ARSPD_USE now %.1f" % r.param_value)
-elif SCENARIO == "rtl":                          # step 6
-    setp("Q_RTL_MODE", 1)
-    fly_mission([wp(0, C.MAV_CMD_NAV_WAYPOINT),
-                 wp(1, C.MAV_CMD_NAV_VTOL_TAKEOFF, alt=30),
-                 wp(2, C.MAV_CMD_NAV_WAYPOINT, 1500, 0, 30)])
-    wait_until(lambda: dist_home() > 700 and S["asp"] > 24, 200)
-    mode("RTL")
-    wait_until(landed, 300)
-    wait_until(lambda: False, 1)
-    print("%7.2f  landed %.1f m from home" % (S["t"], dist_home()))
-else:
-    sys.exit("unknown scenario: " + SCENARIO)
-sitl.terminate()
+        sys.exit("unknown scenario: " + SCENARIO)
+
+
+try:
+    run_scenario()
+finally:                                         # never leave SITL holding TCP 5760 for the next run
+    sitl.terminate()
+    sitl.wait(5)
