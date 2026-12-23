@@ -187,6 +187,8 @@ rules:
   document-start: disable
 ```
 
+**What this block is.** Three files in one block, each starting with a `# --- name ---` line. Split them and save each under its name in your `fleet/` folder, the repository of step 1: `fleet.yaml` at the top, `schema/fleet.schema.json` and `.yamllint`; the `# --- … ---` lines themselves are not part of the files, so leave them out. The two aircraft files that the manifest points to come from the earlier labs named above; put them at the paths the manifest gives: `viking2/betaflight/diff-all.txt` and `hex1/ardupilot/params.param` inside `fleet/`.
+
 ### Step 2. Export by script
 `export_bf.py` or `param save` on command; commit "snapshot before tuning". For the lab the export is already done: the files above come from two SITL runs with no manual edits (only the `SIM_*` lines were removed from the `.param`).
 
@@ -283,6 +285,8 @@ if __name__ == "__main__":
     sys.exit(1 if bad else 0)
 ```
 
+**Where to put it.** Save the block as `fleet/tools/check_configs.py`, the path that the workflow and the step 4 script call. Besides Python 3 it needs PyYAML, which comes with `yamllint` from the lab card (`pip install yamllint==1.38.0 check-jsonschema==0.39.0`, in a virtual environment if pip answers `externally-managed-environment`, as in `tools-overview`). Run it from inside `fleet/` as `python3 tools/check_configs.py fleet.yaml`: it prints one line per aircraft with `OK` or the number of errors, then one `ERROR` line per broken rule, and it exits with code 1 if there is any error, which is what turns CI red.
+
 ```yaml
 # .github/workflows/config-ci.yml
 name: config-ci
@@ -312,6 +316,8 @@ jobs:
         run: python3 tools/check_configs.py fleet.yaml
 ```
 
+**Where to put it.** Save the block as `fleet/.github/workflows/config-ci.yml`. It does nothing on your computer: once `fleet/` is a repository on GitHub, GitHub Actions runs it on every pull request and on every push to `main`, on a clean Ubuntu machine, and shows a green check or a red cross on the PR. The four named steps are the same checks you run by hand in step 4; the long hexadecimal strings after `@` pin the exact versions of the two actions.
+
 Keep rules whose parameters were renamed between versions (`RTL_ALT` → `RTL_ALT_M` in 4.7) with both names, or check the firmware version from the aircraft's README. For Betaflight, the same approach on the `set name = value` lines of the `diff all`.
 
 ### Step 4. Run CI locally: five cases
@@ -339,6 +345,8 @@ sed -i 's/firmware: "4.5.3"/firmware: "2025.12.5"/' fleet.yaml; ci
 echo "== E. typo in the manifest: stack: inav, firmware: 4.7"
 sed -i -e 's/stack: ardupilot/stack: inav/' -e 's/firmware: "4.7.2"/firmware: "4.7"/' fleet.yaml; ci
 ```
+
+**How to run it.** Save the block as `run_ci_lab.sh` next to `fleet/`, not inside it, make a copy with `cp -r fleet fleet-lab` and type `bash run_ci_lab.sh fleet-lab` in a terminal on Linux or WSL (on macOS `sed -i` works differently). It needs the same packages as `check_configs.py` above and the two aircraft files in place. The script runs the four checks of the workflow five times: A on the files as they are, then B to E after editing the copy with `sed`, and after each run it prints `CI exit code:` with the code; 0 means CI would be green, anything else red. Compare your output with the block below line by line.
 
 ```text
 == A. snapshot as exported
@@ -445,6 +453,8 @@ sys.exit(code)
 # FS_THR_ENABLE in SITL = 0.0
 # FAIL: mode still GUIDED 5 s after RC loss   exit=1, 64 s
 ```
+
+**How to run it.** It needs an ArduCopter SITL build (`./waf configure --board sitl && ./waf copter` in an ArduPilot tree, as in `ap-sitl`) and pymavlink (`python3 -m pip install pymavlink`). Save the block as `sitl_fs_test.py` and give it four paths, as the comment lines at its end show: the `arducopter` binary (`build/sitl/bin/arducopter` in the tree), `copter.parm` (in `Tools/autotest/default_params/` of the tree), the aircraft's `.param` and a new working folder. It starts SITL with these defaults, waits for GPS, arms in GUIDED, takes off to 10 m, switches the simulated radio off (`SIM_RC_FAIL`) and watches the mode for 5 s. `PASS: mode RTL` with exit code 0 is the fixed config; `FAIL: mode still GUIDED` with exit code 1 is the mutant, a copy `mut.param` with the line `FS_THR_ENABLE,0`. Each run takes about a minute.
 
 Compare it with the teaching example in the course repository: [examples/sitl-pymavlink](https://github.com/irreligious86/UAV-Education/tree/main/examples/sitl-pymavlink) (`test_failsafe.py` + `ci.yml`). The example sets `FS_THR_ENABLE = 1` itself and pins `actions/checkout@v4` by tag; for a fleet, take the approach from `sitl_fs_test.py` and the SHAs from the theory table. One PR with a parameter change, a description, CI and a merge.
 

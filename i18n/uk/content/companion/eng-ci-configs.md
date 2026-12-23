@@ -20,7 +20,7 @@ related:
 next:
   - eng-systems
 source: i18n/en/content/companion/eng-ci-configs.md
-source_hash: 622e12915f24
+source_hash: 5b5558edece6
 ---
 
 ## summary
@@ -189,6 +189,8 @@ rules:
   document-start: disable
 ```
 
+**Що це за блок.** Це три файли в одному блоці, кожен починається з рядка `# --- name ---`. Розділи їх і збережи кожен під його іменем у своїй теці `fleet/`, репозиторії з кроку 1: `fleet.yaml` у корені, `schema/fleet.schema.json` і `.yamllint`; самі рядки `# --- … ---` у файли не входять, їх не копіюй. Два файли апаратів, на які посилається маніфест, беруться з названих вище попередніх лабораторних; поклади їх за шляхами з маніфесту: `viking2/betaflight/diff-all.txt` і `hex1/ardupilot/params.param` усередині `fleet/`.
+
 ### Крок 2. Експорт скриптом
 `export_bf.py` або `param save` за командою; коміт «snapshot before tuning». Для лабораторної експорт уже зроблено: файли вище взято з двох SITL-прогонів без ручних правок (у `.param` вилучено лише рядки `SIM_*`).
 
@@ -285,6 +287,8 @@ if __name__ == "__main__":
     sys.exit(1 if bad else 0)
 ```
 
+**Куди це покласти.** Збережи блок як `fleet/tools/check_configs.py` — за цим шляхом його викликають workflow і скрипт кроку 4. Крім Python 3 йому потрібен PyYAML, який встановлюється разом із `yamllint` з картки лабораторної (`pip install yamllint==1.38.0 check-jsonschema==0.39.0`, у віртуальному середовищі, якщо pip відповідає `externally-managed-environment`, як у `tools-overview`). Запускай його зсередини `fleet/` як `python3 tools/check_configs.py fleet.yaml`: він друкує рядок на кожен апарат з `OK` або кількістю помилок, потім по рядку `ERROR` на кожне порушене правило й виходить із кодом 1, якщо є хоч одна помилка, — саме це робить CI червоним.
+
 ```yaml
 # .github/workflows/config-ci.yml
 name: config-ci
@@ -314,6 +318,8 @@ jobs:
         run: python3 tools/check_configs.py fleet.yaml
 ```
 
+**Куди це покласти.** Збережи блок як `fleet/.github/workflows/config-ci.yml`. На твоєму комп'ютері він нічого не робить: коли `fleet/` стане репозиторієм на GitHub, GitHub Actions запускатиме його на кожен pull request і на кожен push у `main` на чистій машині з Ubuntu й показуватиме в PR зелену галочку або червоний хрестик. Чотири іменовані кроки — ті самі перевірки, які ти запускаєш вручну в кроці 4; довгі шістнадцяткові рядки після `@` закріплюють точні версії двох actions.
+
 Правила, чиї параметри перейменовано між версіями (`RTL_ALT` → `RTL_ALT_M` у 4.7), тримай з обома іменами або перевіряй версію прошивки з README апарата. Для Betaflight — той самий підхід за рядками `set name = value` з `diff all`.
 
 ### Крок 4. Прогнати CI локально: п'ять випадків
@@ -341,6 +347,8 @@ sed -i 's/firmware: "4.5.3"/firmware: "2025.12.5"/' fleet.yaml; ci
 echo "== E. typo in the manifest: stack: inav, firmware: 4.7"
 sed -i -e 's/stack: ardupilot/stack: inav/' -e 's/firmware: "4.7.2"/firmware: "4.7"/' fleet.yaml; ci
 ```
+
+**Як запустити.** Збережи блок як `run_ci_lab.sh` поруч із `fleet/`, а не всередині, зроби копію командою `cp -r fleet fleet-lab` і набери `bash run_ci_lab.sh fleet-lab` у терміналі Linux або WSL (у macOS `sed -i` працює інакше). Потрібні ті самі пакети, що й для `check_configs.py` вище, і обидва файли апаратів на місці. Скрипт п'ять разів проганяє чотири перевірки workflow: A на файлах як є, потім від B до E після правок копії через `sed`, і після кожного прогону друкує `CI exit code:` із кодом; 0 означає, що CI був би зеленим, будь-який інший — червоним. Порівняй свій вивід із блоком нижче порядково.
 
 ```text
 == A. snapshot as exported
@@ -447,6 +455,8 @@ sys.exit(code)
 # FS_THR_ENABLE in SITL = 0.0
 # FAIL: mode still GUIDED 5 s after RC loss   exit=1, 64 s
 ```
+
+**Як запустити.** Потрібні збірка ArduCopter для SITL (`./waf configure --board sitl && ./waf copter` у дереві ArduPilot, як в `ap-sitl`) і pymavlink (`python3 -m pip install pymavlink`). Збережи блок як `sitl_fs_test.py` і передай йому чотири шляхи, як показують рядки-коментарі в його кінці: бінарник `arducopter` (`build/sitl/bin/arducopter` у дереві), `copter.parm` (у `Tools/autotest/default_params/` дерева), `.param` апарата й нову робочу теку. Він запускає SITL із цими значеннями за замовчуванням, чекає GPS, армується в GUIDED, злітає на 10 м, вимикає симульований пульт (`SIM_RC_FAIL`) і 5 с стежить за режимом. `PASS: mode RTL` з кодом виходу 0 — це виправлений конфіг; `FAIL: mode still GUIDED` з кодом 1 — мутант, копія `mut.param` з рядком `FS_THR_ENABLE,0`. Кожен прогін триває близько хвилини.
 
 Порівняти з навчальною заготовкою з репозиторію курсу: [examples/sitl-pymavlink](https://github.com/irreligious86/UAV-Education/tree/main/examples/sitl-pymavlink) (`test_failsafe.py` + `ci.yml`). Заготовка сама ставить `FS_THR_ENABLE = 1` і закріплена на `actions/checkout@v4` за тегом — для парку візьми підхід із `sitl_fs_test.py` і SHA з таблиці теорії. Один PR зі зміною параметра, описом, CI і мержем.
 
