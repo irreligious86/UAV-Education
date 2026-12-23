@@ -31,7 +31,11 @@ INAV is the compromise: navigation without moving to an H7 and without learning 
 The first decision is `platform_type`: MULTIROTOR, AIRPLANE, TRICOPTER (the values HELICOPTER, ROVER and BOAT are in the list but are not fully implemented). The platform determines the available modes, the mixer presets, whether flaps exist and the navigation logic. A fixed wing and a quadcopter behave like different firmware, even though it is one binary.
 
 ### What is familiar after Betaflight
-The Ports, Receiver, Modes and OSD tabs, the CLI with `set`/`get`/`save`/`diff all` and Blackbox are all familiar. A CRSF or SBUS receiver is connected the same way. Some Configurator 9.x tab names differ from Betaflight (`locale/en/messages.json`): the first tab after connecting is called **Status** (Setup in older versions and in older guides); accelerometer and compass calibration is a separate **Calibration** tab; aligning an external compass at an arbitrary angle is done with the **Alignment Tool** (`inav-gps`); PIDs and rates are on **Tuning**, filters on **Filtering**, plus **Advanced Tuning**, **Mission Control**, **Programming** and **JavaScript Programming** (`inav-ipf`).
+The Ports, Receiver, Modes and OSD tabs, the CLI with `set`/`get`/`save`/`diff all` and Blackbox are all familiar. A CRSF or SBUS receiver is connected the same way. Some Configurator 9.x tab names differ from Betaflight (`locale/en/messages.json`):
+- the first tab after connecting is called **Status** (Setup in older versions and in older guides)
+- accelerometer and compass calibration is a separate **Calibration** tab
+- aligning an external compass at an arbitrary angle is done with the **Alignment Tool** (`inav-gps`)
+- PIDs and rates are on **Tuning**, filters on **Filtering**, plus **Advanced Tuning**, **Mission Control**, **Programming** and **JavaScript Programming** (`inav-ipf`)
 
 ### What is different
 - **Arming with a switch only.** Stick arming was removed back in INAV 2.2. The fixed-wing exception: `fixed_wing_auto_arm` (OFF by default) with motorstop enabled arms on throttle above `min_check`, and the only way to disarm is a power cycle.
@@ -108,7 +112,12 @@ The 8.0 → 9.1 upgrade procedure (release notes 9.0.0 and 9.1.0):
 {{diagram:inav-upgrade-8-to-9|Upgrading 8.0 → 9.1: after Full chip erase you do steps 3–4 by hand or with the Configurator migration window, but either way everything untouched gets the 9.x defaults, and raised nav_mc_pos_z_p / nav_mc_vel_z_p must be set back.}}
 
 ### Moving from 8.0 to 9.1: what was renamed and what changed
-The table was produced by comparing `settings.yaml`, `logic_condition.h`, `runtime_config.h`, `osd.h`, `cli.c` and `msp_protocol.h` of the tags 8.0.1, 9.0.0 and 9.1.0. There were 665 settings, now there are 677: 4 removed, 16 added. By section: master 505 → 511, control profile 123 → 126, mixer profile 9 → 12, battery profile 28 → 28. The Configurator migration window (`8_to_9.json`) warns that the default of `ahrs_acc_ignore_rate` changed from 20 to 15; in `settings.yaml` it is 15 in both 8.0.1 and 9.1.0, so the firmware has no such change. The arming-disabled flags and their names in `status` did not change.
+The table was produced by comparing `settings.yaml`, `logic_condition.h`, `runtime_config.h`, `osd.h`, `cli.c` and `msp_protocol.h` of the tags 8.0.1, 9.0.0 and 9.1.0. There were 665 settings, now there are 677: 4 removed, 16 added. By section:
+- master 505 → 511
+- control profile 123 → 126
+- mixer profile 9 → 12
+- battery profile 28 → 28
+The Configurator migration window (`8_to_9.json`) warns that the default of `ahrs_acc_ignore_rate` changed from 20 to 15; in `settings.yaml` it is 15 in both 8.0.1 and 9.1.0, so the firmware has no such change. The arming-disabled flags and their names in `status` did not change.
 
 | Was (8.0.1) | Now (9.1.0) | What changed | Since release |
 |---|---|---|---|
