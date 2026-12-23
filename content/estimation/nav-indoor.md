@@ -23,7 +23,7 @@ related:
 next:
   - per-visual-nav
 source: i18n/en/content/estimation/nav-indoor.md
-source_hash: 3c878dcbe318
+source_hash: e7adf4d669b2
 ---
 
 ## summary
@@ -135,6 +135,23 @@ ARMING_CHECK 1         FS_EKF_ACTION 1
 ```
 
 Скрипт `examples/sitl-nav-labs/extnav_feed.py` (pymavlink, 185 строк; там же `indoor.parm`, `analyze.py`, `timeline.py`, `truth_at.py` и команды запуска в README) играет роль mocap-моста: читает `SIM_STATE` на 50 Гц (поля `lat_int/lon_int`: float-поля теряют около метра), переводит в NED от первой точки, добавляет гауссов шум 2 см, держит выборку в очереди `--lag` мс по часам полётника и шлёт `VISION_POSITION_ESTIMATE` на 30 Гц с `covariance[0] = NaN`. Дальше автомат: `SET_GPS_GLOBAL_ORIGIN` → 25 с ожидания → Loiter, арм → Guided, взлёт на 2 м → висение 15 с → квадрат 4 × 4 м на 1.5 м/с → Loiter 10 с → Land. Нужен `MAVLINK20=1`: `covariance` и `reset_counter` — поля-расширения MAVLink 2. `analyze.py` читает `.BIN` через `pymavlink.DFReader` и сравнивает `XKF1.PN/PE` с истиной `SIM.Lat/Lng`.
+
+**Как запустить пять шагов.** Нужны ArduCopter SITL, собранный с тега `Copter-4.6.3` как в `ap-sitl`, pymavlink (`python3 -m pip install pymavlink`) и папка `examples/sitl-nav-labs` из репозитория курса; команды запускай из этой папки. Если pip отвечает `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), сначала сделай в этой папке виртуальное окружение, как в `tools-overview`: `python3 -m venv .venv`, затем `source .venv/bin/activate`, и поставь снова. `run_lab.sh` запускает тот же `arducopter` с `copter.parm` плюс `indoor.parm` (экземпляром 3, TCP 5790, и передаёт этот порт скрипту), гоняет `extnav_feed.py` и останавливает SITL, когда скрипт закончил; `MAVLINK20=1` скрипт ставит сам. По прогону на шаг, как в README папки:
+
+```bash
+export ARDUPILOT=~/ardupilot          # checkout at Copter-4.6.3 with build/sitl/bin/arducopter
+export HOME_LOC=-35.363261,149.165230,584,353 LAB_TIMEOUT=400
+./run_lab.sh in_noorigin indoor.parm "" extnav_feed.py --no-origin               # step 1
+./run_lab.sh in_50_50 indoor.parm "VISO_DELAY_MS 50" extnav_feed.py --lag 50     # step 2
+./run_lab.sh in_150_50 indoor.parm "VISO_DELAY_MS 50" extnav_feed.py --lag 150   # step 3, one table row
+./run_lab.sh in_jump indoor.parm "" extnav_feed.py --jump 2                      # step 4
+./run_lab.sh in_jump_reset indoor.parm "" extnav_feed.py --jump 2 --jump-reset   # step 4, with the reset
+./run_lab.sh in_swap indoor.parm "" extnav_feed.py --swap-xy                     # step 5
+python3 analyze.py sitl-run/in_50_50/logs/00000001.BIN
+unset HOME_LOC LAB_TIMEOUT            # when done: the ros2-nav oa runs expect heading 0
+```
+
+Прогон идёт 1–2 минуты реального времени (`--speedup 1`). Строки со временем в квадратных скобках, например `[   29.9s] …`, печатает `extnav_feed.py`, время — это время полётника с загрузки; они же сохраняются в `sitl-run/<имя>/feed.log`. Итоговые строки под ними (`XKF1 vs truth…`, `XKF3…`, `XKF4…`, `VISP…`) берутся из лога через `analyze.py`, последнюю команду выше. Для таблицы шага 3 дай каждому прогону своё имя и выставь `--lag` и `VISO_DELAY_MS` по паре из строки таблицы. Посекундные таблицы шагов 4 и 5 — это `python3 timeline.py <log.BIN> <t0> <t1>` за секунды вокруг события, а строки с правдой шага 5 — `python3 truth_at.py <log.BIN> 48 100`. Числа от прогона к прогону гуляют на несколько процентов.
 
 ### Шаг 1. Арминг без GPS и без origin
 Запуск с `--no-origin`:

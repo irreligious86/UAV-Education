@@ -195,7 +195,7 @@ export HOME_LOC=-35.363261,149.165230,584,353
 ./run_lab.sh mb_yaw2 "$ARDUPILOT/Tools/autotest/default_params/copter-gps-for-yaw.parm" "LOG_DISARMED 1" rtk_mb_lab2.py
 ```
 
-`rtk_mb_lab.py` gives the output of steps 1 and 2 (and ends with a short version of step 3); `rtk_mb_lab2.py` makes the changes of steps 3 and 4 one after another (sections A–F of its output) and puts each one back. A run takes 1–2 minutes and leaves the folder `sitl-run/<name>` with `sitl.log`, `feed.log` (everything the script printed) and `logs/*.BIN`. Times, `sats` and the EKF values move by a few per cent between runs; what has to match is `fix_type = 6`, a `yaw` within ±1° of the home heading and the switch to 65535 in step 3.
+`rtk_mb_lab.py` gives the output of steps 1 and 2 (and ends with a short version of step 3); `rtk_mb_lab2.py` makes the changes of steps 3 and 4 one after another (sections A–F of its output) and puts each one back. A run takes 1–2 minutes and leaves the folder `sitl-run/<name>` with `sitl.log`, `feed.log` (everything the script printed) and `logs/*.BIN`. Times, `sats` and the EKF values move by a few per cent between runs; what has to match is `fix_type = 6`, a `yaw` within ±1° of the home heading and the switch to 65535 in step 3. On a 4.7 build the `SIM_GPS_HDG` and `SIM_GPS_ACC` lines print `None` (the names there are `SIM_GPS1_HDG` and `SIM_GPS1_ACC`), and section F then lowers only the rover to 0.02 m and leaves the base at 0.3 m.
 
 The output was captured on Copter-4.6.3; in 4.7.3 `SIM_GPS_HDG` and `SIM_GPS_ACC` are called `SIM_GPS1_HDG` and `SIM_GPS1_ACC`.
 
