@@ -273,6 +273,8 @@ set pitch_rate = 36
 set yaw_rate = 25
 ```
 
+**What this block is.** A fragment of a `diff` from control profile 1, assembled by hand for this exercise: you read it, you do not paste it. On your own board the same kind of lines appear when you type `diff` or `diff all` in the CLI tab of INAV Configurator. Each `set` line is one setting that differs from the default; the settings missing here are at their defaults, and you need those defaults for the questions. Work through a)–e) on paper with the formulas from the theory.
+
 Find: a) kP, kI, kD and kCD of roll and pitch; b) the roll P term at an error of 50 °/s and its share of the limit; c) the roll rate at full stick and at 60 % of the travel; d) by what factor TPA attenuates P and D at throttle 1800 and what happens to I; e) the rate setpoint in ANGLE at an angle error of 10° and the angle limit in degrees. `diff` prints only the differences from the defaults: what is not in it is taken from the defaults table.
 
 ### Step 2. EZ Tune: three sets of sliders
@@ -322,6 +324,8 @@ set ez_enabled = ON
 set ez_filter_hz = 90
 set ez_response = 80
 ```
+
+**What this block is.** Another hand-made config fragment, for reading, not for pasting: three of its lines are mistakes a Betaflight pilot makes. Read the lines before `control_profile 1` as board-wide settings and the lines after it as settings of that profile, and check each one against the theory: what it means in INAV, and what else it switches on or overrides.
 
 ### Moving to real hardware
 The order is the same as in the table “The tuning order for a GPS copter”. The props come off for the whole time you work with the CLI and go on only before the flight. Before the first flight after changing PIDs or filters: a `diff all` backup (`inav-cli-backup`), the ANGLE switch in a known position, nobody within 15 m (30 m for 7″+), and a PREARM switch assigned on 7″+. Altitude: no more than 3 m in manual modes; navigation-mode checks (ALTHOLD, POSHOLD, stops from speed) at 5–10 m. If it oscillates or drifts, switch to ANGLE and land. After 30 seconds of hover, land and check the motors by hand. Hot motors mean that the filters let noise through: restore the previous cutoff. Change one group of settings per flight. The criteria for hardware: in the hover log, `gyroADC` follows `axisRate` without oscillation; in ALTHOLD, the altitude holds within ±0.5 m; after the stick is released in POSHOLD, the aircraft does not come back by more than 1 m.
