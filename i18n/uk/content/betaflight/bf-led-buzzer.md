@@ -69,7 +69,14 @@ Cloud Build: опція `LED_STRIP`, `LED_STRIP_64` — 64 світлодіод�
 ### Палітра і `mode_color`
 `color <i> <h>,<s>,<v>`: i 0…15, H 0…359, S і V 0…255. Насиченість **інвертована** (`hsvToRgb24()`: `sat = 255 − s`): S = 0 — чистий колір, 255 — білий. Тому WHITE = `0,255,255`, RED = `0,0,255`. Число за межею — помилка, і колір обнуляється в чорний. Типово: 0 BLACK, 1 WHITE, 2 RED, 3 ORANGE, 4 YELLOW, 5 LIME_GREEN, 6 GREEN, 7 MINT_GREEN, 8 CYAN, 9 LIGHT_BLUE, 10 BLUE, 11 DARK_VIOLET, 12 MAGENTA, 13 DEEP_PINK, 14–15 чорні.
 
-`mode_color <режим> <функція> <колір>`: режими 0–5 (ORIENTATION, HEADFREE, HORIZON, ANGLE, MAG, BARO) × напрямки 0–5 — кольори для `F` (пріоритет HEADFREE, MAG, HORIZON, ANGLE, інакше ORIENTATION; BARO не використовується). Типово ORIENTATION: N WHITE, E DARK_VIOLET, S RED, W DEEP_PINK, U BLUE, D ORANGE. `mode_color 6 <0…7> <колір>` — особливі: дизарм, арм, анімація, фон, фон блимання, GPS без супутників / без фікса / фікс. `mode_color 7 0 <канал>` — канал оверлея `T` (типово 3, газ).
+`mode_color <режим> <функція> <колір>`: режими 0–5 (ORIENTATION, HEADFREE, HORIZON, ANGLE, MAG, BARO) × напрямки 0–5 — кольори для `F` (пріоритет HEADFREE, MAG, HORIZON, ANGLE, інакше ORIENTATION; BARO не використовується). Типово ORIENTATION:
+- N WHITE
+- E DARK_VIOLET
+- S RED
+- W DEEP_PINK
+- U BLUE
+- D ORANGE
+`mode_color 6 <0…7> <колір>` — особливі: дизарм, арм, анімація, фон, фон блимання, GPS без супутників / без фікса / фікс. `mode_color 7 0 <канал>` — канал оверлея `T` (типово 3, газ).
 
 ### Профілі і яскравість
 - **STATUS** (типово) — усе, що вище.
