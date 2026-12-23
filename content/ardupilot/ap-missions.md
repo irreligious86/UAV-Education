@@ -16,7 +16,7 @@ related:
 next:
   - ap-ekf
 source: i18n/en/content/ardupilot/ap-missions.md
-source_hash: d0818e525f54
+source_hash: 7eabcb0f47fe
 ---
 
 ## summary
@@ -163,6 +163,8 @@ ack = m.recv_match(type="MISSION_ACK", blocking=True)
 print("mission upload:", ack.type)  # 0 = MAV_MISSION_ACCEPTED
 ```
 
+**Как запустить.** Сохрани блок как `upload_mission.py`; нужен pymavlink (`python3 -m pip install pymavlink`). Если pip отвечает `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), сначала сделай виртуальное окружение, как в `tools-overview`: `python3 -m venv .venv`, затем `source .venv/bin/activate`, и поставь снова. Оставь SITL из шага 1 запущенным и запусти скрипт в другом терминале: `python3 upload_mission.py`. Он подключается к `tcp:127.0.0.1:5762`, второму последовательному порту SITL, потому что первый (5760) уже держит MAVProxy. Удачный запуск заканчивается строкой `mission upload: 0`; любое другое число — код отказа из `MAV_MISSION_RESULT`. Скрипт только загружает миссию и никуда не летит: прочитай её обратно в наземной станции (Read в Mission Planner, кнопка загрузки с аппарата в QGC), чтобы увидеть три точки, затем армь и включи AUTO, как в шаге 1.
+
 Загрузка миссии — диалог: аппарат сам запрашивает каждую точку по номеру, поэтому отправлять их «пачкой» нельзя.
 
 ### Шаг 3. Сценарии поверх маршрута
@@ -255,6 +257,8 @@ print(f"+20 s after the last item: mode {mavutil.mode_string_v10(hb)}, armed {bo
       f"alt {r.relative_alt / 1000:.1f} m, speed {math.hypot(r.vx, r.vy) / 100:.2f} m/s")
 sitl.terminate()
 ```
+
+**Где это запускается.** Сохрани блок как `mission_lab.py` в любой папке и запускай из новой пустой папки `run` внутри неё: `mkdir run && cd run && python3 ../mission_lab.py ~/ardupilot`, потому что скрипт пишет `sitl.out` и `mission.waypoints` в текущую папку. `~/ardupilot` — папка с исходниками ArduPilot, где ты собрал SITL в `ap-sitl` (`./waf configure --board sitl && ./waf copter` даёт `build/sitl/bin/arducopter`); если она у тебя в другом месте, дай свой путь. Скрипт сам поднимает SITL на порту 5760, так что сначала закрой `sim_vehicle.py` из шага 1. Он печатает результат загрузки, скачанный файл миссии, строку на каждое событие миссии со временем отрезка и максимальной скоростью и состояние через 20 с после последнего пункта; сравни свой вывод с прогоном ниже.
 
 Вывод прогона (2026-11-26):
 

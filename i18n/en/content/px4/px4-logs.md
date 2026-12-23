@@ -224,6 +224,8 @@ python ulog_report.py clean.ulg; echo rc=$?   # rc=0
 ulog_info demo.ulg                            # Dropouts: count: 1, max: 420 ms
 ulog_messages demo.ulg                        # 0:01:04.000 WARNING: GPS jamming detected
 ```
+**What these commands are.** `examples/px4-log-report` is a folder of the course repository, so run the block from the repository root. `make_ulog.py` writes a fake flight log with planted defects (no simulator needed), and `ulog_report.py` is the course's checker that prints one line per finding. `ulog_info` and `ulog_messages` are not in the folder: they are command-line tools that come with pyulog. If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again. Inside the virtual environment the command `python` exists; outside it, on Ubuntu, type `python3`. `echo rc=$?` prints the exit code of the command before it: 1 means the report found at least one FAIL, 0 means a clean flight. PlotJuggler is a separate desktop program (`sudo snap install plotjuggler` on Ubuntu); open `demo.ulg` with its Load Data button.
+
 Compare the output with the worked example above. The times in `ulog_messages` are 20 s larger than in the report: the log starts 20 s after boot, and the report counts from the start of the log. Change one limit (`--set rate_rms_dps=12`) and see which line changes its status. Open `demo.ulg` in PlotJuggler and find by eye what the script found: clipping in `vehicle_imu_status`, saturation of `actuator_motors.control[2]`.
 
 ### Step 2. GPS failure in SITL
