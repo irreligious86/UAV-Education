@@ -251,6 +251,8 @@ adjrange 3 2 6 900 2100 53 6
 adjrange 4 1 2 1310 1690 56 3
 ```
 
+**What this block is.** The adjustment ranges of this wing as the CLI lists them, for reading on paper. Each line is `adjrange <index> <slot> <range channel> <start> <end> <function> <adjustment channel>` from the theory, with the channels counted from AUX1 = 0. On your own board you see the same list by typing `adjrange` in the CLI tab of INAV Configurator, and the Adjustments tab shows it as a table. Write down your answer for each line before you read the one below.
+
 Write down for each line: the slot, which channel enables it and in which position, which setting changes, the step, how often it repeats. Then write two lines for a quadcopter: the selector on AUX5, a self-centering switch on AUX6, slot 1, indexes 0 and 1; in the low selector position nothing, in the middle `nav_mc_vel_z_p`, in the high `nav_mc_pos_xy_p`.
 
 Answer. Lines 0–2: slot 0, the AUX3 selector low / center / high selects `nav_fw_cruise_thr` (step 10), `fw_level_pitch_trim` (step 0.1°), `nav_fw_pitch2thr` (step 1); AUX4 moves the value. Line 3: slot 2, AUX7 is its own range and adjustment channel, so `vtx_power` is always available. Line 4: it is stored as 1300…1675 (steps 16 and 31), slot 1, `nav_fw_control_smoothness` in the middle selector position, with the same AUX4; that is, one press in the center changes both the trim and the smoothness. Everywhere the first step is immediate and the repeat is once every 500 ms. For the quadcopter: `adjrange 0 1 4 1300 1700 49 5` and `adjrange 1 1 4 1700 2100 39 5`; there is no line for the low position.
@@ -292,6 +294,8 @@ adjrange 3 1 4 900 2100 8 4
 adjrange 4 2 5 1700 2100 22 3
 adjrange 5 3 6 900 2100 53 6
 ```
+
+**What this block is.** The quadcopter's adjustment ranges, for reading, not for pasting: three things in them are wrong. Decode each line as in step 1, then check it against the radio described above: which kind of switch each channel is, and whether the range and the setting fit it.
 
 Answer. (a) Lines 0 and 2: function 6 twice in slot 0. With the selector low P does not change at all; with the selector high there is a step on every receiver cycle, and P goes from 40 to 255 in 215 cycles of 20 ms = 4.3 s of holding (on a 150 Hz link the same 215 cycles would take 1.4 s: the pace is set by the receiver frame rate). (b) Line 3: the two-position AUX5 is both the range and the adjustment channel; it is always beyond a threshold. In the 1000 position D of both axes goes from 23 to 0 in 22 · 0.5 = 11 s, in the 2000 position to 255 in 231 · 0.5 = 115.5 s. (c) Line 4: function 22 switches nothing, it only beeps; besides, it sits on the same AUX4 as slot 0. Line 5 is fine.
 
