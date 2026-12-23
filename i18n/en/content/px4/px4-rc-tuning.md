@@ -32,7 +32,12 @@ Everything in PX4 1.18.0 that sits between a receiver channel and a firmware act
 
 ## theory
 ### What the module covers and in what order to read it
-The module describes one chain: channel → normalization → three consumers (sticks, switches, parameter tuning). Read it in this order: normalization and mode slots first, since every calculation rests on them; then the individual switches and the choice of control source; then AUX and knob tuning; at the end, the parameters the pilot feels in the sticks and a layout table for three vehicle types. Arming, kill and failsafe are covered in detail in `px4-safety-return`, outputs in `px4-outputs-servos`; here is only what the transmitter does. The transmitter side is in `link-edgetx` and `link-elrs`. The equivalents in other firmware: `ap-aux-tune` (ArduPilot) and `inav-adjustments` (INAV).
+The module describes one chain: channel → normalization → three consumers (sticks, switches, parameter tuning). Read it in this order:
+1. normalization and mode slots first, since every calculation rests on them
+2. then the individual switches and the choice of control source
+3. then AUX and knob tuning
+4. at the end, the parameters the pilot feels in the sticks and a layout table for three vehicle types
+Arming, kill and failsafe are covered in detail in `px4-safety-return`, outputs in `px4-outputs-servos`; here is only what the transmitter does. The transmitter side is in `link-edgetx` and `link-elrs`. The equivalents in other firmware: `ap-aux-tune` (ArduPilot) and `inav-adjustments` (INAV).
 
 ### The path of a channel: from receiver to command
 The receiver driver publishes `input_rc`: up to 18 channels in microseconds. On every message the `rc_update` module does three things:
@@ -372,7 +377,11 @@ Channel pulses at three moments in time, µs:
 
 A worked example, moment B, channel 1: 1620 > TRIM, so (1620 − 1500)/(2000 − 1500) = **0.24**. Channel 6: 1500 = TRIM → 0; slot = int(((0 + 1.05)·6 + 0.1667)/2.1 + 0.1667) + 1 = int(3.246) + 1 = **4** → `COM_FLTMODE4` = 1, Altitude.
 
-Compute for each moment yourself: the normalized values of channels 1–4 and 9; the slot and the mode; the state of arm, kill and Return (for each write down p = 0.5·v + 0.5 and the comparison with the threshold). Separately answer: what are the motors doing at moment C?
+Compute for each moment yourself:
+- the normalized values of channels 1–4 and 9
+- the slot and the mode
+- the state of arm, kill and Return (for each write down p = 0.5·v + 0.5 and the comparison with the threshold)
+Separately answer: what are the motors doing at moment C?
 
 ### Step 2. The parameter under the knob
 The GCS sent a binding: knob 1 → `MC_ROLLRATE_K`, value0 = 1.0, scale = 0.5, min = 0.7, max = 1.3. The knob channel is the ninth one from step 1.
@@ -389,7 +398,16 @@ A worked example, x = 0.5: expo = 0.4·0.5 + 0.6·0.125 = 0.275; multiplier = (1
 Compute the rate at x = 0.25, 0.75 and 1.0. Then the same x = 0.5 with the factory settings (all three parameters at their defaults) and with `MC_ACRO_EXPO` = 0.6 and no superexpo.
 
 ### Step 4. Layout and three errors
-Task A. Pick one of the three cases from the last theory table and write down the full parameter set: channels, `COM_FLTMODE1/4/6`, thresholds, `COM_RC_IN_MODE`, `COM_ARM_SWISBTN`. Check it against the rules: arm and kill on different latching channels; an end slot holds a mode without GPS; exactly the slots the switch can reach are filled.
+Task A. Pick one of the three cases from the last theory table and write down the full parameter set:
+- channels
+- `COM_FLTMODE1/4/6`
+- thresholds
+- `COM_RC_IN_MODE`
+- `COM_ARM_SWISBTN`
+Check it against the rules:
+- arm and kill on different latching channels
+- an end slot holds a mode without GPS
+- exactly the slots the switch can reach are filled
 
 Task B. Find three dangerous assignments (a teaching example, put together by hand). The channel 6 switch is three-position; channel 7 is a momentary button; channel 8 is two-position, 988 µs in the low position.
 
@@ -418,7 +436,10 @@ The propellers stay off until the last item.
 4. Knob: assign `RC_MAP_PARAM1`, center the knob, bind `MC_ROLLRATE_K` with min and max, turn it and check `param show MC_ROLLRATE_K` once a second. Reboot: the value stayed, the knob does nothing.
 5. Fit the propellers only after kill has been checked twice. Arm for the first time in an open area, with nobody within 15 m (30 m for 7″ and larger), and take off away from yourself. In-flight tuning: hover in Altitude at 3–5 m, move the knob slowly, and at any oscillation return the knob to center and land.
 
-Hardware criteria: `mode_slot` matched the calculation in every position; after a reboot with the arm switch on there is no arming; the value under the knob changes no more than once a second and does not go beyond min and max.
+Hardware criteria:
+- `mode_slot` matched the calculation in every position
+- after a reboot with the arm switch on there is no arming
+- the value under the knob changes no more than once a second and does not go beyond min and max
 
 Self-check: the lab is done when (the calculation part without hardware, the "Moving to real hardware" items only on the vehicle):
 
@@ -446,7 +467,10 @@ Step 2: 1000 → rc = −1 → 0.5 → clipped to **0.7**; 1200 → rc = −0.58
 
 Step 3: x = 0.25 → **28.6**; 0.75 → **251.5**; 1.0 → **720**; factory settings, x = 0.5 → 0.5·100 = **50**; expo 0.6 without superexpo → 0.275·720 = **198**.
 
-Step 4, task B: (1) `RC_MAP_ARM_SW` = `RC_MAP_FLTMODE` = 6: the top position (p = 1 > 0.75) is both slot 6 and arm; leaving Position downward is a disarm request, and in slot 1 (Stabilized) disarming in the air is allowed. The fix: arm on a separate channel. (2) Kill on a momentary button: release it and kill is cleared, so the motors start again as long as 5 s have not passed. The fix: a latching switch. (3) `RC_RETURN_TH` = −0.75: on when p < 0.75, and in the low position p = 0, so Return is permanently on. The fix: +0.75 (on when up) or −0.25 (on when down).
+Step 4, task B:
+1. `RC_MAP_ARM_SW` = `RC_MAP_FLTMODE` = 6: the top position (p = 1 > 0.75) is both slot 6 and arm; leaving Position downward is a disarm request, and in slot 1 (Stabilized) disarming in the air is allowed. The fix: arm on a separate channel.
+2. Kill on a momentary button: release it and kill is cleared, so the motors start again as long as 5 s have not passed. The fix: a latching switch.
+3. `RC_RETURN_TH` = −0.75: on when p < 0.75, and in the low position p = 0, so Return is permanently on. The fix: +0.75 (on when up) or −0.25 (on when down).
 
 Typical wrong results and their cause:
 

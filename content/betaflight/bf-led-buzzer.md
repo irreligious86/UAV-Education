@@ -25,7 +25,7 @@ related:
 next:
   - bf-hd-osd-video
 source: i18n/en/content/betaflight/bf-led-buzzer.md
-source_hash: 9be7141f4f20
+source_hash: ed37f18ac309
 ---
 
 ## summary
@@ -69,7 +69,14 @@ Cloud Build: опция `LED_STRIP`, `LED_STRIP_64` — 64 светодиода 
 ### Палитра и `mode_color`
 `color <i> <h>,<s>,<v>`: i 0…15, H 0…359, S и V 0…255. Насыщенность **инвертирована** (`hsvToRgb24()`: `sat = 255 − s`): S = 0 — чистый цвет, 255 — белый. Поэтому WHITE = `0,255,255`, RED = `0,0,255`. Число за пределом — ошибка, и цвет обнуляется в чёрный. По умолчанию: 0 BLACK, 1 WHITE, 2 RED, 3 ORANGE, 4 YELLOW, 5 LIME_GREEN, 6 GREEN, 7 MINT_GREEN, 8 CYAN, 9 LIGHT_BLUE, 10 BLUE, 11 DARK_VIOLET, 12 MAGENTA, 13 DEEP_PINK, 14–15 чёрные.
 
-`mode_color <режим> <функция> <цвет>`: режимы 0–5 (ORIENTATION, HEADFREE, HORIZON, ANGLE, MAG, BARO) × направления 0–5 — цвета для `F` (приоритет HEADFREE, MAG, HORIZON, ANGLE, иначе ORIENTATION; BARO не используется). По умолчанию ORIENTATION: N WHITE, E DARK_VIOLET, S RED, W DEEP_PINK, U BLUE, D ORANGE. `mode_color 6 <0…7> <цвет>` — особые: дизарм, арм, анимация, фон, фон мигания, GPS без спутников / без фикса / фикс. `mode_color 7 0 <канал>` — канал оверлея `T` (по умолчанию 3, газ).
+`mode_color <режим> <функция> <цвет>`: режимы 0–5 (ORIENTATION, HEADFREE, HORIZON, ANGLE, MAG, BARO) × направления 0–5 — цвета для `F` (приоритет HEADFREE, MAG, HORIZON, ANGLE, иначе ORIENTATION; BARO не используется). По умолчанию ORIENTATION:
+- N WHITE
+- E DARK_VIOLET
+- S RED
+- W DEEP_PINK
+- U BLUE
+- D ORANGE
+`mode_color 6 <0…7> <цвет>` — особые: дизарм, арм, анимация, фон, фон мигания, GPS без спутников / без фикса / фикс. `mode_color 7 0 <канал>` — канал оверлея `T` (по умолчанию 3, газ).
 
 ### Профили и яркость
 - **STATUS** (по умолчанию) — всё, что выше.

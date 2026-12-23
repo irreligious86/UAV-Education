@@ -35,7 +35,22 @@ A plane and a VTOL on PX4 1.18, from choosing the airframe to the first transiti
 
 ## theory
 ### What is in the module and in what order to read it
-First, how the plane and VTOL path differs from the multirotor across the 17 steps, and which airframe to pick. Then the fixed-wing part: the control modules, the airspeed envelope, throttle and pitch, the rate loop, flight without an airspeed sensor, takeoff, landing, autotune. Then VTOL: the front transition, the back transition, tiltrotor and tailsitter specifics, quad-chute, hover. At the end, a table of first values with rules, and a mapping to ArduPlane concepts. Outputs, servos and surface signs are covered in `px4-outputs-servos`, the airspeed sensor in `px4-hardware-peripherals`, failsafe and Return in `px4-safety-return`, the transition switch in `px4-rc-tuning`; here they are only used, not repeated.
+First, how the plane and VTOL path differs from the multirotor across the 17 steps, and which airframe to pick. Then the fixed-wing part:
+- the control modules
+- the airspeed envelope
+- throttle and pitch
+- the rate loop
+- flight without an airspeed sensor
+- takeoff
+- landing
+- autotune
+Then VTOL:
+- the front transition
+- the back transition
+- tiltrotor and tailsitter specifics
+- quad-chute
+- hover
+At the end, a table of first values with rules, and a mapping to ArduPlane concepts. Outputs, servos and surface signs are covered in `px4-outputs-servos`, the airspeed sensor in `px4-hardware-peripherals`, failsafe and Return in `px4-safety-return`, the transition switch in `px4-rc-tuning`; here they are only used, not repeated.
 
 ### 17 steps: what changes for a plane and a VTOL
 The order is the same as in `px4-setup-scratch` (which also covers the firmware, the receiver and power calibration). The differences:
@@ -86,7 +101,16 @@ param set-default VT_TYPE 0
 param set-default VT_ELEV_MC_LOCK 0
 param set-default VT_B_TRANS_DUR 5
 ```
-The other `CA_AIRFRAME` values: 0 Multirotor, 5–6 Rover, 7 Motors (6DOF), 8 Multirotor with Tilt, 9 Custom, 10–12 helicopters, 13 Rover (Mecanum), 14–15 Spacecraft. Rotor positions (`CA_ROTORn_PX/PY`, axes `AX/AZ`, `KM`) and surfaces (`CA_SV_CSn_*`, `CA_SV_TLn_*`) are edited on the Actuators screen; the fields are explained in `px4-outputs-servos`. The airframe files 13000, 13100, 13200 are identical in 1.15.4–1.18.0; in 2100 and 3000 the `CA_AIRFRAME 1` line moved to `rc.fw_defaults` in 1.18. `rc.vtol_defaults` sets `SYS_HAS_NUM_ASPD` 1, `MIS_TKO_LAND_REQ` 2, `MIS_TAKEOFF_ALT` 20 m, `RTL_TYPE` 1, `WV_EN` 1; `rc.fw_defaults` sets `CA_AIRFRAME` 1 (since 1.18), `SYS_HAS_NUM_ASPD` 1, `MIS_TKO_LAND_REQ` 2, `RTL_TYPE` 1, `MIS_TAKEOFF_ALT` 25 m, `RTL_RETURN_ALT` and `RTL_DESCEND_ALT` 100 m, `COM_DISARM_PRFLT` −1 (and no `WV_EN`).
+The other `CA_AIRFRAME` values:
+- 0 Multirotor
+- 5–6 Rover
+- 7 Motors (6DOF)
+- 8 Multirotor with Tilt
+- 9 Custom
+- 10–12 helicopters
+- 13 Rover (Mecanum)
+- 14–15 Spacecraft
+Rotor positions (`CA_ROTORn_PX/PY`, axes `AX/AZ`, `KM`) and surfaces (`CA_SV_CSn_*`, `CA_SV_TLn_*`) are edited on the Actuators screen; the fields are explained in `px4-outputs-servos`. The airframe files 13000, 13100, 13200 are identical in 1.15.4–1.18.0; in 2100 and 3000 the `CA_AIRFRAME 1` line moved to `rc.fw_defaults` in 1.18. `rc.vtol_defaults` sets `SYS_HAS_NUM_ASPD` 1, `MIS_TKO_LAND_REQ` 2, `MIS_TAKEOFF_ALT` 20 m, `RTL_TYPE` 1, `WV_EN` 1; `rc.fw_defaults` sets `CA_AIRFRAME` 1 (since 1.18), `SYS_HAS_NUM_ASPD` 1, `MIS_TKO_LAND_REQ` 2, `RTL_TYPE` 1, `MIS_TAKEOFF_ALT` 25 m, `RTL_RETURN_ALT` and `RTL_DESCEND_ALT` 100 m, `COM_DISARM_PRFLT` −1 (and no `WV_EN`).
 
 ### Which type to choose
 An engineering estimate, not a firmware rule (community question J5):
@@ -111,7 +135,11 @@ Since 1.17 the fixed-wing part is split differently than in 1.15–1.16. The con
 | `fw_lat_lon_control` (directory `fw_lateral_longitudinal_control`) | TECS and lateral acceleration | `FW_T_*`, `FW_THR_SLEW_MAX`, `FW_GND_SPD_MIN` | part of `fw_pos_control` |
 | `fw_performance_model` library | envelope and throttle | `FW_AIRSPD_*`, `FW_THR_TRIM`, `FW_THR_ASPD_MIN/MAX`, `FW_T_CLMB_MAX`, `FW_T_SINK_MIN`, `WEIGHT_*` | the same |
 
-The parameter names survived the split. Changes found by comparing the three trees: 1.16 removed `FW_SPOILERS_DESC` and added `FW_T_F_ALT_ERR`, `FW_T_THR_LOW_HGT`, `LNDFW_ROT_MAX`; 1.17 removed `FW_AT_SYSID_AMP` (the autotune excitation amplitude), `RWTO_HDG`, `RWTO_NPFG_PERIOD`, `NPFG_EN_MIN_GSP`, `NPFG_GSP_MAX_TK`, `NPFG_TRACK_KEEP`, `NPFG_WIND_REG` and added `FW_AIRSPD_FLP_SC`; the autotune defaults changed, `FW_AT_SYSID_F1` 20 → 10 Hz and `FW_AT_SYSID_TYPE` 0 (Step) → 1 (Linear sine sweep). All `VT_*` parameters have the same names and defaults in these three releases. 1.18 removed `FW_AT_START`, added `FW_GC_EN`, `FW_GC_GAIN_MIN` and `FW_LAUN_CS_LK_DY`, changed the default of `VT_PITCH_MIN` and `VT_LND_PITCH_MIN` to 0° from −5°, and lets `FW_RR_FF`, `FW_PR_FF`, `FW_YR_FF` go down to −10. In the console and in `top`, TECS has been the `fw_lat_lon_control` process since 1.17, not `fw_pos_control`.
+The parameter names survived the split. Changes found by comparing the three trees:
+- 1.16 removed `FW_SPOILERS_DESC` and added `FW_T_F_ALT_ERR`, `FW_T_THR_LOW_HGT`, `LNDFW_ROT_MAX`
+- 1.17 removed `FW_AT_SYSID_AMP` (the autotune excitation amplitude), `RWTO_HDG`, `RWTO_NPFG_PERIOD`, `NPFG_EN_MIN_GSP`, `NPFG_GSP_MAX_TK`, `NPFG_TRACK_KEEP`, `NPFG_WIND_REG` and added `FW_AIRSPD_FLP_SC`
+- the autotune defaults changed, `FW_AT_SYSID_F1` 20 → 10 Hz and `FW_AT_SYSID_TYPE` 0 (Step) → 1 (Linear sine sweep)
+All `VT_*` parameters have the same names and defaults in these three releases. 1.18 removed `FW_AT_START`, added `FW_GC_EN`, `FW_GC_GAIN_MIN` and `FW_LAUN_CS_LK_DY`, changed the default of `VT_PITCH_MIN` and `VT_LND_PITCH_MIN` to 0° from −5°, and lets `FW_RR_FF`, `FW_PR_FF`, `FW_YR_FF` go down to −10. In the console and in `top`, TECS has been the `fw_lat_lon_control` process since 1.17, not `fw_pos_control`.
 
 ### Airspeed envelope
 All airspeeds are calibrated (CAS), in m/s, `performance_model_params.yaml`:
@@ -166,7 +194,12 @@ Airspeed scaling (`FW_ARSP_SCALE_EN` = 1, `FixedwingRateControl.cpp:155–201`):
 Trim: `TRIM_ROLL/PITCH/YAW` (−0.5…0.5, `commander_params.yaml`) are added to the loop output with the same s² factor, and `FW_DTRIM_*_VMIN/VMAX` change the trim as airspeed goes up and down. The mechanical neutral of a surface is `PWM_*_CENTn` (since 1.17) or `CA_SV_CSn_TRIM`, not both: the trap with resetting `TRIM` is in `px4-outputs-servos`. In Manual the stick command is multiplied by `FW_MAN_R_SC`, `FW_MAN_P_SC`, `FW_MAN_Y_SC` (default 1): these are the surface throws in manual mode; the angle limits in Stabilized are `FW_MAN_R_MAX` 45° and `FW_MAN_P_MAX` 30°.
 
 ### Flying without an airspeed sensor
-`FW_USE_AIRSPD` = 1 feeds the sensor airspeed into surface scaling, the coordinated turn, TECS, the takeoff logic and the VTOL transition (`fw_rate_control_params.yaml:5`). You can do without the sensor (question J6): `SYS_HAS_NUM_ASPD` = 0 and `FW_USE_AIRSPD` = 0 (or `ASPD_PRIMARY` = 0, groundspeed minus windspeed, see `px4-hardware-peripherals`). The PX4 docs call this experimental and for experienced pilots only. Their procedure: a reference flight with the sensor in calm air; `FW_THR_TRIM` from the highest throttle in a turn or a climb, plus about 10 %; `VT_TRANS_MIN_TM` from the transition time in the log, plus 30 %; `VT_FW_MIN_ALT` 15–20 m. One limitation stays: nothing measures the stall margin in flight, so a plane without a sensor needs a larger gap between cruise and V_s, not a smaller one.
+`FW_USE_AIRSPD` = 1 feeds the sensor airspeed into surface scaling, the coordinated turn, TECS, the takeoff logic and the VTOL transition (`fw_rate_control_params.yaml:5`). You can do without the sensor (question J6): `SYS_HAS_NUM_ASPD` = 0 and `FW_USE_AIRSPD` = 0 (or `ASPD_PRIMARY` = 0, groundspeed minus windspeed, see `px4-hardware-peripherals`). The PX4 docs call this experimental and for experienced pilots only. Their procedure:
+1. a reference flight with the sensor in calm air
+2. `FW_THR_TRIM` from the highest throttle in a turn or a climb, plus about 10 %
+3. `VT_TRANS_MIN_TM` from the transition time in the log, plus 30 %
+4. `VT_FW_MIN_ALT` 15–20 m
+One limitation stays: nothing measures the stall margin in flight, so a plane without a sensor needs a larger gap between cruise and V_s, not a smaller one.
 
 ### Hand, catapult and runway takeoff
 | Parameter | Default | Meaning |
@@ -326,9 +359,18 @@ Four exercises on paper or with a calculator; all the numbers were computed by a
 ### Step 1. Envelope from mass and wing
 A standard VTOL: mass 4.5 kg, wing area 0.75 m², C_Lmax = 1.2, `FW_R_LIM` = 50°. Level airspeed at full throttle in calm air is 24 m/s.
 
-(a) V_s by the formula from `aero-wing`. (b) `FW_AIRSPD_STALL`, `FW_AIRSPD_MIN`, `FW_AIRSPD_TRIM`, `FW_AIRSPD_MAX` by the rules in "Airspeed envelope". (c) The load factor and stall speed in a 50° and a 30° bank; the minimum airspeed TECS will hold in a 50° bank. (d) `VT_ARSP_TRANS` and `VT_ARSP_BLEND` from the first values table. (e) With a payload the mass became 5.4 kg, `WEIGHT_BASE` = 4.5, `WEIGHT_GROSS` = 5.4: at what airspeed will the transition complete?
+- (a) V_s by the formula from `aero-wing`.
+- (b) `FW_AIRSPD_STALL`, `FW_AIRSPD_MIN`, `FW_AIRSPD_TRIM`, `FW_AIRSPD_MAX` by the rules in "Airspeed envelope".
+- (c) The load factor and stall speed in a 50° and a 30° bank; the minimum airspeed TECS will hold in a 50° bank.
+- (d) `VT_ARSP_TRANS` and `VT_ARSP_BLEND` from the first values table.
+- (e) With a payload the mass became 5.4 kg, `WEIGHT_BASE` = 4.5, `WEIGHT_GROSS` = 5.4: at what airspeed will the transition complete?
 
-Result. (a) V_s = √(2 · 4.5 · 9.81 / (1.225 · 0.75 · 1.2)) = √80.08 = **8.95 m/s**. (b) STALL = **9.0**; MIN: 1.25 · 8.95 = 11.19 → **11.5**; TRIM: 1.5 · 8.95 = 13.42, but 11.5 · 1.247 = 14.34 → max → **14.5**; MAX: 0.9 · 24 = 21.6 → down to 0.5 → **21.5**. (c) 50°: n = 1/cos 50° = **1.556**, V_s(50°) = 8.95 · 1.247 = **11.16 m/s**; 30°: n = **1.155**, V_s = **9.62 m/s**; TECS in a 50° bank: 11.5 · 1.247 = **14.34 m/s**. (d) TRANS = MIN = **11.5**; BLEND: 1.1 · 8.95 = 9.84 → **10.0** (1.5 m/s below TRANS, so the rule holds). (e) 11.5 · √(5.4/4.5) = **12.60 m/s**.
+Result.
+- (a) V_s = √(2 · 4.5 · 9.81 / (1.225 · 0.75 · 1.2)) = √80.08 = **8.95 m/s**.
+- (b) STALL = **9.0**; MIN: 1.25 · 8.95 = 11.19 → **11.5**; TRIM: 1.5 · 8.95 = 13.42, but 11.5 · 1.247 = 14.34 → max → **14.5**; MAX: 0.9 · 24 = 21.6 → down to 0.5 → **21.5**.
+- (c) 50°: n = 1/cos 50° = **1.556**, V_s(50°) = 8.95 · 1.247 = **11.16 m/s**; 30°: n = **1.155**, V_s = **9.62 m/s**; TECS in a 50° bank: 11.5 · 1.247 = **14.34 m/s**.
+- (d) TRANS = MIN = **11.5**; BLEND: 1.1 · 8.95 = 9.84 → **10.0** (1.5 m/s below TRANS, so the rule holds).
+- (e) 11.5 · √(5.4/4.5) = **12.60 m/s**.
 
 ### Step 2. Transition timeline
 Parameters (a worked example, assembled by hand):
@@ -350,7 +392,14 @@ Airspeed after flipping the switch (ρ = 1.225, time factor 1):
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | V, m/s | 0 | 1.5 | 3.5 | 5.5 | 7.2 | 8.6 | 9.8 | 10.6 | 11.2 | 11.7 | 12.1 |
 
-Find, treating airspeed as linear between samples: (a) when the pusher motor reaches its target throttle; (b) when blending starts, and the weight w at 7 and 8 s; (c) when the transition completes; (d) the same without an airspeed sensor (`FW_USE_AIRSPD` = 0): when the lift motors lose their weight and when the vehicle becomes a fixed-wing; (e) variant B, a weak pusher motor, at 8.0 s V = 9.2 m/s: what happens, and when; (f) variant C, no sensor and `VT_F_TR_OL_TM` = 18: what happens; (g) a back transition from a groundspeed of 16 m/s: at what distance before the landing point the mission starts it, and when and where it ends by the code.
+Find, treating airspeed as linear between samples:
+- (a) when the pusher motor reaches its target throttle
+- (b) when blending starts, and the weight w at 7 and 8 s
+- (c) when the transition completes
+- (d) the same without an airspeed sensor (`FW_USE_AIRSPD` = 0): when the lift motors lose their weight and when the vehicle becomes a fixed-wing
+- (e) variant B, a weak pusher motor, at 8.0 s V = 9.2 m/s: what happens, and when
+- (f) variant C, no sensor and `VT_F_TR_OL_TM` = 18: what happens
+- (g) a back transition from a groundspeed of 16 m/s: at what distance before the landing point the mission starts it, and when and where it ends by the code.
 
 ### Step 3. Surface signs and a reversed servo
 The sign convention and the `CA_SV_CSn_TRQ_*` coefficients are derived in `px4-outputs-servos` (practice step 3, airframes 3000 and 2100): a positive command is trailing edge (TE) up, rudder to the right; elevons: left = −roll + pitch, right = +roll + pitch.
@@ -432,7 +481,12 @@ Propellers stay off until item 7. Servos are powered from a separate BEC.
 7. Field: propellers back on; nobody within 30 m, arming only from the arm switch (`RC_MAP_ARM_SW`); hover in Position for 2 min at 2–3 m (tuning per `px4-control`; abort on a jerk, a spin or oscillation: throttle down and kill). Transition only at 60 m or more (20 m is the default quad-chute altitude, `VT_QC_T_ALT_LOSS`), into the wind, wind below a third of cruise airspeed, with a clear straight corridor of at least 200 m ahead and nobody within 30 m of it. Abort: flip the transition switch back to MC (the vehicle returns to hover at once with the pusher off) if the airspeed has not reached `VT_ARSP_BLEND` within `VT_F_TR_OL_TM`, the bank exceeds 30° or the altitude drops by more than 10 m; then Position and land; 2–3 circuits as a fixed-wing in Hold; back transition on a straight leg.
 8. After the flight: the ULog, the checks from the first values table, `01_after_first_transition.params`.
 
-Hardware criteria: the surface table matched in Manual and Stabilized; the transition completed without quad-chute, and the altitude dropped by less than half of `VT_QC_T_ALT_LOSS` during it; the maximum absolute roll and pitch are 10° below the thresholds; airspeed after the transition never dropped below `FW_AIRSPD_MIN`. These criteria are for the bench and the field and are not part of the self-check above.
+Hardware criteria:
+- the surface table matched in Manual and Stabilized
+- the transition completed without quad-chute, and the altitude dropped by less than half of `VT_QC_T_ALT_LOSS` during it
+- the maximum absolute roll and pitch are 10° below the thresholds
+- airspeed after the transition never dropped below `FW_AIRSPD_MIN`
+These criteria are for the bench and the field and are not part of the self-check above.
 
 ## diagnostics
 - **Symptom:** QGC shows "Invalid configuration: FW_AIRSPD_STALL higher FW_AIRSPD_MIN".

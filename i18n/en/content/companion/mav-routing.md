@@ -60,7 +60,11 @@ Consequences to know by heart:
 | Wi-Fi | 2–20 ms | bursts | range of hundreds of meters; UDP broadcast is convenient but noisy |
 | 4G/LTE | 50–300 ms, jitter | 0–5 %, dropouts | the modem has a private IP behind the carrier's NAT: no incoming connections |
 
-**NAT and 4G.** A vehicle behind NAT does not accept incoming connections. Options: (1) a VPN (WireGuard/Tailscale/ZeroTier) that puts the vehicle and the GCS in the same virtual network; (2) a relay server with a public IP that both connect to (mavlink-router as a TCP server on a VPS); (3) cloud services. A VPN also encrypts, which MAVLink signing does not. For MAVLink over IP, prefer UDP: on loss, TCP retransmits stale data and gives you "telemetry from the past" with delays of seconds.
+**NAT and 4G.** A vehicle behind NAT does not accept incoming connections. Options:
+1. a VPN (WireGuard/Tailscale/ZeroTier) that puts the vehicle and the GCS in the same virtual network
+2. a relay server with a public IP that both connect to (mavlink-router as a TCP server on a VPS)
+3. cloud services.
+A VPN also encrypts, which MAVLink signing does not. For MAVLink over IP, prefer UDP: on loss, TCP retransmits stale data and gives you "telemetry from the past" with delays of seconds.
 
 ### Link metrics and how to measure them
 - **RTT**, from sending to the reply: `TIMESYNC`, or `MAV_CMD_REQUEST_MESSAGE` and its reply, or a heartbeat echo through a message of your own. Use the median and the 95th percentile, not the mean.

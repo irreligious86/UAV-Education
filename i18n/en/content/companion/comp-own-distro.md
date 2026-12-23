@@ -99,7 +99,11 @@ ls -lh output/images/sdcard.img output/images/rootfs.ext4
 Write down the build time and both sizes. The first build downloads every source and the toolchain; a second `make` with nothing changed is much faster, because only the final steps that assemble the images run again.
 
 ### Step 2. Boot and measure
-`lsblk`, find the spare card (here `/dev/sdX`; check the size matches the card), then `sudo dd if=output/images/sdcard.img of=/dev/sdX bs=4M conv=fsync status=progress`. Boot the Pi 5 with the HDMI screen or the debug UART (the console is on `ttyAMA10`). With a stopwatch, time power-on to the login prompt. Log in as `root` (the stock configuration sets no password: this image is for the bench only) and record `df -h /`, `ps | wc -l` and `cat /proc/uptime`. Put the numbers next to the Raspberry Pi OS card from `comp-resilient-linux`: image size, root used, number of processes, time to a prompt.
+`lsblk`, find the spare card (here `/dev/sdX`; check the size matches the card), then `sudo dd if=output/images/sdcard.img of=/dev/sdX bs=4M conv=fsync status=progress`. Boot the Pi 5 with the HDMI screen or the debug UART (the console is on `ttyAMA10`). With a stopwatch, time power-on to the login prompt. Log in as `root` (the stock configuration sets no password: this image is for the bench only) and record `df -h /`, `ps | wc -l` and `cat /proc/uptime`. Put the numbers next to the Raspberry Pi OS card from `comp-resilient-linux`:
+- image size
+- root used
+- number of processes
+- time to a prompt
 
 ### Step 3. Read-only root and Python, as a saved configuration
 `make menuconfig`, then:
