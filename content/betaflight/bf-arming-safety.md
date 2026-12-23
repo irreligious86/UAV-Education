@@ -27,7 +27,7 @@ related:
 next:
   - bf-filters
 source: i18n/en/content/betaflight/bf-arming-safety.md
-source_hash: 2f4690dba167
+source_hash: 480241a14605
 ---
 
 ## summary
@@ -237,7 +237,11 @@ decode(flags, count)                              # flag count from the FC picks
 - Маска `0x10000080` из 2025.12 по таблице 4.5 даёт неизвестный бит 28, а маска 4.5 `0x02000080` по таблице 2025.12 читается как `THROTTLE FLIP_SWITCH` — правдоподобно и неверно. Hex без версии прошивки не расшифровать: номер версии берут из `version` или из числа флагов в `MSP_STATUS_EX`.
 
 ### Шаг 2. Логика runaway takeoff на синтетических данных
-Класс `Runaway` — это построчный перенос двух кусков `fc/core.c` с теми же константами: накопление «нормального полёта» в `processRx()` и проверка срабатывания в `subTaskPidController()`. Модель аппарата намеренно простая: одна ось крена, P = 45 и I = 80 из умолчаний (те же в 4.5 и 2025.12; D и FF отброшены), 12 °/с² углового ускорения на единицу pidSum, задержка моторов 20 мс, ограничения `pidsum_limit` 500 и потолок I 400. Скрипт написан по 4.5-maintenance, где потолок — это `iterm_limit` = 400; в 2025.12 переменной `iterm_limit` нет, но потолок тот же: `iterm_windup` 80 % × `pidsum_limit` 500 = 400. Логика runaway в `fc/core.c` в 2025.12 не изменилась (переименованы только `flipOverAfterCrashActive` → `crashFlipModeActive` и `airmodeIsEnabled()` → `isAirmodeEnabled()`), так что вывод действителен для обеих версий. Сценарии: A — нормальный взлёт, B — инвертированная обратная связь (перепутаны левые и правые моторы), C и D — стол без пропов, E — висение без движения стиков.
+Класс `Runaway` — это построчный перенос двух кусков `fc/core.c` с теми же константами: накопление «нормального полёта» в `processRx()` и проверка срабатывания в `subTaskPidController()`. Модель аппарата намеренно простая: одна ось крена, P = 45 и I = 80 из умолчаний (те же в 4.5 и 2025.12; D и FF отброшены), 12 °/с² углового ускорения на единицу pidSum, задержка моторов 20 мс, ограничения `pidsum_limit` 500 и потолок I 400. Скрипт написан по 4.5-maintenance, где потолок — это `iterm_limit` = 400; в 2025.12 переменной `iterm_limit` нет, но потолок тот же: `iterm_windup` 80 % × `pidsum_limit` 500 = 400. Логика runaway в `fc/core.c` в 2025.12 не изменилась (переименованы только `flipOverAfterCrashActive` → `crashFlipModeActive` и `airmodeIsEnabled()` → `isAirmodeEnabled()`), так что вывод действителен для обеих версий. Сценарии:
+- A — нормальный взлёт
+- B — инвертированная обратная связь (перепутаны левые и правые моторы)
+- C и D — стол без пропов
+- E — висение без движения стиков
 
 ```python
 # Betaflight 4.5 runaway takeoff prevention, reproduced from fc/core.c (processRx + subTaskPidController)

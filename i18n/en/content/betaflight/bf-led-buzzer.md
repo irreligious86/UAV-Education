@@ -98,7 +98,11 @@ The mask of disabled conditions is stored in `beeper_off_flags`, but it is not a
 - `beeper -NAME` disables, `beeper NAME` enables, `beeper -ALL` / `beeper ALL` act on all at once; in a `diff` a disabled condition looks like `beeper -RX_LOST`.
 - The name is compared **by prefix, case-insensitively**, and the first match in the table is taken: `beeper -RX` will disable RX_LOST.
 
-Modes on switches (`aux`, ids per `msp_box.c`): **13 BEEPER**: while it is active, `beeperUpdate()` requests RX_SET every 10 ms, and the beeper sounds continuously 0.1 s / 0.1 s; **52 BEEPER MUTE**: `beeper()` immediately silences everything, including RX_LOST, and with it the RX_LOST beacon; the RX_SET beacon in 2025.12 (the BEEPER switch with the link alive) is not silenced by MUTE; **37 GPS BEEP SATELLITE COUNT**: the number of satellites (with the GPS feature); **15 LEDLOW**: turns the strip off.
+Modes on switches (`aux`, ids per `msp_box.c`):
+- **13 BEEPER**: while it is active, `beeperUpdate()` requests RX_SET every 10 ms, and the beeper sounds continuously 0.1 s / 0.1 s
+- **52 BEEPER MUTE**: `beeper()` immediately silences everything, including RX_LOST, and with it the RX_LOST beacon; the RX_SET beacon in 2025.12 (the BEEPER switch with the link alive) is not silenced by MUTE
+- **37 GPS BEEP SATELLITE COUNT**: the number of satellites (with the GPS feature)
+- **15 LEDLOW**: turns the strip off
 
 ### Conditions, priorities, sound
 The mask bit = `1 << (number in beeperMode_e − 1)` (`BEEPER_GET_FLAG`), not the row number in the table. The priority is the second field of `beeperTable[]`, 0 being the highest. The sound comes from the `beep_*` arrays (the unit is 10 ms): “+500 −500” is 500 ms of sound, 500 ms of pause; there is no repeat inside a sequence, the calling code repeats it. The table is the output of the step 6 script on the 4.5.3 and 2025.12.5 sources.

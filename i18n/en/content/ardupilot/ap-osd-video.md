@@ -294,7 +294,7 @@ OSD2_TXT_RES,1
 Result: there are exactly three errors.
 1. `SERIAL2_PROTOCOL = 33` with `OSD_TYPE = 5`: the DisplayPort backend looks for a port with protocol 42, does not find one, and does not start (Messages shows `MSP DisplayPort uart not available`); it must be 42.
 2. `OSD1_TXT_RES = 2`: HDZero understands only 0 and 1; it must be 1.
-3. `OSD_ARM_SCR = 2` with `OSD2_ENABLE = 0`: a disabled screen is not shown on arming; you need `OSD2_ENABLE = 1`
+3. `OSD_ARM_SCR = 2` with `OSD2_ENABLE = 0`: a disabled screen is not shown on arming; you need `OSD2_ENABLE = 1`.
 The other lines are correct: `OSD_CHAN = 0` is allowed, and the arming screen works without a switch.
 
 ### Step 5. VTX power

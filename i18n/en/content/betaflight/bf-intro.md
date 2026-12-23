@@ -393,7 +393,11 @@ Self-check: the lab is complete when:
 | 12 | as is | `set failsafe_delay = 10` |
 | 13 | do not carry over: the setting was removed | — |
 
-Common wrong answers: leaving line 1 as is makes the base D 44 instead of 33, and this is the main trap of the transition; carrying line 6 over as the number 50 makes a failsafe landing last 50 s instead of 5; classifying line 3 as `INVALID NAME` is wrong, because the name `iterm_windup` exists and the CLI will accept it silently; writing line 11 as `serial UART2 …` forgets that port numbers are counted from zero, and 2 is UART3.
+Common wrong answers:
+- leaving line 1 as is makes the base D 44 instead of 33, and this is the main trap of the transition
+- carrying line 6 over as the number 50 makes a failsafe landing last 50 s instead of 5
+- classifying line 3 as `INVALID NAME` is wrong, because the name `iterm_windup` exists and the CLI will accept it silently
+- writing line 11 as `serial UART2 …` forgets that port numbers are counted from zero, and 2 is UART3
 
 ## diagnostics
 - **Symptom:** The configurator does not see the controller, the port does not appear

@@ -207,7 +207,7 @@ OSD1_TXT_RES,2
 OSD2_ENABLE,0
 OSD2_TXT_RES,1</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Результат — помилок рівно три.</p>
-<ol><li><code>SERIAL2_PROTOCOL = 33</code> за <code>OSD_TYPE = 5</code>: бекенд DisplayPort шукає порт із протоколом 42, не знаходить і не запускається (у Messages — <code>MSP DisplayPort uart not available</code>); потрібно 42.</li><li><code>OSD1_TXT_RES = 2</code>: HDZero розуміє лише 0 і 1; потрібно 1.</li><li><code>OSD_ARM_SCR = 2</code> за <code>OSD2_ENABLE = 0</code>: вимкнений екран під час арму не покажеться; потрібно <code>OSD2_ENABLE = 1</code></li></ol>
+<ol><li><code>SERIAL2_PROTOCOL = 33</code> за <code>OSD_TYPE = 5</code>: бекенд DisplayPort шукає порт із протоколом 42, не знаходить і не запускається (у Messages — <code>MSP DisplayPort uart not available</code>); потрібно 42.</li><li><code>OSD1_TXT_RES = 2</code>: HDZero розуміє лише 0 і 1; потрібно 1.</li><li><code>OSD_ARM_SCR = 2</code> за <code>OSD2_ENABLE = 0</code>: вимкнений екран під час арму не покажеться; потрібно <code>OSD2_ENABLE = 1</code>.</li></ol>
 <p>Решта рядків правильні: <code>OSD_CHAN = 0</code> допустимий, екран арму працює і без тумблера.</p>
 <h4 id="shag-5-moshchnost-vtx" class="md-subheading">Крок 5. Потужність VTX</h4>
 <p>Аналоговий VTX через SmartAudio.</p>

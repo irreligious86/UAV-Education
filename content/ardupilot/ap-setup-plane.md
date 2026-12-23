@@ -29,7 +29,7 @@ related:
 next:
   - ap-plane-tuning
 source: i18n/en/content/ardupilot/ap-setup-plane.md
-source_hash: 3f27bded17e4
+source_hash: 994c7cee648f
 ---
 
 ## summary
@@ -145,19 +145,19 @@ source_hash: 3f27bded17e4
 Калибровка радио — как в `ap-setup-scratch`. После неё рост импульса должен означать: канал крена — вправо, тангажа — стик на себя, руля направления — вправо, газа — вперёд.
 
 `FLTMODE_CH` у Plane по умолчанию 8 (у Copter — 5). Шесть позиций по импульсу канала:
-- до 1230
-- 1231–1360
-- 1361–1490
-- 1491–1620
-- 1621–1749
-- от 1750
+1. до 1230
+2. 1231–1360
+3. 1361–1490
+4. 1491–1620
+5. 1621–1749
+6. от 1750
 Значения `FLTMODE1..6` по умолчанию:
-- RTL
-- RTL
-- FBWA
-- FBWA
-- MANUAL
-- MANUAL
+1. RTL
+2. RTL
+3. FBWA
+4. FBWA
+5. MANUAL
+6. MANUAL
 `INITIAL_MODE` — режим после включения (по умолчанию MANUAL).
 
 | № | Режим | Кто управляет |
@@ -291,7 +291,15 @@ V_s — скорость сваливания, расчёт в `aero-wing`. Пр
 - `ARMING_RUDDER` (у Plane по умолчанию 1): 0 — выключено; 1 — только арм; 2 — арм и дизарм. Жест: газ в ноль, руль направления вправо на 3 с. Дизарм стиком при значении 1 невозможен — нужен тумблер `RCx_OPTION = 153` или наземная станция.
 - `ARMING_SKIPCHK = 0` — все проверки включены (до 4.7 — `ARMING_CHECK = 1`); бит 9 — проверка датчика скорости.
 
-Проверки, которых нет у коптера: «ROLL_LIMIT_DEG too small», «PTCH_LIM_MAX_DEG too small», «PTCH_LIM_MIN_DEG too large» (меньше 3° по модулю), «AIRSPEED_MIN too low» (меньше 5), «Waiting for RC» (при `THR_FAILSAFE = 1` приёмник ещё ни разу не был виден), «Airspeed: 1 need pre-flight calibration» и «not healthy» (только при `ARSPD_USE` > 0), «DO_LAND_START set and RTL_AUTOLAND disabled», «In landing sequence».
+Проверки, которых нет у коптера:
+- «ROLL_LIMIT_DEG too small»
+- «PTCH_LIM_MAX_DEG too small»
+- «PTCH_LIM_MIN_DEG too large» (меньше 3° по модулю)
+- «AIRSPEED_MIN too low» (меньше 5)
+- «Waiting for RC» (при `THR_FAILSAFE = 1` приёмник ещё ни разу не был виден)
+- «Airspeed: 1 need pre-flight calibration» и «not healthy» (только при `ARSPD_USE` > 0)
+- «DO_LAND_START set and RTL_AUTOLAND disabled»
+- «In landing sequence»
 
 ### Взлёт
 Режим TAKEOFF: полный газ, набор с тангажом `TKOFF_LVL_PITCH`, крен ограничен `LEVEL_ROLL_LIMIT` (5°) до высоты `TKOFF_LVL_ALT`, затем полёт к точке на расстоянии `TKOFF_DIST` по курсу взлёта и круг на `TKOFF_ALT`. Все параметры есть в 4.7.3:
