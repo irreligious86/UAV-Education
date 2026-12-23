@@ -66,6 +66,22 @@ def test_firmware_filter_is_on_every_page_with_lesson_lists():
             assert re.search(rf'class="track-module[^"]*" data-module-id="[^"]+" data-section="{fw}"', home), f"{tree}: no {fw} lessons marked"
 
 
+def test_a_firmware_path_counts_all_its_own_steps():
+    """The filter never shrinks a path's own counter: path cards on the home page and the path page carry data-fw-all."""
+    for tree in TREES:
+        home = (ROOT / tree / "index.html").read_text(encoding="utf-8")
+        cards = re.findall(r'<a class="gc-card path-card".*?</a>', home, re.S)
+        assert len(cards) == 4, f"{tree}: expected 4 path cards"
+        for card in cards:
+            assert re.search(r'data-progress-label="[^"]+" data-fw-all', card), f"{tree}: path card label is filtered"
+            assert re.search(r'data-progress-of="[^"]+" data-fw-all', card), f"{tree}: path card bar is filtered"
+        for fw in ("betaflight", "inav", "ardupilot", "px4"):
+            page = (ROOT / tree / "path" / f"{fw}.html").read_text(encoding="utf-8")
+            assert re.search(r'data-progress-label="[^"]+" data-fw-all', page), f"{tree}path/{fw}: label is filtered"
+            assert re.search(r'data-progress-of="[^"]+" data-fw-all', page), f"{tree}path/{fw}: bar is filtered"
+        assert not re.search(r'data-progress-label="[^"]+" data-fw-all', home.split('class="gc-card path-card"')[0]), f"{tree}: course total must stay filtered"
+
+
 def test_firmware_blocks_render_and_split():
     """{{fw:…}} … {{/fw}} in a shared lesson becomes <div class="fw-block" data-fw="…">, also around code fences."""
     import sys

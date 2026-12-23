@@ -603,8 +603,8 @@ def render_path_card(p: dict, model: dict, base: str) -> str:
           <strong>{esc(p['title'])}</strong>
           <div class="gc-muted">{esc(p['subtitle'])}</div>
           <div class="path-card__continue gc-muted" data-path-continue="{esc(p['id'])}" data-path-steps="{path_steps_attr(p, model)}" hidden></div>
-          <div class="gc-card__meta"><span class="gc-tag" data-path-total="{path_step_count(p)}">{_("{n} шагов", n=path_step_count(p))}</span><span class="gc-tag" data-progress-label="{esc(','.join(pub))}"></span></div>
-          <div class="gc-progress" role="progressbar" aria-label="{_("Прогресс по пути {t}", t=esc(p['title']))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(pub))}" style="--gc-value: 0%"></div>
+          <div class="gc-card__meta"><span class="gc-tag" data-path-total="{path_step_count(p)}">{_("{n} шагов", n=path_step_count(p))}</span><span class="gc-tag" data-progress-label="{esc(','.join(pub))}" data-fw-all></span></div>
+          <div class="gc-progress" role="progressbar" aria-label="{_("Прогресс по пути {t}", t=esc(p['title']))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(pub))}" data-fw-all style="--gc-value: 0%"></div>
         </a>"""
 
 
@@ -655,8 +655,8 @@ def render_path(p: dict, model: dict) -> str:
       <h1 class="gc-display">{esc(p['title'])}</h1>
       <p class="home-hero__lead">{esc(p['goal'])}</p>
       <div class="home-hero__stats"><span class="gc-tag" data-path-total="{path_step_count(p)}">{_("{n} шагов", n=path_step_count(p))}</span></div>
-      <p class="gc-label gc-muted progress-ui">{_("Твой прогресс")} <span data-progress-label="{esc(','.join(pub))}"></span></p>
-      <div class="gc-progress" role="progressbar" aria-label="{_("Прогресс по пути")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(pub))}" style="--gc-value: 0%"></div>
+      <p class="gc-label gc-muted progress-ui">{_("Твой прогресс")} <span data-progress-label="{esc(','.join(pub))}" data-fw-all></span></p>
+      <div class="gc-progress" role="progressbar" aria-label="{_("Прогресс по пути")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(pub))}" data-fw-all style="--gc-value: 0%"></div>
       <p class="path-continue"><a class="gc-card" data-path-continue="{esc(p['id'])}" data-path-steps="{path_steps_attr(p, model)}" hidden></a></p>
       <p class="gc-muted home-hero__note">{_("Иди по порядку: каждый шаг опирается на предыдущие. Модули с тегом «общий» входят и в другие пути — пройденный один раз, такой модуль засчитан везде. Открывай уроки отсюда: тогда кнопки «назад/дальше» ведут по шагам именно этого пути.")}</p>
     </section>

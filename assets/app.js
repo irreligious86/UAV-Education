@@ -77,7 +77,8 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   }
 
   // with a firmware chosen, a counter counts the lessons the lists show (assets/fw-filter.js); grades are not touched
-  function shown(list) { return window.UAVFw ? window.UAVFw.visible(list) : list; }
+  // A firmware path counts all its own steps: the filter never hides anything on a path card or path page.
+  function shown(list, el) { return window.UAVFw && !el.hasAttribute("data-fw-all") ? window.UAVFw.visible(list) : list; }
 
   function render(G) {
     var grades = G.grades, caps = G.caps;
@@ -117,14 +118,14 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     }
 
     document.querySelectorAll("[data-progress-of]").forEach(function (bar) {
-      var list = shown(ids(bar.getAttribute("data-progress-of")));
+      var list = shown(ids(bar.getAttribute("data-progress-of")), bar);
       var gg = window.UAVGrading.groupGrade(list, grades);
       bar.style.setProperty("--gc-value", gg.score + "%");
       bar.setAttribute("aria-valuenow", String(gg.score));
     });
 
     document.querySelectorAll("[data-progress-label]").forEach(function (label) {
-      var all = ids(label.getAttribute("data-progress-label")), list = shown(all);
+      var all = ids(label.getAttribute("data-progress-label")), list = shown(all, label);
       var gg = window.UAVGrading.groupGrade(list, grades);
       label.textContent = list.length ? T("зачтено ") + gg.passed + T(" из ") + gg.total + T(" · балл ") + gg.score + (all.length > list.length ? T(" · скрыто ") + (all.length - list.length) : "") : "";
     });
