@@ -26,7 +26,7 @@ related:
 next:
   - bf-pid
 source: i18n/en/content/betaflight/bf-rates-rc.md
-source_hash: 51282a0e9df4
+source_hash: f76d742c893c
 ---
 
 ## summary
@@ -396,7 +396,11 @@ CLIP : 50% / 80% / 80%
 Одно и то же медленное движение (полхода за 0.5 с) на F1000 оставляет 27 % FF, на 50 Гц — 100 %. Высокая частота с jitter 7 по умолчанию делает плавные движения «мягче», и это не ошибка настройки. Кривая газа подтверждает теорию для 4.5: `thr_mid` 40 без expo дал бы прямую, а с expo 50 точка 40 % стала неподвижной (1400), газ вокруг неё уплощился.
 
 ### Шаг 4. Feedforward 4.5.3 в Python и `debug_mode = FEEDFORWARD`
-Скрипт `ff_lab.py` (228 строк) переносит `applyActualRates` и `calculateFeedforward()` из `fc/rc.c` 4.5.3 строка в строку, коэффициенты — из `pid_init.c:414–424`. Упрощения: одна ось (roll); `rcCommand` — гладкая рампа (реальный CRSF квантован шагом ≈ 0.62 мкс); PT3 RC smoothing на выходе не моделируется. Скрипт печатает `feedforwardRaw` — ровно то, что пишет debug FEEDFORWARD[3] (×0.1). Ядро (сокращено: без строк debug и переключателя экстраполяции):
+Скрипт `ff_lab.py` (228 строк) переносит `applyActualRates` и `calculateFeedforward()` из `fc/rc.c` 4.5.3 строка в строку, коэффициенты — из `pid_init.c:414–424`. Упрощения:
+- одна ось (roll)
+- `rcCommand` — гладкая рампа (реальный CRSF квантован шагом ≈ 0.62 мкс)
+- PT3 RC smoothing на выходе не моделируется
+Скрипт печатает `feedforwardRaw` — ровно то, что пишет debug FEEDFORWARD[3] (×0.1). Ядро (сокращено: без строк debug и переключателя экстраполяции):
 
 ```python
 def step(self, rc_command, setpoint, deflection_abs, interval_us):
@@ -511,7 +515,13 @@ save
 
 **2. `rc_smoothing_info` с реальным линком.** АКБ подключена, пропы сняты, связь установлена больше 2 с. Выполни `rc_smoothing_info` на каждом packet rate, который используешь: 150, 250, 500 Гц, F1000 (ELRS Lua, telemetry ratio запиши). Норма — `Detected Rx frequency` в пределах ±3 % от packet rate (для D250/D500 — 250/500), срез «setpoint and FF» = ⌊0.375·f⌋ ± 1 Гц, обе строки срезов `(auto)` (в 4.5 строк срезов три). Если частота ниже на 10 % и больше, это потерянные пакеты: проверь антенны и LQ.
 
-**3. Три профиля на тумблере.** Профили 0–2 заполняются в случайном порядке, которого ты до посадки не знаешь. Помощник не нужен — порядок выбирает генератор случайных чисел, а соответствие лежит в файле, который ты открываешь только после полёта. Процедура на одного: (а) разложи три набора рейтов из примера ниже по трём файлам `x.txt`, `y.txt`, `z.txt` — в каждом только строки `set rates_type`, `set roll_*`, такие же `set pitch_*` и yaw, без `rateprofile N` и без имени; (б) перемешай порядок, не глядя на результат: `python -c "import random; o=['x.txt','y.txt','z.txt']; random.shuffle(o); open('order.txt','w').write('\n'.join(o))"`; (в) в скрипте с функцией `cli(port, cmds)` из `bf-cli-automation` собери команды по `order.txt` и залей их, не выводя на экран: `cmds = []`, затем для каждой пары `i, f` из `enumerate(open('order.txt').read().split())` — `cmds += [f'rateprofile {i}'] + open(f).read().splitlines() + [f'set rateprofile_name = P{i}']`, затем `out = cli(port, cmds + ['adjrange 0 0 2 900 2100 12 2 0 0', 'save'])`, `open('load.log','w').write(out)` и `print(out.count('###ERROR'))` — должно напечатать 0; (г) до посадки не открывай `order.txt` и `load.log` и не заходи в Rateprofile Settings; (д) после полёта и своих записей открой `order.txt`: строка 1 — файл, попавший в профиль P0, строка 2 — в P1, строка 3 — в P2. Пример раскладки трёх наборов (здесь с именами A/B/C, в слепом варианте имена — P0/P1/P2):
+**3. Три профиля на тумблере.** Профили 0–2 заполняются в случайном порядке, которого ты до посадки не знаешь. Помощник не нужен — порядок выбирает генератор случайных чисел, а соответствие лежит в файле, который ты открываешь только после полёта. Процедура на одного:
+- (а) разложи три набора рейтов из примера ниже по трём файлам `x.txt`, `y.txt`, `z.txt` — в каждом только строки `set rates_type`, `set roll_*`, такие же `set pitch_*` и yaw, без `rateprofile N` и без имени
+- (б) перемешай порядок, не глядя на результат: `python -c "import random; o=['x.txt','y.txt','z.txt']; random.shuffle(o); open('order.txt','w').write('\n'.join(o))"`
+- (в) в скрипте с функцией `cli(port, cmds)` из `bf-cli-automation` собери команды по `order.txt` и залей их, не выводя на экран: `cmds = []`, затем для каждой пары `i, f` из `enumerate(open('order.txt').read().split())` — `cmds += [f'rateprofile {i}'] + open(f).read().splitlines() + [f'set rateprofile_name = P{i}']`, затем `out = cli(port, cmds + ['adjrange 0 0 2 900 2100 12 2 0 0', 'save'])`, `open('load.log','w').write(out)` и `print(out.count('###ERROR'))` — должно напечатать 0
+- (г) до посадки не открывай `order.txt` и `load.log` и не заходи в Rateprofile Settings
+- (д) после полёта и своих записей открой `order.txt`: строка 1 — файл, попавший в профиль P0, строка 2 — в P1, строка 3 — в P2
+Пример раскладки трёх наборов (здесь с именами A/B/C, в слепом варианте имена — P0/P1/P2):
 ```
 rateprofile 0
 set rates_type = ACTUAL

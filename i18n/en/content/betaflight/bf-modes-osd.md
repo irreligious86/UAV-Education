@@ -43,14 +43,25 @@ Every mode is bound to an AUX channel and a range of values (1000–2000 µs). W
 - **OSD DISABLE**, **VTX PIT MODE**, **PARALYZE**: situational.
 
 ### An example layout
-A layout from several drones of one team, the same on all of them so that there is nothing to think about in the air: ARM on AUX1, ANGLE on AUX3, FAILSAFE (STAGE1) on AUX6, BEEPER on AUX7, PREARM on AUX8. The rule: the same switches on every drone you fly.
+A layout from several drones of one team, the same on all of them so that there is nothing to think about in the air:
+- ARM on AUX1
+- ANGLE on AUX3
+- FAILSAFE (STAGE1) on AUX6
+- BEEPER on AUX7
+- PREARM on AUX8
+The rule: the same switches on every drone you fly.
 
 {{lesson:bf-led-buzzer|What exactly BEEPER turns on, how to make it beep by itself on link loss through `rxfail`, and in what order to search for a crashed aircraft.}}
 
 ### OSD
 The elements are selected in the OSD tab, and the position is stored in the `osd_*_pos` parameters. The minimum set for safety: voltage (the average per cell, `osd_avg_cell_voltage_pos`), a timer, link quality / RSSI, the flight mode, warnings, `craft_name`. For long range, add mAh drawn, GPS satellites, and the direction and distance to home.
 
-The warnings (`osd_warn_bitmask`): low voltage, failsafe, RXLOSS, arming disable flags. The voltage thresholds are set so that the warning arrives with a margin for the return, not in the last few percent; the numbers by chemistry and class and the check after landing are in `f-power` (“Voltage thresholds”).
+The warnings (`osd_warn_bitmask`):
+- low voltage
+- failsafe
+- RXLOSS
+- arming disable flags
+The voltage thresholds are set so that the warning arrives with a margin for the return, not in the last few percent; the numbers by chemistry and class and the check after landing are in `f-power` (“Voltage thresholds”).
 
 The analog OSD (the MAX7456 chip) and the digital one (MSP DisplayPort for Walksnail/HDZero/DJI) are set up in the same tab, but the set of elements and the resolution differ.
 
@@ -135,7 +146,12 @@ How Betaflight Configurator 10.10 writes it (`src/js/tabs/osd.js`; the packing i
 ### OSD profiles: visibility and switching from a switch
 A profile is not a separate layout but a visibility mask: the position and variant of an element are shared by all three profiles, and only bits 11–13 differ. The active profile is `osd_profile` (1–3, 1 by default). The firmware turns it into the mask `1 << (osd_profile − 1)` and draws an element if its profile bit matches the mask (`setOsdProfile()`, `osdElementVisible()` in `osd/osd.c`). The profile names are `osd_profile_1_name`, `osd_profile_2_name`, `osd_profile_3_name` (up to 16 characters, empty by default); there is no `osd_profile_name` variable, and the `osd_profile_name_pos` element shows the name of the active profile. Profiles exist in any build with OSD (`USE_OSD_PROFILES` in `target/common_pre.h`).
 
-Where to switch: in the CLI, `set osd_profile = 2`; in the OSD tab → “Active OSD Profile” (the “Preview for” selector, its App 2025.12 label, changes only the preview in the application); in CMS → OSD → OSD PROFILE (1–3); in the air, with `adjrange` and select function **29** (OSD_PROFILE). 29 is the number for the CLI: the index in the `defaultAdjustmentConfigs[]` array plus 1 (OSD_PROFILE is element [28]; the array lacks the four enum functions ROLL/PITCH_RC_RATE/EXPO, so from PID_AUDIO on, the CLI number = enum − 4). The enum value `ADJUSTMENT_OSD_PROFILE` = 33, and `adjrange … 33` lands on the zero entry of the array (the NONE function) and does nothing, in both 4.5 and 2025.12 (`fc/rc_adjustments.c`; the table is in bf-adjustments). The channel is divided into 3 parts of 400 µs: 900–1299 → profile 1, 1300–1699 → 2, 1700–2099 → 3. A working line for the layout of this module (a course guideline: the OSD profile on a three-position, non-momentary switch AUX4, channel index 3), slot 3: `adjrange 3 0 3 900 2100 29 3 0 0`; the slot is always active, and the adjustment channel is the same AUX4. A switch at ≈988 / 1500 / 2012 µs gives profiles 1 / 2 / 3 with a margin of 200–312 µs to the boundaries.
+Where to switch:
+- in the CLI, `set osd_profile = 2`
+- in the OSD tab → “Active OSD Profile” (the “Preview for” selector, its App 2025.12 label, changes only the preview in the application)
+- in CMS → OSD → OSD PROFILE (1–3)
+- in the air, with `adjrange` and select function **29** (OSD_PROFILE)
+29 is the number for the CLI: the index in the `defaultAdjustmentConfigs[]` array plus 1 (OSD_PROFILE is element [28]; the array lacks the four enum functions ROLL/PITCH_RC_RATE/EXPO, so from PID_AUDIO on, the CLI number = enum − 4). The enum value `ADJUSTMENT_OSD_PROFILE` = 33, and `adjrange … 33` lands on the zero entry of the array (the NONE function) and does nothing, in both 4.5 and 2025.12 (`fc/rc_adjustments.c`; the table is in bf-adjustments). The channel is divided into 3 parts of 400 µs: 900–1299 → profile 1, 1300–1699 → 2, 1700–2099 → 3. A working line for the layout of this module (a course guideline: the OSD profile on a three-position, non-momentary switch AUX4, channel index 3), slot 3: `adjrange 3 0 3 900 2100 29 3 0 0`; the slot is always active, and the adjustment channel is the same AUX4. A switch at ≈988 / 1500 / 2012 µs gives profiles 1 / 2 / 3 with a margin of 200–312 µs to the boundaries.
 
 {{lesson:bf-adjustments|All the `adjrange` functions with their CLI and enum numbers, the select mode and saving adjustments with the sticks are there.}}
 
@@ -193,7 +209,13 @@ The default `osd_stat_bitmask` is 1879062316 (with `USE_RC_STATS`), and 14124 wi
 There is no `display_name` variable in 4.5 and 2025.12: 4.3 had `name` and `display_name` (the `osd_display_name_pos` element), and 4.4 renamed them to `craft_name` and `pilot_name`. A `set display_name = …` line from an old backup will give `INVALID NAME`. `osd_craftname_msgs = ON` (OFF by default; the code says it is “for systems where the OSD is limited to the MSP field”; apparently this means old DJI without DisplayPort, which is an inference, not from the source) makes the firmware write LQ, RSSI dBm and warnings into `craft_name` in RAM, so that the goggles show them in the name field (`osd/osd_elements.c`, inside `osdElementWarnings()`). The write happens only while the warnings element is visible in the active profile. Any `save` (with the sticks, from the CLI, or the autosave of the `stats_total_*` counters after a flight) will write that text to EEPROM in place of the name, so after the mode is turned off the name has to be set again.
 
 ### A worked example: a layout for a team
-The same layout as in the example above, with ranges: AUX1 ARM (1700–2100); AUX3 the mode: ACRO (900–1300, nothing active) / ANGLE (1300–1700) / HORIZON (1700–2100); AUX6 FAILSAFE STAGE1 (1700–2100), for the ground test and the first flights; AUX7 BEEPER (1700–2100); AUX8 PREARM (1700–2100, logic AND with ARM on the drones from 7" up). On the free channels: AUX2 BLACKBOX (1700–2100) with a small flash; AUX4 the OSD profile 1/2/3 with the line `adjrange 3 0 3 900 2100 29 3 0 0` (see the theory above). The layout is written in the aircraft record and in the radio model, and it is the same on all aircraft.
+The same layout as in the example above, with ranges:
+- AUX1 ARM (1700–2100)
+- AUX3 the mode: ACRO (900–1300, nothing active) / ANGLE (1300–1700) / HORIZON (1700–2100)
+- AUX6 FAILSAFE STAGE1 (1700–2100), for the ground test and the first flights
+- AUX7 BEEPER (1700–2100)
+- AUX8 PREARM (1700–2100, logic AND with ARM on the drones from 7" up)
+On the free channels: AUX2 BLACKBOX (1700–2100) with a small flash; AUX4 the OSD profile 1/2/3 with the line `adjrange 3 0 3 900 2100 29 3 0 0` (see the theory above). The layout is written in the aircraft record and in the radio model, and it is the same on all aircraft.
 
 {{diagram:bf-modes-layout|An example layout of modes over the AUX channels.}}
 
@@ -251,7 +273,10 @@ In the second table the author wanted the same layout but made mistakes in five 
 3. Take the voltage warning thresholds from the `f-power` table for your chemistry and class (LiPo 4–6S: warning 3.5 V per cell under load, critical 3.3 V, delay 2 s). The check after landing on the warning: the charger put back no more than 0.8 of the capacity, and the resting voltage is no lower than 3.5–3.6 V per cell.
 4. Check in the goggles on the bench without props: all the elements are visible and do not overlap.
 
-**Exercise without hardware: thresholds and stick commands.** Answer in writing, relying only on the theory of the module. (1) The OSD config is at defaults, and the link is ELRS: LQ has dropped to 60 %, RSSI is −75 dBm. Which link warnings will appear in the goggles, and what has to be changed? (2) `osd_cap_alarm` is left at the default, and the OVER_CAP warning is enabled. When will it appear on a 1300 mAh battery, and when on a 5000 mAh battery? (3) While disarmed you give the “Save the config” command, but pitch stopped at 1060 µs. Which command will be executed, and how many beeps will sound?
+**Exercise without hardware: thresholds and stick commands.** Answer in writing, relying only on the theory of the module.
+1. The OSD config is at defaults, and the link is ELRS: LQ has dropped to 60 %, RSSI is −75 dBm. Which link warnings will appear in the goggles, and what has to be changed?
+2. `osd_cap_alarm` is left at the default, and the OVER_CAP warning is enabled. When will it appear on a 1300 mAh battery, and when on a 5000 mAh battery?
+3. While disarmed you give the “Save the config” command, but pitch stopped at 1060 µs. Which command will be executed, and how many beeps will sound?
 
 ### Step 3. Positions and masks: the calculation per `osd.h`
 A model of the macros `OSD_POS`, `OSD_X`, `OSD_Y`, `OSD_PROFILE_FLAG` and `OSD_TYPE` takes two functions. To run just this block, save it to a file, for example `osd_pos.py`, and run `python3 osd_pos.py`: it needs nothing installed and prints the three lines below.
@@ -290,10 +315,19 @@ python3 -I examples/bf-modes-osd/pos_lab.py ~/src/betaflight-4.5/src/main ~/src/
 
 Each tree gets a section `== tree …`. Look at three things: the `0 differences` line (the model matches the macros), the warning table, where `-` marks a warning that is off by default, and `default osd_warn_bitmask` (270335 on 4.5.5, 397311 on 2025.12.5). `0 differences` on the packer line means the application and the firmware pack a position the same way, and the last section repeats the three lines of the block above. One tree is enough; 4.5.3 prints the same apart from the version in its first line. Solve the exercise below yourself first, then check (c) against the warning table.
 
-**Exercise without hardware: positions, masks, the switch.** Calculate it yourself (by hand or with the functions above) and compare with the reference. (a) The LQ element on the 53×20 canvas is in column 46, row 18, visible only in profile 2: what number goes into `set osd_link_quality_pos = …`? (b) A `diff` has `set osd_warnings_pos = 14772`: where is the element, and in which profiles is it visible? (c) On 2025.12 the LINK_QUALITY and RSSI_DBM warnings have to be added to the default: what is the `osd_warn_bitmask` value? (d) Write the `adjrange` line for the OSD profile on the three-position switch AUX4 (slot 3), and say which profile will be active at 988, 1500 and 2012 µs.
+**Exercise without hardware: positions, masks, the switch.** Calculate it yourself (by hand or with the functions above) and compare with the reference.
+- (a) The LQ element on the 53×20 canvas is in column 46, row 18, visible only in profile 2: what number goes into `set osd_link_quality_pos = …`?
+- (b) A `diff` has `set osd_warnings_pos = 14772`: where is the element, and in which profiles is it visible?
+- (c) On 2025.12 the LINK_QUALITY and RSSI_DBM warnings have to be added to the default: what is the `osd_warn_bitmask` value?
+- (d) Write the `adjrange` line for the OSD profile on the three-position switch AUX4 (slot 3), and say which profile will be active at 988, 1500 and 2012 µs.
 
 ### Step 4. The ground test
-Without props: arm/disarm, ANGLE (the model in the configurator levels out), the beeper, the failsafe switch (`FAILSAFE` in the OSD). Only after that go to the field.
+Without props:
+- arm/disarm
+- ANGLE (the model in the configurator levels out)
+- the beeper
+- the failsafe switch (`FAILSAFE` in the OSD)
+Only after that go to the field.
 
 Self-check: the lab is complete when:
 - the first table is decoded as: ARM on AUX1 1700–2100; ANGLE on AUX3 1300–1700; HORIZON on AUX3 1700–2100; FAILSAFE on AUX6 1700–2100; BEEPER on AUX7 1700–2100; PREARM on AUX8 1700–2100; BLACKBOX on AUX2 1700–2100;
@@ -303,7 +337,11 @@ Self-check: the lab is complete when:
 - the answers to the three questions of step 2: (1) none; (2) on 1300 mAh never, on 5000 mAh after 2200 mAh, that is, at 44 % of the capacity; (3) “PID profile 3”, three beeps instead of one;
 - on hardware (if you have it): in the Modes tab every switch highlights only its own mode, and `diff all` contains the same `aux` lines as the first table, with a seventh field `0` added (linkedTo; the firmware prints 7 fields, and the 6-field form is accepted for compatibility), up to your own channels.
 
-**Reference for self-check.** The mistakes of the second table: index 1: the ANGLE range 1300–1750 overlaps HORIZON 1700–2100, and at 1700–1750 µs both modes are active at once; index 3: id 28 is AIR MODE, not FAILSAFE (27), so the failsafe test switch tests nothing; index 4: BEEPER is put on AUX1, that is, ARM got a neighbor on the channel, and the beeper is on the whole time the arm switch is down; index 5: channel 8 is AUX9, not AUX8 (7), so PREARM will never turn on from the switch written in the layout; index 6: 1710 is not a multiple of the step of 25. The answers of step 2: (1) the thresholds `osd_link_quality_alarm` 80 % and `osd_rssi_dbm_alarm` −60 dBm are both crossed, but LINK_QUALITY and RSSI_DBM are not enabled in `osd_warn_bitmask` by default, so the goggles show nothing until you enable them; (2) 2200 mAh is in mAh, not a percentage: 2200 > 1300, and 2200/5000 = 0.44; (3) pitch at 1060 is above `min_check` 1050, so it is “center”, and the combination “throttle LO, yaw LO, pitch center, roll HI” is PID profile 3. Step 3: (a) 46 & 31 = 14, bit 5 of x → 1024, 18 × 32 = 576, profile 2 → 4096; 14 + 1024 + 576 + 4096 = 5710. Typical mistakes from the lab run: x added whole (46 + 576 + 4096 = 4718), so bit 5 of x lands in y and the element is read as (14, 19); the profile taken as `1 << (p + 11)`, giving 9806, so the element ends up in profile 3; the application's internal index 53 × 18 + 46 = 1000 pasted in, which is (8, 31) without profile bits, so the element is hidden. (b) 14772 is the default `osd_warnings_pos` of an HD build. (c) 397311 + 8192 + 16384 = 421887; if the bit numbers are taken from 4.5 (14 and 15), RSSI_DBM and OVER_CAP will be enabled, and LINK_QUALITY will not. (d) Function 29, not 33 (the enum); the position width is 400 µs. Frequent wrong answers: the AUX channel read without the offset (channel 2 written as AUX2, although it is actually AUX3); the mode id taken as the ordinal number in the Modes tab list, not the `permanentId`; in question (1), the answer “both warnings will appear”, although a threshold does not work without the warning enabled.
+**Reference for self-check.** The mistakes of the second table: index 1: the ANGLE range 1300–1750 overlaps HORIZON 1700–2100, and at 1700–1750 µs both modes are active at once; index 3: id 28 is AIR MODE, not FAILSAFE (27), so the failsafe test switch tests nothing; index 4: BEEPER is put on AUX1, that is, ARM got a neighbor on the channel, and the beeper is on the whole time the arm switch is down; index 5: channel 8 is AUX9, not AUX8 (7), so PREARM will never turn on from the switch written in the layout; index 6: 1710 is not a multiple of the step of 25. The answers of step 2:
+1. the thresholds `osd_link_quality_alarm` 80 % and `osd_rssi_dbm_alarm` −60 dBm are both crossed, but LINK_QUALITY and RSSI_DBM are not enabled in `osd_warn_bitmask` by default, so the goggles show nothing until you enable them
+2. 2200 mAh is in mAh, not a percentage: 2200 > 1300, and 2200/5000 = 0.44
+3. pitch at 1060 is above `min_check` 1050, so it is “center”, and the combination “throttle LO, yaw LO, pitch center, roll HI” is PID profile 3.
+Step 3: (a) 46 & 31 = 14, bit 5 of x → 1024, 18 × 32 = 576, profile 2 → 4096; 14 + 1024 + 576 + 4096 = 5710. Typical mistakes from the lab run: x added whole (46 + 576 + 4096 = 4718), so bit 5 of x lands in y and the element is read as (14, 19); the profile taken as `1 << (p + 11)`, giving 9806, so the element ends up in profile 3; the application's internal index 53 × 18 + 46 = 1000 pasted in, which is (8, 31) without profile bits, so the element is hidden. (b) 14772 is the default `osd_warnings_pos` of an HD build. (c) 397311 + 8192 + 16384 = 421887; if the bit numbers are taken from 4.5 (14 and 15), RSSI_DBM and OVER_CAP will be enabled, and LINK_QUALITY will not. (d) Function 29, not 33 (the enum); the position width is 400 µs. Frequent wrong answers: the AUX channel read without the offset (channel 2 written as AUX2, although it is actually AUX3); the mode id taken as the ordinal number in the Modes tab list, not the `permanentId`; in question (1), the answer “both warnings will appear”, although a threshold does not work without the warning enabled.
 
 ## diagnostics
 - **Symptom:** arming does not work, and the OSD shows `ARM_SWITCH` (before 2025.12, `ARMSWITCH`) or `NOPREARM`
