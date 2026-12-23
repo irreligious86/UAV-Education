@@ -45,7 +45,11 @@ Checked against the regulators' pages on 2026-11-17; the rules change, check the
 | United Kingdom (CAA) | UK1, UK2, UK3, UK5, UK6 | the built-in Direct Remote ID function: enter your Remote ID and enable it before the flight | from 1 January 2026 |
 | United Kingdom, second stage | UK0 from 100 g with a camera; UK4 (models), unless exempt; home-built and legacy aircraft from 100 g with a camera | built-in or a module | from 1 January 2028 |
 
-For a home-built FPV aircraft this means: in the US, a broadcast module (or a FRIA) if the aircraft is registered; in the UK, the deadline is 1 January 2028 if the aircraft is 100 g or more and has a camera; in the EU, by class and operation category. Other countries have their own rules, and they change, so check with your aviation regulator before your first flight; the `f-regulations` module is the starting point and has the table of official pages.
+For a home-built FPV aircraft this means:
+- in the US, a broadcast module (or a FRIA) if the aircraft is registered
+- in the UK, the deadline is 1 January 2028 if the aircraft is 100 g or more and has a camera
+- in the EU, by class and operation category
+Other countries have their own rules, and they change, so check with your aviation regulator before your first flight; the `f-regulations` module is the starting point and has the table of official pages.
 
 ### Remote ID on ArduPilot and PX4
 - **A module over MAVLink or DroneCAN** takes the position from the autopilot and broadcasts it. Ready-made modules (Cube ID, Holybro and others with OpenDroneID support) or the open **ArduRemoteID**, ArduPilot firmware for ESP32-S3/ESP32-C3 boards connected over MAVLink or DroneCAN (CAN needs an external transceiver).
