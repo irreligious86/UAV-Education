@@ -227,6 +227,8 @@ osd_layout 0 110 2 3 H
 osd_layout 0 147 22 3 V
 ```
 
+**What this block is.** Ten lines from a `diff all` for layout 0, for reading, not for pasting. Each line is `osd_layout <layout> <element> <column> <row> <V|H>`, the format from the theory; the element numbers are in `docs/OSD.md` of INAV. On your own aircraft these lines appear in a `diff all` in the CLI tab of INAV Configurator, and typing one there moves that element. Make a small table with one row per line: element, column, row, visible, then yes or no for each of the three grids.
+
 For each line, write down: the element (from `docs/OSD.md`), the column, the row, whether it is visible. Then check whether the anchor of the element (its left cell) falls inside the grid: column < the number of columns **and** row < the number of rows. Do this for 53×20, 50×18 and 30×16.
 
 The result: all ten fit in 53×20. In 50×18 three drop out: elements 14, 30 and 12 (row 18 with rows 0–17). In 30×16 six drop out: 15 and 23 (column 44), 14, 30 and 12 (row 18), 7 (row 17). Element 110 is in the grid but hidden (`H`).
