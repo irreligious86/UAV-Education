@@ -20,7 +20,7 @@ related:
 next:
   - per-tracking
 source: i18n/en/content/companion/per-visual-nav.md
-source_hash: 66b5f8cef81e
+source_hash: 3d1419b07af0
 ---
 
 ## summary
@@ -166,6 +166,18 @@ while queue and queue[0][0] <= t_boot:          # deliver lagged samples (FC tim
     t_us, n, e, d, r, p, y = s
     m.mav.vision_position_estimate_send(t_us, n, e, d, r, p, y, [float("nan")] + [0.0] * 20, 0)
 ```
+
+**Як запустити.** Усе запускається з `examples/sitl-nav-labs`, з ArduCopter SITL, зібраним з тегу `Copter-4.7.2` як у `ap-sitl`, і встановленим pymavlink (`python3 -m pip install pymavlink`). Якщо pip відповідає `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), спочатку зроби в цій теці віртуальне оточення, як у `tools-overview`: `python3 -m venv .venv`, потім `source .venv/bin/activate`, і постав знову. Спершу `export ARDUPILOT=~/ardupilot` (твоя копія), інакше `run_lab.sh` одразу зупиняється; якщо `HOME_LOC` або `LAB_TIMEOUT` лишилися від `nav-indoor`, зроби їм `unset`. По прогону на відмову, як у README теки:
+
+```bash
+./run_lab.sh freeze extnav.parm "" vio_fault_feed.py --fault freeze --fault-at 10 --fault-len 20                  # step 3
+./run_lab.sh stop extnav.parm "" vio_fault_feed.py --fault stop --fault-at 10 --fault-len 20                      # step 4
+./run_lab.sh jump extnav.parm "" vio_fault_feed.py --fault jump --jump 5 --fault-at 10 --fault-len 20             # step 5
+./run_lab.sh freeze_det extnav.parm "" vio_fault_feed.py --fault freeze --fault-at 10 --fault-len 20 --detector   # step 6
+python3 logsum.py sitl-run/freeze/logs/00000001.BIN
+```
+
+Кожен прогін заразом дає базову лінію кроку 2: його перші 10 с — зависання до відмови. Прогін триває 1–2 хвилини реального часу; те, що друкує скрипт, зберігається і в `sitl-run/<ім'я>/feed.log`, а `logsum.py` читає лог того прогону, який ти назвеш.
 
 ### Крок 2. Базове зависання
 Перші 10 с кожного прогону — контроль без відмови: розбіжність оцінки з істиною 0.00–0.04 м, відношення 0.00–0.04. Якщо в тебе більше 0.1 м і більше 0.3 — шукай помилку в затримці або осях (`nav-indoor`), до відмов не переходь.

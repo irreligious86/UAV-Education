@@ -111,6 +111,8 @@ map feature database (ORB): 51411 features, 1.6 MB, built in 0.3 s
 VO: 459 steps, inliers median 151, 12.9 ms/step on this machine; failures 34
 ```
 
+**How to run it.** The code is in `examples/nav-vtrn/` of the course repository; run it from that folder. It needs `numpy`, `opencv-python-headless` and, for step 5, `pymavlink`: `python3 -m pip install numpy opencv-python-headless pymavlink`. If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment in that folder first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again. `python3 vtrn_lab.py` builds the map, flies the route and prints the tables of steps 1–4; it also writes `out/series.json` and, if matplotlib is installed, the picture `out/lab.png` (`--out` picks another folder). The other rows of the step 2 table are the same command with `--agl-bias 5` (5 m at 100 m AGL, that is +5 %) or `--yaw-from vo`, and the AKAZE line of step 3 is `--detector akaze`. The map and the route come from a fixed seed (`--seed 1`), so your errors should be close to the tables; the times in ms depend on your computer, and another OpenCV version can move the counts a little.
+
 ### Step 2. Odometry and its drift
 Frame to frame: ORB (1500 points), ratio 0.8, a similarity transform with RANSAC; the shift of the frame center in pixels is multiplied by AGL/f and rotated by the heading:
 
@@ -187,6 +189,8 @@ $ python3 sitl_vtrn.py tcp:127.0.0.1:5790
     [   65 s] vision: AGL 40 m >= 40 m: TRACKING, start from the take-off point, sigma 15 m
 ```
 
+**How to run it.** Steps 5 and 6 are one SITL run, and `run_sitl.sh` in the same folder starts both halves: `export ARDUPILOT=~/ardupilot`, then `./run_sitl.sh sitl_out.txt`. It starts SITL (instance 3, TCP 5790) in the subfolder `sitl-run/`, runs `sitl_vtrn.py` against it and writes everything the node prints into `sitl_out.txt`, so follow it with `tail -f sitl_out.txt` in a second terminal; flags such as `--lake` or `--no-map-yaw` from step 7 go after the file name. The flight takes several minutes of real time. `sitl_vtrn.py` imports `vtrn_lab.py`, so keep both files in the same folder. The two `$` lines above are the same thing typed by hand in two terminals.
+
 On the ground the node sends the known takeoff point with `horiz_accuracy` 5 m, otherwise there is no arming. The first version sent raw fixes at 2 Hz and got `PreArm: GPS 2: not healthy`, arm result 4 (FAILED).
 
 ### Step 6. GNSS loss, a false fix, the return
@@ -212,7 +216,7 @@ The output was recorded on Copter-4.6.3; in 4.7.x `SIM_GPS_DISABLE = 1` is calle
    vision estimate vs truth at frame time (TRACKING): median 0.44 m, p90 0.77 m, max 2.14 m; heading correction learned from the map +2.0 deg
 ```
 
-What to write down. (1) The `GPS2(vision)-vs-truth` column of 2.2 m is the age of the measurement: `GPS2_RAW` describes the middle of the VO step, 0.2–0.3 s ago at 10 m/s; the error of the estimate itself at frame time is 0.44 m. (2) After the GNSS loss the EKF stays within 2 m of the truth. (3) The EKF did not accept the false +60 m for 4 s: the `EKF_GPS_GLITCHING` flag (0x8000) was set, the error grew from 0.4 to 1.8 m on inertial navigation and came back after `Glitch cleared`. (4) RTL brought the vehicle back to the takeoff point with an error of about 1 m at 100 m altitude; the last 45 m used the `EK3_SRC2` set (optical flow + rangefinder), with touchdown at 4.1 m. The dataflash log shows the same (`python3 dfsum.py sitl3/logs/00000001.BIN`, in `examples/nav-vtrn/`):
+What to write down. (1) The `GPS2(vision)-vs-truth` column of 2.2 m is the age of the measurement: `GPS2_RAW` describes the middle of the VO step, 0.2–0.3 s ago at 10 m/s; the error of the estimate itself at frame time is 0.44 m. (2) After the GNSS loss the EKF stays within 2 m of the truth. (3) The EKF did not accept the false +60 m for 4 s: the `EKF_GPS_GLITCHING` flag (0x8000) was set, the error grew from 0.4 to 1.8 m on inertial navigation and came back after `Glitch cleared`. (4) RTL brought the vehicle back to the takeoff point with an error of about 1 m at 100 m altitude; the last 45 m used the `EK3_SRC2` set (optical flow + rangefinder), with touchdown at 4.1 m. The dataflash log shows the same (`python3 dfsum.py sitl-run/logs/00000001.BIN`, in `examples/nav-vtrn/`):
 
 ```text
 on GPS2 (vision) from t = 127.7 s: 1498 XKF4 samples, SP max 8.13, SP median 0.04, SV max 0.95; samples with SP > 1: 42; |IPE| max 60.2 m
