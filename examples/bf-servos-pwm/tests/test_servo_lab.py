@@ -1,7 +1,8 @@
 """Run servo_lab.py on the real SPEEDYBEEF405V4 config and Betaflight 4.5 tree; compare the whole output.
 
 Set BF_SRC_45 to a Betaflight 4.5.x src/main folder and BF_CONFIG to a checkout of betaflight/config
-(branch 4.5-config); CI checks out 4.5.5 and 4.5-config.
+(branch 4.5-config); CI checks out 4.5.5 and config commit 7b1f01a2 of 4.5-config, the one the
+reference output was taken on.
 """
 import os
 import subprocess

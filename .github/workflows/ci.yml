@@ -88,7 +88,6 @@ jobs:
           python -m pytest -q -p no:cacheprovider examples/fleet-telemetry/tests
           python -m pytest -q -p no:cacheprovider examples/cell-bridge/tests
           python -m pytest -q -p no:cacheprovider examples/lua-protection/tests
-          python -m pytest -q -p no:cacheprovider examples/bf-custom/tests
 
       - name: Betaflight firmware models against real sources (4.5.5, 2025.12.5)
         run: |
@@ -97,8 +96,12 @@ jobs:
             git clone -q --depth 1 --filter=blob:none --sparse -b "$tag" https://github.com/betaflight/betaflight.git "$RUNNER_TEMP/bf-$tag"
             git -C "$RUNNER_TEMP/bf-$tag" sparse-checkout set --no-cone src/main src/link
           done
-          git clone -q --depth 1 --filter=blob:none --sparse -b 4.5-config https://github.com/betaflight/config.git "$RUNNER_TEMP/bf-config"
+          # betaflight/config 4.5-config pinned to the commit the reference output was taken on (the branch moves)
+          git init -q "$RUNNER_TEMP/bf-config"
+          git -C "$RUNNER_TEMP/bf-config" remote add origin https://github.com/betaflight/config.git
           git -C "$RUNNER_TEMP/bf-config" sparse-checkout set --no-cone configs/SPEEDYBEEF405V4
+          git -C "$RUNNER_TEMP/bf-config" fetch -q --depth 1 --filter=blob:none origin 7b1f01a25d8cb6379ebeeeca9f0e91c24925e907
+          git -C "$RUNNER_TEMP/bf-config" checkout -q FETCH_HEAD
           BF_SRC_45="$RUNNER_TEMP/bf-4.5.5/src/main" BF_SRC_2025="$RUNNER_TEMP/bf-2025.12.5/src/main" BF_CONFIG="$RUNNER_TEMP/bf-config" \
             python -m pytest -q -p no:cacheprovider examples/bf-*/tests
 
