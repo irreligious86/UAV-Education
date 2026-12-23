@@ -80,7 +80,7 @@ esc = html.escape
 SYMPTOM_KEYS = ("**Симптом:**", "**Symptom:**", "**Příznak:**", "Симптом:", "Symptom:", "Příznak:")
 FIELD_KEYS = {
     "cause": ("возможная причина", "можлива причина", "possible cause", "možná příčina"),
-    "fix": ("что сделать", "что проверить", "що зробити", "що перевірити", "what to do", "what to check", "fix", "co udělat", "co zkontrolovat"),
+    "fix": ("что сделать", "что делать", "что проверить", "що зробити", "що робити", "що перевірити", "what to do", "what to check", "fix", "co udělat", "co zkontrolovat"),
     "evidence": ("в логе", "что видно", "у лозі", "у логу", "в логу", "у журналі", "що видно", "in the log", "what you see", "evidence", "v logu", "co je vidět"),
     "consequence": ("последствия", "наслідки", "consequences", "důsledky"),
 }
@@ -466,14 +466,14 @@ def layout(*, title: str, base: str, body: str, active: str, description: str = 
       <nav class="gc-nav" aria-label="{_('Разделы сайта')}">
 {nav}
       </nav>
-      <button type="button" class="quick-open" data-quick-open hidden aria-label="{_('Быстрый переход')}" title="{_('Быстрый переход')}"><span aria-hidden="true">⌕</span><kbd aria-hidden="true">/</kbd></button>{lang_switch(base)}
+      <button type="button" class="quick-open" data-quick-open hidden aria-label="{_('Перейти к уроку по названию')}" title="{_('Перейти к уроку по названию (клавиша /)')}"><span aria-hidden="true">⌕</span><span class="quick-open__label">{_('Перейти к уроку')}</span><kbd aria-hidden="true">/</kbd></button>{lang_switch(base)}
     </div>
   </header>
 {subbar}  <main class="gc-container site-main">
 {body}
   </main>
   <footer class="gc-container site-footer gc-muted">
-    <p>{_('Открытый курс')} · <a href="{REPO_URL}">{_('исходники на GitHub')}</a> · <a href="{ROADMAP_URL}">{_('план развития')}</a> · <a href="{a}curriculum/curriculum.html">{_('для разработчика')}</a> · <a href="{a}curriculum/growth.html">{_('рост курса')}</a> · CC BY-NC-SA 4.0</p>
+    <p>{_('Открытый курс')} · <a href="{REPO_URL}">{_('проект на GitHub')}</a><span data-staff-only hidden> · <a href="{ROADMAP_URL}">{_('план развития')}</a> · <a href="{a}curriculum/curriculum.html">{_('для разработчика')}</a> · <a href="{a}curriculum/growth.html">{_('рост курса')}</a></span> · © 2026 <a href="https://github.com/irreligious86">irreligious86</a> · CC BY-NC-SA 4.0</p>
   </footer>
 </body>
 </html>
@@ -690,7 +690,6 @@ def render_home(model: dict) -> str:
       <div class="gc-progress" role="progressbar" aria-label="{_("Твой прогресс по курсу")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(all_published))}" style="--gc-value: 0%"></div>
       <p class="gc-muted home-hero__note progress-ui">{_("Прогресс хранится в аккаунте")} · <a href="pages/progress.html">{_("подробная ведомость")}</a></p>
       <p class="gc-muted home-hero__note guest-only"><a href="pages/account.html">{_("Войди в кабинет")}</a>{_(", чтобы видеть свой прогресс, закладки и конспекты на любом устройстве.")}</p>
-      <button type="button" class="quick-open quick-open--wide" data-quick-open hidden><span aria-hidden="true">⌕</span> {_("Найти урок по названию или теме")}<kbd>/</kbd></button>
     </section>
 
     <section class="choose" aria-labelledby="choose-title">
@@ -1499,6 +1498,14 @@ def parse_diagnostics(block: str) -> list[tuple[str, list[str]]]:
     for raw in block.splitlines():
         line = raw.strip()
         if not line.startswith("- "):
+            # a field on its own indented line under the symptom bullet ("  Возможная причина: …"), not a bullet of its own:
+            # skipping it left the journal's Cause and Fix empty (Alex 23 Dec)
+            if out and line and raw[:1].isspace():
+                keys = tuple(k for ks in FIELD_KEYS.values() for k in ks)
+                if line.lower().startswith(keys) or not out[-1][1]:
+                    out[-1][1].append(line)
+                else:
+                    out[-1][1][-1] += " " + line
             continue
         text = line[2:].strip()
         sym = next((k for k in SYMPTOM_KEYS if text.startswith(k)), None)
@@ -1510,52 +1517,67 @@ def parse_diagnostics(block: str) -> list[tuple[str, list[str]]]:
 
 
 def render_fails(model: dict) -> str:
-    """Journal of failures: every diagnostics entry from every published module, grouped by track."""
+    """Journal of failures: every diagnostics entry from every published module, grouped by track, then by module.
+
+    1400 cards in one column were a wall nobody could scroll through (Alex 23 Dec): each module's cases fold into a
+    <details> with a count, the tracks get a jump bar with counts, and a filter opens the modules that match."""
     base = "../"
     sections = []
-    toc_ids = []
+    toc = []
     total = 0
+
+    def field(label: str, text: str, cls: str) -> str:
+        return f'<p class="fail__row fail__row--{cls}"><span class="fail__label">{label}</span> <span>{format_inline(text)}</span></p>' if text else ""
+
     for g in model["groups"]:
-        rows = []
+        mods = []
+        n_group = 0
         for mid in g["moduleIds"]:
             m = model["modules"][mid]
             if m["status"] != "published":
                 continue
             raw = module_source(m)
             entries = parse_diagnostics(extract_section(strip_front_matter(raw), "diagnostics"))
+            rows = []
             for symptom, details in entries:
-                cause = next((d for d in details if d.lower().startswith(FIELD_KEYS["cause"])), "")
-                fix = next((d for d in details if d.lower().startswith(FIELD_KEYS["fix"])), "")
-                evidence = next((d for d in details if d.lower().startswith(FIELD_KEYS["evidence"])), "")
-                consequence = next((d for d in details if d.lower().startswith(FIELD_KEYS["consequence"])), "")
-                cause = cause.split(":", 1)[1].strip() if ":" in cause else cause
-                fix = fix.split(":", 1)[1].strip() if ":" in fix else fix
-                evidence = evidence.split(":", 1)[1].strip() if ":" in evidence else evidence
-                consequence = consequence.split(":", 1)[1].strip() if ":" in consequence else consequence
+                got = {}
+                for key in ("cause", "fix", "evidence", "consequence"):
+                    d = next((d for d in details if d.lower().startswith(FIELD_KEYS[key])), "")
+                    got[key] = d.split(":", 1)[1].strip() if ":" in d else d
                 sym = format_inline(symptom[:1].upper() + symptom[1:])
-                extra = ""
-                if evidence:
-                    extra += f'<p><span class="gc-muted">{_("Что видно в логе/приборе:")}</span> {format_inline(evidence)}</p>'
-                if consequence:
-                    extra += f'<p><span class="gc-muted">{_("Последствия:")}</span> {format_inline(consequence)}</p>'
                 rows.append(
                     f'<div class="gc-card fail"><strong class="fail__symptom">{sym}</strong>'
-                    f'<p><span class="gc-muted">{_("Причина:")}</span> {format_inline(cause)}</p>{extra}'
-                    f'<p><span class="gc-muted">{_("Исправление:")}</span> {format_inline(fix)}</p>'
-                    f'<a class="gc-tag" href="{base}m/{esc(mid)}.html">{esc(m["title"])}</a></div>'
+                    + field(_("Причина:"), got["cause"], "cause")
+                    + field(_("Что видно в логе/приборе:"), got["evidence"], "evidence")
+                    + field(_("Последствия:"), got["consequence"], "consequence")
+                    + field(_("Исправление:"), got["fix"], "fix")
+                    + "</div>"
                 )
-                total += 1
-        if rows:
-            toc_ids.append(g)
+            if rows:
+                n_group += len(rows)
+                mods.append(
+                    f'<details class="fails__module"><summary><span class="fails__module-title">{esc(m["title"])}</span>'
+                    f'<span class="fails__count">{len(rows)}</span></summary>'
+                    f'<div class="fails__list">{"".join(rows)}</div>'
+                    f'<p class="fails__lesson"><a href="{base}m/{esc(mid)}.html">{_("Открыть урок")} →</a></p></details>'
+                )
+        if mods:
+            total += n_group
+            toc.append(f'<a class="gc-tag" href="#fails-{esc(g["id"])}">{esc(g["title"])} <span class="fails__count">{n_group}</span></a>')
             sections.append(
-                f'<h2 id="fails-{esc(g["id"])}">{esc(g["title"])}</h2>'
-                f'<div class="fails__list">{"".join(rows)}</div>'
+                f'<section class="fails__group" id="fails-{esc(g["id"])}"><h2>{esc(g["title"])} <span class="fails__count">{n_group}</span></h2>'
+                f'{"".join(mods)}</section>'
             )
-    toc = "".join(f'<a class="gc-tag" href="#fails-{esc(g["id"])}">{esc(g["title"])}</a>' for g in toc_ids)
     body = f"""    <p class="gc-breadcrumb"><a href="../ref/index.html">{_("Справочник")}</a><span>{_("Журнал ошибок и фейлов")}</span></p>
     <h1 class="gc-display">{_("Журнал ошибок и фейлов")}</h1>
     <p class="gc-muted">{_('{n} случаев из разделов «Диагностика» всех написанных модулей, по схеме симптом → причина → что видно в логе или приборе → последствия → исправление. Собирается автоматически при сборке сайта; чтобы добавить кейс — допиши диагностику в модуль. Разборы реальных инцидентов — в модуле <a href="../m/ops-case-studies.html">«Разбор реальных аварий»</a>.', n=total)}</p>
-    <div class="home-toc">{toc}</div>
+    <div class="fails__tools">
+      <label class="glossary-filter" hidden data-fails-filter-wrap><span class="gc-label">{_("Найти по симптому")}</span>
+        <input class="search-input" type="search" data-fails-filter autocomplete="off" placeholder="{_("Например: дрожит, не армится, GPS, перегрев")}">
+        <span class="gc-muted" data-fails-count aria-live="polite"></span></label>
+      <div class="home-toc fails__toc">{"".join(toc)}</div>
+      <p class="gc-muted fails__hint">{_("Нажми на урок, чтобы раскрыть его случаи.")} <button type="button" class="gc-tag" data-fails-all hidden>{_("Раскрыть все")}</button></p>
+    </div>
     <div class="fails">{"".join(sections)}</div>"""
     return layout(title=_("Журнал фейлов"), base=base, body=body, active="fails")
 
@@ -2135,16 +2157,37 @@ def search_index(model: dict) -> list[dict]:
     return docs
 
 
-def render_search() -> str:
+SEARCH_EXAMPLES = ("PID", "failsafe", "GPS", "ELRS", "Blackbox", "вибрации", "OSD", "VTX", "компас", "rpm_filter_min_hz", "ATC_RAT_RLL_P", "MAVLink")
+
+
+def render_search(model: dict) -> str:
+    """Search page. With the box empty it was a blank screen (Alex 23 Dec): it now offers example queries,
+    the firmware paths, the reference stacks and the reference pages, and hides them once the student types."""
     base = "../"
-    body = """    <h1 class="gc-display">Поиск</h1>
+    chips = "".join(f'<button type="button" class="gc-tag" data-search-example="{esc(q)}">{esc(_(q) if q.isascii() is False else q)}</button>' for q in SEARCH_EXAMPLES)
+    paths = "".join(f'<a class="gc-card search-help__card" href="../path/{esc(p["id"])}.html"><strong>{esc(p["title"])}</strong>'
+                    f'<span class="gc-muted">{_("{n} модулей", n=len(p["moduleIds"]))}</span></a>' for p in model["paths"])
+    stacks = "".join(f'<a class="gc-tag" href="../ref/{esc(st["key"])}.html">{esc(st["title"])}</a>' for st in model["stacks"])
+    refs = "".join(f'<a class="gc-tag" href="{k}.html">{esc(_(v))}</a>' for k, v in PAGES.items())
+    body = f"""    <h1 class="gc-display">{_("Поиск")}</h1>
     <form class="search-form" role="search" onsubmit="return false">
-      <label class="gc-label gc-muted" for="q">Модули, термины, симптомы</label>
-      <input id="q" class="search-input" type="search" autocomplete="off" placeholder="например: rpm_filter_min_hz, failsafe, инверсия">
+      <label class="gc-label gc-muted" for="q">{_("Модули, термины, симптомы")}</label>
+      <input id="q" class="search-input" type="search" autocomplete="off" placeholder="{_("например: rpm_filter_min_hz, failsafe, инверсия")}">
     </form>
-    <p class="gc-muted" id="search-status">Начни вводить запрос.</p>
+    <p class="gc-muted" id="search-status">{_("Начни вводить запрос.")}</p>
+    <div class="search-help" id="search-help">
+      <section><h2 class="gc-label">{_("Попробуй запрос")}</h2>
+        <div class="search-help__chips">{chips}</div>
+        <p class="gc-muted search-help__tip">{_("Имя параметра вводи как есть — ATC_RAT_RLL_P, rpm_filter_min_hz; симптом — своими словами: «дрожит», «не армится», «уходит в сторону».")}</p></section>
+      <section><h2 class="gc-label">{_("Начать по своей прошивке")}</h2>
+        <div class="gc-grid search-help__grid">{paths}</div></section>
+      <section><h2 class="gc-label">{_("Справочник по стекам")}</h2>
+        <div class="search-help__chips">{stacks}</div></section>
+      <section><h2 class="gc-label">{_("Материалы")}</h2>
+        <div class="search-help__chips">{refs}</div></section>
+    </div>
     <div id="search-results" class="search-results" aria-live="polite"></div>"""
-    return layout(title=_("Поиск"), base=base, body=tr_html(body), active="search",
+    return layout(title=_("Поиск"), base=base, body=body, active="search",
                   extra_head=f'\n  <script src="{base}{up()}assets/search.js" defer></script>')
 
 
@@ -2557,7 +2600,7 @@ def build_language(code: str) -> dict:
         for t in sorted(TASKS_SRC.glob("*.json")):
             bank = json.loads(localized_text(t))
             write(out / "tasks" / t.name, json.dumps(build_task_variants(bank), ensure_ascii=False) + "\n")
-    write(out / "pages" / "search.html", render_search())
+    write(out / "pages" / "search.html", render_search(model))
     write(out / "pages" / "progress.html", render_progress(model))
     write(out / "pages" / "account.html", render_account(model))
     write(out / "pages" / "admin.html", render_admin(model))

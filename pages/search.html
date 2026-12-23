@@ -54,7 +54,7 @@
         <a href="../pages/fails.html" data-nav="fails">Фейлы</a>
         <a href="../pages/search.html" data-nav="search" aria-current="page">Поиск</a>
       </nav>
-      <button type="button" class="quick-open" data-quick-open hidden aria-label="Быстрый переход" title="Быстрый переход"><span aria-hidden="true">⌕</span><kbd aria-hidden="true">/</kbd></button>
+      <button type="button" class="quick-open" data-quick-open hidden aria-label="Перейти к уроку по названию" title="Перейти к уроку по названию (клавиша /)"><span aria-hidden="true">⌕</span><span class="quick-open__label">Перейти к уроку</span><kbd aria-hidden="true">/</kbd></button>
       <label class="site-lang"><span class="visually-hidden">Язык</span><select data-lang-select aria-label="Язык"><option value="en" lang="en">EN · English</option><option value="uk" lang="uk">UK · Українська</option><option value="ru" lang="ru" selected>RU · Русский</option></select></label>
       <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="Настройки" title="Настройки"><span aria-hidden="true">⚙</span></summary>
         <div class="site-settings__panel">
@@ -77,10 +77,21 @@
       <input id="q" class="search-input" type="search" autocomplete="off" placeholder="например: rpm_filter_min_hz, failsafe, инверсия">
     </form>
     <p class="gc-muted" id="search-status">Начни вводить запрос.</p>
+    <div class="search-help" id="search-help">
+      <section><h2 class="gc-label">Попробуй запрос</h2>
+        <div class="search-help__chips"><button type="button" class="gc-tag" data-search-example="PID">PID</button><button type="button" class="gc-tag" data-search-example="failsafe">failsafe</button><button type="button" class="gc-tag" data-search-example="GPS">GPS</button><button type="button" class="gc-tag" data-search-example="ELRS">ELRS</button><button type="button" class="gc-tag" data-search-example="Blackbox">Blackbox</button><button type="button" class="gc-tag" data-search-example="вибрации">вибрации</button><button type="button" class="gc-tag" data-search-example="OSD">OSD</button><button type="button" class="gc-tag" data-search-example="VTX">VTX</button><button type="button" class="gc-tag" data-search-example="компас">компас</button><button type="button" class="gc-tag" data-search-example="rpm_filter_min_hz">rpm_filter_min_hz</button><button type="button" class="gc-tag" data-search-example="ATC_RAT_RLL_P">ATC_RAT_RLL_P</button><button type="button" class="gc-tag" data-search-example="MAVLink">MAVLink</button></div>
+        <p class="gc-muted search-help__tip">Имя параметра вводи как есть — ATC_RAT_RLL_P, rpm_filter_min_hz; симптом — своими словами: «дрожит», «не армится», «уходит в сторону».</p></section>
+      <section><h2 class="gc-label">Начать по своей прошивке</h2>
+        <div class="gc-grid search-help__grid"><a class="gc-card search-help__card" href="../path/betaflight.html"><strong>Betaflight</strong><span class="gc-muted">63 модулей</span></a><a class="gc-card search-help__card" href="../path/inav.html"><strong>INAV</strong><span class="gc-muted">38 модулей</span></a><a class="gc-card search-help__card" href="../path/ardupilot.html"><strong>ArduPilot</strong><span class="gc-muted">96 модулей</span></a><a class="gc-card search-help__card" href="../path/px4.html"><strong>PX4</strong><span class="gc-muted">56 модулей</span></a></div></section>
+      <section><h2 class="gc-label">Справочник по стекам</h2>
+        <div class="search-help__chips"><a class="gc-tag" href="../ref/foundation.html">Фундамент</a><a class="gc-tag" href="../ref/betaflight.html">Betaflight</a><a class="gc-tag" href="../ref/inav.html">INAV</a><a class="gc-tag" href="../ref/ardupilot.html">ArduPilot</a><a class="gc-tag" href="../ref/px4.html">PX4</a><a class="gc-tag" href="../ref/companion.html">Companion</a><a class="gc-tag" href="../ref/link.html">Радиолинк</a><a class="gc-tag" href="../ref/tools.html">Инструменты</a><a class="gc-tag" href="../ref/electronics.html">Электроника и радио</a><a class="gc-tag" href="../ref/estimation.html">Навигация и оценка состояния</a><a class="gc-tag" href="../ref/math.html">Математика</a><a class="gc-tag" href="../ref/ros2.html">ROS 2</a><a class="gc-tag" href="../ref/design.html">Конструктор</a></div></section>
+      <section><h2 class="gc-label">Материалы</h2>
+        <div class="search-help__chips"><a class="gc-tag" href="glossary.html">Глоссарий</a><a class="gc-tag" href="fails.html">Журнал ошибок и фейлов</a><a class="gc-tag" href="formulas.html">Формулы и команды</a><a class="gc-tag" href="checklists.html">Быстрые чек-листы</a><a class="gc-tag" href="setup-cards.html">Карточки настройки с нуля</a><a class="gc-tag" href="compare.html">Сравнение прошивок</a><a class="gc-tag" href="resources.html">Ресурсы и сообщества</a><a class="gc-tag" href="online-tools.html">Онлайн-инструменты для БПЛА</a><a class="gc-tag" href="prerequisites.html">Входные требования и тест</a><a class="gc-tag" href="firmware.html">Версии прошивок курса</a></div></section>
+    </div>
     <div id="search-results" class="search-results" aria-live="polite"></div>
   </main>
   <footer class="gc-container site-footer gc-muted">
-    <p>Открытый курс · <a href="https://github.com/irreligious86/UAV-Education">исходники на GitHub</a> · <a href="https://github.com/irreligious86/UAV-Education/blob/main/ROADMAP.md">план развития</a> · <a href="../curriculum/curriculum.html">для разработчика</a> · <a href="../curriculum/growth.html">рост курса</a> · CC BY-NC-SA 4.0</p>
+    <p>Открытый курс · <a href="https://github.com/irreligious86/UAV-Education">проект на GitHub</a><span data-staff-only hidden> · <a href="https://github.com/irreligious86/UAV-Education/blob/main/ROADMAP.md">план развития</a> · <a href="../curriculum/curriculum.html">для разработчика</a> · <a href="../curriculum/growth.html">рост курса</a></span> · © 2026 <a href="https://github.com/irreligious86">irreligious86</a> · CC BY-NC-SA 4.0</p>
   </footer>
 </body>
 </html>

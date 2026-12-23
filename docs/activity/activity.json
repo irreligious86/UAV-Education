@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-23T18:17:07+00:00",
- "head": "0a3ec62d",
+ "generated_at": "2026-12-23T18:52:45+00:00",
+ "head": "d59e7f1f",
  "totals": {
   "day": "2026-12-23",
   "date": "2026-12-23T23:59:59Z",
-  "commits": 59,
+  "commits": 63,
   "modules_added": 0,
-  "modules_touched": 176,
-  "content_lines_added": 3957,
-  "content_lines_removed": 887,
+  "modules_touched": 178,
+  "content_lines_added": 3963,
+  "content_lines_removed": 890,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 191,
-  "words_total": 865737,
+  "words_total": 866445,
   "diagrams_total": 385,
-  "commits_total": 450,
+  "commits_total": 454,
   "fc_errors_total": 2,
   "fc_imprecise_total": 0,
   "fc_nits_total": 0
@@ -294,16 +294,16 @@
   {
    "day": "2026-12-23",
    "date": "2026-12-23T23:59:59Z",
-   "commits": 59,
+   "commits": 63,
    "modules_added": 0,
-   "modules_touched": 176,
-   "content_lines_added": 3957,
-   "content_lines_removed": 887,
+   "modules_touched": 178,
+   "content_lines_added": 3963,
+   "content_lines_removed": 890,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 191,
-   "words_total": 865737,
+   "words_total": 866445,
    "diagrams_total": 385
   }
  ],
@@ -2035,7 +2035,7 @@
    "section": "tools",
    "title": "Инструменты",
    "modules": 7,
-   "words": 21262
+   "words": 21970
   }
  ],
  "commits": [
@@ -2912,7 +2912,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-ekf",
     "ap-intro",
@@ -6238,7 +6238,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "electronics",
    "modules": [
     "el-dronecan",
     "ops-field"
@@ -9258,7 +9258,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "inav",
    "modules": [
     "diag-logs",
     "inav-blackbox"
@@ -9934,7 +9934,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-sitl",
     "diag-troubleshooting"
@@ -10207,7 +10207,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "electronics",
+   "section": "companion",
    "modules": [
     "el-kicad",
     "eng-docs"
@@ -11044,7 +11044,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "electronics",
    "modules": [
     "el-dronecan",
     "link-telemetry-radios"
@@ -11471,7 +11471,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "design",
+   "section": "tools",
    "modules": [
     "bf-tuning-method",
     "ctl-allocation",
@@ -11546,7 +11546,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "design",
+   "section": "estimation",
    "modules": [
     "bf-gps-setup",
     "comp-mavlink",
@@ -11694,7 +11694,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "tools",
    "modules": [
     "ap-ahrs-choice",
     "per-vision-pipeline",
@@ -11844,7 +11844,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "inav",
    "modules": [
     "inav-missions",
     "mav-services",
@@ -12904,6 +12904,94 @@
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "i18n"
+  },
+  {
+   "sha": "6ab9b37e",
+   "date": "2026-12-23T20:24:18+02:00",
+   "day": "2026-12-23",
+   "subject": "Merge pull request #173 from irreligious86/claude/glossary-even-cards",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "infra"
+  },
+  {
+   "sha": "965b5a27",
+   "date": "2026-12-23T18:31:40+00:00",
+   "day": "2026-12-23",
+   "subject": "Soft header tabs, fails journal grouped and filterable, search page helpers, one quick-jump entry, staff-only footer links",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 2,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "i18n"
+  },
+  {
+   "sha": "2b65c4cf",
+   "date": "2026-12-23T18:33:02+00:00",
+   "day": "2026-12-23",
+   "subject": "Path stage strip spreads over the full width",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "infra"
+  },
+  {
+   "sha": "d59e7f1f",
+   "date": "2026-12-23T18:44:41+00:00",
+   "day": "2026-12-23",
+   "subject": "Merge main; card tag rows pinned to the bottom; footer: public GitHub link and author, staff-only developer links",
+   "modules_touched": 3,
+   "content_lines_added": 6,
+   "content_lines_removed": 3,
+   "i18n_files": 8,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "tools",
+   "modules": [
+    "ctl-guidance",
+    "ctl-signals",
+    "ctl-sysid"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
   }
  ]
 }

@@ -10,6 +10,14 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   var status = document.getElementById("search-status");
   var out = document.getElementById("search-results");
   if (!input) return;
+  var help = document.getElementById("search-help");   // examples and sections shown while the box is empty
+  if (help) help.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-search-example]");
+    if (!b) return;
+    input.value = b.getAttribute("data-search-example");
+    if (docs) render(input.value);
+    input.focus();
+  });
 
   var docs = null;
   function norm(s) {
@@ -56,6 +64,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   function render(q) {
     var words = norm(q).split(/\s+/).filter(function (w) { return w.length >= 2; });
     out.innerHTML = "";
+    if (help) help.hidden = !!words.length;
     if (!words.length) { status.textContent = T("Начни вводить запрос."); return; }
     var hits = docs.map(function (d) { return { d: d, s: score(d, words) }; })
       .filter(function (h) { return h.s > 0; })
