@@ -57,10 +57,10 @@ def step(radio, t, event=0, ticks=3):
 def test_clean_echo_is_ok():
     r = Radio()
     t = tool(r)
-    assert step(r, t) == 0 and "ENTER" in r.screen[-1]
+    assert step(r, t) == 0 and "ENTER" in r.screen[1]
     step(r, t, ENTER)
     assert r.sent == [LINE] and len(LINE) == 211
-    assert r.screen[-1] == "OK: 211 of 211 characters back"
+    assert r.screen[1:] == ["OK", "211 of 211 back"]
 
 
 def test_reply_split_across_cycles_is_joined():
@@ -69,17 +69,17 @@ def test_reply_split_across_cycles_is_joined():
     step(r, t, ENTER)
     r.rx = LINE[:100]
     step(r, t)
-    assert r.screen[-1] == "waiting for the reply"
+    assert r.screen[1] == "waiting..."
     r.rx = LINE[100:]
     step(r, t)
-    assert r.screen[-1].startswith("OK")
+    assert r.screen[1] == "OK"
 
 
 def test_lost_character_is_reported():
     r = Radio(reply=lambda s: s[:50] + s[51:])
     t = tool(r)
     step(r, t, ENTER)
-    assert r.screen[-1] == "MISMATCH: got 210, first difference at 51"
+    assert r.screen[1:] == ["MISMATCH", "got 210, diff at 51"]
 
 
 def test_no_reply_times_out_after_2_s():
@@ -87,9 +87,9 @@ def test_no_reply_times_out_after_2_s():
     t = tool(r)
     step(r, t, ENTER)
     step(r, t, ticks=150)
-    assert r.screen[-1] == "waiting for the reply"
+    assert r.screen[1] == "waiting..."
     step(r, t, ticks=60)
-    assert r.screen[-1] == "NO REPLY in 2 s (got 0 characters)"
+    assert r.screen[1:] == ["NO REPLY in 2 s", "got 0 chars"]
 
 
 def test_stale_bytes_are_dropped_before_sending():
@@ -97,7 +97,17 @@ def test_stale_bytes_are_dropped_before_sending():
     t = tool(r)
     r.rx = "junk\n"
     step(r, t, ENTER)
-    assert r.screen[-1].startswith("OK")
+    assert r.screen[1] == "OK"
+
+
+def test_every_screen_line_fits_21_characters():
+    for reply in (lambda s: s, lambda s: s[:50] + s[51:], lambda s: ""):
+        r = Radio(reply=reply)
+        t = tool(r)
+        step(r, t)
+        step(r, t, ENTER)
+        step(r, t, ticks=210)
+        assert all(len(line) <= 21 for line in r.screen), r.screen
 
 
 def test_exit_leaves_the_tool():
