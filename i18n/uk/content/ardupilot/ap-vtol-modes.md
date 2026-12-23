@@ -25,7 +25,7 @@ related:
 next:
   - ap-tuning
 source: i18n/en/content/ardupilot/ap-vtol-modes.md
-source_hash: 0f159d13150d
+source_hash: edc030578d17
 ---
 
 ## summary
@@ -35,7 +35,24 @@ source_hash: 0f159d13150d
 ### Дві групи режимів і межа між ними
 Хто веде апарат у кожному режимі — розібрано в `ap-vtol-anatomy`; тут важливий один наслідок. Перемикання тумблера режимів на QuadPlane — це не зміна «характеру», як на коптері, а вибір, **яка половина відповідає за підйомну силу**. У Q-режимі її дають підйомні мотори за будь-якої швидкості. У літаковому — крило, а підйомні мотори вмикаються лише тоді, коли крилу не вистачає швидкості (перехід) або щось пішло не так (Q-assist). У MANUAL, ACRO і TRAINING підйомні мотори 4+1 вимкнено завжди — у цих режимах страховки немає.
 
-Номери режимів ArduPlane 4.7.2 (`mode.h`), які потрібні для `FLTMODE1…6` і в лозі `MODE`: MANUAL 0, FBWA 5, FBWB 6, CRUISE 7, AUTO 10, RTL 11, LOITER 12, TAKEOFF 13, GUIDED 15, QSTABILIZE 17, QHOVER 18, QLOITER 19, QLAND 20, QRTL 21, QAUTOTUNE 22, QACRO 23, LOITER_ALT_QLAND 25.
+Номери режимів ArduPlane 4.7.2 (`mode.h`), які потрібні для `FLTMODE1…6` і в лозі `MODE`:
+- MANUAL 0
+- FBWA 5
+- FBWB 6
+- CRUISE 7
+- AUTO 10
+- RTL 11
+- LOITER 12
+- TAKEOFF 13
+- GUIDED 15
+- QSTABILIZE 17
+- QHOVER 18
+- QLOITER 19
+- QLAND 20
+- QRTL 21
+- QAUTOTUNE 22
+- QACRO 23
+- LOITER_ALT_QLAND 25
 
 ### Q-режими та їхні коптерні двійники
 | Q-режим | Двійник в ArduCopter | Газ стіком | Позиція | Арм у режимі | Особливості |
@@ -212,7 +229,12 @@ QRTL сам по собі: якщо підйомні мотори вже пра�
     wait_until(lambda: False, 40, sample_every=1.0)
 ```
 
-**Як повторити.** Увесь скрипт лежить у репозиторії курсу, `examples/ap-vtol-modes/vtol_lab.py`; блок вище — шматок його сценарію `transitions` (кроки 1–3). Потрібен pymavlink (`python3 -m pip install pymavlink`; якщо pip відповідає `externally-managed-environment`, спочатку зроби віртуальне оточення, як у `tools-overview`) і твій checkout ArduPilot із зібраним ArduPlane SITL: `./waf configure --board sitl && ./waf plane` у його корені, як в `ap-sitl`. У теці, де лежить `examples/`: `mkdir run-vtol && cd run-vtol`, потім `python3 ../examples/ap-vtol-modes/vtol_lab.py ~/ardupilot transitions`. Останнє слово вибирає крок: `transitions` (кроки 1–3), `mission` (крок 4), `arspd-fail` і `arspd-control` (крок 5, основний і контрольний прогін), `rtl` (крок 6). Кожен прогін сам піднімає SITL, триває 1–3 хвилини й друкує рядки на кшталт тих, що нижче; час і останні цифри від прогону до прогону різні, пороги й перевірки за формулами — ні. `~/ardupilot` — шлях до твого checkout. Ті самі події можна побачити й вручну: з кореня своєї копії ArduPilot запусти `Tools/autotest/sim_vehicle.py -v ArduPlane -f quadplane --speedup 4 --console --map` (він за потреби збере ArduPlane і завантажить `quadplane.parm`). У консолі MAVProxy, коли повідомлення GPS і EKF скажуть, що апарат готовий, `mode qloiter`, `arm throttle` і `rc 3 1800` дають набір висоти, а `rc 3 1500` тримає її близько 60 м. Потім `rc 3 2000` і `mode fbwa` починають перехід кроку 1, а `rc 3 1000` з `mode cruise` дають крок 2. Консоль друкує повідомлення `Transition …` у міру їх появи. Для кроку 5 — `param set SIM_ARSPD_FAIL 3` і `param set Q_TRANS_FAIL 8` (потім поверни `SIM_ARSPD_FAIL` у 0); для кроку 6 — `param set Q_RTL_MODE 1`, потім `mode rtl` далеко від дому. Після польоту `mavlogdump.py --types QTUN,CTUN logs/<найновіший>.BIN` друкує записи `QTUN.Trn` і повітряної швидкості.
+**Як повторити.** Увесь скрипт лежить у репозиторії курсу, `examples/ap-vtol-modes/vtol_lab.py`; блок вище — шматок його сценарію `transitions` (кроки 1–3). Потрібен pymavlink (`python3 -m pip install pymavlink`; якщо pip відповідає `externally-managed-environment`, спочатку зроби віртуальне оточення, як у `tools-overview`) і твій checkout ArduPilot із зібраним ArduPlane SITL: `./waf configure --board sitl && ./waf plane` у його корені, як в `ap-sitl`. У теці, де лежить `examples/`: `mkdir run-vtol && cd run-vtol`, потім `python3 ../examples/ap-vtol-modes/vtol_lab.py ~/ardupilot transitions`. Останнє слово вибирає крок:
+- `transitions` (кроки 1–3)
+- `mission` (крок 4)
+- `arspd-fail` і `arspd-control` (крок 5, основний і контрольний прогін)
+- `rtl` (крок 6)
+Кожен прогін сам піднімає SITL, триває 1–3 хвилини й друкує рядки на кшталт тих, що нижче; час і останні цифри від прогону до прогону різні, пороги й перевірки за формулами — ні. `~/ardupilot` — шлях до твого checkout. Ті самі події можна побачити й вручну: з кореня своєї копії ArduPilot запусти `Tools/autotest/sim_vehicle.py -v ArduPlane -f quadplane --speedup 4 --console --map` (він за потреби збере ArduPlane і завантажить `quadplane.parm`). У консолі MAVProxy, коли повідомлення GPS і EKF скажуть, що апарат готовий, `mode qloiter`, `arm throttle` і `rc 3 1800` дають набір висоти, а `rc 3 1500` тримає її близько 60 м. Потім `rc 3 2000` і `mode fbwa` починають перехід кроку 1, а `rc 3 1000` з `mode cruise` дають крок 2. Консоль друкує повідомлення `Transition …` у міру їх появи. Для кроку 5 — `param set SIM_ARSPD_FAIL 3` і `param set Q_TRANS_FAIL 8` (потім поверни `SIM_ARSPD_FAIL` у 0); для кроку 6 — `param set Q_RTL_MODE 1`, потім `mode rtl` далеко від дому. Після польоту `mavlogdump.py --types QTUN,CTUN logs/<найновіший>.BIN` друкує записи `QTUN.Trn` і повітряної швидкості.
 
 ### Крок 1. Перехід уперед у FBWA
 Зависання в QLOITER на 62 м, газ стіка в максимум, режим FBWA:
@@ -344,7 +366,10 @@ QRTL сам по собі: якщо підйомні мотори вже пра�
 
 Самоперевірка: лабораторну виконано, коли (SITL) за кроком 1 визначено поріг 18.3 м/с і причину «не 13», час 4.2 + 5.0 = 9.2 с і шлях 159 ± 10 м; за кроком 2 пояснено цикл і сформульовано правило `Q_ASSIST_SPEED` < `AIRSPEED_MIN`; за кроком 3 виписано набір висоти 19.5 ± 1 м і шлях гальмування 91 ± 5 м; за кроком 4 формула airbrake дала 130.6 м проти 130 у лозі і поріг POSITION1 18 м/с; за кроком 5 названо час 8 с і дію QLAND за `Q_TRANS_FAIL_ACT` = 0; за кроком 6 — 158.8 м. Для заліза — критерії з підрозділу вище.
 
-**Еталон для самоперевірки.** Правильний розбір: перехід у SITL закінчується на max(`AIRSPEED_MIN`, `Q_ASSIST_SPEED`) = 18 м/с; `Q_TRANSITION_MS` — час після порога, а не таймаут; airbrake — V²/(2·`Q_TRANS_DECEL`) + 2V. Типові неправильні результати: (1) «перехід триває 5 с» — забуто фазу AIRSPEED_WAIT (4.2 с), повний час 9.2 с; (2) дистанція airbrake 92 м — забуто запас 2V = 38.4 м; (3) «QLOITER гальмує за `Q_TRANS_DECEL`» — тумблером гальмування задають `Q_BACKTRANS_MS` і `Q_A_ANGLE_MAX`, а `Q_TRANS_DECEL` — планове в місії та QRTL.
+**Еталон для самоперевірки.** Правильний розбір: перехід у SITL закінчується на max(`AIRSPEED_MIN`, `Q_ASSIST_SPEED`) = 18 м/с; `Q_TRANSITION_MS` — час після порога, а не таймаут; airbrake — V²/(2·`Q_TRANS_DECEL`) + 2V. Типові неправильні результати:
+1. «перехід триває 5 с» — забуто фазу AIRSPEED_WAIT (4.2 с), повний час 9.2 с
+2. дистанція airbrake 92 м — забуто запас 2V = 38.4 м
+3. «QLOITER гальмує за `Q_TRANS_DECEL`» — тумблером гальмування задають `Q_BACKTRANS_MS` і `Q_A_ANGLE_MAX`, а `Q_TRANS_DECEL` — планове в місії та QRTL.
 
 ## diagnostics
 - **Симптом:** після ввімкнення FBWA підйомні мотори не гаснуть, «Transition airspeed reached» не з'являється

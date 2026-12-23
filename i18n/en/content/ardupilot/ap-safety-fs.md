@@ -60,7 +60,11 @@ There are three ways to enable it; choose one:
 
 Polygons are not entered as parameters: you draw them in Mission Planner on the Plan screen as "Fence Inclusion" (fly only inside) or "Fence Exclusion" (do not fly inside), then Upload; in QGC, use the Fence tab of the Plan view. The firmware maintains `FENCE_TOTAL` itself; do not update it manually. By default, several inclusion areas are intersected; bit 1 of `FENCE_OPTIONS` allows their union instead. Arming condition: with the circle or a polygon enabled you need a position estimate. Without one you get `PreArm: Fence requires position` (the fence's own check, `AC_Fence.cpp`; this also applies with `FENCE_AUTOENABLE = 3`), and with `FENCE_ENABLE = 1` in a mode that does not need GPS you also get `PreArm: Fence enabled, need position estimate` (`AP_Arming_Copter.cpp`).
 
-Selection rule: `FENCE_ALT_MAX` goes below the permitted altitude by the braking margin; `FENCE_RADIUS` is less than the distance the vehicle can fly home on the battery left after `BATT_LOW_MAH`; `FENCE_MARGIN` (2 m, 1–10) is the distance the automatic modes keep from the fence. Test: in SITL approach the boundary in Loiter at 3 m/s; you get a switch to RTL at the boundary, a message in Messages, and an `ERR` for the fence subsystem in the log.
+Selection rule:
+- `FENCE_ALT_MAX` goes below the permitted altitude by the braking margin
+- `FENCE_RADIUS` is less than the distance the vehicle can fly home on the battery left after `BATT_LOW_MAH`
+- `FENCE_MARGIN` (2 m, 1–10) is the distance the automatic modes keep from the fence
+Test: in SITL approach the boundary in Loiter at 3 m/s; you get a switch to RTL at the boundary, a message in Messages, and an `ERR` for the fence subsystem in the log.
 
 ### Rally points and SmartRTL
 A rally point is an alternate return location. If points are loaded on the vehicle (`RALLY_TOTAL` > 0), RTL does not necessarily fly home (`AP_Rally.cpp`): it takes the closest point; if every point is farther than `RALLY_LIMIT_KM` (default 0.3 km in Copter, 5 km in Plane; 0 means no limit), it returns home; with `RALLY_INCL_HOME = 1` (the Copter default; in Plane it is 0, `ap-setup-plane`) home is also a candidate, and whichever is closer is chosen. A copter lands at the chosen point. You place points in Mission Planner on the Plan screen (right-click → Rally Points → Set Rally Point, then upload them to the vehicle), and in QGC on the Rally tab. Rule: a leftover point from a different field is dangerous, so do not set `RALLY_LIMIT_KM` to zero, and clear the list after you move sites.
@@ -71,11 +75,35 @@ SmartRTL records the path as points: a new point is added when the vehicle has m
 With the 4.7.2 defaults (`FS_DR_ENABLE = 2`, `FS_DR_TIMEOUT = 30`), when GPS is lost in Loiter or Auto the copter switches to RTL immediately and flies on dead reckoning for up to 30 s, then the EKF failsafe triggers (`FS_EKF_ACTION = 1`, Land). Dead reckoning on wind relies on a drag model: on a copter without an airspeed sensor the wind estimate comes only from `EK3_DRAG_BCOEF_X/Y` and `EK3_DRAG_MCOEF`, and those default to 0 (as the descriptions of those parameters say). So 30 s of dead reckoning on an unconfigured vehicle is 30 s of drifting with the wind; test it with `SIM_GPS1_ENABLE = 0` in SITL at a `SIM_WIND_SPD` of 5 m/s and record the deviation from the path in the test log.
 
 ### Flight FMEA
-An FMEA (Failure Mode and Effects Analysis) is a table: **failure → effect → how to detect it → severity (1–5) → probability (1–5) → detectability (1–5) → RPN = S·P·D → mitigation → test**. Mitigations: redundancy (see the redundancy module), a failsafe action, a procedure (checklist), a limit (geofence, altitude), pilot training.
+An FMEA (Failure Mode and Effects Analysis) is a table: **failure → effect → how to detect it → severity (1–5) → probability (1–5) → detectability (1–5) → RPN = S·P·D → mitigation → test**. Mitigations:
+- redundancy (see the redundancy module)
+- a failsafe action
+- a procedure (checklist)
+- a limit (geofence, altitude)
+- pilot training
 
-The scales and the threshold of this module (a course convention, not a standard): S runs from 1 "no consequences" to 5 "loss of the vehicle or harm to people"; P from 1 "practically never happens" to 5 "happens on almost every flight"; D from 1 "it reveals itself before any harm (pre-arm check, failsafe)" to 5 "undetectable before harm". RPN lies within 1–125. A mitigation is mandatory if RPN ≥ 27 (that is, 3·3·3, "medium" on all three scales) **or** S = 5 at any RPN. RPN sets the order in which to close risks and is not an absolute measure (`eng-systems` uses the same formula on 1–10 scales); after a mitigation you recalculate RPN, and it must drop through P or D.
+The scales and the threshold of this module (a course convention, not a standard):
+- S runs from 1 "no consequences" to 5 "loss of the vehicle or harm to people"
+- P from 1 "practically never happens" to 5 "happens on almost every flight"
+- D from 1 "it reveals itself before any harm (pre-arm check, failsafe)" to 5 "undetectable before harm"
+RPN lies within 1–125. A mitigation is mandatory if RPN ≥ 27 (that is, 3·3·3, "medium" on all three scales) **or** S = 5 at any RPN. RPN sets the order in which to close risks and is not an absolute measure (`eng-systems` uses the same formula on 1–10 scales); after a mitigation you recalculate RPN, and it must drop through P or D.
 
-A minimum list of failures for a copter: RC loss; GCS loss; low battery; GPS degradation; compass fault; motor or ESC failure; BEC failure or FC reboot; vibration and clipping; a parameter error after an update; wind above the design value; video loss (FPV); pilot error (wrong mode); collision with an obstacle in RTL; SmartRTL overflow; rangefinder failure during terrain following.
+A minimum list of failures for a copter:
+- RC loss
+- GCS loss
+- low battery
+- GPS degradation
+- compass fault
+- motor or ESC failure
+- BEC failure or FC reboot
+- vibration and clipping
+- a parameter error after an update
+- wind above the design value
+- video loss (FPV)
+- pilot error (wrong mode)
+- collision with an obstacle in RTL
+- SmartRTL overflow
+- rangefinder failure during terrain following
 
 ### What you can and should test in SITL
 Everything listed except the mechanics: SITL supports `SIM_RC_FAIL` (RC loss), GCS disconnection (just close it), `SIM_BATT_VOLTAGE` (voltage), `SIM_GPS1_ENABLE`, `SIM_MAG1_OFS_*`, `SIM_ENGINE_FAIL`, `SIM_WIND_SPD/DIR`, and the geofence (set up as on the real vehicle). Every test gets a log and a record: trigger, reaction time, action, outcome.
@@ -109,7 +137,13 @@ Write out every parameter from the table for your vehicle with a justification: 
 A table of ≥ 10 failures on the template with RPN; for every row with RPN ≥ 27 or S = 5, a mitigation and the RPN after it. File it in the engineering folder.
 
 ### Step 3. SITL tests
-For every failsafe: scenario → expected → observed → log. Mandatory: RC loss in Loiter and in Auto; GCS loss in Guided; low battery during RTL; EKF failsafe on GPS loss; geofence by altitude and by radius; motor failure on a hexa or an X8 (if that is your platform).
+For every failsafe: scenario → expected → observed → log. Mandatory:
+- RC loss in Loiter and in Auto
+- GCS loss in Guided
+- low battery during RTL
+- EKF failsafe on GPS loss
+- geofence by altitude and by radius
+- motor failure on a hexa or an X8 (if that is your platform)
 
 ### Step 4. Field test
 Only after SITL: RC failsafe on the ground with the props off (STABILIZE, throttle at zero, switch off the transmitter → disarm within about 1 s), then, only once the ground test has passed, at 5 m with nobody within 15 m (30 m for 7″ and larger), first RTL from a switch (`RCx_OPTION = 4`), then an RC failsafe by switching the transmitter off, with a spotter, following the stages, site conditions and abort rules in `f-safety` («Testing failsafe: four stages»): if the mode has not changed to RTL or LAND within 2 × `RC_FS_TIMEOUT` (2 s), switch the transmitter on, change the mode and land by hand; for the geofence, approach the boundary in LOITER at 2 m/s or less and 10 m altitude; abort: if RTL has not started within 2 m past the boundary, switch to LOITER and fly back by hand.
@@ -118,7 +152,10 @@ Self-check: the lab is done when the FMEA has at least 10 failures, each with S,
 
 **Automatic log check:** `python3 examples/sitl-pymavlink/check_lab_log.py <log.bin> --lab failsafe` (from the course repository) prints PASS/FAIL against the criteria: a failsafe triggered (`ERR` Subsys 5), the mode changed to RTL/LAND, and the reaction took ≤ 5 s. Put the output in the test log.
 
-**Reference for the self-check.** A correct run: the log has `ERR` Subsys 5 and the mode changed to RTL or LAND within 5 s, so the checker prints PASS. Typical wrong results: (1) nothing happens when you switch off the transmitter, because the receiver holds the last values or `FS_THR_ENABLE = 0`; (2) the low battery failsafe triggers right after takeoff, because the threshold was chosen without allowing for sag under load; (3) on RC loss in Auto the vehicle went to RTL in the middle of the mission, which is not an error: bit 0 of `FS_OPTIONS` is not set, as it should be without a BVLOS authorization.
+**Reference for the self-check.** A correct run: the log has `ERR` Subsys 5 and the mode changed to RTL or LAND within 5 s, so the checker prints PASS. Typical wrong results:
+1. nothing happens when you switch off the transmitter, because the receiver holds the last values or `FS_THR_ENABLE = 0`
+2. the low battery failsafe triggers right after takeoff, because the threshold was chosen without allowing for sag under load
+3. on RC loss in Auto the vehicle went to RTL in the middle of the mission, which is not an error: bit 0 of `FS_OPTIONS` is not set, as it should be without a BVLOS authorization.
 
 ## diagnostics
 - **Symptom:** nothing happens when you switch off the transmitter
