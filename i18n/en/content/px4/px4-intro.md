@@ -250,6 +250,7 @@ cd PX4-Autopilot
 bash ./Tools/setup/ubuntu.sh
 make px4_sitl gz_x500
 ```
+**Where to type this.** In a terminal on Ubuntu 24.04 or 22.04, the releases the PX4 v1.18 documentation supports; type the lines one at a time. `git clone` downloads the PX4 sources of release v1.18.0 with all their submodules into a new `PX4-Autopilot` folder inside the current one, and `cd` enters it. `ubuntu.sh` installs the compilers and the Gazebo simulator; it asks for your `sudo` password, and the PX4 documentation tells you to restart the computer when it finishes. After the restart open a terminal, `cd` into `PX4-Autopilot` again and run `make px4_sitl gz_x500`: it builds the firmware for the simulator and starts it with the x500 quadcopter in Gazebo. When the `pxh>` prompt appears in the same terminal, PX4 is running: that prompt is the PX4 console, and the commands below are typed there, without `pxh>`. Start QGroundControl before `commander takeoff`: by default PX4 does not allow a takeoff without a ground station connected. To stop the simulation, type `shutdown` in the console or press Ctrl+C.
 
 In the PX4 console (`pxh>`): `commander takeoff`, `commander land`. QGC connects over UDP on its own.
 

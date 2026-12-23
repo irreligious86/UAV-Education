@@ -126,6 +126,7 @@ pxh> uorb top
 pxh> listener vehicle_attitude
 pxh> listener sensor_combined -n 1
 ```
+**Where to type this.** The first line goes into a Linux terminal, in the `PX4-Autopilot` folder you set up in `px4-intro`; it starts the simulator, and a `pxh>` prompt appears in the same terminal. That prompt is the PX4 console. The other four lines are typed there one at a time, without the `pxh>` prefix: it only marks where they go. `work_queue status` prints its list once. `uorb top` redraws its table every second until you press any key. `listener vehicle_attitude` prints one message of the topic and returns to the prompt; `-n 1` in the last line asks for one message explicitly, and a larger number prints that many. What each output shows is described under "What you should get and what to write down" below. To stop the simulator, type `shutdown` or press Ctrl+C.
 
 ### Step 2. Trace the chain
 In `uorb top`, find the rates of `sensor_combined`, `vehicle_attitude`, `vehicle_local_position`, `actuator_motors`. Map them onto the chain above: which is faster, which is slower, and why.
