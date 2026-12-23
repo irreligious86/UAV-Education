@@ -205,6 +205,8 @@ for name, sats in (("open sky, 10 sats", SKY),
     print(f"   2000 fixes: horizontal RMS {sh:.2f} m  vs  HDOP*UERE = {h * 3.0:.2f} m")
 ```
 
+**How to run it and how to read the output.** Save the block as `gnss_lab.py` in any folder, install numpy once (`python3 -m pip install numpy`) and run `python3 gnss_lab.py` (on Windows, `py gnss_lab.py`). It needs no receiver and no simulator: the satellites and the errors are made up inside the script. The output has three groups, one per sky: open sky, a wall to the south, and four low satellites in the north. The first line of a group says how many satellites are used and gives the DOP values, which say how many times the geometry multiplies the range error (lower is better). `one fix` is the error of one position solution in metres east, north and up, the receiver clock the script recovered and the number of iterations; `2000 fixes` compares the measured horizontal spread of 2000 solutions with the prediction HDOP × UERE, where UERE is the 3 m range error.
+
 Output (Python 3.13, NumPy 2.5.3):
 
 ```text
@@ -223,6 +225,8 @@ What to read from it: the clock is recovered with an error of 1–67 ns (0.99999
 
 ### Step 2. Pre-arm checks in SITL
 ArduCopter 4.7.2 SITL with the standard `copter.parm`; the script `examples/sitl-nav-labs/gnss_prearm.py` (29 lines, pymavlink; run it with `./run_lab.sh g_sats5 - "SIM_GPS1_NUMSATS 5" gnss_prearm.py`, the other runs the same way, README in the folder) waits 40 s, then tries to arm in Loiter every 3 s and prints the messages and the `GPS_RAW_INT` fields. A baseline run and five runs, each changing one simulator or firmware parameter:
+
+**What you need for this step.** ArduCopter SITL built as in `ap-sitl`, and the scripts from the `examples/sitl-nav-labs` folder of the course repository; its README says how `run_lab.sh` starts SITL with the extra parameter, runs the script and stops SITL again. The table is the summary of the six runs: `Result` says whether the vehicle armed, and `Message` is the text the autopilot sent, the same reason a ground station would show you.
 
 | Run | What changed | Result | Message |
 |---|---|---|---|

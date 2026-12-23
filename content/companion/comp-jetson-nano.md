@@ -24,7 +24,7 @@ related:
 next:
   - per-edge-ml
 source: i18n/en/content/companion/comp-jetson-nano.md
-source_hash: 1c96d88c93b6
+source_hash: efe39c732f59
 ---
 
 ## summary
@@ -366,7 +366,7 @@ python3 cc_health.py --link tcp:127.0.0.1:5813 --replay tegrastats_sample.txt --
 python3 sitl_tools.py nval ../sitl5/logs/00000001.BIN      # after stopping SITL
 ```
 
-**Что нужно и как запустить.** ArduCopter SITL, собранный как в `ap-sitl`; команды считают, что исходники лежат в `/tmp/ardupilot`, так что подставь свой путь. Сохрани второй блок как `sitl_tools.py` в `lab` и один раз поставь pymavlink (`python3 -m pip install pymavlink`, в виртуальном окружении, если pip отвечает `externally-managed-environment`). `-I 5` запускает SITL как экземпляр 5, а это сдвигает все его порты на 50: SERIAL0 на 5810, SERIAL2 на 5813. Выполняй строки по порядку, начиная из папки, в которой лежит `lab` (первая строка создаёт рядом с ней `sitl5`): SITL стартует в фоне (`&`), `logon` включает запись лога, `gcs 10` 10 с слушает порт наземки в фоне и пишет `gcs_out.txt`, а мост отправляет шесть циклов из файла образцов. Потом останови SITL (например, `kill %1` в том же терминале) и запусти `nval` по его логу. В выводе моста `autopilot=3` значит, что ответил ArduPilot, а каждая строка `[n]` — один отправленный образец: самая высокая температура, CPU, загрузка GPU@частота (`None`, если частоты в образце нет), RAM и входная мощность.
+**Что нужно и как запустить.** ArduCopter SITL, собранный как в `ap-sitl`; команды считают, что исходники лежат в `/tmp/ardupilot`, так что подставь свой путь. Сохрани второй блок как `sitl_tools.py` в `lab` и один раз поставь pymavlink (`python3 -m pip install pymavlink`, в виртуальном окружении, если pip отвечает `externally-managed-environment`). `-I 5` запускает SITL как экземпляр 5, а это сдвигает все его порты на 50: SERIAL0 на 5810, SERIAL2 на 5813. Выполняй строки по порядку, начиная из папки, в которой лежит `lab` (первая строка создаёт рядом с ней `sitl5`): SITL стартует внутри `sitl5` в фоне (`&`), поэтому его логи ложатся туда, `cd ../lab` возвращает к скриптам, `logon` включает запись лога, `gcs 10` 10 с слушает порт наземки в фоне и пишет `gcs_out.txt`, а мост отправляет шесть циклов из файла образцов. Потом останови SITL (например, `kill %1` в том же терминале) и запусти `nval` по его логу. В выводе моста `autopilot=3` значит, что ответил ArduPilot, а каждая строка `[n]` — один отправленный образец: самая высокая температура, CPU, загрузка GPU@частота (`None`, если частоты в образце нет), RAM и входная мощность.
 
 Вывод моста:
 
@@ -432,7 +432,7 @@ RestartSec=2
 WantedBy=multi-user.target
 ```
 
-**Что это за файл и как им пользоваться.** Юнит systemd, как у агента в `px4-companion-jetson`: он запускает мост при загрузке и перезапускает его. `Type=notify` с `WatchdogSec=10` значит, что systemd ждёт от скрипта `READY=1` и перезапускает его, если `WATCHDOG=1` не приходит 10 с. Скопируй `cc_health.py` в `/opt/uav/` (путь из `ExecStart`), создай юнит командой `sudo nano /etc/systemd/system/cc-health.service`, затем выполни `sudo systemctl daemon-reload` и `sudo systemctl enable --now cc-health`; `journalctl -u cc-health -f` показывает его вывод. TCP 5760 в `ExecStart` — порт `mavlink-router`, так что этот сервис надо настроить раньше.
+**Что это за файл и как им пользоваться.** Юнит systemd, как у агента в `px4-companion-jetson`: он запускает мост при загрузке и перезапускает его. `Type=notify` с `WatchdogSec=10` значит, что systemd ждёт от скрипта `READY=1` и перезапускает его, если `WATCHDOG=1` не приходит 10 с. Создай папку и скопируй туда скрипт (`sudo mkdir -p /opt/uav`, затем `sudo cp cc_health.py /opt/uav/`; это путь из `ExecStart`), создай юнит командой `sudo nano /etc/systemd/system/cc-health.service`, затем выполни `sudo systemctl daemon-reload` и `sudo systemctl enable --now cc-health`; `journalctl -u cc-health -f` показывает его вывод. TCP 5760 в `ExecStart` — порт `mavlink-router`, так что этот сервис надо настроить раньше.
 
 `READY=1` уходит после первого heartbeat полётника, `WATCHDOG=1` — на каждой строке `tegrastats`: зависнет `tegrastats` или порт — через 10 с systemd перезапустит сервис. Запиши в свои заметки таблицу трёх строк из шага 2 и число `NVAL` из своего лога.
 

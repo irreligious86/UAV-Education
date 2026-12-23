@@ -387,7 +387,7 @@ print(f"latency median {np.median(lat):.0f} ms, p95 {np.percentile(lat, 95):.0f}
 ```
 Point the camera so that the window fills almost the whole frame; the result also includes the latency of the monitor itself (5–20 ms), which does not matter when comparing options (USB versus CSI, MJPEG versus YUYV, BUFFERSIZE 1 versus 4).
 
-**How to run the flashing-screen test.** Save the block as `flash_latency.py` on a computer with a screen (this one needs the full `opencv-python`, not `-headless`, because it opens a window) and run `python3 flash_latency.py`. It switches the window 20 times and prints one line: the median and the 95th percentile of the latency in milliseconds. Run it once per option you compare.
+**How to run the flashing-screen test.** Save the block as `flash_latency.py` on a computer with a screen and a camera pointed at it (this one needs the full `opencv-python`, not `-headless`, because it opens a window) and run `python3 flash_latency.py`. It switches the window 20 times and prints one line: the median and the 95th percentile of the latency in milliseconds. Run it once per option you compare.
 
 ### Step 5. Stream to QGC
 GStreamer UDP H.264 to QGC; glass-to-glass latency to the GCS screen; bitrate versus quality/latency (2 Mbit vs 8 Mbit).
