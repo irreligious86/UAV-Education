@@ -1434,5 +1434,6 @@
  "Оставить {a}": "Keep {a}",
  "Твой путь в настройках: все прошивки. Этот путь можно пройти и так.": "Your path in settings: all firmwares. You can still follow this path.",
  "Это твой путь — он выбран в настройках.": "This is your path — it is chosen in settings.",
- "Это путь {a}, а в настройках у тебя выбран {b}. Смотреть можно; прогресс засчитывается везде.": "This is the {a} path, while your settings say {b}. You can browse it; progress counts everywhere."
+ "Это путь {a}, а в настройках у тебя выбран {b}. Смотреть можно; прогресс засчитывается везде.": "This is the {a} path, while your settings say {b}. You can browse it; progress counts everywhere.",
+ "Разделы журнала": "Journal sections"
 }
