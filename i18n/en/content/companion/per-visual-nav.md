@@ -165,6 +165,18 @@ while queue and queue[0][0] <= t_boot:          # deliver lagged samples (FC tim
     m.mav.vision_position_estimate_send(t_us, n, e, d, r, p, y, [float("nan")] + [0.0] * 20, 0)
 ```
 
+**How to run it.** Run everything from `examples/sitl-nav-labs`, with ArduCopter SITL built from the `Copter-4.7.2` tag as in `ap-sitl` and pymavlink installed (`python3 -m pip install pymavlink`). If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment in that folder first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again. First `export ARDUPILOT=~/ardupilot` (your checkout), or `run_lab.sh` stops at once; if `HOME_LOC` or `LAB_TIMEOUT` are still set from `nav-indoor`, `unset` them. One run per failure, as in the folder's README:
+
+```bash
+./run_lab.sh freeze extnav.parm "" vio_fault_feed.py --fault freeze --fault-at 10 --fault-len 20                  # step 3
+./run_lab.sh stop extnav.parm "" vio_fault_feed.py --fault stop --fault-at 10 --fault-len 20                      # step 4
+./run_lab.sh jump extnav.parm "" vio_fault_feed.py --fault jump --jump 5 --fault-at 10 --fault-len 20             # step 5
+./run_lab.sh freeze_det extnav.parm "" vio_fault_feed.py --fault freeze --fault-at 10 --fault-len 20 --detector   # step 6
+python3 logsum.py sitl-run/freeze/logs/00000001.BIN
+```
+
+Every run also gives the step 2 baseline: its first 10 s are the hover before the failure. A run takes 1–2 minutes of real time; what the script prints is also saved in `sitl-run/<name>/feed.log`, and `logsum.py` reads the log of whichever run you name.
+
 ### Step 2. Baseline hover
 The first 10 s of every run are a control without a failure: the gap between the estimate and the truth is 0.00–0.04 m, the ratio 0.00–0.04. If you see more than 0.1 m and more than 0.3, look for a delay or axis error (`nav-indoor`) and do not move on to the failures.
 
