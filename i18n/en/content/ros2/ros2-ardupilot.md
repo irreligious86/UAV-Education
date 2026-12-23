@@ -128,6 +128,8 @@ strings build/sitl/bin/arducopter | grep -c "rt/ap/"      # stock 4.7.2 SITL bui
 # DDS_ENABLE        = None
 ```
 
+**Where to run it.** In your ArduPilot checkout after the SITL build from `ap-sitl`. `strings` prints every piece of readable text inside a program file (on Ubuntu it comes with `binutils`), and `grep -c "rt/ap/"` counts the lines that contain a DDS topic name.
+
 Zero strings and a missing parameter mean a build without `--enable-DDS`. In a DDS build `strings` finds the names from `AP_DDS_Topic_Table.h` (`rt/ap/pose/filtered` and others), and `DDS_ENABLE` equals 1 without any setup.
 
 ### Step 2. Frame conversions, by the numbers
@@ -185,6 +187,8 @@ for hdg in (0, 90):
 print("cmd_vel frame 'odom' ->", cmd_vel_in("odom", (1, 0, 0), 0, 0))
 ```
 
+**How to run it and how to read it.** Save the block as `ap_dds_frames.py` and run `python3 ap_dds_frames.py`; it uses only the standard library. Each group starts with the case in words, then shows what AP_DDS would publish or command for it, with the frame named at the start of the line.
+
 ```text
 pose: vehicle 10 m north, 5 m east, 20 m up, heading north (NED yaw 0)
   /ap/pose/filtered position ENU = (5, 10, 20), ENU yaw = 90.0 deg
@@ -234,6 +238,8 @@ The course's Docker variant is `examples/ros2-docker` (`docker compose --profile
 
 ### Step 5. A square through AP_DDS (not run here)
 `ros2 launch uav_ros2_labs ap_square.launch.py`. Compare the state machine transitions in the log with the modes in Mission Planner/QGC. Plot the trajectory from `/tmp/ap_flight.csv`. Stop the node in the middle of the square and measure in the ArduPilot log how long it takes the vehicle to stop; compare that with `GUID_TIMEOUT`.
+
+**If you use the course container.** `examples/ros2-docker` runs this step too: `docker compose --profile ardupilot up` in that folder starts ArduPilot SITL with DDS and the agent, and `docker compose run --rm ros bash` in a second terminal gives the shell for `ros2 launch`. `/tmp/ap_flight.csv` stays inside the container, so copy it out with `cp /tmp/ap_flight.csv /bags/` before you leave the shell; it lands in `examples/ros2-docker/bags`.
 
 ### Step 6. The same square through MAVROS (not run here)
 Write a wrapper `mavros_square.py` (the same state machine): `/mavros/state` → armed/mode, `/mavros/local_position/pose` → position, `/mavros/setpoint_position/local` → setpoints, the services `cmd/arming`, `set_mode` (custom_mode "GUIDED"), `cmd/takeoff`. Confirm that you did not have to touch the state machine tests.
