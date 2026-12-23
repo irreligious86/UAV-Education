@@ -690,7 +690,7 @@ def render_home(model: dict) -> str:
       <div class="gc-progress" role="progressbar" aria-label="{_("Твой прогресс по курсу")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(all_published))}" style="--gc-value: 0%"></div>
       <p class="gc-muted home-hero__note progress-ui">{_("Прогресс хранится в аккаунте")} · <a href="pages/progress.html">{_("подробная ведомость")}</a></p>
       <p class="gc-muted home-hero__note guest-only"><a href="pages/account.html">{_("Войди в кабинет")}</a>{_(", чтобы видеть свой прогресс, закладки и конспекты на любом устройстве.")}</p>
-      <button type="button" class="quick-open quick-open--wide" data-quick-open hidden><span aria-hidden="true">⌕</span> {_("Быстрый переход к уроку")}</button>
+      <button type="button" class="quick-open quick-open--wide" data-quick-open hidden><span aria-hidden="true">⌕</span> {_("Найти урок по названию или теме")}<kbd>/</kbd></button>
     </section>
 
     <section class="choose" aria-labelledby="choose-title">
@@ -1634,15 +1634,18 @@ def render_firmware(model: dict) -> str:
 def render_glossary(model: dict) -> str:
     base = "../"
     data = load_glossary()
-    terms = sorted(data["terms"], key=lambda t: t["term"].lower())
+    terms = sorted(data["terms"], key=lambda t: t["term"].replace("`", "").lower())   # `PARAM` terms by their name, not first
     cards = []
     for t in terms:
         mod = model["modules"].get(t.get("module"))
-        link = f'<a class="gc-tag" href="{base}m/{esc(mod["id"])}.html">{esc(mod["title"])}</a>' if mod else ""
-        cards.append(f'<div class="gc-card glossary-entry"><h3>{esc(t["term"])}</h3><p>{format_inline(t["def"])}</p>{link}</div>')
+        link = f'<a class="gc-tag" href="{base}m/{esc(mod["id"])}.html" title="{esc(mod["title"])}"><span>{esc(mod["title"])}</span></a>' if mod else ""
+        cards.append(f'<div class="gc-card glossary-entry"><h3 title="{esc(t["term"].replace("`", ""))}">{format_inline(t["term"])}</h3><p>{format_inline(t["def"])}</p>{link}</div>')
     body = f"""    <p class="gc-breadcrumb"><a href="../ref/index.html">{_("Справочник")}</a><span>{_("Глоссарий")}</span></p>
     <h1 class="gc-display">{_("Глоссарий")}</h1>
     <p class="gc-muted">{_("{n} терминов. Каждый ведёт к модулю, где объясняется подробно.", n=len(terms))}</p>
+    <label class="glossary-filter" hidden data-glossary-filter-wrap><span class="gc-label">{_("Найти термин")}</span>
+      <input class="search-input" type="search" data-glossary-filter autocomplete="off" placeholder="{_("Начни вводить слово: PID, UART, failsafe…")}">
+      <span class="gc-muted" data-glossary-count aria-live="polite"></span></label>
     <div class="gc-grid ref-grid glossary">{"".join(cards)}</div>"""
     return layout(title=_("Глоссарий"), base=base, body=body, active="glossary")
 

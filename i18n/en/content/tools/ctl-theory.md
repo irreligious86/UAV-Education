@@ -28,7 +28,11 @@ PID tuning without theory is trial and error. This module explains, at a level s
 The plant is the vehicle: its input is the motor command, its output the angular rate. The controller is a PID: its input is the error (setpoint − gyro), its output the command. A closed loop: the output affects the input through the measurement. The whole point of the theory is to predict the loop's behavior without closing it.
 
 ### A first approximation of one axis
-Motor torque produces angular acceleration: J·ω̇ = M − b·ω, where J is the moment of inertia and b the aerodynamic damping. The transfer function from torque to ω is a first-order lag 1/(J·s + b), a "leaky integrator": ω grows while torque is applied. On top of that come **delays**: the motor (current/RPM, τ ≈ 10–30 ms for a 5"), the gyro and D filters (1–5 ms), the control loop period and the ESC protocol (0.1–0.5 ms). The total pure delay T_d is the main enemy.
+Motor torque produces angular acceleration: J·ω̇ = M − b·ω, where J is the moment of inertia and b the aerodynamic damping. The transfer function from torque to ω is a first-order lag 1/(J·s + b), a "leaky integrator": ω grows while torque is applied. On top of that come **delays**:
+- the motor (current/RPM, τ ≈ 10–30 ms for a 5")
+- the gyro and D filters (1–5 ms)
+- the control loop period and the ESC protocol (0.1–0.5 ms)
+The total pure delay T_d is the main enemy.
 
 ### Stability and phase margin
 A loop with a P controller: sluggish at low P, oscillating at high P, diverging at even higher P. The boundary is where the open-loop gain (loop gain) equals 1 at the frequency at which the phase shift reaches −180°. A pure delay T_d gives a phase shift of −360°·f·T_d: at 50 Hz with T_d = 5 ms that is −90°, and the plant pole adds another −90°, which makes −180°. Hence:
