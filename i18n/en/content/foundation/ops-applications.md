@@ -77,12 +77,22 @@ The ranges are the course's engineering estimate; products are named only as an 
 - **EU.** Directive 2009/128/EC, Art. 9(1): aerial spraying is prohibited; Art. 9(2) allows exceptions when all the conditions are met at once, among them: there is no viable alternative or aerial application has clear advantages for health and the environment, the product is approved specifically for aerial application, the operator and the service are certified, the area is not close to housing. In aviation terms it is Specific; EASA names “agricultural works” among the typical applications of PDRA-S01, PDRA-S02 and PDRA-G03. On 16.12.2025 the Commission proposed allowing member states to take certain types of UAS out of the ban (2025/0409(COD), “Omnibus X”); as of 2026-11-22 it is a draft, so check the stage.
 - **United Kingdom.** HSE (updated 01.07.2026): spraying from a drone is aerial spraying, and every application needs an Aerial Spraying Permit; there are no commercial permits for drones, only an Extrapolated Trials Permit (3 years, £3,349); PA1 and PA6 certificates and a CAA authorization.
 
-**Typical failures:** pump saturation; loss of RTK, which gives stripes and gaps; slosh in a half-empty tank rocks the aircraft; the rangefinder “sees” the top of the crop differently at the edge; exceeding MTOW in the heat (`ops-weather`); chemicals in the connectors (`ops-maintenance`).
+**Typical failures:**
+- pump saturation
+- loss of RTK, which gives stripes and gaps
+- slosh in a half-empty tank rocks the aircraft
+- the rangefinder “sees” the top of the crop differently at the edge
+- exceeding MTOW in the heat (`ops-weather`)
+- chemicals in the connectors (`ops-maintenance`)
 
 ### Mapping, surveying and multispectral
 **The job:** an orthophoto or an index map (NDVI) with a given GSD and accuracy. The formulas for GSD, overlaps, blur and RMSE are in `per-mapping`; this section covers how they set the class. An example camera (DJI Mavic 3M): a 1/2.8" sensor, 2592×1944 px, field of view 61.2° × 48.1°, bands 560 ± 16, 650 ± 16, 730 ± 16 (red edge) and 860 ± 26 nm. At 100 m the frame is 118.3 × 89.3 m, GSD = 4.56 cm/px; with a side overlap of 70 % the line spacing is 35.5 m, with a forward overlap of 80 % a frame comes every 17.9 m. At 10 m/s that is 127.7 ha/h on the lines alone: 120 ha is 56 min, more than the 40 min multirotor ceiling. So it is a VTOL or a plane (`ap-quadplane`), or two quad flights.
 
-**Typical failures:** blur at a long exposure; too little overlap over terrain; with no GCPs the map is shifted by meters; multispectral data are compared between days without radiometric calibration, so the difference in the “index” turns out to be a difference in lighting (what to calibrate is per the specification of your camera; not verified for specific models).
+**Typical failures:**
+- blur at a long exposure
+- too little overlap over terrain
+- with no GCPs the map is shifted by meters
+- multispectral data are compared between days without radiometric calibration, so the difference in the “index” turns out to be a difference in lighting (what to calibrate is per the specification of your camera; not verified for specific models)
 
 ### Inspection: thermal camera and lidar
 **The job:** find a defect (an overheated contact, a hot panel cell, a heat leak) and, if needed, measure the temperature.
@@ -93,7 +103,11 @@ The ranges are the course's engineering estimate; products are named only as an 
 - **Qualification.** A thermographer falls under ISO 18436-7:2014 (three categories, confirmed in 2025). It is a standard for the person: a pilot certificate does not replace it.
 - **Lidar: an overview.** Zenmuse L2: 905 g, up to 240,000 points/s with a single return, up to 5 returns; the datasheet 5 cm horizontally and 4 cm vertically, at 150 m, 15 m/s, with RTK FIX and processing in the manufacturer's software. The density per pass is ρ = PRR/(v·W), W = 2H·tan(FOV/2): at 240,000 points/s, 10 m/s, 100 m and a 70° field (input data of the example), that is 171 points/m².
 
-**Typical failures:** a non-radiometric camera in a report with degrees; a target smaller than 3 × 3 px; emissivity not set or a sun reflection in the frame; the aircraft loses heading near a metal structure.
+**Typical failures:**
+- a non-radiometric camera in a report with degrees
+- a target smaller than 3 × 3 px
+- emissivity not set or a sun reflection in the frame
+- the aircraft loses heading near a metal structure
 
 ### Delivery
 **The job:** deliver cargo to a point at a distance d and return, having placed it with a winch, by a drop or with a landing. The mechanisms `GRIP_*`, `WINCH_*` (Copter only; from 4.7, in builds with more than 2 MB of flash) and `NAV_PAYLOAD_PLACE` are in `ap-payload`.
@@ -105,7 +119,11 @@ The ranges are the course's engineering estimate; products are named only as an 
 - **EU.** Specific. STS-02 is BVLOS over a controlled ground area in a sparsely populated environment, class C6, visibility greater than 5 km, no farther than 2 km from the pilot with observers and 1 km without them: not enough for 8 km. Beyond that, PDRA-G01 (“long range cargo”) or SORA; ÚCL has been accepting applications under SORA 2.5 since 01.06.2026 (`eng-career`).
 - **United Kingdom.** BVLOS and dropping articles go only through UK SORA (it replaced the OSC from 23.04.2025).
 
-**Typical failures:** the load swinging on the line; the gripper opened on failsafe over people; loss of the BVLOS link; GNSS multipath near buildings at the drop point.
+**Typical failures:**
+- the load swinging on the line
+- the gripper opened on failsafe over people
+- loss of the BVLOS link
+- GNSS multipath near buildings at the drop point
 
 ### Light shows
 **The job:** hundreds of aircraft fly along computed trajectories with a set spacing and color; the failure of one does not bring down the others.
@@ -114,7 +132,10 @@ The ranges are the course's engineering estimate; products are named only as an 
 - **Accuracy.** Skybrush calls RTK “highly recommended”: the 2–3 m of ordinary GNSS → 1–10 cm. A 3 m spacing with a 2.5 m error is a ratio of 1.2, less than the “three times” rule: without RTK the picture is impossible; with RTK at 0.1 m the ratio is 30.
 - **The number of aircraft.** A flat W × H picture with a spacing d holds (⌊W/d⌋ + 1)·(⌊H/d⌋ + 1) points: 60 × 30 m with a 3 m spacing gives 21 × 11 = 231 aircraft. The wind at 120 m with 6 m/s at the weather station is 8.56 m/s (α = 1/7, `ops-weather`).
 
-**Rules.** USA: a waiver of § 107.35 (several aircraft per pilot) and usually of § 107.29(a)(2) and (b) (anti-collision lighting at night and in twilight). An example is waiver 107W-2026-02200 (03.11.2026–30.11.2030): up to 3000 aircraft with redundant control and link, one observer per 250, FSDO notification 72 h ahead, only the declared model and show software. EU: Specific; PDRA-08 (VLOS with airspace observers, the typical application being swarming) is still under review at EASA. United Kingdom: a swarm goes under UK SORA. **Typical failures:** Wi-Fi overload with hundreds of aircraft; loss of RTK corrections in the middle of the show; a failed aircraft falls toward the spectators if the geofence and failsafe have not been tested (`ap-safety-fs`).
+**Rules.** USA: a waiver of § 107.35 (several aircraft per pilot) and usually of § 107.29(a)(2) and (b) (anti-collision lighting at night and in twilight). An example is waiver 107W-2026-02200 (03.11.2026–30.11.2030): up to 3000 aircraft with redundant control and link, one observer per 250, FSDO notification 72 h ahead, only the declared model and show software. EU: Specific; PDRA-08 (VLOS with airspace observers, the typical application being swarming) is still under review at EASA. United Kingdom: a swarm goes under UK SORA. **Typical failures:**
+- Wi-Fi overload with hundreds of aircraft
+- loss of RTK corrections in the middle of the show
+- a failed aircraft falls toward the spectators if the geofence and failsafe have not been tested (`ap-safety-fs`)
 
 ### Public safety and search (briefly)
 Searching for people is qualitative thermography: contrast matters, not degrees, and radiometry is not required. USA: an agency flies under Part 107 (up to 55 pounds, ≤ 400 feet, VLOS) or as a public aircraft under a COA, certifying its aircraft and pilots itself; for emergencies the FAA issues expedited approvals. EU: under its Art. 2(3)(a), Regulation 2018/1139 does not apply to police, search and rescue, firefighting, border control and similar flights under the responsibility of a state, where national rules apply. The United Kingdom has not been verified for this niche.
@@ -181,9 +202,17 @@ radius with 30.0 min endurance = 8.55 km
 ```
 
 ### Moving to real hardware
-If you have an ArduCopter with a sprayer, check the metering with water before the first flight with a product. Propellers are off for the whole duration of the check. `SPRAY_ENABLE = 1`, the pump and spinner outputs are functions 22 and 23, the switch is `RCx_OPTION = 15`. While disarmed, the switch at HIGH turns on a test: the pump runs as if the aircraft were flying at 1 m/s, that is at `SPRAY_PUMP_RATE` percent of duty, but no lower than `SPRAY_PUMP_MIN` (`RC_Channel.cpp`, `do_aux_function_sprayer`; `AC_Sprayer::update`). Collect the water for 60 s in a measuring container. The required flow at 1 m/s: Q₁ = q·B·60/10,000; for the example (15 L/ha, 7 m), 0.63 L/min. If you measured more, reduce `SPRAY_PUMP_RATE` proportionally and repeat. If the pump does not spin at 4 % duty or is nonlinear (estimate: typical of cheap pumps), set `SPRAY_PUMP_RATE` = 3.94 × 6 = 23.6 for the duration of the test, and the test will show the flow at the working speed, 3.78 L/min; then put 3.94 back. Criteria: the test flow is within ±5 % of Q₁ (the tolerance is a course estimate); at full pass speed `speed × SPRAY_PUMP_RATE` is less than 100 %; after arming the test is off (`AP_Arming_Copter.cpp` calls `test_pump(false)`).
+If you have an ArduCopter with a sprayer, check the metering with water before the first flight with a product. Propellers are off for the whole duration of the check. `SPRAY_ENABLE = 1`, the pump and spinner outputs are functions 22 and 23, the switch is `RCx_OPTION = 15`. While disarmed, the switch at HIGH turns on a test: the pump runs as if the aircraft were flying at 1 m/s, that is at `SPRAY_PUMP_RATE` percent of duty, but no lower than `SPRAY_PUMP_MIN` (`RC_Channel.cpp`, `do_aux_function_sprayer`; `AC_Sprayer::update`). Collect the water for 60 s in a measuring container. The required flow at 1 m/s: Q₁ = q·B·60/10,000; for the example (15 L/ha, 7 m), 0.63 L/min. If you measured more, reduce `SPRAY_PUMP_RATE` proportionally and repeat. If the pump does not spin at 4 % duty or is nonlinear (estimate: typical of cheap pumps), set `SPRAY_PUMP_RATE` = 3.94 × 6 = 23.6 for the duration of the test, and the test will show the flow at the working speed, 3.78 L/min; then put 3.94 back. Criteria:
+- the test flow is within ±5 % of Q₁ (the tolerance is a course estimate)
+- at full pass speed `speed × SPRAY_PUMP_RATE` is less than 100 %
+- after arming the test is off (`AP_Arming_Copter.cpp` calls `test_pump(false)`)
 
-Self-check: the lab is complete when (1) step 1: H for 5 cm = 109.6 m (±1 m), GSD at 100 m = 4.56 cm/px (±0.05), line spacing 35.5 m, interval 17.9 m, 127.7 ha/h and 56 min (±1 min), the class is a VTOL/plane or two quad flights; (2) step 2: D_max = 36.1 m (±0.5 m), the pixel at 20 m is 1.85 cm, the camera is radiometric, the error is ±2 °C; (3) step 3: 231 aircraft, 1 observer, ratios of 1.2 and 30, the conclusion “RTK is needed”, wind 8.56 m/s (±0.1); (4) step 4: 28.3 min (±0.3) and 8.55 km (±0.1), the class is a multirotor with a winch at the limit, and the corridor is BVLOS (Part 135 + exemption in the USA, Specific in the EU, UK SORA). All four items belong to the calculation path; the pump check criteria are for hardware only.
+Self-check: the lab is complete when
+1. step 1: H for 5 cm = 109.6 m (±1 m), GSD at 100 m = 4.56 cm/px (±0.05), line spacing 35.5 m, interval 17.9 m, 127.7 ha/h and 56 min (±1 min), the class is a VTOL/plane or two quad flights
+2. step 2: D_max = 36.1 m (±0.5 m), the pixel at 20 m is 1.85 cm, the camera is radiometric, the error is ±2 °C
+3. step 3: 231 aircraft, 1 observer, ratios of 1.2 and 30, the conclusion “RTK is needed”, wind 8.56 m/s (±0.1)
+4. step 4: 28.3 min (±0.3) and 8.55 km (±0.1), the class is a multirotor with a winch at the limit, and the corridor is BVLOS (Part 135 + exemption in the USA, Specific in the EU, UK SORA).
+All four items belong to the calculation path; the pump check criteria are for hardware only.
 
 **Reference for self-check.**
 

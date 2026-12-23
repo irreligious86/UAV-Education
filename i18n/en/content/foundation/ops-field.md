@@ -31,7 +31,12 @@ Most accidents happen not because of the firmware but because of organization: n
 
 ## theory
 ### Sortie planning
-Before leaving you know: the site and the zones (the module on regulations), the weather (wind by altitude, precipitation, temperature, since cold cuts LiPo capacity), the goal of the sortie and the success criteria, who takes part and in what roles, which frequencies the neighbors occupy.
+Before leaving you know:
+- the site and the zones (the module on regulations)
+- the weather (wind by altitude, precipitation, temperature, since cold cuts LiPo capacity)
+- the goal of the sortie and the success criteria
+- who takes part and in what roles
+- which frequencies the neighbors occupy
 
 ### Roles
 Even with two people it is worth naming the roles explicitly:
@@ -49,7 +54,12 @@ One person can combine roles, but a pilot in flight is only a pilot.
 - **Voice**: short standard phrases: “arming”, “taking off”, “link”, “low battery”, “landing”, “emergency”. The pilot confirms with one word.
 
 ### Protocols
-**Pre-flight** (from the safety module, extended): frequencies agreed, roles named, battery voltage written down, failsafe tested on this aircraft, timer started at arming.
+**Pre-flight** (from the safety module, extended):
+- frequencies agreed
+- roles named
+- battery voltage written down
+- failsafe tested on this aircraft
+- timer started at arming
 
 **Post-flight**: disarm, battery disconnected, motor temperature, inspection of the props and frame, a logbook entry (time, battery before/after, remarks), the log saved if it was a test sortie.
 
@@ -113,13 +123,27 @@ The working channel E5 (5885 MHz, outside the license-free 5725–5875 MHz band 
 Short, always the same, no jargon; a beginner learns the phrases before the first trip to the field.
 
 ### Briefing and debriefing (10 minutes each)
-Briefing: the goal of the sortie, roles, the site and zones, frequencies, weather, emergency actions, who makes the “stop” call. Debriefing: what worked, what didn't, incidents and “near misses” (the main source of improvements), changes to the protocol/checklist, tasks for the next trip. It is written in the site logbook, not kept in someone's head.
+Briefing:
+- the goal of the sortie
+- roles
+- the site and zones
+- frequencies
+- weather
+- emergency actions
+- who makes the “stop” call
+Debriefing: what worked, what didn't, incidents and “near misses” (the main source of improvements), changes to the protocol/checklist, tasks for the next trip. It is written in the site logbook, not kept in someone's head.
 
 ### Site checklist (one page)
 Access and parking; takeoff point (level, no grass in the props); flight zone per the rules (the “Regulations” module); obstacles (power lines, towers, trees) with their heights; people/animals/roads; wind (anemometer or winds-aloft forecast), precipitation, temperature (LiPo < 10 °C, warm it up); communication (phone, radios); first aid kit, fire extinguisher/sand, water; the participants' frequency table; a “where it falls on DROP” diagram for each point of the route.
 
 ### Worked example: a sortie to test RTH
-Briefing: the goal is to test RTH on a 7" at 100 m from home; pilot A, observer B, technician/GCS C; a site with a prohibited direction toward a road; wind 4 m/s from the west, so RTH into the wind and the aircraft will return more slowly (battery margin); frequencies: R1 analog, ELRS 2.4 250 Hz. Execution: arming by the phrases, hover at 1 m → climb to 30 m → fly out 100 m downwind → “RTH” by switch → the observer tracks it by eye → return → hover above home → manual landing. Debriefing: RTH climbed to 60 m as configured, returned in 25 s, manual landing; near miss, the observer was distracted by their phone for 5 s → into the protocol: phones on “do not disturb” for everyone except the technician.
+Briefing:
+- the goal is to test RTH on a 7" at 100 m from home
+- pilot A, observer B, technician/GCS C
+- a site with a prohibited direction toward a road
+- wind 4 m/s from the west, so RTH into the wind and the aircraft will return more slowly (battery margin)
+- frequencies: R1 analog, ELRS 2.4 250 Hz
+Execution: arming by the phrases, hover at 1 m → climb to 30 m → fly out 100 m downwind → “RTH” by switch → the observer tracks it by eye → return → hover above home → manual landing. Debriefing: RTH climbed to 60 m as configured, returned in 25 s, manual landing; near miss, the observer was distracted by their phone for 5 s → into the protocol: phones on “do not disturb” for everyone except the technician.
 
 {{diagram:sortie-flow|A sortie as a process: plan, briefing, site checklist, flight with assigned roles, debriefing and a logbook entry.}}
 
@@ -141,10 +165,21 @@ Briefing: the goal is to test RTH on a 7" at 100 m from home; pilot A, observer 
 > - **Safety:** buzzer check on the bench, props off; in flight nobody within 15 m (30 m for 7″ and larger); hidden aircraft disarmed, radio off, not in dry grass, VTX in pit mode or lowest power, battery disconnected as soon as you reach it
 
 ### Step 1. Site map
-A diagram: the takeoff/landing point, the flight zone, prohibited directions (people, a road, wires), the team's position, the landing approach. The neighbors' frequencies in a table.
+A diagram:
+- the takeoff/landing point
+- the flight zone
+- prohibited directions (people, a road, wires)
+- the team's position
+- the landing approach
+The neighbors' frequencies in a table.
 
 ### Step 2. A one-page protocol
-Print out: roles, standard phrases, pre-flight and post-flight checklists, actions in an incident, phone numbers.
+Print out:
+- roles
+- standard phrases
+- pre-flight and post-flight checklists
+- actions in an incident
+- phone numbers
 
 ### Step 3. A run-through
 One sortie strictly by the protocol, with a timer and the logbook. Afterwards, note what was inconvenient and fix it in the protocol.
