@@ -95,10 +95,12 @@ A component is tested at three levels: (1) unit, the measurement/packing functio
 cd examples/mavlink
 python -m pytest -q tests/test_component.py
 ```
+**What you need.** `examples/mavlink` is a folder of the course repository (`git clone https://github.com/irreligious86/UAV-Education.git`). Install pymavlink and pytest once (`python3 -m pip install pymavlink pytest`, in a virtual environment if pip answers `externally-managed-environment`, as in `tools-overview`) and type `python3` where the block says `python`. `2 passed` means both tests of the file passed.
+
 Read what the tests check: the sender's compid, the orientation, the value range.
 
 ### Step 2. ArduPilot SITL accepts the rangefinder
-Start SITL (the ap-sitl module), set `RNGFND1_TYPE = 10`, `RNGFND1_ORIENT = 25`, `RNGFND1_MAX = 40` (`RNGFND1_MAX_CM = 4000` on 4.6 and earlier), and reboot. Run `virtual_rangefinder.py --master udpin:0.0.0.0:14551` (the script listens on a separate SITL/router output, `--out=udp:127.0.0.1:14551`, and replies to the address the stream came from). Take off to 10 m: in Mission Planner `rangefinder1` shows ~10 m minus the "terrain", and the log has `RFND`. Stop the script: within a few hundred milliseconds the autopilot should stop treating the rangefinder as healthy.
+Start SITL (the ap-sitl module), set `RNGFND1_TYPE = 10`, `RNGFND1_ORIENT = 25`, `RNGFND1_MAX = 40` (`RNGFND1_MAX_CM = 4000` on 4.6 and earlier), and reboot. Run `virtual_rangefinder.py --master udpin:0.0.0.0:14551` (the script listens on a separate SITL/router output, `--out=udp:127.0.0.1:14551`, and replies to the address the stream came from; with `sim_vehicle.py` add `--out=udp:127.0.0.1:14551` to its command line, or type `output add 127.0.0.1:14551` in the MAVProxy console of a running SITL). Take off to 10 m: in Mission Planner `rangefinder1` shows ~10 m minus the "terrain", and the log has `RFND`. Stop the script: within a few hundred milliseconds the autopilot should stop treating the rangefinder as healthy.
 
 ### Step 3. A component parameter
 Give the component a parameter `RF_OFFSET_CM` (the mounting offset): answers to `PARAM_REQUEST_LIST`/`READ`/`SET` for its own compid, storage in a JSON file. Check that QGC shows it in the component's group and that changing it from QGC changes `DISTANCE_SENSOR` right away. Note: by the MAVLink definition, `MAV_COMP_ID_PERIPHERAL` (158) is for devices without a parameter service; once the component has parameters, give it another free compid (for example `MAV_COMP_ID_USER1`…, or `MAV_COMP_ID_ONBOARD_COMPUTER2` (192) on a companion).

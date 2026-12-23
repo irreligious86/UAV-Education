@@ -19,7 +19,7 @@ related:
 next:
   - mav-sdk
 source: i18n/en/content/companion/mav-component.md
-source_hash: 1dfeda6b152c
+source_hash: 0ce7a482feed
 ---
 
 ## summary
@@ -97,10 +97,12 @@ static void send_distance(uart_port_t uart, uint16_t dist_cm) {
 cd examples/mavlink
 python -m pytest -q tests/test_component.py
 ```
+**Що потрібно.** `examples/mavlink` — тека репозиторію курсу (`git clone https://github.com/irreligious86/UAV-Education.git`). Один раз постав pymavlink і pytest (`python3 -m pip install pymavlink pytest`, у віртуальному оточенні, якщо pip відповідає `externally-managed-environment`, як у `tools-overview`) і набирай `python3` там, де в блоці `python`. `2 passed` означає, що пройшли обидва тести файлу.
+
 Прочитай, що перевіряють тести: compid відправника, орієнтацію, діапазон значень.
 
 ### Крок 2. ArduPilot SITL приймає далекомір
-Запусти SITL (модуль ap-sitl), задай `RNGFND1_TYPE = 10`, `RNGFND1_ORIENT = 25`, `RNGFND1_MAX = 40` (на 4.6 і раніше — `RNGFND1_MAX_CM = 4000`), перезавантаж. Запусти `virtual_rangefinder.py --master udpin:0.0.0.0:14551` (скрипт слухає окремий вихід SITL/роутера `--out=udp:127.0.0.1:14551` і відповідає на адресу, з якої прийшов потік). Злети на 10 м: у Mission Planner `rangefinder1` показує ~10 м мінус «рельєф», у лозі — `RFND`. Зупини скрипт — за кілька сотень мілісекунд автопілот має перестати вважати далекомір здоровим.
+Запусти SITL (модуль ap-sitl), задай `RNGFND1_TYPE = 10`, `RNGFND1_ORIENT = 25`, `RNGFND1_MAX = 40` (на 4.6 і раніше — `RNGFND1_MAX_CM = 4000`), перезавантаж. Запусти `virtual_rangefinder.py --master udpin:0.0.0.0:14551` (скрипт слухає окремий вихід SITL/роутера `--out=udp:127.0.0.1:14551` і відповідає на адресу, з якої прийшов потік; із `sim_vehicle.py` додай `--out=udp:127.0.0.1:14551` до його командного рядка або набери `output add 127.0.0.1:14551` у консолі MAVProxy запущеного SITL). Злети на 10 м: у Mission Planner `rangefinder1` показує ~10 м мінус «рельєф», у лозі — `RFND`. Зупини скрипт — за кілька сотень мілісекунд автопілот має перестати вважати далекомір здоровим.
 
 ### Крок 3. Параметр компонента
 Додай компоненту параметр `RF_OFFSET_CM` (зміщення встановлення): відповіді на `PARAM_REQUEST_LIST`/`READ`/`SET` для свого compid, зберігання в JSON-файлі. Перевір, що QGC бачить його в групі компонента і що зміна з QGC одразу змінює `DISTANCE_SENSOR`. Врахуй: за визначенням MAVLink `MAV_COMP_ID_PERIPHERAL` (158) — для пристроїв без протоколу параметрів; коли в компонента з'явилися параметри, дай йому інший вільний compid (наприклад, `MAV_COMP_ID_USER1`… або `MAV_COMP_ID_ONBOARD_COMPUTER2` (192) на companion).
