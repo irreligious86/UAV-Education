@@ -32,8 +32,8 @@
     "62",
     "77"
    ],
-   "answer": 1,
-   "explain": "value = center + (rc − 1500)·scale/500 = 67 + (−249·20)/500 = 67 + (−4980/500). The division is integer division in C, truncating toward zero: −9.96 → −9, giving 58. Rounding down (like // in Python) would give 57."
+   "answer": 0,
+   "explain": "value = center + (rc − 1500)·scale/500 = 67 + (−249·20)/500. In the firmware `rcData` is a float, so the sum is fractional: 67 − 9.96 = 57.04, and storing it in an int drops the fraction toward zero: 57. Cutting the quotient first (−9.96 → −9, as integer arithmetic does) would give 58."
   },
   {
    "q": "The pilot adjusted P in the air, landed and disconnected the battery without doing anything else. What will happen at the next power-up?",
