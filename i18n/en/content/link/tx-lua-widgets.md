@@ -91,7 +91,14 @@ The EdgeTX menu cycle repeats every 50 ms (`tasks.cpp:51`, `MENU_TASK_PERIOD`), 
 {{diagram:edgetx-widget-lifecycle|Only refresh draws, and only while the zone is visible; background runs in its place, update comes when the options or the zone change, and an error in any function or the instruction limit disables the widget instance until it is created again.}}
 
 ### useLvgl: another way to draw
-The color radios' interface is built on the LVGL graphics library. Since EdgeTX 2.11.0 a widget can declare `useLvgl = true` and, instead of drawing pixels every frame, create objects once: `lvgl.label`, `lvgl.rectangle`, `lvgl.arc`, `lvgl.image`, buttons and input fields, or everything at once through `lvgl.build{…}`. What changes in the code (`lua_widget.cpp:259–264, 294–323`):
+The color radios' interface is built on the LVGL graphics library. Since EdgeTX 2.11.0 a widget can declare `useLvgl = true` and, instead of drawing pixels every frame, create objects once:
+- `lvgl.label`
+- `lvgl.rectangle`
+- `lvgl.arc`
+- `lvgl.image`
+- buttons and input fields
+- everything at once through `lvgl.build{…}`
+What changes in the code (`lua_widget.cpp:259–264, 294–323`):
 
 - `update` is called right after `create`, and that is where the interface is built;
 - `refresh` is called with an empty buffer: `lcd.*` in it silently draws nothing, and only the logic remains;
@@ -469,7 +476,10 @@ The radio: a color EdgeTX 2.11 or newer (TX16S, TX16S MK3, TX15, Jumper T15/T16/
 5. Walk away with the aircraft or cover the receiver antenna with your hand: the LQ color changes to yellow below 80 and red below 50. Unplug the aircraft battery: after 1 s the digits are gray and `NO LINK` counts seconds. Plug it back in: the digits get their color back, and `min` shows the worst LQ.
 6. Abort criteria: if the screen shows `ERROR in …` or the radio has become slow to respond to buttons, delete the `LinkBox` folder from the SD card and restore the backup. The widget does not affect the channels, but the check is repeated on the computer.
 
-Acceptance criteria on hardware: the six values match the telemetry screen; the transition "link up → down → up" behaves as in frames 2, 6 and 7 of the harness; a top-bar zone shows the compact two-line view.
+Acceptance criteria on hardware:
+- the six values match the telemetry screen
+- the transition "link up → down → up" behaves as in frames 2, 6 and 7 of the harness
+- a top-bar zone shows the compact two-line view
 
 Self-check: the lab is done when:
 - (1) `luac5.3 -p` on your `main.lua` prints `OK`;

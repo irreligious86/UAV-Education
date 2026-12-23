@@ -86,7 +86,18 @@ Example (the `examples/elrs-uid/uid_lab.py` lab, section 5). At 1 km RSSI = −8
 ### Telemetry: the 1:N ratio
 The telemetry ratio says which one packet in N goes to the return link. Telemetry interval = ratio × 1000 / packet rate (ms). For example, 500 Hz at 1:128 is one telemetry packet every 256 ms. There are two packet types: LINK (link statistics, at least every 512 ms, always present) and DATA (flight controller telemetry and MSP). If a lot of data has to go to the radio (GPS, the Lua configurator), the ratio is set more often (1:8, 1:4).
 
-The `Telem Ratio` options in the Lua script, in list order (`TXModuleParameters.cpp:59`): `Std`, `Off`, `1:128`, `1:64`, `1:32`, `1:16`, `1:8`, `1:4`, `1:2`, `Race`. In MAVLink mode only `1:2` stays in the list.
+The `Telem Ratio` options in the Lua script, in list order (`TXModuleParameters.cpp:59`):
+1. `Std`
+2. `Off`
+3. `1:128`
+4. `1:64`
+5. `1:32`
+6. `1:16`
+7. `1:8`
+8. `1:4`
+9. `1:2`
+10. `Race`
+In MAVLink mode only `1:2` stays in the list.
 
 - `Std` (the default) is not one number: the module substitutes the current mode's ratio (the `Telem Std` column in the table) and sends it to the receiver in the SYNC packet (`UpdateTlmRatioEffective`, `tx_main.cpp:336–380`). As a result `Std` keeps 2.6–8 telemetry packets per second in any mode: 25/50/100/200 Hz once every 320 ms, 150 Hz 213 ms, 250 and 500 Hz 256 ms, 333Hz Full 384 ms, F1000 128 ms (lab, section 6).
 - `Race` is `TLM_RATIO_DISARMED` in the code: `Std` while disarmed, `Off` while armed.
@@ -95,7 +106,12 @@ The `Telem Ratio` options in the Lua script, in list order (`TXModuleParameters.
 
 A telemetry slot takes the place of an RC packet: at that moment the flight controller sees a double interval. Betaflight discards such a sample when it estimates the packet rate (`bf-rates-rc`, the section on RC smoothing), so `rc_smoothing_info` shows the mode's rate, not "the rate minus telemetry". How many bytes per second an INAV flight controller itself offers, and how to size the bandwidth for it, is in `inav-telemetry-gcs`.
 
-What changed in 4.x (the 4.0.0 release notes): in normal (non-Full Res) modes telemetry bandwidth grew by about 30 %; in Gemini mode the data travels over both RF paths, and the bandwidth doubles; `TQly` is computed over the last 100 receptions (25 in 3.x); link statistics reach the radio even when the receiver is not connected. In 4.1 "Telemetry Lost" is declared not at once but after a pause that grows with the telemetry interval, so there are fewer false alarms.
+What changed in 4.x (the 4.0.0 release notes):
+- in normal (non-Full Res) modes telemetry bandwidth grew by about 30 %
+- in Gemini mode the data travels over both RF paths, and the bandwidth doubles
+- `TQly` is computed over the last 100 receptions (25 in 3.x)
+- link statistics reach the radio even when the receiver is not connected
+In 4.1 "Telemetry Lost" is declared not at once but after a pause that grows with the telemetry interval, so there are fewer false alarms.
 
 ### UID: how the phrase becomes the link address
 The binding phrase itself is never sent over the air. ExpressLRS Configurator takes the whole string `-DMY_BINDING_PHRASE="phrase"`, prefix and quotes included, computes its MD5 and keeps the first 6 bytes. That is the UID: when building from source, `src/python/build_flags.py:71–74` (the log shows `UID bytes: …`); when flashing a prebuilt unified build, `src/python/binary_configurator.py:35–44`. The Web UI computes the MD5 itself, in the browser, and sends a finished UID: it trims spaces at the ends of the phrase, and it accepts 4–6 comma-separated numbers as a ready UID without hashing, padding with zeros on the left (`html/src/pages/binding-panel.js:91–104`, `114`). `binary_configurator.py` understands such numbers only without spaces (`12,34,56,78`). Bind Phrase Manager passes the phrase to the firmware over MSP, and the firmware hashes it itself (`src/lib/CONFIG/config.cpp:14–41`, called from `RxTxEndpoint.cpp:80`); numbers are not recognized as a UID there. Case and inner spaces matter: `my-quad-2026` and `My-quad-2026` give different UIDs.
@@ -137,7 +153,13 @@ Methods (all available since 3.4.0 and kept in 4.x):
 | Button | hold the receiver button for 1.5 s (or short the boot pad to ground), then `[Bind]` in the Lua script | a receiver with a button or pad |
 | From Betaflight | `bind_rx` in the CLI or the Bind Receiver button on the Receiver tab, then `[Bind]` in the Lua script | Betaflight 4.5.0+; a receiver over CRSF or a built-in SPI one |
 
-Receiver LED: a slow 0.5 s blink means waiting for the transmitter; a double blink is binding mode; solid means connected; a triple blink means connected but Model Match did not match; very fast blinking is Wi-Fi mode. A binding stays until a new one is done; to leave bind mode without binding, reboot, and the old binding remains. The receiver option `Bind Storage` (`Persistent` by default, `Volatile` keeps the binding only until power is removed; 4.1 also lists `Returnable` and `Administered`) sets whether it is kept.
+Receiver LED:
+- a slow 0.5 s blink means waiting for the transmitter
+- a double blink is binding mode
+- solid means connected
+- a triple blink means connected but Model Match did not match
+- very fast blinking is Wi-Fi mode
+A binding stays until a new one is done; to leave bind mode without binding, reboot, and the old binding remains. The receiver option `Bind Storage` (`Persistent` by default, `Volatile` keeps the binding only until power is removed; 4.1 also lists `Returnable` and `Administered`) sets whether it is kept.
 
 A built-in SPI receiver (ELRS on the flight controller board, without a separate module) is bound from Betaflight: the phrase on the Receiver tab or `bind_rx`. Its "ELRS version" is set by the flight controller firmware, not by ELRS Configurator; see the section on the upgrade.
 
@@ -209,7 +231,11 @@ Switch mode sets how channels 5–12 are sent (the sticks are always 10 bits); y
 
 In every mode except `16ch Rate/2` the receiver duplicates the arm flag into channel 14 (AUX10), and channels 15 and 16 carry LQ and RSSI.
 
-What to choose (a course guideline): `Hybrid` for a quadcopter whose AUX channels have only two- and three-position switches (6 positions are enough); `Wide` when an AUX needs smooth travel (a knob, a gimbal servo, wing flaps) or transmitter power in the OSD; Full Res only if you need 10-bit AUX channels at the full rate. Check on the Receiver tab: every AUX moves through all its positions without gaps.
+What to choose (a course guideline):
+- `Hybrid` for a quadcopter whose AUX channels have only two- and three-position switches (6 positions are enough)
+- `Wide` when an AUX needs smooth travel (a knob, a gimbal servo, wing flaps) or transmitter power in the OSD
+- Full Res only if you need 10-bit AUX channels at the full rate
+Check on the Receiver tab: every AUX moves through all its positions without gaps.
 
 {{diagram:latency-chain|What the latency from the stick to the aircraft's response is made of; the biggest contributions come from the radio packet and the motor's inertia.}}
 
@@ -237,7 +263,12 @@ A telemetry ratio of 1:128 gives a telemetry interval of 128/250 s ≈ 0.5 s at 
 ### Gemini, GemX and LR1121
 Gemini sends the same packet simultaneously over two RF paths on two frequencies: 40 MHz apart on 2.4 GHz and about 10 MHz apart on 900 MHz. You need a module with two radio chips and a true-diversity receiver (two receive paths). Gemini does not add range, since the mode's sensitivity is the same; it holds LQ in interference right up to the edge. With the D modes the redundancy adds up: D500 + Gemini is four copies of the packet on four frequencies.
 
-The module's Antenna Mode: `Gemini`, `Ant 1`, `Ant 2`, `Switch` (alternating). In 4.x the module negotiates with the receiver by itself: if the receiver has a single chip, Gemini drops to `Switch`, and the receiver no longer has an `Rx Mode` field in the Lua script (in 3.x the modes were set by hand on both sides, and Gemini with a single-antenna receiver only added noise to the air from the second path).
+The module's Antenna Mode:
+- `Gemini`
+- `Ant 1`
+- `Ant 2`
+- `Switch` (alternating)
+In 4.x the module negotiates with the receiver by itself: if the receiver has a single chip, Gemini drops to `Switch`, and the receiver no longer has an `Rx Mode` field in the Lua script (in 3.x the modes were set by hand on both sides, and Gemini with a single-antenna receiver only added noise to the air from the second path).
 
 The LR1121 is a radio chip that works on both 900 MHz and 2.4 GHz. A receiver or module built on it switches between bands from the Lua script (`RF Band`) and gets the K modes and the fast 900 modes, up to 20 modes in all. Two LR1121 chips give Gemini Xrossband (GemX, `X-Band`): the X150Hz and X100Hz Full modes send one packet on 900 MHz (antenna 1) and on 2.4 GHz (antenna 2) at once; Antenna Mode is then locked to `Gemini`. Only a GemX receiver links in the GemX modes; a single-chip LR1121 and ordinary SX1280/SX127x do not hear them.
 
@@ -328,7 +359,11 @@ What the upgrade does not touch: the wire and protocol to the flight controller 
 | Changing the phrase from the radio | no (only the Web UI or reflashing) | Bind Phrase Manager in Lua | 4.1.0 |
 | "Telemetry Lost" | right after a few misses | after a pause that depends on the telemetry interval | 4.1.0 |
 
-A known conflict: built-in SPI receivers. On all-in-one whoop boards the ELRS radio chip sits directly on the flight controller's SPI bus, and the ELRS protocol is run by Betaflight (`src/main/rx/expresslrs*.c`), not by the ExpressLRS firmware. In Betaflight 2025.12 (checked against 2025.12.5) that code has `ELRS_OTA_VERSION_ID 3` with no alternatives: such a board is an ELRS 3 receiver, and it will not link with a module on 4.x however you bind it. Betaflight 2026.6 (checked against 2026.6.2) added the `USE_ELRSV4` build variant (typed as `ELRSV4` into the Custom Defines field of Cloud Build, shown only in expert mode; it is not in the option list) with `ELRS_OTA_VERSION_ID 4`; without that option it is still version 3. Options for a board with an SPI receiver on the course's firmware (2025.12): keep a 3.x module for it; fit a separate serial ELRS receiver on a free UART and switch to `serialrx_provider = CRSF`; move this particular board to 2026.6 with the `ELRSV4` build. ExpressLRS Configurator does not flash SPI receivers.
+A known conflict: built-in SPI receivers. On all-in-one whoop boards the ELRS radio chip sits directly on the flight controller's SPI bus, and the ELRS protocol is run by Betaflight (`src/main/rx/expresslrs*.c`), not by the ExpressLRS firmware. In Betaflight 2025.12 (checked against 2025.12.5) that code has `ELRS_OTA_VERSION_ID 3` with no alternatives: such a board is an ELRS 3 receiver, and it will not link with a module on 4.x however you bind it. Betaflight 2026.6 (checked against 2026.6.2) added the `USE_ELRSV4` build variant (typed as `ELRSV4` into the Custom Defines field of Cloud Build, shown only in expert mode; it is not in the option list) with `ELRS_OTA_VERSION_ID 4`; without that option it is still version 3. Options for a board with an SPI receiver on the course's firmware (2025.12):
+- keep a 3.x module for it
+- fit a separate serial ELRS receiver on a free UART and switch to `serialrx_provider = CRSF`
+- move this particular board to 2026.6 with the `ELRSV4` build
+ExpressLRS Configurator does not flash SPI receivers.
 
 ### Worked example: setup for a 7" long-range quad
 900 MHz 100Hz Full (−112) or 2.4 GHz 150Hz (−112), chosen by the interference situation and the antennas (900 means bigger antennas and better diffraction); if you need range rather than 10-bit channels, plain 100Hz (−117) is better on 900; power from the budget for 10 km with a 12 dB margin (the "Radio link budget and range" module); telemetry 1:32 (which is exactly `Std` for both modes); Dynamic Power ON; Wide switch mode; arm on AUX1 (`Arm using: CH5`) or a separate switch; warnings in EdgeTX: RSSI dBm (the `1RSS`/`2RSS` sensor) ≤ −100 "caution", ≤ −105 "turn back"; LQ (`RQly`) < 70% warning; in the OSD `osd_rssi_dbm_pos`, `osd_link_quality_pos`; on link loss a CRSF receiver simply stops sending channels, and the action is set in the FC: GPS Rescue/RTH.
@@ -375,7 +410,10 @@ Where the radio link sits in the "stick → motor" chain and how much it really 
 ### Step 4. Exercise without hardware: mode, telemetry, margin and versions
 No radio or receiver needed, only the mode table and the section on moving 3.x → 4.x from the theory.
 
-**1. Three aircraft.** For each, take the packet interval, the sensitivity threshold and the `Std` telemetry ratio from the mode table, then compute the telemetry interval (ratio × 1000 / packet rate) and the range for the RSSI warning in the OSD (5–10 dB above the threshold): (a) a 5" freestyle quad, 2.4 GHz 250Hz; (b) a 7" for long-range flights, 2.4 GHz 150Hz; (c) a wing, 900 MHz 50Hz.
+**1. Three aircraft.** For each, take the packet interval, the sensitivity threshold and the `Std` telemetry ratio from the mode table, then compute the telemetry interval (ratio × 1000 / packet rate) and the range for the RSSI warning in the OSD (5–10 dB above the threshold):
+- (a) a 5" freestyle quad, 2.4 GHz 250Hz
+- (b) a 7" for long-range flights, 2.4 GHz 150Hz
+- (c) a wing, 900 MHz 50Hz.
 
 **2. Margin from the log.** At the farthest point of the route the log shows RSSI = −96 dBm. Compute the margin to the threshold for the 2.4 GHz 250Hz, 150Hz, 500Hz and 50Hz modes. Then estimate by what factor the range changes going from 250Hz → 50Hz on 2.4 GHz, 250Hz → 500Hz on 2.4 GHz and 100Hz → 25Hz on 900 MHz: range changes as 10 to the power (Δ dB / 20), the same rule as "−3 dB = ×0.71" in the theory.
 
@@ -394,7 +432,10 @@ No radio or receiver needed, only the mode table and the section on moving 3.x �
 
 **4. Telemetry and power.** A 7" long-range quad needs Dynamic Power. Which of the `Telem Ratio` options, `Std`, `Race`, `Off`, `1:32`, keep it working while armed, and what does MAVLink mode force?
 
-**5. UID and Model Match.** Run `python3 examples/elrs-uid/uid_lab.py` (Python 3, standard library only). (a) Write down the UID for `my-quad-2026` and `My-quad-2026` and how many positions of the 2.4 GHz hopping sequence they share. (b) UID5 = 38, Model Match on, the model's `Receiver` in EdgeTX = 5. Which UID5 byte goes into SYNC? The receiver stores ID 5: will channels flow? The receiver stores 0xFF: will they? (c) The radio is flashed with the `FCC915` domain, the receiver with `EU868`, one phrase. Will there be a link, and why?
+**5. UID and Model Match.** Run `python3 examples/elrs-uid/uid_lab.py` (Python 3, standard library only).
+- (a) Write down the UID for `my-quad-2026` and `My-quad-2026` and how many positions of the 2.4 GHz hopping sequence they share.
+- (b) UID5 = 38, Model Match on, the model's `Receiver` in EdgeTX = 5. Which UID5 byte goes into SYNC? The receiver stores ID 5: will channels flow? The receiver stores 0xFF: will they?
+- (c) The radio is flashed with the `FCC915` domain, the receiver with `EU868`, one phrase. Will there be a link, and why?
 
 **6. Range from margin.** At 0.8 km the log shows RSSI = −86 dBm, 2.4 GHz 150Hz mode. Out to what distance does a 12 dB margin hold in free space? How much is that with a 6 dB reality correction? What range does switching to 250Hz give under the same conditions?
 

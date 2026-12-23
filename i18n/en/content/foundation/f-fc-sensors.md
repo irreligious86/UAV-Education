@@ -59,7 +59,12 @@ Typical labels: `VBAT` (battery voltage), `5V`/`9V`/`10V` (BEC outputs), `GND`, 
 Mounting standards are 30.5×30.5 and 20×20 mm (whoops and some 3" use 25.5×25.5). The frame sets the size: you fit the one the frame is drilled for; an AIO or a stack is chosen by ESC current, mounting and number of UARTs (`f-components-choice`, Step 5a). The board sits on rubber dampers: the gyro should hear the frame's movement, not its vibration. The arrow on the board shows “forward”; if the board is rotated, the rotation is set in the firmware (board alignment / AHRS_ORIENTATION).
 
 ### A closer look at the gyro: chips and rates
-The gyro is a MEMS chip on SPI. Common ones: MPU6000 (old, 8 kHz output, low noise, discontinued), ICM20602/20689 (noisier, more sensitive to power), ICM42688-P (the modern standard: up to 32 kHz, low noise, and a configurable hardware anti-aliasing filter, which suppresses frequencies above half the output rate before digitization, otherwise they “fold” into false low frequencies), BMI270 (an alternative; up to 6.4 kHz per the datasheet, but Betaflight reads it at 3.2 kHz by default, and the PID loop on it is no faster than 3.2 kHz; with `gyro_hardware_lpf = EXPERIMENTAL` it is 6.4 kHz, but without the hardware LPF, the low-pass filter inside the chip; `drivers/accgyro/gyro_sync.c`). The firmware reads the chip over SPI at 8–24 MHz with DMA (direct memory access: data goes into memory without the processor's involvement; the “Embedded” module) and runs the PID loop synchronously with the gyro output (always in 4.x; the PID loop divider is `pid_process_denom`): at 8 kHz that is every 125 µs. The chain: chip → hardware LPF (`gyro_hardware_lpf`) → software filters (the “Filters” module) → PID.
+The gyro is a MEMS chip on SPI. Common ones:
+- MPU6000 (old, 8 kHz output, low noise, discontinued)
+- ICM20602/20689 (noisier, more sensitive to power)
+- ICM42688-P (the modern standard: up to 32 kHz, low noise, and a configurable hardware anti-aliasing filter, which suppresses frequencies above half the output rate before digitization, otherwise they “fold” into false low frequencies)
+- BMI270 (an alternative; up to 6.4 kHz per the datasheet, but Betaflight reads it at 3.2 kHz by default, and the PID loop on it is no faster than 3.2 kHz; with `gyro_hardware_lpf = EXPERIMENTAL` it is 6.4 kHz, but without the hardware LPF, the low-pass filter inside the chip; `drivers/accgyro/gyro_sync.c`)
+The firmware reads the chip over SPI at 8–24 MHz with DMA (direct memory access: data goes into memory without the processor's involvement; the “Embedded” module) and runs the PID loop synchronously with the gyro output (always in 4.x; the PID loop divider is `pid_process_denom`): at 8 kHz that is every 125 µs. The chain: chip → hardware LPF (`gyro_hardware_lpf`) → software filters (the “Filters” module) → PID.
 
 **What PID loop rate to set and what it means when buying** (Betaflight 2025.12.5, `config/config.c`). PID loop = gyro rate / `pid_process_denom`. With the RPM filter (it needs bidirectional DShot) the rule is: on F405, F411 and G47x the firmware itself sets DSHOT300 and a 4 kHz PID loop with an 8 kHz gyro (an F405 with `cpu_overclock` from 216 MHz is the exception); on F7, H7 and AT32F435, DSHOT600 and an 8 kHz PID loop are available; with a BMI270 it is 3.2 kHz on any MCU (by default). 4 kHz with the RPM filter is a normal setup for 5" and larger, not a “cut-down” one (`bf-filters`, “What the firmware changes by itself”; the MCU table is in `f-micro-whoop`). To check, run `status` in the CLI: `cycle time` (µs) and `GYRO rate`, which is the gyro loop; the PID loop = `GYRO rate` / `get pid_process_denom`; the `CPU` load is there too; the `LOAD` arming flag is a sign that the loop is too fast for the board. What to choose in DShot for this loop is in `f-motors-esc`.
 
@@ -81,7 +86,24 @@ The number of UARTs (receiver + GPS + VTX + companion = 4 minimum), a baro (need
 {{diagram:fc-board-choice-tree|Board selection starts from the firmware: navigation needs a baro, a compass and at least 4 UARTs, while VTOL and large aircraft need an H7 with CAN and 8+ outputs.}}
 
 ### Worked example: reading a pinout
-A typical H743 board (30.5 mm): `UART1` is RX with an inverter (labeled SBUS), `UART2` GPS (with `SDA/SCL` next to it for the compass), `UART4` VTX/DisplayPort (with a `9V` pad next to it), `UART6`/`UART7` companion/telemetry, `M1–M8` DShot, `CURR` the current sensor from the ESC, `LED` an addressable strip, `BZ-` the buzzer, `VBAT` voltage measurement, `5V` the receiver/GPS, `4V5` powered from USB (for setup without a battery). Reading rule: first power (what comes from where, what current), then the UARTs by function, then I2C, then the “special” pads. Put the “pad → function → device → current” table into the build's spec sheet.
+A typical H743 board (30.5 mm):
+- `UART1` is RX with an inverter (labeled SBUS)
+- `UART2` GPS (with `SDA/SCL` next to it for the compass)
+- `UART4` VTX/DisplayPort (with a `9V` pad next to it)
+- `UART6`/`UART7` companion/telemetry
+- `M1–M8` DShot
+- `CURR` the current sensor from the ESC
+- `LED` an addressable strip
+- `BZ-` the buzzer
+- `VBAT` voltage measurement
+- `5V` the receiver/GPS
+- `4V5` powered from USB (for setup without a battery)
+Reading rule:
+1. first power (what comes from where, what current)
+2. then the UARTs by function
+3. then I2C
+4. then the “special” pads
+Put the “pad → function → device → current” table into the build's spec sheet.
 
 ### Place in the system
 

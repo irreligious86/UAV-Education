@@ -259,7 +259,11 @@ forward AUX pot at 1300 us as tilt offset, pitch +10 deg, rate 56: 1412 us; CAMS
 With rate 100 at a 20° tilt, the servo goes to 36°, and the camera “dips” the other way. Rate 56 holds the horizon with an error of ≤ 0.3°. A forward channel (`servo 0 1000 2000 1500 56 4`) lets the pilot set the tilt angle with a pot, and stabilization is added on top.
 
 ### Step 5. `smix` on an airplane mixer
-The elevons of a flying wing from RC sources: `smix 0 3 4 100 0 0 100 0`, `smix 1 3 5 100 0 0 100 0`, `smix 2 4 4 -100 0 0 100 0`, `smix 3 4 5 100 0 0 100 0`.
+The elevons of a flying wing from RC sources:
+- `smix 0 3 4 100 0 0 100 0`
+- `smix 1 3 5 100 0 0 100 0`
+- `smix 2 4 4 -100 0 0 100 0`
+- `smix 3 4 5 100 0 0 100 0`
 
 ```text
 == 5. smix on an airplane mixer ==

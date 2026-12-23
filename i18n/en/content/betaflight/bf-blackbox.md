@@ -125,7 +125,11 @@ Field groups and `blackbox_disable_*` (`cli/settings.c`; in 2025.12 two more wer
 | `blackbox_disable_rpm` | `eRPM[0..3]` | 4 (only with DShot telemetry) | after the RPM filter has been verified |
 | `blackbox_disable_gps` | the separate GPS frames (G/H) | — | no GPS analysis |
 
-Storage maintenance from the CLI: `flash_info` shows the size and usage of the onboard flash; `flash_erase` erases it (it prints dots until done; this is the same as the Erase flash button in the Blackbox tab or the BLACKBOX ERASE mode, id 31); `sd_info` shows the SD card state (`Not configured`, `None inserted`, `Startup failed`, or the card's manufacturer, capacity and manufacture date); `msc` reboots the FC into USB mass storage mode, where logs are copied as files from both flash and SD (if the storage is not ready, it prints `Storage not present or failed to initialize!`).
+Storage maintenance from the CLI:
+- `flash_info` shows the size and usage of the onboard flash
+- `flash_erase` erases it (it prints dots until done; this is the same as the Erase flash button in the Blackbox tab or the BLACKBOX ERASE mode, id 31)
+- `sd_info` shows the SD card state (`Not configured`, `None inserted`, `Startup failed`, or the card's manufacturer, capacity and manufacture date)
+- `msc` reboots the FC into USB mass storage mode, where logs are copied as files from both flash and SD (if the storage is not ready, it prints `Storage not present or failed to initialize!`)
 
 Events in the log (E frames) include in-flight adjustments: a value change made through Adjustments is logged as an `INFLIGHT_ADJUSTMENT` event (the function number and the new value; in step and absolute mode this happens for all functions, and among the select functions only for the rate profile and HORIZON_STRENGTH, `fc/rc_adjustments.c`), so Blackbox Explorer shows the moment in the flight when D became 42. Slots and functions are covered in bf-adjustments.
 
@@ -153,7 +157,15 @@ A log is not only for tuning. After “it fell on its own”, “it shut off in 
 
 Explorer 10.0.0 only knows the names up to 8, so it shows 9 and 10 as numbers: `Disarm: 9` means LANDING.
 
-**The failsafe phase** is written in S frames as the `failsafePhase` field, next to `rxSignalReceived` (are packets arriving) and `rxFlightChannelsValid` (are the channels usable). Values in 2025.12: 0 IDLE, 1 RX_LOSS_DETECTED, 2 LANDING, 3 LANDED, 4 RX_LOSS_MONITORING, 5 RX_LOSS_RECOVERED, 6 GPS_RESCUE. Explorer names only 0–3 and shows the rest as numbers.
+**The failsafe phase** is written in S frames as the `failsafePhase` field, next to `rxSignalReceived` (are packets arriving) and `rxFlightChannelsValid` (are the channels usable). Values in 2025.12:
+- 0 IDLE
+- 1 RX_LOSS_DETECTED
+- 2 LANDING
+- 3 LANDED
+- 4 RX_LOSS_MONITORING
+- 5 RX_LOSS_RECOVERED
+- 6 GPS_RESCUE
+Explorer names only 0–3 and shows the rest as numbers.
 
 **How long failsafe takes.** When packets stop, the controller holds the last channel values for 300 ms, then substitutes the rxfail values (stage 1). When there has been no valid data for longer than `failsafe_delay` (default 15, that is 1.5 s), stage 2 starts according to `failsafe_procedure`; the default is DROP, which is a disarm with code 1. The exception: if the throttle was at minimum for longer than `failsafe_throttle_low_delay` (default 100, that is 10 s), the controller disarms at once, with no stage 1 (except with the GPS Rescue procedure). Leaving failsafe needs `failsafe_recovery_delay` of valid data (default 5, that is 0.5 s). So in a log “the link dropped for 1 s and came back” looks like `rxSignalReceived = 0` with no change of `failsafePhase` to 2–3, and “it fell 1.5 s after the link was lost” looks like a Disarm with code 1.
 

@@ -141,7 +141,10 @@ Change the gyro filter (`INS_GYRO_FILTER` halved: from the 20 Hz default to 10 H
 
 Self-check: the lab is done when the step 1 code on synthetic data prints `K = 1.00, T = 20 ms, τ = 9.0 ms` (the plant has T = 20 ms and τ = 10 ms; half a sampling step is "lost"), you have recorded how the T and τ errors change with noise 0.2 and a 5 s duration, the phase margin is computed for several Kp and with the 80 and 40 Hz filters, with the 80 Hz filter costing about 14° and the 40 Hz one about 27° at a 20 Hz crossover (arctan(f/f_c)), K, T and τ are obtained from the SITL log, and after lowering `INS_GYRO_FILTER` from 20 to 10 Hz the phase at the frequency-response point nearest 20 Hz dropped by 40–55° (the step 2 calculation gives 47° exactly at 20 Hz; points at 18–22 Hz give 42–50°). If the shift is about 18°, you used the first-order formula arctan(f/f_c), but the gyro filter is second-order; if there is no shift, the parameter did not take effect or you are comparing different frequencies.
 
-**Reference answer for self-check.** Correct result: a larger Kp means a higher crossover frequency and less phase margin; a lower filter cutoff leaves even less margin. Typical wrong results: (1) the model from SITL describes the closed loop, not the plant: the input was `SIDD.Targ` (the chirp alone), which gives a "setpoint → output" estimate; use `RATE.ROut`; (2) the frequency-response points "jump around" at the edges: outside the chirp range (1–30 Hz) the input has little energy, and the estimate is meaningless there; (3) SYSID cannot be entered: `SID_AXIS = 0`, or you did not switch from STABILIZE.
+**Reference answer for self-check.** Correct result: a larger Kp means a higher crossover frequency and less phase margin; a lower filter cutoff leaves even less margin. Typical wrong results:
+1. the model from SITL describes the closed loop, not the plant: the input was `SIDD.Targ` (the chirp alone), which gives a "setpoint → output" estimate; use `RATE.ROut`
+2. the frequency-response points "jump around" at the edges: outside the chirp range (1–30 Hz) the input has little energy, and the estimate is meaningless there
+3. SYSID cannot be entered: `SID_AXIS = 0`, or you did not switch from STABILIZE.
 
 ## diagnostics
 - **Symptom:** the frequency-response points "jump around"

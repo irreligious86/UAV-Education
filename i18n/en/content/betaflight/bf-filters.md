@@ -92,7 +92,11 @@ There is also the hardware filter in the gyro chip (`gyro_hardware_lpf = NORMAL`
 
 ### Criteria for “filtered enough”
 
-From the spectrum after the filters (the `gyroUnfilt` and `gyroADC` fields in the log give before/after; in 4.5 `debug_mode = GYRO_SCALED` served the same purpose, and the mode was removed in 2025.12): motor peaks ≤ 5–10 dB above the floor; no peaks above 10 dB in the 100–300 Hz band (resonances); the D term (`debug_mode = D_LPF` or `axisD` in the log) without high-amplitude “grass”. From the aircraft: the motors are warm after a flight, not hot (< 50–60 °C is tolerable to the hand); no buzzing in hover. From the response: bounce-back < 10–15%, no “mushiness”. All three criteria must be met together; otherwise the compromise has not been found.
+From the spectrum after the filters (the `gyroUnfilt` and `gyroADC` fields in the log give before/after; in 4.5 `debug_mode = GYRO_SCALED` served the same purpose, and the mode was removed in 2025.12):
+- motor peaks ≤ 5–10 dB above the floor
+- no peaks above 10 dB in the 100–300 Hz band (resonances)
+- the D term (`debug_mode = D_LPF` or `axisD` in the log) without high-amplitude “grass”
+From the aircraft: the motors are warm after a flight, not hot (< 50–60 °C is tolerable to the hand); no buzzing in hover. From the response: bounce-back < 10–15%, no “mushiness”. All three criteria must be met together; otherwise the compromise has not been found.
 
 ### What filters do not fix
 

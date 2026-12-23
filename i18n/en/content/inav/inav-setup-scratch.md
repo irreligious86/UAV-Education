@@ -103,6 +103,8 @@ mkdir build_SITL && cd build_SITL && cmake -GNinja -DSITL=ON .. && ninja
 ./inav_8.0.1_SITL          # in a separate folder: eeprom.bin will appear there
 ```
 
+**Where to run it.** In a Linux terminal (Ubuntu or WSL on Windows). The build needs `git`, `cmake`, `ninja`, `ruby` and gcc (13 or newer is recommended); on Ubuntu that is `sudo apt install git cmake ninja-build ruby gcc g++`. The first line downloads only the 8.0.1 sources, the second builds the simulator into `inav/build_SITL`. Start the result from a separate empty folder, for example `mkdir ~/sitl && cd ~/sitl && ~/inav/build_SITL/inav_8.0.1_SITL`: SITL keeps its settings in `eeprom.bin` in the folder it was started from, so this is where your config will live. Leave the terminal open, because closing it stops the simulator. Then in Configurator pick SITL in the port list and press Connect. The output below is what a first start prints: `Unable to load eeprom.bin` only means that there are no settings yet. Your next step is the CLI tab, `diff all`, and Save to File.
+
 ```text
 INAV 8.0.1 SITL (ae47bcba)
 [SIM] No interface specified. Configurator only.
@@ -123,6 +125,8 @@ mmix 2  1.000  1.000  1.000  1.000      # 3: rear left, CCW
 mmix 3  1.000  1.000 -1.000 -1.000      # 4: front left, CW
 ```
 
+**Where you see this.** You do not type these lines. Press Load and apply for Quad X on the Mixer tab, then open the CLI tab, type `mmix` and press Enter: the CLI prints the current mixer, and it must match these four lines. Each line is one motor: its number, then how much it reacts to throttle, roll, pitch and yaw. Next, compare the numbers with the motor diagram on the Mixer tab; on the bench, with the props off, the motor test must spin the motor that sits in the same place.
+
 The columns: throttle, roll, pitch, yaw. The sign of yaw shows the direction of rotation: on a “yaw clockwise” command, motor 1 has to slow down (−1), so it spins clockwise (CW). This is the “props in” layout; for “props out” set `motor_direction_inverted = ON`.
 
 The ports are set with the command `serial <n> <functions> <msp> <gps> <telem> <periph>`, and the functions are a bitmask: MSP = 1, GPS = 2, RX_SERIAL = 64, BLACKBOX = 128, MSP_OSD (DisplayPort) = 33554432. In SITL I enabled MSP on UART3 (`serial 2 1 115200 115200 0 115200`), and after a reboot the port `Bind TCP 0.0.0.0:5762 to UART3` appeared. On a real board it is usually this: `serial 1 64 …` for the receiver on UART2 and `serial 2 2 …` for GPS on UART3. The other bits, the rules for combining two functions on one UART and the ports for telemetry and a ground station are in `inav-telemetry-gcs`.
@@ -141,6 +145,8 @@ MSP_RC ch1-8: (1500, 1500, 1500, 1000, 1000, 1000, 1500, 1500)
 ### 3. RC stopped 2 s ago
 Arming disabled flags: CAL NAV ACC RX CLI
 ```
+
+**How to read this output.** It was printed by a short Python script that is not shown in the lesson; what you need here is reading it. The script printed `status` three times. `### 1` is before any RC frames, `### 2` is while it sends them, `### 3` is two seconds after it stopped. Compare the flag lists: `RX` is present in 1, gone in 2 and back in 3, while `CAL NAV ACC CLI` stay, because SITL has no real sensors and the CLI is open. The `MSP_RC` line shows the eight channels after `map`, and the fourth value is the throttle.
 
 The `RX` flag disappears while frames are arriving and comes back about 0.9 s after they stop (MSP receiver: 200 ms signal timeout + 200 ms + `failsafe_delay` × 100 ms); this is the same logic that triggers failsafe. With `map AETR` the throttle (the fourth value) is 1000, as intended. If you make a mistake and set `map TAER`, you get:
 
@@ -171,6 +177,8 @@ old_off, i_inav, i_meter = 0, 0.69, 0.45
 new_off = round(old_off + (i_inav - i_meter) * new_cs)     # offset/scale = amps
 ```
 
+**How to run it.** Save the block as `vbat_cal.py` in any folder and run `python3 vbat_cal.py`; it needs nothing beyond Python. As written it only computes, so add `print(new_vs, new_cs, new_off)` as the last line, and it prints `1132 435 104`. The output below is the same three numbers with checks: 16.414 V is 15.95 × 1132 / 1100, the 1.5 mV per cell is (16.42 − 16.414) / 4, and +8.7 % is 1120 / 1030 − 1. Then replace the six readings with your own multimeter, charger and bench-supply numbers. Next, the three results go into the `set vbat_scale`, `set current_meter_scale` and `set current_meter_offset` lines of the next block.
+
 ```text
 vbat_scale 1100 -> 1132; after: 16.414 V, error 1.5 mV/cell
 current_meter_scale 400 -> 435 (mAh error before +8.7 %)
@@ -197,6 +205,8 @@ set current_meter_offset = 104
 set nav_mc_hover_thr = 1380
 ```
 
+**Where to type this.** In the CLI tab of Configurator, with the props off: paste the whole block and press Enter, then type `save`, and the board reboots. The CLI drops everything after `#`, so the comments can stay. On a real aircraft put your own `vbat_scale`, `current_meter_*` and `nav_mc_hover_thr` values instead of the example ones. Then open the Modes tab and move the switches: ARM must light up only with AUX1 high, and NAV RTH only with AUX2 high. If a mode lights up in the wrong switch position, fix the `aux` line before any test with a battery.
+
 The second number in `aux` is the permanent id of the mode, not its ordinal number: ARM = 0, ANGLE = 1, NAV ALTHOLD = 3, NAV RTH = 10, NAV POSHOLD = 11, FAILSAFE = 27 (the table in `fc_msp_box.c`). Without a simulator, SITL does not arm: the flags `CAL NAV ACC` stay in `status`, that is, the sensors are calibrating, there is no GPS fix and the accelerometer is not calibrated. So the full test “radio off → RTH → landing” passes in SITL only with RealFlight. In that case fly 100 m away before RTH, stop the RC transmission and measure the distance of the landing point from home on the Configurator map. Without RealFlight, you check the chain in SITL up to the trigger: losing RC gives the `RX` flag (step 4–5), and the RTH procedure is in the config.
 
 ### Step 17. diff all and a restore check
@@ -216,6 +226,8 @@ set current_meter_offset = 104
 set gps_provider = FAKE
 set nav_rth_altitude = 3000
 ```
+
+**How to get it.** In the CLI tab type `diff all` and press Enter, then press Save to File and name the file with the date and the version. The block above is only a fragment; your file will be longer and will also hold the `mmix`, `serial` and `aux` lines. Every `set` line is a setting that differs from the default, so a short diff means a config close to the defaults. To restore, paste the whole file into the CLI, as described next.
 
 The backup check: I deleted `eeprom.bin`, pasted all 56 command lines of the diff into the CLI (from `batch start` to `save`) and took a `diff all` again. All the `set`, `aux`, `mmix` and `serial` lines matched. A backup that has never been restored is not a backup yet. Important: **do not move a SITL diff to a real board as a whole**. The lines `*_hardware = FAKE`, `receiver_type = MSP`, `gps_provider = FAKE` and the `serial` lines for TCP are needed only in SITL. A real aircraft gets its own diff.
 

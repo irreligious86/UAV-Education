@@ -61,7 +61,11 @@ From the manufacturer's thrust table for the chosen prop and voltage: the hover 
 ESC continuous current ≥ 1.3 × the maximum motor current from the table (course guideline: the thrust table is measured on a test stand with a fresh battery and a short run, while an ESC in the frame heats up and runs on a sagging battery; a smaller margin, like 45 A at a 38 A peak in the `f-motors-esc` example, only works because the peak lasts seconds, and counts as “cutting it close”); voltage with margin (6S → an ESC rated for 6S, not “up to 6S” at the limit). A 4-in-1 is compact, but one crash = replacing everything; individual ESCs are repairable, but you need to route the power. What to take (course guideline): a 4-in-1 up to and including 7" (AIO or stack, Step 5a); individual ESCs on the arms for 10" and larger and for an X8, where the prop airflow cools them and replacing one channel is cheaper than a board. The firmware determines telemetry and the RPM filter: AM32 or Bluejay, and BLHeli_32/BLHeli_S on older ESCs.
 
 ### Step 4: battery
-Capacity from current: I_avg (from the table for cruise/hover × number of motors + electronics) × t / 0.8. Chemistry: LiPo for current, Li-Ion for energy per kilogram (but low current capability: the rated continuous current of a 21700 is 3–11C per cell, and for heat the average current is kept no higher than 1.5C, `el-battery-packs`). LiPo for current (the rule is in `f-power`, “Capacity and C rating”): capacity goes by the average current, as above; the label's C × Q ≥ peak current is only a filter; the cell resistance decides: R_cell ≤ 0.5 V / I_peak. Check: does the battery mass fit the mass budget? Otherwise iterate: heavier battery → more current → even more battery. This loop does not always converge; if it doesn't, change the class.
+Capacity from current: I_avg (from the table for cruise/hover × number of motors + electronics) × t / 0.8. Chemistry: LiPo for current, Li-Ion for energy per kilogram (but low current capability: the rated continuous current of a 21700 is 3–11C per cell, and for heat the average current is kept no higher than 1.5C, `el-battery-packs`). LiPo for current (the rule is in `f-power`, “Capacity and C rating”):
+- capacity goes by the average current, as above
+- the label's C × Q ≥ peak current is only a filter
+- the cell resistance decides: R_cell ≤ 0.5 V / I_peak
+Check: does the battery mass fit the mass budget? Otherwise iterate: heavier battery → more current → even more battery. This loop does not always converge; if it doesn't, change the class.
 
 ### Step 5: FC, receiver, video, GPS
 FC: an F4 is enough for Betaflight without extras. INAV 9.1.0 works in full on an F405 (1 MB of flash; it is the most common MCU among INAV targets, with 117 build targets in 88 board directories); on boards with ≤ 512 KB of flash (F411, F722) some features are disabled at build time, including geozones, and on F411 also the second mixer profile (`target/common.h`). For ArduPilot 4.7.3, an H7 is the choice: for 65 of 82 flight controllers on F4 (AP_Periph boards not counted) the build is trimmed by `minimize_*.inc` files (no built-in FFT, some GPS and telemetry drivers missing), for H7 it is 2 of 118 (`hwdef`). With GPS, compass and logs, the number of UARTs ≥ consumers + 1; a black box (flash/SD) for log-based tuning. Receiver: ELRS, with the band set by the mission (`link-elrs`, “Choosing a mode for the job”): 2.4 GHz for freestyle, racing and line of sight; 900 MHz for a wing, forest and long routes (the longer wavelength diffracts around obstacles and penetrates foliage better; the price is a longer antenna and the regulatory domain for your country, `link-elrs`, “Regulatory domains”); 2.4 GHz 150 Hz or 900 MHz 100 Hz for a long-range 7–10". Video goes by the mission too (`link-digital-video`, “How to choose”): analog or HDZero for racing and flying in a crowd (constant low latency, many channels), DJI or Walksnail for freestyle and filming (image and recording), digital plus a separate RC link and OSD for long range on autopilot. GPS: with a compass on a mast for INAV/ArduPilot.
@@ -117,13 +121,29 @@ The calculator below computes T/W, hover current and flight time from your numbe
 A mission-in-numbers table for your own aircraft idea (as in the theory), 8–12 rows.
 
 ### Step 2. Specification
-A component table: model, mass, price, a link to the data source (thrust table, datasheet). Totals for mass and price.
+A component table:
+- model
+- mass
+- price
+- a link to the data source (thrust table, datasheet)
+Totals for mass and price.
 
 ### Step 3. Calculation
-With the calculator: T/W, hover throttle, current, flight time. Compare with the requirements, write down which ones are met.
+With the calculator:
+- T/W
+- hover throttle
+- current
+- flight time
+Compare with the requirements, write down which ones are met.
 
 ### Step 4. Alternatives
-Two options (for example, 7" Li-Ion vs 7" LiPo; or a 10" quad vs a 7" with less cargo) in one table by criteria: time, price, mass, repairability, risk. Justify the choice.
+Two options (for example, 7" Li-Ion vs 7" LiPo; or a 10" quad vs a 7" with less cargo) in one table by criteria:
+- time
+- price
+- mass
+- repairability
+- risk
+Justify the choice.
 
 ### Worked calculation
 The calculator's default values: mass 1400 g, 4 motors with 1200 g of maximum thrust each, 6.5 g/W in hover, 6S 4000 mAh, electronics 0.8 A.

@@ -252,7 +252,11 @@ The SITL u-blox simulator always reports HDOP 1.21 and the "carrier solution fix
 For your task: do you need RTK? Justify it from the accuracy requirements (engineering folder): compare the required accuracy with the spread you will measure in the section below and with the decision tree in the theory.
 
 ### Moving to real hardware
-Vehicle on the ground, props off, `LOG_DISARMED = 1`, 5 minutes at each of three spots: an open field; next to a house wall; under trees. From `GPS`: `NSats`, `HDop`, `Status`; from `GPA`: `HAcc`, `SAcc`. Make a table: the mean and the worst for each condition. In the second condition, plot the position (`GPS.Lat/Lng` → meters) over 5 minutes in place: the spread and the jumps. Compare with the field. Match the jumps against `XKF4.SP` in the log (the normalized position innovation, √test ratio) if the EKF was running. Check `GPS1_RATE_MS`, `GPS1_GNSS_MODE`, `GPS_NAVFILTER` (or their INAV/Betaflight counterparts: `gps_ublox_use_galileo` (on by default in INAV 9.1, off before 9.1), the dynamic model), `GPS_AUTO_CONFIG`. Record them in the build passport.
+Vehicle on the ground, props off, `LOG_DISARMED = 1`, 5 minutes at each of three spots:
+- an open field
+- next to a house wall
+- under trees
+From `GPS`: `NSats`, `HDop`, `Status`; from `GPA`: `HAcc`, `SAcc`. Make a table: the mean and the worst for each condition. In the second condition, plot the position (`GPS.Lat/Lng` → meters) over 5 minutes in place: the spread and the jumps. Compare with the field. Match the jumps against `XKF4.SP` in the log (the normalized position innovation, √test ratio) if the EKF was running. Check `GPS1_RATE_MS`, `GPS1_GNSS_MODE`, `GPS_NAVFILTER` (or their INAV/Betaflight counterparts: `gps_ublox_use_galileo` (on by default in INAV 9.1, off before 9.1), the dynamic model), `GPS_AUTO_CONFIG`. Record them in the build passport.
 
 ```python
 """est-gnss: GPS scatter from a DataFlash log, accuracy metrics about the mean and against truth.

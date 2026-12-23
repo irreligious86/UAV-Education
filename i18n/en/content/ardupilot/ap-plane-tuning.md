@@ -83,7 +83,13 @@ The L1 controller turns the deviation from the track into a roll command. `NAVL1
 - Sluggish turns with the plane overshooting the track: `NAVL1_PERIOD` −5; weaving after a turn: +1…2. Then adjust `NAVL1_DAMPING` in steps of 0.05.
 
 ### Automatic landing
-The mission ends with `NAV_LAND` and an approach into the wind. The key parameters: `LAND_FLARE_ALT` (the altitude at which the flare starts), `LAND_FLARE_SEC` (how many seconds before touchdown), `TECS_LAND_ARSPD` (the approach airspeed), `TECS_LAND_SINK` (the sink rate for the final stage), `LAND_PITCH_DEG` (the pitch in the flare). Without a lidar the height comes from the barometer, and an error of several meters is normal: a rangefinder for landing (`RNGFND_LANDING = 1`) turns a lottery into a repeatable procedure. Fly the first approaches with an abort (go-around) at a safe altitude.
+The mission ends with `NAV_LAND` and an approach into the wind. The key parameters:
+- `LAND_FLARE_ALT` (the altitude at which the flare starts)
+- `LAND_FLARE_SEC` (how many seconds before touchdown)
+- `TECS_LAND_ARSPD` (the approach airspeed)
+- `TECS_LAND_SINK` (the sink rate for the final stage)
+- `LAND_PITCH_DEG` (the pitch in the flare)
+Without a lidar the height comes from the barometer, and an error of several meters is normal: a rangefinder for landing (`RNGFND_LANDING = 1`) turns a lottery into a repeatable procedure. Fly the first approaches with an abort (go-around) at a safe altitude.
 
 ### PX4: the same stages
 Roll and pitch: `FW_RR_*`, `FW_PR_*`, and the fixed-wing autotune; TECS: `FW_T_*` (`FW_T_CLMB_MAX`, `FW_T_SINK_MIN`, `FW_T_SINK_MAX`, and others); navigation: NPFG (`NPFG_PERIOD`, `NPFG_DAMPING`), the same idea as L1; landing: `FW_LND_*`. The parameter set depends on the version, so check the Fixed-wing tuning guide for your version.

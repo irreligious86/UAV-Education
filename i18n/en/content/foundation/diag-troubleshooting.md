@@ -186,7 +186,12 @@ The reflex from tree 6 works only if your hand has made this movement before. Th
 2. **SITL** (ArduPilot, INAV or PX4; the “from scratch” modules for your firmware). Hover in a position-holding mode at 10 m → switch to manual → hold altitude within a ±2 m corridor for 30 s → back again. Five repetitions in a row without losing altitude. Write down where the throttle stick was at the moment of switching.
 3. **Field.** Hover at 3–5 m over a soft area, an observer next to you, nobody within 15 m (30 m for 7″ and larger). Abort: the same switch back to the position-holding mode, then land. The same five switches. Then the same on an unexpected “mode!” call from the observer: the time from the call to the click must be within 2 seconds.
 
-After each stage, a line in the logbook: date, aircraft, how many repetitions, maximum altitude loss. Repeat after every change of radio, model or switch layout.
+After each stage, a line in the logbook:
+- date
+- aircraft
+- how many repetitions
+- maximum altitude loss
+Repeat after every change of radio, model or switch layout.
 
 ### Lab
 Three faults found using the tree with the steps recorded; each step confirmed by a measurement or a firmware message; the tree extended with a case of your own.

@@ -39,7 +39,12 @@ A UAV engineer needs not one tool but a set: a configurator for the firmware, a 
 - **Python** with `orangebox` (Betaflight), `pymavlink.DFReader` (ArduPilot) and `pyulog` (PX4): when you need your own metrics.
 
 ### Terminal and Python
-A Linux terminal, or WSL on Windows: `picocom`/`minicom` for UART, `pyserial` for scripts that talk to the CLI, `pymavlink` for MAVLink, `scipy`/`matplotlib` for spectra. One virtual environment per project (`python -m venv`), so library versions do not interfere with each other. Why this matters in practice: `pymavlink`, `MAVProxy` and `mavsdk` release several times a year, and a log-analysis script written against one version may break on another a year later. So a `requirements.txt` with exact versions sits next to the code: `pip freeze > requirements.txt` once everything works, and `pip install -r requirements.txt` in a new venv on another machine. The same principle as with the drone's config: a recorded state you can return to. The system Python on Ubuntu 23.04 and newer (that is, every LTS from 24.04 on) does not let you install packages with `pip` outside a venv at all (the "externally-managed-environment" error, PEP 668); that is not a breakage but a hint to create an environment.
+A Linux terminal, or WSL on Windows:
+- `picocom`/`minicom` for UART
+- `pyserial` for scripts that talk to the CLI
+- `pymavlink` for MAVLink
+- `scipy`/`matplotlib` for spectra
+One virtual environment per project (`python -m venv`), so library versions do not interfere with each other. Why this matters in practice: `pymavlink`, `MAVProxy` and `mavsdk` release several times a year, and a log-analysis script written against one version may break on another a year later. So a `requirements.txt` with exact versions sits next to the code: `pip freeze > requirements.txt` once everything works, and `pip install -r requirements.txt` in a new venv on another machine. The same principle as with the drone's config: a recorded state you can return to. The system Python on Ubuntu 23.04 and newer (that is, every LTS from 24.04 on) does not let you install packages with `pip` outside a venv at all (the "externally-managed-environment" error, PEP 668); that is not a breakage but a hint to create an environment.
 
 Port and permissions. On Linux the flight controller shows up as `/dev/ttyACM0` (USB VCP) or `/dev/ttyUSB0` (through a USB-UART adapter), and only the `dialout` group has access to it: without `usermod -aG dialout` and logging in again, the configurator and `picocom` get "Permission denied." On Windows the port is `COMn`, and DFU mode needs the WinUSB driver (Zadig); without it Betaflight App sees the board in DFU but cannot flash it. One port, one owner: the configurator cannot open a port that is open in `picocom`, and vice versa; after the driver and the cable, this is the most common reason for "the configurator does not see the board."
 
@@ -141,7 +146,11 @@ git clone --depth 1 https://github.com/ArduPilot/ardupilot && cd ardupilot && To
 Check: with `sim_vehicle.py -v ArduCopter` running, a second `mavproxy.py --master=udp:127.0.0.1:14550` receives its UDP output (SITL's tcp:5760 is already taken by sim_vehicle.py's own MAVProxy and accepts one client; to connect to it yourself, start `sim_vehicle.py -v ArduCopter --no-mavproxy` and use `--master=tcp:127.0.0.1:5760`). In WSL2, USB devices are passed through with `usbipd` (Windows 11); or use Windows applications for USB and Linux for scripts and logs.
 
 ### Where things are logged (so you can find them later)
-Betaflight: flash on the FC → download through the configurator (Blackbox tab) as `.BFL`; ArduPilot: SD card `/APM/LOGS/*.BIN` or MAVFtp from Mission Planner; GCS telemetry logs (`.tlog`) are separate and contain everything that went over MAVLink; PX4: `.ulg` on the SD card, viewed with Flight Review (web) or `pyulog`. Naming: `YYYY-MM-DD_vehicle_purpose.ext` in the vehicle's folder.
+- Betaflight: flash on the FC → download through the configurator (Blackbox tab) as `.BFL`
+- ArduPilot: SD card `/APM/LOGS/*.BIN` or MAVFtp from Mission Planner
+- GCS telemetry logs (`.tlog`) are separate and contain everything that went over MAVLink
+- PX4: `.ulg` on the SD card, viewed with Flight Review (web) or `pyulog`
+Naming: `YYYY-MM-DD_vehicle_purpose.ext` in the vehicle's folder.
 
 {{diagram:toolbox-map|The engineer's minimal toolset, by task.}}
 
@@ -268,7 +277,11 @@ Make two diffs that differ in one parameter and look at the `git diff` between t
 
 Self-check: the lab is done when **(SITL)** the script printed the stack versions (pymavlink 2.4.x, MAVProxy 1.8.x, or newer, in which case record yours), 1370 ± 50 ArduCopter 4.7.x parameters are saved, `RTL_ALT` gave "no answer," `RTL_ALT_M` gave "ack 30," and `git diff` shows exactly two lines, `-RTL_ALT_M,15` / `+RTL_ALT_M,30`; **(your vehicle)** the `drones/` repository is created with the structure, the config is saved with the date and board in its name and committed with a description, `git log --oneline drones/<name>/configs/` shows two lines with clear descriptions, and `git diff` of the two configs shows exactly one changed line, the one you changed, with the "why" in the commit message.
 
-**Reference answer for self-check.** Correct result: one changed line and a message like "rpm_filter_min_hz 100→50: 10" motors below 100 Hz in hover." Typical wrong results: (1) the difference has more lines than you changed: a different firmware version or a reset to defaults got into the diff; sort it out before flying; (2) the difference has hundreds of lines: a `dump` was saved instead of `diff all`; (3) the SITL diff has `INS_GYROFFS_*`, `BARO*_GND_PRESS`, `INS_*_ID` lines: the baseline was taken before the boot calibrations finished; wait 60 s and take it again; (4) the diff has no RTL line: `RTL_ALT` was written instead of `RTL_ALT_M`, the name from before 4.7.
+**Reference answer for self-check.** Correct result: one changed line and a message like "rpm_filter_min_hz 100→50: 10" motors below 100 Hz in hover." Typical wrong results:
+1. the difference has more lines than you changed: a different firmware version or a reset to defaults got into the diff; sort it out before flying
+2. the difference has hundreds of lines: a `dump` was saved instead of `diff all`
+3. the SITL diff has `INS_GYROFFS_*`, `BARO*_GND_PRESS`, `INS_*_ID` lines: the baseline was taken before the boot calibrations finished; wait 60 s and take it again
+4. the diff has no RTL line: `RTL_ALT` was written instead of `RTL_ALT_M`, the name from before 4.7.
 
 ## diagnostics
 - **Symptom:** the configurator does not see the board

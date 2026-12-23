@@ -199,7 +199,12 @@ In SITL the channels are already calibrated (`RC1..8_MIN/MAX` = 1000/2000 in the
 The outputs of one timer group must be of one type: DShot and PWM do not mix within a group.
 
 ### Step 7. Motor order: Motor Test
-The Motor Test letters go clockwise from the first motor to the right of the nose, not by output number. For Quad X the motor numbers are: 1 front right (CCW), 2 rear left (CCW), 3 front left (CW), 4 rear right (CW). A 10 % test for 2 s (`MAV_CMD_DO_MOTOR_TEST`; MAVProxy `motortest 1 0 10 2`):
+The Motor Test letters go clockwise from the first motor to the right of the nose, not by output number. For Quad X the motor numbers are:
+- 1 front right (CCW)
+- 2 rear left (CCW)
+- 3 front left (CW)
+- 4 rear right (CW)
+A 10 % test for 2 s (`MAV_CMD_DO_MOTOR_TEST`; MAVProxy `motortest 1 0 10 2`):
 
 ```text
   idle SERVO1-4 = [1000, 1000, 1000, 1000]

@@ -25,7 +25,7 @@ related:
 next:
   - payload-gimbal
 source: i18n/en/content/betaflight/bf-servos-pwm.md
-source_hash: a20c6e5d6b11
+source_hash: e10bd393982d
 ---
 
 ## summary
@@ -261,7 +261,11 @@ forward AUX pot at 1300 us as tilt offset, pitch +10 deg, rate 56: 1412 us; CAMS
 З rate 100 за нахилу 20° серва йде на 36° — камера «клює» у зворотний бік. Rate 56 тримає горизонт із похибкою ≤ 0.3°. Forward-канал (`servo 0 1000 2000 1500 56 4`) дає пілотові змогу задавати кут тілту крутилкою, стабілізація додається зверху.
 
 ### Крок 5. `smix` на літаковому міксері
-Елевони літаючого крила з RC-джерел: `smix 0 3 4 100 0 0 100 0`, `smix 1 3 5 100 0 0 100 0`, `smix 2 4 4 -100 0 0 100 0`, `smix 3 4 5 100 0 0 100 0`.
+Елевони літаючого крила з RC-джерел:
+- `smix 0 3 4 100 0 0 100 0`
+- `smix 1 3 5 100 0 0 100 0`
+- `smix 2 4 4 -100 0 0 100 0`
+- `smix 3 4 5 100 0 0 100 0`
 
 ```text
 == 5. smix on an airplane mixer ==

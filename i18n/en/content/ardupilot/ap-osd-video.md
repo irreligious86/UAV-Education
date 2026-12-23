@@ -124,7 +124,11 @@ The 4.7.2 metadata has 65 items per screen; five of them (`RC_*`, `RSSIDBM`) exi
 Legacy DJI (type 3) takes from a screen only the enable flags and positions of the 26 items in its own set. It shows the flight mode in the `MESSAGE` field (the "craft name" on DJI), while `FLTMODE` is hidden and flashes only on a failsafe. The `OSD_W_*` warning levels do not work for it, and the units are metric or imperial only.
 
 ### Units, options, warning levels
-`OSD_UNITS`: 0 Metric (m, km/h, m/s), 1 Imperial (feet, mph, °F), 2 SI (speed in m/s), 3 Aviation (feet, knots, feet/min, nautical miles).
+`OSD_UNITS`:
+- 0 Metric (m, km/h, m/s)
+- 1 Imperial (feet, mph, °F)
+- 2 SI (speed in m/s)
+- 3 Aviation (feet, knots, feet/min, nautical miles)
 
 `OSD_OPTIONS` (1 by default):
 
@@ -224,7 +228,11 @@ After power-up screen 1 is shown, channel 7 is at 1000 µs, and the vehicle is d
 3. `OSD_SW_METHOD = 2`. The channel is raised from 1000 to 2000 and held for 3.0 s. Separately: held at 1500.
 4. `OSD_SW_METHOD = 1`, with the channel at 1000 the whole time. Arm, then disarm.
 
-Result. (1) 1, 1, 2, 3, 3; at 2100 screen 2 stays, because the upper bound is not part of the range and no screen matched; with screen 4 enabled, screen 4 is shown at any value in 900–2099, because it always matches and has the higher number. (2) 1 → 2 → 3 → 1 → 2: after the third screen comes the first, because 4, 5, and 6 are disabled; on the knob 1150 changes nothing (150 < 200), and 1250 switches to screen 2 (250 from the remembered 1000). (3) Three steps, at about 0.2, 1.4, and 2.6 s: 1 → 2 → 3 → 1, ending on screen 1; at 1500 there is no switching, because the channel must be strictly above `RC7_TRIM`. (4) Screen 2 on arming and screen 3 on disarming; the switch is in the range of screen 1 all this time, and the firmware does not go back to it until the channel moves into a different range.
+Result.
+1. 1, 1, 2, 3, 3; at 2100 screen 2 stays, because the upper bound is not part of the range and no screen matched; with screen 4 enabled, screen 4 is shown at any value in 900–2099, because it always matches and has the higher number.
+2. 1 → 2 → 3 → 1 → 2: after the third screen comes the first, because 4, 5, and 6 are disabled; on the knob 1150 changes nothing (150 < 200), and 1250 switches to screen 2 (250 from the remembered 1000).
+3. Three steps, at about 0.2, 1.4, and 2.6 s: 1 → 2 → 3 → 1, ending on screen 1; at 1500 there is no switching, because the channel must be strictly above `RC7_TRIM`.
+4. Screen 2 on arming and screen 3 on disarming; the switch is in the range of screen 1 all this time, and the firmware does not go back to it until the channel moves into a different range.
 
 ### Step 2. What does not fit the grid
 Screen 2 was laid out for WTFOS, `OSD2_TXT_RES = 2`:
@@ -257,7 +265,11 @@ The air unit is connected to SERIAL4 with two wires. Write down `SERIAL4_PROTOCO
 3. DJI O3 on stock firmware, with the Betaflight font in the goggles;
 4. DJI FPV Air Unit and V2 goggles without WTFOS.
 
-Result: (1) 42, 5, 0, grid 1 (or 0); (2) 42, 5, 0, grid 1; (3) 42, 5, 4, grid 1, plus bit 5 in `OSD_OPTIONS`; (4) 33, 3, 0, and `OSD1_TXT_RES` has no effect.
+Result:
+1. 42, 5, 0, grid 1 (or 0)
+2. 42, 5, 0, grid 1
+3. 42, 5, 4, grid 1, plus bit 5 in `OSD_OPTIONS`
+4. 33, 3, 0, and `OSD1_TXT_RES` has no effect.
 
 While you are at it, decode vehicle A's masks: `MSP_OPTIONS = 4` is bit 2 only, Betaflight characters; `OSD_OPTIONS = 33` = 1 + 32, bits 0 and 5. Bit 0 has no effect here: with Betaflight characters, decimal packing is disabled on DisplayPort. The reverse problem: you need decimal packing, the crosshair removed, and the arrows translated for Betaflight: 1 + 16 + 32 = 49.
 
@@ -279,12 +291,22 @@ OSD2_ENABLE,0
 OSD2_TXT_RES,1
 ```
 
-Result: there are exactly three errors. (1) `SERIAL2_PROTOCOL = 33` with `OSD_TYPE = 5`: the DisplayPort backend looks for a port with protocol 42, does not find one, and does not start (Messages shows `MSP DisplayPort uart not available`); it must be 42. (2) `OSD1_TXT_RES = 2`: HDZero understands only 0 and 1; it must be 1. (3) `OSD_ARM_SCR = 2` with `OSD2_ENABLE = 0`: a disabled screen is not shown on arming; you need `OSD2_ENABLE = 1`. The other lines are correct: `OSD_CHAN = 0` is allowed, and the arming screen works without a switch.
+Result: there are exactly three errors.
+1. `SERIAL2_PROTOCOL = 33` with `OSD_TYPE = 5`: the DisplayPort backend looks for a port with protocol 42, does not find one, and does not start (Messages shows `MSP DisplayPort uart not available`); it must be 42.
+2. `OSD1_TXT_RES = 2`: HDZero understands only 0 and 1; it must be 1.
+3. `OSD_ARM_SCR = 2` with `OSD2_ENABLE = 0`: a disabled screen is not shown on arming; you need `OSD2_ENABLE = 1`
+The other lines are correct: `OSD_CHAN = 0` is allowed, and the arming screen works without a switch.
 
 ### Step 5. VTX power
-An analog VTX on SmartAudio. (a) `VTX_POWER = 300`: what does the firmware store? (b) How much is that in dBm, and how many dB do you lose relative to 800 mW? (c) Which `VTX_OPTIONS` value gives pit mode until arming and a return to pit mode after disarming?
+An analog VTX on SmartAudio.
+- (a) `VTX_POWER = 300`: what does the firmware store?
+- (b) How much is that in dBm, and how many dB do you lose relative to 800 mW?
+- (c) Which `VTX_OPTIONS` value gives pit mode until arming and a return to pit mode after disarming?
 
-Result: (a) 200, the nearest table level below; (b) 10 · log₁₀ 200 = 23.0 dBm, 800 mW is 29.0 dBm, a difference of 6.0 dB; (c) 1 + 2 + 4 = 7.
+Result:
+- (a) 200, the nearest table level below
+- (b) 10 · log₁₀ 200 = 23.0 dBm, 800 mW is 29.0 dBm, a difference of 6.0 dB
+- (c) 1 + 2 + 4 = 7.
 
 ### Moving to real hardware
 The propellers are off for the whole check. Cool a digital air unit on the bench with a fan (`bf-hd-osd-video`), and screw on the VTX antenna before applying power.
@@ -305,7 +327,12 @@ Self-check: the lab is done when:
 - step 4: exactly three errors are found: protocol 33, grid 2 for HDZero, a disabled arming screen;
 - step 5: 200 mW, 23.0 dBm (tolerance ±0.1), a difference of 6.0 dB (±0.1), `VTX_OPTIONS = 7`.
 
-**Reference for the self-check.** The correct result is the numbers in the five items above. Typical mistakes: (1) you got screen 1 at 1300 and screen 3 at 2100: the bounds were taken as "min < PWM ≤ max", while the firmware uses "min ≤ PWM < max". (2) In method 0 you got screen 4 after screen 3, or "back to 2": the cycle only goes forward around the circle and skips disabled screens, and the direction of the flick does not matter. (3) In step 2 you found no items off the 50×18 grid by row: row 20 was compared with 22, or row 18 was treated as valid, while in a grid of 18 rows the last one is number 17. (4) You wrote 33 and 3 for DJI O3: that is the set for the legacy V1/V2 goggles; O3 works over DisplayPort. (5) `VTX_POWER` was "rounded" to 400: the firmware only rounds down.
+**Reference for the self-check.** The correct result is the numbers in the five items above. Typical mistakes:
+1. you got screen 1 at 1300 and screen 3 at 2100: the bounds were taken as "min < PWM ≤ max", while the firmware uses "min ≤ PWM < max".
+2. In method 0 you got screen 4 after screen 3, or "back to 2": the cycle only goes forward around the circle and skips disabled screens, and the direction of the flick does not matter.
+3. In step 2 you found no items off the 50×18 grid by row: row 20 was compared with 22, or row 18 was treated as valid, while in a grid of 18 rows the last one is number 17.
+4. You wrote 33 and 3 for DJI O3: that is the set for the legacy V1/V2 goggles; O3 works over DisplayPort.
+5. `VTX_POWER` was "rounded" to 400: the firmware only rounds down.
 
 ## diagnostics
 - **Symptom:** the goggles of an HD system (HDZero, Walksnail, DJI O3/O4) show video but no OSD.
