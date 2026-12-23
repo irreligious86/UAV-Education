@@ -301,15 +301,17 @@ def lang_switch(base: str = "") -> str:
         + f'>{esc(l["short"])} · {esc(l["name"])}</option>'
         for l in sorted(i18n.LANGS, key=lambda l: LANG_ORDER.index(l["code"])))
     themes = "".join(f'<option value="{tid}">{esc(_(label))}</option>' for tid, label, _c in THEMES)
-    paths = "".join(f'<option value="{v}">{t}</option>' for v, t in
-                    (("", esc(_("все прошивки"))), ("betaflight", "Betaflight"), ("inav", "INAV"), ("ardupilot", "ArduPilot"), ("px4", "PX4")))
+    # one checkbox per firmware, all ticked by default (Alex 23 Dec): the only place the choice is made. assets/fw-filter.js
+    # keeps it in settings.firmwarePath (the one key the account's settings row allows for it) and reloads the page.
+    fws = "".join(f'<label class="acc-check"><input type="checkbox" data-fw-toggle="{f}" checked> {FW_NAMES[f]}</label>' for f in FIRMWARES)
     return f"""
       <label class="site-lang"><span class="visually-hidden">{_("Язык")}</span><select data-lang-select aria-label="{_("Язык")}">{langs}</select></label>
       <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="{_("Настройки")}" title="{_("Настройки")}"><span aria-hidden="true">⚙</span></summary>
         <div class="site-settings__panel">
           <label class="site-settings__row site-settings__lang"><span class="gc-label gc-muted">{_("Язык")}</span><select data-lang-select>{langs}</select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">{_("Оформление")}</span><select data-setting="theme">{themes}</select></label>
-          <label class="site-settings__row"><span class="gc-label gc-muted">{_("Мой путь по прошивке")}</span><select data-setting="firmwarePath">{paths}</select></label>
+          <fieldset class="site-settings__fw"><legend class="gc-label gc-muted">{_("Мои прошивки")}</legend>{fws}
+            <p class="gc-muted site-settings__note">{_("Уроки снятых прошивок убираются со страниц. Общие уроки остаются всегда.")}</p></fieldset>
           <label class="acc-check"><input type="checkbox" data-lesson-tips checked> {_("Показывать подсказки к ссылкам на уроки")}</label>
           <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> {_("Открывать курс сразу на уроке, где я остановился")}</label>
           <label class="acc-check user-only"><input type="checkbox" data-setting="notesPanel"> {_("Открывать панель конспекта на странице урока")}</label>
@@ -387,6 +389,22 @@ def sec_attr(section: str) -> str:
 FIRMWARES = ("betaflight", "inav", "ardupilot", "px4")   # the sections assets/fw-filter.js folds
 
 
+FW_TAGS: dict[str, list[str]] = json.loads((ROOT / "data" / "firmware-tags.json").read_text(encoding="utf-8"))["lessons"]
+FW_NAMES = {"betaflight": "Betaflight", "inav": "INAV", "ardupilot": "ArduPilot", "px4": "PX4"}
+
+
+def fw_attr(tags) -> str:
+    """data-fw attribute: the firmwares an element belongs to (data/firmware-tags.json). assets/fw-filter.js takes the
+    element out of the page when none of them is ticked in the settings; no attribute = no firmware, always there."""
+    tags = [tags] if isinstance(tags, str) else list(tags or [])
+    tags = [t for t in tags if t in FIRMWARES]
+    return f' data-fw="{" ".join(tags)}"' if tags else ""
+
+
+def module_fw(m: dict) -> list[str]:
+    return FW_TAGS.get(m["id"], [])
+
+
 def module_section(m: dict) -> str:
     art = m.get("articleMeta") or {}
     return art.get("stack") or (m.get("stacks") or [""])[0]
@@ -404,7 +422,7 @@ OG_LOCALE = {"ru": "ru_RU", "uk": "uk_UA", "en": "en_US"}
 HOME_CARD_EN = "UAV engineering course: from flight physics to your own firmware and companion computers."
 
 
-def layout(*, title: str, base: str, body: str, active: str, description: str = "", extra_head: str = "", section: str = "", subbar: str = "", home: bool = False) -> str:
+def layout(*, title: str, base: str, body: str, active: str, description: str = "", extra_head: str = "", section: str = "", subbar: str = "", home: bool = False, fw: str = "") -> str:
     nav_items = [
         ("course", f"{base}index.html", _("Курс")),
         ("ref", f"{base}ref/index.html", _("Справочник")),
@@ -459,7 +477,7 @@ def layout(*, title: str, base: str, body: str, active: str, description: str = 
   <script src="{a}assets/notes.js" defer></script>
   <script src="{a}assets/nav.js" defer></script>{extra_head}
 </head>
-<body class="gc-root{' page-lesson' if '<article class="module"' in body else ' page-wide'}{' has-lessonbar' if subbar else ''}" data-base="{base}" data-root="{a}"{sec_attr(section)}>
+<body class="gc-root{' page-lesson' if '<article class="module"' in body else ' page-wide'}{' has-lessonbar' if subbar else ''}" data-base="{base}" data-root="{a}"{sec_attr(section)}{f' data-fw-page="{esc(fw)}"' if fw else ""}>
   <header class="site-header">
     <div class="gc-container site-header__inner">
       <a class="site-brand" href="{base}index.html">{BRAND_MARK}<span class="site-brand__name">{SITE_TITLE}</span></a>
@@ -517,7 +535,9 @@ def module_row(m: dict, n: int, base: str, path_id: str | None = None, shared: b
     sec_title = (m.get("articleMeta") or {}).get("stackTitle")
     if sec_title:
         tags.insert(0, f'<span class="gc-tag sec-chip"{sec_attr(module_section(m))}>{esc(sec_title)}</span>')
-    return f"""          <li class="track-module{' track-module--planned' if planned else ''}" data-module-id="{esc(m['id'])}"{sec_attr(module_section(m))}>
+    if module_section(m) not in FIRMWARES:   # a shared lesson says which firmwares it touches; a firmware's own lesson has its section chip
+        tags[1:1] = [f'<span class="gc-tag fw-chip">{FW_NAMES[f]}</span>' for f in module_fw(m)]
+    return f"""          <li class="track-module{' track-module--planned' if planned else ''}" data-module-id="{esc(m['id'])}"{sec_attr(module_section(m))}{fw_attr(module_fw(m))}>
             <span class="track-module__num">{n:02d}</span>
             <a class="track-module__title" href="{base}m/{esc(m['id'])}.html{q}">{esc(m['title'])}</a>
             <span class="track-module__tags">{''.join(tags)}</span>
@@ -598,7 +618,7 @@ def path_steps_attr(p: dict, model: dict) -> str:
 def render_path_card(p: dict, model: dict, base: str) -> str:
     mods = [model["modules"][i] for i in p["moduleIds"]]
     pub = [m["id"] for m in mods if m["status"] == "published"]
-    return f"""        <a class="gc-card path-card" href="{base}path/{esc(p['id'])}.html" data-path-card="{esc(p['id'])}">
+    return f"""        <a class="gc-card path-card" href="{base}path/{esc(p['id'])}.html" data-path-card="{esc(p['id'])}"{fw_attr(p['id'])}>
           <p class="gc-label gc-muted">{_("По прошивке")}</p>
           <strong>{esc(p['title'])}</strong>
           <div class="gc-muted">{esc(p['subtitle'])}</div>
@@ -664,7 +684,8 @@ def render_path(p: dict, model: dict) -> str:
 {route_chart(legs, _("Этапы"), "STG")}
 {chr(10).join(stages)}
     {caps_html}"""
-    return layout(title=_("Путь {t}", t=p['title']), base=base, body=body, active="course", description=p["goal"])
+    return layout(title=_("Путь {t}", t=p['title']), base=base, body=body, active="course", description=p["goal"],
+                  fw=p["id"] if p["id"] in FIRMWARES else "")
 
 
 def render_home(model: dict) -> str:
@@ -1154,8 +1175,8 @@ def render_module(m: dict, model: dict) -> str:
         blocks.append(f'<div class="gc-callout" data-state="ok"><strong>{_("После модуля ты умеешь")}</strong><ul>{lis}</ul></div>')
     prereq = [model["modules"][p] for p in m.get("prerequisites", []) if p in model["modules"]]
     if prereq:
-        # a prerequisite of one firmware carries its section: assets/fw-filter.js tags it when another firmware is chosen
-        links = ", ".join(f'<a href="{esc(p["id"])}.html"' + (f' data-prereq-section="{esc(module_section(p))}"' if module_section(p) in FIRMWARES else "")
+        # a prerequisite carries its firmwares: assets/fw-filter.js tags it when all of them are switched off
+        links = ", ".join(f'<a href="{esc(p["id"])}.html"' + (f' data-prereq-fw="{" ".join(module_fw(p))}"' if module_fw(p) else "")
                           + f'>{esc(p["title"])}</a>' for p in prereq)
         blocks.append(f'<p class="gc-muted">{_("Перед этим модулем:")} {links}</p>')
     lab = m.get("lab")
@@ -1261,7 +1282,7 @@ def render_module(m: dict, model: dict) -> str:
       {pager_html}
     </article>"""
     return lesson_toc(with_heading_ids(layout(title=m["title"], base=base, body=body, active="course", description=" ".join(m.get("objectives", [])),
-                                              section=module_section(m), extra_head=widget_scripts(content if not planned else "", base), subbar=subbar),
+                                              section=module_section(m), fw=" ".join(module_fw(m)), extra_head=widget_scripts(content if not planned else "", base), subbar=subbar),
                                        f"m/{m['id']}.html", m["id"]))
 
 
@@ -1455,7 +1476,7 @@ def render_ref_index(model: dict) -> str:
     for s in model["stacks"]:
         mods = [model["modules"][i] for i in s["ids"] if i in model["modules"]]
         cards.append(
-            f'<a class="gc-card" href="{esc(s["key"])}.html"{sec_attr(s["key"])}><strong>{esc(s["title"])}</strong>'
+            f'<a class="gc-card" href="{esc(s["key"])}.html"{sec_attr(s["key"])}{fw_attr(s["key"])}><strong>{esc(s["title"])}</strong>'
             f'<div class="gc-card__meta"><span class="gc-tag">{_("{n} модулей", n=len(mods))}</span></div></a>'
         )
     pages = "".join(f'<a class="gc-card" href="../pages/{k}.html"><strong>{esc(_(v))}</strong></a>' for k, v in PAGES.items())
@@ -1482,14 +1503,15 @@ def render_ref_stack(stack: dict, model: dict) -> str:
         where = f'<span class="gc-tag">{_("трек: {t}", t=esc(m["groupTitle"]))}</span>' if m["group"] else ""
         pending = ' data-state="pending"' if planned else ""
         cards.append(
-            f'<a class="gc-card" href="../m/{esc(m["id"])}.html"{pending} data-module-id="{esc(m["id"])}">'
+            f'<a class="gc-card" href="../m/{esc(m["id"])}.html"{pending} data-module-id="{esc(m["id"])}"{fw_attr(module_fw(m))}>'
             f'<strong>{esc(m["title"])}</strong><div class="gc-card__meta">{level_tag(m["level"])}{status_tag(m["status"])}{where}'
             f'{DONE_BADGE}</div></a>'
         )
     body = f"""    <p class="gc-breadcrumb"><a href="index.html">{_("Справочник")}</a><span>{esc(stack['title'])}</span></p>
     <h1 class="gc-display">{esc(stack['title'])}</h1>
     <div class="gc-grid ref-grid">{''.join(cards)}</div>"""
-    return layout(title=stack["title"], base=base, body=body, active="ref", section=stack["key"])
+    return layout(title=stack["title"], base=base, body=body, active="ref", section=stack["key"],
+                  fw=stack["key"] if stack["key"] in FIRMWARES else "")
 
 
 def parse_diagnostics(block: str) -> list[tuple[str, list[str]]]:
@@ -1556,7 +1578,7 @@ def render_fails(model: dict) -> str:
             if rows:
                 n_group += len(rows)
                 mods.append(
-                    f'<details class="fails__module"><summary><span class="fails__module-title">{esc(m["title"])}</span>'
+                    f'<details class="fails__module"{fw_attr(module_fw(m))}><summary><span class="fails__module-title">{esc(m["title"])}</span>'
                     f'<span class="fails__count">{len(rows)}</span></summary>'
                     f'<div class="fails__list">{"".join(rows)}</div>'
                     f'<p class="fails__lesson"><a href="{base}m/{esc(mid)}.html">{_("Открыть урок")} →</a></p></details>'
@@ -2136,7 +2158,7 @@ def search_index(model: dict) -> list[dict]:
         headings = " ".join(h.strip() for h in re.findall(r"^###\s+(.+)$", body, flags=re.M))
         docs.append({
             "id": m["id"], "type": "module", "title": m["title"], "url": f"m/{m['id']}.html",
-            "group": m.get("groupTitle") or "", "level": m["level"], "section": module_section(m),
+            "group": m.get("groupTitle") or "", "level": m["level"], "section": module_section(m), "fw": " ".join(module_fw(m)),
             "summary": summary[:300], "headings": headings,
             "text": strip_md(body)[:6000],
             # the module's own front matter: a translated module carries its tags in its language
@@ -2168,9 +2190,9 @@ def render_search(model: dict) -> str:
     the firmware paths, the reference stacks and the reference pages, and hides them once the student types."""
     base = "../"
     chips = "".join(f'<button type="button" class="gc-tag" data-search-example="{esc(q)}">{esc(_(q) if q.isascii() is False else q)}</button>' for q in SEARCH_EXAMPLES)
-    paths = "".join(f'<a class="gc-card search-help__card" href="../path/{esc(p["id"])}.html"><strong>{esc(p["title"])}</strong>'
+    paths = "".join(f'<a class="gc-card search-help__card" href="../path/{esc(p["id"])}.html"{fw_attr(p["id"])}><strong>{esc(p["title"])}</strong>'
                     f'<span class="gc-muted">{_("{n} модулей", n=len(p["moduleIds"]))}</span></a>' for p in model["paths"])
-    stacks = "".join(f'<a class="gc-tag" href="../ref/{esc(st["key"])}.html">{esc(st["title"])}</a>' for st in model["stacks"])
+    stacks = "".join(f'<a class="gc-tag" href="../ref/{esc(st["key"])}.html"{fw_attr(st["key"])}>{esc(st["title"])}</a>' for st in model["stacks"])
     refs = "".join(f'<a class="gc-tag" href="{k}.html">{esc(_(v))}</a>' for k, v in PAGES.items())
     body = f"""    <h1 class="gc-display">{_("Поиск")}</h1>
     <form class="search-form" role="search" onsubmit="return false">
@@ -2621,10 +2643,10 @@ def build_language(code: str) -> dict:
     # current name in the page's language, not by the text saved with the bookmark (assets/notes.js)
     write(out / "api" / "v1" / "headings.json", json.dumps(HEADINGS, ensure_ascii=False, separators=(",", ":")) + "\n")
     write(out / "api" / "v1" / "curriculum.json", json.dumps(api_payload(model), ensure_ascii=False, indent=2) + "\n")
-    # titles only, for the quick jump in the header (assets/nav.js): [url, title, where it belongs, section key];
-    # the section is what the firmware filter reads (assets/fw-filter.js), "" for a path
-    jump = [[f"path/{p['id']}.html", p["title"], _("Путь"), ""] for p in model["paths"]]
-    jump += [[f"m/{m['id']}.html", m["title"], m["groupTitle"] or (m.get("articleMeta") or {}).get("stackTitle") or "", module_section(m)]
+    # titles only, for the quick jump in the header (assets/nav.js): [url, title, where it belongs, firmwares];
+    # the firmwares ("ardupilot px4", "" for none) are what the firmware filter reads (assets/fw-filter.js)
+    jump = [[f"path/{p['id']}.html", p["title"], _("Путь"), p["id"] if p["id"] in FIRMWARES else ""] for p in model["paths"]]
+    jump += [[f"m/{m['id']}.html", m["title"], m["groupTitle"] or (m.get("articleMeta") or {}).get("stackTitle") or "", " ".join(module_fw(m))]
              for m in model["modules"].values() if m["status"] == "published"]
     write(out / "api" / "v1" / "nav.json", json.dumps(jump, ensure_ascii=False, separators=(",", ":")) + "\n")
     write(out / "api" / "v1" / "lessons.json", json.dumps(lesson_cards(model), ensure_ascii=False, separators=(",", ":")) + "\n")

@@ -67,7 +67,8 @@
         <div class="site-settings__panel">
           <label class="site-settings__row site-settings__lang"><span class="gc-label gc-muted">Язык</span><select data-lang-select><option value="en" lang="en">EN · English</option><option value="uk" lang="uk">UK · Українська</option><option value="ru" lang="ru" selected>RU · Русский</option></select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">Оформление</span><select data-setting="theme"><option value="dark">Штатный — зелёный, по умолчанию</option><option value="blue-horizon">Высотный — сине-голубой</option><option value="pcb">Плата — паяльная маска и медь</option><option value="amber-crt">Янтарный терминал</option><option value="neural">Нейроядро — фиолетовый</option><option value="cryo">Криорежим — холодная сталь</option><option value="night-ops">Ночной вылет — красная подсветка</option><option value="daylight">Дневной — светлый чертёж</option><option value="contrast">Высокий контраст</option><option value="soft-light">Мягкий — светлый</option><option value="soft-dark">Мягкий — тёмный</option></select></label>
-          <label class="site-settings__row"><span class="gc-label gc-muted">Мой путь по прошивке</span><select data-setting="firmwarePath"><option value="">все прошивки</option><option value="betaflight">Betaflight</option><option value="inav">INAV</option><option value="ardupilot">ArduPilot</option><option value="px4">PX4</option></select></label>
+          <fieldset class="site-settings__fw"><legend class="gc-label gc-muted">Мои прошивки</legend><label class="acc-check"><input type="checkbox" data-fw-toggle="betaflight" checked> Betaflight</label><label class="acc-check"><input type="checkbox" data-fw-toggle="inav" checked> INAV</label><label class="acc-check"><input type="checkbox" data-fw-toggle="ardupilot" checked> ArduPilot</label><label class="acc-check"><input type="checkbox" data-fw-toggle="px4" checked> PX4</label>
+            <p class="gc-muted site-settings__note">Уроки снятых прошивок убираются со страниц. Общие уроки остаются всегда.</p></fieldset>
           <label class="acc-check"><input type="checkbox" data-lesson-tips checked> Показывать подсказки к ссылкам на уроки</label>
           <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> Открывать курс сразу на уроке, где я остановился</label>
           <label class="acc-check user-only"><input type="checkbox" data-setting="notesPanel"> Открывать панель конспекта на странице урока</label>
@@ -98,7 +99,7 @@
       <p>Курс рассчитан на самостоятельное прохождение: наставника и проверяющего нет, весь процесс — на этих страницах. Цикл одного модуля: теория → практика по шагам → самопроверка по критериям в конце практики (число, лог или тест, которые ты получаешь сам) → квиз → расчётные задачи → чек-лист. Модуль отмечаешь пройденным ты сам, когда сошлись критерии и пройдены квиз и задачи. Итоговый проект пути проверяешь по его критериям готовности, автотестам и рубрике самооценки.</p>
       <p class="gc-muted">Пути по прошивкам независимы: можно идти по нескольким параллельно в своём темпе — у каждого свой прогресс и своя кнопка «Продолжить». Общие модули засчитываются во всех путях сразу.</p>
       <div class="gc-grid path-grid">
-        <a class="gc-card path-card" href="path/betaflight.html" data-path-card="betaflight">
+        <a class="gc-card path-card" href="path/betaflight.html" data-path-card="betaflight" data-fw="betaflight">
           <p class="gc-label gc-muted">По прошивке</p>
           <strong>Betaflight</strong>
           <div class="gc-muted">FPV-квадрокоптер: от сборки до настройки по логам</div>
@@ -106,7 +107,7 @@
           <div class="gc-card__meta"><span class="gc-tag" data-path-total="63">63 шагов</span><span class="gc-tag" data-progress-label="f-physics,f-mechanics,f-aero-props,f-electricity-101,f-power,f-motors-esc,f-fc-sensors,f-frame-mech,f-safety,f-regulations,f-components-choice,f-starter-kit,f-micro-whoop,tools-overview,eng-method-101,ops-pilot-training,bf-intro,bf-ports,link-protocols,bf-modes-osd,bf-failsafe,link-edgetx,link-elrs-start,link-elrs,link-vtx,link-digital-video,bf-hd-osd-video,ops-field,ops-case-studies,diag-troubleshooting,diag-logs,bf-setup-scratch,bf-arming-safety,el-power-design,el-battery-packs,el-wiring,el-measure,el-bench-power,el-emi,el-peripherals,rf-antennas,rf-link-budget,des-sizing,des-thrust-stand,bf-pid-reg-in-bf,data-python,ctl-signals,bf-blackbox,bf-filters,bf-rpm-filter,ctl-theory,bf-pid,bf-rates-rc,bf-adjustments,bf-features-tour,bf-cli,bf-cli-automation,bf-gps-setup,bf-servos-pwm,bf-led-buzzer,emb-basics,bf-custom,fw-reading" data-fw-all></span></div>
           <div class="gc-progress" role="progressbar" aria-label="Прогресс по пути Betaflight" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="f-physics,f-mechanics,f-aero-props,f-electricity-101,f-power,f-motors-esc,f-fc-sensors,f-frame-mech,f-safety,f-regulations,f-components-choice,f-starter-kit,f-micro-whoop,tools-overview,eng-method-101,ops-pilot-training,bf-intro,bf-ports,link-protocols,bf-modes-osd,bf-failsafe,link-edgetx,link-elrs-start,link-elrs,link-vtx,link-digital-video,bf-hd-osd-video,ops-field,ops-case-studies,diag-troubleshooting,diag-logs,bf-setup-scratch,bf-arming-safety,el-power-design,el-battery-packs,el-wiring,el-measure,el-bench-power,el-emi,el-peripherals,rf-antennas,rf-link-budget,des-sizing,des-thrust-stand,bf-pid-reg-in-bf,data-python,ctl-signals,bf-blackbox,bf-filters,bf-rpm-filter,ctl-theory,bf-pid,bf-rates-rc,bf-adjustments,bf-features-tour,bf-cli,bf-cli-automation,bf-gps-setup,bf-servos-pwm,bf-led-buzzer,emb-basics,bf-custom,fw-reading" data-fw-all style="--gc-value: 0%"></div>
         </a>
-        <a class="gc-card path-card" href="path/inav.html" data-path-card="inav">
+        <a class="gc-card path-card" href="path/inav.html" data-path-card="inav" data-fw="inav">
           <p class="gc-label gc-muted">По прошивке</p>
           <strong>INAV</strong>
           <div class="gc-muted">GPS-навигация, крылья и миссии на простом автопилоте</div>
@@ -114,7 +115,7 @@
           <div class="gc-card__meta"><span class="gc-tag" data-path-total="38">38 шагов</span><span class="gc-tag" data-progress-label="f-physics,f-mechanics,f-aero-props,f-electricity-101,f-power,f-fc-sensors,f-safety,f-regulations,tools-overview,eng-method-101,link-protocols,link-edgetx,link-elrs-start,link-elrs,rf-antennas,f-motors-esc,link-vtx,aero-wing,aero-stability,inav-intro,inav-gps,inav-setup-scratch,inav-sensors-extra,inav-cli-backup,inav-mc-tuning,inav-blackbox,inav-setup-wing,inav-osd-hd,inav-adjustments,inav-telemetry-gcs,inav-missions,inav-wing,inav-geozones-landing,inav-mixer-vtol,inav-ipf,inav-led-pinio-beeper,diag-troubleshooting,diag-logs" data-fw-all></span></div>
           <div class="gc-progress" role="progressbar" aria-label="Прогресс по пути INAV" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="f-physics,f-mechanics,f-aero-props,f-electricity-101,f-power,f-fc-sensors,f-safety,f-regulations,tools-overview,eng-method-101,link-protocols,link-edgetx,link-elrs-start,link-elrs,rf-antennas,f-motors-esc,link-vtx,aero-wing,aero-stability,inav-intro,inav-gps,inav-setup-scratch,inav-sensors-extra,inav-cli-backup,inav-mc-tuning,inav-blackbox,inav-setup-wing,inav-osd-hd,inav-adjustments,inav-telemetry-gcs,inav-missions,inav-wing,inav-geozones-landing,inav-mixer-vtol,inav-ipf,inav-led-pinio-beeper,diag-troubleshooting,diag-logs" data-fw-all style="--gc-value: 0%"></div>
         </a>
-        <a class="gc-card path-card" href="path/ardupilot.html" data-path-card="ardupilot">
+        <a class="gc-card path-card" href="path/ardupilot.html" data-path-card="ardupilot" data-fw="ardupilot">
           <p class="gc-label gc-muted">По прошивке</p>
           <strong>ArduPilot</strong>
           <div class="gc-muted">Автономия: SITL, миссии, EKF, тяжёлые платформы, VTOL</div>
@@ -122,7 +123,7 @@
           <div class="gc-card__meta"><span class="gc-tag" data-path-total="96">96 шагов</span><span class="gc-tag" data-progress-label="f-physics,f-mechanics,f-aero-props,f-electricity-101,f-power,f-motors-esc,f-fc-sensors,f-frame-mech,f-safety,f-regulations,f-components-choice,f-starter-kit,tools-overview,eng-method-101,ap-intro,ops-case-studies,ap-sitl,ap-missions,ap-lua,diag-troubleshooting,diag-logs,ap-quick-firmware,ap-quick-calib,ap-quick-prearm,ap-setup-scratch,ap-osd-video,ap-outputs,ap-sensors,ap-notify,math-linalg-rot,math-ode-dyn,math-prob-est,est-sensors,est-attitude,est-kalman,est-gnss,ap-ekf,est-alt-sources,nav-resilience,nav-rtk,nav-indoor,nav-terrain,data-python,ctl-signals,ap-logs,ap-tuning,ap-aux-tune,ap-payload,ap-safety-fs,aero-wing,aero-stability,ap-heavy,ap-setup-plane,ap-quadplane,el-power-design,el-redundancy,el-battery-packs,des-sizing,des-thrust-stand,el-emi,el-peripherals,rf-link-budget,comp-intro,comp-mavlink,mav-protocol,mav-services,mav-routing,mav-component,mav-sdk,emb-basics,emb-protocols,comp-raspberry,comp-resilient-linux,comp-field-updates,comp-own-distro,comp-jetson-nano,ap-companion,eng-ci-configs,comp-esp32,fw-reading,eng-docs,eng-systems,ros2-basics,ros2-ardupilot,per-camera,per-geometry,per-cv,per-yolo,per-edge-ml,per-visual-nav,nav-vtrn,per-mapping,per-landing,per-depth-avoid,per-tracking,per-vision-pipeline" data-fw-all></span></div>
           <div class="gc-progress" role="progressbar" aria-label="Прогресс по пути ArduPilot" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="f-physics,f-mechanics,f-aero-props,f-electricity-101,f-power,f-motors-esc,f-fc-sensors,f-frame-mech,f-safety,f-regulations,f-components-choice,f-starter-kit,tools-overview,eng-method-101,ap-intro,ops-case-studies,ap-sitl,ap-missions,ap-lua,diag-troubleshooting,diag-logs,ap-quick-firmware,ap-quick-calib,ap-quick-prearm,ap-setup-scratch,ap-osd-video,ap-outputs,ap-sensors,ap-notify,math-linalg-rot,math-ode-dyn,math-prob-est,est-sensors,est-attitude,est-kalman,est-gnss,ap-ekf,est-alt-sources,nav-resilience,nav-rtk,nav-indoor,nav-terrain,data-python,ctl-signals,ap-logs,ap-tuning,ap-aux-tune,ap-payload,ap-safety-fs,aero-wing,aero-stability,ap-heavy,ap-setup-plane,ap-quadplane,el-power-design,el-redundancy,el-battery-packs,des-sizing,des-thrust-stand,el-emi,el-peripherals,rf-link-budget,comp-intro,comp-mavlink,mav-protocol,mav-services,mav-routing,mav-component,mav-sdk,emb-basics,emb-protocols,comp-raspberry,comp-resilient-linux,comp-field-updates,comp-own-distro,comp-jetson-nano,ap-companion,eng-ci-configs,comp-esp32,fw-reading,eng-docs,eng-systems,ros2-basics,ros2-ardupilot,per-camera,per-geometry,per-cv,per-yolo,per-edge-ml,per-visual-nav,nav-vtrn,per-mapping,per-landing,per-depth-avoid,per-tracking,per-vision-pipeline" data-fw-all style="--gc-value: 0%"></div>
         </a>
-        <a class="gc-card path-card" href="path/px4.html" data-path-card="px4">
+        <a class="gc-card path-card" href="path/px4.html" data-path-card="px4" data-fw="px4">
           <p class="gc-label gc-muted">По прошивке</p>
           <strong>PX4</strong>
           <div class="gc-muted">Исследовательский стек: архитектура, ROS 2, companion</div>
@@ -209,7 +210,7 @@
             <a class="track-module__title" href="m/f-frame-mech.html">Рама, механика и вибрации</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="foundation">Фундамент</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-pid-reg-in-bf" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-pid-reg-in-bf" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">09</span>
             <a class="track-module__title" href="m/bf-pid-reg-in-bf.html">PID-регулятор в Betaflight</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L1 — Оператор">L1</span><span class="gc-tag">~2 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -234,10 +235,10 @@
             <a class="track-module__title" href="m/f-starter-kit.html">Первый комплект: пульт, очки, аппарат и бюджет</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="foundation">Фундамент</span><span class="gc-tag" title="L1 — Оператор">L1</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="f-micro-whoop" data-section="foundation">
+          <li class="track-module" data-module-id="f-micro-whoop" data-section="foundation" data-fw="betaflight">
             <span class="track-module__num">14</span>
             <a class="track-module__title" href="m/f-micro-whoop.html">Вупы и микро: 1S/2S, AIO, SPI-приёмники и разъёмы</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="foundation">Фундамент</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="foundation">Фундамент</span><span class="gc-tag fw-chip">Betaflight</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
           <li class="track-module" data-module-id="eng-method-101" data-section="foundation">
             <span class="track-module__num">15</span>
@@ -273,12 +274,12 @@
             <a class="track-module__title" href="m/ops-pilot-training.html">Как научиться летать: симулятор, акро и первые сто батарей</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="foundation">Фундамент</span><span class="gc-tag" title="L1 — Оператор">L1</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-intro" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-intro" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">02</span>
             <a class="track-module__title" href="m/bf-intro.html">Введение в Betaflight</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L1 — Оператор">L1</span><span class="gc-tag">~2 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-ports" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-ports" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">03</span>
             <a class="track-module__title" href="m/bf-ports.html">Порты и приёмник</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L1 — Оператор">L1</span><span class="gc-tag">~2 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -288,12 +289,12 @@
             <a class="track-module__title" href="m/link-protocols.html">SBUS, CRSF и инверсия UART</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="link">Радиолинк</span><span class="gc-tag" title="L1 — Оператор">L1</span><span class="gc-tag">~1.5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-modes-osd" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-modes-osd" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">05</span>
             <a class="track-module__title" href="m/bf-modes-osd.html">Режимы и OSD</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L1 — Оператор">L1</span><span class="gc-tag">~2 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-failsafe" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-failsafe" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">06</span>
             <a class="track-module__title" href="m/bf-failsafe.html">Failsafe: стадии и тест по свитчу</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L1 — Оператор">L1</span><span class="gc-tag">~2 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -328,12 +329,12 @@
             <a class="track-module__title" href="m/link-vtx.html">VTX-таблицы и смена видеоканала</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="link">Радиолинк</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~1.5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-setup-scratch" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-setup-scratch" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">13</span>
             <a class="track-module__title" href="m/bf-setup-scratch.html">Betaflight с нуля: от пустой платы до первого висения</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~7 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-arming-safety" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-arming-safety" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">14</span>
             <a class="track-module__title" href="m/bf-arming-safety.html">Почему не армится и как не улететь: флаги арма, runaway takeoff, yaw spin recovery</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -343,7 +344,7 @@
             <a class="track-module__title" href="m/link-digital-video.html">Цифровое FPV-видео: DJI, Walksnail, HDZero, OpenIPC</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="link">Радиолинк</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag" data-state="caution" title="Не нужен для цели трека: пройди, если тема твоя (цифровое видео, свои виджеты, телеметрия, съёмка)">по выбору</span><span class="gc-tag">~2 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-hd-osd-video" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-hd-osd-video" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">16</span>
             <a class="track-module__title" href="m/bf-hd-osd-video.html">Цифровое видео на Betaflight: DJI, Walksnail, HDZero — подключение, OSD и настройка</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag" data-state="caution" title="Не нужен для цели трека: пройди, если тема твоя (цифровое видео, свои виджеты, телеметрия, съёмка)">по выбору</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -452,10 +453,10 @@
             <a class="track-module__title" href="m/el-peripherals.html">Подключение периферии: UART, I2C, CAN на практике</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="electronics">Электроника и радио</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="el-dronecan" data-section="electronics">
+          <li class="track-module" data-module-id="el-dronecan" data-section="electronics" data-fw="ardupilot px4">
             <span class="track-module__num">10</span>
             <a class="track-module__title" href="m/el-dronecan.html">DroneCAN: шина CAN на борту, узлы, ESC и прошивка периферии</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="electronics">Электроника и радио</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="electronics">Электроника и радио</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
           <li class="track-module" data-module-id="el-wiring" data-section="electronics">
             <span class="track-module__num">11</span>
@@ -540,27 +541,27 @@
             <a class="track-module__title" href="m/ctl-signals.html">Сигналы и спектры: что видит гироскоп</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="tools">Инструменты</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-blackbox" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-blackbox" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">03</span>
             <a class="track-module__title" href="m/bf-blackbox.html">Blackbox</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-motor-balance" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-motor-balance" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">04</span>
             <a class="track-module__title" href="m/bf-motor-balance.html">Механика до PID: баланс моторов по логу</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-filters" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-filters" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">05</span>
             <a class="track-module__title" href="m/bf-filters.html">Фильтры</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="f-esc-firmware" data-section="foundation">
+          <li class="track-module" data-module-id="f-esc-firmware" data-section="foundation" data-fw="betaflight ardupilot">
             <span class="track-module__num">06</span>
             <a class="track-module__title" href="m/f-esc-firmware.html">Прошивка ESC: Bluejay, AM32, BLHeli_32 и настройка регулятора</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="foundation">Фундамент</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~2 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="foundation">Фундамент</span><span class="gc-tag fw-chip">Betaflight</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~2 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-rpm-filter" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-rpm-filter" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">07</span>
             <a class="track-module__title" href="m/bf-rpm-filter.html">RPM-фильтр: кейс «свистящего» 10&quot;</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~2 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -570,57 +571,57 @@
             <a class="track-module__title" href="m/ctl-theory.html">Теория управления: устойчивость, запасы, каскады</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="tools">Инструменты</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ctl-sysid" data-section="tools">
+          <li class="track-module" data-module-id="ctl-sysid" data-section="tools" data-fw="ardupilot">
             <span class="track-module__num">09</span>
             <a class="track-module__title" href="m/ctl-sysid.html">Идентификация системы: чирп, частотная характеристика, модель для тюнинга</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="tools">Инструменты</span><span class="gc-tag" title="L4 — Эксперт">L4</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="tools">Инструменты</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag" title="L4 — Эксперт">L4</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-pid" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-pid" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">10</span>
             <a class="track-module__title" href="m/bf-pid.html">Настройка PID по данным</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-tuning-method" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-tuning-method" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">11</span>
             <a class="track-module__title" href="m/bf-tuning-method.html">Метод A/B: тюнинг как эксперимент</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-rates-rc" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-rates-rc" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">12</span>
             <a class="track-module__title" href="m/bf-rates-rc.html">Рейты, RC smoothing и feedforward: от стика до setpoint</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-adjustments" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-adjustments" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">13</span>
             <a class="track-module__title" href="m/bf-adjustments.html">Подстройки в полёте: вкладка Adjustments, `adjrange` и VTX на тумблере</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-features-tour" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-features-tour" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">14</span>
             <a class="track-module__title" href="m/bf-features-tour.html">Остальные режимы и функции Betaflight: turtle, launch control, 3D, acro trainer, Angle/Horizon, dynamic idle, camera control</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-cli" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-cli" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">15</span>
             <a class="track-module__title" href="m/bf-cli.html">CLI и remap</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~2 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-cli-automation" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-cli-automation" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">16</span>
             <a class="track-module__title" href="m/bf-cli-automation.html">Автоматизация CLI по serial</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-gps-setup" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-gps-setup" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">17</span>
             <a class="track-module__title" href="m/bf-gps-setup.html">GPS в Betaflight: модули M8/M10, конфигурация, точность и домашняя точка</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-servos-pwm" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-servos-pwm" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">18</span>
             <a class="track-module__title" href="m/bf-servos-pwm.html">Сервы, PWM и таймеры: `resource SERVO`, `servo`, `smix`, SERVO_TILT и channel forwarding</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-led-buzzer" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-led-buzzer" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">19</span>
             <a class="track-module__title" href="m/bf-led-buzzer.html">Светодиоды, пищалка и маячки: LED_STRIP, `led` / `color` / `mode_color`, beeper, DShot beacon</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -664,12 +665,12 @@
             <a class="track-module__title" href="m/est-gnss.html">GNSS: как работает GPS, ошибки, RTK</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="estimation">Навигация и оценка состояния</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ap-ekf" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-ekf" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">05</span>
             <a class="track-module__title" href="m/ap-ekf.html">EKF и навигация</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ap-ahrs-choice" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-ahrs-choice" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">06</span>
             <a class="track-module__title" href="m/ap-ahrs-choice.html">EKF3, EKF2 или DCM: как ArduPilot оценивает положение и что выбрать</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -679,25 +680,25 @@
             <a class="track-module__title" href="m/est-alt-sources.html">Высота и позиция без GPS: баро, дальномер, оптический поток</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="estimation">Навигация и оценка состояния</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="nav-resilience" data-section="estimation">
+          <li class="track-module" data-module-id="nav-resilience" data-section="estimation" data-fw="ardupilot px4">
             <span class="track-module__num">08</span>
             <a class="track-module__title" href="m/nav-resilience.html">Устойчивость навигации и связи к помехам</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="estimation">Навигация и оценка состояния</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="estimation">Навигация и оценка состояния</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="nav-rtk" data-section="estimation">
+          <li class="track-module" data-module-id="nav-rtk" data-section="estimation" data-fw="ardupilot px4">
             <span class="track-module__num">09</span>
             <a class="track-module__title" href="m/nav-rtk.html">RTK/PPK: база и ровер, NTRIP, moving baseline, GPS yaw</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="estimation">Навигация и оценка состояния</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="estimation">Навигация и оценка состояния</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="nav-indoor" data-section="estimation">
+          <li class="track-module" data-module-id="nav-indoor" data-section="estimation" data-fw="ardupilot px4">
             <span class="track-module__num">10</span>
             <a class="track-module__title" href="m/nav-indoor.html">Без GNSS: оптический поток, UWB, motion capture и внешняя навигация в EKF</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="estimation">Навигация и оценка состояния</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="estimation">Навигация и оценка состояния</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="nav-terrain" data-section="estimation">
+          <li class="track-module" data-module-id="nav-terrain" data-section="estimation" data-fw="ardupilot px4">
             <span class="track-module__num">11</span>
             <a class="track-module__title" href="m/nav-terrain.html">Следование рельефу: terrain data, дальномер, TERRAIN_*, безопасность</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="estimation">Навигация и оценка состояния</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="estimation">Навигация и оценка состояния</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
         </ol>
         <a class="gc-card capstone-card" href="cap/cap-estimation.html" data-module-id="cap-estimation">
@@ -718,82 +719,82 @@
         </div>
         <div class="gc-progress" role="progressbar" aria-label="Пройдено в треке «Автономия»" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="ap-quick-firmware,ap-quick-calib,ap-quick-prearm,ap-intro,ap-sitl,ap-setup-scratch,ap-osd-video,ap-outputs,ap-sensors,ap-notify,tools-gazebo,ap-missions,ctl-guidance,ap-logs,ap-lua,ap-heavy,aero-wing,ap-setup-plane,ap-vtol-anatomy,ap-quadplane,ap-vtol-modes,ap-tuning,ap-aux-tune,ap-payload,ap-plane-tuning,ap-safety-fs" style="--gc-value: 0%"></div>
         <ol class="track__modules">
-          <li class="track-module" data-module-id="ap-quick-firmware" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-quick-firmware" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">01</span>
             <a class="track-module__title" href="m/ap-quick-firmware.html">ArduPilot коротко: прошивка и первое подключение к Mission Planner</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L1 — Оператор">L1</span><span class="gc-tag">~1 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ap-quick-calib" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-quick-calib" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">02</span>
             <a class="track-module__title" href="m/ap-quick-calib.html">ArduPilot коротко: калибровки акселерометра, компаса и радио</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L1 — Оператор">L1</span><span class="gc-tag">~1 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ap-quick-prearm" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-quick-prearm" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">03</span>
             <a class="track-module__title" href="m/ap-quick-prearm.html">ArduPilot коротко: почему коптер не армится</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L1 — Оператор">L1</span><span class="gc-tag">~1 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ap-intro" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-intro" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">04</span>
             <a class="track-module__title" href="m/ap-intro.html">Введение в ArduPilot</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~2 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ap-sitl" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-sitl" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">05</span>
             <a class="track-module__title" href="m/ap-sitl.html">SITL: дрон без дрона</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ap-setup-scratch" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-setup-scratch" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">06</span>
             <a class="track-module__title" href="m/ap-setup-scratch.html">ArduPilot с нуля: Copter через Mission Planner / QGC</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~7 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ap-osd-video" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-osd-video" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">07</span>
             <a class="track-module__title" href="m/ap-osd-video.html">OSD и видео в ArduPilot: MAX7456, MSP DisplayPort (DJI, Walksnail, HDZero), экраны OSDn, VTX</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~4.5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ap-outputs" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-outputs" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">08</span>
             <a class="track-module__title" href="m/ap-outputs.html">Выходы ArduPilot: SERVOn_FUNCTION, таймерные группы, DShot/BDShot, BLHeli, сервы, GPIO и реле</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~5.5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ap-sensors" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-sensors" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">09</span>
             <a class="track-module__title" href="m/ap-sensors.html">Датчики ArduPilot на столе: компас (MagFit, Large Vehicle), airspeed, несколько АКБ</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ap-notify" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-notify" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">10</span>
             <a class="track-module__title" href="m/ap-notify.html">Светодиоды и пищалка в ArduPilot: NTF_*, NeoPixel/ProfiLED, buzzer, DShot-маяк</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~3.5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="tools-gazebo" data-section="tools">
+          <li class="track-module" data-module-id="tools-gazebo" data-section="tools" data-fw="ardupilot">
             <span class="track-module__num">11</span>
             <a class="track-module__title" href="m/tools-gazebo.html">Симуляция в Gazebo: миры, датчики, камера в ROS 2 и сценарные тесты</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="tools">Инструменты</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="tools">Инструменты</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ap-missions" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-missions" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">12</span>
             <a class="track-module__title" href="m/ap-missions.html">Миссии и планирование</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ctl-guidance" data-section="tools">
+          <li class="track-module" data-module-id="ctl-guidance" data-section="tools" data-fw="ardupilot">
             <span class="track-module__num">13</span>
             <a class="track-module__title" href="m/ctl-guidance.html">Наведение и траектории: pure pursuit, L1, S-кривые, minimum snap</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="tools">Инструменты</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="tools">Инструменты</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ap-logs" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-logs" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">14</span>
             <a class="track-module__title" href="m/ap-logs.html">Логи ArduPilot: разбор полёта</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ap-lua" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-lua" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">15</span>
             <a class="track-module__title" href="m/ap-lua.html">Lua: сценарии и fault injection</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ap-heavy" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-heavy" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">16</span>
             <a class="track-module__title" href="m/ap-heavy.html">Тяжёлые платформы: X8 и окто</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -803,47 +804,47 @@
             <a class="track-module__title" href="m/aero-wing.html">Аэродинамика крыла и самолётные режимы</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="design">Конструктор</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ap-setup-plane" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-setup-plane" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">18</span>
             <a class="track-module__title" href="m/ap-setup-plane.html">ArduPlane с нуля: сервы, рули, airspeed, failsafe крыла</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~6 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ap-vtol-anatomy" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-vtol-anatomy" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">19</span>
             <a class="track-module__title" href="m/ap-vtol-anatomy.html">QuadPlane изнутри: где самолёт, а где коптер</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ap-quadplane" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-quadplane" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">20</span>
             <a class="track-module__title" href="m/ap-quadplane.html">QuadPlane и tilt-rotor VTOL</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ap-vtol-modes" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-vtol-modes" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">21</span>
             <a class="track-module__title" href="m/ap-vtol-modes.html">Режимы и переходы VTOL в ArduPilot</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ap-tuning" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-tuning" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">22</span>
             <a class="track-module__title" href="m/ap-tuning.html">Тюнинг ArduPilot: AUTOTUNE, фильтры, notch по ESC</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ap-aux-tune" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-aux-tune" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">23</span>
             <a class="track-module__title" href="m/ap-aux-tune.html">Тумблеры и крутилки: RCx_OPTION, TUNE и подстройка в полёте</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~4.5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ap-payload" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-payload" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">24</span>
             <a class="track-module__title" href="m/ap-payload.html">Полезная нагрузка в ArduPilot: камера, подвес, реле, сброс и лебёдка — проводка и параметры</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ap-plane-tuning" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-plane-tuning" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">25</span>
             <a class="track-module__title" href="m/ap-plane-tuning.html">Тюнинг ArduPlane: AUTOTUNE крыла, TECS, навигация L1, посадка</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ap-safety-fs" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-safety-fs" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">26</span>
             <a class="track-module__title" href="m/ap-safety-fs.html">Отказоустойчивость: failsafe, геозона, FMEA полёта</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -867,30 +868,30 @@
         </div>
         <div class="gc-progress" role="progressbar" aria-label="Пройдено в треке «Инженер: код на борту»" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="comp-intro,comp-mavlink,mav-protocol,mav-services,mav-sdk,comp-esp32,emb-basics,emb-protocols,comp-raspberry,comp-resilient-linux,comp-field-updates,comp-own-distro,comp-jetson-nano,mav-routing,f-remote-id-security,mav-component,payload-gimbal,ap-companion,mav-multi-vehicle,bf-custom,fw-reading,eng-docs,eng-systems,eng-ci-configs,eng-career,ops-applications" style="--gc-value: 0%"></div>
         <ol class="track__modules">
-          <li class="track-module" data-module-id="comp-intro" data-section="companion">
+          <li class="track-module" data-module-id="comp-intro" data-section="companion" data-fw="ardupilot">
             <span class="track-module__num">01</span>
             <a class="track-module__title" href="m/comp-intro.html">Companion: зачем и где граница</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~2 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~2 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="comp-mavlink" data-section="companion">
+          <li class="track-module" data-module-id="comp-mavlink" data-section="companion" data-fw="ardupilot px4">
             <span class="track-module__num">02</span>
             <a class="track-module__title" href="m/comp-mavlink.html">MAVLink и MAVSDK</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="mav-protocol" data-section="companion">
+          <li class="track-module" data-module-id="mav-protocol" data-section="companion" data-fw="ardupilot px4">
             <span class="track-module__num">03</span>
             <a class="track-module__title" href="m/mav-protocol.html">MAVLink изнутри: кадр, CRC, диалекты, подпись</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="mav-services" data-section="companion">
+          <li class="track-module" data-module-id="mav-services" data-section="companion" data-fw="ardupilot px4">
             <span class="track-module__num">04</span>
             <a class="track-module__title" href="m/mav-services.html">Микросервисы MAVLink: команды, параметры, миссии, потоки</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="mav-sdk" data-section="companion">
+          <li class="track-module" data-module-id="mav-sdk" data-section="companion" data-fw="ardupilot px4">
             <span class="track-module__num">05</span>
             <a class="track-module__title" href="m/mav-sdk.html">Библиотеки над MAVLink: pymavlink, MAVSDK, MAVROS — что и когда</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
           <li class="track-module" data-module-id="comp-esp32" data-section="companion">
             <span class="track-module__num">06</span>
@@ -927,50 +928,50 @@
             <a class="track-module__title" href="m/comp-own-distro.html">Свой бортовой дистрибутив: Buildroot, Yocto или собранная Raspberry Pi OS</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~6 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="comp-jetson-nano" data-section="companion">
+          <li class="track-module" data-module-id="comp-jetson-nano" data-section="companion" data-fw="ardupilot px4">
             <span class="track-module__num">13</span>
             <a class="track-module__title" href="m/comp-jetson-nano.html">Jetson Nano как компаньон: что он может, чего нет и как выжать максимум</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="mav-routing" data-section="companion">
+          <li class="track-module" data-module-id="mav-routing" data-section="companion" data-fw="ardupilot px4">
             <span class="track-module__num">14</span>
             <a class="track-module__title" href="m/mav-routing.html">Маршрутизация и транспорт MAVLink: радио, 4G, несколько GCS</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="f-remote-id-security" data-section="foundation">
+          <li class="track-module" data-module-id="f-remote-id-security" data-section="foundation" data-fw="ardupilot">
             <span class="track-module__num">15</span>
             <a class="track-module__title" href="m/f-remote-id-security.html">Remote ID и безопасность аппарата: трансляция, подпись MAVLink, защита прошивки</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="foundation">Фундамент</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="foundation">Фундамент</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="mav-component" data-section="companion">
+          <li class="track-module" data-module-id="mav-component" data-section="companion" data-fw="ardupilot px4">
             <span class="track-module__num">16</span>
             <a class="track-module__title" href="m/mav-component.html">Свой компонент MAVLink: датчик, параметры, сообщения</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="payload-gimbal" data-section="companion">
+          <li class="track-module" data-module-id="payload-gimbal" data-section="companion" data-fw="ardupilot">
             <span class="track-module__num">17</span>
             <a class="track-module__title" href="m/payload-gimbal.html">Подвесы и полезная нагрузка: MAVLink Gimbal v2, камера, сброс</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ap-companion" data-section="ardupilot">
+          <li class="track-module" data-module-id="ap-companion" data-section="ardupilot" data-fw="ardupilot">
             <span class="track-module__num">18</span>
             <a class="track-module__title" href="m/ap-companion.html">Companion + ArduPilot: управление из кода</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ardupilot">ArduPilot</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="mav-multi-vehicle" data-section="companion">
+          <li class="track-module" data-module-id="mav-multi-vehicle" data-section="companion" data-fw="ardupilot">
             <span class="track-module__num">19</span>
             <a class="track-module__title" href="m/mav-multi-vehicle.html">Несколько аппаратов: адресация, разнесение, строй и супервизор</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-custom" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-custom" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">20</span>
             <a class="track-module__title" href="m/bf-custom.html">Свои сборки прошивок</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L4 — Эксперт">L4</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="fw-reading" data-section="companion">
+          <li class="track-module" data-module-id="fw-reading" data-section="companion" data-fw="betaflight ardupilot">
             <span class="track-module__num">21</span>
             <a class="track-module__title" href="m/fw-reading.html">Как читать исходники прошивки: Betaflight и ArduPilot</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L4 — Эксперт">L4</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">Betaflight</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag" title="L4 — Эксперт">L4</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
           <li class="track-module" data-module-id="eng-docs" data-section="companion">
             <span class="track-module__num">22</span>
@@ -982,20 +983,20 @@
             <a class="track-module__title" href="m/eng-systems.html">Системная инженерия: требования, FMEA, документация, тесты</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L4 — Эксперт">L4</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="eng-ci-configs" data-section="companion">
+          <li class="track-module" data-module-id="eng-ci-configs" data-section="companion" data-fw="betaflight ardupilot">
             <span class="track-module__num">24</span>
             <a class="track-module__title" href="m/eng-ci-configs.html">CI и версионирование конфигов и кода</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">Betaflight</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
           <li class="track-module" data-module-id="eng-career" data-section="companion">
             <span class="track-module__num">25</span>
             <a class="track-module__title" href="m/eng-career.html">Профессия в беспилотниках: роли, навыки, сертификаты, портфолио</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L1 — Оператор">L1</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ops-applications" data-section="foundation">
+          <li class="track-module" data-module-id="ops-applications" data-section="foundation" data-fw="ardupilot">
             <span class="track-module__num">26</span>
             <a class="track-module__title" href="m/ops-applications.html">Прикладные сегменты: агро, инспекция, доставка, шоу</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="foundation">Фундамент</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="foundation">Фундамент</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
         </ol>
         <a class="gc-card capstone-card" href="cap/cap-own-logic.html" data-module-id="cap-own-logic">
@@ -1042,40 +1043,40 @@
             <a class="track-module__title" href="m/per-edge-ml.html">ML на борту: бюджет, квантование, оценка, сопровождение</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L4 — Эксперт">L4</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="per-visual-nav" data-section="companion">
+          <li class="track-module" data-module-id="per-visual-nav" data-section="companion" data-fw="ardupilot px4">
             <span class="track-module__num">06</span>
             <a class="track-module__title" href="m/per-visual-nav.html">Визуальная навигация: оптический поток, VIO, SLAM обзорно</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L4 — Эксперт">L4</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L4 — Эксперт">L4</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="nav-vtrn" data-section="companion">
+          <li class="track-module" data-module-id="nav-vtrn" data-section="companion" data-fw="ardupilot px4">
             <span class="track-module__num">07</span>
             <a class="track-module__title" href="m/nav-vtrn.html">Ориентирование по местности камерой: кадр против карты, визуальная одометрия и возврат без GNSS</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~6 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~6 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="per-mapping" data-section="companion">
+          <li class="track-module" data-module-id="per-mapping" data-section="companion" data-fw="ardupilot px4">
             <span class="track-module__num">08</span>
             <a class="track-module__title" href="m/per-mapping.html">Картографирование: съёмка, геопривязка, фотограмметрия</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="per-landing" data-section="companion">
+          <li class="track-module" data-module-id="per-landing" data-section="companion" data-fw="ardupilot px4">
             <span class="track-module__num">09</span>
             <a class="track-module__title" href="m/per-landing.html">Точная посадка по маркеру: ArUco, LANDING_TARGET, PLND</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L4 — Эксперт">L4</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L4 — Эксперт">L4</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="per-depth-avoid" data-section="companion">
+          <li class="track-module" data-module-id="per-depth-avoid" data-section="companion" data-fw="ardupilot px4">
             <span class="track-module__num">10</span>
             <a class="track-module__title" href="m/per-depth-avoid.html">Глубина и обход препятствий: датчики, OBSTACLE_DISTANCE, алгоритмы</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L4 — Эксперт">L4</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L4 — Эксперт">L4</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="per-tracking" data-section="companion">
+          <li class="track-module" data-module-id="per-tracking" data-section="companion" data-fw="ardupilot px4">
             <span class="track-module__num">11</span>
             <a class="track-module__title" href="m/per-tracking.html">Слежение и управление по цели</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L4 — Эксперт">L4</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L4 — Эксперт">L4</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="per-vision-pipeline" data-section="companion">
+          <li class="track-module" data-module-id="per-vision-pipeline" data-section="companion" data-fw="ardupilot px4">
             <span class="track-module__num">12</span>
             <a class="track-module__title" href="m/per-vision-pipeline.html">Машинное зрение на борту от и до: калибровка → детекция → трекинг → геопривязка → команда</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~8 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~8 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
         </ol>
         <a class="gc-card capstone-card" href="cap/cap-perception.html" data-module-id="cap-perception">
@@ -1098,87 +1099,87 @@
         </div>
         <div class="gc-progress" role="progressbar" aria-label="Пройдено в треке «Электив: INAV»" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="inav-intro,inav-gps,inav-setup-scratch,inav-sensors-extra,inav-mc-tuning,inav-blackbox,inav-cli-backup,inav-setup-wing,inav-osd-hd,inav-adjustments,inav-telemetry-gcs,inav-missions,inav-wing,inav-geozones-landing,inav-mixer-vtol,inav-ipf,inav-led-pinio-beeper" style="--gc-value: 0%"></div>
         <ol class="track__modules">
-          <li class="track-module" data-module-id="inav-intro" data-section="inav">
+          <li class="track-module" data-module-id="inav-intro" data-section="inav" data-fw="inav">
             <span class="track-module__num">01</span>
             <a class="track-module__title" href="m/inav-intro.html">Введение в INAV</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L1 — Оператор">L1</span><span class="gc-tag">~2 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-gps" data-section="inav">
+          <li class="track-module" data-module-id="inav-gps" data-section="inav" data-fw="inav">
             <span class="track-module__num">02</span>
             <a class="track-module__title" href="m/inav-gps.html">GPS, компас и RTH в INAV</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-setup-scratch" data-section="inav">
+          <li class="track-module" data-module-id="inav-setup-scratch" data-section="inav" data-fw="inav">
             <span class="track-module__num">03</span>
             <a class="track-module__title" href="m/inav-setup-scratch.html">INAV с нуля: GPS-квадрокоптер</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~7 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-sensors-extra" data-section="inav">
+          <li class="track-module" data-module-id="inav-sensors-extra" data-section="inav" data-fw="inav">
             <span class="track-module__num">04</span>
             <a class="track-module__title" href="m/inav-sensors-extra.html">Дополнительные датчики INAV: дальномер и SURFACE, оптический поток, пито, температура</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-mc-tuning" data-section="inav">
+          <li class="track-module" data-module-id="inav-mc-tuning" data-section="inav" data-fw="inav">
             <span class="track-module__num">05</span>
             <a class="track-module__title" href="m/inav-mc-tuning.html">Настройка мультиротора в INAV: PID, рейты, фильтры, EZ Tune и навигационные PID</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~6 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-blackbox" data-section="inav">
+          <li class="track-module" data-module-id="inav-blackbox" data-section="inav" data-fw="inav">
             <span class="track-module__num">06</span>
             <a class="track-module__title" href="m/inav-blackbox.html">Логи INAV: Blackbox, разбор навигации и failsafe, свой скрипт на CSV</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-cli-backup" data-section="inav">
+          <li class="track-module" data-module-id="inav-cli-backup" data-section="inav" data-fw="inav">
             <span class="track-module__num">07</span>
             <a class="track-module__title" href="m/inav-cli-backup.html">CLI INAV: все команды, diff/dump и профили, бэкап, восстановление и переезд 7 → 8 → 9</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~4.5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-setup-wing" data-section="inav">
+          <li class="track-module" data-module-id="inav-setup-wing" data-section="inav" data-fw="inav">
             <span class="track-module__num">08</span>
             <a class="track-module__title" href="m/inav-setup-wing.html">INAV с нуля: крыло</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~7 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-osd-hd" data-section="inav">
+          <li class="track-module" data-module-id="inav-osd-hd" data-section="inav" data-fw="inav">
             <span class="track-module__num">09</span>
             <a class="track-module__title" href="m/inav-osd-hd.html">OSD в INAV: аналог и HD (DJI O3/O4, Walksnail, HDZero), раскладки, тревоги, свои элементы</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~4.5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-adjustments" data-section="inav">
+          <li class="track-module" data-module-id="inav-adjustments" data-section="inav" data-fw="inav">
             <span class="track-module__num">10</span>
             <a class="track-module__title" href="m/inav-adjustments.html">Подстройки в полёте INAV: adjrange, стик-команды, профили, OSD-меню</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~3.5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-telemetry-gcs" data-section="inav">
+          <li class="track-module" data-module-id="inav-telemetry-gcs" data-section="inav" data-fw="inav">
             <span class="track-module__num">11</span>
             <a class="track-module__title" href="m/inav-telemetry-gcs.html">Телеметрия и связь INAV: CRSF/SmartPort/LTM/MAVLink, MSP RC, Bluetooth и наземные станции</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-missions" data-section="inav">
+          <li class="track-module" data-module-id="inav-missions" data-section="inav" data-fw="inav">
             <span class="track-module__num">12</span>
             <a class="track-module__title" href="m/inav-missions.html">Миссии INAV: waypoints и CLI wp</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~2 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-wing" data-section="inav">
+          <li class="track-module" data-module-id="inav-wing" data-section="inav" data-fw="inav">
             <span class="track-module__num">13</span>
             <a class="track-module__title" href="m/inav-wing.html">Крыло на INAV: миксер, автозапуск, autotune</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-geozones-landing" data-section="inav">
+          <li class="track-module" data-module-id="inav-geozones-landing" data-section="inav" data-fw="inav">
             <span class="track-module__num">14</span>
             <a class="track-module__title" href="m/inav-geozones-landing.html">Геозоны, safehome, trackback и автопосадка крыла в INAV</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-mixer-vtol" data-section="inav">
+          <li class="track-module" data-module-id="inav-mixer-vtol" data-section="inav" data-fw="inav">
             <span class="track-module__num">15</span>
             <a class="track-module__title" href="m/inav-mixer-vtol.html">Миксер INAV целиком: mmix/smix, выходы и таймеры, флапероны, подвесы, mixer profiles и VTOL</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~6 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-ipf" data-section="inav">
+          <li class="track-module" data-module-id="inav-ipf" data-section="inav" data-fw="inav">
             <span class="track-module__num">16</span>
             <a class="track-module__title" href="m/inav-ipf.html">INAV Programming Framework</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-led-pinio-beeper" data-section="inav">
+          <li class="track-module" data-module-id="inav-led-pinio-beeper" data-section="inav" data-fw="inav">
             <span class="track-module__num">17</span>
             <a class="track-module__title" href="m/inav-led-pinio-beeper.html">Свет, PINIO, пищалка и триггер камеры в INAV</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~3.5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -1201,72 +1202,72 @@
         </div>
         <div class="gc-progress" role="progressbar" aria-label="Пройдено в треке «Электив: PX4»" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="px4-intro,px4-setup-scratch,px4-safety-return,px4-rc-tuning,px4-logs,px4-outputs-servos,px4-architecture,px4-console-params,px4-hardware-peripherals,px4-camera-gimbal,px4-setup-vtol,px4-control,px4-ros2,px4-companion-jetson" style="--gc-value: 0%"></div>
         <ol class="track__modules">
-          <li class="track-module" data-module-id="px4-intro" data-section="px4">
+          <li class="track-module" data-module-id="px4-intro" data-section="px4" data-fw="px4">
             <span class="track-module__num">01</span>
             <a class="track-module__title" href="m/px4-intro.html">Введение в PX4</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~2 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-setup-scratch" data-section="px4">
+          <li class="track-module" data-module-id="px4-setup-scratch" data-section="px4" data-fw="px4">
             <span class="track-module__num">02</span>
             <a class="track-module__title" href="m/px4-setup-scratch.html">PX4 с нуля: Vehicle Setup в QGroundControl</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~7 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-safety-return" data-section="px4">
+          <li class="track-module" data-module-id="px4-safety-return" data-section="px4" data-fw="px4">
             <span class="track-module__num">03</span>
             <a class="track-module__title" href="m/px4-safety-return.html">PX4: арм, failsafe, Return и геозона — полная матрица</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~6 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-rc-tuning" data-section="px4">
+          <li class="track-module" data-module-id="px4-rc-tuning" data-section="px4" data-fw="px4">
             <span class="track-module__num">04</span>
             <a class="track-module__title" href="m/px4-rc-tuning.html">PX4: режимы на тумблерах, AUX-каналы и подстройка в полёте (RC_MAP_PARAM)</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-logs" data-section="px4">
+          <li class="track-module" data-module-id="px4-logs" data-section="px4" data-fw="px4">
             <span class="track-module__num">05</span>
             <a class="track-module__title" href="m/px4-logs.html">Логи PX4: ULog, Flight Review и свой разбор на pyulog</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-outputs-servos" data-section="px4">
+          <li class="track-module" data-module-id="px4-outputs-servos" data-section="px4" data-fw="px4">
             <span class="track-module__num">06</span>
             <a class="track-module__title" href="m/px4-outputs-servos.html">Выходы PX4: функции, таймеры, сервы, поверхности, реле</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-architecture" data-section="px4">
+          <li class="track-module" data-module-id="px4-architecture" data-section="px4" data-fw="px4">
             <span class="track-module__num">07</span>
             <a class="track-module__title" href="m/px4-architecture.html">Архитектура PX4: модули и uORB</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-console-params" data-section="px4">
+          <li class="track-module" data-module-id="px4-console-params" data-section="px4" data-fw="px4">
             <span class="track-module__num">08</span>
             <a class="track-module__title" href="m/px4-console-params.html">Консоль и параметры PX4: nsh/pxh, param, listener, status, бэкап</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-hardware-peripherals" data-section="px4">
+          <li class="track-module" data-module-id="px4-hardware-peripherals" data-section="px4" data-fw="px4">
             <span class="track-module__num">09</span>
             <a class="track-module__title" href="m/px4-hardware-peripherals.html">Периферия PX4: GPS/компас, дальномер, airspeed, телеметрия, DroneCAN, OSD, LED и пищалка</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~6 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-camera-gimbal" data-section="px4">
+          <li class="track-module" data-module-id="px4-camera-gimbal" data-section="px4" data-fw="px4">
             <span class="track-module__num">10</span>
             <a class="track-module__title" href="m/px4-camera-gimbal.html">PX4: подвес, триггер камеры и геотеги</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-setup-vtol" data-section="px4">
+          <li class="track-module" data-module-id="px4-setup-vtol" data-section="px4" data-fw="px4">
             <span class="track-module__num">11</span>
             <a class="track-module__title" href="m/px4-setup-vtol.html">PX4 с нуля: самолёт и VTOL</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~6 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-control" data-section="px4">
+          <li class="track-module" data-module-id="px4-control" data-section="px4" data-fw="px4">
             <span class="track-module__num">12</span>
             <a class="track-module__title" href="m/px4-control.html">Контуры управления и тюнинг PX4</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-ros2" data-section="px4">
+          <li class="track-module" data-module-id="px4-ros2" data-section="px4" data-fw="px4">
             <span class="track-module__num">13</span>
             <a class="track-module__title" href="m/px4-ros2.html">PX4 и ROS 2: uXRCE-DDS и offboard</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L4 — Эксперт">L4</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="px4-companion-jetson" data-section="px4">
+          <li class="track-module" data-module-id="px4-companion-jetson" data-section="px4" data-fw="px4">
             <span class="track-module__num">14</span>
             <a class="track-module__title" href="m/px4-companion-jetson.html">PX4 + Jetson Orin: companion по UART, MAVLink и uXRCE-DDS</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="px4">PX4</span><span class="gc-tag" title="L4 — Эксперт">L4</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -1335,35 +1336,35 @@
         </div>
         <div class="gc-progress" role="progressbar" aria-label="Пройдено в треке «Электив: ROS 2 на борту»" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="ros2-basics,ros2-px4,ros2-ardupilot,ros2-app-arch,ros2-nav,ros2-from-ros1" style="--gc-value: 0%"></div>
         <ol class="track__modules">
-          <li class="track-module" data-module-id="ros2-basics" data-section="ros2">
+          <li class="track-module" data-module-id="ros2-basics" data-section="ros2" data-fw="ardupilot px4">
             <span class="track-module__num">01</span>
             <a class="track-module__title" href="m/ros2-basics.html">ROS 2 для борта: узлы, топики, QoS, tf2, bag</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ros2">ROS 2</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ros2">ROS 2</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ros2-px4" data-section="ros2">
+          <li class="track-module" data-module-id="ros2-px4" data-section="ros2" data-fw="px4">
             <span class="track-module__num">02</span>
             <a class="track-module__title" href="m/ros2-px4.html">ROS 2 + PX4: uXRCE-DDS, offboard-узел как автомат состояний</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ros2">ROS 2</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~6 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ros2">ROS 2</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~6 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ros2-ardupilot" data-section="ros2">
+          <li class="track-module" data-module-id="ros2-ardupilot" data-section="ros2" data-fw="ardupilot">
             <span class="track-module__num">03</span>
             <a class="track-module__title" href="m/ros2-ardupilot.html">ROS 2 + ArduPilot: AP_DDS и MAVROS, один узел — два маршрута</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ros2">ROS 2</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ros2">ROS 2</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ros2-app-arch" data-section="ros2">
+          <li class="track-module" data-module-id="ros2-app-arch" data-section="ros2" data-fw="ardupilot px4">
             <span class="track-module__num">04</span>
             <a class="track-module__title" href="m/ros2-app-arch.html">Архитектура бортового приложения на ROS 2: узлы, lifecycle, watchdog</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ros2">ROS 2</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ros2">ROS 2</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ros2-nav" data-section="ros2">
+          <li class="track-module" data-module-id="ros2-nav" data-section="ros2" data-fw="ardupilot px4">
             <span class="track-module__num">05</span>
             <a class="track-module__title" href="m/ros2-nav.html">Навигация и обход препятствий: карты, планировщики, уставки</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ros2">ROS 2</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ros2">ROS 2</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="ros2-from-ros1" data-section="ros2">
+          <li class="track-module" data-module-id="ros2-from-ros1" data-section="ros2" data-fw="ardupilot px4">
             <span class="track-module__num">06</span>
             <a class="track-module__title" href="m/ros2-from-ros1.html">Из ROS 1 в ROS 2: читать старые проекты и переносить их</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ros2">ROS 2</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="ros2">ROS 2</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag fw-chip">PX4</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
         </ol>
         <p class="track__control"><a href="pages/control.html?block=ros2">Контрольный тест блока</a> <span class="gc-muted">— вопросы из всех модулей трека, самопроверка</span></p>
