@@ -168,6 +168,8 @@ for n in (1, 2, 3):
 for rate in (1_000_000, 500_000):
     print(f"   {rate // 1000} kbit/s: bit time {1e9 / rate:.0f} ns")
 ```
+**How to run it.** Make a folder on your computer, for example `uav-labs`, save the block there as `periph_lab.py`, open a terminal in that folder and type `python3 periph_lab.py`. It needs only Python 3, no extra packages, and no drone or board: it is pure arithmetic and finishes in under a second. It prints four numbered blocks, one per check. In block 1, find the row with your bus capacitance (the lesson's examples use 100 pF) and your clock: the total of your pull-ups must lie between Rp_min on the first line and that Rp_max. Block 2 lists only the sensor pairs that can share an address; a pair matters only if both chips are on the same bus. In block 3, find your GPS baud rate and update rate: above 100 % the line cannot carry the stream, and updates are lost. Block 4 is the resistance you should measure between CAN_H and CAN_L. If your run prints the same numbers as below, the copy is complete; if it stops with an error, part of the block was not copied.
+
 Output of `python3 periph_lab.py` (2026-11-26):
 ```
 1) I2C pull-up window at 3.3 V: Rp_min = 967 Ohm
