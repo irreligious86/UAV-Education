@@ -1,7 +1,7 @@
 {
  "ardupilot": {
-  "note": "first measurement",
-  "per100": 4.5
+  "note": "aero-wing moved out to design",
+  "per100": 4.0
  },
  "betaflight": {
   "note": "first measurement",
@@ -11,7 +11,8 @@
   "per100": 0.3
  },
  "design": {
-  "per100": 0.0
+  "note": "raised on purpose: aero-wing moved here from ardupilot unchanged; its English style pass is still to do",
+  "per100": 1.4
  },
  "electronics": {
   "note": "first measurement",

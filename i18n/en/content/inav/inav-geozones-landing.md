@@ -234,6 +234,8 @@ geozone vertex 2 0 499991000 299979000
 geozone vertex 2 1 6000 0
 ```
 
+**What this block is.** Zone lines from a CLI config, for decoding on paper. Each `geozone` line follows `geozone <id> <shape> <type> <min alt> <max alt> <sea level> <action> <vertex count>` from the theory, and each `geozone vertex` line is `geozone vertex <zone id> <vertex idx> <lat> <lon>`, with the coordinates in degrees × 10⁷ and, for a circle, the radius in vertex 1. On your own board, `geozone` and `geozone vertex` typed without arguments in the CLI tab of INAV Configurator print the same tables. Make one row per zone: shape, type, altitudes in meters, action, then the vertices in local meters with the factors given above.
+
 For each zone write down the shape, the type, the altitude range in meters, the action. Convert the vertices to local meters. Zone 0 has a slanted northern side: find its equation N(E).
 
 ### Step 2. Eight positions
@@ -260,6 +262,8 @@ safehome 2 0 500004500 300007000
 safehome 3 1 500012600 299986000
 ```
 
+**What this block is.** Four safehome lines, for reading: each is `safehome <n> <enabled> <lat> <lon>` from the theory, with the coordinates in degrees × 10⁷. Turn each one into local meters north and east of the origin with the factors above, then into a distance; that is the whole calculation. On your own board, `safehome` in the CLI tab prints the same list.
+
 Arming at the origin, `safehome_max_distance = 20000`. Calculate the distances and name the selected index. Where does the aircraft go with `safehome_usage_mode = RTH_FS` and RTH from the switch? What happens with `safehome_max_distance = 15000`?
 
 ### Step 4. Build the approach
@@ -284,6 +288,8 @@ fwapproach 0 5000 0 1 270 -180 0
 set nav_rth_allow_landing = NEVER
 set safehome_usage_mode = RTH
 ```
+
+**What this block is.** A config as `diff all` would show it, for reading, not for pasting: it holds the three reasons. Decode the `geozone` lines as in step 1, then count the `geozone vertex` lines against the vertex count, and read the `fwapproach` line in the format `fwapproach <index> <approach alt> <land alt> <direction> <heading1> <heading2> <sea level>` from the theory, checking which safehome its index belongs to.
 
 The owner expects: the zone keeps the wing inside the field, and on RTH it lands at safehome 3 with an approach heading of 270° or 180°. Name three reasons why neither will happen. (The landing prohibition `nav_rth_allow_landing = NEVER` as a fixed-wing failsafe setting is covered in `inav-setup-wing`.)
 
