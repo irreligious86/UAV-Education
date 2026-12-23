@@ -31,14 +31,14 @@ The driver: a receive ring buffer fed by an interrupt/DMA, a protocol frame pars
 
 ### I2C
 Synchronous, two open-drain lines with pull-ups: SCL and SDA. The master generates the clock; a transaction: START (SDA↓ while SCL=1) → a 7-bit address + the R/W bit → an ACK from the target (SDA↓ on the 9th clock) → data bytes with ACK/NACK → STOP. Reading a register:
-- START
-- address+W
-- the register number
-- a **repeated START**
-- address+R
-- the data
-- NACK on the last byte
-- STOP
+1. START
+2. address+W
+3. the register number
+4. a **repeated START**
+5. address+R
+6. the data
+7. NACK on the last byte
+8. STOP
 Speeds: 100/400 kHz (Fast-mode), 1 MHz (Fast-mode Plus). Limits: bus capacitance ≤ 400 pF (up to Fast-mode; 550 pF in Fast-mode Plus) → wires up to ~30–50 cm, pull-ups of 2.2–4.7 kΩ (lower values give sharper edges and more current). Errors:
 - NACK on the address (no device/wrong address/no power)
 - NACK on data
@@ -129,14 +129,14 @@ In `app_main`, set the bus up once with `i2c_param_config(I2C_NUM_0, &conf)`, wh
 
 ### Step 2. The analyzer
 Capture the transaction:
-- START
-- address+W
-- 0xF7
-- repeated START
-- address+R
-- 6 bytes
-- NACK
-- STOP
+1. START
+2. address+W
+3. 0xF7
+4. repeated START
+5. address+R
+6. 6 bytes
+7. NACK
+8. STOP
 Match the bytes with the output. Write down the transaction duration at 400 kHz (expect ~0.2 ms).
 
 ### Step 3. Break the bus
