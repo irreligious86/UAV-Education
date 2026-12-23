@@ -1242,7 +1242,8 @@ body.page-wide::before {
 .path-card > strong { font-family: var(--gc-font-mono); font-weight: 500; font-size: 20px; letter-spacing: .02em; text-transform: uppercase; }
 
 /* the chart itself: one ruled cell per leg (track or path stage) */
-.route__legs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); border-top: 1px solid var(--gc-line); border-left: 1px solid var(--gc-line); background: var(--gc-surface-100); }
+/* auto-fit: a path with three stages spreads them over the whole width instead of leaving empty slots (Alex 23 Dec) */
+.route__legs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); border-top: 1px solid var(--gc-line); border-left: 1px solid var(--gc-line); background: var(--gc-surface-100); }
 .route__legs > li { min-width: 0; border-right: 1px solid var(--gc-line); border-bottom: 1px solid var(--gc-line); }
 a.route__leg { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px var(--gc-space-3); align-content: start; height: 100%; box-sizing: border-box; padding: var(--gc-space-3); color: var(--gc-ink); text-decoration: none; transition: background-color .2s ease; }
 a.route__leg:hover, a.route__leg:focus-visible { background: color-mix(in srgb, var(--gc-accent-hud) 10%, transparent); }
