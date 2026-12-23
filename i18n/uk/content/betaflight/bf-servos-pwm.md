@@ -25,7 +25,7 @@ related:
 next:
   - payload-gimbal
 source: i18n/en/content/betaflight/bf-servos-pwm.md
-source_hash: 32943e515462
+source_hash: a20c6e5d6b11
 ---
 
 ## summary
@@ -152,7 +152,7 @@ DShot буває двох видів. **Timer + DMA**: кожен моторни
 ## practice
 > **Паспорт лабораторної**
 > - **Мета:** за картою таймерів вибрати пад для серви, що не ламає DShot, розрахувати імпульс підвісу і `smix`, потім підключити серву від окремого BEC і перевірити стабілізацію камери
-> - **Обладнання та ПЗ:** Python (`bf-servos-pwm.servo_lab.py`), конфіг плати з `betaflight/config` і вихідний код 4.5; плата (приклад — SPEEDYBEEF405V4), серва, окремий BEC 5–6 В, конденсатор, мультиметр, сервотестер або осцилограф
+> - **Обладнання та ПЗ:** Python (`examples/bf-servos-pwm/servo_lab.py`), конфіг плати з `betaflight/config` і вихідний код 4.5; плата (приклад — SPEEDYBEEF405V4), серва, окремий BEC 5–6 В, конденсатор, мультиметр, сервотестер або осцилограф
 > - **Вихідні дані:** таблиця `fullTimerHardware[]` і константи `servos.h`; даташит серви (мкс/°); правила `smix` елевонів літаючого крила
 > - **Кроки:** 1–6 — розрахунок на Python-моделі (таймери, пади, виходи, CAMSTAB, `smix`, частота кадрів); залізо: 1–7 — стіл без пропів (збірка, `resource`, живлення, імпульс, Servos, мотори, підвіс); політ — за бажанням
 > - **Очікуваний результат:** таблиця таймерів у нотатках; вибраний пад; розрахунок `rate` та імпульсу за 10° і 20°; `timer show` після `save`; струм серви на упорі; кут камери за нахилу рами
@@ -160,11 +160,15 @@ DShot буває двох видів. **Timer + DMA**: кожен моторни
 > - **Типові помилки:** пад серви на каналі таймера моторів — два мотори не крутяться або смикаються; M5 з увімкненим `dshot_bitbang`; `rate` залишено 100 — камера йде на 36°; серва від 5 В FC — перезавантаження
 > - **Безпека:** стіл — пропи зняті, АКБ через «димовловлювач»; переривання (зняти живлення, повернути `diff all` «до») — запах, гарячий BEC або серва, перезавантаження FC, мотори смикаються, серва гуде довше ніж 2 с; політ — 1–2 м в ANGLE, нікого ближче ніж 15 м; переривання — картинка трясеться сильніше, ніж без стабілізації, скидання FC, просідання 5 В в OSD
 
-Основний шлях — Python-модель. Скрипт і вивід знято на вихідному коді 4.5.x (гілка `4.5-maintenance`, коміт `7dcc851`: у `version.h` стоїть 4.5.6, але такого випуску немає; останній випуск 4.5.5, код `src/` збігається з ним, крім номера версії у `version.h`) і конфігу гілки `4.5-config`; формули `servos.c` (`servoTable()`, `servoMixer()`, `writeServos()`) у 2025.12 не змінилися, а драйвери таймерів переїхали з `src/main/drivers/stm32/` у `src/platform/STM32/`, тому шлях до `timer_stm32f4xx.c` для дерева 2025.12 інший. Betaflight SITL (4.5 і 2025.12) зібрано без `USE_SERVOS` (умова `!defined(SITL)` у `common_pre.h`), а збирання SITL у цьому середовищі однаково заборонено політикою. Скрипт `bf-servos-pwm.servo_lab.py` (робоча папка курсу, етап 6) читає конфіг плати з `betaflight/config` гілки `4.5-config` і вихідний код 4.5: таблицю `fullTimerHardware[]` (`timer_stm32f4xx.c`), константи `servos.h`, `servos.c`, `dshot_dpwm.h`. Потім він повторює `timerGetByTagAndIndex()`, `servoDevInit()`, `writeServos()`, `servoTable()` і `servoMixer()` з цілочисельною арифметикою C. Усе нижче — реальний прогін.
+Основний шлях — Python-модель. Вивід нижче — реальний прогін на вихідному коді 4.5.5 (гілка `4.5-maintenance` дає те саме) і конфігу плати з гілки `4.5-config`; формули `servos.c` (`servoTable()`, `servoMixer()`, `writeServos()`) у 2025.12 не змінилися, а драйвери таймерів переїхали з `src/main/drivers/stm32/` у `src/platform/STM32/`, тому шлях до `timer_stm32f4xx.c` для дерева 2025.12 інший. Betaflight SITL (4.5 і 2025.12) зібрано без `USE_SERVOS` (умова `!defined(SITL)` у `common_pre.h`), тож серву в симуляторі не спробуєш. Скрипт `examples/bf-servos-pwm/servo_lab.py` читає конфіг плати з `betaflight/config` гілки `4.5-config` і вихідний код 4.5: таблицю `fullTimerHardware[]` (`timer_stm32f4xx.c`), константи `servos.h`, `servos.c`, `dshot_dpwm.h`. Потім він повторює `timerGetByTagAndIndex()`, `servoDevInit()`, `writeServos()`, `servoTable()` і `servoMixer()` з цілочисельною арифметикою C.
+
+**Як його запустити.** Файл лежить у файлах курсу (кнопка «Файли лаби» цього уроку або `git clone` курсу). Потрібен лише Python 3: ні пакетів, ні польотника. Скрипту потрібні два завантаження: вихідний код Betaflight 4.5 (близько 170 МБ) і репозиторій конфігів плат `betaflight/config` (близько 6 МБ, гілка `4.5-config`). Це перші дві команди в кроці 1. Третю запускай із папки курсу, тієї, де лежить `examples/`: першим аргументом шлях до `config.h` своєї плати, другим — до папки `src/main` вихідного коду. Скрипт друкує шість розділів, від `== 1.` до `== 6.`, по одному на крок нижче, і нічого не зберігає. Модель написана для STM32F405; для іншого процесора скрипт чесно зупиниться. Якщо він зупинився з `expected firmware code not found`, у цьому вихідному коді змінився шматок логіки, який повторює модель.
 
 ### Крок 1. Карта таймерів справжньої плати
-```
-python3 -I bf-servos-pwm.servo_lab.py configs/SPEEDYBEEF405V4/config.h ~/src/betaflight-4.5/src/main
+```bash
+git clone --depth 1 -b 4.5.5 https://github.com/betaflight/betaflight.git ~/src/betaflight-4.5
+git clone --depth 1 -b 4.5-config https://github.com/betaflight/config.git ~/src/betaflight-config
+python3 -I examples/bf-servos-pwm/servo_lab.py ~/src/betaflight-config/configs/SPEEDYBEEF405V4/config.h ~/src/betaflight-4.5/src/main
 ```
 
 Ядро розбору — номер входження піна в таблиці таймерів (`TIMER_PIN_MAP(i, pin, occurrence, dmaopt)`):
@@ -180,37 +184,40 @@ def timer_by_occurrence(rows, pin, occ):
 ```
 
 ```text
-== 2. Timer map of SPEEDYBEEF405V4 (STM32F405), dshot_bitbang default DSHOT_BITBANG_OFF ==
+== 1. Timer map of SPEEDYBEEF405V4 (STM32F405), dshot_bitbang default DSHOT_BITBANG_OFF ==
 resource         pin   timer  ch       clock  dmaopt
-MOTOR1           B06   TIM4   CH1      84 MHz    0
-MOTOR2           B07   TIM4   CH2      84 MHz    0
-MOTOR3           B00   TIM3   CH3      84 MHz    0
-MOTOR4           B01   TIM3   CH4      84 MHz    0
-MOTOR5           C08   TIM8   CH3     168 MHz    0
-MOTOR6           C09   TIM8   CH4     168 MHz    0
-MOTOR7           B10   TIM2   CH3      84 MHz    0
-MOTOR8           A15   TIM2   CH1      84 MHz    0
-SERVO1           B15   TIM12  CH2      84 MHz   -1
-CAMERA_CONTROL   B14   TIM12  CH1      84 MHz   -1
-LED_STRIP        A08   TIM1   CH1     168 MHz    0
-RX_PPM/UART2_RX  A03   TIM9   CH2     168 MHz   -1
+MOTOR1           B06   TIM4   CH1     84 MHz    0
+MOTOR2           B07   TIM4   CH2     84 MHz    0
+MOTOR3           B00   TIM3   CH3     84 MHz    0
+MOTOR4           B01   TIM3   CH4     84 MHz    0
+MOTOR5           C08   TIM8   CH3    168 MHz    0
+MOTOR6           C09   TIM8   CH4    168 MHz    0
+MOTOR7           B10   TIM2   CH3     84 MHz    0
+MOTOR8           A15   TIM2   CH1     84 MHz    0
+SERVO1           B15   TIM12  CH2     84 MHz   -1
+CAMERA_CONTROL   B14   TIM12  CH1     84 MHz   -1
+LED_STRIP        A08   TIM1   CH1    168 MHz    0
+RX_PPM/UART2_RX  A03   TIM9   CH2    168 MHz   -1
 ```
 
 Пад S9 (B15) уже призначено як `SERVO 1` у конфігу плати, але він ділить TIM12 із CAMERA_CONTROL (B14). `USE_CAMERA_CONTROL` вмикається автоматично, якщо у плати є `CAMERA_CONTROL_PIN` і у збірці є VTX (`common_post.h`).
 
 ### Крок 2. Які пади витримають 50 Гц за DShot600
 ```text
+== 2. Pads for a 50 Hz servo with DShot600 on MOTOR1-4 (TIM3, TIM4) ==
 TIM3: DShot600 needs PSC 6 ARR 19 (bit 1.667 us); a 50 Hz servo needs PSC 83 ARR 19999 (frame 20 ms) -> one timer cannot do both
 pad/resource     timer  shares timer with  timer DShot (board)          dshot_bitbang = ON
 MOTOR5           TIM8   MOTOR6             OK                           RISK: bitbang pacer
+MOTOR6           TIM8   MOTOR5             OK                           RISK: bitbang pacer
 MOTOR7           TIM2   MOTOR8             OK                           OK
 MOTOR8           TIM2   MOTOR7             OK                           OK
 SERVO1           TIM12  CAMERA_CONTROL     only if CAMERA_CONTROL off   only if CAMERA_CONTROL off
 LED_STRIP        TIM1   -                  OK                           RISK: bitbang pacer
 RX_PPM/UART2_RX  TIM9   -                  NO: UART RX pin              NO: UART RX pin
-== 4. servoDevInit(): outputs are taken in order until the first empty SERVO resource ==
-SERVO 1 NONE, SERVO 2 B10              -> active: none
-SERVO 1 B15, SERVO 2 NONE, SERVO 3 A15 -> active: SERVO 1=B15
+(bitbang pacer timers: TIM1, TIM8; serial RX: UART2 on A03)
+servoDevInit(): outputs are taken in order until the first empty SERVO resource
+  SERVO 1 NONE, SERVO 2 B10              -> active: none
+  SERVO 1 B15, SERVO 2 NONE, SERVO 3 A15 -> active: SERVO 1=B15
 ```
 
 Висновок: для підвісу з двох серв найкращі пади — S9 (TIM12, після відв'язування камери) і M7 (TIM2). M7 надійніший за M5: TIM2 не чіпає ні DShot на TIM3/TIM4, ні bitbang, якщо його хтось увімкне пізніше. Готовий конфіг (відповідь на часте питання «як перенести серву на вільний пад, не зламавши DShot»):
@@ -229,6 +236,7 @@ save
 
 ### Крок 3. Що опиниться на кожному виході
 ```text
+== 3. What ends up on each output ==
 QUADX + SERVO_TILT + CHANNEL_FORWARDING:
    SERVO 1 <- servo[0] GIMBAL_PITCH; SERVO 2 <- servo[1] GIMBAL_ROLL; SERVO 3 <- rcData[4] = AUX1 raw, not constrained; SERVO 4 <- rcData[5] = AUX2 raw, not constrained ...
 CUSTOMAIRPLANE (no features):
@@ -239,6 +247,7 @@ CUSTOMAIRPLANE (no features):
 
 ### Крок 4. Імпульс підвісу в CAMSTAB
 ```text
+== 4. The gimbal pulse in CAMSTAB ==
 servo: 90 deg over 1000 us -> 11.11 us/deg; firmware adds rate/5 us per deg -> rate = 5*11.11 = 56
  pitch |  rate 100 servo° |   rate 56  error
   -30° |   1000 us -45.0° |   1164 us  -0.2°
@@ -255,6 +264,8 @@ forward AUX pot at 1300 us as tilt offset, pitch +10 deg, rate 56: 1412 us; CAMS
 Елевони літаючого крила з RC-джерел: `smix 0 3 4 100 0 0 100 0`, `smix 1 3 5 100 0 0 100 0`, `smix 2 4 4 -100 0 0 100 0`, `smix 3 4 5 100 0 0 100 0`.
 
 ```text
+== 5. smix on an airplane mixer ==
+smix 0 3 4 100 0 0 100 0 / smix 1 3 5 100 0 0 100 0 / smix 2 4 4 -100 0 0 100 0 / smix 3 4 5 100 0 0 100 0
 RC roll 1700 pitch 1300 -> servo3 (SERVO 2 pad) 1500 us, servo4 (SERVO 3 pad) 1100 us
 servo 3 1100 1900 1480 60 -1, roll 1700 pitch 1300 -> servo3 1480 us (rate 60 % of 0, middle 1480)
 same servo, roll 2000 pitch 2000 -> servo3 1900 us (each rule clamped to +-400 = width/2, 800*60/100 = 480, 1480+480 = 1960 -> max 1900)
@@ -268,6 +279,7 @@ speed 10, PID 8000 Hz: 0 -> 500 (1500 -> 2000 us) in 50 loops =    6.2 ms
 
 ### Крок 6. Частота кадрів
 ```text
+== 6. The frame rate ==
 333 Hz: period  3003 us, ARR  3002; 1000-2000 us: OK; CLI max OK
 498 Hz: period  2008 us, ARR  2007; 1000-2000 us: OK; CLI max max 2500 us >= period
 ```
