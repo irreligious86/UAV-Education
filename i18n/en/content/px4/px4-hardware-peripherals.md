@@ -358,6 +358,7 @@ SENS_TFMINI_CFG   103
 SER_TEL3_BAUD     57600
 MSP_OSD_CONFIG    103
 ```
+**What this block is.** A list of PX4 parameters put together by hand for this task, one per line: the name on the left, the value on the right. You read it on paper and do not type it anywhere. On a real board you would see the same names in QGroundControl on the Parameters screen (the search box finds a parameter by name) or in the MAVLink Console (Analyze Tools → MAVLink Console) with `param show`, for example `param show SER_TEL*`. The `…_CONFIG` and `…_CFG` lines say which serial port a device or a MAVLink link takes (the port numbers are in the theory table), the `SER_…_BAUD` lines set the speed of a port, and `MAV_0_RATE` and `MAV_1_MODE` set the data rate and the message set of a MAVLink link. Three errors are planted on purpose: find them with your table from Task A, then compare with the reference for the self-check at the end of the practice.
 
 ### Step 2. MAVLink budget on a SiK link
 The radio is on TELEM1: `SER_TEL1_BAUD` = 57600, `MAV_0_MODE` = 0, `MAV_0_RATE` = 1200. Take eleven Normal-mode streams (the heaviest of about fifty; on a real vehicle the total is larger) with rates from `mavlink_main.cpp` and sizes "payload + 12 bytes":
@@ -429,6 +430,7 @@ CAL_MAG0_ROT        0
 CAL_MAG1_PRIO       50
 CAL_MAG1_ROT        -1
 ```
+**What this block is.** A second hand-made parameter list for the same vehicle, in the same form: the name on the left, the value on the right. You read it and do not type it anywhere; on a real board the same names are on the Parameters screen of QGroundControl. The `SYS_HAS_NUM_*`, `SENS_*`, `ASPD_*` and `GPS_*` lines say which sensors the vehicle expects and where they are connected, the `UAVCAN_*` lines set up the DroneCAN bus, and the `CAL_MAG*` lines are the compass priorities and rotations. Three errors are planted on purpose, and some correct lines only look suspicious: for each line you mark, name the rule from the theory, then compare with the reference for the self-check at the end of the practice.
 
 ### Moving to real hardware
 Only after all four steps check out. The propellers stay off until the end of the procedure.

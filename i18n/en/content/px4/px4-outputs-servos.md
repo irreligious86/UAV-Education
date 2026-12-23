@@ -239,6 +239,8 @@ constexpr timer_io_channels_t timer_io_channels[MAX_TIMER_IO_CHANNELS] = {
 	initIOTimerChannelCapture(io_timers, {Timer::Timer1, Timer::Channel2}, {GPIO::PortE, GPIO::Pin11}),
 };
 ```
+**What this block is.** A piece of the PX4 source code in C++: the file that tells the firmware which hardware timer of the processor drives which output pin on this board. You do not create, edit or compile it: here you only read it, like a table. To see the whole file, open the PX4-Autopilot repository on GitHub, switch to the tag v1.18.0 and follow the path from the line above. The first array lists the timers, the second lists the output pins in order, and the next paragraph explains how to turn that into output numbers.
+
 How to read it. The order of lines in the second array is the output number: the first line is AUX1, the eighth AUX8, the ninth the CAP1 capture input. The order of lines in the first array is the timer index in the `PWM_AUX_TIMn` name. `DMA{…}` in a timer line means "DShot possible".
 
 Task A. Make a table of the groups:
@@ -262,6 +264,7 @@ PWM_AUX_FUNC6  2000
 PWM_AUX_FUNC7  104
 PWM_AUX_FUNC8  203
 ```
+**What this block is.** An output plan written as PX4 parameters, put together by hand for this task: the name on the left, the value on the right. You read it on paper and do not type it anywhere. On a real board the same settings are on the Actuators screen of QGroundControl, and the same names are in its parameter list or in the MAVLink Console (Analyze Tools → MAVLink Console) with `param show PWM_AUX*`. A `PWM_AUX_TIMn` line sets the signal type or the rate for a whole timer group from your Task A table, and a `PWM_AUX_FUNCn` line says what output AUXn does (the function numbers are in the theory table). Four conflicts are planted on purpose: find them with your group table, then compare with the reference for the self-check at the end of the practice.
 
 ### Step 2. Servo pulse
 The elevator is Servo 2 on output MAIN2 of a plane (an IO output, `PWM_MAIN_CENT2` = −1, not set): `PWM_MAIN_MIN2` = 1050, `PWM_MAIN_MAX2` = 1900, `PWM_MAIN_DIS2` = 1500, `PWM_MAIN_FAIL2` = −1, `CA_SV_CS1_TRIM` = 0.08. The allocator outputs `v = clamp(TRIM + u, −1, 1)`, where u is the loop command.
@@ -289,6 +292,8 @@ param set-default CA_SV_CS1_TYPE 6
 param set-default CA_SV_CS1_TRQ_P 0.5
 param set-default CA_SV_CS1_TRQ_R 0.5
 ```
+**What this block is.** This excerpt and the two below are lines from PX4 airframe files: startup scripts in the firmware source, one per vehicle type, which PX4 runs at boot for the airframe selected in `SYS_AUTOSTART`. A line `param set-default NAME VALUE` sets the default value of a parameter for that airframe. You do not type these lines anywhere: you read the signs of the `CA_SV_CSn_TRQ_*` values and compare them with your table. To see a whole file, open the PX4-Autopilot repository on GitHub, switch to the tag v1.18.0 and go to the directory named above.
+
 `2100_standard_plane`, lines 15–23:
 ```
 param set-default CA_SV_CS_COUNT 4
@@ -335,6 +340,8 @@ PWM_AUX_DIS5       1500
 PWM_AUX_DIS6       1500
 PWM_AUX_FAIL5      -1
 ```
+**What this block is.** One more hand-made list of PX4 parameters, in the same form as in Task B of step 1: the name on the left, the value on the right. You read it and do not type it anywhere. The `CA_*` lines describe the two elevons for the allocator, the `PWM_AUX_TIMn` lines set the signal of each timer group, the `PWM_AUX_FUNCn` lines assign the outputs, `PWM_AUX_REV` is the bit mask of the reversed outputs, and the `DIS` and `FAIL` lines are the pulses for the disarmed state and for failsafe. The three tasks for this list are in the next paragraph, and the answers are in the reference for the self-check at the end of the practice.
+
 Do three things: decode `PWM_AUX_REV` = 48 into output numbers; write the mask for the case where outputs 2, 3 and 5 need reversing; find three configuration errors and name, for each, the rule from the theory that it breaks.
 
 ### Moving to real hardware
