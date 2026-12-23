@@ -561,6 +561,10 @@ body[data-section] .gc-breadcrumb a:hover { color: var(--sec); }
 body[data-section] .module-body h2::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: var(--gc-space-2); background: var(--sec); border-radius: var(--gc-radius-sm); }
 body[data-section] .module-body h3 { color: var(--sec); }
 body[data-section] .module-body blockquote { border-left-color: var(--sec); }
+/* lists in lesson prose: markers take the section hue, step numbers are mono, a list sits close to the sentence that leads into it */
+body[data-section] .module-body :is(ul, ol) > li::marker { color: var(--sec); }
+.module-body ol > li::marker { font-family: var(--gc-font-mono); font-weight: 600; }
+.module-body p + :is(ul, ol) { margin-top: var(--gc-space-2); }
 
 /* lists and cards: a section-coloured mark so mixed tracks read at a glance */
 .track-module[data-section] .track-module__num { color: var(--sec); }
