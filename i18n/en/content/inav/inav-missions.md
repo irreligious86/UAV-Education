@@ -118,6 +118,8 @@ wp save
 wp
 ```
 
+**Where to type it.** In INAV Configurator, connect the flight controller over USB and open the CLI tab; paste or type the lines and press Enter after each. The fields go in the order given in the theory: number, action (1 WAYPOINT, 3 POSHOLD_TIME, 4 RTH), latitude and longitude in degrees × 10⁷, altitude in cm, `p1`, `p2`, `p3`, flag. `wp save` writes the list to the flight controller's memory, and the last `wp` prints it back so you can check it. The coordinates here are an example; put in points of your own field.
+
 Waypoint 2 is POSHOLD_TIME 20 s, waypoint 3 is RTH with landing, the last flag is 165.
 
 ### Step 2b. A CLI generator from a list of coordinates
@@ -135,6 +137,18 @@ def wp_cli(points, alt_m=30, rth_land=True):
 
 print(wp_cli([(50.4500000, 30.5200000), (50.4505000, 30.5205000), (50.4510000, 30.5200000)]))
 ```
+**How to run it.** Save the block as `wp_gen.py` and run `python3 wp_gen.py`; it needs only Python 3. Replace the three points in the last line with your own, in the order (latitude, longitude). For the points in the block it prints:
+
+```
+wp reset
+wp 0 1 504500000 305200000 3000 0 0 0 0
+wp 1 1 504505000 305205000 3000 0 0 0 0
+wp 2 1 504510000 305200000 3000 0 0 0 0
+wp 3 4 0 0 0 1 0 0 165
+wp save
+wp
+```
+
 Paste the output into the CLI, then compare it with what the Mission Control tab shows. A difference in the coordinates in the 7th decimal place is normal rounding; in the 1st–2nd it is an error in the lat/lon order.
 
 ### Step 3. Flight

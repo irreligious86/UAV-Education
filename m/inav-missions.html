@@ -134,6 +134,7 @@ wp 2 3 505010000 304000000 3000 20 0 0 0
 wp 3 4 0 0 0 1 0 0 165
 wp save
 wp</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>Куда это вводить.</strong> В INAV Configurator подключи полётник по USB и открой вкладку CLI; вставь или набери строки, после каждой Enter. Поля идут в порядке из теории: номер, действие (1 WAYPOINT, 3 POSHOLD_TIME, 4 RTH), широта и долгота в градусах × 10⁷, высота в см, <code>p1</code>, <code>p2</code>, <code>p3</code>, флаг. <code>wp save</code> записывает список в память полётника, а последний <code>wp</code> печатает его обратно для проверки. Координаты здесь — пример; поставь точки своего поля.</p>
 <p>Точка 2 — POSHOLD_TIME 20 с, точка 3 — RTH с посадкой, последний флаг 165.</p>
 <h4 id="shag-2b-generator-cli-iz-spiska-koordinat" class="md-subheading">Шаг 2б. Генератор CLI из списка координат</h4>
 <p>Руками переводить градусы в «× 10⁷» и сантиметры — верный способ ошибиться на порядок. Скрипт:</p>
@@ -148,6 +149,14 @@ wp</code></pre><button type="button" class="code-block__copy" data-code-copy ari
     return &quot;\n&quot;.join(lines)
 
 print(wp_cli([(50.4500000, 30.5200000), (50.4505000, 30.5205000), (50.4510000, 30.5200000)]))</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>Как запустить.</strong> Сохрани блок как <code>wp_gen.py</code> и запусти <code>python3 wp_gen.py</code>; нужен только Python 3. Три точки в последней строке замени своими, в порядке (широта, долгота). Для точек из блока он печатает:</p>
+<div class="code-block"><pre class="cli-block"><code>wp reset
+wp 0 1 504500000 305200000 3000 0 0 0 0
+wp 1 1 504505000 305205000 3000 0 0 0 0
+wp 2 1 504510000 305200000 3000 0 0 0 0
+wp 3 4 0 0 0 1 0 0 165
+wp save
+wp</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Вывод вставить в CLI, затем сравнить с тем, что показывает вкладка Mission Control. Расхождение в координатах на 7-м знаке — норма округления; на 1–2-м — ошибка в порядке lat/lon.</p>
 <h4 id="shag-3-polet" class="md-subheading">Шаг 3. Полёт</h4>
 <ol><li>3D-фикс, дом записан, миссия загружена (<code>wp</code> показывает список).</li><li>Только после проверенных RTH и failsafe (<a class="lesson-ref" href="inav-gps.html" data-lesson-ref="inav-gps"><code>inav-gps</code></a>, <a class="lesson-ref" href="inav-setup-scratch.html" data-lesson-ref="inav-setup-scratch"><code>inav-setup-scratch</code></a>), с <code>nav_rth_altitude</code> выше всех препятствий на маршруте, записанным <code>failsafe_mission_delay</code>, всем маршрутом в прямой видимости и никого ближе 15 м от любого отрезка: арм, ANGLE, взлёт вручную на безопасную высоту.</li><li>Включить NAV WP тумблером. Следить за прохождением точек в OSD.</li><li>В любой момент — выключить NAV WP и забрать управление.</li></ol>
