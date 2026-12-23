@@ -201,16 +201,16 @@ All outputs below are real SITL runs of ArduPlane 4.7.2 (`./waf plane`, `ardupla
 
 ```python
     RC[2] = 2000
-    mode('FBWA')
-    t_start = S['t']; lat0, lon0 = S['lat'], S['lon']
-    wait_until(lambda: False, 25, sample=0.5)
-    print('         FBWA forward transition window: %.1f s' % (S['t'] - t_start))
+    mode("FBWA")
+    t_start = S["t"]
+    wait_until(lambda: False, 25, sample_every=1.0)
+    print("         FBWA forward transition window: %.1f s" % (S["t"] - t_start))
     RC[2] = 1000
-    mode('CRUISE')
-    wait_until(lambda: False, 40, sample=1.0)
+    mode("CRUISE")
+    wait_until(lambda: False, 40, sample_every=1.0)
 ```
 
-**How to reproduce it.** The lesson shows only the key fragment of the script, and the full script is not in the course, so the tables here are for reading and for checking against the formulas. You can see the same events by flying by hand: from the root of your ArduPilot checkout run `Tools/autotest/sim_vehicle.py -v ArduPlane -f quadplane --speedup 4 --console --map` (it builds ArduPlane if needed and loads `quadplane.parm`). In the MAVProxy console, once the GPS and EKF messages say the vehicle is ready, `mode qloiter`, `arm throttle` and `rc 3 1800` climb, and `rc 3 1500` holds at about 60 m. Then `rc 3 2000` and `mode fbwa` start the step 1 transition, and `rc 3 1000` with `mode cruise` gives step 2. The console prints the `Transition …` messages as they come. For step 5, `param set SIM_ARSPD_FAIL 3` and `param set Q_TRANS_FAIL 8` (set `SIM_ARSPD_FAIL` back to 0 afterwards); for step 6, `param set Q_RTL_MODE 1`, then `mode rtl` far from home. After the flight, `mavlogdump.py --types QTUN,CTUN logs/<newest>.BIN` prints the `QTUN.Trn` and airspeed records.
+**How to reproduce it.** The whole script is `examples/ap-vtol-modes/vtol_lab.py` in the course repository; the block above is a piece of its `transitions` scenario (steps 1–3). It needs pymavlink (`python3 -m pip install pymavlink`; if pip answers `externally-managed-environment`, make a virtual environment first, as in `tools-overview`) and your ArduPilot checkout with ArduPlane SITL built: `./waf configure --board sitl && ./waf plane` in its root, as in `ap-sitl`. In the folder that holds `examples/`: `mkdir run-vtol && cd run-vtol`, then `python3 ../examples/ap-vtol-modes/vtol_lab.py ~/ardupilot transitions`. The last word picks the step: `transitions` (steps 1–3), `mission` (step 4), `arspd-fail` and `arspd-control` (step 5, the main run and the control run), `rtl` (step 6). Each run starts its own SITL, takes 1–3 minutes and prints lines like the ones below; the times and the last digits differ from run to run, the thresholds and the checks against the formulas do not. `~/ardupilot` is the path to your checkout. You can also see the same events by flying by hand: from the root of your ArduPilot checkout run `Tools/autotest/sim_vehicle.py -v ArduPlane -f quadplane --speedup 4 --console --map` (it builds ArduPlane if needed and loads `quadplane.parm`). In the MAVProxy console, once the GPS and EKF messages say the vehicle is ready, `mode qloiter`, `arm throttle` and `rc 3 1800` climb, and `rc 3 1500` holds at about 60 m. Then `rc 3 2000` and `mode fbwa` start the step 1 transition, and `rc 3 1000` with `mode cruise` gives step 2. The console prints the `Transition …` messages as they come. For step 5, `param set SIM_ARSPD_FAIL 3` and `param set Q_TRANS_FAIL 8` (set `SIM_ARSPD_FAIL` back to 0 afterwards); for step 6, `param set Q_RTL_MODE 1`, then `mode rtl` far from home. After the flight, `mavlogdump.py --types QTUN,CTUN logs/<newest>.BIN` prints the `QTUN.Trn` and airspeed records.
 
 ### Step 1. Forward transition in FBWA
 A hover in QLOITER at 62 m, throttle stick to maximum, mode FBWA:
