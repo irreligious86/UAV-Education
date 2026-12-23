@@ -19,7 +19,7 @@ related:
 next:
   - mav-sdk
 source: i18n/en/content/companion/mav-component.md
-source_hash: 0ce7a482feed
+source_hash: f0323ea652e3
 ---
 
 ## summary
@@ -45,10 +45,20 @@ ArduPilot: `RNGFND1_TYPE = 10` (MAVLink), `RNGFND1_ORIENT = 25` (вниз), `RNG
 - `VISION_POSITION_ESTIMATE` (102), `VISION_SPEED_ESTIMATE` (103), `ODOMETRY` (331): поза/швидкість від VIO або motion capture → EKF ArduPilot як ExternalNav (`EK3_SRC1_POSXY = 6`), PX4 — як vision (`EKF2_EV_CTRL`). Тут важливі час (мітки `usec`, TIMESYNC) і системи координат (FRD/NED проти FLU/ENU — модуль math-linalg-rot).
 
 ### Налагоджувальні повідомлення
-Щоб вивести своє значення в GCS і в лог без власного діалекту: `NAMED_VALUE_FLOAT` (251) — ім'я до 10 символів і float; `NAMED_VALUE_INT` (252); `DEBUG_VECT` (250) — ім'я і три float. Mission Planner показує їх у Quick tab/на графіках, ArduPilot пише отримані `NAMED_VALUE_FLOAT` у лог (`NVAL`), PX4 — в ulog топіками debug. Для постійної інтеграції — власний діалект (модуль mav-protocol) або `TUNNEL` (385).
+Щоб вивести своє значення в GCS і в лог без власного діалекту:
+- `NAMED_VALUE_FLOAT` (251) — ім'я до 10 символів і float
+- `NAMED_VALUE_INT` (252)
+- `DEBUG_VECT` (250) — ім'я і три float
+Mission Planner показує їх у Quick tab/на графіках, ArduPilot пише отримані `NAMED_VALUE_FLOAT` у лог (`NVAL`), PX4 — в ulog топіками debug. Для постійної інтеграції — власний діалект (модуль mav-protocol) або `TUNNEL` (385).
 
 ### Реалізація на Python
-`examples/mavlink/virtual_rangefinder.py` — компонент повністю: власний compid (`MAV_COMP_ID_PERIPHERAL`), heartbeat, читання `GLOBAL_POSITION_INT` для імітації вимірювання, публікація `DISTANCE_SENSOR` із заданою частотою, обмеження діапазону. Структура (опитування, надсилання з фіксованою частотою, heartbeat окремо) однакова для будь-якого датчика: заміни `measurement_cm()` на читання реального лідара по UART/I2C — і це робочий драйвер.
+`examples/mavlink/virtual_rangefinder.py` — компонент повністю:
+- власний compid (`MAV_COMP_ID_PERIPHERAL`)
+- heartbeat
+- читання `GLOBAL_POSITION_INT` для імітації вимірювання
+- публікація `DISTANCE_SENSOR` із заданою частотою
+- обмеження діапазону
+Структура (опитування, надсилання з фіксованою частотою, heartbeat окремо) однакова для будь-якого датчика: заміни `measurement_cm()` на читання реального лідара по UART/I2C — і це робочий драйвер.
 
 ### Реалізація на ESP32 (C)
 На мікроконтролері використовують згенеровану C-бібліотеку (header-only `c_library_v2` або власну з mavgen):
@@ -71,7 +81,11 @@ static void send_distance(uart_port_t uart, uint16_t dist_cm) {
 Приймання — побайтово через `mavlink_parse_char(chan, byte, &msg, &status)` у задачі, яка читає UART. Окрема задача FreeRTOS надсилає heartbeat раз на секунду; надсилання з кількох задач — під м'ютексом, інакше кадри перемішаються в UART. Подробиці про ESP-IDF і UART — модуль comp-esp32.
 
 ### Тестування компонента
-Компонент тестується на трьох рівнях: (1) юніт — функція вимірювання/пакування (`test_component.py`, обмеження діапазону); (2) інтеграція з фейковим апаратом — повідомлення дійшло з правильними compid та орієнтацією; (3) SITL — автопілот справді використовує дані (`RFND.Dist` у лозі збігається з тим, що надсилали, `RNGFND1` у статусі healthy). Лише третій рівень доводить, що параметри автопілота й повідомлення узгоджені.
+Компонент тестується на трьох рівнях:
+1. юніт — функція вимірювання/пакування (`test_component.py`, обмеження діапазону)
+2. інтеграція з фейковим апаратом — повідомлення дійшло з правильними compid та орієнтацією
+3. SITL — автопілот справді використовує дані (`RFND.Dist` у лозі збігається з тим, що надсилали, `RNGFND1` у статусі healthy).
+Лише третій рівень доводить, що параметри автопілота й повідомлення узгоджені.
 
 {{diagram:mav-component-seq|Мінімум «правильного» компонента: HEARTBEAT із власним compid, дані датчика, параметри на запит і відповідь на кожну команду.}}
 

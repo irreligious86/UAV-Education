@@ -30,12 +30,30 @@ Asynchronous: there is no clock line; both sides know the baud rate. A frame: a 
 The driver: a receive ring buffer fed by an interrupt/DMA, a protocol frame parser (CRSF: `[address][length][type][payload][CRC8 0xD5]`; MAVLink 2: magic 0xFD, length, incompat_flags, compat_flags, seq, sysid/compid, a 24-bit msgid, the payload, CRC16 with CRC_EXTRA, and an optional 13-byte signature), and an inter-byte timeout for resynchronization.
 
 ### I2C
-Synchronous, two open-drain lines with pull-ups: SCL and SDA. The master generates the clock; a transaction: START (SDA↓ while SCL=1) → a 7-bit address + the R/W bit → an ACK from the target (SDA↓ on the 9th clock) → data bytes with ACK/NACK → STOP. Reading a register: START, address+W, the register number, a **repeated START**, address+R, the data, NACK on the last byte, STOP. Speeds: 100/400 kHz (Fast-mode), 1 MHz (Fast-mode Plus). Limits: bus capacitance ≤ 400 pF (up to Fast-mode; 550 pF in Fast-mode Plus) → wires up to ~30–50 cm, pull-ups of 2.2–4.7 kΩ (lower values give sharper edges and more current). Errors: NACK on the address (no device/wrong address/no power), NACK on data, a **stuck bus** (the target holds SDA=0 after a master glitch; fixed by clocking SCL 9 times by hand, "bus recovery"), clock stretching (the target holds SCL low, and the master must be able to wait; some MCUs/sensors have trouble with this).
+Synchronous, two open-drain lines with pull-ups: SCL and SDA. The master generates the clock; a transaction: START (SDA↓ while SCL=1) → a 7-bit address + the R/W bit → an ACK from the target (SDA↓ on the 9th clock) → data bytes with ACK/NACK → STOP. Reading a register:
+- START
+- address+W
+- the register number
+- a **repeated START**
+- address+R
+- the data
+- NACK on the last byte
+- STOP
+Speeds: 100/400 kHz (Fast-mode), 1 MHz (Fast-mode Plus). Limits: bus capacitance ≤ 400 pF (up to Fast-mode; 550 pF in Fast-mode Plus) → wires up to ~30–50 cm, pull-ups of 2.2–4.7 kΩ (lower values give sharper edges and more current). Errors:
+- NACK on the address (no device/wrong address/no power)
+- NACK on data
+- a **stuck bus** (the target holds SDA=0 after a master glitch; fixed by clocking SCL 9 times by hand, "bus recovery")
+- clock stretching (the target holds SCL low, and the master must be able to wait; some MCUs/sensors have trouble with this)
 
 {{diagram:i2c-transaction|Reading a register over I2C: the address with the write bit, the register address, a repeated start, the address with the read bit, the data.}}
 
 ### SPI
-Synchronous, full duplex: SCLK, MOSI, MISO, CS (one line per device). No addresses and no ACK: the master pulls CS low and clocks, and every clock shifts one bit in each direction. The CPOL/CPHA modes (0–3) set the clock polarity/phase and must match the datasheet (ICM42688: mode 0 or 3). Speeds up to tens of MHz (a gyro at 8–24 MHz, flash at 50+). Reading a register: an address byte with the R bit (often the top bit = 1), then N dummy bytes on MOSI while the data comes back on MISO. A burst read of 14 IMU bytes in one transaction is what every firmware does. There are no "protocol" errors: integrity can only be checked by meaning (the WHO_AM_I register, values within range). Keep traces short: SPI is rarely routed off the board.
+Synchronous, full duplex:
+- SCLK
+- MOSI
+- MISO
+- CS (one line per device)
+No addresses and no ACK: the master pulls CS low and clocks, and every clock shifts one bit in each direction. The CPOL/CPHA modes (0–3) set the clock polarity/phase and must match the datasheet (ICM42688: mode 0 or 3). Speeds up to tens of MHz (a gyro at 8–24 MHz, flash at 50+). Reading a register: an address byte with the R bit (often the top bit = 1), then N dummy bytes on MOSI while the data comes back on MISO. A burst read of 14 IMU bytes in one transaction is what every firmware does. There are no "protocol" errors: integrity can only be checked by meaning (the WHO_AM_I register, values within range). Keep traces short: SPI is rarely routed off the board.
 
 What a 14-byte IMU block costs. SPI: an address byte + 14 bytes at 8 clocks each = 120 clocks: 15 µs at 8 MHz, 5 µs at 24 MHz. I2C: address+W, register, address+R, and 14 bytes at 9 clocks each (8 bits + ACK), plus START, repeated START, and STOP ≈ 156 clocks: 390 µs at 400 kHz, 156 µs at 1 MHz, 1.56 ms at 100 kHz. UART 8N1: 10 bits per byte: 1.2 ms at 115200, 152 µs at 921600. The whole 8 kHz loop is 125 µs (`emb-basics`), which is why an 8 kHz gyro is connected only over SPI, while I2C is left to the barometer and the compass with their tens of hertz.
 
@@ -97,10 +115,29 @@ esp_err_t bmp280_read(float *temp_c, float *press_pa) {
 ```
 Read at 50 Hz and print; after 5 errors in a row, reinitialize and log it.
 
-**How to build and run it.** The block is only the driver; the bus setup, the compensation formulas and the 50 Hz loop are yours to add. You need ESP-IDF (the Espressif installer or its VS Code extension), an ESP32 board on USB and a BMP280 module wired VCC to 3.3 V, GND to GND, SDA and SCL to two free GPIOs; the module's SDO pin to GND gives address 0x76, to 3.3 V gives 0x77. In a terminal, create a project with `idf.py create-project bmp_lab`, put the block into `main/bmp_lab.c` and add above it: `#include <stdio.h>`, `#include "driver/i2c.h"`, `#include "esp_check.h"`, `#include "freertos/FreeRTOS.h"`, `#include "freertos/task.h"`, `#define ADDR 0x76`, `static const char *TAG = "bmp";`, `static uint8_t calib[24];`, `static int errors;`. In `app_main`, set the bus up once with `i2c_param_config(I2C_NUM_0, &conf)`, where `conf.mode = I2C_MODE_MASTER`, `conf.sda_io_num` and `conf.scl_io_num` are your two pins and `conf.master.clk_speed = 400000`, then `i2c_driver_install(I2C_NUM_0, I2C_MODE_MASTER, 0, 0, 0)`. Call `bmp280_init()` once, then loop: `bmp280_read()`, a `printf` of both values, `vTaskDelay(pdMS_TO_TICKS(20))` for 50 Hz. In place of the line with `...`, put the integer code `bmp280_compensate_T_int32` and `bmp280_compensate_P_int64` from the BMP280 datasheet in the references: with the calibration bytes it turns `adc_t` and `adc_p` into °C × 100 and Pa × 256. Then run `idf.py set-target esp32` and `idf.py -p PORT flash monitor` (PORT is `/dev/ttyUSB0` on Linux, `COM3` or similar on Windows; Ctrl+] leaves the monitor). A working driver prints room temperature and about 100 000 Pa (1000 hPa) about 50 times a second. If `bmp280_init()` returns `ESP_ERR_NOT_FOUND`, print `id`: 0x60 means a BME280. An error before any id means the chip did not answer with an ACK: check the wiring, the pull-ups and `ADDR`. This driver is the starting point for steps 2 and 3.
+**How to build and run it.** The block is only the driver; the bus setup, the compensation formulas and the 50 Hz loop are yours to add. You need ESP-IDF (the Espressif installer or its VS Code extension), an ESP32 board on USB and a BMP280 module wired VCC to 3.3 V, GND to GND, SDA and SCL to two free GPIOs; the module's SDO pin to GND gives address 0x76, to 3.3 V gives 0x77. In a terminal, create a project with `idf.py create-project bmp_lab`, put the block into `main/bmp_lab.c` and add above it:
+- `#include <stdio.h>`
+- `#include "driver/i2c.h"`
+- `#include "esp_check.h"`
+- `#include "freertos/FreeRTOS.h"`
+- `#include "freertos/task.h"`
+- `#define ADDR 0x76`
+- `static const char *TAG = "bmp";`
+- `static uint8_t calib[24];`
+- `static int errors;`
+In `app_main`, set the bus up once with `i2c_param_config(I2C_NUM_0, &conf)`, where `conf.mode = I2C_MODE_MASTER`, `conf.sda_io_num` and `conf.scl_io_num` are your two pins and `conf.master.clk_speed = 400000`, then `i2c_driver_install(I2C_NUM_0, I2C_MODE_MASTER, 0, 0, 0)`. Call `bmp280_init()` once, then loop: `bmp280_read()`, a `printf` of both values, `vTaskDelay(pdMS_TO_TICKS(20))` for 50 Hz. In place of the line with `...`, put the integer code `bmp280_compensate_T_int32` and `bmp280_compensate_P_int64` from the BMP280 datasheet in the references: with the calibration bytes it turns `adc_t` and `adc_p` into °C × 100 and Pa × 256. Then run `idf.py set-target esp32` and `idf.py -p PORT flash monitor` (PORT is `/dev/ttyUSB0` on Linux, `COM3` or similar on Windows; Ctrl+] leaves the monitor). A working driver prints room temperature and about 100 000 Pa (1000 hPa) about 50 times a second. If `bmp280_init()` returns `ESP_ERR_NOT_FOUND`, print `id`: 0x60 means a BME280. An error before any id means the chip did not answer with an ACK: check the wiring, the pull-ups and `ADDR`. This driver is the starting point for steps 2 and 3.
 
 ### Step 2. The analyzer
-Capture the transaction: START, address+W, 0xF7, repeated START, address+R, 6 bytes, NACK, STOP. Match the bytes with the output. Write down the transaction duration at 400 kHz (expect ~0.2 ms).
+Capture the transaction:
+- START
+- address+W
+- 0xF7
+- repeated START
+- address+R
+- 6 bytes
+- NACK
+- STOP
+Match the bytes with the output. Write down the transaction duration at 400 kHz (expect ~0.2 ms).
 
 ### Step 3. Break the bus
 Disconnect SDA while running → NACK/timeout, the error counter, reinitialization; short SDA to ground for a second → a stuck bus; implement recovery (9 SCL clocks in GPIO mode) and show the bus coming back.
