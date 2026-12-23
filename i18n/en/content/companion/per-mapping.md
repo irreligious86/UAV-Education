@@ -80,7 +80,11 @@ Frames are matched to the log by image number (`Img` in `CAM`/`TRIG`) and by tim
 ODM (and its web front end WebODM) is an open pipeline: feature detection and matching → structure from motion (camera poses, sparse cloud) → dense cloud (multi-view stereo) → mesh and texture → DSM/DTM → orthophoto. Running it in Docker: `docker run -ti --rm -v $(pwd)/datasets:/datasets opendronemap/odm --project-path /datasets project`. Key options: `--orthophoto-resolution` (cm/px, no finer than the GSD), `--dsm`, `--dtm`, `--gcp` (the ground control point file), `--feature-quality`, `--pc-quality`. The ODM report (`report.pdf`) contains the reprojection error, the number of matched points and the coverage; reading it is mandatory.
 
 ### Accuracy assessment
-RMSE over the check points: √(Σ (Δx² + Δy²)/n) for the horizontal error, and separately for the vertical. Rules: points used as GCPs are not included in the assessment; the vertical error is usually 1.5–3 times the horizontal one; you can state an accuracy only from check points. The result of a good survey with GCPs is 1–2 GSD horizontally and 2–3 GSD vertically.
+RMSE over the check points: √(Σ (Δx² + Δy²)/n) for the horizontal error, and separately for the vertical. Rules:
+- points used as GCPs are not included in the assessment
+- the vertical error is usually 1.5–3 times the horizontal one
+- you can state an accuracy only from check points
+The result of a good survey with GCPs is 1–2 GSD horizontally and 2–3 GSD vertically.
 
 {{diagram:chart-gsd-altitude|GSD versus altitude for three cameras: 1" and 4/3 almost coincide, while the small 1/2.3" sensor gives a ~30 % larger ground pixel at the same altitude.}}
 

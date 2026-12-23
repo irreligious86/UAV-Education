@@ -49,7 +49,17 @@ Convention three: ground, and everything placed in a line. Ground is drawn on ev
 Read a schematic by power first: from the battery along each thick line to each consumer, and every branch must match a branch of the power budget in voltage, converter and gauge. Then by signals: every arrow carries a protocol and a port that matches the board map. Keep the schematic in the repository as a source file (the file of the editor it was drawn in) next to the exported picture, by the engineering folder's rule "source files, not pictures". The corner of the sheet carries the date and the revision, and the revision matches the baseline tag (`eng-systems`, "Baseline, reviews and interfaces"): a schematic with no revision describes nobody knows which build.
 
 ### The connection and pinout table
-The schematic is for the eye, the table is for checking. A row of the table is one conductor, and its columns are those of the `wiring.csv` template: `from`, `from_pin`, `to`, `to_pin`, `signal`, `protocol`, `voltage_v`, `wire_awg_or_colour`, `note`. The interface table of `eng-systems` (from → to, physical layer, protocol and speed, power, owner, test) is one level up: its row "receiver ↔ FC, CRSF" unfolds into four rows here. The source for `from_pin` is the board map of `f-fc-sensors` ("Step 3. What to write down: the board map"): the board's resource and what it is used for.
+The schematic is for the eye, the table is for checking. A row of the table is one conductor, and its columns are those of the `wiring.csv` template:
+- `from`
+- `from_pin`
+- `to`
+- `to_pin`
+- `signal`
+- `protocol`
+- `voltage_v`
+- `wire_awg_or_colour`
+- `note`
+The interface table of `eng-systems` (from → to, physical layer, protocol and speed, power, owner, test) is one level up: its row "receiver ↔ FC, CRSF" unfolds into four rows here. The source for `from_pin` is the board map of `f-fc-sensors` ("Step 3. What to write down: the board map"): the board's resource and what it is used for.
 
 Six rows of the template, the same six lines as in the figure above:
 
@@ -69,7 +79,23 @@ The check rule: every line of the schematic is exactly one row of the table, and
 The table is written after the bill of materials has named the models: no model, no pinout; no pinout, no `from_pin`. That is why the worked example (`examples/capstone/worked/`) has no table yet: the `avionics` row of its BOM names a class of flight controller, not a model, and stage 9 says "not yet: `wiring.csv` needs the FC model". After assembly the table is closed by a continuity test, row by row: the ends of the row are connected, and there is no short to neighbouring pads (`el-wiring`, "Checking", item 3); the record of that check is a test protocol (below, "The test protocol and the test record").
 
 ### The bill of materials (BOM)
-The columns of the `bom.csv` template: `part`, `role`, `manufacturer`, `model`, `qty`, `unit_mass_g`, `unit_price`, `source`, `why`, `alternative_rejected`. The first half says what to buy: manufacturer, model, quantity, price. The second half says why: where the number came from (`source`: a datasheet, the `des-sizing` calculation, an estimate "weigh yours"), the reason for the choice and the alternative that was dropped. `f-components-choice` ("Step 2. Specification") asks for the model, mass, price and data source; the template adds the decision record, and `check_package.py` rejects a part with no reason and no alternative, because a choice with no alternative is not a choice. A price nobody quoted stays empty: the checker allows that, and an invented price is worse than an empty cell.
+The columns of the `bom.csv` template:
+- `part`
+- `role`
+- `manufacturer`
+- `model`
+- `qty`
+- `unit_mass_g`
+- `unit_price`
+- `source`
+- `why`
+- `alternative_rejected`
+The first half says what to buy:
+- manufacturer
+- model
+- quantity
+- price
+The second half says why: where the number came from (`source`: a datasheet, the `des-sizing` calculation, an estimate "weigh yours"), the reason for the choice and the alternative that was dropped. `f-components-choice` ("Step 2. Specification") asks for the model, mass, price and data source; the template adds the decision record, and `check_package.py` rejects a part with no reason and no alternative, because a choice with no alternative is not a choice. A price nobody quoted stays empty: the checker allows that, and an invented price is worse than an empty cell.
 
 The BOM of the worked 17″ quadcopter (`examples/capstone/worked/bom.csv`, some of the columns; the last column is computed here):
 
@@ -106,7 +132,19 @@ The verdict follows the guard-band rule of `eng-method-101` ("6. Uncertainty and
 At the bottom of the record: who checked and when; if somebody else repeated the test, their name and date too. The record lives in the repository next to the log and the script that produced the numbers, under the baseline tag (`eng-systems`, "Baseline, reviews and interfaces"): a "pass" with no tag belongs to another version of the vehicle.
 
 ### The fault log
-The fault log collects everything that went wrong from the first bench run to handover: a test that failed, a test that passed with a small margin, a screw that loosened after a drop, a gap with the calculation that nobody explained. A row is one fault, and the columns are those of the `fault-log.csv` template: `id`, `date`, `stage`, `found_by`, `symptom`, `severity`, `root_cause`, `fmea`, `action`, `test`, `status`. This is not the vehicle logbook of `ops-maintenance` ("Logbooks"): that one holds flight time, batteries and repairs; this one holds a fault as an engineering question with a cause, a fix and a check of the fix.
+The fault log collects everything that went wrong from the first bench run to handover: a test that failed, a test that passed with a small margin, a screw that loosened after a drop, a gap with the calculation that nobody explained. A row is one fault, and the columns are those of the `fault-log.csv` template:
+- `id`
+- `date`
+- `stage`
+- `found_by`
+- `symptom`
+- `severity`
+- `root_cause`
+- `fmea`
+- `action`
+- `test`
+- `status`
+This is not the vehicle logbook of `ops-maintenance` ("Logbooks"): that one holds flight time, batteries and repairs; this one holds a fault as an engineering question with a cause, a fix and a check of the fix.
 
 The status goes through four steps, and each one needs its own cells:
 
@@ -167,7 +205,13 @@ Such a document carries a revision line on every page: the project, the document
 ### Step 1. The protocol and record from the data
 The template requirement `R-PWR-01`: the 5 V branch stays within 4.85–5.25 V at a peak load of 1.4 A. Test T-06, bench. Raw data: a Fluke 115 on its 6.000 V range (tolerance ±(0.5 % + 2 counts of the last digit), last digit 0.001 V), a 1.4 A load from an electronic load, read 30 s after switching on: 4.87 V.
 
-Copy `test-protocol.md` to `T-06.md` and fill in the header the way it is filled in before the run: the requirement, the instrument with its range, the conditions, the pass criterion ("4.85 V ≤ U5V ≤ 5.25 V at 1.4 A, read at 30 s") and the abort conditions (the converter overheating, the voltage above 5.5 V to protect the consumers, a smell). Then the record: the table of readings and the verdict with the calculation of U. The tolerance a = 0.005 × 4.87 + 0.002 = 0.0264 V, u = a/√3 = 0.0152 V, U = 2u = 0.030 V. The lower limit: y − U = 4.840 V < 4.85 V, y + U = 4.900 V ≥ 4.85 V: **not proven**. The reading is above the limit, but the interval crosses it. Write down what would close the verdict, an instrument with a smaller tolerance on this range or margin in the design (the converter set higher), and open a fault log row for it.
+Copy `test-protocol.md` to `T-06.md` and fill in the header the way it is filled in before the run:
+- the requirement
+- the instrument with its range
+- the conditions
+- the pass criterion ("4.85 V ≤ U5V ≤ 5.25 V at 1.4 A, read at 30 s")
+- the abort conditions (the converter overheating, the voltage above 5.5 V to protect the consumers, a smell)
+Then the record: the table of readings and the verdict with the calculation of U. The tolerance a = 0.005 × 4.87 + 0.002 = 0.0264 V, u = a/√3 = 0.0152 V, U = 2u = 0.030 V. The lower limit: y − U = 4.840 V < 4.85 V, y + U = 4.900 V ≥ 4.85 V: **not proven**. The reading is above the limit, but the interval crosses it. Write down what would close the verdict, an instrument with a smaller tolerance on this range or margin in the design (the converter set higher), and open a fault log row for it.
 
 ### Step 2. The fault log and the script check
 Copy the `examples/capstone/` folder to a working one (for example `~/lab-docs`) and append two rows to `fault-log.csv`; somebody logged them after the bench and the field:
@@ -183,7 +227,13 @@ Run `python3 check_package.py ~/lab-docs` and find both errors yourself before y
 For the worked 17″ quadcopter, write two sections by the `technical-report.md` template. Section 7 is the protocol table: a row for each test in `worked/tests.csv` (ID, stage, requirement, verdict or "not run", a link to the protocol file if there is one in `worked/protocols/`). Section 8 is the summary of verdicts from `worked/compliance-matrix.md` and a paragraph on each of the two "not proven" closest to failing (`R-PRF-01`, `R-PWR-01`): the reason, the risk, the test that would close it. Every number gets a reference to the file it was taken from.
 
 ### Step 4. The revision line
-Export section 8 to PDF or print it, and put a revision line in the footer and in the file name: the project, the document ID, the tag or commit hash, the date, the status. Change one cell in the source and check that the new export got a new revision.
+Export section 8 to PDF or print it, and put a revision line in the footer and in the file name:
+- the project
+- the document ID
+- the tag or commit hash
+- the date
+- the status
+Change one cell in the source and check that the new export got a new revision.
 
 ### What you should end up with
 - A T-06 protocol in which the criterion and the abort conditions are written before the number, and the verdict "not proven" stands with the calculation of U and with what would close it.
