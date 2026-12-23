@@ -951,6 +951,7 @@ def _write_zip(name: str, rels: list[str]) -> None:
         for rel in rels:
             info = zipfile.ZipInfo(rel, (1980, 1, 1, 0, 0, 0))
             info.external_attr = (0o755 if os.access(ROOT / rel, os.X_OK) else 0o644) << 16
+            info.create_system = 3                     # Unix, also when published from Windows
             z.writestr(info, (ROOT / rel).read_bytes())
     data = buf.getvalue()
     out = LAB_FILES / name
@@ -2439,6 +2440,8 @@ self.addEventListener("fetch", (event) => {{
   // Cached, a profile or progress read came back stale (a changed photo did not show on the device that changed
   // it), and with ignoreSearch one user's answer could be served for another query in the same browser.
   if (/^\/(rest|auth|storage|functions|realtime)\/v1(\/|$)/.test(url.pathname)) return;
+  // Lab archives: straight to the network, so a fixed examples/ file is never served from an old cached zip.
+  if (url.pathname.includes("/files/") && url.pathname.endsWith(".zip")) return;
   event.respondWith((async () => {{
     const cache = await caches.open(VERSION);
     // pages, scripts, styles and data: network first (revalidated past the HTTP cache), the cache only offline,

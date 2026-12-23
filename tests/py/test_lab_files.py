@@ -35,3 +35,8 @@ def test_lesson_with_examples_links_its_zip_and_one_without_does_not():
     ru = (ROOT / "m" / "mav-services.html").read_text(encoding="utf-8")
     assert 'href="../files/mavlink.zip" download' in ru
     assert 'data-lab-files' not in (ROOT / "m" / "aero-wing.html").read_text(encoding="utf-8")
+
+
+def test_service_worker_never_caches_lab_zips():
+    sw = (ROOT / "sw.js").read_text(encoding="utf-8")
+    assert 'url.pathname.includes("/files/") && url.pathname.endsWith(".zip")) return;' in sw
