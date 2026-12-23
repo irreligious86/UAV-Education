@@ -219,6 +219,8 @@ Steps 1–3 are plain Python; they were run in the course sandbox and the output
 cd examples/ros2-docker/ws/src/uav_ros2_labs
 python -m pytest -q test/test_watchdog.py
 ```
+**Where to run it.** `examples/ros2-docker` is a folder of the course repository: get it with `git clone https://github.com/irreligious86/UAV-Education.git` and start from the `UAV-Education` folder. This step needs no ROS, only pytest (`python3 -m pip install pytest`, in a virtual environment if pip answers `externally-managed-environment`, as in `tools-overview`); the test file adds the package folder to the import path itself. If your system has no `python` command, type `python3`. `5 passed` means all five tests in the file passed; a failing test prints its name and the line where it failed.
+
 Result in the sandbox (Python 3.13): `5 passed in 0.01s`. Take apart `test_hysteresis_on_flapping_input`. The `targets` input disappeared for 1 s and came back for 0.5 s, and the level is still DEGRADED; after another 0.6 s it is OK. Explain why.
 
 ### Step 2. The QoS matrix of your graph without ROS
@@ -264,6 +266,8 @@ for name, p, s in cases:
     why = compatible(p, s)
     print(f"{'OK ' if not why else 'NO '} {name}" + ("" if not why else "\n      " + "; ".join(why)))
 ```
+
+**How to run it and how to read it.** Save the block as `qos_matrix.py` and run `python3 qos_matrix.py`; it uses only the Python standard library. Each case starts with `OK` (the subscriber will receive the topic) or `NO`, then the topic and who publishes to which subscriber profile. Under a `NO` line, an indented line names the QoS setting that does not match: what the publisher offers and what the subscriber requests.
 
 ```text
 NO  /fmu/out/vehicle_odometry  PX4 -> default sub
@@ -333,6 +337,8 @@ for label, n, groups in [
     print(f"{label:<45s} max gap {gap*1000:3.0f} ms  p99 late {p99*1000:3.0f} ms  "
           f"setpoints skipped {sp:3d}  frames dropped {fr}")
 ```
+
+**How to run it and how to read it.** Save the block as `executor_model.py` and run `python3 executor_model.py`; it also needs only the standard library. One line per executor setup: the longest gap between two setpoints, how late the setpoints are at the 99th percentile, how many setpoint ticks were skipped and how many camera frames the inference callback dropped.
 
 ```text
 SingleThreadedExecutor, one default group     max gap 402 ms  p99 late  43 ms  setpoints skipped 115  frames dropped 45
