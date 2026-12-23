@@ -107,7 +107,9 @@
 <h4 id="obzhim-protiv-payki" class="md-subheading">Crimping versus soldering</h4>
 <p>A crimp made with the right tool is a gas-tight connection that does not fear vibration; soldering a crimp makes the strands stiff at the edge, and the wire breaks next to it. Signs of a bad crimp: strands sticking out of the barrel, the insulation not gripped by the second pair of tabs, the wire rotates. Test: pull with 2–3 kg of force for 26–28 AWG (a course guideline; it must stay below the crimp tensile strength that the terminal maker&#x27;s specification gives for that gauge — check it there); it must not come out.</p>
 <h4 id="razemy" class="md-subheading">Connectors</h4>
-<p>Soldering an XT30/XT60: keep the connector mated (so that the plastic does not warp), heat the pads until the solder flows, insert the wire, add solder. JST-SH/GH pins are crimped, not soldered; crimp them with the right tool or buy ready-made harnesses. Secure connectors exposed to vibration (a drop of hot glue on the housing, not on the pins).</p>
+<p>Soldering an XT30/XT60:</p>
+<ol><li>keep the connector mated (so that the plastic does not warp)</li><li>heat the pads until the solder flows</li><li>insert the wire</li><li>add solder</li></ol>
+<p>JST-SH/GH pins are crimped, not soldered; crimp them with the right tool or buy ready-made harnesses. Secure connectors exposed to vibration (a drop of hot glue on the housing, not on the pins).</p>
 <h4 id="zhguty-i-vibratsii" class="md-subheading">Harnesses and vibration</h4>
 <ul><li>A wire breaks where one point is stiff and the next is not: at the joint, at the cable tie. Secure it 3–5 cm from the joint, not right next to it.</li><li>A harness has a loose bend and is not under tension (especially to an FC on soft mounts).</li><li>Chafe protection: braided sleeve/heat-shrink where it touches carbon; deburr sharp frame edges.</li><li>Twist signal wires with ground and route them separately from power wires; twist power + and − (see interference).</li><li>Nothing in the prop zone or in the folding path of a folding frame&#x27;s arms.</li></ul>
 <h4 id="proverka" class="md-subheading">Checking</h4>
@@ -128,7 +130,8 @@
 <h4 id="shag-2-silovaya-payka-na-sborke" class="md-subheading">Step 2. Power soldering on the build</h4>
 <p>XT60 → PDB/ESC in 14 AWG. Before the first battery connection: no short between + and − on the multimeter, the polarity checked against the XT60 markings, props off, and the first power-up through a smoke stopper. Check: pull test, continuity, heating under load (after a flight or under a 20–30 A bench load).</p>
 <h4 id="shag-3-signalnyy-zhgut" class="md-subheading">Step 3. Signal harness</h4>
-<p>Receiver → FC (5 V, GND, TX, RX): twist the wires, leave length for bending, secure 3–5 cm from the joint, heat-shrink.</p>
+<p>Receiver → FC (5 V, GND, TX, RX):</p>
+<ul><li>twist the wires</li><li>leave length for bending</li><li>secure 3–5 cm from the joint</li><li>heat-shrink</li></ul>
 <h4 id="shag-3b-soprotivlenie-soedineniya-metodom-padeniya" class="md-subheading">Step 3b. Connection resistance by the voltage-drop method</h4>
 <p>A multimeter cannot measure fractions of a milliohm, but a current plus a millivoltmeter can. A bench power supply in current-limit mode at 5 A, the current passed through the power connection (XT60 + solder joint), the multimeter probes in mV mode right on both sides of the connection.</p>
 <p>R = U / I. Example: 1.2 mV at 5 A → 0.24 mΩ, good. 8 mV → 1.6 mΩ, redo it: at 50 A that is 4 W in the connector. Measure three connections: your best joint, an old connector from the parts box, and a deliberately bad (cold) joint, and record a table.</p>

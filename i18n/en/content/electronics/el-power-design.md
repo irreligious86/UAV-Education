@@ -113,7 +113,13 @@ The currents come from the Amass datasheets (linked in the sources): the UL1977 
 ### Wire gauges
 {{widget:wire-drop}}
 
-The rule for short runs on board is the **continuous** (cruise) current: 12 AWG up to ~60–80 A, 14 AWG up to ~40–50 A, 16 AWG up to ~25 A, 18 AWG up to ~15 A (a course guideline), 20–22 AWG for signal and 5 V branches up to 2–3 A. The **peak** current (a punch, seconds) is checked not against this line but against the drop criterion below: ≤ 1 % of the pack voltage across the power pair. So 14 AWG on a 5" with 60–100 A peaks (`f-power`) passes with short leads: a 0.2 m loop at 100 A drops 0.17 V, 0.75 % of 22.2 V. Long wires on a wing go one size up.
+The rule for short runs on board is the **continuous** (cruise) current:
+- 12 AWG up to ~60–80 A
+- 14 AWG up to ~40–50 A
+- 16 AWG up to ~25 A
+- 18 AWG up to ~15 A (a course guideline)
+- 20–22 AWG for signal and 5 V branches up to 2–3 A
+The **peak** current (a punch, seconds) is checked not against this line but against the drop criterion below: ≤ 1 % of the pack voltage across the power pair. So 14 AWG on a 5" with 60–100 A peaks (`f-power`) passes with short leads: a 0.2 m loop at 100 A drops 0.17 V, 0.75 % of 22.2 V. Long wires on a wing go one size up.
 
 Where the numbers come from. Wire resistance R = ρ·L / A, with copper ρ = 1.724·10⁻⁸ Ω·m at 20 °C and the AWG diameter d = 0.127 mm × 92^((36 − n)/39). That gives 12 AWG 5.21 mΩ/m, 14 AWG 8.28, 16 AWG 13.17 (the same table as in `el-wiring`). Resistance rises by 0.393 % per degree: a hot wire at 80 °C is 1.236 times worse than a cold one. For the 7″ power lead (15 cm each of plus and minus, a 0.3 m loop) on an 80 A punch: 12 AWG drops 0.125 V (0.6 % of 22.2 V) with 10 W of heat in the wire, 14 AWG 0.20 V and 15.9 W, 16 AWG 0.32 V and 25 W. The course criterion (a guideline): a drop across the power lead at peak current of ≤ 1 % of the pack voltage, and heat that the wire can shed over the duration of the punch; for the continuous cruise current (35 A) the same calculation: 14 AWG 3 W, 12 AWG 1.9 W.
 
@@ -198,7 +204,15 @@ Draw the tree for your build with the currents on each branch (from the table an
 For each branch: BEC type (buck/LDO), a rating ≥ 1.5 × the total, an input voltage with margin for a fully charged 6S (25.2 V). Wire gauge per the table.
 
 ### Step 3. Calculating the design with the script
-The main path is a calculation without hardware. The script calculates the worked 7″ 6S: the BEC branches, the power lead in four gauges and the connectors, the spike and the capacitor voltage, the video LC filter at four ESRs, the inrush current and precharge, reverse polarity protection, the P-MOSFET gate and the TVS choice. Put your own loads into `B5` and `B12`, your wire length and currents, and you get your own design.
+The main path is a calculation without hardware. The script calculates the worked 7″ 6S:
+- the BEC branches
+- the power lead in four gauges and the connectors
+- the spike and the capacitor voltage
+- the video LC filter at four ESRs
+- the inrush current and precharge
+- reverse polarity protection
+- the P-MOSFET gate and the TVS choice
+Put your own loads into `B5` and `B12`, your wire length and currents, and you get your own design.
 
 ```python
 # power_lab.py — power distribution design for a 7" 6S quad: BEC sizing, wire drop,

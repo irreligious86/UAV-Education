@@ -47,7 +47,12 @@ The exact fallback conditions, whether EKF2 is still alive, and which estimator 
 The `SRC2`/`SRC3` sets are selected in flight with a switch, for example GPS outdoors and optical flow indoors.
 
 ### Variances and the failsafe
-The filter estimates its own uncertainty in compass, velocity, position, and height. When two of the compass, velocity and position variances exceed `FS_EKF_THRESH` (0.8 Default, 0.6 Strict, 1.0 Relaxed), or velocity alone exceeds twice it (without healthy optical flow), or there is no position estimate, for about 1 s (10 checks at 10 Hz; height is not used here), the EKF failsafe triggers with the action from `FS_EKF_ACTION`: 0 reports only (this value appeared in 4.7); 1 switches to Land if the current mode requires position; 2 switches to AltHold; 3 switches to Land from all modes. The pre-arm check is stricter: any single variance above the threshold, height included, blocks arming; "EKF variance" when arming points to a bad compass or GPS and is not a reason to raise the threshold.
+The filter estimates its own uncertainty in compass, velocity, position, and height. When two of the compass, velocity and position variances exceed `FS_EKF_THRESH` (0.8 Default, 0.6 Strict, 1.0 Relaxed), or velocity alone exceeds twice it (without healthy optical flow), or there is no position estimate, for about 1 s (10 checks at 10 Hz; height is not used here), the EKF failsafe triggers with the action from `FS_EKF_ACTION`:
+- 0 reports only (this value appeared in 4.7)
+- 1 switches to Land if the current mode requires position
+- 2 switches to AltHold
+- 3 switches to Land from all modes
+The pre-arm check is stricter: any single variance above the threshold, height included, blocks arming; "EKF variance" when arming points to a bad compass or GPS and is not a reason to raise the threshold.
 
 ### What requires position
 LOITER, AUTO, GUIDED, RTL, and PosHold need a healthy position estimate. STABILIZE, ALT_HOLD, and ACRO do not. Hence the rule from the ArduPilot intro module: you choose a mode by which sensors you trust.
@@ -169,7 +174,11 @@ The compass run (`mag45`, all three simulated compasses rotated 45° in yaw, `SI
 
 Self-check for step 5: the five runs have logs; in `dr_acc` the error at 10 s is 5 ± 1 m and the EKF position stops following ½·b·t² within 1 s of "stopped aiding"; in `dr_gyr` the roll error at 10 s is 1.0 ± 0.2° and the extra true drift is smaller than g·ω·t³/6, with drag named as the reason; in `learn` `XKF2.AZ` is above 0.15 m/s² 60 s after the injection and the error 15 s after the loss is under 2 m; in `mag45` the yaw error was recorded on the ground, after the move and at the end of LOITER.
 
-**Reference for step 5.** A correct result: the accelerometer error follows ½·b·t² and stops growing at 15 s; the gyro error grows faster than t² but stays under g·ω·t³/6 because of drag; learned biases leave the baseline error. Typical wrong results: (1) the bias on one IMU only: EKF3 can switch to the healthy lane (0.75 s for a large bias in `ap-ahrs-choice`, step 5), and the result no longer shows the bias; (2) `SIM_GYR*_BIAS` entered in °/s: it is rad/s, so 0.1 means 5.7 °/s; (3) the run done in LOITER instead of ALT_HOLD: the EKF failsafe lands the vehicle 8 s after the loss (`FS_EKF_ACTION` = 1); (4) comparing `POS` with the start point: that is how far the vehicle moved, not the navigation error.
+**Reference for step 5.** A correct result: the accelerometer error follows ½·b·t² and stops growing at 15 s; the gyro error grows faster than t² but stays under g·ω·t³/6 because of drag; learned biases leave the baseline error. Typical wrong results:
+1. the bias on one IMU only: EKF3 can switch to the healthy lane (0.75 s for a large bias in `ap-ahrs-choice`, step 5), and the result no longer shows the bias
+2. `SIM_GYR*_BIAS` entered in °/s: it is rad/s, so 0.1 means 5.7 °/s
+3. the run done in LOITER instead of ALT_HOLD: the EKF failsafe lands the vehicle 8 s after the loss (`FS_EKF_ACTION` = 1)
+4. comparing `POS` with the start point: that is how far the vehicle moved, not the navigation error.
 
 ## diagnostics
 - **Symptom:** pre-arm "EKF compass variance"
