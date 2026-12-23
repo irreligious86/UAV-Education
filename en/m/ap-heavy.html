@@ -103,7 +103,7 @@
 <p>For starting values Mission Planner has the Initial Tune Parameter helper: it calculates the basic filters and limits from the prop size and the battery voltage.</p>
 <h4 id="vibratsii" class="md-subheading">Vibration</h4>
 <p>Large, slow props produce low-frequency vibration that is harder to filter. With vibration the EKF starts to drift: in logs you see it as rising <code>VIBE</code> and accelerometer clipping, in flight as altitude loss or IMU failure messages. Fix it in this order of priority:</p>
-<ul><li>prop and motor balancing</li><li>frame stiffness</li><li>flight controller damping</li><li>only then filters</li></ul>
+<ol><li>prop and motor balancing</li><li>frame stiffness</li><li>flight controller damping</li><li>only then filters</li></ol>
 <p>The harmonic notch filter (<code>INS_HNTCH_*</code>) tracks RPM through throttle or ESC telemetry and is the counterpart of Betaflight&#x27;s RPM filter.</p>
 <h4 id="otkazoustoychivost" class="md-subheading">Fault tolerance</h4>
 <p>The main reason to pick an octo is to survive a motor failure. That has to be tested, not assumed: in SITL with the motor failure applet (see the Lua module), then on the real vehicle at altitude with no payload.</p>

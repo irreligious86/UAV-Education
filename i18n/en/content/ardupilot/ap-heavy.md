@@ -47,10 +47,10 @@ For starting values Mission Planner has the Initial Tune Parameter helper: it ca
 
 ### Vibration
 Large, slow props produce low-frequency vibration that is harder to filter. With vibration the EKF starts to drift: in logs you see it as rising `VIBE` and accelerometer clipping, in flight as altitude loss or IMU failure messages. Fix it in this order of priority:
-- prop and motor balancing
-- frame stiffness
-- flight controller damping
-- only then filters
+1. prop and motor balancing
+2. frame stiffness
+3. flight controller damping
+4. only then filters
 The harmonic notch filter (`INS_HNTCH_*`) tracks RPM through throttle or ESC telemetry and is the counterpart of Betaflight's RPM filter.
 
 ### Fault tolerance
