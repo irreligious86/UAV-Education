@@ -267,6 +267,8 @@ smix 4 4 24 100 0 -1
 smix 5 4 14 -100 20 -1
 ```
 
+**What this block is.** The input data of the task, not something to type into a board: you calculate with it on paper or in Python. A `servo` line is the servo number, `min`, `max`, center and rate in percent (a negative rate reverses it). A `smix` line is the rule number, the servo, the input source, the rate, the speed and a logic condition, where `-1` means the rule always works. Inputs 23 and 24 are the positive and negative halves of roll (that is how the differential is built), input 14 is FLAPERON, and its speed 20 is how fast it moves when switched on. You need the `servos.c` arithmetic from the theory for each case.
+
 `flaperon_throw_offset = 200`. Calculate the steady-state pulses of servos 3 and 4 for five cases: A: roll +300, FLAPERON off; B: roll −300, off; C: roll +300, on; D: roll −300, on; E: roll +400, on. Mark where the `min`/`max` limit applied. How many seconds after FLAPERON is turned on does input 14 reach 200?
 
 ### Step 3. The MATEKF405TE timers
@@ -289,6 +291,8 @@ The table from `src/main/target/MATEKF405TE/target.c` (INAV 9.1.0, lines 28–42
 
     DEF_TIM(TIM3,  CH4,  PB1,  TIM_USE_LED,    0, 0), // 2812LED  D(1,2,5)
 ```
+
+**How to read this table.** It is copied from the INAV source on GitHub; for your own board open `src/main/target/<your board>/target.c` at the tag of your firmware version. Each `DEF_TIM` line is one output pad: the timer, its channel, the processor pin and the use, where `TIM_USE_OUTPUT_AUTO` means a motor or a servo. The comment at the end gives the label on the board (S1, S2…) and its DMA; `DMA NONE` means no DShot on that pad. Outputs with the same timer, for example the four TIM2 lines, form one group: they all become motors or all become servos.
 
 DShot requires DMA: TIM12 and TIM13 do not have it (`timer_def_stm32f4xx.h:71, 74`), and a DShot motor on S9 or S10 will not start: the target is built with `USE_DSHOT_DMAR`, the output initialization returns an error, `status` shows `PWM output init error`, and arming is blocked by the `PWMOUT` flag.
 
@@ -314,6 +318,8 @@ smix 0 1 1 50 0 -1
 smix 1 2 0 50 0 -1
 smix 2 3 0 50 0 -1
 ```
+
+**What this block is.** A config with three deliberate errors, for reading only: do not paste it into a real board, because on that aircraft it gives a stall on the transition. Read it line by line against the correct hover profile from the theory. `mixer_profile 2` opens the hover profile, `set platform_type` is the kind of aircraft this profile flies, the other three `set` lines are the profile switching settings, `mmix 0`–`3` are the four lift motors, `mmix 4` is the pusher motor, and the `smix` lines are the servos in hover. For each line ask what it does in the transition, then write the three errors with their consequences.
 
 First, for the **correct** config from the theory, fill in the table with what motors 0–3, motor 4, servo 1 (with a pitch `axisPID` of +200) and servo 4 output in three states: hover, transition (MIXER TRANSITION active), the airplane profile. Then find three errors in the config above. The owner wanted a 4 s acceleration with the pusher motor at 30 % and separate PIDs in each profile.
 
