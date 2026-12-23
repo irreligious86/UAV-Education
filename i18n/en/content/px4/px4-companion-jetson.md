@@ -150,6 +150,8 @@ for mode_w in (15, 25):
         i = (mode_w + 5) / 0.9 / vmin
         print(f"   {mode_w} W mode, {cells}S at {vmin} V: {i:.2f} A, size the converter for {1.5 * (mode_w + 5):.0f} W")
 ```
+**How to run it.** The script uses only the Python standard library, so there is nothing to install: save it and run `python3 link_lab.py` (on Windows, `py link_lab.py`). It prints six numbered blocks, the same numbers as in its comments; the paragraph after the output goes through them one by one.
+
 Output of `python3 link_lab.py` (2026-11-26):
 ```
 1) UART capacity (8N1 = 10 bit per byte) and MAV_1_RATE = 0 (PX4 uses baud/20):
@@ -206,6 +208,8 @@ for dev in ("/dev/ttyTHS0", "/dev/ttyTHS1"):
     except serial.SerialException as e:
         print(dev, "error:", e)
 ```
+**What this is and how to run it.** A loopback joins the port's TX pin to its own RX pin, so whatever the Jetson sends comes straight back; that shows which `/dev/ttyTHS*` name belongs to header pins 8 (TX) and 10 (RX). Save the block on the Jetson as `loopback.py`, install pyserial once (`python3 -m pip install pyserial`) and run `python3 loopback.py`. It prints one line per port: `OK` (the text came back), `no echo` (nothing came back) or `error:` with the reason.
+
 Exactly one port should answer OK: that is pins 8/10 on your system. "Permission denied" means the dialout group or a console on the port; "no echo" on both means the wrong pins or the UART disabled in the device tree (Jetson-IO: `sudo /opt/nvidia/jetson-io/jetson-io.py`). If you plan to use 3 Mbaud, repeat the loopback with `3000000` instead of `921600`: the loopback tests the Jetson UART but not the cable to the Pixhawk, so the final speed check is in step 4, by the `Payload tx` counter with no session drops.
 
 ### Step 3. The MAVLink link
@@ -221,6 +225,8 @@ while time.time() - t0 < 10:
     if msg: cnt[msg.get_type()] += 1
 print({k: v / 10 for k, v in cnt.items()}, "Hz")
 ```
+**How to run it and how to read it.** Save the block on the Jetson as `mav_check.py`, install pymavlink once (`python3 -m pip install pymavlink`), put your port from step 2 into the `mavlink_connection` line and run `python3 mav_check.py`. The first printed line, usually `sys 1 comp 1`, is the system and component id of the Pixhawk whose HEARTBEAT arrived; if the script hangs before it, nothing readable reaches the Jetson (TX and RX swapped, a different baud rate or the wrong `MAV_1_CONFIG`). After 10 s the script prints a dictionary with the number of ATTITUDE and LOCAL_POSITION_NED messages per second; a message missing from it is not being sent on this link.
+
 Write down the ATTITUDE and LOCAL_POSITION_NED rates.
 
 ### Step 4. The uXRCE-DDS link
@@ -231,6 +237,8 @@ ros2 topic list | grep fmu                     # versioned names, e.g. ..._v1 si
 ros2 topic hz /fmu/out/vehicle_attitude
 ros2 topic echo --once /fmu/out/timesync_status
 ```
+**What runs here.** `MicroXRCEAgent` is the agent from the `px4-ros2` lesson; install it as described there, together with ROS 2 and the `px4_msgs` workspace. Start the agent in one terminal and leave it running. Run the three `ros2` commands in a second terminal where ROS 2 and that workspace are sourced, otherwise `ros2 topic hz` and `echo` cannot decode PX4 messages. `ros2 topic hz` prints the average rate about once a second until you stop it with Ctrl+C.
+
 Compare the `vehicle_attitude` rate with ATTITUDE from step 3. In the PX4 console (the MAVLink console in QGC over USB) run `uxrce_dds_client status`: write down `Payload tx` and compare it with half the capacity from step 0 (~46 000 of 92 160 bytes/s at 921600, since `Payload tx` does not count headers).
 
 ### Step 5. Starting the agent automatically
@@ -249,10 +257,14 @@ User=nvidia
 [Install]
 WantedBy=multi-user.target
 ```
+**What this file is.** A systemd unit: a text file that tells Linux to start the agent at boot and to start it again 2 s after it dies (`Restart=always`, `RestartSec=2`). Create it with `sudo nano /etc/systemd/system/xrce-agent.service`, paste the block and correct three things: the port from step 2, the path to the agent (`which MicroXRCEAgent` prints it) and `User`, your login name (`whoami`). The agent's own messages are in `journalctl -u xrce-agent -f`.
+
 `sudo systemctl enable --now xrce-agent`; check that after `sudo kill` of the agent the topics come back on their own within ~10 s (a course guideline: 2 s of `RestartSec` + ~3 s for three missed pings + recreating the session); measure and write down your time. The binary path, the user and the port are your own. The PX4 client reconnects by itself: when the agent disappears, it recreates the session after three missed pings (~3 s), so you do not need to reboot the flight controller (read from the code; if `/fmu/in/*` does not get through after a restart, enable `UXRCE_DDS_RX_TO`).
 
 ### Step 6. Heat under load
 Run the detector (the "Computer vision" module) for 20 minutes in the case, logging `tegrastats --interval 1000 --logfile tegra.log`. Find the moment throttling starts (the GPU clock drops, the temperature is at the limit) and the detection latency before and after.
+
+**How to read `tegra.log`.** `tegrastats` writes one line per second (`--interval 1000` is in milliseconds) and runs in the foreground, so start it in a separate terminal (or add `--start` to run it in the background); it keeps going until you stop it with Ctrl+C or `tegrastats --stop`. In each line, find the GPU field `GR3D_FREQ` (load and clock) and the temperatures written as `name@temperatureC`. Throttling is the moment when the temperature has reached its limit and the GPU clock goes down while the detector keeps the GPU busy.
 
 ### Moving to real hardware: abort and acceptance
 Steps 1–6 are the hardware; the safety order is as follows. Propellers stay off until the end of step 6. Abort and investigate if: the voltage at the Jetson input sags more than 5 % below the DC-DC nominal under detector load (a course guideline), the Jetson reboots under motor load on the bench, `Payload tx` stays above 50 % of capacity (a course guideline), the agent session drops (the agent log shows the session being created again) or `timesync converged: false`. Acceptance for flight: 20 minutes of the detector in the case without throttling, or with throttling that keeps the chain latency within the budget of the "Tracking" module; the agent comes back by itself after `kill` and after a cold start. This accepts the link and the computer only. Before the first flight with a node that sends setpoints, set `COM_OBL_RC_ACT` (0 Position or 4 Land): an agent restart of about 10 s always ends Offboard after `COM_OF_LOSS_T` = 1 s. Then fly per pass 3 of `px4-ros2`.
