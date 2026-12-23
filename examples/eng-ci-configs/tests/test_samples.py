@@ -26,6 +26,11 @@ def test_ardupilot_values_the_lesson_checks():
                                                        "INS_HNTCH_ENABLE": "0"}
 
 
+def test_ardupilot_sample_is_a_hexacopter_x():
+    p = params()
+    assert (p["FRAME_CLASS"], p["FRAME_TYPE"]) == ("2", "1")
+
+
 def test_betaflight_diff_is_the_4_5_3_lab_snapshot():
     lines = (FLEET / "viking/betaflight/diff-all.txt").read_text().splitlines()
     assert lines[1].startswith("# Betaflight / SITL (SITL) 4.5.3 ")
