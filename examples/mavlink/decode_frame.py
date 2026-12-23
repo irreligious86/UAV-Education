@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Decode a raw MAVLink 2 frame byte by byte, without pymavlink's parser.
 
-  python decode_frame.py fd09000001010000000000000000020300030300
+  python decode_frame.py fd0900000001010000000000000002030004034ad7
   python decode_frame.py --hex-file capture.txt
 
 Prints the header fields, verifies the CRC against CRC_EXTRA from the dialect, and unpacks
