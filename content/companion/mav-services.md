@@ -19,7 +19,7 @@ related:
 next:
   - mav-routing
 source: i18n/en/content/companion/mav-services.md
-source_hash: 11a87995d5f8
+source_hash: 70313c973bd9
 ---
 
 ## summary
@@ -109,10 +109,14 @@ cd examples/mavlink
 python -m pytest -q tests/test_services.py
 ```
 
+**Что это такое.** `examples/mavlink` — папка репозитория курса, поэтому запускайте блок из корня репозитория. `fake_vehicle.py` изображает аппарат по UDP на вашем компьютере и умеет терять заданную долю пакетов; `tests/test_services.py` гоняет против него `mav_client.py`: команду с ACK, отклонённую команду, запись и чтение параметра при 30 % потерь, загрузку и выгрузку миссии при 0 и 25 % потерь. Поставьте `python3 -m pip install pymavlink pytest`. Если pip отвечает `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), сначала сделайте виртуальное окружение, как в `tools-overview`: `python3 -m venv .venv`, затем `source .venv/bin/activate`, и поставьте снова. Внутри виртуального окружения команда `python` есть; вне его, на Ubuntu, набирайте `python3`. Удачный прогон заканчивается строкой `5 passed`.
+
 Прочитайте `mission_upload`: клиент отвечает на любой `MISSION_REQUEST_INT` (и `MISSION_REQUEST`), включая повторы, и перезапускает транзакцию `MISSION_COUNT`, если аппарат замолчал.
 
 ### Шаг 2. Свой клиент миссий
 Напишите **свою** реализацию `mission_upload/mission_download` (не копируя), подставьте её в тест вместо `mav_client` и добейтесь прохождения при `loss=0.25`. Затем добавьте тест: аппарат отвечает `MISSION_ACK` с ошибкой — клиент обязан поднять исключение, а не «молча успех».
+
+**Как подключить свой клиент.** Положите код в `examples/mavlink/my_client.py`, начните его с `from mav_client import *` и определите свои `mission_upload(m, items, …)` и `mission_download(m, …)` с теми же аргументами, что в `mav_client.py`; всё остальное по-прежнему берётся из эталона. Скопируйте тест в `tests/test_my_client.py` и поменяйте в копии одну строку, `import mav_client as mc`, на `import my_client as mc`. `tests/conftest.py` добавляет `examples/mavlink` в путь импорта, так что импорт сработает. Запуск: `python -m pytest -q tests/test_my_client.py`.
 
 ### Шаг 3. В SITL
 Тем же клиентом загрузите миссию из 10 точек в ArduPilot SITL, скачайте и сравните поэлементно; затем сделайте то же для геозоны (`mission_type = 1`, команды `MAV_CMD_NAV_FENCE_POLYGON_VERTEX_INCLUSION`). Убедитесь, что Mission Planner видит обе.
