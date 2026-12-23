@@ -923,6 +923,75 @@ def sitl_note(m: dict) -> str:
             f'<a href="{href}">{_("Что прогон в симуляторе доказывает, а что требует стенда, настоящих датчиков или полёта")}</a>.</p></div>\n')
 
 
+LAB_FILES = ROOT / "files"                  # downloadable lab files: one zip per examples/<dir>, plus the whole set
+COURSE_ZIP = "uav-course-files.zip"
+EXAMPLES_REF = re.compile(r"examples/([a-z0-9][a-z0-9-]*)")
+LAB_ZIP_SIZES: dict[str, int] = {}
+
+
+def _tracked(prefix: str) -> list[str]:
+    """Files under prefix as git tracks them, so local caches, logs and lab outputs never end up in a zip."""
+    import subprocess
+    try:
+        out = subprocess.run(["git", "ls-files", "-z", "--", prefix], cwd=ROOT, capture_output=True, check=True).stdout
+        return sorted(x for x in out.decode().split("\0") if x)
+    except (OSError, subprocess.CalledProcessError):   # not a git checkout: every file but caches
+        return sorted(f.relative_to(ROOT).as_posix() for f in (ROOT / prefix).rglob("*")
+                      if f.is_file() and "__pycache__" not in f.parts and f.suffix != ".pyc")
+
+
+def _write_zip(name: str, rels: list[str]) -> None:
+    """Byte-for-byte reproducible zip: stored (no compression, so no zlib version differences), sorted,
+    fixed dates and modes; written only when the bytes change, so a rebuild leaves git clean."""
+    import io
+    import os
+    import zipfile
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_STORED) as z:
+        for rel in rels:
+            info = zipfile.ZipInfo(rel, (1980, 1, 1, 0, 0, 0))
+            info.external_attr = (0o755 if os.access(ROOT / rel, os.X_OK) else 0o644) << 16
+            z.writestr(info, (ROOT / rel).read_bytes())
+    data = buf.getvalue()
+    out = LAB_FILES / name
+    if not out.is_file() or out.read_bytes() != data:
+        out.parent.mkdir(exist_ok=True)
+        out.write_bytes(data)
+    LAB_ZIP_SIZES[name] = len(data)
+
+
+def write_lab_zips() -> None:
+    """files/<dir>.zip for every examples/<dir> (it unpacks to examples/<dir>/..., so lesson commands work as
+    written) and files/uav-course-files.zip with all of examples/ and tools/lua/."""
+    everything = _tracked("examples")
+    dirs = sorted({r.split("/")[1] for r in everything if r.count("/") >= 2})
+    for d in dirs:
+        _write_zip(f"{d}.zip", [r for r in everything if r.startswith(f"examples/{d}/")])
+    _write_zip(COURSE_ZIP, everything + _tracked("tools/lua"))
+    keep = {f"{d}.zip" for d in dirs} | {COURSE_ZIP}
+    for f in LAB_FILES.glob("*.zip"):
+        if f.name not in keep:
+            f.unlink()
+
+
+def kb(n: int) -> str:
+    return _("{n} КБ", n=max(1, round(n / 1024)))
+
+
+def lab_files_note(m: dict, base: str) -> str:
+    """The «Файлы лабы» line at the top of a practice that uses examples/: decided on the source text,
+    so every language shows the same archives."""
+    src = strip_front_matter((ROOT / m["articleMeta"]["sourceFile"]).read_text(encoding="utf-8"))
+    dirs = [d for d in dict.fromkeys(EXAMPLES_REF.findall(src)) if f"{d}.zip" in LAB_ZIP_SIZES]
+    if not dirs:
+        return ""
+    href = f"{base}{up()}files/"
+    links = ", ".join(f'<a href="{href}{d}.zip" download>{d}.zip</a> ({kb(LAB_ZIP_SIZES[d + ".zip"])})' for d in dirs)
+    course = f'<a href="{href}{COURSE_ZIP}" download>{COURSE_ZIP}</a> ({kb(LAB_ZIP_SIZES[COURSE_ZIP])})'
+    return (f'<div class="gc-callout" data-state="info" data-lab-files><p><strong>{_("Файлы лабы:")}</strong> {links}. '
+            f'{_("Распакуй архив в папку курса: внутри лежит <code>examples/…</code>, поэтому команды урока работают как написаны. Все файлы курса одним архивом:")} {course}.</p></div>\n')
+
+
 def article_sections(m: dict) -> tuple[str, str]:
     """Return (summary_html, body_html) for a published article."""
     art = m["articleMeta"]
@@ -939,7 +1008,7 @@ def article_sections(m: dict) -> tuple[str, str]:
     for key, heading in (("theory", _("Теория")), ("practice", _("Практика"))):
         block = extract_section(body, key)
         if block:
-            note = sitl_note(m) if key == "practice" else ""
+            note = (lab_files_note(m, "../") + sitl_note(m)) if key == "practice" else ""
             parts.append(f"<h2>{heading}</h2>\n{note}{block_to_paragraphs(block)}")
     diag = extract_section(body, "diagnostics")
     if diag:
@@ -2533,6 +2602,7 @@ def write_js_catalogs() -> None:
 
 
 def main() -> None:
+    write_lab_zips()
     write_js_catalogs()
     assert i18n.LANGS[0]["code"] == i18n.SOURCE, "the source language is built first: translations reuse its heading ids"
     stats = []

@@ -1391,5 +1391,8 @@
  "Скопировать код": "Copy the code",
  "Скопировано": "Copied",
  "Отображение курса": "Course display",
- "Прячет на курсе и на путях модули, которые ещё не написаны (тег «СКОРО»). Действует для твоего аккаунта; у студентов этой настройки нет.": "Hides modules that are not written yet (the “SOON” tag) on the course and path pages. Applies to your account; students don't have this setting."
+ "Прячет на курсе и на путях модули, которые ещё не написаны (тег «СКОРО»). Действует для твоего аккаунта; у студентов этой настройки нет.": "Hides modules that are not written yet (the “SOON” tag) on the course and path pages. Applies to your account; students don't have this setting.",
+ "{n} КБ": "{n} KB",
+ "Файлы лабы:": "Lab files:",
+ "Распакуй архив в папку курса: внутри лежит <code>examples/…</code>, поэтому команды урока работают как написаны. Все файлы курса одним архивом:": "Unpack the archive into your course folder: it holds <code>examples/…</code>, so the lesson's commands work as written. All course files in one archive:"
 }
