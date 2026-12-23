@@ -79,7 +79,7 @@ The downside: if eRPM stops arriving in flight, the RPM filter does not turn off
 
 {{lesson:f-esc-firmware|Which ESC firmware answers over bidirectional DShot and EDT, how to reflash BLHeli_S to Bluejay or BLHeli_32 to AM32, and which ESC settings change in the process.}}
 
-### The case: viking10, iFlight Blitz F722, 10"
+### The case: Viking C, iFlight Blitz F722, 10"
 The pilot's complaint: the motors whistle and the flight is uneven. A spectral analysis of the log (Python, `orangebox` + `scipy`) showed:
 
 - the motor fundamental: p5 = 48 Hz, median 91 Hz, p95 = 165 Hz;
@@ -117,7 +117,7 @@ A teaching example (an illustration, not a real log). BLHeli_S ESCs → flash Bl
 
 {{diagram:rpm-filter-chain|The RPM filter: the eRPM from the ESC is converted to the motor frequency and its harmonics, and a notch is placed on each; rpm_filter_min_hz limits it from below.}}
 
-{{diagram:chart-rpm-harmonics|Why the viking10 case broke: the motor fundamental was 48–165 Hz (median 91 Hz, hover 84–96 Hz, that is, ~5000–5800 RPM), while the 100 Hz lower limit kept the notch above the noise for more than half of the flight. A limit of 50 Hz puts the filter back on the harmonic.}}
+{{diagram:chart-rpm-harmonics|Why the Viking C case broke: the motor fundamental was 48–165 Hz (median 91 Hz, hover 84–96 Hz, that is, ~5000–5800 RPM), while the 100 Hz lower limit kept the notch above the noise for more than half of the flight. A limit of 50 Hz puts the filter back on the harmonic.}}
 
 {{widget:rpm-harmonics}}
 

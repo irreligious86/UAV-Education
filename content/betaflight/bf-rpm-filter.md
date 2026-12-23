@@ -18,7 +18,7 @@ related:
 next:
   - bf-cli-automation
 source: i18n/en/content/betaflight/bf-rpm-filter.md
-source_hash: 8c4ec110ab5f
+source_hash: 2ba69ae8d65e
 ---
 
 ## summary
@@ -81,7 +81,7 @@ Dynamic idle (`bf-pid-reg-in-bf`) держит самый медленный м�
 
 {{lesson:f-esc-firmware|Какая прошивка ESC отвечает по bidirectional DShot и EDT, как перешить BLHeli_S на Bluejay или BLHeli_32 на AM32 и какие настройки ESC при этом меняются.}}
 
-### Кейс: viking10, iFlight Blitz F722, 10"
+### Кейс: Viking C, iFlight Blitz F722, 10"
 Жалоба пилота: моторы свистят, полёт неровный. Анализ спектра лога (Python, `orangebox` + `scipy`) показал:
 
 - основная гармоника моторов: p5 = 48 Гц, медиана 91 Гц, p95 = 165 Гц;
@@ -119,7 +119,7 @@ Notch на ось — моторы × N (квадрокоптер — 12, X8 —
 
 {{diagram:rpm-filter-chain|RPM-фильтр: eRPM от ESC пересчитывается в частоту мотора и её гармоники, на каждую ставится notch; rpm_filter_min_hz ограничивает снизу.}}
 
-{{diagram:chart-rpm-harmonics|Почему кейс viking10 сломался: основная гармоника моторов была 48–165 Гц (медиана 91 Гц, висение 84–96 Гц, то есть ~5000–5800 об/мин), а нижняя граница 100 Гц держала notch выше шума больше половины полёта. Граница 50 Гц возвращает фильтр на гармонику.}}
+{{diagram:chart-rpm-harmonics|Почему кейс Viking C сломался: основная гармоника моторов была 48–165 Гц (медиана 91 Гц, висение 84–96 Гц, то есть ~5000–5800 об/мин), а нижняя граница 100 Гц держала notch выше шума больше половины полёта. Граница 50 Гц возвращает фильтр на гармонику.}}
 
 {{widget:rpm-harmonics}}
 

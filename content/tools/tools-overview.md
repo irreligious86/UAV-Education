@@ -16,7 +16,7 @@ related:
 next:
   - bf-intro
 source: i18n/en/content/tools/tools-overview.md
-source_hash: 670e65a52e3a
+source_hash: 83aa3813ba47
 ---
 
 ## summary
@@ -57,11 +57,11 @@ Linux-терминал или WSL на Windows:
 
 ```
 drones/
-  viking2/
-    configs/   2026-11-03_viking2_F405_diff.txt
+  viking-a/
+    configs/   2026-11-03_viking-a_F405_diff.txt
     logs/      2026-11-03_daylight_profiles/
     notes/     session_notes.md, SUMMARY_2026-11-03.md
-  viking10/
+  viking-b/
 ```
 
 Имя файла начинается с даты `ГГГГ-ММ-ДД` — сортировка по имени даёт хронологию. Перед любым изменением — файл «до», после — файл «после», разница видна `git diff`.
