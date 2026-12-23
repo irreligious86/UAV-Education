@@ -19,7 +19,7 @@ related:
 next:
   - fw-reading
 source: i18n/en/content/companion/emb-protocols.md
-source_hash: fefb0eacddca
+source_hash: 7910c9840a83
 ---
 
 ## summary
@@ -98,6 +98,8 @@ esp_err_t bmp280_read(float *temp_c, float *press_pa) {
 }
 ```
 Читать 50 Гц, выводить; после 5 ошибок подряд — переинициализация с логом.
+
+**Как собрать и запустить.** Блок — только драйвер; настройку шины, формулы компенсации и цикл на 50 Гц добавляешь ты. Нужны ESP-IDF (установщик Espressif или его расширение для VS Code), плата ESP32 на USB и модуль BMP280: VCC к 3.3 В, GND к GND, SDA и SCL к двум свободным GPIO; вывод SDO модуля на GND даёт адрес 0x76, на 3.3 В — 0x77. В терминале создай проект командой `idf.py create-project bmp_lab`, вставь блок в `main/bmp_lab.c` и добавь над ним: `#include <stdio.h>`, `#include "driver/i2c.h"`, `#include "esp_check.h"`, `#include "freertos/FreeRTOS.h"`, `#include "freertos/task.h"`, `#define ADDR 0x76`, `static const char *TAG = "bmp";`, `static uint8_t calib[24];`, `static int errors;`. В `app_main` один раз настрой шину вызовом `i2c_param_config(I2C_NUM_0, &conf)`, где `conf.mode = I2C_MODE_MASTER`, `conf.sda_io_num` и `conf.scl_io_num` — твои два вывода, а `conf.master.clk_speed = 400000`, затем `i2c_driver_install(I2C_NUM_0, I2C_MODE_MASTER, 0, 0, 0)`. Вызови `bmp280_init()` один раз, потом цикл: `bmp280_read()`, `printf` обоих значений, `vTaskDelay(pdMS_TO_TICKS(20))` для 50 Гц. Вместо строки с `...` вставь целочисленный код `bmp280_compensate_T_int32` и `bmp280_compensate_P_int64` из даташита BMP280 в источниках: с калибровочными байтами он переводит `adc_t` и `adc_p` в °C × 100 и Па × 256. Затем выполни `idf.py set-target esp32` и `idf.py -p PORT flash monitor` (PORT — это `/dev/ttyUSB0` в Linux, `COM3` или похожий в Windows; Ctrl+] закрывает монитор). Рабочий драйвер печатает комнатную температуру и около 100 000 Па (1000 гПа) примерно 50 раз в секунду. Если `bmp280_init()` возвращает `ESP_ERR_NOT_FOUND`, напечатай `id`: 0x60 означает BME280. Ошибка ещё до id значит, что чип не ответил ACK: проверь провода, подтяжки и `ADDR`. Этот драйвер — исходная точка для шагов 2 и 3.
 
 ### Шаг 2. Анализатор
 Снять транзакцию: START, адрес+W, 0xF7, повторный START, адрес+R, 6 байт, NACK, STOP. Сопоставить байты с выводом. Записать длительность транзакции при 400 кГц (ожидаемо ~0.2 мс).
