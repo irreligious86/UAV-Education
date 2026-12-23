@@ -206,7 +206,7 @@ The same layout as in the example above, with ranges: AUX1 ARM (1700–2100); AU
 ## practice
 > **Lab card**
 > - **Goal:** lay out the modes on switches, read and check `aux` lines, set up the OSD with thresholds, calculate element positions and masks per `osd.h` and check it all on the ground
-> - **Equipment and software:** a radio with AUX1…AUX8, Betaflight App (Modes, OSD), goggles; Python (`osd_pos`/`osd_decode`, `bf-modes-osd.pos_lab.py`); the `permanentId` table from the theory
+> - **Equipment and software:** a radio with AUX1…AUX8, Betaflight App (Modes, OSD), goggles; Python (`osd_pos`/`osd_decode`, `examples/bf-modes-osd/pos_lab.py`); the `permanentId` table from the theory
 > - **Input data:** two tables of `aux` lines (the worked-example layout and a variant with five mistakes); three questions on thresholds and stick commands; tasks (a)–(d) on positions, `osd_warn_bitmask` and `adjrange`
 > - **Steps:** 1: the layout in Modes and the `aux` exercise (paper); 2: the OSD on the bench without props and questions (paper); 3: calculation of positions and masks in Python; 4: the ground test without props
 > - **Expected result:** the first table decoded and the AUX3 state at 1000/1500/2000 µs; five mistakes found; answers to the questions of steps 2 and 3; `diff all` with the layout in the drone's log
@@ -254,7 +254,7 @@ In the second table the author wanted the same layout but made mistakes in five 
 **Exercise without hardware: thresholds and stick commands.** Answer in writing, relying only on the theory of the module. (1) The OSD config is at defaults, and the link is ELRS: LQ has dropped to 60 %, RSSI is −75 dBm. Which link warnings will appear in the goggles, and what has to be changed? (2) `osd_cap_alarm` is left at the default, and the OVER_CAP warning is enabled. When will it appear on a 1300 mAh battery, and when on a 5000 mAh battery? (3) While disarmed you give the “Save the config” command, but pitch stopped at 1060 µs. Which command will be executed, and how many beeps will sound?
 
 ### Step 3. Positions and masks: the calculation per `osd.h`
-A model of the macros `OSD_POS`, `OSD_X`, `OSD_Y`, `OSD_PROFILE_FLAG` and `OSD_TYPE` takes two functions (the full lab `bf-modes-osd.pos_lab.py` from the course working folder, stage 6, checks the constants against `osd.h` of the 4.5.3 and 2025.12.5 trees, prints the bit tables and compares a Python copy of the Configurator 10.10 packer (`OSD.msp.helpers.pack.position`) with the firmware macros; there are no differences):
+A model of the macros `OSD_POS`, `OSD_X`, `OSD_Y`, `OSD_PROFILE_FLAG` and `OSD_TYPE` takes two functions. To run just this block, save it to a file, for example `osd_pos.py`, and run `python3 osd_pos.py`: it needs nothing installed and prints the three lines below.
 
 ```python
 def osd_pos(x, y, profiles=(), variant=0):          # OSD_POS + OSD_PROFILE_FLAG, osd/osd.h
@@ -279,6 +279,16 @@ print(osd_decode(341), osd_decode(14772))            # defaults of an HD build
 ```
 
 The first line is the example from the theory (the bit diagram). The second: 21665 is an element at (33, 5), visible only in profile 2, variant 1. The third shows the defaults of an HD build: any element is hidden at (21, 10), and the warnings are at (20, 13) in all profiles.
+
+**The full check against the firmware.** `examples/bf-modes-osd/pos_lab.py` in the course files (this lesson's “Lab files” button, or a `git clone` of the course) holds the same two functions and checks them against the source: it reads `osd/osd.h` and `osd/osd.c`, turns the macros into Python and compares them on all 65,536 combinations of x, y, profiles and variant. It also prints the warning bits with the default `osd_warn_bitmask` and the defaults of an HD build, and compares a copy of the Configurator 10.10 packer (`OSD.msp.helpers.pack.position`) with `osd_pos`. It needs only Python 3 and the Betaflight source (about 170 MB per tree). Run it from the course folder, the one that holds `examples/`:
+
+```bash
+git clone --depth 1 -b 4.5.5 https://github.com/betaflight/betaflight.git ~/src/betaflight-4.5
+git clone --depth 1 -b 2025.12.5 https://github.com/betaflight/betaflight.git ~/src/betaflight-2025.12
+python3 -I examples/bf-modes-osd/pos_lab.py ~/src/betaflight-4.5/src/main ~/src/betaflight-2025.12/src/main
+```
+
+Each tree gets a section `== tree …`. Look at three things: the `0 differences` line (the model matches the macros), the warning table, where `-` marks a warning that is off by default, and `default osd_warn_bitmask` (270335 on 4.5.5, 397311 on 2025.12.5). `0 differences` on the packer line means the application and the firmware pack a position the same way, and the last section repeats the three lines of the block above. One tree is enough; 4.5.3 prints the same apart from the version in its first line. Solve the exercise below yourself first, then check (c) against the warning table.
 
 **Exercise without hardware: positions, masks, the switch.** Calculate it yourself (by hand or with the functions above) and compare with the reference. (a) The LQ element on the 53×20 canvas is in column 46, row 18, visible only in profile 2: what number goes into `set osd_link_quality_pos = …`? (b) A `diff` has `set osd_warnings_pos = 14772`: where is the element, and in which profiles is it visible? (c) On 2025.12 the LINK_QUALITY and RSSI_DBM warnings have to be added to the default: what is the `osd_warn_bitmask` value? (d) Write the `adjrange` line for the OSD profile on the three-position switch AUX4 (slot 3), and say which profile will be active at 988, 1500 and 2012 µs.
 
