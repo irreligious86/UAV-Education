@@ -14,7 +14,7 @@ python3 -I examples/bf-adjustments/adj_lab.py ~/src/betaflight-4.5/src/main
 |---|---|---|
 | `== 1.` | 1 | CLI function number vs enum value, empty slots |
 | `== 2.` | 2 | step mode on a momentary switch, 500 ms repeat, thresholds |
-| `== 3.` | 3 | absolute mode on a pot, C vs Python division, the jump on enable |
+| `== 3.` | 3 | absolute mode on a pot, float maths cut toward zero at the end, the jump on enable |
 | `== 4.` | 4 | select-mode switch positions |
 | `== 5.` | 5 | VTX power and band slots, the lock after the first arm |
 | `== 6.` | 6 | save-settings stick gesture |

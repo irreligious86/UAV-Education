@@ -5,6 +5,9 @@
  * Nothing is chosen, or no JS: every lesson is shown, as before.
  * Inside a shared lesson, {{fw:…}} blocks of the other firmwares fold the same way, one bar per block.
  * Not applied on a page that is itself about one firmware (its hub, its path page, its own lessons).
+ * The same choice (window.UAVFw) is read by the progress counters and the lesson arrows (assets/app.js), the quick jump
+ * (assets/nav.js) and the search page (assets/search.js). On the course map a status line says the filter is on; a lesson
+ * of another firmware opened by a link says so in one line; a prerequisite of another firmware gets a small tag.
  */
 (function (root) {
   "use strict";
@@ -19,7 +22,21 @@
     return FIRMWARES.indexOf(bodySection) >= 0 || /\/path\/[a-z0-9-]+\.html$/.test(pathname || "");
   }
 
-  if (typeof module !== "undefined" && module.exports) module.exports = { isForeign: isForeign, pageSkips: pageSkips, FIRMWARES: FIRMWARES };
+  // pure: the ids a progress counter shows; sections = {lesson id: its section}, an id that is not there stays
+  function keepIds(ids, sections, chosen) {
+    return ids.filter(function (id) { return !isForeign(sections[id], chosen); });
+  }
+  // pure: search and quick-jump results with the other firmwares' lessons after the rest, the order kept inside each part
+  function foreignLast(list, sectionOf, chosen) {
+    function foreign(x) { return isForeign(sectionOf(x), chosen); }
+    return list.filter(function (x) { return !foreign(x); }).concat(list.filter(foreign));
+  }
+  // pure: whose pager the lesson arrows follow: ?path= on the URL, else the firmware chosen in settings, else the path remembered
+  function activePath(query, setting, remembered) {
+    return query || setting || remembered || "";
+  }
+
+  if (typeof module !== "undefined" && module.exports) module.exports = { isForeign: isForeign, pageSkips: pageSkips, keepIds: keepIds, foreignLast: foreignLast, activePath: activePath, FIRMWARES: FIRMWARES };
   if (typeof document === "undefined") return;
 
   var T = (root && root.T) || function (s) { return s; };
@@ -49,12 +66,91 @@
     return b;
   }
 
+  // the firmware the lists of this page are filtered by; "" where the filter is not applied
+  function active() {
+    var fw = chosen();
+    return FIRMWARES.indexOf(fw) >= 0 && !pageSkips(document.body.getAttribute("data-section") || "", location.pathname) ? fw : "";
+  }
+  // what a progress counter of this page counts (assets/app.js): the lessons the lists show. A group that is all
+  // another firmware (an elective track, opened from its bar) counts itself.
+  var sections = null;
+  function visible(ids) {
+    var fw = active();
+    if (!fw) return ids;
+    if (!sections) {
+      sections = {};
+      document.querySelectorAll("[data-module-id][data-section]").forEach(function (el) { sections[el.getAttribute("data-module-id")] = el.getAttribute("data-section"); });
+    }
+    var kept = keepIds(ids, sections, fw);
+    return kept.length ? kept : ids;
+  }
+
+  function linkButton(label, onClick) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "fw-link";
+    b.textContent = label;
+    b.addEventListener("click", onClick);
+    return b;
+  }
+  function openSettings() {
+    // after this click: a click outside the settings panel closes it (assets/i18n.js)
+    setTimeout(function () {
+      var d = document.querySelector("details.site-settings"), s = d && d.querySelector('[data-setting="firmwarePath"]');
+      if (!d) return;
+      d.open = true;
+      if (s) s.focus();
+    }, 0);
+  }
+  // the course map: says that the filter is on and how much it leaves; "show all" opens every bar, the setting stays
+  function status(fw) {
+    var p = document.querySelector("[data-fw-status]");
+    if (!p) return;
+    p.hidden = true;
+    p.textContent = "";
+    if (!fw) return;
+    var seen = {}, total = 0, shown = 0;
+    document.querySelectorAll(".track-module[data-module-id]").forEach(function (el) {
+      var id = el.getAttribute("data-module-id");
+      if (seen[id]) return;
+      seen[id] = true; total++;
+      if (!isForeign(el.getAttribute("data-section"), fw)) shown++;
+    });
+    p.append(T("Показаны уроки для {fw} и общие: {n} из {total}", { fw: NAMES[fw], n: shown, total: total }), " · ",
+      linkButton(T("показать все"), function () {
+        document.querySelectorAll('[data-fw-others][aria-expanded="false"]').forEach(function (b) { b.click(); });
+      }), " · ", linkButton(T("сменить прошивку"), openSettings));
+    p.hidden = false;
+  }
+  // a lesson page: one line on a lesson of another firmware, a tag on a prerequisite of another firmware
+  function lesson(fw) {
+    var page = document.querySelector("[data-module-page]"), sec = document.body.getAttribute("data-section") || "";
+    if (page && isForeign(sec, fw)) {
+      var p = document.createElement("p");
+      p.className = "fw-note";
+      p.setAttribute("data-fw-note", "");
+      p.append(T("Этот урок про {a}, у тебя выбран {b}. В списках он свёрнут, читать можно.", { a: NAMES[sec], b: NAMES[fw] }), " ", linkButton(T("сменить прошивку"), openSettings));
+      page.parentNode.insertBefore(p, page);
+    }
+    document.querySelectorAll("a[data-prereq-section]").forEach(function (a) {
+      if (!isForeign(a.getAttribute("data-prereq-section"), fw)) return;
+      var tag = document.createElement("span");
+      tag.className = "gc-tag fw-tag";
+      tag.setAttribute("data-fw-tag", "");
+      tag.textContent = T("другая прошивка");
+      a.parentNode.insertBefore(tag, a.nextSibling);
+    });
+  }
+
   function apply() {
-    document.querySelectorAll("[data-fw-others]").forEach(function (b) { b.remove(); });
+    document.querySelectorAll("[data-fw-others], [data-fw-note], [data-fw-tag]").forEach(function (b) { b.remove(); });
     document.querySelectorAll("[data-fw-folded]").forEach(function (el) { el.hidden = false; el.removeAttribute("data-fw-folded"); });
     document.querySelectorAll(".fw-track-folded").forEach(function (el) { el.classList.remove("fw-track-folded"); });
-    var fw = chosen();
-    if (!fw || pageSkips(document.body.getAttribute("data-section") || "", location.pathname)) return;
+    var fw = active();
+    status(fw);
+    lesson(chosen());
+    document.dispatchEvent(new CustomEvent("uav-fw"));   // the counters and the search results follow the choice
+    if (!fw) return;
 
     // layer 1: lessons of other firmwares in a list, one bar per list
     var groups = [];
@@ -98,6 +194,8 @@
     if (blk.matches(".fw-block") && b && b.matches("[data-fw-others]") && b.getAttribute("aria-expanded") !== "true") b.click();
     var r = document.documentElement.style; r.scrollBehavior = "auto"; t.scrollIntoView(); r.scrollBehavior = "";   // land at once, no glide
   }
+
+  root.UAVFw = { chosen: chosen, isForeign: isForeign, keepIds: keepIds, foreignLast: foreignLast, activePath: activePath, visible: visible, bar: bar };
 
   function init() {
     apply();

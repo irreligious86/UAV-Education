@@ -384,6 +384,9 @@ def sec_attr(section: str) -> str:
     return f' data-section="{esc(section)}"' if section else ""
 
 
+FIRMWARES = ("betaflight", "inav", "ardupilot", "px4")   # the sections assets/fw-filter.js folds
+
+
 def module_section(m: dict) -> str:
     art = m.get("articleMeta") or {}
     return art.get("stack") or (m.get("stacks") or [""])[0]
@@ -445,8 +448,8 @@ def layout(*, title: str, base: str, body: str, active: str, description: str = 
   <script src="{a}assets/backend-config.js" defer></script>
   <script src="{a}assets/account.js" defer></script>
   <script src="{a}assets/grading.js" defer></script>
-  <script src="{a}assets/app.js" defer></script>
   <script src="{a}assets/fw-filter.js" defer></script>
+  <script src="{a}assets/app.js" defer></script>
   <script src="{a}assets/lesson-ref.js" defer></script>
   <script src="{a}assets/uav-quiz.js" defer></script>
   <script src="{a}assets/uav-tasks.js" defer></script>
@@ -600,8 +603,8 @@ def render_path_card(p: dict, model: dict, base: str) -> str:
           <strong>{esc(p['title'])}</strong>
           <div class="gc-muted">{esc(p['subtitle'])}</div>
           <div class="path-card__continue gc-muted" data-path-continue="{esc(p['id'])}" data-path-steps="{path_steps_attr(p, model)}" hidden></div>
-          <div class="gc-card__meta"><span class="gc-tag" data-path-total="{path_step_count(p)}">{_("{n} шагов", n=path_step_count(p))}</span><span class="gc-tag" data-progress-label="{esc(','.join(pub))}"></span></div>
-          <div class="gc-progress" role="progressbar" aria-label="{_("Прогресс по пути {t}", t=esc(p['title']))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(pub))}" style="--gc-value: 0%"></div>
+          <div class="gc-card__meta"><span class="gc-tag" data-path-total="{path_step_count(p)}">{_("{n} шагов", n=path_step_count(p))}</span><span class="gc-tag" data-progress-label="{esc(','.join(pub))}" data-fw-all></span></div>
+          <div class="gc-progress" role="progressbar" aria-label="{_("Прогресс по пути {t}", t=esc(p['title']))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(pub))}" data-fw-all style="--gc-value: 0%"></div>
         </a>"""
 
 
@@ -652,8 +655,8 @@ def render_path(p: dict, model: dict) -> str:
       <h1 class="gc-display">{esc(p['title'])}</h1>
       <p class="home-hero__lead">{esc(p['goal'])}</p>
       <div class="home-hero__stats"><span class="gc-tag" data-path-total="{path_step_count(p)}">{_("{n} шагов", n=path_step_count(p))}</span></div>
-      <p class="gc-label gc-muted progress-ui">{_("Твой прогресс")} <span data-progress-label="{esc(','.join(pub))}"></span></p>
-      <div class="gc-progress" role="progressbar" aria-label="{_("Прогресс по пути")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(pub))}" style="--gc-value: 0%"></div>
+      <p class="gc-label gc-muted progress-ui">{_("Твой прогресс")} <span data-progress-label="{esc(','.join(pub))}" data-fw-all></span></p>
+      <div class="gc-progress" role="progressbar" aria-label="{_("Прогресс по пути")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(pub))}" data-fw-all style="--gc-value: 0%"></div>
       <p class="path-continue"><a class="gc-card" data-path-continue="{esc(p['id'])}" data-path-steps="{path_steps_attr(p, model)}" hidden></a></p>
       <p class="gc-muted home-hero__note">{_("Иди по порядку: каждый шаг опирается на предыдущие. Модули с тегом «общий» входят и в другие пути — пройденный один раз, такой модуль засчитан везде. Открывай уроки отсюда: тогда кнопки «назад/дальше» ведут по шагам именно этого пути.")}</p>
     </section>
@@ -710,6 +713,7 @@ def render_home(model: dict) -> str:
     </section>
 
     <h2 class="gc-title section-title" id="tracks">{_("По навыкам: треки")}</h2>
+    <p class="fw-status" data-fw-status hidden></p>
 {route_chart(legs, _("Треки"), "MSN")}
 
 {chr(10).join(render_group(g, model, base) for g in tracks)}
@@ -1081,7 +1085,9 @@ def render_module(m: dict, model: dict) -> str:
         blocks.append(f'<div class="gc-callout" data-state="ok"><strong>{_("После модуля ты умеешь")}</strong><ul>{lis}</ul></div>')
     prereq = [model["modules"][p] for p in m.get("prerequisites", []) if p in model["modules"]]
     if prereq:
-        links = ", ".join(f'<a href="{esc(p["id"])}.html">{esc(p["title"])}</a>' for p in prereq)
+        # a prerequisite of one firmware carries its section: assets/fw-filter.js tags it when another firmware is chosen
+        links = ", ".join(f'<a href="{esc(p["id"])}.html"' + (f' data-prereq-section="{esc(module_section(p))}"' if module_section(p) in FIRMWARES else "")
+                          + f'>{esc(p["title"])}</a>' for p in prereq)
         blocks.append(f'<p class="gc-muted">{_("Перед этим модулем:")} {links}</p>')
     lab = m.get("lab")
     if isinstance(lab, dict):
@@ -2032,7 +2038,7 @@ def search_index(model: dict) -> list[dict]:
         headings = " ".join(h.strip() for h in re.findall(r"^###\s+(.+)$", body, flags=re.M))
         docs.append({
             "id": m["id"], "type": "module", "title": m["title"], "url": f"m/{m['id']}.html",
-            "group": m.get("groupTitle") or "", "level": m["level"],
+            "group": m.get("groupTitle") or "", "level": m["level"], "section": module_section(m),
             "summary": summary[:300], "headings": headings,
             "text": strip_md(body)[:6000],
             # the module's own front matter: a translated module carries its tags in its language
@@ -2494,9 +2500,10 @@ def build_language(code: str) -> dict:
     # current name in the page's language, not by the text saved with the bookmark (assets/notes.js)
     write(out / "api" / "v1" / "headings.json", json.dumps(HEADINGS, ensure_ascii=False, separators=(",", ":")) + "\n")
     write(out / "api" / "v1" / "curriculum.json", json.dumps(api_payload(model), ensure_ascii=False, indent=2) + "\n")
-    # titles only, for the quick jump in the header (assets/nav.js): [url, title, where it belongs]
-    jump = [[f"path/{p['id']}.html", p["title"], _("Путь")] for p in model["paths"]]
-    jump += [[f"m/{m['id']}.html", m["title"], m["groupTitle"] or (m.get("articleMeta") or {}).get("stackTitle") or ""]
+    # titles only, for the quick jump in the header (assets/nav.js): [url, title, where it belongs, section key];
+    # the section is what the firmware filter reads (assets/fw-filter.js), "" for a path
+    jump = [[f"path/{p['id']}.html", p["title"], _("Путь"), ""] for p in model["paths"]]
+    jump += [[f"m/{m['id']}.html", m["title"], m["groupTitle"] or (m.get("articleMeta") or {}).get("stackTitle") or "", module_section(m)]
              for m in model["modules"].values() if m["status"] == "published"]
     write(out / "api" / "v1" / "nav.json", json.dumps(jump, ensure_ascii=False, separators=(",", ":")) + "\n")
     write(out / "api" / "v1" / "lessons.json", json.dumps(lesson_cards(model), ensure_ascii=False, separators=(",", ":")) + "\n")

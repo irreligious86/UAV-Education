@@ -7,7 +7,7 @@ For each Betaflight source tree it reads osd/osd.h and osd/osd.c, turns the firm
 OSD_X, OSD_Y, OSD_TYPE and OSD_PROFILE_FLAG into Python, and compares them with the two small functions
 of the lesson (osd_pos, osd_decode) on every position. It prints the bit layout, the warning bits with
 the default osd_warn_bitmask, and the default positions of an HD build. Then it compares a Python copy
-of the Betaflight Configurator 10.10 packer (tabs/osd.js, OSD.helpers.pack.position) with osd_pos, and
+of the Betaflight Configurator 10.10 packer (tabs/osd.js, OSD.msp.helpers.pack.position) with osd_pos, and
 prints the three example lines of step 3. Standard library only; nothing is written to disk.
 """
 import re
@@ -134,7 +134,7 @@ def check_tree(src):
     print()
 
 
-# Betaflight Configurator 10.10.0, src/js/tabs/osd.js, OSD.helpers.pack.position (VISIBLE = 0x0800)
+# Betaflight Configurator 10.10.0, src/js/tabs/osd.js, OSD.msp.helpers.pack.position (VISIBLE = 0x0800)
 def configurator_pack(position, is_visible, variant, cols):
     packed_visible = 0
     for osd_profile, vis in enumerate(is_visible):
