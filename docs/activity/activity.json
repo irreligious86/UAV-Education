@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-23T09:10:44+00:00",
- "head": "0a861c2d",
+ "generated_at": "2026-12-23T09:27:53+00:00",
+ "head": "93987db7",
  "totals": {
   "day": "2026-12-23",
   "date": "2026-12-23T23:59:59Z",
-  "commits": 41,
+  "commits": 44,
   "modules_added": 0,
-  "modules_touched": 67,
-  "content_lines_added": 591,
-  "content_lines_removed": 194,
+  "modules_touched": 68,
+  "content_lines_added": 596,
+  "content_lines_removed": 197,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 191,
-  "words_total": 863127,
+  "words_total": 863377,
   "diagrams_total": 385,
-  "commits_total": 895,
+  "commits_total": 898,
   "fc_errors_total": 241,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -609,16 +609,16 @@
   {
    "day": "2026-12-23",
    "date": "2026-12-23T23:59:59Z",
-   "commits": 41,
+   "commits": 44,
    "modules_added": 0,
-   "modules_touched": 67,
-   "content_lines_added": 591,
-   "content_lines_removed": 194,
+   "modules_touched": 68,
+   "content_lines_added": 596,
+   "content_lines_removed": 197,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 191,
-   "words_total": 863127,
+   "words_total": 863377,
    "diagrams_total": 385
   }
  ],
@@ -4016,7 +4016,7 @@
    "section": "electronics",
    "title": "Электроника и радио",
    "modules": 13,
-   "words": 58203
+   "words": 58453
   },
   {
    "day": "2026-12-23",
@@ -6214,7 +6214,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "px4",
+   "section": "inav",
    "modules": [
     "inav-gps",
     "inav-intro",
@@ -6966,7 +6966,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "link",
+   "section": "companion",
    "modules": [
     "link-telemetry-radios",
     "mav-multi-vehicle"
@@ -7310,7 +7310,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "companion",
    "modules": [
     "bf-blackbox",
     "bf-pid",
@@ -7400,7 +7400,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "companion",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -7426,7 +7426,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "tools",
    "modules": [
     "ap-logs",
     "data-python",
@@ -7452,7 +7452,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "tools",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -7504,7 +7504,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "estimation",
+   "section": "companion",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -7584,7 +7584,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "electronics",
    "modules": [
     "ap-companion",
     "ap-ekf",
@@ -8494,7 +8494,7 @@
    "diagram_scripts": 0,
    "task_banks": 3,
    "quiz_banks": 4,
-   "section": "foundation",
+   "section": "electronics",
    "modules": [
     "diag-troubleshooting",
     "el-measure",
@@ -9379,7 +9379,7 @@
    "diagram_scripts": 6,
    "task_banks": 6,
    "quiz_banks": 6,
-   "section": "estimation",
+   "section": "companion",
    "modules": [
     "comp-jetson-nano",
     "nav-indoor",
@@ -10348,7 +10348,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "math",
+   "section": "estimation",
    "modules": [
     "est-kalman",
     "math-ode-dyn"
@@ -10864,7 +10864,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "electronics",
    "modules": [
     "el-wiring",
     "est-sensors",
@@ -11973,7 +11973,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "companion",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -11998,7 +11998,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 3,
-   "section": "estimation",
+   "section": "companion",
    "modules": [
     "est-gnss",
     "per-visual-nav",
@@ -20352,7 +20352,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "tools",
    "modules": [
     "ctl-signals",
     "ops-pilot-training"
@@ -23283,7 +23283,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "inav",
    "modules": [
     "diag-logs",
     "inav-blackbox"
@@ -23959,7 +23959,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-sitl",
     "diag-troubleshooting"
@@ -24277,7 +24277,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "electronics",
    "modules": [
     "bf-setup-scratch",
     "el-power-design"
@@ -25039,7 +25039,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "estimation",
+   "section": "companion",
    "modules": [
     "est-alt-sources",
     "nav-indoor",
@@ -25471,7 +25471,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "companion",
    "modules": [
     "bf-gps-setup",
     "comp-mavlink",
@@ -25571,7 +25571,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "design",
+   "section": "companion",
    "modules": [
     "bf-gps-setup",
     "comp-mavlink",
@@ -25645,7 +25645,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "estimation",
+   "section": "companion",
    "modules": [
     "comp-esp32",
     "nav-rtk"
@@ -25719,7 +25719,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "companion",
    "modules": [
     "ap-ahrs-choice",
     "per-vision-pipeline",
@@ -25819,7 +25819,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "tools",
    "modules": [
     "ap-missions",
     "px4-logs",
@@ -26210,10 +26210,10 @@
    "kind": "fix"
   },
   {
-   "sha": "d2e713ae",
-   "date": "2026-12-23T07:51:01+00:00",
+   "sha": "d30aa776",
+   "date": "2026-12-23T07:45:33+00:00",
    "day": "2026-12-23",
-   "subject": "Explain how to run the compass interference script in el-emi (EN/RU/UK)",
+   "subject": "Explain how to run power_lab.py and read its output in el-power-design (EN/RU/UK)",
    "modules_touched": 1,
    "content_lines_added": 3,
    "content_lines_removed": 1,
@@ -26223,7 +26223,7 @@
    "quiz_banks": 0,
    "section": "electronics",
    "modules": [
-    "el-emi"
+    "el-power-design"
    ],
    "fc_errors": 0,
    "fc_imprecise": 0,
@@ -26233,10 +26233,10 @@
    "kind": "fix"
   },
   {
-   "sha": "1fba10ec",
-   "date": "2026-12-23T08:20:19+00:00",
+   "sha": "d23baf13",
+   "date": "2026-12-23T08:17:25+00:00",
    "day": "2026-12-23",
-   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-el-emi",
+   "subject": "Merge remote-tracking branch 'origin/main' into claude/project-thread-61leod",
    "modules_touched": 1,
    "content_lines_added": 51,
    "content_lines_removed": 28,
@@ -26256,8 +26256,8 @@
    "kind": "deepen"
   },
   {
-   "sha": "53f8674a",
-   "date": "2026-12-23T08:21:42+00:00",
+   "sha": "bf8d4e5e",
+   "date": "2026-12-23T08:18:49+00:00",
    "day": "2026-12-23",
    "subject": "Republish after merging main",
    "modules_touched": 0,
@@ -26277,10 +26277,10 @@
    "kind": "infra"
   },
   {
-   "sha": "506b5527",
-   "date": "2026-12-23T08:46:03+00:00",
+   "sha": "ba482826",
+   "date": "2026-12-23T08:43:16+00:00",
    "day": "2026-12-23",
-   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-el-emi",
+   "subject": "Merge remote-tracking branch 'origin/main' into claude/project-thread-61leod",
    "modules_touched": 2,
    "content_lines_added": 46,
    "content_lines_removed": 24,
@@ -26301,8 +26301,8 @@
    "kind": "deepen"
   },
   {
-   "sha": "28d57e8e",
-   "date": "2026-12-23T08:47:26+00:00",
+   "sha": "deef1a15",
+   "date": "2026-12-23T08:44:35+00:00",
    "day": "2026-12-23",
    "subject": "Republish after merging main",
    "modules_touched": 0,
@@ -26322,10 +26322,10 @@
    "kind": "infra"
   },
   {
-   "sha": "15a77def",
-   "date": "2026-12-23T09:05:17+00:00",
+   "sha": "d720be3c",
+   "date": "2026-12-23T09:03:30+00:00",
    "day": "2026-12-23",
-   "subject": "el-emi: filter BAT by instance when two batteries are logged (RU/UK/EN)",
+   "subject": "el-power-design: check cruise current against the gauge table too, not only the drop (RU/UK/EN)",
    "modules_touched": 1,
    "content_lines_added": 2,
    "content_lines_removed": 2,
@@ -26335,7 +26335,7 @@
    "quiz_banks": 0,
    "section": "electronics",
    "modules": [
-    "el-emi"
+    "el-power-design"
    ],
    "fc_errors": 0,
    "fc_imprecise": 0,
@@ -26345,10 +26345,33 @@
    "kind": "fix"
   },
   {
-   "sha": "0a861c2d",
-   "date": "2026-12-23T09:09:30+00:00",
+   "sha": "5615e6b9",
+   "date": "2026-12-23T09:08:03+00:00",
    "day": "2026-12-23",
-   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-el-emi",
+   "subject": "el-power-design: two checks for the wire gauge, with the worked numbers (RU/UK/EN)",
+   "modules_touched": 1,
+   "content_lines_added": 2,
+   "content_lines_removed": 2,
+   "i18n_files": 2,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "electronics",
+   "modules": [
+    "el-power-design"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "3e771322",
+   "date": "2026-12-23T09:08:06+00:00",
+   "day": "2026-12-23",
+   "subject": "Merge remote-tracking branch 'origin/main' into claude/project-thread-61leod",
    "modules_touched": 1,
    "content_lines_added": 3,
    "content_lines_removed": 1,
@@ -26359,6 +26382,50 @@
    "section": "electronics",
    "modules": [
     "el-measure"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "35e12b8c",
+   "date": "2026-12-23T09:09:27+00:00",
+   "day": "2026-12-23",
+   "subject": "Republish after merging main",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "infra"
+  },
+  {
+   "sha": "93987db7",
+   "date": "2026-12-23T09:26:33+00:00",
+   "day": "2026-12-23",
+   "subject": "Merge remote-tracking branch 'origin/main' into claude/project-thread-61leod",
+   "modules_touched": 1,
+   "content_lines_added": 3,
+   "content_lines_removed": 1,
+   "i18n_files": 2,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "electronics",
+   "modules": [
+    "el-emi"
    ],
    "fc_errors": 0,
    "fc_imprecise": 0,
