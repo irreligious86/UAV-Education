@@ -125,6 +125,8 @@ for d in (0.1, 0.3):
 # T_d = 100 ms: no dynamics 15.7, with τ = 0.4 s 10.4, with v and a limits  7.8  (1/s)
 # T_d = 300 ms: no dynamics  5.2, with τ = 0.4 s  3.7, with v and a limits  2.8  (1/s)
 ```
+**How to run it.** Save the block as `kp_limit.py` in any folder and run `python3 kp_limit.py`. It needs only Python 3, with no SITL and no camera, and finishes in under a second; the two lines it prints are the ones in the comments at the end of the block. Each line takes one camera-to-command latency T_d and gives the largest K_p (in 1/s) at which the loop still settles, three ways: the pure-delay formula π/(2·T_d), the formula with the autopilot's velocity lag τ, and the simulation that also has the v and a limits. The last number is the one to plan with. For another τ or `a_max`, pass them in the last loop, for example `analytic_kp(d, tau_v=0.8)` and `critical_kp(d, tau_v=0.8, a_max=2.0)`.
+
 Change τ (0.2 and 0.8 s: that is the difference between a light and a heavy vehicle) and `a_max`, and record how the limit shifts. Choose K_p for your own latency with a margin of 3–5 times.
 
 ### Step 3. The loop in SITL

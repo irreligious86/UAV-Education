@@ -133,6 +133,7 @@ da = density_alt(2000, 30)
 r = rho(da) / 1.225
 print(f&quot;DA {da:.0f} m, ρ/ρ0 {r:.2f}, thrust {r:.0%}, hover power {1 / r ** 0.5:.0%}&quot;)
 # DA 3025 m, ρ/ρ0 0.74, thrust 74%, hover power 116%</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>How to run it.</strong> Save the block as <code>density_alt.py</code> and run <code>python3 density_alt.py</code>; it needs only Python 3. As written it computes the reference case, 2000 m and +30 °C, and prints the line in its last comment. For your own site, change the two numbers in <code>density_alt(2000, 30)</code>: the field elevation in metres and the outside air temperature in °C. <code>thrust</code> is the share of its sea-level thrust that the same propeller gives at the same rpm, and <code>hover power</code> is how much power the hover takes compared with sea level.</p>
 <h4 id="shag-4-razbor-svodki" class="md-subheading">Step 4. Decoding a report</h4>
 <p>Take the current METAR and TAF of the nearest aerodrome, decode them item by item, convert the wind to m/s, assess the risk of fog and icing from the temperature/dew point spread.</p>
 <h4 id="shag-5-svoy-list-letim-ne-letim" class="md-subheading">Step 5. Your own “go / no-go” sheet</h4>
