@@ -249,6 +249,8 @@ def validate(lines, provider="CRSF"):
     return True, notes, dp
 ```
 
+**How to put the file together.** `hd_osd_calc.py` is one file made of the three Python blocks of this lesson, in order: the block above, the step 3 functions and the step 3 `__main__` block. Paste them one after another into `hd_osd_calc.py`; it needs only Python 3. The path argument points at the Betaflight source, which the script reads to check its bit table: get it next to the script with `git clone --depth 1 -b 4.5-maintenance https://github.com/betaflight/betaflight.git` (about 170 MB). Without the argument the script skips that check and prints only the examples, starting with `== 1. masks`.
+
 To run it: `python3 hd_osd_calc.py betaflight/src/main/io/serial.h` (a clone of the 4.5-maintenance branch; on the `serial.h` from 2025.12.5 the script will report the extra GIMBAL bit). The beginning of the output:
 
 ```text
