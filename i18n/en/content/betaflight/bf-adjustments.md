@@ -31,7 +31,13 @@ The Adjustments tab and the CLI command `adjrange` let you change PIDs, rates an
 
 ## theory
 ### Why this is needed and what it cannot do
-Typical jobs: tweak P/D/FF in the field when there is no laptop; switch rate profiles for different pilots; an OSD profile “race / long range / empty”; the LED strip color; VTX power “low on the bench, working in the air”. The last one is served by a separate command, `vtx`, not by `adjrange`.
+Typical jobs:
+- tweak P/D/FF in the field when there is no laptop
+- switch rate profiles for different pilots
+- an OSD profile “race / long range / empty”
+- the LED strip color
+- VTX power “low on the bench, working in the air”
+The last one is served by a separate command, `vtx`, not by `adjrange`.
 
 What Adjustments **cannot do** (neither in 4.5 nor in 2025.12): switch the PID profile (there is no such function, and no such mode in Modes either), change D max (`d_max_*`; in 4.5 it was `d_min_*` that was unavailable), filters, the `simplified_*` sliders, anti-gravity, the VTX band/channel/power. The PID profile changes only while disarmed: with the sticks (throttle down + yaw left + roll left / pitch up / roll right → profile 1/2/3, `fc/rc_controls.c`), from the OSD menu, with the CLI command `profile` or through `auto_profile_cell_count`. In flight, it cannot be changed at all. The profiles that are switched in the air: rates (function 12), OSD (29), LED (30); from 2025.12 the strip brightness changes the same way (31, LED_DIMMER).
 
@@ -116,7 +122,14 @@ In Blackbox every change is written as a `FLIGHT_LOG_EVENT_INFLIGHT_ADJUSTMENT` 
 - the band and channel change only **before the first arm**: after arming a `locked` latch is set until reboot (so as not to move onto someone else's frequency in flight);
 - the power changes always, including in flight.
 
-`vtxtable` defines what the indices mean: `vtxtable bands`, `channels`, `band <n> <name> <letter> FACTORY|CUSTOM <frequencies…>`, `powerlevels`, `powervalues` (the code for the specific VTX), `powerlabels` (up to 3 characters, for the OSD). Without a table SmartAudio/Tramp are not controlled (details are in the module on the VTX).
+`vtxtable` defines what the indices mean:
+- `vtxtable bands`
+- `channels`
+- `band <n> <name> <letter> FACTORY|CUSTOM <frequencies…>`
+- `powerlevels`
+- `powervalues` (the code for the specific VTX)
+- `powerlabels` (up to 3 characters, for the OSD)
+Without a table SmartAudio/Tramp are not controlled (details are in the module on the VTX).
 
 `vtx_low_power_disarm` (OFF / ON / UNTIL_FIRST_ARM, OFF by default): while disarmed the power is forced to the 1st row of the table, except in the failsafe case. ON applies always while disarmed, UNTIL_FIRST_ARM only until the first arm. This setting overrides the `vtx` slots as well. The `VTX PIT MODE` mode (Modes) and `vtx_pit_mode_freq` are a separate pit mode mechanism; SmartAudio 1.0/2.0 can enter pit only at power-up.
 

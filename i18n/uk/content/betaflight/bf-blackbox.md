@@ -44,7 +44,7 @@ related:
 next:
   - bf-custom
 source: i18n/en/content/betaflight/bf-blackbox.md
-source_hash: db24aa1e80fb
+source_hash: 0397ecb401d0
 ---
 
 ## summary
@@ -127,7 +127,11 @@ Blackbox фіксує:
 | `blackbox_disable_rpm` | `eRPM[0..3]` | 4 (лише з DShot-телеметрією) | після перевірки RPM-фільтра |
 | `blackbox_disable_gps` | окремі GPS-кадри (G/H) | — | немає GPS-аналізу |
 
-Обслуговування носія з CLI: `flash_info` — розмір і заповнення вбудованої flash; `flash_erase` — стерти (друкує крапки до кінця; те саме — кнопка Erase Flash у вкладці Blackbox або режим BLACKBOX ERASE, id 31); `sd_info` — стан SD (`Not configured`, `None inserted`, `Startup failed` або виробник, обсяг і дата випуску карти); `msc` — перезавантаження FC в режим USB-накопичувача, логи копіюються як файли і з flash, і з SD (якщо носій не готовий — `Storage not present or failed to initialize!`).
+Обслуговування носія з CLI:
+- `flash_info` — розмір і заповнення вбудованої flash
+- `flash_erase` — стерти (друкує крапки до кінця; те саме — кнопка Erase Flash у вкладці Blackbox або режим BLACKBOX ERASE, id 31)
+- `sd_info` — стан SD (`Not configured`, `None inserted`, `Startup failed` або виробник, обсяг і дата випуску карти)
+- `msc` — перезавантаження FC в режим USB-накопичувача, логи копіюються як файли і з flash, і з SD (якщо носій не готовий — `Storage not present or failed to initialize!`)
 
 Події в лозі (E-кадри) включають і підлаштування в польоті: зміна значення через Adjustments пишеться подією `INFLIGHT_ADJUSTMENT` (номер функції та нове значення; у кроковому й абсолютному режимі — для всіх функцій, із функцій вибору — лише рейт-профіль і HORIZON_STRENGTH, `fc/rc_adjustments.c`), у Blackbox Explorer видно, в який момент польоту D став 42. Слоти і функції — bf-adjustments.
 
@@ -155,7 +159,15 @@ Blackbox фіксує:
 
 Explorer 10.0.0 знає назви лише до 8, тому 9 і 10 показує числом: `Disarm: 9` означає LANDING.
 
-**Фаза failsafe** пишеться в S-кадрах полем `failsafePhase` поруч із `rxSignalReceived` (чи є пакети) і `rxFlightChannelsValid` (чи придатні канали). Значення у 2025.12: 0 IDLE, 1 RX_LOSS_DETECTED, 2 LANDING, 3 LANDED, 4 RX_LOSS_MONITORING, 5 RX_LOSS_RECOVERED, 6 GPS_RESCUE. Explorer називає на ім'я лише 0–3, решту показує числом.
+**Фаза failsafe** пишеться в S-кадрах полем `failsafePhase` поруч із `rxSignalReceived` (чи є пакети) і `rxFlightChannelsValid` (чи придатні канали). Значення у 2025.12:
+- 0 IDLE
+- 1 RX_LOSS_DETECTED
+- 2 LANDING
+- 3 LANDED
+- 4 RX_LOSS_MONITORING
+- 5 RX_LOSS_RECOVERED
+- 6 GPS_RESCUE
+Explorer називає на ім'я лише 0–3, решту показує числом.
 
 **Скільки триває failsafe за часом.** Зникли пакети: 300 мс контролер тримає останні значення каналів, потім підставляє значення rxfail (перша стадія). Коли валідних даних немає довше за `failsafe_delay` (типово 15, тобто 1.5 с), вмикається друга стадія за `failsafe_procedure`; типово DROP, це дизарм із кодом 1. Виняток: якщо газ був на мінімумі довше за `failsafe_throttle_low_delay` (типово 100, тобто 10 с), контролер дизармить одразу, без першої стадії (крім процедури GPS Rescue). Вихід із failsafe потребує `failsafe_recovery_delay` валідних даних (типово 5, тобто 0.5 с). Отже, в лозі «зв'язок зник на 1 с і повернувся» виглядає як `rxSignalReceived = 0` без зміни `failsafePhase` на 2–3, а «впав через 1.5 с після втрати зв'язку» — як Disarm із кодом 1.
 
