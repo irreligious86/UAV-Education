@@ -26,7 +26,7 @@ related:
   - bf-custom
 next: []
 source: i18n/en/content/betaflight/bf-hd-osd-video.md
-source_hash: 1f17ee615185
+source_hash: 0c23de8fbf57
 ---
 
 ## summary
@@ -250,6 +250,8 @@ def validate(lines, provider="CRSF"):
             notes.append(f"{PORT_NAME[dp]}: MSP baud {baud}; DJI, Walksnail and HDZero Race V3 expect 115200")
     return True, notes, dp
 ```
+
+**Как собрать файл.** `hd_osd_calc.py` — один файл из трёх Python-блоков этого урока по порядку: блок выше, функции из шага 3 и блок `__main__` из шага 3. Вставь их друг за другом в `hd_osd_calc.py`; нужен только Python 3. Аргумент — путь к исходникам Betaflight, из которых скрипт сверяет свою таблицу битов: скачай их рядом со скриптом командой `git clone --depth 1 -b 4.5-maintenance https://github.com/betaflight/betaflight.git` (около 170 МБ). Без аргумента скрипт пропускает эту сверку и печатает только примеры, начиная с `== 1. masks`.
 
 Запуск: `python3 hd_osd_calc.py betaflight/src/main/io/serial.h` (клон ветки 4.5-maintenance; на `serial.h` из 2025.12.5 скрипт сообщит о лишнем бите GIMBAL). Начало вывода:
 
