@@ -218,6 +218,8 @@ print(git("log", "--oneline"))
 print(git("diff", "-U0", "HEAD~1", "--", "drones"))
 ```
 
+**Where to put it and how to run it.** Save the block as `tools_lab.py` in any folder. You need two terminals. In the first, start SITL from the root of your ArduPilot checkout (`cd ~/ardupilot`, so that `Tools/…` in the command is found); unless `arducopter` is on your PATH, write `build/sitl/bin/arducopter` in its place. In the second, with the venv activated, run `python3 tools_lab.py tcp:127.0.0.1:5820 ~/lab-repo`: instance `-I 6` listens on TCP 5760 + 10 · 6 = 5820, and `~/lab-repo` is a new folder that the script creates and makes a git repository, with a placeholder name and email set only inside it. Because of its two pauses the run takes a minute and a half or more; afterwards `git -C ~/lab-repo log --oneline` shows the two commits.
+
 Output of the run in the author's environment (ArduCopter 4.7.2 SITL, Python 3.13):
 
 ```text
