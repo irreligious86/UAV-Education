@@ -56,7 +56,13 @@ There is no hysteresis: the "dead band" between the thresholds is the MIDDLE pos
 
 A function is called **on a change** of position, not continuously. The new position has to hold for 200 ms: on the tick where it is first seen, the time is remembered; the function is called on the first tick where at least 200 ms have passed. With polling every 100 ms, 200–300 ms pass between the flick and the action. If the position changes again during that time (a three-position switch passing through the middle, a 180 ms glitch), the count starts over and the intermediate position is not executed.
 
-Every call is logged as an `AUXF` message: `function` (the number), `pos` (0 LOW, 1 MIDDLE, 2 HIGH), `source` (0 INIT, 1 RC, 2 button, 3 MAVLink, 4 mission, 5 scripting), `index`, `result`. For some functions a line such as `RC7: MotorEStop HIGH` arrives in Messages. The same function can be triggered without a transmitter by the `MAV_CMD_DO_AUX_FUNCTION` command from a ground station and by the `DO_AUX_FUNCTION` mission item.
+Every call is logged as an `AUXF` message:
+- `function` (the number)
+- `pos` (0 LOW, 1 MIDDLE, 2 HIGH)
+- `source` (0 INIT, 1 RC, 2 button, 3 MAVLink, 4 mission, 5 scripting)
+- `index`
+- `result`
+For some functions a line such as `RC7: MotorEStop HIGH` arrives in Messages. The same function can be triggered without a transmitter by the `MAV_CMD_DO_AUX_FUNCTION` command from a ground station and by the `DO_AUX_FUNCTION` mission item.
 
 {{diagram:ap-aux-eval-flow|A switch is executed on a change of position after 200 ms; on the first receiver frame every function is executed except four: arming (153, 154, 165) and parachute release (22) only remember the position.}}
 
@@ -66,7 +72,12 @@ There are two stages.
 1. **Initialization** (`init_aux_all`, before flight). The position is read once; if the receiver has not delivered a frame yet, it counts as LOW. For "state" functions their action is called with the INIT source: `3`, `13`, `14`, `31`, `32`, `39`, `84`, `11`, `21`, `23`, `46`, `65`, `165`, `166–169`, `219`, `220`, and others. For "event" functions (modes, `153`, `81`, relays, `9`, scripting, `94`) nothing is done at this stage.
 2. **The first receiver frame.** The remembered position of a channel is initially "none" (−1), so any current position counts as a change and is executed after 200 ms, LOW included. A relay switch in HIGH turns the relay on 200 ms after the link appears, and a `4` switch in HIGH tries to engage RTL.
 
-The exception is the four functions for which `init_position_on_first_radio_read` returns `true`: `153` ArmDisarm, `154` ArmDisarm with AirMode, `165` Arm/E-Stop, and `22` parachute release. For them the first position read is only remembered. If you switch on the transmitter with the arming switch in HIGH, nothing happens; to arm, you have to lower the switch and raise it again.
+The exception is the four functions for which `init_position_on_first_radio_read` returns `true`:
+- `153` ArmDisarm
+- `154` ArmDisarm with AirMode
+- `165` Arm/E-Stop
+- `22` parachute release
+For them the first position read is only remembered. If you switch on the transmitter with the arming switch in HIGH, nothing happens; to arm, you have to lower the switch and raise it again.
 
 ### Functions by purpose
 The numbers are checked against `enum class AUX_FUNC` in `RC_Channel.h` of the Copter-4.7.2 tag. "C" means available on Copter, "P" on Plane.
@@ -145,7 +156,13 @@ value = TUNE_MIN + (TUNE_MAX − TUNE_MIN) · (n + 1) / 2
 
 **What is saved.** Nothing. The value is written to the in-memory copy of the parameter (`set_kP`): the ground station shows it if you re-read the parameters, but after a reboot the saved value comes back. To keep what you found: without touching the knob, re-read the parameters, write the value from the ground station, then set `TUNE = 0`. If you simply set `TUNE = 0` in flight, the gain stays at the knob's last value until a reboot.
 
-**Log.** `PTUN`: `Param` (the number from `TUNE`), `TunVal` (the value set), `TunMin`, `TunMax`, `NIn` (n from −1 to +1). The knob also leaves `AUXF` records with function 219 every time it crosses 1200 and 1800 µs; there is no action behind them.
+**Log.** `PTUN`:
+- `Param` (the number from `TUNE`)
+- `TunVal` (the value set)
+- `TunMin`
+- `TunMax`
+- `NIn` (n from −1 to +1)
+The knob also leaves `AUXF` records with function 219 every time it crosses 1200 and 1800 µs; there is no action behind them.
 
 **The low-position trap.** Tuning works on the ground and while disarmed too. A knob left at the bottom sets the gain to `TUNE_MIN` a third of a second after the link appears. The course audit reproduced this in SITL on 4.6.3: an `ATC_RAT_RLL_P` of 0.135 with a range of 0.05…0.25 became 0.05 without a single movement, 63% lower. During a radio failsafe the calculation stops, and the value freezes at the last one.
 
@@ -164,7 +181,15 @@ Plane has a different mechanism, the `AP_Tuning` library. It is relative: the kn
 | `TUNE_MODE_REVERT` | 1 | revert unsaved values on a mode change |
 | `TUNE_ERR_THRESH` | 0.15 | the oscillation warning threshold; in the 4.7.2 tree the variable is declared but never read |
 
-The sets: 101 is roll D and PI, then pitch D and PI; 102 and 103 are the same for one axis; 104 is yaw P, I, D; 105 is the roll and pitch angle P; 106 is velocity P and I; 107 is vertical acceleration P, I, D; 108–110 are D and P for one axis. The source also has sets 111–113 for the wing, which are not in the metadata.
+The sets:
+- 101 is roll D and PI, then pitch D and PI
+- 102 and 103 are the same for one axis
+- 104 is yaw P, I, D
+- 105 is the roll and pitch angle P
+- 106 is velocity P and I
+- 107 is vertical acceleration P, I, D
+- 108–110 are D and P for one axis
+The source also has sets 111–113 for the wing, which are not in the metadata.
 
 The logic (polled at 10 Hz):
 
@@ -174,7 +199,12 @@ The logic (polled at 10 Hz):
 4. A hold longer than 5 s, if the value has changed: the set's parameters are saved (`Tuning: Saved`).
 5. A flight mode change with `TUNE_MODE_REVERT = 1` reverts what was not saved (`Tuning: reverted`).
 
-The log is the `PRTN` message: `Set`, `Parm`, `Value`, `CenterValue`. Tuning the wing itself is covered in `ap-plane-tuning`.
+The log is the `PRTN` message:
+- `Set`
+- `Parm`
+- `Value`
+- `CenterValue`
+Tuning the wing itself is covered in `ap-plane-tuning`.
 
 ### Scripts, QuikTune, and AUTOTUNE on a switch
 - **Scripts.** `RCx_OPTION = 300…315` do nothing by themselves; a script reads the position with `rc:get_aux_cached(300)`, which gives 0, 1, 2, or `nil` while the function has never been called (that is, for the first 200 ms after the link appears). The details are in `ap-lua`.
@@ -296,7 +326,11 @@ ATC_RAT_PIT_P,0.135
 ATC_RAT_PIT_D,0.0036
 ```
 
-Result: there are exactly three errors. (1) `RC5_OPTION = 153` with `FLTMODE_CH = 5`: arming is refused with `PreArm: Mode channel and RC5_OPTION conflict`; move the arming function or change `FLTMODE_CH`. (2) `RC9_REVERSED = 1` with `RC_OPTIONS = 32`: bit 7 (128) is not set, so the switch reversal has no effect, and the motors are stopped by the "up" position, not "down" as the pilot intended; it needs `RC_OPTIONS = 160`. (3) `TUNE_MIN = 0`, `TUNE_MAX = 0.5`: the knob at the bottom gives P = 0 on roll and pitch, and at the top 0.5, which is 3.7 times the original; the original 0.135 is reached only at 1100 + 0.135 / 0.5 · 800 = 1316 µs. You need a ±20% range: 0.108…0.162. The rest is correct: `220` is the second knob of 4.7, `TUNE2 = 48` changes only the pitch D within 0.0029…0.0043 (about ±20% of 0.0036), `300` goes with `SCR_ENABLE = 1`, and `94` and `28` are each assigned once.
+Result: there are exactly three errors.
+1. `RC5_OPTION = 153` with `FLTMODE_CH = 5`: arming is refused with `PreArm: Mode channel and RC5_OPTION conflict`; move the arming function or change `FLTMODE_CH`.
+2. `RC9_REVERSED = 1` with `RC_OPTIONS = 32`: bit 7 (128) is not set, so the switch reversal has no effect, and the motors are stopped by the "up" position, not "down" as the pilot intended; it needs `RC_OPTIONS = 160`.
+3. `TUNE_MIN = 0`, `TUNE_MAX = 0.5`: the knob at the bottom gives P = 0 on roll and pitch, and at the top 0.5, which is 3.7 times the original; the original 0.135 is reached only at 1100 + 0.135 / 0.5 · 800 = 1316 µs. You need a ±20% range: 0.108…0.162
+The rest is correct: `220` is the second knob of 4.7, `TUNE2 = 48` changes only the pitch D within 0.0029…0.0043 (about ±20% of 0.0036), `300` goes with `SCR_ENABLE = 1`, and `94` and `28` are each assigned once.
 
 ### Moving to real hardware
 The propellers are off until item 4.
@@ -313,7 +347,11 @@ Self-check: the lab is done when:
 - step 2: 0.25, 0.05, 0.15, 0.2125, 0.10, and 0.0875 match within ±0.0001; the position for 0.135 is 1440 ± 1 µs; after a reboot, 0.05 with the knob at the bottom and 0.135 with `TUNE = 0`;
 - step 3: exactly three errors are found: the conflict with the mode channel, the E-Stop reversal that has no effect, and the 0…0.5 range; `RC_OPTIONS = 160` and the position 1316 ± 1 µs are named.
 
-**Reference for the self-check.** The correct result is the step 1 table, the step 2 numbers, and the three errors of step 3. Typical mistakes: (1) in step 1 the times came out as 1230, 2250, 3220, because 200 ms was added to the moment of the flick without rounding up to a polling mark; or the list has an arm at the 200 ms mark, forgetting that `153` only remembers the position on the first frame. (2) In step 1 the relay "stayed on" after 5010 ms, and RTL was "turned off as LOW" at 1200 µs: the thresholds are strict, and 1200 and 1800 µs inclusive are MIDDLE. (3) In step 2 you got 0.20 for 1750 µs: the 1000…2000 range was used instead of `RC6_MIN…RC6_MAX`; or you got 0.135 for 1500 µs: the middle of the travel equals the middle of `TUNE_MIN…TUNE_MAX`, not the saved value. (4) In step 3 `220` or `RC8_OPTION = 28` was named as an error: the first is a legitimate second knob, and the second is assigned once.
+**Reference for the self-check.** The correct result is the step 1 table, the step 2 numbers, and the three errors of step 3. Typical mistakes:
+1. in step 1 the times came out as 1230, 2250, 3220, because 200 ms was added to the moment of the flick without rounding up to a polling mark; or the list has an arm at the 200 ms mark, forgetting that `153` only remembers the position on the first frame.
+2. In step 1 the relay "stayed on" after 5010 ms, and RTL was "turned off as LOW" at 1200 µs: the thresholds are strict, and 1200 and 1800 µs inclusive are MIDDLE.
+3. In step 2 you got 0.20 for 1750 µs: the 1000…2000 range was used instead of `RC6_MIN…RC6_MAX`; or you got 0.135 for 1500 µs: the middle of the travel equals the middle of `TUNE_MIN…TUNE_MAX`, not the saved value.
+4. In step 3 `220` or `RC8_OPTION = 28` was named as an error: the first is a legitimate second knob, and the second is assigned once.
 
 ## diagnostics
 - **Symptom:** a switch does nothing, and there is no `AUXF` record.

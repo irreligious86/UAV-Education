@@ -25,7 +25,13 @@ MAVLink is not a set of messages but a set of **exchanges** (microservices): who
 
 ## theory
 ### Heartbeat and state
-`HEARTBEAT` (0) goes out once a second from every component: the type (`MAV_TYPE`), the autopilot, `base_mode` (the arming flag is `MAV_MODE_FLAG_SAFETY_ARMED`), `custom_mode` (the mode number, specific to each firmware), `system_status`. The heartbeat is participant discovery, the source of addresses for routing, and the basis of failsafes: an autopilot that stops hearing the GCS heartbeat triggers the GCS failsafe (if enabled); a companion that stops hearing the autopilot must stop sending setpoints. The rule: send addressed commands only after the first heartbeat from the target.
+`HEARTBEAT` (0) goes out once a second from every component:
+- the type (`MAV_TYPE`)
+- the autopilot
+- `base_mode` (the arming flag is `MAV_MODE_FLAG_SAFETY_ARMED`)
+- `custom_mode` (the mode number, specific to each firmware)
+- `system_status`
+The heartbeat is participant discovery, the source of addresses for routing, and the basis of failsafes: an autopilot that stops hearing the GCS heartbeat triggers the GCS failsafe (if enabled); a companion that stops hearing the autopilot must stop sending setpoints. The rule: send addressed commands only after the first heartbeat from the target.
 
 ### Commands: COMMAND_LONG, COMMAND_INT, and the ACK
 `COMMAND_LONG` (76): `target_system`, `target_component`, `command` (MAV_CMD), `confirmation`, seven float parameters. `COMMAND_INT` (75): the same addressing and param1–4, but no `confirmation` field (instead there are `current`/`autocontinue`, both unused); parameters 5–6 are the integers `x`, `y` (latitude/longitude × 10⁷ without float precision loss), and there is a `frame` field; prefer it for commands with coordinates. The reply is `COMMAND_ACK` (77) with a `result`:
@@ -60,7 +66,12 @@ Upload (client → vehicle):
 
 The key idea: **the receiving side holds the initiative**. It requests the items, and it repeats a request on a timeout. The sender answers every request, repeated ones included, and never sends items "ahead". Download (vehicle → client) is symmetric: `MISSION_REQUEST_LIST` → `MISSION_COUNT` → the client requests with `MISSION_REQUEST_INT` → `MISSION_ITEM_INT` → the client finishes with `MISSION_ACK`.
 
-`mission_type`: 0 is the mission, 1 the geofence (fence), 2 rally points, 255 all of them (for clearing with `MISSION_CLEAR_ALL`). Item 0 in ArduPilot is the home position; uploading from item 1 in Mission Planner is just the interface, and on the wire home is still seq 0. Avoid the deprecated `MISSION_ITEM` (39) with float coordinates (float precision at a given latitude is about a meter); never send the deprecated `MISSION_REQUEST` (40) yourself, but accept it (ArduPilot sends it during upload).
+`mission_type`:
+- 0 is the mission
+- 1 the geofence (fence)
+- 2 rally points
+- 255 all of them (for clearing with `MISSION_CLEAR_ALL`)
+Item 0 in ArduPilot is the home position; uploading from item 1 in Mission Planner is just the interface, and on the wire home is still seq 0. Avoid the deprecated `MISSION_ITEM` (39) with float coordinates (float precision at a given latitude is about a meter); never send the deprecated `MISSION_REQUEST` (40) yourself, but accept it (ArduPilot sends it during upload).
 
 In flight: `MISSION_CURRENT` (42) is the current item, `MISSION_ITEM_REACHED` (46) means an item was reached, `MAV_CMD_DO_SET_MISSION_CURRENT` (224) jumps to an item (the `MISSION_SET_CURRENT` (41) message was superseded by this command in 2022). Partial update: `MISSION_WRITE_PARTIAL_LIST` (38) with an index range; not supported everywhere, so it is safer to re-upload the whole mission and verify it by downloading.
 

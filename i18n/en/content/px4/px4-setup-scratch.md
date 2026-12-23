@@ -28,7 +28,14 @@ One multirotor, from a blank flight controller to a logged first hover on PX4 1.
 
 ## theory
 ### What is new here and what is a reference
-The px4-intro module gives the general order of the QGC screens, px4-architecture the modules and uORB, px4-control the cascade and tuning. Motor protocols are in f-motors-esc, the receiver and ELRS binding in link-elrs, the CRSF frame and UART wiring in link-protocols. Here is what the course did not yet have for PX4: ports, RC input, Actuators, power, failsafe with testing, the hover, the backup.
+The px4-intro module gives the general order of the QGC screens, px4-architecture the modules and uORB, px4-control the cascade and tuning. Motor protocols are in f-motors-esc, the receiver and ELRS binding in link-elrs, the CRSF frame and UART wiring in link-protocols. Here is what the course did not yet have for PX4:
+- ports
+- RC input
+- Actuators
+- power
+- failsafe with testing
+- the hover
+- the backup
 
 {{diagram:px4-setup-flow|Of the 17 steps, SITL covers airframe, motor test, modes, failsafe, RTL, autotune and the log; the receiver, ESCs, sensors and power are done only on hardware, and props go on at step 15.}}
 
@@ -54,7 +61,10 @@ Remaining charge (`battery.cpp`): the cell voltage, corrected for the load (`+ R
 `MPC_THR_HOVER` (0.5) is the starting value. In flight the hover thrust estimator refines it (the `hover_thrust_estimate` topic; in 1.18 it is always on, and the `MPC_USE_HTE` switch was removed). With linear thrust the hover fraction = m·g / (n·T_max) = 1/(T/W). A real prop gives thrust closer to the square of the signal, which `THR_MDL_FAC` accounts for: `thrust = f·s² + (1 − f)·s`.
 
 ### What saves itself, what waits for a reboot, and what the airframe sets
-The rule for every parameter you change: the input is the parameter name; the decision is from the table; the check is the value after a reboot in QGC → Parameters.
+The rule for every parameter you change:
+- the input is the parameter name
+- the decision is from the table
+- the check is the value after a reboot in QGC → Parameters
 
 | What you change | When it takes effect | How to check |
 |---|---|---|

@@ -71,7 +71,13 @@ Configuration: the stock HeeWing F405, a tilt tricopter with two tilting front m
 
 After that the functions were reassigned on all 8 channels, and the motors and servos were placed in timer groups with compatible protocols.
 
-**Hardware limits.** An F405 has no Lua scripting, and some features are cut. This build has no compass at all, and the GPS was unstable at the time of setup. So EKF3 is disabled and the DCM attitude estimate is used: the aircraft arms and flies without GPS or a compass, but with no altitude or position hold. The mode set for that decision: MANUAL, FBWA, ACRO, QSTABILIZE for takeoff, QLAND for landing. It is a deliberate trade-off for specific hardware, not a default recommendation.
+**Hardware limits.** An F405 has no Lua scripting, and some features are cut. This build has no compass at all, and the GPS was unstable at the time of setup. So EKF3 is disabled and the DCM attitude estimate is used: the aircraft arms and flies without GPS or a compass, but with no altitude or position hold. The mode set for that decision:
+- MANUAL
+- FBWA
+- ACRO
+- QSTABILIZE for takeoff
+- QLAND for landing
+It is a deliberate trade-off for specific hardware, not a default recommendation.
 
 {{lesson:ap-ahrs-choice|What a QuadPlane loses on DCM without GPS or a compass: there is no synthetic airspeed, so a transition in a fixed-wing mode without an airspeed sensor never completes.}}
 
@@ -84,12 +90,25 @@ After that the functions were reassigned on all 8 channels, and the motors and s
 {{diagram:quadplane-transition|VTOL → fixed-wing transition: the VTOL motors hold the aircraft until the airspeed exceeds max(AIRSPEED_MIN, Q_ASSIST_SPEED); only then does their throttle ramp to zero over Q_TRANSITION_MS. The times are from SITL 4.7.2 (4.2 s + 5.0 s).}}
 
 ### Worked example: the first transition
-The order: (1) a QSTABILIZE/QHOVER hover and QLOITER (GPS), so the VTOL side is tuned; (2) FBWA/MANUAL checked separately with a hand launch, if the design allows; (3) a transition at ≥ 60 m in FBWA with `AIRSPEED_MIN` = 1.3 V_s, `Q_ASSIST_SPEED` 3 m/s below `AIRSPEED_MIN` (5 m/s below without a sensor, per the parameter description) but not below V_s, `Q_TRANSITION_MS` 5000, and `Q_TRANS_FAIL` set (`ap-vtol-modes`); watch the airspeed (`ARSP`), the tilt angle (`RCOU`), and the altitude; (4) the back transition into QHOVER; then the log → `QTUN` (VTOL), `TECS`, `ATT`. Without an airspeed sensor the transition completes on the synthetic airspeed from GPS, so fly it only with a working GPS, with `Q_TRANS_FAIL` set, over an open area, and with altitude to spare; with neither GPS nor a sensor the transition never completes at all.
+The order:
+1. a QSTABILIZE/QHOVER hover and QLOITER (GPS), so the VTOL side is tuned
+2. FBWA/MANUAL checked separately with a hand launch, if the design allows
+3. a transition at ≥ 60 m in FBWA with `AIRSPEED_MIN` = 1.3 V_s, `Q_ASSIST_SPEED` 3 m/s below `AIRSPEED_MIN` (5 m/s below without a sensor, per the parameter description) but not below V_s, `Q_TRANSITION_MS` 5000, and `Q_TRANS_FAIL` set (`ap-vtol-modes`); watch the airspeed (`ARSP`), the tilt angle (`RCOU`), and the altitude
+4. the back transition into QHOVER; then the log → `QTUN` (VTOL), `TECS`, `ATT`
+Without an airspeed sensor the transition completes on the synthetic airspeed from GPS, so fly it only with a working GPS, with `Q_TRANS_FAIL` set, over an open area, and with altitude to spare; with neither GPS nor a sensor the transition never completes at all.
 
 ### Which VTOL to choose: 4+1, tilt-rotor, tailsitter
-All three layouts run the same ArduPlane 4.7.2 firmware; the difference is in the parameters: a 4+1 has separate lift motors (`Q_ENABLE = 1`, `Q_TILT_ENABLE = 0`); a tilt-rotor has `Q_TILT_ENABLE = 1`; a tailsitter has `Q_TAILSIT_ENABLE = 1` (2 is for a vehicle with no control surfaces, stabilized by the motors only). On a 4+1 and a tilt-rotor the transition completes on airspeed: max(`AIRSPEED_MIN`, `Q_ASSIST_SPEED`), then another `Q_TRANSITION_MS` to ramp down the VTOL motor throttle (on a tilt-rotor, also until the tilt is complete); on a tailsitter it completes on pitch angle: `Q_TAILSIT_ANGLE`, 45° by default.
+All three layouts run the same ArduPlane 4.7.2 firmware; the difference is in the parameters:
+- a 4+1 has separate lift motors (`Q_ENABLE = 1`, `Q_TILT_ENABLE = 0`)
+- a tilt-rotor has `Q_TILT_ENABLE = 1`
+- a tailsitter has `Q_TAILSIT_ENABLE = 1` (2 is for a vehicle with no control surfaces, stabilized by the motors only)
+On a 4+1 and a tilt-rotor the transition completes on airspeed: max(`AIRSPEED_MIN`, `Q_ASSIST_SPEED`), then another `Q_TRANSITION_MS` to ramp down the VTOL motor throttle (on a tilt-rotor, also until the tilt is complete); on a tailsitter it completes on pitch angle: `Q_TAILSIT_ANGLE`, 45° by default.
 
-**Inputs** to write down before you buy a frame: (1) the share of hover in the flight; (2) the surface wind at takeoff and landing (`ops-weather`); (3) your experience with QuadPlane and your readiness for tilt mechanics; (4) what must happen on a failure: fly on the wing after a lift motor failure, or land vertically after a cruise motor failure.
+**Inputs** to write down before you buy a frame:
+1. the share of hover in the flight
+2. the surface wind at takeoff and landing (`ops-weather`)
+3. your experience with QuadPlane and your readiness for tilt mechanics
+4. what must happen on a failure: fly on the wing after a lift motor failure, or land vertically after a cruise motor failure.
 
 The ArduPilot documentation does not compare the layouts, so the table below is an **estimate** based on how they are built:
 

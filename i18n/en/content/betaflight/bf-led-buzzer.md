@@ -67,7 +67,14 @@ The behavior of the functions in STATUS:
 ### The palette and `mode_color`
 `color <i> <h>,<s>,<v>`: i 0…15, H 0…359, S and V 0…255. Saturation is **inverted** (`hsvToRgb24()`: `sat = 255 − s`): S = 0 is the pure color, 255 is white. That is why WHITE = `0,255,255` and RED = `0,0,255`. A number out of range is an error, and the color is zeroed to black. The defaults: 0 BLACK, 1 WHITE, 2 RED, 3 ORANGE, 4 YELLOW, 5 LIME_GREEN, 6 GREEN, 7 MINT_GREEN, 8 CYAN, 9 LIGHT_BLUE, 10 BLUE, 11 DARK_VIOLET, 12 MAGENTA, 13 DEEP_PINK, 14–15 black.
 
-`mode_color <mode> <function> <color>`: modes 0–5 (ORIENTATION, HEADFREE, HORIZON, ANGLE, MAG, BARO) × directions 0–5: the colors for `F` (priority HEADFREE, MAG, HORIZON, ANGLE, otherwise ORIENTATION; BARO is not used). The ORIENTATION defaults: N WHITE, E DARK_VIOLET, S RED, W DEEP_PINK, U BLUE, D ORANGE. `mode_color 6 <0…7> <color>` sets the special colors: disarmed, armed, animation, background, blink background, GPS no satellites / no fix / fix. `mode_color 7 0 <channel>` sets the channel of the `T` overlay (3 by default, throttle).
+`mode_color <mode> <function> <color>`: modes 0–5 (ORIENTATION, HEADFREE, HORIZON, ANGLE, MAG, BARO) × directions 0–5: the colors for `F` (priority HEADFREE, MAG, HORIZON, ANGLE, otherwise ORIENTATION; BARO is not used). The ORIENTATION defaults:
+- N WHITE
+- E DARK_VIOLET
+- S RED
+- W DEEP_PINK
+- U BLUE
+- D ORANGE
+`mode_color 6 <0…7> <color>` sets the special colors: disarmed, armed, animation, background, blink background, GPS no satellites / no fix / fix. `mode_color 7 0 <channel>` sets the channel of the `T` overlay (3 by default, throttle).
 
 ### Profiles and brightness
 - **STATUS** (the default): everything above.

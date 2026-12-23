@@ -116,7 +116,12 @@ A new KiCad project. INA226, shunt, 100 nF, TVS, a power connector and an I2C co
 A two-layer board: the shunt power pads on both sides with vias, a Kelvin pair to the INA226, a ground zone on the bottom, the I2C connector at the edge. Load the chosen fab's rules, DRC with no errors. Check the 3D viewer.
 
 ### Step 4. Output files
-Gerbers and drill file, BOM, placement file. Open the Gerbers in KiCad's built-in viewer (Gerber Viewer) and check every layer: outline, mask, silkscreen, holes. Ordering the board is optional.
+Gerbers and drill file, BOM, placement file. Open the Gerbers in KiCad's built-in viewer (Gerber Viewer) and check every layer:
+- outline
+- mask
+- silkscreen
+- holes
+Ordering the board is optional.
 
 ### Step 5. Testing the finished board (if assembled)
 Before connecting a battery: check for shorts, and test the supply from a bench power supply with current limiting. Connect it to the flight controller, find the device on the I2C bus, set up the battery monitor, compare the current with a clamp meter at three loads. The first connection to the flight battery goes through a smoke stopper; the loads are a resistor bank or electronic load rated for the pack voltage × the current, or a motor test with the props off; the highest load stays within the shunt's power rating and the clamp meter's DC range. Record the error.
@@ -124,11 +129,22 @@ Before connecting a battery: check for shorts, and test the supply from a bench 
 ### Step 6. Reading a drawn input stage
 {{diagram:schematic-input-stage|A power input stage drawn the way KiCad draws it: designators and values, the local label VBUS, the global label VBAT_SENS, power symbols, a no-connect flag on PG and a DNP capacitor. The roles of the parts are not written on it.}}
 
-Read the sheet before the reference answer: (1) go through it in the reading order and name each stage with its parts; (2) mark the reverse-polarity protection and the TVS of `el-power-design` ("Protection") and say on which net each sits; (3) find the no-connect flag and the DNP part and say what the board gets for each; (4) work out the share of VBUS that reaches VBAT_SENS, and its voltage on a full 6S pack (25.2 V).
+Read the sheet before the reference answer:
+1. go through it in the reading order and name each stage with its parts
+2. mark the reverse-polarity protection and the TVS of `el-power-design` ("Protection") and say on which net each sits
+3. find the no-connect flag and the DNP part and say what the board gets for each
+4. work out the share of VBUS that reaches VBAT_SENS, and its voltage on a full 6S pack (25.2 V).
 
 Self-check: the lab is done when the shunt, calibration and trace calculation, with the inputs from the example plugged in, gives its numbers (100 A and 0.5 mΩ → 50 mV, 5 W, a 5 mA step, CAL = 2048), and for your aircraft the shunt drop at maximum current is below 81.92 mV; the schematic passes ERC with no errors, the board passes DRC with no errors under the loaded fab rules, and every layer of the output files has been checked in the Gerber Viewer; if the board is assembled, the current error against the clamp meter has been measured at three loads and recorded.
 
-**Reference answer for self-check.** Check the trace widths against the IPC-2221 guideline values from the theory (1 oz, +10 °C): 2 A needs ~0.8 mm, 5 A ~2.8 mm, 10 A ~7.2 mm; tens of amps go through zones on both sides or wires soldered to the pads, not through a trace. The current resolution cannot be better than the 2.5 µV LSB / shunt R. Common wrong results: CAL differs from the expected value by a factor of a thousand, meaning the shunt resistance was entered in milliohms instead of ohms; ERC complains about power, meaning a forgotten `PWR_FLAG`; on the assembled board the current reads high against the clamp meter, meaning the sense traces were taken from the power trace instead of a Kelvin pair from the shunt pads, or the driver has the wrong shunt resistance set. Step 6: input J1 (pin 1 positive, pin 2 ground) and the fuse F1; the reverse-polarity protection is Q1 with D1 (12 V Zener, source to gate) and R1 (10 kΩ, gate to ground), the P-MOSFET circuit of `el-power-design` (the sheet draws Q1 without a channel arrow, so its type comes from the value: AOD4185 is a P-channel MOSFET); the TVS is D2, SMBJ26A, from VBUS to ground; C1 is the bus capacitor; U1 is the regulator, with EN tied to VIN; the load is the +5V net with C2. PG is left open on purpose (no-connect flag); C3 is DNP: pads on the board, no part fitted. VBAT_SENS is 4.7 / (47 + 4.7) = 0.091 of VBUS, 2.29 V at 25.2 V. The common wrong reading: D1 taken for the TVS because it is drawn the same way; the values tell them apart (12V against SMBJ26A).
+**Reference answer for self-check.** Check the trace widths against the IPC-2221 guideline values from the theory (1 oz, +10 °C): 2 A needs ~0.8 mm, 5 A ~2.8 mm, 10 A ~7.2 mm; tens of amps go through zones on both sides or wires soldered to the pads, not through a trace. The current resolution cannot be better than the 2.5 µV LSB / shunt R. Common wrong results: CAL differs from the expected value by a factor of a thousand, meaning the shunt resistance was entered in milliohms instead of ohms; ERC complains about power, meaning a forgotten `PWR_FLAG`; on the assembled board the current reads high against the clamp meter, meaning the sense traces were taken from the power trace instead of a Kelvin pair from the shunt pads, or the driver has the wrong shunt resistance set. Step 6:
+- input J1 (pin 1 positive, pin 2 ground) and the fuse F1
+- the reverse-polarity protection is Q1 with D1 (12 V Zener, source to gate) and R1 (10 kΩ, gate to ground), the P-MOSFET circuit of `el-power-design` (the sheet draws Q1 without a channel arrow, so its type comes from the value: AOD4185 is a P-channel MOSFET)
+- the TVS is D2, SMBJ26A, from VBUS to ground
+- C1 is the bus capacitor
+- U1 is the regulator, with EN tied to VIN
+- the load is the +5V net with C2
+PG is left open on purpose (no-connect flag); C3 is DNP: pads on the board, no part fitted. VBAT_SENS is 4.7 / (47 + 4.7) = 0.091 of VBUS, 2.29 V at 25.2 V. The common wrong reading: D1 taken for the TVS because it is drawn the same way; the values tell them apart (12V against SMBJ26A).
 
 ## diagnostics
 - **Symptom:** the current reading has a constant error that grows with current

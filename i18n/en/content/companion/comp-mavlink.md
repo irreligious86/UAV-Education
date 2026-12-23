@@ -28,7 +28,12 @@ MAVLink 2 is a binary protocol over UART, UDP, or TCP. A packet holds the start 
 `system_id` is the vehicle (1 by default); `component_id` is what is inside it: the autopilot (1), a camera, a gimbal, an onboard computer. A GCS is usually system 255. Commands are addressed to a system + component pair; an onboard computer is a separate component of the same system.
 
 ### Heartbeat
-`HEARTBEAT` (ID 0) is sent once a second by every participant: vehicle type, autopilot, mode, arming state. No heartbeat means no connection, which is why every client starts with `wait_heartbeat()`. A missing GCS heartbeat for longer than the timeout is the GCS failsafe.
+`HEARTBEAT` (ID 0) is sent once a second by every participant:
+- vehicle type
+- autopilot
+- mode
+- arming state
+No heartbeat means no connection, which is why every client starts with `wait_heartbeat()`. A missing GCS heartbeat for longer than the timeout is the GCS failsafe.
 
 ### Core messages
 - Telemetry from the vehicle: `SYS_STATUS` (1), `ATTITUDE` (30), `GLOBAL_POSITION_INT` (33), `RC_CHANNELS` (65), `BATTERY_STATUS` (147), `STATUSTEXT` (253, text messages, pre-arm ones included).

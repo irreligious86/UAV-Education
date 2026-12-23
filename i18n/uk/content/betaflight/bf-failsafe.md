@@ -16,7 +16,7 @@ related:
 next:
   - bf-rpm-filter
 source: i18n/en/content/betaflight/bf-failsafe.md
-source_hash: 5c6db7cbfe01
+source_hash: 2d1dac60fae5
 ---
 
 ## summary
@@ -107,7 +107,18 @@ DROP — чесний вибір для фристайлу над безпечн
 ### GPS Rescue: що потрібно, щоб він працював
 GPS із fix ≥ `gps_rescue_min_sats` (типово 8) **до арму** (дім записується під час арму), `gps_rescue_min_start_dist` (мінімальна дистанція, ближче — просто посадка/DROP логіка), висота повернення `gps_rescue_alt_mode` (MAX_ALT / FIXED_ALT / CURRENT_ALT) і `gps_rescue_return_alt`, швидкості `gps_rescue_ground_speed`, `gps_rescue_ascend_rate/descend_rate`, зниження й посадка `gps_rescue_descent_dist` (дистанція, з якої починається зниження), `gps_rescue_descend_rate`, `gps_rescue_disarm_threshold` (дизарм у разі удару), `gps_rescue_initial_climb`; без компаса курс береться за GPS у русі — тому Rescue спочатку набирає висоту й летить, «намацуючи» курс; з компасом (`mag_hardware`) надійніше. Санітарні перевірки (`gps_rescue_sanity_checks`) переривають Rescue, якщо відстань росте або апарат падає. Тест — лише на відкритому майданчику, тумблером GPS RESCUE на помірній висоті й дистанції, з пальцем на тумблері режиму та спостерігачем; `gps_rescue_allow_arming_without_fix` лишити OFF — інакше Rescue без дому марний.
 
-**З чого починати.** Типові значення Betaflight 2025.12.5 (`pg/gps_rescue_multirotor.c`): `gps_rescue_min_start_dist` 15 м, `gps_rescue_alt_mode` MAX_ALT, `gps_rescue_initial_climb` 10 м, `gps_rescue_return_alt` 30 м, `gps_rescue_ground_speed` 750 (7.5 м/с), `gps_rescue_ascend_rate` 750 (7.5 м/с), `gps_rescue_descent_dist` 20 м, `gps_rescue_descend_rate` 150 (1.5 м/с), `gps_rescue_disarm_threshold` 30, `gps_rescue_min_sats` 8. Змінювати за місцем (орієнтир курсу): висоту повернення — вище найвищої перешкоди на маршруті із запасом, швидкість повернення — нижче тієї, яку апарат тримає проти вітру (`ops-weather`); решту лишити, доки тест тумблером не покаже причину. Приклад змін для 7" — наступний підрозділ.
+**З чого починати.** Типові значення Betaflight 2025.12.5 (`pg/gps_rescue_multirotor.c`):
+- `gps_rescue_min_start_dist` 15 м
+- `gps_rescue_alt_mode` MAX_ALT
+- `gps_rescue_initial_climb` 10 м
+- `gps_rescue_return_alt` 30 м
+- `gps_rescue_ground_speed` 750 (7.5 м/с)
+- `gps_rescue_ascend_rate` 750 (7.5 м/с)
+- `gps_rescue_descent_dist` 20 м
+- `gps_rescue_descend_rate` 150 (1.5 м/с)
+- `gps_rescue_disarm_threshold` 30
+- `gps_rescue_min_sats` 8
+Змінювати за місцем (орієнтир курсу): висоту повернення — вище найвищої перешкоди на маршруті із запасом, швидкість повернення — нижче тієї, яку апарат тримає проти вітру (`ops-weather`); решту лишити, доки тест тумблером не покаже причину. Приклад змін для 7" — наступний підрозділ.
 
 ### Розібраний приклад: 7" long range
 `failsafe_procedure = GPS-RESCUE`, `failsafe_delay = 10` (1 с: на 250 Гц це 250 втрачених пакетів — явна втрата), `gps_rescue_min_sats = 8`, `gps_rescue_alt_mode = MAX_ALT` (повернутися на максимальній висоті польоту + запас), `gps_rescue_return_alt = 50`, `gps_rescue_ground_speed = 1000` (10 м/с), `gps_rescue_descend_rate = 150`, `rxfail 5 s 1700` (канал ANGLE), ELRS: за CRSF приймач у разі втрати зв'язку сам перестає слати канали; на виході SBUS годяться обидва режими — `No Pulses` (кадрів немає) і `Last Position` (кадри йдуть із прапорцем failsafe, Betaflight його читає в `rx/sbus_channels.c`); «No Pulses» обов'язковий лише там, де прапорця немає (PWM/PPM-виходи), інакше Stage 1 не почнеться, попередження LQ в OSD. Перевірка: на землі без пропів — вимкнути пульт: без арму failsafe не запускається, в OSD буде лише `RXLOSS`; стадії перевіряти тумблером FAILSAFE в армі без пропів; у полі — тумблером на 30 м висоти й 60 м від дому, спостерігач, готовність перехопити.

@@ -125,7 +125,12 @@ else:
 Normalization before a commit: remove the date/time lines from `version` and the `# ` echo, sort the blocks; otherwise `git diff` is noisy (the “CI” module). This short version enters the CLI on every port just for the name, which is tolerable for a one-off backup (the port is closed without `exit`, and the board stays in the CLI with the arming block until it is power-cycled); for a fleet, find the board by `MSP_NAME`, as in the practice.
 
 ### What is worth automating and what is not
-Worth it: a `diff all` backup before every flying day; checking invariants (failsafe, poles, bidir) on the downloaded config; bulk changes of `craft_name`/the VTX table across a fleet; downloading logs through `msc`. Not worth it: bulk “PID rollout” onto different aircraft (different mechanics), any changes without re-reading with `get` after `save`.
+Worth it:
+- a `diff all` backup before every flying day
+- checking invariants (failsafe, poles, bidir) on the downloaded config
+- bulk changes of `craft_name`/the VTX table across a fleet
+- downloading logs through `msc`
+Not worth it: bulk “PID rollout” onto different aircraft (different mechanics), any changes without re-reading with `get` after `save`.
 
 {{diagram:bf-cli-session|A CLI session over serial: wait for the prompt, re-read values after set, find the port again after save.}}
 
@@ -469,11 +474,25 @@ if __name__ == "__main__":
 # ('socket://127.0.0.1:5761', {'api': '1.47', 'variant': 'BTFL', 'version': '25.12.5', 'name': 'viking', 'uid': '000000000100000002000000'})
 ```
 
-Then on each board: a `diff all` backup, the batch of `set` commands from `CHANGES`, `save`, finding the port again (on Windows the COM number may change; wait up to 10 s in a loop, a course guideline), re-reading every key. Abort: if the board is not found within 10 s after `save`, do not repeat the write, reconnect USB and start from the backup; on any `###ERROR` line in the batch, do not send `save`. Criteria on hardware: both boards are found by name without entering the CLI; after `save` every key from `CHANGES` is re-read with status `OK` or an explained `FAIL` (a firmware fix that you can name from the table above); `diff all` before and after differ in exactly the lines from `CHANGES` and nothing else; the run on the second board goes without editing the code: only `craft_name` in the arguments changes.
+Then on each board:
+1. a `diff all` backup
+2. the batch of `set` commands from `CHANGES`
+3. `save`
+4. finding the port again (on Windows the COM number may change; wait up to 10 s in a loop, a course guideline)
+5. re-reading every key
+Abort: if the board is not found within 10 s after `save`, do not repeat the write, reconnect USB and start from the backup; on any `###ERROR` line in the batch, do not send `save`. Criteria on hardware:
+- both boards are found by name without entering the CLI
+- after `save` every key from `CHANGES` is re-read with status `OK` or an explained `FAIL` (a firmware fix that you can name from the table above)
+- `diff all` before and after differ in exactly the lines from `CHANGES` and nothing else
+- the run on the second board goes without editing the code: only `craft_name` in the arguments changes
 
 Self-check: the lab is complete when (SITL) both versions are built and answer over MSP: 4.5.3 with API 1.46 and version `4.5.3`, 2025.12.5 with API 1.47 and version `25.12.5`; after `save` on 4.5.3 the process exits with code 0, and after the restart all five keys are `OK`; pasting the 4.5.3 `diff all` into 2025.12.5 gives exactly one error, `INVALID NAME: d_min_roll = 20`, and a refused `save`; after the rename there are exactly two `FAIL` lines, `failsafe_procedure → DROP` and `d_max_roll → 0`; the STX/ETX request returns `failsafe_delay = 10` framed by the bytes `\x02` and `\x03`; the comparison by key prints 4 lines. On hardware, the criteria are those from the section “Moving to real hardware”.
 
-**Reference for self-check.** A correct output matches the one above except for the build date in the version line and the commit hash. Typical wrong ones: (1) in step 3 `FAIL d_roll … read 0`: the `get` reply was parsed without an anchor, and the `align_board_roll` line matched; (2) step 1 immediately shows `25.12.5` and `name: viking`: a 2025.12 SITL left over from the previous run answered on port 5761, and your own could not bind the port; (3) the script hangs after `exit noreboot`: there is no prompt after leaving the CLI, so you have to read with a timeout, not until `# `; (4) there is not a single `FAIL` on 4.5.3, and you expected the failsafe fix: 4.5.3 has no “value outside the list → DROP” check, and the “GPS-RESCUE without feature GPS” rule is not built into SITL (SITL has no GPS); on a flight board with a GPS build it will trigger.
+**Reference for self-check.** A correct output matches the one above except for the build date in the version line and the commit hash. Typical wrong ones:
+1. in step 3 `FAIL d_roll … read 0`: the `get` reply was parsed without an anchor, and the `align_board_roll` line matched
+2. step 1 immediately shows `25.12.5` and `name: viking`: a 2025.12 SITL left over from the previous run answered on port 5761, and your own could not bind the port
+3. the script hangs after `exit noreboot`: there is no prompt after leaving the CLI, so you have to read with a timeout, not until `# `
+4. there is not a single `FAIL` on 4.5.3, and you expected the failsafe fix: 4.5.3 has no “value outside the list → DROP” check, and the “GPS-RESCUE without feature GPS” rule is not built into SITL (SITL has no GPS); on a flight board with a GPS build it will trigger.
 
 ## diagnostics
 - **Symptom:** the script “lost” the drone after save

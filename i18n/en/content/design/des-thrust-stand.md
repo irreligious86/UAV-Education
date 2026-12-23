@@ -35,7 +35,12 @@ A manufacturer's thrust table was taken with their ESC, their prop and at their 
 
 ## theory
 ### What the stand measures and why
-The minimum is four quantities with one timestamp: thrust T, voltage U, current I, RPM n. From them: P = U·I, the specific thrust T/P (g/W) and C_T. A reaction torque sensor Q adds the shaft power P_shaft = 2π·n·Q, and with it the drive efficiency and the prop FM.
+The minimum is four quantities with one timestamp:
+- thrust T
+- voltage U
+- current I
+- RPM n
+From them: P = U·I, the specific thrust T/P (g/W) and C_T. A reaction torque sensor Q adds the shaft power P_shaft = 2π·n·Q, and with it the drive efficiency and the prop FM.
 
 {{diagram:stand-signal-chain|A stand is four channels with one timestamp. Safety (the current limit, the command timeout) lives in the ESP32 and depends neither on the HX711 nor on the PC.}}
 
@@ -85,7 +90,15 @@ In terms of coefficients based on n and D: FM = C_T^1.5 / (√(π/2)·C_P). The 
 > - **Safety:** the stand on two clamps, a ring or mesh around the disc, the rotation plane a no-go zone, glasses; first power-up through a smoke stopper or a 2 A limit, a 20 A fuse; the prop only in item 5, after checking that the emergency paths cut the throttle within 0.6 s; commands at ≥ 5 Hz, the top step ≤ 10 s, the ESC kill switch in hand; the battery in a fireproof bag on the floor, out of the rotation plane
 
 ### Step 1. The data set
-The basis is the T-Motor MN4006 KV380 table with a 15×5 CF prop at 24 V: seven throttle points from 50 to 100 %, with current, RPM, torque and thrust. The generator builds a "stand" log from it with the errors from the theory: HX711 noise, nonlinearity, 0.8 g hysteresis, 1.2 g creep, +4 g zero drift, vibration of 0.8 % of thrust, INA226 quantization. The motor specimen is made "slightly worse than the datasheet": RPM 1.5 % lower (same C_T) and current 5 % higher (a different ESC). The job of the processing is to find this.
+The basis is the T-Motor MN4006 KV380 table with a 15×5 CF prop at 24 V: seven throttle points from 50 to 100 %, with current, RPM, torque and thrust. The generator builds a "stand" log from it with the errors from the theory:
+- HX711 noise
+- nonlinearity
+- 0.8 g hysteresis
+- 1.2 g creep
+- +4 g zero drift
+- vibration of 0.8 % of thrust
+- INA226 quantization
+The motor specimen is made "slightly worse than the datasheet": RPM 1.5 % lower (same C_T) and current 5 % higher (a different ESC). The job of the processing is to find this.
 
 ```python
 #!/usr/bin/env python3
@@ -301,7 +314,12 @@ for thr, Tg, Pel, rpm, tau in [(50, 805, 74, 3746, 0.15), (75, 1561, 199, 5215, 
 The prop FM comes out at 0.72–0.75 (the torque in the table is given to two significant figures, hence ±3–4 %), and the motor with the ESC delivers 72–80 % of the electrical power to the shaft. At full throttle the drive efficiency drops to 0.72: the copper losses grow as I². The `wrong` column shows what the helicopter formula gives with propeller coefficients.
 
 ### Step 6. The stand firmware (ESP32, PlatformIO)
-`platformio.ini`: `platform = espressif32`, `board = esp32dev`, `framework = arduino`, `monitor_speed = 115200`. The HX711 is read by hand, without a library, so that the critical section is visible. Safety is checked every 100 ms in the main loop, independently of the HX711 (a dead HX711 does not stop it), and nothing in the loop may block for longer than a few milliseconds.
+`platformio.ini`:
+- `platform = espressif32`
+- `board = esp32dev`
+- `framework = arduino`
+- `monitor_speed = 115200`
+The HX711 is read by hand, without a library, so that the critical section is visible. Safety is checked every 100 ms in the main loop, independently of the HX711 (a dead HX711 does not stop it), and nothing in the loop may block for longer than a few milliseconds.
 
 **How to set it up and what it does.** Create a PlatformIO project for `esp32dev` (in VS Code: PlatformIO, New Project, board Espressif ESP32 Dev Module, framework Arduino), check that `platformio.ini` has the four settings named above, each on its own line under `[env:esp32dev]` (the wizard writes the first three; add `monitor_speed = 115200` yourself), and paste the block into `src/main.cpp`. Upload it, then open the serial monitor at 115200. The pins are at the top of the code: HX711 DOUT 16 and SCK 17, the ESC signal 25, the tachometer 27, and the INA226 at I²C address 0x40 on the board's default I²C pins (GPIO 21 SDA, 22 SCL on esp32dev). The firmware prints a CSV line 10 times a second with the header `ms,thr,raw,volt,amp,rpm` and takes the commands `arm` (only at throttle 0), `tNN` for the throttle in % (for example `t20`) and `disarm`. They are meant to come from a PC script that repeats them at least 5 times a second: after 500 ms without a valid command the firmware sets the throttle to 0 and disarms, which is the safety cut-off. So typing them by hand in the monitor only shows the CSV and whether `arm` and `disarm` are accepted; the motor will not spin. Keep the prop off for the first runs.
 

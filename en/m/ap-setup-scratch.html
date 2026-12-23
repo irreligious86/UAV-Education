@@ -151,7 +151,9 @@ params received: 1397 of 1397
   after reboot MOT_PWM_TYPE = 6</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The outputs of one timer group must be of one type: DShot and PWM do not mix within a group.</p>
 <h4 id="shag-7-poryadok-motorov-motor-test" class="md-subheading">Step 7. Motor order: Motor Test</h4>
-<p>The Motor Test letters go clockwise from the first motor to the right of the nose, not by output number. For Quad X the motor numbers are: 1 front right (CCW), 2 rear left (CCW), 3 front left (CW), 4 rear right (CW). A 10 % test for 2 s (<code>MAV_CMD_DO_MOTOR_TEST</code>; MAVProxy <code>motortest 1 0 10 2</code>):</p>
+<p>The Motor Test letters go clockwise from the first motor to the right of the nose, not by output number. For Quad X the motor numbers are:</p>
+<ul><li>1 front right (CCW)</li><li>2 rear left (CCW)</li><li>3 front left (CW)</li><li>4 rear right (CW)</li></ul>
+<p>A 10 % test for 2 s (<code>MAV_CMD_DO_MOTOR_TEST</code>; MAVProxy <code>motortest 1 0 10 2</code>):</p>
 <div class="code-block"><pre class="cli-block"><code>  idle SERVO1-4 = [1000, 1000, 1000, 1000]
   seq 1 (A): ack 0, SERVO1-4 = [1100, 1000, 1000, 1000] -&gt; output [1]
   seq 2 (B): ack 0, SERVO1-4 = [1000, 1000, 1000, 1100] -&gt; output [4]

@@ -213,7 +213,12 @@ for dev in ("/dev/ttyTHS0", "/dev/ttyTHS1"):
 Exactly one port should answer OK: that is pins 8/10 on your system. "Permission denied" means the dialout group or a console on the port; "no echo" on both means the wrong pins or the UART disabled in the device tree (Jetson-IO: `sudo /opt/nvidia/jetson-io/jetson-io.py`). If you plan to use 3 Mbaud, repeat the loopback with `3000000` instead of `921600`: the loopback tests the Jetson UART but not the cable to the Pixhawk, so the final speed check is in step 4, by the `Payload tx` counter with no session drops.
 
 ### Step 3. The MAVLink link
-PX4 parameters in QGC: `MAV_1_CONFIG = TELEM 2`, `MAV_1_MODE = Onboard`, `SER_TEL2_BAUD = 921600`, reboot. Remove the jumper and connect TX/RX/GND (the Jetson powered from its own DC-DC, propellers off for all of steps 3–6). Check:
+PX4 parameters in QGC:
+- `MAV_1_CONFIG = TELEM 2`
+- `MAV_1_MODE = Onboard`
+- `SER_TEL2_BAUD = 921600`
+- reboot
+Remove the jumper and connect TX/RX/GND (the Jetson powered from its own DC-DC, propellers off for all of steps 3–6). Check:
 ```python
 from pymavlink import mavutil
 m = mavutil.mavlink_connection("/dev/ttyTHS1", baud=921600)   # your port from step 2
@@ -271,7 +276,12 @@ Steps 1–6 are the hardware; the safety order is as follows. Propellers stay of
 
 Self-check: the lab is done when both parts below hold. Calculation: your step 0 run gave 92160 B/s and 46080 B/s for 921600, 117 % / 72 % / 36 % for the three speeds, −1062731518 for 192.168.1.2 and 2.53 A for 25 W on 4S. Hardware: the loopback on pins 8/10 answered OK on exactly one port; the MAVLink link delivers ATTITUDE and LOCAL_POSITION_NED, with their rates written down; `vehicle_attitude` shows over uXRCE-DDS, and its rate is written next to ATTITUDE from step 3; `Payload tx` is written down and is below 50 % of the chosen speed's capacity; after `sudo kill` of the agent the topics come back on their own (time written down, the course guideline is up to ~10 s); and in the 20-minute `tegra.log` you found the moment throttling starts (or saw that it did not) and wrote down the detection latency before and after.
 
-**Reference answer for the self-check.** A correct result: one port, two links with measured rates, `Payload tx` below 50 % of capacity, the agent comes back by itself. Typical wrong results: (1) no port answered OK: the wrong pins or the UART disabled in the device tree, while "Permission denied" means the dialout group or a console on the port; (2) MAVLink worked but there are no DDS topics: MAVLink stayed on the same port (`MAV_1_CONFIG` not Disabled), the agent runs at another baud rate, the agent is from the v3.x branch, or `px4_msgs` is another version; (3) the detection latency roughly doubled after a few minutes: throttling in a closed case without airflow; (4) step 0 gave 115 200 bytes/s for 921600: you counted 8 bits per byte instead of 10 (forgot the start and stop bits); (5) the IP came out as 3232235778: that is the unsigned value, the parameter expects a signed int32.
+**Reference answer for the self-check.** A correct result: one port, two links with measured rates, `Payload tx` below 50 % of capacity, the agent comes back by itself. Typical wrong results:
+1. no port answered OK: the wrong pins or the UART disabled in the device tree, while "Permission denied" means the dialout group or a console on the port
+2. MAVLink worked but there are no DDS topics: MAVLink stayed on the same port (`MAV_1_CONFIG` not Disabled), the agent runs at another baud rate, the agent is from the v3.x branch, or `px4_msgs` is another version
+3. the detection latency roughly doubled after a few minutes: throttling in a closed case without airflow
+4. step 0 gave 115 200 bytes/s for 921600: you counted 8 bits per byte instead of 10 (forgot the start and stop bits)
+5. the IP came out as 3232235778: that is the unsigned value, the parameter expects a signed int32.
 
 ## diagnostics
 - **Symptom:** `Permission denied: /dev/ttyTHS*`

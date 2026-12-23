@@ -15,7 +15,7 @@ related:
 next:
   - inav-gps
 source: i18n/en/content/inav/inav-intro.md
-source_hash: 77ff13a7ef52
+source_hash: 8edc26d2d502
 ---
 
 ## summary
@@ -33,7 +33,11 @@ INAV — компроміс: навігація без переїзду на H7 
 Перше рішення — `platform_type`: MULTIROTOR, AIRPLANE, TRICOPTER (значення HELICOPTER, ROVER, BOAT є в списку, але реалізовані не повністю). Від платформи залежать доступні режими, пресети міксера, наявність флапів і логіка навігації. Крило і квадрокоптер — це різні прошивки за поведінкою, хоч і один бінарник.
 
 ### Що знайоме після Betaflight
-Вкладки Ports, Receiver, Modes, OSD, CLI з `set`/`get`/`save`/`diff all`, Blackbox. Приймач через CRSF або SBUS підключається так само. Імена вкладок Configurator 9.x, які відрізняються від Betaflight (`locale/en/messages.json`): перша вкладка після підключення називається **Status** (у старих версіях і в інструкціях — Setup); калібрування акселерометра й компаса — окрема вкладка **Calibration**; орієнтація зовнішнього компаса під довільним кутом — **Alignment Tool** (`inav-gps`); PID і рейти — **Tuning**, фільтри — **Filtering**, плюс **Advanced Tuning**, **Mission Control**, **Programming** і **JavaScript Programming** (`inav-ipf`).
+Вкладки Ports, Receiver, Modes, OSD, CLI з `set`/`get`/`save`/`diff all`, Blackbox. Приймач через CRSF або SBUS підключається так само. Імена вкладок Configurator 9.x, які відрізняються від Betaflight (`locale/en/messages.json`):
+- перша вкладка після підключення називається **Status** (у старих версіях і в інструкціях — Setup)
+- калібрування акселерометра й компаса — окрема вкладка **Calibration**
+- орієнтація зовнішнього компаса під довільним кутом — **Alignment Tool** (`inav-gps`)
+- PID і рейти — **Tuning**, фільтри — **Filtering**, плюс **Advanced Tuning**, **Mission Control**, **Programming** і **JavaScript Programming** (`inav-ipf`)
 
 ### Що інакше
 - **Арм лише тумблером.** Арм стіками видалено ще в INAV 2.2. Виняток для крила: `fixed_wing_auto_arm` (типово OFF) за ввімкненого motorstop армить за газом вище `min_check`, а дизармити можна лише зняттям живлення.
@@ -110,7 +114,12 @@ INAV рахує позицію і висоту комплементарним о
 {{diagram:inav-upgrade-8-to-9|Оновлення 8.0 → 9.1: після Full chip erase кроки 3–4 робиш вручну або вікном міграції Configurator, але в обох випадках неторкане отримує типові значення 9.x, а завищені nav_mc_pos_z_p / nav_mc_vel_z_p треба повернути.}}
 
 ### Перехід 8.0 → 9.1: що перейменовано і змінилося
-Таблицю отримано порівнянням `settings.yaml`, `logic_condition.h`, `runtime_config.h`, `osd.h`, `cli.c` і `msp_protocol.h` тегів 8.0.1, 9.0.0 і 9.1.0. Налаштувань було 665, стало 677: 4 прибрано, 16 додано. За розділами: основний 505 → 511, control-профіль 123 → 126, профіль міксера 9 → 12, батарейний 28 → 28. Вікно міграції Configurator (`8_to_9.json`) попереджає, що типове значення `ahrs_acc_ignore_rate` змінилося з 20 на 15; у `settings.yaml` воно дорівнює 15 і в 8.0.1, і в 9.1.0 — у прошивці цієї зміни немає. Прапорці блокування арму та їхні імена в `status` не змінювалися.
+Таблицю отримано порівнянням `settings.yaml`, `logic_condition.h`, `runtime_config.h`, `osd.h`, `cli.c` і `msp_protocol.h` тегів 8.0.1, 9.0.0 і 9.1.0. Налаштувань було 665, стало 677: 4 прибрано, 16 додано. За розділами:
+- основний 505 → 511
+- control-профіль 123 → 126
+- профіль міксера 9 → 12
+- батарейний 28 → 28
+Вікно міграції Configurator (`8_to_9.json`) попереджає, що типове значення `ahrs_acc_ignore_rate` змінилося з 20 на 15; у `settings.yaml` воно дорівнює 15 і в 8.0.1, і в 9.1.0 — у прошивці цієї зміни немає. Прапорці блокування арму та їхні імена в `status` не змінювалися.
 
 | Було (8.0.1) | Стало (9.1.0) | Що змінилося | З якого релізу |
 |---|---|---|---|

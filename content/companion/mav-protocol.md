@@ -19,7 +19,7 @@ related:
 next:
   - mav-services
 source: i18n/en/content/companion/mav-protocol.md
-source_hash: 55c0fc2689b1
+source_hash: 7fc2bbac803b
 ---
 
 ## summary
@@ -78,7 +78,15 @@ python -m pymavlink.tools.mavgen --lang=Python3 --wire-protocol=2.0 --output=myd
 python -m pymavlink.tools.mavgen --lang=C --wire-protocol=2.0 --output=generated/ mydialect.xml
 ```
 
-Правила, которые экономят дни отладки: msgid нового сообщения не должен пересекаться с существующими; после изменения XML пересобрать **все** стороны (автопилот, companion, GCS); проверять сгенерированный CRC_EXTRA в обоих местах. Для экспериментов без пересборки автопилота есть готовые универсальные сообщения: `NAMED_VALUE_FLOAT` (251), `NAMED_VALUE_INT` (252), `DEBUG_VECT` (250), `TUNNEL` (385, произвольные байты с типом payload).
+Правила, которые экономят дни отладки:
+- msgid нового сообщения не должен пересекаться с существующими
+- после изменения XML пересобрать **все** стороны (автопилот, companion, GCS)
+- проверять сгенерированный CRC_EXTRA в обоих местах
+Для экспериментов без пересборки автопилота есть готовые универсальные сообщения:
+- `NAMED_VALUE_FLOAT` (251)
+- `NAMED_VALUE_INT` (252)
+- `DEBUG_VECT` (250)
+- `TUNNEL` (385, произвольные байты с типом payload)
 
 ### Подпись пакетов
 Подписанный кадр (incompat_flags бит 0) несёт 13 байт: link_id (1), timestamp (6 байт, единица — 10 мкс от 1 января 2015 г.), signature (первые 6 байт SHA-256 от «секретный ключ + заголовок + payload + CRC + link_id + timestamp»). Получатель проверяет подпись и монотонность timestamp — это защита и от подмены, и от повторной отправки перехваченного кадра.

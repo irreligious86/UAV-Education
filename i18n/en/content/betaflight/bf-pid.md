@@ -74,7 +74,10 @@ Two almost identical 7" quads (the same frame, motors, props, FC), brought to a 
 | D max | 1.00 | 1.00 | **1.20** | 1.00 |
 | Feedforward | 1.00 | **1.15** | 1.00 | **0.80** |
 
-The result (drone A, four flights, medians): motor noise 16.1 / 23.3 / 18.0 / 14.6; bounce-back 6.0 / 8.5 / 9.4 / 14.9%; entry lag 38 / 31 / 40 / 44 ms.
+The result (drone A, four flights, medians):
+- motor noise 16.1 / 23.3 / 18.0 / 14.6
+- bounce-back 6.0 / 8.5 / 9.4 / 14.9%
+- entry lag 38 / 31 / 40 / 44 ms
 
 - **SHARP “sharper”**: yes, the lag is 7 ms shorter. The price is +45% motor noise. That is P: it raises the gain at all frequencies.
 - **FLOAT “softer”**: yes, the quietest. But bounce-back is almost 15%: after a stop the drone rolls back by 1/7 of the amplitude. That is bad for filming.
@@ -143,7 +146,22 @@ A choice made with the sticks or through the menu without SAVE lasts until the b
 If the comparison has to be made in one flight, the honest alternative is rate profiles: they are switched in the air by the `RATE PROFILE` adjustment (function 12 in `adjrange`). But a rate profile holds only the rates, expo, the throttle curve and `throttle_limit`; PID, the sliders, D max and FF live in the PID profile and cannot be moved there.
 
 ### Step 3. The flight program
-It is the same for all profiles: 20 s of hover, 10 sharp snaps in roll, 10 in pitch, three descents at zero throttle. Fly in an open area, with nobody within 30 m, at least 15 m up for sharp inputs, punch-outs and drops. Land and drop the profile if you hear oscillation, a motor stutters, or a motor is too hot to hold a finger on for 5 s after landing. Four short flights in a row, one per profile: land, disarm, switch the profile, check the number, take off. One charge window: every flight on a fresh battery from one batch, charged the same way, landing at the same voltage per cell. Shift the order of the profiles in the next series (1-2-3-4 → 2-3-4-1), so that wind and motor heating do not always fall on the same profile. After every flight, make an entry in `session_notes.md`: the order, the wind, the impressions, the motor temperature.
+It is the same for all profiles:
+- 20 s of hover
+- 10 sharp snaps in roll
+- 10 in pitch
+- three descents at zero throttle
+Fly in an open area, with nobody within 30 m, at least 15 m up for sharp inputs, punch-outs and drops. Land and drop the profile if you hear oscillation, a motor stutters, or a motor is too hot to hold a finger on for 5 s after landing. Four short flights in a row, one per profile:
+1. land
+2. disarm
+3. switch the profile
+4. check the number
+5. take off
+One charge window: every flight on a fresh battery from one batch, charged the same way, landing at the same voltage per cell. Shift the order of the profiles in the next series (1-2-3-4 → 2-3-4-1), so that wind and motor heating do not always fall on the same profile. After every flight, make an entry in `session_notes.md`:
+- the order
+- the wind
+- the impressions
+- the motor temperature
 
 ### Step 4. The metrics
 Analyze the log in Python (`orangebox` for reading, `scipy` for the spectra). Cut off the first and last 3 s, compute the noise on segments with 25–60% throttle, and do not use logs with more than 1% of frames lost. Compare the medians. Check yourself against the table “Metric guidelines for a 5" 6S” in the theory (bounce-back < 8% is good, > 15% is a problem; overshoot 3–10% is good, > 20% is a problem). A profile wins if the target metric improved, the others did not get worse, and the motors are no hotter. A difference within the noise (like WASH's 0.97 in the worked case) does not count as a win.

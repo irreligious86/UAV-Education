@@ -118,7 +118,13 @@ How to check: carry the aircraft in a circle at 50–100 m and the tracker keeps
 > - **Safety:** change antennas only with the VTX or transmitter off — a VTX without an antenna can burn out; range test — props off, battery connected and the vehicle can be armed from the radio
 
 ### Step 1. Inventory
-For each antenna on the aircraft and on the ground: band, type, polarization (and the hand of circular), gain, connector (SMA/RP-SMA, U.FL/MMCX). Check that the polarizations match in each link.
+For each antenna on the aircraft and on the ground:
+- band
+- type
+- polarization (and the hand of circular)
+- gain
+- connector (SMA/RP-SMA, U.FL/MMCX)
+Check that the polarizations match in each link.
 
 ### Step 2. Orientation
 Draw the patterns (the dipole donut, the patch sector) projected onto the aircraft in typical attitudes: hover, a 45° bank, 1 km out at a height of 100 m (elevation angle ~6°). Make sure that in every attitude both ends "see" each other outside a null.
