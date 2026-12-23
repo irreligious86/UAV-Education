@@ -175,7 +175,11 @@ While safety is on, the outputs that are not in `BRD_SAFETY_MASK` are silent (on
 An analog servo needs 50 Hz; a digital one tolerates 200–333 Hz, so check its datasheet. The rate is set per group, so fast and slow servos go on different timers. Do not power servos from the flight controller's 5 V; you need a separate BEC with margin for the stall current: the calculation is in `el-power-design`, and the pulse anatomy and a bench check are in `bf-servos-pwm`. On some boards `BRD_PWM_VOLT_SEL` selects a 3.3 or 5 V signal amplitude.
 
 ### GPIO and relays
-To make a pad a digital pin, set `SERVOn_FUNCTION = -1` or a bit in `SERVO_GPIO_MASK` and reboot the flight controller. The `BRD_PWM_COUNT` parameter, which used to split the outputs into PWM and GPIO, has been gone since Copter 4.2.0, although forums still recommend it. The pin number is set by `GPIO(g)` in the `hwdef`: on most boards main processor output 1 is 50, and the rest follow in order; MAIN on the IOMCU is 101–108; separate pins such as `PINIO1` on MatekH743 have their own numbers (81, 82) and do not need function −1. The numbering depends on the board, so check the `hwdef`. A pin's signal is a 3.3 V logic level and a few milliamps; the load is switched by a transistor or a ready-made relay module (`el-power-design`).
+To make a pad a digital pin, set `SERVOn_FUNCTION = -1` or a bit in `SERVO_GPIO_MASK` and reboot the flight controller. The `BRD_PWM_COUNT` parameter, which used to split the outputs into PWM and GPIO, has been gone since Copter 4.2.0, although forums still recommend it. The pin number is set by `GPIO(g)` in the `hwdef`:
+- on most boards main processor output 1 is 50, and the rest follow in order
+- MAIN on the IOMCU is 101–108
+- separate pins such as `PINIO1` on MatekH743 have their own numbers (81, 82) and do not need function −1
+The numbering depends on the board, so check the `hwdef`. A pin's signal is a 3.3 V logic level and a few milliamps; the load is switched by a transistor or a ready-made relay module (`el-power-design`).
 
 | Parameter | Default | Values |
 |---|---|---|
@@ -236,9 +240,17 @@ PA8 TIM1_CH1 TIM1 PWM(13) GPIO(62) # for WS2812 LED
 All five timers of this build have a DMA channel, and the board has no IOMCU and no safety switch.
 
 ### Step 1. An output plan and three conflicts
-The task: a quadcopter, four motors with DShot600, two analog 50 Hz servos (a gripper, function 28, and a gimbal tilt, function 7), a NeoPixel strip (120), and one relay.
+The task:
+- a quadcopter
+- four motors with DShot600
+- two analog 50 Hz servos (a gripper, function 28, and a gimbal tilt, function 7)
+- a NeoPixel strip (120)
+- one relay
 
-(a) Write out the groups: which outputs are on which timer. (b) The motors are on outputs 1–4. Which outputs can no longer be given to servos? (c) Make a working plan. (d) Find the conflicts in the plan below, and for each name the message with which the firmware refuses to arm.
+- (a) Write out the groups: which outputs are on which timer.
+- (b) The motors are on outputs 1–4. Which outputs can no longer be given to servos?
+- (c) Make a working plan.
+- (d) Find the conflicts in the plan below, and for each name the message with which the firmware refuses to arm.
 
 ```
 # training example, assembled by hand (a wrong plan)
@@ -255,7 +267,11 @@ RELAY1_FUNCTION,1
 RELAY1_PIN,58
 ```
 
-Result. (a) TIM8 has outputs 1, 2; TIM5 has 3, 4, 5, 6; TIM4 has 7, 8, 9, 10; TIM15 has 11, 12; TIM1 has 13. (b) Outputs 5 and 6: they are on TIM5 together with motors 3 and 4, and the whole group runs DShot. (c) Motors 1–4; the gripper on 7 and the gimbal on 8 (TIM4, 50 Hz); the relay on output 9: `SERVO9_FUNCTION = -1`, `RELAY1_PIN = 58`; the strip on 13 (TIM1, alone in its group). Servos on 11 and 12 are a correct option too. (d) There are three conflicts:
+Result.
+- (a) TIM8 has outputs 1, 2; TIM5 has 3, 4, 5, 6; TIM4 has 7, 8, 9, 10; TIM15 has 11, 12; TIM1 has 13.
+- (b) Outputs 5 and 6: they are on TIM5 together with motors 3 and 4, and the whole group runs DShot.
+- (c) Motors 1–4; the gripper on 7 and the gimbal on 8 (TIM4, 50 Hz); the relay on output 9: `SERVO9_FUNCTION = -1`, `RELAY1_PIN = 58`; the strip on 13 (TIM1, alone in its group). Servos on 11 and 12 are a correct option too.
+- (d) There are three conflicts:
 
 | Line | Why it does not work | Message |
 |---|---|---|
@@ -264,9 +280,24 @@ Result. (a) TIM8 has outputs 1, 2; TIM5 has 3, 4, 5, 6; TIM4 has 7, 8, 9, 10; TI
 | `RELAY1_PIN,58` with `SERVO9_FUNCTION,0` | pin 58 is output 9, and it has not been switched to GPIO | `PreArm: RELAY1_PIN=58, set SERVO9_FUNCTION=-1` |
 
 ### Step 2. Bitmasks
-Build: (a) `SERVO_BLH_BDMASK` for motors on outputs 1–4; (b) the same for a hexacopter with motors on outputs 1, 2, 3, 4, 7, 8; (c) `SERVO_BLH_MASK` for two cruise motors on outputs 9 and 10; (d) `BRD_SAFETY_MASK` so that outputs 7, 8, and 13 work with safety on. Decode: (e) `SERVO_BLH_RVMASK = 10`; (f) `SERVO_GPIO_MASK = 304`; (g) `BRD_SAFETY_MASK = 16383`.
+Build:
+- (a) `SERVO_BLH_BDMASK` for motors on outputs 1–4
+- (b) the same for a hexacopter with motors on outputs 1, 2, 3, 4, 7, 8
+- (c) `SERVO_BLH_MASK` for two cruise motors on outputs 9 and 10
+- (d) `BRD_SAFETY_MASK` so that outputs 7, 8, and 13 work with safety on.
+Decode:
+- (e) `SERVO_BLH_RVMASK = 10`
+- (f) `SERVO_GPIO_MASK = 304`
+- (g) `BRD_SAFETY_MASK = 16383`.
 
-Result: (a) 1 + 2 + 4 + 8 = 15; (b) 15 + 64 + 128 = 207; (c) 256 + 512 = 768; (d) 64 + 128 + 4096 = 4288; (e) 10 = 8 + 2, outputs 2 and 4; (f) 304 = 256 + 32 + 16, outputs 5, 6, and 9; (g) 16383 = 2^14 − 1, outputs 1 through 14. That is the number Copter substitutes by itself until a frame is selected; with motors on outputs 1–4 its default is 16383 − 15 = 16368, that is, outputs 5–14.
+Result:
+- (a) 1 + 2 + 4 + 8 = 15
+- (b) 15 + 64 + 128 = 207
+- (c) 256 + 512 = 768
+- (d) 64 + 128 + 4096 = 4288
+- (e) 10 = 8 + 2, outputs 2 and 4
+- (f) 304 = 256 + 32 + 16, outputs 5, 6, and 9
+- (g) 16383 = 2^14 − 1, outputs 1 through 14. That is the number Copter substitutes by itself until a frame is selected; with motors on outputs 1–4 its default is 16383 − 15 = 16368, that is, outputs 5–14.
 
 ### Step 3. A servo pulse in the firmware's arithmetic
 A surface servo (the "angle" type, full travel 4500): `SERVOn_MIN = 1000`, `SERVOn_MAX = 1900`, `SERVOn_TRIM = 1520`. Find the pulse for s = +1500, s = −1500, s = +1500 with `REVERSED = 1`, and s = +6000.
@@ -301,7 +332,11 @@ BRD_SAFETY_DEFLT,0
 INS_HNTCH_MODE,3
 ```
 
-Result: there are exactly three errors. (1) `SERVO_DSHOT_ESC = 0`: DShot commands are not sent, so `SERVO_BLH_RVMASK = 10` does not reverse motors 2 and 4; it must be 1. (2) `SERVO_BLH_BDMASK = 3`: RPM comes only from motors 1 and 2; it must be 15. (3) `SERVO7_MIN = 1600` is greater than `SERVO7_TRIM = 1500`: arming is refused with `PreArm: SERVO7_MIN is greater than SERVO7_TRIM`. The rest is correct: `RC_SPEED` is not used with DShot, `SERVO_DSHOT_RATE = 2` with a 400 Hz loop gives 800 Hz, the relay on pin 58 with output 9 in GPIO mode and switch function 28 is set up properly, and `BRD_SAFETY_DEFLT = 0` is what a board without a switch needs (`BRD_SAFETY_MASK` has no effect without a switch).
+Result: there are exactly three errors.
+1. `SERVO_DSHOT_ESC = 0`: DShot commands are not sent, so `SERVO_BLH_RVMASK = 10` does not reverse motors 2 and 4; it must be 1.
+2. `SERVO_BLH_BDMASK = 3`: RPM comes only from motors 1 and 2; it must be 15.
+3. `SERVO7_MIN = 1600` is greater than `SERVO7_TRIM = 1500`: arming is refused with `PreArm: SERVO7_MIN is greater than SERVO7_TRIM`
+The rest is correct: `RC_SPEED` is not used with DShot, `SERVO_DSHOT_RATE = 2` with a 400 Hz loop gives 800 Hz, the relay on pin 58 with output 9 in GPIO mode and switch function 28 is set up properly, and `BRD_SAFETY_DEFLT = 0` is what a board without a switch needs (`BRD_SAFETY_MASK` has no effect without a switch).
 
 In addition: the ESC reports E = 1470 (147 000 eRPM). The RPM with 14 poles: 1470 · 200 / 14 = **21000 RPM**, that is, 350 Hz. If `SERVO_BLH_POLES` were 12, the firmware would calculate 24500 RPM (408 Hz) and put the filter 58 Hz above the real noise.
 
@@ -323,7 +358,11 @@ Self-check: the lab is done when:
 - step 3: 1646, 1347, 1347, 1900, 1380, and 1669 µs match exactly, with no tolerance;
 - step 4: exactly three errors are found (ESC type 0, mask 3 instead of 15, `MIN` greater than `TRIM`); the RPM of 21000 and 350 Hz match exactly, and for 12 poles 24500 RPM and 408 Hz (tolerance ±1 Hz).
 
-**Reference for the self-check.** The correct result is the numbers and lines from the four items above. Typical mistakes: (1) in step 3 you got 1647 and 1381: the fraction was rounded, while the firmware truncates it; or you got 1670 for the reversed flap, calculated as `MIN + MAX − 1380`, when you have to substitute s = 67 again. (2) In step 1 the servos were left on outputs 5 and 6 because "the motors are only on 1–4": the mode is set per timer, and TIM5 is shared by outputs 3–6; or the strip was put on the free output 9 or 10 next to the servos, where it disables them too. (3) In step 2 the mask for outputs 9 and 10 came out as 1536: the weight 2^n was used instead of 2^(n − 1). (4) In step 4 `RC_SPEED = 490` or `BRD_SAFETY_DEFLT = 0` was named as an error: the first has no effect with DShot, and the second is mandatory for a board without a switch; or the RPM came out as 10500: E was multiplied by 100 and divided by the number of poles, not by the number of pole pairs.
+**Reference for the self-check.** The correct result is the numbers and lines from the four items above. Typical mistakes:
+1. in step 3 you got 1647 and 1381: the fraction was rounded, while the firmware truncates it; or you got 1670 for the reversed flap, calculated as `MIN + MAX − 1380`, when you have to substitute s = 67 again.
+2. In step 1 the servos were left on outputs 5 and 6 because "the motors are only on 1–4": the mode is set per timer, and TIM5 is shared by outputs 3–6; or the strip was put on the free output 9 or 10 next to the servos, where it disables them too.
+3. In step 2 the mask for outputs 9 and 10 came out as 1536: the weight 2^n was used instead of 2^(n − 1).
+4. In step 4 `RC_SPEED = 490` or `BRD_SAFETY_DEFLT = 0` was named as an error: the first has no effect with DShot, and the second is mandatory for a board without a switch; or the RPM came out as 10500: E was multiplied by 100 and divided by the number of poles, not by the number of pole pairs.
 
 ## diagnostics
 - **Symptom:** arming is refused: `PreArm: SERVOn_FUNCTION=… on disabled channel`.
