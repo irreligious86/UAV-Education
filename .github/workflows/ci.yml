@@ -96,7 +96,9 @@ jobs:
             git clone -q --depth 1 --filter=blob:none --sparse -b "$tag" https://github.com/betaflight/betaflight.git "$RUNNER_TEMP/bf-$tag"
             git -C "$RUNNER_TEMP/bf-$tag" sparse-checkout set --no-cone src/main
           done
-          BF_SRC_45="$RUNNER_TEMP/bf-4.5.5/src/main" BF_SRC_2025="$RUNNER_TEMP/bf-2025.12.5/src/main" \
+          git clone -q --depth 1 --filter=blob:none --sparse -b 4.5-config https://github.com/betaflight/config.git "$RUNNER_TEMP/bf-config"
+          git -C "$RUNNER_TEMP/bf-config" sparse-checkout set --no-cone configs/SPEEDYBEEF405V4
+          BF_SRC_45="$RUNNER_TEMP/bf-4.5.5/src/main" BF_SRC_2025="$RUNNER_TEMP/bf-2025.12.5/src/main" BF_CONFIG="$RUNNER_TEMP/bf-config" \
             python -m pytest -q -p no:cacheprovider examples/bf-*/tests
 
       - name: ROS 2 labs logic (frames, offboard state machine) and compose file
