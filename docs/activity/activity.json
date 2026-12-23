@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-23T07:31:00+00:00",
- "head": "cb9d4fbf",
+ "generated_at": "2026-12-23T08:09:28+00:00",
+ "head": "a2399595",
  "totals": {
   "day": "2026-12-23",
   "date": "2026-12-23T23:59:59Z",
@@ -6214,7 +6214,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "px4",
+   "section": "inav",
    "modules": [
     "inav-gps",
     "inav-intro",
@@ -6966,7 +6966,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "link",
+   "section": "companion",
    "modules": [
     "link-telemetry-radios",
     "mav-multi-vehicle"
@@ -7310,7 +7310,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "companion",
    "modules": [
     "bf-blackbox",
     "bf-pid",
@@ -7400,7 +7400,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -7426,7 +7426,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "tools",
    "modules": [
     "ap-logs",
     "data-python",
@@ -7452,7 +7452,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "tools",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -7504,7 +7504,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "estimation",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -7584,7 +7584,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "electronics",
    "modules": [
     "ap-companion",
     "ap-ekf",
@@ -8529,7 +8529,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "estimation",
+   "section": "foundation",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -9854,7 +9854,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "px4",
    "modules": [
     "ap-intro",
     "bf-intro",
@@ -11973,7 +11973,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "electronics",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -11998,7 +11998,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 3,
-   "section": "ros2",
+   "section": "estimation",
    "modules": [
     "est-gnss",
     "per-visual-nav",
@@ -23959,7 +23959,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-sitl",
     "diag-troubleshooting"
@@ -25496,7 +25496,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "tools",
    "modules": [
     "bf-tuning-method",
     "ctl-allocation",
@@ -25546,7 +25546,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ros2",
+   "section": "estimation",
    "modules": [
     "bf-cli-automation",
     "est-kalman",
@@ -25719,7 +25719,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "tools",
    "modules": [
     "ap-ahrs-choice",
     "per-vision-pipeline",
@@ -25819,7 +25819,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "tools",
    "modules": [
     "ap-missions",
     "px4-logs",
@@ -25938,7 +25938,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ros2",
+   "section": "design",
    "modules": [
     "des-thrust-stand",
     "px4-companion-jetson",
@@ -26141,10 +26141,54 @@
    "kind": "fix"
   },
   {
-   "sha": "8d4db644",
-   "date": "2026-12-23T07:10:57+00:00",
+   "sha": "d39bef60",
+   "date": "2026-12-23T09:18:34+02:00",
    "day": "2026-12-23",
-   "subject": "Explain the practice blocks of inav-mc-tuning, inav-geozones-landing and payload-gimbal (EN/RU/UK)",
+   "subject": "Merge pull request #141 from irreligious86/claude/project-thread-kjjnv4",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "infra"
+  },
+  {
+   "sha": "aa281564",
+   "date": "2026-12-23T09:28:46+02:00",
+   "day": "2026-12-23",
+   "subject": "Merge pull request #142 from irreligious86/claude/project-thread-npe86j",
+   "modules_touched": 1,
+   "content_lines_added": 41,
+   "content_lines_removed": 36,
+   "i18n_files": 2,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "betaflight",
+   "modules": [
+    "bf-led-buzzer"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "deepen"
+  },
+  {
+   "sha": "7a0436c3",
+   "date": "2026-12-23T09:41:26+02:00",
+   "day": "2026-12-23",
+   "subject": "Merge pull request #143 from irreligious86/claude/project-thread-61leod",
    "modules_touched": 3,
    "content_lines_added": 16,
    "content_lines_removed": 3,
@@ -26166,69 +26210,25 @@
    "kind": "fix"
   },
   {
-   "sha": "a2164858",
-   "date": "2026-12-23T07:19:14+00:00",
+   "sha": "a2399595",
+   "date": "2026-12-23T09:51:35+02:00",
    "day": "2026-12-23",
-   "subject": "Merge remote-tracking branch 'origin/main' into claude/project-thread-61leod",
+   "subject": "Merge pull request #144 from irreligious86/claude/project-thread-kjjnv4",
    "modules_touched": 0,
    "content_lines_added": 0,
    "content_lines_removed": 0,
-   "i18n_files": 0,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "",
-   "modules": [],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "infra"
-  },
-  {
-   "sha": "8c5e637e",
-   "date": "2026-12-23T07:20:38+00:00",
-   "day": "2026-12-23",
-   "subject": "Republish after merging main",
-   "modules_touched": 0,
-   "content_lines_added": 0,
-   "content_lines_removed": 0,
-   "i18n_files": 0,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "",
-   "modules": [],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "infra"
-  },
-  {
-   "sha": "cb9d4fbf",
-   "date": "2026-12-23T07:29:34+00:00",
-   "day": "2026-12-23",
-   "subject": "Merge remote-tracking branch 'origin/main' into claude/project-thread-61leod",
-   "modules_touched": 1,
-   "content_lines_added": 41,
-   "content_lines_removed": 36,
    "i18n_files": 2,
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
-   "modules": [
-    "bf-led-buzzer"
-   ],
+   "section": "",
+   "modules": [],
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_added": 0,
    "modules_added_ids": [],
-   "kind": "deepen"
+   "kind": "i18n"
   }
  ]
 }
