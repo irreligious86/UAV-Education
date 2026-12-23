@@ -119,6 +119,8 @@ print(f"DA {da:.0f} m, ρ/ρ0 {r:.2f}, thrust {r:.0%}, hover power {1 / r ** 0.5
 # DA 3025 m, ρ/ρ0 0.74, thrust 74%, hover power 116%
 ```
 
+**How to run it.** Save the block as `density_alt.py` and run `python3 density_alt.py`; it needs only Python 3. As written it computes the reference case, 2000 m and +30 °C, and prints the line in its last comment. For your own site, change the two numbers in `density_alt(2000, 30)`: the field elevation in metres and the outside air temperature in °C. `thrust` is the share of its sea-level thrust that the same propeller gives at the same rpm, and `hover power` is how much power the hover takes compared with sea level.
+
 ### Step 4. Decoding a report
 Take the current METAR and TAF of the nearest aerodrome, decode them item by item, convert the wind to m/s, assess the risk of fog and icing from the temperature/dew point spread.
 

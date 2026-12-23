@@ -20,7 +20,7 @@ related:
 next:
   - per-landing
 source: i18n/en/content/companion/per-geometry.md
-source_hash: e9f140bb249c
+source_hash: 896c0f861662
 ---
 
 ## summary
@@ -124,6 +124,8 @@ roll, pitch, yaw, alt = math.radians(5), math.radians(-3), math.radians(30), 60.
 u, v = cg.ground_to_pixel(25.0, -8.0, K, roll, pitch, yaw, alt, R_bc=R, k1=-0.12, k2=0.02)
 print(u, v, cg.pixel_to_ground(u, v, K, roll, pitch, yaw, alt, R_bc=R, k1=-0.12, k2=0.02))
 ```
+**Как запустить.** Сохрани блок как `geo_check.py` в `examples/perception/` репозитория курса, рядом с `camgeo.py`, который он импортирует, и запусти там `python3 geo_check.py`. Нужен numpy (`python3 -m pip install numpy`). Если pip отвечает `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), сначала сделай виртуальное окружение, как в `tools-overview`: `python3 -m venv .venv`, затем `source .venv/bin/activate`, и поставь снова. Он печатает одну строку: пиксель `u v`, в котором камера видит точку земли в 25 м к северу и 8 м к западу от точки под камерой, около `463.2 374.5`, а затем этот пиксель, превращённый обратно в точку на земле, — она должна снова быть `[25. -8.]`: цепочка замыкается. Для бюджета ошибок ниже оставь эти `u, v` и снова вызови `cg.pixel_to_ground`, поменяв один вход, например `roll + math.radians(1)`, `alt * 1.05` или `k1=0, k2=0` для забытой дисторсии; на сколько новая точка ушла от (25, −8) — это и есть строка таблицы.
+
 Затем внеси ошибки по одной: крен +1°, высота +5 %, забыли дисторсию, сдвиг времени на 50 мс при угловой скорости 60°/с. Для каждой посчитай смещение точки на земле — это и есть твой бюджет ошибок. Сведи в таблицу.
 
 ### Шаг 3. Реальная проверка
