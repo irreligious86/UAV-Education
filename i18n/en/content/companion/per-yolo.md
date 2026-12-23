@@ -185,10 +185,14 @@ python3 examples/yolo-intro/yolo_lab.py > /tmp/yolo_out.txt
 diff /tmp/yolo_out.txt examples/yolo-intro/yolo_lab_output.txt && echo identical
 ```
 
+**Where the files come from.** `examples/yolo-intro` is a folder of the course repository: get it with `git clone https://github.com/irreligious86/UAV-Education.git`, then `cd UAV-Education` and run the two commands from there (on Linux, macOS or WSL). The script uses only the Python standard library. The first command saves its output to a file; `diff` compares that file with the saved reference and prints nothing when they are the same, and then `echo` prints `identical`. Any line `diff` does print is a difference to look into.
+
 Then work through it with the module open. Section 1: convert the box (860, 440, 1060, 640) on a 1920×1080 frame by hand and get `0 0.500000 0.500000 0.104167 0.185185`; read the four problems the lab lists for the broken file and say what produced each one, then the one line Ultralytics prints for it and why it stops there. Section 2: recompute precision and recall at `conf >= 0.5` from the counts (5/(5+1) = 0.833, 5/7 = 0.714), and explain why mAP50 (0.916) is so far above mAP50-95 (0.398). Section 3: recompute the 9.2 px for a person at 60 m from the formula in the theory. Section 4: explain the 96 % in one sentence.
 
 ### Step 2. A pretrained model on your own frames
 In a virtual environment on the PC: `pip install ultralytics`, then `yolo predict model=yolo26n.pt source=<a folder of 20 frames from your camera>`. The results land in `runs/detect/predict`. Look at what the COCO model already finds (people, cars) and what it does not know at all (your object). Note the altitude at which people stop being detected. This is the baseline that fine-tuning has to beat.
+
+**What these commands are.** `yolo` is the command-line tool installed with the `ultralytics` package; make the virtual environment once with `python3 -m venv ~/yolo-venv`, then `source ~/yolo-venv/bin/activate` before each session. On the first run `yolo` downloads `yolo26n.pt` (the pretrained weights) by itself. `source=` is the path to your folder of frames, and in `runs/detect/predict` you get the same frames with the found boxes drawn on them.
 
 ### Step 3. A dataset and fine-tuning
 Pick 300+ frames from at least 4 flights (different altitude, light and background), plus up to 10 % frames with no object. Label every instance with tight boxes and export in YOLO format. Put whole flights into validation (for example 1 of 4, or 2 of 6), write the YAML, then train:
@@ -198,10 +202,14 @@ yolo detect train data=my-drone.yaml model=yolo26n.pt epochs=100 imgsz=640
 
 If your objects are small at your working altitude (step 2 showed it), train a second model with `imgsz=1280` or with `tile=640` and compare. Keep `results.csv`, the plots and `best.pt` of every run.
 
+**How the files fit together.** `my-drone.yaml` is the dataset file from the dataset section above (`path`, `train`, `val`, `names`); create it next to the `my-drone` folder and run `yolo` from there. Ultralytics finds the labels by replacing `images` with `labels` in the path, so `my-drone/labels/train` and `my-drone/labels/val` hold one `.txt` per image with the same name. Train on the machine with the GPU, in the same virtual environment. Every new run gets a new folder (`train`, then `train2`, `train3`), so take the path to `best.pt` from your own run.
+
 ### Step 4. Validation on held-out flights
 ```bash
 yolo detect val model=runs/detect/train/weights/best.pt data=my-drone.yaml
 ```
+
+**How to read it.** `val` prints a table with a row `all` and one row per class: the number of images and instances, then P (precision), R (recall), mAP50 and mAP50-95.
 
 Record P, R, mAP50 and mAP50-95 per class. Then run `yolo predict` on a held-out video with three confidence thresholds (for example 0.25, 0.4, 0.6), count the hits, misses and false alarms on 100 frames by eye, and choose the threshold by the cost of an error, as in `per-cv`.
 
