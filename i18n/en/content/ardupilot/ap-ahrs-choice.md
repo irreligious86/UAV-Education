@@ -287,6 +287,8 @@ elif exp == 'lane':
 sitl.terminate()
 ```
 
+**How to run it.** Save the block as `ahrs_lab.py` in the root of your ArduPilot checkout (`~/ardupilot`) and run it from there: it starts `build/sitl/bin/arducopter` and reads `Tools/autotest/default_params/copter.parm` by these relative paths. It needs only pymavlink (`python3 -m pip install pymavlink`). If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again. The script starts SITL by itself, without MAVProxy: `python3 ahrs_lab.py gpsloss` for step 3, `flow` for step 4 (with the `flow.parm` of step 4 saved in the same folder) and `lane` for step 5; a second argument changes the instance (default 5, TCP 5810) if another SITL is already running. A run takes about two minutes of real time and stops SITL at the end. The boot lines below appear only if you change `quiet=True` to `quiet=False` in the `pump(45, …)` line. Steps 2 and 6 have no mode of their own: replace the lines between `pump(45, quiet=True)` and `sitl.terminate()` with the commands of the step, for step 2 for example `setp('AHRS_EKF_TYPE', 0); mode('STABILIZE'); m.arducopter_arm(); pump(10)`. The dataflash logs, with the `XKF4` records of step 5, go to `logs/` in the same folder, and `mavlogdump.py --types XKF4 logs/<newest>.BIN` prints them (`logs/LASTLOG.TXT` holds the number of the newest).
+
 Boot (the first 45 s, printed without `quiet` in my run):
 
 ```
@@ -441,6 +443,8 @@ while (r := log.recv_match(type=['SIM', 'POS', 'XKF2', 'XKF4', 'MSG'])) is not N
         print(f'{t:7.1f} POS err vs truth {math.hypot(dn, de):.1f} m wind_est N={wind[0]:.1f} E={wind[1]:.1f}'
               f' SS=0x{xkf4.SS:x}')
 ```
+
+**How to run it.** Save this block as `poserr.py`. Its first argument is the folder you started the plane SITL in (the script reads the newest `.BIN` in its `logs/`), then the start and end of the window in seconds since boot and the print step, for example `python3 poserr.py ~/plane-run 100 180 5` around the 110–170 s GPS gap. The lesson has no ready script for the plane flight itself: from an empty folder start `~/ardupilot/build/sitl/bin/arduplane -S -w --model plane --defaults ~/ardupilot/Tools/autotest/models/plane.parm`, set `SIM_WIND_SPD`, `SIM_WIND_DIR` and `ARSPD_USE` as above, and fly TAKEOFF and LOITER from MAVProxy or with pymavlink lines as in `ap-sitl`.
 
 The output (GPS off at 110.0 s, on at 170.0 s) is a selection from the two runs side by side, with some lines and the fields `N=` and `SS` omitted:
 
