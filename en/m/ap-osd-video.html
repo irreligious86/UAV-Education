@@ -207,7 +207,7 @@ OSD1_TXT_RES,2
 OSD2_ENABLE,0
 OSD2_TXT_RES,1</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Result: there are exactly three errors.</p>
-<ol><li><code>SERIAL2_PROTOCOL = 33</code> with <code>OSD_TYPE = 5</code>: the DisplayPort backend looks for a port with protocol 42, does not find one, and does not start (Messages shows <code>MSP DisplayPort uart not available</code>); it must be 42.</li><li><code>OSD1_TXT_RES = 2</code>: HDZero understands only 0 and 1; it must be 1.</li><li><code>OSD_ARM_SCR = 2</code> with <code>OSD2_ENABLE = 0</code>: a disabled screen is not shown on arming; you need <code>OSD2_ENABLE = 1</code></li></ol>
+<ol><li><code>SERIAL2_PROTOCOL = 33</code> with <code>OSD_TYPE = 5</code>: the DisplayPort backend looks for a port with protocol 42, does not find one, and does not start (Messages shows <code>MSP DisplayPort uart not available</code>); it must be 42.</li><li><code>OSD1_TXT_RES = 2</code>: HDZero understands only 0 and 1; it must be 1.</li><li><code>OSD_ARM_SCR = 2</code> with <code>OSD2_ENABLE = 0</code>: a disabled screen is not shown on arming; you need <code>OSD2_ENABLE = 1</code>.</li></ol>
 <p>The other lines are correct: <code>OSD_CHAN = 0</code> is allowed, and the arming screen works without a switch.</p>
 <h4 id="shag-5-moshchnost-vtx" class="md-subheading">Step 5. VTX power</h4>
 <p>An analog VTX on SmartAudio.</p>

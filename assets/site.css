@@ -290,8 +290,16 @@
 .uav-quiz__nav { padding-top: var(--gc-space-2); }
 
 /* ---------- generated glossary + fails ---------- */
-.glossary-entry h3 { margin: 0 0 var(--gc-space-2); font-size: 16px; }
-.glossary-entry p { margin: 0 0 var(--gc-space-2); font-size: 14px; line-height: 21px; color: var(--gc-ink-muted); }
+/* every card the same size (Alex 23 Dec): the title takes two lines, the definition eight, the module link two and
+   sits at the bottom; what does not fit ends in "…", and the whole text is in the lesson the link leads to */
+.ref-grid.glossary { grid-auto-rows: 1fr; }
+.glossary-entry { display: flex; flex-direction: column; }
+.glossary-entry h3, .glossary-entry p, .glossary-entry .gc-tag > span { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.glossary-entry h3 { margin: 0 0 var(--gc-space-2); font-size: 16px; line-height: 22px; min-height: 44px; -webkit-line-clamp: 2; line-clamp: 2; }
+.glossary-entry p { margin: 0 0 var(--gc-space-3); font-size: 14px; line-height: 21px; color: var(--gc-ink-muted); -webkit-line-clamp: 8; line-clamp: 8; }
+/* the clamp sits on an inner span: on the tag itself the cut third line would peek out through its padding */
+.glossary-entry .gc-tag { margin-top: auto; flex: none; align-self: flex-start; }
+.glossary-entry .gc-tag > span { -webkit-line-clamp: 2; line-clamp: 2; }
 .glossary-filter { display: grid; gap: var(--gc-space-1); max-width: 32rem; }
 .glossary-filter[hidden], .glossary-entry[hidden] { display: none; }
 .glossary-entry .gc-tag { text-decoration: none; white-space: normal; max-width: 100%; height: auto; line-height: 1.3; padding-top: 4px; padding-bottom: 4px; }
@@ -566,6 +574,10 @@ body[data-section] .gc-breadcrumb a:hover { color: var(--sec); }
 body[data-section] .module-body h2::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: var(--gc-space-2); background: var(--sec); border-radius: var(--gc-radius-sm); }
 body[data-section] .module-body h3 { color: var(--sec); }
 body[data-section] .module-body blockquote { border-left-color: var(--sec); }
+/* lists in lesson prose: markers take the section hue, step numbers are mono, a list sits close to the sentence that leads into it */
+body[data-section] .module-body :is(ul, ol) > li::marker { color: var(--sec); }
+.module-body ol > li::marker { font-family: var(--gc-font-mono); font-weight: 600; }
+.module-body p + :is(ul, ol) { margin-top: var(--gc-space-2); }
 
 /* lists and cards: a section-coloured mark so mixed tracks read at a glance */
 .track-module[data-section] .track-module__num { color: var(--sec); }

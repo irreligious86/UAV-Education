@@ -28,7 +28,7 @@ related:
 next:
   - ap-tuning
 source: i18n/en/content/ardupilot/ap-outputs.md
-source_hash: 3e3751e367bc
+source_hash: 076dc11f8ddd
 ---
 
 ## summary
@@ -337,7 +337,7 @@ INS_HNTCH_MODE,3
 Результат — помилок рівно три.
 1. `SERVO_DSHOT_ESC = 0`: команди DShot не надсилаються, `SERVO_BLH_RVMASK = 10` не розверне мотори 2 і 4; потрібно 1.
 2. `SERVO_BLH_BDMASK = 3`: оберти прийдуть лише від моторів 1 і 2; потрібно 15.
-3. `SERVO7_MIN = 1600` більше за `SERVO7_TRIM = 1500`: арм заборонено повідомленням `PreArm: SERVO7_MIN is greater than SERVO7_TRIM`
+3. `SERVO7_MIN = 1600` більше за `SERVO7_TRIM = 1500`: арм заборонено повідомленням `PreArm: SERVO7_MIN is greater than SERVO7_TRIM`.
 Решта правильна: `RC_SPEED` за DShot не використовується, `SERVO_DSHOT_RATE = 2` за циклу 400 Гц дає 800 Гц, реле на ніжці 58 з виходом 9 у режимі GPIO і тумблером 28 налаштовано правильно, `BRD_SAFETY_DEFLT = 0` для плати без кнопки — те, що потрібно (`BRD_SAFETY_MASK` без кнопки ні на що не впливає).
 
 Додатково: ESC повідомляє E = 1470 (147 000 eRPM). Оберти за 14 полюсів: 1470 · 200 / 14 = **21000 об/хв**, тобто 350 Гц. Якби в `SERVO_BLH_POLES` стояло 12, прошивка нарахувала б 24500 об/хв (408 Гц) і поставила б фільтр на 58 Гц вище за справжній шум.

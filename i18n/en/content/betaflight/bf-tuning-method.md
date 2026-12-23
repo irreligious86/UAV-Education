@@ -536,7 +536,12 @@ Analysis. **One pair**: propwash −13.2 %, which looks like the truth, but next
 | 1 | 10:05 | A | profile 0 “A” | 3, 3.78 | 2–3 | 41 | 3 | LOG00001 | — |
 | 2 | 10:12 | B | profile 1 “B” | 4, 3.77 | 3 | 44 | 4 | LOG00002 | a gust on the 2nd descent |
 
-**Abort the flight and land if:** oscillations or “ringing” appeared that A did not have; the OSD shows the wrong profile or the wrong value; after landing you cannot keep a finger on the motors for 5 s (`bf-pid`), in which case B is rejected without statistics; if you hit something or changed a prop, start the session over with A. After the session: the `adjrange` slots are removed, the accepted value is entered with `set`, and the “after” `diff all` and the script's verdict are in the log.
+**Abort the flight and land if:**
+- oscillations or “ringing” appeared that A did not have
+- the OSD shows the wrong profile or the wrong value
+- after landing you cannot keep a finger on the motors for 5 s (`bf-pid`), in which case B is rejected without statistics
+- if you hit something or changed a prop, start the session over with A
+After the session: the `adjrange` slots are removed, the accepted value is entered with `set`, and the “after” `diff all` and the script's verdict are in the log.
 
 Self-check: the lab is complete when:
 - **Calculation (the main path):** the minimum p for n = 3, 4, 5 is 0.100, 0.0286, 0.0079 (±0.0001); the plan for CV 8 %, Δ 15 % is 5 flights.
