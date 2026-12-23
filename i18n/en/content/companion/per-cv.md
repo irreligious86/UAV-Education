@@ -97,6 +97,8 @@ while n < 300:
     n += 1
 print(f"{n / (time.perf_counter() - t0):.1f} FPS")
 ```
+**How to run it.** Save the block as `aruco_fps.py` in any folder and install OpenCV once: `python3 -m pip install opencv-python` (4.7 or newer, which has `ArucoDetector`). If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again. `VideoCapture(0)` opens the computer's first camera (a USB webcam or the board's camera; try `1` if `0` is the laptop's own). Print a marker from the DICT_4X4_50 dictionary, for example id 0 made with `python3 -c "import cv2; cv2.imwrite('m0.png', cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50), 0, 400))"`, and hold it in front of the camera. The script reads 300 frames, prints a line for every frame in which it sees a marker (its id and the centre of its four corners in pixels) and ends with the FPS of capture plus detection. If no line comes before the FPS, no marker was found in any frame.
+
 An HSV detector for a colored object: thresholds picked from the histogram, area/shape filtering; measure FPS and false positives when the light changes.
 
 ### Step 2. Data and fine-tuning
