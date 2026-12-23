@@ -115,7 +115,7 @@ def cli(port, cmds, timeout=3.0):
 ports = glob.glob("/dev/ttyACM*")                              # Linux; Windows: COM*
 for p in ports:
     name = cli(p, ["get craft_name"])
-    if re.search(r"^craft_name = viking\r?$", name, re.M):   # anchored: not viking-hex
+    if re.search(r"^craft_name = viking\r?$", name, re.M):   # anchored: not vikings
         text = cli(p, ["version", "diff all"])
         open("viking/betaflight/diff-all.txt", "w").write(text)
         break
