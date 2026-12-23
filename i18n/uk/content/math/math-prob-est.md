@@ -19,7 +19,7 @@ related:
 next:
   - est-kalman
 source: i18n/en/content/math/math-prob-est.md
-source_hash: 90438a596eef
+source_hash: 5b50ae065978
 ---
 
 ## summary
@@ -103,6 +103,8 @@ def allan_dev(x, fs, taus):
         out.append(np.sqrt(np.mean(d**2) / (2 * tau**2)))
     return np.array(out)
 ```
+**Як цим користуватися.** Блок — лише функція. Збережи його як `allan.py`, постав `python3 -m pip install numpy matplotlib` і викликай зі свого скрипта поруч. Якщо pip відповідає `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), спочатку зроби віртуальне оточення, як у `tools-overview`: `python3 -m venv .venv`, потім `source .venv/bin/activate`, і постав знову. Перш ніж брати свій запис, перевір функцію на шумі з відомою відповіддю: при `fs = 1000` і `x = np.random.default_rng(1).standard_normal(fs * 600) * 0.01` виклик `allan_dev(x, fs, [1.0])` дає близько 0.00033, поруч зі значенням для білого шуму 0.01/√1000 = 0.00032. Щоб прочитати лог ArduPilot, вивантаж повідомлення IMU командою `mavlogdump.py --types IMU --format csv log.bin > imu.csv` (pymavlink); потім `d = np.genfromtxt("imu.csv", delimiter=",", names=True)`, `d = d[d["I"] == 0]`, `x = d["GyrX"]`, `fs = 1e6 / np.median(np.diff(d["TimeUS"]))`: `I` — номер IMU, гіроскоп у рад/с, а частота береться з міток часу. Графік log-log — це `taus = np.logspace(-2, np.log10(300), 40)`, `plt.loglog(taus, allan_dev(x, fs, taus))`, `plt.show()`, з `import matplotlib.pyplot as plt` на початку.
+
 Побудуй у log-log за τ від 0.01 до 300 с. Знайди ARW (значення на нахилі −½ при τ = 1 с) і bias instability (мінімум). Порівняй з паспортом чипа (ICM-42688: ~0.0028 °/с/√Гц). Переведи в рад/с/√Гц (0.0028 °/с/√Гц = 4.9·10⁻⁵ рад/с/√Гц), а потім у СКЗ швидкості в рад/с у смузі датчика (× √смуги, наприклад × √200 ≈ 7·10⁻⁴ рад/с) — це одиниці `EK3_GYRO_P_NSE` (рад/с): типове значення 0.015 приблизно у 20 разів більше — запас на вібрації й помилки моделі.
 
 ### Крок 3. Злиття вручну
