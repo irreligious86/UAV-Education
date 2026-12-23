@@ -22,7 +22,7 @@ related:
   - bf-blackbox
   - data-python
 source: i18n/en/content/px4/px4-logs.md
-source_hash: f784b1537cfc
+source_hash: 25f83e083891
 ---
 
 ## summary
@@ -226,6 +226,8 @@ python ulog_report.py clean.ulg; echo rc=$?   # rc=0
 ulog_info demo.ulg                            # Dropouts: count: 1, max: 420 ms
 ulog_messages demo.ulg                        # 0:01:04.000 WARNING: GPS jamming detected
 ```
+**Что это за команды.** `examples/px4-log-report` — папка репозитория курса, поэтому запускай блок из корня репозитория. `make_ulog.py` пишет поддельный лог полёта с подложенными дефектами (симулятор не нужен), а `ulog_report.py` — проверялка курса, которая печатает по строке на каждую находку. `ulog_info` и `ulog_messages` в папке нет: это утилиты командной строки, которые ставятся вместе с pyulog. Если pip отвечает `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), сначала сделай виртуальное окружение, как в `tools-overview`: `python3 -m venv .venv`, затем `source .venv/bin/activate`, и поставь снова. Внутри виртуального окружения команда `python` есть; вне его, на Ubuntu, набирай `python3`. `echo rc=$?` печатает код выхода предыдущей команды: 1 значит, что отчёт нашёл хотя бы один FAIL, 0 — чистый полёт. PlotJuggler — отдельная настольная программа (на Ubuntu `sudo snap install plotjuggler`); открой `demo.ulg` кнопкой Load Data.
+
 Сверь вывод с разобранным примером выше. Время в `ulog_messages` на 20 с больше, чем в отчёте: лог начинается через 20 с после загрузки, а отчёт считает от начала лога. Поменяй один порог (`--set rate_rms_dps=12`) и посмотри, какая строка сменила статус. Открой `demo.ulg` в PlotJuggler и найди глазами то, что нашёл скрипт: клиппинг в `vehicle_imu_status`, насыщение `actuator_motors.control[2]`.
 
 ### Шаг 2. Отказ GPS в SITL
