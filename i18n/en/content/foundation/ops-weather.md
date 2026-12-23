@@ -78,7 +78,13 @@ METAR XXXX 081230Z 27012G22KT 9999 BKN015 04/01 Q1013
 The wind at flight altitude comes from the winds-aloft forecast (weather services with a breakdown by levels, or the wind at 925 hPa ≈ 750 m) and, above all, from an anemometer at the site.
 
 ### The “go / no-go” sheet
-Numbers in advance, not on site: the gust limit for the aircraft, the minimum battery temperature at takeoff, the minimum temperature/dew point spread (start at no less than 3 °C: at 0–2 °C fog and icing are likely, 3 °C is already “damp”, as the signs above show; course guideline), visibility (visual line of sight per your country's rules), and no precipitation. The decision is made before leaving and confirmed at the site with an anemometer.
+Numbers in advance, not on site:
+- the gust limit for the aircraft
+- the minimum battery temperature at takeoff
+- the minimum temperature/dew point spread (start at no less than 3 °C: at 0–2 °C fog and icing are likely, 3 °C is already “damp”, as the signs above show; course guideline)
+- visibility (visual line of sight per your country's rules)
+- no precipitation
+The decision is made before leaving and confirmed at the site with an anemometer.
 
 ### Place in the system
 
@@ -125,7 +131,13 @@ print(f"DA {da:.0f} m, ρ/ρ0 {r:.2f}, thrust {r:.0%}, hover power {1 / r ** 0.5
 Take the current METAR and TAF of the nearest aerodrome, decode them item by item, convert the wind to m/s, assess the risk of fog and icing from the temperature/dew point spread.
 
 ### Step 5. Your own “go / no-go” sheet
-Fill it in for your aircraft: gust limit, battery temperature, dew point, visibility, precipitation. Attach it to the field trip checklist (the “Field operations” module).
+Fill it in for your aircraft:
+- gust limit
+- battery temperature
+- dew point
+- visibility
+- precipitation
+Attach it to the field trip checklist (the “Field operations” module).
 
 Self-check: the lab is done when the wind-by-height table is calculated, and the formula was first checked on the example from the theory (7 m/s at 10 m → ≈ 9.7 m/s at 100 m with α = 1/7; gusts from the report or ×1.3–1.5 over the mean); your aircraft's gust limit is derived as 50–60 % of its maximum horizontal speed and confirmed by a log (hover throttle in wind below ~70 %); the density altitude and thrust loss are calculated for two cases, and the script on the reference 2000 m and +30 °C prints `DA 3025 m, ρ/ρ0 0.74, thrust 74%, hover power 116%`; the report is decoded by the same items as the METAR example (wind and gusts in m/s, visibility, clouds, temperature and dew point, pressure), and a conclusion about fog and icing is written down from the temperature/dew point spread; every line of the “go / no-go” sheet has a number in it.
 

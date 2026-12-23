@@ -68,7 +68,11 @@ Distinguish three types of cause: **hardware failure** (a part broke), **configu
 
 **What the data shows.** Nothing, and that is the main lesson: without a log, an investigation ends with the words “not established”.
 
-**Fixes.** 15 recommendations to the regulator and the operator. For you: the failsafe must put the aircraft into a safe state (descend/land/RTH), not “hold”; the emergency circuit needs feedback and self-diagnostics; single points of failure are counted; on-board recording is always on.
+**Fixes.** 15 recommendations to the regulator and the operator. For you:
+- the failsafe must put the aircraft into a safe state (descend/land/RTH), not “hold”
+- the emergency circuit needs feedback and self-diagnostics
+- single points of failure are counted
+- on-board recording is always on
 
 **Line for your checklist:** “The failsafe is tested by switching off the radio on the ground without props before the first flight of every new configuration; the black box is enabled”.
 
