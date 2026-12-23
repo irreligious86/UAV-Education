@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-23T18:11:15+00:00",
- "head": "8ded00b5",
+ "generated_at": "2026-12-23T18:17:07+00:00",
+ "head": "0a3ec62d",
  "totals": {
   "day": "2026-12-23",
   "date": "2026-12-23T23:59:59Z",
@@ -2912,7 +2912,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "ardupilot",
    "modules": [
     "ap-ekf",
     "ap-intro",
@@ -9258,7 +9258,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "inav",
+   "section": "foundation",
    "modules": [
     "diag-logs",
     "inav-blackbox"
@@ -9934,7 +9934,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "ardupilot",
    "modules": [
     "ap-sitl",
     "diag-troubleshooting"
@@ -10207,7 +10207,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "companion",
+   "section": "electronics",
    "modules": [
     "el-kicad",
     "eng-docs"
@@ -11014,7 +11014,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "estimation",
    "modules": [
     "est-alt-sources",
     "nav-indoor",
@@ -11446,7 +11446,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "estimation",
    "modules": [
     "bf-gps-setup",
     "comp-mavlink",
@@ -11471,7 +11471,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "design",
    "modules": [
     "bf-tuning-method",
     "ctl-allocation",
@@ -11546,7 +11546,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "design",
    "modules": [
     "bf-gps-setup",
     "comp-mavlink",
@@ -11596,7 +11596,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "px4",
    "modules": [
     "mav-component",
     "px4-ros2"
@@ -11620,7 +11620,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "estimation",
    "modules": [
     "comp-esp32",
     "nav-rtk"
@@ -11694,7 +11694,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "ardupilot",
    "modules": [
     "ap-ahrs-choice",
     "per-vision-pipeline",
@@ -11794,7 +11794,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "px4",
    "modules": [
     "ap-missions",
     "px4-logs",
@@ -11844,7 +11844,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "foundation",
    "modules": [
     "inav-missions",
     "mav-services",
@@ -11913,7 +11913,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ros2",
+   "section": "px4",
    "modules": [
     "des-thrust-stand",
     "px4-companion-jetson",
@@ -12885,10 +12885,10 @@
    "kind": "fix"
   },
   {
-   "sha": "8ded00b5",
-   "date": "2026-12-23T18:09:03+00:00",
+   "sha": "0a3ec62d",
+   "date": "2026-12-23T20:11:38+02:00",
    "day": "2026-12-23",
-   "subject": "Soft theme: padding and spacing fixes; quick jump explains itself",
+   "subject": "Merge pull request #172 from irreligious86/claude/soft-theme-paddings",
    "modules_touched": 0,
    "content_lines_added": 0,
    "content_lines_removed": 0,

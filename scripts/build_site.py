@@ -1638,8 +1638,8 @@ def render_glossary(model: dict) -> str:
     cards = []
     for t in terms:
         mod = model["modules"].get(t.get("module"))
-        link = f'<a class="gc-tag" href="{base}m/{esc(mod["id"])}.html">{esc(mod["title"])}</a>' if mod else ""
-        cards.append(f'<div class="gc-card glossary-entry"><h3>{format_inline(t["term"])}</h3><p>{format_inline(t["def"])}</p>{link}</div>')
+        link = f'<a class="gc-tag" href="{base}m/{esc(mod["id"])}.html" title="{esc(mod["title"])}"><span>{esc(mod["title"])}</span></a>' if mod else ""
+        cards.append(f'<div class="gc-card glossary-entry"><h3 title="{esc(t["term"].replace("`", ""))}">{format_inline(t["term"])}</h3><p>{format_inline(t["def"])}</p>{link}</div>')
     body = f"""    <p class="gc-breadcrumb"><a href="../ref/index.html">{_("Справочник")}</a><span>{_("Глоссарий")}</span></p>
     <h1 class="gc-display">{_("Глоссарий")}</h1>
     <p class="gc-muted">{_("{n} терминов. Каждый ведёт к модулю, где объясняется подробно.", n=len(terms))}</p>
