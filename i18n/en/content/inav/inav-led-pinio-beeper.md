@@ -107,13 +107,13 @@ Two peculiarities of 9.1.0, both visible only in the code (`io/ledstrip.c`):
 | 7 | special colors (mode 6 in 8.0.1) | 0 disarmed (GREEN), 1 armed (BLUE), 2 animation (not used), 3 background (BLACK), 4 blink background (BLACK), 5 GPS without satellites (RED), 6 GPS without a fix (ORANGE), 7 GPS with a fix (GREEN), 8 strobe (WHITE) |
 
 The mode priority for `F`:
-- HEADFREE
-- LOITER
-- MAG
-- BARO
-- HORIZON
-- ANGLE
-- otherwise ORIENTATION
+1. HEADFREE
+2. LOITER
+3. MAG
+4. BARO
+5. HORIZON
+6. ANGLE
+7. otherwise ORIENTATION
 
 **A migration trap.** In 8.0.1 the special colors were mode 6, in 9.1.0 mode 6 is LOITER and the special colors are 7. The line `mode_color 6 1 2` from an 8.x dump changes the “east” color of the LOITER mode in 9.1.0, and `mode_color 6 6 3` and higher give a parse error. When moving a config (`inav-cli-backup`) replace 6 with 7 in these lines. `docs/LedStrip.md` of the 9.1.0 tag still gives the old numbers.
 

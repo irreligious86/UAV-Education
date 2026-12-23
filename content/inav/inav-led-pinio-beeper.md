@@ -27,7 +27,7 @@ related:
 next:
   - inav-ipf
 source: i18n/en/content/inav/inav-led-pinio-beeper.md
-source_hash: 28a2c17f06ab
+source_hash: 1fd7bca7e2aa
 ---
 
 ## summary
@@ -109,13 +109,13 @@ WS2812 — три провода: 5 В, GND, DIN. Драйвер (`drivers/light
 | 7 | особые цвета (в 8.0.1 — режим 6) | 0 дизарм (GREEN), 1 арм (BLUE), 2 анимация (не используется), 3 фон (BLACK), 4 фон мигания (BLACK), 5 GPS без спутников (RED), 6 GPS без фикса (ORANGE), 7 GPS с фиксом (GREEN), 8 строб (WHITE) |
 
 Приоритет режимов для `F`:
-- HEADFREE
-- LOITER
-- MAG
-- BARO
-- HORIZON
-- ANGLE
-- иначе ORIENTATION
+1. HEADFREE
+2. LOITER
+3. MAG
+4. BARO
+5. HORIZON
+6. ANGLE
+7. иначе ORIENTATION
 
 **Ловушка миграции.** В 8.0.1 особые цвета были режимом 6, в 9.1.0 режим 6 — LOITER, особые — 7. Строка `mode_color 6 1 2` из дампа 8.x в 9.1.0 поменяет цвет «восток» режима LOITER, а `mode_color 6 6 3` и выше даст ошибку разбора. При переносе конфига (`inav-cli-backup`) замени в этих строках 6 на 7. `docs/LedStrip.md` тега 9.1.0 всё ещё приводит старые номера.
 

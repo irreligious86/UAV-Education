@@ -145,19 +145,19 @@ After fixing the file, run `defaults` and paste again from the start: that way n
 
 ### `status`, `tasks`
 `status` prints:
-- the version line
-- uptime
-- the time
-- the voltage with the cell count and the battery state
-- the core clock and the detected sensors
-- `Sensor status` for eight sensors
-- the SD state
-- the stack and the configuration size (`config size` / `max available config`)
-- I2C errors
-- ADC channels
-- `System load`, `cycle time`, `PID rate`, `RX rate`
-- then `Arming disabled flags:` with the names
-- the lines `OSD:` (type and grid), `VTX:`, a `GPS:` block for u-blox and, on a timer error, `PWM output init error`
+1. the version line
+2. uptime
+3. the time
+4. the voltage with the cell count and the battery state
+5. the core clock and the detected sensors
+6. `Sensor status` for eight sensors
+7. the SD state
+8. the stack and the configuration size (`config size` / `max available config`)
+9. I2C errors
+10. ADC channels
+11. `System load`, `cycle time`, `PID rate`, `RX rate`
+12. then `Arming disabled flags:` with the names
+13. the lines `OSD:` (type and grid), `VTX:`, a `GPS:` block for u-blox and, on a timer error, `PWM output init error`
 The names are listed in bit order. A standard build does not print the hexadecimal mask (only a build with `CLI_MINIMAL_VERBOSITY`); the whole mask comes over MSP in `MSP2_INAV_STATUS` as the 32-bit `armingFlags`.
 
 There are 24 flags, bits 6–30 without bit 17 (the name table has `PLACEHOLDER` in its place). The set is the same in 8.0.1.

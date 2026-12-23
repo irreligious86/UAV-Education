@@ -311,7 +311,8 @@ adjrange 5 3 6 900 2100 53 6
 Answer.
 - (a) Lines 0 and 2: function 6 twice in slot 0. With the selector low P does not change at all; with the selector high there is a step on every receiver cycle, and P goes from 40 to 255 in 215 cycles of 20 ms = 4.3 s of holding (on a 150 Hz link the same 215 cycles would take 1.4 s: the pace is set by the receiver frame rate).
 - (b) Line 3: the two-position AUX5 is both the range and the adjustment channel; it is always beyond a threshold. In the 1000 position D of both axes goes from 23 to 0 in 22 · 0.5 = 11 s, in the 2000 position to 255 in 231 · 0.5 = 115.5 s.
-- (c) Line 4: function 22 switches nothing, it only beeps; besides, it sits on the same AUX4 as slot 0. Line 5 is fine.
+- (c) Line 4: function 22 switches nothing, it only beeps; besides, it sits on the same AUX4 as slot 0.
+Line 5 is fine.
 
 ### Moving to real hardware
 The propellers stay off until item 4.

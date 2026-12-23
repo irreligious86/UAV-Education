@@ -23,7 +23,7 @@ related:
 next:
   - inav-mixer-vtol
 source: i18n/en/content/inav/inav-cli-backup.md
-source_hash: 9fbf0ab72842
+source_hash: 8a65d15ee03c
 ---
 
 ## summary
@@ -147,19 +147,19 @@ CLI відкривається символом `#` на порту MSP (вкл�
 
 ### `status`, `tasks`
 `status` друкує:
-- рядок версії
-- uptime
-- час
-- напругу з кількістю банок і станом батареї
-- частоту ядра і знайдені датчики
-- `Sensor status` за вісьмома датчиками
-- стан SD
-- стек і розмір конфігурації (`config size` / `max available config`)
-- помилки I2C
-- канали АЦП
-- `System load`, `cycle time`, `PID rate`, `RX rate`
-- потім `Arming disabled flags:` з іменами
-- рядки `OSD:` (тип і сітка), `VTX:`, блок `GPS:` для u-blox і, у разі помилки таймерів, `PWM output init error`
+1. рядок версії
+2. uptime
+3. час
+4. напругу з кількістю банок і станом батареї
+5. частоту ядра і знайдені датчики
+6. `Sensor status` за вісьмома датчиками
+7. стан SD
+8. стек і розмір конфігурації (`config size` / `max available config`)
+9. помилки I2C
+10. канали АЦП
+11. `System load`, `cycle time`, `PID rate`, `RX rate`
+12. потім `Arming disabled flags:` з іменами
+13. рядки `OSD:` (тип і сітка), `VTX:`, блок `GPS:` для u-blox і, у разі помилки таймерів, `PWM output init error`
 Імена йдуть у порядку бітів. Шістнадцяткову маску стандартна збірка не друкує (лише збірка з `CLI_MINIMAL_VERBOSITY`); маска повністю приходить через MSP у `MSP2_INAV_STATUS` як 32-бітне `armingFlags`.
 
 Прапорців 24, біти 6–30 без біта 17 (у таблиці імен на його місці `PLACEHOLDER`). У 8.0.1 набір той самий.

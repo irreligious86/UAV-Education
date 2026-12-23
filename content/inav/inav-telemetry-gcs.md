@@ -30,7 +30,7 @@ related:
 next:
   - inav-missions
 source: i18n/en/content/inav/inav-telemetry-gcs.md
-source_hash: e502f8bb7e34
+source_hash: d927038cd6b2
 ---
 
 ## summary
@@ -358,7 +358,8 @@ set mavlink_version = 2
 Ответ.
 1. `feature -TELEMETRY`: задача телеметрии не запускается, молчат все три протокола.
 2. `telemetry_halfduplex = OFF` при одном проводе на TX: порт открыт раздельно, опросы приёмника полётник не слышит, SmartPort молчит.
-3. У порта MAVLink скорость телеметрии 0 — это `AUTO`, 57600, а компаньон ждёт 115200. Строка LTM исправна.
+3. У порта MAVLink скорость телеметрии 0 — это `AUTO`, 57600, а компаньон ждёт 115200.
+Строка LTM исправна.
 
 ### Переход на реальное железо
 Пропеллеры сняты на всех пунктах.

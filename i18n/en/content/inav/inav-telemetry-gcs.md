@@ -356,7 +356,8 @@ set mavlink_version = 2
 Answer.
 1. `feature -TELEMETRY`: the telemetry task is not started, and all three protocols are silent.
 2. `telemetry_halfduplex = OFF` with a single wire on TX: the port is opened as separate lines, the flight controller does not hear the receiver polls, and SmartPort is silent.
-3. The MAVLink port has a telemetry baud rate of 0, which is `AUTO`, 57600, while the companion expects 115200. The LTM line is fine.
+3. The MAVLink port has a telemetry baud rate of 0, which is `AUTO`, 57600, while the companion expects 115200.
+The LTM line is fine.
 
 ### Moving to real hardware
 The propellers stay off for all items.
