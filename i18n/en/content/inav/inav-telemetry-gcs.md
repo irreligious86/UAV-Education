@@ -275,6 +275,8 @@ serial 4 33554433 115200 115200 0 115200
 serial 5 1 9600 115200 0 115200
 ```
 
+**What this block is.** The output of the CLI command `serial` on this aircraft, not commands to type: you decode it on paper. On your own board you get the same list by typing `serial` in the CLI tab of INAV Configurator. Each line reads `serial <id> <mask> <msp> <gps> <telemetry> <peripheral>` from the theory: `id` 20 is USB VCP, 0 is UART1, 1 is UART2 and so on. Split each mask into powers of two and name each function from the mask table in the theory (for example, 64 is RX_SERIAL). The corrected lines you write are what you would type into the CLI before `save`.
+
 Write down for each line: the port, the functions, at what baud rate and when each one works. Find the rule violations and write the corrected lines, keeping Bluetooth on UART6, LTM on UART3 and MAVLink on UART4.
 
 Answer. VCP is MSP. UART1 (64) is the receiver; with CRSF the baud rate is 420000, and the field is not used. UART2 (2) is GPS, 115200. UART3 (17 = 16 + 1) is MSP at 57600 while disarmed and LTM at 9600 while armed: the pair is allowed. UART4 (288 = 256 + 32) is MAVLink and SmartPort: two telemetry protocols on one port, not allowed. UART5 (33554433 = 33554432 + 1) is DisplayPort and MSP: not allowed. UART6 (1) is MSP at 9600, Bluetooth. There are four ports with MSP: VCP, UART3, UART5, UART6, which is more than three. The result: three violations, and after `save` and a reboot the whole table is reset to the default. The fix: `serial 3 256 115200 115200 57600 115200` and `serial 4 33554432 115200 115200 0 115200`; three MSP ports remain.
@@ -326,6 +328,8 @@ set telemetry_halfduplex = OFF
 set ltm_update_rate = NORMAL
 set mavlink_version = 2
 ```
+
+**What this block is.** A config fragment as `diff all` would show it, for reading, not for pasting: you find the three errors on paper. On a real aircraft you would see the same lines in a `diff all` taken in the CLI tab. Read it from the top: the `feature` line, then each `serial` line decoded as in step 1, then the `set` lines, and check each one against the settings you wrote for (b), (c) and (d).
 
 Answer. (1) `feature -TELEMETRY`: the telemetry task is not started, and all three protocols are silent. (2) `telemetry_halfduplex = OFF` with a single wire on TX: the port is opened as separate lines, the flight controller does not hear the receiver polls, and SmartPort is silent. (3) The MAVLink port has a telemetry baud rate of 0, which is `AUTO`, 57600, while the companion expects 115200. The LTM line is fine.
 

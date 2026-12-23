@@ -308,6 +308,8 @@ battery_profile 1
 save
 ```
 
+**What this block is.** A text file, not commands to type now: the backup that `diff all` would print for this aircraft. Lines starting with `#` are comments that INAV writes itself; the other 69 lines are the commands the CLI would run if you pasted the file back. Do the markup on screen or on a printout. For the converter below, also save the block as a plain text file `old.txt` in a folder of your own, for example `uav-labs` (the copy button on the block, then paste into any text editor and save).
+
 Check your markup against the converter. Its rules are the three renames from `8_to_9.json`, one deletion and three “review” settings from the migration table. I ran it on this file:
 
 ```python
@@ -345,6 +347,8 @@ print(f"command lines out: {len(cmds)}, renamed: {sum('RENAME' in l for l in log
       f"dropped: {sum('DROP' in l for l in log)}, review: {sum('REVIEW' in l for l in log)}", file=sys.stderr)
 ```
 
+**How to run the converter.** Save the block as `convert_8_to_9.py` in the same folder as `old.txt`, open a terminal in that folder and type `python3 convert_8_to_9.py old.txt > new.txt`. It needs only Python 3, no extra packages, no board and no INAV Configurator. It reads `old.txt` line by line, deletes or renames the `set` lines found in its lists, marks the settings to review, and writes the result into `new.txt` (that is what `>` does). Its report does not go into the file: the terminal shows it, one line per change with the line number in `old.txt`, and a total at the end.
+
 The stderr output (the numbers are lines of the file including comments):
 
 ```text
@@ -356,6 +360,8 @@ The stderr output (the numbers are lines of the file including comments):
 82: RENAME controlrate_profile -> use_control_profile
 command lines out: 68, renamed: 4, dropped: 1, review: 1
 ```
+
+**How to read the report.** Each line gives the line number in `old.txt`, the action and the setting: line 18 is deleted, line 19 is for you to review, and the four RENAME lines give the new names. The last line is the check: 68 command lines in `new.txt` (69 minus the deleted one), 4 renamed, 1 dropped, 1 to review. If your totals differ, the copy of `old.txt` is incomplete. `new.txt` is the file you would paste into the CLI of INAV 9.1; open it in a text editor and check that the `reboot_character` line is gone.
 
 The result: 63 lines as is, 4 to rename, 1 to delete, 1 to review. All the names of the resulting file were checked with the same script against `settings.yaml` 9.1.0. The converter knows nothing about the 7 → 8 migration and does not replace reading the CLI output: it edits only `set` lines.
 
@@ -386,6 +392,8 @@ Below are lines composed following the format of `cliStatus()` (not the output o
 Arming disabled flags: ANGLE NAV COMPASS ACC RX CLI
   WAITING FOR GPS FIX
 ```
+
+**What this block is.** These two lines are what the CLI command `status` prints when arming is blocked; here they were composed by hand, so you only read them. On your own board you would type `status` in the CLI tab of INAV Configurator and see the same kind of lines. The first line lists the blocking flags by name; the indented line explains the `NAV` flag. Look each name up in the flag table of the theory, write down its bit, add up 2 to the power of each bit for the decimal mask, and turn it into hexadecimal, for example in Python with `hex(n)`.
 
 ### Moving to real hardware
 The props stay off the whole time. On your board: `version`, then `diff all` → a file; count the profile blocks (there should be 3 + 2 + 3, on an F411, 3 + 1 + 3). Prove the backup in practice: `defaults`, paste the file, `save`, `diff all` again; the files must match line by line, except `stats_*`. When moving to 9.1, run the converter or the Configurator migration, paste, get an output without `### ERROR`, compare `diff all`, check the outputs on the Outputs tab and the flags in `status`. Before the first flight on a restored or migrated config: surface and motor directions (props off) and the bench failsafe test. The criterion on hardware: after leaving the CLI, `status` has no flags other than those expected on the bench (`NAV` without a fix indoors, `RX` with the radio off).
