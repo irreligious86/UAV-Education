@@ -25,7 +25,7 @@ related:
 next:
   - bf-blackbox
 source: i18n/en/content/betaflight/bf-adjustments.md
-source_hash: 972568288dfc
+source_hash: d96be9f9cc50
 ---
 
 ## summary
@@ -161,7 +161,7 @@ OSD-элемент `osd_adjustment_range_pos` (по умолчанию скры�
 ## practice
 > **Паспорт лабораторной**
 > - **Цель:** на модели прошивки разобрать шаговый, абсолютный и выборный режимы подстроек и VTX на тумблере, затем собрать свой конфиг `adjrange`/`vtx` и проверить его на столе и в висении
-> - **Оборудование и ПО:** Python и исходник Betaflight 4.5 или 2025.12 (`bf-adjustments.adj_lab.py`); для железа — свой аппарат, пульт с селектором, самовозвратным тумблером и крутилкой, очки, Blackbox
+> - **Оборудование и ПО:** Python и исходник Betaflight 4.5 или 2025.12 (`examples/bf-adjustments/adj_lab.py`); для железа — свой аппарат, пульт с селектором, самовозвратным тумблером и крутилкой, очки, Blackbox
 > - **Исходные данные:** исходник `rc_adjustments.c` (`enum adjustmentFunction_e`, `defaultAdjustmentConfigs[]`); готовые строки `adjrange` и `vtx` из шагов 2–7
 > - **Шаги:** 1–7 — расчёт на Python-модели (таблица функций, шаговый, абсолютный и выборный режимы, VTX, стики сохранения, свой конфиг); железо: 1–5 — стол без пропов, 6–9 — висение в поле
 > - **Ожидаемый результат:** вывод шагов 1–6 в заметках; расчёт позиций селектора и крутилки для своего конфига; `diff all` «до» и «после»; события подстройки в Blackbox, сверенные со временем тапов
@@ -169,25 +169,35 @@ OSD-элемент `osd_adjustment_range_pos` (по умолчанию скры�
 > - **Типичные ошибки:** номер функции взят из enum — меняется не тот параметр; тумблер не в центре — значение растёт каждые полсекунды; крутилка не в центре при включении слота — значение прыгает; не сохранено — настройки вернулись
 > - **Безопасность:** стол — пропы сняты, АКБ через ограничитель тока; 400 мВт без обдува не дольше 30 с; висение 1.5–2 м, ветер < 5 м/с, никого ближе 15 м (для 7″+ — 30 м), флипы — после 10 м; прерывание (осцилляции или звон, горячие моторы через 30 с, OSD не показывает подстройку, значение ушло больше чем на 2 шага) — селектор в «ничего», посадка, без сохранения
 
-Основной путь — Python-модель, которая повторяет логику прошивки. Betaflight SITL в этой среде собрать нельзя (политика прав сессии), поэтому скрипт читает исходник и воспроизводит `processStepwiseAdjustments()`, `processContinuosAdjustments()`, `vtxUpdateActivatedChannel()` и разбор стиков. Всё, что ниже в выводе, — реальный прогон на исходнике 4.5-maintenance. Логика этих функций в 2025.12 не изменилась (diff `rc_adjustments.c` между 4.5.3 и 2025.12.5 — только LED_DIMMER и подписи), но `d_roll`/`d_pitch` в 2025.12 — базовый D с умолчаниями 30/34, а не пик 40/46: тот же прогон шага 2 там шёл бы от 30/34.
+Основной путь — Python-модель, которая повторяет логику прошивки. Скрипт читает исходник и воспроизводит `processStepwiseAdjustments()`, `processContinuosAdjustments()`, `vtxUpdateActivatedChannel()` и разбор стиков. Всё, что ниже в выводе, — реальный прогон на исходнике 4.5.5 (ветка 4.5-maintenance даёт тот же вывод). Логика этих функций в 2025.12 не изменилась (diff `rc_adjustments.c` между 4.5.3 и 2025.12.5 — только LED_DIMMER и подписи), но `d_roll`/`d_pitch` в 2025.12 — базовый D с умолчаниями 30/34, а не пик 40/46: тот же прогон шага 2 там шёл бы от 30/34.
 
 ### Шаг 1. Таблица функций из исходника
-Скрипт `bf-adjustments.adj_lab.py` (рабочая папка курса, этап 6) регулярными выражениями разбирает `enum adjustmentFunction_e` и массив `defaultAdjustmentConfigs[]`:
+**Что это за файл и как его запустить.** `examples/bf-adjustments/adj_lab.py` из файлов курса (кнопка «Файлы лабы» этого урока или `git clone` курса) — модель шагов 1–6. Нужен только Python 3: ни пакетов, ни полётника. Скрипт читает исходник Betaflight, поэтому один раз скачай его (около 170 МБ) первой командой ниже. Вторую запускай из папки курса, той, где лежит `examples/`, и передай ей путь к папке `src/main` исходника. Для 2025.12 то же самое с `-b 2025.12.5` и своей папкой. Скрипт печатает шесть разделов, от `== 1.` до `== 6.`, по одному на шаг ниже, и ничего не сохраняет. Если строка расходится с модулем, сначала проверь, какую версию ты скачал. Если скрипт остановился с `expected firmware code not found`, в этой прошивке изменился кусок логики, который повторяет модель, и на этом дереве она уже не годится. В шаге 1 скрипт регулярными выражениями разбирает `enum adjustmentFunction_e` и массив `defaultAdjustmentConfigs[]`:
 
-```
-python3 -I bf-adjustments.adj_lab.py ~/src/betaflight-4.5/src/main
+```bash
+git clone --depth 1 -b 4.5.5 https://github.com/betaflight/betaflight.git ~/src/betaflight-4.5
+python3 -I examples/bf-adjustments/adj_lab.py ~/src/betaflight-4.5/src/main
 ```
 
 ```text
+== 1. function table
 enum adjustmentFunction_e: 35 names, ADJUSTMENT_FUNCTION_COUNT = 35
 defaultAdjustmentConfigs[]: 34 slots, 30 initialised; CLI accepts 0..34
- 24 | HORIZON_STRENGTH                  | SELECT |  255 | 24
- 25 | PID_AUDIO                         | SELECT | ARRAYLEN(pidAudioPositionToModeMap) | 29  <- CLI != enum
- 26 | PITCH_F                           | STEP   |    1 | 30  <- CLI != enum
- 29 | OSD_PROFILE                       | SELECT |    3 | 33  <- CLI != enum
- 30 | LED_PROFILE                       | SELECT |    3 | 34  <- CLI != enum
- 31 | NONE (zero-filled)                | STEP   |    0 |  0  <- CLI != enum
+   1..23: CLI number = enum value
+ CLI | slot function                     | mode   | data | enum value
+  24 | HORIZON_STRENGTH                  | SELECT |  255 | 24
+  25 | PID_AUDIO                         | SELECT | ARRAYLEN(pidAudioPositionToModeMap) | 29  <- CLI != enum
+  26 | PITCH_F                           | STEP   |    1 | 30  <- CLI != enum
+  27 | ROLL_F                            | STEP   |    1 | 31  <- CLI != enum
+  28 | YAW_F                             | STEP   |    1 | 32  <- CLI != enum
+  29 | OSD_PROFILE                       | SELECT |    3 | 33  <- CLI != enum
+  30 | LED_PROFILE                       | SELECT |    3 | 34  <- CLI != enum
+  31 | NONE (zero-filled)                | STEP   |    0 |  0  <- CLI != enum
+  32 | NONE (zero-filled)                | STEP   |    0 |  0  <- CLI != enum
+  33 | NONE (zero-filled)                | STEP   |    0 |  0  <- CLI != enum
+  34 | NONE (zero-filled)                | STEP   |    0 |  0  <- CLI != enum
 not reachable from adjrange: ['ROLL_RC_RATE', 'PITCH_RC_RATE', 'ROLL_RC_EXPO', 'PITCH_RC_EXPO']
+
 ```
 
 Вывод (4.5-maintenance): с 25-го номера CLI ≠ enum, номера 31–34 принимаются, но пусты. Тот же скрипт на ветке 2025.12 печатает `31 | LED_DIMMER | SELECT | 100 | 35`, пустыми остаются 32–35.
@@ -206,6 +216,8 @@ else:
 ```
 
 ```text
+== 2. step mode: adjrange 0 0 1 900 1300 8 3 0 0 (AUX2 low, momentary AUX4)
+start: d_pitch=46 d_roll=40 (PID_PITCH/ROLL_DEFAULT D)
 t=  200 ms  AUX4=2000  d_pitch=47 d_roll=41  beep 2 short  OSD 'PITCH/ROLL D:  41'
 t=  700 ms  AUX4=2000  d_pitch=48 d_roll=42  beep 2 short  OSD 'PITCH/ROLL D:  42'
 t= 1200 ms  AUX4=2000  d_pitch=49 d_roll=43  beep 2 short  OSD 'PITCH/ROLL D:  43'
@@ -214,7 +226,11 @@ t= 2190 ms  AUX4=2000  d_pitch=51 d_roll=45  beep 2 short  OSD 'PITCH/ROLL D:  4
 t= 2690 ms  AUX4=2000  d_pitch=52 d_roll=46  beep 2 short  OSD 'PITCH/ROLL D:  46'
 t= 3200 ms  AUX4=1000  d_pitch=51 d_roll=45  beep 1 short  OSD 'PITCH/ROLL D:  45'
 t= 3690 ms  AUX4=1000  d_pitch=50 d_roll=44  beep 1 short  OSD 'PITCH/ROLL D:  44'
-thresholds: up if rc > 1700 us, down if rc < 1300 us; 1690 us -> no change
+threshold check: AUX4=1700 us -> no change
+threshold check: AUX4=1701 us -> +1
+threshold check: AUX4=1300 us -> no change
+threshold check: AUX4=1299 us -> -1
+
 ```
 
 Два тапа по 200 мс дали +2 за 0.5 с; удержание 1.6 с дало +4 (шаг сразу, затем через 490 и каждые 500 мс). Обе оси идут вместе: с умолчаний 4.5 40/46 до 46/52 (в 2025.12 умолчания `d_roll`/`d_pitch` — 30/34). Пороги строгие: 1700 мкс ровно ещё не шаг, нужно > 1700.
@@ -225,6 +241,7 @@ thresholds: up if rc > 1700 us, down if rc < 1300 us; 1690 us -> no change
 Слот `adjrange 1 0 2 1700 2100 14 4 67 20`: AUX3 вверху включает крутилку AUX5 на `roll_srate` вокруг 67 (по умолчанию и в 4.5, и в 2025.12) ±20.
 
 ```text
+== 3. absolute mode: adjrange 1 0 2 1700 2100 14 4 67 20 (AUX3 high, pot on AUX5)
 pot 1000 us -> roll_srate 47  (Python // would give 47)
 pot 1251 us -> roll_srate 58  (Python // would give 57)
 pot 1500 us -> roll_srate 67  (Python // would give 67)
@@ -233,15 +250,18 @@ pot 2000 us -> roll_srate 87  (Python // would give 87)
 ROLL_P pot, adjrange 2 0 2 1700 2100 18 4 45 15: {1000: 30, 1500: 45, 2000: 60}
 frame 1: AUX3=1000 pot=1900 -> range inactive, value stays 67
 frame 2: AUX3=2000 pot=1900 -> applied roll_srate=83
+
 ```
 
 C делит с усечением к нулю: на 1251 мкс выходит 58, а не 57. Главное — кадр 2: крутилка стояла на 1900, слот включился, и `roll_srate` мгновенно прыгнул с 67 на 83 (с 670 на 830 °/с в Actual-рейтах). Правило: центрируй крутилку до включения слота.
 
 ### Шаг 4. Режим выбора
 ```text
+== 4. select mode
 RATE_PROFILE (3)                   width 400 us: {988: 0, 1299: 0, 1300: 1, 1500: 1, 1699: 1, 1700: 2, 2012: 2}
 RATE_PROFILE rate_6pos_switch=ON   width 200 us: {988: 0, 1299: 1, 1300: 2, 1500: 3, 1699: 3, 1700: 4, 2012: 5}
 OSD_PROFILE -> osd_profile         width 400 us: {988: 1, 1299: 1, 1300: 2, 1500: 2, 1699: 2, 1700: 3, 2012: 3}
+
 ```
 
 Трёхпозиционный тумблер (988/1500/2012 мкс у ELRS) попадает в позиции 0/1/2 с запасом ≥ 200 мкс от границ 1300 и 1700. CLI-профили рейтов нумеруются с 0, в Betaflight App — с 1.
@@ -250,25 +270,29 @@ OSD_PROFILE -> osd_profile         width 400 us: {988: 1, 1299: 1, 1300: 2, 1500
 Таблица из модуля про VTX (3 уровня: 25/100/400 мВт), `vtx_low_power_disarm = UNTIL_FIRST_ARM`, слоты мощности 0–2 на AUX4 и слот бэнда R1 на AUX5:
 
 ```text
-boot, AUX4 high, AUX5 low                cfg band=1 ch=1 power=3  -> sent 25 mW  locked=False
-arm                                      cfg band=1 ch=1 power=3  -> sent 400 mW  locked=True
-AUX4 mid in flight                       cfg band=1 ch=1 power=2  -> sent 100 mW  locked=True
-AUX5 high in flight (band R ch1 slot)    cfg band=1 ch=1 power=2  -> sent 100 mW  locked=True
-AUX4 low in flight                       cfg band=1 ch=1 power=1  -> sent 25 mW  locked=True
+== 5. VTX on a switch (25/100/400 mW, vtx_low_power_disarm = UNTIL_FIRST_ARM)
+vtx 0 3 0 0 1 900 1300 / vtx 1 3 0 0 2 1300 1700 / vtx 2 3 0 0 3 1700 2100 / vtx 3 4 5 1 0 1700 2100
+boot, AUX4 high, AUX5 low                cfg band=4 ch=1 power=3  -> sent 25 mW  locked=False
+arm                                      cfg band=4 ch=1 power=3  -> sent 400 mW  locked=True
+AUX4 mid in flight                       cfg band=4 ch=1 power=2  -> sent 100 mW  locked=True
+AUX5 high in flight (band R ch1 slot)    cfg band=4 ch=1 power=2  -> sent 100 mW  locked=True
+AUX4 low in flight                       cfg band=4 ch=1 power=1  -> sent 25 mW  locked=True
 slot 3 (AUX5) is skipped only while it is lastIndex; called every RX frame, two active slots alternate (band locked here)
 
 --- same table, band slot moved to index 0: vtx 0 4 5 1 0 1700 2100 ---
 boot, AUX5 high (disarmed)               cfg band=5 ch=1 power=1  -> sent 25 mW  locked=False
 arm                                      cfg band=5 ch=1 power=3  -> sent 400 mW  locked=True
 AUX5 high in flight                      cfg band=5 ch=1 power=3  -> sent 400 mW  locked=True
+
 ```
 
 Главная ловушка — бэнд на тумблере работает только до первого арма: в полёте слот 3 обрабатывается (кадр через кадр с активным слотом мощности), но защёлка `locked` не даёт сменить бэнд. Модель вызывает функцию один раз на строку; в прошивке она идёт на каждом RC-кадре, поэтому два одновременно активных слота чередуются, а не «первый выигрывает навсегда». Слоты мощности не должны перекрываться.
 
 ### Шаг 6. Стики сохранения
 ```text
+== 6. save sticks (min_check 1050, max_check 1900)
 T1000 Y1000 P1000 R2000 armed=False -> SAVE (saveConfigAndNotify: writeEEPROM, readEEPROM, 1 beep)
-T1000 Y1000 P1000 R2000 armed=True  -> ignored: armed
+T1000 Y1000 P1000 R2000 armed=True -> ignored: armed
 T1000 Y1000 P1060 R2000 armed=False -> PID profile 3
 ```
 
