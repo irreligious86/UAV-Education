@@ -102,7 +102,19 @@ Switching in flight (`NavEKF3::UpdateFilter`) happens only on an armed vehicle a
 The key point for your choice: cores protect against the failure of **one IMU**. All cores see the same GPS, compass and baro, so they do not cure a common sensor failure. In SITL with GPS switched off the firmware still switched cores 0.1 s before the failsafe (step 3), to no effect, because the second core was in the same situation.
 
 ### The source sets EK3_SRC1..3 and how to switch them
-A set is five parameters: `EK3_SRCn_POSXY`, `_VELXY`, `_POSZ`, `_VELZ`, `_YAW`. The values (`AP_NavEKF_Source.cpp`): POSXY is 0 None, 3 GPS, 4 Beacon, 6 ExternalNav; VELXY has the same plus 5 OpticalFlow and 7 WheelEncoder; POSZ is 0, 1 Baro, 2 RangeFinder, 3 GPS, 4 Beacon, 6 ExternalNav; VELZ is 0, 3, 4, 6; YAW is 0 None, 1 Compass, 2 GPS, 3 GPS with Compass Fallback, 6 ExternalNav, 8 GSF. Defaults: set 1 is 3/3/1/3/1, sets 2 and 3 are all 0 except POSZ = 1 (baro). Which sources to use for flow, beacons and mocap is tabulated in `nav-indoor`.
+A set is five parameters:
+- `EK3_SRCn_POSXY`
+- `_VELXY`
+- `_POSZ`
+- `_VELZ`
+- `_YAW`
+The values (`AP_NavEKF_Source.cpp`):
+- POSXY is 0 None, 3 GPS, 4 Beacon, 6 ExternalNav
+- VELXY has the same plus 5 OpticalFlow and 7 WheelEncoder
+- POSZ is 0, 1 Baro, 2 RangeFinder, 3 GPS, 4 Beacon, 6 ExternalNav
+- VELZ is 0, 3, 4, 6
+- YAW is 0 None, 1 Compass, 2 GPS, 3 GPS with Compass Fallback, 6 ExternalNav, 8 GSF
+Defaults: set 1 is 3/3/1/3/1, sets 2 and 3 are all 0 except POSZ = 1 (baro). Which sources to use for flow, beacons and mocap is tabulated in `nav-indoor`.
 
 The active set is changed in three ways, all usable in flight:
 
@@ -469,9 +481,20 @@ ARSPD_USE = 1                                         ARSPD_USE = 0
 3. **First flight with props.** Altitude 5–10 m, AltHold on a switch, nobody within 15 m (30 m for 7″ and larger). Switch to set 2 only over a level, textured surface within rangefinder range; keep a finger on AltHold. A compass-less copter: take off in AltHold, fly straight for 5–10 s at 3–5 m/s until `yaw aligned using GPS`, and only then use Loiter.
 4. **Plane.** Before flying without GPS check `ARSPD_USE = 1` and that `XKF4.SS` bit 17 (rejecting airspeed) does not come up in straight flight; the wind estimate `XKF2.VWN/VWE` over the first 2–3 turns should agree in direction with the weather forecast. Do not switch GPS off in the air on a real vehicle; use the log of a real loss if you have had one.
 
-Hardware acceptance criteria: `EKF3 IMU0 is using GPS` before every arming in position-controlled modes; `XKF4.SV/SP/SM` < 0.5 in a calm hover; not a single `lane switch` in 10 flights; on a compass-less copter the yaw aligns in less than 10 s of straight flight; on a plane the `XKF2` wind differs from the forecast by no more than 3 m/s.
+Hardware acceptance criteria:
+- `EKF3 IMU0 is using GPS` before every arming in position-controlled modes
+- `XKF4.SV/SP/SM` < 0.5 in a calm hover
+- not a single `lane switch` in 10 flights
+- on a compass-less copter the yaw aligns in less than 10 s of straight flight
+- on a plane the `XKF2` wind differs from the forecast by no more than 3 m/s
 
-Self-check: the lab is done when, for the SITL path: (1) in step 2 you got the line `AHRS: not using configured AHRS type` and arming failed; (2) in step 3 the change to LAND with `EKF Failsafe: changed to Land Mode` came 8.1 ± 0.5 s by the log (`PARM` → `ERR` 17/1; 8.3 s by the script output) after `SIM_GPS1_ENABLE = 0`, with variances no higher than 0.02 and flags 0x033f → 0x0025; (3) in step 4, after `Using EKF Source Set 2` and GPS off, the vehicle stays in LOITER for 35 s with flags 0x016f; (4) in step 5 the lane switch came 0.75 ± 0.3 s after `PARM SIM_ACC1_BIAS_Z` in the log, and 0.44 is converted to 2.2σ; (5) in step 6 `yaw aligned using GPS` came after 4–6 s of straight flight; (6) in step 7 the error after 60 s is 11.5 ± 2 m with the sensor and 96 ± 10 m without it, and the estimate Δw · t = 12 m agrees with the first number to within 3 m. For hardware, use the acceptance criteria above.
+Self-check: the lab is done when, for the SITL path:
+1. in step 2 you got the line `AHRS: not using configured AHRS type` and arming failed
+2. in step 3 the change to LAND with `EKF Failsafe: changed to Land Mode` came 8.1 ± 0.5 s by the log (`PARM` → `ERR` 17/1; 8.3 s by the script output) after `SIM_GPS1_ENABLE = 0`, with variances no higher than 0.02 and flags 0x033f → 0x0025
+3. in step 4, after `Using EKF Source Set 2` and GPS off, the vehicle stays in LOITER for 35 s with flags 0x016f
+4. in step 5 the lane switch came 0.75 ± 0.3 s after `PARM SIM_ACC1_BIAS_Z` in the log, and 0.44 is converted to 2.2σ
+5. in step 6 `yaw aligned using GPS` came after 4–6 s of straight flight
+6. in step 7 the error after 60 s is 11.5 ± 2 m with the sensor and 96 ± 10 m without it, and the estimate Δw · t = 12 m agrees with the first number to within 3 m. For hardware, use the acceptance criteria above.
 
 **Reference for the self-check.**
 

@@ -30,7 +30,12 @@ An X8 has four arms with two coaxial motors on each: a top one and a bottom one 
 In ArduPilot this is `FRAME_CLASS = 4` (OctaQuad) and `FRAME_TYPE = 1` (X). The motor order and directions must follow the OctaQuad X diagram in the documentation exactly.
 
 ### Example build
-The course's training platform: two Tarot Ironman 650 frames, 8 Tarot 4008 380KV motors, 8 Flycolor 45A ESCs, a 6S Li-Ion pack. Low KV and large props are a bet on efficiency and flight time, not on agility. Li-Ion was chosen because the hover current is moderate.
+The course's training platform:
+- two Tarot Ironman 650 frames
+- 8 Tarot 4008 380KV motors
+- 8 Flycolor 45A ESCs
+- a 6S Li-Ion pack
+Low KV and large props are a bet on efficiency and flight time, not on agility. Li-Ion was chosen because the hover current is moderate.
 
 ### Thrust and the throttle curve
 - `MOT_THST_HOVER` is the hover throttle; ArduPilot refines it in flight by itself. Altitude hold depends on it.
@@ -41,7 +46,12 @@ The course's training platform: two Tarot Ironman 650 frames, 8 Tarot 4008 380KV
 For starting values Mission Planner has the Initial Tune Parameter helper: it calculates the basic filters and limits from the prop size and the battery voltage.
 
 ### Vibration
-Large, slow props produce low-frequency vibration that is harder to filter. With vibration the EKF starts to drift: in logs you see it as rising `VIBE` and accelerometer clipping, in flight as altitude loss or IMU failure messages. Fix it in this order of priority: prop and motor balancing, frame stiffness, flight controller damping, and only then filters. The harmonic notch filter (`INS_HNTCH_*`) tracks RPM through throttle or ESC telemetry and is the counterpart of Betaflight's RPM filter.
+Large, slow props produce low-frequency vibration that is harder to filter. With vibration the EKF starts to drift: in logs you see it as rising `VIBE` and accelerometer clipping, in flight as altitude loss or IMU failure messages. Fix it in this order of priority:
+- prop and motor balancing
+- frame stiffness
+- flight controller damping
+- only then filters
+The harmonic notch filter (`INS_HNTCH_*`) tracks RPM through throttle or ESC telemetry and is the counterpart of Betaflight's RPM filter.
 
 ### Fault tolerance
 The main reason to pick an octo is to survive a motor failure. That has to be tested, not assumed: in SITL with the motor failure applet (see the Lua module), then on the real vehicle at altitude with no payload.

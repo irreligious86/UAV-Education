@@ -95,12 +95,16 @@
 <ul><li><strong>Pros:</strong> eight motors in the footprint of a quadcopter; one motor failure does not bring the vehicle down; compact for transport.</li><li><strong>Cons:</strong> the bottom prop works in the wash of the top one, so a coaxial pair produces less thrust than two separate props. The guideline loss is about 15% (it depends on the props and the spacing between them).</li></ul>
 <p>In ArduPilot this is <code>FRAME_CLASS = 4</code> (OctaQuad) and <code>FRAME_TYPE = 1</code> (X). The motor order and directions must follow the OctaQuad X diagram in the documentation exactly.</p>
 <h4 id="primer-sborki" class="md-subheading">Example build</h4>
-<p>The course&#x27;s training platform: two Tarot Ironman 650 frames, 8 Tarot 4008 380KV motors, 8 Flycolor 45A ESCs, a 6S Li-Ion pack. Low KV and large props are a bet on efficiency and flight time, not on agility. Li-Ion was chosen because the hover current is moderate.</p>
+<p>The course&#x27;s training platform:</p>
+<ul><li>two Tarot Ironman 650 frames</li><li>8 Tarot 4008 380KV motors</li><li>8 Flycolor 45A ESCs</li><li>a 6S Li-Ion pack</li></ul>
+<p>Low KV and large props are a bet on efficiency and flight time, not on agility. Li-Ion was chosen because the hover current is moderate.</p>
 <h4 id="tyaga-i-krivaya-gaza" class="md-subheading">Thrust and the throttle curve</h4>
 <ul><li><code>MOT_THST_HOVER</code> is the hover throttle; ArduPilot refines it in flight by itself. Altitude hold depends on it.</li><li><code>MOT_THST_EXPO</code> linearizes thrust. Large props usually need a higher value than five-inch props.</li><li><code>MOT_SPIN_ARM</code> and <code>MOT_SPIN_MIN</code> set the spin when armed and the minimum in flight: the motors must spin reliably but not lift the vehicle.</li><li>The motor protocol, <code>MOT_PWM_TYPE</code>: DShot if the ESCs support it, otherwise PWM with an ESC calibration.</li></ul>
 <p>For starting values Mission Planner has the Initial Tune Parameter helper: it calculates the basic filters and limits from the prop size and the battery voltage.</p>
 <h4 id="vibratsii" class="md-subheading">Vibration</h4>
-<p>Large, slow props produce low-frequency vibration that is harder to filter. With vibration the EKF starts to drift: in logs you see it as rising <code>VIBE</code> and accelerometer clipping, in flight as altitude loss or IMU failure messages. Fix it in this order of priority: prop and motor balancing, frame stiffness, flight controller damping, and only then filters. The harmonic notch filter (<code>INS_HNTCH_*</code>) tracks RPM through throttle or ESC telemetry and is the counterpart of Betaflight&#x27;s RPM filter.</p>
+<p>Large, slow props produce low-frequency vibration that is harder to filter. With vibration the EKF starts to drift: in logs you see it as rising <code>VIBE</code> and accelerometer clipping, in flight as altitude loss or IMU failure messages. Fix it in this order of priority:</p>
+<ul><li>prop and motor balancing</li><li>frame stiffness</li><li>flight controller damping</li><li>only then filters</li></ul>
+<p>The harmonic notch filter (<code>INS_HNTCH_*</code>) tracks RPM through throttle or ESC telemetry and is the counterpart of Betaflight&#x27;s RPM filter.</p>
 <h4 id="otkazoustoychivost" class="md-subheading">Fault tolerance</h4>
 <p>The main reason to pick an octo is to survive a motor failure. That has to be tested, not assumed: in SITL with the motor failure applet (see the Lua module), then on the real vehicle at altitude with no payload.</p>
 <h4 id="chisla-dlya-platformy-kursa-x8-2tarot-650-motory-klassa" class="md-subheading">Numbers for the course platform (X8, 2×Tarot 650, 4008/4006-class 380KV motors calculated from the MN4006 table, 15×5, 6S Li-Ion, ~6 kg)</h4>

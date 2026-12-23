@@ -87,7 +87,10 @@ The value of a mask is the sum of 2^n over the bits that are set.
 
 The default of a generic build is bit 0 plus all the I2C drivers: 1 + 2 + 4 + 64 + 128 + 8192 + 16384 + 32768 + 65536 = 123079. That is why the I2C LED of a GPS module usually works with no configuration. Bit 5 (DroneCAN) is not part of the default and is added by hand. Boards with a pad for a strip often set their own default: 257 (bit 0 and NeoPixel) or 455 (257 plus ToshibaLED and NCP5623).
 
-`NTF_BUZZ_TYPES`: bit 0 is the built-in buzzer, bit 1 is motor beeps over DShot, bit 2 is a buzzer on a DroneCAN node. In the source, bit 0 is not tested separately: the built-in buzzer sounds for any nonzero mask, and 0 disables it together with everything else. The rule: 1 if there is only the board buzzer; 3 to add motor beeps; keep bit 2 if the GPS module is on CAN and has its own buzzer.
+`NTF_BUZZ_TYPES`: bit 0 is the built-in buzzer, bit 1 is motor beeps over DShot, bit 2 is a buzzer on a DroneCAN node. In the source, bit 0 is not tested separately: the built-in buzzer sounds for any nonzero mask, and 0 disables it together with everything else. The rule:
+- 1 if there is only the board buzzer
+- 3 to add motor beeps
+- keep bit 2 if the GPS module is on CAN and has its own buzzer
 
 ### RGB LED colors: the table of states
 A sequence is ten steps of 100 ms, a cycle of exactly 1 s (`RGBLed.cpp`: `step = (millis()/100) % 10`). The rows are in priority order: the firmware tests the conditions from top to bottom and takes the first that matches.
@@ -183,7 +186,14 @@ The firmware has two independent buzzers.
 
 How to choose. If the board has a BUZZ pad, connect the buzzer to it and configure nothing. If it has none, use either an active buzzer on a free GPIO pin (through a MOSFET, or a three-pin buzzer: the parameter description requires this explicitly) or function 138 on a free output; such an output occupies a whole timer (`ap-outputs`).
 
-The patterns of the active buzzer: gyro calibration at boot finished, seven short beeps; arming, continuous for 3 s; disarming and an arming failure, one 0.1 s beep; checks passed, three short beeps and one long 1 s beep; EKF bad, a "long, medium, short, short" series; battery failsafe, a single beep repeating every 3.3 s; lost vehicle, a double beep repeating every 3.3 s.
+The patterns of the active buzzer:
+- gyro calibration at boot finished, seven short beeps
+- arming, continuous for 3 s
+- disarming and an arming failure, one 0.1 s beep
+- checks passed, three short beeps and one long 1 s beep
+- EKF bad, a "long, medium, short, short" series
+- battery failsafe, a single beep repeating every 3.3 s
+- lost vehicle, a double beep repeating every 3.3 s
 
 The tunes of `ToneAlarm.cpp` (the name is as in the source, without the `AP_NOTIFY_TONE_` prefix):
 
@@ -215,7 +225,13 @@ The tunes of `ToneAlarm.cpp` (the name is as in the source, without the `AP_NOTI
 The loud tunes (`LOUD_`) are written an octave above the base octave, the quiet ones (`QUIET_`) below it. A repeating tune is interrupted by any other tune and resumes after 2 s. The tune `LOUD_LAND_WARNING_CTS` is in the source table, but nothing in 4.7.3 calls it.
 
 ### DShot: motor beeps, ESC LEDs and finding a crashed vehicle
-**Motor beeps.** With bit 1 of `NTF_BUZZ_TYPES` set, each note of a tune goes to all ESCs as a DShot command: a frequency below 1047 Hz is `BEEP1`, below 1175 is `BEEP2`, below 1319 is `BEEP3`, below 1397 is `BEEP4`, above that `BEEP5`. The conditions, from `AP_HAL_ChibiOS/Util.cpp` and `RCOutput_serial.cpp`:
+**Motor beeps.** With bit 1 of `NTF_BUZZ_TYPES` set, each note of a tune goes to all ESCs as a DShot command:
+- a frequency below 1047 Hz is `BEEP1`
+- below 1175 is `BEEP2`
+- below 1319 is `BEEP3`
+- below 1397 is `BEEP4`
+- above that `BEEP5`
+The conditions, from `AP_HAL_ChibiOS/Util.cpp` and `RCOutput_serial.cpp`:
 
 - `SERVO_DSHOT_ESC` is not 0 (at 0 no DShot commands are sent at all, see `ap-outputs`);
 - the motors are on DShot (`MOT_PWM_TYPE` 4–7);
@@ -236,7 +252,14 @@ A beep does not spin the motors: the sound comes from the rotor vibrating in pla
 What this means for a search (the question "how do I find a crashed drone"). The switch and the gesture work only while the receiver delivers channels: on a lost link the firmware does not read switches. The ground station command needs live telemetry. Motor beeps need a disarmed vehicle and a battery on board. ArduPilot has no automatic "link lost, start beeping" beacon like Betaflight's (`bf-led-buzzer`): the battery failsafe tune stops at disarm (only the active buzzer on `NTF_BUZZ_PIN` keeps repeating the battery signal). So a vehicle that flies beyond visual line of sight also needs a self-powered beacon with its own battery, and the last coordinates come from the telemetry of the transmitter or the ground station.
 
 ### The I2C display
-`NTF_DISPLAY_TYPE` enables a monochrome 128 × 64 display at I2C address 0x3C: 1 is the SSD1306 controller, 2 is the SH1106. When disarmed it refreshes twice a second and shows these lines: the last message, the mode, the battery voltage, the fix type and satellite count, `Prearm: passed / failed`, `EKF: ok / fail`. When armed only one line remains, `>>>>> ARMED! <<<<<`, and communication with the display stops. A display is useful on a large vehicle prepared without a laptop; on an FPV copter the OSD gives the same information (`ap-osd-video`).
+`NTF_DISPLAY_TYPE` enables a monochrome 128 × 64 display at I2C address 0x3C: 1 is the SSD1306 controller, 2 is the SH1106. When disarmed it refreshes twice a second and shows these lines:
+- the last message
+- the mode
+- the battery voltage
+- the fix type and satellite count
+- `Prearm: passed / failed`
+- `EKF: ok / fail`
+When armed only one line remains, `>>>>> ARMED! <<<<<`, and communication with the display stops. A display is useful on a large vehicle prepared without a laptop; on an FPV copter the OSD gives the same information (`ap-osd-video`).
 
 ### What to choose: a decision table
 | Vehicle | Indication | Masks | What to check afterwards |
@@ -275,11 +298,32 @@ A comparison of the `libraries/AP_Notify` directories and the metadata files of 
 The lab is a calculation exercise: you need neither a flight controller nor a simulator, and no firmware was built or run for this work. All parameter files below are a training example assembled by hand; they are not an export from a real vehicle. Every answer follows from the tables of the theory.
 
 ### Step 1. The `NTF_LED_TYPES` and `NTF_BUZZ_TYPES` masks
-Build `NTF_LED_TYPES`: (a) the board LEDs and a WS2812B strip; (b) the board LEDs, an NCP5623 LED in a GPS module on the external I2C bus, and the LED of a GPS module on CAN; (c) the board LEDs, a WS2811 strip with RGB color order, and handing the color to a script. Build `NTF_BUZZ_TYPES`: (d) the board buzzer and motor beeps; (e) the same plus a buzzer on a DroneCAN node.
+Build `NTF_LED_TYPES`:
+- (a) the board LEDs and a WS2812B strip
+- (b) the board LEDs, an NCP5623 LED in a GPS module on the external I2C bus, and the LED of a GPS module on CAN
+- (c) the board LEDs, a WS2811 strip with RGB color order, and handing the color to a script.
+Build `NTF_BUZZ_TYPES`:
+- (d) the board buzzer and motor beeps
+- (e) the same plus a buzzer on a DroneCAN node.
 
-Decode: (f) `NTF_LED_TYPES = 123079`; (g) `NTF_LED_TYPES = 455`; (h) `NTF_LED_TYPES = 2305`; (i) `NTF_LED_TYPES = 647367`; (j) `NTF_BUZZ_TYPES = 5`.
+Decode:
+- (f) `NTF_LED_TYPES = 123079`
+- (g) `NTF_LED_TYPES = 455`
+- (h) `NTF_LED_TYPES = 2305`
+- (i) `NTF_LED_TYPES = 647367`
+- (j) `NTF_BUZZ_TYPES = 5`.
 
-Result. (a) 1 + 256 = **257**; (b) 1 + 64 + 32 = **97**; (c) 1 + 262144 + 1024 = **263169**; (d) 1 + 2 = **3**; (e) 1 + 2 + 4 = **7**. (f) 123079 = 65536 + 32768 + 16384 + 8192 + 128 + 64 + 4 + 2 + 1, bits 0, 1, 2, 6, 7, 13, 14, 15, 16: the board LEDs and all the I2C drivers, which is the default of a generic build. (g) 455 = 256 + 128 + 64 + 4 + 2 + 1, bits 0, 1, 2, 6, 7, 8: the board, ToshibaLED, NCP5623 and NeoPixel. (h) 2305 = 2048 + 256 + 1, bits 0, 8, 11: the board, NeoPixel and the ESC LEDs. (i) 647367 = 123079 + 524288: bit 19 `ProfiLED_IOMCU` is added to the default, which is the Cube default in 4.7. (j) 5 = 4 + 1: the board buzzer and DroneCAN, no motor beeps.
+Result.
+- (a) 1 + 256 = **257**
+- (b) 1 + 64 + 32 = **97**
+- (c) 1 + 262144 + 1024 = **263169**
+- (d) 1 + 2 = **3**
+- (e) 1 + 2 + 4 = **7**.
+- (f) 123079 = 65536 + 32768 + 16384 + 8192 + 128 + 64 + 4 + 2 + 1, bits 0, 1, 2, 6, 7, 13, 14, 15, 16: the board LEDs and all the I2C drivers, which is the default of a generic build.
+- (g) 455 = 256 + 128 + 64 + 4 + 2 + 1, bits 0, 1, 2, 6, 7, 8: the board, ToshibaLED, NCP5623 and NeoPixel.
+- (h) 2305 = 2048 + 256 + 1, bits 0, 8, 11: the board, NeoPixel and the ESC LEDs.
+- (i) 647367 = 123079 + 524288: bit 19 `ProfiLED_IOMCU` is added to the default, which is the Cube default in 4.7.
+- (j) 5 = 4 + 1: the board buzzer and DroneCAN, no motor beeps.
 
 ### Step 2. Six patterns and four reverse problems
 `NTF_LED_OVERRIDE = 0`, an RGB LED. Name the state and the action.
@@ -291,7 +335,11 @@ Result. (a) 1 + 256 = **257**; (b) 1 + 64 + 32 = **97**; (c) 1 + 262144 + 1024 =
 5. In flight the LED is solid blue.
 6. In flight: 0.5 s yellow, 0.5 s red.
 
-Reverse problems, describe the pattern: (a) armed with a 3D fix and a valid position; (b) a compass calibration is running; (c) a battery failsafe triggered in flight; (d) in flight the EKF reports a GPS glitch.
+Reverse problems, describe the pattern:
+- (a) armed with a 3D fix and a valid position
+- (b) a compass calibration is running
+- (c) a battery failsafe triggered in flight
+- (d) in flight the EKF reports a GPS glitch.
 
 Result.
 
@@ -304,14 +352,32 @@ Result.
 | 5 | armed with no fix or no position | do not switch to Loiter, RTL or Auto; fly manually |
 | 6 | EKF bad | land manually in a mode that needs no position |
 
-(a) Solid green. (b) Red, blue, green for 0.1 s each, three times in a row, and 0.1 s dark. (c) 0.5 s yellow, 0.5 s dark; the tune `LOUD_BATTERY_ALERT_CTS` repeats until disarm. The LED looks exactly the same on a radio loss and on a GCS loss. (d) 0.5 s yellow, 0.5 s blue.
+- (a) Solid green.
+- (b) Red, blue, green for 0.1 s each, three times in a row, and 0.1 s dark.
+- (c) 0.5 s yellow, 0.5 s dark; the tune `LOUD_BATTERY_ALERT_CTS` repeats until disarm. The LED looks exactly the same on a radio loss and on a GCS loss.
+- (d) 0.5 s yellow, 0.5 s blue.
 
 ### Step 3. A NeoPixel strip on a MatekH743 with DShot motors
-The board and its timer groups come from the practice of `ap-outputs` (the standard build, `hwdef.dat` of Copter-4.7.3): TIM8 has outputs 1, 2; TIM5 has 3, 4, 5, 6; TIM4 has 7, 8, 9, 10; TIM15 has 11, 12; TIM1 has 13 (marked `for WS2812 LED` in the `hwdef`). Motors on outputs 1–4, DShot600. Servos on outputs 7 and 8. A WS2812B strip as the status LED. The 5 V BEC is rated for 2 A, and the other loads of the branch draw 0.9 A.
+The board and its timer groups come from the practice of `ap-outputs` (the standard build, `hwdef.dat` of Copter-4.7.3):
+- TIM8 has outputs 1, 2
+- TIM5 has 3, 4, 5, 6
+- TIM4 has 7, 8, 9, 10
+- TIM15 has 11, 12
+- TIM1 has 13 (marked `for WS2812 LED` in the `hwdef`)
+Motors on outputs 1–4, DShot600. Servos on outputs 7 and 8. A WS2812B strip as the status LED. The 5 V BEC is rated for 2 A, and the other loads of the branch draw 0.9 A.
 
-(a) Which output takes the strip, and which function do you assign to it? (b) Which outputs are ruled out, and why? (c) Which three `NTF_*` parameters do you write for a strip of 7 LEDs if the board LEDs are needed too? (d) How many LEDs can the BEC carry by the course rule? Do 8 pass? What BEC do 12 need? (e) What current do 8 LEDs draw in yellow at `NTF_LED_BRIGHT = 2` in the model "20 mA per channel at byte 255"?
+- (a) Which output takes the strip, and which function do you assign to it?
+- (b) Which outputs are ruled out, and why?
+- (c) Which three `NTF_*` parameters do you write for a strip of 7 LEDs if the board LEDs are needed too?
+- (d) How many LEDs can the BEC carry by the course rule? Do 8 pass? What BEC do 12 need?
+- (e) What current do 8 LEDs draw in yellow at `NTF_LED_BRIGHT = 2` in the model "20 mA per channel at byte 255"?
 
-Result. (a) Output 13, `SERVO13_FUNCTION = 120`: it is alone on TIM1, so the strip disables nothing. (b) Outputs 5 and 6 are on TIM5 together with motors 3 and 4: the timer would switch to the strip mode, motors 3 and 4 would lose DShot, and `PreArm` would not report it; arming would succeed and the vehicle would flip on takeoff. Outputs 9 and 10 are on TIM4 together with the servos: the strip would switch the timer to its mode and the servos on 7 and 8 would be disabled with `PreArm: SERVO7_FUNCTION=… on disabled channel`. Outputs 11 and 12 are acceptable as long as nothing else is on TIM15. (c) `NTF_LED_TYPES = 257`, `NTF_LED_LEN = 7`, `NTF_LED_BRIGHT` at 1 or 2. (d) The allowed sum for the branch is 2 / 1.5 = 1.333 A; that leaves 1.333 − 0.9 = 0.433 A for the strip; 0.433 / 0.06 = 7.2, so **7 LEDs**. For 8: 0.9 + 8 · 0.06 = 1.38 A, × 1.5 = 2.07 A > 2 A, so they do not pass. For 12: 0.9 + 0.72 = 1.62 A, × 1.5 = 2.43 A, so you need a 3 A BEC or a separate BEC for the strip. (e) 8 · 2 · 0.02 · 127 / 255 = **0.159 A**.
+Result.
+- (a) Output 13, `SERVO13_FUNCTION = 120`: it is alone on TIM1, so the strip disables nothing.
+- (b) Outputs 5 and 6 are on TIM5 together with motors 3 and 4: the timer would switch to the strip mode, motors 3 and 4 would lose DShot, and `PreArm` would not report it; arming would succeed and the vehicle would flip on takeoff. Outputs 9 and 10 are on TIM4 together with the servos: the strip would switch the timer to its mode and the servos on 7 and 8 would be disabled with `PreArm: SERVO7_FUNCTION=… on disabled channel`. Outputs 11 and 12 are acceptable as long as nothing else is on TIM15.
+- (c) `NTF_LED_TYPES = 257`, `NTF_LED_LEN = 7`, `NTF_LED_BRIGHT` at 1 or 2.
+- (d) The allowed sum for the branch is 2 / 1.5 = 1.333 A; that leaves 1.333 − 0.9 = 0.433 A for the strip; 0.433 / 0.06 = 7.2, so **7 LEDs**. For 8: 0.9 + 8 · 0.06 = 1.38 A, × 1.5 = 2.07 A > 2 A, so they do not pass. For 12: 0.9 + 0.72 = 1.62 A, × 1.5 = 2.43 A, so you need a 3 A BEC or a separate BEC for the strip.
+- (e) 8 · 2 · 0.02 · 127 / 255 = **0.159 A**.
 
 ### Step 4. Three mistakes in a parameter file
 A 7" copter on a MatekH743, motors on outputs 1–4, ESCs running Bluejay firmware. A strip of 8 WS2812B LEDs on output 13 is meant to show the standard status colors; there are no scripts on board. A buzzer on the BUZZ pad. You want motor beeps and the lost vehicle sound from a switch on channel 9. Find the lines that keep this from working.
@@ -332,7 +398,10 @@ RC9_OPTION,30
 SCR_ENABLE,0
 ```
 
-Result: there are exactly three mistakes. (1) `NTF_LED_LEN = 1`: only the first LED of the strip gets the color; it must be 8. (2) `NTF_LED_OVERRIDE = 1`: the RGB devices wait for a color from a script or the ground station, and there is none, so the strip is dark (the plain board LEDs of the MatekH743 do not depend on this parameter and blink as usual); it must be 0. (3) `NTF_BUZZ_TYPES = 1`: the DShot bit is missing and the motors do not beep; it must be 3. The rest is correct: `SERVO_DSHOT_ESC = 2` is BLHeli_S and BlueJay, and any nonzero value is enough for beeps; 257 is the board plus NeoPixel; output 13 is alone on TIM1; `NTF_BUZZ_PIN = -1` with a buzzer on the BUZZ pad is normal, since the tune driver serves the pad; `RC9_OPTION = 30` is the lost vehicle sound; `SCR_ENABLE = 0` is fine because there are no scripts.
+Result: there are exactly three mistakes.
+1. `NTF_LED_LEN = 1`: only the first LED of the strip gets the color; it must be 8.
+2. `NTF_LED_OVERRIDE = 1`: the RGB devices wait for a color from a script or the ground station, and there is none, so the strip is dark (the plain board LEDs of the MatekH743 do not depend on this parameter and blink as usual); it must be 0.
+3. `NTF_BUZZ_TYPES = 1`: the DShot bit is missing and the motors do not beep; it must be 3. The rest is correct: `SERVO_DSHOT_ESC = 2` is BLHeli_S and BlueJay, and any nonzero value is enough for beeps; 257 is the board plus NeoPixel; output 13 is alone on TIM1; `NTF_BUZZ_PIN = -1` with a buzzer on the BUZZ pad is normal, since the tune driver serves the pad; `RC9_OPTION = 30` is the lost vehicle sound; `SCR_ENABLE = 0` is fine because there are no scripts.
 
 ### Moving to real hardware
 The propellers are off for the whole check. Motor beeps and ESC LEDs work only with the main battery connected: the vehicle is live and can be armed, so keep the arming switch off and the throttle at zero. Power the strip from the BEC sized in step 3, not from the flight controller 5 V. Before the first power-up with the new strip and BEC wiring, check the BEC output and the strip leads for shorts with a multimeter, and make that first power-up from the main battery through a smoke stopper (or from a current-limited bench supply).
