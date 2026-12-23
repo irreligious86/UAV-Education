@@ -1428,5 +1428,6 @@
  "выбрать": "select",
  "закрыть": "close",
  "Поиск по тексту": "Full-text search",
- "Начни вводить название урока — например, PID, GPS, failsafe. Пока поле пустое, ниже — пути обучения по прошивкам.": "Start typing a lesson title — for example PID, GPS, failsafe. While the box is empty, the learning paths by firmware are listed below."
+ "Начни вводить название урока — например, PID, GPS, failsafe. Пока поле пустое, ниже — пути обучения по прошивкам.": "Start typing a lesson title — for example PID, GPS, failsafe. While the box is empty, the learning paths by firmware are listed below.",
+ "проект на GitHub": "project on GitHub"
 }
