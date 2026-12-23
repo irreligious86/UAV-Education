@@ -8,6 +8,7 @@
  * The same choice (window.UAVFw) is read by the progress counters and the lesson arrows (assets/app.js), the quick jump
  * (assets/nav.js) and the search page (assets/search.js). On the course map a status line says the filter is on; a lesson
  * of another firmware opened by a link says so in one line; a prerequisite of another firmware gets a small tag.
+ * A path page has a "make it my firmware" button that sets the same setting (never set by just opening a path).
  */
 (function (root) {
   "use strict";
@@ -142,6 +143,24 @@
     });
   }
 
+  // a path page: the button sets the firmware through the settings select, so app.js saves it and user-data.js syncs it
+  function setButtons(fw) {
+    document.querySelectorAll("[data-fw-set]").forEach(function (b) {
+      var mine = b.getAttribute("data-fw-set") === fw;
+      b.hidden = false;
+      b.disabled = mine;
+      if (mine) b.setAttribute("data-state", "ok"); else b.removeAttribute("data-state");
+      b.textContent = mine ? T("Это твоя прошивка") : T("Сделать моей прошивкой");
+      if (b.hasAttribute("data-fw-bound")) return;
+      b.setAttribute("data-fw-bound", "");
+      b.addEventListener("click", function () {
+        var sel = document.querySelector('[data-setting="firmwarePath"]');
+        if (!sel) return;
+        sel.value = b.getAttribute("data-fw-set");
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    });
+  }
   function apply() {
     document.querySelectorAll("[data-fw-others], [data-fw-note], [data-fw-tag]").forEach(function (b) { b.remove(); });
     document.querySelectorAll("[data-fw-folded]").forEach(function (el) { el.hidden = false; el.removeAttribute("data-fw-folded"); });
@@ -149,6 +168,7 @@
     var fw = active();
     status(fw);
     lesson(chosen());
+    setButtons(chosen());
     document.dispatchEvent(new CustomEvent("uav-fw"));   // the counters and the search results follow the choice
     if (!fw) return;
 
