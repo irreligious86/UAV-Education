@@ -1400,5 +1400,7 @@
  "Этот урок про {a}, у тебя выбран {b}. В списках он свёрнут, читать можно.": "This lesson is about {a}; your chosen firmware is {b}. It is folded in the lists, but you can still read it.",
  "другая прошивка": "another firmware",
  "показать все": "show all",
- "сменить прошивку": "change firmware"
+ "сменить прошивку": "change firmware",
+ "Сделать моей прошивкой": "Make it my firmware",
+ "Это твоя прошивка": "This is your firmware"
 }
