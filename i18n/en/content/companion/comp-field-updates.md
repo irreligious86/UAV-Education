@@ -161,7 +161,12 @@ WantedBy=multi-user.target
 `sudo systemctl enable uav-health-commit` (`pilot` is the user from `comp-raspberry`). The script reads the router's TCP port 5760 and counts only a heartbeat from an autopilot, not one from the GCS, so keep `TcpServerPort=5760` in the router config. In a normal boot the script logs `normal boot: nothing to decide`. Start a trial boot with the FC connected: `journalctl -u uav-health-commit -b` must show a healthy trial (on this file-level setup it has nothing to commit). Now break the trial on purpose: add ` systemd.mask=uav-telemetry.service` to the end of the line in `cmdline-try.txt`, `sync`, start a trial boot. The script must find the logger inactive, log `NOT healthy`, and reboot; the Pi comes back in a normal boot with the logger running. Remove the mask afterwards.
 
 ### Step 6. Plan the full A/B layout
-Write the partition plan for your card following the layout from the theory: partition 1 with `autoboot.txt`, two boot partitions, two root partitions, one data partition. For each: size, file system, what writes to it (only the updater writes the inactive slot, only `health_commit.py` writes `autoboot.txt`, only your services write the data partition), and the `root=` in each slot's `cmdline.txt`. Building such an image is the next module; until then, the plan and the tests above are the lab.
+Write the partition plan for your card following the layout from the theory:
+- partition 1 with `autoboot.txt`
+- two boot partitions
+- two root partitions
+- one data partition
+For each: size, file system, what writes to it (only the updater writes the inactive slot, only `health_commit.py` writes `autoboot.txt`, only your services write the data partition), and the `root=` in each slot's `cmdline.txt`. Building such an image is the next module; until then, the plan and the tests above are the lab.
 
 Self-check: the lab is done when the simulation report matches the saved file and its scenario 5 is explained; a trial boot was seen (`tryboot=1`, the marker) and reverted by a plain reboot; the crashed trial kernel was reset by the watchdog and came back in a normal boot with its time written down; the health check passed a healthy trial and refused one with the logger masked; and the partition plan names every partition, its size and who writes to it.
 

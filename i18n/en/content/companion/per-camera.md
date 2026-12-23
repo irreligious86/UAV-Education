@@ -38,7 +38,12 @@ Onboard vision starts with a frame that reached the program on time. This module
 {{diagram:camera-choice-tree|Choosing a camera starts with whether the frame goes into a control loop: a picture for the operator can live with an IP camera at 100+ ms, navigation needs a global shutter, and CSI versus USB is decided by the cable length, about 30 cm versus 3–5 m.}}
 
 ### Capture with minimal latency
-Principles: (1) do not copy more than necessary, (2) a short buffer queue (1–2 frames), (3) take the **latest** frame, not the first one in the queue, (4) the resolution the task needs (a detector is fine with 640×480), (5) fixed exposure/gain, otherwise auto exposure causes jumps.
+Principles:
+1. do not copy more than necessary
+2. a short buffer queue (1–2 frames)
+3. take the **latest** frame, not the first one in the queue
+4. the resolution the task needs (a detector is fine with 640×480)
+5. fixed exposure/gain, otherwise auto exposure causes jumps.
 
 OpenCV + V4L2 (USB):
 ```python
@@ -57,7 +62,10 @@ while True:
 Pi CSI: `picamera2` (`Picamera2().configure(create_video_configuration(main={"size": (640, 480), "format": "RGB888"}, buffer_count=2))`, `capture_array()`); Jetson: the GStreamer pipeline `nvarguscamerasrc ! nvvidconv ! video/x-raw,format=BGRx ! videoconvert ! video/x-raw,format=BGR ! appsink drop=true max-buffers=1` through `cv2.VideoCapture(pipeline, cv2.CAP_GSTREAMER)`.
 
 ### Measuring latency
-"Glass-to-glass": a stopwatch with milliseconds on a phone screen (or a blinking LED with a timer), the camera looks at it, the program shows the frame next to it; a photo of both gives the difference = capture + processing + display latency. For the stream to the GCS, do the same with the GCS screen. Typical values: CSI + OpenCV locally 30–60 ms; USB MJPEG 60–120 ms; RTSP H.264 to QGC over Wi-Fi 150–300 ms (the player buffering is the main contribution; reduce `latency` in QGC and in the GStreamer receiver).
+"Glass-to-glass": a stopwatch with milliseconds on a phone screen (or a blinking LED with a timer), the camera looks at it, the program shows the frame next to it; a photo of both gives the difference = capture + processing + display latency. For the stream to the GCS, do the same with the GCS screen. Typical values:
+- CSI + OpenCV locally 30–60 ms
+- USB MJPEG 60–120 ms
+- RTSP H.264 to QGC over Wi-Fi 150–300 ms (the player buffering is the main contribution; reduce `latency` in QGC and in the GStreamer receiver)
 
 Compute FPS from the time between frames, not from the declared value; detect drops from gaps in frame numbers/timestamps.
 
@@ -399,7 +407,11 @@ mediamtx or gst-rtsp-server; connect from QGC and VLC at the same time. Compare 
 
 Self-check: the lab is done when all of the following are true. For the calculation part (steps 1–2, no camera), the step 1 script on the example data outputs GSD 2.95 cm/px at 50 m, blur 0.68 and 5.32 px at 1/500 s and skew 89 px at 30 frames/s, and for your own camera you have computed the GSD, the pixels on target and the exposure at which the translational blur is ≤ 0.5 px. The step 2 calibration gives f_x 899 ± 1 px, k₁ −0.279 ± 0.002 and an RMS of about 0.3 px in run A, σ(f_x) of the order of 80 px with an RMS of about 0.4 px in run B, and 160 px at the corner without a distortion model. The calibration of your own camera passes the acceptance from "Moving to real hardware" (RMS < 0.5–1 px, σ(f_x) < 1 %, f_x within 5 % of the datasheet). For the streaming part (steps 3–6, with a camera), FPS is computed from the time between frames, not taken from the declared value, and the median latency is compared with the typical values from the theory (CSI + OpenCV locally 30–60 ms, USB MJPEG 60–120 ms, RTSP H.264 to QGC over Wi-Fi 150–300 ms) allowing for the 5–20 ms of the monitor. If it came out several times larger, look at `BUFFERSIZE` and the player buffering (`latency`). The bitrate is checked against the estimate (~8 KB per frame at 2 Mbit/s and 30 frames/s), and the keyframe interval is 0.5–1 s.
 
-**Reference answer for the self-check.** The correct CM3 optics in 2304×1296: f_px ≈ 1693 px from the datasheet f (1774 px from the datasheet HFOV; the calibration tells you the truth), GSD = h·2.8 µm / 4.74 mm. Typical mistakes: (1) a GSD half the correct value (1.48 instead of 2.95 cm/px at 50 m), because the 1.4 µm pixel of the full mode was used although the algorithm runs in 2×2 binning, so the target looks twice as large as the detector will see it; (2) "the blur is small, so 1/250 s is fine", although only the translational blur was computed and a 90°/s rotation gives 10.6 px; (3) a calibration that is "excellent, RMS 0.4 px" while f_x is 2 % off, because all views are frontal and σ(f_x) was not checked; (4) the GSD is computed from the datasheet HFOV while K for the geometry comes from the calibration, and the numbers in one report disagree by 5 %; use one value, the calibrated one, in all calculations.
+**Reference answer for the self-check.** The correct CM3 optics in 2304×1296: f_px ≈ 1693 px from the datasheet f (1774 px from the datasheet HFOV; the calibration tells you the truth), GSD = h·2.8 µm / 4.74 mm. Typical mistakes:
+1. a GSD half the correct value (1.48 instead of 2.95 cm/px at 50 m), because the 1.4 µm pixel of the full mode was used although the algorithm runs in 2×2 binning, so the target looks twice as large as the detector will see it
+2. "the blur is small, so 1/250 s is fine", although only the translational blur was computed and a 90°/s rotation gives 10.6 px
+3. a calibration that is "excellent, RMS 0.4 px" while f_x is 2 % off, because all views are frontal and σ(f_x) was not checked
+4. the GSD is computed from the datasheet HFOV while K for the geometry comes from the calibration, and the numbers in one report disagree by 5 %; use one value, the calibrated one, in all calculations.
 
 ## diagnostics
 - **Symptom:** the latency grows over time

@@ -85,7 +85,12 @@ Note the logic both autopilots share: above a threshold, losing the target is a 
 {{/fw}}
 
 ### Landing phases and timing
-A typical sequence from 10 m: acquire the target (large marker) → center over the target until the error is < `XY_DIST_MAX` → descend at 0.5–1 m/s while holding → switch to the small marker at 2–3 m → final descent at 0.3 m/s → touchdown. With a 30 frames/s camera, 60 ms of latency and a 0.5 m/s descent, the vehicle drops 3 cm between the frame and the command. Wind does not push the vehicle off by "wind × latency": the autopilot's inertial loop holds the position, and the camera only refines where the target is. But for that the target filter has to compare the measurement with the vehicle position **at the time of the frame**, hence the exposure timestamp (which removes the jitter) and `PLND_LAG` (the constant part of the latency, used by ArduPilot to pick the attitude and position from its history). In the ArduPilot log you see it in the `PL` message: `Heal` (precision landing healthy), `TAcq` (acquired), `pX/pY` (estimated target position), `mX/mY/mZ` (measurement), `LastMeasMS`.
+A typical sequence from 10 m: acquire the target (large marker) → center over the target until the error is < `XY_DIST_MAX` → descend at 0.5–1 m/s while holding → switch to the small marker at 2–3 m → final descent at 0.3 m/s → touchdown. With a 30 frames/s camera, 60 ms of latency and a 0.5 m/s descent, the vehicle drops 3 cm between the frame and the command. Wind does not push the vehicle off by "wind × latency": the autopilot's inertial loop holds the position, and the camera only refines where the target is. But for that the target filter has to compare the measurement with the vehicle position **at the time of the frame**, hence the exposure timestamp (which removes the jitter) and `PLND_LAG` (the constant part of the latency, used by ArduPilot to pick the attitude and position from its history). In the ArduPilot log you see it in the `PL` message:
+- `Heal` (precision landing healthy)
+- `TAcq` (acquired)
+- `pX/pY` (estimated target position)
+- `mX/mY/mZ` (measurement)
+- `LastMeasMS`
 
 ### What breaks precision landing
 - Glare and the vehicle's shadow on the marker on a sunny day: a matte material and a marker in the shade do not always help; IR-LOCK is more robust.

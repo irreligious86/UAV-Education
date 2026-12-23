@@ -168,7 +168,9 @@ constexpr timer_io_channels_t timer_io_channels[MAX_TIMER_IO_CHANNELS] = {
 	initIOTimerChannelCapture(io_timers, {Timer::Timer1, Timer::Channel2}, {GPIO::PortE, GPIO::Pin11}),
 };</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Как читать. Порядок строк во втором массиве — номер выхода: первая строка — AUX1, восьмая — AUX8, девятая — вход захвата CAP1. Порядок строк в первом массиве — индекс таймера в имени <code>PWM_AUX_TIMn</code>. <code>DMA{…}</code> в строке таймера означает «DShot возможен».</p>
-<p>Задача А. Составь таблицу групп: таймер, выходы, параметр <code>TIMn</code>, доступен ли DShot. Затем разложи: 4 мотора DShot600, 3 сервы 50 Гц, один триггер камеры. Вход CAP1 не использовать. Плата с IO: выходы MAIN1–8 доступны (группы MAIN1–2, MAIN3–4, MAIN5–8, только PWM и OneShot).</p>
+<p>Задача А. Составь таблицу групп:</p>
+<ul><li>таймер</li><li>выходы</li><li>параметр <code>TIMn</code></li><li>доступен ли DShot</li></ul>
+<p>Затем разложи: 4 мотора DShot600, 3 сервы 50 Гц, один триггер камеры. Вход CAP1 не использовать. Плата с IO: выходы MAIN1–8 доступны (группы MAIN1–2, MAIN3–4, MAIN5–8, только PWM и OneShot).</p>
 <p>Задача Б. Найди четыре конфликта в плане (учебный пример, собран вручную):</p>
 <div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 11 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>PWM_AUX_TIM0   -3
 PWM_AUX_TIM1   50

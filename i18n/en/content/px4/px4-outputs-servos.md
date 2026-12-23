@@ -241,7 +241,12 @@ constexpr timer_io_channels_t timer_io_channels[MAX_TIMER_IO_CHANNELS] = {
 ```
 How to read it. The order of lines in the second array is the output number: the first line is AUX1, the eighth AUX8, the ninth the CAP1 capture input. The order of lines in the first array is the timer index in the `PWM_AUX_TIMn` name. `DMA{…}` in a timer line means "DShot possible".
 
-Task A. Make a table of the groups: timer, outputs, `TIMn` parameter, whether DShot is available. Then lay out: 4 DShot600 motors, 3 servos at 50 Hz, one camera trigger. Do not use the CAP1 input. The board has IO: outputs MAIN1–8 are available (groups MAIN1–2, MAIN3–4, MAIN5–8, PWM and OneShot only).
+Task A. Make a table of the groups:
+- timer
+- outputs
+- `TIMn` parameter
+- whether DShot is available
+Then lay out: 4 DShot600 motors, 3 servos at 50 Hz, one camera trigger. Do not use the CAP1 input. The board has IO: outputs MAIN1–8 are available (groups MAIN1–2, MAIN3–4, MAIN5–8, PWM and OneShot only).
 
 Task B. Find four conflicts in the plan (a teaching example, put together by hand):
 ```

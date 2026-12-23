@@ -141,7 +141,10 @@ Flight Review is public by default: logs at logs.px4.io/browse are published und
 | `pyulog` | command line and Python: your own report, CSV |
 | FlightPlot, PX4Tools, MAVGCL, Data Comets | more viewers from the documentation list |
 
-Rule of choice: "what happened at all" is Flight Review; "look at a field that is not on the plots" is PlotJuggler; "the same check on ten logs" is your own `pyulog` script.
+Rule of choice:
+- "what happened at all" is Flight Review
+- "look at a field that is not on the plots" is PlotJuggler
+- "the same check on ten logs" is your own `pyulog` script
 
 Log streaming over MAVLink (bit 1 of `SDLOG_BACKEND`) is for vehicles with no card on board: a link from about 50 KB/s, one client, MAVLink 2 (`MAV_PROTO_VER`); the logger uses at most 70 % of the link rate, and you check it with `mavlink status`, the `ULog rate` line.
 
@@ -195,7 +198,13 @@ A ready first pass is in `examples/px4-log-report`: `ulog_report.py` checks drop
 7. `battery`: LOW from 53.2 s, CRITICAL from 70.8 s, 539 mAh used: the flight started on an undercharged pack.
 8. `gps` and `ekf`: 7 satellites and `eph` 3.5 m at 44 s, the jamming indicator up to 120 and `DETECTED` at 44–49 s, `pos_test_ratio` 1.47 for six seconds: EKF2 rejected GPS because of the interference, not because of itself.
 
-The five-line conclusion: motor 3 imbalance and a loose mount from 35 s (z clipping, peak-to-peak 23.7); motor 3 saturated at 38–46 s; GPS jamming at 44–49 s, EKF2 rejected the position; RTL on critical battery at 70.8 s after a start at 35 %; a 420 ms logging dropout at 41 s, so format the card. The method is the same as in `ap-logs`: every item is a topic, a field, a time and a number.
+The five-line conclusion:
+- motor 3 imbalance and a loose mount from 35 s (z clipping, peak-to-peak 23.7)
+- motor 3 saturated at 38–46 s
+- GPS jamming at 44–49 s, EKF2 rejected the position
+- RTL on critical battery at 70.8 s after a start at 35 %
+- a 420 ms logging dropout at 41 s, so format the card
+The method is the same as in `ap-logs`: every item is a topic, a field, a time and a number.
 
 ### Place in the system
 - **Receives:** uORB topics from every module (`px4-architecture`): EKF2 and the controllers (`px4-control`), sensors and drivers (`px4-setup-scratch`), commander and failsafe (`px4-safety-return`); `SDLOG_PROFILE` and `logger_topics.txt` set what is logged and how often, and the SD card and console are covered in `px4-console-params`.
@@ -241,11 +250,20 @@ What you look for: the moment of the failure (a gap in `sensor_gps` or a drop in
 Download your own flight log (QGC → Analyze Tools → Log Download) and run the same script. Start with `ulog_info`: duration, dropouts, whether the topics you need are there. On a vehicle that is not a multirotor, change the limits with `--set` or read only what applies to the vehicle. Check every WARN and FAIL line by eye in Flight Review or PlotJuggler: the script is a first pass, not a verdict.
 
 ### Step 4. Five-line analysis
-Five items, each with a topic, a time and a number: (1) log integrity, the end and dropouts; (2) vibration and clipping; (3) control, rate tracking and motors; (4) power; (5) navigation and failsafe, the conclusion and what to change. Save the analysis next to the log in the vehicle's folder with the date.
+Five items, each with a topic, a time and a number:
+1. log integrity, the end and dropouts
+2. vibration and clipping
+3. control, rate tracking and motors
+4. power
+5. navigation and failsafe, the conclusion and what to change.
+Save the analysis next to the log in the vehicle's folder with the date.
 
 Self-check: the lab is done when on `demo.ulg` the report ended with exit code 1 and shows a 420 ms dropout, z clipping, an acceleration peak-to-peak above 3 m/s², motor 3 saturation, battery warnings, GPS jamming and `pos_test_ratio` above 1, and on `clean.ulg` exit code 0 with no WARN or FAIL; in the SITL log the moment of `failure gps off`, the EKF2 reaction and the failsafe action are found, and the time of each matches the console after correcting for the log start; the real log is run through the script and every WARN and FAIL line is checked in Flight Review or PlotJuggler; for every log a five-item analysis with a topic, a time and a number is written.
 
-**Reference for the self-check.** A correct result: every statement of the analysis can be found in the log by topic and time, as in the worked example. Typical wrong results: (1) "vibration is fine" because a metric of 6 m/s² is below ArduPilot's 30: PX4 uses a different metric, compare it with the start of the flight and look at clipping and peak-to-peak; (2) "EKF2 is broken" when `pos_test_ratio` > 1 during jamming: EKF2 correctly rejected bad GPS, and the cause is the interference; (3) event times from `ulog_messages` copied into the analysis as flight time: they are times since boot.
+**Reference for the self-check.** A correct result: every statement of the analysis can be found in the log by topic and time, as in the worked example. Typical wrong results:
+1. "vibration is fine" because a metric of 6 m/s² is below ArduPilot's 30: PX4 uses a different metric, compare it with the start of the flight and look at clipping and peak-to-peak
+2. "EKF2 is broken" when `pos_test_ratio` > 1 during jamming: EKF2 correctly rejected bad GPS, and the cause is the interference
+3. event times from `ulog_messages` copied into the analysis as flight time: they are times since boot.
 
 ## diagnostics
 - **Symptom:** the log ends in the air
