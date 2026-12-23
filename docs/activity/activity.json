@@ -1,19 +1,19 @@
 {
- "generated_at": "2026-12-23T18:52:45+00:00",
- "head": "d59e7f1f",
+ "generated_at": "2026-12-23T19:02:42+00:00",
+ "head": "16b2ffec",
  "totals": {
   "day": "2026-12-23",
   "date": "2026-12-23T23:59:59Z",
   "commits": 63,
   "modules_added": 0,
   "modules_touched": 178,
-  "content_lines_added": 3963,
-  "content_lines_removed": 890,
+  "content_lines_added": 4046,
+  "content_lines_removed": 926,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 191,
-  "words_total": 866445,
+  "words_total": 866457,
   "diagrams_total": 385,
   "commits_total": 454,
   "fc_errors_total": 2,
@@ -297,13 +297,13 @@
    "commits": 63,
    "modules_added": 0,
    "modules_touched": 178,
-   "content_lines_added": 3963,
-   "content_lines_removed": 890,
+   "content_lines_added": 4046,
+   "content_lines_removed": 926,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 191,
-   "words_total": 866445,
+   "words_total": 866457,
    "diagrams_total": 385
   }
  ],
@@ -1951,7 +1951,7 @@
    "section": "ardupilot",
    "title": "ArduPilot",
    "modules": 26,
-   "words": 127692
+   "words": 127704
   },
   {
    "day": "2026-12-23",
@@ -2912,7 +2912,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "ardupilot",
    "modules": [
     "ap-ekf",
     "ap-intro",
@@ -6327,7 +6327,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "foundation",
    "modules": [
     "ctl-signals",
     "ops-pilot-training"
@@ -9258,7 +9258,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "inav",
+   "section": "foundation",
    "modules": [
     "diag-logs",
     "inav-blackbox"
@@ -10207,7 +10207,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "companion",
+   "section": "electronics",
    "modules": [
     "el-kicad",
     "eng-docs"
@@ -10252,7 +10252,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "electronics",
    "modules": [
     "bf-setup-scratch",
     "el-power-design"
@@ -11521,7 +11521,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "estimation",
+   "section": "ros2",
    "modules": [
     "bf-cli-automation",
     "est-kalman",
@@ -11694,7 +11694,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "companion",
    "modules": [
     "ap-ahrs-choice",
     "per-vision-pipeline",
@@ -11844,7 +11844,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "inav",
+   "section": "foundation",
    "modules": [
     "inav-missions",
     "mav-services",
@@ -11913,7 +11913,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "ros2",
    "modules": [
     "des-thrust-stand",
     "px4-companion-jetson",
@@ -12927,56 +12927,14 @@
    "kind": "infra"
   },
   {
-   "sha": "965b5a27",
-   "date": "2026-12-23T18:31:40+00:00",
+   "sha": "f060d5af",
+   "date": "2026-12-23T20:37:22+02:00",
    "day": "2026-12-23",
-   "subject": "Soft header tabs, fails journal grouped and filterable, search page helpers, one quick-jump entry, staff-only footer links",
-   "modules_touched": 0,
-   "content_lines_added": 0,
-   "content_lines_removed": 0,
-   "i18n_files": 2,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "",
-   "modules": [],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "i18n"
-  },
-  {
-   "sha": "2b65c4cf",
-   "date": "2026-12-23T18:33:02+00:00",
-   "day": "2026-12-23",
-   "subject": "Path stage strip spreads over the full width",
-   "modules_touched": 0,
-   "content_lines_added": 0,
-   "content_lines_removed": 0,
-   "i18n_files": 0,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "",
-   "modules": [],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "infra"
-  },
-  {
-   "sha": "d59e7f1f",
-   "date": "2026-12-23T18:44:41+00:00",
-   "day": "2026-12-23",
-   "subject": "Merge main; card tag rows pinned to the bottom; footer: public GitHub link and author, staff-only developer links",
+   "subject": "Merge pull request #162 from irreligious86/claude/project-thread-icmkwt",
    "modules_touched": 3,
    "content_lines_added": 6,
    "content_lines_removed": 3,
-   "i18n_files": 8,
+   "i18n_files": 6,
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
@@ -12992,6 +12950,60 @@
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "fix"
+  },
+  {
+   "sha": "0083b2aa",
+   "date": "2026-12-23T20:46:47+02:00",
+   "day": "2026-12-23",
+   "subject": "Merge pull request #168 from irreligious86/claude/project-thread-67syau",
+   "modules_touched": 11,
+   "content_lines_added": 83,
+   "content_lines_removed": 36,
+   "i18n_files": 22,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "betaflight",
+   "modules": [
+    "ap-notify",
+    "ap-osd-video",
+    "ap-outputs",
+    "ap-setup-plane",
+    "bf-arming-safety",
+    "bf-hd-osd-video",
+    "bf-intro",
+    "bf-led-buzzer",
+    "bf-motor-balance",
+    "bf-servos-pwm",
+    "bf-tuning-method"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "deepen"
+  },
+  {
+   "sha": "16b2ffec",
+   "date": "2026-12-23T20:53:00+02:00",
+   "day": "2026-12-23",
+   "subject": "Merge pull request #174 from irreligious86/claude/nav-fails-search",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 2,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "i18n"
   }
  ]
 }
