@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-23T09:32:59+00:00",
- "head": "8303d829",
+ "generated_at": "2026-12-23T10:06:09+00:00",
+ "head": "c26b4108",
  "totals": {
   "day": "2026-12-23",
   "date": "2026-12-23T23:59:59Z",
-  "commits": 44,
+  "commits": 42,
   "modules_added": 0,
-  "modules_touched": 68,
-  "content_lines_added": 648,
-  "content_lines_removed": 241,
+  "modules_touched": 71,
+  "content_lines_added": 623,
+  "content_lines_removed": 213,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 191,
-  "words_total": 863652,
+  "words_total": 863948,
   "diagrams_total": 385,
-  "commits_total": 898,
+  "commits_total": 896,
   "fc_errors_total": 241,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -609,16 +609,16 @@
   {
    "day": "2026-12-23",
    "date": "2026-12-23T23:59:59Z",
-   "commits": 44,
+   "commits": 42,
    "modules_added": 0,
-   "modules_touched": 68,
-   "content_lines_added": 648,
-   "content_lines_removed": 241,
+   "modules_touched": 71,
+   "content_lines_added": 623,
+   "content_lines_removed": 213,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 191,
-   "words_total": 863652,
+   "words_total": 863948,
    "diagrams_total": 385
   }
  ],
@@ -3988,7 +3988,7 @@
    "section": "ardupilot",
    "title": "ArduPilot",
    "modules": 26,
-   "words": 127401
+   "words": 127688
   },
   {
    "day": "2026-12-23",
@@ -4002,7 +4002,7 @@
    "section": "companion",
    "title": "Companion",
    "modules": 35,
-   "words": 120774
+   "words": 120249
   },
   {
    "day": "2026-12-23",
@@ -4016,7 +4016,7 @@
    "section": "electronics",
    "title": "Электроника и радио",
    "modules": 13,
-   "words": 58203
+   "words": 58453
   },
   {
    "day": "2026-12-23",
@@ -4037,7 +4037,7 @@
    "section": "inav",
    "title": "INAV",
    "modules": 17,
-   "words": 82939
+   "words": 83223
   },
   {
    "day": "2026-12-23",
@@ -4285,7 +4285,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-cli-automation",
     "bf-failsafe",
@@ -4731,7 +4731,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-filters",
     "link-elrs"
@@ -7310,7 +7310,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "companion",
    "modules": [
     "bf-blackbox",
     "bf-pid",
@@ -7400,7 +7400,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "companion",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -7426,7 +7426,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "px4",
    "modules": [
     "ap-logs",
     "data-python",
@@ -7452,7 +7452,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "px4",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -7584,7 +7584,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "electronics",
    "modules": [
     "ap-companion",
     "ap-ekf",
@@ -8529,7 +8529,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "foundation",
+   "section": "px4",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -9854,7 +9854,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "px4",
    "modules": [
     "ap-intro",
     "bf-intro",
@@ -10348,7 +10348,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "math",
+   "section": "estimation",
    "modules": [
     "est-kalman",
     "math-ode-dyn"
@@ -10864,7 +10864,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "electronics",
    "modules": [
     "el-wiring",
     "est-sensors",
@@ -11479,7 +11479,7 @@
    "diagram_scripts": 2,
    "task_banks": 2,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-custom",
     "link-elrs"
@@ -11973,7 +11973,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "electronics",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -20352,7 +20352,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "foundation",
    "modules": [
     "ctl-signals",
     "ops-pilot-training"
@@ -23283,7 +23283,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "inav",
+   "section": "foundation",
    "modules": [
     "diag-logs",
     "inav-blackbox"
@@ -23959,7 +23959,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-sitl",
     "diag-troubleshooting"
@@ -24232,7 +24232,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "companion",
+   "section": "electronics",
    "modules": [
     "el-kicad",
     "eng-docs"
@@ -24277,7 +24277,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "electronics",
    "modules": [
     "bf-setup-scratch",
     "el-power-design"
@@ -25069,7 +25069,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "electronics",
    "modules": [
     "el-dronecan",
     "link-telemetry-radios"
@@ -25471,7 +25471,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "companion",
    "modules": [
     "bf-gps-setup",
     "comp-mavlink",
@@ -25496,7 +25496,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "design",
    "modules": [
     "bf-tuning-method",
     "ctl-allocation",
@@ -25571,7 +25571,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "companion",
    "modules": [
     "bf-gps-setup",
     "comp-mavlink",
@@ -25719,7 +25719,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "companion",
    "modules": [
     "ap-ahrs-choice",
     "per-vision-pipeline",
@@ -25819,7 +25819,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "px4",
    "modules": [
     "ap-missions",
     "px4-logs",
@@ -25938,7 +25938,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "design",
+   "section": "px4",
    "modules": [
     "des-thrust-stand",
     "px4-companion-jetson",
@@ -26210,20 +26210,20 @@
    "kind": "fix"
   },
   {
-   "sha": "f1964716",
-   "date": "2026-12-23T08:03:29+00:00",
+   "sha": "45d7b2e8",
+   "date": "2026-12-23T08:00:12+00:00",
    "day": "2026-12-23",
-   "subject": "Explain where each eng-ci-configs lab file goes and how to run the checks (EN/RU/UK)",
+   "subject": "Explain where to type and save the ap-lua lab files and what the SITL harness needs (EN/RU/UK)",
    "modules_touched": 1,
-   "content_lines_added": 11,
+   "content_lines_added": 7,
    "content_lines_removed": 1,
    "i18n_files": 2,
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "ardupilot",
    "modules": [
-    "eng-ci-configs"
+    "ap-lua"
    ],
    "fc_errors": 0,
    "fc_imprecise": 0,
@@ -26233,10 +26233,10 @@
    "kind": "fix"
   },
   {
-   "sha": "38660ad5",
-   "date": "2026-12-23T08:34:37+00:00",
+   "sha": "80c5acad",
+   "date": "2026-12-23T08:33:10+00:00",
    "day": "2026-12-23",
-   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-eng-ci-configs",
+   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-ap-lua",
    "modules_touched": 2,
    "content_lines_added": 64,
    "content_lines_removed": 31,
@@ -26257,8 +26257,8 @@
    "kind": "deepen"
   },
   {
-   "sha": "68881f76",
-   "date": "2026-12-23T08:35:59+00:00",
+   "sha": "836b94f2",
+   "date": "2026-12-23T08:34:33+00:00",
    "day": "2026-12-23",
    "subject": "Republish after merging main",
    "modules_touched": 0,
@@ -26278,10 +26278,10 @@
    "kind": "infra"
   },
   {
-   "sha": "0e26e169",
-   "date": "2026-12-23T08:51:41+00:00",
+   "sha": "e2b6655c",
+   "date": "2026-12-23T08:50:16+00:00",
    "day": "2026-12-23",
-   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-eng-ci-configs",
+   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-ap-lua",
    "modules_touched": 1,
    "content_lines_added": 33,
    "content_lines_removed": 21,
@@ -26301,8 +26301,8 @@
    "kind": "fix"
   },
   {
-   "sha": "c734f2f0",
-   "date": "2026-12-23T08:53:04+00:00",
+   "sha": "f43e1832",
+   "date": "2026-12-23T08:51:38+00:00",
    "day": "2026-12-23",
    "subject": "Republish after merging main",
    "modules_touched": 0,
@@ -26322,33 +26322,10 @@
    "kind": "infra"
   },
   {
-   "sha": "9ce661a0",
-   "date": "2026-12-23T09:24:11+00:00",
+   "sha": "886075f8",
+   "date": "2026-12-23T09:13:26+00:00",
    "day": "2026-12-23",
-   "subject": "eng-ci-configs: imaginary drone Viking (viking, viking-hex) and point to the sample files in examples (RU/UK/EN)",
-   "modules_touched": 1,
-   "content_lines_added": 28,
-   "content_lines_removed": 28,
-   "i18n_files": 2,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "companion",
-   "modules": [
-    "eng-ci-configs"
-   ],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "fix"
-  },
-  {
-   "sha": "5d7d5139",
-   "date": "2026-12-23T09:24:14+00:00",
-   "day": "2026-12-23",
-   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-eng-ci-configs",
+   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-ap-lua",
    "modules_touched": 1,
    "content_lines_added": 3,
    "content_lines_removed": 1,
@@ -26368,8 +26345,8 @@
    "kind": "fix"
   },
   {
-   "sha": "6796a06d",
-   "date": "2026-12-23T09:25:29+00:00",
+   "sha": "5a29330b",
+   "date": "2026-12-23T09:14:46+00:00",
    "day": "2026-12-23",
    "subject": "Republish after merging main",
    "modules_touched": 0,
@@ -26389,43 +26366,24 @@
    "kind": "infra"
   },
   {
-   "sha": "4829d421",
-   "date": "2026-12-23T09:31:37+00:00",
+   "sha": "c26b4108",
+   "date": "2026-12-23T10:04:48+00:00",
    "day": "2026-12-23",
-   "subject": "eng-ci-configs: hexacopter is arduhex (ArduHEX), real hexa X sample, SITL model hexax (RU/UK/EN)",
-   "modules_touched": 1,
-   "content_lines_added": 20,
-   "content_lines_removed": 20,
-   "i18n_files": 2,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "companion",
-   "modules": [
-    "eng-ci-configs"
-   ],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "fix"
-  },
-  {
-   "sha": "8303d829",
-   "date": "2026-12-23T09:31:40+00:00",
-   "day": "2026-12-23",
-   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-eng-ci-configs",
-   "modules_touched": 1,
-   "content_lines_added": 3,
-   "content_lines_removed": 1,
-   "i18n_files": 2,
+   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-ap-lua",
+   "modules_touched": 5,
+   "content_lines_added": 30,
+   "content_lines_removed": 21,
+   "i18n_files": 10,
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
    "section": "electronics",
    "modules": [
-    "el-emi"
+    "bf-cli-automation",
+    "el-emi",
+    "el-power-design",
+    "inav-blackbox",
+    "inav-gps"
    ],
    "fc_errors": 0,
    "fc_imprecise": 0,
