@@ -19,7 +19,7 @@ related:
 next:
   - mav-sdk
 source: i18n/en/content/companion/mav-component.md
-source_hash: 1dfeda6b152c
+source_hash: 0ce7a482feed
 ---
 
 ## summary
@@ -97,10 +97,12 @@ static void send_distance(uart_port_t uart, uint16_t dist_cm) {
 cd examples/mavlink
 python -m pytest -q tests/test_component.py
 ```
+**Что нужно.** `examples/mavlink` — папка репозитория курса (`git clone https://github.com/irreligious86/UAV-Education.git`). Один раз поставьте pymavlink и pytest (`python3 -m pip install pymavlink pytest`, в виртуальном окружении, если pip отвечает `externally-managed-environment`, как в `tools-overview`) и набирайте `python3` там, где в блоке `python`. `2 passed` значит, что прошли оба теста файла.
+
 Прочитайте, что проверяют тесты: compid отправителя, ориентация, диапазон значений.
 
 ### Шаг 2. ArduPilot SITL принимает дальномер
-Запустите SITL (модуль ap-sitl), задайте `RNGFND1_TYPE = 10`, `RNGFND1_ORIENT = 25`, `RNGFND1_MAX = 40` (на 4.6 и раньше — `RNGFND1_MAX_CM = 4000`), перезагрузите. Запустите `virtual_rangefinder.py --master udpin:0.0.0.0:14551` (скрипт слушает отдельный выход SITL/роутера `--out=udp:127.0.0.1:14551` и отвечает на адрес, с которого пришёл поток). Взлетите на 10 м: в Mission Planner `rangefinder1` показывает ~10 м минус «рельеф», в логе — `RFND`. Остановите скрипт — через несколько сотен миллисекунд автопилот должен перестать считать дальномер здоровым.
+Запустите SITL (модуль ap-sitl), задайте `RNGFND1_TYPE = 10`, `RNGFND1_ORIENT = 25`, `RNGFND1_MAX = 40` (на 4.6 и раньше — `RNGFND1_MAX_CM = 4000`), перезагрузите. Запустите `virtual_rangefinder.py --master udpin:0.0.0.0:14551` (скрипт слушает отдельный выход SITL/роутера `--out=udp:127.0.0.1:14551` и отвечает на адрес, с которого пришёл поток; с `sim_vehicle.py` добавьте `--out=udp:127.0.0.1:14551` в его командную строку или наберите `output add 127.0.0.1:14551` в консоли MAVProxy у запущенного SITL). Взлетите на 10 м: в Mission Planner `rangefinder1` показывает ~10 м минус «рельеф», в логе — `RFND`. Остановите скрипт — через несколько сотен миллисекунд автопилот должен перестать считать дальномер здоровым.
 
 ### Шаг 3. Параметр компонента
 Добавьте компоненту параметр `RF_OFFSET_CM` (смещение установки): ответы на `PARAM_REQUEST_LIST`/`READ`/`SET` для своего compid, хранение в JSON-файле. Проверьте, что QGC видит его в группе компонента и что изменение из QGC сразу меняет `DISTANCE_SENSOR`. Учтите: по определению MAVLink `MAV_COMP_ID_PERIPHERAL` (158) — для устройств без протокола параметров; когда у компонента появились параметры, дайте ему другой свободный compid (например, `MAV_COMP_ID_USER1`… или `MAV_COMP_ID_ONBOARD_COMPUTER2` (192) на companion).
