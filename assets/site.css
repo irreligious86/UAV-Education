@@ -460,6 +460,11 @@ body.ready-only .track-module--planned, body.ready-only .gc-card[data-state="pen
 .site-settings__fw { margin: 0; padding: 0; border: 0; display: grid; gap: 2px; min-width: 0; }
 .site-settings__fw legend { padding: 0; margin-bottom: var(--gc-space-1); }
 .site-settings__fw .site-settings__note { margin: var(--gc-space-1) 0 0; }
+/* only the box and its word toggle a firmware: a full-width label flipped it on a click far to the right (Alex 23 Dec) */
+.site-settings__fw .acc-check { width: fit-content; justify-self: start; }
+.site-settings__apply { margin: var(--gc-space-2) 0 0; display: flex; align-items: center; gap: var(--gc-space-2); flex-wrap: wrap; font-size: 13px; }
+.site-settings__apply button { cursor: pointer; }
+.site-settings__apply button:disabled { opacity: .45; cursor: default; }
 .fw-chip { border-style: dashed; }
 .fw-status, .fw-note { font-size: 14px; color: var(--gc-ink-muted); overflow-wrap: anywhere; }
 .fw-note { padding: var(--gc-space-2) var(--gc-space-3); background: var(--gc-surface-100); border: 1px dashed var(--gc-line); border-radius: var(--gc-radius-md); }

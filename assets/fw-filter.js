@@ -149,20 +149,35 @@
     });
   }
 
-  // the checkboxes: show the stored choice; a change saves it the way app.js saves a setting and reloads the page
+  // the checkboxes: show the stored choice. Ticking changes nothing yet; the "apply" button under them saves the new
+  // set the way app.js saves a setting, lets assets/user-data.js send it to the account, and reloads the page
+  var sending = false;
   function toggles(on) {
     var boxes = Array.prototype.slice.call(document.querySelectorAll("[data-fw-toggle]"));
+    var btn = document.querySelector("[data-fw-apply]"), hint = document.querySelector("[data-fw-apply-note]");
+    function ticked() { return boxes.filter(function (x) { return x.checked; }).map(function (x) { return x.getAttribute("data-fw-toggle"); }); }
+    function refresh() {
+      var changed = encode(ticked()) !== encode(enabled());
+      if (btn) btn.disabled = !changed;
+      if (hint) hint.textContent = changed ? T("Изменения ещё не применены.") : "";
+    }
+    boxes.forEach(function (b) { b.checked = on.indexOf(b.getAttribute("data-fw-toggle")) >= 0; });
+    refresh();
+    if (!btn || btn.hasAttribute("data-fw-bound")) return;
+    btn.setAttribute("data-fw-bound", "");
     boxes.forEach(function (b) {
-      b.checked = on.indexOf(b.getAttribute("data-fw-toggle")) >= 0;
-      if (b.hasAttribute("data-fw-bound")) return;
-      b.setAttribute("data-fw-bound", "");
-      b.addEventListener("change", function () {
-        var next = settings();
-        next.firmwarePath = encode(boxes.filter(function (x) { return x.checked; }).map(function (x) { return x.getAttribute("data-fw-toggle"); }));
-        try { localStorage.setItem(KEY, JSON.stringify(next)); } catch (e) { return; }
-        // assets/user-data.js hears the same change event, marks the settings dirty and sends them to the account
-        setTimeout(function () { location.reload(); }, 600);
-      });
+      b.addEventListener("change", function (e) { if (!sending) { e.stopPropagation(); refresh(); } });   // not a saved setting yet
+    });
+    btn.addEventListener("click", function () {
+      var next = settings();
+      next.firmwarePath = encode(ticked());
+      try { localStorage.setItem(KEY, JSON.stringify(next)); } catch (e) { if (hint) hint.textContent = T("Браузер не даёт сохранить настройки (приватный режим?)."); return; }
+      btn.disabled = true;
+      if (hint) hint.textContent = T("Применяю…");
+      sending = true;   // user-data.js marks the settings dirty and pushes them on a change event of a settings control
+      if (boxes[0]) boxes[0].dispatchEvent(new Event("change", { bubbles: true }));
+      sending = false;
+      setTimeout(function () { location.reload(); }, 700);
     });
   }
 

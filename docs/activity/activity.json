@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-23T19:47:41+00:00",
- "head": "cf20c2f7",
+ "generated_at": "2026-12-23T19:56:02+00:00",
+ "head": "91e65968",
  "totals": {
   "day": "2026-12-23",
   "date": "2026-12-23T23:59:59Z",
-  "commits": 69,
+  "commits": 67,
   "modules_added": 0,
   "modules_touched": 178,
   "content_lines_added": 4046,
@@ -15,7 +15,7 @@
   "modules_total": 191,
   "words_total": 866457,
   "diagrams_total": 385,
-  "commits_total": 460,
+  "commits_total": 458,
   "fc_errors_total": 2,
   "fc_imprecise_total": 0,
   "fc_nits_total": 0
@@ -294,7 +294,7 @@
   {
    "day": "2026-12-23",
    "date": "2026-12-23T23:59:59Z",
-   "commits": 69,
+   "commits": 67,
    "modules_added": 0,
    "modules_touched": 178,
    "content_lines_added": 4046,
@@ -6238,7 +6238,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "foundation",
    "modules": [
     "el-dronecan",
     "ops-field"
@@ -6327,7 +6327,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "foundation",
    "modules": [
     "ctl-signals",
     "ops-pilot-training"
@@ -9258,7 +9258,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "inav",
+   "section": "foundation",
    "modules": [
     "diag-logs",
     "inav-blackbox"
@@ -9934,7 +9934,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-sitl",
     "diag-troubleshooting"
@@ -10207,7 +10207,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "companion",
+   "section": "electronics",
    "modules": [
     "el-kicad",
     "eng-docs"
@@ -10252,7 +10252,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "electronics",
    "modules": [
     "bf-setup-scratch",
     "el-power-design"
@@ -11521,7 +11521,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ros2",
+   "section": "estimation",
    "modules": [
     "bf-cli-automation",
     "est-kalman",
@@ -11546,7 +11546,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "estimation",
+   "section": "design",
    "modules": [
     "bf-gps-setup",
     "comp-mavlink",
@@ -11596,7 +11596,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "px4",
    "modules": [
     "mav-component",
     "px4-ros2"
@@ -11694,7 +11694,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "ardupilot",
    "modules": [
     "ap-ahrs-choice",
     "per-vision-pipeline",
@@ -11794,7 +11794,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "ardupilot",
    "modules": [
     "ap-missions",
     "px4-logs",
@@ -11844,7 +11844,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "foundation",
    "modules": [
     "inav-missions",
     "mav-services",
@@ -13048,10 +13048,10 @@
    "kind": "i18n"
   },
   {
-   "sha": "20ec1155",
-   "date": "2026-12-23T19:36:04+00:00",
+   "sha": "0e15d77b",
+   "date": "2026-12-23T21:42:55+02:00",
    "day": "2026-12-23",
-   "subject": "Firmwares: per-lesson tags, four checkboxes in settings, switched-off lessons removed from the page",
+   "subject": "Merge pull request #178 from irreligious86/claude/about-structure",
    "modules_touched": 0,
    "content_lines_added": 0,
    "content_lines_removed": 0,
@@ -13069,10 +13069,10 @@
    "kind": "i18n"
   },
   {
-   "sha": "e0d78858",
-   "date": "2026-12-23T19:44:02+00:00",
+   "sha": "91e65968",
+   "date": "2026-12-23T21:54:01+02:00",
    "day": "2026-12-23",
-   "subject": "About page behind the site mark; course map diagram on the home and about pages; quieter card edges next to the corner marks",
+   "subject": "Merge pull request #179 from irreligious86/claude/about-structure",
    "modules_touched": 0,
    "content_lines_added": 0,
    "content_lines_removed": 0,
@@ -13088,48 +13088,6 @@
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "i18n"
-  },
-  {
-   "sha": "f7b720af",
-   "date": "2026-12-23T19:44:03+00:00",
-   "day": "2026-12-23",
-   "subject": "Merge main",
-   "modules_touched": 0,
-   "content_lines_added": 0,
-   "content_lines_removed": 0,
-   "i18n_files": 0,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "",
-   "modules": [],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "infra"
-  },
-  {
-   "sha": "cf20c2f7",
-   "date": "2026-12-23T19:45:07+00:00",
-   "day": "2026-12-23",
-   "subject": "Republish after merging main",
-   "modules_touched": 0,
-   "content_lines_added": 0,
-   "content_lines_removed": 0,
-   "i18n_files": 0,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "",
-   "modules": [],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "infra"
   }
  ]
 }

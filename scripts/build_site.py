@@ -311,7 +311,8 @@ def lang_switch(base: str = "") -> str:
           <label class="site-settings__row site-settings__lang"><span class="gc-label gc-muted">{_("Язык")}</span><select data-lang-select>{langs}</select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">{_("Оформление")}</span><select data-setting="theme">{themes}</select></label>
           <fieldset class="site-settings__fw"><legend class="gc-label gc-muted">{_("Мои прошивки")}</legend>{fws}
-            <p class="gc-muted site-settings__note">{_("Уроки снятых прошивок убираются со страниц. Общие уроки остаются всегда.")}</p></fieldset>
+            <p class="gc-muted site-settings__note">{_("Уроки снятых прошивок убираются со страниц. Общие уроки остаются всегда.")}</p>
+            <p class="site-settings__apply"><button type="button" class="gc-tag" data-state="ok" data-fw-apply disabled>{_("Применить")}</button> <span class="gc-muted" data-fw-apply-note aria-live="polite"></span></p></fieldset>
           <label class="acc-check"><input type="checkbox" data-lesson-tips checked> {_("Показывать подсказки к ссылкам на уроки")}</label>
           <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> {_("Открывать курс сразу на уроке, где я остановился")}</label>
           <label class="acc-check user-only"><input type="checkbox" data-setting="notesPanel"> {_("Открывать панель конспекта на странице урока")}</label>

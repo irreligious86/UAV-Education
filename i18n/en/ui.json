@@ -1450,5 +1450,8 @@
  "симптом → причина → исправление: искать, когда что-то пошло не так.": "symptom → cause → fix: where to look when something went wrong.",
  "те же уроки, разложенные по прошивкам и стекам, плюс чек-листы, формулы и карточки настройки.": "the same lessons sorted by firmware and stack, plus checklists, formulas and setup cards.",
  "термины с короткими определениями и ссылкой на урок, где термин разобран.": "terms with short definitions and a link to the lesson that explains each.",
- "{a} выключен в настройках: страница открыта для просмотра, а в курсе, поиске и счётчиках этих уроков нет. Чтобы учиться по ней, включи {a} в настройках.": "{a} is switched off in settings: this page is open as a preview, while the course, search and counters leave its lessons out. To study it, switch {a} on in settings."
+ "{a} выключен в настройках: страница открыта для просмотра, а в курсе, поиске и счётчиках этих уроков нет. Чтобы учиться по ней, включи {a} в настройках.": "{a} is switched off in settings: this page is open as a preview, while the course, search and counters leave its lessons out. To study it, switch {a} on in settings.",
+ "Применить": "Apply",
+ "Изменения ещё не применены.": "Changes are not applied yet.",
+ "Применяю…": "Applying…"
 }
