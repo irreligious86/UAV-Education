@@ -297,7 +297,7 @@ async def main():
 asyncio.run(main())
 ```
 
-**How to run it and how to read it.** Save the block as `mavsdk_lab.py` next to the `venv` folder from step 1, start SITL in another terminal and run `./venv/bin/python mavsdk_lab.py`. Without an argument it connects to `tcpout://127.0.0.1:5830`, SITL instance 7 as above; for a SITL started without `-I`, give the address yourself: `./venv/bin/python mavsdk_lab.py tcpout://127.0.0.1:5760`. Each output line starts with the seconds since the script started, then one step: connection, health, arming, takeoff, mission progress, RTL and landing. If a wait runs out, the script stops with `TimeoutError` and the name of the step it was waiting for.
+**How to run it and how to read it.** Save the block as `mavsdk_lab.py` next to the `venv` folder from step 1, start SITL in another terminal and run `./venv/bin/python mavsdk_lab.py`. Without an argument it connects to `tcpout://127.0.0.1:5830`, SITL instance 7 as above; for a SITL started without `-I`, give the address yourself: `./venv/bin/python mavsdk_lab.py tcpout://127.0.0.1:5760` for a bare `arducopter`, or port 5762 under `sim_vehicle.py`, where MAVProxy already holds 5760. Each output line starts with the seconds since the script started, then one step: connection, health, arming, takeoff, mission progress, RTL and landing. If a wait runs out, the script stops with `TimeoutError` and the name of the step it was waiting for.
 
 The run output (MAVSDK 4.2.1, ArduCopter 4.7.2 SITL, November 25, 2026; the `[Error]` line is an ERROR-level log line from the MAVSDK core, which the filter lets through):
 

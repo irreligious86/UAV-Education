@@ -19,7 +19,7 @@ related:
 next:
   - mav-services
 source: i18n/en/content/companion/mav-protocol.md
-source_hash: 9bf98e4b4f8e
+source_hash: 55c0fc2689b1
 ---
 
 ## summary
@@ -124,7 +124,7 @@ python -m pytest -q tests/test_protocol.py
 Напиши `mydialect.xml` с `<include>common.xml</include>` и одним сообщением `PAYLOAD_STATUS` (ID в свободном диапазоне, поля: `uint32_t time_boot_ms`, `float temperature`, `uint8_t state`, `char[16] name`). Сгенерируй Python-библиотеку, отправь сообщение через UDP и прими его вторым скриптом. Посмотри, в каком порядке поля легли на провод, и проверь CRC_EXTRA функцией из шага 2.
 
 ### Шаг 4. Потери по seq
-**Как отвечает поддельный аппарат.** `fake_vehicle.py` (нужен только pymavlink) ждёт на UDP-порту 14560 и отвечает на адрес, с которого пришёл первый пакет, поэтому твой приёмник подключается через `mavutil.mavlink_connection("udpout:127.0.0.1:14560")` и первым шлёт HEARTBEAT. Аппарат сам шлёт HEARTBEAT раз в секунду; PARAM_VALUE приходит только в ответ на PARAM_REQUEST_LIST, так что шли его примерно раз в секунду. Считай только сообщения от системы 1: каждый пропуск в их `seq` (с учётом перехода от 255 к 0) — потерянный пакет.
+**Как отвечает поддельный аппарат.** `fake_vehicle.py` (нужен только pymavlink) ждёт на UDP-порту 14560 и отвечает на адрес, с которого пришёл первый пакет, поэтому твой приёмник подключается через `mavutil.mavlink_connection("udpout:127.0.0.1:14560")` и первым шлёт HEARTBEAT. Аппарат сам шлёт HEARTBEAT раз в секунду; PARAM_VALUE приходит только в ответ на запрос (здесь PARAM_REQUEST_LIST), так что шли его примерно раз в секунду. Считай только сообщения от системы 1: каждый пропуск в их `seq` (с учётом перехода от 255 к 0) — потерянный пакет.
 
 Запусти `fake_vehicle.py --loss 0.2` и напиши приёмник, который по seq считает процент потерь HEARTBEAT/PARAM_VALUE. Сравни с заданным 20 %.
 
