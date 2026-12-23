@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-23T08:45:59+00:00",
- "head": "65067333",
+ "generated_at": "2026-12-23T09:25:28+00:00",
+ "head": "5d7d5139",
  "totals": {
   "day": "2026-12-23",
   "date": "2026-12-23T23:59:59Z",
-  "commits": 38,
+  "commits": 41,
   "modules_added": 0,
-  "modules_touched": 66,
-  "content_lines_added": 586,
-  "content_lines_removed": 191,
+  "modules_touched": 67,
+  "content_lines_added": 625,
+  "content_lines_removed": 220,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 191,
-  "words_total": 862909,
+  "words_total": 863431,
   "diagrams_total": 385,
-  "commits_total": 892,
+  "commits_total": 895,
   "fc_errors_total": 241,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -609,16 +609,16 @@
   {
    "day": "2026-12-23",
    "date": "2026-12-23T23:59:59Z",
-   "commits": 38,
+   "commits": 41,
    "modules_added": 0,
-   "modules_touched": 66,
-   "content_lines_added": 586,
-   "content_lines_removed": 191,
+   "modules_touched": 67,
+   "content_lines_added": 625,
+   "content_lines_removed": 220,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 191,
-   "words_total": 862909,
+   "words_total": 863431,
    "diagrams_total": 385
   }
  ],
@@ -4002,7 +4002,7 @@
    "section": "companion",
    "title": "Companion",
    "modules": 35,
-   "words": 120249
+   "words": 120771
   },
   {
    "day": "2026-12-23",
@@ -4922,7 +4922,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 6,
-   "section": "tools",
+   "section": "electronics",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -6346,7 +6346,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "foundation",
    "modules": [
     "comp-esp32",
     "comp-raspberry",
@@ -7400,7 +7400,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -7426,7 +7426,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "foundation",
    "modules": [
     "ap-logs",
     "data-python",
@@ -7452,7 +7452,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "foundation",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -7504,7 +7504,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "foundation",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -7557,7 +7557,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "foundation",
    "modules": [
     "comp-intro",
     "eng-systems",
@@ -11973,7 +11973,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "companion",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -16937,7 +16937,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "ardupilot",
    "modules": [
     "ap-ekf",
     "ap-intro",
@@ -23959,7 +23959,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-sitl",
     "diag-troubleshooting"
@@ -25621,7 +25621,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "companion",
    "modules": [
     "mav-component",
     "px4-ros2"
@@ -25719,7 +25719,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "companion",
    "modules": [
     "ap-ahrs-choice",
     "per-vision-pipeline",
@@ -25869,7 +25869,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "foundation",
    "modules": [
     "inav-missions",
     "mav-services",
@@ -25938,7 +25938,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ros2",
+   "section": "px4",
    "modules": [
     "des-thrust-stand",
     "px4-companion-jetson",
@@ -26210,20 +26210,20 @@
    "kind": "fix"
   },
   {
-   "sha": "16058483",
-   "date": "2026-12-23T07:48:02+00:00",
+   "sha": "f1964716",
+   "date": "2026-12-23T08:03:29+00:00",
    "day": "2026-12-23",
-   "subject": "Explain how to run calib_lab.py in el-measure and enter your own readings (EN/RU/UK)",
+   "subject": "Explain where each eng-ci-configs lab file goes and how to run the checks (EN/RU/UK)",
    "modules_touched": 1,
-   "content_lines_added": 3,
+   "content_lines_added": 11,
    "content_lines_removed": 1,
    "i18n_files": 2,
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "companion",
    "modules": [
-    "el-measure"
+    "eng-ci-configs"
    ],
    "fc_errors": 0,
    "fc_imprecise": 0,
@@ -26233,20 +26233,21 @@
    "kind": "fix"
   },
   {
-   "sha": "0dd7e0f1",
-   "date": "2026-12-23T08:18:52+00:00",
+   "sha": "38660ad5",
+   "date": "2026-12-23T08:34:37+00:00",
    "day": "2026-12-23",
-   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-el-measure",
-   "modules_touched": 1,
-   "content_lines_added": 51,
-   "content_lines_removed": 28,
-   "i18n_files": 6,
+   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-eng-ci-configs",
+   "modules_touched": 2,
+   "content_lines_added": 64,
+   "content_lines_removed": 31,
+   "i18n_files": 8,
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 1,
    "section": "betaflight",
    "modules": [
-    "bf-adjustments"
+    "bf-adjustments",
+    "bf-modes-osd"
    ],
    "fc_errors": 0,
    "fc_imprecise": 0,
@@ -26256,8 +26257,8 @@
    "kind": "deepen"
   },
   {
-   "sha": "a053f6fe",
-   "date": "2026-12-23T08:20:16+00:00",
+   "sha": "68881f76",
+   "date": "2026-12-23T08:35:59+00:00",
    "day": "2026-12-23",
    "subject": "Republish after merging main",
    "modules_touched": 0,
@@ -26277,20 +26278,19 @@
    "kind": "infra"
   },
   {
-   "sha": "65067333",
-   "date": "2026-12-23T08:44:38+00:00",
+   "sha": "0e26e169",
+   "date": "2026-12-23T08:51:41+00:00",
    "day": "2026-12-23",
-   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-el-measure",
-   "modules_touched": 2,
-   "content_lines_added": 46,
-   "content_lines_removed": 24,
-   "i18n_files": 4,
+   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-eng-ci-configs",
+   "modules_touched": 1,
+   "content_lines_added": 33,
+   "content_lines_removed": 21,
+   "i18n_files": 2,
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
    "section": "betaflight",
    "modules": [
-    "bf-modes-osd",
     "bf-servos-pwm"
    ],
    "fc_errors": 0,
@@ -26298,7 +26298,74 @@
    "fc_nits": 0,
    "modules_added": 0,
    "modules_added_ids": [],
-   "kind": "deepen"
+   "kind": "fix"
+  },
+  {
+   "sha": "c734f2f0",
+   "date": "2026-12-23T08:53:04+00:00",
+   "day": "2026-12-23",
+   "subject": "Republish after merging main",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "infra"
+  },
+  {
+   "sha": "9ce661a0",
+   "date": "2026-12-23T09:24:11+00:00",
+   "day": "2026-12-23",
+   "subject": "eng-ci-configs: imaginary drone Viking (viking, viking-hex) and point to the sample files in examples (RU/UK/EN)",
+   "modules_touched": 1,
+   "content_lines_added": 28,
+   "content_lines_removed": 28,
+   "i18n_files": 2,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "companion",
+   "modules": [
+    "eng-ci-configs"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "5d7d5139",
+   "date": "2026-12-23T09:24:14+00:00",
+   "day": "2026-12-23",
+   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-eng-ci-configs",
+   "modules_touched": 1,
+   "content_lines_added": 3,
+   "content_lines_removed": 1,
+   "i18n_files": 2,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "electronics",
+   "modules": [
+    "el-measure"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
   }
  ]
 }
