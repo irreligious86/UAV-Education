@@ -133,6 +133,9 @@ def look(pitch, yaw, lock_yaw=False):
 look(-90, 0)          # nadir
 look(-30, 45, True)   # 45° from north, held while the vehicle turns
 ```
+
+**How to run it.** This is a small Python program that talks MAVLink to the autopilot and turns the gimbal. Run ArduPilot SITL with the simulated gimbal from step 1 first; no real vehicle is needed. Save the block as `gimbal_look.py` in a folder of your own, install the library with `python3 -m pip install pymavlink` (if pip answers `externally-managed-environment`, make a virtual environment first, as in `tools-overview`), open a second terminal in that folder and type `python3 gimbal_look.py`. The script listens on UDP port 14550, where SITL sends its telemetry; if a ground station already uses 14550, type `output add 127.0.0.1:14551` in the MAVProxy console and change 14550 to 14551 in the script. It waits for the first heartbeat, points the camera straight down, then 30° down and 45° from north with the yaw locked, and after each command prints the answer. A good answer looks like `COMMAND_ACK {command : 1000, result : 0, …}`: 1000 is `MAV_CMD_DO_GIMBAL_MANAGER_PITCHYAW`, and result 0 means ACCEPTED. `None` means no answer came within 3 s: check the port and that the gimbal from step 1 is set up.
+
 Check that `COMMAND_ACK` = ACCEPTED and the orientation in `GIMBAL_DEVICE_ATTITUDE_STATUS`. Turn the vehicle in yaw in both modes and describe the difference. On PX4, without a prior `MAV_CMD_DO_GIMBAL_MANAGER_CONFIGURE` (taking control with your sysid/compid) the answer will be `DENIED`: commands are accepted only from the source that has control (`px4-camera-gimbal`).
 
 ### Step 4. A mission with an ROI and capture
