@@ -188,7 +188,7 @@
 <p>На Pixhawk 6X companion подключён к TELEM2 (<code>/dev/ttyS4</code>). Нужно, чтобы карта с этими файлами давала на любом борту парка:</p>
 <ul><li>(а) MAVLink в режиме Onboard на TELEM2 по умолчанию, но если оператор отключил порт в QGC — отключение должно сохраниться;</li><li>(б) <code>SDLOG_PROFILE</code> = 1 всегда, что бы ни записали в QGC;</li><li>(в) поток <code>HIGHRES_IMU</code> на TELEM2 с частотой 100 Гц.</li></ul>
 <p>Напиши оба файла. Затем расставь по порядку выполнения:</p>
-<ol><li><code>extras.txt</code></li><li>запуск <code>commander</code></li><li><code>param import</code></li><li><code>rc.serial</code></li><li>airframe</li><li><code>config.txt</code></li><li>запуск логгера</li></ol>
+<ul><li><code>extras.txt</code></li><li>запуск <code>commander</code></li><li><code>param import</code></li><li><code>rc.serial</code></li><li>airframe</li><li><code>config.txt</code></li><li>запуск логгера</li></ul>
 <p>Объясни, почему (а) сработает в ту же загрузку.</p>
 <h4 id="shag-4-tri-opasnykh-shaga-v-reglamente" class="md-subheading">Шаг 4. Три опасных шага в регламенте</h4>
 <p>Учебный пример, собран вручную. Найди три опасных или нерабочих шага; остальные верны.</p>

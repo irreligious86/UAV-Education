@@ -27,7 +27,7 @@ related:
 next:
   - px4-hardware-peripherals
 source: i18n/en/content/px4/px4-console-params.md
-source_hash: 97bbc39b7de4
+source_hash: 776638321a62
 ---
 
 ## summary
@@ -372,13 +372,13 @@ QGC при загрузке `.params` отказывается от файла �
 - (в) поток `HIGHRES_IMU` на TELEM2 с частотой 100 Гц.
 
 Напиши оба файла. Затем расставь по порядку выполнения:
-1. `extras.txt`
-2. запуск `commander`
-3. `param import`
-4. `rc.serial`
-5. airframe
-6. `config.txt`
-7. запуск логгера
+- `extras.txt`
+- запуск `commander`
+- `param import`
+- `rc.serial`
+- airframe
+- `config.txt`
+- запуск логгера
 Объясни, почему (а) сработает в ту же загрузку.
 
 ### Шаг 4. Три опасных шага в регламенте

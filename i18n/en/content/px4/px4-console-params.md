@@ -370,13 +370,13 @@ On a Pixhawk 6X the companion is connected to TELEM2 (`/dev/ttyS4`). A card with
 - (c) a `HIGHRES_IMU` stream on TELEM2 at 100 Hz.
 
 Write both files. Then put these in execution order:
-1. `extras.txt`
-2. starting `commander`
-3. `param import`
-4. `rc.serial`
-5. the airframe
-6. `config.txt`
-7. starting the logger
+- `extras.txt`
+- starting `commander`
+- `param import`
+- `rc.serial`
+- the airframe
+- `config.txt`
+- starting the logger
 Explain why (a) takes effect on the same boot.
 
 ### Step 4. Three dangerous steps in a procedure

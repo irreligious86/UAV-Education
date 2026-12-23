@@ -189,7 +189,7 @@
 <p>On a Pixhawk 6X the companion is connected to TELEM2 (<code>/dev/ttyS4</code>). A card with these files must give every vehicle in the fleet:</p>
 <ul><li>(a) MAVLink in Onboard mode on TELEM2 by default, but if the operator disabled the port in QGC, that must stick;</li><li>(b) <code>SDLOG_PROFILE</code> = 1 always, whatever is written from QGC;</li><li>(c) a <code>HIGHRES_IMU</code> stream on TELEM2 at 100 Hz.</li></ul>
 <p>Write both files. Then put these in execution order:</p>
-<ol><li><code>extras.txt</code></li><li>starting <code>commander</code></li><li><code>param import</code></li><li><code>rc.serial</code></li><li>the airframe</li><li><code>config.txt</code></li><li>starting the logger</li></ol>
+<ul><li><code>extras.txt</code></li><li>starting <code>commander</code></li><li><code>param import</code></li><li><code>rc.serial</code></li><li>the airframe</li><li><code>config.txt</code></li><li>starting the logger</li></ul>
 <p>Explain why (a) takes effect on the same boot.</p>
 <h4 id="shag-4-tri-opasnykh-shaga-v-reglamente" class="md-subheading">Step 4. Three dangerous steps in a procedure</h4>
 <p>A training example, put together by hand. Find the three dangerous or broken steps; the rest are correct.</p>
