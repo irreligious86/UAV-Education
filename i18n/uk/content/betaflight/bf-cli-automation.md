@@ -17,7 +17,7 @@ related:
   - eng-ci-configs
 next: []
 source: i18n/en/content/betaflight/bf-cli-automation.md
-source_hash: 306536d74781
+source_hash: 6a01661ba018
 ---
 
 ## summary
@@ -117,9 +117,9 @@ def cli(port, cmds, timeout=3.0):
 ports = glob.glob("/dev/ttyACM*")                              # Linux; Windows: COM*
 for p in ports:
     name = cli(p, ["get craft_name"])
-    if re.search(r"^craft_name = viking7\r?$", name, re.M):   # anchored: not viking70
+    if re.search(r"^craft_name = viking\r?$", name, re.M):   # anchored: not vikings
         text = cli(p, ["version", "diff all"])
-        open("viking7/betaflight/diff-all.txt", "w").write(text)
+        open("viking/betaflight/diff-all.txt", "w").write(text)
         break
 else:
     sys.exit("craft not found")
@@ -296,7 +296,7 @@ def parse_diff(text):
     return out
 
 
-CHANGES = {"craft_name": "viking2", "failsafe_delay": "10",
+CHANGES = {"craft_name": "viking", "failsafe_delay": "10",
            "failsafe_procedure": "GPS-RESCUE", "d_roll": "30", "d_min_roll": "20"}
 
 PROCS = []
@@ -328,7 +328,7 @@ def run(bin453, bin2025, work):
         got = get(p, k)
         print(f"   {'OK  ' if got == v else 'FAIL'} {k:20s} wrote {v:10s} read {got}")
     diff453, _ = cli(p, "diff all", timeout=15)
-    open(os.path.join(work, "viking2_4.5.3_diff.txt"), "w").write(diff453 + "\n")
+    open(os.path.join(work, "viking_4.5.3_diff.txt"), "w").write(diff453 + "\n")
     print(f"   diff all: {len(diff453.splitlines())} lines saved")
     p.close(); proc.terminate(); proc.wait()
 
@@ -355,7 +355,7 @@ def run(bin453, bin2025, work):
         got = get(p, k)
         print(f"   {'OK  ' if got == v else 'FAIL'} {k:20s} wrote {v:10s} read {got}")
     diff2025, _ = cli(p, "diff all", timeout=15)
-    open(os.path.join(work, "viking2_2025.12.5_diff.txt"), "w").write(diff2025 + "\n")
+    open(os.path.join(work, "viking_2025.12.5_diff.txt"), "w").write(diff2025 + "\n")
     p.write(b"exit noreboot\n"); time.sleep(1.0)
     print("  ", p.read(4096).decode().strip().replace("\r\n", " | "),
           "| SITL alive:", proc.poll() is None, "| MSP_NAME:", identify(p)["name"])
@@ -386,7 +386,7 @@ if __name__ == "__main__":
    {'api': '1.46', 'variant': 'BTFL', 'version': '4.5.3', 'name': '', 'uid': '000000000100000002000000'}
 == 2. CLI: batch of set, then save
    Command batch started
-   craft_name set to viking2
+   craft_name set to viking
    failsafe_delay set to 10
    failsafe_procedure set to GPS-RESCUE
    d_roll set to 30
@@ -394,9 +394,9 @@ if __name__ == "__main__":
    Command batch ended
    save -> FC reboots, SITL exit code 0
 == 3. after reboot: find by MSP_NAME, re-read every key with get
-   MSP_NAME = viking2
+   MSP_NAME = viking
    raw `get d_roll`: align_board_roll = 0 | Allowed range: -180 - 360 |  | d_roll = 30 | profile 0 | Allowed range: 0 - 250 | Default value: 40
-   OK   craft_name           wrote viking2    read viking2
+   OK   craft_name           wrote viking     read viking
    OK   failsafe_delay       wrote 10         read 10
    OK   failsafe_procedure   wrote GPS-RESCUE read GPS-RESCUE
    OK   d_roll               wrote 30         read 30
@@ -408,12 +408,12 @@ if __name__ == "__main__":
    ###ERROR IN save: ERRORS WERE DETECTED - PLEASE REVIEW BEFORE CONTINUING### | ###ERROR IN save: PLEASE FIX ERRORS THEN 'SAVE'###
 == 5. 'port' by renaming d_min_roll -> d_max_roll, save noreboot
    # saving
-   OK   craft_name           wrote viking2    read viking2
+   OK   craft_name           wrote viking     read viking
    OK   failsafe_delay       wrote 10         read 10
    FAIL failsafe_procedure   wrote GPS-RESCUE read DROP
    OK   d_roll               wrote 30         read 30
    FAIL d_max_roll           wrote 20         read 0
-   exit noreboot |  | # leaving CLI mode, no reboot | SITL alive: True | MSP_NAME: viking2
+   exit noreboot |  | # leaving CLI mode, no reboot | SITL alive: True | MSP_NAME: viking
    STX/ETX: b'\x02failsafe_delay = 10\r\nAllowed range: 1 - 200\r\nDefault value: 15\r\n\x03'
 == 6. semantic diff 4.5.3 -> 2025.12.5 (by key, not by text line)
    master     failsafe_procedure   GPS-RESCUE -> -
@@ -434,7 +434,7 @@ if __name__ == "__main__":
 ### Крок 4. Зберігати конфіги як код
 1. Папка на кожен дрон, усередині `configs/` і `logs/`.
 2. Ім'я файлу: `<дрон>_<плата>_<РРРР-ММ-ДД>_diff.txt` — сортування за іменем = сортування за датою.
-3. Перед змінами — бекап, після — новий `diff all` (`viking2_after_diff.txt`, тією самою командою, що й бекап); порівнювати їх звичайним `git diff`. Саме `diff all`, а не просто `diff`: простий `diff` зберігає лише поточний PID- і рейт-профіль, решта три пари профілів у бекап не потраплять.
+3. Перед змінами — бекап, після — новий `diff all` (`viking_after_diff.txt`, тією самою командою, що й бекап); порівнювати їх звичайним `git diff`. Саме `diff all`, а не просто `diff`: простий `diff` зберігає лише поточний PID- і рейт-профіль, решта три пари профілів у бекап не потраплять.
 4. Рядок `# Betaflight / … <дата збірки>` перед комітом лиши, але порівнюй файли за ключами (`parse_diff` зі скрипта): дата збірки міняється після кожного перепрошивання і в порядковому diff має вигляд зміни конфігу.
 
 ### Перехід на реальне залізо
@@ -465,17 +465,17 @@ def find_craft(name, ports=None):
 
 if __name__ == "__main__":
     print(find_craft(sys.argv[1], sys.argv[2:] or None))
-# python3 find_craft.py viking2 socket://127.0.0.1:5768 socket://127.0.0.1:5761   (SITL 2025.12.5 running)
+# python3 find_craft.py viking socket://127.0.0.1:5768 socket://127.0.0.1:5761   (SITL 2025.12.5 running)
 #   socket://127.0.0.1:5768: no MSP (SerialException)
-#   socket://127.0.0.1:5761: BTFL 25.12.5 name='viking2' uid=000000000100000002000000
-# ('socket://127.0.0.1:5761', {'api': '1.47', 'variant': 'BTFL', 'version': '25.12.5', 'name': 'viking2', 'uid': '000000000100000002000000'})
+#   socket://127.0.0.1:5761: BTFL 25.12.5 name='viking' uid=000000000100000002000000
+# ('socket://127.0.0.1:5761', {'api': '1.47', 'variant': 'BTFL', 'version': '25.12.5', 'name': 'viking', 'uid': '000000000100000002000000'})
 ```
 
 Потім на кожній платі: бекап `diff all`, пакет `set` із `CHANGES`, `save`, пошук порту заново (на Windows номер COM може змінитися; чекай до 10 с у циклі — орієнтир курсу), перечитування кожного ключа. Перервати: плата не знайшлася за 10 с після `save` — не повторювати запис, перепідключити USB і почати з бекапу; будь-який рядок `###ERROR` у пакеті — не слати `save`. Критерії на залізі: обидві плати знайдено за іменем без входу в CLI; після `save` кожен ключ із `CHANGES` перечитано зі статусом `OK` або поясненим `FAIL` (виправлення прошивкою, яке ти можеш назвати за таблицею вище); `diff all` до і після різниться рівно рядками з `CHANGES` і нічим більше; прогін на другій платі йде без правки коду — міняється лише `craft_name` в аргументах.
 
 Самоперевірка: лабораторну виконано, коли (SITL) обидві версії зібрано і вони відповідають через MSP: 4.5.3 — API 1.46 і версія `4.5.3`, 2025.12.5 — API 1.47 і версія `25.12.5`; після `save` на 4.5.3 процес завершується з кодом 0, а після перезапуску всі п'ять ключів — `OK`; вставлення `diff all` 4.5.3 у 2025.12.5 дає рівно одну помилку `INVALID NAME: d_min_roll = 20` і відмову `save`; після перейменування рівно два `FAIL` — `failsafe_procedure → DROP` і `d_max_roll → 0`; запит STX/ETX повертає `failsafe_delay = 10`, обрамлений байтами `\x02` і `\x03`; порівняння за ключами виводить 4 рядки. На залізі — критерії з розділу «Перехід на реальне залізо».
 
-**Еталон для самоперевірки.** Правильний вивід збігається з наведеним вище, крім дати збірки в рядку версії й хешу коміту. Типові хибні: (1) на кроці 3 `FAIL d_roll … read 0` — відповідь `get` розібрано без якоря, збігся рядок `align_board_roll`; (2) крок 1 одразу показує `25.12.5` і `name: viking2` — на порту 5761 відповів SITL 2025.12, що лишився з минулого запуску, а свій не зміг зайняти порт; (3) скрипт зависає після `exit noreboot` — після виходу з CLI запрошення немає, читати треба за таймаутом, а не до `# `; (4) на 4.5.3 немає жодного `FAIL`, а ти чекав виправлення failsafe — у 4.5.3 немає перевірки «значення поза переліком → DROP», а правило «GPS-RESCUE без feature GPS» у SITL не зібрано (GPS у SITL немає); на польотній платі з GPS-збіркою воно спрацює.
+**Еталон для самоперевірки.** Правильний вивід збігається з наведеним вище, крім дати збірки в рядку версії й хешу коміту. Типові хибні: (1) на кроці 3 `FAIL d_roll … read 0` — відповідь `get` розібрано без якоря, збігся рядок `align_board_roll`; (2) крок 1 одразу показує `25.12.5` і `name: viking` — на порту 5761 відповів SITL 2025.12, що лишився з минулого запуску, а свій не зміг зайняти порт; (3) скрипт зависає після `exit noreboot` — після виходу з CLI запрошення немає, читати треба за таймаутом, а не до `# `; (4) на 4.5.3 немає жодного `FAIL`, а ти чекав виправлення failsafe — у 4.5.3 немає перевірки «значення поза переліком → DROP», а правило «GPS-RESCUE без feature GPS» у SITL не зібрано (GPS у SITL немає); на польотній платі з GPS-збіркою воно спрацює.
 
 ## diagnostics
 - **Симптом:** скрипт «загубив» дрон після save
