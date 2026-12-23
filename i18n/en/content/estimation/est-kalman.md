@@ -180,6 +180,8 @@ report()
 ```
 Expected: a bias of about 0.2 by the end of the flight, an altitude error well below the 0.3 m baro noise, a mean NIS of about 1. With `seed=0` it prints `bias: 0.202 RMS h error: 0.044 NIS mean: 1.0 | 20-30 s: mean error: 0.014 max |error|: 0.1 NIS mean: 0.95 rejected: 1`.
 
+**How to run it and how to read it.** Save both blocks one after the other into one file, `kalman_lab.py`, install numpy once (`python3 -m pip install numpy`, in a virtual environment if pip answers `externally-managed-environment`, as in `tools-overview`) and run `python3 kalman_lab.py`. The `report()` call at the end prints one line: the bias estimate at the end of the flight, the RMS altitude error and the mean NIS for the whole flight, then, after `|`, the same for the 20–30 s window plus `rejected`, the number of baro readings in that window that the 3σ gate threw out. NIS is the squared normalized innovation: a mean near 1 means the filter's own uncertainty matches the real errors.
+
 ### Step 1b. The Q and R knobs
 Four settings: the baseline `report()`, `report(q_acc=5)` (×10), `report(q_acc=0.05)` (×0.1), `report(r_baro=0.9)` (×10). Run each on three signals: quiet (`bias_step` not set), with an accelerometer error jump `bias_step=0.5`, and with a jump `bias_step=1.0`, for example `report(0.5, q_acc=0.05)`. The jump is a model error, exactly what Q is supposed to cover: from second 20 the accelerometer reads 0.5 or 1 m/s² high (this is what vibration after a change in motor regime or sensor warm-up does), while the filter expects only slow drift from the bias (`q_bias`).
 
@@ -201,6 +203,8 @@ On the quiet signal the model is almost exact: the accelerometer measures the ma
 | jump 1.0 | `r_baro` ×10 | 0.355 m | 0.24 | 0.765 m | 1.21 m | 0.86 | 0 |
 
 The numbers are the output of `report` with `seed=0`; with the same seed yours should match to the last digit. State in one line what each knob does (this is exactly what `EK3_ACC_P_NSE` and `EK3_ALT_M_NSE` do), and separately: which number in the table shows that Q is too small, and why the quiet signal does not show it.
+
+**How to run the twelve variants.** Replace the last line `report()` of `kalman_lab.py` with the calls you need, one per line (for example `report(0.5, q_acc=0.05)`), or run `python3 -i kalman_lab.py` and type them one at a time at the `>>>` prompt. Each call prints one line in the format of step 1, and each line gives one row of the table.
 
 ### Step 2. A barometer outlier
 On the quiet signal (`t, h_true, acc, baro = make()`), insert a +5 m jump into `baro` for 1 s (prop wash, a door): without the gate the estimate jumps; with the gate the measurement is rejected, the normalized innovation is > 3, and the estimate follows the accelerometer. Make the jump long (10 s): the filter eventually "gives in," as it should (gates do not protect against a systematic error).
