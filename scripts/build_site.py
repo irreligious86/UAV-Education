@@ -480,7 +480,7 @@ def layout(*, title: str, base: str, body: str, active: str, description: str = 
 <body class="gc-root{' page-lesson' if '<article class="module"' in body else ' page-wide'}{' has-lessonbar' if subbar else ''}" data-base="{base}" data-root="{a}"{sec_attr(section)}{f' data-fw-page="{esc(fw)}"' if fw else ""}>
   <header class="site-header">
     <div class="gc-container site-header__inner">
-      <a class="site-brand" href="{base}index.html">{BRAND_MARK}<span class="site-brand__name">{SITE_TITLE}</span></a>
+      <a class="site-brand" href="{base}pages/about.html" title="{_("О курсе")}">{BRAND_MARK}<span class="site-brand__name">{SITE_TITLE}</span></a>
       <nav class="gc-nav" aria-label="{_('Разделы сайта')}">
 {nav}
       </nav>
@@ -688,6 +688,80 @@ def render_path(p: dict, model: dict) -> str:
                   fw=p["id"] if p["id"] in FIRMWARES else "")
 
 
+def course_map(model: dict, base: str) -> str:
+    """The course at a glance (Alex 23 Dec): one shared base, then two ways through the same lessons — by firmware
+    (four paths) or by skill (the tracks in order) — and the practice that closes it. Every cell is a link.
+    A firmware's cell carries data-fw, so a switched-off firmware leaves the picture too (assets/fw-filter.js)."""
+    tracks = [g for g in model["groups"] if g["kind"] == "track"]
+    first, rest = tracks[0], tracks[1:]
+    home = f"{base}index.html"
+    fws = "".join(
+        f'<a class="gc-card cmap__node cmap__node--fw" href="{base}path/{esc(p["id"])}.html"{sec_attr(p["id"])}{fw_attr(p["id"])}>'
+        f'<strong>{esc(p["title"])}</strong><span>{esc(p["subtitle"])}</span>'
+        f'<span class="cmap__meta">{_("{n} шагов", n=path_step_count(p))}</span></a>' for p in model["paths"])
+    skills = "".join(
+        f'<li><a class="gc-card cmap__node cmap__node--step" href="{home}#track-{esc(g["id"])}"><b>{g["index"] + 1:02d}</b>'
+        f'<strong>{esc(g["title"])}</strong><span class="cmap__meta">{esc(g.get("level", ""))}</span></a></li>' for g in rest)
+    n_caps = sum(1 for g in model["groups"] if g.get("capstone"))
+    return f"""    <figure class="cmap" aria-label="{_("Как устроен курс")}">
+      <div class="cmap__row">
+        <p class="cmap__label"><b>1</b>{_("Основа — нужна всем")}</p>
+        <a class="gc-card cmap__node cmap__node--base" href="{home}#track-{esc(first["id"])}"><strong>{esc(first["title"])}</strong>
+          <span>{esc(first.get("goal", ""))}</span><span class="cmap__meta">{esc(first.get("level", ""))} · {_("{n} модулей", n=len(first["moduleIds"]))}</span></a>
+      </div>
+      <div class="cmap__row cmap__row--fork">
+        <p class="cmap__label"><b>2</b>{_("Дальше — одним из двух способов")}</p>
+        <div class="cmap__fork">
+          <section class="cmap__way"><h3>{_("По прошивке")}</h3>
+            <p>{_("Выбираешь свою прошивку и идёшь по шагам к результату: аппарат настроен и летает.")}</p>
+            <div class="cmap__fws">{fws}</div></section>
+          <p class="cmap__or" aria-hidden="true">{_("или")}</p>
+          <section class="cmap__way"><h3>{_("По навыкам")}</h3>
+            <p>{_("Идёшь по трекам подряд, все прошивки вперемешку: чтобы понимать, а не только настраивать.")}</p>
+            <ol class="cmap__steps">{skills}</ol></section>
+        </div>
+        <p class="cmap__note">{_("Уроки одни и те же: пройденный засчитывается и в пути, и в треке.")}</p>
+      </div>
+      <div class="cmap__row">
+        <p class="cmap__label"><b>3</b>{_("Закрепи практикой")}</p>
+        <div class="cmap__ends">
+          <a class="gc-card cmap__node" href="{base}projects/index.html"><strong>{_("Проекты")}</strong><span class="cmap__meta">{_("{n} программных проектов", n=len(model.get("projects", [])))}</span></a>
+          <a class="gc-card cmap__node" href="{home}#tracks"><strong>{_("Итоговые проекты треков")}</strong><span class="cmap__meta">{n_caps}</span></a>
+          <a class="gc-card cmap__node" href="{base}pages/qualification.html"><strong>{_("Практическая квалификация")}</strong><span class="cmap__meta">{_("зачёт по делу")}</span></a>
+        </div>
+      </div>
+    </figure>"""
+
+
+def render_about(model: dict) -> str:
+    """What the course is and how to use it: the page the site mark leads to (Alex 23 Dec). The "Курс" tab is the map."""
+    base = "../"
+    where = "".join(f'<li><a href="{href}">{label}</a> — {text}</li>' for href, label, text in (
+        ("../index.html", _("Курс"), _("карта: пути по прошивкам, треки по навыкам и твой прогресс.")),
+        ("../ref/index.html", _("Справочник"), _("те же уроки, разложенные по прошивкам и стекам, плюс чек-листы, формулы и карточки настройки.")),
+        ("glossary.html", _("Глоссарий"), _("термины с короткими определениями и ссылкой на урок, где термин разобран.")),
+        ("fails.html", _("Журнал фейлов"), _("симптом → причина → исправление: искать, когда что-то пошло не так.")),
+        ("search.html", _("Поиск"), _("по всему тексту уроков: параметр, термин или симптом своими словами.")),
+        ("account.html", _("Кабинет"), _("прогресс, закладки, конспекты и экзамены; с аккаунтом они есть на любом устройстве.")),
+    ))
+    body = f"""    <p class="gc-breadcrumb"><a href="../index.html">{_("Курс")}</a><span>{_("О курсе")}</span></p>
+    <h1 class="gc-display">{_("О курсе")}</h1>
+    <p class="module-lead">{_("От «почему он летает» до настройки по логам, автономных миссий и своего кода на борту.")}</p>
+    <p><a class="gc-tag" data-state="ok" href="../index.html">{_("Открыть карту курса")} →</a></p>
+    <h2 class="gc-title section-title">{_("Как устроен курс")}</h2>
+{course_map(model, base)}
+    <div class="gc-prose module-body about">
+      <h2>{_("Как учиться")}</h2>
+      <p>{_("Курс рассчитан на самостоятельное прохождение: наставника и проверяющего нет, весь процесс — на этих страницах. Цикл одного модуля: теория → практика по шагам → самопроверка по критериям в конце практики (число, лог или тест, которые ты получаешь сам) → квиз → расчётные задачи → чек-лист. Модуль отмечаешь пройденным ты сам, когда сошлись критерии и пройдены квиз и задачи. Итоговый проект пути проверяешь по его критериям готовности, автотестам и рубрике самооценки.")}</p>
+      <p>{_("Пути по прошивкам независимы: можно идти по нескольким параллельно в своём темпе — у каждого свой прогресс и своя кнопка «Продолжить». Общие модули засчитываются во всех путях сразу.")}</p>
+      <h2>{_("Свои прошивки")}</h2>
+      <p>{_("В настройках (значок ⚙ вверху справа) отметь прошивки, которые изучаешь. Уроки остальных прошивок уберутся со страниц, общие уроки останутся. Урок, который касается двух прошивок, остаётся, пока отмечена хотя бы одна из них.")}</p>
+      <h2>{_("Что где лежит")}</h2>
+      <ul>{where}</ul>
+    </div>"""
+    return layout(title=_("О курсе"), base=base, body=body, active="about")
+
+
 def render_home(model: dict) -> str:
     base = ""
     tracks = [g for g in model["groups"] if g["kind"] == "track"]
@@ -714,9 +788,10 @@ def render_home(model: dict) -> str:
     </section>
 
     <section class="choose" aria-labelledby="choose-title">
-      <h2 class="gc-title" id="choose-title">{_("Как учиться")}</h2>
-      <p>{_("Курс рассчитан на самостоятельное прохождение: наставника и проверяющего нет, весь процесс — на этих страницах. Цикл одного модуля: теория → практика по шагам → самопроверка по критериям в конце практики (число, лог или тест, которые ты получаешь сам) → квиз → расчётные задачи → чек-лист. Модуль отмечаешь пройденным ты сам, когда сошлись критерии и пройдены квиз и задачи. Итоговый проект пути проверяешь по его критериям готовности, автотестам и рубрике самооценки.")}</p>
-      <p class="gc-muted">{_("Пути по прошивкам независимы: можно идти по нескольким параллельно в своём темпе — у каждого свой прогресс и своя кнопка «Продолжить». Общие модули засчитываются во всех путях сразу.")}</p>
+      <h2 class="gc-title" id="choose-title">{_("Как устроен курс")}</h2>
+{course_map(model, base)}
+      <p class="gc-muted"><a href="pages/about.html">{_("Как учиться и что где лежит")} →</a></p>
+      <h2 class="gc-title section-title" id="paths">{_("Пути по прошивкам")}</h2>
       <div class="gc-grid path-grid">
 {chr(10).join(render_path_card(p, model, base) for p in model["paths"])}
       </div>
@@ -2626,6 +2701,7 @@ def build_language(code: str) -> dict:
             bank = json.loads(localized_text(t))
             write(out / "tasks" / t.name, json.dumps(build_task_variants(bank), ensure_ascii=False) + "\n")
     write(out / "pages" / "search.html", render_search(model))
+    write(out / "pages" / "about.html", render_about(model))
     write(out / "pages" / "progress.html", render_progress(model))
     write(out / "pages" / "account.html", render_account(model))
     write(out / "pages" / "admin.html", render_admin(model))

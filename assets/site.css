@@ -230,7 +230,7 @@
 .choose > * + * { margin-top: var(--gc-space-3); }
 .path-card > * + * { margin-top: var(--gc-space-1); }
 .path-card .gc-progress { margin-top: var(--gc-space-3); }
-.choose__tracks { border-left: 3px solid var(--gc-signal-cyan); }
+.choose__tracks { border-left-color: color-mix(in srgb, var(--gc-signal-cyan) 40%, var(--gc-line)); }
 .choose__tracks > * + * { margin-top: var(--gc-space-1); }
 .path-pos ul { margin: var(--gc-space-1) 0 0; padding-left: var(--gc-space-5); font-size: 14px; }
 
@@ -267,7 +267,7 @@
 @media (prefers-reduced-motion: reduce) { .code-block__head::before { transition: none; } }
 @media print { .code-block__copy { display: none; } }
 .lab__hint { font-size: 13px; }
-.capstone-card { margin-top: var(--gc-space-4); border-left: 3px solid var(--gc-accent-hud); }
+.capstone-card { margin-top: var(--gc-space-4); border-left-color: color-mix(in srgb, var(--gc-accent-hud) 40%, var(--gc-line)); }
 .capstone-card > * + * { margin-top: var(--gc-space-1); }
 
 /* ---------- quiz (<uav-quiz>, light DOM) ---------- */
@@ -304,6 +304,39 @@
 .glossary-filter[hidden], .glossary-entry[hidden] { display: none; }
 .glossary-entry .gc-tag { text-decoration: none; white-space: normal; max-width: 100%; height: auto; line-height: 1.3; padding-top: 4px; padding-bottom: 4px; }
 .glossary-entry { overflow: hidden; }
+/* ---------- the course at a glance (scripts/build_site.py course_map): base → by firmware or by skill → practice */
+.cmap { margin: var(--gc-space-4) 0; display: grid; gap: 0; }
+.cmap__row { position: relative; display: grid; gap: var(--gc-space-3); padding: 0 0 var(--gc-space-6) var(--gc-space-8); }
+.cmap__row::before { content: ""; position: absolute; left: 13px; top: 30px; bottom: 2px; width: 2px; background: var(--gc-line); }
+.cmap__row:last-child { padding-bottom: 0; }
+.cmap__row:last-child::before { display: none; }
+.cmap__label { margin: 0; padding-left: var(--gc-space-2); min-height: 28px; display: flex; align-items: center; font: 500 12px/1.3 var(--gc-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gc-ink-muted); }
+.cmap__label b { position: absolute; left: 0; width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--gc-accent-hud); border-radius: 50%; color: var(--gc-accent-hud); background: var(--gc-surface-100); font-size: 13px; letter-spacing: 0; }
+a.cmap__node { display: grid; gap: 2px; align-content: start; min-width: 0; padding: var(--gc-space-3); background: var(--gc-surface-100); color: var(--gc-ink); text-decoration: none; font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+a.cmap__node > span { color: var(--gc-ink-muted); }
+
+.cmap__meta { font: 12px/18px var(--gc-font-mono); }
+.cmap__fork { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--gc-space-4); align-items: stretch; }
+.cmap__way { display: grid; gap: var(--gc-space-3); align-content: start; min-width: 0; padding: var(--gc-space-4); border: 1px dashed var(--gc-line); }
+.cmap__way h3 { margin: 0; font-size: 17px; }
+.cmap__way > p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--gc-ink-muted); }
+.cmap__or { margin: 0; align-self: center; font: 500 12px/1 var(--gc-font-mono); text-transform: uppercase; color: var(--gc-ink-muted); }
+.cmap__fws { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--gc-space-2); }
+.cmap__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--gc-space-2); }
+a.cmap__node--step { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--gc-space-2); height: 100%; box-sizing: border-box; }
+a.cmap__node--step b { grid-row: 1 / span 2; align-self: center; font: 500 16px/1 var(--gc-font-mono); color: var(--gc-accent-hud); }
+.cmap__note { margin: 0; font-size: 13px; color: var(--gc-ink-muted); }
+.cmap__ends { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--gc-space-2); }
+@media (max-width: 760px) {
+  .cmap__fork { grid-template-columns: minmax(0, 1fr); }
+  .cmap__or { justify-self: center; }
+  .cmap__row { padding-left: var(--gc-space-6); }
+  .cmap__row::before { left: 11px; } .cmap__label b { width: 24px; height: 24px; }
+}
+
+:root[data-theme|="soft"] .cmap__way { border-radius: var(--gc-radius-lg); }
+:root[data-theme|="soft"] .cmap__label { font-family: var(--gc-font-sans); text-transform: none; letter-spacing: normal; font-size: 14px; }
+.about ul { padding-left: 1.2em; } .about li + li { margin-top: var(--gc-space-2); }
 .search-help { display: grid; gap: var(--gc-space-6); margin-top: var(--gc-space-6); }
 .search-help[hidden] { display: none; }
 .search-help h2 { margin: 0 0 var(--gc-space-3); }
@@ -612,7 +645,7 @@ body[data-section] .module-body :is(ul, ol) > li::marker { color: var(--sec); }
 /* lists and cards: a section-coloured mark so mixed tracks read at a glance */
 .track-module[data-section] .track-module__num { color: var(--sec); }
 .track-module[data-section].is-done .track-module__num { color: var(--gc-accent-hud); }
-.gc-card[data-section] { border-left: 3px solid var(--sec); }
+.gc-card[data-section] { border-left-color: color-mix(in srgb, var(--sec) 40%, var(--gc-line)); }
 .gc-card[data-section]:hover, .gc-card[data-section]:focus-visible { border-color: var(--sec); }
 
 /* ---------- account page: preview, settings, materials ---------- */
@@ -626,7 +659,9 @@ body[data-section] .module-body :is(ul, ol) > li::marker { color: var(--sec); }
 .acc-saved { min-height: 1.2em; font-size: 13px; }
 
 /* ---------- reading history: continue card and recent lessons ---------- */
-.resume-card { display: grid; gap: 2px; text-decoration: none; border-left: 3px solid var(--gc-accent-hud); }
+/* a card has corner marks that grow on hover; a coloured edge beside them competed with the marks (Alex 23 Dec),
+   so the edges of cards keep only a faint tint of their colour */
+.resume-card { display: grid; gap: 2px; text-decoration: none; }
 .resume-card strong { font-size: 17px; }
 /* the card opens the page: no extra top margin, and the hero follows it closely (Alex 23 Dec: too much empty space) */
 .site-main > .resume-card { margin-top: 0; }
@@ -640,7 +675,7 @@ body[data-section] .site-header { background: linear-gradient(90deg, color-mix(i
 body[data-section] .gc-panel { border-top: 2px solid color-mix(in srgb, var(--sec) 55%, var(--gc-line)); }
 body[data-section] .module-body a { color: var(--sec); }
 .track-module[data-section] { box-shadow: inset 3px 0 0 var(--sec); padding-left: var(--gc-space-3); }
-.gc-card[data-section] { background: linear-gradient(135deg, color-mix(in srgb, var(--sec) 14%, var(--gc-surface-100)), var(--gc-surface-100) 70%); border-top: 3px solid var(--sec); }
+.gc-card[data-section] { background: linear-gradient(135deg, color-mix(in srgb, var(--sec) 14%, var(--gc-surface-100)), var(--gc-surface-100) 70%); }   /* no coloured top edge: the corner marks carry the frame (Alex 23 Dec) */
 .gc-card[data-section] strong { color: var(--sec); }
 
 /* ---------------------------------------------------------------- bookmarks, notes, feedback (assets/notes.js) */
@@ -1405,7 +1440,7 @@ body.page-wide::after {
 @media print { body.page-wide::after { display: none; } }
 
 /* the title block: a status light on the sheet code, a prompt before the title, the start-up lines */
-.page-wide .home-hero { border-top: 2px solid var(--gc-accent-hud); }
+
 .sheet-code { display: flex; align-items: center; gap: var(--gc-space-2); }
 .sheet-code::before { content: ""; flex: none; width: 8px; height: 8px; background: var(--gc-accent-hud); box-shadow: 0 0 8px var(--uav-glow); }
 .home-hero .gc-display::before { content: "> "; content: "> " / ""; color: var(--gc-accent-hud); }
