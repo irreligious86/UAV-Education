@@ -94,7 +94,7 @@ jobs:
           # The bf-* lab scripts read the firmware source; every examples/bf-*/tests runs on both trees.
           for tag in 4.5.5 2025.12.5; do
             git clone -q --depth 1 --filter=blob:none --sparse -b "$tag" https://github.com/betaflight/betaflight.git "$RUNNER_TEMP/bf-$tag"
-            git -C "$RUNNER_TEMP/bf-$tag" sparse-checkout set --no-cone src/main
+            git -C "$RUNNER_TEMP/bf-$tag" sparse-checkout set --no-cone src/main src/link
           done
           git clone -q --depth 1 --filter=blob:none --sparse -b 4.5-config https://github.com/betaflight/config.git "$RUNNER_TEMP/bf-config"
           git -C "$RUNNER_TEMP/bf-config" sparse-checkout set --no-cone configs/SPEEDYBEEF405V4

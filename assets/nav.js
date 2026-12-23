@@ -12,6 +12,8 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
 
   /* --- quick jump --------------------------------------------------------- */
   var dlg = null, input, list, items = null, hits = [], sel = 0;
+  var Fw = window.UAVFw;   // assets/fw-filter.js: with a firmware chosen, lessons of the other firmwares go last, under a bar
+  function foreign(it) { return !!Fw && Fw.isForeign(it[3], Fw.chosen()); }
 
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function norm(s) { return s.toLowerCase().replace(/ё/g, "е"); }
@@ -19,7 +21,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   function find(q) {
     var words = norm(q).split(/\s+/).filter(Boolean);
     if (!words.length) return items.filter(function (it) { return it[0].indexOf("path/") === 0; });
-    return items.map(function (it) {
+    var found = items.map(function (it) {
       var title = norm(it[1]), hay = title + " " + norm(it[2]) + " " + it[0], score = 0;
       for (var i = 0; i < words.length; i++) {
         var at = hay.indexOf(words[i]);
@@ -28,14 +30,17 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       }
       return { it: it, score: score };
     }).filter(Boolean).sort(function (a, b) { return b.score - a.score; }).slice(0, 12).map(function (h) { return h.it; });
+    return Fw ? Fw.foreignLast(found, function (it) { return it[3]; }, Fw.chosen()) : found;
   }
 
   function draw() {
     var q = input.value.trim();
     hits = items ? find(q) : [];
     sel = Math.min(sel, Math.max(hits.length - 1, 0));
+    var others = hits.filter(foreign).length;
     var html = hits.map(function (it, i) {
-      return '<li role="option" id="quick-' + i + '" aria-selected="' + (i === sel) + '"><a href="' + base + it[0] + '" tabindex="-1">' +
+      return (others && i === hits.length - others ? '<li class="quick__fw" role="presentation">' + T("Другие прошивки") + ": " + others + "</li>" : "") +
+        '<li role="option" id="quick-' + i + '" aria-selected="' + (i === sel) + '"><a href="' + base + it[0] + '" tabindex="-1">' +
         '<span class="quick__where">' + esc(it[2]) + '</span><span>' + esc(it[1]) + "</span></a></li>";
     }).join("");
     if (q) html += '<li class="quick__all"><a href="' + base + "pages/search.html?q=" + encodeURIComponent(q) + '">' + T("Искать по всему тексту курса") + " →</a></li>";
@@ -56,9 +61,9 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     input.addEventListener("keydown", function (e) {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
-        if (hits.length) { sel = (sel + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length; draw(); var cur = list.children[sel]; if (cur) cur.scrollIntoView({ block: "nearest" }); }
+        if (hits.length) { sel = (sel + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length; draw(); var cur = document.getElementById("quick-" + sel); if (cur) cur.scrollIntoView({ block: "nearest" }); }
       } else if (e.key === "Enter") {
-        var a = hits.length ? list.children[sel].querySelector("a") : list.querySelector(".quick__all a");
+        var a = hits.length ? document.getElementById("quick-" + sel).querySelector("a") : list.querySelector(".quick__all a");
         if (a) { e.preventDefault(); location.href = a.href; }
       }
     });

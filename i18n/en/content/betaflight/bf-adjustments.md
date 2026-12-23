@@ -46,7 +46,7 @@ All active slots are processed at the same time: you can turn four parameters wi
 
 ### Three modes
 - **Step (STEP)**: `center = 0`, the function is not from the select group. The adjustment channel above `mid_rc + 200` (1700 µs with `mid_rc` 1500) → +1, below `mid_rc − 200` (1300) → −1. The step equals 1 for all functions. While held, the value repeats **every 500 ms** (`RESET_FREQUENCY_2HZ`); a return to center “re-arms” the slot immediately, so quick taps are faster than holding. The beeper: 2 short beeps for up, 1 equally short beep for down (`beeperConfirmationBeeps(2)` / `(1)`).
-- **Absolute (ABSOLUTE)**: `center ≠ 0`, a step function. The value = `center + (rc − 1500) × scale / 500` (C integer division, truncates toward zero), applied on every change of the channel. A pot at 1000 gives `center − scale`, and at 2000, `center + scale`. While the slot is inactive, the “last channel value” is reset to 0, so at the moment the slot turns on, the value **jumps** to the pot position.
+- **Absolute (ABSOLUTE)**: `center ≠ 0`, a step function. The value = `center + (rc − 1500) × scale / 500` (`rcData` is a float; the fraction is dropped toward zero only when the result is stored in an int), applied on every change of the channel. A pot at 1000 gives `center − scale`, and at 2000, `center + scale`. While the slot is inactive, the “last channel value” is reset to 0, so at the moment the slot turns on, the value **jumps** to the pot position.
 - **Select (SELECT)**: functions 12, 24, 25, 29, 30 (in 2025.12 also 31). The 900–2099 range is divided into N equal parts: `position = (rc − 900) / (1200 / N)`. RATE_PROFILE: N = 3, or 6 with `rate_6pos_switch = ON` (but there are 4 rate profiles, so positions 5–6 have nothing to switch to). OSD_PROFILE: N = 3, position + 1 is written (`osd_profile` 1…3). LED_PROFILE: N = 3 (RACE / BEACON / STATUS). PID_AUDIO: N = 7. HORIZON_STRENGTH: N = 255.
 
 Limits: P/I/D 0–200 (although `set p_roll` accepts up to 250), F 0–2000 (`set f_roll` accepts up to 1000), RC rate 1–255, expo 0–100, super rate 0–255, `thr_expo` 0–100, `feedforward_transition` 1–100.
@@ -198,7 +198,7 @@ not reachable from adjrange: ['ROLL_RC_RATE', 'PITCH_RC_RATE', 'ROLL_RC_EXPO', '
 
 ```
 
-The conclusion (4.5-maintenance): from number 25 on CLI ≠ enum, and numbers 31–34 are accepted but empty. The same script on the 2025.12 branch prints `31 | LED_DIMMER | SELECT | 100 | 35`, and 32–35 remain empty.
+The conclusion (4.5.5): from number 25 on CLI ≠ enum, and numbers 31–34 are accepted but empty. The same script on the 2025.12 branch prints `31 | LED_DIMMER | SELECT | 100 | 35`, and 32–35 remain empty.
 
 ### Step 2. Step mode and timing
 The slot `adjrange 0 0 1 900 1300 8 3 0 0`: AUX2 down enables PITCH_ROLL_D, AUX4 is a momentary switch. The model ticks every 10 ms:
@@ -240,18 +240,17 @@ The slot `adjrange 1 0 2 1700 2100 14 4 67 20`: AUX3 up enables the AUX5 pot on 
 
 ```text
 == 3. absolute mode: adjrange 1 0 2 1700 2100 14 4 67 20 (AUX3 high, pot on AUX5)
-pot 1000 us -> roll_srate 47  (Python // would give 47)
-pot 1251 us -> roll_srate 58  (Python // would give 57)
-pot 1500 us -> roll_srate 67  (Python // would give 67)
-pot 1749 us -> roll_srate 76  (Python // would give 76)
-pot 2000 us -> roll_srate 87  (Python // would give 87)
+pot 1000 us -> roll_srate 47  (integer quotient first would give 47)
+pot 1251 us -> roll_srate 57  (integer quotient first would give 58)
+pot 1500 us -> roll_srate 67  (integer quotient first would give 67)
+pot 1749 us -> roll_srate 76  (integer quotient first would give 76)
+pot 2000 us -> roll_srate 87  (integer quotient first would give 87)
 ROLL_P pot, adjrange 2 0 2 1700 2100 18 4 45 15: {1000: 30, 1500: 45, 2000: 60}
 frame 1: AUX3=1000 pot=1900 -> range inactive, value stays 67
 frame 2: AUX3=2000 pot=1900 -> applied roll_srate=83
-
 ```
 
-C divides with truncation toward zero: at 1251 µs it comes out as 58, not 57. The main thing is frame 2: the pot was at 1900, the slot turned on, and `roll_srate` instantly jumped from 67 to 83 (from 670 to 830 °/s in Actual rates). The rule: center the pot before enabling the slot.
+`rcData` is a float in the firmware, so the whole sum is fractional, 67 − 9.96 = 57.04, and only storing it in an `int` drops the fraction toward zero: at 1251 µs the value is 57. Had the quotient been cut first, as in C integer arithmetic, it would be 58: that is the second column of the output. The main thing is frame 2: the pot was at 1900, the slot turned on, and `roll_srate` instantly jumped from 67 to 83 (from 670 to 830 °/s in Actual rates). The rule: center the pot before enabling the slot.
 
 ### Step 4. Select mode
 ```text
@@ -333,7 +332,7 @@ Self-check: the lab is complete when:
 - (hardware) on the bench you saw for yourself that the adjustment is visible in the OSD/CLI and disappears after a reboot without `save` (`get p_roll`: 45 → 47 → 45 again after the reboot), and `get vtx_power` by the switch goes 1 → 2 → 3;
 - (hardware) after the hover the “before” and “after” `diff all` are saved, the only difference between them is `d_roll`, and an adjustment event is found in Blackbox whose time matches your taps.
 
-**Reference for self-check.** The function number in `adjrange` is the slot number in `defaultAdjustmentConfigs[]`, not the enum value: from number 25 on they diverge, slot 26 refers to enum 30, PITCH_F, and ROLL_RC_RATE is in the “not reachable from adjrange” list. If the pot at 1251 µs gave 57 instead of 58, the model still has Python's `//` division, while C truncates toward zero. If after the reboot `get p_roll` shows 47 and not 45, the value was saved (the stick gesture of step 6 or `save`), and the “disappears without `save`” experiment has to be repeated. If more than one line differs in the “after” `diff all`, something besides the adjustment was changed between the backups; find the extra change before the next flight.
+**Reference for self-check.** The function number in `adjrange` is the slot number in `defaultAdjustmentConfigs[]`, not the enum value: from number 25 on they diverge, slot 26 refers to enum 30, PITCH_F, and ROLL_RC_RATE is in the “not reachable from adjrange” list. If the pot at 1251 µs gave 58 instead of 57, the model cut the quotient before adding `center`, as integer arithmetic would, while `rcData` is a float and only the final sum is cut toward zero. If after the reboot `get p_roll` shows 47 and not 45, the value was saved (the stick gesture of step 6 or `save`), and the “disappears without `save`” experiment has to be repeated. If more than one line differs in the “after” `diff all`, something besides the adjustment was changed between the backups; find the extra change before the next flight.
 
 ## diagnostics
 - **Symptom:** the adjustment switch changes nothing
