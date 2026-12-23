@@ -20,7 +20,7 @@ related:
 next:
   - eng-systems
 source: i18n/en/content/companion/eng-ci-configs.md
-source_hash: be2c171fa3fa
+source_hash: 4c64fa5d79f8
 ---
 
 ## summary
@@ -189,7 +189,7 @@ rules:
   document-start: disable
 ```
 
-**Що це за блок.** Це три файли в одному блоці, кожен починається з рядка `# --- name ---`. Розділи їх і збережи кожен під його іменем у своїй теці `fleet/`, репозиторії з кроку 1: `fleet.yaml` у корені, `schema/fleet.schema.json` і `.yamllint`; самі рядки `# --- … ---` у файли не входять, їх не копіюй. Два файли апаратів, на які посилається маніфест, вже лежать у репозиторії курсу, в `examples/eng-ci-configs/fleet/`: скопіюй звідти `viking/betaflight/diff-all.txt` і `arduhex/ardupilot/params.param` за тими самими шляхами всередині своєї `fleet/`. Якщо ти робив названі вище попередні лабораторні, можеш покласти туди свої файли.
+**Що це за блок.** Це три файли в одному блоці, кожен починається з рядка `# --- name ---`. Розділи їх і збережи кожен під його іменем у своїй теці `fleet/`, репозиторії з кроку 1: `fleet.yaml` у корені, `schema/fleet.schema.json` і `.yamllint`; самі рядки `# --- … ---` у файли не входять, їх не копіюй. Порожній рядок перед кожним із них теж не копіюй: `fleet.yaml` має закінчуватися одразу після свого останнього рядка, бо `yamllint` вважає порожній рядок у кінці файлу помилкою (`too many blank lines`). Два файли апаратів, на які посилається маніфест, вже лежать у репозиторії курсу, в `examples/eng-ci-configs/fleet/`: скопіюй звідти `viking/betaflight/diff-all.txt` і `arduhex/ardupilot/params.param` за тими самими шляхами всередині своєї `fleet/`. Якщо ти робив названі вище попередні лабораторні, можеш покласти туди свої файли.
 
 ### Крок 2. Експорт скриптом
 `export_bf.py` або `param save` за командою; коміт «snapshot before tuning». Для лабораторної експорт уже зроблено: файли вище взято з двох SITL-прогонів без ручних правок (у `.param` вилучено лише рядки `SIM_*`).
@@ -287,7 +287,7 @@ if __name__ == "__main__":
     sys.exit(1 if bad else 0)
 ```
 
-**Куди це покласти.** Збережи блок як `fleet/tools/check_configs.py` — за цим шляхом його викликають workflow і скрипт кроку 4. Крім Python 3 йому потрібен PyYAML, який встановлюється разом із `yamllint` з картки лабораторної (`pip install yamllint==1.38.0 check-jsonschema==0.39.0`, у віртуальному середовищі, якщо pip відповідає `externally-managed-environment`, як у `tools-overview`). Запускай його зсередини `fleet/` як `python3 tools/check_configs.py fleet.yaml`: він друкує рядок на кожен апарат з `OK` або кількістю помилок, потім по рядку `ERROR` на кожне порушене правило й виходить із кодом 1, якщо є хоч одна помилка, — саме це робить CI червоним.
+**Куди це покласти.** Збережи блок як `fleet/tools/check_configs.py` — за цим шляхом його викликають workflow і скрипт кроку 4. Крім Python 3 йому потрібен PyYAML, який встановлюється разом із `yamllint` з картки лабораторної (`pip install yamllint==1.38.0 check-jsonschema==0.39.0`). Встановлюй їх в одне віртуальне середовище, як у `tools-overview`, і туди ж додай pymavlink для кроку 5: скрипти нижче викликають `python3 -I`, а він не бачить пакети, встановлені через `pip install --user`. Запускай його зсередини `fleet/` як `python3 tools/check_configs.py fleet.yaml`: він друкує рядок на кожен апарат з `OK` або кількістю помилок, потім по рядку `ERROR` на кожне порушене правило й виходить із кодом 1, якщо є хоч одна помилка, — саме це робить CI червоним.
 
 ```yaml
 # .github/workflows/config-ci.yml
@@ -456,7 +456,7 @@ sys.exit(code)
 # FAIL: mode still GUIDED 5 s after RC loss   exit=1, 64 s
 ```
 
-**Як запустити.** Потрібні збірка ArduCopter для SITL (`./waf configure --board sitl && ./waf copter` у дереві ArduPilot, як в `ap-sitl`) і pymavlink (`python3 -m pip install pymavlink`). Збережи блок як `sitl_fs_test.py` і передай йому чотири шляхи, як показують рядки-коментарі в його кінці: бінарник `arducopter` (`build/sitl/bin/arducopter` у дереві), `copter.parm` (у `Tools/autotest/default_params/` дерева), `.param` апарата й нову робочу теку. Він запускає SITL із цими значеннями за замовчуванням, чекає GPS, армується в GUIDED, злітає на 10 м, вимикає симульований пульт (`SIM_RC_FAIL`) і 5 с стежить за режимом. `PASS: mode RTL` з кодом виходу 0 — це виправлений конфіг; `FAIL: mode still GUIDED` з кодом 1 — мутант, копія `mut.param` з рядком `FS_THR_ENABLE,0`. Кожен прогін триває близько хвилини.
+**Як запустити.** Потрібні збірка ArduCopter для SITL (`./waf configure --board sitl && ./waf copter` у дереві ArduPilot, як в `ap-sitl`) і pymavlink (`python3 -m pip install pymavlink` у тому самому віртуальному середовищі). Збережи блок як `sitl_fs_test.py` і передай йому чотири шляхи, як показують рядки-коментарі в його кінці: бінарник `arducopter` (`build/sitl/bin/arducopter` у дереві), `copter.parm` (у `Tools/autotest/default_params/` дерева), `.param` апарата й нову робочу теку. Він запускає SITL із цими значеннями за замовчуванням, чекає GPS, армується в GUIDED, злітає на 10 м, вимикає симульований пульт (`SIM_RC_FAIL`) і 5 с стежить за режимом. `PASS: mode RTL` з кодом виходу 0 — це виправлений конфіг; `FAIL: mode still GUIDED` з кодом 1 — мутант, копія `mut.param` з рядком `FS_THR_ENABLE,0`. Кожен прогін триває близько хвилини.
 
 Порівняти з навчальною заготовкою з репозиторію курсу: [examples/sitl-pymavlink](https://github.com/irreligious86/UAV-Education/tree/main/examples/sitl-pymavlink) (`test_failsafe.py` + `ci.yml`). Заготовка сама ставить `FS_THR_ENABLE = 1` і закріплена на `actions/checkout@v4` за тегом — для парку візьми підхід із `sitl_fs_test.py` і SHA з таблиці теорії. Один PR зі зміною параметра, описом, CI і мержем.
 
