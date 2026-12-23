@@ -19,7 +19,7 @@ related:
 next:
   - emb-protocols
 source: i18n/en/content/companion/emb-basics.md
-source_hash: 039dcf66d689
+source_hash: 445efe09ef83
 ---
 
 ## summary
@@ -98,6 +98,8 @@ static void uart_task(void *arg) {                    // lower priority: formats
 // esp_timer periodic 1000 us -> on_timer with dispatch_method = ESP_TIMER_ISR (needs CONFIG_ESP_TIMER_SUPPORTS_ISR_DISPATCH_METHOD); default ESP_TIMER_TASK runs the callback in the esp_timer task, not an ISR
 ```
 Сборка, запуск, 10 с вывода в файл.
+
+**Как собрать и запустить.** Блок — не целая программа: это две задачи, обработчик таймера и, в двух последних строках комментария, то, что должен сделать `app_main`. Нужны ESP-IDF (установщик Espressif или расширение ESP-IDF для VS Code) и плата ESP32 на USB; моторы и датчики не нужны: пока нет IMU, пусть `read_gyro()` возвращает константу. В терминале создай проект командой `idf.py create-project jitter_lab`, вставь блок в `main/jitter_lab.c` и допиши: подключение заголовков (`freertos/FreeRTOS.h`, `freertos/task.h`, `freertos/queue.h`, `esp_timer.h`, `stdio.h`), структуру `sample_t` с полями `t_us`, `dt_us` и `gyro` и `app_main`, как сказано в комментарии (`xTaskCreate` для обеих задач, `esp_timer_create` с `dispatch_method = ESP_TIMER_ISR`, затем `esp_timer_start_periodic(timer, 1000)`). Выполни `idf.py set-target esp32` и `idf.py menuconfig`; там нажми `/`, найди `ESP_TIMER_SUPPORTS_ISR_DISPATCH_METHOD` из комментария и включи. В том же меню подними скорость консоли, иначе замер теряет данные: строка занимает около 20 байт, 1000 строк в секунду — это около 20 кБ/с, а 115200 бод переносят около 11.5 кБ/с (10 бит на байт), то есть только около 570 строк в секунду. На 115200 очередь заполняется, `xQueueSend` с нулевым ожиданием выбрасывает лишние отсчёты, а `uart_task` никогда не ждёт, так что может сработать task watchdog. Поставь Component config → ESP System Settings → Channel for console output → Custom UART, затем UART console baud rate = 921600 (в Arduino-FreeRTOS: `Serial.begin(921600)` и та же скорость в мониторе порта). Прошей командой `idf.py -p PORT flash monitor` (PORT — это `/dev/ttyUSB0` в Linux, `COM3` или похожий в Windows); монитор сам берёт новую скорость. Чтобы сохранить 10 с, нажми Ctrl+T, затем Ctrl+L: монитор пишет файл лога в папку проекта, пока ты не нажмёшь те же клавиши снова; Ctrl+] закрывает монитор. Каждая строка — это `t_us,dt_us,gyro`: метка времени в мкс, период от прошлого отсчёта (около 1000) и значение гироскопа. Перед шагом 2 удали из начала файла сообщения загрузки. Если за 10 с вышло намного меньше 10 000 строк, отсчёты терялись и консоль всё ещё слишком медленная.
 
 ### Шаг 2. Джиттер
 Из `dt_us`: среднее (≈1000), std, максимум, гистограмма. Ожидаемо std < 10 мкс, max < 50.
