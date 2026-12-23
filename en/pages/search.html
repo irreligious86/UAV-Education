@@ -55,7 +55,7 @@
         <a href="../pages/fails.html" data-nav="fails">Failures</a>
         <a href="../pages/search.html" data-nav="search" aria-current="page">Search</a>
       </nav>
-      <button type="button" class="quick-open" data-quick-open hidden aria-label="Quick jump" title="Quick jump"><span aria-hidden="true">⌕</span><kbd aria-hidden="true">/</kbd></button>
+      <button type="button" class="quick-open" data-quick-open hidden aria-label="Go to a lesson by title" title="Go to a lesson by title (key /)"><span aria-hidden="true">⌕</span><span class="quick-open__label">Go to lesson</span><kbd aria-hidden="true">/</kbd></button>
       <label class="site-lang"><span class="visually-hidden">Language</span><select data-lang-select aria-label="Language"><option value="en" lang="en" selected>EN · English</option><option value="uk" lang="uk">UK · Українська</option><option value="ru" lang="ru">RU · Русский</option></select></label>
       <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="Settings" title="Settings"><span aria-hidden="true">⚙</span></summary>
         <div class="site-settings__panel">
@@ -78,10 +78,21 @@
       <input id="q" class="search-input" type="search" autocomplete="off" placeholder="e.g. rpm_filter_min_hz, failsafe, inversion">
     </form>
     <p class="gc-muted" id="search-status">Start typing a query.</p>
+    <div class="search-help" id="search-help">
+      <section><h2 class="gc-label">Try a query</h2>
+        <div class="search-help__chips"><button type="button" class="gc-tag" data-search-example="PID">PID</button><button type="button" class="gc-tag" data-search-example="failsafe">failsafe</button><button type="button" class="gc-tag" data-search-example="GPS">GPS</button><button type="button" class="gc-tag" data-search-example="ELRS">ELRS</button><button type="button" class="gc-tag" data-search-example="Blackbox">Blackbox</button><button type="button" class="gc-tag" data-search-example="вибрации">vibration</button><button type="button" class="gc-tag" data-search-example="OSD">OSD</button><button type="button" class="gc-tag" data-search-example="VTX">VTX</button><button type="button" class="gc-tag" data-search-example="компас">compass</button><button type="button" class="gc-tag" data-search-example="rpm_filter_min_hz">rpm_filter_min_hz</button><button type="button" class="gc-tag" data-search-example="ATC_RAT_RLL_P">ATC_RAT_RLL_P</button><button type="button" class="gc-tag" data-search-example="MAVLink">MAVLink</button></div>
+        <p class="gc-muted search-help__tip">Type a parameter name as is — ATC_RAT_RLL_P, rpm_filter_min_hz; a symptom in your own words: “shakes”, “won't arm”, “drifts sideways”.</p></section>
+      <section><h2 class="gc-label">Start with your firmware</h2>
+        <div class="gc-grid search-help__grid"><a class="gc-card search-help__card" href="../path/betaflight.html"><strong>Betaflight</strong><span class="gc-muted">63 modules</span></a><a class="gc-card search-help__card" href="../path/inav.html"><strong>INAV</strong><span class="gc-muted">38 modules</span></a><a class="gc-card search-help__card" href="../path/ardupilot.html"><strong>ArduPilot</strong><span class="gc-muted">96 modules</span></a><a class="gc-card search-help__card" href="../path/px4.html"><strong>PX4</strong><span class="gc-muted">56 modules</span></a></div></section>
+      <section><h2 class="gc-label">Reference by stack</h2>
+        <div class="search-help__chips"><a class="gc-tag" href="../ref/foundation.html">Foundations</a><a class="gc-tag" href="../ref/betaflight.html">Betaflight</a><a class="gc-tag" href="../ref/inav.html">INAV</a><a class="gc-tag" href="../ref/ardupilot.html">ArduPilot</a><a class="gc-tag" href="../ref/px4.html">PX4</a><a class="gc-tag" href="../ref/companion.html">Companion</a><a class="gc-tag" href="../ref/link.html">Radio link</a><a class="gc-tag" href="../ref/tools.html">Tools</a><a class="gc-tag" href="../ref/electronics.html">Electronics and radio</a><a class="gc-tag" href="../ref/estimation.html">Navigation and state estimation</a><a class="gc-tag" href="../ref/math.html">Math</a><a class="gc-tag" href="../ref/ros2.html">ROS 2</a><a class="gc-tag" href="../ref/design.html">Designer</a></div></section>
+      <section><h2 class="gc-label">Materials</h2>
+        <div class="search-help__chips"><a class="gc-tag" href="glossary.html">Glossary</a><a class="gc-tag" href="fails.html">Error and failure log</a><a class="gc-tag" href="formulas.html">Formulas and commands</a><a class="gc-tag" href="checklists.html">Quick checklists</a><a class="gc-tag" href="setup-cards.html">Setup-from-scratch cards</a><a class="gc-tag" href="compare.html">Firmware comparison</a><a class="gc-tag" href="resources.html">Resources and communities</a><a class="gc-tag" href="online-tools.html">Online UAV tools</a><a class="gc-tag" href="prerequisites.html">Prerequisites and test</a><a class="gc-tag" href="firmware.html">Course firmware versions</a></div></section>
+    </div>
     <div id="search-results" class="search-results" aria-live="polite"></div>
   </main>
   <footer class="gc-container site-footer gc-muted">
-    <p>Open course · <a href="https://github.com/irreligious86/UAV-Education">source on GitHub</a> · <a href="https://github.com/irreligious86/UAV-Education/blob/main/ROADMAP.md">roadmap</a> · <a href="../../curriculum/curriculum.html">for developers</a> · <a href="../../curriculum/growth.html">course growth</a> · CC BY-NC-SA 4.0</p>
+    <p>Open course<span data-staff-only hidden> · <a href="https://github.com/irreligious86/UAV-Education">source on GitHub</a> · <a href="https://github.com/irreligious86/UAV-Education/blob/main/ROADMAP.md">roadmap</a> · <a href="../../curriculum/curriculum.html">for developers</a> · <a href="../../curriculum/growth.html">course growth</a></span> · CC BY-NC-SA 4.0</p>
   </footer>
 </body>
 </html>

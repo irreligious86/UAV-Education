@@ -467,6 +467,8 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       a.title = st.profile.username || "";
     } else a.removeAttribute("title");
     var tab = document.querySelector("[data-acc-admin-tab]"); if (tab) tab.hidden = !snapshot().isStaff;
+    // the developer links in the footer (sources, roadmap, curriculum, growth) are for admins, not students (Alex 23 Dec)
+    document.querySelectorAll("[data-staff-only]").forEach(function (el) { el.hidden = !snapshot().isStaff; });
     // the account area: the account page and what it leads to (progress, exams, admin)
     if (/\/pages\/(account|progress|exam|admin)\.html$/.test(location.pathname)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   }

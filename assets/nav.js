@@ -44,7 +44,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
         '<span class="quick__where">' + esc(it[2]) + '</span><span>' + esc(it[1]) + "</span></a></li>";
     }).join("");
     // a first-time reader sees what the box is for: an empty field shows the paths, typing filters the lessons
-    if (!q) html = '<li class="quick__intro" role="presentation">' + T("Начни вводить название урока или тему — например, PID, GPS, failsafe. Пока поле пустое, ниже — пути по прошивкам.") + "</li>" + html;
+    if (!q) html = '<li class="quick__intro" role="presentation">' + T("Начни вводить название урока — например, PID, GPS, failsafe. Пока поле пустое, ниже — пути обучения по прошивкам.") + "</li>" + html;
     else if (items && !hits.length) html = '<li class="quick__intro" role="presentation">' + T("Урока с таким названием нет — поищи по всему тексту курса:") + "</li>";
     if (q) html += '<li class="quick__all"><a href="' + base + "pages/search.html?q=" + encodeURIComponent(q) + '">' + T("Искать по всему тексту курса") + " →</a></li>";
     list.innerHTML = html;
@@ -55,9 +55,12 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     dlg = document.createElement("dialog");
     dlg.className = "quick";
     dlg.setAttribute("aria-label", T("Быстрый переход"));
-    dlg.innerHTML = '<input class="quick__input" type="search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="quick-list" placeholder="' + T("Например: PID, failsafe, GPS") + '">' +
+    dlg.innerHTML = '<div class="quick__head"><strong>' + T("Быстрый переход к уроку") + '</strong><p>' +
+      T("Ищет по названиям уроков и путей и сразу открывает выбранный. Слово внутри текста уроков — на странице «Поиск».") + '</p></div>' +
+      '<input class="quick__input" type="search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="quick-list" placeholder="' + T("Например: PID, failsafe, GPS") + '">' +
       '<ul class="quick__list" id="quick-list" role="listbox"></ul>' +
-      '<p class="quick__hint gc-muted"><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd> · <kbd>Esc</kbd></p>';
+      '<p class="quick__hint gc-muted"><span class="quick__keys"><kbd>↑</kbd> <kbd>↓</kbd> ' + T("выбрать") + '</span><span class="quick__keys"><kbd>Enter</kbd> ' + T("открыть") +
+      '</span><span class="quick__keys"><kbd>Esc</kbd> ' + T("закрыть") + '</span><a href="' + base + 'pages/search.html">' + T("Поиск по тексту") + ' →</a></p>';
     document.body.appendChild(dlg);
     input = dlg.querySelector("input"); list = dlg.querySelector("ul");
     input.addEventListener("input", function () { sel = 0; draw(); });
@@ -107,6 +110,38 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
         c.hidden = !ok; if (ok) shown++;
       });
       count.textContent = words.length ? T("Найдено: {n}").replace("{n}", shown) : "";
+    });
+  }
+
+  /* --- fails filter: cases whose text holds every typed word; their modules open, empty ones hide ---------- */
+  var ff = document.querySelector("[data-fails-filter]");
+  if (ff) {
+    var fcards = Array.prototype.slice.call(document.querySelectorAll(".fail"));
+    var fhay = fcards.map(function (c) { return norm(c.textContent + " " + c.closest(".fails__module").querySelector("summary").textContent); });
+    var fmods = Array.prototype.slice.call(document.querySelectorAll(".fails__module"));
+    var fgroups = Array.prototype.slice.call(document.querySelectorAll(".fails__group"));
+    var fcount = document.querySelector("[data-fails-count]");
+    var fall = document.querySelector("[data-fails-all]");
+    document.querySelector("[data-fails-filter-wrap]").hidden = false;
+    fall.hidden = false;
+    fall.addEventListener("click", function () {
+      var open = fall.getAttribute("data-open") !== "1";
+      fmods.forEach(function (d) { d.open = open; });
+      fall.setAttribute("data-open", open ? "1" : "0");
+      fall.textContent = open ? T("Свернуть все") : T("Раскрыть все");
+    });
+    ff.addEventListener("input", function () {
+      var words = norm(ff.value).split(/\s+/).filter(Boolean), shown = 0;
+      fcards.forEach(function (c, i) {
+        var ok = words.every(function (w) { return fhay[i].indexOf(w) >= 0; });
+        c.hidden = !ok; if (ok) shown++;
+      });
+      fmods.forEach(function (d) {
+        var any = d.querySelector(".fail:not([hidden])");
+        d.hidden = !any; d.open = !!(words.length && any);
+      });
+      fgroups.forEach(function (g) { g.hidden = !g.querySelector(".fails__module:not([hidden])"); });
+      fcount.textContent = words.length ? T("Найдено: {n}").replace("{n}", shown) : "";
     });
   }
 

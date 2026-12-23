@@ -1,4 +1,5 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-23T20:24:18+02:00,6ab9b37e,infra,,Merge pull request #173 from irreligious86/claude/glossary-even-cards,0,0,0,0,0,0,0,
 2026-12-23T20:11:38+02:00,0a3ec62d,i18n,,Merge pull request #172 from irreligious86/claude/soft-theme-paddings,0,0,0,0,0,0,0,
 2026-12-23T15:37:50+02:00,ed38d123,fix,companion,Merge pull request #151 from irreligious86/claude/explain-eng-ci-configs,1,0,38,28,0,0,0,eng-ci-configs
 2026-12-23T15:27:20+02:00,5e5ff803,deepen,estimation,Merge pull request #167 from irreligious86/claude/project-thread-ppv1js,27,0,459,98,0,0,0,ctl-sysid ctl-theory data-python est-alt-sources est-attitude est-gnss est-kalman est-sensors link-edgetx link-elrs link-elrs-start link-protocols link-vtx math-linalg-rot math-prob-est nav-indoor nav-resilience nav-rtk ros2-app-arch ros2-ardupilot ros2-from-ros1 ros2-nav ros2-px4 tools-gazebo tools-overview tx-lua-firmware tx-lua-widgets
@@ -40,7 +41,7 @@ date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,
 2026-12-23T07:24:05+02:00,c6a1740b,fix,,Merge pull request #115 from irreligious86/fix/fake-vehicle-seq,0,0,0,0,0,0,0,
 2026-12-23T07:01:29+02:00,ba5cc15b,fix,foundation,Merge pull request #128 from irreligious86/audit/explain-18,3,0,31,3,0,0,0,inav-missions mav-services ops-maintenance
 2026-12-23T06:44:09+02:00,a5732105,fix,math,Merge pull request #127 from irreligious86/audit/explain-17,3,0,9,3,0,0,0,math-linalg-rot math-ode-dyn math-prob-est
-2026-12-23T06:29:06+02:00,dca76b69,fix,px4,Merge pull request #126 from irreligious86/audit/explain-16,3,0,11,3,0,0,0,ap-missions px4-logs tools-gazebo
+2026-12-23T06:29:06+02:00,dca76b69,fix,ardupilot,Merge pull request #126 from irreligious86/audit/explain-16,3,0,11,3,0,0,0,ap-missions px4-logs tools-gazebo
 2026-12-23T06:05:25+02:00,7f3f2de5,fix,companion,Merge pull request #125 from irreligious86/audit/explain-15,3,0,9,3,0,0,0,per-cv per-edge-ml per-landing
 2026-12-23T05:43:32+02:00,d40001ac,fix,companion,Merge pull request #124 from irreligious86/audit/explain-14,3,0,9,3,0,0,0,ops-weather per-geometry per-tracking
 2026-12-23T05:27:59+02:00,72ff92ad,fix,ardupilot,Merge pull request #123 from irreligious86/audit/explain-13,3,0,8,4,0,0,0,ap-ahrs-choice ap-vtol-modes bf-features-tour
@@ -277,7 +278,7 @@ date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,
 2026-12-10T17:01:44+00:00,dd8fea9c,infra,,"Plan inbox: limit note of 10 Dec, question on the translators' model",0,0,0,0,0,0,0,
 2026-12-10T16:23:40+00:00,eef0e642,i18n,,"Ukrainian betaflight, batch B (5 lessons: arming, failsafe, modes, rates, PID); checked by a fresh reader",0,0,0,0,0,0,0,
 2026-12-10T16:21:13+00:00,06ff7595,i18n,,"Ukrainian betaflight, batch A (5 lessons)",0,0,0,0,0,0,0,
-2026-12-10T16:18:44+00:00,e41eb667,fix,tools,"Ukrainian: rest of electronics, all of tools (10 lessons); data strings complete",2,0,9,1,0,0,0,ctl-signals ops-pilot-training
+2026-12-10T16:18:44+00:00,e41eb667,fix,foundation,"Ukrainian: rest of electronics, all of tools (10 lessons); data strings complete",2,0,9,1,0,0,0,ctl-signals ops-pilot-training
 2026-12-10T15:20:32+00:00,23b14ae5,infra,,Plan rule: steps and helper agents run on this model (Alex),0,0,0,0,0,0,0,
 2026-12-10T15:05:37+00:00,9a2d251f,fix,foundation,ops-maintenance image; hourly cadence back; model rule from Alex,1,0,8,0,0,0,0,ops-maintenance
 2026-12-10T14:48:00+00:00,7e01f2e9,infra,,Record Alex's approval of the 8 renders of 9-10 Dec,0,0,0,0,0,0,0,
