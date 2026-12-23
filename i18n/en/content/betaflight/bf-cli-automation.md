@@ -115,9 +115,9 @@ def cli(port, cmds, timeout=3.0):
 ports = glob.glob("/dev/ttyACM*")                              # Linux; Windows: COM*
 for p in ports:
     name = cli(p, ["get craft_name"])
-    if re.search(r"^craft_name = viking7\r?$", name, re.M):   # anchored: not viking70
+    if re.search(r"^craft_name = viking\r?$", name, re.M):   # anchored: not viking-hex
         text = cli(p, ["version", "diff all"])
-        open("viking7/betaflight/diff-all.txt", "w").write(text)
+        open("viking/betaflight/diff-all.txt", "w").write(text)
         break
 else:
     sys.exit("craft not found")
@@ -294,7 +294,7 @@ def parse_diff(text):
     return out
 
 
-CHANGES = {"craft_name": "viking2", "failsafe_delay": "10",
+CHANGES = {"craft_name": "viking", "failsafe_delay": "10",
            "failsafe_procedure": "GPS-RESCUE", "d_roll": "30", "d_min_roll": "20"}
 
 PROCS = []
@@ -326,7 +326,7 @@ def run(bin453, bin2025, work):
         got = get(p, k)
         print(f"   {'OK  ' if got == v else 'FAIL'} {k:20s} wrote {v:10s} read {got}")
     diff453, _ = cli(p, "diff all", timeout=15)
-    open(os.path.join(work, "viking2_4.5.3_diff.txt"), "w").write(diff453 + "\n")
+    open(os.path.join(work, "viking_4.5.3_diff.txt"), "w").write(diff453 + "\n")
     print(f"   diff all: {len(diff453.splitlines())} lines saved")
     p.close(); proc.terminate(); proc.wait()
 
@@ -353,7 +353,7 @@ def run(bin453, bin2025, work):
         got = get(p, k)
         print(f"   {'OK  ' if got == v else 'FAIL'} {k:20s} wrote {v:10s} read {got}")
     diff2025, _ = cli(p, "diff all", timeout=15)
-    open(os.path.join(work, "viking2_2025.12.5_diff.txt"), "w").write(diff2025 + "\n")
+    open(os.path.join(work, "viking_2025.12.5_diff.txt"), "w").write(diff2025 + "\n")
     p.write(b"exit noreboot\n"); time.sleep(1.0)
     print("  ", p.read(4096).decode().strip().replace("\r\n", " | "),
           "| SITL alive:", proc.poll() is None, "| MSP_NAME:", identify(p)["name"])
@@ -384,7 +384,7 @@ if __name__ == "__main__":
    {'api': '1.46', 'variant': 'BTFL', 'version': '4.5.3', 'name': '', 'uid': '000000000100000002000000'}
 == 2. CLI: batch of set, then save
    Command batch started
-   craft_name set to viking2
+   craft_name set to viking
    failsafe_delay set to 10
    failsafe_procedure set to GPS-RESCUE
    d_roll set to 30
@@ -392,9 +392,9 @@ if __name__ == "__main__":
    Command batch ended
    save -> FC reboots, SITL exit code 0
 == 3. after reboot: find by MSP_NAME, re-read every key with get
-   MSP_NAME = viking2
+   MSP_NAME = viking
    raw `get d_roll`: align_board_roll = 0 | Allowed range: -180 - 360 |  | d_roll = 30 | profile 0 | Allowed range: 0 - 250 | Default value: 40
-   OK   craft_name           wrote viking2    read viking2
+   OK   craft_name           wrote viking     read viking
    OK   failsafe_delay       wrote 10         read 10
    OK   failsafe_procedure   wrote GPS-RESCUE read GPS-RESCUE
    OK   d_roll               wrote 30         read 30
@@ -406,12 +406,12 @@ if __name__ == "__main__":
    ###ERROR IN save: ERRORS WERE DETECTED - PLEASE REVIEW BEFORE CONTINUING### | ###ERROR IN save: PLEASE FIX ERRORS THEN 'SAVE'###
 == 5. 'port' by renaming d_min_roll -> d_max_roll, save noreboot
    # saving
-   OK   craft_name           wrote viking2    read viking2
+   OK   craft_name           wrote viking     read viking
    OK   failsafe_delay       wrote 10         read 10
    FAIL failsafe_procedure   wrote GPS-RESCUE read DROP
    OK   d_roll               wrote 30         read 30
    FAIL d_max_roll           wrote 20         read 0
-   exit noreboot |  | # leaving CLI mode, no reboot | SITL alive: True | MSP_NAME: viking2
+   exit noreboot |  | # leaving CLI mode, no reboot | SITL alive: True | MSP_NAME: viking
    STX/ETX: b'\x02failsafe_delay = 10\r\nAllowed range: 1 - 200\r\nDefault value: 15\r\n\x03'
 == 6. semantic diff 4.5.3 -> 2025.12.5 (by key, not by text line)
    master     failsafe_procedure   GPS-RESCUE -> -
@@ -432,7 +432,7 @@ if __name__ == "__main__":
 ### Step 4. Keep configs as code
 1. A folder per drone, with `configs/` and `logs/` inside.
 2. The file name: `<drone>_<board>_<YYYY-MM-DD>_diff.txt`, so sorting by name = sorting by date.
-3. Before changes, make a backup; after them, a new `diff all` (`viking2_after_diff.txt`, with the same command as the backup); compare them with an ordinary `git diff`. Use `diff all`, not plain `diff`: a plain `diff` saves only the current PID and rate profile, and the other three pairs of profiles will not make it into the backup.
+3. Before changes, make a backup; after them, a new `diff all` (`viking_after_diff.txt`, with the same command as the backup); compare them with an ordinary `git diff`. Use `diff all`, not plain `diff`: a plain `diff` saves only the current PID and rate profile, and the other three pairs of profiles will not make it into the backup.
 4. Keep the `# Betaflight / … <build date>` line before committing, but compare the files by key (`parse_diff` from the script): the build date changes on every reflash and looks like a config change in a line-by-line diff.
 
 ### Moving to real hardware
@@ -463,17 +463,17 @@ def find_craft(name, ports=None):
 
 if __name__ == "__main__":
     print(find_craft(sys.argv[1], sys.argv[2:] or None))
-# python3 find_craft.py viking2 socket://127.0.0.1:5768 socket://127.0.0.1:5761   (SITL 2025.12.5 running)
+# python3 find_craft.py viking socket://127.0.0.1:5768 socket://127.0.0.1:5761   (SITL 2025.12.5 running)
 #   socket://127.0.0.1:5768: no MSP (SerialException)
-#   socket://127.0.0.1:5761: BTFL 25.12.5 name='viking2' uid=000000000100000002000000
-# ('socket://127.0.0.1:5761', {'api': '1.47', 'variant': 'BTFL', 'version': '25.12.5', 'name': 'viking2', 'uid': '000000000100000002000000'})
+#   socket://127.0.0.1:5761: BTFL 25.12.5 name='viking' uid=000000000100000002000000
+# ('socket://127.0.0.1:5761', {'api': '1.47', 'variant': 'BTFL', 'version': '25.12.5', 'name': 'viking', 'uid': '000000000100000002000000'})
 ```
 
 Then on each board: a `diff all` backup, the batch of `set` commands from `CHANGES`, `save`, finding the port again (on Windows the COM number may change; wait up to 10 s in a loop, a course guideline), re-reading every key. Abort: if the board is not found within 10 s after `save`, do not repeat the write, reconnect USB and start from the backup; on any `###ERROR` line in the batch, do not send `save`. Criteria on hardware: both boards are found by name without entering the CLI; after `save` every key from `CHANGES` is re-read with status `OK` or an explained `FAIL` (a firmware fix that you can name from the table above); `diff all` before and after differ in exactly the lines from `CHANGES` and nothing else; the run on the second board goes without editing the code: only `craft_name` in the arguments changes.
 
 Self-check: the lab is complete when (SITL) both versions are built and answer over MSP: 4.5.3 with API 1.46 and version `4.5.3`, 2025.12.5 with API 1.47 and version `25.12.5`; after `save` on 4.5.3 the process exits with code 0, and after the restart all five keys are `OK`; pasting the 4.5.3 `diff all` into 2025.12.5 gives exactly one error, `INVALID NAME: d_min_roll = 20`, and a refused `save`; after the rename there are exactly two `FAIL` lines, `failsafe_procedure → DROP` and `d_max_roll → 0`; the STX/ETX request returns `failsafe_delay = 10` framed by the bytes `\x02` and `\x03`; the comparison by key prints 4 lines. On hardware, the criteria are those from the section “Moving to real hardware”.
 
-**Reference for self-check.** A correct output matches the one above except for the build date in the version line and the commit hash. Typical wrong ones: (1) in step 3 `FAIL d_roll … read 0`: the `get` reply was parsed without an anchor, and the `align_board_roll` line matched; (2) step 1 immediately shows `25.12.5` and `name: viking2`: a 2025.12 SITL left over from the previous run answered on port 5761, and your own could not bind the port; (3) the script hangs after `exit noreboot`: there is no prompt after leaving the CLI, so you have to read with a timeout, not until `# `; (4) there is not a single `FAIL` on 4.5.3, and you expected the failsafe fix: 4.5.3 has no “value outside the list → DROP” check, and the “GPS-RESCUE without feature GPS” rule is not built into SITL (SITL has no GPS); on a flight board with a GPS build it will trigger.
+**Reference for self-check.** A correct output matches the one above except for the build date in the version line and the commit hash. Typical wrong ones: (1) in step 3 `FAIL d_roll … read 0`: the `get` reply was parsed without an anchor, and the `align_board_roll` line matched; (2) step 1 immediately shows `25.12.5` and `name: viking`: a 2025.12 SITL left over from the previous run answered on port 5761, and your own could not bind the port; (3) the script hangs after `exit noreboot`: there is no prompt after leaving the CLI, so you have to read with a timeout, not until `# `; (4) there is not a single `FAIL` on 4.5.3, and you expected the failsafe fix: 4.5.3 has no “value outside the list → DROP” check, and the “GPS-RESCUE without feature GPS” rule is not built into SITL (SITL has no GPS); on a flight board with a GPS build it will trigger.
 
 ## diagnostics
 - **Symptom:** the script “lost” the drone after save
