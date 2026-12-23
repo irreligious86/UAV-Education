@@ -204,6 +204,8 @@ for f, fs, who in ((24000, 10000, "scope 100 ms/div, 10 kpts"), (24000, 50, "BF 
     print(f"  {f} Hz sampled at {fs} Hz ({who}) -> looks like {fa:g} Hz")
 ```
 
+**How to run it.** Make a folder, for example `uav-labs`, save the block there as `calib_lab.py`, open a terminal in that folder and type `python3 calib_lab.py`. It needs only Python 3, no packages and no hardware: the bench readings above are already written into the first lines of the script. To calculate your own board, replace the numbers in those lines: `V_METER` and `V_FC` with your multimeter and flight controller voltages, `I_CLAMP` with your clamp readings, and the line of your firmware (`BF_FC`, `AP_FC` or `PX_FC`) with what your flight controller showed at the same three loads; the comment on each line names the factors those readings were taken with. The output has four headed blocks (VOLTAGE, CURRENT, SCALE-ONLY, ALIASING), and the paragraph after the output says how to read them.
+
 Actual output of `python3 calib_lab.py`:
 
 ```text

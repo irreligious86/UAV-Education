@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-23T08:55:49+00:00",
- "head": "35b46ea8",
+ "generated_at": "2026-12-23T08:45:59+00:00",
+ "head": "65067333",
  "totals": {
   "day": "2026-12-23",
   "date": "2026-12-23T23:59:59Z",
-  "commits": 40,
+  "commits": 38,
   "modules_added": 0,
   "modules_touched": 66,
-  "content_lines_added": 594,
-  "content_lines_removed": 193,
+  "content_lines_added": 586,
+  "content_lines_removed": 191,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 191,
-  "words_total": 863118,
+  "words_total": 862909,
   "diagrams_total": 385,
-  "commits_total": 894,
+  "commits_total": 892,
   "fc_errors_total": 241,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -609,16 +609,16 @@
   {
    "day": "2026-12-23",
    "date": "2026-12-23T23:59:59Z",
-   "commits": 40,
+   "commits": 38,
    "modules_added": 0,
    "modules_touched": 66,
-   "content_lines_added": 594,
-   "content_lines_removed": 193,
+   "content_lines_added": 586,
+   "content_lines_removed": 191,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 191,
-   "words_total": 863118,
+   "words_total": 862909,
    "diagrams_total": 385
   }
  ],
@@ -4016,7 +4016,7 @@
    "section": "electronics",
    "title": "Электроника и радио",
    "modules": 13,
-   "words": 57869
+   "words": 57985
   },
   {
    "day": "2026-12-23",
@@ -4037,7 +4037,7 @@
    "section": "inav",
    "title": "INAV",
    "modules": 17,
-   "words": 83264
+   "words": 82939
   },
   {
    "day": "2026-12-23",
@@ -4285,7 +4285,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-cli-automation",
     "bf-failsafe",
@@ -4731,7 +4731,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-filters",
     "link-elrs"
@@ -4922,7 +4922,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 6,
-   "section": "electronics",
+   "section": "tools",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -6214,7 +6214,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "inav",
+   "section": "px4",
    "modules": [
     "inav-gps",
     "inav-intro",
@@ -7400,7 +7400,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "ardupilot",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -7426,7 +7426,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "px4",
    "modules": [
     "ap-logs",
     "data-python",
@@ -7452,7 +7452,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "px4",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -7504,7 +7504,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "px4",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -7557,7 +7557,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "comp-intro",
     "eng-systems",
@@ -7584,7 +7584,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "ardupilot",
    "modules": [
     "ap-companion",
     "ap-ekf",
@@ -9854,7 +9854,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "px4",
    "modules": [
     "ap-intro",
     "bf-intro",
@@ -10864,7 +10864,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "link",
    "modules": [
     "el-wiring",
     "est-sensors",
@@ -11479,7 +11479,7 @@
    "diagram_scripts": 2,
    "task_banks": 2,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-custom",
     "link-elrs"
@@ -11973,7 +11973,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "ardupilot",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -20263,7 +20263,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "foundation",
    "modules": [
     "el-dronecan",
     "ops-field"
@@ -23959,7 +23959,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "ardupilot",
    "modules": [
     "ap-sitl",
     "diag-troubleshooting"
@@ -25069,7 +25069,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "link",
    "modules": [
     "el-dronecan",
     "link-telemetry-radios"
@@ -25496,7 +25496,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "design",
+   "section": "tools",
    "modules": [
     "bf-tuning-method",
     "ctl-allocation",
@@ -25621,7 +25621,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "px4",
    "modules": [
     "mav-component",
     "px4-ros2"
@@ -25719,7 +25719,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "tools",
    "modules": [
     "ap-ahrs-choice",
     "per-vision-pipeline",
@@ -25819,7 +25819,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "px4",
    "modules": [
     "ap-missions",
     "px4-logs",
@@ -26210,41 +26210,20 @@
    "kind": "fix"
   },
   {
-   "sha": "a2399595",
-   "date": "2026-12-23T09:51:35+02:00",
+   "sha": "16058483",
+   "date": "2026-12-23T07:48:02+00:00",
    "day": "2026-12-23",
-   "subject": "Merge pull request #144 from irreligious86/claude/project-thread-kjjnv4",
-   "modules_touched": 0,
-   "content_lines_added": 0,
-   "content_lines_removed": 0,
-   "i18n_files": 2,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "",
-   "modules": [],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "i18n"
-  },
-  {
-   "sha": "65d8f7fe",
-   "date": "2026-12-23T08:12:27+00:00",
-   "day": "2026-12-23",
-   "subject": "inav-setup-wing: explain where each practice block comes from and how to read it (RU/UK/EN)",
+   "subject": "Explain how to run calib_lab.py in el-measure and enter your own readings (EN/RU/UK)",
    "modules_touched": 1,
-   "content_lines_added": 9,
+   "content_lines_added": 3,
    "content_lines_removed": 1,
    "i18n_files": 2,
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "inav",
+   "section": "electronics",
    "modules": [
-    "inav-setup-wing"
+    "el-measure"
    ],
    "fc_errors": 0,
    "fc_imprecise": 0,
@@ -26254,44 +26233,20 @@
    "kind": "fix"
   },
   {
-   "sha": "8955947e",
-   "date": "2026-12-23T08:14:20+00:00",
+   "sha": "0dd7e0f1",
+   "date": "2026-12-23T08:18:52+00:00",
    "day": "2026-12-23",
-   "subject": "inav-setup-wing: name the rule field of smix",
+   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-el-measure",
    "modules_touched": 1,
-   "content_lines_added": 2,
-   "content_lines_removed": 2,
-   "i18n_files": 2,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "inav",
-   "modules": [
-    "inav-setup-wing"
-   ],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "fix"
-  },
-  {
-   "sha": "483649aa",
-   "date": "2026-12-23T08:37:31+00:00",
-   "day": "2026-12-23",
-   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-inav-setup-wing",
-   "modules_touched": 2,
-   "content_lines_added": 64,
-   "content_lines_removed": 31,
-   "i18n_files": 8,
+   "content_lines_added": 51,
+   "content_lines_removed": 28,
+   "i18n_files": 6,
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 1,
    "section": "betaflight",
    "modules": [
-    "bf-adjustments",
-    "bf-modes-osd"
+    "bf-adjustments"
    ],
    "fc_errors": 0,
    "fc_imprecise": 0,
@@ -26301,8 +26256,8 @@
    "kind": "deepen"
   },
   {
-   "sha": "aff0a323",
-   "date": "2026-12-23T08:38:52+00:00",
+   "sha": "a053f6fe",
+   "date": "2026-12-23T08:20:16+00:00",
    "day": "2026-12-23",
    "subject": "Republish after merging main",
    "modules_touched": 0,
@@ -26322,19 +26277,20 @@
    "kind": "infra"
   },
   {
-   "sha": "35b46ea8",
-   "date": "2026-12-23T08:54:29+00:00",
+   "sha": "65067333",
+   "date": "2026-12-23T08:44:38+00:00",
    "day": "2026-12-23",
-   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-inav-setup-wing",
-   "modules_touched": 1,
-   "content_lines_added": 33,
-   "content_lines_removed": 21,
-   "i18n_files": 2,
+   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-el-measure",
+   "modules_touched": 2,
+   "content_lines_added": 46,
+   "content_lines_removed": 24,
+   "i18n_files": 4,
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
    "section": "betaflight",
    "modules": [
+    "bf-modes-osd",
     "bf-servos-pwm"
    ],
    "fc_errors": 0,
@@ -26342,7 +26298,7 @@
    "fc_nits": 0,
    "modules_added": 0,
    "modules_added_ids": [],
-   "kind": "fix"
+   "kind": "deepen"
   }
  ]
 }
