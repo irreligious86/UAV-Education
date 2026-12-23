@@ -257,13 +257,15 @@ git clone https://github.com/PX4/px4_ros_com.git
 cd .. && colcon build && source install/setup.bash
 ```
 
+**What these commands do.** They make a ROS 2 workspace in `~/ws_px4`: `px4_msgs` holds the PX4 message types and `px4_ros_com` the examples, the offboard one of step 4 included; `colcon build` compiles both. In every new terminal, source ROS 2 first (`source /opt/ros/humble/setup.bash`, or `jazzy`) and then `~/ws_px4/install/setup.bash`, otherwise `ros2` does not know the PX4 messages.
+
 Agent: `MicroXRCEAgent udp4 -p 8888` (built from source on the v2.4.3 branch for Jazzy or v2.4.2 for Humble, or the snap from the `--edge` channel; the stable snap, according to the PX4 documentation, fails when creating topics). Steps 2–5 were not run on the course authors' server (no ROS 2 and no space for a SITL build); the criteria below come from the documentation and the v1.17.0 code.
 
 ### Step 3. SITL with the client
 `make px4_sitl gz_x500`: in SITL the uXRCE-DDS client starts on its own (`uxrce_dds_client start -t udp -p 8888` in `rcS`) and looks for the agent on 8888. Check: `ros2 topic list` shows `/fmu/out/vehicle_attitude` and others; `ros2 topic echo /fmu/out/vehicle_local_position_v1` (`/fmu/out/vehicle_local_position` without the suffix before 1.17). In the PX4 console, `uxrce_dds_client status` shows `Running, connected`, `timesync converged: true` and `Payload tx` in B/s: compare it with the step 1 total without headers (~78 900 bytes/s if every topic runs at its cap).
 
 ### Step 4. The offboard example
-Run the example from `px4_ros_com` (offboard control): the node sends `OffboardControlMode` + `TrajectorySetpoint` for 10 cycles, then switches the mode and arms through `VehicleCommand`, and after that holds a point at 5 m. Read the code: the order "stream first, then the mode" is the key.
+Run the example from `px4_ros_com` (offboard control): the node sends `OffboardControlMode` + `TrajectorySetpoint` for 10 cycles, then switches the mode and arms through `VehicleCommand`, and after that holds a point at 5 m. Start it with `ros2 run px4_ros_com offboard_control` in a sourced terminal while SITL and the agent are running. Read the code: the order "stream first, then the mode" is the key.
 
 ### Step 5. Your own node
 Write a Python node (`rclpy`) that holds the quadcopter at 3 m and every 10 s moves the target around a circle of radius 5 m. Check: stop the node, and after ~1 s (`COM_OF_LOSS_T`, 1 s by default) PX4 exits Offboard (in SITL it switches per `COM_OBL_RC_ACT`; without a radio, since 1.17, per `NAV_RCL_ACT`).
@@ -314,6 +316,8 @@ def main():
 if __name__ == "__main__":
     main()
 ```
+**How to run it.** Save the skeleton as `circle_node.py`, finish it, and run `python3 circle_node.py` in a sourced terminal while SITL and the agent are running: an `rclpy` node runs as an ordinary script and needs no package. `Ctrl+C` stops it, which is also the loss test. PX4 SITL writes the `.ulg` logs under `build/px4_sitl_default/rootfs/log/` in its source folder.
+
 What to check in the log: in the `.ulg`, `trajectory_setpoint` steps every 10 s, `vehicle_local_position` catches up within 2–4 s with no more than 0.5 m of overshoot (a course guideline); on `Ctrl+C` of the node, the mode changes `COM_OF_LOSS_T` after the last `offboard_control_mode` timestamp (a gap of 1.0 ± 0.1 s in the log with SITL in real time; with `PX4_SIM_SPEED_FACTOR` ≠ 1, `rcS` multiplies the timeout by that factor).
 
 ### Moving to real hardware
