@@ -51,7 +51,14 @@ The sections below go through the rows. The flight-mode string, which all four s
 {{fw:betaflight}}
 
 ### Betaflight: the TX Lua Scripts
-The current release is 1.8.0 (the tagged commit is from 11 December 2025; the release files are dated 23 January 2026). Requirements from its README: telemetry enabled in Betaflight and supported by the receiver and the radio module; EdgeTX 2.4.0 or newer (OpenTX 2.3.12 or newer); ExpressLRS 2.0.1 or newer, TBS Crossfire/Tracer 2.11 or newer; FrSky SmartPort with updated receiver firmware; ImmersionRC Ghost in the `Race250` mode; the radio's module baud rate set to 400K for Crossfire, Tracer and ExpressLRS. The README gives no list of supported Betaflight versions, only "use the most recent stable release". In practice each page checks the MSP API version that the flight controller reports and hides itself if the firmware is too old (`pages.lua`).
+The current release is 1.8.0 (the tagged commit is from 11 December 2025; the release files are dated 23 January 2026). Requirements from its README:
+- telemetry enabled in Betaflight and supported by the receiver and the radio module
+- EdgeTX 2.4.0 or newer (OpenTX 2.3.12 or newer)
+- ExpressLRS 2.0.1 or newer, TBS Crossfire/Tracer 2.11 or newer
+- FrSky SmartPort with updated receiver firmware
+- ImmersionRC Ghost in the `Race250` mode
+- the radio's module baud rate set to 400K for Crossfire, Tracer and ExpressLRS
+The README gives no list of supported Betaflight versions, only "use the most recent stable release". In practice each page checks the MSP API version that the flight controller reports and hides itself if the firmware is too old (`pages.lua`).
 
 **Installation.** The README says it in capitals: do not copy the contents of the repository onto the SD card. Download the release zip `betaflight-tx-lua-scripts_1.8.0.zip` and copy the contents of its `obj` folder to the SD card root. You know you did it right if `bf.lua` is in `/SCRIPTS/TOOLS`. The release puts on the card:
 
@@ -95,7 +102,12 @@ The causes in the right column are a reading of the code (`ui_init.lua`, `api_ve
 {{/fw}}
 
 ### How the tool talks to the flight controller
-MSP over CRSF uses three frame types: 0x7A a request, 0x7B an answer (in chunks of up to 58 bytes), 0x7C a write (in chunks of 8 bytes, the old OpenTX limit on outgoing telemetry). The script sends from address 0xEA (the radio) to 0xC8 (the flight controller). Each chunk has a status byte: a sequence number in bits 0–3, a start-of-message flag in bit 4, the MSP version in bits 5–6, an error flag in bit 7. An XOR checksum follows the payload in the last chunk, and the script checks it on MSP v1 answers (`MSP/common.lua`). Over SmartPort and FPort MSP goes in frames 0x30 (request) and 0x32 (answer) with 6 bytes of payload each; over GHST in 0x21, 0x22 and 0x28. The script tries SmartPort, then CRSF, then GHST, by whichever push function the radio has (`protocols.lua`).
+MSP over CRSF uses three frame types: 0x7A a request, 0x7B an answer (in chunks of up to 58 bytes), 0x7C a write (in chunks of 8 bytes, the old OpenTX limit on outgoing telemetry). The script sends from address 0xEA (the radio) to 0xC8 (the flight controller). Each chunk has a status byte:
+- a sequence number in bits 0–3
+- a start-of-message flag in bit 4
+- the MSP version in bits 5–6
+- an error flag in bit 7
+An XOR checksum follows the payload in the last chunk, and the script checks it on MSP v1 answers (`MSP/common.lua`). Over SmartPort and FPort MSP goes in frames 0x30 (request) and 0x32 (answer) with 6 bytes of payload each; over GHST in 0x21, 0x22 and 0x28. The script tries SmartPort, then CRSF, then GHST, by whichever push function the radio has (`protocols.lua`).
 
 Two practical consequences. First, everything the tool does is paced by the telemetry slots: one answer chunk per slot, and a page of 30–60 bytes takes one or a few slots, so at 250 Hz and 1:64 (one slot every 256 ms, `link-elrs`) a page loads noticeably slower than at 1:8. Second, after `MSP_EEPROM_WRITE` Betaflight ignores the next 5 telemetry requests while the flash is written (`TELEMETRY_REQUEST_SKIPS_AFTER_EEPROMWRITE` in `telemetry/msp_shared.c`), which is why "Saving..." can take a moment and turn into "Retrying" on a sparse link.
 
@@ -106,7 +118,11 @@ INAV uses the same three CRSF frame types for MSP. That is why the question "doe
 ### INAV: a telemetry display, no setup tool
 INAV has no official setup tool for the radio. Its own `docs/Telemetry.md` points radio users to one thing, the OpenTX Telemetry Widget, which is still called INAV Lua Telemetry (repository `iNavFlight/OpenTX-Telemetry-Widget`, tag 2.4 of 9 July 2026). The older project `iNavFlight/LuaTelemetry` (and `teckel12/LuaTelemetry`) ends at v1.7.5 from February 2021 with requirements of INAV 2.1 and OpenTX 2.2.3; guides that tell you to copy `iNav.lua` from there are describing that old version.
 
-Requirements of 2.4: INAV 6.0+, EdgeTX 2.8.0+ (or OpenTX 2.3.14+), a FrSky receiver (X, R9, D) or any CRSF receiver (Crossfire, ELRS). With CRSF some data is missing: HDOP, GPS altitude and some secondary flight-mode messages. With OpenTX, Crossfire is not fully supported; EdgeTX is recommended.
+Requirements of 2.4:
+- INAV 6.0+
+- EdgeTX 2.8.0+ (or OpenTX 2.3.14+)
+- a FrSky receiver (X, R9, D) or any CRSF receiver (Crossfire, ELRS)
+With CRSF some data is missing: HDOP, GPS altitude and some secondary flight-mode messages. With OpenTX, Crossfire is not fully supported; EdgeTX is recommended.
 
 **Installation.** Download `LuaTelemetry.zip` (not the source code), copy its `SCRIPTS` and `WIDGETS` folders to the SD card root. Then:
 
@@ -217,7 +233,12 @@ Three traps follow from the table, and the lab code handles each:
 - **After copying, restart.** Widgets are read at startup; telemetry and function scripts are loaded when the model is selected.
 
 ### Memory on black-and-white radios
-A black-and-white radio has only 128–192 KB of RAM in total (EdgeTX Lua reference, Saving Memory), and Lua gets part of it. All scripts share that part: the telemetry screen, the function scripts, the mix scripts and a tool. When an allocation fails, Lua raises `not enough memory`, EdgeTX stops the script and shows `Script panic`. The usual cases: the INAV widget on a Taranis-class radio, or a large tool on top of a telemetry screen (the INAV LuaTelemetry issue template warns about running the Betaflight scripts and Lua Telemetry together on a Taranis). Remedies, in the order to try them:
+A black-and-white radio has only 128–192 KB of RAM in total (EdgeTX Lua reference, Saving Memory), and Lua gets part of it. All scripts share that part:
+- the telemetry screen
+- the function scripts
+- the mix scripts
+- a tool
+When an allocation fails, Lua raises `not enough memory`, EdgeTX stops the script and shows `Script panic`. The usual cases: the INAV widget on a Taranis-class radio, or a large tool on top of a telemetry screen (the INAV LuaTelemetry issue template warns about running the Betaflight scripts and Lua Telemetry together on a Taranis). Remedies, in the order to try them:
 
 - run one large script at a time: a telemetry screen and a tool from two projects is the classic overload;
 - use the precompiled `.luac` that the package ships, or let the package compile itself (`bf.lua` does);
@@ -242,7 +263,11 @@ A color radio has far more memory, and there the usual limit is the instruction 
 > - **Typical errors:** testing `!` before `!FS!` makes a failsafe read as "disarmed"; INAV `OK` taken as an armed mode; ArduPilot without bit 12 reported as "armed"; `RTL ` compared with `"RTL"` without trimming; a file name longer than 6 characters is not offered in the menu (8 for a function script in the 2.12 source, but keep to 6)
 > - **Safety:** props off for every step with the aircraft, but the motors still spin when armed: hold or secure the frame, keep hands and cables clear, disarm before you touch it; abort on smoke, a burning smell, a hot ESC or motor or an unexpected spin-up: disarm and unplug the battery; no flight in this lab, and the first flight with FMcall follows the site radii (15 m, 30 m for 7″+ and X8); the failsafe test only on the bench; first back up the whole SD card; FMcall is an extra cue, not a replacement for the radio's own telemetry alarms
 
-The lab needs no hardware up to step 5. FMcall has three files: a decoder `fmdec.lua` that turns the `FM` string into a mode, an arm state, "ready to arm" and failsafe for the firmware you name; a function script `fmcall.lua` that beeps on arm, disarm, failsafe, mode change and telemetry loss; and a telemetry screen `fmscr.lua` for black-and-white radios. The decoder is a separate file loaded with `loadScript`: both scripts share it, the harness tests it on its own, and on a black-and-white radio it is one more way to keep memory down.
+The lab needs no hardware up to step 5. FMcall has three files:
+- a decoder `fmdec.lua` that turns the `FM` string into a mode, an arm state, "ready to arm" and failsafe for the firmware you name
+- a function script `fmcall.lua` that beeps on arm, disarm, failsafe, mode change and telemetry loss
+- a telemetry screen `fmscr.lua` for black-and-white radios
+The decoder is a separate file loaded with `loadScript`: both scripts share it, the harness tests it on its own, and on a black-and-white radio it is one more way to keep memory down.
 
 ### Step 1. Record what your flight controller sends
 With props off, power the aircraft and the radio, run Telemetry → `Discover new`, and open the telemetry screen (or the widget) that shows `FM`. Write down the string in five states: disarmed with arming blocked (for example, right after power-up with the arm switch on, or with the throttle up), disarmed and ready, armed in your main mode, armed in a second mode, and failsafe. For the failsafe use the firmware's own test, props off and the frame held or secured: Betaflight and INAV only with a failsafe switch (`BOXFAILSAFE`), because with the radio off nothing can read `FM` and on ELRS the link loss takes the telemetry with it; ArduPilot by switching the radio off for a moment and back on, then reading the mode it switched to (`RTL ` or `LAND`) once the link is back. On ArduPilot note `RC_OPTIONS` and whether `*` appears when disarmed. Without hardware, take the strings from the theory table and the Companion simulator (Telemetry Simulator, `FM` field).
@@ -373,7 +398,15 @@ Betaflight:
 Read it line by line: `ACRO!` and `ANGL*` are disarmed, so the switch from ACRO to ANGLE on the ground is silent; `ANGL` without the suffix is armed; `!FS!` is the failsafe alarm, not a disarm; `0` is telemetry lost. The second session switches the special function off while arming and on again: no stale "armed" beep. The ArduPilot session without bit 12 beeps on each mode change and never says "armed"; with bit 12 it does. The harness prints the largest number of Lua VM instructions per call (78 for the reference code; it counts only `fmcall.lua` and `fmdec.lua`). Part 3 draws `fmscr.lua` on a 128 × 64 stub for six cases, among them `(2,14) DBL|INVERS !FS!` for a Betaflight failsafe. The exit code is 0 only if every decoder case passes.
 
 ### Step 4. Your own cases
-Add the strings from step 1 to the `cases` table at the top of `fm_harness.lua`, one line each: firmware, string, `apStar`, the mode you expect, `armed`, `ready`, `fs`. Run the harness again. If a case fails, decide which is wrong: your expectation or the decoder. Two cases worth adding even without hardware: Betaflight 2026.12's `PHFL` (position hold failed, armed) and INAV's `HRST` (home reset, sent up to four times and then back to the mode: the script beeps twice, once in and once out, which is a known limit of announcing every change).
+Add the strings from step 1 to the `cases` table at the top of `fm_harness.lua`, one line each:
+- firmware
+- string
+- `apStar`
+- the mode you expect
+- `armed`
+- `ready`
+- `fs`
+Run the harness again. If a case fails, decide which is wrong: your expectation or the decoder. Two cases worth adding even without hardware: Betaflight 2026.12's `PHFL` (position hold failed, armed) and INAV's `HRST` (home reset, sent up to four times and then back to the mode: the script beeps twice, once in and once out, which is a known limit of announcing every change).
 
 ### Step 5. On the radio (optional)
 1. Back up the whole SD card.

@@ -51,7 +51,11 @@ It measures the magnetic field (µT or mG) on three axes; heading is the project
 - The compass orientation relative to the FC (`COMPASS_ORIENT`) is a common mistake with an external compass; ArduPilot can detect it automatically during calibration.
 
 ### Compass calibration: which method, and how to check it
-The input is three questions: can you rotate the vehicle by hand; does the field depend on current (the length of `MAG` in the log changes with throttle); which firmware. The order is always the same: mechanics first (compass on a mast, away from power wires, see `el-emi`), then orientation, then calibration, and only the remaining interference is subtracted in software.
+The input is three questions:
+- can you rotate the vehicle by hand
+- does the field depend on current (the length of `MAG` in the log changes with throttle)
+- which firmware
+The order is always the same: mechanics first (compass on a mast, away from power wires, see `el-emi`), then orientation, then calibration, and only the remaining interference is subtracted in software.
 
 | Situation | ArduPilot 4.7.3 | PX4 1.18.0 | INAV 9.1.0 |
 |---|---|---|---|
@@ -70,7 +74,12 @@ How to check that the calibration worked:
 - INAV: all `magzero_*` at zero and `maggain_*` = 1024 means there is no calibration or it failed.
 
 ### Barometer (briefly; more in the altitude module)
-Pressure is converted to altitude via the standard atmosphere. Errors: temperature drift, airflow from the props, weather (a drift of 1–3 m in half an hour), solar heating. Good MEMS baros resolve ~10 cm, with ~0.5 m of noise unfiltered.
+Pressure is converted to altitude via the standard atmosphere. Errors:
+- temperature drift
+- airflow from the props
+- weather (a drift of 1–3 m in half an hour)
+- solar heating
+Good MEMS baros resolve ~10 cm, with ~0.5 m of noise unfiltered.
 
 ### What the firmware does with raw data
 ArduPilot: `INS_GYRO_FILTER`/`INS_ACCEL_FILTER` (a 20 Hz LPF for the accel by default), notches, then EKF3 estimates the gyro and accelerometer biases **in flight** (EKF states: `XKF1.GX/GY/GZ` is the gyro bias, `XKF2.AX/AY/AZ` the accel bias). Betaflight: filters and the complementary attitude filter (the Attitude module).

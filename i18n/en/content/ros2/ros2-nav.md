@@ -68,12 +68,25 @@ The raw A* path is a "staircase" of cells. **Smoothing** (shortcut): drop interm
 **Inflation.** Inflation radius = the vehicle radius to the prop tips + 2σ of the position error + a margin. For a vehicle with a 0.6 m radius and a 0.4 m margin on a 0.5 m grid that is 2 cells: in the lab the path grew from 35.94 to 37.94 m, and after the shortcut it became 36.80 m in two segments. Binary inflation (occupied/free) gives a path hugging the edge of the inflated zone; a costmap with a cost that decays around the obstacle pushes the path further away if there is room.
 
 ### Local planning and reaction
-The global plan is built from a map that is already outdated by the time you fly. The local level reacts to what is visible now: vector fields (VFH), the dynamic window (DWA), MPC, or simply "stop and replan". Rates: global 0.5–2 Hz, local 10–20 Hz, setpoints 20–50 Hz. The layers should be separate nodes (module ros2-app-arch), and the last line of defense is the autopilot (simple avoidance / collision prevention) and the fence.
+The global plan is built from a map that is already outdated by the time you fly. The local level reacts to what is visible now:
+- vector fields (VFH)
+- the dynamic window (DWA)
+- MPC
+- simply "stop and replan"
+Rates: global 0.5–2 Hz, local 10–20 Hz, setpoints 20–50 Hz. The layers should be separate nodes (module ros2-app-arch), and the last line of defense is the autopilot (simple avoidance / collision prevention) and the fence.
 
 {{diagram:planning-layers|The navigation layers and their rates; the last line of defense is the autopilot.}}
 
 ### Nav2 and drones
-Nav2 is the ROS 2 navigation stack: the BT navigator (behavior trees), planners (NavFn, Smac, Theta*), controllers (DWB, Regulated Pure Pursuit, MPPI, Graceful, Rotation Shim), costmap layers, the collision monitor, the velocity smoother, recovery behaviors (the `nav2_*` packages in the navigation2 repository). It is designed for ground robots (2D, nonholonomic models). For a multicopter at a constant altitude you can use it (a holonomic model, `cmd_vel` → GUIDED/Offboard velocities), but 3D planning, altitude and flight dynamics are outside its scope. Many drone projects take the costmap layers and the BT ideas from Nav2 and write their own planner or take one from research stacks (for example, EGO-Planner, Fast-Planner, for experienced users).
+Nav2 is the ROS 2 navigation stack:
+- the BT navigator (behavior trees)
+- planners (NavFn, Smac, Theta*)
+- controllers (DWB, Regulated Pure Pursuit, MPPI, Graceful, Rotation Shim)
+- costmap layers
+- the collision monitor
+- the velocity smoother
+- recovery behaviors (the `nav2_*` packages in the navigation2 repository)
+It is designed for ground robots (2D, nonholonomic models). For a multicopter at a constant altitude you can use it (a holonomic model, `cmd_vel` → GUIDED/Offboard velocities), but 3D planning, altitude and flight dynamics are outside its scope. Many drone projects take the costmap layers and the BT ideas from Nav2 and write their own planner or take one from research stacks (for example, EGO-Planner, Fast-Planner, for experienced users).
 
 ### From plan to setpoints
 1. A path in the `map` frame (ENU) → intermediate points every 1–3 m.
@@ -123,7 +136,12 @@ Nav2 is the ROS 2 navigation stack: the BT navigator (behavior trees), planners 
 cd examples/ros2-docker/ws/src/uav_ros2_labs
 python -m pytest -q test/test_grid_planner.py
 ```
-Read `grid_planner.py`: inflation, the octile heuristic, the no-corner-cutting rule, shortcut. Add a test: the path with inflation is longer than the path without it, but not shorter than the straight line. Output on a clean examples tree (Python 3, pytest): `8 passed in 0.03s`; with your test it should become 9.
+Read `grid_planner.py`:
+- inflation
+- the octile heuristic
+- the no-corner-cutting rule
+- shortcut
+Add a test: the path with inflation is longer than the path without it, but not shorter than the straight line. Output on a clean examples tree (Python 3, pytest): `8 passed in 0.03s`; with your test it should become 9.
 
 **What you need and where to run it.** The commands go from the root of the course repository: `cd` takes you into the course's ROS 2 package, and its tests need only Python 3 and pytest, not ROS (`python3 -m pip install pytest` once). If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment in that folder first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again. On Ubuntu, write `python3` instead of `python`: a plain `python` command exists only with the `python-is-python3` package. Your new test goes into `test/test_grid_planner.py` next to the existing ones, as one more `def test_…():` function; pytest finds it by the `test_` prefix and then prints `9 passed`.
 
