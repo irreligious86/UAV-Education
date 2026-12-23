@@ -139,6 +139,8 @@ with open("run.csv", "w", newline="") as f:
 print("calib.csv creep.csv run.csv written")
 ```
 
+**Where to put it and how to run it.** Make a folder, for example `stand-lab`, save the block there as `gen_stand_data.py` and run `python3 gen_stand_data.py` (on Windows, `py gen_stand_data.py`). It needs only the Python standard library. It writes three CSV files in that folder: `calib.csv` (the calibration weights, loaded up and then down), `creep.csv` (1000 g left on for 10 minutes) and `run.csv` (the throttle steps). `wc -l` only counts their lines, a header included.
+
 ```text
 $ python3 gen_stand_data.py
 calib.csv creep.csv run.csv written
@@ -224,6 +226,8 @@ ugw = math.sqrt((uT / T) ** 2 + uI ** 2)
 print(f"T = {T:.0f} g, U(k=2) = {2*uT:.1f} g ({200*uT/T:.2f} %); g/W = {T/(V*I):.2f} +/- {2*ugw*T/(V*I):.2f} (k=2)")
 ```
 
+**How to run it.** Save the block in the same folder as `process_stand.py` and run `python3 process_stand.py`; it reads the three CSV files from step 1 and also needs nothing but the standard library. It prints the lines below, the table of step 3 and the budget of step 4. Here `k` is the scale factor (raw HX711 counts per gram) and `offset` the raw reading with no load.
+
 ```text
 $ python3 process_stand.py
 k = 432.01 counts/g, offset = 84254, max residual = 0.15 g, hysteresis = 0.81 g, noise = 0.06 g
@@ -245,6 +249,8 @@ thr   T,g    I,A    P,W   g/W   rpm    C_T    T/T_ds  gW/gW_ds(same T)
 100  2161.9  15.75  373.1  5.79  6085 0.0812  0.970   0.914
 ```
 
+**How to read the table.** One row per throttle step: `thr` is the throttle in %, then thrust in grams, current, electrical power, grams per watt, RPM and the thrust coefficient `C_T`. `T/T_ds` is the stand's thrust divided by the datasheet's at the same throttle (0.970 means 3 % less), and the last column is described below.
+
 Compare with the datasheet at equal thrust, not at equal "throttle": the throttle percentage depends on the ESC calibration. The last column is the stand's g/W relative to the table's g/W at the same thrust. C_T = 0.080 is constant across the points and matches the datasheet (0.0798 at 50 %, 0.0813 at 100 % from the table): the prop and the thrust channel are fine, and the thrust is 3 % lower only because the RPM is lower. At the same time g/W is consistently 8–9 % below the datasheet, and that is the electrical part: ESC, wiring, voltage. It is not noise, because the g/W uncertainty is ±1.3 % (step 4).
 
 {{diagram:chart-stand-gpw|The stand gives g/W 8–9 % below the T-Motor table at the same thrust, while C_T matches: the prop is fine, the losses are in the drive. The difference is 6–7 times larger than the ±1.3 % uncertainty.}}
@@ -261,6 +267,8 @@ Application. A 3.5 kg quadcopter needs 880 g per motor. Per the datasheet that i
   hysteresis                       0.23 g
 T = 781 g, U(k=2) = 4.7 g (0.61 %); g/W = 10.03 +/- 0.13 (k=2)
 ```
+
+**How to read it.** Each line is one source of error for the 50 % point, as a standard uncertainty in grams. The last line gives the thrust with its expanded uncertainty U for k = 2 (about 95 % coverage), in grams and in %, and the same for g/W.
 
 The systematic contributions are uniform (divide by √3), and the total is the root of the sum of squares. The vibration samples are correlated, so the effective N is five times smaller (80 → 16). Vibration and drift dominate: what needs improving is the prop balance and the warm-up, not the ADC resolution. In g/W the main contribution is the 1 % shunt tolerance.
 
@@ -282,6 +290,8 @@ for thr, Tg, Pel, rpm, tau in [(50, 805, 74, 3746, 0.15), (75, 1561, 199, 5215, 
           f"wrong CT^1.5/(sqrt2*CP)={CT**1.5/(math.sqrt(2)*CP):.2f}  FM*eta={Pid/Pel:.2f}")
 ```
 
+**How to run it and how to read it.** Save the block as `fm_check.py` and run `python3 fm_check.py`; it reads no CSV files and uses the datasheet numbers written in the script. One line per throttle point: shaft power from torque and RPM, `eta_drive` = shaft power / electrical power, `P_ideal` the ideal power of the actuator disk, `FM` = P_ideal / P_shaft, the same FM from the coefficients C_T and C_P, the wrong formula for comparison, and `FM*eta`, the share of the electrical power that does useful work.
+
 ```text
  50%  P_shaft= 58.8 W  eta_drive=0.80  P_ideal= 42.3 W  FM=0.72  FM(CT,CP)=0.72  wrong CT^1.5/(sqrt2*CP)=0.64  FM*eta=0.57
  75%  P_shaft=158.4 W  eta_drive=0.80  P_ideal=114.3 W  FM=0.72  FM(CT,CP)=0.72  wrong CT^1.5/(sqrt2*CP)=0.64  FM*eta=0.57
@@ -292,6 +302,8 @@ The prop FM comes out at 0.72–0.75 (the torque in the table is given to two si
 
 ### Step 6. The stand firmware (ESP32, PlatformIO)
 `platformio.ini`: `platform = espressif32`, `board = esp32dev`, `framework = arduino`, `monitor_speed = 115200`. The HX711 is read by hand, without a library, so that the critical section is visible. Safety is checked every 100 ms in the main loop, independently of the HX711 (a dead HX711 does not stop it), and nothing in the loop may block for longer than a few milliseconds.
+
+**How to set it up and what it does.** Create a PlatformIO project for `esp32dev` (in VS Code: PlatformIO, New Project, board Espressif ESP32 Dev Module, framework Arduino), check that `platformio.ini` has the four settings named above, each on its own line under `[env:esp32dev]` (the wizard writes the first three; add `monitor_speed = 115200` yourself), and paste the block into `src/main.cpp`. Upload it, then open the serial monitor at 115200. The pins are at the top of the code: HX711 DOUT 16 and SCK 17, the ESC signal 25, the tachometer 27, and the INA226 at I²C address 0x40 on the board's default I²C pins (GPIO 21 SDA, 22 SCL on esp32dev). The firmware prints a CSV line 10 times a second with the header `ms,thr,raw,volt,amp,rpm` and takes the commands `arm` (only at throttle 0), `tNN` for the throttle in % (for example `t20`) and `disarm`. They are meant to come from a PC script that repeats them at least 5 times a second: after 500 ms without a valid command the firmware sets the throttle to 0 and disarms, which is the safety cut-off. So typing them by hand in the monitor only shows the CSV and whether `arm` and `disarm` are accepted; the motor will not spin. Keep the prop off for the first runs.
 
 ```cpp
 // Thrust stand: HX711 (thrust) + INA226 (V, I) + optical tach (RPM) + ESC PWM. CSV at 10 Hz.
@@ -402,6 +414,8 @@ void loop() {
 ```
 
 Without a board, the logic is checked on a PC: the same `main.cpp` is built with `g++ -std=c++17`, with the Arduino API replaced by stubs and with HX711 and INA226 simulators; in the safety test the HX711 is "not ready" the whole time, the PC sends commands at 5 Hz, the serial stub behaves like the Arduino `Stream` (a line without `\n` blocks `readStringUntil` for the whole timeout), and the INA226 simulator can report a reversed shunt or drop off the I2C bus. The output (identical for core 2 and core 3):
+
+**How to read it.** This is the output of that PC test, not of the board. The first part checks that each raw HX711 value is decoded back exactly. The second goes through the safety cases one line each: `armed` (1 or 0), `thrOut`, the throttle actually sent, and `ESC`, the pulse width in µs; the lines that start with `serial>` are what the firmware itself printed.
 
 ```text
 HX711 decode (DOUT pin mode INPUT_PULLUP):

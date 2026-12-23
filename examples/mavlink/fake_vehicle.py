@@ -39,9 +39,10 @@ class FakeVehicle:
         return self.loss > 0 and self.rng.random() < self.loss
 
     def send(self, fn, *args, **kw):
-        if self._maybe_drop():
-            return
         with self._lock:
+            if self._maybe_drop():
+                self.m.mav.seq = (self.m.mav.seq + 1) % 256   # a lost packet still used its seq on the wire
+                return
             fn(*args, **kw)
 
     def heartbeat(self):
