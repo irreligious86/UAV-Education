@@ -1406,5 +1406,8 @@
  "Начни вводить название урока или тему — например, PID, GPS, failsafe. Пока поле пустое, ниже — пути по прошивкам.": "Start typing a lesson name or a topic, e.g. PID, GPS, failsafe. While the field is empty, the firmware paths are listed below.",
  "Урока с таким названием нет — поищи по всему тексту курса:": "No lesson has that name. Search the whole course text:",
  "Например: PID, failsafe, GPS": "e.g. PID, failsafe, GPS",
- "Найти урок по названию или теме": "Find a lesson by name or topic"
+ "Найти урок по названию или теме": "Find a lesson by name or topic",
+ "Найти термин": "Find a term",
+ "Начни вводить слово: PID, UART, failsafe…": "Start typing a word: PID, UART, failsafe…",
+ "Найдено: {n}": "Found: {n}"
 }

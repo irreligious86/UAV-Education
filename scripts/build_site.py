@@ -1634,15 +1634,18 @@ def render_firmware(model: dict) -> str:
 def render_glossary(model: dict) -> str:
     base = "../"
     data = load_glossary()
-    terms = sorted(data["terms"], key=lambda t: t["term"].lower())
+    terms = sorted(data["terms"], key=lambda t: t["term"].replace("`", "").lower())   # `PARAM` terms by their name, not first
     cards = []
     for t in terms:
         mod = model["modules"].get(t.get("module"))
         link = f'<a class="gc-tag" href="{base}m/{esc(mod["id"])}.html">{esc(mod["title"])}</a>' if mod else ""
-        cards.append(f'<div class="gc-card glossary-entry"><h3>{esc(t["term"])}</h3><p>{format_inline(t["def"])}</p>{link}</div>')
+        cards.append(f'<div class="gc-card glossary-entry"><h3>{format_inline(t["term"])}</h3><p>{format_inline(t["def"])}</p>{link}</div>')
     body = f"""    <p class="gc-breadcrumb"><a href="../ref/index.html">{_("Справочник")}</a><span>{_("Глоссарий")}</span></p>
     <h1 class="gc-display">{_("Глоссарий")}</h1>
     <p class="gc-muted">{_("{n} терминов. Каждый ведёт к модулю, где объясняется подробно.", n=len(terms))}</p>
+    <label class="glossary-filter" hidden data-glossary-filter-wrap><span class="gc-label">{_("Найти термин")}</span>
+      <input class="search-input" type="search" data-glossary-filter autocomplete="off" placeholder="{_("Начни вводить слово: PID, UART, failsafe…")}">
+      <span class="gc-muted" data-glossary-count aria-live="polite"></span></label>
     <div class="gc-grid ref-grid glossary">{"".join(cards)}</div>"""
     return layout(title=_("Глоссарий"), base=base, body=body, active="glossary")
 

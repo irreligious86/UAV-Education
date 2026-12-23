@@ -93,6 +93,23 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     });
   }
 
+  /* --- glossary filter: cards whose term or definition holds every typed word -------- */
+  var gf = document.querySelector("[data-glossary-filter]");
+  if (gf) {
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".glossary-entry"));
+    var hay = cards.map(function (c) { return norm(c.textContent); });
+    var count = document.querySelector("[data-glossary-count]");
+    document.querySelector("[data-glossary-filter-wrap]").hidden = false;
+    gf.addEventListener("input", function () {
+      var words = norm(gf.value).split(/\s+/).filter(Boolean), shown = 0;
+      cards.forEach(function (c, i) {
+        var ok = words.every(function (w) { return hay[i].indexOf(w) >= 0; });
+        c.hidden = !ok; if (ok) shown++;
+      });
+      count.textContent = words.length ? T("Найдено: {n}").replace("{n}", shown) : "";
+    });
+  }
+
   /* --- lesson bar --------------------------------------------------------- */
   var bar = document.querySelector("[data-lesson-bar]");
   if (!bar) return;
