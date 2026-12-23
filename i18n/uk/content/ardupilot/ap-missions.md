@@ -16,7 +16,7 @@ related:
 next:
   - ap-ekf
 source: i18n/en/content/ardupilot/ap-missions.md
-source_hash: d0818e525f54
+source_hash: b1f097fad83c
 ---
 
 ## summary
@@ -163,6 +163,8 @@ ack = m.recv_match(type="MISSION_ACK", blocking=True)
 print("mission upload:", ack.type)  # 0 = MAV_MISSION_ACCEPTED
 ```
 
+**Як запустити.** Збережи блок як `upload_mission.py`; потрібен pymavlink (`python3 -m pip install pymavlink`). Якщо pip відповідає `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), спочатку зроби віртуальне оточення, як у `tools-overview`: `python3 -m venv .venv`, потім `source .venv/bin/activate`, і постав знову. Залиш SITL із кроку 1 запущеним і запусти скрипт в іншому терміналі: `python3 upload_mission.py`. Він підключається до `tcp:127.0.0.1:5762`, другого послідовного порту SITL, бо перший (5760) уже тримає MAVProxy. Вдалий запуск закінчується рядком `mission upload: 0`; будь-яке інше число — код відмови з `MAV_MISSION_RESULT`. Скрипт лише завантажує місію і нікуди не летить: прочитай її назад у наземній станції (Read у Mission Planner, кнопка завантаження з апарата в QGC), щоб побачити три точки, потім армуй і ввімкни AUTO, як у кроці 1.
+
 Завантаження місії — діалог: апарат сам запитує кожну точку за номером, тому відправляти їх «пачкою» не можна.
 
 ### Крок 3. Сценарії поверх маршруту
@@ -255,6 +257,8 @@ print(f"+20 s after the last item: mode {mavutil.mode_string_v10(hb)}, armed {bo
       f"alt {r.relative_alt / 1000:.1f} m, speed {math.hypot(r.vx, r.vy) / 100:.2f} m/s")
 sitl.terminate()
 ```
+
+**Де це запускається.** Збережи блок як `mission_lab.py` у будь-якій теці й запускай командою вище з нової порожньої теки `run` усередині неї: скрипт пише `sitl.out` і `mission.waypoints` у поточну теку. `~/ardupilot` — тека з сирцями ArduPilot, де ти зібрав SITL в `ap-sitl` (`./waf configure --board sitl && ./waf copter` дає `build/sitl/bin/arducopter`); якщо вона в тебе в іншому місці, дай свій шлях. Скрипт сам піднімає SITL на порту 5760, тож спочатку закрий `sim_vehicle.py` із кроку 1. Він друкує результат завантаження, скачаний файл місії, рядок на кожну подію місії з часом відрізка й максимальною швидкістю і стан через 20 с після останнього пункту; звір свій вивід із прогоном нижче.
 
 Вивід прогону (2026-11-26):
 

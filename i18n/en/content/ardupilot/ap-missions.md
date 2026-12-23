@@ -161,6 +161,8 @@ ack = m.recv_match(type="MISSION_ACK", blocking=True)
 print("mission upload:", ack.type)  # 0 = MAV_MISSION_ACCEPTED
 ```
 
+**How to run it.** Save the block as `upload_mission.py`; it needs pymavlink (`python3 -m pip install pymavlink`). If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again. Keep the SITL from step 1 running and start the script in another terminal: `python3 upload_mission.py`. It connects to `tcp:127.0.0.1:5762`, the second serial port of SITL, because the first one (5760) is already held by MAVProxy. A good run ends with `mission upload: 0`; any other number is a refusal code from `MAV_MISSION_RESULT`. The script only uploads and does not fly: read the mission back in the ground station (Read in Mission Planner, the download button in QGC) to see the three waypoints, then arm and switch to AUTO as in step 1.
+
 A mission upload is a dialog: the vehicle requests every item by number itself, so you cannot send them in one batch.
 
 ### Step 3. Scenarios on top of a route
@@ -253,6 +255,8 @@ print(f"+20 s after the last item: mode {mavutil.mode_string_v10(hb)}, armed {bo
       f"alt {r.relative_alt / 1000:.1f} m, speed {math.hypot(r.vx, r.vy) / 100:.2f} m/s")
 sitl.terminate()
 ```
+
+**Where it runs.** Save the block as `mission_lab.py` in any folder and start it with the command above, from a new empty `run` folder inside that one, because the script writes `sitl.out` and `mission.waypoints` into the current folder. `~/ardupilot` is the ArduPilot source folder where you built SITL in `ap-sitl` (`./waf configure --board sitl && ./waf copter` makes `build/sitl/bin/arducopter`); give another path if yours is elsewhere. The script starts its own SITL on port 5760, so close the step 1 `sim_vehicle.py` first. It prints the upload result, the downloaded mission file, a line for every mission event with the leg time and top speed, and the state 20 s after the last item; compare yours with the run below.
 
 Output of the run (2026-11-26):
 
