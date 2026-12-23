@@ -85,6 +85,8 @@ The ROS node only does I/O: it builds `Obs` from the latest messages on a 20 Hz 
 cd examples/ros2-docker/ws/src/uav_ros2_labs
 python -m pytest -q test/test_offboard_fsm.py
 ```
+**Where to run it.** `examples/ros2-docker` is a folder of the course repository: get it with `git clone https://github.com/irreligious86/UAV-Education.git` and start from the `UAV-Education` folder. The state machine has no ROS imports, so this step needs only pytest (`python3 -m pip install pytest`, in a virtual environment if pip answers `externally-managed-environment`, as in `tools-overview`); the test file adds the package folder to the import path itself. If your system has no `python` command, type `python3`. `5 passed` means all five tests in the file passed.
+
 Add your own test: battery (a new field `battery_low` in `Obs`) → ABORT. Test first, then code.
 
 ### Step 2. Square in Gazebo
@@ -92,6 +94,8 @@ Add your own test: battery (a new field `battery_low` in `Obs`) → ABORT. Test 
 docker compose --profile px4 up        # or natively: MicroXRCEAgent + make px4_sitl gz_x500
 ros2 launch uav_ros2_labs px4_square.launch.py
 ```
+**Where this runs.** Both commands come from `examples/ros2-docker` in the course repository; its README lists the one-time image builds, and the first build is long. Run `docker compose --profile px4 up` in that folder: it starts PX4 SITL with Gazebo and the agent and keeps that terminal busy. Open a second terminal in the same folder, get a shell in the ROS container with `docker compose run --rm ros bash` and run `ros2 launch` there. QGC on your machine connects on UDP 14550. `/tmp/px4_flight.csv` is written inside the container and disappears with it, so copy it out before you leave the shell: `cp /tmp/px4_flight.csv /bags/` puts it in `examples/ros2-docker/bags` on your machine.
+
 The node log shows the state transitions; QGC shows the mode changes; `/tmp/px4_flight.csv` holds the trajectory. Plot it: a 10 × 10 m square at 5 m. This node arms and flies by itself, so it runs in SITL only. Taking it to a real vehicle follows the three passes of `px4-ros2` («Moving to real hardware») and uses the node's field mode, not the SITL mode: `-p field:=true -p alt:=0.0 -p side:=5.0`. In field mode the state machine (`OffboardFSM(field_mode=True)`, tested in `test/test_offboard_fsm_field.py`) never requests arming and never lands by itself, waits for an explicit start (`ros2 service call /px4_offboard_square/start std_srvs/srv/Trigger`) while the vehicle is already armed, flies the square at the altitude where it was started, and at the end or on any abort asks once for Position and stops; if the pilot switches out of Offboard or disarms, it stops at once without another command. In SITL mode it arms, climbs `alt`, lands and repeats Land over the mode switch, so the SITL mode never goes on a real vehicle. Order on hardware: props off on the bench first; then the pilot arms and takes off in Position to 2 m, holds the mode switch, and only then calls the start service; nobody within 15 m (30 m for 7″ and larger).
 
 ### Step 3. Safeguards in the simulator

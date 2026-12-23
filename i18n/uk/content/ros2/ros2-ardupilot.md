@@ -19,7 +19,7 @@ related:
 next:
   - per-tracking
 source: i18n/en/content/ros2/ros2-ardupilot.md
-source_hash: 7de4070b365f
+source_hash: 8ae6ea2d0fe0
 ---
 
 ## summary
@@ -130,6 +130,8 @@ strings build/sitl/bin/arducopter | grep -c "rt/ap/"      # stock 4.7.2 SITL bui
 # DDS_ENABLE        = None
 ```
 
+**Де запускати.** У твоїй копії ArduPilot після збірки SITL з `ap-sitl`. `strings` друкує весь читабельний текст усередині файлу програми (в Ubuntu він іде з `binutils`), а `grep -c "rt/ap/"` рахує рядки, у яких є ім'я топіка DDS.
+
 Нуль рядків і відсутній параметр — збірка без `--enable-DDS`. У збірці з DDS `strings` знайде імена з `AP_DDS_Topic_Table.h` (`rt/ap/pose/filtered` тощо), а `DDS_ENABLE` дорівнюватиме 1 без жодного налаштування.
 
 ### Крок 2. Перетворення кадрів — чисельно
@@ -187,6 +189,8 @@ for hdg in (0, 90):
 print("cmd_vel frame 'odom' ->", cmd_vel_in("odom", (1, 0, 0), 0, 0))
 ```
 
+**Як запустити і як читати.** Збережи блок як `ap_dds_frames.py` і запусти `python3 ap_dds_frames.py`; йому вистачає стандартної бібліотеки. Кожна група починається з випадку словами, далі показує, що AP_DDS опублікував би чи скомандував для нього, а систему координат названо на початку рядка.
+
 ```text
 pose: vehicle 10 m north, 5 m east, 20 m up, heading north (NED yaw 0)
   /ap/pose/filtered position ENU = (5, 10, 20), ENU yaw = 90.0 deg
@@ -236,6 +240,8 @@ ros2 service call /ap/experimental/takeoff ardupilot_msgs/srv/Takeoff "{alt: 10.
 
 ### Крок 5. Квадрат через AP_DDS (тут не проганялося)
 `ros2 launch uav_ros2_labs ap_square.launch.py`. Звір переходи автомата в лозі з режимами в Mission Planner/QGC. Побудуй траєкторію з `/tmp/ap_flight.csv`. Зупини вузол посеред квадрата й виміряй за логом ArduPilot, через скільки апарат зупинився — порівняй з `GUID_TIMEOUT`.
+
+**Якщо користуєшся контейнером курсу.** `examples/ros2-docker` підходить і для цього кроку: `docker compose --profile ardupilot up` у цій теці запускає ArduPilot SITL з DDS і агентом, а `docker compose run --rm ros bash` у другому терміналі дає оболонку для `ros2 launch`. `/tmp/ap_flight.csv` лишається всередині контейнера, тож скопіюй його командою `cp /tmp/ap_flight.csv /bags/`, перш ніж вийти з оболонки; він опиниться в `examples/ros2-docker/bags`.
 
 ### Крок 6. Той самий квадрат через MAVROS (тут не проганялося)
 Напиши обгортку `mavros_square.py` (той самий автомат): `/mavros/state` → armed/mode, `/mavros/local_position/pose` → позиція, `/mavros/setpoint_position/local` → уставки, сервіси `cmd/arming`, `set_mode` (custom_mode "GUIDED"), `cmd/takeoff`. Перевір, що тести автомата не довелося чіпати.
