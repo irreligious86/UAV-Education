@@ -264,6 +264,8 @@ mode_color 7 7 8
 color 14 30,0,128
 ```
 
+**What this block is.** Lines from the CLI of this wing, for reading on paper. `led` sets one LED in the format `led <index> <x>,<y>:<directions>:<functions>:<color>` from the theory; `mode_color` and `color` change the palette. On your own board the same lines appear in `diff all`, or when you type `led`, `mode_color` and `color` in the CLI tab of INAV Configurator. Answer (a)–(f) line by line before you read the answer below.
+
 Answer: (a) what the CLI prints for line 0; (b) the color of LEDs 0, 1, 4, 5 while disarmed and while armed; (c) which ones blink orange with the roll stick to the right; (d) what 2 and 3 show with a GPS fix and a battery WARNING, and which other LEDs react to WARNING; (e) what 6 and 7 do; (f) what color is stored in cell 14.
 
 Then write six lines for a quadcopter: LEDs 0–3 under the arms in the corners of the grid in wiring order (front left, front right, rear right, rear left); 4 and 5 on the tail at the points 7,15 and 8,15. All four arms show the arm state and the indicators, the two rear ones also the warnings; 4 shows GPS, 5 the battery charge.
@@ -280,6 +282,8 @@ led 3 0,15::AIW:0
 led 4 7,15::G:0
 led 5 8,15::L:0
 ```
+
+**What this block is.** The answer: the six lines you would type into the CLI tab of INAV Configurator, followed by `save`. Compare them with yours character by character. On a real quadcopter, look at the result on the LED Strip tab before you connect the strip.
 
 The corners are not chosen by chance: north is only `y = 0`, west is only `x = 0`. With the coordinates 1,1 the front left LED would not fall into any quadrant, and the indicator on it would not blink.
 
@@ -303,6 +307,8 @@ logic 4 1 3 38 0 12 0 2000 0
 save
 ```
 
+**What this block is.** The answer, as lines for the CLI tab of INAV Configurator: the two `set` lines bind the PINIO pins to USER1 and USER2, the two `aux` lines put those modes on channels, the five `logic` lines are the rules, and `save` writes it all and reboots the board. Compare them with your own lines field by field, using the `logic` format from `inav-ipf`; each rule is explained right below. On a real board, follow the order of “Moving to real hardware” at the end of the lab.
+
 Rule 0: mission operand 6 (user action 1 on this leg) equals 1. Rule 1 (activator 0): the distance (flight operand 2) modulo 30. Rule 2 (activator 0): the result of rule 1 is less than 3, a 3 m window. Rule 3: EDGE on rule 2, a 300 ms pulse, which is 0.3–0.4 s at the output, because EDGE is checked once every 100 ms with a strict comparison and holds “true” for four ticks. Rule 4 (activator 3): channel 12 = 2000 → the range of the line `aux 6` activates USER2 → PINIO2. Check operand A of rule 4 twice: it must be 12, not 4 (throttle) and not the number of the ARM channel. In the mission the waypoint from which the survey leg starts has `p3 = 2` (or 3 with absolute altitude).
 
 The numbers: n = ⌊2048 / 30⌋ − ⌊1248 / 30⌋ = 68 − 41 = **27 shots**; the first at a distance of 1260 m, **12 m** from the start of the leg, the last at 2040 m, **792 m**; the interval is 30 / 12 = **2.5 s**; the window is 3 / 12 = **0.25 s** (2–3 logic ticks, the condition W ≥ 0.2 · 12 = 2.4 m is met); the leg lasts 800 / 12 ≈ 66.7 s. At N = 25 m: 81 − 49 = **32 shots**, at N = 40 m: 51 − 31 = **20 shots**.
@@ -315,6 +321,8 @@ beeper -SYSTEM_INIT
 beeper -ARMED
 beeper -BAT_LOW
 ```
+
+**What this block is.** Three lines from this quadcopter's config, for reading: `beeper -NAME` turns one beeper event off, and the same line without the minus turns it back on. On your own board such lines are in `diff all`. Decide each row of the table yourself before you read it: the table already holds the answers.
 
 For each event say whether the beeper sounds and whether the motors beep.
 
@@ -350,6 +358,8 @@ set pinio_box1 = 37
 aux 5 47 2 1700 2100
 beeper -RX_LOST
 ```
+
+**What this block is.** A fragment of this wing's config as `diff all` would show it, for reading, not for pasting: three of its lines are wrong. Read each line against the theory: what the command changes, and what else on the board depends on it.
 
 Find three errors and say how each one shows up.
 
