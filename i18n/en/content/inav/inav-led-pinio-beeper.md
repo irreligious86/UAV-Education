@@ -106,7 +106,14 @@ Two peculiarities of 9.1.0, both visible only in the code (`io/ledstrip.c`):
 | 6 | LOITER (NAV POSHOLD), new in 9.x | the same |
 | 7 | special colors (mode 6 in 8.0.1) | 0 disarmed (GREEN), 1 armed (BLUE), 2 animation (not used), 3 background (BLACK), 4 blink background (BLACK), 5 GPS without satellites (RED), 6 GPS without a fix (ORANGE), 7 GPS with a fix (GREEN), 8 strobe (WHITE) |
 
-The mode priority for `F`: HEADFREE, LOITER, MAG, BARO, HORIZON, ANGLE, otherwise ORIENTATION.
+The mode priority for `F`:
+1. HEADFREE
+2. LOITER
+3. MAG
+4. BARO
+5. HORIZON
+6. ANGLE
+7. otherwise ORIENTATION
 
 **A migration trap.** In 8.0.1 the special colors were mode 6, in 9.1.0 mode 6 is LOITER and the special colors are 7. The line `mode_color 6 1 2` from an 8.x dump changes the “east” color of the LOITER mode in 9.1.0, and `mode_color 6 6 3` and higher give a parse error. When moving a config (`inav-cli-backup`) replace 6 with 7 in these lines. `docs/LedStrip.md` of the 9.1.0 tag still gives the old numbers.
 
@@ -143,7 +150,13 @@ The levels (`drivers/pinio.c`): at initialization the pin is low, with the mode 
 ### Logic → PINIO: operation 38 and why you cannot trust it blindly
 There is no “enable USER” operation. Operation 21 (Set IO Port) writes to an I2C IO expander, not to PINIO. The working path is operation **38** (Override RC Channel): operand A is the channel number (1 = roll, 5 = AUX1), B is a value of 1000…2000; while the rule is active, `rxGetChannelValue` returns the overridden value, and the `aux` range on this channel activates the mode. Take a channel that has nothing on it on the radio (it holds 1500). The logic is evaluated 10 times a second and does not run while the CLI is open.
 
-**Safety: operation 38 overrides any channel.** The code takes the channel as `constrain(A − 1, 0, 33)` and the value as `constrain(B, 1000, 2000)` (`programming/logic_condition.c`) and does not check what channel it is. The override is read by the same function `rxGetChannelValue` through which the firmware gets the sticks and the positions of the mode switches, so it acts on everything at once and holds while the rule is active: armed and disarmed, with a live receiver and without one. The channel numbers here are internal and do not depend on the `map` setting: 1 is roll, 2 is pitch, 3 is yaw, **4 is throttle**, 5 is AUX1. Hence the channels that must not be the target of a rule:
+**Safety: operation 38 overrides any channel.** The code takes the channel as `constrain(A − 1, 0, 33)` and the value as `constrain(B, 1000, 2000)` (`programming/logic_condition.c`) and does not check what channel it is. The override is read by the same function `rxGetChannelValue` through which the firmware gets the sticks and the positions of the mode switches, so it acts on everything at once and holds while the rule is active: armed and disarmed, with a live receiver and without one. The channel numbers here are internal and do not depend on the `map` setting:
+- 1 is roll
+- 2 is pitch
+- 3 is yaw
+- **4 is throttle**
+- 5 is AUX1
+Hence the channels that must not be the target of a rule:
 
 - **1…4 (the sticks).** The rule takes the axis away from the pilot. Channel 4 with the value 2000 is full throttle for as long as the rule is true; a single digit separates the harmless channel 12 from the throttle (4 instead of 12 is the same mistake as `14` → `4`).
 - **The channel of the ARM switch.** An override into the ARM range arms the aircraft without the pilot; an override outside the range disarms it in the air; and while the rule holds the channel in the range, you cannot disarm with the switch.
@@ -266,11 +279,23 @@ color 14 30,0,128
 
 **What this block is.** Lines from the CLI of this wing, for reading on paper. `led` sets one LED in the format `led <index> <x>,<y>:<directions>:<functions>:<color>` from the theory; `mode_color` and `color` change the palette. On your own board the same lines appear in `diff all`, or when you type `led`, `mode_color` and `color` in the CLI tab of INAV Configurator. Answer (a)–(f) line by line before you read the answer below.
 
-Answer: (a) what the CLI prints for line 0; (b) the color of LEDs 0, 1, 4, 5 while disarmed and while armed; (c) which ones blink orange with the roll stick to the right; (d) what 2 and 3 show with a GPS fix and a battery WARNING, and which other LEDs react to WARNING; (e) what 6 and 7 do; (f) what color is stored in cell 14.
+Answer:
+- (a) what the CLI prints for line 0
+- (b) the color of LEDs 0, 1, 4, 5 while disarmed and while armed
+- (c) which ones blink orange with the roll stick to the right
+- (d) what 2 and 3 show with a GPS fix and a battery WARNING, and which other LEDs react to WARNING
+- (e) what 6 and 7 do
+- (f) what color is stored in cell 14.
 
 Then write six lines for a quadcopter: LEDs 0–3 under the arms in the corners of the grid in wiring order (front left, front right, rear right, rear left); 4 and 5 on the tail at the points 7,15 and 8,15. All four arms show the arm state and the indicators, the two rear ones also the warnings; 4 shows GPS, 5 the battery charge.
 
-Answer. (a) `led 0 0,7::AIW:0`: the base letter first, the overlays in table order. (b) Disarmed is yellow (special color 0 = 4), armed is red (special 1 = 2). (c) 4 and 5: they have `I` and `x ≥ 8`; LED 3 at `x = 8` has no `I` overlay. (d) 2 blinks cyan (special 7 = CYAN) by the number of satellites; 3 blinks at 1 Hz in the charge color; 0 and 5 (`W`) blink red in their 0.4 s window out of 1.6 s. (e) 6 is red with two white flashes (`E`), 7 shows two blue flashes on a black background (`B`). (f) Orange at half brightness: H = 30, S = 0 (pure), V = 128.
+Answer.
+- (a) `led 0 0,7::AIW:0`: the base letter first, the overlays in table order.
+- (b) Disarmed is yellow (special color 0 = 4), armed is red (special 1 = 2).
+- (c) 4 and 5: they have `I` and `x ≥ 8`; LED 3 at `x = 8` has no `I` overlay.
+- (d) 2 blinks cyan (special 7 = CYAN) by the number of satellites; 3 blinks at 1 Hz in the charge color; 0 and 5 (`W`) blink red in their 0.4 s window out of 1.6 s.
+- (e) 6 is red with two white flashes (`E`), 7 shows two blue flashes on a black background (`B`).
+- (f) Orange at half brightness: H = 30, S = 0 (pure), V = 128.
 
 The lines for the quadcopter:
 
@@ -363,7 +388,10 @@ beeper -RX_LOST
 
 Find three errors and say how each one shows up.
 
-Answer. (a) `timer_output_mode 2 LED`: index 2 on an F7 is TIM3; both of its channels get the LED flag and are skipped with `LED_STRIP` enabled, no outputs are left for the elevons, and arming is blocked by the `PWMOUT` flag. (b) `pinio_box1 = 37`: 37 is the `boxId` number of USER1, while permanent id 37 is SERVO AUTOTRIM; the USER1 switch does not touch the pin, and the VTX switches when autotrim is activated. 47 is needed. (c) `beeper -RX_LOST`: after a crash with a link loss both the beeper and the motors are silent (in 9.1.0 the beacon respects disabled conditions): the aircraft cannot be found in the grass by ear.
+Answer.
+- (a) `timer_output_mode 2 LED`: index 2 on an F7 is TIM3; both of its channels get the LED flag and are skipped with `LED_STRIP` enabled, no outputs are left for the elevons, and arming is blocked by the `PWMOUT` flag.
+- (b) `pinio_box1 = 37`: 37 is the `boxId` number of USER1, while permanent id 37 is SERVO AUTOTRIM; the USER1 switch does not touch the pin, and the VTX switches when autotrim is activated. 47 is needed.
+- (c) `beeper -RX_LOST`: after a crash with a link loss both the beeper and the motors are silent (in 9.1.0 the beacon respects disabled conditions): the aircraft cannot be found in the grass by ear.
 
 ### Moving to real hardware
 The propellers stay off for all items.
@@ -381,7 +409,11 @@ Self-check: the lab is done when:
 - step 4: you got 1.44 A, 2.98 A, 13 LEDs, 2.16 A within a tolerance of 0.02 A; the three lines and how they show up are named (calculation);
 - hardware: the PINIO levels are written down for both switch positions and are the same after a reboot; the measured current of the white strip is no more than 0.06 A per LED; with the radio off after an arm the aircraft beeps.
 
-**Reference for the self-check.** The correct result is the numbers and lines above. Typical errors: (1) in step 2 you got 26 shots because ⌊800 / 30⌋ was computed without d₀: the shots are tied to the distance since arming, not to the start of the leg; (2) `pinio_box2` has 49 or `aux` has 38: USER are 47, 48, 57, 58, while 37, 38, 48, 49 are the internal `boxId` values; (3) in step 3 “the motors beep” is marked in rows 3 and 6, but the beacon is sent only with `areMotorsRunning() = false`, that is, while disarmed; (4) in step 1 green was named for disarmed, but that is the default color, and `mode_color 7 0 4` replaced it with yellow.
+**Reference for the self-check.** The correct result is the numbers and lines above. Typical errors:
+1. in step 2 you got 26 shots because ⌊800 / 30⌋ was computed without d₀: the shots are tied to the distance since arming, not to the start of the leg
+2. `pinio_box2` has 49 or `aux` has 38: USER are 47, 48, 57, 58, while 37, 38, 48, 49 are the internal `boxId` values
+3. in step 3 “the motors beep” is marked in rows 3 and 6, but the beacon is sent only with `areMotorsRunning() = false`, that is, while disarmed
+4. in step 1 green was named for disarmed, but that is the default color, and `mode_color 7 0 4` replaced it with yellow.
 
 ## diagnostics
 - **Symptom:** the strip is dark although `led` lines are configured
