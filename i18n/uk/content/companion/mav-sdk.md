@@ -19,7 +19,7 @@ related:
 next:
   - per-tracking
 source: i18n/en/content/companion/mav-sdk.md
-source_hash: b69c3f10e98a
+source_hash: 799377bdbeb1
 ---
 
 ## summary
@@ -298,6 +298,8 @@ async def main():
 
 asyncio.run(main())
 ```
+
+**Як запустити і як читати.** Збережи блок як `mavsdk_lab.py` поруч із текою `venv` з кроку 1, запусти SITL в іншому терміналі й виконай `./venv/bin/python mavsdk_lab.py`. Без аргументу він підключається до `tcpout://127.0.0.1:5830`, екземпляра SITL 7, як вище; для SITL, запущеного без `-I`, вкажи адресу сам: `./venv/bin/python mavsdk_lab.py tcpout://127.0.0.1:5760`. Кожен рядок виводу починається із секунд від старту скрипта, далі один крок: підключення, здоров'я, арм, зліт, хід місії, RTL і посадка. Якщо очікування сплило, скрипт зупиняється з `TimeoutError` та іменем кроку, на який чекав.
 
 Вивід прогону (MAVSDK 4.2.1, ArduCopter 4.7.2 SITL, 25.11.2026; рядок `[Error]` — лог ядра MAVSDK рівня ERROR, його пропускає фільтр):
 

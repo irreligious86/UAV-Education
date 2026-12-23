@@ -103,13 +103,15 @@ What signing does **not** do: it does not encrypt (telemetry is still readable),
 > - **Safety:** no hardware, so no physical risk
 
 ### Step 1. A decoder by hand
-`examples/mavlink/` contains `mavlink_crc.py` and `decode_frame.py`. First, without opening them, take the hex string of a HEARTBEAT frame (the test prints one, or use `mavlink_connection(...).mav.heartbeat_encode(...).pack(...)`) and mark every field on paper using the table above. Then run:
+`examples/mavlink/` contains `mavlink_crc.py` and `decode_frame.py`. First, without opening them, take the hex string of a HEARTBEAT frame (make one with `mavlink_connection(...).mav.heartbeat_encode(...).pack(...)`, as in the command below) and mark every field on paper using the table above. Then run:
 
 ```bash
 cd examples/mavlink
 python decode_frame.py <hex>
 python -m pytest -q tests/test_protocol.py
 ```
+
+**What you need and how to run it.** `examples/mavlink` is a folder of the course repository: get it with `git clone https://github.com/irreligious86/UAV-Education.git`. Install pymavlink and pytest once (`python3 -m pip install pymavlink pytest`, in a virtual environment if pip answers `externally-managed-environment`, as in `tools-overview`) and type `python3` where the block says `python`. This command, run in that folder, prints a ready HEARTBEAT frame as hex (`fd0900000001010000000000000002030004034ad7`): `python3 -c "from pymavlink.dialects.v20 import common as m; mav = m.MAVLink(None, srcSystem=1, srcComponent=1); print(mav.heartbeat_encode(2, 3, 0, 0, 4).pack(mav).hex())"`. `decode_frame.py` with that hex prints one line with the message name and id, `seq`, the system and component, the payload length, whether the frame is signed and whether the CRC is `ok`, then one line per payload field. `pytest` prints `5 passed` when all five tests of the file pass.
 
 Corrupt one payload byte and confirm that the CRC fails; corrupt seq, and the CRC fails too (seq is covered by the CRC), while a parser that only checks the length would not notice.
 
@@ -120,6 +122,8 @@ The `crc_extra_from_fields` function reproduces mavgen. The test checks it again
 Write `mydialect.xml` with `<include>common.xml</include>` and one message, `PAYLOAD_STATUS` (an ID in a free range; fields: `uint32_t time_boot_ms`, `float temperature`, `uint8_t state`, `char[16] name`). Generate the Python library, send the message over UDP, and receive it with a second script. Look at the order in which the fields landed on the wire, and check CRC_EXTRA with the function from step 2.
 
 ### Step 4. Loss from seq
+**How the fake vehicle answers.** `fake_vehicle.py` (pymavlink only) waits on UDP port 14560 and answers the address the first packet came from, so your receiver connects with `mavutil.mavlink_connection("udpout:127.0.0.1:14560")` and sends a HEARTBEAT first. The vehicle sends its own HEARTBEAT once a second; PARAM_VALUE comes only in answer to a PARAM_REQUEST_LIST, so send one every second or so. Count only the messages from system 1: each gap in their `seq` (taking the wrap from 255 to 0 into account) is a lost packet.
+
 Run `fake_vehicle.py --loss 0.2` and write a receiver that computes the HEARTBEAT/PARAM_VALUE loss percentage from seq. Compare it with the configured 20 %.
 
 Self-check: the lab is done when the `tests/test_protocol.py` tests pass, your paper markup of the frame matches the `decode_frame.py` output field for field, a corrupted payload byte and a corrupted seq both make the CRC fail, you have written down why the `SYS_STATUS` test fails without changes (the extension fields must be excluded), your dialect's `PAYLOAD_STATUS` message is received by the second script and its CRC_EXTRA matches the function from step 2, and the seq-based loss counter shows close to the configured 20 %.

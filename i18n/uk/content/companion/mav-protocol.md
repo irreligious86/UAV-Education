@@ -19,7 +19,7 @@ related:
 next:
   - mav-services
 source: i18n/en/content/companion/mav-protocol.md
-source_hash: 62bbb7d3fe36
+source_hash: 9bf98e4b4f8e
 ---
 
 ## summary
@@ -105,13 +105,15 @@ python -m pymavlink.tools.mavgen --lang=C --wire-protocol=2.0 --output=generated
 > - **Безпека:** робота без заліза — ризиків немає
 
 ### Крок 1. Декодер вручну
-У `examples/mavlink/` лежать `mavlink_crc.py` і `decode_frame.py`. Спершу, не відкриваючи їх, візьми hex-рядок кадру HEARTBEAT (його друкує тест або `mavlink_connection(...).mav.heartbeat_encode(...).pack(...)`) і на папері розміть усі поля за таблицею вище. Потім запусти:
+У `examples/mavlink/` лежать `mavlink_crc.py` і `decode_frame.py`. Спершу, не відкриваючи їх, візьми hex-рядок кадру HEARTBEAT (зроби його через `mavlink_connection(...).mav.heartbeat_encode(...).pack(...)`, як у команді нижче) і на папері розміть усі поля за таблицею вище. Потім запусти:
 
 ```bash
 cd examples/mavlink
 python decode_frame.py <hex>
 python -m pytest -q tests/test_protocol.py
 ```
+
+**Що потрібно і як запустити.** `examples/mavlink` — тека репозиторію курсу: отримай її командою `git clone https://github.com/irreligious86/UAV-Education.git`. Один раз постав pymavlink і pytest (`python3 -m pip install pymavlink pytest`, у віртуальному оточенні, якщо pip відповідає `externally-managed-environment`, як у `tools-overview`) і набирай `python3` там, де в блоці `python`. Ця команда, запущена в тій теці, друкує готовий кадр HEARTBEAT у hex (`fd0900000001010000000000000002030004034ad7`): `python3 -c "from pymavlink.dialects.v20 import common as m; mav = m.MAVLink(None, srcSystem=1, srcComponent=1); print(mav.heartbeat_encode(2, 3, 0, 0, 4).pack(mav).hex())"`. `decode_frame.py` із цим hex друкує один рядок з іменем та id повідомлення, `seq`, системою й компонентом, довжиною payload, чи підписаний кадр і чи `ok` CRC, а потім по рядку на кожне поле payload. `pytest` друкує `5 passed`, коли пройшли всі п'ять тестів файлу.
 
 Зіпсуй один байт payload і переконайся, що CRC не сходиться; зіпсуй seq — CRC теж не зійдеться (seq входить у CRC), а парсер, що перевіряє лише довжину, цього б не помітив.
 
@@ -122,6 +124,8 @@ python -m pytest -q tests/test_protocol.py
 Напиши `mydialect.xml` з `<include>common.xml</include>` і одним повідомленням `PAYLOAD_STATUS` (ID у вільному діапазоні, поля: `uint32_t time_boot_ms`, `float temperature`, `uint8_t state`, `char[16] name`). Згенеруй Python-бібліотеку, надішли повідомлення через UDP і прийми його другим скриптом. Подивись, у якому порядку поля лягли на дріт, і перевір CRC_EXTRA функцією з кроку 2.
 
 ### Крок 4. Втрати за seq
+**Як відповідає підроблений апарат.** `fake_vehicle.py` (потрібен лише pymavlink) чекає на UDP-порту 14560 і відповідає на адресу, з якої прийшов перший пакет, тому твій приймач підключається через `mavutil.mavlink_connection("udpout:127.0.0.1:14560")` і першим надсилає HEARTBEAT. Апарат сам надсилає HEARTBEAT раз на секунду; PARAM_VALUE приходить лише у відповідь на PARAM_REQUEST_LIST, тож надсилай його приблизно раз на секунду. Рахуй лише повідомлення від системи 1: кожен пропуск у їхньому `seq` (з урахуванням переходу від 255 до 0) — втрачений пакет.
+
 Запусти `fake_vehicle.py --loss 0.2` і напиши приймач, який за seq рахує відсоток утрат HEARTBEAT/PARAM_VALUE. Порівняй із заданими 20 %.
 
 Самоперевірка: лабораторну виконано, коли проходять тести `tests/test_protocol.py`, твоя розмітка кадру на папері поле в поле збіглася з виводом `decode_frame.py`, зіпсований байт payload і зіпсований seq обидва дають CRC, що не сходиться, записано, чому тест із `SYS_STATUS` не проходить без доопрацювання (extension-поля треба виключити), повідомлення `PAYLOAD_STATUS` власного діалекту прийнято другим скриптом і його CRC_EXTRA збігся з функцією з кроку 2, а лічильник утрат за seq показує близько до заданих 20 %.
