@@ -20,7 +20,7 @@ related:
 next:
   - per-tracking
 source: i18n/en/content/companion/per-edge-ml.md
-source_hash: b9e2cb065aae
+source_hash: ad98a4563334
 ---
 
 ## summary
@@ -109,6 +109,8 @@ img = np.random.rand(1, 3, 320, 320).astype(np.float32)
 r = lb.summarize(lb.bench(lambda x: sess.run(None, {name: x}), img, runs=300), budget_ms=80)
 print(r)
 ```
+**Як запустити.** Обидва скрипти працюють з `examples/perception/` репозиторію курсу. Спочатку іграшкове навантаження, лише з numpy: `python3 latency_bench.py --size 320 --budget-ms 50` друкує один рядок з `n`, середнім, p50, p95, p99 і max у мс, `fps_p50` і `ok=True` або `False` відносно бюджету. Блок вище — те саме вимірювання для справжньої моделі: збережи його як `bench_onnx.py` у тій самій теці, постав `python3 -m pip install onnxruntime numpy` і поклади поруч файл моделі `yolo_n_320.onnx`. Якщо pip відповідає `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), спочатку зроби віртуальне оточення, як у `tools-overview`: `python3 -m venv .venv`, потім `source .venv/bin/activate`, і постав знову. Один зі способів отримати модель — Ultralytics на ПК: `python3 -m pip install ultralytics`, потім `yolo export model=yolo11n.pt format=onnx imgsz=320`, і перейменуй записаний ним `yolo11n.onnx`. Вхід тут — випадкові числа: для заміру часу цього досить, але детекцій не буде.
+
 Потім виміряй увесь конвеєр на відеофайлі: декодування + препроцесинг + інференс + NMS. Порівняй частку інференсу.
 
 ### Крок 2. Тепло й квантування
