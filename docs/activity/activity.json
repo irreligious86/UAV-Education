@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-23T08:50:13+00:00",
- "head": "76562636",
+ "generated_at": "2026-12-23T08:45:59+00:00",
+ "head": "65067333",
  "totals": {
   "day": "2026-12-23",
   "date": "2026-12-23T23:59:59Z",
@@ -13,7 +13,7 @@
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 191,
-  "words_total": 862890,
+  "words_total": 862909,
   "diagrams_total": 385,
   "commits_total": 892,
   "fc_errors_total": 241,
@@ -618,7 +618,7 @@
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 191,
-   "words_total": 862890,
+   "words_total": 862909,
    "diagrams_total": 385
   }
  ],
@@ -4016,7 +4016,7 @@
    "section": "electronics",
    "title": "Электроника и радио",
    "modules": 13,
-   "words": 57869
+   "words": 57985
   },
   {
    "day": "2026-12-23",
@@ -4037,7 +4037,7 @@
    "section": "inav",
    "title": "INAV",
    "modules": 17,
-   "words": 83036
+   "words": 82939
   },
   {
    "day": "2026-12-23",
@@ -4285,7 +4285,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-cli-automation",
     "bf-failsafe",
@@ -4731,7 +4731,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-filters",
     "link-elrs"
@@ -6346,7 +6346,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "comp-esp32",
     "comp-raspberry",
@@ -7426,7 +7426,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "px4",
    "modules": [
     "ap-logs",
     "data-python",
@@ -7452,7 +7452,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "px4",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -7504,7 +7504,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "px4",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -7557,7 +7557,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "comp-intro",
     "eng-systems",
@@ -8529,7 +8529,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "math",
+   "section": "foundation",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -10864,7 +10864,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "link",
    "modules": [
     "el-wiring",
     "est-sensors",
@@ -11479,7 +11479,7 @@
    "diagram_scripts": 2,
    "task_banks": 2,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "link",
    "modules": [
     "bf-custom",
     "link-elrs"
@@ -11998,7 +11998,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 3,
-   "section": "companion",
+   "section": "ros2",
    "modules": [
     "est-gnss",
     "per-visual-nav",
@@ -16937,7 +16937,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-ekf",
     "ap-intro",
@@ -20352,7 +20352,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "foundation",
    "modules": [
     "ctl-signals",
     "ops-pilot-training"
@@ -23283,7 +23283,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "inav",
+   "section": "foundation",
    "modules": [
     "diag-logs",
     "inav-blackbox"
@@ -25069,7 +25069,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "link",
    "modules": [
     "el-dronecan",
     "link-telemetry-radios"
@@ -25621,7 +25621,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "px4",
    "modules": [
     "mav-component",
     "px4-ros2"
@@ -25719,7 +25719,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "tools",
    "modules": [
     "ap-ahrs-choice",
     "per-vision-pipeline",
@@ -25819,7 +25819,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "px4",
    "modules": [
     "ap-missions",
     "px4-logs",
@@ -26210,10 +26210,10 @@
    "kind": "fix"
   },
   {
-   "sha": "e7890c34",
-   "date": "2026-12-23T07:56:46+00:00",
+   "sha": "16058483",
+   "date": "2026-12-23T07:48:02+00:00",
    "day": "2026-12-23",
-   "subject": "Explain where to type the RTH settings in inav-gps and how to read them back (EN/RU/UK)",
+   "subject": "Explain how to run calib_lab.py in el-measure and enter your own readings (EN/RU/UK)",
    "modules_touched": 1,
    "content_lines_added": 3,
    "content_lines_removed": 1,
@@ -26221,9 +26221,9 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "inav",
+   "section": "electronics",
    "modules": [
-    "inav-gps"
+    "el-measure"
    ],
    "fc_errors": 0,
    "fc_imprecise": 0,
@@ -26233,10 +26233,10 @@
    "kind": "fix"
   },
   {
-   "sha": "cda63c0f",
-   "date": "2026-12-23T08:23:12+00:00",
+   "sha": "0dd7e0f1",
+   "date": "2026-12-23T08:18:52+00:00",
    "day": "2026-12-23",
-   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-inav-gps",
+   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-el-measure",
    "modules_touched": 1,
    "content_lines_added": 51,
    "content_lines_removed": 28,
@@ -26256,8 +26256,8 @@
    "kind": "deepen"
   },
   {
-   "sha": "75cb05d5",
-   "date": "2026-12-23T08:24:37+00:00",
+   "sha": "a053f6fe",
+   "date": "2026-12-23T08:20:16+00:00",
    "day": "2026-12-23",
    "subject": "Republish after merging main",
    "modules_touched": 0,
@@ -26277,10 +26277,10 @@
    "kind": "infra"
   },
   {
-   "sha": "76562636",
-   "date": "2026-12-23T08:48:54+00:00",
+   "sha": "65067333",
+   "date": "2026-12-23T08:44:38+00:00",
    "day": "2026-12-23",
-   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-inav-gps",
+   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-el-measure",
    "modules_touched": 2,
    "content_lines_added": 46,
    "content_lines_removed": 24,
