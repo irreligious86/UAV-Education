@@ -125,6 +125,8 @@ python -m pytest -q test/test_grid_planner.py
 ```
 Read `grid_planner.py`: inflation, the octile heuristic, the no-corner-cutting rule, shortcut. Add a test: the path with inflation is longer than the path without it, but not shorter than the straight line. Output on a clean examples tree (Python 3, pytest): `8 passed in 0.03s`; with your test it should become 9.
 
+**What you need and where to run it.** The commands go from the root of the course repository: `cd` takes you into the course's ROS 2 package, and its tests need only Python 3 and pytest, not ROS (`python3 -m pip install pytest` once). If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment in that folder first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again. On Ubuntu, write `python3` instead of `python`: a plain `python` command exists only with the `python-is-python3` package. Your new test goes into `test/test_grid_planner.py` next to the existing ones, as one more `def test_…():` function; pytest finds it by the `test_` prefix and then prints `9 passed`.
+
 ### Step 2. Expanded cells, inflation, unknown cells, log-odds
 The script below goes next to the package (`examples/ros2-docker/ws/src/uav_ros2_labs/nav_lab.py`) and imports `inflate`, `shortcut`, `line_free`, `path_length` from it. It has its own search so that it can count expanded cells and vary the heuristic weight w: 0 is Dijkstra, 1 is A*, 2 is weighted A*. A 60 × 40 grid of 0.5 m cells (30 × 20 m), a wall at x = 30 from the bottom edge up to y = 29, a gap at the top.
 
@@ -213,6 +215,8 @@ for k, z in enumerate("HHHMM", 1):
     print(f"   beam {k} {'hit ' if z == 'H' else 'miss'}  L = {l:+.3f}  p = {1 - 1 / (1 + math.exp(l)):.3f}")
 ```
 
+**How to run it.** Save the block as `nav_lab.py` in `examples/ros2-docker/ws/src/uav_ros2_labs`, the step 1 folder that holds the `uav_ros2_labs` package and `test/`, and run `python3 nav_lab.py` there. It needs no ROS and nothing to install: the standard library plus `grid_planner.py`, which it imports from the package next to it. The "forest" is drawn with a fixed seed, so your output should match the one below digit for digit.
+
 Output (Python 3.13):
 
 ```text
@@ -270,6 +274,8 @@ OADJ State 0 point 0/0 OA -35.362542 149.165230
 OADJ State 2 point 1/4 OA -35.363023 149.165379
 OADJ State 2 point 2/4 OA -35.362780 149.165379
 ```
+
+**How to run it.** Run the commands from `examples/sitl-nav-labs`, with ArduCopter SITL built from the `Copter-4.7.2` tag as in `ap-sitl` and pymavlink installed; first `export ARDUPILOT=~/ardupilot` (your checkout), or `run_lab.sh` stops at once. A line that starts with `$` is a command you type, without the `$`; the lines under it are what it prints. The SITL run takes 1–2 minutes of real time, and `oadj.py` then reads the log that the run left in `sitl-run/oa/logs/`. Numbers move by a few per cent between runs, so compare yours with the pass criteria, not digit by digit.
 
 The `OADJ` log has four path points (`TotPoints = 4`, `State = 2` means a path was found; the `State = 0` record logs NOT_REQUIRED with the OA point equal to the goal itself, 80 m north: AP_OADijkstra writes the destination unchanged whenever no detour is needed, e.g. on the final straight leg after the last intermediate point); the intermediate points converted to meters are (26.49 m north, 13.53 m east) and (53.54, 13.53). Checking against the theory: the vertices of the square are moved out by 5/√2 = 3.54 m along each axis, so the plan (0, 0) → (26.46, 13.54) → (53.54, 13.54) → (80, 0) is 29.72 + 27.07 + 29.72 = 86.5 m long, and 87.0 m was measured.
 
