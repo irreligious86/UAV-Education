@@ -66,7 +66,13 @@ The log records the motor command after the mixer and the limits (`blackbox.c`: 
 
 Percent of travel: **p = (motor − low) / (high − low) · 100**. A value of 876 with `158,2047` gives 38.01 %. If `48,2047` is taken by mistake, the result is 41.42 %. For the imbalance indices this hardly matters, because they are relative. For the headroom to 100 % and for comparing logs with different settings it does. The easiest way to get the range line is from the log file itself: `grep -a motorOutput LOG00001.BFL` (the header there is text), or from the header view in Blackbox Explorer.
 
-`blackbox_decode` writes a CSV with a header made of the log field names: `motor[0]`…`motor[3]`, `rcCommand[3]` (throttle, 1000–2000), `gyroADC[0..2]`, `axisI[0..2]`, `eRPM[0..3]` (eRPM/100, only with DShot telemetry). The unit is added in parentheses, for example `time (us)`. The gyro is output in raw units by default (`--unit-rotation raw`). In Betaflight 4.x the raw units are °/s, the header has `gyro_scale` = 1.0, and with `blackbox_high_resolution = ON` the values are multiplied by 10.
+`blackbox_decode` writes a CSV with a header made of the log field names:
+- `motor[0]`…`motor[3]`
+- `rcCommand[3]` (throttle, 1000–2000)
+- `gyroADC[0..2]`
+- `axisI[0..2]`
+- `eRPM[0..3]` (eRPM/100, only with DShot telemetry)
+The unit is added in parentheses, for example `time (us)`. The gyro is output in raw units by default (`--unit-rotation raw`). In Betaflight 4.x the raw units are °/s, the header has `gyro_scale` = 1.0, and with `blackbox_high_resolution = ON` the values are multiplied by 10.
 
 ### The method: segment, medians, three indices
 1. **The segment.** A hover or a level straight pass of 10–20 s without throttle transitions. The script below cuts the log into 0.5 s blocks and takes the longest run of blocks in which the throttle span of `rcCommand[3]` per block is ≤ 20 units (≈ 40 /s), the gyro RMS is ≤ 20 °/s and the throttle is above 1150 (the aircraft is airborne). The run is trimmed to 20 s around its center. These are course guidelines, not firmware values.

@@ -55,7 +55,7 @@ related:
 next:
   - bf-ports
 source: i18n/en/content/betaflight/bf-intro.md
-source_hash: eebff2b66ed0
+source_hash: 502e85ca29cc
 ---
 
 ## summary
@@ -201,7 +201,34 @@ Betaflight — форк **Cleanflight** (наследник Baseflight / STM32-�
 | компас IST8310, адрес I2C 0x0C | 0x0E | компас «пропал» после обновления — `set mag_i2c_address = 12` | 2025.12 |
 | Betaflight Configurator 10.10 | Betaflight App 2025.12 | веб-приложение и PWA; версия совпадает с прошивкой | 2025.12 |
 
-Не затронуто и переносится как есть: `aux`, `adjrange` (номера функций 0–30), `rxrange`, `map`, `vtxtable`, `led`, `color`, `mode_color`, рейты (`rates_type`, `*_rc_rate`, `*_srate`, `*_expo`), фильтры (`gyro_lpf*`, `dterm_lpf*`, `rpm_filter_*`, `dyn_notch_*` кроме верхней границы числа notch), `failsafe_delay`, `failsafe_procedure`, `failsafe_throttle`, `vbat_*`, `ibata_*`. Отличия 2026.6 в курсе не разбираются, кроме тех, о которые спотыкаются: ELRS 4 для SPI-приёмников, исправленный диапазон гироскопа IIM-42652 (по примечаниям к выпуску 2026.6 после обновления PID фактически удваиваются) и заметки «в 2026.6» в таблице выше (по исходнику тега 2026.6.2). `diff all` из 2025.12 загрузится в 2026.6 не целиком: на удалённые имена `set` отвечает `INVALID NAME` (`cli/cli.c`). Удалены 15 переменных: `gps_rescue_velocity_p/i/d`, `gps_rescue_max_angle`, `gps_rescue_roll_mix`, `gps_rescue_pitch_cutoff`, `gps_rescue_imu_yaw_gain`, `gps_rescue_use_mag`, `gps_rescue_disarm_threshold`, `pos_hold_without_mag`, `abs_control_gain/limit/error_limit/cutoff`, `transient_throttle_limit`. Новый флаг арма `AUTOPILOT_SW` сдвигает `ARM_SWITCH` на бит 29 (`bf-arming-safety`).
+Не затронуто и переносится как есть:
+- `aux`
+- `adjrange` (номера функций 0–30)
+- `rxrange`
+- `map`
+- `vtxtable`
+- `led`
+- `color`
+- `mode_color`
+- рейты (`rates_type`, `*_rc_rate`, `*_srate`, `*_expo`)
+- фильтры (`gyro_lpf*`, `dterm_lpf*`, `rpm_filter_*`, `dyn_notch_*` кроме верхней границы числа notch)
+- `failsafe_delay`
+- `failsafe_procedure`
+- `failsafe_throttle`
+- `vbat_*`
+- `ibata_*`
+Отличия 2026.6 в курсе не разбираются, кроме тех, о которые спотыкаются: ELRS 4 для SPI-приёмников, исправленный диапазон гироскопа IIM-42652 (по примечаниям к выпуску 2026.6 после обновления PID фактически удваиваются) и заметки «в 2026.6» в таблице выше (по исходнику тега 2026.6.2). `diff all` из 2025.12 загрузится в 2026.6 не целиком: на удалённые имена `set` отвечает `INVALID NAME` (`cli/cli.c`). Удалены 15 переменных:
+- `gps_rescue_velocity_p/i/d`
+- `gps_rescue_max_angle`
+- `gps_rescue_roll_mix`
+- `gps_rescue_pitch_cutoff`
+- `gps_rescue_imu_yaw_gain`
+- `gps_rescue_use_mag`
+- `gps_rescue_disarm_threshold`
+- `pos_hold_without_mag`
+- `abs_control_gain/limit/error_limit/cutoff`
+- `transient_throttle_limit`
+Новый флаг арма `AUTOPILOT_SW` сдвигает `ARM_SWITCH` на бит 29 (`bf-arming-safety`).
 
 {{diagram:bf-migrate-line-tree|Строку старого diff all переносят только если имя, смысл и единицы те же; опасны строки с прежним именем и новым смыслом — они принимаются молча.}}
 
@@ -319,7 +346,12 @@ diff all
 - **OSD** — напряжение, таймер, режим (если используешь видеолинк).
 
 ### Шаг 12. Упражнение без железа: перенос `diff` с 4.5.3 на 2025.12
-Плата не нужна — только таблица «Переход 4.5.3 → 2025.12» из теории. Ниже 13 строк из бэкапа аппарата на 4.5.3 (учебный пример, собран вручную). Для каждой строки запиши одно из четырёх решений и, где нужно, новую строку для 2025.12: **как есть**; **переименовать**; **пересчитать**; **не переносить** (с причиной). Затем посчитай, сколько строк при вставке блока целиком дали бы `INVALID NAME` и сколько молча получили бы другой смысл.
+Плата не нужна — только таблица «Переход 4.5.3 → 2025.12» из теории. Ниже 13 строк из бэкапа аппарата на 4.5.3 (учебный пример, собран вручную). Для каждой строки запиши одно из четырёх решений и, где нужно, новую строку для 2025.12:
+- **как есть**
+- **переименовать**
+- **пересчитать**
+- **не переносить** (с причиной)
+Затем посчитай, сколько строк при вставке блока целиком дали бы `INVALID NAME` и сколько молча получили бы другой смысл.
 
 | № | Строка из `diff all` на 4.5.3 |
 |---|---|
