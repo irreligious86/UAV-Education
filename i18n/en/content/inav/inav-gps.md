@@ -77,7 +77,11 @@ Home is the point of the first arm (`inav_reset_home`, see above; it may be repl
 With `nav_rth_use_linear_descent = ON`, an aircraft that is above the RTH altitude descends gradually en route so as to arrive home at `nav_rth_home_altitude` (the descent starts at `nav_rth_linear_descent_start_distance`); this saves energy. For terrain with trees and buildings, `AT_LEAST` is a sensible default: the return is never lower than the set value. After arriving home, a multirotor lands and a fixed wing loiters or lands depending on the setup.
 
 ### Home: when it is recorded and when it moves
-While the aircraft is disarmed and the position estimate is usable, home is continuously overwritten with the current point. After that, `inav_reset_home` decides (default FIRST_ARM): with FIRST_ARM home is fixed by the first arm after power-up, and a repeat arm (for example, after landing in a field) does not move it; with EACH_ARM every arm records a new home; with NEVER home is the first usable position after power-up. Arming in the air after an accidental disarm (emergency rearm) does not reset home even with EACH_ARM. In flight, the HOME RESET mode (id 30) moves home to the current point, except during failsafe, RTH, a mission and autoland. The zero altitude is set by the separate `inav_reset_altitude` with the same values. The check: before takeoff, the distance to home in the OSD is 0–2 m; after a repeat arm 50 m from the place of the first one, it is 50 m (FIRST_ARM) or 0 (EACH_ARM).
+While the aircraft is disarmed and the position estimate is usable, home is continuously overwritten with the current point. After that, `inav_reset_home` decides (default FIRST_ARM):
+- with FIRST_ARM home is fixed by the first arm after power-up, and a repeat arm (for example, after landing in a field) does not move it
+- with EACH_ARM every arm records a new home
+- with NEVER home is the first usable position after power-up
+Arming in the air after an accidental disarm (emergency rearm) does not reset home even with EACH_ARM. In flight, the HOME RESET mode (id 30) moves home to the current point, except during failsafe, RTH, a mission and autoland. The zero altitude is set by the separate `inav_reset_altitude` with the same values. The check: before takeoff, the distance to home in the OSD is 0–2 m; after a repeat arm 50 m from the place of the first one, it is 50 m (FIRST_ARM) or 0 (EACH_ARM).
 
 ### Safehomes
 Up to 8 points. On arming, the nearest enabled one within `safehome_max_distance` (200 m by default) is selected; on RTH it replaces home. `safehome_usage_mode`: OFF, RTH (any RTH) or RTH_FS (failsafe only). The cases where home is not replaced, as well as geozones, returning along your own track (trackback) and the fixed-wing landing approach from `fwapproach`, are in `inav-geozones-landing`.
@@ -159,7 +163,12 @@ Self-check: the lab is done when:
 - heading: no (too few satellites, at least 6 are needed); no (3 m/s or more is needed); yes; arming is blocked until the compass is calibrated;
 - on hardware (if you have it): in the step 4 test the aircraft climbed to the altitude from your table for the selected `nav_rth_alt_mode` to within a few meters on the OSD, and HDOP and the satellite count are recorded in the log.
 
-**Reference for the self-check.** The rules for filling in the table: EXTRA is the current altitude plus `nav_rth_altitude` (30 + 50 and 70 + 50); FIXED is always 50 m, so from 70 m the aircraft descends; AT_LEAST is like FIXED but climb only, so from 70 m it stays at 70; MAX is the highest altitude of the flight, independent of the current one. A safehome replaces home only if it was closer at arming than `safehome_max_distance` (200 m) and the usage mode allows this kind of RTH: `RTH_FS` means on failsafe only. Common wrong answers: AT_LEAST from 70 m written as 50: that is the FIXED behavior, and AT_LEAST does not descend; EXTRA computed as 50 m: `nav_rth_altitude` is added to the current altitude, hence the symptom “RTH climbs into the sky”; `nav_rth_altitude = 5000` read as 5000 m or 5 m: the unit is the centimeter; for the fixed wing with 5 satellites the answer “there is a heading, the speed is high after all”: there are three conditions, and all of them must hold.
+**Reference for the self-check.** The rules for filling in the table:
+- EXTRA is the current altitude plus `nav_rth_altitude` (30 + 50 and 70 + 50)
+- FIXED is always 50 m, so from 70 m the aircraft descends
+- AT_LEAST is like FIXED but climb only, so from 70 m it stays at 70
+- MAX is the highest altitude of the flight, independent of the current one
+A safehome replaces home only if it was closer at arming than `safehome_max_distance` (200 m) and the usage mode allows this kind of RTH: `RTH_FS` means on failsafe only. Common wrong answers: AT_LEAST from 70 m written as 50: that is the FIXED behavior, and AT_LEAST does not descend; EXTRA computed as 50 m: `nav_rth_altitude` is added to the current altitude, hence the symptom “RTH climbs into the sky”; `nav_rth_altitude = 5000` read as 5000 m or 5 m: the unit is the centimeter; for the fixed wing with 5 satellites the answer “there is a heading, the speed is high after all”: there are three conditions, and all of them must hold.
 
 ## diagnostics
 - **Symptom:** no fix or few satellites

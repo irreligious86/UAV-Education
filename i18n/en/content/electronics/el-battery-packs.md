@@ -109,7 +109,14 @@ For your aircraft: average hover/cruise current from the log, the desired flight
 Choose a cell (datasheet: capacity, continuous current, IR). P ≥ maximum current / (0.6 × cell current), a 40% margin for heat and sag. Calculate the pack R, the sag at maximum current and in hover, the heat, the mass and Wh/kg. Compare with LiPo.
 
 ### Step 3. Welding design
-Drawing: cell layout, strip direction, run cross-section for the group current, balance lead points, connector (XT60/XT90 for the current), a fuse on the output. For the lab, "designed" without building it is acceptable. If you build it, follow "Spot welding" → Safety above: insulator rings on every positive terminal before any strip goes on, one connection at a time, no metal tools, rings or watches over the assembled part, safety glasses, sand, a non-flammable box and a bucket of water within reach; after each series link, check the group voltages with a multimeter; the output leads are heat-shrunk one at a time, and the fuse is in place before the pack is connected to anything.
+Drawing:
+- cell layout
+- strip direction
+- run cross-section for the group current
+- balance lead points
+- connector (XT60/XT90 for the current)
+- a fuse on the output
+For the lab, "designed" without building it is acceptable. If you build it, follow "Spot welding" → Safety above: insulator rings on every positive terminal before any strip goes on, one connection at a time, no metal tools, rings or watches over the assembled part, safety glasses, sand, a non-flammable box and a bucket of water within reach; after each series link, check the group voltages with a multimeter; the output leads are heat-shrunk one at a time, and the fuse is in place before the pack is connected to anything.
 
 ### Step 4. Test the pack
 1. Full balance charge, supervised the whole time, with the pack in a fireproof bag or box on a non-flammable surface, at no more than the cell datasheet's standard charge current and only within its charge temperature range (P42A: 0 to 45 °C); a pack brought in from the cold warms to room temperature first, because charging below 0 °C plates lithium on the anode; a pack with a dented cell, a torn wrap, a hot weld or a group voltage that does not match the others is not charged. Record the group voltages.

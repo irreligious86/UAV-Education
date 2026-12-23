@@ -25,7 +25,14 @@ The third short article of the beginners' series: what to do when the copter ref
 ## theory
 
 ### The copter tells you why, read it
-Before every arm ArduPilot runs the pre-arm safety checks: calibrations, sensors, GPS, radio, battery, parameters. If one fails, the motors do not start. The firmware never refuses silently: it sends the reason as text. Where to look:
+Before every arm ArduPilot runs the pre-arm safety checks:
+- calibrations
+- sensors
+- GPS
+- radio
+- battery
+- parameters
+If one fails, the motors do not start. The firmware never refuses silently: it sends the reason as text. Where to look:
 
 - **LED:** while a check is failing, the status LED flashes yellow (the patterns are in `ap-notify`). That tells you only that something is wrong.
 - **HUD in Mission Planner:** connect over USB or telemetry and try to arm. The first reason is shown in red on the HUD.

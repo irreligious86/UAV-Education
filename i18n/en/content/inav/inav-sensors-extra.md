@@ -102,7 +102,12 @@ Where else AGL is used in 9.1.0:
 - **OSD and logic.** The Rangefinder distance element shows the raw distance without tilt compensation. The `inav-ipf` operands: 35 means AGL is trusted (HIGH only), 36 is AGL in cm, 37 is the raw distance.
 
 ### Optical flow
-`opflow_hardware`: `NONE` (default), `CXOF` (a UART with the `OPTICAL_FLOW` function, the baud rate is taken from the sensors column of the port), `MSP` (the message `MSP2_SENSOR_OPTIC_FLOW`), `FAKE` (not part of ordinary builds). The firmware has no SPI driver for the PMW3901: such sensors are connected through an intermediate board over MSP.
+`opflow_hardware`:
+- `NONE` (default)
+- `CXOF` (a UART with the `OPTICAL_FLOW` function, the baud rate is taken from the sensors column of the port)
+- `MSP` (the message `MSP2_SENSOR_OPTIC_FLOW`)
+- `FAKE` (not part of ordinary builds)
+The firmware has no SPI driver for the PMW3901: such sensors are connected through an intermediate board over MSP.
 
 The sensor sends a count of the image displacement on two axes over an interval Δt, and a quality. `sensors/opflow.c` turns this into an angular rate:
 
@@ -218,7 +223,20 @@ In addition to the built-in gyro and barometer temperatures, there can be up to 
 `temp_sensor` without arguments prints the slots, `temp_sensor reset` erases them all. There is one OSD element per slot, plus the IMU, barometer and ESC temperatures with the thresholds `osd_imu_temp_alarm_*`, `osd_baro_temp_alarm_*` (−200 and 600) and `osd_esc_temp_alarm_*` (−200 and 900) in the same units. Going beyond a threshold only makes the element blink: the firmware takes no protective action.
 
 ### The barometer, `inav_default_alt_sensor` and flying without a barometer
-`baro_hardware`: `NONE`, `AUTO` (default), `BMP085`, `MS5611`, `BMP280`, `MS5607`, `LPS25H`, `SPL06`, `BMP388`, `DPS310`, `B2SMPB`, `MSP`, `FAKE`.
+`baro_hardware`:
+- `NONE`
+- `AUTO` (default)
+- `BMP085`
+- `MS5611`
+- `BMP280`
+- `MS5607`
+- `LPS25H`
+- `SPL06`
+- `BMP388`
+- `DPS310`
+- `B2SMPB`
+- `MSP`
+- `FAKE`
 
 `inav_default_alt_sensor` (default `GPS`) decides how the trust is split between the GPS altitude and the barometer (`estimationCalculateCorrection_Z()`):
 
@@ -236,7 +254,12 @@ Without a barometer (`baro_hardware = NONE`): the altitude comes only from GPS w
 The compass and its alignment (`align_mag`) are covered in `inav-gps` and `inav-setup-scratch`.
 
 ### What changed between 8.0 and 9.1
-The lists `rangefinder_hardware`, `opflow_hardware`, `baro_hardware`, the values of `inav_default_alt_sensor`, the weights and limits of the rangefinder and the flow, and the `temp_sensor` command are unchanged. New in 9.x (present in 9.1.0): `MS5525` in `pitot_hardware`; `pitot_lpf_milli_hz` 350 → 3000; the GPS check of the pitot with substitution of the virtual airspeed; `apa_pow`; the flow now corrects the estimate at its own interval between packets rather than at the estimator loop period.
+The lists `rangefinder_hardware`, `opflow_hardware`, `baro_hardware`, the values of `inav_default_alt_sensor`, the weights and limits of the rangefinder and the flow, and the `temp_sensor` command are unchanged. New in 9.x (present in 9.1.0):
+- `MS5525` in `pitot_hardware`
+- `pitot_lpf_milli_hz` 350 → 3000
+- the GPS check of the pitot with substitution of the virtual airspeed
+- `apa_pow`
+- the flow now corrects the estimate at its own interval between packets rather than at the estimator loop period
 
 ### Place in the system
 - **Receives:** the roll and pitch angles and the gyro rate from the attitude estimate; the Z altitude and the healthy-barometer flag, the GPS speed and the wind estimate from navigation (`inav-gps`, `inav-wing`); the UARTs and port functions from `inav-setup-scratch`.
@@ -327,7 +350,10 @@ The order, if you have the sensors. The propellers stay off until item 5.
 5. Nobody in the flight area (indoors: nets or an empty hall); start at 0.5–1 m; legs with the pitot at 50 m or more under the wing site rule (nobody within 30 m). The first flight in SURFACE: above a level matte floor, ALTHOLD, throttle in the middle, `nav_max_terrain_follow_alt` no more than half of `inav_max_surface_altitude`. Keep a finger on the SURFACE switch: a loss of AGL means a descent.
 6. Pitot in the air: in calm air, fly a straight leg there and back, compare the average ground speed with the indicated airspeed, and correct `pitot_scale`. Only after that enable `apa_pow`.
 
-The criteria on hardware: the distance in the OSD matched the tape measure within 5 cm; two flow calibration results agreed within 10 %; after correcting `pitot_scale`, the airspeed in calm air differs from the average ground speed by no more than 1 m/s.
+The criteria on hardware:
+- the distance in the OSD matched the tape measure within 5 cm
+- two flow calibration results agreed within 10 %
+- after correcting `pitot_scale`, the airspeed in calm air differs from the average ground speed by no more than 1 m/s
 
 Self-check: the lab is done when:
 - step 1: the threshold is cos 13.5° = 0.9724; rows 1, 2, 5 and 7 are accepted with altitudes 120, 147, 199 and 92 cm; α = 0.0772; the reliability after the eighth row is 0.723 (±0.005), the quality is MID; getting to LOW takes 14 readings (0.56 s), and from zero to HIGH takes 18 readings (0.72 s);

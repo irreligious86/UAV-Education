@@ -22,7 +22,7 @@ related:
 next:
   - per-mapping
 source: i18n/en/content/companion/nav-vtrn.md
-source_hash: fcf8dafbf37e
+source_hash: e48f12df48dd
 ---
 
 ## summary
@@ -218,7 +218,12 @@ $ python3 sitl_vtrn.py tcp:127.0.0.1:5790
    vision estimate vs truth at frame time (TRACKING): median 0.44 m, p90 0.77 m, max 2.14 m; heading correction learned from the map +2.0 deg
 ```
 
-Що записати. (1) Стовпець `GPS2(vision)-vs-truth` 2.2 м — це вік вимірювання: `GPS2_RAW` описує середину кроку VO, 0.2–0.3 с тому за 10 м/с; похибка самої оцінки на момент кадру — 0.44 м. (2) Після втрати GNSS EKF тримає істину в межах 2 м. (3) Хибних +60 м на 4 с EKF не прийняв: прапорець `EKF_GPS_GLITCHING` (0x8000), похибка зросла з 0.4 до 1.8 м на інерціалці й повернулася після `Glitch cleared`. (4) RTL привів до точки зльоту з похибкою близько 1 м на 100 м висоти; останні 45 м — набір `EK3_SRC2` (потік + далекомір), торкання за 4.1 м. У dataflash-лозі те саме (`python3 dfsum.py sitl-run/logs/00000001.BIN`, в `examples/nav-vtrn/`):
+Що записати.
+1. Стовпець `GPS2(vision)-vs-truth` 2.2 м — це вік вимірювання: `GPS2_RAW` описує середину кроку VO, 0.2–0.3 с тому за 10 м/с; похибка самої оцінки на момент кадру — 0.44 м.
+2. Після втрати GNSS EKF тримає істину в межах 2 м.
+3. Хибних +60 м на 4 с EKF не прийняв: прапорець `EKF_GPS_GLITCHING` (0x8000), похибка зросла з 0.4 до 1.8 м на інерціалці й повернулася після `Glitch cleared`.
+4. RTL привів до точки зльоту з похибкою близько 1 м на 100 м висоти; останні 45 м — набір `EK3_SRC2` (потік + далекомір), торкання за 4.1 м.
+У dataflash-лозі те саме (`python3 dfsum.py sitl-run/logs/00000001.BIN`, в `examples/nav-vtrn/`):
 
 ```text
 on GPS2 (vision) from t = 127.7 s: 1498 XKF4 samples, SP max 8.13, SP median 0.04, SV max 0.95; samples with SP > 1: 42; |IPE| max 60.2 m

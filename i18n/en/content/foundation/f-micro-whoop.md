@@ -273,7 +273,10 @@ Props stay off until the last item.
 5. Check the link: `status` does not show `RXLOSS`. Props are still off: arm, switch off the radio and make sure that failsafe triggers: the motors stop within ~1.5 s and the OSD shows `FAILSAFE`/`RXLOSS` (`f-safety`, “Moving to real hardware”); if they spin longer than 3 s, disconnect the battery and do not fly.
 6. Props on, and the first flight in a room with no people or pets, in Angle mode, 30 seconds of hover at 0.5–1 m. Abort: disarm with the ARM switch on any oscillation, drift toward a wall or a person, or hair caught on a shaft.
 
-Criteria for hardware: the measured cell resistance is written down; the RPM in Motors matches KV × voltage in order of magnitude (the example from the theory: 28,000 KV at 3.8 V gives about 106,000 RPM with no load); the battery alarm does not appear on a fresh cell and does appear before landing.
+Criteria for hardware:
+- the measured cell resistance is written down
+- the RPM in Motors matches KV × voltage in order of magnitude (the example from the theory: 28,000 KV at 3.8 V gives about 106,000 RPM with no load)
+- the battery alarm does not appear on a fresh cell and does appear before landing
 
 Self-check: the lab is complete when (the calculation path): the drop across the connector and the voltage at the board have been calculated by hand for three connectors at 3.5 and 10 A and matched the script output in step 2 to within 0.01 V; the flight time for 5 A came out at 2.9 min; three errors were found in the `diff`, and the numerical consequence of each matched the answers in step 4: the notch at 667 Hz instead of 500 Hz; thresholds of 7.00 and 6.60 V with 2.17 V per cell in the OSD; WARNING only at 3.29 V. For hardware, additionally: items 2–5 are done, and the result of each is written in your aircraft log next to the criterion.
 

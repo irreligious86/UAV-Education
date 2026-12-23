@@ -30,7 +30,12 @@ YOLO is a family of one-pass object detectors: one network looks at the whole fr
 
 What one inference gives you: for every object found, a box (in pixels of the frame), a class index, and a confidence score from 0 to 1. Older versions output many overlapping boxes per object and need **NMS** (non-maximum suppression) to keep the best one; YOLOv10 and YOLO26 can run **NMS-free** (end-to-end): the network itself returns one box per object (`nms=False`).
 
-What it does not give you: distance, speed, identity between frames or a decision. Distance comes from geometry (`per-geometry`), identity from a tracker (`per-tracking`), and the decision from your own logic with a threshold chosen by the cost of an error (`per-cv`).
+What it does not give you:
+- distance
+- speed
+- identity between frames
+- a decision
+Distance comes from geometry (`per-geometry`), identity from a tracker (`per-tracking`), and the decision from your own logic with a threshold chosen by the cost of an error (`per-cv`).
 
 ### The family tree: who made which version
 The number after "YOLO" is not one product line. Different groups released versions under different licenses, and only some of them run in the Ultralytics package:
@@ -69,7 +74,15 @@ Every model comes in five sizes. The COCO table from the YOLO26 page (640 px inp
 On a Raspberry Pi or a Jetson Orin Nano the realistic sizes are n and s; the measured times on those boards are in the export section below.
 
 ### Tasks beyond boxes
-The same family covers seven tasks, each with its own weights file: detection (`yolo26n.pt`), instance segmentation (`yolo26n-seg.pt`), semantic segmentation (`yolo26n-sem.pt`), depth estimation (`yolo26n-depth.pt`), classification (`yolo26n-cls.pt`), pose (`yolo26n-pose.pt`) and oriented boxes (`yolo26n-obb.pt`). For a camera looking straight down, **OBB** is often the right task: a car or a ship seen from above is long and rotated, and an axis-aligned box around it is mostly background. The aerial dataset DOTA is labeled with oriented quadrilaterals for exactly that reason (Ultralytics stores it in its OBB format as `class x1 y1 x2 y2 x3 y3 x4 y4`, normalized 0–1).
+The same family covers seven tasks, each with its own weights file:
+- detection (`yolo26n.pt`)
+- instance segmentation (`yolo26n-seg.pt`)
+- semantic segmentation (`yolo26n-sem.pt`)
+- depth estimation (`yolo26n-depth.pt`)
+- classification (`yolo26n-cls.pt`)
+- pose (`yolo26n-pose.pt`)
+- oriented boxes (`yolo26n-obb.pt`)
+For a camera looking straight down, **OBB** is often the right task: a car or a ship seen from above is long and rotated, and an axis-aligned box around it is mostly background. The aerial dataset DOTA is labeled with oriented quadrilaterals for exactly that reason (Ultralytics stores it in its OBB format as `class x1 y1 x2 y2 x3 y3 x4 y4`, normalized 0–1).
 
 ### The license, before you write any code
 The `ultralytics` package is AGPL-3.0, and so are the models you train with it: "All Ultralytics YOLO trained models fall under the AGPL-3.0 License by default." AGPL-3.0 requires you to publish the source of the whole project that uses it, including when users reach it over a network. The Ultralytics license page lists the cases that need a paid Enterprise license instead, among them "Embedded deployments in hardware, edge devices, robotics, cameras, or appliances" and closed-source software. A detector inside a closed-source drone or companion computer is such a case.
