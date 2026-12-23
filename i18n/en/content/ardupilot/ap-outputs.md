@@ -335,7 +335,7 @@ INS_HNTCH_MODE,3
 Result: there are exactly three errors.
 1. `SERVO_DSHOT_ESC = 0`: DShot commands are not sent, so `SERVO_BLH_RVMASK = 10` does not reverse motors 2 and 4; it must be 1.
 2. `SERVO_BLH_BDMASK = 3`: RPM comes only from motors 1 and 2; it must be 15.
-3. `SERVO7_MIN = 1600` is greater than `SERVO7_TRIM = 1500`: arming is refused with `PreArm: SERVO7_MIN is greater than SERVO7_TRIM`
+3. `SERVO7_MIN = 1600` is greater than `SERVO7_TRIM = 1500`: arming is refused with `PreArm: SERVO7_MIN is greater than SERVO7_TRIM`.
 The rest is correct: `RC_SPEED` is not used with DShot, `SERVO_DSHOT_RATE = 2` with a 400 Hz loop gives 800 Hz, the relay on pin 58 with output 9 in GPIO mode and switch function 28 is set up properly, and `BRD_SAFETY_DEFLT = 0` is what a board without a switch needs (`BRD_SAFETY_MASK` has no effect without a switch).
 
 In addition: the ESC reports E = 1470 (147 000 eRPM). The RPM with 14 poles: 1470 · 200 / 14 = **21000 RPM**, that is, 350 Hz. If `SERVO_BLH_POLES` were 12, the firmware would calculate 24500 RPM (408 Hz) and put the filter 58 Hz above the real noise.
