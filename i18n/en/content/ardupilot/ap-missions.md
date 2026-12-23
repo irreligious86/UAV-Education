@@ -256,7 +256,7 @@ print(f"+20 s after the last item: mode {mavutil.mode_string_v10(hb)}, armed {bo
 sitl.terminate()
 ```
 
-**Where it runs.** Save the block as `mission_lab.py` in any folder and start it with the command above, from a new empty `run` folder inside that one, because the script writes `sitl.out` and `mission.waypoints` into the current folder. `~/ardupilot` is the ArduPilot source folder where you built SITL in `ap-sitl` (`./waf configure --board sitl && ./waf copter` makes `build/sitl/bin/arducopter`); give another path if yours is elsewhere. The script starts its own SITL on port 5760, so close the step 1 `sim_vehicle.py` first. It prints the upload result, the downloaded mission file, a line for every mission event with the leg time and top speed, and the state 20 s after the last item; compare yours with the run below.
+**Where it runs.** Save the block as `mission_lab.py` in any folder and start it from a new empty `run` folder inside that one: `mkdir run && cd run && python3 ../mission_lab.py ~/ardupilot`, because the script writes `sitl.out` and `mission.waypoints` into the current folder. `~/ardupilot` is the ArduPilot source folder where you built SITL in `ap-sitl` (`./waf configure --board sitl && ./waf copter` makes `build/sitl/bin/arducopter`); give another path if yours is elsewhere. The script starts its own SITL on port 5760, so close the step 1 `sim_vehicle.py` first. It prints the upload result, the downloaded mission file, a line for every mission event with the leg time and top speed, and the state 20 s after the last item; compare yours with the run below.
 
 Output of the run (2026-11-26):
 

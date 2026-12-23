@@ -16,7 +16,7 @@ related:
 next:
   - ap-ekf
 source: i18n/en/content/ardupilot/ap-missions.md
-source_hash: b1f097fad83c
+source_hash: 7eabcb0f47fe
 ---
 
 ## summary
@@ -258,7 +258,7 @@ print(f"+20 s after the last item: mode {mavutil.mode_string_v10(hb)}, armed {bo
 sitl.terminate()
 ```
 
-**Де це запускається.** Збережи блок як `mission_lab.py` у будь-якій теці й запускай командою вище з нової порожньої теки `run` усередині неї: скрипт пише `sitl.out` і `mission.waypoints` у поточну теку. `~/ardupilot` — тека з сирцями ArduPilot, де ти зібрав SITL в `ap-sitl` (`./waf configure --board sitl && ./waf copter` дає `build/sitl/bin/arducopter`); якщо вона в тебе в іншому місці, дай свій шлях. Скрипт сам піднімає SITL на порту 5760, тож спочатку закрий `sim_vehicle.py` із кроку 1. Він друкує результат завантаження, скачаний файл місії, рядок на кожну подію місії з часом відрізка й максимальною швидкістю і стан через 20 с після останнього пункту; звір свій вивід із прогоном нижче.
+**Де це запускається.** Збережи блок як `mission_lab.py` у будь-якій теці й запускай з нової порожньої теки `run` усередині неї: `mkdir run && cd run && python3 ../mission_lab.py ~/ardupilot`, бо скрипт пише `sitl.out` і `mission.waypoints` у поточну теку. `~/ardupilot` — тека з сирцями ArduPilot, де ти зібрав SITL в `ap-sitl` (`./waf configure --board sitl && ./waf copter` дає `build/sitl/bin/arducopter`); якщо вона в тебе в іншому місці, дай свій шлях. Скрипт сам піднімає SITL на порту 5760, тож спочатку закрий `sim_vehicle.py` із кроку 1. Він друкує результат завантаження, скачаний файл місії, рядок на кожну подію місії з часом відрізка й максимальною швидкістю і стан через 20 с після останнього пункту; звір свій вивід із прогоном нижче.
 
 Вивід прогону (2026-11-26):
 
