@@ -1401,8 +1401,6 @@
  "другая прошивка": "another firmware",
  "показать все": "show all",
  "сменить прошивку": "change firmware",
- "Сделать моей прошивкой": "Make it my firmware",
- "Это твоя прошивка": "This is your firmware",
  "Начни вводить название урока или тему — например, PID, GPS, failsafe. Пока поле пустое, ниже — пути по прошивкам.": "Start typing a lesson name or a topic, e.g. PID, GPS, failsafe. While the field is empty, the firmware paths are listed below.",
  "Урока с таким названием нет — поищи по всему тексту курса:": "No lesson has that name. Search the whole course text:",
  "Например: PID, failsafe, GPS": "e.g. PID, failsafe, GPS",
@@ -1429,5 +1427,12 @@
  "закрыть": "close",
  "Поиск по тексту": "Full-text search",
  "Начни вводить название урока — например, PID, GPS, failsafe. Пока поле пустое, ниже — пути обучения по прошивкам.": "Start typing a lesson title — for example PID, GPS, failsafe. While the box is empty, the learning paths by firmware are listed below.",
- "проект на GitHub": "project on GitHub"
+ "проект на GitHub": "project on GitHub",
+ "Сменить путь {a} на «{b}»? Списки уроков и счётчики перестроятся.": "Switch the {a} path to “{b}”? Lesson lists and counters will be rebuilt.",
+ "все прошивки": "all firmwares",
+ "Да, сменить": "Yes, switch",
+ "Оставить {a}": "Keep {a}",
+ "Твой путь в настройках: все прошивки. Этот путь можно пройти и так.": "Your path in settings: all firmwares. You can still follow this path.",
+ "Это твой путь — он выбран в настройках.": "This is your path — it is chosen in settings.",
+ "Это путь {a}, а в настройках у тебя выбран {b}. Смотреть можно; прогресс засчитывается везде.": "This is the {a} path, while your settings say {b}. You can browse it; progress counts everywhere."
 }

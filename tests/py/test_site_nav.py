@@ -82,13 +82,11 @@ def test_a_firmware_path_counts_all_its_own_steps():
         assert not re.search(r'data-progress-label="[^"]+" data-fw-all', home.split('class="gc-card path-card"')[0]), f"{tree}: course total must stay filtered"
 
 
-def test_a_path_page_offers_to_make_its_firmware_mine():
-    """assets/fw-filter.js shows the button and sets settings.firmwarePath on a tap; without JS it stays hidden."""
+def test_only_the_settings_panel_sets_the_firmware():
+    """The firmware path is changed in the settings panel only (Alex 23 Dec): no page carries a second setter."""
     for tree in TREES:
-        for fw in ("betaflight", "inav", "ardupilot", "px4"):
-            page = (ROOT / tree / "path" / f"{fw}.html").read_text(encoding="utf-8")
-            assert re.findall(r'<button type="button" class="gc-tag" data-fw-set="([a-z0-9]+)" hidden>', page) == [fw], f"{tree}path/{fw}: no hidden button"
-        assert "data-fw-set" not in (ROOT / tree / "index.html").read_text(encoding="utf-8"), f"{tree}: the course map sets nothing"
+        for page in [ROOT / tree / "index.html"] + [ROOT / tree / "path" / f"{fw}.html" for fw in ("betaflight", "inav", "ardupilot", "px4")]:
+            assert "data-fw-set" not in page.read_text(encoding="utf-8"), f"{page}: a second firmware setter"
 
 
 def test_firmware_blocks_render_and_split():

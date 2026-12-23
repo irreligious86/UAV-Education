@@ -143,23 +143,18 @@
     });
   }
 
-  // a path page: the button sets the firmware through the settings select, so app.js saves it and user-data.js syncs it
-  function setButtons(fw) {
-    document.querySelectorAll("[data-fw-set]").forEach(function (b) {
-      var mine = b.getAttribute("data-fw-set") === fw;
-      b.hidden = false;
-      b.disabled = mine;
-      if (mine) b.setAttribute("data-state", "ok"); else b.removeAttribute("data-state");
-      b.textContent = mine ? T("Это твоя прошивка") : T("Сделать моей прошивкой");
-      if (b.hasAttribute("data-fw-bound")) return;
-      b.setAttribute("data-fw-bound", "");
-      b.addEventListener("click", function () {
-        var sel = document.querySelector('[data-setting="firmwarePath"]');
-        if (!sel) return;
-        sel.value = b.getAttribute("data-fw-set");
-        sel.dispatchEvent(new Event("change", { bubbles: true }));
-      });
-    });
+  // a path page of another firmware than the chosen one: say so, and where the choice is changed, without a second setter
+  function pathNote(fw) {
+    var m = /\/path\/([a-z0-9]+)\.html$/.exec(location.pathname), hero = document.querySelector(".home-hero__stats");
+    if (!m || !hero || !NAMES[m[1]]) return;
+    var p = document.createElement("p");
+    p.className = "fw-note";
+    p.setAttribute("data-fw-note", "");
+    if (!fw) p.append(T("Твой путь в настройках: все прошивки. Этот путь можно пройти и так.") + " ");
+    else if (fw === m[1]) p.append(T("Это твой путь — он выбран в настройках.") + " ");
+    else p.append(T("Это путь {a}, а в настройках у тебя выбран {b}. Смотреть можно; прогресс засчитывается везде.", { a: NAMES[m[1]], b: NAMES[fw] }) + " ");
+    p.append(linkButton(T("сменить прошивку"), openSettings));
+    hero.insertAdjacentElement("afterend", p);
   }
   function apply() {
     document.querySelectorAll("[data-fw-others], [data-fw-note], [data-fw-tag]").forEach(function (b) { b.remove(); });
@@ -168,7 +163,7 @@
     var fw = active();
     status(fw);
     lesson(chosen());
-    setButtons(chosen());
+    pathNote(chosen());
     document.dispatchEvent(new CustomEvent("uav-fw"));   // the counters and the search results follow the choice
     if (!fw) return;
 
@@ -217,8 +212,37 @@
 
   root.UAVFw = { chosen: chosen, isForeign: isForeign, keepIds: keepIds, foreignLast: foreignLast, activePath: activePath, visible: visible, bar: bar };
 
+  // the chosen path is kept from slipping: the settings select is the only place that changes it (Alex 23 Dec), and a
+  // change away from a chosen firmware waits for a yes in the panel. Capture runs before app.js saves the select.
+  var confirming = false;
+  function guard(e) {
+    var sel = e.target;
+    if (!sel || !sel.matches || !sel.matches('[data-setting="firmwarePath"]') || confirming) return;
+    var was = chosen();
+    if (!was || sel.value === was) return;
+    e.stopPropagation();
+    var next = sel.value;
+    sel.value = was;
+    var row = sel.closest(".site-settings__row"), old = document.querySelector("[data-fw-confirm]");
+    if (old) old.remove();
+    var box = document.createElement("p");
+    box.className = "fw-confirm";
+    box.setAttribute("data-fw-confirm", "");
+    box.setAttribute("role", "alert");
+    box.append(T("Сменить путь {a} на «{b}»? Списки уроков и счётчики перестроятся.", { a: NAMES[was], b: NAMES[next] || T("все прошивки") }), " ");
+    var yes = linkButton(T("Да, сменить"), function () {
+      box.remove(); confirming = true; sel.value = next;
+      sel.dispatchEvent(new Event("change", { bubbles: true })); confirming = false;
+    });
+    var no = linkButton(T("Оставить {a}", { a: NAMES[was] }), function () { box.remove(); sel.focus(); });
+    box.append(yes, " · ", no);
+    (row || sel).insertAdjacentElement("afterend", box);
+    yes.focus();
+  }
+
   function init() {
     apply();
+    document.addEventListener("change", guard, true);
     document.addEventListener("change", function (e) {
       if (e.target && e.target.matches && e.target.matches('[data-setting="firmwarePath"]')) setTimeout(apply, 0);   // after app.js saved it
     });
