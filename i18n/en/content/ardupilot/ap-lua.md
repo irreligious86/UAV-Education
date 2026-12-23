@@ -136,6 +136,8 @@ param set SCR_ENABLE 1
 reboot
 ```
 
+**Where to type this.** In the MAVProxy console of SITL: the window where `sim_vehicle.py -v ArduCopter` waits for commands with a mode name as its prompt, such as `STABILIZE>` (starting SITL is covered in `ap-sitl`). `param set` changes the parameter of the simulated vehicle, and `reboot` restarts it so that the scripting engine starts. After the restart, `param show SCR_ENABLE` should print 1.
+
 ### Step 2. An indicator script on a switch
 A minimal script: it reports changes of the Scripting2 switch position and the arming state to the GCS.
 
@@ -163,6 +165,8 @@ return update, 1000
 ```
 
 Put the file in `scripts/`, assign the switch (`param set RC9_OPTION 301`), restart SITL, and flick the switch.
+
+**Where the file goes and how to flick the switch.** SITL looks for scripts in the `scripts` folder inside the folder where you started `sim_vehicle.py` (in the run of step 6 the firmware names them `./scripts/…`); create that folder if it is not there and save the block as `scripts/switch_report.lua`. SITL has no real switch, so move channel 9 by hand in the MAVProxy console: `rc 9 1000`, `rc 9 1500` and `rc 9 2000` give positions 0, 1 and 2. Each change prints a line such as `Scripting2 -> 2 (disarmed)` in the console. If `switch_report: no channel with RCx_OPTION=301` repeats every 5 s instead, see the reference answer at the end.
 
 ### Step 3. A motor failure on a switch
 1. Copy the `motor_failure_test.lua` applet into `scripts/`.
@@ -292,6 +296,8 @@ while wait.t < t_cut + 25:
 print(f"25 s after the cut: lowest alt {low:.1f} m, PWM {wait.pwm}")
 sitl.terminate()
 ```
+
+**What the harness needs.** An ArduPilot source tree with Copter built for SITL (`./waf configure --board sitl && ./waf copter` in the tree, as in `ap-sitl`), so that `build/sitl/bin/arducopter` exists, and pymavlink (`python3 -m pip install pymavlink`, in a virtual environment if pip answers `externally-managed-environment`, as in `tools-overview`). Save this block as `lua_lab.py` and the script above as `fault_inject.lua` in the same folder, then run the command given just before the block, with the path of your own tree in place of `~/ardupilot`: it makes a `run` folder with `scripts/` inside and starts the harness there. The harness starts SITL itself, without MAVProxy, talks to it on TCP port 5760, and writes `lua.parm`, `scripts/bad.lua`, `eeprom.bin` and `sitl.out` into `run`. It prints the firmware messages as they come, then its own lines for the arming result, the PWM at the cut and the lowest altitude.
 
 Output of the run (2026-11-26; the time in square brackets is on the firmware clock, and after the restart the count starts over, so the first lines of the second run still carry the time of the first):
 

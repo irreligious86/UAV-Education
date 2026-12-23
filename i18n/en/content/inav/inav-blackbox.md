@@ -231,8 +231,11 @@ python make_bbcsv.py LOG00001.01.csv                  # defects from 40 s, plus 
 python make_bbcsv.py clean.01.csv --clean             # the same mission without defects, RTH by switch
 python bb_report.py LOG00001.01.csv --acc1g 4096; echo rc=$?   # rc=1, there is a FAIL
 python bb_report.py clean.01.csv --acc1g 4096; echo rc=$?      # rc=0
-python -m pytest -q tests                             # 5 passed
+python -m pytest -q tests                             # 7 passed
 ```
+
+**Where to run it.** `examples/inav-blackbox-report` is a folder of the course repository: get it with `git clone https://github.com/irreligious86/UAV-Education.git` and start from the `UAV-Education` folder (on Linux, macOS or WSL). The two scripts use only the Python standard library; the last line needs pytest (`python3 -m pip install pytest`, in a virtual environment if pip answers `externally-managed-environment`, as in `tools-overview`). No board or simulator is needed: `make_bbcsv.py` writes a made-up 104 s flight in the same CSV format that `blackbox_decode --merge-gps` prints, with planted defects or, with `--clean`, without them, and `bb_report.py` reads such a CSV and prints one line per check. On Linux, type `python3` where the block says `python`. Each report line starts with `info`, `WARN` or `FAIL`, then the check and what it found, with the times in seconds; `rc=1` after the first report means at least one FAIL, `rc=0` after the clean one means none. Checked while writing this text: the log with defects gives 3 FAIL lines (rx, vibration, gps) and `rc=1`, the clean flight only `info` lines and `rc=0`, and the tests print `7 passed`.
+
 Compare the output with the worked example above. Then change one threshold (`--set vibe_ratio_fail=4`) and see which line changed status. Open the CSV in a spreadsheet or PlotJuggler and find by eye what the script found: the rise of `accVib` at 40 s, `motor[2]` above the others, the drop of `GPS_numSat` at 52 s, the `failsafePhase` change at 70.6 s.
 
 A question for this step: the clean flight also has an RTH, yet the report does not say `RTH by failsafe`. Why? The answer is in the clean flight's `flightModeFlags` after 70.6 s.
