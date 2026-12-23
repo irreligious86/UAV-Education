@@ -19,7 +19,7 @@ related:
 next:
   - ros2-ardupilot
 source: i18n/en/content/ros2/ros2-px4.md
-source_hash: e6a07db3bd1c
+source_hash: fdc4c3ff632c
 ---
 
 ## summary
@@ -87,6 +87,8 @@ def topic(base, msg_cls):
 cd examples/ros2-docker/ws/src/uav_ros2_labs
 python -m pytest -q test/test_offboard_fsm.py
 ```
+**Де запускати.** `examples/ros2-docker` — тека репозиторію курсу: отримай її командою `git clone https://github.com/irreligious86/UAV-Education.git` і починай із теки `UAV-Education`. В автоматі станів немає імпортів ROS, тому цьому кроку потрібен лише pytest (`python3 -m pip install pytest`, у віртуальному оточенні, якщо pip відповідає `externally-managed-environment`, як у `tools-overview`); файл із тестами сам додає теку пакета в шлях імпорту. Якщо в системі немає команди `python`, набирай `python3`. `5 passed` означає, що пройшли всі п'ять тестів файлу.
+
 Додай свій тест: батарея (нове поле `battery_low` в `Obs`) → ABORT. Спершу тест, потім код.
 
 ### Крок 2. Квадрат у Gazebo
@@ -94,6 +96,8 @@ python -m pytest -q test/test_offboard_fsm.py
 docker compose --profile px4 up        # або нативно: MicroXRCEAgent + make px4_sitl gz_x500
 ros2 launch uav_ros2_labs px4_square.launch.py
 ```
+**Де це запускається.** Обидві команди — з `examples/ros2-docker` репозиторію курсу; у його README перелічено разові збірки образів, і перша збірка довга. Виконай `docker compose --profile px4 up` у цій теці: вона запускає PX4 SITL з Gazebo й агентом і займає термінал. Відкрий другий термінал у тій самій теці, отримай оболонку в контейнері ROS командою `docker compose run --rm ros bash` і запускай `ros2 launch` там. QGC на твоїй машині підключається через UDP 14550. `/tmp/px4_flight.csv` пишеться всередині контейнера і зникає разом із ним, тож скопіюй його, перш ніж вийти з оболонки: `cp /tmp/px4_flight.csv /bags/` кладе його в `examples/ros2-docker/bags` на твоїй машині.
+
 У лозі вузла — переходи станів; у QGC — зміна режимів; у `/tmp/px4_flight.csv` — траєкторія. Побудуй її: квадрат 10 × 10 м на 5 м. Цей вузол сам армить і летить, тому запускається лише в SITL. Перенесення на реальний апарат — за трьома заходами з `px4-ros2` («Перехід на реальне залізо») і в польовому режимі вузла, а не в режимі SITL: `-p field:=true -p alt:=0.0 -p side:=5.0`. У польовому режимі автомат (`OffboardFSM(field_mode=True)`, перевірений у `test/test_offboard_fsm_field.py`) ніколи не запитує арм і не саджає апарат сам, чекає явного старту (`ros2 service call /px4_offboard_square/start std_srvs/srv/Trigger`), коли апарат уже заармлено, летить квадрат на тій висоті, де його запустили, а наприкінці або за будь-якого переривання один раз просить Position і зупиняється; якщо пілот вийшов з Offboard або дизармив — одразу зупиняється без нових команд. У режимі SITL вузол армить, набирає `alt`, сідає й повторює Land поверх перемикача режиму, тому режим SITL на реальний апарат не ставлять ніколи. Порядок на залізі: спершу стіл без пропелерів; потім пілот армить і злітає в Position на 2 м, тримає перемикач режиму, і лише потім викликає сервіс старту; нікого ближче 15 м (для 7″ і більших — 30 м).
 
 ### Крок 3. Захисти в симуляторі
