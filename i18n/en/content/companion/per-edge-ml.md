@@ -107,6 +107,8 @@ img = np.random.rand(1, 3, 320, 320).astype(np.float32)
 r = lb.summarize(lb.bench(lambda x: sess.run(None, {name: x}), img, runs=300), budget_ms=80)
 print(r)
 ```
+**How to run it.** Both scripts work from `examples/perception/` of the course repository. First the toy workload, with numpy only: `python3 latency_bench.py --size 320 --budget-ms 50` prints one line with `n`, the mean, p50, p95, p99 and max in ms, `fps_p50` and `ok=True` or `False` against the budget. The block above is the same measurement for a real model: save it as `bench_onnx.py` in that folder, install `python3 -m pip install onnxruntime numpy`, and put a model file `yolo_n_320.onnx` next to it. If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again. One way to get the model is Ultralytics on a PC: `python3 -m pip install ultralytics`, then `yolo export model=yolo11n.pt format=onnx imgsz=320`, and rename the `yolo11n.onnx` it writes. The input here is random numbers, which is enough for timing but gives no detections.
+
 Then measure the whole pipeline on a video file: decoding + preprocessing + inference + NMS. Compare the share taken by inference.
 
 ### Step 2. Heat and quantization

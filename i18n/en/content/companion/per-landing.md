@@ -130,6 +130,8 @@ def send_target(u, v, t_exposure_s, distance_m=0.0):
     m.mav.landing_target_send(int(t_exposure_s * 1e6), 0, mavutil.mavlink.MAV_FRAME_BODY_FRD,
                               ax, ay, distance_m, 0.0, 0.0)
 ```
+**Where it runs and what is still yours to write.** Save the block as `plnd_sender.py` in `examples/perception/`, next to the `camgeo.py` it imports; it needs pymavlink and numpy (`python3 -m pip install pymavlink numpy`). If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again. Start SITL with MAVProxy in another terminal, `sim_vehicle.py -v ArduCopter --console` as in `ap-sitl`: MAVProxy sends its stream to UDP 14550 by default, and that is the port the script listens on with `udpin`. Set the `PLND_*` and `RNGFND1_*` parameters of this step there with `param set`, then `reboot`, because the rangefinder and precision-landing settings take effect after a restart. The block is only the start: it connects and defines `send_target`. The loop that the next paragraph describes is yours to add at the end: read `ATTITUDE` and the altitude with `m.recv_match`, turn your ground point into a pixel with `cg.ground_to_pixel` and call `send_target(u, v, time.time())` about 10 times a second.
+
 In SITL without Gazebo, feed a synthetic target: compute the target pixel from a given ground point with `ground_to_pixel`, using the current ATT and the altitude from telemetry. Switch the vehicle to LAND from 10 m. In the log check `PL`: `TAcq = 1`, `pX/pY` converge to zero as the vehicle centers, `LastMeasMS` keeps updating.
 
 ### Step 3. Failures

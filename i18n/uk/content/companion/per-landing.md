@@ -28,7 +28,7 @@ related:
 next:
   - per-depth-avoid
 source: i18n/en/content/companion/per-landing.md
-source_hash: 035f21fb1ccd
+source_hash: ecbd6e9373b1
 ---
 
 ## summary
@@ -132,6 +132,8 @@ def send_target(u, v, t_exposure_s, distance_m=0.0):
     m.mav.landing_target_send(int(t_exposure_s * 1e6), 0, mavutil.mavlink.MAV_FRAME_BODY_FRD,
                               ax, ay, distance_m, 0.0, 0.0)
 ```
+**Де це запускається і що ще дописати тобі.** Збережи блок як `plnd_sender.py` у `examples/perception/`, поруч із `camgeo.py`, який він імпортує; потрібні pymavlink і numpy (`python3 -m pip install pymavlink numpy`). Якщо pip відповідає `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), спочатку зроби віртуальне оточення, як у `tools-overview`: `python3 -m venv .venv`, потім `source .venv/bin/activate`, і постав знову. Запусти SITL з MAVProxy в іншому терміналі, `sim_vehicle.py -v ArduCopter --console`, як у `ap-sitl`: MAVProxy за замовчуванням шле потік на UDP 14550, і саме цей порт скрипт слухає через `udpin`. Вистав там параметри `PLND_*` і `RNGFND1_*` цього кроку через `param set`, потім `reboot`: налаштування далекоміра і точної посадки набувають чинності після перезапуску. Блок — лише початок: він підключається і визначає `send_target`. Цикл, який описує наступний абзац, дописуєш ти в кінці: читай `ATTITUDE` і висоту через `m.recv_match`, перетворюй свою точку на землі на піксель через `cg.ground_to_pixel` і викликай `send_target(u, v, time.time())` приблизно 10 разів на секунду.
+
 У SITL без Gazebo подавай синтетичну ціль: піксель цілі обчислюй із заданої точки на землі функцією `ground_to_pixel` за поточними ATT і висотою з телеметрії. Переведи апарат у LAND із 10 м. У логу перевір `PL`: `TAcq = 1`, `pX/pY` сходяться до нуля під час вирівнювання, `LastMeasMS` оновлюється.
 
 ### Крок 3. Відмови
