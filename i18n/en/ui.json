@@ -1426,7 +1426,6 @@
  "изменить в настройках": "change in settings",
  "Включены прошивки: {fw}. Уроков на карте: {n} из {total}": "Firmwares on: {fw}. Lessons on the map: {n} of {total}",
  "Все прошивки выключены: на карте только общие уроки, {n} из {total}": "All firmwares are off: only shared lessons are on the map, {n} of {total}",
- "Эта страница про {a}, а в настройках эта прошивка выключена. Читать можно, в списках её уроков нет.": "This page is about {a}, which is switched off in your settings. You can read it; its lessons are not in the lists.",
  "{n} программных проектов": "{n} software projects",
  "В настройках (значок ⚙ вверху справа) отметь прошивки, которые изучаешь. Уроки остальных прошивок уберутся со страниц, общие уроки останутся. Урок, который касается двух прошивок, остаётся, пока отмечена хотя бы одна из них.": "In settings (the ⚙ icon at the top right) tick the firmwares you study. Lessons of the others leave the pages; shared lessons stay. A lesson about two firmwares stays while at least one of them is ticked.",
  "Выбираешь свою прошивку и идёшь по шагам к результату: аппарат настроен и летает.": "Pick your firmware and go step by step to the result: a tuned aircraft that flies.",
@@ -1450,5 +1449,6 @@
  "прогресс, закладки, конспекты и экзамены; с аккаунтом они есть на любом устройстве.": "progress, bookmarks, notes and exams; with an account they are on any device.",
  "симптом → причина → исправление: искать, когда что-то пошло не так.": "symptom → cause → fix: where to look when something went wrong.",
  "те же уроки, разложенные по прошивкам и стекам, плюс чек-листы, формулы и карточки настройки.": "the same lessons sorted by firmware and stack, plus checklists, formulas and setup cards.",
- "термины с короткими определениями и ссылкой на урок, где термин разобран.": "terms with short definitions and a link to the lesson that explains each."
+ "термины с короткими определениями и ссылкой на урок, где термин разобран.": "terms with short definitions and a link to the lesson that explains each.",
+ "{a} выключен в настройках: страница открыта для просмотра, а в курсе, поиске и счётчиках этих уроков нет. Чтобы учиться по ней, включи {a} в настройках.": "{a} is switched off in settings: this page is open as a preview, while the course, search and counters leave its lessons out. To study it, switch {a} on in settings."
 }

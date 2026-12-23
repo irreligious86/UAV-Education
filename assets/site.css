@@ -1296,7 +1296,8 @@ a.route__leg:hover, a.route__leg:focus-visible { background: color-mix(in srgb, 
 .route__n { grid-row: 1 / span 2; align-self: center; font: 500 20px/1 var(--gc-font-mono); color: var(--gc-accent-hud); }
 .route__name { font-weight: 600; overflow-wrap: anywhere; }
 .route__meta { font: 12px/18px var(--gc-font-mono); }
-.route__leg .gc-progress { grid-column: 1 / -1; display: block; height: 4px; margin-top: var(--gc-space-2); }
+.route__leg .gc-progress { grid-column: 1 / -1; display: block; height: 4px; margin-top: var(--gc-space-2); align-self: end; }
+a.route__leg { grid-template-rows: auto auto 1fr; }   /* a two-line stage name pushes nothing: every bar sits on the bottom of its row (Alex 23 Dec) */
 .track, .section-title { scroll-margin-top: 64px; }   /* the sticky header: one row on a desktop, two or three on a phone */
 @media (max-width: 960px) { .track, .section-title { scroll-margin-top: 128px; } }
 .track__kicker { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--gc-space-1) var(--gc-space-3); }
