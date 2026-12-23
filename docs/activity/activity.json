@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-23T06:30:26+00:00",
- "head": "19d0fdaf",
+ "generated_at": "2026-12-23T06:40:56+00:00",
+ "head": "e099a1c2",
  "totals": {
   "day": "2026-12-23",
   "date": "2026-12-23T23:59:59Z",
-  "commits": 27,
+  "commits": 28,
   "modules_added": 0,
-  "modules_touched": 51,
-  "content_lines_added": 363,
-  "content_lines_removed": 84,
+  "modules_touched": 54,
+  "content_lines_added": 380,
+  "content_lines_removed": 87,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 191,
-  "words_total": 859776,
+  "words_total": 860377,
   "diagrams_total": 385,
-  "commits_total": 881,
+  "commits_total": 882,
   "fc_errors_total": 241,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -609,16 +609,16 @@
   {
    "day": "2026-12-23",
    "date": "2026-12-23T23:59:59Z",
-   "commits": 27,
+   "commits": 28,
    "modules_added": 0,
-   "modules_touched": 51,
-   "content_lines_added": 363,
-   "content_lines_removed": 84,
+   "modules_touched": 54,
+   "content_lines_added": 380,
+   "content_lines_removed": 87,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 191,
-   "words_total": 859776,
+   "words_total": 860377,
    "diagrams_total": 385
   }
  ],
@@ -4037,7 +4037,7 @@
    "section": "inav",
    "title": "INAV",
    "modules": 17,
-   "words": 81505
+   "words": 82106
   },
   {
    "day": "2026-12-23",
@@ -4922,7 +4922,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 6,
-   "section": "electronics",
+   "section": "tools",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -6214,7 +6214,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "inav",
+   "section": "px4",
    "modules": [
     "inav-gps",
     "inav-intro",
@@ -6966,7 +6966,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "link",
+   "section": "companion",
    "modules": [
     "link-telemetry-radios",
     "mav-multi-vehicle"
@@ -7310,7 +7310,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "companion",
    "modules": [
     "bf-blackbox",
     "bf-pid",
@@ -7400,7 +7400,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "foundation",
    "modules": [
     "ap-sitl",
     "bf-cli-automation",
@@ -7426,7 +7426,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "foundation",
    "modules": [
     "ap-logs",
     "data-python",
@@ -7452,7 +7452,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "foundation",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -7557,7 +7557,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "companion",
    "modules": [
     "comp-intro",
     "eng-systems",
@@ -8529,7 +8529,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "foundation",
+   "section": "px4",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -16937,7 +16937,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ardupilot",
+   "section": "foundation",
    "modules": [
     "ap-ekf",
     "ap-intro",
@@ -20263,7 +20263,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "foundation",
    "modules": [
     "el-dronecan",
     "ops-field"
@@ -20352,7 +20352,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "foundation",
    "modules": [
     "ctl-signals",
     "ops-pilot-training"
@@ -24232,7 +24232,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "electronics",
+   "section": "companion",
    "modules": [
     "el-kicad",
     "eng-docs"
@@ -25471,7 +25471,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "estimation",
    "modules": [
     "bf-gps-setup",
     "comp-mavlink",
@@ -25496,7 +25496,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "design",
    "modules": [
     "bf-tuning-method",
     "ctl-allocation",
@@ -25546,7 +25546,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "estimation",
    "modules": [
     "bf-cli-automation",
     "est-kalman",
@@ -25571,7 +25571,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "design",
    "modules": [
     "bf-gps-setup",
     "comp-mavlink",
@@ -25938,7 +25938,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ros2",
+   "section": "design",
    "modules": [
     "des-thrust-stand",
     "px4-companion-jetson",
@@ -26038,6 +26038,31 @@
     "el-peripherals",
     "emb-basics",
     "emb-protocols"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "e099a1c2",
+   "date": "2026-12-23T08:39:20+02:00",
+   "day": "2026-12-23",
+   "subject": "Merge pull request #137 from irreligious86/claude/project-thread-61leod",
+   "modules_touched": 3,
+   "content_lines_added": 17,
+   "content_lines_removed": 3,
+   "i18n_files": 6,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "inav",
+   "modules": [
+    "inav-cli-backup",
+    "inav-osd-hd",
+    "inav-telemetry-gcs"
    ],
    "fc_errors": 0,
    "fc_imprecise": 0,
