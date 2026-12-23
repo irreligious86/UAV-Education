@@ -1563,7 +1563,7 @@ def render_fails(model: dict) -> str:
                 )
         if mods:
             total += n_group
-            toc.append(f'<a class="gc-tag" href="#fails-{esc(g["id"])}">{esc(g["title"])} <span class="fails__count">{n_group}</span></a>')
+            toc.append((g["kind"] == "track", f'<a class="fails__jump" href="#fails-{esc(g["id"])}"><span>{esc(g["title"])}</span><span class="fails__count">{n_group}</span></a>'))
             sections.append(
                 f'<section class="fails__group" id="fails-{esc(g["id"])}"><h2>{esc(g["title"])} <span class="fails__count">{n_group}</span></h2>'
                 f'{"".join(mods)}</section>'
@@ -1575,7 +1575,10 @@ def render_fails(model: dict) -> str:
       <label class="glossary-filter" hidden data-fails-filter-wrap><span class="gc-label">{_("Найти по симптому")}</span>
         <input class="search-input" type="search" data-fails-filter autocomplete="off" placeholder="{_("Например: дрожит, не армится, GPS, перегрев")}">
         <span class="gc-muted" data-fails-count aria-live="polite"></span></label>
-      <div class="home-toc fails__toc">{"".join(toc)}</div>
+      <nav class="fails__toc" aria-label="{_("Разделы журнала")}">
+        <p class="gc-label gc-muted">{_("Треки")}</p><div class="fails__jumps">{"".join(t for k, t in toc if k)}</div>
+        <p class="gc-label gc-muted">{_("Элективы")}</p><div class="fails__jumps">{"".join(t for k, t in toc if not k)}</div>
+      </nav>
       <p class="gc-muted fails__hint">{_("Нажми на урок, чтобы раскрыть его случаи.")} <button type="button" class="gc-tag" data-fails-all hidden>{_("Раскрыть все")}</button></p>
     </div>
     <div class="fails">{"".join(sections)}</div>"""

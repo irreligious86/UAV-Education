@@ -182,10 +182,26 @@
       // a whole track of another firmware (course map): fold its stats and progress too, keep the title
       var track = g.items.length === g.parent.children.length && g.parent.closest(".track");
       if (track) track.classList.add("fw-track-folded");
-      g.parent.parentNode.insertBefore(bar(T("Другие прошивки") + ": " + shown, function (open) {
-        g.items.forEach(function (el) { el.hidden = !open; });
+      // opened, the other firmwares' lessons come as a greyed list of their own under the bar, so the list above keeps
+      // only the lessons of the chosen path (Alex 23 Dec); the originals stay hidden in place for the counters
+      var others = g.parent.cloneNode(false);
+      others.removeAttribute("id");
+      others.classList.add("fw-foreign-list");
+      others.setAttribute("data-fw-others", "");
+      others.hidden = true;
+      g.items.forEach(function (el) {
+        if (readyHidden(el)) return;
+        var c = el.cloneNode(true);
+        c.hidden = false; c.removeAttribute("data-fw-folded"); c.removeAttribute("id");
+        c.querySelectorAll("[id]").forEach(function (x) { x.removeAttribute("id"); });
+        others.appendChild(c);
+      });
+      var b = bar(T("Другие прошивки") + ": " + shown, function (open) {
+        others.hidden = !open;
         if (track) track.classList.toggle("fw-track-folded", !open);
-      }), g.parent.nextSibling);
+      });
+      g.parent.parentNode.insertBefore(b, g.parent.nextSibling);
+      b.parentNode.insertBefore(others, b.nextSibling);
     });
 
     // layer 2: {{fw:…}} blocks inside a shared lesson (scripts/content_pipeline.py), one bar per block
