@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-23T20:06:15+00:00",
- "head": "a3367d65",
+ "generated_at": "2026-12-23T20:17:00+00:00",
+ "head": "f783a334",
  "totals": {
   "day": "2026-12-23",
   "date": "2026-12-23T23:59:59Z",
-  "commits": 68,
+  "commits": 69,
   "modules_added": 0,
   "modules_touched": 178,
   "content_lines_added": 4046,
@@ -15,7 +15,7 @@
   "modules_total": 191,
   "words_total": 866457,
   "diagrams_total": 385,
-  "commits_total": 459,
+  "commits_total": 460,
   "fc_errors_total": 2,
   "fc_imprecise_total": 0,
   "fc_nits_total": 0
@@ -294,7 +294,7 @@
   {
    "day": "2026-12-23",
    "date": "2026-12-23T23:59:59Z",
-   "commits": 68,
+   "commits": 69,
    "modules_added": 0,
    "modules_touched": 178,
    "content_lines_added": 4046,
@@ -6327,7 +6327,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "tools",
    "modules": [
     "ctl-signals",
     "ops-pilot-training"
@@ -9934,7 +9934,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "ardupilot",
    "modules": [
     "ap-sitl",
     "diag-troubleshooting"
@@ -10207,7 +10207,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "electronics",
+   "section": "companion",
    "modules": [
     "el-kicad",
     "eng-docs"
@@ -10252,7 +10252,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "betaflight",
    "modules": [
     "bf-setup-scratch",
     "el-power-design"
@@ -11471,7 +11471,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "design",
+   "section": "betaflight",
    "modules": [
     "bf-tuning-method",
     "ctl-allocation",
@@ -11521,7 +11521,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ros2",
+   "section": "betaflight",
    "modules": [
     "bf-cli-automation",
     "est-kalman",
@@ -11546,7 +11546,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "design",
+   "section": "companion",
    "modules": [
     "bf-gps-setup",
     "comp-mavlink",
@@ -11596,7 +11596,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "companion",
    "modules": [
     "mav-component",
     "px4-ros2"
@@ -11794,7 +11794,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "ardupilot",
    "modules": [
     "ap-missions",
     "px4-logs",
@@ -11844,7 +11844,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "inav",
+   "section": "companion",
    "modules": [
     "inav-missions",
     "mav-services",
@@ -11913,7 +11913,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "design",
    "modules": [
     "des-thrust-stand",
     "px4-companion-jetson",
@@ -13094,6 +13094,27 @@
    "date": "2026-12-23T22:04:51+02:00",
    "day": "2026-12-23",
    "subject": "Merge pull request #180 from irreligious86/claude/fw-apply-button",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 2,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "i18n"
+  },
+  {
+   "sha": "f783a334",
+   "date": "2026-12-23T22:14:14+02:00",
+   "day": "2026-12-23",
+   "subject": "Merge pull request #181 from irreligious86/claude/width-home",
    "modules_touched": 0,
    "content_lines_added": 0,
    "content_lines_removed": 0,
