@@ -29,7 +29,12 @@ The link budget says how far the link should reach in clean air. This module is 
 
 ## theory
 ### Five ways a link gets worse than the budget
-A link has a fixed budget (`rf-link-budget`): transmitter power, antenna gains, path loss and receiver sensitivity. Everything in this module takes decibels out of that budget in one of five ways:
+A link has a fixed budget (`rf-link-budget`):
+- transmitter power
+- antenna gains
+- path loss
+- receiver sensitivity
+Everything in this module takes decibels out of that budget in one of five ways:
 
 1. **Power does not leave the antenna:** mismatch (high SWR), a damaged cable or connector, a wrong antenna for the band. A stronger transmitter partly compensates this loss, and it also helps against way 5, because more signal stands above a raised noise floor.
 2. **Someone else is on your channel or next to it:** co-channel and adjacent-channel interference from other pilots, Wi-Fi, other services.
@@ -177,7 +182,12 @@ The aircraft: an analog VTX at 1240 MHz, ExpressLRS on FCC915 (903.5–926.9 MHz
 > - **Safety:** props off for all bench tests; never power a VTX or a transmitter module without an antenna or a dummy load, swap antennas only with power off; on the bench, the VTX at flight power only for short runs and with airflow; video power within your EIRP limit and on a channel that is free at the field; do not arm during the bench test, and disconnect the battery at once on smoke, a burning smell, a VTX too hot to keep a finger on, or video or LQ collapsing; after any soldering, a 5 V→GND short check, then first power through a smoke stopper or a current-limited supply with the antenna or a dummy load connected (`el-bench-power`); in the field, failsafe checked before take-off, people outside 15 m for a 5″ and 30 m for a 7″ or larger (X8 included) at arming, take-off and landing, and land at once on the first LQ or RSSI warning, any failsafe, a GNSS loss or video breakup
 
 ### Step 1. Inventory
-Make a table: every transmitter (name, band or channel from–to in MHz, bandwidth, power) and every receiver (name, band from–to). Include what is not obvious: a Wi-Fi companion computer, an ELRS backpack, a telemetry radio, a second video system. For ELRS, use the band of your regulatory domain, not one frequency: it hops over the whole band.
+Make a table: every transmitter (name, band or channel from–to in MHz, bandwidth, power) and every receiver (name, band from–to). Include what is not obvious:
+- a Wi-Fi companion computer
+- an ELRS backpack
+- a telemetry radio
+- a second video system
+For ELRS, use the band of your regulatory domain, not one frequency: it hops over the whole band.
 
 ### Step 2. Calculator
 Enter the transmitters into the harmonics and intermodulation calculator above (or start from a scenario and edit it), tick your receivers, set harmonics up to 3·f and IMD order 3. Record every product that lands on a receiver. Then set order 5 and note what is added. If your video receiver is a superheterodyne and you know its IF from the datasheet, enter it in the image section.
@@ -195,14 +205,23 @@ A drop that follows the transmitter and matches a calculator hit confirms the hi
 For each antenna, with the NanoVNA calibrated at the end of the cable (`rf-antennas`): record the frequency of the SWR minimum and the SWR on your channel. For the VTX antenna, enter the SWR in the SWR calculator above with your VTX power and record how many milliwatts return to the VTX.
 
 ### Step 5. The change and the second measurement
-For each confirmed problem, pick one change: another channel or domain, more distance between antennas, a filter, lower power. Make one change at a time and repeat step 3. Record "before / after". If the change means soldering (moving the GPS module, fitting an in-line filter), first check 5 V→GND for a short, then power up the first time through a smoke stopper or a current-limited supply (`el-bench-power`), with the antenna or a dummy load already connected.
+For each confirmed problem, pick one change:
+- another channel or domain
+- more distance between antennas
+- a filter
+- lower power
+Make one change at a time and repeat step 3. Record "before / after". If the change means soldering (moving the GPS module, fitting an in-line filter), first check 5 V→GND for a short, then power up the first time through a smoke stopper or a current-limited supply (`el-bench-power`), with the antenna or a dummy load already connected.
 
 ### Step 6. Field check
 A short flight within visual line of sight with the same settings: LQ and RSSI on the OSD, the GNSS satellite count, the video with no new dropouts at the far point of the usual route. Before take-off, check the failsafe (`link-elrs`, `bf-failsafe`). People stay outside 15 m for a 5″ and 30 m for a 7″ or larger (X8 included) at arming, take-off and landing. Land at once on the first LQ or RSSI warning, on any failsafe, on a GNSS loss (satellites below the arming threshold or a GPS Rescue warning) and on video breakup; if the VTX was hot after the bench runs, let it cool before you fly.
 
 Self-check: the lab is done when the frequency plan lists every onboard transmitter and receiver with its band, the calculator's hits are each confirmed or ruled out by the off/on table, each antenna has an SWR value on its channel, and the second measurement after the change shows LQ at 100 % on the bench, fewer than 2 satellites lost and the average C/N0 down by less than 3 dB with all transmitters at flight power. For the worked example (the "7″" scenario button: VTX 1240 MHz, ELRS FCC915), the calculator must show the 3rd-order product with centres 1553.1–1576.5 MHz (occupied ≈ 1532.9–1596.8 MHz) on GNSS L1, the VTX's own frequency 1230–1250 MHz in the lower GNSS band 1164–1300 MHz (on GLONASS L2), and the 2nd harmonic of the VTX with centre 2480 MHz (occupied 2460–2500 MHz) with no victim while the control link is on 900 MHz.
 
-**Reference answer for self-check.** With the worked example's inputs: the 2f₁ − f₂ product of the VTX and ELRS has centres 1553.1–1576.5 MHz, occupies ≈ 1532.9–1596.8 MHz and hits the GNSS L1 band; the VTX's own 1230–1250 MHz lands in the lower GNSS band 1164–1300 MHz, on GLONASS L2, a problem only for a multi-band receiver; the VTX's 2nd harmonic is 2480 MHz (40 MHz wide), inside ISM 2.4 GHz, which matters only if a 2.4 GHz receiver is on board; moving the VTX to 1280 MHz moves the product to 1633.1–1656.5 MHz. In the SWR calculator, SWR 2 at 600 mW returns 67 mW and costs 0.51 dB. Common wrong results: (1) the IMD product computed from one ELRS frequency and the VTX centre (for example 915 and 1240 MHz) gives a single point at 1565 MHz: it ignores both the hop range of ELRS and the product's own width (≈ 40.5 MHz), and misses that it reaches L1; (2) the harmonic at 2480 MHz counted 20 MHz wide instead of 40; (3) the bench test done indoors: the GNSS shows no satellites in both cases, and the test "passes" without proving anything; (4) SWR measured through a long thin cable without calibrating at its end: the antenna looks better than it is.
+**Reference answer for self-check.** With the worked example's inputs: the 2f₁ − f₂ product of the VTX and ELRS has centres 1553.1–1576.5 MHz, occupies ≈ 1532.9–1596.8 MHz and hits the GNSS L1 band; the VTX's own 1230–1250 MHz lands in the lower GNSS band 1164–1300 MHz, on GLONASS L2, a problem only for a multi-band receiver; the VTX's 2nd harmonic is 2480 MHz (40 MHz wide), inside ISM 2.4 GHz, which matters only if a 2.4 GHz receiver is on board; moving the VTX to 1280 MHz moves the product to 1633.1–1656.5 MHz. In the SWR calculator, SWR 2 at 600 mW returns 67 mW and costs 0.51 dB. Common wrong results:
+1. the IMD product computed from one ELRS frequency and the VTX centre (for example 915 and 1240 MHz) gives a single point at 1565 MHz: it ignores both the hop range of ELRS and the product's own width (≈ 40.5 MHz), and misses that it reaches L1
+2. the harmonic at 2480 MHz counted 20 MHz wide instead of 40
+3. the bench test done indoors: the GNSS shows no satellites in both cases, and the test "passes" without proving anything
+4. SWR measured through a long thin cable without calibrating at its end: the antenna looks better than it is.
 
 ## diagnostics
 - **Symptom:** LQ drops at a range where RSSI is still 15–20 dB above the sensitivity of the mode

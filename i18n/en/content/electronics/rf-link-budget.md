@@ -60,7 +60,10 @@ Each doubling of range adds 6 dB; going from 915 MHz to 2.4 GHz costs 8.4 dB at 
 - L_extra is polarization (3 dB linear↔circular), mismatch, obstacles, the Fresnel zone near the ground (low flight close to the surface costs another 6–20 dB).
 - S is the receiver sensitivity in dBm for the given mode (for ELRS, from the mode table: 2.4 GHz 50 Hz −115, 150 Hz −112, 250 Hz −108, 500 Hz −105; 900 MHz 25 Hz −123, 50 Hz −120, 100 Hz −117, 200 Hz −112).
 
-Margin M: 10–15 dB is the minimum for a reliable link with fading (multipath, aircraft turns); 20 dB is comfortable; 0 is the limit, and the link will break up (a course guideline).
+Margin M:
+- 10–15 dB is the minimum for a reliable link with fading (multipath, aircraft turns)
+- 20 dB is comfortable
+- 0 is the limit, and the link will break up (a course guideline)
 
 ### Where sensitivity comes from
 A receiver decodes a packet as long as the signal is above the noise by the amount the demodulator needs. The thermal noise at the input is kTB: −174 dBm per 1 Hz of bandwidth at 290 K. Hence **S = −174 + 10·lg(B, Hz) + NF + SNR_min**, where NF is the receiver's noise figure and SNR_min is the signal-to-noise ratio at which the demodulator still receives packets. For LoRa SNR_min is negative: the signal is received below the noise, because each symbol is spread over 2^SF chips. Per the SX1276 datasheet (Rev. 7, Table 13) SNR_min = −5 dB at SF6 and drops by 2.5 dB with each SF step, down to −20 dB at SF12.
@@ -80,7 +83,12 @@ P_tx = 29 dBm, onboard cloverleaf 2, ground patch 8, cables −1.5, S of a typic
 Per the ELRS documentation, the RSSI warning is set 5–10 dB above the mode's sensitivity (`link-elrs`); the critical failsafe threshold is at the sensitivity. The course guideline is a single number, S + 10 dB (table below, `link-elrs`, `link-edgetx`). For 2.4 GHz 250 Hz: the warning at −98 dBm, turn back no lower than −103 dBm (S + 5, the low end of the documented range), as in `link-elrs`. In EdgeTX, a voice warning on RSSI dBm and on LQ (<70% is a reason to worry, 50 % is critical, `link-edgetx`; the threshold is the same for any packet rate, because LQ is the share of packets that arrived, not their number; the margin is read from RSSI: LQ falls "off a cliff", `link-elrs`).
 
 ### How ELRS spends the margin itself: Dynamic Power and LQ
-Dynamic Power in ELRS 4.1 (`src/src/dynpower.cpp`) works through two branches, and the mode table decides which one applies. The FLRC and DVDA modes (F1000, F500, D500, D250, S = −104) have no SNR thresholds and use the RSSI branch (`dynpower.cpp:166–189`): the power goes up one step when the average of five RSSI samples is below S + 15 dB, and down when it is above S + 21 dB with an average LQ ≥ 95 %; for these modes that is −89 and −83 dBm. All LoRa modes, both 2.4 GHz (including the 250 Hz of the example) and 900 MHz, use the SNR branch (`:190–249`): the power goes down when the SNR is above the threshold from the statistics and the average LQ is ≥ 95 %, and goes up on an SNR deficit, but only while RSSI ≤ S + 21 or the average LQ ≤ 95 % (`:239`). For 250 Hz that is the only RSSI threshold: −87 dBm. Besides these branches, four more paths raise the power: an instantaneous LQ ≤ 85 % when the branches changed nothing, plus one step (`:20`, `:252`); LQ 20 points below its moving average over 8 packets, or LQ ≤ 50 %, straight to the maximum configured power (`:17–19`, `:154–157`); missed telemetry while armed, plus one step for each missed statistics packet (`:121–136`); a link loss while armed or the Boost switch, maximum (`:106–113`). Steps are added one per evaluation, so the code does not guarantee that the power is already at maximum by the time of the S + 10 = −98 dBm warning. For the budget, assume there is no power headroom left in the transmitter at that point: the budget is calculated at the maximum configured power, not the average.
+Dynamic Power in ELRS 4.1 (`src/src/dynpower.cpp`) works through two branches, and the mode table decides which one applies. The FLRC and DVDA modes (F1000, F500, D500, D250, S = −104) have no SNR thresholds and use the RSSI branch (`dynpower.cpp:166–189`): the power goes up one step when the average of five RSSI samples is below S + 15 dB, and down when it is above S + 21 dB with an average LQ ≥ 95 %; for these modes that is −89 and −83 dBm. All LoRa modes, both 2.4 GHz (including the 250 Hz of the example) and 900 MHz, use the SNR branch (`:190–249`): the power goes down when the SNR is above the threshold from the statistics and the average LQ is ≥ 95 %, and goes up on an SNR deficit, but only while RSSI ≤ S + 21 or the average LQ ≤ 95 % (`:239`). For 250 Hz that is the only RSSI threshold: −87 dBm. Besides these branches, four more paths raise the power:
+- an instantaneous LQ ≤ 85 % when the branches changed nothing, plus one step (`:20`, `:252`)
+- LQ 20 points below its moving average over 8 packets, or LQ ≤ 50 %, straight to the maximum configured power (`:17–19`, `:154–157`)
+- missed telemetry while armed, plus one step for each missed statistics packet (`:121–136`)
+- a link loss while armed or the Boost switch, maximum (`:106–113`)
+Steps are added one per evaluation, so the code does not guarantee that the power is already at maximum by the time of the S + 10 = −98 dBm warning. For the budget, assume there is no power headroom left in the transmitter at that point: the budget is calculated at the maximum configured power, not the average.
 
 **LQ or RSSI?** RSSI is the early indicator: it shows the margin in dB while LQ is still 100 %. LQ is the share of packets that arrived: it stays near 100 % almost until the threshold and then falls sharply, and it also falls from interference with a good RSSI. An RSSI alarm warns about range, an LQ alarm that the link is already breaking up, for whatever reason. You need both. On the transmitter these are the sensors `1RSS`/`2RSS` (dBm for the two antennas), `RQly` and `RSNR` (`tx-lua-widgets`). If the receiver outputs RSSI on a channel (CRSF output not in 16-channel mode: LQ on CH15, RSSI on CH16; in the code these are the fields `ch14` and `ch15`, counting from zero), the 0…100 % scale runs from the mode's sensitivity to −50 dBm (`src/src/rx-serial/SerialCRSF.cpp:63`). So 0 % on that channel means "signal at the threshold", not "no signal".
 
@@ -149,7 +157,12 @@ Multipath (ground reflections adding out of phase), obstacles in the Fresnel zon
 > - **Safety:** nobody closer than 15 m (30 m for 7″ and larger) to the path; failsafe tested on the ground before flight; turn back at the first RSSI or LQ warning; RSSI at 500 m worse than calculated by 15 dB — land
 
 ### Step 1. RC budget table
-For your link: power, mode and its sensitivity, antennas, cables. Calculate the margin at 1, 3, 5, 10 km. Find the range at which the margin = 12 dB: that is your working limit (a course guideline: 12 lies inside the 10–15 dB minimum range, closer to its lower end, because it is the boundary up to which you fly, not a target for the whole flight; the same 12 as in `link-elrs`).
+For your link:
+- power
+- mode and its sensitivity
+- antennas
+- cables
+Calculate the margin at 1, 3, 5, 10 km. Find the range at which the margin = 12 dB: that is your working limit (a course guideline: 12 lies inside the 10–15 dB minimum range, closer to its lower end, because it is the boundary up to which you fly, not a target for the whole flight; the same 12 as in `link-elrs`).
 
 ### Step 2. Video budget table
 The same for the video system with the real sensitivity of the receiver/goggles. Compare the limits: which fails first.
@@ -296,7 +309,11 @@ The module's example: ELRS 2.4 GHz, 250 mW (24 dBm), 2 and 0 dBi antennas, 4 dB 
 
 Self-check: the lab is done when your table with the inputs of the worked example gives its numbers (1 km: FSPL ≈ 100.2 dB, received power ≈ −78 dBm, margin ≈ 34 dB, a 12 dB margin at ≈ 12–13 km), the budget is calculated for RC and video with the 12 dB margin distance, the field test produced a "calculation versus measurement" table with a correction (usually 5–10 dB; if more, look for the cause in onboard interference, antenna orientation or low flight in the Fresnel zone), and the RSSI warning threshold = sensitivity + 10 dB is set on the transmitter and recorded in the logbook. For the step 3 script (the path without hardware): with the example inputs your output matches the reference to 0.1 dB: a 29.8 dB margin at 1 km and 9.8 dB at 10 km, a 12 dB margin at 7.8 km, a 0.49 km breakpoint and +10.3 dB at 5 km for a height of 10 m, a 51.0 km radio horizon for 2 and 120 m, and in block 7 the −89 / −83 dBm thresholds for FLRC (S −104) and the single −87 dBm threshold for LoRa 250 Hz.
 
-**Reference answer for self-check.** The correct result is the numbers of the step 3 output and of the worked example. Typical mistakes: (1) the margin at 10 km came out as ≈ 13 dB instead of 9.8, meaning the 3 dB of polarization was forgotten (if the 1 dB of cable is forgotten too, ≈ 14 dB); (2) FSPL at 1 km ≈ 40 dB, meaning the frequency was entered in GHz instead of MHz (the formula with 32.44 requires MHz and km); (3) the range at a 12 dB margin ≈ 60 km instead of 7.8, meaning the 17.8 dB margin difference was divided by 10 instead of 20 (range grows as 10^(ΔM/20)). If the field RSSI at a height of 10 m is 10 dB worse than the free-space calculation by 5 km, that is not a defect but item 6 of the script: compare the field with the two-ray model for your altitude.
+**Reference answer for self-check.** The correct result is the numbers of the step 3 output and of the worked example. Typical mistakes:
+1. the margin at 10 km came out as ≈ 13 dB instead of 9.8, meaning the 3 dB of polarization was forgotten (if the 1 dB of cable is forgotten too, ≈ 14 dB)
+2. FSPL at 1 km ≈ 40 dB, meaning the frequency was entered in GHz instead of MHz (the formula with 32.44 requires MHz and km)
+3. the range at a 12 dB margin ≈ 60 km instead of 7.8, meaning the 17.8 dB margin difference was divided by 10 instead of 20 (range grows as 10^(ΔM/20)).
+If the field RSSI at a height of 10 m is 10 dB worse than the free-space calculation by 5 km, that is not a defect but item 6 of the script: compare the field with the two-ray model for your altitude.
 
 ## diagnostics
 - **Symptom:** RSSI falls faster than calculated from the very start

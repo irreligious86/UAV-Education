@@ -64,7 +64,23 @@ The total energy of a plane = potential (altitude) + kinetic (speed). Throttle c
 
 `TECS_CLMB_MAX` (5 m/s by default) is not a wish but a model of the plane. TECS assumes that full throttle gives a specific energy rate of CLMB_MAX·g = 49 W/kg, and that `THR_MIN` throttle at `TECS_SINK_MIN` = 2 m/s gives a loss of 19.6 W/kg (`AP_TECS.cpp:1250–1251`). Between those points throttle is interpolated linearly (`:756`). If CLMB_MAX is too high, TECS demands a climb the motor cannot deliver: throttle hits the maximum and airspeed pays the difference. A demand to "climb at 5 m/s and accelerate at 1 m/s² at 12 m/s" needs 5·9.81 + 12·1 = 61 W/kg, more than the model, so something gives.
 
-`TECS_SPDWEIGHT` (0…2, default 1) decides what gives. With 0, pitch holds altitude only and throttle holds airspeed; when throttle saturates, airspeed goes. With 2, pitch holds airspeed only and throttle holds altitude (recommended for gliders); when throttle saturates, altitude goes. 1 is a mix. The firmware overrides the weighting by itself (`AP_TECS.cpp:994–1013`): without airspeed and in the VTOL stage of a QuadPlane it is 0; in an underspeed condition, on takeoff, in an aborted landing, and when gliding at zero throttle it is 2; on landing the weighting is scaled smoothly toward zero unless `TECS_LAND_SPDWGT` is set. The other controls: `TECS_SINK_MAX` (5 m/s), `TECS_TIME_CONST` (5 s), `TECS_PTCH_DAMP` (0.3), `TECS_THR_DAMP` (0.5), `TECS_PITCH_MAX` (15°, limits the climb in automatic modes). Airspeeds: `AIRSPEED_MIN` (≥ 1.2 V_s), `AIRSPEED_CRUISE`, `AIRSPEED_MAX`, `TRIM_THROTTLE` (cruise throttle), `THR_MIN/MAX`. `AIRSPEED_STALL` is the stall speed for STALL_PREVENTION and the minimum airspeed on the final stage of landing (the parameter description in `Parameters.cpp:306–312`).
+`TECS_SPDWEIGHT` (0…2, default 1) decides what gives. With 0, pitch holds altitude only and throttle holds airspeed; when throttle saturates, airspeed goes. With 2, pitch holds airspeed only and throttle holds altitude (recommended for gliders); when throttle saturates, altitude goes. 1 is a mix. The firmware overrides the weighting by itself (`AP_TECS.cpp:994–1013`):
+- without airspeed and in the VTOL stage of a QuadPlane it is 0
+- in an underspeed condition, on takeoff, in an aborted landing, and when gliding at zero throttle it is 2
+- on landing the weighting is scaled smoothly toward zero unless `TECS_LAND_SPDWGT` is set
+The other controls:
+- `TECS_SINK_MAX` (5 m/s)
+- `TECS_TIME_CONST` (5 s)
+- `TECS_PTCH_DAMP` (0.3)
+- `TECS_THR_DAMP` (0.5)
+- `TECS_PITCH_MAX` (15°, limits the climb in automatic modes)
+Airspeeds:
+- `AIRSPEED_MIN` (≥ 1.2 V_s)
+- `AIRSPEED_CRUISE`
+- `AIRSPEED_MAX`
+- `TRIM_THROTTLE` (cruise throttle)
+- `THR_MIN/MAX`
+`AIRSPEED_STALL` is the stall speed for STALL_PREVENTION and the minimum airspeed on the final stage of landing (the parameter description in `Parameters.cpp:306–312`).
 
 INAV 9.1 is built differently, with no energy model. Pitch holds altitude within `nav_fw_climb_angle` (20°) and `nav_fw_dive_angle` (15°). Throttle is derived from pitch: throttle = `nav_fw_cruise_thr` − `nav_fw_pitch2thr`·pitch (1400 µs and 10 by default; pitch is negative in a climb, so throttle rises), within `nav_fw_min_thr`…`nav_fw_max_thr` (1200…1700). This loop does not hold airspeed; the code adds throttle if the GPS speed is below 7 m/s. `nav_fw_cruise_speed` (cm/s) is used only to estimate remaining flight time and distance, not as a speed target (the descriptions are in `src/main/fc/settings.yaml`). `fw_min_throttle_down_pitch` lowers the nose at zero throttle in ANGLE.
 
@@ -248,7 +264,13 @@ The script output (Python 3, run while the module was being prepared):
 How to read it. Line 1 is the step 1 table for the example: 50 g/dm², V_s 8.53 m/s, cruise 11.9, and a lower bound for `AIRSPEED_MIN` of 10.2. Block 2 shows that only TAS grows with altitude: in EAS, that is, in the units of `AIRSPEED_*`, the stall stays at 8.53 m/s. Block 3 is the main one for setup: with `AIRSPEED_STALL` = 0 the wing gets 34.3° of roll at 11 m/s instead of 45°. Block 4 is the same for airspeed: in a 45° turn TECS will not let it fly slower than 11.89 m/s. Block 5 converts energy into meters and shows when a demand exceeds the `TECS_CLMB_MAX` model.
 
 ### Step 4. Parameters
-ArduPlane: `AIRSPEED_MIN/CRUISE/MAX`, `AIRSPEED_STALL` (after step 5, the measured stall speed), starting `TECS_*`, `TRIM_THROTTLE`, `ARSPD_*` if you have a pitot tube (and `ARSPD_USE` = 1). INAV: `nav_fw_*`. Justify every number with the calculation from steps 1 and 3.
+ArduPlane:
+- `AIRSPEED_MIN/CRUISE/MAX`
+- `AIRSPEED_STALL` (after step 5, the measured stall speed)
+- starting `TECS_*`
+- `TRIM_THROTTLE`
+- `ARSPD_*` if you have a pitot tube (and `ARSPD_USE` = 1)
+INAV: `nav_fw_*`. Justify every number with the calculation from steps 1 and 3.
 
 ### Step 5. Checking against a flight
 A first flight in FBWA at altitude: slowly reduce the airspeed until the stall begins (wing rocking, a nose drop) and record the speed from the airspeed sensor or GPS; compare it with the calculated V_s (the difference is usually 10–20% because of C_Lmax and measurement errors). Do a dive test for the CG. Log: `TECS`, `ARSP`, `CTUN.NavPitch`.
@@ -268,7 +290,10 @@ A wing with an area of 0.4 m² and a takeoff mass of 2 kg: the wing loading is 5
 
 Self-check: the lab is done when your formulas give the same ≈ 8.5, 12, and 10.1 m/s on the data of the worked calculation (0.4 m², 2 kg, C_Lmax 1.1) and only then have you calculated your own table, the CG point with a 10% MAC margin is marked on the wing and the plane held on your fingers at that point hangs slightly nose-down, the stall onset speed measured in flight is recorded next to the calculated one and differs from it by no more than 10–20%, `AIRSPEED_MIN` is no lower than ~1.2·V_s, and every airspeed and TECS parameter has a line of justification from the calculation or a measurement. For the step 3 script (the path without hardware): on the example's inputs your output matches the reference to the last digit: V_s 8.53 m/s, stall TAS 9.18 m/s at 1500 m, a roll limit of 34.3° at 11 m/s with `AIRSPEED_STALL` = 0 and 43.7° at 10 m/s with 8.5, a TECS minimum of 11.89 m/s in a 45° turn, and the 12 → 10 m/s exchange = 2.24 m.
 
-**Reference for the self-check.** A correct result: every number in the table can be reproduced with a formula, the calculation and the flight differ by 10–20%, and `AIRSPEED_MIN` is refined from the measured speed. Typical wrong results: (1) a difference noticeably above 20% means an error in the assumed C_Lmax or in the airspeed measurement, in which case trust the measurement and not the calculation; (2) `AIRSPEED_MIN` equals the straight-flight V_s: in a 45° turn the stall comes at ≈ 1.19·V_s already, so there is no margin; (3) in block 3 of the script you get 45° at any airspeed: your function does not use `AIRSPEED_MIN` when `AIRSPEED_STALL` = 0 (which is what the firmware does, `Attitude.cpp:719–721`), or the load factor is calculated as cos φ instead of 1/cos φ.
+**Reference for the self-check.** A correct result: every number in the table can be reproduced with a formula, the calculation and the flight differ by 10–20%, and `AIRSPEED_MIN` is refined from the measured speed. Typical wrong results:
+1. a difference noticeably above 20% means an error in the assumed C_Lmax or in the airspeed measurement, in which case trust the measurement and not the calculation
+2. `AIRSPEED_MIN` equals the straight-flight V_s: in a 45° turn the stall comes at ≈ 1.19·V_s already, so there is no margin
+3. in block 3 of the script you get 45° at any airspeed: your function does not use `AIRSPEED_MIN` when `AIRSPEED_STALL` = 0 (which is what the firmware does, `Attitude.cpp:719–721`), or the load factor is calculated as cos φ instead of 1/cos φ.
 
 ## diagnostics
 - **Symptom:** the plane drops its nose and sinks in a turn

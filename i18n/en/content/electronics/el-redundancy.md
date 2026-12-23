@@ -30,7 +30,14 @@ A quadcopter with a failed motor is a falling object; a hexa and an X8 can keep 
 - **Flat octo**: like a hexa, but with more margin; it survives two failures in lucky positions.
 - **VTOL**: a lift motor failure in vertical mode is like a quad; in forward flight the lift motors are not needed, so a different failure logic applies.
 
-What fails more often than a motor: an ESC (overheating, breakdown), the power connector, the flight controller's BEC, the receiver, the GPS, one of two IMUs. Redundancy starts with a failure table, not with extra motors.
+What fails more often than a motor:
+- an ESC (overheating, breakdown)
+- the power connector
+- the flight controller's BEC
+- the receiver
+- the GPS
+- one of two IMUs
+Redundancy starts with a failure table, not with extra motors.
 
 ### Powering a heavy aircraft
 Example: an X8 on 6S with 8 motors of the 4008/4006 380KV class (the MN4006 table, 15×5): hover ~3.6–3.9 A per motor, maximum ~15–16 A: hover ~30 A, peak ~130 A.
@@ -87,7 +94,11 @@ The aircraft tied down, no props: disconnect one ESC signal and make sure the fi
 
 Self-check: the lab is done when every row of the failure table has the "remedy" column filled in, the drops in the power layout are calculated, and the SITL motor failure is recorded in numbers (altitude loss, yaw rotation rate, the `RCOU` outputs) for a hexa or X8 and for a quad.
 
-**Reference answer for self-check.** The table: a quad does not survive the failure of any motor (redundancy is geometrically impossible); a hexa holds altitude and roll/pitch but slowly rotates in yaw, and needs T/W ≥ 2 on the remaining motors; an X8 compensates both thrust and torque with the coaxial partner and the opposite pair. The layout: check the drop calculation against the X8 arm example: 30 cm of 12 AWG at 32 A ≈ 3.1 mΩ, 0.10 V and 3.2 W; a fuse on each battery rated ≥ 1.33 × the branch's maximum continuous current (rounded up to the next standard rating), no fuses on the motors. SITL: in `RCOU` one channel at maximum, its neighbor at minimum; on a hexa and an X8 the altitude is held (a loss of < 5 m, the same threshold as in the automatic check below), and with `-f quad` the aircraft falls. Common wrong results: the failure "does not show", because `SIM_ENGINE_FAIL` was given the motor number instead of the mask (motor 3 is 4); the hexa loses altitude, which means not enough thrust margin, a conclusion about T/W, not a setup error.
+**Reference answer for self-check.** The table:
+- a quad does not survive the failure of any motor (redundancy is geometrically impossible)
+- a hexa holds altitude and roll/pitch but slowly rotates in yaw, and needs T/W ≥ 2 on the remaining motors
+- an X8 compensates both thrust and torque with the coaxial partner and the opposite pair
+The layout: check the drop calculation against the X8 arm example: 30 cm of 12 AWG at 32 A ≈ 3.1 mΩ, 0.10 V and 3.2 W; a fuse on each battery rated ≥ 1.33 × the branch's maximum continuous current (rounded up to the next standard rating), no fuses on the motors. SITL: in `RCOU` one channel at maximum, its neighbor at minimum; on a hexa and an X8 the altitude is held (a loss of < 5 m, the same threshold as in the automatic check below), and with `-f quad` the aircraft falls. Common wrong results: the failure "does not show", because `SIM_ENGINE_FAIL` was given the motor number instead of the mask (motor 3 is 4); the hexa loses altitude, which means not enough thrust margin, a conclusion about T/W, not a setup error.
 
 **Automatic log check (SITL):** `check_lab_log.py <log.bin> --lab motorfail`: the failure is visible (a saturated output), altitude is held (a loss of < 5 m), roll tracking p99 < 15°.
 
