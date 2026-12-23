@@ -15,7 +15,7 @@ related:
   - ap-lua
 next: []
 source: i18n/en/content/inav/inav-ipf.md
-source_hash: 4da9cefcf603
+source_hash: 1e22d3286e48
 ---
 
 ## summary
@@ -34,7 +34,25 @@ INAV Programming Framework (IPF) — спосіб додати апарату л
 logic <rule> <enabled> <activatorId> <operation> <opA type> <opA value> <opB type> <opB value> <flags>
 ```
 
-Типи операндів: 0 — значення, 1 — RC-канал, 2 — параметр польоту, 3 — режим, 4 — логічна умова, 5 — GVAR, 6 — Programming PID, 7 — точки місії. Операції: порівняння (дорівнює, більше, менше), логічні (AND, OR, NOT), арифметика, Set/Increase/Decrease GVAR, Override Throttle Scale, Override RC Channel, Set VTX power та інші. У 9.0 в кінець списків додано операції 55 (Set Gimbal Sensitivity) і 56 (Override Minimum Ground Speed) та операнди польоту 46–49 (мінімальна шляхова швидкість, швидкість і напрямок вітру, відносний кут вітру); старі номери не зсунулися. У Configurator 9 є ще вкладка JavaScript Programming (позначена як бета): код на JavaScript транспілюється в ті самі логічні умови, тож обмеження лишаються ті самі.
+Типи операндів:
+- 0 — значення
+- 1 — RC-канал
+- 2 — параметр польоту
+- 3 — режим
+- 4 — логічна умова
+- 5 — GVAR
+- 6 — Programming PID
+- 7 — точки місії
+Операції:
+- порівняння (дорівнює, більше, менше)
+- логічні (AND, OR, NOT)
+- арифметика
+- Set/Increase/Decrease GVAR
+- Override Throttle Scale
+- Override RC Channel
+- Set VTX power
+- інші
+У 9.0 в кінець списків додано операції 55 (Set Gimbal Sensitivity) і 56 (Override Minimum Ground Speed) та операнди польоту 46–49 (мінімальна шляхова швидкість, швидкість і напрямок вітру, відносний кут вітру); старі номери не зсунулися. У Configurator 9 є ще вкладка JavaScript Programming (позначена як бета): код на JavaScript транспілюється в ті самі логічні умови, тож обмеження лишаються ті самі.
 
 ### Номери 9.1.0: як скласти рядок `logic` без конфігуратора
 Номери взято з `programming/logic_condition.h` 9.1.0. З 8.0.1 вони не змінювалися: операції 0–54 і операнди польоту 0–45 стоять на тих самих місцях, 9.x лише дописав нові в кінець. Порядок роботи такий:
@@ -73,7 +91,25 @@ logic <rule> <enabled> <activatorId> <operation> <opA type> <opA value> <opB typ
 | 12 | висота | см | 45 | RSSI uplink | дБм |
 | 13 | вертикальна швидкість | см/с | 47 / 48 (9.x) | вітер: швидкість / напрямок | см/с / град, −1 = немає оцінки |
 
-Таблиця 3 — режими (тип 3), значення 1, поки режим активний: 0 FAILSAFE, 1 MANUAL, 2 RTH, 3 POSHOLD (у крила — LOITER), 4 CRUISE, 5 ALTHOLD, 6 ANGLE, 7 HORIZON, 8 AIRMODE, 9 USER1, 10 USER2, 11 COURSE HOLD, 12 USER3, 13 USER4, 14 ACRO, 15 місія WP, 16 ANGLE HOLD. Це власні номери фреймворку, вони **не збігаються** з номерами режимів в `aux` (там RTH — 10).
+Таблиця 3 — режими (тип 3), значення 1, поки режим активний:
+- 0 FAILSAFE
+- 1 MANUAL
+- 2 RTH
+- 3 POSHOLD (у крила — LOITER)
+- 4 CRUISE
+- 5 ALTHOLD
+- 6 ANGLE
+- 7 HORIZON
+- 8 AIRMODE
+- 9 USER1
+- 10 USER2
+- 11 COURSE HOLD
+- 12 USER3
+- 13 USER4
+- 14 ACRO
+- 15 місія WP
+- 16 ANGLE HOLD
+Це власні номери фреймворку, вони **не збігаються** з номерами режимів в `aux` (там RTH — 10).
 
 Таблиця 4 — місія (тип 7): 0 триває місія (0/1), 1 номер поточної точки (з 1), 2 / 3 дія поточної / наступної точки, 4 відстань до наступної точки (м), 5 відстань від попередньої точки (м), 6–9 user action 1–4 на цій ділянці (0/1), 10–13 user action 1–4 на наступній ділянці. Як user action перетворюється на PINIO — в `inav-missions` і `inav-led-pinio-beeper`.
 

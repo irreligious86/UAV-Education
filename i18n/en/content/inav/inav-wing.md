@@ -108,7 +108,11 @@ MANUAL is on a separate switch. ARM is on a separate one. On a three-position sw
 3. After the climb, switch to ANGLE and assess the trim: if the wing drifts, adjust the servo trims, not the stick.
 4. Only after a stable circuit at 50 m or more in ANGLE: a short CRUISE, then RTH from 150–200 m, finger on MANUAL.
 
-**An exercise without hardware: throttle in the climb and the autolaunch numbers.** Calculate with the throttle formula from the section “The default numbers and how to set them”: (1) the throttle in a climb with `nav_fw_climb_angle` 20° and in a dive with `nav_fw_dive_angle` 15° at the defaults; (2) the same with `nav_fw_pitch2thr = 20`; (3) the throttle in a 20° climb if `nav_fw_cruise_thr` is lowered to 1300, the rest at the defaults. Convert: the radius `nav_fw_loiter_radius` to meters and the length of one circle; `nav_fw_launch_velocity` to m/s; `nav_fw_launch_motor_delay` and `nav_fw_launch_timeout` to seconds. And answer from the Autotune section: which settings it changes in ANGLE, which in ACRO, what happens in MANUAL and what you must do after landing.
+**An exercise without hardware: throttle in the climb and the autolaunch numbers.** Calculate with the throttle formula from the section “The default numbers and how to set them”:
+1. the throttle in a climb with `nav_fw_climb_angle` 20° and in a dive with `nav_fw_dive_angle` 15° at the defaults
+2. the same with `nav_fw_pitch2thr = 20`
+3. the throttle in a 20° climb if `nav_fw_cruise_thr` is lowered to 1300, the rest at the defaults.
+Convert: the radius `nav_fw_loiter_radius` to meters and the length of one circle; `nav_fw_launch_velocity` to m/s; `nav_fw_launch_motor_delay` and `nav_fw_launch_timeout` to seconds. And answer from the Autotune section: which settings it changes in ANGLE, which in ACRO, what happens in MANUAL and what you must do after landing.
 
 ### Step 4. Autotune
 On the next flight: at 50 m or more, with nobody within 30 m, activate AUTO TUNE in ANGLE or ACRO (if a surface oscillates or the wing loses height, switch AUTO TUNE off and fly in MANUAL or ANGLE), 3–5 minutes of sharp inputs in roll, pitch and yaw (yaw is often forgotten). Disarm on the ground, then give the save stick command. Check `fw_ff_roll`, `fw_ff_pitch` before and after.

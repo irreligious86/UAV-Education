@@ -77,7 +77,12 @@ If even one rule is violated, `validateAndFixConfig()` resets the **whole** port
 
 On a port shared with MSP, telemetry runs only while armed (while disarmed the port belongs to MSP). `telemetry_switch = ON` changes the condition: the `TELEMETRY` mode appears, and the port is switched with a switch rather than by arming. On a dedicated port telemetry always runs.
 
-There are four baud rate fields, one per role of the port: MSP, GPS, telemetry, peripherals (DisplayPort, ESC, gimbal). The values allowed in the CLI are from the table `baudRates[]`: 1200…2470000; 0 in the telemetry field means `AUTO`. The Ports tab in Configurator 9 offers fewer: MSP 2400…230400, telemetry `AUTO` and 1200…460800.
+There are four baud rate fields, one per role of the port:
+- MSP
+- GPS
+- telemetry
+- peripherals (DisplayPort, ESC, gimbal)
+The values allowed in the CLI are from the table `baudRates[]`: 1200…2470000; 0 in the telemetry field means `AUTO`. The Ports tab in Configurator 9 offers fewer: MSP 2400…230400, telemetry `AUTO` and 1200…460800.
 
 ### General telemetry settings
 | Setting | Default | Allowed | Meaning |
@@ -137,7 +142,12 @@ The receiver polls the flight controller, which answers with one value per poll,
 In 9.x sensor 470 grew from five digits to seven: the digits B (autoland, turtle, geozone, loiter) and A (WRTH, Angle Hold) were added.
 
 ### LTM
-LightTelemetry is a one-way stream for narrow channels. A frame: `$T`, a type letter, the data, a checksum. The schedule is 10 slots of 100 ms.
+LightTelemetry is a one-way stream for narrow channels. A frame:
+- `$T`
+- a type letter
+- the data
+- a checksum
+The schedule is 10 slots of 100 ms.
 
 | Frame | Length | Contents | NORMAL | MEDIUM | SLOW |
 |---|---|---|---|---|---|
@@ -307,12 +317,24 @@ For 150 Hz you also have to drop extra2 and extra3: 55 + 136 + 40 + 45 = 276 byt
 3. The mask is 127, and the `MSP RC OVERRIDE` mode is assigned to AUX3 (CH7). Which channels are actually overridden?
 4. `failsafe_delay = 5`. The companion script hung, the radio is connected: after how long do the channels return to the pilot? The radio lost the link, the script keeps sending frames: what happens?
 
-Answer. (1) Bits 0, 1, 2 and 8: 1 + 2 + 4 + 256 = 263. (2) 4111 = 4096 + 15: bits 0…3 and 12, that is, roll, pitch, yaw, throttle and CH13. (3) Bit 6 is excluded, the effective mask is 63: CH1…CH6. (4) For 200 + 200 + 5 · 100 = 900 ms the channels hold the last value of the script, then return to the pilot. On a loss of the radio, failsafe comes after 200 + 500 = 700 ms regardless of the script.
+Answer.
+1. Bits 0, 1, 2 and 8: 1 + 2 + 4 + 256 = 263.
+2. 4111 = 4096 + 15: bits 0…3 and 12, that is, roll, pitch, yaw, throttle and CH13.
+3. Bit 6 is excluded, the effective mask is 63: CH1…CH6.
+4. For 200 + 200 + 5 · 100 = 900 ms the channels hold the last value of the script, then return to the pilot. On a loss of the radio, failsafe comes after 200 + 500 = 700 ms regardless of the script.
 
 ### Step 4. Four aircraft and three errors
-Choose the protocol and write down the settings: (a) a fixed wing with ELRS and an EdgeTX radio; (b) FrSky X-series: SBUS on UART1, S.Port on UART3, an F7 board; (c) an antenna tracker through a 9600 baud modem on UART4; (d) a companion on UART5, 115200.
+Choose the protocol and write down the settings:
+- (a) a fixed wing with ELRS and an EdgeTX radio
+- (b) FrSky X-series: SBUS on UART1, S.Port on UART3, an F7 board
+- (c) an antenna tracker through a 9600 baud modem on UART4
+- (d) a companion on UART5, 115200.
 
-Answer. (a) CRSF: `serial 0 64 …`, `serialrx_provider = CRSF`, `feature TELEMETRY`; there is no separate port function; the telemetry ratio is in the ELRS Lua. (b) SmartPort: `serial 2 32 …`, a wire on TX, `telemetry_inverted = OFF`, `telemetry_halfduplex = ON`; for Lua dashboards `frsky_pitch_roll = ON`. (c) LTM: `serial 3 16 115200 115200 9600 115200`, `ltm_update_rate = NORMAL`: 303 bytes/s with 960 available. (d) MAVLink: `serial 4 256 115200 115200 115200 115200`, `mavlink_version = 2`, the rates per the budget.
+Answer.
+- (a) CRSF: `serial 0 64 …`, `serialrx_provider = CRSF`, `feature TELEMETRY`; there is no separate port function; the telemetry ratio is in the ELRS Lua.
+- (b) SmartPort: `serial 2 32 …`, a wire on TX, `telemetry_inverted = OFF`, `telemetry_halfduplex = ON`; for Lua dashboards `frsky_pitch_roll = ON`.
+- (c) LTM: `serial 3 16 115200 115200 9600 115200`, `ltm_update_rate = NORMAL`: 303 bytes/s with 960 available.
+- (d) MAVLink: `serial 4 256 115200 115200 115200 115200`, `mavlink_version = 2`, the rates per the budget.
 
 Now find three errors in the config of an aircraft that has (b), (c) and (d) all at once:
 
@@ -331,7 +353,11 @@ set mavlink_version = 2
 
 **What this block is.** A config fragment as `diff all` would show it, for reading, not for pasting: you find the three errors on paper. On a real aircraft you would see the same lines in a `diff all` taken in the CLI tab. Read it from the top: the `feature` line, then each `serial` line decoded as in step 1, then the `set` lines, and check each one against the settings you wrote for (b), (c) and (d).
 
-Answer. (1) `feature -TELEMETRY`: the telemetry task is not started, and all three protocols are silent. (2) `telemetry_halfduplex = OFF` with a single wire on TX: the port is opened as separate lines, the flight controller does not hear the receiver polls, and SmartPort is silent. (3) The MAVLink port has a telemetry baud rate of 0, which is `AUTO`, 57600, while the companion expects 115200. The LTM line is fine.
+Answer.
+1. `feature -TELEMETRY`: the telemetry task is not started, and all three protocols are silent.
+2. `telemetry_halfduplex = OFF` with a single wire on TX: the port is opened as separate lines, the flight controller does not hear the receiver polls, and SmartPort is silent.
+3. The MAVLink port has a telemetry baud rate of 0, which is `AUTO`, 57600, while the companion expects 115200.
+The LTM line is fine.
 
 ### Moving to real hardware
 The propellers stay off for all items.
@@ -347,7 +373,11 @@ Self-check: the lab is done when:
 - step 4: the four sets of settings match in the port function and the key settings, and the three errors from the answer are named (calculation);
 - hardware: the port table after a reboot is the one you entered; the sensors and the messages match the tables of the module.
 
-**Reference for the self-check.** The correct result is the numbers above. Typical errors: (1) in step 1 UART3 was called a violation: the pair MSP + LTM is allowed, LTM simply runs only while armed; (2) in step 2 the ELRS bandwidth came out as 375, 625, 1250: the link statistics slot was forgotten, the factor burst / (burst + 1); (3) in step 3 you got 526: the bits were counted from one, not from zero; (4) in step 4 the baud rate 115200 in the MSP field of the LTM port was called an error: for LTM only the third baud rate field is read.
+**Reference for the self-check.** The correct result is the numbers above. Typical errors:
+1. in step 1 UART3 was called a violation: the pair MSP + LTM is allowed, LTM simply runs only while armed
+2. in step 2 the ELRS bandwidth came out as 375, 625, 1250: the link statistics slot was forgotten, the factor burst / (burst + 1)
+3. in step 3 you got 526: the bits were counted from one, not from zero
+4. in step 4 the baud rate 115200 in the MSP field of the LTM port was called an error: for LTM only the third baud rate field is read.
 
 ## diagnostics
 - **Symptom:** after `save` the receiver, the GPS and the OSD are gone, and the Ports tab looks like a factory one
