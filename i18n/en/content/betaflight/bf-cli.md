@@ -63,7 +63,7 @@ Five commands to learn first:
 - `get`: reads a setting; it searches by a part of the name, for example `get gps_rescue`.
 - `set`: changes a setting.
 - `save`: saves the settings and reboots the controller.
-- `status`: shows the controller's state, including the CPU load, the arming flags and the firmware build.
+- `status`: shows the controller's state, including the CPU load, the arming flags and the BUILD KEY of the firmware build.
 
 The other commands, by job; each has its own line in “Reference: all CLI commands” at the end of the theory:
 - Session control: `exit` (exit the CLI and reboot), `batch start` and `batch end` (apply a pasted block as one batch of commands)
@@ -106,7 +106,7 @@ A motor pad (a solder pad on the board) has burned out. Or the board is mounted 
 
 Think of a function (motor 2, the LED strip, a UART) as a label that the firmware hangs on a pin. You can move the label to another pin, but not to any pin: not every pin can do every job.
 
-The command that moves the labels is `resource`: it manages the “function -> physical pin” mapping. You enter the three lines below in the CLI tab: the general form of the command, then motor 1 goes to pin `B00`, then motor 5 is left without a pin:
+The command that moves the labels is `resource`: it manages the “function -> physical pin” mapping. Commands of this form are typed in the CLI tab. The three lines below only show the form and are not to be entered on your board: the general form of the command, then an example where motor 1 goes to pin `B00`, then an example where motor 5 is left without a pin:
 
 ```text
 resource <FUNCTION> <INDEX> <PIN> 
