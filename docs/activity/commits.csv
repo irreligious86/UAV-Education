@@ -1,4 +1,8 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-23T19:45:07+00:00,cf20c2f7,infra,,Republish after merging main,0,0,0,0,0,0,0,
+2026-12-23T19:44:03+00:00,f7b720af,infra,,Merge main,0,0,0,0,0,0,0,
+2026-12-23T19:44:02+00:00,e0d78858,i18n,,About page behind the site mark; course map diagram on the home and about pages; quieter card edges next to the corner marks,0,0,0,0,0,0,0,
+2026-12-23T19:36:04+00:00,20ec1155,i18n,,"Firmwares: per-lesson tags, four checkboxes in settings, switched-off lessons removed from the page",0,0,0,0,0,0,0,
 2026-12-23T21:20:09+02:00,ae9503b1,i18n,,Merge pull request #177 from irreligious86/claude/fw-foreign-grey,0,0,0,0,0,0,0,
 2026-12-23T21:10:48+02:00,1d8341ec,i18n,,Merge pull request #176 from irreligious86/claude/fw-choice,0,0,0,0,0,0,0,
 2026-12-23T20:53:00+02:00,16b2ffec,i18n,,Merge pull request #174 from irreligious86/claude/nav-fails-search,0,0,0,0,0,0,0,
@@ -41,25 +45,25 @@ date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,
 2026-12-23T08:15:04+02:00,5f03f096,fix,ardupilot,Merge pull request #131 from irreligious86/feat/vtol-lab,1,0,8,8,0,0,0,ap-vtol-modes
 2026-12-23T08:04:09+02:00,08bde6d9,fix,betaflight,Merge pull request #130 from irreligious86/audit/explain-19,1,0,3,1,0,0,0,bf-hd-osd-video
 2026-12-23T07:52:10+02:00,a2f3a0fa,fix,companion,Merge pull request #116 from irreligious86/audit/explain-6,2,0,9,3,0,0,0,mav-protocol mav-sdk
-2026-12-23T07:34:57+02:00,8fc0779c,fix,px4,Merge pull request #111 from irreligious86/audit/explain-3,3,0,31,3,0,0,0,des-thrust-stand px4-companion-jetson ros2-from-ros1
+2026-12-23T07:34:57+02:00,8fc0779c,fix,design,Merge pull request #111 from irreligious86/audit/explain-3,3,0,31,3,0,0,0,des-thrust-stand px4-companion-jetson ros2-from-ros1
 2026-12-23T07:24:13+02:00,f3d90035,fix,companion,Merge pull request #129 from irreligious86/feat/echo-lua,1,0,4,2,0,0,0,comp-esp32
 2026-12-23T07:24:05+02:00,c6a1740b,fix,,Merge pull request #115 from irreligious86/fix/fake-vehicle-seq,0,0,0,0,0,0,0,
-2026-12-23T07:01:29+02:00,ba5cc15b,fix,foundation,Merge pull request #128 from irreligious86/audit/explain-18,3,0,31,3,0,0,0,inav-missions mav-services ops-maintenance
+2026-12-23T07:01:29+02:00,ba5cc15b,fix,companion,Merge pull request #128 from irreligious86/audit/explain-18,3,0,31,3,0,0,0,inav-missions mav-services ops-maintenance
 2026-12-23T06:44:09+02:00,a5732105,fix,math,Merge pull request #127 from irreligious86/audit/explain-17,3,0,9,3,0,0,0,math-linalg-rot math-ode-dyn math-prob-est
-2026-12-23T06:29:06+02:00,dca76b69,fix,ardupilot,Merge pull request #126 from irreligious86/audit/explain-16,3,0,11,3,0,0,0,ap-missions px4-logs tools-gazebo
+2026-12-23T06:29:06+02:00,dca76b69,fix,tools,Merge pull request #126 from irreligious86/audit/explain-16,3,0,11,3,0,0,0,ap-missions px4-logs tools-gazebo
 2026-12-23T06:05:25+02:00,7f3f2de5,fix,companion,Merge pull request #125 from irreligious86/audit/explain-15,3,0,9,3,0,0,0,per-cv per-edge-ml per-landing
 2026-12-23T05:43:32+02:00,d40001ac,fix,companion,Merge pull request #124 from irreligious86/audit/explain-14,3,0,9,3,0,0,0,ops-weather per-geometry per-tracking
 2026-12-23T05:27:59+02:00,72ff92ad,fix,ardupilot,Merge pull request #123 from irreligious86/audit/explain-13,3,0,8,4,0,0,0,ap-ahrs-choice ap-vtol-modes bf-features-tour
-2026-12-23T05:03:00+02:00,e607f0ab,fix,ardupilot,Merge pull request #122 from irreligious86/audit/explain-12,3,0,10,4,0,0,0,ap-ahrs-choice per-vision-pipeline tools-overview
+2026-12-23T05:03:00+02:00,e607f0ab,fix,tools,Merge pull request #122 from irreligious86/audit/explain-12,3,0,10,4,0,0,0,ap-ahrs-choice per-vision-pipeline tools-overview
 2026-12-23T04:48:27+02:00,fb87fd32,fix,companion,Merge pull request #121 from irreligious86/audit/explain-11,3,0,22,4,0,0,0,nav-vtrn per-vision-pipeline per-visual-nav
 2026-12-23T03:55:53+02:00,8e1f934e,fix,estimation,Merge pull request #120 from irreligious86/audit/explain-10,3,0,27,4,0,0,0,nav-indoor nav-rtk ros2-nav
 2026-12-23T03:41:08+02:00,d1a6cc87,fix,estimation,Merge pull request #119 from irreligious86/audit/explain-9,2,0,23,2,0,0,0,comp-esp32 nav-rtk
-2026-12-23T03:19:40+02:00,fc362dd1,fix,px4,Merge pull request #118 from irreligious86/audit/explain-8,2,0,10,4,0,0,0,mav-component px4-ros2
+2026-12-23T03:19:40+02:00,fc362dd1,fix,companion,Merge pull request #118 from irreligious86/audit/explain-8,2,0,10,4,0,0,0,mav-component px4-ros2
 2026-12-23T03:11:02+02:00,25e94231,fix,ros2,Merge pull request #117 from irreligious86/audit/explain-7,2,0,12,2,0,0,0,ros2-ardupilot ros2-px4
 2026-12-23T02:43:31+02:00,885e1dd6,fix,estimation,Merge pull request #114 from irreligious86/audit/explain-venv,4,0,11,11,0,0,0,bf-gps-setup comp-mavlink ctl-allocation est-gnss
-2026-12-23T02:34:24+02:00,e31a19eb,fix,estimation,Merge pull request #113 from irreligious86/audit/explain-5,3,0,17,3,0,0,0,bf-cli-automation est-kalman ros2-app-arch
+2026-12-23T02:34:24+02:00,e31a19eb,fix,ros2,Merge pull request #113 from irreligious86/audit/explain-5,3,0,17,3,0,0,0,bf-cli-automation est-kalman ros2-app-arch
 2026-12-23T02:24:31+02:00,7775b090,fix,companion,Merge pull request #112 from irreligious86/audit/explain-4,3,0,27,3,0,0,0,comp-jetson-nano per-camera per-yolo
-2026-12-23T02:13:11+02:00,a1f5cbed,fix,betaflight,Merge pull request #109 from irreligious86/audit/explain-1,3,0,35,5,0,0,0,bf-tuning-method ctl-allocation data-python
+2026-12-23T02:13:11+02:00,a1f5cbed,fix,design,Merge pull request #109 from irreligious86/audit/explain-1,3,0,35,5,0,0,0,bf-tuning-method ctl-allocation data-python
 2026-12-23T01:46:37+02:00,701e4b45,fix,estimation,Merge pull request #110 from irreligious86/audit/explain-2,3,0,28,3,0,0,0,bf-gps-setup comp-mavlink est-gnss
 2026-12-23T01:16:46+02:00,d99fe73a,i18n,,Merge pull request #108 from irreligious86/ui/code-folded,0,0,0,0,0,0,0,
 2026-12-23T00:52:58+02:00,5da72b4e,i18n,,Merge pull request #107 from irreligious86/i18n/default-en,0,0,0,0,0,0,0,
@@ -127,7 +131,7 @@ date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,
 2026-12-18T00:14:23+02:00,180193ff,infra,,Merge pull request #43 from irreligious86/proposal-interactivity,0,0,0,0,0,0,0,
 2026-12-18T00:00:42+02:00,bc3246a0,deepen,estimation,Merge pull request #42 from irreligious86/nav-accuracy-78-81,4,0,346,33,0,0,0,ap-ekf est-gnss nav-resilience nav-rtk
 2026-12-17T23:52:02+02:00,c4d66754,i18n,,Merge pull request #41 from irreligious86/px4-logs-task-bank,0,0,0,0,0,0,0,
-2026-12-17T23:38:31+02:00,b407ddfe,deepen,foundation,Merge pull request #35 from irreligious86/slot-73-74-sitl-bench,2,0,52,11,0,0,0,ap-sitl diag-troubleshooting
+2026-12-17T23:38:31+02:00,b407ddfe,deepen,ardupilot,Merge pull request #35 from irreligious86/slot-73-74-sitl-bench,2,0,52,11,0,0,0,ap-sitl diag-troubleshooting
 2026-12-17T23:27:19+02:00,134643f0,i18n,,Merge pull request #52 from irreligious86/online-tools-mobile-fix,0,0,0,0,0,0,0,
 2026-12-17T23:10:48+02:00,40ee01e0,infra,,Merge pull request #34 from irreligious86/docs-structure-95,0,0,0,0,0,0,0,
 2026-12-17T23:03:18+02:00,0d54b158,fix,,Merge pull request #33 from irreligious86/el-audit-66,0,0,0,0,0,0,0,
@@ -149,7 +153,7 @@ date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,
 2026-12-17T15:43:24+00:00,80a31104,infra,,Plan: queue checked against open PRs; cadence 18–24 Dec per Alex's 17 Dec message,0,0,0,0,0,0,0,
 2026-12-17T15:07:51+00:00,1a7e218a,fix,,"Plan: economy cadence for 18–24 Dec (two steps a day, audit every other night)",0,0,0,0,0,0,0,
 2026-12-16T14:23:57+02:00,853e0a72,infra,,Merge pull request #24 from irreligious86/plans-stage0,0,0,0,0,0,0,0,
-2026-12-16T14:17:20+02:00,5bd65111,fix,foundation,Merge pull request #23 from irreligious86/lab-safety-new-lessons,2,0,2,2,0,0,0,diag-logs inav-blackbox
+2026-12-16T14:17:20+02:00,5bd65111,fix,inav,Merge pull request #23 from irreligious86/lab-safety-new-lessons,2,0,2,2,0,0,0,diag-logs inav-blackbox
 2026-12-16T14:10:48+02:00,7c284e5a,fix,,Merge pull request #22 from irreligious86/fix-i18n-extract,0,0,0,0,0,0,0,
 2026-12-16T12:09:18+02:00,79810d6b,fix,,Merge pull request #21 from irreligious86/audit-completion-plan,0,0,0,0,0,0,0,
 2026-12-16T12:02:10+02:00,5de72dfb,infra,,Merge pull request #18 from irreligious86/lang-rule-en-primary,0,0,0,0,0,0,0,
@@ -283,11 +287,11 @@ date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,
 2026-12-10T17:01:44+00:00,dd8fea9c,infra,,"Plan inbox: limit note of 10 Dec, question on the translators' model",0,0,0,0,0,0,0,
 2026-12-10T16:23:40+00:00,eef0e642,i18n,,"Ukrainian betaflight, batch B (5 lessons: arming, failsafe, modes, rates, PID); checked by a fresh reader",0,0,0,0,0,0,0,
 2026-12-10T16:21:13+00:00,06ff7595,i18n,,"Ukrainian betaflight, batch A (5 lessons)",0,0,0,0,0,0,0,
-2026-12-10T16:18:44+00:00,e41eb667,fix,foundation,"Ukrainian: rest of electronics, all of tools (10 lessons); data strings complete",2,0,9,1,0,0,0,ctl-signals ops-pilot-training
+2026-12-10T16:18:44+00:00,e41eb667,fix,tools,"Ukrainian: rest of electronics, all of tools (10 lessons); data strings complete",2,0,9,1,0,0,0,ctl-signals ops-pilot-training
 2026-12-10T15:20:32+00:00,23b14ae5,infra,,Plan rule: steps and helper agents run on this model (Alex),0,0,0,0,0,0,0,
 2026-12-10T15:05:37+00:00,9a2d251f,fix,foundation,ops-maintenance image; hourly cadence back; model rule from Alex,1,0,8,0,0,0,0,ops-maintenance
 2026-12-10T14:48:00+00:00,7e01f2e9,infra,,Record Alex's approval of the 8 renders of 9-10 Dec,0,0,0,0,0,0,0,
-2026-12-10T12:22:41+00:00,bd6ec1d1,fix,foundation,L7 batch 5: Ukrainian electronics (8 lessons); ops-field image,2,0,9,1,0,0,0,el-dronecan ops-field
+2026-12-10T12:22:41+00:00,bd6ec1d1,fix,electronics,L7 batch 5: Ukrainian electronics (8 lessons); ops-field image,2,0,9,1,0,0,0,el-dronecan ops-field
 2026-12-10T09:20:54+00:00,bf85e15e,fix,foundation,L7 batch 4: Ukrainian link complete (7 lessons); ops-weather image,1,0,8,0,0,0,0,ops-weather
 2026-12-10T06:21:49+00:00,2b154fdd,fix,,Register: A-113 fixed in 2f26939,0,0,0,0,0,0,0,
 2026-12-10T06:21:18+00:00,2f269392,fix,foundation,L7 batch 3: Ukrainian foundation complete (23/23); f-components-choice image,2,0,9,1,0,0,0,f-components-choice f-esc-firmware

@@ -135,7 +135,7 @@
     var tags = document.body.getAttribute("data-fw-page") || "";
     if (!isOff(tags, on)) return;
     var list = tags.split(/\s+/).filter(Boolean), first = document.querySelector(".site-main > *");
-    if (first) note(T("Эта страница про {a}, а в настройках эта прошивка выключена. Читать можно, в списках её уроков нет.", { a: names(list) }), first);
+    if (first) note(T("{a} выключен в настройках: страница открыта для просмотра, а в курсе, поиске и счётчиках этих уроков нет. Чтобы учиться по ней, включи {a} в настройках.", { a: names(list) }), first);
   }
   // a prerequisite whose firmwares are all switched off keeps its link and gets a small tag
   function prereqs(on) {
@@ -173,7 +173,10 @@
     if (applied === encode(on) + "|") return;
     if (applied) { location.reload(); return; }   // the account brought another choice: what was taken out comes back with a reload
     applied = encode(on) + "|";
-    var count = prune(on);
+    // a page about a switched-off firmware (its path, its hub, its lesson) opened anyway: shown whole, as a preview,
+    // with a line on how to bring the firmware back; everywhere else its lessons are taken out
+    var preview = isOff(document.body.getAttribute("data-fw-page") || "", on);
+    var count = preview ? { total: 0, shown: 0 } : prune(on);
     status(on, count);
     pageNote(on);
     prereqs(on);

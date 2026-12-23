@@ -54,7 +54,7 @@
 <body class="gc-root page-wide" data-base="" data-root="../">
   <header class="site-header">
     <div class="gc-container site-header__inner">
-      <a class="site-brand" href="index.html"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Education</span></a>
+      <a class="site-brand" href="pages/about.html" title="About the course"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Education</span></a>
       <nav class="gc-nav" aria-label="Site sections">
         <a href="index.html" data-nav="course" aria-current="page">Course</a>
         <a href="ref/index.html" data-nav="ref">Reference</a>
@@ -96,9 +96,37 @@
     </section>
 
     <section class="choose" aria-labelledby="choose-title">
-      <h2 class="gc-title" id="choose-title">How to study</h2>
-      <p>The course is built for self-study: there is no mentor or grader, and the whole process happens on these pages. One module goes like this: theory → step-by-step practice → self-check against the criteria at the end of the practice (a number, a log or a test you produce yourself) → quiz → numeric problems → checklist. You mark a module as completed yourself, once the criteria are met and the quiz and problems are passed. You check a path's capstone against its acceptance criteria, automated tests and self-assessment rubric.</p>
-      <p class="gc-muted">Paths by firmware are independent: you can follow several in parallel at your own pace — each has its own progress and its own “Continue” button. Shared modules count in all paths at once.</p>
+      <h2 class="gc-title" id="choose-title">How the course is built</h2>
+    <figure class="cmap" aria-label="How the course is built">
+      <div class="cmap__row">
+        <p class="cmap__label"><b>1</b>The base — for everyone</p>
+        <a class="gc-card cmap__node cmap__node--base" href="index.html#track-foundation"><strong>Foundations</strong>
+          <span>Understand why a drone flies, what it is made of, and how not to hurt yourself, before your first flash.</span><span class="cmap__meta">L1 · 16 modules</span></a>
+      </div>
+      <div class="cmap__row cmap__row--fork">
+        <p class="cmap__label"><b>2</b>Then — one of two ways</p>
+        <div class="cmap__fork">
+          <section class="cmap__way"><h3>By firmware</h3>
+            <p>Pick your firmware and go step by step to the result: a tuned aircraft that flies.</p>
+            <div class="cmap__fws"><a class="gc-card cmap__node cmap__node--fw" href="path/betaflight.html" data-section="betaflight" data-fw="betaflight"><strong>Betaflight</strong><span>FPV quadcopter: from build to log-based tuning</span><span class="cmap__meta">63 steps</span></a><a class="gc-card cmap__node cmap__node--fw" href="path/inav.html" data-section="inav" data-fw="inav"><strong>INAV</strong><span>GPS navigation, wings and missions on a simple autopilot</span><span class="cmap__meta">38 steps</span></a><a class="gc-card cmap__node cmap__node--fw" href="path/ardupilot.html" data-section="ardupilot" data-fw="ardupilot"><strong>ArduPilot</strong><span>Autonomy: SITL, missions, EKF, heavy platforms, VTOL</span><span class="cmap__meta">96 steps</span></a><a class="gc-card cmap__node cmap__node--fw" href="path/px4.html" data-section="px4" data-fw="px4"><strong>PX4</strong><span>Research stack: architecture, ROS 2, companion</span><span class="cmap__meta">56 steps</span></a></div></section>
+          <p class="cmap__or" aria-hidden="true">or</p>
+          <section class="cmap__way"><h3>By skill</h3>
+            <p>Go through the tracks in order, all firmwares mixed: to understand, not only to tune.</p>
+            <ol class="cmap__steps"><li><a class="gc-card cmap__node cmap__node--step" href="index.html#track-operator"><b>02</b><strong>Operator</strong><span class="cmap__meta">L1</span></a></li><li><a class="gc-card cmap__node cmap__node--step" href="index.html#track-electronics"><b>03</b><strong>Electronics and radio</strong><span class="cmap__meta">L2</span></a></li><li><a class="gc-card cmap__node cmap__node--step" href="index.html#track-designer"><b>04</b><strong>Designer</strong><span class="cmap__meta">L2–L3</span></a></li><li><a class="gc-card cmap__node cmap__node--step" href="index.html#track-integrator"><b>05</b><strong>Integrator</strong><span class="cmap__meta">L2</span></a></li><li><a class="gc-card cmap__node cmap__node--step" href="index.html#track-estimation"><b>06</b><strong>State estimation and navigation</strong><span class="cmap__meta">L3</span></a></li><li><a class="gc-card cmap__node cmap__node--step" href="index.html#track-autonomy"><b>07</b><strong>Autonomy</strong><span class="cmap__meta">L2–L3</span></a></li><li><a class="gc-card cmap__node cmap__node--step" href="index.html#track-engineer"><b>08</b><strong>Engineer: code on board</strong><span class="cmap__meta">L3–L4</span></a></li><li><a class="gc-card cmap__node cmap__node--step" href="index.html#track-perception"><b>09</b><strong>Perception and intelligence</strong><span class="cmap__meta">L4</span></a></li></ol></section>
+        </div>
+        <p class="cmap__note">The lessons are the same: one you pass counts in the path and in the track.</p>
+      </div>
+      <div class="cmap__row">
+        <p class="cmap__label"><b>3</b>Lock it in with practice</p>
+        <div class="cmap__ends">
+          <a class="gc-card cmap__node" href="projects/index.html"><strong>Projects</strong><span class="cmap__meta">12 software projects</span></a>
+          <a class="gc-card cmap__node" href="index.html#tracks"><strong>Track capstones</strong><span class="cmap__meta">12</span></a>
+          <a class="gc-card cmap__node" href="pages/qualification.html"><strong>Practical qualification</strong><span class="cmap__meta">graded in practice</span></a>
+        </div>
+      </div>
+    </figure>
+      <p class="gc-muted"><a href="pages/about.html">How to study and where things are →</a></p>
+      <h2 class="gc-title section-title" id="paths">Paths by firmware</h2>
       <div class="gc-grid path-grid">
         <a class="gc-card path-card" href="path/betaflight.html" data-path-card="betaflight" data-fw="betaflight">
           <p class="gc-label gc-muted">By firmware</p>
