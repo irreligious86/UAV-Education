@@ -30,7 +30,7 @@ related:
 next:
   - per-landing
 source: i18n/en/content/estimation/nav-rtk.md
-source_hash: f68247e1c3a7
+source_hash: 8b3ff92f7f24
 ---
 
 ## summary
@@ -188,6 +188,17 @@ ArduPilot 4.7 (имена с индексом приёмника — с 4.6; д�
 ### Шаг 1. Параметры стенда
 `Tools/autotest/default_params/copter-gps-for-yaw.parm` — эталон: `EK3_SRC1_YAW 2`, `GPS_AUTO_CONFIG 0`, `GPS1_TYPE 17`, `GPS2_TYPE 18`, `GPS1_POS_Y -0.2`, `GPS2_POS_Y 0.2`, те же `SIM_GPS_POS_Y`/`SIM_GPS2_POS_Y`, `SIM_GPS2_DISABLE 0`, `SIM_GPS2_HDG 1` (файл из 4.6.3; в 4.7.3 в нём `SIM_GPS1_POS_Y`, `SIM_GPS2_POS_Y`, `SIM_GPS2_ENABLE 1`, `SIM_GPS2_HDG 1`, `SIM_GPS1_HDG 4`). Линия 0.4 м поперёк рамы: база слева, ровер справа. Читаем параметры через pymavlink (скрипты `examples/sitl-nav-labs/rtk_mb_lab.py` и `rtk_mb_lab2.py`, запуск — в README папки; фрагмент вывода):
 
+**Как запустить шаги 1–4.** Нужны ArduCopter SITL, собранный как в `ap-sitl`, pymavlink (`python3 -m pip install pymavlink`) и папка `examples/sitl-nav-labs` из репозитория курса; команды запускай из этой папки. Если pip отвечает `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), сначала сделай в этой папке виртуальное окружение, как в `tools-overview`: `python3 -m venv .venv`, затем `source .venv/bin/activate`, и поставь снова. `run_lab.sh` запускает SITL с `copter.parm` плюс указанным файлом параметров, гоняет против него один скрипт и снова останавливает SITL; он сразу останавливается, если переменная `ARDUPILOT` не указывает на твою копию ArduPilot. Вывод ниже снят с курсом дома 353°, а `run_lab.sh` ставит 0°, если `HOME_LOC` не говорит иного, поэтому для тех же чисел:
+
+```bash
+export ARDUPILOT=~/ardupilot
+export HOME_LOC=-35.363261,149.165230,584,353
+./run_lab.sh mb_yaw "$ARDUPILOT/Tools/autotest/default_params/copter-gps-for-yaw.parm" "" rtk_mb_lab.py
+./run_lab.sh mb_yaw2 "$ARDUPILOT/Tools/autotest/default_params/copter-gps-for-yaw.parm" "LOG_DISARMED 1" rtk_mb_lab2.py
+```
+
+`rtk_mb_lab.py` даёт вывод шагов 1 и 2 (и в конце короткую версию шага 3); `rtk_mb_lab2.py` по очереди делает изменения шагов 3 и 4 (разделы A–F его вывода) и каждое возвращает назад. Прогон идёт 1–2 минуты и оставляет папку `sitl-run/<имя>` с `sitl.log`, `feed.log` (всё, что напечатал скрипт) и `logs/*.BIN`. Времена, `sats` и значения EKF от прогона к прогону гуляют на несколько процентов; совпасть должны `fix_type = 6`, `yaw` в пределах ±1° от курса дома и переход в 65535 на шаге 3. На сборке 4.7 строки `SIM_GPS_HDG` и `SIM_GPS_ACC` печатают `None` (там они называются `SIM_GPS1_HDG` и `SIM_GPS1_ACC`), и раздел F тогда снижает до 0.02 м только ровер, а база остаётся на 0.3 м.
+
 Вывод снят на Copter-4.6.3; в 4.7.3 `SIM_GPS_HDG` и `SIM_GPS_ACC` называются `SIM_GPS1_HDG` и `SIM_GPS1_ACC`.
 
 ```
@@ -252,6 +263,8 @@ XKF3 {'C': 0, 'IVN': 0.01, 'IPN': 0.0, 'IMX': 0, 'IYAW': -0.29, 'IVT': 0.0}
 XKF4 {'C': 0, 'SV': 0.0, 'SP': 0.0, 'SM': 0.01, 'SS': 107327, 'PI': 0}
 ```
 
+**Как прочитать лог самому.** `LOG_DISARMED 1` во второй команде шага 1 заставляет автопилот писать лог и без арма. `mavlogdump.py` ставится вместе с pymavlink и печатает записи: `mavlogdump.py --types GPS,GPA,XKF3,XKF4 sitl-run/mb_yaw2/logs/00000001.BIN | head -20` (`ls sitl-run/mb_yaw2/logs/` покажет имя файла, если у тебя другое). Поля те же, только в его собственном формате строк; отрывок выше — несколько записей, выбранных из такого вывода.
+
 `GPS.Status = 6` у обоих экземпляров, `GPA.Delta = 200` мс (5 Гц), `XKF3.IYAW = −0.29°` — инновация курса, `GPA.YAcc = 0` — SITL не моделирует `accHeading`; на железе здесь будет `accHeading` из RELPOSNED — порядка десятых долей градуса–единиц градусов в зависимости от длины линии и неба (ориентир, не спецификация).
 
 ### Шаг 5. Тип fix против точности на логе ровера
@@ -283,6 +296,8 @@ RTK fixed   208  69.3%    0.014 m   0.019 m
 time-to-fixed from first correction: 40 s
 samples with correction age >= 10 s: 17, worst age 26 s, fix during them: ['3D', 'RTK float']
 ```
+
+**Как запустить и как читать.** `rtk_fixlog.py` нужен только Python 3, без SITL и без приёмника. Из `examples/sitl-nav-labs` команда `python3 rtk_fixlog.py` разбирает сгенерированные данные, а `python3 rtk_fixlog.py rtk_fixlog.csv` — те же данные из файла; обе печатают таблицу выше. Второй аргумент ещё и сохраняет график картинкой, `python3 rtk_fixlog.py rtk_fixlog.csv fix_hacc.png`, и для него нужен matplotlib (`python3 -m pip install matplotlib`). Свой лог клади в CSV со столбцами `t_s,fix_type,hacc_m,nsats,corr_age_s`, по строке на секунду; строки, которые начинаются не с цифры, например заголовок, пропускаются. В таблице `n` — число секунд в каждом состоянии, `share` — его доля во всём логе, `hAcc mean` и `hAcc p95` — точность, которую сообщал приёмник в этом состоянии: в среднем и значение, ниже которого остаются 95% секунд. `time-to-fixed` считается от первой секунды с поправками, а последняя строка перечисляет, в каких состояниях был приёмник, пока поправкам было 10 с и больше.
 
 {{diagram:chart-rtk-fix-hacc|Точность скачет на два порядка между состояниями: float 25 см не годится для посадки с порогом 5 см, а 25-секундный обрыв поправок отбрасывает ровер к метрам — следи за возрастом поправок, а не только за флагом fixed.}}
 

@@ -38,7 +38,7 @@ export HOME_LOC=-35.363261,149.165230,584,353 LAB_TIMEOUT=400      # nav-indoor
 ./run_lab.sh in_jump indoor.parm "" extnav_feed.py --jump 2                     # add --jump-reset for the second run
 ./run_lab.sh in_swap indoor.parm "" extnav_feed.py --swap-xy
 python3 analyze.py sitl-run/in_50_50/logs/00000001.BIN
-unset HOME_LOC LAB_TIMEOUT
+unset LAB_TIMEOUT                     # HOME_LOC stays: the nav-rtk outputs also use heading 353
 ./run_lab.sh mb_yaw "$ARDUPILOT/Tools/autotest/default_params/copter-gps-for-yaw.parm" "" rtk_mb_lab.py   # nav-rtk
 ./run_lab.sh mb_yaw2 "$ARDUPILOT/Tools/autotest/default_params/copter-gps-for-yaw.parm" "" rtk_mb_lab2.py
 python3 rtk_fixlog.py [rtk_fixlog.csv] [plot.png]       # a real log: CSV t_s,fix_type,hacc_m,nsats,corr_age_s
