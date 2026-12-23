@@ -134,6 +134,23 @@ ARMING_CHECK 1         FS_EKF_ACTION 1
 
 The `examples/sitl-nav-labs/extnav_feed.py` script (pymavlink, 185 lines; `indoor.parm`, `analyze.py`, `timeline.py`, `truth_at.py` and the run commands are in the same folder and its README) plays the mocap bridge: it reads `SIM_STATE` at 50 Hz (the `lat_int/lon_int` fields: the float fields lose about a meter), converts it to NED from the first point, adds 2 cm of Gaussian noise, holds each sample in a queue for `--lag` ms by the flight controller's clock, and sends `VISION_POSITION_ESTIMATE` at 30 Hz with `covariance[0] = NaN`. Then it runs automatically: `SET_GPS_GLOBAL_ORIGIN` → 25 s wait → Loiter, arm → Guided, take off to 2 m → hover 15 s → a 4 × 4 m square at 1.5 m/s → Loiter 10 s → Land. It needs `MAVLINK20=1`: `covariance` and `reset_counter` are MAVLink 2 extension fields. `analyze.py` reads the `.BIN` through `pymavlink.DFReader` and compares `XKF1.PN/PE` with the `SIM.Lat/Lng` truth.
 
+**How to run the five steps.** You need ArduCopter SITL built from the `Copter-4.6.3` tag as in `ap-sitl`, pymavlink (`python3 -m pip install pymavlink`) and the `examples/sitl-nav-labs` folder of the course repository; run the commands from that folder. If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment in that folder first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again. `run_lab.sh` starts the same `arducopter` with `copter.parm` plus `indoor.parm` (as instance 3, TCP 5790, and passes that port to the script), runs `extnav_feed.py` and stops SITL when the script ends; the script sets `MAVLINK20=1` itself. One run per step, as in the folder's README:
+
+```bash
+export ARDUPILOT=~/ardupilot          # checkout at Copter-4.6.3 with build/sitl/bin/arducopter
+export HOME_LOC=-35.363261,149.165230,584,353 LAB_TIMEOUT=400
+./run_lab.sh in_noorigin indoor.parm "" extnav_feed.py --no-origin               # step 1
+./run_lab.sh in_50_50 indoor.parm "VISO_DELAY_MS 50" extnav_feed.py --lag 50     # step 2
+./run_lab.sh in_150_50 indoor.parm "VISO_DELAY_MS 50" extnav_feed.py --lag 150   # step 3, one table row
+./run_lab.sh in_jump indoor.parm "" extnav_feed.py --jump 2                      # step 4
+./run_lab.sh in_jump_reset indoor.parm "" extnav_feed.py --jump 2 --jump-reset   # step 4, with the reset
+./run_lab.sh in_swap indoor.parm "" extnav_feed.py --swap-xy                     # step 5
+python3 analyze.py sitl-run/in_50_50/logs/00000001.BIN
+unset HOME_LOC LAB_TIMEOUT            # when done: the ros2-nav oa runs expect heading 0
+```
+
+A run takes 1–2 minutes of real time (`--speedup 1`). The lines with a time in square brackets, such as `[   29.9s] …`, are what `extnav_feed.py` prints, the time being the flight controller's time since boot; they are also saved in `sitl-run/<name>/feed.log`. The summary lines under them (`XKF1 vs truth…`, `XKF3…`, `XKF4…`, `VISP…`) come from the log through `analyze.py`, the last command above. For the step 3 table, give each run its own name and set `--lag` and `VISO_DELAY_MS` to the pair in the table row. The per-second tables of steps 4 and 5 are `python3 timeline.py <log.BIN> <t0> <t1>` over the seconds around the event, and the truth lines of step 5 are `python3 truth_at.py <log.BIN> 48 100`. Expect the numbers to move by a few per cent from run to run.
+
 ### Step 1. Arming without GPS and without an origin
 Run with `--no-origin`:
 
