@@ -18,7 +18,7 @@ related:
 next:
   - rf-antennas
 source: i18n/en/content/electronics/el-emi.md
-source_hash: e7570eab2f25
+source_hash: 658ba4e64402
 ---
 
 ## summary
@@ -105,6 +105,8 @@ k = np.polyfit(cur, b, 1)[0]                       # mGauss per amp
 print(f"|B| at rest {b[cur < 2].mean():.0f} mGauss, slope {k:.2f} mGauss/A, "
       f"interference at max current {100 * k * cur.max() / b[cur < 2].mean():.0f} %")
 ```
+
+**Как запустить.** Это небольшая программа на Python: она читает две таблицы, выгруженные из лога висения, и печатает одну строку. Поставь библиотеки командой `python3 -m pip install numpy pandas pymavlink` (если pip отвечает `externally-managed-environment`, сначала сделай виртуальное окружение, как в `tools-overview`). Скопируй лог ArduPilot с висением (файл `.bin` с SD-карты или скачанный в наземной станции) в свою папку, например `uav-labs`, открой там терминал и преврати лог в две таблицы: `mavlogdump.py --types MAG --format csv log.bin > MAG.csv` и `mavlogdump.py --types BAT --format csv log.bin > BAT.csv`, подставив имя своего файла вместо `log.bin`. Если на аппарате два компаса, оставь тот, который проверяешь: добавь в первую команду `--condition "MAG.I==0"` (или 1). Сохрани блок как `emi.py` в той же папке и набери `python3 emi.py`. Он считает величину поля |B| для каждого отсчёта компаса, берёт ток батареи в те же моменты, проводит прямую |B| от тока и печатает одну строку; прогон на выдуманном логе дал `|B| at rest 458 mGauss, slope 1.14 mGauss/A, interference at max current 9 %`. Последнее число сравни с границами в эталонном ответе ниже; там же объяснено, что значит `nan` в первом числе.
 
 ### Шаг 3. GPS
 5 минут на земле: NSats и HDOP при: всё выкл кроме FC+GPS → +VTX → +companion → +камера. Пропеллеры сняты: полётная батарея подключена, аппарат можно заармить. Антенна VTX ставится до подачи на него питания. Таблица. Виновник — у кого NSats падает ≥ 2 или HDOP растёт заметно. Если есть u-center: те же шаги, но записывать средний C/N0 по видимым спутникам — разница видна уже на 3–5 дБ.
