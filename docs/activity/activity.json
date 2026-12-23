@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-23T07:56:45+00:00",
- "head": "7a0436c3",
+ "generated_at": "2026-12-23T08:24:37+00:00",
+ "head": "cda63c0f",
  "totals": {
   "day": "2026-12-23",
   "date": "2026-12-23T23:59:59Z",
-  "commits": 34,
+  "commits": 36,
   "modules_added": 0,
-  "modules_touched": 62,
-  "content_lines_added": 486,
-  "content_lines_removed": 138,
+  "modules_touched": 64,
+  "content_lines_added": 540,
+  "content_lines_removed": 167,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 191,
-  "words_total": 861976,
+  "words_total": 862446,
   "diagrams_total": 385,
-  "commits_total": 888,
+  "commits_total": 890,
   "fc_errors_total": 241,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -609,16 +609,16 @@
   {
    "day": "2026-12-23",
    "date": "2026-12-23T23:59:59Z",
-   "commits": 34,
+   "commits": 36,
    "modules_added": 0,
-   "modules_touched": 62,
-   "content_lines_added": 486,
-   "content_lines_removed": 138,
+   "modules_touched": 64,
+   "content_lines_added": 540,
+   "content_lines_removed": 167,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 191,
-   "words_total": 861976,
+   "words_total": 862446,
    "diagrams_total": 385
   }
  ],
@@ -3995,7 +3995,7 @@
    "section": "betaflight",
    "title": "Betaflight",
    "modules": 23,
-   "words": 135323
+   "words": 135696
   },
   {
    "day": "2026-12-23",
@@ -4037,7 +4037,7 @@
    "section": "inav",
    "title": "INAV",
    "modules": 17,
-   "words": 82939
+   "words": 83036
   },
   {
    "day": "2026-12-23",
@@ -7426,7 +7426,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "ardupilot",
    "modules": [
     "ap-logs",
     "data-python",
@@ -7452,7 +7452,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "ardupilot",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -7584,7 +7584,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "electronics",
+   "section": "ardupilot",
    "modules": [
     "ap-companion",
     "ap-ekf",
@@ -8529,7 +8529,7 @@
    "diagram_scripts": 0,
    "task_banks": 1,
    "quiz_banks": 7,
-   "section": "math",
+   "section": "px4",
    "modules": [
     "ctl-signals",
     "ctl-theory",
@@ -9854,7 +9854,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "betaflight",
    "modules": [
     "ap-intro",
     "bf-intro",
@@ -25496,7 +25496,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "tools",
+   "section": "design",
    "modules": [
     "bf-tuning-method",
     "ctl-allocation",
@@ -25546,7 +25546,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ros2",
+   "section": "betaflight",
    "modules": [
     "bf-cli-automation",
     "est-kalman",
@@ -25819,7 +25819,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "ardupilot",
    "modules": [
     "ap-missions",
     "px4-logs",
@@ -25938,7 +25938,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "px4",
+   "section": "design",
    "modules": [
     "des-thrust-stand",
     "px4-companion-jetson",
@@ -26208,6 +26208,52 @@
    "modules_added": 0,
    "modules_added_ids": [],
    "kind": "fix"
+  },
+  {
+   "sha": "e7890c34",
+   "date": "2026-12-23T07:56:46+00:00",
+   "day": "2026-12-23",
+   "subject": "Explain where to type the RTH settings in inav-gps and how to read them back (EN/RU/UK)",
+   "modules_touched": 1,
+   "content_lines_added": 3,
+   "content_lines_removed": 1,
+   "i18n_files": 2,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "inav",
+   "modules": [
+    "inav-gps"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "cda63c0f",
+   "date": "2026-12-23T08:23:12+00:00",
+   "day": "2026-12-23",
+   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-inav-gps",
+   "modules_touched": 1,
+   "content_lines_added": 51,
+   "content_lines_removed": 28,
+   "i18n_files": 6,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 1,
+   "section": "betaflight",
+   "modules": [
+    "bf-adjustments"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "deepen"
   }
  ]
 }
