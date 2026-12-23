@@ -18,7 +18,7 @@ related:
 next:
   - rf-antennas
 source: i18n/en/content/electronics/el-emi.md
-source_hash: e7570eab2f25
+source_hash: 1e6f0f53954f
 ---
 
 ## summary
@@ -105,6 +105,8 @@ k = np.polyfit(cur, b, 1)[0]                       # mGauss per amp
 print(f"|B| at rest {b[cur < 2].mean():.0f} mGauss, slope {k:.2f} mGauss/A, "
       f"interference at max current {100 * k * cur.max() / b[cur < 2].mean():.0f} %")
 ```
+
+**Як запустити.** Це невелика програма на Python: вона читає дві таблиці, вивантажені з логу зависання, і друкує один рядок. Встанови бібліотеки командою `python3 -m pip install numpy pandas pymavlink` (якщо pip відповідає `externally-managed-environment`, спершу зроби віртуальне середовище, як у `tools-overview`). Скопіюй лог ArduPilot із зависанням (файл `.bin` з SD-карти або завантажений у наземній станції) у свою теку, наприклад `uav-labs`, відкрий там термінал і перетвори лог на дві таблиці: `mavlogdump.py --types MAG --format csv log.bin > MAG.csv` і `mavlogdump.py --types BAT --format csv log.bin > BAT.csv`, підставивши ім'я свого файлу замість `log.bin`. Якщо на апараті два компаси, залиш той, який перевіряєш: додай до першої команди `--condition "MAG.I==0"` (або 1). Якщо батарей дві (задано `BATT2_MONITOR`), у `BAT.csv` перемішаються рядки обох, тож до другої команди теж додай `--condition "BAT.Inst==0"`. Збережи блок як `emi.py` у тій самій теці й набери `python3 emi.py`. Він рахує величину поля |B| для кожного відліку компаса, бере струм батареї в ті самі моменти, проводить пряму |B| від струму й друкує один рядок; прогін на вигаданому лозі дав `|B| at rest 458 mGauss, slope 1.14 mGauss/A, interference at max current 9 %`. Останнє число порівняй із межами в еталонній відповіді нижче; там само пояснено, що означає `nan` у першому числі.
 
 ### Крок 3. GPS
 5 хвилин на землі: NSats і HDOP за умов: усе вимк, крім FC+GPS → +VTX → +companion → +камера. Пропелери зняті: польотна батарея підключена, апарат можна заармити. Антену VTX ставлять до подавання на нього живлення. Таблиця. Винуватець — той, у кого NSats падає ≥ 2 або HDOP помітно зростає. Якщо є u-center: ті самі кроки, але записувати середній C/N0 за видимими супутниками — різницю видно вже на 3–5 дБ.
