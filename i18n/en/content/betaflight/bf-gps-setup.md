@@ -113,7 +113,11 @@ More consequences of the code. Galileo is switched only with the old UBX-CFG-GNS
 - On arming NAV-SAT is turned off until reboot: the satellite list on the GPS tab “freezes”, and that is normal.
 
 ### Heading without a compass, and the compass itself
-Without a magnetometer yaw is integrated by the gyro from power-up. `imu.c` corrects it from the GPS course over ground with a fix, more than 4 satellites and after the speed has first exceeded 1 m/s. The weight: 0 at 0 m/s, ∝ v² up to 1 m/s, linear up to ×10 at 10 m/s; it is multiplied by the forward pitch tilt (0 when level or tilted back, ×1 at 45°); a roll of more than 12° and the yaw stick suppress it. The home arrow is drawn as `direction to home − yaw`, so until the first straight pass it lies. The documentation says: fly 30–50 m straight at more than 1–2 m/s, then trust the arrow.
+Without a magnetometer yaw is integrated by the gyro from power-up. `imu.c` corrects it from the GPS course over ground with a fix, more than 4 satellites and after the speed has first exceeded 1 m/s. The weight:
+- 0 at 0 m/s, ∝ v² up to 1 m/s, linear up to ×10 at 10 m/s
+- it is multiplied by the forward pitch tilt (0 when level or tilted back, ×1 at 45°)
+- a roll of more than 12° and the yaw stick suppress it
+The home arrow is drawn as `direction to home − yaw`, so until the first straight pass it lies. The documentation says: fly 30–50 m straight at more than 1–2 m/s, then trust the arrow.
 
 The compass is a build option (selected separately in Cloud Build; this is so in both 4.5 and 2025.12). On a 5″ it is usually not fitted: the field from tens of amps in the power wires and ESCs gets in the way more than the compass helps; the documentation advises against enabling it without a log of a “square” with clean 90° turns. If there is one, you need `align_mag`, calibration from Betaflight App (15 s to start rotating, then 30 s in all axes), `mag_declination` in 0.1°, and a comparison with a phone (true north) within 10°. A healthy compass turns off the GPS course correction; Rescue itself turns the compass off if it does not get closer to home for 30 s.
 
@@ -128,7 +132,12 @@ The compass is a build option (selected separately in Cloud Build; this is so in
 | Altitude | `osd_altitude_pos` | a blend of baro and GPS (`position.c`) |
 | Warnings | `osd_warnings_pos` | `RESCUE N/A` (Rescue is configured but unavailable), `RESCUE OFF` |
 
-The minimum: satellites, the home arrow and distance, coordinates, warnings. The coordinates from the last frame of the goggles recording are the best way to find a crashed aircraft.
+The minimum:
+- satellites
+- the home arrow and distance
+- coordinates
+- warnings
+The coordinates from the last frame of the goggles recording are the best way to find a crashed aircraft.
 
 CRSF/ELRS telemetry (question No. 47): the GPS frame is sent with `feature GPS` unless all four of `telemetry_disabled_lat_long`, `_ground_speed`, `_heading`, `_altitude` are ON; the sensors in EdgeTX come through “Discover new”. In 4.5 the mode on the radio is `WAIT` while the aircraft is not armed and there is no fix or home. 2025.12 has no `WAIT`: while disarmed the mode gets a suffix, `!` while arming is blocked (with GPS Rescue configured and no fix that is the GPS arming flag, unless `gps_rescue_allow_arming_without_fix = ON`), `?` when arming is allowed but there is no 3D fix and fewer than `gps_rescue_min_sats` satellites, `*` when ready (`telemetry/crsf.c`, `fc/core.c`). Home does not change the suffix. There is no home before the first arm, and with `gps_set_home_point_once = OFF` it is erased on every disarm, so `WAIT` (4.5) on the ground is normal; in 2025.12 expect `!` until the fix and satellites are there.
 
@@ -161,7 +170,11 @@ The `gps_*` variables are the same in 4.5 and 2025.12 (according to `cli/setting
 > - **Safety:** propellers off for items 1–5, GPS Rescue only after this procedure; first flight with Rescue off: nobody along the 100 m path, 5–10 m high; abort (turn back, land) on: arrow unsettled after 80 m, under 8 satellites, `RESCUE N/A`, hover speed over 1 m/s in calm air
 
 ### Step 1. A UBX parser following the 4.5 rules and a check on a real recording
-**What this lab is.** The GPS module of a quad sends its position to the flight controller as binary UBX messages. `gps_lab.py` is a Python program that reads those messages exactly the way Betaflight 4.5 does, so on your computer, with no drone, you see what the flight controller would see: how many satellites, how precise the position is, how long the first fix takes and how loaded the serial port is.
+**What this lab is.** The GPS module of a quad sends its position to the flight controller as binary UBX messages. `gps_lab.py` is a Python program that reads those messages exactly the way Betaflight 4.5 does, so on your computer, with no drone, you see what the flight controller would see:
+- how many satellites
+- how precise the position is
+- how long the first fix takes
+- how loaded the serial port is
 
 **Where to put it and what to install.** Create a folder, for example `gps-lab`, and paste the four code blocks of this lab one after another into one file there, `gps_lab.py`. It needs Python 3 and numpy (`python3 -m pip install numpy`; on Windows, `py -m pip install numpy`). Download the test recording with the `curl` command below into the same folder and run `python3 gps_lab.py out pygpsdata-MIXED.log`: `out` is the folder where the script writes its synthetic files, and the second argument is the real recording to check. If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment in that folder first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again.
 

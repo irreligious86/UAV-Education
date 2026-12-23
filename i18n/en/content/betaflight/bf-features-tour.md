@@ -127,7 +127,13 @@ Horizon: setpoint = acro·(1 − s) + angle·s, where s = `horizon_level_strengt
 
 {{diagram:chart-bf-horizon-strength|In Horizon (4.5 and 2025.12) leveling fades linearly toward a 135° inclination and toward 75 % of stick travel: at half stick near level only a third of the strength remains (0.25 of 0.75), and upside down the aircraft flies as in ACRO.}}
 
-Renames 4.4 → 4.5: `level_limit` (55, up to 90) → `angle_limit` (60; up to 85 in 4.5, up to 80 in 2025.12); `angle_level_strength` → `angle_p_gain`; `horizon_transition` → `horizon_limit_sticks`; `horizon_tilt_effect` and `horizon_tilt_expert_mode` → `horizon_limit_degrees`; `roll_level_expo`/`pitch_level_expo` were removed, and the rates play their role. An old `diff all` from 4.4 will not apply these lines. 2025.12 added `angle_pitch_offset` (only in a WING build), and in POS HOLD mode the angle requested by the stick is limited to half of `ap_max_angle`.
+Renames 4.4 → 4.5:
+- `level_limit` (55, up to 90) → `angle_limit` (60; up to 85 in 4.5, up to 80 in 2025.12)
+- `angle_level_strength` → `angle_p_gain`
+- `horizon_transition` → `horizon_limit_sticks`
+- `horizon_tilt_effect` and `horizon_tilt_expert_mode` → `horizon_limit_degrees`
+- `roll_level_expo`/`pitch_level_expo` were removed, and the rates play their role
+An old `diff all` from 4.4 will not apply these lines. 2025.12 added `angle_pitch_offset` (only in a WING build), and in POS HOLD mode the angle requested by the stick is limited to half of `ap_max_angle`.
 
 One more feature from this group (it appeared in 4.5) is EZ landing: with `mixer_type = EZLANDING` the mixer limits the “throttle raise for the sake of the PID” (what airmode does) at low throttle, with the sticks near center and low GPS speed. The thresholds are `ez_landing_threshold/limit/speed` (25/15/50). The aircraft bounces less on landing. Without this mixer type the variables do nothing.
 
@@ -203,7 +209,11 @@ The documentation advises 30–40 for a 5″. Before enabling dynamic idle on wh
 | `pinio_box` | 255,255,255,255 | `permanentId` | which mode drives PINIO1–4 |
 | `box_user_1_name` … `_4_name` | empty | up to 16 characters | the names of USER1–4 |
 
-Features: `feature 3D`, `feature MOTOR_STOP`, `feature ANTI_GRAVITY` (on), `feature AIRMODE` (on).
+Features:
+- `feature 3D`
+- `feature MOTOR_STOP`
+- `feature ANTI_GRAVITY` (on)
+- `feature AIRMODE` (on)
 
 ### Place in the system
 
@@ -222,7 +232,11 @@ Features: `feature 3D`, `feature MOTOR_STOP`, `feature ANTI_GRAVITY` (on), `feat
 > - **Typical errors:** 30° at half stick (a linear Angle was calculated, not your rates); no eRPM (the dynamic idle target is silently zeroed); turtle switched on after ARM (the motors spin forward)
 > - **Safety:** props off until item 3, smoke stopper; 3D props only after the four-point check; turtle: nobody within 15 m (30 m for 7″+), stop after three bursts or a hot motor; launch control: nobody within 30 m or along 100 m ahead; dynamic idle: after items 1–4, from 40 m, cut ≤ 2 s, catch at 50 %, wind under 5 m/s; on a tumble or stutter, throttle up
 
-The main path is Python that repeats the firmware math line by line: the same formulas, constants and 4.5 defaults (Betaflight SITL is not built here). How much of this holds for 2025.12: step 1 (Angle, Horizon): the formulas did not change in 2025.12; step 2 (dynamic idle): the controller is the same, but the limit before takeoff there is `motor_idle` (5.5 %), not `dyn_idle_start_increase` (5 %); step 3 (turtle): the 4.5 algorithm, which was replaced in 2025.12 (there is no `crashflip_expo` curve and no subtraction of 20 DShot units). The aircraft and motor models are teaching stand-ins, and they are marked as such. The three blocks below are pasted together into a single file, `lab.py`.
+The main path is Python that repeats the firmware math line by line: the same formulas, constants and 4.5 defaults (Betaflight SITL is not built here). How much of this holds for 2025.12:
+- step 1 (Angle, Horizon): the formulas did not change in 2025.12
+- step 2 (dynamic idle): the controller is the same, but the limit before takeoff there is `motor_idle` (5.5 %), not `dyn_idle_start_increase` (5 %)
+- step 3 (turtle): the 4.5 algorithm, which was replaced in 2025.12 (there is no `crashflip_expo` curve and no subtraction of 20 DShot units)
+The aircraft and motor models are teaching stand-ins, and they are marked as such. The three blocks below are pasted together into a single file, `lab.py`.
 
 **How to run it.** The three Python blocks of steps 1–3 are one script, `lab.py`, in three parts: copy them one after another, in order, into a file `lab.py` in any folder and run `python3 lab.py` (on Windows, `py lab.py`). It needs only Python 3 and its standard library, with no flight controller and no Betaflight build. It prints parts 1a–1c, 2a–2b and 3 in one go, and its output should match the blocks below line for line; that is also how you check that you copied it correctly. For your own rates, `dyn_idle_min_rpm` or `crashflip_expo`, change the default values in the script and run it again.
 
@@ -512,7 +526,13 @@ Part 3. Crash flip DShot outputs (0 = stop; 48..2047 throttle), crashflip_expo 3
 What you see: 10 % of stick is in the deadband. Roll right drives the right pair, pitch forward the front pair, a diagonal M2 alone, yaw M2+M3. Full stick is 2027 out of 2047, almost full throttle into a jammed prop. `crashflip_motor_percent = 30` spins up the second side at 30 % of the first. `crashflip_expo = 0` gives a power of 0.53 instead of 0.41 at 60 % of stick: expo softens the start of the travel but does not limit the maximum.
 
 ### Step 4. Configuration in the CLI (a procedure from the source, not run on hardware)
-The line format is `cliAux()` (`cli/cli.c`), the values are from the mode table. An example layout: ARM on AUX1, ANGLE/HORIZON on a three-position AUX2, turtle on AUX3, launch control on AUX4, BEEPER on AUX5, PARALYZE on AUX6.
+The line format is `cliAux()` (`cli/cli.c`), the values are from the mode table. An example layout:
+- ARM on AUX1
+- ANGLE/HORIZON on a three-position AUX2
+- turtle on AUX3
+- launch control on AUX4
+- BEEPER on AUX5
+- PARALYZE on AUX6
 
 ```text
 aux 0 0 0 1700 2100 0 0
@@ -540,7 +560,10 @@ Props are off until item 3. The battery on the bench goes through a smoke stoppe
 
 **2. 3D, only without props and with a separate configuration.** The ESC is in Bidirectional, `feature 3D`, `save`. Throttle to center, ARM. Up runs the motors forward, down runs them in reverse, and center gives idle in the direction the stick came from. Check every motor in both directions, by number. ARM off: the motors stop instantly at any throttle. Symmetrical 3D props go on only after this.
 
-**3. Turtle on grass, props on.** The aircraft is on its back in the grass, with nobody within 15 m (30 m for 7″+). Turtle, ARM, roll toward the flip in bursts of 0.5–1 s; once it has flipped, disarm, turtle off, ARM. Abort: it has not flipped in three bursts (walk); a burning smell or a motor hot to the touch; after the flip the motors spin in reverse (the switch was forgotten; disarm).
+**3. Turtle on grass, props on.** The aircraft is on its back in the grass, with nobody within 15 m (30 m for 7″+). Turtle, ARM, roll toward the flip in bursts of 0.5–1 s; once it has flipped, disarm, turtle off, ARM. Abort:
+- it has not flipped in three bursts (walk)
+- a burning smell or a motor hot to the touch
+- after the flip the motors spin in reverse (the switch was forgotten; disarm)
 
 **4. Launch control on a level area.** Nobody within 30 m and nobody along a 100 m lane ahead of the aircraft; after the launch level off and land; disarm if it tumbles. ACRO, the LAUNCH CONTROL switch, ARM: the OSD shows `LAUNCH 0`. With the pitch stick, tilt the aircraft onto its battery by 20–30° and release: the angle holds within ±5° for 5 s, and the motors do not spin up (if they do, `launch_control_gain` is too high). Smoothly add throttle: within 10 % of the threshold the OSD blinks, and above 20 % the aircraft leaves forward in ACRO. Abort: a tumble over the nose (a smaller angle or `launch_angle_limit`), the aircraft creeps along the ground, there is no `LAUNCH` in the OSD (see the conditions in the theory).
 

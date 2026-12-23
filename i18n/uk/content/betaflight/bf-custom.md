@@ -17,7 +17,7 @@ related:
   - bf-led-buzzer
 next: []
 source: i18n/en/content/betaflight/bf-custom.md
-source_hash: 203c4ea93814
+source_hash: d74766b84f35
 ---
 
 ## summary
@@ -104,10 +104,27 @@ Configurator 10.10 за списком опцій іще й **ховає вкл�
 {{lesson:bf-cli|Як зберігати `diff all`, читати `dump` і автоматизувати перевірки CLI — там докладно.}}
 
 ### Чого немає у збірці, того немає ніде
-Головний ризик власної збірки в тому, що помилки мовчать. Прапорець `USE_*` прибирає код цілком: параметри, команди CLI, елементи OSD, режими. Прошивка при цьому завантажується й літає, просто функції немає. Найпідступніші — таблиці значень: імена протоколів у `serialrx_provider` і `motor_pwm_protocol` одні на всі збірки. Тому `set serialrx_provider = CRSF` і `set motor_pwm_protocol = DSHOT600` приймаються без помилки і у збірці без CRSF або DShot, а приймач і мотори мовчать, і це схоже на помилку проводки (`bf-ports`). Зникають зовсім параметри підсистеми (`dshot_bidir`, `gps_*`) і команди (`servo`, `smix`, `led`, `gpspassthrough`). Якщо збірка не влазить, компонувальник GNU ld повідомляє, що регіон `FLASH1` переповнено на N байтів; заповнення кожного регіону друкує `-Wl,--print-memory-usage` (`Makefile:295`).
+Головний ризик власної збірки в тому, що помилки мовчать. Прапорець `USE_*` прибирає код цілком:
+- параметри
+- команди CLI
+- елементи OSD
+- режими
+Прошивка при цьому завантажується й літає, просто функції немає. Найпідступніші — таблиці значень: імена протоколів у `serialrx_provider` і `motor_pwm_protocol` одні на всі збірки. Тому `set serialrx_provider = CRSF` і `set motor_pwm_protocol = DSHOT600` приймаються без помилки і у збірці без CRSF або DShot, а приймач і мотори мовчать, і це схоже на помилку проводки (`bf-ports`). Зникають зовсім параметри підсистеми (`dshot_bidir`, `gps_*`) і команди (`servo`, `smix`, `led`, `gpspassthrough`). Якщо збірка не влазить, компонувальник GNU ld повідомляє, що регіон `FLASH1` переповнено на N байтів; заповнення кожного регіону друкує `-Wl,--print-memory-usage` (`Makefile:295`).
 
 ### Відновлення конфігу після зміни збірки
-`diff all` улаштовано так (`cli.c:6197–6376`): рядок версії, `batch start`, `defaults nosave` (скидання до типових значень), потім `board_name`, `manufacturer_id`, `resource`, `feature`, `serial`, `set` за розділами, профілі й наприкінці `save`. Поки йде batch, **будь-яка** помилка позначає весь пакет. Рядок із неіснуючим параметром дає `INVALID NAME`, відсутня команда — `###ERROR IN input: UNKNOWN COMMAND, TRY 'HELP'###`. Тоді `save` наприкінці не зберігає нічого і друкує:
+`diff all` улаштовано так (`cli.c:6197–6376`):
+1. рядок версії
+2. `batch start`
+3. `defaults nosave` (скидання до типових значень)
+4. потім `board_name`
+5. `manufacturer_id`
+6. `resource`
+7. `feature`
+8. `serial`
+9. `set` за розділами
+10. профілі
+11. наприкінці `save`
+Поки йде batch, **будь-яка** помилка позначає весь пакет. Рядок із неіснуючим параметром дає `INVALID NAME`, відсутня команда — `###ERROR IN input: UNKNOWN COMMAND, TRY 'HELP'###`. Тоді `save` наприкінці не зберігає нічого і друкує:
 
 - `###ERROR IN save: ERRORS WERE DETECTED - PLEASE REVIEW BEFORE CONTINUING###`
 - `###ERROR IN save: PLEASE FIX ERRORS THEN 'SAVE'###`
@@ -205,7 +222,18 @@ ls build/MatekF405-Wing/bin/             # arduplane.apj / .bin / .hex
 Вимкнення функції: додати в `hwdef.dat` плати (або в окремий файл extra hwdef) рядок виду `define AP_<FEATURE>_ENABLED 0`, перезібрати, перевірити розмір у виводі збирання. Для першого досвіду простіше Custom Firmware Builder на сайті.
 
 ### Крок 1. Вправа без заліза: перенесення `diff all` в іншу збірку
-Ситуація. На F405 стояла хмарна збірка 4.5.3 з GPS, LED-стрічкою, DShot і аналоговим OSD. GPS зняли, стрічку й серви теж, і зібрали нову прошивку без `GPS`, `LED_STRIP` і `SERVOS`. У нову збірку вставляють старий `diff all`; у ньому, серед іншого, такі рядки: `feature GPS`, `feature LED_STRIP`, `led 0 0,0::C:0`, `set serialrx_provider = CRSF`, `set motor_pwm_protocol = DSHOT600`, `set dshot_bidir = ON`, `set gps_provider = UBLOX`, `set gps_rescue_min_sats = 7`, `set ledstrip_profile = STATUS`, `set osd_vbat_pos = 2401`, наприкінці `save`.
+Ситуація. На F405 стояла хмарна збірка 4.5.3 з GPS, LED-стрічкою, DShot і аналоговим OSD. GPS зняли, стрічку й серви теж, і зібрали нову прошивку без `GPS`, `LED_STRIP` і `SERVOS`. У нову збірку вставляють старий `diff all`; у ньому, серед іншого, такі рядки:
+- `feature GPS`
+- `feature LED_STRIP`
+- `led 0 0,0::C:0`
+- `set serialrx_provider = CRSF`
+- `set motor_pwm_protocol = DSHOT600`
+- `set dshot_bidir = ON`
+- `set gps_provider = UBLOX`
+- `set gps_rescue_min_sats = 7`
+- `set ledstrip_profile = STATUS`
+- `set osd_vbat_pos = 2401`
+- наприкінці `save`
 
 Передбач для кожного рядка: прийметься, `unavailable`, `INVALID NAME` чи `UNKNOWN COMMAND`, — і чи збережеться конфіг. Потім звір прогноз зі скриптом.
 
