@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-23T09:16:05+00:00",
- "head": "e3f82688",
+ "generated_at": "2026-12-23T10:06:09+00:00",
+ "head": "c26b4108",
  "totals": {
   "day": "2026-12-23",
   "date": "2026-12-23T23:59:59Z",
-  "commits": 41,
+  "commits": 42,
   "modules_added": 0,
-  "modules_touched": 67,
-  "content_lines_added": 599,
-  "content_lines_removed": 192,
+  "modules_touched": 71,
+  "content_lines_added": 623,
+  "content_lines_removed": 213,
   "fc_errors": 0,
   "fc_imprecise": 0,
   "fc_nits": 0,
   "modules_total": 191,
-  "words_total": 863449,
+  "words_total": 863948,
   "diagrams_total": 385,
-  "commits_total": 895,
+  "commits_total": 896,
   "fc_errors_total": 241,
   "fc_imprecise_total": 380,
   "fc_nits_total": 340
@@ -609,16 +609,16 @@
   {
    "day": "2026-12-23",
    "date": "2026-12-23T23:59:59Z",
-   "commits": 41,
+   "commits": 42,
    "modules_added": 0,
-   "modules_touched": 67,
-   "content_lines_added": 599,
-   "content_lines_removed": 192,
+   "modules_touched": 71,
+   "content_lines_added": 623,
+   "content_lines_removed": 213,
    "fc_errors": 0,
    "fc_imprecise": 0,
    "fc_nits": 0,
    "modules_total": 191,
-   "words_total": 863449,
+   "words_total": 863948,
    "diagrams_total": 385
   }
  ],
@@ -3988,7 +3988,7 @@
    "section": "ardupilot",
    "title": "ArduPilot",
    "modules": 26,
-   "words": 127401
+   "words": 127688
   },
   {
    "day": "2026-12-23",
@@ -4016,7 +4016,7 @@
    "section": "electronics",
    "title": "Электроника и радио",
    "modules": 13,
-   "words": 57985
+   "words": 58453
   },
   {
    "day": "2026-12-23",
@@ -4037,7 +4037,7 @@
    "section": "inav",
    "title": "INAV",
    "modules": 17,
-   "words": 83479
+   "words": 83223
   },
   {
    "day": "2026-12-23",
@@ -6214,7 +6214,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "inav",
+   "section": "px4",
    "modules": [
     "inav-gps",
     "inav-intro",
@@ -7426,7 +7426,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "px4",
    "modules": [
     "ap-logs",
     "data-python",
@@ -7452,7 +7452,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "px4",
    "modules": [
     "ap-tuning",
     "f-components-choice",
@@ -7504,7 +7504,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "px4",
    "modules": [
     "comp-esp32",
     "est-gnss",
@@ -8494,7 +8494,7 @@
    "diagram_scripts": 0,
    "task_banks": 3,
    "quiz_banks": 4,
-   "section": "foundation",
+   "section": "electronics",
    "modules": [
     "diag-troubleshooting",
     "el-measure",
@@ -9854,7 +9854,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "betaflight",
+   "section": "px4",
    "modules": [
     "ap-intro",
     "bf-intro",
@@ -11973,7 +11973,7 @@
    "diagram_scripts": 3,
    "task_banks": 3,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "electronics",
    "modules": [
     "aero-wing",
     "eng-systems",
@@ -20263,7 +20263,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "foundation",
+   "section": "electronics",
    "modules": [
     "el-dronecan",
     "ops-field"
@@ -24232,7 +24232,7 @@
    "diagram_scripts": 1,
    "task_banks": 0,
    "quiz_banks": 1,
-   "section": "companion",
+   "section": "electronics",
    "modules": [
     "el-kicad",
     "eng-docs"
@@ -25069,7 +25069,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "link",
+   "section": "electronics",
    "modules": [
     "el-dronecan",
     "link-telemetry-radios"
@@ -25546,7 +25546,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "ros2",
+   "section": "betaflight",
    "modules": [
     "bf-cli-automation",
     "est-kalman",
@@ -25621,7 +25621,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "companion",
+   "section": "px4",
    "modules": [
     "mav-component",
     "px4-ros2"
@@ -25938,7 +25938,7 @@
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "design",
+   "section": "px4",
    "modules": [
     "des-thrust-stand",
     "px4-companion-jetson",
@@ -26210,41 +26210,20 @@
    "kind": "fix"
   },
   {
-   "sha": "a2399595",
-   "date": "2026-12-23T09:51:35+02:00",
+   "sha": "45d7b2e8",
+   "date": "2026-12-23T08:00:12+00:00",
    "day": "2026-12-23",
-   "subject": "Merge pull request #144 from irreligious86/claude/project-thread-kjjnv4",
-   "modules_touched": 0,
-   "content_lines_added": 0,
-   "content_lines_removed": 0,
-   "i18n_files": 2,
-   "diagram_scripts": 0,
-   "task_banks": 0,
-   "quiz_banks": 0,
-   "section": "",
-   "modules": [],
-   "fc_errors": 0,
-   "fc_imprecise": 0,
-   "fc_nits": 0,
-   "modules_added": 0,
-   "modules_added_ids": [],
-   "kind": "i18n"
-  },
-  {
-   "sha": "df9f95ee",
-   "date": "2026-12-23T08:09:29+00:00",
-   "day": "2026-12-23",
-   "subject": "inav-setup-scratch: explain where to run and how to read each practice block (RU/UK/EN)",
+   "subject": "Explain where to type and save the ap-lua lab files and what the SITL harness needs (EN/RU/UK)",
    "modules_touched": 1,
-   "content_lines_added": 13,
+   "content_lines_added": 7,
    "content_lines_removed": 1,
    "i18n_files": 2,
    "diagram_scripts": 0,
    "task_banks": 0,
    "quiz_banks": 0,
-   "section": "inav",
+   "section": "ardupilot",
    "modules": [
-    "inav-setup-scratch"
+    "ap-lua"
    ],
    "fc_errors": 0,
    "fc_imprecise": 0,
@@ -26254,10 +26233,10 @@
    "kind": "fix"
   },
   {
-   "sha": "3a6014ff",
-   "date": "2026-12-23T08:36:03+00:00",
+   "sha": "80c5acad",
+   "date": "2026-12-23T08:33:10+00:00",
    "day": "2026-12-23",
-   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-inav-setup-scratch",
+   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-ap-lua",
    "modules_touched": 2,
    "content_lines_added": 64,
    "content_lines_removed": 31,
@@ -26278,8 +26257,8 @@
    "kind": "deepen"
   },
   {
-   "sha": "b768a42d",
-   "date": "2026-12-23T08:37:27+00:00",
+   "sha": "836b94f2",
+   "date": "2026-12-23T08:34:33+00:00",
    "day": "2026-12-23",
    "subject": "Republish after merging main",
    "modules_touched": 0,
@@ -26299,10 +26278,10 @@
    "kind": "infra"
   },
   {
-   "sha": "ff0fbe71",
-   "date": "2026-12-23T08:53:07+00:00",
+   "sha": "e2b6655c",
+   "date": "2026-12-23T08:50:16+00:00",
    "day": "2026-12-23",
-   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-inav-setup-scratch",
+   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-ap-lua",
    "modules_touched": 1,
    "content_lines_added": 33,
    "content_lines_removed": 21,
@@ -26322,8 +26301,8 @@
    "kind": "fix"
   },
   {
-   "sha": "ef0c7ba6",
-   "date": "2026-12-23T08:54:25+00:00",
+   "sha": "f43e1832",
+   "date": "2026-12-23T08:51:38+00:00",
    "day": "2026-12-23",
    "subject": "Republish after merging main",
    "modules_touched": 0,
@@ -26343,10 +26322,10 @@
    "kind": "infra"
   },
   {
-   "sha": "e3f82688",
-   "date": "2026-12-23T09:14:49+00:00",
+   "sha": "886075f8",
+   "date": "2026-12-23T09:13:26+00:00",
    "day": "2026-12-23",
-   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-inav-setup-scratch",
+   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-ap-lua",
    "modules_touched": 1,
    "content_lines_added": 3,
    "content_lines_removed": 1,
@@ -26357,6 +26336,54 @@
    "section": "electronics",
    "modules": [
     "el-measure"
+   ],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "fix"
+  },
+  {
+   "sha": "5a29330b",
+   "date": "2026-12-23T09:14:46+00:00",
+   "day": "2026-12-23",
+   "subject": "Republish after merging main",
+   "modules_touched": 0,
+   "content_lines_added": 0,
+   "content_lines_removed": 0,
+   "i18n_files": 0,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "",
+   "modules": [],
+   "fc_errors": 0,
+   "fc_imprecise": 0,
+   "fc_nits": 0,
+   "modules_added": 0,
+   "modules_added_ids": [],
+   "kind": "infra"
+  },
+  {
+   "sha": "c26b4108",
+   "date": "2026-12-23T10:04:48+00:00",
+   "day": "2026-12-23",
+   "subject": "Merge remote-tracking branch 'origin/main' into claude/explain-ap-lua",
+   "modules_touched": 5,
+   "content_lines_added": 30,
+   "content_lines_removed": 21,
+   "i18n_files": 10,
+   "diagram_scripts": 0,
+   "task_banks": 0,
+   "quiz_banks": 0,
+   "section": "electronics",
+   "modules": [
+    "bf-cli-automation",
+    "el-emi",
+    "el-power-design",
+    "inav-blackbox",
+    "inav-gps"
    ],
    "fc_errors": 0,
    "fc_imprecise": 0,

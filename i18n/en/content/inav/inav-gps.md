@@ -135,6 +135,8 @@ set nav_rth_allow_landing = ALWAYS
 save
 ```
 
+**Where to type this.** These are settings for the CLI of INAV Configurator: connect the board over USB with the props off, open the CLI tab, paste the four lines and press Enter; `save` writes them and reboots the board. They decide where and how high the aircraft flies home when you switch RTH on or the link is lost, so read them back before any flight: after the reboot, open the CLI tab again and type `get nav_rth`, which lists every setting whose name contains `nav_rth`, and check the three values you set. The next paragraph says what the numbers mean; the exercise after it shows what each `nav_rth_alt_mode` does.
+
 The altitude is in centimeters: 5000 = 50 m. Landing is set by `nav_rth_allow_landing`; for a fixed wing it is usually `FS_ONLY` or NEVER with loitering.
 
 **An exercise without hardware: what RTH will do.** All the answers follow from the theory of this module; work them out on paper.
