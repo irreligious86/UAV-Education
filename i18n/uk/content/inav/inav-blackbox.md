@@ -26,7 +26,7 @@ related:
 next:
   - inav-missions
 source: i18n/en/content/inav/inav-blackbox.md
-source_hash: 8a086674cc1b
+source_hash: 5cf35f1262f1
 ---
 
 ## summary
@@ -233,8 +233,11 @@ python make_bbcsv.py LOG00001.01.csv                  # дефекти з 40 с,
 python make_bbcsv.py clean.01.csv --clean             # та сама місія без дефектів, RTH перемикачем
 python bb_report.py LOG00001.01.csv --acc1g 4096; echo rc=$?   # rc=1, є FAIL
 python bb_report.py clean.01.csv --acc1g 4096; echo rc=$?      # rc=0
-python -m pytest -q tests                             # 5 passed
+python -m pytest -q tests                             # 7 passed
 ```
+
+**Де це запускати.** `examples/inav-blackbox-report` — тека репозиторію курсу: отримай її командою `git clone https://github.com/irreligious86/UAV-Education.git` і починай із теки `UAV-Education` (у Linux, macOS або WSL). Обидва скрипти використовують лише стандартну бібліотеку Python; для останнього рядка потрібен pytest (`python3 -m pip install pytest`, у віртуальному середовищі, якщо pip відповідає `externally-managed-environment`, як у `tools-overview`). Ні плата, ні симулятор не потрібні: `make_bbcsv.py` пише вигаданий політ на 104 с у тому самому форматі CSV, який друкує `blackbox_decode --merge-gps`, із закладеними дефектами або, з `--clean`, без них, а `bb_report.py` читає такий CSV і друкує по рядку на кожну перевірку. У Linux набирай `python3` там, де в блоці написано `python`. Кожен рядок звіту починається з `info`, `WARN` або `FAIL`, далі перевірка і що вона знайшла, час у секундах; `rc=1` після першого звіту означає, що є хоча б один FAIL, `rc=0` після чистого — що немає жодного. Перевірено під час написання цього тексту: лог із дефектами дає 3 рядки FAIL (rx, vibration, gps) і `rc=1`, чистий політ — лише рядки `info` і `rc=0`, а тести друкують `7 passed`.
+
 Звір вивід із розібраним прикладом вище. Потім зміни один поріг (`--set vibe_ratio_fail=4`) і подивись, який рядок змінив статус. Відкрий CSV у таблиці або PlotJuggler і знайди очима те, що знайшов скрипт: зростання `accVib` у 40 с, `motor[2]` вище за інші, провал `GPS_numSat` у 52 с, зміну `failsafePhase` у 70.6 с.
 
 Питання до кроку: у чистому польоті RTH теж є, але звіт не пише `RTH by failsafe`. Чому? Відповідь — у `flightModeFlags` чистого польоту після 70.6 с.
