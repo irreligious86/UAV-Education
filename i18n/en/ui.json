@@ -1456,8 +1456,8 @@
  "Как устроен курс и как учиться": "How the course is built and how to study",
  "Схема крупнее": "Diagram, enlarged",
  "Вернуть размер": "Back to normal size",
- "Правый клик или Esc — вернуть. Схему можно прокручивать.": "Right click or Esc to go back. The diagram scrolls.",
- "Увеличить схему в 3 раза (правый клик по схеме)": "Enlarge the diagram 3× (right click on it)",
  "уроков: {n}": "lessons: {n}",
- "{n} ур.": "{n} lessons"
+ "{n} ур.": "{n} lessons",
+ "Правый клик или Esc — вернуть. Тяни схему мышью, чтобы сдвинуть.": "Right click or Esc to go back. Drag the diagram to move it.",
+ "Увеличить схему (правый клик по схеме)": "Enlarge the diagram (right click on it)"
 }
