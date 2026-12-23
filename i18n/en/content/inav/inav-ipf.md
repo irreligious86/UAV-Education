@@ -183,6 +183,8 @@ logic 1 1 0 25 0 3 0 0 0
 save
 ```
 
+**Where to type this.** In INAV Configurator, connect the board over USB, open the CLI tab and paste the three lines; `save` writes them and reboots the board. Props off, as in the whole lab. Then open the Programming tab: rules 0 and 1 from step 1 should be there with the same values, and the tab shows the state of each rule live. If the CLI answers a line with `### ERROR`, that line has a wrong number of fields or a number this firmware version does not know.
+
 The format: `logic <rule> <enabled> <activator> <operation> <A type> <A value> <B type> <B value> <flags>`. Here operation 2 is GREATER_THAN, 25 is SET_VTX_POWER_LEVEL, flight operand 1 is the home distance (m). The numbers are checked against `programming/logic_condition.h` 9.1.0; in 8.0.1 they are the same (in 9.0 new operations and operands were only appended at the end). On another version, check the Programming Framework documentation of that version before pasting.
 
 ### Step 3. A GVAR as state

@@ -20,7 +20,7 @@ related:
 next:
   - per-mapping
 source: i18n/en/content/companion/payload-gimbal.md
-source_hash: 9a048fc1b2b1
+source_hash: 303ff66f9452
 ---
 
 ## summary
@@ -135,6 +135,9 @@ def look(pitch, yaw, lock_yaw=False):
 look(-90, 0)          # надир
 look(-30, 45, True)   # 45° от севера, удерживать при развороте
 ```
+
+**Как запустить.** Это небольшая программа на Python, которая говорит с автопилотом по MAVLink и поворачивает подвес. Сначала запусти ArduPilot SITL с симулированным подвесом из шага 1; реальный аппарат не нужен. Сохрани блок как `gimbal_look.py` в своей папке, поставь библиотеку командой `python3 -m pip install pymavlink` (если pip отвечает `externally-managed-environment`, сначала сделай виртуальное окружение, как в `tools-overview`), открой второй терминал в этой папке и набери `python3 gimbal_look.py`. Скрипт слушает UDP-порт 14550, куда SITL шлёт телеметрию; если порт 14550 уже занят наземной станцией, набери в консоли MAVProxy `output add 127.0.0.1:14551` и поменяй в скрипте 14550 на 14551. Он ждёт первый heartbeat, направляет камеру прямо вниз, затем на 30° вниз и 45° от севера с фиксацией по рысканию и после каждой команды печатает ответ. Хороший ответ выглядит как `COMMAND_ACK {command : 1000, result : 0, …}`: 1000 — это `MAV_CMD_DO_GIMBAL_MANAGER_PITCHYAW`, а result 0 означает ACCEPTED. `None` значит, что за 3 с ответа не пришло: проверь порт и то, что подвес из шага 1 настроен.
+
 Проверить `COMMAND_ACK` = ACCEPTED и положение в `GIMBAL_DEVICE_ATTITUDE_STATUS`. Развернуть аппарат по курсу в обоих режимах и описать разницу. На PX4 без предварительной `MAV_CMD_DO_GIMBAL_MANAGER_CONFIGURE` (взять управление своим sysid/compid) ответ будет `DENIED`: команды принимаются только от источника, у которого управление (`px4-camera-gimbal`).
 
 ### Шаг 4. Миссия с ROI и съёмкой
