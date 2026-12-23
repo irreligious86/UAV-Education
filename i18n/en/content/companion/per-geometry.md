@@ -122,6 +122,8 @@ roll, pitch, yaw, alt = math.radians(5), math.radians(-3), math.radians(30), 60.
 u, v = cg.ground_to_pixel(25.0, -8.0, K, roll, pitch, yaw, alt, R_bc=R, k1=-0.12, k2=0.02)
 print(u, v, cg.pixel_to_ground(u, v, K, roll, pitch, yaw, alt, R_bc=R, k1=-0.12, k2=0.02))
 ```
+**How to run it.** Save the block as `geo_check.py` in `examples/perception/` of the course repository, next to the `camgeo.py` it imports, and run `python3 geo_check.py` there. It needs numpy (`python3 -m pip install numpy`). If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again. It prints one line: the pixel `u v` at which the camera sees the ground point 25 m north and 8 m west of the point under the camera, about `463.2 374.5`, and then that pixel turned back into a ground point, which must be `[25. -8.]` again: the chain closes. For the error budget below, keep this `u, v` and call `cg.pixel_to_ground` again with one input changed, for example `roll + math.radians(1)`, `alt * 1.05`, or `k1=0, k2=0` for forgotten distortion; how far the new point lands from (25, −8) is that row of the table.
+
 Then introduce errors one at a time: roll +1°, altitude +5 %, distortion forgotten, a 50 ms time offset at an angular rate of 60°/s. For each, compute how far the ground point moves: that is your error budget. Put it in a table.
 
 ### Step 3. Real-world check

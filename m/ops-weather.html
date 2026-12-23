@@ -132,6 +132,7 @@ da = density_alt(2000, 30)
 r = rho(da) / 1.225
 print(f&quot;DA {da:.0f} м, ρ/ρ0 {r:.2f}, тяга {r:.0%}, мощность висения {1 / r ** 0.5:.0%}&quot;)
 # DA 3025 м, ρ/ρ0 0.74, тяга 74%, мощность висения 116%</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>Как запустить.</strong> Сохрани блок как <code>density_alt.py</code> и запусти <code>python3 density_alt.py</code>; нужен только Python 3. В таком виде он считает эталонный случай, 2000 м и +30 °C, и печатает строку из последнего комментария. Для своей площадки поменяй два числа в <code>density_alt(2000, 30)</code>: высоту поля в метрах и температуру наружного воздуха в °C. <code>thrust</code> — какую долю тяги на уровне моря даёт тот же винт на тех же оборотах, а <code>hover power</code> — во сколько раз больше мощности нужно на висение по сравнению с уровнем моря.</p>
 <h4 id="shag-4-razbor-svodki" class="md-subheading">Шаг 4. Разбор сводки</h4>
 <p>Взять текущие METAR и TAF ближайшего аэродрома, расшифровать по пунктам, перевести ветер в м/с, оценить риск тумана и обледенения по разнице температуры и точки росы.</p>
 <h4 id="shag-5-svoy-list-letim-ne-letim" class="md-subheading">Шаг 5. Свой лист «летим / не летим»</h4>

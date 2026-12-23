@@ -20,7 +20,7 @@ related:
 next:
   - per-landing
 source: i18n/en/content/companion/per-geometry.md
-source_hash: e9f140bb249c
+source_hash: 896c0f861662
 ---
 
 ## summary
@@ -124,6 +124,8 @@ roll, pitch, yaw, alt = math.radians(5), math.radians(-3), math.radians(30), 60.
 u, v = cg.ground_to_pixel(25.0, -8.0, K, roll, pitch, yaw, alt, R_bc=R, k1=-0.12, k2=0.02)
 print(u, v, cg.pixel_to_ground(u, v, K, roll, pitch, yaw, alt, R_bc=R, k1=-0.12, k2=0.02))
 ```
+**Як запустити.** Збережи блок як `geo_check.py` у `examples/perception/` репозиторію курсу, поруч із `camgeo.py`, який він імпортує, і запусти там `python3 geo_check.py`. Потрібен numpy (`python3 -m pip install numpy`). Якщо pip відповідає `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), спочатку зроби віртуальне оточення, як у `tools-overview`: `python3 -m venv .venv`, потім `source .venv/bin/activate`, і постав знову. Він друкує один рядок: піксель `u v`, у якому камера бачить точку землі за 25 м на північ і 8 м на захід від точки під камерою, близько `463.2 374.5`, а потім цей піксель, перетворений назад на точку на землі, — вона має знову бути `[25. -8.]`: ланцюжок замикається. Для бюджету похибок нижче залиш ці `u, v` і знову виклич `cg.pixel_to_ground`, змінивши один вхід, наприклад `roll + math.radians(1)`, `alt * 1.05` або `k1=0, k2=0` для забутої дисторсії; на скільки нова точка відійшла від (25, −8) — це і є рядок таблиці.
+
 Потім внеси похибки по одній: крен +1°, висота +5 %, забута дисторсія, зсув часу на 50 мс за кутової швидкості 60°/с. Для кожної порахуй зміщення точки на землі — це і є твій бюджет похибок. Зведи в таблицю.
 
 ### Крок 3. Реальна перевірка

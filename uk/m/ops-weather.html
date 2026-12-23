@@ -133,6 +133,7 @@ da = density_alt(2000, 30)
 r = rho(da) / 1.225
 print(f&quot;DA {da:.0f} м, ρ/ρ0 {r:.2f}, тяга {r:.0%}, потужність зависання {1 / r ** 0.5:.0%}&quot;)
 # DA 3025 м, ρ/ρ0 0.74, тяга 74%, потужність зависання 116%</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>Як запустити.</strong> Збережи блок як <code>density_alt.py</code> і запусти <code>python3 density_alt.py</code>; потрібен лише Python 3. У такому вигляді він рахує еталонний випадок, 2000 м і +30 °C, і друкує рядок з останнього коментаря. Для свого майданчика зміни два числа в <code>density_alt(2000, 30)</code>: висоту поля в метрах і температуру зовнішнього повітря в °C. <code>thrust</code> — яку частку тяги на рівні моря дає той самий гвинт на тих самих обертах, а <code>hover power</code> — у скільки разів більше потужності потрібно на зависання порівняно з рівнем моря.</p>
 <h4 id="shag-4-razbor-svodki" class="md-subheading">Крок 4. Розбір зведення</h4>
 <p>Взяти поточні METAR і TAF найближчого аеродрому, розшифрувати за пунктами, перерахувати вітер у м/с, оцінити ризик туману й обмерзання за різницею температури й точки роси.</p>
 <h4 id="shag-5-svoy-list-letim-ne-letim" class="md-subheading">Крок 5. Свій аркуш «летимо / не летимо»</h4>
