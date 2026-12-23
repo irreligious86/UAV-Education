@@ -101,6 +101,8 @@ INAV 6.1.0 SITL
 [SOCKET] ::1 connected to UART1
 ```
 
+**Where you see this.** You type nothing here. When you press Start on the SITL tab of Configurator, these lines appear in the console window of that tab. Read them top to bottom: the version, `Configurator only` (no flight simulator is attached), whether `eeprom.bin` with the settings was loaded, and which TCP ports serve UART1 and UART2. The last line means that Configurator has connected to UART1. If you see `Unable to bind socket` instead, another SITL is already running: close it and press Start again. Next, the Mixer tab.
+
 For flight, use the profile “[Standard] RealFlight Flying Wing” (RealFlight with RealFlight Link enabled) or X-Plane with the “AR Wing” aircraft.
 
 ### Step 2. Platform and mixer
@@ -117,6 +119,8 @@ smix 2 2 0 -50 0 -1
 smix 3 2 1 50 0 -1
 save
 ```
+
+**Where to type this.** In the CLI tab of Configurator, prop off: paste the whole block and press Enter. The last line, `save`, stores it and reboots the board; this block and every other `set` block of this lab is entered the same way. `mmix` is the motor (one motor, throttle only), `smix` are the servo rules: rule number, servo number, input (0 roll, 1 pitch), rate in percent. Then go back to the Mixer tab: the diagram must show Flying Wing, and moving the sticks on the radio must move both elevons on the Outputs tab. The direction check itself is the table of step 6.
 
 Elevon 1 gets +50 % roll and +50 % pitch, elevon 2 gets −50 % roll and +50 % pitch: with full roll and full pitch the sum does not exceed 100 %. For an airplane with a tail the preset is “Airplane”: the elevator is 100 % pitch (servo 1), the ailerons are 100 % roll on servos 2 and 3, the rudder is 100 % yaw (servo 4). Check on the Mixer diagram which output the servo physically needs: in INAV 7+ the outputs of one timer must have the same function, and `timer_output_mode` switches a whole timer to AUTO, MOTORS, SERVOS or LED (an output for an LED strip).
 
@@ -147,6 +151,8 @@ elevon 12 deg -> 12.5 mm at trailing edge
 elevon 15 deg -> 15.5 mm at trailing edge
 ```
 
+**How to get these numbers.** The script is not part of the lesson, and you do not need it: it is one formula. In a terminal run `python3 -c "import math; [print(d, round(60*math.sin(math.radians(d)),1)) for d in (8,12,15)]"`, and it prints the same three pairs. Put your own elevon chord in millimetres instead of `60`. Each line reads as: this many degrees of throw is this many millimetres of movement at the trailing edge. Next, hold a ruler at the trailing edge, give full stick and compare with these numbers.
+
 Take the throws from the wing's manual; if there is none, the guideline for the first flight is ±12° in roll. Reduce them through `manual_roll_rate`/`manual_pitch_rate` for MANUAL and through `roll_rate`/`pitch_rate` for the stabilized modes. Do not cut `min`/`max` instead of the throws: then the sum of roll and pitch gets clipped.
 
 ### Step 7. Accelerometer, board alignment and CG
@@ -160,6 +166,8 @@ CG at 18% MAC: 133 mm from root LE
 CG at 20% MAC: 138 mm from root LE
 MAC = 229 mm at y = 276 mm, MAC LE = 92 mm behind root LE
 ```
+
+**How to read this output.** `wing_setup.py` is not shipped with the lesson; the output matters, and you can check it by hand with the aero-wing formulas. The last line comes first: the mean aerodynamic chord (MAC) is 229 mm long and its leading edge lies 92 mm behind the root leading edge. Each CG line is that 92 mm plus a share of the MAC, for example `92 + 0.18 × 229 ≈ 133` mm. All distances are measured along the root chord from its leading edge. Next, mark the three points on the root chord with a pencil.
 
 Mark 126–138 mm on the root chord and aim for 133 mm. Balance with the battery, GPS and camera installed; the forward end of the range is safer for the first flight.
 
