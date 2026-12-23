@@ -6,7 +6,7 @@ FLEET = Path(__file__).resolve().parents[1] / "fleet"
 
 def params():
     out = {}
-    for line in (FLEET / "ArduHEX/ardupilot/params.param").read_text().splitlines():
+    for line in (FLEET / "arduhex/ardupilot/params.param").read_text().splitlines():
         name, value = line.split(",")
         out[name] = value
     return out
