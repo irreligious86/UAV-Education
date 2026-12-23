@@ -53,7 +53,12 @@ A reference total (Oscar Liang's estimate, November 2026): aircraft $100–500, 
 **A gamepad or keyboard instead of a radio?** The simulator will accept them, but the stick travel and centering are different, and you will have to buy a radio anyway. Learn on it from the start.
 
 ### The radio: classes and what to look at
-Minimum requirements: **EdgeTX** firmware, a built-in **ExpressLRS 2.4 GHz** module, Hall-sensor gimbals, USB-C with joystick mode. The current stable EdgeTX is **2.12.5** (October 17, 2026). Radios on STM32F2 have stayed on the 2.11 branch (2.11.8, fixes only), which matters for used gear.
+Minimum requirements:
+- **EdgeTX** firmware
+- a built-in **ExpressLRS 2.4 GHz** module
+- Hall-sensor gimbals
+- USB-C with joystick mode
+The current stable EdgeTX is **2.12.5** (October 17, 2026). Radios on STM32F2 have stayed on the 2.11 branch (2.11.8, fixes only), which matters for used gear.
 
 Prices come from the RadioMaster site and Oscar Liang's articles, November 2026, estimates without shipping and taxes.
 
@@ -271,11 +276,20 @@ Charging five 4S 650 mAh batteries in parallel at 1C: current 5 × 0.65 = 3.25 A
 | “Right away” tools | 40 |
 | **Total** | **716** |
 
-An overrun of $16. Acceptable solutions, each with its price: (a) goggles without diversity for $75 → $631, the remaining $69 goes toward a soldering iron; a worse picture; (b) four batteries → $696, but 12.5 minutes instead of 15; (c) a $35 radio → $686, fewer switches. Unacceptable ones: giving up the cell tester, a parallel board without fuses, a charger without balancing.
+An overrun of $16. Acceptable solutions, each with its price:
+- (a) goggles without diversity for $75 → $631, the remaining $69 goes toward a soldering iron; a worse picture
+- (b) four batteries → $696, but 12.5 minutes instead of 15
+- (c) a $35 radio → $686, fewer switches.
+Unacceptable ones: giving up the cell tester, a parallel board without fuses, a charger without balancing.
 
 Now repeat steps 1–5 for your own job and budget. Take prices from two stores as of today's date and write the date down.
 
-Self-check: the lab is complete when: (1) for the sample assignment your numbers matched steps 3–5: 256 g and 234 g, 3.1 min per battery, 5 batteries for the 15-minute goal, 54.6 W, a total of $716, with a discrepancy of no more than 2 %; (2) your own kit is laid out in the order “radio → video → aircraft → power → tools”, and the reason for each choice is a row from the theory tables (class, compatibility or price); (3) your own compatibility table has seven rows, as in step 2, the ELRS version and the receiver type (SPI or UART) are stated explicitly, and no row is left with “don't know”; (4) for your own kit you have calculated the weight with the battery, the time per battery (t = 0.8 × Q / I), the number of batteries for the goal rounded up, and the charger power (P = U × I), and a repeat calculation with the same formulas agrees to within 2 %; (5) the total does not exceed the budget, or it is written down what was cut and why, and every price has a date and a store next to it.
+Self-check: the lab is complete when:
+1. for the sample assignment your numbers matched steps 3–5: 256 g and 234 g, 3.1 min per battery, 5 batteries for the 15-minute goal, 54.6 W, a total of $716, with a discrepancy of no more than 2 %
+2. your own kit is laid out in the order “radio → video → aircraft → power → tools”, and the reason for each choice is a row from the theory tables (class, compatibility or price)
+3. your own compatibility table has seven rows, as in step 2, the ELRS version and the receiver type (SPI or UART) are stated explicitly, and no row is left with “don't know”
+4. for your own kit you have calculated the weight with the battery, the time per battery (t = 0.8 × Q / I), the number of batteries for the goal rounded up, and the charger power (P = U × I), and a repeat calculation with the same formulas agrees to within 2 %
+5. the total does not exceed the budget, or it is written down what was cut and why, and every price has a date and a store next to it.
 
 **Reference for self-check.** The correct solution of the assignment: analog, a 650 mAh battery (234 g), five batteries (15.6 min), a charger with a 60 W supply (54.6 W needed), a total of $716 and one of the acceptable cuts (a)–(c) with its price. Two common mistakes: the 850 mAh battery is taken because four of them give 16.3 min, but 256 g violates the condition of the job; the 0.8 factor is forgotten, and then it comes out at 3.9 min per battery and it seems that four are enough (15.6 min), though in reality that is 12.5 min. A third one is fitting into $700 by removing the cell tester, the fuses or balancing: the budget adds up, but the kit is unacceptable.
 
