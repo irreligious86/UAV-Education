@@ -19,7 +19,7 @@ related:
 next:
   - bf-blackbox
 source: i18n/en/content/tools/ctl-signals.md
-source_hash: 6384a8a60793
+source_hash: 06ad2c99cece
 ---
 
 ## summary
@@ -91,6 +91,7 @@ f, P = signal.welch(x[: 2 * fs], fs, nperseg=2048)             # first 2 s: near
 print("peaks (Hz):", sorted(int(v) for v in f[signal.find_peaks(10 * np.log10(P), prominence=10)[0]]))
 f2, t2, S = signal.spectrogram(x, fs, nperseg=512, noverlap=384)
 ```
+**Як запустити.** Це невелика програма на Python; їй не потрібні ні лог, ні дрон. Створи теку, наприклад `signals-lab`, і збережи в неї блок як `synth.py` (у текстовому редакторі на кшталт VS Code або Notepad++, не у Word). Потрібні Python 3 і дві бібліотеки: `python3 -m pip install numpy scipy` (у Windows `py -m pip install numpy scipy`). Якщо pip відповідає `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), спочатку зроби в цій теці віртуальне оточення, як у `tools-overview`: `python3 -m venv .venv`, потім `source .venv/bin/activate`, і постав знову. Відкрий термінал у теці й набери `python3 synth.py`; приблизно за секунду програма надрукує один рядок. Вона будує 10 с вигаданого сигналу гіроскопа на 8 кГц: мотор, оберти якого йдуть від 12000 до 21000 об/хв і назад (200 → 350 → 200 Гц), його друга гармоніка, резонанс рами на сталих 180 Гц і шум. Потім вона знаходить піки в спектрі перших 2 с і друкує їхні частоти. Останній рядок блоку рахує спектрограму, але нічого не малює. Щоб її побачити, постав так само matplotlib і допиши в кінець файлу чотири рядки: `import matplotlib.pyplot as plt`, `plt.pcolormesh(t2, f2, 10 * np.log10(S))`, `plt.ylim(0, 1000)` і `plt.show()`. Той самий виклик `signal.spectrogram` ти застосуєш до свого логу на кроці 1.
 Очікувано: `peaks (Hz): [179, 218, 500]` — ~180 Гц рама (крок сітки Welch ≈ 3.9 Гц), близько 220 Гц мотор (за 2 с оберти встигли зрости з 200 до ~260 Гц, пік розмазаний), близько 500 Гц край розмазаної другої гармоніки; на спектрограмі `S` (побудувати `pcolormesh(t2, f2, 10*log10(S))`, 0–1000 Гц) моторні лінії похилі, лінія 180 Гц горизонтальна. Якщо твій код показує інше — помилка в коді, а не в дроні.
 
 ### Крок 1. Спектрограма
