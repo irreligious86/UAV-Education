@@ -120,7 +120,7 @@ smix 3 2 1 50 0 -1
 save
 ```
 
-**Where to type this.** In the CLI tab of Configurator, prop off: paste the whole block and press Enter. The last line, `save`, stores it and reboots the board; this block and every other `set` block of this lab is entered the same way. `mmix` is the motor (one motor, throttle only), `smix` are the servo rules: servo number, input (0 roll, 1 pitch), rate in percent. Then go back to the Mixer tab: the diagram must show Flying Wing, and moving the sticks on the radio must move both elevons on the Outputs tab. The direction check itself is the table of step 6.
+**Where to type this.** In the CLI tab of Configurator, prop off: paste the whole block and press Enter. The last line, `save`, stores it and reboots the board; this block and every other `set` block of this lab is entered the same way. `mmix` is the motor (one motor, throttle only), `smix` are the servo rules: rule number, servo number, input (0 roll, 1 pitch), rate in percent. Then go back to the Mixer tab: the diagram must show Flying Wing, and moving the sticks on the radio must move both elevons on the Outputs tab. The direction check itself is the table of step 6.
 
 Elevon 1 gets +50 % roll and +50 % pitch, elevon 2 gets −50 % roll and +50 % pitch: with full roll and full pitch the sum does not exceed 100 %. For an airplane with a tail the preset is “Airplane”: the elevator is 100 % pitch (servo 1), the ailerons are 100 % roll on servos 2 and 3, the rudder is 100 % yaw (servo 4). Check on the Mixer diagram which output the servo physically needs: in INAV 7+ the outputs of one timer must have the same function, and `timer_output_mode` switches a whole timer to AUTO, MOTORS, SERVOS or LED (an output for an LED strip).
 
