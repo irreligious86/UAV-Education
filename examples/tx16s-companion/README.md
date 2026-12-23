@@ -12,6 +12,7 @@ python -m pytest -q tests        # compiles firmware/ with -Wall -Werror and com
 |---|---|
 | `firmware/crsf_telemetry.[ch]` | portable C99 byte-at-a-time parser: sync search, length check (2–62), CRC8 (0xD5), big-endian decoders |
 | `firmware/test_main.c` | host driver: hex on stdin → one JSON line per frame (used by the tests) |
+| `lua/echo.lua` | EdgeTX tool script for the `comp-esp32` step 1 bench test: sends a 210-character line on AUX and checks that it comes back (screen lines of at most 21 characters, for 128×64 B&W radios); `tests/test_echo_lua.py` runs it against a mock of the EdgeTX calls |
 | `crsf.py` | Python reference decoder and an encoder to build fixtures |
 | `tests/` | the same noisy stream (garbage, invalid lengths, corrupted frames, unknown types) through both |
 
