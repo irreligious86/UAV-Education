@@ -100,10 +100,10 @@ Rules:
 | File | Shape | Future server endpoint |
 |---|---|---|
 | `curriculum.json` | groups → modules (id, title, level, hours, status, prerequisites, objectives, lab, url) | `GET /api/v1/curriculum` |
-| `search.json` | documents (id, type, title, url, group, level, summary, headings, text, tags) | `GET /api/v1/search?q=` (server-side ranking) |
+| `search.json` | documents (id, type, title, url, group, level, summary, headings, text, tags; a module also has `section`, the key the firmware filter `assets/fw-filter.js` reads) | `GET /api/v1/search?q=` (server-side ranking) |
 | `quiz/<id>.json` (site root, not under `api/v1/`) | module, pass, questions[{q, options, answer, explain}] | `GET /api/v1/quiz/<id>` — note: a server should strip `answer` and grade server-side |
 | `grading.json`, `headings.json`, `qualifications.json`, `competencies.json` | grading inputs per module; lesson heading ids and names; qualification and competency data for their pages | none planned |
-| `nav.json` | `[url, title, track or section]` of every path and published lesson, for the quick jump (`assets/nav.js`) | none planned |
+| `nav.json` | `[url, title, track or section, section key]` (the key is `""` for a path; read by the firmware filter `assets/fw-filter.js`) of every path and published lesson, for the quick jump (`assets/nav.js`) | none planned |
 
 These files are produced by `scripts/build_site.py` (once per language: `en/api/v1/`, `uk/api/v1/`) and define
 the JSON a server must return.

@@ -94,7 +94,7 @@ jobs:
           # The bf-* lab scripts read the firmware source; every examples/bf-*/tests runs on both trees.
           for tag in 4.5.5 2025.12.5; do
             git clone -q --depth 1 --filter=blob:none --sparse -b "$tag" https://github.com/betaflight/betaflight.git "$RUNNER_TEMP/bf-$tag"
-            git -C "$RUNNER_TEMP/bf-$tag" sparse-checkout set --no-cone src/main
+            git -C "$RUNNER_TEMP/bf-$tag" sparse-checkout set --no-cone src/main src/link
           done
           BF_SRC_45="$RUNNER_TEMP/bf-4.5.5/src/main" BF_SRC_2025="$RUNNER_TEMP/bf-2025.12.5/src/main" \
             python -m pytest -q -p no:cacheprovider examples/bf-*/tests

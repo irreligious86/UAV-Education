@@ -61,6 +61,11 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       .filter(function (h) { return h.s > 0; })
       .sort(function (a, b) { return b.s - a.s; })
       .slice(0, 30);
+    // with a firmware chosen (assets/fw-filter.js), lessons of the other firmwares go last, folded under one bar
+    var Fw = window.UAVFw, fw = Fw ? Fw.chosen() : "";
+    function foreign(h) { return !!Fw && Fw.isForeign(h.d.section, fw); }
+    if (Fw) hits = Fw.foreignLast(hits, function (h) { return h.d.section; }, fw);
+    var folded = [];
     status.textContent = hits.length ? T("Найдено: ") + hits.length : T("Ничего не найдено. Попробуй другое слово или термин на английском.");
     var base = document.body.getAttribute("data-base") || "../";
     hits.forEach(function (h) {
@@ -72,9 +77,16 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
         "<strong></strong><p class=\"search-hit__snippet\"></p>";
       a.querySelector("strong").textContent = d.title;
       a.querySelector(".search-hit__snippet").textContent = snippet(d, words);
+      if (foreign(h)) {
+        if (!folded.length) out.appendChild(Fw.bar(T("Другие прошивки") + ": " + hits.filter(foreign).length, function (open) { folded.forEach(function (el) { el.hidden = !open; }); }));
+        a.hidden = true; a.setAttribute("data-fw-folded", "");
+        folded.push(a);
+      }
       out.appendChild(a);
     });
   }
+
+  document.addEventListener("uav-fw", function () { if (docs) render(input.value); });   // another firmware was chosen
 
   var timer = null;
   input.addEventListener("input", function () {

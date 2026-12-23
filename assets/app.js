@@ -11,13 +11,16 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
 
   /* --- Firmware paths: independent, parallel progress ---------------------
    * Which path the student is "in" comes from ?path=<id> on the URL; it is
-   * remembered per browser so the next click keeps the same context.
+   * remembered per browser so the next click keeps the same context. Without
+   * ?path= the firmware chosen in settings comes before the remembered path
+   * (assets/fw-filter.js activePath).
    * «Продолжить» = first published step of that path not yet passed.      */
   var PATH_KEY = "uav-student:active-path";
   function activePath() {
-    var q = /[?&]path=([a-z0-9-]+)/.exec(location.search);
-    if (q) { try { localStorage.setItem(PATH_KEY, q[1]); } catch (e) { /* storage unavailable */ } return q[1]; }
-    try { return localStorage.getItem(PATH_KEY) || ""; } catch (e) { return ""; }
+    var q = /[?&]path=([a-z0-9-]+)/.exec(location.search), kept = "", F = window.UAVFw;
+    if (q) { try { localStorage.setItem(PATH_KEY, q[1]); } catch (e) { /* storage unavailable */ } }
+    else { try { kept = localStorage.getItem(PATH_KEY) || ""; } catch (e) { /* storage unavailable */ } }
+    return F ? F.activePath(q && q[1], F.chosen(), kept) : (q ? q[1] : kept);
   }
   function steps(attr) {
     // id|published|title (scripts/build_site.py path_steps_attr): every step of the path, so positions match the path page
@@ -73,6 +76,10 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     }
   }
 
+  // with a firmware chosen, a counter counts the lessons the lists show (assets/fw-filter.js); grades are not touched
+  // A firmware path counts all its own steps: the filter never hides anything on a path card or path page.
+  function shown(list, el) { return window.UAVFw && !el.hasAttribute("data-fw-all") ? window.UAVFw.visible(list) : list; }
+
   function render(G) {
     var grades = G.grades, caps = G.caps;
 
@@ -111,16 +118,16 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     }
 
     document.querySelectorAll("[data-progress-of]").forEach(function (bar) {
-      var list = ids(bar.getAttribute("data-progress-of"));
+      var list = shown(ids(bar.getAttribute("data-progress-of")), bar);
       var gg = window.UAVGrading.groupGrade(list, grades);
       bar.style.setProperty("--gc-value", gg.score + "%");
       bar.setAttribute("aria-valuenow", String(gg.score));
     });
 
     document.querySelectorAll("[data-progress-label]").forEach(function (label) {
-      var list = ids(label.getAttribute("data-progress-label"));
+      var all = ids(label.getAttribute("data-progress-label")), list = shown(all, label);
       var gg = window.UAVGrading.groupGrade(list, grades);
-      label.textContent = list.length ? T("зачтено ") + gg.passed + T(" из ") + gg.total + T(" · балл ") + gg.score : "";
+      label.textContent = list.length ? T("зачтено ") + gg.passed + T(" из ") + gg.total + T(" · балл ") + gg.score + (all.length > list.length ? T(" · скрыто ") + (all.length - list.length) : "") : "";
     });
 
     renderPaths(G);
@@ -405,6 +412,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     }
 
     document.addEventListener("uav-quiz-result", refresh);
+    document.addEventListener("uav-fw", refresh);   // the firmware filter was applied again: the counters follow it
     refresh();
   }
 

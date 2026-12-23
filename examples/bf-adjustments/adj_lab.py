@@ -29,7 +29,7 @@ def must(text, snippet, where):
 
 
 def c_div(a, b):
-    """C integer division truncates toward zero; Python // rounds toward minus infinity."""
+    """Integer division as C does it: truncates toward zero (Python // rounds toward minus infinity)."""
     q = abs(a) // abs(b)
     return q if (a >= 0) == (b >= 0) else -q
 
@@ -167,18 +167,22 @@ for rc in (MIDRC + 200, MIDRC + 201, MIDRC - 200, MIDRC - 201):
 # ---- absolute mode (processContinuosAdjustments, centre != 0) ---------------------------------
 must(adj_c, "int value = (((rcData[channelIndex] - PWM_RANGE_MIDDLE) * adjustmentRange->adjustmentScale) / "
             "(PWM_RANGE_MIDDLE - PWM_RANGE_MIN)) + adjustmentRange->adjustmentCenter;", "rc_adjustments.c")
+must(read(SRC, "rx/rx.h"), "extern float rcData[", "rx/rx.h")
 
 
-def absolute(rc, centre, scale, py=False):
-    num = (rc - 1500) * scale
-    return (num // 500 if py else c_div(num, 500)) + centre
+def absolute(rc, centre, scale, integer=False):
+    """rcData is float: the whole sum is float and int() drops the fraction toward zero at the end.
+    integer=True shows what cutting the quotient first (integer maths) would give."""
+    if integer:
+        return c_div((rc - 1500) * scale, 500) + centre
+    return int((rc - 1500) * scale / 500 + centre)
 
 
 print("\n== 3. absolute mode: adjrange 1 0 2 1700 2100 14 4 67 20 (AUX3 high, pot on AUX5)")
 assert slot(14)[0] == "ROLL_RATE" and slot(18)[0] == "ROLL_P"
 for rc in (1000, 1251, 1500, 1749, 2000):
     v = constrain(absolute(rc, RATE_ROLL, 20), 0, 255)
-    print(f"pot {rc} us -> roll_srate {v}  (Python // would give {absolute(rc, RATE_ROLL, 20, py=True)})")
+    print(f"pot {rc} us -> roll_srate {v}  (integer quotient first would give {absolute(rc, RATE_ROLL, 20, integer=True)})")
 print("ROLL_P pot, adjrange 2 0 2 1700 2100 18 4 45 15:",
       {rc: constrain(absolute(rc, 45, 15), 0, 200) for rc in (1000, 1500, 2000)})
 last = 0                                          # continuosAdjustmentState.lastRcData
