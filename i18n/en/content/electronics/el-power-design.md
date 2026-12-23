@@ -324,6 +324,8 @@ SMBJ28A vs 25.2 V bus, BEC max 60 V: VR 28.0 V ok, VC 45.4 V ok
 8S pack 33.6 V on SMBJ28A (VBR 31.1-34.4 V): may conduct
 ```
 
+**How to run it and read the output.** Make a folder, for example `uav-labs`, save the block there as `power_lab.py`, open a terminal in that folder and type `python3 power_lab.py`. It needs only Python 3, no packages and no hardware: it calculates the worked 7″ 6S example and finishes at once. The output follows the eight parts of the script, in the order of its `# --- N.` comments. The `BEC` lines give the rating to buy and the battery current at an empty (18.0 V) and a full (25.2 V) pack; the line under each compares the heat of an LDO with the loss of the buck. The `AWG` lines give the drop and heat of the power lead at cruise (35 A) and at a punch (80 A): look for the gauge whose percentage at 80 A stays at or below 1 %. The `LC` lines show the peak and the attenuation of the video filter for four capacitor ESRs; the `precharge`, `P-MOSFET` and `SMBJ` lines answer the inrush, gate and TVS questions, with `ok` or the reason a choice fails. To calculate your own build, change `B5` and `B12` (and, in part 2, the 0.30 m loop and the 35 A and 80 A currents) and run it again. If the unchanged script prints other numbers than the block above, the copy is incomplete.
+
 ### Step 4. Checking the formulas by hand
 Recalculate four numbers without the script and compare them with the output:
 - the 5 V buck input current at the end of the flight: 5 × 0.84 / (0.88 × 18) = **0.27 A**;
