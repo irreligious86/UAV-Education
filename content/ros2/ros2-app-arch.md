@@ -22,7 +22,7 @@ related:
 next:
   - ros2-nav
 source: i18n/en/content/ros2/ros2-app-arch.md
-source_hash: b9b5f87fd77c
+source_hash: 7e65c7951526
 ---
 
 ## summary
@@ -221,6 +221,8 @@ Executor решает, какой готовый колбэк и в каком �
 cd examples/ros2-docker/ws/src/uav_ros2_labs
 python -m pytest -q test/test_watchdog.py
 ```
+**Где запускать.** `examples/ros2-docker` — папка репозитория курса: получи её командой `git clone https://github.com/irreligious86/UAV-Education.git` и начинай из папки `UAV-Education`. Этому шагу не нужен ROS, только pytest (`python3 -m pip install pytest`, в виртуальном окружении, если pip отвечает `externally-managed-environment`, как в `tools-overview`); файл с тестами сам добавляет папку пакета в путь импорта. Если в системе нет команды `python`, набирай `python3`. `5 passed` значит, что прошли все пять тестов файла; упавший тест печатает своё имя и строку, на которой упал.
+
 Результат в песочнице (Python 3.13): `5 passed in 0.01s`. Разбери `test_hysteresis_on_flapping_input`. Вход `targets` пропал на 1 с, вернулся на 0.5 с — уровень всё ещё DEGRADED; ещё 0.6 с — OK. Объясни, почему.
 
 ### Шаг 2. QoS-матрица своего графа без ROS
@@ -266,6 +268,8 @@ for name, p, s in cases:
     why = compatible(p, s)
     print(f"{'OK ' if not why else 'NO '} {name}" + ("" if not why else "\n      " + "; ".join(why)))
 ```
+
+**Как запустить и как читать.** Сохрани блок как `qos_matrix.py` и запусти `python3 qos_matrix.py`; ему хватает стандартной библиотеки Python. Каждый случай начинается с `OK` (подписчик будет получать топик) или `NO`, дальше топик и кто публикует какому профилю подписчика. Под строкой `NO` строка с отступом называет настройку QoS, которая не совпала: что предлагает издатель и что запрашивает подписчик.
 
 ```text
 NO  /fmu/out/vehicle_odometry  PX4 -> default sub
@@ -335,6 +339,8 @@ for label, n, groups in [
     print(f"{label:<45s} max gap {gap*1000:3.0f} ms  p99 late {p99*1000:3.0f} ms  "
           f"setpoints skipped {sp:3d}  frames dropped {fr}")
 ```
+
+**Как запустить и как читать.** Сохрани блок как `executor_model.py` и запусти `python3 executor_model.py`; ему тоже хватает стандартной библиотеки. Одна строка на вариант исполнителя: самый длинный промежуток между двумя уставками, насколько опаздывают уставки на 99-м процентиле, сколько тиков уставок пропущено и сколько кадров камеры выбросил колбэк инференса.
 
 ```text
 SingleThreadedExecutor, one default group     max gap 402 ms  p99 late  43 ms  setpoints skipped 115  frames dropped 45
