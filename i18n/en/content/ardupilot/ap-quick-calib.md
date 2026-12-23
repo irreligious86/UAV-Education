@@ -36,7 +36,14 @@ After flashing, the board knows neither how its sensors are mounted nor what you
 All three are done on USB, with no battery and no propellers, and none of them can be done while armed. One thing comes before them: the board orientation. If the arrow on the board does not point forward, set `AHRS_ORIENTATION` first; otherwise the accelerometer learns the wrong "up" and the compass built into the board may fail to calibrate at all.
 
 ### Accelerometer: six positions
-Accel Calibration → **Calibrate Accel**. Mission Planner asks you to place the vehicle in turn: level, on its right side, on its left side, nose down, nose up and on its back. Place it, press **Click when Done**, go to the next one.
+Accel Calibration → **Calibrate Accel**. Mission Planner asks you to place the vehicle in turn:
+1. level
+2. on its right side
+3. on its left side
+4. nose down
+5. nose up
+6. on its back
+Place it, press **Click when Done**, go to the next one.
 
 The main rule: the vehicle must be still at the moment you press. That matters more than the exact angle: apart from the first, level position, each position may be up to 20° off. Do not hold it in your hands; prop it up or lay it on the floor. The level position is the most important: the firmware will treat it as level in flight. It is better to calibrate the board already mounted in the frame.
 
@@ -64,7 +71,15 @@ You do not need to recalibrate the compass at a new location: the firmware conta
 ### Radio: channels first, then the extremes
 Check the transmitter first. Disconnecting the battery is a must: during radio calibration you can arm the vehicle by accident. The transmitter is on, any trims are centred. Radio Calibration shows green channel bars. If there are none, the receiver is not wired correctly, not configured (ELRS needs the serial port protocol, `ap-setup-scratch`) or not bound.
 
-Check that the sticks land on the right channels. Copter defaults: 1 roll, 2 pitch, 3 throttle, 4 yaw, 5 flight modes, 6 an optional tuning knob, 7–12 auxiliary switches. Check the directions too. The roll, throttle and yaw bars move the same way as the stick, while the **pitch bar moves the opposite way**. That is correct, but many transmitters are set the other way by default. Reverse a wrong channel in the transmitter itself, so that logs and outputs stay consistent.
+Check that the sticks land on the right channels. Copter defaults:
+- 1 roll
+- 2 pitch
+- 3 throttle
+- 4 yaw
+- 5 flight modes
+- 6 an optional tuning knob
+- 7–12 auxiliary switches
+Check the directions too. The roll, throttle and yaw bars move the same way as the stick, while the **pitch bar moves the opposite way**. That is correct, but many transmitters are set the other way by default. Reverse a wrong channel in the transmitter itself, so that logs and outputs stay consistent.
 
 Then **Calibrate Radio** → OK on the warning → move every stick, switch and knob to its limits → **Click when Done** → sticks centred, throttle down → OK. Normal values are about 1100 at the bottom and 1900 at the top.
 
