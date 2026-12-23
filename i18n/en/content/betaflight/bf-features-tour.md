@@ -224,6 +224,8 @@ Features: `feature 3D`, `feature MOTOR_STOP`, `feature ANTI_GRAVITY` (on), `feat
 
 The main path is Python that repeats the firmware math line by line: the same formulas, constants and 4.5 defaults (Betaflight SITL is not built here). How much of this holds for 2025.12: step 1 (Angle, Horizon): the formulas did not change in 2025.12; step 2 (dynamic idle): the controller is the same, but the limit before takeoff there is `motor_idle` (5.5 %), not `dyn_idle_start_increase` (5 %); step 3 (turtle): the 4.5 algorithm, which was replaced in 2025.12 (there is no `crashflip_expo` curve and no subtraction of 20 DShot units). The aircraft and motor models are teaching stand-ins, and they are marked as such. The three blocks below are pasted together into a single file, `lab.py`.
 
+**How to run it.** The three Python blocks of steps 1–3 are one script, `lab.py`, in three parts: copy them one after another, in order, into a file `lab.py` in any folder and run `python3 lab.py` (on Windows, `py lab.py`). It needs only Python 3 and its standard library, with no flight controller and no Betaflight build. It prints parts 1a–1c, 2a–2b and 3 in one go, and its output should match the blocks below line for line; that is also how you check that you copied it correctly. For your own rates, `dyn_idle_min_rpm` or `crashflip_expo`, change the default values in the script and run it again.
+
 ### Step 1. The Angle law and Horizon strength from `pidLevel()`
 The goal: to see that the rates change Angle, that `angle_p_gain` is a time constant, and how the 4.5 Horizon blends ACRO and Angle.
 
