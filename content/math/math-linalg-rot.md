@@ -18,7 +18,7 @@ related:
 next:
   - math-ode-dyn
 source: i18n/en/content/math/math-linalg-rot.md
-source_hash: 68eb657c1a15
+source_hash: 1c5bb9cfe430
 ---
 
 ## summary
@@ -104,7 +104,19 @@ ArduPilot хранит ориентацию в EKF как кватернион (
 > - **Безопасность:** работа без железа — рисков нет
 
 ### Шаг 1. Библиотека `rot.py`
-Напишите без библиотек (только `math` и списки или `numpy`) 14 функций: `dot`, `cross`, `norm`, `rot_x/rot_y/rot_z(angle)`, `euler_to_R(roll, pitch, yaw)`, `R_to_euler(R)`, `quat_mul(q1, q2)`, `quat_conj(q)`, `quat_to_R(q)`, `R_to_quat(R)`, `rotate_vec(q, v)`, `small_angle_update(q, omega, dt)`.
+Напишите без библиотек (только `math` и списки или `numpy`) 14 функций:
+- `dot`
+- `cross`
+- `norm`
+- `rot_x/rot_y/rot_z(angle)`
+- `euler_to_R(roll, pitch, yaw)`
+- `R_to_euler(R)`
+- `quat_mul(q1, q2)`
+- `quat_conj(q)`
+- `quat_to_R(q)`
+- `R_to_quat(R)`
+- `rotate_vec(q, v)`
+- `small_angle_update(q, omega, dt)`
 
 ```python
 import numpy as np

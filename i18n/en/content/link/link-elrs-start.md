@@ -43,7 +43,12 @@ ExpressLRS is a radio control system with open firmware for the transmitter modu
 
 The ELRS hardware guide calls 2.4 GHz the most popular band "given its legality, features and cost", and 900 MHz the original long-range band that still works well where Wi-Fi pollution is high. Which 900 MHz range you may use depends on your country (`f-regulations`). For a first build, 2.4 GHz on both ends is the simple choice.
 
-Antennas, from the shortest range to the longest by the same guide: ceramic, mini dipole ("Minimortal-T" style), sleeved dipole, half-wave dipole. A receiver with antenna diversity has two antennas and one radio chip; true diversity has two antennas and two radio chips, and that hardware can also run Gemini (`link-elrs`).
+Antennas, from the shortest range to the longest by the same guide:
+1. ceramic
+2. mini dipole ("Minimortal-T" style)
+3. sleeved dipole
+4. half-wave dipole
+A receiver with antenna diversity has two antennas and one radio chip; true diversity has two antennas and two radio chips, and that hardware can also run Gemini (`link-elrs`).
 
 Current devices use ESP32 (including C3 and S3) or ESP8285 processors. The ELRS quick start gives one rule before you buy anything: check that ExpressLRS Configurator lists the device. A device without a target in Configurator cannot be updated with it.
 

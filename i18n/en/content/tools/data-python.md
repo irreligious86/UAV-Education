@@ -46,7 +46,13 @@ pip install pandas numpy scipy matplotlib pymavlink
 ```
 `blackbox_decode` is not a Python library: it is a separate program from the betaflight/blackbox-tools repository (built with `make`), and it turns a `.BFL` into a CSV with one row per logged frame.
 
-Versions as of November 2026 (checked with `pip index versions`; pandas, numpy, scipy and pymavlink also by installing into a clean venv under Python 3.13, matplotlib from the index only): pandas 3.1.1, numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2, pymavlink 2.4.50. Install everything into a separate virtual environment (venv) and record the versions in `requirements.txt` (`pip freeze > requirements.txt`): an analysis script is as much a measuring instrument as a test stand, and six months from now it must give the same numbers on the same log.
+Versions as of November 2026 (checked with `pip index versions`; pandas, numpy, scipy and pymavlink also by installing into a clean venv under Python 3.13, matplotlib from the index only):
+- pandas 3.1.1
+- numpy 2.5.5
+- scipy 1.18.1
+- matplotlib 3.11.2
+- pymavlink 2.4.50
+Install everything into a separate virtual environment (venv) and record the versions in `requirements.txt` (`pip freeze > requirements.txt`): an analysis script is as much a measuring instrument as a test stand, and six months from now it must give the same numbers on the same log.
 
 ### Reading logs
 **Betaflight CSV**: what the columns hold.
@@ -500,7 +506,11 @@ Betaflight: record 20–30 s of hover and a series of sharp "stick to the end st
 
 Self-check: the lab is done when (SITL path) the synthetic data gives a peak at 210 Hz, and 105 Hz with `fs` set half as high; `rate_stats` on your log gives 400 ± 1 Hz for `IMU` and `RATE` and 10 ± 0.1 Hz for `ATT`; `step_metrics` finds 12 steps (6 of ~112 °/s and 6 of ~−115 °/s) with medians of overshoot 0 %, rise 129 ± 10 ms, settling 204 ± 15 ms, lag 34 ± 5 ms; bounce-back over all 12 events is 1.5–2.5 %; the batch-spectrum peak lies at 165 ± 2 Hz with `nperseg` 256 and 1024, and Δf is 3.91 and 0.98 Hz; the chained assignment in pandas 3 leaves `[1, 2, 3]`, while `.loc` gives `[1, 2, 99]`. On hardware, the three criteria from "Moving to real hardware."
 
-**Reference answer for self-check.** The correct result is a 12-row table like the step 3 output, with differences in the last digit (RC override timing on another machine drifts by 1–2 samples). Typical wrong results: (1) the step table is empty: the steps were searched for with a threshold on d setpoint/dt, while the ArduPilot target grows by only 3–4 °/s per sample; (2) bounce-back of 15–20 % every other time: the window ran into the next step of the pair; (3) all spectrum peaks are shifted by the same factor: `fs` was taken from the settings rather than the timestamps, or `IMU.I` was not filtered, so `fs_hz` comes out as `inf` (median dt = 0); (4) a "vibration" peak at an unexpected frequency in the 400 Hz log: aliasing of a component above 200 Hz; look at the batch sampler.
+**Reference answer for self-check.** The correct result is a 12-row table like the step 3 output, with differences in the last digit (RC override timing on another machine drifts by 1–2 samples). Typical wrong results:
+1. the step table is empty: the steps were searched for with a threshold on d setpoint/dt, while the ArduPilot target grows by only 3–4 °/s per sample
+2. bounce-back of 15–20 % every other time: the window ran into the next step of the pair
+3. all spectrum peaks are shifted by the same factor: `fs` was taken from the settings rather than the timestamps, or `IMU.I` was not filtered, so `fs_hz` comes out as `inf` (median dt = 0)
+4. a "vibration" peak at an unexpected frequency in the 400 Hz log: aliasing of a component above 200 Hz; look at the batch sampler.
 
 ## diagnostics
 - **Symptom:** the spectra of two logs cannot be compared

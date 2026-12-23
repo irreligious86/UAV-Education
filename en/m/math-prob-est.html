@@ -95,7 +95,8 @@
 <p>The mean of N independent samples has variance σ²/N: averaging 100 samples reduces σ by a factor of 10. That is the limit of what &quot;just filtering&quot; buys you, and the reason why slow sensors (5 Hz GPS) cannot be made accurate by averaging over 0.2 s.</p>
 <h4 id="gaussiana-i-pochemu-ona-vezde" class="md-subheading">The Gaussian and why it is everywhere</h4>
 <p>The density N(μ, σ²): p(x) = (1/(σ√(2π)))·exp(−(x − μ)²/(2σ²)). Within ±1σ lie 68 % of the values, within ±2σ 95 %, within ±3σ 99.7 %. The EKF innovation gates (<code>EK3_*_I_GATE</code>) are exactly &quot;reject everything further than kσ.&quot; The Gaussian arises from the central limit theorem: the sum of many small independent contributions (thermal noise, vibration, quantization) is almost normally distributed, whatever the individual contributions look like. The second argument is practical: a Gaussian is fully described by two numbers, and linear operations on Gaussians give Gaussians. For a filter this means the state can be stored as (mean, covariance) rather than as a histogram.</p>
-<p>Where the Gaussian model breaks down: outliers (GPS multipath, a magnetic anomaly), with tails heavier than normal, hence the gates; quantization and saturation; noise that depends on the operating mode (vibration under throttle).</p>
+<p>Where the Gaussian model breaks down:</p>
+<ul><li>outliers (GPS multipath, a magnetic anomaly), with tails heavier than normal, hence the gates</li><li>quantization and saturation</li><li>noise that depends on the operating mode (vibration under throttle)</li></ul>
 <h4 id="dva-izmereniya-odnogo-i-togo-zhe" class="md-subheading">Two measurements of the same thing</h4>
 <p>Measurements z₁ with variance σ₁² and z₂ with σ₂² of the same quantity x. The best (minimum-variance, unbiased) linear estimate weights them by their inverse variances:</p>
 <p>x̂ = (z₁/σ₁² + z₂/σ₂²) / (1/σ₁² + 1/σ₂²), 1/σ̂² = 1/σ₁² + 1/σ₂².</p>

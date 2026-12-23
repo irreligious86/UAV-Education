@@ -50,7 +50,11 @@ ROS 1 Noetic reached end of life on May 31, 2025, the same day as the end of sta
 | Kilted | May 23, 2025 | November 30, 2026 | 24.04 | in its last days (EOL on November 30, 2026) |
 | Lyrical (LTS) | May 22, 2026 | May 2031 | 26.04 (24.04 is Tier 3, source only) | supported, the newest LTS |
 
-How to choose a target for porting a drone project. The target is set not by the newest distribution but by the "narrowest" dependency. AP_DDS in ArduPilot 4.7 officially supports only Humble (`ros2-ardupilot`), the PX4 documentation (main) recommends Jazzy on Ubuntu 24.04, while the release documentation up to and including v1.18 recommends Humble on 22.04 (`ros2-px4`), and MAVROS 2.18.0 (December 12, 2026) is released for Humble, Jazzy and Lyrical, while Kilted stays on 2.17.0 (rosdistro, December 2026). Hence the course rule: ArduPilot through AP_DDS means Humble, but with a plan to move before May 2027; PX4 or MAVROS means Jazzy; Lyrical is for a new project if every package you need is already released for it (check `distribution.yaml` in rosdistro). Kilted is not a porting target: its support ended on November 30, 2026.
+How to choose a target for porting a drone project. The target is set not by the newest distribution but by the "narrowest" dependency. AP_DDS in ArduPilot 4.7 officially supports only Humble (`ros2-ardupilot`), the PX4 documentation (main) recommends Jazzy on Ubuntu 24.04, while the release documentation up to and including v1.18 recommends Humble on 22.04 (`ros2-px4`), and MAVROS 2.18.0 (December 12, 2026) is released for Humble, Jazzy and Lyrical, while Kilted stays on 2.17.0 (rosdistro, December 2026). Hence the course rule:
+- ArduPilot through AP_DDS means Humble, but with a plan to move before May 2027
+- PX4 or MAVROS means Jazzy
+- Lyrical is for a new project if every package you need is already released for it (check `distribution.yaml` in rosdistro)
+Kilted is not a porting target: its support ended on November 30, 2026.
 
 {{diagram:ros2-distro-timeline|Support windows by year: in November 2026 Humble (until May 2027), Jazzy, Lyrical and the outgoing Kilted are alive; Noetic and the bridge to it are already past the line.}}
 
@@ -76,7 +80,12 @@ The default profile is keep last 10, reliable, volatile; the sensor data profile
 {{lesson:ros2-basics|Nodes, topics, QoS and discovery in ROS 2 from scratch: the foundation the port builds on.}}
 
 ### Build and launch: catkin → colcon, XML → Python
-**Build.** catkin is replaced by ament (the package build system) and colcon (the workspace build tool). A Python package is now an ordinary setuptools package: in `package.xml` (format 3; format 2 is also accepted) `<build_type>ament_python</build_type>`, with the nodes declared as `console_scripts` in `setup.py`; a C++ package is `ament_cmake`. Commands: `colcon build --symlink-install` instead of `catkin_make` (with `--symlink-install`, edits to Python code need no rebuild), `colcon build --packages-select <pkg>` for a single package, `source install/setup.bash` instead of `devel/setup.bash`, `colcon test` and `colcon test-result --verbose` for tests. There is no `devel/` directory any more: only `build/`, `install/`, `log/`.
+**Build.** catkin is replaced by ament (the package build system) and colcon (the workspace build tool). A Python package is now an ordinary setuptools package: in `package.xml` (format 3; format 2 is also accepted) `<build_type>ament_python</build_type>`, with the nodes declared as `console_scripts` in `setup.py`; a C++ package is `ament_cmake`. Commands:
+- `colcon build --symlink-install` instead of `catkin_make` (with `--symlink-install`, edits to Python code need no rebuild)
+- `colcon build --packages-select <pkg>` for a single package
+- `source install/setup.bash` instead of `devel/setup.bash`
+- `colcon test` and `colcon test-result --verbose` for tests
+There is no `devel/` directory any more: only `build/`, `install/`, `log/`.
 
 **Launch.** ROS 2 reads launch files in Python, XML and YAML, but ROS 1 XML is not compatible one to one (the launch file migration guide): the `type` attribute is now `exec`, `ns` is now `namespace`, `required="true"` is now `on_exit="shutdown"`, `$(find pkg)` is now `$(find-pkg-share pkg)`, `<rosparam>` has been replaced with a `from` attribute in `<param>` tags, and there are no global parameters: every parameter belongs to a node. The minimal port is XML with these replacements; you need a Python launch file once logic appears: conditions, loops over vehicles, computed parameters. An example Python launch for the ported node: `Node(package="descent_guard", executable="guard", name="guard", parameters=[{"k": 0.5}], remappings=[("pose", "/mavros/local_position/pose")])` inside `LaunchDescription([...])`.
 
@@ -115,7 +124,11 @@ The main change in thinking: **the `while` loop with `rate.sleep()` is replaced 
 {{diagram:ros2-sync-call-deadlock|A synchronous cli.call() in a callback occupies the executor's only thread: nobody can deliver the response and timer ticks are lost; call_async() returns at once, and setpoints go out every 50 ms.}}
 
 ### MAVROS 1 → MAVROS 2
-The topic names are mostly the same (`/mavros/state`, `/mavros/local_position/pose`, `/mavros/setpoint_position/local`), but: telemetry QoS is sensor data; some services and parameters were renamed; the launch is `ros2 launch mavros apm.launch fcu_url:=...` (or `px4.launch`). For PX4 in ROS 2 people usually move from MAVROS to uXRCE-DDS (module ros2-px4), and for ArduPilot to AP_DDS where its features are enough (module ros2-ardupilot).
+The topic names are mostly the same (`/mavros/state`, `/mavros/local_position/pose`, `/mavros/setpoint_position/local`), but:
+- telemetry QoS is sensor data
+- some services and parameters were renamed
+- the launch is `ros2 launch mavros apm.launch fcu_url:=...` (or `px4.launch`)
+For PX4 in ROS 2 people usually move from MAVROS to uXRCE-DDS (module ros2-px4), and for ArduPilot to AP_DDS where its features are enough (module ros2-ardupilot).
 
 {{diagram:ros1-migration|What to do with an old ROS 1 project: a temporary bridge, a port, MAVROS 2, or a rewrite based on its ideas.}}
 
@@ -341,7 +354,12 @@ What this shows. The logic passed its tests and produced, on the converted bag, 
 
 Self-check: the lab is done when **(step 5, without ROS)** the 4 tests pass, `rosbags-convert` exited with code 0 and created `flight_ros2.mcap`, the ROS 2 bag holds 300 pose messages and 200 reference messages, "timer port" gives 200 outputs and MATCH, "callback port" 300 and DIFFERENT, and `qos_check.py` prints NO for exactly two cases: sensor data → default and default → transient local; **(your own project, steps 1–4)** the graph of the original project is drawn (nodes, topics, dependencies and the place where the project controls the vehicle), the ported node is a thin `rclpy` wrapper around a ROS-free logic module, the logic tests pass under pytest, the outputs of the ported node on the converted bag match the reference outputs from step 2, and in the step 4 table every behavior difference you found is attributed to a cause.
 
-**Reference for the self-check.** The correct result: on the same inputs the old and the new node give the same outputs, and the differences are explained by QoS and time. Typical wrong results: (1) the ported node "hangs" on a service call: a synchronous call inside a callback, you need `call_async`; (2) the node gets no telemetry, or parameters "do not apply": the subscription is incompatible with the publisher's QoS, or the parameter was not declared with `declare_parameter`; (3) a `while` loop with `rate.sleep()` remained in the node: in ROS 2 it is replaced by a timer and callbacks; (4) in step 5 your "timer port" gave 199 or 201 outputs: the timer grid is shifted relative to the reference (it does not start at T0, or the step is not 50 ms); (5) `rosbags-convert` fails on your own type: the type is not registered in the typestore.
+**Reference for the self-check.** The correct result: on the same inputs the old and the new node give the same outputs, and the differences are explained by QoS and time. Typical wrong results:
+1. the ported node "hangs" on a service call: a synchronous call inside a callback, you need `call_async`
+2. the node gets no telemetry, or parameters "do not apply": the subscription is incompatible with the publisher's QoS, or the parameter was not declared with `declare_parameter`
+3. a `while` loop with `rate.sleep()` remained in the node: in ROS 2 it is replaced by a timer and callbacks
+4. in step 5 your "timer port" gave 199 or 201 outputs: the timer grid is shifted relative to the reference (it does not start at T0, or the step is not 50 ms)
+5. `rosbags-convert` fails on your own type: the type is not registered in the typestore.
 
 ## diagnostics
 - **Symptom:** the ported node "hangs" on a service call
