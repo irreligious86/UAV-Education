@@ -23,7 +23,7 @@ related:
 next:
   - per-visual-nav
 source: i18n/en/content/estimation/nav-indoor.md
-source_hash: 3303e6af0b8b
+source_hash: e7adf4d669b2
 ---
 
 ## summary
@@ -148,6 +148,7 @@ export HOME_LOC=-35.363261,149.165230,584,353 LAB_TIMEOUT=400
 ./run_lab.sh in_jump_reset indoor.parm "" extnav_feed.py --jump 2 --jump-reset   # step 4, with the reset
 ./run_lab.sh in_swap indoor.parm "" extnav_feed.py --swap-xy                     # step 5
 python3 analyze.py sitl-run/in_50_50/logs/00000001.BIN
+unset HOME_LOC LAB_TIMEOUT            # when done: the ros2-nav oa runs expect heading 0
 ```
 
 Прогін триває 1–2 хвилини реального часу (`--speedup 1`). Рядки з часом у квадратних дужках, наприклад `[   29.9s] …`, друкує `extnav_feed.py`, час — це час польотника від завантаження; вони ж зберігаються в `sitl-run/<ім'я>/feed.log`. Підсумкові рядки під ними (`XKF1 vs truth…`, `XKF3…`, `XKF4…`, `VISP…`) беруться з логу через `analyze.py`, останню команду вище. Для таблиці кроку 3 дай кожному прогону своє ім'я і вистав `--lag` і `VISO_DELAY_MS` за парою з рядка таблиці. Посекундні таблиці кроків 4 і 5 — це `python3 timeline.py <log.BIN> <t0> <t1>` за секунди навколо події, а рядки з правдою кроку 5 — `python3 truth_at.py <log.BIN> 48 100`. Числа від прогону до прогону гуляють на кілька відсотків.

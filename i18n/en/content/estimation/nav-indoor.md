@@ -146,6 +146,7 @@ export HOME_LOC=-35.363261,149.165230,584,353 LAB_TIMEOUT=400
 ./run_lab.sh in_jump_reset indoor.parm "" extnav_feed.py --jump 2 --jump-reset   # step 4, with the reset
 ./run_lab.sh in_swap indoor.parm "" extnav_feed.py --swap-xy                     # step 5
 python3 analyze.py sitl-run/in_50_50/logs/00000001.BIN
+unset HOME_LOC LAB_TIMEOUT            # when done: the ros2-nav oa runs expect heading 0
 ```
 
 A run takes 1–2 minutes of real time (`--speedup 1`). The lines with a time in square brackets, such as `[   29.9s] …`, are what `extnav_feed.py` prints, the time being the flight controller's time since boot; they are also saved in `sitl-run/<name>/feed.log`. The summary lines under them (`XKF1 vs truth…`, `XKF3…`, `XKF4…`, `VISP…`) come from the log through `analyze.py`, the last command above. For the step 3 table, give each run its own name and set `--lag` and `VISO_DELAY_MS` to the pair in the table row. The per-second tables of steps 4 and 5 are `python3 timeline.py <log.BIN> <t0> <t1>` over the seconds around the event, and the truth lines of step 5 are `python3 truth_at.py <log.BIN> 48 100`. Expect the numbers to move by a few per cent from run to run.
