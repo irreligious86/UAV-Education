@@ -318,7 +318,7 @@ Out of the box only the timeout and the altitude loss in transition are active. 
 
 The rules for `VT_ARSP_BLEND`, `VT_F_TR_OL_TM`, `VT_TRANS_TIMEOUT` and the quad-chute thresholds are this module's engineering estimate; the rule for `VT_FW_MIN_ALT` and the 30 % margin come from the PX4 docs on flying without an airspeed sensor.
 
-**Field safety.** Do the first transition no lower than 20 m (PX4 docs: "at least 20 meters above ground"), into the wind, from a stable hover, with 50–100 m of room to accelerate. Before the flight, have a plan for each of the three phases: what you do if something goes wrong in hover, in the transition, in fixed-wing flight. The battery needs a reserve for hovering at landing.
+**Field safety.** Do the first transition at 60 m or more (the PX4 docs say "at least 20 meters above ground", but 20 m is also the altitude loss that `VT_QC_T_ALT_LOSS` allows before quad-chute, so from 20 m there is nothing left to recover in), into the wind, from a stable hover, with a clear straight corridor of at least 200 m ahead. Before the flight, have a plan for each of the three phases: what you do if something goes wrong in hover, in the transition, in fixed-wing flight. The battery needs a reserve for hovering at landing.
 
 ### PX4 and ArduPlane: concept mapping
 | Concept | PX4 1.18 | ArduPlane 4.7 |
@@ -546,7 +546,7 @@ These criteria are for the bench and the field and are not part of the self-chec
 - The surfaces were checked in Manual and Stabilized after a transition on the bench, with the propellers off and the servos on a BEC.
 - The pusher motor was checked without a propeller; with `FW_LAUN_DETCN_ON` = 0 the motor starts on arming, and this is accounted for.
 - The transition switch is a two-position switch and sits in MC at takeoff, before Land and RTL and through the whole landing: the switch does not block a transition in these modes.
-- First transition: ≥ 20 m, into the wind, a plan for the three phases, a battery reserve for hover.
+- First transition: ≥ 60 m, into the wind, a clear corridor of 200 m, a plan for the three phases, a battery reserve for hover.
 - The ULog of the first transition and both `.params` files are saved.
 
 ## references
