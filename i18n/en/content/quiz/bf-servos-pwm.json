@@ -14,7 +14,7 @@
    "explain": "A channel sets only the width (CCR); the time base is shared by the timer. timerAllocate() does not block a neighboring channel, and servoDevInit() runs after the motors and will overwrite the base — DShot on M3/M4 will break. A servo does not need DMA."
   },
   {
-   "q": "In the CLI `resource SERVO 1 NONE` and `resource SERVO 2 B10` were typed, `feature CHANNEL_FORWARDING` was enabled, and it was saved. What will be on pad B10?",
+   "q": "In the CLI of Betaflight 4.5 `resource SERVO 1 NONE` and `resource SERVO 2 B10` were typed, `feature CHANNEL_FORWARDING` was enabled, and it was saved. What will be on pad B10?",
    "options": [
     "AUX1: forwarding starts from the first servo created, and that will be SERVO 2 on pad B10",
     "AUX2: the resource number SERVO 2 corresponds to the second AUX channel with channel_forwarding_start = 4",
@@ -22,7 +22,7 @@
     "A constant 1500 µs from servo_center_pulse, because SERVO 1 is not assigned and forwarding shifts"
    ],
    "answer": 2,
-   "explain": "The loop in servoDevInit() breaks at the first empty ioTag. Servos are assigned in order, starting from SERVO 1."
+   "explain": "The loop in servoDevInit() breaks at the first empty ioTag. Betaflight 2025.12 on STM32 skips the empty one, and SERVO 2 would get AUX2. Assign servos in order, starting from SERVO 1, and it works the same in both versions."
   },
   {
    "q": "A QUADX quad with SERVO_TILT enabled. The pilot added `smix 0 0 5 100 0 0 100 0` so that the gimbal tilt follows the pitch stick. What will change?",
