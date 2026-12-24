@@ -71,7 +71,7 @@
     {
       "q": "When is MAVROS preferable to AP_DDS?",
       "options": [
-        "Missions, parameters, all of MAVLink",
+        "Missions, geofence, all of MAVLink",
         "Always",
         "For the lowest possible latency",
         "Never"
