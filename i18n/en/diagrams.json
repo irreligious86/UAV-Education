@@ -2184,7 +2184,7 @@
  "Ошибка точки на земле от сдвига времени кадр → ATTITUDE (надир, AGL 15 м, вращение до 27 °/с)": "Ground point error from the frame → ATTITUDE time offset (nadir, AGL 15 m, rotation up to 27 °/s)",
  "Ошибка: nav_max_terrain_follow_alt = 250": "Mistake: nav_max_terrain_follow_alt = 250",
  "Ошибка: слать 0 или max вместо 65535.": "Wrong: send 0 or max instead of 65535.",
- "ПК шлёт команду ≥ 2 Гц;": "The PC sends a command at ≥ 2 Hz;",
+ "ПК шлёт команду ≥ 5 Гц;": "The PC sends a command at ≥ 5 Hz;",
  "ПК: CSV →": "PC: CSV →",
  "Пайка": "Soldering",
  "Пакет защит на Lua: архитектура": "Lua safety package: architecture",

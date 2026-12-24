@@ -36,7 +36,7 @@
       "explain": "Dynamic node allocation: the flight controller hands out a free node ID and remembers it against the node's unique ID."
     },
     {
-      "q": "After moving a GPS node from another aircraft, the GPS data jumps. The likely cause?",
+      "q": "After moving a GPS node with a fixed node ID from another aircraft, the GPS data jumps. The likely cause?",
       "options": [
         "A poor fix",
         "A node ID conflict",
@@ -44,7 +44,7 @@
         "No terminator at the flight controller"
       ],
       "answer": 1,
-      "explain": "The stored ID matches another node; the cure is clearing the DNA database or changing the ID."
+      "explain": "The fixed ID matches another node; the cure is automatic allocation (or a free ID) on the node and clearing the DNA database."
     },
     {
       "q": "Which ArduPilot parameter selects DroneCAN as the protocol of the first driver?",
