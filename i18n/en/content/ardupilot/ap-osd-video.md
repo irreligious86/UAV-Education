@@ -220,6 +220,8 @@ OSD5_ENABLE,0
 OSD6_ENABLE,0
 ```
 
+**What this block is.** The OSD parameter file of vehicle A, in the form Mission Planner saves from its Full Parameter List screen (Save to file): one parameter per line, the name, a comma, then the value; a line that starts with `#` is a comment. You read it and do not load it into a flight controller. `OSD_TYPE` with the `SERIAL4_*` and `MSP_OPTIONS` lines says how the OSD reaches the video system, `OSD_CHAN` is the RC channel that switches screens, `OSD_ARM_SCR` and `OSD_DSARM_SCR` are the screens shown on arming and on disarming, and each `OSDn_ENABLE` line with its `OSDn_CHAN_MIN` and `OSDn_CHAN_MAX` turns screen n on and gives it a range of that channel. Steps 1 to 3 all refer to this file.
+
 ### Step 1. Which screen is active
 After power-up screen 1 is shown, channel 7 is at 1000 µs, and the vehicle is disarmed. Determine the screen for the three methods.
 
@@ -250,6 +252,8 @@ OSD2_SATS_X,2        OSD2_SATS_Y,20
 OSD2_FLTMODE_X,27    OSD2_FLTMODE_Y,20
 OSD2_STATS_X,40      OSD2_STATS_Y,13
 ```
+
+**What this block is.** The positions of the ten items of screen 2, in the same name, comma, value form. To save space each line holds two parameters of one item side by side: its column `…_X` and its row `…_Y`; in a real parameter file each of them stands on its own line. `OSD2_BAT_VOLT_X,2` and `OSD2_BAT_VOLT_Y,1` mean that the battery voltage starts in column 2 and row 1, counted from 0 at the top left corner. You read the block and check each pair against the grid sizes from the theory.
 
 All ten items are enabled. For `OSD2_TXT_RES` = 2, 1, and 0, list the items whose anchor (the top left cell) is off the grid: the anchor is inside when X < the number of columns **and** Y < the number of rows. For `MESSAGE` (up to 26 cells wide) and `STATS` (6 lines high) also check the far edge.
 
@@ -290,6 +294,8 @@ OSD1_TXT_RES,2
 OSD2_ENABLE,0
 OSD2_TXT_RES,1
 ```
+
+**What this block is.** The OSD parameter file of vehicle B in the same form, put together by hand with errors planted on purpose: you read it and do not load it anywhere. Check the lines in the order of step 3: first the port and the OSD type (`SERIAL2_PROTOCOL`, `SERIAL2_BAUD`, `OSD_TYPE`, `OSD_TYPE2`, `MSP_OPTIONS`), then how the screens switch (`OSD_CHAN`, `OSD_ARM_SCR`, the `OSDn_ENABLE` lines), then the grid (`OSDn_TXT_RES`). Write down the lines that keep vehicle B from working as described above, then compare with the result below.
 
 Result: there are exactly three errors.
 1. `SERIAL2_PROTOCOL = 33` with `OSD_TYPE = 5`: the DisplayPort backend looks for a port with protocol 42, does not find one, and does not start (Messages shows `MSP DisplayPort uart not available`); it must be 42.
