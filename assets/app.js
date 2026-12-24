@@ -419,3 +419,105 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
+
+/* --- diagrams: a closer look (Alex 23 Dec) ---------------------------------------------------------------
+ * A right click on a diagram (or its ⤢ button) opens it over the page at the full width of the window; a right click again,
+ * Esc or the button brings it back. On a phone two fingers spread on the diagram do the same, and pinched
+ * together they close it. The large copy scrolls in both directions. */
+(function () {
+  "use strict";
+  var T = window.T || function (s) { return s; };
+  var figures = document.querySelectorAll("figure.diagram");
+  if (!figures.length) return;
+  var box = null, lastFocus = null;
+
+  function close() {
+    if (!box) return;
+    box.remove(); box = null;
+    document.documentElement.classList.remove("diagram-zoomed");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function open(fig, at) {
+    var svg = fig.querySelector(".diagram__svg svg");
+    if (!svg || box) return;
+    var w = svg.getBoundingClientRect().width || 720;
+    lastFocus = document.activeElement;
+    box = document.createElement("div");
+    box.className = "diagram-zoom";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", T("Схема крупнее"));
+    var bar = document.createElement("p");
+    bar.className = "diagram-zoom__bar";
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "gc-tag"; btn.textContent = "✕ " + T("Вернуть размер");
+    btn.addEventListener("click", close);
+    bar.append(btn, " ", T("Правый клик или Esc — вернуть. Тяни схему мышью, чтобы сдвинуть."));
+    var copy = svg.cloneNode(true);
+    copy.removeAttribute("style");
+    copy.setAttribute("width", Math.round(w));
+    copy.removeAttribute("height");
+    var pane = document.createElement("div");
+    pane.className = "diagram-zoom__pane";
+    pane.appendChild(copy);
+    box.append(bar, pane);
+    document.body.appendChild(box);
+    document.documentElement.classList.add("diagram-zoomed");
+    // keep the spot under the pointer in view
+    var r = svg.getBoundingClientRect(), fx = at ? (at.x - r.left) / r.width : .5, fy = at ? (at.y - r.top) / r.height : .5;
+    // the full width of the window (Alex 23 Dec: a fixed three times cut a wide diagram off at the right edge);
+    // a tall one then runs below the window and is dragged or scrolled
+    var k = Math.max(1, (pane.clientWidth - 32) / w);
+    copy.setAttribute("width", Math.round(w * k));
+    drag(pane);
+    pane.scrollLeft = Math.max(0, copy.getBoundingClientRect().width * fx - pane.clientWidth / 2);
+    pane.scrollTop = Math.max(0, copy.getBoundingClientRect().height * fy - pane.clientHeight / 2);
+    box.addEventListener("contextmenu", function (e) { e.preventDefault(); close(); });
+    pinch(box, function (k) { if (k < .75) close(); });
+    btn.focus();
+  }
+  // the left button held: the diagram moves under the pointer instead of selecting its text
+  function drag(pane) {
+    var from = null;
+    pane.addEventListener("mousedown", function (e) {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      from = { x: e.clientX, y: e.clientY, l: pane.scrollLeft, t: pane.scrollTop };
+      pane.classList.add("is-dragging");
+    });
+    window.addEventListener("mousemove", function (e) {
+      if (!from) return;
+      pane.scrollLeft = from.l - (e.clientX - from.x);
+      pane.scrollTop = from.t - (e.clientY - from.y);
+    });
+    window.addEventListener("mouseup", function () { from = null; pane.classList.remove("is-dragging"); });
+  }
+  // two fingers: calls back with the ratio of their distance to the distance at the start
+  function pinch(el, cb) {
+    var start = 0;
+    function dist(e) { var a = e.touches[0], b = e.touches[1]; return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); }
+    el.addEventListener("touchstart", function (e) { start = e.touches.length === 2 ? dist(e) : 0; }, { passive: true });
+    el.addEventListener("touchmove", function (e) {
+      if (!start || e.touches.length !== 2) return;
+      e.preventDefault();   // the gesture is ours, not the browser's page zoom
+      cb(dist(e) / start, e);
+    }, { passive: false });
+    el.addEventListener("touchend", function () { start = 0; });
+  }
+
+  figures.forEach(function (fig) {
+    if (!fig.querySelector(".diagram__svg svg")) return;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "diagram__zoom";
+    b.title = T("Увеличить схему (правый клик по схеме)");
+    b.setAttribute("aria-label", b.title);
+    b.textContent = "⤢";
+    b.addEventListener("click", function () { open(fig); });
+    fig.appendChild(b);
+    fig.addEventListener("contextmenu", function (e) { e.preventDefault(); open(fig, { x: e.clientX, y: e.clientY }); });
+    pinch(fig, function (k, e) {
+      if (k > 1.3) { var a = e.touches[0], c = e.touches[1]; open(fig, { x: (a.clientX + c.clientX) / 2, y: (a.clientY + c.clientY) / 2 }); }
+    });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && box) { e.stopPropagation(); close(); } }, true);
+})();

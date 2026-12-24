@@ -2,9 +2,12 @@
  * pages/course-3d.html: the course structure as a 3D tree (course -> tracks and electives -> groups -> modules) on a
  * 2D canvas. Data: api/v1/curriculum.json; tree, layout and camera maths: assets/course-3d.js. Branches collapse and
  * expand on a tap; the <details> tree under the scene (written by the build, works without scripts) shows the same
- * structure and follows the same open/closed state. Drawn on demand: nothing moves unless the visitor moves it (a
- * flick keeps turning for a moment). Depth cues: lit spheres (pre-drawn sprites, cheap on phones), a floor grid with
+ * structure and follows the same open/closed state. Depth cues: lit spheres (pre-drawn sprites), a floor grid with
  * the nodes' shadows, edges thinner and dimmer with distance, a halo on the selected node.
+ * Two levels of detail (Alex 23 Dec). RICH, a computer with a mouse: the scene lives — stars behind it, nodes float a
+ * little, closed branches breathe, sparks run along the edges, soft shadows, a node grows under the pointer, a ripple
+ * on the selected one; it runs only while the scene is on screen. Otherwise (phones, reduced motion): drawn on demand,
+ * nothing moves unless the visitor moves it, so it costs no battery; new nodes still grow in and a flick keeps turning.
  */
 var T = (typeof window !== "undefined" && window.T) || function (s, v) { return v ? s.replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }) : s; };
 (function () {
@@ -18,6 +21,15 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
   var info = stage.querySelector("[data-c3d-info]");
   var fullBtn = stage.querySelector('[data-c3d-act="full"]');
   var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  var RICH = !reduce && !!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) &&
+    Math.min(screen.width, screen.height) >= 700 && (navigator.hardwareConcurrency || 4) >= 4;
+  var onScreen = true, hover = null, over = false, clock = 0;
+  var sc = {}, hv = {};                    // per node: grow-in scale 0..1, hover 0..1
+  var STARS = [];
+  if (RICH) for (var si = 0; si < 140; si++) STARS.push([Math.random(), Math.random(), 0.2 + Math.random() * 0.8, Math.random() * 6.28]);
+  function phase(id) { var h = 0; for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 6283; return h / 1000; }
+  function alive() { return RICH && onScreen && !document.hidden; }
 
   var YAW = 0.5, PITCH = 0.45;
   var RADIUS = { course: 0.75, branch: 0.6, group: 0.5, module: 0.3 };   // world units
@@ -52,11 +64,14 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
   // A lit sphere (light from the upper left) or a soft glow, drawn once per colour at 64 px and scaled with drawImage:
   // one gradient per colour instead of one per node per frame.
   function sprite(color, glow) {
-    var key = (glow ? "g" : "s") + color;
+    var key = (glow === "shadow" ? "h" : glow ? "g" : "s") + color;
     if (sprites[key]) return sprites[key];
     var c = document.createElement("canvas"); c.width = c.height = 64;
     var g = c.getContext("2d"), base = rgb(color), grad;
-    if (glow) {
+    if (glow === "shadow") {   // a soft contact shadow, stretched into an ellipse on the floor
+      grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0, "rgba(0,0,0,.6)"); grad.addColorStop(0.5, "rgba(0,0,0,.28)"); grad.addColorStop(1, "rgba(0,0,0,0)");
+    } else if (glow) {
       grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
       grad.addColorStop(0, css(base, 0.55)); grad.addColorStop(0.45, css(base, 0.18)); grad.addColorStop(1, css(base, 0));
     } else {
@@ -70,6 +85,16 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
       grad.addColorStop(1, css(C.mix(base, [0, 0, 0], 0.75)));
     }
     g.fillStyle = grad; g.beginPath(); g.arc(32, 32, 32, 0, Math.PI * 2); g.fill();
+    if (!glow) {   // volume: a rim of reflected light on the dark side and a small hard highlight
+      g.save(); g.beginPath(); g.arc(32, 32, 32, 0, Math.PI * 2); g.clip();
+      var rim = g.createRadialGradient(26, 24, 24, 32, 32, 33);
+      rim.addColorStop(0, css(base, 0)); rim.addColorStop(0.86, css(base, 0)); rim.addColorStop(1, css(C.mix(base, light, 0.5), 0.55));
+      g.fillStyle = rim; g.fillRect(0, 0, 64, 64);
+      var spec = g.createRadialGradient(21, 18, 0, 21, 18, 9);
+      spec.addColorStop(0, css(light, 0.9)); spec.addColorStop(1, css(light, 0));
+      g.fillStyle = spec; g.fillRect(0, 0, 64, 64);
+      g.restore();
+    }
     return (sprites[key] = c);
   }
 
@@ -90,6 +115,9 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
       nextOp[id] = reduce || !(id in op) ? opGoal[id] : op[id];   // a node that just appeared takes its look at once
     });
     op = nextOp;
+    var nextSc = {}, nextHv = {};
+    Object.keys(goal).forEach(function (id) { nextSc[id] = id in sc ? sc[id] : (reduce ? 1 : 0); nextHv[id] = hv[id] || 0; });
+    sc = nextSc; hv = nextHv;
     if (selected && !goal[selected]) select(null);
     if (refit && W) { camGoal = C.fit(Object.keys(goal).map(function (id) { return goal[id]; }), cam, W, H); if (reduce) settleCamera(); }
     kick();
@@ -133,7 +161,12 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
     Object.keys(goal).forEach(function (id) {
       for (var i = 0; i < 3; i++) pos[id][i] = ease(pos[id][i], goal[id][i], 0.01);
       op[id] = ease(op[id], opGoal[id], 0.01);
+      sc[id] = ease(sc[id], 1, 0.01);
+      hv[id] = ease(hv[id], id === hover ? 1 : 0, 0.02);
     });
+    clock = now;
+    if (alive() && !over && !selected && !ptrs.size && !spin) cam.yaw += Math.min(now - (tick.t || now), 32) * 0.00003;   // idle: a slow turn
+    tick.t = now;
     if (spin) {   // a flick: keep orbiting with the release speed, losing it over a quarter of a second
       var dt = Math.min(now - (spin.t || now), 32);
       spin.t = now;
@@ -150,7 +183,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
       moving = moving || nodesMoving;
     }
     draw();
-    if (moving) kick();
+    if (moving || alive()) kick();
   }
 
   function resize() {
@@ -163,7 +196,9 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
 
   function label(n) {
     var t = n.title.length > 36 ? n.title.slice(0, 35) + "…" : n.title;
-    return n.children.length && !expanded.has(n.id) ? C.count(n) + " · " + t : t;   // the count first: the end may be cut
+    // a closed branch says how many lessons it holds (they are all there, folded); the count first: the end may be cut
+    if (n.kind === "course") return t + " · " + T("уроков: {n}", { n: C.count(n) });
+    return n.children.length && !expanded.has(n.id) ? T("{n} ур.", { n: C.count(n) }) + " · " + t : t;
   }
 
   function draw() {
@@ -171,8 +206,21 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
     var dpr = ratio();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    var nodes = C.visibleNodes(root, expanded), scr = {};
-    nodes.forEach(function (n) { scr[n.id] = C.project(pos[n.id], cam, W, H); });
+    var nodes = C.visibleNodes(root, expanded), scr = {}, live = alive(), t = clock / 1000;
+    if (live) {   // stars behind the scene: they slide with the turn of the camera, the far ones slower, and twinkle
+      ctx.fillStyle = colors.ink;
+      STARS.forEach(function (st) {
+        var x = (((st[0] - cam.yaw * 0.12 * st[2]) % 1) + 1) % 1 * W, y = (((st[1] + cam.pitch * 0.1 * st[2]) % 1) + 1) % 1 * H;
+        ctx.globalAlpha = (0.12 + 0.3 * st[2]) * (0.6 + 0.4 * Math.sin(t * 1.3 + st[3]));
+        var d = st[2] > 0.8 ? 2 : 1;
+        ctx.fillRect(x, y, d, d);
+      });
+    }
+    function at3(n) {   // where a node is drawn: it floats a little on a live scene
+      var p = pos[n.id];
+      return live && n.kind !== "course" ? [p[0], p[1] + Math.sin(t * 0.9 + phase(n.id)) * (n.kind === "module" ? 0.1 : 0.16), p[2]] : p;
+    }
+    nodes.forEach(function (n) { scr[n.id] = C.project(at3(n), cam, W, H); });
     function fade(z) { return Math.max(0.35, Math.min(1, cam.dist / z)); }   // far nodes are dimmer
 
     // floor: a grid under the lowest node, fading out with distance, and every node's shadow straight below it
@@ -203,8 +251,14 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
         shade[Math.min(3, Math.floor(k * 4))].push([sh.x, sh.y, rx, Math.max(rx * Math.sin(cam.pitch), 0.8)]);
       });
       ctx.fillStyle = "#000";
+      var soft = RICH && sprite("#000", "shadow");
       shade.forEach(function (list, b) {
         if (!list.length) return;
+        if (soft) {   // blurred shadows: one sprite per node, fine with a desktop GPU
+          ctx.globalAlpha = 0.75 * (b + 0.5) / 4;
+          list.forEach(function (e) { ctx.drawImage(soft, e[0] - e[2] * 1.5, e[1] - e[3] * 1.5, e[2] * 3, e[3] * 3); });
+          return;
+        }
         ctx.globalAlpha = 0.3 * (b + 0.5) / 4;
         ctx.beginPath();
         list.forEach(function (e) { ctx.moveTo(e[0] + e[2], e[1]); ctx.ellipse(e[0], e[1], e[2], e[3], 0, 0, Math.PI * 2); });
@@ -233,16 +287,32 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
     Object.keys(batch).forEach(function (key) {
       var k = key.split(":"), xy = batch[key];
       ctx.globalAlpha = k[0] / 8; ctx.lineWidth = k[1] / 2; ctx.strokeStyle = k[2] === "1" ? colors.accent : colors.muted;
+      if (RICH && k[2] === "1") { ctx.shadowColor = colors.accent; ctx.shadowBlur = 8; }   // the opened branch glows
       ctx.beginPath();
       for (var i = 0; i < xy.length; i += 4) { ctx.moveTo(xy[i], xy[i + 1]); ctx.lineTo(xy[i + 2], xy[i + 3]); }
       ctx.stroke();
+      ctx.shadowBlur = 0;
     });
+    if (live) {   // sparks run down the edges, from a parent to its child
+      var spark = sprite(colors.accent, true);
+      nodes.forEach(function (n) {
+        var p = n.parent, a = p && scr[p.id], b = scr[n.id];
+        if (!a || !b || op[n.id] < 0.5 || (n.kind === "module" && role[n.id] !== "focus")) return;
+        if (n.kind === "module" && !focus) return;
+        var f = (t * (n.kind === "module" ? 0.5 : 0.28) + phase(n.id)) % 1, size = Math.max(3, Math.min(9, b.f * 0.22));
+        ctx.globalAlpha = Math.sin(f * Math.PI) * 0.9 * op[n.id];
+        ctx.drawImage(spark, a.x + (b.x - a.x) * f - size, a.y + (b.y - a.y) * f - size, size * 2, size * 2);
+      });
+    }
 
     // nodes, far to near: lit spheres; a collapsed branch is solid, an open one dark with a ring
     hits = [];
     var order = nodes.filter(function (n) { return scr[n.id]; }).sort(function (a, b) { return scr[b.id].z - scr[a.id].z; });
     order.forEach(function (n) {
       var s = scr[n.id], mod = n.kind === "module", r = Math.max(RADIUS[n.kind] * s.f, mod ? 2.5 : 5);
+      var grow = sc[n.id], pop = grow * (1 + 0.25 * Math.sin(grow * Math.PI));   // grows in with a small overshoot
+      r *= pop * (1 + 0.28 * hv[n.id]);
+      if (r < 0.5) return;
       var open = expanded.has(n.id), stroke = n.kind === "course" ? colors.accent : colors.ink;
       var fill = mod ? (colors[n.level.slice(0, 2)] || colors.muted) : n.children.length && !open ? stroke : colors.surface;
       var o = op[n.id], lit = focus && role[n.id] === "focus";
@@ -254,7 +324,16 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
         ctx.globalAlpha = 0.7 * o;
         ctx.drawImage(sprite(fill, true), s.x - r * 2, s.y - r * 2, r * 4, r * 4);
       }
-      ctx.globalAlpha = fade(s.z) * o;
+      if (live && !mod && n.children.length && !open && o > 0.5) {   // a closed branch breathes: there is more inside
+        var br = 0.5 + 0.5 * Math.sin(t * 2 + phase(n.id));
+        ctx.globalAlpha = (0.18 + 0.3 * br) * o;
+        ctx.drawImage(sprite(colors.accent, true), s.x - r * (1.9 + br * 0.5), s.y - r * (1.9 + br * 0.5), r * (3.8 + br), r * (3.8 + br));
+      }
+      if (hv[n.id] > 0.02 && n.id !== selected) {
+        ctx.globalAlpha = 0.8 * hv[n.id];
+        ctx.drawImage(sprite(mod ? fill : colors.accent, true), s.x - r * 2.2, s.y - r * 2.2, r * 4.4, r * 4.4);
+      }
+      ctx.globalAlpha = Math.min(1, fade(s.z) + 0.4 * hv[n.id]) * o;
       ctx.drawImage(sprite(fill, false), s.x - r, s.y - r, r * 2, r * 2);
       if (!mod) {
         if (open || !n.children.length) { ctx.lineWidth = 2; ctx.strokeStyle = stroke; ctx.beginPath(); ctx.arc(s.x, s.y, r, 0, Math.PI * 2); ctx.stroke(); }
@@ -269,6 +348,11 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
       if (n.id === selected) {
         ctx.globalAlpha = 1; ctx.lineWidth = 2; ctx.strokeStyle = colors.accent;
         ctx.beginPath(); ctx.arc(s.x, s.y, r + 4, 0, Math.PI * 2); ctx.stroke();
+        if (live) {   // a ripple leaves the selected node
+          var rp = (t * 0.7) % 1;
+          ctx.globalAlpha = (1 - rp) * 0.7; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(s.x, s.y, r + 4 + rp * 18, 0, Math.PI * 2); ctx.stroke();
+        }
       }
       hits.push({ id: n.id, x: s.x, y: s.y, r: r, z: s.z });
     });
@@ -276,11 +360,12 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
     // labels: the selected node first, then branches, then modules, near to far. A label goes on the outer side of
     // its node (away from the parent), is cut to the room it has, and is left out where it would cover another one.
     var taken = [];
-    function rank(n) { return (n.id === selected ? 0 : n.kind === "module" ? 2 : 1) + (op[n.id] < 0.6 ? 3 : 0); }   // faded ones last
+    function rank(n) { return (n.id === selected || n.id === hover ? 0 : n.kind === "module" ? 2 : 1) + (op[n.id] < 0.6 ? 3 : 0); }   // faded ones last
     function free(box) { return !taken.some(function (t) { return box[0] < t[0] + t[2] && t[0] < box[0] + box[2] && box[1] < t[1] + t[3] && t[1] < box[1] + box[3]; }); }
     ctx.textBaseline = "middle";
     order.slice().sort(function (a, b) { return rank(a) - rank(b) || scr[a.id].z - scr[b.id].z; }).forEach(function (n) {
-      var s = scr[n.id], mod = n.kind === "module", sel = n.id === selected, r = Math.max(RADIUS[n.kind] * s.f, mod ? 2.5 : 5);
+      var s = scr[n.id], mod = n.kind === "module", sel = n.id === selected || n.id === hover, r = Math.max(RADIUS[n.kind] * s.f, mod ? 2.5 : 5) * (1 + 0.28 * hv[n.id]);
+      if (sc[n.id] < 0.6) return;           // still growing in
       if (mod && r < 3.5 && !sel) return;   // too far to read anyway
       if (!sel && op[n.id] < (mod ? 0.6 : 0.3)) return;   // a ghost's label would only add noise
       var o = sel ? 1 : op[n.id], lit = focus && role[n.id] === "focus";
@@ -366,7 +451,12 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
   });
   canvas.addEventListener("pointermove", function (e) {
     var p = at(e), prev = ptrs.get(e.pointerId);
-    if (!prev) { canvas.style.cursor = pick(p.x, p.y, false) ? "pointer" : "grab"; return; }
+    if (!prev) {
+      var hn = pick(p.x, p.y, false), hid = hn ? hn.id : null;
+      canvas.style.cursor = hn ? "pointer" : "grab";
+      if (e.pointerType === "mouse" && hid !== hover) { hover = hid; kick(); }
+      return;
+    }
     ptrs.set(e.pointerId, p);
     camGoal = null;
     if (ptrs.size === 1) {
@@ -397,6 +487,11 @@ var T = (typeof window !== "undefined" && window.T) || function (s, v) { return 
   canvas.addEventListener("pointercancel", release);
   canvas.addEventListener("wheel", function (e) { e.preventDefault(); camGoal = null; zoom(Math.exp(e.deltaY * (e.deltaMode ? 0.05 : 0.0015))); kick(); }, { passive: false });
   canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  canvas.addEventListener("pointerenter", function () { over = true; });
+  canvas.addEventListener("pointerleave", function () { over = false; if (hover) { hover = null; kick(); } });
+  // the live scene rests while it is scrolled away or the tab is in the background
+  if (RICH && window.IntersectionObserver) new IntersectionObserver(function (es) { onScreen = es[es.length - 1].isIntersecting; if (onScreen) kick(); }).observe(canvas);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) kick(); });
 
   // ------------------------------------------------------------------ full screen
   // The Fullscreen API where the browser has it for elements; elsewhere (iPhone Safari) the stage is fixed over the page.

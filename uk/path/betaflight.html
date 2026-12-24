@@ -43,10 +43,10 @@
   <script src="../../assets/notes.js" defer></script>
   <script src="../../assets/nav.js" defer></script>
 </head>
-<body class="gc-root page-wide" data-base="../" data-root="../../">
+<body class="gc-root page-wide" data-base="../" data-root="../../" data-fw-page="betaflight">
   <header class="site-header">
     <div class="gc-container site-header__inner">
-      <a class="site-brand" href="../index.html"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Education</span></a>
+      <a class="site-brand" href="../pages/about.html" title="Про курс"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Education</span></a>
       <nav class="gc-nav" aria-label="Розділи сайту">
         <a href="../index.html" data-nav="course" aria-current="page">Курс</a>
         <a href="../ref/index.html" data-nav="ref">Довідник</a>
@@ -54,13 +54,15 @@
         <a href="../pages/fails.html" data-nav="fails">Фейли</a>
         <a href="../pages/search.html" data-nav="search">Пошук</a>
       </nav>
-      <button type="button" class="quick-open" data-quick-open hidden aria-label="Швидкий перехід" title="Швидкий перехід"><span aria-hidden="true">⌕</span><kbd aria-hidden="true">/</kbd></button>
+      <button type="button" class="quick-open" data-quick-open hidden aria-label="Перейти до уроку за назвою" title="Перейти до уроку за назвою (клавіша /)"><span aria-hidden="true">⌕</span><span class="quick-open__label">Перейти до уроку</span><kbd aria-hidden="true">/</kbd></button>
       <label class="site-lang"><span class="visually-hidden">Мова</span><select data-lang-select aria-label="Мова"><option value="en" lang="en">EN · English</option><option value="uk" lang="uk" selected>UK · Українська</option><option value="ru" lang="ru">RU · Русский</option></select></label>
       <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="Налаштування" title="Налаштування"><span aria-hidden="true">⚙</span></summary>
         <div class="site-settings__panel">
           <label class="site-settings__row site-settings__lang"><span class="gc-label gc-muted">Мова</span><select data-lang-select><option value="en" lang="en">EN · English</option><option value="uk" lang="uk" selected>UK · Українська</option><option value="ru" lang="ru">RU · Русский</option></select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">Оформлення</span><select data-setting="theme"><option value="dark">Штатний — зелений, типовий</option><option value="blue-horizon">Висотний — синьо-блакитний</option><option value="pcb">Плата — паяльна маска і мідь</option><option value="amber-crt">Бурштиновий термінал</option><option value="neural">Нейроядро — фіолетовий</option><option value="cryo">Кріорежим — холодна сталь</option><option value="night-ops">Нічний виліт — червоне підсвічування</option><option value="daylight">Денний — світле креслення</option><option value="contrast">Високий контраст</option><option value="soft-light">М&#x27;який — світлий</option><option value="soft-dark">М&#x27;який — темний</option></select></label>
-          <label class="site-settings__row"><span class="gc-label gc-muted">Мій шлях за прошивкою</span><select data-setting="firmwarePath"><option value="">не вибрано</option><option value="betaflight">Betaflight</option><option value="inav">INAV</option><option value="ardupilot">ArduPilot</option><option value="px4">PX4</option></select></label>
+          <fieldset class="site-settings__fw"><legend class="gc-label gc-muted">Мої прошивки</legend><label class="acc-check"><input type="checkbox" data-fw-toggle="betaflight" checked> Betaflight</label><label class="acc-check"><input type="checkbox" data-fw-toggle="inav" checked> INAV</label><label class="acc-check"><input type="checkbox" data-fw-toggle="ardupilot" checked> ArduPilot</label><label class="acc-check"><input type="checkbox" data-fw-toggle="px4" checked> PX4</label>
+            <p class="gc-muted site-settings__note">Уроки знятих прошивок прибираються зі сторінок. Спільні уроки лишаються завжди.</p>
+            <p class="site-settings__apply"><button type="button" class="gc-tag" data-state="ok" data-fw-apply disabled>Застосувати</button> <span class="gc-muted" data-fw-apply-note aria-live="polite"></span></p></fieldset>
           <label class="acc-check"><input type="checkbox" data-lesson-tips checked> Показувати підказки до посилань на уроки</label>
           <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> Відкривати курс одразу на уроці, де я зупинився</label>
           <label class="acc-check user-only"><input type="checkbox" data-setting="notesPanel"> Відкривати панель конспекту на сторінці уроку</label>
@@ -76,7 +78,7 @@
       <p class="gc-label gc-muted sheet-code">UAV-EDU // ROUTE BETAFLIGHT</p>
       <h1 class="gc-display">Betaflight</h1>
       <p class="home-hero__lead">Зібрати, налаштувати й затюнити квадрокоптер на Betaflight свідомо: порти, режими, failsafe, фільтри, PID за даними, автоматизація.</p>
-      <div class="home-hero__stats"><span class="gc-tag" data-path-total="63">63 кроків</span><button type="button" class="gc-tag" data-fw-set="betaflight" hidden>Зробити моєю прошивкою</button></div>
+      <div class="home-hero__stats"><span class="gc-tag" data-path-total="63">63 кроків</span></div>
       <p class="gc-label gc-muted progress-ui">Твій прогрес <span data-progress-label="f-physics,f-mechanics,f-aero-props,f-electricity-101,f-power,f-motors-esc,f-fc-sensors,f-frame-mech,f-safety,f-regulations,f-components-choice,f-starter-kit,f-micro-whoop,tools-overview,eng-method-101,ops-pilot-training,bf-intro,bf-ports,link-protocols,bf-modes-osd,bf-failsafe,link-edgetx,link-elrs-start,link-elrs,link-vtx,link-digital-video,bf-hd-osd-video,ops-field,ops-case-studies,diag-troubleshooting,diag-logs,bf-setup-scratch,bf-arming-safety,el-power-design,el-battery-packs,el-wiring,el-measure,el-bench-power,el-emi,el-peripherals,rf-antennas,rf-link-budget,des-sizing,des-thrust-stand,bf-pid-reg-in-bf,data-python,ctl-signals,bf-blackbox,bf-filters,bf-rpm-filter,ctl-theory,bf-pid,bf-rates-rc,bf-adjustments,bf-features-tour,bf-cli,bf-cli-automation,bf-gps-setup,bf-servos-pwm,bf-led-buzzer,emb-basics,bf-custom,fw-reading" data-fw-all></span></p>
       <div class="gc-progress" role="progressbar" aria-label="Прогрес за шляхом" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="f-physics,f-mechanics,f-aero-props,f-electricity-101,f-power,f-motors-esc,f-fc-sensors,f-frame-mech,f-safety,f-regulations,f-components-choice,f-starter-kit,f-micro-whoop,tools-overview,eng-method-101,ops-pilot-training,bf-intro,bf-ports,link-protocols,bf-modes-osd,bf-failsafe,link-edgetx,link-elrs-start,link-elrs,link-vtx,link-digital-video,bf-hd-osd-video,ops-field,ops-case-studies,diag-troubleshooting,diag-logs,bf-setup-scratch,bf-arming-safety,el-power-design,el-battery-packs,el-wiring,el-measure,el-bench-power,el-emi,el-peripherals,rf-antennas,rf-link-budget,des-sizing,des-thrust-stand,bf-pid-reg-in-bf,data-python,ctl-signals,bf-blackbox,bf-filters,bf-rpm-filter,ctl-theory,bf-pid,bf-rates-rc,bf-adjustments,bf-features-tour,bf-cli,bf-cli-automation,bf-gps-setup,bf-servos-pwm,bf-led-buzzer,emb-basics,bf-custom,fw-reading" data-fw-all style="--gc-value: 0%"></div>
       <p class="path-continue"><a class="gc-card" data-path-continue="betaflight" data-path-steps="f-physics|1|Як літає мультиротор;;f-mechanics|1|Механіка польоту: сили, моменти, рівняння руху;;f-aero-props|1|Аеродинаміка пропелера та підбір силової установки;;f-electricity-101|1|Електрика та вимірювання 101;;f-power|1|Живлення: LiPo, Li-Ion, BEC;;f-motors-esc|1|Мотори, ESC і DShot;;f-fc-sensors|1|Польотний контролер і сенсори;;f-frame-mech|1|Рама, механіка та вібрації;;f-safety|1|Безпека та передпольотна перевірка;;f-regulations|1|Правила, зони та відповідальність оператора;;f-components-choice|1|Вибір компонентів під задачу та бюджет;;f-starter-kit|1|Перший комплект: пульт, окуляри, апарат і бюджет;;f-micro-whoop|1|Вупи й мікро: 1S/2S, AIO, SPI-приймачі та роз&#x27;єми;;tools-overview|1|Інструменти: Configurator, GCS, git;;eng-method-101|1|Інженерний метод 101: вимоги, архітектура, тести, документація;;ops-pilot-training|1|Як навчитися літати: симулятор, акро й перші сто батарей;;bf-intro|1|Вступ до Betaflight;;bf-ports|1|Порти та приймач;;link-protocols|1|SBUS, CRSF та інверсія UART;;bf-modes-osd|1|Режими та OSD;;bf-failsafe|1|Failsafe: стадії та тест через світч;;link-edgetx|1|Пульт на EdgeTX: моделі, мікси, телеметрія і модулі;;link-elrs-start|1|ExpressLRS з нуля: залізо, прошивка, бінд, польотний контролер;;link-elrs|1|ExpressLRS: packet rate, телеметрія, LQ;;link-vtx|1|VTX-таблиці та зміна відеоканалу;;link-digital-video|1|Цифрове FPV-відео: DJI, Walksnail, HDZero, OpenIPC;;bf-hd-osd-video|1|Цифрове відео на Betaflight: DJI, Walksnail, HDZero — підключення, OSD і налаштування;;ops-field|1|Польові операції та робота команди;;ops-case-studies|1|Розбір реальних аварій;;diag-troubleshooting|1|Дерево діагностики: дрон не злітає;;diag-logs|1|Розбір логу після інциденту: один порядок для Betaflight, INAV, ArduPilot і PX4;;bf-setup-scratch|1|Betaflight з нуля: від порожньої плати до першого зависання;;bf-arming-safety|1|Чому не армиться і як не полетіти геть: прапорці арму, runaway takeoff, yaw spin recovery;;el-power-design|1|Схемотехніка живлення борту;;el-battery-packs|1|Збірки Li-Ion і LiFePO4: елементи, зварювання, BMS;;el-wiring|1|Паяння, джгути та надійність з&#x27;єднань;;el-measure|1|Вимірювання: мультиметр, осцилограф, логічний аналізатор;;el-bench-power|1|Живлення на стенді: лабораторний блок живлення, електронне навантаження й температура;;el-emi|1|Завади та електромагнітна сумісність;;el-peripherals|1|Підключення периферії: UART, I2C, CAN на практиці;;rf-antennas|1|Антени, поляризація та діаграми спрямованості;;rf-link-budget|1|Бюджет радіолінку та дальність;;des-sizing|1|Проєктування під задачу: ТЗ → маса, енергія, тяга, конфігурація;;des-thrust-stand|1|Тяговий стенд: тензодатчик + HX711, струм, оберти, ККД;;bf-pid-reg-in-bf|1|PID-регулятор у Betaflight;;data-python|1|Python для аналізу польотних даних;;ctl-signals|1|Сигнали та спектри: що бачить гіроскоп;;bf-blackbox|1|Blackbox;;bf-filters|1|Фільтри;;bf-rpm-filter|1|RPM-фільтр: кейс «свистячого» 10&quot;;;ctl-theory|1|Теорія керування: стійкість, запаси, каскади;;bf-pid|1|PID-тюнінг за даними;;bf-rates-rc|1|Рейти, RC smoothing і feedforward: від стіка до setpoint;;bf-adjustments|1|Підлаштування в польоті: вкладка Adjustments, `adjrange` і VTX на тумблері;;bf-features-tour|1|Решта режимів і функцій Betaflight: turtle, launch control, 3D, acro trainer, Angle/Horizon, dynamic idle, camera control;;bf-cli|1|CLI та remap;;bf-cli-automation|1|Автоматизація CLI через serial;;bf-gps-setup|1|GPS у Betaflight: модулі M8/M10, конфігурація, точність і домашня точка;;bf-servos-pwm|1|Серво, PWM і таймери: `resource SERVO`, `servo`, `smix`, SERVO_TILT і channel forwarding;;bf-led-buzzer|1|Світлодіоди, пищалка й маячки: LED_STRIP, `led` / `color` / `mode_color`, beeper, DShot beacon;;emb-basics|1|Embedded: переривання, таймери, DMA, RTOS;;bf-custom|1|Власні збірки прошивок;;fw-reading|1|Як читати вихідний код прошивки: Betaflight і ArduPilot" hidden></a></p>
@@ -158,10 +160,10 @@
             <a class="track-module__title" href="../m/f-starter-kit.html?path=betaflight">Перший комплект: пульт, окуляри, апарат і бюджет</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="foundation">Фундамент</span><span class="gc-tag" title="L1 — Оператор">L1</span><span class="gc-tag" title="Спільний модуль: зараховується в усіх шляхах, де він є">спільний</span><span class="gc-tag">~4 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="f-micro-whoop" data-section="foundation">
+          <li class="track-module" data-module-id="f-micro-whoop" data-section="foundation" data-fw="betaflight">
             <span class="track-module__num">13</span>
             <a class="track-module__title" href="../m/f-micro-whoop.html?path=betaflight">Вупи й мікро: 1S/2S, AIO, SPI-приймачі та роз&#x27;єми</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="foundation">Фундамент</span><span class="gc-tag" title="L2 — Інтегратор">L2</span><span class="gc-tag">~4 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="foundation">Фундамент</span><span class="gc-tag fw-chip">Betaflight</span><span class="gc-tag" title="L2 — Інтегратор">L2</span><span class="gc-tag">~4 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
           <li class="track-module" data-module-id="tools-overview" data-section="tools">
             <span class="track-module__num">14</span>
@@ -184,12 +186,12 @@
             <a class="track-module__title" href="../m/ops-pilot-training.html?path=betaflight">Як навчитися літати: симулятор, акро й перші сто батарей</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="foundation">Фундамент</span><span class="gc-tag" title="L1 — Оператор">L1</span><span class="gc-tag">~5 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-intro" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-intro" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">17</span>
             <a class="track-module__title" href="../m/bf-intro.html?path=betaflight">Вступ до Betaflight</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L1 — Оператор">L1</span><span class="gc-tag">~2 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-ports" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-ports" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">18</span>
             <a class="track-module__title" href="../m/bf-ports.html?path=betaflight">Порти та приймач</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L1 — Оператор">L1</span><span class="gc-tag">~2 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -199,12 +201,12 @@
             <a class="track-module__title" href="../m/link-protocols.html?path=betaflight">SBUS, CRSF та інверсія UART</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="link">Радіолінк</span><span class="gc-tag" title="L1 — Оператор">L1</span><span class="gc-tag" title="Спільний модуль: зараховується в усіх шляхах, де він є">спільний</span><span class="gc-tag">~1.5 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-modes-osd" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-modes-osd" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">20</span>
             <a class="track-module__title" href="../m/bf-modes-osd.html?path=betaflight">Режими та OSD</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L1 — Оператор">L1</span><span class="gc-tag">~2 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-failsafe" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-failsafe" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">21</span>
             <a class="track-module__title" href="../m/bf-failsafe.html?path=betaflight">Failsafe: стадії та тест через світч</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L1 — Оператор">L1</span><span class="gc-tag">~2 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -234,7 +236,7 @@
             <a class="track-module__title" href="../m/link-digital-video.html?path=betaflight">Цифрове FPV-відео: DJI, Walksnail, HDZero, OpenIPC</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="link">Радіолінк</span><span class="gc-tag" title="L2 — Інтегратор">L2</span><span class="gc-tag" data-state="caution" title="Не потрібен для мети треку: пройди, якщо тема твоя (цифрове відео, власні віджети, телеметрія, зйомка)">за вибором</span><span class="gc-tag">~2 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-hd-osd-video" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-hd-osd-video" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">27</span>
             <a class="track-module__title" href="../m/bf-hd-osd-video.html?path=betaflight">Цифрове відео на Betaflight: DJI, Walksnail, HDZero — підключення, OSD і налаштування</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Інтегратор">L2</span><span class="gc-tag" data-state="caution" title="Не потрібен для мети треку: пройди, якщо тема твоя (цифрове відео, власні віджети, телеметрія, зйомка)">за вибором</span><span class="gc-tag">~4 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -265,12 +267,12 @@
         <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">STG-03</b> Етап 3</span> <a class="track__up" href="#stages">↑ до карти</a></p>
         <h2 class="gc-title">Налаштування з нуля</h2>
         <ol class="track__modules">
-          <li class="track-module" data-module-id="bf-setup-scratch" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-setup-scratch" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">32</span>
             <a class="track-module__title" href="../m/bf-setup-scratch.html?path=betaflight">Betaflight з нуля: від порожньої плати до першого зависання</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Інтегратор">L2</span><span class="gc-tag">~7 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-arming-safety" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-arming-safety" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">33</span>
             <a class="track-module__title" href="../m/bf-arming-safety.html?path=betaflight">Чому не армиться і як не полетіти геть: прапорці арму, runaway takeoff, yaw spin recovery</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Інтегратор">L2</span><span class="gc-tag">~4 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -348,7 +350,7 @@
         <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">STG-06</b> Етап 6</span> <a class="track__up" href="#stages">↑ до карти</a></p>
         <h2 class="gc-title">Налаштування за даними</h2>
         <ol class="track__modules">
-          <li class="track-module" data-module-id="bf-pid-reg-in-bf" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-pid-reg-in-bf" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">45</span>
             <a class="track-module__title" href="../m/bf-pid-reg-in-bf.html?path=betaflight">PID-регулятор у Betaflight</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L1 — Оператор">L1</span><span class="gc-tag">~2 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -363,17 +365,17 @@
             <a class="track-module__title" href="../m/ctl-signals.html?path=betaflight">Сигнали та спектри: що бачить гіроскоп</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="tools">Інструменти</span><span class="gc-tag" title="L2 — Інтегратор">L2</span><span class="gc-tag" title="Спільний модуль: зараховується в усіх шляхах, де він є">спільний</span><span class="gc-tag">~3 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-blackbox" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-blackbox" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">48</span>
             <a class="track-module__title" href="../m/bf-blackbox.html?path=betaflight">Blackbox</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Інтегратор">L2</span><span class="gc-tag">~3 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-filters" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-filters" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">49</span>
             <a class="track-module__title" href="../m/bf-filters.html?path=betaflight">Фільтри</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Інтегратор">L2</span><span class="gc-tag">~3 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-rpm-filter" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-rpm-filter" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">50</span>
             <a class="track-module__title" href="../m/bf-rpm-filter.html?path=betaflight">RPM-фільтр: кейс «свистячого» 10&quot;</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Інтегратор">L2</span><span class="gc-tag">~2 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -383,22 +385,22 @@
             <a class="track-module__title" href="../m/ctl-theory.html?path=betaflight">Теорія керування: стійкість, запаси, каскади</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="tools">Інструменти</span><span class="gc-tag" title="L3 — Спеціаліст">L3</span><span class="gc-tag">~4 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-pid" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-pid" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">52</span>
             <a class="track-module__title" href="../m/bf-pid.html?path=betaflight">PID-тюнінг за даними</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Інтегратор">L2</span><span class="gc-tag">~4 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-rates-rc" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-rates-rc" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">53</span>
             <a class="track-module__title" href="../m/bf-rates-rc.html?path=betaflight">Рейти, RC smoothing і feedforward: від стіка до setpoint</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Інтегратор">L2</span><span class="gc-tag">~3 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-adjustments" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-adjustments" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">54</span>
             <a class="track-module__title" href="../m/bf-adjustments.html?path=betaflight">Підлаштування в польоті: вкладка Adjustments, `adjrange` і VTX на тумблері</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Інтегратор">L2</span><span class="gc-tag">~3 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-features-tour" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-features-tour" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">55</span>
             <a class="track-module__title" href="../m/bf-features-tour.html?path=betaflight">Решта режимів і функцій Betaflight: turtle, launch control, 3D, acro trainer, Angle/Horizon, dynamic idle, camera control</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Інтегратор">L2</span><span class="gc-tag">~4 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -409,27 +411,27 @@
         <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">STG-07</b> Етап 7</span> <a class="track__up" href="#stages">↑ до карти</a></p>
         <h2 class="gc-title">Просунуте</h2>
         <ol class="track__modules">
-          <li class="track-module" data-module-id="bf-cli" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-cli" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">56</span>
             <a class="track-module__title" href="../m/bf-cli.html?path=betaflight">CLI та remap</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L3 — Спеціаліст">L3</span><span class="gc-tag">~2 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-cli-automation" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-cli-automation" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">57</span>
             <a class="track-module__title" href="../m/bf-cli-automation.html?path=betaflight">Автоматизація CLI через serial</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L3 — Спеціаліст">L3</span><span class="gc-tag">~3 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-gps-setup" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-gps-setup" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">58</span>
             <a class="track-module__title" href="../m/bf-gps-setup.html?path=betaflight">GPS у Betaflight: модулі M8/M10, конфігурація, точність і домашня точка</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Інтегратор">L2</span><span class="gc-tag">~4 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-servos-pwm" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-servos-pwm" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">59</span>
             <a class="track-module__title" href="../m/bf-servos-pwm.html?path=betaflight">Серво, PWM і таймери: `resource SERVO`, `servo`, `smix`, SERVO_TILT і channel forwarding</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Інтегратор">L2</span><span class="gc-tag">~3 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-led-buzzer" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-led-buzzer" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">60</span>
             <a class="track-module__title" href="../m/bf-led-buzzer.html?path=betaflight">Світлодіоди, пищалка й маячки: LED_STRIP, `led` / `color` / `mode_color`, beeper, DShot beacon</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L2 — Інтегратор">L2</span><span class="gc-tag">~3 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -439,22 +441,22 @@
             <a class="track-module__title" href="../m/emb-basics.html?path=betaflight">Embedded: переривання, таймери, DMA, RTOS</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L3 — Спеціаліст">L3</span><span class="gc-tag" title="Спільний модуль: зараховується в усіх шляхах, де він є">спільний</span><span class="gc-tag">~4 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="bf-custom" data-section="betaflight">
+          <li class="track-module" data-module-id="bf-custom" data-section="betaflight" data-fw="betaflight">
             <span class="track-module__num">62</span>
             <a class="track-module__title" href="../m/bf-custom.html?path=betaflight">Власні збірки прошивок</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="betaflight">Betaflight</span><span class="gc-tag" title="L4 — Експерт">L4</span><span class="gc-tag">~3 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="fw-reading" data-section="companion">
+          <li class="track-module" data-module-id="fw-reading" data-section="companion" data-fw="betaflight ardupilot">
             <span class="track-module__num">63</span>
             <a class="track-module__title" href="../m/fw-reading.html?path=betaflight">Як читати вихідний код прошивки: Betaflight і ArduPilot</a>
-            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag" title="L4 — Експерт">L4</span><span class="gc-tag" title="Спільний модуль: зараховується в усіх шляхах, де він є">спільний</span><span class="gc-tag">~4 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
+            <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="companion">Companion</span><span class="gc-tag fw-chip">Betaflight</span><span class="gc-tag fw-chip">ArduPilot</span><span class="gc-tag" title="L4 — Експерт">L4</span><span class="gc-tag" title="Спільний модуль: зараховується в усіх шляхах, де він є">спільний</span><span class="gc-tag">~4 год</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
         </ol>
       </section>
     <h2 class="gc-title section-title">Підсумкові проєкти</h2><a class="gc-card capstone-card" href="../cap/cap-first-quad.html" data-module-id="cap-first-quad"><p class="gc-label gc-muted">Підсумковий проєкт</p><strong>Власний квадрокоптер від столу до першого польоту</strong><div class="gc-muted">diff all, звіт про тест failsafe, відео першого зависання</div><div class="gc-card__meta"><span class="gc-tag" data-state="ok" data-done-badge hidden></span></div></a><a class="gc-card capstone-card" href="../cap/cap-tune-by-logs.html" data-module-id="cap-tune-by-logs"><p class="gc-label gc-muted">Підсумковий проєкт</p><strong>Налаштування за логами</strong><div class="gc-muted">A/B-профілі, спектри до/після, звіт із висновками</div><div class="gc-card__meta"><span class="gc-tag" data-state="ok" data-done-badge hidden></span></div></a><p class="track__control"><a href="../pages/qualification.html?dir=betaflight">Практична кваліфікація</a> <span class="gc-muted">— приймання підсумкових проєктів: обов'язкові пункти, рубрика, захист</span></p>
   </main>
   <footer class="gc-container site-footer gc-muted">
-    <p>Відкритий курс · <a href="https://github.com/irreligious86/UAV-Education">вихідний код на GitHub</a> · <a href="https://github.com/irreligious86/UAV-Education/blob/main/ROADMAP.md">план розвитку</a> · <a href="../../curriculum/curriculum.html">для розробника</a> · <a href="../../curriculum/growth.html">зростання курсу</a> · CC BY-NC-SA 4.0</p>
+    <p>Відкритий курс · <a href="https://github.com/irreligious86/UAV-Education">проєкт на GitHub</a><span data-staff-only hidden> · <a href="https://github.com/irreligious86/UAV-Education/blob/main/ROADMAP.md">план розвитку</a> · <a href="../../curriculum/curriculum.html">для розробника</a> · <a href="../../curriculum/growth.html">зростання курсу</a></span> · © 2026 <a href="https://github.com/irreligious86">irreligious86</a> · CC BY-NC-SA 4.0</p>
   </footer>
 </body>
 </html>

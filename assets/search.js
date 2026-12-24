@@ -10,6 +10,14 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   var status = document.getElementById("search-status");
   var out = document.getElementById("search-results");
   if (!input) return;
+  var help = document.getElementById("search-help");   // examples and sections shown while the box is empty
+  if (help) help.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-search-example]");
+    if (!b) return;
+    input.value = b.getAttribute("data-search-example");
+    if (docs) render(input.value);
+    input.focus();
+  });
 
   var docs = null;
   function norm(s) {
@@ -56,16 +64,14 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   function render(q) {
     var words = norm(q).split(/\s+/).filter(function (w) { return w.length >= 2; });
     out.innerHTML = "";
+    if (help) help.hidden = !!words.length;
     if (!words.length) { status.textContent = T("Начни вводить запрос."); return; }
-    var hits = docs.map(function (d) { return { d: d, s: score(d, words) }; })
+    // lessons of the firmwares switched off in the settings (assets/fw-filter.js) are not offered
+    var Fw = window.UAVFw, on = Fw ? Fw.enabled() : null;
+    var hits = docs.filter(function (d) { return !on || !Fw.isOff(d.fw, on); }).map(function (d) { return { d: d, s: score(d, words) }; })
       .filter(function (h) { return h.s > 0; })
       .sort(function (a, b) { return b.s - a.s; })
       .slice(0, 30);
-    // with a firmware chosen (assets/fw-filter.js), lessons of the other firmwares go last, folded under one bar
-    var Fw = window.UAVFw, fw = Fw ? Fw.chosen() : "";
-    function foreign(h) { return !!Fw && Fw.isForeign(h.d.section, fw); }
-    if (Fw) hits = Fw.foreignLast(hits, function (h) { return h.d.section; }, fw);
-    var folded = [];
     status.textContent = hits.length ? T("Найдено: ") + hits.length : T("Ничего не найдено. Попробуй другое слово или термин на английском.");
     var base = document.body.getAttribute("data-base") || "../";
     hits.forEach(function (h) {
@@ -77,11 +83,6 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
         "<strong></strong><p class=\"search-hit__snippet\"></p>";
       a.querySelector("strong").textContent = d.title;
       a.querySelector(".search-hit__snippet").textContent = snippet(d, words);
-      if (foreign(h)) {
-        if (!folded.length) out.appendChild(Fw.bar(T("Другие прошивки") + ": " + hits.filter(foreign).length, function (open) { folded.forEach(function (el) { el.hidden = !open; }); }));
-        a.hidden = true; a.setAttribute("data-fw-folded", "");
-        folded.push(a);
-      }
       out.appendChild(a);
     });
   }
