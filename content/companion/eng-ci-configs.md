@@ -20,7 +20,7 @@ related:
 next:
   - eng-systems
 source: i18n/en/content/companion/eng-ci-configs.md
-source_hash: 2968c63dfe9f
+source_hash: eebb2f2a7f62
 ---
 
 ## summary
@@ -467,7 +467,7 @@ sys.exit(code)
 # FAIL: mode still GUIDED 5 s after RC loss   exit=1, 64 s
 ```
 
-**Как запустить.** Нужны сборка ArduCopter для SITL (`./waf configure --board sitl && ./waf copter` в дереве ArduPilot, как в `ap-sitl`) и pymavlink (`python3 -m pip install pymavlink` в том же виртуальном окружении). Сохрани блок как `sitl_fs_test.py` и передай ему четыре пути, как показывают строки-комментарии в его конце: бинарник `arducopter` (`build/sitl/bin/arducopter` в дереве), `copter.parm` (в `Tools/autotest/default_params/` дерева), `.param` аппарата и новую рабочую папку. Он запускает SITL с этими значениями по умолчанию, ждёт GPS, армится в GUIDED, взлетает на 10 м, выключает симулированный пульт (`SIM_RC_FAIL`) и 5 с следит за режимом. `PASS: mode RTL` с кодом выхода 0 — это исправленный конфиг; `FAIL: mode still GUIDED` с кодом 1 — мутант, копия `mut.param` со строкой `FS_THR_ENABLE,0`. Каждый прогон занимает около минуты.
+**Как запустить.** Нужны сборка ArduCopter для SITL (`./waf configure --board sitl && ./waf copter` в дереве ArduPilot, как в `ap-sitl`) и pymavlink (`python3 -m pip install pymavlink` в том же виртуальном окружении). Сохрани блок как `sitl_fs_test.py` и передай ему четыре пути, как показывают строки-комментарии в его конце: бинарник `arducopter` (`build/sitl/bin/arducopter` в дереве), `copter.parm` (в `Tools/autotest/default_params/` дерева), `.param` аппарата и новую рабочую папку. Он запускает SITL с этими значениями по умолчанию, ждёт GPS, армится в GUIDED, взлетает на 10 м, выключает симулированный пульт (`SIM_RC_FAIL`) и 5 с следит за режимом. `PASS: mode RTL` с кодом выхода 0 — это исправленный конфиг; `FAIL: mode still GUIDED` с кодом 1 — мутант, копия `mut.param` со строкой `FS_THR_ENABLE,0`. Каждый прогон занимает около минуты. Запускай `sitl_fs_test.py` только с SITL: никогда не давай ему адрес реального полётного контроллера, потому что он армит и взлетает.
 
 Сравнить с учебной заготовкой из репозитория курса: [examples/sitl-pymavlink](https://github.com/irreligious86/UAV-Education/tree/main/examples/sitl-pymavlink) (`test_failsafe.py` + `ci.yml`). Заготовка сама ставит `FS_THR_ENABLE = 1` и закреплена на `actions/checkout@v4` по тегу — для парка возьми подход из `sitl_fs_test.py` и SHA из таблицы теории. Один PR с изменением параметра, описанием, CI и мержем.
 
