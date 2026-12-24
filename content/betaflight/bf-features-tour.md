@@ -31,7 +31,7 @@ related:
 next:
   - bf-blackbox
 source: i18n/en/content/betaflight/bf-features-tour.md
-source_hash: 976acddbe80e
+source_hash: fca6fbe69196
 ---
 
 ## summary
@@ -155,7 +155,7 @@ Horizon: уставка = acro·(1 − s) + angle·s, где s = `horizon_level_
 
 {{lesson:bf-pid-reg-in-bf|Dynamic idle в общем тракте газа рядом с `thrust_linear`, `vbat_sag_compensation`, TPA и anti-gravity — с формулами из `mixer.c` и `pid.c` и расчётной лабораторной.}}
 
-**`feature MOTOR_STOP`**: моторы стоят при газе ниже `min_check`, но только без airmode, без 3D и вне GPS Rescue (`mixTable()`). Airmode включён по умолчанию, так что у большинства `MOTOR_STOP` ничего не делает. С ним связан `auto_disarm_delay` (bf-arming-safety). В полёте остановленный мотор стартует с задержкой — для фристайла и гонок это вред.
+**`feature MOTOR_STOP`**: моторы стоят при газе ниже `min_check`, но только без airmode, без 3D и вне GPS Rescue (в 2025.12 также вне ALT HOLD и POS HOLD; `mixTable()`). Airmode включён по умолчанию, так что у большинства `MOTOR_STOP` ничего не делает. С ним связан `auto_disarm_delay` (bf-arming-safety). В полёте остановленный мотор стартует с задержкой — для фристайла и гонок это вред.
 
 ### Anti-gravity и I-term relax — коротко
 **Anti-gravity** (`anti_gravity_gain` 80, 0–250; `anti_gravity_cutoff_hz` 5, 2–50; `anti_gravity_p_gain` 100, 0–250; `feature ANTI_GRAVITY` включена). Производная газа фильтруется PT2 с акцентом на нижнюю часть хода и временно ускоряет накопление I на крене и тангаже, плюс даёт прибавку к P при стиках у центра. Это против клевка носом при резком ударе газом. Настройка и логи — в bf-pid-reg-in-bf.
@@ -636,12 +636,12 @@ save
 - Betaflight mixer.c, тег 2025.12.5 (applyCrashFlipModeToMotors, crashflip_rate, dynamic idle) | https://raw.githubusercontent.com/betaflight/betaflight/2025.12.5/src/main/flight/mixer.c | primary | A
 - Betaflight core.c, тег 2025.12.5 (crashflip_auto_rearm, FLIP_SWITCH, ALT_HOLD_SW, POS_HOLD_SW) | https://raw.githubusercontent.com/betaflight/betaflight/2025.12.5/src/main/fc/core.c | primary | A
 - Betaflight cli/settings.c, тег 2025.12.5 (имена, умолчания и диапазоны) | https://raw.githubusercontent.com/betaflight/betaflight/2025.12.5/src/main/cli/settings.c | primary | A
-- Betaflight docs: Dynamic Idle | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/Dynamic-Idle.md | primary | A
-- Betaflight docs: Launch Control | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/Launch-Control.md | primary | A
-- Betaflight docs: 3D Setup | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/3D-Setup.md | primary | B
-- Betaflight docs: Acro Trainer | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/Acro-Trainer.md | primary | A
-- Betaflight docs: RunCam Device Protocol | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/RunCam-Device-Protocol.md | primary | B
-- Betaflight docs: FPV Camera Control (joystick emulation) | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/FPV-Camera-Control-Joystick-Emulation.md | primary | B
+- Betaflight docs: Dynamic Idle | https://betaflight.com/docs/wiki/guides/current/Dynamic-Idle | primary | A
+- Betaflight docs: Launch Control | https://betaflight.com/docs/wiki/guides/current/Launch-Control | primary | A
+- Betaflight docs: 3D Setup | https://betaflight.com/docs/wiki/guides/current/3D-Setup | primary | B
+- Betaflight docs: Acro Trainer | https://betaflight.com/docs/wiki/guides/current/Acro-Trainer | primary | A
+- Betaflight docs: RunCam Device Protocol | https://betaflight.com/docs/wiki/guides/current/RunCam-Device-Protocol | primary | B
+- Betaflight docs: FPV Camera Control (joystick emulation) | https://betaflight.com/docs/wiki/guides/current/FPV-Camera-Control-Joystick-Emulation | primary | B
 
 ## notes
 Где документация расходится с исходником, модуль следует исходнику:

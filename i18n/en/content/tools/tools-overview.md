@@ -37,7 +37,7 @@ A **virtual environment** (venv for short) is a separate folder that holds the l
 How to get the course files. The ready-made lab programs are in the course files: a lesson's "Lab files" button, or a `git clone` of the course. Unpack the archive into your course folder: it holds `examples/…`, so the lesson's commands work as written. Run them from the course folder, the one that holds `examples/`. This lesson has no such files: you copy its lab script straight from the page.
 
 ### Firmware configurators
-- **Betaflight App**: Betaflight setup: ports, receiver, modes, PID, OSD, CLI, flashing. There are Windows/macOS/Linux versions and a web version.
+- **Betaflight App**: Betaflight setup: ports, receiver, modes, PID, OSD, CLI, flashing. From 2025.12 it runs in the browser (Chrome, Edge, Opera) at `https://app.betaflight.com` and can be installed from there as an application; for 4.5 there is a separate program for Windows/macOS/Linux, Configurator 10.10 (`bf-intro`).
 - **INAV Configurator**: the same for INAV, with a mission planner.
 - **Mission Planner** (Windows) and **QGroundControl** (cross-platform): ground stations for ArduPilot and PX4: parameters, calibrations, missions, telemetry, logs. For ArduPilot on Linux the console-based **MAVProxy** is handy too.
 
@@ -91,7 +91,7 @@ SITL (Software In The Loop) is the real firmware running on your computer instea
 ### The engineer's workbench: a minimal set
 | Task | Tool | Why this one |
 |---|---|---|
-| Betaflight/INAV setup | Betaflight App / INAV Configurator (desktop, not web, for flashing and DFU) | full CLI access, flashing, DFU |
+| Betaflight/INAV setup | Betaflight App (in the browser or installed from it) / INAV Configurator (a desktop program) | full CLI access, flashing, DFU |
 | ArduPilot/PX4 | Mission Planner (Windows; the most complete for ArduPilot: Full Parameter List, MAVFtp, log review), QGroundControl (cross-platform; the main one for PX4) | parameters, calibrations, missions, logs |
 | MAVLink console | MAVProxy (`pip install MAVProxy`), `mavproxy.py --master=/dev/ttyACM0 --console --map` | a scriptable GCS, `param`, `module load log` |
 | Betaflight logs | Blackbox Explorer, PIDscope (GNU Octave), `blackbox_decode` → CSV → Python | spectra, step response, your own metrics |
@@ -124,7 +124,7 @@ The course's practical rule: the firmware, configurator and GCS versions are wri
 | Control from a program | MSP over `pyserial` (`bf-cli-automation`) | MSP | `pymavlink`, MAVSDK, MAVProxy | MAVSDK, uXRCE-DDS (ROS 2) |
 | Flash an ESC | ESC Configurator, Bluejay/AM32 (`f-esc-firmware`) | the same | the same, or DShot/BLHeli passthrough | the same |
 
-How to choose when there are several tools. First, the one maintained by the firmware project (Betaflight App, INAV Configurator, QGC for PX4): it is the first to support new parameters. Mission Planner for ArduPilot has more complete setup screens than QGC (Full Parameter List, MAVFtp, log analysis), but runs only on Windows; on Linux its functions are covered by QGC plus MAVProxy. New open GCSs for ArduPilot (for example ArduDeck and ADOS Mission Control, discussed on the ArduPilot forum discuss.ardupilot.org) are still in development as of November 2026, so the course does not build its setup on them. Web versions (Betaflight App in the browser, ESC Configurator) are handy for a quick look, but the desktop version is more reliable for flashing in DFU.
+How to choose when there are several tools. First, the one maintained by the firmware project (Betaflight App, INAV Configurator, QGC for PX4): it is the first to support new parameters. Mission Planner for ArduPilot has more complete setup screens than QGC (Full Parameter List, MAVFtp, log analysis), but runs only on Windows; on Linux its functions are covered by QGC plus MAVProxy. New open GCSs for ArduPilot (for example ArduDeck and ADOS Mission Control, discussed on the ArduPilot forum discuss.ardupilot.org) are still in development as of November 2026, so the course does not build its setup on them. Betaflight App and ESC Configurator work in a Chromium browser, flashing included; if the browser does not see the board in DFU on Windows, install the WinUSB driver with Zadig (see “Port and permissions” above).
 
 {{diagram:tools-firmware-tree|Firmware first, then the tool: each firmware has its own configurator and log format, and the configurator/firmware version match is checked before connecting.}}
 

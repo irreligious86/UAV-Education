@@ -1,5 +1,5 @@
 {
- "source_hash": "c4d154416536",
+ "source_hash": "0a46c9ec7c42",
  "module": "bf-adjustments",
  "tasks": [
   {
@@ -11,11 +11,11 @@
     "s": [5, 10, 12, 15, 20],
     "rc": {"min": 1003, "max": 1997, "step": 7}
    },
-   "answer": "c+math.trunc((rc-1500)*s/500)",
+   "answer": "math.trunc(c+(rc-1500)*s/500)",
    "unit": "",
    "tol": 0.001,
    "abs": 0.5,
-   "solution": "processContinuosAdjustments(): value = center + (rc − 1500)·scale / 500, деление целочисленное (C усекает к нулю, поэтому −9.96 → −9, а не −10). Затем clamp 0…200 для P — при этих числах не срабатывает."
+   "solution": "processContinuosAdjustments(): value = center + (rc − 1500)·scale / 500, канал — дробное число, поэтому дробная вся сумма, а дробь отбрасывается в конце, при записи в целое: 67 − 9.96 = 57.04 → 57. Затем clamp 0…200 для P — при этих числах не срабатывает."
   },
   {
    "id": "select-pos",

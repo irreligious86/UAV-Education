@@ -16,7 +16,7 @@ related:
 next:
   - bf-intro
 source: i18n/en/content/tools/tools-overview.md
-source_hash: 6a4b374340c2
+source_hash: 45f84a5f320c
 ---
 
 ## summary
@@ -39,7 +39,7 @@ source_hash: 6a4b374340c2
 Як отримати файли курсу. Готові програми лабораторних лежать у файлах курсу: це кнопка «Файли лаби» уроку або `git clone` курсу. Розпакуй архів у теку курсу: усередині лежить `examples/…`, тому команди уроку працюють як написано. Запускай їх із теки курсу, тієї, де лежить `examples/`. У цьому уроці таких файлів немає: скрипт лабораторної ти скопіюєш просто зі сторінки.
 
 ### Конфігуратори прошивок
-- **Betaflight App** — налаштування Betaflight: порти, приймач, режими, PID, OSD, CLI, прошивка. Є версії під Windows/macOS/Linux і вебверсія.
+- **Betaflight App** — налаштування Betaflight: порти, приймач, режими, PID, OSD, CLI, прошивка. З 2025.12 працює в браузері (Chrome, Edge, Opera) за адресою `https://app.betaflight.com`, і звідти ж ставиться як застосунок; для 4.5 є окрема програма під Windows/macOS/Linux — Configurator 10.10 (`bf-intro`).
 - **INAV Configurator** — те саме для INAV, із планувальником місій.
 - **Mission Planner** (Windows) і **QGroundControl** (кросплатформний) — наземні станції для ArduPilot і PX4: параметри, калібрування, місії, телеметрія, логи. Для ArduPilot на Linux зручний і консольний **MAVProxy**.
 
@@ -93,7 +93,7 @@ SITL (Software In The Loop) — справжня прошивка, запуще�
 ### Робоче місце інженера: мінімальний набір
 | Задача | Інструмент | Чому саме він |
 |---|---|---|
-| Налаштування Betaflight/INAV | Betaflight App / INAV Configurator (десктоп, не веб — для прошивання й DFU) | повний доступ до CLI, прошивання, DFU |
+| Налаштування Betaflight/INAV | Betaflight App (у браузері або встановлений із нього) / INAV Configurator (програма на комп'ютері) | повний доступ до CLI, прошивання, DFU |
 | ArduPilot/PX4 | Mission Planner (Windows; найповніший для ArduPilot: Full Parameter List, MAVFtp, log review), QGroundControl (кросплатформний; для PX4 — основний) | параметри, калібрування, місії, логи |
 | Консоль MAVLink | MAVProxy (`pip install MAVProxy`), `mavproxy.py --master=/dev/ttyACM0 --console --map` | скриптована GCS, `param`, `module load log` |
 | Логи Betaflight | Blackbox Explorer, PIDscope (GNU Octave), `blackbox_decode` → CSV → Python | спектри, step response, власні метрики |
@@ -126,7 +126,7 @@ SITL (Software In The Loop) — справжня прошивка, запуще�
 | Керувати з програми | MSP через `pyserial` (`bf-cli-automation`) | MSP | `pymavlink`, MAVSDK, MAVProxy | MAVSDK, uXRCE-DDS (ROS 2) |
 | Прошити ESC | ESC Configurator, Bluejay/AM32 (`f-esc-firmware`) | те саме | те саме або DShot/BLHeli passthrough | те саме |
 
-Як обирати, якщо інструментів кілька. Першим — той, що його веде проєкт прошивки (Betaflight App, INAV Configurator, QGC для PX4): він першим підтримує нові параметри. Mission Planner для ArduPilot повніший за QGC за екранами налаштування (Full Parameter List, MAVFtp, розбір логів), але лише під Windows; у Linux його функції закривають QGC плюс MAVProxy. Нові відкриті GCS для ArduPilot (наприклад, ArduDeck і ADOS Mission Control, які обговорюють на форумі ArduPilot discuss.ardupilot.org) на листопад 2026 ще розвиваються, тому налаштування курсу на них не будуємо. Вебверсії (Betaflight App у браузері, ESC Configurator) зручні для швидкого погляду, але для прошивання в DFU надійніша десктопна версія.
+Як обирати, якщо інструментів кілька. Першим — той, що його веде проєкт прошивки (Betaflight App, INAV Configurator, QGC для PX4): він першим підтримує нові параметри. Mission Planner для ArduPilot повніший за QGC за екранами налаштування (Full Parameter List, MAVFtp, розбір логів), але лише під Windows; у Linux його функції закривають QGC плюс MAVProxy. Нові відкриті GCS для ArduPilot (наприклад, ArduDeck і ADOS Mission Control, які обговорюють на форумі ArduPilot discuss.ardupilot.org) на листопад 2026 ще розвиваються, тому налаштування курсу на них не будуємо. Betaflight App і ESC Configurator працюють у браузері на основі Chromium, прошивання теж; якщо у Windows браузер не бачить плату в DFU, постав драйвер WinUSB через Zadig (див. вище про порт і права).
 
 {{diagram:tools-firmware-tree|Спершу прошивка, потім інструмент: у кожної прошивки свій конфігуратор і свій формат логів, а збіг версій конфігуратора й прошивки перевіряють до підключення.}}
 

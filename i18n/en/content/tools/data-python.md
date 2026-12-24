@@ -186,7 +186,7 @@ def bounce_back(t, sp, gy, thr_dps=60.0, win_s=0.3):
         out.append(100 * max(0.0, (-np.sign(peak) * gy[k:j]).max()) / abs(peak))
     return np.array(out)
 ```
-Course guidelines for a 5" (Betaflight): overshoot of 5–15% is good; bounce-back < 10% is good, > 25% means too much D or poor mechanics.
+Course guidelines for a 5" (Betaflight): overshoot of 3–10% is good; bounce-back < 8% is good, > 15% is a problem: too little D, filter delay or poor mechanics (the full table is in `bf-pid`).
 
 The bounce-back window must end where the next maneuver begins. In the lab, after the right step the stick stays centered for 0.3 s, then comes the left step. With a fixed 0.3 s window the first version of the function counted a 15–20 % rebound after every right step and 2 % after the left one: that was not a rebound but the start of the next command. With the window cut at the next departure of the setpoint from zero, all 12 values fell within 1.8–2.2 %. One rule for every metric: look at what landed in the window before you trust the number, and record the median over 10–20 events, not the best one.
 
