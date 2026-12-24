@@ -79,7 +79,7 @@ const SHARED = {
 "m/bf-features-tour.html":
 "b835d4c785",
 "m/bf-filters.html":
-"4950f20112",
+"7cdecfa9b4",
 "m/bf-gps-setup.html":
 "cb5d4365e3",
 "m/bf-hd-osd-video.html":
@@ -91,7 +91,7 @@ const SHARED = {
 "m/bf-modes-osd.html":
 "b08adcef82",
 "m/bf-motor-balance.html":
-"4e2f52ff32",
+"c38d067183",
 "m/bf-pid-reg-in-bf.html":
 "09f3e977c0",
 "m/bf-pid.html":
@@ -103,7 +103,7 @@ const SHARED = {
 "m/bf-rpm-filter.html":
 "ee850bef88",
 "m/bf-servos-pwm.html":
-"a33f8e8561",
+"a764a252ef",
 "m/bf-setup-scratch.html":
 "607667b93a",
 "m/bf-tuning-method.html":
@@ -571,7 +571,7 @@ const SHARED = {
 "quiz/bf-rpm-filter.json":
 "bc7d3a3dd2",
 "quiz/bf-servos-pwm.json":
-"7a0493221f",
+"fb87da3965",
 "quiz/bf-setup-scratch.json":
 "cd496e54a1",
 "quiz/bf-tuning-method.json":
@@ -3755,7 +3755,7 @@ const TREES = {
 "uk/m/bf-features-tour.html":
 "72f52921c4",
 "uk/m/bf-filters.html":
-"849ae1adaf",
+"c88ec355e7",
 "uk/m/bf-gps-setup.html":
 "b29930d167",
 "uk/m/bf-hd-osd-video.html":
@@ -3767,7 +3767,7 @@ const TREES = {
 "uk/m/bf-modes-osd.html":
 "535c1d8a28",
 "uk/m/bf-motor-balance.html":
-"923f04e5b6",
+"d4eb7c4ccc",
 "uk/m/bf-pid-reg-in-bf.html":
 "9577db97f0",
 "uk/m/bf-pid.html":
@@ -3779,7 +3779,7 @@ const TREES = {
 "uk/m/bf-rpm-filter.html":
 "a078adfba7",
 "uk/m/bf-servos-pwm.html":
-"533b60a2ed",
+"c6842b69c9",
 "uk/m/bf-setup-scratch.html":
 "23ab301f04",
 "uk/m/bf-tuning-method.html":
@@ -4237,7 +4237,7 @@ const TREES = {
 "uk/quiz/bf-rpm-filter.json":
 "69dd43303d",
 "uk/quiz/bf-servos-pwm.json":
-"8eb071dda2",
+"051ab71723",
 "uk/quiz/bf-setup-scratch.json":
 "8e924947a8",
 "uk/quiz/bf-tuning-method.json":
@@ -4961,7 +4961,7 @@ const TREES = {
 "en/m/bf-features-tour.html":
 "e7c9c356b2",
 "en/m/bf-filters.html":
-"b38b1d3749",
+"02348a3725",
 "en/m/bf-gps-setup.html":
 "8c61152d34",
 "en/m/bf-hd-osd-video.html":
@@ -4973,7 +4973,7 @@ const TREES = {
 "en/m/bf-modes-osd.html":
 "c389af6346",
 "en/m/bf-motor-balance.html":
-"6362a159ec",
+"6fb1332b89",
 "en/m/bf-pid-reg-in-bf.html":
 "aea04df8cb",
 "en/m/bf-pid.html":
@@ -4985,7 +4985,7 @@ const TREES = {
 "en/m/bf-rpm-filter.html":
 "b3a3016cca",
 "en/m/bf-servos-pwm.html":
-"10a57b554c",
+"d7e665a1f8",
 "en/m/bf-setup-scratch.html":
 "25cfedde80",
 "en/m/bf-tuning-method.html":
@@ -5443,7 +5443,7 @@ const TREES = {
 "en/quiz/bf-rpm-filter.json":
 "940f69ecc3",
 "en/quiz/bf-servos-pwm.json":
-"ccfc7a38fe",
+"ce2eb30949",
 "en/quiz/bf-setup-scratch.json":
 "93cb795cd1",
 "en/quiz/bf-tuning-method.json":
