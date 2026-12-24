@@ -61,7 +61,7 @@ DShot comes in two kinds. **Timer + DMA**: every motor pad is a channel of its t
 - `dma show`: the DMA streams in use; `dma pin <pin> <opt>`: changes the stream.
 - Numbering: `resource SERVO` and `resource MOTOR` count **from 1**, while `servo`, `smix` and the Servos tab count **from 0**. `resource SERVO 1` = servo 0 in the tab.
 - `resource SERVO 2 B10`, when B10 holds `MOTOR 7`, only prints `NOTE: B10 already assigned to MOTOR 7.` and does not unassign the motor. Free it explicitly: `resource MOTOR 7 NONE`.
-- `servoDevInit()` takes `SERVO 1, 2, 3…` in order and stops at the first empty one. `SERVO 1 NONE` + `SERVO 2 B10` = no servos at all.
+- `servoDevInit()` takes `SERVO 1, 2, 3…` in order. What it does with an empty one depends on the version. In 4.5, and in 2025.12 on AT32 and APM32 boards, it stops there: `SERVO 1 NONE` + `SERVO 2 B10` = no servos at all. In 2025.12 on STM32 it skips the empty one and goes on: SERVO 2 works, but it still gets the second output of the list below, not the first. Assign from SERVO 1 in order, and it works the same everywhere.
 
 {{diagram:bf-servo-timer-map|On the SpeedyBee F405 V4 the motors M1–M4 take all of TIM4 and TIM3, so a servo goes on TIM2 (the M7 pad) and TIM12 (S9), and TIM12 has to be freed from CAMERA_CONTROL.}}
 
@@ -79,6 +79,7 @@ A servo is a motor with a gearbox. An MG996R draws 500–900 mA when moving and 
 Servos are enabled if the mixer requires them (`TRI`, `FLYING_WING`, `AIRPLANE`, `CUSTOMAIRPLANE`, `CUSTOMTRI`, `GIMBAL`…) or if `feature SERVO_TILT` / `feature CHANNEL_FORWARDING` is on. The order of the physical outputs is set by `writeServos()` (the model output, step 3):
 - first the mixer servos (for `CUSTOMAIRPLANE`: SERVO 1 ← servo[2] FLAPS, SERVO 2 ← servo[3] FLAPPERON_1, … SERVO 6 ← servo[7] THROTTLE);
 - then the two gimbal servos (servo[0] is pitch, servo[1] is roll), with SERVO_TILT;
+- then the servos that have a `forward` channel set and are not output yet, in order of their number;
 - then the AUX channels, with CHANNEL_FORWARDING.
 
 **`smix` does nothing on a quad.** `servoTable()` calls `servoMixer()` only for airplane and other “servo” mixers. Custom `smix` rules are loaded only for `CUSTOMAIRPLANE` and `CUSTOMTRI` (`servoConfigureOutput()`). On `QUADX` the gimbal uses the separate SERVO_TILT formula.
@@ -141,6 +142,7 @@ The rule “one timer, one protocol” is common to all three (in ArduPilot thes
 
 **Differences from 4.5:** the names, defaults and ranges of `servo_*`, the `smix` and `servo` commands and the `servos.c` formulas are the same. Added in 2025.12:
 - reading `SERVO5_PIN`…`SERVO8_PIN` from the board config in `pgResetFn_servoConfig()` (in 4.5 only four were assigned by default)
+- on STM32, skipping an empty `SERVO n` instead of stopping at it (`servoDevInit()`)
 - the WING package (which includes SERVOS)
 - logging of the servos to Blackbox (`servo[0..7]`, `blackbox_disable_servos`)
 - the serial gimbal `gimbal_*` (the GIMBAL port function, the GIMBAL option)
@@ -222,6 +224,8 @@ servoDevInit(): outputs are taken in order until the first empty SERVO resource
   SERVO 1 NONE, SERVO 2 B10              -> active: none
   SERVO 1 B15, SERVO 2 NONE, SERVO 3 A15 -> active: SERVO 1=B15
 ```
+
+The last three lines are the 4.5 behavior. Betaflight 2025.12 on STM32 skips an empty SERVO: in the first case SERVO 2 on B10 would be active, in the second SERVO 1 and SERVO 3.
 
 The conclusion: for a gimbal with two servos the best pads are S9 (TIM12, after the camera is unassigned) and M7 (TIM2). M7 is safer than M5: TIM2 touches neither DShot on TIM3/TIM4 nor bitbang, should someone enable it later. A ready config (the answer to the frequent question “how do I move a servo to a free pad without breaking DShot”):
 
@@ -321,7 +325,7 @@ Self-check: the lab is complete when:
   - Possible cause: a Cloud Build without the SERVOS option (`USE_SERVOS` is only in the non-cloud block of `common_pre.h`).
   - What to do: rebuild with SERVOS, restore `diff all`.
 - **Symptom:** the servo does not move, and `resource` looks correct
-  - Possible cause: `SERVO 1` is empty (servoDevInit stops at the first empty one), the feature is not enabled or the mixer has no servos, the pin is still held by `MOTOR n`.
+  - Possible cause: `SERVO 1` is empty (4.5, and 2025.12 on AT32/APM32, stop at the first empty one), the feature is not enabled or the mixer has no servos, the pin is still held by `MOTOR n`.
   - What to do: `resource show` (the owner of the pin must be SERVO); assign from SERVO 1 in order; `resource MOTOR n NONE`; `feature SERVO_TILT` or `CHANNEL_FORWARDING`.
 - **Symptom:** after a servo was moved, two motors do not spin or twitch
   - Possible cause: the servo pad is on a channel of a motor timer, and `servoDevInit()` overwrote the DShot time base.
@@ -361,6 +365,7 @@ Self-check: the lab is complete when:
 - servos.c — Betaflight 4.5-maintenance (servoTable, servoMixer, writeServos) | https://raw.githubusercontent.com/betaflight/betaflight/4.5-maintenance/src/main/flight/servos.c | primary | A
 - servos.h — servoIndex_e, input sources, defaults, Betaflight 4.5-maintenance | https://raw.githubusercontent.com/betaflight/betaflight/4.5-maintenance/src/main/flight/servos.h | primary | A
 - pwm_output.c — servoDevInit, pwmOutConfig, Betaflight 4.5-maintenance | https://raw.githubusercontent.com/betaflight/betaflight/4.5-maintenance/src/main/drivers/stm32/pwm_output.c | primary | A
+- pwm_output_hw.c — servoDevInit on STM32, Betaflight 2025.12.5 | https://raw.githubusercontent.com/betaflight/betaflight/2025.12.5/src/platform/STM32/pwm_output_hw.c | primary | A
 - timer_common.c — timerAllocate, Betaflight 4.5-maintenance | https://raw.githubusercontent.com/betaflight/betaflight/4.5-maintenance/src/main/drivers/timer_common.c | primary | A
 - timer_stm32f4xx.c — fullTimerHardware and timerClock for F4 | https://raw.githubusercontent.com/betaflight/betaflight/4.5-maintenance/src/main/drivers/stm32/timer_stm32f4xx.c | primary | A
 - cli.c — servo, smix, resource, timer, dma commands, Betaflight 4.5-maintenance | https://raw.githubusercontent.com/betaflight/betaflight/4.5-maintenance/src/main/cli/cli.c | primary | A
