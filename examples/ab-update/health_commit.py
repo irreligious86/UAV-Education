@@ -30,7 +30,8 @@ def make_autoboot(default_part, trial_part):
 
 
 def healthy():
-    if subprocess.run(["systemctl", "is-active", "--quiet", *CORE]).returncode != 0:
+    # one call per unit: given several, is-active succeeds when at least one of them is active
+    if any(subprocess.run(["systemctl", "is-active", "--quiet", unit]).returncode != 0 for unit in CORE):
         return False
     from pymavlink import mavutil
     m = mavutil.mavlink_connection("tcp:127.0.0.1:5760")
