@@ -55,7 +55,7 @@ There are four PID profiles and four rate profiles. Only the rate profile can be
 - P too high: twitchy, overcorrects, fast oscillation. Too low: sluggish, slow wobble.
 - I too high: “robotic”, low-frequency oscillation. Too low: drifts, “slides as if on ice”.
 - D too low: bounce-back after flips, propwash in descents. Too high: hot motors, a mushy response.
-- FF too high: overshoot at the start of a flip, shake on stick movements.
+- FF too high: overshoot at the start and at the end of a flip, shake on stick movements.
 
 Check the motor temperature after every change to D or the filters: fly briefly, land, put a finger on a motor. If you cannot hold it there, roll back.
 
@@ -131,7 +131,7 @@ For 7–10", all the times are ×1.5–2, overshoot is lower (inertia), and boun
 
 TPA (Throttle PID Attenuation) is a reduction of the PID gains at high throttle: D is attenuated above `tpa_breakpoint` (1350 by default). On a heavy aircraft that hovers above 1350 (a hover throttle of more than 35 %), D is attenuated even in hover: at 1500 it is ×0.85 with the defaults (for the formula and the guideline, see `bf-pid-reg-in-bf`, “TPA”).
 
-If there is not enough D in hover and small maneuvers (bounce-back, propwash) and there are no oscillations at high throttle, raise `tpa_breakpoint` above the hover throttle (a course guideline). To check, `debug_mode = TPA` (the factor × 1000) should read ≈ 1000 in hover.
+If there is not enough D in hover and small maneuvers (bounce-back, propwash) and there are no oscillations at high throttle, raise `tpa_breakpoint` above the hover throttle (a course guideline). To check, `debug_mode = TPA` (2025.12; `debug[0]` is the factor × 1000) should read ≈ 1000 in hover. Betaflight 4.5 has no such debug mode: compare the hover throttle in the log (`rcCommand[3]`) with `tpa_breakpoint`.
 
 ### What not to do
 Do not tune in wind > 5 m/s (I and the position metrics lie); do not change PID and the filters in one flight; do not copy someone else's `diff all` wholesale (different motors, props, mass, delays); do not “cure” mechanics with the D term.
@@ -187,7 +187,7 @@ Fly in an open area, with nobody within 30 m, at least 15 m up for sharp inputs,
 3. switch the profile
 4. check the number
 5. take off
-One charge window: every flight on a fresh battery from one batch, charged the same way, landing at the same voltage per cell. Shift the order of the profiles in the next series (1-2-3-4 → 2-3-4-1), so that wind and motor heating do not always fall on the same profile. After every flight, make an entry in `session_notes.md`:
+One charge window: every flight on a fresh battery from one batch, charged the same way, landing at the same voltage per cell. Shift the order of the profiles in the next series (1-2-3-4 → 2-3-4-1), so that wind and motor heating do not always fall on the same profile. After every flight, make an entry in `session_notes.md`. This is an ordinary text file that you create yourself next to the logs, in any text editor or in the notes on your phone; without it you will not remember in the evening which log is which. Write down:
 - the order
 - the wind
 - the impressions
@@ -201,6 +201,13 @@ Analyze the log in Python (`orangebox` for reading, `scipy` for the spectra). Cl
 - do not use logs with more than 1% of frames lost.
 
 {{lesson:data-python|Where to take the `step_metrics` and `bounce_back` functions and how they compute the response metrics.}}
+
+**How to get the numbers.** Copy the four `.BFL` files from the flight controller into one folder on the computer and turn each into a CSV table with `blackbox_decode` (`bf-blackbox`, step 6). Name the tables after the profiles, `P1.csv` to `P4.csv`. Two ready pieces of the course do the arithmetic:
+
+1. **Overshoot, propwash, noise.** Save `ab_compare.py` from `bf-tuning-method`, step 2, in the same folder and run `python3 ab_compare.py --a P1.csv --b P2.csv`, then the same with P3 and P4. The first two lines of the output hold the metrics of each flight. `headroom` will be `nan`, because this program has no punch-out. Its `noise` is the gyro noise in hover, a stand-in for the motor noise of the table.
+2. **Bounce-back and entry lag.** Put three blocks from the theory of `data-python` into one file, `metrics.py`: the reading of a Betaflight CSV (with your file name in it), `step_metrics` and `bounce_back`. Add two lines at the end: `print(step_metrics(t, df["setpoint[0]"].to_numpy(), gyro_roll)[["overshoot_pct", "lag_ms"]].median())` and `print(np.median(bounce_back(t, df["setpoint[0]"].to_numpy(), gyro_roll)))`. The program needs `pandas` and `numpy`; `python3 metrics.py` prints the medians for roll, with the lag in milliseconds and the bounce-back in percent.
+
+Write the results into one table, a row per profile: this is what you choose the winner from.
 
 Compare the medians. Check yourself against the table “Metric guidelines for a 5" 6S” in the theory (bounce-back < 8% is good, > 15% is a problem; overshoot 3–10% is good, > 20% is a problem). A profile wins if the target metric improved, the others did not get worse, and the motors are no hotter. A difference within the noise (like WASH's 0.97 in the worked case) does not count as a win.
 
