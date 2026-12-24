@@ -19,7 +19,7 @@ related:
 next:
   - comp-field-updates
 source: i18n/en/content/companion/comp-resilient-linux.md
-source_hash: 3710f6f4bf5f
+source_hash: 4ec1d24dfae6
 ---
 
 ## summary
@@ -116,7 +116,7 @@ After=uav-telemetry.service
 WantedBy=multi-user.target
 ```
 
-**Что это за блок.** Это юнит-файл systemd типа target, то есть именованная группа юнитов; его первая строка содержит комментарий с путём, куда кладётся файл. Создай его на Pi командой `sudo nano /etc/systemd/system/uav-optional.target`, вставь строки и сохрани, затем выполни `sudo systemctl daemon-reload`, чтобы systemd прочитал новый файл, и `sudo systemctl enable --now uav-optional.target`, чтобы группа запустилась сейчас и запускалась при каждой загрузке. `Wants=` подтягивает детектор, но ничего не делает зависимым от него: если детектор упал, target и остальной стек продолжают работать. `After=` задаёт только порядок: необязательная группа запускается после сервиса телеметрии. `WantedBy=multi-user.target` нужен команде `enable`, чтобы подключить группу к обычной загрузке.
+**Что это за блок.** Это юнит-файл systemd типа target, то есть именованная группа юнитов; его первая строка содержит комментарий с путём, куда кладётся файл. Создай его на Pi командой `sudo nano /etc/systemd/system/uav-optional.target`, вставь строки и сохрани, затем выполни `sudo systemctl daemon-reload`, чтобы systemd прочитал новый файл, и `sudo systemctl enable --now uav-optional.target`, чтобы группа запустилась сейчас и запускалась при каждой загрузке. `Wants=` подтягивает детектор, но ничего не делает зависимым от него: если детектор упал, target и остальной стек продолжают работать. `After=` задаёт только порядок, и здесь только для самого target: он считается достигнутым после запуска сервиса телеметрии. Детектор это не задерживает; если детектор должен запускаться после телеметрии, ему нужен `After=uav-telemetry.service` в его собственном юните. `WantedBy=multi-user.target` нужен команде `enable`, чтобы подключить группу к обычной загрузке.
 
 Проверка: `sudo systemctl stop uav-detector`, после чего `systemctl is-active mavlink-router uav-telemetry` должен дважды напечатать `active`. Заставьте детектор падать в цикле (тестовый drop-in из `sudo systemctl edit uav-detector`: `[Service]`, пустая строка `ExecStart=`, затем `ExecStart=/bin/false` и `Restart=on-failure`) и посмотрите в `systemctl status uav-detector`, как он упирается в ограничение запусков, пока два других остаются активными.
 
@@ -163,7 +163,7 @@ User=pilot
 WantedBy=multi-user.target
 ```
 
-**Что это за блок.** Это файл сервиса systemd; его первая строка содержит комментарий с путём. Создай его командой `sudo nano /etc/systemd/system/uav-spool.service`, вставь строки и замени `<laptop IP>` на адрес своего ноутбука, затем выполни `sudo systemctl daemon-reload`. `RequiresMountsFor=/data` заставляет сервис ждать диск и не запускаться без него, `ExecStart=` задаёт команду, которую запускает сервис (сторона `air` скрипта лабораторной), `Restart=always` запускает его снова при каждом выходе, а `User=pilot` запускает его от твоего пользователя, а не от root.
+**Что это за блок.** Это файл сервиса systemd; его первая строка содержит комментарий с путём. Создай его командой `sudo nano /etc/systemd/system/uav-spool.service`, вставь строки и замени `<laptop IP>` на адрес своего ноутбука и `pilot` на имя своего пользователя, если оно другое, затем выполни `sudo systemctl daemon-reload`. `RequiresMountsFor=/data` заставляет сервис ждать диск и не запускаться без него, `ExecStart=` задаёт команду, которую запускает сервис (сторона `air` скрипта лабораторной), `Restart=always` запускает его снова при каждом выходе, а `User=pilot` запускает его от твоего пользователя, а не от root.
 
 `sudo systemctl enable --now uav-spool`; пока запускаете `air` вручную в шаге 2, остановите его, чтобы в `/data/spool` писал только один процесс. Теперь включите overlay: `sudo raspi-config` → Performance Options → Overlay File System → yes, перезагрузка. Проверка: `findmnt /` показывает тип файловой системы `overlay`, `cat /proc/cmdline` начинается с `overlayroot=tmpfs`, а `findmnt /data` по-прежнему показывает `ext4` на флешке; если `/data` тоже показывает `overlay`, overlayroot наложил overlay и на другие монтирования из `fstab` (его опция `recurse`): выключите overlay в `raspi-config`, перезагрузитесь, допишите вместо этого `overlayroot=tmpfs:recurse=0 ` в начало единственной строки `/boot/firmware/cmdline.txt` и перезагрузитесь. `raspi-config` узнаёт только точный текст `overlayroot=tmpfs `, поэтому выключить такой overlay он уже не сможет; когда понадобится, уберите это слово из `cmdline.txt` вручную. Запишите файл в домашний каталог и в `/data`, перезагрузитесь: первый пропал, второй на месте. Загрузитесь один раз без флешки: загрузка должна завершиться, а не подняться должен только `uav-spool`: `systemctl status uav-spool` показывает его неактивным, а `journalctl -b | grep 'Dependency failed'` называет его (юнит, у которого упала зависимость, в `systemctl --failed` не попадает). Чтобы потом поменять систему, выключите overlay в `raspi-config`, перезагрузитесь, поменяйте, включите снова.
 
@@ -179,7 +179,7 @@ RuntimeWatchdogSec=10s
 RebootWatchdogSec=2min
 ```
 
-**Что это за блок.** Это drop-in файл настроек для самого менеджера systemd. Сначала создай папку командой `sudo mkdir -p /etc/systemd/system.conf.d`, затем файл командой `sudo nano /etc/systemd/system.conf.d/watchdog.conf`; если overlay из шага 3 включён, сначала выключи его, как сказано в шаге 4, иначе файл пропадёт после перезагрузки. `RuntimeWatchdogSec=10s` велит systemd взвести аппаратный watchdog с таймаутом 10 с и постоянно сбрасывать его, пока система работает; когда сбросы прекращаются, железо перезагружает Pi. `RebootWatchdogSec=2min` даёт такую же страховку для зависшей перезагрузки: через 2 мин железо завершает её принудительно.
+**Что это за блок.** Это drop-in файл настроек для самого менеджера systemd. Сначала создай папку командой `sudo mkdir -p /etc/systemd/system.conf.d`, затем файл командой `sudo nano /etc/systemd/system.conf.d/watchdog.conf`; если overlay из шага 3 включён, сначала выключи его, как сказано в шаге 4, иначе файл пропадёт после перезагрузки. `RuntimeWatchdogSec=10s` велит systemd взвести аппаратный watchdog с таймаутом 10 с и постоянно сбрасывать его, пока система работает; когда сбросы прекращаются, железо перезагружает Pi. `RebootWatchdogSec=2min` даёт такую же страховку для зависшей перезагрузки: через 2 мин watchdog завершает её принудительно.
 
 Держите `RuntimeWatchdogSec` не больше 15 с на любой Raspberry Pi: большее значение драйвер заворачивает по кругу (см. цепочку watchdog в теории). Перезагрузитесь; `systemctl show -p RuntimeWatchdogUSec` печатает значение, которое использует systemd, а `journalctl -b | grep -i watchdog` показывает устройство, которое он открыл. Проверяйте уровни сверху вниз:
 
