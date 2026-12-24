@@ -6,9 +6,13 @@ on:
     paths:
       - "examples/ap-companion/**"
       - "examples/vision-pipeline/follow_*.py"
+      - "examples/sitl-setup/**"
       - "tests/sitl/**"
       - ".github/workflows/field-sitl.yml"
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   sitl:
@@ -40,3 +44,51 @@ jobs:
       - name: SITL log
         if: always()
         run: tail -60 sitl/sitl.log
+
+  setup-scratch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: ArduCopter SITL (published binary)
+        run: |
+          pip install --quiet pymavlink
+          mkdir -p sitl && cd sitl
+          curl -fsSL -o arducopter https://firmware.ardupilot.org/Copter/stable/SITL_x86_64_linux_gnu/arducopter
+          chmod +x arducopter
+          curl -fsSL -o copter.parm https://raw.githubusercontent.com/ArduPilot/ardupilot/master/Tools/autotest/default_params/copter.parm
+          echo "FRAME_TYPE 1" > quad_x.parm
+      - name: ap-setup-scratch run against SITL
+        timeout-minutes: 15
+        run: |
+          cd sitl
+          ./arducopter --model X --speedup 1 --home -35.363261,149.165230,584,353 --defaults copter.parm,quad_x.parm > sitl.log 2>&1 &
+          sleep 5
+          cd ..
+          python tests/sitl/setup_scratch_sitl.py sitl
+      - name: SITL log
+        if: always()
+        run: tail -60 sitl/sitl.log
+
+  px4-rc-loss:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: PX4 SITL (official image, SIH quadcopter)
+        run: |
+          pip install --quiet pymavlink
+          docker run -dit --name px4 --network host -e PX4_SIM_MODEL=sihsim_quadx \
+            px4io/px4-sitl:v1.18.0@sha256:2d6aedd3dd89f238b08afc64bcbbcba9150e579549f342e405a8279a4a175c13
+      - name: px4-setup-scratch RC loss against SITL
+        timeout-minutes: 8
+        run: python tests/sitl/px4_rc_loss_sitl.py
+      - name: PX4 console
+        if: always()
+        run: docker logs --tail 80 px4
