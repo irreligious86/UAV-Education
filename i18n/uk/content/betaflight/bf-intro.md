@@ -55,7 +55,7 @@ related:
 next:
   - bf-ports
 source: i18n/en/content/betaflight/bf-intro.md
-source_hash: d2cf5be94524
+source_hash: ee5a1ab35695
 ---
 
 ## summary
@@ -296,7 +296,7 @@ diff all
 - **Board Alignment** — **Yaw Degrees** (підписи App 2025.12), якщо FC повернуто на рамі.
 - Вкладка **Power & Battery** — джерело вимірювання напруги для її відображення.
 - **ESC/Motor Features** — у поточному застосунку протокол DShot, **Bidirectional DShot** і Motor idle налаштовуються у вкладці **Motors**.
-- **MOTOR_STOP** («Don't spin the motors when armed») — якщо мотори не мають крутитися на нульовому газі після арму.
+- **MOTOR_STOP** («Don't spin the motors when armed») — якщо мотори не мають крутитися на нульовому газі після арму. Працює лише з вимкненим Airmode (типово він увімкнений). Обережно: заармлений дрон із нерухомими моторами виглядає вимкненим, а від газу пропи стартують одразу.
 
 ### Крок 6. Вкладка Ports
 

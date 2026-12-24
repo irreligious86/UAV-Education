@@ -89,7 +89,7 @@ In Betaflight the throttle does not go straight from the stick to the ESC. In 4.
 5. The PID correction for each motor is added to the throttle, and the throttle may be shifted by `applyMixerAdjustment()` (airmode); `thrust_linear` acts on the sum x (`mixer.c:398`).
 6. x is converted to a DShot command inside the window from the lower to the upper limit. The lower limit is raised by dynamic idle, and the upper one is cut by `vbat_sag_compensation` (`mixer.c:245–262`).
 
-All the numbers below come from the lab of this module: Python repeats the firmware formulas line by line, and the output is pasted into “Exercise 2”.
+All the numbers below were computed in Python from the firmware formulas; you repeat `thrust_linear`, TPA, `vbat_sag` and the lower limit yourself in “Exercise 2”.
 
 ### Dynamic idle: an RPM controller, not an “idle throttle”
 Without dynamic idle the lower limit is set by the static idle `dshot_idle_value` = 550, that is, 5.5 % of the range: 48 + 0.055 · 1999 = 157.9 in DShot units (`drivers/dshot.c:68`). Nothing controls the RPM in that case.
@@ -104,7 +104,7 @@ In every PID loop (`mixer.c:221–243`) the controller takes four steps:
 
 The limit of the increase depends on airmode. After the throttle has first passed `airmode_start_throttle_percent` (25 %, `fc/core.c:781–785`) following an arm, the limit is `dyn_idle_max_increase`/1000, that is, 15 %. Before that, on the ground, 4.5.3 applies `dyn_idle_start_increase`/1000 = 5 %. In 4.5.3 the switch goes through `isAirmodeActivated()` (`fc/core.c:781–788`), which latches only if airmode is enabled: without airmode the limit stays at 5 % for the whole flight. In 2025.12 the switch goes through `wasThrottleRaised()` (`mixer.c:231`, `fc/core.c:828–838`): a latch on the throttle threshold after arming, independent of airmode.
 
-An example from the lab (PID at 8 kHz): the target is 50 rev/s, and the slowest motor is 10 rev/s short. P alone gives 7.5 % of the range, and I alone reaches the 15 % limit in 30 ms.
+An example (PID at 8 kHz): the target is 50 rev/s, and the slowest motor is 10 rev/s short. P alone gives 7.5 % of the range, and I alone reaches the 15 % limit in 30 ms.
 
 **Why bidirectional DShot is needed.** The controller compares the actual RPM with the target, and only the ESC knows the actual RPM. If `dshot_bidir = ON` but even one ESC has not sent eRPM, arming is blocked by the `DSHOT_TELEM` flag (`fc/core.c:365–370`). The telemetry setup and its diagnostics are in `bf-rpm-filter`.
 
@@ -117,7 +117,7 @@ The price:
 - a high target makes the aircraft “floaty”: braking is weaker and inverted hang time is shorter (the Dynamic Idle page in the Betaflight documentation);
 - the controller's I may hold extra thrust, and the increase on the ground is limited only by `dyn_idle_start_increase` (`motor_idle` in 2025.12).
 
-The Dynamic Idle page in the betaflight.com documentation (`docs/wiki/guides/current/Dynamic-Idle.md`) advises starting with 30–40 for a 5″, that is, 3000–4000 RPM. For 7–10″ a course guideline: start with the RPM that the motor shows at the static idle in the Motors tab without props, minus 20 %, and then adjust from a `debug_mode = DYN_IDLE` log. Only the idea of an RPM target is borrowed from the 4.2 section of that page; do not apply the `dshot_idle_value` floor from there to 4.3+.
+The Dynamic Idle page in the betaflight.com documentation advises starting with 30–40 for a 5″, that is, 3000–4000 RPM. For 7–10″ a course guideline: start with the RPM that the motor shows at the static idle in the Motors tab without props, minus 20 %, and then adjust from a `debug_mode = DYN_IDLE` log. Only the idea of an RPM target is borrowed from the 4.2 section of that page; do not apply the `dshot_idle_value` floor from there to 4.3+.
 
 2025.12: the controller formula is the same, but the limit switch is `wasThrottleRaised()` instead of airmode (see above), `dyn_idle_start_increase` is removed, and the limit on the ground is `motor_idle`/10000 (550 → 5.5 %, `mixer_init.c:358`). `dshot_idle_value` itself is renamed to `motor_idle`.
 
@@ -131,7 +131,7 @@ So that the hover point does not move, the collective throttle is divided in adv
 - falls
 - whoops
 - ESCs with 48–96 kHz PWM (`f-esc-firmware`)
-The description of the PID Tuning tab in the betaflight.com documentation (`docs/wiki/app/pid-tuning-tab.mdx`) calls 30–40 % a common value.
+The description of the PID Tuning tab in the betaflight.com documentation calls 30–40 % a common value.
 
 The price: above a third of the range PID authority is slightly reduced, and the low end of the throttle travel feels different. The motor balance analysis in `bf-motor-balance` assumes `thrust_linear` = 0.
 
@@ -180,7 +180,7 @@ The result acts on two terms:
 - 0.34 × this value is added to Ki (`itermAccelerator`, `pid.c:849, 992`); it does not act on yaw (`pid.c:989`);
 - roll and pitch P is multiplied by 1 + AG · `anti_gravity_p_gain`/100 · 0.0034 and is attenuated when the setpoint is above 50 °/s (`pid.c:1114–1120`).
 
-An example from the lab (PID at 8 kHz): throttle 0.20 → 0.60 in 50 ms gives a peak at which the pitch I grows 1.91 times faster than usual, and P × 1.19 with the sticks centered. It cures the nose dip on a punch-out and a throttle chop: an offset center of mass needs a new I, and it has to be built up faster.
+An example (PID at 8 kHz): throttle 0.20 → 0.60 in 50 ms gives a peak at which the pitch I grows 1.91 times faster than usual, and P × 1.19 with the sticks centered. It cures the nose dip on a punch-out and a throttle chop: an offset center of mass needs a new I, and it has to be built up faster.
 
 **Throttle boost** (`mixer.c:659–664`): `t += throttle_boost/10 · (t − PT1(t, throttle_boost_cutoff))`. The default is 5 → × 0.5, a 15 Hz cutoff, τ = 10.6 ms. With PID at 8 kHz and the filter settled at 0.30, a throttle step 0.30 → 0.60 gives the motors 0.748 in the first loop, 0.659 after 10 ms and 0.604 after 40 ms. This is a lead that hides the motor spin-up delay. It concerns only the collective throttle: TPA and anti-gravity do not see it.
 
@@ -243,7 +243,7 @@ Software requirements: Betaflight App 2025.12 (Configurator 10.10 for 4.5 firmwa
 
 1. Enable RPM filtering: in the Motors tab enable **Bidirectional DShot** and set Motor poles (the RPM filter turns on by itself); `rpm_filter_q = 500` is the default (CLI).
 2. Set up Blackbox: select a logging rate of 2 kHz. The gyro, PID, setpoint and motor fields are logged by default; check that the corresponding `blackbox_disable_*` = OFF. `GYRO_SCALED` from old instructions is a `debug_mode` value in 4.5 (it does not exist in 2025.12, where the raw gyro is written to the `gyroUnfilt` field); it is not needed for this tuning.
-3. Set the basic filtering parameters:
+3. Leave the filters at their defaults for the first flight (`gyro_lpf2` 500 Hz PT1, `dterm_lpf2` 150 Hz PT1, `dyn_notch_q` 300). The block below is stricter: use it if the log still shows high-frequency noise or the motors run hot. Its price is delay: about 0.4 ms on the gyro and another 0.3 ms on D.
 
 ```text
 set gyro_lpf2_static_hz = 300
@@ -302,11 +302,11 @@ The rest of what is useful in this module:
 
 3. Tuning the D term: after tuning P make the same movement. Add the D-term trace. If the D term shakes with high-frequency noise, reduce D by 3–5. If the gyro shows decaying oscillations after the movement, increase D by 3.
 
-4. Tuning the I term: hover in Angle/Horizon mode, tilt the drone slightly and return it to level. If the drone drifts slowly, increase I by 10. If it passes through neutral and rocks, reduce I by 10.
+4. Tuning the I term: test it in ACRO, because in Angle and Horizon the self-leveling loop also holds the angle and hides a weak I. Tilt the drone, release the stick and move the throttle sharply. The angle must stay where it was. If it drifts away, increase I by 10. If the drone rocks slowly around the angle, reduce I by 10. Sideways drift in Angle is wind or accelerometer calibration, not I.
 
-5. Tuning feedforward: make a series of fast stick movements. In Blackbox compare the setpoint and the gyro. If the lag is large, increase `feedforward_boost`. If there is overshoot, reduce `feedforward_boost`.
+5. Tuning feedforward: make a series of fast stick movements. In Blackbox compare the setpoint and the gyro. If the gyro lags through the whole movement, raise `f_roll` and `f_pitch` (the Stick Response slider) by 10–15 %; if it lags only at the very start, raise `feedforward_boost`. If there is overshoot, reduce what you raised.
 
-6. Tuning TPA: do a punch-out (20% → 80% throttle). If a motor reaches 100% without backing off, check `tpa_rate`. If there is high-frequency ripple, increase `tpa_rate` (percent, 0–100; 65 by default) to 70–80, and lower `tpa_breakpoint` below the default 1350 (for example, to 1250) so that TPA starts earlier.
+6. Tuning TPA: do a punch-out (20% → 80% throttle). TPA does not cure a motor that stays at 100 %: that is a lack of thrust margin (weight, props, a sagging battery). If there is high-frequency ripple, increase `tpa_rate` (percent, 0–100; 65 by default) to 70–80, and lower `tpa_breakpoint` below the default 1350 (for example, to 1250) so that TPA starts earlier.
 
 ### Step 4. Final steps
 
@@ -334,7 +334,7 @@ Self-check: the lab is complete when your numbers match these to within 1 %:
 **Reference for self-check.** The calculation: gain = the number from the configurator × the scale factor, then P = Kp·e, I = Ki·e·t, D = −Kd·(the rate of change of the gyro), FF = Kff·(the rate of change of the setpoint); the I limit = `iterm_windup`/100 × `pidsum_limit` = 0.8 × 500. The sign of D is negative: the term opposes the acceleration. Frequent wrong answers: FF = 11,095 (the division of `f_roll` by 100 was forgotten); I = 195.2 (the error was multiplied by Ki but not by the time 0.5 s); P = 2250 (the number from the configurator was taken without the scale factor 0.032); D = +31.8 (the minus was lost: the derivative is taken of the gyro and subtracted); in item 6, the answer “D will return to 30 in calm flight” is wrong: in 2025.12 `d_roll` is already the base D, while `d_max_roll` stayed at 40, so there is no D max range any more and the noise and motor heating are higher.
 
 ### Step 6. Exercise 2: the throttle path in numbers
-No hardware is needed: Python repeats the 4.5.3 formulas from the section “The throttle path” (`thrust_linear`: `pid.c:328–342`; TPA: `pid.c:280–296` and `pid_init.c:427–434`; `vbat_sag`: `mixer.c:248–256`; the lower limit: `drivers/dshot.c:68` and `mixer_init.c:343`). The full version with dynamic idle, throttle boost and anti-gravity is in the module's lab; here is its core.
+No hardware is needed: Python repeats the 4.5.3 formulas from the section “The throttle path” (`thrust_linear`: `pid.c:328–342`; TPA: `pid.c:280–296` and `pid_init.c:427–434`; `vbat_sag`: `mixer.c:248–256`; the lower limit: `drivers/dshot.c:68` and `mixer_init.c:343`). Dynamic idle, throttle boost and anti-gravity are not in the script: their numbers in the theory were computed separately from the same formulas.
 
 **Part 1.** Run the script:
 
@@ -430,8 +430,8 @@ The criteria: in the `debug_mode = DYN_IDLE` log channel [3] (the minimum RPM, r
 - What to check/do: in Blackbox look at the D-term trace; if it looks like noise, reduce D by 20–30%. Lower `dterm_lpf2_static_hz` to 100–120 Hz.
 
 - **Symptom: The drone veers off on a sharp throttle increase (punch-out)**
-- Possible cause: wrong TPA settings, high P/D without attenuation.
-- What to check/do: in Blackbox find the punch-out on the throttle trace. If the PID sum clips, increase `tpa_rate` or lower `tpa_breakpoint`.
+- Possible cause: one motor has hit 100 % (an offset center of mass, a weak motor or prop); a weak I or anti-gravity.
+- What to check/do: in Blackbox find the punch-out on the throttle trace and look at `motor[0..3]`. One motor at 100 % before the others: check the balance and that motor (`bf-motor-balance`). All the motors below 100 % and the angle still drifts: raise `anti_gravity_gain`, then I. TPA does not help here: by default it attenuates only D.
 
 - **Symptom: Gyro noise in the logs (a sawtooth trace)**
 - Possible cause: mechanical vibration, RPM filtering not working.
@@ -472,6 +472,6 @@ The criteria: in the `debug_mode = DYN_IDLE` log channel [3] (the minimum RPM, r
 - Betaflight 4.5 mixer.c (the throttle path, dynamic idle, vbat sag, throttle boost) | https://raw.githubusercontent.com/betaflight/betaflight/4.5-maintenance/src/main/flight/mixer.c | primary | A
 - Betaflight 4.5 mixer_init.c (the dynamic idle and vbat sag constants) | https://raw.githubusercontent.com/betaflight/betaflight/4.5-maintenance/src/main/flight/mixer_init.c | primary | A
 - Betaflight 4.5 pid.c (TPA, anti-gravity, thrust linearization, the defaults) | https://raw.githubusercontent.com/betaflight/betaflight/4.5-maintenance/src/main/flight/pid.c | primary | A
-- Betaflight docs: Dynamic Idle | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/Dynamic-Idle.md | primary | A
+- Betaflight docs: Dynamic Idle | https://betaflight.com/docs/wiki/guides/current/Dynamic-Idle | primary | A
 - Oscar Liang: Betaflight PID Tuning | https://oscarliang.com/betaflight-pid-tuning/ | secondary | B
 - Joshua Bardwell: How to Tune PID with Blackbox | https://www.youtube.com/watch?v=YXpPajW9lCU | secondary | B

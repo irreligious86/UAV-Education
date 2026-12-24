@@ -294,7 +294,7 @@ diff all
 - **Board Alignment**: **Yaw Degrees** (App 2025.12 labels), if the FC is rotated on the frame.
 - The **Power & Battery** tab: the voltage meter source for the voltage display.
 - **ESC/Motor Features**: in the current app, the DShot protocol, **Bidirectional DShot** and Motor Idle are set in the **Motors** tab.
-- **MOTOR_STOP** (“Don't spin the motors when armed”): use it if the motors must not spin at zero throttle after arming.
+- **MOTOR_STOP** (“Don't spin the motors when armed”): use it if the motors must not spin at zero throttle after arming. It works only with Airmode off (Airmode is on by default). Be careful: an armed drone with stopped motors looks switched off, and the props start at once when the throttle goes up.
 
 ### Step 6. The Ports tab
 
