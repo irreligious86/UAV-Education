@@ -91,7 +91,12 @@ A workflow is code too, and it runs with permissions on your repository, so its 
 {{diagram:ci-config-check-chain|The config-ci job: four checks chained with &&: the schema catches a typo in the manifest, the invariant script catches a broken failsafe and a diff from the wrong version; any red check blocks the merge.}}
 
 ### SITL autotest
-ArduPilot in CI (an Ubuntu runner): build SITL (`./waf configure --board sitl && ./waf copter`) or use a prebuilt image; start `sim_vehicle.py` without a GUI with `--add-param-file params.param`; a pymavlink script: arm in Guided, take off to 10 m, `SIM_RC_FAIL = 1` → expect RTL/LAND mode within 5 s → `assert`; then in a separate run (with `SIM_RC_FAIL = 0`), a 4-waypoint mission → `assert` that it was completed. Time: 2–4 minutes (a course guideline; one run of `sitl_fs_test.py` in the lab takes about a minute). ArduPilot's own `Tools/autotest` is an example of how the developers do it (`autotest.py test.Copter.ThrottleFailsafe`).
+ArduPilot in CI (an Ubuntu runner):
+1. build SITL (`./waf configure --board sitl && ./waf copter`) or use a prebuilt image
+2. start `sim_vehicle.py` without a GUI with `--add-param-file params.param`
+3. a pymavlink script: arm in Guided, take off to 10 m, `SIM_RC_FAIL = 1` → expect RTL/LAND mode within 5 s → `assert`
+4. then in a separate run (with `SIM_RC_FAIL = 0`), a 4-waypoint mission → `assert` that it was completed
+Time: 2–4 minutes (a course guideline; one run of `sitl_fs_test.py` in the lab takes about a minute). ArduPilot's own `Tools/autotest` is an example of how the developers do it (`autotest.py test.Copter.ThrottleFailsafe`).
 
 The main pitfall of an autotest is that it may not be testing your config. A test that sets `FS_THR_ENABLE = 1` itself before checking (that is how the teaching example `examples/sitl-pymavlink/test_failsafe.py` in the course repository is written, to document the expectation) passes with any `.param` in the repository. A fleet test must only load the aircraft's config and fix nothing in it: `arducopter -w --defaults copter.parm,arduhex/ardupilot/params.param` (the `-w` flag wipes the emulated EEPROM, and the values come from the defaults files; without it, SITL keeps the parameters from the previous run). The check that the test can fail is a mutation test: swap `FS_THR_ENABLE` to 0 and make sure the result is red. In the lab, both runs were done on ArduCopter 4.7.2 SITL: with the fixed config, `PASS: mode RTL 1.0 s after RC loss`; with the mutant, `FAIL: mode still GUIDED 5 s after RC loss`, about a minute per run.
 
@@ -321,7 +326,13 @@ jobs:
 Keep rules whose parameters were renamed between versions (`RTL_ALT` → `RTL_ALT_M` in 4.7) with both names, or check the firmware version from the aircraft's README. For Betaflight, the same approach on the `set name = value` lines of the `diff all`.
 
 ### Step 4. Run CI locally: five cases
-The script below runs the chain of checks from the workflow (with `&&`, as in the job) five times: (A) the snapshot as exported; (B) the fix: RC and battery failsafe, geofence, RTL 30 m, notch, Betaflight failsafe `DROP`; (C) a mutation test: `FS_THR_ENABLE` back to 0; (D) in the manifest the viking firmware was bumped to 2025.12.5 while the `diff all` was left from 4.5.3; (E) a typo in the manifest. Run it as `bash run_ci_lab.sh <copy of fleet/>`: a copy, because the script edits files with `sed`.
+The script below runs the chain of checks from the workflow (with `&&`, as in the job) five times:
+- (A) the snapshot as exported
+- (B) the fix: RC and battery failsafe, geofence, RTL 30 m, notch, Betaflight failsafe `DROP`
+- (C) a mutation test: `FS_THR_ENABLE` back to 0
+- (D) in the manifest the viking firmware was bumped to 2025.12.5 while the `diff all` was left from 4.5.3
+- (E) a typo in the manifest
+Run it as `bash run_ci_lab.sh <copy of fleet/>`: a copy, because the script edits files with `sed`.
 
 ```bash
 #!/bin/bash
@@ -454,7 +465,7 @@ sys.exit(code)
 # FAIL: mode still GUIDED 5 s after RC loss   exit=1, 64 s
 ```
 
-**How to run it.** It needs an ArduCopter SITL build (`./waf configure --board sitl && ./waf copter` in an ArduPilot tree, as in `ap-sitl`) and pymavlink (`python3 -m pip install pymavlink` in the same virtual environment). Save the block as `sitl_fs_test.py` and give it four paths, as the comment lines at its end show: the `arducopter` binary (`build/sitl/bin/arducopter` in the tree), `copter.parm` (in `Tools/autotest/default_params/` of the tree), the aircraft's `.param` and a new working folder. It starts SITL with these defaults, waits for GPS, arms in GUIDED, takes off to 10 m, switches the simulated radio off (`SIM_RC_FAIL`) and watches the mode for 5 s. `PASS: mode RTL` with exit code 0 is the fixed config; `FAIL: mode still GUIDED` with exit code 1 is the mutant, a copy `mut.param` with the line `FS_THR_ENABLE,0`. Each run takes about a minute.
+**How to run it.** It needs an ArduCopter SITL build (`./waf configure --board sitl && ./waf copter` in an ArduPilot tree, as in `ap-sitl`) and pymavlink (`python3 -m pip install pymavlink` in the same virtual environment). Save the block as `sitl_fs_test.py` and give it four paths, as the comment lines at its end show: the `arducopter` binary (`build/sitl/bin/arducopter` in the tree), `copter.parm` (in `Tools/autotest/default_params/` of the tree), the aircraft's `.param` and a new working folder. It starts SITL with these defaults, waits for GPS, arms in GUIDED, takes off to 10 m, switches the simulated radio off (`SIM_RC_FAIL`) and watches the mode for 5 s. `PASS: mode RTL` with exit code 0 is the fixed config; `FAIL: mode still GUIDED` with exit code 1 is the mutant, a copy `mut.param` with the line `FS_THR_ENABLE,0`. Each run takes about a minute. Run `sitl_fs_test.py` only against SITL: never give it the address of a real flight controller, because it arms and takes off.
 
 Compare it with the teaching example in the course repository: [examples/sitl-pymavlink](https://github.com/irreligious86/UAV-Education/tree/main/examples/sitl-pymavlink) (`test_failsafe.py` + `ci.yml`). The example sets `FS_THR_ENABLE = 1` itself and pins `actions/checkout@v4` by tag; for a fleet, take the approach from `sitl_fs_test.py` and the SHAs from the theory table. One PR with a parameter change, a description, CI and a merge.
 
@@ -463,7 +474,11 @@ CI checks files, not the aircraft, so the last step is to confirm that the aircr
 
 Self-check: the lab is done when (locally) case A prints `1 ERROR(S)` for `viking` and `5 ERROR(S)` for `arduhex` with exit code 1; case B prints `OK` for both with exit code 0; C gives exactly one `FS_THR_ENABLE` error and exit code 1; D gives two errors for `viking` (the version and `d_min_roll`); E gives two schema errors with the paths `$.craft[1].stack` and `$.craft[1].firmware`; (SITL) the fixed config gives `PASS: mode RTL`, and the mutant with `FS_THR_ENABLE = 0` gives `FAIL: mode still GUIDED`; the PR has a change, a reason and evidence, and before merging you went through the self-review checklist from the theory section on it yourself: each of the four questions (reason, risk, testing, rollback) has a written answer in the PR description.
 
-**Reference answer for self-check.** A correct result is the step 4 output line for line (error counts and exit codes) and the PASS/FAIL pair of step 5; the time to RTL after RC loss is about 1 s. Typical wrong results: (1) the mutant also gives PASS: the test sets `FS_THR_ENABLE` itself, or SITL was started without `-w` and took the parameters from the EEPROM of the previous run; (2) in case A, `arduhex` has no `RTL_ALT_M` error: the rule has a 15 m threshold instead of the 25 m obstacle height from the manifest, or the script looks for `RTL_ALT` and divides 15 by 100; (3) `yamllint` is red on the workflow with `truthy`: there is no `check-keys: false` in `.yamllint`; (4) case E passes the schema: the schema has no `additionalProperties: false` or no `enum` on `stack`.
+**Reference answer for self-check.** A correct result is the step 4 output line for line (error counts and exit codes) and the PASS/FAIL pair of step 5; the time to RTL after RC loss is about 1 s. Typical wrong results:
+1. the mutant also gives PASS: the test sets `FS_THR_ENABLE` itself, or SITL was started without `-w` and took the parameters from the EEPROM of the previous run
+2. in case A, `arduhex` has no `RTL_ALT_M` error: the rule has a 15 m threshold instead of the 25 m obstacle height from the manifest, or the script looks for `RTL_ALT` and divides 15 by 100
+3. `yamllint` is red on the workflow with `truthy`: there is no `check-keys: false` in `.yamllint`
+4. case E passes the schema: the schema has no `additionalProperties: false` or no `enum` on `stack`.
 
 ## diagnostics
 - **Symptom:** the diff all differs completely every time

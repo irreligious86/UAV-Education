@@ -16,7 +16,7 @@ related:
 next:
   - px4-companion-jetson
 source: i18n/en/content/px4/px4-ros2.md
-source_hash: 73fa6d21d78b
+source_hash: a3d7fc201668
 ---
 
 ## summary
@@ -146,6 +146,8 @@ class Offboard(Node):
 
 rclpy.init(); rclpy.spin(Offboard())
 ```
+Как напечатано, запускай этот узел только с SITL: никогда не запускай его, когда агент uXRCE-DDS подключён к реальному полётному контроллеру, потому что он включает Offboard, армит и взлетает.
+
 Защиты из модуля «Слежение» (лимиты, watchdog, таймауты `COM_OF_LOSS_T` = 1 с и действие `COM_OBL_RC_ACT`) обязательны и здесь. Метка `timestamp` здесь — часы узла; это работает, пока timesync сошёлся и узел не на симуляционном времени (раздел о метках времени выше).
 
 {{diagram:px4-offboard-seq|Offboard из ROS 2: поток OffboardControlMode и TrajectorySetpoint до переключения режима, затем команды режима и арма; при обрыве — failsafe.}}
@@ -277,7 +279,7 @@ cd .. && colcon build && source install/setup.bash
 `make px4_sitl gz_x500` — в SITL клиент uXRCE-DDS стартует сам (`uxrce_dds_client start -t udp -p 8888` в `rcS`) и ищет агента на 8888. Проверка: `ros2 topic list` показывает `/fmu/out/vehicle_attitude` и прочие; `ros2 topic echo /fmu/out/vehicle_local_position_v1` (до 1.17 — `/fmu/out/vehicle_local_position`, без суффикса). В консоли PX4 `uxrce_dds_client status` — `Running, connected`, `timesync converged: true` и `Payload tx` в байт/с: сравни с суммой шага 1 без заголовков (~78 900 байт/с, если все топики идут на пределах).
 
 ### Шаг 4. Offboard-пример
-Запусти пример из `px4_ros_com` (offboard control): узел 10 циклов шлёт `OffboardControlMode` + `TrajectorySetpoint`, затем переключает режим и армит через `VehicleCommand`, после чего держит точку на 5 м. Запусти его командой `ros2 run px4_ros_com offboard_control` в подготовленном терминале, пока работают SITL и агент. Прочитай код: порядок «сначала поток, потом режим» — ключевой.
+Запусти пример из `px4_ros_com` (offboard control): узел 10 циклов шлёт `OffboardControlMode` + `TrajectorySetpoint`, затем переключает режим и армит через `VehicleCommand`, после чего держит точку на 5 м. Запусти его командой `ros2 run px4_ros_com offboard_control` в подготовленном терминале, пока работают SITL и агент. Запускай его только с SITL: он сам армит и взлетает. Прочитай код: порядок «сначала поток, потом режим» — ключевой.
 
 ### Шаг 5. Свой узел
 Напиши узел на Python (`rclpy`), который держит квадрокоптер на высоте 3 м и каждые 10 с меняет цель по кругу радиусом 5 м. Проверь: остановил узел — через ~1 с (`COM_OF_LOSS_T`, 1 с по умолчанию) PX4 выходит из Offboard (в SITL — переход по `COM_OBL_RC_ACT`; без пульта с 1.17 — по `NAV_RCL_ACT`).
@@ -328,7 +330,7 @@ def main():
 if __name__ == "__main__":
     main()
 ```
-**Как запустить.** Сохрани заготовку как `circle_node.py`, допиши её и запусти `python3 circle_node.py` в подготовленном терминале, пока работают SITL и агент: узел `rclpy` запускается как обычный скрипт, пакет не нужен. `Ctrl+C` останавливает его — это и есть проверка потери. PX4 SITL пишет логи `.ulg` в `build/px4_sitl_default/rootfs/log/` в папке своих исходников.
+**Как запустить.** Сохрани заготовку как `circle_node.py`, допиши её и запусти `python3 circle_node.py` в подготовленном терминале, пока работают SITL и агент: узел `rclpy` запускается как обычный скрипт, пакет не нужен. `Ctrl+C` останавливает его — это и есть проверка потери. PX4 SITL пишет логи `.ulg` в `build/px4_sitl_default/rootfs/log/` в папке своих исходников. Как напечатано, запускай `circle_node.py` только с SITL: он сам включает Offboard, армит и летит; что меняется перед железом, смотри ниже в разделе «Переход на реальное железо».
 
 Что проверить по логу: в `.ulg` `trajectory_setpoint` ступенькой меняется каждые 10 с, `vehicle_local_position` догоняет за 2–4 с без перелёта больше 0.5 м (ориентир курса); при `Ctrl+C` узла — переход режима через `COM_OF_LOSS_T` после последней метки `offboard_control_mode` (в логе — разница времени 1.0 ± 0.1 с в реальном времени SITL; при `PX4_SIM_SPEED_FACTOR` ≠ 1 `rcS` умножает таймаут на этот множитель).
 

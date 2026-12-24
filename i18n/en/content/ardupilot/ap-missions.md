@@ -96,10 +96,7 @@ Ground stations save a mission as a text file in the `QGC WPL 110` format: one l
 - DO: `DO_SET_SERVO`, `DO_SET_RELAY`, `DO_DIGICAM_CONTROL`, `DO_SET_CAM_TRIGG_DIST` (a picture every N m, the basis of photogrammetry), `DO_CHANGE_SPEED`, `DO_SET_ROI` (point the gimbal or the nose), `DO_JUMP` (a loop, with a counter), `DO_LAND_START` (the entry point of a landing sequence for failsafes), `DO_SET_HOME`
 - CONDITION: `CONDITION_DELAY`, `CONDITION_DISTANCE`, `CONDITION_YAW`
 Execution parameters:
-- `WP_SPD` (horizontal m/s, default 10)
-- `WP_SPD_UP/DN` (2.5 and 1.5 m/s)
-- `WP_RADIUS_M` (waypoint radius, 2 m)
-- `WP_ACC` (2.5 m/s²) (before 4.7, `WPNAV_SPEED`, `WPNAV_SPEED_UP/DN`, `WPNAV_RADIUS`, `WPNAV_ACCEL` in cm/s, cm, and cm/s²)
+- `WP_SPD` (horizontal m/s, default 10), `WP_SPD_UP/DN` (2.5 and 1.5 m/s), `WP_RADIUS_M` (waypoint radius, 2 m), `WP_ACC` (2.5 m/s²) (before 4.7, `WPNAV_SPEED`, `WPNAV_SPEED_UP/DN`, `WPNAV_RADIUS`, `WPNAV_ACCEL` in cm/s, cm, and cm/s²)
 - `WP_YAW_BEHAVIOR` (face the next waypoint or not)
 - `MIS_RESTART` (0 resumes from the last command run when entering Auto, 1 restarts from the beginning)
 - `MIS_OPTIONS` (bit 0 clears the mission on reboot; bit 1 uses the distance to land in the battery failsafe (Plane only); bit 2 continues after land)

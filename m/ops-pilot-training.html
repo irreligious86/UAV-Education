@@ -166,6 +166,7 @@ set yaw_expo = 30
 set roll_srate = 60
 set pitch_srate = 60
 set yaw_srate = 50</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>Что это за блок.</strong> Фрагмент конфигурации Betaflight, который нужно прочитать, а не куда-то вводить: на настоящем аппарате такие строки стоят в выводе команд CLI <code>diff</code> или <code>dump</code>. Каждая строка имеет вид <code>set имя = значение</code>. <code>rates_type = ACTUAL</code> называет модель рейтов, формулой которой пользуется шаг 2. У каждой из трёх осей три числа: <code>rc_rate</code> — чувствительность в центре, <code>srate</code> — максимальная скорость, оба в единицах по 10 °/с, а <code>expo</code> — expo в сотых долях.</p>
 <p>Переведи в числа, которые показывает Betaflight App. Крен и тангаж: Center Sensitivity 15·10 = 150 °/с, Max Rate 60·10 = 600 °/с, Expo 0.40. Рыскание: 120 °/с, 500 °/с, 0.30. Запиши шесть чисел в журнал — это твой профиль на весь период обучения.</p>
 <h4 id="shag-2-poschitat-s-na-polovine-i-na-polnom-stike" class="md-subheading">Шаг 2. Посчитать °/с на половине и на полном стике</h4>
 <p>Формула <code>applyActualRates</code>: ω = C·x + (M − C)·|x|·(x⁵·e + x·(1 − e)).</p>

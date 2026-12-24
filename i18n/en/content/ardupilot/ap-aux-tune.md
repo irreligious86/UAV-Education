@@ -257,6 +257,8 @@ ATC_RAT_RLL_P,0.135
 ATC_RAT_PIT_P,0.135
 ```
 
+**What this block is.** The parameter file for steps 1 and 2, in the form Mission Planner saves from its Full Parameter List screen (Save to file): one parameter per line, the name, a comma, then the value; a line that starts with `#` is a comment. You read it and do not load it into a flight controller. `FLTMODE_CH` is the channel of the flight mode switch, each `RCn_OPTION` line gives RC channel n an auxiliary function (the numbers are in the theory table), the `RC6_*` lines describe the knob channel, `TUNE`, `TUNE_MIN` and `TUNE_MAX` say which gain the knob changes and within what range, and the last two lines are the saved P gains. Step 1 works with the `RCn_OPTION` lines, and step 2 with the `RC6_*` and `TUNE*` lines.
+
 ### Step 1. Timeline of switch events
 At the moment of the first frame the channels are: CH7 = 2000, CH8 = 1000, CH9 = 2000, CH10 = 1500, CH11 = 2000. Then the pilot moves the switches (time in ms from the first frame):
 
@@ -325,6 +327,8 @@ ATC_RAT_RLL_P,0.135
 ATC_RAT_PIT_P,0.135
 ATC_RAT_PIT_D,0.0036
 ```
+
+**What this block is.** A second parameter file in the same form: the name, a comma, then the value. It is put together by hand with errors planted on purpose, so you only read it. Go through the `RCn_OPTION` lines with the function table from the theory and compare each one with what the pilot wants in the task above, then check the knob lines: `TUNE` with `TUNE_MIN` and `TUNE_MAX` for the first knob, `TUNE2` with `TUNE2_MIN` and `TUNE2_MAX` for the second. Write down the assignments that stop arming or are dangerous, and why, then compare with the result below.
 
 Result: there are exactly three errors.
 1. `RC5_OPTION = 153` with `FLTMODE_CH = 5`: arming is refused with `PreArm: Mode channel and RC5_OPTION conflict`; move the arming function or change `FLTMODE_CH`.

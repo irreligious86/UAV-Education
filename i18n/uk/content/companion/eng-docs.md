@@ -25,7 +25,7 @@ related:
 next:
   - eng-systems
 source: i18n/en/content/companion/eng-docs.md
-source_hash: 45d556341286
+source_hash: 5b68129cc2ce
 ---
 
 ## summary
@@ -222,6 +222,7 @@ FL-01 — відмова рядка `F-07`, на який посилається
 FL-04,2026-12-07,field,pilot,"OSD showed 0 % battery for 3 s after a full-throttle punch-out",5,,new,,,cause-found
 FL-05,2026-12-07,bench,T-06,"5 V rail at 4.80 V with the VTX at full power",7,"VTX peak current above the 5 V converter rating",new,"VTX moved to the 12 V branch",T-13,verified
 ```
+**Куди це вводити.** Не в термінал: це два рядки таблиці CSV. Спочатку скопіюй теку з кореня репозиторію курсу: `cp -r examples/capstone ~/lab-docs`. Відкрий `fault-log.csv` у копії текстовим редактором на кшталт VS Code або Notepad++, а не Excel, який може переписати лапки й дати, і встав два рядки в кінець, кожен на своєму рядку. Комірки йдуть за заголовком у першому рядку файлу: `id`, `date`, `stage`, `found_by`, `symptom`, `severity`, `root_cause`, `fmea`, `action`, `test`, `status`; дві коми поспіль означають порожню комірку. `check_package.py` лежить у тій самій теці, і йому потрібен лише Python 3, без пакетів. Відкрий термінал у цій теці (`cd ~/lab-docs`) і виконай команду нижче; у Windows вводь `py` замість `python3` і шлях до своєї теки замість `~/lab-docs`. Поки два рядки не додано, скрипт друкує `0 problem(s)`.
 
 Запусти `python3 check_package.py ~/lab-docs` і знайди обидві помилки сам, перш ніж читати вивід. Потім виправ їх чесно, а не так, щоб скрипт замовк: у FL-04 причини немає — отже, статус `open`; у FL-05 тесту T-13 ще не було — отже, статус `fixed`, доки T-13 не прогнано й не записано в `tests.csv` з результатом. Запусти скрипт знову.
 
@@ -249,6 +250,7 @@ FL-05,2026-12-07,bench,T-06,"5 V rail at 4.80 V with the VTX at full power",7,"V
   fault FL-05: verified by T-13, which is not in tests.csv
 /home/you/lab-docs: 2 problem(s)
 ```
+**Що це за блок.** Те, що скрипт друкує на два рядки з кроку 2, — для порівняння з твоїм запуском. Кожен рядок із відступом — одна проблема: в якому вона записі і що в ньому не сходиться. Останній рядок називає перевірену теку й кількість проблем; `/home/you/lab-docs` — приклад, у тебе буде свій шлях. Код повернення — число, яке програма віддає терміналу, коли закінчує роботу: тут 0 означає, що проблем немає, а 1 — що вони є. У Linux або macOS його друкує `echo $?` одразу після запуску.
 
 Після виправлення скрипт друкує `0 problem(s)` і повертає код 0.
 

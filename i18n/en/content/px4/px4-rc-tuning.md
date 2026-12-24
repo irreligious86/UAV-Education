@@ -361,6 +361,8 @@ RC5…RC8           MIN 988   TRIM 1500  MAX 2012
 RC9               MIN 1000  TRIM 1480  MAX 1990
 ```
 
+**What this block is.** A list of PX4 parameters put together by hand for this exercise: the name on the left, the value on the right. You read it and do not type it anywhere. On a real vehicle the same names are in QGroundControl on the Parameters screen (the search box finds a parameter by name), and most of them are set on its Radio and Flight Modes screens. The `RC_MAP_*` lines say which RC channel carries each function, the lines that end in `TH` are switch thresholds, compared with the travel fraction of the channel as the theory above describes, the `COM_FLTMODEn` lines are the mode slots, and `RC7_REV` reverses channel 7. The last three lines are a shorthand for `RCn_MIN`, `RCn_TRIM` and `RCn_MAX` of several channels: on a real vehicle each of them is a parameter of its own.
+
 Channel pulses at three moments in time, µs:
 
 | Channel | A | B | C |
@@ -424,6 +426,8 @@ RC_KILLSWITCH_TH  0.75
 RC_MAP_RETURN_SW  8
 RC_RETURN_TH      -0.75
 ```
+
+**What this block is.** One more hand-made parameter list in the same form, with three dangerous assignments planted on purpose: you read it and never copy it to a vehicle. Compare each `RC_MAP_*` line with the kind of switch named in the task (three-position, momentary button, two-position) and each threshold with the pulse the switch gives in its positions, using the normalization and the threshold rule from the theory. Then write down what the task asks for each error, and compare with the reference for the self-check at the end of the practice.
 
 For each error write down what will happen in flight or on the ground and how to fix it.
 

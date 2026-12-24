@@ -16,7 +16,7 @@ related:
 next:
   - ap-ekf
 source: i18n/en/content/ardupilot/ap-missions.md
-source_hash: 5d7b610f3f91
+source_hash: 555182a43bc7
 ---
 
 ## summary
@@ -98,10 +98,7 @@ GCS зберігають місію в текстовий файл формат�
 - DO: `DO_SET_SERVO`, `DO_SET_RELAY`, `DO_DIGICAM_CONTROL`, `DO_SET_CAM_TRIGG_DIST` (зйомка через кожні N м — основа фотограмметрії), `DO_CHANGE_SPEED`, `DO_SET_ROI` (націлити гімбал/ніс), `DO_JUMP` (цикл, з лічильником), `DO_LAND_START` (точка входу посадкової послідовності для failsafe), `DO_SET_HOME`
 - CONDITION: `CONDITION_DELAY`, `CONDITION_DISTANCE`, `CONDITION_YAW`
 Параметри виконання:
-- `WP_SPD` (м/с горизонталь, типово 10)
-- `WP_SPD_UP/DN` (2.5 і 1.5 м/с)
-- `WP_RADIUS_M` (радіус захоплення, 2 м)
-- `WP_ACC` (2.5 м/с²) (до 4.7 — `WPNAV_SPEED`, `WPNAV_SPEED_UP/DN`, `WPNAV_RADIUS`, `WPNAV_ACCEL` у см/с, см і см/с²)
+- `WP_SPD` (м/с горизонталь, типово 10), `WP_SPD_UP/DN` (2.5 і 1.5 м/с), `WP_RADIUS_M` (радіус захоплення, 2 м), `WP_ACC` (2.5 м/с²) (до 4.7 — `WPNAV_SPEED`, `WPNAV_SPEED_UP/DN`, `WPNAV_RADIUS`, `WPNAV_ACCEL` у см/с, см і см/с²)
 - `WP_YAW_BEHAVIOR` (ніс за курсом/ні)
 - `MIS_RESTART` (0 — продовжити з останньої команди при вході в Auto, 1 — з початку)
 - `MIS_OPTIONS` (біт 0 — стирати місію при перезавантаженні; біт 1 — враховувати відстань до посадки у failsafe АКБ (лише Plane); біт 2 — продовжувати після посадки)

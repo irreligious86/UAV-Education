@@ -195,6 +195,7 @@ weighted coverage = 50 %
 gaps: emb-protocols(3 h), fw-reading(4 h), ap-sitl(3 h), mav-protocol(4 h), mav-component(5 h), ctl-theory(4 h), ap-safety-fs(3 h), ap-logs(3 h), eng-ci-configs(3 h) total 32 h
 weeks at 6 h/week = ceil(32/6) = 6
 ```
+**What this block is.** The printout of the worked example, not something to run: the script that made it is not part of the course, and the lab is done by hand in a table. Each of the first 10 lines is one skill: its name, the modules that cover it, how many of them are mastered out of how many, and after the arrow the rating by the rule above. The `N=10` line counts the skills by rating: 3 full, 4 partial, 3 zero. `binary coverage` is the strict coverage from the formula above, 3/10; `weighted coverage` is (3 + 0.5 × 4)/10. The `gaps` line lists every module of the list that is not mastered, with its hours from the course program, and their sum; the last line divides the sum by the hours per week and rounds up. Build the same table for your own role and count the same numbers.
 
 The example's result: strict coverage 30 %, weighted 50 %, gaps of 32 h by the program, which at 6 h per week is 6 weeks (without prerequisites: for `ap-safety-fs`, for example, those are `ap-lua` and `ap-missions`).
 
