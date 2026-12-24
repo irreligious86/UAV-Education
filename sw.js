@@ -383,9 +383,9 @@ const SHARED = {
 "m/tools-gazebo.html":
 "1f9afe30ce",
 "m/tools-overview.html":
-"1bda1c2fc9",
+"0b038c8773",
 "m/tx-lua-firmware.html":
-"57bea69290",
+"792f3a7809",
 "m/tx-lua-widgets.html":
 "334462383d",
 "ref/ardupilot.html":
@@ -4059,9 +4059,9 @@ const TREES = {
 "uk/m/tools-gazebo.html":
 "8d47ad2bf2",
 "uk/m/tools-overview.html":
-"cfe0962ea2",
+"2f08bdfc38",
 "uk/m/tx-lua-firmware.html":
-"8112f1c004",
+"0c2e242e2c",
 "uk/m/tx-lua-widgets.html":
 "c76a6a0c5f",
 "uk/pages/about.html":
@@ -5265,9 +5265,9 @@ const TREES = {
 "en/m/tools-gazebo.html":
 "7b452cbf51",
 "en/m/tools-overview.html":
-"ec90bd19a6",
+"c590431dcb",
 "en/m/tx-lua-firmware.html":
-"5d0f9668a3",
+"edcbae60dd",
 "en/m/tx-lua-widgets.html":
 "9c94ccff66",
 "en/pages/about.html":
