@@ -187,7 +187,13 @@ set battery_capacity_critical = 900
 The calibration is done on hardware (Moving, B4). An example with the numbers from the script: multimeter 16.42 V, OSD 16.08 V, the old `vbat_scale` 1100 → 1100 × 16.42 / 16.08 = **1123**. After the flight, the flight controller counted 2860 mAh, the charger put in 3180 → 250 × 2860 / 3180 = **225**.
 
 ### Step 9. Modes and arming
-Modes (SITL verifies the assignments): ARM on a separate two-position switch; MANUAL on a separate switch, always available; ANGLE / NAV CRUISE / NAV RTH on a three-position switch; NAV LAUNCH on a separate switch (or `feature FW_LAUNCH`, and then the launch is enabled on every arm); AUTO TUNE and SERVO AUTOTRIM on a free channel (SERVO AUTOTRIM appears in the list only without `feature FW_AUTOTRIM`). Look up the reason for an arming block in `status` (inav-intro).
+Modes (SITL verifies the assignments):
+- ARM on a separate two-position switch
+- MANUAL on a separate switch, always available
+- ANGLE / NAV CRUISE / NAV RTH on a three-position switch
+- NAV LAUNCH on a separate switch (or `feature FW_LAUNCH`, and then the launch is enabled on every arm)
+- AUTO TUNE and SERVO AUTOTRIM on a free channel (SERVO AUTOTRIM appears in the list only without `feature FW_AUTOTRIM`)
+Look up the reason for an arming block in `status` (inav-intro).
 
 ### Step 10. Failsafe
 ```
@@ -254,7 +260,13 @@ Safety: the prop stays off until F2. Connect the battery only while holding the 
 - **F5. RTH and the loiter.** Fly 200–300 m away at an altitude of 40 m and activate NAV RTH: the wing climbs to 50 m, turns around and loiters over home. Measure the radius on the OSD (the distance to home oscillates around 60 m). Then run the failsafe test per `f-safety` stage 4: first trigger the FAILSAFE mode from a switch and confirm RTH, then turn the radio off at 150–300 m with the flight path clear of people; RTH must activate by itself. Abort: if RTH has not started within 2 s, or the wing heads away or toward people, turn the radio on and take MANUAL.
 - **F6. Backup.** Download the blackbox log, take a `diff all` after autotune and autotrim, and save both next to the servo table.
 
-What you should get: a servo table without a single reversal in the result column; the CG within 126–138 mm; a voltage error < 0.05 V/cell; mAh within 5 % of the charger; the launch log shows the throw, the 0.5 s delay and the throttle going to 1700; an RTH loiter with a radius of 60 ± 15 m.
+What you should get:
+- a servo table without a single reversal in the result column
+- the CG within 126–138 mm
+- a voltage error < 0.05 V/cell
+- mAh within 5 % of the charger
+- the launch log shows the throw, the 0.5 s delay and the throttle going to 1700
+- an RTH loiter with a radius of 60 ± 15 m
 
 Self-check: the lab is done when:
 - **SITL:** the file `inav-wing-sitl.txt` holds a `diff all` with `platform_type = AIRPLANE`, four `smix` rules, `failsafe_procedure = RTH`, `failsafe_throttle_low_delay = 0`, `nav_rth_allow_landing = NEVER` and the autolaunch settings; the CG (15–20 % MAC) and the throws in mm are calculated (for the wing from the example these are 126–138 mm and 8.4 / 12.5 / 15.5 mm for 8° / 12° / 15°); if you have RealFlight/X-Plane, an autolaunch log and a recording of the loiter over home are saved;
