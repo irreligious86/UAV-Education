@@ -22,7 +22,7 @@ related:
 next:
   - tools-overview
 source: i18n/en/content/foundation/eng-method-101.md
-source_hash: f24822444c7d
+source_hash: 78a2090ac0ba
 ---
 
 ## summary
@@ -271,6 +271,8 @@ for label, skip in [("measure all four motors on the stand", "motor/prop"), ("me
     c = comb(skip)
     print(f"next experiment: {label:<38s} -> U(k=2) = {2*c*TW:.3f}, lower bound {TW-2*c*TW:.3f}")
 ```
+
+**Як запустити.** Створи теку, наприклад `tw-budget`, і збережи в неї блок як `tw_budget.py` у текстовому редакторі на кшталт VS Code або Notepad++, не у Word. Потрібні Python 3 і бібліотека NumPy: `python3 -m pip install numpy` (у Windows `py -m pip install numpy`); якщо pip відповідає `externally-managed-environment`, спочатку зроби віртуальне оточення, як у `tools-overview`. Відкрий термінал у теці й набери `python3 tw_budget.py`. Ні стенд, ні мотор не потрібні: виміряні числа прикладу вже стоять у рядку, що починається з `T1, V0, V`. Менш ніж за секунду програма друкує дві поправки, тягоозброєність в умовах вимоги, таблицю внеску кожного джерела сумнівів, інтервал, рішення, перевірку методом Монте-Карло і те, що змінив би кожен наступний експеримент. Випадкова частина використовує фіксоване зерно, тому твій вивід має збігтися з блоком нижче цифра в цифру; абзац після нього розбирає числа. Потім підстав у той самий рядок свій вимір на стенді й свою масу.
 
 Вивід (запущено, без правок):
 

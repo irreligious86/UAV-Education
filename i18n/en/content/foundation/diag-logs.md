@@ -142,6 +142,9 @@ cd examples/inav-blackbox-report
 python make_bbcsv.py LOG00001.01.csv
 python bb_report.py LOG00001.01.csv --acc1g 4096
 ```
+
+**Where to type this.** In a terminal, in the folder of the course repository: get it with `git clone https://github.com/irreligious86/UAV-Education.git` and start from the `UAV-Education` folder (on Linux, macOS or WSL; if `python` is not found, type `python3`). Only Python 3 is needed: no libraries, no board and no log of your own. The first line enters the folder with the two scripts. The second writes `LOG00001.01.csv`, a made-up 104 s INAV flight with planted defects, in the same format that `blackbox_decode` prints. The third reads that file and prints one line per finding, starting with `info`, `WARN` or `FAIL`; `--acc1g 4096` tells it which accelerometer reading equals 1 g. You should see 26000 frames, a lost RC signal from 70 s with `RTH by failsafe`, and `FAIL` lines for vibration and GPS. These lines are the report from which you fill in the incident card; its template is above, in the theory (“Incident card”).
+
 Fill in an incident card from the report, going through the five questions: integrity, who stopped the motors, what changed, mechanics, navigation. The synthetic log has no `.TXT` file, so take the disarm reason from the `inav-blackbox` lesson: a failsafe landing ends the log with reason 6.
 
 ### Step 3. Four excerpts: who stopped the motors and why
