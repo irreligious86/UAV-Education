@@ -230,6 +230,7 @@ PH2.0 new   (JST: 10 mOhm max/contact): 3.50 V at 4.75 A, 3.30 V at 7.12 A
 PH2.0 aged  (JST: 20 mOhm max/contact): 3.50 V at 3.84 A, 3.30 V at 5.76 A
 A30         (GNB: 1.6 mOhm/contact)   : 3.50 V at 5.93 A, 3.30 V at 8.90 A
 ```
+**What this block is.** The reference numbers for your hand calculation, not something to run: the script that printed them is not part of the course. The first line is the wire resistance from step 1. Each section that starts with `--- I =` is one current, with the sag inside the cell and the drop in the wire; under it there is one line per connector: the drop across the connector, the heat released in it and the voltage that reaches the board. The last section turns the question round: at what current the board sees 3.50 V and 3.30 V with each connector. A difference in the last digit is rounding.
 
 What follows from this. The cell makes the main contribution: 0.6 V out of 3.9 V at 10 A. But an aged PH2.0 adds another 0.40 V and dissipates 4 W in a contact the size of a match head. With the Betaflight defaults (warning 3.50 V, critical threshold 3.30 V) a whoop on such a connector will show LAND NOW at 5.8 A with a half-full cell. With an A30 the same threshold is reached at 8.9 A.
 
@@ -256,6 +257,7 @@ profile 0
 set vbat_sag_compensation = 100
 set thrust_linear = 30
 ```
+**What this block is.** A text to read, not to paste into a board: it holds three deliberate errors. It looks like what the `diff` command prints in the configurator's CLI tab: one line per setting that differs from the defaults, in the form `set name = value`. The line that starts with `#` is a comment. `profile 0` switches to PID profile 0, and the two lines after it belong to that profile. The voltage values are in hundredths of a volt, so `350` is 3.50 V.
 
 Find three errors and for each one write down what the pilot will see. Answers:
 1. `motor_poles = 9`. In the designation 9N12P, nine is the stator teeth, and there are 12 magnets. Betaflight divides eRPM by the number of pole pairs, so the RPM is overstated by a factor of 12/9 = 1.33: at a real 30,000 RPM the notch will sit at 667 Hz instead of 500 Hz. Noise gets through, the motors heat up. It should be 12.

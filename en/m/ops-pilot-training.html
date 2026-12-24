@@ -167,6 +167,7 @@ set yaw_expo = 30
 set roll_srate = 60
 set pitch_srate = 60
 set yaw_srate = 50</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>What this block is.</strong> A fragment of a Betaflight configuration to read, not to type anywhere: on a real aircraft such lines appear in the CLI output of <code>diff</code> or <code>dump</code>. Each line has the form <code>set name = value</code>. <code>rates_type = ACTUAL</code> names the rates model whose formula step 2 uses. Each of the three axes has three numbers: <code>rc_rate</code> is the center sensitivity and <code>srate</code> is the maximum rate, both in units of 10 °/s, and <code>expo</code> is the expo in hundredths.</p>
 <p>Convert them to the numbers that Betaflight App shows. Roll and pitch: Center Sensitivity 15·10 = 150 °/s, Max Rate 60·10 = 600 °/s, Expo 0.40. Yaw: 120 °/s, 500 °/s, 0.30. Write the six numbers in the log: this is your profile for the whole training period.</p>
 <h4 id="shag-2-poschitat-s-na-polovine-i-na-polnom-stike" class="md-subheading">Step 2. Calculate °/s at half and at full stick</h4>
 <p>The <code>applyActualRates</code> formula: ω = C·x + (M − C)·|x|·(x⁵·e + x·(1 − e)).</p>

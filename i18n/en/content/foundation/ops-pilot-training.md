@@ -231,6 +231,8 @@ set roll_srate = 60
 set pitch_srate = 60
 set yaw_srate = 50
 ```
+**What this block is.** A fragment of a Betaflight configuration to read, not to type anywhere: on a real aircraft such lines appear in the CLI output of `diff` or `dump`. Each line has the form `set name = value`. `rates_type = ACTUAL` names the rates model whose formula step 2 uses. Each of the three axes has three numbers: `rc_rate` is the center sensitivity and `srate` is the maximum rate, both in units of 10 °/s, and `expo` is the expo in hundredths.
+
 Convert them to the numbers that Betaflight App shows. Roll and pitch: Center Sensitivity 15·10 = 150 °/s, Max Rate 60·10 = 600 °/s, Expo 0.40. Yaw: 120 °/s, 500 °/s, 0.30. Write the six numbers in the log: this is your profile for the whole training period.
 
 ### Step 2. Calculate °/s at half and at full stick
