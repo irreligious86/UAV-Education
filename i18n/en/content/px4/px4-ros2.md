@@ -144,6 +144,8 @@ class Offboard(Node):
 
 rclpy.init(); rclpy.spin(Offboard())
 ```
+As printed, run this node only against SITL: never start it while the uXRCE-DDS agent is connected to a real flight controller, because it switches to Offboard, arms and takes off.
+
 The safeguards from the "Tracking" module (limits, watchdog, the `COM_OF_LOSS_T` = 1 s timeout and the `COM_OBL_RC_ACT` action) are mandatory here too. The `timestamp` here comes from the node's clock; that works as long as timesync has converged and the node is not on simulation time (see the timestamps section above).
 
 {{diagram:px4-offboard-seq|Offboard from ROS 2: OffboardControlMode and TrajectorySetpoint stream before the mode switch, then the mode and arm commands; on a link break, the failsafe.}}
@@ -275,7 +277,7 @@ Agent: `MicroXRCEAgent udp4 -p 8888` (built from source on the v2.4.3 branch for
 `make px4_sitl gz_x500`: in SITL the uXRCE-DDS client starts on its own (`uxrce_dds_client start -t udp -p 8888` in `rcS`) and looks for the agent on 8888. Check: `ros2 topic list` shows `/fmu/out/vehicle_attitude` and others; `ros2 topic echo /fmu/out/vehicle_local_position_v1` (`/fmu/out/vehicle_local_position` without the suffix before 1.17). In the PX4 console, `uxrce_dds_client status` shows `Running, connected`, `timesync converged: true` and `Payload tx` in B/s: compare it with the step 1 total without headers (~78 900 bytes/s if every topic runs at its cap).
 
 ### Step 4. The offboard example
-Run the example from `px4_ros_com` (offboard control): the node sends `OffboardControlMode` + `TrajectorySetpoint` for 10 cycles, then switches the mode and arms through `VehicleCommand`, and after that holds a point at 5 m. Start it with `ros2 run px4_ros_com offboard_control` in a sourced terminal while SITL and the agent are running. Read the code: the order "stream first, then the mode" is the key.
+Run the example from `px4_ros_com` (offboard control): the node sends `OffboardControlMode` + `TrajectorySetpoint` for 10 cycles, then switches the mode and arms through `VehicleCommand`, and after that holds a point at 5 m. Start it with `ros2 run px4_ros_com offboard_control` in a sourced terminal while SITL and the agent are running. Run it only against SITL: it arms and takes off by itself. Read the code: the order "stream first, then the mode" is the key.
 
 ### Step 5. Your own node
 Write a Python node (`rclpy`) that holds the quadcopter at 3 m and every 10 s moves the target around a circle of radius 5 m. Check: stop the node, and after ~1 s (`COM_OF_LOSS_T`, 1 s by default) PX4 exits Offboard (in SITL it switches per `COM_OBL_RC_ACT`; without a radio, since 1.17, per `NAV_RCL_ACT`).
@@ -326,7 +328,7 @@ def main():
 if __name__ == "__main__":
     main()
 ```
-**How to run it.** Save the skeleton as `circle_node.py`, finish it, and run `python3 circle_node.py` in a sourced terminal while SITL and the agent are running: an `rclpy` node runs as an ordinary script and needs no package. `Ctrl+C` stops it, which is also the loss test. PX4 SITL writes the `.ulg` logs under `build/px4_sitl_default/rootfs/log/` in its source folder.
+**How to run it.** Save the skeleton as `circle_node.py`, finish it, and run `python3 circle_node.py` in a sourced terminal while SITL and the agent are running: an `rclpy` node runs as an ordinary script and needs no package. `Ctrl+C` stops it, which is also the loss test. PX4 SITL writes the `.ulg` logs under `build/px4_sitl_default/rootfs/log/` in its source folder. As printed, run `circle_node.py` only against SITL: it switches to Offboard, arms and flies by itself; what changes before hardware is in "Moving to real hardware" below.
 
 What to check in the log: in the `.ulg`, `trajectory_setpoint` steps every 10 s, `vehicle_local_position` catches up within 2–4 s with no more than 0.5 m of overshoot (a course guideline); on `Ctrl+C` of the node, the mode changes `COM_OF_LOSS_T` after the last `offboard_control_mode` timestamp (a gap of 1.0 ± 0.1 s in the log with SITL in real time; with `PX4_SIM_SPEED_FACTOR` ≠ 1, `rcS` multiplies the timeout by that factor).
 
