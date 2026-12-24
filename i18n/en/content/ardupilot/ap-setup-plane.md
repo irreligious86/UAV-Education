@@ -143,19 +143,19 @@ The order of fixing. First check 2: if a surface goes the wrong way, change `SER
 Radio calibration is as in `ap-setup-scratch`. After it, a rising pulse width must mean: roll channel to the right, pitch channel stick back, rudder channel to the right, throttle channel forward.
 
 `FLTMODE_CH` on Plane defaults to 8 (on Copter, 5). Six positions by the channel pulse width:
-- up to 1230
-- 1231–1360
-- 1361–1490
-- 1491–1620
-- 1621–1749
-- from 1750
+1. up to 1230
+2. 1231–1360
+3. 1361–1490
+4. 1491–1620
+5. 1621–1749
+6. from 1750
 The default values of `FLTMODE1..6`:
-- RTL
-- RTL
-- FBWA
-- FBWA
-- MANUAL
-- MANUAL
+1. RTL
+2. RTL
+3. FBWA
+4. FBWA
+5. MANUAL
+6. MANUAL
 `INITIAL_MODE` is the mode after power-up (MANUAL by default).
 
 | No. | Mode | Who is in control |
@@ -289,7 +289,15 @@ The rest:
 - `ARMING_RUDDER` (Plane default 1): 0 Disabled; 1 ArmingOnly; 2 ArmOrDisarm. The gesture: throttle at zero, rudder right for 3 s. With the value 1 you cannot disarm with the stick: you need a switch with `RCx_OPTION = 153` or the ground station.
 - `ARMING_SKIPCHK = 0` means all checks are on (before 4.7, `ARMING_CHECK = 1`); bit 9 is the airspeed sensor check.
 
-Checks that a copter does not have: "ROLL_LIMIT_DEG too small", "PTCH_LIM_MAX_DEG too small", "PTCH_LIM_MIN_DEG too large" (less than 3° in magnitude), "AIRSPEED_MIN too low" (less than 5), "Waiting for RC" (with `THR_FAILSAFE = 1` the receiver has not been seen even once), "Airspeed: 1 need pre-flight calibration" and "not healthy" (only with `ARSPD_USE` > 0), "DO_LAND_START set and RTL_AUTOLAND disabled", "In landing sequence".
+Checks that a copter does not have:
+- "ROLL_LIMIT_DEG too small"
+- "PTCH_LIM_MAX_DEG too small"
+- "PTCH_LIM_MIN_DEG too large" (less than 3° in magnitude)
+- "AIRSPEED_MIN too low" (less than 5)
+- "Waiting for RC" (with `THR_FAILSAFE = 1` the receiver has not been seen even once)
+- "Airspeed: 1 need pre-flight calibration" and "not healthy" (only with `ARSPD_USE` > 0)
+- "DO_LAND_START set and RTL_AUTOLAND disabled"
+- "In landing sequence"
 
 ### Takeoff
 TAKEOFF mode: full throttle, a climb at pitch `TKOFF_LVL_PITCH`, bank limited to `LEVEL_ROLL_LIMIT` (5°) up to the altitude `TKOFF_LVL_ALT`, then flight to a point at distance `TKOFF_DIST` on the takeoff heading and a loiter at `TKOFF_ALT`. All of these parameters exist in 4.7.3:
@@ -391,6 +399,8 @@ SERVO4_MAX,1900
 SERVO4_REVERSED,0
 ```
 
+**What this block is.** This file and the two below describe the servo outputs of planes A, B and C as lines of an ArduPilot parameter file: the name, a comma, then the value; the text after `#` is a comment for the reader. They are put together by hand: you read them and do not load them into a flight controller. For each output n, `SERVOn_FUNCTION` says which surface it drives (the numbers are in the theory table), `SERVOn_MIN`, `SERVOn_TRIM` and `SERVOn_MAX` are the pulse widths at the ends of the travel and in the middle, and `SERVOn_REVERSED` flips the direction; `MIXING_GAIN` and `MIXING_OFFSET` in the files of B and C set how elevons and V-tail halves mix two demands. The comment after each function line is the "mechanics" note explained in the common data above. Work out both cases for each plane, then compare with the result below.
+
 ```
 # training example, assembled by hand: plane B, flying wing
 MIXING_GAIN,0.5
@@ -455,6 +465,8 @@ SERVO4_FUNCTION,80    # right half; mechanics: pulse rises, surface up
 SERVO4_REVERSED,1
 # all four outputs have MIN 1100, TRIM 1500, MAX 1900
 ```
+
+**What this block is.** The output file of plane D in the same form, shortened: only the function and `SERVOn_REVERSED` of each output are shown, and the last comment line gives the pulse limits of all four outputs. It is put together by hand and wrong on purpose, so you only read it. Use the "mechanics" comment of each output and the two direction checks from the theory to decide what each `SERVOn_REVERSED` must be, then compare with the result below.
 
 Result. Three outputs are wrong: `SERVO5_REVERSED` must be 1, `SERVO2_REVERSED` must be 1, `SERVO4_REVERSED` must be 0. Only output 1 is right.
 
@@ -538,6 +550,8 @@ ARMING_SKIPCHK,0
 RTL_ALTITUDE,100
 RTL_AUTOLAND,0
 ```
+
+**What this block is.** A parameter file for the wing described above, in the same form: the name, a comma, then the value. It is put together by hand with mistakes planted on purpose: you read it and do not load it anywhere. It reads in groups from top to bottom: the failsafe (`THR_FAILSAFE` to `FS_LONG_TIMEOUT`), the airspeed sensor (`ARSPD_*`), the speeds and angle limits (`AIRSPEED_MIN` to `STALL_PREVENTION`), the takeoff (`TKOFF_*`), arming (`ARMING_*`) and the return (`RTL_*`). Check each group against the description above and the matching section of the theory, write down the lines that make the plane dangerous or change its behavior, then compare with the result below.
 
 Result: there are exactly three mistakes.
 1. `RC3_MIN = 940` is below `THR_FS_VALUE = 950`: the throttle stick at the bottom is detected as a link loss, and 0.2 s later the plane goes into CIRCLE; raise the idle throttle in the transmitter to 990–1000 µs and recalibrate, or lower the threshold to 40–50 µs below idle.

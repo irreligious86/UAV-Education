@@ -30,7 +30,7 @@ related:
 next:
   - est-alt-sources
 source: i18n/en/content/ardupilot/ap-ahrs-choice.md
-source_hash: ffde5d8ed2d9
+source_hash: eca28c34c40b
 ---
 
 ## summary
@@ -301,7 +301,7 @@ elif exp == 'lane':
 sitl.terminate()
 ```
 
-**Як запустити.** Збережи блок як `ahrs_lab.py` у корені своєї копії ArduPilot (`~/ardupilot`) і запускай звідти: він стартує `build/sitl/bin/arducopter` і читає `Tools/autotest/default_params/copter.parm` за цими відносними шляхами. Потрібен лише pymavlink (`python3 -m pip install pymavlink`). Якщо pip відповідає `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), спочатку зроби віртуальне оточення, як у `tools-overview`: `python3 -m venv .venv`, потім `source .venv/bin/activate`, і постав знову. Скрипт сам запускає SITL, без MAVProxy: `python3 ahrs_lab.py gpsloss` для кроку 3, `flow` для кроку 4 (з `flow.parm` з кроку 4 у тій самій теці) і `lane` для кроку 5; другий аргумент змінює екземпляр (за замовчуванням 5, TCP 5810), якщо інший SITL уже працює. Прогін триває близько двох хвилин реального часу і наприкінці зупиняє SITL. Рядки завантаження нижче з'являться, лише якщо в рядку `pump(45, …)` змінити `quiet=True` на `quiet=False`. Кроки 2 і 6 власного режиму не мають: заміни рядки між `pump(45, quiet=True)` і `sitl.terminate()` командами кроку, для кроку 2 наприклад `setp('AHRS_EKF_TYPE', 0); mode('STABILIZE'); m.arducopter_arm(); pump(10); setp('AHRS_EKF_TYPE', 3); pump(2)`. Логи dataflash, із записами `XKF4` кроку 5, лягають у `logs/` тієї самої теки, і `mavlogdump.py --types XKF4 logs/<найновіший>.BIN` їх друкує (`logs/LASTLOG.TXT` зберігає номер найновішого).
+**Як запустити.** Збережи блок як `ahrs_lab.py` у корені своєї копії ArduPilot (`~/ardupilot`) і запускай звідти: він стартує `build/sitl/bin/arducopter` і читає `Tools/autotest/default_params/copter.parm` за цими відносними шляхами. Потрібен лише pymavlink (`python3 -m pip install pymavlink`). Якщо pip відповідає `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), спочатку зроби віртуальне оточення, як у `tools-overview`: `python3 -m venv .venv`, потім `source .venv/bin/activate`, і постав знову. Скрипт сам запускає SITL, без MAVProxy: `python3 ahrs_lab.py gpsloss` для кроку 3, `flow` для кроку 4 (з `flow.parm` з кроку 4 у тій самій теці) і `lane` для кроку 5; другий аргумент змінює екземпляр (за замовчуванням 5, TCP 5810), якщо інший SITL уже працює. Прогін триває близько двох хвилин реального часу і наприкінці зупиняє SITL. Рядки завантаження нижче з'являться, лише якщо в рядку `pump(45, …)` змінити `quiet=True` на `quiet=False`. Кроки 2 і 6 власного режиму не мають: заміни рядки між `pump(45, quiet=True)` і `sitl.terminate()` командами кроку, для кроку 2 наприклад `setp('AHRS_EKF_TYPE', 0); mode('STABILIZE'); m.arducopter_arm(); pump(10); setp('AHRS_EKF_TYPE', 3); pump(2)`. Логи dataflash, із записами `XKF4` кроку 5, лягають у `logs/` тієї самої теки, і `mavlogdump.py --types XKF4 logs/<найновіший>.BIN` їх друкує (`logs/LASTLOG.TXT` зберігає номер найновішого). Запускай `ahrs_lab.py` лише із SITL: ніколи не давай йому адресу реального польотного контролера, бо він армить і злітає.
 
 Завантаження (перші 45 с, у моєму прогоні друкувалися без `quiet`):
 

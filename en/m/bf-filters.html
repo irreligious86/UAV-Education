@@ -45,10 +45,10 @@
   <script src="../../assets/widgets/plot.js" defer></script>
   <script src="../../assets/widgets/filter-response.js" defer></script>
 </head>
-<body class="gc-root page-lesson has-lessonbar" data-base="../" data-root="../../" data-section="betaflight">
+<body class="gc-root page-lesson has-lessonbar" data-base="../" data-root="../../" data-section="betaflight" data-fw-page="betaflight">
   <header class="site-header">
     <div class="gc-container site-header__inner">
-      <a class="site-brand" href="../index.html"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Education</span></a>
+      <a class="site-brand" href="../pages/about.html" title="About the course"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Education</span></a>
       <nav class="gc-nav" aria-label="Site sections">
         <a href="../index.html" data-nav="course" aria-current="page">Course</a>
         <a href="../ref/index.html" data-nav="ref">Reference</a>
@@ -56,13 +56,15 @@
         <a href="../pages/fails.html" data-nav="fails">Failures</a>
         <a href="../pages/search.html" data-nav="search">Search</a>
       </nav>
-      <button type="button" class="quick-open" data-quick-open hidden aria-label="Quick jump" title="Quick jump"><span aria-hidden="true">⌕</span><kbd aria-hidden="true">/</kbd></button>
+      <button type="button" class="quick-open" data-quick-open hidden aria-label="Go to a lesson by title" title="Go to a lesson by title (key /)"><span aria-hidden="true">⌕</span><span class="quick-open__label">Go to lesson</span><kbd aria-hidden="true">/</kbd></button>
       <label class="site-lang"><span class="visually-hidden">Language</span><select data-lang-select aria-label="Language"><option value="en" lang="en" selected>EN · English</option><option value="uk" lang="uk">UK · Українська</option><option value="ru" lang="ru">RU · Русский</option></select></label>
       <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="Settings" title="Settings"><span aria-hidden="true">⚙</span></summary>
         <div class="site-settings__panel">
           <label class="site-settings__row site-settings__lang"><span class="gc-label gc-muted">Language</span><select data-lang-select><option value="en" lang="en" selected>EN · English</option><option value="uk" lang="uk">UK · Українська</option><option value="ru" lang="ru">RU · Русский</option></select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">Appearance</span><select data-setting="theme"><option value="dark">Nominal — green, default</option><option value="blue-horizon">High altitude — blue and cyan</option><option value="pcb">Circuit board — solder mask and copper</option><option value="amber-crt">Amber terminal</option><option value="neural">Neural core — violet</option><option value="cryo">Cryo mode — cold steel</option><option value="night-ops">Night sortie — red cockpit light</option><option value="daylight">Daylight — light blueprint</option><option value="contrast">High contrast</option><option value="soft-light">Soft — light</option><option value="soft-dark">Soft — dark</option></select></label>
-          <label class="site-settings__row"><span class="gc-label gc-muted">My firmware path</span><select data-setting="firmwarePath"><option value="">not chosen</option><option value="betaflight">Betaflight</option><option value="inav">INAV</option><option value="ardupilot">ArduPilot</option><option value="px4">PX4</option></select></label>
+          <fieldset class="site-settings__fw"><legend class="gc-label gc-muted">My firmwares</legend><label class="acc-check"><input type="checkbox" data-fw-toggle="betaflight" checked> Betaflight</label><label class="acc-check"><input type="checkbox" data-fw-toggle="inav" checked> INAV</label><label class="acc-check"><input type="checkbox" data-fw-toggle="ardupilot" checked> ArduPilot</label><label class="acc-check"><input type="checkbox" data-fw-toggle="px4" checked> PX4</label>
+            <p class="gc-muted site-settings__note">Lessons of unticked firmwares are removed from the pages. Shared lessons always stay.</p>
+            <p class="site-settings__apply"><button type="button" class="gc-tag" data-state="ok" data-fw-apply disabled>Apply</button> <span class="gc-muted" data-fw-apply-note aria-live="polite"></span></p></fieldset>
           <label class="acc-check"><input type="checkbox" data-lesson-tips checked> Show hint cards on links to lessons</label>
           <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> Open the course straight at the lesson where I stopped</label>
           <label class="acc-check user-only"><input type="checkbox" data-setting="notesPanel"> Open the notes panel on lesson pages</label>
@@ -137,6 +139,7 @@ set simplified_dterm_filter_multiplier = 100
 set dyn_notch_count = 2
 set dyn_notch_q = 300
 save</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>Where to type this.</strong> In the CLI tab of Betaflight Configurator, with the flight controller connected over USB and the props off: paste the lines and press Enter; <code>save</code> writes them and reboots the board. These are the starting values for the whole lab: <code>dshot_bidir</code> and <code>motor_poles</code> give the firmware the motor RPM, the two <code>simplified_…_filter</code> switches with multiplier 100 put the gyro and D-term filters at their default strength, and <code>dyn_notch_count</code> with <code>dyn_notch_q</code> set the dynamic notch. <code>motor_poles = 14</code> is an example: enter the number of magnets of your own motors (step 0). After the reboot open the CLI tab again and read the values back with <code>get dshot_bidir</code>, <code>get simplified</code> and <code>get dyn_notch</code>; <code>diff all</code> is no good for this check, because it hides values that equal the defaults.</p>
 <p>The log: 30 s of hover + slow passes + 3–4 sharp stick inputs with a stop + a smooth throttle sweep 20→100%. Fly in an open area with nobody within 30 m, at least 15 m up for sharp inputs, punch-outs and drops. Raising the filter multipliers (less filtering) is how motors get burned: after every change, make a 30 s first flight and touch the motors. Land and disarm, and go back to the last working setting, if you hear oscillation, a motor stutters (desync), or a motor is too hot to hold a finger on for 5 s after landing.</p>
 <h4 id="shag-2-chitaem-spektr" class="md-subheading">Step 2. Reading the spectrum</h4>
 <p>Blackbox Explorer → the gyro spectrogram (before and after the filters) for roll/pitch; PID Toolbox or your own Python (<a class="lesson-ref" href="data-python.html" data-lesson-ref="data-python"><code>data-python</code></a>). Note the frequency of the fundamental in hover and its attenuation after the RPM filter, the remaining peaks and the D term noise.</p>
@@ -171,7 +174,7 @@ save</code></pre></details><button type="button" class="code-block__copy" data-c
     </article>
   </main>
   <footer class="gc-container site-footer gc-muted">
-    <p>Open course · <a href="https://github.com/irreligious86/UAV-Education">source on GitHub</a> · <a href="https://github.com/irreligious86/UAV-Education/blob/main/ROADMAP.md">roadmap</a> · <a href="../../curriculum/curriculum.html">for developers</a> · <a href="../../curriculum/growth.html">course growth</a> · CC BY-NC-SA 4.0</p>
+    <p>Open course · <a href="https://github.com/irreligious86/UAV-Education">project on GitHub</a><span data-staff-only hidden> · <a href="https://github.com/irreligious86/UAV-Education/blob/main/ROADMAP.md">roadmap</a> · <a href="../../curriculum/curriculum.html">for developers</a> · <a href="../../curriculum/growth.html">course growth</a></span> · © 2026 <a href="https://github.com/irreligious86">irreligious86</a> · CC BY-NC-SA 4.0</p>
   </footer>
 </body>
 </html>

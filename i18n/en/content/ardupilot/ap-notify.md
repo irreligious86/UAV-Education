@@ -398,10 +398,12 @@ RC9_OPTION,30
 SCR_ENABLE,0
 ```
 
+**What this block is.** Lines in the form of an ArduPilot parameter file: one parameter per line, the name, a comma, then the value; a line that starts with `#` is a comment. Mission Planner writes a file like this when you press Save to file on the Full Parameter List screen, and it opens in any plain-text editor. This one is put together by hand for the exercise: you read it and do not load it into a flight controller. Check each line against the description of the vehicle above and the tables in the theory, write down the lines that break the plan, then compare with the result below.
+
 Result: there are exactly three mistakes.
 1. `NTF_LED_LEN = 1`: only the first LED of the strip gets the color; it must be 8.
 2. `NTF_LED_OVERRIDE = 1`: the RGB devices wait for a color from a script or the ground station, and there is none, so the strip is dark (the plain board LEDs of the MatekH743 do not depend on this parameter and blink as usual); it must be 0.
-3. `NTF_BUZZ_TYPES = 1`: the DShot bit is missing and the motors do not beep; it must be 3
+3. `NTF_BUZZ_TYPES = 1`: the DShot bit is missing and the motors do not beep; it must be 3.
 The rest is correct: `SERVO_DSHOT_ESC = 2` is BLHeli_S and BlueJay, and any nonzero value is enough for beeps; 257 is the board plus NeoPixel; output 13 is alone on TIM1; `NTF_BUZZ_PIN = -1` with a buzzer on the BUZZ pad is normal, since the tune driver serves the pad; `RC9_OPTION = 30` is the lost vehicle sound; `SCR_ENABLE = 0` is fine because there are no scripts.
 
 ### Moving to real hardware

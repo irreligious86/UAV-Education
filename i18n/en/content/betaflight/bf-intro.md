@@ -276,6 +276,7 @@ Before making any changes: the **CLI** tab → enter the command below → **Sav
 ```text
 diff all
 ```
+**Where to type this.** Into the input line at the bottom of the CLI tab; then press Enter. The command changes nothing on the board: it only prints. The window fills with text: a header with the firmware version and the board name, then command lines such as `set …`, one for each setting that differs from the defaults. **Save to File** writes that text to a plain `.txt` file on your computer; put the aircraft's name and the date into the file name and keep the file. Restoring settings from such a file is covered in `bf-cli`.
 
 `diff all` saves only the **differences from the defaults**, which is convenient for restoring. `dump all` is for deep diagnostics; it is not recommended for moving a config **between major versions**.
 
@@ -393,7 +394,11 @@ Self-check: the lab is complete when:
 | 12 | as is | `set failsafe_delay = 10` |
 | 13 | do not carry over: the setting was removed | — |
 
-Common wrong answers: leaving line 1 as is makes the base D 44 instead of 33, and this is the main trap of the transition; carrying line 6 over as the number 50 makes a failsafe landing last 50 s instead of 5; classifying line 3 as `INVALID NAME` is wrong, because the name `iterm_windup` exists and the CLI will accept it silently; writing line 11 as `serial UART2 …` forgets that port numbers are counted from zero, and 2 is UART3.
+Common wrong answers:
+- leaving line 1 as is makes the base D 44 instead of 33, and this is the main trap of the transition
+- carrying line 6 over as the number 50 makes a failsafe landing last 50 s instead of 5
+- classifying line 3 as `INVALID NAME` is wrong, because the name `iterm_windup` exists and the CLI will accept it silently
+- writing line 11 as `serial UART2 …` forgets that port numbers are counted from zero, and 2 is UART3
 
 ## diagnostics
 - **Symptom:** The configurator does not see the controller, the port does not appear

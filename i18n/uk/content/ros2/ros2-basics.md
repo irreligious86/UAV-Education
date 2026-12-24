@@ -19,7 +19,7 @@ related:
 next:
   - ros2-px4
 source: i18n/en/content/ros2/ros2-basics.md
-source_hash: e32142b01a66
+source_hash: 544e9096a450
 ---
 
 ## summary
@@ -84,10 +84,14 @@ docker compose build ros
 docker compose run --rm ros bash
 ros2 doctor --report | head -20
 ```
+**Куди це вводити.** У термінал на твоєму комп'ютері, де встановлено Docker і його плагін Compose (якщо вони є, `docker compose version` друкує версію). `examples/ros2-docker` — тека репозиторію курсу: отримай її командою `git clone https://github.com/irreligious86/UAV-Education.git` і починай із теки `UAV-Education`. `docker compose build ros` збирає образ із ROS 2 і пакетом курсу; перше збирання багато завантажує і триває близько 10 хвилин, наступні беруть готове з кешу. `docker compose run --rm ros bash` запускає контейнер із цього образу й відкриває оболонку всередині нього: запрошення змінюється, і команди `ros2 ...` цього уроку вводяться там, а не в терміналі хоста. Останній рядок вводиться вже всередині контейнера: `ros2 doctor --report` друкує довгий звіт про оточення, а `| head -20` лишає його перші 20 рядків; на цьому кроці досить, що команда виконується і друкує звіт, — це показує, що ROS 2 у контейнері встановлено. `exit` виходить із контейнера, і `--rm` тоді його видаляє; теки `ws/src/uav_ros2_labs` і `bags` спільні з хостом, тож файли в них лишаються.
+
 Образ збирається й перевіряється в CI на ROS 2 Jazzy (Ubuntu 24.04 усередині контейнера, тому хост може бути й на 22.04). Збірка з `ROS_DISTRO=humble` зараз не проходить: гілка humble у micro-ROS-Agent не компілюється з Fast-CDR 2.x. Якщо Docker недоступний — встанови ROS 2 Jazzy на Ubuntu 24.04 (або Humble на 22.04) за офіційною інструкцією і збери `ws/` через `colcon build`.
 
 ### Крок 2. Граф вручну
 У двох терміналах `ros2 run demo_nodes_py talker` і `listener`; подивись `ros2 node list`, `ros2 topic info -v /chatter`, `ros2 topic hz`. Потім опублікуй у топік з BEST_EFFORT (`ros2 topic pub --qos-reliability best_effort ...`) і підпишись RELIABLE (`ros2 topic echo --qos-reliability reliable ...`) — зв'язку немає. Зміни підписника на best_effort — зв'язок з'явився. Запиши вивід `topic info -v` в обох випадках.
+
+**Як отримати два термінали в одному контейнері.** Образ із кроку 1 зібрано на наборі ROS 2 `ros-base`, а пакета `demo_nodes_py` у цьому наборі немає. Встанови його в оболонці контейнера: `apt-get update && apt-get install -y ros-jazzy-demo-nodes-py`. Потім запусти там `ros2 run demo_nodes_py talker`: він друкує по рядку щосекунди й займає цей термінал до Ctrl+C. Для другого термінала відкрий ще один термінал на своєму комп'ютері, виконай `docker ps`, знайди ім'я контейнера в стовпці `NAMES` і увійди в той самий контейнер командою `docker exec -it <name> bash`, де `<name>` — це ім'я; ця оболонка теж знає команду `ros2`. Запусти в ній `ros2 run demo_nodes_py listener`: він повторює рядки talker, і це показує, що дві програми з'єднані. Третій термінал для `ros2 node list` та інших команд, які лише дивляться, відкрий так само. Коли вийдеш із першої оболонки через `exit`, контейнер видалиться разом із пакетом, тож наступного разу встанови його знову.
 
 ### Крок 3. Логер телеметрії
 Запусти PX4 SITL (`docker compose --profile px4 up`) або ArduPilot SITL з DDS. Запусти `ros2 run uav_ros2_labs telemetry_logger --ros-args -p source:=px4`. Прочитай код: QoS підписки, таймер запису незалежно від частоти повідомлень, перетворення NED→ENU для PX4 (і його відсутність для AP_DDS — він уже в ENU). Зміни QoS підписки на RELIABLE і переконайся, що CSV перестав поповнюватися.

@@ -234,6 +234,8 @@ while True:
         break
 ```
 
+Run this script only against SITL: never give it the address of a real flight controller, because it arms and takes off.
+
 Output when run alongside MAVProxy on 5760 (SITL 4.7.2, `--speedup 10`):
 
 ```text
@@ -252,7 +254,7 @@ ardupilot-lab/
 ```
 
 ### Step 5. Parameter layers, speedup, wind, and RC loss in one script
-This step was run on ArduCopter 4.7.2 (the binary built from the `Copter-4.7.2` tag, pymavlink 2.4.50) without MAVProxy: the script starts SITL itself, connects to SERIAL0 (5760), and performs five checks. The `lab.parm` layer sets `RTL_ALT_M 20` on top of `copter.parm`; the speedup is measured from `time_boot_ms`; an 8 m/s wind from the north is switched on in flight; RTL is tested twice, directly above home and 40 m away from it, the second time through a simulated loss of the transmitter with `SIM_RC_FAIL = 1`. Run it with `mkdir run && cd run && python3 ../sitl_lab.py ~/ardupilot`; the run takes about 1.5 min of real time.
+This step was run on ArduCopter 4.7.2 (the binary built from the `Copter-4.7.2` tag, pymavlink 2.4.50) without MAVProxy: the script starts SITL itself, connects to SERIAL0 (5760), and performs five checks. The `lab.parm` layer sets `RTL_ALT_M 20` on top of `copter.parm`; the speedup is measured from `time_boot_ms`; an 8 m/s wind from the north is switched on in flight; RTL is tested twice, directly above home and 40 m away from it, the second time through a simulated loss of the transmitter with `SIM_RC_FAIL = 1`. Run it with `mkdir run && cd run && python3 ../sitl_lab.py ~/ardupilot`; the run takes about 1.5 min of real time. Run `sitl_lab.py` only against SITL: never point it at a real flight controller, because it arms and takes off.
 
 ```python
 """SITL lab: layered defaults, speedup, wind and RC-loss injection (ArduCopter 4.7.2, no MAVProxy).

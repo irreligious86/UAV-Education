@@ -43,10 +43,10 @@
   <script src="../../assets/notes.js" defer></script>
   <script src="../../assets/nav.js" defer></script>
 </head>
-<body class="gc-root page-lesson has-lessonbar" data-base="../" data-root="../../" data-section="foundation">
+<body class="gc-root page-lesson has-lessonbar" data-base="../" data-root="../../" data-section="foundation" data-fw-page="betaflight">
   <header class="site-header">
     <div class="gc-container site-header__inner">
-      <a class="site-brand" href="../index.html"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Education</span></a>
+      <a class="site-brand" href="../pages/about.html" title="About the course"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Education</span></a>
       <nav class="gc-nav" aria-label="Site sections">
         <a href="../index.html" data-nav="course" aria-current="page">Course</a>
         <a href="../ref/index.html" data-nav="ref">Reference</a>
@@ -54,13 +54,15 @@
         <a href="../pages/fails.html" data-nav="fails">Failures</a>
         <a href="../pages/search.html" data-nav="search">Search</a>
       </nav>
-      <button type="button" class="quick-open" data-quick-open hidden aria-label="Quick jump" title="Quick jump"><span aria-hidden="true">⌕</span><kbd aria-hidden="true">/</kbd></button>
+      <button type="button" class="quick-open" data-quick-open hidden aria-label="Go to a lesson by title" title="Go to a lesson by title (key /)"><span aria-hidden="true">⌕</span><span class="quick-open__label">Go to lesson</span><kbd aria-hidden="true">/</kbd></button>
       <label class="site-lang"><span class="visually-hidden">Language</span><select data-lang-select aria-label="Language"><option value="en" lang="en" selected>EN · English</option><option value="uk" lang="uk">UK · Українська</option><option value="ru" lang="ru">RU · Русский</option></select></label>
       <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="Settings" title="Settings"><span aria-hidden="true">⚙</span></summary>
         <div class="site-settings__panel">
           <label class="site-settings__row site-settings__lang"><span class="gc-label gc-muted">Language</span><select data-lang-select><option value="en" lang="en" selected>EN · English</option><option value="uk" lang="uk">UK · Українська</option><option value="ru" lang="ru">RU · Русский</option></select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">Appearance</span><select data-setting="theme"><option value="dark">Nominal — green, default</option><option value="blue-horizon">High altitude — blue and cyan</option><option value="pcb">Circuit board — solder mask and copper</option><option value="amber-crt">Amber terminal</option><option value="neural">Neural core — violet</option><option value="cryo">Cryo mode — cold steel</option><option value="night-ops">Night sortie — red cockpit light</option><option value="daylight">Daylight — light blueprint</option><option value="contrast">High contrast</option><option value="soft-light">Soft — light</option><option value="soft-dark">Soft — dark</option></select></label>
-          <label class="site-settings__row"><span class="gc-label gc-muted">My firmware path</span><select data-setting="firmwarePath"><option value="">not chosen</option><option value="betaflight">Betaflight</option><option value="inav">INAV</option><option value="ardupilot">ArduPilot</option><option value="px4">PX4</option></select></label>
+          <fieldset class="site-settings__fw"><legend class="gc-label gc-muted">My firmwares</legend><label class="acc-check"><input type="checkbox" data-fw-toggle="betaflight" checked> Betaflight</label><label class="acc-check"><input type="checkbox" data-fw-toggle="inav" checked> INAV</label><label class="acc-check"><input type="checkbox" data-fw-toggle="ardupilot" checked> ArduPilot</label><label class="acc-check"><input type="checkbox" data-fw-toggle="px4" checked> PX4</label>
+            <p class="gc-muted site-settings__note">Lessons of unticked firmwares are removed from the pages. Shared lessons always stay.</p>
+            <p class="site-settings__apply"><button type="button" class="gc-tag" data-state="ok" data-fw-apply disabled>Apply</button> <span class="gc-muted" data-fw-apply-note aria-live="polite"></span></p></fieldset>
           <label class="acc-check"><input type="checkbox" data-lesson-tips checked> Show hint cards on links to lessons</label>
           <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> Open the course straight at the lesson where I stopped</label>
           <label class="acc-check user-only"><input type="checkbox" data-setting="notesPanel"> Open the notes panel on lesson pages</label>
@@ -164,6 +166,7 @@ A30         (GNB: 1.6 mOhm/contact)   : drop 0.032 V, heat 0.32 W, V at board 3.
 PH2.0 new   (JST: 10 mOhm max/contact): 3.50 V at 4.75 A, 3.30 V at 7.12 A
 PH2.0 aged  (JST: 20 mOhm max/contact): 3.50 V at 3.84 A, 3.30 V at 5.76 A
 A30         (GNB: 1.6 mOhm/contact)   : 3.50 V at 5.93 A, 3.30 V at 8.90 A</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>What this block is.</strong> The reference numbers for your hand calculation, not something to run: the script that printed them is not part of the course. The first line is the wire resistance from step 1. Each section that starts with <code>--- I =</code> is one current, with the sag inside the cell and the drop in the wire; under it there is one line per connector: the drop across the connector, the heat released in it and the voltage that reaches the board. The last section turns the question round: at what current the board sees 3.50 V and 3.30 V with each connector. A difference in the last digit is rounding.</p>
 <p>What follows from this. The cell makes the main contribution: 0.6 V out of 3.9 V at 10 A. But an aged PH2.0 adds another 0.40 V and dissipates 4 W in a contact the size of a match head. With the Betaflight defaults (warning 3.50 V, critical threshold 3.30 V) a whoop on such a connector will show LAND NOW at 5.8 A with a half-full cell. With an A30 the same threshold is reached at 8.9 A.</p>
 <h4 id="shag-3-vremya-poleta" class="md-subheading">Step 3. Flight time</h4>
 <p>t (min) = capacity (Ah) × fraction used × 60 / average current. A check against the datasheet: 480 mAh in 6:50 is 4.21 A at 100 % depletion and 3.37 A at 80 %. Now your own case: 300 mAh, 80 %, average current 3.6 A → 0.3 × 0.8 × 60 / 3.6 = 4.0 min. Calculate the same for an average current of 5 A (active flying) and write down the answer.</p>
@@ -177,15 +180,16 @@ set dshot_bidir = ON
 set motor_poles = 9
 set motor_idle = 800
 set vbat_max_cell_voltage = 440
-set vbat_min_cell_voltage = 330
-set vbat_warning_cell_voltage = 350
+set vbat_min_cell_voltage = 350
+set vbat_warning_cell_voltage = 330
 set force_battery_cell_count = 2
 set pid_process_denom = 2
 profile 0
 set vbat_sag_compensation = 100
 set thrust_linear = 30</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>What this block is.</strong> A text to read, not to paste into a board: it holds three deliberate errors. It looks like what the <code>diff</code> command prints in the configurator&#x27;s CLI tab: one line per setting that differs from the defaults, in the form <code>set name = value</code>. The line that starts with <code>#</code> is a comment. <code>profile 0</code> switches to PID profile 0, and the two lines after it belong to that profile. The voltage values are in hundredths of a volt, so <code>350</code> is 3.50 V.</p>
 <p>Find three errors and for each one write down what the pilot will see. Answers:</p>
-<ol><li><code>motor_poles = 9</code>. In the designation 9N12P, nine is the stator teeth, and there are 12 magnets. Betaflight divides eRPM by the number of pole pairs, so the RPM is overstated by a factor of 12/9 = 1.33: at a real 30,000 RPM the notch will sit at 667 Hz instead of 500 Hz. Noise gets through, the motors heat up. It should be 12.</li><li><code>force_battery_cell_count = 2</code> on 1S. The thresholds are multiplied by 2: warning 7.00 V, critical 6.60 V with a 4.35 V pack. The OSD shows a cell voltage of 2.17 V and a constant LAND NOW. It should be 1.</li><li>The thresholds are swapped: the warning at 330 is below the critical at 350. By the logic of <code>battery.c</code> the WARNING state will occur only at 3.29 V, and CRITICAL right after it (the condition ≤ 3.49 V is already met). There is no early warning. It should be, for example, 340 and 320.</li></ol>
+<ol><li><code>motor_poles = 9</code>. In the designation 9N12P, nine is the stator teeth, and there are 12 magnets. Betaflight divides eRPM by the number of pole pairs, so the RPM is overstated by a factor of 12/9 = 1.33: at a real 30,000 RPM the notch will sit at 667 Hz instead of 500 Hz. Noise gets through, the motors heat up. It should be 12.</li><li><code>force_battery_cell_count = 2</code> on 1S. The thresholds are multiplied by 2: critical 7.00 V, warning 6.60 V with a 4.35 V pack. The OSD shows a cell voltage of 2.17 V and a constant LAND NOW. It should be 1.</li><li>The thresholds are swapped: the warning at 330 is below the critical at 350. By the logic of <code>battery.c</code> the WARNING state will occur only at 3.29 V, and CRITICAL right after it (the condition ≤ 3.49 V is already met). There is no early warning. It should be, for example, 340 and 320.</li></ol>
 <p>The remaining lines are correct: DSHOT300 and <code>pid_process_denom = 2</code> are the mandatory combination for an F411 with bidir, and 440 is the right maximum for LiHV.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Moving to real hardware</h4>
 <p>Props stay off until the last item.</p>
@@ -217,7 +221,7 @@ set thrust_linear = 30</code></pre></details><button type="button" class="code-b
     </article>
   </main>
   <footer class="gc-container site-footer gc-muted">
-    <p>Open course · <a href="https://github.com/irreligious86/UAV-Education">source on GitHub</a> · <a href="https://github.com/irreligious86/UAV-Education/blob/main/ROADMAP.md">roadmap</a> · <a href="../../curriculum/curriculum.html">for developers</a> · <a href="../../curriculum/growth.html">course growth</a> · CC BY-NC-SA 4.0</p>
+    <p>Open course · <a href="https://github.com/irreligious86/UAV-Education">project on GitHub</a><span data-staff-only hidden> · <a href="https://github.com/irreligious86/UAV-Education/blob/main/ROADMAP.md">roadmap</a> · <a href="../../curriculum/curriculum.html">for developers</a> · <a href="../../curriculum/growth.html">course growth</a></span> · © 2026 <a href="https://github.com/irreligious86">irreligious86</a> · CC BY-NC-SA 4.0</p>
   </footer>
 </body>
 </html>

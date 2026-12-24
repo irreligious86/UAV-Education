@@ -99,6 +99,8 @@ The terrain.ardupilot.org server was unreachable from the container (the proxy a
   ARM result: 0
 ```
 
+**What this block is.** Output captured by the course author in the SITL run described above: you read it and do not type it. The first line is a message of the autopilot, a refusal to arm with the time in seconds. A `TERRAIN_REPORT` line is a MAVLink message in which `pending` is the number of terrain blocks still missing and `loaded` is the number already on board. The line that starts with `==` is a note of the test script at the moment it began to serve tiles, and `ARM result: 0` is the answer to the arm command, where 0 means accepted. In your own run the refusal shows up in the messages of the ground station, and the report counts are the numbers you record in this step.
+
 336 blocks are waiting for home and the mission items; after 392 `TERRAIN_DATA` packets, `pending = 0`; `terrain_height` is 587.0 against 588 m for home by GPS, `TERR.ROfs = 1.08` m: that is `TERRAIN_OFS_MAX` at work. Record the number of blocks and the load time for your own mission.
 
 ### Step 2. A mission on the terrain database
@@ -114,6 +116,8 @@ The terrain.ardupilot.org server was unreachable from the container (the proxy a
   [ 933.0 s] EKF3 lane switch 1
   t= 943.8 AUTO lon=149.18997 AMSL= 666.6 relH=  78.5 terrDB= 666.6 AGL_db=  0.0 AGL_srtm=  1.5
 ```
+
+**What this block is.** Telemetry that the author's script printed every 40 s during the same SITL run; the block shows some of those lines. You read it and do not type it. In each line `t` is the time in seconds, then come the flight mode, the longitude, `AMSL` as the altitude above sea level, `relH` as the height above home, `terrDB` as the terrain height from the database, and the two heights above ground explained in the sentence before the block. The lines in square brackets are messages of the autopilot with their time. Read down the `AGL` columns: the paragraph below walks through the same numbers section by section.
 
 On the gentle section (0–1.7 km, a 3% grade) the true height is 40.5 m (39.0–41.6). On the climb to the summit (2.5–2.85 km, 35% on average, 45% in places) at 10 m/s the ground would rise at 3.5 m/s, while `WP_SPD_UP` gives 2.5: the vehicle falls behind, `WP_TER_MARGIN` cuts the ground speed to 6.4 m/s, and the minimum is 23.5 m above the raw SRTM (`CTUN.TAlt` at that moment is 33.6: the 100 m grid smooths the slope by 10 m). On the 40% descent `WP_SPD_DN` of 1.5 m/s limits things: up to 52 m instead of 40, and the speed drops to 4.7 m/s. RTL from the valley: the current 78.5 m above home exceeds `RTL_ALT_M`, the target is 666.6 m AMSL, and the eastern slope at 3.63 km is higher; the "EKF3 lane switch" at 933 s is the impact with the ground in the simulator. On a real vehicle it is a crash.
 
@@ -136,6 +140,8 @@ t=296.0 MSG Failsafe: Terrain data missing
 t=296.0 ERR Subsys 23 ECode 1
 t=296.0 MODE Mode 6 Rsn 11                                # RTL, reason TERRAIN_FAILSAFE
 ```
+
+**What this block is.** Five records taken from the flight log (`.BIN`) of this SITL run, with the author's comments after `#`: you read it and do not type it. Every record starts with the time in seconds. `RFND.Stat 4 -> 3` is the rangefinder status changing from good to out of range, the `MSG` records are text messages of the autopilot, `ERR` is an error record with a subsystem number and an error code, and `MODE` is a mode change with the mode number and the reason. In your own log you find the same records in the log viewer of Mission Planner or in MAVExplorer; the paragraph below explains why they come in this order.
 
 The database was loaded (`loaded = 392`), but the source is the rangefinder, and there is no fallback. While `NAV_TAKEOFF` (frame 3) was running, terrain was not required; at 296.0 s the mission moved to the first terrain item, `wp_start()` got no height, and the failsafe fired in the same second, without the 5-second timeout. The vehicle switched to RTL and landed. For missions above the sensor's range, use `WP_RFND_USE = 0`.
 

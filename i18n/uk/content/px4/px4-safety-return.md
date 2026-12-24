@@ -23,7 +23,7 @@ related:
 next:
   - px4-control
 source: i18n/en/content/px4/px4-safety-return.md
-source_hash: 1f15f9018c20
+source_hash: 670719764e7a
 ---
 
 ## summary
@@ -283,6 +283,8 @@ GF_MAX_VER_DIST  30       RTL_TYPE         0        RTL_RETURN_ALT   40
 RTL_MIN_DIST     60       RTL_CONE_ANG     45       NAV_ACC_RAD      2
 RTL_LAND_DELAY   0        CBRK_FLIGHTTERM  121212   COM_DISARM_LAND  2
 ```
+
+**Що це за блок.** Це набір параметрів для цієї вправи, зібраний вручну: для економії місця в рядку стоять три пари з імені та значення; у QGroundControl кожен параметр займає свій рядок на екрані Parameters. Він для читання, вводити його нікуди не треба. У ньому є налаштування втрати RC і втрати каналу даних (`COM_RC_LOSS_T`, `NAV_RCL_ACT`, `COM_RCL_EXCEPT`, `NAV_DLL_ACT`), затримка в Hold перед RTL, Land або Descend будь-якого failsafe (`COM_FAIL_ACT_T`), дія і пороги за батареєю (`COM_LOW_BAT_ACT` і три `BAT_…_THR`), геозона (`GF_*`), геометрія Return (`RTL_*` і `NAV_ACC_RAD`) і три окремі параметри: `MAN_OVERRIDE_SPD`, `CBRK_FLIGHTTERM` і `COM_DISARM_LAND`. Для кожної події хронології нижче знайди пару, яка вирішує, що робить апарат.
 
 Хронологія (t — секунди від початку запису). Режим Position, висота 25 м над домом, залишок заряду при t = 0 — 0.20.
 

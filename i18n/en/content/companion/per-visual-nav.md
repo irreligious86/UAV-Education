@@ -176,7 +176,7 @@ while queue and queue[0][0] <= t_boot:          # deliver lagged samples (FC tim
     m.mav.vision_position_estimate_send(t_us, n, e, d, r, p, y, [float("nan")] + [0.0] * 20, 0)
 ```
 
-**How to run it.** Run everything from `examples/sitl-nav-labs`, with ArduCopter SITL built from the `Copter-4.7.2` tag as in `ap-sitl` and pymavlink installed (`python3 -m pip install pymavlink`). If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment in that folder first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again. First `export ARDUPILOT=~/ardupilot` (your checkout), or `run_lab.sh` stops at once; if `HOME_LOC` or `LAB_TIMEOUT` are still set from `nav-indoor`, `unset` them. One run per failure, as in the folder's README:
+**How to run it.** Run everything from `examples/sitl-nav-labs`, with ArduCopter SITL built from the `Copter-4.7.2` tag as in `ap-sitl` and pymavlink installed (`python3 -m pip install pymavlink`). If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment in that folder first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again. First `export ARDUPILOT=~/ardupilot` (your checkout), or `run_lab.sh` stops at once; if `HOME_LOC` or `LAB_TIMEOUT` are still set from `nav-indoor`, `unset` them. Run `vio_fault_feed.py` only against SITL: never give it the address of a real flight controller, because it arms and takes off. One run per failure, as in the folder's README:
 
 ```bash
 ./run_lab.sh freeze extnav.parm "" vio_fault_feed.py --fault freeze --fault-at 10 --fault-len 20                  # step 3

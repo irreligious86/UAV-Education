@@ -16,7 +16,7 @@ related:
 next:
   - ap-heavy
 source: i18n/en/content/ardupilot/ap-lua.md
-source_hash: 29c1fe5244af
+source_hash: 327d1640343b
 ---
 
 ## summary
@@ -307,7 +307,7 @@ print(f"25 s after the cut: lowest alt {low:.1f} m, PWM {wait.pwm}")
 sitl.terminate()
 ```
 
-**Що потрібно обв'язці.** Дерево сирців ArduPilot із Copter, зібраним для SITL (`./waf configure --board sitl && ./waf copter` у дереві, як у `ap-sitl`), щоб існував `build/sitl/bin/arducopter`, і pymavlink (`python3 -m pip install pymavlink`, у віртуальному середовищі, якщо pip відповідає `externally-managed-environment`, як у `tools-overview`). Збережи цей блок як `lua_lab.py`, а скрипт вище — як `fault_inject.lua` у тій самій теці, потім виконай команду, наведену перед блоком, підставивши шлях до свого дерева замість `~/ardupilot`: вона створює теку `run` зі `scripts/` усередині й запускає обв'язку там. Обв'язка сама запускає SITL, без MAVProxy, говорить із ним через TCP-порт 5760 і пише в `run` файли `lua.parm`, `scripts/bad.lua`, `eeprom.bin` і `sitl.out`. Вона друкує повідомлення прошивки в міру надходження, потім свої рядки з результатом армування, PWM у момент відмови й мінімальною висотою.
+**Що потрібно обв'язці.** Дерево сирців ArduPilot із Copter, зібраним для SITL (`./waf configure --board sitl && ./waf copter` у дереві, як у `ap-sitl`), щоб існував `build/sitl/bin/arducopter`, і pymavlink (`python3 -m pip install pymavlink`, у віртуальному середовищі, якщо pip відповідає `externally-managed-environment`, як у `tools-overview`). Збережи цей блок як `lua_lab.py`, а скрипт вище — як `fault_inject.lua` у тій самій теці, потім виконай команду, наведену перед блоком, підставивши шлях до свого дерева замість `~/ardupilot`: вона створює теку `run` зі `scripts/` усередині й запускає обв'язку там. Обв'язка сама запускає SITL, без MAVProxy, говорить із ним через TCP-порт 5760 і пише в `run` файли `lua.parm`, `scripts/bad.lua`, `eeprom.bin` і `sitl.out`. Вона друкує повідомлення прошивки в міру надходження, потім свої рядки з результатом армування, PWM у момент відмови й мінімальною висотою. Запускай `lua_lab.py` лише із SITL: ніколи не давай йому адресу реального польотного контролера, бо він армить і злітає.
 
 Вивід прогону (2026-11-26; час у квадратних дужках — за годинником прошивки, після перезапуску відлік починається заново, тому перші рядки другого запуску ще несуть час першого):
 

@@ -212,6 +212,8 @@ nb = payload[15]; count, flags = struct.unpack_from("<BI", payload, 16 + nb)   #
 decode(flags, count)                              # flag count from the FC picks the right table
 ```
 
+**How to run it and how to read it.** Save the block as `armflags.py` in any folder and run `python3 armflags.py` in a terminal there (on Windows `py armflags.py`); it needs only Python, no extra packages and no flight controller. The script builds three flag tables (26 flags for 4.5, 29 for 2025.12, 30 for 2026.6), turns each mask into flag names, takes the lowest set bit for the beeper code and drops the arm switch flag from the OSD line when other flags are set. Each mask gives two lines: the first shows the hex mask, the number of flags in the table used and the flag names; the second shows the beeper pattern and what the OSD writes. In `0x01002304 [26]` the code is 3 because `RXLOSS` is bit 2, the lowest one set. For your own mask add a line at the end, for example `decode(0x02000080)` with your hex, or `decode(mask_of("THROTTLE ARMSWITCH"))` if you have a list of names from 4.5; on 2025.12 pass 29 as the second argument, as in `decode(0x10000080, 29)`. The block below is the output you should get, and the list under it says what to notice.
+
 ```text
 0x01002304 [26] RXLOSS ANGLE BOOTGRACE CLI MOTOR_PROTO
    beeper: 5 fast + 0 long + 3 short = 3 (RXLOSS); OSD: RXLOSS ANGLE BOOTGRACE CLI MOTOR_PROTO
@@ -235,7 +237,11 @@ What you see in the output:
 - The 2025.12 mask `0x10000080` gives an unknown bit 28 with the 4.5 table, and the 4.5 mask `0x02000080` reads as `THROTTLE FLIP_SWITCH` with the 2025.12 table: plausible and wrong. Hex cannot be decoded without the firmware version: take the version from `version` or from the number of flags in `MSP_STATUS_EX`.
 
 ### Step 2. The runaway takeoff logic on synthetic data
-The `Runaway` class is a line-by-line port of two pieces of `fc/core.c` with the same constants: the accumulation of “normal flight” in `processRx()` and the trigger check in `subTaskPidController()`. The aircraft model is deliberately simple: a single roll axis, P = 45 and I = 80 from the defaults (the same in 4.5 and 2025.12; D and FF are dropped), 12 °/s² of angular acceleration per unit of pidSum, a 20 ms motor lag, the limits `pidsum_limit` 500 and an I ceiling of 400. The script is written for 4.5-maintenance, where the ceiling is `iterm_limit` = 400; in 2025.12 there is no `iterm_limit` variable, but the ceiling is the same: `iterm_windup` 80 % × `pidsum_limit` 500 = 400. The runaway logic in `fc/core.c` has not changed in 2025.12 (only `flipOverAfterCrashActive` → `crashFlipModeActive` and `airmodeIsEnabled()` → `isAirmodeEnabled()` were renamed), so the output is valid for both versions. The scenarios: A, a normal takeoff; B, inverted feedback (the left and right motors are swapped); C and D, the bench without props; E, a hover without stick movement.
+The `Runaway` class is a line-by-line port of two pieces of `fc/core.c` with the same constants: the accumulation of “normal flight” in `processRx()` and the trigger check in `subTaskPidController()`. The aircraft model is deliberately simple: a single roll axis, P = 45 and I = 80 from the defaults (the same in 4.5 and 2025.12; D and FF are dropped), 12 °/s² of angular acceleration per unit of pidSum, a 20 ms motor lag, the limits `pidsum_limit` 500 and an I ceiling of 400. The script is written for 4.5-maintenance, where the ceiling is `iterm_limit` = 400; in 2025.12 there is no `iterm_limit` variable, but the ceiling is the same: `iterm_windup` 80 % × `pidsum_limit` 500 = 400. The runaway logic in `fc/core.c` has not changed in 2025.12 (only `flipOverAfterCrashActive` → `crashFlipModeActive` and `airmodeIsEnabled()` → `isAirmodeEnabled()` were renamed), so the output is valid for both versions. The scenarios:
+- A, a normal takeoff
+- B, inverted feedback (the left and right motors are swapped)
+- C and D, the bench without props
+- E, a hover without stick movement
 
 ```python
 # Betaflight 4.5 runaway takeoff prevention, reproduced from fc/core.c (processRx + subTaskPidController)
@@ -327,6 +333,8 @@ for lim in (20, 10):
     print(f"  prevention switched off: {r.off}")
 ```
 
+**How to run it and how to read it.** Save the block as `runaway.py` and run `python3 runaway.py` (on Windows `py runaway.py`); only Python is needed. Nothing here touches a real aircraft: the script steps a simple one-axis model every 125 µs, feeds its pidSum and gyro rate into the `Runaway` class and prints one block per scenario, A to E. In a block the line `RUNAWAY: disarm at t = … ms` appears only when the protection tripped; the line after it gives the moment the trip condition first held and the 75 ms of confirmation; `prevention switched off for this battery: True at t = … ms` means the firmware decided the flight is normal and stopped checking. Scenario B also prints a row every 40 ms, where you can watch pidSum and the gyro rate grow together. To try a case of your own, copy one `fly(...)` and `report(...)` pair to the end and change the throttle, the stick or the `hand` function. The block below is the expected output, and the analysis after it goes through A to E.
+
 ```text
 --- A. correct motor order, normal take-off, roll stick 25 % from 0.6 s
   prevention switched off for this battery: True at t = 1171 ms
@@ -376,6 +384,8 @@ for name, srate in (("4.5 default (yaw_srate 67)", 67), ("cinematic (40)", 40), 
     th = auto_threshold(m)
     print(f"{name:28s} max yaw {m:4d} deg/s -> trip {th:4d} deg/s, release below {th - 100} deg/s for 20 ms")
 ```
+
+**How to run it and how to read it.** Save the block as `yawspin.py` and run `python3 yawspin.py` (on Windows `py yawspin.py`); only Python is needed. For four rate profiles the script takes the maximum yaw rate (`yaw_srate` times 10 with Actual rates), adds a quarter of it but no less than 200 °/s, and keeps the result between 500 and 1950 °/s. Each output line shows the profile, its maximum yaw rate, the gyro rate at which yaw spin recovery trips and the rate below which it lets go. For your own profile add a pair like `("mine", 80)` to the list in the `for` line, where 80 is your `yaw_srate`. The block below is the expected output.
 
 ```text
 4.5 default (yaw_srate 67)   max yaw  670 deg/s -> trip  870 deg/s, release below 770 deg/s for 20 ms

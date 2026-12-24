@@ -46,7 +46,7 @@
 <body class="gc-root page-lesson has-lessonbar" data-base="../" data-root="../../" data-section="link">
   <header class="site-header">
     <div class="gc-container site-header__inner">
-      <a class="site-brand" href="../index.html"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Education</span></a>
+      <a class="site-brand" href="../pages/about.html" title="About the course"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Education</span></a>
       <nav class="gc-nav" aria-label="Site sections">
         <a href="../index.html" data-nav="course" aria-current="page">Course</a>
         <a href="../ref/index.html" data-nav="ref">Reference</a>
@@ -54,13 +54,15 @@
         <a href="../pages/fails.html" data-nav="fails">Failures</a>
         <a href="../pages/search.html" data-nav="search">Search</a>
       </nav>
-      <button type="button" class="quick-open" data-quick-open hidden aria-label="Quick jump" title="Quick jump"><span aria-hidden="true">⌕</span><kbd aria-hidden="true">/</kbd></button>
+      <button type="button" class="quick-open" data-quick-open hidden aria-label="Go to a lesson by title" title="Go to a lesson by title (key /)"><span aria-hidden="true">⌕</span><span class="quick-open__label">Go to lesson</span><kbd aria-hidden="true">/</kbd></button>
       <label class="site-lang"><span class="visually-hidden">Language</span><select data-lang-select aria-label="Language"><option value="en" lang="en" selected>EN · English</option><option value="uk" lang="uk">UK · Українська</option><option value="ru" lang="ru">RU · Русский</option></select></label>
       <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="Settings" title="Settings"><span aria-hidden="true">⚙</span></summary>
         <div class="site-settings__panel">
           <label class="site-settings__row site-settings__lang"><span class="gc-label gc-muted">Language</span><select data-lang-select><option value="en" lang="en" selected>EN · English</option><option value="uk" lang="uk">UK · Українська</option><option value="ru" lang="ru">RU · Русский</option></select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">Appearance</span><select data-setting="theme"><option value="dark">Nominal — green, default</option><option value="blue-horizon">High altitude — blue and cyan</option><option value="pcb">Circuit board — solder mask and copper</option><option value="amber-crt">Amber terminal</option><option value="neural">Neural core — violet</option><option value="cryo">Cryo mode — cold steel</option><option value="night-ops">Night sortie — red cockpit light</option><option value="daylight">Daylight — light blueprint</option><option value="contrast">High contrast</option><option value="soft-light">Soft — light</option><option value="soft-dark">Soft — dark</option></select></label>
-          <label class="site-settings__row"><span class="gc-label gc-muted">My firmware path</span><select data-setting="firmwarePath"><option value="">not chosen</option><option value="betaflight">Betaflight</option><option value="inav">INAV</option><option value="ardupilot">ArduPilot</option><option value="px4">PX4</option></select></label>
+          <fieldset class="site-settings__fw"><legend class="gc-label gc-muted">My firmwares</legend><label class="acc-check"><input type="checkbox" data-fw-toggle="betaflight" checked> Betaflight</label><label class="acc-check"><input type="checkbox" data-fw-toggle="inav" checked> INAV</label><label class="acc-check"><input type="checkbox" data-fw-toggle="ardupilot" checked> ArduPilot</label><label class="acc-check"><input type="checkbox" data-fw-toggle="px4" checked> PX4</label>
+            <p class="gc-muted site-settings__note">Lessons of unticked firmwares are removed from the pages. Shared lessons always stay.</p>
+            <p class="site-settings__apply"><button type="button" class="gc-tag" data-state="ok" data-fw-apply disabled>Apply</button> <span class="gc-muted" data-fw-apply-note aria-live="polite"></span></p></fieldset>
           <label class="acc-check"><input type="checkbox" data-lesson-tips checked> Show hint cards on links to lessons</label>
           <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> Open the course straight at the lesson where I stopped</label>
           <label class="acc-check user-only"><input type="checkbox" data-setting="notesPanel"> Open the notes panel on lesson pages</label>
@@ -173,6 +175,7 @@ CH6 SB middle                            0.0      0  1500   992   1500.8
 CH8 SC up, weight 80                   -80.0   -819  1091   337   1091.5
 CH8 SC down, weight 80                  80.0    819  1909  1647   1910.0
 expo 40: 25 % -&gt; 15.6 | 50 % -&gt; 35.1 | 75 % -&gt; 61.9 | 100 % -&gt; 100.0</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>What this block is.</strong> A reference table, not something to type or run: the script that printed it is not part of the course, and you do not need it. Do the calculation by hand with the three formulas, then find your row and compare. The columns, left to right: <code>%</code> is the channel value after expo, weight and offset; <code>int.</code> is the same value in EdgeTX internal units, where ±100 % is ±1024; <code>us</code> is the pulse width in microseconds; <code>CRSF</code> is the number that goes to the receiver over CRSF; <code>BF, us</code> is what Betaflight computes back from it, and the Receiver tab shows its integer part. The last line gives the expo 40 curve at four stick positions. A difference of 1 unit from your result is normal: for 50 % stick with expo 40 the formula gives 35.0 %, and the radio&#x27;s integer arithmetic gives 35.1 %.</p>
 <p>Answer three questions in writing.</p>
 <ul><li>(a) By how many degrees per second does the roll command change at 50 % stick if Betaflight has linear rates with a 670 deg/s maximum and someone set expo 40 in the radio? Answer: 335 → 235 deg/s, and the configurator does not show it.</li><li>(b) What is dangerous about the &quot;weight 50 + offset 50&quot; line on CH5? Answer: &quot;off&quot; = 992, and ELRS treats anything strictly above 992 as armed, a margin of zero units.</li><li>(c) Do 1091 and 1909 µs (weight 80 on CH8) fall into the mode ranges 900–1300 and 1700–2100? Yes, with a margin of 209 µs to the inner bounds 1300 and 1700 and 191 µs to the outer bounds 900 and 2100: weight 80 is acceptable for a switch, but it gains nothing.</li></ul>
 <h4 id="shag-3-tri-logicheskikh-pereklyuchatelya" class="md-subheading">Step 3. Three logical switches</h4>
@@ -212,7 +215,7 @@ expo 40: 25 % -&gt; 15.6 | 50 % -&gt; 35.1 | 75 % -&gt; 61.9 | 100 % -&gt; 100.0
     </article>
   </main>
   <footer class="gc-container site-footer gc-muted">
-    <p>Open course · <a href="https://github.com/irreligious86/UAV-Education">source on GitHub</a> · <a href="https://github.com/irreligious86/UAV-Education/blob/main/ROADMAP.md">roadmap</a> · <a href="../../curriculum/curriculum.html">for developers</a> · <a href="../../curriculum/growth.html">course growth</a> · CC BY-NC-SA 4.0</p>
+    <p>Open course · <a href="https://github.com/irreligious86/UAV-Education">project on GitHub</a><span data-staff-only hidden> · <a href="https://github.com/irreligious86/UAV-Education/blob/main/ROADMAP.md">roadmap</a> · <a href="../../curriculum/curriculum.html">for developers</a> · <a href="../../curriculum/growth.html">course growth</a></span> · © 2026 <a href="https://github.com/irreligious86">irreligious86</a> · CC BY-NC-SA 4.0</p>
   </footer>
 </body>
 </html>

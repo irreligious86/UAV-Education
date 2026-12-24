@@ -230,7 +230,7 @@
 .choose > * + * { margin-top: var(--gc-space-3); }
 .path-card > * + * { margin-top: var(--gc-space-1); }
 .path-card .gc-progress { margin-top: var(--gc-space-3); }
-.choose__tracks { border-left: 3px solid var(--gc-signal-cyan); }
+.choose__tracks { border-left-color: color-mix(in srgb, var(--gc-signal-cyan) 40%, var(--gc-line)); }
 .choose__tracks > * + * { margin-top: var(--gc-space-1); }
 .path-pos ul { margin: var(--gc-space-1) 0 0; padding-left: var(--gc-space-5); font-size: 14px; }
 
@@ -267,7 +267,7 @@
 @media (prefers-reduced-motion: reduce) { .code-block__head::before { transition: none; } }
 @media print { .code-block__copy { display: none; } }
 .lab__hint { font-size: 13px; }
-.capstone-card { margin-top: var(--gc-space-4); border-left: 3px solid var(--gc-accent-hud); }
+.capstone-card { margin-top: var(--gc-space-4); border-left-color: color-mix(in srgb, var(--gc-accent-hud) 40%, var(--gc-line)); }
 .capstone-card > * + * { margin-top: var(--gc-space-1); }
 
 /* ---------- quiz (<uav-quiz>, light DOM) ---------- */
@@ -290,13 +290,92 @@
 .uav-quiz__nav { padding-top: var(--gc-space-2); }
 
 /* ---------- generated glossary + fails ---------- */
-.glossary-entry h3 { margin: 0 0 var(--gc-space-2); font-size: 16px; }
-.glossary-entry p { margin: 0 0 var(--gc-space-2); font-size: 14px; line-height: 21px; color: var(--gc-ink-muted); }
+/* every card the same size (Alex 23 Dec): the title takes two lines, the definition eight, the module link two and
+   sits at the bottom; what does not fit ends in "…", and the whole text is in the lesson the link leads to */
+.ref-grid.glossary { grid-auto-rows: 1fr; }
+.glossary-entry { display: flex; flex-direction: column; }
+.glossary-entry h3, .glossary-entry p, .glossary-entry .gc-tag > span { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.glossary-entry h3 { margin: 0 0 var(--gc-space-2); font-size: 16px; line-height: 22px; min-height: 44px; -webkit-line-clamp: 2; line-clamp: 2; }
+.glossary-entry p { margin: 0 0 var(--gc-space-3); font-size: 14px; line-height: 21px; color: var(--gc-ink-muted); -webkit-line-clamp: 8; line-clamp: 8; }
+/* the clamp sits on an inner span: on the tag itself the cut third line would peek out through its padding */
+.glossary-entry .gc-tag { margin-top: auto; flex: none; align-self: flex-start; }
+.glossary-entry .gc-tag > span { -webkit-line-clamp: 2; line-clamp: 2; }
 .glossary-filter { display: grid; gap: var(--gc-space-1); max-width: 32rem; }
 .glossary-filter[hidden], .glossary-entry[hidden] { display: none; }
 .glossary-entry .gc-tag { text-decoration: none; white-space: normal; max-width: 100%; height: auto; line-height: 1.3; padding-top: 4px; padding-bottom: 4px; }
 .glossary-entry { overflow: hidden; }
-.fails h2 { font-size: 22px; margin: var(--gc-space-8) 0 var(--gc-space-3); }
+/* a short page has no scrollbar and a long one has: the page kept its width but slid sideways between tabs (Alex 23 Dec) */
+html { scrollbar-gutter: stable; }
+/* ---------- the course at a glance (scripts/build_site.py course_map): base → by firmware or by skill → practice */
+.cmap { margin: var(--gc-space-4) 0; display: grid; gap: 0; }
+.cmap__row { position: relative; display: grid; gap: var(--gc-space-3); padding: 0 0 var(--gc-space-6) var(--gc-space-8); }
+.cmap__row::before { content: ""; position: absolute; left: 13px; top: 30px; bottom: 2px; width: 2px; background: var(--gc-line); }
+.cmap__row:last-child { padding-bottom: 0; }
+.cmap__row:last-child::before { display: none; }
+.cmap__label { margin: 0; padding-left: var(--gc-space-2); min-height: 28px; display: flex; align-items: center; font: 500 12px/1.3 var(--gc-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gc-ink-muted); }
+.cmap__label b { position: absolute; left: 0; width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--gc-accent-hud); border-radius: 50%; color: var(--gc-accent-hud); background: var(--gc-surface-100); font-size: 13px; letter-spacing: 0; }
+a.cmap__node { display: grid; gap: 2px; align-content: start; min-width: 0; padding: var(--gc-space-3); background: var(--gc-surface-100); color: var(--gc-ink); text-decoration: none; font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+a.cmap__node > span { color: var(--gc-ink-muted); }
+
+.cmap__meta { font: 12px/18px var(--gc-font-mono); }
+.cmap__fork { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--gc-space-4); align-items: stretch; }
+.cmap__way { display: grid; gap: var(--gc-space-3); align-content: start; min-width: 0; padding: var(--gc-space-4); border: 1px dashed var(--gc-line); }
+.cmap__way h3 { margin: 0; font-size: 17px; }
+.cmap__way > p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--gc-ink-muted); }
+.cmap__or { margin: 0; align-self: center; font: 500 12px/1 var(--gc-font-mono); text-transform: uppercase; color: var(--gc-ink-muted); }
+.cmap__fws { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--gc-space-2); }
+.cmap__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--gc-space-2); }
+a.cmap__node--step { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--gc-space-2); height: 100%; box-sizing: border-box; }
+a.cmap__node--step b { grid-row: 1 / span 2; align-self: center; font: 500 16px/1 var(--gc-font-mono); color: var(--gc-accent-hud); }
+.cmap__note { margin: 0; font-size: 13px; color: var(--gc-ink-muted); }
+.cmap__ends { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--gc-space-2); }
+@media (max-width: 760px) {
+  .cmap__fork { grid-template-columns: minmax(0, 1fr); }
+  .cmap__or { justify-self: center; }
+  .cmap__row { padding-left: var(--gc-space-6); }
+  .cmap__row::before { left: 11px; } .cmap__label b { width: 24px; height: 24px; }
+}
+
+:root[data-theme|="soft"] .cmap__way { border-radius: var(--gc-radius-lg); }
+:root[data-theme|="soft"] .cmap__label { font-family: var(--gc-font-sans); text-transform: none; letter-spacing: normal; font-size: 14px; }
+.about ul { padding-left: 1.2em; } .about li + li { margin-top: var(--gc-space-2); }
+.search-help { display: grid; gap: var(--gc-space-6); margin-top: var(--gc-space-6); }
+.search-help[hidden] { display: none; }
+.search-help h2 { margin: 0 0 var(--gc-space-3); }
+.search-help__chips { display: flex; flex-wrap: wrap; gap: var(--gc-space-2); }
+.search-help__chips .gc-tag { text-decoration: none; cursor: pointer; }
+.search-help__tip { margin: var(--gc-space-3) 0 0; font-size: 14px; }
+.search-help__grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.search-help__card { display: grid; gap: var(--gc-space-1); text-decoration: none; }
+.fails h2 { font-size: 22px; margin: var(--gc-space-8) 0 var(--gc-space-3); scroll-margin-top: 140px; }
+.fails__group { scroll-margin-top: 140px; }
+.fails__group[hidden], .fails__module[hidden], .fail[hidden] { display: none; }
+.fails__tools { display: grid; gap: var(--gc-space-3); margin-top: var(--gc-space-4); }
+/* the jump bar: two even grids of tiles (tracks, then electives), name on the left and the count on the right (Alex 23 Dec) */
+.fails__toc { display: grid; gap: var(--gc-space-2); margin: 0; }
+.fails__toc > .gc-label { margin: var(--gc-space-2) 0 0; }
+.fails__jumps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: var(--gc-space-2); }
+a.fails__jump { display: flex; align-items: center; justify-content: space-between; gap: var(--gc-space-3); min-height: 40px; box-sizing: border-box;
+  padding: var(--gc-space-2) var(--gc-space-3); border: 1px solid var(--gc-line); background: var(--gc-surface-100); color: var(--gc-ink);
+  text-decoration: none; font-size: 14px; line-height: 1.3; }
+a.fails__jump:hover, a.fails__jump:focus-visible { border-color: var(--gc-accent-hud); color: var(--gc-accent-hud); }
+:root[data-theme|="soft"] a.fails__jump { border-radius: 10px; border-color: transparent; box-shadow: var(--soft-shadow); }
+.fails__hint { margin: 0; font-size: 13px; display: flex; gap: var(--gc-space-2); align-items: center; flex-wrap: wrap; }
+.fails__count { display: inline-block; min-width: 1.6em; padding: 0 6px; border-radius: 8px; font: 500 12px/1.6 var(--gc-font-mono);
+  text-align: center; color: var(--gc-ink-muted); background: color-mix(in srgb, var(--gc-ink) 8%, transparent); vertical-align: middle; }
+.fails__module { border: 1px solid var(--gc-line); border-radius: var(--gc-radius-md, 6px); margin: 0 0 var(--gc-space-2); background: var(--gc-surface-100); }
+.fails__module > summary { display: flex; align-items: center; gap: var(--gc-space-3); padding: var(--gc-space-3) var(--gc-space-4); cursor: pointer; list-style: none; font-weight: 600; }
+.fails__module > summary::-webkit-details-marker { display: none; }
+.fails__module > summary::before { content: "▸"; color: var(--gc-ink-muted); transition: transform .15s ease; }
+.fails__module[open] > summary::before { transform: rotate(90deg); }
+.fails__module > summary:hover { color: var(--gc-accent-hud); }
+.fails__module-title { flex: 1; min-width: 0; }
+.fails__module > .fails__list { padding: 0 var(--gc-space-4) var(--gc-space-3); }
+.fails__lesson { margin: 0; padding: 0 var(--gc-space-4) var(--gc-space-4); font-size: 14px; }
+.fail__row { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--gc-space-3); }
+.fail__label { color: var(--gc-ink-muted); }
+.fail__row--fix > span:last-child { color: var(--gc-ink); }
+@media (max-width: 560px) { .fail__row { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 .fails__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gc-space-3); }
 .fail, .formula { min-width: 0; overflow-wrap: anywhere; }
 .fail > * + * { margin-top: var(--gc-space-2); }
@@ -378,23 +457,22 @@
 body.ready-only .track-module--planned, body.ready-only .gc-card[data-state="pending"] { display: none; }
 
 
-/* "my firmware path" filter (assets/fw-filter.js): other firmwares' lessons fold into one grey bar per list */
-[data-fw-folded][hidden] { display: none !important; }
-.fw-others { display: block; width: 100%; margin: var(--gc-space-2) 0; padding: var(--gc-space-2) var(--gc-space-3); text-align: left;
-  font: inherit; font-size: 14px; color: var(--gc-ink-muted); background: var(--gc-surface-100); border: 1px dashed var(--gc-line);
-  border-radius: var(--gc-radius-md); cursor: pointer; }
-.fw-others::before { content: "▸ "; }
-.fw-others[aria-expanded="true"]::before { content: "▾ "; }
-.fw-track-folded .track__stats, .fw-track-folded .gc-progress { display: none; }
-.fw-others[aria-expanded="true"] + .fw-block { border-left: 2px dashed var(--gc-line); padding-left: var(--gc-space-3); }
+/* "my firmwares" filter (assets/fw-filter.js): lessons of switched-off firmwares are taken out of the page; what is left here
+   is the status line, the one-line notes and the settings checkboxes */
+.site-settings__fw { margin: 0; padding: 0; border: 0; display: grid; gap: 2px; min-width: 0; }
+.site-settings__fw legend { padding: 0; margin-bottom: var(--gc-space-1); }
+.site-settings__fw .site-settings__note { margin: var(--gc-space-1) 0 0; }
+/* only the box and its word toggle a firmware: a full-width label flipped it on a click far to the right (Alex 23 Dec) */
+.site-settings__fw .acc-check { width: fit-content; justify-self: start; }
+.site-settings__apply { margin: var(--gc-space-2) 0 0; display: flex; align-items: center; gap: var(--gc-space-2); flex-wrap: wrap; font-size: 13px; }
+.site-settings__apply button { cursor: pointer; }
+.site-settings__apply button:disabled { opacity: .45; cursor: default; }
+.fw-chip { border-style: dashed; }
 .fw-status, .fw-note { font-size: 14px; color: var(--gc-ink-muted); overflow-wrap: anywhere; }
 .fw-note { padding: var(--gc-space-2) var(--gc-space-3); background: var(--gc-surface-100); border: 1px dashed var(--gc-line); border-radius: var(--gc-radius-md); }
 .fw-link { padding: 0; border: 0; background: none; font: inherit; color: var(--gc-signal-cyan); text-decoration: underline; cursor: pointer; }
 .fw-tag { margin-left: var(--gc-space-1); }
 .quick__list .quick__intro { padding: var(--gc-space-3) var(--gc-space-4); font-size: 13px; line-height: 1.45; color: var(--gc-ink-muted); border-bottom: 1px solid var(--gc-line); }
-.quick-open--wide kbd { margin-left: auto; }
-@media (max-width: 560px) { .quick-open--wide kbd { display: none; } }   /* no "/" key to press on a phone */
-.quick__list .quick__fw { padding: var(--gc-space-1) var(--gc-space-4); border-top: 1px dashed var(--gc-line); font-size: 12px; color: var(--gc-ink-muted); }
 
 /* capstone rubric */
 .rubric { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
@@ -425,6 +503,20 @@ body.ready-only .track-module--planned, body.ready-only .gc-card[data-state="pen
 .diagram__svg svg { display: block; width: 100%; height: auto; min-width: 600px; }
 .diagram__hint { display: none; margin-bottom: var(--gc-space-2); font-size: 12px; color: var(--gc-ink-muted); }
 .diagram figcaption { margin-top: var(--gc-space-3); font-size: 13px; line-height: 18px; }
+/* a closer look at a diagram (assets/app.js): the ⤢ button on the figure, the three-times copy over the page */
+.diagram { position: relative; }
+.diagram__zoom { position: absolute; top: 6px; right: 6px; padding: 2px 8px; border: 1px solid var(--gc-line); background: var(--gc-surface-200); color: var(--gc-ink-muted);
+  font: 500 12px/18px var(--gc-font-mono); cursor: zoom-in; opacity: .55; transition: opacity .15s ease; }
+.diagram:hover .diagram__zoom, .diagram__zoom:focus-visible { opacity: 1; color: var(--gc-ink); border-color: var(--gc-accent-hud); }
+.diagram .diagram__svg { cursor: zoom-in; }
+.diagram-zoom { position: fixed; inset: 0; z-index: 60; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--gc-surface-000, var(--gc-surface-100)); }
+.diagram-zoom__bar { margin: 0; padding: var(--gc-space-2) var(--gc-space-4); display: flex; flex-wrap: wrap; gap: var(--gc-space-3); align-items: center; font-size: 13px; color: var(--gc-ink-muted); border-bottom: 1px solid var(--gc-line); }
+.diagram-zoom__bar button { cursor: pointer; }
+.diagram-zoom__pane { overflow: auto; padding: var(--gc-space-4); display: grid; cursor: grab; user-select: none; -webkit-user-select: none; overscroll-behavior: contain; touch-action: pan-x pan-y; }
+.diagram-zoom__pane.is-dragging { cursor: grabbing; }
+.diagram-zoom__pane svg { display: block; max-width: none; height: auto; margin: auto; }
+html.diagram-zoomed { overflow: hidden; }
+@media print { .diagram__zoom { display: none; } }
 @media (max-width: 719px) { .diagram__hint { display: block; } }
 @media (min-width: 720px) { .diagram__svg svg { min-width: 0; } }
 
@@ -566,11 +658,15 @@ body[data-section] .gc-breadcrumb a:hover { color: var(--sec); }
 body[data-section] .module-body h2::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: var(--gc-space-2); background: var(--sec); border-radius: var(--gc-radius-sm); }
 body[data-section] .module-body h3 { color: var(--sec); }
 body[data-section] .module-body blockquote { border-left-color: var(--sec); }
+/* lists in lesson prose: markers take the section hue, step numbers are mono, a list sits close to the sentence that leads into it */
+body[data-section] .module-body :is(ul, ol) > li::marker { color: var(--sec); }
+.module-body ol > li::marker { font-family: var(--gc-font-mono); font-weight: 600; }
+.module-body p + :is(ul, ol) { margin-top: var(--gc-space-2); }
 
 /* lists and cards: a section-coloured mark so mixed tracks read at a glance */
 .track-module[data-section] .track-module__num { color: var(--sec); }
 .track-module[data-section].is-done .track-module__num { color: var(--gc-accent-hud); }
-.gc-card[data-section] { border-left: 3px solid var(--sec); }
+.gc-card[data-section] { border-left-color: color-mix(in srgb, var(--sec) 40%, var(--gc-line)); }
 .gc-card[data-section]:hover, .gc-card[data-section]:focus-visible { border-color: var(--sec); }
 
 /* ---------- account page: preview, settings, materials ---------- */
@@ -584,7 +680,9 @@ body[data-section] .module-body blockquote { border-left-color: var(--sec); }
 .acc-saved { min-height: 1.2em; font-size: 13px; }
 
 /* ---------- reading history: continue card and recent lessons ---------- */
-.resume-card { display: grid; gap: 2px; text-decoration: none; border-left: 3px solid var(--gc-accent-hud); }
+/* a card has corner marks that grow on hover; a coloured edge beside them competed with the marks (Alex 23 Dec),
+   so the edges of cards keep only a faint tint of their colour */
+.resume-card { display: grid; gap: 2px; text-decoration: none; }
 .resume-card strong { font-size: 17px; }
 /* the card opens the page: no extra top margin, and the hero follows it closely (Alex 23 Dec: too much empty space) */
 .site-main > .resume-card { margin-top: 0; }
@@ -598,7 +696,7 @@ body[data-section] .site-header { background: linear-gradient(90deg, color-mix(i
 body[data-section] .gc-panel { border-top: 2px solid color-mix(in srgb, var(--sec) 55%, var(--gc-line)); }
 body[data-section] .module-body a { color: var(--sec); }
 .track-module[data-section] { box-shadow: inset 3px 0 0 var(--sec); padding-left: var(--gc-space-3); }
-.gc-card[data-section] { background: linear-gradient(135deg, color-mix(in srgb, var(--sec) 14%, var(--gc-surface-100)), var(--gc-surface-100) 70%); border-top: 3px solid var(--sec); }
+.gc-card[data-section] { background: linear-gradient(135deg, color-mix(in srgb, var(--sec) 14%, var(--gc-surface-100)), var(--gc-surface-100) 70%); }   /* no coloured top edge: the corner marks carry the frame (Alex 23 Dec) */
 .gc-card[data-section] strong { color: var(--sec); }
 
 /* ---------------------------------------------------------------- bookmarks, notes, feedback (assets/notes.js) */
@@ -723,6 +821,10 @@ h2 > .nb-tools [data-nb-mark]:not([aria-pressed="true"]) { display: none; }
 .path-card > .gc-muted:not(.path-card__continue) { flex: 1 0 auto; min-height: calc(2 * 1.5em); line-height: 1.5; }
 .path-card .path-card__continue { min-height: 1.5em; }
 .path-card .gc-card__meta { flex-wrap: wrap; gap: var(--gc-space-2); margin-top: 0; }
+/* cards in a grid share one layout: the tag row sits on the bottom edge whatever the text above it takes (Alex 23 Dec) */
+.gc-grid > a.gc-card:has(> .gc-card__meta:last-child) { display: flex; flex-direction: column; }
+.gc-grid > a.gc-card > .gc-card__meta:last-child { margin-top: auto; padding-top: var(--gc-space-3); }
+.gc-grid > a.capstone-card > strong { min-height: calc(2 * 1.4em); line-height: 1.4; }
 .path-card .gc-progress { margin-top: var(--gc-space-2); }
 .path-card .gc-tag { white-space: normal; height: auto; line-height: 1.35; padding-top: 3px; padding-bottom: 3px; max-width: 100%; }
 /* active page in the header: Ground Control underlines it; make it unmistakable */
@@ -1160,7 +1262,17 @@ a.gc-card:hover::before, a.gc-card:hover::after, a.gc-card:focus-visible::before
 }
 .quick-open:hover, .quick-open:focus-visible { color: var(--gc-ink); border-color: var(--gc-accent-hud); }
 .quick-open kbd, .quick__hint kbd { font: 11px/16px var(--gc-font-mono); padding: 0 4px; border: 1px solid var(--gc-line); }
-.quick-open--wide { width: 100%; min-height: 44px; justify-content: flex-start; padding: 0 var(--gc-space-3); font-size: 14px; }
+/* one entry to the quick jump, in the header on every page (the home page's wide copy opened the same window, Alex 23 Dec);
+   the label says what it does where the header has room */
+.quick-open__label { display: none; font-family: var(--gc-font-sans); font-size: 13px; }
+@media (min-width: 1240px) { :is(.page-wide, .has-lessonbar) .site-header .quick-open__label { display: inline; } }
+:root[data-theme|="soft"] .quick-open { border-radius: 10px; padding: 0 10px; }
+.quick__head { padding: var(--gc-space-3) var(--gc-space-4) 0; }
+.quick__head strong { display: block; font-size: 15px; }
+.quick__head p { margin: 2px 0 0; font-size: 13px; color: var(--gc-ink-muted); }
+.quick__hint { display: flex; flex-wrap: wrap; gap: var(--gc-space-3); align-items: center; }
+.quick__hint a { margin-left: auto; }
+@media (max-width: 560px) { .quick__keys { display: none; } }
 @media (max-width: 560px) { .site-header .quick-open { display: none; } }   /* phones: the wide button on the course map, the search page elsewhere */
 @media (min-width: 561px) and (max-width: 960px) {
   .site-header__inner { grid-template-columns: minmax(0, 1fr) auto auto auto; }
@@ -1197,14 +1309,16 @@ body.page-wide::before {
 .path-card > strong { font-family: var(--gc-font-mono); font-weight: 500; font-size: 20px; letter-spacing: .02em; text-transform: uppercase; }
 
 /* the chart itself: one ruled cell per leg (track or path stage) */
-.route__legs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); border-top: 1px solid var(--gc-line); border-left: 1px solid var(--gc-line); background: var(--gc-surface-100); }
+/* auto-fit: a path with three stages spreads them over the whole width instead of leaving empty slots (Alex 23 Dec) */
+.route__legs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); border-top: 1px solid var(--gc-line); border-left: 1px solid var(--gc-line); background: var(--gc-surface-100); }
 .route__legs > li { min-width: 0; border-right: 1px solid var(--gc-line); border-bottom: 1px solid var(--gc-line); }
 a.route__leg { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px var(--gc-space-3); align-content: start; height: 100%; box-sizing: border-box; padding: var(--gc-space-3); color: var(--gc-ink); text-decoration: none; transition: background-color .2s ease; }
 a.route__leg:hover, a.route__leg:focus-visible { background: color-mix(in srgb, var(--gc-accent-hud) 10%, transparent); }
 .route__n { grid-row: 1 / span 2; align-self: center; font: 500 20px/1 var(--gc-font-mono); color: var(--gc-accent-hud); }
 .route__name { font-weight: 600; overflow-wrap: anywhere; }
 .route__meta { font: 12px/18px var(--gc-font-mono); }
-.route__leg .gc-progress { grid-column: 1 / -1; display: block; height: 4px; margin-top: var(--gc-space-2); }
+.route__leg .gc-progress { grid-column: 1 / -1; display: block; height: 4px; margin-top: var(--gc-space-2); align-self: end; }
+a.route__leg { grid-template-rows: auto auto 1fr; }   /* a two-line stage name pushes nothing: every bar sits on the bottom of its row (Alex 23 Dec) */
 .track, .section-title { scroll-margin-top: 64px; }   /* the sticky header: one row on a desktop, two or three on a phone */
 @media (max-width: 960px) { .track, .section-title { scroll-margin-top: 128px; } }
 .track__kicker { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--gc-space-1) var(--gc-space-3); }
@@ -1348,7 +1462,7 @@ body.page-wide::after {
 @media print { body.page-wide::after { display: none; } }
 
 /* the title block: a status light on the sheet code, a prompt before the title, the start-up lines */
-.page-wide .home-hero { border-top: 2px solid var(--gc-accent-hud); }
+
 .sheet-code { display: flex; align-items: center; gap: var(--gc-space-2); }
 .sheet-code::before { content: ""; flex: none; width: 8px; height: 8px; background: var(--gc-accent-hud); box-shadow: 0 0 8px var(--uav-glow); }
 .home-hero .gc-display::before { content: "> "; content: "> " / ""; color: var(--gc-accent-hud); }
@@ -1450,7 +1564,16 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
 /* a pill only fits one line: a tag that wraps (the "verified with" line) gets soft corners instead of round ends,
    and a header tab gets room on the sides, or the pill closes into a circle around the word (Alex 23 Dec) */
 :root[data-theme|="soft"] .gc-tag { border-radius: 12px; padding-inline: 10px; }
-:root[data-theme|="soft"] .site-header .gc-nav a { padding: 6px 16px; align-self: center; }
+:root[data-theme|="soft"] .site-header .gc-nav a { padding: 6px 14px; align-self: center; }
+/* header tabs: a rounded square, not a pill, with air between them; the console's bottom underline curled into a bright
+   crescent along the rounded edge, so the soft active tab is marked by a quiet fill and a thin even outline (Alex 23 Dec) */
+:root[data-theme|="soft"] .site-header .gc-nav { gap: 6px; }
+@media (min-width: 961px) {   /* a fixed tab height leaves air above and below inside the header; phones keep their 40px targets */
+  :root[data-theme|="soft"] .site-header .gc-nav a { min-height: 0; height: 34px; padding-block: 0; display: inline-flex; align-items: center; margin-block: 7px; }
+}
+:root[data-theme|="soft"] .site-header .gc-nav a { border-radius: 10px; border: 1px solid transparent; }
+:root[data-theme|="soft"] .site-header .gc-nav a[aria-current="page"] { border-color: color-mix(in srgb, var(--gc-accent-hud) 28%, transparent);
+  background: color-mix(in srgb, var(--gc-accent-hud) 9%, transparent); }
 :root[data-theme|="soft"] .gc-progress { border-radius: 999px; overflow: hidden; }
 :root[data-theme|="soft"] button.gc-tag { padding: 6px 14px; background: var(--gc-surface-200); border-color: transparent; color: var(--gc-ink); }
 :root[data-theme|="soft"] :is(select, input[type="text"], input[type="email"], input[type="password"], input[type="search"], textarea) { border-radius: var(--gc-radius-md); }
