@@ -139,7 +139,7 @@ const SHARED = {
 "m/des-sizing.html":
 "293898bef8",
 "m/des-thrust-stand.html":
-"3369e12e46",
+"760f5a6685",
 "m/diag-logs.html":
 "244de542aa",
 "m/diag-troubleshooting.html":
@@ -149,7 +149,7 @@ const SHARED = {
 "m/el-bench-power.html":
 "c6d45ab4fe",
 "m/el-dronecan.html":
-"eedb086ca1",
+"d170ddd92a",
 "m/el-emi.html":
 "398bacd6c9",
 "m/el-kicad.html":
@@ -617,7 +617,7 @@ const SHARED = {
 "quiz/el-bench-power.json":
 "c511cf76ec",
 "quiz/el-dronecan.json":
-"28b9a3aa38",
+"f712e46962",
 "quiz/el-emi.json":
 "db90e58602",
 "quiz/el-kicad.json":
@@ -2337,7 +2337,7 @@ const SHARED = {
 "assets/diagrams/en/sortie-flow.svg":
 "d6ddd1ca0a",
 "assets/diagrams/en/stand-signal-chain.svg":
-"8634e0f4da",
+"29438e2d8f",
 "assets/diagrams/en/starter-kit-order.svg":
 "c014496046",
 "assets/diagrams/en/step-metrics-anatomy.svg":
@@ -2725,7 +2725,7 @@ const SHARED = {
 "assets/diagrams/sortie-flow.svg":
 "493a712676",
 "assets/diagrams/stand-signal-chain.svg":
-"a72df11d45",
+"781b151344",
 "assets/diagrams/starter-kit-order.svg":
 "7bbf15bff1",
 "assets/diagrams/step-metrics-anatomy.svg":
@@ -3463,7 +3463,7 @@ const SHARED = {
 "assets/diagrams/uk/sortie-flow.svg":
 "5b7dce280f",
 "assets/diagrams/uk/stand-signal-chain.svg":
-"121e71ce07",
+"d8c7eace9d",
 "assets/diagrams/uk/starter-kit-order.svg":
 "f01d5dd787",
 "assets/diagrams/uk/step-metrics-anatomy.svg":
@@ -3815,7 +3815,7 @@ const TREES = {
 "uk/m/des-sizing.html":
 "12d2bb5e84",
 "uk/m/des-thrust-stand.html":
-"f4286a205e",
+"a6ea813114",
 "uk/m/diag-logs.html":
 "2803402f9a",
 "uk/m/diag-troubleshooting.html":
@@ -3825,7 +3825,7 @@ const TREES = {
 "uk/m/el-bench-power.html":
 "9a84b49482",
 "uk/m/el-dronecan.html":
-"3f1a4f2b3d",
+"ebb440c94a",
 "uk/m/el-emi.html":
 "8fac653243",
 "uk/m/el-kicad.html":
@@ -4283,7 +4283,7 @@ const TREES = {
 "uk/quiz/el-bench-power.json":
 "2f5d82bedc",
 "uk/quiz/el-dronecan.json":
-"45d174eb87",
+"87bf3126b1",
 "uk/quiz/el-emi.json":
 "d6590455f0",
 "uk/quiz/el-kicad.json":
@@ -5021,7 +5021,7 @@ const TREES = {
 "en/m/des-sizing.html":
 "70fa8e6588",
 "en/m/des-thrust-stand.html":
-"1015c3d47a",
+"896b5e0740",
 "en/m/diag-logs.html":
 "53e3fed407",
 "en/m/diag-troubleshooting.html":
@@ -5031,7 +5031,7 @@ const TREES = {
 "en/m/el-bench-power.html":
 "298f1eaff9",
 "en/m/el-dronecan.html":
-"a220ceacfb",
+"ca4eb94921",
 "en/m/el-emi.html":
 "49eef86a70",
 "en/m/el-kicad.html":
@@ -5489,7 +5489,7 @@ const TREES = {
 "en/quiz/el-bench-power.json":
 "393a0d1230",
 "en/quiz/el-dronecan.json":
-"9c27f42caf",
+"2d8e21c444",
 "en/quiz/el-emi.json":
 "9e9e8d47ab",
 "en/quiz/el-kicad.json":
