@@ -25,7 +25,7 @@ related:
 next:
   - ap-tuning
 source: i18n/en/content/ardupilot/ap-vtol-modes.md
-source_hash: 72c8fe4ce1a9
+source_hash: eed2b209bbab
 ---
 
 ## summary
