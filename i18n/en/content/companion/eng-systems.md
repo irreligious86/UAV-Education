@@ -290,7 +290,7 @@ print(f"holes: {holes}")
 sys.exit(1 if holes else 0)
 ```
 
-**How to run it.** Any folder will do, for example the root of your project repository; save the block in a plain-text editor such as VS Code or Notepad++, not Word, and open a terminal in that folder. The part `echo $?` after the semicolon prints the exit code of the script: here it is 1, because the three planted mistakes are found. In Windows PowerShell type `py trace_lab.py; echo $LASTEXITCODE` instead. Your output must match the block below; the paragraph after it reads the four numbered parts. The three tables you replace later are the text blocks `REQS`, `TESTS` and `FMEA` at the top of the file, and with your own data an exit code of 0 means that no hole was found.
+**How to run it.** Any folder will do, for example the root of your project repository; save the block in a plain-text editor such as VS Code or Notepad++, not Word, and open a terminal in that folder. The part `echo $?` after the semicolon prints the exit code of the script: here it is 1, because holes are found: the three planted mistakes and one test that was not run. In Windows PowerShell type `py trace_lab.py; echo $LASTEXITCODE` instead. Your output must match the block below; the paragraph after it reads the four numbered parts. The three tables you replace later are the text blocks `REQS`, `TESTS` and `FMEA` at the top of the file, and with your own data an exit code of 0 means that no hole was found.
 
 The script output (Python 3, run while preparing the module; exit code 1):
 
