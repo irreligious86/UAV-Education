@@ -26,11 +26,11 @@
      "step": 7
     }
    },
-   "answer": "c+math.trunc((rc-1500)*s/500)",
+   "answer": "math.trunc(c+(rc-1500)*s/500)",
    "unit": "",
    "tol": 0.001,
    "abs": 0.5,
-   "solution": "processContinuosAdjustments(): value = center + (rc − 1500)·scale / 500, integer division (C truncates toward zero, so −9.96 → −9, not −10). Then P is clamped to 0…200; with these numbers the clamp does not trigger."
+   "solution": "processContinuosAdjustments(): value = center + (rc − 1500)·scale / 500, the channel is a fractional number, so the whole sum is fractional, and storing it as an integer drops the fraction at the end: 67 − 9.96 = 57.04 → 57. Then P is clamped to 0…200; with these numbers the clamp does not trigger."
   },
   {
    "id": "select-pos",

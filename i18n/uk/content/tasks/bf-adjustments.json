@@ -1,5 +1,5 @@
 {
- "source_hash": "c4d154416536",
+ "source_hash": "0a46c9ec7c42",
  "module": "bf-adjustments",
  "tasks": [
   {
@@ -27,11 +27,11 @@
      "step": 7
     }
    },
-   "answer": "c+math.trunc((rc-1500)*s/500)",
+   "answer": "math.trunc(c+(rc-1500)*s/500)",
    "unit": "",
    "tol": 0.001,
    "abs": 0.5,
-   "solution": "processContinuosAdjustments(): value = center + (rc − 1500)·scale / 500, ділення цілочисельне (C округлює в бік нуля, тому −9.96 → −9, а не −10). Потім clamp 0…200 для P — за цих чисел не спрацьовує."
+   "solution": "processContinuosAdjustments(): value = center + (rc − 1500)·scale / 500, канал — дробове число, тому дробова вся сума, а дріб відкидається наприкінці, під час запису в ціле: 67 − 9.96 = 57.04 → 57. Потім clamp 0…200 для P — за цих чисел не спрацьовує."
   },
   {
    "id": "select-pos",

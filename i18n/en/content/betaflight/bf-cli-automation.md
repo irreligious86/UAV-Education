@@ -122,7 +122,9 @@ for p in ports:
 else:
     sys.exit("craft not found")
 ```
-Normalization before a commit: remove the date/time lines from `version` and the `# ` echo, sort the blocks; otherwise `git diff` is noisy (the “CI” module). This short version enters the CLI on every port just for the name, which is tolerable for a one-off backup (the port is closed without `exit`, and the board stays in the CLI with the arming block until it is power-cycled); for a fleet, find the board by `MSP_NAME`, as in the practice.
+**What it is and how to run it.** The program finds your drone among the connected boards by its name and saves its `diff all` to a file. Save the block as `backup.py` in the folder where you keep the configs, put your own `craft_name` in place of `viking` (in the search line and in the path), create the folder for the file once (`mkdir -p viking/betaflight`), install pyserial (`python3 -m pip install pyserial`) and close Betaflight App, because it holds the port. The board is on USB, the props are off. `python3 backup.py` prints nothing if all went well: open `viking/betaflight/diff-all.txt` and check that it ends with the line `save` (a lone `#`, the CLI prompt, may follow it). `craft not found` means that no board with this name answered.
+
+Normalization before a commit: remove the date/time lines from `version` and the `# ` echo; otherwise `git diff` is noisy (the “CI” module). Do not sort the lines: a `set` that stands after `profile 1` belongs to that profile. This short version enters the CLI on every port just for the name, which is tolerable for a one-off backup (the port is closed without `exit`, and the board stays in the CLI with the arming block until it is power-cycled); for a fleet, find the board by `MSP_NAME`, as in the practice.
 
 ### What is worth automating and what is not
 Worth it:
@@ -389,7 +391,7 @@ if __name__ == "__main__":
                 pr.terminate()
 ```
 
-**How to run it and how to read it.** Save the block as `bf_cli_lab.py` in `bf-lab`, install pyserial once (`python3 -m pip install pyserial`, in a virtual environment if pip answers `externally-managed-environment`, as in `tools-overview`) and run `python3 -I bf_cli_lab.py bf453/obj/main/betaflight_SITL.elf bf2025/obj/betaflight_2025.12.5_SITL work` with the virtual environment active (`-I` ignores packages installed with `pip install --user`, so `import serial` would fail outside it). You don't start SITL yourself: the script starts each version as needed, in `work/fc453` and `work/fc2025`, and saves both `diff all` files into `work`. The output has six sections, one per step of the script; in the re-read lines, `OK` or `FAIL` says whether the value read back equals the value written, and step 3 below goes through them.
+**How to run it and how to read it.** Save the block as `bf_cli_lab.py` in `bf-lab`, install pyserial once (`python3 -m pip install pyserial`, in a virtual environment if pip answers `externally-managed-environment`, as in `tools-overview`) and run `python3 -I bf_cli_lab.py "$PWD/bf453/obj/main/betaflight_SITL.elf" "$PWD/bf2025/obj/betaflight_2025.12.5_SITL" work` with the virtual environment active (`-I` ignores packages installed with `pip install --user`, so `import serial` would fail outside it). `$PWD` puts the full path of `bf-lab` in front of the two programs; with a short path the script stops with `FileNotFoundError`, because it starts SITL from another folder. You don't start SITL yourself: the script starts each version as needed, in `work/fc453` and `work/fc2025`, and saves both `diff all` files into `work`. The output has six sections, one per step of the script; in the re-read lines, `OK` or `FAIL` says whether the value read back equals the value written, and step 3 below goes through them.
 
 ```text
 == 1. MSP identify (no CLI, no reboot)
