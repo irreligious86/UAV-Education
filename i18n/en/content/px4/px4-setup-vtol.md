@@ -386,6 +386,9 @@ VT_B_DEC_MSS       2.0
 VT_B_TRANS_DUR    10.0
 MPC_XY_CRUISE      5.0
 ```
+
+**What this block is.** Ten parameters of the transition, written as a name and a value, the way the Parameters screen of QGroundControl lists them: you read them, you do not type or load them anywhere. The airspeeds are in m/s and the times in seconds; `VT_F_TRANS_THR` is a share of full throttle, `VT_PSHER_SLEW` a share of full throttle per second, and `VT_B_DEC_MSS` is in m/s². What each of them does is explained in the theory above.
+
 Airspeed after flipping the switch (ρ = 1.225, time factor 1):
 
 | t, s | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
@@ -419,6 +422,9 @@ PWM_AUX_FUNC5    201
 PWM_AUX_FUNC6    202
 PWM_AUX_REV      0
 ```
+
+**What this block is.** The control surface geometry of the wing as ten parameters: the number of surfaces (`CA_SV_CS_COUNT`), the type and the roll and pitch torque coefficients of each surface, the functions of outputs AUX5 and AUX6, and the reverse mask. It is for reading on paper; on a real aircraft the same values stand on the Actuators screen of QGroundControl.
+
 Find the geometry error. (c) The geometry was fixed. On the bench, after a transition to FW without arming, in Manual you see: roll right gives both TEs down; pitch back gives the left TE up and the right TE down. Which servo is reversed, and what number goes into `PWM_AUX_REV`?
 
 ### Step 4. Three errors in a parameter file
@@ -444,6 +450,9 @@ COM_QC_ACT         0
 NAV_FORCE_VT       1
 WV_EN              1
 ```
+
+**What this block is.** A fragment of a parameter list, 19 lines of a name and a value, put together by hand with three errors planted in it. Check it on paper against the rules of the theory, and do not load it into an aircraft or into SITL.
+
 Find three errors, and for each one give the rule from the theory and the corrected value.
 
 Self-check: the lab is done when:

@@ -98,6 +98,8 @@ python3 -m venv ~/uav && . ~/uav/bin/activate && pip install pymavlink MAVProxy
 mavproxy.py --master=/dev/serial0 --baudrate 921600
 ```
 
+**Where to type this.** In a terminal on the Raspberry Pi itself: with a keyboard and a monitor, or from a laptop over SSH. Type the lines one at a time; the text after `#` is a comment. `raspi-config` opens a menu: under Interface Options → Serial Port answer No to the login shell and Yes to the hardware port, which frees the UART for the flight controller. `sudo reboot` restarts the Pi, so an SSH session drops and you connect again. The third line makes a virtual environment in `~/uav`, switches this terminal to it and installs pymavlink and MAVProxy there; in every new terminal, type `. ~/uav/bin/activate` again first. The last line starts MAVProxy on the UART at 921600 baud, and the telemetry port of the flight controller must be set to the same speed. Ctrl+C stops MAVProxy.
+
 Since Bookworm, `pip` refuses to install packages outside a virtual environment (`externally-managed-environment`), hence the `~/uav` venv. If you see the heartbeat and the parameters, the link works. Only send the `arm throttle` command on the bench with the props off.
 
 ### Step 2. The router
@@ -122,6 +124,8 @@ Mode=Server
 Address=127.0.0.1
 Port=14551
 ```
+
+**What this block is.** A settings file, not commands. `mavlink-router` is built from source by the instructions in its repository (see the references at the end of the lesson), and its install step also puts the `mavlink-router.service` unit in place; the service reads this file when it starts. Create its folder and the file with `sudo mkdir -p /etc/mavlink-router` and `sudo nano /etc/mavlink-router/main.conf`, paste the block and save. `[UartEndpoint fc]` is the port of the flight controller. `[UdpEndpoint gcs]` sends the stream to the laptop with the GCS: put the address of that laptop in your network in place of 192.168.4.20. `[UdpEndpoint local]` is the port for scripts on the Pi itself. Then type `sudo systemctl enable --now mavlink-router`, and after every edit of the file `sudo systemctl restart mavlink-router`. Close MAVProxy from step 1 first: only one program can hold `/dev/serial0`.
 
 The GCS on the laptop receives the stream on 14550; local scripts connect to `udpout:127.0.0.1:14551` or `tcp:127.0.0.1:5760`. `TcpServerPort=5760` listens on every network interface of the Pi, not only on 127.0.0.1: any device on the same Wi-Fi can connect as a second GCS and command the vehicle. Protect the Wi-Fi with a password, set `TcpServerPort=0` if local scripts use 14551 only, and before each flight check with `ss -tn` that only the expected clients are connected.
 
@@ -158,6 +162,8 @@ with open("/var/log/uav/telemetry.csv", "a", newline="") as f:
         sd_notify("WATCHDOG=1")             # the loop is alive even when no message came
 ```
 
+**What this block is.** The program that the service of this step will run; you do not start it by hand. Create the folder and the file with `sudo mkdir -p /opt/uav` and `sudo nano /opt/uav/telemetry_logger.py`, paste the block and save. The script uses pymavlink from the `~/uav` environment of step 1. It connects to the router on TCP port 5760, waits for the first heartbeat and reports `READY=1` to systemd. Then, in a loop, it waits up to 1 s for a position or battery message, appends it to `/var/log/uav/telemetry.csv` as a row and sends `WATCHDOG=1`, which means “I am alive”. If the loop hangs, these messages stop, and systemd notices.
+
 `/etc/systemd/system/uav-telemetry.service`:
 
 ```ini
@@ -180,15 +186,22 @@ LogsDirectory=uav
 WantedBy=multi-user.target
 ```
 
+**What this block is.** A unit file: the description from which systemd learns how to start the script and what to do when it stops. Create it with `sudo nano /etc/systemd/system/uav-telemetry.service`. `After=` and `Requires=` start the service only together with the router. `Type=notify` makes systemd wait for the `READY=1` of the script, `WatchdogSec=10` restarts it when no `WATCHDOG=1` has come for 10 s, and `Restart=always` with `RestartSec=2` brings it back 2 s after any exit. `ExecStart=` is the Python of the virtual environment followed by the path to the script. Before you save, put your own user name on the Pi in place of `pilot` in both places: `User=` and the path in `ExecStart=`.
+
 ```
 sudo systemctl daemon-reload
 sudo systemctl enable --now uav-telemetry
 journalctl -u uav-telemetry -f
 ```
+
+**Where to type this.** In the terminal on the Pi, one line at a time. `daemon-reload` makes systemd read the new unit file, `enable --now` starts the service at once and at every boot, and `journalctl -u uav-telemetry -f` shows its log as it grows; Ctrl+C leaves the log, and the service keeps running. `systemctl status uav-telemetry` should then say `active (running)`. The flight controller must be powered and connected before you type `enable --now`: the script reports that it is ready only after the first heartbeat, so without one the command seems to hang and then fails.
+
 `pilot` is a placeholder: since 2022 Raspberry Pi OS has no default `pi` user, so put the user you created in Raspberry Pi Imager into `User=` and the `ExecStart=` path. `LogsDirectory=uav` makes systemd create `/var/log/uav` owned by that user; without it the script, running without root, cannot create the directory in `/var/log` and the service crash-loops. Testing the watchdog: `sudo kill -STOP $(systemctl show -p MainPID --value uav-telemetry)` freezes the process; after 10 s the journal shows `Watchdog timeout`, and systemd restarts the service.
 
 ### Step 4. Power and temperature under load
 Load the CPU (`stress-ng --cpu 4 --timeout 300s` or your own vision algorithm) and record `vcgencmd measure_temp` and `vcgencmd get_throttled` every 10 s. Write down after how many seconds throttling started (if it did) and whether there was undervoltage. Repeat with a heatsink or a fan, and with a different BEC. If the Pi is powered from the vehicle's BEC on the flight battery, keep the props off for the whole test.
+
+**How to do it.** `stress-ng` is a program that loads the processor on purpose. Install it once with `sudo apt install stress-ng`; `--cpu 4` loads four cores and `--timeout 300s` stops it after five minutes. It keeps its terminal busy, so open a second SSH window and type `watch -n 10 'vcgencmd measure_temp; vcgencmd get_throttled'` there: it repeats both commands every 10 seconds, and Ctrl+C ends it. Write each pair of numbers in a table with the time. `throttled=0x0` means that all is well; what the other values mean is in the theory above.
 
 ### Step 5. Rehearse the failure
 Pull the Pi's power on the bench (the FC on the bench with the props off): the FC keeps running, the GCS loses the stream, and after the Pi powers back up the service starts by itself. Repeat 10 times in a row: does the system boot every time? With Overlay File System, repeat once more and make sure the logs are written where they survive a reboot. This is the responsibility boundary from the introductory module.
