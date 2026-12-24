@@ -237,6 +237,8 @@ PE6  TIM15_CH2 TIM15 PWM(12) GPIO(61)
 PA8 TIM1_CH1 TIM1 PWM(13) GPIO(62) # for WS2812 LED
 ```
 
+**What this block is.** Thirteen lines quoted from the ArduPilot source code: the board description file `hwdef.dat` of the MatekH743, from which the firmware for this board is built. You do not create or edit it: here you only read it, like a table. To see the whole file, open the ArduPilot repository on GitHub, pick the Copter-4.7.2 tag and follow the path from the line above. In each line the first column is the processor pin, the second is the timer channel, the third is the timer, `PWM(n)` is the output number n that `SERVOn_FUNCTION` refers to, and `GPIO(m)` is the pin number you write into a parameter such as `RELAY1_PIN`.
+
 All five timers of this build have a DMA channel, and the board has no IOMCU and no safety switch.
 
 ### Step 1. An output plan and three conflicts
@@ -266,6 +268,8 @@ SERVO9_FUNCTION,0
 RELAY1_FUNCTION,1
 RELAY1_PIN,58
 ```
+
+**What this block is.** An output plan written as lines of an ArduPilot parameter file: the name, a comma, then the value; the line that starts with `#` is a comment. It is put together by hand and wrong on purpose, so you read it and do not load it into a flight controller. `MOT_PWM_TYPE` is the motor protocol, each `SERVOn_FUNCTION` line says what output n does (the function numbers are in the task list above and in the theory table), and the `RELAY1_*` lines give the relay its GPIO pin. Lay the plan over your groups from (a) and your answer to (b), write down each conflict and the arming message it causes, then compare with the result below.
 
 Result.
 - (a) TIM8 has outputs 1, 2; TIM5 has 3, 4, 5, 6; TIM4 has 7, 8, 9, 10; TIM15 has 11, 12; TIM1 has 13.
@@ -331,6 +335,8 @@ RC8_OPTION,28
 BRD_SAFETY_DEFLT,0
 INS_HNTCH_MODE,3
 ```
+
+**What this block is.** The parameter file of the quadcopter described above, in the same form, put together by hand with errors planted on purpose: you read it and do not load it anywhere. It has three groups: the lines from `MOT_PWM_TYPE` to `SERVO_BLH_RVMASK` set up the motor and servo signals, the ESC telemetry and the motor reversal; the `SERVO7_*` lines are the gripper; `SERVO9_FUNCTION`, the `RELAY1_*` lines and `RC8_OPTION` are the relay and its switch. The last two lines are the default state of the safety switch and the mode of the notch filter. Check each group against the description above and the theory, write down the lines that stop arming or change the behavior, then compare with the result below.
 
 Result: there are exactly three errors.
 1. `SERVO_DSHOT_ESC = 0`: DShot commands are not sent, so `SERVO_BLH_RVMASK = 10` does not reverse motors 2 and 4; it must be 1.
