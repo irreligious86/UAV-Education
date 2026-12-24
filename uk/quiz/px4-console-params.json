@@ -30,7 +30,7 @@
     "Консольний `param reset_all` без аргументів",
     "QGC: Reset all to firmware's defaults",
     "QGC: Reset to vehicle's configuration defaults",
-    "`param load` без аргументів"
+    "`param reset CAL_* RC*`"
    ],
    "answer": 2,
    "explain": "Цей пункт QGC записує `SYS_AUTOCONFIG`, і `rcS` під час завантаження виконує `param reset_all SYS_AUTOSTART SYS_PARAM_VER RC* CAL_* COM_FLTMODE* LND_FLIGHT* TC_* COM_FLIGHT*`. Консольне скидання без аргументів стирає все, firmware's defaults залишає лише наліт і `COM_FLIGHT_UUID`. У 1.18.0 `RC*` і `COM_FLTMODE*` з цього списку прибрано."
@@ -47,7 +47,7 @@
    "explain": "Без `-n` listener друкує останнє опубліковане повідомлення, навіть якщо воно старе. З `-n 5` він чекає нових і через 2 с пише «Waited for 2.0 seconds without a message. Giving up.» — отже, драйвер мовчить, і далі йдуть `gps status` і `dmesg`."
   },
   {
-   "q": "У SITL (`pxh>`) команда `top` відповідає `command not found`. Чим подивитися навантаження процесора?",
+   "q": "У SITL (`pxh>`) команда `top` відповідає `Invalid command: top`. Чим подивитися навантаження процесора?",
    "options": [
     "`top once` — у SITL працює лише разовий вивід",
     "`ps` — список задач NuttX із часткою процесора",

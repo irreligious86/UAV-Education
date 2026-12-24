@@ -1,5 +1,5 @@
 {
-  "source_hash": "83d6f9ed2b26",
+  "source_hash": "b647bb425647",
   "module": "ros2-ardupilot",
   "pass": 80,
   "questions": [
@@ -72,7 +72,7 @@
     {
       "q": "Когда MAVROS предпочтительнее AP_DDS?",
       "options": [
-        "Миссии, параметры, весь MAVLink",
+        "Миссии, геозона, весь MAVLink",
         "Всегда",
         "Ради минимальной задержки",
         "Никогда"

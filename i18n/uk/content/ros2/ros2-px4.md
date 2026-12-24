@@ -19,7 +19,7 @@ related:
 next:
   - ros2-ardupilot
 source: i18n/en/content/ros2/ros2-px4.md
-source_hash: d1a78d693578
+source_hash: b04a6af8d590
 ---
 
 ## summary
@@ -41,9 +41,9 @@ def topic(base, msg_cls):
 ```
 
 ### Правила Offboard
-1. Зовнішній контролер мусить безперервно надсилати `OffboardControlMode` (які уставки активні: position, velocity, acceleration, attitude, body_rate…) із частотою помітно **вищою за 2 Гц** (документація називає 2 Гц; за кодом PX4 втрачає сигнал, коли мітка останнього повідомлення старша за `COM_OF_LOSS_T`, див. `px4-ros2`) — це «доказ життя». Реальні уставки — у `TrajectorySetpoint` (position/velocity/acceleration/yaw, невикористані поля = NaN).
+1. Зовнішній контролер мусить безперервно надсилати `OffboardControlMode` (які уставки активні: position, velocity, acceleration, attitude, body_rate…) із частотою помітно **вищою за 2 Гц** (сторінка Offboard до 1.17 називає 2 Гц; за кодом PX4 втрачає сигнал, коли мітка останнього повідомлення старша за `COM_OF_LOSS_T`, див. `px4-ros2`) — це «доказ життя». Реальні уставки — у `TrajectorySetpoint` (position/velocity/acceleration/yaw, невикористані поля = NaN). До перемикання обов'язковий лише потік `OffboardControlMode`. У повітрі надсилай `TrajectorySetpoint`, лише поки `nav_state` — Offboard: PX4 не відрізняє твої уставки від власних.
 2. Потік має йти **до** перемикання в Offboard (і до армінгу в Offboard), інакше PX4 відмовить.
-3. Якщо потік перервався довше ніж на `COM_OF_LOSS_T`, PX4 виходить з Offboard і перемикається в режим із `COM_OBL_RC_ACT` (Position, Altitude, Stabilized, Return, Land, Hold, Terminate, Disarm; значення 2 до 1.16 називалося Manual). З 1.17 у разі вибору Position, Altitude або Stabilized без ручного керування виконується `NAV_RCL_ACT` (в 1.18 за `NAV_RCL_ACT` = 7 — Hold).
+3. Якщо потік перервався довше ніж на `COM_OF_LOSS_T`, PX4 виходить з Offboard і перемикається в режим із `COM_OBL_RC_ACT` (Position, Altitude, Stabilized, Return, Land, Hold, Terminate, Disarm; значення 2 до 1.16 називалося Manual). З 1.17 у разі вибору Position, Altitude або Stabilized без ручного керування виконується `NAV_RCL_ACT` (в 1.18 за `NAV_RCL_ACT` = 7 — Hold). **Зворотний перехід автоматичний:** якщо потік повернувся в повітрі, PX4 сам повертається в Offboard і летить до уставки, яку надсилає твій вузол. Цьому запобігає зміна режиму пілотом.
 4. Команди — `VehicleCommand` у `/fmu/in/vehicle_command`: арм `VEHICLE_CMD_COMPONENT_ARM_DISARM` (param1 = 1), режим `VEHICLE_CMD_DO_SET_MODE` (param1 = 1 — custom, param2 = 6 — Offboard), посадка `VEHICLE_CMD_NAV_LAND`. Підтвердження — у `/fmu/out/vehicle_command_ack` (в 1.18 повідомлення має версію 1, топік `/fmu/out/vehicle_command_ack_v1`); стан — `VehicleStatus.arming_state`, `nav_state`.
 5. Координати в `TrajectorySetpoint` — **NED, локальні**, початок — точка ініціалізації EKF; висота від'ємна.
 
@@ -53,7 +53,7 @@ def topic(base, msg_cls):
 - **Спостереження** `Obs`: час, вік останнього статусу, валідність позиції, armed, режим, позиція NED, чи сіли.
 - **Дія** `Action`: уставка, запити арму/режиму/посадки, позначка.
 - **Стани**: WAIT_READY → STREAM_SETPOINTS (≥ 1 с уставок до запиту режиму) → ARMING → OFFBOARD → TAKEOFF → SQUARE → LAND → DONE.
-- **Захисти, які перевіряються в кожному активному стані**: статус застарів (> 1 с) → ABORT; позиція невалідна → ABORT; таймаут кроку → ABORT; пілот перемкнув режим сам → DONE без команд (не «боротися» з людиною).
+- **Захисти** (режим SITL: від STREAM_SETPOINTS до SQUARE; втручання пілота — лише в TAKEOFF і SQUARE, а в LAND і ABORT вузол повторює Land): статус застарів (> 1 с) → ABORT; позиція невалідна → ABORT; таймаут кроку → ABORT; пілот перемкнув режим сам → DONE без команд (не «боротися» з людиною).
 
 Вузол ROS робить лише введення-виведення: збирає `Obs` з останніх повідомлень за таймером 20 Гц, викликає `step`, публікує уставки й (з обмеженням частоти) команди. Той самий автомат використовується для ArduPilot (модуль ros2-ardupilot) — змінюється лише обгортка.
 
@@ -63,13 +63,13 @@ def topic(base, msg_cls):
 `test_offboard_fsm.py` ганяє автомат проти іграшкової моделі апарата (армиться на запит, входить в Offboard, лише якщо уставки йшли ≥ 0.5 с, летить до уставки зі швидкістю 2 м/с, сідає): перевіряються повний сценарій, порядок «уставки раніше за режим», реакція на втрату позиції, застарілий статус і втручання пілота. Це п'ять тестів за 50 мс — їх можна запускати на кожному коміті (у цьому курсі — у CI), і лише потім іти в Gazebo.
 
 ### Gazebo і SITL
-`make px4_sitl gz_x500` — квадрокоптер x500 у Gazebo Harmonic; документація PX4 (main) рекомендує ROS 2 Jazzy на Ubuntu 24.04; на Ubuntu 22.04 — Humble (документація релізів v1.16–v1.18 рекомендує саме Humble на Ubuntu 22.04). Агент: `MicroXRCEAgent udp4 -p 8888`. Для повторюваних тестів — headless (`HEADLESS=1`) і фіксований світ. QGroundControl підключається через UDP 14550 паралельно — ним зручно спостерігати режими й переривати політ.
+`make px4_sitl gz_x500` — квадрокоптер x500 у Gazebo Harmonic; документація PX4 (main) рекомендує ROS 2 Jazzy на Ubuntu 24.04; на Ubuntu 22.04 — Humble (документація релізів v1.16–v1.18 рекомендує саме Humble на Ubuntu 22.04). Агент: `MicroXRCEAgent udp4 -p 8888`. Для повторюваних тестів — headless (`HEADLESS=1`) і фіксований світ. QGroundControl підключається через UDP 14550, і тут він обов'язковий: ця модель ставить `NAV_DLL_ACT` = 2, тому без наземної станції вона відмовляється армитися. У ньому ж видно режими і можна перервати політ.
 
 ### Місце в системі
 
 - **Отримує:** топіки `/fmu/out/*` і правила Offboard (`px4-ros2`); QoS і час (`ros2-basics`); `px4_msgs` тієї самої версії, що й прошивка (`px4-intro`); світ для польоту квадрата (`tools-gazebo`).
 - **Віддає:** потік `OffboardControlMode` і `TrajectorySetpoint` — контролеру позиції PX4 (`px4-control`); автомат `OffboardFSM` — обгортці ArduPilot (`ros2-ardupilot`); роль «рішення» — архітектурі застосунку (`ros2-app-arch`).
-- **Якщо помилитися тут:** ім'я топіка вписано вручну, прошивку оновлено → `vehicle_status` публікується із суфіксом версії (`_v1` в 1.16–1.17, `_v4` в 1.18) → статус «застарів» → автомат іде в ABORT на землі (`px4-intro`). Потік перервався довше ніж на `COM_OF_LOSS_T` → PX4 виконує `COM_OBL_RC_ACT`, а з 1.17 без ручного керування — `NAV_RCL_ACT` (`px4-setup-scratch`).
+- **Якщо помилитися тут:** ім'я топіка вписано вручну, прошивку оновлено → `vehicle_status` публікується із суфіксом версії (`_v1` в 1.16–1.17, `_v4` в 1.18) → статус не надходить → вузол чекає у WAIT_READY і нічого не друкує (`px4-intro`). Потік перервався довше ніж на `COM_OF_LOSS_T` → PX4 виконує `COM_OBL_RC_ACT`, а з 1.17 без ручного керування — `NAV_RCL_ACT` (`px4-setup-scratch`).
 
 ## practice
 > **Паспорт лабораторної**
@@ -89,29 +89,41 @@ python -m pytest -q test/test_offboard_fsm.py
 ```
 **Де запускати.** `examples/ros2-docker` — тека репозиторію курсу: отримай її командою `git clone https://github.com/irreligious86/UAV-Education.git` і починай із теки `UAV-Education`. В автоматі станів немає імпортів ROS, тому цьому кроку потрібен лише pytest (`python3 -m pip install pytest`, у віртуальному оточенні, якщо pip відповідає `externally-managed-environment`, як у `tools-overview`); файл із тестами сам додає теку пакета в шлях імпорту. Якщо в системі немає команди `python`, набирай `python3`. `5 passed` означає, що пройшли всі п'ять тестів файлу.
 
-Додай свій тест: батарея (нове поле `battery_low` в `Obs`) → ABORT. Спершу тест, потім код.
+Додай свій тест: батарея (нове поле `battery_low` в `Obs`) → ABORT. Спершу тест, потім код. Тест іде в `test/test_offboard_fsm.py`: доведи автомат до SQUARE, постав у спостереженні `battery_low = True`, виклич `step` і чекай `S.ABORT`. Переконайся, що тест падає. Потім в `uav_ros2_labs/offboard_fsm.py` додай `battery_low: bool = False` у кінець `Obs` і після гілки `position invalid` у `step` — `elif o.battery_low: self._go(S.ABORT, o.t, "battery low")`. `6 passed` — готово. Вузол це поле поки не заповнює, тож захищено лише тест, а не політ.
 
 ### Крок 2. Квадрат у Gazebo
 ```bash
 docker compose --profile px4 up        # або нативно: MicroXRCEAgent + make px4_sitl gz_x500
 ros2 launch uav_ros2_labs px4_square.launch.py
 ```
-**Де це запускається.** Обидві команди — з `examples/ros2-docker` репозиторію курсу; у його README перелічено разові збірки образів, і перша збірка довга. Виконай `docker compose --profile px4 up` у цій теці: вона запускає PX4 SITL з Gazebo й агентом і займає термінал. Відкрий другий термінал у тій самій теці, отримай оболонку в контейнері ROS командою `docker compose run --rm ros bash` і запускай `ros2 launch` там. QGC на твоїй машині підключається через UDP 14550. `/tmp/px4_flight.csv` пишеться всередині контейнера і зникає разом із ним, тож скопіюй його, перш ніж вийти з оболонки: `cp /tmp/px4_flight.csv /bags/` кладе його в `examples/ros2-docker/bags` на твоїй машині.
+**Де це запускається.** Обидві команди — з `examples/ros2-docker` репозиторію курсу; у його README перелічено разові збірки образів, і перша збірка довга. Виконай `docker compose --profile px4 up` у цій теці: вона запускає PX4 SITL з Gazebo й агентом і займає термінал. Відкрий другий термінал у тій самій теці, отримай оболонку в контейнері ROS командою `docker compose run --rm ros bash` і запускай `ros2 launch` там. У контейнерах стоїть PX4 v1.16.0, тому топіки називаються `vehicle_status_v1` і `vehicle_local_position` без суфікса. Gazebo працює без вікна (`HEADLESS=1`): дивися політ у QGC. QGC на твоїй машині підключається через UDP 14550: відкрий його і дочекайся апарата до `ros2 launch`, інакше через 30 с вузол зупиниться з `timeout in ARMING`. `/tmp/px4_flight.csv` пишеться всередині контейнера і зникає разом із ним, тож скопіюй його, перш ніж вийти з оболонки: `cp /tmp/px4_flight.csv /bags/` кладе його в `examples/ros2-docker/bags` на твоїй машині.
 
-У лозі вузла — переходи станів; у QGC — зміна режимів; у `/tmp/px4_flight.csv` — траєкторія. Побудуй її: квадрат 10 × 10 м на 5 м. Цей вузол сам армить і летить, тому запускається лише в SITL. Перенесення на реальний апарат — за трьома заходами з `px4-ros2` («Перехід на реальне залізо») і в польовому режимі вузла, а не в режимі SITL: `-p field:=true -p alt:=0.0 -p side:=5.0`. У польовому режимі автомат (`OffboardFSM(field_mode=True)`, перевірений у `test/test_offboard_fsm_field.py`) ніколи не запитує арм і не саджає апарат сам, чекає явного старту (`ros2 service call /px4_offboard_square/start std_srvs/srv/Trigger`), коли апарат уже заармлено, летить квадрат на тій висоті, де його запустили, а наприкінці або за будь-якого переривання один раз просить Position і зупиняється; якщо пілот вийшов з Offboard або дизармив — одразу зупиняється без нових команд. У режимі SITL вузол армить, набирає `alt`, сідає й повторює Land поверх перемикача режиму, тому режим SITL на реальний апарат не ставлять ніколи. Порядок на залізі: спершу стіл без пропелерів; потім пілот армить і злітає в Position на 2 м, тримає перемикач режиму, і лише потім викликає сервіс старту; нікого ближче 15 м (для 7″ і більших — 30 м).
+У лозі вузла — переходи станів; у QGC — зміна режимів; у `/tmp/px4_flight.csv` — траєкторія. Побудуй її: квадрат 10 × 10 м на 5 м. Цей вузол сам армить і летить, тому запускається лише в SITL. Перенесення на реальний апарат — за трьома заходами з `px4-ros2` («Перехід на реальне залізо») і в польовому режимі вузла, а не в режимі SITL: `-p field:=true -p alt:=0.0 -p side:=5.0`. У польовому режимі автомат (`OffboardFSM(field_mode=True)`, перевірений у `test/test_offboard_fsm_field.py`) ніколи не запитує арм і не саджає апарат сам, чекає явного старту (`ros2 service call /px4_offboard_square/start std_srvs/srv/Trigger`), коли апарат уже заармлено, летить квадрат на тій висоті, де його запустили (спершу на північ, потім на схід, куди б не дивився ніс, тому тримай цей майданчик вільним; швидкість вузол не обмежує, тому на перші польоти постав `MPC_XY_VEL_MAX` 1–2 м/с), а наприкінці або за будь-якого переривання один раз просить Position і зупиняється; якщо пілот вийшов з Offboard або дизармив — одразу зупиняється без нових команд. У режимі SITL вузол армить, набирає `alt`, сідає й повторює Land поверх перемикача режиму, тому режим SITL на реальний апарат не ставлять ніколи. Порядок на залізі: спершу стіл без пропелерів; потім пілот армить і злітає в Position на 2 м, тримає перемикач режиму, і лише потім викликає сервіс старту; нікого ближче 15 м (для 7″ і більших — 30 м).
 
 ### Крок 3. Захисти в симуляторі
 Під час SQUARE:
 - (а) перемкни режим у QGC на Hold — вузол має перейти в DONE і перестати надсилати команди
 - (б) зупини вузол (Ctrl+C) — PX4 має вийти з Offboard через `COM_OF_LOSS_T` і виконати налаштовану дію (запиши, яку)
-- (в) зупини агента — вузол побачить застарілий статус і перейде в ABORT, але його команди вже не дійдуть: що зробить PX4?
+- (в) зупини агента (`docker compose --profile px4 stop xrce-agent`) — вузол побачить застарілий статус і перейде в ABORT, але його команди вже не дійдуть: що зробить PX4?
+
+Після кожного сценарію посади апарат із QGC і дочекайся дизарму, перш ніж знову запускати вузол або агента: у повітрі самого повернення потоку досить, щоб апарат знову пішов в Offboard.
 
 ### Крок 4. Повтор з bag
-Запиши bag польоту (`/fmu/out/vehicle_status_v1` (в 1.18 — `vehicle_status_v4`), `/fmu/out/vehicle_local_position_v1` (у PX4 v1.16 — без суфікса, ім'я бери з `MESSAGE_VERSION`) і твої `/fmu/in/*`), потім відтвори лише `/fmu/out/*` і запусти вузол: він має пройти ті самі переходи (команди підуть «в нікуди»). Так налагоджують логіку на столі. Відтворення — лише із зупиненим агентом: якщо запущено агента, підключеного до реального польотного контролера, команди арму й режиму від вузла дійдуть до апарата; на стендовому апараті пропелери зняті.
+Запиши bag польоту (`/fmu/out/vehicle_status_v1` (в 1.18 — `vehicle_status_v4`), `/fmu/out/vehicle_local_position_v1` (у PX4 v1.16 — без суфікса, ім'я бери з `MESSAGE_VERSION`) і твої `/fmu/in/*`), потім відтвори лише `/fmu/out/*` і запусти вузол: він має пройти ті самі переходи (команди підуть «в нікуди»). Так налагоджують логіку на столі. Відтворення — лише із зупиненим агентом: якщо запущено агента, підключеного до реального польотного контролера, команди арму й режиму від вузла дійдуть до апарата; на стендовому апараті пропелери зняті. Команди для контейнерів курсу (арм має прийти раніше ніж за 30 с від початку bag, інакше вузол зупиниться з `timeout in ARMING`):
+```bash
+# second ROS shell, just before ros2 launch in the first one
+ros2 bag record -o /bags/sq /fmu/out/vehicle_status_v1 /fmu/out/vehicle_local_position /fmu/in/offboard_control_mode /fmu/in/trajectory_setpoint /fmu/in/vehicle_command
+# after landing: Ctrl+C in both shells, then on your computer
+docker compose --profile px4 stop px4 xrce-agent
+# first ROS shell
+ros2 run uav_ros2_labs px4_offboard_square
+# second ROS shell
+ros2 bag play /bags/sq --topics /fmu/out/vehicle_status_v1 /fmu/out/vehicle_local_position
+```
 
 Самоперевірка: лабораторну виконано, коли проходить твій тест автомата (`battery_low` → ABORT, тест написано раніше за код), траєкторія з `/tmp/px4_flight.csv` — квадрат 10 × 10 м на висоті 5 м, для трьох сценаріїв захистів записано спостережене і воно збіглося з еталоном нижче, а під час відтворення `/fmu/out/*` з bag вузол пройшов ті самі переходи станів, що й у польоті.
 
-**Еталон для самоперевірки.** (а) Hold з QGC — вузол переходить у DONE і більше не надсилає команд. (б) Ctrl+C — PX4 виходить з Offboard через `COM_OF_LOSS_T` і виконує дію з `COM_OBL_RC_ACT`. (в) Зупинка агента — вузол бачить застарілий статус (> 1 с) і йде в ABORT, а PX4 перестає отримувати потік і робить те саме, що в (б). Типові неправильні: після втручання пілота апарат «смикається» назад в Offboard — вузол і далі надсилає запит режиму; апарат іде по висоті «навпаки» — висоту задано додатною, а в NED z = −висота.
+**Еталон для самоперевірки.** (а) Hold з QGC — вузол переходить у DONE і більше не надсилає команд. (б) Ctrl+C — PX4 виходить з Offboard через `COM_OF_LOSS_T` і виконує дію з `COM_OBL_RC_ACT`. З типовими параметрами і без джойстика в 1.16 (контейнери курсу) це Position: апарат висить; з 1.17 — Return із `NAV_RCL_ACT`, який може спершу набрати 60 м. (в) Зупинка агента — вузол бачить застарілий статус (> 1 с) і йде в ABORT, а PX4 перестає отримувати потік і робить те саме, що в (б). Типові неправильні: після втручання пілота апарат «смикається» назад в Offboard — вузол і далі надсилає запит режиму; апарат іде по висоті «навпаки» — висоту задано додатною, а в NED z = −висота.
 
 ## diagnostics
 - **Симптом:** PX4 відмовляє в переході в Offboard
@@ -130,7 +142,7 @@ ros2 launch uav_ros2_labs px4_square.launch.py
 ## references
 - PX4 — ROS 2 user guide | https://docs.px4.io/v1.18/en/ros2/user_guide.html | primary | A
 - PX4 — uXRCE-DDS middleware | https://docs.px4.io/v1.18/en/middleware/uxrce_dds.html | primary | A
-- PX4 — Offboard mode (2 Hz proof of life, COM_OF_LOSS_T) | https://docs.px4.io/v1.18/en/flight_modes/offboard.html | primary | A
+- PX4 — Offboard mode (proof of life, COM_OF_LOSS_T) | https://docs.px4.io/v1.18/en/flight_modes/offboard.html | primary | A
 - PX4 — ROS 2 message translation node (versioned topics) | https://docs.px4.io/v1.18/en/ros2/px4_ros2_msg_translation_node.html | primary | A
 - PX4 — px4_msgs | https://github.com/PX4/px4_msgs | primary | A
 

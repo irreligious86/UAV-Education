@@ -1,5 +1,5 @@
 {
-  "source_hash": "a68846547572",
+  "source_hash": "fed71333debd",
   "module": "ros2-px4",
   "pass": 80,
   "questions": [
@@ -48,7 +48,7 @@
       "explain": "Доказ життя зовнішнього контролера."
     },
     {
-      "q": "Чому уставки треба надсилати до запиту Offboard?",
+      "q": "Чому потік OffboardControlMode потрібен до запиту Offboard?",
       "options": [
         "Без потоку PX4 відмовить",
         "Для QoS",
