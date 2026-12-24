@@ -24,7 +24,7 @@ related:
 next:
   - ap-quadplane
 source: i18n/en/content/ardupilot/ap-vtol-anatomy.md
-source_hash: d4a9f36bc204
+source_hash: 79808e69ab47
 ---
 
 ## summary
@@ -254,6 +254,8 @@ QAUTOTUNE є у збірках із `QAUTOTUNE_ENABLED`; на платах з 1 
   Q_M_THST_HOVER   0.35
 ```
 
+**Що це за блок.** Рядки, вибрані зі списку параметрів працюючого симулятора, а не команди для введення. Щоб отримати їх самому, запусти `sim_vehicle.py -v ArduPlane -f quadplane`, як в `ap-sitl`, і дочекайся запрошення MAVProxy (ім'я режиму, `MANUAL>`). Там `param show Q_ENABLE` друкує один параметр, а `param show SERVO*_FUNCTION` — функції всіх виходів одразу. Лівий стовпець — ім'я параметра, правий — його значення.
+
 `quadplane.parm` не задає жодного `SERVOn_FUNCTION`, але на виходах 5–8 стоять 33–36 (Motor1–Motor4): їх призначив `setup_default_channels(4)` при квадро-рамі. Вихід 3 — маршовий газ (70), він належить літаковій половині. Запиши для себе: які виходи твого апарата були вільні (функція 0) до `Q_ENABLE` — саме туди стануть мотори.
 
 Зверни увагу на пару `AIRSPEED_MIN = 13` і `Q_ASSIST_SPEED = 18`: у SITL допомога вмикається вище за мінімальну швидкість. Це свідоме налаштування тестового апарата, але на твоєму апараті воно означало б, що перехід закінчується не на 13, а на 18 м/с — це видно в практиці `ap-vtol-modes`.
@@ -268,6 +270,8 @@ names = [n for g in d.values() for n in g]
 for pre in ("Q_A_", "Q_P_", "Q_M_", "Q_TILT_", "Q_TAILSIT_", "Q_ASSIST_", "RLL_RATE_", "TECS_"):
     print(pre, sum(n.startswith(pre) for n in names))
 ```
+
+**Як запустити.** Збережи блок як `prefix_count.py` у своїй теці, наприклад `uav-labs`; потрібен лише Python 3. Файл, який він читає, — це список усіх параметрів ArduPlane 4.7.2 з описами у форматі JSON. Зроби його сам із вихідного коду ArduPilot, який ти завантажив в `ap-sitl`. У теці ArduPilot набери `git checkout Plane-4.7.2`, потім `python3 Tools/autotest/param_metadata/param_parse.py --vehicle ArduPlane --format json`: команда записує туди `apm.pdef.json`, збирати нічого не потрібно. Після цього `git checkout Copter-4.7.3` повертає тебе до версії з `ap-sitl`. Якщо Python відповідає `No module named 'lxml'`, спочатку встанови цю бібліотеку: `python3 -m pip install lxml`. Скопіюй файл поруч зі скриптом під іменем `plane-4.7.2.pdef.json` і набери `python3 prefix_count.py plane-4.7.2.pdef.json` (у Windows `py` замість `python3`). Короткий скрипт друкує вісім рядків, у кожному префікс і кількість параметрів, які з нього починаються; перший рядок і приклади імен у блоці нижче взято з повної версії.
 
 ```text
 all parameters: 5722, Q_*: 231
@@ -308,6 +312,8 @@ RTL_AUTOLAND,1
 Q_RTL_MODE,1
 SCHED_LOOP_RATE,300
 ```
+
+**Що це за блок.** Вісім рядків файлу параметрів у вигляді `ІМ'Я,ЗНАЧЕННЯ`: у такому вигляді наземна станція зберігає параметри у файл (у Mission Planner це кнопка «Save to file» у повному списку параметрів). Фрагмент зібрано вручну для цієї вправи: читай його на папері й не завантажуй ні в апарат, ні в SITL.
 
 Знайди три записи, через які апарат не заармиться або небезпечний на столі, і один, який просто не застосується.
 

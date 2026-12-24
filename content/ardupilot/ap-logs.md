@@ -17,7 +17,7 @@ related:
 next:
   - ap-lua
 source: i18n/en/content/ardupilot/ap-logs.md
-source_hash: 21d28722a252
+source_hash: e4c0b7759285
 ---
 
 ## summary
@@ -147,6 +147,9 @@ err = (att.DesRoll - att.Roll).abs()
 print("roll tracking RMS deg:", err.pow(2).mean() ** 0.5, "p99:", err.quantile(0.99))
 vibe = df_of("flight.bin", "VIBE"); print("VibeZ p95:", vibe.VibeZ.quantile(0.95), "clips:", vibe.Clip.max())
 ```
+
+**Как запустить.** Это образец для своих скриптов, а не шаг лабораторной. Сохрани его, например, как `log_metrics.py` в папке, где лежит лог DataFlash, и либо назови лог `flight.bin`, либо подставь имя своего файла в два вызова `df_of(...)`. Нужны Python 3.8 или новее и две библиотеки: `python3 -m pip install pymavlink pandas`; если pip отвечает `externally-managed-environment`, сначала сделай виртуальное окружение, как в `tools-overview`. Потом набери `python3 log_metrics.py`. `df_of` читает весь лог и возвращает таблицу, где на каждое сообщение заданного типа приходится одна строка, так что в `att` лежат все записи `ATT`. Первая напечатанная строка — ошибка отработки крена (`DesRoll` минус `Roll`) в градусах: её RMS и значение, ниже которого остаются 99 % отсчётов. Вторая — 95-й процентиль `VibeZ` в м/с² и наибольшее значение счётчика клиппинга.
+
 `mavlogdump.py --types ATT,VIBE --format csv flight.bin` — быстрая выгрузка в CSV без кода; `MAVExplorer`: `graph ATT.Roll ATT.DesRoll`, `fft` для спектров батч-сэмплинга (`ISBH/ISBD`), `map` для траектории. Метрики переходного процесса и спектры — модуль «Python для данных».
 
 ### Что писать в LOG_BITMASK
@@ -259,6 +262,8 @@ print("accel clipping events:", clip_max)
 for t, sub, code in errors:
     print(f"ERR at {t:7.1f}s  subsys={sub} ecode={code}")
 ```
+
+**Как запустить и как читать.** Сохрани блок как `vibe_report.py`. Нужны Python 3 и pymavlink (`python3 -m pip install pymavlink`; если pip отвечает `externally-managed-environment`, сначала сделай виртуальное окружение, как в `tools-overview`). `00000012.BIN` в команде ниже — только пример: передай скрипту путь к своему логу. SITL пишет логи в папку `logs/` внутри той папки, из которой ты его запустил, а запуск SITL разобран в `ap-sitl`. Скрипт читает лог один раз, оставляет записи `VIBE` первого IMU и все записи `ERR` и печатает три строки с медианой и 95-м процентилем вибрации по каждой оси в м/с², одну строку со счётчиком клиппинга и по строке на каждую `ERR` с её временем, подсистемой и кодом; расшифруй их по разделу «Коды событий: ARM, EV, MODE и ERR» в теории. Если `python` не найден, набирай `python3`.
 
 Запуск: `python vibe_report.py 00000012.BIN`. Медиана выше 30 или ненулевой клиппинг — сначала механика, потом всё остальное.
 
