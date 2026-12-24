@@ -302,7 +302,7 @@ The rest of what is useful in this module:
 
 3. Tuning the D term: after tuning P make the same movement. Add the D-term trace. If the D term shakes with high-frequency noise, reduce D by 3–5. If the gyro shows decaying oscillations after the movement, increase D by 3.
 
-4. Tuning the I term: test it in ACRO, because in Angle and Horizon the self-leveling loop also holds the angle and hides a weak I. Tilt the drone, release the stick and move the throttle sharply. The angle must stay where it was. If it drifts away, increase I by 10. If the drone rocks slowly around the angle, reduce I by 10. Sideways drift in Angle is wind or accelerometer calibration, not I.
+4. Tuning the I term: test it in ACRO, because in Angle and Horizon the self-leveling loop also holds the angle and hides a weak I. The place and the height are as in item 2: nobody within 30 m, at least 15 m up. Tilt the drone, release the stick and move the throttle sharply. The angle must stay where it was. If it drifts away, increase I by 10. If the drone rocks slowly around the angle, reduce I by 10. Sideways drift in Angle is wind or accelerometer calibration, not I.
 
 5. Tuning feedforward: make a series of fast stick movements. In Blackbox compare the setpoint and the gyro. If the gyro lags through the whole movement, raise `f_roll` and `f_pitch` (the Stick Response slider) by 10–15 %; if it lags only at the very start, raise `feedforward_boost`. If there is overshoot, reduce what you raised.
 

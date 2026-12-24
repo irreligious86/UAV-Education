@@ -292,7 +292,7 @@ Since 2024 PIDtoolbox has been distributed as a paid subscription product; the o
    - `<100 Hz` is more often solved by mechanics/PID,
    - `100–250 Hz` is the dynamic notch zone,
    - `>250 Hz` is the RPM filter zone.
-3. Make sure bidirectional DShot works: props off, battery connected, Motors tab → I understand the risks → sliders at about 1100, read `E` (the share of DShot errors): no more than 1 %.
+3. Make sure bidirectional DShot works: props off, battery connected, Motors tab → I understand the risks → sliders at about 1100, read `E` (the share of DShot errors): no more than 1 %, and the RPM of every motor follows its slider. `E` alone is not enough: if the telemetry has gone silent, it can read 0 % with a frozen RPM.
 4. Set the lowpass based on the spectrum.
 5. Make changes iteratively: one parameter -> a new log -> a comparison.
 
