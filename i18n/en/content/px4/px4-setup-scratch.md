@@ -191,7 +191,7 @@ ERROR [failure] Timeout waiting for ack
 
 **How to read it.** The error is the expected answer here, not a mistake of yours: the command exists, but nothing in the simulator carries it out for the RC signal. Type it once to see the refusal, and go on.
 
-So I did the RC loss honestly: a pymavlink script (`udpin:0.0.0.0:14550`) sends `MANUAL_CONTROL` at 20 Hz like a joystick, takeoff, Position, and after 25 s the sending stops. The real log:
+So I did the RC loss honestly: the pymavlink script `examples/sitl-setup/px4_rc_loss.py` (`udpin:0.0.0.0:14550`) sends `MANUAL_CONTROL` at 20 Hz like a joystick, takeoff, Position, and after 25 s the sending stops. The real log:
 ```
 [  38.0 s] >>> joystick (manual control) stopped
 [  39.4 s] mode=HOLD armed=True
@@ -202,7 +202,9 @@ INFO  [navigator] RTL: start return at 35 m (3 m above destination)
 INFO  [commander] Disarmed by landing
 ```
 
-**How to read it.** You read this log, you do not type it; the script that made it is not part of the lesson. In the lines with brackets the number is the script's time in seconds, `mode` is the flight mode and `armed` is whether the motors are on. The last three lines are PX4's own messages about the same events. Subtract the times: 1.4 s after the joystick stops the mode is Hold, 5.1 s later it is Return, and 10.1 s after that the vehicle has landed and disarmed. The paragraph below names the parameter behind each interval.
+**How to read it.** You read this log, you do not type it; how to get your own is in the next paragraph. In the lines with brackets the number is the script's time in seconds, `mode` is the flight mode and `armed` is whether the motors are on. The last three lines are PX4's own messages about the same events. Subtract the times: 1.4 s after the joystick stops the mode is Hold, 5.1 s later it is Return, and 10.1 s after that the vehicle has landed and disarmed. The paragraph that starts with “The chain” names the parameter behind each interval.
+
+**How to repeat it.** `examples/sitl-setup/px4_rc_loss.py` is in the course files (this lesson's “Lab files” button, or a `git clone` of the course). It needs pymavlink (`python3 -m pip install pymavlink`; if pip answers `externally-managed-environment`, make a virtual environment first, as in `tools-overview`). Leave the simulator from step 1 running with the vehicle on the ground and disarmed, and close QGC: both listen on UDP 14550. In a second terminal, in the folder that holds `examples/`, type `python3 examples/sitl-setup/px4_rc_loss.py`. The script plays the joystick, takes off, flies in Position for 25 s, goes silent and prints every change of mode; after the landing it ends by itself. The lines before `>>>` are the takeoff, and the `WARN` and `INFO` lines appear in the simulator's terminal. Check runs on v1.18.0 gave the same chain: Hold after 1.5 s, Return 5 s later, disarmed after another 8–10 s. Run it only against SITL: never give it the address of a real flight controller, because it arms and takes off.
 
 The chain: 0.5 s of `COM_RC_LOSS_T` (plus the detector delay) → Hold for `COM_FAIL_ACT_T` = 5 s → `NAV_RCL_ACT` = 2 (Return) → landing → disarm on landing (`COM_DISARM_LAND` = 2 s). The vehicle was 3 m from home, so RTL did not climb to `RTL_RETURN_ALT`. In 1.18 the multirotor `NAV_ACC_RAD` = 10 m (2 m in 1.15–1.17), and closer than 10 m to home the return altitude is computed as 2·d (`px4-safety-return`): the number in the `RTL: start return` line will be different.
 
