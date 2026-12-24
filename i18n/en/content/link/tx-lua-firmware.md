@@ -320,6 +320,8 @@ M.decode = decode
 return M
 ```
 
+**What this block is.** This file is already in the course repository at the path above: you open it in a text editor to read it and do not retype it. It is a Lua module with one function, `decode(fw, s, apStar)`: `fw` is the firmware (`bf`, `inav`, `ap` or `px4`), `s` is the `FM` string from telemetry, and `apStar` says whether ArduPilot marks the disarmed state with `*`. The function returns five values in this order: the mode, `armed`, `ready`, `fs` for failsafe, and a short note in words. Find the branch of your firmware and follow one string from step 1 through it by hand.
+
 It returns five values instead of a table: no table is created on each call. `armed` has three states, `true`, `false` and `nil`, and `nil` is an answer in itself: the string cannot tell. For Betaflight the `?` suffix gives "ready" because Betaflight checks `!` first: with `?` arming is not blocked, only GPS Rescue is not ready.
 
 The function script, `tools/lua/FMcall/SCRIPTS/FUNCTIONS/fmcall.lua`:
@@ -368,6 +370,8 @@ return {
 }
 ```
 
+**What this block is.** The second file of the same folder in the repository, also for reading and not for retyping. EdgeTX calls `init` once when it loads the script, `run` while the switch of the special function is on, and `background` while it is off. Each call goes through `poll`: it reads the telemetry value `FM`, passes it to the decoder from the block above, compares the result with what it remembered from the previous call and plays a tone or a vibration only when something changed. The two lines at the top, `FW` and `AP_STAR`, are the only ones you edit for your model (step 5).
+
 Three decisions to notice. The special function's switch is a mute: with it off, `background` keeps tracking the state, so turning it on does not announce something that happened a minute ago. The first value after power-up only sets the state (`seen`), so connecting to an armed aircraft does not beep "armed". A mode change is announced only when the aircraft is not known to be disarmed: on the ground you flip mode switches without beeps; for ArduPilot without bit 12 and for PX4 every change beeps, because the arm state is unknown. The tones are `playTone(frequency, duration, pause)` in Hz and ms, the vibration `playHaptic(duration, pause)` (EdgeTX Lua reference, Audio). The black-and-white screen `fmscr.lua` uses the same decoder and draws the raw string, the mode in large letters (inverted in failsafe), `ARMED` / `DISARMED` / `arm state ?` and the note.
 
 ### Step 3. Syntax check and the test harness
@@ -378,6 +382,8 @@ luac5.3 -p FMcall/SCRIPTS/FMCALL/fmdec.lua FMcall/SCRIPTS/FUNCTIONS/fmcall.lua F
 lua5.3 fm_harness.lua
 echo $?
 ```
+
+**Where to type this.** In a terminal on the computer (on Windows inside WSL), after `cd` into the `tools/lua` folder of the course repository; nothing is connected to the radio or the aircraft. Both programs come with the `lua5.3` package from the lab card. The first line checks the syntax of the three files without running them, the second runs the test harness, and the third prints the exit code of the harness: 0 means that every check passed.
 
 `luac5.3 -p` prints nothing when the syntax is fine. The harness stubs `getValue`, `getTime`, `playTone`, `playHaptic`, `loadScript` and `lcd`, and has three parts. Part 1 runs 22 decoder cases (strings from the theory table) and ends with `decoder: 22 of 22 cases pass`. Part 2 replays sessions through `fmcall.lua`; the reference output for the first one:
 
@@ -394,6 +400,8 @@ Betaflight:
   on   FM=0           haptic 400 ms, haptic 400 ms
   on   FM="ACRO*"     -
 ```
+
+**What this block is.** A part of what the harness prints, shown here for comparison: you read it and do not type it. Each line is one call of the script. The first column is the state of the special function's switch (`on` in every line of this session), `FM=` is the telemetry value fed to the script, where `0` stands for no telemetry, and the right side is what the script played: a tone with its frequency and duration, a vibration, or `-` for silence.
 
 Read it line by line: `ACRO!` and `ANGL*` are disarmed, so the switch from ACRO to ANGLE on the ground is silent; `ANGL` without the suffix is armed; `!FS!` is the failsafe alarm, not a disarm; `0` is telemetry lost. The second session switches the special function off while arming and on again: no stale "armed" beep. The ArduPilot session without bit 12 beeps on each mode change and never says "armed"; with bit 12 it does. The harness prints the largest number of Lua VM instructions per call (78 for the reference code; it counts only `fmcall.lua` and `fmdec.lua`). Part 3 draws `fmscr.lua` on a 128 × 64 stub for six cases, among them `(2,14) DBL|INVERS !FS!` for a Betaflight failsafe. The exit code is 0 only if every decoder case passes.
 

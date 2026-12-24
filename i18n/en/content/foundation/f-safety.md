@@ -280,6 +280,8 @@ while time.time() < end:
 setp("SIM_RC_FAIL", 0); print(f"{T()} RC restored (SIM_RC_FAIL=0)"); drain(3, "   ")
 ```
 
+**How to run it and how to read it.** Save the block as `fs_bench.py` in any folder. It needs the pymavlink library: `python3 -m pip install pymavlink`; if pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment first, as in `tools-overview`. It also needs a running ArduCopter SITL: `arducopter` in the command above is the `build/sitl/bin/arducopter` program that `ap-sitl` shows how to build; start it in one terminal and run the script in a second one. No real aircraft is involved. The script connects and prints six parameters, arms on the ground and reads the motor PWM twice, silences the simulated receiver and prints what happens for 4 s, then restores it, takes off to 10 m in GUIDED, silences the receiver again and prints every mode change and message for 6 s. In the output a line that starts with `t=` gives the seconds since the script connected, and a line that starts with `+` gives the seconds since the receiver went silent. Your times can differ from the author's run below.
+
 Output of a run in the author's environment (ArduCopter 4.7.2 SITL, pymavlink 2.4.50):
 
 ```text
@@ -337,6 +339,8 @@ for d_in, m_g, rpm in [(5, 4, 14000), (5, 4, 30000), (7, 9, 9000), (10, 18, 6000
 for t in (5, 25, 52):
     print(f"pack {t} C:", "charge" if 10 <= t <= 45 else "do not charge: wait/warm up to 10-45 C")
 ```
+
+**How to run it and how to read it.** Save the block as `safety_calc.py` and run `python3 safety_calc.py` (on Windows `py safety_calc.py`); only Python is needed. The script prints four groups in the order of the list above: for five packs the energy in Wh and the IATA passenger category; for two packs the 1C charge current and the charger power at 4.2 V per cell; for four props the tip speed and the kinetic energy; for three pack temperatures whether to charge. To check a pack of your own, add a tuple to `packs`, for example `("4S 1500 LiPo", 4, 1500, 3.7)`: the name, the cells in series, the capacity in mAh and the nominal volts per cell. The block below is the output you should get.
 
 ```text
 6S 1300 LiPo         28.9 Wh  <=100 Wh: carry-on, no approval needed
