@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
 """Build docs/activity/activity.json: how the course grows, commit by commit and day by day.
 
-Read from git history only (no network). Grafana reads the file with the Infinity data source
-(see docs/activity/README.md). Run from the repo root:
+Read from git history only (no network). The output is git-ignored: after every green commit on main
+.github/workflows/promote.yml runs this script and publishes the files to the `activity` branch, where
+curriculum/growth.html reads them. To look at the data locally, run from the repo root of a full clone:
 
   python3 scripts/build_activity.py
-
-The file describes history up to the commit that is checked out, so it always lags one commit
-behind the commit that adds it. That is expected.
 """
 from __future__ import annotations
 

@@ -196,22 +196,22 @@
    "> **Паспорт лабораторной**",
    "> - **Цель:** завести конфиги парка в git с манифестом, схемой и инвариантами, прогнать CI локально на пяти случаях, доказать SITL-тестом failsafe на `.param` аппарата и сверить аппарат с тегом",
    "> - **Оборудование и ПО:** Python 3.13, `pip install yamllint==1.38.0 check-jsonschema==0.39.0`, git и GitHub Actions, ArduPilot SITL; для железа — аппараты на Betaflight и ArduPilot, пульт",
-   "> - **Исходные данные:** `viking2/betaflight/diff-all.txt` — `diff all` из SITL Betaflight 4.5.3; `hex1/ardupilot/params.param` — 1015 параметров ArduCopter 4.7.2; манифест, схема и скрипты — в тексте шагов",
+   "> - **Исходные данные:** `viking/betaflight/diff-all.txt` — `diff all` из SITL Betaflight 4.5.3; `arduhex/ardupilot/params.param` — 1015 параметров ArduCopter 4.7.2; манифест, схема и скрипты — в тексте шагов",
    "> - **Шаги:** 1–4 — локально (репозиторий, экспорт, `check_configs.py` и workflow, `bash run_ci_lab.sh` на случаях A–E); 5 — SITL (`sitl_fs_test.py` на исправленном конфиге и мутанте, PR); переход на железо — стол без пропов, затем поле",
    "> - **Ожидаемый результат:** вывод пяти случаев с числом ошибок и exit code; пара `PASS: mode RTL` / `FAIL: mode still GUIDED`; PR с изменением, причиной и доказательством; пустая разница «аппарат − тег»",
-   "> - **Критерии зачёта:** A — `1 ERROR(S)` у `viking2` и `5 ERROR(S)` у `hex1`, exit code 1; B — `OK`, exit code 0; C — одна ошибка `FS_THR_ENABLE`; D — две у `viking2`; E — две ошибки схемы; полностью — в «Самопроверке» в конце",
-   "> - **Типичные ошибки:** мутант тоже даёт PASS — тест сам выставляет `FS_THR_ENABLE` или SITL запущен без `-w`; нет ошибки `RTL_ALT_M` у `hex1` — порог 15 м вместо 25 м из манифеста; `yamllint` ругается на `on:` — нет `check-keys: false` в `.yamllint`",
+   "> - **Критерии зачёта:** A — `1 ERROR(S)` у `viking` и `5 ERROR(S)` у `arduhex`, exit code 1; B — `OK`, exit code 0; C — одна ошибка `FS_THR_ENABLE`; D — две у `viking`; E — две ошибки схемы; полностью — в «Самопроверке» в конце",
+   "> - **Типичные ошибки:** мутант тоже даёт PASS — тест сам выставляет `FS_THR_ENABLE` или SITL запущен без `-w`; нет ошибки `RTL_ALT_M` у `arduhex` — порог 15 м вместо 25 м из манифеста; `yamllint` ругается на `on:` — нет `check-keys: false` в `.yamllint`",
    "> - **Безопасность:** пропы сняты на столе; поле: 5 м, никого ближе 15 м (7″ и крупнее — 30 м), наблюдатель, сначала RTL с тумблера; режим не сменился за 2 × `RC_FS_TIMEOUT` — включить пульт, садиться вручную; DROP в полёте не проверяют; файл ≠ тег — не летать"
   ],
   "en": [
    "> **Lab card**",
    "> - **Goal:** put the fleet configs in git with a manifest, schema and invariants, run CI locally on five cases, prove it with a SITL failsafe test on the craft's `.param` and match the aircraft against the tag",
    "> - **Equipment and software:** Python 3.13, `pip install yamllint==1.38.0 check-jsonschema==0.39.0`, git and GitHub Actions, ArduPilot SITL; for hardware — Betaflight and ArduPilot craft, a transmitter",
-   "> - **Input data:** `viking2/betaflight/diff-all.txt` — a `diff all` from Betaflight 4.5.3 SITL; `hex1/ardupilot/params.param` — 1015 ArduCopter 4.7.2 parameters; the manifest, schema and scripts are in the step text",
+   "> - **Input data:** `viking/betaflight/diff-all.txt` — a `diff all` from Betaflight 4.5.3 SITL; `arduhex/ardupilot/params.param` — 1015 ArduCopter 4.7.2 parameters; the manifest, schema and scripts are in the step text",
    "> - **Steps:** 1–4 — local (repository, export, `check_configs.py` and the workflow, `bash run_ci_lab.sh` on cases A–E); 5 — SITL (`sitl_fs_test.py` on the fixed config and the mutant, a PR); moving to hardware — bench without props, then field",
    "> - **Expected result:** the output of five cases with error counts and exit codes; the `PASS: mode RTL` / `FAIL: mode still GUIDED` pair; a PR with change, reason and evidence; an empty “aircraft − tag” difference",
-   "> - **Pass criteria:** A — `1 ERROR(S)` for `viking2` and `5 ERROR(S)` for `hex1`, exit code 1; B — `OK`, exit code 0; C — one `FS_THR_ENABLE` error; D — two for `viking2`; E — two schema errors; in full in the self-check at the end",
-   "> - **Typical errors:** the mutant also gives PASS — the test sets `FS_THR_ENABLE` itself or SITL started without `-w`; no `RTL_ALT_M` error for `hex1` — threshold 15 m instead of the manifest's 25 m; `yamllint` complains about `on:` — no `check-keys: false` in `.yamllint`",
+   "> - **Pass criteria:** A — `1 ERROR(S)` for `viking` and `5 ERROR(S)` for `arduhex`, exit code 1; B — `OK`, exit code 0; C — one `FS_THR_ENABLE` error; D — two for `viking`; E — two schema errors; in full in the self-check at the end",
+   "> - **Typical errors:** the mutant also gives PASS — the test sets `FS_THR_ENABLE` itself or SITL started without `-w`; no `RTL_ALT_M` error for `arduhex` — threshold 15 m instead of the manifest's 25 m; `yamllint` complains about `on:` — no `check-keys: false` in `.yamllint`",
    "> - **Safety:** props off on the bench; field: 5 m, nobody within 15 m (30 m for 7″ and larger), a spotter, switch RTL first; no mode change in 2 × `RC_FS_TIMEOUT` — transmitter on, land by hand; never test DROP in flight; file ≠ tag — no flying"
   ]
  },
