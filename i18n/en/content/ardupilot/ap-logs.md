@@ -145,6 +145,9 @@ err = (att.DesRoll - att.Roll).abs()
 print("roll tracking RMS deg:", err.pow(2).mean() ** 0.5, "p99:", err.quantile(0.99))
 vibe = df_of("flight.bin", "VIBE"); print("VibeZ p95:", vibe.VibeZ.quantile(0.95), "clips:", vibe.Clip.max())
 ```
+
+**How to run it.** This is a pattern for your own scripts, not a step of the lab. Save it as, for example, `log_metrics.py` in the folder that holds a DataFlash log, and either name the log `flight.bin` or put your file name into the two `df_of(...)` calls. It needs Python 3.8 or newer and two libraries: `python3 -m pip install pymavlink pandas`; if pip answers `externally-managed-environment`, make a virtual environment first, as in `tools-overview`. Then type `python3 log_metrics.py`. `df_of` reads the whole log and returns a table with one row per message of the given type, so `att` holds every `ATT` record. The first printed line is the roll tracking error (`DesRoll` minus `Roll`) in degrees: its RMS and the value that 99 % of the samples stay under. The second is the 95th percentile of `VibeZ` in m/s² and the largest value of the clipping counter.
+
 `mavlogdump.py --types ATT,VIBE --format csv flight.bin` is a quick export to CSV with no code; in `MAVExplorer`: `graph ATT.Roll ATT.DesRoll`, `fft` for batch sampling spectra (`ISBH/ISBD`), `map` for the track. Step-response metrics and spectra are in the "Python for data" module.
 
 ### What to log in LOG_BITMASK
@@ -257,6 +260,8 @@ print("accel clipping events:", clip_max)
 for t, sub, code in errors:
     print(f"ERR at {t:7.1f}s  subsys={sub} ecode={code}")
 ```
+
+**How to run it and how to read it.** Save the block as `vibe_report.py`. It needs Python 3 and pymavlink (`python3 -m pip install pymavlink`; if pip answers `externally-managed-environment`, make a virtual environment first, as in `tools-overview`). `00000012.BIN` in the command below is only an example: give the script the path to your own log. SITL writes its logs into the `logs/` folder of the folder you started it from, and starting SITL is covered in `ap-sitl`. The script reads the log once, keeps the `VIBE` records of the first IMU and every `ERR` record, and prints three lines with the median and the 95th percentile of the vibration on each axis in m/s², one line with the clipping counter and one line per `ERR` with its time, subsystem and code; decode those with “Event codes: ARM, EV, MODE and ERR” in the theory. If `python` is not found, type `python3`.
 
 Run it: `python vibe_report.py 00000012.BIN`. A median above 30 or nonzero clipping means mechanics first, then everything else.
 

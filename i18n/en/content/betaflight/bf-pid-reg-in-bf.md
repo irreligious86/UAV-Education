@@ -255,6 +255,8 @@ set dyn_notch_q = 250
 save
 ```
 
+**Where to type this.** In the CLI tab of Betaflight App (Betaflight Configurator for 4.5), with the flight controller connected by USB and the props off. Before you change anything, type `diff all` and save the answer to a file: it is your way back. Then paste the lines. Each `set` line changes one setting and the CLI answers with the new value; `INVALID NAME` in an answer means a typing error or a firmware version that has no such setting. The first two lines set the second gyro low-pass filter, the next two the second D-term low-pass filter, and the last two the upper limit and the Q of the dynamic notch. `save` writes everything to the board and reboots it.
+
 {{lesson:bf-tuning-method|So that the steps below give a conclusion and not an impression: one variable per flight, a control flight, one maneuver program and a comparison of two logs by a script.}}
 
 ### Step 3. Step-by-step tuning
@@ -275,6 +277,8 @@ set i_yaw = 80
 set d_yaw = 0
 save
 ```
+
+**Where to type this.** In the same CLI tab. These are the stock values of 2025.12, so on a board that still has them the lines change nothing: you need them when the profile already holds someone else's numbers. To see what is there now, type `get p_roll` for one value or `diff` for every setting that differs from the defaults. The values go into the PID profile that is active at that moment.
 
 In 2025.12 `d_roll`/`d_pitch` are the base D and `d_max_roll`/`d_max_pitch` the peak D. On 4.5 the same aircraft is set differently: `d_roll = 40`, `d_min_roll = 30`, `d_pitch = 46`, `d_min_pitch = 34` (there `d_*` is the peak and `d_min_*` the base); do not paste a block from one version into the other.
 
@@ -364,6 +368,8 @@ for warn in (3.50, 3.00):
           f" 3.80 V -> {sag(3.80, 100, warn)*100:.1f} %, 3.30 V -> {sag(3.30, 100, warn)*100:.1f} %")
 print("dyn idle 30 ->", 30 * 100 / 60, "rev/s; DShot lower limit:", round(48 + 0.055 * 1999, 1), "-> 48")
 ```
+
+**How to run it.** Save the block as `throttle_path.py` in a folder of your own, for example `uav-labs`, in a plain-text editor such as VS Code or Notepad++, not Word; open a terminal in that folder and type `python3 throttle_path.py` (on Windows, `py throttle_path.py`). Only Python 3 is needed. The script prints eight lines, and they must match the block below: two for `thrust_linear` = 40 (written as 0.4 in the code), three for the TPA factor at a throttle of 1000, 1500 and 2000, two for the share of the top of the range that `vbat_sag_compensation` cuts at two warning voltages, and one for dynamic idle and the DShot lower limit. For part 2, add your own `print` lines at the end of the file, for example `print(tpa(1750), tpa(1750, rate=80, bp=1250))` for question 2: `rate` is `tpa_rate`, `bp` is `tpa_breakpoint`, and the last argument of `sag` is `vbat_warning_cell_voltage` in volts.
 
 The output (Python 3, an actual run):
 
