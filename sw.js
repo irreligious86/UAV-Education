@@ -313,7 +313,7 @@ const SHARED = {
 "m/per-camera.html":
 "990227ddc2",
 "m/per-cv.html":
-"8d29338f38",
+"26af6128a1",
 "m/per-depth-avoid.html":
 "6e10606029",
 "m/per-edge-ml.html":
@@ -3989,7 +3989,7 @@ const TREES = {
 "uk/m/per-camera.html":
 "6c6bc1efe3",
 "uk/m/per-cv.html":
-"95fcd0b7d6",
+"20e4e8c344",
 "uk/m/per-depth-avoid.html":
 "8539e2961a",
 "uk/m/per-edge-ml.html":
@@ -5195,7 +5195,7 @@ const TREES = {
 "en/m/per-camera.html":
 "c423f16f05",
 "en/m/per-cv.html":
-"6c866da82c",
+"38a1a2661f",
 "en/m/per-depth-avoid.html":
 "30b70ce082",
 "en/m/per-edge-ml.html":
