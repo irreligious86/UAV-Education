@@ -158,6 +158,7 @@ version
 diff all
 resource show
 timer show</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>What these commands do.</strong> All five only print and change nothing. <code>status</code> is the state of the board, <code>version</code> the firmware version, <code>diff all</code> everything that differs from the defaults (this is the backup itself), <code>resource show</code> which pin does which job, and <code>timer show</code> which timer serves which pin. Type them one at a time and press Enter after each. The answer to <code>diff all</code> is long: wait until the lines stop.</p>
 <p>Save the output to a file: the <strong>CLI</strong> tab → <strong>Save to File</strong>. The file gives you:</p>
 <ul><li>the version and build;</li><li>the list of changed settings;</li><li>the resource assignments;</li><li>the timer configuration.</li></ul>
 <p>Put the date at the start of the file name and keep the file in the folder of this drone:</p>
@@ -167,10 +168,12 @@ timer show</code></pre><button type="button" class="code-block__copy" data-code-
 <div class="code-block"><pre class="cli-block"><code>get gyro_
 get acc
 set dyn_notch_min_hz = 150</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>How to read it.</strong> <code>get gyro_</code> prints every setting with <code>gyro_</code> in its name, together with its value and its allowed range, and changes nothing; <code>get acc</code> does the same for <code>acc</code>. The third line is already a change, shown here for comparison: <code>set</code> writes a new value into the working memory of the board, and it is lost at the next reboot unless you type <code>save</code>.</p>
 <p>Changing:</p>
 <div class="code-block"><pre class="cli-block"><code>set dyn_notch_min_hz = 150
 set dyn_notch_q = 250
 save</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>What happens.</strong> Each <code>set</code> answers with the new value; if it prints an error instead, the name or the number is wrong, and nothing has changed. <code>save</code> writes everything to the permanent memory and reboots the board, so the CLI closes and you connect again. The numbers here only show the form and are not advice for your drone. If you change your mind before <code>save</code>, type <code>exit</code>: the board reboots with the old values.</p>
 <p>For batch editing (fewer reboots):</p>
 <div class="code-block"><pre class="cli-block"><code>batch start
 set gyro_lpf1_static_hz = 0
@@ -178,6 +181,7 @@ set gyro_lpf2_static_hz = 300
 set dterm_lpf2_static_hz = 150
 batch end
 save</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>How to use it.</strong> Prepare the lines in a text file and paste them all at once into the CLI input field. The lines between <code>batch start</code> and <code>batch end</code> are taken as one batch, and <code>save</code> stands once, at the end, so the board reboots once. Read the answers before you rely on the result: every line that failed has printed an error. The three filter values are an example of the form. Do not copy them to your drone, because filters that are too weak make the motors hot.</p>
 <h4 id="shag-4-remapping-motorov-polnyy-primer" class="md-subheading">Step 4. Motor remapping: a complete example</h4>
 <p>The scenario: the FC is rotated 90° clockwise without changing the orientation in the firmware.</p>
 <p>Step 4.1. Check the current assignments:</p>
@@ -187,6 +191,7 @@ save</code></pre><button type="button" class="code-block__copy" data-code-copy a
 A07: MOTOR 2
 A11: MOTOR 3
 A12: MOTOR 4</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>How to read it.</strong> On the left is the pin of the processor, on the right the job it has now, so <code>A06: MOTOR 1</code> means that the signal of motor 1 leaves through pin A06. The real answer is longer, because it also lists the serial ports, the LEDs and the rest; you need only the <code>MOTOR</code> lines. The pins here belong to an example board. Write down the four lines of your own board: they are your way back.</p>
 <p>Step 4.2. The current layout:</p>
 <div class="code-block"><pre class="cli-block"><code>         FRONT
 4 (A12)        2 (A07)
@@ -209,6 +214,7 @@ resource MOTOR 2 A12
 resource MOTOR 3 A06
 resource MOTOR 4 A11
 save</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>What this block does.</strong> The first four lines free the pins, because one pin cannot serve two motors at once. The next four give each motor its new pin, read off the picture of step 4.3, and <code>save</code> writes the result and reboots. This is the answer for the example board. For your own, put in the pins from your <code>resource show</code>, and enter the block with the props off. Before <code>save</code>, type <code>resource show</code> once more and compare it with your drawing; if it is wrong, <code>exit</code> leaves everything as it was.</p>
 <p>After <code>save</code> the controller reboots with the new layout. Then, props off and battery connected, check the motor order and direction in the Motors tab before any flight: a wrong remap flips the aircraft on takeoff.</p>
 <p><strong>An exercise without hardware: the same aircraft, other rotations.</strong> The initial assignments are the same: <code>A06</code> = MOTOR 1, <code>A07</code> = MOTOR 2, <code>A11</code> = MOTOR 3, <code>A12</code> = MOTOR 4. A motor number is tied to a position on the frame (the layout in step 4.2):</p>
 <ul><li>1 is rear right</li><li>2 front right</li><li>3 rear left</li><li>4 front left</li></ul>
@@ -231,9 +237,11 @@ save</code></pre></details><button type="button" class="code-block__copy" data-c
   &quot;USE_TELEMETRY&quot;,
   &quot;USE_VTX&quot;
 ]</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>How to do it and how to read it.</strong> Find <code>BUILD KEY</code> in the answer to <code>status</code>, copy the characters after it, put them in place of <code>&lt;BUILD_KEY&gt;</code> in the address, without the angle brackets, and open the address in a browser. The page is plain text in JSON form, meant for programs. Look for the <code>Options</code> list in it: every name there is a part that was built into your firmware. If a name is missing, for example <code>USE_GPS</code>, that function cannot be switched on until you flash a build that has it.</p>
 <h4 id="shag-6-vosstanovlenie-konfiguratsii-iz-bekapa" class="md-subheading">Step 6. Restoring a configuration from a backup</h4>
 <ol><li>Do a reset:</li></ol>
 <div class="code-block"><pre class="cli-block"><code>defaults</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>Before you type it.</strong> <code>defaults</code> erases all your settings, the receiver and the failsafe included, and reboots at once without asking. Type it only when the backup of step 2 is saved in a file and you have opened that file and seen its lines, and only with the props off.</p>
 <ol><li>After the reboot, enter the CLI again.</li><li>Paste the commands from the backup in parts (not as one huge block).</li><li>Check the settings that are critical for your firmware version.</li><li>Run <code>save</code>.</li></ol>
 <p>Self-check: the lab is complete when:</p>
 <ul><li>the block for the 90° counterclockwise rotation gives <code>MOTOR 1 A11</code>, <code>MOTOR 2 A06</code>, <code>MOTOR 3 A12</code>, <code>MOTOR 4 A07</code>;</li><li>the block for 180° gives <code>MOTOR 1 A12</code>, <code>MOTOR 2 A11</code>, <code>MOTOR 3 A07</code>, <code>MOTOR 4 A06</code>;</li><li>each block has 9 lines, as in step 4.4: four <code>resource MOTOR N none</code> lines, four assignments, <code>save</code>; each of the four pads appears in the assignments exactly once;</li><li>exactly four errors are found in the sequence from the table, and the consequence of each is written down (the reference is below);</li><li>for the profiles you got: <code>diff</code>, 1 PID and 1 rate; <code>diff all</code>, 4 and 4; <code>diff profile</code>, 1 and 0; <code>diff hardware</code>, 0 and 0.</li></ul>
