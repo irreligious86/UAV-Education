@@ -220,6 +220,7 @@ Copy the `examples/capstone/` folder to a working one (for example `~/lab-docs`)
 FL-04,2026-12-07,field,pilot,"OSD showed 0 % battery for 3 s after a full-throttle punch-out",5,,new,,,cause-found
 FL-05,2026-12-07,bench,T-06,"5 V rail at 4.80 V with the VTX at full power",7,"VTX peak current above the 5 V converter rating",new,"VTX moved to the 12 V branch",T-13,verified
 ```
+**Where to type this.** Not in a terminal: these are two rows of a CSV table. First copy the folder, from the root of the course repository: `cp -r examples/capstone ~/lab-docs`. Open `fault-log.csv` in the copy with a plain-text editor such as VS Code or Notepad++, not with Excel, which may rewrite the quotes and dates, and paste the two rows at the end, each on its own line. The cells follow the header in the first line of the file: `id`, `date`, `stage`, `found_by`, `symptom`, `severity`, `root_cause`, `fmea`, `action`, `test`, `status`; two commas in a row mean an empty cell. `check_package.py` lies in the same folder and needs only Python 3, no packages. Open a terminal in that folder (`cd ~/lab-docs`) and run the command below; on Windows type `py` instead of `python3` and the path of your folder instead of `~/lab-docs`. Before the two rows are added the script prints `0 problem(s)`.
 
 Run `python3 check_package.py ~/lab-docs` and find both errors yourself before you read the output. Then fix them honestly, not just so that the script goes quiet: FL-04 has no cause, so its status is `open`; T-13 has not run yet for FL-05, so its status is `fixed` until T-13 has run and is in `tests.csv` with its result. Run the script again.
 
@@ -247,6 +248,7 @@ The reference output of step 2 before the fix (exit code 1):
   fault FL-05: verified by T-13, which is not in tests.csv
 /home/you/lab-docs: 2 problem(s)
 ```
+**What this block is.** What the script prints for the two rows of step 2, to compare with your own run. Each indented line is one problem: the row it is in and what does not add up. The last line names the checked folder and the number of problems; `/home/you/lab-docs` is an example, and your run shows your own path. The exit code is the number a program hands back to the terminal when it ends: here 0 means no problems and 1 means there are some. On Linux or macOS, `echo $?` right after the run prints it.
 
 After the fix the script prints `0 problem(s)` and returns code 0.
 

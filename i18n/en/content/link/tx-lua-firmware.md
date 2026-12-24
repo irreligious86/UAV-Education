@@ -383,7 +383,7 @@ lua5.3 fm_harness.lua
 echo $?
 ```
 
-**Where to type this.** In a terminal on the computer (on Windows inside WSL), after `cd` into the `tools/lua` folder of the course repository; nothing is connected to the radio or the aircraft. Both programs come with the `lua5.3` package from the lab card. The first line checks the syntax of the three files without running them, the second runs the test harness, and the third prints the exit code of the harness: 0 means that every check passed.
+**Where to type this.** In a terminal on the computer (on Windows inside WSL), after `cd` into the `tools/lua` folder of the course repository; nothing is connected to the radio or the aircraft. Both programs come with the `lua5.3` package from the lab card. The first line checks the syntax of the three files without running them, the second runs the test harness, and the third prints the exit code of the harness: 0 means that every decoder case passed.
 
 `luac5.3 -p` prints nothing when the syntax is fine. The harness stubs `getValue`, `getTime`, `playTone`, `playHaptic`, `loadScript` and `lcd`, and has three parts. Part 1 runs 22 decoder cases (strings from the theory table) and ends with `decoder: 22 of 22 cases pass`. Part 2 replays sessions through `fmcall.lua`; the reference output for the first one:
 
