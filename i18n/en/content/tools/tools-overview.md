@@ -206,7 +206,7 @@ The dates are the dates of the commit under the tag; each project has its own id
 ### Step 1. Minimal installation
 1. Install Betaflight App, Mission Planner or QGroundControl: the configurator and the ground station for your firmware.
 2. Install Python 3. In an activated venv (how to create one is in "Installation order" in the theory) run `pip install pyserial pymavlink scipy matplotlib`, then `pip install orangebox` as a separate command: what it prints, and why separately, is explained in step 3.
-3. Install git and set up a `drones/` repository with the structure from "Git for configs" in the theory.
+3. Install git and set up a `drones/` repository with the structure from "Git for configs" in the theory. Run `git init` once in that folder: it turns the folder into a repository. Before the first commit git also asks who you are: `git config --global user.name "<name>"` and `git config --global user.email "<email>"`.
 4. Install a terminal program for the serial port: `picocom` from "Installation order."
 5. For ArduPilot, bring up SITL following the lesson "SITL: a drone without a drone" (`ap-sitl`).
 

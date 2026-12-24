@@ -16,7 +16,7 @@ related:
 next:
   - bf-intro
 source: i18n/en/content/tools/tools-overview.md
-source_hash: 544bce1bb970
+source_hash: d757e7cd743c
 ---
 
 ## summary
@@ -208,7 +208,7 @@ git clone --depth 1 https://github.com/ArduPilot/ardupilot && cd ardupilot && To
 ### Шаг 1. Минимальная установка
 1. Поставь Betaflight App, Mission Planner или QGroundControl: конфигуратор и наземную станцию под свою прошивку.
 2. Поставь Python 3. В активированном venv (как его создать, сказано в «Порядке установки» в теории) выполни `pip install pyserial pymavlink scipy matplotlib`, затем отдельной командой `pip install orangebox`: что она напечатает и почему отдельно, разобрано в шаге 3.
-3. Поставь git и заведи репозиторий `drones/` по структуре из «Git для конфигов» в теории.
+3. Поставь git и заведи репозиторий `drones/` по структуре из «Git для конфигов» в теории. Один раз выполни в этой папке `git init`: команда превращает папку в репозиторий. Перед первым коммитом git ещё спросит, кто ты: `git config --global user.name "<имя>"` и `git config --global user.email "<почта>"`.
 4. Поставь программу-терминал для последовательного порта: `picocom` из «Порядка установки».
 5. Для ArduPilot подними SITL по уроку «SITL: дрон без дрона» (`ap-sitl`).
 

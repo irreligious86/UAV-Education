@@ -75,7 +75,7 @@ Every column of the table is a field. These are the ones you will open most ofte
 - eight debug values, chosen with `debug_mode`: `debug[0..7]`;
 - modes, state and the failsafe phase: `flightModeFlags`, `stateFlags`, `failsafePhase` (see “Failure analysis” below);
 - GPS frames (if present);
-- events (E frames, see “How the log file is built”): arm/disarm, flight mode change, failsafe.
+- events (E frames, see “How the log file is built”): the arming beep, disarm, flight mode change.
 
 The log header contains about 190 key parameters (PIDs, rates, filters, motors), but not the whole `diff`: there is no `aux`, `serial`, OSD or failsafe, and only `diff all` is a full backup.
 
@@ -165,7 +165,7 @@ Blackbox records the internal state of the flight controller at the highest poss
 - P frames (inter): delta frames that rely on prediction.
 - G/H frames: GPS data.
 - S frames (slow): state that changes rarely. The failsafe phase and the flight mode flags are written there.
-- E frames (event): state transitions. Arming, disarming, a mode change and failsafe each leave an event.
+- E frames (event): state transitions. The arming beep, a disarm with its reason code, a flight mode change and an in-flight adjustment each leave an event. Failsafe has no event of its own: look at `failsafePhase`.
 
 Predictors and variable-length encoding are used for compression, which makes it possible to store a large amount of data at a moderate data rate.
 
