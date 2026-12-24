@@ -1,74 +1,65 @@
-// node --test tests/js — which lessons the "my firmware path" filter folds (assets/fw-filter.js).
+// node --test tests/js — which lessons the "my firmwares" filter takes out (assets/fw-filter.js).
 const test = require("node:test");
 const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
-const { isForeign, pageSkips, keepIds, foreignLast, activePath, FIRMWARES } = require("../../assets/fw-filter.js");
+const { decode, encode, isOff, keepIds, activePath, FIRMWARES } = require("../../assets/fw-filter.js");
 
-test("with Betaflight chosen, the other three firmwares fold and shared sections stay", () => {
-  for (const s of ["inav", "ardupilot", "px4"]) assert.strictEqual(isForeign(s, "betaflight"), true, s);
-  for (const s of ["betaflight", "link", "electronics", "foundation", ""]) assert.strictEqual(isForeign(s, "betaflight"), false, s);
+test("nothing stored means all four firmwares; the stored string round-trips", () => {
+  assert.deepStrictEqual(decode(""), FIRMWARES);
+  assert.deepStrictEqual(decode(undefined), FIRMWARES);
+  assert.strictEqual(encode(FIRMWARES), "");
+  assert.strictEqual(encode([]), "none");
+  assert.deepStrictEqual(decode("none"), []);
+  for (const set of [["betaflight"], ["inav", "px4"], ["betaflight", "inav", "ardupilot"]]) assert.deepStrictEqual(decode(encode(set)), set);
+  assert.strictEqual(encode(["px4", "inav"]), "inav-px4");   // the order of FIRMWARES, whatever the order of the ticks
 });
 
-test("nothing chosen or an unknown value folds nothing", () => {
-  for (const c of ["", "not-a-firmware", undefined]) assert.strictEqual(isForeign("inav", c), false, String(c));
+test("the value the old select wrote reads as only that firmware; an unknown value switches nothing off", () => {
+  assert.deepStrictEqual(decode("ardupilot"), ["ardupilot"]);
+  assert.deepStrictEqual(decode("some-other-path"), FIRMWARES);
 });
 
-test("a firmware's own hub and every path page are left as they are", () => {
-  assert.strictEqual(pageSkips("inav", "/ref/inav.html"), true);
-  assert.strictEqual(pageSkips("", "/path/px4.html"), true);
-  assert.strictEqual(pageSkips("", "/en/path/inav.html"), true);
-  assert.strictEqual(pageSkips("", "/index.html"), false);
-  assert.strictEqual(pageSkips("link", "/ref/link.html"), false);
+test("the stored string fits the settings row of the account (supabase/migrations/0008)", () => {
+  for (const set of [[], ["betaflight"], FIRMWARES, ["betaflight", "inav", "ardupilot"]]) assert.match(encode(set), /^[a-z0-9-]{0,64}$/);
 });
 
-test("a progress counter keeps own and shared lessons and ids it knows nothing about", () => {
-  const map = { "bf-pid": "betaflight", "inav-gps": "inav", "f-safety": "foundation" };
-  const ids = ["bf-pid", "inav-gps", "f-safety", "cap-x"];
-  assert.deepStrictEqual(keepIds(ids, map, "betaflight"), ["bf-pid", "f-safety", "cap-x"]);
-  assert.deepStrictEqual(keepIds(ids, map, "px4"), ["f-safety", "cap-x"]);
-  for (const c of ["", "not-a-firmware", undefined]) assert.deepStrictEqual(keepIds(ids, map, c), ids, String(c));
+test("a lesson is off only when it has firmwares and none of them is ticked", () => {
+  assert.strictEqual(isOff("ardupilot px4", ["betaflight"]), true);
+  assert.strictEqual(isOff("ardupilot px4", ["px4"]), false);
+  assert.strictEqual(isOff(["betaflight"], ["betaflight", "inav"]), false);
+  assert.strictEqual(isOff("betaflight", []), true);
+  for (const none of ["", undefined, null, [], "foundation"]) assert.strictEqual(isOff(none, []), false, String(none));   // no firmware: always there
 });
 
-test("visible lessons per firmware, counted from the manifest: all minus the other three sections", () => {
-  const sections = JSON.parse(fs.readFileSync(path.join(__dirname, "../../data/content-manifest.json"), "utf8")).sections;
-  const map = {};
-  for (const s of sections) for (const a of s.articles) map[a.id] = s.sectionKey;
-  const ids = Object.keys(map);
-  const per = (fw) => ids.filter((id) => map[id] === fw).length;
-  assert.ok(ids.length > 100);
-  for (const fw of FIRMWARES) {
-    const others = FIRMWARES.filter((f) => f !== fw).reduce((n, f) => n + per(f), 0);
-    assert.ok(per(fw) > 0 && others > 0, fw);
-    assert.strictEqual(keepIds(ids, map, fw).length, ids.length - others, fw);
+test("a progress counter keeps lessons that are on and ids it knows nothing about", () => {
+  const map = { "bf-pid": "betaflight", "nav-rtk": "ardupilot px4", "inav-gps": "inav" };
+  const ids = ["bf-pid", "nav-rtk", "inav-gps", "f-safety", "cap-x"];
+  assert.deepStrictEqual(keepIds(ids, map, ["betaflight"]), ["bf-pid", "f-safety", "cap-x"]);
+  assert.deepStrictEqual(keepIds(ids, map, ["px4", "inav"]), ["nav-rtk", "inav-gps", "f-safety", "cap-x"]);
+  assert.deepStrictEqual(keepIds(ids, map, []), ["f-safety", "cap-x"]);
+  assert.deepStrictEqual(keepIds(ids, map, FIRMWARES), ids);
+});
+
+test("data/firmware-tags.json: known firmwares only, and every lesson of a firmware's own section lists that firmware", () => {
+  const root = path.join(__dirname, "../..");
+  const tags = JSON.parse(fs.readFileSync(path.join(root, "data/firmware-tags.json"), "utf8")).lessons;
+  const sections = JSON.parse(fs.readFileSync(path.join(root, "data/content-manifest.json"), "utf8")).sections;
+  const known = new Set();
+  for (const s of sections) for (const a of s.articles) {
+    known.add(a.id);
+    if (FIRMWARES.includes(s.sectionKey)) assert.ok((tags[a.id] || []).includes(s.sectionKey), `${a.id}: must list ${s.sectionKey}`);
   }
-  assert.strictEqual(keepIds(ids, map, "").length, ids.length);
+  for (const [id, list] of Object.entries(tags)) {
+    assert.ok(known.has(id), `${id}: no such lesson`);
+    assert.ok(list.length > 0 && list.every((f) => FIRMWARES.includes(f)), `${id}: ${list}`);
+    assert.strictEqual(new Set(list).size, list.length, `${id}: repeated firmware`);
+  }
 });
 
-test("search and quick-jump results: other firmwares always after the rest, the ranking kept inside each part", () => {
-  const hits = [["m/inav-gps.html", "", "", "inav"], ["m/bf-pid.html", "", "", "betaflight"], ["path/px4.html", "", "", ""],
-    ["m/px4-ekf.html", "", "", "px4"], ["m/f-safety.html", "", "", "foundation"]];
-  const sec = (it) => it[3];
-  const out = foreignLast(hits, sec, "betaflight");
-  assert.deepStrictEqual(out.map((it) => it[0]), ["m/bf-pid.html", "path/px4.html", "m/f-safety.html", "m/inav-gps.html", "m/px4-ekf.html"]);
-  const under = out.filter((it) => isForeign(sec(it), "betaflight")).length;   // the number on the bar
-  assert.strictEqual(under, 2);
-  assert.ok(out.slice(0, out.length - under).every((it) => !isForeign(sec(it), "betaflight")));
-  assert.deepStrictEqual(foreignLast(hits, sec, ""), hits);
-  assert.deepStrictEqual(foreignLast([{ type: "term" }, { section: "inav" }, { type: "capstone" }], (d) => d.section, "px4"),
-    [{ type: "term" }, { type: "capstone" }, { section: "inav" }]);   // terms and capstones have no section and stay
-});
-
-test("a prerequisite gets the tag only when it belongs to another firmware than the chosen one", () => {
-  assert.strictEqual(isForeign("betaflight", "inav"), true);
-  assert.strictEqual(isForeign("inav", "inav"), false);
-  assert.strictEqual(isForeign("foundation", "inav"), false);
-  assert.strictEqual(isForeign("betaflight", ""), false);
-});
-
-test("the lesson arrows follow ?path=, then the firmware chosen in settings, then the remembered path", () => {
-  assert.strictEqual(activePath("px4", "inav", "betaflight"), "px4");
-  assert.strictEqual(activePath(null, "inav", "betaflight"), "inav");
-  assert.strictEqual(activePath(null, "", "betaflight"), "betaflight");
-  assert.strictEqual(activePath(null, "", ""), "");
+test("the lesson arrows: ?path= first, then the only ticked firmware, then the remembered path", () => {
+  assert.strictEqual(activePath("inav", "px4", "betaflight"), "inav");
+  assert.strictEqual(activePath("", "px4", "betaflight"), "px4");
+  assert.strictEqual(activePath("", "", "betaflight"), "betaflight");
+  assert.strictEqual(activePath("", "", ""), "");
 });

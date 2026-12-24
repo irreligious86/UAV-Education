@@ -42,10 +42,10 @@
   <script src="../assets/notes.js" defer></script>
   <script src="../assets/nav.js" defer></script>
 </head>
-<body class="gc-root page-wide" data-base="../" data-root="../">
+<body class="gc-root page-wide" data-base="../" data-root="../" data-fw-page="inav">
   <header class="site-header">
     <div class="gc-container site-header__inner">
-      <a class="site-brand" href="../index.html"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Education</span></a>
+      <a class="site-brand" href="../pages/about.html" title="О курсе"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Education</span></a>
       <nav class="gc-nav" aria-label="Разделы сайта">
         <a href="../index.html" data-nav="course" aria-current="page">Курс</a>
         <a href="../ref/index.html" data-nav="ref">Справочник</a>
@@ -53,13 +53,15 @@
         <a href="../pages/fails.html" data-nav="fails">Фейлы</a>
         <a href="../pages/search.html" data-nav="search">Поиск</a>
       </nav>
-      <button type="button" class="quick-open" data-quick-open hidden aria-label="Быстрый переход" title="Быстрый переход"><span aria-hidden="true">⌕</span><kbd aria-hidden="true">/</kbd></button>
+      <button type="button" class="quick-open" data-quick-open hidden aria-label="Перейти к уроку по названию" title="Перейти к уроку по названию (клавиша /)"><span aria-hidden="true">⌕</span><span class="quick-open__label">Перейти к уроку</span><kbd aria-hidden="true">/</kbd></button>
       <label class="site-lang"><span class="visually-hidden">Язык</span><select data-lang-select aria-label="Язык"><option value="en" lang="en">EN · English</option><option value="uk" lang="uk">UK · Українська</option><option value="ru" lang="ru" selected>RU · Русский</option></select></label>
       <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="Настройки" title="Настройки"><span aria-hidden="true">⚙</span></summary>
         <div class="site-settings__panel">
           <label class="site-settings__row site-settings__lang"><span class="gc-label gc-muted">Язык</span><select data-lang-select><option value="en" lang="en">EN · English</option><option value="uk" lang="uk">UK · Українська</option><option value="ru" lang="ru" selected>RU · Русский</option></select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">Оформление</span><select data-setting="theme"><option value="dark">Штатный — зелёный, по умолчанию</option><option value="blue-horizon">Высотный — сине-голубой</option><option value="pcb">Плата — паяльная маска и медь</option><option value="amber-crt">Янтарный терминал</option><option value="neural">Нейроядро — фиолетовый</option><option value="cryo">Криорежим — холодная сталь</option><option value="night-ops">Ночной вылет — красная подсветка</option><option value="daylight">Дневной — светлый чертёж</option><option value="contrast">Высокий контраст</option><option value="soft-light">Мягкий — светлый</option><option value="soft-dark">Мягкий — тёмный</option></select></label>
-          <label class="site-settings__row"><span class="gc-label gc-muted">Мой путь по прошивке</span><select data-setting="firmwarePath"><option value="">не выбран</option><option value="betaflight">Betaflight</option><option value="inav">INAV</option><option value="ardupilot">ArduPilot</option><option value="px4">PX4</option></select></label>
+          <fieldset class="site-settings__fw"><legend class="gc-label gc-muted">Мои прошивки</legend><label class="acc-check"><input type="checkbox" data-fw-toggle="betaflight" checked> Betaflight</label><label class="acc-check"><input type="checkbox" data-fw-toggle="inav" checked> INAV</label><label class="acc-check"><input type="checkbox" data-fw-toggle="ardupilot" checked> ArduPilot</label><label class="acc-check"><input type="checkbox" data-fw-toggle="px4" checked> PX4</label>
+            <p class="gc-muted site-settings__note">Уроки снятых прошивок убираются со страниц. Общие уроки остаются всегда.</p>
+            <p class="site-settings__apply"><button type="button" class="gc-tag" data-state="ok" data-fw-apply disabled>Применить</button> <span class="gc-muted" data-fw-apply-note aria-live="polite"></span></p></fieldset>
           <label class="acc-check"><input type="checkbox" data-lesson-tips checked> Показывать подсказки к ссылкам на уроки</label>
           <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> Открывать курс сразу на уроке, где я остановился</label>
           <label class="acc-check user-only"><input type="checkbox" data-setting="notesPanel"> Открывать панель конспекта на странице урока</label>
@@ -75,7 +77,7 @@
       <p class="gc-label gc-muted sheet-code">UAV-EDU // ROUTE INAV</p>
       <h1 class="gc-display">INAV</h1>
       <p class="home-hero__lead">Перейти от ручного полёта к удержанию позиции, возврату домой и миссиям; настроить крыло.</p>
-      <div class="home-hero__stats"><span class="gc-tag" data-path-total="38">38 шагов</span><button type="button" class="gc-tag" data-fw-set="inav" hidden>Сделать моей прошивкой</button></div>
+      <div class="home-hero__stats"><span class="gc-tag" data-path-total="38">38 шагов</span></div>
       <p class="gc-label gc-muted progress-ui">Твой прогресс <span data-progress-label="f-physics,f-mechanics,f-aero-props,f-electricity-101,f-power,f-fc-sensors,f-safety,f-regulations,tools-overview,eng-method-101,link-protocols,link-edgetx,link-elrs-start,link-elrs,rf-antennas,f-motors-esc,link-vtx,aero-wing,aero-stability,inav-intro,inav-gps,inav-setup-scratch,inav-sensors-extra,inav-cli-backup,inav-mc-tuning,inav-blackbox,inav-setup-wing,inav-osd-hd,inav-adjustments,inav-telemetry-gcs,inav-missions,inav-wing,inav-geozones-landing,inav-mixer-vtol,inav-ipf,inav-led-pinio-beeper,diag-troubleshooting,diag-logs" data-fw-all></span></p>
       <div class="gc-progress" role="progressbar" aria-label="Прогресс по пути" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="f-physics,f-mechanics,f-aero-props,f-electricity-101,f-power,f-fc-sensors,f-safety,f-regulations,tools-overview,eng-method-101,link-protocols,link-edgetx,link-elrs-start,link-elrs,rf-antennas,f-motors-esc,link-vtx,aero-wing,aero-stability,inav-intro,inav-gps,inav-setup-scratch,inav-sensors-extra,inav-cli-backup,inav-mc-tuning,inav-blackbox,inav-setup-wing,inav-osd-hd,inav-adjustments,inav-telemetry-gcs,inav-missions,inav-wing,inav-geozones-landing,inav-mixer-vtol,inav-ipf,inav-led-pinio-beeper,diag-troubleshooting,diag-logs" data-fw-all style="--gc-value: 0%"></div>
       <p class="path-continue"><a class="gc-card" data-path-continue="inav" data-path-steps="f-physics|1|Как летает мультиротор;;f-mechanics|1|Механика полёта: силы, моменты, уравнения движения;;f-aero-props|1|Аэродинамика пропеллера и подбор силовой установки;;f-electricity-101|1|Электричество и измерения 101;;f-power|1|Питание: LiPo, Li-Ion, BEC;;f-fc-sensors|1|Полётный контроллер и сенсоры;;f-safety|1|Безопасность и предполётный чек;;f-regulations|1|Правила, зоны и ответственность оператора;;tools-overview|1|Инструменты: Configurator, GCS, git;;eng-method-101|1|Инженерный метод 101: требования, архитектура, тесты, документация;;link-protocols|1|SBUS, CRSF и инверсия UART;;link-edgetx|1|Пульт на EdgeTX: модели, миксы, телеметрия и модули;;link-elrs-start|1|ExpressLRS с нуля: железо, прошивка, бинд, полётный контроллер;;link-elrs|1|ExpressLRS: packet rate, телеметрия, LQ;;rf-antennas|1|Антенны, поляризация и диаграммы направленности;;f-motors-esc|1|Моторы, ESC и DShot;;link-vtx|1|VTX-таблицы и смена видеоканала;;aero-wing|1|Аэродинамика крыла и самолётные режимы;;aero-stability|1|Самолёт: устойчивость, центровка, статический запас, поляра;;inav-intro|1|Введение в INAV;;inav-gps|1|GPS, компас и RTH в INAV;;inav-setup-scratch|1|INAV с нуля: GPS-квадрокоптер;;inav-sensors-extra|1|Дополнительные датчики INAV: дальномер и SURFACE, оптический поток, пито, температура;;inav-cli-backup|1|CLI INAV: все команды, diff/dump и профили, бэкап, восстановление и переезд 7 → 8 → 9;;inav-mc-tuning|1|Настройка мультиротора в INAV: PID, рейты, фильтры, EZ Tune и навигационные PID;;inav-blackbox|1|Логи INAV: Blackbox, разбор навигации и failsafe, свой скрипт на CSV;;inav-setup-wing|1|INAV с нуля: крыло;;inav-osd-hd|1|OSD в INAV: аналог и HD (DJI O3/O4, Walksnail, HDZero), раскладки, тревоги, свои элементы;;inav-adjustments|1|Подстройки в полёте INAV: adjrange, стик-команды, профили, OSD-меню;;inav-telemetry-gcs|1|Телеметрия и связь INAV: CRSF/SmartPort/LTM/MAVLink, MSP RC, Bluetooth и наземные станции;;inav-missions|1|Миссии INAV: waypoints и CLI wp;;inav-wing|1|Крыло на INAV: миксер, автозапуск, autotune;;inav-geozones-landing|1|Геозоны, safehome, trackback и автопосадка крыла в INAV;;inav-mixer-vtol|1|Миксер INAV целиком: mmix/smix, выходы и таймеры, флапероны, подвесы, mixer profiles и VTOL;;inav-ipf|1|INAV Programming Framework;;inav-led-pinio-beeper|1|Свет, PINIO, пищалка и триггер камеры в INAV;;diag-troubleshooting|1|Дерево диагностики: дрон не взлетает;;diag-logs|1|Разбор лога после инцидента: один порядок для Betaflight, INAV, ArduPilot и PX4" hidden></a></p>
@@ -200,87 +202,87 @@
         <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">STG-03</b> Этап 3</span> <a class="track__up" href="#stages">↑ к карте</a></p>
         <h2 class="gc-title">INAV</h2>
         <ol class="track__modules">
-          <li class="track-module" data-module-id="inav-intro" data-section="inav">
+          <li class="track-module" data-module-id="inav-intro" data-section="inav" data-fw="inav">
             <span class="track-module__num">20</span>
             <a class="track-module__title" href="../m/inav-intro.html?path=inav">Введение в INAV</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L1 — Оператор">L1</span><span class="gc-tag">~2 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-gps" data-section="inav">
+          <li class="track-module" data-module-id="inav-gps" data-section="inav" data-fw="inav">
             <span class="track-module__num">21</span>
             <a class="track-module__title" href="../m/inav-gps.html?path=inav">GPS, компас и RTH в INAV</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-setup-scratch" data-section="inav">
+          <li class="track-module" data-module-id="inav-setup-scratch" data-section="inav" data-fw="inav">
             <span class="track-module__num">22</span>
             <a class="track-module__title" href="../m/inav-setup-scratch.html?path=inav">INAV с нуля: GPS-квадрокоптер</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~7 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-sensors-extra" data-section="inav">
+          <li class="track-module" data-module-id="inav-sensors-extra" data-section="inav" data-fw="inav">
             <span class="track-module__num">23</span>
             <a class="track-module__title" href="../m/inav-sensors-extra.html?path=inav">Дополнительные датчики INAV: дальномер и SURFACE, оптический поток, пито, температура</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-cli-backup" data-section="inav">
+          <li class="track-module" data-module-id="inav-cli-backup" data-section="inav" data-fw="inav">
             <span class="track-module__num">24</span>
             <a class="track-module__title" href="../m/inav-cli-backup.html?path=inav">CLI INAV: все команды, diff/dump и профили, бэкап, восстановление и переезд 7 → 8 → 9</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~4.5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-mc-tuning" data-section="inav">
+          <li class="track-module" data-module-id="inav-mc-tuning" data-section="inav" data-fw="inav">
             <span class="track-module__num">25</span>
             <a class="track-module__title" href="../m/inav-mc-tuning.html?path=inav">Настройка мультиротора в INAV: PID, рейты, фильтры, EZ Tune и навигационные PID</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~6 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-blackbox" data-section="inav">
+          <li class="track-module" data-module-id="inav-blackbox" data-section="inav" data-fw="inav">
             <span class="track-module__num">26</span>
             <a class="track-module__title" href="../m/inav-blackbox.html?path=inav">Логи INAV: Blackbox, разбор навигации и failsafe, свой скрипт на CSV</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-setup-wing" data-section="inav">
+          <li class="track-module" data-module-id="inav-setup-wing" data-section="inav" data-fw="inav">
             <span class="track-module__num">27</span>
             <a class="track-module__title" href="../m/inav-setup-wing.html?path=inav">INAV с нуля: крыло</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~7 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-osd-hd" data-section="inav">
+          <li class="track-module" data-module-id="inav-osd-hd" data-section="inav" data-fw="inav">
             <span class="track-module__num">28</span>
             <a class="track-module__title" href="../m/inav-osd-hd.html?path=inav">OSD в INAV: аналог и HD (DJI O3/O4, Walksnail, HDZero), раскладки, тревоги, свои элементы</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~4.5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-adjustments" data-section="inav">
+          <li class="track-module" data-module-id="inav-adjustments" data-section="inav" data-fw="inav">
             <span class="track-module__num">29</span>
             <a class="track-module__title" href="../m/inav-adjustments.html?path=inav">Подстройки в полёте INAV: adjrange, стик-команды, профили, OSD-меню</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~3.5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-telemetry-gcs" data-section="inav">
+          <li class="track-module" data-module-id="inav-telemetry-gcs" data-section="inav" data-fw="inav">
             <span class="track-module__num">30</span>
             <a class="track-module__title" href="../m/inav-telemetry-gcs.html?path=inav">Телеметрия и связь INAV: CRSF/SmartPort/LTM/MAVLink, MSP RC, Bluetooth и наземные станции</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-missions" data-section="inav">
+          <li class="track-module" data-module-id="inav-missions" data-section="inav" data-fw="inav">
             <span class="track-module__num">31</span>
             <a class="track-module__title" href="../m/inav-missions.html?path=inav">Миссии INAV: waypoints и CLI wp</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~2 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-wing" data-section="inav">
+          <li class="track-module" data-module-id="inav-wing" data-section="inav" data-fw="inav">
             <span class="track-module__num">32</span>
             <a class="track-module__title" href="../m/inav-wing.html?path=inav">Крыло на INAV: миксер, автозапуск, autotune</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~4 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-geozones-landing" data-section="inav">
+          <li class="track-module" data-module-id="inav-geozones-landing" data-section="inav" data-fw="inav">
             <span class="track-module__num">33</span>
             <a class="track-module__title" href="../m/inav-geozones-landing.html?path=inav">Геозоны, safehome, trackback и автопосадка крыла в INAV</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-mixer-vtol" data-section="inav">
+          <li class="track-module" data-module-id="inav-mixer-vtol" data-section="inav" data-fw="inav">
             <span class="track-module__num">34</span>
             <a class="track-module__title" href="../m/inav-mixer-vtol.html?path=inav">Миксер INAV целиком: mmix/smix, выходы и таймеры, флапероны, подвесы, mixer profiles и VTOL</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~6 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-ipf" data-section="inav">
+          <li class="track-module" data-module-id="inav-ipf" data-section="inav" data-fw="inav">
             <span class="track-module__num">35</span>
             <a class="track-module__title" href="../m/inav-ipf.html?path=inav">INAV Programming Framework</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L3 — Специалист">L3</span><span class="gc-tag">~3 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
           </li>
-          <li class="track-module" data-module-id="inav-led-pinio-beeper" data-section="inav">
+          <li class="track-module" data-module-id="inav-led-pinio-beeper" data-section="inav" data-fw="inav">
             <span class="track-module__num">36</span>
             <a class="track-module__title" href="../m/inav-led-pinio-beeper.html?path=inav">Свет, PINIO, пищалка и триггер камеры в INAV</a>
             <span class="track-module__tags"><span class="gc-tag sec-chip" data-section="inav">INAV</span><span class="gc-tag" title="L2 — Интегратор">L2</span><span class="gc-tag">~3.5 ч</span><span class="gc-tag" data-state="ok" data-done-badge hidden></span></span>
@@ -300,7 +302,7 @@
     <h2 class="gc-title section-title">Итоговые проекты</h2><a class="gc-card capstone-card" href="../cap/cap-inav-gps.html" data-module-id="cap-inav-gps"><p class="gc-label gc-muted">Итоговый проект</p><strong>INAV-аппарат с нуля</strong><div class="gc-muted">Квадрокоптер или крыло на INAV, настроенный с пустой платы: миссия из 5 точек и проверенный failsafe с возвратом домой</div><div class="gc-card__meta"><span class="gc-tag" data-state="ok" data-done-badge hidden></span></div></a><p class="track__control"><a href="../pages/qualification.html?dir=inav">Практическая квалификация</a> <span class="gc-muted">— приёмка итоговых проектов: обязательные пункты, рубрика, защита</span></p>
   </main>
   <footer class="gc-container site-footer gc-muted">
-    <p>Открытый курс · <a href="https://github.com/irreligious86/UAV-Education">исходники на GitHub</a> · <a href="https://github.com/irreligious86/UAV-Education/blob/main/ROADMAP.md">план развития</a> · <a href="../curriculum/curriculum.html">для разработчика</a> · <a href="../curriculum/growth.html">рост курса</a> · CC BY-NC-SA 4.0</p>
+    <p>Открытый курс · <a href="https://github.com/irreligious86/UAV-Education">проект на GitHub</a><span data-staff-only hidden> · <a href="https://github.com/irreligious86/UAV-Education/blob/main/ROADMAP.md">план развития</a> · <a href="../curriculum/curriculum.html">для разработчика</a> · <a href="../curriculum/growth.html">рост курса</a></span> · © 2026 <a href="https://github.com/irreligious86">irreligious86</a> · CC BY-NC-SA 4.0</p>
   </footer>
 </body>
 </html>

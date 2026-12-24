@@ -84,7 +84,10 @@ The unit is added in parentheses, for example `time (us)`. The gyro is output in
 
 A positive I_yaw means that the pair 1+4 works harder. With props-in its props spin clockwise (viewed from above), and their reaction turns the frame counterclockwise. If the pattern is pure yaw (I_pitch ≈ I_roll ≈ 0), the controller is canceling a disturbance torque that pulls the nose to the right; with props-out it is the other way around. If all three indices have the same magnitude, it is a weak motor of that pair, and there is no disturbance torque: the thrusts are equal, so the reactions are equal too. There is a quick cross-check against the controller: with linearization off (`thrust_linear` = 0), `motorMixRange` < 1 and airmode on (or throttle ≥ 50 %), a constant yaw pidSum S gives every motor ±S/10 % of travel. Without airmode at a throttle g < 0.5 the `LEGACY` mixer multiplies the correction by 0.5 + g (`applyMixerAdjustment`): at a 30 % hover that is ×0.8. So with airmode a median `axisI[2]` = 20 (P, D and F are near zero in hover) corresponds to a diagonal difference of 4 percentage points; at p̄ = 38 % that is I_yaw ≈ 10.5 %.
 
-**A course guideline** (not a firmware value): |I| ≤ 2 % is normal for an assembled aircraft; at 2–5 %, see whether it repeats from flight to flight; at more than 5 % consistently in several logs, look for a mechanical cause before any tuning.
+**A course guideline** (not a firmware value):
+- |I| ≤ 2 % is normal for an assembled aircraft
+- at 2–5 %, see whether it repeats from flight to flight
+- at more than 5 % consistently in several logs, look for a mechanical cause before any tuning
 
 ### Signatures of the causes
 The four medians are tied to four quantities: the collective throttle and the three indices. Every cause leaves its own pattern.
@@ -393,7 +396,13 @@ Decode the log: `blackbox_decode LOG00001.BFL`. Without `--index` all the logs o
 
 **The field; the props go on here.** Calm air or wind of no more than 3–4 m/s (a course guideline), a height of 2–3 m, an open area with nobody within 15 m (30 m for 7″+), Blackbox ≥ 1 kHz, ANGLE or ACRO as you prefer, one mode in all the flights. The program: 20 s of hover, 15 s of level straight flight, landing. Repeat on a second battery. If I_yaw or I_pitch is above 5 % in both logs, do the swap test. First swap the props of the suspect corner and its diagonal partner: motors 1 and 4 (and 2 and 3) have the same rotation, so the props are interchangeable. A flight, a log. If the imbalance did not move with the prop, swap the motors (the ESCs stay on their pads). **Right after swapping the motors, check the direction in the Motors tab without props:** the rotation is set by the ESC setting and the phase order at the pad, not by the motor itself, and the swapped motor may spin the other way. Then a flight, a log. If it moved with the motor, it is the motor; if it stayed in place even after that, it is the ESC, the arm or the mount.
 
-**Abort the flight and land if:** the aircraft drifts or spins and the stick cannot hold it; the hover throttle is above 60 % (a course guideline: a mistake in the mass or the props); you hear rattling or a new sound; after landing you cannot keep a finger on a motor for 5 s; one motor in the hover log is above 80 % of travel (the numbers are course guidelines). After a swap test the first takeoff is a short hop to 1 m: it is easy to get a prop direction wrong during the swap.
+**Abort the flight and land if:**
+- the aircraft drifts or spins and the stick cannot hold it
+- the hover throttle is above 60 % (a course guideline: a mistake in the mass or the props)
+- you hear rattling or a new sound
+- after landing you cannot keep a finger on a motor for 5 s
+- one motor in the hover log is above 80 % of travel (the numbers are course guidelines)
+After a swap test the first takeoff is a short hop to 1 m: it is easy to get a prop direction wrong during the swap.
 
 Self-check: the lab is complete when:
 - **Calculation (the main path):** 876 with `158,2047` = 38.01 %, with `48,2047` = 41.42 %, with `motor_output_limit = 80` = 48.22 % (±0.01).
