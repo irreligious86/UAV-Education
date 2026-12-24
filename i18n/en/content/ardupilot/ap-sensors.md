@@ -380,7 +380,10 @@ Result.
 - (e) To the threshold: (20000 − 5000) − 6000 = 9000 mAh; 9000 / 54 000 h = 0.1667 h = **10.0 min**.
 
 ### Step 4. Choosing a method and three mistakes
-(a) Name the compass calibration method and the monitor layout for three vehicles: A is a 5″ quadcopter, the compass in the GPS module 3 cm above the battery, one battery, a current sensor on the board; B is a 25 kg octocopter, the compass on a 15 cm mast, two batteries with sensors and an avionics battery; C is a VTOL wing that takes two people to lift, the compass in a wingtip, a 6S power battery and a 3S avionics battery, an MS4525 tube.
+(a) Name the compass calibration method and the monitor layout for three vehicles:
+- A is a 5″ quadcopter, the compass in the GPS module 3 cm above the battery, one battery, a current sensor on the board
+- B is a 25 kg octocopter, the compass on a 15 cm mast, two batteries with sensors and an avionics battery
+- C is a VTOL wing that takes two people to lift, the compass in a wingtip, a 6S power battery and a 3S avionics battery, an MS4525 tube
 
 (b) Find the mistakes in the excerpt for vehicle B:
 

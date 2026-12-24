@@ -139,7 +139,12 @@ That is, **rate/5 µs per degree** of frame tilt. For a servo that travels 90° 
 
 The rule “one timer, one protocol” is common to all three (in ArduPilot these are output groups; see the module on QuadPlane). INAV airplane servos are covered in the module on wing setup, ArduPilot gimbals in the module on payloads.
 
-**Differences from 4.5:** the names, defaults and ranges of `servo_*`, the `smix` and `servo` commands and the `servos.c` formulas are the same. Added in 2025.12: reading `SERVO5_PIN`…`SERVO8_PIN` from the board config in `pgResetFn_servoConfig()` (in 4.5 only four were assigned by default), the WING package (which includes SERVOS), logging of the servos to Blackbox (`servo[0..7]`, `blackbox_disable_servos`) and the serial gimbal `gimbal_*` (the GIMBAL port function, the GIMBAL option). The last one has nothing to do with servos.
+**Differences from 4.5:** the names, defaults and ranges of `servo_*`, the `smix` and `servo` commands and the `servos.c` formulas are the same. Added in 2025.12:
+- reading `SERVO5_PIN`…`SERVO8_PIN` from the board config in `pgResetFn_servoConfig()` (in 4.5 only four were assigned by default)
+- the WING package (which includes SERVOS)
+- logging of the servos to Blackbox (`servo[0..7]`, `blackbox_disable_servos`)
+- the serial gimbal `gimbal_*` (the GIMBAL port function, the GIMBAL option)
+The last one has nothing to do with servos.
 
 ### Place in the system
 

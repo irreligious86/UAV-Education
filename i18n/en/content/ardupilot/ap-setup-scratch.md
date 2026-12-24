@@ -30,7 +30,16 @@ One quadcopter, from a blank flight controller to a logged first hover, in a 17-
 
 ## theory
 ### The vehicle we use
-The example for the whole module: an X quad on 7" props, 1.4 kg, a 6S LiPo of 4000 mAh, an H7 flight controller with a barometer and an SD card, a 4-in-1 ESC running BLHeli32/AM32, an ELRS receiver, a GPS with a compass on a mast, analog video. A 2806.5 motor with a 7×3.5 prop gives about 1200 g of thrust (module f-aero-props), T/W ≈ 4 × 1.2 / 1.4 = 3.4, and the expected hover throttle is `MOT_THST_HOVER` ≈ 1/3.4 ≈ 0.29.
+The example for the whole module:
+- an X quad on 7" props
+- 1.4 kg
+- a 6S LiPo of 4000 mAh
+- an H7 flight controller with a barometer and an SD card
+- a 4-in-1 ESC running BLHeli32/AM32
+- an ELRS receiver
+- a GPS with a compass on a mast
+- analog video
+A 2806.5 motor with a 7×3.5 prop gives about 1200 g of thrust (module f-aero-props), T/W ≈ 4 × 1.2 / 1.4 = 3.4, and the expected hover throttle is `MOT_THST_HOVER` ≈ 1/3.4 ≈ 0.29.
 
 Version: ArduCopter 4.7 (checked against the 4.7.2 source and parameters). Names that differ from 4.6 (the full table is in module ap-intro): `ARMING_SKIPCHK` (before 4.7 it was `ARMING_CHECK`, with the opposite meaning), `RTL_ALT_M` in meters (before 4.7 it was `RTL_ALT` in centimeters), `PSC_D_ACC_P/I` (before 4.7 they were `PSC_ACCZ_P/I`, with values 10 times larger). The SITL outputs in the practice section were captured on Copter-4.6.3 and are left unedited.
 

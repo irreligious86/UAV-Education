@@ -92,7 +92,18 @@ RC loss during AUTO follows `FS_THR_ENABLE` (RTL, Land, SmartRTL…), and contin
 Ground stations save a mission as a text file in the `QGC WPL 110` format: one line per command with the number, the current flag, the frame, the command code, four parameters, latitude, longitude, altitude, and the autocontinue flag. A file like that is convenient to keep in git next to the parameters.
 
 ### Commands worth knowing by heart
-NAV: `NAV_WAYPOINT` (p1 is the delay at the waypoint, s), `NAV_TAKEOFF` (alt), `NAV_LAND`, `NAV_RETURN_TO_LAUNCH`, `NAV_LOITER_TIME/TURNS/UNLIM`, `NAV_SPLINE_WAYPOINT` (spline), `NAV_DELAY`; DO: `DO_SET_SERVO`, `DO_SET_RELAY`, `DO_DIGICAM_CONTROL`, `DO_SET_CAM_TRIGG_DIST` (a picture every N m, the basis of photogrammetry), `DO_CHANGE_SPEED`, `DO_SET_ROI` (point the gimbal or the nose), `DO_JUMP` (a loop, with a counter), `DO_LAND_START` (the entry point of a landing sequence for failsafes), `DO_SET_HOME`; CONDITION: `CONDITION_DELAY`, `CONDITION_DISTANCE`, `CONDITION_YAW`. Execution parameters: `WP_SPD` (horizontal m/s, default 10), `WP_SPD_UP/DN` (2.5 and 1.5 m/s), `WP_RADIUS_M` (waypoint radius, 2 m), `WP_ACC` (2.5 m/s²) (before 4.7, `WPNAV_SPEED`, `WPNAV_SPEED_UP/DN`, `WPNAV_RADIUS`, `WPNAV_ACCEL` in cm/s, cm, and cm/s²), `WP_YAW_BEHAVIOR` (face the next waypoint or not), `MIS_RESTART` (0 resumes from the last command run when entering Auto, 1 restarts from the beginning), `MIS_OPTIONS` (bit 0 clears the mission on reboot; bit 1 uses the distance to land in the battery failsafe (Plane only); bit 2 continues after land), `RTL_*` for the end of the mission.
+- NAV: `NAV_WAYPOINT` (p1 is the delay at the waypoint, s), `NAV_TAKEOFF` (alt), `NAV_LAND`, `NAV_RETURN_TO_LAUNCH`, `NAV_LOITER_TIME/TURNS/UNLIM`, `NAV_SPLINE_WAYPOINT` (spline), `NAV_DELAY`
+- DO: `DO_SET_SERVO`, `DO_SET_RELAY`, `DO_DIGICAM_CONTROL`, `DO_SET_CAM_TRIGG_DIST` (a picture every N m, the basis of photogrammetry), `DO_CHANGE_SPEED`, `DO_SET_ROI` (point the gimbal or the nose), `DO_JUMP` (a loop, with a counter), `DO_LAND_START` (the entry point of a landing sequence for failsafes), `DO_SET_HOME`
+- CONDITION: `CONDITION_DELAY`, `CONDITION_DISTANCE`, `CONDITION_YAW`
+Execution parameters:
+- `WP_SPD` (horizontal m/s, default 10)
+- `WP_SPD_UP/DN` (2.5 and 1.5 m/s)
+- `WP_RADIUS_M` (waypoint radius, 2 m)
+- `WP_ACC` (2.5 m/s²) (before 4.7, `WPNAV_SPEED`, `WPNAV_SPEED_UP/DN`, `WPNAV_RADIUS`, `WPNAV_ACCEL` in cm/s, cm, and cm/s²)
+- `WP_YAW_BEHAVIOR` (face the next waypoint or not)
+- `MIS_RESTART` (0 resumes from the last command run when entering Auto, 1 restarts from the beginning)
+- `MIS_OPTIONS` (bit 0 clears the mission on reboot; bit 1 uses the distance to land in the battery failsafe (Plane only); bit 2 continues after land)
+- `RTL_*` for the end of the mission
 
 ### Altitudes: three frames and one mistake
 Relative (above home, `MAV_FRAME_GLOBAL_RELATIVE_ALT`, the default), absolute (above mean sea level, wrong as soon as the takeoff site changes), terrain (above terrain from SRTM data supplied by the GCS or from a rangefinder: `TERRAIN_ENABLE`, the "Terrain" frame on waypoints, and `WP_RFND_USE`/`RTL_ALT_TYPE`). The classic crash: a mission with absolute altitudes, planned for a different site 300 m higher, so the vehicle tries to go underground or into the sky. The rule (a course guideline): relative altitudes, checked in the GCS with a terrain elevation profile.

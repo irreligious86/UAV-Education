@@ -302,7 +302,12 @@ T1000 Y1000 P1060 R2000 armed=False -> PID profile 3
 The gesture works only while disarmed and only if the pitch stick is ≤ `min_check`. Check in Receiver that the stick endpoints are below 1050 and above 1900.
 
 ### Step 7. A config for your own aircraft
-The radio: AUX2 is a 3-position selector, AUX4 a momentary 3-position switch, AUX5 a pot, AUX6 a 3-position switch, and AUX7 a 3-position switch for the VTX.
+The radio:
+- AUX2 is a 3-position selector
+- AUX4 a momentary 3-position switch
+- AUX5 a pot
+- AUX6 a 3-position switch
+- AUX7 a 3-position switch for the VTX
 
 ```
 adjrange 0 0 1 900 1300 18 3 0 0

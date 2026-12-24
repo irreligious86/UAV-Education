@@ -58,7 +58,12 @@ What it does: in AltHold or Loiter it commands a series of short twitches on one
 - `AUTOTUNE_AGGR` (0.05–0.10, default 0.075 since 4.6 (0.1 in 4.5 and earlier); higher is more aggressive and more tolerant of noise, lower gives a softer tune)
 - `AUTOTUNE_MIN_D` (the lower bound for D, so it does not go to zero on a noisy vehicle)
 - `AUTOTUNE_GMBK` (new in 4.7, default 0.25: the tuned P and D gains are reduced by this fraction for extra stability margin, so the result on 4.7 is softer than on 4.6; 0 applies no reduction)
-Conditions: wind < 3 m/s, 20+ m of altitude and clear space, a full battery, the notch already set up. The result is saved only if you disarm with the switch on or in AUTOTUNE mode (the message is "AutoTune: Saved gains for …"); `RCx_OPTION = 180` lets you switch between the original and the tuned gains to compare them. The `ATUN` (summary) and `ATDE` (detail of every twitch) log messages show where it stopped; the GCS progress messages, such as "AutoTune: Roll Rate D Up 25%", are in the log too. A sign of success: the final `ATC_RAT_*_D` values are above `AUTOTUNE_MIN_D` × (1 − `AUTOTUNE_GMBK`) (0.000375 by default), because the saved D is already reduced by GMBK.
+Conditions:
+- wind < 3 m/s
+- 20+ m of altitude and clear space
+- a full battery
+- the notch already set up
+The result is saved only if you disarm with the switch on or in AUTOTUNE mode (the message is "AutoTune: Saved gains for …"); `RCx_OPTION = 180` lets you switch between the original and the tuned gains to compare them. The `ATUN` (summary) and `ATDE` (detail of every twitch) log messages show where it stopped; the GCS progress messages, such as "AutoTune: Roll Rate D Up 25%", are in the log too. A sign of success: the final `ATC_RAT_*_D` values are above `AUTOTUNE_MIN_D` × (1 − `AUTOTUNE_GMBK`) (0.000375 by default), because the saved D is already reduced by GMBK.
 
 ### Step 7. Input shaping
 `ATC_INPUT_TC` (0.15 is smooth → 0.05 is sharp; the Copter 4.7 default is 0.10, in 4.6 it was 0.15), `ATC_ACC_R/P/Y_MAX` (deg/s²; before 4.7 these were `ATC_ACCEL_R/P/Y_MAX` in cdeg/s²), `ATC_RATE_R/P/Y_MAX`, `ATC_ANG_*_P` (AutoTune sets them; you can soften them). None of this is about stability. It is about feel.
