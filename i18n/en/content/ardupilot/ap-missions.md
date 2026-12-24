@@ -134,10 +134,18 @@ Checks: the elevation profile, the mission time against the battery capacity (`B
 > - **Safety:** SITL work — no physical risk; the motor-failure scenario only in SITL (hexa or X8), on a real vehicle only an octocopter per `ap-heavy`: 20 m or more, no payload, nobody within 30 m, a spotter
 
 ### Step 1. A mission in SITL through the GCS
-1. Start SITL: `sim_vehicle.py -v ArduCopter --console --map`.
-2. In Mission Planner (Plan) or QGC (Plan) place a TAKEOFF to 20 m, three waypoints, and an RTL.
-3. Write the mission to the vehicle and save the `.waypoints` file.
-4. Arm, switch to AUTO, and watch. Then try switching to LOITER in the middle of the route and back to AUTO.
+1. Start SITL in a terminal, in the `ardupilot` folder (the copy built as in `ap-sitl`): `sim_vehicle.py -v ArduCopter --console --map`. `--console` and `--map` open MAVProxy windows and need a graphical desktop; without them MAVProxy runs in the terminal only, with the same commands. MAVProxy is the ground station that `sim_vehicle.py` starts by itself; it forwards telemetry to UDP port 14550 on this computer.
+2. Connect the GCS to that port: QGC on the same computer connects by itself; in Mission Planner choose UDP and port 14550, then Connect. If the GCS is on another computer, start SITL with `--out <IP_of_the_GCS_computer>:14550`.
+3. In Mission Planner (Plan) or QGC (Plan) place a TAKEOFF to 20 m, three waypoints, and an RTL.
+4. Write the mission to the vehicle and save it to a file. Mission Planner saves `.waypoints` (the `QGC WPL 110` format); QGC saves its own `.plan` format by default.
+5. Arm and AUTO, in the MAVProxy console (the terminal window where SITL runs):
+```
+arm throttle
+mode AUTO
+rc 3 1500
+```
+`rc 3 1500` raises the throttle to mid: on the ground AUTO starts the takeoff only after that (theory, "Starting and resuming"). The console shows `Mission: 1 Takeoff`, `Mission: 2 WP`, `Reached command #2`.
+6. Halfway along the route enter `mode LOITER`: the vehicle stops and hovers. Then `mode AUTO`: the mission continues from the item it was on (`MIS_RESTART` = 0). In the 4.7.2 run it looked like this: `Mission: 3 WP` → LOITER → AUTO → `Mission: 3 WP` again, `Reached command #3`.
 
 ### Step 2. The same mission from code
 The route is data, the scenario is commands. An example of uploading a route with pymavlink:
