@@ -249,8 +249,8 @@ set dshot_bidir = ON
 set motor_poles = 9
 set motor_idle = 800
 set vbat_max_cell_voltage = 440
-set vbat_min_cell_voltage = 330
-set vbat_warning_cell_voltage = 350
+set vbat_min_cell_voltage = 350
+set vbat_warning_cell_voltage = 330
 set force_battery_cell_count = 2
 set pid_process_denom = 2
 profile 0
@@ -261,7 +261,7 @@ set thrust_linear = 30
 
 Find three errors and for each one write down what the pilot will see. Answers:
 1. `motor_poles = 9`. In the designation 9N12P, nine is the stator teeth, and there are 12 magnets. Betaflight divides eRPM by the number of pole pairs, so the RPM is overstated by a factor of 12/9 = 1.33: at a real 30,000 RPM the notch will sit at 667 Hz instead of 500 Hz. Noise gets through, the motors heat up. It should be 12.
-2. `force_battery_cell_count = 2` on 1S. The thresholds are multiplied by 2: warning 7.00 V, critical 6.60 V with a 4.35 V pack. The OSD shows a cell voltage of 2.17 V and a constant LAND NOW. It should be 1.
+2. `force_battery_cell_count = 2` on 1S. The thresholds are multiplied by 2: critical 7.00 V, warning 6.60 V with a 4.35 V pack. The OSD shows a cell voltage of 2.17 V and a constant LAND NOW. It should be 1.
 3. The thresholds are swapped: the warning at 330 is below the critical at 350. By the logic of `battery.c` the WARNING state will occur only at 3.29 V, and CRITICAL right after it (the condition ≤ 3.49 V is already met). There is no early warning. It should be, for example, 340 and 320.
 
 The remaining lines are correct: DSHOT300 and `pid_process_denom = 2` are the mandatory combination for an F411 with bidir, and 440 is the right maximum for LiHV.

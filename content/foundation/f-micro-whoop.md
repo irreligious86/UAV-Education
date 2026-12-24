@@ -38,7 +38,7 @@ related:
 next:
   - bf-setup-scratch
 source: i18n/en/content/foundation/f-micro-whoop.md
-source_hash: ddc72cd32b38
+source_hash: 170bdf5a43fa
 ---
 
 ## summary
@@ -251,8 +251,8 @@ set dshot_bidir = ON
 set motor_poles = 9
 set motor_idle = 800
 set vbat_max_cell_voltage = 440
-set vbat_min_cell_voltage = 330
-set vbat_warning_cell_voltage = 350
+set vbat_min_cell_voltage = 350
+set vbat_warning_cell_voltage = 330
 set force_battery_cell_count = 2
 set pid_process_denom = 2
 profile 0
@@ -263,7 +263,7 @@ set thrust_linear = 30
 
 Найди три ошибки и для каждой запиши, что увидит пилот. Ответы:
 1. `motor_poles = 9`. В обозначении 9N12P девять — это зубцы статора, магнитов 12. Betaflight делит eRPM на число пар полюсов, поэтому обороты завышены в 12/9 = 1.33 раза: при реальных 30 000 об/мин режектор встанет на 667 Гц вместо 500 Гц. Шум проходит, моторы греются. Нужно 12.
-2. `force_battery_cell_count = 2` на 1S. Пороги умножаются на 2: тревога 7.00 В, критический 6.60 В при паке 4.35 В. В OSD напряжение банки 2.17 В и постоянный LAND NOW. Нужно 1.
+2. `force_battery_cell_count = 2` на 1S. Пороги умножаются на 2: критический 7.00 В, тревога 6.60 В при паке 4.35 В. В OSD напряжение банки 2.17 В и постоянный LAND NOW. Нужно 1.
 3. Пороги перепутаны: тревога 330 ниже критического 350. По логике `battery.c` состояние WARNING наступит только при 3.29 В, и сразу за ним CRITICAL (условие ≤ 3.49 В уже выполнено). Раннего предупреждения нет. Нужно, например, 340 и 320.
 
 Остальные строки корректны: DSHOT300 и `pid_process_denom = 2` — обязательная схема для F411 с bidir, 440 — правильный максимум для LiHV.

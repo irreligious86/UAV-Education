@@ -180,8 +180,8 @@ set dshot_bidir = ON
 set motor_poles = 9
 set motor_idle = 800
 set vbat_max_cell_voltage = 440
-set vbat_min_cell_voltage = 330
-set vbat_warning_cell_voltage = 350
+set vbat_min_cell_voltage = 350
+set vbat_warning_cell_voltage = 330
 set force_battery_cell_count = 2
 set pid_process_denom = 2
 profile 0
@@ -189,7 +189,7 @@ set vbat_sag_compensation = 100
 set thrust_linear = 30</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><strong>What this block is.</strong> A text to read, not to paste into a board: it holds three deliberate errors. It looks like what the <code>diff</code> command prints in the configurator&#x27;s CLI tab: one line per setting that differs from the defaults, in the form <code>set name = value</code>. The line that starts with <code>#</code> is a comment. <code>profile 0</code> switches to PID profile 0, and the two lines after it belong to that profile. The voltage values are in hundredths of a volt, so <code>350</code> is 3.50 V.</p>
 <p>Find three errors and for each one write down what the pilot will see. Answers:</p>
-<ol><li><code>motor_poles = 9</code>. In the designation 9N12P, nine is the stator teeth, and there are 12 magnets. Betaflight divides eRPM by the number of pole pairs, so the RPM is overstated by a factor of 12/9 = 1.33: at a real 30,000 RPM the notch will sit at 667 Hz instead of 500 Hz. Noise gets through, the motors heat up. It should be 12.</li><li><code>force_battery_cell_count = 2</code> on 1S. The thresholds are multiplied by 2: warning 7.00 V, critical 6.60 V with a 4.35 V pack. The OSD shows a cell voltage of 2.17 V and a constant LAND NOW. It should be 1.</li><li>The thresholds are swapped: the warning at 330 is below the critical at 350. By the logic of <code>battery.c</code> the WARNING state will occur only at 3.29 V, and CRITICAL right after it (the condition ≤ 3.49 V is already met). There is no early warning. It should be, for example, 340 and 320.</li></ol>
+<ol><li><code>motor_poles = 9</code>. In the designation 9N12P, nine is the stator teeth, and there are 12 magnets. Betaflight divides eRPM by the number of pole pairs, so the RPM is overstated by a factor of 12/9 = 1.33: at a real 30,000 RPM the notch will sit at 667 Hz instead of 500 Hz. Noise gets through, the motors heat up. It should be 12.</li><li><code>force_battery_cell_count = 2</code> on 1S. The thresholds are multiplied by 2: critical 7.00 V, warning 6.60 V with a 4.35 V pack. The OSD shows a cell voltage of 2.17 V and a constant LAND NOW. It should be 1.</li><li>The thresholds are swapped: the warning at 330 is below the critical at 350. By the logic of <code>battery.c</code> the WARNING state will occur only at 3.29 V, and CRITICAL right after it (the condition ≤ 3.49 V is already met). There is no early warning. It should be, for example, 340 and 320.</li></ol>
 <p>The remaining lines are correct: DSHOT300 and <code>pid_process_denom = 2</code> are the mandatory combination for an F411 with bidir, and 440 is the right maximum for LiHV.</p>
 <h4 id="perekhod-na-realnoe-zhelezo" class="md-subheading">Moving to real hardware</h4>
 <p>Props stay off until the last item.</p>
