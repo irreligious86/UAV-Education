@@ -114,6 +114,8 @@ After=uav-telemetry.service
 WantedBy=multi-user.target
 ```
 
+**What this block is.** A systemd unit file of the type target, a named group of units; its first line is a comment with the path where the file goes. Create it on the Pi with `sudo nano /etc/systemd/system/uav-optional.target`, paste the lines and save, then run `sudo systemctl daemon-reload` so that systemd reads the new file, and `sudo systemctl enable --now uav-optional.target` so that the group starts now and on every boot. `Wants=` pulls the detector in without making anything depend on it: if the detector fails, the target and the rest of the stack stay up. `After=` only sets an order, and here only for the target itself: it counts as reached after the telemetry service has started. It does not delay the detector; a detector that has to start after telemetry needs `After=uav-telemetry.service` in its own unit. `WantedBy=multi-user.target` is what `enable` uses to hook the group into the normal boot.
+
 Check: `sudo systemctl stop uav-detector`, then `systemctl is-active mavlink-router uav-telemetry` must print `active` twice. Make the detector crash in a loop (a test drop-in from `sudo systemctl edit uav-detector`: `[Service]`, an empty `ExecStart=`, then `ExecStart=/bin/false` and `Restart=on-failure`) and watch it hit the start limit in `systemctl status uav-detector` while the other two stay active.
 
 ### Step 2. Store-and-forward
@@ -127,6 +129,8 @@ B. as A plus a 5 s power cut at 120.0 s
   check: made - lost - dropped - unsent = 2941 = unique at ground 2941
 ```
 
+**What this block is.** The middle part of the report that `spool.py simulate` prints, run B: you read it and do not type it. `records made` is how many records the air side produced, `unique at ground` is how many different ones arrived, and `duplicates dropped` is how many repeats the ground threw away. The next two lines count the losses: the records not yet saved to disk at the power cut, the bytes of a half-written record removed at the restart, the records dropped because the spool was full and the records still waiting at the end. The last line is the bookkeeping check: made minus lost, dropped and unsent must equal what the ground got.
+
 Run A (a 120 s outage, no power cut) delivers all 3000 records; 198 deliveries were repeats because acks were lost, and the ground dropped them. Run B loses the 9 records written after the last `fsync` and cuts a 7-byte torn tail; nothing else. Run C shows a spool that is too small: 600 records hold 60 s at 10 Hz, the outage is 120 s, and 542 records are dropped. Size check: 120 s × 10 records/s = 1200 records; at 64 bytes each that is 77 kB, so the spool size is never a storage problem, only a decision.
 
 Then the real link. On the laptop: `python3 spool.py ground --listen 0.0.0.0:14600 > ground.txt`. On the Pi (after step 3, or in a temporary directory for now): `python3 spool.py air --spool /data/spool --ground <laptop IP>:14600`. Stop the ground side for 2 min (Ctrl+C) and start it again with `>> ground.txt`, so the file is appended to and not overwritten: the backlog arrives at the 20 records per packet the script sends. Then pull the Pi's power during a second outage, power it back and start `air` again: its first line reports the unsent records found on disk and the torn tail. Count at the ground: `sort -u -k1,1n -k2,2n ground.txt | awk '{print $1}' | uniq -c` gives the records per boot (`sort -u` drops records printed twice, because a restarted ground side forgets what it has seen); the numbers per boot must have no gaps except the last records before the cut.
@@ -137,6 +141,8 @@ Plug in the USB stick, find it with `lsblk` (here `/dev/sda`; check that it is t
 ```
 LABEL=UAVDATA  /data  ext4  defaults,noatime,nofail,x-systemd.device-timeout=5s  0  2
 ```
+
+**What this block is.** One line for the file `/etc/fstab`, the table of drives that Linux mounts at boot: add it at the end with `sudo nano /etc/fstab` and change nothing else there. Its fields are the drive, found by the label `UAVDATA` that you gave it in `mkfs.ext4`; the folder where it appears, `/data`; the file system type; the options; and two numbers, 0 and 2, for the backup tool and for the order of the disk check. Among the options `noatime` stops Linux from writing the access time on every read, `nofail` lets the boot go on when the stick is missing, and `x-systemd.device-timeout=5s` limits the wait for the stick to 5 s.
 
 `sudo mkdir /data && sudo mount -a && findmnt /data`, then `sudo chown pilot: /data` (your user from `comp-raspberry`) so the spool can write there. Copy the lab script with `sudo cp examples/store-forward/spool.py /opt/uav/` and run the spool as a service that needs the drive:
 
@@ -155,6 +161,8 @@ User=pilot
 WantedBy=multi-user.target
 ```
 
+**What this block is.** A systemd service file; its first line is a comment with the path. Create it with `sudo nano /etc/systemd/system/uav-spool.service`, paste the lines and replace `<laptop IP>` with the address of your laptop and `pilot` with your user name if it differs, then run `sudo systemctl daemon-reload`. `RequiresMountsFor=/data` makes the service wait for the drive and not start without it, `ExecStart=` is the command the service runs (the `air` side of the lab script), `Restart=always` starts it again whenever it exits, and `User=pilot` runs it as your user and not as root.
+
 `sudo systemctl enable --now uav-spool`; stop it while you run `air` by hand in step 2, so that only one process writes to `/data/spool`. Now turn on the overlay: `sudo raspi-config` → Performance Options → Overlay File System → yes, reboot. Check: `findmnt /` shows the file system type `overlay`, `cat /proc/cmdline` starts with `overlayroot=tmpfs`, and `findmnt /data` still shows `ext4` on the stick; if `/data` shows `overlay` too, overlayroot has overlaid the other `fstab` mounts as well (its `recurse` option): turn the overlay off in `raspi-config`, reboot, put `overlayroot=tmpfs:recurse=0 ` at the start of the single line in `/boot/firmware/cmdline.txt` instead, and reboot. `raspi-config` only recognises the exact text `overlayroot=tmpfs `, so it can no longer turn this overlay off; remove the word from `cmdline.txt` by hand when you need to. Write a file to your home directory and one to `/data`, reboot: the first is gone, the second is there. Boot once without the stick: the boot must finish, and only `uav-spool` must stay down: `systemctl status uav-spool` shows it inactive, and `journalctl -b | grep 'Dependency failed'` names it (a unit whose dependency failed is not listed by `systemctl --failed`). To change the system later, turn the overlay off in `raspi-config`, reboot, change, turn it on again.
 
 ### Step 4. Boot time
@@ -168,6 +176,8 @@ The overlay from step 3 is on, so every change to the system in this step and th
 RuntimeWatchdogSec=10s
 RebootWatchdogSec=2min
 ```
+
+**What this block is.** A drop-in settings file for the systemd manager itself. Create the folder first with `sudo mkdir -p /etc/systemd/system.conf.d`, then the file with `sudo nano /etc/systemd/system.conf.d/watchdog.conf`; if the overlay from step 3 is on, turn it off first, as step 4 says, or the file is gone after the reboot. `RuntimeWatchdogSec=10s` tells systemd to arm the hardware watchdog with a 10 s timeout and to keep pinging it while the system runs; when the pings stop, the hardware resets the Pi. `RebootWatchdogSec=2min` is the same guard for a reboot that hangs: after 2 min the watchdog forces it.
 
 Keep `RuntimeWatchdogSec` at 15 s or less on any Raspberry Pi: the driver wraps a larger value around (see the watchdog chain in the theory). Reboot; `systemctl show -p RuntimeWatchdogUSec` prints the value systemd uses, and `journalctl -b | grep -i watchdog` shows the device it opened. Test the levels from the top:
 
