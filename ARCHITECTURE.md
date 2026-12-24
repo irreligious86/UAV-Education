@@ -78,8 +78,8 @@ Not a publish step: `build_activity.py` turns git history into the growth data o
 `promote.yml` runs it after every green commit on `main` and publishes the files to the `activity` branch
 (one commit, replaced each time); `docs/activity/` is git-ignored.
 
-**Files every lesson changes merge by line.** `sw.js` (a hash per file) and `api/v1/search.json`, `headings.json`,
-`lessons.json` (a row per lesson) keep an unchanged line between entries, so branches that edit different
+**Files every lesson changes merge by line.** `sw.js` (a hash per file), `api/v1/search.json`, `headings.json`,
+`lessons.json` and `pages/fails.html` (a row per lesson) keep an unchanged line between entries, so branches that edit different
 lessons merge without a conflict (`tests/py/test_generated_merge.py`). After a merge still run `publish.py`:
 CI compares the result with a fresh build.
 

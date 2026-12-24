@@ -437,7 +437,7 @@ const SHARED = {
 "pages/exam.html":
 "303ffcf4dd",
 "pages/fails.html":
-"bebd11ac0e",
+"",
 "pages/firmware.html":
 "bfd2583cd4",
 "pages/formulas.html":
@@ -4085,7 +4085,7 @@ const TREES = {
 "uk/pages/exam.html":
 "35404d5782",
 "uk/pages/fails.html":
-"3896486f8d",
+"",
 "uk/pages/firmware.html":
 "fedca099d2",
 "uk/pages/formulas.html":
@@ -5291,7 +5291,7 @@ const TREES = {
 "en/pages/exam.html":
 "72c7351278",
 "en/pages/fails.html":
-"12d15c645b",
+"",
 "en/pages/firmware.html":
 "f4d4167472",
 "en/pages/formulas.html":

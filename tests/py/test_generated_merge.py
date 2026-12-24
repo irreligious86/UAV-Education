@@ -43,12 +43,23 @@ def test_index_entries_of_neighbouring_lessons_merge(tmp_path, tree, name):
     assert "OURS" in out and "THEIRS" in out
 
 
+@pytest.mark.parametrize("tree", ["", "en/", "uk/"])
+def test_failure_log_of_neighbouring_lessons_merges(tmp_path, tree):
+    text = (ROOT / f"{tree}pages/fails.html").read_text(encoding="utf-8")
+    lines = text.split("\n")
+    rows = [i for i, l in enumerate(lines) if l.startswith('<details class="fails__module"')]
+    edit = lambda i, mark: "\n".join(l + mark if n == i else l for n, l in enumerate(lines))
+    code, out = merge(tmp_path, text, edit(rows[10], "<!--A-->"), edit(rows[11], "<!--B-->"))
+    assert code == 0 and "<!--A-->" in out and "<!--B-->" in out
+
+
 def test_worker_does_not_hash_the_indexes_rebuilt_from_every_lesson():
     # their hash would differ from both parents after a merge, so every pair of branches would conflict on it
     sw = (ROOT / "sw.js").read_text(encoding="utf-8")
     for tree in ("", "en/", "uk/"):
         for name in ("search", "headings", "lessons"):
             assert f'"{tree}api/v1/{name}.json":\n""' in sw
+        assert f'"{tree}pages/fails.html":\n""' in sw
 
 
 def test_growth_data_is_not_tracked():

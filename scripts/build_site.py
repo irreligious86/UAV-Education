@@ -1685,9 +1685,10 @@ def render_fails(model: dict) -> str:
         if mods:
             total += n_group
             toc.append((g["kind"] == "track", f'<a class="fails__jump" href="#fails-{esc(g["id"])}"><span>{esc(g["title"])}</span><span class="fails__count">{n_group}</span></a>'))
+            # a lesson per line with an empty line between, like json_rows: branches merge without a conflict
             sections.append(
                 f'<section class="fails__group" id="fails-{esc(g["id"])}"><h2>{esc(g["title"])} <span class="fails__count">{n_group}</span></h2>'
-                f'{"".join(mods)}</section>'
+                + "\n\n" + "\n\n".join(mods) + "\n\n</section>"
             )
     body = f"""    <p class="gc-breadcrumb"><a href="../ref/index.html">{_("Справочник")}</a><span>{_("Журнал ошибок и фейлов")}</span></p>
     <h1 class="gc-display">{_("Журнал ошибок и фейлов")}</h1>
@@ -2568,10 +2569,11 @@ def write_pwa() -> None:
             files.append(f.relative_to(ROOT).as_posix())
 
     def listing(rels: list[str]) -> str:
-        # no hash for the manifest (written below) and for the indexes collected from every lesson: after a merge
+        # no hash for the manifest (written below) and for the files collected from every lesson: after a merge
         # their hash would match neither branch, and the lesson pages behind them are hashed anyway
         def digest(rel: str) -> str:
-            if rel == "manifest.webmanifest" or rel.endswith(tuple(f"api/v1/{n}.json" for n in ("search", "headings", "lessons"))):
+            if rel == "manifest.webmanifest" or rel.endswith(
+                    ("api/v1/search.json", "api/v1/headings.json", "api/v1/lessons.json", "pages/fails.html")):
                 return ""
             return hashlib.sha1((ROOT / rel).read_bytes()).hexdigest()[:10]
         return "{\n" + ",\n".join(f'{json.dumps(rel, ensure_ascii=False)}:\n"{digest(rel)}"' for rel in rels) + "\n}"
