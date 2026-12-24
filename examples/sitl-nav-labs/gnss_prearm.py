@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""est-gnss lab: which GNSS check blocks arming in ArduCopter 4.7.2 SITL.
+"""est-gnss lab: which GNSS check blocks arming in ArduCopter 4.7.2 SITL. SITL only: never point this script at a real flight controller, it arms.
 Waits 40 s, then tries to arm in LOITER every 3 s for 20 s; prints PreArm/EKF/GPS messages and the
 GPS_RAW_INT fields (fix, sats, eph=HDOP*100, h_acc).  usage: gnss_prearm.py --port 5810"""
 import argparse, time

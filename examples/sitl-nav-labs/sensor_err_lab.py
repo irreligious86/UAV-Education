@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """ap-ekf step 5: inject IMU biases and lose GPS, or fly with a rotated compass (ArduCopter 4.7.3 SITL).
+SITL only: never point this script at a real flight controller, it arms and takes off by itself.
 
 The same bias goes to both simulated IMUs (SIM_ACC1/2_BIAS, SIM_GYR1/2_BIAS), so EKF3 does not simply
 switch lanes. Flight: GUIDED takeoff to 20 m, LOITER, then

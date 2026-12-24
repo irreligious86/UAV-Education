@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Arm, take off, fly a 20 m square in GUIDED mode and land. ArduPilot SITL or a real vehicle
-with GUIDED available (use with extreme care on hardware)."""
+"""Arm, take off, fly a 20 m square in GUIDED mode and land.
+SITL only: never point this script at a real flight controller, it arms and takes off by itself."""
 import argparse, math, time
 from pymavlink import mavutil
 
