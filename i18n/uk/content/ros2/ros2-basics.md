@@ -19,7 +19,7 @@ related:
 next:
   - ros2-px4
 source: i18n/en/content/ros2/ros2-basics.md
-source_hash: 544e9096a450
+source_hash: 2ab1ee240538
 ---
 
 ## summary
@@ -40,14 +40,14 @@ DDS сам знаходить учасників у мережі (discovery) в 
 ### QoS: чому підписка мовчить
 Кожен видавець і підписник мають профіль QoS: **reliability** (RELIABLE/BEST_EFFORT), **durability** (VOLATILE/TRANSIENT_LOCAL — чи отримає пізній підписник останнє повідомлення), **history/depth** (скільки зберігати), deadline, lifespan, liveliness. Зв'язок встановлюється лише за **сумісних** профілів, і несумісність не спричиняє помилки — підписник просто нічого не отримує (у лозі може з'явитися попередження «incompatible QoS»).
 
-Головне правило: видавець BEST_EFFORT + підписник RELIABLE = зв'язку немає. PX4 публікує `/fmu/out/*` як BEST_EFFORT (і TRANSIENT_LOCAL), а підписник ROS 2 типово RELIABLE. Тому підписку на PX4 роблять профілем `qos_profile_sensor_data` (BEST_EFFORT) або явним `QoSProfile`. Навіщо BEST_EFFORT для телеметрії: якщо пакет загубився у Wi-Fi, повтор старого положення марний, потрібне наступне — та сама логіка, що UDP проти TCP у модулі mav-routing.
+Головне правило: видавець BEST_EFFORT + підписник RELIABLE = зв'язку немає. Те саме з видавцем VOLATILE і підписником TRANSIENT_LOCAL: підписник не повинен вимагати більше, ніж пропонує видавець. PX4 публікує `/fmu/out/*` як BEST_EFFORT (і TRANSIENT_LOCAL), а підписник ROS 2 типово RELIABLE. Тому підписку на PX4 роблять профілем `qos_profile_sensor_data` (BEST_EFFORT) або явним `QoSProfile`. Навіщо BEST_EFFORT для телеметрії: якщо пакет загубився у Wi-Fi, повтор старого положення марний, потрібне наступне — та сама логіка, що UDP проти TCP у модулі mav-routing.
 
-Перевірка: `ros2 topic info -v /fmu/out/vehicle_status_v4` (PX4 1.18; в 1.16–1.17 — `_v1`) покаже профілі обох сторін.
+Перевірка: `ros2 topic info -v /fmu/out/vehicle_status_v4` (PX4 1.18; в 1.16–1.17 — `_v1`) покаже профілі обох сторін. У контейнері курсу стоїть PX4 1.16: там імена — `/fmu/out/vehicle_status_v1` і `/fmu/out/vehicle_local_position` (без суфікса).
 
 {{diagram:ros2-qos|Сумісність reliability: BEST_EFFORT-видавець не з'єднується з RELIABLE-підписником — мовчки.}}
 
 ### Системи координат: REP-103 і REP-105
-ROS живе в **ENU** (світ) і **FLU** (корпус) — REP-103; автопілоти — у NED/FRD. Це головне джерело помилок інтеграції (модуль math-linalg-rot): x/y міняються місцями, z змінює знак, рискання ψ_enu = 90° − ψ_ned, кватерніони в ROS зберігаються як (x, y, z, w). REP-105 задає стандартні фрейми: `map` (глобальний, без дрейфу, може стрибати), `odom` (неперервний, дрейфує), `base_link` (корпус). Мости по-різному беруть це на себе: AP_DDS публікує одразу в ENU/FLU (пози — з `frame_id = base_link`, уставки `cmd_vel` приймає в `map` або `base_link`), PX4 uXRCE-DDS — у NED/FRD, як усередині PX4, і перетворення на твоєму боці.
+ROS живе в **ENU** (світ) і **FLU** (корпус) — REP-103; автопілоти — у NED/FRD. Це головне джерело помилок інтеграції (модуль math-linalg-rot): x/y міняються місцями, z змінює знак, рискання ψ_enu = 90° − ψ_ned, кватерніони в ROS зберігаються як (x, y, z, w). REP-105 задає стандартні фрейми: `map` (глобальний, без дрейфу, може стрибати), `odom` (неперервний, дрейфує), `base_link` (корпус). Мости по-різному беруть це на себе: AP_DDS публікує одразу в ENU/FLU (крім `/ap/imu/experimental/data` — він в осях FRD; пози — з `frame_id = base_link`, уставки `cmd_vel` приймає в `map` або `base_link`), PX4 uXRCE-DDS — у NED/FRD, як усередині PX4, і перетворення на твоєму боці.
 
 `tf2` — дерево перетворень між фреймами в часі: «де була камера відносно `map` у момент кадру». Вузол публікує `TransformStamped` у `/tf` (динамічні) і `/tf_static` (кріплення датчиків), а споживач запитує `lookup_transform(target, source, time)`. Камера на кронштейні — статичне перетворення `base_link → camera_link`, його задають один раз у launch-файлі.
 
@@ -73,8 +73,8 @@ Launch-файл (Python) запускає набір вузлів з парам�
 > - **Вихідні дані:** `examples/ros2-docker` з пакетом `uav_ros2_labs` (вузол `telemetry_logger`); bag польоту, записаний під час лабораторної
 > - **Кроки:** 1 — оточення, 2 — граф і QoS вручну, 3–4 — SITL (логер телеметрії, запис і повтор bag), 5 — tf2
 > - **Очікуваний результат:** вивід `topic info -v` для двох випадків QoS; CSV логера з SITL і з bag; вивід `tf2_echo base_link camera_link`; пояснення знака pitch у FLU
-> - **Критерії зарахування:** зв'язку немає лише за видавця BEST_EFFORT і підписника RELIABLE; CSV з bag збігається з CSV з SITL з точністю до моменту старту; `tf2_echo` дає x = 0.1, z = −0.05, pitch 0.5; повністю — у «Самоперевірці» наприкінці
-> - **Типові помилки:** `ros2 topic echo` мовчить, хоча топік є в списку, — підписка RELIABLE на BEST_EFFORT-видавця або не той суфікс версії (`_v1`, `_v4`, …); tf2 «extrapolation into the future» під час повтору bag — потрібні `ros2 bag play --clock` і `use_sim_time:=true`
+> - **Критерії зарахування:** у перевірці надійності зв'язку немає лише за видавця BEST_EFFORT і підписника RELIABLE; трек (x, y, z) у CSV з bag збігається з CSV з SITL; `tf2_echo` дає x = 0.1, z = −0.05, pitch 0.5; повністю — у «Самоперевірці» наприкінці
+> - **Типові помилки:** твій вузол нічого не отримує, хоча топік є в списку, — підписка RELIABLE на BEST_EFFORT-видавця або не той суфікс версії (`_v1`, `_v4`, …); tf2 «extrapolation into the future» під час повтору bag — потрібні `ros2 bag play --clock` і `use_sim_time:=true`
 > - **Безпека:** робота без заліза — ризиків немає
 
 ### Крок 1. Оточення
@@ -86,30 +86,36 @@ ros2 doctor --report | head -20
 ```
 **Куди це вводити.** У термінал на твоєму комп'ютері, де встановлено Docker і його плагін Compose (якщо вони є, `docker compose version` друкує версію). `examples/ros2-docker` — тека репозиторію курсу: отримай її командою `git clone https://github.com/irreligious86/UAV-Education.git` і починай із теки `UAV-Education`. `docker compose build ros` збирає образ із ROS 2 і пакетом курсу; перше збирання багато завантажує і триває близько 10 хвилин, наступні беруть готове з кешу. `docker compose run --rm ros bash` запускає контейнер із цього образу й відкриває оболонку всередині нього: запрошення змінюється, і команди `ros2 ...` цього уроку вводяться там, а не в терміналі хоста. Останній рядок вводиться вже всередині контейнера: `ros2 doctor --report` друкує довгий звіт про оточення, а `| head -20` лишає його перші 20 рядків; на цьому кроці досить, що команда виконується і друкує звіт, — це показує, що ROS 2 у контейнері встановлено. `exit` виходить із контейнера, і `--rm` тоді його видаляє; теки `ws/src/uav_ros2_labs` і `bags` спільні з хостом, тож файли в них лишаються.
 
-Образ збирається й перевіряється в CI на ROS 2 Jazzy (Ubuntu 24.04 усередині контейнера, тому хост може бути й на 22.04). Збірка з `ROS_DISTRO=humble` зараз не проходить: гілка humble у micro-ROS-Agent не компілюється з Fast-CDR 2.x. Якщо Docker недоступний — встанови ROS 2 Jazzy на Ubuntu 24.04 (або Humble на 22.04) за офіційною інструкцією і збери `ws/` через `colcon build`.
+Образ збирається й перевіряється в CI на ROS 2 Jazzy (Ubuntu 24.04 усередині контейнера, тому хост може бути й на 22.04). Збірка з `ROS_DISTRO=humble` зараз не проходить: гілка humble у micro-ROS-Agent не компілюється з Fast-CDR 2.x. Якщо Docker недоступний — встанови ROS 2 Jazzy на Ubuntu 24.04 (або Humble на 22.04) за офіційною інструкцією і збери `ws/` через `colcon build`. У грудні 2026 підтримуються Humble (до травня 2027), Jazzy (до травня 2029) і Lyrical (Ubuntu 26.04, до травня 2031).
 
 ### Крок 2. Граф вручну
-У двох терміналах `ros2 run demo_nodes_py talker` і `listener`; подивись `ros2 node list`, `ros2 topic info -v /chatter`, `ros2 topic hz`. Потім опублікуй у топік з BEST_EFFORT (`ros2 topic pub --qos-reliability best_effort ...`) і підпишись RELIABLE (`ros2 topic echo --qos-reliability reliable ...`) — зв'язку немає. Зміни підписника на best_effort — зв'язок з'явився. Запиши вивід `topic info -v` в обох випадках.
+У двох терміналах `ros2 run demo_nodes_py talker` і `listener`; подивись `ros2 node list`, `ros2 topic info -v /chatter`, `ros2 topic hz`. Потім візьми свій топік: опублікуй з BEST_EFFORT — `ros2 topic pub --qos-reliability best_effort /qos_test std_msgs/msg/String "{data: hi}"`, а в іншому терміналі підпишись RELIABLE — `ros2 topic echo --qos-reliability reliable /qos_test std_msgs/msg/String`. Повідомлення не надходять, а попередження каже «offering incompatible QoS». Повтори echo з `best_effort` — повідомлення з'явилися. Для обох випадків запиши вивід `ros2 topic info -v /qos_test` (він показує профілі сторін, а не те, чи є зв'язок) і вивід echo.
 
 **Як отримати два термінали в одному контейнері.** Образ із кроку 1 зібрано на наборі ROS 2 `ros-base`, а пакета `demo_nodes_py` у цьому наборі немає. Встанови його в оболонці контейнера: `apt-get update && apt-get install -y ros-jazzy-demo-nodes-py`. Потім запусти там `ros2 run demo_nodes_py talker`: він друкує по рядку щосекунди й займає цей термінал до Ctrl+C. Для другого термінала відкрий ще один термінал на своєму комп'ютері, виконай `docker ps`, знайди ім'я контейнера в стовпці `NAMES` і увійди в той самий контейнер командою `docker exec -it <name> bash`, де `<name>` — це ім'я; ця оболонка теж знає команду `ros2`. Запусти в ній `ros2 run demo_nodes_py listener`: він повторює рядки talker, і це показує, що дві програми з'єднані. Третій термінал для `ros2 node list` та інших команд, які лише дивляться, відкрий так само. Коли вийдеш із першої оболонки через `exit`, контейнер видалиться разом із пакетом, тож наступного разу встанови його знову.
 
 ### Крок 3. Логер телеметрії
-Запусти PX4 SITL (`docker compose --profile px4 up`) або ArduPilot SITL з DDS. Запусти `ros2 run uav_ros2_labs telemetry_logger --ros-args -p source:=px4`. Прочитай код: QoS підписки, таймер запису незалежно від частоти повідомлень, перетворення NED→ENU для PX4 (і його відсутність для AP_DDS — він уже в ENU). Зміни QoS підписки на RELIABLE і переконайся, що CSV перестав поповнюватися.
+Потрібні QGroundControl на тому самому комп'ютері (без нього PX4 відмовляється армитися) і три термінали в `examples/ros2-docker`.
+
+1. `docker compose --profile px4 up` запускає PX4 SITL і агента; перша збірка — від 30 хвилин і близько 20 ГБ. (Для ArduPilot SITL з DDS профіль — `ardupilot`, а параметр логера — `source:=ardupilot`.)
+2. `docker compose run --rm ros bash`, потім `ros2 run uav_ros2_labs telemetry_logger --ros-args -p source:=px4 -p out:=/bags/sitl.csv`: логер пише положення у файл CSV, він з'являється на твоєму комп'ютері в `bags/`.
+3. Другий `docker compose run --rm ros bash` — для bag із кроку 4.
+
+Злети з QGroundControl. Прочитай код: QoS підписки, таймер запису незалежно від частоти повідомлень, перетворення NED→ENU для PX4 (і його відсутність для AP_DDS — він уже в ENU). Після кроку 4 повернися до QoS: у `ws/src/uav_ros2_labs/uav_ros2_labs/telemetry_logger.py` зміни `ReliabilityPolicy.BEST_EFFORT` на `ReliabilityPolicy.RELIABLE` і перезбери в контейнері: `cd /ws && colcon build --packages-select uav_ros2_labs && source install/setup.bash`; без перезбирання працює старий код. Знову запусти SITL, дай логеру попрацювати 30 с з `-p out:=/bags/reliable.csv` і натисни Ctrl+C (рядки потрапляють на диск блоками, тому файл дивися лише після цього): у ньому сам заголовок. Потім поверни рядок і перезбери.
 
 ### Крок 4. Bag: запис і повтор
-Запиши 60 с польоту в bag, зупини SITL, відтвори bag і знову запусти логер — CSV має вийти таким самим (з точністю до моменту старту). Це і є «налагодження без апарата».
+Bag — це файл із записаними топіками. Поки логер працює й апарат летить, запиши в терміналі 3 (точне ім'я перевір через `ros2 topic list`): `ros2 bag record -o /bags/flight1 /fmu/out/vehicle_local_position`. Через 60 с натисни Ctrl+C у терміналах 2 і 3, посади апарат і зупини SITL у терміналі 1. Знову запусти логер з `-p out:=/bags/bag.csv`, у терміналі 3 виконай `ros2 bag play /bags/flight1`, а коли відтворення закінчиться, зупини логер. За записані 60 с трек (x, y, z) має бути тим самим; стовпець часу інший, а рядки можуть розходитися на рух за 0.1 с. Це і є «налагодження без апарата».
 
 ### Крок 5. tf2
-Опублікуй статичне перетворення камери (`ros2 run tf2_ros static_transform_publisher --x 0.1 --z -0.05 --pitch 0.5 --frame-id base_link --child-frame-id camera_link`) і запитай `ros2 run tf2_ros tf2_echo base_link camera_link`. Поясни, чому додатний pitch означає «камера дивиться вниз» у FLU.
+Опублікуй статичне перетворення камери (`ros2 run tf2_ros static_transform_publisher --x 0.1 --z -0.05 --pitch 0.5 --frame-id base_link --child-frame-id camera_link`; кути в радіанах, 0.5 — це близько 28.6°) і запитай `ros2 run tf2_ros tf2_echo base_link camera_link`. Поясни, чому додатний pitch означає «камера дивиться вниз» у FLU.
 
-Самоперевірка: лабораторну виконано, коли вивід `topic info -v` записано для обох випадків і з нього видно, що зв'язку немає саме за видавця BEST_EFFORT і підписника RELIABLE, CSV логера отримано в SITL і він перестає поповнюватися за підписки RELIABLE, CSV з bag збігається з CSV з SITL з точністю до моменту старту, `tf2_echo base_link camera_link` повертає задані зміщення (x = 0.1, z = −0.05) і pitch 0.5, а твоє пояснення знака pitch збігається з еталоном нижче.
+Самоперевірка: лабораторну виконано, коли вивід `topic info -v` і echo записано для обох випадків і з нього видно, що зв'язку немає саме за видавця BEST_EFFORT і підписника RELIABLE, CSV логера отримано в SITL і він містить сам заголовок за підписки RELIABLE, трек у CSV з bag збігається з CSV з SITL, `tf2_echo base_link camera_link` повертає задані зміщення (x = 0.1, z = −0.05) і pitch 0.5, а твоє пояснення знака pitch збігається з еталоном нижче.
 
-**Еталон для самоперевірки.** У FLU вісь x дивиться вперед, y — ліворуч, z — угору; додатний поворот навколо y за правилом правої руки нахиляє вісь x до −z, тобто вниз, — тому додатний pitch означає «камера дивиться вниз». Типові неправильні: (1) `ros2 topic echo` мовчить, хоча топік є в списку, — підписка RELIABLE на BEST_EFFORT-видавця або немає/не той суфікс версії (`_v1`, `_v4`, …); (2) під час відтворення bag tf2 повідомляє «extrapolation into the future» — вузли живуть на системному часі: `ros2 bag play --clock` і `use_sim_time:=true`.
+**Еталон для самоперевірки.** У FLU вісь x дивиться вперед, y — ліворуч, z — угору; додатний поворот навколо y за правилом правої руки нахиляє вісь x до −z, тобто вниз, — тому додатний pitch означає «камера дивиться вниз». Типові неправильні: (1) твій вузол нічого не отримує, хоча топік є в списку, — підписка RELIABLE на BEST_EFFORT-видавця або немає/не той суфікс версії (`_v1`, `_v4`, …); (2) під час відтворення bag tf2 повідомляє «extrapolation into the future» — вузли живуть на системному часі: `ros2 bag play --clock` і `use_sim_time:=true`.
 
 ## diagnostics
-- **Симптом:** `ros2 topic echo /fmu/out/...` мовчить, хоча `topic list` його показує
+- **Симптом:** твій вузол нічого не отримує з `/fmu/out/...`, хоча `ros2 topic echo` друкує повідомлення (він сам добирає відповідний QoS)
   - Можлива причина: QoS — підписка RELIABLE на BEST_EFFORT-видавця; або немає/не той суфікс версії (`_v1`, `_v4`, …).
-  - Що зробити: `--qos-reliability best_effort`; перевірити точне ім'я топіка.
+  - Що зробити: підписатися з `qos_profile_sensor_data`; перевірити точне ім'я топіка.
 - **Симптом:** ноутбук у тій самій мережі «втручається» в топіки апарата
   - Можлива причина: спільний ROS_DOMAIN_ID і відкритий discovery.
   - Що зробити: свій домен, localhost-only на борту, явний міст назовні.

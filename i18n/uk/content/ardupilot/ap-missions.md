@@ -16,7 +16,7 @@ related:
 next:
   - ap-ekf
 source: i18n/en/content/ardupilot/ap-missions.md
-source_hash: faa9a1e0ab6c
+source_hash: 6b74234e7a0a
 ---
 
 ## summary
@@ -136,10 +136,18 @@ Mission Planner → Survey (Grid):
 > - **Безпека:** робота в SITL — ризиків немає; сценарій із відмовою мотора — лише в SITL (гекса або X8), на реальному апараті — лише октокоптер за `ap-heavy`: від 20 м, без вантажу, нікого ближче 30 м, спостерігач
 
 ### Крок 1. Місія в SITL через GCS
-1. Запусти SITL: `sim_vehicle.py -v ArduCopter --console --map`.
-2. У Mission Planner (Plan) або QGC (Plan) постав TAKEOFF 20 м, три точки, RTL.
-3. Запиши місію в апарат, збережи файл `.waypoints`.
-4. Арм, режим AUTO, спостерігай. Потім спробуй перемкнутися в LOITER посеред маршруту і повернутися в AUTO.
+1. Запусти SITL у терміналі, в папці `ardupilot` (копія, зібрана за `ap-sitl`): `sim_vehicle.py -v ArduCopter --console --map`. `--console` і `--map` відкривають вікна MAVProxy і потребують робочого столу з графікою; без них MAVProxy працює лише в терміналі, команди ті самі. MAVProxy — наземна станція, яку `sim_vehicle.py` запускає сам; він пересилає телеметрію на UDP-порт 14550 цього комп'ютера.
+2. Підключи GCS до цього порту: QGC на тому самому комп'ютері підключається сам, у Mission Planner обери UDP і порт 14550, потім Connect. Якщо GCS на іншому комп'ютері, запускай SITL з `--out <IP_комп'ютера_з_GCS>:14550`.
+3. У Mission Planner (Plan) або QGC (Plan) постав TAKEOFF 20 м, три точки, RTL.
+4. Запиши місію в апарат і збережи її у файл. Mission Planner зберігає `.waypoints` (формат `QGC WPL 110`), QGC типово — свій формат `.plan`.
+5. Арм і AUTO — у консолі MAVProxy (у вікні термінала, де запущено SITL):
+```
+arm throttle
+mode AUTO
+rc 3 1500
+```
+`rc 3 1500` піднімає газ до середини: на землі AUTO починає зліт лише після цього (теорія, «Запуск і відновлення»). У консолі підуть `Mission: 1 Takeoff`, `Mission: 2 WP`, `Reached command #2`.
+6. Посеред маршруту введи `mode LOITER`: апарат зависне. Потім `mode AUTO`: місія продовжиться з тієї самої точки, на якій її перервали (`MIS_RESTART` = 0). У прогоні 4.7.2 це виглядало так: `Mission: 3 WP` → LOITER → AUTO → знову `Mission: 3 WP`, `Reached command #3`.
 
 ### Крок 2. Та сама місія з коду
 Маршрут — дані, сценарій — команди. Приклад завантаження маршруту через pymavlink:

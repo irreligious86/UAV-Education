@@ -151,7 +151,7 @@ This helps you diagnose missing features (for example, GPS/LED/VTX) without refl
 | Flash an ELRS receiver through the FC | `serialpassthrough <UART id> <baud>`: the id as in `serial` (UART1 = 0; in 2025.12 a name also works, `UART1`); normally ELRS Configurator does this itself with the Betaflight passthrough flashing method, and the Betaflight Configurator stays closed meanwhile |
 | Erase the Blackbox flash / check the SD card | `flash_erase` (wait for the dots to finish) / `sd_info` |
 | Which RX rate RC smoothing detected | `rc_smoothing_info` (with the receiver connected and working) |
-| Batch-load a diff without intermediate reboots | `batch start` … `batch end` → `save` |
+| Paste a block of settings with an error check | `batch start` … `batch end` → no errors → `save` |
 | Channel ranges, stick map | `rxrange`, `map AETR1234` |
 | Profiles | `profile 1`, `rateprofile 2` (Betaflight has no `battery_profile` command) |
 | Beeper/sound test, sensors | `beeper`, `play_sound`, `gyroregisters` (the detected sensors are in the `status` output) |
@@ -249,7 +249,7 @@ Because of this, old backups must not be pasted blindly into new firmware. The f
 > - **Steps:** 1–4: CLI access, backup, `get`/`set` and remapping (4.1–4.4) on the board over USB, with the motor check on the bench without props; the exercise without hardware in step 4 on paper (90° counterclockwise and 180° rotations, errors, profiles); 5–6: the BUILD KEY and restoring from the backup on the board over USB
 > - **Expected result:** a backup file (`diff all`, `resource show`, `timer show`); two `resource` blocks on paper; four errors found with their consequences; the profile counts for four kinds of `diff`
 > - **Pass criteria:** 90° counterclockwise gives `MOTOR 1 A11`, 180° gives `MOTOR 1 A12`; 9 lines in each block, each pad exactly once; exactly four errors; `diff all` gives 4 and 4 profiles; the full criteria are in the self-check at the end
-> - **Typical errors:** assignments without a prior `resource MOTOR N none`, which gives `also used by MOTOR` errors; a clockwise rotation instead of counterclockwise; a front ↔ rear mirror instead of a rotation; a `diff` backup without `all`, which loses profiles
+> - **Typical errors:** assignments without a prior `resource MOTOR N none`: the firmware takes the pin off the other motor (`already assigned to MOTOR`); a clockwise rotation instead of counterclockwise; a front ↔ rear mirror instead of a rotation; a `diff` backup without `all`, which loses profiles
 > - **Safety:** the exercise involves no hardware and no physical risk; after remapping, check the motor order and direction in the Motors tab with props off before any flight: a wrong remap flips the aircraft on takeoff
 
 
@@ -310,7 +310,7 @@ save
 
 **What happens.** Each `set` answers with the new value; if it prints an error instead, the name or the number is wrong, and nothing has changed. `save` writes everything to the permanent memory and reboots the board, so the CLI closes and you connect again. The numbers here only show the form and are not advice for your drone. If you change your mind before `save`, type `exit`: the board reboots with the old values.
 
-For batch editing (fewer reboots):
+For batch editing (with an error check):
 
 ```text
 batch start
@@ -321,11 +321,11 @@ batch end
 save
 ```
 
-**How to use it.** Prepare the lines in a text file and paste them all at once into the CLI input field. The lines between `batch start` and `batch end` are taken as one batch, and `save` stands once, at the end, so the board reboots once. Read the answers before you rely on the result: every line that failed has printed an error. The three filter values are an example of the form. Do not copy them to your drone, because filters that are too weak make the motors hot.
+**How to use it.** Prepare the lines in a text file and paste them all at once into the CLI input field. The lines between `batch start` and `batch end` are taken as one batch: the board executes them one by one and remembers whether any of them failed. If all went well, `batch end` answers `Command batch ended`, and you type `save`. If a line failed, `batch end` prints `ERRORS WERE DETECTED - PLEASE REVIEW BEFORE CONTINUING`. Then do not type `save`: after `batch end` nothing stops it from writing the half that passed. Type `exit`, correct the line that printed an error and paste the block again. The three filter values are an example of the form. Do not copy them to your drone, because filters that are too weak make the motors hot.
 
 ### Step 4. Motor remapping: a complete example
 
-The scenario: the FC is rotated 90° clockwise without changing the orientation in the firmware.
+The scenario: the FC is mounted in the frame rotated 90° clockwise. The firmware has to be told two things: which pad now feeds which motor (steps 4.1–4.4) and which way the board looks (step 4.5).
 
 Step 4.1. Check the current assignments:
 
@@ -378,16 +378,25 @@ resource MOTOR 4 A11
 save
 ```
 
-**What this block does.** The first four lines free the pins, because one pin cannot serve two motors at once. The next four give each motor its new pin, read off the picture of step 4.3, and `save` writes the result and reboots. This is the answer for the example board. For your own, put in the pins from your `resource show`, and enter the block with the props off. Before `save`, type `resource show` once more and compare it with your drawing; if it is wrong, `exit` leaves everything as it was.
+**What this block does.** The first four lines free the pins, because one pin cannot serve two motors at once: if you assign a busy one, the firmware takes it away from the other motor and prints only a `NOTE`. The next four give each motor its new pin, read off the picture of step 4.3, and `save` writes the result and reboots. This is the answer for the example board. For your own, put in the pins from your `resource show`, and enter the block with the props off. Before `save`, type `resource show` once more and compare it with your drawing; if it is wrong, `exit` leaves everything as it was.
 
 After `save` the controller reboots with the new layout. Then, props off and battery connected, check the motor order and direction in the Motors tab before any flight: a wrong remap flips the aircraft on takeoff.
+
+Step 4.5. Tell the firmware which way the board looks. The gyro is soldered to the board and turned together with it:
+
+```text
+set align_board_yaw = 90
+save
+```
+
+**What this does and why it is not optional.** `align_board_yaw` is the angle by which the board is turned clockwise, seen from above: 90 here, 180 for half a turn, 270 for 90° counterclockwise. Without it the firmware reads a roll of the aircraft as a pitch, corrects the wrong axis, and the aircraft flips on takeoff even though every motor is in its place. **How to check it:** props off, the Setup tab, tilt the aircraft by hand. The nose goes down and the model on the screen puts its nose down; the right side goes down and the model leans to the right. If the model moves in any other way, do not fly: the angle is wrong.
 
 **An exercise without hardware: the same aircraft, other rotations.** The initial assignments are the same: `A06` = MOTOR 1, `A07` = MOTOR 2, `A11` = MOTOR 3, `A12` = MOTOR 4. A motor number is tied to a position on the frame (the layout in step 4.2):
 - 1 is rear right
 - 2 front right
 - 3 rear left
 - 4 front left
-On paper, write the `resource` block for two other board installations: (a) the FC is rotated 90° **counterclockwise**; (b) the FC is rotated 180°. The technique is the same as in steps 4.2–4.4: draw which position on the frame each pad has moved to, and assign the pad the motor number of that position.
+On paper, write the `resource` block for two other board installations: (a) the FC is rotated 90° **counterclockwise**; (b) the FC is rotated 180°. The technique is the same as in steps 4.2–4.4: draw which position on the frame each pad has moved to, and assign the pad the motor number of that position. Under each block write the `align_board_yaw` value for this rotation (step 4.5).
 
 Then find four errors in the sequence in the table. Its author was solving the same task as steps 4.1–4.4 (a 90° clockwise rotation) and finished with a backup (a training example, put together by hand):
 
@@ -441,13 +450,14 @@ defaults
 **Before you type it.** `defaults` erases all your settings, the receiver and the failsafe included, and reboots at once without asking. Type it only when the backup of step 2 is saved in a file and you have opened that file and seen its lines, and only with the props off.
 
 2. After the reboot, enter the CLI again.
-3. Paste the commands from the backup in parts (not as one huge block).
+3. Paste the commands from the backup in parts (not as one huge block). Take only the lines from `batch start` to `save`: the answers of `status`, `resource show` and `timer show` in the same file are for reading, not for typing.
 4. Check the settings that are critical for your firmware version.
 5. Run `save`.
 
 Self-check: the lab is complete when:
 - the block for the 90° counterclockwise rotation gives `MOTOR 1 A11`, `MOTOR 2 A06`, `MOTOR 3 A12`, `MOTOR 4 A07`;
 - the block for 180° gives `MOTOR 1 A12`, `MOTOR 2 A11`, `MOTOR 3 A07`, `MOTOR 4 A06`;
+- `align_board_yaw` is 270 for the 90° counterclockwise rotation and 180 for the half turn;
 - each block has 9 lines, as in step 4.4: four `resource MOTOR N none` lines, four assignments, `save`; each of the four pads appears in the assignments exactly once;
 - exactly four errors are found in the sequence from the table, and the consequence of each is written down (the reference is below);
 - for the profiles you got: `diff`, 1 PID and 1 rate; `diff all`, 4 and 4; `diff profile`, 1 and 0; `diff hardware`, 0 and 0.
@@ -455,8 +465,8 @@ Self-check: the lab is complete when:
 **Reference for self-check.** A check of the rotations without a hint: after 180° every motor gets the pad of its diagonal neighbor (1 ↔ 4, 2 ↔ 3), and the 90° counterclockwise rotation applied once more to its own result must give the block for 180°.
 
 The four errors in the table:
-- there are no `resource MOTOR N none` lines before the assignments, so `also used by MOTOR` messages will appear on entry;
-- in line 4 pad `A12` is assigned a second time, and `A11` is assigned to nothing (it should be `resource MOTOR 4 A11`);
+- there are no `resource MOTOR N none` lines before the assignments, so on line 1 the firmware prints `NOTE: A07 already assigned to MOTOR 2. MOTOR 2 disabled.` and takes the pin off motor 2, and so on down the table: whether every motor ends up with a pin now depends on the order of the lines;
+- in line 4 pad `A12` is assigned a second time, so it is taken off motor 2, which is left without a pin, and `A11` is assigned to nothing (it should be `resource MOTOR 4 A11`);
 - there is no `save`, so after a reboot the layout will remain the old one;
 - the backup was made with `diff` without `all`, so the file has one PID profile and one rate profile out of four.
 
@@ -475,8 +485,8 @@ Common wrong answers:
   - Possible cause: a firmware version mismatch.
   - What to do: compare the `version` from the backup with the current version, restore from `diff all` and not from `dump all`, check the critical settings by hand.
 
-- Symptom: `also used by MOTOR` errors appear during remapping.
-  - Possible cause: a temporary overlap of resources during sequential assignment.
+- Symptom: `NOTE: … already assigned to MOTOR …` lines appear during remapping, and then a motor does not spin.
+  - Possible cause: the pin was busy, and the firmware took it off the motor named before the word `disabled`.
   - What to do: first clear the assignments (`resource MOTOR N none`), then assign the new ones and save with `save`.
 
 - Symptom: after remapping the motors do not work or work incorrectly.

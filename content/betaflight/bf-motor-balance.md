@@ -25,7 +25,7 @@ related:
 next:
   - bf-pid
 source: i18n/en/content/betaflight/bf-motor-balance.md
-source_hash: ba66960e9029
+source_hash: 323ad5923782
 ---
 
 ## summary
@@ -504,8 +504,8 @@ LOG_C.csv: steady 3.0-19.0 s (16 s, 1000 Hz)
 - Betaflight `flight/pid.c`, 4.5-maintenance (iterm_windup, iterm_limit, pidsum_limit) | https://raw.githubusercontent.com/betaflight/betaflight/4.5-maintenance/src/main/flight/pid.c | primary | A
 - Betaflight `flight/mixer_init.c`, 2025.12-maintenance (та же таблица Quad X) | https://raw.githubusercontent.com/betaflight/betaflight/2025.12-maintenance/src/main/flight/mixer_init.c | primary | A
 - blackbox-tools `blackbox_decode.c` (имена столбцов CSV, единицы, файлы .NN.csv) | https://raw.githubusercontent.com/betaflight/blackbox-tools/master/src/blackbox_decode.c | primary | A
-- Running with Reversed Motors — Betaflight Documentation | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/Reversed-motor-direction.md | primary | A
-- Motors Tab — Betaflight Documentation (props-in / props-out) | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/app/motors-tab.md | primary | B
+- Running with Reversed Motors — Betaflight Documentation | https://betaflight.com/docs/wiki/guides/current/Reversed-motor-direction | primary | A
+- Motors Tab — Betaflight Documentation (props-in / props-out) | https://betaflight.com/docs/wiki/app/motors-tab | primary | B
 
 ## notes
 Пороги 2 % и 5 %, критерии устойчивого участка (размах газа 20 за 0.5 с, 20 °/с, 10–20 с), фильтр решений w > 1 % и допуск ЦТ 1 % в сравнении A–B — ориентиры курса, в прошивке их нет. Связь «индекс по тяге = k × индекс по команде» взята из таблицы 15×5 (тяга ∝ команде^k, k ≈ 1.1–1.8; 2 — верхняя граница при оборотах, пропорциональных команде). Для своего мотора с пропом k стоит снять на стенде. K_M для 10" пересчитан по диаметру из табличного 15×5 при том же P/D, это оценка. Медианы реального лога из кейса не приводятся, числа практики получены на синтетике.

@@ -64,7 +64,7 @@ Pick a BEC rated at one and a half to two times the load at the very least (5 A)
 
 ### Losing power without breaking the SD card
 On a drone, power goes away without a `shutdown`: after a crash, on a battery swap. A write at the moment of power loss corrupts the SD card's file system. Two approaches that work:
-- **Overlay File System** (`raspi-config` → Performance Options → Overlay File System): the root is read-only, changes live in RAM and vanish after a reboot. The system is indestructible, but logs and recordings have to go to a separate partition or a USB drive.
+- **Overlay File System** (`raspi-config` → Performance Options → Overlay File System): the root is read-only, changes live in RAM and vanish after a reboot. The system is indestructible, but logs and recordings have to go to a separate partition or a USB drive. With the setting that `raspi-config` writes, a drive from `fstab` goes under the overlay too, and its files vanish the same way; `comp-resilient-linux`, step 3, shows how to limit the overlay to the root.
 - **Writing properly**: logs on a separate partition or a USB SSD, `f.flush()` + `os.fsync()` for anything important, and the systemd journal in RAM (`Storage=volatile` in `/etc/systemd/journald.conf`) so it does not wear out the card.
 
 ### A service instead of "started it by hand", with a watchdog
@@ -162,7 +162,7 @@ with open("/var/log/uav/telemetry.csv", "a", newline="") as f:
         sd_notify("WATCHDOG=1")             # the loop is alive even when no message came
 ```
 
-**What this block is.** The program that the service of this step will run; you do not start it by hand. Create the folder and the file with `sudo mkdir -p /opt/uav` and `sudo nano /opt/uav/telemetry_logger.py`, paste the block and save. The script uses pymavlink from the `~/uav` environment of step 1. It connects to the router on TCP port 5760, waits for the first heartbeat and reports `READY=1` to systemd. Then, in a loop, it waits up to 1 s for a position or battery message, appends it to `/var/log/uav/telemetry.csv` as a row and sends `WATCHDOG=1`, which means “I am alive”. If the loop hangs, these messages stop, and systemd notices.
+**What this block is.** The program that the service of this step will run; you do not start it by hand. Create the folder and the file with `sudo mkdir -p /opt/uav` and `sudo nano /opt/uav/telemetry_logger.py`, paste the block and save. The script uses pymavlink from the `~/uav` environment of step 1. It connects to the router on TCP port 5760, waits for the first heartbeat and reports `READY=1` to systemd. Then, in a loop, it waits up to 1 s for a position or battery message, appends it to `/var/log/uav/telemetry.csv` as a row and sends `WATCHDOG=1`, which means “I am alive”. If the loop hangs, these messages stop, and systemd notices. ArduCopter sends positions and battery data only after somebody asks for them, and a GCS asks when it connects. If the file stays empty with no GCS, set `MAV3_POSITION` and `MAV3_EXTRA3` to 2 on the flight controller (Hz; the numbers are explained in `comp-mavlink`).
 
 `/etc/systemd/system/uav-telemetry.service`:
 

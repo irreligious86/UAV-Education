@@ -30,7 +30,7 @@
     "The console `param reset_all` with no arguments",
     "QGC: Reset all to firmware's defaults",
     "QGC: Reset to vehicle's configuration defaults",
-    "`param load` with no arguments"
+    "`param reset CAL_* RC*`"
    ],
    "answer": 2,
    "explain": "That QGC item writes `SYS_AUTOCONFIG`, and at boot `rcS` runs `param reset_all SYS_AUTOSTART SYS_PARAM_VER RC* CAL_* COM_FLTMODE* LND_FLIGHT* TC_* COM_FLIGHT*`. The console reset with no arguments erases everything, firmware's defaults keeps only the flight time and `COM_FLIGHT_UUID`. In 1.18.0 `RC*` and `COM_FLTMODE*` were dropped from this list."
@@ -47,7 +47,7 @@
    "explain": "Without `-n`, listener prints the last published message even if it is old. With `-n 5` it waits for new ones and after 2 s prints \"Waited for 2.0 seconds without a message. Giving up.\": then the driver is silent, and next come `gps status` and `dmesg`."
   },
   {
-   "q": "In SITL (`pxh>`) the `top` command answers `command not found`. How do you see the CPU load?",
+   "q": "In SITL (`pxh>`) the `top` command answers `Invalid command: top`. How do you see the CPU load?",
    "options": [
     "`top once`: SITL supports only a one-shot output",
     "`ps`: the NuttX task list with CPU share",

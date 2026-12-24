@@ -47,7 +47,7 @@
       "explain": "`fc/rc_adjustments.h` has no PID-profile select function, and there is no such mode either. Function 12 is RATE_PROFILE. The PID profile: the sticks while disarmed, the OSD menu, the App or `profile N`; MSP_SELECT_SETTING ignores it while armed. The gains can be written over MSP in flight, but that is not a profile change, and there is no Blackbox event."
     },
     {
-      "q": "The slot `adjrange 0 0 3 900 2100 20 3 43 3`, and the AUX4 switch gives 988 and 2012 µs. What are the `d_roll` values?",
+      "q": "The slot `adjrange 0 0 3 900 2100 20 3 43 3`, and the AUX4 switch gives 1080 and 2012 µs. What are the `d_roll` values?",
       "options": [
         "40 and 46",
         "37 and 49",
@@ -55,18 +55,18 @@
         "40 and 43"
       ],
       "answer": 0,
-      "explain": "Absolute mode: 43 + (rc − 1500)·3/500 with C division toward zero. 988 → −3.07 → −3 → 40; 2012 → +3.07 → +3 → 46."
+      "explain": "Absolute mode: 43 + (rc − 1500)·3/500, and the fraction of the finished sum is dropped. 1080 → 40.48 → 40; 2012 → 46.07 → 46."
     },
     {
-      "q": "In the same slot the switch gives 1100 µs in the lower position. What is the result?",
+      "q": "In the same slot the switch gives 988 µs in the lower position. What is the result?",
       "options": [
         "`d_roll` = 40, as intended",
-        "`d_roll` = 41: C division dropped the fraction",
+        "`d_roll` = 39: the fraction of 39.93 is dropped",
         "The slot is not active outside the 1000–2000 µs range",
-        "`d_roll` = 39 because of rounding down"
+        "`d_roll` = 41 because of rounding up"
       ],
       "answer": 1,
-      "explain": "(1100 − 1500)·3/500 = −2.4, C integer division gives −2, and the value is 41. The channel endpoints must reach 1000 and 2000."
+      "explain": "43 + (988 − 1500)·3/500 = 39.93, and storing it as a whole number drops the fraction: 39. For 40 the lower endpoint must lie between 1000 and 1166 µs."
     },
     {
       "q": "The flight-to-flight spread of propwash is CV = 8 %, and the expected effect is 15 %. How many flights per arm by the course formula?",

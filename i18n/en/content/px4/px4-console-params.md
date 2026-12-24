@@ -55,7 +55,7 @@ How it works. The MAVLink shell travels in `SERIAL_CONTROL` messages (id 126) wi
 Messages from other modules do not reach the MAVLink shell. Read them with `dmesg`, a 4 KB ring buffer of console output: old lines get pushed out, so look at the boot output right after boot. `dmesg -f &` keeps the output running in the background.
 
 ### nsh and pxh: what is there and what is not
-The board build sets the command list, in `boards/<vendor>/<board>/default.px4board`. A command missing from the build answers `command not found`.
+The board build sets the command list, in `boards/<vendor>/<board>/default.px4board`. A command missing from the build answers `command not found` in nsh and `Invalid command: …` in `pxh>` (SITL).
 
 | Command | px4/fmu-v6x | SITL (px4/sitl) |
 |---|---|---|
@@ -128,7 +128,7 @@ All subcommands come from `src/systemcmds/param/param.cpp`; they are the same in
 
 A `param show` line looks like this: `x + MC_ROLLRATE_P [used_index,index] : 0.1800`. The first character `x` means the parameter is used. The second: `*` changed and not saved yet, `+` saved and different from the default, a space equal to the default. In 1.18.0 a third column follows: `l` marks a read-only parameter (`param.cpp`, v1.18.0). There is no `param dump` command: `bsondump <file>` prints a BSON file.
 
-Three traps. `param set` does nothing if the value equals the current one. `param import` and `param load` mark the values as saved and do not trigger an autosave, so type `param save` after them, or the old storage comes back after a reboot. On a BSON import, old names are translated (`param_translation.cpp`: `SDLOG_MODE` = −1 → `SDLOG_BACKEND` = 0, `ASPD_FALLBACK_GW` → `ASPD_FALLBACK`) and unknown names are skipped with a warning; writes over MAVLink get no translation.
+Three traps. `param set` does nothing if the value equals the current one. `param import` and `param load` mark the values as saved and do not trigger an autosave, so type `param save` after them, or the old storage comes back after a reboot. On a BSON import, old names are translated (`param_translation.cpp`: `SDLOG_MODE` = −1 → `SDLOG_BACKEND` = 0, `ASPD_FALLBACK_GW` → `ASPD_FALLBACK`; 1.18.0 adds more, for example `MOT_POLE_COUNT` → `DSHOT_MOT_POL1`…`12`) and unknown names are skipped with a warning; writes over MAVLink get no translation.
 
 ### Four resets
 | Action | What remains | When to use it |
@@ -176,7 +176,7 @@ An example of the second case: `MAV_1_MODE` and `MAV_1_RATE` appear in QGC only 
 
 `show-for-airframe` does not print `SYS_AUTOSTART`, `SYS_AUTOCONFIG`, `MAV_TYPE`, `SENS_DPRES_OFF`, anything starting with `RC`, `TC_`, `CAL_`, or counter (volatile) parameters; 1.17 and older also skip `SENS_BOARD_*`, while 1.18.0 prints them (`param.cpp`, v1.18.0), so delete the board rotation and level offsets from the output before moving it to another vehicle. The receiver port `RC_PORT_CONFIG` and `RC_CRSF_PRT_CFG` also start with "RC", so add them by hand.
 
-Rule of thumb. For a change history in git (eng-ci-configs), use `.params`: it also shows the defaults that will change with the firmware. To roll back the same vehicle on the same firmware, use BSON. To move settings to another vehicle, use only `show-for-airframe`: it holds nothing tied to a particular board. In Betaflight and INAV, `diff all` and `dump` play the same role (bf-cli, inav-cli-backup).
+Rule of thumb. For a change history in git (eng-ci-configs), use `.params`: it also shows the defaults that will change with the firmware. To roll back the same vehicle on the same firmware, use BSON. To move settings to another vehicle, use only `show-for-airframe`: it leaves out the calibrations and the radio. On 1.18.0 first delete the `SENS_BOARD_*` lines from it: they describe how this board is mounted. In Betaflight and INAV, `diff all` and `dump` play the same role (bf-cli, inav-cli-backup).
 
 When loading a `.params` file, QGC rejects a file with a different System Id, skips names that do not exist on the vehicle and shows a list of them. Values are written one at a time in file order, which is alphabetical.
 
@@ -208,16 +208,16 @@ There is no serial number in them. The arming check only requires the sensor's I
 | `free`, `ps`, `df` | memory, tasks, file systems (nsh) |
 | `ls /fs/microsd`, `cat /etc/init.d/rc.serial` | the SD card and the startup scripts in ROMFS |
 | `i2cdetect -b <bus>` | an address table: a hex address means a device answered, `--` means none |
-| `logger status` | the log file, `Wrote … (avg … KiB/s)`, `dropouts`, `max used buffer` |
+| `logger status` | the log file, `Wrote … (avg … KiB/s)`, `dropouts`, `max used buffer` (both are counted since the previous `logger status`: each call resets them) |
 | `hardfault_log check` / `count` | whether there was a hard fault; `rcS` writes `fault_*.txt` to the SD card itself |
 | `sd_bench` | the card's write speed and `max write time` |
 
-`listener` details. Without `-n` it does not wait for new data, it prints the last published message, and the sensor may have died a minute ago. Check freshness: `listener <topic> -n 5` waits for new messages and after 2 s of silence prints `Waited for 2.0 seconds without a message. Giving up.` With `-r R` and no `-n` it prints `30 · R` messages. Exit with Ctrl+C, Esc or Q.
+`listener` details. Without `-n` it does not wait for new data, it prints the last published message, and the sensor may have died a minute ago. Check freshness: `listener <topic> -n 5` waits for new messages and after 2 s of silence prints `Waited for 2.0 seconds without a message. Giving up.` The first block can still be the old message; a live sensor goes on to the next ones. With `-r R` and no `-n` it prints `30 · R` messages. Exit with Ctrl+C, Esc or Q.
 
 `ver all` belongs at the top of any bug report:
 - `HW arch` (the build target)
 - `HW type`
-- `HW version`
+- `HW version` on boards such as fmu-v6c; a Pixhawk 6X (fmu-v6x) prints `HW FMUM ID` (processor module) and `HW BASE ID` (baseboard) instead of both lines
 - `HW revision` (board revision from resistors or EEPROM)
 - `PX4 git-hash`
 - `PX4 version`
@@ -243,7 +243,7 @@ Every module has `<module> status`; one that is not running answers `not running
 
 Commands that change the vehicle's state instead of reading it:
 
-- **`commander arm -f`** arms bypassing every preflight check. The motors spin up to minimum immediately. Props off only; read the reason for the refusal with `commander check` first.
+- **`commander arm -f`** arms bypassing every preflight check. The motors start at once. The throttle check is skipped too: in Manual, Stabilized or Acro with the throttle stick up they go above minimum right away. Props off only; read the reason for the refusal with `commander check` first.
 - **`commander disarm -f`** disarms in the air: the motors stop.
 - **`commander takeoff`**, **`commander mode <mode>`** arm and take off; change the mode the same way a switch does. The 1.17 mode list: `manual`, `acro`, `offboard`, `stabilized`, `altctl`, `posctl`, `altitude_cruise`, `position:slow`, `auto:mission`, `auto:loiter`, `auto:rtl`, `auto:takeoff`, `auto:land`, `auto:precland`, `ext1` (1.18 adds `auto:course`).
 - **`commander termination`** terminates the flight: outputs go to their failsafe values, the parachute fires.
@@ -251,7 +251,7 @@ Commands that change the vehicle's state instead of reading it:
 - **`reboot`** does not check whether the vehicle is armed: in flight that is a crash. `reboot -b` reboots into the bootloader.
 - **`rm`**, **`mtd erase`**, **`param reset_all`** erase without confirmation.
 
-Safe ones: `tune_control play -t <1…21>` and `led_control test` check the buzzer and the LED; `logger on` starts a log right away without waiting for arming, `logger off` removes that override (the log still starts on arming).
+Safe ones: `tune_control play -t <1…19>` and `led_control test` check the buzzer and the LED; `logger on` starts a log right away without waiting for arming, `logger off` removes that override (the log still starts on arming).
 
 ### Boot: rcS and the files on the SD card
 `ROMFS/px4fmu_common/init.d/rcS` runs on every boot. The order (line numbers from 1.17.0):
@@ -264,7 +264,7 @@ Safe ones: `tune_control play -t <1…21>` and `led_control test` check the buzz
 6. **`/fs/microsd/etc/extras.txt`** (599–603).
 7. The logger (608–613), DroneCAN (634–640), `mavlink boot_complete` (680).
 
-In 1.18.0 step 3 starts differently (`rcS`, lines 197–206): instead of `param import` there is a new subcommand, `param load-or-init <backup file>`. Empty storage (first boot, a firmware switch) is no longer an error: it is filled from the backup file or with defaults and saved right away, with no error tune; the firmware falls back to the backup through `param import` only when the storage is corrupt. At the end of `rcS` (line 728) there is now `param lock`: parameters the board build declared read-only then reject `param set` and `param reset` ("Parameter … is read-only."), and `param show -l` lists them. The default fmu-v6x builds have no such list (not tested on hardware).
+In 1.18.0 step 3 starts differently (`rcS`, lines 197–206): instead of `param import` there is a new subcommand, `param load-or-init <backup file>`. Empty storage (first boot, a firmware switch) is no longer an error: it is filled from the backup file or with defaults and saved right away, with no error tune; the firmware falls back to the backup through `param import` only when the storage is corrupt. DroneCAN starts earlier: right after `commander` and the outputs (554–564), before `extras.txt` and the logger. At the end of `rcS` (line 728) there is now `param lock`: parameters the board build declared read-only then reject `param set` and `param reset` ("Parameter … is read-only."), and `param show -l` lists them. The default fmu-v6x builds have no such list (not tested on hardware).
 
 | File | What it replaces | What it is for | Check |
 |---|---|---|---|
@@ -272,9 +272,9 @@ In 1.18.0 step 3 starts differently (`rcS`, lines 197–206): instead of `param 
 | `extras.txt` | nothing: it is added after the modules start | starting your own applications, MAVLink stream rates | `<application> status`, `mavlink status streams` |
 | `rc.txt` | the whole startup, including parameter loading and USB MAVLink | board debugging; not needed in operation | debug UART only |
 
-The rule for `config.txt`: `param set-default` sets a default, so whatever the operator changes in QGC stays; `param set` writes the value on every boot and overrides anything written from QGC. Use UNIX line endings in these files. An error in them is visible only on the debug UART; with an empty `rc.txt` the board will not even bring up USB, and the fix is deleting the file from the card.
+The rule for `config.txt`: `param set-default` sets a default, so whatever the operator changes in QGC stays; `param set` writes the value on every boot and overrides anything written from QGC. Use UNIX line endings in these files. Look for errors in them with `dmesg` right after boot, or on the debug UART if MAVLink did not come up; with an empty `rc.txt` the board will not even bring up USB, and the fix is deleting the file from the card.
 
-What is on the card (`/fs/microsd`): `log/` (logs: `sess001/log001.ulg` or `2026-11-22/10_15_30.ulg`), `mission_log/`, `etc/`, `parameters_backup.bson`, `dataman` (missions and the geofence), `fault_*.txt`, and `params` if the board keeps its parameters on the card. At start the logger deletes the oldest log directory while less than 300 MiB is free (or 10 % of the card, if that is less); with less than 50 MiB free the log does not start. In 1.18.0 the rule is different: the oldest directories are deleted until at least (100 − `SDLOG_ROTATE`) % of the card plus `SDLOG_MAX_SIZE` is free, and logging is refused below 1 MiB (`logger/util.cpp`, v1.18.0).
+What is on the card (`/fs/microsd`): `log/` (logs: `sess001/log001.ulg` or `2026-11-22/10_15_30.ulg`), `mission_log/`, `etc/`, `parameters_backup.bson`, `dataman` (missions and the geofence), `fault_*.txt`, and `params` if the board keeps its parameters on the card. At start the logger deletes the oldest log directory while less than 300 MiB is free (or 10 % of the card, if that is less); with less than 50 MiB free the log does not start. In 1.18.0 the rule is different: at every log start the oldest `.ulg` files are deleted one by one until at least (100 − `SDLOG_ROTATE`) % of the card plus `SDLOG_MAX_SIZE` is free (`SDLOG_ROTATE` = 0 turns this off), and logging is refused below 1 MiB (`logger/util.cpp`, v1.18.0).
 
 ### Which tool for which question
 {{diagram:px4-console-tool-choice|Each typical question has one main command and one output line that answers it; commands that change state are not in this table.}}
@@ -291,7 +291,7 @@ What is on the card (`/fs/microsd`): `log/` (logs: `sess001/log001.ulg` or `2026
 | A log with gaps? | `logger status`, `sd_bench` | `dropouts` not 0, `max used buffer` near the limit |
 | Which board and firmware? | `ver all` | `HW arch`, `PX4 version`, `PX4 git-hash` |
 
-CPU load: `cpuload.load` = 1 − the idle fraction, from 0 to 1. The arming check trips if the load stays above `COM_CPU_MAX` (95 %) for more than 2 s; `COM_RAM_MAX` does the same for memory.
+CPU load: `cpuload.load` = 1 − the idle fraction, from 0 to 1 (in SITL on Linux, the CPU time of the PX4 process divided by real time). The arming check trips if the load stays above `COM_CPU_MAX` (95 %) for more than 2 s; `COM_RAM_MAX` does the same for memory, but without the 2 s delay.
 
 ### Differences in 1.15 and 1.16
 | What | 1.15 | 1.16 | 1.17 |
@@ -400,7 +400,7 @@ Propellers off for every item; `commander arm`, `actuator_test` and `reboot` are
 4. `param set COM_DISARM_PRFLT 12` (default 10 s), after 3 s `param show COM_DISARM_PRFLT` shows the `+` mark. `reboot`, the value is still there. `param reset COM_DISARM_PRFLT`: the line disappears from `param show -c`.
 5. `listener sensor_mag`, `sensors status`, `commander check`, then `dmesg`.
 6. `top once` and `listener cpuload`: `load` plus the `idle` fraction is close to 1.
-7. `logger status` before and after a minute of `logger on` / `logger off`.
+7. `logger on`, wait a minute, `logger status` (look at `Wrote …` and `dropouts`), then `logger off`. While no log is running, `logger status` prints `Not logging`.
 
 Hardware criteria:
 - the value from item 4 survived the reboot and disappeared after `param reset`
@@ -442,7 +442,7 @@ The hardware criteria in the previous paragraph are not part of this self-check;
 - **Symptom:** after a firmware update the vehicle flies differently, though "nobody touched" the parameters.
   - Possible cause: values equal to the old default were not stored and got the new defaults.
   - What to do: compare `.params` before and after; the change table is in px4-intro.
-- **Symptom:** `top`, `dmesg` or `reboot` answer `command not found`.
+- **Symptom:** in SITL (`pxh>`) `top`, `dmesg` or `reboot` answer `Invalid command: …`.
   - Possible cause: this is SITL, and the `px4/sitl` build does not have these commands.
   - What to do: `listener cpuload`, `work_queue status`; module output shows up directly in the `pxh>` terminal.
 - **Symptom:** `listener` prints sensor data, but QGC reports the sensor lost.
@@ -460,7 +460,7 @@ The hardware criteria in the previous paragraph are not part of this self-check;
   - What to do: after disarming wait 2 s, or type `param save`.
 - **Symptom:** after loading someone else's `.params` the horizon is tilted, the heading drifts, and the checks are silent.
   - Possible cause: foreign `CAL_*` on a board of the same model.
-  - What to do: QGC → redo the calibrations; from now on carry over only `show-for-airframe`.
+  - What to do: QGC → redo the calibrations; from now on carry over only `show-for-airframe` (on 1.18.0 without the `SENS_BOARD_*` lines).
 
 ## checklist
 - The version is written down from `ver all` before any change.
