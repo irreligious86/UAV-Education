@@ -223,6 +223,8 @@ sleep 4
 python3 -u companion_lab.py udpin:127.0.0.1:14650
 ```
 
+**Where to type this.** In a terminal on the Linux computer with ArduPilot SITL, in the folder where you keep the files of this lab; no real vehicle is connected. `run_sitl.sh` is the author's small start script and is not in the repository: the comment on the same line shows the command it runs, where `arducopter` is the `build/sitl/bin/arducopter` program from `ap-sitl` and `copter.parm` is `Tools/autotest/default_params/copter.parm` in the ArduPilot source, so you can type that command in its place. `mavproxy.py` and the script need MAVProxy and pymavlink: `python3 -m pip install MAVProxy pymavlink`; if pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment first, as in `tools-overview`. `companion_lab.py` is the script of step 2, saved under this name in the same folder. The first line starts the simulator in the background and writes its messages to `sitl8.log`, `mavproxy.py` connects to it on TCP port 5840 and repeats the traffic to UDP ports 14650 and 14651, and the last line starts the companion script on the first of them. The `sleep` lines give each program time to start.
+
 ### Step 2. The companion script: audit, GUIDED, stream, silence, takeover
 The script presents itself as component 191 of its own vehicle (sysid 1), reads parameters by name (a nonexistent name returns None, which is how you see the 4.7 renames), requests LOCAL_POSITION_NED at 10 Hz (Copter 4.7 streams default to 0), switches to GUIDED, arms, and takes off with COMMAND_ACK checks, sends 2 m/s north at 5 Hz for 8 s, goes silent and records speed against time, then verifies that after the station changes the mode not a single target goes out.
 
@@ -338,6 +340,8 @@ while state["armed"] and time.time() - t0 < 60:
     pump(0.5)
 print(f"disarmed after landing: {not state['armed']} ({time.time()-t0:.0f} s)")
 ```
+
+**How to run it and how to read it.** Save the block as `companion_lab.py` next to the files of step 1: the last line of step 1 runs it, so you do not start it separately. It needs pymavlink and the simulator with the router from step 1 already running. Run it only against SITL: never give it the address of a real flight controller, because it arms and takes off; for the field the lesson has a separate script, `examples/ap-companion/companion_field.py`. In order, the script waits for the heartbeat of the flight controller, reads 15 parameters by name, asks for the position message at 10 Hz, switches to GUIDED and arms as soon as the pre-arm checks pass, takes off to 10 m, sends a velocity of 2 m/s five times a second for 8 s and then goes silent while it records the speed, opens a second connection that plays the ground station and switches to LOITER, and lands at the end. It also writes the file `guided_timeout_trace.csv` with the speed after the last command. Step 3 shows the output and reads it block by block.
 
 ### Step 3. The output of the run and how to read it
 ```text
