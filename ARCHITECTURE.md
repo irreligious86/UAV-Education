@@ -59,7 +59,6 @@ Generated (committed, served as-is, never edited by hand)
   assets/diagrams/         SVG diagrams, assets/diagrams/<lang>/ per language
   assets/i18n/<lang>.js    interface catalogs for the browser
   curriculum/curriculum.html    maintainer overview of the course
-  docs/activity/           course growth data from git history (scripts/build_activity.py; read by Grafana)
   i18n/.build-keys.json, i18n/.diagram-keys.json   key lists for i18n tools (git-ignored)
 ```
 
@@ -74,12 +73,20 @@ Generated (committed, served as-is, never edited by hand)
 | `build_site.py` | `content/`, `i18n/`, `data/`, `assets/img/lessons/` | `index.html`, `m/`, `ref/`, `pages/`, `cap/`, `path/`, `projects/`, `quiz/`, `tasks/`, `api/v1/`, `en/`, `uk/`, `ua/`, `assets/i18n/`, `sw.js`, `manifest.webmanifest` |
 | `build_curriculum_page.py` | `data/`, `content/`, `docs/`, `examples/` | `curriculum/curriculum.html` |
 | `check_i18n.py`, `check_en_style.py`, `check_links.py`, `check_rendering.py`, `check_js.py`, `check_contrast.py`, `check_labs.py`, `check_measure.py`, `check_qualifications.py`, `check_competencies.py`, `audit_status.py` | sources and the built site | nothing (checks) |
-| `build_activity.py` | git history | `docs/activity/` (needs the full history; a shallow clone rewrites it with one commit, so do not commit it from one) |
+
+Not a publish step: `build_activity.py` turns git history into the growth data of `curriculum/growth.html`.
+`promote.yml` runs it after every green commit on `main` and publishes the files to the `activity` branch
+(one commit, replaced each time); `docs/activity/` is git-ignored.
+
+**Files every lesson changes merge by line.** `sw.js` (a hash per file) and `api/v1/search.json`, `headings.json`,
+`lessons.json` (a row per lesson) keep an unchanged line between entries, so branches that edit different
+lessons merge without a conflict (`tests/py/test_generated_merge.py`). After a merge still run `publish.py`:
+CI compares the result with a fresh build.
 
 CI (`.github/workflows/ci.yml`, workflow `content-ci`) rebuilds and fails when any generated path
-except `docs/activity/` differs from what was committed; it also runs `tests/`, the `examples/`
+differs from what was committed; it also runs `tests/`, the `examples/`
 self-tests and `supabase/tests`. Other workflows: `promote.yml` (moves the `production` branch, which
-the VPS deploys, to a `main` commit whose `content-ci` passed), `links.yml` (weekly external links),
+the VPS deploys, to a `main` commit whose `content-ci` passed, and refreshes the `activity` branch), `links.yml` (weekly external links),
 `field-sitl.yml` (`tests/sitl` against ArduCopter SITL), `ros2-image.yml` (`examples/ros2-docker`).
 
 Rules:
@@ -175,7 +182,7 @@ Each step is independent and reversible. None requires changing content or the b
 `scripts/build_site.py` emits `sw.js` (service worker) and `manifest.webmanifest`. The worker precaches
 the source-language pages, API/quiz/task JSON, `assets/` (lesson header images excluded), the pinned Ground
 Control dist and the visitor's language tree (`sw.js?lang=<code>`) under a cache
-named by a SHA-1 of their contents, so a publish that changes anything yields a new cache and the old one
+named by a hash of the per-file content hashes it lists, so a publish that changes anything yields a new cache and the old one
 is deleted on activate. Fetch strategy: same-origin → cache first with background refresh (stale-while-
 revalidate), falling back to `index.html` when offline; cross-origin requests are left to the network.
 Query strings (`?path=`) are ignored for cache matching. Progress remains in localStorage, so quizzes and
