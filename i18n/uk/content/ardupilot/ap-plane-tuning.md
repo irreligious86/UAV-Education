@@ -19,7 +19,7 @@ related:
 next:
   - ap-safety-fs
 source: i18n/en/content/ardupilot/ap-plane-tuning.md
-source_hash: c05f027a16d6
+source_hash: 533f3eeae08a
 ---
 
 ## summary
@@ -94,7 +94,11 @@ TECS налаштовується *після* тангажу. Початков�
 Без лідара висота — за барометром, похибка в кілька метрів звичайна: далекомір для посадки (`RNGFND_LANDING = 1`) перетворює лотерею на повторювану процедуру. Перші заходи — з перериванням (go-around) на безпечній висоті.
 
 ### PX4: ті самі етапи
-Крен і тангаж — `FW_RR_*`, `FW_PR_*` і автотюн fixed-wing; TECS — `FW_T_*` (`FW_T_CLMB_MAX`, `FW_T_SINK_MIN`, `FW_T_SINK_MAX` тощо); навігація — NPFG (`NPFG_PERIOD`, `NPFG_DAMPING`), ідея та сама, що в L1; посадка — `FW_LND_*`. Набір параметрів залежить від версії — звіряйся з Fixed-wing tuning своєї версії.
+- Крен і тангаж — `FW_RR_*`, `FW_PR_*` і автотюн fixed-wing
+- TECS — `FW_T_*` (`FW_T_CLMB_MAX`, `FW_T_SINK_MIN`, `FW_T_SINK_MAX` тощо)
+- навігація — NPFG (`NPFG_PERIOD`, `NPFG_DAMPING`), ідея та сама, що в L1
+- посадка — `FW_LND_*`
+Набір параметрів залежить від версії — звіряйся з Fixed-wing tuning своєї версії.
 
 ### Місце в системі
 
