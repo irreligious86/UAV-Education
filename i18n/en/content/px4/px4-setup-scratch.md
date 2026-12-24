@@ -191,7 +191,7 @@ ERROR [failure] Timeout waiting for ack
 
 **How to read it.** The error is the expected answer here, not a mistake of yours: the command exists, but nothing in the simulator carries it out for the RC signal. Type it once to see the refusal, and go on.
 
-So I did the RC loss honestly: the pymavlink script `examples/sitl-setup/px4_rc_loss.py` (`udpin:0.0.0.0:14550`) sends `MANUAL_CONTROL` at 20 Hz like a joystick, takeoff, Position, and after 25 s the sending stops. The real log:
+So I did the RC loss honestly: the pymavlink script `examples/sitl-setup/px4_rc_loss.py` (`udpin:127.0.0.1:14550`) sends `MANUAL_CONTROL` at 20 Hz like a joystick, takeoff, Position, and after 25 s the sending stops. The real log:
 ```
 [  38.0 s] >>> joystick (manual control) stopped
 [  39.4 s] mode=HOLD armed=True

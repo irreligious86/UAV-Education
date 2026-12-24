@@ -2,10 +2,10 @@
 """px4-setup-scratch, step 6: fly in Position mode with a scripted joystick, then stop it and log what PX4 does.
 SITL only: never point this script at a real flight controller, it arms and takes off by itself.
 
-Usage:  python3 px4_rc_loss.py [--connect udpin:0.0.0.0:14550]
+Usage:  python3 px4_rc_loss.py [--connect udpin:127.0.0.1:14550]
 
 Start the simulator first (HEADLESS=1 make px4_sitl sihsim_quadx) and close QGroundControl: both listen on
-UDP 14550. The script sends MANUAL_CONTROL at 20 Hz with centred sticks, as a joystick does, takes off,
+UDP 14550. The address is this computer only, so a drone on the same Wi-Fi cannot answer. The script sends MANUAL_CONTROL at 20 Hz with centred sticks, as a joystick does, takes off,
 switches to Position and stops sending after 25 s. It prints every change of mode or arming with its own time.
 Exit code 0 = Hold, then Return, then disarmed after landing. Needs pymavlink.
 """
@@ -56,7 +56,7 @@ class Joystick:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--connect", default="udpin:0.0.0.0:14550")
+    ap.add_argument("--connect", default="udpin:127.0.0.1:14550")
     a = ap.parse_args()
     if not a.connect.startswith(("udp", "tcp")):
         sys.exit("SITL only: this script flies by itself, it does not talk to a serial port")

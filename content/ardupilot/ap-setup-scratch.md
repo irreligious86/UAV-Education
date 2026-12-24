@@ -24,7 +24,7 @@ related:
 next:
   - ap-tuning
 source: i18n/en/content/ardupilot/ap-setup-scratch.md
-source_hash: 39038154191d
+source_hash: 94f1810d830d
 ---
 
 ## summary
@@ -334,7 +334,7 @@ events:
 
 **Как читать и как повторить.** Это сводка по логу полёта. `VIBE p95` — вибрация, ниже которой лежат 95 % отсчётов (ноль, потому что симулятор не трясётся), а `clip total` считает перегрузки акселерометра. У событий время в секундах от включения: `ECode=1` значит, что failsafe начался, `ECode=0` — что закончился, а `MODE RTL` — реакция на него. Твой лог — файл `.BIN` в папке `logs` внутри той папки, из которой ты запустил симулятор. Такую же сводку по нему печатает `python3 examples/sitl-setup/ap_setup_run.py --log <log.bin>`. Чтобы проверить failsafe автоматически, из репозитория курса запусти `python3 examples/sitl-pymavlink/check_lab_log.py <log.bin> --lab failsafe` с путём к своему файлу или открой файл в Mission Planner → DataFlash Logs → Review a Log.
 
-ERR Subsys 5 — радио, 6 — АКБ; MODE reason 3 и 4 — RADIO_FAILSAFE и BATTERY_FAILSAFE. В 4.7 потеря RC пишет ещё и `ERR Subsys=2 ECode=2`: от приёмника нет кадров. Курсовой проверяльщик `check_lab_log.py --lab failsafe` на этом логе: PASS (реакция 0.0 с). `--lab hover` дал FAIL по просадке АКБ (13.72 → 10.80 В) — её устроили мы сами в шагах 10 и 12, поэтому для проверки висения (`--lab hover`) пиши отдельный чистый лог. Второй `.param` после настройки и сравнение с первым (Mission Planner → Compare Params или `diff` двух файлов) — это и есть «diff all» ArduPilot.
+ERR Subsys 5 — радио, 6 — АКБ; MODE reason 3 и 4 — RADIO_FAILSAFE и BATTERY_FAILSAFE. Если от приёмника совсем не приходят кадры, в логе перед Subsys 5 может стоять ещё и `ERR Subsys=2 ECode=2`. Курсовой проверяльщик `check_lab_log.py --lab failsafe` на этом логе: PASS (реакция 0.0 с). `--lab hover` дал FAIL по просадке АКБ (13.72 → 10.80 В) — её устроили мы сами в шагах 10 и 12, поэтому для проверки висения (`--lab hover`) пиши отдельный чистый лог. Второй `.param` после настройки и сравнение с первым (Mission Planner → Compare Params или `diff` двух файлов) — это и есть «diff all» ArduPilot.
 
 ### Переход на реальное железо
 Пропы сняты до пункта 11. АКБ подключать только когда пункт этого требует, полётник — на USB.

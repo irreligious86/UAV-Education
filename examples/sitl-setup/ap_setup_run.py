@@ -22,7 +22,7 @@ RESET = {"SERIAL2_PROTOCOL": 2, "RC_PROTOCOLS": 1, "RC_OPTIONS": 32}      # step
 class Copter:
     def __init__(self, connect):
         self.connect_to = connect
-        self.sticks = [1500, 1500, 1000, 1500]    # roll, pitch, throttle, yaw, us; None = the transmitter is off
+        self.sticks = None                        # roll, pitch, throttle, yaw, us; None = send nothing
         self.texts = []
         self.open()
 
@@ -324,6 +324,7 @@ def main():
     c = Copter(a.connect)
     if c.get("SIM_BATT_VOLTAGE") is None:
         sys.exit("SITL only: this autopilot has no SIM_ parameters, so it is not a simulator")
+    c.sticks = [1500, 1500, 1000, 1500]           # only now: on a real copter in the air this would cut the throttle
     ground(c)
     refusals(c)
     flight(c)

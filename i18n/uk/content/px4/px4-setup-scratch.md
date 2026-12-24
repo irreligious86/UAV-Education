@@ -22,7 +22,7 @@ related:
 next:
   - px4-control
 source: i18n/en/content/px4/px4-setup-scratch.md
-source_hash: 3e0117c033f5
+source_hash: 2d4c3e34f30f
 ---
 
 ## summary
@@ -193,7 +193,7 @@ ERROR [failure] Timeout waiting for ack
 
 **Як це читати.** Помилка тут — очікувана відповідь, а не твій промах: команда існує, але для сигналу RC у симуляторі її ніхто не виконує. Набери її один раз, щоб побачити відмову, і йди далі.
 
-Тому втрату RC я робив чесно: скрипт pymavlink `examples/sitl-setup/px4_rc_loss.py` (`udpin:0.0.0.0:14550`) шле `MANUAL_CONTROL` 20 Гц як джойстик, зліт, Position, через 25 с надсилання припиняється. Реальний журнал:
+Тому втрату RC я робив чесно: скрипт pymavlink `examples/sitl-setup/px4_rc_loss.py` (`udpin:127.0.0.1:14550`) шле `MANUAL_CONTROL` 20 Гц як джойстик, зліт, Position, через 25 с надсилання припиняється. Реальний журнал:
 ```
 [  38.0 s] >>> joystick (manual control) stopped
 [  39.4 s] mode=HOLD armed=True
