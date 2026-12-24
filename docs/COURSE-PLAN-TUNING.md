@@ -19,10 +19,10 @@ deepened wherever a topic already has a home; new modules are created only where
 | Wave | Module | Kind | Content |
 |---|---|---|---|
 | 0 | `tools/shorts/`, this file | infra | renderer sources and plan |
-| 1 | `bf-motor-balance` | new | Quad X numbering vs `motor[0..3]`, medians on steady segments, CG / weak motor / prop-vs-motor swap / yaw diagonal imbalance; Python lab over blackbox CSV; viking10 case |
+| 1 | `bf-motor-balance` | new | Quad X numbering vs `motor[0..3]`, medians on steady segments, CG / weak motor / prop-vs-motor swap / yaw diagonal imbalance; Python lab over blackbox CSV; Viking C case |
 | 1 | `bf-rates-rc` | deepen | Actual rates formula with plot; feedforward pipeline from `rc.c` (smoothing, jitter reduction, boost, max rate limit, transition); RC smoothing auto factor and its link to ELRS packet rate; `debug_mode = FEEDFORWARD` lab |
 | 2 | `bf-pid-reg-in-bf`, `bf-rpm-filter` | deepen | dynamic idle as an RPM loop (DShot telemetry, overrides `dshot_idle_value`), `thrust_linear`, `vbat_sag_compensation` (Li-Ion), TPA mode D / breakpoint / `tpa_low`, anti-gravity, throttle boost; worked problems |
-| 2 | `bf-tuning-method` | new | A/B method: one variable, control flight, repeatable flight program, comparing two logs (gyro noise, tracking error, motor temperature), minimal statistics; lab script; viking / viking2 case |
+| 2 | `bf-tuning-method` | new | A/B method: one variable, control flight, repeatable flight program, comparing two logs (gyro noise, tracking error, motor temperature), minimal statistics; lab script; Viking A / Viking B case |
 | 3 | `f-esc-firmware` | deepen | Bluejay and AM32 settings tables from source, symptom → setting cheat sheet, ESC beacon vs DShot beacon |
 | 3 | `bf-custom`, `link-elrs` | deepen | Cloud Build option groups, Core Only, Custom Defines, verifying a build via `status`; ELRS UID derivation, model match, regulatory domains and LBT, packet-rate sensitivity → link margin (`rf-link-budget`), telemetry ratio |
 | 4 | `bf-led-buzzer`, `bf-failsafe` | deepen | `rxfail` + BEEPER mode, RX_LOST / RX_LOST_LANDED / WAS_EVER_ARMED, finding a downed quad, LED profiles and strip current |
