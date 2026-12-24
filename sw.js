@@ -315,7 +315,7 @@ const SHARED = {
 "m/per-cv.html":
 "26af6128a1",
 "m/per-depth-avoid.html":
-"6e10606029",
+"5365ed6809",
 "m/per-edge-ml.html":
 "00795bce6b",
 "m/per-fpv-footage.html":
@@ -3991,7 +3991,7 @@ const TREES = {
 "uk/m/per-cv.html":
 "20e4e8c344",
 "uk/m/per-depth-avoid.html":
-"8539e2961a",
+"9daa4a86d5",
 "uk/m/per-edge-ml.html":
 "fcadd5ce58",
 "uk/m/per-fpv-footage.html":
